@@ -7,12 +7,17 @@ on:
       - "lean/**"
       - "docs/axioms.txt"
       - "scripts/print_axioms.py"
+      # print_axioms.py takes the theorem names from find_theorem.py's parser;
+      # a change there can change the table, so this job has to run for it.
+      - "scripts/find_theorem.py"
       - ".github/workflows/lean.yml"
   pull_request:
     paths:
       - "lean/**"
       - "docs/axioms.txt"
       - "scripts/print_axioms.py"
+      - "scripts/find_theorem.py"
+      - ".github/workflows/lean.yml"
   workflow_dispatch:
 
 jobs:
