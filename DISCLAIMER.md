@@ -122,9 +122,12 @@ any of them could in principle accept a false proof. This is rare, but it is not
   the build itself, and a text search is a blunt tool.
 - A new `axiom`, `native_decide` (which trusts the compiler), `unsafe` code or similar
   declarations can make a build pass without a real proof. The README states that each
-  theorem depends only on Lean's three standard axioms. **The CI workflow I read does not
-  enforce this** (it builds and searches for `sorry`). Check it yourself with
-  `#print axioms theorem_name` (see below) before relying on the claim.
+  theorem depends only on Lean's three standard axioms. CI now checks that claim: it
+  regenerates `docs/axioms.txt` with `scripts/print_axioms.py`, which asks Lean's
+  `collectAxioms`, and fails if a theorem uses anything else (or `sorryAx`). The check
+  covers the theorems the Lean sources declare; it does not look at the compiler's own
+  generated declarations. You can still check one yourself with
+  `#print axioms theorem_name` (see below).
 
 ### 7. Restyling the code
 
@@ -193,14 +196,15 @@ the link from model to real networks as a claim of a different kind.
 ## What this repository does about it
 
 - Builds on every push and fails on `sorry` (`.github/workflows/lean.yml`).
+- Checks the axioms of every theorem against `docs/axioms.txt` on every push; a theorem
+  that gains or loses an axiom, or uses one outside the three standard ones, fails the job.
 - Pins statements with `StatementsUnchanged` and a statement-fingerprint tool.
 - Writes a "Python beside the Lean" version of each statement.
 - Labels every claim by how it is known, and lists what is not shown in each chapter.
 - Runs experiments for the claims, including outside the stated model, where it can.
 
-What it does not yet do, and is listed as work to do: an automatic check of which axioms each
-theorem uses; a standing audit of each theorem's hypotheses for satisfiability; checking each
-**recalled** claim against its paper.
+What it does not yet do, and is listed as work to do: a standing audit of each theorem's
+hypotheses for satisfiability; checking each **recalled** claim against its paper.
 
 ## If you find a problem
 
