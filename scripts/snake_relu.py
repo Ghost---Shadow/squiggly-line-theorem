@@ -9,7 +9,16 @@ from sklearn.decomposition import PCA
 from sklearn.manifold import TSNE
 import seaborn as sns
 import os
+import sys
 from PIL import Image
+
+# Windows consoles default to cp1252, which cannot encode the emoji in the
+# printed report; the run would otherwise die after training, at the summary.
+for stream in (sys.stdout, sys.stderr):
+    try:
+        stream.reconfigure(encoding="utf-8", errors="replace")
+    except (AttributeError, ValueError):
+        pass
 
 # Disable interactive plotting
 plt.ioff()
@@ -108,7 +117,10 @@ def train_model(model, train_loader, test_loader, epochs=5):
     for epoch in range(epochs):
         # Training
         model.train()
-        running_loss = 0.0
+        # Keep the running loss on the device. `loss.item()` per batch is a
+        # synchronisation, so on a GPU it idles the next batch's kernels; the
+        # single conversion below is enough for the average.
+        running_loss = torch.zeros((), device=device)
         for batch_idx, (data, target) in enumerate(train_loader):
             data, target = data.to(device), target.to(device)
 
@@ -118,29 +130,29 @@ def train_model(model, train_loader, test_loader, epochs=5):
             loss.backward()
             optimizer.step()
 
-            running_loss += loss.item()
+            running_loss += loss.detach()
 
             if batch_idx % 100 == 0:
                 print(
                     f"Epoch {epoch+1}/{epochs}, Batch {batch_idx}, Loss: {loss.item():.4f}"
                 )
 
-        avg_train_loss = running_loss / len(train_loader)
+        avg_train_loss = float(running_loss) / len(train_loader)
         train_losses.append(avg_train_loss)
 
         # Testing
         model.eval()
-        correct = 0
+        correct = torch.zeros((), dtype=torch.int64, device=device)
         total = 0
         with torch.no_grad():
             for data, target in test_loader:
                 data, target = data.to(device), target.to(device)
                 outputs = model(data)
-                _, predicted = torch.max(outputs.data, 1)
+                _, predicted = torch.max(outputs, 1)
                 total += target.size(0)
-                correct += (predicted == target).sum().item()
+                correct += (predicted == target).sum()
 
-        accuracy = 100 * correct / total
+        accuracy = 100 * float(correct) / total
         test_accuracies.append(accuracy)
         print(
             f"Epoch {epoch+1}/{epochs} - Loss: {avg_train_loss:.4f}, Accuracy: {accuracy:.2f}%"

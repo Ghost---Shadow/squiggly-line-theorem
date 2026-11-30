@@ -5,7 +5,16 @@ import numpy as np
 import matplotlib.pyplot as plt
 from sklearn.decomposition import PCA
 import os
+import sys
 import math
+
+# Windows consoles default to cp1252, which cannot encode the emoji in the
+# printed report; the run would otherwise die at the summary.
+for stream in (sys.stdout, sys.stderr):
+    try:
+        stream.reconfigure(encoding="utf-8", errors="replace")
+    except (AttributeError, ValueError):
+        pass
 
 # Disable interactive plotting
 plt.ioff()
@@ -77,22 +86,34 @@ class SimpleTransformer(nn.Module):
         self.embedding_trajectory = None
         self.hidden_trajectory = None
         self.attention_weights = []
+        self._causal_mask = None
     
-    def forward(self, x):
-        batch_size, seq_len = x.size()
+    def forward(self, x, record=False):
+        _, seq_len = x.size()
         
-        # Clear previous attention weights
+        # `record` is off during training. With need_weights=True PyTorch takes a
+        # slower attention path, keeps every attention matrix alive, and the
+        # numpy copies below synchronise the GPU on every batch. None of that is
+        # read until the visualisation asks for it.
         self.attention_weights = []
         
         # Get embeddings
         embeddings = self.embedding(x)
-        self.embedding_trajectory = embeddings.detach().cpu().numpy()[0]  # First batch
+        self.embedding_trajectory = (
+            embeddings.detach().cpu().numpy()[0] if record else None
+        )
         
         # Add positional encoding
         hidden = self.pos_encoding(embeddings)
         
-        # Create causal mask for autoregressive generation
-        mask = nn.Transformer.generate_square_subsequent_mask(seq_len).to(x.device)
+        # Create the causal mask once per sequence length and device. Rebuilding
+        # and moving it on every forward is measurable in a 300-epoch run.
+        # Use the field's dtype, not x.dtype: x holds token ids and is an int.
+        if (self._causal_mask is None or self._causal_mask.size(0) != seq_len
+                or self._causal_mask.device != hidden.device or self._causal_mask.dtype != hidden.dtype):
+            self._causal_mask = nn.Transformer.generate_square_subsequent_mask(seq_len).to(
+                device=hidden.device, dtype=hidden.dtype)
+        mask = self._causal_mask
         
         # Process through transformer layers manually
         for i in range(self.num_layers):
@@ -100,20 +121,23 @@ class SimpleTransformer(nn.Module):
             attn_out, attn_weights = self.attention_layers[i](
                 hidden, hidden, hidden, 
                 attn_mask=mask,
-                need_weights=True,
-                average_attn_weights=True
+                need_weights=record,
+                average_attn_weights=record
             )
             hidden = self.norm_layers[i](hidden + attn_out)
             
-            # Store attention weights
-            if attn_weights is not None:
-                self.attention_weights.append(attn_weights)
+            # Store attention weights only for the visualisation, and detach them
+            # so the tensors do not keep the graph alive.
+            if record and attn_weights is not None:
+                self.attention_weights.append(attn_weights.detach())
             
             # Feed-forward with residual connection
             ffn_out = self.ffn_layers[i](hidden)
             hidden = self.norm2_layers[i](hidden + ffn_out)
         
-        self.hidden_trajectory = hidden.detach().cpu().numpy()[0]  # First batch
+        self.hidden_trajectory = (
+            hidden.detach().cpu().numpy()[0] if record else None
+        )
         
         # Output logits
         logits = self.output_projection(hidden)
@@ -211,8 +235,9 @@ def visualize_transformer_attention_trajectory(model, data, idx_to_token, senten
     sequence = data[0].to(device)
     
     with torch.no_grad():
-        # Forward pass
-        logits = model(sequence.unsqueeze(0))
+        # Forward pass. `record=True` turns attention-weight collection and the
+        # numpy trajectory copies back on, for this one visualisation pass.
+        logits = model(sequence.unsqueeze(0), record=True)
         
         # Get trajectories
         embeddings = model.embedding_trajectory  # Shape: (seq_len, embedding_dim)
@@ -828,7 +853,7 @@ def main():
     sequence = data[0].to(device)
     
     with torch.no_grad():
-        logits = trained_model(sequence.unsqueeze(0))
+        logits = trained_model(sequence.unsqueeze(0), record=True)
         embeddings = trained_model.embedding_trajectory
         hidden_states = trained_model.hidden_trajectory
         attention_matrix = trained_model.get_attention_matrix()

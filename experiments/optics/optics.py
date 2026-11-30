@@ -432,6 +432,8 @@ def train_device(kind, seed, train_images, train_labels, epochs, batch_size=100,
     if levels is not None:
         model.set_levels(levels)
         model.slope_at_unrounded = slope_at_unrounded
+    if train_images.shape[0] < batch_size:
+        raise ValueError(f"batch_size {batch_size} is larger than the {train_images.shape[0]} training digits")
     shift_generator = torch.Generator().manual_seed(2000 + seed)
     parameters = [p for p in model.parameters() if p.requires_grad]
     optimizer = torch.optim.Adam(parameters, lr=learning_rate)
@@ -441,9 +443,19 @@ def train_device(kind, seed, train_images, train_labels, epochs, batch_size=100,
         optimizer, lambda step: 0.5 * (1.0 + math.cos(math.pi * step / total_steps)))
     generator = torch.Generator(device="cpu").manual_seed(1000 + seed)
     history = []
+    # The model is new, but set the mode explicitly: `random_phase` and the
+    # straight-through slope both key off `self.training`, and evaluate() leaves
+    # a model in eval mode if the same object is trained again.
+    model.train()
     for epoch in range(epochs):
         order = torch.randperm(train_images.shape[0], generator=generator).to(train_images.device)
-        loss_sum = delivered_sum = 0.0
+        # Accumulate on the device and convert once per epoch. `float(tensor)` on
+        # a CUDA tensor synchronises the stream; doing it twice per step stalls
+        # the next batch's kernels. The history keeps Python floats either way.
+        loss_sum = torch.zeros((), device=train_images.device)
+        delivered_sum = torch.zeros((), device=train_images.device)
+        # `float(loss_sum)` at the end of the epoch is the synchronisation that
+        # makes the recorded `seconds` the time to do the work, not just queue it.
         started = time.time()
         for step in range(steps_per_epoch):
             chosen = order[step * batch_size:(step + 1) * batch_size]
@@ -453,7 +465,7 @@ def train_device(kind, seed, train_images, train_labels, epochs, batch_size=100,
                 model.shifts = [(int(row), int(column)) for row, column in draws]
             if kind == "pixels_linear":
                 loss = functional.cross_entropy(model(images), labels)
-                delivered = torch.zeros(())
+                delivered = torch.zeros((), device=train_images.device)
             else:
                 window_sums, _, light_in = model(images)
                 loss, _, delivered = get_loss(window_sums, light_in, labels, temperature, light_weight)
@@ -461,9 +473,10 @@ def train_device(kind, seed, train_images, train_labels, epochs, batch_size=100,
             loss.backward()
             optimizer.step()
             scheduler.step()
-            loss_sum += float(loss.detach())
-            delivered_sum += float(delivered)
-        record = dict(epoch=epoch, loss=loss_sum / steps_per_epoch, delivered=delivered_sum / steps_per_epoch,
+            loss_sum += loss.detach()
+            delivered_sum += delivered
+        record = dict(epoch=epoch, loss=float(loss_sum) / steps_per_epoch,
+                      delivered=float(delivered_sum) / steps_per_epoch,
                       seconds=time.time() - started)
         history.append(record)
         if log is not None:
@@ -482,8 +495,11 @@ def evaluate(model, images, labels, batch_size=250, scale=1.0, return_prediction
     `scale` multiplies the digits (the brightness of the lamp).
     """
     model.eval()
-    correct = 0
-    delivered_sum = share_sum = 0.0
+    # Keep the counters on the device and convert once, for the same reason as
+    # in train_device: an int()/float() of a CUDA scalar synchronises per batch.
+    correct = torch.zeros((), dtype=torch.int64, device=images.device)
+    delivered_sum = torch.zeros((), device=images.device)
+    share_sum = torch.zeros((), device=images.device)
     predictions = []
     for start in range(0, images.shape[0], batch_size):
         digits = images[start:start + batch_size] * scale
@@ -491,17 +507,20 @@ def evaluate(model, images, labels, batch_size=250, scale=1.0, return_prediction
         if isinstance(model, PixelsLinear):
             scores = model(digits)
             predictions.append(scores.argmax(dim=1))
-            correct += int((predictions[-1] == target).sum())
+            correct += (predictions[-1] == target).sum()
             continue
         window_sums, screen_light, light_in = model(digits)
         predictions.append(window_sums.argmax(dim=1))
-        correct += int((predictions[-1] == target).sum())
-        delivered_sum += float((window_sums.sum(dim=1) / light_in).sum())
-        share_sum += float((window_sums.gather(1, target.unsqueeze(1)).squeeze(1) / screen_light).sum())
+        correct += (predictions[-1] == target).sum()
+        # An all-black digit has no light to divide by; the epsilons are the
+        # same ones get_loss uses, so train and test cannot disagree on it.
+        delivered_sum += (window_sums.sum(dim=1) / (light_in + 1e-12)).sum()
+        share_sum += (window_sums.gather(1, target.unsqueeze(1)).squeeze(1)
+                      / (screen_light + 1e-12)).sum()
     count = images.shape[0]
-    result = dict(accuracy=correct / count)
+    result = dict(accuracy=float(correct) / count)
     if not isinstance(model, PixelsLinear):
-        result.update(delivered=delivered_sum / count, correct_share=share_sum / count)
+        result.update(delivered=float(delivered_sum) / count, correct_share=float(share_sum) / count)
     if return_predictions:
         result["predictions"] = torch.cat(predictions).cpu()
     return result
@@ -523,8 +542,9 @@ def evaluate_lamp(model, images, labels, table=None):
     predictions = scores.argmax(dim=1)
     target = labels.to(scores.device)
     return dict(accuracy=float((predictions == target).double().mean()),
-                delivered=float((scores.sum(dim=1) / light_in).mean()),
-                correct_share=float((scores.gather(1, target.unsqueeze(1)).squeeze(1) / screen_light).mean()))
+                delivered=float((scores.sum(dim=1) / (light_in + 1e-12)).mean()),
+                correct_share=float((scores.gather(1, target.unsqueeze(1)).squeeze(1)
+                                     / (screen_light + 1e-12)).mean()))
 
 
 def get_angle_map(model, plate_index=0):
