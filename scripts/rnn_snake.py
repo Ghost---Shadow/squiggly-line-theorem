@@ -5,6 +5,15 @@ import numpy as np
 import matplotlib.pyplot as plt
 from sklearn.decomposition import PCA
 import os
+import sys
+
+# Windows consoles default to cp1252, which cannot encode the emoji in the
+# printed report; the run would otherwise die at the summary.
+for stream in (sys.stdout, sys.stderr):
+    try:
+        stream.reconfigure(encoding="utf-8", errors="replace")
+    except (AttributeError, ValueError):
+        pass
 
 # Disable interactive plotting
 plt.ioff()
@@ -37,16 +46,20 @@ class SimpleRNN(nn.Module):
         self.embedding_trajectory = None
         self.hidden_trajectory = None
 
-    def forward(self, x):
-        batch_size, seq_len = x.size()
-
-        # Get embeddings
+    def forward(self, x, record=False):
+        # `record` is off during training. Copying every activation to the CPU
+        # and converting it to numpy in a forward pass is a synchronisation per
+        # batch, and the trajectories are only read by the visualisation.
         embeddings = self.embedding(x)
-        self.embedding_trajectory = embeddings.detach().cpu().numpy()[0]  # First batch
+        self.embedding_trajectory = (
+            embeddings.detach().cpu().numpy()[0] if record else None
+        )
 
         # RNN processing
         rnn_out, _ = self.rnn(embeddings)
-        self.hidden_trajectory = rnn_out.detach().cpu().numpy()[0]  # First batch
+        self.hidden_trajectory = (
+            rnn_out.detach().cpu().numpy()[0] if record else None
+        )
 
         # Output logits
         logits = self.output_projection(rnn_out)
@@ -128,8 +141,9 @@ def visualize_wind_vocab_trajectory(model, data, idx_to_token, sentence_pattern)
     sequence = data[0].to(device)
 
     with torch.no_grad():
-        # Forward pass
-        logits = model(sequence.unsqueeze(0))
+        # Forward pass. `record=True` is the only thing that copies the
+        # trajectories to numpy.
+        logits = model(sequence.unsqueeze(0), record=True)
 
         # Get trajectories
         embeddings = model.embedding_trajectory  # Shape: (seq_len, embedding_dim)
@@ -804,7 +818,7 @@ def main():
     sequence = data[0].to(device)
 
     with torch.no_grad():
-        logits = trained_model(sequence.unsqueeze(0))
+        logits = trained_model(sequence.unsqueeze(0), record=True)
         embeddings = trained_model.embedding_trajectory
         hidden_states = trained_model.hidden_trajectory
 
