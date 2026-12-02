@@ -20,7 +20,7 @@ priority on 25 Nov 2026. The
 <!-- burndown:start -->
 ![Burn-down chart: items still to do against the date, with the straight line to zero](docs/burndown.svg)
 
-**ETA 2027-01-05.** 304.0 items are left. The pace so far is 63 items per working day (126 items ticked on 2 working days), and the project is worked on 1 day a week, so that is 4.8 more working days. That is a short history, and the items are not of equal size, so treat it as a guess, not a promise. 6 more items were ticked in overtime, outside the working day. They lower the items left and are not counted in the pace. As of 2026-12-02. The blue line is read from git (every commit that changed this list); the dashed line is the straight line to zero at that pace. When items are added to the list the blue line goes up; such a step is not counted in the pace.
+**ETA 2027-01-04.** 301.0 items are left. The pace so far is 64 items per working day (129 items ticked on 2 working days), and the project is worked on 1 day a week, so that is 4.7 more working days. That is a short history, and the items are not of equal size, so treat it as a guess, not a promise. 6 more items were ticked in overtime, outside the working day. They lower the items left and are not counted in the pace. As of 2026-12-02. The blue line is read from git (every commit that changed this list); the dashed line is the straight line to zero at that pace. When items are added to the list the blue line goes up; such a step is not counted in the pace.
 <!-- burndown:end -->
 
 ## First priority since 2 Dec 2026: the egg carton model
@@ -80,10 +80,10 @@ runs and its prediction has a verdict.
 - [ ] A3, Lean: only a slow clock needs the squeeze (a coverage statement)
 - [ ] B2, Lean: the reach of a stack of windows with doubling gaps
 - [ ] B3, Lean: with a global token, any two tokens are two layers apart
-- [ ] B4, Lean: dropping tokens with total share `p` moves the output by at most `p` times the range
+- [x] B4, Lean: dropping tokens with total share `p` moves the output by at most `p` times the range
 - [ ] B5, Lean: attention weights for keys of one length are an average of random waves
-- [ ] C1, Lean: with a causal mask, tokens added later change no earlier output (the key-value cache)
-- [ ] D1, Lean: reading only the retrieved passages differs by at most the dropped share times the range
+- [x] C1, Lean: with a causal mask, tokens added later change no earlier output (the key-value cache)
+- [x] D1, Lean: reading only the retrieved passages differs by at most the dropped share times the range
 - [ ] D2, Lean: a summary loses nothing when the answer depends only on what it keeps
 - [ ] D2, Lean: a summary of fixed size gives two contexts the same summary once there are too many contexts
 - [ ] D3, Lean: two stored tokens with the same value can be merged into one that carries both weights
