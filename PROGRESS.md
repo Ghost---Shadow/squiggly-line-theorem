@@ -20,7 +20,7 @@ priority on 25 Nov 2026. The
 <!-- burndown:start -->
 ![Burn-down chart: items still to do against the date, with the straight line to zero](docs/burndown.svg)
 
-**ETA 2027-01-01.** 293.0 items are left. The pace so far is 68 items per working day (137 items ticked on 2 working days), and the project is worked on 1 day a week, so that is 4.3 more working days. That is a short history, and the items are not of equal size, so treat it as a guess, not a promise. 6 more items were ticked in overtime, outside the working day. They lower the items left and are not counted in the pace. As of 2026-12-02. The blue line is read from git (every commit that changed this list); the dashed line is the straight line to zero at that pace. When items are added to the list the blue line goes up; such a step is not counted in the pace.
+**ETA 2026-12-31.** 288.0 items are left. The pace so far is 71 items per working day (142 items ticked on 2 working days), and the project is worked on 1 day a week, so that is 4.1 more working days. That is a short history, and the items are not of equal size, so treat it as a guess, not a promise. 6 more items were ticked in overtime, outside the working day. They lower the items left and are not counted in the pace. As of 2026-12-02. The blue line is read from git (every commit that changed this list); the dashed line is the straight line to zero at that pace. When items are added to the list the blue line goes up; such a step is not counted in the pace.
 <!-- burndown:end -->
 
 ## First priority since 2 Dec 2026: the egg carton model
@@ -74,12 +74,12 @@ runs and its prediction has a verdict.
 ### Long context (sections A to F)
 
 - [x] Long context: every recalled name of a method or paper checked against its source (27 of 33 confirmed, 5 corrected, 1 not found; the corrections are listed in docs/connections/long-context-sources.md and not yet applied to the proposal)
-- [ ] A1, Lean: an attention layer with relative scores gives the same outputs when every position is shifted
-- [ ] A2, Lean: with a penalty on distance, the far tokens together get a share that falls geometrically
+- [x] A1, Lean: an attention layer with relative scores gives the same outputs when every position is shifted
+- [x] A2, Lean: with a penalty on distance, the far tokens together get a share that falls geometrically
 - [ ] A3, Lean: stretched positions put every gap inside the trained range, and the price in slope for position codes
 - [ ] A3, Lean: only a slow clock needs the squeeze (a coverage statement)
-- [ ] B2, Lean: the reach of a stack of windows with doubling gaps
-- [ ] B3, Lean: with a global token, any two tokens are two layers apart
+- [x] B2, Lean: the reach of a stack of windows with doubling gaps
+- [x] B3, Lean: with a global token, any two tokens are two layers apart
 - [x] B4, Lean: dropping tokens with total share `p` moves the output by at most `p` times the range
 - [ ] B5, Lean: attention weights for keys of one length are an average of random waves
 - [x] C1, Lean: with a causal mask, tokens added later change no earlier output (the key-value cache)
@@ -89,7 +89,7 @@ runs and its prediction has a verdict.
 - [ ] D3, Lean: two stored tokens with the same value can be merged into one that carries both weights
 - [ ] E1, Lean: remembering across `n` steps needs gates within about `1 / n` of one
 - [ ] E2, Lean: the reach of a cache carried between segments
-- [ ] F1, Lean: a token repeated `k` times gets the share of one copy with `log k` added to its score
+- [x] F1, Lean: a token repeated `k` times gets the share of one copy with `log k` added to its score
 - [ ] Long context, chapter: positions that carry over (A1, A2, A3)
 - [ ] Long context, chapter: attending to less (B1 to B5)
 - [ ] Long context, chapter: keeping what was computed (C1, D3)
