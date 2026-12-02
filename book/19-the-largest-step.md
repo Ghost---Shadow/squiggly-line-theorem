@@ -51,6 +51,10 @@ flips because the factor is negative. On it the error swings for ever.
 Past it, after 3 steps the size is `8 × 1.5³ = 27`. The theorem below
 promises at least `8 × (1 + 3 × 0.5) = 20`. It holds.
 
+![Diagram of the example of this chapter, a schematic drawn by a script from the chapter's numbers. Three bowls for a direction of strength 10 with the error starting at 8: at learning rate 0.15 the steps hop across the bottom and land lower (8, −4, 2, −1), at 0.20, the edge 2 / 10, they land on the mirror point at the same height (8, −8, 8, −8), at 0.25 they land higher each time (8, −12, 18, −27).](figures/19-diagram-edge-hops.png)
+
+*Diagram of the table above, drawn from its numbers by `experiments/diagrams/draw_ch17_to_24.py`; it is a schematic, and the bowl is drawn as the square of the error. Look at how high each landing point sits: below the edge each hop lands lower, on the edge at the same height, past it higher.*
+
 **Measured**, on a model with strengths 1.03 to 17.28 whose edge is
 `2 / strongest = 0.1158`. Half the limit, the limit and 1.05 times the limit
 start from the same error. The size of the error is on a log scale.

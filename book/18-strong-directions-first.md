@@ -51,6 +51,10 @@ After 10 steps the share of error left is:
 After 200 steps the weak direction has `0.995^200`, about 0.37 left. One
 clock has run, and about two thirds of the error has gone.
 
+![Diagram of the example of this chapter, a schematic drawn by a script from the chapter's numbers. Left: the error split into a strong and a weak part, both taken as 1 at the start (illustrative), moving from (1, 1) in steps; the strong part falls to 0.001 by step 10 while the weak part is 0.951, and the weak part reaches 0.37 only at step 200. Right: bars of the share left after 10 and 200 steps for strengths 5 and 0.05.](figures/18-diagram-two-clocks.png)
+
+*Diagram of the example above, drawn from its numbers by `experiments/diagrams/draw_ch17_to_24.py`; it is a schematic, and the start error of 1 in each direction is illustrative, because the chapter gives none. On the left, look at the path: it runs left along the strong direction first and only then down the weak one. On the right, look at the purple bars: the weak direction is still at 0.951 when the strong one is gone.*
+
 ## The statement
 
 ```lean
