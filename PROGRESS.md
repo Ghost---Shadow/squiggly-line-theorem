@@ -10,7 +10,9 @@ today, and the work planned for the existing book in
 [the current plan](book/proposals/proposal-20261117.md). New projects in that
 plan are not counted, except the egg carton model, which the author made a
 priority on 24 Nov 2026, and the search tool, which the author made the first
-priority on 25 Nov 2026. To change the bar, tick an item here and run
+priority on 25 Nov 2026. The
+[proposal of 1 Dec 2026](book/proposals/proposal-20261201.md) is counted since
+2 Dec 2026, when the author asked for its items here. To change the bar, tick an item here and run
 [`scripts/readme_progress.py`](scripts/readme_progress.py).
 
 ## Burn-down
@@ -18,8 +20,98 @@ priority on 25 Nov 2026. To change the bar, tick an item here and run
 <!-- burndown:start -->
 ![Burn-down chart: items still to do against the date, with the straight line to zero](docs/burndown.svg)
 
-**ETA 2026-12-29.** 263.0 items are left. The pace so far is 54 items per working day (109 items ticked on 2 working days), and the project is worked on 1 day a week, so that is 4.8 more working days. That is a short history, and the items are not of equal size, so treat it as a guess, not a promise. 6 more items were ticked in overtime, outside the working day. They lower the items left and are not counted in the pace. As of 2026-11-25. The blue line is read from git (every commit that changed this list); the dashed line is the straight line to zero at that pace. When items are added to the list the blue line goes up; such a step is not counted in the pace.
+**ETA 2027-01-13.** 322.0 items are left. The pace so far is 54 items per working day (109 items ticked on 2 working days), and the project is worked on 1 day a week, so that is 5.9 more working days. That is a short history, and the items are not of equal size, so treat it as a guess, not a promise. 6 more items were ticked in overtime, outside the working day. They lower the items left and are not counted in the pace. As of 2026-12-02. The blue line is read from git (every commit that changed this list); the dashed line is the straight line to zero at that pace. When items are added to the list the blue line goes up; such a step is not counted in the pace.
 <!-- burndown:end -->
+
+## First priority since 2 Dec 2026: rubber discs as a trainable plate
+
+Set by the author on 2 Dec 2026, ahead of everything else. A squeezed rubber
+disc between polarizers is a wave plate whose setting is a pressure. The plan
+is in [the proposal of 1 Dec 2026](book/proposals/proposal-20261201.md), under
+"Priority: rubber discs". A run on the graphics card waits for the author's
+clearance.
+
+- [ ] Rubber disc: a page on how one disc works, with the proofs in plain English
+- [ ] Rubber disc, Lean: a disc keeps all the light, and a relaxed disc changes nothing
+- [ ] Rubber disc, Lean: the light a disc passes between crossed polarizers
+- [ ] Rubber disc, Lean: a disc squeezed on the diagonal copies any polarizer plate, and passes up to four times the light
+- [ ] Rubber disc, Lean: the fringes wrap, and a squeeze across is a negative squeeze
+- [ ] Rubber disc: a disc layer in `experiments/optics/optics.py`, with a test against the Lean formulas
+- [ ] Rubber disc: discs that do not touch trained on MNIST, and the prediction has a verdict
+- [ ] Rubber disc: discs that touch (force chains) in the simulation
+- [ ] Rubber disc: discs that touch trained on MNIST, and the prediction has a verdict
+- [ ] Rubber disc: a figure, and the comparison with the printed plate written up
+- [ ] Rubber disc: a place in the book (a section of chapter 12 or its own chapter; the author's call)
+
+## The proposal of 1 Dec 2026
+
+Added on 2 Dec 2026 at the author's word. Each item points to a section of
+[the proposal](book/proposals/proposal-20261201.md). A proof item is done when
+it is in `lean/SquigglyLine/` and CI checks it. A notebook item is done when it
+runs and its prediction has a verdict.
+
+### Long context (sections A to F)
+
+- [ ] Long context: every recalled name of a method or paper checked against its source
+- [ ] A1, Lean: an attention layer with relative scores gives the same outputs when every position is shifted
+- [ ] A2, Lean: with a penalty on distance, the far tokens together get a share that falls geometrically
+- [ ] A3, Lean: stretched positions put every gap inside the trained range, and the price in slope for position codes
+- [ ] A3, Lean: only a slow clock needs the squeeze (a coverage statement)
+- [ ] B2, Lean: the reach of a stack of windows with doubling gaps
+- [ ] B3, Lean: with a global token, any two tokens are two layers apart
+- [ ] B4, Lean: dropping tokens with total share `p` moves the output by at most `p` times the range
+- [ ] B5, Lean: attention weights for keys of one length are an average of random waves
+- [ ] C1, Lean: with a causal mask, tokens added later change no earlier output (the key-value cache)
+- [ ] D1, Lean: reading only the retrieved passages differs by at most the dropped share times the range
+- [ ] D2, Lean: a summary loses nothing when the answer depends only on what it keeps
+- [ ] D2, Lean: a summary of fixed size gives two contexts the same summary once there are too many contexts
+- [ ] D3, Lean: two stored tokens with the same value can be merged into one that carries both weights
+- [ ] E1, Lean: remembering across `n` steps needs gates within about `1 / n` of one
+- [ ] E2, Lean: the reach of a cache carried between segments
+- [ ] F1, Lean: a token repeated `k` times gets the share of one copy with `log k` added to its score
+- [ ] Long context, chapter: positions that carry over (A1, A2, A3)
+- [ ] Long context, chapter: attending to less (B1 to B5)
+- [ ] Long context, chapter: keeping what was computed (C1, D3)
+- [ ] Long context, chapter: putting less in (D1, D2)
+- [ ] Long context, chapter: a state instead of a context (E1, E2)
+- [ ] Long context, chapter: the prompt (F1, F2)
+
+### SwiGLU (section G)
+
+- [ ] G1, Lean: one gated unit computes `x_i * x_j`, the parity of two bits
+- [ ] G1, Lean: the number of ReLU units that `x * y` needs grows as the allowed error falls
+- [ ] G1, Lean: close to zero the swish is half its input plus a small square term
+- [ ] G1, Lean: the slope of a product on a box
+- [ ] G2, Lean: the slope of the swish lies between about -0.1 and 1.1
+- [ ] G4 step 1, Lean: the most squiggles per parameter for a ReLU, a bilinear and a SwiGLU layer
+- [ ] G4 step 2, Lean: the fewest parameters each layer needs for a target with `k` squiggles
+- [ ] G4 step 3, Lean: the sandwich for the two layers side by side, and where the trade turns
+- [ ] G4: a notebook, with the prediction written before the run
+- [ ] SwiGLU: a place in the book
+
+### Fourier series and fractals (section I)
+
+- [ ] I, Lean: the slope of a sum of `N` waves is at most the sum of amplitude times frequency
+- [ ] I, Lean: the series has finite slope when `r * s < 1`, and a bound that grows as `(r * s)^N` otherwise
+- [ ] I, Lean: a lower bound on crossings for a lacunary sum, and the kinks a ReLU network then needs
+- [ ] I: a notebook, with the prediction written before the run
+- [ ] I: a place in the book
+
+### The heat equation (section J)
+
+- [ ] J, Lean: a wave under heat has slope at most `1 / sqrt(2 e t)` times its amplitude
+- [ ] J, Lean: after time `t` a curve bounded by `M` has slope at most `M / sqrt(pi t)`
+- [ ] J, Lean: heat moves a curve of slope `L` by at most `L sqrt(4 t / pi)`
+- [ ] J, Lean: the sandwich after heat as a function of `t`, and the best `t`
+- [ ] J, Lean: noise on the input is heat, beyond lines
+- [ ] J: a notebook, with the prediction written before the run
+- [ ] J: a place in the book
+
+### A Bibliography in every chapter
+
+- [ ] Bibliography: `book/WRITING.md` says to cite from `references.bib`, and to add an entry only after checking it
+- [ ] Bibliography: a check script, run with the book check on each push
+- [ ] Bibliography: a Bibliography section in every chapter (0 of 51)
 
 ## Priority 1: a search tool over the theorems
 
