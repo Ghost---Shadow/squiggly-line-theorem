@@ -10,7 +10,7 @@ its authors, title and year are right. The second is that what this
 repository says the paper shows was read in the paper itself. Until the
 second is done, the claim is marked **recalled** where it is made.
 
-There are 23 entries. Chapters that cite a paper not yet listed here
+There are 38 entries. Chapters that cite a paper not yet listed here
 name it in the text, marked **recalled**.
 
 #### belkin2019reconciling
@@ -19,11 +19,23 @@ Mikhail Belkin, Daniel Hsu, Siyuan Ma and Soumik Mandal (2019). *Reconciling mod
 
 Authors, title and year checked against the publisher or arXiv on 2026-11-11. What this repository says about it is **recalled**, not yet read in the paper.
 
+#### bolya2023tome
+
+Daniel Bolya, Cheng-Yang Fu, Xiaoliang Dai, Peizhao Zhang, Christoph Feichtenhofer and Judy Hoffman (2023). *Token Merging: Your ViT But Faster*. [arXiv:2210.09461](https://arxiv.org/abs/2210.09461).
+
+Authors, title and year checked against the publisher or arXiv on 2026-12-02. What this repository says about it is **recalled**, not yet read in the paper.
+
 #### bubeck2021universal
 
 Sébastien Bubeck and Mark Sellke (2021). *A Universal Law of Robustness via Isoperimetry*. Advances in Neural Information Processing Systems. [arXiv:2105.12806](https://arxiv.org/abs/2105.12806).
 
 Authors, title and year checked against the publisher or arXiv on 2026-11-11. What this repository says about it is **recalled**, not yet read in the paper.
+
+#### chen2023positional
+
+Shouyuan Chen, Sherman Wong, Liangjian Chen and Yuandong Tian (2023). *Extending Context Window of Large Language Models via Positional Interpolation*. [arXiv:2306.15595](https://arxiv.org/abs/2306.15595).
+
+Authors, title and year checked against the publisher or arXiv on 2026-12-02. What this repository says about it is **recalled**, not yet read in the paper.
 
 #### chiang2023loss
 
@@ -31,11 +43,23 @@ Ping-yeh Chiang, Renkun Ni, David Yu Miller, Arpit Bansal, Jonas Geiping, Micah 
 
 Authors, title and year checked against the publisher or arXiv on 2026-11-11. What this repository says about it is **recalled**, not yet read in the paper.
 
+#### child2019sparse
+
+Rewon Child, Scott Gray, Alec Radford and Ilya Sutskever (2019). *Generating Long Sequences with Sparse Transformers*. [arXiv:1904.10509](https://arxiv.org/abs/1904.10509).
+
+Authors, title and year checked against the publisher or arXiv on 2026-12-02. What this repository says about it is **recalled**, not yet read in the paper.
+
 #### chizat2019lazy
 
 Lénaïc Chizat, Edouard Oyallon and Francis Bach (2019). *On Lazy Training in Differentiable Programming*. Advances in Neural Information Processing Systems. [arXiv:1812.07956](https://arxiv.org/abs/1812.07956).
 
 Authors, title and year checked against the publisher or arXiv on 2026-11-11. What this repository says about it is **recalled**, not yet read in the paper.
+
+#### choromanski2021performers
+
+Krzysztof Choromanski, Valerii Likhosherstov, David Dohan, Xingyou Song, Andreea Gane, Tamas Sarlos, Peter Hawkins, Jared Davis, Afroz Mohiuddin, Lukasz Kaiser, David Belanger, Lucy Colwell and Adrian Weller (2021). *Rethinking Attention with Performers*. International Conference on Learning Representations. [arXiv:2009.14794;](https://arxiv.org/abs/2009.14794;).
+
+Authors, title and year checked against the publisher or arXiv on 2026-12-02. What this repository says about it is **recalled**, not yet read in the paper.
 
 #### demoura2021lean4
 
@@ -54,6 +78,12 @@ Authors, title and year checked against the publisher or arXiv on 2026-11-11. Wh
 Jonathan Frankle and Michael Carbin (2019). *The Lottery Ticket Hypothesis: Finding Sparse, Trainable Neural Networks*. International Conference on Learning Representations. [arXiv:1803.03635](https://arxiv.org/abs/1803.03635).
 
 Authors, title and year checked against the publisher or arXiv on 2026-11-11. What this repository says about it is **recalled**, not yet read in the paper.
+
+#### gim2024promptcache
+
+In Gim, Guojun Chen, Seung-seob Lee, Nikhil Sarda, Anurag Khandelwal and Lin Zhong (2024). *Prompt Cache: Modular Attention Reuse for Low-Latency Inference*. Conference on Machine Learning and Systems (MLSys). [arXiv:2311.04934](https://arxiv.org/abs/2311.04934).
+
+Authors, title and year checked against the publisher or arXiv on 2026-12-02. What this repository says about it is **recalled**, not yet read in the paper.
 
 #### glorot2010understanding
 
@@ -103,11 +133,29 @@ Brett W. Larsen, Stanislav Fort, Nic Becker and Surya Ganguli (2022). *How many 
 
 Authors, title and year checked against the publisher or arXiv on 2026-11-11. What this repository says about it is **recalled**, not yet read in the paper.
 
+#### leviathan2025repetition
+
+Yaniv Leviathan, Matan Kalman and Yossi Matias (2025). *Prompt Repetition Improves Non-Reasoning LLMs*. [arXiv:2512.14982](https://arxiv.org/abs/2512.14982).
+
+Authors, title and year checked against the publisher or arXiv on 2026-12-02. What this repository says about it is **recalled**, not yet read in the paper.
+
+#### lewis2020rag
+
+Patrick Lewis, Ethan Perez, Aleksandra Piktus, Fabio Petroni, Vladimir Karpukhin, Naman Goyal, Heinrich Küttler, Mike Lewis, Wen-tau Yih, Tim Rocktäschel, Sebastian Riedel and Douwe Kiela (2020). *Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks*. Advances in Neural Information Processing Systems. [arXiv:2005.11401](https://arxiv.org/abs/2005.11401).
+
+Authors, title and year checked against the publisher or arXiv on 2026-12-02. What this repository says about it is **recalled**, not yet read in the paper.
+
 #### lieb2001analysis
 
 Elliott H. Lieb and Michael Loss (2001). *Analysis*. American Mathematical Society.
 
 Authors, title and year checked against the publisher or arXiv on 2026-11-11. What this repository says about it is **recalled**, not yet read in the paper.
+
+#### liu2024lost
+
+Nelson F. Liu, Kevin Lin, John Hewitt, Ashwin Paranjape, Michele Bevilacqua, Fabio Petroni and Percy Liang (2024). *Lost in the Middle: How Language Models Use Long Contexts*. Transactions of the Association for Computational Linguistics. [arXiv:2307.03172](https://arxiv.org/abs/2307.03172).
+
+Authors, title and year checked against the publisher or arXiv on 2026-12-02. What this repository says about it is **recalled**, not yet read in the paper.
 
 #### martinelli2026escape
 
@@ -127,6 +175,24 @@ Preetum Nakkiran, Gal Kaplun, Yamini Bansal, Tristan Yang, Boaz Barak and Ilya S
 
 Authors, title and year checked against the publisher or arXiv on 2026-11-11. What this repository says about it is **recalled**, not yet read in the paper.
 
+#### peng2023yarn
+
+Bowen Peng, Jeffrey Quesnelle, Honglu Fan and Enrico Shippole (2023). *YaRN: Efficient Context Window Extension of Large Language Models*. [arXiv:2309.00071](https://arxiv.org/abs/2309.00071).
+
+Authors, title and year checked against the publisher or arXiv on 2026-12-02. What this repository says about it is **recalled**, not yet read in the paper.
+
+#### press2021alibi
+
+Ofir Press, Noah A. Smith and Mike Lewis (2021). *Train Short, Test Long: Attention with Linear Biases Enables Input Length Extrapolation*. [arXiv:2108.12409](https://arxiv.org/abs/2108.12409).
+
+Authors, title and year checked against the publisher or arXiv on 2026-12-02. What this repository says about it is **recalled**, not yet read in the paper.
+
+#### raffel2019t5
+
+Colin Raffel, Noam Shazeer, Adam Roberts, Katherine Lee, Sharan Narang, Michael Matena, Yanqi Zhou, Wei Li and Peter J. Liu (2019). *Exploring the Limits of Transfer Learning with a Unified Text-to-Text Transformer*. [arXiv:1910.10683;](https://arxiv.org/abs/1910.10683;).
+
+Authors, title and year checked against the publisher or arXiv on 2026-12-02. What this repository says about it is **recalled**, not yet read in the paper.
+
 #### raghu2017expressive
 
 Maithra Raghu, Ben Poole, Jon Kleinberg, Surya Ganguli and Jascha Sohl-Dickstein (2017). *On the Expressive Power of Deep Neural Networks*. Proceedings of the 34th International Conference on Machine Learning. [arXiv:1606.05336](https://arxiv.org/abs/1606.05336).
@@ -145,10 +211,34 @@ Carl Edward Rasmussen and Christopher K. I. Williams (2006). *Gaussian Processes
 
 Authors, title and year checked against the publisher or arXiv on 2026-11-11. What this repository says about it is **recalled**, not yet read in the paper.
 
+#### su2021roformer
+
+Jianlin Su, Yu Lu, Shengfeng Pan, Ahmed Murtadha, Bo Wen and Yunfeng Liu (2021). *RoFormer: Enhanced Transformer with Rotary Position Embedding*. [arXiv:2104.09864](https://arxiv.org/abs/2104.09864).
+
+Authors, title and year checked against the publisher or arXiv on 2026-12-02. What this repository says about it is **recalled**, not yet read in the paper.
+
 #### mathlib2020
 
 The mathlib Community (2020). *The Lean Mathematical Library*. Proceedings of the 9th ACM SIGPLAN International Conference on Certified Programs and Proofs (CPP 2020). [doi:10.1145/3372885.3373824](https://doi.org/10.1145/3372885.3373824).
 
 Authors, title and year checked against the publisher or arXiv on 2026-11-11. What this repository says about it is **recalled**, not yet read in the paper.
+
+#### vandenoord2016wavenet
+
+Aaron van den Oord, Sander Dieleman, Heiga Zen, Karen Simonyan, Oriol Vinyals, Alex Graves, Nal Kalchbrenner, Andrew Senior and Koray Kavukcuoglu (2016). *WaveNet: A Generative Model for Raw Audio*. [arXiv:1609.03499](https://arxiv.org/abs/1609.03499).
+
+Authors, title and year checked against the publisher or arXiv on 2026-12-02. What this repository says about it is **recalled**, not yet read in the paper.
+
+#### zaheer2020bigbird
+
+Manzil Zaheer, Guru Guruganesh, Avinava Dubey, Joshua Ainslie, Chris Alberti, Santiago Ontanon, Philip Pham, Anirudh Ravula, Qifan Wang, Li Yang and Amr Ahmed (2020). *Big Bird: Transformers for Longer Sequences*. Advances in Neural Information Processing Systems. [arXiv:2007.14062](https://arxiv.org/abs/2007.14062).
+
+Authors, title and year checked against the publisher or arXiv on 2026-12-02. What this repository says about it is **recalled**, not yet read in the paper.
+
+#### zhao2019explicit
+
+Guangxiang Zhao, Junyang Lin, Zhiyuan Zhang, Xuancheng Ren, Qi Su and Xu Sun (2019). *Explicit Sparse Transformer: Concentrated Attention Through Explicit Selection*. [arXiv:1912.11637](https://arxiv.org/abs/1912.11637).
+
+Authors, title and year checked against the publisher or arXiv on 2026-12-02. What this repository says about it is **recalled**, not yet read in the paper.
 
 Previous: [Glossary](glossary.md) · Next: [How to cite this book](how-to-cite.md)

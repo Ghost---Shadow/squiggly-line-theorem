@@ -291,7 +291,7 @@ poor models. They use positive random features (called FAVOR+). The Lean
 statement is only the mathematical joining of the bump kernel (chapter 11) and
 the softmax of one length of keys. It says nothing about the Performer's
 features, their error or their cost (**recalled**: Choromanski and others
-2021, section 2.3, from the source check).
+2021, section 2.3, from the source check [@choromanski2021performers]).
 
 ## Why it is true
 
@@ -345,13 +345,13 @@ Longformer counts its window on both sides, so its receptive field is `layer_cou
 × window` (**recalled**, from the source check). Say which convention you mean,
 as the numbers differ by one. **Doubling gaps.** The reach grows by a factor of
 2 for each layer, against one fixed step for the plain window. The schedule 1,
-2, 4, up to 512 is WaveNet's (**recalled**: van den Oord and others 2016). The
+2, 4, up to 512 is WaveNet's (**recalled**: van den Oord and others 2016 [@vandenoord2016wavenet]). The
 dilated window of Longformer uses one fixed gap, and its reach grows by a fixed
 amount per layer, so it is not what is proved here. **Global tokens.** The
 Lean puts any two positions two layers apart, whatever the length, which is the
 star graph that the Big Bird authors use in their argument (**recalled**:
-Zaheer and others 2020). **Top-k.** Zhao and others keep the `k` largest scores
-in each row (**recalled**: Explicit Sparse Transformer, 2019), which drops
+Zaheer and others 2020 [@zaheer2020bigbird]). **Top-k.** Zhao and others keep the `k` largest scores
+in each row (**recalled**: Explicit Sparse Transformer, 2019 [@zhao2019explicit]), which drops
 tokens by score, and the dropped-share bound is about that case. Sparse
 patterns that drop tokens by position, such as sliding windows, the patterns of
 Child and others 2019 (**recalled**) and the global tokens above, are covered
@@ -495,5 +495,12 @@ below it. For the weights, the bumps are `exp(-1 / 4)` = 0.7788 and `exp(-9 /
 `attention_weight_is_the_average_of_random_waves_of_the_distance_over_their_total`.
 They are the same as in the example, because only the gap of the exponents,
 `(9 - 1) / 4` = 2, matters.
+
+## Bibliography
+
+- [@choromanski2021performers]
+- [@vandenoord2016wavenet]
+- [@zaheer2020bigbird]
+- [@zhao2019explicit]
 
 Previous: [54. Positions that carry over](54-positions-that-carry-over.md) · Next: [56. Keeping what was computed](56-keeping-what-was-computed.md)
