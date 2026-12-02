@@ -214,7 +214,7 @@ tests nor bears on the conjecture. Kept. Its closing "Observed flock behaviors"
 lines are hardcoded like the other `KEY FINDINGS` blocks, but they make no
 claim about the conjecture.
 
-## 9. `experiments/scripts_moved/rnn_snake.ipynb`, `transformer_snake.py`
+## 9. `experiments/scripts_moved/rnn_snake.ipynb`, `experiments/scripts_moved/transformer_snake.ipynb`
 
 Both run clean. Neither tests the conjecture — they plot hidden-state
 trajectories of untrained random networks through PCA and time axes. They are
