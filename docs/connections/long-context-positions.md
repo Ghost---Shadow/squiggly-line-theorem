@@ -174,7 +174,8 @@ The average of `cos(w . v)` over the standard bell curve is `exp(-|v|^2 / 2)`, t
 characteristic function of the standard bell curve (Mathlib: charFun_stdGaussian). With the scale
 `1 / sqrt(T)` this is `exp(-distance^2 / (2 T))` again, and the first statement's argument finishes.
 
-**Lean:** `attention_weight_is_the_average_of_random_query_and_key_waves_over_their_total`.
+**Lean:** `attention_weight_is_the_average_of_random_query_and_key_waves_over_their_total`, with
+`average_cosine_of_a_random_direction_is_a_bump` (the average of `cos(w . v)` is `exp(-|v|^2 / 2)`).
 
 **What is not shown.**
 - **Not the Performer.** See above. Positive features (FAVOR+) are a different construction, with
