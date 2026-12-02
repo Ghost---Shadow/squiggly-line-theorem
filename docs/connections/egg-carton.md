@@ -89,17 +89,45 @@ for any model of bounded slope, applied with the bound above.
 
 **Lean:** `egg_carton_pays_the_slope_tax`.
 
-## Closer: not proved
+## Closer
 
 For the sine, "closer" says the sine takes every value of its band within half a wave of every
-input. For one egg-carton term the same argument works twice: move up until the wave up is at
-its top, then move across until the wave across gives the value. For a sum of many terms it is
-not clear which band the surface covers, or within what reach, because the terms need not reach
-their tops at the same place. This part is open, and with it the egg carton's squiggly line
-theorem as one statement.
+input. Two parts of it carry over to the surface; the third does not yet.
+
+### Squeezing divides the reach (proved)
+
+**Statement.** If one draw of the egg carton takes every value of a band within some reach of
+every input, the same draw squeezed by a positive factor does so within the reach divided by
+the factor.
+
+**Why.** A squeeze is a change of scale of the plane. Squeezing by `s` moves every point of the
+plane `s` times closer to every other, so a hit at distance `r` becomes a hit at distance `r / s`.
+It is the library's squeeze theorem for any normed input space, used on the plane (with the
+larger of the two coordinate distances), together with the fact that a squeeze multiplies every
+frequency.
+
+**Lean:** `squeezed_egg_carton_covers_its_band_within_a_shorter_reach`.
+
+### One term covers its band (proved)
+
+**Statement.** With one term, every draw takes every value in `[-|amplitude|, |amplitude|]`
+within the larger of a half wave across and a half wave up of every input.
+
+**Why.** Move up until the wave up is at its top (value 1); that costs at most a half wave up.
+Now the term is the amplitude times the wave across, so move across until the wave across gives
+the label, which costs at most a half wave across. The two moves are in different coordinates,
+so the distance (the larger of the two) is at most the larger of the two costs.
+
+**Lean:** `one_term_egg_carton_covers_its_band_within_half_a_wave`.
+
+### Many terms (open)
+
+For a sum of many terms it is not clear which band the surface covers, or within what reach,
+because the terms need not reach their tops at the same place. This part is open, and with it the
+egg carton's squiggly line theorem as one statement.
 
 ## How this meets the squiggly line
 
 The egg carton is the squiggly line with a second input. Two of the theorem's three parts carry
 over unchanged: squeezing makes it steeper by the factor and leaves every one-point distribution
-as it was. The third, "closer", is where a surface differs from a line.
+as it was. The third, "closer", carries over for one term and under a squeeze; for many terms it is where a surface differs from a line.

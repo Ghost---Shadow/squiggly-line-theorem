@@ -374,6 +374,7 @@ SquigglyLine.one_plate_cannot_steer_a_glowing_point: Classical.choice, Quot.soun
 SquigglyLine.one_plate_keeps_at_most_two_half_plates: Classical.choice, Quot.sound, propext
 SquigglyLine.one_plate_only_dims_a_glowing_point: Classical.choice, Quot.sound, propext
 SquigglyLine.one_step_shrinks_one_direction: Classical.choice, Quot.sound, propext
+SquigglyLine.one_term_egg_carton_covers_its_band_within_half_a_wave: Classical.choice, Quot.sound, propext
 SquigglyLine.one_training_point_has_tight_features: Classical.choice, Quot.sound, propext
 SquigglyLine.one_unit_per_crossing_less_one: Classical.choice, Quot.sound, propext
 SquigglyLine.one_unit_per_turn: Classical.choice, Quot.sound, propext
@@ -527,6 +528,7 @@ SquigglyLine.squared_length_of_a_sum_is_the_sum_of_overlaps: Classical.choice, Q
 SquigglyLine.squared_length_of_sum_of_evenly_spread_arrows: Classical.choice, Quot.sound, propext
 SquigglyLine.squared_output_as_sum_over_pairs: Classical.choice, Quot.sound, propext
 SquigglyLine.squeeze_across_is_a_negative_squeeze: Classical.choice, Quot.sound, propext
+SquigglyLine.squeezed_egg_carton_covers_its_band_within_a_shorter_reach: Classical.choice, Quot.sound, propext
 SquigglyLine.squeezing_an_egg_carton_changes_no_one_point_distribution: Classical.choice, Quot.sound, propext
 SquigglyLine.squeezing_an_egg_carton_scales_its_frequencies: Classical.choice, Quot.sound, propext
 SquigglyLine.squeezing_does_not_change_the_marginals: Classical.choice, Quot.sound, propext

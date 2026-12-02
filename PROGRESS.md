@@ -36,7 +36,7 @@ The plan is in
 - [x] Egg carton: the draft moved into `lean/SquigglyLine/`, so CI checks it
 - [ ] Egg carton: theorem names as sentences, and the readable-style pass
 - [x] Egg carton, no better: squeezing changes no one-point marginal
-- [ ] Egg carton, closer: it covers its band within a reach
+- [ ] Egg carton, closer: it covers its band within a reach (1 of 2: a squeeze divides the reach, and one term covers its band; many terms are open)
 - [x] Egg carton, steeper: its slope limit, and with it the sandwich
 - [ ] Egg carton: the squiggly line theorem for it, as one statement
 - [ ] Egg carton: a notebook, with predictions written before the run
