@@ -34,6 +34,7 @@ What is proved, in the three parts of the squiggly line theorem:
 | `MAKE_RANDOM_EGG_CARTON`       | the sum with uniformly random phases           |
 | `GET_EGG_CARTON_BASE`          | the sum with only the phases left              |
 -/
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 import Mathlib.Analysis.Fourier.AddCircle
 import SquigglyLine.Theorem.RandomPhase
 import SquigglyLine.Theorem.Compression
