@@ -6,7 +6,7 @@ Run this before trusting any number in the older scripts or in main.tex.
 
 Three defects, all reproduced below.
 
-1. utils.measure_coverage / more_effects.measure_scaling_vs_dimension
+1. utils.measure_coverage / experiments/scripts_moved/more_effects.ipynb (measure_scaling_vs_dimension)
    ------------------------------------------------------------------
    The line labelled "simplified" reads:
 

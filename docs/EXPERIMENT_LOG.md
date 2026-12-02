@@ -21,12 +21,12 @@ result in this repository.
 
 | script | printed conclusion | what the run produced |
 |---|---|---|
-| `more_effects.py` | "Training reduces distance to test points, confirming the conjecture" | distance rose from 0.752 to 0.790 (−5.0% "reduction") |
-| `quantum.py` | "Quantum networks show exponential advantage" | advantage = 1.00x at every qubit count, every dimension |
+| `experiments/scripts_moved/more_effects.ipynb` | "Training reduces distance to test points, confirming the conjecture" | distance rose from 0.752 to 0.790 (−5.0% "reduction") |
+| `experiments/scripts_moved/quantum.ipynb` | "Quantum networks show exponential advantage" | advantage = 1.00x at every qubit count, every dimension |
 | `experiments/scripts_moved/relu_chain.ipynb` | "When all ReLUs fire positive, network = linear polynomial" | 87.5% fire in layer 2; discrepancy 2.54, not ~0 |
 
 *Follow-up:* these blocks have since been deleted from `experiments/scripts_moved/relu_chain.ipynb`,
-`more_effects.py`, `quantum.py` and `experiments/scripts_moved/hilbert.ipynb` (`experiments/scripts_moved/coverage_measure.ipynb` never
+`experiments/scripts_moved/more_effects.ipynb`, `experiments/scripts_moved/quantum.ipynb` and `experiments/scripts_moved/hilbert.ipynb` (`experiments/scripts_moved/coverage_measure.ipynb` never
 had one). The raw output below predates that change.
 
 ---
@@ -92,7 +92,7 @@ Width 40: Geometric distance = 0.974
 No trend with width. The one honest measurement already in this repository was
 returning a null result the whole time. It was never plotted or discussed.
 
-## 4. `more_effects.py`
+## 4. `experiments/scripts_moved/more_effects.ipynb`
 
 Runs. This is where the "apparent dimension independence" in the old README came
 from:
@@ -160,7 +160,7 @@ A curve with 2.5× the path length buys a 2% distance change that does not reach
 significance, and *loses* on coverage ratio. The script prints
 "Hilbert initialization CONFIRMS better spatial coverage!".
 
-## 7. `quantum.py`
+## 7. `experiments/scripts_moved/quantum.ipynb`
 
 **Fails on numpy ≥ 2.0**: `np.trapz` was removed. Patched locally to
 `np.trapezoid` to obtain a run. (The same one-line fix has been applied in the
@@ -220,7 +220,7 @@ Both run clean. Neither tests the conjecture — they plot hidden-state
 trajectories of untrained random networks through PCA and time axes. They are
 illustrations of the metaphor, not measurements of it. No numbers to update.
 
-## 10. `wind_tunnel.py`
+## 10. `experiments/scripts_moved/wind_tunnel.ipynb`
 
 Pure illustration, no experimental content.
 
@@ -309,7 +309,7 @@ NULL MODEL: straight line stretched to identical arc length
 
 All three conclusions stand, and the effect is larger than first reported.
 
-### B. `saturation_scaling.py`
+### B. `experiments/scripts_moved/saturation_scaling.ipynb`
 
 Tests the prediction that the knee sits at `w* ∝ n`. Runs in ≈4 min.
 

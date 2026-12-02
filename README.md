@@ -468,7 +468,7 @@ The nearest-point distance falls by a factor of 30. The vertical error does not
 move. The distance stops falling at 0.0169 only because this sine sweeps the
 band `|y| ≤ 0.816` and some points lie outside it. With an amplitude that
 covers the data there is no floor, and the distance follows
-`0.2974 / frequency` ([`scripts/saturation_scaling.py`](scripts/saturation_scaling.py);
+`0.2974 / frequency` ([`experiments/scripts_moved/saturation_scaling.ipynb`](experiments/scripts_moved/saturation_scaling.ipynb);
 the constant is `(2 − 8/π²) / 4`, derived in `docs/RESOLUTION.md` §6).
 
 ![Nearest-point distance against frequency for two amplitudes. With the narrow band the curve levels off at the floor. With the band that covers the data it keeps falling along the closed form.](graphs/readme_floor.png)
@@ -674,7 +674,7 @@ pip install -r requirements.txt
 cd scripts
 
 python frequency_isolation.py    # the main experiment, ~10 s
-python saturation_scaling.py     # what sets the floor, several minutes
+jupyter nbconvert --to notebook --execute --inplace ../experiments/scripts_moved/saturation_scaling.ipynb   # what sets the floor, several minutes
 python initial_mse.py            # random networks at five widths, ~1 min
 python audit_legacy_metrics.py   # reproduces the defects listed below
 python readme_figures.py         # redraws the figures on this page, ~2 min
