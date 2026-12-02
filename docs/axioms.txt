@@ -134,6 +134,9 @@ SquigglyLine.dimple_does_not_move_along_the_manifold: Classical.choice, Quot.sou
 SquigglyLine.dimpled_model_on_the_manifold_equals_profile: Classical.choice, Quot.sound, propext
 SquigglyLine.dimpled_model_slope_is_at_most_profile_slope_plus_dimple_slope: Classical.choice, Quot.sound, propext
 SquigglyLine.direction_of_zero_strength_is_never_learned: Classical.choice, Quot.sound, propext
+SquigglyLine.disc_between_crossed_polarizers: Classical.choice, Quot.sound, propext
+SquigglyLine.disc_keeps_all_the_light: Classical.choice, Quot.sound, propext
+SquigglyLine.disc_on_horizontal_light: Classical.choice, Quot.sound, propext
 SquigglyLine.distance_between_data_points_is_by_pythagoras: Classical.choice, Quot.sound, propext
 SquigglyLine.distance_falls_at_rate_one_toward_the_nearest_point: Classical.choice, Quot.sound, propext
 SquigglyLine.distance_field_changes_at_most_by_the_distance_moved: Classical.choice, Quot.sound, propext
@@ -244,6 +247,7 @@ SquigglyLine.guidance_moves_along_the_prompt_direction: Classical.choice, Quot.s
 SquigglyLine.guided_step_is_longer_by_one_plus_strength: Classical.choice, Quot.sound, propext
 SquigglyLine.half_of_all_functions_change_at_any_flip: Classical.choice, Quot.sound, propext
 SquigglyLine.half_turn_in_many_steps_keeps_almost_everything: Classical.choice, Quot.sound, propext
+SquigglyLine.half_wave_disc_is_twice_a_polarizer_plate: Classical.choice, Quot.sound, propext
 SquigglyLine.halfway_to_the_mirror_image_everything_is_lost: Classical.choice, Quot.sound, propext
 SquigglyLine.hard_step_sends_no_gradient_back: Classical.choice, Quot.sound, propext
 SquigglyLine.he_gain: Classical.choice, Quot.sound, propext
@@ -420,6 +424,7 @@ SquigglyLine.random_phase_sine_is_the_usual_sine: Classical.choice, Quot.sound, 
 SquigglyLine.ratio_of_prime_logs_is_irrational: Classical.choice, Quot.sound, propext
 SquigglyLine.reassigning_points_does_not_raise_the_cost: Classical.choice, Quot.sound, propext
 SquigglyLine.relative_bias_does_not_change_under_a_shift: Classical.choice, Quot.sound, propext
+SquigglyLine.relaxed_disc_changes_nothing: Classical.choice, Quot.sound, propext
 SquigglyLine.relu_is_a_projection_onto_the_quadrant: Classical.choice, Quot.sound, propext
 SquigglyLine.relu_moves_to_the_nearest_number_that_is_not_negative: Classical.choice, Quot.sound, propext
 SquigglyLine.relu_network_close: Classical.choice, Quot.sound, propext
@@ -514,8 +519,10 @@ SquigglyLine.squared_length_after_a_plate_with_bypass: Classical.choice, Quot.so
 SquigglyLine.squared_length_of_a_sum_is_the_sum_of_overlaps: Classical.choice, Quot.sound, propext
 SquigglyLine.squared_length_of_sum_of_evenly_spread_arrows: Classical.choice, Quot.sound, propext
 SquigglyLine.squared_output_as_sum_over_pairs: Classical.choice, Quot.sound, propext
+SquigglyLine.squeeze_across_is_a_negative_squeeze: Classical.choice, Quot.sound, propext
 SquigglyLine.squeezing_does_not_change_the_marginals: Classical.choice, Quot.sound, propext
 SquigglyLine.squeezing_multiplies_the_slope_limit: Classical.choice, Quot.sound, propext
+SquigglyLine.squeezing_one_more_wave_changes_nothing: Classical.choice, Quot.sound, propext
 SquigglyLine.squeezing_twice_multiplies_the_factors: Classical.choice, Quot.sound, propext
 SquigglyLine.squiggly_boundary_is_a_flat_boundary_upstairs: Classical.choice, Quot.sound, propext
 SquigglyLine.squiggly_line_theorem: Classical.choice, Quot.sound, propext
@@ -561,6 +568,8 @@ SquigglyLine.travel_depends_on_the_kernel_only: Classical.choice, Quot.sound, pr
 SquigglyLine.travel_for_one_point_equals_error_over_feature_length: Classical.choice, Quot.sound, propext
 SquigglyLine.travel_is_at_most_residual_over_root_of_kernel_floor: Classical.choice, Quot.sound, propext
 SquigglyLine.tube_is_where_the_field_is_less_than_radius: Classical.choice, Quot.sound, propext
+SquigglyLine.turning_back_keeps_the_brightness: Classical.choice, Quot.sound, propext
+SquigglyLine.turning_keeps_the_brightness: Classical.choice, Quot.sound, propext
 SquigglyLine.turning_keeps_the_length: Classical.choice, Quot.sound, propext
 SquigglyLine.turning_plate_makes_one_wave_of_circular_light: Classical.choice, Quot.sound, propext
 SquigglyLine.turning_plate_makes_three_waves: Classical.choice, Quot.sound, propext

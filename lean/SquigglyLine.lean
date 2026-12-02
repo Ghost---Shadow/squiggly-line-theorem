@@ -177,6 +177,7 @@ import SquigglyLine.Networks.Bridge
 import SquigglyLine.Networks.Polarizer
 import SquigglyLine.Networks.ThreePolarizers
 import SquigglyLine.Networks.TrainedPlate
+import SquigglyLine.Networks.RubberDisc
 import SquigglyLine.Networks.TravellingLight
 import SquigglyLine.Networks.MarkovChains
 import SquigglyLine.Networks.LinearModel
