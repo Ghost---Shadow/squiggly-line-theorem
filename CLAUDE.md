@@ -59,6 +59,13 @@ that file.
    `python scripts/readme_progress.py` after ticking an item.
 4. Commit and push after each step of the order above, not only at the end.
 
+### Do not stop early
+
+A Stop hook (`.claude/settings.json`, script `scripts/keep_going_hook.py`) tells an agent not to
+stop while `PROGRESS.md` has unticked items, and names the next three. It lets the agent stop
+after 25 blocks in one session, so a stuck session cannot loop for ever. Set `KEEP_GOING_OFF=1`
+to switch it off. If an item needs the author, say so in one line and take the next one.
+
 ### The cloud container
 
 A fresh container has no Lean and no PyTorch. Install them once:
