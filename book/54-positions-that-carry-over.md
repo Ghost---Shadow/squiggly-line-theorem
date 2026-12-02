@@ -27,16 +27,16 @@ source check of
 [`long-context-sources.md`](../docs/connections/long-context-sources.md)).
 
 - **Read only the gap.** In rotary embeddings (**recalled**: Su and others
-  2021, RoFormer) the score of a pair of tokens depends on how far apart they
-  are. A relative bias (**recalled**: Raffel and others 2019, the T5 paper) adds
+  2021, RoFormer [@su2021roformer]) the score of a pair of tokens depends on how far apart they
+  are. A relative bias (**recalled**: Raffel and others 2019, the T5 paper [@raffel2019t5]) adds
   one number per gap to the score. A **score that reads only the gap** gives
   the same number to a pair wherever the pair sits.
-- **Charge for distance.** ALiBi (**recalled**: Press, Smith and Lewis 2021)
+- **Charge for distance.** ALiBi (**recalled**: Press, Smith and Lewis 2021 [@press2021alibi])
   takes an amount off the score for each step of distance, with a slope fixed
   before training. A **penalty per step** makes far tokens score low.
 - **Stretch the positions.** Position interpolation (**recalled**: Chen and
-  others 2023) scales the position indices down to the length seen in
-  training. YaRN (**recalled**: Peng and others 2023) does it by parts and adds
+  others 2023 [@chen2023positional]) scales the position indices down to the length seen in
+  training. YaRN (**recalled**: Peng and others 2023 [@peng2023yarn]) does it by parts and adds
   a temperature on the scores; none of that is proved here.
 
 A **share** is a token's softmax weight (chapter 36): positive, and the shares
@@ -311,7 +311,7 @@ the slow ones (**argued**; the proof is that a fast clock shows no new phase, no
 leaving it alone works). YaRN's rule is a ramp in the number of turns
 `trained_length / wavelength`, with no change above one end of the ramp and full
 interpolation below the other end (**recalled**: Peng and others 2023, from the
-source check), and `2 × π ≤ frequency × trained_length` is the edge at which that
+source check [@peng2023yarn]), and `2 × π ≤ frequency × trained_length` is the edge at which that
 number is 1.
 
 ## How this meets the squiggly line
@@ -432,5 +432,13 @@ turn has a half turn within the trained length and `400 / 200` = 2 turns within 
 one, so by `slow_clock_misses_a_phase_inside_the_trained_range` some position of the
 longer context shows a phase never seen. After the stretch it turns 1/800 per step and
 shows none, by `stretched_clock_shows_only_phases_seen_in_training`.
+
+## Bibliography
+
+- [@chen2023positional]
+- [@peng2023yarn]
+- [@press2021alibi]
+- [@raffel2019t5]
+- [@su2021roformer]
 
 Previous: [53. Gated layers: SwiGLU, products and squiggles](53-gated-layers.md) · Next: [55. Attending to less](55-attending-to-less.md)

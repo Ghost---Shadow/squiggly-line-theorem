@@ -25,7 +25,7 @@ checked, and not proved here.
 ## The idea
 
 **Retrieval** fetches the few passages that match a question and reads only
-those (**recalled**: retrieval-augmented generation, Lewis and others 2020;
+those (**recalled**: retrieval-augmented generation, Lewis and others 2020 [@lewis2020rag];
 its retriever scores passages with an inner product, keeps the top few, and
 the model then averages over them). Keeping the passages with the largest
 scores is **dropping by score**. Reading a long text through a **summary**
@@ -123,10 +123,10 @@ for that reading, not here.
 **A common misunderstanding.** "So sparse attention moves the output by at
 most the dropped share times the range." Only if the tokens are dropped by
 score. Keeping the tokens with the largest scores before the softmax
-(**recalled**: Zhao and others 2019, the explicit sparse transformer, which
+(**recalled**: Zhao and others 2019, the explicit sparse transformer [@zhao2019explicit], which
 keeps the largest scores and sets the rest to minus infinity) makes the kept
 weights the renormalised ones above. A sliding window or a fixed stride
-(**recalled**: Child and others 2019, sparse transformers) keeps tokens by
+(**recalled**: Child and others 2019, sparse transformers [@child2019sparse]) keeps tokens by
 position, whatever their score is, and can drop a token with a large share.
 The bound does not cover that. For it, chapter 55 has the reach of the
 pattern.
@@ -367,5 +367,11 @@ the number of `a`s, so there is a `read`, and by
 is lost. For the first token, `a a b` and `b a a` both have two `a`s and
 different first tokens, so there is a confused pair with different answers, and
 no `read` exists.
+
+## Bibliography
+
+- [@child2019sparse]
+- [@lewis2020rag]
+- [@zhao2019explicit]
 
 Previous: [56. Keeping what was computed](56-keeping-what-was-computed.md) · Next: [58. A state instead of a context](58-a-state-instead-of-a-context.md)

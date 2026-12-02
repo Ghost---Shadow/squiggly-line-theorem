@@ -183,7 +183,7 @@ group of two, as in the example, with `log (exp first_score + exp second_score)`
 **A common misunderstanding.** "Tokens that are nearly alike can be merged for
 nothing." The statement needs the values to be **equal**. Tokens with close
 values give an approximation, and the Lean has nothing on its size. Token
-Merging (**recalled**: Bolya and others 2023, for vision transformers) merges
+Merging (**recalled**: Bolya and others 2023, for vision transformers [@bolya2023tome]) merges
 tokens by similarity and adds the log of the number of tokens a merged token
 stands for to its score. That added term is the equal-score case of the
 statement above (**argued**); the paper's other steps are not what is proved.
@@ -289,7 +289,7 @@ experiments of chapters 54 to 59.
   (**argued**, as `long-context.md` says). A model whose position codes depend
   on the length of the whole sequence is not causal here. Reusing a stored
   piece at another position is not exact; this is the position dependence
-  that Prompt Cache works on (**recalled**: Gim and others, MLSys 2024). The
+  that Prompt Cache works on (**recalled**: Gim and others, MLSys 2024 [@gim2024promptcache]). The
   stored start of a sequence, kept at the same positions, is the safe case.
   Chapter 54 is about positions that carry over.
 - **Floats.** Equal real numbers are not equal floats. A cache on a machine
@@ -340,5 +340,10 @@ The merged token has weight 2 + 6 = 8, by
 the positions 0, 1, 2 and 3, by `a_stack_of_causal_layers_is_causal`. The
 statement says nothing about position 4: the inputs may differ there, and the
 outputs may or may not.
+
+## Bibliography
+
+- [@bolya2023tome]
+- [@gim2024promptcache]
 
 Previous: [55. Attending to less](55-attending-to-less.md) · Next: [57. Putting less in](57-putting-less-in.md)

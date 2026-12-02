@@ -45,10 +45,10 @@ these habits called it "saying it again".)
 
 Three other habits are named in this chapter, and none of them is proved.
 **Repeating the whole prompt** (**recalled**: Leviathan, Kalman and Matias
-2025, arXiv:2512.14982, "Prompt Repetition Improves Non-Reasoning LLMs") is not
+2025, arXiv:2512.14982, "Prompt Repetition Improves Non-Reasoning LLMs" [@leviathan2025repetition]) is not
 the statement above, and the paper gives a different reason. **Putting the
 question where the model will find it** (**recalled**: Liu and others 2024,
-"Lost in the Middle", arXiv:2307.03172) was measured on task accuracy, not on
+"Lost in the Middle", arXiv:2307.03172 [@liu2024lost]) was measured on task accuracy, not on
 attention. **Working in steps**, that is chain of thought and scratchpads, has
 no Lean statement either. The last three sections come back to each.
 
@@ -236,7 +236,7 @@ grows slowly, as the example and the graph show. It also says why merging
 stored copies into one is safe: one token with the summed weight does the same
 work (chapter 56). The same `log` appears in the "proportional attention" of
 token merging for vision models (**recalled**: Bolya and others 2023,
-arXiv:2210.09461; the source check read its full text): a token that stands for
+arXiv:2210.09461 [@bolya2023tome]; the source check read its full text): a token that stands for
 a number of merged ones has the logarithm of that number added to its logit.
 That is a reading of the same identity and is **argued**, not proved here.
 
@@ -290,7 +290,7 @@ that is kept as stored, and `--allow-errors` lets the later cells run.
 
 - **Repeating the whole prompt is a different setting, and it is not shown.**
   The published prompt repetition (**recalled**: Leviathan, Kalman and Matias
-  2025, arXiv:2512.14982; the source check read the full text) repeats the
+  2025, arXiv:2512.14982; the source check read the full text [@leviathan2025repetition]) repeats the
   whole input prompt, not one token, and gives another reason: a causal model
   cannot let early tokens read later ones, and a second copy lets every prompt
   token read every other. It does not say that a repeated token gets `log
@@ -310,7 +310,7 @@ that is kept as stored, and `--allow-errors` lets the later cells run.
   or many heads. **Open.**
 - **Putting the question last, and the middle of a context.** There is no Lean
   statement. Liu and others 2024 (**recalled**: "Lost in the Middle",
-  arXiv:2307.03172; the source check read the full text) measured **task
+  arXiv:2307.03172; the source check read the full text [@liu2024lost]) measured **task
   accuracy**: it is highest when the relevant passage is at the start or the end
   of the input and falls when it is in the middle. They did **not** measure
   attention, so that paper does not show that attention falls in the middle.
@@ -368,5 +368,11 @@ apply (the control of the notebook is of this kind). The weights are
 `log 2` to the score of one copy" would give `2 × 0.6065` = 1.2131, which is
 wrong. If the two copies have the same value, the merge is right with the
 weight 0.9744, by `merging_tokens_with_the_same_value_keeps_the_output`.
+
+## Bibliography
+
+- [@bolya2023tome]
+- [@leviathan2025repetition]
+- [@liu2024lost]
 
 Previous: [58. A state instead of a context](58-a-state-instead-of-a-context.md) · Next: [Glossary](glossary.md)

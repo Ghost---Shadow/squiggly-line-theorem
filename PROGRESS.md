@@ -155,7 +155,7 @@ runs and its prediction has a verdict.
 
 - [x] Bibliography: `book/WRITING.md` says to cite from `references.bib`, and to add an entry only after checking it
 - [x] Bibliography: a check script, run with the book check on each push
-- [ ] Bibliography: a Bibliography section in every chapter (0 of 51)
+- [ ] Bibliography: a Bibliography section in every chapter (5 of 59: chapters 54, 55, 56, 57 and 59, with 15 checked entries; the book check --strict lists the rest)
 
 ## Diagrams in the chapters
 
