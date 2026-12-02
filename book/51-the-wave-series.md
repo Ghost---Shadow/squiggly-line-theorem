@@ -350,4 +350,4 @@ the 20-wave and 30-wave sums there. The statement for partial sums,
 growth below 1, and the notebook's largest partial-sum slope, 1.1691, is under
 its limit 1.25. The statement for the series needs both.
 
-Previous: [50. The egg carton](50-the-egg-carton.md) · Next: [Glossary](glossary.md)
+Previous: [50. The egg carton](50-the-egg-carton.md) · Next: [52. Heat: smoothing as a way to be less steep](52-heat.md)
