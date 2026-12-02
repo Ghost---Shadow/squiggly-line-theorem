@@ -65,12 +65,61 @@ that file.
    (`git push origin HEAD:main`; the author said so on 2 Dec 2026), never with `--force`; if
    `main` has moved, fetch and merge first.
 
-### Do not stop early
+### Hooks: hooking and unhooking
 
-A Stop hook (`.claude/settings.json`, script `scripts/keep_going_hook.py`) tells an agent not to
-stop while `PROGRESS.md` has unticked items, and names the next three. It lets the agent stop
-once the weekly usage limit reaches 95%. The hook's own input has no usage figure (checked 2 Dec 2026), so the status line (`scripts/usage_statusline.py`) saves it to `/tmp/claude_weekly_usage.json` and the hook reads that file when it is under 30 minutes old. Where no status line runs (not verified for cloud sessions), the hook cannot see the limit and falls back to 200 blocks per session. It does not fire while any agent is alive (background tasks in the hook input, or an agent or task output file changed in the last 7 minutes). Set `KEEP_GOING_OFF=1`
-to switch it off. If an item needs the author, say so in one line and take the next one.
+Two hooks act on a session in this repository. Only the first is kept here.
+
+| Hook | Where it comes from | What it does |
+|---|---|---|
+| **Keep-going** (a Stop hook) | `.claude/settings.json` runs `scripts/keep_going_hook.py` | Blocks a stop while `PROGRESS.md` has unticked items, and names the next three. |
+| **Usage status line** | `.claude/settings.json` runs `scripts/usage_statusline.py` | Saves the weekly usage figure to `/tmp/claude_weekly_usage.json` for the keep-going hook. |
+| **Commit and push** (a Stop hook, shown as "command hook 2") | The author's environment, **not this repository** | Asks for uncommitted or untracked files to be committed and pushed. Answer it with a commit (labelled WIP if the work is unfinished) and `git push origin HEAD:main`. It cannot be changed from here. |
+
+**How the keep-going hook decides**, in this order, on every attempt to stop:
+
+1. Switched off (`KEEP_GOING_OFF=1` in the environment, or the file `/tmp/keep_going_off`): allow the stop.
+2. Weekly usage at 95% or more: block once with the wrap-up instruction (the next section), create
+   `/tmp/keep_going_off`, and allow every stop after that. The hook input has no usage figure (checked
+   2 Dec 2026), so the figure comes from the status line's file, read when it is under 30 minutes old.
+   Where no status line runs (not verified for cloud sessions) the hook cannot see the limit; the author
+   then says when 95% is reached and the wrap-up is started by hand.
+3. Any agent is alive (background tasks in the hook input, or an agent or task output file changed in
+   the last 7 minutes): allow the stop. Waiting for an agent's notification is working.
+4. No unticked item in `PROGRESS.md`: allow.
+5. Without a usage figure, after 200 blocks in one session: allow (a safety stop).
+6. Otherwise: block, and say to take the next item (or, if it needs the author, to say so in one line
+   and take the next one).
+
+**Hooking** (installing it, here or in another repository):
+
+1. Put the scripts in `scripts/`: `keep_going_hook.py` and `usage_statusline.py`.
+2. Merge, never replace, these entries into `.claude/settings.json` (commit the file, so that cloud
+   sessions get it too):
+
+       "hooks": { "Stop": [ { "hooks": [ { "type": "command",
+           "command": "python \"$CLAUDE_PROJECT_DIR/scripts/keep_going_hook.py\"", "timeout": 10 } ] } ] },
+       "statusLine": { "type": "command",
+           "command": "python \"$CLAUDE_PROJECT_DIR/scripts/usage_statusline.py\"" }
+
+3. Test it without a session:
+   `echo '{"session_id":"t"}' | python scripts/keep_going_hook.py` prints a block decision while items
+   remain; with `{"session_id":"t","rate_limits":{"seven_day":{"used_percentage":96}}}` it prints the
+   wrap-up instruction once and then nothing.
+4. A running session reads the settings file only if `.claude/` existed when the session started.
+   Otherwise open `/hooks` once, or restart.
+
+**Unhooking** (from the lightest to the most lasting):
+
+- **This container, until it is reclaimed:** `touch /tmp/keep_going_off`. To hook again:
+  `rm /tmp/keep_going_off` (and `rm -f /tmp/keep_going_*.count /tmp/keep_going_wrapup_*` to reset the
+  counters). For one command only: run it with `KEEP_GOING_OFF=1`.
+- **At the weekly limit:** automatic (step 2 above), and the first step of the wrap-up protocol does it by hand.
+- **For good:** delete the `Stop` entry and the `statusLine` entry from `.claude/settings.json`, commit
+  and push. `"disableAllHooks": true` in `.claude/settings.local.json` also stops them, but it
+  disables every hook defined in settings files, not only this one.
+- The `/tmp` files the hook uses, for debugging: `keep_going_off`, `keep_going_<session>.count`,
+  `keep_going_wrapup_<session>`, `keep_going_payload_keys.log` (the keys of every hook input),
+  `keep_going_background_tasks.log`, `claude_weekly_usage.json`.
 
 ### The weekly limit: wrap up at 95%
 
