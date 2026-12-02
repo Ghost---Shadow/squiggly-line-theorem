@@ -126,6 +126,12 @@ step towards solving its problem, and each says so.
 | [51. Sums of waves and fractal curves](51-the-wave-series.md) | The slope of a sum of waves, and when a series of waves keeps a finite slope: the geometric case, proved and measured. |
 | [52. Heat: smoothing as a way to be less steep](52-heat.md) | Averaging a curve against a bell makes it less steep: the slope bound M over root pi t, how far heat moves a curve, the sandwich, and input noise as heat. |
 | [53. Gated layers: SwiGLU, products and squiggles](53-gated-layers.md) | A gated unit multiplies, the swish is steep only on a box, a ReLU layer needs more units as the error falls, and squiggles per parameter: what is proved and what the notebook measured. |
+| [54. Positions that carry over](54-positions-that-carry-over.md) | Long context, part 1: relative scores that depend only on the gap, a distance penalty whose far tokens get a geometric share, and stretched positions. |
+| [55. Attending to less](55-attending-to-less.md) | Long context, part 2: windows, doubling gaps and a global token (what can reach what), keeping only the top scores, and attention weights as an average of random waves. |
+| [56. Keeping what was computed](56-keeping-what-was-computed.md) | Long context, part 3: a causal mask makes the key-value cache exact, and tokens with the same value can be merged. |
+| [57. Putting less in](57-putting-less-in.md) | Long context, part 4: reading only the retrieved passages costs at most the dropped share times the range, and a fixed-size summary cannot keep every context. |
+| [58. A state instead of a context](58-a-state-instead-of-a-context.md) | Long context, part 5: remembering across n steps needs gates within about 1/n of one, and the reach of a cache carried between segments. |
+| [59. The prompt](59-the-prompt.md) | Long context, part 6: a token repeated k times is one token with log k added to its score; what is and is not shown about the prompt. |
 
 ### Back matter
 

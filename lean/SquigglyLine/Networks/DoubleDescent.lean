@@ -13,7 +13,7 @@ distance from the start to the nearest fit.
   direction, which is what happens when the model has barely enough
   parameters to fit.
 
-That the test error does peak there is measured (`scripts/double_descent.py`),
+That the test error does peak there is measured (`experiments/scripts_moved/double_descent.ipynb`),
 not proved.
 
 * `output_moves_at_most_length_times_distance`                  an output moves by at most the feature

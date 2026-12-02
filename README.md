@@ -3,7 +3,7 @@
 # The Squiggly Line Theorem (Early Access)
 
 <!-- progress-bar:start -->
-`███████████░░░░░░░░░` **56% done** · **ETA 2026-12-20** ([what this counts](PROGRESS.md), [burn-down](PROGRESS.md#burn-down))
+`████████████░░░░░░░░` **58% done** · **ETA 2026-12-19** ([what this counts](PROGRESS.md), [burn-down](PROGRESS.md#burn-down))
 <!-- progress-bar:end -->
 
 **A squigglier curve passes closer to the data. It is steeper by the same
@@ -395,7 +395,7 @@ and [`docs/networks/three-polarizers.md`](docs/networks/three-polarizers.md).
 The theorem says nearness is a distance to move. In parameter space that
 distance can be measured, and there the original idea holds.
 
-[`scripts/fourier_params.py`](scripts/fourier_params.py) uses a family where
+[`experiments/scripts_moved/fourier_params.ipynb`](experiments/scripts_moved/fourier_params.ipynb) uses a family where
 the number of parameters is the only dial: a Fourier series with random
 coefficients, scaled so the output has the same variance at every size. There
 are 20 points with random labels.
@@ -428,7 +428,7 @@ quantity at an exchange rate that grows like the root of the parameter count.
 
 **Double descent is the far side of the same fact.** Fit the same model to
 noisy points and score it on fresh ones
-([`scripts/double_descent.py`](scripts/double_descent.py)).
+([`experiments/scripts_moved/double_descent.ipynb`](experiments/scripts_moved/double_descent.ipynb)).
 
 | parameters | test error | travel to the fit |
 |---|---|---|
@@ -493,7 +493,7 @@ A wider network does not start closer. With unscaled weights it starts much
 further away, because the output grows with width. For a 1-D input, width does
 not add arc length (3.4 to 3.6 from width 2 to 512) and depth adds some (3.4
 to 5.1 from 1 to 16 layers;
-[`scripts/random_relu_length.py`](scripts/random_relu_length.py)).
+[`experiments/scripts_moved/random_relu_length.ipynb`](experiments/scripts_moved/random_relu_length.ipynb)).
 
 ## 7. The proofs
 
@@ -676,11 +676,14 @@ cd scripts
 python frequency_isolation.py    # the main experiment, ~10 s
 python saturation_scaling.py     # what sets the floor, several minutes
 python initial_mse.py            # random networks at five widths, ~1 min
-python fourier_params.py         # what adding parameters changes, ~1 min
-python double_descent.py         # test error and travel against model size, ~1 min
-python random_relu_length.py     # arc length of random ReLU curves
 python audit_legacy_metrics.py   # reproduces the defects listed below
 python readme_figures.py         # redraws the figures on this page, ~2 min
+cd ..
+
+# the experiments that moved into notebooks (experiments/scripts_moved/):
+jupyter nbconvert --to notebook --execute --inplace experiments/scripts_moved/fourier_params.ipynb       # what adding parameters changes, ~1 min
+jupyter nbconvert --to notebook --execute --inplace experiments/scripts_moved/double_descent.ipynb       # test error and travel against model size, ~1 min
+jupyter nbconvert --to notebook --execute --inplace experiments/scripts_moved/random_relu_length.ipynb   # arc length of random ReLU curves
 ```
 
 ## Repository layout

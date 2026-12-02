@@ -78,4 +78,4 @@ introduced.
 The names of older definitions, for readers who come from the paper, are
 listed in [`lean/RENAMES.txt`](../lean/RENAMES.txt).
 
-Previous: [53. Gated layers: SwiGLU, products and squiggles](53-gated-layers.md) · Next: [References](references.md)
+Previous: [59. The prompt](59-the-prompt.md) · Next: [References](references.md)

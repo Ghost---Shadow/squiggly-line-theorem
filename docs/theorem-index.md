@@ -559,9 +559,9 @@ write the name.
 - `position_overlap_is_at_most_frequency_count`: No two positions overlap more than a position does with itself.
 - `position_overlap_with_itself_equals_frequency_count`: A position's overlap with itself is the number of frequencies.
 - `dot_product_after_two_turns_depends_on_angle_gap`: Rotary positions.
-- `rotary_score_depends_on_position_gap`: With angles `position * frequency`, the score depends on the two positions only through their gap.
+- `rotary_score_depends_on_position_gap`: With angles `position * frequency`, the score depends on the two positions only through their gap. (ch 54)
 - `turning_keeps_the_length`: Turning a vector does not change its length.
-- `relative_bias_does_not_change_under_a_shift`: A relative position bias reads only the gap, so shifting the whole sequence leaves it as it was.
+- `relative_bias_does_not_change_under_a_shift`: A relative position bias reads only the gap, so shifting the whole sequence leaves it as it was. (ch 54)
 - `learned_table_ties_no_two_positions`: A learned table ties no two positions together.
 
 #### [RadialBasis.lean](../lean/SquigglyLine/Networks/RadialBasis.lean): Radial basis functions: the width of a bump is its slope.
@@ -584,7 +584,7 @@ write the name.
 #### [RandomFourier.lean](../lean/SquigglyLine/Networks/RandomFourier.lean): Random Fourier features: the Fourier lift, averaged, is the Gaussian bump.
 
 - `average_cosine_under_a_bell_curve_is_a_bump`: The average cosine under a bell curve is a bump. (ch 52)
-- `random_fourier_kernel_is_the_bump_kernel`: Random Fourier features give the radial basis kernel. (ch 11)
+- `random_fourier_kernel_is_the_bump_kernel`: Random Fourier features give the radial basis kernel. (ch 11, 55)
 
 #### [RubberDisc.lean](../lean/SquigglyLine/Networks/RubberDisc.lean): A squeezed rubber disc: a wave plate whose setting is a squeeze.
 
@@ -711,77 +711,77 @@ write the name.
 
 #### [LongContext.lean](../lean/SquigglyLine/Connections/LongContext.lean): Long context: two bounds that need no new model.
 
-- `dropping_tokens_moves_the_average_by_at_most_the_dropped_share`: Dropping tokens.
-- `causal_attention_layer_is_causal`: A causal attention layer is causal.
-- `a_stack_of_causal_layers_is_causal`: A stack of causal layers is causal.
-- `stored_outputs_stay_right_when_tokens_are_added`: The key-value cache is right.
+- `dropping_tokens_moves_the_average_by_at_most_the_dropped_share`: Dropping tokens. (ch 54, 55, 57)
+- `causal_attention_layer_is_causal`: A causal attention layer is causal. (ch 56)
+- `a_stack_of_causal_layers_is_causal`: A stack of causal layers is causal. (ch 56)
+- `stored_outputs_stay_right_when_tokens_are_added`: The key-value cache is right. (ch 56)
 
 #### [LongContextBounds.lean](../lean/SquigglyLine/Connections/LongContextBounds.lean): Long context: five bounds, with the plain English in
 
-- `copies_and_one_raised_copy_have_the_same_total`: The two softmax denominators are the same number: `copy_count` copies of `exp repeated_score` are ...
-- `repeated_token_gets_the_share_of_one_copy_with_log_added`: A token repeated `copy_count` times.
-- `repeated_token_gives_the_output_of_one_copy_with_log_added`: The output is the same.
-- `far_tokens_get_a_share_that_falls_geometrically`: A penalty on distance.
-- `reading_only_near_tokens_is_close_to_reading_all`: Reading only the near tokens.
-- `relative_head_does_not_change_under_a_shift`: One head, shifted.
-- `relative_attention_layer_does_not_change_under_a_shift`: A layer with relative scores, shifted.
-- `window_moves_with_the_shift`: A window moves with the shift.
+- `copies_and_one_raised_copy_have_the_same_total`: The two softmax denominators are the same number: `copy_count` copies of `exp repeated_score` are ... (ch 59)
+- `repeated_token_gets_the_share_of_one_copy_with_log_added`: A token repeated `copy_count` times. (ch 59)
+- `repeated_token_gives_the_output_of_one_copy_with_log_added`: The output is the same. (ch 59)
+- `far_tokens_get_a_share_that_falls_geometrically`: A penalty on distance. (ch 54)
+- `reading_only_near_tokens_is_close_to_reading_all`: Reading only the near tokens. (ch 54, 55)
+- `relative_head_does_not_change_under_a_shift`: One head, shifted. (ch 54)
+- `relative_attention_layer_does_not_change_under_a_shift`: A layer with relative scores, shifted. (ch 54)
+- `window_moves_with_the_shift`: A window moves with the shift. (ch 54)
 - `causal_head_reads_the_positions_up_to_its_own`: The causal head of `LongContext.lean` is this head over the positions `0 .. position`.
 - `reached_after_one_more_layer`: A position is reached after one more layer when it was reached below, or by a position that the ...
 - `position_is_in_its_own_reach`: A position always reaches itself.
-- `masked_stack_reads_only_its_reach`: The reach is a real bound.
-- `global_token_reaches_every_position_in_two_layers`: Any two tokens are two layers apart.
-- `one_layer_does_not_reach_a_third_position`: One layer is not enough.
-- `doubling_gaps_reach_exactly_a_power_of_two`: The reach of doubling gaps.
-- `doubling_gap_stack_reads_only_its_window`: What the reach means for the output.
+- `masked_stack_reads_only_its_reach`: The reach is a real bound. (ch 55)
+- `global_token_reaches_every_position_in_two_layers`: Any two tokens are two layers apart. (ch 55)
+- `one_layer_does_not_reach_a_third_position`: One layer is not enough. (ch 55)
+- `doubling_gaps_reach_exactly_a_power_of_two`: The reach of doubling gaps. (ch 55)
+- `doubling_gap_stack_reads_only_its_window`: What the reach means for the output. (ch 55)
 
 #### [LongContextPositions.lean](../lean/SquigglyLine/Connections/LongContextPositions.lean): Long context: stretched positions, slow clocks, and attention as random waves.
 
-- `stretched_positions_put_every_gap_inside_the_trained_range`: Every gap inside the trained range.
-- `stretched_positions_stay_inside_the_trained_range`: A position of the new range, `0` to `new_length`, is stretched into the trained range, `0` to ...
-- `stretching_positions_slows_every_clock`: Stretching is slowing every clock.
-- `stretched_position_code_is_less_steep`: The code of a stretched position is less steep.
-- `telling_neighbours_apart_takes_more_slope_after_stretching`: The price of telling neighbours apart.
-- `fast_clock_shows_every_phase_inside_the_trained_range`: A fast clock has shown every phase.
-- `slow_clock_misses_a_phase_inside_the_trained_range`: A slow clock has not.
-- `stretched_clock_shows_only_phases_seen_in_training`: After stretching, no clock shows a new phase.
-- `fast_clock_covers_its_band_within_the_trained_length`: The coverage form.
-- `attention_weight_is_the_average_of_random_waves_of_the_distance_over_their_total`: Attention as random waves, one wave of the distance.
+- `stretched_positions_put_every_gap_inside_the_trained_range`: Every gap inside the trained range. (ch 54)
+- `stretched_positions_stay_inside_the_trained_range`: A position of the new range, `0` to `new_length`, is stretched into the trained range, `0` to ... (ch 54)
+- `stretching_positions_slows_every_clock`: Stretching is slowing every clock. (ch 54)
+- `stretched_position_code_is_less_steep`: The code of a stretched position is less steep. (ch 54)
+- `telling_neighbours_apart_takes_more_slope_after_stretching`: The price of telling neighbours apart. (ch 54)
+- `fast_clock_shows_every_phase_inside_the_trained_range`: A fast clock has shown every phase. (ch 54)
+- `slow_clock_misses_a_phase_inside_the_trained_range`: A slow clock has not. (ch 54)
+- `stretched_clock_shows_only_phases_seen_in_training`: After stretching, no clock shows a new phase. (ch 54)
+- `fast_clock_covers_its_band_within_the_trained_length`: The coverage form. (ch 54)
+- `attention_weight_is_the_average_of_random_waves_of_the_distance_over_their_total`: Attention as random waves, one wave of the distance. (ch 54, 55)
 - `average_cosine_of_a_random_direction_is_a_bump`: The average of `cos (frequency vector . direction)` over the standard bell curve of a space is ...
-- `attention_weight_is_the_average_of_random_query_and_key_waves_over_their_total`: Attention as random waves, a wave of the query times a wave of the key.
+- `attention_weight_is_the_average_of_random_query_and_key_waves_over_their_total`: Attention as random waves, a wave of the query times a wave of the key. (ch 55)
 
 #### [LongContextState.lean](../lean/SquigglyLine/Connections/LongContextState.lean): Long context: putting less in, and carrying a state.
 
-- `merged_token_carries_the_weights_of_the_group`: The weight of the merged token is the sum of the weights of the group.
+- `merged_token_carries_the_weights_of_the_group`: The weight of the merged token is the sum of the weights of the group. (ch 56)
 - `merged_context_has_the_same_total`: The two softmax denominators are the same number: the tokens of the group and the one merged token ...
 - `merged_token_gets_the_shares_of_the_group`: The merged token gets the shares of the group.
-- `merging_tokens_with_the_same_value_keeps_the_output`: Merging tokens with the same value.
-- `two_tokens_with_the_same_value_merge_into_one`: Two stored tokens with the same value are one token that carries both weights.
-- `summary_loses_nothing_when_the_answer_depends_only_on_what_it_keeps`: A summary loses nothing when the answer depends only on what it keeps.
-- `two_contexts_get_the_same_summary_when_there_are_too_few_summaries`: Two contexts with the same summary.
-- `two_contexts_get_the_same_summary_when_the_summary_is_too_short_in_bits`: A summary of `bit_count` bits.
-- `confused_contexts_with_different_answers_cannot_both_be_answered`: Contexts with the same summary cannot both be answered.
-- `at_most_one_context_per_summary_can_be_recovered`: At most one context for each summary can be recovered.
-- `remembering_a_difference_bounds_the_total_gate_shortfall`: Remembering needs the gates to be nearly open.
-- `a_constant_gate_must_be_within_log_over_step_count_of_one`: A constant gate.
-- `a_constant_gate_must_be_at_least_the_root_of_the_threshold`: A constant gate is at least the root of the threshold.
-- `the_root_gate_remembers_exactly_the_threshold`: The root is exactly enough.
-- `the_shortfall_of_the_root_gate_is_between_two_log_bounds`: What "about `1 / step_count`" means.
-- `position_is_read_when_it_is_earlier_and_at_most_one_segment_back`: One layer.
-- `carried_cache_reach_is_the_positions_at_most_layer_count_segments_back`: The reach of a carried cache.
-- `carried_cache_reaches_everything_within_layer_count_times_segment_length`: Everything within `layer_count * segment_length` is reached.
-- `carried_cache_reach_is_less_than_layer_count_plus_one_segments`: Nothing further than `layer_count + 1` segments back is reached.
-- `carried_cache_stack_reads_only_its_reach`: What the reach means for the output.
+- `merging_tokens_with_the_same_value_keeps_the_output`: Merging tokens with the same value. (ch 56, 59)
+- `two_tokens_with_the_same_value_merge_into_one`: Two stored tokens with the same value are one token that carries both weights. (ch 56)
+- `summary_loses_nothing_when_the_answer_depends_only_on_what_it_keeps`: A summary loses nothing when the answer depends only on what it keeps. (ch 57)
+- `two_contexts_get_the_same_summary_when_there_are_too_few_summaries`: Two contexts with the same summary. (ch 57)
+- `two_contexts_get_the_same_summary_when_the_summary_is_too_short_in_bits`: A summary of `bit_count` bits. (ch 57)
+- `confused_contexts_with_different_answers_cannot_both_be_answered`: Contexts with the same summary cannot both be answered. (ch 57)
+- `at_most_one_context_per_summary_can_be_recovered`: At most one context for each summary can be recovered. (ch 57)
+- `remembering_a_difference_bounds_the_total_gate_shortfall`: Remembering needs the gates to be nearly open. (ch 58)
+- `a_constant_gate_must_be_within_log_over_step_count_of_one`: A constant gate. (ch 58)
+- `a_constant_gate_must_be_at_least_the_root_of_the_threshold`: A constant gate is at least the root of the threshold. (ch 58)
+- `the_root_gate_remembers_exactly_the_threshold`: The root is exactly enough. (ch 58)
+- `the_shortfall_of_the_root_gate_is_between_two_log_bounds`: What "about `1 / step_count`" means. (ch 58)
+- `position_is_read_when_it_is_earlier_and_at_most_one_segment_back`: One layer. (ch 58)
+- `carried_cache_reach_is_the_positions_at_most_layer_count_segments_back`: The reach of a carried cache. (ch 58)
+- `carried_cache_reaches_everything_within_layer_count_times_segment_length`: Everything within `layer_count * segment_length` is reached. (ch 58)
+- `carried_cache_reach_is_less_than_layer_count_plus_one_segments`: Nothing further than `layer_count + 1` segments back is reached. (ch 58)
+- `carried_cache_stack_reads_only_its_reach`: What the reach means for the output. (ch 58)
 
 #### [ParityZigzag.lean](../lean/SquigglyLine/Connections/ParityZigzag.lean): Parity is a zigzag: a first link to circuit lower bounds and P versus NP.
 
 - `count_of_ones_is_at_most_bit_count`: No more bits are on than there are bits.
 - `some_bit_string_has_each_count`: Every count from 0 to `bit_count` is the count of some string: turn on the first `ones_count` bits. (ch 49)
 - `flipping_any_bit_flips_parity`: Flipping any one bit flips the parity. (ch 49)
-- `deep_narrow_network_computes_parity`: A deep narrow network computes parity. (ch 49)
+- `deep_narrow_network_computes_parity`: A deep narrow network computes parity. (ch 49, 59)
 - `shallow_network_needs_one_unit_per_two_bits`: A shallow network needs one unit for every two bits. (ch 49)
 - `shallow_network_on_right_side_of_half_needs_one_unit_per_two_bits`: The same, asking less of the network.
-- `shallow_network_needs_one_unit_per_bit_less_one`: A shallow network needs one unit for every bit, less one. (ch 49)
+- `shallow_network_needs_one_unit_per_bit_less_one`: A shallow network needs one unit for every bit, less one. (ch 49, 59)
 - `half_of_all_functions_change_at_any_flip`: Exactly half of all functions change at any given flip. (ch 49)
 
 #### [PrimeWaves.lean](../lean/SquigglyLine/Connections/PrimeWaves.lean): Waves of the primes: a first link to the Riemann zeta function.
@@ -886,7 +886,7 @@ write the name.
 #### [Attention.lean](../lean/SquigglyLine/Supporting/NetworkShape/Attention.lean): Attention: a weighted average, and one step of training.
 
 - `attention_stays_inside_a_region_with_no_dents`: Attention averages. (ch 36)
-- `attention_output_lies_among_the_values`: The output lies among the values. (ch 36, 37)
+- `attention_output_lies_among_the_values`: The output lies among the values. (ch 36, 37, 55)
 - `attention_keeps_merged_tokens_merged`: Merged stays merged.
 - `equal_scores_give_equal_shares`: With equal scores every token gets the same share.
 - `attention_with_equal_scores_is_the_plain_average`: With equal scores, attention is the plain average. (ch 37)
@@ -899,7 +899,7 @@ write the name.
 
 - `two_weighted_averages_are_close`: Two weighted averages whose weights all sit above a common floor differ by at most the part they do ...
 - `two_weighted_averages_differ_by_at_most_the_spread`: The same, for the size of the difference. (ch 36, 38)
-- `every_token_gets_a_share`: Every token gets a share. (ch 36)
+- `every_token_gets_a_share`: Every token gets a share. (ch 36, 55, 57)
 - `one_attention_layer_shrinks_the_spread`: One layer shrinks the spread. (ch 36)
 - `depth_merges_the_tokens_at_a_geometric_rate`: Depth merges the tokens at a geometric rate. (ch 15, 36)
 
@@ -908,7 +908,7 @@ write the name.
 - `different_labels_must_stay_apart`: Different labels must stay apart. (ch 34)
 - `labels_are_read_off_the_places`: The labels of a flock the network gets right are read off the places it occupies after the early ...
 - `every_layer_keeps_at_least_as_many_places_as_labels`: The lower wall.
-- `bottleneck`: The bottleneck. (ch 34)
+- `bottleneck`: The bottleneck. (ch 34, 55)
 - `full_compression_merges_exactly_equal_labels`: Full compression. (ch 34, 35)
 
 #### [Capacity.lean](../lean/SquigglyLine/Supporting/NetworkShape/Capacity.lean): Storage capacity: what a network can memorise.
@@ -939,7 +939,7 @@ write the name.
 - `upsampling_is_squeezing_by_one_half`: Upsampling is squeezing by one half: a stretch. (ch 33)
 - `squeezing_twice_multiplies_the_factors`: Squeezing twice multiplies the factors. (ch 33)
 - `stride_after_upsampling_gives_the_signal_back`: A stride of two after an upsampling by two gives the signal back. (ch 33)
-- `stride_doubles_the_slope`: Each stride doubles the slope of what the later layers see. (ch 33)
+- `stride_doubles_the_slope`: Each stride doubles the slope of what the later layers see. (ch 33, 55)
 
 #### [DepthSeparation.lean](../lean/SquigglyLine/Supporting/NetworkShape/DepthSeparation.lean): Depth separation: a shallow network pays one unit per turn.
 
@@ -978,7 +978,7 @@ write the name.
 - `hard_step_sends_no_gradient_back`: A hard step sends no gradient back. (ch 39)
 - `straight_through_forward_is_the_hard_step`: Forward, it is the hard step. (ch 39)
 - `straight_through_backward_has_the_stand_in_slope`: Backward, it has the slope of the stand-in. (ch 39)
-- `cold_softmax_picks_the_top_score`: A cold softmax picks the top score. (ch 15, 39)
+- `cold_softmax_picks_the_top_score`: A cold softmax picks the top score. (ch 15, 39, 57)
 - `hopfield_recall_equals_ideal_denoiser`: Hopfield recall is the ideal denoiser. (ch 39)
 - `hopfield_recall_equals_ideal_denoiser_for_any_state`: Hopfield recall is the ideal denoiser, for a state of any length. (ch 39)
 
@@ -1040,10 +1040,10 @@ write the name.
 - `compound_growth_is_at_most_the_exponential`: `(1 + exponent / layer_count) ^ layer_count` never passes `e ^ exponent`. (ch 31)
 - `residual_stack_slope_is_at_most_compound_growth`: `layer_count` residual layers with branches of slope at most `slope_limit` have slope at most ...
 - `depth_does_not_blow_up_the_slope`: Depth does not blow up the slope. (ch 31)
-- `cell_slope_is_the_forget_gate`: The slope of the cell is the forget gate.
+- `cell_slope_is_the_forget_gate`: The slope of the cell is the forget gate. (ch 58)
 - `gate_never_moves_two_memories_apart`: A gate between zero and one never makes two memories differ by more. (ch 31)
 - `open_gate_is_a_skip_through_time`: With the gate open the cell is a skip through time. (ch 31)
-- `memory_gap_after_many_steps_is_product_of_gates`: After `step_count` steps the difference between two memories has been multiplied by every forget ...
+- `memory_gap_after_many_steps_is_product_of_gates`: After `step_count` steps the difference between two memories has been multiplied by every forget ... (ch 58)
 
 #### [RmsNorm.lean](../lean/SquigglyLine/Supporting/NetworkShape/RmsNorm.lean): RMSNorm and pre-norm.
 
@@ -1095,7 +1095,7 @@ write the name.
 
 - `average_score_rises_as_temperature_falls_cross_multiplied`: The cross-multiplied form of "the average score rises with `inverse_temperature`". (ch 39)
 - `colder_sampler_picks_better_on_average`: A colder sampler picks better answers on average. (ch 15, 39)
-- `snapping_moves_output_at_most_slope_times_distance`: Snapping moves the output by at most slope times distance. (ch 39)
+- `snapping_moves_output_at_most_slope_times_distance`: Snapping moves the output by at most slope times distance. (ch 39, 56)
 - `nearest_entry_is_the_gentlest_snap`: The nearest entry is the gentlest snap. (ch 39)
 
 #### [UniversalApproximation.lean](../lean/SquigglyLine/Supporting/NetworkShape/UniversalApproximation.lean): Universal approximation, and what it costs.
@@ -1125,7 +1125,7 @@ write the name.
 
 - `weighted_squared_distance_to_a_centre_expanded`: Expand the weighted squared distance of the predictions to a center. (ch 37)
 - `error_of_the_average_equals_average_error_minus_spread`: The error of the average is the average error minus the spread. (ch 37)
-- `ensemble_error_is_at_most_average_member_error`: An ensemble is at least as good as its members are on average. (ch 37)
+- `ensemble_error_is_at_most_average_member_error`: An ensemble is at least as good as its members are on average. (ch 37, 57)
 - `average_slope_is_at_most_steepest_member`: An average is no steeper than its steepest member. (ch 37)
 - `averaging_weights_is_averaging_lines`: Averaging weights is averaging lines, for a model linear in its weights. (ch 37)
 - `averaged_weights_error_is_at_most_average_member_error`: Averaged weights are at least as good as the members are on average. (ch 37)
@@ -1201,7 +1201,7 @@ write the name.
 - `softmax_ignores_a_constant_added_to_every_score`: Adding the same number to every score changes no share of the softmax. (ch 40)
 - `overlap_of_unit_vectors_equals_one_minus_half_squared_distance`: For two vectors of length one, the dot product is one minus half the squared distance. (ch 40)
 - `softmax_of_cosine_equals_softmax_of_distance_for_unit_vectors`: Contrastive learning scores by nearness. (ch 40)
-- `softmax_of_overlap_equals_softmax_of_distance`: The same without vectors of length one.
+- `softmax_of_overlap_equals_softmax_of_distance`: The same without vectors of length one. (ch 55)
 
 #### [OnAverage.lean](../lean/SquigglyLine/Supporting/NewInputs/OnAverage.lean): Two facts about averages: the median, and random directions.
 

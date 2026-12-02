@@ -522,4 +522,4 @@ bilinear layer makes at most 2, however many units, by
 `bilinear_layer_makes_at_most_two_squiggles`. A ReLU layer needs at least
 `(5 - 1) × (3 + 2) + 1` = 21 parameters, by `relu_layer_squiggles_need_parameters`.
 
-Previous: [52. Heat: smoothing as a way to be less steep](52-heat.md) · Next: [Glossary](glossary.md)
+Previous: [52. Heat: smoothing as a way to be less steep](52-heat.md) · Next: [54. Positions that carry over](54-positions-that-carry-over.md)
