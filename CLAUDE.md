@@ -69,6 +69,33 @@ stop while `PROGRESS.md` has unticked items, and names the next three. It lets t
 once the weekly usage limit reaches 95%. The hook's own input has no usage figure (checked 2 Dec 2026), so the status line (`scripts/usage_statusline.py`) saves it to `/tmp/claude_weekly_usage.json` and the hook reads that file when it is under 30 minutes old. Where no status line runs (not verified for cloud sessions), the hook cannot see the limit and falls back to 200 blocks per session. It does not fire while any agent is alive (background tasks in the hook input, or an agent or task output file changed in the last 7 minutes). Set `KEEP_GOING_OFF=1`
 to switch it off. If an item needs the author, say so in one line and take the next one.
 
+### The weekly limit: wrap up at 95%
+
+The target is to stop at 95% of the weekly usage limit (set by the author on 2 Dec 2026). When it is
+reached, the manager session does this, in order:
+
+1. **Switch the Stop hook off** (`touch /tmp/keep_going_off`), or it keeps the session awake. Then stop
+   starting work: spawn no new agent.
+2. **Ask each running agent** (`ListAgents`, then `SendMessage`) one of two things. If it is close
+   (its Lean file already builds, or its notebook is executed and only the write-up is left), ask it to
+   finish within its current step and report. If it is not close, ask it to drop its work in progress and
+   stop; then stop it (`TaskStop`) and delete its unfinished, uncommitted files (never commit them).
+3. **Integrate what finished**, as usual: verify, register, regenerate `docs/axioms.txt` and the index,
+   run the checks, commit.
+4. **Drop WIP commits.** If a commit labelled WIP is the last word on a file, replace it by the verified
+   version or remove the unfinished file in a normal follow-up commit (no force-push, no history rewrite).
+5. **Write the pick-up list**: add to `PROGRESS.md`, under a heading 'To pick up next week', one line per
+   agent that was stopped: what it was doing and which items it had not finished. The unticked items stay
+   unticked.
+6. **Push everything and release a tag**: all checks green (`lake build`, `scripts/print_axioms.py
+   --check`, `scripts/find_theorem.py index --check`, `scripts/check_docs_lean.py`, `python
+   book/tools/check_book.py`), then an annotated tag `v<next>` with release notes (what was added since
+   the last tag, from `git log`), pushed with `git push origin <tag>`, and a GitHub release for it with
+   `gh api`.
+
+The Stop hook starts this (once) when it can see the weekly figure at 95% or more, and then switches itself off. It sees the figure
+only if a status line runs (`scripts/usage_statusline.py`); where none runs, the author says when.
+
 ### The cloud container
 
 A fresh container has no Lean and no PyTorch. Install them once:

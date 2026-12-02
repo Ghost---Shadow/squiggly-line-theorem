@@ -10,7 +10,7 @@ usage limit is at LIMIT_PERCENT (95) or more. The hook input is searched for a w
 see the limit, so it falls back to MAX_BLOCKS_WITHOUT_USAGE blocks per session as a safety stop.
 It does not fire while any agent is alive: the hook input lists background tasks, or an output file in the
 tasks folder beside the scratchpad changed in the last 7 minutes.
-Set KEEP_GOING_OFF=1 to switch it off.
+Set KEEP_GOING_OFF=1, or create /tmp/keep_going_off, to switch it off; at the weekly limit the hook creates that file itself.
 
 Configured in `.claude/settings.json`.
 """
@@ -72,8 +72,8 @@ def agents_are_alive(payload, seconds=420):
 
 
 def main() -> int:
-    if os.environ.get("KEEP_GOING_OFF"):
-        return 0
+    if os.environ.get("KEEP_GOING_OFF") or (Path(tempfile.gettempdir()) / "keep_going_off").exists():
+        return 0  # switched off: by the environment, or by the wrap-up (the marker file)
     try:
         payload = json.load(sys.stdin)
     except Exception:
@@ -99,6 +99,16 @@ def main() -> int:
         except Exception:
             pass
     if weekly is not None and weekly >= LIMIT_PERCENT:
+        # Once per session: tell the agent to run the wrap-up protocol; then let it stop.
+        marker = Path(tempfile.gettempdir()) / f"keep_going_wrapup_{re.sub(r'[^A-Za-z0-9_-]', '', str(payload.get('session_id', 'session')))[:60]}"
+        (Path(tempfile.gettempdir()) / "keep_going_off").write_text("weekly limit reached")  # off for good
+        if not marker.exists():
+            marker.write_text("1")
+            print(json.dumps({"decision": "block", "reason": (
+                f"The weekly usage limit is at {weekly:.0f}%, the target is {LIMIT_PERCENT}%. Do not start any new "
+                "work. Run the protocol 'The weekly limit: wrap up at 95%' in CLAUDE.md now: ask each running agent "
+                "to finish if it is close or to drop its work and stop if it is not, integrate what finished, write "
+                "the pick-up list in PROGRESS.md, push everything and release a tag.")}))
         return 0
     progress = ROOT / "PROGRESS.md"
     if not progress.exists():
