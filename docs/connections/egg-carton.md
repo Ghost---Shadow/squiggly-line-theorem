@@ -126,6 +126,25 @@ For a sum of many terms it is not clear which band the surface covers, or within
 because the terms need not reach their tops at the same place. This part is open, and with it the
 egg carton's squiggly line theorem as one statement.
 
+## Measured
+
+[`experiments/connections/egg_carton.ipynb`](../../experiments/connections/egg_carton.ipynb) samples the
+random egg carton and searches grids of draws. Its predictions were committed before the first run
+(commit `dafa84f`). The numbers below are from its stored output.
+
+| Claim | Measured |
+|---|---|
+| No better | Two-sample KS statistic between 200 000 draws at two inputs: 0.0022; between the unsqueezed carton and the 8-fold squeezed one: 0.0034. Control (phases from a quarter of the circle): 0.864. |
+| Steeper | No draw of 20 at squeezes 1, 2, 4, 8 exceeds its slope limit; measured slope is 0.29 to 0.64 of the limit. Median slope at squeeze 8 over squeeze 1: 8.00. |
+| Closer, many terms | Worst reach at squeeze 1 over worst reach at squeeze 8, mean of 5 draws: 8.09 (the theorem says 8). |
+| Closer, one term | Worst measured reach is 0.922 of the half-wave bound at most, over 20 draws. A label outside the band is never hit. |
+| Slope tax | For 200 data points, vertical error is never above the stretch times the nearest distance; smallest slack +0.0376. |
+
+Figure: [`book/figures/egg-carton-squeeze.png`](../../book/figures/egg-carton-squeeze.png).
+
+The one-term check uses labels at 98 percent of the amplitude, because a label exactly at the edge of
+the band touches the surface only at its peaks and a grid search cannot see that.
+
 ## How this meets the squiggly line
 
 The egg carton is the squiggly line with a second input. Two of the theorem's three parts carry
