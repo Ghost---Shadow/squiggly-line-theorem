@@ -216,9 +216,9 @@ existing `experiments/....ipynb` or `.py`), a graph (an image that is not a
 diagram, and a "Run it yourself" heading), and a diagram (an image whose alt text
 says "diagram" or "schematic" and which says it is drawn from the chapter's
 numbers or by a script, in its alt text or the caption below it). A missing
-diagram is a warning, with a summary line `N chapters without a diagram`, until
-you run `python book/tools/check_book.py --require-diagrams`, which makes it a
-problem. The preface is exempt; chapter 2 needs only the Lean reference and the
+diagram is a problem (since 2 Dec 2026, when every chapter had one); for a
+draft, `python book/tools/check_book.py --allow-missing-diagrams` makes it a
+warning with a summary line `N chapters without a diagram`. The preface is exempt; chapter 2 needs only the Lean reference and the
 diagram. The docstring of the script gives the exact test.
 
 ## Your report
