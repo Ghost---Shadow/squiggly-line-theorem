@@ -167,9 +167,30 @@ These rules matter more than anything above.
   that a proof explains what real networks do.
 - **Do the arithmetic twice.** Every number in an example or an answer
   must be right.
-- **Papers.** Name a paper or its authors only where the note or
-  `docs/supporting-proofs.md` names it, and mark it the way the notes
-  do: `(**recalled**: Author year)`. Add no citation of your own.
+- **Papers.** Cite from [`references.bib`](../references.bib), the one
+  bibliography of the repository (the paper and the book both read it; do
+  not start a second copy). Name a paper or its authors where the note or
+  `docs/supporting-proofs.md` names it, mark it the way the notes do,
+  `(**recalled**: Author year)`, and add the key next to it:
+  `(**recalled**: Frankle and Carbin 2019 [@frankle2019lottery])`. The
+  syntax is `[@key]`, `[@key1; @key2]`, or `[@key, section 7.8]` with a
+  place in the source. Inside backticks or a code block it is not read as a
+  citation. The checker fails on a key that is not in `references.bib`.
+- **Adding an entry.** Add an entry to `references.bib` only after you have
+  checked it against its source (the publisher page or arXiv): authors,
+  title and year, and then the date in its `x-metadata-checked` field. Never
+  write an entry from memory, and leave a field out rather than guess it.
+  An entry whose details you could not check gets `note = {unchecked}` and
+  no `x-metadata-checked`, and the checker warns about it. A claim from a
+  paper stays marked **recalled** until you have read it in the paper
+  itself; then the entry gets `x-claim-checked` and `x-claim` (the header
+  of `references.bib` says how). Do not add an entry for a paper you
+  cannot find.
+- **Bibliography section.** A chapter that cites ends with a section
+  `## Bibliography` before its navigation line, one line `- [@key]` for each
+  source the chapter cites in its text and no others. Not every chapter has
+  one yet; `python book/tools/check_book.py --strict` lists those that do
+  not, as warnings.
 - If the note and the Lean file disagree, follow the Lean file and say
   so in your report.
 
@@ -181,7 +202,9 @@ python book/tools/check_book.py 17 18 19
 
 Give it your chapter numbers. It checks that every quoted Lean line is
 in the repository word for word, that names in backticks exist, and that
-links resolve. It must end with `problems: 0`. Look at each warning: a
+links resolve, and that every `[@key]` citation is an entry of
+`references.bib` (`book/tools/check_bibliography.py`, which it runs). It
+must end with `problems: 0`. Look at each warning: a
 warning about a name is fine only if the name is a made-up local name
 in a formula, not a theorem.
 

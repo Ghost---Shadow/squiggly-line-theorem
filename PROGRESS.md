@@ -20,7 +20,7 @@ priority on 25 Nov 2026. The
 <!-- burndown:start -->
 ![Burn-down chart: items still to do against the date, with the straight line to zero](docs/burndown.svg)
 
-**ETA 2027-01-06.** 306.0 items are left. The pace so far is 62 items per working day (124 items ticked on 2 working days), and the project is worked on 1 day a week, so that is 4.9 more working days. That is a short history, and the items are not of equal size, so treat it as a guess, not a promise. 6 more items were ticked in overtime, outside the working day. They lower the items left and are not counted in the pace. As of 2026-12-02. The blue line is read from git (every commit that changed this list); the dashed line is the straight line to zero at that pace. When items are added to the list the blue line goes up; such a step is not counted in the pace.
+**ETA 2027-01-05.** 304.0 items are left. The pace so far is 63 items per working day (126 items ticked on 2 working days), and the project is worked on 1 day a week, so that is 4.8 more working days. That is a short history, and the items are not of equal size, so treat it as a guess, not a promise. 6 more items were ticked in overtime, outside the working day. They lower the items left and are not counted in the pace. As of 2026-12-02. The blue line is read from git (every commit that changed this list); the dashed line is the straight line to zero at that pace. When items are added to the list the blue line goes up; such a step is not counted in the pace.
 <!-- burndown:end -->
 
 ## First priority since 2 Dec 2026: the egg carton model
@@ -130,8 +130,8 @@ runs and its prediction has a verdict.
 
 ### A Bibliography in every chapter
 
-- [ ] Bibliography: `book/WRITING.md` says to cite from `references.bib`, and to add an entry only after checking it
-- [ ] Bibliography: a check script, run with the book check on each push
+- [x] Bibliography: `book/WRITING.md` says to cite from `references.bib`, and to add an entry only after checking it
+- [x] Bibliography: a check script, run with the book check on each push
 - [ ] Bibliography: a Bibliography section in every chapter (0 of 51)
 
 ## Priority 1: a search tool over the theorems
