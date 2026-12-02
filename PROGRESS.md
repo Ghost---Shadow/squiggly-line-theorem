@@ -43,7 +43,7 @@ chapter lacks any of the four is also an item.
 <!-- burndown:start -->
 ![Burn-down chart: items still to do against the date, with the straight line to zero](docs/burndown.svg)
 
-**ETA 2026-12-27.** 334.0 items are left. The pace so far is 94 items per working day (189 items ticked on 2 working days), and the project is worked on 1 day a week, so that is 3.5 more working days. That is a short history, and the items are not of equal size, so treat it as a guess, not a promise. 6 more items were ticked in overtime, outside the working day. They lower the items left and are not counted in the pace. As of 2026-12-02. The blue line is read from git (every commit that changed this list); the dashed line is the straight line to zero at that pace. When items are added to the list the blue line goes up; such a step is not counted in the pace.
+**ETA 2026-12-25.** 326.0 items are left. The pace so far is 98 items per working day (197 items ticked on 2 working days), and the project is worked on 1 day a week, so that is 3.3 more working days. That is a short history, and the items are not of equal size, so treat it as a guess, not a promise. 6 more items were ticked in overtime, outside the working day. They lower the items left and are not counted in the pace. As of 2026-12-02. The blue line is read from git (every commit that changed this list); the dashed line is the straight line to zero at that pace. When items are added to the list the blue line goes up; such a step is not counted in the pace.
 <!-- burndown:end -->
 
 ## First priority since 2 Dec 2026: the egg carton model
@@ -194,14 +194,14 @@ Added on 2 Dec 2026 with the standard above. Each item is done when the chapter 
 - [x] A diagram in chapter 30
 - [x] A diagram in chapter 31
 - [x] A diagram in chapter 32
-- [ ] A diagram in chapter 33
-- [ ] A diagram in chapter 34
-- [ ] A diagram in chapter 35
-- [ ] A diagram in chapter 36
-- [ ] A diagram in chapter 37
-- [ ] A diagram in chapter 38
-- [ ] A diagram in chapter 39
-- [ ] A diagram in chapter 40
+- [x] A diagram in chapter 33
+- [x] A diagram in chapter 34
+- [x] A diagram in chapter 35
+- [x] A diagram in chapter 36
+- [x] A diagram in chapter 37
+- [x] A diagram in chapter 38
+- [x] A diagram in chapter 39
+- [x] A diagram in chapter 40
 - [ ] A diagram in chapter 41
 - [ ] A diagram in chapter 42
 - [ ] A diagram in chapter 43
