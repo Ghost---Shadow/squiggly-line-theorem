@@ -37,6 +37,10 @@ Change the shares however you like, keeping them positive and adding to
 one: the output stays between 2 and 9. With equal scores every share is a
 third and the output is the plain average, 5.
 
+![Diagram of one attention head on the example, a schematic drawn by a script from the chapter's numbers: three tokens with values 2, 4 and 9 and shares 0.5, 0.25 and 0.25, whose products 1, 1 and 2.25 add to the output 4.25, with a number line showing the output and the plain average 5 inside the stretch from 2 to 9. The scores 0.69, 0 and 0 are chosen only to give those shares.](figures/36-diagram-scores-shares-values.png)
+
+*Diagram of the example above, drawn from its numbers by `experiments/diagrams/draw_ch33_to_40.py`; it is a schematic, not a measurement. Follow one row from left to right: a score, the softmax that turns the three scores into shares, the share times the value, and the sum. The scores are not in the text; they are the round numbers that give its shares. On the line below, the output 4.25 sits inside the stretch of the values.*
+
 Now stack layers. Say every score is at most `score_bound` = 0.5 in
 size. One layer then keeps at most `1 − exp(−2 × 0.5)` of the spread,
 which is `1 − 0.368 = 0.632`. The tokens start with range 9 − 2 = 7.
