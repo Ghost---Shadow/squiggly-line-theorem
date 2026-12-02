@@ -1,57 +1,92 @@
 /-
-The sandwich after heat, and noise on the input as heat.
+The sandwich after heat, the best time, and noise on the input as heat.
 
 `docs/connections/heat-equation.md` has the plain English of every proof here
-(statements 4 and 5 of the page). The heat itself, `APPLY_HEAT`, and the
-three facts about it that are used (slope after heat, distance moved, bound
-kept) come from `SquigglyLine.Connections.HeatEquation`.
+(statements 4 and 5 of the page). The heat itself, `APPLY_HEAT`, and the facts
+about it that are used (slope after heat, distance moved, bound kept) come from
+`SquigglyLine.Connections.HeatEquation`.
 
 **The sandwich as a function of time** (statements 4a and 4b). Let the curve
 have slope at most `slope_limit` and be bounded by `bound`. After heat for
-`time` the model has
+`time` the model has, at a data point on the curve,
 
-    slope  at most  GET_SLOPE_AFTER_HEAT  = min(slope_limit, bound / sqrt(π time))
-    error  at most  GET_ERROR_AFTER_HEAT  = min(slope_limit * sqrt(4 time / π), 2 bound)
+    slope  at most  min(slope_limit, bound / sqrt(π time))
+    error  at most  min(slope_limit * sqrt(4 time / π), 2 bound)
 
-at a data point of the curve, and the library's sandwich puts the distance
-between `error / sqrt(1 + slope²)` and `error`. The product of the two bounds
-is never more than `2 bound slope_limit / π`, and it equals that exactly while
-`time` is between `bound² / (π slope_limit²)` and `π bound² / slope_limit²`.
+and the library's sandwich puts the distance between `error / sqrt(1 + slope²)`
+and `error`. The product of the two bounds is never more than
+`2 bound slope_limit / π`, and it equals that exactly while `time` is between
+`bound² / (π slope_limit²)` and `π bound² / slope_limit²`.
 
 **The best time** (statements 4c to 4e). The measure is the worst vertical
-error when the input may be wrong by up to `tolerance`: the error of the
-model at the data point plus `tolerance` times its slope.
+error when the input may be wrong by up to `tolerance`: the error of the model
+at the data point plus `tolerance` times its slope. It is a bound, not the
+measured error.
 
 * One wave is all or nothing (4c). The bound is
   `|A| (1 - fade) + tolerance |A k| fade` with `fade = exp(-k² time)`. It
   rises for ever if `tolerance |k| < 1`, falls for ever if `tolerance |k| > 1`
   and is constant if `tolerance |k| = 1`. No time in between is best.
-* A sum of waves has a best time in the middle (4d): the bound of the sum is
-  the sum of the bounds, and where it falls at time `0` and rises at some later
-  time, it has a smallest value strictly between.
+* A sum of waves can have a best time in the middle (4d). The bound of the sum
+  is the sum of the bounds. If it falls at time `0` and one wave has a short
+  tolerance, some time after `0` is its smallest value over all times.
 * For the class of all curves bounded by `bound` of slope at most
   `slope_limit` there is no best time in between (4e). The bound is never
   below the better of the two ends, `tolerance * slope_limit` (do nothing) and
-  `2 * bound` (flatten).
+  `2 * bound` (flatten), and it tends to each of them at its end.
 
-**Noise on the input is heat** (statement 5). Noise of spread `noise_spread`
-is heat for time `noise_spread² / 2`. The squared error under the noise is the
-squared error of the heated curve plus the variance of the noisy output, and
-for a curve of slope at most `slope_limit` that variance is at most
+**Noise on the input is heat** (statement 5). Noise of spread `noise_spread` is
+heat for time `noise_spread² / 2`. The average squared error under the noise is
+the squared error of the heated curve plus the variance of the noisy output,
+and for a curve of slope at most `slope_limit` that variance is at most
 `slope_limit² * noise_spread²`. Under any convex loss the noisy loss is at
-least the loss of the heated curve.
+least the loss of the heated curve. For a line heat changes nothing and the
+variance is exactly `slope² * noise_spread²`.
 
 Definitions:
 
-| Name                    | Meaning                                              |
-|-------------------------|------------------------------------------------------|
-| `GET_SLOPE_AFTER_HEAT`  | the slope limit of a heated bounded curve            |
-| `GET_ERROR_AFTER_HEAT`  | the vertical error bound of a heated curve           |
+| Name                                | Meaning                               |
+|-------------------------------------|---------------------------------------|
+| `GET_SLOPE_AFTER_HEAT`              | slope limit of a heated bounded curve |
+| `GET_ERROR_AFTER_HEAT`              | vertical error bound after heat       |
+| `GET_WAVE_ROBUST_BOUND`             | the two-part bound for one wave       |
+| `GET_WAVE_SUM_ROBUST_BOUND`         | the same for a sum of waves           |
+| `GET_WAVE_SUM_BOUND_SLOPE`          | its slope in time                     |
+| `GET_CLASS_ROBUST_BOUND`            | the bound for the class of curves     |
+| `GET_UNCAPPED_CLASS_ROBUST_BOUND`   | the same without the two minima       |
+
+Theorems, by statement:
+
+* 4a: `sandwich_after_heat`.
+* 4b: `slope_times_error_after_heat_is_at_most_two_bound_slope_limit_over_pi`,
+  `slope_times_error_after_heat_is_the_ceiling_exactly_between_two_times`.
+* 4c: `heated_wave_is_within_the_two_part_bound`,
+  `wave_bound_has_the_slope_in_time`,
+  `wave_bound_rises_when_the_tolerance_is_short`,
+  `wave_bound_falls_when_the_tolerance_is_long`,
+  `wave_bound_is_flat_when_the_tolerance_is_the_wavelength_over_two_pi`,
+  `wave_bound_has_no_best_time_after_zero`.
+* 4d: `heated_sum_of_waves_is_within_the_sum_of_the_bounds`,
+  `wave_sum_bound_has_the_summed_slope_in_time`,
+  `wave_sum_bound_has_a_best_time_in_the_middle`,
+  `wave_sum_has_a_best_time_in_the_middle_when_it_falls_first`,
+  `two_waves_of_the_example_have_a_best_time_in_the_middle`.
+* 4e: `uncapped_class_bound_is_at_least_its_floor`,
+  `uncapped_class_bound_reaches_its_floor_at_the_balance_time`,
+  `class_bound_is_never_below_the_better_end`,
+  `class_bound_tends_to_do_nothing_as_time_goes_to_zero`,
+  `class_bound_tends_to_flatten_as_time_goes_to_infinity`.
+* 5: `input_noise_is_heat_plus_a_variance_charge`,
+  `input_noise_is_heat_plus_a_charge_for_a_curve_with_a_slope_limit`,
+  `noise_charge_is_at_most_slope_limit_squared_times_spread_squared`,
+  `noisy_loss_is_at_least_the_loss_of_the_heated_curve`,
+  `input_noise_on_a_line_costs_slope_squared_times_spread_squared`.
 -/
 import SquigglyLine.Connections.HeatEquation
 import SquigglyLine.Theorem.Sandwich
 import Mathlib.Probability.Moments.Variance
 import Mathlib.Analysis.Convex.Integral
+import Mathlib.Analysis.Convex.Continuous
 
 namespace SquigglyLine
 
@@ -156,7 +191,8 @@ theorem sandwich_after_heat
     exact abs_sub_comm _ _
   have sandwich := vertical_error_is_at_most_stretch_times_nearest_distance
     (model := APPLY_HEAT time curve) heated_slope (data_input, curve data_input)
-  have stretch_pos : 0 < √(1 + (GET_SLOPE_AFTER_HEAT bound slope_limit time) ^ 2) := by
+  have stretch_pos :
+      0 < √(1 + (GET_SLOPE_AFTER_HEAT bound slope_limit time) ^ 2) := by
     positivity
   simp only [Real.coe_toNNReal _ slope_nonneg] at sandwich
   refine ⟨heated_slope, ?_, ?_,
@@ -279,7 +315,7 @@ the time `bound² / (π * slope_limit²)` on, and the error bound is
 roots of time cancel. Before the first time the product is smaller, since the
 error is still growing from nothing; after the last time it is smaller, since
 the slope is still falling to nothing. -/
-theorem slope_times_error_after_heat_equals_the_ceiling_exactly_between_two_times
+theorem slope_times_error_after_heat_is_the_ceiling_exactly_between_two_times
     (bound slope_limit time : ℝ)
     (bound_pos : 0 < bound)
     (slope_limit_pos : 0 < slope_limit)
@@ -323,8 +359,6 @@ theorem slope_times_error_after_heat_equals_the_ceiling_exactly_between_two_time
       have slope_is_capped := not_le.mp slope_is_capped_not
       have slope_is_the_limit : min slope_limit uncapped_slope = slope_limit :=
         min_eq_left slope_is_capped.le
-      have error_bound : min uncapped_error (2 * bound) ≤ uncapped_error :=
-        min_le_left _ _
       rw [slope_is_the_limit] at product_is_the_ceiling
       nlinarith [min_le_left uncapped_error (2 * bound),
         lt_min error_pos cap_pos]
@@ -574,10 +608,12 @@ theorem wave_bound_has_no_best_time_after_zero
     have better := fall (Set.mem_Ici.mpr time_pos.le)
       (Set.mem_Ici.mpr (by linarith : (0 : ℝ) ≤ time + 1))
       (by linarith)
-    exact absurd (is_best (Set.mem_Ici.mpr (by linarith : (0 : ℝ) ≤ time + 1)))
-      (not_le.mpr better)
+    have later_is_inside : time + 1 ∈ Set.Ici (0 : ℝ) :=
+      Set.mem_Ici.mpr (by linarith)
+    exact absurd (is_best later_is_inside) (not_le.mpr better)
 
-/-! ### 4e. For the class "bounded by `bound`, slope at most `slope_limit`", no time in between is best
+/-! ### 4e. For the class of bounded curves of limited slope, no time in
+between is best
 
 With only the two numbers known, the worst vertical error when the input may be
 wrong by up to `tolerance` is at most the error bound plus `tolerance` times
@@ -737,7 +773,8 @@ theorem class_bound_is_never_below_the_better_end
       nlinarith
     · -- the error bound is the cap
       rw [error_is_the_cap]
-      have : 0 ≤ tolerance * min slope_limit (bound / Real.sqrt (PI * time)) :=
+      have : 0 ≤ tolerance
+          * min slope_limit (bound / Real.sqrt (PI * time)) :=
         mul_nonneg tolerance_nonneg (le_min slope_limit_nonneg slope_nonneg)
       linarith [min_le_right (tolerance * slope_limit) (2 * bound)]
 
@@ -811,7 +848,8 @@ theorem class_bound_tends_to_flatten_as_time_goes_to_infinity
     Real.tendsto_sqrt_atTop.comp
       (Filter.Tendsto.const_mul_atTop pi_pos Filter.tendsto_id)
   have simple_form : Filter.Tendsto
-      (fun time : ℝ => 2 * bound + tolerance * (bound / Real.sqrt (PI * time)))
+      (fun time : ℝ =>
+        2 * bound + tolerance * (bound / Real.sqrt (PI * time)))
       Filter.atTop (nhds (2 * bound)) := by
     have slope_falls := (tendsto_const_nhds (x := bound)).div_atTop root_grows
     simpa using ((slope_falls.const_mul tolerance).const_add (2 * bound))
@@ -850,7 +888,7 @@ they last, so the bound can fall first and rise later. -/
 
 /-- **The two-part bound of a sum of waves.** The sum of the two-part bounds
 of the waves.
-Python: `sum(wave_bound(a, k, tol, t) for a, k in zip(amplitudes, frequencies))`. -/
+Python: `sum(wave_bound(a, k, tol, t) for a, k in zip(As, ks))`. -/
 noncomputable def GET_WAVE_SUM_ROBUST_BOUND
     {Waves : Type*} [Fintype Waves]
     (amplitudes frequencies : Waves → ℝ) (tolerance time : ℝ) : ℝ :=
@@ -955,8 +993,10 @@ lemma curve_with_a_negative_slope_at_the_start_is_lower_soon_after
     (start finish : ℝ)
     (start_is_before_finish : start < finish)
     (slope_is_negative_at_start : slope start < 0) :
-    ∃ time, start < time ∧ time ≤ finish ∧ curve time < curve start := by
-  obtain ⟨reach, reach_pos, negative_nearby⟩ := Metric.eventually_nhds_iff.mp
+    ∃ time, start < time ∧ time ≤ finish
+      ∧ curve time < curve start := by
+  obtain ⟨reach, reach_pos, negative_nearby⟩ :=
+    Metric.eventually_nhds_iff.mp
     (slope_is_continuous.continuousAt.eventually (gt_mem_nhds
       slope_is_negative_at_start))
   set time := min (start + reach / 2) finish with time_def
@@ -984,8 +1024,10 @@ lemma curve_with_a_positive_slope_at_the_end_is_lower_soon_before
     (start finish : ℝ)
     (start_is_before_finish : start < finish)
     (slope_is_positive_at_finish : 0 < slope finish) :
-    ∃ time, start ≤ time ∧ time < finish ∧ curve time < curve finish := by
-  obtain ⟨reach, reach_pos, positive_nearby⟩ := Metric.eventually_nhds_iff.mp
+    ∃ time, start ≤ time ∧ time < finish
+      ∧ curve time < curve finish := by
+  obtain ⟨reach, reach_pos, positive_nearby⟩ :=
+    Metric.eventually_nhds_iff.mp
     (slope_is_continuous.continuousAt.eventually (lt_mem_nhds
       slope_is_positive_at_finish))
   set time := max (finish - reach / 2) start with time_def
@@ -1078,5 +1120,561 @@ theorem wave_sum_bound_has_a_best_time_in_the_middle
   exact ⟨best_time, ⟨best_time_is_after_the_start,
     best_time_is_before_the_end⟩, best_time_is_smallest,
     is_a_local_minimum.hasDerivAt_eq_zero (slope_of_bound best_time)⟩
+
+/-- **Late in time, a wave with a short tolerance makes the bound of the sum
+rise.** If one wave has `tolerance * |frequency| < 1` (and a nonzero amplitude
+and frequency), then from some time on the slope of the bound of the sum is
+positive. Heat fades each wave at its own rate, and the wave that fades slowest
+among those with a nonzero weight is left alone at the end. That wave has the
+smallest frequency, so its tolerance is short too, and it pushes the bound up.
+
+The proof multiplies the slope by `exp(slowest_frequency² * time)`. Every wave
+of the same frequency keeps its weight (the weights of these are not negative),
+and every other wave tends to zero. -/
+lemma wave_sum_bound_slope_is_positive_late
+    {Waves : Type*} [Fintype Waves]
+    (amplitudes frequencies : Waves → ℝ)
+    (tolerance : ℝ)
+    (tolerance_nonneg : 0 ≤ tolerance)
+    (short_wave : Waves)
+    (amplitude_ne : amplitudes short_wave ≠ 0)
+    (frequency_ne : frequencies short_wave ≠ 0)
+    (tolerance_is_short : tolerance * |frequencies short_wave| < 1) :
+    ∀ᶠ time in Filter.atTop,
+      0 < GET_WAVE_SUM_BOUND_SLOPE amplitudes frequencies tolerance time := by
+  classical
+  -- the weight of each wave: its share of the slope, before fading
+  set weight : Waves → ℝ := fun wave => |amplitudes wave|
+    * frequencies wave ^ 2 * (1 - tolerance * |frequencies wave|)
+    with weight_def
+  have slope_is_a_sum : ∀ time : ℝ,
+      GET_WAVE_SUM_BOUND_SLOPE amplitudes frequencies tolerance time
+      = ∑ wave, weight wave * Real.exp (-(frequencies wave ^ 2 * time)) := by
+    intro time
+    unfold GET_WAVE_SUM_BOUND_SLOPE
+    refine Finset.sum_congr rfl fun wave _ => ?_
+    simp only [weight_def]
+    ring
+  have amplitude_pos : 0 < |amplitudes short_wave| := abs_pos.mpr amplitude_ne
+  have frequency_sq_pos : 0 < frequencies short_wave ^ 2 := by positivity
+  have short_weight_pos : 0 < weight short_wave :=
+    mul_pos (mul_pos amplitude_pos frequency_sq_pos) (by linarith)
+  -- the slowest wave among those with a nonzero weight
+  set active := Finset.univ.filter (fun wave => weight wave ≠ 0)
+    with active_def
+  have short_is_active : short_wave ∈ active := by
+    simp only [active_def, Finset.mem_filter, Finset.mem_univ, true_and]
+    exact short_weight_pos.ne'
+  obtain ⟨slowest, slowest_is_active, slowest_is_slowest⟩ :=
+    Finset.exists_min_image active (fun wave => frequencies wave ^ 2)
+      ⟨short_wave, short_is_active⟩
+  set decay := frequencies slowest ^ 2 with decay_def
+  have slowest_weight_ne : weight slowest ≠ 0 := by
+    simpa only [active_def, Finset.mem_filter, Finset.mem_univ, true_and]
+      using slowest_is_active
+  -- the slowest wave has a smaller frequency, so its tolerance is short too
+  have slowest_tolerance_is_short :
+      0 ≤ 1 - tolerance * |frequencies slowest| := by
+    have slower := slowest_is_slowest short_wave short_is_active
+    have smaller : |frequencies slowest| ≤ |frequencies short_wave| :=
+      sq_le_sq.mp slower
+    nlinarith
+  have weight_is_nonneg_at_the_slowest_frequency : ∀ wave : Waves,
+      frequencies wave ^ 2 = decay → 0 ≤ weight wave := by
+    intro wave same_frequency
+    have same_size : |frequencies wave| = |frequencies slowest| :=
+      sq_eq_sq_iff_abs_eq_abs _ _ |>.mp same_frequency
+    simp only [weight_def, same_size]
+    exact mul_nonneg (mul_nonneg (abs_nonneg _) (sq_nonneg _))
+      slowest_tolerance_is_short
+  have slowest_weight_pos : 0 < weight slowest :=
+    lt_of_le_of_ne (weight_is_nonneg_at_the_slowest_frequency slowest rfl)
+      (Ne.symm slowest_weight_ne)
+  -- after multiplying by `exp(decay * time)` each wave tends to a limit
+  have wave_tends_to_its_share : ∀ wave : Waves, Filter.Tendsto
+      (fun time : ℝ => weight wave * Real.exp (-(frequencies wave ^ 2 * time))
+        * Real.exp (decay * time))
+      Filter.atTop
+      (nhds (if frequencies wave ^ 2 = decay then weight wave else 0)) := by
+    intro wave
+    have rescaled : ∀ time : ℝ,
+        weight wave * Real.exp (-(frequencies wave ^ 2 * time))
+          * Real.exp (decay * time)
+        = weight wave
+          * Real.exp (-((frequencies wave ^ 2 - decay) * time)) := by
+      intro time
+      rw [mul_assoc, ← Real.exp_add]
+      congr 2
+      ring
+    simp only [rescaled]
+    by_cases no_weight : weight wave = 0
+    · simp [no_weight]
+    · have wave_is_active : wave ∈ active := by
+        simp only [active_def, Finset.mem_filter, Finset.mem_univ, true_and]
+        exact no_weight
+      have slower := slowest_is_slowest wave wave_is_active
+      by_cases same_frequency : frequencies wave ^ 2 = decay
+      · simp [same_frequency]
+      · have faster : decay < frequencies wave ^ 2 :=
+          lt_of_le_of_ne slower (Ne.symm same_frequency)
+        have fades : Filter.Tendsto
+            (fun time : ℝ =>
+              Real.exp (-((frequencies wave ^ 2 - decay) * time)))
+            Filter.atTop (nhds 0) := by
+          have inner : Filter.Tendsto
+              (fun time : ℝ => (frequencies wave ^ 2 - decay) * time)
+              Filter.atTop Filter.atTop :=
+            Filter.Tendsto.const_mul_atTop (by linarith) Filter.tendsto_id
+          exact Real.tendsto_exp_atBot.comp
+            (Filter.tendsto_neg_atTop_atBot.comp inner)
+        simpa [same_frequency] using fades.const_mul (weight wave)
+  have all_tend_to_their_shares := tendsto_finsetSum Finset.univ
+    fun wave _ => wave_tends_to_its_share wave
+  have shares_are_positive : 0 <
+      ∑ wave, (if frequencies wave ^ 2 = decay then weight wave else 0) := by
+    refine lt_of_lt_of_le ?_ (Finset.single_le_sum
+      (f := fun wave => if frequencies wave ^ 2 = decay then weight wave
+        else 0) (fun wave _ => ?_) (Finset.mem_univ slowest))
+    · have share_is_the_weight :
+          (if frequencies slowest ^ 2 = decay then weight slowest else 0)
+          = weight slowest := by simp [decay_def]
+      rw [share_is_the_weight]
+      exact slowest_weight_pos
+    · by_cases same_frequency : frequencies wave ^ 2 = decay
+      · simpa [same_frequency] using
+          weight_is_nonneg_at_the_slowest_frequency wave same_frequency
+      · simp [same_frequency]
+  filter_upwards [all_tend_to_their_shares.eventually
+    (lt_mem_nhds shares_are_positive)] with time rescaled_is_positive
+  rw [slope_is_a_sum]
+  rw [← Finset.sum_mul] at rescaled_is_positive
+  exact (mul_pos_iff_of_pos_right (Real.exp_pos _)).mp rescaled_is_positive
+
+/-- **A sum of waves that falls at first and has a wave with a short tolerance
+has a best time in the middle.** If the bound of the sum falls at time `0`
+(the waves with a long tolerance dominate) and one wave has
+`tolerance * |frequency| < 1`, then some time after `0` is a smallest value of
+the bound over all times from `0` on, and the slope of the bound is zero
+there. -/
+theorem wave_sum_has_a_best_time_in_the_middle_when_it_falls_first
+    {Waves : Type*} [Fintype Waves]
+    (amplitudes frequencies : Waves → ℝ)
+    (tolerance : ℝ)
+    (tolerance_nonneg : 0 ≤ tolerance)
+    (bound_falls_at_the_start :
+      GET_WAVE_SUM_BOUND_SLOPE amplitudes frequencies tolerance 0 < 0)
+    (short_wave : Waves)
+    (amplitude_ne : amplitudes short_wave ≠ 0)
+    (frequency_ne : frequencies short_wave ≠ 0)
+    (tolerance_is_short : tolerance * |frequencies short_wave| < 1) :
+    let bound_in_time :=
+      GET_WAVE_SUM_ROBUST_BOUND amplitudes frequencies tolerance
+    let slope_in_time :=
+      GET_WAVE_SUM_BOUND_SLOPE amplitudes frequencies tolerance
+    let is_after_the_start := fun best_time : ℝ => 0 < best_time
+    let is_the_smallest    := fun best_time : ℝ =>
+      IsMinOn bound_in_time (Set.Ici 0) best_time
+    let is_level           := fun best_time : ℝ => slope_in_time best_time = 0
+    ∃ best_time, is_after_the_start best_time ∧ is_the_smallest best_time
+      ∧ is_level best_time := by
+  unfold_named_pieces
+  set bound_in_time :=
+    GET_WAVE_SUM_ROBUST_BOUND amplitudes frequencies tolerance with bound_def
+  set slope_in_time :=
+    GET_WAVE_SUM_BOUND_SLOPE amplitudes frequencies tolerance with slope_def
+  have slope_of_bound : ∀ time, HasDerivAt bound_in_time (slope_in_time time)
+      time := fun time =>
+    wave_sum_bound_has_the_summed_slope_in_time amplitudes frequencies
+      tolerance time
+  have late := wave_sum_bound_slope_is_positive_late amplitudes frequencies
+    tolerance tolerance_nonneg short_wave amplitude_ne frequency_ne
+    tolerance_is_short
+  obtain ⟨end_time, positive_from_then_on⟩ :=
+    Filter.eventually_atTop.mp late
+  -- take an end time that is after zero and after that threshold
+  set later_time := max end_time 1 with later_time_def
+  have later_time_pos : 0 < later_time :=
+    lt_of_lt_of_le one_pos (le_max_right _ _)
+  have rises_at_the_end : 0 < slope_in_time later_time :=
+    positive_from_then_on later_time (le_max_left _ _)
+  obtain ⟨best_time, best_time_in_the_middle, best_time_is_smallest,
+    best_time_is_level⟩ := wave_sum_bound_has_a_best_time_in_the_middle
+      amplitudes frequencies tolerance later_time later_time_pos
+      bound_falls_at_the_start rises_at_the_end
+  refine ⟨best_time, best_time_in_the_middle.1, ?_, best_time_is_level⟩
+  -- after the end time the bound only rises, so nothing there is smaller
+  have rises_after : StrictMonoOn bound_in_time (Set.Ici later_time) := by
+    refine strictMonoOn_of_deriv_pos (convex_Ici later_time)
+      (fun point _ => (slope_of_bound point).continuousAt.continuousWithinAt)
+      fun point point_inside => ?_
+    rw [interior_Ici] at point_inside
+    rw [(slope_of_bound point).deriv]
+    exact positive_from_then_on point (le_trans (le_max_left _ _)
+      (le_of_lt point_inside))
+  intro time time_inside
+  rcases le_or_gt time later_time with before | after
+  · exact best_time_is_smallest (Set.mem_Icc.mpr ⟨time_inside, before⟩)
+  · have at_the_end : bound_in_time best_time ≤ bound_in_time later_time :=
+      best_time_is_smallest
+        (Set.mem_Icc.mpr ⟨later_time_pos.le, le_rfl⟩)
+    exact at_the_end.trans (rises_after (Set.mem_Ici.mpr le_rfl)
+      (Set.mem_Ici.mpr after.le) after).le
+
+/-! ### 5. Noise on the input is heat, beyond lines
+
+Draw the noise `shift` from the bell curve of variance `noise_spread²` and read
+the curve at `input + shift`. The average of the output is the curve after heat
+for `time = noise_spread² / 2` (the variance of the heat bell is `2 * time`).
+The average of the squared error is the squared error of that average plus the
+variance of the output. -/
+
+/-- The average of the square of the noise is the variance of the bell
+curve. -/
+lemma average_square_under_a_bell_curve_is_the_variance
+    (variance : ℝ≥0) :
+    ∫ shift, shift ^ 2 ∂(gaussianReal 0 variance) = variance := by
+  have formula := variance_eq_sub
+    (memLp_id_gaussianReal (μ := 0) (v := variance) 2)
+  rw [variance_id_gaussianReal] at formula
+  simp only [Pi.pow_apply, id_eq, integral_id_gaussianReal] at formula
+  linarith
+
+/-- **The squared error under noise is the squared error of the average plus
+the variance.** For every output that has a finite second moment under the
+noise, the average of `(output - label)²` is `(average output - label)²` plus
+the variance of the output. -/
+theorem average_squared_error_is_squared_error_of_the_average_plus_variance
+    (noise : Measure ℝ)
+    [IsProbabilityMeasure noise]
+    (noisy_output : ℝ → ℝ)
+    (output_is_square_integrable : MemLp noisy_output 2 noise)
+    (label : ℝ) :
+    let noisy_loss  := ∫ shift, (noisy_output shift - label) ^ 2 ∂noise
+    let mean_output := ∫ shift, noisy_output shift ∂noise
+    let charge      := variance noisy_output noise
+    noisy_loss = (mean_output - label) ^ 2 + charge := by
+  unfold_named_pieces
+  have output_is_integrable : Integrable noisy_output noise :=
+    output_is_square_integrable.integrable one_le_two
+  have square_is_integrable :
+      Integrable (fun shift => noisy_output shift ^ 2) noise :=
+    output_is_square_integrable.integrable_sq
+  rw [variance_eq_sub output_is_square_integrable]
+  have expanded : ∀ shift : ℝ, (noisy_output shift - label) ^ 2
+      = noisy_output shift ^ 2 - 2 * label * noisy_output shift
+        + label ^ 2 := fun shift => by ring
+  simp only [expanded]
+  have first_part_is_integrable : Integrable (fun shift =>
+      noisy_output shift ^ 2 - 2 * label * noisy_output shift) noise :=
+    square_is_integrable.sub (output_is_integrable.const_mul _)
+  rw [integral_add first_part_is_integrable (integrable_const _),
+    integral_sub square_is_integrable (output_is_integrable.const_mul _),
+    integral_const_mul]
+  simp only [integral_const, probReal_univ, one_smul, Pi.pow_apply]
+  ring
+
+/-- A curve with a slope limit has a finite second moment under any bell
+curve of mean zero: it grows at most linearly. -/
+lemma curve_with_a_slope_limit_is_square_integrable_under_a_bell_curve
+    (curve : RealFunction)
+    (slope_limit : ℝ≥0)
+    (slope_is_bounded : LipschitzWith slope_limit curve)
+    (variance : ℝ≥0)
+    (input : ℝ) :
+    MemLp (fun shift => curve (input + shift)) 2 (gaussianReal 0 variance) := by
+  have shift_is_square_integrable :
+      MemLp (fun shift : ℝ => shift) 2 (gaussianReal 0 variance) :=
+    memLp_id_gaussianReal 2
+  have change_is_square_integrable :
+      MemLp (fun shift : ℝ => curve (input + shift) - curve input) 2
+        (gaussianReal 0 variance) :=
+    shift_is_square_integrable.of_le_mul (c := slope_limit)
+      ((slope_is_bounded.continuous.comp (continuous_const.add
+        continuous_id)).aestronglyMeasurable.sub aestronglyMeasurable_const)
+      (ae_of_all _ fun shift => by
+        have gap := slope_is_bounded.dist_le_mul (input + shift) input
+        rw [Real.dist_eq, Real.dist_eq] at gap
+        simpa using gap)
+  have restored := change_is_square_integrable.add
+    (memLp_const (curve input))
+  convert restored using 1
+  funext shift
+  simp
+
+/-- **Noise on the input is heat, plus a charge.** Draw the noise from the
+bell curve of spread `noise_spread` and put `time = noise_spread² / 2`. The
+average of the squared error of the noisy output is the squared error of the
+heated curve plus the variance of the noisy output. -/
+theorem input_noise_is_heat_plus_a_variance_charge
+    (curve : RealFunction)
+    (noise_spread : ℝ≥0)
+    (input label : ℝ)
+    (output_is_square_integrable :
+      MemLp (fun shift => curve (input + shift)) 2
+        (gaussianReal 0 (noise_spread ^ 2))) :
+    let noise        := gaussianReal 0 (noise_spread ^ 2)
+    let time         : ℝ≥0 := noise_spread ^ 2 / 2  -- the heat bell has variance 2 * time
+    let noisy_output := fun shift : ℝ => curve (input + shift)
+    let noisy_loss   := ∫ shift, (noisy_output shift - label) ^ 2 ∂noise
+    let heated_loss  := (APPLY_HEAT time curve input - label) ^ 2
+    let charge       := variance noisy_output noise
+    noisy_loss = heated_loss + charge := by
+  unfold_named_pieces
+  have time_fits : (2 * (noise_spread ^ 2 / 2) : ℝ≥0)
+      = noise_spread ^ 2 := by
+    rw [mul_div_cancel₀ _ two_ne_zero]
+  have identity :=
+    average_squared_error_is_squared_error_of_the_average_plus_variance
+      (gaussianReal 0 (noise_spread ^ 2))
+      (fun shift => curve (input + shift)) output_is_square_integrable label
+  simp only at identity
+  rw [identity]
+  unfold APPLY_HEAT
+  rw [time_fits]
+
+/-- **The charge of noise on a curve of slope limit `slope_limit`.** The
+variance of the noisy output is not negative and is at most
+`slope_limit² * noise_spread²`. The output differs from its value at the
+input by at most `slope_limit * |shift|`, and the variance is at most the
+average squared distance from any one number. -/
+theorem noise_charge_is_at_most_slope_limit_squared_times_spread_squared
+    (curve : RealFunction)
+    (slope_limit noise_spread : ℝ≥0)
+    (slope_is_bounded : LipschitzWith slope_limit curve)
+    (input : ℝ) :
+    let noise        := gaussianReal 0 (noise_spread ^ 2)
+    let noisy_output := fun shift : ℝ => curve (input + shift)
+    let charge       := variance noisy_output noise
+    let ceiling      := (slope_limit : ℝ) ^ 2 * (noise_spread : ℝ) ^ 2
+    let charge_is_not_negative : Prop := 0 ≤ charge
+    let charge_is_at_most_ceiling : Prop := charge ≤ ceiling
+    charge_is_not_negative ∧ charge_is_at_most_ceiling := by
+  unfold_named_pieces
+  refine ⟨variance_nonneg _ _, ?_⟩
+  have output_is_square_integrable :=
+    curve_with_a_slope_limit_is_square_integrable_under_a_bell_curve curve
+      slope_limit slope_is_bounded (noise_spread ^ 2) input
+  -- the variance is at most the average squared distance from `curve input`
+  have identity :=
+    average_squared_error_is_squared_error_of_the_average_plus_variance
+      (gaussianReal 0 (noise_spread ^ 2))
+      (fun shift => curve (input + shift)) output_is_square_integrable
+      (curve input)
+  simp only at identity
+  have distance_from_the_input_is_at_least_the_charge :
+      variance (fun shift => curve (input + shift))
+        (gaussianReal 0 (noise_spread ^ 2))
+      ≤ ∫ shift, (curve (input + shift) - curve input) ^ 2
+          ∂(gaussianReal 0 (noise_spread ^ 2)) := by
+    rw [identity]
+    have := sq_nonneg (∫ shift, curve (input + shift)
+      ∂(gaussianReal 0 (noise_spread ^ 2)) - curve input)
+    linarith
+  refine distance_from_the_input_is_at_least_the_charge.trans ?_
+  have square_is_integrable : Integrable (fun shift : ℝ => shift ^ 2)
+      (gaussianReal 0 (noise_spread ^ 2)) :=
+    (memLp_id_gaussianReal (μ := 0) (v := noise_spread ^ 2) 2).integrable_sq
+  have change_is_integrable : Integrable
+      (fun shift => (curve (input + shift) - curve input) ^ 2)
+      (gaussianReal 0 (noise_spread ^ 2)) := by
+    have := (output_is_square_integrable.sub
+      (memLp_const (curve input))).integrable_sq
+    simpa using this
+  calc ∫ shift, (curve (input + shift) - curve input) ^ 2
+        ∂(gaussianReal 0 (noise_spread ^ 2))
+      ≤ ∫ shift, (slope_limit : ℝ) ^ 2 * shift ^ 2
+        ∂(gaussianReal 0 (noise_spread ^ 2)) := by
+        refine integral_mono change_is_integrable
+          (square_is_integrable.const_mul _) fun shift => ?_
+        have gap := slope_is_bounded.dist_le_mul (input + shift) input
+        rw [Real.dist_eq, Real.dist_eq] at gap
+        simp only [add_sub_cancel_left] at gap
+        simp only
+        calc (curve (input + shift) - curve input) ^ 2
+            = |curve (input + shift) - curve input| ^ 2 := (sq_abs _).symm
+          _ ≤ ((slope_limit : ℝ) * |shift|) ^ 2 :=
+            pow_le_pow_left₀ (abs_nonneg _) gap 2
+          _ = (slope_limit : ℝ) ^ 2 * shift ^ 2 := by rw [mul_pow, sq_abs]
+    _ = (slope_limit : ℝ) ^ 2 * (noise_spread : ℝ) ^ 2 := by
+        rw [integral_const_mul,
+          average_square_under_a_bell_curve_is_the_variance]
+        push_cast
+        ring
+
+/-- **Noise on the input is heat, plus a charge of at most slope squared times
+spread squared.** For a curve of slope limit `slope_limit`, the average of the
+squared error under input noise of spread `noise_spread` is the squared error
+of the heated curve (heat for `noise_spread² / 2`) plus a charge, and the
+charge is between `0` and `slope_limit² * noise_spread²`. -/
+theorem input_noise_is_heat_plus_a_charge_for_a_curve_with_a_slope_limit
+    (curve : RealFunction)
+    (slope_limit noise_spread : ℝ≥0)
+    (slope_is_bounded : LipschitzWith slope_limit curve)
+    (input label : ℝ) :
+    let noise        := gaussianReal 0 (noise_spread ^ 2)
+    let time         : ℝ≥0 := noise_spread ^ 2 / 2  -- the heat bell has variance 2 * time
+    let noisy_output := fun shift : ℝ => curve (input + shift)
+    let noisy_loss   := ∫ shift, (noisy_output shift - label) ^ 2 ∂noise
+    let heated_loss  := (APPLY_HEAT time curve input - label) ^ 2
+    let charge       := variance noisy_output noise
+    let ceiling      := (slope_limit : ℝ) ^ 2 * (noise_spread : ℝ) ^ 2
+    let loss_is_heat_plus_charge : Prop := noisy_loss = heated_loss + charge
+    let charge_is_not_negative : Prop := 0 ≤ charge
+    let charge_is_at_most_ceiling : Prop := charge ≤ ceiling
+    loss_is_heat_plus_charge ∧ charge_is_not_negative
+      ∧ charge_is_at_most_ceiling := by
+  have identity := input_noise_is_heat_plus_a_variance_charge curve
+    noise_spread input label
+    (curve_with_a_slope_limit_is_square_integrable_under_a_bell_curve curve
+      slope_limit slope_is_bounded (noise_spread ^ 2) input)
+  have charge_bounds :=
+    noise_charge_is_at_most_slope_limit_squared_times_spread_squared curve
+      slope_limit noise_spread slope_is_bounded input
+  simp only at identity charge_bounds
+  exact ⟨identity, charge_bounds.1, charge_bounds.2⟩
+
+/-- **Under any convex loss the noisy loss is at least the loss of the heated
+curve.** If the loss is convex in the prediction, the average loss of the noisy
+output is at least the loss of the average output, which is the heated curve
+at `noise_spread² / 2` (Jensen's inequality). -/
+theorem noisy_loss_is_at_least_the_loss_of_the_heated_curve
+    (curve : RealFunction)
+    (noise_spread : ℝ≥0)
+    (input : ℝ)
+    (loss_fn : RealFunction)
+    (loss_is_convex : ConvexOn ℝ Set.univ loss_fn)
+    (output_is_integrable :
+      Integrable (fun shift => curve (input + shift))
+        (gaussianReal 0 (noise_spread ^ 2)))
+    (noisy_loss_is_integrable :
+      Integrable (fun shift => loss_fn (curve (input + shift)))
+        (gaussianReal 0 (noise_spread ^ 2))) :
+    let noise        := gaussianReal 0 (noise_spread ^ 2)
+    let time         : ℝ≥0 := noise_spread ^ 2 / 2  -- the heat bell has variance 2 * time
+    let noisy_loss   := ∫ shift, loss_fn (curve (input + shift)) ∂noise
+    let heated_loss  := loss_fn (APPLY_HEAT time curve input)
+    heated_loss ≤ noisy_loss := by
+  unfold_named_pieces
+  have time_fits : (2 * (noise_spread ^ 2 / 2) : ℝ≥0)
+      = noise_spread ^ 2 := by
+    rw [mul_div_cancel₀ _ two_ne_zero]
+  unfold APPLY_HEAT
+  rw [time_fits]
+  exact ConvexOn.map_integral_le loss_is_convex
+    (ConvexOn.continuousOn isOpen_univ loss_is_convex) isClosed_univ
+    (ae_of_all _ fun _ => Set.mem_univ _) output_is_integrable
+    noisy_loss_is_integrable
+
+/-- **Heat leaves a line unchanged.** The bell curve has mean zero, so the
+average of `slope * (input + shift) + offset` is `slope * input + offset`. -/
+theorem heat_leaves_a_line_unchanged
+    (slope offset : ℝ)
+    (time : ℝ≥0) :
+    let line        := fun input : ℝ => slope * input + offset
+    let heated_line := APPLY_HEAT time line
+    heated_line = line := by
+  unfold_named_pieces
+  funext input
+  unfold APPLY_HEAT
+  have shift_is_integrable : Integrable (fun shift : ℝ => slope * shift)
+      (gaussianReal 0 (2 * time)) :=
+    ((memLp_id_gaussianReal (μ := 0) (v := 2 * time) 1).integrable
+      le_rfl).const_mul slope
+  have split : ∀ shift : ℝ, slope * (input + shift) + offset
+      = slope * shift + (slope * input + offset) := fun shift => by ring
+  simp only [split]
+  rw [integral_add shift_is_integrable (integrable_const _), integral_const_mul]
+  simp only [integral_id_gaussianReal, integral_const, probReal_univ, one_smul,
+    mul_zero, zero_add]
+
+/-- **The charge of noise on a line is `slope² * noise_spread²`.** The
+variance of the noisy output of a line is the squared slope times the variance
+of the noise. -/
+theorem noise_charge_of_a_line_is_slope_squared_times_spread_squared
+    (slope offset : ℝ)
+    (noise_spread : ℝ≥0)
+    (input : ℝ) :
+    let noise        := gaussianReal 0 (noise_spread ^ 2)
+    let noisy_output := fun shift : ℝ => slope * (input + shift) + offset
+    let charge       := variance noisy_output noise
+    charge = slope ^ 2 * (noise_spread : ℝ) ^ 2 := by
+  unfold_named_pieces
+  have split : ∀ shift : ℝ, slope * (input + shift) + offset
+      = slope * shift + (slope * input + offset) := fun shift => by ring
+  simp only [split]
+  rw [variance_add_const (by fun_prop), variance_const_mul]
+  have spread : variance (fun shift : ℝ => shift)
+      (gaussianReal 0 (noise_spread ^ 2))
+      = ((noise_spread ^ 2 : ℝ≥0) : ℝ) :=
+    variance_id_gaussianReal
+  rw [spread]
+  push_cast
+  ring
+
+/-- **For a line, noise on the input is exactly the library's charge on
+slope.** The average squared error of the line under noise of spread
+`noise_spread` is the plain squared error plus `slope² * noise_spread²`:
+heat does nothing to a line, and the variance is the whole charge. This is
+`input_noise_is_a_charge_on_slope` for the bell curve. -/
+theorem input_noise_on_a_line_costs_slope_squared_times_spread_squared
+    (slope offset : ℝ)
+    (noise_spread : ℝ≥0)
+    (input label : ℝ) :
+    let noise       := gaussianReal 0 (noise_spread ^ 2)
+    let line        := fun input : ℝ => slope * input + offset
+    let noisy_loss  := ∫ shift, (line (input + shift) - label) ^ 2 ∂noise
+    let plain_loss  := (line input - label) ^ 2
+    let noise_charge := slope ^ 2 * (noise_spread : ℝ) ^ 2
+    noisy_loss = plain_loss + noise_charge := by
+  have line_is_square_integrable :
+      MemLp (fun shift : ℝ => slope * (input + shift) + offset) 2
+        (gaussianReal 0 (noise_spread ^ 2)) := by
+    have shift_is_square_integrable :
+        MemLp (fun shift : ℝ => shift) 2
+          (gaussianReal 0 (noise_spread ^ 2)) :=
+      memLp_id_gaussianReal 2
+    have := (shift_is_square_integrable.const_mul slope).add
+      (memLp_const (slope * input + offset))
+    convert this using 1
+    funext shift
+    simp only [Pi.add_apply]
+    ring
+  have identity := input_noise_is_heat_plus_a_variance_charge
+    (fun input => slope * input + offset) noise_spread input label
+    line_is_square_integrable
+  have heated := heat_leaves_a_line_unchanged slope offset
+    (noise_spread ^ 2 / 2)
+  have charge := noise_charge_of_a_line_is_slope_squared_times_spread_squared
+    slope offset noise_spread input
+  simp only at identity heated charge
+  unfold_named_pieces
+  rw [identity, heated, charge]
+
+/-- **The page's example has a best time in the middle.** Two waves of
+amplitude `1` and frequencies `1/2` and `5`, with tolerance `1`. The wave of
+frequency `5` has a long tolerance (`1 * 5 > 1`) and the wave of frequency `1/2`
+a short one (`1 * 1/2 < 1`), the bound falls at time `0` (its slope is
+`1/8 - 100`) and so some time after `0` is the smallest. -/
+theorem two_waves_of_the_example_have_a_best_time_in_the_middle :
+    let amplitudes  : Fin 2 → ℝ := ![1, 1]
+    let frequencies : Fin 2 → ℝ := ![1 / 2, 5]
+    let tolerance   : ℝ := 1
+    let bound_in_time :=
+      GET_WAVE_SUM_ROBUST_BOUND amplitudes frequencies tolerance
+    let slope_in_time :=
+      GET_WAVE_SUM_BOUND_SLOPE amplitudes frequencies tolerance
+    let is_after_the_start := fun best_time : ℝ => 0 < best_time
+    let is_the_smallest    := fun best_time : ℝ =>
+      IsMinOn bound_in_time (Set.Ici 0) best_time
+    let is_level           := fun best_time : ℝ => slope_in_time best_time = 0
+    ∃ best_time, is_after_the_start best_time ∧ is_the_smallest best_time
+      ∧ is_level best_time := by
+  have falls_at_the_start :
+      GET_WAVE_SUM_BOUND_SLOPE ![1, 1] ![1 / 2, 5] 1 0 < 0 := by
+    simp [GET_WAVE_SUM_BOUND_SLOPE, Fin.sum_univ_two]
+    norm_num [abs_of_pos]
+  exact wave_sum_has_a_best_time_in_the_middle_when_it_falls_first ![1, 1]
+    ![1 / 2, 5] 1 zero_le_one falls_at_the_start 0 (by simp) (by simp)
+    (by norm_num [abs_of_pos])
 
 end SquigglyLine
