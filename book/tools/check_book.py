@@ -2,6 +2,7 @@
 
     python book/tools/check_book.py            # every chapter
     python book/tools/check_book.py 17 18 19   # only these chapter numbers
+    python book/tools/check_book.py --strict   # also: a Bibliography section in every chapter
 
 Checks, for each chapter:
 
@@ -12,9 +13,15 @@ Checks, for each chapter:
 3. every relative link resolves, and every #anchor exists;
 4. in the glossary, each name is defined in the file its row names.
 
+5. every `[@key]` citation resolves to an entry of references.bib, and the
+   entries are checked against their sources: see check_bibliography.py,
+   which this script runs (its docstring gives the citation syntax). With
+   --strict it also reports chapters with no Bibliography section, as warnings.
+
 A link to a chapter that is planned in WRITING.md but not written yet is
 reported as "pending" and is not a problem.
 """
+import importlib.util
 import pathlib
 import re
 import sys
@@ -91,9 +98,19 @@ def check(chapter):
     return problems, warnings, pending
 
 
+def load_bibliography_checker():
+    spec = importlib.util.spec_from_file_location(
+        "check_bibliography", pathlib.Path(__file__).resolve().parent / "check_bibliography.py"
+    )
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
 def main():
     sys.stdout.reconfigure(encoding="utf-8")  # a Windows console may not be UTF-8
-    wanted = {number.zfill(2) for number in sys.argv[1:]}
+    strict = "--strict" in sys.argv[1:]
+    wanted = {number.zfill(2) for number in sys.argv[1:] if number != "--strict"}
     chapters = [
         chapter for chapter in sorted(BOOK.glob("*.md"))
         if chapter.name != "WRITING.md" and (not wanted or chapter.name[:2] in wanted)
@@ -112,6 +129,7 @@ def main():
             print(f"pending  {chapter.name}: links to {path}, not written yet")
         lines = chapter.read_text(encoding="utf-8").count("\n")
         print(f"checked  {chapter.name} ({lines} lines)")
+    total += load_bibliography_checker().run(wanted, strict)
     print("problems:", total)
     sys.exit(1 if total else 0)
 

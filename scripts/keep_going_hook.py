@@ -8,7 +8,8 @@ usage limit is at LIMIT_PERCENT (95) or more. The hook input is searched for a w
 "seven_day" or "weekly" that holds a "used_percentage"); every input is also logged, keys only, to
 /tmp/keep_going_payload_keys.log so the real field name can be checked. The status line script (scripts/usage_statusline.py) saves the figure to a file the hook reads. If no figure is found the hook cannot
 see the limit, so it falls back to MAX_BLOCKS_WITHOUT_USAGE blocks per session as a safety stop.
-It also lets the agent wait while the hook input lists background tasks (agents or commands that will wake it).
+It does not fire while any agent is alive: the hook input lists background tasks, or an output file in the
+tasks folder beside the scratchpad changed in the last 7 minutes.
 Set KEEP_GOING_OFF=1 to switch it off.
 
 Configured in `.claude/settings.json`.
@@ -52,6 +53,24 @@ def all_keys(node, prefix=""):
             yield from all_keys(value, prefix + str(key) + ".")
 
 
+def agents_are_alive(payload, seconds=420):
+    """True if a subagent or background task wrote its output within the last `seconds`.
+
+    The harness keeps one output file per agent or background command in `tasks/`, next to the scratchpad
+    directory (the symlinks of agents point to their transcripts, which grow while they run). This does not
+    depend on the `background_tasks` field, whose content for agents has not been confirmed.
+    """
+    scratchpad = payload.get("scratchpad_dir")
+    if not scratchpad:
+        return False
+    tasks = Path(scratchpad).parent / "tasks"
+    try:
+        newest = max((p.stat().st_mtime for p in tasks.glob("*.output")), default=0.0)  # stat follows the symlinks
+    except OSError:
+        return False
+    return time.time() - newest < seconds
+
+
 def main() -> int:
     if os.environ.get("KEEP_GOING_OFF"):
         return 0
@@ -64,7 +83,12 @@ def main() -> int:
             log.write(" ".join(sorted(set(all_keys(payload)))) + "\n")
     except Exception:
         pass
-    if payload.get("background_tasks"):
+    try:  # what the input really holds for background tasks, to check the field
+        with open(Path(tempfile.gettempdir()) / "keep_going_background_tasks.log", "a") as log:
+            log.write(json.dumps(payload.get("background_tasks"))[:2000] + "\n")
+    except Exception:
+        pass
+    if payload.get("background_tasks") or agents_are_alive(payload):
         return 0  # agents are running: waiting for their notifications is working, not stopping
     weekly = find_weekly_percent(payload)
     if weekly is None:  # not in the hook input: the status line may have saved it
