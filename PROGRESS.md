@@ -43,7 +43,7 @@ chapter lacks any of the four is also an item.
 <!-- burndown:start -->
 ![Burn-down chart: items still to do against the date, with the straight line to zero](docs/burndown.svg)
 
-**ETA 2026-12-31.** 324.0 items are left. The pace so far is 78 items per working day (156 items ticked on 2 working days), and the project is worked on 1 day a week, so that is 4.2 more working days. That is a short history, and the items are not of equal size, so treat it as a guess, not a promise. 6 more items were ticked in overtime, outside the working day. They lower the items left and are not counted in the pace. As of 2026-12-02. The blue line is read from git (every commit that changed this list); the dashed line is the straight line to zero at that pace. When items are added to the list the blue line goes up; such a step is not counted in the pace.
+**ETA 2026-12-31.** 323.0 items are left. The pace so far is 78 items per working day (157 items ticked on 2 working days), and the project is worked on 1 day a week, so that is 4.1 more working days. That is a short history, and the items are not of equal size, so treat it as a guess, not a promise. 6 more items were ticked in overtime, outside the working day. They lower the items left and are not counted in the pace. As of 2026-12-02. The blue line is read from git (every commit that changed this list); the dashed line is the straight line to zero at that pace. When items are added to the list the blue line goes up; such a step is not counted in the pace.
 <!-- burndown:end -->
 
 ## First priority since 2 Dec 2026: the egg carton model
@@ -161,7 +161,7 @@ runs and its prediction has a verdict.
 
 Added on 2 Dec 2026 with the standard above. Each item is done when the chapter has an explanatory diagram (a schematic drawn by a script from the chapter's numbers, with alt text saying it is a schematic), placed next to the claim it explains.
 
-- [ ] A check that fails when a chapter lacks a Lean proof, an experiment, a diagram or a graph (in `book/tools/check_book.py`)
+- [x] A check that fails when a chapter lacks a Lean proof, an experiment, a diagram or a graph (in `book/tools/check_book.py`)
 - [ ] A diagram in chapter 1
 - [ ] A diagram in chapter 2
 - [ ] A diagram in chapter 3
