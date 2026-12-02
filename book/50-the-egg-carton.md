@@ -59,6 +59,13 @@ band is every value from −2 to 2.
   `2 × (8 + 4)` = 24, four times larger. The reach bound is
   `max(π/8, π/4)` = π/4, about 0.785, four times smaller.
 
+![Diagram of the example: from the input (0, 0), move up 1.571 to the top of the wave up, then across 0.785 to the top of the wave across, where the output is 2; the dashed box is the reach bound.](figures/egg-carton-by-hand.png)
+
+*Diagram of the example above, drawn from its numbers by
+`experiments/connections/draw_egg_carton_diagrams.py`. Look at the two moves:
+each is in its own coordinate, so the distance is the larger, 1.571, well
+inside the dashed box of the bound.*
+
 ## The statement
 
 The first statement says the output at one input does not depend on the
@@ -183,6 +190,14 @@ vertical, so all of it is within the reach. The other terms move the surface
 by at most `others`, so it is at least `main - others` at one end and at most
 minus that at the other. The surface has no jumps, because it has a slope
 limit, so it takes every label between, somewhere on the segment.
+
+![Left: a draw with three terms, the input as a dot, and a vertical segment between a point where the main term is at its top and one where it is at its bottom, inside the dashed half-wave box. Right: the surface along that segment, above the band edge at one end and below it at the other, crossing a label in between.](figures/egg-carton-segment.png)
+
+*Diagram of the dominant-term argument, on a seeded draw with amplitudes 2.0,
+0.4 and 0.5 (band edge 1.1). The points are placed by the closed form of the
+main term's waves, not found by search. On the right, look at the two ends of
+the walk: one is above the band edge, the other below its negative, so the
+surface crosses every label in the band somewhere between.*
 
 ## What it explains
 
