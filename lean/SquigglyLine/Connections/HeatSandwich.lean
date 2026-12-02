@@ -10,13 +10,13 @@ about it that are used (slope after heat, distance moved, bound kept) come from
 have slope at most `slope_limit` and be bounded by `bound`. After heat for
 `time` the model has, at a data point on the curve,
 
-    slope  at most  min(slope_limit, bound / sqrt(π time))
-    error  at most  min(slope_limit * sqrt(4 time / π), 2 bound)
+    slope  at most  min(slope_limit, bound / sqrt(π * time))
+    error  at most  min(slope_limit * sqrt(4 * time / π), 2 * bound)
 
 and the library's sandwich puts the distance between `error / sqrt(1 + slope²)`
 and `error`. The product of the two bounds is never more than
-`2 bound slope_limit / π`, and it equals that exactly while `time` is between
-`bound² / (π slope_limit²)` and `π bound² / slope_limit²`.
+`2 * bound * slope_limit / π`, and it equals that exactly while `time` is
+between `bound² / (π * slope_limit²)` and `π * bound² / slope_limit²`.
 
 **The best time** (statements 4c to 4e). The measure is the worst vertical
 error when the input may be wrong by up to `tolerance`: the error of the model
@@ -24,9 +24,11 @@ at the data point plus `tolerance` times its slope. It is a bound, not the
 measured error.
 
 * One wave is all or nothing (4c). The bound is
-  `|A| (1 - fade) + tolerance |A k| fade` with `fade = exp(-k² time)`. It
-  rises for ever if `tolerance |k| < 1`, falls for ever if `tolerance |k| > 1`
-  and is constant if `tolerance |k| = 1`. No time in between is best.
+  `|amplitude| * (1 - fade) + tolerance * |amplitude| * |frequency| * fade`
+  with `fade = exp(-frequency² * time)`. It rises for ever if
+  `tolerance * |frequency| < 1`, falls for ever if
+  `tolerance * |frequency| > 1` and is constant if
+  `tolerance * |frequency| = 1`. No time in between is best.
 * A sum of waves can have a best time in the middle (4d). The bound of the sum
   is the sum of the bounds. If it falls at time `0` and one wave has a short
   tolerance, some time after `0` is its smallest value over all times.
@@ -99,19 +101,27 @@ that is bounded by `bound` has, after heat for `time`, slope at most
 `min(slope_limit, bound / sqrt(π * time))`: heat keeps the slope limit, and the
 bound alone gives `bound / sqrt(π * time)`.
 Python: `min(slope_limit, bound / math.sqrt(math.pi * time))`. -/
-noncomputable def GET_SLOPE_AFTER_HEAT (bound slope_limit time : ℝ) : ℝ :=
+noncomputable def GET_SLOPE_AFTER_HEAT
+    (bound : ℝ)
+    (slope_limit : ℝ)
+    (time : ℝ) : ℝ :=
   min slope_limit (bound / Real.sqrt (PI * time))
 
 /-- **The vertical error bound after heat.** Heat moves a curve of slope at
 most `slope_limit` by at most `slope_limit * sqrt(4 * time / π)`, and moves a
 curve bounded by `bound` by at most `2 * bound`.
 Python: `min(slope_limit * math.sqrt(4 * time / math.pi), 2 * bound)`. -/
-noncomputable def GET_ERROR_AFTER_HEAT (bound slope_limit time : ℝ) : ℝ :=
+noncomputable def GET_ERROR_AFTER_HEAT
+    (bound : ℝ)
+    (slope_limit : ℝ)
+    (time : ℝ) : ℝ :=
   min (slope_limit * Real.sqrt (4 * time / PI)) (2 * bound)
 
 /-- The slope limit after heat is not negative. -/
 lemma slope_after_heat_is_at_least_zero
-    (bound slope_limit time : ℝ)
+    (bound : ℝ)
+    (slope_limit : ℝ)
+    (time : ℝ)
     (bound_nonneg : 0 ≤ bound)
     (slope_limit_nonneg : 0 ≤ slope_limit) :
     0 ≤ GET_SLOPE_AFTER_HEAT bound slope_limit time :=
@@ -119,7 +129,9 @@ lemma slope_after_heat_is_at_least_zero
 
 /-- The vertical error bound after heat is not negative. -/
 lemma error_after_heat_is_at_least_zero
-    (bound slope_limit time : ℝ)
+    (bound : ℝ)
+    (slope_limit : ℝ)
+    (time : ℝ)
     (bound_nonneg : 0 ≤ bound)
     (slope_limit_nonneg : 0 ≤ slope_limit) :
     0 ≤ GET_ERROR_AFTER_HEAT bound slope_limit time :=
@@ -135,7 +147,8 @@ data point to the heated curve is between the vertical error over
 `sqrt(1 + slope²)` and the vertical error. -/
 theorem sandwich_after_heat
     (curve : RealFunction)
-    (bound slope_limit : ℝ≥0)
+    (bound : ℝ≥0)
+    (slope_limit : ℝ≥0)
     (time : ℝ≥0)
     (time_pos : 0 < time)
     (curve_is_bounded : ∀ input, |curve input| ≤ bound)
@@ -214,7 +227,9 @@ falls like `1 / sqrt(time)` and the error bound
 `slope_limit * sqrt(4 * time / π)` rises like `sqrt(time)`, so their product
 is `2 * bound * slope_limit / π` whatever the time. -/
 lemma uncapped_slope_times_uncapped_error_is_free_of_time
-    (bound slope_limit time : ℝ)
+    (bound : ℝ)
+    (slope_limit : ℝ)
+    (time : ℝ)
     (time_pos : 0 < time) :
     let uncapped_slope := bound / Real.sqrt (PI * time)
     let uncapped_error := slope_limit * Real.sqrt (4 * time / PI)
@@ -245,13 +260,15 @@ lemma uncapped_slope_times_uncapped_error_is_free_of_time
 at every time.** Each bound is at most its uncapped form, and the uncapped
 forms multiply to that number. -/
 theorem slope_times_error_after_heat_is_at_most_two_bound_slope_limit_over_pi
-    (bound slope_limit time : ℝ)
+    (bound : ℝ)
+    (slope_limit : ℝ)
+    (time : ℝ)
     (bound_nonneg : 0 ≤ bound)
     (slope_limit_nonneg : 0 ≤ slope_limit)
     (time_pos : 0 < time) :
     let slope_after_heat := GET_SLOPE_AFTER_HEAT bound slope_limit time
     let error_after_heat := GET_ERROR_AFTER_HEAT bound slope_limit time
-    let ceiling          := 2 * bound * slope_limit / PI
+    let ceiling          := 2 * bound * slope_limit / PI  -- the two roots of time cancel
     slope_after_heat * error_after_heat ≤ ceiling := by
   unfold_named_pieces
   rw [← uncapped_slope_times_uncapped_error_is_free_of_time bound slope_limit
@@ -264,7 +281,9 @@ theorem slope_times_error_after_heat_is_at_most_two_bound_slope_limit_over_pi
 /-- The slope bound is its second argument exactly from the time
 `bound² / (π * slope_limit²)` on. -/
 lemma slope_after_heat_is_the_bound_form_exactly_from_the_first_time
-    (bound slope_limit time : ℝ)
+    (bound : ℝ)
+    (slope_limit : ℝ)
+    (time : ℝ)
     (bound_nonneg : 0 ≤ bound)
     (slope_limit_pos : 0 < slope_limit)
     (time_pos : 0 < time) :
@@ -286,7 +305,9 @@ lemma slope_after_heat_is_the_bound_form_exactly_from_the_first_time
 /-- The error bound is its first argument exactly up to the time
 `π * bound² / slope_limit²`. -/
 lemma error_after_heat_is_the_slope_form_exactly_until_the_last_time
-    (bound slope_limit time : ℝ)
+    (bound : ℝ)
+    (slope_limit : ℝ)
+    (time : ℝ)
     (bound_nonneg : 0 ≤ bound)
     (slope_limit_pos : 0 < slope_limit)
     (time_pos : 0 < time) :
@@ -316,7 +337,9 @@ roots of time cancel. Before the first time the product is smaller, since the
 error is still growing from nothing; after the last time it is smaller, since
 the slope is still falling to nothing. -/
 theorem slope_times_error_after_heat_is_the_ceiling_exactly_between_two_times
-    (bound slope_limit time : ℝ)
+    (bound : ℝ)
+    (slope_limit : ℝ)
+    (time : ℝ)
     (bound_pos : 0 < bound)
     (slope_limit_pos : 0 < slope_limit)
     (time_pos : 0 < time) :
@@ -379,16 +402,20 @@ The measure is the worst vertical error when the input may be wrong by up to
 the wave `amplitude * sin(frequency * input + phase)` after heat for `time`
 both are exact in `fade = exp(-frequency² * time)`: the wave is
 `amplitude * fade * sin(...)`, so it is off the original by at most
-`|amplitude| * (1 - fade)`, and its slope is `|amplitude| * |frequency| * fade`. -/
+`|amplitude| * (1 - fade)`, and its slope is
+`|amplitude| * |frequency| * fade`. -/
 
 /-- **The two-part bound for one wave.** After heat for `time`, a wave is off
 by at most `|amplitude| * (1 - fade)` at its own input, and moves by at most
 `tolerance * (|amplitude| * |frequency| * fade)` when the input is wrong by
 `tolerance`.
-Python: `abs(a) * (1 - fade) + tol * (abs(a) * abs(k) * fade)`, with
-`fade = math.exp(-k**2 * t)`. -/
+Python: `abs(amplitude) * (1 - fade) + tolerance * (abs(amplitude) *
+abs(frequency) * fade)`, with `fade = math.exp(-frequency**2 * time)`. -/
 noncomputable def GET_WAVE_ROBUST_BOUND
-    (amplitude frequency tolerance time : ℝ) : ℝ :=
+    (amplitude : ℝ)
+    (frequency : ℝ)
+    (tolerance : ℝ)
+    (time : ℝ) : ℝ :=
   let fade := Real.exp (-(frequency ^ 2 * time))
   |amplitude| * (1 - fade) + tolerance * (|amplitude| * |frequency| * fade)
 
@@ -396,9 +423,13 @@ noncomputable def GET_WAVE_ROBUST_BOUND
 `tolerance` of the data input, the heated wave is within
 `GET_WAVE_ROBUST_BOUND` of the label of the data point. -/
 theorem heated_wave_is_within_the_two_part_bound
-    (amplitude frequency phase tolerance : ℝ)
+    (amplitude : ℝ)
+    (frequency : ℝ)
+    (phase : ℝ)
+    (tolerance : ℝ)
     (time : ℝ≥0)
-    (data_input input : ℝ)
+    (data_input : ℝ)
+    (input : ℝ)
     (input_is_near : |input - data_input| ≤ tolerance) :
     let wave         := fun input : ℝ =>
       amplitude * Real.sin (frequency * input + phase)
@@ -468,7 +499,10 @@ theorem heated_wave_is_within_the_two_part_bound
 /-- The two-part bound, written as `|amplitude|` plus a multiple of the fade:
 `|amplitude| + |amplitude| * (tolerance * |frequency| - 1) * fade`. -/
 lemma wave_bound_is_the_amplitude_plus_a_multiple_of_the_fade
-    (amplitude frequency tolerance time : ℝ) :
+    (amplitude : ℝ)
+    (frequency : ℝ)
+    (tolerance : ℝ)
+    (time : ℝ) :
     GET_WAVE_ROBUST_BOUND amplitude frequency tolerance time
       = |amplitude| + |amplitude| * (tolerance * |frequency| - 1)
         * Real.exp (-(frequency ^ 2 * time)) := by
@@ -480,7 +514,10 @@ lemma wave_bound_is_the_amplitude_plus_a_multiple_of_the_fade
 `|amplitude| * frequency² * fade * (1 - tolerance * |frequency|)`. Its sign is
 the sign of `1 - tolerance * |frequency|`, at every time. -/
 theorem wave_bound_has_the_slope_in_time
-    (amplitude frequency tolerance time : ℝ) :
+    (amplitude : ℝ)
+    (frequency : ℝ)
+    (tolerance : ℝ)
+    (time : ℝ) :
     let fade         := Real.exp (-(frequency ^ 2 * time))
     let bound_slope  :=
       |amplitude| * frequency ^ 2 * fade * (1 - tolerance * |frequency|)
@@ -507,7 +544,9 @@ theorem wave_bound_has_the_slope_in_time
 `tolerance * |frequency| < 1` the two-part bound is strictly increasing in
 time, so the smallest value is at time `0`: leave the wave alone. -/
 theorem wave_bound_rises_when_the_tolerance_is_short
-    (amplitude frequency tolerance : ℝ)
+    (amplitude : ℝ)
+    (frequency : ℝ)
+    (tolerance : ℝ)
     (amplitude_ne : amplitude ≠ 0)
     (frequency_ne : frequency ≠ 0)
     (tolerance_is_short : tolerance * |frequency| < 1) :
@@ -530,7 +569,9 @@ reaches its limit.** If `1 < tolerance * |frequency|` the two-part bound is
 strictly decreasing in time, always above `|amplitude|`, and tends to
 `|amplitude|`: flatten the wave completely. No finite time is best. -/
 theorem wave_bound_falls_when_the_tolerance_is_long
-    (amplitude frequency tolerance : ℝ)
+    (amplitude : ℝ)
+    (frequency : ℝ)
+    (tolerance : ℝ)
     (amplitude_ne : amplitude ≠ 0)
     (frequency_ne : frequency ≠ 0)
     (tolerance_is_long : 1 < tolerance * |frequency|) :
@@ -575,7 +616,10 @@ theorem wave_bound_falls_when_the_tolerance_is_long
 `tolerance * |frequency| = 1` the two-part bound is `|amplitude|` at every
 time. -/
 theorem wave_bound_is_flat_when_the_tolerance_is_the_wavelength_over_two_pi
-    (amplitude frequency tolerance time : ℝ)
+    (amplitude : ℝ)
+    (frequency : ℝ)
+    (tolerance : ℝ)
+    (time : ℝ)
     (tolerance_is_dividing : tolerance * |frequency| = 1) :
     GET_WAVE_ROBUST_BOUND amplitude frequency tolerance time = |amplitude| := by
   rw [wave_bound_is_the_amplitude_plus_a_multiple_of_the_fade,
@@ -588,7 +632,9 @@ time after `0` is a smallest value of the two-part bound over all times from
 `0` on: when the tolerance is short, time `0` is better; when it is long, a
 later time is better. -/
 theorem wave_bound_has_no_best_time_after_zero
-    (amplitude frequency tolerance : ℝ)
+    (amplitude : ℝ)
+    (frequency : ℝ)
+    (tolerance : ℝ)
     (amplitude_ne : amplitude ≠ 0)
     (frequency_ne : frequency ≠ 0)
     (tolerance_is_not_dividing : tolerance * |frequency| ≠ 1)
@@ -621,17 +667,25 @@ the slope bound. -/
 
 /-- **The robust bound for the class.** The vertical error bound after heat
 plus `tolerance` times the slope bound after heat.
-Python: `error_after_heat(...) + tol * slope_after_heat(...)`. -/
+Python: `error_after_heat(...) + tolerance * slope_after_heat(...)`. -/
 noncomputable def GET_CLASS_ROBUST_BOUND
-    (bound slope_limit tolerance time : ℝ) : ℝ :=
+    (bound : ℝ)
+    (slope_limit : ℝ)
+    (tolerance : ℝ)
+    (time : ℝ) : ℝ :=
   GET_ERROR_AFTER_HEAT bound slope_limit time
     + tolerance * GET_SLOPE_AFTER_HEAT bound slope_limit time
 
 /-- **The uncapped robust bound for the class.** The same, without the two
-minima: `slope_limit * sqrt(4 * time / π) + tolerance * bound / sqrt(π * time)`.
-Python: `L * math.sqrt(4 * t / math.pi) + tol * M / math.sqrt(math.pi * t)`. -/
+minima:
+`slope_limit * sqrt(4 * time / π) + tolerance * bound / sqrt(π * time)`.
+Python: `slope_limit * math.sqrt(4 * time / math.pi)
++ tolerance * bound / math.sqrt(math.pi * time)`. -/
 noncomputable def GET_UNCAPPED_CLASS_ROBUST_BOUND
-    (bound slope_limit tolerance time : ℝ) : ℝ :=
+    (bound : ℝ)
+    (slope_limit : ℝ)
+    (tolerance : ℝ)
+    (time : ℝ) : ℝ :=
   slope_limit * Real.sqrt (4 * time / PI)
     + tolerance * (bound / Real.sqrt (PI * time))
 
@@ -640,14 +694,17 @@ the uncapped robust bound is at least `sqrt(8 * tolerance * bound * slope_limit
 / π)`. The two terms multiply to `2 * tolerance * bound * slope_limit / π`,
 whatever the time, and a sum is at least twice the root of its product. -/
 theorem uncapped_class_bound_is_at_least_its_floor
-    (bound slope_limit tolerance time : ℝ)
+    (bound : ℝ)
+    (slope_limit : ℝ)
+    (tolerance : ℝ)
+    (time : ℝ)
     (bound_nonneg : 0 ≤ bound)
     (slope_limit_nonneg : 0 ≤ slope_limit)
     (tolerance_nonneg : 0 ≤ tolerance)
     (time_pos : 0 < time) :
     let uncapped_bound :=
       GET_UNCAPPED_CLASS_ROBUST_BOUND bound slope_limit tolerance time
-    let floor := Real.sqrt (8 * tolerance * bound * slope_limit / PI)
+    let floor := Real.sqrt (8 * tolerance * bound * slope_limit / PI)  -- twice the root of the product of the two terms
     floor ≤ uncapped_bound := by
   unfold_named_pieces
   unfold GET_UNCAPPED_CLASS_ROBUST_BOUND
@@ -659,7 +716,8 @@ theorem uncapped_class_bound_is_at_least_its_floor
   have slope_part_nonneg : 0 ≤ tolerance * (bound / Real.sqrt (PI * time)) :=
     by positivity
   refine Real.sqrt_le_iff.mpr ⟨by positivity, ?_⟩
-  -- the product of the two terms, then `(a + b)² ≥ 4 a b`
+  -- the product of the two terms, then `(error_part + slope_part)² ≥
+  -- 4 * error_part * slope_part`
   have terms_multiply :
       slope_limit * Real.sqrt (4 * time / PI)
         * (tolerance * (bound / Real.sqrt (PI * time)))
@@ -675,11 +733,13 @@ theorem uncapped_class_bound_is_at_least_its_floor
 `tolerance * bound / (2 * slope_limit)` the two terms of the uncapped robust
 bound are equal, and the bound is its floor. -/
 theorem uncapped_class_bound_reaches_its_floor_at_the_balance_time
-    (bound slope_limit tolerance : ℝ)
+    (bound : ℝ)
+    (slope_limit : ℝ)
+    (tolerance : ℝ)
     (bound_pos : 0 < bound)
     (slope_limit_pos : 0 < slope_limit)
     (tolerance_pos : 0 < tolerance) :
-    let balance_time   := tolerance * bound / (2 * slope_limit)
+    let balance_time   := tolerance * bound / (2 * slope_limit)  -- where the two terms are equal
     let uncapped_bound :=
       GET_UNCAPPED_CLASS_ROBUST_BOUND bound slope_limit tolerance balance_time
     let floor          := Real.sqrt (8 * tolerance * bound * slope_limit / PI)
@@ -726,10 +786,14 @@ heat for a time in between never beats the better of the two ends.
 The proof is by cases. If the slope bound is `slope_limit` the bound is at
 least `tolerance * slope_limit`. If the error bound is `2 * bound` it is at
 least `2 * bound`. Otherwise both uncapped terms are present, the bound is at
-least its floor, and the floor is at least `sqrt(a * b)` for the two ends `a`
-and `b`, since `8 / π` is more than `1`. -/
+least its floor, and the floor is at least `sqrt(do_nothing_end *
+flatten_end)` for the two ends `do_nothing_end = tolerance * slope_limit` and
+`flatten_end = 2 * bound`, since `8 / π` is more than `1`. -/
 theorem class_bound_is_never_below_the_better_end
-    (bound slope_limit tolerance time : ℝ)
+    (bound : ℝ)
+    (slope_limit : ℝ)
+    (tolerance : ℝ)
+    (time : ℝ)
     (bound_nonneg : 0 ≤ bound)
     (slope_limit_nonneg : 0 ≤ slope_limit)
     (tolerance_nonneg : 0 ≤ tolerance)
@@ -782,7 +846,9 @@ theorem class_bound_is_never_below_the_better_end
 `tolerance * slope_limit`.** Doing nothing costs the slope times the
 tolerance. -/
 theorem class_bound_tends_to_do_nothing_as_time_goes_to_zero
-    (bound slope_limit tolerance : ℝ)
+    (bound : ℝ)
+    (slope_limit : ℝ)
+    (tolerance : ℝ)
     (bound_pos : 0 < bound)
     (slope_limit_pos : 0 < slope_limit) :
     Filter.Tendsto (GET_CLASS_ROBUST_BOUND bound slope_limit tolerance)
@@ -833,7 +899,9 @@ theorem class_bound_tends_to_do_nothing_as_time_goes_to_zero
 /-- **The second end: as time goes to infinity the robust bound tends to
 `2 * bound`.** Flattening the curve costs at most the whole range. -/
 theorem class_bound_tends_to_flatten_as_time_goes_to_infinity
-    (bound slope_limit tolerance : ℝ)
+    (bound : ℝ)
+    (slope_limit : ℝ)
+    (tolerance : ℝ)
     (bound_pos : 0 < bound)
     (slope_limit_pos : 0 < slope_limit) :
     Filter.Tendsto (GET_CLASS_ROBUST_BOUND bound slope_limit tolerance)
@@ -888,19 +956,28 @@ they last, so the bound can fall first and rise later. -/
 
 /-- **The two-part bound of a sum of waves.** The sum of the two-part bounds
 of the waves.
-Python: `sum(wave_bound(a, k, tol, t) for a, k in zip(As, ks))`. -/
+Python: `sum(wave_bound(amplitude, frequency, tolerance, time)
+for amplitude, frequency in zip(amplitudes, frequencies))`. -/
 noncomputable def GET_WAVE_SUM_ROBUST_BOUND
-    {Waves : Type*} [Fintype Waves]
-    (amplitudes frequencies : Waves → ℝ) (tolerance time : ℝ) : ℝ :=
-  ∑ wave, GET_WAVE_ROBUST_BOUND (amplitudes wave) (frequencies wave) tolerance
-    time
+    {Waves : Type*}
+    [Fintype Waves]
+    (amplitudes : Waves → ℝ)
+    (frequencies : Waves → ℝ)
+    (tolerance : ℝ)
+    (time : ℝ) : ℝ :=
+  ∑ wave, GET_WAVE_ROBUST_BOUND (amplitudes wave) (frequencies wave)
+    tolerance time
 
 /-- **The slope in time of the two-part bound of a sum of waves.** The sum of
 `|amplitude| * frequency² * fade * (1 - tolerance * |frequency|)` over the
 waves. -/
 noncomputable def GET_WAVE_SUM_BOUND_SLOPE
-    {Waves : Type*} [Fintype Waves]
-    (amplitudes frequencies : Waves → ℝ) (tolerance time : ℝ) : ℝ :=
+    {Waves : Type*}
+    [Fintype Waves]
+    (amplitudes : Waves → ℝ)
+    (frequencies : Waves → ℝ)
+    (tolerance : ℝ)
+    (time : ℝ) : ℝ :=
   ∑ wave, |amplitudes wave| * frequencies wave ^ 2
     * Real.exp (-(frequencies wave ^ 2 * time))
     * (1 - tolerance * |frequencies wave|)
@@ -911,11 +988,15 @@ heated sum of waves is within the sum of the two-part bounds of the waves of
 the value of the sum at the data input. Heat of a finite sum is the sum of the
 heats, and the error of a sum is at most the sum of the errors. -/
 theorem heated_sum_of_waves_is_within_the_sum_of_the_bounds
-    {Waves : Type*} [Fintype Waves]
-    (amplitudes frequencies phases : Waves → ℝ)
+    {Waves : Type*}
+    [Fintype Waves]
+    (amplitudes : Waves → ℝ)
+    (frequencies : Waves → ℝ)
+    (phases : Waves → ℝ)
     (tolerance : ℝ)
     (time : ℝ≥0)
-    (data_input input : ℝ)
+    (data_input : ℝ)
+    (input : ℝ)
     (input_is_near : |input - data_input| ≤ tolerance) :
     let wave_sum     := fun input : ℝ => ∑ wave,
       amplitudes wave * Real.sin (frequencies wave * input + phases wave)
@@ -959,9 +1040,12 @@ theorem heated_sum_of_waves_is_within_the_sum_of_the_bounds
 
 /-- **The bound of a sum of waves changes at the summed slope.** -/
 theorem wave_sum_bound_has_the_summed_slope_in_time
-    {Waves : Type*} [Fintype Waves]
-    (amplitudes frequencies : Waves → ℝ)
-    (tolerance time : ℝ) :
+    {Waves : Type*}
+    [Fintype Waves]
+    (amplitudes : Waves → ℝ)
+    (frequencies : Waves → ℝ)
+    (tolerance : ℝ)
+    (time : ℝ) :
     HasDerivAt (GET_WAVE_SUM_ROBUST_BOUND amplitudes frequencies tolerance)
       (GET_WAVE_SUM_BOUND_SLOPE amplitudes frequencies tolerance time)
       time := by
@@ -978,8 +1062,10 @@ theorem wave_sum_bound_has_the_summed_slope_in_time
 
 /-- The summed slope of the bound of a sum of waves is continuous in time. -/
 lemma wave_sum_bound_slope_is_continuous
-    {Waves : Type*} [Fintype Waves]
-    (amplitudes frequencies : Waves → ℝ)
+    {Waves : Type*}
+    [Fintype Waves]
+    (amplitudes : Waves → ℝ)
+    (frequencies : Waves → ℝ)
     (tolerance : ℝ) :
     Continuous (GET_WAVE_SUM_BOUND_SLOPE amplitudes frequencies tolerance) := by
   unfold GET_WAVE_SUM_BOUND_SLOPE
@@ -987,10 +1073,12 @@ lemma wave_sum_bound_slope_is_continuous
 
 /-- A curve that has a negative slope at its start falls soon after it. -/
 lemma curve_with_a_negative_slope_at_the_start_is_lower_soon_after
-    (curve slope : ℝ → ℝ)
+    (curve : ℝ → ℝ)
+    (slope : ℝ → ℝ)
     (slope_in_time : ∀ time, HasDerivAt curve (slope time) time)
     (slope_is_continuous : Continuous slope)
-    (start finish : ℝ)
+    (start : ℝ)
+    (finish : ℝ)
     (start_is_before_finish : start < finish)
     (slope_is_negative_at_start : slope start < 0) :
     ∃ time, start < time ∧ time ≤ finish
@@ -1018,10 +1106,12 @@ lemma curve_with_a_negative_slope_at_the_start_is_lower_soon_after
 
 /-- A curve that has a positive slope at its end is lower soon before it. -/
 lemma curve_with_a_positive_slope_at_the_end_is_lower_soon_before
-    (curve slope : ℝ → ℝ)
+    (curve : ℝ → ℝ)
+    (slope : ℝ → ℝ)
     (slope_in_time : ∀ time, HasDerivAt curve (slope time) time)
     (slope_is_continuous : Continuous slope)
-    (start finish : ℝ)
+    (start : ℝ)
+    (finish : ℝ)
     (start_is_before_finish : start < finish)
     (slope_is_positive_at_finish : 0 < slope finish) :
     ∃ time, start ≤ time ∧ time < finish
@@ -1055,9 +1145,12 @@ is zero. (The bound falls at time `0` when the waves with a long tolerance
 dominate, and rises later when a wave with a short tolerance is left, since
 heat kills the highest waves first.) -/
 theorem wave_sum_bound_has_a_best_time_in_the_middle
-    {Waves : Type*} [Fintype Waves]
-    (amplitudes frequencies : Waves → ℝ)
-    (tolerance end_time : ℝ)
+    {Waves : Type*}
+    [Fintype Waves]
+    (amplitudes : Waves → ℝ)
+    (frequencies : Waves → ℝ)
+    (tolerance : ℝ)
+    (end_time : ℝ)
     (end_time_pos : 0 < end_time)
     (bound_falls_at_the_start :
       GET_WAVE_SUM_BOUND_SLOPE amplitudes frequencies tolerance 0 < 0)
@@ -1132,8 +1225,10 @@ The proof multiplies the slope by `exp(slowest_frequency² * time)`. Every wave
 of the same frequency keeps its weight (the weights of these are not negative),
 and every other wave tends to zero. -/
 lemma wave_sum_bound_slope_is_positive_late
-    {Waves : Type*} [Fintype Waves]
-    (amplitudes frequencies : Waves → ℝ)
+    {Waves : Type*}
+    [Fintype Waves]
+    (amplitudes : Waves → ℝ)
+    (frequencies : Waves → ℝ)
     (tolerance : ℝ)
     (tolerance_nonneg : 0 ≤ tolerance)
     (short_wave : Waves)
@@ -1257,8 +1352,10 @@ has a best time in the middle.** If the bound of the sum falls at time `0`
 the bound over all times from `0` on, and the slope of the bound is zero
 there. -/
 theorem wave_sum_has_a_best_time_in_the_middle_when_it_falls_first
-    {Waves : Type*} [Fintype Waves]
-    (amplitudes frequencies : Waves → ℝ)
+    {Waves : Type*}
+    [Fintype Waves]
+    (amplitudes : Waves → ℝ)
+    (frequencies : Waves → ℝ)
     (tolerance : ℝ)
     (tolerance_nonneg : 0 ≤ tolerance)
     (bound_falls_at_the_start :
@@ -1408,12 +1505,13 @@ heated curve plus the variance of the noisy output. -/
 theorem input_noise_is_heat_plus_a_variance_charge
     (curve : RealFunction)
     (noise_spread : ℝ≥0)
-    (input label : ℝ)
+    (input : ℝ)
+    (label : ℝ)
     (output_is_square_integrable :
       MemLp (fun shift => curve (input + shift)) 2
         (gaussianReal 0 (noise_spread ^ 2))) :
     let noise        := gaussianReal 0 (noise_spread ^ 2)
-    let time         : ℝ≥0 := noise_spread ^ 2 / 2  -- the heat bell has variance 2 * time
+    let time         : ℝ≥0 := noise_spread ^ 2 / 2  -- heat bell variance is `2 * time`
     let noisy_output := fun shift : ℝ => curve (input + shift)
     let noisy_loss   := ∫ shift, (noisy_output shift - label) ^ 2 ∂noise
     let heated_loss  := (APPLY_HEAT time curve input - label) ^ 2
@@ -1439,7 +1537,8 @@ input by at most `slope_limit * |shift|`, and the variance is at most the
 average squared distance from any one number. -/
 theorem noise_charge_is_at_most_slope_limit_squared_times_spread_squared
     (curve : RealFunction)
-    (slope_limit noise_spread : ℝ≥0)
+    (slope_limit : ℝ≥0)
+    (noise_spread : ℝ≥0)
     (slope_is_bounded : LipschitzWith slope_limit curve)
     (input : ℝ) :
     let noise        := gaussianReal 0 (noise_spread ^ 2)
@@ -1508,11 +1607,13 @@ of the heated curve (heat for `noise_spread² / 2`) plus a charge, and the
 charge is between `0` and `slope_limit² * noise_spread²`. -/
 theorem input_noise_is_heat_plus_a_charge_for_a_curve_with_a_slope_limit
     (curve : RealFunction)
-    (slope_limit noise_spread : ℝ≥0)
+    (slope_limit : ℝ≥0)
+    (noise_spread : ℝ≥0)
     (slope_is_bounded : LipschitzWith slope_limit curve)
-    (input label : ℝ) :
+    (input : ℝ)
+    (label : ℝ) :
     let noise        := gaussianReal 0 (noise_spread ^ 2)
-    let time         : ℝ≥0 := noise_spread ^ 2 / 2  -- the heat bell has variance 2 * time
+    let time         : ℝ≥0 := noise_spread ^ 2 / 2  -- heat bell variance is `2 * time`
     let noisy_output := fun shift : ℝ => curve (input + shift)
     let noisy_loss   := ∫ shift, (noisy_output shift - label) ^ 2 ∂noise
     let heated_loss  := (APPLY_HEAT time curve input - label) ^ 2
@@ -1550,7 +1651,7 @@ theorem noisy_loss_is_at_least_the_loss_of_the_heated_curve
       Integrable (fun shift => loss_fn (curve (input + shift)))
         (gaussianReal 0 (noise_spread ^ 2))) :
     let noise        := gaussianReal 0 (noise_spread ^ 2)
-    let time         : ℝ≥0 := noise_spread ^ 2 / 2  -- the heat bell has variance 2 * time
+    let time         : ℝ≥0 := noise_spread ^ 2 / 2  -- heat bell variance is `2 * time`
     let noisy_loss   := ∫ shift, loss_fn (curve (input + shift)) ∂noise
     let heated_loss  := loss_fn (APPLY_HEAT time curve input)
     heated_loss ≤ noisy_loss := by
@@ -1568,7 +1669,8 @@ theorem noisy_loss_is_at_least_the_loss_of_the_heated_curve
 /-- **Heat leaves a line unchanged.** The bell curve has mean zero, so the
 average of `slope * (input + shift) + offset` is `slope * input + offset`. -/
 theorem heat_leaves_a_line_unchanged
-    (slope offset : ℝ)
+    (slope : ℝ)
+    (offset : ℝ)
     (time : ℝ≥0) :
     let line        := fun input : ℝ => slope * input + offset
     let heated_line := APPLY_HEAT time line
@@ -1591,7 +1693,8 @@ theorem heat_leaves_a_line_unchanged
 variance of the noisy output of a line is the squared slope times the variance
 of the noise. -/
 theorem noise_charge_of_a_line_is_slope_squared_times_spread_squared
-    (slope offset : ℝ)
+    (slope : ℝ)
+    (offset : ℝ)
     (noise_spread : ℝ≥0)
     (input : ℝ) :
     let noise        := gaussianReal 0 (noise_spread ^ 2)
@@ -1617,9 +1720,11 @@ slope.** The average squared error of the line under noise of spread
 heat does nothing to a line, and the variance is the whole charge. This is
 `input_noise_is_a_charge_on_slope` for the bell curve. -/
 theorem input_noise_on_a_line_costs_slope_squared_times_spread_squared
-    (slope offset : ℝ)
+    (slope : ℝ)
+    (offset : ℝ)
     (noise_spread : ℝ≥0)
-    (input label : ℝ) :
+    (input : ℝ)
+    (label : ℝ) :
     let noise       := gaussianReal 0 (noise_spread ^ 2)
     let line        := fun input : ℝ => slope * input + offset
     let noisy_loss  := ∫ shift, (line (input + shift) - label) ^ 2 ∂noise

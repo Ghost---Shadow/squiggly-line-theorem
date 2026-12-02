@@ -2,20 +2,23 @@
 Long context: five bounds, with the plain English in
 `docs/connections/long-context-bounds.md`.
 
-* **F1.** A token repeated `k` times gets, all copies together, the share of one
-  copy with `log k` added to its score
+* **F1.** A token repeated `copy_count` times gets, all copies together, the
+  share of one copy with `log copy_count` added to its score
   (`repeated_token_gets_the_share_of_one_copy_with_log_added`), and the head's
-  output is the same (`repeated_token_gives_the_output_of_one_copy_with_log_added`).
+  output is the same
+  (`repeated_token_gives_the_output_of_one_copy_with_log_added`).
 * **A2.** With a penalty on distance, the tokens further than `distance_limit`
   steps get a share that falls geometrically
-  (`far_tokens_get_a_share_that_falls_geometrically`), so reading only the near
-  tokens is close to reading all (`reading_only_near_tokens_is_close_to_reading_all`).
-* **A1.** A layer whose scores read only the gap gives the same outputs when every
-  position is shifted (`relative_attention_layer_does_not_change_under_a_shift`).
-* **B3.** With a global token, a position is in the reach of any other after two
-  layers (`global_token_reaches_every_position_in_two_layers`).
-* **B2.** With gaps that double from layer to layer, `layer_count` layers reach
-  exactly `2 ^ layer_count` positions
+  (`far_tokens_get_a_share_that_falls_geometrically`), so reading only the
+  near tokens is close to reading all
+  (`reading_only_near_tokens_is_close_to_reading_all`).
+* **A1.** A layer whose scores read only the gap gives the same outputs when
+  every position is shifted
+  (`relative_attention_layer_does_not_change_under_a_shift`).
+* **B3.** With a global token, a position is in the reach of any other after
+  two layers (`global_token_reaches_every_position_in_two_layers`).
+* **B2.** With gaps that double from layer to layer, `layer_count` layers
+  reach exactly `2 ^ layer_count` positions
   (`doubling_gaps_reach_exactly_a_power_of_two`).
 
 A share is `APPLY_SOFTMAX`. The reach of a stack of masked attention layers is
@@ -24,10 +27,10 @@ does not change when the input is changed outside it.
 
 | Name                       | Meaning                                         |
 |----------------------------|-------------------------------------------------|
-| `TokensWithCopies`         | `copy_count` copies of one token, and the others |
+| `TokensWithCopies`         | `copy_count` copies of one token, and others    |
 | `TokensWithOneCopy`        | one copy of that token, and the others          |
 | `PositionedSequence`       | one value for each whole-number position        |
-| `ATTEND_BY_GAP`            | one head at one position, scores read the gap   |
+| `ATTEND_BY_GAP`            | one head at a position, scores read the gap     |
 | `APPLY_ATTENTION_BY_GAP`   | a layer of such heads                           |
 | `SHIFT_TOKENS`             | move every token the same number of places      |
 | `ATTEND_OVER`              | one head over a given set of positions          |
@@ -44,7 +47,7 @@ namespace SquigglyLine
 
 open Real
 
-/-! ## F1: a token repeated `k` times -/
+/-! ## F1: a token repeated `copy_count` times -/
 
 section Repeated
 
@@ -52,7 +55,9 @@ variable {Others : Type*} [Fintype Others]
 
 /-- The tokens of a context with `copy_count` copies of one token and some
 other tokens. Python: `[token] * copy_count + others`. -/
-abbrev TokensWithCopies (Others : Type*) (copy_count : ℕ) :=
+abbrev TokensWithCopies
+    (Others : Type*)
+    (copy_count : ℕ) :=
   Fin copy_count ⊕ Others
 
 /-- The tokens of a context with a single copy of that token and the same
@@ -60,16 +65,22 @@ other tokens. Python: `[token] + others`. -/
 abbrev TokensWithOneCopy (Others : Type*) := Unit ⊕ Others
 
 /-- The scores of a context with copies: every copy has `repeated_score`. -/
-def GET_SCORES_WITH_COPIES (copy_count : ℕ) (repeated_score : ℝ)
-    (other_scores : Others → ℝ) : TokensWithCopies Others copy_count → ℝ :=
+def GET_SCORES_WITH_COPIES
+    (copy_count : ℕ)
+    (repeated_score : ℝ)
+    (other_scores : Others → ℝ) :
+    TokensWithCopies Others copy_count → ℝ :=
   Sum.elim (fun _ => repeated_score) other_scores
 
 /-- The scores of a context with one copy, whose score is raised by
 `log copy_count`. -/
-noncomputable def GET_SCORES_WITH_ONE_COPY (copy_count : ℕ)
-    (repeated_score : ℝ) (other_scores : Others → ℝ) :
+noncomputable def GET_SCORES_WITH_ONE_COPY
+    (copy_count : ℕ)
+    (repeated_score : ℝ)
+    (other_scores : Others → ℝ) :
     TokensWithOneCopy Others → ℝ :=
   Sum.elim (fun _ => repeated_score + log copy_count) other_scores
+  -- `exp (log copy_count) = copy_count`: one copy now weighs as much as all
 
 /-- The two softmax denominators are the same number: `copy_count` copies of
 `exp repeated_score` are one copy of `exp (repeated_score + log copy_count)`. -/
@@ -93,8 +104,8 @@ theorem copies_and_one_raised_copy_have_the_same_total
     exp_log copy_count_is_positive, nsmul_eq_mul, Nat.cast_one, one_mul]
   ring
 
-/-- **A token repeated `k` times.** The shares of the `copy_count` copies,
-added up, equal the share of one copy whose score is raised by
+/-- **A token repeated `copy_count` times.** The shares of the `copy_count`
+copies, added up, equal the share of one copy whose score is raised by
 `log copy_count`, in a context with the same other tokens. -/
 theorem repeated_token_gets_the_share_of_one_copy_with_log_added
     (copy_count : ℕ)
@@ -143,7 +154,8 @@ theorem repeated_token_gives_the_output_of_one_copy_with_log_added
     let values_with_one_copy : TokensWithOneCopy Others → Values :=
       Sum.elim (fun _ => repeated_value) other_values
     let output_with_copies   := ATTEND scores_with_copies values_with_copies
-    let output_with_one_copy := ATTEND scores_with_one_copy values_with_one_copy
+    let output_with_one_copy :=
+      ATTEND scores_with_one_copy values_with_one_copy
     output_with_copies = output_with_one_copy := by
   intro scores_with_copies scores_with_one_copy values_with_copies
     values_with_one_copy
@@ -153,8 +165,9 @@ theorem repeated_token_gives_the_output_of_one_copy_with_log_added
         other_scores token : ℝ) :=
     copies_and_one_raised_copy_have_the_same_total
       copy_count repeated_score other_scores
-  have share_of_copies := repeated_token_gets_the_share_of_one_copy_with_log_added
-    copy_count repeated_score other_scores
+  have share_of_copies :=
+    repeated_token_gets_the_share_of_one_copy_with_log_added
+      copy_count repeated_score other_scores
   simp only [ATTEND, Fintype.sum_sum_type, values_with_copies,
     values_with_one_copy, Sum.elim_inl, Sum.elim_inr, Finset.univ_unique,
     Finset.sum_singleton, ← Finset.sum_smul]
@@ -176,24 +189,29 @@ section Penalty
 steps back has its own part of the score, `other_part distance`, minus
 `penalty_per_step` for each step.
 Python: `[other_part[d] - penalty_per_step * d for d in range(n)]`. -/
-def GET_SCORES_WITH_PENALTY {context_length : ℕ}
+def GET_SCORES_WITH_PENALTY
+    {context_length : ℕ}
     (penalty_per_step : ℝ)
     (other_part : Fin context_length → ℝ) : Fin context_length → ℝ :=
   fun distance => other_part distance - penalty_per_step * distance
 
 /-- The tokens more than `distance_limit` steps back. -/
-def GET_FAR_TOKENS {context_length : ℕ}
+def GET_FAR_TOKENS
+    {context_length : ℕ}
     (distance_limit : ℕ) : Finset (Fin context_length) :=
   Finset.univ.filter fun distance => distance_limit < distance.val
+  -- distance numbers the tokens, so `distance_limit + 1` is the first far one
 
 /-- The most the far tokens can get: the geometric tail
 `exp (-penalty * (distance_limit + 1)) / (1 - exp (-penalty))`, times
 `exp (2 * bound)` for the other part of the score.
-Python: `exp(2*B) * exp(-m*(D+1)) / (1 - exp(-m))`. -/
+Python: `exp(2*bound) * exp(-penalty*(limit+1)) / (1 - exp(-penalty))`. -/
 noncomputable def GET_FAR_SHARE_LIMIT
-    (penalty_per_step bound_on_other_part : ℝ)
+    (penalty_per_step : ℝ)
+    (bound_on_other_part : ℝ)
     (distance_limit : ℕ) : ℝ :=
-  exp (2 * bound_on_other_part) * exp (-penalty_per_step * (distance_limit + 1))
+  exp (2 * bound_on_other_part)  -- `exp b` above and `1 / exp (-b)` below
+    * exp (-penalty_per_step * (distance_limit + 1))
     / (1 - exp (-penalty_per_step))
 
 /-- **A penalty on distance.** Tokens are numbered by distance (token `d` is
@@ -205,7 +223,8 @@ theorem far_tokens_get_a_share_that_falls_geometrically
     {context_length : ℕ}
     (context_is_not_empty : 0 < context_length)
     (distance_limit : ℕ)
-    (penalty_per_step bound_on_other_part : ℝ)
+    (penalty_per_step : ℝ)
+    (bound_on_other_part : ℝ)
     (penalty_is_positive : 0 < penalty_per_step)
     (other_part : Fin context_length → ℝ)
     (other_part_is_bounded : ∀ distance,
@@ -213,8 +232,8 @@ theorem far_tokens_get_a_share_that_falls_geometrically
     let scores    := GET_SCORES_WITH_PENALTY penalty_per_step other_part
     let far_share := ∑ token ∈ GET_FAR_TOKENS distance_limit,
       APPLY_SOFTMAX scores token
-    let limit     := GET_FAR_SHARE_LIMIT penalty_per_step bound_on_other_part
-      distance_limit
+    let limit     :=
+      GET_FAR_SHARE_LIMIT penalty_per_step bound_on_other_part distance_limit
     far_share ≤ limit := by
   unfold_named_pieces
   set decay := exp (-penalty_per_step) with decay_def
@@ -229,7 +248,8 @@ theorem far_tokens_get_a_share_that_falls_geometrically
         ≤ exp bound_on_other_part * decay ^ token.val := by
     have part_is_at_most : other_part token ≤ bound_on_other_part :=
       (abs_le.mp (other_part_is_bounded token)).2
-    have decay_power : decay ^ token.val = exp (-penalty_per_step * token.val) := by
+    have decay_power :
+        decay ^ token.val = exp (-penalty_per_step * token.val) := by
       rw [decay_def, ← exp_nat_mul]; ring_nf
     rw [decay_power, ← exp_add]
     apply exp_le_exp.mpr
@@ -237,9 +257,11 @@ theorem far_tokens_get_a_share_that_falls_geometrically
     linarith
   -- The geometric tail, summed over the far tokens.
   have far_decays_add_up_to_at_most :
-      ∑ token ∈ GET_FAR_TOKENS (context_length := context_length) distance_limit,
+      ∑ token ∈ GET_FAR_TOKENS (context_length := context_length)
+          distance_limit,
         decay ^ token.val ≤ decay ^ (distance_limit + 1) / (1 - decay) := by
-    have sum_over_fin : ∑ token ∈ GET_FAR_TOKENS (context_length := context_length)
+    have sum_over_fin :
+        ∑ token ∈ GET_FAR_TOKENS (context_length := context_length)
           distance_limit, decay ^ token.val
         = ∑ distance ∈ Finset.Ico (distance_limit + 1) context_length,
           decay ^ distance := by
@@ -255,12 +277,13 @@ theorem far_tokens_get_a_share_that_falls_geometrically
     exact geom_sum_Ico_le_of_lt_one decay_is_positive.le decay_is_less_than_one
   -- The total is at least the term of the nearest token.
   have total_is_at_least_the_first :
-      exp (-bound_on_other_part) ≤
-        ∑ token, exp (GET_SCORES_WITH_PENALTY penalty_per_step other_part token) := by
+      exp (-bound_on_other_part) ≤ ∑ token,
+        exp (GET_SCORES_WITH_PENALTY penalty_per_step other_part token) := by
     have part_is_at_least : -bound_on_other_part ≤ other_part first :=
       (abs_le.mp (other_part_is_bounded first)).1
     calc exp (-bound_on_other_part)
-        ≤ exp (GET_SCORES_WITH_PENALTY penalty_per_step other_part first) := by
+        ≤ exp (GET_SCORES_WITH_PENALTY penalty_per_step
+            other_part first) := by
           apply exp_le_exp.mpr
           simpa [GET_SCORES_WITH_PENALTY, first_def] using part_is_at_least
       _ ≤ _ := Finset.single_le_sum (f := fun token => exp
@@ -269,9 +292,11 @@ theorem far_tokens_get_a_share_that_falls_geometrically
   have total_is_positive : 0 < exp (-bound_on_other_part) := exp_pos _
   simp only [APPLY_SOFTMAX, ← Finset.sum_div]
   have far_sum_is_at_most :
-      ∑ token ∈ GET_FAR_TOKENS (context_length := context_length) distance_limit,
+      ∑ token ∈ GET_FAR_TOKENS (context_length := context_length)
+          distance_limit,
           exp (GET_SCORES_WITH_PENALTY penalty_per_step other_part token)
-        ≤ exp bound_on_other_part * (decay ^ (distance_limit + 1) / (1 - decay)) :=
+        ≤ exp bound_on_other_part
+          * (decay ^ (distance_limit + 1) / (1 - decay)) :=
     calc _ ≤ ∑ token ∈ GET_FAR_TOKENS (context_length := context_length)
             distance_limit, exp bound_on_other_part * decay ^ token.val :=
           Finset.sum_le_sum fun token _ => far_term_is_at_most token
@@ -291,9 +316,12 @@ theorem far_tokens_get_a_share_that_falls_geometrically
     lt_of_lt_of_le total_is_positive total_is_at_least_the_first
   rw [div_le_iff₀ total_is_positive']
   simp only [GET_FAR_SHARE_LIMIT, ← decay_def, exp_two_bound, ← decay_power]
-  have tail_is_not_negative : 0 ≤ decay ^ (distance_limit + 1) / (1 - decay) :=
-    div_nonneg (pow_nonneg decay_is_positive.le _) one_minus_decay_is_positive.le
-  have rescale : exp bound_on_other_part / exp (-bound_on_other_part)
+  have tail_is_not_negative :
+      0 ≤ decay ^ (distance_limit + 1) / (1 - decay) :=
+    div_nonneg (pow_nonneg decay_is_positive.le _)
+      one_minus_decay_is_positive.le
+  have rescale :
+      exp bound_on_other_part / exp (-bound_on_other_part)
         * decay ^ (distance_limit + 1) / (1 - decay)
       = exp bound_on_other_part / exp (-bound_on_other_part)
         * (decay ^ (distance_limit + 1) / (1 - decay)) := by ring
@@ -320,13 +348,15 @@ theorem reading_only_near_tokens_is_close_to_reading_all
     {context_length : ℕ}
     (context_is_not_empty : 0 < context_length)
     (distance_limit : ℕ)
-    (penalty_per_step bound_on_other_part : ℝ)
+    (penalty_per_step : ℝ)
+    (bound_on_other_part : ℝ)
     (penalty_is_positive : 0 < penalty_per_step)
     (other_part : Fin context_length → ℝ)
     (other_part_is_bounded : ∀ distance,
       |other_part distance| ≤ bound_on_other_part)
     (values : Fin context_length → ℝ)
-    {lower_bound upper_bound : ℝ}
+    {lower_bound : ℝ}
+    {upper_bound : ℝ}
     (values_above_lower : ∀ token, lower_bound ≤ values token)
     (values_below_upper : ∀ token, values token ≤ upper_bound) :
     let scores       := GET_SCORES_WITH_PENALTY penalty_per_step other_part
@@ -336,8 +366,8 @@ theorem reading_only_near_tokens_is_close_to_reading_all
     let average      := ∑ token, APPLY_SOFTMAX scores token * values token
     let near_average := (∑ token ∈ near_tokens,
       APPLY_SOFTMAX scores token * values token) / near_share
-    let limit        := GET_FAR_SHARE_LIMIT penalty_per_step bound_on_other_part
-      distance_limit
+    let limit        :=
+      GET_FAR_SHARE_LIMIT penalty_per_step bound_on_other_part distance_limit
     let value_range  := upper_bound - lower_bound
     |average - near_average| ≤ limit * value_range := by
   intro scores near_tokens near_share average near_average limit value_range
@@ -376,7 +406,8 @@ abbrev PositionedSequence (Value : Type*) := ℤ → Value
 
 /-- Move every token `shift` places along: the token that was at `position`
 is now at `position + shift`. Python: `{p + shift: x[p] for p in x}`. -/
-def SHIFT_TOKENS (shift : ℤ)
+def SHIFT_TOKENS
+    (shift : ℤ)
     (inputs : PositionedSequence Value) : PositionedSequence Value :=
   fun position => inputs (position - shift)
 
@@ -404,10 +435,13 @@ noncomputable def APPLY_ATTENTION_BY_GAP
     (value : Value → Value)
     (reads : ℤ → Finset ℤ) :
     PositionedSequence Value → PositionedSequence Value :=
-  fun inputs position => ATTEND_BY_GAP score value (reads position) inputs position
+  fun inputs position =>
+    ATTEND_BY_GAP score value (reads position) inputs position
 
 /-- The positions of a window: the position and the `width` before it. -/
-def GET_WINDOW (width : ℕ) (position : ℤ) : Finset ℤ :=
+def GET_WINDOW
+    (width : ℕ)
+    (position : ℤ) : Finset ℤ :=
   Finset.Icc (position - width) position
 
 /-- **One head, shifted.** Move every token `shift` places along, and the
@@ -418,7 +452,8 @@ theorem relative_head_does_not_change_under_a_shift
     (value : Value → Value)
     (context : Finset ℤ)
     (inputs : PositionedSequence Value)
-    (position shift : ℤ) :
+    (position : ℤ)
+    (shift : ℤ) :
     let shifted_context := context.image fun other => other + shift
     let shifted_output  := ATTEND_BY_GAP score value shifted_context
       (SHIFT_TOKENS shift inputs) (position + shift)
@@ -427,7 +462,8 @@ theorem relative_head_does_not_change_under_a_shift
   unfold_named_pieces
   have add_is_injective : Function.Injective fun other : ℤ => other + shift :=
     fun _ _ same => by simpa using same
-  simp only [ATTEND_BY_GAP, Finset.sum_image fun _ _ _ _ same => add_is_injective same,
+  simp only [ATTEND_BY_GAP,
+    Finset.sum_image fun _ _ _ _ same => add_is_injective same,
     SHIFT_TOKENS, add_sub_cancel_right]
   -- The gap `(position + shift) - (other + shift)` is `position - other`.
   simp only [add_sub_add_right_eq_sub]
@@ -442,7 +478,8 @@ theorem relative_attention_layer_does_not_change_under_a_shift
     (reads : ℤ → Finset ℤ)
     (shift : ℤ)
     (reads_move_with_the_shift : ∀ position,
-      reads (position + shift) = (reads position).image fun other => other + shift)
+      reads (position + shift)
+        = (reads position).image fun other => other + shift)
     (inputs : PositionedSequence Value)
     (position : ℤ) :
     let layer           := APPLY_ATTENTION_BY_GAP score value reads
@@ -458,9 +495,11 @@ theorem relative_attention_layer_does_not_change_under_a_shift
 layer whose queries read the `width` positions before them (and themselves). -/
 theorem window_moves_with_the_shift
     (width : ℕ)
-    (shift position : ℤ) :
+    (shift : ℤ)
+    (position : ℤ) :
     let moved_window := GET_WINDOW width (position + shift)
-    let window       := (GET_WINDOW width position).image fun other => other + shift
+    let window       :=
+      (GET_WINDOW width position).image fun other => other + shift
     moved_window = window := by
   unfold_named_pieces
   simp only [GET_WINDOW, Finset.image_add_right_Icc]
@@ -507,7 +546,8 @@ noncomputable def APPLY_MASKED_ATTENTION
     (score : Value → Value → ℝ)
     (value : Value → Value)
     (reads : ℕ → Finset ℕ) : SequenceLayer Value :=
-  fun inputs position => ATTEND_OVER score value (reads position) inputs position
+  fun inputs position =>
+    ATTEND_OVER score value (reads position) inputs position
 
 /-- A stack of masked layers. Layer number `layer` (the first applied is number
 0) has its own scores, values and pattern.
@@ -519,13 +559,15 @@ noncomputable def RUN_MASKED_STACK
   | 0 => id
   | layer_count + 1 => fun inputs =>
       APPLY_MASKED_ATTENTION (scores layer_count) (values layer_count)
-        (reads layer_count) (RUN_MASKED_STACK scores values reads layer_count inputs)
+        (reads layer_count)
+        (RUN_MASKED_STACK scores values reads layer_count inputs)
 
 /-- The input positions that the output at `position` can depend on after
 `layer_count` layers. With no layer, the position itself. One more layer: what
 the position's own value below depended on (the query is read by its own
 score), and what each position it reads depended on.
-Python: `reach[0] = {q}`; `reach[l + 1] = reach[l][q] | union(reach[l][p] for p in reads[l][q])`. -/
+Python: `reach[0] = {q}`;
+`reach[l + 1] = reach[l][q] | union(reach[l][p] for p in reads[l][q])`. -/
 def GET_REACHED_POSITIONS
     (reads : ℕ → ℕ → Finset ℕ) : ℕ → ℕ → Finset ℕ
   | 0, position => {position}
@@ -538,7 +580,9 @@ def GET_REACHED_POSITIONS
 a position that the last layer reads. -/
 theorem reached_after_one_more_layer
     (reads : ℕ → ℕ → Finset ℕ)
-    (layer_count position other : ℕ) :
+    (layer_count : ℕ)
+    (position : ℕ)
+    (other : ℕ) :
     other ∈ GET_REACHED_POSITIONS reads (layer_count + 1) position
       ↔ other ∈ GET_REACHED_POSITIONS reads layer_count position
         ∨ ∃ read ∈ reads layer_count position,
@@ -548,7 +592,8 @@ theorem reached_after_one_more_layer
 /-- A position always reaches itself. -/
 theorem position_is_in_its_own_reach
     (reads : ℕ → ℕ → Finset ℕ)
-    (layer_count position : ℕ) :
+    (layer_count : ℕ)
+    (position : ℕ) :
     position ∈ GET_REACHED_POSITIONS reads layer_count position := by
   induction layer_count with
   | zero => simp [GET_REACHED_POSITIONS]
@@ -565,8 +610,9 @@ theorem masked_stack_reads_only_its_reach
     (reads : ℕ → ℕ → Finset ℕ)
     (layer_count : ℕ) :
     ∀ (position : ℕ) (inputs other_inputs : TokenSequence Value),
-      let inputs_agree := ∀ other ∈ GET_REACHED_POSITIONS reads layer_count position,
-        inputs other = other_inputs other
+      let inputs_agree :=
+        ∀ other ∈ GET_REACHED_POSITIONS reads layer_count position,
+          inputs other = other_inputs other
       let stack := RUN_MASKED_STACK scores values reads layer_count
       inputs_agree → stack inputs position = stack other_inputs position := by
   unfold_named_pieces
@@ -577,38 +623,48 @@ theorem masked_stack_reads_only_its_reach
   | succ layer_count earlier =>
     intro position inputs other_inputs inputs_agree
     have below_agrees (read : ℕ)
-        (read_is_reached : ∀ other ∈ GET_REACHED_POSITIONS reads layer_count read,
-          other ∈ GET_REACHED_POSITIONS reads (layer_count + 1) position) :
+        (read_is_reached :
+          ∀ other ∈ GET_REACHED_POSITIONS reads layer_count read,
+            other ∈ GET_REACHED_POSITIONS reads (layer_count + 1) position) :
         RUN_MASKED_STACK scores values reads layer_count inputs read
-          = RUN_MASKED_STACK scores values reads layer_count other_inputs read :=
+          = RUN_MASKED_STACK scores values reads layer_count other_inputs
+              read :=
       earlier read inputs other_inputs fun other other_in =>
         inputs_agree other (read_is_reached other other_in)
     have own_value := below_agrees position fun other other_in =>
-      (reached_after_one_more_layer reads layer_count position other).mpr (Or.inl other_in)
-    have read_value (read : ℕ) (read_in : read ∈ reads layer_count position) :=
+      (reached_after_one_more_layer reads layer_count position other).mpr
+        (Or.inl other_in)
+    have read_value (read : ℕ)
+        (read_in : read ∈ reads layer_count position) :=
       below_agrees read fun other other_in =>
         (reached_after_one_more_layer reads layer_count position other).mpr
           (Or.inr ⟨read, read_in, other_in⟩)
     simp only [RUN_MASKED_STACK, APPLY_MASKED_ATTENTION, ATTEND_OVER, own_value]
     refine congrArg₂ (· • ·) (congrArg _ ?_) ?_ <;>
-      exact Finset.sum_congr rfl fun read read_in => by rw [read_value read read_in]
+      exact Finset.sum_congr rfl fun read read_in => by
+        rw [read_value read read_in]
 
 /-! ### B3: a global token -/
 
 /-- A pattern with a global token at position `global_position`, for a context
 of `length` positions: the global token reads every position, and every other
 position reads itself and the global token. -/
-def GLOBAL_PATTERN (length global_position : ℕ) (position : ℕ) : Finset ℕ :=
+def GLOBAL_PATTERN
+    (length : ℕ)
+    (global_position : ℕ)
+    (position : ℕ) : Finset ℕ :=
   if position = global_position then Finset.range length
   else {position, global_position}
 
 /-- **Any two tokens are two layers apart.** With a global token (in every
-layer), every position of the context is in the reach of every position after two
-layers. -/
+layer), every position of the context is in the reach of every position after
+two layers. -/
 theorem global_token_reaches_every_position_in_two_layers
-    (length global_position : ℕ)
+    (length : ℕ)
+    (global_position : ℕ)
     (global_is_in_the_context : global_position < length)
-    (position other : ℕ)
+    (position : ℕ)
+    (other : ℕ)
     (other_is_in_the_context : other < length) :
     let reads := fun _ : ℕ => GLOBAL_PATTERN length global_position
     other ∈ GET_REACHED_POSITIONS reads 2 position := by
@@ -617,7 +673,8 @@ theorem global_token_reaches_every_position_in_two_layers
   right
   refine ⟨global_position, ?_, ?_⟩
   · by_cases position_is_global : position = global_position
-    · simp [reads, GLOBAL_PATTERN, position_is_global, global_is_in_the_context]
+    · simp [reads, GLOBAL_PATTERN, position_is_global,
+        global_is_in_the_context]
     · simp [reads, GLOBAL_PATTERN, position_is_global]
   · rw [reached_after_one_more_layer]
     right
@@ -628,7 +685,10 @@ theorem global_token_reaches_every_position_in_two_layers
 /-- **One layer is not enough.** If the three positions are different, one
 layer does not carry `other` to `position`. -/
 theorem one_layer_does_not_reach_a_third_position
-    (length global_position position other : ℕ)
+    (length : ℕ)
+    (global_position : ℕ)
+    (position : ℕ)
+    (other : ℕ)
     (position_is_not_global : position ≠ global_position)
     (other_is_not_global : other ≠ global_position)
     (other_is_not_the_position : other ≠ position) :
@@ -642,17 +702,23 @@ theorem one_layer_does_not_reach_a_third_position
 
 /-- The pattern of layer number `layer`: a position reads itself and the
 position `2 ^ layer` before it, if there is one. -/
-def GET_DOUBLING_PATTERN (layer : ℕ) (position : ℕ) : Finset ℕ :=
-  if 2 ^ layer ≤ position then {position, position - 2 ^ layer} else {position}
+def GET_DOUBLING_PATTERN
+    (layer : ℕ)
+    (position : ℕ) : Finset ℕ :=
+  if 2 ^ layer ≤ position then {position, position - 2 ^ layer}
+  else {position}
 
 /-- **The reach of doubling gaps.** With the pattern of layer number `layer` in
 layer number `layer`, a position is reached after `layer_count` layers exactly
 when it is at or before the query and fewer than `2 ^ layer_count` places
 before it. So the reach is `2 ^ layer_count` positions, itself included. -/
 theorem doubling_gaps_reach_exactly_a_power_of_two
-    (layer_count query other : ℕ) :
+    (layer_count : ℕ)
+    (query : ℕ)
+    (other : ℕ) :
     let reach := GET_REACHED_POSITIONS GET_DOUBLING_PATTERN layer_count query
-    other ∈ reach ↔ other ≤ query ∧ query - other < 2 ^ layer_count := by
+    other ∈ reach ↔
+      other ≤ query ∧ query - other < 2 ^ layer_count := by
   unfold_named_pieces
   induction layer_count generalizing query with
   | zero =>
@@ -682,8 +748,10 @@ anywhere except the `2 ^ layer_count` positions up to and including `query`. -/
 theorem doubling_gap_stack_reads_only_its_window
     (scores : ℕ → Value → Value → ℝ)
     (values : ℕ → Value → Value)
-    (layer_count query : ℕ)
-    (inputs other_inputs : TokenSequence Value)
+    (layer_count : ℕ)
+    (query : ℕ)
+    (inputs : TokenSequence Value)
+    (other_inputs : TokenSequence Value)
     (inputs_agree_on_the_window : ∀ other, other ≤ query →
       query - other < 2 ^ layer_count → inputs other = other_inputs other) :
     let stack := RUN_MASKED_STACK scores values GET_DOUBLING_PATTERN layer_count
@@ -692,7 +760,8 @@ theorem doubling_gap_stack_reads_only_its_window
   refine masked_stack_reads_only_its_reach scores values GET_DOUBLING_PATTERN
     layer_count query inputs other_inputs fun other other_in => ?_
   obtain ⟨other_before_query, within_reach⟩ :=
-    (doubling_gaps_reach_exactly_a_power_of_two layer_count query other).mp other_in
+    (doubling_gaps_reach_exactly_a_power_of_two layer_count query other).mp
+      other_in
   exact inputs_agree_on_the_window other other_before_query within_reach
 
 end Reach

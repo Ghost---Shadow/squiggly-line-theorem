@@ -641,7 +641,7 @@ write the name.
 - `geometric_series_has_finite_slope`: The series has finite slope when `growth < 1`. (ch 51)
 - `geometric_series_pays_the_slope_tax`: The series pays the slope tax. (ch 51)
 
-#### [HeatEquation.lean](../lean/SquigglyLine/Connections/HeatEquation.lean): Heat and the squiggly line: what an average against a bell curve does to a curve.
+#### [HeatEquation.lean](../lean/SquigglyLine/Connections/HeatEquation.lean): Heat and the squiggly line: what an average against a bell curve does to a
 
 - `average_sine_under_a_bell_curve_is_zero`: A sine under a bell curve averages to zero: the bell curve is even and the sine is odd.
 - `heat_keeps_a_wave_a_wave`: Heat keeps a wave a wave.
@@ -712,7 +712,7 @@ write the name.
 #### [LongContextBounds.lean](../lean/SquigglyLine/Connections/LongContextBounds.lean): Long context: five bounds, with the plain English in
 
 - `copies_and_one_raised_copy_have_the_same_total`: The two softmax denominators are the same number: `copy_count` copies of `exp repeated_score` are ...
-- `repeated_token_gets_the_share_of_one_copy_with_log_added`: A token repeated `k` times.
+- `repeated_token_gets_the_share_of_one_copy_with_log_added`: A token repeated `copy_count` times.
 - `repeated_token_gives_the_output_of_one_copy_with_log_added`: The output is the same.
 - `far_tokens_get_a_share_that_falls_geometrically`: A penalty on distance.
 - `reading_only_near_tokens_is_close_to_reading_all`: Reading only the near tokens.
@@ -794,7 +794,7 @@ write the name.
 - `quadratic_makes_at_most_two_squiggles`: A quadratic is below, above, below and above a level at four increasing inputs only if it is not a ...
 - `bilinear_layer_along_a_line_is_a_quadratic`: A bilinear layer along a line is a quadratic.
 - `bilinear_layer_makes_at_most_two_squiggles`: A bilinear layer makes at most two squiggles, along any line and with any number of units and any ...
-- `swish_is_within_one_of_relu`: The swish is within one of the ReLU, at every input: the gap is `|z| / (1 + e ^ |z|)`, and `e ^ w` ...
+- `swish_is_within_one_of_relu`: The swish is within one of the ReLU, at every input: the gap is `|input| / (1 + exp |input|)`, and ...
 - `scaled_swish_is_within_one_over_scale_of_relu`: A scaled swish, `swish (scale * input) / scale`, is within `1 / scale` of the ReLU of `input`.
 - `swiglu_layer_follows_relu_layer`: A SwiGLU layer follows a ReLU layer.
 - `squiggles_survive_a_small_change`: Squiggles survive a small change.
