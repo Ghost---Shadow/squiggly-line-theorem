@@ -199,6 +199,26 @@ It uses slope (chapter 3), nearness (chapter 4) and the sine theorem
 (chapter 6), and the squeeze of chapter 7. The plane takes the place of
 the line, and its distance is the larger of the two coordinate distances.
 
+## More than two inputs
+
+Nothing above needs exactly two. A term can be a product of one wave per
+input, for any finite number of inputs, and every statement carries over: the
+distribution of the output at one input is still the same at every input
+(`hyper_egg_carton_output_is_the_base_at_uniform_phases`), the slope limit is
+now the sum over the terms of `|amplitude|` times the sum over the inputs of
+`|frequency|` (`every_hyper_egg_carton_has_bounded_slope`), and with one
+dominant term the surface covers the same band within any reach that is at
+least the half wave of that term along every input
+(`dominant_term_hyper_egg_carton_covers_its_band`). The four claims together
+are `squiggly_line_theorem_for_the_hyper_egg_carton`.
+
+The one new step is in the slope. A product of numbers that are at most 1 in
+size changes by at most the sum of the changes of its factors. You can see it
+for two factors: `u × v` against `u' × v'` changes by at most `|u - u'|` plus
+`|v - v'|`. For more factors, add one at a time.
+
+The notebook checks three inputs. The numbers are in "Run it yourself".
+
 ## Run it yourself
 
 The notebook `experiments/connections/egg_carton.ipynb` samples the random
@@ -226,6 +246,16 @@ surface only at its peaks, and a grid search cannot see a touch.
 The picture on the right is the measured worst reach, with the reach at
 squeeze 1 divided by the squeeze drawn beside it.
 
+For three inputs (experiment 6 of the notebook, predictions committed before
+the run): the KS statistic between two inputs is 0.0028 and between squeeze 1
+and squeeze 4 is 0.0035; the control gives 0.090, above the line of 0.05 but
+with less margin than for two inputs. No draw exceeds its slope limit, and the
+median slope at squeeze 4 over squeeze 1 is 4.04. With a dominant term the
+worst reach is at most 0.347 of the half-wave bound, the ratio of the worst
+reach at squeeze 1 to squeeze 2 is 1.99 on average, and a label above main
+plus others is never hit. For 120 data points the smallest slack in the slope
+tax is +0.0920.
+
 Run it with `jupyter nbconvert --to notebook --execute --inplace
 experiments/connections/egg_carton.ipynb`.
 
@@ -246,8 +276,10 @@ experiments/connections/egg_carton.ipynb`.
 - **The model is a simplified one.** The phases are independent and
   uniform, the frequencies are chosen and not trained, and the amplitudes
   are fixed. Nothing here is about training a surface.
-- **Two inputs only.** The same for any number of inputs is on the list in
-  `PROGRESS.md`, not done.
+- **Three inputs were measured.** The statements are proved for any finite
+  number of inputs, and the notebook checks three. The reach bound is for
+  the worst input and axis, and the measured reach for three inputs is far
+  below it.
 - **The distance in the plane is the larger of the two coordinate
   distances.** The slope limit and the reach are for that distance.
 

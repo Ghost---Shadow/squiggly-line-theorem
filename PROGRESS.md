@@ -20,7 +20,7 @@ priority on 25 Nov 2026. The
 <!-- burndown:start -->
 ![Burn-down chart: items still to do against the date, with the straight line to zero](docs/burndown.svg)
 
-**ETA 2027-01-06.** 307.0 items are left. The pace so far is 62 items per working day (123 items ticked on 2 working days), and the project is worked on 1 day a week, so that is 5.0 more working days. That is a short history, and the items are not of equal size, so treat it as a guess, not a promise. 6 more items were ticked in overtime, outside the working day. They lower the items left and are not counted in the pace. As of 2026-12-02. The blue line is read from git (every commit that changed this list); the dashed line is the straight line to zero at that pace. When items are added to the list the blue line goes up; such a step is not counted in the pace.
+**ETA 2027-01-06.** 306.0 items are left. The pace so far is 62 items per working day (124 items ticked on 2 working days), and the project is worked on 1 day a week, so that is 4.9 more working days. That is a short history, and the items are not of equal size, so treat it as a guess, not a promise. 6 more items were ticked in overtime, outside the working day. They lower the items left and are not counted in the pace. As of 2026-12-02. The blue line is read from git (every commit that changed this list); the dashed line is the straight line to zero at that pace. When items are added to the list the blue line goes up; such a step is not counted in the pace.
 <!-- burndown:end -->
 
 ## First priority since 2 Dec 2026: the egg carton model
@@ -42,7 +42,7 @@ The plan is in
 - [x] Egg carton: a notebook, with predictions written before the run
 - [x] Egg carton: a figure
 - [x] Egg carton: a place in the book, with what is not shown (chapter 50)
-- [ ] Hyper egg carton: the same for any number of inputs
+- [x] Hyper egg carton: the same for any number of inputs (Lean, notebook with three inputs, page and chapter; the Lean is not yet restyled by a helper)
 
 ## Second priority since 2 Dec 2026: rubber discs as a trainable plate
 

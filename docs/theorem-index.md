@@ -308,20 +308,20 @@ write the name.
 #### [HyperEggCarton.lean](../lean/SquigglyLine/Theorem/HyperEggCarton.lean): The hyper egg carton: the egg carton of `EggCarton.lean` with any finite set
 
 - `hyper_egg_carton_base_is_measurable`: The sum with only the phases left depends on the phases in a measurable way, so its distribution is ...
-- `hyper_egg_carton_output_is_the_base_at_uniform_phases`: The output at any input is the hyper egg carton at uniform phases.
+- `hyper_egg_carton_output_is_the_base_at_uniform_phases`: The output at any input is the hyper egg carton at uniform phases. (ch 50)
 - `hyper_egg_carton_has_the_same_output_distribution_at_every_input`: The hyper egg carton has the same output distribution at every input.
 - `squeezing_a_hyper_egg_carton_scales_its_frequencies`: Squeezing the hyper egg carton scales its frequencies.
 - `squeezing_a_hyper_egg_carton_changes_no_one_point_distribution`: No better.
 - `product_of_bounded_numbers_changes_by_at_most_the_sum_of_the_changes`: A product of numbers that are at most 1 in size changes by at most the sum of the changes of its ...
-- `every_hyper_egg_carton_has_bounded_slope`: Steeper.
+- `every_hyper_egg_carton_has_bounded_slope`: Steeper. (ch 50)
 - `hyper_egg_carton_pays_the_slope_tax`: The slope tax for the hyper egg carton.
 - `squeezed_hyper_egg_carton_covers_its_band_within_a_shorter_reach`: Closer, from the line to the hyper surface.
-- `dominant_term_hyper_egg_carton_covers_its_band`: Closer, with one dominant term.
+- `dominant_term_hyper_egg_carton_covers_its_band`: Closer, with one dominant term. (ch 50)
 
 #### [HyperEggCartonTheorem.lean](../lean/SquigglyLine/Theorem/HyperEggCartonTheorem.lean): The squiggly line theorem, for a hyper egg carton with one dominant term.
 
 - `squeezed_dominant_hyper_egg_carton_covers_its_band`: Every draw of the squeezed hyper egg carton covers the dominant band within the reach divided by ...
-- `squiggly_line_theorem_for_the_hyper_egg_carton`: The squiggly line theorem (for a hyper egg carton with one dominant term).
+- `squiggly_line_theorem_for_the_hyper_egg_carton`: The squiggly line theorem (for a hyper egg carton with one dominant term). (ch 50)
 
 #### [Marginal.lean](../lean/SquigglyLine/Theorem/Marginal.lean): A regression loss sees only one-point marginals.
 
