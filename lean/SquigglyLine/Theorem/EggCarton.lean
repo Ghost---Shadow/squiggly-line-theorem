@@ -482,4 +482,148 @@ theorem one_term_egg_carton_covers_its_band_within_half_a_wave
     rw [top, mul_one]
     exact across_hit
 
+/-- **Closer, with one dominant term.** Pick one term of the egg carton. Every
+draw covers the band `[-(main - others), main - others]` within the larger of
+a half wave across and a half wave up of that term, where `main` is the size of
+its amplitude and `others` is the sum of the sizes of all the other
+amplitudes. When no term dominates the band is empty, and there is nothing to
+cover: two equal terms with opposite signs can cancel completely.
+
+Find a vertical segment, within that reach of the input, from a point where the
+main term is at its top to a point where it is at its bottom. The other terms
+move the surface by at most `others`, so the surface is above the label at one
+end and below it at the other. The surface is continuous, so it hits the label
+somewhere on the segment. -/
+theorem dominant_term_egg_carton_covers_its_band_within_half_a_wave
+    [DecidableEq Term]
+    (amplitude frequency_x frequency_y : Model Term)
+    (frequency_x_pos : ∀ term, 0 < frequency_x term)
+    (frequency_y_pos : ∀ term, 0 < frequency_y term)
+    (phases : EggCartonPhases Term)
+    (main : Term) :
+    let egg_carton :=
+      (MAKE_RANDOM_EGG_CARTON amplitude frequency_x frequency_y).eval phases
+    let others := ∑ term ∈ Finset.univ.erase main, |amplitude term|
+    let dominant_band := Set.Icc (-(|amplitude main| - others))
+      (|amplitude main| - others)
+    let half_wave :=  -- half a wave of frequency `f` is `PI / f` wide
+      max (PI / frequency_x main) (PI / frequency_y main)
+    COVERS_WITHIN egg_carton half_wave dominant_band := by
+  intro egg_carton others dominant_band half_wave
+  choose phase_x circle_x using fun term =>
+    circle_sine_is_a_real_sine (phases term).1
+  choose phase_y circle_y using fun term =>
+    circle_sine_is_a_real_sine (phases term).2
+  -- The sum of ordinary sines, term by term.
+  let piece : Term → SurfaceInput → ℝ := fun term point =>
+    amplitude term * sin (frequency_x term * point.1 + phase_x term)
+      * sin (frequency_y term * point.2 + phase_y term)
+  have value : ∀ point, egg_carton point = ∑ term, piece term point := by
+    intro point
+    simp only [egg_carton, piece, MAKE_RANDOM_EGG_CARTON,
+      GET_EGG_CARTON_VALUE, circle_x, circle_y]
+  -- Every piece is at most its amplitude, so the others move the sum by at most `others`.
+  have piece_le : ∀ term point, |piece term point| ≤ |amplitude term| := by
+    intro term point
+    simp only [piece, abs_mul]
+    have first := abs_sin_le_one (frequency_x term * point.1 + phase_x term)
+    have second := abs_sin_le_one (frequency_y term * point.2 + phase_y term)
+    calc |amplitude term| * |sin (frequency_x term * point.1 + phase_x term)|
+          * |sin (frequency_y term * point.2 + phase_y term)|
+        ≤ |amplitude term| * 1 * 1 := by gcongr
+      _ = |amplitude term| := by ring
+  have others_move_little : ∀ point,
+      |egg_carton point - piece main point| ≤ others := by
+    intro point
+    have split := Finset.add_sum_erase Finset.univ (fun term => piece term point)
+      (Finset.mem_univ main)
+    rw [value, ← split, add_sub_cancel_left]
+    refine (Finset.abs_sum_le_sum_abs _ _).trans ?_
+    exact Finset.sum_le_sum fun term _ => piece_le term point
+  -- The surface is continuous, because its slope is bounded.
+  have continuous_surface : Continuous egg_carton :=
+    (every_egg_carton_has_bounded_slope amplitude frequency_x frequency_y
+      phases).continuous
+  intro point label label_in_band
+  obtain ⟨label_ge, label_le⟩ := label_in_band
+  -- The sign that turns the main amplitude into its size.
+  obtain ⟨sign, sign_is_one_or_minus_one, amplitude_times_sign⟩ :
+      ∃ sign : ℝ, (sign = 1 ∨ sign = -1) ∧
+        amplitude main * sign = |amplitude main| := by
+    rcases le_total 0 (amplitude main) with nonneg | nonpos
+    · exact ⟨1, Or.inl rfl, by rw [mul_one, abs_of_nonneg nonneg]⟩
+    · exact ⟨-1, Or.inr rfl, by rw [mul_neg_one, abs_of_nonpos nonpos]⟩
+  have sign_in_band : ∀ target : ℝ, (target = 1 ∨ target = -1) →
+      target ∈ GET_SINE_BAND (1 : ℝ) := by
+    rintro target (rfl | rfl) <;> simp [GET_SINE_BAND]
+  have minus_sign_is_one_or_minus_one : -sign = 1 ∨ -sign = -1 := by
+    rcases sign_is_one_or_minus_one with h | h <;> simp [h]
+  -- Across: the wave across of the main term reaches its top.
+  obtain ⟨across, across_near, across_top⟩ :=
+    sine_covers_its_band_within_half_a_wave 1 (phase_x main)
+      (frequency_x_pos main) point.1 1 ⟨by norm_num, by norm_num⟩
+  -- Up: one point where the wave up has the sign, one where it has the opposite sign.
+  obtain ⟨up_top, up_top_near, up_top_value⟩ :=
+    sine_covers_its_band_within_half_a_wave 1 (phase_y main)
+      (frequency_y_pos main) point.2 sign
+      (sign_in_band sign sign_is_one_or_minus_one)
+  obtain ⟨up_bottom, up_bottom_near, up_bottom_value⟩ :=
+    sine_covers_its_band_within_half_a_wave 1 (phase_y main)
+      (frequency_y_pos main) point.2 (-sign)
+      (sign_in_band (-sign) minus_sign_is_one_or_minus_one)
+  have across_top' : sin (frequency_x main * across + phase_x main) = 1 := by
+    simpa using across_top
+  have up_top_value' : sin (frequency_y main * up_top + phase_y main) = sign := by
+    simpa using up_top_value
+  have up_bottom_value' :
+      sin (frequency_y main * up_bottom + phase_y main) = -sign := by
+    simpa using up_bottom_value
+  -- The main term at the two ends of the segment.
+  have at_top : piece main (across, up_top) = |amplitude main| := by
+    simp only [piece]
+    rw [across_top', up_top_value', mul_one, amplitude_times_sign]
+  have at_bottom : piece main (across, up_bottom) = -|amplitude main| := by
+    simp only [piece]
+    rw [across_top', up_bottom_value', mul_one, mul_neg, amplitude_times_sign]
+  have top_above : label ≤ egg_carton (across, up_top) := by
+    have := (abs_le.mp (others_move_little (across, up_top))).1
+    linarith
+  have bottom_below : egg_carton (across, up_bottom) ≤ label := by
+    have := (abs_le.mp (others_move_little (across, up_bottom))).2
+    linarith
+  -- Walk from the top to the bottom along the vertical segment.
+  let walk : ℝ → ℝ := fun fraction =>
+    egg_carton (across, (1 - fraction) * up_top + fraction * up_bottom)
+  have walk_continuous : Continuous walk :=
+    continuous_surface.comp (by fun_prop)
+  obtain ⟨fraction, ⟨fraction_nonneg, fraction_le_one⟩, fraction_hits⟩ :=
+    intermediate_value_Icc' (zero_le_one' ℝ) walk_continuous.continuousOn
+      ⟨by simpa [walk] using bottom_below, by simpa [walk] using top_above⟩
+  refine ⟨(across, (1 - fraction) * up_top + fraction * up_bottom), ?_, ?_⟩
+  · rw [Prod.dist_eq]
+    refine max_le (le_trans across_near (le_max_left _ _))
+      (le_trans ?_ (le_max_right _ _))
+    -- A point between two points that are both within a half wave is within a half wave.
+    simp only [Real.dist_eq] at up_top_near up_bottom_near ⊢
+    have first : |(1 - fraction) * (up_top - point.2)|
+        ≤ (1 - fraction) * (π / frequency_y main) := by
+      rw [abs_mul, abs_of_nonneg (sub_nonneg.mpr fraction_le_one)]
+      rw [abs_sub_comm]
+      exact mul_le_mul_of_nonneg_left up_top_near (sub_nonneg.mpr fraction_le_one)
+    have second : |fraction * (up_bottom - point.2)|
+        ≤ fraction * (π / frequency_y main) := by
+      rw [abs_mul, abs_of_nonneg fraction_nonneg]
+      rw [abs_sub_comm]
+      exact mul_le_mul_of_nonneg_left up_bottom_near fraction_nonneg
+    calc |point.2 - ((1 - fraction) * up_top + fraction * up_bottom)|
+        = |(1 - fraction) * (point.2 - up_top)
+            + fraction * (point.2 - up_bottom)| := by ring_nf
+      _ ≤ (1 - fraction) * (π / frequency_y main)
+            + fraction * (π / frequency_y main) := by
+          refine (abs_add_le _ _).trans (add_le_add ?_ ?_)
+          · simpa [abs_sub_comm, abs_mul] using first
+          · simpa [abs_sub_comm, abs_mul] using second
+      _ = π / frequency_y main := by ring
+  · exact fraction_hits
+
 end SquigglyLine
