@@ -471,4 +471,4 @@ product is 3.8197. (3) Heat leaves a line unchanged
 `input_noise_on_a_line_costs_slope_squared_times_spread_squared`, and the noisy
 loss is the plain loss plus 1.
 
-Previous: [51. Sums of waves and fractal curves](51-the-wave-series.md) · Next: [Glossary](glossary.md)
+Previous: [51. Sums of waves and fractal curves](51-the-wave-series.md) · Next: [53. Gated layers: SwiGLU, products and squiggles](53-gated-layers.md)
