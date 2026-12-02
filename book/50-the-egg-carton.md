@@ -62,7 +62,7 @@ band is every value from −2 to 2.
 ![Diagram of the example: from the input (0, 0), move up 1.571 to the top of the wave up, then across 0.785 to the top of the wave across, where the output is 2; the dashed box is the reach bound.](figures/egg-carton-by-hand.png)
 
 *Diagram of the example above, drawn from its numbers by
-`experiments/connections/draw_egg_carton_diagrams.py`. Look at the two moves:
+the `## Diagrams` section of `experiments/connections/egg_carton.ipynb`. Look at the two moves:
 each is in its own coordinate, so the distance is the larger, 1.571, well
 inside the dashed box of the bound.*
 

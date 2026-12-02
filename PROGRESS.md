@@ -43,7 +43,7 @@ chapter lacks any of the four is also an item.
 <!-- burndown:start -->
 ![Burn-down chart: items still to do against the date, with the straight line to zero](docs/burndown.svg)
 
-**ETA 2026-12-22.** 309.0 items are left. The pace so far is 107 items per working day (214 items ticked on 2 working days), and the project is worked on 1 day a week, so that is 2.9 more working days. That is a short history, and the items are not of equal size, so treat it as a guess, not a promise. 6 more items were ticked in overtime, outside the working day. They lower the items left and are not counted in the pace. As of 2026-12-02. The blue line is read from git (every commit that changed this list); the dashed line is the straight line to zero at that pace. When items are added to the list the blue line goes up; such a step is not counted in the pace.
+**ETA 2026-12-21.** 298.0 items are left. The pace so far is 112 items per working day (225 items ticked on 2 working days), and the project is worked on 1 day a week, so that is 2.6 more working days. That is a short history, and the items are not of equal size, so treat it as a guess, not a promise. 6 more items were ticked in overtime, outside the working day. They lower the items left and are not counted in the pace. As of 2026-12-02. The blue line is read from git (every commit that changed this list); the dashed line is the straight line to zero at that pace. When items are added to the list the blue line goes up; such a step is not counted in the pace.
 <!-- burndown:end -->
 
 ## First priority since 2 Dec 2026: the egg carton model
@@ -235,10 +235,10 @@ the notebook imports, with no experiment in it) and the chapter links to the not
 
 Diagram scripts (each moves into the notebook of its chapter or chapters, in a `## Diagrams` section):
 
-- [ ] Script to notebook: `experiments/connections/draw_egg_carton_diagrams.py` (chapter 50)
-- [ ] Script to notebook: `experiments/connections/draw_fourier_series_diagrams.py` (chapter 51)
-- [ ] Script to notebook: `experiments/connections/draw_heat_equation_diagrams.py` (chapter 52)
-- [ ] Script to notebook: `experiments/connections/draw_gated_layers_diagrams.py` (chapter 53)
+- [x] Script to notebook: `experiments/connections/draw_egg_carton_diagrams.py` (chapter 50)
+- [x] Script to notebook: `experiments/connections/draw_fourier_series_diagrams.py` (chapter 51)
+- [x] Script to notebook: `experiments/connections/draw_heat_equation_diagrams.py` (chapter 52)
+- [x] Script to notebook: `experiments/connections/draw_gated_layers_diagrams.py` (chapter 53)
 - [ ] Script to notebook: `experiments/diagrams/draw_ch01_to_08.py` (chapters 1 to 8)
 - [ ] Script to notebook: `experiments/diagrams/draw_ch09_to_16.py` (chapters 9 to 16)
 - [ ] Script to notebook: `experiments/diagrams/draw_ch17_to_24.py` (chapters 17 to 24; being written, 2 Dec 2026)
@@ -281,15 +281,15 @@ Decisions (graphing or measuring code that may count as tooling; the author deci
 
 Notebooks that need a link back to a book chapter (and chapter 47's needs section headers):
 
-- [ ] Notebook link to the book: `experiments/connections/egg_carton.ipynb` (chapter 50)
-- [ ] Notebook link to the book: `experiments/connections/fourier_series.ipynb` (chapter 51)
-- [ ] Notebook link to the book: `experiments/connections/heat_equation.ipynb` (chapter 52)
-- [ ] Notebook link to the book: `experiments/connections/swiglu_trade.ipynb` (chapter 53)
-- [ ] Notebook link to the book: `experiments/connections/parity_zigzag.ipynb` (chapter 49)
-- [ ] Notebook link to the book: `experiments/connections/prime_clocks.ipynb` (chapter 48)
+- [x] Notebook link to the book: `experiments/connections/egg_carton.ipynb` (chapter 50)
+- [x] Notebook link to the book: `experiments/connections/fourier_series.ipynb` (chapter 51)
+- [x] Notebook link to the book: `experiments/connections/heat_equation.ipynb` (chapter 52)
+- [x] Notebook link to the book: `experiments/connections/swiglu_trade.ipynb` (chapter 53)
+- [x] Notebook link to the book: `experiments/connections/parity_zigzag.ipynb` (chapter 49)
+- [x] Notebook link to the book: `experiments/connections/prime_clocks.ipynb` (chapter 48)
 - [ ] Notebook link to the book: `experiments/optics/plates_that_can_be_made.ipynb` (no chapter cites it, only `docs/networks/polarizer-classifier.md`; chapter 12 is the nearest, the author decides)
 - [ ] Notebook link to the book: `experiments/optics/polarizer_classifier.ipynb` (no chapter cites it, only `docs/networks/polarizer-classifier.md`; chapter 12 is the nearest, the author decides)
-- [ ] Notebook section headers: `experiments/part7/ch47_what_is_not_here.ipynb` (1 section header; add one per experiment)
+- [x] Notebook section headers: `experiments/part7/ch47_what_is_not_here.ipynb` (1 section header; add one per experiment)
 
 ## Priority 1: a search tool over the theorems
 

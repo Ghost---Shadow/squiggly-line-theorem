@@ -67,7 +67,7 @@ and 4 (spread 2) at the second.
 ![Top: three curves before heat and after heat for time 0.5 and 2: a wave of frequency 1 that shrinks, a step that gets slopes 0.7979 and 0.3989 at input 0, and a cone whose tip is raised by 0.7979 and 1.5958. Bottom: the bell curves of variance 1 and 4 that do the averaging. A schematic of the example.](figures/heat-by-hand.png)
 
 *Diagram of the example above, drawn from its numbers by
-`experiments/connections/draw_heat_equation_diagrams.py`; it is a schematic,
+the `## Diagrams` section of `experiments/connections/heat_equation.ipynb`; it is a schematic,
 not a measurement. In the top row, look at the grey curve before heat and the
 two heated curves: the wave only shrinks, the step gets a slope, and the cone
 rises at its tip and keeps its slope elsewhere. In the bottom row, look at the
@@ -337,7 +337,7 @@ convex case is Jensen's inequality.
 ![Left: the curve sin(input), eight copies of it seen through noisy inputs, their average over 4000 draws and the heated curve 0.6065 times sin(input) lying on top of it. Right: a histogram of the noisy outputs at input π/2, with the label 1, their average 0.6065 and the spread of the charge 0.1998. A schematic of an example, with a seeded sample.](figures/heat-noise-is-heat.png)
 
 *Diagram of the noise statement, drawn by
-`experiments/connections/draw_heat_equation_diagrams.py` for `sin(input)` with
+the `## Diagrams` section of `experiments/connections/heat_equation.ipynb` for `sin(input)` with
 `noise_spread` 1, so `time` is 0.5. It is a schematic: the closed forms are
 asserted in the script, and the sample is seeded. On the left, look at the
 purple average lying on the green heated curve: the average over noise is
