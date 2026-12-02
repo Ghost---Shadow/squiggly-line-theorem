@@ -151,7 +151,7 @@ of active neurons*, roughly width/2. Measured output: 4.9 at width 10 rising to
 80.1 at width 160. It increases linearly with width — the opposite of the
 conjecture — while being captioned as support for it.
 
-**The α ≈ 0.42 power law is signal attenuation.** `relu_chain.py` measures
+**The α ≈ 0.42 power law is signal attenuation.** `experiments/scripts_moved/relu_chain.ipynb` measures
 `||net(x) - x||`, the distance from the network's output to its own input. With
 Xavier init on a `2 -> w -> w -> 2` ReLU stack the input layer has `fan_in=2,
 fan_out=w`, so weight variance scales as `2/(2+w)` and the output decays toward
@@ -160,7 +160,7 @@ network that returns nothing. Measured: 1.3186 at width 2, 1.2325 at width 128,
 against a zero-function baseline of 1.2299. The headline scaling law is the
 network progressively going silent.
 
-**The 1-D branch measured against a diagonal.** In `relu_chain.py`:
+**The 1-D branch measured against a diagonal.** In `experiments/scripts_moved/relu_chain.ipynb`:
 
 ```python
 dists = torch.sqrt((x_curve - point[0])**2 + (y_curve - point[0])**2)

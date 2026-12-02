@@ -51,7 +51,7 @@
 - **Kaplan et al. (2020) - "Scaling Laws for Neural Language Models"** - Loss scales as a power law with model size, dataset size, and compute
 - **Bahri, Dyer, Kaplan, Lee & Sharma (2024) - "Explaining Neural Scaling Laws" (PNAS 2024)** - Identifies variance-limited and resolution-limited scaling regimes with respect to dataset size and parameter count
 
-**Relation to this project:** The α ≈ 0.42 power law from `scripts/relu_chain.py` was once compared to this literature. It is signal attenuation under Xavier initialization, not a scaling law ([`RESOLUTION.md §4`](RESOLUTION.md)).
+**Relation to this project:** The α ≈ 0.42 power law from `experiments/scripts_moved/relu_chain.ipynb` was once compared to this literature. It is signal attenuation under Xavier initialization, not a scaling law ([`RESOLUTION.md §4`](RESOLUTION.md)).
 
 ## 6. Random Matrix Theory
 

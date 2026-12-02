@@ -43,7 +43,7 @@ chapter lacks any of the four is also an item.
 <!-- burndown:start -->
 ![Burn-down chart: items still to do against the date, with the straight line to zero](docs/burndown.svg)
 
-**ETA 2026-12-19.** 283.0 items are left. The pace so far is 120 items per working day (240 items ticked on 2 working days), and the project is worked on 1 day a week, so that is 2.4 more working days. That is a short history, and the items are not of equal size, so treat it as a guess, not a promise. 6 more items were ticked in overtime, outside the working day. They lower the items left and are not counted in the pace. As of 2026-12-02. The blue line is read from git (every commit that changed this list); the dashed line is the straight line to zero at that pace. When items are added to the list the blue line goes up; such a step is not counted in the pace.
+**ETA 2026-12-19.** 281.0 items are left. The pace so far is 121 items per working day (242 items ticked on 2 working days), and the project is worked on 1 day a week, so that is 2.3 more working days. That is a short history, and the items are not of equal size, so treat it as a guess, not a promise. 6 more items were ticked in overtime, outside the working day. They lower the items left and are not counted in the pace. As of 2026-12-02. The blue line is read from git (every commit that changed this list); the dashed line is the straight line to zero at that pace. When items are added to the list the blue line goes up; such a step is not counted in the pace.
 <!-- burndown:end -->
 
 ## First priority since 2 Dec 2026: the egg carton model
@@ -261,12 +261,12 @@ Experiment scripts in `scripts/` (each is moved into a notebook, or deleted if a
 - [x] Script to notebook: `scripts/double_descent.py`
 - [x] Script to notebook: `scripts/fourier_params.py`
 - [ ] Script to notebook: `scripts/frequency_isolation.py`
-- [ ] Script to notebook: `scripts/hilbert.py`
+- [x] Script to notebook: `scripts/hilbert.py`
 - [ ] Script to notebook: `scripts/initial_mse.py`
 - [ ] Script to notebook: `scripts/more_effects.py`
 - [ ] Script to notebook: `scripts/quantum.py`
 - [x] Script to notebook: `scripts/random_relu_length.py`
-- [ ] Script to notebook: `scripts/relu_chain.py`
+- [x] Script to notebook: `scripts/relu_chain.py`
 - [ ] Script to notebook: `scripts/rnn_snake.py`
 - [ ] Script to notebook: `scripts/saturation_scaling.py`
 - [ ] Script to notebook: `scripts/snake_relu.py`

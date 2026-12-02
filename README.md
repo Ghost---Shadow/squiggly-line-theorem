@@ -720,7 +720,7 @@ each one.
 
 1. **The "distance" was a neuron count.** `utils.measure_coverage` compared the
    label with the number of active neurons, about half the width.
-2. **The scaling law was the output fading.** `relu_chain.py` measured
+2. **The scaling law was the output fading.** `experiments/scripts_moved/relu_chain.ipynb` measured
    `‖net(x) − x‖`. Under Xavier initialisation the output shrinks as the width
    grows, so the value converged to `‖x‖`, the score of a network that returns
    nothing.

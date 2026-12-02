@@ -23,10 +23,10 @@ result in this repository.
 |---|---|---|
 | `more_effects.py` | "Training reduces distance to test points, confirming the conjecture" | distance rose from 0.752 to 0.790 (−5.0% "reduction") |
 | `quantum.py` | "Quantum networks show exponential advantage" | advantage = 1.00x at every qubit count, every dimension |
-| `relu_chain.py` | "When all ReLUs fire positive, network = linear polynomial" | 87.5% fire in layer 2; discrepancy 2.54, not ~0 |
+| `experiments/scripts_moved/relu_chain.ipynb` | "When all ReLUs fire positive, network = linear polynomial" | 87.5% fire in layer 2; discrepancy 2.54, not ~0 |
 
-*Follow-up:* these blocks have since been deleted from `relu_chain.py`,
-`more_effects.py`, `quantum.py` and `hilbert.py` (`experiments/scripts_moved/coverage_measure.ipynb` never
+*Follow-up:* these blocks have since been deleted from `experiments/scripts_moved/relu_chain.ipynb`,
+`more_effects.py`, `quantum.py` and `experiments/scripts_moved/hilbert.ipynb` (`experiments/scripts_moved/coverage_measure.ipynb` never
 had one). The raw output below predates that change.
 
 ---
@@ -124,7 +124,7 @@ confirms the conjecture.
 Depth section shows a mild real decrease (1.079 → 0.855 over depths 1–4), but on
 the same broken metric, so it carries no weight.
 
-## 5. `relu_chain.py`
+## 5. `experiments/scripts_moved/relu_chain.ipynb`
 
 Runs (one deprecation warning on `x.T`). The all-positive-regime check does not
 hold up: layer 2 has 87.5% of neurons firing, not 100%, so the network is not
@@ -134,7 +134,7 @@ against the linear computation's `[-11.58, -10.62]`, mean discrepancy 2.54.
 The `w^(-α)` scaling law from this script is signal attenuation under Xavier
 init; see `RESOLUTION.md` §4.
 
-## 6. `hilbert.py`
+## 6. `experiments/scripts_moved/hilbert.ipynb`
 
 Runs. This is the best-designed legacy experiment and it independently supports
 the resolution's central point — that path length is not the mechanism.
