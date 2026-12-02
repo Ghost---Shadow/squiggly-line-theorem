@@ -67,6 +67,14 @@ an input within `reach` where the model is exactly at that label. That
 point of the curve is at the same height as the data point and at most
 `reach` to the side.
 
+![Diagram of fact 1, a schematic. The curve sin(x), a shaded label range from minus 1 to 1, and a data point at input 2 with label 0.5. A window of reach π, about 3.14, is drawn round the input. A green segment of length 0.618 runs sideways to the nearest input where the model says 0.5; the blue nearest distance 0.367 and the orange vertical error 0.409 are both drawn too. The title reads nearest distance 0.367 is at most 0.618, which is at most π.](figures/04-diagram-reach-step.png)
+
+*Diagram of the step above, drawn by `experiments/diagrams/draw_ch01_to_08.py`;
+it is a schematic. Look at the green segment: it is the sideways move to a
+point of the curve at the label's own height, and it lies inside the window of
+width `reach`. The blue segment, the nearest distance, cannot be longer than
+the green one.*
+
 **2. A small shift of the inputs fits anything.** Take any target
 function whose values stay in the range. Then there is a way to move each
 input by at most `reach` so that the model, read at the moved input,

@@ -102,6 +102,13 @@ within `reach` of that. Divide that place by `squeeze_factor` and you
 have an input of the squeezed model that hits the label, and it is within
 `reach / squeeze_factor`.
 
+![Diagram of the squeeze, a schematic. Top: the model sin(x) with a window of reach π round the input π and its steepest slope 1; the nearest input where the model says 0.5 is 0.5236 away. Bottom: the squeezed model, sin(4 × input), which is model(4 × input): the window shrinks to π / 4, the nearest input where it says 0.5 is 0.1309 away, and the steepest slope is 4.](figures/07-diagram-squeeze-axis.png)
+
+*Diagram of the step above for the squeeze factor 4, drawn by `experiments/diagrams/draw_ch01_to_08.py`;
+it is a schematic. Compare the two shaded windows: the squeezed model reads the
+old one four times as fast, so its window is a quarter as wide. Compare the red
+tangents: the same climb in a quarter of the run is four times steeper.*
+
 After that the proof is chapter 6 again with new names.
 
 ## One dial, many names

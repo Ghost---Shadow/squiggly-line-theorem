@@ -20,13 +20,25 @@ Long context: putting less in, and carrying a state. The plain English is in
   exactly the positions at most `layer_count` segments back
   (`carried_cache_reach_is_the_positions_at_most_layer_count_segments_back`).
 
+Definitions of the file:
+
 | Name                        | Meaning                                       |
 |-----------------------------|-----------------------------------------------|
 | `GET_MERGED_SCORE`          | the score of one token that stands for a group |
 | `IS_ANSWERED_BY_SUMMARY`    | the answer is a function of the summary       |
 | `FixedContext`              | a context of `context_length` tokens          |
+| `REMEMBERS_A_FRACTION`      | a gap keeps at least `threshold` of its size  |
 | `GET_SEGMENT_NUMBER`        | the segment a position is in                  |
 | `GET_CARRIED_CACHE_PATTERN` | the positions a layer reads, with the cache   |
+
+Around these are the supporting theorems: the weight and the shares of a merged
+token, the counting of contexts against summaries, the constant-gate bounds
+(`a_constant_gate_must_be_within_log_over_step_count_of_one`,
+`a_constant_gate_must_be_at_least_the_root_of_the_threshold`,
+`the_root_gate_remembers_exactly_the_threshold`,
+`the_shortfall_of_the_root_gate_is_between_two_log_bounds`), and the reach of a
+carried cache for one layer and for a stack. Statements name each quantity with
+a `let`; hypotheses and exists/forall forms stay as they are.
 -/
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Data.Fintype.Card
@@ -275,7 +287,8 @@ theorem confused_contexts_with_different_answers_cannot_both_be_answered
     (summarise : Contexts → Summaries)
     (answer : Contexts → Answers)
     (read : Summaries → Answers)
-    {context other_context : Contexts}
+    {context : Contexts}
+    {other_context : Contexts}
     (same_summary : summarise context = summarise other_context)
     (different_answers : answer context ≠ answer other_context) :
     let right_on_context := answer context = read (summarise context)
@@ -297,7 +310,9 @@ theorem at_most_one_context_per_summary_can_be_recovered
     (read : Summaries → Contexts) :
     let recovered := Finset.univ.filter fun context =>
       read (summarise context) = context
-    recovered.card ≤ Fintype.card Summaries := by
+    let recovered_count := recovered.card
+    let summary_count   := Fintype.card Summaries  -- `summarise` sends the recovered contexts to different summaries
+    recovered_count ≤ summary_count := by
   unfold_named_pieces
   classical
   refine Finset.card_le_card_of_injOn summarise (fun _ _ => Finset.mem_univ _)
@@ -409,7 +424,7 @@ theorem a_constant_gate_must_be_within_log_over_step_count_of_one
         - RUN_CELL (fun _ => gate) input_gates candidates step_count
             other_cell)) :
     let shortfall := 1 - gate
-    let allowed_shortfall := log (1 / threshold) / step_count
+    let allowed_shortfall := log (1 / threshold) / step_count  -- the total bound, shared evenly by the steps
     shortfall ≤ allowed_shortfall := by
   unfold_named_pieces
   have total := remembering_a_difference_bounds_the_total_gate_shortfall
@@ -481,7 +496,8 @@ theorem the_root_gate_remembers_exactly_the_threshold
         - RUN_CELL (fun _ => root_gate) input_gates candidates step_count
             other_cell
     let start_gap := cell - other_cell
-    end_gap = threshold * start_gap := by
+    let kept_gap  := threshold * start_gap  -- the fraction `threshold` of the start gap
+    end_gap = kept_gap := by
   unfold_named_pieces
   rw [memory_gap_after_many_steps_is_product_of_gates]
   simp only [Finset.prod_const, Finset.card_range]
@@ -501,7 +517,9 @@ theorem the_shortfall_of_the_root_gate_is_between_two_log_bounds
     let shortfall := 1 - threshold ^ (1 / (step_count : ℝ))
     let lower_limit := bound / (step_count + bound)
     let upper_limit := bound / step_count
-    lower_limit ≤ shortfall ∧ shortfall ≤ upper_limit := by
+    let above_lower_limit := lower_limit ≤ shortfall
+    let below_upper_limit := shortfall ≤ upper_limit
+    above_lower_limit ∧ below_upper_limit := by
   unfold_named_pieces
   have step_count_real : (0 : ℝ) < step_count := by exact_mod_cast
     step_count_is_positive
@@ -576,8 +594,9 @@ theorem position_is_read_when_it_is_earlier_and_at_most_one_segment_back
     let query_segment := GET_SEGMENT_NUMBER segment_length query
     let other_segment := GET_SEGMENT_NUMBER segment_length other
     let is_read := other ∈ GET_CARRIED_CACHE_PATTERN segment_length query
-    let is_earlier_and_near :=
-      other ≤ query ∧ query_segment ≤ other_segment + 1
+    let is_not_later := other ≤ query
+    let is_near      := query_segment ≤ other_segment + 1  -- the query is at most one segment after
+    let is_earlier_and_near := is_not_later ∧ is_near
     is_read ↔ is_earlier_and_near := by
   unfold_named_pieces
   simp only [GET_CARRIED_CACHE_PATTERN, GET_SEGMENT_NUMBER, Finset.mem_Icc]
@@ -612,8 +631,10 @@ theorem carried_cache_reach_is_the_positions_at_most_layer_count_segments_back
     let other_segment := GET_SEGMENT_NUMBER segment_length other
     let is_reached :=
       other ∈ GET_REACHED_POSITIONS reads (layer_count + 1) query
-    let is_earlier_and_near :=
-      other ≤ query ∧ query_segment ≤ other_segment + (layer_count + 1)
+    let is_not_later := other ≤ query
+    let is_near :=
+      query_segment ≤ other_segment + (layer_count + 1)  -- at most `layer_count + 1` segments back
+    let is_earlier_and_near := is_not_later ∧ is_near
     is_reached ↔ is_earlier_and_near := by
   unfold_named_pieces
   simp only [GET_SEGMENT_NUMBER]  -- the segment number is a division
@@ -684,8 +705,9 @@ theorem carried_cache_reaches_everything_within_layer_count_times_segment_length
     (other_is_not_later : other ≤ query)
     (other_is_near : query - other ≤ layer_count * segment_length) :
     let reads := fun _ : ℕ => GET_CARRIED_CACHE_PATTERN segment_length
-    other ∈ GET_REACHED_POSITIONS reads layer_count query := by
-  intro reads
+    let is_reached := other ∈ GET_REACHED_POSITIONS reads layer_count query
+    is_reached := by
+  intro reads is_reached
   obtain ⟨steps, rfl⟩ : ∃ steps, layer_count = steps + 1 :=
     ⟨layer_count - 1, by omega⟩
   refine (carried_cache_reach_is_the_positions_at_most_layer_count_segments_back
@@ -710,7 +732,10 @@ theorem carried_cache_reach_is_less_than_layer_count_plus_one_segments
     (other_is_reached : other ∈ GET_REACHED_POSITIONS
       (fun _ : ℕ => GET_CARRIED_CACHE_PATTERN segment_length) layer_count
       query) :
-    other ≤ query ∧ query - other < (layer_count + 1) * segment_length := by
+    let is_not_later := other ≤ query
+    let is_near := query - other < (layer_count + 1) * segment_length
+    is_not_later ∧ is_near := by
+  unfold_named_pieces
   obtain ⟨steps, rfl⟩ : ∃ steps, layer_count = steps + 1 :=
     ⟨layer_count - 1, by omega⟩
   obtain ⟨other_is_not_later, near⟩ :=
@@ -754,8 +779,10 @@ theorem carried_cache_stack_reads_only_its_reach
         inputs other = other_inputs other) :
     let reads := fun _ : ℕ => GET_CARRIED_CACHE_PATTERN segment_length
     let stack := RUN_MASKED_STACK scores values reads layer_count
-    stack inputs query = stack other_inputs query := by
-  intro reads stack
+    let output        := stack inputs query
+    let other_output  := stack other_inputs query
+    output = other_output := by
+  intro reads stack output other_output
   obtain ⟨steps, rfl⟩ : ∃ steps, layer_count = steps + 1 :=
     ⟨layer_count - 1, by omega⟩
   refine masked_stack_reads_only_its_reach scores values reads (steps + 1)
