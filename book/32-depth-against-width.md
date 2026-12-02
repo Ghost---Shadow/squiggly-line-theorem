@@ -50,6 +50,11 @@ chapter has `2 × piece_count` units and is within
 `2 × 2 / piece_count` of `model`. For a tolerance of 0.1 you need
 `4 / piece_count ≤ 0.1`, so 40 pieces, so 80 units.
 
+![Diagram of the example, a schematic drawn by a script from the chapter's numbers: one, two and three stacked tent layers make 1, 2 and 4 peaks from 2, 4 and 6 neurons, with the values 0, 1, 0, 1, 0, 1, 0, 1, 0 on the nine grid points; a network with one hidden layer needs at least 4 units for the three layers and 512 for ten, against 6 and 20 neurons; and the price of a slope of 2 at tolerance 0.1 is 40 pieces and 80 units.](figures/32-diagram-deep-narrow-vs-wide.png)
+
+*Diagram of the example above, drawn from its numbers by
+`experiments/diagrams/draw_ch25_to_32.py`; it is a schematic, not a measurement. Look at the bottom panel: the red line, the units a wide and shallow network needs, doubles with every tent layer, and the blue line, the neurons of the deep stack, only grows by two.*
+
 ## The statement
 
 The cost of wide and shallow, from below.

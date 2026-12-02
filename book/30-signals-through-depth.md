@@ -45,6 +45,11 @@ keeps half the mean squared size.
 A unit adds up 100 inputs. Give each weight variance `2 / 100 = 0.02`.
 The gain is `100 × 0.02 × 1/2 = 1`.
 
+![Diagram of the example, a schematic drawn by a script from the chapter's numbers: a signal of 1 multiplied by a gain of 0.9, 1 or 1.1 at every layer reaches 0.00515, 1 or 117 after 50 layers, against the bounds 0.0067 and 6; the fold keeps the squares 9 plus 0 and 0 plus 4; and 100 inputs times weight variance 0.02 times one half gives gain 1.](figures/30-diagram-gain-and-fold.png)
+
+*Diagram of the example above, drawn from its numbers by
+`experiments/diagrams/draw_ch25_to_32.py`; it is a schematic, not a measurement, and the numbers shown are exact, worked out by the script. Look at the top block: the same multiplication at every layer, and 50 layers turn a gain of 0.9 into almost nothing and a gain of 1.1 into 117.*
+
 ## The statement
 
 ```lean
