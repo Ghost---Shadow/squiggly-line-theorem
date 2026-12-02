@@ -61,7 +61,9 @@ that file.
    and `--check`.
 3. Regenerate the pages: `python scripts/find_theorem.py index --write`, and
    `python scripts/readme_progress.py` after ticking an item.
-4. Commit and push after each step of the order above, not only at the end.
+4. Commit and push after each step of the order above, not only at the end. Push to `main`
+   (`git push origin HEAD:main`; the author said so on 2 Dec 2026), never with `--force`; if
+   `main` has moved, fetch and merge first.
 
 ### Do not stop early
 
