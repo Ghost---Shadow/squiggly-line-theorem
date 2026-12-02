@@ -22,7 +22,8 @@ Three words are fixed once, because the statements below depend on them.
   from the tokens. Scores and values are any functions; the Lean says nothing about training.
 - **Reach.** The set of input positions that an output position can depend on after some number of
   layers, found by following the patterns: the output at `q` after `L` layers reads the outputs of
-  the layer below at the positions that `q` reads, and so on down to the input. The Lean proves
+  the layer below at the positions that `q` reads, and at `q` itself (the query's own value is in
+  every score), and so on down to the input. In Lean: `GET_REACHED_POSITIONS`. The Lean proves
   that two inputs which agree on the reach give the same output (the reach is an **upper** bound
   on what can change the output). That a position in the reach really does change the output
   for a given model is not proved, and is false for some scores and values.
@@ -45,6 +46,10 @@ So every other token also has the same share in the two contexts.
 attention head over the context with `k` copies equals the output over the context with one
 copy and the score raised by `log k`. This is the statement above applied to the average: the copies'
 shares add to the single copy's, and they all multiply `v`.
+
+**Lean:** `repeated_token_gets_the_share_of_one_copy_with_log_added`,
+`repeated_token_gives_the_output_of_one_copy_with_log_added`, with
+`copies_and_one_raised_copy_have_the_same_total` (the denominators are equal).
 
 **What the Lean says exactly.** The tokens are `Fin k ⊕ Others` (the copies, then the others) and
 `Unit ⊕ Others` (one copy, then the others), with `k` not zero. `Others` is any finite type, the
@@ -99,10 +104,14 @@ distance 0, which is `exp(other(0)) >= exp(-B)`. Dividing gives the bound.
 shares are `APPLY_SOFTMAX` of the scores above. The conclusion is the inequality, for
 the sum over the tokens with index greater than `D`.
 
+**Lean:** `far_tokens_get_a_share_that_falls_geometrically` (the bound is
+`GET_FAR_SHARE_LIMIT`).
+
 **A consequence, proved.** Reading only the tokens at distances `0..D`, with their shares scaled to
 add to 1, differs from reading all `n` tokens by at most the bound times the range of the values
 (this is `dropping_tokens_moves_the_average_by_at_most_the_dropped_share`, with the dropped share
 replaced by the bound above). The values are real numbers in a given range.
+**Lean:** `reading_only_near_tokens_is_close_to_reading_all`.
 
 **What is not shown.**
 - **Not that the penalty is learned or small.** `m` is given. The bound has nothing to say for a
@@ -140,6 +149,9 @@ edge. `score` is any function of two values and a gap; `value` any function of v
 any function from positions to finite sets of positions that satisfies the shift hypothesis. The
 statement is for one attention layer. The window `q - w .. q` is proved to satisfy the hypothesis.
 
+**Lean:** `relative_attention_layer_does_not_change_under_a_shift` (one head:
+`relative_head_does_not_change_under_a_shift`; the window: `window_moves_with_the_shift`).
+
 **What is not shown.**
 - **The start of a sequence.** On the natural numbers a causal head reads `0 .. q`, and
   shifting a sequence by `s` adds `s` new tokens in front, which the head then reads. The pattern
@@ -171,16 +183,21 @@ found by following the patterns, so `a` is in it. After one layer `b` reads only
 the output at `b` after `L` layers does not change when the input is changed at positions outside the
 reach. That is the reading of "reach" fixed at the top of this page.
 
+**Lean:** `masked_stack_reads_only_its_reach` (the reach bounds the output, for any stack),
+`global_token_reaches_every_position_in_two_layers`, `one_layer_does_not_reach_a_third_position`.
+
 **What the Lean says exactly.** The layer is `APPLY_MASKED_ATTENTION`, one head over the positions
-of a pattern, with any scores and values and any pattern. `GET_REACHED_POSITIONS` follows the pattern
-down the layers. The global pattern is `GLOBAL_PATTERN`. The theorems are the soundness of the reach for
-every stack, and the two-layer statement for the global pattern.
+of a pattern (`ATTEND_OVER`; the causal head of `LongContext.lean` is the case of the positions
+`0 .. q`), with any scores and values and any pattern; layers are stacked by `RUN_MASKED_STACK`.
+`GET_REACHED_POSITIONS` follows the pattern down the layers. The global pattern is `GLOBAL_PATTERN`,
+with the global position inside the context. The scores and values may differ from layer to layer.
 
 **What is not shown.**
 - **Reached is not influenced.** That the output at `b` depends on the input at `a` for
   a given model is not proved; it depends on the scores and values. The Lean shows that no
-  other position can matter, and that the chain exists. **Argued**: for softmax shares, which are
-  all positive, the chain is open for every input, unless the values are equal.
+  other position can matter, and that the chain exists. **Argued**: softmax shares are all
+  positive, so no read on the chain is shut off, but a positive share does not make a difference
+  to the output when the values read are equal.
 - **The hub is an average and a bottleneck.** The hub's output lies among its values
   (`attention_output_lies_among_the_values`) and a hub of fixed size passes on a fixed amount
   (`bottleneck`). Both are proved elsewhere, not here.
@@ -204,13 +221,19 @@ layer reads some `r` (`q` or `q - 2^L`) and `p` is in the reach of `r` after `L`
 Conversely, both choices of `r` give `q - p < 2^(L+1)`. This is the binary
 expansion of the distance `q - p`: one bit for each layer.
 
-**What the Lean says exactly.** The layers are `APPLY_MASKED_ATTENTION` with the pattern above, and
-the soundness theorem of B3 gives that nothing outside the reach changes the output. The pattern has
+**Lean:** `doubling_gaps_reach_exactly_a_power_of_two` (the reach is exactly the positions
+`p <= q` with `q - p < 2^L`) and `doubling_gap_stack_reads_only_its_window` (nothing outside it
+changes the output).
+
+**What the Lean says exactly.** The pattern is `GET_DOUBLING_PATTERN`, used in
+`APPLY_MASKED_ATTENTION` layers, and the soundness theorem of B3 gives that nothing outside the
+reach changes the output. The pattern has
 two taps per layer. A layer with more taps, or other gaps, is not covered.
 
 **Compared with a plain window.** A stack of `L` layers with a plain window of 2 positions (the
-position and the one before) reaches `L` positions back; this one reaches `2^L - 1`. That is the
-convolution result `convolution_stack_reads_only_its_exact_window`, for a kernel of width 2.
+position and the one before) reaches `L` positions back; this one reaches `2^L - 1`. That is the same
+count as `convolution_stack_reads_only_its_exact_window` for a kernel of width 2 (a different
+layer, so a comparison and not a use).
 
 **What is not shown.**
 - **The source of the schedule.** Doubling dilations `1, 2, 4, ...` is the design of WaveNet
