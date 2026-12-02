@@ -42,6 +42,11 @@ the first two scores add up to the same number as the last two, so one
 sum cannot be negative while the other is positive. The fold
 `|first − second| − 1/2` gives `−1/2`, `−1/2`, `1/2`, `1/2`: right.
 
+![Diagram of the perceptron and XOR examples, a schematic drawn by a script from the chapter's numbers: examples inside a circle of radius 10 and outside a band of margin 2 give at most 25 mistakes; one mistake adds label times example to the weights and turns the line (illustrative weights and example); and the XOR corners with scores minus 1, 1, 0 and 0, whose diagonals share a midpoint so the two sums are equal.](figures/26-diagram-perceptron-and-xor.png)
+
+*Diagram of the examples above, drawn from their numbers by
+`experiments/diagrams/draw_ch25_to_32.py`; it is a schematic, not a measurement, and the middle panel uses round illustrative numbers. Look at the right panel: the two diagonals of the square have the same midpoint, so the scores at the ends of one add up to the scores at the ends of the other, and then one pair cannot be negative while the other is positive.*
+
 **Measured**: of 200 000 random flat scores, the best gets 3 of the 4 corners right and none gets 4. The figure shows the best one
 beside the same points after the fold.
 

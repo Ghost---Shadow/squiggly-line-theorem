@@ -55,6 +55,11 @@ Take the line `y = 3x`. Its height has slope 3. Look at the point
   height, 1, could overshoot. The height divided by `√(1 + 3²)` is
   `1 / √10`, which is 0.316 again, and that is safe.
 
+![Diagram of the example, a schematic drawn by a script from the chapter's numbers: the signed distance field of the line y = 3x with the points (0, 1) at plus 0.316, (1, 0) at minus 0.949 and the half way point (0.15, 0.95) at 0.158, a safe step of 0.316 against a step of 1, the gradient of the field with length 1, and the field falling at rate 1 along the walk while the height falls faster.](figures/29-diagram-distance-field-gradient.png)
+
+*Diagram of the example above, drawn from its numbers by
+`experiments/diagrams/draw_ch25_to_32.py`; it is a schematic, not a measurement. Look at the right panel: walking straight to the line, the blue field falls by exactly what you walk, while the orange height above the line falls about three times as fast.*
+
 ## The statement
 
 ```lean

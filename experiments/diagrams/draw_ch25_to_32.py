@@ -117,7 +117,7 @@ def draw_classification():
     axis.plot(grid, soft, color=PURPLE, lw=2, label="label 0.9: lowest at ln 9 = 2.2")
     for score in (0, 2, 4):
         axis.plot([score], [-np.log(sigmoid(score))], "o", color=BLUE, ms=7)
-        place = {0: (0.35, 0.93), 2: (2.35, 0.17), 4: (4.2, 0.13)}[score]
+        place = {0: (0.35, 0.93), 2: (2.4, 0.21), 4: (4.3, 0.075)}[score]
         axis.text(place[0], place[1], f"score {score}: loss {-np.log(sigmoid(score)):.3f}", fontsize=9, color=BLUE, va="center")
     axis.plot([best_soft], [soft[np.argmin(abs(grid - best_soft))]], "o", color=PURPLE, ms=8)
     axis.set_ylim(0, 1.5)
@@ -196,7 +196,7 @@ def draw_perceptron():
     axis.plot(t, -t, color=ORANGE, lw=2, label="boundary before (weights 1, 1)")
     axis.plot(t, t / 2, color=BLUE, lw=2, label="boundary after (weights −1, 2)")
     axis.plot([example[0]], [example[1]], "o", color=GREEN, ms=11, zorder=4)
-    axis.annotate("example (−2, 1), label +1\nscore before = −1: a mistake", example, (-4.0, -0.45), fontsize=9.5, color=GREEN, va="center",
+    axis.annotate("example (−2, 1), label +1\nscore before = −1: a mistake", example, (-4.1, 0.1), fontsize=9.5, color=GREEN, va="center",
                   arrowprops=dict(arrowstyle="->", color=GREEN))
     arrow(axis, (0, 0), weights, color=ORANGE, lw=2)
     arrow(axis, (0, 0), new_weights, color=BLUE, lw=2)
@@ -627,7 +627,7 @@ def draw_bypass():
 
     axis = figure.add_subplot(grid[1, 0])
     axis.annotate("", xy=(-1.0, 0), xytext=(1.0, 0), arrowprops=dict(arrowstyle="-", color="black", lw=2.5))
-    axis.text(0.95, 0.35, "plate axis (1, 0)", ha="right", fontsize=9.5)
+    axis.text(1.1, 0, "plate axis (1, 0)", ha="left", va="center", fontsize=9.5)
     arrow(axis, (0, 0), (0, 5), color=BLUE, lw=2.4)
     axis.text(0.5, 4.8, "light (0, 5): overlap 0\n(a crossed plate)", fontsize=10, color=BLUE, va="top")
     axis.plot([0], [0], "s", color=RED, ms=11)
@@ -642,16 +642,16 @@ def draw_bypass():
 
     axis = figure.add_subplot(grid[1, 1])
     axis.annotate("", xy=(-0.25, -0.333), xytext=(0.95, 1.267), arrowprops=dict(arrowstyle="-", color="black", lw=2.5))
-    axis.text(0.45, 1.5, "plate axis (0.6, 0.8)", fontsize=9.5, ha="left", va="center")
+    axis.text(1.0, 1.1, "plate axis (0.6, 0.8)", fontsize=9.5, ha="left", va="center")
     arrow(axis, (0, 0), (1, 0), color=BLUE, lw=2.4)
     axis.text(1.04, -0.02, "light (1, 0)", color=BLUE, fontsize=10, va="center")
     arrow(axis, (0, 0), tuple(shadow), color=ORANGE, lw=2.4)
-    axis.text(0.35, 0.18, "shadow (0.36, 0.48)\nlength 0.6", color=ORANGE, fontsize=9.5, ha="left", va="center")
+    axis.text(0.5, -0.25, "shadow (0.36, 0.48), length 0.6", color=ORANGE, fontsize=9.5, ha="left", va="center")
     axis.plot([1, shadow[0]], [0, shadow[1]], color=GREY, lw=1, ls=":")
     arrow(axis, tuple(shadow), tuple(amp_axis), color=GREEN, lw=2.4, ls="--")
     axis.plot(*amp_axis, "o", color=GREEN, ms=8)
     axis.text(0.52, 0.9, "amplifier: divide by 0.6\n(0.6, 0.8), full length", color=GREEN, fontsize=9.5, ha="right", va="bottom")
-    axis.set_xlim(-0.3, 1.45)
+    axis.set_xlim(-0.3, 1.9)
     axis.set_ylim(-0.4, 1.4)
     axis.set_aspect("equal")
     axis.set_xticks([])
@@ -713,15 +713,13 @@ def draw_depth_width():
     axis.plot(layers, 2 * layers, "-o", color=BLUE, lw=2, label="deep tent stack: 2 × layers neurons")
     axis.set_yscale("log")
     axis.set_xticks(layers)
-    axis.set_xlabel("tent layers stacked (the zigzag has 2^(layers − 1) peaks)")
+    axis.set_xlabel("tent layers stacked (the zigzag has 2^(layers − 1) peaks)\nThe price of a slope, from above: slope at most 2, tolerance 0.1, 4 / piece_count ≤ 0.1, so 40 pieces and 2 × 40 = 80 units.", fontsize=9.5)
     axis.set_ylabel("neurons (log scale)")
     axis.annotate("3 layers: 6 neurons against 4 units", (3, 6), (3.6, 1.7), fontsize=9.5, arrowprops=dict(arrowstyle="->", color=BLUE))
-    axis.annotate("10 layers: 20 neurons against 512 units", (10, 20), (6.0, 90), fontsize=10, arrowprops=dict(arrowstyle="->", color=BLUE))
+    axis.annotate("10 layers: 20 neurons against 512 units", (10, 20), (3.2, 120), fontsize=10, arrowprops=dict(arrowstyle="->", color=BLUE))
     axis.set_ylim(0.8, 1000)
     axis.legend(loc="upper left", fontsize=9.5)
     axis.set_title("Wide and shallow pays one unit per turn; deep pays two neurons per doubling", fontsize=10.5)
-    figure.text(0.5, -0.01, "The price of a slope, from above: slope at most 2, tolerance 0.1, 4 / piece_count ≤ 0.1, so 40 pieces and 2 × 40 = 80 units.",
-                ha="center", fontsize=10)
     figure.suptitle("Schematic of the example: three tents make four peaks from six neurons, and what one hidden layer needs", fontsize=11.5)
     save(figure, "32-diagram-deep-narrow-vs-wide.png")
 

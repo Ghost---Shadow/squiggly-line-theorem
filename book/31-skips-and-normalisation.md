@@ -55,6 +55,11 @@ length. Without it, the light would be at 0.6 of its length after one
 plate, `0.6 × 0.6 = 0.36` after two plates that turn the same way, and so
 on.
 
+![Diagram of the example, a schematic drawn by a script from the chapter's numbers: light (3, 4) through plates with a bypass becomes (6, 4), (12, 4) and (24, 4) with squared lengths 52, 160 and 592; a crossed plate darkens light (0, 5) unless it has a bypass; and light (1, 0) meeting the axis (0.6, 0.8) leaves a shadow of length 0.6 that the amplifier brings back to full length.](figures/31-diagram-bypass-and-amplifier.png)
+
+*Diagram of the example above, drawn from its numbers by
+`experiments/diagrams/draw_ch25_to_32.py`; it is a schematic, not a measurement. Look at the top panel: each plate with a bypass doubles the part of the light along the axis and leaves the rest alone, so the light leans towards the axis and never gets shorter.*
+
 ## The statement
 
 The first statement says what the bypass does to length.
