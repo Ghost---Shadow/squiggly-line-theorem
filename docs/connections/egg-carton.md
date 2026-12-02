@@ -143,8 +143,34 @@ spirit (with one term, `others` is zero) but the one-term theorem has a smaller 
 Without a dominant term no band is guaranteed for every draw. Two equal terms with opposite signs
 cancel completely: the surface is flat at zero (the notebook builds such a draw). The question for a
 sum with no dominant term has to be about most draws, not every draw, and about a band that depends
-on the amplitudes and the phases. This part is open, and with it the egg carton's squiggly line theorem
-as one statement.
+on the amplitudes and the phases. This part is open.
+
+## The theorem as one statement
+
+For an egg carton with one dominant term the four claims of the squiggly line theorem hold together
+(file [`EggCartonTheorem.lean`](../../lean/SquigglyLine/Theorem/EggCartonTheorem.lean)). Squeeze the egg
+carton by a factor (every frequency multiplied by it). Let `slope_limit` be the slope limit of the
+unsqueezed surface and `half_wave` the larger of a half wave across and a half wave up of the main term.
+Let the labels of the data lie in the band `[-(main - others), main - others]`.
+
+1. **Distance squeezed.** For every squeeze above zero, every draw and every data point with its label in
+   the band, the nearest distance is at least `vertical_error / sqrt(1 + (squeeze * slope_limit)^2)` and
+   at most `half_wave / squeeze`. *Why.* The lower bound is the slope tax, with the squeezed slope limit
+   `squeeze * slope_limit`. The upper bound is the covering bound, because the squeezed surface covers the
+   band within `half_wave / squeeze`.
+2. **All the way.** The average nearest distance goes to zero as the squeeze grows. *Why.* It is between
+   zero and `half_wave / squeeze`.
+3. **Flat loss.** The average loss, for every measurable regression loss, is the same at every squeeze.
+   *Why.* A squeeze does not change the output distribution at any input, so the average over the data
+   is the same.
+4. **A small shift cashes it in.** Any target with values in the band is fitted exactly after moving each
+   input by at most `half_wave / squeeze`. *Why.* A surface that covers its band within a reach has, at
+   every input, a point within the reach with the target's value.
+
+**Lean:** `squiggly_line_theorem_for_the_egg_carton`. It is the statement of
+`squiggly_line_theorem`, with the sine replaced by the egg carton and the frequency by the squeeze, and
+its proof is four calls to the lemmas above. Without a dominant term it says nothing, for the reason given
+under "No dominant term".
 
 ## Measured
 
