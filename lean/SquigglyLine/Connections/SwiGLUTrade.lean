@@ -991,8 +991,488 @@ theorem saw_layer_makes_unit_count_squiggles
     show (i : ℝ) / steepness < (other_i : ℝ) / steepness
     gcongr
   · beta_reduce
-    rw [values i i_le, if_pos i_even]; norm_num
+    rw [values i i_le]; simp [i_even]
   · beta_reduce
-    rw [values i i_le, if_neg i_odd]; norm_num
+    rw [values i i_le]; simp [i_odd]; norm_num
+
+
+/-! ## Part 3: the fewest parameters for a target with `k` squiggles -/
+
+/-- **The tent zigzag makes `2 ^ layer_count` squiggles.** At the grid points
+`i / 2 ^ layer_count` it is 0 for even `i` and 1 for odd `i`: it crosses the
+level `1 / 2` between every two neighbours. -/
+theorem tent_zigzag_makes_two_to_the_layers_squiggles
+    (layer_count : ℕ) :
+    let grid_point := fun i : ℕ => (i : ℝ) / 2 ^ layer_count
+    let zigzag := fun input : ℝ => APPLY_TENT^[layer_count] input
+    MAKES_SQUIGGLES zigzag grid_point (1 / 2) (2 ^ layer_count) := by
+  unfold_named_pieces
+  refine ⟨?_, fun i i_le i_even => ?_, fun i i_le i_odd => ?_⟩
+  · intro i other_i i_lt
+    show (i : ℝ) / 2 ^ layer_count < (other_i : ℝ) / 2 ^ layer_count
+    gcongr
+  · beta_reduce
+    rw [tent_layers_zigzag_on_the_grid layer_count i i_le]
+    simp [i_even]
+  · beta_reduce
+    rw [tent_layers_zigzag_on_the_grid layer_count i i_le]
+    simp [i_odd]
+    norm_num
+
+/-- **Following the tent zigzag makes its squiggles.** A model within less
+than one half of the zigzag at every grid point makes the `2 ^ layer_count`
+squiggles. -/
+theorem following_the_tent_zigzag_makes_its_squiggles
+    (layer_count : ℕ)
+    {model : RealFunction}
+    (follows_zigzag : ∀ i : ℕ, i ≤ 2 ^ layer_count →
+      |model ((i : ℝ) / 2 ^ layer_count)
+        - APPLY_TENT^[layer_count] ((i : ℝ) / 2 ^ layer_count)| < 1 / 2) :
+    MAKES_SQUIGGLES model (fun i : ℕ => (i : ℝ) / 2 ^ layer_count) (1 / 2)
+      (2 ^ layer_count) := by
+  refine following_a_target_makes_its_squiggles (margin := 1 / 2)
+    (target := fun input : ℝ => APPLY_TENT^[layer_count] input) ?_ ?_ ?_
+    follows_zigzag
+  · intro i other_i i_lt
+    show (i : ℝ) / 2 ^ layer_count < (other_i : ℝ) / 2 ^ layer_count
+    gcongr
+  · intro i i_le i_even
+    rw [tent_layers_zigzag_on_the_grid layer_count i i_le]
+    simp [i_even]
+  · intro i i_le i_odd
+    rw [tent_layers_zigzag_on_the_grid layer_count i i_le]
+    simp [i_odd]
+    norm_num
+
+/-- **ReLU: at least these parameters.** A ReLU layer that follows the tent
+zigzag of `layer_count` layers to within one half on its grid, along any line,
+has at least `(2 ^ layer_count - 1) * (input_count + 2) + 1` parameters. -/
+theorem relu_layer_following_the_tent_zigzag_needs_these_parameters
+    {input_count unit_count : ℕ}
+    (gains : Fin unit_count → ℝ)
+    (weights : Fin unit_count → Fin input_count → ℝ)
+    (biases : Fin unit_count → ℝ)
+    (output_bias : ℝ)
+    (start direction : Fin input_count → ℝ)
+    (layer_count : ℕ)
+    (follows_zigzag : ∀ i : ℕ, i ≤ 2 ^ layer_count →
+      |GET_RELU_LAYER gains weights biases output_bias
+          (GET_POINT_ON_LINE start direction ((i : ℝ) / 2 ^ layer_count))
+        - APPLY_TENT^[layer_count] ((i : ℝ) / 2 ^ layer_count)| < 1 / 2) :
+    let parameters_needed := (2 ^ layer_count - 1) * (input_count + 2) + 1
+    parameters_needed ≤ GET_RELU_PARAMETER_COUNT input_count unit_count := by
+  unfold_named_pieces
+  exact relu_layer_squiggles_need_parameters gains weights biases output_bias
+    start direction
+    (following_the_tent_zigzag_makes_its_squiggles layer_count follows_zigzag)
+
+/-- **Bilinear: no number of parameters.** No bilinear layer follows the tent
+zigzag of two or more layers to within one half on its grid, along any line, however
+many units it has. -/
+theorem bilinear_layer_cannot_follow_a_tent_zigzag_of_two_layers
+    {input_count unit_count : ℕ}
+    (gains : Fin unit_count → ℝ)
+    (gate_weights : Fin unit_count → Fin input_count → ℝ)
+    (gate_biases : Fin unit_count → ℝ)
+    (value_weights : Fin unit_count → Fin input_count → ℝ)
+    (value_biases : Fin unit_count → ℝ)
+    (output_bias : ℝ)
+    (start direction : Fin input_count → ℝ)
+    {layer_count : ℕ}
+    (at_least_two_layers : 2 ≤ layer_count) :
+    let follows_zigzag := ∀ i : ℕ, i ≤ 2 ^ layer_count →
+      |GET_GATED_LAYER id gains gate_weights gate_biases value_weights
+          value_biases output_bias
+          (GET_POINT_ON_LINE start direction ((i : ℝ) / 2 ^ layer_count))
+        - APPLY_TENT^[layer_count] ((i : ℝ) / 2 ^ layer_count)| < 1 / 2
+    ¬ follows_zigzag := by
+  unfold_named_pieces
+  intro follows_zigzag
+  have makes := following_the_tent_zigzag_makes_its_squiggles layer_count
+    (model := fun fraction => GET_GATED_LAYER id gains gate_weights
+      gate_biases value_weights value_biases output_bias
+      (GET_POINT_ON_LINE start direction fraction)) follows_zigzag
+  have at_most_two := bilinear_layer_makes_at_most_two_squiggles gains
+    gate_weights gate_biases value_weights value_biases output_bias start
+    direction makes
+  have four_le : 4 ≤ 2 ^ layer_count := by
+    calc 4 = 2 ^ 2 := by norm_num
+      _ ≤ 2 ^ layer_count := Nat.pow_le_pow_right (by norm_num) at_least_two_layers
+  omega
+
+/-- **ReLU: this many parameters are enough.** For every number of squiggles
+there is a ReLU layer with that many units that makes them along the line
+through the origin in the direction of one input. -/
+theorem relu_layer_makes_squiggles_with_one_per_unit
+    {input_count : ℕ}
+    (position : Fin input_count)
+    (squiggle_count : ℕ) :
+    let parameter_count := GET_RELU_PARAMETER_COUNT input_count squiggle_count
+    let direction : Fin input_count → ℝ := Pi.single position 1
+    let no_start : Fin input_count → ℝ := 0
+    ∃ (gains : Fin squiggle_count → ℝ)
+      (weights : Fin squiggle_count → Fin input_count → ℝ)
+      (biases : Fin squiggle_count → ℝ)
+      (output_bias : ℝ)
+      (checkpoints : ℕ → ℝ)
+      (level : ℝ),
+    MAKES_SQUIGGLES
+      (fun fraction => GET_RELU_LAYER gains weights biases output_bias
+        (GET_POINT_ON_LINE no_start direction fraction))
+      checkpoints level squiggle_count
+    ∧ parameter_count = squiggle_count * (input_count + 2) + 1 := by
+  unfold_named_pieces
+  obtain ⟨-, makes⟩ := saw_layer_makes_unit_count_squiggles position
+    (steepness := 1) one_pos squiggle_count
+  exact ⟨_, _, _, 0, _, _, makes, rfl⟩
+
+/-- **SwiGLU: this many parameters are enough.** For every number of squiggles
+there is a SwiGLU layer with that many units, and so `squiggle_count * (2 *
+input_count + 3) + 1` parameters, that makes them along a line. -/
+theorem swiglu_layer_makes_squiggles_with_one_per_unit
+    {input_count : ℕ}
+    (position : Fin input_count)
+    (squiggle_count : ℕ) :
+    let parameter_count := GET_GATED_PARAMETER_COUNT input_count squiggle_count
+    let direction : Fin input_count → ℝ := Pi.single position 1
+    let no_start : Fin input_count → ℝ := 0
+    ∃ (gains : Fin squiggle_count → ℝ)
+      (gate_weights : Fin squiggle_count → Fin input_count → ℝ)
+      (gate_biases : Fin squiggle_count → ℝ)
+      (value_weights : Fin squiggle_count → Fin input_count → ℝ)
+      (value_biases : Fin squiggle_count → ℝ)
+      (output_bias : ℝ)
+      (checkpoints : ℕ → ℝ)
+      (level : ℝ),
+    MAKES_SQUIGGLES
+      (fun fraction => GET_GATED_LAYER GET_SWISH gains gate_weights
+        gate_biases value_weights value_biases output_bias
+        (GET_POINT_ON_LINE no_start direction fraction))
+      checkpoints level squiggle_count
+    ∧ parameter_count = squiggle_count * (2 * input_count + 3) + 1 := by
+  unfold_named_pieces
+  obtain ⟨-, makes⟩ := saw_layer_makes_unit_count_squiggles position
+    (steepness := 1) one_pos squiggle_count
+  obtain ⟨gate_weights, gate_biases, value_weights, value_biases, swiglu_makes⟩ :=
+    swiglu_layer_makes_the_squiggles_of_a_relu_layer _ _ _ 0 0
+      (Pi.single position 1) makes
+  exact ⟨_, gate_weights, gate_biases, value_weights, value_biases, 0, _, _,
+    swiglu_makes, rfl⟩
+
+
+/-! ## Part 4: the sandwich for the two layers, and where the trade turns -/
+
+/-- The size of a weight vector: the sum of the sizes of its entries.
+Python: `abs(weights).sum()`. -/
+def GET_WEIGHT_SIZE
+    {input_count : ℕ}
+    (weights : Fin input_count → ℝ) : ℝ :=
+  ∑ position, |weights position|
+
+/-- **A readout changes by at most its weight size times the move.** In the
+largest-entry distance. -/
+theorem readout_changes_by_at_most_weight_size_times_the_move
+    {input_count : ℕ}
+    (weights input other_input : Fin input_count → ℝ) :
+    let change_of_readout :=
+      |GET_READOUT weights input - GET_READOUT weights other_input|
+    let move := dist input other_input
+    change_of_readout ≤ GET_WEIGHT_SIZE weights * move := by
+  unfold_named_pieces
+  have difference : GET_READOUT weights input - GET_READOUT weights other_input
+      = ∑ position, weights position * (input position - other_input position) := by
+    simp only [GET_READOUT, ← Finset.sum_sub_distrib]
+    exact Finset.sum_congr rfl fun position _ => by ring
+  rw [difference]
+  refine (Finset.abs_sum_le_sum_abs _ _).trans ?_
+  rw [GET_WEIGHT_SIZE, Finset.sum_mul]
+  refine Finset.sum_le_sum fun position _ => ?_
+  rw [abs_mul]
+  gcongr
+  have := dist_le_pi_dist input other_input position
+  simpa [Real.dist_eq] using this
+
+/-- The slope limit of a ReLU layer: the sum over the units of the size of
+the gain times the size of the weights. -/
+noncomputable def GET_RELU_SLOPE_LIMIT
+    {input_count unit_count : ℕ}
+    (gains : Fin unit_count → ℝ)
+    (weights : Fin unit_count → Fin input_count → ℝ) : ℝ :=
+  ∑ unit, |gains unit| * GET_WEIGHT_SIZE (weights unit)
+
+/-- **A ReLU layer is no steeper than its weights.** Whatever the size of the
+input: the slope limit does not depend on a box. -/
+theorem relu_layer_is_no_steeper_than_its_weights
+    {input_count unit_count : ℕ}
+    (gains : Fin unit_count → ℝ)
+    (weights : Fin unit_count → Fin input_count → ℝ)
+    (biases : Fin unit_count → ℝ)
+    (output_bias : ℝ)
+    (input other_input : Fin input_count → ℝ) :
+    let change_of_layer := |GET_RELU_LAYER gains weights biases output_bias input
+      - GET_RELU_LAYER gains weights biases output_bias other_input|
+    let move := dist input other_input
+    change_of_layer ≤ GET_RELU_SLOPE_LIMIT gains weights * move := by
+  unfold_named_pieces
+  simp only [GET_RELU_LAYER, add_sub_add_left_eq_sub, ← Finset.sum_sub_distrib,
+    GET_RELU_SLOPE_LIMIT, Finset.sum_mul]
+  refine (Finset.abs_sum_le_sum_abs _ _).trans (Finset.sum_le_sum fun unit _ => ?_)
+  rw [← mul_sub, abs_mul, mul_assoc]
+  refine mul_le_mul_of_nonneg_left ?_ (abs_nonneg _)
+  refine (abs_max_sub_max_le_abs _ _ _).trans ?_
+  have := readout_changes_by_at_most_weight_size_times_the_move (weights unit)
+    input other_input
+  simp only at this
+  rw [add_sub_add_right_eq_sub]
+  exact this
+
+/-- The slope limit of a SwiGLU layer on a box of size `box_size`: `box_size`
+times the sum over the units of the size of the gain times `11 / 10` of the
+size of the gate weights plus the size of the value weights. -/
+noncomputable def GET_SWIGLU_SLOPE_LIMIT
+    {input_count unit_count : ℕ}
+    (box_size : ℝ)
+    (gains : Fin unit_count → ℝ)
+    (gate_weights value_weights : Fin unit_count → Fin input_count → ℝ) : ℝ :=
+  box_size * ∑ unit, |gains unit| * (11 / 10 * GET_WEIGHT_SIZE (gate_weights unit)
+    + GET_WEIGHT_SIZE (value_weights unit))
+
+/-- **A SwiGLU layer on a box is as steep as the box is large.** If on the box
+(every input within `box_size` of zero) every gate readout and every value
+readout is within `box_size` of zero, then two inputs of the box are sent no
+further apart than `GET_SWIGLU_SLOPE_LIMIT` times their distance. -/
+theorem swiglu_layer_is_no_steeper_than_its_box_times_its_weights
+    {input_count unit_count : ℕ}
+    (gains : Fin unit_count → ℝ)
+    (gate_weights : Fin unit_count → Fin input_count → ℝ)
+    (gate_biases : Fin unit_count → ℝ)
+    (value_weights : Fin unit_count → Fin input_count → ℝ)
+    (value_biases : Fin unit_count → ℝ)
+    (output_bias : ℝ)
+    {box_size : ℝ}
+    (gates_stay_in_box : ∀ (input : Fin input_count → ℝ) (unit : Fin unit_count),
+      (∀ position, |input position| ≤ box_size) →
+        |GET_READOUT (gate_weights unit) input + gate_biases unit| ≤ box_size)
+    (values_stay_in_box : ∀ (input : Fin input_count → ℝ) (unit : Fin unit_count),
+      (∀ position, |input position| ≤ box_size) →
+        |GET_READOUT (value_weights unit) input + value_biases unit| ≤ box_size)
+    (input other_input : Fin input_count → ℝ)
+    (input_in_box : ∀ position, |input position| ≤ box_size)
+    (other_input_in_box : ∀ position, |other_input position| ≤ box_size) :
+    let change_of_layer := |GET_GATED_LAYER GET_SWISH gains gate_weights
+        gate_biases value_weights value_biases output_bias input
+      - GET_GATED_LAYER GET_SWISH gains gate_weights gate_biases value_weights
+        value_biases output_bias other_input|
+    let move := dist input other_input
+    change_of_layer ≤
+      GET_SWIGLU_SLOPE_LIMIT box_size gains gate_weights value_weights * move := by
+  unfold_named_pieces
+  simp only [GET_GATED_LAYER, add_sub_add_left_eq_sub, ← Finset.sum_sub_distrib,
+    GET_SWIGLU_SLOPE_LIMIT, Finset.mul_sum, Finset.sum_mul]
+  refine (Finset.abs_sum_le_sum_abs _ _).trans (Finset.sum_le_sum fun unit _ => ?_)
+  rw [← mul_sub, abs_mul]
+  have unit_change := swiglu_unit_changes_by_at_most_its_slope_in_each_factor
+    box_size (GET_READOUT (gate_weights unit) input + gate_biases unit)
+    (GET_READOUT (gate_weights unit) other_input + gate_biases unit)
+    (GET_READOUT (value_weights unit) input + value_biases unit)
+    (GET_READOUT (value_weights unit) other_input + value_biases unit)
+    (gates_stay_in_box input unit input_in_box)
+    (values_stay_in_box other_input unit other_input_in_box)
+  simp only at unit_change
+  have gate_change := readout_changes_by_at_most_weight_size_times_the_move
+    (gate_weights unit) input other_input
+  have value_change := readout_changes_by_at_most_weight_size_times_the_move
+    (value_weights unit) input other_input
+  simp only at gate_change value_change
+  rw [add_sub_add_right_eq_sub] at unit_change
+  rw [add_sub_add_right_eq_sub] at unit_change
+  have box_nonneg : 0 ≤ box_size :=
+    le_trans (abs_nonneg _) (gates_stay_in_box input unit input_in_box)
+  have inner : |GET_SWISH (GET_READOUT (gate_weights unit) input
+          + gate_biases unit)
+        * (GET_READOUT (value_weights unit) input + value_biases unit)
+      - GET_SWISH (GET_READOUT (gate_weights unit) other_input
+          + gate_biases unit)
+        * (GET_READOUT (value_weights unit) other_input + value_biases unit)|
+      ≤ box_size * (11 / 10 * GET_WEIGHT_SIZE (gate_weights unit)
+        + GET_WEIGHT_SIZE (value_weights unit)) * dist input other_input := by
+    refine unit_change.trans ?_
+    nlinarith [mul_le_mul_of_nonneg_left gate_change box_nonneg,
+      mul_le_mul_of_nonneg_left value_change box_nonneg]
+  calc |gains unit| * |_| ≤ |gains unit| * (box_size * (11 / 10
+        * GET_WEIGHT_SIZE (gate_weights unit)
+        + GET_WEIGHT_SIZE (value_weights unit)) * dist input other_input) :=
+      mul_le_mul_of_nonneg_left inner (abs_nonneg _)
+    _ = _ := by ring
+
+
+/-- Clip every input to the box: entries above `box_size` become `box_size`,
+entries below `-box_size` become `-box_size`.
+Python: `np.clip(input, -box_size, box_size)`. -/
+def CLIP_TO_BOX
+    {input_count : ℕ}
+    (box_size : ℝ)
+    (input : Fin input_count → ℝ) : Fin input_count → ℝ :=
+  fun position => max (-box_size) (min box_size (input position))
+
+/-- Clipping never moves two inputs further apart. -/
+theorem clipping_does_not_move_inputs_apart
+    {input_count : ℕ}
+    (box_size : ℝ)
+    (input other_input : Fin input_count → ℝ) :
+    let move_after := dist (CLIP_TO_BOX box_size input)
+      (CLIP_TO_BOX box_size other_input)
+    let move_before := dist input other_input
+    move_after ≤ move_before := by
+  unfold_named_pieces
+  refine (dist_pi_le_iff dist_nonneg).mpr fun position => ?_
+  have one_lipschitz : LipschitzWith 1 (fun value : ℝ =>
+      max (-box_size) (min box_size value)) := by
+    have := ((LipschitzWith.id (α := ℝ)).min_const box_size).const_max (-box_size)
+    simpa using this
+  have := one_lipschitz.dist_le_mul (input position) (other_input position)
+  simp only [NNReal.coe_one, one_mul] at this
+  exact this.trans (dist_le_pi_dist input other_input position)
+
+/-- A clipped input is in the box. -/
+theorem clipped_input_is_in_the_box
+    {input_count : ℕ}
+    {box_size : ℝ}
+    (box_size_nonneg : 0 ≤ box_size)
+    (input : Fin input_count → ℝ)
+    (position : Fin input_count) :
+    |CLIP_TO_BOX box_size input position| ≤ box_size := by
+  unfold CLIP_TO_BOX
+  rw [abs_le]
+  constructor
+  · exact le_max_left _ _
+  · exact max_le (by linarith) (min_le_left _ _)
+
+/-- **A clipped SwiGLU layer is steep everywhere by the same amount.** Clip the
+input to the box, then run the layer. It has a slope limit on the whole input
+space. -/
+theorem clipped_swiglu_layer_is_no_steeper_than_its_box_times_its_weights
+    {input_count unit_count : ℕ}
+    (gains : Fin unit_count → ℝ)
+    (gate_weights : Fin unit_count → Fin input_count → ℝ)
+    (gate_biases : Fin unit_count → ℝ)
+    (value_weights : Fin unit_count → Fin input_count → ℝ)
+    (value_biases : Fin unit_count → ℝ)
+    (output_bias : ℝ)
+    {box_size : ℝ}
+    (box_size_nonneg : 0 ≤ box_size)
+    (gates_stay_in_box : ∀ (input : Fin input_count → ℝ) (unit : Fin unit_count),
+      (∀ position, |input position| ≤ box_size) →
+        |GET_READOUT (gate_weights unit) input + gate_biases unit| ≤ box_size)
+    (values_stay_in_box : ∀ (input : Fin input_count → ℝ) (unit : Fin unit_count),
+      (∀ position, |input position| ≤ box_size) →
+        |GET_READOUT (value_weights unit) input + value_biases unit| ≤ box_size) :
+    let clipped_layer := fun input : Fin input_count → ℝ =>
+      GET_GATED_LAYER GET_SWISH gains gate_weights gate_biases value_weights
+        value_biases output_bias (CLIP_TO_BOX box_size input)
+    let slope_limit := GET_SWIGLU_SLOPE_LIMIT box_size gains gate_weights
+      value_weights
+    LipschitzWith slope_limit.toNNReal clipped_layer := by
+  unfold_named_pieces
+  have slope_nonneg : 0 ≤ GET_SWIGLU_SLOPE_LIMIT box_size gains gate_weights
+      value_weights := by
+    unfold GET_SWIGLU_SLOPE_LIMIT GET_WEIGHT_SIZE
+    refine mul_nonneg box_size_nonneg (Finset.sum_nonneg fun unit _ => ?_)
+    refine mul_nonneg (abs_nonneg _) (add_nonneg (mul_nonneg (by norm_num)
+      (Finset.sum_nonneg fun _ _ => abs_nonneg _))
+      (Finset.sum_nonneg fun _ _ => abs_nonneg _))
+  refine LipschitzWith.of_dist_le_mul fun input other_input => ?_
+  rw [Real.coe_toNNReal _ slope_nonneg, Real.dist_eq]
+  refine (swiglu_layer_is_no_steeper_than_its_box_times_its_weights gains
+    gate_weights gate_biases value_weights value_biases output_bias
+    gates_stay_in_box values_stay_in_box _ _
+    (clipped_input_is_in_the_box box_size_nonneg input)
+    (clipped_input_is_in_the_box box_size_nonneg other_input)).trans ?_
+  exact mul_le_mul_of_nonneg_left
+    (clipping_does_not_move_inputs_apart box_size input other_input) slope_nonneg
+
+/-- A ReLU layer is a model with a slope limit on the whole input space. -/
+theorem relu_layer_has_its_slope_limit
+    {input_count unit_count : ℕ}
+    (gains : Fin unit_count → ℝ)
+    (weights : Fin unit_count → Fin input_count → ℝ)
+    (biases : Fin unit_count → ℝ)
+    (output_bias : ℝ) :
+    let slope_limit := GET_RELU_SLOPE_LIMIT gains weights
+    LipschitzWith slope_limit.toNNReal
+      (GET_RELU_LAYER gains weights biases output_bias) := by
+  unfold_named_pieces
+  have slope_nonneg : 0 ≤ GET_RELU_SLOPE_LIMIT gains weights := by
+    unfold GET_RELU_SLOPE_LIMIT GET_WEIGHT_SIZE
+    exact Finset.sum_nonneg fun unit _ => mul_nonneg (abs_nonneg _)
+      (Finset.sum_nonneg fun _ _ => abs_nonneg _)
+  refine LipschitzWith.of_dist_le_mul fun input other_input => ?_
+  rw [Real.coe_toNNReal _ slope_nonneg, Real.dist_eq]
+  exact relu_layer_is_no_steeper_than_its_weights gains weights biases
+    output_bias input other_input
+
+/-- **The sandwich for the two layers, side by side.** For every data point,
+the vertical error of the ReLU layer is at most `sqrt (1 + relu_slope ^ 2)` times
+its nearest distance, and the vertical error of the clipped SwiGLU layer is at
+most `sqrt (1 + swiglu_slope ^ 2)` times its nearest distance. -/
+theorem sandwich_for_the_relu_layer_and_the_clipped_swiglu_layer
+    {input_count unit_count : ℕ}
+    (relu_gains : Fin unit_count → ℝ)
+    (relu_weights : Fin unit_count → Fin input_count → ℝ)
+    (relu_biases : Fin unit_count → ℝ)
+    (relu_output_bias : ℝ)
+    (gains : Fin unit_count → ℝ)
+    (gate_weights : Fin unit_count → Fin input_count → ℝ)
+    (gate_biases : Fin unit_count → ℝ)
+    (value_weights : Fin unit_count → Fin input_count → ℝ)
+    (value_biases : Fin unit_count → ℝ)
+    (output_bias : ℝ)
+    {box_size : ℝ}
+    (box_size_nonneg : 0 ≤ box_size)
+    (gates_stay_in_box : ∀ (input : Fin input_count → ℝ) (unit : Fin unit_count),
+      (∀ position, |input position| ≤ box_size) →
+        |GET_READOUT (gate_weights unit) input + gate_biases unit| ≤ box_size)
+    (values_stay_in_box : ∀ (input : Fin input_count → ℝ) (unit : Fin unit_count),
+      (∀ position, |input position| ≤ box_size) →
+        |GET_READOUT (value_weights unit) input + value_biases unit| ≤ box_size)
+    (data_point : DataPoint (Fin input_count → ℝ)) :
+    let relu_model : Model (Fin input_count → ℝ) :=
+      GET_RELU_LAYER relu_gains relu_weights relu_biases relu_output_bias
+    let swiglu_model : Model (Fin input_count → ℝ) := fun input =>
+      GET_GATED_LAYER GET_SWISH gains gate_weights gate_biases value_weights
+        value_biases output_bias (CLIP_TO_BOX box_size input)
+    let relu_slope := GET_RELU_SLOPE_LIMIT relu_gains relu_weights
+    let swiglu_slope := GET_SWIGLU_SLOPE_LIMIT box_size gains gate_weights
+      value_weights
+    let relu_sandwich := GET_VERTICAL_ERROR relu_model data_point
+      ≤ √(1 + relu_slope ^ 2) * GET_NEAREST_DISTANCE relu_model data_point
+    let swiglu_sandwich := GET_VERTICAL_ERROR swiglu_model data_point
+      ≤ √(1 + swiglu_slope ^ 2) * GET_NEAREST_DISTANCE swiglu_model data_point
+    relu_sandwich ∧ swiglu_sandwich := by
+  unfold_named_pieces
+  have relu_has_slope := relu_layer_has_its_slope_limit relu_gains relu_weights
+    relu_biases relu_output_bias
+  have swiglu_has_slope :=
+    clipped_swiglu_layer_is_no_steeper_than_its_box_times_its_weights gains
+      gate_weights gate_biases value_weights value_biases output_bias
+      box_size_nonneg gates_stay_in_box values_stay_in_box
+  have relu_slope_nonneg : 0 ≤ GET_RELU_SLOPE_LIMIT relu_gains relu_weights := by
+    unfold GET_RELU_SLOPE_LIMIT GET_WEIGHT_SIZE
+    exact Finset.sum_nonneg fun unit _ => mul_nonneg (abs_nonneg _)
+      (Finset.sum_nonneg fun _ _ => abs_nonneg _)
+  have swiglu_slope_nonneg : 0 ≤ GET_SWIGLU_SLOPE_LIMIT box_size gains
+      gate_weights value_weights := by
+    unfold GET_SWIGLU_SLOPE_LIMIT GET_WEIGHT_SIZE
+    refine mul_nonneg box_size_nonneg (Finset.sum_nonneg fun unit _ => ?_)
+    refine mul_nonneg (abs_nonneg _) (add_nonneg (mul_nonneg (by norm_num)
+      (Finset.sum_nonneg fun _ _ => abs_nonneg _))
+      (Finset.sum_nonneg fun _ _ => abs_nonneg _))
+  refine ⟨?_, ?_⟩
+  · have := vertical_error_is_at_most_stretch_times_nearest_distance
+      relu_has_slope data_point
+    simpa [Real.coe_toNNReal _ relu_slope_nonneg] using this
+  · have := vertical_error_is_at_most_stretch_times_nearest_distance
+      swiglu_has_slope data_point
+    simpa [Real.coe_toNNReal _ swiglu_slope_nonneg] using this
 
 end SquigglyLine
