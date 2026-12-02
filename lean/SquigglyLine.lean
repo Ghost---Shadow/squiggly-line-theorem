@@ -256,4 +256,6 @@ import SquigglyLine.Connections.LongContext
 import SquigglyLine.Connections.LongContextBounds
 import SquigglyLine.Connections.FourierSeries
 import SquigglyLine.Connections.SwiGLU
+import SquigglyLine.Connections.SwiGLUTrade
+import SquigglyLine.Connections.HeatEquation
 import SquigglyLine.Connections.ParityZigzag

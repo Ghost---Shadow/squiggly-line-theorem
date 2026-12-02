@@ -1,7 +1,65 @@
 /-
 SwiGLU against ReLU: what a product costs, and where the trade turns.
 
-`docs/connections/swiglu-trade.md` has the plain English of every proof here.
+`docs/connections/swiglu-trade.md` has the plain English of every proof here
+and says what is not shown. It builds on `SwiGLU.lean` (the gated unit, the
+swish, the slope of a product on a box).
+
+Three layers, each with biases and a scalar output:
+
+* a ReLU layer, `output_bias + sum gain * relu(weights . input + bias)`;
+* a bilinear layer, the gated layer with the plain gate `id`;
+* a SwiGLU layer, the gated layer with the gate `GET_SWISH`.
+
+One squiggle is one crossing of a level (`MAKES_SQUIGGLES`).
+
+Part 1, G1. The units that `x * y` needs:
+* `relu_layer_needs_more_units_as_the_error_falls` : a ReLU layer with one
+  hidden layer of `m` units that is within `eps` of `x_i * x_j` on the box of
+  size `R` has `R ^ 2 <= 8 * eps * (m + 1) ^ 2`.
+* `relu_layer_is_never_exactly_a_product`,
+  `units_needed_are_unbounded_as_the_error_falls` : so no number of units is
+  enough for error 0, and the number needed has no upper bound as `eps` falls.
+
+Part 2, G4 step 1. The most squiggles per parameter, along a line:
+* ReLU: `relu_layer_makes_at_most_unit_count_plus_one_squiggles`,
+  `relu_layer_squiggles_need_parameters`, and `saw_layer_makes_unit_count_squiggles`
+  for `unit_count` squiggles with `unit_count` units.
+* Bilinear: `bilinear_layer_along_a_line_is_a_quadratic`,
+  `quadratic_makes_at_most_two_squiggles`,
+  `bilinear_layer_makes_at_most_two_squiggles` : two, for every number of
+  parameters.
+* SwiGLU: `swiglu_layer_follows_relu_layer`,
+  `swiglu_layer_makes_the_squiggles_of_a_relu_layer` : at least what a ReLU
+  layer with the same units makes. An upper bound is not proved.
+
+Part 3, G4 step 2. The fewest parameters for a target with `k` squiggles:
+* `tent_zigzag_makes_two_to_the_layers_squiggles`,
+  `following_the_tent_zigzag_makes_its_squiggles` : the target;
+* ReLU: `relu_layer_following_the_tent_zigzag_needs_these_parameters` (lower),
+  `relu_layer_makes_squiggles_with_one_per_unit` (upper);
+* bilinear: `bilinear_layer_cannot_follow_a_tent_zigzag_of_two_layers`;
+* SwiGLU: `swiglu_layer_makes_squiggles_with_one_per_unit` (upper only).
+
+Part 4, G4 step 3. The sandwich for the two layers, side by side:
+* slopes: `relu_layer_is_no_steeper_than_its_weights`,
+  `swiglu_layer_is_no_steeper_than_its_box_times_its_weights`,
+  `clipped_swiglu_layer_is_no_steeper_than_its_box_times_its_weights`;
+* `sandwich_for_the_relu_layer_and_the_clipped_swiglu_layer`;
+* `swiglu_bound_is_smaller_exactly_below_the_turning_size` : where the trade
+  turns, as a formula in the box size.
+* The product at equal parameters: `one_bilinear_unit_is_exactly_a_product`,
+  `relu_layer_with_the_parameters_of_one_gated_unit_misses_the_product`,
+  `four_swiglu_units_make_a_product_to_any_error`.
+
+Definitions: `GET_POINT_ON_LINE`, `GET_RELU_LAYER`, `GET_GATED_LAYER`,
+`GET_RELU_PARAMETER_COUNT`, `GET_GATED_PARAMETER_COUNT`, `MAKES_SQUIGGLES`,
+`GET_DIAGONAL_DIRECTION`, `GET_SAW_GAIN`, `GET_WEIGHT_SIZE`,
+`GET_RELU_SLOPE_LIMIT`, `GET_SWIGLU_SLOPE_LIMIT`, `CLIP_TO_BOX`.
+
+Not here: any bound on the squiggles of a SwiGLU layer from above; layers with
+more than one hidden layer; that `R / sqrt(8 eps)` units are enough for a
+product; parity of `m` bits; any claim about training.
 -/
 import SquigglyLine.Connections.SwiGLU
 import SquigglyLine.Supporting.NetworkShape.DepthSeparation
@@ -1313,7 +1371,7 @@ def CLIP_TO_BOX
     {input_count : ℕ}
     (box_size : ℝ)
     (input : Fin input_count → ℝ) : Fin input_count → ℝ :=
-  fun position => max (-box_size) (min box_size (input position))
+  fun position => max (-box_size) (min (input position) box_size)
 
 /-- Clipping never moves two inputs further apart. -/
 theorem clipping_does_not_move_inputs_apart
@@ -1327,7 +1385,7 @@ theorem clipping_does_not_move_inputs_apart
   unfold_named_pieces
   refine (dist_pi_le_iff dist_nonneg).mpr fun position => ?_
   have one_lipschitz : LipschitzWith 1 (fun value : ℝ =>
-      max (-box_size) (min box_size value)) := by
+      max (-box_size) (min value box_size)) := by
     have := ((LipschitzWith.id (α := ℝ)).min_const box_size).const_max (-box_size)
     simpa using this
   have := one_lipschitz.dist_le_mul (input position) (other_input position)
@@ -1346,7 +1404,7 @@ theorem clipped_input_is_in_the_box
   rw [abs_le]
   constructor
   · exact le_max_left _ _
-  · exact max_le (by linarith) (min_le_left _ _)
+  · exact max_le (by linarith) (min_le_right _ _)
 
 /-- **A clipped SwiGLU layer is steep everywhere by the same amount.** Clip the
 input to the box, then run the layer. It has a slope limit on the whole input
@@ -1474,5 +1532,263 @@ theorem sandwich_for_the_relu_layer_and_the_clipped_swiglu_layer
   · have := vertical_error_is_at_most_stretch_times_nearest_distance
       swiglu_has_slope data_point
     simpa [Real.coe_toNNReal _ swiglu_slope_nonneg] using this
+
+
+/-- **Where the trade turns.** Say the SwiGLU layer reaches the nearest distance
+`ratio * relu_distance`, and its slope limit is `slope_per_size * size` (the
+box size `size` times a constant), while the ReLU layer has the slope limit
+`relu_slope` and the nearest distance `relu_distance`. The sandwich bound of the
+SwiGLU layer is smaller than that of the ReLU layer exactly when `size` is
+below the turning size
+`sqrt (max ((1 + relu_slope ^ 2) / ratio ^ 2 - 1) 0) / slope_per_size`. -/
+theorem swiglu_bound_is_smaller_exactly_below_the_turning_size
+    {relu_slope slope_per_size ratio relu_distance size : ℝ}
+    (slope_per_size_pos : 0 < slope_per_size)
+    (ratio_pos : 0 < ratio)
+    (relu_distance_pos : 0 < relu_distance)
+    (size_nonneg : 0 ≤ size) :
+    let swiglu_distance := ratio * relu_distance
+    let swiglu_bound :=
+      √(1 + (slope_per_size * size) ^ 2) * swiglu_distance
+    let relu_bound := √(1 + relu_slope ^ 2) * relu_distance
+    let turning_size := √(max ((1 + relu_slope ^ 2) / ratio ^ 2 - 1) 0)
+      / slope_per_size  -- where `ratio ^ 2 * (1 + slope ^ 2) = 1 + relu_slope ^ 2`
+    let swiglu_is_better := swiglu_bound < relu_bound
+    let size_is_below_the_turn := size < turning_size
+    swiglu_is_better ↔ size_is_below_the_turn := by
+  unfold_named_pieces
+  have sqrt_form : √(1 + (slope_per_size * size) ^ 2) * (ratio * relu_distance)
+        < √(1 + relu_slope ^ 2) * relu_distance
+      ↔ (1 + (slope_per_size * size) ^ 2) * ratio ^ 2 < 1 + relu_slope ^ 2 := by
+    rw [show √(1 + (slope_per_size * size) ^ 2) * (ratio * relu_distance)
+        = (√(1 + (slope_per_size * size) ^ 2) * ratio) * relu_distance by ring,
+      mul_lt_mul_iff_of_pos_right relu_distance_pos]
+    have : √(1 + (slope_per_size * size) ^ 2) * ratio
+        = √((1 + (slope_per_size * size) ^ 2) * ratio ^ 2) := by
+      rw [Real.sqrt_mul (by positivity), Real.sqrt_sq ratio_pos.le]
+    rw [this, Real.sqrt_lt_sqrt_iff (by positivity)]
+  rw [sqrt_form, lt_div_iff₀ slope_per_size_pos,
+    Real.lt_sqrt (by positivity), lt_max_iff]
+  have radicand : (1 + (slope_per_size * size) ^ 2) * ratio ^ 2 < 1 + relu_slope ^ 2
+      ↔ (size * slope_per_size) ^ 2 < (1 + relu_slope ^ 2) / ratio ^ 2 - 1 := by
+    rw [lt_sub_iff_add_lt, lt_div_iff₀ (by positivity)]
+    constructor <;> intro h <;> nlinarith
+  rw [radicand]
+  constructor
+  · intro h; exact Or.inl h
+  · rintro (h | h)
+    · exact h
+    · exfalso; nlinarith [sq_nonneg (size * slope_per_size)]
+
+
+/-! ## The product at equal parameters -/
+
+/-- **One bilinear unit is exactly a product.** A gated layer with the plain
+gate and one unit, with a `1` at `first` in the gate and a `1` at `second` in
+the value, is `input first * input second` at every input. -/
+theorem one_bilinear_unit_is_exactly_a_product
+    {input_count : ℕ}
+    (first second : Fin input_count)
+    (input : Fin input_count → ℝ) :
+    let gains := fun _ : Fin 1 => (1 : ℝ)
+    let gate_weights := fun _ : Fin 1 => (Pi.single first 1 : Fin input_count → ℝ)
+    let value_weights := fun _ : Fin 1 => (Pi.single second 1 : Fin input_count → ℝ)
+    let no_biases := fun _ : Fin 1 => (0 : ℝ)
+    let layer_output := GET_GATED_LAYER id gains gate_weights no_biases
+      value_weights no_biases 0 input
+    layer_output = input first * input second := by
+  unfold_named_pieces
+  simp [GET_GATED_LAYER, GET_READOUT, Pi.single_apply]
+
+/-- **At the parameters of one gated unit, a ReLU layer misses the product.** A
+ReLU layer with no more parameters than the one-unit gated layer
+(`2 * input_count + 4`) cannot be within `tolerance` of `input first * input
+second` on the box unless `box_size ^ 2 <= 32 * tolerance`. The one-unit gated
+layer has error 0. -/
+theorem relu_layer_with_the_parameters_of_one_gated_unit_misses_the_product
+    {input_count unit_count : ℕ}
+    (gains : Fin unit_count → ℝ)
+    (weights : Fin unit_count → Fin input_count → ℝ)
+    (biases : Fin unit_count → ℝ)
+    (output_bias : ℝ)
+    {first second : Fin input_count}
+    (positions_differ : first ≠ second)
+    {box_size tolerance : ℝ}
+    (box_size_pos : 0 < box_size)
+    (has_no_more_parameters :
+      GET_RELU_PARAMETER_COUNT input_count unit_count
+        ≤ GET_GATED_PARAMETER_COUNT input_count 1)
+    (is_within_on_the_box : ∀ input : Fin input_count → ℝ,
+      (∀ position, |input position| ≤ box_size) →
+        |GET_RELU_LAYER gains weights biases output_bias input
+          - input first * input second| ≤ tolerance) :
+    box_size ^ 2 ≤ 32 * tolerance := by
+  have room := relu_layer_needs_more_units_as_the_error_falls gains weights
+    biases output_bias positions_differ box_size_pos is_within_on_the_box
+  simp only at room
+  -- With these parameters the layer has at most one unit.
+  have at_most_one_unit : unit_count ≤ 1 := by
+    unfold GET_RELU_PARAMETER_COUNT GET_GATED_PARAMETER_COUNT at has_no_more_parameters
+    by_contra more
+    push Not at more
+    have : 2 * (input_count + 2) ≤ unit_count * (input_count + 2) :=
+      Nat.mul_le_mul_right _ more
+    omega
+  have count_le : (unit_count : ℝ) ≤ 1 := by exact_mod_cast at_most_one_unit
+  have tolerance_nonneg : 0 ≤ tolerance := by
+    have := is_within_on_the_box 0 (fun position => by simp [box_size_pos.le])
+    exact le_trans (abs_nonneg _) this
+  have square_le : ((unit_count : ℝ) + 1) ^ 2 ≤ 4 := by nlinarith [(Nat.cast_nonneg unit_count : (0 : ℝ) ≤ unit_count)]
+  nlinarith
+
+/-- The swish plus its mirror is half the square, up to a fourth power:
+`|swish z + swish (-z) - z ^ 2 / 2| <= z ^ 4 / 24`. -/
+theorem swish_and_its_mirror_make_half_a_square
+    (input : ℝ) :
+    let swish_pair := GET_SWISH input + GET_SWISH (-input)
+    let half_square := input ^ 2 / 2
+    |swish_pair - half_square| ≤ input ^ 4 / 24 := by
+  unfold_named_pieces
+  have plus := swish_is_half_input_plus_a_quarter_square_up_to_a_fourth_power input
+  have minus := swish_is_half_input_plus_a_quarter_square_up_to_a_fourth_power
+    (-input)
+  simp only at plus minus
+  rw [abs_le] at plus minus ⊢
+  have : (-input) ^ 4 = input ^ 4 := by ring
+  rw [this] at minus
+  have : (-input) ^ 2 = input ^ 2 := by ring
+  rw [this] at minus
+  constructor <;> nlinarith [plus.1, plus.2, minus.1, minus.2]
+
+
+/-- **Four SwiGLU units make a product to any error.** For every `tolerance`
+above zero there is a SwiGLU layer with four units (so `4 * (2 * input_count +
+3) + 1` parameters, whatever the tolerance) that is within `tolerance` of
+`input first * input second` on the box. The units read `x + y` and `x - y` at a
+small scale `scale`; `swish z + swish (-z)` is `z ^ 2 / 2` close to zero, and
+`x * y = ((x + y) ^ 2 - (x - y) ^ 2) / 4`. -/
+theorem four_swiglu_units_make_a_product_to_any_error
+    {input_count : ℕ}
+    (first second : Fin input_count)
+    {box_size tolerance : ℝ}
+    (box_size_nonneg : 0 ≤ box_size)
+    (tolerance_pos : 0 < tolerance) :
+    ∃ (gains : Fin 4 → ℝ)
+      (gate_weights : Fin 4 → Fin input_count → ℝ)
+      (gate_biases : Fin 4 → ℝ)
+      (value_weights : Fin 4 → Fin input_count → ℝ)
+      (value_biases : Fin 4 → ℝ)
+      (output_bias : ℝ),
+    ∀ input : Fin input_count → ℝ, (∀ position, |input position| ≤ box_size) →
+      |GET_GATED_LAYER GET_SWISH gains gate_weights gate_biases value_weights
+          value_biases output_bias input
+        - input first * input second| ≤ tolerance := by
+  -- The scale: small enough that the fourth-power terms are below the tolerance.
+  set scale : ℝ := √(tolerance / (box_size ^ 4 + 1)) with scale_def
+  have scale_pos : 0 < scale := Real.sqrt_pos.mpr (by positivity)
+  have scale_sq : scale ^ 2 = tolerance / (box_size ^ 4 + 1) :=
+    Real.sq_sqrt (by positivity)
+  set sum_weights : Fin input_count → ℝ :=
+    fun position => scale * ((Pi.single first 1 : Fin input_count → ℝ) position
+      + (Pi.single second 1 : Fin input_count → ℝ) position)
+    with sum_weights_def
+  set difference_weights : Fin input_count → ℝ :=
+    fun position => scale * ((Pi.single first 1 : Fin input_count → ℝ) position
+      - (Pi.single second 1 : Fin input_count → ℝ) position)
+    with difference_weights_def
+  have sum_readout : ∀ input : Fin input_count → ℝ,
+      GET_READOUT sum_weights input = scale * (input first + input second) := by
+    intro input
+    simp [GET_READOUT, sum_weights_def, mul_add, Pi.single_apply]
+    simp only [add_mul, Finset.sum_add_distrib]
+    simp [ite_mul]
+  have difference_readout : ∀ input : Fin input_count → ℝ,
+      GET_READOUT difference_weights input = scale * (input first - input second) := by
+    intro input
+    simp [GET_READOUT, difference_weights_def, mul_sub, Pi.single_apply]
+    simp only [sub_mul, Finset.sum_sub_distrib]
+    simp [ite_mul]
+  refine ⟨![1 / (2 * scale ^ 2), 1 / (2 * scale ^ 2), -(1 / (2 * scale ^ 2)),
+      -(1 / (2 * scale ^ 2))],
+    ![sum_weights, fun position => -sum_weights position, difference_weights,
+      fun position => -difference_weights position],
+    fun _ => 0, fun _ _ => 0, fun _ => 1, 0, ?_⟩
+  intro input input_in_box
+  have negated_readout : ∀ weights : Fin input_count → ℝ,
+      GET_READOUT (fun position => -weights position) input
+        = -GET_READOUT weights input := by
+    intro weights
+    simp [GET_READOUT]
+  have zero_readout : GET_READOUT (fun (_ : Fin input_count) => (0 : ℝ)) input = 0 := by
+    simp [GET_READOUT]
+  simp only [GET_GATED_LAYER, Fin.sum_univ_four, Matrix.cons_val_zero,
+    Matrix.cons_val_one, Matrix.cons_val, negated_readout, sum_readout,
+    difference_readout, zero_readout, zero_add, add_zero, mul_one]
+  have bound_sum := swish_and_its_mirror_make_half_a_square
+    (scale * (input first + input second))
+  have bound_difference := swish_and_its_mirror_make_half_a_square
+    (scale * (input first - input second))
+  simp only at bound_sum bound_difference
+  have scale_ne_zero : scale ≠ 0 := scale_pos.ne'
+  set sum_error := GET_SWISH (scale * (input first + input second))
+    + GET_SWISH (-(scale * (input first + input second)))
+    - (scale * (input first + input second)) ^ 2 / 2 with sum_error_def
+  set difference_error := GET_SWISH (scale * (input first - input second))
+    + GET_SWISH (-(scale * (input first - input second)))
+    - (scale * (input first - input second)) ^ 2 / 2 with difference_error_def
+  have expression_is_errors :
+      1 / (2 * scale ^ 2) * GET_SWISH (scale * (input first + input second))
+        + 1 / (2 * scale ^ 2) * GET_SWISH (-(scale * (input first + input second)))
+        + -(1 / (2 * scale ^ 2)) * GET_SWISH (scale * (input first - input second))
+        + -(1 / (2 * scale ^ 2))
+          * GET_SWISH (-(scale * (input first - input second)))
+        - input first * input second
+      = 1 / (2 * scale ^ 2) * sum_error - 1 / (2 * scale ^ 2) * difference_error := by
+    rw [sum_error_def, difference_error_def]
+    field_simp
+    ring
+  rw [expression_is_errors]
+  -- Each fourth-power term is at most `(2 * box_size) ^ 4`.
+  have sum_in_range : |input first + input second| ≤ 2 * box_size := by
+    have first_in := abs_le.mp (input_in_box first)
+    have second_in := abs_le.mp (input_in_box second)
+    rw [abs_le]
+    constructor <;> linarith [first_in.1, first_in.2, second_in.1, second_in.2]
+  have difference_in_range : |input first - input second| ≤ 2 * box_size := by
+    have first_in := abs_le.mp (input_in_box first)
+    have second_in := abs_le.mp (input_in_box second)
+    rw [abs_le]
+    constructor <;> linarith [first_in.1, first_in.2, second_in.1, second_in.2]
+  have fourth_power_le : ∀ value : ℝ, |value| ≤ 2 * box_size →
+      (scale * value) ^ 4 ≤ scale ^ 4 * (16 * box_size ^ 4) := by
+    intro value value_in_range
+    have : value ^ 4 ≤ (2 * box_size) ^ 4 := by
+      have := pow_le_pow_left₀ (abs_nonneg value) value_in_range 4
+      rwa [pow_abs, abs_of_nonneg (by positivity)] at this
+    calc (scale * value) ^ 4 = scale ^ 4 * value ^ 4 := by ring
+      _ ≤ scale ^ 4 * (2 * box_size) ^ 4 := by gcongr
+      _ = scale ^ 4 * (16 * box_size ^ 4) := by ring
+  have sum_bound := (abs_le.mp bound_sum)
+  have difference_bound := (abs_le.mp bound_difference)
+  have sum_fourth := fourth_power_le _ sum_in_range
+  have difference_fourth := fourth_power_le _ difference_in_range
+  have room : scale ^ 2 * (32 * box_size ^ 4 / 48) ≤ tolerance := by
+    rw [scale_sq, div_mul_eq_mul_div, div_le_iff₀ (by positivity)]
+    nlinarith [pow_nonneg box_size_nonneg 4]
+  have coefficient_pos : 0 < 1 / (2 * scale ^ 2) := by positivity
+  rw [← mul_sub, abs_mul, abs_of_pos coefficient_pos]
+  have errors_bound : |sum_error - difference_error|
+      ≤ (scale * (input first + input second)) ^ 4 / 24
+        + (scale * (input first - input second)) ^ 4 / 24 := by
+    rw [abs_le]
+    constructor <;> linarith [sum_bound.1, sum_bound.2, difference_bound.1,
+      difference_bound.2]
+  calc 1 / (2 * scale ^ 2) * |sum_error - difference_error|
+      ≤ 1 / (2 * scale ^ 2) * (scale ^ 4 * (16 * box_size ^ 4) / 24
+        + scale ^ 4 * (16 * box_size ^ 4) / 24) := by
+        gcongr
+        linarith
+    _ = scale ^ 2 * (32 * box_size ^ 4 / 48) := by field_simp; ring
+    _ ≤ tolerance := room
 
 end SquigglyLine
