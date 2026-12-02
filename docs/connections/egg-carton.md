@@ -172,6 +172,52 @@ Let the labels of the data lie in the band `[-(main - others), main - others]`.
 its proof is four calls to the lemmas above. Without a dominant term it says nothing, for the reason given
 under "No dominant term".
 
+## Any number of inputs
+
+[`HyperEggCarton.lean`](../../lean/SquigglyLine/Theorem/HyperEggCarton.lean) and
+[`HyperEggCartonTheorem.lean`](../../lean/SquigglyLine/Theorem/HyperEggCartonTheorem.lean) do the same for
+any finite set of inputs, called axes. A term is a product of one wave per axis,
+
+    z(point) = sum over term of amplitude[term] * product over axis of
+               sin(frequency[term][axis] * point[axis] + phase[term][axis])
+
+with every phase drawn independently and uniformly on the circle. The distance between two points is the
+largest distance along one axis. With two axes this is the egg carton above. Every argument above carries
+over; only three things change.
+
+- **No better.** The phases are a table, one angle per term and axis, drawn from a product of products of
+  the uniform measure. Adding the fixed angles `frequency * input` to every entry keeps that measure, so the
+  output has the distribution of the sum with only the phases left.
+  **Lean:** `hyper_egg_carton_output_is_the_base_at_uniform_phases`,
+  `squeezing_a_hyper_egg_carton_changes_no_one_point_distribution`.
+- **Steeper.** A product of numbers that are at most 1 in size changes by at most the sum of the changes of
+  its factors (by induction on the axes, one factor at a time:
+  `product_of_bounded_numbers_changes_by_at_most_the_sum_of_the_changes`). So one term changes by at most its
+  amplitude times the sum over the axes of `|frequency|` times the move along that axis, and each move is at
+  most the distance. The slope limit is the sum over the terms of `|amplitude|` times the sum over the axes
+  of `|frequency|`.
+  **Lean:** `every_hyper_egg_carton_has_bounded_slope`, `hyper_egg_carton_pays_the_slope_tax`.
+- **Closer, with one dominant term.** Choose one axis to walk along. On every other axis, move to a point
+  where the main term's wave is at its top. On the walk axis, find one point where its wave has the sign of
+  the amplitude and one where it has the opposite sign. The segment between the two points is along the walk
+  axis, so it is within any reach that is at least the half wave of the main term along every axis. The
+  argument then goes on as for two inputs.
+  **Lean:** `dominant_term_hyper_egg_carton_covers_its_band`,
+  `squeezed_hyper_egg_carton_covers_its_band_within_a_shorter_reach`.
+
+**The theorem as one statement:** `squiggly_line_theorem_for_the_hyper_egg_carton`, with the four claims
+of the egg carton theorem. Its `reach` is any number that is at least the half wave of the main term along
+every axis.
+
+The notebook checks three inputs (experiment 6; its predictions were committed before the run). Two-sample
+KS statistic between two inputs: 0.0028; between squeeze 1 and squeeze 4: 0.0035. The control, with phases
+from a quarter of the circle, gives 0.090, above the line of 0.05 but with less margin than in two inputs.
+No draw of 10 exceeds its slope limit, and the median slope at squeeze 4 over squeeze 1 is 4.04. With a
+dominant term, the worst reach is at most 0.347 of the half-wave bound over 6 draws, the ratio of the worst
+reach at squeeze 1 to squeeze 2 is 1.99 on average, and a label above main plus others is never hit. For 120
+data points the vertical error is never above the stretch times the nearest distance; the smallest slack is
++0.0920. The measured reach is well below the bound; the notebook does not say why.
+
 ## Measured
 
 [`experiments/connections/egg_carton.ipynb`](../../experiments/connections/egg_carton.ipynb) samples the
