@@ -3,7 +3,7 @@
 This page is written by `python scripts/find_theorem.py index --write`. Do not edit it by
 hand. `python scripts/find_theorem.py index --check` fails when it is out of date.
 
-It lists 613 theorems and 206 definitions of the Lean library.
+It lists 622 theorems and 211 definitions of the Lean library.
 
 ## How to look something up
 
@@ -77,6 +77,7 @@ its doc comment says first, and the file (under `lean/SquigglyLine/`).
 - `DENOISE_IDEALLY`: The ideal denoiser for the training examples `examples` at noise ... `Supporting/NewInputs/Averaging.lean`
 - `DimpledInput`: An input of the dimpled model: a position on the manifold and a ... `Supporting/NewInputs/Dimple.lean`
 - `DRAW_SINE_CURVE`: The curve drawn by one frequency and one phase. `Theorem/SquigglyLineTheorem.lean`
+- `EggCartonPhases`: The phases of every term: one pair of angles per term. `Theorem/EggCarton.lean`
 - `EMBED_DATA_POINT`: A data point, placed in the ambient Euclidean space. `Theorem/Defs.lean`
 - `EntryVector`: A vector with one real entry for each of the `Entries`. `Supporting/NetworkShape/RmsNorm.lean`
 - `EVALUATE_BUMP_NETWORK`: A radial basis network: bumps of one width at the centres, with the ... `Networks/RadialBasis.lean`
@@ -96,11 +97,14 @@ its doc comment says first, and the file (under `lean/SquigglyLine/`).
 - `GET_AVERAGE_LOSS`: The loss, averaged over the data and the random phase. `Theorem/SquigglyLineTheorem.lean`
 - `GET_BIAS_FACTOR`: The part of the signal term that a floor takes away: none of it with ... `Supporting/NewInputs/BiasVariance.lean`
 - `GET_BUMP`: The Gaussian bump of the given width, at an offset from its centre. `Networks/RadialBasis.lean`
+- `GET_CIRCLE_SINE`: The sine of a point on the circle of circumference `2 * PI`. `Theorem/EggCarton.lean`
 - `GET_CODE_PENALTY`: The penalty a variational autoencoder puts on a code drawn from a ... `Supporting/NetworkShape/Mixtures.lean`
 - `GET_CRITIC_LOSS`: The critic's loss at one input, where real data lands with weight ... `Supporting/Training/GanGame.lean`
 - `GET_CROSS_ENTROPY`: The cross-entropy loss of the scores `scores` against the labels ... `Supporting/Training/CrossEntropy.lean`
 - `GET_DESCRIPTION_LENGTH`: The cost of describing `weights` to someone who has the ... `Supporting/NetworkShape/CodeLength.lean`
 - `GET_DISTANCE_FIELD`: The distance field of the line: at each point of space, the distance ... `Supporting/NetworkShape/SignedDistance.lean`
+- `GET_EGG_CARTON_BASE`: The same sum with every frequency-times-input set to zero: only the ... `Theorem/EggCarton.lean`
+- `GET_EGG_CARTON_VALUE`: The sum of egg-carton terms at one point, for given phases. `Theorem/EggCarton.lean`
 - `GET_FIT_DISTANCES`: The distances from the start to the weight vectors that fit the data. `Networks/LinearModel.lean`
 - `GET_FLAT_BOUNDARY`: The flat boundary through the origin at right angles to `direction`. `Supporting/Training/Perceptron.lean`
 - `GET_GRAPH`: The squiggly line: the graph of the model. `Theorem/Defs.lean`
@@ -164,6 +168,7 @@ its doc comment says first, and the file (under `lean/SquigglyLine/`).
 - `MAKE_DIMPLE`: The adversarial input for the label `label`: step straight off the ... `Supporting/NewInputs/Dimple.lean`
 - `MAKE_LIGHT`: An arrow of length `amplitude` at angle `light_angle`: light of ... `Networks/ThreePolarizers.lean`
 - `MAKE_PLATE_MATRIX`: The transition matrix of one plate. `Networks/MarkovChains.lean`
+- `MAKE_RANDOM_EGG_CARTON`: The egg-carton sum with uniformly random, independent phases. `Theorem/EggCarton.lean`
 - `MAKE_RANDOM_PHASE_SINE`: The sine `amplitude * sin(frequency * input + phase)` with a ... `Theorem/RandomPhase.lean`
 - `MAKE_RANDOM_PHASE_WAVE`: The wave `input ↦ profile(frequency * input + phase)` with a ... `Theorem/RandomPhase.lean`
 - `MAKE_TWO_PRIME_WAVE`: The sum of the waves of two primes, as a function of the height. `Connections/PrimeWaves.lean`
@@ -269,6 +274,18 @@ write the name.
 - `footpoint_is_on_the_line`: The point of the line directly above or below a data point.
 - `data_point_is_on_the_line_exactly_when_label_is_output`: A data point is on the line exactly when its label is the model's output.
 - `distance_between_data_points_is_by_pythagoras`: Pythagoras, for two data points in the ambient space.
+
+#### [EggCarton.lean](../lean/SquigglyLine/Theorem/EggCarton.lean): The egg carton: a sum of terms, each the product of a wave across and a wave
+
+- `egg_carton_base_is_measurable`: The sum with only the phases left depends on the phases in a measurable way, so its distribution is ...
+- `egg_carton_output_is_the_base_at_uniform_phases`: The output at any input is the egg carton at uniform phases.
+- `egg_carton_has_the_same_output_distribution_at_every_input`: The egg carton has the same output distribution at every input.
+- `squeezing_an_egg_carton_scales_its_frequencies`: Squeezing the egg carton scales its frequencies.
+- `squeezing_an_egg_carton_changes_no_one_point_distribution`: No better.
+- `circle_sine_is_a_real_sine`: The sine of a real angle plus a phase on the circle is an ordinary sine: the phase can be written ...
+- `product_of_sines_changes_by_at_most_the_angle_changes`: A product of two sines changes by at most the change in its two angles.
+- `every_egg_carton_has_bounded_slope`: Steeper.
+- `egg_carton_pays_the_slope_tax`: The slope tax for the egg carton.
 
 #### [Marginal.lean](../lean/SquigglyLine/Theorem/Marginal.lean): A regression loss sees only one-point marginals.
 
