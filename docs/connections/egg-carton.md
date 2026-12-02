@@ -92,7 +92,7 @@ for any model of bounded slope, applied with the bound above.
 ## Closer
 
 For the sine, "closer" says the sine takes every value of its band within half a wave of every
-input. Two parts of it carry over to the surface; the third does not yet.
+input. Three parts of it carry over to the surface; the case of no dominant term does not.
 
 ### Squeezing divides the reach (proved)
 
@@ -120,11 +120,31 @@ so the distance (the larger of the two) is at most the larger of the two costs.
 
 **Lean:** `one_term_egg_carton_covers_its_band_within_half_a_wave`.
 
-### Many terms (open)
+### One dominant term (proved)
 
-For a sum of many terms it is not clear which band the surface covers, or within what reach,
-because the terms need not reach their tops at the same place. This part is open, and with it the
-egg carton's squiggly line theorem as one statement.
+**Statement.** Pick one term, the main term. Let `main` be the size of its amplitude and `others` the sum
+of the sizes of all the other amplitudes. Every draw takes every value in `[-(main - others),
+main - others]` within the larger of a half wave across and a half wave up of the main term, of every
+input. When `main` is not larger than `others` the band is empty and the statement says nothing.
+
+**Why.** Find a point where the main term is at its top and one where it is at its bottom, both with the
+same position across and both within a half wave of the input: take the position across from the wave
+across, and the two positions up from the wave up, one for each sign. The segment between them is
+vertical, so all of it is within the half-wave reach. The other terms move the surface by at most
+`others`, so the surface is at least `main - others` at the top end and at most `-(main - others)` at the
+bottom end. The surface is continuous (it has a slope limit), so it takes every label between, somewhere
+on the segment.
+
+**Lean:** `dominant_term_egg_carton_covers_its_band_within_half_a_wave`. It contains the one-term case in
+spirit (with one term, `others` is zero) but the one-term theorem has a smaller proof and stays.
+
+### No dominant term (open, and why a band is not enough)
+
+Without a dominant term no band is guaranteed for every draw. Two equal terms with opposite signs
+cancel completely: the surface is flat at zero (the notebook builds such a draw). The question for a
+sum with no dominant term has to be about most draws, not every draw, and about a band that depends
+on the amplitudes and the phases. This part is open, and with it the egg carton's squiggly line theorem
+as one statement.
 
 ## Measured
 
@@ -136,7 +156,8 @@ random egg carton and searches grids of draws. Its predictions were committed be
 |---|---|
 | No better | Two-sample KS statistic between 200 000 draws at two inputs: 0.0022; between the unsqueezed carton and the 8-fold squeezed one: 0.0034. Control (phases from a quarter of the circle): 0.864. |
 | Steeper | No draw of 20 at squeezes 1, 2, 4, 8 exceeds its slope limit; measured slope is 0.29 to 0.64 of the limit. Median slope at squeeze 8 over squeeze 1: 8.00. |
-| Closer, many terms | Worst reach at squeeze 1 over worst reach at squeeze 8, mean of 5 draws: 8.09 (the theorem says 8). |
+| Closer, three terms, no dominant term | Worst reach at squeeze 1 over worst reach at squeeze 8, mean of 5 draws: 8.09 (the theorem says 8). |
+| Closer, dominant term | Amplitudes 2.0, 0.4, 0.5 (band edge 1.1), 10 draws: worst measured reach is at most 0.648 of the half-wave bound of the main term. Ratio of the worst reach at squeeze 1 to squeeze 4, mean: 3.99. A label above main plus others is never hit. Two equal terms of opposite sign give a surface whose largest value on a grid is 3.68e-15. |
 | Closer, one term | Worst measured reach is 0.922 of the half-wave bound at most, over 20 draws. A label outside the band is never hit. |
 | Slope tax | For 200 data points, vertical error is never above the stretch times the nearest distance; smallest slack +0.0376. |
 

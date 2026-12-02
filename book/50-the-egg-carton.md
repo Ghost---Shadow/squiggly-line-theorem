@@ -9,8 +9,9 @@ notebook [`egg_carton.ipynb`](../experiments/connections/egg_carton.ipynb).
 Every curve in this book has one input. This chapter gives the model a
 second input, so that its graph is a surface, and asks which parts of the
 squiggly line theorem survive. Two of the three parts do, in full. The
-third does for one term and under a squeeze, and is open for a sum of many
-terms. The section "What is not shown" is part of the result.
+third does for one term, under a squeeze, and for a sum with one dominant
+term, and is open for a sum with none. The section "What is not shown" is
+part of the result.
 
 Each statement is marked. **Proved**: checked by Lean in the file named
 above. **Measured**: the notebook's output only. **Open**: neither proved
@@ -35,8 +36,9 @@ are chosen. Each phase is drawn on its own, uniformly on the circle. The
 sine of chapter 6 is the same idea with one input.
 
 > Squeezing an egg carton makes it steeper by the squeeze, leaves the
-> distribution of its output at any one input unchanged, and for one term
-> or under a squeeze, makes it closer to every label in its band.
+> distribution of its output at any one input unchanged, and, for one term,
+> under a squeeze, or with one dominant term, makes it closer to every
+> label in its band.
 
 (**Proved**, with the limits in "What is not shown".)
 
@@ -124,10 +126,16 @@ theorem squeezed_egg_carton_covers_its_band_within_a_shorter_reach
 every input, then the same draw squeezed by a positive factor does so within
 the reach divided by the factor.
 
-`COVERS_WITHIN` is the nearness of chapter 4. The other half is
+`COVERS_WITHIN` is the nearness of chapter 4. The other halves are
 `one_term_egg_carton_covers_its_band_within_half_a_wave`: with one term,
 every draw covers the band from minus to plus its amplitude within the
-larger of a half wave across and a half wave up.
+larger of a half wave across and a half wave up; and
+`dominant_term_egg_carton_covers_its_band_within_half_a_wave`: pick one
+term, and let `main` be the size of its amplitude and `others` the sum of
+the sizes of all the other amplitudes. Every draw covers the band from
+`-(main - others)` to `main - others` within the same reach, the half wave of
+the picked term. If `main` is not larger than `others`, the band is empty
+and the statement says nothing.
 
 ## Why it is true
 
@@ -158,6 +166,14 @@ term is the amplitude times the wave across, so move across until the wave
 across gives the label. The moves are in different coordinates, so the
 distance is the larger of the two, not their sum.
 
+**Closer, with one dominant term.** Find the same position across for two
+points, one where the main term is at its top and one where it is at its
+bottom, each within a half wave of the input. The segment between them is
+vertical, so all of it is within the reach. The other terms move the surface
+by at most `others`, so it is at least `main - others` at one end and at most
+minus that at the other. The surface has no jumps, because it has a slope
+limit, so it takes every label between, somewhere on the segment.
+
 ## What it explains
 
 The squiggly line theorem is a statement about a line, and a model with
@@ -165,7 +181,7 @@ many inputs is not a line. This chapter does not say what real networks do.
 It checks that the three ideas, steeper, closer and no better, are not an
 accident of having one input. The two that are about slope and about the
 distribution of the output carry over to a surface with no change to the
-argument. The one about nearness needs more care once there are many terms.
+argument. The one about nearness needs a dominant term once there are many.
 
 ## How this meets the squiggly line
 
@@ -184,7 +200,9 @@ is printed by the notebook. Two runs print the same lines.
 |---|---|
 | No better | Two-sample KS statistic between 200 000 draws at two inputs: 0.0022. Between the unsqueezed carton and the 8-fold squeezed one: 0.0034. Control, with phases from a quarter of the circle: 0.864. |
 | Steeper | No draw of 20, at squeezes 1, 2, 4 and 8, exceeds its slope limit. Measured slope is 0.29 to 0.64 of the limit. Median slope at squeeze 8 over squeeze 1: 8.00. |
-| Closer, many terms | Worst reach at squeeze 1 over worst reach at squeeze 8, mean of 5 draws: 8.09. The theorem says 8. |
+| Closer, three terms, no dominant term | Worst reach at squeeze 1 over worst reach at squeeze 8, mean of 5 draws: 8.09. The theorem says 8. |
+| Closer, dominant term | Amplitudes 2.0, 0.4 and 0.5, so the band edge is 1.1, over 10 draws: the worst measured reach is at most 0.648 of the half-wave bound of the main term. Ratio of the worst reach at squeeze 1 to squeeze 4, mean: 3.99. A label above main plus others is never hit. |
+| No dominant term | Two equal terms of opposite sign: the largest size of the surface on a grid is 3.68e-15. |
 | Closer, one term | Worst measured reach is at most 0.922 of the half-wave bound over 20 draws. A label outside the band is never hit. |
 | Slope tax | For 200 data points, the vertical error is never above the stretch times the nearest distance. Smallest slack: +0.0376. |
 
@@ -203,13 +221,14 @@ experiments/connections/egg_carton.ipynb`.
 
 ## What is not shown
 
-- **Closer for many terms is open.** For a sum of many terms, it is not
-  clear which band the surface covers, or within what reach, because the
-  terms need not reach their tops at the same place. Only one term, and a
-  squeeze of any draw that already covers a band, are proved. The notebook
-  measures the reach for three terms and finds it divides by the squeeze, as
-  the proved half says, but that is not a statement about which band is
-  covered.
+- **Closer with no dominant term is open.** Without one term larger than
+  all the others together, no band holds for every draw: two equal terms of
+  opposite sign cancel, and the surface is flat. A statement for most draws,
+  with a band that depends on the amplitudes and the phases, is not proved.
+  Proved are one term, one dominant term, and a squeeze of any draw that
+  already covers a band. The notebook measures the reach for three terms with
+  no dominant term and finds it divides by the squeeze, as the proved half
+  says, but that is not a statement about which band is covered.
 - **The squiggly line theorem for the egg carton as one statement is not
   proved.** Only its parts are.
 - **The model is a simplified one.** The phases are independent and

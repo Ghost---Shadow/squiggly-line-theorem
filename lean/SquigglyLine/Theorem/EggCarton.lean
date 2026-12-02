@@ -21,7 +21,9 @@ What is proved, in the three parts of the squiggly line theorem:
   `|amplitude| * (|frequency_x| + |frequency_y|)`. A squeeze turns into larger
   frequencies, and the sandwich then gives the slope tax.
 * **Closer.** A squeeze divides the reach. For one term the reach is half a
-  wave: the sine argument used twice. For many terms it is open.
+  wave: the sine argument used twice. With one term larger than all the
+  others together, the band is the gap and the reach is that term's half wave.
+  With no dominant term it is open: draws can cancel.
 
 Definitions:
 
@@ -46,7 +48,8 @@ Theorems, by part:
   `product_of_sines_changes_by_at_most_the_angle_changes`,
   `every_egg_carton_has_bounded_slope`, `egg_carton_pays_the_slope_tax`.
 * Closer: `squeezed_egg_carton_covers_its_band_within_a_shorter_reach`,
-  `one_term_egg_carton_covers_its_band_within_half_a_wave`.
+  `one_term_egg_carton_covers_its_band_within_half_a_wave`,
+  `dominant_term_egg_carton_covers_its_band_within_half_a_wave`.
 -/
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 import Mathlib.Analysis.Fourier.AddCircle
