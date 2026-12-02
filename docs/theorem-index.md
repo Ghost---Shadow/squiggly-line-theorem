@@ -3,7 +3,7 @@
 This page is written by `python scripts/find_theorem.py index --write`. Do not edit it by
 hand. `python scripts/find_theorem.py index --check` fails when it is out of date.
 
-It lists 604 theorems and 205 definitions of the Lean library.
+It lists 613 theorems and 206 definitions of the Lean library.
 
 ## How to look something up
 
@@ -190,6 +190,7 @@ its doc comment says first, and the file (under `lean/SquigglyLine/`).
 - `PASS_THROUGH_PLATES`: A stack of `plate_count` plates. `Networks/ThreePolarizers.lean`
 - `PASS_THROUGH_POLARIZER`: A polarizer with its axis at angle `axis_angle`: the shadow of the ... `Networks/ThreePolarizers.lean`
 - `PASS_THROUGH_SKIP_PLATE`: A plate with a bypass: the light that went around is added to the ... `Supporting/NetworkShape/SkipAndNorm.lean`
+- `PASS_THROUGH_WAVE_PLATE`: A wave plate at one point: the part of the light along `axis_angle` ... `Networks/RubberDisc.lean`
 - `PI`: The circle constant, 3.14159... `Style.lean`
 - `PLACE_ON_EDGE`: A bird of a given length sitting on the edge of the quadrant ... `Networks/Polarizer.lean`
 - `PLACE_ON_MANIFOLD`: A real data input: a position on the manifold, at height zero. `Supporting/NewInputs/Dimple.lean`
@@ -471,6 +472,18 @@ write the name.
 
 - `average_cosine_under_a_bell_curve_is_a_bump`: The average cosine under a bell curve is a bump.
 - `random_fourier_kernel_is_the_bump_kernel`: Random Fourier features give the radial basis kernel. (ch 11)
+
+#### [RubberDisc.lean](../lean/SquigglyLine/Networks/RubberDisc.lean): A squeezed rubber disc: a wave plate whose setting is a squeeze.
+
+- `relaxed_disc_changes_nothing`: A relaxed disc changes nothing.
+- `turning_keeps_the_brightness`: Turning light by an angle keeps its brightness: the two parts, written along and across a turned ...
+- `turning_back_keeps_the_brightness`: Turning back keeps the brightness too.
+- `disc_keeps_all_the_light`: A disc keeps all the light.
+- `disc_on_horizontal_light`: A disc on horizontal light.
+- `disc_between_crossed_polarizers`: A disc between crossed polarizers.
+- `half_wave_disc_is_twice_a_polarizer_plate`: A half-wave disc is twice a polarizer plate.
+- `squeezing_one_more_wave_changes_nothing`: Squeezing one more wave changes nothing.
+- `squeeze_across_is_a_negative_squeeze`: A squeeze across is a negative squeeze.
 
 #### [TentCloser.lean](../lean/SquigglyLine/Networks/TentCloser.lean): A network for which the conjecture is true.
 
