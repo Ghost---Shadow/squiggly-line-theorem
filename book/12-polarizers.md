@@ -57,6 +57,14 @@ arrives pointing up, and it keeps at least `1 − PI² / (8 × plate_count)`
 of its strength.* With 10 plates that is at least 87%. With 100, at
 least 98.7%.
 
+![Diagram of light through plates, a schematic drawn by a script from the chapter's numbers: one plate at 90 degrees passes nothing, two turns of 45 degrees keep 0.5, and ten turns of 9 degrees keep 0.883, above the bound 0.877.](figures/12-diagram-plates-turning-light.png)
+
+*Diagram of the quarter turn, drawn from the chapter's numbers by
+`experiments/diagrams/draw_ch09_to_16.py`; it is a schematic, not a measurement. Look at the orange path of the
+light after each plate: the more plates, the closer it stays to the dashed
+quarter circle of strength 1, so the arrow that comes out pointing up is
+longer.*
+
 **Measured**, from the notebook below:
 
 ![Fraction of the light kept in a quarter turn against the number of plates](figures/12-quarter-turn.png)

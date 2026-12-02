@@ -26,6 +26,13 @@ repeating one step. And only three things can happen:
 - it is **exactly one**: the thing is carried unchanged;
 - it is **above one**: the thing blows up.
 
+![Diagram of one factor repeated, a schematic drawn by a script from the chapter's numbers: a signal of length 1 passes through layers of gain 0.8, 1.0 and 1.2, and after 50 layers its length is 1.4 times ten to the minus five, 1 and 9100.](figures/13-diagram-factor-chain.png)
+
+*Diagram of the three cases, drawn from the numbers of the experiment below by
+`experiments/diagrams/draw_ch09_to_16.py`; it is a schematic, not a measurement. Look at the bars in each
+row: the same multiplication at every layer makes them shrink, stay level or
+grow, and 50 layers turn that into 1.4 × 10⁻⁵, 1 and 9100.*
+
 ## What it explains about training
 
 | What practitioners see | The factor says | Proof |

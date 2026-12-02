@@ -61,6 +61,15 @@ A flat plane over that circle is, downstairs, a wave:
 `cosine_weight × cos(...) + sine_weight × sin(...)`. This is the sine of
 chapter 6, seen as a lifted model.
 
+![Diagram of the Fourier lift, a schematic drawn by a script from the chapter's formulas: on the left a wave downstairs with two inputs marked, on the right the same two inputs wound onto a circle upstairs, the weights as a direction, the output as the shadow of each lifted point on it, and the overlap of the two lifts equal to cosine of frequency times gap.](figures/11-diagram-lift-and-kernel.png)
+
+*Diagram of the Fourier lift, drawn by `experiments/diagrams/draw_ch09_to_16.py`
+with frequency 2 and weights 0.6 and 0.8 (chosen for the picture); it is a
+schematic, not a measurement. Look at the two coloured points: each has the
+same colour on the wave and on the circle, the height on the wave is the
+shadow on the weights' direction, and the angle between the two lifts is
+frequency × gap, which sets the kernel.*
+
 - The kernel of two inputs is `cos(frequency × gap)`, where `gap` is
   how far apart they are (`fourier_kernel_is_cosine_of_the_gap`). It sees only the
   gap. So shifting the data and the question together changes no answer.
