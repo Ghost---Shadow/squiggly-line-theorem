@@ -3,7 +3,7 @@
 This page is written by `python scripts/find_theorem.py index --write`. Do not edit it by
 hand. `python scripts/find_theorem.py index --check` fails when it is out of date.
 
-It lists 639 theorems and 221 definitions of the Lean library.
+It lists 677 theorems and 236 definitions of the Lean library.
 
 ## How to look something up
 
@@ -42,6 +42,7 @@ its doc comment says first, and the file (under `lean/SquigglyLine/`).
 - `Ambient`: The Euclidean space in which the line and the data live: the plane ... `Theorem/Defs.lean`
 - `APPLY_ATTENTION_LAYER`: A layer of attention: every token is a query. `Supporting/NetworkShape/Attention.lean`
 - `APPLY_BELLMAN_SWEEP`: One sweep of value updates: the new value of a state is its reward ... `Supporting/NetworkShape/Gain.lean`
+- `APPLY_CAUSAL_ATTENTION`: A layer of causal attention: every position is a query that reads the ... `Connections/LongContext.lean`
 - `APPLY_CONVOLUTION`: One convolution layer on a signal: each output is the kernel times ... `Supporting/NetworkShape/Convolution.lean`
 - `APPLY_FAN`: One layer of the wind tunnel: rotate, then ReLU. `Networks/Polarizer.lean`
 - `APPLY_GUIDANCE`: Classifier-free guidance with strength `guidance_strength` ... `Supporting/NewInputs/Mixing.lean`
@@ -59,6 +60,7 @@ its doc comment says first, and the file (under `lean/SquigglyLine/`).
 - `ARE_MASKS_OF_VARIANCE`: Every mask has the same variance, `mask_variance`. `Supporting/Training/Dropout.lean`
 - `ARE_MASKS_ONE_ON_AVERAGE`: Every mask is one on average, so dropout does not change the answer ... `Supporting/Training/Dropout.lean`
 - `ATTEND`: One attention head answering one query: the values of the tokens ... `Supporting/NetworkShape/Attention.lean`
+- `ATTEND_CAUSALLY`: One causal attention head at one position: the values of the tokens ... `Connections/LongContext.lean`
 - `ATTEND_LINEARLY`: Attention without the softmax: the values weighted by the raw scores. `Supporting/NetworkShape/Attention.lean`
 - `AVERAGE_OVER_MOVES`: A model averaged over a group of moves of the input. `Supporting/NewInputs/Mixing.lean`
 - `BitString`: A string of bits. `Connections/ParityZigzag.lean`
@@ -97,6 +99,7 @@ its doc comment says first, and the file (under `lean/SquigglyLine/`).
 - `GET_AVERAGE_DISTANCE`: The nearest distance, averaged over the data and the random phase. `Theorem/SquigglyLineTheorem.lean`
 - `GET_AVERAGE_LOSS`: The loss, averaged over the data and the random phase. `Theorem/SquigglyLineTheorem.lean`
 - `GET_BIAS_FACTOR`: The part of the signal term that a floor takes away: none of it with ... `Supporting/NewInputs/BiasVariance.lean`
+- `GET_BIT_SIGN`: A bit as a sign: `+1` for an off bit and `-1` for an on bit. `Connections/SwiGLU.lean`
 - `GET_BUMP`: The Gaussian bump of the given width, at an offset from its centre. `Networks/RadialBasis.lean`
 - `GET_CIRCLE_SINE`: The sine of a point on the circle of circumference `2 * PI`. `Theorem/EggCarton.lean`
 - `GET_CODE_PENALTY`: The penalty a variational autoencoder puts on a code drawn from a ... `Supporting/NetworkShape/Mixtures.lean`
@@ -109,8 +112,12 @@ its doc comment says first, and the file (under `lean/SquigglyLine/`).
 - `GET_EGG_CARTON_VALUE`: The sum of egg-carton terms at one point, for given phases. `Theorem/EggCarton.lean`
 - `GET_FIT_DISTANCES`: The distances from the start to the weight vectors that fit the data. `Networks/LinearModel.lean`
 - `GET_FLAT_BOUNDARY`: The flat boundary through the origin at right angles to `direction`. `Supporting/Training/Perceptron.lean`
+- `GET_GATED_UNIT`: One gated unit with the plain gate: the product of two readouts of ... `Connections/SwiGLU.lean`
+- `GET_GEOMETRIC_SERIES`: The Weierstrass-type series, with every wave in it: the limit of the ... `Connections/FourierSeries.lean`
+- `GET_GEOMETRIC_WAVE_SUM`: The Weierstrass-type sum of the first `wave_count` waves: the ... `Connections/FourierSeries.lean`
 - `GET_GRAPH`: The squiggly line: the graph of the model. `Theorem/Defs.lean`
 - `GET_GRATING_STEP`: The step of the wave made by a plate whose axis turns half a turn ... `Networks/TravellingLight.lean`
+- `GET_GROWTH`: How much steeper each wave is than the one before: the product of the ... `Connections/FourierSeries.lean`
 - `GET_HALF_WAVE`: Half a wave across or up of the main term, whichever is longer. `Theorem/EggCartonTheorem.lean`
 - `GET_HYPER_EGG_CARTON_BASE`: The same sum with every frequency-times-input set to zero: only the ... `Theorem/HyperEggCarton.lean`
 - `GET_HYPER_EGG_CARTON_VALUE`: The sum of hyper egg-carton terms at one point, for given phases. `Theorem/HyperEggCarton.lean`
@@ -128,6 +135,7 @@ its doc comment says first, and the file (under `lean/SquigglyLine/`).
 - `GET_PLANE_DOT`: The dot product of two points of the plane. `Networks/Positions.lean`
 - `GET_POSITION_OVERLAP`: The overlap of the sinusoidal signals of two positions, with one ... `Networks/Positions.lean`
 - `GET_PRODUCT_ERROR`: The error of the two-weight model `first_weight * second_weight` on ... `Supporting/Training/Symmetry.lean`
+- `GET_READOUT`: One linear readout of the inputs: each input times its weight, added ... `Connections/SwiGLU.lean`
 - `GET_RESIDUAL`: What is left to fit: the labels minus the model's outputs. `Networks/LinearModel.lean`
 - `GET_RESIDUAL_LOSS`: A loss that reads only the residual `label - model(input)`. `Theorem/Defs.lean`
 - `GET_RIDGE_COST`: The weight-decay cost of one weight: the same, with the square of the ... `Supporting/Training/Regularisers.lean`
@@ -136,10 +144,14 @@ its doc comment says first, and the file (under `lean/SquigglyLine/`).
 - `GET_SIGNED_DISTANCE`: The signed distance from a data point to the line: positive above it ... `Supporting/NetworkShape/SignedDistance.lean`
 - `GET_SINE_BAND`: The values a sine of this amplitude sweeps ... `Theorem/RandomPhase.lean`
 - `GET_SPLIT_FIT`: The fit that gradient descent heads for when the residual is a signal ... `Supporting/NewInputs/BenignOverfitting.lean`
+- `GET_SQUARE_BOX`: The points of the plane whose two entries are both within `box_size` ... `Connections/SwiGLU.lean`
+- `GET_SWISH`: The swish: the input times its sigmoid. `Connections/SwiGLU.lean`
+- `GET_SWISH_SLOPE`: The slope of the swish, written as a formula ... `Connections/SwiGLU.lean`
 - `GET_TOTAL_LOG_LOSS`: The cross-entropy loss of the model `predict` over all examples. `Supporting/Training/CrossEntropy.lean`
 - `GET_TRAVEL`: The distance in weight space from the start to the nearest fit. `Networks/LinearModel.lean`
 - `GET_UNCOVERED_SET`: The part of the space that the tube of radius `radius` around the set ... `Theorem/Coverage.lean`
 - `GET_VERTICAL_ERROR`: The vertical distance `|label - model(input)|` from a data point to ... `Theorem/Defs.lean`
+- `GET_WAVE_SUM`: The sum of the first `wave_count` waves, as a function of the input. `Connections/FourierSeries.lean`
 - `GET_WEIGHTED_MEAN`: The mean of the points `points` with shares `shares`. `Supporting/NewInputs/Averaging.lean`
 - `GOES_TO_ZERO_AS_INPUT_GROWS`: The quantity gets as close to zero as you like, once its input is ... `Theorem/Vocabulary.lean`
 - `GradientPerStep`: One gradient for each step of training. `Supporting/Training/StepRules.lean`
@@ -153,6 +165,7 @@ its doc comment says first, and the file (under `lean/SquigglyLine/`).
 - `INTERPOLATE_WITH_RELU`: The network made of the first `ramp_count` ramps, each scaled to ... `Supporting/NetworkShape/UniversalApproximation.lean`
 - `IS_AFFINE_ON`: `model` is a straight line on the set `stretch`. `Supporting/NetworkShape/DepthSeparation.lean`
 - `IS_BALANCED_SPLIT`: A split is balanced when the two terms of the loss are equal. `Supporting/Training/ComputeBudget.lean`
+- `IS_CAUSAL`: A layer is causal when its output at a position reads no later ... `Connections/LongContext.lean`
 - `IS_IN_SINE_BAND`: The value lies in the band a sine of this amplitude sweeps. `Theorem/RandomPhase.lean`
 - `IS_KERNEL_SUM`: The whole model `whole_predict` has the kept features `kept_predict` ... `Supporting/NewInputs/Pruning.lean`
 - `IS_SAME_AT_EVERY_PLACE`: A gap is the same at every place: moving the light sideways before ... `Networks/TravellingLight.lean`
@@ -232,6 +245,7 @@ its doc comment says first, and the file (under `lean/SquigglyLine/`).
 - `RUN_SCHEDULE`: What is left of the error in a direction of strength `strength` after ... `Supporting/Training/Optimisers.lean`
 - `ScoreFunction`: A score for each point `(first, second)` of the plane. `Supporting/Training/Perceptron.lean`
 - `SEPARATES_XOR`: A score splits XOR when it is negative at `(0, 0)` and `(1, 1)` and ... `Supporting/Training/Perceptron.lean`
+- `SequenceLayer`: A layer of a model: it takes a sequence and gives a sequence. `Connections/LongContext.lean`
 - `SHIFT_BY_ONE_POINT`: The same light, moved one point sideways. `Networks/TravellingLight.lean`
 - `Shuffle`: A reordering of the hidden units: each unit is sent to another, and ... `Supporting/Training/Symmetry.lean`
 - `Signal`: A signal: one number for each position. `Supporting/NetworkShape/Convolution.lean`
@@ -252,6 +266,7 @@ its doc comment says first, and the file (under `lean/SquigglyLine/`).
 - `TAKE_STEP_ON_FIRST_WEIGHT`: The first weight after one gradient step on the loss `error² / 2`. `Supporting/Training/Symmetry.lean`
 - `TAKE_STEP_ON_SECOND_WEIGHT`: The second weight after the same gradient step. `Supporting/Training/Symmetry.lean`
 - `TokenScorer`: A rule that scores every token against every query, and may look at ... `Supporting/NetworkShape/Attention.lean`
+- `TokenSequence`: A sequence of values, one for each position 0, 1, 2, ... `Connections/LongContext.lean`
 - `TransitionMatrix`: A transition matrix on two states: entry `(row, column)` is the ... `Networks/MarkovChains.lean`
 - `UPDATE_CELL`: One step of the memory cell of an LSTM: keep the share `forget_gate` ... `Supporting/NetworkShape/Residual.lean`
 - `VarianceSplit`: The share of signal and the share of noise in the variance of a ... `Supporting/NewInputs/Mixing.lean`
@@ -574,6 +589,27 @@ write the name.
 
 ### Connections
 
+#### [FourierSeries.lean](../lean/SquigglyLine/Connections/FourierSeries.lean): Fourier series and fractals: how steep is a sum of waves?
+
+- `wave_sum_slope_is_at_most_amplitudes_times_frequencies`: A sum of waves has slope at most the sum of amplitude times frequency.
+- `geometric_wave_sum_slope_is_at_most_a_geometric_sum`: The first terms of the series have slope at most a geometric sum.
+- `geometric_wave_sum_slope_is_below_one_over_one_minus_growth`: With `growth < 1`, every partial sum has slope below `1 / (1 - growth)`.
+- `geometric_wave_sum_slope_is_below_a_power_of_growth`: With `growth > 1`, the slope limit grows like `growth ^ wave_count`.
+- `no_slope_limit_below_the_geometric_sum_holds_for_zero_phases`: The bound is not slack.
+- `zero_phase_geometric_wave_sum_has_slope_at_least_the_last_term`: The slope of the zero-phase partial sums is at least `growth` to the last power.
+- `wave_of_the_series_is_at_most_its_amplitude`: Each wave of the series is at most as large as `|amplitude_ratio| ^ i`.
+- `waves_of_the_series_are_summable`: The waves of the series add up, at every input, when `|amplitude_ratio| < 1`.
+- `geometric_wave_sums_converge_to_the_series`: The partial sums converge to the series.
+- `geometric_series_has_finite_slope`: The series has finite slope when `growth < 1`.
+- `geometric_series_pays_the_slope_tax`: The series pays the slope tax.
+
+#### [LongContext.lean](../lean/SquigglyLine/Connections/LongContext.lean): Long context: two bounds that need no new model.
+
+- `dropping_tokens_moves_the_average_by_at_most_the_dropped_share`: Dropping tokens.
+- `causal_attention_layer_is_causal`: A causal attention layer is causal.
+- `a_stack_of_causal_layers_is_causal`: A stack of causal layers is causal.
+- `stored_outputs_stay_right_when_tokens_are_added`: The key-value cache is right.
+
 #### [ParityZigzag.lean](../lean/SquigglyLine/Connections/ParityZigzag.lean): Parity is a zigzag: a first link to circuit lower bounds and P versus NP.
 
 - `count_of_ones_is_at_most_bit_count`: No more bits are on than there are bits.
@@ -598,6 +634,32 @@ write the name.
 - `two_prime_wave_slope_is_at_most_amplitudes_times_frequencies`: The wave of a prime is as steep as its frequency. (ch 48)
 - `two_prime_wave_is_near_the_data_and_pays_the_slope_tax`: The squiggly line sandwich for the sum of two prime waves. (ch 48)
 - `commensurate_wave_misses_part_of_its_band`: A wave whose two frequencies have a common period misses part of its band. (ch 48)
+
+#### [SwiGLU.lean](../lean/SquigglyLine/Connections/SwiGLU.lean): SwiGLU: a gate that multiplies, and a smooth ReLU as the gate.
+
+- `readout_of_a_single_weight_is_that_input`: A readout whose only weight is a `1` at one position reads that input.
+- `one_gated_unit_computes_the_product_of_two_inputs`: One gated unit computes the product of two inputs.
+- `one_gated_unit_computes_the_parity_of_two_bits`: One gated unit computes the parity of two bits.
+- `sigmoid_above_its_quarter_line_never_rises`: The sigmoid minus the line `1/2 + z/4` never rises as `z` rises.
+- `sigmoid_is_within_a_quarter_of_the_input_of_one_half`: The sigmoid is within a quarter of the input from one half: `|sigmoid z - 1/2| <= |z| / 4`.
+- `sigmoid_gap_with_a_cube_never_falls`: The sigmoid minus the line `1/2 + z/4` plus `z ^ 3 / 48` never falls as `z` rises.
+- `sigmoid_is_a_quarter_line_up_to_a_cube`: The sigmoid is a quarter line up to a cube.
+- `swish_is_half_input_plus_a_quarter_square_up_to_a_fourth_power`: Close to zero the swish is half its input plus a quarter of its square.
+- `swish_error_near_zero_is_below_three_millionths`: At `|z| <= 1/10` the swish differs from `z / 2 + z ^ 2 / 4` by less than `3e-6`.
+- `swiglu_unit_is_a_bilinear_unit_plus_small_terms`: A SwiGLU unit is a bilinear unit plus a small term.
+- `swish_has_the_slope_it_is_given`: The slope formula `GET_SWISH_SLOPE` is the slope of the swish.
+- `swish_slope_and_its_mirror_add_to_one`: The swish slope at `z` and at `-z` add to one: the swish minus half its input is even.
+- `input_is_at_most_exponential_sum_bound`: A bound for `z`: `z <= e^z / 10 + 11 e^(-z) / 10 + 6/5`.
+- `swish_slope_is_at_most_one_point_one`: The swish slope is at most 11/10.
+- `swish_slope_is_at_least_minus_one_tenth`: The swish slope is at least -1/10.
+- `swish_is_no_steeper_than_one_point_one`: The swish is no steeper than 11/10.
+- `swish_change_is_within_the_slope_bounds_times_the_input_change`: The swish changes by between -1/10 and 11/10 of the input change.
+- `product_slope_in_one_factor_is_at_most_the_box_size`: A product has slope at most the box size in one factor.
+- `product_slope_in_one_factor_can_reach_the_box_size`: The bound `box_size` for the slope of a product in one factor cannot be lowered: with the other ...
+- `product_changes_by_at_most_the_box_size_times_both_changes`: A product on a box has slope at most the box size in each factor.
+- `product_is_no_steeper_than_twice_the_box_size_on_a_box`: A product is no steeper than twice the box size on a box.
+- `swish_is_at_most_its_input_in_size`: The swish is no larger in size than its input: `|swish z| <= |z|`.
+- `swiglu_unit_changes_by_at_most_its_slope_in_each_factor`: A SwiGLU unit on a box.
 
 ### Supporting/NetworkShape
 
