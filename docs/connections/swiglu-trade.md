@@ -134,14 +134,20 @@ same `k` squiggles (`swiglu_layer_makes_the_squiggles_of_a_relu_layer`).
 
 *What this says and does not say.* A SwiGLU layer with `m` units makes at least as many squiggles as a ReLU layer with `m` units. Its
 parameters are `m * (2 d + 3) + 1`, more than ReLU's `m * (d + 2) + 1`: at the same `p` it has fewer units, about `(d + 2) / (2 d + 3)` of
-them (4/7 for `d = 2`, tending to 1/2). So **what is proved gives SwiGLU fewer squiggles per parameter than ReLU, not more.**
+them (4/7 for `d = 2`, tending to 1/2). **Correction of 2 Dec 2026.** An earlier version of this page said that what is proved gives SwiGLU fewer
+squiggles per parameter than ReLU. That was wrong, or at least unsupported: a lower bound cannot show it, because it says nothing about how many
+squiggles a SwiGLU layer can make above the ReLU count. What is proved is only that a SwiGLU layer makes at least the squiggles of a ReLU layer with
+the same units. Whether SwiGLU makes more or fewer squiggles per parameter is **measured, not proved**, and the measurement is mixed
+(`experiments/connections/swiglu_trade.ipynb`, a search, so it gives upper limits on what is needed and no lower bounds): one swish unit
+`swish(t) * (t - 2)` with 8 parameters at `d = 2` makes 3 squiggles, where a ReLU layer needs at least `(3 - 1) * (2 + 2) + 1 = 9` (Lean); for the
+tent zigzag the fewest parameters found are 8 (SwiGLU) against 9 (ReLU) for `k = 2`, 15 against 13 for `k = 4`, and 29 against 29 for `k = 8`.
 
 *Upper bound.* I have no upper bound on the squiggles of a SwiGLU layer in `p`. The unit along a line is
 `swish(alpha t + beta) * (gamma t + delta)`, an exponential-type function, and a sum of `m` of them has no zero count that I can prove
 short of the general theory of such functions (which gives a bound that is exponential in `m`). It is **open** whether a SwiGLU unit
 can make more squiggles than a ReLU unit by using both factors at once. So **the guess "a gated layer makes more squiggles per
-parameter" is dead for the bilinear layer and untested for the SwiGLU layer**; the stop rule of the proposal for the SwiGLU layer
-waits on that upper bound or on the run.
+parameter" is dead for the bilinear layer and not proved either way for the SwiGLU layer** (the notebook measured it, and the result is mixed, see the correction above); the stop rule of the proposal for the SwiGLU layer
+waits on that upper bound.
 
 ## Part 3 (G4 step 2): the fewest parameters for a target with `k` squiggles
 

@@ -125,6 +125,7 @@ step towards solving its problem, and each says so.
 | [50. The egg carton](50-the-egg-carton.md) | The squiggly line theorem for a surface with two inputs: steeper and no better in full, closer for one term and under a squeeze. |
 | [51. Sums of waves and fractal curves](51-the-wave-series.md) | The slope of a sum of waves, and when a series of waves keeps a finite slope: the geometric case, proved and measured. |
 | [52. Heat: smoothing as a way to be less steep](52-heat.md) | Averaging a curve against a bell makes it less steep: the slope bound M over root pi t, how far heat moves a curve, the sandwich, and input noise as heat. |
+| [53. Gated layers: SwiGLU, products and squiggles](53-gated-layers.md) | A gated unit multiplies, the swish is steep only on a box, a ReLU layer needs more units as the error falls, and squiggles per parameter: what is proved and what the notebook measured. |
 
 ### Back matter
 
