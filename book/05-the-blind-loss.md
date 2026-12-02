@@ -80,7 +80,7 @@ equal averages, one data point at a time, and so in total.
 
 ![Diagram of the proof step above, a schematic. A flat model and a jagged model both feed one box, the output at the data point's one input, which is uniform from minus 1 to 1 for both. That feeds the loss, which reads label minus output and nothing else, and then the average over the draw, 0.25 plus 0.3333 equals 0.5833 for label 0.5. On the right, the squared error against the output is a parabola with its average over the uniform outputs drawn as a dashed line at 0.5833.](figures/05-diagram-blind-loss.png)
 
-*Diagram of the step above for the label 0.5, drawn by `experiments/diagrams/draw_ch01_to_08.py`;
+*Diagram of the step above for the label 0.5, drawn by `experiments/diagrams/diagrams_ch01_to_08.ipynb`;
 it is a schematic. Follow the arrows down the left: whatever differs between
 the flat and the jagged model is gone before the loss is read. On the right,
 look at the dashed line: the average of the parabola over all equally likely

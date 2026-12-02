@@ -49,7 +49,7 @@ the limit for three classes is `−1 / 2`.
 
 ![Diagram of the two examples of the chapter, a schematic drawn by a script from the chapter's numbers. Left: the weight plane of the model first times second, with the curve first times second equals 6, the fits (2, 3), (3, 2) and the mirror (−2, −3), the halfway point (2.5, 2.5) with output 6.25, and the halfway point (0, 0) to the mirror with output 0. Right: three unit arrows at 120 degrees, each pair overlapping by −0.5 and adding up to zero.](figures/35-diagram-hill-and-arrows.png)
 
-*Diagram of the example above, drawn from its numbers by `experiments/diagrams/draw_ch33_to_40.py`; it is a schematic, not a measurement. On the left, look at the grey curve (every fit) and the straight lines that leave it: the blue one by a little, the dashed red one to the origin. On the right, three arrows at 120 degrees overlap by −0.5 and cancel.*
+*Diagram of the example above, drawn from its numbers by `experiments/diagrams/diagrams_ch33_to_40.ipynb`; it is a schematic, not a measurement. On the left, look at the grey curve (every fit) and the straight lines that leave it: the blue one by a little, the dashed red one to the origin. On the right, three arrows at 120 degrees overlap by −0.5 and cancel.*
 
 ## The statement
 

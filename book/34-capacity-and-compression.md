@@ -49,7 +49,7 @@ would share a place and one of them would be wrong.
 
 ![Diagram of the two counts of the example, a schematic drawn by a script from the chapter's numbers. Left: bars of 512, 1024 and 2048 labellings of 9, 10 and 11 inputs against the 1024 settings of 10-bit weights. Right: 6 birds, three orange and three blue, in 6, 4, 3 and 2 places over four layers, never going up and never below the 2 colours; the layers are illustrative round numbers.](figures/34-diagram-counting-bits-and-places.png)
 
-*Diagram of the counts above, drawn from their numbers by `experiments/diagrams/draw_ch33_to_40.py`; it is a schematic, not a measurement. Look at the dashed line on the left: 11 inputs need 2048 settings and 10 bits give 1024. On the right, birds of different colours never share a place, and once two birds share a place they stay together, so the count of places only falls. The text gives the walls (at most 6, at least 2); the layers drawn between them are an illustration.*
+*Diagram of the counts above, drawn from their numbers by `experiments/diagrams/diagrams_ch33_to_40.ipynb`; it is a schematic, not a measurement. Look at the dashed line on the left: 11 inputs need 2048 settings and 10 bits give 1024. On the right, birds of different colours never share a place, and once two birds share a place they stay together, so the count of places only falls. The text gives the walls (at most 6, at least 2); the layers drawn between them are an illustration.*
 
 ## The statement
 

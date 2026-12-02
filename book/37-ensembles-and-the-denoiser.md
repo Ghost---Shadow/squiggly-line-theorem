@@ -48,7 +48,7 @@ average, 2.
 
 ![Diagram of the two examples, a schematic drawn by a script from the chapter's numbers. Top left: models predicting 8 and 14 for the label 10, average 11. Bottom left: the average error 10 split into the error of the average 1 and the spread 9. Right: the denoiser with examples 0 and 4 and a noisy input 1, at noise_level 1 with shares 0.982 and 0.018 and output 0.07, and at noise_level 10 with shares 0.51 and 0.49 and output 1.96.](figures/37-diagram-ensemble-and-denoiser.png)
 
-*Diagram of the examples above, drawn from their numbers by `experiments/diagrams/draw_ch33_to_40.py`; it is a schematic, not a measurement. On the left, the orange bar is the average error and it is cut into what remains (1) and what the disagreement removes (9). On the right, look at the red diamond: with a small noise_level it sits on the nearest example, and with a large one it moves to the middle.*
+*Diagram of the examples above, drawn from their numbers by `experiments/diagrams/diagrams_ch33_to_40.ipynb`; it is a schematic, not a measurement. On the left, the orange bar is the average error and it is cut into what remains (1) and what the disagreement removes (9). On the right, look at the red diamond: with a small noise_level it sits on the nearest example, and with a large one it moves to the middle.*
 
 ## The statement
 

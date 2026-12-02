@@ -61,7 +61,7 @@ loss.
 ![Diagram of the dimple, a schematic drawn by a script from the chapter's numbers: on the left a data point 0.990 above the model on the sheet, on the right a cross-section through it where a model of slope 8 off the sheet reaches the label after a step of 0.124, with the nearest distance 0.123 and a circle of the lower bound 0.109.](figures/16-diagram-dimple-step.png)
 
 *Diagram of the dimple with slope 8 and vertical error 0.990, drawn from
-those numbers by `experiments/diagrams/draw_ch09_to_16.py`; it is a schematic, not a
+those numbers by `experiments/diagrams/diagrams_ch09_to_16.ipynb`; it is a schematic, not a
 measurement, and the position of the data point is chosen for the picture.
 Look at the two sizes: the loss sees the long red arrow on the left, while on
 the right the label is only 0.124 away, straight off the sheet.*

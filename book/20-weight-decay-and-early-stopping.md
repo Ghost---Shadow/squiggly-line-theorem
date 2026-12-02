@@ -67,7 +67,7 @@ share left is `0.995 ^ 10`, about 0.951. The bound is `1 / 1.05`, about
 
 ![Diagram of the example of this chapter, a schematic drawn by a script from the chapter's numbers. Left: the pull of the data, 2 times (10 minus 2 times weight), falling, and the pull of the penalty, 1 times weight, rising, crossing at weight 4 where both are 4. Top right: the two equal and opposite arrows at weight 4. Bottom right: bars of the share of the error left by weight decay and by early stopping for strengths 5 and 0.05.](figures/20-diagram-decay-tug.png)
 
-*Diagram of the example above, drawn from its numbers by `experiments/diagrams/draw_ch17_to_24.py`; it is a schematic, not a measurement. On the left, look at the black dot where the two lines cross: the weight stops there because the pulls are equal. On the bottom right, look at the strong pattern, where both habits leave little, and the weak pattern, where both leave almost everything.*
+*Diagram of the example above, drawn from its numbers by `experiments/diagrams/diagrams_ch17_to_24.ipynb`; it is a schematic, not a measurement. On the left, look at the black dot where the two lines cross: the weight stops there because the pulls are equal. On the bottom right, look at the strong pattern, where both habits leave little, and the weak pattern, where both leave almost everything.*
 
 ## The statement
 

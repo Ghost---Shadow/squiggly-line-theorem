@@ -40,7 +40,7 @@ theorem nearest_distance_is_at_most_vertical_distance
 
 ![Diagram of how to read the theorem above, a schematic. Two grey banners at the top hold the plain-words statement and the theorem name. Two blue boxes on the left are the givens, a model and a data point. Two orange boxes in the middle are the lets, the nearest distance and the vertical error, each fed by both givens. A green box on the right is the claim, the nearest distance is at most the vertical error, fed by the two lets. A grey bar at the bottom is the proof.](figures/02-diagram-reading-a-theorem.png)
 
-*Diagram of the theorem above, drawn by `experiments/diagrams/draw_ch01_to_08.py`
+*Diagram of the theorem above, drawn by `experiments/diagrams/diagrams_ch01_to_08.ipynb`
 from the lines of the Lean file; it is a schematic. Follow the arrows from left
 to right: the givens feed the two `let` names, and the two names feed the
 claim. The proof, at the bottom, is the part you can skip.*

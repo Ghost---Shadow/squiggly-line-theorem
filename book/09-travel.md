@@ -95,7 +95,7 @@ start was 1 both times.
 ![Diagram of the example, a schematic drawn by a script from the chapter's numbers: one data point and 4 or 100 features that each equal 1. Every weight moves from 0 to 1/4 or to 1/100, the prediction (the sum of the weights) goes from 0 to 1, and the length of the move is 0.5 for 4 features and 0.1 for 100.](figures/09-diagram-travel-by-hand.png)
 
 *Diagram of the example above, drawn from its numbers by
-`experiments/diagrams/draw_ch09_to_16.py`; it is a schematic, not a measurement. Look at the blue bars: the same error of 1 is
+`experiments/diagrams/diagrams_ch09_to_16.ipynb`; it is a schematic, not a measurement. Look at the blue bars: the same error of 1 is
 fixed by four moves of 0.25 or by a hundred moves of 0.01, and the orange
 bar under each, the travel, is five times shorter for the larger model.*
 

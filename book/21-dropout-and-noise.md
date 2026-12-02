@@ -49,7 +49,7 @@ variance is `(1/10) / (9/10) = 1/9`, and the penalty is `10 / 9`.
 
 ![Diagram of the example of this chapter, a schematic drawn by a script from the chapter's numbers. Five stacked bars for the answer made of the share 3 of feature 1 and the share 1 of feature 2, each times its mask: no dropout gives 4, and the four mask outcomes 0 and 0, 0 and 2, 2 and 0, 2 and 2 give answers 0, 2, 6 and 8 with squared errors 16, 4, 4 and 16, which average to 10.](figures/21-diagram-dropout-masks.png)
 
-*Diagram of the example above, drawn from its numbers by `experiments/diagrams/draw_ch17_to_24.py`; it is a schematic, not a measurement. Look at the dashed line at the label 4: the plain answer sits on it, and the four random masks land off it by 4, 2, 2 and 4, whose squares average to the penalty 10.*
+*Diagram of the example above, drawn from its numbers by `experiments/diagrams/diagrams_ch17_to_24.ipynb`; it is a schematic, not a measurement. Look at the dashed line at the label 4: the plain answer sits on it, and the four random masks land off it by 4, 2, 2 and 4, whose squares average to the penalty 10.*
 
 Noise on the input works the same way. Take the line `2 × input` at
 input 1 with label 2, and add noise of `+0.5` or `−0.5` with equal

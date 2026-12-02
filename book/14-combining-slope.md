@@ -17,7 +17,7 @@ about architecture in the repository there are only three answers.
 
 ![Diagram of the three rules, a schematic drawn by a script from the chapter's numbers: stacking 8 layers of slope limit 1.3 gives 8.16, an average sits at or below its steepest member, and a skip with branch slope 0.3, 0.9 or 1.5 gives a layer slope between 0.7 and 1.3, 0.1 and 1.9, or minus 0.5 and 2.5.](figures/14-diagram-three-ways-to-combine.png)
 
-*Diagram of the three rules, drawn by `experiments/diagrams/draw_ch09_to_16.py`; it is
+*Diagram of the three rules, drawn by `experiments/diagrams/diagrams_ch09_to_16.ipynb`; it is
 a schematic, not a measurement. The heights in the middle panel are
 illustrative, the chapter gives no numbers for averaging. Look at the three
 shapes: the stack climbs fast, the average stays under the steepest member,

@@ -63,7 +63,7 @@ chapter 6, seen as a lifted model.
 
 ![Diagram of the Fourier lift, a schematic drawn by a script from the chapter's formulas: on the left a wave downstairs with two inputs marked, on the right the same two inputs wound onto a circle upstairs, the weights as a direction, the output as the shadow of each lifted point on it, and the overlap of the two lifts equal to cosine of frequency times gap.](figures/11-diagram-lift-and-kernel.png)
 
-*Diagram of the Fourier lift, drawn by `experiments/diagrams/draw_ch09_to_16.py`
+*Diagram of the Fourier lift, drawn by `experiments/diagrams/diagrams_ch09_to_16.ipynb`
 with frequency 2 and weights 0.6 and 0.8 (chosen for the picture); it is a
 schematic, not a measurement. Look at the two coloured points: each has the
 same colour on the wave and on the circle, the height on the wave is the

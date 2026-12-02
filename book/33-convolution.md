@@ -40,7 +40,7 @@ the bound is reached.
 
 ![Diagram of a width-3 kernel 1, −2, 1 sliding along two signals of length 5, a schematic drawn by a script from the chapter's numbers: signal A is all 5s and signal B is 5.1, 4.9, 5.1, 4.9, 5.1. At position 0 the outputs are 0 and 0.4, as in the example; positions 1 and 2 continue the same pattern for illustration and give gaps of 0.4 each, equal to the bound 4 × 0.1.](figures/33-diagram-kernel-sliding.png)
 
-*Diagram of the example above, drawn from its numbers by `experiments/diagrams/draw_ch33_to_40.py`; it is a schematic, not a measurement. The first block is the check of the text; the other two positions use the same kernel on the same pattern (an illustration, not in the text). Look at the three coloured weights: they are the same at every position, and the gap between the two outputs is 0.4 each time, the summed sizes 4 times the input gap 0.1.*
+*Diagram of the example above, drawn from its numbers by `experiments/diagrams/diagrams_ch33_to_40.ipynb`; it is a schematic, not a measurement. The first block is the check of the text; the other two positions use the same kernel on the same pattern (an illustration, not in the text). Look at the three coloured weights: they are the same at every position, and the gap between the two outputs is 0.4 each time, the summed sizes 4 times the input gap 0.1.*
 
 **Locality.** The output at one position depends on the three inputs
 under the kernel. Stack two such layers: the second output reads three
