@@ -40,6 +40,10 @@ nearest centre: 7 and 9 move to the centre 10. The cost is
 points 0 and 2 have mean 1, and the points 7 and 9 have mean 8. The cost
 is `1 + 1 + 1 + 1 = 4`. The cost went 134, 14, 4. It did not rise.
 
+![Diagram of the nearest-neighbour and k-means examples, a schematic drawn by a script from the chapter's numbers. Top: the truth 2 times input with training inputs 1, 4 and 6 and the query 3, whose nearest neighbour 4 gives the label 8 against the truth 6, an error of 2 equal to slope 2 times distance 1. Below: the points 0, 2, 7 and 9 with centres at 0 and 10, whose cost goes 134, then 14 after each point takes its nearest centre, then 4 after each centre moves to the mean of its points.](figures/40-diagram-nearest-and-kmeans.png)
+
+*Diagram of the examples above, drawn from their numbers by `experiments/diagrams/draw_ch33_to_40.py`; it is a schematic, not a measurement. At the top, the red ring (the copied label) is 2 above the orange dot (the truth), exactly slope times distance. Below, the arcs join each point to its centre and shorten at each step: the cost does not rise.*
+
 **Contrastive scores.** Take two vectors of length one in the plane: the
 query `(1, 0)` and the keys `(1, 0)` and `(0, 1)`. The dot products are
 1 and 0. The squared distances are 0 and 2. Check the rule

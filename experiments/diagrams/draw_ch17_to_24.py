@@ -94,7 +94,7 @@ def draw_shortest_trip():
     axis = axes[0]
     xs = np.linspace(-2, 6, 10)
     axis.plot(xs, 4 - xs, color=PURPLE, lw=2.2)
-    axis.text(1.45, 3.15, "every fit: weight 1 + weight 2 = 4", color=PURPLE, fontsize=9.5, rotation=-45, rotation_mode="anchor",
+    axis.text(0.75, 3.45, "the line of fits", color=PURPLE, fontsize=9.5, rotation=-45, rotation_mode="anchor",
               ha="left", va="bottom")
     # the two other trips and their split
     for (name, fit), colour in zip(other_fits.items(), (ORANGE, GREEN)):
@@ -107,8 +107,8 @@ def draw_shortest_trip():
     axis.plot(*landing, "o", color=BLUE, ms=11, zorder=5)
     axis.plot(*start, "o", color=GREY, ms=11, zorder=5)
     axis.text(0.8, -0.2, "start (1, 0)", color="black", fontsize=9.5, ha="right", va="top")
-    axis.text(2.45, 1.0, "gradient descent lands\non (2.5, 1.5): the move\n(1.5, 1.5), travel √4.5 = 2.12", color=BLUE,
-              fontsize=9.5, ha="left", va="top")
+    axis.annotate("gradient descent lands\non (2.5, 1.5): the move\n(1.5, 1.5), travel √4.5 = 2.12", landing + np.array([0.12, 0.12]), (3.1, 2.7),
+                  color=BLUE, fontsize=9.5, ha="left", va="center", arrowprops=dict(arrowstyle="->", color=BLUE))
     # the right angle at the landing point
     unit_back = (start - landing) / np.linalg.norm(start - landing)
     unit_slide = np.array([1.0, -1.0]) / math.sqrt(2)
@@ -528,7 +528,7 @@ def draw_batches_steps_budget():
     axis.text(0.405, 1.42, "gap 0.01 = 0.1² × 1 × 1 × 1:\nlearning rate squared times\nthe cross term, the second\nbatch's view of the first step", fontsize=8.8, ha="left", va="bottom")
     axis.text(0.39, 0.5, "0.39", ha="right", va="top", fontsize=9, color=ORANGE)
     axis.text(0.40, 0.5, "0.4", ha="left", va="top", fontsize=9, color=PURPLE)
-    axis.set_xlim(-0.08, 0.62)
+    axis.set_xlim(-0.08, 0.7)
     axis.set_ylim(0.2, 3.0)
     axis.set_yticks([])
     axis.set_xlabel("weight")
@@ -630,13 +630,13 @@ def draw_adam_scaling():
     ks = np.arange(0, 7)
     axis.plot(ks, sign_gaps, "o-", color=ORANGE, lw=2.2, ms=7, label="sign rule, any strength: 3, 2.5, 2, 1.5, 1, 0.5, 0")
     axis.plot(ks, weak_gaps, "s-", color=BLUE, lw=2.2, ms=6, label="plain descent, strength 0.01: factor 0.995")
-    axis.text(6, weak_gaps[6] + 0.12, "2.91 after 6 steps\n(about 2.9)", color=BLUE, ha="right", va="bottom", fontsize=9.3)
-    axis.text(3.0, 0.15, "plain descent, strength 100: factor 1 − 0.5 × 100 = −49,\n"
+    axis.text(5.9, weak_gaps[6] - 0.15, "2.91 after 6 steps\n(about 2.9)", color=BLUE, ha="right", va="top", fontsize=9.3)
+    axis.text(2.4, 0.15, "plain descent, strength 100: factor 1 − 0.5 × 100 = −49,\n"
               "gaps 3, −147, 7203, ... far off this page", fontsize=9.3, ha="center", va="bottom", color=RED,
               bbox=dict(boxstyle="round", fc="white", ec=RED))
     axis.set_xlabel("step")
     axis.set_ylabel("gap")
-    axis.set_ylim(-0.1, 3.7)
+    axis.set_ylim(-0.1, 4.3)
     axis.set_xticks(ks)
     axis.legend(loc="upper right", fontsize=8.6, frameon=False)
     axis.set_title("The gap closes by learning_rate per step,\nwhatever the strength: 6 steps", fontsize=10)
@@ -714,9 +714,9 @@ def draw_symmetry():
     axis.plot([fit_b], [0], "o", color=ORANGE, ms=10, zorder=5)
     arrow(axis, (0.0, 3.0), (fit_a, 3.0), BLUE, lw=1.8, style="<|-|>", mutation=10)
     arrow(axis, (0.0, 7.5), (fit_b, 7.5), ORANGE, lw=1.8, style="<|-|>", mutation=10)
-    axis.text(fit_a + 0.4, 3.0, "fit at weight 2: travel 2", color=BLUE, fontsize=9.3, va="center")
+    axis.text(fit_a + 0.5, 3.0, "fit at weight 2:\ntravel 2", color=BLUE, fontsize=9.3, va="center")
     axis.text(fit_b / 2, 8.3, "fit at weight 20: travel 20, ten times farther", color=ORANGE, fontsize=9.3, ha="center", va="bottom")
-    axis.text(13.5, 28, "Same line, same error, different weights.\n"
+    axis.text(13.5, 39, "Same line, same error, different weights.\n"
               "kernel 2 × 2 = 4 and 0.2 × 0.2 = 0.04: a hundred times weaker.\n"
               "strength × travel²:  4 × 2² = 16  and  0.04 × 20² = 16,\nequal to the error squared, 4² = 16",
               fontsize=9.0, ha="left", va="top", bbox=dict(boxstyle="round", fc="white", ec=GREY))
@@ -724,17 +724,17 @@ def draw_symmetry():
     axis.set_ylim(-1.5, 40)
     axis.set_xlabel("weight")
     axis.set_ylabel("error squared: (output − label)²")
-    axis.legend(loc="upper right", fontsize=8.8, frameon=False, bbox_to_anchor=(1.0, 0.64))
+    axis.legend(loc="center right", fontsize=8.8, frameon=False, bbox_to_anchor=(1.0, 0.5))
     axis.set_title("Rescaling: the same outputs, a valley ten times wider, a fit ten times farther", fontsize=10)
 
     axis = axes[1]
     angles = np.linspace(0, 2 * math.pi, 400)
     axis.plot(5 * np.cos(angles), 5 * np.sin(angles), color=GREY, lw=1.4)
-    axis.text(-4.4, -3.7, "circle: every weight\npair of length 5", color=GREY, fontsize=9, ha="center")
+    axis.text(0.0, -6.4, "grey circle: every pair of weights of length 5", color=GREY, fontsize=9, ha="center")
     arrow(axis, (0, 0), tuple(weights), BLUE, lw=2.4)
     axis.text(1.0, 1.2, "weights (3, 4)\nlength 5", color=BLUE, fontsize=9.3, ha="left", va="center", rotation=0)
     arrow(axis, tuple(weights), tuple(weights + 4 * (after - weights)), ORANGE, lw=2.4, mutation=11)
-    axis.text(3.4, 3.1, "step (0.4, −0.3)\n(drawn four times as long)", color=ORANGE, fontsize=8.6, ha="left", va="top")
+    axis.text(3.4, 3.1, "the step −0.1 × (4, −3) = (−0.4, 0.3)\n(drawn four times as long)", color=ORANGE, fontsize=8.6, ha="left", va="top")
     unit_in = -weights / np.linalg.norm(weights)
     unit_step = (after - weights) / np.linalg.norm(after - weights)
     size = 0.4
@@ -744,7 +744,7 @@ def draw_symmetry():
                   (3.5, 2.0), (-1.2, 5.9), fontsize=8.6, va="bottom", ha="left", bbox=dict(boxstyle="round", fc="white", ec=GREY))
     axis.set_aspect("equal")
     axis.set_xlim(-5.4, 6.2)
-    axis.set_ylim(-5.4, 7.8)
+    axis.set_ylim(-7.0, 7.8)
     axis.set_title("A step at right angles to the weights\n(the step drawn four times as long)", fontsize=10)
     axis.set_xlabel("weight 1")
     axis.set_ylabel("weight 2")
@@ -760,14 +760,13 @@ def draw_symmetry():
     arrow(axis, tuple(weights), tuple(after), ORANGE, lw=2.4, mutation=13)
     axis.plot(*weights, "o", color=BLUE, ms=8)
     axis.plot(*after, "o", color=RED, ms=8)
-    axis.text(3.04, 3.9, "before: (3, 4)\nsquared length 25", color=BLUE, fontsize=9.3, ha="left", va="top")
-    axis.text(2.55, 4.38, "after: (2.6, 4.3)\nsquared length\n6.76 + 18.49 = 25.25", color=RED, fontsize=9.3, ha="right", va="bottom")
-    axis.text(2.77, 4.0, "step 0.5\nsquared 0.25", color=ORANGE, fontsize=8.8, ha="right", va="center")
+    axis.text(3.03, 4.0, "before", color=BLUE, fontsize=9.3, ha="left", va="center")
+    axis.text(2.57, 4.3, "after", color=RED, fontsize=9.3, ha="right", va="center")
     axis.set_aspect("equal")
-    axis.set_xlim(2.2, 3.45)
-    axis.set_ylim(3.7, 4.55)
-    axis.set_title("Zoomed in: 25 + 0.25 = 25.25,\nthe weights got longer", fontsize=10)
-    axis.set_xlabel("weight 1")
+    axis.set_xlim(2.4, 3.4)
+    axis.set_ylim(3.7, 4.5)
+    axis.set_title("Zoomed in: the weights got longer\n(grey circle: length 5; dashed red: length 5.025)", fontsize=10)
+    axis.set_xlabel("before (3, 4): squared length 25\nthe step: 0.5 long, squared 0.25\nafter (2.6, 4.3): 6.76 + 18.49 = 25.25 = 25 + 0.25", fontsize=9)
     figure.suptitle("Chapter 24 schematic: a symmetry keeps the outputs and moves the weights; a rescaling is one, and a step at right angles lengthens the weights", fontsize=11.2)
     save(figure, "24-diagram-symmetry.png")
 

@@ -37,6 +37,10 @@ range from 0 to 10. One layer leaves two nodes at most
 `noise_rate` of fresh noise. With `noise_rate` = 0.1, after ten steps the
 signal's share is `0.9^10`, about 0.35, and the noise's share is 0.65.
 
+![Diagram of mixing, a schematic drawn by a script from the chapter's numbers. Left: a 3 by 3 table of weights whose rows add to 1 with every weight at least 0.2. Middle: the values of three nodes over three layers inside grey bars of 10, 4, 1.6 and 0.64, the bound 10 times 0.4 per layer. Right: the signal's share 0.9 to the power of the steps against the noise's share, 0.35 and 0.65 after ten steps. The node values and rows other than 0.5, 0.3, 0.2 are illustrative.](figures/38-diagram-mixing-graph-and-noise.png)
+
+*Diagram of the graph and noising examples above, drawn from their numbers by `experiments/diagrams/draw_ch33_to_40.py`; it is a schematic, not a measurement. The first row of the table, the weight floor, the range and the noise_rate are the text's; the node values 0, 5 and 10 and the other two rows are an illustration. Look at the middle panel: the nodes are pulled together and never leave the shrinking grey bar. On the right the signal's share falls by a factor of 0.9 per step.*
+
 **Guidance.** Without the prompt the model predicts 1, with it 2, and the
 guidance strength is 1. The guided prediction is `2 × 2 − 1 × 1 = 3`. The
 prompt alone moves the prediction by 1, and guidance moves it by 2, which

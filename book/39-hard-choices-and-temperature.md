@@ -57,6 +57,10 @@ Define `through(input) = hard(0.3) − soft(0.3) + soft(input)`. At the
 point 0.3 it is `1 − 0.6 + 0.6 = 1`: the value of the hard step. Its slope
 is 2: the slope of the stand-in.
 
+![Diagram of the example, a schematic drawn by a script from the chapter's numbers. Left: the shares of the scores 3, 1 and 0 at temperature 1 (0.844, 0.114, 0.042), at temperature 0.5 (0.980, 0.018, 0.002) and in the limit of a hard choice, with the average scores 2.65, 2.96 and 3 and the misses of the top score under their bounds 0.27 and 0.037. Right: a hard step, its stand-in 2 times input and the straight-through function, which equals 1 at the point 0.3 and has slope 2; the place of the jump is illustrative.](figures/39-diagram-cooling-to-a-hard-choice.png)
+
+*Diagram of the examples above, drawn from their numbers by `experiments/diagrams/draw_ch33_to_40.py`; it is a schematic, not a measurement. On the left, look at the blue bar: as the temperature falls it takes more of the share, the average score rises, and the miss stays under the bound. On the right, the blue line has the height of the grey step at 0.3 and the slope of the orange line; the text does not say where the step jumps, so it is drawn at 0.*
+
 ## The statement
 
 ```lean

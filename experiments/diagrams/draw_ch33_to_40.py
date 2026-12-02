@@ -561,20 +561,19 @@ def draw_temperature():
             axis.text(1.012, y + 0.02, f"others {small[0]}, {small[1]}", fontsize=9.5, va="bottom", color="black")
         axis.text(1.012, y - 0.1, f"average score {average:.2f}", fontsize=9.5, va="top")
         if y > 0:
-            axis.text(1.012, y - 0.33, f"top misses {miss:.3f} ≤ {bound:.3f}", fontsize=9.5, va="top", color=RED)
+            axis.text(1.012, y - 0.33, f"top misses {miss:.3f} ≤ {bound:.2g}", fontsize=9.5, va="top", color=RED)
         else:
             axis.text(1.012, y - 0.33, "top misses 0", fontsize=9.5, va="top", color=RED)
     axis.set_yticks([2, 1, 0])
     axis.set_yticklabels([r[1] for r in rows], fontsize=9.5)
-    axis.set_xlim(0, 1)
+    axis.set_xlim(0, 1.5)
     axis.set_ylim(-0.75, 2.5)
     axis.set_xticks([0, 0.25, 0.5, 0.75, 1])
     axis.set_xlabel("share of the softmax")
     axis.set_xticks([0, 0.25, 0.5, 0.75, 1])
     axis.spines["right"].set_visible(False)
     axis.legend(loc="upper center", ncol=3, fontsize=9, bbox_to_anchor=(0.5, 1.0), frameon=False)
-    axis.set_title("Cooling the dial: the top score takes the share; bound = 2 × exp(−2 / temperature)", fontsize=10.5, pad=24)
-    axis.margins(x=0)
+    axis.set_title("Cooling the dial: the top score takes the share\n(bound on its miss: 2 × exp(−2 / temperature))", fontsize=10.5, pad=26)
 
     axis = axes[1]
     soft = lambda x: 2 * x                                                        # the gentle stand-in, slope 2
@@ -590,15 +589,14 @@ def draw_temperature():
     axis.plot(xs, through(xs), color=BLUE, lw=2.4, label="through = hard(0.3) − soft(0.3) + soft(input)")
     axis.plot([point], [1], "o", color=BLUE, ms=10, zorder=5)
     axis.plot([point], [0.6], "o", color=ORANGE, ms=8, zorder=5)
-    axis.annotate("at 0.3: 1 − 0.6 + 0.6 = 1\nthe value of the hard step,\nthe slope of the stand-in", (point, 1), (-0.45, 1.75), fontsize=9.5,
+    axis.annotate("at 0.3: 1 − 0.6 + 0.6 = 1\nthe value of the hard step,\nthe slope of the stand-in", (point, 1), (-0.48, 1.25), va="bottom", fontsize=9.5,
                   arrowprops=dict(arrowstyle="->", color=BLUE), color=BLUE)
-    axis.set_ylim(-0.35, 2.35)
+    axis.set_ylim(-0.35, 2.75)
     axis.set_xlim(-0.5, 0.9)
     axis.set_xlabel("input")
     axis.set_ylabel("output")
-    axis.legend(loc="lower right", fontsize=8.5)
+    axis.legend(loc="upper left", fontsize=8.5)
     axis.set_title("Straight-through: the value of the hard step,\nthe slope of the stand-in (jump at 0 illustrative)", fontsize=10.5)
-    figure.suptitle("Schematic drawn from the chapter's numbers", fontsize=11, y=1.03)
     save(figure, "39-diagram-cooling-to-a-hard-choice.png")
 
 
@@ -639,7 +637,7 @@ def draw_neighbours():
     assert cost_wrong >= cost_assigned >= cost_moved
 
     figure = plt.figure(figsize=(12, 7.2))
-    grid = figure.add_gridspec(4, 1, height_ratios=[2.4, 1.0, 1.0, 1.0], hspace=0.85, left=0.06, right=0.97, top=0.91, bottom=0.07)
+    grid = figure.add_gridspec(4, 1, height_ratios=[2.4, 1.0, 1.0, 1.0], hspace=0.85, left=0.06, right=0.97, top=0.91, bottom=0.08)
     top = figure.add_subplot(grid[0])
     xs = np.linspace(0, 7.4, 100)
     top.plot(xs, model(xs), color=GREY, lw=2, label="the truth, model(x) = 2x, slope 2")
@@ -652,11 +650,11 @@ def draw_neighbours():
     top.annotate("", (4, 0.35), (3, 0.35), arrowprops=dict(arrowstyle="<->", color=GREEN, lw=1.6))
     top.text(3.5, 0.55, "distance 1", ha="center", color=GREEN, fontsize=9.5)
     top.annotate("", (3.0, model(query)), (3.0, copy), arrowprops=dict(arrowstyle="<->", color=RED, lw=1.8))
-    top.text(2.85, 7.0, "copy error 2\n= slope 2 × distance 1", color=RED, fontsize=10, ha="right", va="center")
+    top.text(2.8, 7.0, "copy error 2\n= slope 2 × distance 1", color=RED, fontsize=10, ha="right", va="center")
     top.plot([3, 4], [8, 8], color=RED, lw=1, ls="--")
-    top.text(5.5, 3.2, "the other inputs are farther:\n1 is at distance 2, 6 at distance 3,\nso their bounds are 4 and 6", fontsize=9.5, ha="center", va="center")
+    top.text(4.4, 13.3, "the other inputs are farther:\n1 is at distance 2, 6 at distance 3,\nso their bounds are 4 and 6", fontsize=9.5, ha="center", va="center")
     top.set_xlim(0, 7.4)
-    top.set_ylim(0, 13.2)
+    top.set_ylim(0, 16)
     top.set_xlabel("input")
     top.set_ylabel("label")
     top.legend(loc="upper left", fontsize=9)
@@ -671,18 +669,21 @@ def draw_neighbours():
         axis.axhline(0, color="black", lw=0.8)
         for point, owner in zip(points, assignment):
             axis.plot([point], [0], "o", color=group_colours[owner], ms=11, zorder=4)
-            axis.plot([point, centres[owner]], [0, 0], color=group_colours[owner], lw=1.2, alpha=0.6, zorder=2)
+            distance = abs(point - centres[owner])
+            if distance > 0:
+                axis.annotate("", xy=(centres[owner], 0.05), xytext=(point, 0.05), zorder=2,
+                              arrowprops=dict(arrowstyle="-", color=group_colours[owner], lw=1.3, alpha=0.8,
+                                              connectionstyle=f"arc3,rad={np.sign(centres[owner] - point) * 0.7 / (0.89 * distance) * -1:.4f}"))
         for owner, centre in enumerate(centres):
             axis.plot([centre], [0], "X", color=group_colours[owner], ms=14, mec="black", zorder=5)
         axis.set_xlim(-1, 11)
-        axis.set_ylim(-0.6, 0.6)
+        axis.set_ylim(-0.3, 0.75)
         axis.set_yticks([])
         axis.spines["left"].set_visible(False)
         axis.set_xticks([0, 2, 7, 9] + ([10] if index < 2 else []))
-        axis.text(-0.9, 0.42, title, fontsize=10, va="center")
-        axis.text(10.9, 0.42, f"cost {text}", fontsize=10, va="center", ha="right", fontweight="bold")
-        if index == 0:
-            axis.text(5.0, -0.42, "k-means: round dots are the points 0, 2, 7, 9; crosses are the centres (0 and 10); colour = which centre", fontsize=8.5, ha="center", va="center", color=GREY)
+        axis.text(-0.9, 0.9, title, fontsize=10, va="bottom", transform=axis.get_xaxis_transform() if False else axis.transData)
+        axis.text(10.9, 0.9, f"cost {text}", fontsize=10, va="bottom", ha="right", fontweight="bold")
+    figure.text(0.5, 0.012, "k-means: dots are the points 0, 2, 7, 9; crosses are the centres (first 0 and 10); a colour is a centre and the arcs join each point to it", fontsize=9, ha="center", color=GREY)
     figure.suptitle("Neighbours by hand: the nearest label, and a k-means cost that goes 134, 14, 4 (schematic of the chapter's numbers)", fontsize=11.5)
     save(figure, "40-diagram-nearest-and-kmeans.png")
 
