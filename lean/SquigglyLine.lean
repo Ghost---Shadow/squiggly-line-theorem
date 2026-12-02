@@ -252,4 +252,5 @@ import SquigglyLine.Supporting.NetworkShape.AttentionRate
 import SquigglyLine.Supporting.NetworkShape.KolmogorovArnold
 -- 4. Connections to other problems
 import SquigglyLine.Connections.PrimeWaves
+import SquigglyLine.Connections.LongContext
 import SquigglyLine.Connections.ParityZigzag
