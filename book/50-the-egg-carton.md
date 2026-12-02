@@ -317,4 +317,4 @@ distribution at any input is the one with only the amplitudes and the random
 phases left, by `egg_carton_output_is_the_base_at_uniform_phases`. A squeeze
 only changes the frequencies, which do not appear in it.
 
-Previous: [49. Parity is a zigzag](49-parity-is-a-zigzag.md) · Next: [Glossary](glossary.md)
+Previous: [49. Parity is a zigzag](49-parity-is-a-zigzag.md) · Next: [51. Sums of waves and fractal curves](51-the-wave-series.md)

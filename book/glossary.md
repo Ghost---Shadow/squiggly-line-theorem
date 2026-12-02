@@ -78,4 +78,4 @@ introduced.
 The names of older definitions, for readers who come from the paper, are
 listed in [`lean/RENAMES.txt`](../lean/RENAMES.txt).
 
-Previous: [50. The egg carton](50-the-egg-carton.md) · Next: [References](references.md)
+Previous: [51. Sums of waves and fractal curves](51-the-wave-series.md) · Next: [References](references.md)
