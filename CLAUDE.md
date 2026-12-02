@@ -63,7 +63,7 @@ that file.
 
 A Stop hook (`.claude/settings.json`, script `scripts/keep_going_hook.py`) tells an agent not to
 stop while `PROGRESS.md` has unticked items, and names the next three. It lets the agent stop
-once the weekly usage limit reaches 95% (the script looks for that figure in the hook input; if the input has none it falls back to 200 blocks per session). Set `KEEP_GOING_OFF=1`
+once the weekly usage limit reaches 95%. The hook's own input has no usage figure (checked 2 Dec 2026), so the status line (`scripts/usage_statusline.py`) saves it to `/tmp/claude_weekly_usage.json` and the hook reads that file when it is under 30 minutes old. Where no status line runs (not verified for cloud sessions), the hook cannot see the limit and falls back to 200 blocks per session. Set `KEEP_GOING_OFF=1`
 to switch it off. If an item needs the author, say so in one line and take the next one.
 
 ### The cloud container

@@ -6,7 +6,7 @@ Claude Code runs this when the agent is about to stop. It reads the hook JSON on
 on with the next item, and the agent continues. It lets the agent stop once the weekly
 usage limit is at LIMIT_PERCENT (95) or more. The hook input is searched for a weekly figure (a key containing
 "seven_day" or "weekly" that holds a "used_percentage"); every input is also logged, keys only, to
-/tmp/keep_going_payload_keys.log so the real field name can be checked. If no figure is found the hook cannot
+/tmp/keep_going_payload_keys.log so the real field name can be checked. The status line script (scripts/usage_statusline.py) saves the figure to a file the hook reads. If no figure is found the hook cannot
 see the limit, so it falls back to MAX_BLOCKS_WITHOUT_USAGE blocks per session as a safety stop.
 Set KEEP_GOING_OFF=1 to switch it off.
 
@@ -17,6 +17,7 @@ import os
 import re
 import sys
 import tempfile
+import time
 from pathlib import Path
 
 LIMIT_PERCENT = 95
@@ -63,6 +64,13 @@ def main() -> int:
     except Exception:
         pass
     weekly = find_weekly_percent(payload)
+    if weekly is None:  # not in the hook input: the status line may have saved it
+        try:
+            saved = json.loads((Path(tempfile.gettempdir()) / "claude_weekly_usage.json").read_text())
+            if time.time() - saved["time"] < 1800:
+                weekly = float(saved["percent"])
+        except Exception:
+            pass
     if weekly is not None and weekly >= LIMIT_PERCENT:
         return 0
     progress = ROOT / "PROGRESS.md"

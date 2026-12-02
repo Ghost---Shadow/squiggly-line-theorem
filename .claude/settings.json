@@ -11,5 +11,9 @@
         ]
       }
     ]
+  },
+  "statusLine": {
+    "type": "command",
+    "command": "python \"$CLAUDE_PROJECT_DIR/scripts/usage_statusline.py\""
   }
 }
