@@ -91,7 +91,8 @@ theorem merged_token_gets_the_shares_of_the_group
       Sum.elim group_scores other_scores
     let scores_merged : TokensWithOneCopy Others → ℝ :=
       Sum.elim (fun _ => GET_MERGED_SCORE group_scores) other_scores
-    let share_of_group  := ∑ token, APPLY_SOFTMAX scores_before (Sum.inl token)
+    let share_of_group  :=
+      ∑ token, APPLY_SOFTMAX scores_before (Sum.inl token)
     let share_of_merged := APPLY_SOFTMAX scores_merged (Sum.inl ())
     share_of_group = share_of_merged := by
   unfold_named_pieces
@@ -132,8 +133,6 @@ theorem merging_tokens_with_the_same_value_keeps_the_output
     other_scores
   simp only [ATTEND, Fintype.sum_sum_type, Sum.elim_inl, Sum.elim_inr,
     Finset.univ_unique, Finset.sum_singleton, ← Finset.sum_smul]
-  simp only [Fintype.sum_sum_type, Sum.elim_inl, Sum.elim_inr,
-    Finset.univ_unique, Finset.sum_singleton] at same_share
   rw [same_share]
   congr 1
   refine Finset.sum_congr rfl fun other _ => ?_
@@ -149,8 +148,8 @@ theorem two_tokens_with_the_same_value_merge_into_one
     (other_scores : Others → ℝ)
     (other_values : Others → Values) :
     let group_scores : Fin 2 → ℝ := ![first_score, second_score]
-    let merged_score :=  -- `exp merged_score = exp first_score + exp second_score`
-      log (exp first_score + exp second_score)
+    let merged_score :=
+      log (exp first_score + exp second_score)  -- its `exp` is the sum of the two `exp`
     let scores_before : Fin 2 ⊕ Others → ℝ :=
       Sum.elim group_scores other_scores
     let values_before : Fin 2 ⊕ Others → Values :=
@@ -182,7 +181,8 @@ variable {Contexts Summaries Answers : Type*}
 
 /-- The answer depends on the context only through its summary: some `read`
 from summaries to answers gives the answer of every context from its summary.
-Python: `exists read: all(answer(c) == read(summarise(c)) for c in contexts)`. -/
+Python: `exists read: all(answer(c) == read(summarise(c)) for c in contexts)`.
+-/
 def IS_ANSWERED_BY_SUMMARY
     (summarise : Contexts → Summaries)
     (answer : Contexts → Answers) : Prop :=
@@ -215,7 +215,7 @@ theorem summary_loses_nothing_when_the_answer_depends_only_on_what_it_keeps
     intro context
     have has_context : ∃ other_context, summarise other_context
         = summarise context := ⟨context, rfl⟩
-    rw [dif_pos has_context]
+    simp only [has_context, dite_true]
     exact (no_confused_pair_differs _ _ has_context.choose_spec).symm
 
 /-- Contexts of exactly `context_length` tokens: one token for each of the
@@ -236,17 +236,17 @@ theorem two_contexts_get_the_same_summary_when_there_are_too_few_summaries
     (summarise : FixedContext Token context_length → Summary)
     (too_few_summaries :
       Fintype.card Summary < Fintype.card Token ^ context_length) :
-    let context_count := Fintype.card Token ^ context_length
     let some_pair_is_confused := ∃ (context other_context :
         FixedContext Token context_length),
       context ≠ other_context ∧ summarise context = summarise other_context
     some_pair_is_confused := by
   unfold_named_pieces
-  have context_count : Fintype.card (FixedContext Token context_length)
+  have context_count_is_a_power :
+      Fintype.card (FixedContext Token context_length)
       = Fintype.card Token ^ context_length := by
-    simp [FixedContext, Fintype.card_fun]
+    simp [FixedContext]
   exact Fintype.exists_ne_map_eq_of_card_lt summarise
-    (by rw [context_count]; exact too_few_summaries)
+    (by rw [context_count_is_a_power]; exact too_few_summaries)
 
 /-- **A summary of `bit_count` bits.** If `2 ^ bit_count` is less than the
 number of contexts, two different contexts have the same summary of
@@ -279,7 +279,8 @@ theorem confused_contexts_with_different_answers_cannot_both_be_answered
     (same_summary : summarise context = summarise other_context)
     (different_answers : answer context ≠ answer other_context) :
     let right_on_context := answer context = read (summarise context)
-    let right_on_other   := answer other_context = read (summarise other_context)
+    let right_on_other   :=
+      answer other_context = read (summarise other_context)
     ¬ (right_on_context ∧ right_on_other) := by
   unfold_named_pieces
   rintro ⟨right_on_context, right_on_other⟩
@@ -343,7 +344,7 @@ theorem remembering_a_difference_bounds_the_total_gate_shortfall
             other_cell)) :
     let total_shortfall := ∑ step ∈ Finset.range step_count,
       (1 - forget_gates step)
-    let allowed_shortfall := log (1 / threshold)  -- the product of the gates, at least `threshold`, taken as a logarithm
+    let allowed_shortfall := log (1 / threshold)  -- the gates multiply to at least `threshold`; take logarithms
     total_shortfall ≤ allowed_shortfall := by
   unfold_named_pieces
   have gap_is_the_product := memory_gap_after_many_steps_is_product_of_gates
@@ -356,11 +357,10 @@ theorem remembering_a_difference_bounds_the_total_gate_shortfall
     Finset.prod_nonneg fun step _ => forget_gates_are_not_negative step
   have gap_is_positive : 0 < |cell - other_cell| :=
     abs_pos.mpr (sub_ne_zero.mpr memories_differ)
-  rw [abs_mul, abs_of_nonneg gates_product_is_not_negative,
-    mul_comm] at remembered
+  rw [abs_mul, abs_of_nonneg gates_product_is_not_negative] at remembered
   have product_is_at_least_threshold :
       threshold ≤ ∏ step ∈ Finset.range step_count, forget_gates step :=
-    le_of_mul_le_mul_left remembered gap_is_positive
+    le_of_mul_le_mul_right remembered gap_is_positive
   have product_is_positive :
       0 < ∏ step ∈ Finset.range step_count, forget_gates step :=
     lt_of_lt_of_le threshold_is_positive product_is_at_least_threshold
@@ -370,7 +370,8 @@ theorem remembering_a_difference_bounds_the_total_gate_shortfall
       (Finset.prod_ne_zero_iff.mp product_is_positive.ne' step step_in).symm
   -- Shortfall of one gate is at most minus its logarithm; the logarithms add.
   have shortfall_is_at_most_minus_log : ∀ step ∈ Finset.range step_count,
-      1 - forget_gates step ≤ -log (forget_gates step) := fun step step_in => by
+      1 - forget_gates step ≤ -log (forget_gates step) :=
+    fun step step_in => by
     have := log_le_sub_one_of_pos (gates_are_positive step step_in)
     linarith
   have logs_add_up :
@@ -378,7 +379,8 @@ theorem remembering_a_difference_bounds_the_total_gate_shortfall
         = ∑ step ∈ Finset.range step_count, log (forget_gates step) :=
     log_prod fun step step_in => (gates_are_positive step step_in).ne'
   have log_threshold_is_at_most :
-      log threshold ≤ log (∏ step ∈ Finset.range step_count, forget_gates step) :=
+      log threshold
+        ≤ log (∏ step ∈ Finset.range step_count, forget_gates step) :=
     log_le_log threshold_is_positive product_is_at_least_threshold
   calc ∑ step ∈ Finset.range step_count, (1 - forget_gates step)
       ≤ ∑ step ∈ Finset.range step_count, -log (forget_gates step) :=
@@ -438,19 +440,19 @@ theorem a_constant_gate_must_be_at_least_the_root_of_the_threshold
       (RUN_CELL (fun _ => gate) input_gates candidates step_count cell
         - RUN_CELL (fun _ => gate) input_gates candidates step_count
             other_cell)) :
-    let smallest_gate := threshold ^ (1 / (step_count : ℝ))  -- the root that gives exactly `threshold` after `step_count` steps
+    let smallest_gate := threshold ^ (1 / (step_count : ℝ))  -- gives exactly `threshold` after `step_count` steps
     smallest_gate ≤ gate := by
   unfold_named_pieces
   have gap_is_the_product := memory_gap_after_many_steps_is_product_of_gates
     (fun _ => gate) input_gates candidates step_count cell other_cell
   simp only [Finset.prod_const, Finset.card_range] at gap_is_the_product
   unfold REMEMBERS_A_FRACTION at remembered
-  rw [gap_is_the_product, abs_mul, abs_of_nonneg (pow_nonneg gate_is_not_negative _),
-    mul_comm] at remembered
+  rw [gap_is_the_product, abs_mul,
+    abs_of_nonneg (pow_nonneg gate_is_not_negative _)] at remembered
   have gap_is_positive : 0 < |cell - other_cell| :=
     abs_pos.mpr (sub_ne_zero.mpr memories_differ)
   have power_is_at_least_threshold : threshold ≤ gate ^ step_count :=
-    le_of_mul_le_mul_left remembered gap_is_positive
+    le_of_mul_le_mul_right remembered gap_is_positive
   have step_count_ne_zero : step_count ≠ 0 := step_count_is_positive.ne'
   calc threshold ^ (1 / (step_count : ℝ))
       ≤ (gate ^ step_count) ^ (1 / (step_count : ℝ)) :=
@@ -511,21 +513,24 @@ theorem the_shortfall_of_the_root_gate_is_between_two_log_bounds
   have root_is_an_exponential :
       threshold ^ (1 / (step_count : ℝ))
         = exp (-(log (1 / threshold) / step_count)) := by
-    rw [rpow_def_of_pos threshold_is_positive, one_div, log_inv, neg_div,
-      neg_div, ← inv_eq_one_div, mul_inv_eq_div]
-    ring_nf
+    rw [rpow_def_of_pos threshold_is_positive]
+    congr 1
+    simp only [one_div, log_inv]
+    ring
   rw [root_is_an_exponential]
   set ratio := log (1 / threshold) / step_count with ratio_def
   have ratio_is_not_negative : 0 ≤ ratio := div_nonneg bound_is_not_negative
     step_count_real.le
   constructor
   · -- `exp x ≥ 1 + x` gives `exp (-x) ≤ 1 / (1 + x)`.
-    have exp_is_big : 1 + ratio ≤ exp ratio := by linarith [add_one_le_exp ratio]
+    have exp_is_big : 1 + ratio ≤ exp ratio := by
+      linarith [add_one_le_exp ratio]
     have exp_neg_is_small : exp (-ratio) ≤ 1 / (1 + ratio) := by
       rw [exp_neg, one_div]
       exact inv_anti₀ (by linarith) exp_is_big
-    have lower_is_ratio : log (1 / threshold) / (step_count + log (1 / threshold))
-        = ratio / (1 + ratio) := by
+    have lower_is_ratio :
+        log (1 / threshold) / (step_count + log (1 / threshold))
+          = ratio / (1 + ratio) := by
       rw [ratio_def]
       field_simp
     rw [lower_is_ratio]
@@ -571,7 +576,8 @@ theorem position_is_read_when_it_is_earlier_and_at_most_one_segment_back
     let query_segment := GET_SEGMENT_NUMBER segment_length query
     let other_segment := GET_SEGMENT_NUMBER segment_length other
     let is_read := other ∈ GET_CARRIED_CACHE_PATTERN segment_length query
-    let is_earlier_and_near := other ≤ query ∧ query_segment ≤ other_segment + 1
+    let is_earlier_and_near :=
+      other ≤ query ∧ query_segment ≤ other_segment + 1
     is_read ↔ is_earlier_and_near := by
   unfold_named_pieces
   simp only [GET_CARRIED_CACHE_PATTERN, GET_SEGMENT_NUMBER, Finset.mem_Icc]
@@ -584,7 +590,9 @@ theorem position_is_read_when_it_is_earlier_and_at_most_one_segment_back
     omega
   · rintro ⟨other_le_query, near⟩
     refine ⟨?_, other_le_query⟩
-    have : query / segment_length - 1 ≤ other / segment_length := by omega
+    have : query / segment_length - 1 ≤ other / segment_length := by
+      have := Nat.zero_le (other / segment_length)
+      omega
     calc segment_length * (query / segment_length - 1)
         ≤ segment_length * (other / segment_length) :=
           Nat.mul_le_mul_left _ this
@@ -602,16 +610,21 @@ theorem carried_cache_reach_is_the_positions_at_most_layer_count_segments_back
     let reads := fun _ : ℕ => GET_CARRIED_CACHE_PATTERN segment_length
     let query_segment := GET_SEGMENT_NUMBER segment_length query
     let other_segment := GET_SEGMENT_NUMBER segment_length other
-    let is_reached := other ∈ GET_REACHED_POSITIONS reads (layer_count + 1) query
+    let is_reached :=
+      other ∈ GET_REACHED_POSITIONS reads (layer_count + 1) query
     let is_earlier_and_near :=
       other ≤ query ∧ query_segment ≤ other_segment + (layer_count + 1)
     is_reached ↔ is_earlier_and_near := by
   unfold_named_pieces
+  simp only [GET_SEGMENT_NUMBER]  -- the segment number is a division
   induction layer_count generalizing query with
   | zero =>
     rw [reached_after_one_more_layer]
-    have one_layer := position_is_read_when_it_is_earlier_and_at_most_one_segment_back
-      segment_length_is_positive query other
+    have one_layer : other ∈ GET_CARRIED_CACHE_PATTERN segment_length query
+        ↔ other ≤ query
+          ∧ query / segment_length ≤ other / segment_length + 1 :=
+      position_is_read_when_it_is_earlier_and_at_most_one_segment_back
+        segment_length_is_positive query other
     simp only [GET_REACHED_POSITIONS, Finset.mem_singleton] at *
     constructor
     · rintro (rfl | ⟨read, read_in, rfl⟩)
@@ -625,8 +638,10 @@ theorem carried_cache_reach_is_the_positions_at_most_layer_count_segments_back
     constructor
     · rintro (⟨other_le, near⟩ | ⟨read, read_in, other_le, near⟩)
       · exact ⟨other_le, by omega⟩
-      · have read_near := (position_is_read_when_it_is_earlier_and_at_most_one_segment_back
-          segment_length_is_positive query read).mp read_in
+      · have read_near : read ≤ query
+            ∧ query / segment_length ≤ read / segment_length + 1 :=
+          (position_is_read_when_it_is_earlier_and_at_most_one_segment_back
+            segment_length_is_positive query read).mp read_in
         exact ⟨other_le.trans read_near.1, by omega⟩
     · rintro ⟨other_le, near⟩
       by_cases close : query / segment_length
@@ -646,13 +661,16 @@ theorem carried_cache_reach_is_the_positions_at_most_layer_count_segments_back
                 ≤ segment_length * (query / segment_length) :=
                   Nat.mul_le_mul_left _ (Nat.sub_le _ _)
               _ ≤ query := Nat.mul_div_le query segment_length
-          refine ⟨segment_length * (query / segment_length - 1), start_is_read,
-            ?_, ?_⟩
+          refine ⟨segment_length * (query / segment_length - 1),
+            start_is_read, ?_, ?_⟩
           · simp only [GET_CARRIED_CACHE_PATTERN, GET_SEGMENT_NUMBER,
               Finset.mem_Icc, not_and, not_le] at other_is_read
             by_contra later
-            exact absurd (other_is_read (by omega)) (by omega)
+            have query_is_before := other_is_read (by omega)
+            omega
           · rw [Nat.mul_div_cancel_left _ segment_length_is_positive]
+            have := Nat.zero_le (other / segment_length)
+            have := Nat.zero_le (query / segment_length)
             omega
 
 /-- **Everything within `layer_count * segment_length` is reached.** -/
@@ -668,8 +686,8 @@ theorem carried_cache_reaches_everything_within_layer_count_times_segment_length
     let reads := fun _ : ℕ => GET_CARRIED_CACHE_PATTERN segment_length
     other ∈ GET_REACHED_POSITIONS reads layer_count query := by
   intro reads
-  obtain ⟨steps, rfl⟩ := Nat.exists_eq_succ_of_ne_zero
-    layer_count_is_positive.ne'
+  obtain ⟨steps, rfl⟩ : ∃ steps, layer_count = steps + 1 :=
+    ⟨layer_count - 1, by omega⟩
   refine (carried_cache_reach_is_the_positions_at_most_layer_count_segments_back
     segment_length_is_positive steps query other).mpr
     ⟨other_is_not_later, ?_⟩
@@ -693,8 +711,8 @@ theorem carried_cache_reach_is_less_than_layer_count_plus_one_segments
       (fun _ : ℕ => GET_CARRIED_CACHE_PATTERN segment_length) layer_count
       query) :
     other ≤ query ∧ query - other < (layer_count + 1) * segment_length := by
-  obtain ⟨steps, rfl⟩ := Nat.exists_eq_succ_of_ne_zero
-    layer_count_is_positive.ne'
+  obtain ⟨steps, rfl⟩ : ∃ steps, layer_count = steps + 1 :=
+    ⟨layer_count - 1, by omega⟩
   obtain ⟨other_is_not_later, near⟩ :=
     (carried_cache_reach_is_the_positions_at_most_layer_count_segments_back
       segment_length_is_positive steps query other).mp other_is_reached
@@ -706,12 +724,14 @@ theorem carried_cache_reach_is_less_than_layer_count_plus_one_segments
     nlinarith [Nat.div_mul_le_self query segment_length]
   have other_ge : (other / segment_length) * segment_length ≤ other :=
     Nat.div_mul_le_self other segment_length
-  have : (query / segment_length + 1) * segment_length
+  have next_segment_is_further : (query / segment_length + 1) * segment_length
       ≤ (other / segment_length + (steps + 1) + 1) * segment_length :=
     Nat.mul_le_mul_right _ (by omega)
   have expand : (other / segment_length + (steps + 1) + 1) * segment_length
       = (other / segment_length) * segment_length
         + (steps + 1 + 1) * segment_length := by ring
+  have query_is_before : query < other + (steps + 1 + 1) * segment_length := by
+    linarith
   omega
 
 /-- **What the reach means for the output.** After `layer_count` layers with
@@ -736,8 +756,8 @@ theorem carried_cache_stack_reads_only_its_reach
     let stack := RUN_MASKED_STACK scores values reads layer_count
     stack inputs query = stack other_inputs query := by
   intro reads stack
-  obtain ⟨steps, rfl⟩ := Nat.exists_eq_succ_of_ne_zero
-    layer_count_is_positive.ne'
+  obtain ⟨steps, rfl⟩ : ∃ steps, layer_count = steps + 1 :=
+    ⟨layer_count - 1, by omega⟩
   refine masked_stack_reads_only_its_reach scores values reads (steps + 1)
     query inputs other_inputs fun other other_in => ?_
   obtain ⟨other_is_not_later, near⟩ :=

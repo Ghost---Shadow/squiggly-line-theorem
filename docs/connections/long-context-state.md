@@ -30,17 +30,19 @@ average, which is `(share1 + share2) * v`, become the one term `merged share * v
 token's term is untouched.
 
 **Lean:** `merging_tokens_with_the_same_value_keeps_the_output` (a group of any finite size, with
-`GET_MERGED_SCORE` the score of the merged token), `merged_token_gets_the_shares_of_the_group`
-(the shares add), and `two_tokens_with_the_same_value_merge_into_one` (the group has two tokens).
+`GET_MERGED_SCORE` the score of the merged token), `merged_token_carries_the_weights_of_the_group`
+(its weight is the sum of theirs), `merged_token_gets_the_shares_of_the_group` (the shares add),
+and `two_tokens_with_the_same_value_merge_into_one` (the group has two tokens).
 The merged context is `TokensWithOneCopy` of `LongContextBounds.lean`.
 
 **What the Lean says exactly.** The tokens are `Group ⊕ Others` (a finite non-empty group of
 tokens with the same value, then the others) and `Unit ⊕ Others`. The scores are any reals and the
 values are any vectors, with `ATTEND` as the head. The one query's scores are given, so this is
 one head at one position. The merge is **exact** and needs the values to be **equal**. When all the
-scores in the group are equal to `s`, the merged score is `s + log(count)`, which is the
-statement of F1 (`repeated_token_gives_the_output_of_one_copy_with_log_added`); this page is
-that statement for scores that may differ.
+scores in the group are equal to `s`, the merged score is `s + log(count)` (arithmetic, not a
+separate theorem here), which is the statement of F1
+(`repeated_token_gives_the_output_of_one_copy_with_log_added`); this page is that statement for
+scores that may differ.
 
 **What is not shown.**
 - **Similar is not equal.** Merging tokens whose values are only close is an approximation, and
@@ -116,7 +118,8 @@ summaries.
 `2 ^ b < v ^ n`), `confused_contexts_with_different_answers_cannot_both_be_answered`, and
 `at_most_one_context_per_summary_can_be_recovered`.
 
-**What the Lean says exactly.** The tokens and summaries are finite types. The counts are `Fintype.card`.
+**What the Lean says exactly.** The tokens and summaries are finite types. The counts are `Fintype.card`. The recovery count
+holds for any finite set of contexts, not only the fixed-length ones.
 The pigeonhole statement says **there are** two contexts, not which; nothing is said of how many
 pairs, or how likely a random pair is to collide.
 
@@ -164,8 +167,8 @@ No gate can be 0, because the product is positive.
 
 For a constant gate `g`, remembering is `g^n >= threshold`, so, taking the `n`-th root,
 `g >= threshold^(1/n)`. This is **exact**: the gate `threshold^(1/n)` gives exactly
-`threshold` after `n` steps, so no smaller gate remembers, and no bound on the gate stronger than
-this one can hold for every `n`.
+`threshold` after `n` steps, so no smaller gate remembers, and the bound cannot be improved for
+any `n`.
 
 "About `1/n`" means: with `L = log(1/threshold)` (at least 0 for a threshold at most 1),
 the smallest possible shortfall `1 - threshold^(1/n)` lies between
@@ -177,7 +180,8 @@ two differ by the factor `1 + L/n`, which tends to 1 as `n` grows, so for `n` mu
 `L` the shortfall needed is `L/n` up to a small relative error. Nothing in the Lean says "about"
 without these two numbers.
 
-**Lean:** `remembering_a_difference_bounds_the_total_gate_shortfall` (any gates),
+**Lean:** `REMEMBERS_A_FRACTION` (the property), `remembering_a_difference_bounds_the_total_gate_shortfall`
+(any gates),
 `a_constant_gate_must_be_within_log_over_step_count_of_one`,
 `a_constant_gate_must_be_at_least_the_root_of_the_threshold`,
 `the_root_gate_remembers_exactly_the_threshold`,
@@ -200,10 +204,10 @@ the difference between two memories.
   time-invariant), which is the constant-gate case; it is not gated. A model with many state
   numbers gets one bound for each.
 - **Chrono initialisation** (Tallec and Ollivier, ICLR 2018, arXiv:1804.11188, row 22) sets the
-  forget bias to `log u` with `u` drawn uniformly from `1 .. T_max - 1`, where `T_max` is the
+  forget bias to `log u` with `u` drawn uniformly from `1 .. Tmax - 1`, where Tmax is the
   expected range of long-term dependencies (the experiments take it equal to the sequence length,
   but it is not defined as that). Since `sigmoid(log u) = u/(1+u)`, the gate is `1 - 1/(1+u)`, so
-  its shortfall lies between `1/T_max` and `1/2`. That the smallest shortfall is of the order `1/T_max`
+  its shortfall lies between `1/Tmax` and `1/2`. That the smallest shortfall is of the order `1/Tmax`
   agrees with the scale of the bound above, **argued** (arithmetic, not in the Lean). The paper's
   reason for the initialisation is invariance to time warping, not this bound, and nothing here
   proves its method works.
@@ -243,10 +247,11 @@ positions 4 to 9, two layers read 0 to 9 (checked for all `S <= 5`, `n <= 4`, `q
 direct computation, as well as proved).
 
 **Why.** One layer reads from the start of the previous segment. If a position is reached after
-`n` layers, a layer reads a position `r` that reaches it after `n - 1` layers; `r` is in the query's
-segment or the one before, so it is at most one segment further back than the query. Conversely,
-a position `n + 1` segments back is reached by first taking `r` at the start of the previous segment
-(which is read) and then `n` segments back from `r`. By induction on the number of layers.
+`n` layers, the last layer reads a position `r` (or the query itself) that reaches it after
+`n - 1` layers; `r` is in the query's segment or the one before, so the position is at most one
+segment further back than `r` is. Conversely, a position exactly `n` segments back is reached by
+first taking `r` at the start of the previous segment (which is read) and then going `n - 1`
+segments back from `r`. By induction on the number of layers.
 
 **Lean:** `GET_SEGMENT_NUMBER`, `GET_CARRIED_CACHE_PATTERN`,
 `position_is_read_when_it_is_earlier_and_at_most_one_segment_back` (one layer),
