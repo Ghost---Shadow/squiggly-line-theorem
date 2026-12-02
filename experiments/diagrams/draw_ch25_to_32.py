@@ -422,17 +422,18 @@ def draw_distance_field():
     assert abs(np.linalg.norm(np.array([-3.0, 1.0])) - root10) < 1e-12                  # while the height difference y - 3x has gradient length sqrt 10
     assert abs(np.linalg.norm(point_above + walk * gradient * -1 - nearest_above)) < 1e-12 or abs(np.linalg.norm(point_above - walk * gradient - nearest_above)) < 1e-12
 
-    figure, axes = plt.subplots(1, 2, figsize=(12, 5.6), constrained_layout=True, gridspec_kw={"width_ratios": [1.25, 1]})
+    figure, axes = plt.subplots(1, 2, figsize=(13, 5.8), constrained_layout=True, gridspec_kw={"width_ratios": [1.5, 1]})
     axis = axes[0]
-    xg, yg = np.meshgrid(np.linspace(-0.45, 1.35, 400), np.linspace(-0.45, 1.35, 400))
+    xg, yg = np.meshgrid(np.linspace(-0.9, 1.5, 500), np.linspace(-0.45, 1.35, 400))
     field = signed(xg, yg)
     levels = np.arange(-1.5, 1.51, 0.25)
-    axis.contourf(xg, yg, field, levels=np.linspace(-1.5, 1.5, 25), cmap="RdBu_r", alpha=0.35)
+    axis.contourf(xg, yg, field, levels=np.linspace(-1.5, 1.5, 25), cmap="RdBu", alpha=0.35)
     contours = axis.contour(xg, yg, field, levels=levels, colors="grey", linewidths=0.7)
     axis.clabel(contours, levels=[-1.0, -0.5, 0.5, 1.0], fmt="%g", fontsize=8)
     line_x = np.array([-0.15, 0.45])
     axis.plot(line_x, 3 * line_x, color="black", lw=2.5)
-    axis.text(0.43, 1.2, "the line y = 3x\n(field 0)", fontsize=9.5, ha="left", va="top")
+    note = dict(bbox=dict(boxstyle="round", fc="white", ec="none", alpha=0.85))
+    axis.text(-0.2, -0.38, "the line y = 3x (field 0)", fontsize=9.5, ha="right", **note)
     axis.add_patch(Circle(tuple(point_above), walk, fill=False, ec=GREEN, lw=1.8, ls="--"))
     axis.add_patch(Circle(tuple(point_above), 1.0, fill=False, ec=RED, lw=1.5, ls=":"))
     axis.plot(*point_above, "o", color=BLUE, ms=9, zorder=5)
@@ -442,18 +443,17 @@ def draw_distance_field():
     axis.plot(*foot_below, "o", color="black", ms=6, zorder=5)
     axis.plot([point_below[0], foot_below[0]], [point_below[1], foot_below[1]], color=PURPLE, lw=2)
     axis.plot([point_above[0], nearest_above[0]], [point_above[1], nearest_above[1]], color=BLUE, lw=2)
-    axis.text(-0.42, 1.0, "(0, 1): field +0.316\nnearest point (0.3, 0.9)", fontsize=9.5, color=BLUE, va="top", ha="left")
-    axis.text(0.55, 0.0, "(1, 0): field −0.949", fontsize=9.5, color=PURPLE, ha="left", va="bottom")
-    axis.annotate("half way (0.15, 0.95): field 0.158", half, (0.28, 0.67), fontsize=9.5, color=ORANGE, arrowprops=dict(arrowstyle="->", color=ORANGE))
-    axis.text(0.65, 1.26, "green dashed circle: the safe step 0.316\nred dotted circle: a step of the height, 1,\ncould overshoot", fontsize=9, ha="left", va="top")
-    for gx, gy in [(0.55, 0.3), (0.7, 0.75), (0.25, -0.22), (-0.3, 0.3), (0.95, 0.5), (0.1, 0.65)]:
+    axis.text(-0.87, 1.3, "(0, 1): field +0.316\nnearest point (0.3, 0.9)", fontsize=9.5, color=BLUE, va="top", ha="left", **note)
+    axis.text(1.0, -0.08, "(1, 0): field −0.949", fontsize=9.5, color=PURPLE, ha="center", va="top", **note)
+    axis.annotate("half way (0.15, 0.95):\nfield 0.158", half, (-0.87, 0.62), fontsize=9.5, color=ORANGE, va="center", arrowprops=dict(arrowstyle="->", color=ORANGE), **note)
+    for gx, gy in [(0.45, 0.05), (0.9, 0.55), (1.15, 0.0), (-0.5, 0.15), (0.75, 1.1)]:
         start = np.array([gx, gy])
         arrow(axis, start, start + 0.3 * gradient, color="black", lw=1.3)
-    axis.text(-0.42, -0.4, "arrows: the gradient of the field, always length 1 (drawn at 0.3 of its size)", fontsize=9, ha="left")
-    axis.set_xlim(-0.45, 1.35)
+    axis.set_xlim(-0.9, 1.5)
     axis.set_ylim(-0.45, 1.35)
     axis.set_aspect("equal")
-    axis.set_xlabel("input")
+    axis.set_xlabel("input\ngreen dashed circle: the safe step 0.316; red dotted circle: a step as long as the height, 1, could overshoot\n"
+                    "black arrows: the gradient of the field, always length 1 (drawn at 0.3 of its size)", fontsize=9)
     axis.set_ylabel("output")
     axis.set_title("1. The signed distance field of y = 3x\n(blue above the line, red below)", fontsize=10.5)
 
@@ -507,29 +507,29 @@ def draw_gain():
     figure = plt.figure(figsize=(11.5, 8.0), constrained_layout=True)
     grid = figure.add_gridspec(2, 2, height_ratios=[1.35, 1.0])
     axis = figure.add_subplot(grid[0, :])
-    axis.set_xlim(0, 12.3)
+    axis.set_xlim(0, 14.2)
     axis.set_ylim(0, 6.2)
     axis.axis("off")
     depths = [0, 10, 20, 30, 40, 50]
-    xs = np.linspace(1.5, 8.0, 6)
+    xs = np.linspace(1.5, 9.4, 6)
     rows = [(0.9, 4.7, RED, "gain 0.9: dies"), (1.0, 3.1, BLUE, "gain 1: survives"), (1.1, 1.5, GREEN, "gain 1.1: explodes")]
     for gain, y_, color, name in rows:
         axis.text(0.1, y_ + 0.62, name, color=color, fontsize=10.5, fontweight="bold", va="center")
         for depth, x_ in zip(depths, xs):
             value = gain ** depth
             text = f"{value:.3g}" if value < 100 else f"{value:.0f}"
-            box(axis, x_, y_, 0.95, 0.62, text, color, fontsize=10.5)
+            box(axis, x_, y_, 0.9, 0.62, text, color, fontsize=10.5)
             if depth == 0:
                 axis.text(x_, y_ - 0.55, "signal 1", ha="center", fontsize=8.5, color=GREY)
         for x_a, x_b in zip(xs[:-1], xs[1:]):
-            arrow(axis, (x_a + 0.52, y_), (x_b - 0.52, y_), color=color, lw=1.3)
-            axis.text((x_a + x_b) / 2, y_ + 0.3, "× gain¹⁰", ha="center", fontsize=8.5, color=color)
+            arrow(axis, (x_a + 0.5, y_), (x_b - 0.5, y_), color=color, lw=1.3)
+            axis.text((x_a + x_b) / 2, y_ + 0.22, "× gain¹⁰", ha="center", fontsize=8, color=color)
     for depth, x_ in zip(depths, xs):
         axis.text(x_, 5.75, f"after {depth} layers", ha="center", fontsize=9.5)
-    axis.text(8.9, 4.7, "proved bound:\n≤ exp(−50 × 0.1) = exp(−5) = 0.0067", fontsize=9.5, va="center", color=RED)
-    axis.text(8.9, 1.5, "proved bound:\n≥ 1 + 50 × 0.1 = 6 (and it is 117)", fontsize=9.5, va="center", color=GREEN)
-    axis.text(8.9, 3.1, "gain¹ is 1 at every depth", fontsize=9.5, va="center", color=BLUE)
-    axis.text(6.1, 0.35, "Ten sigmoid layers in a row: slope at most (1/4)¹⁰ = 1 / 1 048 576.", ha="center", fontsize=10)
+    axis.text(10.5, 4.7, "proved bound:\n≤ exp(−50 × 0.1) = exp(−5) = 0.0067", fontsize=9.5, va="center", color=RED)
+    axis.text(10.5, 1.5, "proved bound:\n≥ 1 + 50 × 0.1 = 6 (and it is 117)", fontsize=9.5, va="center", color=GREEN)
+    axis.text(10.5, 3.1, "gain¹ is 1 at every depth", fontsize=9.5, va="center", color=BLUE)
+    axis.text(7.0, 0.35, "Ten sigmoid layers in a row: slope at most (1/4)¹⁰ = 1 / 1 048 576.", ha="center", fontsize=10)
     axis.set_title("1. One gain per layer, repeated: the size after layers = gain ^ layers (the numbers shown are exact, not measured)", fontsize=10.5)
 
     axis = figure.add_subplot(grid[1, 0])
@@ -538,7 +538,7 @@ def draw_gain():
         kept, mirror = relu(signal) ** 2, relu(-signal) ** 2
         axis.bar(i * 1.5, kept, color=BLUE, width=0.55, label="square the fold keeps" if i == 0 else None)
         axis.bar(i * 1.5, mirror, bottom=kept, color=ORANGE, width=0.55, label="square the mirror image keeps" if i == 0 else None)
-        axis.text(i * 1.5, 9.5, f"{kept} + {mirror} = {signal ** 2}", ha="center", fontsize=10)
+        axis.text(i * 1.5, signal ** 2 + 0.3, f"{kept} + {mirror} = {signal ** 2}", ha="center", fontsize=10)
         axis.text(i * 1.5, -0.3, name, ha="center", va="top", fontsize=10)
         if kept:
             axis.text(i * 1.5, kept / 2, f"keeps {relu(signal)}\nsquare {kept}", ha="center", va="center", fontsize=9, color="white")

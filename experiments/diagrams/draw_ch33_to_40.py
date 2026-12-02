@@ -239,7 +239,7 @@ def draw_landscape():
         axis.plot(*point, "o", color="black", ms=8, zorder=5)
         axis.text(point[0] + offset[0], point[1] + offset[1], label, fontsize=10, ha=ha)
     axis.plot(*half, "o", color=BLUE, ms=11, zorder=6, mfc="white", mew=2)
-    axis.annotate(f"halfway (2.5, 2.5): output {output_half:g}\noff by 0.25 = 6 − hill, hill = {clean(hill)}", half, (2.9, 4.15), fontsize=9.5, ha="center",
+    axis.annotate(f"halfway (2.5, 2.5): output {output_half:g}\noff by 0.25 = 6 − hill, hill = {clean(hill)}", half, (3.3, 4.3), fontsize=9.5, ha="center",
                   color=BLUE, arrowprops=dict(arrowstyle="->", color=BLUE))
     axis.plot(0, 0, "o", color=RED, ms=11, mfc="white", mew=2, zorder=6)
     axis.annotate("halfway to the mirror (0, 0):\noutput 0, whatever the target", (0, 0), (2.7, -2.6), fontsize=9.5, color=RED, ha="center",
@@ -247,7 +247,7 @@ def draw_landscape():
     axis.axhline(0, color="black", lw=0.6)
     axis.axvline(0, color="black", lw=0.6)
     axis.set_xlim(-5, 5)
-    axis.set_ylim(-4.6, 5.0)
+    axis.set_ylim(-4.6, 5.3)
     axis.set_xlabel("first weight")
     axis.set_ylabel("second weight")
     axis.set_title("The hill: two weights multiplied. Two fits of the target 6,\nand the straight lines between them leave the fits", fontsize=10.5)
@@ -292,51 +292,46 @@ def draw_attention():
     assert values.min() <= output <= values.max()                                # in the stretch from 2 to 9
 
     figure = plt.figure(figsize=(11.5, 7.0))
-    grid = figure.add_gridspec(2, 1, height_ratios=[3.1, 1.5], hspace=0.12, left=0.02, right=0.98, top=0.93, bottom=0.12)
+    grid = figure.add_gridspec(2, 1, height_ratios=[2.6, 1.5], hspace=0.05, left=0.02, right=0.98, top=0.93, bottom=0.12)
     axis = figure.add_subplot(grid[0])
     axis.set_xlim(0, 12.6)
     axis.set_ylim(0.2, 5.2)
     axis.axis("off")
-    heads = {0.9: "token", 2.5: "value", 4.6: "score", 7.0: "share", 9.2: "share × value", 11.6: "output"}
+    heads = {0.9: "token", 2.6: "score", 5.7: "share", 7.4: "value", 9.3: "share \u00d7 value", 11.7: "output"}
     for x, text in heads.items():
         axis.text(x, 4.85, text, ha="center", fontsize=10.5, fontweight="bold")
     rows = [3.8, 2.8, 1.8]
     colours = [BLUE, ORANGE, GREEN]
     for index, y in enumerate(rows):
         box(axis, 0.9, y, 1.1, 0.62, f"token {index + 1}", edge=colours[index], colour=colours[index], size=10)
-        box(axis, 2.5, y, 0.9, 0.62, clean(values[index]), edge=colours[index], size=11, weight="bold")
-        box(axis, 4.0, y, 1.0, 0.62, clean(scores[index], 2), edge=GREY, size=10.5)
-        box(axis, 7.0, y, 1.0, 0.62, clean(shares[index]), edge=colours[index], size=11, weight="bold")
-        box(axis, 9.2, y, 1.9, 0.62, f"{clean(shares[index])} × {clean(values[index])} = {clean(shares[index] * values[index])}", edge=colours[index], size=10)
-        arrow(axis, (4.55, y), (5.55, y), colour=GREY)
-        arrow(axis, (6.3, y), (6.45, y), colour=GREY)
-        arrow(axis, (7.55, y), (8.2, y), colour=GREY)
-        arrow(axis, (3.0, y), (8.2, y + 0.0), colour="white", lw=0.1)
-        arrow(axis, (10.2, y), (10.9, 2.8), colour=GREY)
-    # the value feeds the product: a thin arc over the shares
-    for index, y in enumerate(rows):
-        axis.annotate("", xy=(8.7, y + 0.33), xytext=(2.5, y + 0.33),
-                      arrowprops=dict(arrowstyle="->", color=colours[index], lw=0.9, ls=":", connectionstyle="arc3,rad=-0.12"))
-    axis.add_patch(FancyBboxPatch((5.45, 1.35), 0.9, 3.0, boxstyle="round,pad=0.0,rounding_size=0.12", fc="#f2f2f2", ec=BROWN, lw=1.6))
-    axis.text(5.9, 2.85, "softmax", rotation=90, ha="center", va="center", fontsize=11, color=BROWN, fontweight="bold")
-    box(axis, 11.7, 2.8, 1.2, 0.9, f"1 + 1 + 2.25\n= {clean(output)}", edge=RED, colour=RED, size=10.5, weight="bold", lw=2)
-    axis.text(7.0, 1.05, "shares are positive and add to 1", ha="center", fontsize=9.5)
-    axis.text(4.0, 1.05, "scores chosen to give\nthese shares (illustrative)", ha="center", va="center", fontsize=9.5, color=GREY)
+        box(axis, 2.6, y, 1.0, 0.62, clean(scores[index], 2), edge=GREY, size=10.5)
+        box(axis, 5.7, y, 1.0, 0.62, clean(shares[index]), edge=colours[index], size=11, weight="bold")
+        axis.text(6.5, y, "\u00d7", ha="center", va="center", fontsize=13)
+        box(axis, 7.4, y, 0.9, 0.62, clean(values[index]), edge=colours[index], size=11, weight="bold")
+        box(axis, 9.3, y, 1.5, 0.62, f"= {clean(shares[index] * values[index])}", edge=colours[index], size=10.5)
+        arrow(axis, (3.15, y), (3.85, y), colour=GREY)
+        arrow(axis, (4.95, y), (5.15, y), colour=GREY)
+        arrow(axis, (10.1, y), (11.0, 2.8), colour=GREY)
+    axis.add_patch(FancyBboxPatch((3.9, 1.35), 1.0, 3.0, boxstyle="round,pad=0.0,rounding_size=0.12", fc="#f2f2f2", ec=BROWN, lw=1.6))
+    axis.text(4.4, 2.85, "softmax", rotation=90, ha="center", va="center", fontsize=11, color=BROWN, fontweight="bold")
+    box(axis, 11.9, 2.8, 1.3, 0.9, f"1 + 1 + 2.25\n= {clean(output)}", edge=RED, colour=RED, size=10.5, weight="bold", lw=2)
+    axis.text(5.7, 1.2, "shares are positive\nand add to 1", ha="center", va="center", fontsize=9.5)
+    axis.text(2.6, 1.2, "scores chosen to give\nthese shares (illustrative)", ha="center", va="center", fontsize=9.5, color=GREY)
     axis.set_title("One head, one query: scores become shares by a softmax, and the output is the values averaged with those shares", fontsize=11)
 
     line = figure.add_subplot(grid[1])
     line.set_xlim(0.6, 10.4)
-    line.set_ylim(-0.9, 1.1)
+    line.set_ylim(-1.35, 1.1)
     line.axhline(0, color="black", lw=1)
     line.axvspan(values.min(), values.max(), ymin=0.40, ymax=0.62, color=GREY, alpha=0.25)
     for value, colour, name in zip(values, colours, ("token 1", "token 2", "token 3")):
         line.plot([value], [0], "o", color=colour, ms=11, zorder=4)
         line.text(value, 0.55, f"{name}: {clean(value)}", ha="center", color=colour, fontsize=9.5)
     line.plot([output], [0], "D", color=RED, ms=12, zorder=5)
-    line.text(output, -0.5, f"output {clean(output)}", ha="center", color=RED, fontsize=10, fontweight="bold")
+    line.text(output, -0.65, f"output {clean(output)}", ha="center", color=RED, fontsize=10, fontweight="bold")
     line.plot([5], [0], "x", color="black", ms=9, mew=2, zorder=5)
-    line.text(5.6, -0.5, "equal scores: the plain average, 5", ha="left", fontsize=9.5)
-    line.text(10.3, 0.62, "grey: the stretch from 2 to 9\nthe output never leaves it", ha="right", fontsize=9.5, va="center")
+    line.text(5.6, -0.65, "equal scores: the plain average, 5", ha="left", fontsize=9.5)
+    line.text(10.3, -1.0, "grey: the stretch from 2 to 9, the output never leaves it", ha="right", fontsize=9.5, va="center")
     line.set_yticks([])
     line.spines["left"].set_visible(False)
     line.set_xlabel("value")
@@ -392,8 +387,7 @@ def draw_ensemble():
     line.text(average, -0.35, "average 11\n(shares 0.5, 0.5)", ha="center", va="top", color=RED, fontsize=10)
     for value in predictions:
         line.annotate("", (average, 0.85), (value, 0.85), arrowprops=dict(arrowstyle="<->", color=PURPLE))
-    line.text(9.5, 1.03, "spread: 3 and 3", color=PURPLE, ha="center", fontsize=9.5)
-    line.text(12.5, 1.03, "(distances from the average)", color=PURPLE, ha="center", fontsize=9)
+    line.text(11, 1.05, "spread: each model is 3 from the average", color=PURPLE, ha="center", fontsize=9.5)
     line.set_yticks([])
     line.spines["left"].set_visible(False)
     line.set_xlabel("prediction")
@@ -416,24 +410,22 @@ def draw_ensemble():
 
     denoiser = figure.add_subplot(grid[:, 1])
     denoiser.set_xlim(-1.0, 5.2)
-    denoiser.set_ylim(-0.4, 6.0)
+    denoiser.set_ylim(-0.7, 6.1)
     denoiser.axis("off")
-    for y, noise, share, out, scores in ((4.6, 1, share_1, out_1, scores_1), (1.7, 10, share_10, out_10, scores_10)):
+    for y, noise, share, out, scores in ((4.3, 1, share_1, out_1, scores_1), (1.1, 10, share_10, out_10, scores_10)):
+        denoiser.text(-0.9, y + 1.55, f"noise_level {noise}", fontsize=10.5, fontweight="bold", va="center")
         denoiser.plot([-0.5, 4.5], [y, y], color="black", lw=1)
         for tick in (0, 1, 2, 3, 4):
             denoiser.plot([tick, tick], [y - 0.06, y + 0.06], color="black", lw=1)
-            denoiser.text(tick, y - 0.28, str(tick), ha="center", fontsize=8.5, color=GREY)
-        for example, s, sc in zip(examples, share, scores):
+        for example, s_, sc in zip(examples, share, scores):
             denoiser.plot([example], [y], "s", color=BLUE, ms=12, zorder=4)
-            denoiser.text(example, y + 0.5, f"example {int(example)}\nscore {clean(sc, 3)}\nshare {s:.3f}", ha="center", fontsize=9, color=BLUE, va="bottom")
+            denoiser.text(example, y + 0.3, f"example {int(example)}\nscore {clean(sc, 3)}\nshare {s_:.3f}", ha="center", fontsize=9, color=BLUE, va="bottom")
         denoiser.plot([noisy], [y], "o", color=ORANGE, ms=10, zorder=5, mfc="white", mew=2)
-        denoiser.text(noisy + 0.05, y - 0.68, "noisy input 1", color=ORANGE, fontsize=9.5, ha="center")
+        denoiser.text(noisy, y - 0.3, "noisy input 1", color=ORANGE, fontsize=9.5, ha="center", va="top")
         denoiser.plot([out], [y], "D", color=RED, ms=11, zorder=6)
-        denoiser.text(out + 0.2 if out < 1 else out + 0.05, y + (-1.12 if out < 1 else -0.68), f"output {out:.2f}", color=RED, fontsize=10, fontweight="bold",
-                      ha="left" if out < 1 else "center")
-        denoiser.text(-0.9, y + 0.95, f"noise_level {noise}", fontsize=10.5, fontweight="bold", va="bottom")
-    denoiser.text(2.0, 0.35, "noise_level 10: shares near 0.5 and 0.5, output near\nthe plain average of the examples, 2", ha="center", fontsize=9.5)
-    denoiser.text(2.0, 3.05, "noise_level 1: nearly the nearest example", ha="center", fontsize=9.5)
+        denoiser.text(out, y - 0.78, f"output {out:.2f}", color=RED, fontsize=10, fontweight="bold", ha="left" if out < 1 else "center", va="top")
+    denoiser.text(4.5, 3.25, "nearly the nearest example", ha="right", fontsize=9.5)
+    denoiser.text(2.0, -0.35, "shares near 0.5 and 0.5: output near the plain average, 2", ha="center", fontsize=9.5)
     denoiser.set_title("The ideal denoiser: an attention head over the training examples", fontsize=10.5)
     figure.suptitle("Averages by hand: an ensemble of two models, and the denoiser (schematic of the chapter's numbers)", fontsize=11.5)
     save(figure, "37-diagram-ensemble-and-denoiser.png")
@@ -501,16 +493,16 @@ def draw_mixing():
     axis.set_xticklabels(["start", "1 layer", "2 layers", "3 layers"])
     axis.set_ylim(-0.7, 11.6)
     axis.set_ylabel("node value")
-    axis.legend(loc="center right", fontsize=9)
+    axis.legend(loc="upper right", fontsize=9)
     axis.set_title("Grey: the most two nodes may differ,\n10 × 0.4 per layer = 10, 4, 1.6, 0.64", fontsize=10)
 
     axis = axes[2]
     steps = np.arange(11)
     axis.stackplot(steps, signal, noise, colors=[BLUE, ORANGE], alpha=0.85, labels=["share of the signal", "share of the noise"])
-    axis.text(5, 0.28, "signal  0.9 per step", color="white", ha="center", fontsize=10, fontweight="bold")
-    axis.text(5, 0.86, "noise", color="black", ha="center", fontsize=10)
+    axis.text(2.0, 0.2, "signal", color="white", ha="center", fontsize=10, fontweight="bold")
+    axis.text(2.0, 0.9, "noise", color="black", ha="center", fontsize=10)
     axis.plot([10], [signal[10]], "o", color="black", ms=7)
-    axis.annotate(f"after 10 steps: signal 0.9¹⁰ = {signal[10]:.2f},\nnoise {noise[10]:.2f}", (10, signal[10]), (4.1, 0.58), fontsize=9.5,
+    axis.annotate(f"after 10 steps: signal 0.9¹⁰ = {signal[10]:.2f},\nnoise {noise[10]:.2f}", (10, signal[10]), (3.4, 0.08), fontsize=9.5, va="bottom",
                   arrowprops=dict(arrowstyle="->"), bbox=dict(boxstyle="round", fc="white", ec=GREY))
     axis.set_xlim(0, 10)
     axis.set_ylim(0, 1)

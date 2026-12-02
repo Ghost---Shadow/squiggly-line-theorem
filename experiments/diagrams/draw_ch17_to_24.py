@@ -352,18 +352,18 @@ def draw_decay_tug():
     axis.plot(weights, np.clip(feature * (label - feature * weights), 0, None), color=BLUE, lw=2.6, label="pull of the data: feature × error left = 2 × (10 − 2 × weight)")
     axis.plot(weights, decay * weights, color=ORANGE, lw=2.6, label="pull of the penalty: decay_strength × (weight − start) = 1 × weight")
     axis.plot([weight_resting], [4.0], "o", color="black", ms=11, zorder=5)
-    axis.annotate("resting point: weight 4\nboth pulls are 4, they balance\nerror left 2, which is 0.2 of 10", (4.0, 4.0), (4.25, 9.0), fontsize=9.5,
+    axis.annotate("resting point: weight 4\nboth pulls are 4, they balance\nerror left 2, which is 0.2 of 10", (4.0, 4.0), (2.3, 13.5), fontsize=9.5,
                   arrowprops=dict(arrowstyle="->", color="black"))
     axis.plot([0], [20], "o", color=BLUE, ms=9)
-    axis.text(0.12, 19.2, "start, weight 0: the data pulls with 2 × 10 = 20,\nthe penalty with 0", fontsize=9.3, color=BLUE, va="top")
+    axis.text(0.3, 20.4, "start, weight 0: the data pulls with 2 × 10 = 20,\nthe penalty with 0", fontsize=9.3, color=BLUE, va="center")
     axis.plot([5.0], [0.0], "o", color=GREEN, ms=9, zorder=4)
-    axis.annotate("with no decay the weight 5 fits\nthe label exactly (error 0)", (5.0, 0.0), (3.3, 1.2), fontsize=9.3, color=GREEN,
+    axis.annotate("with no decay the\nweight 5 fits the label\nexactly (error 0)", (5.0, 0.0), (5.55, 7.5), fontsize=9.3, color=GREEN, ha="right",
                   arrowprops=dict(arrowstyle="->", color=GREEN))
     axis.set_xlim(0, 5.6)
-    axis.set_ylim(0, 21.5)
+    axis.set_ylim(0, 27.5)
     axis.set_xlabel("weight (the label is 10, the feature is 2, the kernel strength is 2 × 2 = 4)")
     axis.set_ylabel("size of the pull")
-    axis.legend(loc="center left", fontsize=9, bbox_to_anchor=(0.0, 0.62), frameon=False)
+    axis.legend(loc="upper left", fontsize=9, frameon=False)
     axis.set_title("Weight decay is a tug of war: the weight rests where the two pulls are equal", fontsize=10.5)
 
     axis = figure.add_subplot(grid_spec[0, 1])
@@ -373,13 +373,13 @@ def draw_decay_tug():
     axis.plot([4], [0], "o", color="black", ms=12, zorder=5)
     arrow(axis, (4.0, 0.0), (4.0 + 4 * 0.25, 0.0), BLUE, lw=4.0, mutation=20)
     arrow(axis, (4.0, 0.0), (4.0 - 4 * 0.25, 0.0), ORANGE, lw=4.0, mutation=20)
-    axis.text(4.5, 0.18, "data pulls on\nthe weight: 2 × 2 = 4", color=BLUE, ha="center", va="bottom", fontsize=9.3)
-    axis.text(3.5, 0.18, "penalty pulls back:\n1 × 4 = 4", color=ORANGE, ha="center", va="bottom", fontsize=9.3)
+    axis.text(5.3, 0.18, "data pulls on\nthe weight: 2 × 2 = 4", color=BLUE, ha="center", va="bottom", fontsize=9.3)
+    axis.text(2.9, 0.18, "penalty pulls back:\n1 × 4 = 4", color=ORANGE, ha="center", va="bottom", fontsize=9.3)
     axis.text(0.0, -0.17, "start 0", ha="center", va="top", fontsize=9.3)
     axis.text(4.0, -0.17, "weight 4", ha="center", va="top", fontsize=9.3)
     axis.text(2.0, 0.55, "equal and opposite: with learning_rate 0.1 one step is\n4 + 0.1 × 4 − 0.1 × 1 × 4 = 4, the weight does not move", ha="center", fontsize=9.3,
               bbox=dict(boxstyle="round", fc="white", ec=GREY))
-    axis.set_xlim(-0.4, 5.6)
+    axis.set_xlim(-0.4, 6.6)
     axis.set_ylim(-0.5, 1.25)
     axis.axis("off")
     axis.set_title("At the resting point (arrows drawn a quarter of their size)", fontsize=10.5)
@@ -434,37 +434,42 @@ def draw_dropout_masks():
     same(nine_tenths_variance, 1 / 9)
     same(nine_tenths_variance * 10, 10 / 9)
 
-    figure, axis = plt.subplots(figsize=(11.5, 6.4), constrained_layout=True)
+    figure, axis = plt.subplots(figsize=(11.5, 7.0), constrained_layout=True)
     groups = [("no dropout\nmasks 1, 1", (1, 1))] + [(f"masks {a}, {b}", (a, b)) for a, b in outcomes]
+    colours = (BLUE, ORANGE)
     for position, (name, masks) in enumerate(groups):
         bottom = 0.0
-        for feature_index, colour in enumerate((BLUE, ORANGE)):
+        for feature_index in range(2):
             piece = masks[feature_index] * shares[feature_index]
             if piece > 0:
-                axis.bar(position, piece, 0.5, bottom=bottom, color=colour, ec="white")
+                axis.bar(position, piece, 0.5, bottom=bottom, color=colours[feature_index], ec="white")
                 axis.text(position, bottom + piece / 2, f"{masks[feature_index]} × {shares[feature_index]:g} = {piece:g}", ha="center", va="center",
                           color="white", fontsize=9.5, fontweight="bold")
-            else:
-                axis.bar(position, shares[feature_index], 0.5, bottom=bottom, fill=False, ec=colour, ls="--", lw=1.3)
-                axis.text(position, bottom + shares[feature_index] / 2, f"feature {feature_index + 1}\nswitched off", ha="center", va="center",
-                          color=colour, fontsize=8.5)
-            bottom += max(piece, 0.0) if piece > 0 else 0.0
+                bottom += piece
+            row = -0.9 - 0.9 * feature_index
+            kept = masks[feature_index] > 0
+            axis.plot(position, row, "o", ms=13, mfc=colours[feature_index] if kept else "white", mec=colours[feature_index], mew=1.6, clip_on=False)
+            axis.text(position + 0.2, row, f"mask {masks[feature_index]}", va="center", fontsize=9, color=colours[feature_index], clip_on=False)
         answer = float(np.dot(masks, shares))
         error = (label - answer) ** 2
         axis.text(position, max(answer, 4.0) + 0.45, f"answer {answer:g}\nsquared error {error:g}", ha="center", va="bottom", fontsize=9.8)
-        axis.text(position, -0.55, name, ha="center", va="top", fontsize=9.8)
+        axis.text(position, -2.9, name, ha="center", va="top", fontsize=9.8)
+    axis.text(-0.55, -0.9, "feature 1 (share 3)", ha="right", va="center", fontsize=9, color=BLUE, clip_on=False)
+    axis.text(-0.55, -1.8, "feature 2 (share 1)", ha="right", va="center", fontsize=9, color=ORANGE, clip_on=False)
     axis.axhline(label, color=RED, ls="--", lw=1.5)
-    axis.text(4.45, label + 0.1, "label 4", color=RED, fontsize=9.5, ha="right", va="bottom")
-    axis.set_xlim(-0.6, 4.6)
+    axis.text(5.15, label + 0.1, "label 4", color=RED, fontsize=9.5, ha="right", va="bottom")
+    axis.set_xlim(-0.6, 5.2)
     axis.set_ylim(0, 11.6)
     axis.set_xticks([])
+    axis.set_yticks(range(0, 11, 2))
     axis.set_ylabel("the answer: the sum of the two shares, each multiplied by its mask")
     axis.spines["bottom"].set_visible(False)
-    axis.text(2.0, 10.9, "Each feature is kept with probability 1/2, so its mask is 0 or 2 with equal chance: mean 1, variance 1 (the four outcomes are equally likely)",
+    axis.text(2.3, 10.9, "Each feature is kept with probability 1/2, so its mask is 0 or 2 with equal chance: mean 1, variance 1 (the four outcomes are equally likely)",
               ha="center", fontsize=9.6)
-    axis.text(2.0, -1.7, "mean squared error = (16 + 4 + 4 + 16) / 4 = 10  =  plain error 0 + mask variance 1 × (3² + 1²) = 10\n"
+    figure.get_layout_engine().set(rect=(0, 0.1, 1, 0.9))
+    figure.text(0.5, 0.01, "mean squared error = (16 + 4 + 4 + 16) / 4 = 10  =  plain error 0 + mask variance 1 × (3² + 1²) = 10\n"
               "(with keep probability 9/10 the variance is 1/9 and the penalty is 10/9)",
-              ha="center", va="top", fontsize=10, bbox=dict(boxstyle="round", fc="white", ec=GREY), transform=axis.transData)
+                ha="center", va="bottom", fontsize=10, bbox=dict(boxstyle="round", fc="white", ec=GREY))
     axis.set_title("Chapter 21 schematic: dropout is a random mask on each share; the average of the damage is the penalty", fontsize=11.5)
     save(figure, "21-diagram-dropout-masks.png")
 
@@ -514,18 +519,16 @@ def draw_batches_steps_budget():
     arrow(axis, (0.0, 2.0), (0.1, 2.0), BLUE, lw=3)
     arrow(axis, (0.1, 2.0), (0.39, 2.0), ORANGE, lw=3)
     arrow(axis, (0.0, 0.8), (0.4, 0.8), PURPLE, lw=3)
-    axis.text(0.05, 2.12, "batch one: residual 1,\nmove 0.1 × 1 = 0.1", ha="center", va="bottom", fontsize=9, color=BLUE)
-    axis.text(0.25, 2.12, "batch two: residual 3 − 0.1 = 2.9,\nmove 0.1 × 2.9 = 0.29", ha="center", va="bottom", fontsize=9, color=ORANGE)
+    axis.text(0.05, 1.88, "batch one: residual 1,\nmove 0.1 × 1 = 0.1", ha="center", va="top", fontsize=9, color=BLUE)
+    axis.text(0.245, 2.12, "batch two: residual 3 − 0.1 = 2.9,\nmove 0.1 × 2.9 = 0.29", ha="center", va="bottom", fontsize=9, color=ORANGE)
     axis.text(0.2, 0.92, "one big step on both: 0.1 × (1 + 3) = 0.4", ha="center", va="bottom", fontsize=9, color=PURPLE)
-    axis.text(0.0, 2.0, "start 0", ha="center", va="top", fontsize=9, color="black")
-    axis.text(0.1, 1.88, "0.1", ha="center", va="top", fontsize=9, color="black")
     axis.plot([0.39, 0.39], [0.6, 2.0], color=ORANGE, ls=":", lw=1.3)
     axis.plot([0.40, 0.40], [0.6, 2.0], color=PURPLE, ls=":", lw=1.3)
     axis.annotate("", (0.40, 1.4), (0.39, 1.4), arrowprops=dict(arrowstyle="<->", color="black"))
     axis.text(0.405, 1.42, "gap 0.01 = 0.1² × 1 × 1 × 1:\nlearning rate squared times\nthe cross term, the second\nbatch's view of the first step", fontsize=8.8, ha="left", va="bottom")
     axis.text(0.39, 0.5, "0.39", ha="right", va="top", fontsize=9, color=ORANGE)
     axis.text(0.40, 0.5, "0.4", ha="left", va="top", fontsize=9, color=PURPLE)
-    axis.set_xlim(-0.03, 0.62)
+    axis.set_xlim(-0.08, 0.62)
     axis.set_ylim(0.2, 3.0)
     axis.set_yticks([])
     axis.set_xlabel("weight")
