@@ -349,7 +349,9 @@ For a line `f(x) = a x + b`, `heat_t f = f` and `V = a² σ²`, so the identity 
 heated curve differs from `f` (statement 3) and the charge is a variance, at most the line value
 with the slope replaced by the Lipschitz constant. *Status: argued.*
 
-**Statement (any convex loss).** For every loss `ℓ(·, y)` that is convex in the prediction,
+**Statement (any convex loss).** For every loss `ℓ(·, y)` that is convex in the prediction, and
+for which `f(x + ξ)` and `ℓ(f(x + ξ), y)` are integrable under the noise (Jensen's inequality needs
+both averages to exist),
 
     E_ξ [ ℓ(f(x + ξ), y) ]  ≥  ℓ(heat_t f (x), y).
 
