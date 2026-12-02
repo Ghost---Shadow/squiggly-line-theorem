@@ -3,7 +3,7 @@
 This page is written by `python scripts/find_theorem.py index --write`. Do not edit it by
 hand. `python scripts/find_theorem.py index --check` fails when it is out of date.
 
-It lists 624 theorems and 211 definitions of the Lean library.
+It lists 624 theorems and 213 definitions of the Lean library.
 
 ## How to look something up
 
@@ -63,6 +63,7 @@ its doc comment says first, and the file (under `lean/SquigglyLine/`).
 - `AVERAGE_OVER_MOVES`: A model averaged over a group of moves of the input. `Supporting/NewInputs/Mixing.lean`
 - `BitString`: A string of bits. `Connections/ParityZigzag.lean`
 - `BLEND`: The average of the predictions `predictions` with shares `shares`. `Supporting/NewInputs/Averaging.lean`
+- `CirclePoint`: A point on the circle of circumference `2 * PI`: an angle, taken ... `Theorem/EggCarton.lean`
 - `ClassArrows`: One arrow for each class. `Supporting/NetworkShape/NeuralCollapse.lean`
 - `CLIP`: Clip a gradient to length at most `limit`, keeping its direction. `Supporting/Training/StepRules.lean`
 - `ComplexLight`: Light with a phase: an across part and an up part, each a complex ... `Networks/TrainedPlate.lean`
@@ -230,6 +231,7 @@ its doc comment says first, and the file (under `lean/SquigglyLine/`).
 - `SlopeLimit`: The steepest a model is allowed to be: a number that is not negative. `Theorem/Sandwich.lean`
 - `SQUIGGLY_LINE_CONJECTURE_HOLDS`: The squiggly line conjecture: more parameters, smaller expected ... `Theorem/Conjecture.lean`
 - `STARTS_CLOSER`: A bigger model has a strictly smaller expected cost at initialisation. `Theorem/Conjecture.lean`
+- `SurfaceInput`: A point of the plane: the pair of inputs `(across, up)`. `Theorem/EggCarton.lean`
 - `TAKE_ADAM_STEP`: One coordinate of an Adam step with no memory of earlier steps: the ... `Supporting/Training/StepRules.lean`
 - `TAKE_ADAM_STEP_WITH_L2`: Adam with the decay inside the loss: the pull `decay * weight` toward ... `Supporting/Training/AdamW.lean`
 - `TAKE_ADAMW_STEP`: AdamW: Adam's step on the gradient alone, then the decay, not ... `Supporting/Training/AdamW.lean`
