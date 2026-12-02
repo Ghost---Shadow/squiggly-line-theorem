@@ -145,7 +145,7 @@ polynomial swing much wider than a degree-2 one).
 Run `scripts/audit_legacy_metrics.py` to reproduce all three.
 
 **The core metric was not a distance.** `utils.measure_coverage`, used by
-`experiments/scripts_moved/coverage_measure.ipynb` and `more_effects.py`, computes `abs(yi - np.sum(pattern))`
+`experiments/scripts_moved/coverage_measure.ipynb` and `experiments/scripts_moved/more_effects.ipynb`, computes `abs(yi - np.sum(pattern))`
 where `pattern` is the boolean activation vector. `np.sum(pattern)` is the *count
 of active neurons*, roughly width/2. Measured output: 4.9 at width 10 rising to
 80.1 at width 160. It increases linearly with width — the opposite of the
@@ -194,7 +194,7 @@ theorem true is not the metric that training minimizes.
 - **Saturation scaling — tested, prediction rejected.** The claim was that
   saturation sets in once the wavelength `2/w` drops below the mean inter-point
   spacing `2/n`, so the knee should sit at `w* ∝ n` (slope 1.0 of `log w*` on
-  `log n`). `scripts/saturation_scaling.py` sweeps `n ∈ {10, 30, 100, 300, 1000}`
+  `log n`). `experiments/scripts_moved/saturation_scaling.ipynb` sweeps `n ∈ {10, 30, 100, 300, 1000}`
   × 25 frequencies in `[1, 1000]`, 30 000 points per `n`, and locates the knee
   with two criteria fixed in advance and applied identically to every curve:
 
@@ -241,7 +241,7 @@ theorem true is not the metric that training minimizes.
   must travel from initialization — rather than initial loss? That is a different
   and still-open question, and closer to what the lottery-ticket literature is
   actually about.
-- The quantum appendix (`scripts/quantum.py`) is
+- The quantum appendix (`experiments/scripts_moved/quantum.ipynb`) is
   probably circular: for a 1-D box `E ∝ n²`, so `nodes ∝ √E` follows from the
   spectrum by change of variables, and "coverage ∝ √E" follows from that. Worth
   checking before it is repeated anywhere.
@@ -297,5 +297,5 @@ start. G is true. P is false for width and weak for depth. L is false.
 ---
 
 *Experiments: `scripts/frequency_isolation.py` (≈10 s),
-`scripts/saturation_scaling.py` (≈4 min), `scripts/audit_legacy_metrics.py`.
+`experiments/scripts_moved/saturation_scaling.ipynb` (≈4 min), `scripts/audit_legacy_metrics.py`.
 The first two share `scripts/curves.py` and need numpy + scipy.*

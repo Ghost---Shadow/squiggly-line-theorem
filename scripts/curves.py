@@ -2,7 +2,7 @@
 curves.py
 
 Shared geometry for the sine-curve coverage experiments
-(frequency_isolation.py, saturation_scaling.py).
+(frequency_isolation, and experiments/scripts_moved/saturation_scaling.ipynb).
 
 Curves are f(x) = A * sqrt(2) * sin(w * pi * x + phi) on x in [-1, 1].
 Data points are uniform on [-1, 1]^2.
