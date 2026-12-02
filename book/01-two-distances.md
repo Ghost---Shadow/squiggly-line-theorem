@@ -92,7 +92,7 @@ eight times narrower and no move is longer than `π / 8`, about `0.39`.
 ![Diagram of the warp example, a schematic and not a measurement. Top: the curve sin(x) and the target 0.5 as a dashed line. At input 0 the model says 0 and the moved input is 0.5236; at input 2 the model says 0.909 and the moved input is 2.618, a move of 0.618. Bottom: the curve sin(8x) with the same two inputs, where the moves are 0.065 and 0.102, inside the shaded reach of π / 8.](figures/01-diagram-warp.png)
 
 *Diagram of the example above, drawn from its numbers by
-`experiments/diagrams/draw_ch01_to_08.py`; it is a schematic. Look
+`experiments/diagrams/diagrams_ch01_to_08.ipynb`; it is a schematic. Look
 at the black segments along the dashed target: each is the move of one input
 to a place where the model already says 0.5. In the top panel they are 0.5236
 and 0.618, well inside π. In the bottom panel the waves are eight times

@@ -43,7 +43,7 @@ chapter lacks any of the four is also an item.
 <!-- burndown:start -->
 ![Burn-down chart: items still to do against the date, with the straight line to zero](docs/burndown.svg)
 
-**ETA 2026-12-21.** 298.0 items are left. The pace so far is 112 items per working day (225 items ticked on 2 working days), and the project is worked on 1 day a week, so that is 2.6 more working days. That is a short history, and the items are not of equal size, so treat it as a guess, not a promise. 6 more items were ticked in overtime, outside the working day. They lower the items left and are not counted in the pace. As of 2026-12-02. The blue line is read from git (every commit that changed this list); the dashed line is the straight line to zero at that pace. When items are added to the list the blue line goes up; such a step is not counted in the pace.
+**ETA 2026-12-20.** 293.0 items are left. The pace so far is 115 items per working day (230 items ticked on 2 working days), and the project is worked on 1 day a week, so that is 2.5 more working days. That is a short history, and the items are not of equal size, so treat it as a guess, not a promise. 6 more items were ticked in overtime, outside the working day. They lower the items left and are not counted in the pace. As of 2026-12-02. The blue line is read from git (every commit that changed this list); the dashed line is the straight line to zero at that pace. When items are added to the list the blue line goes up; such a step is not counted in the pace.
 <!-- burndown:end -->
 
 ## First priority since 2 Dec 2026: the egg carton model
@@ -239,11 +239,11 @@ Diagram scripts (each moves into the notebook of its chapter or chapters, in a `
 - [x] Script to notebook: `experiments/connections/draw_fourier_series_diagrams.py` (chapter 51)
 - [x] Script to notebook: `experiments/connections/draw_heat_equation_diagrams.py` (chapter 52)
 - [x] Script to notebook: `experiments/connections/draw_gated_layers_diagrams.py` (chapter 53)
-- [ ] Script to notebook: `experiments/diagrams/draw_ch01_to_08.py` (chapters 1 to 8)
-- [ ] Script to notebook: `experiments/diagrams/draw_ch09_to_16.py` (chapters 9 to 16)
-- [ ] Script to notebook: `experiments/diagrams/draw_ch17_to_24.py` (chapters 17 to 24; being written, 2 Dec 2026)
-- [ ] Script to notebook: `experiments/diagrams/draw_ch25_to_32.py` (chapters 25 to 32; being written, 2 Dec 2026)
-- [ ] Script to notebook: `experiments/diagrams/draw_ch33_to_40.py` (chapters 33 to 40; being written, 2 Dec 2026)
+- [x] Script to notebook: `experiments/diagrams/draw_ch01_to_08.py` (chapters 1 to 8)
+- [x] Script to notebook: `experiments/diagrams/draw_ch09_to_16.py` (chapters 9 to 16)
+- [x] Script to notebook: `experiments/diagrams/draw_ch17_to_24.py` (chapters 17 to 24; being written, 2 Dec 2026)
+- [x] Script to notebook: `experiments/diagrams/draw_ch25_to_32.py` (chapters 25 to 32; being written, 2 Dec 2026)
+- [x] Script to notebook: `experiments/diagrams/draw_ch33_to_40.py` (chapters 33 to 40; being written, 2 Dec 2026)
 
 Experiment scripts in `experiments/optics/` (long runs, some on the graphics card: a thin notebook that imports the utils and calls the run; the graphics-card clearance rule still applies):
 

@@ -47,7 +47,7 @@ in place of 1. The best score is the one whose sigmoid is 0.9, which is
 ![Diagram of the example, a schematic drawn by a script from the chapter's numbers: scores 2, 0 and 0 give shares 0.787, 0.107 and 0.107; against the label (1, 0, 0) the push on the scores is minus 0.213, plus 0.107 and plus 0.107; and for two classes the loss for the label yes falls for ever (0.693, 0.127, 0.018 at scores 0, 2, 4) while the loss for the label 0.9 has its lowest point at ln 9, about 2.2.](figures/25-diagram-push-on-a-score.png)
 
 *Diagram of the example above, drawn from its numbers by
-`experiments/diagrams/draw_ch25_to_32.py`; it is a schematic, not a measurement. Look at the third panel: the push on each score is the orange bar minus the grey one, so the first score goes up and the other two go down. In the fourth panel the blue curve has no lowest point and the purple one has.*
+`experiments/diagrams/diagrams_ch25_to_32.ipynb`; it is a schematic, not a measurement. Look at the third panel: the push on each score is the orange bar minus the grey one, so the first score goes up and the other two go down. In the fourth panel the blue curve has no lowest point and the purple one has.*
 
 ## The statement
 

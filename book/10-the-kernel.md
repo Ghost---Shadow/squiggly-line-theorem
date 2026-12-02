@@ -77,7 +77,7 @@ first. Weak ones wait.
 ![Diagram of the one factor per step, a schematic drawn by a script from the chapter's numbers: on the left the factor 1 minus learning rate times strength against strength, with the points for strength 5 (factor 0.5) and strength 0.05 (factor 0.995) and the limit at learning rate times strength 2; on the right the error left against steps for those two directions.](figures/10-diagram-one-factor-per-step.png)
 
 *Diagram of the numbers above (learning rate 0.1), drawn from them by
-`experiments/diagrams/draw_ch09_to_16.py`; it is a schematic, not a measurement. On the left, look at where the two
+`experiments/diagrams/diagrams_ch09_to_16.ipynb`; it is a schematic, not a measurement. On the left, look at where the two
 points sit on the line: the factor is the whole story. On the right, look at
 the two curves: half the error is gone after 1 step for strength 5, and after
 about 140 steps for strength 0.05.*

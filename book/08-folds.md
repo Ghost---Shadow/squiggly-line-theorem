@@ -50,7 +50,7 @@ multiplied by depth and only added by width.
 ![Diagram of the tent layer folding the line, a schematic. Left: the graph of one tent layer on 0 to 1, rising with slope 2 to the fold at 1/2 and falling with slope 2 minus 4, minus 2, with the five inputs 0, 1/4, 1/2, 3/4, 1 marked at heights 0, 1/2, 1, 1/2, 0. Right: three copies of the unit line, the input, after one tent and after two tents, with the five inputs joined by lines: after one tent 1/4 and 3/4 land together at 1/2, and after two tents the five inputs sit at 0, 1, 0, 1, 0.](figures/08-diagram-tent-fold.png)
 
 *Diagram of the example above, drawn from its numbers by
-`experiments/diagrams/draw_ch01_to_08.py`; it is a schematic. On the left,
+`experiments/diagrams/diagrams_ch01_to_08.ipynb`; it is a schematic. On the left,
 look at the five marked inputs on one tent. On the right, follow one coloured
 line down: one tent sends 1/4 and 3/4 to the same place, 1/2, and the second
 tent sends that place to 1, so the five inputs end at 0, 1, 0, 1, 0.*

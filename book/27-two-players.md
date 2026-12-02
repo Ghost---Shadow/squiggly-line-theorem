@@ -49,7 +49,7 @@ measure.
 ![Diagram of the example, a schematic drawn by a script from the chapter's numbers: the loop of maker, made sample, real sample, critic and score; the critic's best prediction at one input (3 real and 1 made gives 0.75, 2 and 2 give 0.5, no made data gives 1 that no score reaches); and the two steps of the spiral from (1, 0) to (1, 0.1) to (0.99, 0.2) with squared distance 1, 1.01 and 1.0201.](figures/27-diagram-two-player-loop.png)
 
 *Diagram of the example above, drawn from its numbers by
-`experiments/diagrams/draw_ch25_to_32.py`; it is a schematic, not a measurement. Look at the right panel: both players walk downhill by their own measure, yet the squared distance from rest goes 1, 1.01, 1.0201, a factor of 1.01 each step.*
+`experiments/diagrams/diagrams_ch25_to_32.ipynb`; it is a schematic, not a measurement. Look at the right panel: both players walk downhill by their own measure, yet the squared distance from rest goes 1, 1.01, 1.0201, a factor of 1.01 each step.*
 
 ## The statement
 

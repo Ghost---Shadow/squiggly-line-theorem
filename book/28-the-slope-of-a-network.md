@@ -44,7 +44,7 @@ its weight: up, down, up. The score changes by
 ![Diagram of the example, a schematic drawn by a script from the chapter's numbers: a gap of 1 cm stretched by layers of slope 2, 0.5, 3 and 1 becomes at most 2, 1, 3 and 3 cm; a score of 0.6 under slope limit 3 cannot reach zero before a move of 0.2; and a linear model with weights 2, minus 3 and 1 changes by 0.15 plus 0.1 plus 0.05 equals 0.3 under a nudge of 0.05.](figures/28-diagram-slopes-multiply.png)
 
 *Diagram of the example above, drawn from its numbers by
-`experiments/diagrams/draw_ch25_to_32.py`; it is a schematic, not a measurement. Look at the top row: the slopes multiply along the chain, so the last gap is at most 3 times the first.*
+`experiments/diagrams/diagrams_ch25_to_32.ipynb`; it is a schematic, not a measurement. Look at the top row: the slopes multiply along the chain, so the last gap is at most 3 times the first.*
 
 ## The statement
 

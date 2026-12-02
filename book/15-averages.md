@@ -23,7 +23,7 @@ This chapter is that one property, used five times.
 
 ![Diagram of an average as weights on values, a schematic drawn by a script from the chapter's numbers: the values 2, 4 and 9 on a number line with three choices of shares, each average inside the region from 2 to 9, and on the right an input half way between a five-finger and a six-finger example, answering 5.5.](figures/15-diagram-average-as-weights.png)
 
-*Diagram of the average, drawn by `experiments/diagrams/draw_ch09_to_16.py` from
+*Diagram of the average, drawn by `experiments/diagrams/diagrams_ch09_to_16.ipynb` from
 the values 2, 4 and 9 and from the five and six fingers below; it is a
 schematic, not a measurement, and the three sets of shares are examples. On the
 left, look at the black triangle: however the shares change, it stays inside
