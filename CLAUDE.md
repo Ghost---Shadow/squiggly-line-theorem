@@ -136,9 +136,10 @@ reached, the manager session does this, in order:
    run the checks, commit.
 4. **Drop WIP commits.** If a commit labelled WIP is the last word on a file, replace it by the verified
    version or remove the unfinished file in a normal follow-up commit (no force-push, no history rewrite).
-5. **Write the pick-up list**: add to `PROGRESS.md`, under a heading 'To pick up next week', one line per
-   agent that was stopped: what it was doing and which items it had not finished. The unticked items stay
-   unticked.
+5. **Write the pick-up list** in `docs/handoff-<date>.md` (the first one is `docs/handoff-2026-12-02.md`):
+   one line per agent that was stopped (what it was doing, which items it had not finished), the items
+   to tick, and what is still open. `PROGRESS.md` is edited only by the "FABLE 5.2: main" session, so the
+   list says what it should tick; the unticked items stay unticked.
 6. **Push everything and release a tag**: all checks green (`lake build`, `scripts/print_axioms.py
    --check`, `scripts/find_theorem.py index --check`, `scripts/check_docs_lean.py`, `python
    book/tools/check_book.py`), then an annotated tag `v<next>` with release notes (what was added since
