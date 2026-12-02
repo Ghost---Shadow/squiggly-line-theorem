@@ -3,7 +3,7 @@
     python book/tools/check_book.py            # every chapter
     python book/tools/check_book.py 17 18 19   # only these chapter numbers
     python book/tools/check_book.py --strict   # also: a Bibliography section in every chapter
-    python book/tools/check_book.py --require-diagrams   # a chapter with no diagram is a problem
+    python book/tools/check_book.py --allow-missing-diagrams   # only for a draft: a chapter with no diagram is then a warning
 
 Checks, for each chapter:
 
@@ -125,7 +125,7 @@ def load_standard_checker():
 def main():
     sys.stdout.reconfigure(encoding="utf-8")  # a Windows console may not be UTF-8
     strict = "--strict" in sys.argv[1:]
-    require_diagrams = "--require-diagrams" in sys.argv[1:]
+    require_diagrams = "--allow-missing-diagrams" not in sys.argv[1:]  # a diagram is required since 2 Dec 2026
     wanted = {number.zfill(2) for number in sys.argv[1:] if not number.startswith("--")}
     chapters = [
         chapter for chapter in sorted(BOOK.glob("*.md"))

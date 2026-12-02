@@ -4,7 +4,7 @@
     python book/tools/check_chapter_standard.py 17 50                # only these numbers
     python book/tools/check_chapter_standard.py --require-diagrams   # a missing diagram is a problem
 
-`book/tools/check_book.py` calls this module (and passes --require-diagrams on), so
+`book/tools/check_book.py` calls this module (it passes --require-diagrams on unless --allow-missing-diagrams is given), so
 the book check runs it too. It applies to every chapter file `NN-name.md` with
 NN of 01 or more; the preface `00-` is exempt from all four points, and chapter
 02 ("How to read a proof here") has nothing to measure, so it needs only points
