@@ -31,6 +31,13 @@ Your prompt names your chapter. Everything else is here.
 
 ## Rules for the notebook
 
+- **Notebooks, not scripts.** All experiment, graph and diagram code is in the notebook (a `## Diagrams`
+  and a `## Graphs` section). A `.py` file is only for tooling or utils that hold functions and no
+  experiment (`CLAUDE.md`, "Where Python code lives").
+- **Section headers and links.** A title cell, then one `##` section per experiment; the first cell
+  links to the chapter(s) it checks, the Lean file and the plain-English page, and each section
+  header names the chapter section its claim comes from.
+
 - **One experiment per claim the chapter makes.** State the claim in a
   markdown cell, run the experiment, then `assert` the result and print a
   line starting `[PASS]`. A failed check must stop the notebook.

@@ -117,7 +117,7 @@ A chapter explains with pictures as well as words. While you write it, add:
   reader would have to picture (a segment between two points, a shift of
   every phase, a squeeze of the plane). A diagram is a schematic: say so in
   its alt text, label every quantity with the name the chapter uses, and draw
-  it from a script, with the numbers of the example, so that it cannot
+  it in a cell of the chapter's notebook (a `## Diagrams` section; not a separate `.py` script), with the numbers of the example, so that it cannot
   disagree with the text.
 - **Graphs** of the measured numbers of "Run it yourself", from the notebook:
   the quantity the theorem is about against what it depends on, with the
@@ -126,8 +126,8 @@ A chapter explains with pictures as well as words. While you write it, add:
 
 Put each picture right after the sentence it explains, with one sentence
 saying what to look at. A chapter with only a graph, or only text, is not
-finished. Do not add a picture that repeats another. Keep the scripts that
-draw diagrams next to the notebook, and the images in `figures/`.
+finished. Do not add a picture that repeats another. Keep the diagram code in
+the notebook, and the images in `figures/`.
 
 ## Voice
 
