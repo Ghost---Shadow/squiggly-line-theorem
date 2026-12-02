@@ -145,7 +145,7 @@ polynomial swing much wider than a degree-2 one).
 Run `scripts/audit_legacy_metrics.py` to reproduce all three.
 
 **The core metric was not a distance.** `utils.measure_coverage`, used by
-`coverage_measure.py` and `more_effects.py`, computes `abs(yi - np.sum(pattern))`
+`experiments/scripts_moved/coverage_measure.ipynb` and `more_effects.py`, computes `abs(yi - np.sum(pattern))`
 where `pattern` is the boolean activation vector. `np.sum(pattern)` is the *count
 of active neurons*, roughly width/2. Measured output: 4.9 at width 10 rising to
 80.1 at width 160. It increases linearly with width — the opposite of the

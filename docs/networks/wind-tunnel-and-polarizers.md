@@ -38,7 +38,7 @@ how good that approximation is, and they behave differently:
 The original conjecture was about the second distance at a random start. It is
 false there (**proved**: [`Marginal.lean`](../../lean/SquigglyLine/Theorem/Marginal.lean), [`Verdict.lean`](../../lean/SquigglyLine/Theorem/Verdict.lean)). It is true for the
 third (**proved** for models linear in their parameters: [`LinearModel.lean`](../../lean/SquigglyLine/Networks/LinearModel.lean),
-[`ExchangeRate.lean`](../../lean/SquigglyLine/Networks/ExchangeRate.lean); **checked** by `scripts/fourier_params.py`).
+[`ExchangeRate.lean`](../../lean/SquigglyLine/Networks/ExchangeRate.lean); **checked** by `experiments/scripts_moved/fourier_params.ipynb`).
 
 What the data fixes is where each bird takes off and where it must land. The
 route through the hidden layers is not fixed: many routes land every bird
