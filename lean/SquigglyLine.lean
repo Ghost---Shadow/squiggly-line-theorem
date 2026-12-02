@@ -254,6 +254,7 @@ import SquigglyLine.Supporting.NetworkShape.KolmogorovArnold
 import SquigglyLine.Connections.PrimeWaves
 import SquigglyLine.Connections.LongContext
 import SquigglyLine.Connections.LongContextBounds
+import SquigglyLine.Connections.LongContextState
 import SquigglyLine.Connections.FourierSeries
 import SquigglyLine.Connections.SwiGLU
 import SquigglyLine.Connections.SwiGLUTrade

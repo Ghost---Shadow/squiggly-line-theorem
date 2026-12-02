@@ -43,7 +43,7 @@ chapter lacks any of the four is also an item.
 <!-- burndown:start -->
 ![Burn-down chart: items still to do against the date, with the straight line to zero](docs/burndown.svg)
 
-**ETA 2026-12-31.** 323.0 items are left. The pace so far is 78 items per working day (157 items ticked on 2 working days), and the project is worked on 1 day a week, so that is 4.1 more working days. That is a short history, and the items are not of equal size, so treat it as a guess, not a promise. 6 more items were ticked in overtime, outside the working day. They lower the items left and are not counted in the pace. As of 2026-12-02. The blue line is read from git (every commit that changed this list); the dashed line is the straight line to zero at that pace. When items are added to the list the blue line goes up; such a step is not counted in the pace.
+**ETA 2026-12-30.** 318.0 items are left. The pace so far is 81 items per working day (162 items ticked on 2 working days), and the project is worked on 1 day a week, so that is 3.9 more working days. That is a short history, and the items are not of equal size, so treat it as a guess, not a promise. 6 more items were ticked in overtime, outside the working day. They lower the items left and are not counted in the pace. As of 2026-12-02. The blue line is read from git (every commit that changed this list); the dashed line is the straight line to zero at that pace. When items are added to the list the blue line goes up; such a step is not counted in the pace.
 <!-- burndown:end -->
 
 ## First priority since 2 Dec 2026: the egg carton model
@@ -107,11 +107,11 @@ runs and its prediction has a verdict.
 - [ ] B5, Lean: attention weights for keys of one length are an average of random waves
 - [x] C1, Lean: with a causal mask, tokens added later change no earlier output (the key-value cache)
 - [x] D1, Lean: reading only the retrieved passages differs by at most the dropped share times the range
-- [ ] D2, Lean: a summary loses nothing when the answer depends only on what it keeps
-- [ ] D2, Lean: a summary of fixed size gives two contexts the same summary once there are too many contexts
-- [ ] D3, Lean: two stored tokens with the same value can be merged into one that carries both weights
-- [ ] E1, Lean: remembering across `n` steps needs gates within about `1 / n` of one
-- [ ] E2, Lean: the reach of a cache carried between segments
+- [x] D2, Lean: a summary loses nothing when the answer depends only on what it keeps
+- [x] D2, Lean: a summary of fixed size gives two contexts the same summary once there are too many contexts
+- [x] D3, Lean: two stored tokens with the same value can be merged into one that carries both weights
+- [x] E1, Lean: remembering across `n` steps needs gates within about `1 / n` of one
+- [x] E2, Lean: the reach of a cache carried between segments
 - [x] F1, Lean: a token repeated `k` times gets the share of one copy with `log k` added to its score
 - [ ] Long context, chapter: positions that carry over (A1, A2, A3)
 - [ ] Long context, chapter: attending to less (B1 to B5)
