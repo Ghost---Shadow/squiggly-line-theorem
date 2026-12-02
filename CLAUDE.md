@@ -41,6 +41,9 @@ The author's order of work (2 Dec 2026), for every item of `PROGRESS.md`:
    example drawn, the picture of the argument); a **graph** shows measured numbers from the
    notebook. Put each next to the claim it explains, and write it in the same pass as the
    prose, not afterwards.
+   Every chapter must have at least: (1) a Lean proof, (2) an experimental verification with
+   Python code, (3) a diagram that explains the concept, (4) experimental results and graphs
+   (`PROGRESS.md`, "What every chapter has"; chapter 2 needs only 1 and 3).
 
 Tick the item in `PROGRESS.md` when its step is done. Only the "FABLE 5.2: main" session edits
 that file.

@@ -15,12 +15,35 @@ priority on 25 Nov 2026. The
 2 Dec 2026, when the author asked for its items here. To change the bar, tick an item here and run
 [`scripts/readme_progress.py`](scripts/readme_progress.py).
 
+## What every chapter has
+
+Set by the author on 2 Dec 2026. Every chapter of the book (chapters 1 to 53 and each one added later)
+must have at least:
+
+1. **A Lean proof**: a theorem in `lean/SquigglyLine/` that the chapter quotes or names, built by CI with
+   only the three standard axioms.
+2. **An experimental verification with Python code**: a notebook or script under `experiments/` that
+   checks the chapter's claims with numbers, predictions written before the run, `[PASS]` lines.
+3. **A diagram that explains the concept**: a schematic of the mechanism or the proof step, drawn by a
+   script from the chapter's own numbers, labelled as a schematic (`book/WRITING.md`, "Diagrams and graphs").
+4. **Experimental results and graphs**: the measured numbers in "Run it yourself", and a graph of them
+   from the notebook, with the bound on the same axes.
+
+Chapter 2 ("How to read a proof here") has nothing to measure, so it is exempt from 2 and 4 and needs 1
+and 3. The preface is exempt from all four.
+
+**Audit of 2 Dec 2026** (a script over `book/`; the diagram test reads image alt texts and file names, so it
+can miss a diagram that is not labelled): points 1, 2 and 4 hold for every chapter except chapter 2.
+**Point 3 holds only for chapters 50 to 53**: chapters 1 to 49 have graphs from their notebooks and no
+explanatory diagram. The items under "Diagrams in the chapters" below track that. A check that fails when a
+chapter lacks any of the four is also an item.
+
 ## Burn-down
 
 <!-- burndown:start -->
 ![Burn-down chart: items still to do against the date, with the straight line to zero](docs/burndown.svg)
 
-**ETA 2026-12-27.** 274.0 items are left. The pace so far is 78 items per working day (156 items ticked on 2 working days), and the project is worked on 1 day a week, so that is 3.5 more working days. That is a short history, and the items are not of equal size, so treat it as a guess, not a promise. 6 more items were ticked in overtime, outside the working day. They lower the items left and are not counted in the pace. As of 2026-12-02. The blue line is read from git (every commit that changed this list); the dashed line is the straight line to zero at that pace. When items are added to the list the blue line goes up; such a step is not counted in the pace.
+**ETA 2026-12-31.** 324.0 items are left. The pace so far is 78 items per working day (156 items ticked on 2 working days), and the project is worked on 1 day a week, so that is 4.2 more working days. That is a short history, and the items are not of equal size, so treat it as a guess, not a promise. 6 more items were ticked in overtime, outside the working day. They lower the items left and are not counted in the pace. As of 2026-12-02. The blue line is read from git (every commit that changed this list); the dashed line is the straight line to zero at that pace. When items are added to the list the blue line goes up; such a step is not counted in the pace.
 <!-- burndown:end -->
 
 ## First priority since 2 Dec 2026: the egg carton model
@@ -133,6 +156,61 @@ runs and its prediction has a verdict.
 - [x] Bibliography: `book/WRITING.md` says to cite from `references.bib`, and to add an entry only after checking it
 - [x] Bibliography: a check script, run with the book check on each push
 - [ ] Bibliography: a Bibliography section in every chapter (0 of 51)
+
+## Diagrams in the chapters
+
+Added on 2 Dec 2026 with the standard above. Each item is done when the chapter has an explanatory diagram (a schematic drawn by a script from the chapter's numbers, with alt text saying it is a schematic), placed next to the claim it explains.
+
+- [ ] A check that fails when a chapter lacks a Lean proof, an experiment, a diagram or a graph (in `book/tools/check_book.py`)
+- [ ] A diagram in chapter 1
+- [ ] A diagram in chapter 2
+- [ ] A diagram in chapter 3
+- [ ] A diagram in chapter 4
+- [ ] A diagram in chapter 5
+- [ ] A diagram in chapter 6
+- [ ] A diagram in chapter 7
+- [ ] A diagram in chapter 8
+- [ ] A diagram in chapter 9
+- [ ] A diagram in chapter 10
+- [ ] A diagram in chapter 11
+- [ ] A diagram in chapter 12
+- [ ] A diagram in chapter 13
+- [ ] A diagram in chapter 14
+- [ ] A diagram in chapter 15
+- [ ] A diagram in chapter 16
+- [ ] A diagram in chapter 17
+- [ ] A diagram in chapter 18
+- [ ] A diagram in chapter 19
+- [ ] A diagram in chapter 20
+- [ ] A diagram in chapter 21
+- [ ] A diagram in chapter 22
+- [ ] A diagram in chapter 23
+- [ ] A diagram in chapter 24
+- [ ] A diagram in chapter 25
+- [ ] A diagram in chapter 26
+- [ ] A diagram in chapter 27
+- [ ] A diagram in chapter 28
+- [ ] A diagram in chapter 29
+- [ ] A diagram in chapter 30
+- [ ] A diagram in chapter 31
+- [ ] A diagram in chapter 32
+- [ ] A diagram in chapter 33
+- [ ] A diagram in chapter 34
+- [ ] A diagram in chapter 35
+- [ ] A diagram in chapter 36
+- [ ] A diagram in chapter 37
+- [ ] A diagram in chapter 38
+- [ ] A diagram in chapter 39
+- [ ] A diagram in chapter 40
+- [ ] A diagram in chapter 41
+- [ ] A diagram in chapter 42
+- [ ] A diagram in chapter 43
+- [ ] A diagram in chapter 44
+- [ ] A diagram in chapter 45
+- [ ] A diagram in chapter 46
+- [ ] A diagram in chapter 47
+- [ ] A diagram in chapter 48
+- [ ] A diagram in chapter 49
 
 ## Priority 1: a search tool over the theorems
 
