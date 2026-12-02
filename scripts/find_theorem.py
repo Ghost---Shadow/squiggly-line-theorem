@@ -1795,7 +1795,9 @@ def selftest(index: Index) -> int:
     record(code == 1, "search for a nonsense word exits 1", f"exit {code}")
     code, _ = run_main_quietly(["search"])
     record(code == 2, "search with nothing to look for is a usage error", f"exit {code}")
-    code, output = run_main_quietly(["search", "causal", "mask", "cache"])
+    # A made-up word keeps this a partial match whatever the library proves later
+    # ("causal mask cache" stopped being one when the key-value cache was proved).
+    code, output = run_main_quietly(["search", "share", "token", "qzxqzxqzx"])
     record(code == 0 and output.startswith("note: no declaration matches all"),
            "a partial match starts with a note and keeps exit 0", f"exit {code}")
     code, output = run_main_quietly(["search", "share", "token"])
