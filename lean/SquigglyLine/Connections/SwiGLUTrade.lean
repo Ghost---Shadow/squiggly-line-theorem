@@ -241,20 +241,16 @@ theorem diagonal_point_has_both_inputs_equal_to_the_fraction
     both_equal_fraction ∧ every_input_is_zero_or_fraction := by
   unfold_named_pieces
   refine ⟨⟨?_, ?_⟩, fun position => ?_⟩
-  · simp [GET_POINT_ON_LINE, GET_DIAGONAL_DIRECTION, Pi.single_apply,
-      positions_differ]
-  · simp [GET_POINT_ON_LINE, GET_DIAGONAL_DIRECTION, Pi.single_apply,
-      positions_differ.symm]
+  · simp [GET_POINT_ON_LINE, GET_DIAGONAL_DIRECTION, positions_differ]
+  · simp [GET_POINT_ON_LINE, GET_DIAGONAL_DIRECTION, positions_differ.symm]
   · by_cases is_first : position = first
     · right
       simp [GET_POINT_ON_LINE, GET_DIAGONAL_DIRECTION, is_first, positions_differ]
     · by_cases is_second : position = second
       · right
-        simp [GET_POINT_ON_LINE, GET_DIAGONAL_DIRECTION, Pi.single_apply,
-          is_second, positions_differ.symm]
+        simp [GET_POINT_ON_LINE, GET_DIAGONAL_DIRECTION, is_second, positions_differ.symm]
       · left
-        simp [GET_POINT_ON_LINE, GET_DIAGONAL_DIRECTION, Pi.single_apply,
-          is_first, is_second]
+        simp [GET_POINT_ON_LINE, GET_DIAGONAL_DIRECTION, is_first, is_second]
 
 /-- **A ReLU layer needs more units as the error falls.** Take a layer with
 one hidden layer of `unit_count` ReLU units, any real weights, biases and
@@ -363,5 +359,76 @@ theorem relu_layer_needs_more_units_as_the_error_falls
   rw [gap_is_length, stretch_length_def, div_pow] at gap_squared
   rw [div_le_iff₀ (by positivity)] at gap_squared
   nlinarith
+
+
+/-- No ReLU layer with one hidden layer is exactly `input first * input
+second` on a box that has any size: some error is left, whatever the number
+of units. -/
+theorem relu_layer_is_never_exactly_a_product
+    {input_count unit_count : ℕ}
+    (gains : Fin unit_count → ℝ)
+    (weights : Fin unit_count → Fin input_count → ℝ)
+    (biases : Fin unit_count → ℝ)
+    (output_bias : ℝ)
+    {first second : Fin input_count}
+    (positions_differ : first ≠ second)
+    {box_size : ℝ}
+    (box_size_pos : 0 < box_size) :
+    let is_exactly_a_product := ∀ input : Fin input_count → ℝ,
+      (∀ position, |input position| ≤ box_size) →
+        GET_RELU_LAYER gains weights biases output_bias input
+          = input first * input second
+    ¬ is_exactly_a_product := by
+  unfold_named_pieces
+  intro is_exact
+  have room := relu_layer_needs_more_units_as_the_error_falls gains weights
+    biases output_bias positions_differ box_size_pos (tolerance := 0)
+    (fun input inside => by rw [is_exact input inside]; simp)
+  simp only [mul_zero, zero_mul] at room
+  nlinarith
+
+/-- **The units needed are unbounded.** Whatever number `unit_bound` of units
+you allow, there is an error below which a ReLU layer with that many units, or
+fewer, cannot be within that error of `input first * input second` on the box. -/
+theorem units_needed_are_unbounded_as_the_error_falls
+    {input_count : ℕ}
+    {first second : Fin input_count}
+    (positions_differ : first ≠ second)
+    {box_size : ℝ}
+    (box_size_pos : 0 < box_size)
+    (unit_bound : ℕ) :
+    ∃ tolerance : ℝ, 0 < tolerance ∧
+      ∀ (unit_count : ℕ)
+        (gains : Fin unit_count → ℝ)
+        (weights : Fin unit_count → Fin input_count → ℝ)
+        (biases : Fin unit_count → ℝ)
+        (output_bias : ℝ),
+      (∀ input : Fin input_count → ℝ, (∀ position, |input position| ≤ box_size) →
+        |GET_RELU_LAYER gains weights biases output_bias input
+          - input first * input second| ≤ tolerance) →
+      unit_bound < unit_count := by
+  refine ⟨box_size ^ 2 / (16 * ((unit_bound : ℝ) + 1) ^ 2), by positivity, ?_⟩
+  intro unit_count gains weights biases output_bias is_within
+  have room := relu_layer_needs_more_units_as_the_error_falls gains weights
+    biases output_bias positions_differ box_size_pos is_within
+  by_contra not_more
+  push Not at not_more
+  have count_le : (unit_count : ℝ) + 1 ≤ (unit_bound : ℝ) + 1 := by
+    exact_mod_cast Nat.succ_le_succ not_more
+  have count_pos : (0 : ℝ) < (unit_count : ℝ) + 1 := by positivity
+  have bound_pos : (0 : ℝ) < (unit_bound : ℝ) + 1 := by positivity
+  have squares_le : ((unit_count : ℝ) + 1) ^ 2 ≤ ((unit_bound : ℝ) + 1) ^ 2 :=
+    pow_le_pow_left₀ count_pos.le count_le 2
+  have box_pos : 0 < box_size ^ 2 := by positivity
+  have step : 8 * (box_size ^ 2 / (16 * ((unit_bound : ℝ) + 1) ^ 2))
+      * ((unit_count : ℝ) + 1) ^ 2 ≤ box_size ^ 2 / 2 := by
+    rw [show 8 * (box_size ^ 2 / (16 * ((unit_bound : ℝ) + 1) ^ 2))
+        * ((unit_count : ℝ) + 1) ^ 2
+      = box_size ^ 2 / 2 * (((unit_count : ℝ) + 1) ^ 2
+        / ((unit_bound : ℝ) + 1) ^ 2) by field_simp; ring]
+    have ratio_le : ((unit_count : ℝ) + 1) ^ 2 / ((unit_bound : ℝ) + 1) ^ 2
+        ≤ 1 := (div_le_one (by positivity)).mpr squares_le
+    nlinarith
+  linarith
 
 end SquigglyLine
