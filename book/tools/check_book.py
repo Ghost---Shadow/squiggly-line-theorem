@@ -3,6 +3,7 @@
     python book/tools/check_book.py            # every chapter
     python book/tools/check_book.py 17 18 19   # only these chapter numbers
     python book/tools/check_book.py --strict   # also: a Bibliography section in every chapter
+    python book/tools/check_book.py --require-diagrams   # a chapter with no diagram is a problem
 
 Checks, for each chapter:
 
@@ -17,6 +18,11 @@ Checks, for each chapter:
    entries are checked against their sources: see check_bibliography.py,
    which this script runs (its docstring gives the citation syntax). With
    --strict it also reports chapters with no Bibliography section, as warnings.
+
+6. every chapter has a Lean proof, an experiment, a diagram and a graph with a
+   "Run it yourself" section: see check_chapter_standard.py, which this script
+   runs and whose docstring gives the exact test. A missing diagram is a warning
+   until --require-diagrams is given; the other three are problems.
 
 A link to a chapter that is planned in WRITING.md but not written yet is
 reported as "pending" and is not a problem.
@@ -107,10 +113,20 @@ def load_bibliography_checker():
     return module
 
 
+def load_standard_checker():
+    spec = importlib.util.spec_from_file_location(
+        "check_chapter_standard", pathlib.Path(__file__).resolve().parent / "check_chapter_standard.py"
+    )
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
 def main():
     sys.stdout.reconfigure(encoding="utf-8")  # a Windows console may not be UTF-8
     strict = "--strict" in sys.argv[1:]
-    wanted = {number.zfill(2) for number in sys.argv[1:] if number != "--strict"}
+    require_diagrams = "--require-diagrams" in sys.argv[1:]
+    wanted = {number.zfill(2) for number in sys.argv[1:] if not number.startswith("--")}
     chapters = [
         chapter for chapter in sorted(BOOK.glob("*.md"))
         if chapter.name != "WRITING.md" and (not wanted or chapter.name[:2] in wanted)
@@ -129,6 +145,7 @@ def main():
             print(f"pending  {chapter.name}: links to {path}, not written yet")
         lines = chapter.read_text(encoding="utf-8").count("\n")
         print(f"checked  {chapter.name} ({lines} lines)")
+    total += load_standard_checker().run(chapters, require_diagrams)
     total += load_bibliography_checker().run(wanted, strict)
     print("problems:", total)
     sys.exit(1 if total else 0)

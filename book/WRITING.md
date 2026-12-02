@@ -208,6 +208,19 @@ must end with `problems: 0`. Look at each warning: a
 warning about a name is fine only if the name is a made-up local name
 in a formula, not a theorem.
 
+It also runs `book/tools/check_chapter_standard.py`, which holds every chapter
+to the four points of `PROGRESS.md` ("What every chapter has"): a Lean
+reference (a ```` ```lean ```` block or a link or path to an existing
+`lean/SquigglyLine/....lean`), an experiment reference (a link or path to an
+existing `experiments/....ipynb` or `.py`), a graph (an image that is not a
+diagram, and a "Run it yourself" heading), and a diagram (an image whose alt text
+says "diagram" or "schematic" and which says it is drawn from the chapter's
+numbers or by a script, in its alt text or the caption below it). A missing
+diagram is a warning, with a summary line `N chapters without a diagram`, until
+you run `python book/tools/check_book.py --require-diagrams`, which makes it a
+problem. The preface is exempt; chapter 2 needs only the Lean reference and the
+diagram. The docstring of the script gives the exact test.
+
 ## Your report
 
 Under 80 words: the files you wrote, the checker's last line, and any
