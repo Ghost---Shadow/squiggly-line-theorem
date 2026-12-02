@@ -45,6 +45,10 @@ same whatever the noise level.
 image at distance 0.2. Its slope is at least `1 / 0.2 = 5`. If the two
 images are at distance 0.01, the slope is at least 100.
 
+![Diagram of the example, a schematic drawn by a notebook from the chapter's numbers: a read-out `5 + fraction × fraction` rising from 5 to 6 and passing through 5.5 at fraction 0.707; hand A (5, 0), hand B (6, 2) and the noisy input (7.5, 0) with both distances 2.5 and the midpoint (5.5, 1); and two images 0.2 apart needing slope at least 5 and 0.01 apart needing slope at least 100.](figures/41-diagram-counting-three-steps.png)
+
+*Diagram of the three examples above, drawn from their numbers by the notebook [`diagrams_ch41_to_49.ipynb`](../experiments/diagrams/diagrams_ch41_to_49.ipynb); it is a schematic, not a measurement. In the middle panel the dashed lines from the noisy input to the two hands have the same length, so the star at the midpoint has finger count 5.5. In the right panel the orange line is far steeper than the blue one.*
+
 ## The statement
 
 ```lean

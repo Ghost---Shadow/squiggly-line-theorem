@@ -108,6 +108,10 @@ together.
 `cos(t log 2) + cos(t log 3)` for heights up to 20,000 is -1.999998, at a
 height near 16,457.)
 
+![Diagram of the example, a schematic drawn by a notebook from the chapter's numbers: the wave cos t + cos 2t over one period never going below minus 9/8, so the labels from minus 2 to minus 9/8 are never reached; and the wave cos(t log 2) + cos(t log 3) near height 16,457 dipping to minus 1.999998, inside that region.](figures/48-diagram-two-clocks.png)
+
+*Diagram of the two examples above, drawn from their numbers by the notebook [`diagrams_ch41_to_49.ipynb`](../experiments/diagrams/diagrams_ch41_to_49.ipynb); it is a schematic, not a measurement of anything new. The shaded band is the set of labels the first wave never reaches. Look at the red dot in the right panel: the prime waves go down into the band.*
+
 ## The statement
 
 The first statement: two different primes. First in plain English. Pick

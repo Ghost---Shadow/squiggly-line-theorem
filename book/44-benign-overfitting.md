@@ -61,6 +61,10 @@ strengths: much bigger than the noise's 0.01, much smaller than the
 signal's 3. At 0.1 the noise went from 100 to 9, and the signal barely
 moved.
 
+![Diagram of the example, a schematic drawn by a notebook from the chapter's numbers: bars of the signal term (2, 1.935, 1.5) and the noise term (100, 9.09, 0.990) at junk strength 0, 0.1 and 1 on a log axis, with the caps 10 and 1 marked; and the signal lost (0.065 and 0.5) beside the allowed loss (0.067 and 0.667).](figures/44-diagram-junk-shrinks-the-noise.png)
+
+*Diagram of the table above, drawn from its numbers by the notebook [`diagrams_ch41_to_49.ipynb`](../experiments/diagrams/diagrams_ch41_to_49.ipynb); it is a schematic, not a measurement. Look at the orange bars: they fall from 100 to 9.09 to 0.990, each under its red cap, while the blue bars barely change.*
+
 ## The statement
 
 The first statement says what the fit does to a new input. The fit is

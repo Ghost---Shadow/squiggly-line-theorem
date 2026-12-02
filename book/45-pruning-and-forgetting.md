@@ -58,6 +58,10 @@ old error after = 1 − 0.2 × 0.5 × (−4) = 1.4
 The step fixed the new input and made the old error larger. If instead
 the cross kernel were 0, the old error would stay 1.
 
+![Diagram of the two examples, a schematic drawn by a notebook from the chapter's numbers: the share of the error left over three steps, 0.5, 0.25, 0.125 for the whole model against 0.8, 0.64, 0.512 for the pruned one; and the cross kernel 0.5 between an old input with error 1 and a new input with error minus 4, which turns the old error into 1.4, against 1 for a cross kernel of 0.](figures/45-diagram-pruning-and-cross-kernel.png)
+
+*Diagram of the two examples above, drawn from their numbers by the notebook [`diagrams_ch41_to_49.ipynb`](../experiments/diagrams/diagrams_ch41_to_49.ipynb); it is a schematic, not a measurement. On the left the pruned model keeps more of its error at every step. On the right the red bar is the only one that moves, and it moves because the cross kernel is not zero.*
+
 ## The statement
 
 Chapter 10 defined the kernel as `predict (adjoint predict ...)`. For

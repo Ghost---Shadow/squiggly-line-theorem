@@ -60,6 +60,10 @@ term is `±1 / 4`, so the variance is `1 / 4² = 0.0625`. The bias grows
 down the table and the variance shrinks. Their sum falls and then rises.
 That is the old U-shaped curve, with the floor as its dial.
 
+![Diagram of the example, a schematic drawn by a notebook from the chapter's numbers: at floor 1 the signal term is 1.5, bias minus 0.5, and the two noise draws give answers 2 and 1 with squared errors 0 and 1, mean 0.5; and stacked bars of bias squared and variance at floors 0, 1 and 3 add up to 1, 0.5 and 1.0625.](figures/43-diagram-bias-plus-variance.png)
+
+*Diagram of the example above, drawn from its numbers by the notebook [`diagrams_ch41_to_49.ipynb`](../experiments/diagrams/diagrams_ch41_to_49.ipynb); it is a schematic, not a measurement. On the left the two answers sit half a unit either side of the signal term, so the error is bias plus noise. On the right the orange part grows and the blue part shrinks as the floor rises.*
+
 **Measured** over 40 000 redraws of the noise, the points sit on the formula curves. The right panel compares the measured error at floor 1 with bias squared plus variance from the formulas (0.503 against 0.500), and shows the same comparison failing when the noise part has mean 0.5 (0.250 against 0.750):
 
 ![Squared bias, variance and measured error against the floor, formula curves with measured points on top, and a control where the noise has mean 1 beside the zero-mean case](figures/43-bias-plus-variance.png)

@@ -43,7 +43,7 @@ chapter lacks any of the four is also an item.
 <!-- burndown:start -->
 ![Burn-down chart: items still to do against the date, with the straight line to zero](docs/burndown.svg)
 
-**ETA 2026-12-24.** 318.0 items are left. The pace so far is 102 items per working day (205 items ticked on 2 working days), and the project is worked on 1 day a week, so that is 3.1 more working days. That is a short history, and the items are not of equal size, so treat it as a guess, not a promise. 6 more items were ticked in overtime, outside the working day. They lower the items left and are not counted in the pace. As of 2026-12-02. The blue line is read from git (every commit that changed this list); the dashed line is the straight line to zero at that pace. When items are added to the list the blue line goes up; such a step is not counted in the pace.
+**ETA 2026-12-22.** 309.0 items are left. The pace so far is 107 items per working day (214 items ticked on 2 working days), and the project is worked on 1 day a week, so that is 2.9 more working days. That is a short history, and the items are not of equal size, so treat it as a guess, not a promise. 6 more items were ticked in overtime, outside the working day. They lower the items left and are not counted in the pace. As of 2026-12-02. The blue line is read from git (every commit that changed this list); the dashed line is the straight line to zero at that pace. When items are added to the list the blue line goes up; such a step is not counted in the pace.
 <!-- burndown:end -->
 
 ## First priority since 2 Dec 2026: the egg carton model
@@ -202,15 +202,15 @@ Added on 2 Dec 2026 with the standard above. Each item is done when the chapter 
 - [x] A diagram in chapter 38
 - [x] A diagram in chapter 39
 - [x] A diagram in chapter 40
-- [ ] A diagram in chapter 41
-- [ ] A diagram in chapter 42
-- [ ] A diagram in chapter 43
-- [ ] A diagram in chapter 44
-- [ ] A diagram in chapter 45
-- [ ] A diagram in chapter 46
-- [ ] A diagram in chapter 47
-- [ ] A diagram in chapter 48
-- [ ] A diagram in chapter 49
+- [x] A diagram in chapter 41
+- [x] A diagram in chapter 42
+- [x] A diagram in chapter 43
+- [x] A diagram in chapter 44
+- [x] A diagram in chapter 45
+- [x] A diagram in chapter 46
+- [x] A diagram in chapter 47
+- [x] A diagram in chapter 48
+- [x] A diagram in chapter 49
 
 ## Python outside notebooks, and notebooks without links
 

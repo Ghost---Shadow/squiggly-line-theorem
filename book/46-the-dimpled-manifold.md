@@ -54,6 +54,10 @@ The step is along the height only. It does not move along the sheet. And
 the loss at the data point is the same for all three slopes, because the
 height there is 0.
 
+![Diagram of the example, a schematic drawn by a notebook from the chapter's numbers: a data point on the sheet at height 0 with function value 2 and label 5, and the steps straight off the sheet that reach the label, 3, 0.3 and 0.03 for slopes 1, 10 and 100, beside bars showing the vertical error 3 that the loss sees is the same for all three slopes.](figures/46-diagram-step-off-the-sheet.png)
+
+*Diagram of the example above, drawn from its numbers by the notebook [`diagrams_ch41_to_49.ipynb`](../experiments/diagrams/diagrams_ch41_to_49.ipynb); it is a schematic, not a measurement. Look at the right panel: the grey bars, which are all the loss sees, are equal, and the coloured bars, which are the steps, shrink as the slope grows.*
+
 **From the formula** (the steps) and **measured** (the nearest distances): a
 cross-section at one position of a real profile with a label 1.2 above it. The
 lines are the function at three slopes, and the blue dots are the steps off the
