@@ -32,7 +32,7 @@ the equation itself. It needs only its solution formula, which here is the defin
 ### Five facts about the kernel, used below
 
 - **K1.** `p_t > 0`, `p_t(-y) = p_t(y)`, `∫ p_t = 1`, and `∫ y² p_t(y) dy = 2t`.
-  (`integral_gaussianPDFReal_eq_one`, `variance_id_gaussianReal`.)
+  (integral_gaussianPDFReal_eq_one, variance_id_gaussianReal.)
 - **K2.** `p_t(0) = 1 / √(4 π t)`, and `p_t'(y) = -(y / 2t) · p_t(y)`, so `p_t` rises on `y < 0`
   and falls on `y > 0`.
 - **K3. The mean distance.** `∫ |y| p_t(y) dy = √(4t / π)`.
@@ -51,15 +51,15 @@ the equation itself. It needs only its solution formula, which here is the defin
   and the invariance of the integral under a shift.
 
 **Mathlib for K1 to K5.** `ProbabilityTheory.gaussianReal`, `gaussianPDFReal`,
-`gaussianPDFReal_def`, `gaussianPDFReal_pos`, `integral_gaussianPDFReal_eq_one`,
-`integral_gaussianReal_eq_integral_smul` (turns an average under `gaussianReal` into an integral
-against the density), `variance_id_gaussianReal` (all in `Probability/Distributions/Gaussian/Real.lean`);
+gaussianPDFReal_def, gaussianPDFReal_pos, integral_gaussianPDFReal_eq_one,
+integral_gaussianReal_eq_integral_smul (turns an average under `gaussianReal` into an integral
+against the density), variance_id_gaussianReal (all in `Probability/Distributions/Gaussian/Real.lean`);
 `integral_gaussian`, `integrable_rpow_mul_exp_neg_mul_sq` (`Analysis/SpecialFunctions/Gaussian/GaussianIntegral.lean`,
-for integrability of `|y| p_t`); `MeasureTheory.integral_comp_abs` (`∫ f |x| = 2 ∫_{Ioi 0} f`);
-`MeasureTheory.integral_Ioi_of_hasDerivAt_of_tendsto` and `integral_Iic_of_hasDerivAt_of_tendsto`
+for integrability of `|y| p_t`); MeasureTheory.integral_comp_abs (`∫ f |x| = 2 ∫_{Ioi 0} f`);
+MeasureTheory.integral_Ioi_of_hasDerivAt_of_tendsto and integral_Iic_of_hasDerivAt_of_tendsto
 (fundamental theorem on a half line, `MeasureTheory/Integral/IntegralEqImproper.lean`);
-`MeasureTheory.integral_integral_swap` or `lintegral_lintegral_swap` (Tonelli);
-`MeasureTheory.integral_sub_right_eq_self` and `integral_add_right_eq_self` (shift invariance, used
+MeasureTheory.integral_integral_swap or `lintegral_lintegral_swap` (Tonelli);
+MeasureTheory.integral_sub_right_eq_self and `integral_add_right_eq_self` (shift invariance, used
 in `Gaussian/Real.lean` itself). **Not in Mathlib** (searched `grep -rIl -i "heat equation|heat kernel"`
 over `Mathlib/`, no hit): the heat kernel as a named object and any heat-equation statement. A short
 `def` of `heat_t f` as the average under `gaussianReal 0 (2t)` is the whole of what the Lean side
@@ -105,9 +105,9 @@ covers the fractal series of section I when its amplitudes are summable (`r < 1`
 **Mathlib needed.** `average_cosine_under_a_bell_curve_is_a_bump` (in this repository,
 `SquigglyLine/Networks/RandomFourier.lean`; itself from `charFun_gaussianReal` /
 `integral_cexp_quadratic`); oddness of `sin(k y) p_t(y)` (`integral_comp_neg`-type lemmas or
-`MeasureTheory.integral_neg_eq_self`; for a Gaussian measure also `gaussianReal_map_neg`);
+MeasureTheory.integral_neg_eq_self; for a Gaussian measure also gaussianReal_map_neg);
 `Real.abs_sin_sub_sin_le`; `Real.add_one_le_exp`; `LipschitzWith.of_dist_le_mul`. For the sum:
-`MeasureTheory.integral_tsum` or `hasSum_integral_of_summable_norm`. No derivative is needed.
+MeasureTheory.integral_tsum or hasSum_integral_of_summable_norm. No derivative is needed.
 
 **Lean:** not yet.
 
@@ -144,11 +144,11 @@ version does not give.
 sandwich applies to (chapter 28), with stretch `√(1 + (M / √(π t))²)`. It falls like `1 / √t`.
 
 **Mathlib needed.** The five kernel facts. For the shift of variable: `integral_sub_right_eq_self`,
-`integral_sub_left_eq_self` or `MeasureTheory.Measure.integral_comp_sub_right`-style lemmas. For
-step 2: `MeasureTheory.norm_integral_le_of_norm_le` (needs the integrable bound `M · |p_t(·+h) - p_t|`)
-and `integral_mono`. For K5 via the fundamental theorem: `intervalIntegral.integral_eq_sub_of_hasDerivAt`
+`integral_sub_left_eq_self` or MeasureTheory.Measure.integral_comp_sub_right-style lemmas. For
+step 2: MeasureTheory.norm_integral_le_of_norm_le (needs the integrable bound `M · |p_t(·+h) - p_t|`)
+and `integral_mono`. For K5 via the fundamental theorem: intervalIntegral.integral_eq_sub_of_hasDerivAt
 and `integral_integral_swap`. For the Lipschitz conclusion: `LipschitzWith.of_dist_le_mul`.
-For the derivative remark only: `hasDerivAt_integral_of_dominated_loc_of_deriv_le`
+For the derivative remark only: hasDerivAt_integral_of_dominated_loc_of_deriv_le
 (`Analysis/Calculus/ParametricIntegral.lean`), which one can avoid.
 
 **Lean:** not yet.
@@ -177,7 +177,7 @@ Sharp: `f(x) = L |x|` at `x = 0` gives equality. Moreover `heat_t f` is itself `
 Their product is `(L √(4t/π)) · (M / √(π t)) = 2 M L / π`, free of `t` (statement 4).
 
 **Mathlib needed.** K1 and K3 (see above); `MeasureTheory.integral_sub`, `integral_const`
-(`∫ f(x) p_t = f(x) · 1`, via `integral_gaussianPDFReal_eq_one`); `norm_integral_le_of_norm_le`
+(`∫ f(x) p_t = f(x) · 1`, via integral_gaussianPDFReal_eq_one); `norm_integral_le_of_norm_le`
 with the bound `L |y| p_t(y)`; `Integrable` of `|y| p_t(y)` from `integrable_rpow_mul_exp_neg_mul_sq`
 (with `s = 1`; the absolute value is `integral_comp_abs`'s situation); `LipschitzWith.dist_le_mul`.
 
@@ -316,14 +316,14 @@ middle `t₀ < t < t₁` both uncapped terms are present, and by (i) `G ≥ √(
 (2/√π) √(a₀ b₀) ≥ √(a₀ b₀) ≥ min(a₀, b₀)`.
 (The middle case is empty-handed as a gain: `2/√π = 1.128` is only slightly above 1.)
 
-**What this means.** The proposal's sentence "the best `t` is where they balance" is true of `G_u`,
+**What this means.** The proposal's sentence "the best `t` is where they balance" is true of G_u,
 and `t*` lies in the middle zone `[t₀, t₁]` exactly when `2M/(πL) ≤ κ ≤ 2πM/L`. But the bound `G`
 that actually holds is never smaller there than `min(κ L, 2M)`. The gain from heat for a given
 curve comes from its spectrum (4d), not from the class "bounded by `M`, slope `L`". The honest
 statement of the product law is 4b.
 
 **Lean:** not yet. (i) is AM-GM, which here is `(a - b)² ≥ 0` (`sq_nonneg`, `nlinarith`) with
-`a b` computed from `Real.sqrt` lemmas (`Real.sqrt_mul_self`, `Real.sq_sqrt`). (ii) is a case split
+`a b` computed from `Real.sqrt` lemmas (Real.sqrt_mul_self, `Real.sq_sqrt`). (ii) is a case split
 on `t ≤ t₀`, `t ≥ t₁`, or between, with `min_le_iff`, `le_min_iff` and `min_def`.
 
 ---
@@ -366,7 +366,7 @@ with the slope replaced by the Lipschitz constant. *Status: argued.*
    cross term is `2 (E X)²`). Now `|X - X'| ≤ L |ξ - ξ'|`, and `ξ - ξ'` has variance `2σ²`, so
    `Var X ≤ ½ L² · 2 σ² = L² σ²`. No Poincaré inequality is needed.
 4. *Convex losses.* Jensen: the average of a convex function is at least the function of the
-   average (`ConvexOn.map_integral_le`).
+   average (ConvexOn.map_integral_le).
 
 **Reading.** Training with input noise `σ` does two things at once. It fits the heated curve (the
 squiggles of `f` of wavelength below about `σ` are gone from what the loss sees), and it pays a
@@ -382,13 +382,13 @@ from statement 1; the variance is `0.3412` against the closed form `0.3415` and 
 `x = 0, 0.2, 1, 3` against the bound `σ² = 0.16`, the bound being reached far from the kink (where
 `f` is a line).
 
-**Mathlib needed.** `gaussianReal`, `integral_gaussianReal_eq_integral_smul`, `gaussianReal_map_neg`
+**Mathlib needed.** `gaussianReal`, integral_gaussianReal_eq_integral_smul, gaussianReal_map_neg
 (the sign); `ProbabilityTheory.variance_eq_sub`, `variance_sub_const`/`variance_add_const`;
-`IndepFun.variance_add` or `ProbabilityTheory.variance_def'` (for `Var X = ½ E(X - X')²`, probably
+IndepFun.variance_add or ProbabilityTheory.variance_def' (for `Var X = ½ E(X - X')²`, probably
 a small lemma of its own over the product measure `gaussianReal.prod gaussianReal`, using
-`MeasureTheory.integral_prod`); `ConvexOn.map_integral_le`
-(`Analysis/Convex/Integral.lean`); `variance_id_gaussianReal` for `E(ξ - ξ')² = 2σ²`
-(or `gaussianReal_conv_gaussianReal`, `Gaussian/Real.lean` line 640, for the law of the sum).
+MeasureTheory.integral_prod); ConvexOn.map_integral_le
+(`Analysis/Convex/Integral.lean`); variance_id_gaussianReal for `E(ξ - ξ')² = 2σ²`
+(or gaussianReal_conv_gaussianReal, `Gaussian/Real.lean` line 640, for the law of the sum).
 There is a bias-variance file in the repository, `Supporting/NewInputs/BiasVariance.lean`
 (`bias_variance`), which may give the identity of step 2 over a finite set of outcomes; the
 integral version is a different statement.
@@ -419,7 +419,7 @@ Every constant was computed with `numpy` by quadrature of the kernel (grid of 2.
 | the same, a triangle wave with `L = 2` | `1.2265` | below `1.2361` (close to reached) |
 | `S(t) · E(t)` for `M = 1, L = 3`, `t = 0.7` (middle zone) | `1.909859` | `2ML/π = 1.909859` |
 | `sin(3x)`, `t = 0.05`: slope, vertical error | `1.9129`, `0.3624` | bounds `S = 2.5231`, `E = 0.7569` |
-| uncapped `G_u`, `M = 1, L = 3, κ = 1`: grid best `t`, value | `0.1666671`, `2.763953` | `t* = κM/2L = 0.166667`, `√(8κML/π) = 2.763953` |
+| uncapped G_u, `M = 1, L = 3, κ = 1`: grid best `t`, value | `0.1666671`, `2.763953` | `t* = κM/2L = 0.166667`, `√(8κML/π) = 2.763953` |
 | `min_t G(t) / min(κL, 2M)` over 300 random `(M, L, κ)` | `1.0000018` (no case below 1) | `≥ 1`; heat beat both ends in 0 of 300 cases |
 | `A = (1,1)`, `k = (0.5,5)`, `κ = 1`: best `t`, `g` there | `0.27009`, `1.53732` | root of `g'`; `g(0) = 5.5`, `g(∞) = 2` |
 | noise, `f = sin 2x`, `σ = 0.4`, variance at `x = -3` | `0.3412` | closed form `0.3415`, bound `0.64` |
