@@ -36,7 +36,11 @@ The author's order of work (2 Dec 2026), for every item of `PROGRESS.md`:
 4. **Lean style.** Another Sonnet agent translates the proof into the style of `lean/STYLE.md`
    (brief: `lean/PORTING.md`).
 5. **Book.** Add a chapter, or a section of one, in the style of the existing chapters
-   (`book/WRITING.md`).
+   (`book/WRITING.md`), with explanatory
+   diagrams and graphs. A **diagram** shows the mechanism or the proof step (the by-hand
+   example drawn, the picture of the argument); a **graph** shows measured numbers from the
+   notebook. Put each next to the claim it explains, and write it in the same pass as the
+   prose, not afterwards.
 
 Tick the item in `PROGRESS.md` when its step is done. Only the "FABLE 5.2: main" session edits
 that file.
