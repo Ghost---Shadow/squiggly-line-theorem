@@ -24,6 +24,10 @@ bookkeeping is worth having. It says which effects need nothing more
 than a fixed kernel to appear, and that list turned out to be long. But
 it does not explain what a network gains by learning its features.
 
+![Diagram of the map of the book, a schematic drawn by a notebook from the chapter's own lists, with illustrative box sizes and no counts: the seven parts covering chapters 1 to 46 above a dashed box for the one missing piece, features that change during training, and below it the three open questions and the four items measured, not proved.](figures/47-diagram-map-of-what-is-not-here.png)
+
+*Diagram of what the book covers and what it does not, drawn by the notebook [`diagrams_ch41_to_49.ipynb`](../experiments/diagrams/diagrams_ch41_to_49.ipynb) from the lists of this chapter; it is a schematic, and the sizes of the boxes are illustrative, not counts. The green boxes are what the book proves, the dashed red box is the piece that is missing, and the two lists below it are what the chapter names as open or only measured.*
+
 ## Three open questions about the theorem itself
 
 1. **How squiggly is a random network?** Chapter 8 built a network with

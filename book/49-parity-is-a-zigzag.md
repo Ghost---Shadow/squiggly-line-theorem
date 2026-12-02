@@ -55,6 +55,10 @@ of bits that are on: 0, 1/4, 1/2, 3/4, 1.
 - After the first layer: 0, 1/2, 1, 1/2, 0.
 - After the second layer: 0, 1, 0, 1, 0. That is the parity, from four neurons.
 
+![Diagram of the example, a schematic drawn by a notebook from the chapter's numbers: the tent layer sending the shares 0, 1/4, 1/2, 3/4, 1 of four bits to 0, 1/2, 1, 1/2, 0, the same tent sending 0, 1/2, 1 to 0, 1, 0, and the two layers together giving the zigzag 0, 1, 0, 1, 0, which is the parity of the count.](figures/49-diagram-tent-layers.png)
+
+*Diagram of the example above, drawn from its numbers by the notebook [`diagrams_ch41_to_49.ipynb`](../experiments/diagrams/diagrams_ch41_to_49.ipynb); it is a schematic, not a measurement. Look at the right panel: the output crosses one half at every step, so the zigzag has one tooth for each pair of counts.*
+
 Why can one straight piece not do this? The output must be below one half at count
 0, above at count 1 and below at count 2, and no straight piece is higher in the
 middle than at both ends. So the network must turn between count 0 and count 2,

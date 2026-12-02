@@ -59,6 +59,10 @@ against 0.9. The same rule produced both numbers, and the rule is
 `0.02 × test_row × error`. Step 1 gives `0.02 × 3 × 10 = 0.6`. Step 2
 gives `0.02 × 3 × 5 = 0.3`.
 
+![Diagram of the example, a schematic drawn by a notebook from the chapter's numbers: over two steps the weights of model A (0.6, 0.8 then 0.9, 1.2) and of model B (1 then 1.5) differ, while their answers at the training point (0, 5, 7.5) and at the test point (0, 0.6, 0.9) lie on each other, each test step being 0.02 times the test row 3 times the error.](figures/42-diagram-same-test-answers.png)
+
+*Diagram of the example above, drawn from its numbers by the notebook [`diagrams_ch41_to_49.ipynb`](../experiments/diagrams/diagrams_ch41_to_49.ipynb); it is a schematic, not a measurement. Look at the left panel against the right one: the weights part company, and the test answers do not.*
+
 ## The statement
 
 First, what one step does to the answer at a test point.
