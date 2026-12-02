@@ -88,7 +88,7 @@ Take two inputs, `input_count` = 2.
 ![Left: a gated unit with weights (1, 0) in the gate and (0, 1) in the value reading the input (3, -2) and giving 3 times -2 = -6. Middle: the four cases of two bits, with their signs, the unit's output and the parity (1 - output) / 2. Right: the product of two factors on the box of size 2, with the move of one factor from 1 to 1.5 (change 1) and the move of both from (2, 2) to (1.5, 1.5) (change 1.75). A schematic of the example.](figures/gated-layers-by-hand.png)
 
 *Diagram of the first, second and fourth items, drawn from their numbers by
-`experiments/connections/draw_gated_layers_diagrams.py`; it is a schematic, not
+the `## Diagrams` section of `experiments/connections/swiglu_trade.ipynb`; it is a schematic, not
 a measurement. On the left, look at the two arrows with weight 0, which add
 nothing. In the middle, look at the two orange squares: the parity is 1
 exactly where the output is -1. On the right, look at the short purple arrow

@@ -75,7 +75,7 @@ Take `amplitude_ratio` 0.5 and `frequency_ratio` 1.2, so growth is
 ![Left: three waves with phase zero, their sum, and the tangent of slope 1.96 at input 0. Right: a bar of the three shares, 1.00, 0.60 and 0.36, adding to 1.96, then a hatched bar of the later waves, 0.54, reaching 1 / (1 - growth) = 2.50. A schematic of the example.](figures/fourier-series-by-hand.png)
 
 *Diagram of the example above, drawn from its numbers by
-`experiments/connections/draw_fourier_series_diagrams.py`; it is a schematic,
+the `## Diagrams` section of `experiments/connections/fourier_series.ipynb`; it is a schematic,
 not a measurement. On the left, look at the black sum and the dashed tangent
 at input 0. On the right, look at the shares adding up to the dashed line at
 1.96 and the hatched rest reaching the dotted line at 2.50.*
@@ -207,7 +207,7 @@ only raise it.
 ![Bars of the share growth ^ wave for wave numbers 1 to 10, with the running bound and its limit, for growth 0.6 on the left and growth 1.5 on the right.](figures/fourier-series-geometric.png)
 
 *Diagram of the geometric sum, drawn from the growths 0.6 and 1.5 by
-`experiments/connections/draw_fourier_series_diagrams.py`; it is a
+the `## Diagrams` section of `experiments/connections/fourier_series.ipynb`; it is a
 schematic of the bound, not a measurement. On the left, look at the bars
 shrinking so that the running bound flattens under the dashed limit 2.5. On
 the right, the bars grow and the running bound follows the dashed curve
