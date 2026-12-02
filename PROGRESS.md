@@ -20,7 +20,7 @@ priority on 25 Nov 2026. The
 <!-- burndown:start -->
 ![Burn-down chart: items still to do against the date, with the straight line to zero](docs/burndown.svg)
 
-**ETA 2027-01-04.** 301.0 items are left. The pace so far is 64 items per working day (129 items ticked on 2 working days), and the project is worked on 1 day a week, so that is 4.7 more working days. That is a short history, and the items are not of equal size, so treat it as a guess, not a promise. 6 more items were ticked in overtime, outside the working day. They lower the items left and are not counted in the pace. As of 2026-12-02. The blue line is read from git (every commit that changed this list); the dashed line is the straight line to zero at that pace. When items are added to the list the blue line goes up; such a step is not counted in the pace.
+**ETA 2027-01-03.** 299.0 items are left. The pace so far is 66 items per working day (131 items ticked on 2 working days), and the project is worked on 1 day a week, so that is 4.6 more working days. That is a short history, and the items are not of equal size, so treat it as a guess, not a promise. 6 more items were ticked in overtime, outside the working day. They lower the items left and are not counted in the pace. As of 2026-12-02. The blue line is read from git (every commit that changed this list); the dashed line is the straight line to zero at that pace. When items are added to the list the blue line goes up; such a step is not counted in the pace.
 <!-- burndown:end -->
 
 ## First priority since 2 Dec 2026: the egg carton model
@@ -112,8 +112,8 @@ runs and its prediction has a verdict.
 
 ### Fourier series and fractals (section I)
 
-- [ ] I, Lean: the slope of a sum of `N` waves is at most the sum of amplitude times frequency
-- [ ] I, Lean: the series has finite slope when `r * s < 1`, and a bound that grows as `(r * s)^N` otherwise
+- [x] I, Lean: the slope of a sum of `N` waves is at most the sum of amplitude times frequency
+- [x] I, Lean: the series has finite slope when `r * s < 1`, and a bound that grows as `(r * s)^N` otherwise
 - [ ] I, Lean: a lower bound on crossings for a lacunary sum, and the kinks a ReLU network then needs
 - [ ] I: a notebook, with the prediction written before the run
 - [ ] I: a place in the book
