@@ -280,16 +280,16 @@ write the name.
 #### [EggCarton.lean](../lean/SquigglyLine/Theorem/EggCarton.lean): The egg carton: a sum of terms, each the product of a wave across and a wave
 
 - `egg_carton_base_is_measurable`: The sum with only the phases left depends on the phases in a measurable way, so its distribution is ...
-- `egg_carton_output_is_the_base_at_uniform_phases`: The output at any input is the egg carton at uniform phases.
-- `egg_carton_has_the_same_output_distribution_at_every_input`: The egg carton has the same output distribution at every input.
-- `squeezing_an_egg_carton_scales_its_frequencies`: Squeezing the egg carton scales its frequencies.
-- `squeezing_an_egg_carton_changes_no_one_point_distribution`: No better.
+- `egg_carton_output_is_the_base_at_uniform_phases`: The output at any input is the egg carton at uniform phases. (ch 50)
+- `egg_carton_has_the_same_output_distribution_at_every_input`: The egg carton has the same output distribution at every input. (ch 50)
+- `squeezing_an_egg_carton_scales_its_frequencies`: Squeezing the egg carton scales its frequencies. (ch 50)
+- `squeezing_an_egg_carton_changes_no_one_point_distribution`: No better. (ch 50)
 - `circle_sine_is_a_real_sine`: The sine of a real angle plus a phase on the circle is an ordinary sine: the phase can be written ...
-- `product_of_sines_changes_by_at_most_the_angle_changes`: A product of two sines changes by at most the change in its two angles.
-- `every_egg_carton_has_bounded_slope`: Steeper.
-- `egg_carton_pays_the_slope_tax`: The slope tax for the egg carton.
-- `squeezed_egg_carton_covers_its_band_within_a_shorter_reach`: Closer, from the line to the surface.
-- `one_term_egg_carton_covers_its_band_within_half_a_wave`: Closer, for one term.
+- `product_of_sines_changes_by_at_most_the_angle_changes`: A product of two sines changes by at most the change in its two angles. (ch 50)
+- `every_egg_carton_has_bounded_slope`: Steeper. (ch 50)
+- `egg_carton_pays_the_slope_tax`: The slope tax for the egg carton. (ch 50)
+- `squeezed_egg_carton_covers_its_band_within_a_shorter_reach`: Closer, from the line to the surface. (ch 50)
+- `one_term_egg_carton_covers_its_band_within_half_a_wave`: Closer, for one term. (ch 50)
 
 #### [Marginal.lean](../lean/SquigglyLine/Theorem/Marginal.lean): A regression loss sees only one-point marginals.
 

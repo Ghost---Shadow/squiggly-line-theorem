@@ -1,0 +1,242 @@
+# 50. The egg carton
+
+**In the repository:**
+[`EggCarton.lean`](../lean/SquigglyLine/Theorem/EggCarton.lean),
+note [`egg-carton.md`](../docs/connections/egg-carton.md),
+notebook [`egg_carton.ipynb`](../experiments/connections/egg_carton.ipynb).
+**You need:** chapters 3, 4, 6 and 7.
+
+Every curve in this book has one input. This chapter gives the model a
+second input, so that its graph is a surface, and asks which parts of the
+squiggly line theorem survive. Two of the three parts do, in full. The
+third does for one term and under a squeeze, and is open for a sum of many
+terms. The section "What is not shown" is part of the result.
+
+Each statement is marked. **Proved**: checked by Lean in the file named
+above. **Measured**: the notebook's output only. **Open**: neither proved
+nor refuted here.
+
+## The idea
+
+Chapter 6 drew a sine with a random phase. Its three claims were that a
+squeezed sine is **closer** to every label in its band, **steeper**, and
+**no better** in expected loss.
+
+Now take two inputs, `x` and `y`. One term of the **egg carton** is a
+wave across times a wave up:
+
+```
+amplitude × sin(frequency_x × x + phase_x) × sin(frequency_y × y + phase_y)
+```
+
+One term alone looks like the inside of an egg carton: rows of bumps and
+dips. The model is a sum of such terms. The amplitudes and the frequencies
+are chosen. Each phase is drawn on its own, uniformly on the circle. The
+sine of chapter 6 is the same idea with one input.
+
+> Squeezing an egg carton makes it steeper by the squeeze, leaves the
+> distribution of its output at any one input unchanged, and for one term
+> or under a squeeze, makes it closer to every label in its band.
+
+(**Proved**, with the limits in "What is not shown".)
+
+## An example you can do by hand
+
+Take one term with `amplitude` 2, `frequency_x` 2 and `frequency_y` 1. Its
+band is every value from −2 to 2.
+
+- **Slope.** The slope limit is `2 × (2 + 1)` = 6. Moving one unit across
+  or up changes the output by at most 6.
+- **Reach.** Stand at the input (0, 0) with both phases zero, where the
+  output is 0, and ask for the label 2. Move up to `y = π/2`, where the
+  wave up is at its top, which is about 1.571. Move across to `x = π/4`,
+  where the wave across is at its top, about 0.785. The output there is
+  `2 × 1 × 1` = 2. The distance is the larger of the two moves, about
+  1.571, which is at most `π / frequency_y` = π, about 3.14.
+- **Squeeze by 4.** The frequencies become 8 and 4. The slope limit is
+  `2 × (8 + 4)` = 24, four times larger. The reach bound is
+  `max(π/8, π/4)` = π/4, about 0.785, four times smaller.
+
+## The statement
+
+The first statement says the output at one input does not depend on the
+input or on the frequencies.
+
+```lean
+theorem egg_carton_output_is_the_base_at_uniform_phases
+    (amplitude frequency_x frequency_y : Model Term)
+    (point : SurfaceInput) :
+    let egg_carton := MAKE_RANDOM_EGG_CARTON amplitude frequency_x frequency_y
+    let output_distribution := egg_carton.marginal point
+    let base_at_uniform_phases :=
+      Measure.map (GET_EGG_CARTON_BASE amplitude) egg_carton.prior
+    output_distribution = base_at_uniform_phases := by
+```
+
+*Read aloud:* at any input, the output is distributed as the sum with every
+`frequency × input` removed, so only the amplitudes and the random phases
+are left.
+
+Here `Term` is any finite type of terms, `marginal` is the distribution of
+the output at one input over the random phases, and `prior` is the
+distribution of the phases. The statements `egg_carton_has_the_same_output_distribution_at_every_input`
+and `squeezing_an_egg_carton_changes_no_one_point_distribution` follow.
+
+The second statement is the slope limit.
+
+```lean
+theorem every_egg_carton_has_bounded_slope
+    (amplitude frequency_x frequency_y : Model Term)
+    (phases : EggCartonPhases Term) :
+    let egg_carton := MAKE_RANDOM_EGG_CARTON amplitude frequency_x frequency_y
+    let slope_limit : SlopeLimit :=  -- a term climbs at most amplitude * (both frequencies)
+      ∑ term, ‖amplitude term‖₊ * (‖frequency_x term‖₊ + ‖frequency_y term‖₊)
+    LipschitzWith slope_limit (egg_carton.eval phases) := by
+```
+
+*Read aloud:* every draw of the egg carton changes by at most the slope
+limit times the distance moved, where the distance in the plane is the
+larger of the two coordinate distances.
+
+With it, `egg_carton_pays_the_slope_tax` gives the sandwich of chapter 3:
+the vertical error is at most `√(1 + slope_limit ^ 2)` times the nearest
+distance to the surface.
+
+The third statement is the first half of "closer".
+
+```lean
+theorem squeezed_egg_carton_covers_its_band_within_a_shorter_reach
+    (amplitude frequency_x frequency_y : Model Term)
+    (phases : EggCartonPhases Term)
+    {reach : ℝ} {band : Set ℝ} {squeeze_factor : ℝ}
+    (covers : COVERS_WITHIN
+      ((MAKE_RANDOM_EGG_CARTON amplitude frequency_x frequency_y).eval phases)
+      reach band)
+    (squeeze_pos : 0 < squeeze_factor) :
+    COVERS_WITHIN
+      ((MAKE_RANDOM_EGG_CARTON amplitude
+        (fun term => squeeze_factor * frequency_x term)
+        (fun term => squeeze_factor * frequency_y term)).eval phases)
+      (reach / squeeze_factor) band := by
+```
+
+*Read aloud:* if a draw takes every label of a band within some reach of
+every input, then the same draw squeezed by a positive factor does so within
+the reach divided by the factor.
+
+`COVERS_WITHIN` is the nearness of chapter 4. The other half is
+`one_term_egg_carton_covers_its_band_within_half_a_wave`: with one term,
+every draw covers the band from minus to plus its amplitude within the
+larger of a half wave across and a half wave up.
+
+## Why it is true
+
+**No better.** Adding `frequency × input` to a phase that is uniform on the
+circle leaves it uniform on the circle. The phases are independent, so the
+whole set of them is unchanged. The input and the frequencies only ever
+enter as such a shift, so they drop out of the distribution. This is the
+argument of chapter 6, run once per phase.
+
+**Steeper.** One term is a product of two sines. A sine changes by at most
+the change of its angle, and every sine is at most 1 in size, so a product
+of two sines changes by at most the sum of the two angle changes
+(`product_of_sines_changes_by_at_most_the_angle_changes`). The angle across
+changes by `frequency_x` times the move across, and the angle up by
+`frequency_y` times the move up. Each of the two moves is at most the
+distance in the plane, which is the larger of them. Add up the terms, each
+weighted by its amplitude, and you have the slope limit.
+
+**Closer, under a squeeze.** A squeeze multiplies every frequency
+(`squeezing_an_egg_carton_scales_its_frequencies`), which is the same as
+squeezing the plane. Squeezing the plane by a factor brings every point
+that factor closer to every other. A hit at distance `reach` becomes a hit
+at distance `reach / squeeze_factor`. It is the squeeze theorem of chapter 7,
+used on the plane.
+
+**Closer, for one term.** Move up until the wave up is at its top. Now the
+term is the amplitude times the wave across, so move across until the wave
+across gives the label. The moves are in different coordinates, so the
+distance is the larger of the two, not their sum.
+
+## What it explains
+
+The squiggly line theorem is a statement about a line, and a model with
+many inputs is not a line. This chapter does not say what real networks do.
+It checks that the three ideas, steeper, closer and no better, are not an
+accident of having one input. The two that are about slope and about the
+distribution of the output carry over to a surface with no change to the
+argument. The one about nearness needs more care once there are many terms.
+
+## How this meets the squiggly line
+
+It uses slope (chapter 3), nearness (chapter 4) and the sine theorem
+(chapter 6), and the squeeze of chapter 7. The plane takes the place of
+the line, and its distance is the larger of the two coordinate distances.
+
+## Run it yourself
+
+The notebook `experiments/connections/egg_carton.ipynb` samples the random
+egg carton and searches grids of draws. Nothing is trained. The predictions
+were committed before the first run, in commit `dafa84f`. Every number below
+is printed by the notebook. Two runs print the same lines.
+
+| Claim | Measured |
+|---|---|
+| No better | Two-sample KS statistic between 200 000 draws at two inputs: 0.0022. Between the unsqueezed carton and the 8-fold squeezed one: 0.0034. Control, with phases from a quarter of the circle: 0.864. |
+| Steeper | No draw of 20, at squeezes 1, 2, 4 and 8, exceeds its slope limit. Measured slope is 0.29 to 0.64 of the limit. Median slope at squeeze 8 over squeeze 1: 8.00. |
+| Closer, many terms | Worst reach at squeeze 1 over worst reach at squeeze 8, mean of 5 draws: 8.09. The theorem says 8. |
+| Closer, one term | Worst measured reach is at most 0.922 of the half-wave bound over 20 draws. A label outside the band is never hit. |
+| Slope tax | For 200 data points, the vertical error is never above the stretch times the nearest distance. Smallest slack: +0.0376. |
+
+The notebook prints the vertical error next to the nearest distance for
+every data point. The one-term check uses labels at 98 percent of the
+amplitude, because a label exactly at the edge of the band touches the
+surface only at its peaks, and a grid search cannot see a touch.
+
+![One draw of the egg carton, squeezed by 1 and by 4, and the worst reach against the squeeze](figures/egg-carton-squeeze.png)
+
+The picture on the right is the measured worst reach, with the reach at
+squeeze 1 divided by the squeeze drawn beside it.
+
+Run it with `jupyter nbconvert --to notebook --execute --inplace
+experiments/connections/egg_carton.ipynb`.
+
+## What is not shown
+
+- **Closer for many terms is open.** For a sum of many terms, it is not
+  clear which band the surface covers, or within what reach, because the
+  terms need not reach their tops at the same place. Only one term, and a
+  squeeze of any draw that already covers a band, are proved. The notebook
+  measures the reach for three terms and finds it divides by the squeeze, as
+  the proved half says, but that is not a statement about which band is
+  covered.
+- **The squiggly line theorem for the egg carton as one statement is not
+  proved.** Only its parts are.
+- **The model is a simplified one.** The phases are independent and
+  uniform, the frequencies are chosen and not trained, and the amplitudes
+  are fixed. Nothing here is about training a surface.
+- **Two inputs only.** The same for any number of inputs is on the list in
+  `PROGRESS.md`, not done.
+- **The distance in the plane is the larger of the two coordinate
+  distances.** The slope limit and the reach are for that distance.
+
+## Check yourself
+
+1. A term has `amplitude` 1, `frequency_x` 3 and `frequency_y` 2. What is
+   its slope limit, and what is it after a squeeze by 2?
+2. For the same term, what reach bound does the one-term statement give,
+   and what after the squeeze by 2?
+3. Why does the output at one input have the same distribution before and
+   after a squeeze?
+
+**Answers.** (1) The slope limit is `1 × (3 + 2)` = 5, by
+`every_egg_carton_has_bounded_slope`. After a squeeze by 2 the frequencies
+are 6 and 4, so the limit is `1 × (6 + 4)` = 10, twice as large. (2) The
+bound is `max(π/3, π/2)` = π/2, about 1.571. After the squeeze it is
+`max(π/6, π/4)` = π/4, about 0.785, half as large, as
+`squeezed_egg_carton_covers_its_band_within_a_shorter_reach` says. (3) The
+distribution at any input is the one with only the amplitudes and the random
+phases left, by `egg_carton_output_is_the_base_at_uniform_phases`. A squeeze
+only changes the frequencies, which do not appear in it.
+
+Previous: [49. Parity is a zigzag](49-parity-is-a-zigzag.md) · Next: [Glossary](glossary.md)

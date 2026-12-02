@@ -122,6 +122,7 @@ step towards solving its problem, and each says so.
 |---|---|
 | [48. The waves of the primes](48-the-waves-of-the-primes.md) | The Riemann zeta function as a sum of waves, and what two primes can cover. |
 | [49. Parity is a zigzag](49-parity-is-a-zigzag.md) | Why counting squiggles proves some lower bounds, and why it is not expected to settle P versus NP. |
+| [50. The egg carton](50-the-egg-carton.md) | The squiggly line theorem for a surface with two inputs: steeper and no better in full, closer for one term and under a squeeze. |
 
 ### Back matter
 
