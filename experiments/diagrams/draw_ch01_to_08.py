@@ -190,7 +190,7 @@ def diagram_02():
     }
     for key, piece in pieces.items():
         assert piece in text, (key, piece)       # the chapter quotes it
-        assert piece in lean or key in ("let_vertical",) and "let vertical_error := GET_VERTICAL_ERROR model data_point" in lean, key
+        assert piece in lean, key
     assert "Read aloud: *for any model and any data point, the nearest distance is at\nmost the vertical error.*".replace("\n", " ") in text
 
     figure, axis = plt.subplots(figsize=(10.4, 5.6), constrained_layout=True)
@@ -258,7 +258,7 @@ def diagram_03():
     assert "up + slope_limit × across ≤ √(1 + slope_limit²) × √(across² + up²)" in text
     assert "0.32" in text and "`y = 3x`" in text
 
-    figure, (axis, notes) = plt.subplots(1, 2, figsize=(10.6, 5.6), constrained_layout=True,
+    figure, (axis, notes) = plt.subplots(1, 2, figsize=(10.6, 5.9), constrained_layout=True,
                                          gridspec_kw={"width_ratios": [1.0, 1.15]})
     xs = np.linspace(-0.3, 0.55, 100)
     axis.plot(xs, slope_limit * xs, color=PURPLE, lw=2.4)
@@ -426,22 +426,21 @@ def diagram_05():
     arrow(axis, (7.7, 7.7), (6.3, 6.7), colour=ORANGE, lw=2)
     arrow(axis, (5, 4.8), (5, 4.05), colour="black", lw=2)
     arrow(axis, (5, 2.55), (5, 1.8), colour="black", lw=2)
-    axis.text(5, 6.95, "", fontsize=1)
     axis.text(9.9, 4.35, "how the output moves between\ntwo inputs never gets here", ha="right", va="center", fontsize=8.5,
               color="dimgrey", style="italic")
     plot.plot(outputs, squared, color=PURPLE, lw=2.2)
     plot.fill_between(outputs, 0, squared, color=PURPLE, alpha=0.12)
     plot.axhline(mean_squared, color=GREEN, lw=2, ls="--")
-    plot.text(-0.97, mean_squared + 0.06, f"average over the uniform outputs = {mean_squared:.4f}", color=GREEN,
-              fontsize=9, fontweight="bold", va="bottom")
+    plot.text(0.97, mean_squared + 0.06, f"average over the uniform outputs\n= {mean_squared:.4f}", color=GREEN,
+              fontsize=9, fontweight="bold", va="bottom", ha="right")
     plot.plot(label, 0, "o", color="black", ms=8)
     plot.text(label, 0.07, "label 0.5", ha="center", va="bottom", fontsize=9)
-    plot.set_xlabel("output of the model at the one input (any value from −1 to 1 is equally likely)")
+    plot.set_xlabel("output at the one input (all values equally likely)")
     plot.set_ylabel("squared error (label − output)²")
     plot.set_xlim(-1, 1)
     plot.set_ylim(0, 2.4)
     plot.set_title("The loss at one input, label 0.5", fontsize=10)
-    plot.text(0.97, 2.25, f"absolute error: (1 + 0.5²) / 2 = {mean_absolute:.3f}\nfor both, the same way", ha="right", va="top",
+    plot.text(0.97, 2.3, f"absolute error: (1 + 0.5²) / 2 = {mean_absolute:.3f}\nfor both, the same way", ha="right", va="top",
               fontsize=8.5, color="dimgrey")
     save(figure, "05-diagram-blind-loss.png")
 
@@ -498,27 +497,30 @@ def diagram_06():
         axis.set_yticks([])
         axis.set_title(title, fontsize=10)
         axis.grid(False)
-    axes[0].text(math.cos(chosen) * 0.55 - 0.05, math.sin(chosen) * 0.3 + 0.0, "phase\n1.0", fontsize=8.5, ha="right")
-    axes[1].text(-0.1, -0.2, "phase + shift\n= 3.0", fontsize=8.5, ha="right")
-    # an arc for the shift
+    axes[0].text(math.cos(chosen) * 0.5 + 0.08, math.sin(chosen) * 0.5 - 0.08, "phase 1.0", fontsize=8.5, ha="left", va="top")
+    # panel 2: the original position as a ghost, the arc of the shift, and the new phase
+    axes[1].plot([0, math.cos(chosen)], [0, math.sin(chosen)], color="grey", lw=1.2, ls="--", zorder=2)
+    axes[1].plot(math.cos(chosen), math.sin(chosen), "o", color="grey", ms=11, mfc="none", mew=1.4, ls="", zorder=5)
     arc = np.linspace(chosen, chosen + shift, 60)
-    axes[1].plot(0.45 * np.cos(arc), 0.45 * np.sin(arc), color="black", lw=1.2)
-    axes[1].annotate("", xy=(0.45 * math.cos(chosen + shift), 0.45 * math.sin(chosen + shift)),
-                     xytext=(0.45 * math.cos(chosen + shift - 0.1), 0.45 * math.sin(chosen + shift - 0.1)),
-                     arrowprops=dict(arrowstyle="-|>", lw=1.2))
-    axes[1].text(0.0, 0.62, "shift 2.0", fontsize=8.5, ha="center")
-    axes[1].set_title(f"Add frequency × input = {frequency:g} × {at_input:g} = {shift:g}:\nevery phase turns by {shift:g}", fontsize=10)
+    axes[1].plot(0.5 * np.cos(arc), 0.5 * np.sin(arc), color="black", lw=1.4)
+    axes[1].annotate("", xy=(0.5 * math.cos(chosen + shift), 0.5 * math.sin(chosen + shift)),
+                     xytext=(0.5 * math.cos(chosen + shift - 0.15), 0.5 * math.sin(chosen + shift - 0.15)),
+                     arrowprops=dict(arrowstyle="-|>", lw=1.4, color="black", mutation_scale=14))
+    axes[1].text(0.0, 0.62, "shift 2.0", fontsize=8.5, ha="center", va="bottom")
+    axes[1].text(-0.2, -0.3, "phase + shift = 3.0", fontsize=8.5, ha="center", va="top")
+    axes[1].text(math.cos(chosen) * 0.5 + 0.08, math.sin(chosen) * 0.5 - 0.1, "phase 1.0", fontsize=8, ha="left", va="top", color="grey")
     bins = np.linspace(-1, 1, 41)
     axes[2].hist(outputs_before, bins=bins, density=True, color=BLUE, alpha=0.45, label="before the shift")
     axes[2].hist(outputs_after, bins=bins, density=True, histtype="step", color=ORANGE, lw=2.2, label="after the shift")
     heights = np.linspace(-0.995, 0.995, 400)
     axes[2].plot(heights, 1 / (PI * np.sqrt(1 - heights ** 2)), color="black", lw=1.2, ls=":", label="1 / (π × √(1 − output²))")
     axes[2].set_ylim(0, 2.6)
+    axes[2].set_xticks([-1, -0.5, 0, 0.5, 1])
     axes[2].set_xlabel("output = amplitude × sin(angle), amplitude 1")
     axes[2].set_ylabel("density")
     axes[2].set_title("The output has the same\ndistribution before and after", fontsize=10)
     axes[2].legend(fontsize=8, loc="upper center")
-    axes[2].text(0.0, 0.18, "mean of output² = amplitude² / 2 = 0.5\nat any input, at any frequency", ha="center", fontsize=8.5,
+    axes[2].text(0.0, 1.25, "mean of output² = amplitude² / 2 = 0.5\nat any input, at any frequency", ha="center", fontsize=8.5,
                  bbox=dict(fc="white", ec="lightgrey", pad=2))
     save(figure, "06-diagram-phase-circle.png")
 
@@ -551,39 +553,35 @@ def diagram_07():
     text = chapter_text("07-any-function.md")
     assert "squeezed_model(input) = model(squeeze_factor × input)" in text and "`reach / squeeze_factor`" in text
 
-    figure, axes = plt.subplots(2, 1, figsize=(9.6, 6.6), constrained_layout=True, sharex=True)
+    figure, axes = plt.subplots(2, 1, figsize=(9.6, 7.0), constrained_layout=True, sharex=True)
     xs = np.linspace(-0.3, TWO_PI + 0.3, 3000)
     for axis, factor, hit, move, window, slope, name, note in [
-        (axes[0], 1.0, hit_old, move_old, reach, slope_limit, "model: sin(x)", f"reach π ≈ {reach:.2f}"),
+        (axes[0], 1.0, hit_old, move_old, reach, slope_limit, "model: sin(x), reach π, slope limit 1",
+         f"reach π ≈ {reach:.2f}"),
         (axes[1], squeeze, hit_new, move_new, squeezed_reach, squeezed_slope,
-         "squeezed model: sin(4 × input)", f"reach π / 4 ≈ {squeezed_reach:.3f}"),
+         "squeezed model, squeeze_factor 4: squeezed_model(input) = model(4 × input) = sin(4 × input)",
+         f"reach π / 4 ≈ {squeezed_reach:.3f}"),
     ]:
         axis.plot(xs, np.sin(factor * xs), color=PURPLE, lw=2.2)
         axis.axhline(label, color=GREEN, ls="--", lw=1.4)
-        axis.add_patch(Rectangle((centre - window, -1.6), 2 * window, 3.2, fc=BLUE, alpha=0.09, lw=0))
+        axis.add_patch(Rectangle((centre - window, -2.1), 2 * window, 4.2, fc=BLUE, alpha=0.09, lw=0))
         axis.annotate("", xy=(centre - window, 1.28), xytext=(centre + window, 1.28), arrowprops=dict(arrowstyle="<->", lw=1.5, color=BLUE))
-        axis.text(centre, 1.31, note + ": the window that holds a hit of every label", ha="center", va="bottom", fontsize=9, color=BLUE)
+        axis.text(centre, 1.33, note + ": the window that holds a hit of every label", ha="center", va="bottom", fontsize=9, color=BLUE)
         axis.plot([centre, hit], [label, label], color="black", lw=3.2)
         axis.plot(hit, label, "*", color="gold", mec="black", ms=15, zorder=6)
         axis.plot(centre, 0, "o", color="black", ms=7, zorder=5)
-        axis.text(hit + (0.13 if hit > centre else -0.13), label + 0.12, f"move {move:.4f}".rstrip("0"), ha="left" if hit > centre else "right",
+        left = hit < centre
+        axis.text((hit - 0.14) if left else (centre - 0.12), label + 0.13, f"move {move:.4f}", ha="right",
                   fontsize=9, fontweight="bold", bbox=dict(fc="white", ec="none", alpha=0.85, pad=1))
         # a short stretch of the tangent at the centre, to show the slope
         run = 0.2
-        sign = math.cos(factor * centre)
-        axis.plot([centre - run, centre + run], [-sign * slope * run * (-1) * -1 if False else slope * sign * (-run) / abs(sign) * 1.0 * (1 if factor == 1 else 1),
-                                                  slope * sign * run / abs(sign)], color=RED, lw=2.4, zorder=4) if False else None
         rise = math.cos(factor * centre) * factor * run
-        axis.plot([centre - run, centre + run], [-rise, rise], color=RED, lw=2.6, zorder=4)
-        axis.text(centre + 0.28, rise * 0.4 + (0.22 if rise > 0 else -0.12), f"steepest slope {slope:g}", color=RED, fontsize=9, fontweight="bold",
-                  ha="left", va="bottom" if rise > 0 else "top", bbox=dict(fc="white", ec="none", alpha=0.85, pad=1))
-        axis.set_ylim(-1.35, 1.75)
+        axis.plot([centre - run, centre + run], [-rise, rise], color=RED, lw=2.8, zorder=4)
+        axis.text(centre, -1.75, "red: the tangent at the input π, steepest slope " + (f"{slope:g}" if factor == 1 else "4 = 4 × 1"),
+                  color=RED, fontsize=9, fontweight="bold", ha="center", va="center")
+        axis.set_ylim(-2.1, 1.8)
         axis.set_ylabel("output")
         axis.set_title(name, fontsize=10, loc="left")
-    axes[0].annotate("", xy=(TWO_PI + 0.1, -1.7), xytext=(TWO_PI + 0.1, -2.5), annotation_clip=False,
-                     arrowprops=dict(arrowstyle="-|>", lw=2, color="black"))
-    axes[0].text(TWO_PI + 0.2, -2.1, "squeeze by 4:\nsqueezed_model(input)\n= model(4 × input)", fontsize=9, va="center", ha="right",
-                 fontweight="bold", clip_on=False)
     axes[1].set_xlabel("input  (black dot: the input π, where the model says 0; star: the nearest input where the model says 0.5)")
     axes[1].set_xlim(-0.3, TWO_PI + 0.3)
     save(figure, "07-diagram-squeeze-axis.png")
@@ -625,7 +623,7 @@ def diagram_08():
     text = chapter_text("08-folds.md")
     assert "the output is 0, 1, 0, 1, 0" in text.replace("\n", " ") and "the tent of 1/4 is 1/2, and the tent of 1/2 is 1" in text.replace("\n", " ")
 
-    figure, (graph, rows) = plt.subplots(1, 2, figsize=(11.6, 5.4), constrained_layout=True, gridspec_kw={"width_ratios": [1.0, 1.35]})
+    figure, (graph, rows) = plt.subplots(1, 2, figsize=(11.6, 5.4), constrained_layout=True, gridspec_kw={"width_ratios": [1.0, 1.4]})
     xs = np.linspace(0, 1, 400)
     graph.plot(xs, tent_float(xs), color=PURPLE, lw=2.6)
     graph.axvline(0.5, color=GREY, ls="--", lw=1.2)
@@ -644,14 +642,14 @@ def diagram_08():
     graph.set_title("One tent layer: up from 0 to 1 and back down.\nTwo ReLU neurons, one fold", fontsize=10)
 
     rows.axis("off")
-    rows.set_xlim(-0.2, 1.25)
-    rows.set_ylim(-0.55, 2.75)
-    levels = [(2.0, [float(x) for x in inputs], "input"), (1.0, [float(v) for v in once], "after one tent"),
-              (0.0, [float(v) for v in twice], "after two tents")]
+    rows.set_xlim(-0.75, 2.0)
+    rows.set_ylim(-0.6, 3.15)
+    levels = [(2.4, [float(x) for x in inputs], "input"), (1.2, [float(v) for v in once], "after\none tent"),
+              (0.0, [float(v) for v in twice], "after\ntwo tents")]
     placed = []
     for height, positions, name in levels:
         rows.plot([0, 1], [height, height], color="lightgrey", lw=5, solid_capstyle="round", zorder=1)
-        rows.text(-0.19, height, name, ha="left", va="center", fontsize=9.5, fontweight="bold")
+        rows.text(-0.12, height, name, ha="right", va="center", fontsize=9.5, fontweight="bold")
         seen = {}
         row_points = []
         for index, position in enumerate(positions):
@@ -663,15 +661,19 @@ def diagram_08():
         for row in range(2):
             (xa, ya), (xb, yb) = placed[row][index], placed[row + 1][index]
             rows.plot([xa, xb], [ya, yb], color=colours[index], lw=1.6, alpha=0.8, zorder=2)
-    for row, (height, positions, name) in enumerate(levels):
+    for row in range(3):
         for index, (px, py) in enumerate(placed[row]):
             rows.plot(px, py, "o", color=colours[index], ms=11, mec="black", zorder=5)
     for index, (px, py) in enumerate(placed[0]):
-        rows.text(px, py + 0.16, f"{inputs[index]}", ha="center", va="bottom", fontsize=9)
-    rows.text(0.5, 1.5, "fold at 1/2: the inputs 1/4 and 3/4\nland on the same place, 1/2", ha="center", va="center", fontsize=8.8,
-              color="dimgrey", bbox=dict(fc="white", ec="none", alpha=0.9))
-    rows.text(0.5, 0.5, "the second tent folds that again:\nthe outputs are 0, 1, 0, 1, 0, four straight pieces", ha="center",
-              va="center", fontsize=8.8, color="dimgrey", bbox=dict(fc="white", ec="none", alpha=0.9))
+        rows.text(px, py + 0.17, f"{inputs[index]}", ha="center", va="bottom", fontsize=9)
+    for row, values in ((1, once), (2, twice)):
+        for value in sorted(set(values)):
+            rows.text(float(value), levels[row][0] - 0.2, f"{value}", ha="center", va="top", fontsize=9, color="dimgrey",
+                      bbox=dict(fc="white", ec="none", pad=1), zorder=6)
+    rows.text(1.12, 1.8, "fold at 1/2: the inputs\n1/4 and 3/4 land on\nthe same place, 1/2", ha="left", va="center",
+              fontsize=8.8, color="dimgrey")
+    rows.text(1.12, 0.6, "the second tent folds that\nagain: the outputs are\n0, 1, 0, 1, 0, four\nstraight pieces", ha="left", va="center",
+              fontsize=8.8, color="dimgrey")
     rows.set_title("The five inputs 0, 1/4, 1/2, 3/4, 1 on the line, folded twice", fontsize=10)
     save(figure, "08-diagram-tent-fold.png")
 

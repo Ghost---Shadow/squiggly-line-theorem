@@ -95,6 +95,14 @@ the circle. Adding `frequency × input` to a uniform angle gives a uniform
 angle. So the output has the same distribution at every input and at
 every frequency.
 
+![Diagram of claim 3, a schematic. Left: a ring of evenly spaced phases round a circle, one marked, with its height as the output. Middle: the same ring after every phase is turned by frequency times input, 4 times 0.5, which is 2; the ring is the same set of positions. Right: histograms of the output amplitude times sin(angle) before and after the turn, which coincide, with their mean square, amplitude squared over 2, equal to 0.5.](figures/06-diagram-phase-circle.png)
+
+*Diagram of the step above, with amplitude 1, frequency 4 and input 0.5, drawn by
+`experiments/diagrams/draw_ch01_to_08.py`; it is a schematic, and its 36 dots are evenly spaced phases that stand in for a
+uniform draw. Look at the two circles: the shift turns every phase by the same
+angle, so the ring of phases is the same ring. Look at the right panel: the two histograms of the
+output lie on top of each other.*
+
 ## The verdict on the conjecture
 
 [`Verdict.lean`](../lean/SquigglyLine/Theorem/Verdict.lean) writes the

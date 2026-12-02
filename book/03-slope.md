@@ -84,6 +84,15 @@ up + slope_limit × across ≤ √(1 + slope_limit²) × √(across² + up²)
 
 This holds for every point of the curve, so it holds for the nearest one.
 
+![Diagram of the two steps of the left side of the sandwich, drawn for the line y = 3x and the data point (0, 1); a schematic. On the left, the vertical error 1 is split into up 0.1 plus slope_limit times across, 3 times 0.3 equals 0.9, with the nearest distance 0.32 shown as the blue segment. On the right, the three steps written with these numbers: 1 is at most 0.1 plus 0.9, which is at most 3.162 times 0.3162, which is 1.](figures/03-diagram-slope-triangle.png)
+
+*Diagram of the two steps above, drawn from the numbers of the example of
+this chapter by `experiments/diagrams/draw_ch01_to_08.py`; it is a schematic.
+Look at the green path from the curve's point back to the foot of the vertical
+error: its height 0.9, plus the short black step `up` of 0.1, adds up to the
+whole vertical error, 1. Here the two sides of the last inequality are equal,
+because a straight line leaves no room.*
+
 In the Lean proof these are the `calc` chain at the end of the file and
 the small lemma `cauchy_schwarz_in_the_plane` just above it.
 

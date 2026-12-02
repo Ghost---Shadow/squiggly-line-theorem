@@ -13,9 +13,10 @@ The plain English is in `docs/connections/long-context-positions.md`.
   (`stretched_position_code_is_less_steep`,
   `telling_neighbours_apart_takes_more_slope_after_stretching`).
 * **A3, second.** A clock that has turned once round within the trained length
-  has shown every phase (`fast_clock_shows_every_phase_inside_the_trained_range`);
-  a slower one has not (`slow_clock_misses_a_phase_inside_the_trained_range`);
-  after stretching, no clock shows a new phase
+  has shown every phase
+  (`fast_clock_shows_every_phase_inside_the_trained_range`); a slower one has
+  not (`slow_clock_misses_a_phase_inside_the_trained_range`); after
+  stretching, no clock shows a new phase
   (`stretched_clock_shows_only_phases_seen_in_training`). In the form of
   `COVERS_WITHIN`: `fast_clock_covers_its_band_within_the_trained_length`.
 * **B5.** For keys of one length, the attention weights are an average of
@@ -26,9 +27,14 @@ The plain English is in `docs/connections/long-context-positions.md`.
   This is the sine and cosine construction, not the positive features that
   the Performer uses.
 
+Definitions of the file:
+
 | Name                     | Meaning                                  |
 |--------------------------|------------------------------------------|
 | `GET_STRETCHED_POSITION` | a position, multiplied by trained / new  |
+
+Statements name each quantity with a `let`; hypotheses and exists/forall forms
+stay as they are.
 
 Also `average_cosine_of_a_random_direction_is_a_bump`: the average of
 `cos (frequency . direction)` over the standard bell curve of a space.
@@ -59,10 +65,12 @@ noncomputable def GET_STRETCHED_POSITION
 context are at most `new_length` apart. After stretching, they are at most
 `trained_length` apart: a gap that the model was trained on. -/
 theorem stretched_positions_put_every_gap_inside_the_trained_range
-    {trained_length new_length : ℝ}
+    {trained_length : ℝ}
+    {new_length : ℝ}
     (trained_length_is_positive : 0 < trained_length)
     (new_length_is_at_least_trained : trained_length ≤ new_length)
-    (position other_position : ℝ)
+    (position : ℝ)
+    (other_position : ℝ)
     (gap_is_in_the_new_range : |position - other_position| ≤ new_length) :
     let stretched_position :=
       GET_STRETCHED_POSITION trained_length new_length position
@@ -71,7 +79,7 @@ theorem stretched_positions_put_every_gap_inside_the_trained_range
     let gap               := |position - other_position|
     let stretched_gap     := |stretched_position - other_stretched|
     let stretch           := trained_length / new_length
-    let gap_is_scaled     := stretched_gap = gap * stretch  -- the stretch is not negative
+    let gap_is_scaled     := stretched_gap = gap * stretch  -- `stretch ≥ 0` comes out of `| |`
     let gap_is_trained    := stretched_gap ≤ trained_length
     gap_is_scaled ∧ gap_is_trained := by
   unfold_named_pieces
@@ -96,14 +104,16 @@ theorem stretched_positions_put_every_gap_inside_the_trained_range
 /-- A position of the new range, `0` to `new_length`, is stretched into the
 trained range, `0` to `trained_length`. -/
 theorem stretched_positions_stay_inside_the_trained_range
-    {trained_length new_length : ℝ}
+    {trained_length : ℝ}
+    {new_length : ℝ}
     (trained_length_is_positive : 0 < trained_length)
     (new_length_is_at_least_trained : trained_length ≤ new_length)
     {position : ℝ}
     (position_is_in_the_new_range : position ∈ Set.Icc 0 new_length) :
     let stretched_position :=
       GET_STRETCHED_POSITION trained_length new_length position
-    stretched_position ∈ Set.Icc 0 trained_length := by
+    let trained_range : Set ℝ := Set.Icc 0 trained_length
+    stretched_position ∈ trained_range := by
   unfold_named_pieces
   have new_length_is_positive : 0 < new_length :=
     lt_of_lt_of_le trained_length_is_positive new_length_is_at_least_trained
@@ -121,7 +131,8 @@ theorem stretched_positions_stay_inside_the_trained_range
 is the angle of the position at a frequency multiplied by
 `trained_length / new_length`. -/
 theorem stretching_positions_slows_every_clock
-    (trained_length new_length : ℝ)
+    (trained_length : ℝ)
+    (new_length : ℝ)
     (frequency : ℝ)
     (position : ℝ) :
     let stretched_position :=
@@ -149,7 +160,8 @@ at most `trained_length / new_length` times as large: neighbouring tokens are
 closer together in the code by that factor. This is "squeezing multiplies the
 slope limit" for a code with many coordinates. -/
 theorem stretched_position_code_is_less_steep
-    {trained_length new_length : ℝ}
+    {trained_length : ℝ}
+    {new_length : ℝ}
     (trained_length_is_positive : 0 < trained_length)
     (new_length_is_at_least_trained : trained_length ≤ new_length)
     (code : ℝ → Code)
@@ -158,14 +170,16 @@ theorem stretched_position_code_is_less_steep
       ∀ position other_position : ℝ,
         dist (code position) (code other_position)
           ≤ code_slope * |position - other_position|)
-    (position other_position : ℝ) :
+    (position : ℝ)
+    (other_position : ℝ) :
     let stretched_code :=
-      fun place => code (GET_STRETCHED_POSITION trained_length new_length place)
+      fun place =>
+        code (GET_STRETCHED_POSITION trained_length new_length place)
     let stretch        := trained_length / new_length
     let code_gap       := dist (stretched_code position)
                             (stretched_code other_position)
     let gap            := |position - other_position|
-    let stretched_slope_limit := stretch * code_slope  -- the same climb over a shorter run
+    let stretched_slope_limit := stretch * code_slope  -- same climb, shorter run
     code_gap ≤ stretched_slope_limit * gap := by
   unfold_named_pieces
   have new_length_is_positive : 0 < new_length :=
@@ -191,7 +205,8 @@ same argument gives `needed_difference / (code_slope * gap)`. So the slope
 that the argument asks of the reader is divided by the stretch, that is,
 multiplied by `new_length / trained_length`. -/
 theorem telling_neighbours_apart_takes_more_slope_after_stretching
-    {trained_length new_length : ℝ}
+    {trained_length : ℝ}
+    {new_length : ℝ}
     (trained_length_is_positive : 0 < trained_length)
     (new_length_is_at_least_trained : trained_length ≤ new_length)
     (code : ℝ → Code)
@@ -269,7 +284,8 @@ section Clocks
 within the trained length (`frequency * trained_length ≥ 2π`), the phase at
 every position, however far, is the phase at some trained position. -/
 theorem fast_clock_shows_every_phase_inside_the_trained_range
-    {trained_length frequency : ℝ}
+    {trained_length : ℝ}
+    {frequency : ℝ}
     (frequency_is_positive : 0 < frequency)
     (clock_turns_once_in_the_trained_length :
       2 * π ≤ frequency * trained_length)
@@ -318,7 +334,9 @@ theorem fast_clock_shows_every_phase_inside_the_trained_range
 the trained length, but does within the new length, some position of the new
 range shows a phase that no trained position shows. -/
 theorem slow_clock_misses_a_phase_inside_the_trained_range
-    {trained_length new_length frequency : ℝ}
+    {trained_length : ℝ}
+    {new_length : ℝ}
+    {frequency : ℝ}
     (frequency_is_positive : 0 < frequency)
     (trained_length_is_positive : 0 < trained_length)
     (clock_is_slow_in_the_trained_length :
@@ -375,7 +393,8 @@ theorem slow_clock_misses_a_phase_inside_the_trained_range
 stretched clock at any position of the new range is the phase at a trained
 position. -/
 theorem stretched_clock_shows_only_phases_seen_in_training
-    {trained_length new_length : ℝ}
+    {trained_length : ℝ}
+    {new_length : ℝ}
     (trained_length_is_positive : 0 < trained_length)
     (new_length_is_at_least_trained : trained_length ≤ new_length)
     (frequency : ℝ)
@@ -394,12 +413,14 @@ theorem stretched_clock_shows_only_phases_seen_in_training
 length (`frequency * trained_length ≥ π`), the sine clock takes every value
 of `[-1, 1]` within `trained_length` of every position. -/
 theorem fast_clock_covers_its_band_within_the_trained_length
-    {trained_length frequency : ℝ}
+    {trained_length : ℝ}
+    {frequency : ℝ}
     (frequency_is_positive : 0 < frequency)
     (clock_turns_half_a_round_in_the_trained_length :
       π ≤ frequency * trained_length) :
     let clock : RealFunction := fun position => sin (frequency * position)
-    COVERS_WITHIN clock trained_length (Set.Icc (-1) 1) := by
+    let band : Set ℝ := Set.Icc (-1) 1  -- every value the sine takes
+    COVERS_WITHIN clock trained_length band := by
   unfold_named_pieces
   have half_wave_fits : π / frequency ≤ trained_length := by
     rw [div_le_iff₀ frequency_is_positive]
@@ -441,11 +462,14 @@ theorem attention_weight_is_the_average_of_random_waves_of_the_distance_over_the
     (chosen_key : Examples) :
     let attention_weights :=
       APPLY_SOFTMAX fun key => inner ℝ query (keys key) / temperature
-    let bell_curve   := gaussianReal 0 (1 / temperature).toNNReal  -- variance is 1 / temperature
+    let bell_curve   :=
+      gaussianReal 0 (1 / temperature).toNNReal  -- variance is 1 / temperature
     let wave_average := fun key =>
       ∫ frequency, Real.cos (frequency * ‖query - keys key‖) ∂bell_curve
     let total        := ∑ key, wave_average key
-    attention_weights chosen_key = wave_average chosen_key / total := by
+    let weight_of_chosen := attention_weights chosen_key
+    let share_of_chosen  := wave_average chosen_key / total
+    weight_of_chosen = share_of_chosen := by
   unfold_named_pieces
   -- Each average is the bump of the distance (the project's random Fourier
   -- theorem, with the other input at zero).
@@ -553,7 +577,9 @@ theorem attention_weight_is_the_average_of_random_query_and_key_waves_over_their
           + Real.sin (angle frequency query)
             * Real.sin (angle frequency (keys key))) ∂bell_curve
     let total        := ∑ key, wave_average key
-    attention_weights chosen_key = wave_average chosen_key / total := by
+    let weight_of_chosen := attention_weights chosen_key
+    let share_of_chosen  := wave_average chosen_key / total
+    weight_of_chosen = share_of_chosen := by
   unfold_named_pieces
   -- The dot product of the two pairs is the cosine of the difference of the
   -- angles, which is the angle of the difference of the points.
