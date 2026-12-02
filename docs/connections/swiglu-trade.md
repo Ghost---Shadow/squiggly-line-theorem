@@ -195,10 +195,10 @@ distance `delta_swiglu = ratio * delta_relu` and its slope limit is `c * R` (`c 
 
     R  <  R_turn  =  sqrt( max( (1 + K_relu^2) / ratio^2  -  1 , 0 ) ) / c.
 
-So below `R_turn` the SwiGLU bound is the better one, and from `R_turn` on the ReLU bound is. This is an algebra statement about the two
+So below R-turn the SwiGLU bound is the better one, and from R-turn on the ReLU bound is. This is an algebra statement about the two
 bounds. It does not say that the real errors compare in the same way: both are upper bounds. The `ratio` is the advantage that the squiggles
 buy; Parts 2 and 3 do not give a value for it (they give `ratio = 1` at best, from the same unit count), so it is a **parameter**.
-With `ratio = 1` the trade turns at `R = K_relu / c`, the size where the SwiGLU slope bound passes the ReLU one. With `ratio < 1`, `R_turn` is
+With `ratio = 1` the trade turns at `R = K_relu / c`, the size where the SwiGLU slope bound passes the ReLU one. With `ratio < 1`, R-turn is
 larger.
 
 **The product at equal parameters** (the one target where all three layers can be compared with a theorem on each side).
