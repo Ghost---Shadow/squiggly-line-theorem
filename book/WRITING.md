@@ -108,6 +108,27 @@ like the finished chapters. Quoted Lean does not count, but keep the
 whole file under about 220 lines: quote fewer statements and name the
 rest. Table rows and quoted Lean lines are not wrapped.
 
+## Diagrams and graphs
+
+A chapter explains with pictures as well as words. While you write it, add:
+
+- **Diagrams** that explain. Draw the by-hand example of "An example you can
+  do by hand" with its own numbers, and the step of "Why it is true" that a
+  reader would have to picture (a segment between two points, a shift of
+  every phase, a squeeze of the plane). A diagram is a schematic: say so in
+  its alt text, label every quantity with the name the chapter uses, and draw
+  it from a script, with the numbers of the example, so that it cannot
+  disagree with the text.
+- **Graphs** of the measured numbers of "Run it yourself", from the notebook:
+  the quantity the theorem is about against what it depends on, with the
+  bound drawn on the same axes (the rules are in `experiments/WRITING.md`,
+  "Rules for figures").
+
+Put each picture right after the sentence it explains, with one sentence
+saying what to look at. A chapter with only a graph, or only text, is not
+finished. Do not add a picture that repeats another. Keep the scripts that
+draw diagrams next to the notebook, and the images in `figures/`.
+
 ## Voice
 
 - Plain English. Short sentences. One idea per sentence.

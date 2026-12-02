@@ -76,9 +76,10 @@ Your prompt names your chapter. Everything else is here.
 
 ## Rules for figures
 
-- **At least one per chapter**, showing the mechanism the chapter proves.
-  A second only if it shows something the first cannot. One good figure
-  beats three.
+- **At least one graph per chapter** from the notebook, showing the
+  mechanism the chapter proves, and **at least one explanatory diagram**
+  (see "Diagrams and graphs" in `book/WRITING.md`). Do not add a second
+  picture of either kind unless it shows something the first cannot.
 - A figure shows one of these: the quantity the theorem is about against
   the quantity it depends on; the bound or the exact result on the same
   axes as what was measured; a case where the claim holds beside one where
