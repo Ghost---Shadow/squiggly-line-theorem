@@ -40,12 +40,13 @@ fall. The statements about the series ask for both.
 
 Definitions:
 
-| Name                      | Meaning                                        |
-|---------------------------|------------------------------------------------|
-| `GET_WAVE_SUM`            | the sum of the first `wave_count` waves        |
-| `GET_GEOMETRIC_WAVE_SUM`  | amplitudes `r ^ i`, frequencies `s ^ i`        |
-| `GET_GEOMETRIC_SERIES`    | the infinite sum, where it exists              |
-| `GET_GROWTH`              | the slope factor from one wave to the next     |
+| Name                      | Meaning                                       |
+|---------------------------|-----------------------------------------------|
+| `GET_WAVE_SUM`            | the sum of the first `wave_count` waves       |
+| `GET_GEOMETRIC_WAVE_SUM`  | the same, with amplitudes `amplitude_ratio ^ i`|
+|                           | and frequencies `frequency_ratio ^ i`         |
+| `GET_GEOMETRIC_SERIES`    | the infinite sum, where it exists             |
+| `GET_GROWTH`              | the slope factor from one wave to the next    |
 
 Theorems, by part:
 
@@ -72,9 +73,12 @@ namespace SquigglyLine
 open Real NNReal
 
 /-- The sum of the first `wave_count` waves, as a function of the input.
-Python: `sum(a[i] * sin(f[i] * x + p[i]) for i in range(wave_count))`. -/
+Python: `sum(amplitude[i] * sin(frequency[i] * input + phase[i])
+for i in range(wave_count))`. -/
 noncomputable def GET_WAVE_SUM
-    (amplitude frequency phase : ℕ → ℝ)
+    (amplitude : ℕ → ℝ)
+    (frequency : ℕ → ℝ)
+    (phase : ℕ → ℝ)
     (wave_count : ℕ) : RealFunction :=
   fun input =>
     ∑ i ∈ Finset.range wave_count,
@@ -82,9 +86,11 @@ noncomputable def GET_WAVE_SUM
 
 /-- The Weierstrass-type sum of the first `wave_count` waves: the amplitudes
 are `amplitude_ratio ^ i` and the frequencies are `frequency_ratio ^ i`.
-Python: `sum(r ** i * sin(s ** i * x + p[i]) for i in range(wave_count))`. -/
+Python: `sum(amplitude_ratio ** i * sin(frequency_ratio ** i * input + phase[i])
+for i in range(wave_count))`. -/
 noncomputable def GET_GEOMETRIC_WAVE_SUM
-    (amplitude_ratio frequency_ratio : ℝ)
+    (amplitude_ratio : ℝ)
+    (frequency_ratio : ℝ)
     (phase : ℕ → ℝ)
     (wave_count : ℕ) : RealFunction :=
   GET_WAVE_SUM (fun i => amplitude_ratio ^ i) (fun i => frequency_ratio ^ i)
@@ -95,7 +101,8 @@ sums above. It is a real function only where the sum converges, which
 `geometric_wave_sums_converge_to_the_series` shows for
 `|amplitude_ratio| < 1`. -/
 noncomputable def GET_GEOMETRIC_SERIES
-    (amplitude_ratio frequency_ratio : ℝ)
+    (amplitude_ratio : ℝ)
+    (frequency_ratio : ℝ)
     (phase : ℕ → ℝ) : RealFunction :=
   fun input =>
     ∑' i : ℕ,
@@ -104,9 +111,10 @@ noncomputable def GET_GEOMETRIC_SERIES
 /-- How much steeper each wave is than the one before: the product of the two
 ratios, in absolute value. Below 1 the waves lose steepness; above 1 they
 gain it.
-Python: `abs(r) * abs(s)`. -/
+Python: `abs(amplitude_ratio) * abs(frequency_ratio)`. -/
 noncomputable def GET_GROWTH
-    (amplitude_ratio frequency_ratio : ℝ) : SlopeLimit :=
+    (amplitude_ratio : ℝ)
+    (frequency_ratio : ℝ) : SlopeLimit :=
   ‖amplitude_ratio‖₊ * ‖frequency_ratio‖₊
 
 /-! ## Any sum of waves -/
@@ -116,7 +124,9 @@ frequency.** The first `wave_count` waves, with any amplitudes, frequencies
 and phases: the sum has slope at most `|amplitude i| * |frequency i|`, added
 up over the waves. -/
 theorem wave_sum_slope_is_at_most_amplitudes_times_frequencies
-    (amplitude frequency phase : ℕ → ℝ)
+    (amplitude : ℕ → ℝ)
+    (frequency : ℕ → ℝ)
+    (phase : ℕ → ℝ)
     (wave_count : ℕ) :
     let wave_sum := GET_WAVE_SUM amplitude frequency phase wave_count
     let slope_limit : SlopeLimit :=  -- each wave climbs at most amplitude * frequency
@@ -159,7 +169,8 @@ amplitudes `amplitude_ratio ^ i` and frequencies `frequency_ratio ^ i`, the
 slope of the first `wave_count` terms is at most
 `1 + growth + growth ^ 2 + ...` up to `growth ^ (wave_count - 1)`. -/
 theorem geometric_wave_sum_slope_is_at_most_a_geometric_sum
-    (amplitude_ratio frequency_ratio : ℝ)
+    (amplitude_ratio : ℝ)
+    (frequency_ratio : ℝ)
     (phase : ℕ → ℝ)
     (wave_count : ℕ) :
     let wave_sum :=
@@ -186,7 +197,8 @@ theorem geometric_wave_sum_slope_is_at_most_a_geometric_sum
 The bound does not depend on `wave_count`: adding more terms never makes the
 slope limit worse. -/
 theorem geometric_wave_sum_slope_is_below_one_over_one_minus_growth
-    (amplitude_ratio frequency_ratio : ℝ)
+    (amplitude_ratio : ℝ)
+    (frequency_ratio : ℝ)
     (phase : ℕ → ℝ)
     (wave_count : ℕ)
     (growth_is_less_than_one :
@@ -208,7 +220,8 @@ theorem geometric_wave_sum_slope_is_below_one_over_one_minus_growth
 Every partial sum has slope at most `growth ^ wave_count / (growth - 1)`. The
 next theorem shows this growth is real and not slack. -/
 theorem geometric_wave_sum_slope_is_below_a_power_of_growth
-    (amplitude_ratio frequency_ratio : ℝ)
+    (amplitude_ratio : ℝ)
+    (frequency_ratio : ℝ)
     (phase : ℕ → ℝ)
     (wave_count : ℕ)
     (growth_is_greater_than_one :
@@ -223,12 +236,12 @@ theorem geometric_wave_sum_slope_is_below_a_power_of_growth
   refine (geometric_wave_sum_slope_is_at_most_a_geometric_sum
     amplitude_ratio frequency_ratio phase wave_count).weaken ?_
   set growth := GET_GROWTH amplitude_ratio frequency_ratio with growth_def
-  have growth_real_gt : (1 : ℝ) < growth := by
+  have growth_is_greater_than_one_as_real : (1 : ℝ) < growth := by
     exact_mod_cast growth_is_greater_than_one
   have sum_equals :
       (∑ i ∈ Finset.range wave_count, (growth : ℝ) ^ i)
         = ((growth : ℝ) ^ wave_count - 1) / ((growth : ℝ) - 1) :=
-    geom_sum_eq growth_real_gt.ne' wave_count
+    geom_sum_eq growth_is_greater_than_one_as_real.ne' wave_count
   rw [← NNReal.coe_le_coe]
   push_cast
   rw [NNReal.coe_sub growth_is_greater_than_one.le, NNReal.coe_one, sum_equals]
@@ -239,7 +252,8 @@ that every wave starts rising at input 0. Then no slope limit smaller than
 `1 + growth + ... + growth ^ (wave_count - 1)` holds for the partial sum: its
 slope at input 0 is exactly that. -/
 theorem no_slope_limit_below_the_geometric_sum_holds_for_zero_phases
-    {amplitude_ratio frequency_ratio : ℝ}
+    {amplitude_ratio : ℝ}
+    {frequency_ratio : ℝ}
     (amplitude_ratio_nonneg : 0 ≤ amplitude_ratio)
     (frequency_ratio_nonneg : 0 ≤ frequency_ratio)
     (wave_count : ℕ)
@@ -294,7 +308,8 @@ of the sum of the first `wave_count` terms is at least
 `growth ^ wave_count`, so the bound of the previous theorems cannot be
 improved by more than a constant. -/
 theorem zero_phase_geometric_wave_sum_has_slope_at_least_the_last_term
-    {amplitude_ratio frequency_ratio : ℝ}
+    {amplitude_ratio : ℝ}
+    {frequency_ratio : ℝ}
     (amplitude_ratio_nonneg : 0 ≤ amplitude_ratio)
     (frequency_ratio_nonneg : 0 ≤ frequency_ratio)
     {wave_count : ℕ}
@@ -319,12 +334,17 @@ theorem zero_phase_geometric_wave_sum_has_slope_at_least_the_last_term
 
 /-- Each wave of the series is at most as large as `|amplitude_ratio| ^ i`. -/
 private theorem wave_of_the_series_is_at_most_its_amplitude
-    (amplitude_ratio frequency_ratio : ℝ)
+    (amplitude_ratio : ℝ)
+    (frequency_ratio : ℝ)
     (phase : ℕ → ℝ)
     (input : ℝ)
     (i : ℕ) :
-    ‖amplitude_ratio ^ i * sin (frequency_ratio ^ i * input + phase i)‖
-      ≤ ‖amplitude_ratio‖ ^ i := by
+    let wave :=
+      amplitude_ratio ^ i * sin (frequency_ratio ^ i * input + phase i)
+    let wave_size := ‖wave‖
+    let amplitude_size := ‖amplitude_ratio‖ ^ i  -- the sine is at most 1
+    wave_size ≤ amplitude_size := by
+  unfold_named_pieces
   rw [norm_mul, norm_pow]
   exact mul_le_of_le_one_right (by positivity)
     (by simpa using abs_sin_le_one _)
@@ -337,9 +357,11 @@ private theorem waves_of_the_series_are_summable
     (frequency_ratio : ℝ)
     (phase : ℕ → ℝ)
     (input : ℝ) :
-    Summable fun i : ℕ =>
-      amplitude_ratio ^ i * sin (frequency_ratio ^ i * input + phase i) :=
-  Summable.of_norm_bounded
+    let wave := fun i : ℕ =>
+      amplitude_ratio ^ i * sin (frequency_ratio ^ i * input + phase i)
+    Summable wave := by
+  unfold_named_pieces
+  exact Summable.of_norm_bounded
     (summable_geometric_of_lt_one (norm_nonneg _) amplitude_ratio_is_small)
     (wave_of_the_series_is_at_most_its_amplitude _ _ _ _)
 
@@ -370,7 +392,8 @@ theorem geometric_wave_sums_converge_to_the_series
 sums, has slope at most `1 / (1 - growth)`. The limit of curves of bounded
 slope is a curve of bounded slope. -/
 theorem geometric_series_has_finite_slope
-    {amplitude_ratio frequency_ratio : ℝ}
+    {amplitude_ratio : ℝ}
+    {frequency_ratio : ℝ}
     (amplitude_ratio_is_small : ‖amplitude_ratio‖₊ < 1)
     (growth_is_less_than_one :
       GET_GROWTH amplitude_ratio frequency_ratio < 1)
@@ -425,7 +448,8 @@ the stretch `√(1 + slope_limit ^ 2)` times the distance to the nearest point
 of the series. This is the sandwich of chapter 28, for a curve with
 infinitely many waves. -/
 theorem geometric_series_pays_the_slope_tax
-    {amplitude_ratio frequency_ratio : ℝ}
+    {amplitude_ratio : ℝ}
+    {frequency_ratio : ℝ}
     (amplitude_ratio_is_small : ‖amplitude_ratio‖₊ < 1)
     (growth_is_less_than_one :
       GET_GROWTH amplitude_ratio frequency_ratio < 1)

@@ -22,6 +22,12 @@ The plain English is in `docs/connections/long-context.md`.
 | `IS_CAUSAL`              | a layer that reads no later position       |
 | `ATTEND_CAUSALLY`        | one causal attention head, at one position |
 | `APPLY_CAUSAL_ATTENTION` | a layer of causal attention heads          |
+
+Theorems, in the order of the file:
+
+* `dropping_tokens_moves_the_average_by_at_most_the_dropped_share`;
+* `causal_attention_layer_is_causal`, `a_stack_of_causal_layers_is_causal`,
+  `stored_outputs_stay_right_when_tokens_are_added`.
 -/
 import Mathlib.Analysis.SpecialFunctions.Exp
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
@@ -40,11 +46,14 @@ variable {Tokens : Type*} [Fintype Tokens] [DecidableEq Tokens]
 /-- **Dropping tokens.** Average values in the range
 `[lower_bound, upper_bound]` with weights that are not negative and add to 1.
 Keep some of the tokens and average their values with their own weights,
-scaled to add to 1. The two averages differ by at most the weight of the dropped tokens times the range. -/
+scaled to add to 1. The two averages differ by at most the weight of the
+dropped tokens times the range. -/
 theorem dropping_tokens_moves_the_average_by_at_most_the_dropped_share
-    (weights values : Tokens → ℝ)
+    (weights : Tokens → ℝ)
+    (values : Tokens → ℝ)
     (kept : Finset Tokens)
-    {lower_bound upper_bound : ℝ}
+    {lower_bound : ℝ}
+    {upper_bound : ℝ}
     (weights_not_negative : ∀ i, 0 ≤ weights i)
     (weights_sum_to_one : ∑ i, weights i = 1)
     (values_above_lower : ∀ i, lower_bound ≤ values i)
@@ -52,10 +61,12 @@ theorem dropping_tokens_moves_the_average_by_at_most_the_dropped_share
     (kept_share_is_positive : 0 < ∑ i ∈ kept, weights i) :
     let average          := ∑ i, weights i * values i
     let kept_share       := ∑ i ∈ kept, weights i
-    let dropped_share    := ∑ i ∈ keptᶜ, weights i
+    let dropped_share    := ∑ i ∈ keptᶜ, weights i  -- the tokens that are left out
     let kept_average     := (∑ i ∈ kept, weights i * values i) / kept_share  -- the kept tokens, averaged again
     let value_range      := upper_bound - lower_bound
-    |average - kept_average| ≤ dropped_share * value_range := by
+    let change_of_average := |average - kept_average|
+    let change_bound     := dropped_share * value_range  -- the dropped share can move the average across the whole range
+    change_of_average ≤ change_bound := by
   unfold_named_pieces
   set kept_share := ∑ i ∈ kept, weights i with kept_share_def
   set kept_sum := ∑ i ∈ kept, weights i * values i with kept_sum_def
@@ -120,9 +131,12 @@ abbrev SequenceLayer (Value : Type*) :=
 
 /-- A layer is causal when its output at a position reads no later position:
 two inputs that agree up to a position give outputs that agree up to it.
-Python: `layer(x[:n + 1])[i] == layer(x)[i]` for `i <= n`. -/
+Python: `layer(inputs[:last + 1])[position] == layer(inputs)[position]` for
+`position <= last`. -/
 def IS_CAUSAL (layer : SequenceLayer Value) : Prop :=
-  ∀ (inputs other_inputs : TokenSequence Value) (last : ℕ),
+  ∀ (inputs : TokenSequence Value)
+    (other_inputs : TokenSequence Value)
+    (last : ℕ),
     (∀ position ≤ last, inputs position = other_inputs position) →
     ∀ position ≤ last, layer inputs position = layer other_inputs position
 
@@ -132,8 +146,10 @@ variable [AddCommGroup Value] [Module ℝ Value]
 and including the position, averaged with the softmax of their scores
 (written as the exponentials divided by their sum). The score and the value
 may look at any token, the position's own included.
-Python: `sum(exp(score(x[i], x[j])) * value(x[j]) for j <= i)
-/ sum(exp(score(x[i], x[j])) for j <= i)`. -/
+Python: `sum(exp(score(inputs[position], inputs[other])) * value(inputs[other])
+for other in range(position + 1))
+/ sum(exp(score(inputs[position], inputs[other]))
+for other in range(position + 1))`. -/
 noncomputable def ATTEND_CAUSALLY
     (score : Value → Value → ℝ)
     (value : Value → Value)
@@ -156,7 +172,9 @@ the tokens up to it. -/
 theorem causal_attention_layer_is_causal
     (score : Value → Value → ℝ)
     (value : Value → Value) :
-    IS_CAUSAL (APPLY_CAUSAL_ATTENTION score value) := by
+    let attention_layer := APPLY_CAUSAL_ATTENTION score value
+    IS_CAUSAL attention_layer := by
+  unfold_named_pieces
   intro inputs other_inputs last agree position position_le_last
   unfold APPLY_CAUSAL_ATTENTION ATTEND_CAUSALLY
   have earlier : ∀ other ∈ Finset.range (position + 1),
@@ -173,19 +191,22 @@ other, as long as each one is causal. -/
 theorem a_stack_of_causal_layers_is_causal
     (layers : List (SequenceLayer Value))
     (every_layer_is_causal : ∀ layer ∈ layers, IS_CAUSAL layer) :
-    IS_CAUSAL (layers.foldr (fun layer rest => rest ∘ layer) id) := by
+    let stack : SequenceLayer Value :=  -- the first layer runs first
+      layers.foldr (fun layer rest => rest ∘ layer) id
+    IS_CAUSAL stack := by
+  unfold_named_pieces
   induction layers with
   | nil =>
-    intro inputs other_inputs last agree position le
-    exact agree position le
-  | cons layer layers ih =>
-    intro inputs other_inputs last agree position le
-    have rest_is_causal := ih fun other other_in =>
+    intro inputs other_inputs last agree position position_le_last
+    exact agree position position_le_last
+  | cons layer rest_layers rest_layers_are_causal =>
+    intro inputs other_inputs last agree position position_le_last
+    have rest_is_causal := rest_layers_are_causal fun other other_in =>
       every_layer_is_causal other (List.mem_cons_of_mem _ other_in)
     have layer_is_causal := every_layer_is_causal layer List.mem_cons_self
     exact rest_is_causal _ _ last
       (fun earlier earlier_le => layer_is_causal inputs other_inputs last agree
-        earlier earlier_le) position le
+        earlier earlier_le) position position_le_last
 
 /-- **The key-value cache is right.** With a stack of causal attention layers,
 the outputs at the positions up to `last` do not change when tokens are added
@@ -194,15 +215,19 @@ again. -/
 theorem stored_outputs_stay_right_when_tokens_are_added
     (scores : List (Value → Value → ℝ))
     (values : List (Value → Value))
-    (inputs longer_inputs : TokenSequence Value)
+    (inputs : TokenSequence Value)
+    (longer_inputs : TokenSequence Value)
     (last : ℕ)
     (same_up_to_last :
       ∀ position ≤ last, inputs position = longer_inputs position) :
-    let stack := (List.zipWith APPLY_CAUSAL_ATTENTION scores values).foldr
-      (fun layer rest => rest ∘ layer) id
-    ∀ position ≤ last,
-      stack inputs position = stack longer_inputs position := by
-  intro stack
+    let layers : List (SequenceLayer Value) :=  -- layer number k uses scores[k] and values[k]
+      List.zipWith APPLY_CAUSAL_ATTENTION scores values
+    let stack : SequenceLayer Value :=
+      layers.foldr (fun layer rest => rest ∘ layer) id
+    let outputs_are_unchanged : Prop :=
+      ∀ position ≤ last, stack inputs position = stack longer_inputs position
+    outputs_are_unchanged := by
+  unfold_named_pieces
   refine a_stack_of_causal_layers_is_causal _ ?_ inputs longer_inputs last
     same_up_to_last
   intro layer layer_in
