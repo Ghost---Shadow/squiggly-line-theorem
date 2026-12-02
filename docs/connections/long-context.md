@@ -60,8 +60,11 @@ holds for any weights, and the weights need not come from scores at all.
 - The bound is for one head at one position. It says nothing about the effect through many
   layers, where the error of one layer is the input of the next.
 - It is a worst case over values in the range. For particular values the error can be smaller.
-  It is **open** whether it is sharp for softmax weights (it is sharp for general weights:
-  put the dropped weight on the bound that is furthest from the kept average).
+  It is sharp for general weights (put the dropped weight on the bound that is furthest from the
+  kept average). For softmax weights the notebook `experiments/connections/long_context.ipynb`
+  **measured** it sharp too: with the worst-case values (the dropped tokens on the end of the range
+  furthest from the kept average) every softmax weight vector tried reached the bound, ratio
+  1.000000. That is measured, not proved in Lean. (Corrected 2 Dec 2026: this paragraph said it was open.)
 - That the dropped share is small is not proved. `every_token_gets_a_share` gives only that
   each token has at least `exp(-2B) / n` of the weight, so with bounded scores the dropped
   share is not small unless few tokens are dropped or the scores are spread out. **Open** for

@@ -92,7 +92,11 @@ token `d` steps back; `d = 0` is the query's own position). The score of the tok
 **Check (2 Dec 2026, before the proof).** Python, random `n <= 60`, `D <= 20`, `m` in
 `[0.01, 3]`, `B` in `[0, 2]`, with `other` random and with the adversarial choice `other = +B`
 beyond `D` and `-B` before: the share of the far tokens divided by the formula never exceeded
-0.951 in 20 000 draws. The formula is correct and not loose by a large factor in that range.
+0.951 in 20 000 draws. The formula is correct in that range. It is **loose when the penalty is small**: the notebook
+`experiments/connections/long_context.ipynb` measures the largest far share over the formula at 0.00995
+at penalty 0.01, about a hundred times below it, and about 0.95 for penalty 3 or more; the slack is the
+factor 1 / (1 - exp(-penalty)). (Corrected 2 Dec 2026: this sentence said it was not loose by a large
+factor.)
 (It is above 1, hence empty, when `m (D + 1)` is small compared to `2B`.)
 
 **Why.** Each far token's exponential is at most `exp(B) * exp(-m d)`. The far distances are
