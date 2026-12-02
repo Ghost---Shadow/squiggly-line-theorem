@@ -206,7 +206,7 @@ With both fixed it runs to completion (~5 min on CPU). It trains a
 784-512-256-128-64-10 MLP on MNIST for 3 epochs (97.59% test accuracy) and
 renders the committed `flock_*` and `embedding_squiggle_*` figures.
 
-**Verdict: (b), a visualization**, like `rnn_snake.py`. It traces how 1s and 5s
+**Verdict: (b), a visualization**, like `experiments/scripts_moved/rnn_snake.ipynb`. It traces how 1s and 5s
 move through the layers of a *trained* network, and the only quantity it
 computes is the distance between class centroids per layer. It measures
 nothing about coverage or distance to data at initialization, so it neither
@@ -214,7 +214,7 @@ tests nor bears on the conjecture. Kept. Its closing "Observed flock behaviors"
 lines are hardcoded like the other `KEY FINDINGS` blocks, but they make no
 claim about the conjecture.
 
-## 9. `rnn_snake.py`, `transformer_snake.py`
+## 9. `experiments/scripts_moved/rnn_snake.ipynb`, `transformer_snake.py`
 
 Both run clean. Neither tests the conjecture — they plot hidden-state
 trajectories of untrained random networks through PCA and time axes. They are
