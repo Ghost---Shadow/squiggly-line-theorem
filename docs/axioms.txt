@@ -146,6 +146,7 @@ SquigglyLine.distance_field_is_at_least_zero: Classical.choice, Quot.sound, prop
 SquigglyLine.distance_field_is_zero_exactly_on_the_line: Classical.choice, Quot.sound, propext
 SquigglyLine.distance_field_slope_is_at_most_one: Classical.choice, Quot.sound, propext
 SquigglyLine.distillation_gives_a_finite_target: Classical.choice, Quot.sound, propext
+SquigglyLine.dominant_term_egg_carton_covers_its_band_within_half_a_wave: Classical.choice, Quot.sound, propext
 SquigglyLine.dot_product_after_two_turns_depends_on_angle_gap: Classical.choice, Quot.sound, propext
 SquigglyLine.dropout_adds_a_penalty: Classical.choice, Quot.sound, propext
 SquigglyLine.dropout_adds_a_penalty_over_a_dataset: Classical.choice, Quot.sound, propext
