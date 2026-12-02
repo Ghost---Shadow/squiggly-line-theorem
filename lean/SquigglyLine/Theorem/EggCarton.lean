@@ -23,8 +23,9 @@ What is proved, in the three parts of the squiggly line theorem:
   most the sum of `|amplitude| * (|frequency_x| + |frequency_y|)`, and
   `squeezing_an_egg_carton_scales_its_frequencies` turns a squeeze into larger
   frequencies. `egg_carton_pays_the_slope_tax` is the sandwich for it.
-* **Closer** is not proved here. For one term it is the sine argument twice;
-  for many terms it is open.
+* **Closer.** `squeezed_egg_carton_covers_its_band_within_a_shorter_reach`:
+  a squeeze divides the reach. `one_term_egg_carton_covers_its_band_within_half_a_wave`:
+  for one term it is the sine argument twice. For many terms it is open.
 
 | Name                           | Meaning                                        |
 |--------------------------------|------------------------------------------------|
@@ -39,6 +40,7 @@ import Mathlib.Analysis.Fourier.AddCircle
 import SquigglyLine.Theorem.RandomPhase
 import SquigglyLine.Theorem.Compression
 import SquigglyLine.Theorem.Sandwich
+import SquigglyLine.Theorem.SineCloser
 
 namespace SquigglyLine
 
@@ -337,5 +339,66 @@ theorem egg_carton_pays_the_slope_tax
     vertical_error ≤ stretch * nearest_distance :=
   vertical_error_is_at_most_stretch_times_nearest_distance
     (every_egg_carton_has_bounded_slope amplitude frequency_x frequency_y phases) data_point
+
+/-! ## Closer -/
+
+/-- **Closer, from the line to the surface.** If one draw of the egg carton
+covers a band within a reach, the same draw squeezed by a positive factor
+covers it within the reach divided by the factor. This is the library's
+squeeze theorem, used on the plane. -/
+theorem squeezed_egg_carton_covers_its_band_within_a_shorter_reach
+    (amplitude frequency_x frequency_y : Term → ℝ)
+    (phases : EggCartonPhases Term)
+    {reach : ℝ} {band : Set ℝ} {squeeze_factor : ℝ}
+    (covers : COVERS_WITHIN
+      ((MAKE_RANDOM_EGG_CARTON amplitude frequency_x frequency_y).eval phases) reach band)
+    (squeeze_pos : 0 < squeeze_factor) :
+    COVERS_WITHIN
+      ((MAKE_RANDOM_EGG_CARTON amplitude
+        (fun term => squeeze_factor * frequency_x term)
+        (fun term => squeeze_factor * frequency_y term)).eval phases)
+      (reach / squeeze_factor) band := by
+  rw [← squeezing_an_egg_carton_scales_its_frequencies]
+  exact covers.squeezing_divides_the_reach squeeze_pos
+
+/-- **Closer, for one term.** An egg carton with one term covers the band
+`[-|amplitude|, |amplitude|]` within the larger of a half wave across and a
+half wave up: move up until the wave up is at its top, then move across until
+the wave across has the right height. -/
+theorem one_term_egg_carton_covers_its_band_within_half_a_wave
+    [Unique Term]
+    (amplitude frequency_x frequency_y : Term → ℝ)
+    (frequency_x_pos : ∀ term, 0 < frequency_x term)
+    (frequency_y_pos : ∀ term, 0 < frequency_y term)
+    (phases : EggCartonPhases Term) :
+    let egg_carton := (MAKE_RANDOM_EGG_CARTON amplitude frequency_x frequency_y).eval phases
+    let half_wave := max (π / frequency_x default) (π / frequency_y default)
+    COVERS_WITHIN egg_carton half_wave (GET_SINE_BAND (amplitude default)) := by
+  intro egg_carton half_wave
+  obtain ⟨phase_x, hx⟩ := circle_sine_is_a_real_sine (phases default).1
+  obtain ⟨phase_y, hy⟩ := circle_sine_is_a_real_sine (phases default).2
+  have value : ∀ point : ℝ × ℝ, egg_carton point
+      = amplitude default * sin (frequency_x default * point.1 + phase_x)
+        * sin (frequency_y default * point.2 + phase_y) := by
+    intro point
+    simp only [egg_carton, MAKE_RANDOM_EGG_CARTON, GET_EGG_CARTON_VALUE,
+      Finset.univ_unique, Finset.sum_singleton, hx, hy]
+  intro point label label_in_band
+  -- Up: the wave up reaches its top.
+  obtain ⟨up, up_near, up_top⟩ :=
+    sine_covers_its_band_within_half_a_wave 1 phase_y (frequency_y_pos default)
+      point.2 1 ⟨by norm_num, by norm_num⟩
+  -- Across: the wave across gives the label.
+  obtain ⟨across, across_near, across_hit⟩ :=
+    sine_covers_its_band_within_half_a_wave (amplitude default) phase_x
+      (frequency_x_pos default) point.1 label label_in_band
+  refine ⟨(across, up), ?_, ?_⟩
+  · rw [Prod.dist_eq]
+    exact max_le_max across_near up_near
+  · rw [value]
+    have top : sin (frequency_y default * up + phase_y) = 1 := by simpa using up_top
+    simp only at across_hit
+    rw [top, mul_one]
+    exact across_hit
 
 end SquigglyLine
