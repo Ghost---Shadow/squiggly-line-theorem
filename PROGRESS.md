@@ -43,7 +43,7 @@ chapter lacks any of the four is also an item.
 <!-- burndown:start -->
 ![Burn-down chart: items still to do against the date, with the straight line to zero](docs/burndown.svg)
 
-**ETA 2026-12-25.** 299.0 items are left. The pace so far is 90 items per working day (181 items ticked on 2 working days), and the project is worked on 1 day a week, so that is 3.3 more working days. That is a short history, and the items are not of equal size, so treat it as a guess, not a promise. 6 more items were ticked in overtime, outside the working day. They lower the items left and are not counted in the pace. As of 2026-12-02. The blue line is read from git (every commit that changed this list); the dashed line is the straight line to zero at that pace. When items are added to the list the blue line goes up; such a step is not counted in the pace.
+**ETA 2026-12-29.** 342.0 items are left. The pace so far is 90 items per working day (181 items ticked on 2 working days), and the project is worked on 1 day a week, so that is 3.8 more working days. That is a short history, and the items are not of equal size, so treat it as a guess, not a promise. 6 more items were ticked in overtime, outside the working day. They lower the items left and are not counted in the pace. As of 2026-12-02. The blue line is read from git (every commit that changed this list); the dashed line is the straight line to zero at that pace. When items are added to the list the blue line goes up; such a step is not counted in the pace.
 <!-- burndown:end -->
 
 ## First priority since 2 Dec 2026: the egg carton model
@@ -211,6 +211,85 @@ Added on 2 Dec 2026 with the standard above. Each item is done when the chapter 
 - [ ] A diagram in chapter 47
 - [ ] A diagram in chapter 48
 - [ ] A diagram in chapter 49
+
+## Python outside notebooks, and notebooks without links
+
+Added on 2 Dec 2026 with the rule "Where Python code lives" in [`CLAUDE.md`](CLAUDE.md): code that runs an
+experiment, draws a graph or draws a diagram goes in a notebook; a `.py` file is only tooling or utils.
+**Scan of 2 Dec 2026** (all tracked files: 51 `.py`, 54 `.ipynb`):
+
+- **Allowed, 20 files**: tooling (`book/tools/` 3, `lean/tools/have_stats.py`, `scripts/`: `check_docs_lean`,
+  `chime_when_idle`, `find_theorem`, `keep_going_hook`, `make_references_page`, `print_axioms`,
+  `readme_progress`, `refresh_theorem_index`, `rename_theorems`, `usage_statusline`) and utils
+  (`scripts/utils.py`, `scripts/curves.py`, `experiments/part1/common.py`, `experiments/optics/optics.py`,
+  `experiments/optics/discs.py`, `experiments/optics/test_discs.py`).
+- **Violations, 31 files**: experiment, graph or diagram code in a script (items below), and 3 files that
+  need a decision.
+- **Notebooks**: every notebook has a title cell and, except chapter 47's, section headers; 9 lack a link
+  back to a book chapter (the notebooks of chapters 1 to 49 and the optics and connections ones are listed
+  below). The Lean file and plain-English page links the rule also asks for are missing from the notebooks
+  of chapters 1 to 49 (they predate the rule); they are added when a notebook is touched, and not counted here.
+
+Each script item is done when its code is in a notebook (the script is deleted, or kept only as a util that
+the notebook imports, with no experiment in it) and the chapter links to the notebook.
+
+Diagram scripts (each moves into the notebook of its chapter or chapters, in a `## Diagrams` section):
+
+- [ ] Script to notebook: `experiments/connections/draw_egg_carton_diagrams.py` (chapter 50)
+- [ ] Script to notebook: `experiments/connections/draw_fourier_series_diagrams.py` (chapter 51)
+- [ ] Script to notebook: `experiments/connections/draw_heat_equation_diagrams.py` (chapter 52)
+- [ ] Script to notebook: `experiments/connections/draw_gated_layers_diagrams.py` (chapter 53)
+- [ ] Script to notebook: `experiments/diagrams/draw_ch01_to_08.py` (chapters 1 to 8)
+- [ ] Script to notebook: `experiments/diagrams/draw_ch09_to_16.py` (chapters 9 to 16)
+- [ ] Script to notebook: `experiments/diagrams/draw_ch17_to_24.py` (chapters 17 to 24; being written, 2 Dec 2026)
+- [ ] Script to notebook: `experiments/diagrams/draw_ch25_to_32.py` (chapters 25 to 32; being written, 2 Dec 2026)
+- [ ] Script to notebook: `experiments/diagrams/draw_ch33_to_40.py` (chapters 33 to 40; being written, 2 Dec 2026)
+
+Experiment scripts in `experiments/optics/` (long runs, some on the graphics card: a thin notebook that imports the utils and calls the run; the graphics-card clearance rule still applies):
+
+- [ ] Script to notebook: `experiments/optics/make_digit_animation.py`
+- [ ] Script to notebook: `experiments/optics/run_discs.py`
+- [ ] Script to notebook: `experiments/optics/run_fabrication.py`
+- [ ] Script to notebook: `experiments/optics/run_lamp.py`
+- [ ] Script to notebook: `experiments/optics/run_made_plate.py`
+- [ ] Script to notebook: `experiments/optics/run_sweep.py`
+- [ ] Script to notebook: `experiments/optics/tune_recipe.py`
+
+Experiment scripts in `scripts/` (each is moved into a notebook, or deleted if a notebook already covers it; the chapters that cite it keep working):
+
+- [ ] Script to notebook: `scripts/coverage_measure.py`
+- [ ] Script to notebook: `scripts/double_descent.py`
+- [ ] Script to notebook: `scripts/fourier_params.py`
+- [ ] Script to notebook: `scripts/frequency_isolation.py`
+- [ ] Script to notebook: `scripts/hilbert.py`
+- [ ] Script to notebook: `scripts/initial_mse.py`
+- [ ] Script to notebook: `scripts/more_effects.py`
+- [ ] Script to notebook: `scripts/quantum.py`
+- [ ] Script to notebook: `scripts/random_relu_length.py`
+- [ ] Script to notebook: `scripts/relu_chain.py`
+- [ ] Script to notebook: `scripts/rnn_snake.py`
+- [ ] Script to notebook: `scripts/saturation_scaling.py`
+- [ ] Script to notebook: `scripts/snake_relu.py`
+- [ ] Script to notebook: `scripts/transformer_snake.py`
+- [ ] Script to notebook: `scripts/wind_tunnel.py`
+
+Decisions (graphing or measuring code that may count as tooling; the author decides, and the answer is written here):
+
+- [ ] Decide: is `scripts/readme_figures.py` tooling or an experiment (draws the README figures)?
+- [ ] Decide: is `scripts/readme_before_after.py` tooling or an experiment (draws the README before/after figures)?
+- [ ] Decide: is `scripts/audit_legacy_metrics.py` tooling or an experiment (audits the legacy metrics that `CLAUDE.md` says not to fix)?
+
+Notebooks that need a link back to a book chapter (and chapter 47's needs section headers):
+
+- [ ] Notebook link to the book: `experiments/connections/egg_carton.ipynb` (chapter 50)
+- [ ] Notebook link to the book: `experiments/connections/fourier_series.ipynb` (chapter 51)
+- [ ] Notebook link to the book: `experiments/connections/heat_equation.ipynb` (chapter 52)
+- [ ] Notebook link to the book: `experiments/connections/swiglu_trade.ipynb` (chapter 53)
+- [ ] Notebook link to the book: `experiments/connections/parity_zigzag.ipynb` (chapter 49)
+- [ ] Notebook link to the book: `experiments/connections/prime_clocks.ipynb` (chapter 48)
+- [ ] Notebook link to the book: `experiments/optics/plates_that_can_be_made.ipynb` (no chapter cites it, only `docs/networks/polarizer-classifier.md`; chapter 12 is the nearest, the author decides)
+- [ ] Notebook link to the book: `experiments/optics/polarizer_classifier.ipynb` (no chapter cites it, only `docs/networks/polarizer-classifier.md`; chapter 12 is the nearest, the author decides)
+- [ ] Notebook section headers: `experiments/part7/ch47_what_is_not_here.ipynb` (1 section header; add one per experiment)
 
 ## Priority 1: a search tool over the theorems
 

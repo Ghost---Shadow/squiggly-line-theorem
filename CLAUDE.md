@@ -31,8 +31,9 @@ The author's order of work (2 Dec 2026), for every item of `PROGRESS.md`:
 2. **Lean.** Write it in Lean and make sure it compiles, with no `sorry` and only the three
    standard axioms (`scripts/print_axioms.py --check`). **Commit and push it here**, before
    step 4, so the version before the style translation is kept in the history.
-3. **Experiment.** A Sonnet agent writes the code for it and checks it with numbers, with the
-   prediction written before the run (the rules below).
+3. **Experiment.** A Sonnet agent writes the code for it, in a notebook (see "Where Python code
+   lives"), and checks it with numbers, with the prediction written before the run (the rules
+   below).
 4. **Lean style.** Another Sonnet agent translates the proof into the style of `lean/STYLE.md`
    (brief: `lean/PORTING.md`).
 5. **Book.** Add a chapter, or a section of one, in the style of the existing chapters
@@ -107,6 +108,28 @@ A fresh container has no Lean and no PyTorch. Install them once:
     pip install -r requirements.txt
 
 There is no graphics card in the container; a GPU run waits for the author's clearance.
+
+## Where Python code lives: notebooks, not scripts
+
+Set by the author on 2 Dec 2026. Python code that runs an experiment, draws a graph or draws a
+diagram goes in a **Jupyter notebook** (`.ipynb`) under `experiments/`, not in a `.py` script.
+
+- **A `.py` file is allowed only for tooling or utils.** *Tooling* is what runs the repository:
+  `scripts/` (search tool, checks, progress bar, hooks) and `book/tools/` (the book checks).
+  *Utils* are helper modules that a notebook imports and that hold functions only, no experiment
+  (for example `experiments/part1/common.py`, `experiments/optics/optics.py`). If code makes a
+  claim or a picture, it is not a util: put it in a notebook.
+- **Section headers.** A notebook is laid out as a short document: a title cell, then one `##`
+  section per experiment (claim and prediction, run, result), then `## Diagrams` and
+  `## Graphs` for the pictures that go into the book, then `## Run it yourself` with the command.
+- **Links back to the book.** The first cell links to the chapter or chapters it checks
+  (`../../book/NN-name.md`), to the Lean file it tests and to the plain-English page. Each
+  section header names the chapter section its claim comes from. The chapter links to its
+  notebook in turn ("In the repository" and "Run it yourself").
+- **Diagrams and graphs are drawn in the notebook** and saved to `book/figures/` from a cell
+  there, so a figure can be traced to the cell that made it.
+- **Existing scripts** that draw diagrams (`experiments/connections/draw_*_diagrams.py`,
+  `experiments/diagrams/draw_ch*.py`) are to be moved into notebooks; `PROGRESS.md` lists it.
 
 ## Rules for experiments
 
