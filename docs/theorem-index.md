@@ -3,7 +3,7 @@
 This page is written by `python scripts/find_theorem.py index --write`. Do not edit it by
 hand. `python scripts/find_theorem.py index --check` fails when it is out of date.
 
-It lists 627 theorems and 216 definitions of the Lean library.
+It lists 639 theorems and 221 definitions of the Lean library.
 
 ## How to look something up
 
@@ -112,6 +112,8 @@ its doc comment says first, and the file (under `lean/SquigglyLine/`).
 - `GET_GRAPH`: The squiggly line: the graph of the model. `Theorem/Defs.lean`
 - `GET_GRATING_STEP`: The step of the wave made by a plate whose axis turns half a turn ... `Networks/TravellingLight.lean`
 - `GET_HALF_WAVE`: Half a wave across or up of the main term, whichever is longer. `Theorem/EggCartonTheorem.lean`
+- `GET_HYPER_EGG_CARTON_BASE`: The same sum with every frequency-times-input set to zero: only the ... `Theorem/HyperEggCarton.lean`
+- `GET_HYPER_EGG_CARTON_VALUE`: The sum of hyper egg-carton terms at one point, for given phases. `Theorem/HyperEggCarton.lean`
 - `GET_INPUT`: The input (the `x` part) of a data point. `Theorem/Defs.lean`
 - `GET_LABEL`: The label (the `y` part) of a data point. `Theorem/Defs.lean`
 - `GET_LASSO_COST`: The lasso cost of one weight: half the squared miss of the target ... `Supporting/Training/Regularisers.lean`
@@ -145,6 +147,7 @@ its doc comment says first, and the file (under `lean/SquigglyLine/`).
 - `HAS_TIGHT_FEATURES`: The features are orthogonal on the data side, each with squared ... `Networks/ExchangeRate.lean`
 - `HiddenVectors`: One row of hidden numbers for each item of a finite set. `Supporting/NetworkShape/Mixtures.lean`
 - `HOLDS_FOR_EVERY_SINE`: The claim holds for every positive frequency and every phase. `Theorem/RandomPhase.lean`
+- `HyperPhases`: The phases of every term: one angle per term and axis. `Theorem/HyperEggCarton.lean`
 - `InputPerExample`: One input for each training example. `Networks/Lift.lean`
 - `InputReaders`: How each hidden unit reads the input: `read_input unit input` is the ... `Supporting/Training/Symmetry.lean`
 - `INTERPOLATE_WITH_RELU`: The network made of the first `ramp_count` ramps, each scaled to ... `Supporting/NetworkShape/UniversalApproximation.lean`
@@ -172,9 +175,11 @@ its doc comment says first, and the file (under `lean/SquigglyLine/`).
 - `MAKE_LIGHT`: An arrow of length `amplitude` at angle `light_angle`: light of ... `Networks/ThreePolarizers.lean`
 - `MAKE_PLATE_MATRIX`: The transition matrix of one plate. `Networks/MarkovChains.lean`
 - `MAKE_RANDOM_EGG_CARTON`: The egg-carton sum with uniformly random, independent phases. `Theorem/EggCarton.lean`
+- `MAKE_RANDOM_HYPER_EGG_CARTON`: The hyper egg-carton sum with uniformly random, independent phases. `Theorem/HyperEggCarton.lean`
 - `MAKE_RANDOM_PHASE_SINE`: The sine `amplitude * sin(frequency * input + phase)` with a ... `Theorem/RandomPhase.lean`
 - `MAKE_RANDOM_PHASE_WAVE`: The wave `input ↦ profile(frequency * input + phase)` with a ... `Theorem/RandomPhase.lean`
 - `MAKE_SQUEEZED_EGG_CARTON`: The egg carton with every frequency multiplied by the squeeze factor. `Theorem/EggCartonTheorem.lean`
+- `MAKE_SQUEEZED_HYPER_EGG_CARTON`: The hyper egg carton with every frequency multiplied by the squeeze ... `Theorem/HyperEggCartonTheorem.lean`
 - `MAKE_TWO_PRIME_WAVE`: The sum of the waves of two primes, as a function of the height. `Connections/PrimeWaves.lean`
 - `MAKE_WAVE`: A wave across the line: the light at each point is `step` times the ... `Networks/TravellingLight.lean`
 - `MARK_ACTION`: The label that says "action `taken_action` was taken": one for ... `Supporting/Training/PolicyGradient.lean`
@@ -298,7 +303,25 @@ write the name.
 #### [EggCartonTheorem.lean](../lean/SquigglyLine/Theorem/EggCartonTheorem.lean): The squiggly line theorem, for an egg carton with one dominant term.
 
 - `squeezed_dominant_egg_carton_covers_its_band`: Every draw of the squeezed egg carton covers the dominant band within the half wave divided by the ...
-- `squiggly_line_theorem_for_the_egg_carton`: The squiggly line theorem (for an egg carton with one dominant term).
+- `squiggly_line_theorem_for_the_egg_carton`: The squiggly line theorem (for an egg carton with one dominant term). (ch 50)
+
+#### [HyperEggCarton.lean](../lean/SquigglyLine/Theorem/HyperEggCarton.lean): The hyper egg carton: the egg carton of `EggCarton.lean` with any finite set
+
+- `hyper_egg_carton_base_is_measurable`: The sum with only the phases left depends on the phases in a measurable way, so its distribution is ...
+- `hyper_egg_carton_output_is_the_base_at_uniform_phases`: The output at any input is the hyper egg carton at uniform phases.
+- `hyper_egg_carton_has_the_same_output_distribution_at_every_input`: The hyper egg carton has the same output distribution at every input.
+- `squeezing_a_hyper_egg_carton_scales_its_frequencies`: Squeezing the hyper egg carton scales its frequencies.
+- `squeezing_a_hyper_egg_carton_changes_no_one_point_distribution`: No better.
+- `product_of_bounded_numbers_changes_by_at_most_the_sum_of_the_changes`: A product of numbers that are at most 1 in size changes by at most the sum of the changes of its ...
+- `every_hyper_egg_carton_has_bounded_slope`: Steeper.
+- `hyper_egg_carton_pays_the_slope_tax`: The slope tax for the hyper egg carton.
+- `squeezed_hyper_egg_carton_covers_its_band_within_a_shorter_reach`: Closer, from the line to the hyper surface.
+- `dominant_term_hyper_egg_carton_covers_its_band`: Closer, with one dominant term.
+
+#### [HyperEggCartonTheorem.lean](../lean/SquigglyLine/Theorem/HyperEggCartonTheorem.lean): The squiggly line theorem, for a hyper egg carton with one dominant term.
+
+- `squeezed_dominant_hyper_egg_carton_covers_its_band`: Every draw of the squeezed hyper egg carton covers the dominant band within the reach divided by ...
+- `squiggly_line_theorem_for_the_hyper_egg_carton`: The squiggly line theorem (for a hyper egg carton with one dominant term).
 
 #### [Marginal.lean](../lean/SquigglyLine/Theorem/Marginal.lean): A regression loss sees only one-point marginals.
 
