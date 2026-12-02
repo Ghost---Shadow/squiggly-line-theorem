@@ -50,6 +50,10 @@ For the polarizers, take turns of 60° and 0°. The pair keeps
 `cos 60° × cos 0° = 0.5 × 1 = 0.5`. Two turns of the average, 30°, keep
 `cos 30° × cos 30° = 0.75`. The even pair keeps more.
 
+![Diagram of the example of this chapter, a schematic drawn by a script from the chapter's numbers. Left: the line of fits weight 1 plus weight 2 equals 4, the start (1, 0), the move (1.5, 1.5) along the features (1, 1) to the landing point (2.5, 1.5) with a right angle there, and the other fits (4, 0) and (0, 4), each reached by the move plus a slide along the line. Right: bars of the light kept by plates turned 60° and 0° (0.5) and by plates turned 30° and 30° (0.75).](figures/17-diagram-shortest-trip.png)
+
+*Diagram of the example above, drawn from its numbers by `experiments/diagrams/draw_ch17_to_24.py`; it is a schematic, not a measurement. On the left, look at the right angle at the landing point: every other trip is the move plus a slide along the line, so it can only be longer. On the right, look at the orange bars: the even pair keeps 0.75 and the uneven pair 0.5.*
+
 ## The statement
 
 ```lean

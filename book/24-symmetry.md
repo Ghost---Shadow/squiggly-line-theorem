@@ -44,6 +44,10 @@ along it: the weights become `(2.6, 4.3)`, with squared length
 `6.76 + 18.49 = 25.25`. That is `25 + 0.1² × 25`, the old squared length
 plus the squared step.
 
+![Diagram of the examples of this chapter, a schematic drawn by a script from the chapter's numbers. Left: the error squared against the weight for the model 2 times weight, with its fit at 2, and for the rescaled model 0.2 times weight, with a wider valley and its fit at 20, both starting at 16. Middle: the weights (3, 4) on a circle of length 5 and a step at right angles to them. Right: a zoom showing the length squared rising from 25 to 25.25.](figures/24-diagram-symmetry.png)
+
+*Diagram of the first two examples above, drawn from their numbers by `experiments/diagrams/draw_ch17_to_24.py`; it is a schematic, not a measurement, and the step in the middle panel is drawn four times as long. On the left, look at the two valleys: the same outputs, a hundredth of the curvature and ten times the travel. On the right, look at the dashed circle: a step at a right angle always lands outside the circle it left.*
+
 **Balance.** The model is `first_weight × second_weight`, the label is 0,
 `first_weight = 3`, `second_weight = 1` and `learning_rate = 0.1`. The
 error is 3. The weights become `3 − 0.1 × 3 × 1 = 2.7` and

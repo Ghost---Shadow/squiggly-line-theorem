@@ -43,7 +43,7 @@ chapter lacks any of the four is also an item.
 <!-- burndown:start -->
 ![Burn-down chart: items still to do against the date, with the straight line to zero](docs/burndown.svg)
 
-**ETA 2026-12-25.** 326.0 items are left. The pace so far is 98 items per working day (197 items ticked on 2 working days), and the project is worked on 1 day a week, so that is 3.3 more working days. That is a short history, and the items are not of equal size, so treat it as a guess, not a promise. 6 more items were ticked in overtime, outside the working day. They lower the items left and are not counted in the pace. As of 2026-12-02. The blue line is read from git (every commit that changed this list); the dashed line is the straight line to zero at that pace. When items are added to the list the blue line goes up; such a step is not counted in the pace.
+**ETA 2026-12-24.** 318.0 items are left. The pace so far is 102 items per working day (205 items ticked on 2 working days), and the project is worked on 1 day a week, so that is 3.1 more working days. That is a short history, and the items are not of equal size, so treat it as a guess, not a promise. 6 more items were ticked in overtime, outside the working day. They lower the items left and are not counted in the pace. As of 2026-12-02. The blue line is read from git (every commit that changed this list); the dashed line is the straight line to zero at that pace. When items are added to the list the blue line goes up; such a step is not counted in the pace.
 <!-- burndown:end -->
 
 ## First priority since 2 Dec 2026: the egg carton model
@@ -178,14 +178,14 @@ Added on 2 Dec 2026 with the standard above. Each item is done when the chapter 
 - [x] A diagram in chapter 14
 - [x] A diagram in chapter 15
 - [x] A diagram in chapter 16
-- [ ] A diagram in chapter 17
-- [ ] A diagram in chapter 18
-- [ ] A diagram in chapter 19
-- [ ] A diagram in chapter 20
-- [ ] A diagram in chapter 21
-- [ ] A diagram in chapter 22
-- [ ] A diagram in chapter 23
-- [ ] A diagram in chapter 24
+- [x] A diagram in chapter 17
+- [x] A diagram in chapter 18
+- [x] A diagram in chapter 19
+- [x] A diagram in chapter 20
+- [x] A diagram in chapter 21
+- [x] A diagram in chapter 22
+- [x] A diagram in chapter 23
+- [x] A diagram in chapter 24
 - [x] A diagram in chapter 25
 - [x] A diagram in chapter 26
 - [x] A diagram in chapter 27

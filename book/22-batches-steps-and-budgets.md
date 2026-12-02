@@ -42,6 +42,10 @@ of `param_count × data_count`. At 20 parameters and 5 data the terms are
 10 and 10 the loss is `0.8 + 0.2 = 1.0`, and at 40 and 2.5 it is
 `0.2 + 0.8 = 1.0`. Both are worse.
 
+![Diagram of the three examples of this chapter, a schematic drawn by a script from the chapter's numbers. Left: two small steps on two batches end at weight 0.39 and one big step ends at 0.4, a gap of 0.01. Middle: the cost of covering distance 1 is 1 in one step, 0.1 in ten steps when the cost is the square of the step, and 1 in ten steps when the cost is the step. Right: the two terms of the loss at 10 and 10, 20 and 5, and 40 and 2.5, summing to 1, 0.8 and 1.](figures/22-diagram-batches-steps-budget.png)
+
+*Diagram of the examples above, drawn from their numbers by `experiments/diagrams/draw_ch17_to_24.py`; it is a schematic, not a measurement. In each panel look at the comparison the example makes: the 0.01 gap between the arrows, the short green bar of ten small steps, and the lowest stack, where the two terms are equal.*
+
 ## The statement
 
 ```lean

@@ -45,6 +45,10 @@ gradient from the loss.
 - AdamW: every weight is multiplied by `1 − 0.1 × 0.5 = 0.95` a step.
   After 10 steps each is 0.95 to the power 10, about 0.60, of what it was.
 
+![Diagram of the example of this chapter, a schematic drawn by a script from the chapter's numbers. Left: the length of one step in a strong direction (strength 100) and a weak one (strength 0.01) for plain descent, 150 and 0.015, and for the sign rule, 0.5 in both. Middle: the gap of 3 closing by 0.5 a step to zero in 6 steps under the sign rule, against 2.91 left after 6 steps under plain descent with strength 0.01. Right: a weight of 4 and a weight of 0.1 after one step with decay put inside Adam (3.9 and 0) and with AdamW (3.8 and 0.095).](figures/23-diagram-adam-scaling.png)
+
+*Diagram of the example above, drawn from its numbers by `experiments/diagrams/draw_ch17_to_24.py`; it is a schematic, not a measurement, and it does not draw the clipping paragraph. On the left, look at the two orange bars: whatever the strength, the sign rule takes the same step. On the right, look at the small weight: inside Adam it is gone, under AdamW it keeps its proportion.*
+
 Clipping: with `limit = 2` and `learning_rate = 0.1`, a gradient of
 length 100 is cut to length 2. After 50 steps the weights have moved at
 most `50 × 0.1 × 2 = 10`, whatever the gradients were.
