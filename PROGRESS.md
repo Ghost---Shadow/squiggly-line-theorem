@@ -20,7 +20,7 @@ priority on 25 Nov 2026. The
 <!-- burndown:start -->
 ![Burn-down chart: items still to do against the date, with the straight line to zero](docs/burndown.svg)
 
-**ETA 2027-01-03.** 299.0 items are left. The pace so far is 66 items per working day (131 items ticked on 2 working days), and the project is worked on 1 day a week, so that is 4.6 more working days. That is a short history, and the items are not of equal size, so treat it as a guess, not a promise. 6 more items were ticked in overtime, outside the working day. They lower the items left and are not counted in the pace. As of 2026-12-02. The blue line is read from git (every commit that changed this list); the dashed line is the straight line to zero at that pace. When items are added to the list the blue line goes up; such a step is not counted in the pace.
+**ETA 2027-01-02.** 295.0 items are left. The pace so far is 68 items per working day (135 items ticked on 2 working days), and the project is worked on 1 day a week, so that is 4.4 more working days. That is a short history, and the items are not of equal size, so treat it as a guess, not a promise. 6 more items were ticked in overtime, outside the working day. They lower the items left and are not counted in the pace. As of 2026-12-02. The blue line is read from git (every commit that changed this list); the dashed line is the straight line to zero at that pace. When items are added to the list the blue line goes up; such a step is not counted in the pace.
 <!-- burndown:end -->
 
 ## First priority since 2 Dec 2026: the egg carton model
@@ -99,11 +99,11 @@ runs and its prediction has a verdict.
 
 ### SwiGLU (section G)
 
-- [ ] G1, Lean: one gated unit computes `x_i * x_j`, the parity of two bits
+- [x] G1, Lean: one gated unit computes `x_i * x_j`, the parity of two bits
 - [ ] G1, Lean: the number of ReLU units that `x * y` needs grows as the allowed error falls
-- [ ] G1, Lean: close to zero the swish is half its input plus a small square term
-- [ ] G1, Lean: the slope of a product on a box
-- [ ] G2, Lean: the slope of the swish lies between about -0.1 and 1.1
+- [x] G1, Lean: close to zero the swish is half its input plus a small square term
+- [x] G1, Lean: the slope of a product on a box (R per factor; 2R when both move)
+- [x] G2, Lean: the slope of the swish lies between about -0.1 and 1.1
 - [ ] G4 step 1, Lean: the most squiggles per parameter for a ReLU, a bilinear and a SwiGLU layer
 - [ ] G4 step 2, Lean: the fewest parameters each layer needs for a target with `k` squiggles
 - [ ] G4 step 3, Lean: the sandwich for the two layers side by side, and where the trade turns
