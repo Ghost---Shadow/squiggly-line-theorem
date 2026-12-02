@@ -43,7 +43,7 @@ chapter lacks any of the four is also an item.
 <!-- burndown:start -->
 ![Burn-down chart: items still to do against the date, with the straight line to zero](docs/burndown.svg)
 
-**ETA 2026-12-20.** 293.0 items are left. The pace so far is 115 items per working day (230 items ticked on 2 working days), and the project is worked on 1 day a week, so that is 2.5 more working days. That is a short history, and the items are not of equal size, so treat it as a guess, not a promise. 6 more items were ticked in overtime, outside the working day. They lower the items left and are not counted in the pace. As of 2026-12-02. The blue line is read from git (every commit that changed this list); the dashed line is the straight line to zero at that pace. When items are added to the list the blue line goes up; such a step is not counted in the pace.
+**ETA 2026-12-19.** 283.0 items are left. The pace so far is 120 items per working day (240 items ticked on 2 working days), and the project is worked on 1 day a week, so that is 2.4 more working days. That is a short history, and the items are not of equal size, so treat it as a guess, not a promise. 6 more items were ticked in overtime, outside the working day. They lower the items left and are not counted in the pace. As of 2026-12-02. The blue line is read from git (every commit that changed this list); the dashed line is the straight line to zero at that pace. When items are added to the list the blue line goes up; such a step is not counted in the pace.
 <!-- burndown:end -->
 
 ## First priority since 2 Dec 2026: the egg carton model
@@ -113,12 +113,12 @@ runs and its prediction has a verdict.
 - [x] E1, Lean: remembering across `n` steps needs gates within about `1 / n` of one
 - [x] E2, Lean: the reach of a cache carried between segments
 - [x] F1, Lean: a token repeated `k` times gets the share of one copy with `log k` added to its score
-- [ ] Long context, chapter: positions that carry over (A1, A2, A3)
-- [ ] Long context, chapter: attending to less (B1 to B5)
-- [ ] Long context, chapter: keeping what was computed (C1, D3)
-- [ ] Long context, chapter: putting less in (D1, D2)
-- [ ] Long context, chapter: a state instead of a context (E1, E2)
-- [ ] Long context, chapter: the prompt (F1, F2)
+- [x] Long context, chapter: positions that carry over (A1, A2, A3)
+- [x] Long context, chapter: attending to less (B1 to B5)
+- [x] Long context, chapter: keeping what was computed (C1, D3)
+- [x] Long context, chapter: putting less in (D1, D2)
+- [x] Long context, chapter: a state instead of a context (E1, E2)
+- [x] Long context, chapter: the prompt (F1, F2) (chapter 59; F2 has no Lean statement and is marked open there)
 
 ### SwiGLU (section G)
 
@@ -257,15 +257,15 @@ Experiment scripts in `experiments/optics/` (long runs, some on the graphics car
 
 Experiment scripts in `scripts/` (each is moved into a notebook, or deleted if a notebook already covers it; the chapters that cite it keep working):
 
-- [ ] Script to notebook: `scripts/coverage_measure.py`
-- [ ] Script to notebook: `scripts/double_descent.py`
-- [ ] Script to notebook: `scripts/fourier_params.py`
+- [x] Script to notebook: `scripts/coverage_measure.py`
+- [x] Script to notebook: `scripts/double_descent.py`
+- [x] Script to notebook: `scripts/fourier_params.py`
 - [ ] Script to notebook: `scripts/frequency_isolation.py`
 - [ ] Script to notebook: `scripts/hilbert.py`
 - [ ] Script to notebook: `scripts/initial_mse.py`
 - [ ] Script to notebook: `scripts/more_effects.py`
 - [ ] Script to notebook: `scripts/quantum.py`
-- [ ] Script to notebook: `scripts/random_relu_length.py`
+- [x] Script to notebook: `scripts/random_relu_length.py`
 - [ ] Script to notebook: `scripts/relu_chain.py`
 - [ ] Script to notebook: `scripts/rnn_snake.py`
 - [ ] Script to notebook: `scripts/saturation_scaling.py`
