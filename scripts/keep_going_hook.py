@@ -8,6 +8,7 @@ usage limit is at LIMIT_PERCENT (95) or more. The hook input is searched for a w
 "seven_day" or "weekly" that holds a "used_percentage"); every input is also logged, keys only, to
 /tmp/keep_going_payload_keys.log so the real field name can be checked. The status line script (scripts/usage_statusline.py) saves the figure to a file the hook reads. If no figure is found the hook cannot
 see the limit, so it falls back to MAX_BLOCKS_WITHOUT_USAGE blocks per session as a safety stop.
+It also lets the agent wait while the hook input lists background tasks (agents or commands that will wake it).
 Set KEEP_GOING_OFF=1 to switch it off.
 
 Configured in `.claude/settings.json`.
@@ -63,6 +64,8 @@ def main() -> int:
             log.write(" ".join(sorted(set(all_keys(payload)))) + "\n")
     except Exception:
         pass
+    if payload.get("background_tasks"):
+        return 0  # agents are running: waiting for their notifications is working, not stopping
     weekly = find_weekly_percent(payload)
     if weekly is None:  # not in the hook input: the status line may have saved it
         try:
