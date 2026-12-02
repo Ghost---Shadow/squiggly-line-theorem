@@ -1,5 +1,6 @@
 /-
-Heat and the squiggly line: what an average against a bell curve does to a curve.
+Heat and the squiggly line: what an average against a bell curve does to a
+curve.
 
 `docs/connections/heat-equation.md` has the plain English of every proof here.
 
@@ -7,26 +8,30 @@ Heat and the squiggly line: what an average against a bell curve does to a curve
 mean zero and variance `2 * time`:
 
     heated_curve(input) = average of curve(input + shift),
-                          where shift is drawn from the bell curve of variance 2 * time
+                          where shift is drawn from the bell curve
+                          of variance 2 * time
 
-This is the solution formula of `∂u/∂t = ∂²u/∂x²` (with `u = curve` at time
-zero), and the file never needs the equation itself. The bell curve is even, so
+This is the solution formula of the heat equation (`heated_curve` has time
+derivative equal to its second derivative in `input`, and starts at `curve`),
+and the file never needs the equation itself. The bell curve is even, so
 `input + shift` and `input - shift` give the same average. A slope bound is
 `LipschitzWith`, so no derivative is used anywhere.
 
 What is proved:
 
-* **A wave under heat** (statement 1). `A sin(k x + φ)` stays a wave and
-  shrinks by `exp(-k² time)`, so its slope is at most
-  `|A| |k| exp(-k² time)`, which is at most `|A| / sqrt(2 e time)` whatever
-  `k` is. The bound is reached at `k = 1 / sqrt(2 time)`.
-* **A bounded curve under heat** (statement 2). If `|curve| ≤ M` then the
-  heated curve is also bounded by `M` and has slope at most
-  `M / sqrt(π time)`. The proof splits the integral of the difference of two
-  shifted bells at the point where they cross.
-* **A curve of slope `L` under heat** (statement 3). Heat moves it by at most
-  `L * sqrt(4 time / π)`, the bound is reached by `L |input|` at `0`, and the
-  heated curve still has slope at most `L`.
+* **A wave under heat** (statement 1). `amplitude * sin(frequency * input +
+  phase)` stays a wave and shrinks by `exp(-frequency² * time)`, so its slope
+  is at most `|amplitude| * |frequency| * exp(-frequency² * time)`, which is at
+  most `|amplitude| / sqrt(2 * e * time)` whatever `frequency` is. The bound is
+  reached at `frequency = 1 / sqrt(2 * time)`.
+* **A bounded curve under heat** (statement 2). If `|curve| ≤ bound` then the
+  heated curve is also bounded by `bound` and has slope at most
+  `bound / sqrt(π * time)`. The proof splits the integral of the difference of
+  two shifted bells at the point where they cross.
+* **A curve of slope `slope_limit` under heat** (statement 3). Heat moves it by
+  at most `slope_limit * sqrt(4 * time / π)`, the bound is reached by
+  `slope_limit * |input|` at `0`, and the heated curve still has slope at most
+  `slope_limit`.
 
 Definitions:
 
@@ -45,7 +50,7 @@ Theorems, by statement:
   `heated_bounded_curve_has_slope_at_most_bound_over_root_pi_time`, with the
   area between two bells in
   `two_shifted_heat_bells_differ_by_at_most_shift_over_root_pi_time`.
-* A curve of slope `L`:
+* A curve of slope `slope_limit`:
   `average_distance_under_the_heat_bell_is_root_four_time_over_pi`,
   `heat_moves_a_slope_limit_curve_by_at_most_slope_limit_times_root`,
   `heat_keeps_a_slope_limit`, `heat_moves_the_cone_by_exactly_that_much`.
@@ -67,8 +72,9 @@ shift)` over shifts drawn from the bell curve of mean zero and variance
 curve is unchanged.
 Python: `np.mean(curve(input + rng.normal(0, np.sqrt(2 * time), size=N)))`,
 with `N` large. -/
-noncomputable def APPLY_HEAT (time : ℝ≥0) (curve : RealFunction) :
-    RealFunction :=
+noncomputable def APPLY_HEAT
+    (time : ℝ≥0)
+    (curve : RealFunction) : RealFunction :=
   fun input => ∫ shift, curve (input + shift) ∂(gaussianReal 0 (2 * time))
 
 /-- A sine under a bell curve averages to zero: the bell curve is even and the
@@ -92,11 +98,13 @@ lemma average_sine_under_a_bell_curve_is_zero
 `amplitude * sin(frequency * input + phase)` into the same wave times
 `exp(-frequency² * time)`. -/
 theorem heat_keeps_a_wave_a_wave
-    (amplitude frequency phase : ℝ)
+    (amplitude : ℝ)
+    (frequency : ℝ)
+    (phase : ℝ)
     (time : ℝ≥0) :
     let wave         := fun input : ℝ =>
       amplitude * Real.sin (frequency * input + phase)
-    let fade         := Real.exp (-(frequency ^ 2 * time))  -- the average cosine under a bell curve of variance 2 * time
+    let fade         := Real.exp (-(frequency ^ 2 * time))  -- the average cosine under a bell curve of variance `2 * time`
     let faded_wave   := fun input : ℝ =>
       amplitude * fade * Real.sin (frequency * input + phase)
     let heated_wave  := APPLY_HEAT time wave
@@ -144,7 +152,9 @@ theorem heat_keeps_a_wave_a_wave
 /-- **A heated wave has slope `|amplitude| * |frequency| * fade`.** The wave
 shrinks by `fade = exp(-frequency² * time)` and keeps its frequency. -/
 theorem heated_wave_has_slope_fading_with_frequency
-    (amplitude frequency phase : ℝ)
+    (amplitude : ℝ)
+    (frequency : ℝ)
+    (phase : ℝ)
     (time : ℝ≥0) :
     let wave           := fun input : ℝ =>
       amplitude * Real.sin (frequency * input + phase)
@@ -186,8 +196,9 @@ theorem heated_wave_has_slope_fading_with_frequency
 
 /-- **The fade of a wave is at most one over the root of two e times time.**
 Whatever the frequency, `|frequency| * exp(-frequency² * time)` is at most
-`1 / sqrt(2 * e * time)`. Put `w = 2 * frequency² * time`: the claim is
-`w * exp(-w) * e ≤ 1`, which is `w + 1 ≤ exp w` shifted by one. -/
+`1 / sqrt(2 * e * time)`. Put `scaled_time = 2 * frequency² * time`: the
+claim is `scaled_time * exp(-scaled_time) * e ≤ 1`, which is
+`scaled_time + 1 ≤ exp scaled_time` shifted by one. -/
 theorem fading_slope_of_a_wave_is_at_most_one_over_root_two_e_time
     (frequency : ℝ)
     (time : ℝ≥0)
@@ -205,7 +216,8 @@ theorem fading_slope_of_a_wave_is_at_most_one_over_root_two_e_time
         * Real.sqrt (2 * Real.exp 1 * time) := by
     positivity
   refine (pow_le_one_iff_of_nonneg fading_slope_nonneg (two_ne_zero)).mp ?_
-  -- the square of the left side is `w * exp(-w) * e` with `w = 2 * frequency² * time`
+  -- the square of the left side is `scaled_time * exp(-scaled_time) * e`,
+  -- with `scaled_time = 2 * frequency² * time`
   have square_of_root : Real.sqrt (2 * Real.exp 1 * time) ^ 2
       = 2 * Real.exp 1 * time := Real.sq_sqrt (by positivity)
   have square_of_exp : Real.exp (-(frequency ^ 2 * time)) ^ 2
@@ -245,7 +257,9 @@ theorem fading_slope_of_a_wave_is_at_most_one_over_root_two_e_time
 times its amplitude, whatever its frequency.** Heat multiplies the slope of a
 wave by `exp(-frequency² * time)`, which beats any growth of the frequency. -/
 theorem heated_wave_has_slope_at_most_one_over_root_two_e_time
-    (amplitude frequency phase : ℝ)
+    (amplitude : ℝ)
+    (frequency : ℝ)
+    (phase : ℝ)
     (time : ℝ≥0)
     (time_pos : 0 < time) :
     let wave           := fun input : ℝ =>
@@ -313,7 +327,8 @@ area is at most `shift * peak`. -/
 lemma two_shifted_copies_differ_by_at_most_shift_times_two_peaks
     (bump : RealFunction)
     (bump_is_integrable : Integrable bump)
-    (shift peak : ℝ)
+    (shift : ℝ)
+    (peak : ℝ)
     (shift_nonneg : 0 ≤ shift)
     (bump_is_at_most_peak : ∀ point, bump point ≤ peak)
     (bump_rises_before_middle :
@@ -391,7 +406,7 @@ lemma two_shifted_heat_bells_differ_by_at_most_shift_over_root_pi_time
     (shift_nonneg : 0 ≤ shift) :
     let bell        := gaussianPDFReal 0 (2 * time)
     let bell_gap    := ∫ point, |bell (point + shift) - bell point|
-    let ceiling     := shift / Real.sqrt (PI * time)
+    let ceiling     := shift / Real.sqrt (PI * time)  -- twice `shift * peak`, with peak `1 / (2 * sqrt (PI * time))`
     bell_gap ≤ ceiling := by
   unfold_named_pieces
   have variance_ne : (2 * time : ℝ≥0) ≠ 0 :=
@@ -436,9 +451,9 @@ lemma two_shifted_heat_bells_differ_by_at_most_shift_over_root_pi_time
     Real.sqrt_pos.mpr (by positivity)
   field_simp
 
-/-- **Heat does not make a curve larger.** If `|curve| ≤ bound` then the heated
-curve is also at most `bound`: an average of numbers at most `bound` is at most
-`bound`. -/
+/-- **Heat does not make a curve larger.** If `|curve| ≤ bound` then the
+heated curve is also at most `bound`: an average of numbers at most `bound` is
+at most `bound`. -/
 theorem heated_curve_is_bounded_by_the_same_bound
     (curve : RealFunction)
     (bound : ℝ)
@@ -471,7 +486,7 @@ theorem heated_bounded_curve_has_slope_at_most_bound_over_root_pi_time
     (time_pos : 0 < time)
     (curve_is_measurable : Measurable curve)
     (curve_is_bounded : ∀ input, |curve input| ≤ bound) :
-    let slope_limit  : ℝ≥0 := Real.toNNReal (bound / Real.sqrt (PI * time))
+    let slope_limit  : ℝ≥0 := Real.toNNReal (bound / Real.sqrt (PI * time))  -- `bound` times the area between two bells
     let heated_curve := APPLY_HEAT time curve
     LipschitzWith slope_limit heated_curve := by
   unfold_named_pieces
@@ -589,20 +604,22 @@ lemma average_distance_under_a_bell_curve_is_twice_variance_times_peak
   simp only [smul_eq_mul]
   have as_function_of_abs : ∀ point : ℝ,
       gaussianPDFReal 0 variance point * |point|
-        = (fun x => x * gaussianPDFReal 0 variance x) |point| := by
+        = (fun input => input * gaussianPDFReal 0 variance input) |point| := by
     intro point
     simp only [density_is_even]
     ring
   simp only [as_function_of_abs]
   -- the bell is even, so the integral is twice the integral over `0 < shift`
-  rw [integral_comp_abs (f := fun x => x * gaussianPDFReal 0 variance x)]
+  rw [integral_comp_abs
+    (f := fun input => input * gaussianPDFReal 0 variance input)]
   congr 1
   have antiderivative : ∀ point ∈ Set.Ici (0 : ℝ),
-      HasDerivAt (fun x => -((variance : ℝ) * gaussianPDFReal 0 variance x))
+      HasDerivAt
+        (fun input => -((variance : ℝ) * gaussianPDFReal 0 variance input))
         (point * gaussianPDFReal 0 variance point) point := by
     intro point _
     have exponent : HasDerivAt
-        (fun x : ℝ => -(1 / (2 * (variance : ℝ))) * x ^ 2)
+        (fun input : ℝ => -(1 / (2 * (variance : ℝ))) * input ^ 2)
         (-(1 / (2 * (variance : ℝ))) * (2 * point)) point := by
       simpa using
         ((hasDerivAt_pow 2 point).const_mul (-(1 / (2 * (variance : ℝ)))))
@@ -612,17 +629,17 @@ lemma average_distance_under_a_bell_curve_is_twice_variance_times_peak
     convert whole using 1
     field_simp
   have derivative_is_integrable : IntegrableOn
-      (fun x => x * gaussianPDFReal 0 variance x) (Set.Ioi 0) := by
+      (fun input => input * gaussianPDFReal 0 variance input) (Set.Ioi 0) := by
     have := (integrable_mul_exp_neg_mul_sq
       (b := 1 / (2 * (variance : ℝ))) (by positivity)).const_mul peak
     refine this.integrableOn.congr_fun (fun point _ => ?_) measurableSet_Ioi
     simp only [density_form]
     ring_nf
   have antiderivative_goes_to_zero : Filter.Tendsto
-      (fun x => -((variance : ℝ) * gaussianPDFReal 0 variance x))
+      (fun input => -((variance : ℝ) * gaussianPDFReal 0 variance input))
       Filter.atTop (nhds 0) := by
     have exponent_goes_down : Filter.Tendsto
-        (fun x : ℝ => -(1 / (2 * (variance : ℝ))) * x ^ 2)
+        (fun input : ℝ => -(1 / (2 * (variance : ℝ))) * input ^ 2)
         Filter.atTop Filter.atBot := by
       refine Filter.Tendsto.const_mul_atTop_of_neg (by simp; positivity) ?_
       exact Filter.tendsto_pow_atTop (by norm_num)
@@ -642,7 +659,7 @@ theorem average_distance_under_the_heat_bell_is_root_four_time_over_pi
     (time_pos : 0 < time) :
     let bell_curve       := gaussianReal 0 (2 * time)
     let average_distance := ∫ shift, |shift| ∂bell_curve
-    average_distance = Real.sqrt (4 * time / PI) := by
+    average_distance = Real.sqrt (4 * time / PI) := by  -- twice `variance * peak`, with variance `2 * time`
   unfold_named_pieces
   have variance_ne : (2 * time : ℝ≥0) ≠ 0 :=
     mul_ne_zero two_ne_zero time_pos.ne'
@@ -779,7 +796,8 @@ time `time` raises the tip at zero by exactly
 `slope_limit * sqrt(4 * time / π)`: no smaller constant holds for every curve
 of that slope. -/
 theorem heat_moves_the_cone_by_exactly_that_much
-    (slope_limit time : ℝ≥0)
+    (slope_limit : ℝ≥0)
+    (time : ℝ≥0)
     (time_pos : 0 < time) :
     let cone         := fun input : ℝ => (slope_limit : ℝ) * |input|
     let heated_cone  := APPLY_HEAT time cone
