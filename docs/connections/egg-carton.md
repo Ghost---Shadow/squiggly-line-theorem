@@ -1,0 +1,105 @@
+# The egg carton: the squiggly line theorem for a surface
+
+Written on 2 Dec 2026. Every proof below is in
+[`lean/SquigglyLine/Theorem/EggCarton.lean`](../../lean/SquigglyLine/Theorem/EggCarton.lean).
+The plan is in [the proposal of 17 Nov 2026](../../book/proposals/proposal-20261117.md), under
+"hyper-egg-cartons", and the work is tracked under "Priority 2: the egg carton model" in
+[PROGRESS.md](../../PROGRESS.md).
+
+## The model
+
+The egg carton has two inputs and one output, so its graph is a surface over the plane. It is
+a sum of terms. Each term is a wave across times a wave up:
+
+    z(x, y) = sum over term of
+        amplitude[term] * sin(frequency_x[term] * x + phase_x[term])
+                        * sin(frequency_y[term] * y + phase_y[term])
+
+The amplitudes and frequencies are chosen. The phases are drawn, each one independently and
+uniformly on the circle. One term alone looks like the inside of an egg carton: rows of bumps
+and dips. The sine of chapter 1 is the case of one input.
+
+The squiggly line theorem for the sine has three parts: a squeezed sine is **closer** to every
+label in its band, **steeper**, and **no better** in expected loss. Here is what carries over.
+
+## No better
+
+### At every input, the output has the same distribution
+
+**Statement.** At any input `(x, y)`, the output of the random egg carton has the distribution of
+the same sum with the inputs removed:
+
+    sum over term of amplitude[term] * sin(phase_x[term]) * sin(phase_y[term])
+
+with the phases uniform. Neither the frequencies nor the input appear in it.
+
+**Why.** At a fixed input, each term's angle is `frequency * input + phase`. Adding a fixed
+angle to a phase that is uniform on the circle gives a phase that is still uniform on the circle.
+The phases are independent, so the whole list of shifted phases has the same distribution as the
+list of phases. The sum is the same function of that list.
+
+**Lean:** `egg_carton_output_is_the_base_at_uniform_phases`, and with it
+`egg_carton_has_the_same_output_distribution_at_every_input`.
+
+### Squeezing changes no one-point distribution
+
+**Statement.** Squeezing the egg carton sideways by any factor gives the egg carton with every
+frequency multiplied by that factor. Its output at any input has the same distribution as the
+unsqueezed egg carton's output at any other input.
+
+**Why.** The first part is one line: `frequency * (squeeze * x) = (squeeze * frequency) * x`. The
+second is the statement above, twice: both distributions are the sum with the inputs removed,
+and the amplitudes are the same.
+
+**So:** by the library's marginal lemma (`equal_marginals_give_equal_expected_loss`), no squeeze
+changes the expected loss at any data point.
+
+**Lean:** `squeezing_an_egg_carton_scales_its_frequencies`,
+`squeezing_an_egg_carton_changes_no_one_point_distribution`.
+
+## Steeper
+
+### Every egg carton has bounded slope
+
+**Statement.** Measure the distance between two points of the plane as the larger of the
+distance across and the distance up. Then every draw of the egg carton changes by at most
+
+    sum over term of |amplitude| * (|frequency_x| + |frequency_y|)
+
+times that distance.
+
+**Why.** For one term, write the change of a product of two sines as the first sine times the
+change of the second, plus the second (at the other point) times the change of the first. A sine
+is at most 1 in size, and it changes by at most the change of its angle. The angle across changes
+by `|frequency_x|` times the distance across, and the angle up by `|frequency_y|` times the
+distance up. Add over the terms.
+
+**So:** squeezing by a factor multiplies every frequency by it, and so multiplies the bound by it.
+
+**Lean:** `every_egg_carton_has_bounded_slope`, from
+`product_of_sines_changes_by_at_most_the_angle_changes` and `circle_sine_is_a_real_sine`.
+
+### The slope tax
+
+**Statement.** For every draw and every data point, the vertical error is at most
+`√(1 + slope_limit²)` times the distance to the nearest point of the surface.
+
+**Why.** It is the library's sandwich (`vertical_error_is_at_most_stretch_times_nearest_distance`)
+for any model of bounded slope, applied with the bound above.
+
+**Lean:** `egg_carton_pays_the_slope_tax`.
+
+## Closer: not proved
+
+For the sine, "closer" says the sine takes every value of its band within half a wave of every
+input. For one egg-carton term the same argument works twice: move up until the wave up is at
+its top, then move across until the wave across gives the value. For a sum of many terms it is
+not clear which band the surface covers, or within what reach, because the terms need not reach
+their tops at the same place. This part is open, and with it the egg carton's squiggly line
+theorem as one statement.
+
+## How this meets the squiggly line
+
+The egg carton is the squiggly line with a second input. Two of the theorem's three parts carry
+over unchanged: squeezing makes it steeper by the factor and leaves every one-point distribution
+as it was. The third, "closer", is where a surface differs from a line.

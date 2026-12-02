@@ -22,6 +22,25 @@ scripts/find_theorem.py index --write` and commit the page with the change. A ho
 first half: `scripts/refresh_theorem_index.py` says how to set it up. The tool does not know
 Mathlib, and `--help` says what else it misses.
 
+## How a new result is made
+
+The author's order of work (2 Dec 2026), for every item of `PROGRESS.md`:
+
+1. **Plain English.** Write the proof in plain English first, in a page under `docs/` or in the
+   chapter's notes.
+2. **Lean.** Write it in Lean and make sure it compiles, with no `sorry` and only the three
+   standard axioms (`scripts/print_axioms.py --check`). **Commit and push it here**, before
+   step 4, so the version before the style translation is kept in the history.
+3. **Experiment.** A Sonnet agent writes the code for it and checks it with numbers, with the
+   prediction written before the run (the rules below).
+4. **Lean style.** Another Sonnet agent translates the proof into the style of `lean/STYLE.md`
+   (brief: `lean/PORTING.md`).
+5. **Book.** Add a chapter, or a section of one, in the style of the existing chapters
+   (`book/WRITING.md`).
+
+Tick the item in `PROGRESS.md` when its step is done. Only the "FABLE 5.2: main" session edits
+that file.
+
 ## Rules for experiments
 
 These were in `handoff.md` (removed 15 Nov 2026; the text is in git history at `e69437f^`)
