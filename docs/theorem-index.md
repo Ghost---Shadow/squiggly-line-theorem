@@ -3,7 +3,7 @@
 This page is written by `python scripts/find_theorem.py index --write`. Do not edit it by
 hand. `python scripts/find_theorem.py index --check` fails when it is out of date.
 
-It lists 624 theorems and 213 definitions of the Lean library.
+It lists 625 theorems and 213 definitions of the Lean library.
 
 ## How to look something up
 
@@ -290,6 +290,7 @@ write the name.
 - `egg_carton_pays_the_slope_tax`: The slope tax for the egg carton. (ch 50)
 - `squeezed_egg_carton_covers_its_band_within_a_shorter_reach`: Closer, from the line to the surface. (ch 50)
 - `one_term_egg_carton_covers_its_band_within_half_a_wave`: Closer, for one term. (ch 50)
+- `dominant_term_egg_carton_covers_its_band_within_half_a_wave`: Closer, with one dominant term. (ch 50)
 
 #### [Marginal.lean](../lean/SquigglyLine/Theorem/Marginal.lean): A regression loss sees only one-point marginals.
 
