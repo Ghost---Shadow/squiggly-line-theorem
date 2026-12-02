@@ -5,7 +5,7 @@
 Notes from 11 Nov 2026. The original idea claimed that the squiggly line picture
 ties in with double descent, and derived nothing. This note is what can
 actually be said. Each statement is marked **proved** (in `lean/`),
-**measured** (by `scripts/double_descent.py`), or **open**.
+**measured** (by `experiments/scripts_moved/double_descent.ipynb`), or **open**.
 
 ## What double descent is
 

@@ -26,7 +26,7 @@ result in this repository.
 | `relu_chain.py` | "When all ReLUs fire positive, network = linear polynomial" | 87.5% fire in layer 2; discrepancy 2.54, not ~0 |
 
 *Follow-up:* these blocks have since been deleted from `relu_chain.py`,
-`more_effects.py`, `quantum.py` and `hilbert.py` (`coverage_measure.py` never
+`more_effects.py`, `quantum.py` and `hilbert.py` (`experiments/scripts_moved/coverage_measure.ipynb` never
 had one). The raw output below predates that change.
 
 ---
@@ -67,7 +67,7 @@ NULL MODEL: straight line stretched to identical arc length
 
 Runs clean. Reproduces all three measurement defects; see `RESOLUTION.md` §4.
 
-## 3. `coverage_measure.py`
+## 3. `experiments/scripts_moved/coverage_measure.ipynb`
 
 Runs. Two things worth pulling out.
 

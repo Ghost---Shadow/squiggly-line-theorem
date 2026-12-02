@@ -6,7 +6,7 @@ Notes from 11 Nov 2026. This is the Fourier-series version of the conjecture:
 the one family here where the number of parameters is the only dial.
 
 Each statement is marked **proved** (in `lean/`), **checked** (by
-`scripts/fourier_params.py` or a calculation), or **recalled** (from the
+`experiments/scripts_moved/fourier_params.ipynb` or a calculation), or **recalled** (from the
 literature, not verified in this repository).
 
 ## Why sines alone were not enough
