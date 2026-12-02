@@ -20,7 +20,7 @@ priority on 25 Nov 2026. The
 <!-- burndown:start -->
 ![Burn-down chart: items still to do against the date, with the straight line to zero](docs/burndown.svg)
 
-**ETA 2027-01-07.** 308.0 items are left. The pace so far is 61 items per working day (122 items ticked on 2 working days), and the project is worked on 1 day a week, so that is 5.0 more working days. That is a short history, and the items are not of equal size, so treat it as a guess, not a promise. 6 more items were ticked in overtime, outside the working day. They lower the items left and are not counted in the pace. As of 2026-12-02. The blue line is read from git (every commit that changed this list); the dashed line is the straight line to zero at that pace. When items are added to the list the blue line goes up; such a step is not counted in the pace.
+**ETA 2027-01-06.** 307.0 items are left. The pace so far is 62 items per working day (123 items ticked on 2 working days), and the project is worked on 1 day a week, so that is 5.0 more working days. That is a short history, and the items are not of equal size, so treat it as a guess, not a promise. 6 more items were ticked in overtime, outside the working day. They lower the items left and are not counted in the pace. As of 2026-12-02. The blue line is read from git (every commit that changed this list); the dashed line is the straight line to zero at that pace. When items are added to the list the blue line goes up; such a step is not counted in the pace.
 <!-- burndown:end -->
 
 ## First priority since 2 Dec 2026: the egg carton model
@@ -38,7 +38,7 @@ The plan is in
 - [x] Egg carton, no better: squeezing changes no one-point marginal
 - [x] Egg carton, closer: it covers its band within a reach (a squeeze divides the reach; one term; one dominant term; with no dominant term a draw can cancel, so no band holds for every draw)
 - [x] Egg carton, steeper: its slope limit, and with it the sandwich
-- [ ] Egg carton: the squiggly line theorem for it, as one statement
+- [x] Egg carton: the squiggly line theorem for it, as one statement (for one dominant term)
 - [x] Egg carton: a notebook, with predictions written before the run
 - [x] Egg carton: a figure
 - [x] Egg carton: a place in the book, with what is not shown (chapter 50)

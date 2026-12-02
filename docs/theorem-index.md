@@ -3,7 +3,7 @@
 This page is written by `python scripts/find_theorem.py index --write`. Do not edit it by
 hand. `python scripts/find_theorem.py index --check` fails when it is out of date.
 
-It lists 625 theorems and 213 definitions of the Lean library.
+It lists 627 theorems and 216 definitions of the Lean library.
 
 ## How to look something up
 
@@ -104,12 +104,14 @@ its doc comment says first, and the file (under `lean/SquigglyLine/`).
 - `GET_CROSS_ENTROPY`: The cross-entropy loss of the scores `scores` against the labels ... `Supporting/Training/CrossEntropy.lean`
 - `GET_DESCRIPTION_LENGTH`: The cost of describing `weights` to someone who has the ... `Supporting/NetworkShape/CodeLength.lean`
 - `GET_DISTANCE_FIELD`: The distance field of the line: at each point of space, the distance ... `Supporting/NetworkShape/SignedDistance.lean`
+- `GET_DOMINANT_BAND`: The values a dominant term sweeps, whatever the other terms do: from ... `Theorem/EggCartonTheorem.lean`
 - `GET_EGG_CARTON_BASE`: The same sum with every frequency-times-input set to zero: only the ... `Theorem/EggCarton.lean`
 - `GET_EGG_CARTON_VALUE`: The sum of egg-carton terms at one point, for given phases. `Theorem/EggCarton.lean`
 - `GET_FIT_DISTANCES`: The distances from the start to the weight vectors that fit the data. `Networks/LinearModel.lean`
 - `GET_FLAT_BOUNDARY`: The flat boundary through the origin at right angles to `direction`. `Supporting/Training/Perceptron.lean`
 - `GET_GRAPH`: The squiggly line: the graph of the model. `Theorem/Defs.lean`
 - `GET_GRATING_STEP`: The step of the wave made by a plate whose axis turns half a turn ... `Networks/TravellingLight.lean`
+- `GET_HALF_WAVE`: Half a wave across or up of the main term, whichever is longer. `Theorem/EggCartonTheorem.lean`
 - `GET_INPUT`: The input (the `x` part) of a data point. `Theorem/Defs.lean`
 - `GET_LABEL`: The label (the `y` part) of a data point. `Theorem/Defs.lean`
 - `GET_LASSO_COST`: The lasso cost of one weight: half the squared miss of the target ... `Supporting/Training/Regularisers.lean`
@@ -172,6 +174,7 @@ its doc comment says first, and the file (under `lean/SquigglyLine/`).
 - `MAKE_RANDOM_EGG_CARTON`: The egg-carton sum with uniformly random, independent phases. `Theorem/EggCarton.lean`
 - `MAKE_RANDOM_PHASE_SINE`: The sine `amplitude * sin(frequency * input + phase)` with a ... `Theorem/RandomPhase.lean`
 - `MAKE_RANDOM_PHASE_WAVE`: The wave `input ↦ profile(frequency * input + phase)` with a ... `Theorem/RandomPhase.lean`
+- `MAKE_SQUEEZED_EGG_CARTON`: The egg carton with every frequency multiplied by the squeeze factor. `Theorem/EggCartonTheorem.lean`
 - `MAKE_TWO_PRIME_WAVE`: The sum of the waves of two primes, as a function of the height. `Connections/PrimeWaves.lean`
 - `MAKE_WAVE`: A wave across the line: the light at each point is `step` times the ... `Networks/TravellingLight.lean`
 - `MARK_ACTION`: The label that says "action `taken_action` was taken": one for ... `Supporting/Training/PolicyGradient.lean`
@@ -291,6 +294,11 @@ write the name.
 - `squeezed_egg_carton_covers_its_band_within_a_shorter_reach`: Closer, from the line to the surface. (ch 50)
 - `one_term_egg_carton_covers_its_band_within_half_a_wave`: Closer, for one term. (ch 50)
 - `dominant_term_egg_carton_covers_its_band_within_half_a_wave`: Closer, with one dominant term. (ch 50)
+
+#### [EggCartonTheorem.lean](../lean/SquigglyLine/Theorem/EggCartonTheorem.lean): The squiggly line theorem, for an egg carton with one dominant term.
+
+- `squeezed_dominant_egg_carton_covers_its_band`: Every draw of the squeezed egg carton covers the dominant band within the half wave divided by the ...
+- `squiggly_line_theorem_for_the_egg_carton`: The squiggly line theorem (for an egg carton with one dominant term).
 
 #### [Marginal.lean](../lean/SquigglyLine/Theorem/Marginal.lean): A regression loss sees only one-point marginals.
 

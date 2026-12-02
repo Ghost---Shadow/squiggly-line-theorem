@@ -137,6 +137,16 @@ the sizes of all the other amplitudes. Every draw covers the band from
 the picked term. If `main` is not larger than `others`, the band is empty
 and the statement says nothing.
 
+All four claims of chapter 6's theorem hold together, for the squeezed egg
+carton with one dominant term, in `squiggly_line_theorem_for_the_egg_carton`.
+The distance to the nearest point is between the vertical error divided by
+`√(1 + (squeeze × slope_limit) ^ 2)` and the half wave of the main term divided
+by the squeeze. The average distance goes to zero as the squeeze grows. The
+average loss, for every regression loss, is the same at every squeeze. And any
+target with values in the band is fitted exactly after moving each input by at
+most the half wave divided by the squeeze. Its proof is four calls to the
+statements above, one per claim.
+
 ## Why it is true
 
 **No better.** Adding `frequency × input` to a phase that is uniform on the
@@ -229,8 +239,10 @@ experiments/connections/egg_carton.ipynb`.
   already covers a band. The notebook measures the reach for three terms with
   no dominant term and finds it divides by the squeeze, as the proved half
   says, but that is not a statement about which band is covered.
-- **The squiggly line theorem for the egg carton as one statement is not
-  proved.** Only its parts are.
+- **The one statement needs a dominant term.** The theorem for the egg carton
+  as one statement is proved only for a sum with one term larger than all the
+  others together, and for data whose labels lie in the band that term
+  guarantees.
 - **The model is a simplified one.** The phases are independent and
   uniform, the frequencies are chosen and not trained, and the amplitudes
   are fixed. Nothing here is about training a surface.
