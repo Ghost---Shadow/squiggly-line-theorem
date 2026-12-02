@@ -169,6 +169,8 @@ import SquigglyLine.Theorem.SquigglyLineTheorem
 import SquigglyLine.Theorem.Compression
 import SquigglyLine.Theorem.EggCarton
 import SquigglyLine.Theorem.EggCartonTheorem
+import SquigglyLine.Theorem.HyperEggCarton
+import SquigglyLine.Theorem.HyperEggCartonTheorem
 import SquigglyLine.Theorem.Vocabulary
 import SquigglyLine.Tests.StatementsUnchanged
 -- 2. Networks and parameter space
