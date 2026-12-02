@@ -3,7 +3,7 @@
 This page is written by `python scripts/find_theorem.py index --write`. Do not edit it by
 hand. `python scripts/find_theorem.py index --check` fails when it is out of date.
 
-It lists 789 theorems and 274 definitions of the Lean library.
+It lists 821 theorems and 281 definitions of the Lean library.
 
 ## How to look something up
 
@@ -99,6 +99,7 @@ its doc comment says first, and the file (under `lean/SquigglyLine/`).
 - `ExampleScores`: One score for each example: the outputs of a model on a list of ... `Supporting/Training/CrossEntropy.lean`
 - `FeatureMap`: A lift: it turns an input into a feature vector. `Networks/Lift.lean`
 - `FeatureTable`: The data, as a table: `feature_values example feature` is the value ... `Supporting/Training/Dropout.lean`
+- `FixedContext`: Contexts of exactly `context_length` tokens: one token for each of ... `Connections/LongContextState.lean`
 - `FLIP_LABEL_AT`: Change a labelling at the one input `input`. `Supporting/Training/Perceptron.lean`
 - `GET_ANCHOR_SCORE`: A flat score for the anchor point `anchor`, read at the input `input`. `Supporting/Training/Perceptron.lean`
 - `GET_AVERAGE`: The average of a random quantity. `Supporting/Training/Dropout.lean`
@@ -107,6 +108,7 @@ its doc comment says first, and the file (under `lean/SquigglyLine/`).
 - `GET_BIAS_FACTOR`: The part of the signal term that a floor takes away: none of it with ... `Supporting/NewInputs/BiasVariance.lean`
 - `GET_BIT_SIGN`: A bit as a sign: `+1` for an off bit and `-1` for an on bit. `Connections/SwiGLU.lean`
 - `GET_BUMP`: The Gaussian bump of the given width, at an offset from its centre. `Networks/RadialBasis.lean`
+- `GET_CARRIED_CACHE_PATTERN`: What a layer reads when the states of the segment before are carried ... `Connections/LongContextState.lean`
 - `GET_CIRCLE_SINE`: The sine of a point on the circle of circumference `2 * PI`. `Theorem/EggCarton.lean`
 - `GET_CLASS_ROBUST_BOUND`: The robust bound for the class. `Connections/HeatSandwich.lean`
 - `GET_CODE_PENALTY`: The penalty a variational autoencoder puts on a code drawn from a ... `Supporting/NetworkShape/Mixtures.lean`
@@ -143,6 +145,7 @@ its doc comment says first, and the file (under `lean/SquigglyLine/`).
 - `GET_LINEAR_SCORE`: The score of a linear model with the given weights at the given input. `Supporting/NetworkShape/NetworkSlope.lean`
 - `GET_LOG_LOSS`: The cross-entropy loss of one score `score` against a label `label` ... `Supporting/Training/CrossEntropy.lean`
 - `GET_LOSS_ABOVE_FLOOR`: The loss above the floor for one split of the budget. `Supporting/Training/ComputeBudget.lean`
+- `GET_MERGED_SCORE`: The score of the one token that stands for a group of tokens: the ... `Connections/LongContextState.lean`
 - `GET_NEAREST_DISTANCE`: The Euclidean distance from a data point to the nearest point of the ... `Theorem/Defs.lean`
 - `GET_PARITY`: The parity of a string of bits: 0 if an even number are on, 1 if an ... `Connections/ParityZigzag.lean`
 - `GET_PERCEPTRON_WEIGHTS`: The perceptron's weights after `mistake_count` mistakes. `Supporting/Training/Perceptron.lean`
@@ -164,11 +167,13 @@ its doc comment says first, and the file (under `lean/SquigglyLine/`).
 - `GET_SCORES_WITH_COPIES`: The scores of a context with copies: every copy has `repeated_score`. `Connections/LongContextBounds.lean`
 - `GET_SCORES_WITH_ONE_COPY`: The scores of a context with one copy, whose score is raised by ... `Connections/LongContextBounds.lean`
 - `GET_SCORES_WITH_PENALTY`: The scores of a head with a penalty on distance: the token `distance` ... `Connections/LongContextBounds.lean`
+- `GET_SEGMENT_NUMBER`: The number of the segment a position is in, when segments have ... `Connections/LongContextState.lean`
 - `GET_SIGNED_DISTANCE`: The signed distance from a data point to the line: positive above it ... `Supporting/NetworkShape/SignedDistance.lean`
 - `GET_SINE_BAND`: The values a sine of this amplitude sweeps ... `Theorem/RandomPhase.lean`
 - `GET_SLOPE_AFTER_HEAT`: The slope limit after heat. `Connections/HeatSandwich.lean`
 - `GET_SPLIT_FIT`: The fit that gradient descent heads for when the residual is a signal ... `Supporting/NewInputs/BenignOverfitting.lean`
 - `GET_SQUARE_BOX`: The points of the plane whose two entries are both within `box_size` ... `Connections/SwiGLU.lean`
+- `GET_STRETCHED_POSITION`: A position, stretched: multiplied by `trained_length / new_length`. `Connections/LongContextPositions.lean`
 - `GET_SWIGLU_SLOPE_LIMIT`: The slope limit of a SwiGLU layer on a box of size `box_size` ... `Connections/SwiGLUTrade.lean`
 - `GET_SWISH`: The swish: the input times its sigmoid. `Connections/SwiGLU.lean`
 - `GET_SWISH_SLOPE`: The slope of the swish, written as a formula ... `Connections/SwiGLU.lean`
@@ -196,6 +201,7 @@ its doc comment says first, and the file (under `lean/SquigglyLine/`).
 - `InputReaders`: How each hidden unit reads the input: `read_input unit input` is the ... `Supporting/Training/Symmetry.lean`
 - `INTERPOLATE_WITH_RELU`: The network made of the first `ramp_count` ramps, each scaled to ... `Supporting/NetworkShape/UniversalApproximation.lean`
 - `IS_AFFINE_ON`: `model` is a straight line on the set `stretch`. `Supporting/NetworkShape/DepthSeparation.lean`
+- `IS_ANSWERED_BY_SUMMARY`: The answer depends on the context only through its summary: some ... `Connections/LongContextState.lean`
 - `IS_BALANCED_SPLIT`: A split is balanced when the two terms of the loss are equal. `Supporting/Training/ComputeBudget.lean`
 - `IS_CAUSAL`: A layer is causal when its output at a position reads no later ... `Connections/LongContext.lean`
 - `IS_IN_SINE_BAND`: The value lies in the band a sine of this amplitude sweeps. `Theorem/RandomPhase.lean`
@@ -268,6 +274,7 @@ its doc comment says first, and the file (under `lean/SquigglyLine/`).
 - `RandomSignal`: A signal whose size depends on a random outcome. `Supporting/NetworkShape/Gain.lean`
 - `RandomVector`: A random vector: for each outcome, one number per coordinate. `Supporting/NewInputs/OnAverage.lean`
 - `RealFunction`: A function from real numbers to real numbers. `Style.lean`
+- `REMEMBERS_A_FRACTION`: The gap after `step_count` steps is at least `threshold` times the ... `Connections/LongContextState.lean`
 - `RENORMALIZE`: An amplifier that brings the light back to full strength. `Supporting/NetworkShape/SkipAndNorm.lean`
 - `RESCALE`: The model `predict` with its parameters measured in units `scale` ... `Supporting/Training/Reparam.lean`
 - `RIGHT_CIRCULAR_LIGHT`: Circular light of the opposite handedness. `Networks/TrainedPlate.lean`
@@ -576,7 +583,7 @@ write the name.
 
 #### [RandomFourier.lean](../lean/SquigglyLine/Networks/RandomFourier.lean): Random Fourier features: the Fourier lift, averaged, is the Gaussian bump.
 
-- `average_cosine_under_a_bell_curve_is_a_bump`: The average cosine under a bell curve is a bump.
+- `average_cosine_under_a_bell_curve_is_a_bump`: The average cosine under a bell curve is a bump. (ch 52)
 - `random_fourier_kernel_is_the_bump_kernel`: Random Fourier features give the radial basis kernel. (ch 11)
 
 #### [RubberDisc.lean](../lean/SquigglyLine/Networks/RubberDisc.lean): A squeezed rubber disc: a wave plate whose setting is a squeeze.
@@ -644,44 +651,44 @@ write the name.
 #### [HeatEquation.lean](../lean/SquigglyLine/Connections/HeatEquation.lean): Heat and the squiggly line: what an average against a bell curve does to a
 
 - `average_sine_under_a_bell_curve_is_zero`: A sine under a bell curve averages to zero: the bell curve is even and the sine is odd.
-- `heat_keeps_a_wave_a_wave`: Heat keeps a wave a wave.
-- `heated_wave_has_slope_fading_with_frequency`: A heated wave has slope `|amplitude| * |frequency| * fade`.
+- `heat_keeps_a_wave_a_wave`: Heat keeps a wave a wave. (ch 52)
+- `heated_wave_has_slope_fading_with_frequency`: A heated wave has slope `|amplitude| * |frequency| * fade`. (ch 52)
 - `fading_slope_of_a_wave_is_at_most_one_over_root_two_e_time`: The fade of a wave is at most one over the root of two e times time.
-- `heated_wave_has_slope_at_most_one_over_root_two_e_time`: After time `time`, a wave has slope at most `1 / sqrt(2 * e * time)` times its amplitude, whatever ...
-- `fading_slope_reaches_one_over_root_two_e_time`: The bound is reached.
+- `heated_wave_has_slope_at_most_one_over_root_two_e_time`: After time `time`, a wave has slope at most `1 / sqrt(2 * e * time)` times its amplitude, whatever ... (ch 52)
+- `fading_slope_reaches_one_over_root_two_e_time`: The bound is reached. (ch 52)
 - `two_shifted_copies_differ_by_at_most_shift_times_two_peaks`: Two copies of a bump, one moved by `shift`, differ by at most twice `shift * peak` in area.
 - `two_shifted_heat_bells_differ_by_at_most_shift_over_root_pi_time`: Two bells of variance `2 * time`, one moved by `shift`, differ in area by at most ...
-- `heated_curve_is_bounded_by_the_same_bound`: Heat does not make a curve larger.
-- `heated_bounded_curve_has_slope_at_most_bound_over_root_pi_time`: After time `time`, a curve bounded by `bound` has slope at most `bound / sqrt(π * time)`.
+- `heated_curve_is_bounded_by_the_same_bound`: Heat does not make a curve larger. (ch 52)
+- `heated_bounded_curve_has_slope_at_most_bound_over_root_pi_time`: After time `time`, a curve bounded by `bound` has slope at most `bound / sqrt(π * time)`. (ch 52)
 - `average_distance_under_a_bell_curve_is_twice_variance_times_peak`: The average distance under a bell curve is twice the variance times its peak.
-- `average_distance_under_the_heat_bell_is_root_four_time_over_pi`: The average distance under the heat bell is `sqrt(4 * time / π)`.
+- `average_distance_under_the_heat_bell_is_root_four_time_over_pi`: The average distance under the heat bell is `sqrt(4 * time / π)`. (ch 52)
 - `curve_with_a_slope_limit_has_a_finite_average`: A curve with a slope limit has a finite average under any bell curve: it grows at most linearly ...
-- `heat_moves_a_slope_limit_curve_by_at_most_slope_limit_times_root`: Heat moves a curve of slope at most `slope_limit` by at most `slope_limit * sqrt(4 * time / π)`.
-- `heat_keeps_a_slope_limit`: Heat does not steepen a curve.
-- `heat_moves_the_cone_by_exactly_that_much`: The bound is reached.
+- `heat_moves_a_slope_limit_curve_by_at_most_slope_limit_times_root`: Heat moves a curve of slope at most `slope_limit` by at most `slope_limit * sqrt(4 * time / π)`. (ch 52)
+- `heat_keeps_a_slope_limit`: Heat does not steepen a curve. (ch 52)
+- `heat_moves_the_cone_by_exactly_that_much`: The bound is reached. (ch 52)
 
 #### [HeatSandwich.lean](../lean/SquigglyLine/Connections/HeatSandwich.lean): The sandwich after heat, the best time, and noise on the input as heat.
 
 - `slope_after_heat_is_at_least_zero`: The slope limit after heat is not negative.
 - `error_after_heat_is_at_least_zero`: The vertical error bound after heat is not negative.
-- `sandwich_after_heat`: The sandwich after heat.
+- `sandwich_after_heat`: The sandwich after heat. (ch 52)
 - `uncapped_slope_times_uncapped_error_is_free_of_time`: The two roots of time cancel.
-- `slope_times_error_after_heat_is_at_most_two_bound_slope_limit_over_pi`: The product of the two bounds is at most `2 * bound * slope_limit / π`, at every time.
+- `slope_times_error_after_heat_is_at_most_two_bound_slope_limit_over_pi`: The product of the two bounds is at most `2 * bound * slope_limit / π`, at every time. (ch 52)
 - `slope_after_heat_is_the_bound_form_exactly_from_the_first_time`: The slope bound is its second argument exactly from the time `bound² / (π * slope_limit²)` on.
 - `error_after_heat_is_the_slope_form_exactly_until_the_last_time`: The error bound is its first argument exactly up to the time `π * bound² / slope_limit²`.
-- `slope_times_error_after_heat_is_the_ceiling_exactly_between_two_times`: The product of the two bounds equals `2 * bound * slope_limit / π` exactly between two times.
+- `slope_times_error_after_heat_is_the_ceiling_exactly_between_two_times`: The product of the two bounds equals `2 * bound * slope_limit / π` exactly between two times. (ch 52)
 - `heated_wave_is_within_the_two_part_bound`: The two-part bound holds.
-- `wave_bound_is_the_amplitude_plus_a_multiple_of_the_fade`: The two-part bound, written as `|amplitude|` plus a multiple of the fade ...
+- `wave_bound_is_the_amplitude_plus_a_multiple_of_the_fade`: The two-part bound, written as `|amplitude|` plus a multiple of the fade ... (ch 52)
 - `wave_bound_has_the_slope_in_time`: The slope of the two-part bound in time.
-- `wave_bound_rises_when_the_tolerance_is_short`: A short tolerance keeps the wave: the bound only rises.
-- `wave_bound_falls_when_the_tolerance_is_long`: A long tolerance flattens the wave: the bound only falls, and never reaches its limit.
-- `wave_bound_is_flat_when_the_tolerance_is_the_wavelength_over_two_pi`: At the dividing frequency the bound does not move.
-- `wave_bound_has_no_best_time_after_zero`: One wave has no best time in between.
-- `uncapped_class_bound_is_at_least_its_floor`: Without the minima the bound has a floor, at every time.
-- `uncapped_class_bound_reaches_its_floor_at_the_balance_time`: The floor is reached, at the balance time.
-- `class_bound_is_never_below_the_better_end`: The robust bound for the class is never below the better end.
-- `class_bound_tends_to_do_nothing_as_time_goes_to_zero`: The first end: as time goes to zero the robust bound tends to `tolerance * slope_limit`.
-- `class_bound_tends_to_flatten_as_time_goes_to_infinity`: The second end: as time goes to infinity the robust bound tends to `2 * bound`.
+- `wave_bound_rises_when_the_tolerance_is_short`: A short tolerance keeps the wave: the bound only rises. (ch 52)
+- `wave_bound_falls_when_the_tolerance_is_long`: A long tolerance flattens the wave: the bound only falls, and never reaches its limit. (ch 52)
+- `wave_bound_is_flat_when_the_tolerance_is_the_wavelength_over_two_pi`: At the dividing frequency the bound does not move. (ch 52)
+- `wave_bound_has_no_best_time_after_zero`: One wave has no best time in between. (ch 52)
+- `uncapped_class_bound_is_at_least_its_floor`: Without the minima the bound has a floor, at every time. (ch 52)
+- `uncapped_class_bound_reaches_its_floor_at_the_balance_time`: The floor is reached, at the balance time. (ch 52)
+- `class_bound_is_never_below_the_better_end`: The robust bound for the class is never below the better end. (ch 52)
+- `class_bound_tends_to_do_nothing_as_time_goes_to_zero`: The first end: as time goes to zero the robust bound tends to `tolerance * slope_limit`. (ch 52)
+- `class_bound_tends_to_flatten_as_time_goes_to_infinity`: The second end: as time goes to infinity the robust bound tends to `2 * bound`. (ch 52)
 - `heated_sum_of_waves_is_within_the_sum_of_the_bounds`: Heat of a sum of waves is within the sum of the two-part bounds.
 - `wave_sum_bound_has_the_summed_slope_in_time`: The bound of a sum of waves changes at the summed slope.
 - `wave_sum_bound_slope_is_continuous`: The summed slope of the bound of a sum of waves is continuous in time.
@@ -689,18 +696,18 @@ write the name.
 - `curve_with_a_positive_slope_at_the_end_is_lower_soon_before`: A curve that has a positive slope at its end is lower soon before it.
 - `wave_sum_bound_has_a_best_time_in_the_middle`: The bound of a sum of waves has a best time in the middle.
 - `wave_sum_bound_slope_is_positive_late`: Late in time, a wave with a short tolerance makes the bound of the sum rise.
-- `wave_sum_has_a_best_time_in_the_middle_when_it_falls_first`: A sum of waves that falls at first and has a wave with a short tolerance has a best time in the ...
+- `wave_sum_has_a_best_time_in_the_middle_when_it_falls_first`: A sum of waves that falls at first and has a wave with a short tolerance has a best time in the ... (ch 52)
 - `average_square_under_a_bell_curve_is_the_variance`: The average of the square of the noise is the variance of the bell curve.
 - `average_squared_error_is_squared_error_of_the_average_plus_variance`: The squared error under noise is the squared error of the average plus the variance.
 - `curve_with_a_slope_limit_is_square_integrable_under_a_bell_curve`: A curve with a slope limit has a finite second moment under any bell curve of mean zero: it grows ...
-- `input_noise_is_heat_plus_a_variance_charge`: Noise on the input is heat, plus a charge.
-- `noise_charge_is_at_most_slope_limit_squared_times_spread_squared`: The charge of noise on a curve of slope limit `slope_limit`.
-- `input_noise_is_heat_plus_a_charge_for_a_curve_with_a_slope_limit`: Noise on the input is heat, plus a charge of at most slope squared times spread squared.
-- `noisy_loss_is_at_least_the_loss_of_the_heated_curve`: Under any convex loss the noisy loss is at least the loss of the heated curve.
-- `heat_leaves_a_line_unchanged`: Heat leaves a line unchanged.
+- `input_noise_is_heat_plus_a_variance_charge`: Noise on the input is heat, plus a charge. (ch 52)
+- `noise_charge_is_at_most_slope_limit_squared_times_spread_squared`: The charge of noise on a curve of slope limit `slope_limit`. (ch 52)
+- `input_noise_is_heat_plus_a_charge_for_a_curve_with_a_slope_limit`: Noise on the input is heat, plus a charge of at most slope squared times spread squared. (ch 52)
+- `noisy_loss_is_at_least_the_loss_of_the_heated_curve`: Under any convex loss the noisy loss is at least the loss of the heated curve. (ch 52)
+- `heat_leaves_a_line_unchanged`: Heat leaves a line unchanged. (ch 52)
 - `noise_charge_of_a_line_is_slope_squared_times_spread_squared`: The charge of noise on a line is `slope² * noise_spread²`.
-- `input_noise_on_a_line_costs_slope_squared_times_spread_squared`: For a line, noise on the input is exactly the library's charge on slope.
-- `two_waves_of_the_example_have_a_best_time_in_the_middle`: The page's example has a best time in the middle.
+- `input_noise_on_a_line_costs_slope_squared_times_spread_squared`: For a line, noise on the input is exactly the library's charge on slope. (ch 52)
+- `two_waves_of_the_example_have_a_best_time_in_the_middle`: The page's example has a best time in the middle. (ch 52)
 
 #### [LongContext.lean](../lean/SquigglyLine/Connections/LongContext.lean): Long context: two bounds that need no new model.
 
@@ -727,6 +734,44 @@ write the name.
 - `one_layer_does_not_reach_a_third_position`: One layer is not enough.
 - `doubling_gaps_reach_exactly_a_power_of_two`: The reach of doubling gaps.
 - `doubling_gap_stack_reads_only_its_window`: What the reach means for the output.
+
+#### [LongContextPositions.lean](../lean/SquigglyLine/Connections/LongContextPositions.lean): Long context: stretched positions, slow clocks, and attention as random waves.
+
+- `stretched_positions_put_every_gap_inside_the_trained_range`: Every gap inside the trained range.
+- `stretched_positions_stay_inside_the_trained_range`: A position of the new range, `0` to `new_length`, is stretched into the trained range, `0` to ...
+- `stretching_positions_slows_every_clock`: Stretching is slowing every clock.
+- `stretched_position_code_is_less_steep`: The code of a stretched position is less steep.
+- `telling_neighbours_apart_takes_more_slope_after_stretching`: The price of telling neighbours apart.
+- `fast_clock_shows_every_phase_inside_the_trained_range`: A fast clock has shown every phase.
+- `slow_clock_misses_a_phase_inside_the_trained_range`: A slow clock has not.
+- `stretched_clock_shows_only_phases_seen_in_training`: After stretching, no clock shows a new phase.
+- `fast_clock_covers_its_band_within_the_trained_length`: The coverage form.
+- `attention_weight_is_the_average_of_random_waves_of_the_distance_over_their_total`: Attention as random waves, one wave of the distance.
+- `average_cosine_of_a_random_direction_is_a_bump`: The average of `cos (frequency vector . direction)` over the standard bell curve of a space is ...
+- `attention_weight_is_the_average_of_random_query_and_key_waves_over_their_total`: Attention as random waves, a wave of the query times a wave of the key.
+
+#### [LongContextState.lean](../lean/SquigglyLine/Connections/LongContextState.lean): Long context: putting less in, and carrying a state.
+
+- `merged_token_carries_the_weights_of_the_group`: The weight of the merged token is the sum of the weights of the group.
+- `merged_context_has_the_same_total`: The two softmax denominators are the same number: the tokens of the group and the one merged token ...
+- `merged_token_gets_the_shares_of_the_group`: The merged token gets the shares of the group.
+- `merging_tokens_with_the_same_value_keeps_the_output`: Merging tokens with the same value.
+- `two_tokens_with_the_same_value_merge_into_one`: Two stored tokens with the same value are one token that carries both weights.
+- `summary_loses_nothing_when_the_answer_depends_only_on_what_it_keeps`: A summary loses nothing when the answer depends only on what it keeps.
+- `two_contexts_get_the_same_summary_when_there_are_too_few_summaries`: Two contexts with the same summary.
+- `two_contexts_get_the_same_summary_when_the_summary_is_too_short_in_bits`: A summary of `bit_count` bits.
+- `confused_contexts_with_different_answers_cannot_both_be_answered`: Contexts with the same summary cannot both be answered.
+- `at_most_one_context_per_summary_can_be_recovered`: At most one context for each summary can be recovered.
+- `remembering_a_difference_bounds_the_total_gate_shortfall`: Remembering needs the gates to be nearly open.
+- `a_constant_gate_must_be_within_log_over_step_count_of_one`: A constant gate.
+- `a_constant_gate_must_be_at_least_the_root_of_the_threshold`: A constant gate is at least the root of the threshold.
+- `the_root_gate_remembers_exactly_the_threshold`: The root is exactly enough.
+- `the_shortfall_of_the_root_gate_is_between_two_log_bounds`: What "about `1 / step_count`" means.
+- `position_is_read_when_it_is_earlier_and_at_most_one_segment_back`: One layer.
+- `carried_cache_reach_is_the_positions_at_most_layer_count_segments_back`: The reach of a carried cache.
+- `carried_cache_reaches_everything_within_layer_count_times_segment_length`: Everything within `layer_count * segment_length` is reached.
+- `carried_cache_reach_is_less_than_layer_count_plus_one_segments`: Nothing further than `layer_count + 1` segments back is reached.
+- `carried_cache_stack_reads_only_its_reach`: What the reach means for the output.
 
 #### [ParityZigzag.lean](../lean/SquigglyLine/Connections/ParityZigzag.lean): Parity is a zigzag: a first link to circuit lower bounds and P versus NP.
 
@@ -755,79 +800,79 @@ write the name.
 
 #### [SwiGLU.lean](../lean/SquigglyLine/Connections/SwiGLU.lean): SwiGLU: a gate that multiplies, and a smooth ReLU as the gate.
 
-- `readout_of_a_single_weight_is_that_input`: A readout whose only weight is a `1` at one position reads that input.
-- `one_gated_unit_computes_the_product_of_two_inputs`: One gated unit computes the product of two inputs.
-- `one_gated_unit_computes_the_parity_of_two_bits`: One gated unit computes the parity of two bits.
+- `readout_of_a_single_weight_is_that_input`: A readout whose only weight is a `1` at one position reads that input. (ch 53)
+- `one_gated_unit_computes_the_product_of_two_inputs`: One gated unit computes the product of two inputs. (ch 53)
+- `one_gated_unit_computes_the_parity_of_two_bits`: One gated unit computes the parity of two bits. (ch 53)
 - `sigmoid_above_its_quarter_line_never_rises`: The sigmoid minus the line `1/2 + input/4` never rises as the input rises.
 - `sigmoid_is_within_a_quarter_of_the_input_of_one_half`: The sigmoid is within a quarter of the input from one half: `|sigmoid input - 1/2| <= |input| / 4`.
 - `sigmoid_gap_with_a_cube_never_falls`: The sigmoid minus the line `1/2 + input/4` plus `input ^ 3 / 48` never falls as the input rises.
-- `sigmoid_is_a_quarter_line_up_to_a_cube`: The sigmoid is a quarter line up to a cube.
-- `swish_is_half_input_plus_a_quarter_square_up_to_a_fourth_power`: Close to zero the swish is half its input plus a quarter of its square.
-- `swish_error_near_zero_is_below_three_millionths`: At `|input| <= 1/10` the swish differs from `input / 2 + input ^ 2 / 4` by less than `3e-6`.
-- `swiglu_unit_is_a_bilinear_unit_plus_small_terms`: A SwiGLU unit is a bilinear unit plus a small term.
-- `swish_has_the_slope_it_is_given`: The slope formula `GET_SWISH_SLOPE` is the slope of the swish.
-- `swish_slope_and_its_mirror_add_to_one`: The swish slope at `input` and at `-input` add to one: the swish minus half its input is even.
+- `sigmoid_is_a_quarter_line_up_to_a_cube`: The sigmoid is a quarter line up to a cube. (ch 53)
+- `swish_is_half_input_plus_a_quarter_square_up_to_a_fourth_power`: Close to zero the swish is half its input plus a quarter of its square. (ch 53)
+- `swish_error_near_zero_is_below_three_millionths`: At `|input| <= 1/10` the swish differs from `input / 2 + input ^ 2 / 4` by less than `3e-6`. (ch 53)
+- `swiglu_unit_is_a_bilinear_unit_plus_small_terms`: A SwiGLU unit is a bilinear unit plus a small term. (ch 53)
+- `swish_has_the_slope_it_is_given`: The slope formula `GET_SWISH_SLOPE` is the slope of the swish. (ch 53)
+- `swish_slope_and_its_mirror_add_to_one`: The swish slope at `input` and at `-input` add to one: the swish minus half its input is even. (ch 53)
 - `input_is_at_most_exponential_sum_bound`: A bound for the input: `input <= e^input / 10 + 11 e^(-input) / 10 + 6/5`.
-- `swish_slope_is_at_most_one_point_one`: The swish slope is at most 11/10.
-- `swish_slope_is_at_least_minus_one_tenth`: The swish slope is at least -1/10.
-- `swish_is_no_steeper_than_one_point_one`: The swish is no steeper than 11/10.
+- `swish_slope_is_at_most_one_point_one`: The swish slope is at most 11/10. (ch 53)
+- `swish_slope_is_at_least_minus_one_tenth`: The swish slope is at least -1/10. (ch 53)
+- `swish_is_no_steeper_than_one_point_one`: The swish is no steeper than 11/10. (ch 53)
 - `swish_change_is_within_the_slope_bounds_times_the_input_change`: The swish changes by between -1/10 and 11/10 of the input change.
-- `product_slope_in_one_factor_is_at_most_the_box_size`: A product has slope at most the box size in one factor.
-- `product_slope_in_one_factor_can_reach_the_box_size`: The bound `box_size` for the slope of a product in one factor cannot be lowered: with the other ...
-- `product_changes_by_at_most_the_box_size_times_both_changes`: A product on a box has slope at most the box size in each factor.
-- `product_is_no_steeper_than_twice_the_box_size_on_a_box`: A product is no steeper than twice the box size on a box.
+- `product_slope_in_one_factor_is_at_most_the_box_size`: A product has slope at most the box size in one factor. (ch 53)
+- `product_slope_in_one_factor_can_reach_the_box_size`: The bound `box_size` for the slope of a product in one factor cannot be lowered: with the other ... (ch 53)
+- `product_changes_by_at_most_the_box_size_times_both_changes`: A product on a box has slope at most the box size in each factor. (ch 53)
+- `product_is_no_steeper_than_twice_the_box_size_on_a_box`: A product is no steeper than twice the box size on a box. (ch 53)
 - `swish_is_at_most_its_input_in_size`: The swish is no larger in size than its input: `|swish input| <= |input|`.
-- `swiglu_unit_changes_by_at_most_its_slope_in_each_factor`: A SwiGLU unit on a box.
+- `swiglu_unit_changes_by_at_most_its_slope_in_each_factor`: A SwiGLU unit on a box. (ch 53)
 
 #### [SwiGLUTrade.lean](../lean/SquigglyLine/Connections/SwiGLUTrade.lean): SwiGLU against ReLU: what a product costs, and where the trade turns.
 
 - `readout_along_a_line_is_a_straight_line`: A readout along a line is a straight line in the fraction.
-- `relu_layer_along_a_line_is_a_shallow_network`: A ReLU layer along a line is a network of one variable with the same units, and a constant.
-- `network_with_no_kink_inside_is_a_straight_line`: A network with no kink inside a stretch is a straight line on it.
-- `some_stretch_of_an_even_cut_has_no_kink`: Some stretch of an even cut has no kink.
+- `relu_layer_along_a_line_is_a_shallow_network`: A ReLU layer along a line is a network of one variable with the same units, and a constant. (ch 53)
+- `network_with_no_kink_inside_is_a_straight_line`: A network with no kink inside a stretch is a straight line on it. (ch 53)
+- `some_stretch_of_an_even_cut_has_no_kink`: Some stretch of an even cut has no kink. (ch 53)
 - `diagonal_point_has_both_inputs_equal_to_the_fraction`: Along the diagonal from zero, the two inputs both equal the fraction, and every input is between 0 ...
-- `relu_layer_needs_more_units_as_the_error_falls`: A ReLU layer needs more units as the error falls.
-- `relu_layer_is_never_exactly_a_product`: No ReLU layer with one hidden layer is exactly `input first * input second` on a box that has any ...
-- `units_needed_are_unbounded_as_the_error_falls`: The units needed are unbounded.
-- `relu_layer_makes_at_most_unit_count_plus_one_squiggles`: A ReLU layer makes at most one squiggle more than it has units.
-- `relu_layer_squiggles_need_parameters`: Squiggles per parameter for a ReLU layer.
-- `quadratic_makes_at_most_two_squiggles`: A quadratic is below, above, below and above a level at four increasing inputs only if it is not a ...
-- `bilinear_layer_along_a_line_is_a_quadratic`: A bilinear layer along a line is a quadratic.
-- `bilinear_layer_makes_at_most_two_squiggles`: A bilinear layer makes at most two squiggles, along any line and with any number of units and any ...
-- `swish_is_within_one_of_relu`: The swish is within one of the ReLU, at every input: the gap is `|input| / (1 + exp |input|)`, and ...
-- `scaled_swish_is_within_one_over_scale_of_relu`: A scaled swish, `swish (scale * input) / scale`, is within `1 / scale` of the ReLU of `input`.
-- `swiglu_layer_follows_relu_layer`: A SwiGLU layer follows a ReLU layer.
-- `squiggles_survive_a_small_change`: Squiggles survive a small change.
+- `relu_layer_needs_more_units_as_the_error_falls`: A ReLU layer needs more units as the error falls. (ch 53)
+- `relu_layer_is_never_exactly_a_product`: No ReLU layer with one hidden layer is exactly `input first * input second` on a box that has any ... (ch 53)
+- `units_needed_are_unbounded_as_the_error_falls`: The units needed are unbounded. (ch 53)
+- `relu_layer_makes_at_most_unit_count_plus_one_squiggles`: A ReLU layer makes at most one squiggle more than it has units. (ch 53)
+- `relu_layer_squiggles_need_parameters`: Squiggles per parameter for a ReLU layer. (ch 53)
+- `quadratic_makes_at_most_two_squiggles`: A quadratic is below, above, below and above a level at four increasing inputs only if it is not a ... (ch 53)
+- `bilinear_layer_along_a_line_is_a_quadratic`: A bilinear layer along a line is a quadratic. (ch 53)
+- `bilinear_layer_makes_at_most_two_squiggles`: A bilinear layer makes at most two squiggles, along any line and with any number of units and any ... (ch 53)
+- `swish_is_within_one_of_relu`: The swish is within one of the ReLU, at every input: the gap is `|input| / (1 + exp |input|)`, and ... (ch 53)
+- `scaled_swish_is_within_one_over_scale_of_relu`: A scaled swish, `swish (scale * input) / scale`, is within `1 / scale` of the ReLU of `input`. (ch 53)
+- `swiglu_layer_follows_relu_layer`: A SwiGLU layer follows a ReLU layer. (ch 53)
+- `squiggles_survive_a_small_change`: Squiggles survive a small change. (ch 53)
 - `following_a_target_makes_its_squiggles`: Following a target makes its squiggles.
-- `swiglu_layer_makes_the_squiggles_of_a_relu_layer`: A SwiGLU layer makes the squiggles of a ReLU layer.
+- `swiglu_layer_makes_the_squiggles_of_a_relu_layer`: A SwiGLU layer makes the squiggles of a ReLU layer. (ch 53)
 - `saw_gains_add_up_to_plus_or_minus_one`: The gains of the first `count + 1` units of a saw add up to `1` when `count` is even and to `-1` ...
 - `saw_alternates_between_zero_and_one`: The saw takes the values 0 and 1 in turn.
-- `saw_layer_makes_unit_count_squiggles`: A saw of `unit_count` ReLU units takes the values 0 and 1 in turn at the points ...
+- `saw_layer_makes_unit_count_squiggles`: A saw of `unit_count` ReLU units takes the values 0 and 1 in turn at the points ... (ch 53)
 - `tent_zigzag_makes_two_to_the_layers_squiggles`: The tent zigzag makes `2 ^ layer_count` squiggles.
 - `following_the_tent_zigzag_makes_its_squiggles`: Following the tent zigzag makes its squiggles.
-- `relu_layer_following_the_tent_zigzag_needs_these_parameters`: ReLU: at least these parameters.
-- `bilinear_layer_cannot_follow_a_tent_zigzag_of_two_layers`: Bilinear: no number of parameters.
+- `relu_layer_following_the_tent_zigzag_needs_these_parameters`: ReLU: at least these parameters. (ch 53)
+- `bilinear_layer_cannot_follow_a_tent_zigzag_of_two_layers`: Bilinear: no number of parameters. (ch 53)
 - `relu_layer_makes_squiggles_with_one_per_unit`: ReLU: this many parameters are enough.
 - `swiglu_layer_makes_squiggles_with_one_per_unit`: SwiGLU: this many parameters are enough.
 - `readout_changes_by_at_most_weight_size_times_the_move`: A readout changes by at most its weight size times the move.
-- `relu_layer_is_no_steeper_than_its_weights`: A ReLU layer is no steeper than its weights.
+- `relu_layer_is_no_steeper_than_its_weights`: A ReLU layer is no steeper than its weights. (ch 53)
 - `swiglu_layer_is_no_steeper_than_its_box_times_its_weights`: A SwiGLU layer on a box is as steep as the box is large.
 - `clipping_does_not_move_inputs_apart`: Clipping never moves two inputs further apart.
 - `clipped_input_is_in_the_box`: A clipped input is in the box.
-- `clipped_swiglu_layer_is_no_steeper_than_its_box_times_its_weights`: A clipped SwiGLU layer is steep everywhere by the same amount.
+- `clipped_swiglu_layer_is_no_steeper_than_its_box_times_its_weights`: A clipped SwiGLU layer is steep everywhere by the same amount. (ch 53)
 - `relu_layer_has_its_slope_limit`: A ReLU layer is a model with a slope limit on the whole input space.
-- `sandwich_for_the_relu_layer_and_the_clipped_swiglu_layer`: The sandwich for the two layers, side by side.
-- `swiglu_bound_is_smaller_exactly_below_the_turning_size`: Where the trade turns.
-- `one_bilinear_unit_is_exactly_a_product`: One bilinear unit is exactly a product.
-- `relu_layer_with_the_parameters_of_one_gated_unit_misses_the_product`: At the parameters of one gated unit, a ReLU layer misses the product.
-- `swish_and_its_mirror_make_half_a_square`: The swish plus its mirror is half the square, up to a fourth power ...
-- `four_swiglu_units_make_a_product_to_any_error`: Four SwiGLU units make a product to any error.
+- `sandwich_for_the_relu_layer_and_the_clipped_swiglu_layer`: The sandwich for the two layers, side by side. (ch 53)
+- `swiglu_bound_is_smaller_exactly_below_the_turning_size`: Where the trade turns. (ch 53)
+- `one_bilinear_unit_is_exactly_a_product`: One bilinear unit is exactly a product. (ch 53)
+- `relu_layer_with_the_parameters_of_one_gated_unit_misses_the_product`: At the parameters of one gated unit, a ReLU layer misses the product. (ch 53)
+- `swish_and_its_mirror_make_half_a_square`: The swish plus its mirror is half the square, up to a fourth power ... (ch 53)
+- `four_swiglu_units_make_a_product_to_any_error`: Four SwiGLU units make a product to any error. (ch 53)
 
 ### Supporting/NetworkShape
 
 #### [Activations.lean](../lean/SquigglyLine/Supporting/NetworkShape/Activations.lean): Activations and caps on slope.
 
-- `sigmoid_slope_is_at_most_one_quarter`: The slope of a sigmoid, `sigmoid * (1 - sigmoid)`, is at most one quarter.
+- `sigmoid_slope_is_at_most_one_quarter`: The slope of a sigmoid, `sigmoid * (1 - sigmoid)`, is at most one quarter. (ch 53)
 - `sigmoid_is_no_steeper_than_one_quarter`: A sigmoid is never steeper than one quarter. (ch 30)
 - `sigmoid_layers_shrink_differences`: Sigmoid layers shrink differences. (ch 30)
 - `leaky_relu_slope_is_at_most_one`: A leaky ReLU is no steeper than one. (ch 30)
@@ -1333,7 +1378,7 @@ write the name.
 - `lasso_sets_a_weak_direction_to_zero`: Lasso sets a weak direction to exactly zero. (ch 21)
 - `lasso_shortens_a_strong_direction_by_the_penalty`: A direction stronger than the penalty is kept, shortened by exactly the penalty. (ch 21)
 - `weight_decay_only_shrinks`: Weight decay only shrinks. (ch 21)
-- `input_noise_is_a_charge_on_slope`: Noise on the input is a charge on slope. (ch 21)
+- `input_noise_is_a_charge_on_slope`: Noise on the input is a charge on slope. (ch 21, 52)
 - `worst_nudge_costs_at_most_size_times_summed_weights`: The worst nudge costs at most `size_limit` times the summed weights. (ch 21)
 - `worst_nudge_costs_exactly_that`: And one nudge costs exactly that. (ch 21)
 - `stochastic_depth_on_average`: Stochastic depth. (ch 21)

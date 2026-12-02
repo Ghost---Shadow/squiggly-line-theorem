@@ -43,7 +43,7 @@ chapter lacks any of the four is also an item.
 <!-- burndown:start -->
 ![Burn-down chart: items still to do against the date, with the straight line to zero](docs/burndown.svg)
 
-**ETA 2026-12-30.** 318.0 items are left. The pace so far is 81 items per working day (162 items ticked on 2 working days), and the project is worked on 1 day a week, so that is 3.9 more working days. That is a short history, and the items are not of equal size, so treat it as a guess, not a promise. 6 more items were ticked in overtime, outside the working day. They lower the items left and are not counted in the pace. As of 2026-12-02. The blue line is read from git (every commit that changed this list); the dashed line is the straight line to zero at that pace. When items are added to the list the blue line goes up; such a step is not counted in the pace.
+**ETA 2026-12-29.** 315.0 items are left. The pace so far is 82 items per working day (165 items ticked on 2 working days), and the project is worked on 1 day a week, so that is 3.8 more working days. That is a short history, and the items are not of equal size, so treat it as a guess, not a promise. 6 more items were ticked in overtime, outside the working day. They lower the items left and are not counted in the pace. As of 2026-12-02. The blue line is read from git (every commit that changed this list); the dashed line is the straight line to zero at that pace. When items are added to the list the blue line goes up; such a step is not counted in the pace.
 <!-- burndown:end -->
 
 ## First priority since 2 Dec 2026: the egg carton model
@@ -99,12 +99,12 @@ runs and its prediction has a verdict.
 - [x] Long context: every recalled name of a method or paper checked against its source (27 of 33 confirmed, 5 corrected, 1 not found; the corrections are listed in docs/connections/long-context-sources.md and not yet applied to the proposal)
 - [x] A1, Lean: an attention layer with relative scores gives the same outputs when every position is shifted
 - [x] A2, Lean: with a penalty on distance, the far tokens together get a share that falls geometrically
-- [ ] A3, Lean: stretched positions put every gap inside the trained range, and the price in slope for position codes
-- [ ] A3, Lean: only a slow clock needs the squeeze (a coverage statement)
+- [x] A3, Lean: stretched positions put every gap inside the trained range, and the price in slope for position codes
+- [x] A3, Lean: only a slow clock needs the squeeze (a coverage statement)
 - [x] B2, Lean: the reach of a stack of windows with doubling gaps
 - [x] B3, Lean: with a global token, any two tokens are two layers apart
 - [x] B4, Lean: dropping tokens with total share `p` moves the output by at most `p` times the range
-- [ ] B5, Lean: attention weights for keys of one length are an average of random waves
+- [x] B5, Lean: attention weights for keys of one length are an average of random waves
 - [x] C1, Lean: with a causal mask, tokens added later change no earlier output (the key-value cache)
 - [x] D1, Lean: reading only the retrieved passages differs by at most the dropped share times the range
 - [x] D2, Lean: a summary loses nothing when the answer depends only on what it keeps
