@@ -89,6 +89,7 @@ SquigglyLine.bypass_plates_get_closer_and_never_arrive: Classical.choice, Quot.s
 SquigglyLine.cauchy_schwarz_in_the_plane: Classical.choice, Quot.sound, propext
 SquigglyLine.cell_slope_is_the_forget_gate: Classical.choice, Quot.sound, propext
 SquigglyLine.chinchilla_optimal: Classical.choice, Quot.sound, propext
+SquigglyLine.circle_sine_is_a_real_sine: Classical.choice, Quot.sound, propext
 SquigglyLine.clipped_gradient_is_at_most_the_limit: Classical.choice, Quot.sound, propext
 SquigglyLine.clipping_caps_the_travel: Classical.choice, Quot.sound, propext
 SquigglyLine.closer_but_no_better: Classical.choice, Quot.sound, propext
@@ -155,6 +156,10 @@ SquigglyLine.each_mistake_moves_weights_along_the_true_direction: Classical.choi
 SquigglyLine.each_row_of_plate_matrix_sums_to_one: Classical.choice, Quot.sound, propext
 SquigglyLine.early_stopping_leaves_at_most_what_weight_decay_leaves: Classical.choice, Quot.sound, propext
 SquigglyLine.edge_curve_is_a_few_folds: Classical.choice, Quot.sound, propext
+SquigglyLine.egg_carton_base_is_measurable: Classical.choice, Quot.sound, propext
+SquigglyLine.egg_carton_has_the_same_output_distribution_at_every_input: Classical.choice, Quot.sound, propext
+SquigglyLine.egg_carton_output_is_the_base_at_uniform_phases: Classical.choice, Quot.sound, propext
+SquigglyLine.egg_carton_pays_the_slope_tax: Classical.choice, Quot.sound, propext
 SquigglyLine.ensemble_error_is_at_most_average_member_error: Classical.choice, Quot.sound, propext
 SquigglyLine.equal_marginals_give_equal_expected_loss: Classical.choice, Quot.sound, propext
 SquigglyLine.equal_scores_give_equal_shares: Classical.choice, Quot.sound, propext
@@ -165,6 +170,7 @@ SquigglyLine.error_step_moves_outputs_through_the_kernel: Classical.choice, Quot
 SquigglyLine.evaluate_shallow_network_with_negated_gains: Classical.choice, Quot.sound, propext
 SquigglyLine.even_turns_keep_more: Classical.choice, Quot.sound, propext
 SquigglyLine.evenly_sampled_wave_sums_to_zero: Classical.choice, Quot.sound, propext
+SquigglyLine.every_egg_carton_has_bounded_slope: Classical.choice, Quot.sound, propext
 SquigglyLine.every_game_step_moves_further_from_rest: Classical.choice, Quot.sound, propext
 SquigglyLine.every_layer_keeps_at_least_as_many_places_as_labels: Classical.choice, Quot.sound, propext
 SquigglyLine.every_point_has_a_nearest_point_with_rate_one: Classical.choice, Quot.sound, propext
@@ -406,6 +412,7 @@ SquigglyLine.post_norm_resets_the_size: Classical.choice, Quot.sound, propext
 SquigglyLine.powers_past_the_edge_grow_at_least_linearly: Classical.choice, Quot.sound, propext
 SquigglyLine.pre_norm_branch_ignores_the_stream_size: Classical.choice, Quot.sound, propext
 SquigglyLine.pre_norm_leaves_the_skip_path_alone: Classical.choice, Quot.sound, propext
+SquigglyLine.product_of_sines_changes_by_at_most_the_angle_changes: Classical.choice, Quot.sound, propext
 SquigglyLine.proportional_cost_does_not_shrink: Classical.choice, Quot.sound, propext
 SquigglyLine.pruning_moves_the_fit_farther: Classical.choice, Quot.sound, propext
 SquigglyLine.pruning_slows_a_direction_down: Classical.choice, Quot.sound, propext
@@ -520,6 +527,8 @@ SquigglyLine.squared_length_of_a_sum_is_the_sum_of_overlaps: Classical.choice, Q
 SquigglyLine.squared_length_of_sum_of_evenly_spread_arrows: Classical.choice, Quot.sound, propext
 SquigglyLine.squared_output_as_sum_over_pairs: Classical.choice, Quot.sound, propext
 SquigglyLine.squeeze_across_is_a_negative_squeeze: Classical.choice, Quot.sound, propext
+SquigglyLine.squeezing_an_egg_carton_changes_no_one_point_distribution: Classical.choice, Quot.sound, propext
+SquigglyLine.squeezing_an_egg_carton_scales_its_frequencies: Classical.choice, Quot.sound, propext
 SquigglyLine.squeezing_does_not_change_the_marginals: Classical.choice, Quot.sound, propext
 SquigglyLine.squeezing_multiplies_the_slope_limit: Classical.choice, Quot.sound, propext
 SquigglyLine.squeezing_one_more_wave_changes_nothing: Classical.choice, Quot.sound, propext

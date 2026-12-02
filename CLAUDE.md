@@ -41,6 +41,32 @@ The author's order of work (2 Dec 2026), for every item of `PROGRESS.md`:
 Tick the item in `PROGRESS.md` when its step is done. Only the "FABLE 5.2: main" session edits
 that file.
 
+### Working through an item
+
+1. Take the first unticked item under the highest priority in `PROGRESS.md` (the egg carton
+   is first since 2 Dec 2026). The author has asked agents to work on their own and make
+   reasonable decisions; the author checks afterwards. Write down any decision that is
+   not obvious in the commit message.
+2. Build only what you changed: `cd lean && lake build SquigglyLine.Theorem.<File>`. A new
+   file must be added to `lean/SquigglyLine.lean` or CI and the axiom check will not see it.
+   Then `lake build` for the whole library, and `python scripts/print_axioms.py --write`
+   and `--check`.
+3. Regenerate the pages: `python scripts/find_theorem.py index --write`, and
+   `python scripts/readme_progress.py` after ticking an item.
+4. Commit and push after each step of the order above, not only at the end.
+
+### The cloud container
+
+A fresh container has no Lean and no PyTorch. Install them once:
+
+    curl -sSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+    export PATH=$HOME/.elan/bin:$PATH
+    (cd lean && lake exe cache get)            # prebuilt Mathlib, a few minutes
+    pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+    pip install -r requirements.txt
+
+There is no graphics card in the container; a GPU run waits for the author's clearance.
+
 ## Rules for experiments
 
 These were in `handoff.md` (removed 15 Nov 2026; the text is in git history at `e69437f^`)

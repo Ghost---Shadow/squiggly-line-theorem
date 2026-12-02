@@ -20,12 +20,33 @@ priority on 25 Nov 2026. The
 <!-- burndown:start -->
 ![Burn-down chart: items still to do against the date, with the straight line to zero](docs/burndown.svg)
 
-**ETA 2027-01-29.** 316.0 items are left. The pace so far is 38 items per working day (115 items ticked on 3 working days), and the project is worked on 1 day a week, so that is 8.2 more working days. That is a short history, and the items are not of equal size, so treat it as a guess, not a promise. 6 more items were ticked in overtime, outside the working day. They lower the items left and are not counted in the pace. As of 2026-12-02. The blue line is read from git (every commit that changed this list); the dashed line is the straight line to zero at that pace. When items are added to the list the blue line goes up; such a step is not counted in the pace.
+**ETA 2027-01-09.** 313.0 items are left. The pace so far is 58 items per working day (117 items ticked on 2 working days), and the project is worked on 1 day a week, so that is 5.4 more working days. That is a short history, and the items are not of equal size, so treat it as a guess, not a promise. 6 more items were ticked in overtime, outside the working day. They lower the items left and are not counted in the pace. As of 2026-12-02. The blue line is read from git (every commit that changed this list); the dashed line is the straight line to zero at that pace. When items are added to the list the blue line goes up; such a step is not counted in the pace.
 <!-- burndown:end -->
 
-## First priority since 2 Dec 2026: rubber discs as a trainable plate
+## First priority since 2 Dec 2026: the egg carton model
 
-Set by the author on 2 Dec 2026, ahead of everything else. A squeezed rubber
+Marked a priority by the author on 24 Nov 2026, and put at the top of the list on 2 Dec 2026. Work it in the order of
+"How a new result is made" in [`CLAUDE.md`](CLAUDE.md). The model has two inputs:
+`z(x, y)` is a sum of terms `amplitude × sin(frequency_x × x + phase_x) ×
+sin(frequency_y × y + phase_y)` with random phases. The Lean file is `lean/SquigglyLine/Theorem/EggCarton.lean` and the plain-English page is
+[`docs/connections/egg-carton.md`](docs/connections/egg-carton.md); both were written on 2 Dec 2026, and the Lean compiles with only the three standard axioms (checked 2 Dec 2026).
+The plan is in
+[the proposal](book/proposals/proposal-20261117.md), under "hyper-egg-cartons".
+
+- [x] Egg carton: the draft moved into `lean/SquigglyLine/`, so CI checks it
+- [ ] Egg carton: theorem names as sentences, and the readable-style pass
+- [x] Egg carton, no better: squeezing changes no one-point marginal
+- [ ] Egg carton, closer: it covers its band within a reach
+- [x] Egg carton, steeper: its slope limit, and with it the sandwich
+- [ ] Egg carton: the squiggly line theorem for it, as one statement
+- [ ] Egg carton: a notebook, with predictions written before the run
+- [ ] Egg carton: a figure
+- [ ] Egg carton: a place in the book, with what is not shown
+- [ ] Hyper egg carton: the same for any number of inputs
+
+## Second priority since 2 Dec 2026: rubber discs as a trainable plate
+
+Set by the author on 2 Dec 2026, ahead of everything else except the egg carton. A squeezed rubber
 disc between polarizers is a wave plate whose setting is a pressure. The plan
 is in [the proposal of 1 Dec 2026](book/proposals/proposal-20261201.md), under
 "Priority: rubber discs". A run on the graphics card waits for the author's
@@ -125,26 +146,6 @@ using the codebase." It comes before the egg carton.
 - [x] Search tool: CI fails when the index page is out of date
 - [x] Search tool: its own test passes, and a second reader has tried it on real questions
 - [x] Search tool: `CLAUDE.md` tells agents to use it
-
-## Priority 2: the egg carton model
-
-Marked a priority by the author on 24 Nov 2026. The model has two inputs:
-`z(x, y)` is a sum of terms `amplitude × sin(frequency_x × x + phase_x) ×
-sin(frequency_y × y + phase_y)` with random phases. A draft with three
-theorems is in `lean/scratch/EggCarton.lean`, which git ignores; Lean still
-checks it. The plan is in
-[the proposal](book/proposals/proposal-20261117.md), under "hyper-egg-cartons".
-
-- [ ] Egg carton: the draft moved into `lean/SquigglyLine/`, so CI checks it
-- [ ] Egg carton: theorem names as sentences, and the readable-style pass
-- [ ] Egg carton, no better: squeezing changes no one-point marginal (proved in the draft; counted when it is in the library)
-- [ ] Egg carton, closer: it covers its band within a reach
-- [ ] Egg carton, steeper: its slope limit, and with it the sandwich
-- [ ] Egg carton: the squiggly line theorem for it, as one statement
-- [ ] Egg carton: a notebook, with predictions written before the run
-- [ ] Egg carton: a figure
-- [ ] Egg carton: a place in the book, with what is not shown
-- [ ] Hyper egg carton: the same for any number of inputs
 
 ## Proofs
 
