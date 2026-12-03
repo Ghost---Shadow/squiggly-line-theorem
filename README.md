@@ -3,7 +3,7 @@
 # The Squiggly Line Theorem (Early Access)
 
 <!-- progress-bar:start -->
-`████████████░░░░░░░░` **58% done** · **ETA 2026-12-27** ([what this counts](PROGRESS.md), [burn-down](PROGRESS.md#burn-down))
+`████████████░░░░░░░░` **58% done** · **ETA 2027-01-04** ([what this counts](PROGRESS.md), [burn-down](PROGRESS.md#burn-down))
 <!-- progress-bar:end -->
 
 **A squigglier curve passes closer to the data. It is steeper by the same

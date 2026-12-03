@@ -1,6 +1,6 @@
 # A plate of rubber discs on MNIST: predictions and stop rule, written before any run
 
-Written on 2 Dec 2026. The code (`discs.py`, `run_discs.py`) exists and passes
+Written on 2 Dec 2026. The code (`discs.py`, and the run now in `rubber_discs.ipynb`) exists and passes
 `test_discs.py`, which checks it against the theorems of
 `lean/SquigglyLine/Networks/RubberDisc.lean`. No training run has been made. The
 run on the graphics card waits for the author's clearance.
@@ -51,5 +51,28 @@ changed after the results are seen. If R2 fails, the model of one disc is wrong
 or too weak, and `docs/networks/rubber-disc-plate.md` says so before any work on
 touching discs.
 
-A smoke test of a few steps on the processor (`run_discs.py --smoke`) may be run
-first to see that the code does not crash. Its numbers are thrown away.
+A smoke test of a few steps on the processor may be run first to see that the
+code does not crash. Its numbers are thrown away.
+
+## Verdict (3 Dec 2026, after the run)
+
+The twelve runs were made on the graphics card (RTX 4070 laptop) on 3 Dec 2026,
+cleared by the author; 24 minutes. Nothing above was changed after the results
+were seen. The numbers and the scoring are in
+[`rubber_discs.ipynb`](rubber_discs.ipynb), loaded from `results/discs.json`.
+
+| device | test accuracy (mean of 3 seeds) | light in the windows |
+|---|---|---|
+| `linear3` (printed plate) | 0.8786 | 0.0195 |
+| `disc_half_wave` | 0.8686 | 0.1003 |
+| `disc_diagonal` | 0.8899 | 0.0141 |
+| `disc_free` | 0.9228 | 0.0517 |
+
+- **R1 holds:** half-wave discs are 0.0100 below the printed plate, with 5.15
+  times its light.
+- **R2 holds:** half-wave is 0.0100 below and diagonal 0.0113 above the printed
+  plate, both well inside 0.10.
+- **R3 holds:** free discs are 0.0442 above the printed plate.
+
+Not predicted: the diagonal discs, with one pressure per pixel, beat the printed
+plate by about a point while passing less light than it.
