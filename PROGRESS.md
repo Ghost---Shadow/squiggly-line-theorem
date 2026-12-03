@@ -43,7 +43,7 @@ chapter lacks any of the four is also an item.
 <!-- burndown:start -->
 ![Burn-down chart: items still to do against the date, with the straight line to zero](docs/burndown.svg)
 
-**ETA 2026-12-27.** 281.0 items are left. The pace so far is 81 items per working day (243 items ticked on 3 working days), and the project is worked on 1 day a week, so that is 3.5 more working days. That is a short history, and the items are not of equal size, so treat it as a guess, not a promise. 6 more items were ticked in overtime, outside the working day. They lower the items left and are not counted in the pace. As of 2026-12-02. The blue line is read from git (every commit that changed this list); the dashed line is the straight line to zero at that pace. When items are added to the list the blue line goes up; such a step is not counted in the pace.
+**ETA 2027-01-04.** 279.0 items are left. The pace so far is 61 items per working day (245 items ticked on 4 working days), and the project is worked on 1 day a week, so that is 4.6 more working days. That is a short history, and the items are not of equal size, so treat it as a guess, not a promise. 6 more items were ticked in overtime, outside the working day. They lower the items left and are not counted in the pace. As of 2026-12-03. The blue line is read from git (every commit that changed this list); the dashed line is the straight line to zero at that pace. When items are added to the list the blue line goes up; such a step is not counted in the pace.
 <!-- burndown:end -->
 
 ## First priority since 2 Dec 2026: the egg carton model
@@ -81,7 +81,7 @@ clearance.
 - [x] Rubber disc, Lean: a half-wave disc copies any polarizer plate with twice the amplitude, four times the light
 - [x] Rubber disc, Lean: the fringes wrap, and a squeeze across is a negative squeeze
 - [x] Rubber disc: a disc layer (`experiments/optics/discs.py`), with a test against the Lean formulas
-- [ ] Rubber disc: discs that do not touch trained on MNIST, and the prediction has a verdict
+- [x] Rubber disc: discs that do not touch trained on MNIST, and the prediction has a verdict (R1, R2, R3 hold; `experiments/optics/rubber_discs.ipynb`)
 - [ ] Rubber disc: discs that touch (force chains) in the simulation
 - [ ] Rubber disc: discs that touch trained on MNIST, and the prediction has a verdict
 - [ ] Rubber disc: a figure, and the comparison with the printed plate written up
@@ -248,7 +248,7 @@ Diagram scripts (each moves into the notebook of its chapter or chapters, in a `
 Experiment scripts in `experiments/optics/` (long runs, some on the graphics card: a thin notebook that imports the utils and calls the run; the graphics-card clearance rule still applies):
 
 - [ ] Script to notebook: `experiments/optics/make_digit_animation.py`
-- [ ] Script to notebook: `experiments/optics/run_discs.py`
+- [x] Script to notebook: `experiments/optics/run_discs.py`
 - [ ] Script to notebook: `experiments/optics/run_fabrication.py`
 - [ ] Script to notebook: `experiments/optics/run_lamp.py`
 - [ ] Script to notebook: `experiments/optics/run_made_plate.py`
