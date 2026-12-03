@@ -4,8 +4,10 @@
 [`Polarizer.lean`](../lean/SquigglyLine/Networks/Polarizer.lean),
 [`ThreePolarizers.lean`](../lean/SquigglyLine/Networks/ThreePolarizers.lean),
 [`MarkovChains.lean`](../lean/SquigglyLine/Networks/MarkovChains.lean),
+[`RubberDisc.lean`](../lean/SquigglyLine/Networks/RubberDisc.lean),
 notes [`three-polarizers.md`](../docs/networks/three-polarizers.md) and
-[`wind-tunnel-and-polarizers.md`](../docs/networks/wind-tunnel-and-polarizers.md).
+[`wind-tunnel-and-polarizers.md`](../docs/networks/wind-tunnel-and-polarizers.md) and
+[`rubber-disc-plate.md`](../docs/networks/rubber-disc-plate.md).
 **You need:** chapter 8. This chapter is a picture, and nothing in Part
 III depends on its proofs.
 
@@ -379,6 +381,102 @@ light behind a turning plate, that a lamp turns the device into a plain
 linear classifier, and plates as surfaces (the file has light along a line).
 The file ends with the list of what is planned, under "To do".
 
+## Rubber discs instead of a printed plate
+
+A printed plate is fixed once it is made. A plate you could set again
+would be a layer you can retrain. One way: put a rubber disc where each
+pixel of the plate was, and squeeze it. Squeezed rubber slows light that
+shakes along the squeeze less than light that shakes across it. That is
+photoelasticity, the effect that makes stressed plastic show coloured
+fringes between two polarizers. So a squeezed disc is a **wave plate**:
+its axis is the direction of the squeeze, and its `delay`, how far it
+holds back the light across the axis, grows with the force.
+
+**An example you can do by hand.** Light shaking sideways goes in, and an
+upright polarizer sits behind the plate, so only the up part reaches the
+screen. Take the axis at 22.5°.
+
+- A printed polarizer plate at 22.5° passes an up part of
+  `cos(22.5°) × sin(22.5°) = 0.354`, so a light of `0.354² = 0.125`.
+- A disc squeezed to half a wave (`delay = PI`) at the same axis passes
+  `sin(2 × 22.5°)² × sin(PI / 2)² = 0.5`.
+
+The disc puts four times the light on the screen.
+
+![Diagram, a schematic drawn from the two formulas, not a measurement: the light on the screen between crossed polarizers against axis_angle from 0 to 180 degrees, for a half-wave disc (peaks of 1 at 45 and 135 degrees) and a printed polarizer plate (peaks of 0.25). At 22.5 degrees the disc gives 0.500 and the plate 0.125.](figures/12-diagram-rubber-disc.png)
+
+Look at the two curves: they have the same shape, and the disc's is four
+times as tall at every angle.
+
+**The statement.** The file
+[`RubberDisc.lean`](../lean/SquigglyLine/Networks/RubberDisc.lean)
+writes the disc as `PASS_THROUGH_WAVE_PLATE axis_angle delay`, the textbook
+rule for a wave plate (Jones calculus), and proves nine facts about it.
+Two of them:
+
+```lean
+theorem disc_between_crossed_polarizers
+    (axis_angle : ℝ)
+    (delay : ℝ) :
+    let passed_light := (PASS_THROUGH_WAVE_PLATE axis_angle delay ((1, 0) : ComplexLight)).2
+    Complex.normSq passed_light = sin (2 * axis_angle) ^ 2 * sin (delay / 2) ^ 2 := by
+```
+
+*Read aloud:* between crossed polarizers, a disc passes
+`sin(2 × axis_angle)² × sin(delay / 2)²` of the light. (`ComplexLight` is
+light with a phase as well as a size, and `Complex.normSq` is its
+brightness.)
+
+```lean
+theorem half_wave_disc_is_twice_a_polarizer_plate
+    (axis_angle : ℝ) :
+    let disc_up_part := (PASS_THROUGH_WAVE_PLATE axis_angle π ((1, 0) : ComplexLight)).2
+    let plate_up_part := (PASS_THROUGH_POLARIZER axis_angle (MAKE_LIGHT 1 0)).2
+    disc_up_part = 2 * (plate_up_part : ℂ) := by
+```
+
+*Read aloud:* a disc squeezed to half a wave passes exactly twice the up
+part of a printed plate at the same angle.
+
+**Why it is true.** A polarizer at an angle keeps the part of the light
+along its axis and throws the rest away. A half-wave disc throws nothing
+away: it flips the sign of the part across its axis, which mirrors the
+light about the axis. Mirroring sideways light about 22.5° turns it to
+45°, and its up part is `sin(45°)`, twice the plate's
+`cos(22.5°) × sin(22.5°)`. Twice the size is four times the light. The
+other facts of the file: a disc keeps all the light
+(`disc_keeps_all_the_light`), a relaxed disc changes nothing, one more
+whole wave of squeeze changes nothing, and a squeeze across the axis
+acts as a negative squeeze.
+
+**What it means for training.** So a plate of half-wave discs, with only
+the direction of each squeeze to set, can do everything a printed plate
+can, with more light. Turning the force as well gives each pixel two
+settings. Twelve runs on the digits, the same recipe as the printed plate
+(4 passes, 3 seeds), measured on the 10,000 test digits:
+
+| plate | settings per pixel | test accuracy (mean) | light in the ten windows |
+|---|---|---|---|
+| printed plate | 1 angle | 0.879 | 0.020 |
+| half-wave discs | 1 direction | 0.869 | 0.100 |
+| diagonal discs | 1 force | 0.890 | 0.014 |
+| free discs | direction and force | 0.923 | 0.052 |
+
+![Graph of measured test accuracy against the share of the light in the ten windows, one point per seed, for the printed plate and three plates of rubber discs. Half-wave discs sit near 0.87 with about 0.10 of the light; free discs are highest, near 0.92.](figures/rubber-discs-accuracy-and-light.png)
+
+Look at the orange points: about the printed plate's accuracy, five times
+its light. The predictions were written before the run
+([`PREDICTIONS-discs.md`](../experiments/optics/PREDICTIONS-discs.md)), and
+all three held. One thing was not predicted: the diagonal discs, with only
+a force to set, beat the printed plate while passing less light.
+
+**What is not shown.** The discs here do not touch, so each squeeze stays
+in its own disc. Real discs packed side by side press on each other, and
+the force runs through them in chains; that is not modelled yet. The
+link between a force and the `delay` is taken as given: any `delay` from
+0 to one whole wave can be set. The measured numbers come from the
+simulation, not from rubber.
+
 ## Run it yourself
 
 [`ch12_polarizers.ipynb`](../experiments/part2/ch12_polarizers.ipynb) checks the
@@ -413,6 +511,12 @@ Run it with
 ```bash
 jupyter nbconvert --to notebook --execute --inplace experiments/part2/ch12_polarizers.ipynb
 ```
+
+The rubber discs have their own notebook,
+[`rubber_discs.ipynb`](../experiments/optics/rubber_discs.ipynb). It loads the
+twelve training runs (24 minutes on a graphics card) from a results file,
+scores the predictions and draws both pictures of the rubber-disc section.
+`test_discs.py`, beside it, checks the disc code against the Lean formulas.
 
 ## What is not shown
 
