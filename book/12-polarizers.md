@@ -470,6 +470,14 @@ its light. The predictions were written before the run
 all three held. One thing was not predicted: the diagonal discs, with only
 a force to set, beat the printed plate while passing less light.
 
+<p><img src="figures/12-rubber-discs-digits.gif" alt="An animation that loops over the digits 0 to 9, from the simulation. For each digit the left panel shows the digit as light going in, the middle panel shows the plate as a grid of round rubber discs, each glowing with the light it turns upright, so the lit discs trace the digit in a speckle of bright and dark discs, and the right panel shows the light on the screen with the brightest of the ten windows outlined."></p>
+
+Here is one plate of free discs at work on the first test image of each
+digit. Look at the middle panel: the digit lights only the discs under it,
+and each lit disc glows as brightly as its squeeze turns the light upright.
+The pattern of bright and dark discs is the trained plate. The brightest
+window is the right one for all ten.
+
 **What is not shown.** The discs here do not touch, so each squeeze stays
 in its own disc. Real discs packed side by side press on each other, and
 the force runs through them in chains; that is not modelled yet. The
