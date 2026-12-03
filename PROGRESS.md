@@ -43,7 +43,7 @@ chapter lacks any of the four is also an item.
 <!-- burndown:start -->
 ![Burn-down chart: items still to do against the date, with the straight line to zero](docs/burndown.svg)
 
-**ETA 2027-01-04.** 279.0 items are left. The pace so far is 61 items per working day (245 items ticked on 4 working days), and the project is worked on 1 day a week, so that is 4.6 more working days. That is a short history, and the items are not of equal size, so treat it as a guess, not a promise. 6 more items were ticked in overtime, outside the working day. They lower the items left and are not counted in the pace. As of 2026-12-03. The blue line is read from git (every commit that changed this list); the dashed line is the straight line to zero at that pace. When items are added to the list the blue line goes up; such a step is not counted in the pace.
+**ETA 2027-01-03.** 277.0 items are left. The pace so far is 62 items per working day (247 items ticked on 4 working days), and the project is worked on 1 day a week, so that is 4.5 more working days. That is a short history, and the items are not of equal size, so treat it as a guess, not a promise. 6 more items were ticked in overtime, outside the working day. They lower the items left and are not counted in the pace. As of 2026-12-03. The blue line is read from git (every commit that changed this list); the dashed line is the straight line to zero at that pace. When items are added to the list the blue line goes up; such a step is not counted in the pace.
 <!-- burndown:end -->
 
 ## First priority since 2 Dec 2026: the egg carton model
@@ -84,8 +84,8 @@ clearance.
 - [x] Rubber disc: discs that do not touch trained on MNIST, and the prediction has a verdict (R1, R2, R3 hold; `experiments/optics/rubber_discs.ipynb`)
 - [ ] Rubber disc: discs that touch (force chains) in the simulation
 - [ ] Rubber disc: discs that touch trained on MNIST, and the prediction has a verdict
-- [ ] Rubber disc: a figure, and the comparison with the printed plate written up
-- [ ] Rubber disc: a place in the book (a section of chapter 12 or its own chapter; the author's call)
+- [x] Rubber disc: a figure, and the comparison with the printed plate written up
+- [x] Rubber disc: a place in the book (a section of chapter 12, the author chose on 3 Dec 2026)
 
 ## The proposal of 1 Dec 2026
 

@@ -591,10 +591,10 @@ write the name.
 - `relaxed_disc_changes_nothing`: A relaxed disc changes nothing.
 - `turning_keeps_the_brightness`: Turning light by an angle keeps its brightness: the two parts, written along and across a turned ...
 - `turning_back_keeps_the_brightness`: Turning back keeps the brightness too.
-- `disc_keeps_all_the_light`: A disc keeps all the light.
+- `disc_keeps_all_the_light`: A disc keeps all the light. (ch 12)
 - `disc_on_horizontal_light`: A disc on horizontal light.
-- `disc_between_crossed_polarizers`: A disc between crossed polarizers.
-- `half_wave_disc_is_twice_a_polarizer_plate`: A half-wave disc is twice a polarizer plate.
+- `disc_between_crossed_polarizers`: A disc between crossed polarizers. (ch 12)
+- `half_wave_disc_is_twice_a_polarizer_plate`: A half-wave disc is twice a polarizer plate. (ch 12)
 - `squeezing_one_more_wave_changes_nothing`: Squeezing one more wave changes nothing.
 - `squeeze_across_is_a_negative_squeeze`: A squeeze across is a negative squeeze.
 
