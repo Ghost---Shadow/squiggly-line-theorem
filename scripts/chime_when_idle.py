@@ -36,6 +36,8 @@ ENDED = [
     re.compile(r"<task-id>(\w+)</task-id>\s*(?:<tool-use-id>[^<]*</tool-use-id>\s*)?(?:<output-file>[^<]*</output-file>\s*)?<status>(?:completed|failed|killed|stopped|timed_out|cancelled)</status>"),
     re.compile(r"Successfully stopped task: (\w+)"),
     re.compile(r'"task_id":"(\w+)"'),
+    # A foreground agent never sends a task notification: its result, with the usage block, is its end.
+    re.compile(r"agentId: (\w+) \(use SendMessage[^)]*\)\s*<usage>"),
 ]
 
 
