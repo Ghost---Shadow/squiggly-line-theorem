@@ -49,6 +49,21 @@ What the theorem also does not say: how deep the dip is, or how large the
 test error gets at the peak. Those depend on the data and the features, and they
 are **measured** below.
 
+![The weakest strength against the number of features, on a log scale, for 30 data sets of 20 points and their median. Every curve falls to a sharp dip at 20 features and rises after it.](../../graphs/double_descent_weakest_strength.png)
+
+The graph checks the theorem with numbers (**measured**, Experiment 2 of the
+notebook). Features are added one at a time, `1, cos πx, sin πx, cos 2πx, …`,
+to 20 random points. Over 200 data sets, with flat and with decaying features,
+no step went the wrong way, and the smallest value was at 20 features every
+time. The median weakest strength:
+
+| features | 5 | 10 | 15 | 19 | **20** | 21 | 25 | 40 | 80 |
+|---|---|---|---|---|---|---|---|---|---|
+| flat | 4.6 | 0.60 | 0.0050 | 5.5e-7 | **5.0e-10** | 2.1e-8 | 2.3e-5 | 0.019 | 0.62 |
+
+The dip is deep: about nine orders of magnitude below the value at 5
+features. The theorem gives only its place.
+
 ## The experiment
 
 The same Fourier model as before, now fitted and tested: 20 noisy training
