@@ -8,8 +8,8 @@
 > pays for it with huge weights, and the curve goes wild between the points.
 > With fewer parameters the pattern is out of reach; with more it is cheap.
 
-Each claim is marked **proved** (in Lean; the names are in the table at the
-end), **measured** (in the notebook), **recalled** (from the literature, not
+Each claim is marked **proved** (in Lean; each theorem is stated and explained
+at the end), **measured** (in the notebook), **recalled** (from the literature, not
 checked here) or **open**.
 
 ## What double descent is
@@ -206,20 +206,396 @@ large, and its cheap patterns have to be the right ones.
   page adds is the link to the travel, the distance the rest of this project
   measures.
 
-## The Lean theorems
+## The theorems
 
-| Claim | Theorem | File |
-|---|---|---|
-| The price of a pattern is `r / √s` | `travel_along_a_direction_equals_residual_over_root_of_strength` | `DoubleDescent.lean` |
-| A weaker pattern costs at least as much | `weaker_direction_needs_at_least_as_much_travel` | `DoubleDescent.lean` |
-| Strength zero: out of reach | `no_fit_along_a_direction_of_zero_strength` | `DoubleDescent.lean` |
-| One point: travel is error over feature length | `travel_for_one_point_equals_error_over_feature_length` | `DoubleDescent.lean` |
-| The weakest strength dips at the threshold | `weakest_strength_falls_until_the_threshold_and_rises_after` | `DoubleDescentShape.lean` |
-| Below the threshold it falls | `weakest_weight_strength_falls_as_features_are_added` | `DoubleDescentShape.lean` |
-| Above the threshold it rises | `weakest_output_strength_rises_as_features_are_added` | `DoubleDescentShape.lean` |
-| At the threshold the two measures agree | `weakest_strength_of_a_square_map_equals_that_of_its_adjoint` | `DoubleDescentShape.lean` |
-| A short trip keeps the curve tame | `fit_near_the_start_is_tame_everywhere` | `DoubleDescent.lean` |
-| A long trip needs a weak pattern | `travel_is_at_most_residual_over_root_of_kernel_floor` | `DoubleDescent.lean` |
-| More features never move the fit away | `more_weights_never_move_the_fit_away` | `LinearModel.lean` |
-| Strong patterns are learned first | `strong_directions_first` | `SpectralBias.lean` |
-| Early stopping cuts at least as hard as weight decay | `early_stopping_leaves_at_most_what_weight_decay_leaves` | `WeightDecay.lean` |
+Each theorem below is copied from its Lean file. A few words come up in all
+of them:
+
+- `predict` is the model as a linear map from weights to outputs, the
+  matrix `A` of the page. `adjoint predict` is its transpose, `A.T`, and
+  `predict (adjoint predict u)` is the kernel `A @ A.T` applied to `u`.
+- `GET_RESIDUAL` is what is still missing at the start, `labels - A @ start`,
+  and `GET_TRAVEL` is the distance from the start to the nearest fit.
+- `kernel_inverse` with `kernel_inverse_works` says that every list of
+  outputs can be produced: the model is at or past the threshold. Below it
+  there is no fit for most labels, and the travel is not defined.
+- `IS_STRETCHED_BY predict strength u` says that `u` is a pattern of the
+  kernel with that strength: `A @ A.T @ u = strength * u`.
+
+### The price of a pattern
+
+[`DoubleDescent.lean`](../../lean/SquigglyLine/Networks/DoubleDescent.lean)
+
+```lean
+theorem travel_along_a_direction_equals_residual_over_root_of_strength
+    (predict : Weights →L[ℝ] Outputs)
+    (kernel_inverse : Outputs → Outputs)
+    (kernel_inverse_works : ∀ vector,
+      predict (adjoint predict (kernel_inverse vector)) = vector)
+    {strength : ℝ}
+    (strength_pos : 0 < strength)
+    (labels : Outputs)
+    (start_weights : Weights)
+    (residual_is_stretched : IS_STRETCHED_BY predict strength
+      (GET_RESIDUAL (predict : Weights →ₗ[ℝ] Outputs) labels start_weights)) :
+    let linear_predict : LinearPredictor Weights Outputs := predict
+    let travel        := GET_TRAVEL linear_predict labels start_weights
+    let residual_size :=
+      ‖GET_RESIDUAL linear_predict labels start_weights‖
+    let price         := √strength  -- travel is residual over `√strength`
+    travel = residual_size / price := by
+```
+
+*Read aloud:* if everything still missing lies along one pattern of strength
+`s`, the trip to the nearest fit is exactly `‖residual‖ / √s`.
+
+This is the formula `travel = r / √s` that the page is built on. The proof
+writes down the nearest fit, `start + A.T @ (residual / s)`, and measures it.
+Its squared length is `residual · residual / s`, because `A.T` stretches a
+pattern of strength `s` by `√s`. The theorem asks for the whole residual to lie
+along one pattern; that is what makes the answer exact.
+
+### A weaker pattern costs at least as much
+
+[`DoubleDescent.lean`](../../lean/SquigglyLine/Networks/DoubleDescent.lean)
+
+```lean
+theorem weaker_direction_needs_at_least_as_much_travel
+    (predict : Weights →L[ℝ] Outputs)
+    (kernel_inverse : Outputs → Outputs)
+    (kernel_inverse_works : ∀ vector,
+      predict (adjoint predict (kernel_inverse vector)) = vector)
+    {strength : ℝ}
+    {tolerance : ℝ}
+    (strength_pos : 0 < strength)
+    (tolerance_pos : 0 < tolerance)
+    (strength_le_square : strength ≤ tolerance ^ 2)
+    (labels : Outputs)
+    (start_weights : Weights)
+    (residual_is_stretched : IS_STRETCHED_BY predict strength
+      (GET_RESIDUAL (predict : Weights →ₗ[ℝ] Outputs) labels start_weights)) :
+    let linear_predict : LinearPredictor Weights Outputs := predict
+    let travel        := GET_TRAVEL linear_predict labels start_weights
+    let residual_size :=
+      ‖GET_RESIDUAL linear_predict labels start_weights‖
+    residual_size / tolerance ≤ travel := by
+```
+
+*Read aloud:* if the pattern's strength is at most `ε²`, the trip is at least
+`‖residual‖ / ε`.
+
+The blow-up, stated as a lower bound. Pick any `ε`; once the strength falls
+below `ε²`, no fit is closer than `‖residual‖ / ε`. As the strength goes to
+zero, the travel has no upper limit. It follows from the previous theorem,
+since `√s ≤ ε`.
+
+### Strength zero: out of reach
+
+[`DoubleDescent.lean`](../../lean/SquigglyLine/Networks/DoubleDescent.lean)
+
+```lean
+theorem no_fit_along_a_direction_of_zero_strength
+    (predict : Weights →L[ℝ] Outputs)
+    {residual : Outputs}
+    (residual_ne_zero : residual ≠ 0)
+    (kernel_kills_residual : predict (adjoint predict residual) = 0) :
+    let can_be_produced := ∃ step : Weights, predict step = residual
+    ¬ can_be_produced := by
+```
+
+*Read aloud:* a pattern of strength zero cannot be produced by any change of
+the weights.
+
+The other end of the scale. If `A @ A.T @ u = 0`, then `A.T @ u = 0`: no
+feature overlaps with `u` at all. Every output the model can make is then
+perpendicular to `u`, so `u` itself is not one of them. Noise along such a
+pattern is ignored, which is why the region below the threshold is safe.
+
+### One training point
+
+[`DoubleDescent.lean`](../../lean/SquigglyLine/Networks/DoubleDescent.lean)
+
+```lean
+theorem travel_for_one_point_equals_error_over_feature_length
+    {feature_vector : Weights}
+    (feature_vector_ne_zero : feature_vector ≠ 0)
+    (label : ℝ)
+    (start_weights : Weights) :
+    let linear_predict : LinearPredictor Weights ℝ := innerSL ℝ feature_vector
+    let travel         := GET_TRAVEL linear_predict label start_weights
+    let error          := |label - inner ℝ feature_vector start_weights|
+    let feature_length := ‖feature_vector‖
+    travel = error / feature_length := by
+```
+
+*Read aloud:* with one training point, the trip is the error divided by the
+length of the point's feature vector.
+
+The by-hand example of the page, for any number of features. The model's
+output is the inner product of the weights with `feature_vector`. There is one
+pattern, its strength is `‖feature_vector‖²`, and the price formula gives
+`error / ‖feature_vector‖`. More features at the point make the vector longer
+and the trip shorter.
+
+### The weakest strength dips at the threshold
+
+[`DoubleDescentShape.lean`](../../lean/SquigglyLine/Networks/DoubleDescentShape.lean)
+
+```lean
+theorem weakest_strength_falls_until_the_threshold_and_rises_after
+    [FiniteDimensional ℝ Outputs]
+    (columns : ℕ → Outputs)
+    (some_training_point : 0 < Module.finrank ℝ Outputs) :
+    let point_count := Module.finrank ℝ Outputs
+    let strength    := GET_WEAKEST_STRENGTH_AT columns
+    let falls_until_the_threshold :=
+      ∀ parameter_count bigger_count,
+        1 ≤ parameter_count → parameter_count ≤ bigger_count →
+        bigger_count ≤ point_count →
+        strength bigger_count ≤ strength parameter_count
+    let rises_after_the_threshold :=
+      ∀ parameter_count bigger_count,
+        point_count ≤ parameter_count → parameter_count ≤ bigger_count →
+        strength parameter_count ≤ strength bigger_count
+    falls_until_the_threshold ∧ rises_after_the_threshold := by
+```
+
+*Read aloud:* adding features one at a time, the weakest strength never rises
+before the threshold and never falls after it.
+
+The main theorem of the page. `columns j` is feature `j` sampled at the
+training points, and `Outputs` has one coordinate per point, so its dimension
+is the number of points. `GET_WEAKEST_STRENGTH_AT columns p` is the smallest
+squared singular value of the first `p` columns. Nothing is assumed about the
+features or the points, beyond there being at least one point. The proof joins
+the three theorems below: falling on the left, rising on the right, and the
+two sides agreeing in the middle.
+
+### Below the threshold, a new feature can only weaken it
+
+[`DoubleDescentShape.lean`](../../lean/SquigglyLine/Networks/DoubleDescentShape.lean)
+
+```lean
+theorem weakest_weight_strength_falls_as_features_are_added
+    (columns : ℕ → Outputs)
+    (parameter_count : ℕ)
+    (bigger_count : ℕ)
+    (some_feature : 1 ≤ parameter_count)
+    (count_grows : parameter_count ≤ bigger_count) :
+    let predict        := MAKE_FEATURE_PREDICT columns parameter_count
+    let bigger_predict := MAKE_FEATURE_PREDICT columns bigger_count
+    GET_WEAKEST_STRENGTH bigger_predict ≤ GET_WEAKEST_STRENGTH predict := by
+```
+
+*Read aloud:* the hardest unit weight vector of a model with more features is
+at least as hard as that of a model with fewer.
+
+`GET_WEAKEST_STRENGTH map` is the least value of `‖map v‖²` over unit
+vectors `v`. Here it is taken over weight vectors: the weakest way to combine
+the features. A unit weight vector of the smaller model, padded with zeros
+for the new features, is a unit weight vector of the bigger one with the same
+prediction. So the bigger model has every option the smaller one had, and its
+least value can only be lower. (The theorem holds for any counts; it is the
+right measure while there are fewer features than points.)
+
+### Above the threshold, a new feature can only strengthen it
+
+[`DoubleDescentShape.lean`](../../lean/SquigglyLine/Networks/DoubleDescentShape.lean)
+
+```lean
+theorem weakest_output_strength_rises_as_features_are_added
+    [Nontrivial Outputs]
+    (columns : ℕ → Outputs)
+    (parameter_count : ℕ)
+    (bigger_count : ℕ)
+    (count_grows : parameter_count ≤ bigger_count) :
+    let predict        := MAKE_FEATURE_PREDICT columns parameter_count
+    let bigger_predict := MAKE_FEATURE_PREDICT columns bigger_count
+    GET_WEAKEST_STRENGTH (adjoint predict)
+      ≤ GET_WEAKEST_STRENGTH (adjoint bigger_predict) := by
+```
+
+*Read aloud:* the weakest output pattern of a model with more features is at
+least as strong as that of a model with fewer.
+
+Now the least is taken over output patterns `u`, through `A.T`. The strength
+of `u` is `‖A.T @ u‖²`, the sum over the features of the squared overlap of
+each feature with `u`. A new feature adds one square and removes none, so
+every pattern's strength rises or stays, and so does the least of them. This
+is the right measure once there are more features than points: below the
+threshold some pattern has no overlap with any feature, and this least is
+zero.
+
+### At the threshold the two measures agree
+
+[`DoubleDescentShape.lean`](../../lean/SquigglyLine/Networks/DoubleDescentShape.lean)
+
+```lean
+theorem weakest_strength_of_a_square_map_equals_that_of_its_adjoint
+    [FiniteDimensional ℝ Space]
+    [FiniteDimensional ℝ Image]
+    [CompleteSpace Space]
+    [CompleteSpace Image]
+    [Nontrivial Space]
+    (map : Space →L[ℝ] Image)
+    (dimensions_agree : Module.finrank ℝ Space = Module.finrank ℝ Image) :
+    let strength_of_map     := GET_WEAKEST_STRENGTH map
+    let strength_of_adjoint := GET_WEAKEST_STRENGTH (adjoint map)
+    strength_of_map = strength_of_adjoint := by
+```
+
+*Read aloud:* for a square matrix, the weakest weight combination and the
+weakest output pattern have the same strength.
+
+This is what joins the two halves: at `p = n` the matrix is square, and it
+does not matter which side the weakest strength is measured on. In matrix
+terms, `A.T @ A` and `A @ A.T` have the same smallest eigenvalue. The proof
+avoids eigenvalues. If `A` keeps every vector at least `f` times its length,
+`A` is one to one, so (being square) it is onto. Then for any output `u` there
+is a `v` with `A @ v = u`, and `‖u‖² = (A.T @ u) · v` gives
+`‖A.T @ u‖ ≥ f ‖u‖`. The same argument run backwards gives the other
+direction.
+
+### A short trip keeps the curve tame
+
+[`DoubleDescent.lean`](../../lean/SquigglyLine/Networks/DoubleDescent.lean)
+
+```lean
+theorem fit_near_the_start_is_tame_everywhere
+    (predict : Weights →L[ℝ] Outputs)
+    (kernel_inverse : Outputs → Outputs)
+    (kernel_inverse_works : ∀ vector,
+      predict (adjoint predict (kernel_inverse vector)) = vector)
+    (labels : Outputs)
+    (start_weights : Weights) :
+    let linear_predict : LinearPredictor Weights Outputs := predict
+    let travel := GET_TRAVEL linear_predict labels start_weights
+    ∃ weights : Weights,
+      let fits_the_data := predict weights = labels
+      let output_change := GET_OUTPUT_CHANGE weights start_weights
+      let allowed       := fun features : Weights => ‖features‖ * travel
+      let is_tame       := ∀ features, output_change features ≤ allowed features
+      fits_the_data ∧ is_tame := by
+```
+
+*Read aloud:* there is a fit whose output at any new input moves from the
+start by at most the length of that input's features times the travel.
+
+This is the bridge from the travel to the test error. `features` is any new
+input, written as its feature vector, and `GET_OUTPUT_CHANGE` is how far the
+fitted output there moved from the starting output. The proof is one line of
+Cauchy–Schwarz: the change is `features · (weights - start)`, at most
+`‖features‖ × ‖weights - start‖`. So a curve can only go wild between the
+points if the trip was long.
+
+### A long trip needs a weak pattern
+
+[`DoubleDescent.lean`](../../lean/SquigglyLine/Networks/DoubleDescent.lean)
+
+```lean
+theorem travel_is_at_most_residual_over_root_of_kernel_floor
+    (predict : Weights →L[ℝ] Outputs)
+    (kernel_inverse : Outputs → Outputs)
+    (kernel_inverse_works : ∀ vector,
+      predict (adjoint predict (kernel_inverse vector)) = vector)
+    {kernel_floor : ℝ}
+    (kernel_floor_pos : 0 < kernel_floor)
+    (kernel_above_floor : ∀ vector,
+      kernel_floor * ‖vector‖ ^ 2
+        ≤ inner ℝ (predict (adjoint predict vector)) vector)
+    (labels : Outputs)
+    (start_weights : Weights) :
+    let linear_predict : LinearPredictor Weights Outputs := predict
+    let travel        := GET_TRAVEL linear_predict labels start_weights
+    let residual_size :=
+      ‖GET_RESIDUAL linear_predict labels start_weights‖
+    let floor_root    := √kernel_floor  -- the exchange rate of the weakest direction
+    travel ≤ residual_size / floor_root := by
+```
+
+*Read aloud:* if every pattern has strength at least `s`, the trip is at most
+`‖residual‖ / √s`.
+
+The upper bound to go with the exact price. `kernel_above_floor` says every
+output pattern has strength at least `kernel_floor` (`u · A @ A.T @ u` is
+`‖A.T @ u‖²`). Then no part of the residual is expensive, and the whole trip
+is cheap. Read with the dip theorem: far from the threshold the floor is high,
+so the travel is small whatever the labels are.
+
+### More features never move the fit away
+
+[`LinearModel.lean`](../../lean/SquigglyLine/Networks/LinearModel.lean)
+
+```lean
+theorem more_weights_never_move_the_fit_away
+    (extra_predict : LinearPredictor ExtraWeights Outputs)
+    (some_weights_fit : ∃ weights, predict weights = labels) :  -- otherwise there is no nearest fit to speak of
+    let bigger_predict := predict.coprod extra_predict          -- the outputs of the old and the new weights, added
+    let bigger_start   := (start_weights, (0 : ExtraWeights))   -- the new weights start at zero
+    let travel_of_bigger_model :=
+      GET_TRAVEL bigger_predict labels bigger_start
+    let travel_of_smaller_model :=
+      GET_TRAVEL predict labels start_weights
+    travel_of_bigger_model ≤ travel_of_smaller_model := by
+```
+
+*Read aloud:* once a model can fit the data, adding weights that start at
+zero never makes the nearest fit further away.
+
+The second descent of the travel. `predict.coprod extra_predict` is the bigger
+model: the old outputs plus those of the new weights. Every fit of the smaller
+model is a fit of the bigger one, with the new weights left at zero, at the
+same distance. So the nearest fit of the bigger model is at least as near.
+
+### Strong patterns are learned first
+
+[`SpectralBias.lean`](../../lean/SquigglyLine/Supporting/Training/SpectralBias.lean)
+
+```lean
+theorem strong_directions_first
+    {learning_rate : ℝ}
+    {weak_strength : ℝ}
+    {strong_strength : ℝ}
+    (learning_rate_nonneg : 0 ≤ learning_rate)
+    (weak_le_strong : weak_strength ≤ strong_strength)
+    (strong_rate_le_one : learning_rate * strong_strength ≤ 1)
+    (step_count : ℕ) :
+    let strong_rate  := learning_rate * strong_strength
+    let weak_rate    := learning_rate * weak_strength
+    let strong_share := (1 - strong_rate) ^ step_count
+    let weak_share   := (1 - weak_rate) ^ step_count
+    strong_share ≤ weak_share := by
+```
+
+*Read aloud:* after any number of steps of gradient descent, a strong pattern
+has at most as much of its error left as a weak one.
+
+Gradient descent shrinks the error along a pattern of strength `s` by the
+factor `1 - learning_rate × s` at every step. A strong pattern shrinks faster.
+So the expensive patterns, the ones that make the peak, are the last to be
+fitted, and stopping early leaves them mostly unfitted. The condition
+`learning_rate × strong_strength ≤ 1` keeps the step from overshooting.
+
+### Early stopping cuts at least as hard as weight decay
+
+[`WeightDecay.lean`](../../lean/SquigglyLine/Supporting/Training/WeightDecay.lean)
+
+```lean
+theorem early_stopping_leaves_at_most_what_weight_decay_leaves
+    {rate : ℝ}
+    (rate_nonneg : 0 ≤ rate)
+    (rate_le_one : rate ≤ 1)
+    (step_count : ℕ) :
+    let stopped_share := (1 - rate) ^ step_count
+    let ridge_share   := 1 / (1 + step_count * rate)
+    stopped_share ≤ ridge_share := by
+```
+
+*Read aloud:* along any pattern, the share of the error left after `t` steps
+is at most the share that weight decay of a matching strength leaves.
+
+`rate` is `learning_rate × s` for one pattern. `(1 - rate) ^ t` is what `t`
+steps of gradient descent leave; `1 / (1 + t × rate)` is what weight decay
+with penalty `1 / (t × learning_rate)` leaves. The first is never larger. So
+stopping after `t` steps refuses an expensive pattern at least as firmly as
+weight decay does, which is the advice "near the threshold, cap the price".
