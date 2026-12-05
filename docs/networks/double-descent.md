@@ -312,10 +312,77 @@ error attached.
 ## What this does and does not show
 
 - It is shown for one model, linear in its parameters, on one target.
-- The two proved facts are inequalities. They explain why a small travel
+- The proved facts say where the weakest strength dips (at the threshold, for
+  any features and data), what a weak direction costs, and why a small travel
   keeps the function tame. They do not prove that the test error must peak at
-  the threshold. That is **measured**.
+  the threshold, or how high. That is **measured**.
 - Nothing here is new. Double descent in models of this kind is well studied.
   What this adds is the link to the distance we had already been measuring.
 - For networks trained in every layer the kernel moves during training, and
   none of this applies as stated. That is **open**.
+
+## Takeaways
+
+### What is vindicated
+
+- **The travel is the right thing to watch.** The test error and the travel
+  peak together (**measured**), and the place of the peak is not a quirk of
+  this model: for any features and any training points the weakest strength
+  is lowest at the threshold (**proved**,
+  `weakest_strength_falls_until_the_threshold_and_rises_after`).
+- **The old advice against fitting with just enough parameters.** The
+  classical U-shaped curve was the left half of the picture. What it warned
+  against is real, but the danger is not "many parameters"; it is "exactly
+  enough". Every training point is then pinned by a contorted mixture of
+  shapes.
+- **The modern habit of going big, with a condition.** Past the threshold,
+  more weights never move the nearest fit further away (**proved**,
+  `more_weights_never_move_the_fit_away`). But size alone did not help here:
+  with flat features, 513 parameters gave an error of 0.31, no better than
+  predicting zero (**measured**). The second descent goes below the first only
+  when the cheap directions are the right ones.
+- **Gradient descent's own caution.** Weak directions are learned last
+  (**proved**: `strong_directions_first`,
+  `each_direction_runs_on_its_own_clock`). The expensive patterns are the
+  ones training reaches for at the end, which is why stopping early helps.
+
+### What to do differently
+
+1. **Do not size a model near the number of training examples.** If you must
+   choose, stay well below or go well above.
+2. **Measure the weakest strength before training.** It is one SVD of the
+   feature matrix: `np.linalg.svd(A, compute_uv=False).min() ** 2`. A value
+   many orders of magnitude below the others warns of a peak before any test
+   error is computed.
+3. **Near the threshold, cap the price.** Stop early: early stopping leaves
+   at most what weight decay leaves (**proved**,
+   `early_stopping_leaves_at_most_what_weight_decay_leaves`). Or add weight
+   decay: it raises every strength by the penalty `λ`, so no direction costs
+   more than about `r / (2√λ)` (recalled, not proved here).
+4. **Choose which directions are cheap.** Scaling term `k` of the Fourier
+   features by `1/k` made smooth patterns cheap, and turned a spiky fit with
+   error 0.31 into a smooth one with error 0.073 (**measured**). The choice of
+   features, or of their scales, matters as much as their number.
+5. **Report the travel and the weakest strength next to the test error.** A
+   test-error peak without a travel peak would be a different effect and
+   should be flagged, not explained by this page.
+6. **Remember that the threshold counts training points.** Adding data moves
+   it. A model that was safely over the threshold can land on it after more
+   data is collected, and then get worse (recalled: "sample-wise" double
+   descent, Nakkiran et al., about 2019; not checked here).
+
+### How this page was made, and what to keep
+
+- **Ask for the theorem that captures the definition.** The first note on
+  this topic claimed a link to double descent and derived nothing. Asking
+  which statement captures "what double descent is" gave a sharper and more
+  general result than the two inequalities: the place of the dip, for any
+  features.
+- **A proof gives the place, not the size.** The dip is nine orders of
+  magnitude deep in the experiment. Only the measurement says so. Keep the
+  two labels apart.
+- **Write the prediction and the stop rule before the run.** The shape check
+  could have failed (one wrong-way step would have stopped it). It had zero
+  in 400 data sets, so it counts as evidence.
+- **Open:** whether any of this survives in networks trained in every layer,
+  where the kernel moves during training.
