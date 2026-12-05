@@ -43,7 +43,7 @@ chapter lacks any of the four is also an item.
 <!-- burndown:start -->
 ![Burn-down chart: items still to do against the date, with the straight line to zero](book/notes/burndown.svg)
 
-**ETA 2027-01-06.** 277.0 items are left. The pace so far is 62 items per working day (247 items ticked on 4 working days), and the project is worked on 1 day a week, so that is 4.5 more working days. That is a short history, and the items are not of equal size, so treat it as a guess, not a promise. 6 more items were ticked in overtime, outside the working day. They lower the items left and are not counted in the pace. As of 2026-12-06. The blue line is read from git (every commit that changed this list); the dashed line is the straight line to zero at that pace. When items are added to the list the blue line goes up; such a step is not counted in the pace.
+**ETA 2027-01-06.** 278.0 items are left. The pace so far is 62 items per working day (247 items ticked on 4 working days), and the project is worked on 1 day a week, so that is 4.5 more working days. That is a short history, and the items are not of equal size, so treat it as a guess, not a promise. 6 more items were ticked in overtime, outside the working day. They lower the items left and are not counted in the pace. As of 2026-12-06. The blue line is read from git (every commit that changed this list); the dashed line is the straight line to zero at that pace. When items are added to the list the blue line goes up; such a step is not counted in the pace.
 <!-- burndown:end -->
 
 ## First priority since 2 Dec 2026: the egg carton model
@@ -489,7 +489,6 @@ using the codebase." It comes before the egg carton.
 - [ ] Long proof steps split into named lines, repeated steps made lemmas: `Theorem/Vocabulary.lean`
 - [x] Double descent, the shape: the weakest strength falls until the threshold and rises after (`Networks/DoubleDescentShape.lean`, `weakest_strength_falls_until_the_threshold_and_rises_after`)
 
-
 ## Book
 
 - [x] All 49 chapters written
@@ -716,7 +715,6 @@ using the codebase." It comes before the egg carton.
 - [ ] Chapter 10: a section on the double-descent shape theorem (statement, the dip graph from the notebook, a diagram of the weakest pattern), linking the note and the notebook
 - [ ] Link `book/preliminaries.md` from the chapters that use its words (1, 4, 9, 10); the "Chapter N: a Preliminaries section" items can point to it as well
 
-
 ## Experiments
 
 - [x] A notebook for chapter 1
@@ -805,7 +803,6 @@ using the codebase." It comes before the egg carton.
 - [x] The notebook of chapter 49 read by a second reader
 - [ ] A test of whether the theory can guess hyperparameters
 - [x] Double descent: the weakest-strength dip at the threshold measured (Experiment 2 of `experiments/scripts_moved/double_descent.ipynb`)
-
 
 ## Publishing
 
