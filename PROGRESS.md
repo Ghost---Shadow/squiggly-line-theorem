@@ -41,9 +41,9 @@ chapter lacks any of the four is also an item.
 ## Burn-down
 
 <!-- burndown:start -->
-![Burn-down chart: items still to do against the date, with the straight line to zero](docs/burndown.svg)
+![Burn-down chart: items still to do against the date, with the straight line to zero](book/notes/burndown.svg)
 
-**ETA 2027-01-03.** 277.0 items are left. The pace so far is 62 items per working day (247 items ticked on 4 working days), and the project is worked on 1 day a week, so that is 4.5 more working days. That is a short history, and the items are not of equal size, so treat it as a guess, not a promise. 6 more items were ticked in overtime, outside the working day. They lower the items left and are not counted in the pace. As of 2026-12-03. The blue line is read from git (every commit that changed this list); the dashed line is the straight line to zero at that pace. When items are added to the list the blue line goes up; such a step is not counted in the pace.
+**ETA 2027-01-06.** 278.0 items are left. The pace so far is 62 items per working day (247 items ticked on 4 working days), and the project is worked on 1 day a week, so that is 4.5 more working days. That is a short history, and the items are not of equal size, so treat it as a guess, not a promise. 6 more items were ticked in overtime, outside the working day. They lower the items left and are not counted in the pace. As of 2026-12-06. The blue line is read from git (every commit that changed this list); the dashed line is the straight line to zero at that pace. When items are added to the list the blue line goes up; such a step is not counted in the pace.
 <!-- burndown:end -->
 
 ## First priority since 2 Dec 2026: the egg carton model
@@ -52,7 +52,7 @@ Marked a priority by the author on 24 Nov 2026, and put at the top of the list o
 "How a new result is made" in [`CLAUDE.md`](CLAUDE.md). The model has two inputs:
 `z(x, y)` is a sum of terms `amplitude × sin(frequency_x × x + phase_x) ×
 sin(frequency_y × y + phase_y)` with random phases. The Lean file is `lean/SquigglyLine/Theorem/EggCarton.lean` and the plain-English page is
-[`docs/connections/egg-carton.md`](docs/connections/egg-carton.md); both were written on 2 Dec 2026, and the Lean compiles with only the three standard axioms (checked 2 Dec 2026).
+[`book/notes/connections/egg-carton.md`](book/notes/connections/egg-carton.md); both were written on 2 Dec 2026, and the Lean compiles with only the three standard axioms (checked 2 Dec 2026).
 The plan is in
 [the proposal](book/proposals/proposal-20261117.md), under "hyper-egg-cartons".
 
@@ -96,7 +96,7 @@ runs and its prediction has a verdict.
 
 ### Long context (sections A to F)
 
-- [x] Long context: every recalled name of a method or paper checked against its source (27 of 33 confirmed, 5 corrected, 1 not found; the corrections are listed in docs/connections/long-context-sources.md and not yet applied to the proposal)
+- [x] Long context: every recalled name of a method or paper checked against its source (27 of 33 confirmed, 5 corrected, 1 not found; the corrections are listed in book/notes/connections/long-context-sources.md and not yet applied to the proposal)
 - [x] A1, Lean: an attention layer with relative scores gives the same outputs when every position is shifted
 - [x] A2, Lean: with a penalty on distance, the far tokens together get a share that falls geometrically
 - [x] A3, Lean: stretched positions put every gap inside the trained range, and the price in slope for position codes
@@ -287,8 +287,8 @@ Notebooks that need a link back to a book chapter (and chapter 47's needs sectio
 - [x] Notebook link to the book: `experiments/connections/swiglu_trade.ipynb` (chapter 53)
 - [x] Notebook link to the book: `experiments/connections/parity_zigzag.ipynb` (chapter 49)
 - [x] Notebook link to the book: `experiments/connections/prime_clocks.ipynb` (chapter 48)
-- [ ] Notebook link to the book: `experiments/optics/plates_that_can_be_made.ipynb` (no chapter cites it, only `docs/networks/polarizer-classifier.md`; chapter 12 is the nearest, the author decides)
-- [ ] Notebook link to the book: `experiments/optics/polarizer_classifier.ipynb` (no chapter cites it, only `docs/networks/polarizer-classifier.md`; chapter 12 is the nearest, the author decides)
+- [ ] Notebook link to the book: `experiments/optics/plates_that_can_be_made.ipynb` (no chapter cites it, only `book/notes/networks/polarizer-classifier.md`; chapter 12 is the nearest, the author decides)
+- [ ] Notebook link to the book: `experiments/optics/polarizer_classifier.ipynb` (no chapter cites it, only `book/notes/networks/polarizer-classifier.md`; chapter 12 is the nearest, the author decides)
 - [x] Notebook section headers: `experiments/part7/ch47_what_is_not_here.ipynb` (1 section header; add one per experiment)
 
 ## Priority 1: a search tool over the theorems
@@ -299,7 +299,7 @@ using the codebase." It comes before the egg carton.
 
 - [x] Search tool: `scripts/find_theorem.py` finds a theorem or a definition by words, by name or by an old name
 - [x] Search tool: it shows what a proof uses, what uses it, and where the book quotes it
-- [x] Search tool: a generated index and glossary page, `docs/theorem-index.md`
+- [x] Search tool: a generated index and glossary page, `book/notes/theorem-index.md`
 - [x] Search tool: CI fails when the index page is out of date
 - [x] Search tool: its own test passes, and a second reader has tried it on real questions
 - [x] Search tool: `CLAUDE.md` tells agents to use it
@@ -402,7 +402,7 @@ using the codebase." It comes before the egg carton.
 - [x] Theorem names in the style of the rest of the code: `Theorem/Vocabulary.lean`
 - [ ] Long proof steps split into named lines, repeated steps made lemmas: `Networks/Bridge.lean`
 - [ ] Long proof steps split into named lines, repeated steps made lemmas: `Networks/Depth.lean`
-- [ ] Long proof steps split into named lines, repeated steps made lemmas: `Networks/DoubleDescent.lean`
+- [x] Long proof steps split into named lines, repeated steps made lemmas: `Networks/DoubleDescent.lean`
 - [ ] Long proof steps split into named lines, repeated steps made lemmas: `Networks/ExchangeRate.lean`
 - [ ] Long proof steps split into named lines, repeated steps made lemmas: `Networks/FourierLift.lean`
 - [ ] Long proof steps split into named lines, repeated steps made lemmas: `Connections/ParityZigzag.lean`
@@ -487,6 +487,8 @@ using the codebase." It comes before the egg carton.
 - [ ] Long proof steps split into named lines, repeated steps made lemmas: `Theorem/SquigglyLineTheorem.lean`
 - [ ] Long proof steps split into named lines, repeated steps made lemmas: `Theorem/Verdict.lean`
 - [ ] Long proof steps split into named lines, repeated steps made lemmas: `Theorem/Vocabulary.lean`
+- [x] Double descent, the shape: the weakest strength falls until the threshold and rises after (`Networks/DoubleDescentShape.lean`, `weakest_strength_falls_until_the_threshold_and_rises_after`)
+
 
 ## Book
 
@@ -709,6 +711,11 @@ using the codebase." It comes before the egg carton.
 - [x] Chapter 33: the reach of a convolution stack, read against the chapter and settled
 - [x] Chapter 39: the hypothesis on the Hopfield state, read against the chapter and settled
 - [x] Chapter 46: which distance on inputs the chapter uses, stated
+- [x] Double descent note rewritten: preliminaries, takeaways, one subsection per theorem, ordered by dependency (`book/notes/networks/double-descent.md`)
+- [x] Preliminaries page with diagrams (`book/preliminaries.md`, drawn by `experiments/diagrams/diagrams_preliminaries.ipynb`). It sits between the preface and chapter 1 in the site and PDF builds
+- [ ] Chapter 10: a section on the double-descent shape theorem (statement, the dip graph from the notebook, a diagram of the weakest pattern), linking the note and the notebook
+- [ ] Link `book/preliminaries.md` from the chapters that use its words (1, 4, 9, 10); the "Chapter N: a Preliminaries section" items can point to it as well
+
 
 ## Experiments
 
@@ -797,6 +804,8 @@ using the codebase." It comes before the egg carton.
 - [x] The notebook of chapter 48 read by a second reader
 - [x] The notebook of chapter 49 read by a second reader
 - [ ] A test of whether the theory can guess hyperparameters
+- [x] Double descent: the weakest-strength dip at the threshold measured (Experiment 2 of `experiments/scripts_moved/double_descent.ipynb`)
+
 
 ## Publishing
 
@@ -804,17 +813,17 @@ using the codebase." It comes before the egg carton.
 - [x] A web edition built on every push
 - [x] A draft of the paper
 - [x] Lean highlighting on the website, built and looked at
-- [x] The book and `docs/` checked against the Lean sources on every push
-- [x] Lean names, links and code blocks checked against the sources: `docs/theorem/general-theorem.md`
-- [x] Lean names, links and code blocks checked against the sources: `docs/theorem/phase-matching.md`
-- [x] Lean names, links and code blocks checked against the sources: `docs/networks/chain-of-markov-chains.md`
-- [x] Lean names, links and code blocks checked against the sources: `docs/networks/double-descent.md`
-- [x] Lean names, links and code blocks checked against the sources: `docs/networks/fourier-and-relu-bridge.md`
-- [x] Lean names, links and code blocks checked against the sources: `docs/networks/fourier-lift.md`
-- [x] Lean names, links and code blocks checked against the sources: `docs/networks/fourier-parameters.md`
-- [x] Lean names, links and code blocks checked against the sources: `docs/networks/kernel-trick.md`
-- [x] Lean names, links and code blocks checked against the sources: `docs/networks/polarizer-classifier.md`
-- [x] Lean names, links and code blocks checked against the sources: `docs/networks/position-embeddings.md`
-- [x] Lean names, links and code blocks checked against the sources: `docs/networks/radial-basis.md`
-- [x] Lean names, links and code blocks checked against the sources: `docs/networks/three-polarizers.md`
-- [x] Lean names, links and code blocks checked against the sources: `docs/networks/wind-tunnel-and-polarizers.md`
+- [x] The book and `book/notes/` checked against the Lean sources on every push
+- [x] Lean names, links and code blocks checked against the sources: `book/notes/theorem/general-theorem.md`
+- [x] Lean names, links and code blocks checked against the sources: `book/notes/theorem/phase-matching.md`
+- [x] Lean names, links and code blocks checked against the sources: `book/notes/networks/chain-of-markov-chains.md`
+- [x] Lean names, links and code blocks checked against the sources: `book/notes/networks/double-descent.md`
+- [x] Lean names, links and code blocks checked against the sources: `book/notes/networks/fourier-and-relu-bridge.md`
+- [x] Lean names, links and code blocks checked against the sources: `book/notes/networks/fourier-lift.md`
+- [x] Lean names, links and code blocks checked against the sources: `book/notes/networks/fourier-parameters.md`
+- [x] Lean names, links and code blocks checked against the sources: `book/notes/networks/kernel-trick.md`
+- [x] Lean names, links and code blocks checked against the sources: `book/notes/networks/polarizer-classifier.md`
+- [x] Lean names, links and code blocks checked against the sources: `book/notes/networks/position-embeddings.md`
+- [x] Lean names, links and code blocks checked against the sources: `book/notes/networks/radial-basis.md`
+- [x] Lean names, links and code blocks checked against the sources: `book/notes/networks/three-polarizers.md`
+- [x] Lean names, links and code blocks checked against the sources: `book/notes/networks/wind-tunnel-and-polarizers.md`
