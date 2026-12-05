@@ -2,6 +2,52 @@
 
 **Proofs:** [`DoubleDescent.lean`](../../lean/SquigglyLine/Networks/DoubleDescent.lean), [`DoubleDescentShape.lean`](../../lean/SquigglyLine/Networks/DoubleDescentShape.lean), [`LinearModel.lean`](../../lean/SquigglyLine/Networks/LinearModel.lean).
 
+## Preliminaries
+
+The words this page uses, for a model that is linear in its weights (the
+Fourier model of the experiments is one). Each statement below is marked
+**proved** (in `lean/`), **measured** (by
+`experiments/scripts_moved/double_descent.ipynb`) or **open**.
+
+- **Features and the feature matrix.** A feature is a fixed function of the
+  input, such as `cos πx`. With `n` training points and `p` features, the
+  feature matrix `A` has one row per point and one column per feature: entry
+  `(i, j)` is feature `j` at point `i`. The model's outputs on the training
+  points are `A @ weights`.
+- **Threshold.** The number of features equal to the number of training
+  points, `p = n`. Below it the model cannot fit every point in general;
+  above it, many weight vectors fit them all.
+- **Start and residual.** Training starts from some weights, here zero. The
+  residual is what is still missing at the start: `labels - A @ start`.
+- **Fit and travel.** A fit is a weight vector whose outputs equal the labels
+  at every training point. The travel is the distance in weight space from
+  the start to the nearest fit, `‖fit - start‖`. Gradient descent from the
+  start ends at that nearest fit, so the travel is how far training moves the
+  weights.
+- **Kernel.** `K = A @ A.T`, an `n × n` matrix. Entry `(i, k)` says how much
+  the features at points `i` and `k` agree.
+- **Strength.** Take a pattern of outputs `u` on the training points, scaled
+  to length one. Its strength is `‖A.T @ u‖²`: the sum, over the features,
+  of the squared match between that feature's column and `u`. A pattern is
+  strong when many features line up with it, and weak when almost none do.
+  For a direction of the kernel (`K @ u = strength * u`) it is the
+  eigenvalue.
+- **The price of a direction.** To change the outputs by `r · u` along a
+  direction of strength `s`, the nearest fit moves the weights by
+  `r / √s`. A weak direction is expensive: at strength `10⁻¹⁰` a residual
+  of 1 costs a travel of 100,000 (**proved**:
+  `travel_along_a_direction_equals_residual_over_root_of_strength`).
+- **Weakest strength.** The strength of the hardest pattern, the smallest
+  over all unit `u`. It is the smallest squared singular value of `A`. Below
+  the threshold the same number is measured on the weights as
+  `min ‖A @ v‖²` over unit weight vectors `v`. Python:
+  `np.linalg.svd(A, compute_uv=False).min() ** 2`.
+
+**The smallest example.** One training point whose features have the values
+`f`. The only pattern is "output 1 at that point", its strength is `‖f‖²`,
+and the travel is the error divided by `‖f‖` (**proved**:
+`travel_for_one_point_equals_error_over_feature_length`).
+
 ## What double descent is
 
 Fit a model to noisy data and score it on fresh data, for models of growing
