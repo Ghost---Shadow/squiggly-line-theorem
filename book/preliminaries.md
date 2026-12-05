@@ -298,13 +298,22 @@ smallest when the model has exactly as many features as training points.
 Every word above links two of three spaces: the **input** (unit [x]), the
 **weights** ([w]) and the **outputs** ([y]). Read a row as "if I move this",
 and a column as "how much does that change". The diagonal is the size of a
-move within one space.
+move within one space. Every cell has its unit.
 
 | Move ↓ / see → | input [x] | weights [w] | outputs [y] |
 |---|---|---|---|
-| **input** | distance walked along the input | nothing: the weights do not depend on the input | **slope**, `dy/dx`, the gradient in the input; [y]/[x] |
-| **weights** | nothing: the training inputs are fixed | step length; the **travel** when the step ends at the nearest fit | the **features**, `A` = output change per weight change, the gradient in the weights; along a pattern, at best `√s` (**strength** `s`); [y]/[w] |
-| **outputs** (the change you want) | `1 / slope` locally, [x]/[y]; the **reach** is the worst-case walk to a wanted height, [x] | the **price** `1 / √s`, [w]/[y]; **travel** = residual × price, [w] | the **residual** (how much is still wanted, its length) and its **pattern** (its direction) |
+| **input** | distance walked along the input; [x] | the weight change that keeps a training point's output where it was when its input moves: at least `slope / √s`; [w]/[x] | **slope**, `dy/dx`, the gradient in the input; [y]/[x] |
+| **weights** | the input change that keeps an output where it was when the weights move: at most `√s / slope` per unit step; [x]/[w] | step length; the **travel** when the step ends at the nearest fit; [w] | the **features**, `A` = output change per weight change, the gradient in the weights; along a pattern, at best `√s` (**strength** `s`); [y]/[w] |
+| **outputs** (the change you want) | `1 / slope` locally, [x]/[y]; the **reach** is the worst-case walk to a wanted height, [x] | the **price** `1 / √s`, [w]/[y]; **travel** = residual × price, [w] | the **residual** (how much is still wanted, its length) and its **pattern** (its direction); [y] |
+
+In the two cells that link the input and the weights, `s` is the strength of
+the one training point concerned (the squared length of its feature vector),
+and the two cells are each other's reciprocal. Both follow from holding the
+output still: an input move `dx` shifts the output by `slope * dx`, and the
+weights must undo that at the price `1 / √s`; the other way round, a unit
+weight step shifts the output by at most `√s`, and the input must undo that at
+`1 / slope`. Both are checked by finite differences, to seven digits, in the last section
+of the notebook.
 
 Two pairs mirror each other:
 
@@ -316,6 +325,26 @@ Two pairs mirror each other:
   the outputs are linear in the weights. The reach is not just `1 / slope`,
   because a curve is not linear in its input: it is the worst walk, over every
   start and every wanted height.
+
+**Where the input and the weights meet.**
+
+- **The backward pass.** At inference the weights do not move when the input
+  does. In training they do: a gradient step moves the weights by
+  `learning_rate * A.T @ residual`, and `A` is the features evaluated at the
+  training inputs, so a different input gives a different step. The cell
+  input → weights is the size of that effect for one point: how far the fit
+  must move when a training point slides sideways. A steep curve (large slope)
+  at a weakly featured point (small `s`) makes it large.
+- **Moving the input instead of the weights.** Adversarial examples, DeepDream
+  and soft prompts (prompt tuning) freeze the weights and run gradient descent
+  on the input instead: the input is the thing that moves, and the output is
+  what is wanted. That is the row outputs → input, the same question as the
+  price asked in the other space. The step direction is the slope (the
+  gradient in the input), and the reach is how far the input may have to walk.
+  A small reach is why an adversarial example can be close to the original:
+  see [chapter 28, the slope of a network](28-the-slope-of-a-network.md). The
+  cell weights → input says how much such a found input has to move when the
+  model is retrained.
 
 ## Where to go next
 
