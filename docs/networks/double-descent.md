@@ -7,46 +7,69 @@
 The words this page uses, for a model that is linear in its weights (the
 Fourier model of the experiments is one). Each statement below is marked
 **proved** (in `lean/`), **measured** (by
-`experiments/scripts_moved/double_descent.ipynb`) or **open**.
+`experiments/scripts_moved/double_descent.ipynb`) or **open**. Each word has
+a definition and, after *Think of it as*, a picture to hold on to.
 
 - **Features and the feature matrix.** A feature is a fixed function of the
   input, such as `cos πx`. With `n` training points and `p` features, the
   feature matrix `A` has one row per point and one column per feature: entry
   `(i, j)` is feature `j` at point `i`. The model's outputs on the training
   points are `A @ weights`.
+  *Think of it as* a set of fixed shapes, one per column, and the weights as
+  the amount of each shape you mix in. The model can only draw curves that
+  are mixtures of its shapes.
 - **Threshold.** The number of features equal to the number of training
-  points, `p = n`. Below it the model cannot fit every point in general;
-  above it, many weight vectors fit them all.
+  points, `p = n`.
+  *Think of it as* the point where the knobs just match the constraints.
+  With fewer knobs than points you cannot hit every point. With exactly as
+  many there is usually one way, and it may be a contorted one. With more,
+  there are many ways, and you can pick a relaxed one.
 - **Start and residual.** Training starts from some weights, here zero. The
   residual is what is still missing at the start: `labels - A @ start`.
+  *Think of it as* the to-do list: how far each training output is from its
+  label before any training.
 - **Fit and travel.** A fit is a weight vector whose outputs equal the labels
   at every training point. The travel is the distance in weight space from
   the start to the nearest fit, `‖fit - start‖`. Gradient descent from the
   start ends at that nearest fit, so the travel is how far training moves the
   weights.
+  *Think of it as* the effort training spends. A short trip changes the
+  curve a little everywhere; a long trip can change it a lot between the
+  points, where no label holds it in place.
 - **Kernel.** `K = A @ A.T`, an `n × n` matrix. Entry `(i, k)` says how much
   the features at points `i` and `k` agree.
+  *Think of it as* a table of who drags whom: nudge the weights to move the
+  output at point `i`, and entry `(i, k)` says how much point `k` moves with
+  it. Two points whose features look alike are hard to move apart.
 - **Strength.** Take a pattern of outputs `u` on the training points, scaled
   to length one. Its strength is `‖A.T @ u‖²`: the sum, over the features,
-  of the squared match between that feature's column and `u`. A pattern is
-  strong when many features line up with it, and weak when almost none do.
-  For a direction of the kernel (`K @ u = strength * u`) it is the
-  eigenvalue.
+  of the squared match between that feature's column and `u`. For a direction
+  of the kernel (`K @ u = strength * u`) it is the eigenvalue.
+  *Think of it as* how many shapes are pulling in that pattern's direction.
+  "Raise every point together" is strong when many shapes are smooth. "Up at
+  this point, down at its close neighbour" is weak, because almost no shape
+  tells two near points apart.
 - **The price of a direction.** To change the outputs by `r · u` along a
-  direction of strength `s`, the nearest fit moves the weights by
-  `r / √s`. A weak direction is expensive: at strength `10⁻¹⁰` a residual
-  of 1 costs a travel of 100,000 (**proved**:
+  direction of strength `s`, the nearest fit moves the weights by `r / √s`
+  (**proved**:
   `travel_along_a_direction_equals_residual_over_root_of_strength`).
+  *Think of it as* a lever. A strong direction is a long lever: a small push
+  of the weights moves the outputs a lot. A weak one is a short lever: at
+  strength `10⁻¹⁰` a residual of 1 costs a travel of 100,000, with huge
+  weights that cancel at the training points and not between them.
 - **Weakest strength.** The strength of the hardest pattern, the smallest
   over all unit `u`. It is the smallest squared singular value of `A`. Below
   the threshold the same number is measured on the weights as
   `min ‖A @ v‖²` over unit weight vectors `v`. Python:
   `np.linalg.svd(A, compute_uv=False).min() ** 2`.
+  *Think of it as* the weakest link. If the noise in the labels has any part
+  along that pattern, the fit must pay the highest price for it.
 
 **The smallest example.** One training point whose features have the values
 `f`. The only pattern is "output 1 at that point", its strength is `‖f‖²`,
 and the travel is the error divided by `‖f‖` (**proved**:
-`travel_for_one_point_equals_error_over_feature_length`).
+`travel_for_one_point_equals_error_over_feature_length`). More features at
+that point mean a longer lever and a shorter trip.
 
 ## What double descent is
 
