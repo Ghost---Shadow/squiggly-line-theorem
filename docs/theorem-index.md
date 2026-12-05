@@ -3,7 +3,7 @@
 This page is written by `python scripts/find_theorem.py index --write`. Do not edit it by
 hand. `python scripts/find_theorem.py index --check` fails when it is out of date.
 
-It lists 821 theorems and 281 definitions of the Lean library.
+It lists 823 theorems and 283 definitions of the Lean library.
 
 ## How to look something up
 
@@ -147,6 +147,7 @@ its doc comment says first, and the file (under `lean/SquigglyLine/`).
 - `GET_LOSS_ABOVE_FLOOR`: The loss above the floor for one split of the budget. `Supporting/Training/ComputeBudget.lean`
 - `GET_MERGED_SCORE`: The score of the one token that stands for a group of tokens: the ... `Connections/LongContextState.lean`
 - `GET_NEAREST_DISTANCE`: The Euclidean distance from a data point to the nearest point of the ... `Theorem/Defs.lean`
+- `GET_OUTPUT_CHANGE`: How far the output on `features` has moved from its value at the ... `Networks/DoubleDescent.lean`
 - `GET_PARITY`: The parity of a string of bits: 0 if an even number are on, 1 if an ... `Connections/ParityZigzag.lean`
 - `GET_PERCEPTRON_WEIGHTS`: The perceptron's weights after `mistake_count` mistakes. `Supporting/Training/Perceptron.lean`
 - `GET_PLANE_DOT`: The dot product of two points of the plane. `Networks/Positions.lean`
@@ -208,6 +209,7 @@ its doc comment says first, and the file (under `lean/SquigglyLine/`).
 - `IS_KERNEL_SUM`: The whole model `whole_predict` has the kept features `kept_predict` ... `Supporting/NewInputs/Pruning.lean`
 - `IS_SAME_AT_EVERY_PLACE`: A gap is the same at every place: moving the light sideways before ... `Networks/TravellingLight.lean`
 - `IS_SCALE_INVARIANT`: A loss that does not change when all the weights are multiplied by a ... `Supporting/Training/Symmetry.lean`
+- `IS_STRETCHED_BY`: The kernel of `predict` stretches `vector` by `strength`: the vector ... `Networks/DoubleDescent.lean`
 - `Kernel`: The weights of a convolution: one number for each offset under the ... `Supporting/NetworkShape/Convolution.lean`
 - `Labelling`: A yes-or-no label for every input. `Supporting/Training/Perceptron.lean`
 - `Layer`: One layer: it sends each state to the next state. `Networks/MarkovChains.lean`
@@ -454,6 +456,8 @@ write the name.
 
 - `output_moves_at_most_length_times_distance`: The output on a feature vector moves by at most its length times the distance moved in parameter ...
 - `fit_near_the_start_is_tame_everywhere`: A fit near the start is tame everywhere. (ch 10, 17)
+- `root_of_squared_size_over_strength_equals_size_over_root`: The square root of a size squared over a strength is the size over the root of the strength.
+- `floor_times_preimage_length_is_at_most_residual_length`: A strong kernel keeps the preimage short.
 - `travel_is_at_most_residual_over_root_of_kernel_floor`: The travel is large only where the kernel is weak.
 - `kernel_is_symmetric`: The kernel is symmetric.
 - `no_fit_along_a_direction_of_zero_strength`: Strength zero: out of reach. (ch 10)

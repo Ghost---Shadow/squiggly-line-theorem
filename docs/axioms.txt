@@ -252,6 +252,7 @@ SquigglyLine.flipping_error_at_the_momentum_edge_keeps_its_size: Classical.choic
 SquigglyLine.flipping_twice_gives_the_labelling_back: Classical.choice, Quot.sound, propext
 SquigglyLine.flock_never_spreads_over_more_places: Classical.choice, Quot.sound, propext
 SquigglyLine.floor_shrinks_the_signal_term: Classical.choice, Quot.sound, propext
+SquigglyLine.floor_times_preimage_length_is_at_most_residual_length: Classical.choice, Quot.sound, propext
 SquigglyLine.fold_keeps_half_of_a_symmetric_signal: Classical.choice, Quot.sound, propext
 SquigglyLine.fold_merges_an_input_with_its_mirror: Classical.choice, Quot.sound, propext
 SquigglyLine.fold_merges_nothing_else: Classical.choice, Quot.sound, propext
@@ -576,6 +577,7 @@ SquigglyLine.rest_is_left_as_it_was: Classical.choice, Quot.sound, propext
 SquigglyLine.rms_norm_forgets_the_scale: Classical.choice, Quot.sound, propext
 SquigglyLine.root_mean_square_after_rms_norm_equals_one: Classical.choice, Quot.sound, propext
 SquigglyLine.root_mean_square_written_out: Classical.choice, Quot.sound, propext
+SquigglyLine.root_of_squared_size_over_strength_equals_size_over_root: Classical.choice, Quot.sound, propext
 SquigglyLine.rotary_score_depends_on_position_gap: Classical.choice, Quot.sound, propext
 SquigglyLine.rounding_changes_the_slope_a_little: Classical.choice, Quot.sound, propext
 SquigglyLine.rounding_moves_each_output_a_little: Classical.choice, Quot.sound, propext
