@@ -13,6 +13,42 @@ Fit a model to noisy data and score it on fresh data, for models of growing
 size. The test error falls, then rises to a peak, then falls again. The peak
 sits where the model has just enough parameters to fit every training point.
 
+**The theorem.** What is proved is the shape of the quantity behind the peak,
+for any features and any training points
+(`weakest_strength_falls_until_the_threshold_and_rises_after`, in
+[`DoubleDescentShape.lean`](../../lean/SquigglyLine/Networks/DoubleDescentShape.lean)).
+Add features one at a time. With `p` features and `n` training points the
+model is a matrix with `n` rows and `p` columns. Its *weakest strength* is the
+squared length it gives the hardest unit vector, the direction that is
+hardest to fit.
+
+- **Up to the threshold, `p ≤ n`:** each new feature can only lower the
+  weakest strength. A unit weight vector of the smaller model, padded with a
+  zero for the new feature, is one of the bigger model and predicts the same
+  thing (`weakest_weight_strength_falls_as_features_are_added`).
+- **After it, `p ≥ n`:** each new feature can only raise it. The strength of
+  an output direction is a sum of squares, one per feature, and a new feature
+  adds a square (`weakest_output_strength_rises_as_features_are_added`).
+- **At the threshold, `p = n`:** the matrix is square and the two sides give
+  the same number (`weakest_strength_of_a_square_map_equals_that_of_its_adjoint`;
+  in matrix terms, the smallest eigenvalue of `A.T @ A` equals that of
+  `A @ A.T`).
+
+So the weakest strength is at its smallest at the threshold. A fit along a
+direction of strength `s` costs the residual over `√s` in travel
+(`travel_along_a_direction_equals_residual_over_root_of_strength`), so the
+price of the hardest direction peaks at the threshold. A fit can only be wild
+if its travel is large (`fit_near_the_start_is_tame_everywhere`). Whether the
+travel itself peaks there depends on how much of the residual lies along the
+hardest direction, which the theorem does not say. Past it, more weights never move the nearest fit further away
+(`more_weights_never_move_the_fit_away`, in
+[`LinearModel.lean`](../../lean/SquigglyLine/Networks/LinearModel.lean)),
+which is the second descent of the travel.
+
+What the theorem also does not say: how deep the dip is, or how large the
+test error gets at the peak. Those depend on the data and the features, and they
+are **measured** below.
+
 ## The experiment
 
 The same Fourier model as before, now fitted and tested: 20 noisy training

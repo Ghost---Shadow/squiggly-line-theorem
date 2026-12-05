@@ -3,7 +3,7 @@
 This page is written by `python scripts/find_theorem.py index --write`. Do not edit it by
 hand. `python scripts/find_theorem.py index --check` fails when it is out of date.
 
-It lists 823 theorems and 283 definitions of the Lean library.
+It lists 834 theorems and 286 definitions of the Lean library.
 
 ## How to look something up
 
@@ -187,6 +187,8 @@ its doc comment says first, and the file (under `lean/SquigglyLine/`).
 - `GET_WAVE_SUM`: The sum of the first `wave_count` waves, as a function of the input. `Connections/FourierSeries.lean`
 - `GET_WAVE_SUM_BOUND_SLOPE`: The slope in time of the two-part bound of a sum of waves. `Connections/HeatSandwich.lean`
 - `GET_WAVE_SUM_ROBUST_BOUND`: The two-part bound of a sum of waves. `Connections/HeatSandwich.lean`
+- `GET_WEAKEST_STRENGTH`: The weakest strength of a linear map: the least squared length it ... `Networks/DoubleDescentShape.lean`
+- `GET_WEAKEST_STRENGTH_AT`: The weakest strength of the model with `parameter_count` features, on ... `Networks/DoubleDescentShape.lean`
 - `GET_WEIGHT_SIZE`: The size of a weight vector: the sum of the sizes of its entries. `Connections/SwiGLUTrade.lean`
 - `GET_WEIGHTED_MEAN`: The mean of the points `points` with shares `shares`. `Supporting/NewInputs/Averaging.lean`
 - `GET_WINDOW`: The positions of a window: the position and the `width` before it. `Connections/LongContextBounds.lean`
@@ -225,6 +227,7 @@ its doc comment says first, and the file (under `lean/SquigglyLine/`).
 - `LightOnLine`: Light along a line of points: one complex number at every point. `Networks/TravellingLight.lean`
 - `LinearPredictor`: A model whose outputs on the data are linear in its weights: doubling ... `Networks/LinearModel.lean`
 - `MAKE_DIMPLE`: The adversarial input for the label `label`: step straight off the ... `Supporting/NewInputs/Dimple.lean`
+- `MAKE_FEATURE_PREDICT`: The model that uses the first `parameter_count` features. `Networks/DoubleDescentShape.lean`
 - `MAKE_LIGHT`: An arrow of length `amplitude` at angle `light_angle`: light of ... `Networks/ThreePolarizers.lean`
 - `MAKE_PLATE_MATRIX`: The transition matrix of one plate. `Networks/MarkovChains.lean`
 - `MAKE_RANDOM_EGG_CARTON`: The egg-carton sum with uniformly random, independent phases. `Theorem/EggCarton.lean`
@@ -465,6 +468,20 @@ write the name.
 - `weaker_direction_needs_at_least_as_much_travel`: The peak.
 - `one_training_point_has_tight_features`: With one training point and feature vector `feature_vector`, the kernel is the squared length of ...
 - `travel_for_one_point_equals_error_over_feature_length`: One training point.
+
+#### [DoubleDescentShape.lean](../lean/SquigglyLine/Networks/DoubleDescentShape.lean): Double descent, the shape: the hardest direction is weakest at the threshold.
+
+- `weakest_strength_is_at_least_zero`: The weakest strength is never negative: it is the least of squares.
+- `weakest_strength_gives_a_floor`: The weakest strength is a floor.
+- `floor_squared_is_at_most_weakest_strength`: A floor that holds for every vector is at most the root of the weakest strength: its square is at ...
+- `floor_passes_to_the_adjoint`: A floor passes to the adjoint, between spaces of one size.
+- `weakest_strength_is_at_most_that_of_the_adjoint`: Between spaces of one dimension, the weakest strength of a map is at most that of its adjoint: the ...
+- `weakest_strength_of_a_square_map_equals_that_of_its_adjoint`: A square map and its adjoint have one weakest strength.
+- `feature_predict_equals_weighted_sum_of_columns`: The model's prediction is the weighted sum of the columns.
+- `squared_length_of_correlations_equals_sum_of_squares`: The adjoint of the model sends a vector of outputs to its inner product with each column, and its ...
+- `weakest_weight_strength_falls_as_features_are_added`: A new feature can only weaken the weakest weight direction.
+- `weakest_output_strength_rises_as_features_are_added`: A new feature can only strengthen the weakest output direction.
+- `weakest_strength_falls_until_the_threshold_and_rises_after`: Double descent, the shape: the weakest strength dips at the threshold.
 
 #### [ExchangeRate.lean](../lean/SquigglyLine/Networks/ExchangeRate.lean): Parameter distance is loss, at an exchange rate.
 

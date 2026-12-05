@@ -236,6 +236,7 @@ SquigglyLine.far_tokens_get_a_share_that_falls_geometrically: Classical.choice, 
 SquigglyLine.farthest_apart_arrangement_is_the_centred_one: Classical.choice, Quot.sound, propext
 SquigglyLine.fast_clock_covers_its_band_within_the_trained_length: Classical.choice, Quot.sound, propext
 SquigglyLine.fast_clock_shows_every_phase_inside_the_trained_range: Classical.choice, Quot.sound, propext
+SquigglyLine.feature_predict_equals_weighted_sum_of_columns: Classical.choice, Quot.sound, propext
 SquigglyLine.fit_distances_scale_with_the_rescaling: Classical.choice, Quot.sound, propext
 SquigglyLine.fit_near_the_start_is_tame_everywhere: Classical.choice, Quot.sound, propext
 SquigglyLine.fit_through_two_examples_needs_slope: Classical.choice, Quot.sound, propext
@@ -251,7 +252,9 @@ SquigglyLine.flipping_any_bit_flips_parity: Classical.choice, Quot.sound, propex
 SquigglyLine.flipping_error_at_the_momentum_edge_keeps_its_size: Classical.choice, Quot.sound, propext
 SquigglyLine.flipping_twice_gives_the_labelling_back: Classical.choice, Quot.sound, propext
 SquigglyLine.flock_never_spreads_over_more_places: Classical.choice, Quot.sound, propext
+SquigglyLine.floor_passes_to_the_adjoint: Classical.choice, Quot.sound, propext
 SquigglyLine.floor_shrinks_the_signal_term: Classical.choice, Quot.sound, propext
+SquigglyLine.floor_squared_is_at_most_weakest_strength: Classical.choice, Quot.sound, propext
 SquigglyLine.floor_times_preimage_length_is_at_most_residual_length: Classical.choice, Quot.sound, propext
 SquigglyLine.fold_keeps_half_of_a_symmetric_signal: Classical.choice, Quot.sound, propext
 SquigglyLine.fold_merges_an_input_with_its_mirror: Classical.choice, Quot.sound, propext
@@ -661,6 +664,7 @@ SquigglyLine.squared_distance_of_fourier_lifts_is_a_chord: Classical.choice, Quo
 SquigglyLine.squared_error_step_is_an_error_step: Classical.choice, Quot.sound, propext
 SquigglyLine.squared_length_after_a_plate_with_bypass: Classical.choice, Quot.sound, propext
 SquigglyLine.squared_length_of_a_sum_is_the_sum_of_overlaps: Classical.choice, Quot.sound, propext
+SquigglyLine.squared_length_of_correlations_equals_sum_of_squares: Classical.choice, Quot.sound, propext
 SquigglyLine.squared_length_of_sum_of_evenly_spread_arrows: Classical.choice, Quot.sound, propext
 SquigglyLine.squared_output_as_sum_over_pairs: Classical.choice, Quot.sound, propext
 SquigglyLine.squeeze_across_is_a_negative_squeeze: Classical.choice, Quot.sound, propext
@@ -812,6 +816,13 @@ SquigglyLine.wave_sum_slope_is_at_most_amplitudes_times_frequencies: Classical.c
 SquigglyLine.waves_of_the_series_are_summable: Classical.choice, Quot.sound, propext
 SquigglyLine.weaker_direction_needs_at_least_as_much_travel: Classical.choice, Quot.sound, propext
 SquigglyLine.weakest_direction_shrinks_by_exactly_that_factor: Classical.choice, Quot.sound, propext
+SquigglyLine.weakest_output_strength_rises_as_features_are_added: Classical.choice, Quot.sound, propext
+SquigglyLine.weakest_strength_falls_until_the_threshold_and_rises_after: Classical.choice, Quot.sound, propext
+SquigglyLine.weakest_strength_gives_a_floor: Classical.choice, Quot.sound, propext
+SquigglyLine.weakest_strength_is_at_least_zero: Classical.choice, Quot.sound, propext
+SquigglyLine.weakest_strength_is_at_most_that_of_the_adjoint: Classical.choice, Quot.sound, propext
+SquigglyLine.weakest_strength_of_a_square_map_equals_that_of_its_adjoint: Classical.choice, Quot.sound, propext
+SquigglyLine.weakest_weight_strength_falls_as_features_are_added: Classical.choice, Quot.sound, propext
 SquigglyLine.weight_decay_fit_is_a_resting_point: Classical.choice, Quot.sound, propext
 SquigglyLine.weight_decay_is_spare_parameters: Classical.choice, Quot.sound, propext
 SquigglyLine.weight_decay_leaves_a_share_of_the_residual: Classical.choice, Quot.sound, propext
