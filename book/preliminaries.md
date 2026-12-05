@@ -12,7 +12,8 @@ still:
 | **The curve and the data** | the input | the model (its weights) | nearest distance, reach, slope |
 | **Training** | the weights | the training inputs | residual, fit, travel, pattern, strength, price, kernel |
 
-The first half is what the squiggly line theorem is about. The second half is
+[The words in one table](#the-words-in-one-table), at the end, puts them side by
+side. The first half is what the squiggly line theorem is about. The second half is
 about a model that is linear in its weights, and it is what the notes on
 training, the kernel and [double descent](notes/networks/double-descent.md) are
 about.
@@ -291,6 +292,30 @@ are hard to pull apart: the pattern "up at one, down at the other" is weak,
 any part of the residual lies along that pattern, the fit pays the highest
 price for it. The double-descent note proves that the weakest strength is
 smallest when the model has exactly as many features as training points.
+
+## The words in one table
+
+Every word above links two of three spaces: the **input** (unit [x]), the
+**weights** ([w]) and the **outputs** ([y]). Read a row as "if I move this",
+and a column as "how much does that change". The diagonal is the size of a
+move within one space.
+
+| Move ↓ / see → | input [x] | weights [w] | outputs [y] |
+|---|---|---|---|
+| **input** | distance walked along the input | nothing: the weights do not depend on the input | **slope**, `dy/dx`, the gradient in the input; [y]/[x] |
+| **weights** | nothing: the training inputs are fixed | step length; the **travel** when the step ends at the nearest fit | the **features**, `A` = output change per weight change, the gradient in the weights; along a pattern, at best `√s` (**strength** `s`); [y]/[w] |
+| **outputs** (the change you want) | `1 / slope` locally, [x]/[y]; the **reach** is the worst-case walk to a wanted height, [x] | the **price** `1 / √s`, [w]/[y]; **travel** = residual × price, [w] | the **residual** (how much is still wanted, its length) and its **pattern** (its direction) |
+
+Two pairs mirror each other:
+
+- **Slope and strength** are "output per unit moved": slope when the input
+  moves with the model frozen, strength (its square root) when the weights
+  move with the inputs fixed.
+- **Reach and price** are "how far must I move to get the output I want":
+  reach in the input, price in the weights. The price is an exact rate, because
+  the outputs are linear in the weights. The reach is not just `1 / slope`,
+  because a curve is not linear in its input: it is the worst walk, over every
+  start and every wanted height.
 
 ## Where to go next
 
