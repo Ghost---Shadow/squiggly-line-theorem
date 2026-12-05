@@ -58,6 +58,7 @@ In `SquigglyLine/Networks/`.
 | `ExchangeRate`    | tight features: `travel = ‖residual‖ / √c`                            |
 | `Kernel`          | same kernel: same gradient-descent path and same travel               |
 | `DoubleDescent`   | a near fit is tame; travel is large only where the kernel is weak     |
+| `DoubleDescentShape` | the weakest strength dips where parameters equal training points |
 | `Initialisation`  | one hidden layer: the expected squared error at the start has no width in it |
 | `Lift`            | squiggly below is flat above; slope ≤ tilt × stretch; kernel trick   |
 | `FourierLift`     | the Fourier lift stretches by at most `w`; its kernel sees only gaps  |
@@ -188,6 +189,7 @@ import SquigglyLine.Networks.LinearModel
 import SquigglyLine.Networks.ExchangeRate
 import SquigglyLine.Networks.Kernel
 import SquigglyLine.Networks.DoubleDescent
+import SquigglyLine.Networks.DoubleDescentShape
 import SquigglyLine.Networks.Lift
 import SquigglyLine.Networks.FourierLift
 import SquigglyLine.Networks.RadialBasis
