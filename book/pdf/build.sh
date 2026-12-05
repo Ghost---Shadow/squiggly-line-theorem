@@ -22,6 +22,7 @@ pandoc \
   --number-sections \
   --toc --toc-depth 1 \
   --output build/the-squiggly-line-theorem-book.pdf \
-  00-preface.md preliminaries.md $(ls [0-9][0-9]-*.md | grep -v '^00-') \n  glossary.md references.md how-to-cite.md
+  00-preface.md preliminaries.md $(ls [0-9][0-9]-*.md | grep -v '^00-') \
+  glossary.md references.md how-to-cite.md
 
 echo "built book/build/the-squiggly-line-theorem-book.pdf (version ${version})"
