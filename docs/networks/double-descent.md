@@ -40,6 +40,49 @@ falls with it and peaks at the same place.
 
 ![Test error and travel against the number of parameters. Both peak where the model has as many parameters as training points.](../../graphs/double_descent.png)
 
+## Three fits of one data set
+
+The table above gives medians. One data set shows what each part of the curve looks like.
+Below are 20 noisy training points (seed 9) and the fits with flat features at 9, 21 and 513
+parameters, by the same rules as the table (**measured**, by the section "Figure: three fits
+of one data set" of the notebook).
+
+![One data set of 20 noisy points and three fits: with 9 parameters a smooth curve that misses some points; with 21 a curve through every point that swings far out of the frame between them; with 513 a curve through every point that is a narrow spike at each point and zero in between.](../../graphs/double_descent_three_fits.png)
+
+| parameters | features | test error | travel | largest slope | share of `[-1, 1]` within 0.05 of zero |
+|---|---|---|---|---|---|
+| 9 | flat | 0.044 | 0.79 | 7.7 | 0.03 |
+| 21 | flat | 172,000 | 554 | 17,300 | 0.01 |
+| 513 | flat | 0.31 | 0.18 | 382 | 0.81 |
+| 513 | term `k` scaled by `1/k` (not drawn) | 0.026 | 3.2 | 38 | 0.06 |
+
+(**measured**, one data set, so the numbers differ from the medians above. The target's
+largest slope is 3.8.)
+
+- **Under-parameterized (9).** No exact fit exists. Least squares gives a smooth curve that
+  misses some points by up to 0.82 and follows the target.
+- **At the threshold (21).** The fit passes through every point and swings out to about
+  1,200 between them. This is the peak: the travel is 554, and the weak direction of the
+  section "The peak itself, exactly" is paid for everywhere between the points.
+- **Over-parameterized (513).** The fit passes through every point with a travel of only
+  0.18, and is calm in size, but not smooth: it is zero almost everywhere (81% of the
+  interval) and reaches each point by a narrow spike. This is what the section "How low the
+  second descent goes" calls spiky, and why its error, 0.31, is that of predicting zero.
+
+The spikes are steep. The largest slope of the 513-parameter fit is 382, a hundred times the
+target's, so near a training point a move of about 0.002 in the input changes the output by
+more than the target's whole range. In the terms of this book that is a large slope charge
+(the sandwich of chapter 28, and `input_noise_is_a_charge_on_slope`). With term `k` scaled
+by `1/k` the same 513 parameters give a smooth fit (largest slope 38, near zero on only 6%
+of the interval): the spikes come from every frequency being equally cheap.
+
+The picture resembles the "dimpled manifold" account of adversarial examples (**recalled**:
+Shamir and others, about 2021; not checked): a trained classifier's decision boundary lies
+almost flat along the data, with dimples around the training points, so a short step off the
+data crosses it. Here the setting is one input and regression, and the dimples have a known
+cause, the nearest fit with a flat spectrum. Whether the same cause is at work in deep
+networks is **open**.
+
 ## Why the two peaks are one peak
 
 Two short facts connect them.
