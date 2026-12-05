@@ -20,7 +20,9 @@ end
 
 local function is_chapter_file(path)
   return path:match("^%d%d%-[%w-]+%.md$")
+    or path == "preliminaries.md"
     or path == "glossary.md"
+    or path == "references.md"
     or path == "how-to-cite.md"
     or path == "README.md"
 end

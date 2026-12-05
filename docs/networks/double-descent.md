@@ -9,7 +9,7 @@
 > With fewer parameters the pattern is out of reach; with more it is cheap.
 
 New to the words *travel*, *residual*, *strength*, *price* or *kernel*? Each one
-has a picture in [Preliminaries](../preliminaries.md); the same diagrams are
+has a picture in [Preliminaries](../../book/preliminaries.md); the same diagrams are
 used below.
 
 Each claim is marked **proved** (in Lean; each theorem is stated and explained

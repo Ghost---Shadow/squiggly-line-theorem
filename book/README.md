@@ -21,6 +21,10 @@ You do not need to know Lean.
 
 [Preface](00-preface.md): who the book is for, and three ways through it.
 
+[Preliminaries: the words, with pictures](preliminaries.md): nearest distance, reach, slope,
+residual, travel, strength and the kernel, one diagram each. Read it first, or come back
+to it when a word is new.
+
 ### Part I. The theorem
 
 | Chapter | What you learn |

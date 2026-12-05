@@ -76,4 +76,4 @@ statement disagree, the Lean statement is right.
   chapters it needs.
 - **If you want everything.** Straight through.
 
-Next: [1. Two distances](01-two-distances.md)
+Next: [Preliminaries: the words, with pictures](preliminaries.md)
