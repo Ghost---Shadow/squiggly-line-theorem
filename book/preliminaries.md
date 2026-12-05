@@ -4,10 +4,24 @@ The words that the notes and the book use over and over, each with a picture.
 Every picture is drawn, and every number on it computed, in
 [`experiments/diagrams/diagrams_preliminaries.ipynb`](../experiments/diagrams/diagrams_preliminaries.ipynb).
 
-The first three words are about a curve and the data: they are what the
-squiggly line theorem is about. The rest are about the weights of a model that
-is linear in its weights: they are what the notes on training, the kernel and
-[double descent](notes/networks/double-descent.md) are about.
+The words come in two halves, and the difference between them is what is held
+still:
+
+| | What moves | What is held still | Words |
+|---|---|---|---|
+| **The curve and the data** | the input | the model (its weights) | nearest distance, reach, slope |
+| **Training** | the weights | the training inputs | residual, fit, travel, pattern, strength, price, kernel |
+
+The first half is what the squiggly line theorem is about. The second half is
+about a model that is linear in its weights, and it is what the notes on
+training, the kernel and [double descent](notes/networks/double-descent.md) are
+about.
+
+**Units.** It helps to give every quantity a unit, as in physics. Write **[x]**
+for the unit of the input, **[y]** for the unit of the output (and of the
+labels), and **[w]** for the unit of the weights. The table at the end of
+[Pattern, strength and price](#pattern-strength-and-price) checks every formula of the second
+half this way.
 
 ## Nearest distance and vertical error
 
@@ -34,9 +48,11 @@ range (the **grey band**, -1 to 1). The **green diamond** is the nearest input
 where the curve hits that height, and the **green arrow** is the walk sideways
 to it.
 
-A curve **covers** a range of labels **within a reach** if, from every input,
-you can find an input at most `reach` away where the curve hits any label of
-the range you like. Lean: `COVERS_WITHIN model reach label_range`.
+The model is frozen; only the input moves. A curve **covers** a range of
+labels **within a reach** if, from every input, you can find an input at most
+`reach` away where the curve hits any label of the range you like. Lean:
+`COVERS_WITHIN model reach label_range`. It is a worst case: one number that
+works for every starting input and every label of the range. Its unit is [x].
 
 *Think of it as* how far you may have to walk sideways to find a given height.
 A slow wave makes you walk far; a squiggly wave has every height close by.
@@ -48,14 +64,38 @@ reach from the curve: the nearest distance is at most the reach.
 
 ![Two panels: sin(x) with a tangent triangle of run 0.1 and rise 0.1 at the origin, slope 1; sin(8x) with run 0.1 and rise 0.8, slope 8.](figures/prelim-slope.png)
 
-The slope at an input is rise over run of the curve there. The largest slope
-anywhere is how steep the curve gets.
+The slope at an input is rise over run of the curve there, so its unit is
+[y]/[x]. The largest slope anywhere is how steep the curve gets.
 
 *Think of it as* the price of squiggliness. The squigglier wave above reaches
 every height 8 times sooner, and it is 8 times steeper. That trade is the
 squiggly line theorem: **a squigglier curve passes closer to the data, it is
 steeper by the same factor, and the loss at the start cannot tell the
 difference.**
+
+## The feature matrix A
+
+From here on the training inputs are fixed and the weights move. The model is
+a weighted sum of features, `model(x) = w1 * feature_1(x) + w2 * feature_2(x) + ...`,
+and everything about training depends on one table:
+
+- **`A`** has one row per training point and one column per feature (so one
+  column per weight). Entry `(i, j)` is feature `j` evaluated at training input
+  `i`. It is not the inputs themselves: the inputs enter only through the
+  features.
+- The model's outputs at the training points are `A @ weights`.
+- Since output = weight × feature, a feature value, and so every entry of `A`,
+  has the unit [y]/[w].
+
+The example used below for strength and price has two training points close
+together, at `x = 0` and `x = 0.1`, and two features, the constant 1 and `x`
+itself:
+
+```
+              feature 1   feature 2 (= x)
+point x = 0   [   1            0    ]
+point x = 0.1 [   1           0.1   ]
+```
 
 ## Residual
 
@@ -64,18 +104,41 @@ difference.**
 The residual is what is still missing at the start: at each training point,
 the label minus the model's output, `labels - A @ start`. Lean: `GET_RESIDUAL`.
 
-*Think of it as* the to-do list training starts from. Its length, `‖residual‖`,
-is how much there is to do.
+*Think of it as* the to-do list training starts from. It is a list with one
+number per training point, and its size is its ordinary length,
+`‖residual‖ = √(r1² + r2² + ...)`: not the plain sum, in which a `+1` and a
+`-1` would cancel. The unit is [y]. This is how far the model's **outputs** are
+from the **labels**: the distance to the data, measured in output space.
 
 ## Travel
 
 ![Weight space with two weights. A blue line holds every weight vector that fits one training point. A green arrow goes from the start to the nearest point of the line, of length 1.52; a dashed line to another fit on the line is 1.88 long.](figures/prelim-travel.png)
 
-For a model linear in its weights, the outputs on the training points are
-`A @ weights`, where each column of `A` is one feature at the training points.
-A **fit** is a weight vector whose outputs equal every label; usually there
-are many, here a whole line of them. The **travel** is the distance from the
-start to the nearest fit. Lean: `GET_TRAVEL`.
+Every point of this picture is one model: one choice of the two weights. A
+**fit** is a model whose outputs equal the label at **every** training point,
+`A @ weights == labels`. The blue line is **every fit**: the whole family of
+models that fit the training data. How many there are depends on the count:
+
+- more weights than training points: infinitely many fits, a line or a plane
+  or a higher flat (here 2 weights and 1 point, so a line);
+- as many weights as points: usually exactly one;
+- fewer weights than points: usually none, and training ends at the nearest
+  compromise instead.
+
+All fits agree at the training points, and they draw different curves between
+them.
+
+The **travel** is the distance in weight space from the start to the
+**nearest** fit (the nearest point of the blue line, not the line as a whole).
+Lean: `GET_TRAVEL`. Its unit is [w]. Do not confuse it with the residual:
+
+| | Measured in | How far from what |
+|---|---|---|
+| **residual length** | output space, [y] | the current outputs from the labels: "how far from the data" |
+| **travel** | weight space, [w] | the current weights from the nearest fit: "how much the model must change to reach the data" |
+
+Two models can be equally far from the data and need very different trips; the
+next section is about why.
 
 *Think of it as* the effort training spends. Gradient descent from the start
 walks straight to that nearest fit (the green arrow), so the travel is how far
@@ -83,24 +146,125 @@ training moves the weights. A short trip changes the curve a little; a long one
 can change it a lot between the training points, where no label holds it in
 place.
 
-## Strength and price
+## Pattern, strength and price
 
-![Two weight-space pictures with the same residual of 1. Left: a long feature vector, strength 4, and the line of fits close to the start, travel 0.50. Right: a tiny feature vector, strength 0.0625, and the line of fits far away, travel 4.00.](figures/prelim-strength-price.png)
+![Two panels for the two-point example (training inputs 0 and 0.1, features 1 and x). Top, output space: the blue ellipse is every change of the two outputs that a weight step of length 1 can make. It is long along the "both up" direction, which it reaches 1.416 far (strength 2), and very thin along "up-down", which it reaches only 0.071 far (strength 0.005); an inset magnifies the middle 20 times to show the short red up-down arrow. Bottom, weight space: the weight step that changes the outputs by 1 along each pattern. Both up needs a step of 0.71; up-down needs a step of 14.16, almost all of it in weight 2.](figures/prelim-strength-price.png)
 
-A **pattern** is a way the outputs on the training points could change, a list
-with one number per point, scaled to length one. Its **strength** is how well
-the features line up with it: the sum, over the features, of the squared
-overlap, `‖A.T @ u‖²`. With one training point there is one pattern, and its
-strength is the squared length of the feature vector.
+The picture is drawn for the two-point example of [the feature matrix
+A](#the-feature-matrix-a).
 
-The **price** of a pattern is what it costs in travel: to move the outputs by
-`r` along a pattern of strength `s`, the nearest fit is `r / √s` away.
-Lean: `travel_along_a_direction_equals_residual_over_root_of_strength`.
+### Pattern
 
-*Think of it as* a lever. A strong pattern is a long lever: a small move of the
-weights changes the outputs a lot, so the trip is short (left, travel 0.5). A
-weak pattern is a short lever: the weights must move far for the same change
-(right, travel 4). At strength `10⁻¹⁰` a change of 1 costs a trip of 100,000.
+Move the weights by a step `Δw` and the outputs at the training points change
+by `A @ Δw`: a list with one number per training point. Scale that list to
+length 1 and you get its **pattern**, the direction in which the outputs moved;
+the length you divided by is the amount. So a pattern is a **unit vector in
+output space**, a shape of change, with no size of its own. With two training
+points there are two natural ones:
+
+- **both up**, `(0.71, 0.71)`: both outputs rise together;
+- **up-down**, `(0.71, -0.71)`: the first rises and the second falls.
+
+A change of `(+2, -2)` is the up-down pattern with amount 2.83. Every unit
+vector counts as a pattern, even one that no weight step can produce. Nothing
+about the input moves here: the training inputs are fixed.
+
+### Strength
+
+The **strength** of a pattern `u` says how much a weight step can push the
+outputs in that pattern:
+
+```
+√s = the largest change along u that a weight step of length 1 can make
+s  = ‖A.T @ u‖²
+```
+
+In the top panel, the blue ellipse is every output change that some weight
+step of length 1 can make; `√s` is how far the ellipse reaches in the
+direction of the pattern. In the example:
+
+- **Both up is easy.** Raise weight 1 and both outputs rise together, one for
+  one. The ellipse reaches far that way: `√s = 1.42`, strength 2.
+- **Up-down is hard.** Weight 1 moves both outputs the same way, so it does not
+  help. Only weight 2 can make the outputs differ, and it acts through `x`,
+  which is 0 at one point and only 0.1 at the other. The ellipse is very thin
+  that way: `√s = 0.071`, strength 0.005. The inset shows the short arrow.
+
+The two points look almost the same to the features, and making the model
+treat them differently is what is weak.
+
+The best step for a pattern points along `A.T @ u`. That is the shape of a
+gradient step (the gradient of the squared loss is `-A.T @ residual`), so
+gradient descent always moves the weights in the most efficient direction for
+the current residual. Any other step that happens to move the outputs along
+`u` buys less per unit of weight moved. In the example, changing weight 2 alone
+moves the outputs along `(0, 1)` by 0.1 per unit step, while the best step
+for that pattern buys 1.005.
+
+### Price
+
+The **price** of a pattern is the reverse rate: how far the weights must move
+per unit of output change along it,
+
+```
+price = 1 / √s
+```
+
+Lean: `travel_along_a_direction_equals_residual_over_root_of_strength`. In the
+bottom panel, a change of 1 along both up costs a step of 0.71; the same
+change along up-down costs a step of 14.16, nearly all of it in weight 2
+(weight 1 = 0.71, weight 2 = -14.1). Check it by hand: the first output must
+rise by 0.71, so weight 1 = 0.71; the second must fall by 0.71, so
+`0.71 + 0.1 * weight2 = -0.71`, and weight 2 = -14.1.
+
+*Think of it as* a lever. Strength is the length of the lever: a strong pattern
+moves the outputs a lot for a small push of the weights. Price is what one
+unit of output change costs in weight movement. At strength `10⁻¹⁰` a change
+of 1 costs a trip of 100,000.
+
+### Price is a rate, travel is the bill
+
+Price belongs to the features and the training inputs alone; it does not know
+the labels. Travel is what the actual residual costs at those prices. Split the
+residual into the kernel's patterns (next section): `r1` along pattern 1, `r2`
+along pattern 2, and so on. Each part costs its amount times its price, and the
+costs add like the sides of a right triangle:
+
+```
+travel² = (r1 * price1)² + (r2 * price2)² + ...
+        = r1²/s1 + r2²/s2 + ...
+```
+
+In the example, a residual of 1 along both up and 1 along up-down gives
+`travel² ≈ 0.71² + 14.1² ≈ 0.5 + 200`, a travel of about 14.2 (the exact
+nearest fit is 14.21 away: the two patterns are only nearly eigen-patterns). Almost all of it
+comes from the weak pattern. A long travel means large weights (weight 2 =
+-14 is a steep line), and large weights draw a wild curve between the
+training points.
+
+### The units check
+
+| Quantity | Formula | Unit |
+|---|---|---|
+| pattern `u` | a direction of length 1 | none |
+| entry of `A` | a feature value | [y]/[w] |
+| residual length `r` | `‖labels - outputs‖` | [y] |
+| strength `s` | `‖A.T @ u‖²` | ([y]/[w])² |
+| gearing `√s` | output change per unit of weight step | [y]/[w] |
+| price | `1 / √s` | [w]/[y] |
+| travel | `r × price` | [y] · [w]/[y] = [w] |
+
+Travel comes out in units of weights, as a distance in weight space must. The
+price is the exchange rate from output change into weight movement.
+
+**Two hidden assumptions show up in the units.** The nearest distance,
+`√(dx² + dy²)`, adds [x]² to [y]², so it assumes inputs and outputs are on one
+scale: rescale `x` and it changes, while the vertical error does not (one
+reason to report the vertical error next to every nearest distance). Weight
+space has the same issue: with the features 1 and `x`, weight 1 is in [y] and
+weight 2 in [y]/[x], so the travel adds unlike units. The theorems are about
+numbers and do not mind, but the same model with its features measured on
+another scale has a different travel, strength and price.
 
 ## Kernel and the weakest strength
 
@@ -110,7 +274,11 @@ The **kernel** is `K = A @ A.T`, one row and one column per training point.
 Entry `(i, k)` says how much the features at points `i` and `k` agree. The
 strength of a pattern `u` is `u @ K @ u`, and the patterns the kernel only
 stretches (`K @ u = s * u`) are its eigenvectors, with the strengths as
-eigenvalues.
+eigenvalues. These eigen-patterns are special: the best weight step for one of
+them moves the outputs exactly along it, with nothing leaking into the other
+patterns, so a residual split along them can be paid for part by part. For any
+other pattern the best step also moves the outputs in other directions. In the
+two-point example, both up and up-down are (very nearly) the two eigen-patterns.
 
 The **weakest strength** is the strength of the hardest pattern of all: the
 smallest squared singular value of `A`. Lean: `GET_WEAKEST_STRENGTH`.
