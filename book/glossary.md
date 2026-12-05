@@ -29,6 +29,10 @@ introduced.
 | exchange rate | `√squared_length`: how much error one unit of travel removes | 9 |
 | kernel | the table of overlaps between the features of the data points | 10 |
 | strength | how much the kernel scales a pattern of error | 10 |
+| pattern | a direction in which the outputs on the training points can move, a list of length one | 10, [preliminaries](preliminaries.md) |
+| price | `1 / √strength`: how far the weights must move per unit of output change along a pattern | [preliminaries](preliminaries.md) |
+| drag | `abs(slope) / √strength`: how far the fit must move when a training input slides | [preliminaries](preliminaries.md) |
+| sway | `√strength / abs(slope)`: how far an input found for one model must move when the weights change | [preliminaries](preliminaries.md) |
 | lift | the map from an input to its list of features | 11 |
 | stretch | how much a lift can pull two nearby inputs apart | 11 |
 | bump | a bell-shaped feature with a centre and a width | 11 |

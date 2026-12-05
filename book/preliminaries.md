@@ -251,12 +251,13 @@ training points.
 | entry of `A` | a feature value | [y]/[w] |
 | residual length `r` | `‖labels - outputs‖` | [y] |
 | strength `s` | `‖A.T @ u‖²` | ([y]/[w])² |
-| gearing `√s` | output change per unit of weight step | [y]/[w] |
+| exchange rate `√s` | output change per unit of weight step (chapter 9's name) | [y]/[w] |
 | price | `1 / √s` | [w]/[y] |
 | travel | `r × price` | [y] · [w]/[y] = [w] |
 
 Travel comes out in units of weights, as a distance in weight space must. The
-price is the exchange rate from output change into weight movement.
+price is the reverse of chapter 9's **exchange rate** `√s`: the exchange rate
+converts weight movement into output change, the price converts back.
 
 **Two hidden assumptions show up in the units.** The nearest distance,
 `√(dx² + dy²)`, adds [x]² to [y]², so it assumes inputs and outputs are on one
@@ -284,7 +285,7 @@ two-point example, both up and up-down are (very nearly) the two eigen-patterns.
 The **weakest strength** is the strength of the hardest pattern of all: the
 smallest squared singular value of `A`. Lean: `GET_WEAKEST_STRENGTH`.
 
-*Think of it as* a table of who drags whom. Nudge the weights to move the
+*Think of it as* a table of who moves whom. Nudge the weights to move the
 output at one point, and the kernel says how much every other point moves with
 it. Two points whose features look alike (the bright pair off the diagonal)
 are hard to pull apart: the pattern "up at one, down at the other" is weak,
@@ -302,14 +303,24 @@ move within one space. Every cell has its unit.
 
 | Move ↓ / see → | input [x] | weights [w] | outputs [y] |
 |---|---|---|---|
-| **input** | distance walked along the input; [x] | the weight change that keeps a training point's output where it was when its input moves: at least `slope / √s`; [w]/[x] | **slope**, `dy/dx`, the gradient in the input; [y]/[x] |
-| **weights** | the input change that keeps an output where it was when the weights move: at most `√s / slope` per unit step; [x]/[w] | step length; the **travel** when the step ends at the nearest fit; [w] | the **features**, `A` = output change per weight change, the gradient in the weights; along a pattern, at best `√s` (**strength** `s`); [y]/[w] |
+| **input** | distance walked along the input; [x] | the **drag**, `abs(slope) / √s`: how far the fit must move when a training input slides; [w]/[x] | **slope**, `dy/dx`, the gradient in the input; [y]/[x] |
+| **weights** | the **sway**, `√s / abs(slope)`: how far a found input must move when the weights change; [x]/[w] | step length; the **travel** when the step ends at the nearest fit; [w] | the **features**, `A` = output change per weight change, the gradient in the weights; along a pattern, at best `√s` (**strength** `s`); [y]/[w] |
 | **outputs** (the change you want) | `1 / slope` locally, [x]/[y]; the **reach** is the worst-case walk to a wanted height, [x] | the **price** `1 / √s`, [w]/[y]; **travel** = residual × price, [w] | the **residual** (how much is still wanted, its length) and its **pattern** (its direction); [y] |
 
-In the two cells that link the input and the weights, `s` is the strength of
-the one training point concerned (the squared length of its feature vector),
-and the two cells are each other's reciprocal. Both follow from holding the
-output still: an input move `dx` shifts the output by `slope * dx`, and the
+**Drag and sway** are the two cells that link the input and the weights. Both
+hold an output still while something else moves:
+
+- The **drag** of a training point: slide its input by `dx`, and the smallest
+  weight change that keeps its output where it was is `drag × dx`. It says how
+  hard a sliding training point drags the fit along with it.
+- The **sway** of an input: change the weights by a step of length `dw`, and
+  the input that gave a wanted output must move by at most `sway × dw` to give
+  it again. It says how much an input found for one model sways when the model
+  changes.
+
+Here `s` is the strength of the one point concerned (the squared length of its
+feature vector), and drag and sway are each other's reciprocal. Both follow
+from holding the output still: an input move `dx` shifts the output by `slope * dx`, and the
 weights must undo that at the price `1 / √s`; the other way round, a unit
 weight step shifts the output by at most `√s`, and the input must undo that at
 `1 / slope`. Both are checked by finite differences, to seven digits, in the last section
@@ -331,8 +342,8 @@ Two pairs mirror each other:
 - **The backward pass.** At inference the weights do not move when the input
   does. In training they do: a gradient step moves the weights by
   `learning_rate * A.T @ residual`, and `A` is the features evaluated at the
-  training inputs, so a different input gives a different step. The cell
-  input → weights is the size of that effect for one point: how far the fit
+  training inputs, so a different input gives a different step. The **drag**
+  is the size of that effect for one point: how far the fit
   must move when a training point slides sideways. A steep curve (large slope)
   at a weakly featured point (small `s`) makes it large.
 - **Moving the input instead of the weights.** Adversarial examples, DeepDream
@@ -343,8 +354,14 @@ Two pairs mirror each other:
   gradient in the input), and the reach is how far the input may have to walk.
   A small reach is why an adversarial example can be close to the original:
   see [chapter 28, the slope of a network](28-the-slope-of-a-network.md). The
-  cell weights → input says how much such a found input has to move when the
-  model is retrained.
+  **sway** says how much such a found input has to move when the model is
+  retrained.
+
+The names *drag* and *sway* were given on 6 Dec 2026, at the author's request,
+for later chapters to use; no Lean statement or chapter uses them yet. The
+nearest established idea to the drag is the influence of perturbing a training
+input, from influence functions (**recalled**: Koh and Liang, 2017), which goes
+through the whole training loss rather than one point.
 
 ## Where to go next
 
