@@ -8,6 +8,10 @@
 > pays for it with huge weights, and the curve goes wild between the points.
 > With fewer parameters the pattern is out of reach; with more it is cheap.
 
+New to the words *travel*, *residual*, *strength*, *price* or *kernel*? Each one
+has a picture in [Preliminaries](../preliminaries.md); the same diagrams are
+used below.
+
 Each claim is marked **proved** (in Lean; each theorem is stated and explained
 at the end), **measured** (in the notebook), **recalled** (from the literature, not
 checked here) or **open**.
@@ -39,6 +43,12 @@ parameters, so 20 itself is skipped.)
 The test error falls, rises to a peak at the threshold of 20 parameters, and
 falls again. That is double descent. The last column, the *travel*, is how
 far the weights move from the start to the fit. It peaks in the same place.
+
+![Weight space with two weights. A blue line holds every weight vector that fits one training point. A green arrow goes from the start to the nearest point of the line, of length 1.52; a dashed line to another fit on the line is 1.88 long.](../../book/figures/prelim-travel.png)
+
+The travel, drawn for a model with two weights and one training point: every
+weight vector on the blue line fits, and the travel is the distance from the
+start to the nearest of them. Gradient descent walks that green arrow.
 
 ![Test error and travel against the number of parameters. Both peak where the model has as many parameters as training points.](../../graphs/double_descent.png)
 
@@ -79,6 +89,8 @@ length one.
 - "Up here, down at the close neighbour" is weak: hardly any wave tells two
   near points apart.
 
+![Left: a heat map of the kernel for twelve training points, bright on the diagonal and with one bright off-diagonal pair for two close points. Right: two patterns as bars. All up has strength 12.7; up at one point and down at its close neighbour has strength 1.50; the weakest strength of all is 0.81.](../../book/figures/prelim-kernel-patterns.png)
+
 Strength sets the **price** of a pattern. To move the outputs by `r` along a
 pattern of strength `s`, the nearest fit moves the weights by
 
@@ -89,6 +101,8 @@ travel = r / √s
 (**proved**). It works like a lever. At strength 100 a change of 1 costs a
 travel of 0.1. At strength `10⁻¹⁰` it costs 100,000: huge weights that cancel
 at the training points and not between them.
+
+![Two weight-space pictures with the same residual of 1. Left: a long feature vector, strength 4, and the line of fits close to the start, travel 0.50. Right: a tiny feature vector, strength 0.0625, and the line of fits far away, travel 4.00.](../../book/figures/prelim-strength-price.png)
 
 **By hand.** One training point, one wave, with value `a` at that point. To
 reach the label `y` the weight must be `y / a`. The strength is `a²`, and the
