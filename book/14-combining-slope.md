@@ -3,7 +3,7 @@
 **In the repository:** the files in
 [`Supporting/NetworkShape/`](../lean/SquigglyLine/Supporting/NetworkShape),
 with notes in
-[`docs/supporting/network-shape/`](../docs/supporting/network-shape).
+[`book/notes/supporting/network-shape/`](notes/supporting/network-shape).
 **You need:** chapters 3 and 7.
 **The proofs, one by one:** part V, chapters 28 to 35.
 

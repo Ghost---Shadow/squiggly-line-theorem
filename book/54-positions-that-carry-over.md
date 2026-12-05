@@ -3,8 +3,8 @@
 **In the repository:**
 [`LongContextBounds.lean`](../lean/SquigglyLine/Connections/LongContextBounds.lean),
 [`LongContextPositions.lean`](../lean/SquigglyLine/Connections/LongContextPositions.lean),
-notes [`long-context-bounds.md`](../docs/connections/long-context-bounds.md) and
-[`long-context-positions.md`](../docs/connections/long-context-positions.md),
+notes [`long-context-bounds.md`](notes/connections/long-context-bounds.md) and
+[`long-context-positions.md`](notes/connections/long-context-positions.md),
 notebook [`long_context.ipynb`](../experiments/connections/long_context.ipynb).
 **You need:** chapters 3, 7, 11 and 36.
 
@@ -24,7 +24,7 @@ the notebook's output only. **Open**: neither proved nor refuted here.
 
 Three habits, each with a name from the literature (all **recalled**, with the
 source check of
-[`long-context-sources.md`](../docs/connections/long-context-sources.md)).
+[`long-context-sources.md`](notes/connections/long-context-sources.md)).
 
 - **Read only the gap.** In rotary embeddings (**recalled**: Su and others
   2021, RoFormer [@su2021roformer]) the score of a pair of tokens depends on how far apart they

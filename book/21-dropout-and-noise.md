@@ -3,8 +3,8 @@
 **In the repository:**
 [`Dropout.lean`](../lean/SquigglyLine/Supporting/Training/Dropout.lean),
 [`Regularisers.lean`](../lean/SquigglyLine/Supporting/Training/Regularisers.lean),
-notes [`dropout.md`](../docs/supporting/training/dropout.md) and
-[`weight-decay.md`](../docs/supporting/training/weight-decay.md).
+notes [`dropout.md`](notes/supporting/training/dropout.md) and
+[`weight-decay.md`](notes/supporting/training/weight-decay.md).
 **You need:** chapters 10, 13 and 20.
 
 ## The idea

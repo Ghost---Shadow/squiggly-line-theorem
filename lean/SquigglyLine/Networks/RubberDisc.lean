@@ -1,7 +1,7 @@
 /-
 A squeezed rubber disc: a wave plate whose setting is a squeeze.
 
-`docs/networks/rubber-disc-plate.md` has the plain English of every proof
+`book/notes/networks/rubber-disc-plate.md` has the plain English of every proof
 here. A relaxed disc of clear rubber does nothing to light. Squeezed, it
 delays the light that vibrates across the squeeze against the light that
 vibrates along it (**recalled** physics: photoelasticity). So a squeezed disc

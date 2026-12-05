@@ -1,7 +1,7 @@
 /-
 The sandwich after heat, the best time, and noise on the input as heat.
 
-`docs/connections/heat-equation.md` has the plain English of every proof here
+`book/notes/connections/heat-equation.md` has the plain English of every proof here
 (statements 4 and 5 of the page). The heat itself, `APPLY_HEAT`, and the facts
 about it that are used (slope after heat, distance moved, bound kept) come from
 `SquigglyLine.Connections.HeatEquation`.

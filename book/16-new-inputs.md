@@ -3,7 +3,7 @@
 **In the repository:** the files in
 [`Supporting/NewInputs/`](../lean/SquigglyLine/Supporting/NewInputs),
 with notes in
-[`docs/supporting/new-inputs/`](../docs/supporting/new-inputs).
+[`book/notes/supporting/new-inputs/`](notes/supporting/new-inputs).
 **You need:** chapters 9 and 10.
 **The proofs, one by one:** part VII, chapters 42 to 46.
 

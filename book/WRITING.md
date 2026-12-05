@@ -54,7 +54,7 @@ title says the same thing better.
 
 **In the repository:**
 [`File.lean`](../lean/SquigglyLine/.../File.lean),
-note [`name.md`](../docs/supporting/.../name.md).
+note [`name.md`](notes/supporting/.../name.md).
 **You need:** chapters ... (the earlier chapters this one leans on)
 
 ## The idea
@@ -170,7 +170,7 @@ These rules matter more than anything above.
 - **Papers.** Cite from [`references.bib`](../references.bib), the one
   bibliography of the repository (the paper and the book both read it; do
   not start a second copy). Name a paper or its authors where the note or
-  `docs/supporting-proofs.md` names it, mark it the way the notes do,
+  `book/notes/supporting-proofs.md` names it, mark it the way the notes do,
   `(**recalled**: Author year)`, and add the key next to it:
   `(**recalled**: Frankle and Carbin 2019 [@frankle2019lottery])`. The
   syntax is `[@key]`, `[@key1; @key2]`, or `[@key, section 7.8]` with a
@@ -229,7 +229,7 @@ claim was proved. Do not summarise the chapters.
 
 ## Contents of the book
 
-Lean paths are under `lean/SquigglyLine/`. Note paths are under `docs/`.
+Lean paths are under `lean/SquigglyLine/`. Note paths are under `book/notes/`.
 `T/` is `Supporting/Training/`, `S/` is `Supporting/NetworkShape/`,
 `N/` is `Supporting/NewInputs/`. For notes, `t/` is
 `supporting/training/`, `s/` is `supporting/network-shape/`, `n/` is

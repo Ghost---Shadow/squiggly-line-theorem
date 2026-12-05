@@ -2,7 +2,7 @@
 
 **In the repository:**
 [`LeastAction.lean`](../lean/SquigglyLine/Supporting/Training/LeastAction.lean),
-note [`least-action.md`](../docs/supporting/training/least-action.md).
+note [`least-action.md`](notes/supporting/training/least-action.md).
 **You need:** chapters 9, 10 and 12.
 
 ## The idea

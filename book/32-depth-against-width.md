@@ -4,8 +4,8 @@
 [`DepthSeparation.lean`](../lean/SquigglyLine/Supporting/NetworkShape/DepthSeparation.lean),
 [`UniversalApproximation.lean`](../lean/SquigglyLine/Supporting/NetworkShape/UniversalApproximation.lean),
 [`KolmogorovArnold.lean`](../lean/SquigglyLine/Supporting/NetworkShape/KolmogorovArnold.lean),
-notes [`depth-separation.md`](../docs/supporting/network-shape/depth-separation.md) and
-[`universal-approximation.md`](../docs/supporting/network-shape/universal-approximation.md).
+notes [`depth-separation.md`](notes/supporting/network-shape/depth-separation.md) and
+[`universal-approximation.md`](notes/supporting/network-shape/universal-approximation.md).
 **You need:** chapters 3, 7 and 8.
 
 ## The idea

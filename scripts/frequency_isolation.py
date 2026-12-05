@@ -39,7 +39,7 @@ mechanism, the two should score alike.
 Caveat (11 Nov 2026): at the lengths tested the line is nearly vertical and
 about 99% of it lies outside the data box. So the comparison shows that length
 outside the data region buys nothing. It does not show that length is
-irrelevant: length inside the region is necessary (docs/RESOLUTION.md, sec. 2).
+irrelevant: length inside the region is necessary (book/notes/RESOLUTION.md, sec. 2).
 
 Result
 ------
@@ -53,7 +53,7 @@ Result
 Conclusion: the geometric claim holds and the learning claim does not. The
 squiggly curve really is closer to the data -- but only in a direction that
 the loss does not measure at the start. A shift of the input can use the
-nearness (docs/theorem/phase-matching.md); the initial loss cannot see it.
+nearness (book/notes/theorem/phase-matching.md); the initial loss cannot see it.
 
 Run:  python frequency_isolation.py
 """

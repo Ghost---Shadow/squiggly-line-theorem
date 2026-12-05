@@ -5,9 +5,9 @@
 [`Bottleneck.lean`](../lean/SquigglyLine/Supporting/NetworkShape/Bottleneck.lean),
 [`CodeLength.lean`](../lean/SquigglyLine/Supporting/NetworkShape/CodeLength.lean),
 [`Mixtures.lean`](../lean/SquigglyLine/Supporting/NetworkShape/Mixtures.lean),
-notes [`capacity.md`](../docs/supporting/network-shape/capacity.md),
-[`information-bottleneck.md`](../docs/supporting/network-shape/information-bottleneck.md) and
-[`code-length.md`](../docs/supporting/network-shape/code-length.md).
+notes [`capacity.md`](notes/supporting/network-shape/capacity.md),
+[`information-bottleneck.md`](notes/supporting/network-shape/information-bottleneck.md) and
+[`code-length.md`](notes/supporting/network-shape/code-length.md).
 **You need:** chapters 8, 9 and 14.
 
 ## The idea

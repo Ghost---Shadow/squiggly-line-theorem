@@ -1,7 +1,7 @@
 /-
 SwiGLU: a gate that multiplies, and a smooth ReLU as the gate.
 
-`docs/connections/swiglu.md` has the plain English of every proof here.
+`book/notes/connections/swiglu.md` has the plain English of every proof here.
 
 A SwiGLU feed-forward layer maps an input to a sum of units, and each unit is
 

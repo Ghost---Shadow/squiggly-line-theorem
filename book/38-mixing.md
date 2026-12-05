@@ -3,7 +3,7 @@
 **In the repository:**
 [`Mixing.lean`](../lean/SquigglyLine/Supporting/NewInputs/Mixing.lean),
 [`OnAverage.lean`](../lean/SquigglyLine/Supporting/NewInputs/OnAverage.lean),
-note [`mixing.md`](../docs/supporting/new-inputs/mixing.md).
+note [`mixing.md`](notes/supporting/new-inputs/mixing.md).
 **You need:** chapters 15, 36 and 37.
 
 ## The idea

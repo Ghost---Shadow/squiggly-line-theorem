@@ -146,7 +146,7 @@ In `SquigglyLine/Supporting/NetworkShape/`.
 
 In `SquigglyLine/Connections/`. Each file proves a small fact that this
 project shares with a famous open problem. None is a step towards solving
-one. The notes are in `docs/connections/`.
+one. The notes are in `book/notes/connections/`.
 
 | File           | Contents                                                          |
 |----------------|-------------------------------------------------------------------|

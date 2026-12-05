@@ -1,6 +1,6 @@
 /-
 Long context: putting less in, and carrying a state. The plain English is in
-`docs/connections/long-context-state.md`.
+`book/notes/connections/long-context-state.md`.
 
 * **D3.** Stored tokens with the same value can be merged into one token whose
   weight is the sum of theirs, and an attention head's output does not change

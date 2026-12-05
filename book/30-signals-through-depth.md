@@ -4,8 +4,8 @@
 [`VanishingGradients.lean`](../lean/SquigglyLine/Supporting/NetworkShape/VanishingGradients.lean),
 [`Gain.lean`](../lean/SquigglyLine/Supporting/NetworkShape/Gain.lean),
 [`Activations.lean`](../lean/SquigglyLine/Supporting/NetworkShape/Activations.lean),
-notes [`vanishing-gradients.md`](../docs/supporting/network-shape/vanishing-gradients.md) and
-[`gain.md`](../docs/supporting/network-shape/gain.md).
+notes [`vanishing-gradients.md`](notes/supporting/network-shape/vanishing-gradients.md) and
+[`gain.md`](notes/supporting/network-shape/gain.md).
 **You need:** chapters 12, 13 and 28.
 
 ## The idea

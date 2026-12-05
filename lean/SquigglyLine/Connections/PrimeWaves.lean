@@ -1,7 +1,7 @@
 /-
 Waves of the primes: a first link to the Riemann zeta function.
 
-`docs/connections/riemann-hypothesis.md` has the plain account. In short: at
+`book/notes/connections/riemann-hypothesis.md` has the plain account. In short: at
 height `height` on a vertical line, the prime `p` contributes the wave
 `cos (height * log p)` to the zeta function. Its frequency is `log p`. So
 the zeta function on a vertical line is a sum of waves, one squiggly line.

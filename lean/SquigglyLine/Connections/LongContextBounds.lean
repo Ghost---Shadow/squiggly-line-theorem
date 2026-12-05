@@ -1,6 +1,6 @@
 /-
 Long context: five bounds, with the plain English in
-`docs/connections/long-context-bounds.md`.
+`book/notes/connections/long-context-bounds.md`.
 
 * **F1.** A token repeated `copy_count` times gets, all copies together, the
   share of one copy with `log copy_count` added to its score

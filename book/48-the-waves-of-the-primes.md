@@ -2,7 +2,7 @@
 
 **In the repository:**
 [`PrimeWaves.lean`](../lean/SquigglyLine/Connections/PrimeWaves.lean),
-note [`riemann-hypothesis.md`](../docs/connections/riemann-hypothesis.md),
+note [`riemann-hypothesis.md`](notes/connections/riemann-hypothesis.md),
 notebook [`prime_clocks.ipynb`](../experiments/connections/prime_clocks.ipynb).
 **You need:** chapters 3, 4 and 6.
 

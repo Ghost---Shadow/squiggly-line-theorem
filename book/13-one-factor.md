@@ -2,7 +2,7 @@
 
 **In the repository:** the files in
 [`Supporting/Training/`](../lean/SquigglyLine/Supporting/Training), with
-notes in [`docs/supporting/training/`](../docs/supporting/training).
+notes in [`book/notes/supporting/training/`](notes/supporting/training).
 **You need:** chapter 10.
 **The proofs, one by one:** part IV, chapters 17 to 27.
 

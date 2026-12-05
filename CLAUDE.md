@@ -16,7 +16,7 @@ python scripts/find_theorem.py search --statement LipschitzWith --folder Theorem
 ```
 
 An old name from before the rename of 24 Nov 2026 finds the new one. The same index as a
-page, with a glossary of every definition, is `docs/theorem-index.md`. It is generated, and CI
+page, with a glossary of every definition, is `book/notes/theorem-index.md`. It is generated, and CI
 fails when it is out of date. After a change to a Lean file or to a book chapter, run `python
 scripts/find_theorem.py index --write` and commit the page with the change. A hook can do the
 first half: `scripts/refresh_theorem_index.py` says how to set it up. The tool does not know
@@ -26,7 +26,7 @@ Mathlib, and `--help` says what else it misses.
 
 The author's order of work (2 Dec 2026), for every item of `PROGRESS.md`:
 
-1. **Plain English.** Write the proof in plain English first, in a page under `docs/` or in the
+1. **Plain English.** Write the proof in plain English first, in a page under `book/notes/` or in the
    chapter's notes.
 2. **Lean.** Write it in Lean and make sure it compiles, with no `sorry` and only the three
    standard axioms (`scripts/print_axioms.py --check`). **Commit and push it here**, before
@@ -132,11 +132,11 @@ reached, the manager session does this, in order:
    (its Lean file already builds, or its notebook is executed and only the write-up is left), ask it to
    finish within its current step and report. If it is not close, ask it to drop its work in progress and
    stop; then stop it (`TaskStop`) and delete its unfinished, uncommitted files (never commit them).
-3. **Integrate what finished**, as usual: verify, register, regenerate `docs/axioms.txt` and the index,
+3. **Integrate what finished**, as usual: verify, register, regenerate `book/notes/axioms.txt` and the index,
    run the checks, commit.
 4. **Drop WIP commits.** If a commit labelled WIP is the last word on a file, replace it by the verified
    version or remove the unfinished file in a normal follow-up commit (no force-push, no history rewrite).
-5. **Write the pick-up list** in `docs/handoff-<date>.md` (the first one is `docs/handoff-2026-12-02.md`):
+5. **Write the pick-up list** in `book/notes/handoff-<date>.md` (the first one is `book/notes/handoff-2026-12-02.md`):
    one line per agent that was stopped (what it was doing, which items it had not finished), the items
    to tick, and what is still open. `PROGRESS.md` is edited only by the "FABLE 5.2: main" session, so the
    list says what it should tick; the unticked items stay unticked.
@@ -193,7 +193,7 @@ and still apply. They are what keeps a measured claim honest.
   confirm is not evidence. (Thresholds of regression-style assertions in notebooks are set
   from measured numbers with a stated margin, as `experiments/WRITING.md` says.)
 - **No hardcoded conclusion blocks.** Print only what the script computed. A "KEY FINDINGS"
-  block of literal text is a conclusion written before the data. See `docs/EXPERIMENT_LOG.md`.
+  block of literal text is a conclusion written before the data. See `book/notes/EXPERIMENT_LOG.md`.
 - **Report the vertical residual next to every Euclidean distance.** The loss only sees the
   vertical one.
 - **Hold amplitude fixed when varying squiggliness.** Polynomial degree and unscaled width
@@ -207,4 +207,4 @@ and still apply. They are what keeps a measured claim honest.
 
 Where the rules for the work itself are kept: `lean/STYLE.md` and `lean/PORTING.md` for the
 Lean code, `book/WRITING.md` for chapters, `experiments/WRITING.md` for notebooks and figures,
-`docs/wishlist.md` for what to prove next, and `CONTRIBUTING.md` for contributors.
+`book/notes/wishlist.md` for what to prove next, and `CONTRIBUTING.md` for contributors.

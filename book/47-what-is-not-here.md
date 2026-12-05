@@ -1,9 +1,9 @@
 # 47. What is not here
 
 **In the repository:**
-[`docs/wishlist.md`](../docs/wishlist.md),
-[`docs/insights.md`](../docs/insights.md),
-[`docs/supporting-proofs.md`](../docs/supporting-proofs.md).
+[`book/notes/wishlist.md`](notes/wishlist.md),
+[`book/notes/insights.md`](notes/insights.md),
+[`book/notes/supporting-proofs.md`](notes/supporting-proofs.md).
 **You need:** nothing, but it will mean more after the rest.
 
 A book of proofs should end by saying where the proofs stop.
@@ -57,15 +57,15 @@ travel, the kernel and the lift, folds, and averages. The rest is those
 six, applied.
 
 - **Every result, by topic and by paper:**
-  [`docs/supporting-proofs.md`](../docs/supporting-proofs.md). Pick a
+  [`book/notes/supporting-proofs.md`](notes/supporting-proofs.md). Pick a
   topic you know, read its note, then open its Lean file and read the
   statements.
 - **What the proofs have in common:**
-  [`docs/insights.md`](../docs/insights.md).
+  [`book/notes/insights.md`](notes/insights.md).
 - **What is not proved yet, and what is in the way:**
-  [`docs/wishlist.md`](../docs/wishlist.md).
+  [`book/notes/wishlist.md`](notes/wishlist.md).
 - **The full account of the experiments:**
-  [`docs/RESOLUTION.md`](../docs/RESOLUTION.md).
+  [`book/notes/RESOLUTION.md`](notes/RESOLUTION.md).
 
 Good first files to read on your own, all short:
 [`Counting.lean`](../lean/SquigglyLine/Supporting/NewInputs/Counting.lean),

@@ -2,7 +2,7 @@
 Heat and the squiggly line: what an average against a bell curve does to a
 curve.
 
-`docs/connections/heat-equation.md` has the plain English of every proof here.
+`book/notes/connections/heat-equation.md` has the plain English of every proof here.
 
 **Heat for time `time`** is the average of the curve against a bell curve of
 mean zero and variance `2 * time`:

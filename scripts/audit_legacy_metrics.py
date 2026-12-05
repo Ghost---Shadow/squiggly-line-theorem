@@ -118,6 +118,6 @@ if __name__ == "__main__":
     audit_diagonal_bug()
     print()
     print("=" * 70)
-    print("See docs/RESOLUTION.md. The corrected experiment is in")
+    print("See book/notes/RESOLUTION.md. The corrected experiment is in")
     print("scripts/frequency_isolation.py.")
     print("=" * 70)

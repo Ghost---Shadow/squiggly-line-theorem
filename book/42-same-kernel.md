@@ -2,7 +2,7 @@
 
 **In the repository:**
 [`SameKernel.lean`](../lean/SquigglyLine/Supporting/NewInputs/SameKernel.lean),
-note [`same-kernel.md`](../docs/supporting/new-inputs/same-kernel.md).
+note [`same-kernel.md`](notes/supporting/new-inputs/same-kernel.md).
 **You need:** chapters 9, 10 and 16.
 
 ## The idea

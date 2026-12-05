@@ -1,8 +1,8 @@
 """Print the axioms that every theorem of the Lean library depends on.
 
     python scripts/print_axioms.py              # print the table
-    python scripts/print_axioms.py --write      # rewrite docs/axioms.txt
-    python scripts/print_axioms.py --check      # fail if docs/axioms.txt is stale,
+    python scripts/print_axioms.py --write      # rewrite book/notes/axioms.txt
+    python scripts/print_axioms.py --check      # fail if book/notes/axioms.txt is stale,
                                                 # or if a theorem uses an axiom outside
                                                 # the three standard ones, or sorryAx
 
@@ -45,7 +45,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 LEAN_DIR = ROOT / "lean"
-OUTPUT = ROOT / "docs" / "axioms.txt"
+OUTPUT = ROOT / "book" / "notes" / "axioms.txt"
 STANDARD = {"propext", "Classical.choice", "Quot.sound"}
 START = "AXIOMS-BEGIN"
 END = "AXIOMS-END"
@@ -157,7 +157,7 @@ def render(rows: list[str]) -> str:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--write", action="store_true", help="rewrite docs/axioms.txt")
+    parser.add_argument("--write", action="store_true", help="rewrite book/notes/axioms.txt")
     parser.add_argument("--check", action="store_true", help="fail if the file is stale or an axiom is not standard")
     args = parser.parse_args()
     rows = run_lean()
@@ -206,7 +206,7 @@ def main() -> int:
     if args.check:
         current = OUTPUT.read_text(encoding="utf-8").replace("\r\n", "\n") if OUTPUT.exists() else ""
         if current != text:
-            print("docs/axioms.txt is out of date: run `python scripts/print_axioms.py --write`", file=sys.stderr)
+            print("book/notes/axioms.txt is out of date: run `python scripts/print_axioms.py --write`", file=sys.stderr)
             return 1
     return 1 if bad and args.check else 0
 

@@ -1,10 +1,10 @@
-"""Check what docs/ and the README say about the Lean sources.
+"""Check what book/notes/ and the README say about the Lean sources.
 
     python scripts/check_docs_lean.py                 # every file
-    python scripts/check_docs_lean.py docs/networks   # only files under a path
+    python scripts/check_docs_lean.py book/notes/networks   # only files under a path
 
 The checks are the ones book/tools/check_book.py applies to the chapters of
-the book, here applied to docs/**/*.md and README.md:
+the book, here applied to book/notes/**/*.md and README.md:
 
 1. every line inside a ```lean block is a whole line of some Lean file;
 2. every name in backticks that looks like a Lean name (it has an
@@ -32,7 +32,7 @@ spec.loader.exec_module(check_book)
 def main():
     sys.stdout.reconfigure(encoding="utf-8")  # a Windows console may not be UTF-8
     wanted = [(ROOT / argument).resolve() for argument in sys.argv[1:]]
-    files = sorted((ROOT / "docs").rglob("*.md")) + [ROOT / "README.md"]
+    files = sorted((ROOT / "book" / "notes").rglob("*.md")) + [ROOT / "README.md"]
     if wanted:
         files = [
             path for path in files

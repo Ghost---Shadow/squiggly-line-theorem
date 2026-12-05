@@ -3,9 +3,9 @@
 **In the repository:**
 [`LongContext.lean`](../lean/SquigglyLine/Connections/LongContext.lean),
 [`LongContextState.lean`](../lean/SquigglyLine/Connections/LongContextState.lean),
-notes [`long-context.md`](../docs/connections/long-context.md),
-[`long-context-state.md`](../docs/connections/long-context-state.md) and
-[`long-context-sources.md`](../docs/connections/long-context-sources.md),
+notes [`long-context.md`](notes/connections/long-context.md),
+[`long-context-state.md`](notes/connections/long-context-state.md) and
+[`long-context-sources.md`](notes/connections/long-context-sources.md),
 notebook [`long_context.ipynb`](../experiments/connections/long_context.ipynb).
 **You need:** chapters 15, 34 and 36, and chapter 37 for the last remark of
 "What it explains".

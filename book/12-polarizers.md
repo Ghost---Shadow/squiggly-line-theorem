@@ -5,9 +5,9 @@
 [`ThreePolarizers.lean`](../lean/SquigglyLine/Networks/ThreePolarizers.lean),
 [`MarkovChains.lean`](../lean/SquigglyLine/Networks/MarkovChains.lean),
 [`RubberDisc.lean`](../lean/SquigglyLine/Networks/RubberDisc.lean),
-notes [`three-polarizers.md`](../docs/networks/three-polarizers.md) and
-[`wind-tunnel-and-polarizers.md`](../docs/networks/wind-tunnel-and-polarizers.md) and
-[`rubber-disc-plate.md`](../docs/networks/rubber-disc-plate.md).
+notes [`three-polarizers.md`](notes/networks/three-polarizers.md) and
+[`wind-tunnel-and-polarizers.md`](notes/networks/wind-tunnel-and-polarizers.md) and
+[`rubber-disc-plate.md`](notes/networks/rubber-disc-plate.md).
 **You need:** chapter 8. This chapter is a picture, and nothing in Part
 III depends on its proofs.
 
@@ -138,7 +138,7 @@ is a weight, and the weights can be trained: write the plates and the travel
 of the light as a program, and run gradient descent on the angles.
 
 This was done in a simulation
-([`docs/networks/polarizer-classifier.md`](../docs/networks/polarizer-classifier.md)).
+([`book/notes/networks/polarizer-classifier.md`](notes/networks/polarizer-classifier.md)).
 A handwritten digit is the shape of the light. Behind the plates the light
 travels to a screen with ten marks, and the brightest mark is the answer.
 **Measured**, on the 10,000 MNIST test digits, mean of three runs:

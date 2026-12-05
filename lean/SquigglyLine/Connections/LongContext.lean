@@ -13,7 +13,7 @@ Long context: two bounds that need no new model.
   `causal_attention_layer_is_causal`, `a_stack_of_causal_layers_is_causal`,
   `stored_outputs_stay_right_when_tokens_are_added`.
 
-The plain English is in `docs/connections/long-context.md`.
+The plain English is in `book/notes/connections/long-context.md`.
 
 | Name                     | Meaning                                    |
 |--------------------------|--------------------------------------------|

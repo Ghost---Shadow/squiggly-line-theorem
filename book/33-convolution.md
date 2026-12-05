@@ -2,7 +2,7 @@
 
 **In the repository:**
 [`Convolution.lean`](../lean/SquigglyLine/Supporting/NetworkShape/Convolution.lean),
-note [`convolution.md`](../docs/supporting/network-shape/convolution.md).
+note [`convolution.md`](notes/supporting/network-shape/convolution.md).
 **You need:** chapters 3, 7 and 14.
 
 ## The idea

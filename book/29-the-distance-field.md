@@ -3,7 +3,7 @@
 **In the repository:**
 [`SignedDistance.lean`](../lean/SquigglyLine/Supporting/NetworkShape/SignedDistance.lean),
 [`Eikonal.lean`](../lean/SquigglyLine/Supporting/NetworkShape/Eikonal.lean),
-note [`signed-distance.md`](../docs/supporting/network-shape/signed-distance.md).
+note [`signed-distance.md`](notes/supporting/network-shape/signed-distance.md).
 **You need:** chapters 1, 3 and 14.
 
 ## The idea

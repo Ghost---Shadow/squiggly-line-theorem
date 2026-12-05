@@ -2,7 +2,7 @@
 
 **In the repository:**
 [`Perceptron.lean`](../lean/SquigglyLine/Supporting/Training/Perceptron.lean),
-note [`perceptron.md`](../docs/supporting/training/perceptron.md).
+note [`perceptron.md`](notes/supporting/training/perceptron.md).
 **You need:** chapters 3, 4, 8 and 11.
 
 ## The idea

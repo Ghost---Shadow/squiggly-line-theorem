@@ -3,8 +3,8 @@
 **In the repository:**
 [`ModeConnectivity.lean`](../lean/SquigglyLine/Supporting/NetworkShape/ModeConnectivity.lean),
 [`NeuralCollapse.lean`](../lean/SquigglyLine/Supporting/NetworkShape/NeuralCollapse.lean),
-notes [`mode-connectivity.md`](../docs/supporting/network-shape/mode-connectivity.md) and
-[`neural-collapse.md`](../docs/supporting/network-shape/neural-collapse.md).
+notes [`mode-connectivity.md`](notes/supporting/network-shape/mode-connectivity.md) and
+[`neural-collapse.md`](notes/supporting/network-shape/neural-collapse.md).
 **You need:** chapters 9, 10 and 14.
 
 ## The idea

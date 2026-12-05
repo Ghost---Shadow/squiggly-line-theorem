@@ -2,7 +2,7 @@
 
 **In the repository:**
 [`Neighbours.lean`](../lean/SquigglyLine/Supporting/NewInputs/Neighbours.lean),
-note [`neighbours.md`](../docs/supporting/new-inputs/neighbours.md).
+note [`neighbours.md`](notes/supporting/new-inputs/neighbours.md).
 **You need:** chapters 3, 4, 15 and 37.
 
 ## The idea

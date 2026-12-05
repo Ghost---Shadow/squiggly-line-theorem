@@ -6,7 +6,7 @@
 [`RadialBasis.lean`](../lean/SquigglyLine/Networks/RadialBasis.lean),
 [`RandomFourier.lean`](../lean/SquigglyLine/Networks/RandomFourier.lean),
 [`Positions.lean`](../lean/SquigglyLine/Networks/Positions.lean),
-note [`kernel-trick.md`](../docs/networks/kernel-trick.md).
+note [`kernel-trick.md`](notes/networks/kernel-trick.md).
 **You need:** chapters 3, 7 and 10.
 
 ## The idea

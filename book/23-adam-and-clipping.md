@@ -3,7 +3,7 @@
 **In the repository:**
 [`StepRules.lean`](../lean/SquigglyLine/Supporting/Training/StepRules.lean),
 [`AdamW.lean`](../lean/SquigglyLine/Supporting/Training/AdamW.lean),
-note [`step-rules.md`](../docs/supporting/training/step-rules.md).
+note [`step-rules.md`](notes/supporting/training/step-rules.md).
 **You need:** chapters 9, 10, 18 and 20.
 
 ## The idea

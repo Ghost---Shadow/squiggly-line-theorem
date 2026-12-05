@@ -2,7 +2,7 @@
 
 **In the repository:**
 [`Compression.lean`](../lean/SquigglyLine/Theorem/Compression.lean),
-note [`general-theorem.md`](../docs/theorem/general-theorem.md).
+note [`general-theorem.md`](notes/theorem/general-theorem.md).
 **You need:** chapter 6.
 
 ## The idea

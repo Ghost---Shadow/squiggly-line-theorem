@@ -1,4 +1,4 @@
-"""Claude Code hook: keep docs/theorem-index.md up to date.
+"""Claude Code hook: keep book/notes/theorem-index.md up to date.
 
 The page is made by `python scripts/find_theorem.py index --write` from the
 Lean sources and from the book chapters that mention each name. CI fails when
@@ -28,7 +28,7 @@ import sys
 from pathlib import Path
 
 REPOSITORY = Path(__file__).resolve().parent.parent
-PAGE = REPOSITORY / "docs" / "theorem-index.md"
+PAGE = REPOSITORY / "book" / "notes" / "theorem-index.md"
 TOOL = REPOSITORY / "scripts" / "find_theorem.py"
 
 
@@ -72,7 +72,7 @@ def main() -> None:
     if not newer_sources:
         return
     if rewrite_page():
-        message = ("docs/theorem-index.md was rewritten by a hook, because a Lean file or a "
+        message = ("book/notes/theorem-index.md was rewritten by a hook, because a Lean file or a "
                    "book chapter changed. Commit it together with that change.")
         print(json.dumps({"hookSpecificOutput": {"hookEventName": "PostToolUse",
                                                  "additionalContext": message}}))

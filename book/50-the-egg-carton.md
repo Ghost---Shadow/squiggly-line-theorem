@@ -2,7 +2,7 @@
 
 **In the repository:**
 [`EggCarton.lean`](../lean/SquigglyLine/Theorem/EggCarton.lean),
-note [`egg-carton.md`](../docs/connections/egg-carton.md),
+note [`egg-carton.md`](notes/connections/egg-carton.md),
 notebook [`egg_carton.ipynb`](../experiments/connections/egg_carton.ipynb).
 **You need:** chapters 3, 4, 6 and 7.
 

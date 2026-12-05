@@ -39,7 +39,7 @@ from pathlib import Path
 REPOSITORY = Path(__file__).resolve().parent.parent
 README = REPOSITORY / "README.md"
 CHECKLIST = REPOSITORY / "PROGRESS.md"
-CHART = REPOSITORY / "docs" / "burndown.svg"
+CHART = REPOSITORY / "book" / "notes" / "burndown.svg"
 BAR_CELLS = 20
 WORKING_DAYS_PER_WEEK = 1  # the project is worked on one day a week
 # Dates of sessions outside the working day, named as overtime by the author.
@@ -302,7 +302,7 @@ def draw_chart_block(points: list[Point]) -> str:
             )
     return (
         "![Burn-down chart: items still to do against the date, with the "
-        "straight line to zero](docs/burndown.svg)\n\n"
+        "straight line to zero](book/notes/burndown.svg)\n\n"
         f"{verdict} As of {as_of:%Y-%m-%d}. The blue line is read from git "
         f"(every commit that changed this list); the dashed line is the "
         f"straight line to zero at that pace. When items are added to the "

@@ -4,8 +4,8 @@
 [`Reparam.lean`](../lean/SquigglyLine/Supporting/Training/Reparam.lean),
 [`Symmetry.lean`](../lean/SquigglyLine/Supporting/Training/Symmetry.lean),
 [`RmsNorm.lean`](../lean/SquigglyLine/Supporting/NetworkShape/RmsNorm.lean),
-notes [`flat-minima.md`](../docs/supporting/training/flat-minima.md) and
-[`symmetry.md`](../docs/supporting/training/symmetry.md).
+notes [`flat-minima.md`](notes/supporting/training/flat-minima.md) and
+[`symmetry.md`](notes/supporting/training/symmetry.md).
 **You need:** chapters 9, 10 and 13.
 
 ## The idea

@@ -3,9 +3,9 @@
 **In the repository:**
 [`LongContextBounds.lean`](../lean/SquigglyLine/Connections/LongContextBounds.lean),
 [`LongContextState.lean`](../lean/SquigglyLine/Connections/LongContextState.lean),
-notes [`long-context-bounds.md`](../docs/connections/long-context-bounds.md) and
-[`long-context-state.md`](../docs/connections/long-context-state.md),
-source check [`long-context-sources.md`](../docs/connections/long-context-sources.md),
+notes [`long-context-bounds.md`](notes/connections/long-context-bounds.md) and
+[`long-context-state.md`](notes/connections/long-context-state.md),
+source check [`long-context-sources.md`](notes/connections/long-context-sources.md),
 notebook [`long_context.ipynb`](../experiments/connections/long_context.ipynb).
 **You need:** chapters 36 and 49, and chapter 56 for the last statement.
 

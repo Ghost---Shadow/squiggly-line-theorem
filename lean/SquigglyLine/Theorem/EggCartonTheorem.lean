@@ -25,7 +25,7 @@ terms of opposite sign cancel), and the theorem does not apply.
 
 The proof is four calls, one per claim, to lemmas of `EggCarton.lean`,
 `Oscillation.lean` and `Marginal.lean`. The plain English is in
-`docs/connections/egg-carton.md`.
+`book/notes/connections/egg-carton.md`.
 
 | Name                          | Meaning                                    |
 |-------------------------------|--------------------------------------------|

@@ -6,7 +6,7 @@
 
 Each line of the mapping is `old_name new_name`. A name is replaced only where
 it stands as a whole name: not inside a longer name. The files touched are the
-Lean sources, the Markdown of the book (not its proposals), docs/, the README,
+Lean sources, the Markdown of the book (not its proposals), book/notes/, the README,
 the paper (where an underscore is written `\\_`), and the notebooks and scripts
 of experiments/.
 
@@ -43,7 +43,7 @@ def list_files():
             files.append(path)
     files += [path for path in (ROOT / "lean").glob("*.md")]
     files += [path for path in (ROOT / "book").glob("*.md")]
-    files += list((ROOT / "docs").rglob("*.md"))
+    files += list((ROOT / "book" / "notes").rglob("*.md"))
     files += [ROOT / "README.md", ROOT / "CONTRIBUTING.md"]
     files += list((ROOT / "paper").rglob("*.tex"))
     files += list((ROOT / "experiments").rglob("*.ipynb"))

@@ -26,47 +26,47 @@ A PDF is attached to every
 
 **What it connects to.** The tools behind the theorem also give short,
 machine-checked statements about well-known puzzles of deep learning:
-[double descent](docs/networks/double-descent.md),
-[lottery tickets](docs/supporting/new-inputs/lottery-ticket.md),
-[adversarial examples and the dimpled manifold](docs/supporting/new-inputs/dimpled-manifold.md),
-[benign overfitting](docs/supporting/new-inputs/benign-overfitting.md),
-[spectral bias, early stopping and grokking](docs/supporting/training/spectral-bias.md),
-[the edge of stability](docs/supporting/training/edge-of-stability.md),
-[flat minima](docs/supporting/training/flat-minima.md),
-[catastrophic forgetting](docs/supporting/new-inputs/forgetting.md),
-[mode connectivity](docs/supporting/network-shape/mode-connectivity.md),
-[neural collapse](docs/supporting/network-shape/neural-collapse.md),
-[the information bottleneck](docs/supporting/network-shape/information-bottleneck.md),
-[the platonic representation hypothesis](docs/supporting/new-inputs/same-kernel.md),
-[depth separation](docs/supporting/network-shape/depth-separation.md),
-[universal approximation](docs/supporting/network-shape/universal-approximation.md),
-[vanishing and exploding gradients](docs/supporting/network-shape/vanishing-gradients.md),
-[skip connections and normalisation](docs/supporting/network-shape/skip-and-norm.md),
-[weight decay](docs/supporting/training/weight-decay.md),
-[bias and variance](docs/supporting/new-inputs/bias-variance.md),
-[the linear scaling rule for batch size](docs/supporting/training/batch-size.md),
-[storage capacity](docs/supporting/network-shape/capacity.md),
-[compression and code length](docs/supporting/network-shape/code-length.md),
-[the Chinchilla scaling rule](docs/supporting/training/compute-budget.md),
-[softmax and cross-entropy](docs/supporting/training/cross-entropy.md),
-[the GAN game](docs/supporting/training/gan-game.md),
-[dropout](docs/supporting/training/dropout.md),
-[attention and in-context learning](docs/supporting/network-shape/attention.md),
-[signed distance functions](docs/supporting/network-shape/signed-distance.md),
-[the kernel trick](docs/networks/kernel-trick.md),
-[Fourier features and position signals](docs/networks/fourier-lift.md),
-[position embeddings](docs/networks/position-embeddings.md),
-[convolution](docs/supporting/network-shape/convolution.md),
-[nearest neighbours, k-means and contrastive learning](docs/supporting/new-inputs/neighbours.md),
-[graph networks, diffusion schedules and guidance](docs/supporting/new-inputs/mixing.md),
-[why image models miscount](docs/supporting/new-inputs/counting.md),
-[radial basis functions](docs/networks/radial-basis.md),
-[the perceptron, XOR and no free lunch](docs/supporting/training/perceptron.md),
-[adversarial examples and temperature](docs/supporting/network-shape/network-slope.md),
-[ensembles and diffusion](docs/supporting/new-inputs/averaging.md),
-[normalisation](docs/supporting/training/symmetry.md),
-[Adam, clipping and low-rank training](docs/supporting/training/step-rules.md), and
-[He initialisation](docs/supporting/network-shape/gain.md).
+[double descent](book/notes/networks/double-descent.md),
+[lottery tickets](book/notes/supporting/new-inputs/lottery-ticket.md),
+[adversarial examples and the dimpled manifold](book/notes/supporting/new-inputs/dimpled-manifold.md),
+[benign overfitting](book/notes/supporting/new-inputs/benign-overfitting.md),
+[spectral bias, early stopping and grokking](book/notes/supporting/training/spectral-bias.md),
+[the edge of stability](book/notes/supporting/training/edge-of-stability.md),
+[flat minima](book/notes/supporting/training/flat-minima.md),
+[catastrophic forgetting](book/notes/supporting/new-inputs/forgetting.md),
+[mode connectivity](book/notes/supporting/network-shape/mode-connectivity.md),
+[neural collapse](book/notes/supporting/network-shape/neural-collapse.md),
+[the information bottleneck](book/notes/supporting/network-shape/information-bottleneck.md),
+[the platonic representation hypothesis](book/notes/supporting/new-inputs/same-kernel.md),
+[depth separation](book/notes/supporting/network-shape/depth-separation.md),
+[universal approximation](book/notes/supporting/network-shape/universal-approximation.md),
+[vanishing and exploding gradients](book/notes/supporting/network-shape/vanishing-gradients.md),
+[skip connections and normalisation](book/notes/supporting/network-shape/skip-and-norm.md),
+[weight decay](book/notes/supporting/training/weight-decay.md),
+[bias and variance](book/notes/supporting/new-inputs/bias-variance.md),
+[the linear scaling rule for batch size](book/notes/supporting/training/batch-size.md),
+[storage capacity](book/notes/supporting/network-shape/capacity.md),
+[compression and code length](book/notes/supporting/network-shape/code-length.md),
+[the Chinchilla scaling rule](book/notes/supporting/training/compute-budget.md),
+[softmax and cross-entropy](book/notes/supporting/training/cross-entropy.md),
+[the GAN game](book/notes/supporting/training/gan-game.md),
+[dropout](book/notes/supporting/training/dropout.md),
+[attention and in-context learning](book/notes/supporting/network-shape/attention.md),
+[signed distance functions](book/notes/supporting/network-shape/signed-distance.md),
+[the kernel trick](book/notes/networks/kernel-trick.md),
+[Fourier features and position signals](book/notes/networks/fourier-lift.md),
+[position embeddings](book/notes/networks/position-embeddings.md),
+[convolution](book/notes/supporting/network-shape/convolution.md),
+[nearest neighbours, k-means and contrastive learning](book/notes/supporting/new-inputs/neighbours.md),
+[graph networks, diffusion schedules and guidance](book/notes/supporting/new-inputs/mixing.md),
+[why image models miscount](book/notes/supporting/new-inputs/counting.md),
+[radial basis functions](book/notes/networks/radial-basis.md),
+[the perceptron, XOR and no free lunch](book/notes/supporting/training/perceptron.md),
+[adversarial examples and temperature](book/notes/supporting/network-shape/network-slope.md),
+[ensembles and diffusion](book/notes/supporting/new-inputs/averaging.md),
+[normalisation](book/notes/supporting/training/symmetry.md),
+[Adam, clipping and low-rank training](book/notes/supporting/training/step-rules.md), and
+[He initialisation](book/notes/supporting/network-shape/gain.md).
 Each is proved for a simplified model, most often a fixed kernel (the
 lazy-training, or neural tangent kernel, regime), and none is needed for the
 theorem. They are collected under [supporting material](#8-supporting-material).
@@ -76,8 +76,8 @@ theorem. They are collected under [supporting material](#8-supporting-material).
 - Paper (draft of 11 Nov 2026): [`paper/main.pdf`](paper/main.pdf)
 - Write-up: [ad-absurdum.me/blog/squiggly-line-conjecture](https://ad-absurdum.me/blog/squiggly-line-conjecture)
 - Slides: [Google Slides](https://docs.google.com/presentation/d/1xFoVq8pzuHHCICbLZh_NTZbHF80gQJMp8VbFF8Pzskc/edit?usp=sharing)
-- Findings in full: [`docs/RESOLUTION.md`](docs/RESOLUTION.md)
-- What the proofs have in common: [`docs/insights.md`](docs/insights.md)
+- Findings in full: [`book/notes/RESOLUTION.md`](book/notes/RESOLUTION.md)
+- What the proofs have in common: [`book/notes/insights.md`](book/notes/insights.md)
 
 > **Looking for an arXiv endorsement.** I would like to post the paper on arXiv
 > and I am not affiliated with an institution, so I need an endorsement for
@@ -213,23 +213,23 @@ point to.
 |---|---|---|
 | The loss at step zero is a sanity check and tells you nothing else. | The expected loss at the start depends only on the outputs one input at a time. It cannot see structure. | [section 3](#3-why-it-is-true) |
 | Bigger models are easier to train. | The loss at the start is the same, but the nearest fit is closer, by `‖residual‖ / √c`. | [section 5](#5-where-the-idea-is-right) |
-| Do not size the model to just fit the data. Go much bigger. | The distance to a fit is largest with just enough parameters, and so is the test error. | [double descent](docs/networks/double-descent.md) |
-| Fitting noisy labels exactly is often harmless in a big model. | Spare features take over the noise and cap what it does to new inputs. | [benign overfitting](docs/supporting/new-inputs/benign-overfitting.md) |
-| Go deeper, not only wider. | A layer can double the turns of the curve. A neuron in one hidden layer adds one. | [depth separation](docs/supporting/network-shape/depth-separation.md) |
-| Deep networks need skip connections and normalisation. | A skip keeps any layer from dimming or blocking the signal. A normalisation restores its strength. | [skip and norm](docs/supporting/network-shape/skip-and-norm.md) |
-| Change things gradually: warm up, small steps, easy examples first. | If a step's cost goes as the square of its size, `N` small steps cost `1 / N` of one big one. | [small steps](docs/supporting/training/small-steps.md) |
-| Weight decay, early stopping and a bigger model all fight overfitting. | All three add a floor to the strength of every direction. Stopping after `t` steps cuts at least as hard as weight decay `1 / (step size × t)`. | [weight decay](docs/supporting/training/weight-decay.md) |
-| Regularise more and you underfit, less and you overfit. | Expected squared error is bias² plus variance. Raising the floor raises the first and lowers the second. | [bias and variance](docs/supporting/new-inputs/bias-variance.md) |
-| With a compute budget and data to spare, grow the model and the data together. | If the loss above its floor is `A / parameters + B / data`, the best split of a fixed budget has the two terms equal. | [compute budget](docs/supporting/training/compute-budget.md) |
-| Double the batch size, double the learning rate. | Two small steps equal one big step up to a term of order `step size²`. | [batch size](docs/supporting/training/batch-size.md) |
-| Start the weights so the signal keeps its size from layer to layer. | A per-layer gain below one dies with depth and above one blows up, and the gradient follows the signal. | [vanishing gradients](docs/supporting/network-shape/vanishing-gradients.md) |
-| There is a largest learning rate, and sharper loss means a smaller one. | A direction is stable exactly when the step size is below `2 / sharpness`. | [edge of stability](docs/supporting/training/edge-of-stability.md) |
-| Networks learn the coarse pattern first. Stopping early keeps out noise. | Each direction is learned on its own clock, `1 / (step size × strength)`, strong ones first. | [spectral bias](docs/supporting/training/spectral-bias.md) |
-| Flat minima are good, but sharpness numbers are slippery. | Rescaling the weights changes the flatness and not the model. Flatter always means farther. | [flat minima](docs/supporting/training/flat-minima.md) |
-| Most weights can be pruned. | Pruning costs nothing along directions where the dropped weights had no strength. | [lottery tickets](docs/supporting/new-inputs/lottery-ticket.md) |
-| Fine-tune gently, or the model forgets. | What is forgotten is at most the distance moved, and it goes through inputs the model treats as alike. | [forgetting](docs/supporting/new-inputs/forgetting.md) |
-| Tiny changes to an input can fool a model, and robustness costs accuracy. | Nearness to the data is bought with slope and with nothing else. | [section 3](#3-why-it-is-true), [dimpled manifold](docs/supporting/new-inputs/dimpled-manifold.md) |
-| Well-trained models of different designs end up alike. | Two models with the same kernel make the same predictions at every step, whatever their weights. | [same kernel](docs/supporting/new-inputs/same-kernel.md) |
+| Do not size the model to just fit the data. Go much bigger. | The distance to a fit is largest with just enough parameters, and so is the test error. | [double descent](book/notes/networks/double-descent.md) |
+| Fitting noisy labels exactly is often harmless in a big model. | Spare features take over the noise and cap what it does to new inputs. | [benign overfitting](book/notes/supporting/new-inputs/benign-overfitting.md) |
+| Go deeper, not only wider. | A layer can double the turns of the curve. A neuron in one hidden layer adds one. | [depth separation](book/notes/supporting/network-shape/depth-separation.md) |
+| Deep networks need skip connections and normalisation. | A skip keeps any layer from dimming or blocking the signal. A normalisation restores its strength. | [skip and norm](book/notes/supporting/network-shape/skip-and-norm.md) |
+| Change things gradually: warm up, small steps, easy examples first. | If a step's cost goes as the square of its size, `N` small steps cost `1 / N` of one big one. | [small steps](book/notes/supporting/training/small-steps.md) |
+| Weight decay, early stopping and a bigger model all fight overfitting. | All three add a floor to the strength of every direction. Stopping after `t` steps cuts at least as hard as weight decay `1 / (step size × t)`. | [weight decay](book/notes/supporting/training/weight-decay.md) |
+| Regularise more and you underfit, less and you overfit. | Expected squared error is bias² plus variance. Raising the floor raises the first and lowers the second. | [bias and variance](book/notes/supporting/new-inputs/bias-variance.md) |
+| With a compute budget and data to spare, grow the model and the data together. | If the loss above its floor is `A / parameters + B / data`, the best split of a fixed budget has the two terms equal. | [compute budget](book/notes/supporting/training/compute-budget.md) |
+| Double the batch size, double the learning rate. | Two small steps equal one big step up to a term of order `step size²`. | [batch size](book/notes/supporting/training/batch-size.md) |
+| Start the weights so the signal keeps its size from layer to layer. | A per-layer gain below one dies with depth and above one blows up, and the gradient follows the signal. | [vanishing gradients](book/notes/supporting/network-shape/vanishing-gradients.md) |
+| There is a largest learning rate, and sharper loss means a smaller one. | A direction is stable exactly when the step size is below `2 / sharpness`. | [edge of stability](book/notes/supporting/training/edge-of-stability.md) |
+| Networks learn the coarse pattern first. Stopping early keeps out noise. | Each direction is learned on its own clock, `1 / (step size × strength)`, strong ones first. | [spectral bias](book/notes/supporting/training/spectral-bias.md) |
+| Flat minima are good, but sharpness numbers are slippery. | Rescaling the weights changes the flatness and not the model. Flatter always means farther. | [flat minima](book/notes/supporting/training/flat-minima.md) |
+| Most weights can be pruned. | Pruning costs nothing along directions where the dropped weights had no strength. | [lottery tickets](book/notes/supporting/new-inputs/lottery-ticket.md) |
+| Fine-tune gently, or the model forgets. | What is forgotten is at most the distance moved, and it goes through inputs the model treats as alike. | [forgetting](book/notes/supporting/new-inputs/forgetting.md) |
+| Tiny changes to an input can fool a model, and robustness costs accuracy. | Nearness to the data is bought with slope and with nothing else. | [section 3](#3-why-it-is-true), [dimpled manifold](book/notes/supporting/new-inputs/dimpled-manifold.md) |
+| Well-trained models of different designs end up alike. | Two models with the same kernel make the same predictions at every step, whatever their weights. | [same kernel](book/notes/supporting/new-inputs/same-kernel.md) |
 
 **How far to trust it.** Each proof is for a simplified model, most often one
 whose features do not change during training. So it confirms the direction of
@@ -251,10 +251,10 @@ least
 trainable parameters, or keep weight decay on and stop worrying. The peak
 sits where the model can just barely fit its training labels. That takes one
 parameter for each number to be fitted (**proved** for a model linear in its
-weights: [capacity](docs/supporting/network-shape/capacity.md)), and a sample with `k` classes has
+weights: [capacity](book/notes/supporting/network-shape/capacity.md)), and a sample with `k` classes has
 `k − 1` free numbers. The factor of 3 comes from one experiment here: with 20
 points the error was still bad at 1.65 times the threshold and had settled by
-3.25 times ([double descent](docs/networks/double-descent.md)). So the rule is a
+3.25 times ([double descent](book/notes/networks/double-descent.md)). So the rule is a
 guide and not a theorem. It counts samples, not megabytes. With clean labels
 the peak is small anyway, and the rule matters most when the labels are
 noisy. It applies to the part of the model you train: a single layer on top
@@ -262,7 +262,7 @@ of a frozen network has only that layer's parameters.
 
 This rule is for a fixed set of data. If you can always get more data and
 are limited by compute, the rule is different: grow the model and the data
-together ([compute budget](docs/supporting/training/compute-budget.md)). The two rules agree in
+together ([compute budget](book/notes/supporting/training/compute-budget.md)). The two rules agree in
 staying away from the peak, one from above and one from below.
 
 ### If you study learning
@@ -293,12 +293,12 @@ staying away from the peak, one from above and one from below.
   in its weights: that is where the nearest fit is farthest away, exactly
   `‖residual‖ / √λ` along a direction of strength `λ`.
 - For a fixed kernel, several separate observations come from one factor,
-  `1 − ηλ` per step: [spectral bias](docs/supporting/training/spectral-bias.md), the threshold
-  `2 / η` at the [edge of stability](docs/supporting/training/edge-of-stability.md), and the long
+  `1 − ηλ` per step: [spectral bias](book/notes/supporting/training/spectral-bias.md), the threshold
+  `2 / η` at the [edge of stability](book/notes/supporting/training/edge-of-stability.md), and the long
   wait before a weak direction is learned.
 - For a fixed kernel, kernels add when features are put side by side, which
-  gives what [pruning](docs/supporting/new-inputs/lottery-ticket.md) costs and when
-  [overfitting is harmless](docs/supporting/new-inputs/benign-overfitting.md).
+  gives what [pruning](book/notes/supporting/new-inputs/lottery-ticket.md) costs and when
+  [overfitting is harmless](book/notes/supporting/new-inputs/benign-overfitting.md).
 
 **What is not settled.** Every one of these for a network whose kernel moves
 during training, and the size of `ρ` for random weights. See
@@ -340,8 +340,8 @@ This is `squiggly_line_theorem_general` in
 [`lean/SquigglyLine/Theorem/Compression.lean`](lean/SquigglyLine/Theorem/Compression.lean). A
 sine with a random phase is the standard example (`squiggly_line_theorem`, with
 `ρ / w = π / w`). Plain-language accounts:
-[`docs/theorem/general-theorem.md`](docs/theorem/general-theorem.md) and
-[`docs/theorem/phase-matching.md`](docs/theorem/phase-matching.md).
+[`book/notes/theorem/general-theorem.md`](book/notes/theorem/general-theorem.md) and
+[`book/notes/theorem/phase-matching.md`](book/notes/theorem/phase-matching.md).
 
 ## 3. Why it is true
 
@@ -385,10 +385,10 @@ weights does not buy it: the loss at the start is the same at every width,
 and the curve is no longer (see [the evidence](#6-the-evidence)).
 
 What is still open is how squiggly a network with **random** weights is as it
-grows. [`docs/wishlist.md`](docs/wishlist.md#open-problems) says what that reduces
+grows. [`book/notes/wishlist.md`](book/notes/wishlist.md#open-problems) says what that reduces
 to. The pictures used for networks, a wind tunnel and a stack of polarizers,
-are in [`docs/networks/wind-tunnel-and-polarizers.md`](docs/networks/wind-tunnel-and-polarizers.md)
-and [`docs/networks/three-polarizers.md`](docs/networks/three-polarizers.md).
+are in [`book/notes/networks/wind-tunnel-and-polarizers.md`](book/notes/networks/wind-tunnel-and-polarizers.md)
+and [`book/notes/networks/three-polarizers.md`](book/notes/networks/three-polarizers.md).
 
 ## 5. Where the idea is right
 
@@ -445,8 +445,8 @@ strength `λ`, no fit exists if `λ = 0`, and the travel is exactly the size of
 that part divided by `√λ` if `λ > 0` ([`DoubleDescent.lean`](lean/SquigglyLine/Networks/DoubleDescent.lean)). Unable to fit the
 noise is safe, barely able is the worst case, and easily able is safe again.
 That the test error peaks there is measured, not proved. More in
-[`docs/networks/fourier-parameters.md`](docs/networks/fourier-parameters.md) and
-[`docs/networks/double-descent.md`](docs/networks/double-descent.md).
+[`book/notes/networks/fourier-parameters.md`](book/notes/networks/fourier-parameters.md) and
+[`book/notes/networks/double-descent.md`](book/notes/networks/double-descent.md).
 
 ## 6. The evidence
 
@@ -469,7 +469,7 @@ move. The distance stops falling at 0.0169 only because this sine sweeps the
 band `|y| ≤ 0.816` and some points lie outside it. With an amplitude that
 covers the data there is no floor, and the distance follows
 `0.2974 / frequency` ([`experiments/scripts_moved/saturation_scaling.ipynb`](experiments/scripts_moved/saturation_scaling.ipynb);
-the constant is `(2 − 8/π²) / 4`, derived in `docs/RESOLUTION.md` §6).
+the constant is `(2 − 8/π²) / 4`, derived in `book/notes/RESOLUTION.md` §6).
 
 ![Nearest-point distance against frequency for two amplitudes. With the narrow band the curve levels off at the floor. With the band that covers the data it keeps falling along the closed form.](graphs/readme_floor.png)
 
@@ -499,7 +499,7 @@ to 5.1 from 1 to 16 layers;
 
 [`lean/`](lean) is a Lean 4 project on Mathlib. There is no `sorry`, and each
 theorem depends only on Lean's three standard axioms. The files are in one
-folder for each group below, and the notes in [`docs/`](docs) are grouped the
+folder for each group below, and the notes in [`book/notes/`](book/notes) are grouped the
 same way.
 
 The Lean code is written to be read: readable, pythonic and "enterprise
@@ -520,7 +520,7 @@ Lean.
 
 **The theorem.** Proofs in
 [`lean/SquigglyLine/Theorem/`](lean/SquigglyLine/Theorem), notes in
-[`docs/theorem/`](docs/theorem).
+[`book/notes/theorem/`](book/notes/theorem).
 
 | File | What it proves |
 |---|---|
@@ -539,7 +539,7 @@ checks that each restyled statement says what its original said.
 
 **Networks and parameter space.** Proofs in
 [`lean/SquigglyLine/Networks/`](lean/SquigglyLine/Networks), notes in
-[`docs/networks/`](docs/networks).
+[`book/notes/networks/`](book/notes/networks).
 
 | File | What it proves |
 |---|---|
@@ -553,8 +553,8 @@ checks that each restyled statement says what its original said.
 | [`LinearModel`](lean/SquigglyLine/Networks/LinearModel.lean), [`ExchangeRate`](lean/SquigglyLine/Networks/ExchangeRate.lean) | on the straight path to a fit the error shrinks in proportion; adding parameters never moves the nearest fit away; with orthogonal features the travel is `‖residual‖ / √c` |
 | [`Kernel`](lean/SquigglyLine/Networks/Kernel.lean) | a gradient step sends the error `r` to `r − η·K·r`; two models with the same kernel have the same training path and the same travel |
 | [`DoubleDescent`](lean/SquigglyLine/Networks/DoubleDescent.lean) | a fit near the start is tame everywhere; along a direction of strength `λ` the travel is exactly `‖residual‖ / √λ` |
-| [`Lift`](lean/SquigglyLine/Networks/Lift.lean) | a model linear in its weights is a flat plane seen through a lift: a point is on the squiggly line exactly when its lift is on the plane; the slope is at most the size of the weights times the stretch of the lift; weights moved along the lifted data predict through the kernel alone ([note](docs/networks/kernel-trick.md)) |
-| [`FourierLift`](lean/SquigglyLine/Networks/FourierLift.lean) | winding the input round a circle at frequency `w` stretches distances by at most `w`, so a wave is no steeper than its weights times its frequency; the kernel is `cos(w(x − x′))`, which sees only the gap, so shifting data and question together changes no answer ([note](docs/networks/fourier-lift.md)) |
+| [`Lift`](lean/SquigglyLine/Networks/Lift.lean) | a model linear in its weights is a flat plane seen through a lift: a point is on the squiggly line exactly when its lift is on the plane; the slope is at most the size of the weights times the stretch of the lift; weights moved along the lifted data predict through the kernel alone ([note](book/notes/networks/kernel-trick.md)) |
+| [`FourierLift`](lean/SquigglyLine/Networks/FourierLift.lean) | winding the input round a circle at frequency `w` stretches distances by at most `w`, so a wave is no steeper than its weights times its frequency; the kernel is `cos(w(x − x′))`, which sees only the gap, so shifting data and question together changes no answer ([note](book/notes/networks/fourier-lift.md)) |
 | [`RadialBasis`](lean/SquigglyLine/Networks/RadialBasis.lean) | a Gaussian bump of width `σ` is the unit bump squeezed by `1 / σ`, so it has slope at most `1 / σ`; a network of bumps is no steeper than its heights over its width, is a flat model on the lift by bumps, and fits any labels once the bumps hardly overlap |
 | [`Positions`](lean/SquigglyLine/Networks/Positions.lean) | position embeddings: the overlap of two sinusoidal position signals is a sum of cosines of their gap; with rotary positions the score depends on the positions only through the gap and no length changes; a relative bias survives a shift of the sequence; a learned table ties no two positions together |
 | [`RandomFourier`](lean/SquigglyLine/Networks/RandomFourier.lean) | random Fourier features: the kernel of the Fourier lift, averaged over frequencies drawn from a bell curve of variance `v`, is the Gaussian bump `exp(−v gap² / 2)`, so the Fourier lift and the radial basis kernel are one thing on average |
@@ -562,13 +562,13 @@ checks that each restyled statement says what its original said.
 
 **Connections to other problems.** Proofs in
 [`lean/SquigglyLine/Connections/`](lean/SquigglyLine/Connections), notes in
-[`docs/connections/`](docs/connections). Each is a small fact shared with a
+[`book/notes/connections/`](book/notes/connections). Each is a small fact shared with a
 famous open problem. None is a step towards solving one.
 
 | File | What it proves |
 |---|---|
-| [`PrimeWaves`](lean/SquigglyLine/Connections/PrimeWaves.lean) | on a vertical line the zeta function is a sum of waves, one of frequency `log p` for each prime; the waves of two different primes have no common period, so they reach every pair of phases, and their sum takes every label inside its band; it does so within a fixed distance of every height (`COVERS_WITHIN`), so any target in a narrower band is fitted exactly after a bounded warp of the input, and both bounds of the squiggly line theorem hold for it ([note](docs/connections/riemann-hypothesis.md)) |
-| [`ParityZigzag`](lean/SquigglyLine/Connections/ParityZigzag.lean) | parity is a zigzag: flipping any bit flips it; `L` tent layers compute the parity of `2^L` bits from their count, and one hidden layer needs at least a unit for every bit, less one. Among all functions of bits, half change at any given flip. Some lower bounds for weak circuits have a similar shape, and the natural proofs barrier says that, if pseudorandom functions exist, counting of this kind cannot separate P from NP ([note](docs/connections/p-versus-np.md)) |
+| [`PrimeWaves`](lean/SquigglyLine/Connections/PrimeWaves.lean) | on a vertical line the zeta function is a sum of waves, one of frequency `log p` for each prime; the waves of two different primes have no common period, so they reach every pair of phases, and their sum takes every label inside its band; it does so within a fixed distance of every height (`COVERS_WITHIN`), so any target in a narrower band is fitted exactly after a bounded warp of the input, and both bounds of the squiggly line theorem hold for it ([note](book/notes/connections/riemann-hypothesis.md)) |
+| [`ParityZigzag`](lean/SquigglyLine/Connections/ParityZigzag.lean) | parity is a zigzag: flipping any bit flips it; `L` tent layers compute the parity of `2^L` bits from their count, and one hidden layer needs at least a unit for every bit, less one. Among all functions of bits, half change at any given flip. Some lower bounds for weak circuits have a similar shape, and the natural proofs barrier says that, if pseudorandom functions exist, counting of this kind cannot separate P from NP ([note](book/notes/connections/p-versus-np.md)) |
 
 **Not formalised:** the constant `0.2974` for sines, the length bound
 `V / (4·l)`, the rate at which travel falls with parameter count, that the
@@ -640,12 +640,12 @@ such a plate is proved in
 [`TrainedPlate`](lean/SquigglyLine/Networks/TrainedPlate.lean), and what a
 gap can and cannot do in
 [`TravellingLight`](lean/SquigglyLine/Networks/TravellingLight.lean); the rest is
-in [`docs/networks/polarizer-classifier.md`](docs/networks/polarizer-classifier.md).
+in [`book/notes/networks/polarizer-classifier.md`](book/notes/networks/polarizer-classifier.md).
 Nothing is built.
 
-More in [`docs/networks/wind-tunnel-and-polarizers.md`](docs/networks/wind-tunnel-and-polarizers.md)
-and [`docs/networks/three-polarizers.md`](docs/networks/three-polarizers.md). The open question
-is item 18 of [`docs/wishlist.md`](docs/wishlist.md#open-problems): what can a
+More in [`book/notes/networks/wind-tunnel-and-polarizers.md`](book/notes/networks/wind-tunnel-and-polarizers.md)
+and [`book/notes/networks/three-polarizers.md`](book/notes/networks/three-polarizers.md). The open question
+is item 18 of [`book/notes/wishlist.md`](book/notes/wishlist.md#open-problems): what can a
 network whose activation is a polarizer compute?
 
 ## 8. Supporting material
@@ -659,11 +659,11 @@ simplified model, with a plain-language note and a Lean proof, and each
 note says what it does **not** show.
 
 The full list is in
-[`docs/supporting-proofs.md`](docs/supporting-proofs.md), topic by topic
+[`book/notes/supporting-proofs.md`](book/notes/supporting-proofs.md), topic by topic
 and paper by paper.
 
 What the proofs have in common, read across all of them, is in
-[`docs/insights.md`](docs/insights.md): one factor applied again and again,
+[`book/notes/insights.md`](book/notes/insights.md): one factor applied again and again,
 three ways to combine slope, and one dial behind frequency, width, stride
 and temperature.
 
@@ -700,12 +700,12 @@ jupyter nbconvert --to notebook --execute --inplace experiments/scripts_moved/ra
 | `lean/SquigglyLine/Networks/` | the proofs for networks and parameter space |
 | `lean/SquigglyLine/Supporting/` | the proofs of the supporting material, in `Training/`, `NewInputs/` and `NetworkShape/` |
 | `paper/` | a NeurIPS-format draft of the paper |
-| `docs/RESOLUTION.md` | the findings in full |
-| `docs/theorem/` | the theorem in plain words |
-| `docs/networks/` | the pictures used for networks; parameter space, travel and double descent |
-| `docs/supporting/` | the notes for the supporting material, in `training/`, `new-inputs/` and `network-shape/` |
-| `docs/wishlist.md` | what this repository leaves open, each item marked open, known but not formalised, or measured |
-| `docs/EXPERIMENT_LOG.md`, `docs/literature-survey.md` | a re-run of every script with raw output; related work |
+| `book/notes/RESOLUTION.md` | the findings in full |
+| `book/notes/theorem/` | the theorem in plain words |
+| `book/notes/networks/` | the pictures used for networks; parameter space, travel and double descent |
+| `book/notes/supporting/` | the notes for the supporting material, in `training/`, `new-inputs/` and `network-shape/` |
+| `book/notes/wishlist.md` | what this repository leaves open, each item marked open, known but not formalised, or measured |
+| `book/notes/EXPERIMENT_LOG.md`, `book/notes/literature-survey.md` | a re-run of every script with raw output; related work |
 | `scripts/curves.py` | shared sine-curve geometry, with an exact point-to-curve distance |
 | `scripts/` (experiments) | the scripts listed above |
 | `scripts/` (other) | the first exploratory code, kept as a record |
@@ -734,12 +734,12 @@ Two later corrections were numerical. A fixed sampling grid overestimated
 distances for steep curves (fixed 19 Sep 2026). The replacement still chose
 the wrong stroke of the curve once the strokes were closer together than the
 sample spacing, which overestimated one control by 11% at frequency 1000
-(fixed 11 Nov 2026). Both are described in `docs/RESOLUTION.md` §2.
+(fixed 11 Nov 2026). Both are described in `book/notes/RESOLUTION.md` §2.
 
 ## Open questions
 
 The full list, with a status for each, is in
-[`docs/wishlist.md`](docs/wishlist.md#open-problems). The main ones:
+[`book/notes/wishlist.md`](book/notes/wishlist.md#open-problems). The main ones:
 
 - How does the oscillation scale of a network with random weights depend on
   width, depth and weight scale? This is what the "parameters" claim reduces
@@ -757,11 +757,11 @@ rules it held for experiments are now in [`CLAUDE.md`](CLAUDE.md).
 
 The aim is to say all of deep learning in the terms of the squiggly line
 (slope, nearness, travel, the kernel and the lift, folds, and averages) with
-every step machine-checked. [`docs/wishlist.md`](docs/wishlist.md) lists
+every step machine-checked. [`book/notes/wishlist.md`](book/notes/wishlist.md) lists
 the well-known papers that are not proved yet under whichever of those they
 connect through, says each in those terms, and marks it next or out of
 reach, with what is in the way. What is proved is in
-[`docs/supporting-proofs.md`](docs/supporting-proofs.md).
+[`book/notes/supporting-proofs.md`](book/notes/supporting-proofs.md).
 
 ## Citing
 

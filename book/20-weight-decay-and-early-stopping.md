@@ -2,7 +2,7 @@
 
 **In the repository:**
 [`WeightDecay.lean`](../lean/SquigglyLine/Supporting/Training/WeightDecay.lean),
-note [`weight-decay.md`](../docs/supporting/training/weight-decay.md).
+note [`weight-decay.md`](notes/supporting/training/weight-decay.md).
 **You need:** chapters 10 and 13.
 
 ## The idea

@@ -3,8 +3,8 @@
 **In the repository:**
 [`Kernel.lean`](../lean/SquigglyLine/Networks/Kernel.lean),
 [`DoubleDescent.lean`](../lean/SquigglyLine/Networks/DoubleDescent.lean),
-notes [`double-descent.md`](../docs/networks/double-descent.md) and
-[`fourier-and-relu-bridge.md`](../docs/networks/fourier-and-relu-bridge.md).
+notes [`double-descent.md`](notes/networks/double-descent.md) and
+[`fourier-and-relu-bridge.md`](notes/networks/fourier-and-relu-bridge.md).
 **You need:** chapter 9.
 
 ## The idea

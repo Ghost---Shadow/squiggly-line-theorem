@@ -7,7 +7,7 @@ Every picture is drawn, and every number on it computed, in
 The first three words are about a curve and the data: they are what the
 squiggly line theorem is about. The rest are about the weights of a model that
 is linear in its weights: they are what the notes on training, the kernel and
-[double descent](../docs/networks/double-descent.md) are about.
+[double descent](notes/networks/double-descent.md) are about.
 
 ## Nearest distance and vertical error
 
@@ -128,7 +128,7 @@ smallest when the model has exactly as many features as training points.
 
 - [Chapter 4, nearness](04-nearness.md): nearest distance and reach, with the proofs.
 - [Chapter 9](09-travel.md) and [chapter 10, the kernel](10-the-kernel.md): travel and the kernel.
-- [Double descent](../docs/networks/double-descent.md): all of the second half at work.
+- [Double descent](notes/networks/double-descent.md): all of the second half at work.
 - The [glossary](glossary.md): every Lean name of the book, with the file it is defined in.
 
 Previous: [Preface](00-preface.md) · Next: [1. Two distances](01-two-distances.md)

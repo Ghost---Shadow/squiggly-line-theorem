@@ -2,7 +2,7 @@
 
 **In the repository:**
 [`ParityZigzag.lean`](../lean/SquigglyLine/Connections/ParityZigzag.lean),
-note [`p-versus-np.md`](../docs/connections/p-versus-np.md),
+note [`p-versus-np.md`](notes/connections/p-versus-np.md),
 notebook [`parity_zigzag.ipynb`](../experiments/connections/parity_zigzag.ipynb).
 **You need:** chapters 3, 8 and 32.
 

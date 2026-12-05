@@ -2,7 +2,7 @@
 
 **In the repository:**
 [`BenignOverfitting.lean`](../lean/SquigglyLine/Supporting/NewInputs/BenignOverfitting.lean),
-note [`benign-overfitting.md`](../docs/supporting/new-inputs/benign-overfitting.md).
+note [`benign-overfitting.md`](notes/supporting/new-inputs/benign-overfitting.md).
 **You need:** chapters 9, 10, 16 and 43.
 
 ## The idea

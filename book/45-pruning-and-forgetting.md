@@ -3,8 +3,8 @@
 **In the repository:**
 [`Pruning.lean`](../lean/SquigglyLine/Supporting/NewInputs/Pruning.lean),
 [`Forgetting.lean`](../lean/SquigglyLine/Supporting/NewInputs/Forgetting.lean),
-notes [`lottery-ticket.md`](../docs/supporting/new-inputs/lottery-ticket.md) and
-[`forgetting.md`](../docs/supporting/new-inputs/forgetting.md).
+notes [`lottery-ticket.md`](notes/supporting/new-inputs/lottery-ticket.md) and
+[`forgetting.md`](notes/supporting/new-inputs/forgetting.md).
 **You need:** chapters 9, 10 and 16.
 
 ## The idea

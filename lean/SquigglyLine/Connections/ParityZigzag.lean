@@ -1,7 +1,7 @@
 /-
 Parity is a zigzag: a first link to circuit lower bounds and P versus NP.
 
-`docs/connections/p-versus-np.md` has the plain account. In short: the
+`book/notes/connections/p-versus-np.md` has the plain account. In short: the
 parity of a string of bits is 0 when an even number of bits are on and 1
 when an odd number are. Turn the bits on one at a time and the parity goes
 0, 1, 0, 1, ... It is the squiggliest thing a function of bits can do.

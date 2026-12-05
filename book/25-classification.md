@@ -3,7 +3,7 @@
 **In the repository:**
 [`CrossEntropy.lean`](../lean/SquigglyLine/Supporting/Training/CrossEntropy.lean),
 [`PolicyGradient.lean`](../lean/SquigglyLine/Supporting/Training/PolicyGradient.lean),
-note [`cross-entropy.md`](../docs/supporting/training/cross-entropy.md).
+note [`cross-entropy.md`](notes/supporting/training/cross-entropy.md).
 **You need:** chapters 10, 17 and 19.
 
 ## The idea

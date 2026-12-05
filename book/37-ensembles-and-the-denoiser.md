@@ -2,7 +2,7 @@
 
 **In the repository:**
 [`Averaging.lean`](../lean/SquigglyLine/Supporting/NewInputs/Averaging.lean),
-note [`averaging.md`](../docs/supporting/new-inputs/averaging.md).
+note [`averaging.md`](notes/supporting/new-inputs/averaging.md).
 **You need:** chapters 11, 14, 15 and 36.
 
 ## The idea

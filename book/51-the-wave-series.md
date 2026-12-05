@@ -2,7 +2,7 @@
 
 **In the repository:**
 [`FourierSeries.lean`](../lean/SquigglyLine/Connections/FourierSeries.lean),
-note [`fourier-series.md`](../docs/connections/fourier-series.md),
+note [`fourier-series.md`](notes/connections/fourier-series.md),
 notebook [`fourier_series.ipynb`](../experiments/connections/fourier_series.ipynb).
 **You need:** chapters 3, 6 and 48.
 

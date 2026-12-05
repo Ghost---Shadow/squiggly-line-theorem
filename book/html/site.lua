@@ -2,7 +2,7 @@
 -- pages of a static site.
 --
 --   * A link to a chapter file becomes a link to its .html page.
---   * A link to another file in the repository becomes a link to that file
+--   * A link to another file in the repository, or to a note in notes/, becomes a link to that file
 --     on GitHub.
 --   * A web link and a link to an anchor on the same page are left alone.
 --   * An image "../graphs/x.png" becomes "graphs/x.png".
@@ -48,7 +48,7 @@ function Link(link)
     link.target = "index.html" .. anchor
   elseif is_chapter_file(path) then
     link.target = path:gsub("%.md$", ".html") .. anchor
-  elseif path:match("^%.%./") or path == "pdf/build.sh" or path == "CITATION.bib" then
+  elseif path:match("^%.%./") or path:match("^notes/") or path == "pdf/build.sh" or path == "CITATION.bib" then
     link.target = to_repository_url(path) .. anchor
   end
   return link

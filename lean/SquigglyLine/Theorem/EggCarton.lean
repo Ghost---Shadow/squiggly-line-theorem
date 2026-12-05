@@ -10,7 +10,7 @@ up, with random phases. Two inputs, one output: a surface over the plane.
 the double sum. The amplitudes and frequencies are chosen. The phases are
 drawn, independently and uniformly on the circle.
 
-The plain English of every proof here is in `docs/connections/egg-carton.md`.
+The plain English of every proof here is in `book/notes/connections/egg-carton.md`.
 
 What is proved, in the three parts of the squiggly line theorem:
 

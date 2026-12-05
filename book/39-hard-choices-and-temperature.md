@@ -3,8 +3,8 @@
 **In the repository:**
 [`HardChoices.lean`](../lean/SquigglyLine/Supporting/NetworkShape/HardChoices.lean),
 [`Temperature.lean`](../lean/SquigglyLine/Supporting/NetworkShape/Temperature.lean),
-notes [`attention.md`](../docs/supporting/network-shape/attention.md) and
-[`network-slope.md`](../docs/supporting/network-shape/network-slope.md).
+notes [`attention.md`](notes/supporting/network-shape/attention.md) and
+[`network-slope.md`](notes/supporting/network-shape/network-slope.md).
 **You need:** chapters 3, 15 and 36.
 
 ## The idea

@@ -458,7 +458,7 @@ theorem one_plate_cannot_steer_a_glowing_point
 Written on 19 Nov 2026. These were planned and not done, because the usage
 limit of the week was nearly reached and each needs more than one attempt.
 None of them is proved anywhere in this project yet. In rough order of
-value for `docs/networks/polarizer-classifier.md`:
+value for `book/notes/networks/polarizer-classifier.md`:
 
 1. **The second pass.** `turning_plate_makes_three_waves`,
    `turning_plate_makes_one_wave_of_circular_light` and

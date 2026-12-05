@@ -48,7 +48,7 @@ No prediction is made for `disc_diagonal` beyond R2.
 
 The twelve runs above (four devices, three seeds) and nothing more. Nothing is
 changed after the results are seen. If R2 fails, the model of one disc is wrong
-or too weak, and `docs/networks/rubber-disc-plate.md` says so before any work on
+or too weak, and `book/notes/networks/rubber-disc-plate.md` says so before any work on
 touching discs.
 
 A smoke test of a few steps on the processor may be run first to see that the

@@ -3,7 +3,7 @@
 **In the repository:**
 [`SkipAndNorm.lean`](../lean/SquigglyLine/Supporting/NetworkShape/SkipAndNorm.lean),
 [`Residual.lean`](../lean/SquigglyLine/Supporting/NetworkShape/Residual.lean),
-note [`skip-and-norm.md`](../docs/supporting/network-shape/skip-and-norm.md).
+note [`skip-and-norm.md`](notes/supporting/network-shape/skip-and-norm.md).
 **You need:** chapters 3, 12 and 14.
 
 ## The idea

@@ -3,7 +3,7 @@
 **In the repository:**
 [`Attention.lean`](../lean/SquigglyLine/Supporting/NetworkShape/Attention.lean),
 [`AttentionRate.lean`](../lean/SquigglyLine/Supporting/NetworkShape/AttentionRate.lean),
-note [`attention.md`](../docs/supporting/network-shape/attention.md).
+note [`attention.md`](notes/supporting/network-shape/attention.md).
 **You need:** chapters 10, 11 and 15.
 
 ## The idea

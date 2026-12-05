@@ -1,8 +1,8 @@
 /-
 Fourier series and fractals: how steep is a sum of waves?
 
-`docs/connections/fourier-series.md` has the plain English of every proof
-here. The notes it builds on are `docs/connections/fourier-fractal.md`.
+`book/notes/connections/fourier-series.md` has the plain English of every proof
+here. The notes it builds on are `book/notes/connections/fourier-fractal.md`.
 
 A sum of waves, each with its own amplitude, frequency and phase, is one
 squiggly line:

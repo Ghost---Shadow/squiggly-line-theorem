@@ -2,7 +2,7 @@
 
 **In the repository:**
 [`NetworkSlope.lean`](../lean/SquigglyLine/Supporting/NetworkShape/NetworkSlope.lean),
-note [`network-slope.md`](../docs/supporting/network-shape/network-slope.md).
+note [`network-slope.md`](notes/supporting/network-shape/network-slope.md).
 **You need:** chapters 3 and 14.
 
 ## The idea

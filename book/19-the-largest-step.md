@@ -3,8 +3,8 @@
 **In the repository:**
 [`EdgeOfStability.lean`](../lean/SquigglyLine/Supporting/Training/EdgeOfStability.lean),
 [`Optimisers.lean`](../lean/SquigglyLine/Supporting/Training/Optimisers.lean),
-notes [`edge-of-stability.md`](../docs/supporting/training/edge-of-stability.md)
-and [`spectral-bias.md`](../docs/supporting/training/spectral-bias.md).
+notes [`edge-of-stability.md`](notes/supporting/training/edge-of-stability.md)
+and [`spectral-bias.md`](notes/supporting/training/spectral-bias.md).
 **You need:** chapters 10, 13 and 18.
 
 ## The idea

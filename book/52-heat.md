@@ -3,7 +3,7 @@
 **In the repository:**
 [`HeatEquation.lean`](../lean/SquigglyLine/Connections/HeatEquation.lean),
 [`HeatSandwich.lean`](../lean/SquigglyLine/Connections/HeatSandwich.lean),
-note [`heat-equation.md`](../docs/connections/heat-equation.md),
+note [`heat-equation.md`](notes/connections/heat-equation.md),
 notebook [`heat_equation.ipynb`](../experiments/connections/heat_equation.ipynb).
 **You need:** chapters 3, 4, 6 and 51, and chapter 21 for the last statement.
 

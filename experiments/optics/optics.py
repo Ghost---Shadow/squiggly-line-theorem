@@ -2,7 +2,7 @@
 optics.py
 
 A small simulation of a diffractive classifier made of polarizer plates.
-The model is the one in docs/networks/polarizer-classifier.md.
+The model is the one in book/notes/networks/polarizer-classifier.md.
 
 Lengths are in wavelengths (wavelength = 1). The light is a vector field of shape
 (batch, 2, H, W), complex64: channel 0 is the horizontal vibration, channel 1 the vertical one.

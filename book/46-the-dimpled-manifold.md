@@ -2,7 +2,7 @@
 
 **In the repository:**
 [`Dimple.lean`](../lean/SquigglyLine/Supporting/NewInputs/Dimple.lean),
-note [`dimpled-manifold.md`](../docs/supporting/new-inputs/dimpled-manifold.md).
+note [`dimpled-manifold.md`](notes/supporting/new-inputs/dimpled-manifold.md).
 **You need:** chapters 1, 3 and 5.
 
 ## The idea

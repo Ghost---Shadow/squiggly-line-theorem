@@ -1,5 +1,5 @@
 """
-DEFECT WARNING -- read docs/RESOLUTION.md §4 before using any number from here.
+DEFECT WARNING -- read book/notes/RESOLUTION.md §4 before using any number from here.
 
 `measure_coverage` does not measure a distance. Its inner loop computes
 

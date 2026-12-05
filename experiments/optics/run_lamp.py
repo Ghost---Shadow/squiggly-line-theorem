@@ -1,5 +1,5 @@
 """
-Round 4: an ordinary lamp (predictions S1 to S3 in docs/networks/polarizer-classifier.md). Writes results/lamp.json and
+Round 4: an ordinary lamp (predictions S1 to S3 in book/notes/networks/polarizer-classifier.md). Writes results/lamp.json and
 results/lamp_<device>_seed<k>.npy (trained parameters, (plates, 96, 96), radians).
 
 Lamp light: every pixel under the digit glows on its own (horizontally polarized), brightness adds on the screen.

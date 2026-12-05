@@ -17,7 +17,7 @@ Kinds (how many settings each disc has):
     disc_diagonal    every disc squeezed on the diagonal, the force trained       (1 setting: a pressure)
     disc_free        direction and force both trained                             (2 settings)
 
-The plain English of what one disc does is docs/networks/rubber-disc-plate.md. The discs here do not touch;
+The plain English of what one disc does is book/notes/networks/rubber-disc-plate.md. The discs here do not touch;
 discs that touch (force chains) are not modelled yet.
 """
 

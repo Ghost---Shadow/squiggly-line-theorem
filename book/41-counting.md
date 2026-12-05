@@ -2,7 +2,7 @@
 
 **In the repository:**
 [`Counting.lean`](../lean/SquigglyLine/Supporting/NewInputs/Counting.lean),
-note [`counting.md`](../docs/supporting/new-inputs/counting.md).
+note [`counting.md`](notes/supporting/new-inputs/counting.md).
 **You need:** chapters 3, 15, 36 and 37.
 
 ## The idea

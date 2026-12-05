@@ -1,7 +1,7 @@
 /-
 SwiGLU against ReLU: what a product costs, and where the trade turns.
 
-`docs/connections/swiglu-trade.md` has the plain English of every proof here
+`book/notes/connections/swiglu-trade.md` has the plain English of every proof here
 and says what is not shown. It builds on `SwiGLU.lean` (the gated unit, the
 swish, the slope of a product on a box).
 

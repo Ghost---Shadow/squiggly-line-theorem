@@ -2,7 +2,7 @@
 
 **In the repository:**
 [`LongContextState.lean`](../lean/SquigglyLine/Connections/LongContextState.lean),
-note [`long-context-state.md`](../docs/connections/long-context-state.md),
+note [`long-context-state.md`](notes/connections/long-context-state.md),
 notebook [`long_context.ipynb`](../experiments/connections/long_context.ipynb).
 **You need:** chapters 3, 28 and 31 (slope, and the memory cell), chapter 54
 for relative positions, and chapters 55 and 56 for the reach and the cache.
@@ -264,7 +264,7 @@ forgets one part in ten leaves, after 10 steps, 0.3487 of the gap.
 
 **Chrono initialisation** is a way of setting the forget gates at the start of
 training (Tallec and Ollivier 2018, checked against the paper in
-[`long-context-sources.md`](../docs/connections/long-context-sources.md), row
+[`long-context-sources.md`](notes/connections/long-context-sources.md), row
 22). Its equation 16 sets the forget bias to the logarithm of a number drawn
 uniformly between 1 and `expected_range - 1`, where `expected_range` is the
 expected range of the long-term dependencies. The experiments of the paper

@@ -2,7 +2,7 @@
 
 **In the repository:**
 [`GanGame.lean`](../lean/SquigglyLine/Supporting/Training/GanGame.lean),
-note [`gan-game.md`](../docs/supporting/training/gan-game.md).
+note [`gan-game.md`](notes/supporting/training/gan-game.md).
 **You need:** chapters 3, 4 and 13.
 
 ## The idea

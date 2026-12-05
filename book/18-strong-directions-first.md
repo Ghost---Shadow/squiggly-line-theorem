@@ -3,7 +3,7 @@
 **In the repository:**
 [`SpectralBias.lean`](../lean/SquigglyLine/Supporting/Training/SpectralBias.lean),
 [`KernelSpectrum.lean`](../lean/SquigglyLine/Supporting/Training/KernelSpectrum.lean),
-note [`spectral-bias.md`](../docs/supporting/training/spectral-bias.md).
+note [`spectral-bias.md`](notes/supporting/training/spectral-bias.md).
 **You need:** chapters 10 and 13.
 
 ## The idea

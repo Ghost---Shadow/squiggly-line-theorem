@@ -10,7 +10,7 @@ quotes it, without reading whole Lean files.
     python scripts/find_theorem.py file AttentionRate
     python scripts/find_theorem.py chapter 36
     python scripts/find_theorem.py stats
-    python scripts/find_theorem.py index --write            # rewrite docs/theorem-index.md
+    python scripts/find_theorem.py index --write            # rewrite book/notes/theorem-index.md
     python scripts/find_theorem.py index --check            # fail if that page is stale
     python scripts/find_theorem.py selftest                 # checks the tool against the sources
 
@@ -21,7 +21,7 @@ What it reads:
 
 * lean/SquigglyLine/**/*.lean and lean/SquigglyLine.lean (the folders named
   Tests are skipped unless --include-tests is given);
-* book/*.md, docs/**/*.md, README.md, paper/**/*.tex, experiments/**/*.ipynb
+* book/*.md, book/notes/**/*.md, README.md, paper/**/*.tex, experiments/**/*.ipynb
   and experiments/**/*.py, to find where each name is mentioned;
 * lean/RENAMES-theorems.txt, so that an old name finds the new one.
 
@@ -46,7 +46,7 @@ ROOT = Path(__file__).resolve().parent.parent
 LEAN_FOLDER = ROOT / "lean" / "SquigglyLine"
 LEAN_ROOT_FILE = ROOT / "lean" / "SquigglyLine.lean"
 RENAMES_FILE = ROOT / "lean" / "RENAMES-theorems.txt"
-INDEX_PAGE = ROOT / "docs" / "theorem-index.md"
+INDEX_PAGE = ROOT / "book" / "notes" / "theorem-index.md"
 
 ROOT_NAMESPACE = "SquigglyLine"
 DEFINITION_KINDS = ("def", "abbrev", "structure", "class", "inductive", "instance")
@@ -66,7 +66,7 @@ examples:
   find_theorem.py file Attention                  one file: header and a line per declaration
   find_theorem.py chapter 36                      the Lean names that book chapter 36 mentions
   find_theorem.py stats                           counts, undocumented and unused theorems
-  find_theorem.py index --check                   is docs/theorem-index.md up to date?
+  find_theorem.py index --check                   is book/notes/theorem-index.md up to date?
 
 Output is YAML (keys with empty values are left out, Lean text is in block
 scalars). Every sub-command also takes --json, which prints every key. A search
@@ -498,7 +498,7 @@ def text_file_paths() -> list[Path]:
     """The files in which a mention of a Lean name is looked for."""
     paths: list[Path] = []
     paths += sorted((ROOT / "book").glob("*.md"))
-    paths += sorted(path for path in (ROOT / "docs").rglob("*.md") if path != INDEX_PAGE)
+    paths += sorted(path for path in (ROOT / "book" / "notes").rglob("*.md") if path != INDEX_PAGE)
     if (ROOT / "README.md").exists():
         paths.append(ROOT / "README.md")
     paths += sorted((ROOT / "paper").rglob("*.tex"))
@@ -1539,7 +1539,7 @@ def command_stats(index: Index, args: argparse.Namespace) -> int:
 
 
 # --------------------------------------------------------------------------
-# The generated page docs/theorem-index.md
+# The generated page book/notes/theorem-index.md
 # --------------------------------------------------------------------------
 
 FOLDER_ORDER = ["Theorem", "Networks", "Connections", "Supporting"]
@@ -1559,11 +1559,13 @@ def page_sentence(declaration: Declaration, limit: int = 100) -> str:
 
 
 def link_to(source_path: str) -> str:
-    return "../" + source_path
+    """A link from the index page to a file given relative to the repository root."""
+    depth = len(INDEX_PAGE.relative_to(ROOT).parts) - 1
+    return "../" * depth + source_path
 
 
 def render_index_page(index: Index) -> str:
-    """The text of docs/theorem-index.md. Deterministic: no dates, no absolute paths."""
+    """The text of book/notes/theorem-index.md. Deterministic: no dates, no absolute paths."""
     definitions = [d for d in index.declarations if d.is_definition and not d.name.startswith("instance@")]
     theorems = [d for d in index.declarations if d.is_theorem]
     out: list[str] = []
@@ -1590,7 +1592,7 @@ def render_index_page(index: Index) -> str:
     out.append("The output is YAML, without the keys that are empty. Add `--json` for JSON with every key.")
     out.append("`search` ranks by name, doc comment, section heading and statement. `show` prints the")
     out.append("statement, where it is quoted and what uses it. An old name from")
-    out.append("[RENAMES-theorems.txt](../lean/RENAMES-theorems.txt) finds the new one.")
+    out.append(f"[RENAMES-theorems.txt]({link_to('lean/RENAMES-theorems.txt')}) finds the new one.")
     out.append("`python scripts/find_theorem.py --help` has more examples.")
     out.append("")
     out.append("## What this does not do")
@@ -1901,7 +1903,7 @@ def build_parser() -> argparse.ArgumentParser:
     stats = commands.add_parser("stats", parents=[common], help="counts and gaps")
     stats.add_argument("--limit", type=int, default=15, help="names to list per gap (default 15)")
 
-    index_command = commands.add_parser("index", parents=[common], help="write or check docs/theorem-index.md")
+    index_command = commands.add_parser("index", parents=[common], help="write or check book/notes/theorem-index.md")
     index_command.add_argument("--write", action="store_true")
     index_command.add_argument("--check", action="store_true")
 

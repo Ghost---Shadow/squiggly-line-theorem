@@ -3,7 +3,7 @@
 **In the repository:**
 [`LinearModel.lean`](../lean/SquigglyLine/Networks/LinearModel.lean),
 [`ExchangeRate.lean`](../lean/SquigglyLine/Networks/ExchangeRate.lean),
-note [`fourier-parameters.md`](../docs/networks/fourier-parameters.md).
+note [`fourier-parameters.md`](notes/networks/fourier-parameters.md).
 **You need:** chapters 1 and 5.
 
 ## The idea

@@ -37,7 +37,7 @@ The output is `main.pdf`. `latexmk -c` removes the intermediate files.
 
 The four figures are read from `../graphs/readme_*.png`, which
 `../scripts/readme_figures.py` draws. Every number in the paper comes from the
-scripts in `../scripts/` or from `../docs/RESOLUTION.md`.
+scripts in `../scripts/` or from `../book/notes/RESOLUTION.md`.
 
 ## Style file
 

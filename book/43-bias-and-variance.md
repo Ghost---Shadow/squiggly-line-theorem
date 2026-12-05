@@ -2,7 +2,7 @@
 
 **In the repository:**
 [`BiasVariance.lean`](../lean/SquigglyLine/Supporting/NewInputs/BiasVariance.lean),
-note [`bias-variance.md`](../docs/supporting/new-inputs/bias-variance.md).
+note [`bias-variance.md`](notes/supporting/new-inputs/bias-variance.md).
 **You need:** chapters 10, 16 and 42. Chapter 44 follows on from this one.
 
 ## The idea

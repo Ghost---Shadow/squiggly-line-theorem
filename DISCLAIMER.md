@@ -123,7 +123,7 @@ any of them could in principle accept a false proof. This is rare, but it is not
 - A new `axiom`, `native_decide` (which trusts the compiler), `unsafe` code or similar
   declarations can make a build pass without a real proof. The README states that each
   theorem depends only on Lean's three standard axioms. CI now checks that claim: it
-  regenerates `docs/axioms.txt` with `scripts/print_axioms.py`, which asks Lean's
+  regenerates `book/notes/axioms.txt` with `scripts/print_axioms.py`, which asks Lean's
   `collectAxioms`, and fails if a theorem uses anything else (or `sorryAx`). The check
   covers the theorems the Lean sources declare; it does not look at the compiler's own
   generated declarations. You can still check one yourself with
@@ -196,7 +196,7 @@ the link from model to real networks as a claim of a different kind.
 ## What this repository does about it
 
 - Builds on every push and fails on `sorry` (`.github/workflows/lean.yml`).
-- Checks the axioms of every theorem against `docs/axioms.txt` on every push; a theorem
+- Checks the axioms of every theorem against `book/notes/axioms.txt` on every push; a theorem
   that gains or loses an axiom, or uses one outside the three standard ones, fails the job.
 - Pins statements with `StatementsUnchanged` and a statement-fingerprint tool.
 - Writes a "Python beside the Lean" version of each statement.

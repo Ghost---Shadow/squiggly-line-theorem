@@ -1,7 +1,7 @@
 /-
 A plate whose angle is chosen at each point: what one point of it does.
 
-`docs/networks/polarizer-classifier.md` lets the middle plate of the
+`book/notes/networks/polarizer-classifier.md` lets the middle plate of the
 three-polarizer experiment have a different angle at every point and trains
 those angles. This file proves what the plate does at one point, for the two
 kinds of light the note uses.

@@ -1,6 +1,6 @@
 /-
 Long context: stretched positions, slow clocks, and attention as random waves.
-The plain English is in `docs/connections/long-context-positions.md`.
+The plain English is in `book/notes/connections/long-context-positions.md`.
 
 * **A3, first.** Stretch every position by `trained_length / new_length`. Every
   gap of the longer context becomes a gap of at most the trained length

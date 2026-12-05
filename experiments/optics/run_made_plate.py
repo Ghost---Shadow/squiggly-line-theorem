@@ -1,5 +1,5 @@
 """
-Round 3: two runs (predictions R1 and R2 in docs/networks/polarizer-classifier.md). Writes results/made_plate.json and
+Round 3: two runs (predictions R1 and R2 in book/notes/networks/polarizer-classifier.md). Writes results/made_plate.json and
 results/made_<name>_seed<k>.npy (the trained parameters, shape (plates, 96, 96), radians).
 Same recipe (results/recipe.json), 4 epochs, seeds 0, 1, 2, full test set.
 

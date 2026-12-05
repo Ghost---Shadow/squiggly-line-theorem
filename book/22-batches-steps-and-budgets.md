@@ -4,9 +4,9 @@
 [`BatchSize.lean`](../lean/SquigglyLine/Supporting/Training/BatchSize.lean),
 [`SmallSteps.lean`](../lean/SquigglyLine/Supporting/Training/SmallSteps.lean),
 [`ComputeBudget.lean`](../lean/SquigglyLine/Supporting/Training/ComputeBudget.lean),
-notes [`batch-size.md`](../docs/supporting/training/batch-size.md),
-[`small-steps.md`](../docs/supporting/training/small-steps.md) and
-[`compute-budget.md`](../docs/supporting/training/compute-budget.md).
+notes [`batch-size.md`](notes/supporting/training/batch-size.md),
+[`small-steps.md`](notes/supporting/training/small-steps.md) and
+[`compute-budget.md`](notes/supporting/training/compute-budget.md).
 **You need:** chapters 10, 12 and 13.
 
 ## The idea

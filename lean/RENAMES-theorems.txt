@@ -9,7 +9,7 @@
 # follow the same pattern and have not been confirmed.
 #
 # scripts/rename_theorems.py applies this file to the Lean sources, the book,
-# docs/, the README, the paper and the notebooks, and its --check fails if an
+# book/notes/, the README, the paper and the notebooks, and its --check fails if an
 # old name is still in use. To change a name later, edit its line here, put the
 # name it has now on the left, and run the script.
 #

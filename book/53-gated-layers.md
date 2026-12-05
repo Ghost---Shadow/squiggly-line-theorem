@@ -3,8 +3,8 @@
 **In the repository:**
 [`SwiGLU.lean`](../lean/SquigglyLine/Connections/SwiGLU.lean),
 [`SwiGLUTrade.lean`](../lean/SquigglyLine/Connections/SwiGLUTrade.lean),
-notes [`swiglu.md`](../docs/connections/swiglu.md) and
-[`swiglu-trade.md`](../docs/connections/swiglu-trade.md),
+notes [`swiglu.md`](notes/connections/swiglu.md) and
+[`swiglu-trade.md`](notes/connections/swiglu-trade.md),
 notebook [`swiglu_trade.ipynb`](../experiments/connections/swiglu_trade.ipynb).
 **You need:** chapters 3, 28, 32 and 49.
 

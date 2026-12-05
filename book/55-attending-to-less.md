@@ -4,10 +4,10 @@
 [`LongContextBounds.lean`](../lean/SquigglyLine/Connections/LongContextBounds.lean),
 [`LongContext.lean`](../lean/SquigglyLine/Connections/LongContext.lean),
 [`LongContextPositions.lean`](../lean/SquigglyLine/Connections/LongContextPositions.lean),
-notes [`long-context-bounds.md`](../docs/connections/long-context-bounds.md),
-[`long-context.md`](../docs/connections/long-context.md) and
-[`long-context-positions.md`](../docs/connections/long-context-positions.md),
-with the source check [`long-context-sources.md`](../docs/connections/long-context-sources.md),
+notes [`long-context-bounds.md`](notes/connections/long-context-bounds.md),
+[`long-context.md`](notes/connections/long-context.md) and
+[`long-context-positions.md`](notes/connections/long-context-positions.md),
+with the source check [`long-context-sources.md`](notes/connections/long-context-sources.md),
 notebook [`long_context.ipynb`](../experiments/connections/long_context.ipynb).
 **You need:** chapters 10, 11, 15, 36 and 39.
 
