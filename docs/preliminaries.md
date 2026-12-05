@@ -26,7 +26,13 @@ down is one of the ways to reach the curve.
 
 ## Reach
 
-![Two waves, sin(x) and sin(8x), with the label 0.55 dashed. From the input 0, the nearest input where sin(x) says 0.55 is 0.58 away; for sin(8x) it is 0.07 away. sin(x) reaches every label between -1 and 1 within pi; sin(8x) within pi over 8.](../book/figures/prelim-reach.png)
+![Two waves, sin(x) and sin(8x). A black dot marks the starting input 0 on each curve. A dashed line marks the label 0.55 that we look for, inside a grey band for the whole label range -1 to 1. A green diamond marks the nearest input where the wave hits 0.55, and a green arrow the walk sideways to it: 0.58 for sin(x), 0.07 for sin(8x).](../book/figures/prelim-reach.png)
+
+In the picture: the **black dot** is where you start, the input 0. The
+**dashed line** is the label you look for, 0.55, one height from the label
+range (the **grey band**, -1 to 1). The **green diamond** is the nearest input
+where the curve hits that height, and the **green arrow** is the walk sideways
+to it.
 
 A curve **covers** a range of labels **within a reach** if, from every input,
 you can find an input at most `reach` away where the curve hits any label of
