@@ -54,6 +54,10 @@ labels **within a reach** if, from every input, you can find an input at most
 `reach` away where the curve hits any label of the range you like. Lean:
 `COVERS_WITHIN model reach label_range`. It is a worst case: one number that
 works for every starting input and every label of the range. Its unit is [x].
+Not to be confused with the **reach of a set** in geometry (Federer, 1959),
+used in manifold learning: how far from a set you can go before a point stops
+having a unique nearest point on it. The book's reach is a different quantity
+(see [the standard names](#the-standard-names)).
 
 *Think of it as* how far you may have to walk sideways to find a given height.
 A slow wave makes you walk far; a squiggly wave has every height close by.
@@ -80,7 +84,7 @@ From here on the training inputs are fixed and the weights move. The model is
 a weighted sum of features, `model(x) = w1 * feature_1(x) + w2 * feature_2(x) + ...`,
 and everything about training depends on one table:
 
-- **`A`** has one row per training point and one column per feature (so one
+- **`A`**, the **design matrix** (or feature matrix), has one row per training point and one column per feature (so one
   column per weight). Entry `(i, j)` is feature `j` evaluated at training input
   `i`. It is not the inputs themselves: the inputs enter only through the
   features.
@@ -131,7 +135,9 @@ them.
 
 The **travel** is the distance in weight space from the start to the
 **nearest** fit (the nearest point of the blue line, not the line as a whole).
-Lean: `GET_TRAVEL`. Its unit is [w]. Do not confuse it with the residual:
+Lean: `GET_TRAVEL`. In the literature: the **distance from initialization** to
+the minimum-norm interpolating solution (a fit is an **interpolating
+solution**). Its unit is [w]. Do not confuse it with the residual:
 
 | | Measured in | How far from what |
 |---|---|---|
@@ -160,8 +166,11 @@ Move the weights by a step `Δw` and the outputs at the training points change
 by `A @ Δw`: a list with one number per training point. Scale that list to
 length 1 and you get its **pattern**, the direction in which the outputs moved;
 the length you divided by is the amount. So a pattern is a **unit vector in
-output space**, a shape of change, with no size of its own. With two training
-points there are two natural ones:
+output space**, a shape of change, with no size of its own. A general pattern
+has no standard name; the special ones, introduced in [the kernel
+section](#kernel-and-the-weakest-strength), are the kernel's **eigenvectors**
+(the left singular vectors of `A`). With two training points there are two
+natural ones:
 
 - **both up**, `(0.71, 0.71)`: both outputs rise together;
 - **up-down**, `(0.71, -0.71)`: the first rises and the second falls.
@@ -179,6 +188,10 @@ outputs in that pattern:
 √s = the largest change along u that a weight step of length 1 can make
 s  = ‖A.T @ u‖²
 ```
+
+In standard terms, `s` is the **Rayleigh quotient** `u @ K @ u` of the kernel.
+When `u` is an eigenvector of the kernel, `s` is its **eigenvalue**, which is
+the squared **singular value** `σ²` of `A`, and `√s = σ`.
 
 In the top panel, the blue ellipse is every output change that some weight
 step of length 1 can make; `√s` is how far the ellipse reaches in the
@@ -210,6 +223,9 @@ per unit of output change along it,
 ```
 price = 1 / √s
 ```
+
+For an eigenvector this is `1 / σ`, one over the singular value; the highest
+price of all is the norm of the pseudoinverse, `‖A⁺‖ = 1 / σ_min`.
 
 Lean: `travel_along_a_direction_equals_residual_over_root_of_strength`. In the
 bottom panel, a change of 1 along both up costs a step of 0.71; the same
@@ -272,7 +288,9 @@ another scale has a different travel, strength and price.
 
 ![Left: a heat map of the kernel for twelve training points, bright on the diagonal and with one bright off-diagonal pair for two close points. Right: two patterns as bars. All up has strength 12.7; up at one point and down at its close neighbour has strength 1.50; the weakest strength of all is 0.81.](figures/prelim-kernel-patterns.png)
 
-The **kernel** is `K = A @ A.T`, one row and one column per training point.
+The **kernel** is `K = A @ A.T`, the **Gram matrix** of the training points
+(for a network, the empirical **neural tangent kernel**), one row and one
+column per training point.
 Entry `(i, k)` says how much the features at points `i` and `k` agree. The
 strength of a pattern `u` is `u @ K @ u`, and the patterns the kernel only
 stretches (`K @ u = s * u`) are its eigenvectors, with the strengths as
@@ -283,7 +301,8 @@ other pattern the best step also moves the outputs in other directions. In the
 two-point example, both up and up-down are (very nearly) the two eigen-patterns.
 
 The **weakest strength** is the strength of the hardest pattern of all: the
-smallest squared singular value of `A`. Lean: `GET_WEAKEST_STRENGTH`.
+smallest eigenvalue of the kernel, `λ_min`, which is the smallest squared
+singular value of `A`, `σ_min²`. Lean: `GET_WEAKEST_STRENGTH`.
 
 *Think of it as* a table of who moves whom. Nudge the weights to move the
 output at one point, and the kernel says how much every other point moves with
@@ -362,6 +381,31 @@ for later chapters to use; no Lean statement or chapter uses them yet. The
 nearest established idea to the drag is the influence of perturbing a training
 input, from influence functions (**recalled**: Koh and Liang, 2017), which goes
 through the whole training loss rather than one point.
+
+## The standard names
+
+The book's words are plain-English names for quantities that mostly have
+standard names already. Where the standard name exists, it is the one to use
+when reading papers. The attributions are **recalled**, not yet checked
+against the sources.
+
+| Book's word | Standard name | Same word in the literature? |
+|---|---|---|
+| residual | residual | yes |
+| slope; largest slope | derivative; **Lipschitz constant** | yes / renamed |
+| vertical error vs nearest distance | vertical (least-squares) vs **orthogonal** distance, as in ordinary vs total least squares | renamed |
+| fit; every fit | **interpolating solution**; the set of interpolating solutions | renamed |
+| `A` | **design matrix**, or feature matrix | yes |
+| kernel `A @ A.T` | **Gram matrix**; for networks, the empirical **neural tangent kernel** | yes |
+| travel | **distance from initialization** to the minimum-norm interpolating solution | renamed |
+| pattern | any unit vector in output space; the special ones are the kernel's **eigenvectors** (left singular vectors of `A`) | renamed |
+| strength | the **Rayleigh quotient** `u @ K @ u`; for an eigenvector, its **eigenvalue**, the squared **singular value** `σ²` | renamed |
+| weakest strength | the **smallest eigenvalue** `λ_min`, or `σ_min²` | renamed |
+| exchange rate `√s` | for an eigenvector, the **singular value** `σ` | renamed |
+| price `1 / √s` | `1 / σ`; its worst case is the norm of the pseudoinverse, `‖A⁺‖` | no standard name |
+| reach; covers within; oscillation scale | no standard name; closest are covering-radius and fill-distance ideas. Not the geometric **reach** of a set (Federer, 1959), which is a different quantity | the book's own, and a clash |
+| drag | close to the influence of perturbing a training input, from influence functions (Koh and Liang, 2017), which goes through the whole training loss | the book's own (6 Dec 2026) |
+| sway | the implicit-function derivative of the input that gives a wanted output | the book's own (6 Dec 2026) |
 
 ## Where to go next
 

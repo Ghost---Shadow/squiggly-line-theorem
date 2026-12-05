@@ -27,9 +27,9 @@ introduced.
 | travel | distance in weight space from the start to the nearest fit | 9 |
 | tight features | features at right angles on the data side, all of one squared length | 9 |
 | exchange rate | `√squared_length`: how much error one unit of travel removes | 9 |
-| kernel | the table of overlaps between the features of the data points | 10 |
-| strength | how much the kernel scales a pattern of error | 10 |
-| pattern | a direction in which the outputs on the training points can move, a list of length one | 10, [preliminaries](preliminaries.md) |
+| kernel | the table of overlaps between the features of the data points; the Gram matrix, for networks the neural tangent kernel | 10 |
+| strength | how much the kernel scales a pattern of error; for an eigenvector of the kernel, its eigenvalue (a squared singular value of `A`) | 10 |
+| pattern | a direction in which the outputs on the training points can move, a list of length one; the special ones are the kernel's eigenvectors | 10, [preliminaries](preliminaries.md) |
 | price | `1 / √strength`: how far the weights must move per unit of output change along a pattern | [preliminaries](preliminaries.md) |
 | drag | `abs(slope) / √strength`: how far the fit must move when a training input slides | [preliminaries](preliminaries.md) |
 | sway | `√strength / abs(slope)`: how far an input found for one model must move when the weights change | [preliminaries](preliminaries.md) |
