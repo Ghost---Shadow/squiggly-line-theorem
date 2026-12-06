@@ -8,10 +8,11 @@
 > pays for it with huge weights, and the curve goes wild between the points.
 > With fewer parameters the pattern is out of reach; with more it is cheap.
 
-**How to read this page.** It is a short course in nine sections. Section 1 shows the
-phenomenon. Section 2 fixes the notation. Sections 3 to 8 build the explanation, one
+**How to read this page.** It is a short course in ten sections. Section 1 shows the
+phenomenon. Section 2 fixes the notation and Section 3 defines patterns and strength.
+Section 4 states and proves the main theorem. Sections 5 to 9 build the explanation, one
 numbered theorem at a time: the statement in plain words and in Lean, the idea of the
-proof, a picture drawn with numbers, and where it is used. Section 9 says what to do
+proof, a picture drawn with numbers, and where it is used. Section 10 says what to do
 with it. Read a theorem's plain words first and its Lean statement only if you want
 the exact hypotheses.
 
@@ -83,10 +84,10 @@ cause is the same in deep networks is **open**.
 
 The rest of the page explains these pictures. The plan: the fit that gradient descent
 reaches is the *nearest* fit, so its distance from the start (the travel) can be
-computed from the features alone (Sections 2 to 4). The travel is largest where the
-weakest pattern is weakest, which happens at the threshold (Section 5). A long travel
-means a wild curve (Section 6). Training speed and the second descent follow
-(Sections 7 and 8).
+computed from the features alone (Sections 2, 3 and 5). The travel is largest where the
+weakest pattern is weakest, which happens at the threshold (the main theorem, Section 4).
+A weak pattern makes a long travel (Sections 5 and 6), and a long travel means a wild
+curve (Section 7). Training speed and the second descent follow (Sections 8 and 9).
 
 ## 2. Setting and notation
 
@@ -128,7 +129,7 @@ A few words come up in all of them:
 - `IS_STRETCHED_BY predict strength u` says that `u` is a pattern of the
   kernel with that strength: `A @ A.T @ u = strength * u`.
 
-## 3. Patterns, strength and price
+## 3. Patterns and strength
 
 ### Definitions
 
@@ -149,7 +150,187 @@ length one.
 
 ![Left: a heat map of the kernel for twelve training points, bright on the diagonal and with one bright off-diagonal pair for two close points. Right: two patterns as bars. All up has strength 12.7; up at one point and down at its close neighbour has strength 1.50; the weakest strength of all is 0.81.](../../figures/prelim-kernel-patterns.png)
 
-### Theorem 1 (the price of a pattern)
+## 4. The double-descent theorem: the weakest pattern is weakest at the threshold
+
+This is the main theorem of the page. It needs only the definitions of Section 3; the price of a pattern, which
+shows why a weak pattern matters, follows in Section 5.
+
+**Definition (weakest strength).** The **weakest strength** of a model is the strength of its hardest pattern, the least of the strengths of Section 3.
+(In matrix terms it is the smallest squared singular value of `A`:
+`np.linalg.svd(A, compute_uv=False).min() ** 2`.)
+
+### Theorem 1 (the weakest strength dips at the threshold)
+
+> Add waves, or any other features, one at a time. The weakest strength
+> falls until there are as many features as training points, and rises after
+> (**proved**, for any features and any points).
+
+**Idea of the proof.** Three cases.
+
+- **Fewer features than points.** A new feature adds a new way to combine
+  the old ones. Every old combination is still there (give the new feature
+  weight zero), so the worst combination can only get worse.
+- **More features than points.** A pattern's strength is a sum of squares,
+  one per feature. A new feature adds one more square, so no strength can
+  fall.
+- **Exactly as many.** The matrix is square, and the two ways of measuring
+  agree.
+
+[`DoubleDescentShape.lean`](../../../lean/SquigglyLine/Networks/DoubleDescentShape.lean)
+
+**Rests on 10 theorems of the repository:** `weakest_strength_of_a_square_map_equals_that_of_its_adjoint`, `floor_squared_is_at_most_weakest_strength`, `weakest_strength_gives_a_floor`, `weakest_strength_is_at_most_that_of_the_adjoint`, `feature_predict_equals_weighted_sum_of_columns`, `squared_length_of_correlations_equals_sum_of_squares`, `weakest_output_strength_rises_as_features_are_added`, `floor_passes_to_the_adjoint`, `weakest_weight_strength_falls_as_features_are_added`, `weakest_strength_is_at_least_zero`.
+
+```lean
+theorem weakest_strength_falls_until_the_threshold_and_rises_after
+    [FiniteDimensional ℝ Outputs]
+    (columns : ℕ → Outputs)
+    (some_training_point : 0 < Module.finrank ℝ Outputs) :
+    let point_count := Module.finrank ℝ Outputs
+    let strength    := GET_WEAKEST_STRENGTH_AT columns
+    let falls_until_the_threshold :=
+      ∀ parameter_count later_count,
+        1 ≤ parameter_count → parameter_count ≤ later_count →
+        later_count ≤ point_count →
+        strength later_count ≤ strength parameter_count
+    let rises_after_the_threshold :=
+      ∀ parameter_count later_count,
+        point_count ≤ parameter_count → parameter_count ≤ later_count →
+        strength parameter_count ≤ strength later_count
+    falls_until_the_threshold ∧ rises_after_the_threshold := by
+```
+
+*In words:* adding features one at a time, the weakest strength never rises
+before the threshold and never falls after it.
+
+In the Lean statement, `columns j` is feature `j` sampled at the
+training points, and `Outputs` has one coordinate per point, so its dimension
+is the number of points. `GET_WEAKEST_STRENGTH_AT columns p` is the smallest
+squared singular value of the first `p` columns. Nothing is assumed about the
+features or the points, beyond there being at least one point. The proof joins
+three lemmas below: falling on the left (Lemma 2), rising on the right (Lemma 3),
+and the two sides agreeing in the middle (Lemma 4).
+
+> **Key takeaway.** Whatever the features and the points, the hardest pattern is hardest exactly at the threshold, where the number of features equals the number of points.
+
+### Measuring the dip
+
+The experiment can only fail if the Lean definition and the computation disagree. The prediction, written before the run, was: no step the wrong way, and the lowest value at 20 features. It held in all 400 data sets (**measured**):
+
+![The weakest strength against the number of features, on a log scale, for 30 data sets of 20 points and their median. Every curve falls to a sharp dip at 20 features and rises after it.](../../../graphs/double_descent_weakest_strength.png)
+
+| features | 5 | 10 | 15 | 19 | **20** | 21 | 25 | 40 | 80 |
+|---|---|---|---|---|---|---|---|---|---|
+| median weakest strength | 4.6 | 0.60 | 0.0050 | 5.5e-7 | **5.0e-10** | 2.1e-8 | 2.3e-5 | 0.019 | 0.62 |
+
+Theorem 1 gives the place of the dip. Only the measurement says it is nine
+orders of magnitude deep.
+
+### Lemma 2. Below the threshold, a new feature can only weaken it
+
+[`DoubleDescentShape.lean`](../../../lean/SquigglyLine/Networks/DoubleDescentShape.lean)
+
+**Rests on 1 theorem of the repository:** `feature_predict_equals_weighted_sum_of_columns`.
+
+```lean
+theorem weakest_weight_strength_falls_as_features_are_added
+    (columns : ℕ → Outputs)
+    (parameter_count : ℕ)
+    (later_count : ℕ)
+    (some_feature : 1 ≤ parameter_count)
+    (count_grows : parameter_count ≤ later_count) :
+    let predict        := MAKE_FEATURE_PREDICT columns parameter_count
+    let bigger_predict := MAKE_FEATURE_PREDICT columns later_count
+    GET_WEAKEST_STRENGTH bigger_predict ≤ GET_WEAKEST_STRENGTH predict := by
+```
+
+*In words:* the hardest unit weight vector of a model with more features is
+at least as hard as that of a model with fewer.
+
+`GET_WEAKEST_STRENGTH map` is the least value of `‖map v‖²` over unit
+vectors `v`. Here it is taken over weight vectors: the weakest way to combine
+the features. A unit weight vector of the smaller model, padded with zeros
+for the new features, is a unit weight vector of the bigger one with the same
+prediction. So the bigger model has every option the smaller one had, and its
+least value can only be lower. (The theorem holds for any counts; it is the
+right measure while there are fewer features than points.)
+
+![The weakest weight combination against the number of features from 1 to 6, for eight random sets of features, on a log scale. Every curve falls or stays level.](../../figures/dd-thm-falls-until.png)
+
+> **Key takeaway.** Below the threshold every new feature can only make the worst combination worse.
+
+### Lemma 3. Above the threshold, a new feature can only strengthen it
+
+[`DoubleDescentShape.lean`](../../../lean/SquigglyLine/Networks/DoubleDescentShape.lean)
+
+**Rests on 2 theorems of the repository:** `feature_predict_equals_weighted_sum_of_columns`, `squared_length_of_correlations_equals_sum_of_squares`.
+
+```lean
+theorem weakest_output_strength_rises_as_features_are_added
+    [Nontrivial Outputs]
+    (columns : ℕ → Outputs)
+    (parameter_count : ℕ)
+    (later_count : ℕ)
+    (count_grows : parameter_count ≤ later_count) :
+    let predict        := MAKE_FEATURE_PREDICT columns parameter_count
+    let bigger_predict := MAKE_FEATURE_PREDICT columns later_count
+    GET_WEAKEST_STRENGTH (adjoint predict)
+      ≤ GET_WEAKEST_STRENGTH (adjoint bigger_predict) := by
+```
+
+*In words:* the weakest output pattern of a model with more features is at
+least as strong as that of a model with fewer.
+
+Now the least is taken over output patterns `u`, through `A.T`. The strength
+of `u` is `‖A.T @ u‖²`, the sum over the features of the squared overlap of
+each feature with `u`. A new feature adds one square and removes none, so
+every pattern's strength rises or stays, and so does the least of them. This
+is the right measure once there are more features than points: below the
+threshold some pattern has no overlap with any feature, and this least is
+zero.
+
+![The weakest output pattern against the number of features from 6 to 40, for eight random sets of features, on a log scale. Every curve rises or stays level.](../../figures/dd-thm-rises-after.png)
+
+> **Key takeaway.** Above the threshold every new feature can only make the worst pattern better.
+
+### Lemma 4. At the threshold the two measures agree
+
+[`DoubleDescentShape.lean`](../../../lean/SquigglyLine/Networks/DoubleDescentShape.lean)
+
+**Rests on 5 theorems of the repository:** `floor_squared_is_at_most_weakest_strength`, `weakest_strength_gives_a_floor`, `weakest_strength_is_at_most_that_of_the_adjoint`, `floor_passes_to_the_adjoint`, `weakest_strength_is_at_least_zero`.
+
+```lean
+theorem weakest_strength_of_a_square_map_equals_that_of_its_adjoint
+    [FiniteDimensional ℝ Space]
+    [FiniteDimensional ℝ Image]
+    [CompleteSpace Space]
+    [CompleteSpace Image]
+    [Nontrivial Space]
+    (map : Space →L[ℝ] Image)
+    (dimensions_agree : Module.finrank ℝ Space = Module.finrank ℝ Image) :
+    let strength_of_map     := GET_WEAKEST_STRENGTH map
+    let strength_of_adjoint := GET_WEAKEST_STRENGTH (adjoint map)
+    strength_of_map = strength_of_adjoint := by
+```
+
+*In words:* for a square matrix, the weakest weight combination and the
+weakest output pattern have the same strength.
+
+This is what joins the two halves: at `p = n` the matrix is square, and it
+does not matter which side the weakest strength is measured on. In matrix
+terms, `A.T @ A` and `A @ A.T` have the same smallest eigenvalue. The proof
+avoids eigenvalues. If `A` keeps every vector at least `f` times its length,
+`A` is one to one, so (being square) it is onto. Then for any output `u` there
+is a `v` with `A @ v = u`, and `‖u‖² = (A.T @ u) · v` gives
+`‖A.T @ u‖ ≥ f ‖u‖`. The same argument run backwards gives the other
+direction.
+
+![Left: 300 random square matrices as dots on the diagonal, the weakest weight combination equal to the weakest output pattern. Right: with 5 points, 3 features have a weakest output pattern of zero, 5 features have two equal bars, and 8 features have a weakest weight combination of zero.](../../figures/dd-thm-square-agree.png)
+
+> **Key takeaway.** At the threshold the two views of the weakest strength meet, so the fall and the rise join into one dip.
+
+## 5. The price of a pattern
+
+### Theorem 5 (the price of a pattern)
 
 [`DoubleDescent.lean`](../../../lean/SquigglyLine/Networks/DoubleDescent.lean)
 
@@ -216,12 +397,12 @@ same two points cost almost nothing when their labels agree. This is also why
 noise hurts at the threshold: noise is spread over all patterns, and its part
 along the weakest one is the part that needs the long trip.
 
-## 4. What a weak pattern costs
+## 6. What a weak pattern costs
 
-Theorem 1 is exact when the residual lies along one pattern. Four consequences bound the
+Theorem 5 is exact when the residual lies along one pattern. Four consequences bound the
 travel in general and at the ends of the scale.
 
-### Theorem 2. A weaker pattern costs at least as much
+### Theorem 6. A weaker pattern costs at least as much
 
 [`DoubleDescent.lean`](../../../lean/SquigglyLine/Networks/DoubleDescent.lean)
 
@@ -262,7 +443,7 @@ since `√s ≤ ε`.
 
 > **Key takeaway.** There is no ceiling on the price: as the strength goes to zero, the travel grows without limit.
 
-### Theorem 3. A long trip needs a weak pattern (the upper bound)
+### Theorem 7. A long trip needs a weak pattern (the upper bound)
 
 [`DoubleDescent.lean`](../../../lean/SquigglyLine/Networks/DoubleDescent.lean)
 
@@ -302,7 +483,7 @@ so the travel is small whatever the labels are.
 
 > **Key takeaway.** If every pattern is reasonably strong, the travel is small whatever the labels are. A long trip needs a weak pattern.
 
-### Proposition 4. One training point
+### Proposition 8. One training point
 
 [`DoubleDescent.lean`](../../../lean/SquigglyLine/Networks/DoubleDescent.lean)
 
@@ -334,7 +515,7 @@ and the trip shorter.
 
 > **Key takeaway.** With one point the whole story is the length of the feature vector: more features at the point, shorter trip.
 
-### Proposition 5. Strength zero: out of reach
+### Proposition 9. Strength zero: out of reach
 
 [`DoubleDescent.lean`](../../../lean/SquigglyLine/Networks/DoubleDescent.lean)
 
@@ -362,184 +543,9 @@ pattern is ignored, which is why the region below the threshold is safe.
 
 > **Key takeaway.** A pattern the features cannot reach is not paid for at all, so noise along it is ignored.
 
-## 5. Where the weakest pattern is weakest
+## 7. From the travel to the test error
 
-**Definition (weakest strength).** The **weakest strength** of a model is the strength of its hardest pattern, the least of the strengths of Section 3.
-(In matrix terms it is the smallest squared singular value of `A`:
-`np.linalg.svd(A, compute_uv=False).min() ** 2`.)
-
-### Theorem 6 (the weakest strength dips at the threshold)
-
-> Add waves, or any other features, one at a time. The weakest strength
-> falls until there are as many features as training points, and rises after
-> (**proved**, for any features and any points).
-
-**Idea of the proof.** Three cases.
-
-- **Fewer features than points.** A new feature adds a new way to combine
-  the old ones. Every old combination is still there (give the new feature
-  weight zero), so the worst combination can only get worse.
-- **More features than points.** A pattern's strength is a sum of squares,
-  one per feature. A new feature adds one more square, so no strength can
-  fall.
-- **Exactly as many.** The matrix is square, and the two ways of measuring
-  agree.
-
-[`DoubleDescentShape.lean`](../../../lean/SquigglyLine/Networks/DoubleDescentShape.lean)
-
-**Rests on 10 theorems of the repository:** `weakest_strength_of_a_square_map_equals_that_of_its_adjoint`, `floor_squared_is_at_most_weakest_strength`, `weakest_strength_gives_a_floor`, `weakest_strength_is_at_most_that_of_the_adjoint`, `feature_predict_equals_weighted_sum_of_columns`, `squared_length_of_correlations_equals_sum_of_squares`, `weakest_output_strength_rises_as_features_are_added`, `floor_passes_to_the_adjoint`, `weakest_weight_strength_falls_as_features_are_added`, `weakest_strength_is_at_least_zero`.
-
-```lean
-theorem weakest_strength_falls_until_the_threshold_and_rises_after
-    [FiniteDimensional ℝ Outputs]
-    (columns : ℕ → Outputs)
-    (some_training_point : 0 < Module.finrank ℝ Outputs) :
-    let point_count := Module.finrank ℝ Outputs
-    let strength    := GET_WEAKEST_STRENGTH_AT columns
-    let falls_until_the_threshold :=
-      ∀ parameter_count later_count,
-        1 ≤ parameter_count → parameter_count ≤ later_count →
-        later_count ≤ point_count →
-        strength later_count ≤ strength parameter_count
-    let rises_after_the_threshold :=
-      ∀ parameter_count later_count,
-        point_count ≤ parameter_count → parameter_count ≤ later_count →
-        strength parameter_count ≤ strength later_count
-    falls_until_the_threshold ∧ rises_after_the_threshold := by
-```
-
-*In words:* adding features one at a time, the weakest strength never rises
-before the threshold and never falls after it.
-
-In the Lean statement, `columns j` is feature `j` sampled at the
-training points, and `Outputs` has one coordinate per point, so its dimension
-is the number of points. `GET_WEAKEST_STRENGTH_AT columns p` is the smallest
-squared singular value of the first `p` columns. Nothing is assumed about the
-features or the points, beyond there being at least one point. The proof joins
-three lemmas below: falling on the left (Lemma 7), rising on the right (Lemma 8),
-and the two sides agreeing in the middle (Lemma 9).
-
-> **Key takeaway.** Whatever the features and the points, the hardest pattern is hardest exactly at the threshold, where the number of features equals the number of points.
-
-### Measuring the dip
-
-The experiment can only fail if the Lean definition and the computation disagree. The prediction, written before the run, was: no step the wrong way, and the lowest value at 20 features. It held in all 400 data sets (**measured**):
-
-![The weakest strength against the number of features, on a log scale, for 30 data sets of 20 points and their median. Every curve falls to a sharp dip at 20 features and rises after it.](../../../graphs/double_descent_weakest_strength.png)
-
-| features | 5 | 10 | 15 | 19 | **20** | 21 | 25 | 40 | 80 |
-|---|---|---|---|---|---|---|---|---|---|
-| median weakest strength | 4.6 | 0.60 | 0.0050 | 5.5e-7 | **5.0e-10** | 2.1e-8 | 2.3e-5 | 0.019 | 0.62 |
-
-Theorem 6 gives the place of the dip. Only the measurement says it is nine
-orders of magnitude deep.
-
-### Lemma 7. Below the threshold, a new feature can only weaken it
-
-[`DoubleDescentShape.lean`](../../../lean/SquigglyLine/Networks/DoubleDescentShape.lean)
-
-**Rests on 1 theorem of the repository:** `feature_predict_equals_weighted_sum_of_columns`.
-
-```lean
-theorem weakest_weight_strength_falls_as_features_are_added
-    (columns : ℕ → Outputs)
-    (parameter_count : ℕ)
-    (later_count : ℕ)
-    (some_feature : 1 ≤ parameter_count)
-    (count_grows : parameter_count ≤ later_count) :
-    let predict        := MAKE_FEATURE_PREDICT columns parameter_count
-    let bigger_predict := MAKE_FEATURE_PREDICT columns later_count
-    GET_WEAKEST_STRENGTH bigger_predict ≤ GET_WEAKEST_STRENGTH predict := by
-```
-
-*In words:* the hardest unit weight vector of a model with more features is
-at least as hard as that of a model with fewer.
-
-`GET_WEAKEST_STRENGTH map` is the least value of `‖map v‖²` over unit
-vectors `v`. Here it is taken over weight vectors: the weakest way to combine
-the features. A unit weight vector of the smaller model, padded with zeros
-for the new features, is a unit weight vector of the bigger one with the same
-prediction. So the bigger model has every option the smaller one had, and its
-least value can only be lower. (The theorem holds for any counts; it is the
-right measure while there are fewer features than points.)
-
-![The weakest weight combination against the number of features from 1 to 6, for eight random sets of features, on a log scale. Every curve falls or stays level.](../../figures/dd-thm-falls-until.png)
-
-> **Key takeaway.** Below the threshold every new feature can only make the worst combination worse.
-
-### Lemma 8. Above the threshold, a new feature can only strengthen it
-
-[`DoubleDescentShape.lean`](../../../lean/SquigglyLine/Networks/DoubleDescentShape.lean)
-
-**Rests on 2 theorems of the repository:** `feature_predict_equals_weighted_sum_of_columns`, `squared_length_of_correlations_equals_sum_of_squares`.
-
-```lean
-theorem weakest_output_strength_rises_as_features_are_added
-    [Nontrivial Outputs]
-    (columns : ℕ → Outputs)
-    (parameter_count : ℕ)
-    (later_count : ℕ)
-    (count_grows : parameter_count ≤ later_count) :
-    let predict        := MAKE_FEATURE_PREDICT columns parameter_count
-    let bigger_predict := MAKE_FEATURE_PREDICT columns later_count
-    GET_WEAKEST_STRENGTH (adjoint predict)
-      ≤ GET_WEAKEST_STRENGTH (adjoint bigger_predict) := by
-```
-
-*In words:* the weakest output pattern of a model with more features is at
-least as strong as that of a model with fewer.
-
-Now the least is taken over output patterns `u`, through `A.T`. The strength
-of `u` is `‖A.T @ u‖²`, the sum over the features of the squared overlap of
-each feature with `u`. A new feature adds one square and removes none, so
-every pattern's strength rises or stays, and so does the least of them. This
-is the right measure once there are more features than points: below the
-threshold some pattern has no overlap with any feature, and this least is
-zero.
-
-![The weakest output pattern against the number of features from 6 to 40, for eight random sets of features, on a log scale. Every curve rises or stays level.](../../figures/dd-thm-rises-after.png)
-
-> **Key takeaway.** Above the threshold every new feature can only make the worst pattern better.
-
-### Lemma 9. At the threshold the two measures agree
-
-[`DoubleDescentShape.lean`](../../../lean/SquigglyLine/Networks/DoubleDescentShape.lean)
-
-**Rests on 5 theorems of the repository:** `floor_squared_is_at_most_weakest_strength`, `weakest_strength_gives_a_floor`, `weakest_strength_is_at_most_that_of_the_adjoint`, `floor_passes_to_the_adjoint`, `weakest_strength_is_at_least_zero`.
-
-```lean
-theorem weakest_strength_of_a_square_map_equals_that_of_its_adjoint
-    [FiniteDimensional ℝ Space]
-    [FiniteDimensional ℝ Image]
-    [CompleteSpace Space]
-    [CompleteSpace Image]
-    [Nontrivial Space]
-    (map : Space →L[ℝ] Image)
-    (dimensions_agree : Module.finrank ℝ Space = Module.finrank ℝ Image) :
-    let strength_of_map     := GET_WEAKEST_STRENGTH map
-    let strength_of_adjoint := GET_WEAKEST_STRENGTH (adjoint map)
-    strength_of_map = strength_of_adjoint := by
-```
-
-*In words:* for a square matrix, the weakest weight combination and the
-weakest output pattern have the same strength.
-
-This is what joins the two halves: at `p = n` the matrix is square, and it
-does not matter which side the weakest strength is measured on. In matrix
-terms, `A.T @ A` and `A @ A.T` have the same smallest eigenvalue. The proof
-avoids eigenvalues. If `A` keeps every vector at least `f` times its length,
-`A` is one to one, so (being square) it is onto. Then for any output `u` there
-is a `v` with `A @ v = u`, and `‖u‖² = (A.T @ u) · v` gives
-`‖A.T @ u‖ ≥ f ‖u‖`. The same argument run backwards gives the other
-direction.
-
-![Left: 300 random square matrices as dots on the diagonal, the weakest weight combination equal to the weakest output pattern. Right: with 5 points, 3 features have a weakest output pattern of zero, 5 features have two equal bars, and 8 features have a weakest weight combination of zero.](../../figures/dd-thm-square-agree.png)
-
-> **Key takeaway.** At the threshold the two views of the weakest strength meet, so the fall and the rise join into one dip.
-
-## 6. From the travel to the test error
-
-Theorem 3 says a long trip needs a weak pattern. Theorem 10 says a wild curve needs a long trip. Together they tie the weakest pattern to the wild curve.
+Theorem 7 says a long trip needs a weak pattern. Theorem 10 says a wild curve needs a long trip. Together they tie the weakest pattern to the wild curve.
 
 ### Theorem 10. A short trip keeps the curve tame
 
@@ -595,7 +601,7 @@ Each pattern goes through three stages as features are added:
 Being unable to fit the noise is safe. Being barely able to is the worst
 case. Being easily able to is safe again.
 
-## 7. Training: strong patterns first
+## 8. Training: strong patterns first
 
 The nearest fit is where gradient descent from the start ends. On the way it fits the patterns in order of strength.
 
@@ -664,7 +670,7 @@ weight decay does, which is the advice "near the threshold, cap the price".
 
 > **Key takeaway.** Stopping early refuses an expensive pattern at least as firmly as weight decay does.
 
-## 8. Past the threshold
+## 9. Past the threshold
 
 ### Theorem 13. More features never move the fit away
 
@@ -804,7 +810,7 @@ is 5 times for the flat waves, and for the `1/k` waves the largest error is
 the underfit one at 3 parameters, not the bump. I had expected the
 mismatch of the target to act like noise; it does, but weakly.
 
-## 9. What to do with it
+## 10. What to do with it
 
 1. **Do not size a model near the number of training examples.** Stay well
    below or go well above. The old advice against "too many parameters" was
@@ -854,15 +860,15 @@ The dip in the weakest strength is item 2, the cost of noise is item 3, and the 
 
 **One line per theorem.**
 
-- **Theorem 1.** A pattern costs its amount divided by the square root of its strength. Strong patterns are cheap, weak ones expensive.
-- **Theorem 2.** There is no ceiling on the price: as the strength goes to zero, the travel grows without limit.
-- **Theorem 3.** If every pattern is reasonably strong, the travel is small whatever the labels are. A long trip needs a weak pattern.
-- **Proposition 4.** With one point the whole story is the length of the feature vector: more features at the point, shorter trip.
-- **Proposition 5.** A pattern the features cannot reach is not paid for at all, so noise along it is ignored.
-- **Theorem 6.** Whatever the features and the points, the hardest pattern is hardest exactly at the threshold, where the number of features equals the number of points.
-- **Lemma 7.** Below the threshold every new feature can only make the worst combination worse.
-- **Lemma 8.** Above the threshold every new feature can only make the worst pattern better.
-- **Lemma 9.** At the threshold the two views of the weakest strength meet, so the fall and the rise join into one dip.
+- **Theorem 1.** Whatever the features and the points, the hardest pattern is hardest exactly at the threshold, where the number of features equals the number of points.
+- **Lemma 2.** Below the threshold every new feature can only make the worst combination worse.
+- **Lemma 3.** Above the threshold every new feature can only make the worst pattern better.
+- **Lemma 4.** At the threshold the two views of the weakest strength meet, so the fall and the rise join into one dip.
+- **Theorem 5.** A pattern costs its amount divided by the square root of its strength. Strong patterns are cheap, weak ones expensive.
+- **Theorem 6.** There is no ceiling on the price: as the strength goes to zero, the travel grows without limit.
+- **Theorem 7.** If every pattern is reasonably strong, the travel is small whatever the labels are. A long trip needs a weak pattern.
+- **Proposition 8.** With one point the whole story is the length of the feature vector: more features at the point, shorter trip.
+- **Proposition 9.** A pattern the features cannot reach is not paid for at all, so noise along it is ignored.
 - **Theorem 10.** The curve can only go wild between the points if the trip was long.
 - **Theorem 11.** Gradient descent fits strong patterns first and weak ones last, so the expensive patterns are the last to be learned.
 - **Theorem 12.** Stopping early refuses an expensive pattern at least as firmly as weight decay does.
