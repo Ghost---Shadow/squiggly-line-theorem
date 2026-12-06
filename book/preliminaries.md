@@ -276,6 +276,10 @@ hard.
   "both up" is strong (strength 2 in the example), since every feature agrees on
   it.
 
+Patterns and strengths exist without labels: they are fixed by the features and
+the training inputs. Labels enter only through the residual, which says how much
+of each pattern is still to be fitted.
+
 A sample is not hard on its own. The same two points with agreeing labels cost
 almost nothing, and with conflicting labels they cost a travel of `r / √s` with
 a tiny `s`. What is hard is the part of the residual that lies along a weak

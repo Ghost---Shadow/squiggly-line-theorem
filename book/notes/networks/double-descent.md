@@ -184,6 +184,14 @@ Why:
 - **Exactly as many.** The matrix is square, and the two ways of measuring
   agree.
 
+**Takeaway.** Three facts fit together, and none of them needs the labels to state:
+
+1. **Models learn easy to hard.** Gradient descent fits a pattern at a speed set by its strength, so strong patterns go first and weak ones last. Adding features does the same in model size: the first features give the strong patterns, and each new one makes a weaker pattern reachable, until the weakest is reached at the threshold.
+2. **Patterns and strengths exist without labels.** They are fixed by the features and the training inputs alone. The labels enter only through the residual, which says how much of each pattern still has to be fitted.
+3. **The labels decide whether the weak pattern hurts.** The travel is `r1²/s1 + r2²/s2 + …`, so a weak pattern is costly only when the residual has a part along it. Noise and conflicting labels on close neighbours do, a clean smooth target hardly does.
+
+The dip in the weakest strength is item 2, the cost of noise is item 3, and the long trip and the wild curve between the points follow from the two together.
+
 The Lean statement, from [`DoubleDescentShape.lean`](../../../lean/SquigglyLine/Networks/DoubleDescentShape.lean):
 
 **Rests on 10 theorems of the repository:** `weakest_strength_of_a_square_map_equals_that_of_its_adjoint`, `floor_squared_is_at_most_weakest_strength`, `weakest_strength_gives_a_floor`, `weakest_strength_is_at_most_that_of_the_adjoint`, `feature_predict_equals_weighted_sum_of_columns`, `squared_length_of_correlations_equals_sum_of_squares`, `weakest_output_strength_rises_as_features_are_added`, `floor_passes_to_the_adjoint`, `weakest_weight_strength_falls_as_features_are_added`, `weakest_strength_is_at_least_zero`.
@@ -365,6 +373,10 @@ facts are not counted). The main theorem of the page, the weakest strength dippi
 stated above; the price theorems come first here, then the bridge to the curve,
 then the small facts.
 
+Each theorem has a picture drawn with numbers from small random models, in
+[`diagrams_double_descent_theorems.ipynb`](../../../experiments/diagrams/diagrams_double_descent_theorems.ipynb);
+the notebook asserts that the theorem's claim holds in the drawn numbers.
+
 Each theorem below is copied from its Lean file. A few words come up in all
 of them:
 
@@ -416,6 +428,8 @@ zero, the travel has no upper limit. It follows from the price of a pattern
 (below),
 since `√s ≤ ε`.
 
+![Travel against strength on log scales for a residual of size 1: a falling line, travel equal to one over the square root of strength, with measured dots on it. The region where the strength is at most epsilon squared is shaded; there every point is above the horizontal line at one over epsilon.](../../figures/dd-thm-weaker-costs-more.png)
+
 ### At the threshold the two measures agree
 
 [`DoubleDescentShape.lean`](../../../lean/SquigglyLine/Networks/DoubleDescentShape.lean)
@@ -447,6 +461,8 @@ avoids eigenvalues. If `A` keeps every vector at least `f` times its length,
 is a `v` with `A @ v = u`, and `‖u‖² = (A.T @ u) · v` gives
 `‖A.T @ u‖ ≥ f ‖u‖`. The same argument run backwards gives the other
 direction.
+
+![Left: 300 random square matrices as dots on the diagonal, the weakest weight combination equal to the weakest output pattern. Right: with 5 points, 3 features have a weakest output pattern of zero, 5 features have two equal bars, and 8 features have a weakest weight combination of zero.](../../figures/dd-thm-square-agree.png)
 
 ### The price of a pattern
 
@@ -482,6 +498,8 @@ writes down the nearest fit, `start + A.T @ (residual / s)`, and measures it.
 Its squared length is `residual · residual / s`, because `A.T` stretches a
 pattern of strength `s` by `√s`. The theorem asks for the whole residual to lie
 along one pattern; that is what makes the answer exact.
+
+![Measured travel to the nearest fit against residual over the square root of strength, for 60 random models and patterns: every dot lies on the diagonal.](../../figures/dd-thm-price.png)
 
 ### A long trip needs a weak pattern
 
@@ -519,6 +537,8 @@ output pattern has strength at least `kernel_floor` (`u · A @ A.T @ u` is
 is cheap. Read with the dip theorem: far from the threshold the floor is high,
 so the travel is small whatever the labels are.
 
+![Measured travel against the bound residual over the square root of the weakest strength, for 300 residuals of one model. Every dot is on or below the diagonal; the dots on the diagonal are dark, meaning most of their residual lies along the weakest pattern.](../../figures/dd-thm-long-trip-weak.png)
+
 ### One training point
 
 [`DoubleDescent.lean`](../../../lean/SquigglyLine/Networks/DoubleDescent.lean)
@@ -546,6 +566,8 @@ output is the inner product of the weights with `feature_vector`. There is one
 pattern, its strength is `‖feature_vector‖²`, and the price formula gives
 `error / ‖feature_vector‖`. More features at the point make the vector longer
 and the trip shorter.
+
+![Two panels in the plane of two weights. A line of fits, the start, the feature vector and the shortest arrow from the start to the line. A short feature vector (length 0.61) gives a travel of 1.64; a long one (length 1.94) gives a travel of 0.52.](../../figures/dd-thm-one-point.png)
 
 ### A short trip keeps the curve tame
 
@@ -581,6 +603,8 @@ Cauchy–Schwarz: the change is `features · (weights - start)`, at most
 `‖features‖ × ‖weights - start‖`. So a curve can only go wild between the
 points if the trip was long.
 
+![Output change at 400 new inputs against the length of the new input's features times the travel: every dot is on or below the diagonal.](../../figures/dd-thm-tame.png)
+
 ### Above the threshold, a new feature can only strengthen it
 
 [`DoubleDescentShape.lean`](../../../lean/SquigglyLine/Networks/DoubleDescentShape.lean)
@@ -611,6 +635,8 @@ is the right measure once there are more features than points: below the
 threshold some pattern has no overlap with any feature, and this least is
 zero.
 
+![The weakest output pattern against the number of features from 6 to 40, for eight random sets of features, on a log scale. Every curve rises or stays level.](../../figures/dd-thm-rises-after.png)
+
 ### Below the threshold, a new feature can only weaken it
 
 [`DoubleDescentShape.lean`](../../../lean/SquigglyLine/Networks/DoubleDescentShape.lean)
@@ -639,6 +665,8 @@ for the new features, is a unit weight vector of the bigger one with the same
 prediction. So the bigger model has every option the smaller one had, and its
 least value can only be lower. (The theorem holds for any counts; it is the
 right measure while there are fewer features than points.)
+
+![The weakest weight combination against the number of features from 1 to 6, for eight random sets of features, on a log scale. Every curve falls or stays level.](../../figures/dd-thm-falls-until.png)
 
 ### Strong patterns are learned first
 
@@ -671,6 +699,8 @@ So the expensive patterns, the ones that make the peak, are the last to be
 fitted, and stopping early leaves them mostly unfitted. The condition
 `learning_rate × strong_strength ≤ 1` keeps the step from overshooting.
 
+![The share of the error left against the number of gradient steps for patterns of strength 2, 0.5, 0.1 and 0.01. The stronger the pattern, the faster its curve falls; the curves never cross.](../../figures/dd-thm-strong-first.png)
+
 ### Early stopping cuts at least as hard as weight decay
 
 [`WeightDecay.lean`](../../../lean/SquigglyLine/Supporting/Training/WeightDecay.lean)
@@ -697,6 +727,8 @@ with penalty `1 / (t × learning_rate)` leaves. The first is never larger. So
 stopping after `t` steps refuses an expensive pattern at least as firmly as
 weight decay does, which is the advice "near the threshold, cap the price".
 
+![The share of the error left against the number of steps for three rates. For each rate the solid line, stopping after t steps, is below the dashed line, weight decay.](../../figures/dd-thm-early-stop-vs-decay.png)
+
 ### Strength zero: out of reach
 
 [`DoubleDescent.lean`](../../../lean/SquigglyLine/Networks/DoubleDescent.lean)
@@ -720,6 +752,8 @@ The other end of the scale. If `A @ A.T @ u = 0`, then `A.T @ u = 0`: no
 feature overlaps with `u` at all. Every output the model can make is then
 perpendicular to `u`, so `u` itself is not one of them. Noise along such a
 pattern is ignored, which is why the region below the threshold is safe.
+
+![The plane of the outputs at two training points. The outputs the model can make are a line through the start; a residual along the perpendicular pattern, of strength zero, points away from the line, so it cannot be produced.](../../figures/dd-thm-strength-zero.png)
 
 ### More features never move the fit away
 
@@ -747,3 +781,5 @@ The second descent of the travel. `predict.coprod extra_predict` is the bigger
 model: the old outputs plus those of the new weights. Every fit of the smaller
 model is a fit of the bigger one, with the new weights left at zero, at the
 same distance. So the nearest fit of the bigger model is at least as near.
+
+![The travel to the nearest fit against the number of features from 6 to 60, for eight random problems. Every curve falls or stays level.](../../figures/dd-thm-more-features-nearer.png)
