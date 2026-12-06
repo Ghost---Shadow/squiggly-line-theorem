@@ -226,132 +226,27 @@ better than predicting zero. Scaling fast waves down makes smooth patterns
 cheap, and the second descent ends below the first. The model has to be
 large, and its cheap patterns have to be the right ones.
 
-## A dense ReLU layer: the peak is where the rank reaches the points
-
-The same experiment with the waves replaced by a dense ReLU layer: `P`
-hidden units `relu(a x + b)`, with `a` and `b` drawn from the standard normal
-(the usual random start), and only the output weights fitted, from zero. The
-model is still linear in the weights it fits, so the travel is still exact.
-The prediction was written before the run (Experiment 3 of the notebook):
-both peaks at the same `P`, somewhere from 20 to 33, and a drop of at least
-100 times by 513 parameters.
-
-![Test error (top) and travel (bottom) against the number of output weights, log scales, for a dense ReLU layer with a random start (orange) and, thin and grey, the flat waves for comparison. The waves have one sharp peak at 20. The ReLU layer has no sharp peak: its test error rises slowly to about 0.75 between 49 and 257 units, and its travel peaks at 65. A dashed line at 256 marks where the rank of the ReLU features reaches the number of points.](../../../graphs/double_descent_relu.png)
-
-| ReLU units | test error | travel | rank at the 20 points | weakest strength |
-|---|---|---|---|---|
-| 5 | 0.28 | 10 | 4 | (below the threshold) |
-| 17 | 0.085 | 61 | 9 | (below the threshold) |
-| 20 | 0.098 | 62 | 10 | 0 |
-| 33 | 0.24 | 118 | 13 | 0 |
-| 65 | 0.72 | **209** | 17 | 0 |
-| 129 | 0.75 | 143 | 19 | 0 |
-| 257 | **0.77** | 139 | 20 | 2 × 10⁻⁷ |
-| 513 | 0.62 | 75 | 20 | 3 × 10⁻⁶ |
-
-(**measured**, medians of 300 data sets; "0" is zero up to float rounding.
-About 27% of the units are dead on every training point.)
-
-**The prediction failed, on all three counts.** The test error peaks at 257
-units, not 20 to 33; the travel peaks at 65, not with it; and the error falls
-only 1.2 times from its peak to 513 units, not 100 times. By the stop rule
-written before the run, this ReLU layer does **not** show the travel peak at
-20 parameters.
-
-**Why: 20 units are not 20 different features.** On one input, a ReLU unit
-is a bent line, and the bend sits at `x = -b / a`. With `a` and `b` standard
-normal, that bend falls outside the data (from -1 to 1) about half the
-time. A unit bent outside the data is, on the data, either zero (dead) or a
-straight line, and all straight lines together are worth only two features
-(`1` and `x`). Two units bent in the same gap between neighbouring points
-are nearly copies. So the rank, the number of really different features at
-the training points, grows slowly: 10 at 20 units, 17 at 65, 20 only at
-about 257.
-
-**What this says about the theory.** The threshold is not "as many
-parameters as points". It is "as many *different* features as points": the
-rank. The weakest strength is exactly zero until the rank reaches 20, so no
-exact fit exists and the "travel" is to the least-squares fit; it is tiny
-but not zero only from 257 units on, where the test error peaks. The waves
-reach full rank at 21 parameters, so for them the two counts agree. For the
-ReLU layer they are an order of magnitude apart, and the peak is smeared
-over the whole range between.
-
-### Spreading the bends over the data
-
-The obvious repair: draw each bend `t` uniform on `[-1, 1]` (unit
-`relu(a (x - t))`, slope `a` standard normal), so that no unit is wasted
-outside the data. This is Experiment 4 of the notebook, again with the
-prediction written before the run: the rank reaches 20 within 20 to 65 units,
-one shared peak of test error and travel in that range, and a drop of at least
-10 times by 513 units.
-
-![The same two graphs with a third line, purple, for the ReLU layer with its bends spread over the data. Its travel is a wide hump with its top at 20 units and 625, falling to 63 at 513 units. Its test error stays between 0.8 and 1.4 from 20 units to 513, with no second descent. The dashed line at 97 marks where the median rank reaches 20.](../../../graphs/double_descent_relu_spread.png)
-
-| ReLU units, bends spread | test error | travel | rank at the 20 points | weakest strength |
-|---|---|---|---|---|
-| 9 | 0.078 | 135 | 8 | (below the threshold) |
-| 20 | 1.30 | **625** | 14 | 0 |
-| 41 | **1.37** | 401 | 18 | 0 |
-| 65 | 1.34 | 403 | 19 | 0 |
-| 97 | 1.28 | 249 | 20 | 2 × 10⁻⁹ |
-| 257 | 0.87 | 117 | 20 | 1 × 10⁻⁶ |
-| 513 | 0.84 | 63 | 20 | 6 × 10⁻⁶ |
-
-(**measured**, medians of 300 data sets; only 5% of the units are dead now.)
-
-**The prediction failed again, on three of its four parts.** The rank
-reaches 20 at 97 units, not within 65; the test-error peak (41) and the
-travel peak (20) are at different places; and the error falls only 1.6 times
-after its peak. (The peak does lie in 20 to 65.) By the stop rule, spreading
-the bends does **not** restore the sharp peak of the waves.
-
-What the numbers do say:
-
-- **The rank is still slow, for the same reason in a milder form.** A unit
-  adds features only in the gap of its bend, so to touch most of the 19 gaps
-  between neighbouring points takes many more than 19 units, the
-  coupon-collector count. 20 units give a rank of only 14.
-- **The travel does peak at 20 units** (625), the number of points, though
-  the hump is wide and the rank there is only 14. The test error does not
-  follow it: it is about 1 from 20 units on, and above the 0.32 of predicting
-  zero.
-- **There is no second descent in this range.** At 513 units the weakest
-  strength is `6 × 10⁻⁶`, against 0.011 for the waves scaled by `1/k` and 202
-  for the flat waves (Experiment 1). Smooth ReLU sums make the fast patterns
-  very weak, so fitting the noise costs a long trip (63, against 3.2 for the
-  `1/k` waves), and the test error stays high. That is the page's own price
-  rule applied to a new set of features; I did not check it further, so read
-  it as a reading of the numbers, not a result.
-
-What is **open** here: a ReLU layer with a bias, or with units scaled so
-that the fast patterns are not so weak; and a layer whose hidden weights are
-trained too, which this page does not cover. Neither is run.
-
 ## Without noise: the peak almost disappears
 
-The same four families, with the labels exactly the target and no noise
+The same two families, with the labels exactly the target and no noise
 (Experiment 5 of the notebook, predictions written before the run).
 
-![Test error (top) and travel (bottom) against the number of parameters for four families, solid lines without noise and thin dashed lines of the same colour with noise. Dashed, the waves peak at about 10 to the 5 at 20 parameters. Solid, the flat waves have a small bump at 19 parameters of about 0.33 and then climb slowly to 0.31; the waves scaled by 1/k have a small bump and then settle near 0.04; both ReLU layers fall steadily from 0.3 to about 0.001 with no bump at all.](../../../graphs/double_descent_noiseless.png)
+![Test error (top) and travel (bottom) against the number of parameters for the two families of waves, solid lines without noise and thin dashed lines of the same colour with noise. Dashed, the waves peak at about 10 to the 5 at 20 parameters. Solid, the flat waves have a small bump at 19 parameters of about 0.33 and then climb slowly to 0.31; the waves scaled by 1/k have a small bump and then settle near 0.04.](../../../graphs/double_descent_noiseless.png)
 
-| parameters | flat waves | `1/k` waves | ReLU, standard start | ReLU, bends spread |
-|---|---|---|---|---|
-| 9 | 0.065 | 0.069 | 0.087 | 0.048 |
-| 19 | **0.33** | **0.21** | 0.020 | 0.014 |
-| 21 | 0.16 | 0.16 | 0.021 | 0.015 |
-| 65 | 0.24 | 0.038 | 0.0032 | 0.0015 |
-| 513 | 0.31 | 0.039 | 0.0009 | 0.0005 |
+| parameters | flat waves | `1/k` waves |
+|---|---|---|
+| 9 | 0.065 | 0.069 |
+| 19 | **0.33** | **0.21** |
+| 21 | 0.16 | 0.16 |
+| 65 | 0.24 | 0.038 |
+| 513 | 0.31 | 0.039 |
 
-(test error, **measured**, medians of 300 data sets.)
+(test error, **measured**, medians of 300 data sets. A dense ReLU layer is left for another day.)
 
-**Your intuition is mostly right.** Without noise, the error falls until
-the model has about as many parameters as points and then flattens:
+**Your intuition is half right.** Without noise, the error falls until
+the model has about as many parameters as points; what happens next depends
+on the family:
 
-- **Both ReLU layers** fall steadily with no bump, to 0.0009 and 0.0005 and
-  almost flat from 257 units on. A sum of bent lines can approximate a
-  smooth curve as closely as you like, and with nothing to fit but a smooth
-  curve, more units only help.
 - **The `1/k` waves** have a small bump at the threshold (0.21, against 0.069
   at 9 parameters), then settle at about 0.04. That floor is not noise: the
   target's frequency `1.5π` is between two of the waves, so no sum of waves
@@ -371,8 +266,7 @@ weakest strength; the weakest strength alone, with exact labels, makes only
 a small bump.
 
 **Predictions against measurement:** the test error at 513 was predicted at
-least 0.25 for the flat waves (0.31, held), at most 0.1 for both ReLU layers
-(0.0009 and 0.0005, held), and at most 0.03 for the `1/k` waves (0.039,
+least 0.25 for the flat waves (0.31, held) and at most 0.03 for the `1/k` waves (0.039,
 **failed**, close: the floor of the family is 0.04). The prediction that the
 peak stays, at 19 or 21 and at least 100 times the value at 9, **failed**: it
 is 5 times for the flat waves, and for the `1/k` waves the largest error is
