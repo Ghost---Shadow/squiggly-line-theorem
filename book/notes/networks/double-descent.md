@@ -193,6 +193,8 @@ pattern `(1, -1)/√2` has strength about `ε²/2` and `(1, 1)/√2` has strengt
 that a residual of 1 along each costs travels of about `√2/ε` and `1/√2`. (This is the
 example of the Preliminaries.)
 
+> **Key takeaway.** A pattern costs its amount divided by the square root of its strength. Strong patterns are cheap, weak ones expensive.
+
 ### Remark: hard and easy samples
 
 This is an interpretation, not part of the Lean statements.
@@ -250,6 +252,8 @@ since `√s ≤ ε`.
 
 ![Travel against strength on log scales for a residual of size 1: a falling line, travel equal to one over the square root of strength, with measured dots on it. The region where the strength is at most epsilon squared is shaded; there every point is above the horizontal line at one over epsilon.](../../figures/dd-thm-weaker-costs-more.png)
 
+> **Key takeaway.** There is no ceiling on the price: as the strength goes to zero, the travel grows without limit.
+
 ### Theorem 3. A long trip needs a weak pattern (the upper bound)
 
 [`DoubleDescent.lean`](../../../lean/SquigglyLine/Networks/DoubleDescent.lean)
@@ -288,6 +292,8 @@ so the travel is small whatever the labels are.
 
 ![Measured travel against the bound residual over the square root of the weakest strength, for 300 residuals of one model. Every dot is on or below the diagonal; the dots on the diagonal are dark, meaning most of their residual lies along the weakest pattern.](../../figures/dd-thm-long-trip-weak.png)
 
+> **Key takeaway.** If every pattern is reasonably strong, the travel is small whatever the labels are. A long trip needs a weak pattern.
+
 ### Proposition 4. One training point
 
 [`DoubleDescent.lean`](../../../lean/SquigglyLine/Networks/DoubleDescent.lean)
@@ -318,6 +324,8 @@ and the trip shorter.
 
 ![Two panels in the plane of two weights. A line of fits, the start, the feature vector and the shortest arrow from the start to the line. A short feature vector (length 0.61) gives a travel of 1.64; a long one (length 1.94) gives a travel of 0.52.](../../figures/dd-thm-one-point.png)
 
+> **Key takeaway.** With one point the whole story is the length of the feature vector: more features at the point, shorter trip.
+
 ### Proposition 5. Strength zero: out of reach
 
 [`DoubleDescent.lean`](../../../lean/SquigglyLine/Networks/DoubleDescent.lean)
@@ -343,6 +351,8 @@ perpendicular to `u`, so `u` itself is not one of them. Noise along such a
 pattern is ignored, which is why the region below the threshold is safe.
 
 ![The plane of the outputs at two training points. The outputs the model can make are a line through the start; a residual along the perpendicular pattern, of strength zero, points away from the line, so it cannot be produced.](../../figures/dd-thm-strength-zero.png)
+
+> **Key takeaway.** A pattern the features cannot reach is not paid for at all, so noise along it is ignored.
 
 ## 5. Where the weakest pattern is weakest
 
@@ -401,6 +411,8 @@ features or the points, beyond there being at least one point. The proof joins
 three lemmas below: falling on the left (Lemma 7), rising on the right (Lemma 8),
 and the two sides agreeing in the middle (Lemma 9).
 
+> **Key takeaway.** Whatever the features and the points, the hardest pattern is hardest exactly at the threshold, where the number of features equals the number of points.
+
 ### Measuring the dip
 
 The experiment can only fail if the Lean definition and the computation disagree. The prediction, written before the run, was: no step the wrong way, and the lowest value at 20 features. It held in all 400 data sets (**measured**):
@@ -445,6 +457,8 @@ right measure while there are fewer features than points.)
 
 ![The weakest weight combination against the number of features from 1 to 6, for eight random sets of features, on a log scale. Every curve falls or stays level.](../../figures/dd-thm-falls-until.png)
 
+> **Key takeaway.** Below the threshold every new feature can only make the worst combination worse.
+
 ### Lemma 8. Above the threshold, a new feature can only strengthen it
 
 [`DoubleDescentShape.lean`](../../../lean/SquigglyLine/Networks/DoubleDescentShape.lean)
@@ -476,6 +490,8 @@ threshold some pattern has no overlap with any feature, and this least is
 zero.
 
 ![The weakest output pattern against the number of features from 6 to 40, for eight random sets of features, on a log scale. Every curve rises or stays level.](../../figures/dd-thm-rises-after.png)
+
+> **Key takeaway.** Above the threshold every new feature can only make the worst pattern better.
 
 ### Lemma 9. At the threshold the two measures agree
 
@@ -510,6 +526,8 @@ is a `v` with `A @ v = u`, and `‖u‖² = (A.T @ u) · v` gives
 direction.
 
 ![Left: 300 random square matrices as dots on the diagonal, the weakest weight combination equal to the weakest output pattern. Right: with 5 points, 3 features have a weakest output pattern of zero, 5 features have two equal bars, and 8 features have a weakest weight combination of zero.](../../figures/dd-thm-square-agree.png)
+
+> **Key takeaway.** At the threshold the two views of the weakest strength meet, so the fall and the rise join into one dip.
 
 ## 6. From the travel to the test error
 
@@ -550,6 +568,8 @@ Cauchy–Schwarz: the change is `features · (weights - start)`, at most
 points if the trip was long.
 
 ![Output change at 400 new inputs against the length of the new input's features times the travel: every dot is on or below the diagonal.](../../figures/dd-thm-tame.png)
+
+> **Key takeaway.** The curve can only go wild between the points if the trip was long.
 
 ### The three stages
 
@@ -604,6 +624,8 @@ fitted, and stopping early leaves them mostly unfitted. The condition
 
 ![The share of the error left against the number of gradient steps for patterns of strength 2, 0.5, 0.1 and 0.01. The stronger the pattern, the faster its curve falls; the curves never cross.](../../figures/dd-thm-strong-first.png)
 
+> **Key takeaway.** Gradient descent fits strong patterns first and weak ones last, so the expensive patterns are the last to be learned.
+
 ### Theorem 12. Early stopping cuts at least as hard as weight decay
 
 [`WeightDecay.lean`](../../../lean/SquigglyLine/Supporting/Training/WeightDecay.lean)
@@ -631,6 +653,8 @@ stopping after `t` steps refuses an expensive pattern at least as firmly as
 weight decay does, which is the advice "near the threshold, cap the price".
 
 ![The share of the error left against the number of steps for three rates. For each rate the solid line, stopping after t steps, is below the dashed line, weight decay.](../../figures/dd-thm-early-stop-vs-decay.png)
+
+> **Key takeaway.** Stopping early refuses an expensive pattern at least as firmly as weight decay does.
 
 ## 8. Past the threshold
 
@@ -662,6 +686,8 @@ model is a fit of the bigger one, with the new weights left at zero, at the
 same distance. So the nearest fit of the bigger model is at least as near.
 
 ![The travel to the nearest fit against the number of features from 6 to 60, for eight random problems. Every curve falls or stays level.](../../figures/dd-thm-more-features-nearer.png)
+
+> **Key takeaway.** Past the threshold, adding features never moves the fit further away: this is the second descent of the travel.
 
 ### Which waves are cheap
 
@@ -808,12 +834,28 @@ mismatch of the target to act like noise; it does, but weakly.
   page adds is the link to the travel, the distance the rest of this project
   measures.
 
-## Summary
+## Key takeaways
 
-**Takeaway.** Three facts fit together, and none of them needs the labels to state:
+**The big picture.** Three facts fit together, and none of them needs the labels to state:
 
 1. **Models learn easy to hard.** Gradient descent fits a pattern at a speed set by its strength, so strong patterns go first and weak ones last. Adding features does the same in model size: the first features give the strong patterns, and each new one makes a weaker pattern reachable, until the weakest is reached at the threshold.
 2. **Patterns and strengths exist without labels.** They are fixed by the features and the training inputs alone. The labels enter only through the residual, which says how much of each pattern still has to be fitted.
 3. **The labels decide whether the weak pattern hurts.** The travel is `r1²/s1 + r2²/s2 + …`, so a weak pattern is costly only when the residual has a part along it. Noise and conflicting labels on close neighbours do, a clean smooth target hardly does.
 
 The dip in the weakest strength is item 2, the cost of noise is item 3, and the long trip and the wild curve between the points follow from the two together.
+
+**One line per theorem.**
+
+- **Theorem 1.** A pattern costs its amount divided by the square root of its strength. Strong patterns are cheap, weak ones expensive.
+- **Theorem 2.** There is no ceiling on the price: as the strength goes to zero, the travel grows without limit.
+- **Theorem 3.** If every pattern is reasonably strong, the travel is small whatever the labels are. A long trip needs a weak pattern.
+- **Proposition 4.** With one point the whole story is the length of the feature vector: more features at the point, shorter trip.
+- **Proposition 5.** A pattern the features cannot reach is not paid for at all, so noise along it is ignored.
+- **Theorem 6.** Whatever the features and the points, the hardest pattern is hardest exactly at the threshold, where the number of features equals the number of points.
+- **Lemma 7.** Below the threshold every new feature can only make the worst combination worse.
+- **Lemma 8.** Above the threshold every new feature can only make the worst pattern better.
+- **Lemma 9.** At the threshold the two views of the weakest strength meet, so the fall and the rise join into one dip.
+- **Theorem 10.** The curve can only go wild between the points if the trip was long.
+- **Theorem 11.** Gradient descent fits strong patterns first and weak ones last, so the expensive patterns are the last to be learned.
+- **Theorem 12.** Stopping early refuses an expensive pattern at least as firmly as weight decay does.
+- **Theorem 13.** Past the threshold, adding features never moves the fit further away: this is the second descent of the travel.
