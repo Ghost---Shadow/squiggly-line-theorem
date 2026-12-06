@@ -305,11 +305,11 @@ with zeros, with the same prediction. -/
 theorem weakest_weight_strength_falls_as_features_are_added
     (columns : ℕ → Outputs)
     (parameter_count : ℕ)
-    (bigger_count : ℕ)
+    (later_count : ℕ)
     (some_feature : 1 ≤ parameter_count)
-    (count_grows : parameter_count ≤ bigger_count) :
+    (count_grows : parameter_count ≤ later_count) :
     let predict        := MAKE_FEATURE_PREDICT columns parameter_count
-    let bigger_predict := MAKE_FEATURE_PREDICT columns bigger_count
+    let bigger_predict := MAKE_FEATURE_PREDICT columns later_count
     GET_WEAKEST_STRENGTH bigger_predict ≤ GET_WEAKEST_STRENGTH predict := by
   unfold_named_pieces
   obtain ⟨extra_count, rfl⟩ := Nat.exists_eq_add_of_le count_grows
@@ -342,10 +342,10 @@ theorem weakest_output_strength_rises_as_features_are_added
     [Nontrivial Outputs]
     (columns : ℕ → Outputs)
     (parameter_count : ℕ)
-    (bigger_count : ℕ)
-    (count_grows : parameter_count ≤ bigger_count) :
+    (later_count : ℕ)
+    (count_grows : parameter_count ≤ later_count) :
     let predict        := MAKE_FEATURE_PREDICT columns parameter_count
-    let bigger_predict := MAKE_FEATURE_PREDICT columns bigger_count
+    let bigger_predict := MAKE_FEATURE_PREDICT columns later_count
     GET_WEAKEST_STRENGTH (adjoint predict)
       ≤ GET_WEAKEST_STRENGTH (adjoint bigger_predict) := by
   unfold_named_pieces
@@ -363,7 +363,7 @@ theorem weakest_output_strength_rises_as_features_are_added
       ≤ ‖adjoint (MAKE_FEATURE_PREDICT columns parameter_count)
           direction‖ ^ 2 :=
         csInf_le values_bounded ⟨direction, direction_on_sphere, rfl⟩
-    _ ≤ ‖adjoint (MAKE_FEATURE_PREDICT columns bigger_count)
+    _ ≤ ‖adjoint (MAKE_FEATURE_PREDICT columns later_count)
           direction‖ ^ 2 := by
         simp only [squared_length_of_correlations_equals_sum_of_squares]
         exact Finset.sum_le_sum_of_subset_of_nonneg
@@ -385,14 +385,14 @@ theorem weakest_strength_falls_until_the_threshold_and_rises_after
     let point_count := Module.finrank ℝ Outputs
     let strength    := GET_WEAKEST_STRENGTH_AT columns
     let falls_until_the_threshold :=
-      ∀ parameter_count bigger_count,
-        1 ≤ parameter_count → parameter_count ≤ bigger_count →
-        bigger_count ≤ point_count →
-        strength bigger_count ≤ strength parameter_count
+      ∀ parameter_count later_count,
+        1 ≤ parameter_count → parameter_count ≤ later_count →
+        later_count ≤ point_count →
+        strength later_count ≤ strength parameter_count
     let rises_after_the_threshold :=
-      ∀ parameter_count bigger_count,
-        point_count ≤ parameter_count → parameter_count ≤ bigger_count →
-        strength parameter_count ≤ strength bigger_count
+      ∀ parameter_count later_count,
+        point_count ≤ parameter_count → parameter_count ≤ later_count →
+        strength parameter_count ≤ strength later_count
     falls_until_the_threshold ∧ rises_after_the_threshold := by
   unfold_named_pieces
   have : Nontrivial Outputs :=
@@ -419,27 +419,27 @@ theorem weakest_strength_falls_until_the_threshold_and_rises_after
             (adjoint (MAKE_FEATURE_PREDICT columns count)) := by
     simp [GET_WEAKEST_STRENGTH_AT, point_count, past_points]
   constructor
-  · intro parameter_count bigger_count some_feature count_grows at_most_points
+  · intro parameter_count later_count some_feature count_grows at_most_points
     rw [weight_side _ at_most_points,
       weight_side _ (count_grows.trans at_most_points)]
     exact weakest_weight_strength_falls_as_features_are_added columns
-      parameter_count bigger_count some_feature count_grows
-  · intro parameter_count bigger_count at_least_points count_grows
-    rcases eq_or_ne bigger_count point_count with bigger_at | bigger_off
+      parameter_count later_count some_feature count_grows
+  · intro parameter_count later_count at_least_points count_grows
+    rcases eq_or_ne later_count point_count with bigger_at | bigger_off
     · -- Both counts are the threshold itself.
-      have parameter_at : parameter_count = bigger_count := by omega
+      have parameter_at : parameter_count = later_count := by omega
       rw [parameter_at]
-    have bigger_past : ¬ bigger_count ≤ point_count := by omega
+    have bigger_past : ¬ later_count ≤ point_count := by omega
     rw [output_side _ bigger_past]
     by_cases parameter_at_threshold : parameter_count ≤ point_count
     · have parameter_at : parameter_count = point_count := by omega
       rw [weight_side _ parameter_at_threshold, parameter_at,
         square_sides_agree]
       exact weakest_output_strength_rises_as_features_are_added columns
-        point_count bigger_count (parameter_at ▸ count_grows)
+        point_count later_count (parameter_at ▸ count_grows)
     · rw [output_side _ parameter_at_threshold]
       exact weakest_output_strength_rises_as_features_are_added columns
-        parameter_count bigger_count count_grows
+        parameter_count later_count count_grows
 
 end Threshold
 

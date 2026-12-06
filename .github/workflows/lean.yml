@@ -28,6 +28,9 @@ jobs:
       - uses: leanprover/lean-action@v1
         with:
           lake-package-directory: lean
+          # Caches lean/.lake (the downloaded Mathlib build and our own) between runs, keyed on
+          # the lockfile and the toolchain; the default, written out so that it is visible.
+          use-github-cache: true
       - name: No sorry in the sources
         run: "! grep -rn 'sorry' lean/SquigglyLine lean/SquigglyLine.lean"
       - name: Axioms of every theorem have not drifted

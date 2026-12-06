@@ -196,14 +196,14 @@ theorem weakest_strength_falls_until_the_threshold_and_rises_after
     let point_count := Module.finrank ℝ Outputs
     let strength    := GET_WEAKEST_STRENGTH_AT columns
     let falls_until_the_threshold :=
-      ∀ parameter_count bigger_count,
-        1 ≤ parameter_count → parameter_count ≤ bigger_count →
-        bigger_count ≤ point_count →
-        strength bigger_count ≤ strength parameter_count
+      ∀ parameter_count later_count,
+        1 ≤ parameter_count → parameter_count ≤ later_count →
+        later_count ≤ point_count →
+        strength later_count ≤ strength parameter_count
     let rises_after_the_threshold :=
-      ∀ parameter_count bigger_count,
-        point_count ≤ parameter_count → parameter_count ≤ bigger_count →
-        strength parameter_count ≤ strength bigger_count
+      ∀ parameter_count later_count,
+        point_count ≤ parameter_count → parameter_count ≤ later_count →
+        strength parameter_count ≤ strength later_count
     falls_until_the_threshold ∧ rises_after_the_threshold := by
 ```
 
@@ -592,10 +592,10 @@ theorem weakest_output_strength_rises_as_features_are_added
     [Nontrivial Outputs]
     (columns : ℕ → Outputs)
     (parameter_count : ℕ)
-    (bigger_count : ℕ)
-    (count_grows : parameter_count ≤ bigger_count) :
+    (later_count : ℕ)
+    (count_grows : parameter_count ≤ later_count) :
     let predict        := MAKE_FEATURE_PREDICT columns parameter_count
-    let bigger_predict := MAKE_FEATURE_PREDICT columns bigger_count
+    let bigger_predict := MAKE_FEATURE_PREDICT columns later_count
     GET_WEAKEST_STRENGTH (adjoint predict)
       ≤ GET_WEAKEST_STRENGTH (adjoint bigger_predict) := by
 ```
@@ -621,11 +621,11 @@ zero.
 theorem weakest_weight_strength_falls_as_features_are_added
     (columns : ℕ → Outputs)
     (parameter_count : ℕ)
-    (bigger_count : ℕ)
+    (later_count : ℕ)
     (some_feature : 1 ≤ parameter_count)
-    (count_grows : parameter_count ≤ bigger_count) :
+    (count_grows : parameter_count ≤ later_count) :
     let predict        := MAKE_FEATURE_PREDICT columns parameter_count
-    let bigger_predict := MAKE_FEATURE_PREDICT columns bigger_count
+    let bigger_predict := MAKE_FEATURE_PREDICT columns later_count
     GET_WEAKEST_STRENGTH bigger_predict ≤ GET_WEAKEST_STRENGTH predict := by
 ```
 
