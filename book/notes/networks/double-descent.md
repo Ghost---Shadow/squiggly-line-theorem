@@ -277,10 +277,56 @@ reach full rank at 21 parameters, so for them the two counts agree. For the
 ReLU layer they are an order of magnitude apart, and the peak is smeared
 over the whole range between.
 
-What is **open** here: a ReLU start with the bends spread over the data
-(for example `b = -a t` with `t` uniform on `[-1, 1]`), where the rank should
-grow faster and the peak move towards 20; and a layer whose hidden weights
-are trained too, which this page does not cover.
+### Spreading the bends over the data
+
+The obvious repair: draw each bend `t` uniform on `[-1, 1]` (unit
+`relu(a (x - t))`, slope `a` standard normal), so that no unit is wasted
+outside the data. This is Experiment 4 of the notebook, again with the
+prediction written before the run: the rank reaches 20 within 20 to 65 units,
+one shared peak of test error and travel in that range, and a drop of at least
+10 times by 513 units.
+
+![The same two graphs with a third line, purple, for the ReLU layer with its bends spread over the data. Its travel is a wide hump with its top at 20 units and 625, falling to 63 at 513 units. Its test error stays between 0.8 and 1.4 from 20 units to 513, with no second descent. The dashed line at 97 marks where the median rank reaches 20.](../../../graphs/double_descent_relu_spread.png)
+
+| ReLU units, bends spread | test error | travel | rank at the 20 points | weakest strength |
+|---|---|---|---|---|
+| 9 | 0.078 | 135 | 8 | (below the threshold) |
+| 20 | 1.30 | **625** | 14 | 0 |
+| 41 | **1.37** | 401 | 18 | 0 |
+| 65 | 1.34 | 403 | 19 | 0 |
+| 97 | 1.28 | 249 | 20 | 2 × 10⁻⁹ |
+| 257 | 0.87 | 117 | 20 | 1 × 10⁻⁶ |
+| 513 | 0.84 | 63 | 20 | 6 × 10⁻⁶ |
+
+(**measured**, medians of 300 data sets; only 5% of the units are dead now.)
+
+**The prediction failed again, on three of its four parts.** The rank
+reaches 20 at 97 units, not within 65; the test-error peak (41) and the
+travel peak (20) are at different places; and the error falls only 1.6 times
+after its peak. (The peak does lie in 20 to 65.) By the stop rule, spreading
+the bends does **not** restore the sharp peak of the waves.
+
+What the numbers do say:
+
+- **The rank is still slow, for the same reason in a milder form.** A unit
+  adds features only in the gap of its bend, so to touch most of the 19 gaps
+  between neighbouring points takes many more than 19 units, the
+  coupon-collector count. 20 units give a rank of only 14.
+- **The travel does peak at 20 units** (625), the number of points, though
+  the hump is wide and the rank there is only 14. The test error does not
+  follow it: it is about 1 from 20 units on, and above the 0.32 of predicting
+  zero.
+- **There is no second descent in this range.** At 513 units the weakest
+  strength is `6 × 10⁻⁶`, against 0.011 for the waves scaled by `1/k` and 202
+  for the flat waves (Experiment 1). Smooth ReLU sums make the fast patterns
+  very weak, so fitting the noise costs a long trip (63, against 3.2 for the
+  `1/k` waves), and the test error stays high. That is the page's own price
+  rule applied to a new set of features; I did not check it further, so read
+  it as a reading of the numbers, not a result.
+
+What is **open** here: a ReLU layer with a bias, or with units scaled so
+that the fast patterns are not so weak; and a layer whose hidden weights are
+trained too, which this page does not cover. Neither is run.
 
 ## What to do
 
