@@ -52,6 +52,50 @@ start to the nearest of them. Gradient descent walks that green arrow.
 
 ![Test error and travel against the number of parameters. Both peak where the model has as many parameters as training points.](../../../graphs/double_descent.png)
 
+### What the blue and the green lines are
+
+The two lines in the graph are two versions of the same model, and they
+differ in one thing: how tall each wave is.
+
+![A diagram in two rows, drawn by the notebook double_descent.ipynb. Top left, blue: the waves cos(k pi x) for k = 1, 2, 4 and 8, all of height 1; the larger k, the more wiggles. Top right, green: the same waves with wave k shrunk to height 1/k, so the fast waves are small. Bottom left: the blue model with 513 parameters through 20 noisy points is zero almost everywhere with a thin spike at each point, test error 0.307, travel 0.18. Bottom right: the green model with 513 parameters through the same points is a nearly straight line from point to point that follows the true curve, test error 0.026, travel 3.17.](../../figures/double-descent-two-feature-families.png)
+
+**Top row: the building blocks.** The model adds up waves. Wave `k` is
+`cos(kπx)` (and its partner `sin(kπx)`); on the inputs from -1 to 1 it goes
+up and down `k` times. So `k` is a wiggle count: `k = 1` is one slow swell,
+`k = 8` is eight quick ripples. A model with `P` parameters has the constant
+and the waves `k = 1` to `(P - 1) / 2`, two parameters per `k`.
+
+- **Blue:** every wave has height 1. A quick ripple is as big as a slow
+  swell.
+- **Green:** wave `k` has height `1/k`. The ripples are small. To put a
+  ripple of height `c` into the curve, its weight must be `k × c`: the
+  squiggly waves are expensive.
+
+**Bottom row: what each model draws** through the same 20 noisy points
+with 513 parameters, by the nearest fit (one data set, **measured**).
+
+- **Blue draws spikes.** Every wave costs the same, so the cheapest way to
+  hit 20 points is to pile up many ripples that cancel everywhere except at
+  the points: a curve that is zero almost everywhere with a needle at each
+  point. Its travel is tiny (0.18), and its test error (0.307) is that of
+  predicting zero.
+- **Green draws nearly straight lines from point to point.** Ripples are
+  expensive, so the fit uses as little wiggle as it can. Its travel is
+  larger (3.17, because every wave was shrunk and the weights must make up
+  for it), and its test error is 0.026: it follows the true curve.
+
+**Why straight lines.** With green features, the squared travel of a curve
+`f` is, apart from the constant term, `(1/π²) ∫ f′(x)² dx`: the total
+squared slope. (A calculation from the waves being orthogonal on `[-1, 1]`;
+not yet in Lean. The picture agrees with it: among the curves through a set
+of points, the one with the least total squared slope is the one made of
+straight pieces.) So for green, the nearest fit is the least sloped curve
+through the points, and travel *is* slope. For blue, travel counts every
+wave alike and does not care about slope at all.
+
+So the two lines peak at the same place, the threshold, and differ in how
+low they go after it ("How low the second descent goes" below).
+
 ## What the three regions look like
 
 One data set, fitted with 9, 21 and 513 parameters (**measured**):
@@ -181,6 +225,62 @@ With every wave equally cheap, the big model is the spiky one above, no
 better than predicting zero. Scaling fast waves down makes smooth patterns
 cheap, and the second descent ends below the first. The model has to be
 large, and its cheap patterns have to be the right ones.
+
+## A dense ReLU layer: the peak is where the rank reaches the points
+
+The same experiment with the waves replaced by a dense ReLU layer: `P`
+hidden units `relu(a x + b)`, with `a` and `b` drawn from the standard normal
+(the usual random start), and only the output weights fitted, from zero. The
+model is still linear in the weights it fits, so the travel is still exact.
+The prediction was written before the run (Experiment 3 of the notebook):
+both peaks at the same `P`, somewhere from 20 to 33, and a drop of at least
+100 times by 513 parameters.
+
+![Test error (top) and travel (bottom) against the number of output weights, log scales, for a dense ReLU layer with a random start (orange) and, thin and grey, the flat waves for comparison. The waves have one sharp peak at 20. The ReLU layer has no sharp peak: its test error rises slowly to about 0.75 between 49 and 257 units, and its travel peaks at 65. A dashed line at 256 marks where the rank of the ReLU features reaches the number of points.](../../../graphs/double_descent_relu.png)
+
+| ReLU units | test error | travel | rank at the 20 points | weakest strength |
+|---|---|---|---|---|
+| 5 | 0.28 | 10 | 4 | (below the threshold) |
+| 17 | 0.085 | 61 | 9 | (below the threshold) |
+| 20 | 0.098 | 62 | 10 | 0 |
+| 33 | 0.24 | 118 | 13 | 0 |
+| 65 | 0.72 | **209** | 17 | 0 |
+| 129 | 0.75 | 143 | 19 | 0 |
+| 257 | **0.77** | 139 | 20 | 2 × 10⁻⁷ |
+| 513 | 0.62 | 75 | 20 | 3 × 10⁻⁶ |
+
+(**measured**, medians of 300 data sets; "0" is zero up to float rounding.
+About 27% of the units are dead on every training point.)
+
+**The prediction failed, on all three counts.** The test error peaks at 257
+units, not 20 to 33; the travel peaks at 65, not with it; and the error falls
+only 1.2 times from its peak to 513 units, not 100 times. By the stop rule
+written before the run, this ReLU layer does **not** show the travel peak at
+20 parameters.
+
+**Why: 20 units are not 20 different features.** On one input, a ReLU unit
+is a bent line, and the bend sits at `x = -b / a`. With `a` and `b` standard
+normal, that bend falls outside the data (from -1 to 1) about half the
+time. A unit bent outside the data is, on the data, either zero (dead) or a
+straight line, and all straight lines together are worth only two features
+(`1` and `x`). Two units bent in the same gap between neighbouring points
+are nearly copies. So the rank, the number of really different features at
+the training points, grows slowly: 10 at 20 units, 17 at 65, 20 only at
+about 257.
+
+**What this says about the theory.** The threshold is not "as many
+parameters as points". It is "as many *different* features as points": the
+rank. The weakest strength is exactly zero until the rank reaches 20, so no
+exact fit exists and the "travel" is to the least-squares fit; it is tiny
+but not zero only from 257 units on, where the test error peaks. The waves
+reach full rank at 21 parameters, so for them the two counts agree. For the
+ReLU layer they are an order of magnitude apart, and the peak is smeared
+over the whole range between.
+
+What is **open** here: a ReLU start with the bends spread over the data
+(for example `b = -a t` with `t` uniform on `[-1, 1]`), where the rank should
+grow faster and the peak move towards 20; and a layer whose hidden weights
+are trained too, which this page does not cover.
 
 ## What to do
 
