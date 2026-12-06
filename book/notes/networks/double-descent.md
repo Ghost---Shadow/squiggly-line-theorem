@@ -60,6 +60,52 @@ start to the nearest of them. Gradient descent walks that green arrow.
 
 ![Test error and travel against the number of parameters. Both peak where the model has as many parameters as training points.](../../../graphs/double_descent.png)
 
+### Which waves are cheap
+
+The two lines in the graph above are two versions of the same model that differ in one thing. The theorems below hold for both; what differs is the strengths.
+
+The two lines in the graph are two versions of the same model, and they
+differ in one thing: how tall each wave is.
+
+![A diagram in two rows, drawn by the notebook double_descent.ipynb. Top left, blue: the waves cos(k pi x) for k = 1, 2, 4 and 8, all of height 1; the larger k, the more wiggles. Top right, green: the same waves with wave k shrunk to height 1/k, so the fast waves are small. Bottom left: the blue model with 513 parameters through 20 noisy points is zero almost everywhere with a thin spike at each point, test error 0.307, travel 0.18. Bottom right: the green model with 513 parameters through the same points is a nearly straight line from point to point that follows the true curve, test error 0.026, travel 3.17.](../../figures/double-descent-two-feature-families.png)
+
+**Top row: the building blocks.** The model adds up waves. Wave `k` is
+`cos(kπx)` (and its partner `sin(kπx)`); on the inputs from -1 to 1 it goes
+up and down `k` times. So `k` is a wiggle count: `k = 1` is one slow swell,
+`k = 8` is eight quick ripples. A model with `P` parameters has the constant
+and the waves `k = 1` to `(P - 1) / 2`, two parameters per `k`.
+
+- **Blue:** every wave has height 1. A quick ripple is as big as a slow
+  swell.
+- **Green:** wave `k` has height `1/k`. The ripples are small. To put a
+  ripple of height `c` into the curve, its weight must be `k × c`: the
+  squiggly waves are expensive.
+
+**Bottom row: what each model draws** through the same 20 noisy points
+with 513 parameters, by the nearest fit (one data set, **measured**).
+
+- **Blue draws spikes.** Every wave costs the same, so the cheapest way to
+  hit 20 points is to pile up many ripples that cancel everywhere except at
+  the points: a curve that is zero almost everywhere with a needle at each
+  point. Its travel is tiny (0.18), and its test error (0.307) is that of
+  predicting zero.
+- **Green draws nearly straight lines from point to point.** Ripples are
+  expensive, so the fit uses as little wiggle as it can. Its travel is
+  larger (3.17, because every wave was shrunk and the weights must make up
+  for it), and its test error is 0.026: it follows the true curve.
+
+**Why straight lines.** With green features, the squared travel of a curve
+`f` is, apart from the constant term, `(1/π²) ∫ f′(x)² dx`: the total
+squared slope. (A calculation from the waves being orthogonal on `[-1, 1]`;
+not yet in Lean. The picture agrees with it: among the curves through a set
+of points, the one with the least total squared slope is the one made of
+straight pieces.) So for green, the nearest fit is the least sloped curve
+through the points, and travel *is* slope. For blue, travel counts every
+wave alike and does not care about slope at all.
+
+So the two lines peak at the same place, the threshold, and differ in how
+low they go after it ("How low the second descent goes" in Section 9).
+
 ### The three regions
 
 One data set, fitted with 9, 21 and 513 parameters (**measured**):
@@ -702,52 +748,6 @@ same distance. So the nearest fit of the bigger model is at least as near.
 ![The travel to the nearest fit against the number of features from 6 to 60, for eight random problems. Every curve falls or stays level.](../../figures/dd-thm-more-features-nearer.png)
 
 > **Key takeaway.** Past the threshold, adding features never moves the fit further away: this is the second descent of the travel.
-
-### Which waves are cheap
-
-The two lines of the graph in Section 1 are two versions of the model that differ in one thing. Theorems 1 to 13 hold for both; what differs is the strengths.
-
-The two lines in the graph are two versions of the same model, and they
-differ in one thing: how tall each wave is.
-
-![A diagram in two rows, drawn by the notebook double_descent.ipynb. Top left, blue: the waves cos(k pi x) for k = 1, 2, 4 and 8, all of height 1; the larger k, the more wiggles. Top right, green: the same waves with wave k shrunk to height 1/k, so the fast waves are small. Bottom left: the blue model with 513 parameters through 20 noisy points is zero almost everywhere with a thin spike at each point, test error 0.307, travel 0.18. Bottom right: the green model with 513 parameters through the same points is a nearly straight line from point to point that follows the true curve, test error 0.026, travel 3.17.](../../figures/double-descent-two-feature-families.png)
-
-**Top row: the building blocks.** The model adds up waves. Wave `k` is
-`cos(kπx)` (and its partner `sin(kπx)`); on the inputs from -1 to 1 it goes
-up and down `k` times. So `k` is a wiggle count: `k = 1` is one slow swell,
-`k = 8` is eight quick ripples. A model with `P` parameters has the constant
-and the waves `k = 1` to `(P - 1) / 2`, two parameters per `k`.
-
-- **Blue:** every wave has height 1. A quick ripple is as big as a slow
-  swell.
-- **Green:** wave `k` has height `1/k`. The ripples are small. To put a
-  ripple of height `c` into the curve, its weight must be `k × c`: the
-  squiggly waves are expensive.
-
-**Bottom row: what each model draws** through the same 20 noisy points
-with 513 parameters, by the nearest fit (one data set, **measured**).
-
-- **Blue draws spikes.** Every wave costs the same, so the cheapest way to
-  hit 20 points is to pile up many ripples that cancel everywhere except at
-  the points: a curve that is zero almost everywhere with a needle at each
-  point. Its travel is tiny (0.18), and its test error (0.307) is that of
-  predicting zero.
-- **Green draws nearly straight lines from point to point.** Ripples are
-  expensive, so the fit uses as little wiggle as it can. Its travel is
-  larger (3.17, because every wave was shrunk and the weights must make up
-  for it), and its test error is 0.026: it follows the true curve.
-
-**Why straight lines.** With green features, the squared travel of a curve
-`f` is, apart from the constant term, `(1/π²) ∫ f′(x)² dx`: the total
-squared slope. (A calculation from the waves being orthogonal on `[-1, 1]`;
-not yet in Lean. The picture agrees with it: among the curves through a set
-of points, the one with the least total squared slope is the one made of
-straight pieces.) So for green, the nearest fit is the least sloped curve
-through the points, and travel *is* slope. For blue, travel counts every
-wave alike and does not care about slope at all.
-
-So the two lines peak at the same place, the threshold, and differ in how
-low they go after it (next subsection).
 
 ### How low the second descent goes
 
