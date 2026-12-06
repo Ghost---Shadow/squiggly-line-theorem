@@ -173,6 +173,40 @@ Why:
 - **Exactly as many.** The matrix is square, and the two ways of measuring
   agree.
 
+The Lean statement, from [`DoubleDescentShape.lean`](../../../lean/SquigglyLine/Networks/DoubleDescentShape.lean):
+
+**Rests on 10 theorems of the repository:** `weakest_strength_of_a_square_map_equals_that_of_its_adjoint`, `floor_squared_is_at_most_weakest_strength`, `weakest_strength_gives_a_floor`, `weakest_strength_is_at_most_that_of_the_adjoint`, `feature_predict_equals_weighted_sum_of_columns`, `squared_length_of_correlations_equals_sum_of_squares`, `weakest_output_strength_rises_as_features_are_added`, `floor_passes_to_the_adjoint`, `weakest_weight_strength_falls_as_features_are_added`, `weakest_strength_is_at_least_zero`.
+
+```lean
+theorem weakest_strength_falls_until_the_threshold_and_rises_after
+    [FiniteDimensional ℝ Outputs]
+    (columns : ℕ → Outputs)
+    (some_training_point : 0 < Module.finrank ℝ Outputs) :
+    let point_count := Module.finrank ℝ Outputs
+    let strength    := GET_WEAKEST_STRENGTH_AT columns
+    let falls_until_the_threshold :=
+      ∀ parameter_count bigger_count,
+        1 ≤ parameter_count → parameter_count ≤ bigger_count →
+        bigger_count ≤ point_count →
+        strength bigger_count ≤ strength parameter_count
+    let rises_after_the_threshold :=
+      ∀ parameter_count bigger_count,
+        point_count ≤ parameter_count → parameter_count ≤ bigger_count →
+        strength parameter_count ≤ strength bigger_count
+    falls_until_the_threshold ∧ rises_after_the_threshold := by
+```
+
+*Read aloud:* adding features one at a time, the weakest strength never rises
+before the threshold and never falls after it.
+
+In the Lean statement, `columns j` is feature `j` sampled at the
+training points, and `Outputs` has one coordinate per point, so its dimension
+is the number of points. `GET_WEAKEST_STRENGTH_AT columns p` is the smallest
+squared singular value of the first `p` columns. Nothing is assumed about the
+features or the points, beyond there being at least one point. The proof joins
+three theorems further down: falling on the left, rising on the right, and the
+two sides agreeing in the middle.
+
 The theorem holds for any features, so the experiment can only fail if the
 Lean definition and the computation disagree. The prediction, written before
 the run, was: no step the wrong way, and the lowest value at 20 features. It
@@ -316,8 +350,8 @@ mismatch of the target to act like noise; it does, but weakly.
 The theorems are ordered from the top of the argument down. The first rests
 on the most other theorems; the last rest on none. Each one lists what it
 rests on, counted through the whole chain of Lean proofs (proofs of Mathlib
-facts are not counted). The main theorem comes first because it combines
-the three below it; the price theorems follow, then the bridge to the curve,
+facts are not counted). The main theorem of the page, the weakest strength dipping at the threshold, is
+stated above; the price theorems come first here, then the bridge to the curve,
 then the small facts.
 
 Each theorem below is copied from its Lean file. A few words come up in all
@@ -333,42 +367,6 @@ of them:
   there is no fit for most labels, and the travel is not defined.
 - `IS_STRETCHED_BY predict strength u` says that `u` is a pattern of the
   kernel with that strength: `A @ A.T @ u = strength * u`.
-
-### The weakest strength dips at the threshold
-
-[`DoubleDescentShape.lean`](../../../lean/SquigglyLine/Networks/DoubleDescentShape.lean)
-
-**Rests on 10 theorems of the repository:** `weakest_strength_of_a_square_map_equals_that_of_its_adjoint`, `floor_squared_is_at_most_weakest_strength`, `weakest_strength_gives_a_floor`, `weakest_strength_is_at_most_that_of_the_adjoint`, `feature_predict_equals_weighted_sum_of_columns`, `squared_length_of_correlations_equals_sum_of_squares`, `weakest_output_strength_rises_as_features_are_added`, `floor_passes_to_the_adjoint`, `weakest_weight_strength_falls_as_features_are_added`, `weakest_strength_is_at_least_zero`.
-
-```lean
-theorem weakest_strength_falls_until_the_threshold_and_rises_after
-    [FiniteDimensional ℝ Outputs]
-    (columns : ℕ → Outputs)
-    (some_training_point : 0 < Module.finrank ℝ Outputs) :
-    let point_count := Module.finrank ℝ Outputs
-    let strength    := GET_WEAKEST_STRENGTH_AT columns
-    let falls_until_the_threshold :=
-      ∀ parameter_count bigger_count,
-        1 ≤ parameter_count → parameter_count ≤ bigger_count →
-        bigger_count ≤ point_count →
-        strength bigger_count ≤ strength parameter_count
-    let rises_after_the_threshold :=
-      ∀ parameter_count bigger_count,
-        point_count ≤ parameter_count → parameter_count ≤ bigger_count →
-        strength parameter_count ≤ strength bigger_count
-    falls_until_the_threshold ∧ rises_after_the_threshold := by
-```
-
-*Read aloud:* adding features one at a time, the weakest strength never rises
-before the threshold and never falls after it.
-
-The main theorem of the page. `columns j` is feature `j` sampled at the
-training points, and `Outputs` has one coordinate per point, so its dimension
-is the number of points. `GET_WEAKEST_STRENGTH_AT columns p` is the smallest
-squared singular value of the first `p` columns. Nothing is assumed about the
-features or the points, beyond there being at least one point. The proof joins
-three theorems further down: falling on the left, rising on the right, and the
-two sides agreeing in the middle.
 
 ### A weaker pattern costs at least as much
 
