@@ -62,10 +62,7 @@ start to the nearest of them. Gradient descent walks that green arrow.
 
 ### Which waves are cheap
 
-The two lines in the graph above are two versions of the same model that differ in one thing. The theorems below hold for both; what differs is the strengths.
-
-The two lines in the graph are two versions of the same model, and they
-differ in one thing: how tall each wave is.
+The two lines in the graph above are two versions of the same model that differ in one thing: how tall each wave is. The theorems below hold for both; what differs is the strengths.
 
 ![A diagram in two rows, drawn by the notebook double_descent.ipynb. Top left, blue: the waves cos(k pi x) for k = 1, 2, 4 and 8, all of height 1; the larger k, the more wiggles. Top right, green: the same waves with wave k shrunk to height 1/k, so the fast waves are small. Bottom left: the blue model with 513 parameters through 20 noisy points is zero almost everywhere with a thin spike at each point, test error 0.307, travel 0.18. Bottom right: the green model with 513 parameters through the same points is a nearly straight line from point to point that follows the true curve, test error 0.026, travel 3.17.](../../figures/double-descent-two-feature-families.png)
 
