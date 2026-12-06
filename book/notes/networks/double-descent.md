@@ -328,6 +328,57 @@ What is **open** here: a ReLU layer with a bias, or with units scaled so
 that the fast patterns are not so weak; and a layer whose hidden weights are
 trained too, which this page does not cover. Neither is run.
 
+## Without noise: the peak almost disappears
+
+The same four families, with the labels exactly the target and no noise
+(Experiment 5 of the notebook, predictions written before the run).
+
+![Test error (top) and travel (bottom) against the number of parameters for four families, solid lines without noise and thin dashed lines of the same colour with noise. Dashed, the waves peak at about 10 to the 5 at 20 parameters. Solid, the flat waves have a small bump at 19 parameters of about 0.33 and then climb slowly to 0.31; the waves scaled by 1/k have a small bump and then settle near 0.04; both ReLU layers fall steadily from 0.3 to about 0.001 with no bump at all.](../../../graphs/double_descent_noiseless.png)
+
+| parameters | flat waves | `1/k` waves | ReLU, standard start | ReLU, bends spread |
+|---|---|---|---|---|
+| 9 | 0.065 | 0.069 | 0.087 | 0.048 |
+| 19 | **0.33** | **0.21** | 0.020 | 0.014 |
+| 21 | 0.16 | 0.16 | 0.021 | 0.015 |
+| 65 | 0.24 | 0.038 | 0.0032 | 0.0015 |
+| 513 | 0.31 | 0.039 | 0.0009 | 0.0005 |
+
+(test error, **measured**, medians of 300 data sets.)
+
+**Your intuition is mostly right.** Without noise, the error falls until
+the model has about as many parameters as points and then flattens:
+
+- **Both ReLU layers** fall steadily with no bump, to 0.0009 and 0.0005 and
+  almost flat from 257 units on. A sum of bent lines can approximate a
+  smooth curve as closely as you like, and with nothing to fit but a smooth
+  curve, more units only help.
+- **The `1/k` waves** have a small bump at the threshold (0.21, against 0.069
+  at 9 parameters), then settle at about 0.04. That floor is not noise: the
+  target's frequency `1.5π` is between two of the waves, so no sum of waves
+  matches it, and 0.04 is the best the family can do.
+- **The flat waves are the exception.** Their small bump (0.33 at 19) is
+  followed by a climb back to 0.31, the needles of the noisy case: the
+  nearest fit through exact points is still a needle at each point, so the
+  extra parameters do not help.
+
+**The noise is what makes the peak tall.** With noise, the waves peak near
+`10⁵`; without it the same waves reach 0.33, five times their value at 9
+parameters. The weakest pattern is as weak as before, but nothing lies along
+it except the small part of the target that the waves cannot represent. The
+travel still has a small hump near 19 for the waves, 3.2 for the `1/k` waves
+against 2000 with noise. So the peak is a *noise* effect amplified by the
+weakest strength; the weakest strength alone, with exact labels, makes only
+a small bump.
+
+**Predictions against measurement:** the test error at 513 was predicted at
+least 0.25 for the flat waves (0.31, held), at most 0.1 for both ReLU layers
+(0.0009 and 0.0005, held), and at most 0.03 for the `1/k` waves (0.039,
+**failed**, close: the floor of the family is 0.04). The prediction that the
+peak stays, at 19 or 21 and at least 100 times the value at 9, **failed**: it
+is 5 times for the flat waves, and for the `1/k` waves the largest error is
+the underfit one at 3 parameters, not the bump. I had expected the
+mismatch of the target to act like noise; it does, but weakly.
+
 ## What to do
 
 1. **Do not size a model near the number of training examples.** Stay well
