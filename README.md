@@ -804,4 +804,7 @@ contributors.
 
 ## License
 
-MIT. See [`LICENSE`](LICENSE).
+The code (Lean, notebooks, scripts) is MIT. See [`LICENSE`](LICENSE).
+
+The book in [`book/`](book/), as Markdown, website and PDF, is in the public domain under
+[CC0 1.0](book/license.md).

@@ -21,7 +21,7 @@ cp html/style.css "$site/style.css"
 
 printf '<div class="topbar"><a href="index.html">%s</a></div>\n' "$book_title" \
   > build/html-parts/before.html
-printf '<div class="footer">Version %s, %s</div>\n' "$version" "$today" \
+printf '<div class="footer">Version %s, %s. In the public domain: <a href="license.html">CC0 1.0</a>.</div>\n' "$version" "$today" \
   > build/html-parts/after.html
 
 build_page() {
@@ -49,12 +49,12 @@ build_page() {
 
 build_page README.md index.html
 
-for source in [0-9][0-9]-*.md preliminaries.md glossary.md references.md how-to-cite.md; do
+for source in [0-9][0-9]-*.md preliminaries.md glossary.md references.md how-to-cite.md license.md; do
   build_page "$source" "${source%.md}.html"
 done
 
 # Copy only the images the book uses.
-grep -oh '(\.\./graphs/[^)]*)' [0-9][0-9]-*.md preliminaries.md glossary.md references.md how-to-cite.md README.md \
+grep -oh '(\.\./graphs/[^)]*)' [0-9][0-9]-*.md preliminaries.md glossary.md references.md how-to-cite.md license.md README.md \
   | sed 's/^(\.\.\///; s/)$//' | sort -u \
   | while read -r image; do
       cp "../$image" "$site/$image"
@@ -62,7 +62,7 @@ grep -oh '(\.\./graphs/[^)]*)' [0-9][0-9]-*.md preliminaries.md glossary.md refe
 
 # Figures drawn for the book live in book/figures and are linked as figures/x.png.
 mkdir -p "$site/figures"
-grep -oh '(figures/[^)]*)' [0-9][0-9]-*.md preliminaries.md glossary.md references.md how-to-cite.md README.md \
+grep -oh '(figures/[^)]*)' [0-9][0-9]-*.md preliminaries.md glossary.md references.md how-to-cite.md license.md README.md \
   | sed 's/^(//; s/)$//' | sort -u \
   | while read -r image; do
       cp "$image" "$site/$image"

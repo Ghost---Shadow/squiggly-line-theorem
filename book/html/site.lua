@@ -24,6 +24,7 @@ local function is_chapter_file(path)
     or path == "glossary.md"
     or path == "references.md"
     or path == "how-to-cite.md"
+    or path == "license.md"
     or path == "README.md"
 end
 

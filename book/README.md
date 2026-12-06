@@ -16,6 +16,7 @@ You do not need to know Lean.
   attached to the
   [release](https://github.com/Ghost---Shadow/squiggly-line-theorem/releases/latest).
 - **Cite it:** see [how to cite this book](how-to-cite.md).
+- **Reuse it:** the book is in the public domain, [CC0 1.0](license.md).
 
 ## Contents
 
@@ -144,6 +145,8 @@ step towards solving its problem, and each says so.
 - [References](references.md): the papers cited, from the one
   bibliography file that the book and the paper share.
 - [How to cite this book](how-to-cite.md)
+- [License](license.md): the book is CC0 1.0, in the public domain; the
+  code of the repository stays MIT.
 
 ### Notes behind the chapters
 
