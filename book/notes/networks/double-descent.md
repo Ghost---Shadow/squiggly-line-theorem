@@ -146,6 +146,17 @@ travel = r / √s
 travel of 0.1. At strength `10⁻¹⁰` it costs 100,000: huge weights that cancel
 at the training points and not between them.
 
+**Hard and easy samples** (an interpretation, not part of the Lean statements).
+Strength belongs to patterns of labels, not to single samples, but it says which
+samples are hard. Two training inputs that are nearly the same, with different
+labels, are hard: "one up, the other down" is a weak pattern, so fitting it is a
+long trip. Noisy labels, conflicting labels on close neighbours and fine
+distinctions between similar inputs are all of this kind. Labels that move
+together, like the overall trend, lie along strong patterns and are easy. The
+same two points cost almost nothing when their labels agree. This is also why
+noise hurts at the threshold: noise is spread over all patterns, and its part
+along the weakest one is the part that needs the long trip.
+
 ![Two weight-space pictures with the same residual of 1. Left: a long feature vector, strength 4, and the line of fits close to the start, travel 0.50. Right: a tiny feature vector, strength 0.0625, and the line of fits far away, travel 4.00.](../../figures/prelim-strength-price.png)
 
 **By hand.** One training point, one wave, with value `a` at that point. To

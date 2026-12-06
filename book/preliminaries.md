@@ -259,6 +259,28 @@ comes from the weak pattern. A long travel means large weights (weight 2 =
 -14 is a steep line), and large weights draw a wild curve between the
 training points.
 
+### Hard and easy samples
+
+A practical reading, as an interpretation and not a theorem: strength belongs to
+a *pattern of labels*, not to a single sample, but it explains which samples are
+hard.
+
+- **Hard:** two training inputs that are nearly the same but have different
+  labels. The pattern "one up, the other down" is weak, because every feature
+  gives the two points almost the same value. In the example (inputs 0 and
+  `ε`, features `1` and `x`) its strength is about `ε²/2`: 0.005 at `ε = 0.1`,
+  and it shrinks as the points come together. Noisy labels, conflicting labels
+  on near neighbours and fine distinctions between similar inputs are all of
+  this kind.
+- **Easy:** labels that move together, such as the overall trend. The pattern
+  "both up" is strong (strength 2 in the example), since every feature agrees on
+  it.
+
+A sample is not hard on its own. The same two points with agreeing labels cost
+almost nothing, and with conflicting labels they cost a travel of `r / √s` with
+a tiny `s`. What is hard is the part of the residual that lies along a weak
+pattern.
+
 ### The units check
 
 | Quantity | Formula | Unit |
