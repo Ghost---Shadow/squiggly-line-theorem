@@ -96,6 +96,14 @@ feature `j` sampled at the training points. With weights `w` the model's outputs
 the training points are `A @ w`. In the example of Section 1 the features are the
 waves, and `p` is the number of parameters of the table.
 
+**What the Lean assumes, and what it does not.** The theorems below are about any
+feature matrix: any features, any training points, any number of inputs. They do not
+assume sine waves, one input, or a smooth target. The sum of waves in the experiments
+is only a choice of example: it makes the graphs clean and legible and keeps the
+experiments fast (a few seconds on a CPU). Any other features (polynomials, random
+features, the first layer of a network held fixed) would show the same shapes, with
+different numbers.
+
 **The fit.** Given labels `y` and a start `w0` (here zero), the **residual** is
 `r = y - A @ w0`, what is still missing. When `p >= n` and the features are
 independent at the points, many weight vectors fit exactly; the **nearest fit** is
