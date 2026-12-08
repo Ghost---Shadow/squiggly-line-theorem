@@ -52,7 +52,9 @@ open Real
 /-! ## One plate, any gap -/
 
 /-- **A disc only dims its pixel.** Between the polarizers a disc passes at
-most the light that came in. It cannot add light to its pixel. -/
+most the light that came in. It cannot add light to its pixel. This is a
+passive disc, one that only delays light: a disc pressed until it glows red
+hot gives off light of its own, and that is outside the model. -/
 theorem one_disc_only_dims_its_pixel
     (axis_angle : ℝ)
     (delay : ℝ) :

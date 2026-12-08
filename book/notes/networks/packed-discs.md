@@ -431,6 +431,13 @@ rest on **one seed** each.
   (**recalled**: Majmudar and Behringer 2005).
 - **A real rubber.** `gain` is not known, and a real disc is not one uniform
   wave plate: the delay is largest where the force enters.
+- **A disc pressed until it glows.** "A disc cannot add light to its pixel"
+  (`one_disc_only_dims_its_pixel`) is about a passive disc, one that only delays light.
+  Press a disc hard enough to glow red hot and it gives off light of its own, which the
+  model does not have (the author's remark, 8 Dec 2026). **Recalled, not checked:** that
+  glow is not polarized and does not interfere with the digit's light, so it would add an
+  even background and wash out the ten windows; and rubber softens and breaks down long
+  before it glows, so the plate would stop being this plate first.
 
 ## Exercise for the reader
 
