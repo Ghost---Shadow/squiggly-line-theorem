@@ -1,0 +1,284 @@
+# A continuous Q, K and V: thinning the keys
+
+**Proofs:** [`ThinnedKeys.lean`](../../../lean/SquigglyLine/Connections/ThinnedKeys.lean), [`EggCartonTransformer.lean`](../../../lean/SquigglyLine/Networks/EggCartonTransformer.lean), [`LongContextBounds.lean`](../../../lean/SquigglyLine/Connections/LongContextBounds.lean).
+**Experiments:** predictions in [`PREDICTIONS-thinned-keys.md`](../../../experiments/connections/PREDICTIONS-thinned-keys.md), written before the notebook; the notebook is being run and nothing on this page is measured yet.
+
+> With sinusoidal positions, `Q` and `K` are continuous functions of the position, so the
+> score `Q @ K.T` can be read at any positions, not only at the whole numbers. The keys can
+> then be thinned: moved to fewer kept positions and merged there. Merging is exact. Moving
+> costs at most a known amount, which is small only for the slow waves.
+
+**How to read this page.** It is a short course in seven sections. Section 1 states the
+idea, which is the author's (8 Dec 2026). Section 2 fixes the notation, with the standard
+names `Q`, `K`, `V`. Section 3 gives the head as PyTorch pseudocode. Sections 4 to 6 are
+the theorems, one at a time: the statement in plain words and in Lean, the idea of the
+proof, and an example by hand. Section 7 says what it means for long contexts and what is
+not shown.
+
+**Prerequisites.** [Chapter 60](../../60-the-egg-carton-transformer.md) (the score as a
+surface), chapter 36 (the softmax average) and chapter 59 (a repeated token).
+
+**Markers.** Each claim is marked **proved** (in Lean), **measured** (in the notebook),
+**recalled** (from the literature, not checked here) or **open**.
+
+## 1. The idea
+
+**The author's question (8 Dec 2026).** Replace the `Q`, `K` and `V` of a head by continuous
+functions that are multiplied when needed. A sum of waves is continuous, so it can be
+sampled as densely as wanted. For a long context, sample less densely.
+
+A usual head has one query vector, one key vector and one value vector for each token, at
+positions 0, 1, 2 and so on. The score table `Q @ K.T` has one entry for each pair of
+tokens, so a context of `n` tokens costs `n × n` scores.
+
+With sinusoidal position features the rows of `Q` and `K` are sums of waves in the
+position. Nothing forces the position to be a whole number. So the keys can sit at
+fewer positions than there are tokens.
+
+Attention over a continuous domain is an established idea (**recalled**: Martins and
+others, "Sparse and Continuous Attention Mechanisms", 2020 [@martins2020sparse]; its
+title, authors and venue were checked, its content was read in summary only). Merging
+tokens to shorten a context is too (**recalled**: [@bolya2023tome]). What this page adds is
+what the squiggly line's tools say about the price.
+
+## 2. Setting and notation
+
+**Positions.** `i` is the position of the query and `j` the position of a key. Both may be
+any real number.
+
+**The three functions.** `features(x)` is the list `sin(ω x), cos(ω x)` over the chosen
+frequencies `ω`.
+
+- `Q(i) = W_Q @ features(i)`, the query at position `i`;
+- `K(j) = W_K @ features(j)`, the key at position `j`;
+- `V(j)`, the value of the token at position `j`. In this page a value is one number in a
+  range `[lower_bound, upper_bound]`; a vector of values is handled one coordinate at a
+  time.
+
+**The score.** `score(i, j) = Q(i) @ K(j)`. By chapter 60 it is an egg carton over
+`(i, j)` when each coordinate of `Q` and `K` reads one frequency (**proved**,
+`sinusoidal_score_is_an_egg_carton`). Its **slope limit** `L` is at most the sum over the
+channels of `amplitude × (query frequency + key frequency)` (**proved**,
+`sinusoidal_score_has_bounded_slope`).
+
+**The output.** `output(i) = sum over the keys j of softmax_j(score(i, j)) × V(j)`.
+
+**Thinning.** Choose **kept positions**, fewer than the tokens. Every key goes to its
+nearest kept position; **spacing** is the farthest any key moves. The keys that land on one
+kept position form a **bucket**.
+
+**Reading the Lean statements.** `APPLY_SOFTMAX scores token` is the softmax share of one
+token. `Model SurfaceInput` is a function of a pair of real numbers, here
+`(i, j)`. `LipschitzWith slope_limit score` says the score has that slope limit.
+
+## 3. The head, as PyTorch pseudocode
+
+A sketch, not run.
+
+```python
+def features(positions, frequencies):
+    # positions: any real numbers, shape (n,). Continuous in the position.
+    angles = positions[:, None] * frequencies[None, :]
+    return torch.cat([angles.sin(), angles.cos()], dim=-1)
+
+class ContinuousHead(nn.Module):
+    def __init__(self, frequencies, width):
+        super().__init__()
+        self.frequencies = frequencies
+        self.W_Q = nn.Linear(2 * len(frequencies), width, bias=False)
+        self.W_K = nn.Linear(2 * len(frequencies), width, bias=False)
+
+    def forward(self, query_positions, key_positions, V, counts=None):
+        Q = self.W_Q(features(query_positions, self.frequencies))   # Q(i)
+        K = self.W_K(features(key_positions, self.frequencies))     # K(j)
+        scores = Q @ K.T                                            # score(i, j)
+        if counts is not None:
+            scores = scores + counts.log()      # a bucket of c keys counts c times
+        return scores.softmax(dim=-1) @ V
+
+def thin(key_positions, V, factor):
+    # Bucket the keys in runs of `factor`. Keep the mean position and the mean value.
+    n = len(key_positions) // factor * factor
+    kept_positions = key_positions[:n].reshape(-1, factor).mean(dim=1)
+    kept_V = V[:n].reshape(-1, factor, V.shape[-1]).mean(dim=1)
+    counts = torch.full((n // factor,), float(factor))
+    return kept_positions, kept_V, counts
+
+# the full head:     head(i, j, V)                    costs len(i) * len(j) scores
+# the thinned head:  head(i, *thin(j, V, factor))     costs len(i) * len(j) / factor
+```
+
+## 4. Merging is exact
+
+### Theorem 1 (keys at one position merge into one)
+
+> Keys that have the same score are one key, with `log(count)` added to its score and the
+> mean of their values as its value. The output does not change at all (**proved**).
+
+**Idea of the proof.** The softmax weighs a key by `exp(score)`. A bucket of `count` keys
+with one score weighs `count × exp(score)`, which is `exp(score + log(count))`. Their
+values enter as a sum, which is `count` times their mean.
+
+```lean
+theorem keys_at_one_position_merge_into_one
+    (bucket_of : Tokens → Buckets)
+    (bucket_score : Buckets → ℝ)
+    (values : Tokens → ℝ)
+    (every_bucket_has_a_key : ∀ bucket,
+      0 < (Finset.univ.filter (fun token => bucket_of token = bucket)).card) :
+    let count : Buckets → ℝ := fun bucket =>
+      (Finset.univ.filter (fun token => bucket_of token = bucket)).card
+    let mean_value : Buckets → ℝ := fun bucket =>
+      (∑ token ∈ Finset.univ.filter (fun token => bucket_of token = bucket),
+        values token) / count bucket
+    let key_scores : Tokens → ℝ := fun token => bucket_score (bucket_of token)
+    let merged_scores : Buckets → ℝ := fun bucket =>
+      bucket_score bucket + log (count bucket)
+    ∑ token, APPLY_SOFTMAX key_scores token * values token
+      = ∑ bucket, APPLY_SOFTMAX merged_scores bucket * mean_value bucket := by
+```
+
+*In words:* `bucket_of` says which bucket a key is in, and every key of a bucket has the
+bucket's score. The left side is the head over all the keys, the right side the head over
+one key for each bucket. It extends `repeated_token_gives_the_output_of_one_copy_with_log_added`
+of chapter 59, where the copies also had to carry the same value.
+
+**By hand.** Three keys with score 0 and values 1, 3 and 5. The output is the plain mean,
+3. Put the first two in one bucket: score `0 + log 2`, value 2. The weights are 2/3 and
+1/3, and `2 × 2/3 + 5 × 1/3 = 3`.
+
+> **Key takeaway.** Once keys share a position, and the score reads positions only, keeping one of them with the bucket's mean value and a `log(count)` bonus loses nothing.
+
+## 5. Moving the keys costs at most the slope times the move
+
+### Lemma 2 (nearby scores, nearby output)
+
+> If every score changes by at most `error`, every softmax share changes by at most the
+> factor `exp(2 × error)`, and the output moves by at most `(exp(2 × error) - 1)` times the
+> range of the values (**proved**).
+
+**Idea of the proof.** A score that moves by `error` changes its `exp` by at most the
+factor `exp(error)`. The total of the `exp`s changes by at most the same factor the other
+way. A share is one divided by the other: `exp(2 × error)`. The shares add to one before
+and after, so the output can be measured from the lower bound of the values, and each
+share's change is at most `(exp(2 × error) - 1)` times the share.
+
+```lean
+theorem nearby_scores_move_the_average_by_at_most
+    (scores other_scores : Tokens → ℝ)
+    (values : Tokens → ℝ)
+    {error lower_bound upper_bound : ℝ}
+    (error_nonneg : 0 ≤ error)
+    (scores_are_near : ∀ token, |scores token - other_scores token| ≤ error)
+    (values_above_lower : ∀ token, lower_bound ≤ values token)
+    (values_below_upper : ∀ token, values token ≤ upper_bound) :
+    let output       := ∑ token, APPLY_SOFTMAX scores token * values token
+    let other_output :=
+      ∑ token, APPLY_SOFTMAX other_scores token * values token
+    let value_range  := upper_bound - lower_bound
+    |output - other_output| ≤ (exp (2 * error) - 1) * value_range := by
+```
+
+### Theorem 3 (moving the keys)
+
+> Move every key by at most `spacing` and leave the query where it is. The output moves by
+> at most `(exp(2 × L × spacing) - 1)` times the range of the values, where `L` is the
+> slope limit of the score (**proved**).
+
+**Idea of the proof.** Moving a key by `spacing` changes its score by at most
+`L × spacing`: that is what a slope limit is. Then Lemma 2.
+
+```lean
+theorem moving_the_keys_moves_the_output_by_at_most
+    (score : Model SurfaceInput)
+    {slope_limit : ℝ≥0}
+    (score_has_slope_limit : LipschitzWith slope_limit score)
+    (query_position : ℝ)
+    (key_position moved_position : Tokens → ℝ)
+    (values : Tokens → ℝ)
+    {spacing lower_bound upper_bound : ℝ}
+    (keys_move_little : ∀ token,
+      |key_position token - moved_position token| ≤ spacing)
+    (values_above_lower : ∀ token, lower_bound ≤ values token)
+    (values_below_upper : ∀ token, values token ≤ upper_bound) :
+    let scores : Tokens → ℝ := fun token =>
+      score (query_position, key_position token)
+    let moved_scores : Tokens → ℝ := fun token =>
+      score (query_position, moved_position token)
+    let output       := ∑ token, APPLY_SOFTMAX scores token * values token
+    let moved_output :=
+      ∑ token, APPLY_SOFTMAX moved_scores token * values token
+    let value_range  := upper_bound - lower_bound
+    |output - moved_output|
+      ≤ (exp (2 * (slope_limit * spacing)) - 1) * value_range := by
+```
+
+*In words:* `key_position` is where the keys are, `moved_position` where they are put. The
+theorem is for any score surface with a slope limit, not only an egg carton.
+
+**By hand: a slow wave.** One channel of amplitude 1, with the key reading the frequency
+`π / 32` (a wave 64 positions long) and the query a frequency near zero. Then `L` is about
+`π / 32 = 0.098`. Bucket the keys in pairs: each moves by 0.5, and the bound is
+`exp(2 × 0.098 × 0.5) - 1 = 0.10` of the range. In runs of four each moves by at most 1.5:
+`exp(0.29) - 1 = 0.34`.
+
+**By hand: a fast wave.** The example of chapter 60 has frequency `π / 2` and amplitude 2,
+so `L` is at least `π = 3.14`. For pairs the bound is `exp(3.14) - 1 = 22` times the
+range: it says nothing. A fast channel tells neighbours apart, and thinning puts
+neighbours in one place.
+
+> **Key takeaway.** Thinning is cheap exactly for the channels that are slow compared with the spacing: the price is set by `L × spacing`.
+
+## 6. Thinning as the context grows
+
+**Corollary 4 (stretch and thin together; argued from Theorem 3, not a separate Lean
+statement).** Divide every frequency by `m` and multiply the spacing by `m`. The slope
+limit is divided by `m`, so `L × spacing` and the bound of Theorem 3 do not change.
+
+This is the stretch of chapter 54 (`stretched_position_code_is_less_steep`) joined to the
+thinning. A context `m` times as long, read with frequencies `m` times as slow and keys `m`
+times as sparse, costs the same number of scores as before and has the same bound. What is
+given up is resolution: two tokens closer than the spacing can no longer be told apart by
+position.
+
+**Dropping the fast channels.** A channel of amplitude `a` changes every score by at most
+`a` when it is removed. So by Lemma 2, removing channels of total amplitude `a` moves the
+output by at most `(exp(2 a) - 1)` times the range. Thinning by a factor needs the channels
+faster than the new spacing removed or stretched first, or they wrap round: on positions
+`spacing` apart, a frequency and that frequency plus `2π / spacing` are the same (chapter
+60 measured this failure on whole numbers).
+
+## 7. What it means, and what is not shown
+
+**What it says about the idea.** The idea holds in this form: with `Q` and `K` continuous in
+the position, the keys can be thinned on the fly; merging is free and moving has a price
+that is known before anything is run. The price is small only for slow channels. So
+"decrease the density as the context grows" has to come with slower frequencies, and it
+buys length at the cost of resolution.
+
+### What is not shown
+
+- **Content.** Every statement here is for a score that reads positions only. With content
+  in the score, the keys of a bucket have different scores and Theorem 1 does not apply;
+  merging is then an approximation (**recalled**: token merging), with no bound here.
+- **`V` as a continuous function.** The values are averaged in buckets, which is a
+  staircase, not a sum of waves. Fitting `V` with waves is not done.
+- **A query between tokens.** `Q(i)` is defined for any real `i`; nothing here uses it.
+- **A fully continuous attention,** with an integral over `j` in place of the sum
+  (**recalled**: Martins and others).
+- **Training.** Whether a head trained with thinned keys learns as well is not tested.
+- **How loose the bound is.** `exp(2 L × spacing) - 1` is a worst case. The real change
+  is to be measured.
+
+## Key takeaways
+
+**The big picture.** A head with sinusoidal positions already has a continuous score. Two
+steps thin its keys: move them to kept positions (a bounded cost) and merge them there (no
+cost).
+
+**One line per result.**
+
+- **Theorem 1.** Keys with one score are one key with `log(count)` added and the mean value.
+- **Lemma 2.** Scores within `error` give an output within `(exp(2 × error) - 1)` of the range.
+- **Theorem 3.** Moving keys by `spacing` costs at most `(exp(2 × L × spacing) - 1)` of the range.
+- **Corollary 4.** Frequencies divided by `m` and spacing multiplied by `m`: the same bound.

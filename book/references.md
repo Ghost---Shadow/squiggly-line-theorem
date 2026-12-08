@@ -10,7 +10,7 @@ its authors, title and year are right. The second is that what this
 repository says the paper shows was read in the paper itself. Until the
 second is done, the claim is marked **recalled** where it is made.
 
-There are 41 entries. Chapters that cite a paper not yet listed here
+There are 42 entries. Chapters that cite a paper not yet listed here
 name it in the text, marked **recalled**.
 
 #### anthony2017thinking
@@ -176,6 +176,12 @@ Authors, title and year checked against the publisher or arXiv on 2026-12-02. Wh
 Flavio Martinelli, Johanni Brea and Wulfram Gerstner (2026). *Position: Lottery Tickets Do Not Explain Overparameterization. How About Escape Dimensions?*.
 
 Authors, title and year checked against the publisher or arXiv on 2026-11-11. What this repository says about it is **recalled**, not yet read in the paper.
+
+#### martins2020sparse
+
+André F. T. Martins, António Farinhas, Marcos Treviso, Vlad Niculae, Pedro M. Q. Aguiar and Mário A. T. Figueiredo (2020). *Sparse and Continuous Attention Mechanisms*. Advances in Neural Information Processing Systems 33 (NeurIPS 2020). [arXiv:2006.07214](https://arxiv.org/abs/2006.07214).
+
+Authors, title and year checked against the publisher or arXiv on 2026-12-08. What this repository says about it is **recalled**, not yet read in the paper.
 
 #### matthews2018gaussian
 

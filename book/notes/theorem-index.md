@@ -3,7 +3,7 @@
 This page is written by `python scripts/find_theorem.py index --write`. Do not edit it by
 hand. `python scripts/find_theorem.py index --check` fails when it is out of date.
 
-It lists 863 theorems and 293 definitions of the Lean library.
+It lists 867 theorems and 293 definitions of the Lean library.
 
 ## How to look something up
 
@@ -931,6 +931,13 @@ write the name.
 - `relu_layer_with_the_parameters_of_one_gated_unit_misses_the_product`: At the parameters of one gated unit, a ReLU layer misses the product. (ch 53)
 - `swish_and_its_mirror_make_half_a_square`: The swish plus its mirror is half the square, up to a fourth power ... (ch 53)
 - `four_swiglu_units_make_a_product_to_any_error`: Four SwiGLU units make a product to any error. (ch 53)
+
+#### [ThinnedKeys.lean](../../lean/SquigglyLine/Connections/ThinnedKeys.lean): Thinning the keys of a continuous score.
+
+- `nearby_scores_give_nearby_shares`: Nearby scores, nearby shares.
+- `nearby_scores_move_the_average_by_at_most`: Nearby scores move the output a little.
+- `moving_the_keys_moves_the_output_by_at_most`: Moving the keys.
+- `keys_at_one_position_merge_into_one`: Keys at one position merge into one.
 
 ### Supporting/NetworkShape
 

@@ -355,6 +355,7 @@ SquigglyLine.irrational_steps_come_near_every_point_in_bounded_time: Classical.c
 SquigglyLine.kernel_is_symmetric: Classical.choice, Quot.sound, propext
 SquigglyLine.kernel_of_predictor_in_coordinates: Classical.choice, Quot.sound, propext
 SquigglyLine.kernel_trick: Classical.choice, Quot.sound, propext
+SquigglyLine.keys_at_one_position_merge_into_one: Classical.choice, Quot.sound, propext
 SquigglyLine.labels_are_read_off_the_places: Classical.choice, Quot.sound, propext
 SquigglyLine.larger_rate_leaves_a_smaller_share: Classical.choice, Quot.sound, propext
 SquigglyLine.larger_score_has_larger_share: Classical.choice, Quot.sound, propext
@@ -422,10 +423,13 @@ SquigglyLine.more_plates_never_hurt: Classical.choice, Quot.sound, propext
 SquigglyLine.more_weights_never_move_the_fit_away: Classical.choice, Quot.sound, propext
 SquigglyLine.moving_a_centre_away_from_the_median_does_not_help: Classical.choice, Quot.sound, propext
 SquigglyLine.moving_along_the_features_is_moving_least: Classical.choice, Quot.sound, propext
+SquigglyLine.moving_the_keys_moves_the_output_by_at_most: Classical.choice, Quot.sound, propext
 SquigglyLine.moving_the_point_shifts_the_phases: Classical.choice, Quot.sound, propext
 SquigglyLine.narrow_bumps_fit_anything: Classical.choice, Quot.sound, propext
 SquigglyLine.narrow_chain_never_turns: Classical.choice, Quot.sound, propext
 SquigglyLine.narrow_layer_never_turns: Classical.choice, Quot.sound, propext
+SquigglyLine.nearby_scores_give_nearby_shares: Classical.choice, Quot.sound, propext
+SquigglyLine.nearby_scores_move_the_average_by_at_most: Classical.choice, Quot.sound, propext
 SquigglyLine.nearest_distance_equals_distance_field_at_the_data: Classical.choice, Quot.sound, propext
 SquigglyLine.nearest_distance_is_at_least_zero: Classical.choice, Quot.sound, propext
 SquigglyLine.nearest_distance_is_at_most_reach: Classical.choice, Quot.sound, propext

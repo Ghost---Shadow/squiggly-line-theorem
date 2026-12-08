@@ -265,6 +265,7 @@ import SquigglyLine.Connections.LongContextBounds
 import SquigglyLine.Connections.LongContextState
 import SquigglyLine.Connections.LongContextPositions
 import SquigglyLine.Connections.Amplification
+import SquigglyLine.Connections.ThinnedKeys
 import SquigglyLine.Connections.FourierSeries
 import SquigglyLine.Connections.SwiGLU
 import SquigglyLine.Connections.SwiGLUTrade
