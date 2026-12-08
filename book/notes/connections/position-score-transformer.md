@@ -142,13 +142,38 @@ predictions were written first
 
 ## 3. What was measured
 
-Nothing yet. The comparison of the four trained models is running; its predictions V1 to
-V4 were written first. The verdicts go here when it has finished.
+All **measured** in [`egg_carton_vs_regular.ipynb`](../../../experiments/connections/egg_carton_vs_regular.ipynb)
+(4000 steps, three seeds, two layers; the notebook and its graphs still call this model
+"egg carton"). The predictions were written first
+([`PREDICTIONS-egg-carton-vs-regular.md`](../../../experiments/connections/PREDICTIONS-egg-carton-vs-regular.md)).
+One of four holds.
 
-### What is not shown
+| Median steps to 0.95 accuracy (lower is better) | learned | sinusoidal | rotary | position-score |
+|---|---|---|---|---|
+| Task A | 100 | 200 | 400 | 700 |
+| Task B | 100 | 200 | 100 | 1600 |
+| Task C (sort) | 400 | 300 | 300 | 500 |
 
-- Anything about speed or accuracy, until the run has finished.
-- Any saving in memory or time: this model computes every score a normal transformer does.
+![Accuracy against training steps for the four models](../../figures/egg-carton-vs-regular-accuracy.png)
+
+- **It trains (V1 holds).** It passes 0.95 on every task on every seed and ends above 0.99.
+- **It is slower (V2 fails).** I predicted no clear win and no clear loss. It is 7 times
+  slower than the best regular model on task A and 16 times slower on task B.
+- **It does not carry over to longer sequences (V3, half right).** Trained at length 48
+  and tested at length 96 on task B: rotary 0.997, position-score 0.50, sinusoidal 0.56,
+  learned 0.49. That the position-score model would fall well below rotary was predicted.
+  That the learned model would be at chance was wrong.
+
+![Accuracy at length 96](../../figures/egg-carton-vs-regular-length.png)
+
+- **Training does not turn the bumps into ridges (V4 fails).** The trained position score
+  shows no ridge along the diagonal that task B needs, in any head, on any seed.
+
+![Trained position-score surfaces](../../figures/egg-carton-vs-regular-surfaces.png)
+
+**What to take from it.** On these three small tasks the position-score transformer is a
+working model and a worse one than rotary: slower to train, and tied to the length it was
+trained on. This is one model size and one recipe, not tuned for any of the four.
 
 ## Key takeaways
 

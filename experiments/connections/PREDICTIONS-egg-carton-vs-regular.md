@@ -74,3 +74,24 @@ at the start.
 
 Reported without a prediction: the sort task's ordering of the four models, and the final
 accuracy of every model on every task.
+
+## Verdict
+
+Run on 8 Dec 2026 (`egg_carton_vs_regular.ipynb`, 4000 steps, seeds 0, 1, 2, on the CPU, 72
+minutes; numbers in `results/egg_carton_vs_regular.json`). The model called "egg carton"
+here is the one now named the position-score transformer
+(`book/notes/connections/position-score-transformer.md`).
+
+- **V1 holds.** It reaches 0.95 on all three tasks on 3 of 3 seeds.
+- **V2 fails, on the slow side, and the stop rule fires.** Median steps to 0.95 against the
+  best regular model: task A 700 against 100 (7 times slower), task B 1600 against 100 (16
+  times slower), task C 500 against 300 (1.7 times). More than 2 times slower on two tasks.
+- **V3 fails in its first clause.** At length 96 on task B: learned 0.49 (predicted below
+  0.10), sinusoidal 0.56, rotary 0.997 (predicted above 0.90: holds), position-score 0.50,
+  which is 0.50 below rotary (predicted more than 0.10 below: holds). The learned model
+  was not at chance; 0.49 is about what a model that is right on the first 48 positions and
+  wrong on the rest would score, which was not checked.
+- **V4 fails.** On no seed is the mean score on the diagonal `p - q = 5` more than 2
+  standard deviations above the rest, in any head of either layer.
+
+Reported without a prediction: every model ends above 0.99 on every task.
