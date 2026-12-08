@@ -53,3 +53,20 @@ Amplitudes Gaussian, phases uniform, the `k` drawn without repeats. `V`: random,
   rounding error), with F2's beside them.
 - Graph: F4, the spectrum of `exp(f)` as stems with the Bessel values as crosses.
 - Graph: F6, operations against `n` on logarithmic axes.
+
+## Verdict (8 Dec 2026, from `results/frequency_domain_head.json`)
+
+- **F1 holds.** Largest relative difference `6.3e-14` (random `V`), `4.6e-13` (the amplitude
+  form with a single wave).
+- **F2 holds.** Median relative difference 1.35.
+- **F3 holds.** `3.3e-16` for the transform route, `1.2e-14` for the gain of one wave.
+- **F4 fails on its first half.** The Bessel values agree within `1.0e-8`. But the largest
+  coefficient off the multiples was `1.45e-8`, not below `1e-9`: it is `n × I_11(a)`, the
+  eleventh multiple (`3 × 11 = 33`) wrapped round a circle of 64 to place 31. The prediction
+  forgot that the multiples wrap. The formula is not contradicted.
+- **F5 holds, and says less than it seems.** The share outside the input frequency was 1.00.
+  That is what F1 already says for this head: it answers at the query frequency, not at the
+  frequency it hears.
+- **F6.** Waves: 96 numbers at every length. Table: 4096, 16384, 65536, 262144. Scores
+  `n × n`: 4096 to 16777216; products on the waves: 1024 to 65536; transform route: 384 to
+  49152.

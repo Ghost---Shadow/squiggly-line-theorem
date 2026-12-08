@@ -1,0 +1,100 @@
+{
+  "F1": {
+    "random_v_largest_gap": 6.333629746795854e-14,
+    "random_v_median_gap": 1.264029185134325e-14,
+    "wave_v_largest_gap": 4.643082386987465e-13,
+    "wave_v_median_gap": 4.452906013207038e-15,
+    "limit": 1e-09,
+    "pass": true
+  },
+  "F2": {
+    "median_gap": 1.350743086425651,
+    "p10": 0.8455212591305309,
+    "p90": 2.1998398061333493,
+    "median_gap_upper_coefficient": 1.413582274748375,
+    "limit": 0.05,
+    "pass": true
+  },
+  "F3": {
+    "conv_largest_gap": 3.3306690738754696e-16,
+    "conv_median_gap": 1.249000902703301e-16,
+    "wave_largest_gap": 1.176836406102666e-14,
+    "wave_median_gap": 4.50902424712945e-16,
+    "limit": 1e-09,
+    "pass": true
+  },
+  "F4": {
+    "off_multiple_largest": 1.4532534689527403e-08,
+    "off_multiple_bin": 31,
+    "off_multiple_relative_to_I0": 1.545458965224774e-10,
+    "bessel_largest_relative_gap": 1.0210240876102812e-08,
+    "alias_term_n_I11": 1.4532533299306997e-08,
+    "pass_zero_part": false,
+    "pass_bessel_part": true,
+    "pass": false
+  },
+  "F5": {
+    "median_share": 0.9999618349248061,
+    "p10": 0.9438281750941911,
+    "p90": 0.9999999988426954,
+    "smallest_share": 0.15080451461395142,
+    "control_median_share": 0.0,
+    "control_largest_abs_share_strong_draws": 4.67590414160586e-16,
+    "control_draws_with_energy_above_1e-12": 148,
+    "limit": 0.01,
+    "pass": true
+  },
+  "F6": {
+    "channels": 16,
+    "table_width": 64,
+    "numbers_per_channel": 6,
+    "rows": [
+      {
+        "n": 64,
+        "table_numbers": 4096,
+        "sinusoid_numbers": 96,
+        "scores_n_squared": 4096,
+        "route_f1_channels_n": 1024,
+        "route_f3_n_log_n": 384.0
+      },
+      {
+        "n": 256,
+        "table_numbers": 16384,
+        "sinusoid_numbers": 96,
+        "scores_n_squared": 65536,
+        "route_f1_channels_n": 4096,
+        "route_f3_n_log_n": 2048.0
+      },
+      {
+        "n": 1024,
+        "table_numbers": 65536,
+        "sinusoid_numbers": 96,
+        "scores_n_squared": 1048576,
+        "route_f1_channels_n": 16384,
+        "route_f3_n_log_n": 10240.0
+      },
+      {
+        "n": 4096,
+        "table_numbers": 262144,
+        "sinusoid_numbers": 96,
+        "scores_n_squared": 16777216,
+        "route_f1_channels_n": 65536,
+        "route_f3_n_log_n": 49152.0
+      }
+    ]
+  },
+  "setting": {
+    "seed": 20261208,
+    "draws": 200,
+    "context": 64,
+    "channels": 4,
+    "columns": 3
+  },
+  "verdicts": {
+    "F1": "PASS",
+    "F2": "PASS",
+    "F3": "PASS",
+    "F4": "FAIL",
+    "F5": "PASS"
+  }
+}

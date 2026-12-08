@@ -65,6 +65,7 @@ In `SquigglyLine/Networks/`.
 | `RadialBasis`     | a bump of width `σ` has slope ≤ `1 / σ`; narrow bumps fit anything   |
 | `Positions`       | sinusoidal overlap sees only the gap; rotary; relative bias; table   |
 | `EggCartonTransformer` | the attention score is an egg carton; rotary is a sine of the gap |
+| `FrequencyDomainHead`  | Q, K, V as waves: the product on the waves; a gap head keeps each wave |
 | `RandomFourier`   | the Fourier-lift kernel, averaged over frequencies, is the bump      |
 
 ## 3. Supporting material
@@ -198,6 +199,7 @@ import SquigglyLine.Networks.FourierLift
 import SquigglyLine.Networks.RadialBasis
 import SquigglyLine.Networks.Positions
 import SquigglyLine.Networks.EggCartonTransformer
+import SquigglyLine.Networks.FrequencyDomainHead
 import SquigglyLine.Networks.RandomFourier
 import SquigglyLine.Networks.Initialisation
 -- 3. Supporting material: how training moves

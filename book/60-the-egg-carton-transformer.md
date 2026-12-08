@@ -1,6 +1,6 @@
 # 60. The egg carton transformer
 
-**Proofs:** [`EggCartonTransformer.lean`](../lean/SquigglyLine/Networks/EggCartonTransformer.lean).
+**Proofs:** [`EggCartonTransformer.lean`](../lean/SquigglyLine/Networks/EggCartonTransformer.lean), [`FrequencyDomainHead.lean`](../lean/SquigglyLine/Networks/FrequencyDomainHead.lean).
 **Experiments:** [`egg_carton_transformer.ipynb`](../experiments/connections/egg_carton_transformer.ipynb), diagrams in [`diagrams_ch60_egg_carton_transformer.ipynb`](../experiments/diagrams/diagrams_ch60_egg_carton_transformer.ipynb).
 **In the repository:** note [`egg-carton-transformer.md`](notes/connections/egg-carton-transformer.md); what follows from it, [`thinned-keys.md`](notes/connections/thinned-keys.md).
 
@@ -9,12 +9,12 @@
 > query and the position of the key. With rotary positions it is a single squiggly line,
 > in the gap between the two positions.
 
-**How to read this page.** It is a short course in ten sections. Section 1 gives the
+**How to read this page.** It is a short course in eleven sections. Section 1 gives the
 idea. Section 2 fixes the notation, with the standard names `Q`, `K` and `V`, and
-Section 3 gives the head as PyTorch pseudocode. Section 4 says how the model differs from a normal transformer, in a
-table, two diagrams and code. Section 5 is an example you can do by hand. Sections 6 to 8
-are the theorems, one at a time: the statement in plain words and in
-Lean, the idea of the proof, and a picture. Section 9 is what was measured, and Section 10 what is not shown. Read a theorem's plain words first and its Lean statement only if you
+Section 3 gives the head as PyTorch pseudocode. Section 4 is the main difference from a normal transformer: `Q`, `K` and `V` stored
+and multiplied as waves. Section 5 gives the other differences, in a table, two diagrams
+and code. Section 6 is an example you can do by hand. Sections 7 to 9 are the theorems, one at a time: the statement in plain words and in
+Lean, the idea of the proof, and a picture. Section 10 is what was measured, and Section 11 what is not shown. Read a theorem's plain words first and its Lean statement only if you
 want the exact hypotheses.
 
 **Prerequisites.** **You need:** chapters 6 (the sine), 36 (the softmax), 50 (the egg
@@ -112,7 +112,186 @@ class EggCartonHead(nn.Module):
 # frequency * j before the product. The score then reads only the gap i - j.
 ```
 
-## 4. How it differs from a normal transformer
+## 4. Stored as waves: Q, K and V in the frequency domain
+
+This is the main difference from a normal transformer, and it is the author's reading
+(8 Dec 2026). The squiggly line of chapter 6 is not stored as points. It is stored as a
+list of **frequency, amplitude, phase**, and a point is worked out when it is asked for.
+The egg carton of chapter 50 is stored the same way. So is the head of this chapter.
+
+![Diagram, a schematic drawn by a notebook from the formulas, not a measurement: one channel of Q for a context of 32 positions. Left, the 32 stored numbers of a table. Middle, the same channel stored as two waves, six numbers: frequency, amplitude and phase of each. Right, the curve the two waves draw, with the 32 points on it, running on past position 31.](figures/ch60-diagram-table-vs-spectrum.png)
+
+**What is stored.** For each channel: a frequency, a size and an angle on the query side,
+and the same three on the key side. These are exactly the arguments of
+`GET_SINUSOIDAL_SCORE` in the Lean file. Nothing is stored for any position. Going from
+the waves to the points is sampling; going from points to waves is the Fourier transform
+(**recalled**).
+
+| context length | numbers in a learned position table (width 64) | numbers in the waves (16 channels) | scores `n × n` | products on the waves |
+|---|---|---|---|---|
+| 64 | 4096 | 96 | 4096 | 1024 |
+| 256 | 16384 | 96 | 65536 | 4096 |
+| 1024 | 65536 | 96 | 1048576 | 16384 |
+| 4096 | 262144 | 96 | 16777216 | 65536 |
+
+(Counted in the notebook `frequency_domain_head.ipynb`, not timed.)
+
+**What `V` is.** `Q` and `K` here are weights. `V` is different: it is the values of the
+tokens that are in the context, so it is data. Writing `V` as waves over the position `j`
+is the Fourier transform of the context, worked out once for each context.
+
+**A context and its grid.** A context has `n` positions `0, 1, ..., n - 1`. A **grid
+wave** fits the context a whole number of times: its frequency is `2π × waves / n`.
+
+### Theorem 7 (the product `Q K V` on the waves, without the softmax)
+
+> One channel, and one wave of `V`. If the wave of `V` has the channel's key frequency,
+> the output is one wave at the channel's **query** frequency, with amplitude
+> `amplitude_Q × amplitude_K × amplitude_V × n / 2 × cos(phase_K - phase_V)`. If it has
+> any other grid frequency, the output is zero (**proved**, for grid waves that are not
+> constant and are below half of `n` waves).
+
+**Idea of the proof.** Two different grid waves, multiplied position by position and added
+over the context, give zero
+(`different_grid_waves_multiply_and_add_to_zero`). The same wave twice gives `n / 2` times
+the cosine of the phase difference
+(`same_grid_waves_multiply_and_add_to_half_the_length`). This is the orthogonality of
+sines (**recalled** as a fact; proved here in Lean from the sum of a full turn of the
+circle, `grid_wave_adds_to_zero_over_the_context`). The sum over the keys in
+`(Q @ K.T) @ V` is such a sum.
+
+```lean
+theorem channel_that_hears_its_frequency_answers_at_its_query_frequency
+    {length waves : ℕ} (waves_pos : 0 < waves) (wave_fits : 2 * waves < length)
+    (query_amplitude key_amplitude value_amplitude : ℝ)
+    (query_frequency query_phase key_phase value_phase query_position : ℝ) :
+    let Q := query_amplitude * sin (query_frequency * query_position + query_phase)
+    let K := fun key_position : ℕ =>
+      key_amplitude * sin (2 * π * waves / length * key_position + key_phase)
+    let V := fun key_position : ℕ =>
+      value_amplitude * sin (2 * π * waves / length * key_position + value_phase)
+    let answer_amplitude :=
+      query_amplitude * key_amplitude * value_amplitude
+        * (length / 2 * cos (key_phase - value_phase))
+    ∑ key_position ∈ range length, Q * K key_position * V key_position
+      = answer_amplitude * sin (query_frequency * query_position + query_phase) := by
+```
+
+*In words:* `waves` is the number of times the key wave fits the context. The left side
+is `(Q @ K.T) @ V` at one query position, for one channel and one wave of `V`. The other
+case is `channel_that_hears_another_frequency_answers_nothing`.
+
+A head and a `V` with many waves are sums of such pairs, so: **each channel hears `V` at
+its key frequency and answers at its query frequency.** No table of scores is made.
+
+![Diagram, a schematic drawn by a notebook from the formula, not a measurement: four panels of amplitude against frequency for a context of 32 positions. The frequencies the four channels read on the query side; the frequencies they read on the key side; the three waves in V, two of which match a key frequency; and the output, two waves at the query frequencies of the two matched channels with heights 14.4 and 6.72.](figures/ch60-diagram-product-in-frequency.png)
+
+**By hand.** `n = 4`, one channel: `Q(i) = 2 × sin(π i / 2)` and
+`K(j) = sin(π j / 2 + π/2)`, which is 1, 0, -1, 0. Take `V = (3, 0, -3, 0)`, the wave
+`3 × sin(π j / 2 + π/2)`. The long way: `K @ V = 3 + 3 = 6`, so the output is
+`6 × Q(i)`: 0, 12, 0, -12. On the waves: `2 × 1 × 3 × 4/2 × cos(0) = 12`, a wave of
+amplitude 12 at the query frequency. The same. With `V = (0, 3, 0, -3)` the phases differ
+by a quarter turn, `cos` is 0, and the output is zero both ways.
+
+**In code.** This one was run: it agrees with `(Q @ K.T) @ V` to `3e-14`.
+
+```python
+class SpectrumHead(nn.Module):
+    """Q and K stored as waves. The product with V is done on the waves (no softmax)."""
+    def __init__(self, waves_Q, waves_K, n):          # whole numbers: waves per context
+        super().__init__()
+        self.waves_Q, self.waves_K, self.n = waves_Q, waves_K, n
+        channels = len(waves_Q)
+        self.amplitude_Q = nn.Parameter(torch.randn(channels))
+        self.amplitude_K = nn.Parameter(torch.randn(channels))
+        self.phase_Q = nn.Parameter(torch.rand(channels) * 2 * torch.pi)
+        self.phase_K = nn.Parameter(torch.rand(channels) * 2 * torch.pi)
+
+    def forward(self, V):                             # V: (n, width), the values in the context
+        n = self.n
+        V_waves = torch.fft.rfft(V, dim=0)            # V in the frequency domain
+        # each channel hears V at its key frequency: one number per column of V
+        turn_K = torch.exp(1j * self.phase_K)[:, None]
+        heard = self.amplitude_K[:, None] * (turn_K * V_waves[self.waves_K].conj()).imag
+        # and answers with a wave at its query frequency
+        answer = -1j * (n / 2) * self.amplitude_Q * torch.exp(1j * self.phase_Q)
+        output_waves = torch.zeros_like(V_waves)
+        output_waves.index_add_(0, self.waves_Q, answer[:, None] * heard.to(V_waves.dtype))
+        return torch.fft.irfft(output_waves, n=n, dim=0)   # back to positions, only at the end
+```
+
+> **Key takeaway.** Without the softmax, `Q K V` never has to leave the frequency domain: a channel is a rule "hear this frequency, answer at that one".
+
+### Theorem 8 (with the softmax: a head that reads the gap keeps each wave)
+
+> Put the positions round a circle of `n` places. If the weights of a head depend only on
+> the gap `i - j`, as with rotary positions, softmax included, then a wave in `V` comes
+> out as the same wave, multiplied by one number, the **gain** (**proved**).
+
+**Idea of the proof.** Sum over the gap in place of the key. The wave at `i - gap` is the
+wave at `i` times the wave at `-gap`, and the first factor comes out of the sum. This is
+the convolution theorem (**recalled**).
+
+```lean
+theorem head_that_reads_the_gap_keeps_each_wave
+    {length : ℕ} [NeZero length]
+    (weight_of_gap : ZMod length → ℂ)
+    (wave : ZMod length → ℂ)
+    (wave_turns_sums_into_products : ∀ first second,
+      wave (first + second) = wave first * wave second)
+    (query_position : ZMod length) :
+    let gain := ∑ gap, weight_of_gap gap * wave (-gap)
+    ∑ key_position, weight_of_gap (query_position - key_position)
+        * wave key_position
+      = gain * wave query_position := by
+```
+
+*In words:* `wave` is a wave on the circle, written by the one property the proof uses.
+`weight_of_gap` is the softmax weight as a function of the gap. So such a head is a
+filter: it has one gain for each frequency, and the whole head is
+`irfft(rfft(weights) × rfft(V))`, `n log n` operations in place of `n × n`
+(**measured**: it agrees with `softmax(scores) @ V` to `3e-16`).
+
+**What the softmax does to the waves.** The weights are `exp(score)`, and `exp` is not
+linear. A score that is one wave of the gap becomes weights with waves at every multiple
+of its frequency, with the sizes of the modified Bessel functions (**recalled**: the
+Jacobi-Anger expansion; **measured**: within `1e-8`). So the softmax turns one stored
+frequency into a comb of them.
+
+![Graph of measured numbers: the Fourier coefficients of exp of a one-wave score, as stems against the frequency, with the values of the modified Bessel function as crosses at the multiples of the score's frequency.](figures/frequency-domain-head-bessel.png)
+
+### What the frequency domain gives, and what it does not
+
+- **The alias is now proved.** On whole-number positions a frequency and that frequency
+  plus `2π` give the same numbers (`frequency_and_its_alias_agree_on_whole_numbers`).
+  Section 10 measured the failure this causes.
+- **Thinning the keys is exact for slow waves, without the softmax.** Keep every `m`-th
+  key. The kept keys are a context of `n / m` positions, and a wave with fewer than
+  `n / (2m)` waves still fits it. So Theorem 7 holds on the kept keys with `n / m` in
+  place of `n`: the output is the same wave, divided by `m`. (An instance of the same
+  Lean theorem, not a separate statement; the sampling theorem, **recalled**.) Compare
+  the note [`thinned-keys.md`](notes/connections/thinned-keys.md), which has only a bound
+  with the softmax.
+- **Off the grid it is not exact.** A frequency that does not fit the context a whole
+  number of times leaks into every other one: with the key frequency half a step off,
+  the formula was wrong by more than the size of the output (**measured**: median
+  relative difference 1.35).
+- **The softmax with a score that does not read the gap** has no such formula here: the
+  output of one input wave is spread over other frequencies (**measured**). **Open.**
+- **The ends of a context.** Theorem 8 is for a circle. A real context has a first and a
+  last token, and a causal mask.
+- **Content.** The token matrices act on the content of a token, which has no position
+  to take frequencies along. What is stored as waves here is the position part.
+- **Training.** Nothing here was trained. Attention done with Fourier transforms is an
+  established line of work (**recalled**, not checked: FNet, Lee-Thorp and others).
+
+The six checks and their predictions, written first, are in
+[`PREDICTIONS-frequency-domain-head.md`](../experiments/connections/PREDICTIONS-frequency-domain-head.md)
+and [`frequency_domain_head.ipynb`](../experiments/connections/frequency_domain_head.ipynb).
+Five hold; one threshold failed (a coefficient predicted to be zero was `1.5e-8`, the
+eleventh Bessel term wrapped round the circle).
+
+## 5. How it differs from a normal transformer
 
 "Normal" covers three ways to tell a transformer where a token is. All three are
 **recalled** from the literature. The egg carton transformer is the fourth column: the
@@ -162,7 +341,7 @@ needs.
 **What is the same.** The softmax, `V`, the feed-forward layers, the residual stream and
 the training are unchanged. Only the route by which the position reaches the score is
 different. With rotary positions the difference is smaller still: a rotary head is already
-one wave in the gap for each pair of coordinates (Section 7).
+one wave in the gap for each pair of coordinates (Section 8).
 
 **The two heads in code.** A sketch, not run. The lines that differ are marked.
 
@@ -219,7 +398,7 @@ predictions were written first
 
 > **Key takeaway.** A normal transformer mixes the position into the token and lets one product do everything. The egg carton transformer gives the position its own term in the score, and that term is a surface with a formula.
 
-## 5. An example you can do by hand
+## 6. An example you can do by hand
 
 One channel. On the query side it reads the wave of frequency `π/2` with the two weights
 `(2, 0)`: length 2, angle 0. On the key side it reads the same frequency with the weights
@@ -260,7 +439,7 @@ integral over `j`. Nothing in this chapter does that.
 
 > **Key takeaway.** `Q @ K.T` is a surface sampled at the tokens. The softmax weights are not a surface: they belong to the keys that are present.
 
-## 6. The score is an egg carton
+## 7. The score is an egg carton
 
 ### Lemma 1 (a channel's reading is a shifted sine)
 
@@ -297,7 +476,7 @@ is the egg carton of chapter 50 with the head's numbers put in.
 
 > **Key takeaway.** Every theorem about the egg carton is a theorem about `Q @ K.T`.
 
-## 7. Rotary positions: one wave in the gap
+## 8. Rotary positions: one wave in the gap
 
 ### Theorem 3 (the rotary score is a cosine of the gap)
 
@@ -328,7 +507,7 @@ terms with tied phases (`rotary_score_is_two_egg_carton_terms_with_tied_phases`)
 
 > **Key takeaway.** A rotary head is the one-input squiggly line of chapter 6, with the gap as its input.
 
-## 8. What the egg carton theorems then say about a head
+## 9. What the egg carton theorems then say about a head
 
 **Where the random phases come from.** The egg carton theorem assumes phases drawn
 uniformly. A pair of weights drawn from a bell curve, as at the usual start of training,
@@ -358,7 +537,7 @@ the query forward and the key back changes the gap twice as fast.
 Slope and nearness (chapters 3 and 4), for a surface (chapter 50). The head is the egg
 carton with its two inputs named: the position of the query and the position of the key.
 
-## 9. What was measured
+## 10. What was measured
 
 ### Run it yourself
 
@@ -381,11 +560,13 @@ seeds.
 ![Graph of measured numbers for the trained attention head: the cross-entropy at the start against the squeeze, and the distance the weights travelled until accuracy 0.9 against the squeeze, for squeezes 1, 2 and 4; squeeze 8 never reached it and has no points.](figures/egg-carton-transformer-trained-head.png)
 
 The first failure has a simple cause. On whole numbers, a frequency and that frequency
-plus `2π` give the same numbers, so squeezing past `π` wraps round to a slow wave again.
+plus `2π` give the same numbers (**proved**,
+`frequency_and_its_alias_agree_on_whole_numbers`), so squeezing past `π` wraps round to a
+slow wave again.
 
 ![Diagram, a schematic drawn by a notebook from the formulas, not a measurement: a slow wave and a wave whose frequency is larger by two pi, drawn finely, with dots at the whole-number positions where the two agree.](figures/ch60-diagram-whole-number-alias.png)
 
-## 10. What to do with it, and what is not shown
+## 11. What to do with it, and what is not shown
 
 **Sampling the keys less densely.** Because `Q(i)` and `K(j)` are defined at every
 position, the keys need not sit at every whole number. The note
@@ -428,7 +609,8 @@ the amplitude is `3 × 1` = 3 and the phases are `π/2` and 0. (3) By
 
 ## Key takeaways
 
-**The big picture.** With sinusoidal positions `Q` and `K` are continuous functions of the
+**The big picture.** The head is stored as waves (frequency, amplitude, phase), not as
+points. With sinusoidal positions `Q` and `K` are continuous functions of the
 position, and `Q @ K.T` is an egg carton sampled at the tokens. The softmax weights are
 smooth in the query's position but exist only at the keys.
 
@@ -437,6 +619,8 @@ smooth in the query's position but exist only at the keys.
 - **Lemma 1.** Two weights on a sine and a cosine are an amplitude and a phase.
 - **Theorem 2.** The sinusoidal score is an egg carton over `(i, j)`.
 - **Theorem 3.** The rotary score is one wave in the gap `i - j`.
+- **Theorem 7.** Without the softmax, `Q K V` is done on the waves: hear at the key frequency, answer at the query frequency.
+- **Theorem 8.** A head that reads the gap, softmax included, keeps each wave and only scales it.
 - **Propositions 4 to 6.** Squeezed, the score is steeper and (with a dominant channel, or rotary) closer, and at the start no better.
 
 ## Bibliography

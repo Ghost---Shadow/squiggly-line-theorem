@@ -3,7 +3,7 @@
 This page is written by `python scripts/find_theorem.py index --write`. Do not edit it by
 hand. `python scripts/find_theorem.py index --check` fails when it is out of date.
 
-It lists 867 theorems and 293 definitions of the Lean library.
+It lists 875 theorems and 293 definitions of the Lean library.
 
 ## How to look something up
 
@@ -525,6 +525,17 @@ write the name.
 - `fourier_lift_stretches_at_most_by_its_frequency`: The Fourier lift stretches by at most its frequency. (ch 11)
 - `wave_slope_is_at_most_size_times_frequency`: A wave is no steeper than its size times its frequency.
 - `shifting_data_and_question_changes_no_answer`: Shift the data and the question together and no answer changes.
+
+#### [FrequencyDomainHead.lean](../../lean/SquigglyLine/Networks/FrequencyDomainHead.lean): Q, K and V in the frequency domain.
+
+- `frequency_and_its_alias_agree_on_whole_numbers`: A frequency and its alias agree on whole numbers. (ch 60)
+- `grid_wave_adds_to_zero_over_the_context`: A grid wave adds to zero over the context. (ch 60)
+- `product_of_sines`: The product of two sines, as a difference of two cosines.
+- `different_grid_waves_multiply_and_add_to_zero`: Different grid waves multiply and add to zero. (ch 60)
+- `same_grid_waves_multiply_and_add_to_half_the_length`: The same grid wave twice multiplies and adds to half the length. (ch 60)
+- `channel_that_hears_its_frequency_answers_at_its_query_frequency`: A channel that hears its frequency answers at its query frequency. (ch 60)
+- `channel_that_hears_another_frequency_answers_nothing`: A channel that hears another frequency answers nothing. (ch 60)
+- `head_that_reads_the_gap_keeps_each_wave`: A head that reads the gap keeps each wave. (ch 60)
 
 #### [Initialisation.lean](../../lean/SquigglyLine/Networks/Initialisation.lean): Standard initialisation: the squared loss at the start does not see the width.
 

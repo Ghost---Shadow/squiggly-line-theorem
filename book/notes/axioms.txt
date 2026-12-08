@@ -110,6 +110,8 @@ SquigglyLine.causal_attention_layer_is_causal: Classical.choice, Quot.sound, pro
 SquigglyLine.causal_head_reads_the_positions_up_to_its_own: Classical.choice, Quot.sound, propext
 SquigglyLine.cell_slope_is_the_forget_gate: Classical.choice, Quot.sound, propext
 SquigglyLine.channel_reading_is_a_shifted_sine: Classical.choice, Quot.sound, propext
+SquigglyLine.channel_that_hears_another_frequency_answers_nothing: Classical.choice, Quot.sound, propext
+SquigglyLine.channel_that_hears_its_frequency_answers_at_its_query_frequency: Classical.choice, Quot.sound, propext
 SquigglyLine.chinchilla_optimal: Classical.choice, Quot.sound, propext
 SquigglyLine.circle_sine_is_a_real_sine: Classical.choice, Quot.sound, propext
 SquigglyLine.class_bound_is_never_below_the_better_end: Classical.choice, Quot.sound, propext
@@ -164,6 +166,7 @@ SquigglyLine.depth_merges_the_tokens_at_a_geometric_rate: Classical.choice, Quot
 SquigglyLine.depth_separation: Classical.choice, Quot.sound, propext
 SquigglyLine.depth_separation_one_unit_per_inner_grid_point: Classical.choice, Quot.sound, propext
 SquigglyLine.diagonal_point_has_both_inputs_equal_to_the_fraction: Classical.choice, Quot.sound, propext
+SquigglyLine.different_grid_waves_multiply_and_add_to_zero: Classical.choice, Quot.sound, propext
 SquigglyLine.different_labels_must_stay_apart: propext
 SquigglyLine.digits_name_at_most_two_to_the_digits_things: Classical.choice, Quot.sound, propext
 SquigglyLine.dimple_does_not_move_along_the_manifold: Classical.choice, Quot.sound, propext
@@ -281,6 +284,7 @@ SquigglyLine.fourier_series_direction_is_stretched: Classical.choice, Quot.sound
 SquigglyLine.fourier_series_kernel_sees_only_the_gap: Classical.choice, Quot.sound, propext
 SquigglyLine.fourier_spectral_bias: Classical.choice, Quot.sound, propext
 SquigglyLine.fraction_of_the_path_is_that_fraction_of_the_distance: Classical.choice, Quot.sound, propext
+SquigglyLine.frequency_and_its_alias_agree_on_whole_numbers: Classical.choice, Quot.sound, propext
 SquigglyLine.frequency_does_not_change_the_marginals_of_a_random_phase_sine: Classical.choice, Quot.sound, propext
 SquigglyLine.frequency_does_not_change_the_marginals_of_a_random_phase_wave: Classical.choice, Quot.sound, propext
 SquigglyLine.full_compression_merges_exactly_equal_labels: Classical.choice, Quot.sound, propext
@@ -310,6 +314,7 @@ SquigglyLine.gradient_step_moves_a_prediction_through_the_kernel: Classical.choi
 SquigglyLine.gradient_through_rms_norm_is_at_right_angles_to_weights: Classical.choice, Quot.sound, propext
 SquigglyLine.gradient_within_the_limit_is_left_alone: Classical.choice, Quot.sound, propext
 SquigglyLine.graph_of_a_continuous_function_is_closed: Classical.choice, Quot.sound, propext
+SquigglyLine.grid_wave_adds_to_zero_over_the_context: Classical.choice, Quot.sound, propext
 SquigglyLine.grows_past_edge: Classical.choice, Quot.sound, propext
 SquigglyLine.guidance_is_not_an_average: Classical.choice, Quot.sound, propext
 SquigglyLine.guidance_moves_along_the_prompt_direction: Classical.choice, Quot.sound, propext
@@ -320,6 +325,7 @@ SquigglyLine.half_wave_disc_is_twice_a_polarizer_plate: Classical.choice, Quot.s
 SquigglyLine.halfway_to_the_mirror_image_everything_is_lost: Classical.choice, Quot.sound, propext
 SquigglyLine.hard_step_sends_no_gradient_back: Classical.choice, Quot.sound, propext
 SquigglyLine.he_gain: Classical.choice, Quot.sound, propext
+SquigglyLine.head_that_reads_the_gap_keeps_each_wave: Classical.choice, Quot.sound, propext
 SquigglyLine.heat_keeps_a_slope_limit: Classical.choice, Quot.sound, propext
 SquigglyLine.heat_keeps_a_wave_a_wave: Classical.choice, Quot.sound, propext
 SquigglyLine.heat_leaves_a_line_unchanged: Classical.choice, Quot.sound, propext
@@ -527,6 +533,7 @@ SquigglyLine.pre_norm_leaves_the_skip_path_alone: Classical.choice, Quot.sound, 
 SquigglyLine.product_changes_by_at_most_the_box_size_times_both_changes: Classical.choice, Quot.sound, propext
 SquigglyLine.product_is_no_steeper_than_twice_the_box_size_on_a_box: Classical.choice, Quot.sound, propext
 SquigglyLine.product_of_bounded_numbers_changes_by_at_most_the_sum_of_the_changes: Classical.choice, Quot.sound, propext
+SquigglyLine.product_of_sines: Classical.choice, Quot.sound, propext
 SquigglyLine.product_of_sines_changes_by_at_most_the_angle_changes: Classical.choice, Quot.sound, propext
 SquigglyLine.product_slope_in_one_factor_can_reach_the_box_size: Classical.choice, Quot.sound, propext
 SquigglyLine.product_slope_in_one_factor_is_at_most_the_box_size: Classical.choice, Quot.sound, propext
@@ -606,6 +613,7 @@ SquigglyLine.rounding_moves_each_output_a_little: Classical.choice, Quot.sound, 
 SquigglyLine.rounds_of_amplifying_raise_the_steps_to_a_power: Quot.sound, propext
 SquigglyLine.running_two_stacks_is_running_one_after_the_other: propext
 SquigglyLine.safe_step_from_the_height_alone: Classical.choice, Quot.sound, propext
+SquigglyLine.same_grid_waves_multiply_and_add_to_half_the_length: Classical.choice, Quot.sound, propext
 SquigglyLine.same_kernel_gives_same_final_answer: Classical.choice, Quot.sound, propext
 SquigglyLine.same_kernel_gives_same_fitted_curve: Classical.choice, Quot.sound, propext
 SquigglyLine.same_kernel_gives_same_outputs_for_any_loss: Classical.choice, Quot.sound, propext
