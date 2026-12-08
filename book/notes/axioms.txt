@@ -166,6 +166,7 @@ SquigglyLine.depth_merges_the_tokens_at_a_geometric_rate: Classical.choice, Quot
 SquigglyLine.depth_separation: Classical.choice, Quot.sound, propext
 SquigglyLine.depth_separation_one_unit_per_inner_grid_point: Classical.choice, Quot.sound, propext
 SquigglyLine.diagonal_point_has_both_inputs_equal_to_the_fraction: Classical.choice, Quot.sound, propext
+SquigglyLine.difference_of_two_phases_has_brightness: Classical.choice, Quot.sound, propext
 SquigglyLine.different_grid_waves_multiply_and_add_to_zero: Classical.choice, Quot.sound, propext
 SquigglyLine.different_labels_must_stay_apart: propext
 SquigglyLine.digits_name_at_most_two_to_the_digits_things: Classical.choice, Quot.sound, propext
@@ -478,6 +479,7 @@ SquigglyLine.normalised_layer_slope_is_at_most_one: Classical.choice, Quot.sound
 SquigglyLine.offsets_from_the_weighted_mean_cancel: Classical.choice, Quot.sound, propext
 SquigglyLine.one_attention_layer_shrinks_the_spread: Classical.choice, Quot.sound, propext
 SquigglyLine.one_bilinear_unit_is_exactly_a_product: Classical.choice, Quot.sound, propext
+SquigglyLine.one_disc_only_dims_its_pixel: Classical.choice, Quot.sound, propext
 SquigglyLine.one_fold_doubles_the_angle: Classical.choice, Quot.sound, propext
 SquigglyLine.one_fold_splits_xor: Classical.choice, Quot.sound, propext
 SquigglyLine.one_game_step_moves_outward: Classical.choice, Quot.sound, propext
@@ -489,9 +491,11 @@ SquigglyLine.one_layer_does_not_reach_a_third_position: Classical.choice, Quot.s
 SquigglyLine.one_layer_student_of_amplified_tent_needs_a_unit_per_inner_grid_point: Classical.choice, Quot.sound, propext
 SquigglyLine.one_layer_student_of_tent_steps_needs_a_unit_per_inner_grid_point: Classical.choice, Quot.sound, propext
 SquigglyLine.one_lifted_feature_splits_xor: Classical.choice, Quot.sound, propext
+SquigglyLine.one_mask_then_a_gap_splits_one_pixel_evenly: Classical.choice, Quot.sound, propext
 SquigglyLine.one_more_mistake_adds_that_example: Classical.choice, Quot.sound, propext
 SquigglyLine.one_outer_weight_as_product: Classical.choice, Quot.sound, propext
 SquigglyLine.one_plate_cannot_steer_a_glowing_point: Classical.choice, Quot.sound, propext
+SquigglyLine.one_plate_cannot_steer_the_light_of_one_pixel: Classical.choice, Quot.sound, propext
 SquigglyLine.one_plate_keeps_at_most_two_half_plates: Classical.choice, Quot.sound, propext
 SquigglyLine.one_plate_only_dims_a_glowing_point: Classical.choice, Quot.sound, propext
 SquigglyLine.one_step_shrinks_one_direction: Classical.choice, Quot.sound, propext
@@ -510,6 +514,7 @@ SquigglyLine.overlaps_of_one_arrow_with_all_arrows: Classical.choice, Quot.sound
 SquigglyLine.part_along_the_axis_after_many_bypass_plates: Classical.choice, Quot.sound, propext
 SquigglyLine.part_along_the_axis_doubles: Classical.choice, Quot.sound, propext
 SquigglyLine.perceptron_mistake_bound: Classical.choice, Quot.sound, propext
+SquigglyLine.phase_has_brightness_one: Classical.choice, Quot.sound, propext
 SquigglyLine.phases_that_reach_after_a_squeeze: Classical.choice, Quot.sound, propext
 SquigglyLine.phases_that_reach_from_a_moved_point: Classical.choice, Quot.sound, propext
 SquigglyLine.photon_chain_after_many_plates: Classical.choice, Quot.sound, propext
@@ -761,6 +766,7 @@ SquigglyLine.subtracting_a_baseline_keeps_the_average_push: Classical.choice, Qu
 SquigglyLine.sum_of_arrows_is_short_when_overlaps_are_small: Classical.choice, Quot.sound, propext
 SquigglyLine.sum_of_exponentials_is_greater_than_zero: Classical.choice, Quot.sound, propext
 SquigglyLine.sum_of_straight_lines_is_a_straight_line: Classical.choice, Quot.sound, propext
+SquigglyLine.sum_of_two_phases_has_brightness: Classical.choice, Quot.sound, propext
 SquigglyLine.sum_with_fixed_product_is_at_least_twice_the_root: Classical.choice, Quot.sound, propext
 SquigglyLine.summary_loses_nothing_when_the_answer_depends_only_on_what_it_keeps: Classical.choice, Quot.sound, propext
 SquigglyLine.survival_probability_equals_squared_length: Classical.choice, Quot.sound, propext
@@ -823,6 +829,7 @@ SquigglyLine.two_crossings_hold_a_kink_between_them: Classical.choice, Quot.soun
 SquigglyLine.two_discs_with_one_axis_add_their_delays: Classical.choice, Quot.sound, propext
 SquigglyLine.two_flat_scores_do_not_split_xor: Classical.choice, Quot.sound, propext
 SquigglyLine.two_layer_hill_exactly: Classical.choice, Quot.sound, propext
+SquigglyLine.two_masks_with_a_gap_between_steer_one_pixel: Classical.choice, Quot.sound, propext
 SquigglyLine.two_outer_weights_as_product: Classical.choice, Quot.sound, propext
 SquigglyLine.two_polarizers: Classical.choice, Quot.sound, propext
 SquigglyLine.two_prime_clocks_reach_every_pair_of_phases: Classical.choice, Quot.sound, propext

@@ -260,6 +260,39 @@ pressed face to face with their rows lined up, both squeezed the same way, are o
 packing. Whatever a stack adds has to come from the gap between the plates, where the
 light spreads, or from plates turned differently.
 
+### Why one plate is not enough and a stack is
+
+Proofs: [`StackedPlates.lean`](../../../lean/SquigglyLine/Networks/StackedPlates.lean).
+
+A plate acts on each pixel by itself: it multiplies that pixel's light by one number.
+Only the gap moves light sideways. With one plate the order is *plate, then gap*. With
+two it is *plate, gap, plate, gap*.
+
+- **Theorem 11 (one plate cannot steer the light of one pixel). Proved, for any gap.**
+  Light one pixel. Whatever the plate does to it, the light reaches any two points of the
+  screen in the same proportion, the one the gap alone fixes
+  (`one_plate_cannot_steer_the_light_of_one_pixel`). The plate can dim that pattern and
+  shift its phase. It cannot move it. And a disc cannot add light to its pixel
+  (`one_disc_only_dims_its_pixel`).
+- **Theorem 12 (two plates with a gap between them can). Proved, for a toy gap on two
+  pixels** that sends each pixel's light half to each. One plate and one gap: half the
+  light lands on each pixel, whatever the plate
+  (`one_mask_then_a_gap_splits_one_pixel_evenly`). Plate, gap, plate, gap: the first pixel
+  gets `(1 + cos(difference)) / 2` of the light and the second the rest, where
+  `difference` is the difference of the second plate's two phases
+  (`two_masks_with_a_gap_between_steer_one_pixel`). At 0 all the light goes one way; at
+  half a turn all of it goes the other.
+
+The second plate works because it meets light that has already spread, and the second
+gap turns its phases into a choice of where the light lands. In the standard words this
+is a Mach-Zehnder interferometer, and stacks of phase plates with gaps are how
+multi-plane light converters are built (**recalled**, no source checked here).
+
+**What this does not show.** It is the mechanism, not the accuracy. One plate is not
+powerless on a digit: a digit lights many pixels, and their light interferes after the
+gap, which is how one plate reaches 0.54. The toy gap is not diffraction. Nothing here
+says why the honeycomb stays at 0.18 even when stacked.
+
 ## 7. An example you can do by hand
 
 Four discs, two rows and two columns. Row pushes 3 and 1, column pushes 2 and

@@ -3,7 +3,7 @@
 This page is written by `python scripts/find_theorem.py index --write`. Do not edit it by
 hand. `python scripts/find_theorem.py index --check` fails when it is out of date.
 
-It lists 892 theorems and 296 definitions of the Lean library.
+It lists 899 theorems and 299 definitions of the Lean library.
 
 ## How to look something up
 
@@ -173,6 +173,7 @@ its doc comment says first, and the file (under `lean/SquigglyLine/`).
 - `GET_SCORES_WITH_COPIES`: The scores of a context with copies: every copy has `repeated_score`. `Connections/LongContextBounds.lean`
 - `GET_SCORES_WITH_ONE_COPY`: The scores of a context with one copy, whose score is raised by ... `Connections/LongContextBounds.lean`
 - `GET_SCORES_WITH_PENALTY`: The scores of a head with a penalty on distance: the token `distance` ... `Connections/LongContextBounds.lean`
+- `GET_SCREEN_LIGHT`: The light at a screen point after one mask and one gap. `Networks/StackedPlates.lean`
 - `GET_SEGMENT_NUMBER`: The number of the segment a position is in, when segments have ... `Connections/LongContextState.lean`
 - `GET_SIGNED_DISTANCE`: The signed distance from a data point to the line: positive above it ... `Supporting/NetworkShape/SignedDistance.lean`
 - `GET_SINE_BAND`: The values a sine of this amplitude sweeps ... `Theorem/RandomPhase.lean`
@@ -248,6 +249,8 @@ its doc comment says first, and the file (under `lean/SquigglyLine/`).
 - `MAKE_WAVE`: A wave across the line: the light at each point is `step` times the ... `Networks/TravellingLight.lean`
 - `MAKES_SQUIGGLES`: A model makes `squiggle_count` squiggles along the checkpoints if it ... `Connections/SwiGLUTrade.lean`
 - `MARK_ACTION`: The label that says "action `taken_action` was taken": one for ... `Supporting/Training/PolicyGradient.lean`
+- `MASK_TWO_PIXELS`: A plate on two pixels: one phase for each. `Networks/StackedPlates.lean`
+- `MIX_TWO_PIXELS`: A toy gap on two pixels: the sum and the difference, scaled to keep ... `Networks/StackedPlates.lean`
 - `Model`: A model: a function from inputs to real numbers. `Theorem/Defs.lean`
 - `ModelFamily`: Random models indexed by a size: parameter count, depth, frequency. `Theorem/Conjecture.lean`
 - `MomentumState`: The error now and the error one step ago, in one direction. `Supporting/Training/Optimisers.lean`
@@ -676,6 +679,16 @@ write the name.
 - `half_wave_disc_is_twice_a_polarizer_plate`: A half-wave disc is twice a polarizer plate. (ch 12)
 - `squeezing_one_more_wave_changes_nothing`: Squeezing one more wave changes nothing.
 - `squeeze_across_is_a_negative_squeeze`: A squeeze across is a negative squeeze.
+
+#### [StackedPlates.lean](../../lean/SquigglyLine/Networks/StackedPlates.lean): Why one plate cannot steer light and two plates with a gap can.
+
+- `one_disc_only_dims_its_pixel`: A disc only dims its pixel.
+- `one_plate_cannot_steer_the_light_of_one_pixel`: One plate cannot steer the light of one pixel.
+- `phase_has_brightness_one`: A phase has brightness one.
+- `sum_of_two_phases_has_brightness`: Two phases added have brightness `2 + 2 cos(difference)`.
+- `difference_of_two_phases_has_brightness`: Two phases subtracted have brightness `2 - 2 cos(difference)`.
+- `one_mask_then_a_gap_splits_one_pixel_evenly`: One mask, then a gap, splits one pixel evenly.
+- `two_masks_with_a_gap_between_steer_one_pixel`: Two masks with a gap between them steer one pixel.
 
 #### [TentCloser.lean](../../lean/SquigglyLine/Networks/TentCloser.lean): A network for which the conjecture is true.
 

@@ -188,6 +188,7 @@ import SquigglyLine.Networks.ThreePolarizers
 import SquigglyLine.Networks.TrainedPlate
 import SquigglyLine.Networks.RubberDisc
 import SquigglyLine.Networks.PackedDiscs
+import SquigglyLine.Networks.StackedPlates
 import SquigglyLine.Networks.TravellingLight
 import SquigglyLine.Networks.MarkovChains
 import SquigglyLine.Networks.LinearModel
