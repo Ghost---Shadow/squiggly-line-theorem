@@ -352,7 +352,7 @@ One plate of discs is used, a single layer, as in the printed plate of chapter 1
 - **A real rubber.** `gain` is not known, and a real disc is not one uniform
   wave plate: the delay is largest where the force enters.
 
-## Try it yourself
+## Exercise for the reader
 
 This is MNIST. Try other datasets, such as fingerprint scans or retina scans: a plate
 like this could be a biometric scanner that needs no battery (the author's suggestion,
