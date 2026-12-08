@@ -266,8 +266,38 @@ pressed evenly first (the last graph of this section).*
 ![Share of contacts that would have to pull](../../figures/packed-discs-pulling-contacts.png)
 
 "Even pressure" means the same force per length of wall. With the same force per piston
-the honeycomb is not evenly pressed and the ratio is 0.42. The plate trained through its
-walls on the digits (part 2 of the predictions) is not run yet.
+the honeycomb is not evenly pressed and the ratio is 0.42.
+
+### Trained through the walls on the digits
+
+**Measured** in [`packed_discs_trained.ipynb`](../../../experiments/optics/packed_discs_trained.ipynb):
+the plate of chapter 12, with only the pushes on the wall pistons trained (same recipe,
+data and three seeds as the earlier disc plates). Three of the four predictions hold.
+
+![Test accuracy of the wall-pressed plates against the printed plate and the plate with one clamp per disc](../../figures/packed-discs-trained-accuracy.png)
+
+| Plate | Trained numbers | Test accuracy (higher is better) | Light on the screen |
+|---|---|---|---|
+| Printed polarizer plate | 9216 | 0.879 | 0.019 |
+| One clamp per disc | 18432 | 0.923 | |
+| Square packing, rows along the polarizer | 192 | 0.104 (chance is 0.10) | 9e-34 |
+| Square packing, turned an eighth of a turn | 192 | 0.539 | 0.046 |
+| Honeycomb | 150 | 0.147 | 0.001 |
+
+- **Along the polarizers nothing happens**, as Theorem 6 says: no light, no gradient, chance.
+- **Turned an eighth of a turn, 192 wall pushes read the digits at 0.54.** That is the
+  rank-one mask of Theorem 7. It is far below the plates that set every disc (0.34 below
+  the printed plate), and far above chance.
+- **The honeycomb is worse, not better.** I predicted the opposite. Its trained plate is
+  below: the delay and the axis change slowly across the plate, and most axes lie along
+  a polarizer, where a disc is dark. A reading, not tested: the push spreads as it
+  travels, so the walls can only set smooth patterns in the middle of the plate. The
+  honeycomb was not tried turned an eighth of a turn. Its trained pushes also need 11% to
+  12% of the contacts to pull, which a real packing cannot do without an even push first.
+
+![Trained wall pushes, delays and axes of the two plates](../../figures/packed-discs-trained-plates.png)
+
+![What the screen shows for four digits](../../figures/packed-discs-trained-screen.png)
 
 **Run it yourself.**
 
@@ -291,6 +321,8 @@ walls on the digits (part 2 of the predictions) is not run yet.
 - So a square packing along the polarizers is dark, and turned an eighth of a
   turn it is a rank-one phase mask: no checkerboard, 192 numbers for 96 by 96.
 - Even pressure on a honeycomb shows nothing. Only uneven pushes are seen.
+- Trained on the digits through 192 wall pushes, the turned square packing scores 0.54
+  against 0.88 for the printed plate; aligned it is dark; the honeycomb scores 0.15.
 
 ## Bibliography
 

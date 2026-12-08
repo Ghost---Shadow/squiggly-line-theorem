@@ -219,3 +219,158 @@ def get_spread(positions, weights):
     total = weights.sum()
     mean = (weights * positions).sum() / total
     return float(np.sqrt((weights * (positions - mean) ** 2).sum() / total))
+
+
+# ----------------------------------------------------------------------------------------------
+# Part 2: a plate of packed discs, trained through the pushes on the wall pistons (the only settings)
+# ----------------------------------------------------------------------------------------------
+import functools
+import time
+
+import torch
+
+import discs
+import optics
+
+PLATE_SIZE = 96
+DELAY_EPSILON = 1e-12
+# kind -> packing, and the fixed turn of the packing against the first polarizer (added to every axis)
+PACKED_KINDS = {
+    "square_aligned": dict(packing="square", turn=0.0),
+    "square_diagonal": dict(packing="square", turn=math.pi / 4.0),
+    "honeycomb": dict(packing="honeycomb", turn=0.0),
+}
+
+
+@functools.lru_cache(maxsize=None)
+def get_packed_model(packing_kind, size=PLATE_SIZE):
+    """
+    The packing, the equilibrium solved once, and the map from the 96 by 96 pixels of the plate to discs.
+    Square: disc (row, column) is pixel (size - 1 - row, column), so that row 0 (the bottom wall) is the bottom of the
+    picture. Honeycomb: the pixel centre (j + 1/2, i + 1/2) of the picture is scaled to the frame (x by width / size,
+    y from the top by height / size) and the pixel takes the disc whose centre is nearest.
+    """
+    rows = size if packing_kind == "square" else int((size - 1) / HALF_ROW_SPACING) + 1
+    packing = build_packing(packing_kind, rows, size)
+    stiffness, compression = assemble_springs(packing)
+    push_per_piston, residual = contact_pushes(packing, stiffness, compression)
+    to_rows, to_diagonal = get_squeeze_matrices(packing)
+    image_row, image_column = np.meshgrid(np.arange(size), np.arange(size), indexing="ij")
+    if packing_kind == "square":
+        pixel_disc = (size - 1 - image_row) * packing.columns + image_column
+        pixel_distance = np.zeros(pixel_disc.shape)
+    else:
+        x = (image_column + 0.5) * packing.width / size
+        y = packing.height * (1.0 - (image_row + 0.5) / size)
+        pixel_distance, pixel_disc = cKDTree(packing.centres).query(np.stack([x.ravel(), y.ravel()], axis=1))
+        pixel_disc = pixel_disc.reshape(size, size)
+        pixel_distance = pixel_distance.reshape(size, size)
+    return dict(packing=packing, push_per_piston=push_per_piston, residual=residual, to_rows=to_rows,
+                to_diagonal=to_diagonal, pixel_disc=pixel_disc, pixel_distance=pixel_distance)
+
+
+def to_torch_sparse(matrix):
+    matrix = matrix.tocoo()
+    return torch.sparse_coo_tensor(np.stack([matrix.row, matrix.col]), matrix.data, matrix.shape,
+                                   dtype=torch.float64).coalesce()
+
+
+def get_initial_raw_wall_push(count, seed):
+    """Random pushes in [0, 1] (seeded), as raw settings: wall_push = softplus(raw) starts at those pushes."""
+    generator = torch.Generator().manual_seed(20_000 + seed)
+    push = torch.rand(count, generator=generator, dtype=torch.float64).clamp(min=1e-6)
+    return torch.log(torch.expm1(push))
+
+
+class PackedDiscDevice(optics.Device):
+    """
+    The printed plate "linear3" with its polarizer plate swapped for packed discs pressed from the walls.
+    The only trained numbers are `raw_wall_push`, one per piston. The polarizer angles of the base class are frozen
+    (and not used). The squeeze is computed in double precision, then cast to single in `apply_wave_plate`.
+    """
+
+    def __init__(self, kind, seed=0, design_gap=None, device="cpu"):
+        super().__init__("linear3", seed, design_gap=design_gap, device="cpu")
+        self.kind = kind
+        self.config_packed = PACKED_KINDS[kind]
+        model = get_packed_model(self.config_packed["packing"], self.aperture_pixels)
+        self.packing = model["packing"]
+        for table in self.plates:
+            table.requires_grad_(False)
+        self.register_buffer("push_per_piston", torch.tensor(model["push_per_piston"], dtype=torch.float64), persistent=False)
+        self.register_buffer("to_rows", to_torch_sparse(model["to_rows"]), persistent=False)
+        self.register_buffer("to_diagonal", to_torch_sparse(model["to_diagonal"]), persistent=False)
+        self.register_buffer("pixel_disc", torch.tensor(model["pixel_disc"].ravel(), dtype=torch.long), persistent=False)
+        self.raw_wall_push = torch.nn.Parameter(get_initial_raw_wall_push(self.packing.number_of_pistons, seed))
+        self.to(device)
+
+    def get_wall_push(self):
+        return torch.nn.functional.softplus(self.raw_wall_push)
+
+    def get_push(self):
+        """The push of every contact, linear in the wall pushes."""
+        return self.push_per_piston @ self.get_wall_push()
+
+    def get_disc_plate(self):
+        """(axis, delay) of every disc: axis = half the angle of (rows, diagonal) plus the turn, delay = its length."""
+        push = self.get_push().unsqueeze(1)
+        squeeze_rows = torch.sparse.mm(self.to_rows, push).squeeze(1)
+        squeeze_diagonal = torch.sparse.mm(self.to_diagonal, push).squeeze(1)
+        axis = 0.5 * torch.atan2(squeeze_diagonal, squeeze_rows) + self.config_packed["turn"]
+        delay = torch.sqrt(squeeze_rows ** 2 + squeeze_diagonal ** 2 + DELAY_EPSILON)
+        return axis, delay
+
+    def get_pixel_plate(self):
+        """(axis, delay) of every pixel of the 96 by 96 plate, each (96, 96)."""
+        axis, delay = self.get_disc_plate()
+        size = self.aperture_pixels
+        return axis[self.pixel_disc].reshape(size, size), delay[self.pixel_disc].reshape(size, size)
+
+    def run_field(self, field):
+        axis, delay = self.get_pixel_plate()
+        field = discs.apply_wave_plate(field, self.embed(axis), self.embed(delay))
+        field = optics.apply_aperture(field, self.aperture_mask)
+        field = optics.apply_linear_analyzer(field, "v")
+        field = optics.propagate(field, self.gap, self.pixel, self.transfer)
+        return (field.abs() ** 2).sum(dim=1)
+
+
+def count_trained_settings(model):
+    return int(sum(parameter.numel() for parameter in model.parameters() if parameter.requires_grad))
+
+
+def train_packed_device(kind, seed, train_images, train_labels, epochs, batch_size=100, learning_rate=0.1,
+                        temperature=100.0, light_weight=1.0, device="cpu", design_gap=None, log=None):
+    """The recipe of `discs.train_disc_device` (Adam, cosine decay to zero, `optics.get_loss`, same digit order)."""
+    model = PackedDiscDevice(kind, seed, design_gap=design_gap, device=device)
+    parameters = [parameter for parameter in model.parameters() if parameter.requires_grad]
+    optimizer = torch.optim.Adam(parameters, lr=learning_rate)
+    steps_per_epoch = train_images.shape[0] // batch_size
+    total_steps = epochs * steps_per_epoch
+    scheduler = torch.optim.lr_scheduler.LambdaLR(
+        optimizer, lambda step: 0.5 * (1.0 + math.cos(math.pi * step / total_steps)))
+    generator = torch.Generator(device="cpu").manual_seed(1000 + seed)
+    history = []
+    model.train()
+    for epoch in range(epochs):
+        order = torch.randperm(train_images.shape[0], generator=generator).to(train_images.device)
+        loss_sum = torch.zeros((), device=train_images.device)
+        delivered_sum = torch.zeros((), device=train_images.device)
+        started = time.time()
+        for step in range(steps_per_epoch):
+            chosen = order[step * batch_size:(step + 1) * batch_size]
+            window_sums, _, light_in = model(train_images[chosen])
+            loss, _, delivered = optics.get_loss(window_sums, light_in, train_labels[chosen], temperature, light_weight)
+            optimizer.zero_grad(set_to_none=True)
+            loss.backward()
+            optimizer.step()
+            scheduler.step()
+            loss_sum += loss.detach()
+            delivered_sum += delivered
+        record = dict(epoch=epoch, loss=float(loss_sum) / steps_per_epoch, delivered=float(delivered_sum) / steps_per_epoch,
+                      seconds=time.time() - started)
+        history.append(record)
+        if log is not None:
+            log(f"  {kind} seed {seed} epoch {epoch}: loss {record['loss']:.4f} delivered(train) {record['delivered']:.4f} "
+                f"{record['seconds']:.1f}s")
+    return model, history

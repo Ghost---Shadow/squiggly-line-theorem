@@ -63,7 +63,7 @@ prediction is reported as failed. The same criterion is applied to every device.
 ## Verdict
 
 Part 1, run on 8 Dec 2026 (`packed_discs.ipynb`, numbers in `results/packed_discs.json`).
-Part 2 has not been run.
+Part 2 was run the same day and is below.
 
 - **D1 holds.** Largest errors: contacts 5.0e-14, squeeze 9.1e-14, diagonal 2.5e-16, mixed
   difference 8.9e-14 (threshold 1e-8). On the honeycomb the same checks give 0.76 and 0.90,
@@ -79,3 +79,23 @@ Part 2 has not been run.
 Decisions the helper made, not in the text above: a piston counts as a contact of its
 disc; the honeycomb has 110 rows, 10505 discs and 150 pistons (55 right, 95 top), against
 192 for the square; D4 is judged on the worst of 20 seeded draws.
+
+Part 2, run on 8 Dec 2026 (`packed_discs_trained.ipynb`, numbers in
+`results/packed_discs_trained.json`; nine runs, 18.8 minutes on the graphics card). Mean
+test accuracy of three seeds; baselines from `results/discs.json`: `linear3` 0.879,
+`disc_free` 0.923.
+
+- **W1 holds.** `square_aligned`: light on the screen at most 9.0e-34, accuracy 0.104.
+  Nothing trains: the largest gradient on a wall push is 1.8e-19.
+- **W2 holds.** `square_diagonal`: 0.539 (0.557, 0.533, 0.528), which is 0.384 below
+  `disc_free`.
+- **W3 fails.** `honeycomb`: 0.147 (0.147, 0.148, 0.147), 0.392 below `square_diagonal`,
+  not above it. It delivers 0.001 of the light against 0.046.
+- **W4 holds.** The gaps to `linear3` are 0.774, 0.339 and 0.731.
+
+Decisions the helper made, not fixed above: a honeycomb pixel reads the nearest disc
+centre (2999 of the 10505 discs are read by no pixel); the delay has no cap (largest
+trained delay 12.1 radians for the square packing, 8.3 for the honeycomb); 11% to 12% of
+the trained honeycomb's contacts would have to pull, so that plate is outside what the
+model allows without an even push first. The honeycomb was not also tried turned an
+eighth of a turn; that was not in the predictions and was not run.
