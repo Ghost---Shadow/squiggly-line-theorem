@@ -417,6 +417,7 @@ SquigglyLine.mirror_image_is_the_same_function: Classical.choice, Quot.sound, pr
 SquigglyLine.mixup_asks_for_the_least_slope: Classical.choice, Quot.sound, propext
 SquigglyLine.momentum_moves_the_edge_of_stability: Classical.choice, Quot.sound, propext
 SquigglyLine.momentum_step_with_no_momentum_is_the_plain_step: Classical.choice, Quot.sound, propext
+SquigglyLine.more_features_never_lengthen_the_trip: Classical.choice, Quot.sound, propext
 SquigglyLine.more_plates_never_hurt: Classical.choice, Quot.sound, propext
 SquigglyLine.more_weights_never_move_the_fit_away: Classical.choice, Quot.sound, propext
 SquigglyLine.moving_a_centre_away_from_the_median_does_not_help: Classical.choice, Quot.sound, propext
@@ -779,6 +780,8 @@ SquigglyLine.travel_along_a_direction_equals_residual_over_root_of_strength: Cla
 SquigglyLine.travel_depends_on_the_kernel_only: Classical.choice, Quot.sound, propext
 SquigglyLine.travel_for_one_point_equals_error_over_feature_length: Classical.choice, Quot.sound, propext
 SquigglyLine.travel_is_at_most_residual_over_root_of_kernel_floor: Classical.choice, Quot.sound, propext
+SquigglyLine.travel_loss_does_not_read_one_input_at_a_time: Classical.choice, Quot.sound, propext
+SquigglyLine.travel_loss_equals_travel_squared: Classical.choice, Quot.sound, propext
 SquigglyLine.tube_is_where_the_field_is_less_than_radius: Classical.choice, Quot.sound, propext
 SquigglyLine.turning_back_keeps_the_brightness: Classical.choice, Quot.sound, propext
 SquigglyLine.turning_keeps_the_brightness: Classical.choice, Quot.sound, propext

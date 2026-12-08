@@ -3,7 +3,7 @@
 This page is written by `python scripts/find_theorem.py index --write`. Do not edit it by
 hand. `python scripts/find_theorem.py index --check` fails when it is out of date.
 
-It lists 858 theorems and 292 definitions of the Lean library.
+It lists 861 theorems and 293 definitions of the Lean library.
 
 ## How to look something up
 
@@ -186,6 +186,7 @@ its doc comment says first, and the file (under `lean/SquigglyLine/`).
 - `GET_SWISH_SLOPE`: The slope of the swish, written as a formula ... `Connections/SwiGLU.lean`
 - `GET_TOTAL_LOG_LOSS`: The cross-entropy loss of the model `predict` over all examples. `Supporting/Training/CrossEntropy.lean`
 - `GET_TRAVEL`: The distance in weight space from the start to the nearest fit. `Networks/LinearModel.lean`
+- `GET_TRAVEL_LOSS`: The travel loss: the residual measured by the inverse kernel. `Networks/TravelLoss.lean`
 - `GET_UNCAPPED_CLASS_ROBUST_BOUND`: The uncapped robust bound for the class. `Connections/HeatSandwich.lean`
 - `GET_UNCOVERED_SET`: The part of the space that the tube of radius `radius` around the set ... `Theorem/Coverage.lean`
 - `GET_VERTICAL_ERROR`: The vertical distance `|label - model(input)|` from a data point to ... `Theorem/Defs.lean`
@@ -665,6 +666,12 @@ write the name.
 - `plate_on_horizontal_light`: A plate on horizontal light.
 - `plate_between_crossed_polarizers`: The trained three-polarizer experiment, at one point. (ch 12)
 - `plate_on_circular_light`: A plate on circular light.
+
+#### [TravelLoss.lean](../../lean/SquigglyLine/Networks/TravelLoss.lean): A loss that measures travel.
+
+- `travel_loss_equals_travel_squared`: The travel loss is the travel, squared.
+- `travel_loss_does_not_read_one_input_at_a_time`: The travel loss does not read one input at a time.
+- `more_features_never_lengthen_the_trip`: More features never lengthen the trip.
 
 #### [TravellingLight.lean](../../lean/SquigglyLine/Networks/TravellingLight.lean): Light that travels: what a gap can and cannot do.
 

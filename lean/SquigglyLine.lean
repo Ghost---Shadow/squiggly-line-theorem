@@ -190,6 +190,7 @@ import SquigglyLine.Networks.MarkovChains
 import SquigglyLine.Networks.LinearModel
 import SquigglyLine.Networks.ExchangeRate
 import SquigglyLine.Networks.Kernel
+import SquigglyLine.Networks.TravelLoss
 import SquigglyLine.Networks.DoubleDescent
 import SquigglyLine.Networks.DoubleDescentShape
 import SquigglyLine.Networks.Lift
