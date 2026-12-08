@@ -29,7 +29,7 @@ The author's order of work (2 Dec 2026), for every item of `PROGRESS.md`:
 1. **Plain English.** Write the proof in plain English first, in a page under `book/notes/` or in the
    chapter's notes.
 2. **Lean.** Write it in Lean and make sure it compiles, with no `sorry` and only the three
-   standard axioms (`scripts/print_axioms.py --check`). **Commit and push it here**, before
+   standard axioms (`scripts/print_axioms.py --check`). **Commit it here**, before
    step 4, so the version before the style translation is kept in the history.
 3. **Experiment.** A Sonnet agent writes the code for it, in a notebook (see "Where Python code
    lives"), and checks it with numbers, with the prediction written before the run (the rules
@@ -53,17 +53,36 @@ that file.
 
 1. Take the first unticked item under the highest priority in `PROGRESS.md` (the egg carton
    is first since 2 Dec 2026). The author has asked agents to work on their own and make
-   reasonable decisions; the author checks afterwards. Write down any decision that is
-   not obvious in the commit message.
+   reasonable decisions; the author checks afterwards. Do not ask the author questions: make
+   the call, and write down any decision that is not obvious in the commit message and in the
+   closing message. When a turn leaves an obvious next step (a follow-up experiment, a fix,
+   an open item you named), do it in the same turn instead of offering it.
 2. Build only what you changed: `cd lean && lake build SquigglyLine.Theorem.<File>`. A new
    file must be added to `lean/SquigglyLine.lean` or CI and the axiom check will not see it.
    Then `lake build` for the whole library, and `python scripts/print_axioms.py --write`
    and `--check`.
 3. Regenerate the pages: `python scripts/find_theorem.py index --write`, and
    `python scripts/readme_progress.py` after ticking an item.
-4. Commit and push after each step of the order above, not only at the end. Push to `main`
-   (`git push origin HEAD:main`; the author said so on 2 Dec 2026), never with `--force`; if
-   `main` has moved, fetch and merge first.
+4. Commit after each step of the order above, not only at the end, once the step is verified.
+   **Do not push until the author says so** (6 Dec 2026: "Dont auto push now. Only push when I
+   say."; this replaces the rule of 2 Dec 2026 to push after each step). When the author says
+   push: `git push origin HEAD:main`, never with `--force`; if `main` has moved, fetch and
+   merge first. Tags, releases, deploys and public posts also wait for the author's word.
+5. The checkout is shared with the author and other sessions: look at `git status` first and
+   stage by path (no `git commit -a`). The only remote to use is `origin`; ignore `internal`.
+
+### Who does what
+
+- **Fable writes new proofs and manages; Sonnet helpers write code, notebooks, refactors and
+  style ports**, and escalate to Fable after a few failures. A helper's brief is written to disk
+  once, and each helper gets only its own part. Near the usage limit run one helper at a time
+  and commit its work before the next starts.
+- A helper's notebook needs a second reader: early ones had checks that could not fail.
+- Prefer the CUDA graphics card for PyTorch training. The machine is shared, so a GPU run needs
+  the author's clearance first (given on 8 Dec 2026 for the optics runs), and stops when the
+  author says to hold.
+- Do not overdo a first run: one seed is enough to see whether an idea works (the author,
+  8 Dec 2026: "1 seed is fine for now. Dont overdo it"). Say how many seeds a number has.
 
 ### Hooks: hooking and unhooking
 
@@ -73,7 +92,7 @@ Two hooks act on a session in this repository. Only the first is kept here.
 |---|---|---|
 | **Keep-going** (a Stop hook) | `.claude/settings.json` runs `scripts/keep_going_hook.py` | Blocks a stop while `PROGRESS.md` has unticked items, and names the next three. |
 | **Usage status line** | `.claude/settings.json` runs `scripts/usage_statusline.py` | Saves the weekly usage figure to `/tmp/claude_weekly_usage.json` for the keep-going hook. |
-| **Commit and push** (a Stop hook, shown as "command hook 2") | The author's environment, **not this repository** | Asks for uncommitted or untracked files to be committed and pushed. Answer it with a commit (labelled WIP if the work is unfinished) and `git push origin HEAD:main`. It cannot be changed from here. |
+| **Commit and push** (a Stop hook, shown as "command hook 2") | The author's environment, **not this repository** | Asks for uncommitted or untracked files to be committed and pushed. Answer it with a commit (labelled WIP if the work is unfinished). Push only if the author has said to push (rule of 6 Dec 2026). It cannot be changed from here. |
 
 **How the keep-going hook decides**, in this order, on every attempt to stop:
 
@@ -140,7 +159,9 @@ reached, the manager session does this, in order:
    one line per agent that was stopped (what it was doing, which items it had not finished), the items
    to tick, and what is still open. `PROGRESS.md` is edited only by the "FABLE 5.2: main" session, so the
    list says what it should tick; the unticked items stay unticked.
-6. **Push everything and release a tag**: all checks green (`lake build`, `scripts/print_axioms.py
+6. **Push everything and release a tag, when the author says so** (pushes and tags wait for
+   the author's word since 6 Dec 2026; until then leave the commits local and say so in the
+   pick-up list): all checks green (`lake build`, `scripts/print_axioms.py
    --check`, `scripts/find_theorem.py index --check`, `scripts/check_docs_lean.py`, `python
    book/tools/check_book.py`), then an annotated tag `v<next>` with release notes (what was added since
    the last tag, from `git log`), pushed with `git push origin <tag>`, and a GitHub release for it with
