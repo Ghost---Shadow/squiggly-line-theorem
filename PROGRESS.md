@@ -43,7 +43,7 @@ chapter lacks any of the four is also an item.
 <!-- burndown:start -->
 ![Burn-down chart: items still to do against the date, with the straight line to zero](book/notes/burndown.svg)
 
-**ETA 2027-01-15.** 300.0 items are left. The pace so far is 56 items per working day (278 items ticked on 5 working days), and the project is worked on 1 day a week, so that is 5.4 more working days. That is a short history, and the items are not of equal size, so treat it as a guess, not a promise. 6 more items were ticked in overtime, outside the working day. They lower the items left and are not counted in the pace. As of 2026-12-08. The blue line is read from git (every commit that changed this list); the dashed line is the straight line to zero at that pace. When items are added to the list the blue line goes up; such a step is not counted in the pace.
+**ETA 2027-01-16.** 307.0 items are left. The pace so far is 56 items per working day (278 items ticked on 5 working days), and the project is worked on 1 day a week, so that is 5.5 more working days. That is a short history, and the items are not of equal size, so treat it as a guess, not a promise. 6 more items were ticked in overtime, outside the working day. They lower the items left and are not counted in the pace. As of 2026-12-08. The blue line is read from git (every commit that changed this list); the dashed line is the straight line to zero at that pace. When items are added to the list the blue line goes up; such a step is not counted in the pace.
 <!-- burndown:end -->
 
 ## First priority since 2 Dec 2026: the egg carton model
@@ -184,6 +184,23 @@ The two open "discs that touch" items of the second priority above are items 2 a
 `scripts/snake_relu.py` to a notebook, the optics notebook link from chapter 12 and the Lean style pass are listed further down.
 
 - [ ] The "Key insights" blocks of literal text removed from `rnn_snake.ipynb` and `transformer_snake.ipynb`, with the image the first lists and never writes
+
+## Solitons (noted 8 Dec 2026)
+
+Added on 8 Dec 2026 at the author's word ("Add to todo if any connections can be made with
+squiggly line and https://en.wikipedia.org/wiki/Soliton"). A soliton is a wave that keeps its
+shape as it travels, because the medium's spreading and its nonlinearity cancel. The
+connections below are **recalled** physics set beside pages of this repository; none is proved
+or measured here yet. Each is worked in the usual five steps, and each can end with the
+verdict "only a likeness".
+
+- [ ] The kink on a one-line egg carton: plain English. A chain of springs resting on `1 - cos(position)` (the sine-Gordon equation, and the Frenkel-Kontorova model of a crystal dislocation) has a still solution `4 arctan(exp(x))` that steps from one dimple to the next. Say what this is in the egg carton model's words, and what it is not
+- [ ] The kink, Lean: `4 arctan(exp(x))` solves `curve'' = sin(curve)` and goes from 0 to a full turn (checked with numbers on 8 Dec 2026: residual 1e-6, energy 8.000)
+- [ ] The kink is the cheapest step between two dimples, Lean: any curve from one dimple to the next costs at least 8 in spring energy plus carton height, and the kink costs exactly 8 (the Bogomolny bound, recalled). The link to the squiggly line is travel: the cost is bounded below by a travel measured with the weight `2 sin(curve / 2)`; compare `LeastAction.lean`
+- [ ] The kink: a notebook that lets a chain settle on the egg carton and compares it with the formula, prediction first
+- [ ] The slope of tanh is a soliton's shape: the travelling hump of the Korteweg-de Vries equation is `sech^2`, which is the slope of the `tanh` activation. Decide whether this says anything about a tanh layer or is only a likeness, and write the answer in `book/notes/connections/README.md`
+- [ ] Packed discs with real contacts: a page section. The disc pages use straight-line springs. Real touching discs and balls push back as overlap to the power 3/2 (Hertz), and a row of them carries a tap as a solitary wave (Nesterenko 1983, recalled; the Newton's cradle). Say in `book/notes/networks/packed-discs.md` that this is about a moving tap, not the still squeeze the plate uses, and whether the 3/2 law changes Theorems 1 to 10
+- [ ] Light that does not spread: a page section. In the stacked plates the gap spreads light and the plates only delay it. In a medium whose delay grows with brightness (the Kerr effect) the spreading can cancel, which is an optical soliton. Say what such a gap would do to `one_plate_cannot_steer_the_light_of_one_pixel`, which needs the gap to be linear (open)
 
 ## The proposal of 1 Dec 2026
 
