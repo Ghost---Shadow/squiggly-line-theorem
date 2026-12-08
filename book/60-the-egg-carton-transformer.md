@@ -136,6 +136,8 @@ the waves to the points is sampling; going from points to waves is the Fourier t
 
 (Counted in the notebook `frequency_domain_head.ipynb`, not timed.)
 
+![Diagram, a schematic drawn by a notebook, not a measurement: two flow charts. Left, a normal transformer: a token table, a position table with one row per position and three matrices are stored; Q, K and V are tables of n rows, the scores are a table of n by n numbers, and the output is n rows. Right, the egg carton transformer: for each channel a frequency, an amplitude and a phase are stored for Q and for K; V is turned into waves by a Fourier transform over the position; each channel hears V at its key frequency and answers at its query frequency, and the output is sampled at the positions only at the end. Notes say that with the softmax this is proved only for a head that reads the gap, and that the content of the tokens is handled as in a normal transformer.](figures/ch60-diagram-normal-vs-egg-carton.png)
+
 **What `V` is.** `Q` and `K` here are weights. `V` is different: it is the values of the
 tokens that are in the context, so it is data. Writing `V` as waves over the position `j`
 is the Fourier transform of the context, worked out once for each context.
@@ -282,8 +284,31 @@ frequency into a comb of them.
   last token, and a causal mask.
 - **Content.** The token matrices act on the content of a token, which has no position
   to take frequencies along. What is stored as waves here is the position part.
-- **Training.** Nothing here was trained. Attention done with Fourier transforms is an
-  established line of work (**recalled**, not checked: FNet, Lee-Thorp and others).
+- **Training.** Nothing here was trained.
+
+### What is already known
+
+The parts of `SpectrumHead` are existing research. For each paper below the title, the
+authors and the abstract were checked on 8 Dec 2026; the papers were not read in full, so
+what they contain beyond the abstract is **recalled**.
+
+- **Storing a position-dependent vector as frequency, amplitude and phase.** Wang and
+  others make each coordinate of a word's embedding a wave over the position, with an
+  amplitude, a frequency and a starting phase, and note that the sinusoidal positions of
+  the original transformer are a special case [@wang2020encoding].
+- **A score that reads the gap is a Toeplitz matrix, and the Fourier transform multiplies
+  by it in `n log n`.** Luo and others use exactly this for attention with relative
+  positions [@luo2021stable]; Qin and others build a sequence model on it and report that
+  it carries over to much longer sequences [@qin2023toeplitz]. Theorem 8 is the circle
+  case of the fact these papers use.
+- **Mixing tokens with a Fourier transform in place of attention.** [@leethorp2021fnet].
+- **The mathematics** is the orthogonality of sines and the convolution theorem, both
+  textbook facts.
+
+What we did not find is a paper that does the three things together as in Theorem 7: `Q`
+and `K` stored as one wave for each channel, `V` transformed over the position, and the
+product done on the waves as "hear at one frequency, answer at another". Not finding one
+in a short search is not evidence that there is none.
 
 The six checks and their predictions, written first, are in
 [`PREDICTIONS-frequency-domain-head.md`](../experiments/connections/PREDICTIONS-frequency-domain-head.md)
@@ -305,8 +330,6 @@ model the notebook `egg_carton_vs_regular.ipynb` trains.
 | the position part of the score | a table, no formula | an egg carton in which every channel reads every frequency | one wave in the gap for each pair of coordinates | an egg carton, one term for each channel |
 | what is trained for position | the table | nothing (the matrices do the work) | nothing | a size and an angle on each side of each channel |
 | what this chapter proves about it | nothing | slope and reach; "no better" is **open** | Theorem 3, Proposition 6 | Theorem 2, Propositions 4 and 5 |
-
-![Diagram, a schematic drawn by a notebook, not a measurement: two flow charts. Left, a normal transformer with learned positions: the token embedding and a row of the position table are added, and Q, K, V and the scores are computed from the sum. Right, the egg carton transformer: the token embedding alone gives Q, K, V and a content score, the positions i and j give a position score through waves, and the two scores are added before the softmax.](figures/ch60-diagram-normal-vs-egg-carton.png)
 
 **Difference 1: the position is not mixed into the token.** A normal transformer adds the
 position to the token embedding, so everything after that is a mix of the two. Write
@@ -625,6 +648,10 @@ smooth in the query's position but exist only at the keys.
 
 ## Bibliography
 
+- [@leethorp2021fnet]
+- [@luo2021stable]
+- [@qin2023toeplitz]
 - [@su2021roformer]
+- [@wang2020encoding]
 
 Previous: [59. The prompt](59-the-prompt.md) · Next: [Glossary](glossary.md)

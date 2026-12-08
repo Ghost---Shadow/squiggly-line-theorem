@@ -10,7 +10,7 @@ its authors, title and year are right. The second is that what this
 repository says the paper shows was read in the paper itself. Until the
 second is done, the claim is marked **recalled** where it is made.
 
-There are 42 entries. Chapters that cite a paper not yet listed here
+There are 46 entries. Chapters that cite a paper not yet listed here
 name it in the text, marked **recalled**.
 
 #### anthony2017thinking
@@ -147,6 +147,12 @@ Brett W. Larsen, Stanislav Fort, Nic Becker and Surya Ganguli (2022). *How many 
 
 Authors, title and year checked against the publisher or arXiv on 2026-11-11. What this repository says about it is **recalled**, not yet read in the paper.
 
+#### leethorp2021fnet
+
+James Lee-Thorp, Joshua Ainslie, Ilya Eckstein and Santiago Ontañón (2021). *FNet: Mixing Tokens with Fourier Transforms*. [arXiv:2105.03824](https://arxiv.org/abs/2105.03824).
+
+Authors, title and year checked against the publisher or arXiv on 2026-12-08. What this repository says about it is **recalled**, not yet read in the paper.
+
 #### leviathan2025repetition
 
 Yaniv Leviathan, Matan Kalman and Yossi Matias (2025). *Prompt Repetition Improves Non-Reasoning LLMs*. [arXiv:2512.14982](https://arxiv.org/abs/2512.14982).
@@ -170,6 +176,12 @@ Authors, title and year checked against the publisher or arXiv on 2026-11-11. Wh
 Nelson F. Liu, Kevin Lin, John Hewitt, Ashwin Paranjape, Michele Bevilacqua, Fabio Petroni and Percy Liang (2024). *Lost in the Middle: How Language Models Use Long Contexts*. Transactions of the Association for Computational Linguistics. [arXiv:2307.03172](https://arxiv.org/abs/2307.03172).
 
 Authors, title and year checked against the publisher or arXiv on 2026-12-02. What this repository says about it is **recalled**, not yet read in the paper.
+
+#### luo2021stable
+
+Shengjie Luo, Shanda Li, Tianle Cai, Di He, Dinglan Peng, Shuxin Zheng, Guolin Ke, Liwei Wang and Tie-Yan Liu (2021). *Stable, Fast and Accurate: Kernelized Attention with Relative Positional Encoding*. Advances in Neural Information Processing Systems 34 (NeurIPS 2021). [arXiv:2106.12566](https://arxiv.org/abs/2106.12566).
+
+Authors, title and year checked against the publisher or arXiv on 2026-12-08. What this repository says about it is **recalled**, not yet read in the paper.
 
 #### martinelli2026escape
 
@@ -206,6 +218,12 @@ Authors, title and year checked against the publisher or arXiv on 2026-12-02. Wh
 Ofir Press, Noah A. Smith and Mike Lewis (2021). *Train Short, Test Long: Attention with Linear Biases Enables Input Length Extrapolation*. [arXiv:2108.12409](https://arxiv.org/abs/2108.12409).
 
 Authors, title and year checked against the publisher or arXiv on 2026-12-02. What this repository says about it is **recalled**, not yet read in the paper.
+
+#### qin2023toeplitz
+
+Zhen Qin, Xiaodong Han, Weixuan Sun, Bowen He, Dong Li, Dongxu Li, Yuchao Dai, Lingpeng Kong and Yiran Zhong (2023). *Toeplitz Neural Network for Sequence Modeling*. International Conference on Learning Representations (ICLR 2023). [arXiv:2305.04749](https://arxiv.org/abs/2305.04749).
+
+Authors, title and year checked against the publisher or arXiv on 2026-12-08. What this repository says about it is **recalled**, not yet read in the paper.
 
 #### raffel2019t5
 
@@ -254,6 +272,12 @@ Authors, title and year checked against the publisher or arXiv on 2026-11-11. Wh
 Aaron van den Oord, Sander Dieleman, Heiga Zen, Karen Simonyan, Oriol Vinyals, Alex Graves, Nal Kalchbrenner, Andrew Senior and Koray Kavukcuoglu (2016). *WaveNet: A Generative Model for Raw Audio*. [arXiv:1609.03499](https://arxiv.org/abs/1609.03499).
 
 Authors, title and year checked against the publisher or arXiv on 2026-12-02. What this repository says about it is **recalled**, not yet read in the paper.
+
+#### wang2020encoding
+
+Benyou Wang, Donghao Zhao, Christina Lioma, Qiuchi Li, Peng Zhang and Jakob Grue Simonsen (2020). *Encoding Word Order in Complex Embeddings*. International Conference on Learning Representations (ICLR 2020). [arXiv:1912.12333](https://arxiv.org/abs/1912.12333).
+
+Authors, title and year checked against the publisher or arXiv on 2026-12-08. What this repository says about it is **recalled**, not yet read in the paper.
 
 #### zaheer2020bigbird
 
