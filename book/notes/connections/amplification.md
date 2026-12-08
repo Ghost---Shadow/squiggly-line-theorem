@@ -126,15 +126,55 @@ has.
 The loop "amplify, then distil into the same one-step model" is safe in the shrinking regime
 and runs out of room in the folding regime. These are the video's two endings. With shrinking
 steps the amplified answer stops changing because the answer is reached (for the Newton step,
-the square root). With folding steps the loop stops where a student of that size cannot draw
-the next curve, and Statement 5 says where that is for a one-layer student: the limit is set by
-the architecture. Which regime a task is in is a property of the
+the square root). With folding steps the loop stops where the student cannot draw
+the next curve. Statement 5 gives a floor on the width for a one-layer student; the experiment
+below found that training gives out well before that floor. Which regime a task is in is a property of the
 step, measured by one number, its slope limit along the trajectory.
 
 It is the squiggly line theorem seen from the side of the target. An amplified folding policy
 is a **squeezed** curve: closer to every label
 (`tent_layers_cover_within_one_over_two_to_the_layers`), steeper, and no better at any one
 state until it is trained. The student is asked to draw that squeezed curve in one piece.
+
+## What was measured
+
+[`amplification.ipynb`](../../../experiments/connections/amplification.ipynb), with the
+predictions written before it existed
+([`PREDICTIONS-amplification.md`](../../../experiments/connections/PREDICTIONS-amplification.md)).
+The step is the tent scaled to slope limit `L`; the student has one hidden layer of 64 ReLU
+units; one round amplifies 5 steps and distils; 4 rounds, 3 seeds. All **measured**.
+
+![Diagram, a schematic drawn from the formulas, not a measurement: one step and five steps of the scaled tent, for slope limit 0.5, where five steps are nearly flat, and for slope limit 2, where five steps have 16 teeth.](../../figures/amplification-diagram-two-regimes.png)
+
+- **Shrinking steps are easy and stay easy** (Q1, holds): for `L = 0.5` and `0.8` the
+  distillation error is at most `1.8e-4` in every round.
+- **Folding steps are hard for the same student** (Q2, holds): the round-1 error is 0.248 at
+  `L = 2` and 0.104 at `L = 1.6`, against `4.1e-5` at `L = 0.5`.
+
+  ![Graph of the measured distillation error against the round, one line per slope limit, on a logarithmic axis, with the spread over three seeds.](../../figures/amplification-error-by-round.png)
+
+- **Width was not what ran out** (Q3, **fails**): a student of width 256, eight times the 31
+  units of Statement 5, is no better than width 16 after the same training (error 0.227 against
+  0.250; a constant 0.5 scores about 0.25). Statement 5 is a floor on the width, and gradient
+  descent did not get near it. For this student the limit is training.
+
+  ![Graph of the measured error of the student against its width for slope limit 2, with a vertical line at 31 units, the fewest a one-layer student can have.](../../figures/amplification-width.png)
+
+- **The loop collapses to a flat line** (Q4, **fails** as written): at `L = 2` the round-1
+  student is close to the constant 0.5, so every later target is that constant applied to
+  itself. The prediction counted turns and expected fewer than 256; the count came out in the
+  thousands, because the turns of a flat line are rounding noise. The count was a bad measure,
+  and the prediction is recorded as failed.
+
+  ![Graph of the loop's own target at rounds 1 to 4 for slope limit 2 and one seed: 16 teeth at round 1, then a flat line at 0.5 in rounds 2, 3 and 4.](../../figures/amplification-loop-targets.png)
+
+**What this does to the picture above.** The two regimes are there: shrinking steps distil to
+`1e-4`, folding steps do not distil at all. But the reason the folding loop stops, in this
+experiment, is not the width count of Statement 5. The student fails to learn 16 teeth even
+with room to spare, falls back to the average, and the loop then amplifies the average. That is
+the video's second ending, "a network of that size and architecture just isn't able to learn
+how to be better", with the limit set by what training can find, which is below what the
+architecture can draw.
 
 ## What is not shown
 

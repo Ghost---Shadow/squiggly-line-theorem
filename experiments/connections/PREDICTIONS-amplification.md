@@ -69,3 +69,33 @@ folds than predicted and the "runs out of room" picture is wrong for this studen
 
 The fixed point the loop reaches at each `L`: the round-4 student, drawn, and how much it
 changes from round 3 to round 4.
+
+## Verdict (8 Dec 2026, after the run)
+
+From `amplification.ipynb` and `results/amplification.json`. Nothing above was changed after the
+run.
+
+| item | measured | verdict |
+|---|---|---|
+| C1 | `step^5` at `L = 2`: 16 maxima, slope 32 | pass |
+| C2 | largest error over bound 0.851 in 12 runs | pass |
+| Q1 shrinking steps | 1 turn; errors at most `1.8e-4` in every round | holds |
+| Q2 folding steps | round-1 error 0.248 at `L = 2` and 0.104 at `L = 1.6`, against `4.1e-5` at `L = 0.5` | holds |
+| Q3 width | error 0.250 at width 16 and 0.227 at width 256, ratio 1.10 (predicted above 3); the theorem part passes | **fails** (stop rule) |
+| Q4 the loop's targets | turn counts of 1389 to 2842 in rounds 2 to 4 at `L = 2` (predicted below 256) | **fails** (stop rule) |
+
+**Q3 failed, and its stop rule says what to conclude:** training, not width, limits this student.
+A student of width 256 has eight times the 31 units that Statement 5 asks for, and after 4000
+steps it is still no better than the constant 0.5 (error about 0.25). The width bound is a floor
+that gradient descent did not get near.
+
+**Q4 failed as written, and the measure was badly chosen.** The figure of the loop's targets
+shows what happened at `L = 2`: after round 1 the student is the flat line 0.5, and so is every
+later target. The turn count of a flat line is rounding noise, a few thousand "maxima" of size
+about `1e-16`. So the counts are above 256 while the curve has no folds at all. The prediction's
+words fail; what it was meant to test, that the loop leaves the true amplified policy after one
+round, is what the figure shows, but that was not the stated test and is not claimed as a
+success. A turn count needs a size threshold. The `L = 0.5` half of Q4 holds but is nearly empty:
+the true policy is below `1.5e-8` from round 2, so any target near zero agrees.
+
+The seeds disagree at `L = 2` in round 2 (4, 7 and 1389 counted turns), for the same reason.
