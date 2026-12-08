@@ -245,7 +245,10 @@ packing has 96 by 96 discs and 192 pistons; the honeycomb has 10505 discs and 15
 ![Force chains in a square packing and in a honeycomb](../../figures/packed-discs-diagram-force-chains.png)
 
 *A few pistons pushed. Line thickness is the push at each contact. In the square packing
-the push stays in its row or column (Theorem 1); in the honeycomb it spreads.*
+the push stays in its row or column (Theorem 1); in the honeycomb it runs down the two slanted lines of the packing and spreads from there.
+Red contacts are the ones the model says would pull. They sit beside a pushed piston. A
+real contact cannot pull, it opens, so there the model is only right if the frame is
+pressed evenly first (the last graph of this section).*
 
 ![The by-hand example drawn](../../figures/packed-discs-diagram-square-is-rows-minus-columns.png)
 
