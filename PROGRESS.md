@@ -117,7 +117,7 @@ checks it. A notebook item is done when it runs and its prediction has a verdict
 - [x] A2, Lean: the error recursion of a distilled step applied `k` times
 - [x] A2, Lean: the kinks a one-step ReLU model needs to copy `k` steps of the tent map
 - [x] A3: a notebook, four rounds of amplify then distill with a dial for the slope limit, and the prediction has a verdict (Q1 and Q2 hold; Q3 and Q4 fail)
-- [ ] A4: a place in the book
+- [x] A4: a place in the book
 - [ ] The sources checked (Christiano, Shlegeris and Amodei; Anthony, Tian and Barber; Silver and others) before they go into `references.bib`
 
 ### Rubber discs: the pressure comes from the walls
