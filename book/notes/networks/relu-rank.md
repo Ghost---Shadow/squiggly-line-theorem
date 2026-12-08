@@ -77,13 +77,19 @@ make, which is 0, 1 or 2 (the two straight lines are `1` and `x`), and it is nev
 Straight lines come from three places: a unit that is a straight line at the points
 (Statement 1); a left and a right unit that are tied together on the chain, by Statement 2; and
 two units facing right in gap 1 (or left in gap `n-1`), which make `x - x_1` (or `x - x_n`). An
-estimate that is easy to count: the number of straight lines is the smaller of 2 and
-`straight_units + spare_links`, where `spare_links` is the total of `links - points` over the
-pieces that have more links than points **and** hold units facing both ways (after dropping any
-third unit that faces the same way in the same gap). This estimate can be one too high; an
-example is two units facing right in each of two neighbouring gaps and one facing left in the
-next, where the spare link is among the units facing right and makes no straight line. The exact
-count is not simple and is not given.
+estimate that is easy to count, after two tidying steps:
+
+- drop any third unit that faces the same way in the same gap (it adds nothing);
+- units facing left in gap 1 are all the same feature (non-zero at `x_1` only), so keep one; the
+  same for units facing right in gap `n-1`.
+
+Then `spare_links` is the total of `links - points` over the pieces that have more links than
+points **and** can make a straight line: pieces that hold units facing both ways, or a unit
+facing right in gap 1, or a unit facing left in gap `n-1`. The number of straight lines is
+estimated as the smaller of 2 and `straight_units + spare_links`. This estimate can be one too
+high; an example is two units facing right in each of two neighbouring gaps and one facing left
+in the next, where the spare link is among the units facing right and makes no straight line.
+The exact count is not simple and is not given.
 
     estimate = min(n, chain_count + min(2, straight_units + spare_links))
 

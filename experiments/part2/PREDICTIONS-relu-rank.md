@@ -18,7 +18,8 @@ removed runs of 6 Dec 2026 (spread start: 8, 14, 18, 19, 20 at `P` = 9, 20, 41, 
   its default tolerance. Also report the rank with the tolerance 100 times larger; if the two
   differ in more than 2% of the draws, say so.
 - **Counted from the bends and the facings only** (no feature matrix), as on the page:
-  `chain_count`, `straight_units`, `spare_links`, `estimate`, and the proposal's count
+  `chain_count`, `straight_units`, `spare_links` (with the two tidying steps of Statement 4),
+  `estimate`, and the proposal's count
   `per_orientation = min(20, sum over gap and facing of min(units there, 2, points on the live
   side))`.
 
