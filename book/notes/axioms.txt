@@ -711,6 +711,8 @@ SquigglyLine.squiggly_line_theorem_for_the_egg_carton: Classical.choice, Quot.so
 SquigglyLine.squiggly_line_theorem_for_the_hyper_egg_carton: Classical.choice, Quot.sound, propext
 SquigglyLine.squiggly_line_theorem_general: Classical.choice, Quot.sound, propext
 SquigglyLine.stable_exactly_below_two_over_strength: Classical.choice, Quot.sound, propext
+SquigglyLine.start_and_its_mirror_average_to_zero_start_plus_start: Classical.choice, Quot.sound, propext
+SquigglyLine.start_and_its_mirror_travel_no_less_on_average_than_the_zero_start: Classical.choice, Quot.sound, propext
 SquigglyLine.step_at_right_angles_lengthens_the_weights: Classical.choice, Quot.sound, propext
 SquigglyLine.step_on_a_random_example_is_the_full_step_on_average: Classical.choice, Quot.sound, propext
 SquigglyLine.step_shorter_than_the_field_cannot_reach_the_line: Classical.choice, Quot.sound, propext
