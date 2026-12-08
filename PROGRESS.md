@@ -138,10 +138,10 @@ The two open "discs that touch" items of the second priority above are items 2 a
 
 ### A loss that measures travel
 
-- [ ] T1: a page `book/notes/networks/travel-loss.md`, with the two dials and the limits
-- [ ] T2, Lean: `travel_loss_equals_travel_squared`
-- [ ] T2, Lean: `travel_loss_does_not_read_one_input_at_a_time`
-- [ ] T2, Lean: `more_features_never_lengthen_the_trip` (the control)
+- [x] T1: a page `book/notes/networks/travel-loss.md`, with the two dials and the limits
+- [x] T2, Lean: `travel_loss_equals_travel_squared`
+- [x] T2, Lean: `travel_loss_does_not_read_one_input_at_a_time`
+- [x] T2, Lean: `more_features_never_lengthen_the_trip` (the control)
 - [ ] T2, Lean (stretch): the travel loss at the start falls for squigglier starting sines, or a counterexample
 - [ ] T3: a notebook with the features fixed and the starting curve varied, the control beside it, and the prediction has a verdict
 - [ ] T4: a section of chapter 5, "A loss that can see the squiggle", and a note on claim 3 in chapter 1
