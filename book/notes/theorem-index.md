@@ -500,14 +500,14 @@ write the name.
 
 #### [EggCartonTransformer.lean](../../lean/SquigglyLine/Networks/EggCartonTransformer.lean): The egg carton transformer: the attention score of a head that reads
 
-- `channel_reading_is_a_shifted_sine`: A channel's reading is a sine of the position, shifted by the angle of its weight pair.
-- `sinusoidal_score_is_an_egg_carton`: The score is an egg carton. (ch 50)
-- `sinusoidal_score_has_bounded_slope`: Steeper.
-- `squeezed_sinusoidal_score_with_a_dominant_channel_covers_its_band`: Closer.
-- `rotary_score_is_a_cosine_of_the_gap`: The rotary score is the product of the two lengths times the cosine of the angle between the turned ... (ch 50)
+- `channel_reading_is_a_shifted_sine`: A channel's reading is a sine of the position, shifted by the angle of its weight pair. (ch 60)
+- `sinusoidal_score_is_an_egg_carton`: The score is an egg carton. (ch 50, 60)
+- `sinusoidal_score_has_bounded_slope`: Steeper. (ch 60)
+- `squeezed_sinusoidal_score_with_a_dominant_channel_covers_its_band`: Closer. (ch 60)
+- `rotary_score_is_a_cosine_of_the_gap`: The rotary score is the product of the two lengths times the cosine of the angle between the turned ... (ch 50, 60)
 - `rotary_score_is_a_random_phase_sine_of_the_gap`: A cosine of the gap is a random-phase sine of the gap, a quarter turn on.
-- `rotary_score_is_two_egg_carton_terms_with_tied_phases`: One rotary frequency is two egg carton terms of the same amplitude and frequencies whose four ... (ch 50)
-- `rotary_score_covers_its_band_within_a_quarter_wave`: Closer, in half the distance. (ch 50)
+- `rotary_score_is_two_egg_carton_terms_with_tied_phases`: One rotary frequency is two egg carton terms of the same amplitude and frequencies whose four ... (ch 50, 60)
+- `rotary_score_covers_its_band_within_a_quarter_wave`: Closer, in half the distance. (ch 50, 60)
 
 #### [ExchangeRate.lean](../../lean/SquigglyLine/Networks/ExchangeRate.lean): Parameter distance is loss, at an exchange rate.
 

@@ -137,6 +137,7 @@ step towards solving its problem, and each says so.
 | [57. Putting less in](57-putting-less-in.md) | Long context, part 4: reading only the retrieved passages costs at most the dropped share times the range, and a fixed-size summary cannot keep every context. |
 | [58. A state instead of a context](58-a-state-instead-of-a-context.md) | Long context, part 5: remembering across n steps needs gates within about 1/n of one, and the reach of a cache carried between segments. |
 | [59. The prompt](59-the-prompt.md) | Long context, part 6: a token repeated k times is one token with log k added to its score; what is and is not shown about the prompt. |
+| [60. The egg carton transformer](60-the-egg-carton-transformer.md) | The score of an attention head as a surface over the query and key positions: an egg carton, and with rotary positions one squiggly line in the gap; what failed on whole-number positions. |
 
 ### Back matter
 

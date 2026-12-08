@@ -375,4 +375,4 @@ weight 0.9744, by `merging_tokens_with_the_same_value_keeps_the_output`.
 - [@leviathan2025repetition]
 - [@liu2024lost]
 
-Previous: [58. A state instead of a context](58-a-state-instead-of-a-context.md) · Next: [Glossary](glossary.md)
+Previous: [58. A state instead of a context](58-a-state-instead-of-a-context.md) · Next: [60. The egg carton transformer](60-the-egg-carton-transformer.md)
