@@ -420,6 +420,7 @@ SquigglyLine.more_plates_never_hurt: Classical.choice, Quot.sound, propext
 SquigglyLine.more_weights_never_move_the_fit_away: Classical.choice, Quot.sound, propext
 SquigglyLine.moving_a_centre_away_from_the_median_does_not_help: Classical.choice, Quot.sound, propext
 SquigglyLine.moving_along_the_features_is_moving_least: Classical.choice, Quot.sound, propext
+SquigglyLine.moving_the_point_shifts_the_phases: Classical.choice, Quot.sound, propext
 SquigglyLine.narrow_bumps_fit_anything: Classical.choice, Quot.sound, propext
 SquigglyLine.narrow_chain_never_turns: Classical.choice, Quot.sound, propext
 SquigglyLine.narrow_layer_never_turns: Classical.choice, Quot.sound, propext
@@ -487,6 +488,8 @@ SquigglyLine.overlaps_of_one_arrow_with_all_arrows: Classical.choice, Quot.sound
 SquigglyLine.part_along_the_axis_after_many_bypass_plates: Classical.choice, Quot.sound, propext
 SquigglyLine.part_along_the_axis_doubles: Classical.choice, Quot.sound, propext
 SquigglyLine.perceptron_mistake_bound: Classical.choice, Quot.sound, propext
+SquigglyLine.phases_that_reach_after_a_squeeze: Classical.choice, Quot.sound, propext
+SquigglyLine.phases_that_reach_from_a_moved_point: Classical.choice, Quot.sound, propext
 SquigglyLine.photon_chain_after_many_plates: Classical.choice, Quot.sound, propext
 SquigglyLine.plate_acts_the_same_forwards_and_backwards: Classical.choice, Quot.sound, propext
 SquigglyLine.plate_and_amplifier_give_full_strength: Classical.choice, Quot.sound, propext
@@ -618,6 +621,7 @@ SquigglyLine.shallow_network_is_continuous: Classical.choice, Quot.sound, propex
 SquigglyLine.shallow_network_needs_one_unit_per_bit_less_one: Classical.choice, Quot.sound, propext
 SquigglyLine.shallow_network_needs_one_unit_per_two_bits: Classical.choice, Quot.sound, propext
 SquigglyLine.shallow_network_on_right_side_of_half_needs_one_unit_per_two_bits: Classical.choice, Quot.sound, propext
+SquigglyLine.share_of_draws_that_reach_is_the_same_at_every_point: Classical.choice, Quot.sound, propext
 SquigglyLine.shared_marginals_never_start_closer: Classical.choice, Quot.sound, propext
 SquigglyLine.sharp_count_costs_slope: Classical.choice, Quot.sound, propext
 SquigglyLine.shifting_data_and_question_changes_no_answer: Classical.choice, Quot.sound, propext
@@ -689,6 +693,7 @@ SquigglyLine.squeezing_a_hyper_egg_carton_changes_no_one_point_distribution: Cla
 SquigglyLine.squeezing_a_hyper_egg_carton_scales_its_frequencies: Classical.choice, Quot.sound, propext
 SquigglyLine.squeezing_an_egg_carton_changes_no_one_point_distribution: Classical.choice, Quot.sound, propext
 SquigglyLine.squeezing_an_egg_carton_scales_its_frequencies: Classical.choice, Quot.sound, propext
+SquigglyLine.squeezing_divides_the_reach_and_keeps_the_share: Classical.choice, Quot.sound, propext
 SquigglyLine.squeezing_does_not_change_the_marginals: Classical.choice, Quot.sound, propext
 SquigglyLine.squeezing_multiplies_the_slope_limit: Classical.choice, Quot.sound, propext
 SquigglyLine.squeezing_one_more_wave_changes_nothing: Classical.choice, Quot.sound, propext

@@ -3,7 +3,7 @@
 This page is written by `python scripts/find_theorem.py index --write`. Do not edit it by
 hand. `python scripts/find_theorem.py index --check` fails when it is out of date.
 
-It lists 848 theorems and 291 definitions of the Lean library.
+It lists 853 theorems and 292 definitions of the Lean library.
 
 ## How to look something up
 
@@ -151,6 +151,7 @@ its doc comment says first, and the file (under `lean/SquigglyLine/`).
 - `GET_OUTPUT_CHANGE`: How far the output on `features` has moved from its value at the ... `Networks/DoubleDescent.lean`
 - `GET_PARITY`: The parity of a string of bits: 0 if an even number are on, 1 if an ... `Connections/ParityZigzag.lean`
 - `GET_PERCEPTRON_WEIGHTS`: The perceptron's weights after `mistake_count` mistakes. `Supporting/Training/Perceptron.lean`
+- `GET_PHASES_THAT_REACH`: The draws of the phases for which the surface takes the value `label` ... `Theorem/HyperEggCartonReach.lean`
 - `GET_PLANE_DOT`: The dot product of two points of the plane. `Networks/Positions.lean`
 - `GET_POINT_ON_LINE`: The point of the input space at fraction `fraction` along a line. `Connections/SwiGLUTrade.lean`
 - `GET_POSITION_OVERLAP`: The overlap of the sinusoidal signals of two positions, with one ... `Networks/Positions.lean`
@@ -387,6 +388,14 @@ write the name.
 - `hyper_egg_carton_pays_the_slope_tax`: The slope tax for the hyper egg carton.
 - `squeezed_hyper_egg_carton_covers_its_band_within_a_shorter_reach`: Closer, from the line to the hyper surface.
 - `dominant_term_hyper_egg_carton_covers_its_band`: Closer, with one dominant term. (ch 50)
+
+#### [HyperEggCartonReach.lean](../../lean/SquigglyLine/Theorem/HyperEggCartonReach.lean): The hyper egg carton with no dominant term: closer, in distribution.
+
+- `moving_the_point_shifts_the_phases`: Moving the point by an offset is the same as adding `frequency * offset` to every phase.
+- `phases_that_reach_from_a_moved_point`: The draws that reach a label from a moved point are the draws whose shifted phases reach it from ...
+- `share_of_draws_that_reach_is_the_same_at_every_point`: The share of draws that reach a label is the same at every point.
+- `phases_that_reach_after_a_squeeze`: The draws for which the squeezed surface reaches a label within `reach / squeeze_factor` of a point ...
+- `squeezing_divides_the_reach_and_keeps_the_share`: Closer, in distribution, with no dominant term.
 
 #### [HyperEggCartonTheorem.lean](../../lean/SquigglyLine/Theorem/HyperEggCartonTheorem.lean): The squiggly line theorem, for a hyper egg carton with one dominant term.
 
