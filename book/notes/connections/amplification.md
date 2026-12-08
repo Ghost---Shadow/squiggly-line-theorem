@@ -29,10 +29,12 @@ Amodei, "Supervising strong learners by amplifying weak experts", 2018
 [@christiano2018amplification], the paper the author asked to be cited (8 Dec 2026). Its
 abstract, read for this page, describes building a training signal for a hard problem by
 combining solutions to easier subproblems, and calls the scheme closely related to expert
-iteration, without an external reward. Expert iteration (Anthony, Tian and Barber, 2017) and
-the training loop of AlphaGo Zero, where the search amplifies the network and the network is
-trained towards the search (Silver and others, 2017), are **recalled** and to be checked before
-they go into `references.bib`. The author points to Robert Miles's video on the loop, "How to Keep Improving When You're Better
+iteration, without an external reward. Expert iteration is from Anthony, Tian and Barber, 2017
+[@anthony2017thinking]: tree search plans new policies and a deep network generalises the plans.
+AlphaGo Zero (Silver and others, 2017 [@silver2017mastering]) trains a network to predict the
+move choices of its own search and the winner of its own games. For these two the title, authors
+and venue were checked on 8 Dec 2026 and the abstracts were read in summary only, so what is said
+about them stays **recalled**. The author points to Robert Miles's video on the loop, "How to Keep Improving When You're Better
 Than Any Teacher: Iterated Distillation and Amplification"; this page was checked against a
 transcript of it that the author supplied (8 Dec 2026).
 

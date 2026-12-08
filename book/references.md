@@ -10,8 +10,14 @@ its authors, title and year are right. The second is that what this
 repository says the paper shows was read in the paper itself. Until the
 second is done, the claim is marked **recalled** where it is made.
 
-There are 39 entries. Chapters that cite a paper not yet listed here
+There are 41 entries. Chapters that cite a paper not yet listed here
 name it in the text, marked **recalled**.
+
+#### anthony2017thinking
+
+Thomas Anthony, Zheng Tian and David Barber (2017). *Thinking Fast and Slow with Deep Learning and Tree Search*. Advances in Neural Information Processing Systems 30 (NIPS 2017). [arXiv:1705.08439](https://arxiv.org/abs/1705.08439).
+
+Authors, title and year checked against the publisher or arXiv on 2026-12-08. What this repository says about it is **recalled**, not yet read in the paper.
 
 #### belkin2019reconciling
 
@@ -218,6 +224,12 @@ Authors, title and year checked against the publisher or arXiv on 2026-11-11. Wh
 Carl Edward Rasmussen and Christopher K. I. Williams (2006). *Gaussian Processes for Machine Learning*. MIT Press.
 
 Authors, title and year checked against the publisher or arXiv on 2026-11-11. What this repository says about it is **recalled**, not yet read in the paper.
+
+#### silver2017mastering
+
+David Silver and others (2017). *Mastering the game of Go without human knowledge*. Nature. [doi:10.1038/nature24270](https://doi.org/10.1038/nature24270).
+
+Authors, title and year checked against the publisher or arXiv on 2026-12-08. What this repository says about it is **recalled**, not yet read in the paper.
 
 #### su2021roformer
 
