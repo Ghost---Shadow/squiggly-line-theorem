@@ -682,11 +682,11 @@ write the name.
 
 #### [Amplification.lean](../../lean/SquigglyLine/Connections/Amplification.lean): Amplification and distillation: a policy that gets the answer in several
 
-- `steps_multiply_the_slope_limit`: The slope limits multiply.
+- `steps_multiply_the_slope_limit`: The slope limits multiply. (ch 49)
 - `distilled_step_used_many_times_stays_within_the_error_sum`: The error of a distilled step, used many times.
-- `shrinking_steps_keep_the_error_bounded`: Shrinking steps.
-- `rounds_of_amplifying_raise_the_steps_to_a_power`: Rounds of amplifying.
-- `one_layer_student_of_tent_steps_needs_a_unit_per_inner_grid_point`: What a one-layer student of the tent needs.
+- `shrinking_steps_keep_the_error_bounded`: Shrinking steps. (ch 49)
+- `rounds_of_amplifying_raise_the_steps_to_a_power`: Rounds of amplifying. (ch 49)
+- `one_layer_student_of_tent_steps_needs_a_unit_per_inner_grid_point`: What a one-layer student of the tent needs. (ch 49)
 - `one_layer_student_of_amplified_tent_needs_a_unit_per_inner_grid_point`: The student after rounds of amplifying.
 
 #### [FourierSeries.lean](../../lean/SquigglyLine/Connections/FourierSeries.lean): Fourier series and fractals: how steep is a sum of waves?

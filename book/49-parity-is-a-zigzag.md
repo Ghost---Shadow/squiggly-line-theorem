@@ -4,6 +4,10 @@
 [`ParityZigzag.lean`](../lean/SquigglyLine/Connections/ParityZigzag.lean),
 note [`p-versus-np.md`](notes/connections/p-versus-np.md),
 notebook [`parity_zigzag.ipynb`](../experiments/connections/parity_zigzag.ipynb).
+For the section on distilling:
+[`Amplification.lean`](../lean/SquigglyLine/Connections/Amplification.lean),
+note [`amplification.md`](notes/connections/amplification.md),
+notebook [`amplification.ipynb`](../experiments/connections/amplification.ipynb).
 **You need:** chapters 3, 8 and 32.
 
 This chapter looks for a connection between the squiggly line and P versus NP, a
@@ -246,6 +250,74 @@ reach (chapters 3 and 4). For a function of bits it means sensitivity or high
 frequency. Parity read through the count of bits is a zigzag in the first sense
 too, and that is the only place where a proof joins the two. Elsewhere only the
 word joins them, and the author's reading of the barrier.
+
+## The same cost in another place: distilling many steps into one
+
+Depth against width shows up again in a training loop called **iterated
+amplification and distillation** (Christiano, Shlegeris and Amodei, 2018
+[@christiano2018amplification], **cited**: the author read the abstract). A policy
+that improves an answer a little each time is used several times in a row; that is
+*amplifying*. A model is then trained to give the result in one use; that is
+*distilling*. The author's words for it (8 Dec 2026): "If an RL policy gets the
+answer right in 5 steps, we distill it down to 1 step."
+
+Distilling 5 steps into 1 asks a one-step model to draw the step applied 5 times.
+What that curve looks like depends on one number, the step's slope limit `L`.
+
+![Diagram, a schematic drawn from the formulas, not a measurement: one step and five steps of the scaled tent, for slope limit 0.5, where five steps are nearly flat, and for slope limit 2, where five steps have 16 teeth.](figures/amplification-diagram-two-regimes.png)
+
+- **Slope limits multiply** (**proved**, `steps_multiply_the_slope_limit`): `k`
+  steps have slope limit `L^k`.
+- **Shrinking steps, `L < 1`.** A student within `ε` of one step, used any number
+  of times, stays within `ε / (1 − L)` of the true steps (**proved**,
+  `shrinking_steps_keep_the_error_bounded`). By hand: the Newton step for the
+  square root of 2, `(x + 2/x) / 2`, has `L = 1/2` from 1 upwards; from 1 it gives
+  1.5, 1.4167, 1.41422. Five steps are a flat line at 1.41421, and distilling them
+  is learning a constant.
+- **Folding steps, `L > 1`.** The tent of this chapter has `L = 2`. Five steps
+  have 16 teeth, and a student with one hidden layer needs a unit for each inner
+  grid point, at least `2^5 − 1 = 31` (**proved**,
+  `one_layer_student_of_tent_steps_needs_a_unit_per_inner_grid_point`). This is
+  the count of this chapter, read as the price of flattening depth into width.
+- **Rounds raise the steps to a power** (**proved**): 5, then 25, then 125.
+
+```lean
+theorem rounds_of_amplifying_raise_the_steps_to_a_power
+    {State : Type*}
+    (step : State → State)
+    (step_count round_count : ℕ) :
+    let amplify : (State → State) → (State → State) :=
+      fun policy => policy^[step_count]
+    amplify^[round_count] step = step^[step_count ^ round_count] := by
+```
+
+So after two rounds a one-layer student of the tent needs at least `2^25 − 1`
+units, more than 33 million.
+
+**What was measured**
+([`amplification.ipynb`](../experiments/connections/amplification.ipynb), predictions
+written first in
+[`PREDICTIONS-amplification.md`](../experiments/connections/PREDICTIONS-amplification.md)).
+A student with one hidden layer of 64 units, 4 rounds of 5 steps, 3 seeds. With
+shrinking steps (`L = 0.5` and `0.8`) the error is at most `1.8e-4` in every
+round. With folding steps the first round already fails: error 0.248 at `L = 2`,
+where the constant 0.5 scores about 0.25.
+
+![Graph of the measured distillation error against the round, one line per slope limit, on a logarithmic axis, with the spread over three seeds.](figures/amplification-error-by-round.png)
+
+**Two predictions failed.** The author of the predictions expected width to be
+what runs out. It was not: a student of 256 units, eight times the 31 of the
+theorem, did no better than 16 units after the same training (0.227 against
+0.250). The bound is a floor, and gradient descent did not get near it. The
+second prediction counted the turns of the loop's later targets; the student had
+fallen to a flat line, whose "turns" are rounding noise, so the count was a bad
+measure and the prediction is recorded as failed.
+
+![Graph of the measured error of the student against its width for slope limit 2, with a vertical line at 31 units, the fewest a one-layer student can have.](figures/amplification-width.png)
+
+**What is not shown.** A real policy maps a board to a move, and a tree search is
+not one function applied five times in a row. Nothing here says which regime any
+real task is in. The note has the full list.
 
 ## Run it yourself
 
