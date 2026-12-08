@@ -102,6 +102,10 @@ Your prompt names your chapter. Everything else is here.
   vertical error, green a bound, purple the model, grey "before" or
   "without".
 - Every axis is labelled in plain words, with the unit where there is one.
+- A graph says which way is better (asked by the author on 8 Dec 2026): put
+  "(lower is better)" or "(higher is better)" on the axis of every panel that
+  shows a cost, an error or a gain. A panel that only describes something (a
+  spectrum, a surface) says nothing, or "no better direction".
   The title says what the figure shows. No label sits on a curve. With
   two or more curves there is a legend.
 - The `paper` context makes text small. Keep figures about 5 to 7 inches
