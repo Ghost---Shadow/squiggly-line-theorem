@@ -3,7 +3,7 @@
 This page is written by `python scripts/find_theorem.py index --write`. Do not edit it by
 hand. `python scripts/find_theorem.py index --check` fails when it is out of date.
 
-It lists 875 theorems and 293 definitions of the Lean library.
+It lists 877 theorems and 293 definitions of the Lean library.
 
 ## How to look something up
 
@@ -536,6 +536,8 @@ write the name.
 - `channel_that_hears_its_frequency_answers_at_its_query_frequency`: A channel that hears its frequency answers at its query frequency. (ch 60)
 - `channel_that_hears_another_frequency_answers_nothing`: A channel that hears another frequency answers nothing. (ch 60)
 - `head_that_reads_the_gap_keeps_each_wave`: A head that reads the gap keeps each wave. (ch 60)
+- `gap_round_a_padded_circle_is_the_gap_on_the_line`: On a padded circle the gap is the gap on the line. (ch 60)
+- `head_on_a_line_is_two_sums_round_the_circle_divided`: A head on a line is two sums round the circle, divided. (ch 60)
 
 #### [Initialisation.lean](../../lean/SquigglyLine/Networks/Initialisation.lean): Standard initialisation: the squared loss at the start does not see the width.
 

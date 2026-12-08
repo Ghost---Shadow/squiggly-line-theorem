@@ -2,19 +2,21 @@
 
 **Proofs:** [`EggCartonTransformer.lean`](../lean/SquigglyLine/Networks/EggCartonTransformer.lean), [`FrequencyDomainHead.lean`](../lean/SquigglyLine/Networks/FrequencyDomainHead.lean).
 **Experiments:** [`egg_carton_transformer.ipynb`](../experiments/connections/egg_carton_transformer.ipynb), diagrams in [`diagrams_ch60_egg_carton_transformer.ipynb`](../experiments/diagrams/diagrams_ch60_egg_carton_transformer.ipynb).
-**In the repository:** note [`egg-carton-transformer.md`](notes/connections/egg-carton-transformer.md); what follows from it, [`thinned-keys.md`](notes/connections/thinned-keys.md).
+**In the repository:** note [`egg-carton-transformer.md`](notes/connections/egg-carton-transformer.md); what follows from it, [`thinned-keys.md`](notes/connections/thinned-keys.md); the other model, [`position-score-transformer.md`](notes/connections/position-score-transformer.md).
 
-> With sinusoidal positions, the score table `Q @ K.T` of an attention head is a smooth
-> surface read at the whole numbers. The surface is an egg carton over the position of the
-> query and the position of the key. With rotary positions it is a single squiggly line,
-> in the gap between the two positions.
+> The **egg carton transformer** stores the position part of a head as waves: for each
+> channel a frequency, an amplitude and a phase for `Q` and for `K`. Its score `Q @ K.T`
+> is then an egg carton over the position of the query and the position of the key, and
+> the usual score table is that surface read at the whole numbers. The product with `V`
+> can be done on the waves.
 
-**How to read this page.** It is a short course in eleven sections. Section 1 gives the
+**How to read this page.** It is a short course in ten sections. Section 1 gives the
 idea. Section 2 fixes the notation, with the standard names `Q`, `K` and `V`, and
-Section 3 gives the head as PyTorch pseudocode. Section 4 is the main difference from a normal transformer: `Q`, `K` and `V` stored
-and multiplied as waves. Section 5 gives the other differences, in a table, two diagrams
-and code. Section 6 is an example you can do by hand. Sections 7 to 9 are the theorems, one at a time: the statement in plain words and in
-Lean, the idea of the proof, and a picture. Section 10 is what was measured, and Section 11 what is not shown. Read a theorem's plain words first and its Lean statement only if you
+Section 3 gives the score surface as PyTorch pseudocode. Section 4 is the egg carton
+transformer itself and its difference from a normal transformer: `Q`, `K` and `V` stored
+and multiplied as waves. Section 5 is an example you can do by hand. Sections 6 to 8 are
+the theorems about the score, one at a time: the statement in plain words and in
+Lean, the idea of the proof, and a picture. Section 9 is what was measured, and Section 10 what is not shown. Read a theorem's plain words first and its Lean statement only if you
 want the exact hypotheses.
 
 **Prerequisites.** **You need:** chapters 6 (the sine), 36 (the softmax), 50 (the egg
@@ -77,9 +79,11 @@ is about the scores.
 - `MAKE_RANDOM_EGG_CARTON amplitudes frequencies_1 frequencies_2` is the egg carton of
   chapter 50, and `.eval phases` gives it its phases.
 
-## 3. The head, as PyTorch pseudocode
+## 3. The score surface, as PyTorch pseudocode
 
-A sketch, not run. The code that was run is in the notebook.
+A sketch, not run. It shows the score as a surface that can be read at any positions. The
+egg carton transformer's own head, which stores the waves and multiplies on them, is
+`EggCartonHead` in Section 4.
 
 ```python
 def features(positions, frequencies):
@@ -87,7 +91,7 @@ def features(positions, frequencies):
     angles = positions[:, None] * frequencies[None, :]
     return torch.cat([angles.sin(), angles.cos()], dim=-1)
 
-class EggCartonHead(nn.Module):
+class SinusoidalHead(nn.Module):               # the score as a surface, positions only
     def __init__(self, frequencies, channels):
         super().__init__()
         self.frequencies = frequencies
@@ -198,7 +202,7 @@ by a quarter turn, `cos` is 0, and the output is zero both ways.
 **In code.** This one was run: it agrees with `(Q @ K.T) @ V` to `3e-14`.
 
 ```python
-class SpectrumHead(nn.Module):
+class EggCartonHead(nn.Module):
     """Q and K stored as waves. The product with V is done on the waves (no softmax)."""
     def __init__(self, waves_Q, waves_K, n):          # whole numbers: waves per context
         super().__init__()
@@ -266,7 +270,7 @@ frequency into a comb of them.
 
 - **The alias is now proved.** On whole-number positions a frequency and that frequency
   plus `2π` give the same numbers (`frequency_and_its_alias_agree_on_whole_numbers`).
-  Section 10 measured the failure this causes.
+  Section 9 measured the failure this causes.
 - **Thinning the keys is exact for slow waves, without the softmax.** Keep every `m`-th
   key. The kept keys are a context of `n / m` positions, and a wave with fewer than
   `n / (2m)` waves still fits it. So Theorem 7 holds on the kept keys with `n / m` in
@@ -280,15 +284,62 @@ frequency into a comb of them.
   relative difference 1.35).
 - **The softmax with a score that does not read the gap** has no such formula here: the
   output of one input wave is spread over other frequencies (**measured**). **Open.**
-- **The ends of a context.** Theorem 8 is for a circle. A real context has a first and a
-  last token, and a causal mask.
+- **The ends of a context** are handled by padding (below), at the price that one wave
+  in is no longer one wave out.
 - **Content.** The token matrices act on the content of a token, which has no position
   to take frequencies along. What is stored as waves here is the position part.
 - **Training.** Nothing here was trained.
 
+### Does this remove the quadratic cost of attention?
+
+For the position part, yes, in two cases. For a whole transformer, no.
+
+A normal head makes a table of `n × n` scores, so its memory and its time grow with the
+square of the context length. The curves below are **counted from the formulas, not
+timed**, for one head of width 64 with 16 channels.
+
+| | memory (numbers held at once) | time (multiply-adds) | exact? |
+|---|---|---|---|
+| normal attention | `n² + 3nd` | `2n²d` | – |
+| position-score transformer | `n² + 3nd + 6C` | `2n²d + n²C` | – |
+| egg carton head, no softmax (Theorem 7) | about `2nd` | `2dn log n` | yes, for grid waves |
+| egg carton head, softmax, score reads the gap (Theorem 8) | about `4nd` | `(2d+3) × 2n log 2n` | yes, on a padded circle |
+
+![Graph of numbers counted from the formulas, not timed, on logarithmic axes against the context length: left, the numbers held at once for normal attention, the position-score transformer and the two egg carton cases; right, how many times less memory each uses than normal attention, 33.5 and 16.4 times at 4096 tokens and 8193 and 4003 times at about a million.](figures/frequency-domain-head-memory.png)
+
+![Graph of numbers counted from the formulas, not timed, on logarithmic axes against the context length: left, the multiply-adds for normal attention, the position-score transformer and the two egg carton cases; right, how many times fewer each uses than normal attention, 341 and 154 times at 4096 tokens and 52429 and 24394 times at about a million.](figures/frequency-domain-head-time.png)
+
+**Why it is not the whole answer.** The saving comes from the score having a pattern in
+the positions: it reads only the gap, or there is no softmax. A score that reads the
+**content** of the tokens has no such pattern. Whether token 7 should look at token 3000
+depends on what the two tokens are, and that still takes one number for each pair. So a
+transformer whose heads read content keeps its `n²` for the content part. What this
+chapter gives is the position part at `n log n`. Joining it to an approximate
+`n`-cost method for the content part is what Luo and others do [@luo2021stable]
+(**recalled**); nothing of that kind is built here.
+
+**A context with ends.** Theorem 8 is for a circle; a real context has a first and a last
+token. Put the `n` tokens on a circle of at least `2n` places and fill the rest with
+blanks: then the gap the short way round is the gap on the line
+(`gap_round_a_padded_circle_is_the_gap_on_the_line`, **proved**). The blanks must get no
+weight, so compute two sums round the circle and divide: the weighted sum of `V`, and the
+weighted count of real tokens
+(`head_on_a_line_is_two_sums_round_the_circle_divided`, **proved**). A causal mask is the
+same with the weights set to zero for keys after the query. This is zero padding and
+normalized convolution, both established (**recalled**).
+
+![Diagram, a schematic drawn by a notebook, not a measurement: a line of 12 tokens with one query and its gaps to two keys, and the same line bent onto a circle of 32 places whose other places are blanks; a gap that would wrap round lands on a blank.](figures/padded-circle-head-diagram-line-on-circle.png)
+
+**Measured** ([`padded_circle_head.ipynb`](../experiments/connections/padded_circle_head.ipynb),
+predictions written first, all four hold): for 48 tokens on a circle of 128, the padded
+route agreed with the ordinary `softmax(scores) @ V` to `4e-16`, and to `2e-13` with a
+causal mask. Without the blanks it was wrong by 67% in the median. The price is that the
+head is no longer a plain filter: for one wave in `V`, 87% of the output's energy (median)
+was at other frequencies, against none on a true circle.
+
 ### What is already known
 
-The parts of `SpectrumHead` are existing research. For each paper below the title, the
+The parts of `EggCartonHead` are existing research. For each paper below the title, the
 authors and the abstract were checked on 8 Dec 2026; the papers were not read in full, so
 what they contain beyond the abstract is **recalled**.
 
@@ -316,112 +367,14 @@ and [`frequency_domain_head.ipynb`](../experiments/connections/frequency_domain_
 Five hold; one threshold failed (a coefficient predicted to be zero was `1.5e-8`, the
 eleventh Bessel term wrapped round the circle).
 
-## 5. How it differs from a normal transformer
+**A second model, on its own page.** A transformer can also keep the usual tables and add
+an egg carton to the score as a separate term for the position. That model stores nothing
+as waves for the content and still makes the `n × n` table. It is the one the trained
+comparison uses. Since 8 Dec 2026 it has its own name, the **position-score
+transformer**, and its own page:
+[`position-score-transformer.md`](notes/connections/position-score-transformer.md).
 
-"Normal" covers three ways to tell a transformer where a token is. All three are
-**recalled** from the literature. The egg carton transformer is the fourth column: the
-model the notebook `egg_carton_vs_regular.ipynb` trains.
-
-| | learned positions | sinusoidal, added (Vaswani and others) | rotary (Su and others) | egg carton |
-|---|---|---|---|---|
-| where the position goes | a learned row for each position, added to the token embedding | fixed waves of the position, added to the token embedding | `Q` and `K` are turned by the position | nothing is added; the position has its own term in the score |
-| where a position has a meaning | whole numbers up to the longest trained length | any real number | any real number | any real number |
-| the score | one product of mixed vectors | one product of mixed vectors | one product, read through the gap `i - j` | `content score + position score` |
-| the position part of the score | a table, no formula | an egg carton in which every channel reads every frequency | one wave in the gap for each pair of coordinates | an egg carton, one term for each channel |
-| what is trained for position | the table | nothing (the matrices do the work) | nothing | a size and an angle on each side of each channel |
-| what this chapter proves about it | nothing | slope and reach; "no better" is **open** | Theorem 3, Proposition 6 | Theorem 2, Propositions 4 and 5 |
-
-**Difference 1: the position is not mixed into the token.** A normal transformer adds the
-position to the token embedding, so everything after that is a mix of the two. Write
-`x = token + position`. Then
-
-    Q(x_i) @ K(x_j) = token-token + token-position + position-token + position-position
-
-four parts from one product, sharing the same two matrices. The egg carton transformer
-keeps `token-token` (the content score) and `position-position` (the egg carton) as two
-separate terms and has no cross terms. This is the head of this chapter with content put
-back. Separate position terms in the score are an established idea (**recalled**:
-relative position biases, Shaw and others, 2018); what is particular here is that the
-term is a sum of wave times wave.
-
-**Difference 2: a surface, not a table.** With learned positions the
-`position-position` part is a table with one entry for each pair of whole numbers. It has
-no value at `i = 2.5`, and no row past the longest trained length. The egg carton is a
-formula in `i` and `j`: it has a value between the tokens and beyond the trained length.
-Whether the value beyond the trained length is a *useful* one is a question for the
-measurement, not something the formula gives.
-
-![Diagram, a schematic drawn by a notebook from random numbers and the formulas, not a measurement: left, the position part of the score with learned positions as a table of separate squares for positions 0 to 7, a hatched region with no row for positions 8 to 11, and a point between rows with no value; right, an egg carton surface over positions 0 to 11 with dots at the whole numbers and the same in-between point, which has a value.](figures/ch60-diagram-position-table-vs-surface.png)
-
-**Difference 3: one wave for each channel.** With sinusoidal positions added to the
-embedding, each coordinate of `Q` is a weighted sum of every wave, so the
-`position-position` part is still a sum of wave times wave (multiply the two sums out),
-but its terms share weights and phases. In the egg carton transformer a channel is one
-wave on each side, with its own size and angle. That is the case Theorem 2 states, and
-the case where the phases at the start are independent and uniform, which "no better"
-needs.
-
-**What is the same.** The softmax, `V`, the feed-forward layers, the residual stream and
-the training are unchanged. Only the route by which the position reaches the score is
-different. With rotary positions the difference is smaller still: a rotary head is already
-one wave in the gap for each pair of coordinates (Section 8).
-
-**The two heads in code.** A sketch, not run. The lines that differ are marked.
-
-```python
-class NormalHead(nn.Module):                          # learned positions
-    def __init__(self, vocabulary, longest, width):
-        super().__init__()
-        self.token = nn.Embedding(vocabulary, width)
-        self.position = nn.Embedding(longest, width)  # a table: rows 0 .. longest - 1 only
-        self.W_Q = nn.Linear(width, width, bias=False)
-        self.W_K = nn.Linear(width, width, bias=False)
-        self.W_V = nn.Linear(width, width, bias=False)
-
-    def forward(self, tokens):
-        i = torch.arange(len(tokens))
-        x = self.token(tokens) + self.position(i)     # <-- position mixed into the token
-        Q, K, V = self.W_Q(x), self.W_K(x), self.W_V(x)
-        scores = Q @ K.T                              # <-- content and position in one product
-        return scores.softmax(dim=-1) @ V
-
-
-class EggCartonHead(nn.Module):
-    def __init__(self, vocabulary, width, frequency_Q, frequency_K):
-        super().__init__()
-        self.token = nn.Embedding(vocabulary, width)
-        self.W_Q = nn.Linear(width, width, bias=False)
-        self.W_K = nn.Linear(width, width, bias=False)
-        self.W_V = nn.Linear(width, width, bias=False)
-        channels = len(frequency_Q)                   # fixed frequencies, one pair per channel
-        self.frequency_Q, self.frequency_K = frequency_Q, frequency_K
-        self.size_Q = nn.Parameter(torch.randn(channels) / 4)
-        self.size_K = nn.Parameter(torch.randn(channels) / 4)
-        self.angle_Q = nn.Parameter(torch.rand(channels) * 2 * torch.pi)
-        self.angle_K = nn.Parameter(torch.rand(channels) * 2 * torch.pi)
-
-    def position_score(self, i, j):                   # i, j: any real numbers
-        Q_waves = self.size_Q * torch.sin(i[:, None] * self.frequency_Q + self.angle_Q)
-        K_waves = self.size_K * torch.sin(j[:, None] * self.frequency_K + self.angle_K)
-        return Q_waves @ K_waves.T                    # the egg carton of Theorem 2
-
-    def forward(self, tokens, positions=None):
-        if positions is None:
-            positions = torch.arange(len(tokens)).float()
-        x = self.token(tokens)                        # <-- no position added
-        Q, K, V = self.W_Q(x), self.W_K(x), self.W_V(x)
-        scores = Q @ K.T + self.position_score(positions, positions)   # <-- two separate terms
-        return scores.softmax(dim=-1) @ V
-```
-
-**What is not claimed.** Nothing here says the egg carton transformer learns faster or
-better than a normal one. The comparison of the four trained models is being run; its
-predictions were written first
-([`PREDICTIONS-egg-carton-vs-regular.md`](../experiments/connections/PREDICTIONS-egg-carton-vs-regular.md)).
-
-> **Key takeaway.** A normal transformer mixes the position into the token and lets one product do everything. The egg carton transformer gives the position its own term in the score, and that term is a surface with a formula.
-
-## 6. An example you can do by hand
+## 5. An example you can do by hand
 
 One channel. On the query side it reads the wave of frequency `π/2` with the two weights
 `(2, 0)`: length 2, angle 0. On the key side it reads the same frequency with the weights
@@ -462,7 +415,7 @@ integral over `j`. Nothing in this chapter does that.
 
 > **Key takeaway.** `Q @ K.T` is a surface sampled at the tokens. The softmax weights are not a surface: they belong to the keys that are present.
 
-## 7. The score is an egg carton
+## 6. The score is an egg carton
 
 ### Lemma 1 (a channel's reading is a shifted sine)
 
@@ -499,7 +452,7 @@ is the egg carton of chapter 50 with the head's numbers put in.
 
 > **Key takeaway.** Every theorem about the egg carton is a theorem about `Q @ K.T`.
 
-## 8. Rotary positions: one wave in the gap
+## 7. Rotary positions: one wave in the gap
 
 ### Theorem 3 (the rotary score is a cosine of the gap)
 
@@ -530,7 +483,7 @@ terms with tied phases (`rotary_score_is_two_egg_carton_terms_with_tied_phases`)
 
 > **Key takeaway.** A rotary head is the one-input squiggly line of chapter 6, with the gap as its input.
 
-## 9. What the egg carton theorems then say about a head
+## 8. What the egg carton theorems then say about a head
 
 **Where the random phases come from.** The egg carton theorem assumes phases drawn
 uniformly. A pair of weights drawn from a bell curve, as at the usual start of training,
@@ -560,7 +513,7 @@ the query forward and the key back changes the gap twice as fast.
 Slope and nearness (chapters 3 and 4), for a surface (chapter 50). The head is the egg
 carton with its two inputs named: the position of the query and the position of the key.
 
-## 10. What was measured
+## 9. What was measured
 
 ### Run it yourself
 
@@ -589,7 +542,7 @@ slow wave again.
 
 ![Diagram, a schematic drawn by a notebook from the formulas, not a measurement: a slow wave and a wave whose frequency is larger by two pi, drawn finely, with dots at the whole-number positions where the two agree.](figures/ch60-diagram-whole-number-alias.png)
 
-## 11. What to do with it, and what is not shown
+## 10. What to do with it, and what is not shown
 
 **Sampling the keys less densely.** Because `Q(i)` and `K(j)` are defined at every
 position, the keys need not sit at every whole number. The note
@@ -609,8 +562,8 @@ keys to fewer positions and merge them there (`moving_the_keys_moves_the_output_
   bound and the reach still hold; "no better" with shared phases is **open**.
 - **No dominant channel.** Then no band is guaranteed (chapter 50).
 - **A fully continuous attention,** with an integral over `j` in place of the sum.
-- **Training.** Nothing says a trained egg carton head is better than a regular one. One
-  comparison is in the note when it has been run.
+- **Training.** No egg carton transformer, stored and multiplied as waves, has been
+  trained. The trained comparison is of the position-score transformer, on its page.
 
 ## Check yourself
 

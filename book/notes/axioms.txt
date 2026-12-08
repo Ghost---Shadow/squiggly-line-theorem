@@ -292,6 +292,7 @@ SquigglyLine.further_gradient_step_is_a_head_that_reads_the_errors: Classical.ch
 SquigglyLine.gain_above_one_blows_up: Classical.choice, Quot.sound, propext
 SquigglyLine.gain_below_one_dies: Classical.choice, Quot.sound, propext
 SquigglyLine.gap_kernel_stretches_each_sampled_wave: Classical.choice, Quot.sound, propext
+SquigglyLine.gap_round_a_padded_circle_is_the_gap_on_the_line: Classical.choice, Quot.sound, propext
 SquigglyLine.gate_adds_slope_only_through_the_spread: Classical.choice, Quot.sound, propext
 SquigglyLine.gate_never_moves_two_memories_apart: Classical.choice, Quot.sound, propext
 SquigglyLine.geometric_series_has_finite_slope: Classical.choice, Quot.sound, propext
@@ -325,6 +326,7 @@ SquigglyLine.half_wave_disc_is_twice_a_polarizer_plate: Classical.choice, Quot.s
 SquigglyLine.halfway_to_the_mirror_image_everything_is_lost: Classical.choice, Quot.sound, propext
 SquigglyLine.hard_step_sends_no_gradient_back: Classical.choice, Quot.sound, propext
 SquigglyLine.he_gain: Classical.choice, Quot.sound, propext
+SquigglyLine.head_on_a_line_is_two_sums_round_the_circle_divided: Classical.choice, Quot.sound, propext
 SquigglyLine.head_that_reads_the_gap_keeps_each_wave: Classical.choice, Quot.sound, propext
 SquigglyLine.heat_keeps_a_slope_limit: Classical.choice, Quot.sound, propext
 SquigglyLine.heat_keeps_a_wave_a_wave: Classical.choice, Quot.sound, propext

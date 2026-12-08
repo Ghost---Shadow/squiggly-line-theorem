@@ -43,7 +43,7 @@ chapter lacks any of the four is also an item.
 <!-- burndown:start -->
 ![Burn-down chart: items still to do against the date, with the straight line to zero](book/notes/burndown.svg)
 
-**ETA 2027-01-15.** 301.0 items are left. The pace so far is 55 items per working day (275 items ticked on 5 working days), and the project is worked on 1 day a week, so that is 5.5 more working days. That is a short history, and the items are not of equal size, so treat it as a guess, not a promise. 6 more items were ticked in overtime, outside the working day. They lower the items left and are not counted in the pace. As of 2026-12-08. The blue line is read from git (every commit that changed this list); the dashed line is the straight line to zero at that pace. When items are added to the list the blue line goes up; such a step is not counted in the pace.
+**ETA 2027-01-15.** 302.0 items are left. The pace so far is 55 items per working day (275 items ticked on 5 working days), and the project is worked on 1 day a week, so that is 5.5 more working days. That is a short history, and the items are not of equal size, so treat it as a guess, not a promise. 6 more items were ticked in overtime, outside the working day. They lower the items left and are not counted in the pace. As of 2026-12-08. The blue line is read from git (every commit that changed this list); the dashed line is the straight line to zero at that pace. When items are added to the list the blue line goes up; such a step is not counted in the pace.
 <!-- burndown:end -->
 
 ## First priority since 2 Dec 2026: the egg carton model
@@ -109,7 +109,9 @@ checks it. A notebook item is done when it runs and its prediction has a verdict
 - [x] Chapter 60: how it differs from a normal transformer (table, two diagrams, code)
 - [ ] Frequency domain: the softmax for a score that does not read the gap (open); a context with ends and a causal mask
 - [ ] Frequency domain: a trained head stored as waves, with the product done on the waves
-- [ ] Egg carton transformer against regular transformers, trained: the notebook and its verdicts
+- [x] The two models of chapter 60 separated (asked by the author on 8 Dec 2026): the wave-stored one keeps the name egg carton transformer; the other is the position-score transformer, on `book/notes/connections/position-score-transformer.md`
+- [ ] Position-score transformer: the name changed in `egg_carton_vs_regular.ipynb` after its run, and the verdicts written into its page
+- [ ] Position-score transformer (called egg carton until 8 Dec 2026) against regular transformers, trained: the notebook and its verdicts
 
 ### The hyperdimensional egg carton (Priority 2)
 

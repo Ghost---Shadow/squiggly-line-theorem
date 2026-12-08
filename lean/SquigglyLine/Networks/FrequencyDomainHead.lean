@@ -21,8 +21,11 @@ The plain English is in `book/60-the-egg-carton-transformer.md`, section
 * `channel_that_hears_its_frequency_answers_at_its_query_frequency`
 * `channel_that_hears_another_frequency_answers_nothing`
 * `head_that_reads_the_gap_keeps_each_wave`
+* `gap_round_a_padded_circle_is_the_gap_on_the_line`
+* `head_on_a_line_is_two_sums_round_the_circle_divided`
 -/
 import SquigglyLine.Networks.EggCartonTransformer
+import Mathlib.Data.ZMod.ValMinAbs
 
 namespace SquigglyLine
 
@@ -283,5 +286,62 @@ theorem head_that_reads_the_gap_keeps_each_wave
   refine sum_congr rfl fun gap _ => ?_
   rw [sub_eq_add_neg, add_comm, wave_turns_sums_into_products]
   ring
+
+/-! ## A context with ends, put on a padded circle -/
+
+/-- **On a padded circle the gap is the gap on the line.** Put a context of
+`length` tokens on a circle of at least twice as many places. Then the gap
+between two tokens, measured the short way round the circle, is their gap on
+the line. So going round the circle never joins the last token to the
+first. -/
+theorem gap_round_a_padded_circle_is_the_gap_on_the_line
+    {length circle : ℕ} [NeZero circle]
+    (circle_is_padded : 2 * length ≤ circle)
+    {query_position key_position : ℕ}
+    (query_is_a_token : query_position < length)
+    (key_is_a_token : key_position < length) :
+    ZMod.valMinAbs ((query_position : ZMod circle) - (key_position : ZMod circle))
+      = (query_position : ℤ) - key_position := by
+  rw [ZMod.valMinAbs_spec]
+  refine ⟨by push_cast; ring, ?_, ?_⟩ <;> omega
+
+/-- **A head on a line is two sums round the circle, divided.** The tokens are
+the places of the circle where `is_a_token` holds; the rest are blanks. The
+weight of a key is `kernel` of the gap (the exponential of the score; zero
+for a gap the head may not look at, as with a causal mask). Then the softmax
+average over the tokens equals one sum over the whole circle of
+`kernel × mask × V`, divided by another of `kernel × mask`. Each of the two is
+a sum that the Fourier transform does.
+Python: `(conv(kernel, mask * V) / conv(kernel, mask))`. -/
+theorem head_on_a_line_is_two_sums_round_the_circle_divided
+    {circle : ℕ} [NeZero circle]
+    (tokens : Finset (ZMod circle))
+    (kernel V : ZMod circle → ℝ)
+    (query_position : ZMod circle) :
+    let mask := fun place : ZMod circle => if place ∈ tokens then (1 : ℝ) else 0
+    let weight := fun key_position : ZMod circle =>
+      kernel (query_position - key_position)
+        / ∑ other_key ∈ tokens, kernel (query_position - other_key)
+    ∑ key_position ∈ tokens, weight key_position * V key_position
+      = (∑ place, kernel (query_position - place) * (mask place * V place))
+          / (∑ place, kernel (query_position - place) * mask place) := by
+  intro mask weight
+  have top_is_a_sum_over_tokens :
+      ∑ place, kernel (query_position - place) * (mask place * V place)
+        = ∑ key_position ∈ tokens,
+            kernel (query_position - key_position) * V key_position := by
+    rw [← Finset.sum_subset (Finset.subset_univ tokens)]
+    · exact sum_congr rfl fun place is_token => by simp [mask, is_token]
+    · intro place _ is_blank
+      simp [mask, is_blank]
+  have bottom_is_a_sum_over_tokens :
+      ∑ place, kernel (query_position - place) * mask place
+        = ∑ key_position ∈ tokens, kernel (query_position - key_position) := by
+    rw [← Finset.sum_subset (Finset.subset_univ tokens)]
+    · exact sum_congr rfl fun place is_token => by simp [mask, is_token]
+    · intro place _ is_blank
+      simp [mask, is_blank]
+  rw [top_is_a_sum_over_tokens, bottom_is_a_sum_over_tokens, sum_div]
+  exact sum_congr rfl fun key_position _ => by simp only [weight]; ring
 
 end SquigglyLine
