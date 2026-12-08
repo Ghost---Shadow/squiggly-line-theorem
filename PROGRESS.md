@@ -102,6 +102,7 @@ checks it. A notebook item is done when it runs and its prediction has a verdict
 - [x] E2, Lean: tied (rotary) phases, the statement that survives or a counterexample (all three survive, through the one-input theorem in the gap; the rotary score reaches its band within a quarter wave)
 - [x] E3: a notebook, "look g positions back" with squeezed position frequencies, and the prediction has a verdict (P1 to P5 and P7a hold; P6 and P7b fail)
 - [x] E4: a place in the book (two sections of chapter 50)
+- [x] A chapter of its own, with four diagrams: `book/60-the-egg-carton-transformer.md` (asked for by the author on 8 Dec 2026)
 
 ### The hyperdimensional egg carton (Priority 2)
 
