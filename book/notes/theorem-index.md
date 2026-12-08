@@ -3,7 +3,7 @@
 This page is written by `python scripts/find_theorem.py index --write`. Do not edit it by
 hand. `python scripts/find_theorem.py index --check` fails when it is out of date.
 
-It lists 886 theorems and 295 definitions of the Lean library.
+It lists 890 theorems and 295 definitions of the Lean library.
 
 ## How to look something up
 
@@ -616,6 +616,10 @@ write the name.
 - `square_packing_cannot_show_a_checkerboard`: A square packing cannot show a checkerboard.
 - `square_packing_along_the_polarizers_is_dark`: A square packing along the polarizers is dark.
 - `square_packing_on_the_diagonal_is_a_row_wave_times_a_column_wave`: A square packing on the diagonal is one row wave times one column wave.
+- `disc_squeezed_along_the_columns_on_the_diagonal`: A disc squeezed along the columns, on the diagonal.
+- `disc_on_the_diagonal_passes_by_the_difference_of_its_pushes`: On the diagonal, the brightness of a disc depends only on the difference of its two pushes.
+- `turning_a_square_packing_only_dims_it`: Turning a square packing only dims it.
+- `two_discs_with_one_axis_add_their_delays`: Two discs with one axis, one behind the other, add their delays.
 
 #### [Polarizer.lean](../../lean/SquigglyLine/Networks/Polarizer.lean): ReLU as a polarizer with a wide opening.
 

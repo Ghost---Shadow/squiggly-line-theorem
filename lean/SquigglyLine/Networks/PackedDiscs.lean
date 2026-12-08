@@ -34,6 +34,15 @@ the squeeze of a disc is the two numbers `SQUEEZE_ALONG_THE_ROWS` and
   first polarizer, a square packing passes no light at all.
 * `square_packing_on_the_diagonal_is_a_row_wave_times_a_column_wave`: turned
   an eighth of a turn, it passes half of `1 − (row wave) × (column wave)`.
+* `disc_squeezed_along_the_columns_on_the_diagonal`: where the column push is
+  the larger, the sign flips; the row-times-column form holds only where the
+  row push is the larger.
+* `disc_on_the_diagonal_passes_by_the_difference_of_its_pushes`: either way
+  the brightness is `sin((row delay − column delay) / 2) ^ 2`.
+* `turning_a_square_packing_only_dims_it`: at any turn every disc passes
+  `sin(2 · turn)` times what it passes at an eighth of a turn.
+* `two_discs_with_one_axis_add_their_delays`: two plates with no gap and the
+  same axes are one plate.
 
 | Name                         | Meaning                                               |
 |------------------------------|-------------------------------------------------------|
@@ -235,5 +244,104 @@ theorem square_packing_on_the_diagonal_is_a_row_wave_times_a_column_wave
   rw [doubled, sin_pi_div_two]
   push_cast
   ring_nf
+
+/-! ## Turned packings and stacked plates -/
+
+/-- **A disc squeezed along the columns, on the diagonal.** Where the column
+push is the larger one, the disc is squeezed along the columns: its axis is a
+quarter turn further and its delay is `column_delay − row_delay`. The light it
+passes is then *minus* half of `1 − exp((column_delay − row_delay) · i)`. So
+the row-wave-times-column-wave form of the theorem above holds only for the
+discs whose row push is the larger. -/
+theorem disc_squeezed_along_the_columns_on_the_diagonal
+    (row_delay column_delay : ℝ) :
+    let passed_light :=
+      (PASS_THROUGH_WAVE_PLATE (π / 4 + π / 2) (column_delay - row_delay)
+        ((1, 0) : ComplexLight)).2
+    passed_light = -(1 / 2 : ℂ) *
+      (1 - Complex.exp (((column_delay - row_delay : ℝ) : ℂ) * Complex.I)) := by
+  unfold_named_pieces
+  rw [disc_on_horizontal_light]
+  have doubled : 2 * (π / 4 + π / 2) = π / 2 + π := by ring
+  rw [doubled, sin_add_pi, sin_pi_div_two]
+  push_cast
+  ring
+
+/-- **On the diagonal, the brightness of a disc depends only on the
+difference of its two pushes.** Whichever push is larger, the disc passes
+`sin((row_delay − column_delay) / 2) ^ 2` of the light. -/
+theorem disc_on_the_diagonal_passes_by_the_difference_of_its_pushes
+    (row_delay column_delay : ℝ) :
+    Complex.normSq (PASS_THROUGH_WAVE_PLATE (π / 4) (row_delay - column_delay)
+        ((1, 0) : ComplexLight)).2 = sin ((row_delay - column_delay) / 2) ^ 2
+    ∧ Complex.normSq (PASS_THROUGH_WAVE_PLATE (π / 4 + π / 2) (column_delay - row_delay)
+        ((1, 0) : ComplexLight)).2 = sin ((row_delay - column_delay) / 2) ^ 2 := by
+  have doubled : 2 * (π / 4) = π / 2 := by ring
+  have doubled_across : 2 * (π / 4 + π / 2) = π / 2 + π := by ring
+  have flipped : (column_delay - row_delay) / 2 = -((row_delay - column_delay) / 2) := by ring
+  constructor
+  · rw [disc_between_crossed_polarizers, doubled, sin_pi_div_two]
+    ring
+  · rw [disc_between_crossed_polarizers, doubled_across, sin_add_pi, sin_pi_div_two, flipped,
+      sin_neg]
+    ring
+
+/-- **Turning a square packing only dims it.** Turn the packing by `turn`
+against the polarizers. A disc squeezed along the rows, and a disc squeezed
+along the columns, each pass `sin(2 · turn)` times what they pass when the
+packing is turned an eighth of a turn. Every disc gets the same factor, so the
+picture on the screen is the same picture, dimmer. -/
+theorem turning_a_square_packing_only_dims_it
+    (turn delay : ℝ) :
+    (PASS_THROUGH_WAVE_PLATE turn delay ((1, 0) : ComplexLight)).2
+      = ((sin (2 * turn) : ℝ) : ℂ)
+        * (PASS_THROUGH_WAVE_PLATE (π / 4) delay ((1, 0) : ComplexLight)).2
+    ∧ (PASS_THROUGH_WAVE_PLATE (turn + π / 2) delay ((1, 0) : ComplexLight)).2
+      = ((sin (2 * turn) : ℝ) : ℂ)
+        * (PASS_THROUGH_WAVE_PLATE (π / 4 + π / 2) delay ((1, 0) : ComplexLight)).2 := by
+  have doubled : 2 * (π / 4) = π / 2 := by ring
+  have doubled_across : 2 * (π / 4 + π / 2) = π / 2 + π := by ring
+  have turned_across : 2 * (turn + π / 2) = 2 * turn + π := by ring
+  constructor
+  · rw [disc_on_horizontal_light, disc_on_horizontal_light, doubled, sin_pi_div_two]
+    push_cast
+    ring
+  · rw [disc_on_horizontal_light, disc_on_horizontal_light, doubled_across, turned_across,
+      sin_add_pi, sin_add_pi, sin_pi_div_two]
+    push_cast
+    ring
+
+/-- **Two discs with one axis, one behind the other, add their delays.** With
+no gap between two plates, a disc behind a disc with the same axis is one disc
+whose delay is the sum. So two square packings pressed together face to face,
+with their rows lined up, are one square packing: the delays are again a row
+part minus a column part. What a stack adds has to come from the gap between
+the plates, or from plates turned differently. -/
+theorem two_discs_with_one_axis_add_their_delays
+    (axis_angle first_delay second_delay : ℝ)
+    (light : ComplexLight) :
+    PASS_THROUGH_WAVE_PLATE axis_angle second_delay
+        (PASS_THROUGH_WAVE_PLATE axis_angle first_delay light)
+      = PASS_THROUGH_WAVE_PLATE axis_angle (first_delay + second_delay) light := by
+  have delays_add : Complex.exp (((first_delay + second_delay : ℝ) : ℂ) * Complex.I)
+      = Complex.exp ((first_delay : ℂ) * Complex.I)
+        * Complex.exp ((second_delay : ℂ) * Complex.I) := by
+    push_cast
+    rw [add_mul, Complex.exp_add]
+  have unit_circle : ((cos axis_angle : ℝ) : ℂ) ^ 2 + ((sin axis_angle : ℝ) : ℂ) ^ 2 = 1 := by
+    rw [← Complex.ofReal_pow, ← Complex.ofReal_pow, ← Complex.ofReal_add,
+      cos_sq_add_sin_sq, Complex.ofReal_one]
+  simp only [PASS_THROUGH_WAVE_PLATE, delays_add, Prod.ext_iff]
+  constructor
+  · linear_combination
+      ((light.1 * (cos axis_angle : ℂ) + light.2 * (sin axis_angle : ℂ)) * (cos axis_angle : ℂ)
+        - (-light.1 * (sin axis_angle : ℂ) + light.2 * (cos axis_angle : ℂ))
+          * Complex.exp ((first_delay : ℂ) * Complex.I)
+          * Complex.exp ((second_delay : ℂ) * Complex.I) * (sin axis_angle : ℂ)) * unit_circle
+  · linear_combination
+      ((light.1 * (cos axis_angle : ℂ) + light.2 * (sin axis_angle : ℂ)) * (sin axis_angle : ℂ)
+        + (-light.1 * (sin axis_angle : ℂ) + light.2 * (cos axis_angle : ℂ))
+          * Complex.exp ((first_delay : ℂ) * Complex.I)
+          * Complex.exp ((second_delay : ℂ) * Complex.I) * (cos axis_angle : ℂ)) * unit_circle
 
 end SquigglyLine

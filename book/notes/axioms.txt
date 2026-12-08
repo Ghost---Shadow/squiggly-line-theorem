@@ -177,7 +177,9 @@ SquigglyLine.disc_between_crossed_polarizers: Classical.choice, Quot.sound, prop
 SquigglyLine.disc_in_a_square_packing_is_squeezed_by_row_push_minus_column_push: Classical.choice, Quot.sound, propext
 SquigglyLine.disc_keeps_all_the_light: Classical.choice, Quot.sound, propext
 SquigglyLine.disc_on_horizontal_light: Classical.choice, Quot.sound, propext
+SquigglyLine.disc_on_the_diagonal_passes_by_the_difference_of_its_pushes: Classical.choice, Quot.sound, propext
 SquigglyLine.disc_pushed_equally_from_six_sides_is_not_squeezed: Classical.choice, Quot.sound, propext
+SquigglyLine.disc_squeezed_along_the_columns_on_the_diagonal: Classical.choice, Quot.sound, propext
 SquigglyLine.distance_between_data_points_is_by_pythagoras: Classical.choice, Quot.sound, propext
 SquigglyLine.distance_falls_at_rate_one_toward_the_nearest_point: Classical.choice, Quot.sound, propext
 SquigglyLine.distance_field_changes_at_most_by_the_distance_moved: Classical.choice, Quot.sound, propext
@@ -808,6 +810,7 @@ SquigglyLine.travel_is_at_most_residual_over_root_of_kernel_floor: Classical.cho
 SquigglyLine.travel_loss_does_not_read_one_input_at_a_time: Classical.choice, Quot.sound, propext
 SquigglyLine.travel_loss_equals_travel_squared: Classical.choice, Quot.sound, propext
 SquigglyLine.tube_is_where_the_field_is_less_than_radius: Classical.choice, Quot.sound, propext
+SquigglyLine.turning_a_square_packing_only_dims_it: Classical.choice, Quot.sound, propext
 SquigglyLine.turning_back_keeps_the_brightness: Classical.choice, Quot.sound, propext
 SquigglyLine.turning_keeps_the_brightness: Classical.choice, Quot.sound, propext
 SquigglyLine.turning_keeps_the_length: Classical.choice, Quot.sound, propext
@@ -816,6 +819,7 @@ SquigglyLine.turning_plate_makes_three_waves: Classical.choice, Quot.sound, prop
 SquigglyLine.two_contexts_get_the_same_summary_when_the_summary_is_too_short_in_bits: Classical.choice, Quot.sound, propext
 SquigglyLine.two_contexts_get_the_same_summary_when_there_are_too_few_summaries: Classical.choice, Quot.sound, propext
 SquigglyLine.two_crossings_hold_a_kink_between_them: Classical.choice, Quot.sound, propext
+SquigglyLine.two_discs_with_one_axis_add_their_delays: Classical.choice, Quot.sound, propext
 SquigglyLine.two_flat_scores_do_not_split_xor: Classical.choice, Quot.sound, propext
 SquigglyLine.two_layer_hill_exactly: Classical.choice, Quot.sound, propext
 SquigglyLine.two_outer_weights_as_product: Classical.choice, Quot.sound, propext

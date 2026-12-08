@@ -217,10 +217,43 @@ theorem square_packing_on_the_diagonal_is_a_row_wave_times_a_column_wave
       (1 - Complex.exp (row_delay * Complex.I) * Complex.exp (-(column_delay * Complex.I))) := by
 ```
 
-The plate is a clear copy of the light minus a mask that is a product of one
-list of phases down the rows and one along the columns. In the standard words:
-the mask has rank one. For a plate of 96 by 96 discs that is 192 numbers
-against the 9216 delays of the plate with one clamp per disc.
+Where the row push is the larger one, the plate is a clear copy of the light minus a mask
+that is a product of one list of phases down the rows and one along the columns. In the
+standard words: there the mask has rank one.
+
+**Correction (8 Dec 2026).** The first version of this page said that of the whole plate.
+That was wrong. Where the column push is the larger one, the disc is squeezed along the
+columns, and the light it passes has the opposite sign:
+
+    −1/2 × (1 − exp(i × (column_delay − row_delay)))
+
+(`disc_squeezed_along_the_columns_on_the_diagonal`, **proved**). So the whole plate is
+rank one only if every row push is above every column push, or the other way round. A
+trained plate mixes the two (its axis map in section 8 shows both), and is not a rank-one
+mask. What does hold for every disc is the brightness:
+
+### Theorem 8 (the brightness depends only on the difference of the two pushes). Proved.
+
+On the diagonal, a disc passes `sin((row_delay − column_delay) / 2)²` of the light,
+whichever push is larger (`disc_on_the_diagonal_passes_by_the_difference_of_its_pushes`).
+The plate still has only 192 numbers for 96 by 96 discs, against 9216 delays for the
+plate with one clamp per disc.
+
+### Theorem 9 (turning a square packing only dims it). Proved.
+
+Turn the packing by any angle `turn` against the polarizers. Every disc, squeezed along
+the rows or along the columns, passes `sin(2 × turn)` times what it passes at an eighth
+of a turn (`turning_a_square_packing_only_dims_it`). The picture on the screen is the
+same picture, dimmer. An eighth of a turn is the brightest, and no turn is dark
+(Theorem 6 is the case `turn = 0`).
+
+### Theorem 10 (two discs with one axis add their delays). Proved.
+
+With no gap between two plates, a disc behind a disc with the same axis is one disc whose
+delay is the sum (`two_discs_with_one_axis_add_their_delays`). So two square packings
+pressed face to face with their rows lined up, both squeezed the same way, are one square
+packing. Whatever a stack adds has to come from the gap between the plates, where the
+light spreads, or from plates turned differently.
 
 ## 7. An example you can do by hand
 
@@ -292,8 +325,7 @@ One plate of discs is used, a single layer, as in the printed plate of chapter 1
 | Honeycomb | 150 | 0.147 | 0.001 |
 
 - **Along the polarizers nothing happens**, as Theorem 6 says: no light, no gradient, chance.
-- **Turned an eighth of a turn, 192 wall pushes read the digits at 0.54.** That is the
-  rank-one mask of Theorem 7. It is far below the plates that set every disc (0.34 below
+- **Turned an eighth of a turn, 192 wall pushes read the digits at 0.54.** It is far below the plates that set every disc (0.34 below
   the printed plate), and far above chance.
 - **The honeycomb is worse, not better.** I predicted the opposite. Its trained plate is
   below: the delay and the axis change slowly across the plate, and most axes lie along
@@ -326,7 +358,9 @@ One plate of discs is used, a single layer, as in the printed plate of chapter 1
 - In a square packing the force chains are the rows and columns, a disc feels
   row push minus column push, and its axis lies along the rows or columns.
 - So a square packing along the polarizers is dark, and turned an eighth of a
-  turn it is a rank-one phase mask: no checkerboard, 192 numbers for 96 by 96.
+  turn each disc passes `sin²` of half the difference of its two pushes: no checkerboard
+  of delays, 192 numbers for 96 by 96. (It is a rank-one mask only where the row pushes
+  are all the larger ones.)
 - Even pressure on a honeycomb shows nothing. Only uneven pushes are seen.
 - Trained on the digits through 192 wall pushes, the turned square packing scores 0.54
   against 0.88 for the printed plate; aligned it is dark; the honeycomb scores 0.15.
