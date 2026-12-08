@@ -343,6 +343,48 @@ One plate of discs is used, a single layer, as in the printed plate of chapter 1
 
 ![What the screen shows for four digits](../../figures/packed-discs-trained-screen.png)
 
+### Turned, with a random film, and stacked
+
+**Measured** in [`packed_discs_turns_and_stacks.ipynb`](../../../experiments/optics/packed_discs_turns_and_stacks.ipynb),
+with the predictions written first
+([`PREDICTIONS-packed-discs-turns-and-stacks.md`](../../../experiments/optics/PREDICTIONS-packed-discs-turns-and-stacks.md));
+five of eight hold. The author cut the seeds during the run, so the three-plate stacks
+rest on **one seed** each.
+
+![The stack: plates of discs one after another with a gap between them](../../figures/packed-discs-diagram-stack.png)
+
+![Test accuracy of every wall-pressed plate and stack](../../figures/packed-discs-stacks-accuracy.png)
+
+| Plate | Trained numbers | Test accuracy (higher is better) | Seeds |
+|---|---|---|---|
+| One square plate, turned 45 degrees | 192 | 0.539 | 3 |
+| Two square plates | 384 | 0.806 | 2 |
+| Three square plates | 576 | 0.891 | 1 |
+| Three square plates, each at a random turn | 576 | 0.889 | 1 |
+| One square plate, random polarizer film | 192 | 0.523 | 3 |
+| One honeycomb plate, turned 45 degrees | 150 | 0.179 | 3 |
+| Three honeycomb plates | 450 | 0.189 | 1 |
+| One honeycomb plate, random polarizer film | 150 | 0.187 | 3 |
+| One printed plate | 9216 | 0.879 | 3 |
+| Three printed plates (`pol_stack3`) | 27648 | 0.975 | 3 |
+
+- **Stacking is what works.** Two square plates reach 0.81 and three reach 0.89, level
+  with one printed plate, from 576 wall pushes against 9216 printed angles. I predicted
+  the stack would stay at least 0.05 below the printed plate; that was wrong. Theorem 10
+  says the gain cannot come from the plates alone, so it comes from the gap between them.
+- **Like for like, the printed plates are still ahead:** three printed plates score 0.975.
+- **The turn only dims** (Theorem 9): 0.56 at 11.25, 22.5 and 33.75 degrees, and the
+  light on the screen follows `sin(2 × turn)²` to within 4%. Random turns in a stack
+  change nothing measurable (0.889 against 0.891).
+
+![Accuracy and light against the turn of the packing](../../figures/packed-discs-turns-accuracy.png)
+
+- **A random polarizer film** lights the aligned square packing (0.52) but does not beat
+  simply turning it (0.54).
+- **The honeycomb stays near 0.18** whatever is done to it: turned, filmed or stacked.
+  Why is **open**; the reading above (its pushes spread, so it sets only smooth patterns)
+  is still not tested.
+
 **Run it yourself.**
 
     python -m jupyter nbconvert --to notebook --execute --inplace experiments/optics/packed_discs.ipynb
@@ -383,6 +425,8 @@ what accuracy you expect before the run.
 - Even pressure on a honeycomb shows nothing. Only uneven pushes are seen.
 - Trained on the digits through 192 wall pushes, the turned square packing scores 0.54
   against 0.88 for the printed plate; aligned it is dark; the honeycomb scores 0.15.
+- Three square plates with gaps between them score 0.89 from 576 wall pushes (one seed),
+  level with one printed plate. Three printed plates score 0.975.
 
 ## Bibliography
 
