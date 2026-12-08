@@ -91,3 +91,10 @@ keeps the line from getting squigglier than the data pays for. (**argued**)
   later layers that are not linear. Nothing here covers that. **open**
 - **Dropout as an average of many thinned networks.** A different account of
   the same habit (**recalled**: Srivastava et al. 2014). Not treated.
+
+## Audit of the connection (8 Dec 2026)
+
+**Tools only.** The Lean statements of this page are about the other idea in a simplified model,
+and none of them has a slope limit, a nearest distance, a squeeze or the travel in it. The page
+shares methods with the book and is not evidence for the squiggly line conjecture. See
+[the audit](../../connections/README.md).

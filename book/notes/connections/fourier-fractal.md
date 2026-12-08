@@ -66,3 +66,8 @@ The fractal regime is a whole range of (r, s) values, not a knife-edge.
 - "Fourier series" does not imply fractal.
 - Σ amplitude[i] · sin(frequency[i] · x + phase[i]) can be a fractal, for example the Weierstrass function.
 - The same form also produces smooth curves, square waves, and divergent sums, depending on the amplitudes and frequencies.
+
+## Audit of the connection (8 Dec 2026)
+
+**Analogy.** This page is prose only: no Lean statement and no notebook. It is not counted as
+evidence. See [the audit](README.md).

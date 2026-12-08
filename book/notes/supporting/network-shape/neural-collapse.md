@@ -83,3 +83,10 @@ makes that distance as large as it can be for every pair at once.
   full compression looks like, not that training reaches it. **open**
 - **The classifier's weights.** The reports also say the last layer's weights
   line up with the class points. Not addressed. **open**
+
+## Audit of the connection (8 Dec 2026)
+
+**Tools only.** The Lean statements of this page are about the other idea in a simplified model,
+and none of them has a slope limit, a nearest distance, a squeeze or the travel in it. The page
+shares methods with the book and is not evidence for the squiggly line conjecture. See
+[the audit](../../connections/README.md).

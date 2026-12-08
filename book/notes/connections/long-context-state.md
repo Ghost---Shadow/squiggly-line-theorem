@@ -291,3 +291,10 @@ depends on.
 - No numerical experiment on a real model was done. The only direct computation is the check of the
   E2 example and the reach formula on small cases.
 - The proofs use only `exp`, `log`, sums, counting and induction; no bound on floating-point error.
+
+## Audit of the connection (8 Dec 2026)
+
+**Tools only.** The Lean statements of this page are about the other idea in a simplified model,
+and none of them has a slope limit, a nearest distance, a squeeze or the travel in it. The page
+shares methods with the book and is not evidence for the squiggly line conjecture. See
+[the audit](README.md).

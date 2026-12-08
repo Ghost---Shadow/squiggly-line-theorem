@@ -131,3 +131,10 @@ content (`book/notes/supporting/new-inputs/`).
 - **How large the margin of real data is** after a network's lift. **open**
 - **A bound on test error from the margin.** Known (**recalled**: Vapnik),
   not formalised.
+
+## Audit of the connection (8 Dec 2026)
+
+**Tools only.** The Lean statements of this page are about the other idea in a simplified model,
+and none of them has a slope limit, a nearest distance, a squeeze or the travel in it. The page
+shares methods with the book and is not evidence for the squiggly line conjecture. See
+[the audit](../../connections/README.md).

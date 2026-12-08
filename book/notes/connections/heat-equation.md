@@ -1,5 +1,11 @@
 # Heat and the squiggly line
 
+**Note, 8 Dec 2026:** this page says below that none of it is in Lean. That is out of date:
+[`HeatEquation.lean`](../../../lean/SquigglyLine/Connections/HeatEquation.lean) and
+[`HeatSandwich.lean`](../../../lean/SquigglyLine/Connections/HeatSandwich.lean) exist
+(`sandwich_after_heat`, `heat_keeps_a_slope_limit`). The lines "Lean: not yet" under each
+statement have not been checked one by one against those files.
+
 Written on 2 Dec 2026, as step 1 ("Plain English") of section J of
 [the proposal of 1 Dec 2026](../../proposals/proposal-20261201.md). The items are under
 "The heat equation (section J)" in [PROGRESS.md](../../../PROGRESS.md).

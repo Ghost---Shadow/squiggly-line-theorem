@@ -79,3 +79,10 @@ the fewest coops that can work is one for each colour.
   may be as good as merged, which the count does not see. **open**
 - **That training compresses.** Nothing here says gradient descent moves a
   network towards the lower wall. That is the disputed part. **open**
+
+## Audit of the connection (8 Dec 2026)
+
+**Tools only.** The Lean statements of this page are about the other idea in a simplified model,
+and none of them has a slope limit, a nearest distance, a squeeze or the travel in it. The page
+shares methods with the book and is not evidence for the squiggly line conjecture. See
+[the audit](../../connections/README.md).

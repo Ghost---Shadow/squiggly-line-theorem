@@ -169,3 +169,10 @@ right.
   are the evicted ones, at one layer; through several layers it is **open**.
 - **Other masks.** Only the mask "token `i` reads tokens `0..i`" is covered. A mask that lets a
   token read a later one (as in a model that reads a prefix both ways) is not causal.
+
+## Audit of the connection (8 Dec 2026)
+
+**Tools only.** The Lean statements of this page are about the other idea in a simplified model,
+and none of them has a slope limit, a nearest distance, a squeeze or the travel in it. The page
+shares methods with the book and is not evidence for the squiggly line conjecture. See
+[the audit](README.md).
