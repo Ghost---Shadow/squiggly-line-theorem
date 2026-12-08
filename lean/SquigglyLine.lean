@@ -121,6 +121,7 @@ In `SquigglyLine/Supporting/NetworkShape/`.
 | File                     | Contents                                                            |
 |--------------------------|---------------------------------------------------------------------|
 | `DepthSeparation`        | one hidden layer needs `2^(L+1) - 1` units to follow `L + 1` tent layers, and no fewer will do |
+| `WaveAgainstRamps`       | one hidden layer needs a unit per half wave to follow a sine that is set by two numbers |
 | `UniversalApproximation` | `2n` ReLU units in one layer are within `2K / n` of `f`             |
 | `Capacity`               | storing arbitrary labels costs a parameter, or a bit, for each      |
 | `SkipAndNorm`            | a skip is a bypass (never dims); a norm is an amplifier             |
@@ -246,6 +247,7 @@ import SquigglyLine.Supporting.NewInputs.Neighbours
 import SquigglyLine.Supporting.NewInputs.Mixing
 -- 3. Supporting material: the shape of a network
 import SquigglyLine.Supporting.NetworkShape.DepthSeparation
+import SquigglyLine.Supporting.NetworkShape.WaveAgainstRamps
 import SquigglyLine.Supporting.NetworkShape.UniversalApproximation
 import SquigglyLine.Supporting.NetworkShape.Capacity
 import SquigglyLine.Supporting.NetworkShape.SkipAndNorm

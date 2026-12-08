@@ -3,7 +3,7 @@
 This page is written by `python scripts/find_theorem.py index --write`. Do not edit it by
 hand. `python scripts/find_theorem.py index --check` fails when it is out of date.
 
-It lists 890 theorems and 295 definitions of the Lean library.
+It lists 892 theorems and 296 definitions of the Lean library.
 
 ## How to look something up
 
@@ -190,6 +190,7 @@ its doc comment says first, and the file (under `lean/SquigglyLine/`).
 - `GET_UNCAPPED_CLASS_ROBUST_BOUND`: The uncapped robust bound for the class. `Connections/HeatSandwich.lean`
 - `GET_UNCOVERED_SET`: The part of the space that the tube of radius `radius` around the set ... `Theorem/Coverage.lean`
 - `GET_VERTICAL_ERROR`: The vertical distance `|label - model(input)|` from a data point to ... `Theorem/Defs.lean`
+- `GET_WAVE_CHECKPOINT`: The input where the wave reaches its `i`-th trough (even `i`) or ... `Supporting/NetworkShape/WaveAgainstRamps.lean`
 - `GET_WAVE_ROBUST_BOUND`: The two-part bound for one wave. `Connections/HeatSandwich.lean`
 - `GET_WAVE_SUM`: The sum of the first `wave_count` waves, as a function of the input. `Connections/FourierSeries.lean`
 - `GET_WAVE_SUM_BOUND_SLOPE`: The slope in time of the two-part bound of a sum of waves. `Connections/HeatSandwich.lean`
@@ -1220,6 +1221,11 @@ write the name.
 - `plate_acts_the_same_forwards_and_backwards`: A plate acts the same way forwards and backwards. (ch 30)
 - `gradient_comes_back_through_the_same_plates`: The gradient comes back through the same plates. (ch 30)
 - `bypass_plates_blow_up`: Plates with a bypass blow up. (ch 30)
+
+#### [WaveAgainstRamps.lean](../../lean/SquigglyLine/Supporting/NetworkShape/WaveAgainstRamps.lean): One wave against a layer of ramps: three numbers against one unit per half
+
+- `wave_is_low_then_high_at_its_checkpoints`: The wave is low, then high, at its checkpoints.
+- `layer_of_ramps_following_a_wave_needs_a_unit_per_half_wave`: A layer of ramps that follows a wave needs a unit per half wave.
 
 ### Supporting/NewInputs
 

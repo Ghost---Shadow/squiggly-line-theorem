@@ -374,6 +374,7 @@ SquigglyLine.larger_rate_leaves_a_smaller_share: Classical.choice, Quot.sound, p
 SquigglyLine.larger_score_has_larger_share: Classical.choice, Quot.sound, propext
 SquigglyLine.lasso_sets_a_weak_direction_to_zero: Classical.choice, Quot.sound, propext
 SquigglyLine.lasso_shortens_a_strong_direction_by_the_penalty: Classical.choice, Quot.sound, propext
+SquigglyLine.layer_of_ramps_following_a_wave_needs_a_unit_per_half_wave: Classical.choice, Quot.sound, propext
 SquigglyLine.layer_slope_is_at_most_weight_size: Classical.choice, Quot.sound, propext
 SquigglyLine.leaky_relu_always_rises: Classical.choice, Quot.sound, propext
 SquigglyLine.leaky_relu_slope_is_at_least_its_leak: Classical.choice, Quot.sound, propext
@@ -860,6 +861,7 @@ SquigglyLine.wave_bound_has_the_slope_in_time: Classical.choice, Quot.sound, pro
 SquigglyLine.wave_bound_is_flat_when_the_tolerance_is_the_wavelength_over_two_pi: Classical.choice, Quot.sound, propext
 SquigglyLine.wave_bound_is_the_amplitude_plus_a_multiple_of_the_fade: Classical.choice, Quot.sound, propext
 SquigglyLine.wave_bound_rises_when_the_tolerance_is_short: Classical.choice, Quot.sound, propext
+SquigglyLine.wave_is_low_then_high_at_its_checkpoints: Classical.choice, Quot.sound, propext
 SquigglyLine.wave_keeps_its_direction: Classical.choice, Quot.sound, propext
 SquigglyLine.wave_of_the_series_is_at_most_its_amplitude: Classical.choice, Quot.sound, propext
 SquigglyLine.wave_slope_is_at_most_size_times_frequency: Classical.choice, Quot.sound, propext
