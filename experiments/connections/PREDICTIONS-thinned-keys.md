@@ -54,3 +54,18 @@ number of scores computed (`queries × kept keys`).
 - Graph: change and bound against the factor (N2, N3, N6), logarithmic axes.
 - Graph: change and bound against `m` (N4).
 - Graph: slow head against slow head plus fast channel (N5).
+
+## Verdict (8 Dec 2026, from `results/thinned_keys.json`)
+
+- **N1 holds.** Largest difference `4.4e-16` in all eight settings.
+- **N2 holds.** No draw above the bound; the nearest was 0.076 below it (factor 2).
+- **N3 holds.** Median change / bound at factor 4: 0.00009 (smooth), 0.0012 (random).
+- **N4 fails on its first half.** The median bound was 0.156, 0.243, 0.289, 0.312 at
+  `m` = 1, 2, 4, 8: a spread of 100%, not under 30%. The prediction was wrong, not the
+  theorem: with factor `2m` the spacing is `(2m - 1) / 2`, so `L × spacing` is
+  `L × (1 - 1/(2m))`, which rises from `L / 2` towards `L`. The second half holds: the
+  median change at `m = 8` was 1.35 times the one at `m = 1`.
+- **N5 holds.** 0.0154 against 0.00030, a ratio of 52. The file did not say what query
+  frequency the added channel has; the notebook drew it from `[0, π / 64]`, and with
+  `π / 2` the ratio was 53.
+- **N6 holds.** 0.0000094, 0.000047, 0.00020, 0.00086, 0.0066: no step falls.

@@ -1,19 +1,19 @@
 # A continuous Q, K and V: thinning the keys
 
 **Proofs:** [`ThinnedKeys.lean`](../../../lean/SquigglyLine/Connections/ThinnedKeys.lean), [`EggCartonTransformer.lean`](../../../lean/SquigglyLine/Networks/EggCartonTransformer.lean), [`LongContextBounds.lean`](../../../lean/SquigglyLine/Connections/LongContextBounds.lean).
-**Experiments:** predictions in [`PREDICTIONS-thinned-keys.md`](../../../experiments/connections/PREDICTIONS-thinned-keys.md), written before the notebook; the notebook is being run and nothing on this page is measured yet.
+**Experiments:** [`thinned_keys.ipynb`](../../../experiments/connections/thinned_keys.ipynb), with the predictions written before it existed in [`PREDICTIONS-thinned-keys.md`](../../../experiments/connections/PREDICTIONS-thinned-keys.md).
 
 > With sinusoidal positions, `Q` and `K` are continuous functions of the position, so the
 > score `Q @ K.T` can be read at any positions, not only at the whole numbers. The keys can
 > then be thinned: moved to fewer kept positions and merged there. Merging is exact. Moving
 > costs at most a known amount, which is small only for the slow waves.
 
-**How to read this page.** It is a short course in seven sections. Section 1 states the
+**How to read this page.** It is a short course in eight sections. Section 1 states the
 idea, which is the author's (8 Dec 2026). Section 2 fixes the notation, with the standard
 names `Q`, `K`, `V`. Section 3 gives the head as PyTorch pseudocode. Sections 4 to 6 are
 the theorems, one at a time: the statement in plain words and in Lean, the idea of the
-proof, and an example by hand. Section 7 says what it means for long contexts and what is
-not shown.
+proof, and an example by hand. Section 7 is what was measured. Section 8 says what it means for long contexts and
+what is not shown.
 
 **Prerequisites.** [Chapter 60](../../60-the-egg-carton-transformer.md) (the score as a
 surface), chapter 36 (the softmax average) and chapter 59 (a repeated token).
@@ -109,6 +109,8 @@ def thin(key_positions, V, factor):
 ```
 
 ## 4. Merging is exact
+
+![Diagram, a schematic drawn by the notebook, not a measurement: sixteen keys on a line in four runs of four, an arrow from each key to the kept position of its run, and one merged key for each run with its score plus log 4.](../../figures/thinned-keys-diagram-move-and-merge.png)
 
 ### Theorem 1 (keys at one position merge into one)
 
@@ -227,6 +229,8 @@ so `L` is at least `π = 3.14`. For pairs the bound is `exp(3.14) - 1 = 22` time
 range: it says nothing. A fast channel tells neighbours apart, and thinning puts
 neighbours in one place.
 
+![Diagram, an illustration drawn by the notebook from one head: the scores of one query along the keys for a slow head and for the same head with a fast channel added, with the kept positions marked.](../../figures/thinned-keys-diagram-slow-and-fast.png)
+
 > **Key takeaway.** Thinning is cheap exactly for the channels that are slow compared with the spacing: the price is set by `L × spacing`.
 
 ## 6. Thinning as the context grows
@@ -241,6 +245,13 @@ times as sparse, costs the same number of scores as before and has the same boun
 given up is resolution: two tokens closer than the spacing can no longer be told apart by
 position.
 
+**Remark 5 (runs of keys).** When the keys are bucketed in runs of `factor`, the farthest
+move is `(factor - 1) / 2`, which is not exactly proportional to the factor: 0.5, 1.5, 3.5,
+7.5 for factors 2, 4, 8, 16. So with the frequencies divided by `m` and the factor
+`2 × m`, `L × spacing` is `L × (1 - 1/(2m))`: it rises from half of `L` towards `L` and
+stays below it. The bound is not constant; it has a ceiling. The first prediction for this
+missed that and failed (Section 7).
+
 **Dropping the fast channels.** A channel of amplitude `a` changes every score by at most
 `a` when it is removed. So by Lemma 2, removing channels of total amplitude `a` moves the
 output by at most `(exp(2 a) - 1)` times the range. Thinning by a factor needs the channels
@@ -248,7 +259,44 @@ faster than the new spacing removed or stretched first, or they wrap round: on p
 `spacing` apart, a frequency and that frequency plus `2π / spacing` are the same (chapter
 60 measured this failure on whole numbers).
 
-## 7. What it means, and what is not shown
+## 7. What was measured
+
+[`thinned_keys.ipynb`](../../../experiments/connections/thinned_keys.ipynb). One head of 8
+slow channels (waves at least 64 positions long, amplitudes adding to 2), 256 keys, 64
+queries, values in `[0, 1]`, 200 draws. The **change** is the largest difference between
+the full output and the thinned output over the queries. All **measured**.
+
+| factor | scores computed | bound (median) | change, smooth `V` | change, random `V` |
+|---|---|---|---|---|
+| 2 | 8192 | 0.16 | 0.0000094 | 0.00030 |
+| 4 | 4096 | 0.54 | 0.000047 | 0.00065 |
+| 8 | 2048 | 1.8 | 0.00020 | 0.0015 |
+| 16 | 1024 | 7.8 | 0.00086 | 0.0028 |
+| 32 | 512 | 88 | 0.0066 | 0.0052 |
+
+The full head computes 16384 scores.
+
+![Graph of measured numbers on logarithmic axes against the thinning factor: the median of the largest change and the mean change over the queries, for smooth and for random values, and the median bound.](../../figures/thinned-keys-change-and-bound.png)
+
+- **Merging was exact** (Theorem 1): the largest difference was `4.4e-16`. This checks the
+  code, since the statement is proved.
+- **The bound held in every draw** (Theorem 3), and it was very loose: at factor 4 the
+  change was 0.00009 of the bound for smooth values and 0.001 for random values. At
+  factor 32, with 32 times fewer scores, the output moved by less than 1% of the range.
+- **A fast channel breaks it.** One added channel of frequency `π / 2` and amplitude 2
+  made the change at factor 2 about 52 times larger (0.015 against 0.0003).
+
+  ![Graph of measured numbers: the change at factor 2 for the slow head and for the slow head with one fast channel added.](../../figures/thinned-keys-fast-channel.png)
+
+- **Stretch and thin together: one prediction failed.** With `256 × m` keys, frequencies
+  divided by `m` and factor `2 × m`, the number of scores stayed at 8192 and the change
+  stayed nearly flat (1.35 times larger at `m = 8` than at `m = 1`). But the bound was
+  predicted to stay within 30% and it doubled, from 0.16 to 0.31. The cause is Remark 5:
+  the prediction took the spacing as proportional to the factor.
+
+  ![Graph of measured numbers against the stretch m: the median of the largest change, the mean change over the queries and the median bound.](../../figures/thinned-keys-stretch-and-thin.png)
+
+## 8. What it means, and what is not shown
 
 **What it says about the idea.** The idea holds in this form: with `Q` and `K` continuous in
 the position, the keys can be thinned on the fly; merging is free and moving has a price
@@ -267,8 +315,12 @@ buys length at the cost of resolution.
 - **A fully continuous attention,** with an integral over `j` in place of the sum
   (**recalled**: Martins and others).
 - **Training.** Whether a head trained with thinned keys learns as well is not tested.
-- **How loose the bound is.** `exp(2 L × spacing) - 1` is a worst case. The real change
-  is to be measured.
+- **Why the bound is so loose.** The measured change was a hundred to ten thousand times
+  below it. The bound takes every key to move the far way and every score to change the
+  same way; a tighter statement, which would use that the moves inside a run cancel, is
+  not proved.
+- **A head with content, and a trained head.** The measurements are for random heads that
+  read positions only.
 
 ## Key takeaways
 
