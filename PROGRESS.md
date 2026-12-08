@@ -133,7 +133,7 @@ The two open "discs that touch" items of the second priority above are items 2 a
 - [x] K2: plain English, then Lean: nearly the same kernel gives nearly the same curve at new inputs (the two-term bound)
 - [ ] K3: a notebook, kernel agreement against curve distance through the threshold, the models matched by rank (after R2), and the prediction has a verdict
 - [ ] K4: a section of chapter 42, "The same kernel draws the same squiggly line"
-- [ ] K5: the connections audit (proved, measured or analogy) in `book/notes/connections/README.md`, and each analogy marked on its page
+- [x] K5: the connections audit (proved, measured or analogy) in `book/notes/connections/README.md`, and each analogy marked on its page
 - [x] "Cheng" corrected to "Cheung" in `same-kernel.md` and chapter 42
 
 ### A loss that measures travel
