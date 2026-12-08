@@ -43,7 +43,7 @@ chapter lacks any of the four is also an item.
 <!-- burndown:start -->
 ![Burn-down chart: items still to do against the date, with the straight line to zero](book/notes/burndown.svg)
 
-**ETA 2027-01-19.** 312.0 items are left. The pace so far is 52 items per working day (259 items ticked on 5 working days), and the project is worked on 1 day a week, so that is 6.0 more working days. That is a short history, and the items are not of equal size, so treat it as a guess, not a promise. 6 more items were ticked in overtime, outside the working day. They lower the items left and are not counted in the pace. As of 2026-12-08. The blue line is read from git (every commit that changed this list); the dashed line is the straight line to zero at that pace. When items are added to the list the blue line goes up; such a step is not counted in the pace.
+**ETA 2027-01-19.** 311.0 items are left. The pace so far is 52 items per working day (260 items ticked on 5 working days), and the project is worked on 1 day a week, so that is 6.0 more working days. That is a short history, and the items are not of equal size, so treat it as a guess, not a promise. 6 more items were ticked in overtime, outside the working day. They lower the items left and are not counted in the pace. As of 2026-12-08. The blue line is read from git (every commit that changed this list); the dashed line is the straight line to zero at that pace. When items are added to the list the blue line goes up; such a step is not counted in the pace.
 <!-- burndown:end -->
 
 ## First priority since 2 Dec 2026: the egg carton model
@@ -101,7 +101,7 @@ checks it. A notebook item is done when it runs and its prediction has a verdict
 - [x] E2, Lean: steeper, no better and closer for the score surface, under the hypotheses it meets
 - [x] E2, Lean: tied (rotary) phases, the statement that survives or a counterexample (all three survive, through the one-input theorem in the gap; the rotary score reaches its band within a quarter wave)
 - [x] E3: a notebook, "look g positions back" with squeezed position frequencies, and the prediction has a verdict (P1 to P5 and P7a hold; P6 and P7b fail)
-- [ ] E4: a place in the book (a chapter, or a section of chapter 54)
+- [x] E4: a place in the book (two sections of chapter 50)
 
 ### The hyperdimensional egg carton (Priority 2)
 
