@@ -1,0 +1,272 @@
+# Rubber discs packed in a frame: the pressure comes from the walls
+
+**Proofs:** [`PackedDiscs.lean`](../../../lean/SquigglyLine/Networks/PackedDiscs.lean), on top of [`RubberDisc.lean`](../../../lean/SquigglyLine/Networks/RubberDisc.lean).
+**Experiments:** `experiments/optics/packed_discs.ipynb` (predictions in `experiments/optics/PREDICTIONS-packed-discs.md`).
+
+> You cannot squeeze one disc in the middle of a plate. You can only push the
+> walls. The push travels through the contacts between the discs, and each
+> disc's squeeze is whatever the packing makes of it. So the trainable numbers
+> are the pushes on the walls, a few hundred, not two per disc.
+
+**How to read this page.** Section 1 is the idea. Section 2 fixes the notation.
+Section 3 is the model as PyTorch pseudocode. Sections 4 to 6 are the facts
+that can be worked out by hand, each in plain words and in Lean. Section 7 is
+an example to do by hand. Section 8 says what is measured, and section 9 what
+is not shown.
+
+**Prerequisites.** [How one disc works](rubber-disc-plate.md): a squeezed disc
+is a wave plate with an axis (the direction of the squeeze) and a delay (how
+hard).
+
+**Markers.** Each claim is marked **proved** (in Lean), **measured** (in the
+notebook), **recalled** (from the literature, not checked here) or **open**.
+
+## 1. The idea
+
+The plates trained in chapter 12 give every disc its own direction and its own
+force, as if each disc had its own clamp. That cannot be built (the author's
+correction, 3 Dec 2026). In a plate that can be built, the discs sit packed in
+a frame. Two walls of the frame are fixed. The other two are rows of small
+pistons, one per disc at the wall, and each piston can be pushed with its own
+force. Those pushes are the settings.
+
+The squiggly line of the book is the curve a model draws through its settings.
+Here the settings are the wall pushes, and the question is the book's usual
+one: which patterns of squeeze can those few numbers reach, and which are out
+of reach whatever the walls do.
+
+## 2. Setting and notation
+
+- **Disc.** All discs have the same size. A disc touches its neighbours and
+  perhaps a wall. Each touching point is a **contact**.
+- **Push.** `push[c]` is the force at contact `c`, positive when it presses.
+  **Recalled:** a smooth (frictionless) contact pushes along the line between
+  the two centres.
+- **Direction.** `direction[c]` is the angle of contact `c` seen from the
+  centre of the disc, from the row direction.
+- **Squeeze.** Two numbers per disc:
+
+      squeeze_rows     = sum(push[c] * cos(2 * direction[c]))
+      squeeze_diagonal = sum(push[c] * sin(2 * direction[c]))
+
+  **Recalled:** the average stress in a disc is the sum over its contacts of
+  `push × direction ⊗ direction`, divided by the area (the Love-Weber formula
+  of granular mechanics). The two numbers above are the part of that stress
+  that is not the same in all directions. The angle is doubled because a push
+  from the left and a push from the right squeeze the disc the same way.
+- **Axis and delay.** The axis of the disc is half the angle of the point
+  `(squeeze_rows, squeeze_diagonal)`, and the delay is `gain` times its
+  length. **Recalled:** the delay is in proportion to the difference of the
+  two principal stresses (the stress-optic law). `gain` is not known for a
+  real rubber.
+- **Assumed.** One disc is one uniform wave plate, as on the page for one
+  disc. Contacts are linear springs that stay closed (the frame is pressed
+  hard enough first). A contact cannot pull; the notebook counts the contacts
+  where the model says it would.
+
+## 3. The model, as PyTorch pseudocode
+
+Every disc is still, so the forces on it add to zero. With linear springs that
+is one linear system. Its answer is linear in the wall pushes, so it is solved
+once and kept as a matrix.
+
+```python
+class PackedDiscPlate(nn.Module):
+    def __init__(self, packing):                    # "square" or "honeycomb"
+        centres, contacts, pistons = build_packing(packing)
+        stiffness = assemble_springs(centres, contacts)       # (2 * discs, 2 * discs)
+        # one column per piston: the contact pushes when that piston pushes with force 1
+        self.push_per_piston = contact_pushes(stiffness, contacts, pistons)   # (contacts, pistons)
+        self.to_rows = cos_two_directions(contacts)           # (discs, contacts)
+        self.to_diagonal = sin_two_directions(contacts)       # (discs, contacts)
+        self.raw_wall_push = nn.Parameter(torch.zeros(len(pistons)))          # the settings
+
+    def forward(self, light):
+        wall_push = F.softplus(self.raw_wall_push)            # a wall can only push
+        push = self.push_per_piston @ wall_push               # every contact, linear in the walls
+        squeeze_rows = self.to_rows @ push
+        squeeze_diagonal = self.to_diagonal @ push
+        axis_angle = 0.5 * torch.atan2(squeeze_diagonal, squeeze_rows)
+        delay = torch.sqrt(squeeze_rows ** 2 + squeeze_diagonal ** 2)   # gain folded into the pushes
+        return apply_wave_plate(light, axis_angle, delay)     # discs.py
+```
+
+Only the last two lines are not linear in the settings.
+
+## 4. A straight row is its own force chain
+
+### Theorem 1 (every contact in a pushed row carries the push). Proved.
+
+In a straight row of smooth discs, pushed at one end by a piston and held at
+the other by a fixed wall, every contact carries the piston's push.
+
+**Idea of the proof.** A disc in the row has two contacts in the row direction,
+one each side. It is still, so the two pushes are equal. Go along the row from
+the piston: each contact equals the one before.
+
+```lean
+theorem every_contact_in_a_pushed_row_carries_the_push
+    (push : ℕ → ℝ)
+    (wall_push : ℝ)
+    (number_of_discs : ℕ)
+    (wall_is_first : push 0 = wall_push)
+    (each_disc_is_still : ∀ disc < number_of_discs, push (disc + 1) = push disc) :
+    ∀ contact ≤ number_of_discs, push contact = wall_push := by
+```
+
+So in a square packing (straight rows and straight columns) the force chains
+are the rows and the columns themselves. A push on one piston loads one line of
+discs and no other.
+
+## 5. What a disc feels
+
+### Theorem 2 (row push minus column push). Proved.
+
+A disc in a square packing has four contacts. Left and right carry the row
+push, below and above the column push. Then `squeeze_rows = 2 × (row push −
+column push)` and `squeeze_diagonal = 0`.
+
+```lean
+theorem disc_in_a_square_packing_is_squeezed_by_row_push_minus_column_push
+    (row_push column_push : ℝ) :
+    SQUEEZE_ALONG_THE_ROWS Finset.univ
+        ![row_push, row_push, column_push, column_push]
+        ![0, π, π / 2, π / 2 + π]
+      = 2 * (row_push - column_push)
+    ∧ SQUEEZE_ALONG_THE_DIAGONAL Finset.univ
+        ![row_push, row_push, column_push, column_push]
+        ![0, π, π / 2, π / 2 + π]
+      = 0 := by
+```
+
+Two things follow. The axis of every disc lies along the rows or along the
+columns, never in between. And a disc pressed equally from both sides is not
+squeezed at all.
+
+### Theorem 3 (equal pushes from six sides do nothing). Proved.
+
+In a honeycomb packing a disc has six neighbours, a sixth of a turn apart.
+With the same push from all six, both squeeze numbers are zero, whichever way
+the packing is turned.
+
+```lean
+theorem disc_pushed_equally_from_six_sides_is_not_squeezed
+    (same_push first_direction : ℝ) :
+    SQUEEZE_ALONG_THE_ROWS (Finset.range 6)
+        (fun _ => same_push) (fun neighbour => first_direction + neighbour * (π / 3)) = 0
+    ∧ SQUEEZE_ALONG_THE_DIAGONAL (Finset.range 6)
+        (fun _ => same_push) (fun neighbour => first_direction + neighbour * (π / 3)) = 0 := by
+```
+
+**Idea of the proof.** The doubled angles are a third of a turn apart, and
+three waves a third of a turn apart add to zero.
+
+So even pressure shows nothing between crossed polarizers. Only the uneven
+part of the pushes is seen. This is why a photograph of pressed discs shows
+the chains and not the pressure (**recalled**: Majmudar and Behringer 2005).
+
+## 6. What the walls of a square packing can and cannot set
+
+### Theorem 4 (a row part minus a column part). Proved.
+
+In a square packing the delay of disc `(row, column)` is `gain × 2 × (row
+push − column push)`. So for the four discs at the corners of any rectangle,
+
+    delay(r, c) − delay(r, c') − delay(r', c) + delay(r', c') = 0.
+
+```lean
+theorem square_packing_delay_is_a_row_part_minus_a_column_part
+    {Row Column : Type*}
+    (gain : ℝ)
+    (row_push : Row → ℝ)
+    (column_push : Column → ℝ)
+    (delay : Row → Column → ℝ)
+    (delay_follows_the_squeeze :
+      ∀ row column, delay row column = gain * (2 * (row_push row - column_push column)))
+    (row other_row : Row) (column other_column : Column) :
+    delay row column - delay row other_column
+      - delay other_row column + delay other_row other_column = 0 := by
+```
+
+### Corollary 5 (no checkerboard). Proved.
+
+No pushes on the walls give four discs the delays `1, −1` over `−1, 1`
+(`square_packing_cannot_show_a_checkerboard`). The mixed difference of a
+checkerboard is 4, not 0.
+
+### Theorem 6 (along the polarizers it is dark). Proved.
+
+Put the rows along the first polarizer. Every axis is along a polarizer, so
+the second polarizer passes no light, whatever the walls do
+(`square_packing_along_the_polarizers_is_dark`, from the one-disc formula
+`sin(2 × axis)² × sin(delay / 2)²`).
+
+### Theorem 7 (on the diagonal: one row wave times one column wave). Proved.
+
+Turn the packing an eighth of a turn against the polarizers. Then the light
+that passes disc `(row, column)` is
+
+    1/2 × (1 − exp(i × row_delay) × exp(−i × column_delay)).
+
+```lean
+theorem square_packing_on_the_diagonal_is_a_row_wave_times_a_column_wave
+    (row_delay column_delay : ℝ) :
+    let passed_light :=
+      (PASS_THROUGH_WAVE_PLATE (π / 4) (row_delay - column_delay) ((1, 0) : ComplexLight)).2
+    passed_light = (1 / 2 : ℂ) *
+      (1 - Complex.exp (row_delay * Complex.I) * Complex.exp (-(column_delay * Complex.I))) := by
+```
+
+The plate is a clear copy of the light minus a mask that is a product of one
+list of phases down the rows and one along the columns. In the standard words:
+the mask has rank one. For a plate of 96 by 96 discs that is 192 numbers
+against the 9216 delays of the plate with one clamp per disc.
+
+## 7. An example you can do by hand
+
+Four discs, two rows and two columns. Row pushes 3 and 1, column pushes 2 and
+0, gain 1/2.
+
+| | column push 2 | column push 0 |
+|---|---|---|
+| **row push 3** | delay 3 − 2 = 1 | delay 3 − 0 = 3 |
+| **row push 1** | delay 1 − 2 = −1 | delay 1 − 0 = 1 |
+
+The mixed difference is `1 − 3 − (−1) + 1 = 0`, as Theorem 4 says. The disc
+with delay −1 is squeezed along the columns: a squeeze across is a negative
+squeeze (`squeeze_across_is_a_negative_squeeze`).
+
+## 8. What is measured
+
+Nothing yet. The predictions are in
+`experiments/optics/PREDICTIONS-packed-discs.md`, written before the notebook:
+the solved square packing agrees with Theorems 1, 2 and 4; how a push on one
+piston spreads in a honeycomb; how many contacts would have to pull; and, in
+the second part, what a plate trained through its walls alone scores on the
+digits against the plate with one clamp per disc.
+
+## 9. What is not shown
+
+- **A honeycomb in general. Open.** Theorem 3 is the one honeycomb fact proved.
+  How a push spreads there is solved with numbers, not by hand.
+- **Friction, discs of several sizes, contacts that open.** Not in the model.
+  Real force chains in a disordered packing are known to be uneven
+  (**recalled**: Majmudar and Behringer 2005).
+- **A real rubber.** `gain` is not known, and a real disc is not one uniform
+  wave plate: the delay is largest where the force enters.
+
+## Key takeaways
+
+- The settings of a plate that can be built are the pushes on its walls.
+- In a square packing the force chains are the rows and columns, a disc feels
+  row push minus column push, and its axis lies along the rows or columns.
+- So a square packing along the polarizers is dark, and turned an eighth of a
+  turn it is a rank-one phase mask: no checkerboard, 192 numbers for 96 by 96.
+- Even pressure on a honeycomb shows nothing. Only uneven pushes are seen.
+
+## Bibliography
+
+- Majmudar and Behringer (2005), contact forces measured in photoelastic discs
+  (`majmudar2005contact`).
+- Christoffersen, Mehrabadi and Nemat-Nasser (1981), the average stress of a
+  packing from its contact forces (`christoffersen1981micromechanical`).

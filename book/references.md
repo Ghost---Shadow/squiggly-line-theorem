@@ -10,7 +10,7 @@ its authors, title and year are right. The second is that what this
 repository says the paper shows was read in the paper itself. Until the
 second is done, the claim is marked **recalled** where it is made.
 
-There are 46 entries. Chapters that cite a paper not yet listed here
+There are 48 entries. Chapters that cite a paper not yet listed here
 name it in the text, marked **recalled**.
 
 #### anthony2017thinking
@@ -74,6 +74,12 @@ Paul Christiano, Buck Shlegeris and Dario Amodei (2018). *Supervising strong lea
 Authors, title and year checked against the publisher or arXiv on 2026-12-08. What this repository says about it was read in the paper on 2026-12-08.
 
 Cited for: Abstract: Iterated Amplification builds a training signal for hard problems by combining solutions to easier subproblems; it is closely related to Expert Iteration but uses no external reward function
+
+#### christoffersen1981micromechanical
+
+J. Christoffersen, M. M. Mehrabadi and S. Nemat-Nasser (1981). *A Micromechanical Description of Granular Material Behavior*. Journal of Applied Mechanics. [doi:10.1115/1.3157619](https://doi.org/10.1115/1.3157619).
+
+Authors, title and year checked against the publisher or arXiv on 2026-12-08. What this repository says about it is **recalled**, not yet read in the paper.
 
 #### demoura2021lean4
 
@@ -180,6 +186,12 @@ Authors, title and year checked against the publisher or arXiv on 2026-12-02. Wh
 #### luo2021stable
 
 Shengjie Luo, Shanda Li, Tianle Cai, Di He, Dinglan Peng, Shuxin Zheng, Guolin Ke, Liwei Wang and Tie-Yan Liu (2021). *Stable, Fast and Accurate: Kernelized Attention with Relative Positional Encoding*. Advances in Neural Information Processing Systems 34 (NeurIPS 2021). [arXiv:2106.12566](https://arxiv.org/abs/2106.12566).
+
+Authors, title and year checked against the publisher or arXiv on 2026-12-08. What this repository says about it is **recalled**, not yet read in the paper.
+
+#### majmudar2005contact
+
+T. S. Majmudar and R. P. Behringer (2005). *Contact force measurements and stress-induced anisotropy in granular materials*. Nature. [doi:10.1038/nature03805](https://doi.org/10.1038/nature03805).
 
 Authors, title and year checked against the publisher or arXiv on 2026-12-08. What this repository says about it is **recalled**, not yet read in the paper.
 
