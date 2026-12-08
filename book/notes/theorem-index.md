@@ -936,8 +936,8 @@ write the name.
 
 - `nearby_scores_give_nearby_shares`: Nearby scores, nearby shares.
 - `nearby_scores_move_the_average_by_at_most`: Nearby scores move the output a little.
-- `moving_the_keys_moves_the_output_by_at_most`: Moving the keys.
-- `keys_at_one_position_merge_into_one`: Keys at one position merge into one.
+- `moving_the_keys_moves_the_output_by_at_most`: Moving the keys. (ch 60)
+- `keys_at_one_position_merge_into_one`: Keys at one position merge into one. (ch 60)
 
 ### Supporting/NetworkShape
 
