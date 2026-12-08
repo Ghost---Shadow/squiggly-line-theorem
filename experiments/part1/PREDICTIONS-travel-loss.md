@@ -88,3 +88,30 @@ width 64 to width 4096. Report how much the tangent kernel moved (relative chang
 norm) at each width, and the steps used.
 Stop rule: if the gap at width 4096 is above 10%, the travel loss is not a good measure of a
 network's trip at this width, and the page says so.
+
+## Verdict (8 Dec 2026, after the run)
+
+From `travel_loss.ipynb` and `results/travel_loss.json`. Nothing above was changed after the run.
+The run was on the CPU.
+
+| item | measured | verdict |
+|---|---|---|
+| C1, C2, C3 | largest relative gaps `5e-8` and `2e-13`; the travel loss never rises with the band | pass |
+| S1 ordinary loss | largest difference 2.14 standard errors (smooth), 1.72 (random) | holds |
+| S2 nearest distance | ratio at `ω = 16` to `ω = 1`: 0.104 and 0.098; vertical residual within 1.0% | holds |
+| S3 travel loss | waves: `extra` 0.41 to 0.51 in the band, 1.21 and 0.91 outside; ReLU: `extra(16) / extra(1)` above 1000; the mean travel loss at `ω = 16` is 1.05 to 86 times that at `ω = 1` | holds (the stop rule is not met) |
+| S4 a network | at width 4096 the measured travel is about 7.1 against 2.49 from the kernel, a gap of 187%; the gap does not shrink with width; no run reached the 1% residual in 200,000 steps | **fails** (stop rule) |
+
+**S3 held: claim 3 is false for the travel loss too.** The nearest distance fell about ten times
+from `ω = 1` to `ω = 16` and the mean travel loss did not fall for either set of features or
+labels. One thing the prediction's wording got wrong without changing its verdict: "`extra` does
+not depend on the labels" is exact only as an average over mirror pairs; over 400 drawn phases
+it agreed for the waves (largest difference 0.035) and not for the badly conditioned ReLU kernel
+(condition number `4.0e9`).
+
+**S4 failed.** The tangent kernel moved only 2% at width 4096, and still the weights travelled
+about three times as far as the kernel formula says. The helper split the move: about 2.0 of it
+lies in the directions the starting kernel sees and about 6.9 outside them. So for this network,
+trained this way, the travel loss at the start is not a measure of the trip. One width-64 seed
+had a singular kernel and needed the ridge.
+

@@ -164,8 +164,39 @@ the notebook exists.
   at the same rate. That removes the order in which patterns are learned (chapter 18) and with
   it what early stopping does against noise. It is a measure, not a recommended training loss.
 
+## What was measured
+
+[`travel_loss.ipynb`](../../../experiments/part1/travel_loss.ipynb), with the predictions written
+before it existed
+([`PREDICTIONS-travel-loss.md`](../../../experiments/part1/PREDICTIONS-travel-loss.md)). 20
+training points, starting curves `sin(ω x + phase)` with 400 phases for each `ω`, two fixed sets
+of features. All **measured**.
+
+![Diagram, a schematic drawn by the notebook from the page's two-point example: two residuals of the same size at each point, one with both errors on the same side and one with errors on opposite sides, with the same squared error 2 and the travel losses 1.33 and 4.](../../figures/travel-loss-diagram-two-residuals.png)
+
+- **Claim 3 is false for the travel loss too.** From `ω = 1` to `ω = 16` the mean nearest
+  distance fell about ten times, the ordinary loss did not move, and the mean travel loss did
+  not fall: it was 1.05 to 1.1 times larger with wave features and 1.5 to 86 times larger with
+  ReLU features. A squigglier start is nearer to the data in the picture and no nearer to a fit
+  in weight space.
+
+  ![Graph of measured numbers against the starting frequency on a logarithmic axis, in three panels: the mean nearest distance with the mean vertical residual, the mean ordinary loss at the start, and the mean travel loss at the start with the zero start's value as a line, for wave features and ReLU features and for smooth and random labels.](../../figures/travel-loss-three-measures.png)
+
+- **The extra travel is the kernel-norm of the starting sine** (Statement 4): flat at 0.41 to
+  0.51 while the sine is one of the wave features, about 1 outside the band, and rising more
+  than a thousand times from `ω = 1` to `ω = 16` for ReLU features.
+
+  ![Graph of the measured extra travel loss over the zero start against the starting frequency, on logarithmic axes, for wave features and ReLU features, with the edge of the wave band at 20 marked.](../../figures/travel-loss-extra.png)
+
+- **For a trained network the prediction failed.** At width 4096 the tangent kernel moved 2%,
+  and the weights still travelled about 7.1 against the 2.49 the kernel formula gives. Most of
+  the move was in directions the starting kernel does not see. The travel loss at the start is
+  not a measure of this network's trip.
+
+  ![Graph of the measured travel of a ReLU network against the kernel's prediction for widths 64 to 4096, and the relative gap by width, which does not shrink.](../../figures/travel-loss-network.png)
+
 ## What is not shown
 
-- Whether the travel loss at the start falls for a squigglier starting curve (T2's stretch item
-  and T3). **open**
+- A proof that the kernel-norm of a sine rises with its frequency for a given kernel. It was
+  measured for two sets of features, not proved.
 - Anything for a model that is not linear in its weights, beyond the start.
