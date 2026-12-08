@@ -1,7 +1,7 @@
 # Rubber discs packed in a frame: the pressure comes from the walls
 
 **Proofs:** [`PackedDiscs.lean`](../../../lean/SquigglyLine/Networks/PackedDiscs.lean), on top of [`RubberDisc.lean`](../../../lean/SquigglyLine/Networks/RubberDisc.lean).
-**Experiments:** `experiments/optics/packed_discs.ipynb` (predictions in `experiments/optics/PREDICTIONS-packed-discs.md`).
+**Experiments:** [`packed_discs.ipynb`](../../../experiments/optics/packed_discs.ipynb) (predictions in [`PREDICTIONS-packed-discs.md`](../../../experiments/optics/PREDICTIONS-packed-discs.md)).
 
 > You cannot squeeze one disc in the middle of a plate. You can only push the
 > walls. The push travels through the contacts between the discs, and each
@@ -238,12 +238,37 @@ squeeze (`squeeze_across_is_a_negative_squeeze`).
 
 ## 8. What is measured
 
-Nothing yet. The predictions are in
-`experiments/optics/PREDICTIONS-packed-discs.md`, written before the notebook:
-the solved square packing agrees with Theorems 1, 2 and 4; how a push on one
-piston spreads in a honeycomb; how many contacts would have to pull; and, in
-the second part, what a plate trained through its walls alone scores on the
-digits against the plate with one clamp per disc.
+All **measured** in `experiments/optics/packed_discs.ipynb`; the predictions were written
+first (`experiments/optics/PREDICTIONS-packed-discs.md`) and all four hold. The square
+packing has 96 by 96 discs and 192 pistons; the honeycomb has 10505 discs and 150 pistons.
+
+![Force chains in a square packing and in a honeycomb](../../figures/packed-discs-diagram-force-chains.png)
+
+*A few pistons pushed. Line thickness is the push at each contact. In the square packing
+the push stays in its row or column (Theorem 1); in the honeycomb it spreads.*
+
+![The by-hand example drawn](../../figures/packed-discs-diagram-square-is-rows-minus-columns.png)
+
+| What | Measured | Predicted |
+|---|---|---|
+| Solved square packing against Theorems 1, 2 and 4 | largest error 9.1e-14 | below 1e-8 |
+| Honeycomb under even pressure, middle discs: delay against a push on the top alone | 0.0084 | below 0.05 |
+| Honeycomb, one piston: spread at 16 rows against 8 rows | 1.89 | 1.6 to 2.4 |
+| Contacts that would have to pull, random pushes | square none; honeycomb 1.0% at worst | below 5% |
+
+![How one piston's load spreads with depth](../../figures/packed-discs-one-piston-spread.png)
+
+![Delay under even pressure and under a push on the top alone](../../figures/packed-discs-even-pressure.png)
+
+![Share of contacts that would have to pull](../../figures/packed-discs-pulling-contacts.png)
+
+"Even pressure" means the same force per length of wall. With the same force per piston
+the honeycomb is not evenly pressed and the ratio is 0.42. The plate trained through its
+walls on the digits (part 2 of the predictions) is not run yet.
+
+**Run it yourself.**
+
+    python -m jupyter nbconvert --to notebook --execute --inplace experiments/optics/packed_discs.ipynb
 
 ## 9. What is not shown
 

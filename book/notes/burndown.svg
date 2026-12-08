@@ -15,90 +15,91 @@
 <text x="48" y="74.5" text-anchor="end" fill="#555">305</text>
 <line x1="56" x2="616" y1="29.3" y2="29.3" stroke="#e4e4e4"/>
 <text x="48" y="33.3" text-anchor="end" fill="#555">366</text>
-<text x="145.4" y="298" text-anchor="middle" fill="#555">28 Nov</text>
-<text x="241.4" y="298" text-anchor="middle" fill="#555">08 Dec</text>
-<text x="337.5" y="298" text-anchor="middle" fill="#555">18 Dec</text>
-<text x="433.5" y="298" text-anchor="middle" fill="#555">28 Dec</text>
-<text x="529.5" y="298" text-anchor="middle" fill="#555">07 Jan</text>
-<line x1="245.7" y1="71.8" x2="616.0" y2="276.0" stroke="#dd8452" stroke-width="2" stroke-dasharray="6 4"/>
-<text x="610.0" y="256.0" text-anchor="end" fill="#dd8452" font-weight="bold">ETA 16 Jan 2027</text>
-<polyline points="56.0,266.5 59.9,267.2 111.0,246.7 111.0,145.3 111.0,100.1 111.2,28.7 112.9,32.7 112.9,38.8 113.0,40.8 113.0,43.5 113.1,52.3 113.1,74.5 113.1,87.3 113.2,102.8 113.2,105.5 113.4,98.8 119.4,94.7 119.5,98.8 192.4,59.0 192.5,63.0 192.7,65.1 192.8,66.4 192.8,67.1 192.8,67.8 192.8,68.4 192.8,69.1 192.9,69.8 193.0,71.1 193.0,73.2 193.0,74.5 193.0,77.2 193.0,77.9 193.0,78.5 193.1,81.9 193.1,82.6 193.1,87.3 193.2,88.7 193.2,89.3 193.3,90.0 193.3,90.7 193.4,91.3 193.4,57.7 193.4,58.3 193.4,61.7 193.4,63.7 193.4,69.1 193.4,74.5 193.5,45.5 193.5,50.9 193.5,56.3 193.5,61.7 193.6,67.8 193.6,75.2 193.6,78.5 193.7,85.3 193.7,86.6 196.8,88.0 196.9,89.3 223.8,88.7 244.5,57.7 244.7,63.7 244.7,65.7 244.7,66.4 244.8,68.4 244.8,69.1 244.8,69.8 244.8,70.5 244.8,73.2 244.9,73.8 244.9,74.5 245.0,74.5 245.1,75.8 245.2,73.8 245.2,74.5 245.4,73.2 245.6,72.5 245.7,71.8 245.7,71.8" fill="none" stroke="#4c72b0" stroke-width="2.5"/>
+<text x="145.8" y="298" text-anchor="middle" fill="#555">28 Nov</text>
+<text x="242.3" y="298" text-anchor="middle" fill="#555">08 Dec</text>
+<text x="338.7" y="298" text-anchor="middle" fill="#555">18 Dec</text>
+<text x="435.2" y="298" text-anchor="middle" fill="#555">28 Dec</text>
+<text x="531.6" y="298" text-anchor="middle" fill="#555">07 Jan</text>
+<line x1="246.6" y1="72.5" x2="616.0" y2="276.0" stroke="#dd8452" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="610.0" y="256.0" text-anchor="end" fill="#dd8452" font-weight="bold">ETA 15 Jan 2027</text>
+<polyline points="56.0,266.5 59.9,267.2 111.2,246.7 111.2,145.3 111.2,100.1 111.4,28.7 113.2,32.7 113.2,38.8 113.2,40.8 113.3,43.5 113.3,52.3 113.4,74.5 113.4,87.3 113.4,102.8 113.5,105.5 113.7,98.8 119.7,94.7 119.8,98.8 193.0,59.0 193.1,63.0 193.3,65.1 193.4,66.4 193.4,67.1 193.4,67.8 193.4,68.4 193.4,69.1 193.5,69.8 193.6,71.1 193.6,73.2 193.6,74.5 193.6,77.2 193.6,77.9 193.6,78.5 193.7,81.9 193.7,82.6 193.7,87.3 193.8,88.7 193.8,89.3 193.9,90.0 193.9,90.7 194.0,91.3 194.0,57.7 194.0,58.3 194.0,61.7 194.0,63.7 194.0,69.1 194.0,74.5 194.1,45.5 194.1,50.9 194.1,56.3 194.1,61.7 194.2,67.8 194.2,75.2 194.2,78.5 194.3,85.3 194.3,86.6 197.4,88.0 197.5,89.3 224.5,88.7 245.3,57.7 245.5,63.7 245.5,65.7 245.6,66.4 245.6,68.4 245.6,69.1 245.6,69.8 245.6,70.5 245.7,73.2 245.7,73.8 245.8,74.5 245.9,74.5 245.9,75.8 246.0,73.8 246.1,74.5 246.3,73.2 246.4,72.5 246.5,71.8 246.6,72.5 246.6,72.5" fill="none" stroke="#4c72b0" stroke-width="2.5"/>
 <circle cx="56.0" cy="266.5" r="4" fill="#4c72b0"/>
 <circle cx="59.9" cy="267.2" r="4" fill="#4c72b0"/>
-<circle cx="111.0" cy="246.7" r="4" fill="#4c72b0"/>
-<circle cx="111.0" cy="145.3" r="4" fill="#4c72b0"/>
-<circle cx="111.0" cy="100.1" r="4" fill="#4c72b0"/>
-<circle cx="111.2" cy="28.7" r="4" fill="#4c72b0"/>
-<circle cx="112.9" cy="32.7" r="4" fill="#4c72b0"/>
-<circle cx="112.9" cy="38.8" r="4" fill="#4c72b0"/>
-<circle cx="113.0" cy="40.8" r="4" fill="#4c72b0"/>
-<circle cx="113.0" cy="43.5" r="4" fill="#4c72b0"/>
-<circle cx="113.1" cy="52.3" r="4" fill="#4c72b0"/>
-<circle cx="113.1" cy="74.5" r="4" fill="#4c72b0"/>
-<circle cx="113.1" cy="87.3" r="4" fill="#4c72b0"/>
-<circle cx="113.2" cy="102.8" r="4" fill="#4c72b0"/>
-<circle cx="113.2" cy="105.5" r="4" fill="#4c72b0"/>
-<circle cx="113.4" cy="98.8" r="4" fill="#4c72b0"/>
-<circle cx="119.4" cy="94.7" r="4" fill="#4c72b0"/>
-<circle cx="119.5" cy="98.8" r="4" fill="#4c72b0"/>
-<circle cx="192.4" cy="59.0" r="4" fill="#4c72b0"/>
-<circle cx="192.5" cy="63.0" r="4" fill="#4c72b0"/>
-<circle cx="192.7" cy="65.1" r="4" fill="#4c72b0"/>
-<circle cx="192.8" cy="66.4" r="4" fill="#4c72b0"/>
-<circle cx="192.8" cy="67.1" r="4" fill="#4c72b0"/>
-<circle cx="192.8" cy="67.8" r="4" fill="#4c72b0"/>
-<circle cx="192.8" cy="68.4" r="4" fill="#4c72b0"/>
-<circle cx="192.8" cy="69.1" r="4" fill="#4c72b0"/>
-<circle cx="192.9" cy="69.8" r="4" fill="#4c72b0"/>
-<circle cx="193.0" cy="71.1" r="4" fill="#4c72b0"/>
-<circle cx="193.0" cy="73.2" r="4" fill="#4c72b0"/>
-<circle cx="193.0" cy="74.5" r="4" fill="#4c72b0"/>
-<circle cx="193.0" cy="77.2" r="4" fill="#4c72b0"/>
-<circle cx="193.0" cy="77.9" r="4" fill="#4c72b0"/>
-<circle cx="193.0" cy="78.5" r="4" fill="#4c72b0"/>
-<circle cx="193.1" cy="81.9" r="4" fill="#4c72b0"/>
-<circle cx="193.1" cy="82.6" r="4" fill="#4c72b0"/>
-<circle cx="193.1" cy="87.3" r="4" fill="#4c72b0"/>
-<circle cx="193.2" cy="88.7" r="4" fill="#4c72b0"/>
-<circle cx="193.2" cy="89.3" r="4" fill="#4c72b0"/>
-<circle cx="193.3" cy="90.0" r="4" fill="#4c72b0"/>
-<circle cx="193.3" cy="90.7" r="4" fill="#4c72b0"/>
-<circle cx="193.4" cy="91.3" r="4" fill="#4c72b0"/>
-<circle cx="193.4" cy="57.7" r="4" fill="#4c72b0"/>
-<circle cx="193.4" cy="58.3" r="4" fill="#4c72b0"/>
-<circle cx="193.4" cy="61.7" r="4" fill="#4c72b0"/>
-<circle cx="193.4" cy="63.7" r="4" fill="#4c72b0"/>
+<circle cx="111.2" cy="246.7" r="4" fill="#4c72b0"/>
+<circle cx="111.2" cy="145.3" r="4" fill="#4c72b0"/>
+<circle cx="111.2" cy="100.1" r="4" fill="#4c72b0"/>
+<circle cx="111.4" cy="28.7" r="4" fill="#4c72b0"/>
+<circle cx="113.2" cy="32.7" r="4" fill="#4c72b0"/>
+<circle cx="113.2" cy="38.8" r="4" fill="#4c72b0"/>
+<circle cx="113.2" cy="40.8" r="4" fill="#4c72b0"/>
+<circle cx="113.3" cy="43.5" r="4" fill="#4c72b0"/>
+<circle cx="113.3" cy="52.3" r="4" fill="#4c72b0"/>
+<circle cx="113.4" cy="74.5" r="4" fill="#4c72b0"/>
+<circle cx="113.4" cy="87.3" r="4" fill="#4c72b0"/>
+<circle cx="113.4" cy="102.8" r="4" fill="#4c72b0"/>
+<circle cx="113.5" cy="105.5" r="4" fill="#4c72b0"/>
+<circle cx="113.7" cy="98.8" r="4" fill="#4c72b0"/>
+<circle cx="119.7" cy="94.7" r="4" fill="#4c72b0"/>
+<circle cx="119.8" cy="98.8" r="4" fill="#4c72b0"/>
+<circle cx="193.0" cy="59.0" r="4" fill="#4c72b0"/>
+<circle cx="193.1" cy="63.0" r="4" fill="#4c72b0"/>
+<circle cx="193.3" cy="65.1" r="4" fill="#4c72b0"/>
+<circle cx="193.4" cy="66.4" r="4" fill="#4c72b0"/>
+<circle cx="193.4" cy="67.1" r="4" fill="#4c72b0"/>
+<circle cx="193.4" cy="67.8" r="4" fill="#4c72b0"/>
+<circle cx="193.4" cy="68.4" r="4" fill="#4c72b0"/>
 <circle cx="193.4" cy="69.1" r="4" fill="#4c72b0"/>
-<circle cx="193.4" cy="74.5" r="4" fill="#4c72b0"/>
-<circle cx="193.5" cy="45.5" r="4" fill="#4c72b0"/>
-<circle cx="193.5" cy="50.9" r="4" fill="#4c72b0"/>
-<circle cx="193.5" cy="56.3" r="4" fill="#4c72b0"/>
-<circle cx="193.5" cy="61.7" r="4" fill="#4c72b0"/>
-<circle cx="193.6" cy="67.8" r="4" fill="#4c72b0"/>
-<circle cx="193.6" cy="75.2" r="4" fill="#4c72b0"/>
+<circle cx="193.5" cy="69.8" r="4" fill="#4c72b0"/>
+<circle cx="193.6" cy="71.1" r="4" fill="#4c72b0"/>
+<circle cx="193.6" cy="73.2" r="4" fill="#4c72b0"/>
+<circle cx="193.6" cy="74.5" r="4" fill="#4c72b0"/>
+<circle cx="193.6" cy="77.2" r="4" fill="#4c72b0"/>
+<circle cx="193.6" cy="77.9" r="4" fill="#4c72b0"/>
 <circle cx="193.6" cy="78.5" r="4" fill="#4c72b0"/>
-<circle cx="193.7" cy="85.3" r="4" fill="#4c72b0"/>
-<circle cx="193.7" cy="86.6" r="4" fill="#4c72b0"/>
-<circle cx="196.8" cy="88.0" r="4" fill="#4c72b0"/>
-<circle cx="196.9" cy="89.3" r="4" fill="#4c72b0"/>
-<circle cx="223.8" cy="88.7" r="4" fill="#4c72b0"/>
-<circle cx="244.5" cy="57.7" r="4" fill="#4c72b0"/>
-<circle cx="244.7" cy="63.7" r="4" fill="#4c72b0"/>
-<circle cx="244.7" cy="65.7" r="4" fill="#4c72b0"/>
-<circle cx="244.7" cy="66.4" r="4" fill="#4c72b0"/>
-<circle cx="244.8" cy="68.4" r="4" fill="#4c72b0"/>
-<circle cx="244.8" cy="69.1" r="4" fill="#4c72b0"/>
-<circle cx="244.8" cy="69.8" r="4" fill="#4c72b0"/>
-<circle cx="244.8" cy="70.5" r="4" fill="#4c72b0"/>
-<circle cx="244.8" cy="73.2" r="4" fill="#4c72b0"/>
-<circle cx="244.9" cy="73.8" r="4" fill="#4c72b0"/>
-<circle cx="244.9" cy="74.5" r="4" fill="#4c72b0"/>
-<circle cx="245.0" cy="74.5" r="4" fill="#4c72b0"/>
-<circle cx="245.1" cy="75.8" r="4" fill="#4c72b0"/>
-<circle cx="245.2" cy="73.8" r="4" fill="#4c72b0"/>
-<circle cx="245.2" cy="74.5" r="4" fill="#4c72b0"/>
-<circle cx="245.4" cy="73.2" r="4" fill="#4c72b0"/>
-<circle cx="245.6" cy="72.5" r="4" fill="#4c72b0"/>
-<circle cx="245.7" cy="71.8" r="4" fill="#4c72b0"/>
-<text x="253.7" y="63.8" fill="#4c72b0" font-weight="bold">303.0 left</text>
+<circle cx="193.7" cy="81.9" r="4" fill="#4c72b0"/>
+<circle cx="193.7" cy="82.6" r="4" fill="#4c72b0"/>
+<circle cx="193.7" cy="87.3" r="4" fill="#4c72b0"/>
+<circle cx="193.8" cy="88.7" r="4" fill="#4c72b0"/>
+<circle cx="193.8" cy="89.3" r="4" fill="#4c72b0"/>
+<circle cx="193.9" cy="90.0" r="4" fill="#4c72b0"/>
+<circle cx="193.9" cy="90.7" r="4" fill="#4c72b0"/>
+<circle cx="194.0" cy="91.3" r="4" fill="#4c72b0"/>
+<circle cx="194.0" cy="57.7" r="4" fill="#4c72b0"/>
+<circle cx="194.0" cy="58.3" r="4" fill="#4c72b0"/>
+<circle cx="194.0" cy="61.7" r="4" fill="#4c72b0"/>
+<circle cx="194.0" cy="63.7" r="4" fill="#4c72b0"/>
+<circle cx="194.0" cy="69.1" r="4" fill="#4c72b0"/>
+<circle cx="194.0" cy="74.5" r="4" fill="#4c72b0"/>
+<circle cx="194.1" cy="45.5" r="4" fill="#4c72b0"/>
+<circle cx="194.1" cy="50.9" r="4" fill="#4c72b0"/>
+<circle cx="194.1" cy="56.3" r="4" fill="#4c72b0"/>
+<circle cx="194.1" cy="61.7" r="4" fill="#4c72b0"/>
+<circle cx="194.2" cy="67.8" r="4" fill="#4c72b0"/>
+<circle cx="194.2" cy="75.2" r="4" fill="#4c72b0"/>
+<circle cx="194.2" cy="78.5" r="4" fill="#4c72b0"/>
+<circle cx="194.3" cy="85.3" r="4" fill="#4c72b0"/>
+<circle cx="194.3" cy="86.6" r="4" fill="#4c72b0"/>
+<circle cx="197.4" cy="88.0" r="4" fill="#4c72b0"/>
+<circle cx="197.5" cy="89.3" r="4" fill="#4c72b0"/>
+<circle cx="224.5" cy="88.7" r="4" fill="#4c72b0"/>
+<circle cx="245.3" cy="57.7" r="4" fill="#4c72b0"/>
+<circle cx="245.5" cy="63.7" r="4" fill="#4c72b0"/>
+<circle cx="245.5" cy="65.7" r="4" fill="#4c72b0"/>
+<circle cx="245.6" cy="66.4" r="4" fill="#4c72b0"/>
+<circle cx="245.6" cy="68.4" r="4" fill="#4c72b0"/>
+<circle cx="245.6" cy="69.1" r="4" fill="#4c72b0"/>
+<circle cx="245.6" cy="69.8" r="4" fill="#4c72b0"/>
+<circle cx="245.6" cy="70.5" r="4" fill="#4c72b0"/>
+<circle cx="245.7" cy="73.2" r="4" fill="#4c72b0"/>
+<circle cx="245.7" cy="73.8" r="4" fill="#4c72b0"/>
+<circle cx="245.8" cy="74.5" r="4" fill="#4c72b0"/>
+<circle cx="245.9" cy="74.5" r="4" fill="#4c72b0"/>
+<circle cx="245.9" cy="75.8" r="4" fill="#4c72b0"/>
+<circle cx="246.0" cy="73.8" r="4" fill="#4c72b0"/>
+<circle cx="246.1" cy="74.5" r="4" fill="#4c72b0"/>
+<circle cx="246.3" cy="73.2" r="4" fill="#4c72b0"/>
+<circle cx="246.4" cy="72.5" r="4" fill="#4c72b0"/>
+<circle cx="246.5" cy="71.8" r="4" fill="#4c72b0"/>
+<circle cx="246.6" cy="72.5" r="4" fill="#4c72b0"/>
+<text x="254.6" y="64.5" fill="#4c72b0" font-weight="bold">302.0 left</text>
 </svg>
