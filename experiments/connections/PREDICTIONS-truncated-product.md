@@ -48,3 +48,24 @@ methods (low-rank attention); this checks what the Fourier version keeps and los
 - Graph: U5, the three counts against `N`, logarithmic axes, "(lower is better)".
 - Diagram (schematic): a smooth matrix and the look-back matrix as heatmaps, each beside the
   sizes of its frequency form, with the kept `k × k` block outlined.
+
+## Verdict (8 Dec 2026, from `results/truncated_product.json`)
+
+- **U1 fails as written, and the rule was badly set.** The median relative error was
+  `1.5e-15`, but 5 of 200 draws were above `1e-9` (largest 0.877). In those draws the exact
+  product is itself zero up to rounding (the waves of the two matrices do not meet), so the
+  relative error divides rounding noise by rounding noise. The largest absolute error was
+  `9e-11`. The stop rule should have been on the absolute error. The identity is not
+  contradicted; the prediction is reported as failed.
+- **U2 holds.** 0.9672, 0.9344, 0.8649, 0.7057, 0.4980 at `k` = 16, 32, 64, 128, 192, within
+  0.0020 of `sqrt(1 - k / N)`.
+- **U3 holds.** Median 0.9999.
+- **U4 fails: the prediction was wrong.** The error was about `1.6e-15` at every `a`. The
+  weights of a score that reads the gap are a diagonal in the frequency form, and the smooth
+  factor lies inside the kept block, so their product stays inside it whatever high
+  frequencies the softmax made. The high frequencies matter only when the other factor has
+  them too. As an extra, not part of U4: weights times weights had errors 0.0004, 0.010,
+  0.082 and 0.253 at `a` = 1, 2, 4, 8.
+- **U5** (`k = 16`): the multiply is 4096 at every `N`; `N³` is `1.7e7`, `1.1e9`, `6.9e10`;
+  forming the two transforms from tables is `2.1e6`, `4.2e7`, `8.1e8`; reading a context
+  into 16 frequencies is 4096, 16384, 65536.

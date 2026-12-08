@@ -318,6 +318,42 @@ chapter gives is the position part at `n log n`. Joining it to an approximate
 `n`-cost method for the content part is what Luo and others do [@luo2021stable]
 (**recalled**); nothing of that kind is built here.
 
+**Why not keep only the low frequencies of everything?** The author's question (8 Dec
+2026): take the Fourier form of two `N × N` matrices, keep a fixed `k × k` block of the
+lowest frequencies of each, and multiply the blocks. The multiply is then `k³`, whatever
+`N` is. That part is right, and for smooth matrices it is exact. All **measured**
+([`truncated_product.ipynb`](../experiments/connections/truncated_product.ipynb),
+`N = 256`, `k = 16`):
+
+| the two matrices | relative error of the truncated product |
+|---|---|
+| two smooth egg cartons (1 to 5 waves) | `1.5e-15` (median) |
+| "look at the token 5 back", twice | 0.967 |
+| random, twice | 1.000 |
+
+![Diagram, a schematic drawn by the notebook at 64 places: a smooth matrix and the look-back matrix as heatmaps, and under each the sizes of its frequency form with the kept 16 by 16 block outlined. The smooth matrix has all its frequency form inside the block; the look-back matrix is a full diagonal, most of it outside.](figures/truncated-product-diagram-smooth-and-sharp.png)
+
+Three things stop this from making a whole transformer flat in `N`:
+
+- **A sharp pattern has every frequency.** "Look back 5" is one line in the matrix, and in
+  the frequency form it is a full diagonal of equal sizes. Keeping `k` of `N` frequencies
+  loses `sqrt(1 - k / N)` of the product (predicted before the run, and measured within
+  0.002): 0.71 even with half of them kept. Attention to content is mostly sharp.
+- **The tables have to be turned into waves first,** which costs more than `N²`, unless
+  they are stored as waves from the start, as `Q` and `K` are here.
+- **The context has to be read.** `V` is data. Reading `N` tokens into `k` frequencies
+  costs `N × k`: the multiply is flat, the reading is linear.
+
+![Graph of measured numbers on a logarithmic axis, lower is better: the relative error of the truncated product against the number of kept frequencies, for smooth times smooth, look back 5 twice, and random twice, with the line sqrt(1 - k/N).](figures/truncated-product-error-against-kept.png)
+
+Two of the five predictions failed. One was a badly set threshold (a relative error where
+the exact product is zero). The other was wrong and is worth knowing: the high frequencies
+the softmax makes do **not** hurt when the other factor is smooth (error `1.6e-15`), because
+a gap-reading head is a diagonal in the frequency form. They hurt when two such heads are
+chained: 0.0004, 0.010, 0.082 and 0.253 for scores of size 1, 2, 4 and 8. Keeping a fixed
+number of components of the attention matrix is an established family of methods
+(**recalled**, not checked: low-rank attention, for example Linformer).
+
 **A context with ends.** Theorem 8 is for a circle; a real context has a first and a last
 token. Put the `n` tokens on a circle of at least `2n` places and fill the rest with
 blanks: then the gap the short way round is the gap on the line
