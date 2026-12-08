@@ -478,12 +478,24 @@ and each lit disc glows as brightly as its squeeze turns the light upright.
 The pattern of bright and dark discs is the trained plate. The brightest
 window is the right one for all ten.
 
-**What is not shown.** The discs here do not touch, so each squeeze stays
-in its own disc. Real discs packed side by side press on each other, and
-the force runs through them in chains; that is not modelled yet. The
-link between a force and the `delay` is taken as given: any `delay` from
-0 to one whole wave can be set. The measured numbers come from the
-simulation, not from rubber.
+**These plates cannot be built as trained.** Each trained plate sets every
+disc's squeeze on its own, as if each disc had its own clamp. Nobody can
+squeeze one disc in the middle of a plate (the author's correction,
+3 Dec 2026). In a real plate the discs are packed in a frame, only the
+walls of the frame are pressed, and the force reaches each disc through
+its neighbours, in chains. What can be set is then a handful of wall
+pressures, not one or two settings per pixel. Every setting such a
+plate can reach, the free discs can reach too (as long as each disc
+still acts as one wave plate). So read the table as a **ceiling** to
+compare with, not as a device: a plate pressed from the walls searches
+a small part of what the free discs search, and how far below their
+0.923 it lands is not measured yet.
+
+**What is not shown.** A plate pressed from its walls, with the force
+running through touching discs, is not modelled yet. The link between a
+force and the `delay` is taken as given: any `delay` from 0 to one whole
+wave can be set. The measured numbers come from the simulation, not from
+rubber.
 
 ## Run it yourself
 

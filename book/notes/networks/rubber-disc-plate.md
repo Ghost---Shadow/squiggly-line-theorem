@@ -123,6 +123,12 @@ delay, and squeezing across is how to get a negative delay.
   In a packing, the force on one disc depends on its neighbours (the force
   chains of the video). Then the settings are not free, and none of the above
   says what such an array can compute.
+- **The trained plates cannot be built.** The plates trained on the digits
+  (`experiments/optics/rubber_discs.ipynb`, chapter 12) set every disc's squeeze
+  on its own, as if each disc had its own clamp. A disc in the middle of a plate
+  cannot be squeezed alone: the pressure comes from the walls (the author's
+  correction, 3 Dec 2026). Their numbers are a ceiling for a plate pressed from
+  its walls, which can set only a handful of wall pressures.
 - **Nothing about a real rubber.** The size of the delay for a given force, and
   how far a disc can be squeezed before it wraps more than a reader can follow,
   are not known here.
