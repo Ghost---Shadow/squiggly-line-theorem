@@ -437,7 +437,9 @@ rest on **one seed** each.
   model does not have (the author's remark, 8 Dec 2026). **Recalled, not checked:** that
   glow is not polarized and does not interfere with the digit's light, so it would add an
   even background and wash out the ten windows; and rubber softens and breaks down long
-  before it glows, so the plate would stop being this plate first.
+  before it glows, so the plate would stop being this plate first. It is the same
+  joke as the internet meme about slapping a chicken hard enough to cook it: the energy
+  has to go somewhere, and here it would go into heat and not into a better classifier.
 
 ## Exercise for the reader
 
