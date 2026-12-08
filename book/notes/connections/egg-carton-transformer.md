@@ -161,8 +161,50 @@ is the one-input model the book started with.
   factor (**recalled**), but "closer" for scores does not give "closer" for weights without an
   argument, and none is given.
 - **Whole-number positions.** The theorems treat positions as real numbers. Real positions are
-  whole numbers, and a frequency above `π` is indistinguishable on whole numbers from a lower
-  one, so a squeeze stops helping there. The experiment has to respect that.
+  whole numbers, and on whole numbers a frequency `ω` is the same as `ω + 2π`. The notebook
+  measured it (P6): on whole-number positions the nearest distance does not fall with the
+  squeeze, and it moves up and down as the squeezed frequency wraps round. "Closer" does not
+  carry over to whole-number positions.
 - **Content.** The token's content is not read. A score that mixes content and position is not
   covered.
-- **Training.** Nothing here says what gradient descent does to the weights.
+- **Training.** Nothing here says what gradient descent does to the weights. The one experiment
+  (P7) went against the hopeful reading: see below.
+
+## What was measured
+
+[`egg_carton_transformer.ipynb`](../../../experiments/connections/egg_carton_transformer.ipynb),
+with the predictions written before it existed
+([`PREDICTIONS-egg-carton-transformer.md`](../../../experiments/connections/PREDICTIONS-egg-carton-transformer.md)).
+All **measured**, 200 draws of the phases, squeezes 1, 2, 4, 8.
+
+- **Steeper, closer, no better hold for the scores** (P1 to P3): no draw over the slope bound,
+  no data point beyond the reach, the mean nearest distance times the squeeze constant to
+  0.4%, and the same loss at the start at every squeeze (within 1.3 standard errors).
+
+  ![Graph of measured numbers in three panels against the squeeze factor: the largest slope of the score surface with its bound, the mean nearest distance with the reach bound, and the loss at the start with error bars.](../../figures/egg-carton-transformer-three-parts.png)
+
+- **Rotary reaches in a quarter wave; its untied twin does not always reach** (P4): every label
+  was within the quarter wave for the rotary score, and for the egg carton with the same two
+  terms and four free phases, 6.6% of the cases were not reached within half a wave.
+
+  ![Graph of the measured nearest distances for the rotary score and for the egg carton with the same two terms and independent phases, with the quarter-wave and half-wave lines.](../../figures/egg-carton-transformer-rotary-and-twin.png)
+
+- **With no dominant channel the reach still scales** (P5): the mean nearest distance times the
+  squeeze was constant to 1.0%, with eight equal channels. This is now proved for any number
+  of inputs ([`hyper-egg-carton-reach.md`](hyper-egg-carton-reach.md)).
+- **Two predictions failed.** On whole-number positions the squeeze does not bring the surface
+  closer (P6). And a trained head did **not** travel less from a more squeezed start (P7b): at
+  squeeze 8 it did not learn "look 3 back" in 2000 steps on any of 5 seeds, and for squeezes
+  1, 2 and 4 the travel was 6.3, 5.6 and 9.5. The loss at the start is also higher for a more
+  squeezed head, 6.83 against 8.50 (P7a, as predicted): the softmax reads a whole row of
+  scores, so "no better" does not apply to it.
+
+  ![Graph of measured numbers for the trained attention head: the cross-entropy at the start against the squeeze, and the distance the weights travelled until accuracy 0.9 against the squeeze, for squeezes 1, 2 and 4; squeeze 8 never reached it and has no points.](../../figures/egg-carton-transformer-trained-head.png)
+
+**The two score surfaces, drawn from the formulas:**
+
+![Diagram, a schematic drawn from the formulas, not a measurement: two heatmaps over the query position and the key position. Left, a sinusoidal score with a few channels, bumps and dips like an egg carton. Right, a rotary score, ridges along the diagonal.](../../figures/egg-carton-transformer-diagram-score-surfaces.png)
+
+So for attention the theorem's three parts are true of the **scores over real positions**, and
+none of the three is shown to help a trained head. That is the same split the book has had
+since chapter 5: nearness is real, and the loss does not see it.

@@ -93,3 +93,40 @@ cleared it on 8 Dec 2026).
   never reaches 0.9, say so; "closer for scores" then does not show up as shorter travel for
   this head.
 - Report, without a prediction, the steps needed at each squeeze.
+
+## Verdict (8 Dec 2026, after the run)
+
+From `egg_carton_transformer.ipynb` and `results/egg_carton_transformer.json`. Nothing above was
+changed after the run.
+
+| item | measured | verdict |
+|---|---|---|
+| C1, C2 | largest difference about `1e-13` | pass |
+| P1 steeper | 0 of 200 draws over the bound; slope ratios 2.06, 4.23, 8.59 at squeezes 2, 4, 8 | holds |
+| P2 closer | 0 data points beyond the reach; mean distance × squeeze within 0.4% of squeeze 1 | holds |
+| P3 no better | start loss 33.6, 33.3, 33.3, 33.4; largest difference 1.3 standard errors | holds |
+| P4 rotary and twin | rotary: all within the quarter wave; untied twin: 6.6% not reached within half a wave | holds |
+| P5 no dominant channel | mean distance × squeeze within 1.0% of squeeze 1; about 57% of labels reached | holds |
+| P6 whole-number positions | mean distance 2.44, 2.52, 4.21, 6.54, 6.39, 3.49 at squeezes 1 to 32 | **fails** |
+| P7a softmax start loss | 6.83 at squeeze 1, 8.50 at squeeze 8, +8.9 standard errors | holds |
+| P7b travel | squeeze 8 reached accuracy 0.9 in 0 of 5 seeds; squeezes 1, 2, 4: travel 6.3, 5.6, 9.5 | **fails** (stop rule) |
+
+How the helper read the wording where it left a choice is listed in the notebook (a one-cell
+allowance for the grid in P2 and P4, with the strict counts printed too; the window of P5; paired
+standard errors in P3).
+
+**P6 failed in both halves.** On whole-number positions the nearest distance does not fall with
+the squeeze at all below `π`, and it is not flat above it: at squeeze 32 the frequency 12.8 is
+the same on whole numbers as about 0.23, a long wave again. The prediction treated whole-number
+positions as a coarse version of real ones; they are not. "Closer" is a statement about real
+positions.
+
+**P7b failed by its stop rule.** The most squeezed head did not learn the task in 2000 steps, and
+among the three that did, the travel is not ordered by the squeeze (shortest at squeeze 2). So
+"closer for scores" does not show up as shorter travel, or faster training, for this head. P7a
+says why this is not a contradiction: the softmax loss reads a whole row of scores, and a more
+squeezed start is worse for it.
+
+**P5 is now a theorem.** The scaling argument was proved the same day
+(`squeezing_divides_the_reach_and_keeps_the_share`,
+[`HyperEggCartonReach.lean`](../../lean/SquigglyLine/Theorem/HyperEggCartonReach.lean)).
