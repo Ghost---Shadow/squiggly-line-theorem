@@ -20,16 +20,14 @@ jobs:
       contents: write
     steps:
       - uses: actions/checkout@v4
-      - name: Install pandoc, XeLaTeX and fonts (cached between runs)
-        uses: awalsh128/cache-apt-pkgs-action@v1
-        with:
-          packages: pandoc texlive-xetex texlive-latex-recommended texlive-latex-extra texlive-fonts-recommended lmodern fonts-dejavu
-          version: 1.0
-      # Packages restored from the cache skip the step that builds the XeLaTeX format.
-      # Pandoc then tries to build it on the fly, writes it into its own temporary folder,
-      # and fails with "no (or empty) xelatex.fmt". Build the format here, before pandoc.
-      - name: Build the XeLaTeX format
-        run: sudo fmtutil-sys --byfmt xelatex || fmtutil-user --byfmt xelatex
+      # A plain apt install, not a cache of unpacked packages: restoring the cache skips the
+      # post-install scripts, so there was no xelatex.fmt, no font links for TeX and no
+      # fontconfig cache ("Font ... lmroman10-regular ... not loadable").
+      - name: Install pandoc, XeLaTeX and fonts
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends pandoc texlive-xetex texlive-latex-recommended texlive-latex-extra texlive-fonts-recommended lmodern fonts-lmodern fonts-dejavu fontconfig
+          sudo fc-cache -f
       - name: Build the PDF
         run: bash book/pdf/build.sh "${{ startsWith(github.ref, 'refs/tags/') && github.ref_name || 'draft' }}"
       - name: Keep the PDF as a build artifact
