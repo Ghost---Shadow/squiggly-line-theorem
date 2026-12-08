@@ -43,7 +43,7 @@ chapter lacks any of the four is also an item.
 <!-- burndown:start -->
 ![Burn-down chart: items still to do against the date, with the straight line to zero](book/notes/burndown.svg)
 
-**ETA 2027-01-14.** 324.0 items are left. The pace so far is 62 items per working day (247 items ticked on 4 working days), and the project is worked on 1 day a week, so that is 5.2 more working days. That is a short history, and the items are not of equal size, so treat it as a guess, not a promise. 6 more items were ticked in overtime, outside the working day. They lower the items left and are not counted in the pace. As of 2026-12-08. The blue line is read from git (every commit that changed this list); the dashed line is the straight line to zero at that pace. When items are added to the list the blue line goes up; such a step is not counted in the pace.
+**ETA 2027-01-20.** 315.0 items are left. The pace so far is 51 items per working day (256 items ticked on 5 working days), and the project is worked on 1 day a week, so that is 6.2 more working days. That is a short history, and the items are not of equal size, so treat it as a guess, not a promise. 6 more items were ticked in overtime, outside the working day. They lower the items left and are not counted in the pace. As of 2026-12-08. The blue line is read from git (every commit that changed this list); the dashed line is the straight line to zero at that pace. When items are added to the list the blue line goes up; such a step is not counted in the pace.
 <!-- burndown:end -->
 
 ## First priority since 2 Dec 2026: the egg carton model
@@ -96,10 +96,10 @@ checks it. A notebook item is done when it runs and its prediction has a verdict
 
 ### Egg carton transformers (Priority 1)
 
-- [ ] E1: a page on the attention score as an egg carton over the query's and the key's position, with a by-hand example
-- [ ] E2, Lean: sinusoidal attention scores are an egg carton sum, and rotary scores are its difference half
-- [ ] E2, Lean: steeper, no better and closer for the score surface, under the hypotheses it meets
-- [ ] E2, Lean: tied (rotary) phases, the statement that survives or a counterexample
+- [x] E1: a page on the attention score as an egg carton over the query's and the key's position, with a by-hand example
+- [x] E2, Lean: sinusoidal attention scores are an egg carton sum, and rotary scores are its difference half
+- [x] E2, Lean: steeper, no better and closer for the score surface, under the hypotheses it meets
+- [x] E2, Lean: tied (rotary) phases, the statement that survives or a counterexample (all three survive, through the one-input theorem in the gap; the rotary score reaches its band within a quarter wave)
 - [ ] E3: a notebook, "look g positions back" with squeezed position frequencies, and the prediction has a verdict
 - [ ] E4: a place in the book (a chapter, or a section of chapter 54)
 
@@ -112,10 +112,10 @@ checks it. A notebook item is done when it runs and its prediction has a verdict
 
 ### Amplification and distillation (Priority 3)
 
-- [ ] A1: a page on the loop, the two regimes (shrinking steps, folding steps) and the error recursion, with by-hand examples
-- [ ] A2, Lean: a function applied `k` times has slope limit at most `L ^ k`
-- [ ] A2, Lean: the error recursion of a distilled step applied `k` times
-- [ ] A2, Lean: the kinks a one-step ReLU model needs to copy `k` steps of the tent map
+- [x] A1: a page on the loop, the two regimes (shrinking steps, folding steps) and the error recursion, with by-hand examples
+- [x] A2, Lean: a function applied `k` times has slope limit at most `L ^ k`
+- [x] A2, Lean: the error recursion of a distilled step applied `k` times
+- [x] A2, Lean: the kinks a one-step ReLU model needs to copy `k` steps of the tent map
 - [ ] A3: a notebook, four rounds of amplify then distill with a dial for the slope limit, and the prediction has a verdict
 - [ ] A4: a place in the book
 - [ ] The sources checked (Christiano, Shlegeris and Amodei; Anthony, Tian and Barber; Silver and others) before they go into `references.bib`
@@ -124,7 +124,7 @@ checks it. A notebook item is done when it runs and its prediction has a verdict
 
 The two open "discs that touch" items of the second priority above are items 2 and 3 of this section of the proposal.
 
-- [ ] Chapter 12 and `book/notes/networks/rubber-disc-plate.md` say that the trained plates have one clamp per disc, cannot be built, and that their numbers are a bound
+- [x] Chapter 12 and `book/notes/networks/rubber-disc-plate.md` say that the trained plates have one clamp per disc, cannot be built, and that their numbers are a bound
 - [ ] The animation's middle panel shows the walls, the packing and the force chains
 
 ### The platonic representation hypothesis
