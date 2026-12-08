@@ -62,4 +62,20 @@ prediction is reported as failed. The same criterion is applied to every device.
 
 ## Verdict
 
-(appended after the run)
+Part 1, run on 8 Dec 2026 (`packed_discs.ipynb`, numbers in `results/packed_discs.json`).
+Part 2 has not been run.
+
+- **D1 holds.** Largest errors: contacts 5.0e-14, squeeze 9.1e-14, diagonal 2.5e-16, mixed
+  difference 8.9e-14 (threshold 1e-8). On the honeycomb the same checks give 0.76 and 0.90,
+  so the check can fail.
+- **D2 holds.** Interior median delay 0.0146 under even pressure against 1.731 under the
+  top pistons alone: ratio 0.0084 (threshold 0.05). "Even" is per length of wall; with the
+  same force per piston the ratio is 0.42.
+- **D3 holds.** Spread 5.57 at 8 rows and 10.52 at 16 rows: ratio 1.89 (between 1.6 and
+  2.4). Square packing: spread at most 7e-15 at every depth.
+- **D4 holds.** Square: smallest contact push +5.9e-4. Honeycomb: 0.28% of contacts
+  negative on average, 1.0% in the worst of 20 draws (threshold 5%).
+
+Decisions the helper made, not in the text above: a piston counts as a contact of its
+disc; the honeycomb has 110 rows, 10505 discs and 150 pistons (55 right, 95 top), against
+192 for the square; D4 is judged on the worst of 20 seeded draws.
