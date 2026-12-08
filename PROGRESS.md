@@ -148,7 +148,7 @@ The two open "discs that touch" items of the second priority above are items 2 a
 
 ### The ReLU case of double descent
 
-- [ ] R1: the rank as a capped coupon count, compared with the measured rank
+- [x] R1: the rank as a capped coupon count, compared with the measured rank
 - [ ] R2: does the rank predict the peak, across the families and input dimensions
 - [ ] R3: the whole spectrum against the test error at 513 units
 - [ ] R4: column scaling and a ridge
