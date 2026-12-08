@@ -24,11 +24,15 @@ steps, we distill it down to 1 step." This page is the plain English that comes 
 - **Distill.** Train a model to give that result in one application.
 - **Repeat.** The distilled model is the new policy.
 
-These are the established names (**recalled**, to be checked before they go into
-`references.bib`): iterated distillation and amplification (Christiano, Shlegeris and Amodei,
-2018), expert iteration (Anthony, Tian and Barber, 2017), and the training loop of AlphaGo Zero,
-where the search amplifies the network and the network is trained towards the search (Silver and
-others, 2017). The author points to Robert Miles's video on the loop, "How to Keep Improving When You're Better
+These are the established names. Iterated amplification is from Christiano, Shlegeris and
+Amodei, "Supervising strong learners by amplifying weak experts", 2018
+[@christiano2018amplification], the paper the author asked to be cited (8 Dec 2026). Its
+abstract, read for this page, describes building a training signal for a hard problem by
+combining solutions to easier subproblems, and calls the scheme closely related to expert
+iteration, without an external reward. Expert iteration (Anthony, Tian and Barber, 2017) and
+the training loop of AlphaGo Zero, where the search amplifies the network and the network is
+trained towards the search (Silver and others, 2017), are **recalled** and to be checked before
+they go into `references.bib`. The author points to Robert Miles's video on the loop, "How to Keep Improving When You're Better
 Than Any Teacher: Iterated Distillation and Amplification"; this page was checked against a
 transcript of it that the author supplied (8 Dec 2026).
 

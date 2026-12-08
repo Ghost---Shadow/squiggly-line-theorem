@@ -10,7 +10,7 @@ its authors, title and year are right. The second is that what this
 repository says the paper shows was read in the paper itself. Until the
 second is done, the claim is marked **recalled** where it is made.
 
-There are 38 entries. Chapters that cite a paper not yet listed here
+There are 39 entries. Chapters that cite a paper not yet listed here
 name it in the text, marked **recalled**.
 
 #### belkin2019reconciling
@@ -60,6 +60,14 @@ Authors, title and year checked against the publisher or arXiv on 2026-11-11. Wh
 Krzysztof Choromanski, Valerii Likhosherstov, David Dohan, Xingyou Song, Andreea Gane, Tamas Sarlos, Peter Hawkins, Jared Davis, Afroz Mohiuddin, Lukasz Kaiser, David Belanger, Lucy Colwell and Adrian Weller (2021). *Rethinking Attention with Performers*. International Conference on Learning Representations. [arXiv:2009.14794;](https://arxiv.org/abs/2009.14794;).
 
 Authors, title and year checked against the publisher or arXiv on 2026-12-02. What this repository says about it is **recalled**, not yet read in the paper.
+
+#### christiano2018amplification
+
+Paul Christiano, Buck Shlegeris and Dario Amodei (2018). *Supervising strong learners by amplifying weak experts*. [arXiv:1810.08575](https://arxiv.org/abs/1810.08575).
+
+Authors, title and year checked against the publisher or arXiv on 2026-12-08. What this repository says about it was read in the paper on 2026-12-08.
+
+Cited for: Abstract: Iterated Amplification builds a training signal for hard problems by combining solutions to easier subproblems; it is closely related to Expert Iteration but uses no external reward function
 
 #### demoura2021lean4
 
