@@ -3,7 +3,7 @@
 This page is written by `python scripts/find_theorem.py index --write`. Do not edit it by
 hand. `python scripts/find_theorem.py index --check` fails when it is out of date.
 
-It lists 877 theorems and 293 definitions of the Lean library.
+It lists 886 theorems and 295 definitions of the Lean library.
 
 ## How to look something up
 
@@ -306,6 +306,8 @@ its doc comment says first, and the file (under `lean/SquigglyLine/`).
 - `Signal`: A signal: one number for each position. `Supporting/NetworkShape/Convolution.lean`
 - `SinePhase`: The phase of a random-phase sine: a point on the circle. `Theorem/RandomPhase.lean`
 - `SlopeLimit`: The steepest a model is allowed to be: a number that is not negative. `Theorem/Sandwich.lean`
+- `SQUEEZE_ALONG_THE_DIAGONAL`: How much harder a disc is pressed along one diagonal than along the ... `Networks/PackedDiscs.lean`
+- `SQUEEZE_ALONG_THE_ROWS`: How much harder a disc is pressed along the rows than along the ... `Networks/PackedDiscs.lean`
 - `SQUIGGLY_LINE_CONJECTURE_HOLDS`: The squiggly line conjecture: more parameters, smaller expected ... `Theorem/Conjecture.lean`
 - `STARTS_CLOSER`: A bigger model has a strictly smaller expected cost at initialisation. `Theorem/Conjecture.lean`
 - `SurfaceInput`: A point of the plane: the pair of inputs `(across, up)`. `Theorem/EggCarton.lean`
@@ -602,6 +604,18 @@ write the name.
 - `NEVER_TURNS.chain_never_turns`: Chaining two functions that never turn gives a function that never turns.
 - `narrow_chain_never_turns`: A one-neuron-per-layer network never turns, whatever its depth and weights.
 - `NEVER_TURNS.middle_output_is_between_the_outer_two`: What "never turns" means for three inputs in a row: the middle output lies between the outer two.
+
+#### [PackedDiscs.lean](../../lean/SquigglyLine/Networks/PackedDiscs.lean): Rubber discs packed in a frame and pressed from the walls.
+
+- `every_contact_in_a_pushed_row_carries_the_push`: Every contact in a pushed row carries the push.
+- `disc_in_a_square_packing_is_squeezed_by_row_push_minus_column_push`: A disc in a square packing is squeezed by row push minus column push.
+- `three_cosines_a_third_of_a_turn_apart_add_to_zero`: Three waves a third of a turn apart add to zero (cosines).
+- `three_sines_a_third_of_a_turn_apart_add_to_zero`: Three waves a third of a turn apart add to zero (sines).
+- `disc_pushed_equally_from_six_sides_is_not_squeezed`: A disc pushed equally from six sides is not squeezed.
+- `square_packing_delay_is_a_row_part_minus_a_column_part`: The delays of a square packing are a row part minus a column part.
+- `square_packing_cannot_show_a_checkerboard`: A square packing cannot show a checkerboard.
+- `square_packing_along_the_polarizers_is_dark`: A square packing along the polarizers is dark.
+- `square_packing_on_the_diagonal_is_a_row_wave_times_a_column_wave`: A square packing on the diagonal is one row wave times one column wave.
 
 #### [Polarizer.lean](../../lean/SquigglyLine/Networks/Polarizer.lean): ReLU as a polarizer with a wide opening.
 
