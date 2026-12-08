@@ -350,6 +350,7 @@ SquigglyLine.input_noise_is_a_charge_on_slope: Classical.choice, Quot.sound, pro
 SquigglyLine.input_noise_is_heat_plus_a_charge_for_a_curve_with_a_slope_limit: Classical.choice, Quot.sound, propext
 SquigglyLine.input_noise_is_heat_plus_a_variance_charge: Classical.choice, Quot.sound, propext
 SquigglyLine.input_noise_on_a_line_costs_slope_squared_times_spread_squared: Classical.choice, Quot.sound, propext
+SquigglyLine.inverses_of_nearly_equal_kernels_differ_by_gap_over_floors: Classical.choice, Quot.sound, propext
 SquigglyLine.irrational_steps_come_near_every_point_in_bounded_time: Classical.choice, Quot.sound, propext
 SquigglyLine.kernel_is_symmetric: Classical.choice, Quot.sound, propext
 SquigglyLine.kernel_of_predictor_in_coordinates: Classical.choice, Quot.sound, propext
@@ -433,6 +434,8 @@ SquigglyLine.nearest_distance_of_sine_is_between_two_bounds: Classical.choice, Q
 SquigglyLine.nearest_distance_of_tent_layers_is_at_most_one_over_two_to_the_layers: Classical.choice, Quot.sound, propext
 SquigglyLine.nearest_entry_is_the_gentlest_snap: Classical.choice, Quot.sound, propext
 SquigglyLine.nearest_neighbour_error_is_at_most_slope_times_distance: Classical.choice, Quot.sound, propext
+SquigglyLine.nearly_same_kernel_gives_nearly_same_correction: Classical.choice, Quot.sound, propext
+SquigglyLine.nearly_same_kernel_gives_nearly_same_fitted_curve: Classical.choice, Quot.sound, propext
 SquigglyLine.network_slope_is_at_most_product_of_layer_slopes: Classical.choice, Quot.sound, propext
 SquigglyLine.network_with_no_kink_inside_is_a_straight_line: Classical.choice, Quot.sound, propext
 SquigglyLine.no_barrier: Classical.choice, Quot.sound, propext

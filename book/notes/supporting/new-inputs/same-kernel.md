@@ -74,9 +74,9 @@ they are shown to be equivalent for prediction as well.
 ## What is not shown
 
 - **That kernels converge.** This is the hypothesis itself. **open**
-- **Nearly the same kernel.** Real kernels would agree only roughly. That
-  nearly equal kernels give nearly equal predictions is expected and is not
-  proved here. **open**
+- **Nearly the same kernel.** Real kernels agree only roughly. This was open
+  until 8 Dec 2026; the bound is now **proved** in the last section of this
+  page, and it is weaker than expected near the interpolation threshold.
 - **Kernels that move.** A deep network's kernel changes during training. The
   result is for kernels that stay fixed. **open**
 
@@ -92,4 +92,65 @@ So they have the same slope limits and the same nearest distance to every data p
 to the kernel, not to the architecture: two networks that agree in the platonic sense draw the
 same squiggly line. This is item K1 of
 [the proposal of 8 Dec 2026](../../../proposals/proposal-20261208.md); what happens when the
-kernels only nearly agree is K2, not done yet.
+kernels only nearly agree is K2, the next section.
+
+## Nearly the same kernel, nearly the same squiggly line (added 8 Dec 2026)
+
+Item K2 of the proposal. Plain English first; the Lean is
+[`NearlySameKernel.lean`](../../../../lean/SquigglyLine/Supporting/NewInputs/NearlySameKernel.lean).
+
+**Where the bound has to be stated.** At the training points both models fit the labels, so
+there the two fits agree whatever the kernels are. A bound there says nothing. The question is
+about a **new input** `x`, between the training points.
+
+**The setting.** Each model has a kernel on the training points (a matrix `K`) and, for the new
+input, a **test row** `k(x)`: the kernel between `x` and each training point. Both start from
+the same curve and so have the same residual `r` (labels minus starting outputs). The fitted
+answer at `x` is
+
+    start(x) + k(x) · K⁻¹ r.
+
+The **floor** `s` of a kernel is the least it stretches any vector (for a symmetric kernel, its
+smallest eigenvalue), so that `‖K⁻¹ v‖ ≤ ‖v‖ / s`. The two kernels differ by at most `δ`:
+`‖K₁ v − K₂ v‖ ≤ δ ‖v‖` for every `v` (the operator norm of the difference).
+
+**The statement (proved:** `nearly_same_kernel_gives_nearly_same_fitted_curve`**).** At every
+input `x`, the two fitted curves differ by at most
+
+    ‖k₁(x) − k₂(x)‖ × ‖r‖ / s₁   +   ‖k₂(x)‖ × δ × ‖r‖ / (s₁ × s₂).
+
+*Why.* The starting curves cancel. What is left is `k₁ · K₁⁻¹ r − k₂ · K₂⁻¹ r`. Add and subtract
+`k₂ · K₁⁻¹ r`:
+
+    (k₁ − k₂) · K₁⁻¹ r   +   k₂ · (K₁⁻¹ r − K₂⁻¹ r).
+
+The first piece is at most `‖k₁ − k₂‖ × ‖r‖ / s₁`. For the second, write `w = K₂⁻¹ r`. Then
+`K₁⁻¹ r − w = K₁⁻¹ (K₂ w − K₁ w)`, because `K₂ w = r` and `K₁⁻¹ K₁ w = w`. Its length is at most
+`δ ‖w‖ / s₁`, and `‖w‖ ≤ ‖r‖ / s₂`
+(`inverses_of_nearly_equal_kernels_differ_by_gap_over_floors`). This is the standard
+perturbation bound for the inverse of a matrix (**recalled**: for example Horn and Johnson,
+"Matrix Analysis").
+
+**An example by hand, far from the threshold.** One training point. `K₁ = 1`, `K₂ = 1.1`, so
+`δ = 0.1` and the floors are 1 and 1.1. Test rows `0.5` and `0.6`, residual `2`. The corrections
+are `0.5 × 2 / 1 = 1` and `0.6 × 2 / 1.1 = 1.091`; they differ by `0.091`. The bound is
+`0.1 × 2 / 1 + 0.6 × 0.1 × 2 / 1.1 = 0.2 + 0.109 = 0.309`.
+
+**The same example near the threshold.** `K₁ = 0.01`, `K₂ = 0.011`: the kernels differ by
+`0.001`. The same test row `0.5` for both, residual `2`. The corrections are
+`0.5 × 2 / 0.01 = 100` and `0.5 × 2 / 0.011 = 90.9`. **Two kernels that differ by one part in a
+thousand of the label scale draw curves that are 9 apart at this input.** The bound's second
+term is `0.5 × 0.001 × 2 / (0.01 × 0.011) = 9.09`, and it is met.
+
+**What it says about the platonic hypothesis.** Agreement of kernels is what the hypothesis
+measures. The bound divides that agreement by the product of the floors. Near the
+interpolation threshold of double descent the floor is tiny: the last direction to appear is
+very weak ([chapter 10](../../../10-the-kernel.md), "Double descent"; the floor is that
+direction's strength). So two models can agree almost perfectly in the
+platonic sense and still draw very different curves between the training points. The hypothesis
+does not make this prediction. Whether real pairs of models show it is K3, a notebook, not run
+yet. **open**
+
+**What is not shown.** The bound is an upper limit: it does not say the curves must differ. The
+by-hand example meets it, with one training point; for many points, how often it is nearly met
+is the experiment's question. And the kernels are fixed, as everywhere on this page.

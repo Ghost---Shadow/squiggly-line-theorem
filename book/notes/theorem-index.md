@@ -3,7 +3,7 @@
 This page is written by `python scripts/find_theorem.py index --write`. Do not edit it by
 hand. `python scripts/find_theorem.py index --check` fails when it is out of date.
 
-It lists 855 theorems and 292 definitions of the Lean library.
+It lists 858 theorems and 292 definitions of the Lean library.
 
 ## How to look something up
 
@@ -1247,6 +1247,12 @@ write the name.
 - `guidance_moves_along_the_prompt_direction`: Guidance moves from the plain prediction in the direction of the prompt, `1 + guidance_strength` ... (ch 38)
 - `guided_step_is_longer_by_one_plus_strength`: The guided step is `1 + guidance_strength` times as long as the plain step. (ch 38)
 - `guidance_is_not_an_average`: Guidance is not an average. (ch 38)
+
+#### [NearlySameKernel.lean](../../lean/SquigglyLine/Supporting/NewInputs/NearlySameKernel.lean): Nearly the same kernel, nearly the same squiggly line, at new inputs.
+
+- `inverses_of_nearly_equal_kernels_differ_by_gap_over_floors`: The inverses differ by the gap over both floors.
+- `nearly_same_kernel_gives_nearly_same_correction`: Nearly the same kernel, nearly the same correction.
+- `nearly_same_kernel_gives_nearly_same_fitted_curve`: Nearly the same kernel, nearly the same fitted curve, at a new input.
 
 #### [Neighbours.lean](../../lean/SquigglyLine/Supporting/NewInputs/Neighbours.lean): Nearest neighbours, k-means and contrastive learning: three uses of nearness.
 

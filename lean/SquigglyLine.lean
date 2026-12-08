@@ -231,6 +231,7 @@ import SquigglyLine.Supporting.NetworkShape.Temperature
 -- 3. Supporting material: what a fit does to new inputs
 import SquigglyLine.Supporting.NewInputs.SameKernel
 import SquigglyLine.Supporting.NewInputs.SameKernelSameCurve
+import SquigglyLine.Supporting.NewInputs.NearlySameKernel
 import SquigglyLine.Supporting.NewInputs.BenignOverfitting
 import SquigglyLine.Supporting.NewInputs.BiasVariance
 import SquigglyLine.Supporting.NewInputs.Forgetting
