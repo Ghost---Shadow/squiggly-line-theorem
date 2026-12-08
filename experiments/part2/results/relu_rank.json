@@ -1,0 +1,616 @@
+{
+ "seeds": {
+  "spread": 20261208,
+  "standard": 20261209
+ },
+ "data_sets": 300,
+ "inputs": 20,
+ "choices": [
+  "1. Every (start, P, data set) is its own independent draw: fresh 20 inputs and fresh P units (not a prefix of one big draw). One generator per start.",
+  "2. Training inputs uniform on [-1, 1], sorted. Facing right means slope a > 0. Gap of a bend t = number of inputs below t (so t = bend, gap 0 left of all, gap 20 right of all).",
+  "3. Standard start: relu(a x + b) is the unit relu(a (x - t)) with t = -b / a, so the same facing and gap rule applies; the feature matrix is built from a x + b directly.",
+  "4. Default rank = numpy.linalg.matrix_rank default tolerance (S.max * max(shape) * eps); large-tolerance rank = 100 times that tolerance. N1 asks both; N2, N3 and the table use the default tolerance, and N2 is also reported for the large one.",
+  "5. straight_units counts the units as drawn (before tidying) facing right in gap 0 or facing left in gap n; the tidying steps are used only for the chain and spare_links.",
+  "6. Tidying: per (gap, facing) keep at most 2; also at most 1 facing left in gap 1 and at most 1 facing right in gap n-1. Applies to gaps 1..n-1 (the chain); units in gap 0 and n are never on the chain.",
+  "7. spare_links: a piece qualifies if its kept units (links and loose ends) include both facings, or a right-facing unit in gap 1, or a left-facing unit in gap n-1.",
+  "8. 'Inner points with no link' = inner points with no link and no loose end attached (after tidying).",
+  "9. Dead share and straight-line share are shares of the P units as drawn (before tidying).",
+  "10. N2 fails a draw if the rank is above the estimate, or below it by anything other than exactly 1. A violation of N1 is judged separately for each tolerance; a saved draw lists which.",
+  "11. A [FAIL] does not stop the notebook (no assert): the booleans are printed and stored in the JSON, so a failure is reported, not hidden."
+ ],
+ "N1": {
+  "result": {
+   "spread": {
+    "draws": 6300,
+    "violations_default_tolerance": 0,
+    "violations_large_tolerance": 0
+   },
+   "standard": {
+    "draws": 5400,
+    "violations_default_tolerance": 0,
+    "violations_large_tolerance": 0
+   }
+  },
+  "passed": true
+ },
+ "N2": {
+  "result": {
+   "spread": {
+    "draws": 6300,
+    "above_estimate": 0,
+    "equal_share": 0.9979365079365079,
+    "lower_by_one": 13,
+    "lower_by_other": 0,
+    "large_tolerance_equal_share": 0.9979365079365079,
+    "large_tolerance_above": 0,
+    "large_tolerance_lower_by_other": 0
+   },
+   "standard": {
+    "draws": 5400,
+    "above_estimate": 0,
+    "equal_share": 1.0,
+    "lower_by_one": 0,
+    "lower_by_other": 0,
+    "large_tolerance_equal_share": 1.0,
+    "large_tolerance_above": 0,
+    "large_tolerance_lower_by_other": 0
+   }
+  },
+  "passed": true
+ },
+ "N3": {
+  "result": {
+   "spread": {
+    "largest_median_gap": 0.0,
+    "at_P": [
+     3,
+     5,
+     9,
+     13,
+     17,
+     19,
+     20,
+     21,
+     23,
+     25,
+     29,
+     33,
+     37,
+     41,
+     49,
+     57,
+     65,
+     97,
+     129,
+     257,
+     513
+    ],
+    "all_within_1": true,
+    "any_over_2": false
+   },
+   "standard": {
+    "largest_median_gap": 0.0,
+    "at_P": [
+     3,
+     5,
+     9,
+     13,
+     17,
+     19,
+     20,
+     21,
+     22,
+     23,
+     25,
+     29,
+     33,
+     49,
+     65,
+     129,
+     257,
+     513
+    ],
+    "all_within_1": true,
+    "any_over_2": false
+   }
+  },
+  "passed": true
+ },
+ "N4": {
+  "result": {
+   "median_per_orientation": 17.0,
+   "median_rank": 14.0,
+   "excess": 3.0
+  },
+  "passed": true
+ },
+ "tolerance_comparison": {
+  "spread": {
+   "differing_draws": 0,
+   "draws": 6300,
+   "share": 0.0,
+   "share_above_2_percent": false,
+   "worst_P_share": [
+    0.0,
+    513
+   ]
+  },
+  "standard": {
+   "differing_draws": 0,
+   "draws": 5400,
+   "share": 0.0,
+   "share_above_2_percent": false,
+   "worst_P_share": [
+    0.0,
+    513
+   ]
+  }
+ },
+ "first_P_with_median_rank_20": {
+  "spread": 97,
+  "standard": 257
+ },
+ "medians": {
+  "spread": {
+   "3": {
+    "rank": 3.0,
+    "rank_large": 3.0,
+    "chain_count": 3.0,
+    "estimate": 3.0,
+    "per_orientation": 3.0,
+    "dead_share": 0.0,
+    "straight_share": 0.0,
+    "points_without_link": 14.0,
+    "mean_points_without_link": 13.66
+   },
+   "5": {
+    "rank": 5.0,
+    "rank_large": 5.0,
+    "chain_count": 5.0,
+    "estimate": 5.0,
+    "per_orientation": 5.0,
+    "dead_share": 0.0,
+    "straight_share": 0.0,
+    "points_without_link": 11.0,
+    "mean_points_without_link": 11.456666666666667
+   },
+   "9": {
+    "rank": 8.0,
+    "rank_large": 8.0,
+    "chain_count": 7.0,
+    "estimate": 8.0,
+    "per_orientation": 9.0,
+    "dead_share": 0.0,
+    "straight_share": 0.0,
+    "points_without_link": 8.0,
+    "mean_points_without_link": 8.353333333333333
+   },
+   "13": {
+    "rank": 11.0,
+    "rank_large": 11.0,
+    "chain_count": 9.5,
+    "estimate": 11.0,
+    "per_orientation": 12.0,
+    "dead_share": 0.0,
+    "straight_share": 0.0,
+    "points_without_link": 6.5,
+    "mean_points_without_link": 6.626666666666667
+   },
+   "17": {
+    "rank": 13.0,
+    "rank_large": 13.0,
+    "chain_count": 11.0,
+    "estimate": 13.0,
+    "per_orientation": 15.0,
+    "dead_share": 0.0,
+    "straight_share": 0.0,
+    "points_without_link": 5.0,
+    "mean_points_without_link": 5.066666666666666
+   },
+   "19": {
+    "rank": 14.0,
+    "rank_large": 14.0,
+    "chain_count": 12.0,
+    "estimate": 14.0,
+    "per_orientation": 17.0,
+    "dead_share": 0.05263157894736842,
+    "straight_share": 0.05263157894736842,
+    "points_without_link": 4.5,
+    "mean_points_without_link": 4.676666666666667
+   },
+   "20": {
+    "rank": 14.0,
+    "rank_large": 14.0,
+    "chain_count": 12.0,
+    "estimate": 14.0,
+    "per_orientation": 17.0,
+    "dead_share": 0.05,
+    "straight_share": 0.05,
+    "points_without_link": 4.0,
+    "mean_points_without_link": 4.476666666666667
+   },
+   "21": {
+    "rank": 14.0,
+    "rank_large": 14.0,
+    "chain_count": 12.0,
+    "estimate": 14.0,
+    "per_orientation": 18.0,
+    "dead_share": 0.047619047619047616,
+    "straight_share": 0.047619047619047616,
+    "points_without_link": 4.0,
+    "mean_points_without_link": 4.193333333333333
+   },
+   "23": {
+    "rank": 15.0,
+    "rank_large": 15.0,
+    "chain_count": 13.0,
+    "estimate": 15.0,
+    "per_orientation": 19.0,
+    "dead_share": 0.043478260869565216,
+    "straight_share": 0.043478260869565216,
+    "points_without_link": 4.0,
+    "mean_points_without_link": 3.7466666666666666
+   },
+   "25": {
+    "rank": 16.0,
+    "rank_large": 16.0,
+    "chain_count": 14.0,
+    "estimate": 16.0,
+    "per_orientation": 20.0,
+    "dead_share": 0.04,
+    "straight_share": 0.04,
+    "points_without_link": 3.0,
+    "mean_points_without_link": 3.5833333333333335
+   },
+   "29": {
+    "rank": 16.0,
+    "rank_large": 16.0,
+    "chain_count": 14.0,
+    "estimate": 16.0,
+    "per_orientation": 20.0,
+    "dead_share": 0.034482758620689655,
+    "straight_share": 0.034482758620689655,
+    "points_without_link": 3.0,
+    "mean_points_without_link": 2.933333333333333
+   },
+   "33": {
+    "rank": 17.0,
+    "rank_large": 17.0,
+    "chain_count": 15.0,
+    "estimate": 17.0,
+    "per_orientation": 20.0,
+    "dead_share": 0.030303030303030304,
+    "straight_share": 0.030303030303030304,
+    "points_without_link": 2.0,
+    "mean_points_without_link": 2.5533333333333332
+   },
+   "37": {
+    "rank": 17.0,
+    "rank_large": 17.0,
+    "chain_count": 15.0,
+    "estimate": 17.0,
+    "per_orientation": 20.0,
+    "dead_share": 0.02702702702702703,
+    "straight_share": 0.02702702702702703,
+    "points_without_link": 2.0,
+    "mean_points_without_link": 2.27
+   },
+   "41": {
+    "rank": 18.0,
+    "rank_large": 18.0,
+    "chain_count": 16.0,
+    "estimate": 18.0,
+    "per_orientation": 20.0,
+    "dead_share": 0.04878048780487805,
+    "straight_share": 0.04878048780487805,
+    "points_without_link": 2.0,
+    "mean_points_without_link": 1.7666666666666666
+   },
+   "49": {
+    "rank": 19.0,
+    "rank_large": 19.0,
+    "chain_count": 17.0,
+    "estimate": 19.0,
+    "per_orientation": 20.0,
+    "dead_share": 0.04081632653061224,
+    "straight_share": 0.04081632653061224,
+    "points_without_link": 1.0,
+    "mean_points_without_link": 1.3066666666666666
+   },
+   "57": {
+    "rank": 19.0,
+    "rank_large": 19.0,
+    "chain_count": 17.0,
+    "estimate": 19.0,
+    "per_orientation": 20.0,
+    "dead_share": 0.03508771929824561,
+    "straight_share": 0.03508771929824561,
+    "points_without_link": 1.0,
+    "mean_points_without_link": 1.1766666666666667
+   },
+   "65": {
+    "rank": 19.0,
+    "rank_large": 19.0,
+    "chain_count": 17.0,
+    "estimate": 19.0,
+    "per_orientation": 20.0,
+    "dead_share": 0.03076923076923077,
+    "straight_share": 0.03076923076923077,
+    "points_without_link": 1.0,
+    "mean_points_without_link": 0.91
+   },
+   "97": {
+    "rank": 20.0,
+    "rank_large": 20.0,
+    "chain_count": 18.0,
+    "estimate": 20.0,
+    "per_orientation": 20.0,
+    "dead_share": 0.041237113402061855,
+    "straight_share": 0.030927835051546393,
+    "points_without_link": 0.0,
+    "mean_points_without_link": 0.47333333333333333
+   },
+   "129": {
+    "rank": 20.0,
+    "rank_large": 20.0,
+    "chain_count": 18.0,
+    "estimate": 20.0,
+    "per_orientation": 20.0,
+    "dead_share": 0.03875968992248062,
+    "straight_share": 0.03875968992248062,
+    "points_without_link": 0.0,
+    "mean_points_without_link": 0.30666666666666664
+   },
+   "257": {
+    "rank": 20.0,
+    "rank_large": 20.0,
+    "chain_count": 18.0,
+    "estimate": 20.0,
+    "per_orientation": 20.0,
+    "dead_share": 0.038910505836575876,
+    "straight_share": 0.042801556420233464,
+    "points_without_link": 0.0,
+    "mean_points_without_link": 0.06333333333333334
+   },
+   "513": {
+    "rank": 20.0,
+    "rank_large": 20.0,
+    "chain_count": 18.0,
+    "estimate": 20.0,
+    "per_orientation": 20.0,
+    "dead_share": 0.037037037037037035,
+    "straight_share": 0.037037037037037035,
+    "points_without_link": 0.0,
+    "mean_points_without_link": 0.006666666666666667
+   }
+  },
+  "standard": {
+   "3": {
+    "rank": 2.0,
+    "rank_large": 2.0,
+    "chain_count": 1.0,
+    "estimate": 2.0,
+    "per_orientation": 2.0,
+    "dead_share": 0.3333333333333333,
+    "straight_share": 0.3333333333333333,
+    "points_without_link": 16.0,
+    "mean_points_without_link": 15.543333333333333
+   },
+   "5": {
+    "rank": 4.0,
+    "rank_large": 4.0,
+    "chain_count": 2.0,
+    "estimate": 4.0,
+    "per_orientation": 4.0,
+    "dead_share": 0.2,
+    "straight_share": 0.2,
+    "points_without_link": 14.0,
+    "mean_points_without_link": 14.13
+   },
+   "9": {
+    "rank": 6.0,
+    "rank_large": 6.0,
+    "chain_count": 4.0,
+    "estimate": 6.0,
+    "per_orientation": 6.0,
+    "dead_share": 0.2222222222222222,
+    "straight_share": 0.2222222222222222,
+    "points_without_link": 12.0,
+    "mean_points_without_link": 12.0
+   },
+   "13": {
+    "rank": 8.0,
+    "rank_large": 8.0,
+    "chain_count": 6.0,
+    "estimate": 8.0,
+    "per_orientation": 9.0,
+    "dead_share": 0.23076923076923078,
+    "straight_share": 0.23076923076923078,
+    "points_without_link": 10.0,
+    "mean_points_without_link": 10.196666666666667
+   },
+   "17": {
+    "rank": 9.0,
+    "rank_large": 9.0,
+    "chain_count": 7.0,
+    "estimate": 9.0,
+    "per_orientation": 11.0,
+    "dead_share": 0.29411764705882354,
+    "straight_share": 0.29411764705882354,
+    "points_without_link": 9.0,
+    "mean_points_without_link": 8.836666666666666
+   },
+   "19": {
+    "rank": 10.0,
+    "rank_large": 10.0,
+    "chain_count": 8.0,
+    "estimate": 10.0,
+    "per_orientation": 12.0,
+    "dead_share": 0.2631578947368421,
+    "straight_share": 0.2631578947368421,
+    "points_without_link": 8.0,
+    "mean_points_without_link": 8.04
+   },
+   "20": {
+    "rank": 10.0,
+    "rank_large": 10.0,
+    "chain_count": 8.0,
+    "estimate": 10.0,
+    "per_orientation": 12.0,
+    "dead_share": 0.25,
+    "straight_share": 0.25,
+    "points_without_link": 8.0,
+    "mean_points_without_link": 7.873333333333333
+   },
+   "21": {
+    "rank": 10.0,
+    "rank_large": 10.0,
+    "chain_count": 8.0,
+    "estimate": 10.0,
+    "per_orientation": 13.0,
+    "dead_share": 0.23809523809523808,
+    "straight_share": 0.23809523809523808,
+    "points_without_link": 8.0,
+    "mean_points_without_link": 7.706666666666667
+   },
+   "22": {
+    "rank": 10.0,
+    "rank_large": 10.0,
+    "chain_count": 8.0,
+    "estimate": 10.0,
+    "per_orientation": 13.0,
+    "dead_share": 0.2727272727272727,
+    "straight_share": 0.2727272727272727,
+    "points_without_link": 7.0,
+    "mean_points_without_link": 7.433333333333334
+   },
+   "23": {
+    "rank": 11.0,
+    "rank_large": 11.0,
+    "chain_count": 9.0,
+    "estimate": 11.0,
+    "per_orientation": 14.0,
+    "dead_share": 0.2608695652173913,
+    "straight_share": 0.2608695652173913,
+    "points_without_link": 7.0,
+    "mean_points_without_link": 6.923333333333333
+   },
+   "25": {
+    "rank": 11.0,
+    "rank_large": 11.0,
+    "chain_count": 9.0,
+    "estimate": 11.0,
+    "per_orientation": 15.0,
+    "dead_share": 0.28,
+    "straight_share": 0.24,
+    "points_without_link": 7.0,
+    "mean_points_without_link": 6.793333333333333
+   },
+   "29": {
+    "rank": 12.0,
+    "rank_large": 12.0,
+    "chain_count": 10.0,
+    "estimate": 12.0,
+    "per_orientation": 16.0,
+    "dead_share": 0.27586206896551724,
+    "straight_share": 0.25862068965517243,
+    "points_without_link": 6.0,
+    "mean_points_without_link": 6.1
+   },
+   "33": {
+    "rank": 13.0,
+    "rank_large": 13.0,
+    "chain_count": 11.0,
+    "estimate": 13.0,
+    "per_orientation": 18.0,
+    "dead_share": 0.2727272727272727,
+    "straight_share": 0.2727272727272727,
+    "points_without_link": 5.0,
+    "mean_points_without_link": 5.3933333333333335
+   },
+   "49": {
+    "rank": 15.0,
+    "rank_large": 15.0,
+    "chain_count": 13.0,
+    "estimate": 15.0,
+    "per_orientation": 20.0,
+    "dead_share": 0.2653061224489796,
+    "straight_share": 0.2653061224489796,
+    "points_without_link": 4.0,
+    "mean_points_without_link": 3.6733333333333333
+   },
+   "65": {
+    "rank": 17.0,
+    "rank_large": 17.0,
+    "chain_count": 15.0,
+    "estimate": 17.0,
+    "per_orientation": 20.0,
+    "dead_share": 0.26153846153846155,
+    "straight_share": 0.26153846153846155,
+    "points_without_link": 2.0,
+    "mean_points_without_link": 2.6333333333333333
+   },
+   "129": {
+    "rank": 19.0,
+    "rank_large": 19.0,
+    "chain_count": 17.0,
+    "estimate": 19.0,
+    "per_orientation": 20.0,
+    "dead_share": 0.26356589147286824,
+    "straight_share": 0.26356589147286824,
+    "points_without_link": 1.0,
+    "mean_points_without_link": 1.0533333333333332
+   },
+   "257": {
+    "rank": 20.0,
+    "rank_large": 20.0,
+    "chain_count": 18.0,
+    "estimate": 20.0,
+    "per_orientation": 20.0,
+    "dead_share": 0.26459143968871596,
+    "straight_share": 0.26848249027237353,
+    "points_without_link": 0.0,
+    "mean_points_without_link": 0.3233333333333333
+   },
+   "513": {
+    "rank": 20.0,
+    "rank_large": 20.0,
+    "chain_count": 18.0,
+    "estimate": 20.0,
+    "per_orientation": 20.0,
+    "dead_share": 0.2631578947368421,
+    "straight_share": 0.26705653021442494,
+    "points_without_link": 0.0,
+    "mean_points_without_link": 0.06333333333333334
+   }
+  }
+ },
+ "violations": {
+  "spread": {
+   "N1_default": 0,
+   "N1_large": 0,
+   "N2_above": 0,
+   "N2_not_one_below": 0,
+   "N2_equal": 6287,
+   "draws": 6300
+  },
+  "standard": {
+   "N1_default": 0,
+   "N1_large": 0,
+   "N2_above": 0,
+   "N2_not_one_below": 0,
+   "N2_equal": 5400,
+   "draws": 5400
+  }
+ },
+ "saved_violating_draws": {
+  "spread": {
+   "N1": [],
+   "N2": []
+  },
+  "standard": {
+   "N1": [],
+   "N2": []
+  }
+ }
+}

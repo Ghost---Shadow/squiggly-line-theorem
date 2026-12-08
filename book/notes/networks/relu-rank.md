@@ -106,10 +106,41 @@ features, and differ only in straight lines, of which there are two in all. Coun
 orientation, 20 units in 38 bins would nearly all count, a rank near 19. The measured median
 rank at 20 units was 14 (**measured**, 6 Dec 2026, in the removed runs).
 
+## What was measured
+
+[`relu_rank.ipynb`](../../../experiments/part2/relu_rank.ipynb), with the predictions written
+before it existed
+([`PREDICTIONS-relu-rank.md`](../../../experiments/part2/PREDICTIONS-relu-rank.md)). 300 data
+sets for each number of units, two starts (bends spread over the data; the standard start).
+All **measured**, and all four predictions hold.
+
+![Diagram, a schematic and not a measurement: six training points with unit bends in gaps 2, 3 and 3, drawn as the chain of inner points 2 to 5 with three links; beside it a unit facing right and a unit facing left with the same bend, and the straight line that is their difference.](../../figures/relu-rank-diagram-chain.png)
+
+- **The bounds of Statement 4 held in every draw**: 0 of 11,700 outside
+  `chain_count <= rank <= min(20, chain_count + 2)`.
+- **The estimate is the rank, nearly always**: never too low, equal in 99.79% of the draws with
+  spread bends (one too high in the other 13) and in every draw of the standard start.
+- **The medians agree at every number of units**, for both starts.
+- **The count per orientation overshoots**: a median of 17 against a rank of 14 at 20 units.
+
+| units | rank, spread | chain count, spread | rank, standard | chain count, standard |
+|---|---|---|---|---|
+| 20 | 14 | 12 | 10 | 8 |
+| 65 | 19 | 17 | 17 | 15 |
+| 257 | 20 | 18 | 20 | 18 |
+
+(medians of 300 data sets; the estimate equals the rank in every cell)
+
+![Graph of the measured median rank against the number of ReLU units on a logarithmic axis, for bends spread over the data and for the standard start, with the median estimate lying on it, the median chain count two below it, and for the spread start the count per orientation, which reaches 20 at about 25 units while the rank reaches 20 only at 97.](../../figures/relu-rank-measured-and-counted.png)
+
+So the rank of this layer is a count on a chain, and the threshold "as many different features
+as points" is at 97 units for spread bends and 257 for the standard start, not at 20. Whether
+that rank predicts where the test error peaks is item R2, not run.
+
 ## What is not shown
 
-- Statements 1 to 4 are argued in words and are not in Lean. The notebook tests them draw by
-  draw (see the predictions).
+- Statements 1 to 4 are argued in words and are not in Lean. The notebook found no draw
+  against them, which is not a proof.
 - The expected chain count as a closed formula in `P`. It depends on the gap widths; the
   notebook computes it by drawing.
 - More than one input dimension, where a bend is a line or a plane and not a point (item R2).

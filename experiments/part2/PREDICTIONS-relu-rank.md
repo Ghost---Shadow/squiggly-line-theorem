@@ -51,3 +51,18 @@ taken out.
 
 For each `P`: the share of dead units, the share of straight-line units, the mean number of
 inner points with no link, and the first `P` at which the median rank is 20.
+
+## Verdict (8 Dec 2026, after the run)
+
+From `relu_rank.ipynb` and `results/relu_rank.json`. Nothing above was changed after the run.
+
+| item | measured | verdict |
+|---|---|---|
+| N1 bounds | 0 draws outside the bounds, of 6300 (spread) and 5400 (standard), at both tolerances | holds |
+| N2 estimate | never above the estimate; equal in 99.79% of the spread draws (13 lower by exactly 1) and in 100% of the standard draws | holds |
+| N3 medians | the median estimate equals the median rank at every `P` of both grids | holds |
+| N4 the proposal's count | median 17 against a median rank of 14 at `P = 20`, spread start | holds |
+
+The two rank tolerances agreed in all 11,700 draws. The median rank first reaches 20 at 97 units
+(spread) and 257 units (standard), as in the removed runs of 6 Dec 2026.
+
