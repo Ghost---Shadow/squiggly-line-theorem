@@ -3,7 +3,7 @@
 This page is written by `python scripts/find_theorem.py index --write`. Do not edit it by
 hand. `python scripts/find_theorem.py index --check` fails when it is out of date.
 
-It lists 853 theorems and 292 definitions of the Lean library.
+It lists 855 theorems and 292 definitions of the Lean library.
 
 ## How to look something up
 
@@ -1277,6 +1277,11 @@ write the name.
 - `gradient_step_moves_a_prediction_through_the_kernel`: A step moves a prediction through the kernel only. (ch 42)
 - `same_kernel_gives_same_predictions`: Same kernel, same predictions. (ch 42)
 - `same_kernel_gives_same_final_answer`: Same kernel, same answer in the end. (ch 42)
+
+#### [SameKernelSameCurve.lean](../../lean/SquigglyLine/Supporting/NewInputs/SameKernelSameCurve.lean): Same kernel, same squiggly line.
+
+- `same_kernel_gives_same_fitted_curve`: Same kernel, same fitted curve.
+- `same_kernel_gives_same_slope_limit_and_nearest_distance`: Same kernel, same squiggly line.
 
 ### Supporting/Training
 

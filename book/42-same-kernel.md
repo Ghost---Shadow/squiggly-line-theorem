@@ -166,7 +166,7 @@ errors.
 The **platonic representation hypothesis** says that different networks,
 trained in different ways and even on different kinds of data, drift
 towards the same way of representing the world, and that "the same way"
-can be measured with kernels (**recalled**: Huh, Cheng, Wang and Isola
+can be measured with kernels (**recalled**: Huh, Cheung, Wang and Isola
 2024). The hypothesis is a claim about real networks. It is not proved
 here.
 

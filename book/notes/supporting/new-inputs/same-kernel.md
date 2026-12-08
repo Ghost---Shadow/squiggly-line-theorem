@@ -11,7 +11,7 @@ done. Each statement is marked **proved** (in
 
 The platonic representation hypothesis says that different networks, trained
 in different ways and even on different kinds of data, are drifting towards the
-same way of representing the world (**recalled**: Huh, Cheng, Wang and Isola
+same way of representing the world (**recalled**: Huh, Cheung, Wang and Isola
 2024). "The same way" is measured with kernels: for each pair of inputs, how
 alike does the network think they are? Two networks agree when their tables of
 likeness agree.
@@ -79,3 +79,17 @@ they are shown to be equivalent for prediction as well.
   proved here. **open**
 - **Kernels that move.** A deep network's kernel changes during training. The
   result is for kernels that stay fixed. **open**
+
+## Same kernel, same squiggly line (added 8 Dec 2026)
+
+Apply the statement above at every input instead of one test point. If two models start with
+the same residual, have the same test row at every input and draw the same curve at the start,
+then their fitted curves are the same function (**proved**:
+`same_kernel_gives_same_fitted_curve`, in
+[`SameKernelSameCurve.lean`](../../../../lean/SquigglyLine/Supporting/NewInputs/SameKernelSameCurve.lean)).
+So they have the same slope limits and the same nearest distance to every data point
+(`same_kernel_gives_same_slope_limit_and_nearest_distance`). The squiggliness of the fit belongs
+to the kernel, not to the architecture: two networks that agree in the platonic sense draw the
+same squiggly line. This is item K1 of
+[the proposal of 8 Dec 2026](../../../proposals/proposal-20261208.md); what happens when the
+kernels only nearly agree is K2, not done yet.

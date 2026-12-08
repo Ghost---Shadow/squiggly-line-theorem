@@ -599,8 +599,10 @@ SquigglyLine.rounds_of_amplifying_raise_the_steps_to_a_power: Quot.sound, propex
 SquigglyLine.running_two_stacks_is_running_one_after_the_other: propext
 SquigglyLine.safe_step_from_the_height_alone: Classical.choice, Quot.sound, propext
 SquigglyLine.same_kernel_gives_same_final_answer: Classical.choice, Quot.sound, propext
+SquigglyLine.same_kernel_gives_same_fitted_curve: Classical.choice, Quot.sound, propext
 SquigglyLine.same_kernel_gives_same_outputs_for_any_loss: Classical.choice, Quot.sound, propext
 SquigglyLine.same_kernel_gives_same_predictions: Classical.choice, Quot.sound, propext
+SquigglyLine.same_kernel_gives_same_slope_limit_and_nearest_distance: Classical.choice, Quot.sound, propext
 SquigglyLine.same_kernel_gives_same_training_path: Classical.choice, Quot.sound, propext
 SquigglyLine.same_kernel_gives_same_travel: Classical.choice, Quot.sound, propext
 SquigglyLine.sampled_waves_of_different_frequencies_do_not_overlap: Classical.choice, Quot.sound, propext
