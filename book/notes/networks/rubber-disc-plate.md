@@ -1,7 +1,7 @@
 # A plate of squeezed rubber discs: how one disc works
 
-Written on 2 Dec 2026. The source of the idea, and what it does not settle, is
-[rubber-discs.md](rubber-discs.md). The plan is in
+Written on 2 Dec 2026. The idea comes from [Steve Mould's video on photoelastic discs](https://www.youtube.com/watch?v=FaxbxdI64UM);
+what the video shows, and what it does not settle, is in [rubber-discs.md](rubber-discs.md). The plan is in
 [the proposal of 1 Dec 2026](../../proposals/proposal-20261201.md), under
 "Priority: rubber discs". Every proof below is in
 [`lean/SquigglyLine/Networks/RubberDisc.lean`](../../../lean/SquigglyLine/Networks/RubberDisc.lean).

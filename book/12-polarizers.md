@@ -383,6 +383,8 @@ The file ends with the list of what is planned, under "To do".
 
 ## Rubber discs instead of a printed plate
 
+*The idea of this section comes from [Steve Mould's video on photoelastic discs](https://www.youtube.com/watch?v=FaxbxdI64UM).*
+
 A printed plate is fixed once it is made. A plate you could set again
 would be a layer you can retrain. One way: put a rubber disc where each
 pixel of the plate was, and squeeze it. Squeezed rubber slows light that

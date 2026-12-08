@@ -8,6 +8,11 @@
 > disc's squeeze is whatever the packing makes of it. So the trainable numbers
 > are the pushes on the walls, a few hundred, not two per disc.
 
+**Where the idea comes from.** Rubber discs between polarizers, and the force chains that
+show in them when they are pressed, are from [Steve Mould's video on photoelastic discs](https://www.youtube.com/watch?v=FaxbxdI64UM)
+(notes in [rubber-discs.md](rubber-discs.md)). The models, proofs and experiments here are
+this project's.
+
 **How to read this page.** Section 1 is the idea. Section 2 fixes the notation.
 Section 3 is the model as PyTorch pseudocode. Sections 4 to 6 are the facts
 that can be worked out by hand, each in plain words and in Lean. Section 7 is
@@ -381,6 +386,8 @@ what accuracy you expect before the run.
 
 ## Bibliography
 
+- Steve Mould, video on photoelastic discs,
+  <https://www.youtube.com/watch?v=FaxbxdI64UM> (the source of the idea).
 - Majmudar and Behringer (2005), contact forces measured in photoelastic discs
   (`majmudar2005contact`).
 - Christoffersen, Mehrabadi and Nemat-Nasser (1981), the average stress of a
