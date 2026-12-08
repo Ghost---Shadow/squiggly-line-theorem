@@ -234,12 +234,25 @@ import optics
 
 PLATE_SIZE = 96
 DELAY_EPSILON = 1e-12
-# kind -> packing, and the fixed turn of the packing against the first polarizer (added to every axis)
+# kind -> packing, and the fixed turn of the packing against the first polarizer (added to every axis).
+# Optional keys: plates (default 1), turns (a list of turns, one per plate, overrides `turn`), random_turns (each plate
+# turned by its own angle, uniform in [0, pi/2), seeded), film (a fixed random polarizer film in place of the vertical
+# analyzer, direction uniform in [0, pi) at every pixel, seeded).
 PACKED_KINDS = {
     "square_aligned": dict(packing="square", turn=0.0),
     "square_diagonal": dict(packing="square", turn=math.pi / 4.0),
     "honeycomb": dict(packing="honeycomb", turn=0.0),
+    "honeycomb_diagonal": dict(packing="honeycomb", turn=math.pi / 4.0),
+    "square_film": dict(packing="square", turn=0.0, film=True),
+    "honeycomb_film": dict(packing="honeycomb", turn=0.0, film=True),
+    "square_stack2": dict(packing="square", turn=math.pi / 4.0, plates=2),
+    "square_stack3": dict(packing="square", turn=math.pi / 4.0, plates=3),
+    "square_stack3_random_turns": dict(packing="square", turn=0.0, plates=3, random_turns=True),
+    "honeycomb_stack3": dict(packing="honeycomb", turn=math.pi / 4.0, plates=3),
 }
+for _packing in ("square", "honeycomb"):
+    for _degrees in (11.25, 22.5, 33.75):
+        PACKED_KINDS[f"{_packing}_turn_{_degrees}"] = dict(packing=_packing, turn=math.radians(_degrees))
 
 
 @functools.lru_cache(maxsize=None)
@@ -282,55 +295,94 @@ def get_initial_raw_wall_push(count, seed):
     return torch.log(torch.expm1(push))
 
 
+def get_random_turns(plates, seed):
+    """One turn per plate, uniform in [0, pi/2), seeded by the run's seed."""
+    generator = torch.Generator().manual_seed(30_000 + seed)
+    return (torch.rand(plates, generator=generator, dtype=torch.float64) * (math.pi / 2.0)).tolist()
+
+
+def get_random_film(size, seed):
+    """The direction of the film at every pixel, uniform in [0, pi), seeded by the run's seed (a buffer, not a parameter)."""
+    generator = torch.Generator().manual_seed(40_000 + seed)
+    return torch.rand(size, size, generator=generator, dtype=torch.float32) * math.pi
+
+
 class PackedDiscDevice(optics.Device):
     """
     The printed plate "linear3" with its polarizer plate swapped for packed discs pressed from the walls.
-    The only trained numbers are `raw_wall_push`, one per piston. The polarizer angles of the base class are frozen
-    (and not used). The squeeze is computed in double precision, then cast to single in `apply_wave_plate`.
+    The only trained numbers are the wall pushes `raw_wall_pushes[p]`, one per piston of plate p. The polarizer angles of
+    the base class are frozen (and not used). The squeeze is computed in double precision, then cast to single in `apply_wave_plate`.
+
+    Order of the light (as in `optics.Device.run_field`, where pol_stack3 is plate, aperture, gap, plate, aperture, gap, ...):
+    for every plate: wave plate, aperture; between plates the gap (the design gap, the one `pol_stack3` uses); after the
+    last plate the vertical analyzer (or the random film), then the last gap and the screen, as in the one-plate device.
     """
 
     def __init__(self, kind, seed=0, design_gap=None, device="cpu"):
         super().__init__("linear3", seed, design_gap=design_gap, device="cpu")
         self.kind = kind
         self.config_packed = PACKED_KINDS[kind]
+        self.plate_count = self.config_packed.get("plates", 1)
         model = get_packed_model(self.config_packed["packing"], self.aperture_pixels)
         self.packing = model["packing"]
         for table in self.plates:
             table.requires_grad_(False)
+        if self.config_packed.get("random_turns", False):
+            self.turns = get_random_turns(self.plate_count, seed)
+        elif "turns" in self.config_packed:
+            self.turns = list(self.config_packed["turns"])
+        else:
+            self.turns = [self.config_packed["turn"]] * self.plate_count
         self.register_buffer("push_per_piston", torch.tensor(model["push_per_piston"], dtype=torch.float64), persistent=False)
         self.register_buffer("to_rows", to_torch_sparse(model["to_rows"]), persistent=False)
         self.register_buffer("to_diagonal", to_torch_sparse(model["to_diagonal"]), persistent=False)
         self.register_buffer("pixel_disc", torch.tensor(model["pixel_disc"].ravel(), dtype=torch.long), persistent=False)
-        self.raw_wall_push = torch.nn.Parameter(get_initial_raw_wall_push(self.packing.number_of_pistons, seed))
+        self.raw_wall_pushes = torch.nn.ParameterList([
+            torch.nn.Parameter(get_initial_raw_wall_push(self.packing.number_of_pistons, seed + 1000 * plate))
+            for plate in range(self.plate_count)])
+        self.use_film = bool(self.config_packed.get("film", False))
+        if self.use_film:
+            self.register_buffer("film_angle", get_random_film(self.aperture_pixels, seed), persistent=False)
         self.to(device)
 
-    def get_wall_push(self):
-        return torch.nn.functional.softplus(self.raw_wall_push)
+    @property
+    def raw_wall_push(self):
+        """The first plate's settings (the name of the one-plate device)."""
+        return self.raw_wall_pushes[0]
 
-    def get_push(self):
-        """The push of every contact, linear in the wall pushes."""
-        return self.push_per_piston @ self.get_wall_push()
+    def get_wall_push(self, plate=0):
+        return torch.nn.functional.softplus(self.raw_wall_pushes[plate])
 
-    def get_disc_plate(self):
+    def get_push(self, plate=0):
+        """The push of every contact of plate `plate`, linear in its wall pushes."""
+        return self.push_per_piston @ self.get_wall_push(plate)
+
+    def get_disc_plate(self, plate=0):
         """(axis, delay) of every disc: axis = half the angle of (rows, diagonal) plus the turn, delay = its length."""
-        push = self.get_push().unsqueeze(1)
+        push = self.get_push(plate).unsqueeze(1)
         squeeze_rows = torch.sparse.mm(self.to_rows, push).squeeze(1)
         squeeze_diagonal = torch.sparse.mm(self.to_diagonal, push).squeeze(1)
-        axis = 0.5 * torch.atan2(squeeze_diagonal, squeeze_rows) + self.config_packed["turn"]
+        axis = 0.5 * torch.atan2(squeeze_diagonal, squeeze_rows) + self.turns[plate]
         delay = torch.sqrt(squeeze_rows ** 2 + squeeze_diagonal ** 2 + DELAY_EPSILON)
         return axis, delay
 
-    def get_pixel_plate(self):
+    def get_pixel_plate(self, plate=0):
         """(axis, delay) of every pixel of the 96 by 96 plate, each (96, 96)."""
-        axis, delay = self.get_disc_plate()
+        axis, delay = self.get_disc_plate(plate)
         size = self.aperture_pixels
         return axis[self.pixel_disc].reshape(size, size), delay[self.pixel_disc].reshape(size, size)
 
     def run_field(self, field):
-        axis, delay = self.get_pixel_plate()
-        field = discs.apply_wave_plate(field, self.embed(axis), self.embed(delay))
-        field = optics.apply_aperture(field, self.aperture_mask)
-        field = optics.apply_linear_analyzer(field, "v")
+        for plate in range(self.plate_count):
+            axis, delay = self.get_pixel_plate(plate)
+            field = discs.apply_wave_plate(field, self.embed(axis), self.embed(delay))
+            field = optics.apply_aperture(field, self.aperture_mask)
+            if plate < self.plate_count - 1:
+                field = optics.propagate(field, self.gap, self.pixel, self.transfer)
+        if self.use_film:
+            field = optics.apply_polarizer_plate(field, self.embed(self.film_angle))
+        else:
+            field = optics.apply_linear_analyzer(field, "v")
         field = optics.propagate(field, self.gap, self.pixel, self.transfer)
         return (field.abs() ** 2).sum(dim=1)
 

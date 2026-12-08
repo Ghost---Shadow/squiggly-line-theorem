@@ -352,6 +352,20 @@ One plate of discs is used, a single layer, as in the printed plate of chapter 1
 - **A real rubber.** `gain` is not known, and a real disc is not one uniform
   wave plate: the delay is largest where the force enters.
 
+## Try it yourself
+
+This is MNIST. Try other datasets, such as fingerprint scans or retina scans: a plate
+like this could be a biometric scanner that needs no battery (the author's suggestion,
+8 Dec 2026).
+
+**Open.** Nothing here was run on fingerprints or retinas, so how well any of these
+plates would tell two people apart is not known. What the pages do say: the plate itself
+uses no power, since discs and polarizers only pass or delay light. The light source and
+whatever reads the ten windows are outside the plate. To try it, swap the dataset in
+[`packed_discs_trained.ipynb`](../../../experiments/optics/packed_discs_trained.ipynb)
+(or in the notebook of chapter 12 for the printed plate), keep the recipe, and write down
+what accuracy you expect before the run.
+
 ## Key takeaways
 
 - The settings of a plate that can be built are the pushes on its walls.
