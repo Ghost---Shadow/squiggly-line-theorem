@@ -3,7 +3,7 @@
 This page is written by `python scripts/find_theorem.py index --write`. Do not edit it by
 hand. `python scripts/find_theorem.py index --check` fails when it is out of date.
 
-It lists 834 theorems and 286 definitions of the Lean library.
+It lists 848 theorems and 291 definitions of the Lean library.
 
 ## How to look something up
 
@@ -109,6 +109,7 @@ its doc comment says first, and the file (under `lean/SquigglyLine/`).
 - `GET_BIT_SIGN`: A bit as a sign: `+1` for an off bit and `-1` for an on bit. `Connections/SwiGLU.lean`
 - `GET_BUMP`: The Gaussian bump of the given width, at an offset from its centre. `Networks/RadialBasis.lean`
 - `GET_CARRIED_CACHE_PATTERN`: What a layer reads when the states of the segment before are carried ... `Connections/LongContextState.lean`
+- `GET_CHANNEL_READING`: What one channel reads from the position features of one frequency. `Networks/EggCartonTransformer.lean`
 - `GET_CIRCLE_SINE`: The sine of a point on the circle of circumference `2 * PI`. `Theorem/EggCarton.lean`
 - `GET_CLASS_ROBUST_BOUND`: The robust bound for the class. `Connections/HeatSandwich.lean`
 - `GET_CODE_PENALTY`: The penalty a variational autoencoder puts on a code drawn from a ... `Supporting/NetworkShape/Mixtures.lean`
@@ -164,13 +165,17 @@ its doc comment says first, and the file (under `lean/SquigglyLine/`).
 - `GET_RIDGE_COST`: The weight-decay cost of one weight: the same, with the square of the ... `Supporting/Training/Regularisers.lean`
 - `GET_RIDGE_FIT`: The fit that weight decay with penalty `decay_strength` rests at ... `Supporting/Training/WeightDecay.lean`
 - `GET_ROOT_MEAN_SQUARE`: The root mean square of a vector: its length over the root of its ... `Supporting/NetworkShape/RmsNorm.lean`
+- `GET_ROTARY_SCORE`: The rotary score of one frequency pair: turn the query pair by ... `Networks/EggCartonTransformer.lean`
 - `GET_SAW_GAIN`: The gain of the unit number `index` of a saw: `1` for the first and ... `Connections/SwiGLUTrade.lean`
+- `GET_SCORE_AMPLITUDE`: The amplitude of a channel's egg carton term. `Networks/EggCartonTransformer.lean`
+- `GET_SCORE_PHASES`: The phases of a channel's egg carton term: the angles of its two ... `Networks/EggCartonTransformer.lean`
 - `GET_SCORES_WITH_COPIES`: The scores of a context with copies: every copy has `repeated_score`. `Connections/LongContextBounds.lean`
 - `GET_SCORES_WITH_ONE_COPY`: The scores of a context with one copy, whose score is raised by ... `Connections/LongContextBounds.lean`
 - `GET_SCORES_WITH_PENALTY`: The scores of a head with a penalty on distance: the token `distance` ... `Connections/LongContextBounds.lean`
 - `GET_SEGMENT_NUMBER`: The number of the segment a position is in, when segments have ... `Connections/LongContextState.lean`
 - `GET_SIGNED_DISTANCE`: The signed distance from a data point to the line: positive above it ... `Supporting/NetworkShape/SignedDistance.lean`
 - `GET_SINE_BAND`: The values a sine of this amplitude sweeps ... `Theorem/RandomPhase.lean`
+- `GET_SINUSOIDAL_SCORE`: The attention score at a pair of positions ... `Networks/EggCartonTransformer.lean`
 - `GET_SLOPE_AFTER_HEAT`: The slope limit after heat. `Connections/HeatSandwich.lean`
 - `GET_SPLIT_FIT`: The fit that gradient descent heads for when the residual is a signal ... `Supporting/NewInputs/BenignOverfitting.lean`
 - `GET_SQUARE_BOX`: The points of the plane whose two entries are both within `box_size` ... `Connections/SwiGLU.lean`
@@ -483,6 +488,17 @@ write the name.
 - `weakest_output_strength_rises_as_features_are_added`: A new feature can only strengthen the weakest output direction.
 - `weakest_strength_falls_until_the_threshold_and_rises_after`: Double descent, the shape: the weakest strength dips at the threshold.
 
+#### [EggCartonTransformer.lean](../../lean/SquigglyLine/Networks/EggCartonTransformer.lean): The egg carton transformer: the attention score of a head that reads
+
+- `channel_reading_is_a_shifted_sine`: A channel's reading is a sine of the position, shifted by the angle of its weight pair.
+- `sinusoidal_score_is_an_egg_carton`: The score is an egg carton.
+- `sinusoidal_score_has_bounded_slope`: Steeper.
+- `squeezed_sinusoidal_score_with_a_dominant_channel_covers_its_band`: Closer.
+- `rotary_score_is_a_cosine_of_the_gap`: The rotary score is the product of the two lengths times the cosine of the angle between the turned ...
+- `rotary_score_is_a_random_phase_sine_of_the_gap`: A cosine of the gap is a random-phase sine of the gap, a quarter turn on.
+- `rotary_score_is_two_egg_carton_terms_with_tied_phases`: One rotary frequency is two egg carton terms of the same amplitude and frequencies whose four ...
+- `rotary_score_covers_its_band_within_a_quarter_wave`: Closer, in half the distance.
+
 #### [ExchangeRate.lean](../../lean/SquigglyLine/Networks/ExchangeRate.lean): Parameter distance is loss, at an exchange rate.
 
 - `HAS_TIGHT_FEATURES.pulling_back_scales_the_squared_length`: Pulling a vector back to weight space scales its squared length by `squared_length`.
@@ -654,6 +670,15 @@ write the name.
 - `one_plate_cannot_steer_a_glowing_point`: One plate cannot steer lamp light. (ch 12)
 
 ### Connections
+
+#### [Amplification.lean](../../lean/SquigglyLine/Connections/Amplification.lean): Amplification and distillation: a policy that gets the answer in several
+
+- `steps_multiply_the_slope_limit`: The slope limits multiply.
+- `distilled_step_used_many_times_stays_within_the_error_sum`: The error of a distilled step, used many times.
+- `shrinking_steps_keep_the_error_bounded`: Shrinking steps.
+- `rounds_of_amplifying_raise_the_steps_to_a_power`: Rounds of amplifying.
+- `one_layer_student_of_tent_steps_needs_a_unit_per_inner_grid_point`: What a one-layer student of the tent needs.
+- `one_layer_student_of_amplified_tent_needs_a_unit_per_inner_grid_point`: The student after rounds of amplifying.
 
 #### [FourierSeries.lean](../../lean/SquigglyLine/Connections/FourierSeries.lean): Fourier series and fractals: how steep is a sum of waves?
 

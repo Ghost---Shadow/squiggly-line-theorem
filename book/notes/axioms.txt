@@ -109,6 +109,7 @@ SquigglyLine.cauchy_schwarz_in_the_plane: Classical.choice, Quot.sound, propext
 SquigglyLine.causal_attention_layer_is_causal: Classical.choice, Quot.sound, propext
 SquigglyLine.causal_head_reads_the_positions_up_to_its_own: Classical.choice, Quot.sound, propext
 SquigglyLine.cell_slope_is_the_forget_gate: Classical.choice, Quot.sound, propext
+SquigglyLine.channel_reading_is_a_shifted_sine: Classical.choice, Quot.sound, propext
 SquigglyLine.chinchilla_optimal: Classical.choice, Quot.sound, propext
 SquigglyLine.circle_sine_is_a_real_sine: Classical.choice, Quot.sound, propext
 SquigglyLine.class_bound_is_never_below_the_better_end: Classical.choice, Quot.sound, propext
@@ -581,7 +582,11 @@ SquigglyLine.rms_norm_forgets_the_scale: Classical.choice, Quot.sound, propext
 SquigglyLine.root_mean_square_after_rms_norm_equals_one: Classical.choice, Quot.sound, propext
 SquigglyLine.root_mean_square_written_out: Classical.choice, Quot.sound, propext
 SquigglyLine.root_of_squared_size_over_strength_equals_size_over_root: Classical.choice, Quot.sound, propext
+SquigglyLine.rotary_score_covers_its_band_within_a_quarter_wave: Classical.choice, Quot.sound, propext
 SquigglyLine.rotary_score_depends_on_position_gap: Classical.choice, Quot.sound, propext
+SquigglyLine.rotary_score_is_a_cosine_of_the_gap: Classical.choice, Quot.sound, propext
+SquigglyLine.rotary_score_is_a_random_phase_sine_of_the_gap: Classical.choice, Quot.sound, propext
+SquigglyLine.rotary_score_is_two_egg_carton_terms_with_tied_phases: Classical.choice, Quot.sound, propext
 SquigglyLine.rounding_changes_the_slope_a_little: Classical.choice, Quot.sound, propext
 SquigglyLine.rounding_moves_each_output_a_little: Classical.choice, Quot.sound, propext
 SquigglyLine.running_two_stacks_is_running_one_after_the_other: propext
@@ -632,6 +637,8 @@ SquigglyLine.sine_on_the_circle_is_continuous: Classical.choice, Quot.sound, pro
 SquigglyLine.sine_passes_through_any_point_after_a_phase_shift: Classical.choice, Quot.sound, propext
 SquigglyLine.sine_slope_is_at_most_amplitude_times_frequency: Classical.choice, Quot.sound, propext
 SquigglyLine.sine_squared_of_double_angle: Classical.choice, Quot.sound, propext
+SquigglyLine.sinusoidal_score_has_bounded_slope: Classical.choice, Quot.sound, propext
+SquigglyLine.sinusoidal_score_is_an_egg_carton: Classical.choice, Quot.sound, propext
 SquigglyLine.size_of_error_along_a_direction_after_many_steps: Classical.choice, Quot.sound, propext
 SquigglyLine.skip_keeps_points_apart: Classical.choice, Quot.sound, propext
 SquigglyLine.slope_after_heat_is_at_least_zero: Classical.choice, Quot.sound, propext
@@ -672,6 +679,7 @@ SquigglyLine.squeezed_dominant_egg_carton_covers_its_band: Classical.choice, Quo
 SquigglyLine.squeezed_dominant_hyper_egg_carton_covers_its_band: Classical.choice, Quot.sound, propext
 SquigglyLine.squeezed_egg_carton_covers_its_band_within_a_shorter_reach: Classical.choice, Quot.sound, propext
 SquigglyLine.squeezed_hyper_egg_carton_covers_its_band_within_a_shorter_reach: Classical.choice, Quot.sound, propext
+SquigglyLine.squeezed_sinusoidal_score_with_a_dominant_channel_covers_its_band: Classical.choice, Quot.sound, propext
 SquigglyLine.squeezing_a_hyper_egg_carton_changes_no_one_point_distribution: Classical.choice, Quot.sound, propext
 SquigglyLine.squeezing_a_hyper_egg_carton_scales_its_frequencies: Classical.choice, Quot.sound, propext
 SquigglyLine.squeezing_an_egg_carton_changes_no_one_point_distribution: Classical.choice, Quot.sound, propext
