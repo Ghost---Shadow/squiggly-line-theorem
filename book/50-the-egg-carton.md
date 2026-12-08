@@ -4,6 +4,12 @@
 [`EggCarton.lean`](../lean/SquigglyLine/Theorem/EggCarton.lean),
 note [`egg-carton.md`](notes/connections/egg-carton.md),
 notebook [`egg_carton.ipynb`](../experiments/connections/egg_carton.ipynb).
+For the last two sections:
+[`HyperEggCartonReach.lean`](../lean/SquigglyLine/Theorem/HyperEggCartonReach.lean),
+[`EggCartonTransformer.lean`](../lean/SquigglyLine/Networks/EggCartonTransformer.lean),
+notes [`hyper-egg-carton-reach.md`](notes/connections/hyper-egg-carton-reach.md) and
+[`egg-carton-transformer.md`](notes/connections/egg-carton-transformer.md),
+notebook [`egg_carton_transformer.ipynb`](../experiments/connections/egg_carton_transformer.ipynb).
 **You need:** chapters 3, 4, 6 and 7.
 
 Every curve in this book has one input. This chapter gives the model a
@@ -233,6 +239,148 @@ for two factors: `u × v` against `u' × v'` changes by at most `|u - u'|` plus
 `|v - v'|`. For more factors, add one at a time.
 
 The notebook checks three inputs. The numbers are in "Run it yourself".
+
+## With no dominant term: closer, in distribution
+
+"Closer" above is a promise about **every** draw, and it needs one term
+larger than all the others together. Without such a term a draw can cancel
+and miss a label altogether. What is still true is a statement about the
+**share** of the draws.
+
+Fix a point, a label and a distance. A draw *reaches* the label if its
+surface takes that value somewhere within the distance of the point.
+
+```lean
+theorem squeezing_divides_the_reach_and_keeps_the_share
+    (amplitude : Model Term)
+    (frequency : Term → Axis → ℝ)
+    (point : Axis → ℝ)
+    (reach label : ℝ)
+    {squeeze_factor : ℝ}
+    (squeeze_pos : 0 < squeeze_factor) :
+    let plain_carton := MAKE_RANDOM_HYPER_EGG_CARTON amplitude frequency
+    let squeezed_carton := MAKE_RANDOM_HYPER_EGG_CARTON amplitude
+      (fun term axis => squeeze_factor * frequency term axis)
+    squeezed_carton.prior
+        (GET_PHASES_THAT_REACH amplitude
+          (fun term axis => squeeze_factor * frequency term axis)
+          point (reach / squeeze_factor) label)
+      = plain_carton.prior
+        (GET_PHASES_THAT_REACH amplitude frequency point reach label) := by
+```
+
+*Read aloud:* the share of the draws for which the squeezed surface reaches
+the label within `reach / squeeze_factor` is the share for which the plain
+surface reaches it within `reach`. Any amplitudes, any number of inputs.
+
+**Why it is true.** Two steps. Moving the point only adds a fixed angle to
+every phase, and a uniform phase with a fixed angle added is still uniform,
+so the share is the same at every point
+(`share_of_draws_that_reach_is_the_same_at_every_point`). And the squeezed
+surface at a point is the plain surface at the squeeze times the point, so
+reaching within `reach / squeeze_factor` of the point is reaching within
+`reach` of the scaled point.
+
+**What it means.** The distance to the nearest place where the surface takes
+the label, as a random quantity, is divided by the squeeze: its mean, its
+median, all of it. The draws that never reach the label stay exactly as
+likely as before. A dominant term adds one thing only, that no draw misses.
+
+## Inside a transformer
+
+The egg carton is two inputs that meet by multiplying. A transformer has one
+place where two inputs multiply: the attention score, a query times a key
+(chapter 36). Give each token the sinusoidal position features of chapter
+54, the pair `(sin(ω p), cos(ω p))` at position `p`, and let a channel of the
+head read one such pair on the query side and one on the key side, with two
+weights each.
+
+**An example you can do by hand.** Two weights `(u₁, u₂)` have a length and
+an angle. Reading `(sin(ω p), cos(ω p))` with them gives
+`u₁ sin(ω p) + u₂ cos(ω p) = size × sin(ω p + angle)`, by the addition
+formula. Take the query weights `(2, 0)` at frequency 2 and the key weights
+`(1, 0)` at frequency 1: sizes 2 and 1, angles 0. The score of position `p`
+on position `q` is `2 × sin(2p) × sin(q)`, the example at the top of this
+chapter.
+
+```lean
+theorem sinusoidal_score_is_an_egg_carton
+    (query_size key_size query_frequency key_frequency
+      query_angle key_angle : Model Channel) :
+    GET_SINUSOIDAL_SCORE query_size key_size query_frequency key_frequency
+        query_angle key_angle
+      = (MAKE_RANDOM_EGG_CARTON (GET_SCORE_AMPLITUDE query_size key_size)
+          query_frequency key_frequency).eval
+          (GET_SCORE_PHASES query_angle key_angle) := by
+```
+
+*Read aloud:* the score, as a surface over the query's position and the
+key's position, is an egg carton. The amplitude of a term is the query size
+times the key size, and its two phases are the angles of the two weight
+pairs. Weights drawn from a Gaussian have a uniform angle (a textbook fact,
+not proved here), which is where the random phases come from.
+
+So everything above holds for attention scores: a squeeze of the position
+frequencies makes the scores steeper, closer, and no better at any one pair
+of positions.
+
+**Rotary positions give less than an egg carton.** Rotary positions
+(chapter 54) turn the query pair by `ω p` and the key pair by `ω q` before
+the dot product. The score is then
+`query_size × key_size × cos(ω (p − q) + angle)`
+(`rotary_score_is_a_cosine_of_the_gap`): a single sine of the gap `p − q`,
+the model of chapter 6. Written as an egg carton it is two terms whose four
+phases are set by one angle
+(`rotary_score_is_two_egg_carton_terms_with_tied_phases`).
+
+![Diagram, a schematic drawn from the formulas, not a measurement: two heatmaps over the query position and the key position. Left, a sinusoidal score with a few channels, bumps and dips like an egg carton. Right, a rotary score, ridges along the diagonal.](figures/egg-carton-transformer-diagram-score-surfaces.png)
+
+Look at the right panel: ridges along the diagonal, where the left has
+bumps. Tying the phases costs nothing in reach. It buys a factor of two:
+
+```lean
+theorem rotary_score_covers_its_band_within_a_quarter_wave
+    (amplitude phase : ℝ)
+    {frequency : ℝ}
+    (frequency_pos : 0 < frequency) :
+    let rotary_score : Model SurfaceInput := fun positions =>
+      amplitude * cos (frequency * (positions.1 - positions.2) + phase)
+    let quarter_wave := π / (2 * frequency)
+    COVERS_WITHIN rotary_score quarter_wave (GET_SINE_BAND amplitude) := by
+```
+
+*Read aloud:* the rotary score takes every value of its band within a
+quarter wave of any pair of positions. A sine needs half a wave of the gap,
+and the query and the key each walk half of it.
+
+**What was measured.** The predictions were written before the notebook
+existed
+([`PREDICTIONS-egg-carton-transformer.md`](../experiments/connections/PREDICTIONS-egg-carton-transformer.md)).
+Over 200 draws and squeezes 1, 2, 4 and 8: no draw is over the slope bound,
+no data point is beyond the reach, the mean nearest distance times the
+squeeze is constant to 0.4%, and the loss at the start is the same at every
+squeeze within 1.3 standard errors.
+
+![Graph of measured numbers in three panels against the squeeze factor: the largest slope of the score surface with its bound, the mean nearest distance with the reach bound, and the loss at the start with error bars.](figures/egg-carton-transformer-three-parts.png)
+
+With eight equal channels and no dominant one, the mean nearest distance
+times the squeeze is still constant, to 1.0%, as the section above proves.
+
+**Two predictions failed.** On whole-number positions, which is what a real
+model has, the squeeze does not bring the surface closer: a frequency `ω`
+and `ω + 2π` are the same on whole numbers, and the measured distance moves
+up and down as the squeezed frequency wraps round. And a head trained to
+look three positions back did not travel less from a more squeezed start: at
+squeeze 8 it did not learn the task in 2000 steps on any of 5 seeds, and at
+squeezes 1, 2 and 4 the weights travelled 6.3, 5.6 and 9.5. The loss at the
+start is also higher for the more squeezed head, 8.50 against 6.83. That
+one was predicted: the softmax reads a whole row of scores, so "no better",
+which is about one pair of positions at a time, does not apply to it.
+
+![Graph of measured numbers for the trained attention head: the cross-entropy at the start against the squeeze, and the distance the weights travelled until accuracy 0.9 against the squeeze, for squeezes 1, 2 and 4; squeeze 8 never reached it and has no points.](figures/egg-carton-transformer-trained-head.png)
+
+So the three parts are true of the scores over real positions, and none of
+them is shown to help a trained head.
 
 ## Run it yourself
 

@@ -393,9 +393,9 @@ write the name.
 
 - `moving_the_point_shifts_the_phases`: Moving the point by an offset is the same as adding `frequency * offset` to every phase.
 - `phases_that_reach_from_a_moved_point`: The draws that reach a label from a moved point are the draws whose shifted phases reach it from ...
-- `share_of_draws_that_reach_is_the_same_at_every_point`: The share of draws that reach a label is the same at every point.
+- `share_of_draws_that_reach_is_the_same_at_every_point`: The share of draws that reach a label is the same at every point. (ch 50)
 - `phases_that_reach_after_a_squeeze`: The draws for which the squeezed surface reaches a label within `reach / squeeze_factor` of a point ...
-- `squeezing_divides_the_reach_and_keeps_the_share`: Closer, in distribution, with no dominant term.
+- `squeezing_divides_the_reach_and_keeps_the_share`: Closer, in distribution, with no dominant term. (ch 50)
 
 #### [HyperEggCartonTheorem.lean](../../lean/SquigglyLine/Theorem/HyperEggCartonTheorem.lean): The squiggly line theorem, for a hyper egg carton with one dominant term.
 
@@ -500,13 +500,13 @@ write the name.
 #### [EggCartonTransformer.lean](../../lean/SquigglyLine/Networks/EggCartonTransformer.lean): The egg carton transformer: the attention score of a head that reads
 
 - `channel_reading_is_a_shifted_sine`: A channel's reading is a sine of the position, shifted by the angle of its weight pair.
-- `sinusoidal_score_is_an_egg_carton`: The score is an egg carton.
+- `sinusoidal_score_is_an_egg_carton`: The score is an egg carton. (ch 50)
 - `sinusoidal_score_has_bounded_slope`: Steeper.
 - `squeezed_sinusoidal_score_with_a_dominant_channel_covers_its_band`: Closer.
-- `rotary_score_is_a_cosine_of_the_gap`: The rotary score is the product of the two lengths times the cosine of the angle between the turned ...
+- `rotary_score_is_a_cosine_of_the_gap`: The rotary score is the product of the two lengths times the cosine of the angle between the turned ... (ch 50)
 - `rotary_score_is_a_random_phase_sine_of_the_gap`: A cosine of the gap is a random-phase sine of the gap, a quarter turn on.
-- `rotary_score_is_two_egg_carton_terms_with_tied_phases`: One rotary frequency is two egg carton terms of the same amplitude and frequencies whose four ...
-- `rotary_score_covers_its_band_within_a_quarter_wave`: Closer, in half the distance.
+- `rotary_score_is_two_egg_carton_terms_with_tied_phases`: One rotary frequency is two egg carton terms of the same amplitude and frequencies whose four ... (ch 50)
+- `rotary_score_covers_its_band_within_a_quarter_wave`: Closer, in half the distance. (ch 50)
 
 #### [ExchangeRate.lean](../../lean/SquigglyLine/Networks/ExchangeRate.lean): Parameter distance is loss, at an exchange rate.
 
