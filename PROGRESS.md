@@ -43,7 +43,7 @@ chapter lacks any of the four is also an item.
 <!-- burndown:start -->
 ![Burn-down chart: items still to do against the date, with the straight line to zero](book/notes/burndown.svg)
 
-**ETA 2027-01-06.** 278.0 items are left. The pace so far is 62 items per working day (247 items ticked on 4 working days), and the project is worked on 1 day a week, so that is 4.5 more working days. That is a short history, and the items are not of equal size, so treat it as a guess, not a promise. 6 more items were ticked in overtime, outside the working day. They lower the items left and are not counted in the pace. As of 2026-12-06. The blue line is read from git (every commit that changed this list); the dashed line is the straight line to zero at that pace. When items are added to the list the blue line goes up; such a step is not counted in the pace.
+**ETA 2027-01-14.** 324.0 items are left. The pace so far is 62 items per working day (247 items ticked on 4 working days), and the project is worked on 1 day a week, so that is 5.2 more working days. That is a short history, and the items are not of equal size, so treat it as a guess, not a promise. 6 more items were ticked in overtime, outside the working day. They lower the items left and are not counted in the pace. As of 2026-12-08. The blue line is read from git (every commit that changed this list); the dashed line is the straight line to zero at that pace. When items are added to the list the blue line goes up; such a step is not counted in the pace.
 <!-- burndown:end -->
 
 ## First priority since 2 Dec 2026: the egg carton model
@@ -86,6 +86,90 @@ clearance.
 - [ ] Rubber disc: discs that touch trained on MNIST, and the prediction has a verdict
 - [x] Rubber disc: a figure, and the comparison with the printed plate written up
 - [x] Rubber disc: a place in the book (a section of chapter 12, the author chose on 3 Dec 2026)
+
+## The proposal of 8 Dec 2026
+
+Added on 8 Dec 2026 at the author's word. Each item points to a section of
+[the proposal](book/proposals/proposal-20261208.md), which gives the order of the week, the
+predictions and the stop rules. A proof item is done when it is in `lean/SquigglyLine/` and CI
+checks it. A notebook item is done when it runs and its prediction has a verdict.
+
+### Egg carton transformers (Priority 1)
+
+- [ ] E1: a page on the attention score as an egg carton over the query's and the key's position, with a by-hand example
+- [ ] E2, Lean: sinusoidal attention scores are an egg carton sum, and rotary scores are its difference half
+- [ ] E2, Lean: steeper, no better and closer for the score surface, under the hypotheses it meets
+- [ ] E2, Lean: tied (rotary) phases, the statement that survives or a counterexample
+- [ ] E3: a notebook, "look g positions back" with squeezed position frequencies, and the prediction has a verdict
+- [ ] E4: a place in the book (a chapter, or a section of chapter 54)
+
+### The hyperdimensional egg carton (Priority 2)
+
+- [ ] Hyper egg carton: does the closeness claim hold for `d` inputs beyond one dominant term
+- [ ] Hyper egg carton: does the number of terms needed depend on `d`
+- [ ] Hyper egg carton: does a folding construction fill a `d`-cube
+- [ ] Hyper egg carton: the Lean restyled by a helper
+
+### Amplification and distillation (Priority 3)
+
+- [ ] A1: a page on the loop, the two regimes (shrinking steps, folding steps) and the error recursion, with by-hand examples
+- [ ] A2, Lean: a function applied `k` times has slope limit at most `L ^ k`
+- [ ] A2, Lean: the error recursion of a distilled step applied `k` times
+- [ ] A2, Lean: the kinks a one-step ReLU model needs to copy `k` steps of the tent map
+- [ ] A3: a notebook, four rounds of amplify then distill with a dial for the slope limit, and the prediction has a verdict
+- [ ] A4: a place in the book
+- [ ] The sources checked (Christiano, Shlegeris and Amodei; Anthony, Tian and Barber; Silver and others) before they go into `references.bib`
+
+### Rubber discs: the pressure comes from the walls
+
+The two open "discs that touch" items of the second priority above are items 2 and 3 of this section of the proposal.
+
+- [ ] Chapter 12 and `book/notes/networks/rubber-disc-plate.md` say that the trained plates have one clamp per disc, cannot be built, and that their numbers are a bound
+- [ ] The animation's middle panel shows the walls, the packing and the force chains
+
+### The platonic representation hypothesis
+
+- [ ] K1, Lean: the same kernel and test rows give the same fitted curve, so the same slope, nearest distance and slope charge
+- [ ] K2: plain English, then Lean: nearly the same kernel gives nearly the same curve at new inputs (the two-term bound)
+- [ ] K3: a notebook, kernel agreement against curve distance through the threshold, the models matched by rank (after R2), and the prediction has a verdict
+- [ ] K4: a section of chapter 42, "The same kernel draws the same squiggly line"
+- [ ] K5: the connections audit (proved, measured or analogy) in `book/notes/connections/README.md`, and each analogy marked on its page
+- [ ] "Cheng" corrected to "Cheung" in `same-kernel.md` and chapter 42
+
+### A loss that measures travel
+
+- [ ] T1: a page `book/notes/networks/travel-loss.md`, with the two dials and the limits
+- [ ] T2, Lean: `travel_loss_equals_travel_squared`
+- [ ] T2, Lean: `travel_loss_does_not_read_one_input_at_a_time`
+- [ ] T2, Lean: `more_features_never_lengthen_the_trip` (the control)
+- [ ] T2, Lean (stretch): the travel loss at the start falls for squigglier starting sines, or a counterexample
+- [ ] T3: a notebook with the features fixed and the starting curve varied, the control beside it, and the prediction has a verdict
+- [ ] T4: a section of chapter 5, "A loss that can see the squiggle", and a note on claim 3 in chapter 1
+
+### The ReLU case of double descent
+
+- [ ] R1: the rank as a capped coupon count, compared with the measured rank
+- [ ] R2: does the rank predict the peak, across the families and input dimensions
+- [ ] R3: the whole spectrum against the test error at 513 units
+- [ ] R4: column scaling and a ridge
+- [ ] R5 (stretch, needs the graphics card): both layers trained
+- [ ] The ReLU section of the double-descent note rewritten from R1 to R4, and a section of chapter 10 after R2
+
+### One tutorial layout for every page
+
+- [ ] The layout written once in `book/WRITING.md`, with the double-descent note as the golden example
+- [ ] Tutorial layout: `10-the-kernel.md`
+- [ ] Tutorial layout: `preliminaries.md`
+- [ ] Tutorial layout: the chapters of parts I to III
+- [ ] Tutorial layout: the remaining chapters
+- [ ] Tutorial layout: the note pages with Lean theorems, oldest first
+- [ ] Tutorial layout: the remaining note pages
+
+### Housekeeping
+
+`scripts/snake_relu.py` to a notebook, the optics notebook link from chapter 12 and the Lean style pass are listed further down.
+
+- [ ] The "Key insights" blocks of literal text removed from `rnn_snake.ipynb` and `transformer_snake.ipynb`, with the image the first lists and never writes
 
 ## The proposal of 1 Dec 2026
 
