@@ -93,6 +93,37 @@ This is a **control**, not a result about squiggle. It is true for every family 
 an experiment that adds waves to the features from a zero start will see the travel loss fall,
 and that fall says nothing about claim 3.
 
+## Statement 4: a start and its mirror image (**proved**)
+
+Give the model a starting curve whose outputs at the training points are `start`. The residual
+is then `labels - start`. The mirror image of that start, `-start`, leaves `labels + start`.
+The average of the two travel losses is
+
+    travel_loss(labels) + travel_loss(start)
+
+(`start_and_its_mirror_average_to_zero_start_plus_start`): the zero start's travel loss, plus
+the travel loss of the starting curve itself, which is never negative. So the two together
+travel no less, on average, than the zero start
+(`start_and_its_mirror_travel_no_less_on_average_than_the_zero_start`).
+
+*Why.* The travel loss is a quadratic form, `q(v) = v @ solve(K, v)`. For any such form
+`q(a - b) + q(a + b) = 2 q(a) + 2 q(b)`: the cross terms cancel.
+
+*What it means for a random-phase sine.* Moving the phase by a half turn turns
+`sin(ω x + phase)` into its mirror image, and a uniform phase is as likely to be one as the
+other. So **on average over the phase, a sine start of any frequency has a larger travel loss
+than the zero start**, by the kernel-norm of the sine on the training points. That the average
+over a uniform phase equals this average over mirror pairs is a fact about the uniform
+distribution and is not in the Lean file (**recalled**).
+
+*By hand.* The two-point kernel above, `K = [[1, 0.5], [0.5, 1]]`, labels `(1, 1)`, start
+`(1, -1)`. The residuals are `(0, 2)` and `(2, 0)`, each with travel loss `4 / 0.75 = 5.33`.
+The zero start has `1.33` and the start itself has `4`, and `1.33 + 4 = 5.33`.
+
+So for claim 3 the question is narrower than it looked: with the amplitude fixed, does the
+kernel-norm of the starting sine **fall** as its frequency rises? A kernel that prefers smooth
+functions says no. That is the notebook's question.
+
 ## Two dials
 
 "Squigglier" can mean two things here.
@@ -111,8 +142,10 @@ With this loss, claim 3 reads "a smaller nearest distance means a shorter travel
 in weight space. Three outcomes are possible: the travel loss falls with the nearest distance,
 does not move with it, or rises. The second by-hand example is a warning for the third: a start
 whose errors alternate in sign between neighbouring training points is far from a fit in weight
-space, and a squigglier starting curve makes such alternation more likely. No prediction is made
-here; it is to be written before the notebook exists.
+space, and a squigglier starting curve makes such alternation more likely. Statement 4 points
+the same way. The prediction is written in
+[`PREDICTIONS-travel-loss.md`](../../../experiments/part1/PREDICTIONS-travel-loss.md), before
+the notebook exists.
 
 ## The limits
 

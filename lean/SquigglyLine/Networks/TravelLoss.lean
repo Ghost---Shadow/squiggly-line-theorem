@@ -16,6 +16,8 @@ The plain English is in `book/notes/networks/travel-loss.md`.
 * `travel_loss_equals_travel_squared`
 * `travel_loss_does_not_read_one_input_at_a_time`
 * `more_features_never_lengthen_the_trip`
+* `start_and_its_mirror_average_to_zero_start_plus_start`
+* `start_and_its_mirror_travel_no_less_on_average_than_the_zero_start`
 -/
 import SquigglyLine.Networks.Kernel
 
@@ -188,5 +190,47 @@ theorem more_features_never_lengthen_the_trip
       exact le_of_mul_le_mul_left this is_pos
   rw [small_loss_is_length_squared, bigger_loss_is_length_squared]
   exact pow_le_pow_left₀ (norm_nonneg _) bigger_move_is_shorter 2
+
+omit [CompleteSpace Weights] [CompleteSpace Outputs] in
+/-- **A start and its mirror image.** A starting curve with outputs `start` at
+the training points leaves the residual `labels - start`; its mirror image
+`-start` leaves `labels + start`. The average of the two travel losses is the
+zero start's travel loss plus the travel loss of the start curve itself. -/
+theorem start_and_its_mirror_average_to_zero_start_plus_start
+    (predict : Weights →L[ℝ] Outputs)
+    (kernel_inverse : Outputs →L[ℝ] Outputs)
+    (labels start : Outputs) :
+    (GET_TRAVEL_LOSS predict kernel_inverse (labels - start) 0
+        + GET_TRAVEL_LOSS predict kernel_inverse (labels + start) 0) / 2
+      = GET_TRAVEL_LOSS predict kernel_inverse labels 0
+        + GET_TRAVEL_LOSS predict kernel_inverse start 0 := by
+  simp only [GET_TRAVEL_LOSS, GET_RESIDUAL, map_zero, sub_zero, map_sub,
+    map_add, inner_sub_left, inner_sub_right, inner_add_left, inner_add_right]
+  ring
+
+/-- **A start and its mirror image travel no less, on average, than the zero
+start.** A random-phase sine start is as likely as its mirror image (move the
+phase by a half turn), so on average it does not shorten the trip. -/
+theorem start_and_its_mirror_travel_no_less_on_average_than_the_zero_start
+    (predict : Weights →L[ℝ] Outputs)
+    (kernel_inverse : Outputs →L[ℝ] Outputs)
+    (kernel_inverse_works : ∀ vector,
+      predict (adjoint predict (kernel_inverse vector)) = vector)
+    (labels start : Outputs) :
+    GET_TRAVEL_LOSS predict kernel_inverse labels 0
+      ≤ (GET_TRAVEL_LOSS predict kernel_inverse (labels - start) 0
+          + GET_TRAVEL_LOSS predict kernel_inverse (labels + start) 0) / 2 := by
+  rw [start_and_its_mirror_average_to_zero_start_plus_start]
+  have start_loss_nonneg :
+      0 ≤ GET_TRAVEL_LOSS predict kernel_inverse start 0 := by
+    have loss_is_length_squared :
+        GET_TRAVEL_LOSS predict kernel_inverse start 0
+          = ‖adjoint predict (kernel_inverse start)‖ ^ 2 := by
+      simp only [GET_TRAVEL_LOSS, GET_RESIDUAL, map_zero, sub_zero]
+      exact (length_of_pulled_back_solution_depends_on_kernel_only predict
+        kernel_inverse kernel_inverse_works start).symm
+    rw [loss_is_length_squared]
+    positivity
+  linarith
 
 end SquigglyLine

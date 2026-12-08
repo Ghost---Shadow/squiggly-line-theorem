@@ -3,7 +3,7 @@
 This page is written by `python scripts/find_theorem.py index --write`. Do not edit it by
 hand. `python scripts/find_theorem.py index --check` fails when it is out of date.
 
-It lists 861 theorems and 293 definitions of the Lean library.
+It lists 863 theorems and 293 definitions of the Lean library.
 
 ## How to look something up
 
@@ -672,6 +672,8 @@ write the name.
 - `travel_loss_equals_travel_squared`: The travel loss is the travel, squared.
 - `travel_loss_does_not_read_one_input_at_a_time`: The travel loss does not read one input at a time.
 - `more_features_never_lengthen_the_trip`: More features never lengthen the trip.
+- `start_and_its_mirror_average_to_zero_start_plus_start`: A start and its mirror image.
+- `start_and_its_mirror_travel_no_less_on_average_than_the_zero_start`: A start and its mirror image travel no less, on average, than the zero start.
 
 #### [TravellingLight.lean](../../lean/SquigglyLine/Networks/TravellingLight.lean): Light that travels: what a gap can and cannot do.
 
