@@ -276,6 +276,13 @@ data and three seeds as the earlier disc plates). Three of the four predictions 
 
 ![Test accuracy of the wall-pressed plates against the printed plate and the plate with one clamp per disc](../../figures/packed-discs-trained-accuracy.png)
 
+![The axis of each disc with the packing along the polarizers and turned an eighth of a turn](../../figures/packed-discs-trained-diagram-turn.png)
+
+*"Turned an eighth of a turn" means the frame of discs is turned 45 degrees against the
+two polarizers (drawn here with the frame kept upright, so the red axes are what turn).
+Every axis then sits halfway between the polarizers, where a disc passes the most light.
+One plate of discs is used, a single layer, as in the printed plate of chapter 12.*
+
 | Plate | Trained numbers | Test accuracy (higher is better) | Light on the screen |
 |---|---|---|---|
 | Printed polarizer plate | 9216 | 0.879 | 0.019 |
