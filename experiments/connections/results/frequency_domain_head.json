@@ -96,5 +96,106 @@
     "F3": "PASS",
     "F4": "FAIL",
     "F5": "PASS"
+  },
+  "theoretical_cost": {
+    "1024": {
+      "memory": {
+        "method_1": 1245184.0,
+        "method_2": 1245280.0,
+        "method_3": 131296.0,
+        "method_4": 268420.0,
+        "gain_method_2": 0.9999229089040216,
+        "gain_method_3": 9.483792347063124,
+        "gain_method_4": 4.638938976231279
+      },
+      "time": {
+        "method_1": 134217728.0,
+        "method_2": 150994944.0,
+        "method_3": 1311744.0,
+        "method_4": 2951168.0,
+        "gain_method_2": 0.8888888888888888,
+        "gain_method_3": 102.32006245120999,
+        "gain_method_4": 45.4795281054823
+      }
+    },
+    "4096": {
+      "memory": {
+        "method_1": 17563648.0,
+        "method_2": 17563744.0,
+        "method_3": 524512.0,
+        "method_4": 1073284.0,
+        "gain_method_2": 0.9999945341949872,
+        "gain_method_3": 33.48569336831188,
+        "gain_method_4": 16.364399357485997
+      },
+      "time": {
+        "method_1": 2147483648.0,
+        "method_2": 2415919104.0,
+        "method_3": 6292480.0,
+        "method_4": 13950976.0,
+        "gain_method_2": 0.8888888888888888,
+        "gain_method_3": 341.27778681855165,
+        "gain_method_4": 153.93071051086318
+      }
+    },
+    "65536": {
+      "memory": {
+        "method_1": 4307550208.0,
+        "method_2": 4307550304.0,
+        "method_3": 8388832.0,
+        "method_4": 17170564.0,
+        "gain_method_2": 0.9999999777135511,
+        "gain_method_3": 513.486288436817,
+        "gain_method_4": 250.86830042391153
+      },
+      "time": {
+        "method_1": 549755813888.0,
+        "method_2": 618475290624.0,
+        "method_3": 134218752.0,
+        "method_4": 291897344.0,
+        "gain_method_2": 0.8888888888888888,
+        "gain_method_3": 4095.9687502384168,
+        "gain_method_4": 1883.3875168387965
+      }
+    },
+    "1048576": {
+      "memory": {
+        "method_1": 1099712954368.0,
+        "method_2": 1099712954464.0,
+        "method_3": 134217952.0,
+        "method_4": 274727044.0,
+        "gain_method_2": 0.9999999999127045,
+        "gain_method_3": 8193.486325644426,
+        "gain_method_4": 4002.92937439388
+      },
+      "time": {
+        "method_1": 140737488355328.0,
+        "method_2": 158329674399744.0,
+        "method_3": 2684355584.0,
+        "method_4": 5769265152.0,
+        "gain_method_2": 0.8888888888888888,
+        "gain_method_3": 52428.78000000763,
+        "gain_method_4": 24394.352599054888
+      }
+    },
+    "formulas": {
+      "normal attention": {
+        "memory": "n\u00b2 + 3nd",
+        "time": "2n\u00b2d"
+      },
+      "position-score transformer (content score, as trained in the comparison)": {
+        "memory": "n\u00b2 + 3nd + 6C",
+        "time": "2n\u00b2d + n\u00b2C"
+      },
+      "waves, no softmax (Theorem 7)": {
+        "memory": "about 2nd",
+        "time": "2dn log n"
+      },
+      "waves, softmax, score reads the gap (Theorem 8, padded circle)": {
+        "memory": "about 4nd",
+        "time": "(2d+3)\u00b72n log 2n"
+      }
+    },
+    "note": "counted from formulas, not timed; d=64, C=16, one head, N=2n"
   }
 }

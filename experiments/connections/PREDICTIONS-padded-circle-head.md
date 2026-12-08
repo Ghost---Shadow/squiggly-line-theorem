@@ -44,3 +44,16 @@ both `⊛` done with the fast Fourier transform. `n = 48`; 200 draws for each pr
   query with its gaps to the left and right landing on tokens or on blanks.
 - Graph: the differences of C1, C2 and C3 as a strip or histogram on a logarithmic axis.
 - Graph: C4, the output spectrum as stems.
+
+## Verdict (8 Dec 2026, from `results/padded_circle_head.json`)
+
+- **C1 holds.** Largest difference `4.0e-16`.
+- **C2 holds.** Largest difference `2.0e-13`.
+- **C3 holds.** Without blanks the median relative difference was 0.67 (smallest 0.12); with
+  `N = 2n` the largest was `9.5e-16`.
+- **C4 holds, by far more than the bound asked.** The median share of the output's energy
+  outside the input frequency was 0.87 (10th to 90th percentile 0.17 to 1.00), against
+  about `1e-16` on a true circle. At 48 tokens with these scores the ends are not a small
+  correction: "one wave in, one wave out" is lost.
+- **C5.** `n × n` against `3 N log2 N`: 4096 / 2688, 65536 / 13824, 1048576 / 67584,
+  16777216 / 319488 (1.5, 4.7, 15.5 and 52.5 times).
