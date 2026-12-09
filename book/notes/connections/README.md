@@ -66,6 +66,7 @@ without the squiggly line's tools, or a measurement they predicted before it was
 | [`long-context-positions.md`](../connections/long-context-positions.md) | stretched positions for long context | `fast_clock_covers_its_band_within_the_trained_length` | reach and slope; no notebook |
 | [`swiglu.md`](../connections/swiglu.md) | SwiGLU units | `swish_is_no_steeper_than_one_point_one` | slope; no notebook |
 | [`swiglu-trade.md`](../connections/swiglu-trade.md) | gated layers | `sandwich_for_the_relu_layer_and_the_clipped_swiglu_layer` | nearest distance, slope, the tent; measured, two predictions missed |
+| [`squiggles-per-parameter.md`](../connections/squiggles-per-parameter.md) | steps, ReLU, leaky ReLU, sine | `step_network_makes_at_most_one_squiggle_per_unit`, `wave_squiggles_are_paid_for_by_the_frequency` | squiggles (crossings of a level) per number; measured, one seed |
 
 ## Proved, weakly
 

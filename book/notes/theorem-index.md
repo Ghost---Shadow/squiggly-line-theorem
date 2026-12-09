@@ -3,7 +3,7 @@
 This page is written by `python scripts/find_theorem.py index --write`. Do not edit it by
 hand. `python scripts/find_theorem.py index --check` fails when it is out of date.
 
-It lists 899 theorems and 299 definitions of the Lean library.
+It lists 913 theorems and 303 definitions of the Lean library.
 
 ## How to look something up
 
@@ -49,6 +49,7 @@ its doc comment says first, and the file (under `lean/SquigglyLine/`).
 - `APPLY_GUIDANCE`: Classifier-free guidance with strength `guidance_strength` ... `Supporting/NewInputs/Mixing.lean`
 - `APPLY_HEAT`: The curve after heat for a given time. `Connections/HeatEquation.lean`
 - `APPLY_LEAKY_RELU`: A leaky ReLU: the input where it is positive, and a share `leak` of ... `Supporting/NetworkShape/Activations.lean`
+- `APPLY_LEAKY_TENT`: The tent made of two leaky ReLU units, one on each side of the fold. `Connections/SquigglesPerParameter.lean`
 - `APPLY_MASKED_ATTENTION`: A layer of masked heads: the query at `position` reads the positions ... `Connections/LongContextBounds.lean`
 - `APPLY_MESSAGE_PASSING`: One layer of message passing: each node becomes a weighted sum of the ... `Supporting/NewInputs/Mixing.lean`
 - `APPLY_NARROW_LAYER`: A layer with a single neuron: `relu(weight * input + bias)`. `Networks/NarrowChain.lean`
@@ -56,6 +57,7 @@ its doc comment says first, and the file (under `lean/SquigglyLine/`).
 - `APPLY_PRE_NORM_BLOCK`: A pre-norm block: the branch reads the normalised stream, and its ... `Supporting/NetworkShape/RmsNorm.lean`
 - `APPLY_RELU_TO_PAIR`: ReLU on the plane: a negative coordinate becomes zero. `Networks/Polarizer.lean`
 - `APPLY_SOFTMAX`: The share of class `chosen_class` when the scores are `scores`. `Supporting/Training/CrossEntropy.lean`
+- `APPLY_STEP`: The Heaviside step. `Connections/SquigglesPerParameter.lean`
 - `APPLY_STRAIGHT_THROUGH`: The straight-through trick at the point `anchor`: the hard value ... `Supporting/NetworkShape/HardChoices.lean`
 - `APPLY_TENT`: One layer with two neurons: the tent `2 relu(x) - 4 relu(x - 1/2)`. `Networks/Depth.lean`
 - `ARE_LABELS_ALMOST_SURELY_IN_BAND`: Almost every label lies in the band the sine sweeps: every label ... `Theorem/RandomPhase.lean`
@@ -141,6 +143,7 @@ its doc comment says first, and the file (under `lean/SquigglyLine/`).
 - `GET_INPUT`: The input (the `x` part) of a data point. `Theorem/Defs.lean`
 - `GET_LABEL`: The label (the `y` part) of a data point. `Theorem/Defs.lean`
 - `GET_LASSO_COST`: The lasso cost of one weight: half the squared miss of the target ... `Supporting/Training/Regularisers.lean`
+- `GET_LEAKY_LAYER`: One hidden layer of leaky ReLU units on one input. `Connections/SquigglesPerParameter.lean`
 - `GET_LIFT_KERNEL`: The kernel of a lift: how much two inputs overlap upstairs. `Networks/Lift.lean`
 - `GET_LIGHT_IN_WINDOW`: The brightness on the screen, added up over one window. `Networks/TravellingLight.lean`
 - `GET_LINEAR_SCORE`: The score of a linear model with the given weights at the given input. `Supporting/NetworkShape/NetworkSlope.lean`
@@ -181,6 +184,7 @@ its doc comment says first, and the file (under `lean/SquigglyLine/`).
 - `GET_SLOPE_AFTER_HEAT`: The slope limit after heat. `Connections/HeatSandwich.lean`
 - `GET_SPLIT_FIT`: The fit that gradient descent heads for when the residual is a signal ... `Supporting/NewInputs/BenignOverfitting.lean`
 - `GET_SQUARE_BOX`: The points of the plane whose two entries are both within `box_size` ... `Connections/SwiGLU.lean`
+- `GET_STEP_NETWORK`: A network whose first layer is `unit_count` step units on one input ... `Connections/SquigglesPerParameter.lean`
 - `GET_STRETCHED_POSITION`: A position, stretched: multiplied by `trained_length / new_length`. `Connections/LongContextPositions.lean`
 - `GET_SWIGLU_SLOPE_LIMIT`: The slope limit of a SwiGLU layer on a box of size `box_size` ... `Connections/SwiGLUTrade.lean`
 - `GET_SWISH`: The swish: the input times its sigmoid. `Connections/SwiGLU.lean`
@@ -906,6 +910,23 @@ write the name.
 - `two_prime_wave_slope_is_at_most_amplitudes_times_frequencies`: The wave of a prime is as steep as its frequency. (ch 48)
 - `two_prime_wave_is_near_the_data_and_pays_the_slope_tax`: The squiggly line sandwich for the sum of two prime waves. (ch 48)
 - `commensurate_wave_misses_part_of_its_band`: A wave whose two frequencies have a common period misses part of its band. (ch 48)
+
+#### [SquigglesPerParameter.lean](../../lean/SquigglyLine/Connections/SquigglesPerParameter.lean): Squiggles per parameter: steps at any depth, and one wave.
+
+- `step_unit_changes_at_most_once`: A step unit changes at most once.
+- `step_network_makes_at_most_one_squiggle_per_unit`: A step network makes at most one squiggle per unit, at any depth.
+- `angle_is_at_least_its_half_turns`: An angle is at least the half turns below it.
+- `angle_is_below_its_next_half_turn`: An angle is below its next half turn.
+- `sine_has_the_sign_of_its_half_turn`: Inside one half turn the sine keeps one sign: `(-1) ^ n * sin angle` is not negative, with `n` the ...
+- `opposite_signs_of_sine_are_in_different_half_turns`: Opposite signs of the sine are in different half turns.
+- `wave_squiggles_are_paid_for_by_the_frequency`: The squiggles of a wave are paid for by its frequency.
+- `wave_makes_squiggles_inside_the_unit_stretch`: A frequency of `(squiggle_count + 3 / 2) * π` is enough inside the unit stretch.
+- `leaky_relu_is_a_relu_plus_a_straight_line`: A leaky ReLU is a ReLU plus a straight line.
+- `leaky_layer_is_a_relu_layer_with_one_more_unit`: Right of any anchor, a leaky layer is a ReLU layer with one more unit, plus a constant.
+- `leaky_layer_makes_at_most_unit_count_plus_two_squiggles`: A leaky layer makes at most `unit_count + 2` squiggles.
+- `leaky_tent_is_the_tent`: Two leaky units fold like the tent.
+- `leaky_tent_stack_is_the_tent_stack`: A stack of leaky tents is the stack of tents on the unit interval.
+- `leaky_tent_stack_makes_two_to_the_layers_squiggles`: A stack of leaky tents makes `2 ^ layer_count` squiggles.
 
 #### [SwiGLU.lean](../../lean/SquigglyLine/Connections/SwiGLU.lean): SwiGLU: a gate that multiplies, and a smooth ReLU as the gate.
 

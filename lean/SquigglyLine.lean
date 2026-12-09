@@ -155,6 +155,7 @@ one. The notes are in `book/notes/connections/`.
 |----------------|-------------------------------------------------------------------|
 | `PrimeWaves`   | the waves of two primes reach every pair of phases and cover their band within a finite reach |
 | `ParityZigzag` | parity flips with every bit; deep tents compute it; a shallow network needs a unit per bit, less one |
+| `SquigglesPerParameter` | squiggles per number: steps pay a unit each at any depth; one wave pays in the size of its frequency; a leaky ReLU layer is a ReLU layer plus a line |
 -/
 -- 0. How statements are written
 import SquigglyLine.Style
@@ -275,6 +276,7 @@ import SquigglyLine.Connections.ThinnedKeys
 import SquigglyLine.Connections.FourierSeries
 import SquigglyLine.Connections.SwiGLU
 import SquigglyLine.Connections.SwiGLUTrade
+import SquigglyLine.Connections.SquigglesPerParameter
 import SquigglyLine.Connections.HeatEquation
 import SquigglyLine.Connections.HeatSandwich
 import SquigglyLine.Connections.ParityZigzag
