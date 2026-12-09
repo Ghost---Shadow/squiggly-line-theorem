@@ -138,3 +138,42 @@ scattered places and scattered slopes. Targets (c) and (d) are scaled to the ran
 The author's claim holds on pattern-free data if C1 fails in the sines' favour (fresh data), or
 in the weaker training-loss form if C2 and D1 hold. It holds without a pattern in the target's
 features if E3 and E4 come out for the sines. The manager's claim fails if B1 or C1 fails.
+
+## Added later on 9 Dec 2026, before any leaky run: leaky ReLU
+
+The author asked for leaky ReLU in the mix, in a popular variant. The first run above (parts A
+to E, 13 of 17 held) is not changed; its numbers must come out the same when the notebook is run
+again with the new models added.
+
+**The variant.** `leaky_relu(z) = max(z, 0.01 × z)`, the default of PyTorch's `LeakyReLU`. The
+leak 0.01 is fixed, not trained, and not counted as a number of the model.
+
+**The new models.**
+
+- **Leaky layer:** `bias + sum of gain_k × leaky_relu(weight_k × x + offset_k)`, `3K + 1` numbers.
+  Parts C and E. Fitted and started exactly as the ReLU layer, with its own seed.
+- **Deep leaky ReLU:** the deep ReLU with every `relu` replaced by `leaky_relu`, 34 numbers.
+  Part E only. Fitted and started exactly as the deep ReLU, with its own seed.
+
+**What the Lean file says about them** (`SquigglesPerParameter.lean`, part 3): a leaky layer is a
+ReLU layer plus one straight line, so one layer still pays a unit per squiggle; two leaky units
+fold like the tent, so a stack can double its squiggles per layer as the ReLU stack can.
+
+**Predictions.**
+
+- **L1 (part C, training loss: sine below leaky).** At every `K` of 2 or more the sines'
+  training MSE is below the leaky layer's. *Fails if* the leaky layer is lower at any such `K`.
+- **L2 (part C: the leaky layer tracks the ReLU layer).** At every `K` the leaky layer's
+  training MSE is within 0.02 of the ReLU layer's, and its fresh in-range MSE within 0.03.
+  *Fails if* either is outside at any `K`.
+- **L3 (part C: nobody beats flat, leaky included).** At every `K` the leaky layer's fresh
+  in-range MSE is not below flat's by more than 0.01. *Fails if* it is at any `K`.
+- **L4 (part E, one layer).** On each of the four targets the leaky layer's fresh MSE is within
+  a factor 3 of the ReLU layer's, either way. *Fails if* it is outside on any target.
+- **L5 (part E, deep: a leak keeps units alive).** The deep leaky ReLU's fresh MSE is at most
+  the deep ReLU's on at least three of the four targets. *Fails if* on fewer than three.
+  (Least sure.)
+- **L6 (part E: the winners do not change).** With the two leaky models added, the sines are
+  still lowest on the smooth wave and the square wave, the steps on the scattered jumps, and on
+  the scattered corners the lowest is one of the four ReLU-kind models (ReLU layer, leaky layer,
+  deep ReLU, deep leaky ReLU). *Fails if* any of the four differs.
