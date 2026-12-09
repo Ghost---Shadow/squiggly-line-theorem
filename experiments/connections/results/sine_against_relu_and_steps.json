@@ -206,6 +206,12 @@
           "fresh_out_of_range": 0.3294277421399023,
           "numbers": 4,
           "numbers_that_matter": 3
+        },
+        "leaky layer": {
+          "train": 0.31841134049336306,
+          "fresh_in_range": 0.34761135394456144,
+          "fresh_out_of_range": 0.3340656231081301,
+          "numbers": 4
         }
       },
       "2": {
@@ -227,6 +233,12 @@
           "fresh_out_of_range": 0.3208938097455609,
           "numbers": 7,
           "numbers_that_matter": 5
+        },
+        "leaky layer": {
+          "train": 0.3151597290012396,
+          "fresh_in_range": 0.34778051226985784,
+          "fresh_out_of_range": 0.3954249843021354,
+          "numbers": 7
         }
       },
       "4": {
@@ -248,6 +260,12 @@
           "fresh_out_of_range": 0.32795338080971265,
           "numbers": 13,
           "numbers_that_matter": 9
+        },
+        "leaky layer": {
+          "train": 0.30991350501430676,
+          "fresh_in_range": 0.35486984208126565,
+          "fresh_out_of_range": 0.4022033667466151,
+          "numbers": 13
         }
       },
       "8": {
@@ -269,6 +287,12 @@
           "fresh_out_of_range": 0.32795338080971265,
           "numbers": 25,
           "numbers_that_matter": 17
+        },
+        "leaky layer": {
+          "train": 0.30419300114254816,
+          "fresh_in_range": 0.3544138495896511,
+          "fresh_out_of_range": 112.82925548200818,
+          "numbers": 25
         }
       },
       "16": {
@@ -290,6 +314,12 @@
           "fresh_out_of_range": 1.1902199532111661,
           "numbers": 49,
           "numbers_that_matter": 33
+        },
+        "leaky layer": {
+          "train": 0.28945985093180204,
+          "fresh_in_range": 0.36433303375766546,
+          "fresh_out_of_range": 9.421937377339043,
+          "numbers": 49
         }
       }
     }
@@ -454,6 +484,16 @@
           "train": 0.48026495343123576,
           "fresh": 0.4864604152612923,
           "numbers": 34
+        },
+        "leaky layer": {
+          "train": 0.43336452080316656,
+          "fresh": 0.43282852410744654,
+          "numbers": 37
+        },
+        "deep leaky ReLU": {
+          "train": 0.46040616929038203,
+          "fresh": 0.46656706151551,
+          "numbers": 34
         }
       },
       "square wave": {
@@ -480,6 +520,16 @@
         "deep ReLU": {
           "train": 0.9684003387647028,
           "fresh": 0.9710551616745904,
+          "numbers": 34
+        },
+        "leaky layer": {
+          "train": 0.8597242619203328,
+          "fresh": 0.8658096840798241,
+          "numbers": 37
+        },
+        "deep leaky ReLU": {
+          "train": 0.8038129876675626,
+          "fresh": 0.7973948071876871,
           "numbers": 34
         }
       },
@@ -508,6 +558,16 @@
           "train": 0.16324571040832267,
           "fresh": 0.15639793103309105,
           "numbers": 34
+        },
+        "leaky layer": {
+          "train": 0.10821582295287929,
+          "fresh": 0.10379711339842634,
+          "numbers": 37
+        },
+        "deep leaky ReLU": {
+          "train": 0.11440411873544783,
+          "fresh": 0.10822150075742912,
+          "numbers": 34
         }
       },
       "scattered corners": {
@@ -535,8 +595,27 @@
           "train": 0.008667490750373272,
           "fresh": 0.00865921228815353,
           "numbers": 34
+        },
+        "leaky layer": {
+          "train": 0.0009514319745351701,
+          "fresh": 0.0009259793601827182,
+          "numbers": 37
+        },
+        "deep leaky ReLU": {
+          "train": 0.007577903351147782,
+          "fresh": 0.007459279946986076,
+          "numbers": 34
         }
       }
+    }
+  },
+  "leaky": {
+    "leak": 0.01,
+    "lowest_of_six_by_target": {
+      "smooth wave": "sines",
+      "square wave": "sines",
+      "scattered jumps": "steps",
+      "scattered corners": "ReLU layer"
     }
   },
   "setting": {
@@ -546,12 +625,13 @@
     "learning_rate": 0.01,
     "cpu_only": true,
     "float64": true,
+    "leaky_relu_leak": 0.01,
     "seconds_per_part": {
-      "A": 0.10272932052612305,
-      "B": 0.0035605430603027344,
-      "C": 67.73012852668762,
-      "D": 2.0326714515686035,
-      "E": 114.10212397575378
+      "A": 0.11098408699035645,
+      "B": 0.005023479461669922,
+      "C": 100.41283416748047,
+      "D": 2.2618067264556885,
+      "E": 217.09304332733154
     }
   },
   "verdicts": {
@@ -622,6 +702,30 @@
     "E4": {
       "held": true,
       "detail": "scattered corners fresh MSE: sines 0.003438, ReLU layer 0.0005819, steps 0.003782, deep ReLU 0.008659; lowest is ReLU layer"
+    },
+    "L1": {
+      "held": true,
+      "detail": "training MSE sines vs leaky layer: K=2 0.2958 vs 0.3152, K=4 0.2868 vs 0.3099, K=8 0.2661 vs 0.3042, K=16 0.2382 vs 0.2895"
+    },
+    "L2": {
+      "held": true,
+      "detail": "leaky layer vs ReLU layer, absolute gap in training MSE by K: K=1 0.0023, K=2 0.0001, K=4 0.0010, K=8 0.0044, K=16 0.0061 (limit 0.02, largest 0.0061); in fresh in-range MSE: K=1 0.0001, K=2 0.0000, K=4 0.0031, K=8 0.0089, K=16 0.0032 (limit 0.03, largest 0.0089)"
+    },
+    "L3": {
+      "held": true,
+      "detail": "leaky layer fresh in-range MSE minus flat's (0.3449) by K: K=1 +0.0027, K=2 +0.0029, K=4 +0.0100, K=8 +0.0095, K=16 +0.0194 (limit -0.01; smallest +0.0027)"
+    },
+    "L4": {
+      "held": true,
+      "detail": "fresh MSE leaky layer vs ReLU layer (factor between them, limit 3): smooth wave 0.4328 vs 0.4446 (factor 1.03); square wave 0.8658 vs 0.8578 (factor 1.01); scattered jumps 0.1038 vs 0.1073 (factor 1.03); scattered corners 0.000926 vs 0.0005819 (factor 1.59)"
+    },
+    "L5": {
+      "held": true,
+      "detail": "fresh MSE deep leaky ReLU vs deep ReLU: smooth wave 0.4666 vs 0.4865; square wave 0.7974 vs 0.9711; scattered jumps 0.1082 vs 0.1564; scattered corners 0.007459 vs 0.008659; targets where the deep leaky ReLU is at most the deep ReLU: 4 of 4 (need at least 3): ['smooth wave', 'square wave', 'scattered jumps', 'scattered corners']"
+    },
+    "L6": {
+      "held": true,
+      "detail": "lowest fresh MSE over the six models: smooth wave: sines (4.605e-30); square wave: sines (0.183); scattered jumps: steps (0.002186); scattered corners: ReLU layer (0.0005819); parts: smooth wave: sines True, square wave: sines True, scattered jumps: steps True, scattered corners: a ReLU-kind model True"
     }
   }
 }

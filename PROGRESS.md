@@ -43,7 +43,7 @@ chapter lacks any of the four is also an item.
 <!-- burndown:start -->
 ![Burn-down chart: items still to do against the date, with the straight line to zero](book/notes/burndown.svg)
 
-**ETA 2027-01-17.** 313.0 items are left. The pace so far is 56 items per working day (278 items ticked on 5 working days), and the project is worked on 1 day a week, so that is 5.6 more working days. That is a short history, and the items are not of equal size, so treat it as a guess, not a promise. 6 more items were ticked in overtime, outside the working day. They lower the items left and are not counted in the pace. As of 2026-12-09. The blue line is read from git (every commit that changed this list); the dashed line is the straight line to zero at that pace. When items are added to the list the blue line goes up; such a step is not counted in the pace.
+**ETA 2027-01-25.** 312.0 items are left. The pace so far is 46 items per working day (279 items ticked on 6 working days), and the project is worked on 1 day a week, so that is 6.7 more working days. That is a short history, and the items are not of equal size, so treat it as a guess, not a promise. 6 more items were ticked in overtime, outside the working day. They lower the items left and are not counted in the pace. As of 2026-12-09. The blue line is read from git (every commit that changed this list); the dashed line is the straight line to zero at that pace. When items are added to the list the blue line goes up; such a step is not counted in the pace.
 <!-- burndown:end -->
 
 ## First priority since 2 Dec 2026: the egg carton model
@@ -214,7 +214,7 @@ low poly than others", and later "could you also add leaky relu to the mix"). Th
 - [x] Lean, one sine: `k` squiggles need frequency above `(k - 1) × π / length`, and `(k + 3/2) × π` is enough on the unit stretch (`wave_squiggles_are_paid_for_by_the_frequency`, `wave_makes_squiggles_inside_the_unit_stretch`, 9 Dec 2026)
 - [x] Lean, leaky ReLU: a ReLU plus a straight line; one layer of `K` units makes at most `K + 2` squiggles; two leaky units fold like the tent, so a stack makes `2^d` (`leaky_layer_makes_at_most_unit_count_plus_two_squiggles`, `leaky_tent_stack_makes_two_to_the_layers_squiggles`, 9 Dec 2026)
 - [x] Experiment: `experiments/connections/sine_against_relu_and_steps.ipynb`, predictions first, one seed: 13 of 17 held (9 Dec 2026)
-- [ ] Experiment: leaky ReLU (leak 0.01) added to the same notebook, predictions L1 to L6 written first
+- [x] Experiment: leaky ReLU (leak 0.01) added to the same notebook, predictions L1 to L6 written first: 6 of 6 held, and the first run's numbers came out unchanged (9 Dec 2026)
 - [ ] Lean style: port `SquigglesPerParameter.lean` to `lean/STYLE.md` (a Sonnet helper, brief `lean/PORTING.md`)
 - [ ] Book: a section or chapter for the table, with a diagram of the three kinds of squiggly line (flat pieces, straight pieces, smooth) and the graphs of the notebook
 - [ ] Lean: the ceiling for a ReLU stack, at most `(2 × width)^depth` straight pieces on one input (recalled from Telgarsky 2016; needs a count of pieces under sums and compositions)

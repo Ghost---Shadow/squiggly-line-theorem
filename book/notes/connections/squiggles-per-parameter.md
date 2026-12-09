@@ -156,17 +156,20 @@ that is a question for the notebook, not for these theorems.
 
 ## What the numbers say (**measured**, one seed)
 
-Twelve units each, error on fresh points. The count of numbers is 37, and 34 for the stack.
+Twelve units each, error on fresh points. The count of numbers is 37, and 34 for the two stacks. The leak is 0.01.
 
-| Target | Sines | ReLU stack | One ReLU layer | Steps (exact best fit) |
-|---|---|---|---|---|
-| Smooth wave, 24 half waves | 5e-30 | 0.487 | 0.445 | 0.294 |
-| Square wave, 12 periods | 0.183 | 0.971 | 0.858 | 0.521 |
-| 12 scattered jumps | 0.038 | 0.156 | 0.107 | 0.002 |
-| 12 scattered corners | 0.0034 | 0.0087 | 0.0006 | 0.0038 |
+| Target | Sines | ReLU stack | Leaky ReLU stack | One ReLU layer | One leaky ReLU layer | Steps (exact best fit) |
+|---|---|---|---|---|---|---|
+| Smooth wave, 24 half waves | 5e-30 | 0.487 | 0.467 | 0.445 | 0.433 | 0.294 |
+| Square wave, 12 periods | 0.183 | 0.971 | 0.797 | 0.858 | 0.866 | 0.521 |
+| 12 scattered jumps | 0.038 | 0.156 | 0.108 | 0.107 | 0.104 | 0.002 |
+| 12 scattered corners | 0.0034 | 0.0087 | 0.0075 | 0.0006 | 0.0009 | 0.0038 |
 
-The table above explains the first two rows: 24 squiggles need about 24 steps or 24 ramps, and 12 were given. The stack could
-store them (Part 3) and training did not find it. The last two rows are targets with as many features as units, where the unit
+The leak changed little, as Part 6 says it should for the count: the leaky layer was within a factor 1.6 of the ReLU layer on
+every target, and the leaky stack was at or below the ReLU stack on all four (predictions L4 and L5, both held).
+
+The table above explains the first two rows: 24 squiggles need about 24 steps or 24 ramps, and 12 were given. The stacks could
+store them (Parts 3 and 6) and training did not find it. The last two rows are targets with as many features as units, where the unit
 with the matching shape wins.
 
 ## What is not shown
