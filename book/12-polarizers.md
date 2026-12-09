@@ -570,6 +570,22 @@ in a class). They are listed from the easiest to the hardest:
 4. **Transformer.** Let the light of each patch choose how much of the light of
    every other patch to take in.
 
+A fifth exercise is a different kind of device: an **analog comparator**. It
+takes two inputs, A and B, each of which can be any number in a range, and
+its output says which one is larger. Design one with the technique of this
+chapter: plates, gaps, polarizers and a screen with windows. Three questions
+to settle on the way:
+
+- What carries A and B? The brightness of two spots of light is one choice.
+  The push on a rubber disc is another.
+- The screen reads brightness, which is a square, and a square forgets the
+  sign. How does the screen learn the sign of A − B?
+- A plate cannot add light. An electronic comparator snaps to "yes" or "no"
+  even when A and B are nearly equal. How much of that can a plate do, and
+  which part of the device has to do the rest?
+
+Nothing here was run on this exercise, and no answer is given in the book.
+
 ## Check yourself
 
 1. Light passes a plate turned 60° from it. How much of its strength is

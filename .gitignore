@@ -548,3 +548,6 @@ scratch
 
 # Personal Claude Code settings
 .claude/settings.local.json
+
+# Answer keys for the book's exercises (kept out of the public repository)
+book/notes/answer-keys/

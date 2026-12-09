@@ -455,6 +455,15 @@ whatever reads the ten windows are outside the plate. To try it, swap the datase
 (or in the notebook of chapter 12 for the printed plate), keep the recipe, and write down
 what accuracy you expect before the run.
 
+**A second exercise: an analog comparator.** A comparator takes two inputs, A and B, each
+any number in a range, and its output says which one is larger. Design one from the parts
+of this page: discs, pushes, polarizers and a screen with windows. Let A and B be two
+pushes. Theorem 8 gives a start: on the diagonal a disc passes light by the difference of
+its two pushes. But the brightness there is `sin²((row − column) / 2)`, which is the same
+for A − B and for B − A. What do you add so that the screen can tell the two apart? And
+since a disc only dims light (`one_disc_only_dims_its_pixel`), what is left for the reader of the
+windows to do? Not run here, and no answer is given on this page.
+
 ## Key takeaways
 
 - The settings of a plate that can be built are the pushes on its walls.
