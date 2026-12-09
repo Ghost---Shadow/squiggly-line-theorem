@@ -1,0 +1,627 @@
+{
+  "A": {
+    "steps": 1000000,
+    "players": {
+      "stay in the middle": {
+        "lane_shares": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "hit_rate": 0.333176,
+        "exact_hit_rate": 0.3333333333333333,
+        "mean_squared_distance": 0.666824,
+        "exact_distance_from_shares": 0.6666666666666666,
+        "exact_distance_fraction": 0.6666666666666666
+      },
+      "stay in the edge lane": {
+        "lane_shares": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "hit_rate": 0.33299,
+        "exact_hit_rate": 0.3333333333333333,
+        "mean_squared_distance": 1.668512,
+        "exact_distance_from_shares": 1.6666666666666665,
+        "exact_distance_fraction": 1.6666666666666667
+      },
+      "weave at random": {
+        "lane_shares": [
+          0.333951,
+          0.332529,
+          0.33352
+        ],
+        "hit_rate": 0.333176,
+        "exact_hit_rate": 0.3333333333333333,
+        "mean_squared_distance": 1.335113,
+        "exact_distance_from_shares": 1.3341376666666667,
+        "exact_distance_fraction": 1.3333333333333333
+      },
+      "weave as a sine": {
+        "lane_shares": [
+          0.33334,
+          0.333333,
+          0.333327
+        ],
+        "hit_rate": 0.332639,
+        "exact_hit_rate": 0.3333333333333333,
+        "mean_squared_distance": 1.333715,
+        "exact_distance_from_shares": 1.3333336666666666,
+        "exact_distance_fraction": 1.3333333333333333
+      }
+    },
+    "coins_in_runs": {
+      "mover_hit_rate": 0.9333759333759334,
+      "middle_hit_rate": 0.334877
+    }
+  },
+  "B": {
+    "points": 10000,
+    "rows": {
+      "flat": {
+        "mse": 0.32982635610428435,
+        "mae": 0.49674177011043646,
+        "predicted_mse": 0.3333333333333333
+      },
+      "sine_amplitude_0.25_frequency_5": {
+        "mse": 0.35618178194653627,
+        "mae": 0.5103980800897592,
+        "predicted_mse": 0.3645833333333333
+      },
+      "sine_amplitude_0.25_frequency_50": {
+        "mse": 0.3622850152562235,
+        "mae": 0.5127117132200658,
+        "predicted_mse": 0.3645833333333333
+      },
+      "sine_amplitude_0.25_frequency_500": {
+        "mse": 0.3610782701569682,
+        "mae": 0.5127846757730941,
+        "predicted_mse": 0.3645833333333333
+      },
+      "sine_amplitude_0.5_frequency_5": {
+        "mse": 0.4254864617744728,
+        "mae": 0.5462777649103523,
+        "predicted_mse": 0.4583333333333333
+      },
+      "sine_amplitude_0.5_frequency_50": {
+        "mse": 0.454465763623833,
+        "mae": 0.5612409259192893,
+        "predicted_mse": 0.4583333333333333
+      },
+      "sine_amplitude_0.5_frequency_500": {
+        "mse": 0.4508295228712795,
+        "mae": 0.557949568310424,
+        "predicted_mse": 0.4583333333333333
+      },
+      "sine_amplitude_1.0_frequency_5": {
+        "mse": 0.9310451461439667,
+        "mae": 0.7980174224963166,
+        "predicted_mse": 0.8333333333333333
+      },
+      "sine_amplitude_1.0_frequency_50": {
+        "mse": 0.8331579719666039,
+        "mae": 0.7506725636150999,
+        "predicted_mse": 0.8333333333333333
+      },
+      "sine_amplitude_1.0_frequency_500": {
+        "mse": 0.8393579783201695,
+        "mae": 0.7510907811561652,
+        "predicted_mse": 0.8333333333333333
+      },
+      "stuck step": {
+        "mse": 0.5798263561042845,
+        "mae": 0.6229733573880359,
+        "predicted_mse": 0.5833333333333333
+      },
+      "ramp": {
+        "mse": 3.015511132270329,
+        "mae": 1.2703664965113222,
+        "predicted_mse": 3.0
+      }
+    },
+    "order": {
+      "5": {
+        "mse_ordered": true,
+        "mse": {
+          "flat": 0.32982635610428435,
+          "sine 0.5": 0.4254864617744728,
+          "stuck step": 0.5798263561042845,
+          "sine 1": 0.9310451461439667,
+          "ramp": 3.015511132270329
+        },
+        "mae_ordered": true,
+        "mae": {
+          "flat": 0.49674177011043646,
+          "sine 0.5": 0.5462777649103523,
+          "stuck step": 0.6229733573880359,
+          "sine 1": 0.7980174224963166,
+          "ramp": 1.2703664965113222
+        }
+      },
+      "50": {
+        "mse_ordered": true,
+        "mse": {
+          "flat": 0.32982635610428435,
+          "sine 0.5": 0.454465763623833,
+          "stuck step": 0.5798263561042845,
+          "sine 1": 0.8331579719666039,
+          "ramp": 3.015511132270329
+        },
+        "mae_ordered": true,
+        "mae": {
+          "flat": 0.49674177011043646,
+          "sine 0.5": 0.5612409259192893,
+          "stuck step": 0.6229733573880359,
+          "sine 1": 0.7506725636150999,
+          "ramp": 1.2703664965113222
+        }
+      },
+      "500": {
+        "mse_ordered": true,
+        "mse": {
+          "flat": 0.32982635610428435,
+          "sine 0.5": 0.4508295228712795,
+          "stuck step": 0.5798263561042845,
+          "sine 1": 0.8393579783201695,
+          "ramp": 3.015511132270329
+        },
+        "mae_ordered": true,
+        "mae": {
+          "flat": 0.49674177011043646,
+          "sine 0.5": 0.557949568310424,
+          "stuck step": 0.6229733573880359,
+          "sine 1": 0.7510907811561652,
+          "ramp": 1.2703664965113222
+        }
+      }
+    }
+  },
+  "C": {
+    "training_points": 200,
+    "fresh_points": 2000,
+    "flat": {
+      "train": 0.3205046676126709,
+      "fresh_in_range": 0.34491153548717124,
+      "fresh_out_of_range": 0.3277078269381972,
+      "numbers": 1
+    },
+    "by_units": {
+      "1": {
+        "sines": {
+          "train": 0.3008933831338104,
+          "fresh_in_range": 0.3596168607297163,
+          "fresh_out_of_range": 0.34613223252763864,
+          "numbers": 4
+        },
+        "ReLU layer": {
+          "train": 0.3161522558097646,
+          "fresh_in_range": 0.3475332657409157,
+          "fresh_out_of_range": 0.3298823076834344,
+          "numbers": 4
+        },
+        "steps": {
+          "train": 0.3147530349638538,
+          "fresh_in_range": 0.3485570593547702,
+          "fresh_out_of_range": 0.3294277421399023,
+          "numbers": 4,
+          "numbers_that_matter": 3
+        }
+      },
+      "2": {
+        "sines": {
+          "train": 0.29583962964688143,
+          "fresh_in_range": 0.3632995388916635,
+          "fresh_out_of_range": 0.35190140202777864,
+          "numbers": 7
+        },
+        "ReLU layer": {
+          "train": 0.3150636956269251,
+          "fresh_in_range": 0.34779843635457,
+          "fresh_out_of_range": 1.517418265184403,
+          "numbers": 7
+        },
+        "steps": {
+          "train": 0.3072597444397753,
+          "fresh_in_range": 0.36103260894924,
+          "fresh_out_of_range": 0.3208938097455609,
+          "numbers": 7,
+          "numbers_that_matter": 5
+        }
+      },
+      "4": {
+        "sines": {
+          "train": 0.28680029843953303,
+          "fresh_in_range": 0.37796439693123535,
+          "fresh_out_of_range": 0.36379167009423485,
+          "numbers": 13
+        },
+        "ReLU layer": {
+          "train": 0.3109260755487747,
+          "fresh_in_range": 0.35173522007571545,
+          "fresh_out_of_range": 0.3562347034901954,
+          "numbers": 13
+        },
+        "steps": {
+          "train": 0.2916672819023496,
+          "fresh_in_range": 0.3804195333312197,
+          "fresh_out_of_range": 0.32795338080971265,
+          "numbers": 13,
+          "numbers_that_matter": 9
+        }
+      },
+      "8": {
+        "sines": {
+          "train": 0.2660955439977473,
+          "fresh_in_range": 0.40771281114589997,
+          "fresh_out_of_range": 0.49295620067777235,
+          "numbers": 25
+        },
+        "ReLU layer": {
+          "train": 0.299840121071484,
+          "fresh_in_range": 0.36334334852163774,
+          "fresh_out_of_range": 1.6585719581717124,
+          "numbers": 25
+        },
+        "steps": {
+          "train": 0.2667855158990677,
+          "fresh_in_range": 0.40116410642106326,
+          "fresh_out_of_range": 0.32795338080971265,
+          "numbers": 25,
+          "numbers_that_matter": 17
+        }
+      },
+      "16": {
+        "sines": {
+          "train": 0.23817136179741588,
+          "fresh_in_range": 0.4767889012783437,
+          "fresh_out_of_range": 2.8686294644463413,
+          "numbers": 49
+        },
+        "ReLU layer": {
+          "train": 0.29551572376473034,
+          "fresh_in_range": 0.36757968646160066,
+          "fresh_out_of_range": 16.97492613106521,
+          "numbers": 49
+        },
+        "steps": {
+          "train": 0.21978472782267233,
+          "fresh_in_range": 0.4512806427251468,
+          "fresh_out_of_range": 1.1902199532111661,
+          "numbers": 49,
+          "numbers_that_matter": 33
+        }
+      }
+    }
+  },
+  "D": {
+    "training_points": 8,
+    "fresh_points": 2000,
+    "grid_step": 0.05,
+    "grid_frequencies_scanned": 2000000,
+    "flat": {
+      "train": 0.26142208982551896,
+      "fresh": 0.33811362479870216
+    },
+    "hinge": {
+      "train": 0.15845526611170474,
+      "fresh": 0.5594215647508678,
+      "kink": 0.7713856928464231,
+      "direction": 1,
+      "bias": -0.12541972038276034,
+      "gain": 8.272733619635375
+    },
+    "step": {
+      "train": 0.13301145300020223,
+      "fresh": 0.43555472390377453,
+      "threshold": 0.7989100746205755,
+      "levels": [
+        -0.1597837021395747,
+        0.6677770084641989
+      ]
+    },
+    "sine_by_budget": {
+      "10": {
+        "frequency": 10.0,
+        "bias": -0.13616613213471507,
+        "amplitude": 0.5539296468847243,
+        "phase": -1.4490494221980872,
+        "train": 0.18574728445509522,
+        "fresh": 0.502689731219292
+      },
+      "100": {
+        "frequency": 77.10000000000001,
+        "bias": 0.10001834842458504,
+        "amplitude": 0.5420053956514679,
+        "phase": 1.6124328865224653,
+        "train": 0.09066306849735956,
+        "fresh": 0.500277179197311
+      },
+      "1000": {
+        "frequency": 650.7,
+        "bias": -0.3645777374534423,
+        "amplitude": 0.8931292385110707,
+        "phase": -1.8031761295534283,
+        "train": 0.04768527097670391,
+        "fresh": 0.8442450659476034
+      },
+      "10000": {
+        "frequency": 1658.4,
+        "bias": -0.19674246568507905,
+        "amplitude": 0.9635560774995129,
+        "phase": 0.3834165003221141,
+        "train": 0.006150927065695318,
+        "fresh": 0.8017461504786855
+      },
+      "100000": {
+        "frequency": 61019.0,
+        "bias": 0.06522732375174892,
+        "amplitude": 1.1006643513009395,
+        "phase": 3.1006076919775443,
+        "train": 0.0008949941111497934,
+        "fresh": 0.9816895863228632
+      }
+    },
+    "rounded_frequency": 61000.0,
+    "rounded_train_mse": 1.589165401928525,
+    "rounded_fresh_mse": 0.9171386777781864
+  },
+  "E": {
+    "training_points": 400,
+    "fresh_points": 2000,
+    "units": 12,
+    "jump_places": [
+      0.032798671827459436,
+      0.0899414479824534,
+      0.13886091300326775,
+      0.2483023308217226,
+      0.2793472959119053,
+      0.3206635064321378,
+      0.3468239078963993,
+      0.4054808622778847,
+      0.6856446062330576,
+      0.7388108605458651,
+      0.8030143395771784,
+      0.8839515119151435
+    ],
+    "jump_levels_before_scaling": [
+      -0.23637456113549793,
+      0.27591446274074993,
+      -0.07667930948183455,
+      0.9066023413944491,
+      0.6913989830837874,
+      -0.045796407517624926,
+      -0.9582682989971456,
+      0.48257346600786155,
+      -0.9405538718358548,
+      -0.109736757172616,
+      -0.7134626012495688,
+      0.90101356487357,
+      0.5956728495189159
+    ],
+    "corner_places": [
+      0.06286443791368845,
+      0.13601551392092626,
+      0.16904002469332602,
+      0.2070526373503263,
+      0.22977665122060553,
+      0.2727821586214725,
+      0.33654172208274236,
+      0.4354694512159727,
+      0.546130954559773,
+      0.7003118989502433,
+      0.7870608879494136,
+      0.9076081513139301
+    ],
+    "corner_slopes_before_scaling": [
+      -0.0067998224922281025,
+      -0.5056138864731174,
+      0.38253884754587464,
+      -0.30133559793870424,
+      0.9233771344278225,
+      0.030940400315507377,
+      0.6805827442211729,
+      -0.3663021665835433,
+      0.6037801130236775,
+      -0.8945450519327358,
+      -0.2646174467950799,
+      0.055547319970919995,
+      -0.7007422025242367
+    ],
+    "by_target": {
+      "smooth wave": {
+        "flat": {
+          "train": 0.49875,
+          "fresh": 0.506345511302791
+        },
+        "sines": {
+          "train": 4.747270783615238e-30,
+          "fresh": 4.6045021906366924e-30,
+          "numbers": 37
+        },
+        "ReLU layer": {
+          "train": 0.4421621810080577,
+          "fresh": 0.44457101580142827,
+          "numbers": 37
+        },
+        "steps": {
+          "train": 0.2954222233334035,
+          "fresh": 0.29365654331207386,
+          "numbers": 37,
+          "numbers_that_matter": 25
+        },
+        "deep ReLU": {
+          "train": 0.48026495343123576,
+          "fresh": 0.4864604152612923,
+          "numbers": 34
+        }
+      },
+      "square wave": {
+        "flat": {
+          "train": 0.9998999999999999,
+          "fresh": 1.00026
+        },
+        "sines": {
+          "train": 0.1839585286706826,
+          "fresh": 0.18300951641878274,
+          "numbers": 37
+        },
+        "ReLU layer": {
+          "train": 0.8594711868276381,
+          "fresh": 0.8577814564340744,
+          "numbers": 37
+        },
+        "steps": {
+          "train": 0.4998,
+          "fresh": 0.520636,
+          "numbers": 37,
+          "numbers_that_matter": 25
+        },
+        "deep ReLU": {
+          "train": 0.9684003387647028,
+          "fresh": 0.9710551616745904,
+          "numbers": 34
+        }
+      },
+      "scattered jumps": {
+        "flat": {
+          "train": 0.6158495335386799,
+          "fresh": 0.6250307124234807
+        },
+        "sines": {
+          "train": 0.03631961043891425,
+          "fresh": 0.037962862205408655,
+          "numbers": 37
+        },
+        "ReLU layer": {
+          "train": 0.10870487213880148,
+          "fresh": 0.10731278012271832,
+          "numbers": 37
+        },
+        "steps": {
+          "train": 1.9952634223851762e-32,
+          "fresh": 0.002186405756179771,
+          "numbers": 37,
+          "numbers_that_matter": 25
+        },
+        "deep ReLU": {
+          "train": 0.16324571040832267,
+          "fresh": 0.15639793103309105,
+          "numbers": 34
+        }
+      },
+      "scattered corners": {
+        "flat": {
+          "train": 0.2364862628713513,
+          "fresh": 0.23282789577373086
+        },
+        "sines": {
+          "train": 0.0033054451284891184,
+          "fresh": 0.0034379422468082286,
+          "numbers": 37
+        },
+        "ReLU layer": {
+          "train": 0.0005457217310747358,
+          "fresh": 0.0005819400362743687,
+          "numbers": 37
+        },
+        "steps": {
+          "train": 0.0036356988540081157,
+          "fresh": 0.003782464074535534,
+          "numbers": 37,
+          "numbers_that_matter": 25
+        },
+        "deep ReLU": {
+          "train": 0.008667490750373272,
+          "fresh": 0.00865921228815353,
+          "numbers": 34
+        }
+      }
+    }
+  },
+  "setting": {
+    "seed": 0,
+    "restarts": 20,
+    "train_steps": 5000,
+    "learning_rate": 0.01,
+    "cpu_only": true,
+    "float64": true,
+    "seconds_per_part": {
+      "A": 0.10272932052612305,
+      "B": 0.0035605430603027344,
+      "C": 67.73012852668762,
+      "D": 2.0326714515686035,
+      "E": 114.10212397575378
+    }
+  },
+  "verdicts": {
+    "A1": {
+      "held": true,
+      "detail": "hit rates [0.3332, 0.333, 0.3332, 0.3326]; largest distance from 1/3 is 0.0007 (limit 0.002); best weave minus best staying = +0.0000 (author's picture holds for hits only if above +0.002)"
+    },
+    "A2": {
+      "held": true,
+      "detail": "mean squared distance stay in the middle 0.6668, stay in the edge lane 1.6685, weave at random 1.3351, weave as a sine 1.3337; largest gap from the fractions 0.0018 (limit 0.01); weaves below the middle lane: none"
+    },
+    "A3": {
+      "held": true,
+      "detail": "mover hit rate 0.9334 (must exceed 0.9; the stay probability is 0.9 + 0.1/3 = 0.9333); middle-lane hit rate 0.3349 (distance from 1/3: 0.0015, limit 0.005)"
+    },
+    "B1": {
+      "held": false,
+      "detail": "flat MSE 0.3298 (distance from 1/3: 0.0035, limit 0.01); largest sine gap from 1/3 + amplitude^2/2 is 0.0977 at amplitude 1.0, frequency 5 (limit 0.02); sines more than 0.005 below flat: 0"
+    },
+    "B2": {
+      "held": true,
+      "detail": "order flat < sine 0.5 < stuck step < sine 1 < ramp, by frequency: f=5: flat 0.330 < sine 0.5 0.425 < stuck step 0.580 < sine 1 0.931 < ramp 3.016 -> ordered; f=50: flat 0.330 < sine 0.5 0.454 < stuck step 0.580 < sine 1 0.833 < ramp 3.016 -> ordered; f=500: flat 0.330 < sine 0.5 0.451 < stuck step 0.580 < sine 1 0.839 < ramp 3.016 -> ordered"
+    },
+    "C1": {
+      "held": true,
+      "detail": "fresh in-range MSE minus flat's (0.3449): smallest is +0.0026 (ReLU layer, K=1), limit -0.01; sines minus flat by K: K=1 +0.015, K=2 +0.018, K=4 +0.033, K=8 +0.063, K=16 +0.132; K with the sines more than 0.01 below flat: none (author's claim on fresh data needs most of the 5)"
+    },
+    "C2": {
+      "held": true,
+      "detail": "training MSE sines vs ReLU layer: K=2 0.2958 vs 0.3151, K=4 0.2868 vs 0.3109, K=8 0.2661 vs 0.2998, K=16 0.2382 vs 0.2955"
+    },
+    "C3": {
+      "held": false,
+      "detail": "training MSE steps (exact best) vs sines (limit steps <= sines + 0.01): K=1 0.3148 vs 0.3009, K=2 0.3073 vs 0.2958, K=4 0.2917 vs 0.2868, K=8 0.2668 vs 0.2661, K=16 0.2198 vs 0.2382"
+    },
+    "C4": {
+      "held": true,
+      "detail": "K=16 fresh in-range MSE above flat's (0.3449): sines +0.1319, steps +0.1064 (each must be at least +0.03)"
+    },
+    "C5": {
+      "held": false,
+      "detail": "K=16 out-of-range MSE: sines 2.8686, ReLU layer 16.9749, steps 1.1902, flat 0.3277; ReLU layer has the largest of the three: True; sines below 1.0: False; flat lowest of all: True"
+    },
+    "D1": {
+      "held": true,
+      "detail": "budget 100,000 sine training MSE 0.00089 against: 10% of flat's training MSE 0.02614, hinge 0.15846, step 0.13301 (flat 0.26142); below all three: True"
+    },
+    "D2": {
+      "held": true,
+      "detail": "sine fresh MSE minus flat's fresh MSE (0.3381) by budget: 10: +0.1646, 100: +0.1622, 1,000: +0.5061, 10,000: +0.4636, 100,000: +0.6436 (limit -0.01 at every budget); hinge fresh minus flat +0.2213, step fresh minus flat +0.0974"
+    },
+    "D3": {
+      "held": true,
+      "detail": "frequency 61019.00 rounded to 61000; training MSE 0.00089 before, 1.58917 after, flat's 0.26142 (must be above flat's); fresh MSE after rounding 0.9171"
+    },
+    "E1": {
+      "held": false,
+      "detail": "smooth wave fresh MSE: sines 4.605e-30, ReLU layer 0.4446, steps 0.2937, deep ReLU 0.4865; lowest is sines; sines below 0.05: True; others above 0.3: False"
+    },
+    "E2": {
+      "held": true,
+      "detail": "square wave fresh MSE: sines 0.183, ReLU layer 0.8578, steps 0.5206, deep ReLU 0.9711; lowest is sines; sines below 0.25: True; steps above 0.5: True"
+    },
+    "E3": {
+      "held": true,
+      "detail": "scattered jumps fresh MSE: sines 0.03796, ReLU layer 0.1073, steps 0.002186, deep ReLU 0.1564; lowest is steps; steps below 0.02: True; sines / steps = 17.4 (must be at least 5)"
+    },
+    "E4": {
+      "held": true,
+      "detail": "scattered corners fresh MSE: sines 0.003438, ReLU layer 0.0005819, steps 0.003782, deep ReLU 0.008659; lowest is ReLU layer"
+    }
+  }
+}
