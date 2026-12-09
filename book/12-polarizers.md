@@ -559,7 +559,9 @@ here, is not in Lean.
 
 The plate above is trained on MNIST as a plain classifier. Four other
 networks are left as an exercise for the reader (or as homework, if you are
-in a class). They are listed from the easiest to the hardest:
+in a class). Try each one yourself first. Then check your answer with an
+LLM: give it your design and this chapter, and ask it to find what is wrong.
+They are listed from the easiest to the hardest:
 
 1. **CNN.** Let the plate act on small patches of the image, with one set of
    stripes shared by every patch.
@@ -580,11 +582,15 @@ to settle on the way:
   The push on a rubber disc is another.
 - The screen reads brightness, which is a square, and a square forgets the
   sign. How does the screen learn the sign of A − B?
-- A plate cannot add light. An electronic comparator snaps to "yes" or "no"
-  even when A and B are nearly equal. How much of that can a plate do, and
+- In the range of pressures used here, a plate cannot add light: it only
+  dims and delays it. (Press a disc hard enough to glow and it gives off
+  light of its own, which is outside the model.) An electronic comparator
+  snaps to "yes" or "no" even when A and B are nearly equal. How much of that can a plate do, and
   which part of the device has to do the rest?
 
 Nothing here was run on this exercise, and no answer is given in the book.
+As with the four above, work it out yourself first and then check your
+design with an LLM.
 
 ## Check yourself
 

@@ -96,6 +96,12 @@ Previous: [..](..) · Next: [..](..)
   is wrong, in three to six sentences. Keep it local to the place where
   the reader would go wrong. Do not collect these in a section of their
   own. A claim made in one carries a label like any other.
+- **Exercises left for the reader.** A section "Left as an exercise for the
+  reader" (a chapter) or "Exercise for the reader" (a notes page) gives no
+  answer. It tells the reader to try the exercise themselves first and then
+  to check their answer with an LLM, by giving it the answer and the page
+  (the author, 9 Dec 2026). Answer keys, where there are any, are kept out
+  of git in `book/notes/answer-keys/`.
 - **Check yourself.** Three questions, then a paragraph starting
   `**Answers.**`. Each answer must follow from a statement the chapter
   quoted or named.

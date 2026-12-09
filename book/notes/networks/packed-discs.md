@@ -272,7 +272,8 @@ two it is *plate, gap, plate, gap*.
   Light one pixel. Whatever the plate does to it, the light reaches any two points of the
   screen in the same proportion, the one the gap alone fixes
   (`one_plate_cannot_steer_the_light_of_one_pixel`). The plate can dim that pattern and
-  shift its phase. It cannot move it. And a disc cannot add light to its pixel
+  shift its phase. It cannot move it. And in the range of pressures used here (short of a disc
+  that glows, see section 9) a disc cannot add light to its pixel
   (`one_disc_only_dims_its_pixel`).
 - **Theorem 12 (two plates with a gap between them can). Proved, for a toy gap on two
   pixels** that sends each pixel's light half to each. One plate and one gap: half the
@@ -443,6 +444,9 @@ rest on **one seed** each.
 
 ## Exercise for the reader
 
+Try each exercise yourself first. Then check your answer with an LLM: give it your answer
+and this page, and ask it to find what is wrong.
+
 This is MNIST. Try other datasets, such as fingerprint scans or retina scans: a plate
 like this could be a biometric scanner that needs no battery (the author's suggestion,
 8 Dec 2026).
@@ -461,7 +465,7 @@ of this page: discs, pushes, polarizers and a screen with windows. Let A and B b
 pushes. Theorem 8 gives a start: on the diagonal a disc passes light by the difference of
 its two pushes. But the brightness there is `sin²((row − column) / 2)`, which is the same
 for A − B and for B − A. What do you add so that the screen can tell the two apart? And
-since a disc only dims light (`one_disc_only_dims_its_pixel`), what is left for the reader of the
+since in this range of pressures a disc only dims light (`one_disc_only_dims_its_pixel`), what is left for the reader of the
 windows to do? Not run here, and no answer is given on this page.
 
 ## Key takeaways
