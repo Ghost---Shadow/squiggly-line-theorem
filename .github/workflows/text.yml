@@ -33,7 +33,7 @@ jobs:
   check:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: The book against the Lean sources
         run: python3 book/tools/check_book.py | grep -v '^checked' ; exit ${PIPESTATUS[0]}
       - name: book/notes/ and the README against the Lean sources

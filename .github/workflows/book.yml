@@ -19,7 +19,7 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       # A plain apt install, not a cache of unpacked packages: restoring the cache skips the
       # post-install scripts, so there was no xelatex.fmt, no font links for TeX and no
       # fontconfig cache ("Font ... lmroman10-regular ... not loadable").
@@ -31,13 +31,13 @@ jobs:
       - name: Build the PDF
         run: bash book/pdf/build.sh "${{ startsWith(github.ref, 'refs/tags/') && github.ref_name || 'draft' }}"
       - name: Keep the PDF as a build artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: the-squiggly-line-theorem-book
           path: book/build/the-squiggly-line-theorem-book.pdf
       - name: Attach the PDF to a release
         if: startsWith(github.ref, 'refs/tags/v')
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         with:
           files: book/build/the-squiggly-line-theorem-book.pdf
           generate_release_notes: true
@@ -55,7 +55,7 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Install pandoc (cached between runs)
         uses: awalsh128/cache-apt-pkgs-action@v1
         with:
@@ -63,10 +63,10 @@ jobs:
           version: 1.0
       - name: Build the site
         run: bash book/html/build.sh "${{ startsWith(github.ref, 'refs/tags/') && github.ref_name || 'draft' }}"
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: book/build/site
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
