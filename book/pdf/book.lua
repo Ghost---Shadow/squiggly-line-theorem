@@ -13,6 +13,15 @@
 local REPOSITORY =
   "https://github.com/Ghost---Shadow/squiggly-line-theorem/blob/main/"
 
+-- A name in code type cannot break across lines, so a long snake_case name or a path runs off the
+-- page. The filter puts a zero-width space after an underscore, a slash and a dot between names;
+-- metadata.yaml turns it into a place where LaTeX may break the line (and prints nothing).
+local BREAK_OPPORTUNITY = "\u{200B}"
+
+local function count_letters(text)
+  return utf8.len(text) or #text
+end
+
 local PART_BEFORE_CHAPTER = {
   ["1."] = "The theorem",
   ["8."] = "Networks",
@@ -22,6 +31,7 @@ local PART_BEFORE_CHAPTER = {
   ["36."] = "Averages, proof by proof",
   ["42."] = "New inputs, proof by proof",
   ["47."] = "Where the proofs stop",
+  ["48."] = "Connections",
 }
 
 local function to_repository_url(target)
@@ -48,6 +58,21 @@ end
 
 local in_unnumbered_chapter = false
 
+-- The build script puts a marker before each early access page (see tools/list_notes.py): the
+-- HTML comment "early-access-page". The page's title is the next level 1 heading, and gets a line
+-- in italics under it.
+local EARLY_ACCESS_LINE =
+  "Early access: this page is not yet edited to the standard of the chapters."
+local pending_early_access = false
+
+function RawBlock(block)
+  if block.format == "html" and block.text:match("^<!%-%-early%-access%-page%-%->") then
+    pending_early_access = true
+    return {}
+  end
+  return nil
+end
+
 function Header(header)
   if header.level ~= 1 then
     if in_unnumbered_chapter then
@@ -60,6 +85,10 @@ function Header(header)
   in_unnumbered_chapter = not chapter_number
   if not chapter_number then
     header.classes:insert("unnumbered")
+    if pending_early_access then
+      pending_early_access = false
+      return { header, pandoc.Para({ pandoc.Emph({ pandoc.Str(EARLY_ACCESS_LINE) }) }) }
+    end
     return header
   end
   table.remove(header.content, 1)
@@ -89,14 +118,35 @@ end
 local LONGEST_CELL_COUNTED = 45   -- a longer cell wraps instead of widening
 local ROOM_PER_LETTER_OF_A_NAME = 1.6  -- a name in code type cannot break
 
-local function count_letters(text)
-  return utf8.len(text) or #text
+-- Whatever the shares, a column must still hold its longest word, which cannot break. A column
+-- gets at least the room that word needs, measured in points of the table type (10 pt DejaVu Serif).
+local PAGE_WIDTH_POINTS = 451        -- A4 with a margin of one inch
+local PADDING_POINTS_PER_COLUMN = 12 -- LaTeX leaves 6 pt each side of a column
+local CAPITAL_POINTS = 8
+local LETTER_POINTS = 6.2
+
+-- The words of a cell, with the places where a word may break counted as spaces. The cell may not
+-- have been through Str and Code yet, so the places are found here again (a hyphen breaks too).
+local function words(text)
+  return text:gsub(BREAK_OPPORTUNITY, " "):gsub("([/:._-])(%w)", "%1 %2"):gmatch("%S+")
 end
 
 local function longest_word(text)
   local longest = 0
-  for word in text:gmatch("%S+") do
+  for word in words(text) do
     longest = math.max(longest, count_letters(word))
+  end
+  return longest
+end
+
+local function longest_word_points(text)
+  local longest = 0
+  for word in words(text) do
+    local points = 0
+    for _, character in utf8.codes(word) do
+      points = points + (character >= 65 and character <= 90 and CAPITAL_POINTS or LETTER_POINTS)
+    end
+    longest = math.max(longest, points)
   end
   return longest
 end
@@ -104,12 +154,14 @@ end
 function Table(table_block)
   local simple = pandoc.utils.to_simple_table(table_block)
   local weights = {}
+  local room_needed = {}   -- in points
   local function measure(cells)
     for column, cell in ipairs(cells) do
       local text = pandoc.utils.stringify(pandoc.Div(cell))
       local cell_length = math.min(count_letters(text), LONGEST_CELL_COUNTED)
       local name_length = longest_word(text) * ROOM_PER_LETTER_OF_A_NAME
       weights[column] = math.max(weights[column] or 4, cell_length, name_length)
+      room_needed[column] = math.max(room_needed[column] or 0, longest_word_points(text))
     end
   end
   measure(simple.header)
@@ -120,8 +172,49 @@ function Table(table_block)
   for _, weight in ipairs(weights) do
     total = total + weight
   end
+  local shares = {}
   for column, weight in ipairs(weights) do
-    simple.widths[column] = weight / total
+    shares[column] = weight / total
+  end
+
+  -- Raise a column that is too narrow for its longest word to the room it needs and take that
+  -- room from the others in proportion; repeat, as the others may then be too narrow.
+  local columns = #shares
+  local usable = PAGE_WIDTH_POINTS - PADDING_POINTS_PER_COLUMN * columns
+  local fixed = {}
+  for _ = 1, columns do
+    local changed = false
+    for column, share in ipairs(shares) do
+      local floor = room_needed[column] / usable
+      if not fixed[column] and share < floor then
+        fixed[column] = true
+        shares[column] = floor
+        changed = true
+      end
+    end
+    if not changed then
+      break
+    end
+    local fixed_share, free_share = 0, 0
+    for column, share in ipairs(shares) do
+      if fixed[column] then
+        fixed_share = fixed_share + share
+      else
+        free_share = free_share + share
+      end
+    end
+    for column, share in ipairs(shares) do
+      if not fixed[column] then
+        shares[column] = share * math.max(1 - fixed_share, 0.05) / free_share
+      end
+    end
+  end
+  local sum = 0
+  for _, share in ipairs(shares) do
+    sum = sum + share
+  end
+  for column, share in ipairs(shares) do
+    simple.widths[column] = share / sum
   end
   return pandoc.utils.from_simple_table(simple)
 end
@@ -130,4 +223,22 @@ function CodeBlock(block)
   return pandoc.RawBlock("latex",
     "\\begin{Verbatim}[breaklines,breakanywhere,fontsize=\\footnotesize]\n"
       .. block.text .. "\n\\end{Verbatim}")
+end
+
+function Code(code)
+  code.text = code.text
+    :gsub("([_/])", "%1" .. BREAK_OPPORTUNITY)
+    :gsub("%.(%a)", "." .. BREAK_OPPORTUNITY .. "%1")
+  return code
+end
+
+-- The same for a long word of running text, such as a DOI or an identifier like arXiv:2310.07923.
+local LONG_WORD = 14
+
+function Str(str)
+  if count_letters(str.text) < LONG_WORD then
+    return nil
+  end
+  str.text = str.text:gsub("([/:._])(%w)", "%1" .. BREAK_OPPORTUNITY .. "%2")
+  return str
 end

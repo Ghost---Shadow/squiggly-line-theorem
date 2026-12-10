@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
-# Build the book as a static site: book/build/site/index.html and one page per
-# chapter.
+# Build the book as a static site: book/build/site/index.html, one page per chapter, and one
+# page per note under notes/ (the notes are early access pages of the book).
 #
 #   bash book/html/build.sh [version]
 #
-# Needs pandoc. The version is shown in the footer of every page; it defaults
-# to "draft".
+# Needs pandoc and python3. The version is shown in the footer of every page; it defaults to
+# "draft". The last step fails the build when a page links to a file that is not in the site.
 set -euo pipefail
 
 cd "$(dirname "$0")/.."          # the book folder
@@ -13,59 +13,82 @@ version="${1:-draft}"
 today="$(date -u +'%-d %B %Y')"
 book_title="The Squiggly Line Theorem: A Guided Tour of the Proofs"
 site="build/site"
+parts="build/html-parts"
 
-rm -rf "$site"
-mkdir -p "$site/graphs" build/html-parts
+rm -rf "$site" "$parts"
+mkdir -p "$site" "$parts"
 
 cp html/style.css "$site/style.css"
 
-printf '<div class="topbar"><a href="index.html">%s</a></div>\n' "$book_title" \
-  > build/html-parts/before.html
-printf '<div class="footer">Version %s, %s. In the public domain: <a href="license.html">CC0 1.0</a>.</div>\n' "$version" "$today" \
-  > build/html-parts/after.html
+# Every Markdown page that becomes a page of the site (the filter reads the list to turn a link to
+# a page into a link to its .html file), and the reading order of the book with the early access
+# pages in it (the filter reads it to write the Previous and Next line of each page).
+python3 tools/list_notes.py web > "$parts/pages.txt"
+python3 tools/list_notes.py placement --tsv > "$parts/order.tsv"
+
+: > "$parts/assets.txt"    # the filter adds the images and figures each page uses
+
+printf '<div class="footer">Version %s, %s. In the public domain: <a href="LICENSE_PAGE">CC0 1.0</a>.</div>\n' "$version" "$today" \
+  > "$parts/after.template"
 
 build_page() {
-  local source="$1" output="$2" page_title
+  local source="$1" output="$2" page_title folder root="" rest
   page_title="$(grep -m1 '^# ' "$source" | sed 's/^# //')"
   if [ "$source" = "README.md" ]; then
     page_title="$book_title"
   else
     page_title="$page_title | $book_title"
   fi
+
+  # The pages of a folder reach the style sheet and the home page by going up one level per folder.
+  folder="$(dirname "$output")"
+  rest="$folder"
+  while [ "$rest" != "." ]; do
+    root="../$root"
+    rest="$(dirname "$rest")"
+  done
+
+  printf '<div class="topbar"><a href="%sindex.html">%s</a></div>\n' "$root" "$book_title" \
+    > "$parts/before.html"
+  sed "s|LICENSE_PAGE|${root}license.html|" "$parts/after.template" > "$parts/after.html"
+
+  mkdir -p "$site/$folder"
   pandoc \
     --from gfm \
     --to html5 \
     --standalone \
     --lua-filter html/site.lua \
     --syntax-definition html/lean.xml \
-    --css style.css \
+    --css "${root}style.css" \
     --metadata lang=en \
     --metadata pagetitle="$page_title" \
-    --include-before-body build/html-parts/before.html \
-    --include-after-body build/html-parts/after.html \
+    --metadata source="$source" \
+    --metadata pages-file="$parts/pages.txt" \
+    --metadata order-file="$parts/order.tsv" \
+    --metadata assets-file="$parts/assets.txt" \
+    --include-before-body "$parts/before.html" \
+    --include-after-body "$parts/after.html" \
     --output "$site/$output" \
     "$source"
 }
 
-build_page README.md index.html
+while read -r source; do
+  case "$source" in
+    README.md) output=index.html ;;
+    */README.md) output="${source%README.md}index.html" ;;
+    *) output="${source%.md}.html" ;;
+  esac
+  build_page "$source" "$output"
+done < "$parts/pages.txt"
 
-for source in [0-9][0-9]-*.md preliminaries.md glossary.md references.md how-to-cite.md license.md; do
-  build_page "$source" "${source%.md}.html"
+# Copy the images and figures the pages use. The filter listed them as paths in the repository:
+# "book/figures/x.png" is figures/x.png in the site, "graphs/y.png" is graphs/y.png.
+sort -u "$parts/assets.txt" | while read -r asset; do
+  destination="$site/${asset#book/}"
+  mkdir -p "$(dirname "$destination")"
+  cp "../$asset" "$destination"
 done
 
-# Copy only the images the book uses.
-grep -oh '(\.\./graphs/[^)]*)' [0-9][0-9]-*.md preliminaries.md glossary.md references.md how-to-cite.md license.md README.md \
-  | sed 's/^(\.\.\///; s/)$//' | sort -u \
-  | while read -r image; do
-      cp "../$image" "$site/$image"
-    done
-
-# Figures drawn for the book live in book/figures and are linked as figures/x.png.
-mkdir -p "$site/figures"
-grep -oh '(figures/[^)]*)' [0-9][0-9]-*.md preliminaries.md glossary.md references.md how-to-cite.md license.md README.md \
-  | sed 's/^(//; s/)$//' | sort -u \
-  | while read -r image; do
-      cp "$image" "$site/$image"
-    done
+python3 tools/check_site.py "$site"
 
 echo "built book/$site (version ${version})"

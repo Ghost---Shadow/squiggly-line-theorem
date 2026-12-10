@@ -18,3 +18,9 @@ header-includes:
   - \usepackage{fvextra}
   - \usepackage{etoolbox}
   - \AtBeginEnvironment{longtable}{\small}
+  # DejaVu Serif has no "end of proof" sign and DejaVu Sans Mono has no script l. Set them in DejaVu Sans,
+  # which has both, also inside a code block. Any new character that the log reports as missing goes here.
+  - \usepackage{newunicodechar}
+  - \newfontfamily\fallbackfont{DejaVu Sans}
+  - \newunicodechar{∎}{{\fallbackfont\char"220E}}
+  - \newunicodechar{ℓ}{{\fallbackfont\char"2113}}

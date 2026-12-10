@@ -62,9 +62,16 @@ statement disagree, the Lean statement is right.
   averages, and what a fitted model does on new inputs. This is where
   the book meets the rest of deep-learning research.
 - **Chapter 47** says where the proofs stop.
-- **Part VIII, two famous open problems (chapters 48 and 49).** A
-  connection to the Riemann zeta function and one to P versus NP. Neither
-  is a step towards solving its problem. They can be read after part II.
+- **Part VIII, connections (chapters 48 to 60).** The same tools beside
+  other subjects: the Riemann zeta function and P versus NP (neither
+  chapter is a step towards solving its problem), the egg carton, sums of
+  waves, heat, gated layers, long context and the egg carton transformer.
+  They can be read after part II.
+- **Early access pages.** Between the chapters are the working notes
+  behind them, each at its place in the reading order and marked "Early
+  access" under its title. They are longer and less edited than the
+  chapters, and they will be rewritten as full pages. Skip them on a first
+  reading.
 
 ## Four ways through
 

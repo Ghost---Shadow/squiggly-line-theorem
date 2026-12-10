@@ -43,7 +43,7 @@ chapter lacks any of the four is also an item.
 <!-- burndown:start -->
 ![Burn-down chart: items still to do against the date, with the straight line to zero](book/notes/burndown.svg)
 
-**ETA 2027-01-25.** 312.0 items are left. The pace so far is 46 items per working day (279 items ticked on 6 working days), and the project is worked on 1 day a week, so that is 6.7 more working days. That is a short history, and the items are not of equal size, so treat it as a guess, not a promise. 6 more items were ticked in overtime, outside the working day. They lower the items left and are not counted in the pace. As of 2026-12-09. The blue line is read from git (every commit that changed this list); the dashed line is the straight line to zero at that pace. When items are added to the list the blue line goes up; such a step is not counted in the pace.
+**ETA 2027-01-26.** 315.0 items are left. The pace so far is 46 items per working day (279 items ticked on 6 working days), and the project is worked on 1 day a week, so that is 6.8 more working days. That is a short history, and the items are not of equal size, so treat it as a guess, not a promise. 6 more items were ticked in overtime, outside the working day. They lower the items left and are not counted in the pace. As of 2026-12-10. The blue line is read from git (every commit that changed this list); the dashed line is the straight line to zero at that pace. When items are added to the list the blue line goes up; such a step is not counted in the pace.
 <!-- burndown:end -->
 
 ## First priority since 2 Dec 2026: the egg carton model
@@ -201,6 +201,20 @@ verdict "only a likeness".
 - [ ] The slope of tanh is a soliton's shape: the travelling hump of the Korteweg-de Vries equation is `sech^2`, which is the slope of the `tanh` activation. Decide whether this says anything about a tanh layer or is only a likeness, and write the answer in `book/notes/connections/README.md`
 - [ ] Packed discs with real contacts: a page section. The disc pages use straight-line springs. Real touching discs and balls push back as overlap to the power 3/2 (Hertz), and a row of them carries a tap as a solitary wave (Nesterenko 1983, recalled; the Newton's cradle). Say in `book/notes/networks/packed-discs.md` that this is about a moving tap, not the still squeeze the plate uses, and whether the 3/2 law changes Theorems 1 to 10
 - [ ] Light that does not spread: a page section. In the stacked plates the gap spreads light and the plates only delay it. In a medium whose delay grows with brightness (the Kerr effect) the spreading can cancel, which is an optical soliton. Say what such a gap would do to `one_plate_cannot_steer_the_light_of_one_pixel`, which needs the gap to be linear (open)
+
+## The notes in the book (asked 10 Dec 2026)
+
+Added on 10 Dec 2026 at the author's word ("Why cant we release all the notes into the book and
+iterate on it there? Its Early Access anyway", then "put it where it flows naturally as a book
+would, assuming we make it into a polished page soon"). Every note of `book/notes/` is a page of
+the book, at its place in the reading order, marked "Early access". The order is in
+`book/tools/list_notes.py`.
+
+- [x] Every note in the website and the PDF, each after the chapter it follows, with Previous and Next walking the whole order and a row in the contents (10 Dec 2026)
+- [x] A check that fails when a note has no place in the book or when the lists are out of date (`book/tools/list_notes.py index --check`), and a link check on the built site (10 Dec 2026)
+- [ ] Polish the early access pages into full pages of the book, one at a time, in reading order (start with the pages after chapters 6 to 12)
+- [ ] Render the citations written as `[@key]` in the website and the PDF (they print as typed in chapters 49, 54 to 57, 59 and 60)
+- [ ] PDF: the remaining lines that run past the margin (73 at the 10 Dec 2026 build, the worst a DOI string)
 
 ## Squiggles per parameter (asked 9 Dec 2026)
 
