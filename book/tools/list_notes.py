@@ -46,8 +46,7 @@ AFTER_CHAPTER = {
          "networks/position-embeddings.md"],
     12: ["networks/three-polarizers.md", "networks/wind-tunnel-and-polarizers.md",
          "networks/polarizer-classifier.md", "networks/rubber-discs.md",
-         "networks/rubber-disc-plate.md", "networks/packed-discs.md",
-         "answer-keys/analog-comparator.md"],
+         "networks/rubber-disc-plate.md", "networks/packed-discs.md"],
     16: ["insights.md"],
     30: ["supporting/network-shape/vanishing-gradients.md", "supporting/network-shape/gain.md"],
     32: ["supporting/network-shape/depth-separation.md",
@@ -70,6 +69,9 @@ AFTER_CHAPTER = {
 THEOREM_INDEX = "theorem-index.md"   # back matter, web only
 BACK_MATTER = ["glossary.md", "references.md", "how-to-cite.md", "license.md"]
 HOUSEKEEPING = re.compile(r"^(handoff-.*|release-notes-v.*)\.md$")
+# The answer keys to the exercises are kept out of the public repository (.gitignore), so they are
+# on the author's disk and not in CI. They are never pages of the book.
+PRIVATE_FOLDERS = ("answer-keys",)
 
 INTRO = """\
 These are the working notes behind the chapters of the book. They are longer and less edited than the
@@ -110,6 +112,8 @@ def note_paths():
     for path in sorted(NOTES.rglob("*.md")):
         relative = path.relative_to(NOTES).as_posix()
         if path == INDEX or HOUSEKEEPING.match(path.name) or relative == THEOREM_INDEX:
+            continue
+        if relative.split("/")[0] in PRIVATE_FOLDERS:
             continue
         result.append(relative)
     return result

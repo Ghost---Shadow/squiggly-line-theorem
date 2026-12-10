@@ -50,7 +50,6 @@ lists them in that order.
 - [Squeezed rubber discs as plates you can set by hand](networks/rubber-discs.md)
 - [A plate of squeezed rubber discs: how one disc works](networks/rubber-disc-plate.md)
 - [Rubber discs packed in a frame: the pressure comes from the walls](networks/packed-discs.md)
-- [Answer key: an analog comparator from plates and light](answer-keys/analog-comparator.md)
 
 ## After chapter 16, New inputs
 

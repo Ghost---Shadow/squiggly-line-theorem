@@ -67,7 +67,6 @@ to it when a word is new.
 | [Squeezed rubber discs as plates you can set by hand](notes/networks/rubber-discs.md) | Early access. |
 | [A plate of squeezed rubber discs: how one disc works](notes/networks/rubber-disc-plate.md) | Early access. |
 | [Rubber discs packed in a frame: the pressure comes from the walls](notes/networks/packed-discs.md) | Early access. |
-| [Answer key: an analog comparator from plates and light](notes/answer-keys/analog-comparator.md) | Early access. |
 
 ### Part III. The same tools elsewhere: a map
 
