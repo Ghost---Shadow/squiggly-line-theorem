@@ -339,6 +339,51 @@ any part of the residual lies along that pattern, the fit pays the highest
 price for it. The double-descent note proves that the weakest strength is
 smallest when the model has exactly as many features as training points.
 
+### Stubbornness order and determined-ness order
+
+Two informal names of this book for sorting by strength.
+
+**Stubbornness order.** List the eigen-patterns weakest first: the weakest
+pattern, then the weakest of those at right angles to it, and so on. These are
+the patterns that respond least to a weight change. The standard name is the
+**spectrum** of the kernel, its eigenvalues with their eigenvectors:
+
+```python
+patterns, singular_values, _ = np.linalg.svd(A, full_matrices=False)
+order = np.argsort(singular_values)          # most stubborn first
+strengths = singular_values[order] ** 2
+patterns = patterns[:, order]                # one pattern per column
+```
+
+With fewer features than points, some patterns can be moved by no weight change
+at all. They have strength zero, the code above does not list them, and they
+head both orders: never learned, and never forgotten.
+
+**Determined-ness order.** The same question asked about **forgetting**: after
+the fit, the weights move again to learn something new. Which old outputs
+resist? Let the weights move by a length `d`, in any direction.
+
+- The outputs along a pattern `u` move by at most `√s × d`. So for patterns the
+  determined-ness order *is* the stubbornness order: what is hardest to learn
+  is hardest to disturb.
+- The output at a single point `i` moves by at most `√K[i, i] × d`, where
+  `K[i, i]` is the squared length of row `i` of `A`. So points are ordered by
+  `K[i, i]`, smallest first. In the example, `K[i, i]` is 1 at input 0 and
+  1.01 at input 0.1: the first point is slightly more determined.
+
+(Both bounds are the Cauchy-Schwarz inequality, and some weight change reaches
+each of them. They are not stated in the Lean.)
+
+These are ceilings over every possible weight change. What one particular new
+task does to point `i` depends on how alike the features find point `i` and the
+new points, the **cross kernel**; where it is zero, nothing is forgotten
+(**proved**,
+[`Forgetting.lean`](../lean/SquigglyLine/Supporting/NewInputs/Forgetting.lean):
+`forgetting_goes_through_the_cross_kernel`, `separate_features_forget_nothing`).
+With sine and cosine waves in pairs of equal height, `K[i, i]` is the same at
+every point, so all points tie, and only the likeness to the new points tells
+them apart.
+
 ## The words in one table
 
 Every word above links two of three spaces: the **input** (unit [x]), the
@@ -427,6 +472,8 @@ against the sources.
 | pattern | any unit vector in output space; the special ones are the kernel's **eigenvectors** (left singular vectors of `A`) | renamed |
 | strength | the **Rayleigh quotient** `u @ K @ u`; for an eigenvector, its **eigenvalue**, the squared **singular value** `σ²` | renamed |
 | weakest strength | the **smallest eigenvalue** `λ_min`, or `σ_min²` | renamed |
+| stubbornness order | the **spectrum**: eigenvalues from smallest to largest, with their eigenvectors | renamed |
+| determined-ness order | for patterns the spectrum again; for points, the **kernel diagonal** `K[i, i]` from smallest to largest | renamed |
 | exchange rate `√s` | for an eigenvector, the **singular value** `σ` | renamed |
 | price `1 / √s` | `1 / σ`; its worst case is the norm of the pseudoinverse, `‖A⁺‖` | no standard name |
 | reach; covers within; oscillation scale | no standard name; closest are covering-radius and fill-distance ideas. Not the geometric **reach** of a set (Federer, 1959), which is a different quantity | the book's own, and a clash |

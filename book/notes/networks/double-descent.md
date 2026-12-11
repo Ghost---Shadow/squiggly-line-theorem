@@ -223,6 +223,13 @@ both of length one.
   those the weights can move at all. It is the `u` that gives the least `‖A.T @ u‖²`, once there are at least as
   many features as points. With fewer features, take the `v` that gives the least `‖A @ v‖²`; the pattern is
   `A @ v`, scaled to length one.
+- **Stubbornness order:** the patterns listed weakest first: the weakest, then the weakest of those at right
+  angles to it, and so on. Its standard name is the **spectrum** of the kernel
+  ([preliminaries](../../preliminaries.md#stubbornness-order-and-determined-ness-order)).
+- **Determined-ness order:** what resists forgetting, most resistant first. A weight change of length `d` moves
+  the outputs along `u` by at most `sqrt(s) * d`, so for patterns this is the stubbornness order again. Single
+  points are ordered by `K[i, i]`, smallest first
+  ([preliminaries](../../preliminaries.md#stubbornness-order-and-determined-ness-order)).
 
 Each minimum is taken only on its own side, because on the other side it is always zero: with more features
 than points some weight change moves no output at all, and with fewer features than points some pattern gets
