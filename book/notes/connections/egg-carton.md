@@ -222,7 +222,7 @@ data points the vertical error is never above the stretch times the nearest dist
 
 [`experiments/connections/egg_carton.ipynb`](../../../experiments/connections/egg_carton.ipynb) samples the
 random egg carton and searches grids of draws. Its predictions were committed before the first run
-(commit `dafa84f`). The numbers below are from its stored output.
+(commit `9daf4b6`). The numbers below are from its stored output.
 
 | Claim | Measured |
 |---|---|

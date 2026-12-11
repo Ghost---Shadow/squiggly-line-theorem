@@ -386,7 +386,7 @@ them is shown to help a trained head.
 
 The notebook `experiments/connections/egg_carton.ipynb` samples the random
 egg carton and searches grids of draws. Nothing is trained. The predictions
-were committed before the first run, in commit `dafa84f`. Every number below
+were committed before the first run, in commit `9daf4b6`. Every number below
 is printed by the notebook. Two runs print the same lines.
 
 | Claim | Measured |

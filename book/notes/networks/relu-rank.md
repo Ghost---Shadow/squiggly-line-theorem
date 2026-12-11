@@ -4,7 +4,7 @@
 [the proposal of 8 Dec 2026](../../proposals/proposal-20261208.md), "The ReLU case". Double
 descent for waves is in [`double-descent.md`](double-descent.md) and
 [chapter 10](../../10-the-kernel.md). The dense ReLU runs this page explains were taken out of
-that note on 6 Dec 2026 to be redone; their text is in the git history (`50b47a2^`). There is no
+that note on 6 Dec 2026 to be redone; their text is in the git history (`f0453c4^`). There is no
 Lean for this page.
 
 Written on 8 Dec 2026, as the plain English that comes before the notebook. Each claim is marked
