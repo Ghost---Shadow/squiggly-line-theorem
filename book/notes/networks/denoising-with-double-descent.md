@@ -168,6 +168,9 @@ points** is likely noise: a real sharp feature helps with the points near it, a 
 harm of sample i  =  error on held-out points with i  -  error without i
 ```
 
+This test **refits a model** for each sample it tries. The author's aim is to use only three trained
+models, with no retraining; that is the next section.
+
 For this test the true curve gets a real sharp bump. One sample sits in it with a correct label (hard),
 another has a label shifted by 1. Each score flags one point, over 1000 datasets with 40 held-out
 points that are noisy themselves (**measured**):
@@ -196,6 +199,26 @@ We had predicted that the left model's miss would flag the hard sample at least 
 **failed**: 4%. So this bump is not very hard for these models, and harder cases are **open**.
 
 So flag, then test the harm, then ask.
+
+### At-risk test samples (the author's idea, not tested)
+
+In the author's words: test samples which the left and right models got correctly but the middle model
+did not are the "harmed" or "at-risk" samples. That is why all three models are needed.
+
+Only the three trained models are used, and nothing is retrained:
+
+```python
+@torch.no_grad()
+def at_risk_samples(left, middle, right, test_x, test_y, correct):
+    """correct(prediction, y) -> bool tensor, e.g. the same class, or within a tolerance."""
+    left_ok = correct(left(test_x), test_y)
+    middle_ok = correct(middle(test_x), test_y)
+    right_ok = correct(right(test_x), test_y)
+    return left_ok & right_ok & ~middle_ok
+```
+
+**TODO (Fable):** figure out how to use the at-risk samples to separate noisy labels from hard
+samples.
 
 ## 4. A recipe, and whether it helps
 
