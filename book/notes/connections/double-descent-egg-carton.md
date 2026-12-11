@@ -1,79 +1,169 @@
 # Double descent for the egg carton
 
-**In the repository:** the pictures and numbers come from
-[`double_descent_egg_carton.ipynb`](../../../experiments/connections/double_descent_egg_carton.ipynb). The
-model is the one of [chapter 50](../../50-the-egg-carton.md) with its phases trained. The one-input version is
+**The model on this page** is the egg carton: see
+[chapter 50, the egg carton](../../50-the-egg-carton.md) and its page,
+[the squiggly line theorem for a surface](egg-carton.md). The one-input version of this experiment is
 [`double-descent.md`](../networks/double-descent.md).
 
-> With two inputs the peak is still where the model has as many parameters as training points. In this run
-> the best model is a small one, below the peak.
+**In the repository:** the pictures and numbers come from
+[`double_descent_egg_carton.ipynb`](../../../experiments/connections/double_descent_egg_carton.ipynb).
+
+> With two inputs the peak is still where the model has as many parameters as training points. In these runs
+> the best model is a small one, below the peak. Sine waves and tent waves behave alike.
 
 ## The model
 
-A feature is a wave across times a wave up, `wave_j(x) × wave_k(y)`, where `wave_0` is the constant 1 and
-`wave_j` is `cos(jπx)` or `sin(jπx)`. With `j` and `k` up to `K` there are `(2K+1)²` features. The four
-cos and sin products of one pair `(j, k)` can make an egg-carton term at any two phases, so training their
-weights trains the phases. The output is linear in the weights.
+A feature is a wave across times a wave up, `wave_j(x) × wave_k(y)`, where `wave_0` is the constant 1. The
+other waves are either **sines** (`cos(jπx)` and `sin(jπx)`) or **tents**, triangle waves with the same zeros,
+peaks and troughs, which are sums of ReLUs. With `j` and `k` up to `K` there are `(2K+1)²` features. For sine
+waves the four cos and sin products of one pair `(j, k)` can make an egg-carton term at any two phases, so
+training their weights trains the phases. The output is linear in the weights.
 
 The target is the egg carton `0.8 sin(1.5πx) sin(1.5πy)`. There are 121 training points with noise 0.2.
 
 **What the Lean covers.** The theorems of
 [`DoubleDescentShape.lean`](../../../lean/SquigglyLine/Networks/DoubleDescentShape.lean) are stated for any
 features, so the shape of the weakest strength (**proved**: it falls until the model has as many features as
-points and rises after) holds for these. Nothing new was written in Lean, and no theorem there is about test
-error.
-
-## Three ways to scale the terms
-
-| family | height of the term `(j, k)` | the idea |
-|---|---|---|
-| height 1 | 1 | the blue waves of the one-input page |
-| same slope | `1/(j+k)` | the slope of a term grows like `j + k` |
-| each wave on its own | `1/j × 1/k` | the one-input rule, once across and once up |
+points and rises after) holds for sines and tents alike. Nothing new was written in Lean, and no theorem
+there is about test error.
 
 ## Test error and travel
 
-![Test error and travel against the number of parameters, from 9 to 4225, for the three families. All three rise to a sharp peak at 121 parameters, as many as the training points, and then fall.](../../figures/double-descent-egg-carton.png)
+Three ways to scale the term `(j, k)`: height 1; `1/(j+k)`, which gives every term about the same slope; and
+`1/j × 1/k`, the one-input rule applied once across and once up.
 
-**Measured** (medians of 50 data sets, one seed):
+![Sine waves: test error and travel against the number of parameters, from 9 to 4225, for the three scalings. All rise to a sharp peak at 121 parameters, as many as the training points, and then fall.](../../figures/double-descent-egg-carton.png)
 
-| parameters | height 1 | same slope | each wave on its own |
-|---|---|---|---|
-| 25 | **0.087** | **0.087** | **0.087** |
-| 81 | 0.39 | 0.39 | 0.39 |
-| 121 | 10800 | 10800 | 10800 |
-| 441 | 0.17 | 0.15 | 0.28 |
-| 1089 | 0.15 | 0.11 | 0.15 |
-| 4225 | 0.16 | 0.10 | 0.11 |
+![Tent waves: the same two graphs. All three scalings again peak at 121 parameters and then fall.](../../figures/double-descent-egg-carton-tents.png)
 
-Predicting zero everywhere gives 0.16. Below the peak the three columns agree, because scaling a feature does
-not change a least-squares fit.
+Test error (**measured**, medians of 50 data sets, one seed). Predicting zero everywhere gives 0.16.
 
-**Is it worth going past the peak? Not here.** The model with 25 parameters has error 0.087, and no model past
-the peak gets below 0.099. The best of the large ones is still falling or level at 4225 parameters, so this
-says nothing about larger ones.
+| parameters | sines, height 1 | sines, `1/(j+k)` | sines, `1/j × 1/k` | tents, height 1 | tents, `1/(j+k)` | tents, `1/j × 1/k` |
+|---|---|---|---|---|---|---|
+| 25 | **0.087** | **0.087** | **0.087** | **0.087** | **0.087** | **0.087** |
+| 81 | 0.39 | 0.39 | 0.39 | 0.44 | 0.44 | 0.44 |
+| 121 | 10800 | 10800 | 10800 | 2060 | 2060 | 2060 |
+| 441 | 0.17 | 0.15 | 0.28 | 0.18 | 0.16 | 0.30 |
+| 4225 | 0.16 | 0.10 | 0.11 | 0.16 | 0.11 | 0.12 |
 
-## What the surfaces look like
+Below the peak the three scalings agree, because scaling a feature does not change a least-squares fit.
 
-![Four heat maps. The true surface is a checkerboard of smooth bumps and dips. The height-1 model with 4225 parameters is blank except for a dot at each training point. The same-slope model shows a faint, soft version of the checkerboard. The model with each wave scaled on its own shows a stronger checkerboard streaked with horizontal and vertical bands.](../../figures/double-descent-egg-carton-surfaces.png)
+**Is it worth going past the peak? Not here.** The 25-parameter model has error 0.087, and no model past the
+peak gets below 0.099. Some of the large ones were still falling at 4225 parameters, so this says nothing
+about larger ones.
 
-One data set at 4225 parameters (**measured**).
+## The code
 
-- **Height 1** is zero almost everywhere, with a spike at each point.
-- **Same slope** draws a faint copy of the checkerboard, with a soft blob around each point.
-- **Each wave on its own** draws a stronger copy, streaked along the two axes.
+Illustrative, shortened to frequencies 1 and 2 and to the cosine of each pair. The pictures use frequencies up
+to 32 and both phases.
+
+**Shared:** only the output layer is trained.
+
+```python
+import math, torch
+from torch.nn.functional import relu
+
+w = torch.linalg.pinv(hidden(x_train, y_train)) @ z_train   # train the output layer only
+z = hidden(x, y) @ w                                        # x, y: (N, 1)
+```
+
+**The waves, as sines:**
+
+```python
+def waves(t):
+    # frequency: the number in front of pi
+    # phase: none here, a sine of the same frequency would be the shifted copy
+    w1 = torch.cos(1 * math.pi * t)
+    w2 = torch.cos(2 * math.pi * t)
+    return w1, w2
+```
+
+**The waves, as tents:**
+
+```python
+def waves(t):
+    # phase: the shift inside each ReLU says where it turns
+    h1 = relu(t + 1)       # turns at -1
+    h2 = relu(t)           # turns at  0
+    h3 = relu(t + 0.5)     # turns at -0.5
+    h4 = relu(t - 0.5)     # turns at  0.5
+
+    # frequency: more turns, closer together, make more wiggles
+    w1 = -1 + 2*h1 - 4*h2                   # frequency 1
+    w2 =  1 - 4*h1 + 8*h3 - 8*h2 + 8*h4     # frequency 2
+    return w1, w2
+```
+
+Each `hidden` below works with either `waves`. They differ only in the **amplitude** of each term.
+
+## Every term at height 1
+
+![Three surfaces in 3D with the training points as dots: the true egg carton, and the fits with sine waves and tent waves at height 1, both flat sheets with a thin spike at each training point.](../../figures/double-descent-egg-carton-flat.png)
+
+```python
+def hidden(x, y):
+    a1, a2 = waves(x)                       # across
+    b1, b2 = waves(y)                       # up
+
+    # amplitude: every term has height 1
+    return torch.cat([torch.ones_like(x),
+                      a1, a2, b1, b2,                   # one wave only
+                      a1*b1, a1*b2, a2*b1, a2*b2],      # a wave across times a wave up
+                     dim=1)
+```
+
+The fit is a spike at each point and nearly zero between them.
+
+## Every term the same slope
+
+![Three surfaces in 3D: the true egg carton, and the fits with sine waves and tent waves scaled by 1/(j+k), both low, soft versions of its bumps and dips with small peaks at the training points.](../../figures/double-descent-egg-carton-slope.png)
+
+```python
+def hidden(x, y):
+    a1, a2 = waves(x)
+    b1, b2 = waves(y)
+
+    # amplitude: term (j, k) has height 1/(j+k)
+    return torch.cat([torch.ones_like(x),
+                      a1, a2/2, b1, b2/2,
+                      a1*b1/2, a1*b2/3, a2*b1/3, a2*b2/4],
+                     dim=1)
+```
+
+Both draw a faint copy of the checkerboard, with a thin peak at each point.
+
+## Each wave scaled on its own
+
+![Three surfaces in 3D: the true egg carton, and the fits with sine waves and tent waves scaled by 1/j times 1/k, both with taller bumps and dips, creased along the two axes.](../../figures/double-descent-egg-carton-product.png)
+
+```python
+def hidden(x, y):
+    a1, a2 = waves(x)
+    b1, b2 = waves(y)
+
+    # amplitude: wave j has height 1/j, across and up separately
+    a2, b2 = a2/2, b2/2
+    return torch.cat([torch.ones_like(x),
+                      a1, a2, b1, b2,
+                      a1*b1, a1*b2, a2*b1, a2*b2],
+                     dim=1)
+```
+
+Both draw taller bumps and dips than that, and a rougher surface, with ridges along the two axes.
 
 ## The predictions
 
-Written in the notebook before the run.
+Written in the notebook before each run. The tent run came after the sine results were seen.
 
 | prediction | result |
 |---|---|
-| all three peak at 121 parameters | held |
-| height 1 ends at 0.144 or more | held: 0.157 |
-| each wave on its own ends at 0.05 or less | **failed**: 0.109 |
-| same slope ends worse than each wave on its own, and rises again | **failed**: 0.100, with its best 0.099 |
+| sines: all three scalings peak at 121 parameters | held |
+| sines: height 1 ends at 0.144 or more | held: 0.157 |
+| sines: `1/j × 1/k` ends at 0.05 or less | **failed**: 0.109 |
+| sines: `1/(j+k)` ends worse than `1/j × 1/k`, and rises again | **failed**: 0.100, with its best 0.099 |
+| tents: all three peak at 121 | held |
+| tents: height 1 ends at 0.144 or more | held: 0.158 |
+| tents: the other two end within 25% of the sine values | held: 0.107 and 0.121 |
+| tents: the best model below the peak beats the best past it, for all three | held |
 
-The last two were guesses carried over from one input and from what is known about smoothness in two
-dimensions. Why they failed is **open**. One thing to try first: the error of the third family was still
-falling at 4225 parameters.
+Why the two sine predictions failed is **open**.
