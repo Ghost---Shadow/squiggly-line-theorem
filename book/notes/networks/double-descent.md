@@ -16,6 +16,9 @@ proof, a picture drawn with numbers, and where it is used. Section 10 says what 
 with it. Read a theorem's plain words first and its Lean statement only if you want
 the exact hypotheses.
 
+**Two inputs instead of one?** The same experiment on a surface is
+[Double descent for the egg carton](../connections/double-descent-egg-carton.md).
+
 **Prerequisites.** The words *travel*, *residual*, *strength*, *price* and *kernel*
 each have a picture in [Preliminaries](../../preliminaries.md); the same diagrams are
 used below. Linear algebra at the level of matrices, transposes and eigenvalues is
@@ -68,8 +71,6 @@ The two lines in the graph above are two versions of the same model that differ 
 
 **Looking for a ReLU equivalent?** See [Tent waves and hinges](relu-tent-families.md):
 the same picture with ReLU tent waves of height 1 and `1/k`, and with plain ReLU hinges.
-
-**Two inputs instead of one?** See [Double descent for the egg carton](../connections/double-descent-egg-carton.md).
 
 **Top row: the building blocks.** The model adds up waves. Wave `k` is
 `cos(kπx)` (and its partner `sin(kπx)`); on the inputs from -1 to 1 it goes
