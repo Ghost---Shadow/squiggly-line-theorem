@@ -179,6 +179,23 @@ A change of `(+2, -2)` is the up-down pattern with amount 2.83. Every unit
 vector counts as a pattern, even one that no weight step can produce. Nothing
 about the input moves here: the training inputs are fixed.
 
+**Why a pattern has no unit.** It is what is left of a quantity after its size
+is taken out, the same as a direction of motion. A velocity of `(3, 4)` m/s is
+a speed times a direction:
+
+```
+(3, 4) m/s  =  5 m/s  ×  (0.6, 0.8)
+velocity       speed     direction, no unit
+```
+
+The direction is `(3, 4) m/s ÷ 5 m/s`, so the metres and the seconds cancel.
+An output change splits the same way, and its unit stays with the amount:
+
+```
+(+2, -2) [y]  =  2.83 [y]  ×  (0.71, -0.71)
+output change    amount       pattern, no unit
+```
+
 ### Strength
 
 The **strength** of a pattern `u` says how much a weight step can push the
