@@ -1,0 +1,141 @@
+# Denoising a dataset with double descent
+
+**A draft.** The ask to formalize it is in
+[the proposal](../../proposals/proposal-20261215.md#noise-and-the-double-descent-curve).
+**Experiments:** [`denoising_double_descent.ipynb`](../../../experiments/connections/denoising_double_descent.ipynb).
+
+> The peak of the double descent curve says that there is noise in the labels, and roughly how much.
+> It does not say which labels are wrong. For that, look at the models on either side of the peak.
+
+This page builds on [double descent, as the travel peak](double-descent.md). The words *travel*,
+*strength* and *pattern* are in [Preliminaries](../../preliminaries.md).
+
+**Markers.** **Measured** means the models were fitted in the notebook. **Algebra** means a short
+calculation written here and not yet in Lean. **Open** means not known to us.
+
+**Setting.** 20 training points on the curve `0.8 sin(1.5πx)`. The model is a sum of sine and cosine
+waves, fitted by least squares. A **noisy** label is one with a random error added to it. We look at
+three sizes:
+
+| name | parameters | what it does with a wrong label |
+|---|---|---|
+| **left** | 9, fewer than the points | cannot follow it, so misses it |
+| **middle** | 20, as many as the points | follows it, and swings wildly |
+| **right** | 513, many more than the points | follows it with a small bump, if wave `k` has height `1/k` |
+
+![Three fits to the same 20 labels, two of them wrong and ringed. Left, 9 parameters: a smooth curve that passes far from the wrong labels. Middle, 20 parameters: a curve through every label that swings out of the frame. Right, 513 parameters with wave k at height 1/k: nearly the true curve, with a sharp bump up to each wrong label.](../../figures/denoising-three-models.png)
+
+## 1. What the height of the peak means
+
+Least squares is **linear in the labels**: the fit of "clean labels plus noise" is the fit of the clean
+labels plus the fit of the noise alone (**algebra**). So the noise has its own share of the curve.
+
+If every label has independent noise of variance `σ²`, the noise adds to the test error, on average,
+
+```
+noise part of the test error  =  σ² × A
+```
+
+where the **amplification** `A` is computed from the training inputs and the features, with no labels:
+
+```python
+F = features(x, p)              # one row per training point
+T = features(fresh_x, p)        # one row per test point
+M = T @ np.linalg.pinv(F)       # labels -> predictions on the test points
+A = np.mean(np.sum(M ** 2, axis=1))
+```
+
+At the threshold `A` is huge, because the weakest strength is smallest there
+([Theorem 1](double-descent.md#theorem-1-the-weakest-strength-dips-at-the-threshold)).
+
+So the height of the peak is **noise times amplification**, not noise alone (**measured**, for one set
+of inputs):
+
+| | |
+|---|---|
+| amplification `A` | 4.9 million |
+| average noise error over 4000 noise draws, divided by `σ² A` | 0.98 |
+
+Two cautions about reading the noise level off the peak (**measured**):
+
+- **`A` depends enormously on where the inputs are.** Over 300 sets of 20 inputs, `A` was 22 thousand
+  at the 10th percentile and 23 trillion at the 90th. Peaks of different datasets cannot be compared
+  without their `A`.
+- **One dataset gives a rough figure.** The true `σ²` was 0.040. Read from one draw as
+  "noise error divided by `A`", it was 0.002 at the 10th percentile and 0.10 at the 90th. The peak is
+  mostly one weak pattern, so it hears the noise along one direction only. This figure also assumes
+  that the noise part of the error is known on its own, which on real data it is not.
+
+> **Key takeaway.** The peak is a noise meter with a very large and uneven gain.
+
+## 2. What removing all the noise would gain
+
+Median test error over 1000 datasets, noise of size 0.2 (**measured**):
+
+| noisy labels | left (9) | middle (20) | from the noise alone, middle |
+|---|---|---|---|
+| none | 0.066 | 0.82 | 0 |
+| 2 of 20 | 0.069 | about 3,300 | about 1,200 |
+| all 20 | 0.094 | about 2,300,000 | about 2,100,000 |
+
+Two noisy labels are already enough for a huge peak. Without noise the peak does not vanish: it is
+0.82 against 0.066, because no sum of these waves is exactly the target. On the right side the gain
+from removing noise depends on the waves: with height `1/k` the error at 513 parameters goes from
+0.073 to 0.039, and with every wave at height 1 it stays at 0.31
+([double descent, "Without noise"](double-descent.md#without-noise)).
+
+## 3. Which labels are wrong
+
+The middle model shows that there is noise, but its swings are placed by where the inputs sit, so they
+do not point at the wrong label. The two other models do:
+
+- **Left:** score a point by how far the model **misses** its label.
+- **Right:** score a point by how far the curve **sticks out** there: the value at the point, against
+  the average of the values a little to the left and right.
+
+Neither needs a model to be trained again: each point takes a few predictions. 2 of 20 labels were
+shifted, 2 points were flagged, over 2000 datasets. Chance is 10% (**measured**):
+
+| score | share of wrong labels caught, shift 0.4 | shift 1.0 |
+|---|---|---|
+| left: miss | **49%** | **68%** |
+| right, waves at `1/k`: bump | 46% | 66% |
+| right, every wave at height 1: bump | 32% | 57% |
+| middle: bump | 11% | 11% |
+
+We had predicted that the flat waves would be at least 10 points worse than the `1/k` waves. That held
+for the small shift and **failed** for the large one (9 points).
+
+## 4. A recipe, and whether it helps
+
+1. Fit a small model and a large one.
+2. Score every point by the small model's miss.
+3. Give the worst few to someone who can check the label.
+4. Correct them and fit again.
+
+With 2 labels wrong by 1.0, median test error of the right model over 1000 datasets (**measured**; the
+check is simulated by putting the true value back):
+
+| labels rechecked | median test error |
+|---|---|
+| none | 0.113 |
+| 2 random points | 0.105 |
+| **2 flagged points** | **0.074** |
+| both wrong labels (the best possible) | 0.039 |
+
+> **Key takeaway.** A flag is a reason to look again, not proof. Recheck flagged labels; do not just
+> delete the points.
+
+## What is not shown
+
+- Nothing on this page is in Lean. The peak's link to the weakest strength is
+  ([`DoubleDescentShape.lean`](../../../lean/SquigglyLine/Networks/DoubleDescentShape.lean)); the
+  amplification formula, the scores and the recipe are not (**open**).
+- Only one toy curve of one input, with waves, was tried. The left model does well here partly because
+  9 parameters can follow this target; on data it cannot follow, hard points would be flagged as noisy
+  ones (**open**).
+- Networks that learn their features were not tried (**open**).
+- How many points to flag when the number of wrong labels is unknown (**open**).
+- Finding wrong labels is well studied (leave-one-out, Cook's distance, "confident learning";
+  **recalled**, not compared here). What this page adds is the reading of it on the double descent
+  curve.

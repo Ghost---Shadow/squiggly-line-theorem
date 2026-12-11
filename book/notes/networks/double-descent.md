@@ -19,6 +19,9 @@ the exact hypotheses.
 **Two inputs instead of one?** The same experiment on a surface is
 [Double descent for the egg carton](../connections/double-descent-egg-carton.md).
 
+**Cleaning data.** What the peak says about noisy labels, and how to find them, is in the draft
+[Denoising a dataset with double descent](denoising-with-double-descent.md).
+
 **Prerequisites.** The words *travel*, *residual*, *strength*, *price* and *kernel*
 each have a picture in [Preliminaries](../../preliminaries.md); the same diagrams are
 used below. Linear algebra at the level of matrices, transposes and eigenvalues is
