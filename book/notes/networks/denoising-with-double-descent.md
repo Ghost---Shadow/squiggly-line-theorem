@@ -102,6 +102,7 @@ shifted, 2 points were flagged, over 2000 datasets. Chance is 10% (**measured**)
 
 | score | share of wrong labels caught, shift 0.4 | shift 1.0 |
 |---|---|---|
+| left and right together (add the two ranks) | **49%** | **69%** |
 | left: miss | **49%** | **68%** |
 | right, waves at `1/k`: bump | 46% | 66% |
 | right, every wave at height 1: bump | 32% | 57% |
@@ -109,6 +110,33 @@ shifted, 2 points were flagged, over 2000 datasets. Chance is 10% (**measured**)
 
 We had predicted that the flat waves would be at least 10 points worse than the `1/k` waves. That held
 for the small shift and **failed** for the large one (9 points).
+
+### In torch
+
+Pseudocode for any three trained models, written for one input and one output:
+
+```python
+import torch
+
+@torch.no_grad()                        # predictions only: nothing is trained again
+def flag_noisy_labels(left, middle, right, x, y, k, step=0.04):
+    """x, y: shape (n,). Each model maps inputs to predictions. Returns the k points to recheck."""
+    # left cannot follow a wrong label, so it misses it
+    left_miss = (y - left(x)).abs()
+    # right follows it, so its curve sticks out there, compared with just either side
+    right_bump = (right(x) - (right(x - step) + right(x + step)) / 2).abs()
+    # middle is not used: its swings do not point at the wrong label
+
+    rank = lambda score: score.argsort().argsort()      # puts the two scores on one scale
+    return (rank(left_miss) + rank(right_bump)).topk(k).indices
+```
+
+`step` has to be smaller than the usual gap between inputs, or the neighbours' labels get into the
+comparison. With many inputs the two neighbours would be `x - offset` and `x + offset` for small random
+vectors `offset`, averaged over a few of them (**open**: not tried).
+
+Adding the right model gains at most one point over the left model alone, so with a good small model
+the one line `left_miss.topk(k)` does nearly as well.
 
 ## 4. A recipe, and whether it helps
 
