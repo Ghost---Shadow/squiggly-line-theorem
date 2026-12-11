@@ -6,6 +6,9 @@ The plan is in [the proposal of 17 Nov 2026](../../proposals/proposal-20261117.m
 "hyper-egg-cartons", and the work is tracked under "Priority 2: the egg carton model" in
 [PROGRESS.md](../../../PROGRESS.md).
 
+**Double descent** for this model, with its phases trained, is on
+[its own page](double-descent-egg-carton.md).
+
 ## The model
 
 The egg carton has two inputs and one output, so its graph is a surface over the plane. It is

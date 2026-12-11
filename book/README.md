@@ -197,6 +197,7 @@ each says so.
 | [Amplification and distillation](notes/connections/amplification.md) | Early access. |
 | [50. The egg carton](50-the-egg-carton.md) | The squiggly line theorem for a surface with two inputs: steeper and no better in full, closer for one term and under a squeeze. |
 | [The egg carton: the squiggly line theorem for a surface](notes/connections/egg-carton.md) | Early access. |
+| [Double descent for the egg carton](notes/connections/double-descent-egg-carton.md) | Early access. |
 | [The egg carton with no dominant term: closer, in distribution](notes/connections/hyper-egg-carton-reach.md) | Early access. |
 | [51. Sums of waves and fractal curves](51-the-wave-series.md) | The slope of a sum of waves, and when a series of waves keeps a finite slope: the geometric case, proved and measured. |
 | [How steep is a sum of waves? Fourier series and fractals, step 1 and 2](notes/connections/fourier-series.md) | Early access. |

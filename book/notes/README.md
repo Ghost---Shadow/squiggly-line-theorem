@@ -200,6 +200,7 @@ lists them in that order.
 ## After chapter 50, The egg carton
 
 - [The egg carton: the squiggly line theorem for a surface](connections/egg-carton.md)
+- [Double descent for the egg carton](connections/double-descent-egg-carton.md)
 - [The egg carton with no dominant term: closer, in distribution](connections/hyper-egg-carton-reach.md)
 
 ## After chapter 51, Sums of waves and fractal curves
