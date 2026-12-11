@@ -49,8 +49,8 @@ Test error (**measured**, medians of 50 data sets, one seed). Predicting zero ev
 Below the peak the three scalings agree, because scaling a feature does not change a least-squares fit.
 
 **Is it worth going past the peak? Not here.** The 25-parameter model has error 0.087, and no model past the
-peak gets below 0.099. Some of the large ones were still falling at 4225 parameters, so this says nothing
-about larger ones.
+peak gets below 0.099. A later run with up to a million parameters (below) did not get below
+it either.
 
 ## The code
 
@@ -166,4 +166,25 @@ Written in the notebook before each run. The tent run came after the sine result
 | tents: the other two end within 25% of the sine values | held: 0.107 and 0.121 |
 | tents: the best model below the peak beats the best past it, for all three | held |
 
-Why the two sine predictions failed is **open**.
+### Why the two sine predictions failed
+
+**`1/(j+k)` did not rise again because the run stopped too early.** The guess was that the sum of the squared
+heights, `1/(j+k)²` over all pairs, grows without end, so each point's own bump keeps getting thinner. It does
+grow, but only like the logarithm of the largest frequency. A further run went to a million parameters, with
+its predictions written first (**measured**, medians of the first 10 data sets):
+
+| parameters | `1/(j+k)`: sum of squared heights | test error | `1/j × 1/k`: sum of squared heights | test error |
+|---|---|---|---|---|
+| 4225 | 6.98 | 0.096 | 6.83 | 0.105 |
+| 16641 | 7.68 | 0.099 | 6.91 | 0.097 |
+| 66049 | 8.38 | 0.103 | 6.95 | 0.096 |
+| 263169 | 9.07 | 0.107 | 6.98 | 0.095 |
+| 1050625 | 9.77 | 0.111 | 6.99 | 0.095 |
+
+So `1/(j+k)` does turn back up, and ends worse than `1/j × 1/k`, as guessed, but only beyond the sizes of the
+first run.
+
+**`1/j × 1/k` will not reach 0.05.** Its sum of squared heights converges, so past a few thousand parameters
+the fit hardly changes, and it levels off near 0.095. The guess of 0.05 was carried over from one input and was
+wrong. That 121 points cover a square much more thinly than 20 cover a line is a likely reason, **not
+tested**.
