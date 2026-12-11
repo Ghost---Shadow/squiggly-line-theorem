@@ -33,6 +33,7 @@ lists them in that order.
 - [A chain of Markov chains](networks/chain-of-markov-chains.md)
 - [The bridge between the Fourier model and the ReLU wind tunnel](networks/fourier-and-relu-bridge.md)
 - [Double descent, as the travel peak](networks/double-descent.md)
+- [Tent waves and hinges: the two wave families with ReLUs](networks/relu-tent-families.md)
 - [How many different features a ReLU layer has at the training points](networks/relu-rank.md)
 
 ## After chapter 11, The lift

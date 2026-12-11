@@ -54,6 +54,7 @@ to it when a word is new.
 | [A chain of Markov chains](notes/networks/chain-of-markov-chains.md) | Early access. |
 | [The bridge between the Fourier model and the ReLU wind tunnel](notes/networks/fourier-and-relu-bridge.md) | Early access. |
 | [Double descent, as the travel peak](notes/networks/double-descent.md) | Early access. |
+| [Tent waves and hinges: the two wave families with ReLUs](notes/networks/relu-tent-families.md) | Early access. |
 | [How many different features a ReLU layer has at the training points](notes/networks/relu-rank.md) | Early access. |
 | [11. The lift](11-the-lift.md) | Squiggly below, flat above: Fourier features, bumps and positions. |
 | [Squiggly below, flat above: the kernel trick](notes/networks/kernel-trick.md) | Early access. |
