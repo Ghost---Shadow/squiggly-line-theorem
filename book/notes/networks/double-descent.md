@@ -204,9 +204,23 @@ length one.
 This is the main theorem of the page. It needs only the definitions of Section 3; the price of a pattern, which
 shows why a weak pattern matters, follows in Section 5.
 
-**Definition (weakest strength).** The **weakest strength** of a model is the strength of its hardest pattern, the least of the strengths of Section 3.
-(In matrix terms it is the smallest squared singular value of `A`:
-`np.linalg.svd(A, compute_uv=False).min() ** 2`.)
+**Definition (weakest strength).** The **weakest strength** of a model is the smallest squared singular value
+of `A`: `np.linalg.svd(A, compute_uv=False).min() ** 2`. It measures the hardest direction the model has.
+Which direction that is depends on the side of the threshold:
+
+- **No more features than points: ask about the weights.** Of all weight changes of length one, take the one
+  that moves the outputs least. The weakest strength is the squared length of that output change,
+  the least `‖A @ v‖²` over unit `v`.
+- **At least as many features as points: ask about the outputs.** Of all patterns of length one, take the one
+  of least strength, the least `‖A.T @ u‖²` over unit `u`. This is the hardest pattern of Section 3.
+
+Each question is asked only on its own side, because on the other side the answer is always zero: with more
+features than points some weight change moves no output at all, and with fewer features than points some
+pattern gets nothing from any feature. When the two counts are equal the answers agree (Lemma 4).
+
+On both sides it sets the largest price. Take the output changes of length one that the model can make: the
+hardest of them needs a weight change of length `1 / sqrt(weakest strength)`. A small weakest strength means
+a large weight change.
 
 ### Theorem 1 (the weakest strength dips at the threshold)
 
@@ -259,7 +273,7 @@ features or the points, beyond there being at least one point. The proof joins
 three lemmas below: falling on the left (Lemma 2), rising on the right (Lemma 3),
 and the two sides agreeing in the middle (Lemma 4).
 
-> **Key takeaway.** Whatever the features and the points, the hardest pattern is hardest exactly at the threshold, where the number of features equals the number of points.
+> **Key takeaway.** Whatever the features and the points, the hardest direction is hardest exactly at the threshold, where the number of features equals the number of points.
 
 ### Measuring the dip
 
