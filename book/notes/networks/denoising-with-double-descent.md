@@ -119,12 +119,17 @@ Pseudocode for any three trained models, written for one input and one output:
 import torch
 
 @torch.no_grad()                        # predictions only: nothing is trained again
-def flag_noisy_labels(left, middle, right, x, y, k, step=0.04):
-    """x, y: shape (n,). Each model maps inputs to predictions. Returns the k points to recheck."""
+def flag_labels_to_recheck(left, middle, right, x, y, k, step=0.04):
+    """x, y: shape (n,). Each model maps inputs to predictions.
+    Returns k suspicious points: wrong labels and hard samples, mixed."""
     # left cannot follow a wrong label, so it misses it
     left_miss = (y - left(x)).abs()
     # right follows it, so its curve sticks out there, compared with just either side
-    right_bump = (right(x) - (right(x - step) + right(x + step)) / 2).abs()
+    here = right(x)
+    before = right(x - step)
+    after = right(x + step)
+    neighbours = (before + after) / 2
+    right_bump = (here - neighbours).abs()
     # middle is not used: its swings do not point at the wrong label
 
     rank = lambda score: score.argsort().argsort()      # puts the two scores on one scale
@@ -137,6 +142,22 @@ vectors `offset`, averaged over a few of them (**open**: not tried).
 
 Adding the right model gains at most one point over the left model alone, so with a good small model
 the one line `left_miss.topk(k)` does nearly as well.
+
+### Hard sample or wrong label?
+
+The scores cannot tell. They find points whose label is **surprising**, and a label can be surprising
+because it is wrong, or because it is right and the true curve really does something sharp there.
+
+No cleverer score gets round this. Take a set of labels in which one is wrong. A different true curve,
+with a sharp bump at that input, would give exactly the same labels with none of them wrong. The models
+see only the labels, so they behave the same in both cases. Something from outside has to decide:
+
+- **Label the same input again.** A real feature of the curve comes back; a one-off error usually does not.
+- **Get one more point close by.** If it agrees with the surprising label, the curve is sharp there.
+- **Assume the curve is smooth.** Then every surprise counts as noise, which is wrong for hard samples.
+
+So flag, then ask. The toy curve here is smooth and has no hard samples, so the shares caught above do
+not say how well this works on data that has them (**open**).
 
 ## 4. A recipe, and whether it helps
 
@@ -164,8 +185,8 @@ check is simulated by putting the true value back):
   ([`DoubleDescentShape.lean`](../../../lean/SquigglyLine/Networks/DoubleDescentShape.lean)); the
   amplification formula, the scores and the recipe are not (**open**).
 - Only one toy curve of one input, with waves, was tried. The left model does well here partly because
-  9 parameters can follow this target; on data it cannot follow, hard points would be flagged as noisy
-  ones (**open**).
+  9 parameters can follow this target; on data it cannot follow, hard points would be flagged along with
+  noisy ones (**open**).
 - Networks that learn their features were not tried (**open**).
 - How many points to flag when the number of wrong labels is unknown (**open**).
 - Finding wrong labels is well studied (leave-one-out, Cook's distance, "confident learning";
