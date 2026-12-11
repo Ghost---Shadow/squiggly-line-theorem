@@ -64,6 +64,21 @@ earlier: `gradient_descent_fit_is_the_nearest_fit` in [`LeastAction.lean`](../..
 (**proved**: `forgetting_is_at_most_predict_size_times_travel`.) The new task's travel is the budget.
 Forgetting cannot spend more than that.
 
+## Steadfastness order
+
+Which old outputs hold firm? Let the weights move by a length `d`, in any
+direction. The outputs along a pattern of strength `s` move by at most
+`√s × d`, and the output at point `i` by at most `√K[i, i] × d`, where `K` is
+the kernel. This book calls the list from smallest to largest the
+**steadfastness order**: of patterns by `s`, of points by `K[i, i]`
+([preliminaries](../../../preliminaries.md#stubbornness-order-and-steadfastness-order)).
+For patterns it is the stubbornness order again: what is hardest to learn is
+hardest to disturb. (Both bounds are the Cauchy-Schwarz inequality; they are
+not stated in the Lean.)
+
+It is a ceiling over every weight change. What one new task actually does goes
+through the cross kernel, as above.
+
 ## How this meets the squiggly line
 
 The squiggly line theorem is about travel: a squigglier model starts nearer to

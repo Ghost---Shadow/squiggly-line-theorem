@@ -223,6 +223,15 @@ The travel of the new task is the budget that forgetting cannot exceed,
 which is a reason for gentle fine-tuning: a small move spends a small
 budget.
 
+**What holds firm.** A weight change of length `d` moves the old outputs along
+a pattern of strength `s` by at most `√s × d`, and the output at one old point
+`i` by at most `√K[i, i] × d`. This book calls the list from smallest to
+largest the **steadfastness order**
+([preliminaries](preliminaries.md#stubbornness-order-and-steadfastness-order)).
+The patterns that are slowest to learn are the ones later training can disturb
+least. These are ceilings over every weight change, by the Cauchy-Schwarz
+inequality; they are not stated in the Lean.
+
 ## How this meets the squiggly line
 
 Travel (chapter 9) is the main idea. In pruning, cutting weights raises
