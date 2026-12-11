@@ -148,10 +148,10 @@ the one line `left_miss.topk(k)` does nearly as well.
 Separating the two is a well-known problem (**recalled**). It is to be tackled after this page is
 formalized.
 
-The scores cannot tell. They find points whose label is **surprising**, and a label can be surprising
+The scores above cannot tell. They find points whose label is **surprising**, and a label can be surprising
 because it is wrong, or because it is right and the true curve really does something sharp there.
 
-No cleverer score gets round this. Take a set of labels in which one is wrong. A different true curve,
+No cleverer score of the training labels alone gets round this. Take a set of labels in which one is wrong. A different true curve,
 with a sharp bump at that input, would give exactly the same labels with none of them wrong. The models
 see only the labels, so they behave the same in both cases. Something from outside has to decide:
 
@@ -159,8 +159,43 @@ see only the labels, so they behave the same in both cases. Something from outsi
 - **Get one more point close by.** If it agrees with the surprising label, the curve is sharp there.
 - **Assume the curve is smooth.** Then every surprise counts as noise, which is wrong for hard samples.
 
-So flag, then ask. The toy curve here is smooth and has no hard samples, so the shares caught above do
-not say how well this works on data that has them (**open**).
+### Harm to other points
+
+Other labelled points are something from outside. A sample that makes the model **worse on other
+points** is likely noise: a real sharp feature helps with the points near it, a wrong label hurts them.
+
+```
+harm of sample i  =  error on held-out points with i  -  error without i
+```
+
+For this test the true curve gets a real sharp bump. One sample sits in it with a correct label (hard),
+another has a label shifted by 1. Each score flags one point, over 1000 datasets with 40 held-out
+points that are noisy themselves (**measured**):
+
+| score | flags the wrong label | flags the hard sample | flags another point |
+|---|---|---|---|
+| left: miss (no held-out points) | 68% | 4% | 28% |
+| harm, left (9) | 47% | 10% | 43% |
+| harm, middle (20) | 55% | 3% | 42% |
+| harm, right (513, waves at `1/k`) | 69% | 4% | 27% |
+| left miss picks 3, right harm picks 1 of them | **74%** | **3%** | 22% |
+
+With 1000 clean held-out points, harm with the right model reaches 85% and flags the hard sample 1% of
+the time.
+
+- **Harm works, with enough held-out points.** It needs good ones to pull well ahead of the plain miss.
+- **The middle model is not the best meter of harm** (55% against 69%), also when it is kept at the
+  threshold by dropping a parameter along with the point (50%). Its error moves a lot whichever point is
+  taken out.
+- **Harm costs one refit per point tried.** Trying only the 3 points the left model misses most keeps it
+  to 3 refits.
+- **It is evidence, not proof.** A sample can harm other points and still be right, if no held-out point
+  is near its feature.
+
+We had predicted that the left model's miss would flag the hard sample at least 30% of the time. It
+**failed**: 4%. So this bump is not very hard for these models, and harder cases are **open**.
+
+So flag, then test the harm, then ask.
 
 ## 4. A recipe, and whether it helps
 
