@@ -225,7 +225,7 @@ both of length one.
   features than points), or the least `‖A.T @ u‖²` over all `u` (at least as many). Both are
   `np.linalg.svd(A, compute_uv=False).min() ** 2`
   ([preliminaries](../../preliminaries.md#kernel-and-the-weakest-strength)).
-  "The weakest pattern is weakest at the threshold" takes a minimum along two dimensions: first over the
+- **The weakest pattern is weakest at the threshold** takes a minimum along two dimensions: first over the
   patterns of one model size, which gives that size's weakest strength, then over all model sizes. In short,
   `min over sizes ( min over patterns ( strength ) )`. Theorem 1 says the outer minimum is reached where
   there are as many features as points.
