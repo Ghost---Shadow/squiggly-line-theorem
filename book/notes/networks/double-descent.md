@@ -204,14 +204,9 @@ length one.
 This is the main theorem of the page. It needs only the definitions of Section 3; the price of a pattern, which
 shows why a weak pattern matters, follows in Section 5.
 
-**The words, one line each.** In the formulas `u` is a pattern and `v` is a weight change, both of length one.
+**The words, one line each.** In the formulas `u` is a direction of output change and `v` a weight change,
+both of length one.
 
-- **Pattern:** a direction in which the outputs can change, one number per training point, of length one
-  ([preliminaries](../../preliminaries.md#pattern)).
-- **Pattern weakness:** `u1` is weaker than `u2` when its strength is smaller.
-- **Weakest pattern:** the `u` that gives the least `‖A.T @ u‖²`, once there are at least as many features as
-  points. With fewer features, take the `v` that gives the least `‖A @ v‖²`; the pattern is `A @ v`, scaled to
-  length one.
 - **Strength:** `s = ‖A.T @ u‖²`, how far a weight step of length one can push the outputs along `u`, squared
   ([preliminaries](../../preliminaries.md#strength)).
 - **Strength weakness:** a strength is a number, so the weaker one is the smaller one. It costs more: the
@@ -219,6 +214,12 @@ shows why a weak pattern matters, follows in Section 5.
 - **Weakest strength:** the least `‖A @ v‖²` over all `v` (no more features than points), or the least
   `‖A.T @ u‖²` over all `u` (at least as many). Both are `np.linalg.svd(A, compute_uv=False).min() ** 2`
   ([preliminaries](../../preliminaries.md#kernel-and-the-weakest-strength)).
+- **Pattern:** a direction `u` in which the outputs can change, one number per training point, of length one
+  ([preliminaries](../../preliminaries.md#pattern)).
+- **Pattern weakness:** `u1` is weaker than `u2` when its strength is smaller.
+- **Weakest pattern:** the `u` that gives the least `‖A.T @ u‖²`, once there are at least as many features as
+  points. With fewer features, take the `v` that gives the least `‖A @ v‖²`; the pattern is `A @ v`, scaled to
+  length one.
 
 Each minimum is taken only on its own side, because on the other side it is always zero: with more features
 than points some weight change moves no output at all, and with fewer features than points some pattern gets
