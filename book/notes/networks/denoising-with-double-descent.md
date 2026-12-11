@@ -78,6 +78,10 @@ Median test error over 1000 datasets, noise of size 0.2 (**measured**):
 | 2 of 20 | 0.069 | about 3,300 | about 1,200 |
 | all 20 | 0.094 | about 2,300,000 | about 2,100,000 |
 
+The numbers are **mean squared errors**: the square of how far the fit is from the true curve,
+averaged over fresh points. So 2,300,000 means the fit is off by about 1,500 (the square root) on a
+curve that only runs from -0.8 to 0.8.
+
 Two noisy labels are already enough for a huge peak. Without noise the peak does not vanish: it is
 0.82 against 0.066, because no sum of these waves is exactly the target. On the right side the gain
 from removing noise depends on the waves: with height `1/k` the error at 513 parameters goes from
