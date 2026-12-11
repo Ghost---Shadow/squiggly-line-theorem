@@ -204,23 +204,25 @@ length one.
 This is the main theorem of the page. It needs only the definitions of Section 3; the price of a pattern, which
 shows why a weak pattern matters, follows in Section 5.
 
-**Definition (weakest strength).** The **weakest strength** of a model is the smallest squared singular value
-of `A`: `np.linalg.svd(A, compute_uv=False).min() ** 2`. It measures the hardest direction the model has.
-Which direction that is depends on the side of the threshold:
+**The words, one line each.** In the formulas `u` is a pattern and `v` is a weight change, both of length one.
 
-- **No more features than points: ask about the weights.** Of all weight changes of length one, take the one
-  that moves the outputs least. The weakest strength is the squared length of that output change,
-  the least `‖A @ v‖²` over unit `v`.
-- **At least as many features as points: ask about the outputs.** Of all patterns of length one, take the one
-  of least strength, the least `‖A.T @ u‖²` over unit `u`. This is the hardest pattern of Section 3.
+- **Pattern:** a direction in which the outputs can change, one number per training point, of length one
+  ([preliminaries](../../preliminaries.md#pattern)).
+- **Pattern weakness:** `u1` is weaker than `u2` when its strength is smaller.
+- **Weakest pattern:** the `u` that gives the least `‖A.T @ u‖²`, once there are at least as many features as
+  points. With fewer features, take the `v` that gives the least `‖A @ v‖²`; the pattern is `A @ v`, scaled to
+  length one.
+- **Strength:** `s = ‖A.T @ u‖²`, how far a weight step of length one can push the outputs along `u`, squared
+  ([preliminaries](../../preliminaries.md#strength)).
+- **Strength weakness:** a strength is a number, so the weaker one is the smaller one. It costs more: the
+  weights must move `1 / sqrt(s)` or more for each unit of output change along `u`.
+- **Weakest strength:** the least `‖A @ v‖²` over all `v` (no more features than points), or the least
+  `‖A.T @ u‖²` over all `u` (at least as many). Both are `np.linalg.svd(A, compute_uv=False).min() ** 2`
+  ([preliminaries](../../preliminaries.md#kernel-and-the-weakest-strength)).
 
-Each question is asked only on its own side, because on the other side the answer is always zero: with more
-features than points some weight change moves no output at all, and with fewer features than points some
-pattern gets nothing from any feature. When the two counts are equal the answers agree (Lemma 4).
-
-On both sides it sets the largest price. Take the output changes of length one that the model can make: the
-hardest of them needs a weight change of length `1 / sqrt(weakest strength)`. A small weakest strength means
-a large weight change.
+Each minimum is taken only on its own side, because on the other side it is always zero: with more features
+than points some weight change moves no output at all, and with fewer features than points some pattern gets
+nothing from any feature. When the two counts are equal the minima agree (Lemma 4).
 
 ### Theorem 1 (the weakest strength dips at the threshold)
 
