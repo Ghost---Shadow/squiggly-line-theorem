@@ -211,15 +211,18 @@ both of length one.
   ([preliminaries](../../preliminaries.md#strength)).
 - **Strength weakness:** a strength is a number, so the weaker one is the smaller one. It costs more: the
   weights must move `1 / sqrt(s)` or more for each unit of output change along `u`.
-- **Weakest strength:** the least `‖A @ v‖²` over all `v` (no more features than points), or the least
-  `‖A.T @ u‖²` over all `u` (at least as many). Both are `np.linalg.svd(A, compute_uv=False).min() ** 2`
+- **Weakest strength:** it belongs to the combination of output changes that moves the least when the weights
+  shift, and says how much it moves, squared: the least `‖A @ v‖²` over all `v` (no more features than points),
+  or the least `‖A.T @ u‖²` over all `u` (at least as many). Both are
+  `np.linalg.svd(A, compute_uv=False).min() ** 2`
   ([preliminaries](../../preliminaries.md#kernel-and-the-weakest-strength)).
 - **Pattern:** a direction `u` in which the outputs can change, one number per training point, of length one
   ([preliminaries](../../preliminaries.md#pattern)).
 - **Pattern weakness:** `u1` is weaker than `u2` when its strength is smaller.
-- **Weakest pattern:** the `u` that gives the least `‖A.T @ u‖²`, once there are at least as many features as
-  points. With fewer features, take the `v` that gives the least `‖A @ v‖²`; the pattern is `A @ v`, scaled to
-  length one.
+- **Weakest pattern:** the combination of output changes that moves the least when the weights shift, among
+  those the weights can move at all. It is the `u` that gives the least `‖A.T @ u‖²`, once there are at least as
+  many features as points. With fewer features, take the `v` that gives the least `‖A @ v‖²`; the pattern is
+  `A @ v`, scaled to length one.
 
 Each minimum is taken only on its own side, because on the other side it is always zero: with more features
 than points some weight change moves no output at all, and with fewer features than points some pattern gets
