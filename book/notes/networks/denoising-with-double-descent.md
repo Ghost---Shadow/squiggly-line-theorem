@@ -145,6 +145,9 @@ the one line `left_miss.topk(k)` does nearly as well.
 
 ### Hard sample or wrong label?
 
+Separating the two is a well-known problem (**recalled**). It is to be tackled after this page is
+formalized.
+
 The scores cannot tell. They find points whose label is **surprising**, and a label can be surprising
 because it is wrong, or because it is right and the true curve really does something sharp there.
 
