@@ -306,7 +306,7 @@ pattern.
 
 | Quantity | Formula | Unit |
 |---|---|---|
-| pattern `u` | a direction of length 1 | none |
+| pattern `u` | a direction of length 1 | none ([why](#pattern)) |
 | entry of `A` | a feature value | [y]/[w] |
 | residual length `r` | `‖labels - outputs‖` | [y] |
 | strength `s` | `‖A.T @ u‖²` | ([y]/[w])² |
