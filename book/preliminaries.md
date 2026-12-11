@@ -296,8 +296,9 @@ pattern.
 | exchange rate `√s` | output change per unit of weight step (chapter 9's name) | [y]/[w] |
 | price | `1 / √s` | [w]/[y] |
 | travel | `r × price` | [y] · [w]/[y] = [w] |
-| [stubbornness](#stubbornness-order-and-steadfastness-order) | patterns sorted by `s`, smallest first | ([y]/[w])² |
-| [steadfastness](#stubbornness-order-and-steadfastness-order) | patterns sorted by `s`, points by `K[i, i]`, smallest first | ([y]/[w])² |
+| the most [stubborn](#stubbornness-order-and-steadfastness-order) pattern | the `u` with the least `s` | none (it is a pattern) |
+| its strength, the weakest strength | the least `s` | ([y]/[w])² |
+| a point's [steadfastness](#stubbornness-order-and-steadfastness-order), smaller is steadier | `K[i, i]` | ([y]/[w])² |
 | most an output moves under a weight step of length `d` | `√s × d` along a pattern, `√K[i, i] × d` at a point | [y]/[w] · [w] = [y] |
 
 Travel comes out in units of weights, as a distance in weight space must. The
