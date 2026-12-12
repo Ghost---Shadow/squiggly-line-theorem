@@ -240,6 +240,13 @@ check is simulated by putting the true value back):
 > **Key takeaway.** A flag is a reason to look again, not proof. Recheck flagged labels; do not just
 > delete the points.
 
+## Summary
+
+- The peak says there is noise: its height is the noise times an amplification set by the inputs.
+- The left and right models point at suspicious labels. The middle one does not.
+- A suspicious label may be wrong or only hard, so it has to be checked.
+- How the three models together could separate the two is open.
+
 ## What is not shown
 
 - Nothing on this page is in Lean. The peak's link to the weakest strength is
