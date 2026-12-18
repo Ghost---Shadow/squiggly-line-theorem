@@ -4,6 +4,11 @@
 > it, and the page to read. Tick a rule when your run follows it, or when you have a reason
 > not to.
 
+**Work in progress.** The book these rules come from is still being written (early access).
+Rules will be added, reworded and withdrawn as pages change, as predictions fail and as
+statements labelled argued are proved or refuted. This copy is of 18 Dec 2026. Check the
+label of a rule (proved, measured, argued, recalled) before relying on it.
+
 **For whom.** A practitioner, or an AI agent, who is about to start a training run or is
 looking at one that went wrong. No proof has to be read to use the list.
 

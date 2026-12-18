@@ -4,6 +4,9 @@
 > every repeat. The rest are a trade between slope and distance, or a balance between a term
 > that falls and one that rises.
 
+**Work in progress.** The book is still being written, and these formulas will change with
+it. This copy is of 18 Dec 2026.
+
 **For whom.** A reader of [the checklist](README.md) who wants to compute one setting from
 others, or to build a calculator. The rule labels (O1, R1, T4 and so on) are the rules of
 the checklist, where the conditions and the pages to read are.

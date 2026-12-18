@@ -12,6 +12,11 @@ from other settings. The model is mostly one that is linear in its weights, trai
 descent on squared error. That is why the rules are checkable, and also why they are hints for a real
 network and not guarantees.
 
+**Work in progress.** The book these rules come from is still being written (early access). Rules and
+formulas will be added, reworded and withdrawn over time. The copies in `references/` say which day they
+are from. Tell the user this once when you use the skill, and point to the book on GitHub for the
+current version.
+
 ## The files
 
 - `references/checklist.md`: the rules, 775 lines. Do not read it whole. Find the groups with
@@ -70,6 +75,8 @@ network and not guarantees.
 ## Honesty rules
 
 These matter because the rules come from a small model and are easy to over-sell.
+
+- Say once that the checklist is from a book still in progress and may have changed since this copy.
 
 - Quote the label of a rule with it: **proved**, **measured**, **argued** or **recalled**. They are
   different strengths of evidence.
