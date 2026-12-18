@@ -27,6 +27,25 @@ A Lean statement quoted in a Markdown file goes out of date when the source chan
 they name, and `--write` rewrites them from the source (`--complete` also fills in quotes that
 leave lines out; a chapter may leave lines out on purpose, `book/WRITING.md`). CI runs the check.
 
+## The rules of thumb
+
+`book/rules-of-thumb/README.md` is a checklist of best practices for a training run: what
+practitioners say, what the model of the book says, and the page to read. It is written by hand,
+and `book/rules-of-thumb/formulas.md` has its formulas. `book/rules-of-thumb/inverted-index.md`
+goes the other way, from each page of the book to its rules, and is generated. CI fails when it is
+out of date, and it goes out of date whenever a page of the book changes: the index then marks
+the page "changed since read".
+
+```bash
+python scripts/rules_of_thumb.py index --write    # after any change to a page of the book or to the checklist
+python scripts/rules_of_thumb.py stale            # the pages changed since their rules were collected
+python scripts/rules_of_thumb.py mark-read 19-the-largest-step.md   # after reading a page again for rules
+```
+
+A new page of the book needs a row in `book/rules-of-thumb/pages-read.tsv`: read the page, add its
+rules to the checklist or a reason for having none, then `mark-read` it. A new result that changes
+what a practitioner should do gets a rule in the checklist in the same commit as its page.
+
 ## How a new result is made
 
 The author's order of work (2 Dec 2026), for every item of `PROGRESS.md`:

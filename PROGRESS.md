@@ -43,7 +43,7 @@ chapter lacks any of the four is also an item.
 <!-- burndown:start -->
 ![Burn-down chart: items still to do against the date, with the straight line to zero](book/notes/burndown.svg)
 
-**ETA 2027-02-23.** 383.0 items are left. The pace so far is 40 items per working day (282 items ticked on 7 working days), and the project is worked on 1 day a week, so that is 9.5 more working days. That is a short history, and the items are not of equal size, so treat it as a guess, not a promise. 6 more items were ticked in overtime, outside the working day. They lower the items left and are not counted in the pace. As of 2026-12-18. The blue line is read from git (every commit that changed this list); the dashed line is the straight line to zero at that pace. When items are added to the list the blue line goes up; such a step is not counted in the pace.
+**ETA 2027-02-22.** 381.0 items are left. The pace so far is 41 items per working day (284 items ticked on 7 working days), and the project is worked on 1 day a week, so that is 9.4 more working days. That is a short history, and the items are not of equal size, so treat it as a guess, not a promise. 6 more items were ticked in overtime, outside the working day. They lower the items left and are not counted in the pace. As of 2026-12-18. The blue line is read from git (every commit that changed this list); the dashed line is the straight line to zero at that pace. When items are added to the list the blue line goes up; such a step is not counted in the pace.
 <!-- burndown:end -->
 
 ## First priority since 2 Dec 2026: the egg carton model
@@ -215,8 +215,8 @@ takeaway, then "Key takeaways" and "What is not shown"), its claims are still ch
 
 ## Rules of thumb (asked 18 Dec 2026)
 
-- [ ] `book/rules-of-thumb/README.md`: the checklist of best practices, what the model says against what practitioners say, with the page to read (written 18 Dec 2026, 93 rules; waiting for the author's review)
-- [ ] `book/rules-of-thumb/inverted-index.md`: from each page of the book to its rules, made by `scripts/rules_of_thumb.py`, with a check that fails when a page was not read or changed after it was read
+- [x] `book/rules-of-thumb/README.md`: the checklist of best practices, what the model says against what practitioners say, with the page to read (written 18 Dec 2026, 93 rules; the author read it and said "seems good"; the formulas are on `formulas.md`)
+- [x] `book/rules-of-thumb/inverted-index.md`: from each page of the book to its rules, made by `scripts/rules_of_thumb.py`, with a check that fails when a page was not read or changed after it was read
 - [ ] The formulas of the checklist as a widget (the author plans it next; the back end is `get_training_report` in `book/rules-of-thumb/formulas.md`; a Sonnet helper started on it on 18 Dec 2026)
 
 ## The proposal of 8 Dec 2026
