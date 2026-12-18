@@ -217,7 +217,7 @@ takeaway, then "Key takeaways" and "What is not shown"), its claims are still ch
 
 - [ ] `book/rules-of-thumb/README.md`: the checklist of best practices, what the model says against what practitioners say, with the page to read (written 18 Dec 2026, 93 rules; waiting for the author's review)
 - [ ] `book/rules-of-thumb/inverted-index.md`: from each page of the book to its rules, made by `scripts/rules_of_thumb.py`, with a check that fails when a page was not read or changed after it was read
-- [ ] The formulas of the checklist as a widget (the author plans it next; the back end is `get_training_report` in the checklist)
+- [ ] The formulas of the checklist as a widget (the author plans it next; the back end is `get_training_report` in `book/rules-of-thumb/formulas.md`; a Sonnet helper started on it on 18 Dec 2026)
 
 ## The proposal of 8 Dec 2026
 
@@ -771,10 +771,10 @@ using the codebase." It comes before the egg carton.
 
 ### Argued in the rules of thumb, to be proved one day (asked 18 Dec 2026)
 
-Every statement that `book/rules-of-thumb/README.md` labels **argued**. Each is to be attempted as a Lean proof, or the item closed with the reason it cannot be one.
+Every statement that `book/rules-of-thumb/README.md` or its formulas page labels **argued**. Each is to be attempted as a Lean proof, or the item closed with the reason it cannot be one.
 
-- [ ] Formulas, "One function with every setting in it": gradient descent with weight decay learns, after `t` steps, the share `s / (s + μ) × (1 − (1 − η (s + μ))^t)` of a pattern (proved apart so far: the factor per step and the share weight decay leaves, chapters 18 and 20)
-- [ ] Formulas, "One function with every setting in it": with momentum and weight decay together, the edge of stability is at `η × (s_max + μ) = 2 × (1 + m)` (proved so far without the decay, chapter 19)
+- [ ] `book/rules-of-thumb/formulas.md`, "One function with every setting in it": gradient descent with weight decay learns, after `t` steps, the share `s / (s + μ) × (1 − (1 − η (s + μ))^t)` of a pattern (proved apart so far: the factor per step and the share weight decay leaves, chapters 18 and 20)
+- [ ] `book/rules-of-thumb/formulas.md`, "One function with every setting in it": with momentum and weight decay together, the edge of stability is at `η × (s_max + μ) = 2 × (1 + m)` (proved so far without the decay, chapter 19)
 - [ ] Rule A3: that skip connections and normalisation are both needed for depth, each failing alone (chapter 31 proves what each piece does and calls the rest a reading)
 - [ ] Rule O3: that warm-up works because a small first step keeps the sharpest directions from a factor above one (chapter 19)
 - [ ] Rule O6: that Adam removes the wait of the weak directions, and so fits the noise in them sooner than gradient descent (chapter 23)
