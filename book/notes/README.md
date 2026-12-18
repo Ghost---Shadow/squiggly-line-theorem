@@ -206,6 +206,7 @@ lists them in that order.
 - [The squiggly line and P versus NP](connections/p-versus-np.md)
 - [Amplification and distillation](connections/amplification.md)
 - [Looped transformers, as the wind tunnel in a loop](connections/looped-transformers.md)
+- [Test-time compute: three ways to spend more on one question](connections/test-time-compute.md)
 
 ## After chapter 50, The egg carton
 

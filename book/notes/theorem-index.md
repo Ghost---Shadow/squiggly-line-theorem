@@ -3,7 +3,7 @@
 This page is written by `python scripts/find_theorem.py index --write`. Do not edit it by
 hand. `python scripts/find_theorem.py index --check` fails when it is out of date.
 
-It lists 976 theorems and 311 definitions of the Lean library.
+It lists 996 theorems and 313 definitions of the Lean library.
 
 ## How to look something up
 
@@ -225,6 +225,7 @@ its doc comment says first, and the file (under `lean/SquigglyLine/`).
 - `IS_AFFINE_ON`: `model` is a straight line on the set `stretch`. `Supporting/NetworkShape/DepthSeparation.lean`
 - `IS_ANSWERED_BY_SUMMARY`: The answer depends on the context only through its summary: some ... `Connections/LongContextState.lean`
 - `IS_AT_LEAST_AS_STUBBORN`: The first pattern is at least as stubborn as the second: its strength ... `Supporting/NewInputs/Steadfastness.lean`
+- `IS_AT_RISK`: A test sample is *at risk* when the left and the right model are ... `Networks/LabelNoiseScores.lean`
 - `IS_BALANCED_SPLIT`: A split is balanced when the two terms of the loss are equal. `Supporting/Training/ComputeBudget.lean`
 - `IS_CAUSAL`: A layer is causal when its output at a position reads no later ... `Connections/LongContext.lean`
 - `IS_IN_SINE_BAND`: The value lies in the band a sine of this amplitude sweeps. `Theorem/RandomPhase.lean`
@@ -317,6 +318,7 @@ its doc comment says first, and the file (under `lean/SquigglyLine/`).
 - `SEPARATES_XOR`: A score splits XOR when it is negative at `(0, 0)` and `(1, 1)` and ... `Supporting/Training/Perceptron.lean`
 - `SequenceLayer`: A layer of a model: it takes a sequence and gives a sequence. `Connections/LongContext.lean`
 - `SHIFT_BY_ONE_POINT`: The same light, moved one point sideways. `Networks/TravellingLight.lean`
+- `SHIFT_ONE_LABEL`: The labels with one of them shifted: the label of `wrong_point` gets ... `Networks/LabelNoiseScores.lean`
 - `SHIFT_TOKENS`: Move every token `shift` places along: the token that was at ... `Connections/LongContextBounds.lean`
 - `Shuffle`: A reordering of the hidden units: each unit is sent to another, and ... `Supporting/Training/Symmetry.lean`
 - `Signal`: A signal: one number for each position. `Supporting/NetworkShape/Convolution.lean`
@@ -602,6 +604,27 @@ write the name.
 - `travel_depends_on_the_kernel_only`: Travel sees only the kernel.
 - `same_kernel_gives_same_training_path`: Same kernel, same training path. (ch 10, 42)
 - `same_kernel_gives_same_travel`: Same kernel, same travel. (ch 10, 42)
+
+#### [LabelNoiseScores.lean](../../lean/SquigglyLine/Networks/LabelNoiseScores.lean): Finding wrong labels with the models on either side of the double descent
+
+- `shifting_one_label_moves_each_linear_score_by_the_shift_times_its_weight`: A wrong label moves each linear score by the shift times one weight.
+- `shifted_label_has_the_largest_score_when_the_shift_is_large_enough`: The wrong label has the largest score when the shift is large enough.
+- `leverage_is_the_sum_of_the_squares_of_its_row`: The leverage of a point is the sum of the squared entries of its row.
+- `leverage_is_between_zero_and_one`: Leverage is between zero and one.
+- `influence_on_another_fit_is_at_most_root_of_leverage_times_one_minus_leverage`: The influence on another point's fit is limited by the leverage.
+- `miss_of_a_shifted_label_moves_by_the_shift_times_one_minus_leverage`: The miss at a wrong label moves by the shift times one minus the leverage.
+- `model_that_fits_every_label_has_no_miss_to_score`: A model that fits every label has no miss to score.
+- `a_wrong_label_and_a_sharp_curve_give_the_same_labels`: A wrong label and a sharp curve give the same labels.
+- `no_score_of_the_labels_alone_tells_a_wrong_label_from_a_sharp_curve`: No score of the labels alone tells the two apart.
+- `two_labels_too_far_apart_for_the_slope_limit_cannot_both_be_nearly_right`: With a slope limit, two labels too far apart cannot both be nearly right.
+- `label_that_does_not_come_back_was_wrong`: A label that does not come back was wrong.
+- `models_that_disagree_by_more_than_twice_the_tolerance_cannot_both_be_right`: Two models that disagree by more than twice the tolerance cannot both be right.
+- `at_risk_test_sample_is_never_where_left_and_right_disagree`: An at-risk test sample is never where left and right disagree.
+- `at_risk_status_is_the_same_in_both_stories_away_from_the_bump`: Away from the bump, a test sample is at risk in both stories or in neither.
+- `no_model_is_right_in_both_stories_inside_the_bump`: Inside the bump, no model is right in both stories.
+- `student_of_a_teacher_that_fits_every_label_is_trained_on_the_noisy_labels`: A student of a teacher that fits every label is trained on the noisy labels.
+- `student_with_the_teachers_features_copies_the_teacher_at_the_training_inputs`: A student with the teacher's features copies the teacher.
+- `student_fit_never_holds_more_than_it_was_handed`: The student's fit never holds more than it was handed.
 
 #### [Lift.lean](../../lean/SquigglyLine/Networks/Lift.lean): Squiggly below, flat above: the kernel trick.
 
@@ -1048,6 +1071,7 @@ write the name.
 
 #### [TestTimeCompute.lean](../../lean/SquigglyLine/Connections/TestTimeCompute.lean): Test-time compute: what more samples buy.
 
+- `averaging_correlated_samples_stalls_at_the_shared_part`: Averaging correlated samples stalls at the shared part.
 - `average_of_samples_keeps_the_bias_and_divides_the_noise_by_the_count`: Averaging samples keeps the bias and divides the noise by the count.
 - `averaging_samples_never_gets_below_the_bias`: Averaging never gets below the bias.
 - `doubling_the_samples_halves_the_noise_part`: Doubling the samples halves the noise part.
@@ -1055,6 +1079,7 @@ write the name.
 - `chance_that_every_try_fails_is_the_failure_chance_to_the_power_of_tries`: The chance that every try fails.
 - `chance_that_every_try_fails_falls_geometrically`: The chance that every try fails falls geometrically.
 - `enough_tries_make_failure_as_rare_as_wanted`: Enough tries make failure as rare as wanted.
+- `questions_of_mixed_difficulty_fail_more_often_than_the_average_chance_says`: Questions of mixed difficulty fail more often than the average chance says.
 - `majority_of_three_beats_one_sample_exactly_when_one_sample_beats_a_coin`: A vote of three helps exactly when one sample beats a coin.
 
 #### [ThinnedKeys.lean](../../lean/SquigglyLine/Connections/ThinnedKeys.lean): Thinning the keys of a continuous score.

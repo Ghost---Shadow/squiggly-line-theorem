@@ -399,6 +399,10 @@ fold still worth making. They do nothing, or harm, when the layer only averages.
 
 A looped model also carries its own stopping rule (Theorem 6), which a stack does not.
 
+Loops are one of three ways to spend more computation on a question. The other two, more
+samples and more steps, are set beside them on the page
+[Test-time compute](test-time-compute.md).
+
 ## 8. Measured
 
 From [`looped_networks.ipynb`](../../../experiments/connections/looped_networks.ipynb), one seed

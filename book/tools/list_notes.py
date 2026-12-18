@@ -61,7 +61,7 @@ AFTER_CHAPTER = {
          "supporting/new-inputs/stubborn-and-steadfast.md"],
     47: ["supporting-proofs.md", "wishlist.md", "literature-survey.md"],
     49: ["connections/p-versus-np.md", "connections/amplification.md",
-         "connections/looped-transformers.md"],
+         "connections/looped-transformers.md", "connections/test-time-compute.md"],
     50: ["connections/egg-carton.md", "connections/double-descent-egg-carton.md",
          "connections/hyper-egg-carton-reach.md"],
     51: ["connections/fourier-series.md", "connections/fourier-fractal.md"],

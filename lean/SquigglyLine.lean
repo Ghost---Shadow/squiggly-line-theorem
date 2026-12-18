@@ -61,6 +61,7 @@ In `SquigglyLine/Networks/`.
 | `DoubleDescentShape` | the weakest strength dips where parameters equal training points |
 | `DoubleDescentNoise` | expected test error = clean error + noise variance × amplification; the peak and the second descent of the amplification |
 | `DoubleDescentSides` | which side of the peak is better: two lines in the noise variance; the best model on the left; one share of the noise per feature at the training inputs |
+| `LabelNoiseScores` | finding wrong labels: a linear score moves by the shift times one weight; a wrong label and a sharp curve give the same labels; test samples where left and right disagree decide; what a distilled student can drop of the noise |
 | `Initialisation`  | one hidden layer: the expected squared error at the start has no width in it |
 | `Lift`            | squiggly below is flat above; slope ≤ tilt × stretch; kernel trick   |
 | `FourierLift`     | the Fourier lift stretches by at most `w`; its kernel sees only gaps  |
@@ -205,6 +206,7 @@ import SquigglyLine.Networks.DoubleDescent
 import SquigglyLine.Networks.DoubleDescentShape
 import SquigglyLine.Networks.DoubleDescentNoise
 import SquigglyLine.Networks.DoubleDescentSides
+import SquigglyLine.Networks.LabelNoiseScores
 import SquigglyLine.Networks.Lift
 import SquigglyLine.Networks.FourierLift
 import SquigglyLine.Networks.RadialBasis

@@ -202,6 +202,7 @@ each says so.
 | [The squiggly line and P versus NP](notes/connections/p-versus-np.md) | Early access. |
 | [Amplification and distillation](notes/connections/amplification.md) | Early access. |
 | [Looped transformers, as the wind tunnel in a loop](notes/connections/looped-transformers.md) | Early access. |
+| [Test-time compute: three ways to spend more on one question](notes/connections/test-time-compute.md) | Early access. |
 | [50. The egg carton](50-the-egg-carton.md) | The squiggly line theorem for a surface with two inputs: steeper and no better in full, closer for one term and under a squeeze. |
 | [The egg carton: the squiggly line theorem for a surface](notes/connections/egg-carton.md) | Early access. |
 | [Double descent for the egg carton](notes/connections/double-descent-egg-carton.md) | Early access. |

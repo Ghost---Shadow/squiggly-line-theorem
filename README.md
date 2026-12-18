@@ -52,7 +52,8 @@ machine-checked statements about well-known puzzles of deep learning:
 [the GAN game](book/notes/supporting/training/gan-game.md),
 [dropout](book/notes/supporting/training/dropout.md),
 [attention and in-context learning](book/notes/supporting/network-shape/attention.md),
-[looped transformers and test-time compute](book/notes/connections/looped-transformers.md),
+[looped transformers](book/notes/connections/looped-transformers.md) and
+[test-time compute](book/notes/connections/test-time-compute.md),
 [signed distance functions](book/notes/supporting/network-shape/signed-distance.md),
 [the kernel trick](book/notes/networks/kernel-trick.md),
 [Fourier features and position signals](book/notes/networks/fourier-lift.md),

@@ -150,7 +150,8 @@ claim turns out false in general ends as a conditional statement with a countere
 - [x] The sources checked against the arXiv pages: Dehghani et al. 2018, Bai et al. 2019, Dong et al. 2021, von Oswald et al. 2023, Giannou et al. 2023, Yang et al. 2024 (titles, authors, years; the results are recalled, not rederived)
 - [x] Notebook: a looped tent layer, a shrinking loop, a looped attention layer and a looped gradient-step head, against loops at test time, prediction first (`looped_networks.ipynb`: 8 of 10 predictions held, P4c and P4e failed)
 - [x] A link to the page in the README paragraph "What it connects to"
-- [ ] Test-time compute: one page on its three forms here (more loops, more samples averaged, more steps before an answer as in the amplification page), each with what is proved. The loops are section 7 of the looped page; the other two are not written
+- [x] Test-time compute: one page on its three forms here (more loops, more samples averaged, more steps before an answer as in the amplification page), each with what is proved. The loops are section 7 of the looped page; the other two are not written
+- [ ] Test-time compute, still open: the vote of more than three and its rate in Lean (recalled so far); the noisy checker in Lean (argued for bell-curve numbers and measured); how to split one budget between loops, steps and samples; samples from a model that is not a linear fit with dropout; the Lean restyled (step 4) and a section in a chapter (step 5)
 - [ ] Looped networks: the Lean restyled by a helper (step 4), and a section in a chapter (step 5)
 - [ ] Looped attention with scores that depend on the tokens: is the mixed-in layer still a shrinking layer, and under what bound on the scores
 - [ ] A trained looped model: does the trained layer shrink or fold, and do more loops than it was trained with help
