@@ -267,6 +267,45 @@ are limited by compute, the rule is different: grow the model and the data
 together ([compute budget](book/notes/supporting/training/compute-budget.md)). The two rules agree in
 staying away from the peak, one from above and one from below.
 
+#### A checklist for a training run, and a Claude skill
+
+[`book/rules-of-thumb/`](book/rules-of-thumb/README.md) collects the rules from every page
+of the book as a checklist: 93 rules in 13 groups, each with what practitioners say, what
+the model of the book says (labelled proved, measured, argued or recalled) and the page to
+read. [Its formulas](book/rules-of-thumb/formulas.md) compute one setting from others, and
+[a page with sliders](book/rules-of-thumb/widget/index.html) lets you play with them. The
+book is work in progress, so the rules will change.
+
+The same checklist is a **Claude skill**,
+[`.claude/skills/training-rules-of-thumb/`](.claude/skills/training-rules-of-thumb/SKILL.md).
+With it, Claude checks a training run against the rules, says which are followed, and
+computes settings with the formulas instead of guessing them.
+
+- **In this repository** nothing has to be installed: Claude Code finds the skill when it is
+  started here.
+- **For all your projects,** copy the folder into your own skills folder and start a new
+  Claude Code session:
+
+  ```bash
+  git clone https://github.com/Ghost---Shadow/squiggly-line-theorem.git
+  mkdir -p ~/.claude/skills
+  cp -r squiggly-line-theorem/.claude/skills/training-rules-of-thumb ~/.claude/skills/
+  ```
+
+  On Windows, in PowerShell:
+
+  ```powershell
+  New-Item -ItemType Directory -Force "$env:USERPROFILE\.claude\skills"
+  Copy-Item -Recurse squiggly-line-theorem\.claude\skills\training-rules-of-thumb "$env:USERPROFILE\.claude\skills\"
+  ```
+
+- **For one project only,** copy the folder into that project's `.claude/skills/` instead.
+- **In the Claude apps,** a skill is uploaded as a zip file of the folder, in the settings.
+
+Then ask about a run ("my loss diverges at learning rate 0.1, what should I check?"), or
+call it by name with `/training-rules-of-thumb`. Its calculator,
+`scripts/calculate.py`, needs Python with `torch`; the checklist itself needs nothing.
+
 ### If you study learning
 
 **What you can take away**
@@ -701,6 +740,8 @@ jupyter nbconvert --to notebook --execute --inplace experiments/scripts_moved/ra
 | `lean/RENAMES.txt` | old and new names of the definitions |
 | `lean/SquigglyLine/Networks/` | the proofs for networks and parameter space |
 | `lean/SquigglyLine/Supporting/` | the proofs of the supporting material, in `Training/`, `NewInputs/` and `NetworkShape/` |
+| `book/rules-of-thumb/` | a checklist for a training run, its formulas, a page with sliders, and an index from each page of the book to its rules |
+| `.claude/skills/training-rules-of-thumb/` | the same checklist as a Claude skill, with a calculator |
 | `paper/` | a NeurIPS-format draft of the paper |
 | `book/notes/RESOLUTION.md` | the findings in full |
 | `book/notes/theorem/` | the theorem in plain words |
