@@ -103,6 +103,11 @@ local function is_asset(path)
   return path:match("^book/figures/") or path:match("^graphs/")
 end
 
+-- The page with sliders for the rules of thumb is plain HTML: build.sh copies its folder as it is.
+local function is_copied_folder(path)
+  return path:match("^book/rules%-of%-thumb/widget/")
+end
+
 local function keep_asset(path)
   local file = io.open(assets_file, "a")
   file:write(path, "\n")
@@ -133,6 +138,8 @@ local function Link(link)
     link.target = relative_address(page_address(folder .. "/README.md")) .. anchor
   elseif is_asset(resolved) then
     keep_asset(resolved)
+    link.target = relative_address(site_path(resolved)) .. anchor
+  elseif is_copied_folder(resolved) then
     link.target = relative_address(site_path(resolved)) .. anchor
   else
     link.target = github_address(folder) .. anchor

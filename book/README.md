@@ -237,7 +237,8 @@ each says so.
 
 - [Rules of thumb](rules-of-thumb/README.md): a checklist for a training run, with what
   practitioners say, what the model of this book says, and the page to read;
-  [its formulas](rules-of-thumb/formulas.md); and
+  [its formulas](rules-of-thumb/formulas.md);
+  [a page with sliders for the formulas](rules-of-thumb/widget/index.html); and
   [the index from each page to its rules](rules-of-thumb/inverted-index.md)
 - [Glossary](glossary.md): every name the book uses, with the chapter
   that introduces it.

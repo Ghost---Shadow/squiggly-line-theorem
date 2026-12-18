@@ -1,5 +1,5 @@
 # page (from book/)	fingerprint when its rules were collected	why no rule comes from it (if none does)
-README.md	55d8f120a93c	the contents page of the book
+README.md	f2a66179cc17	the contents page of the book
 00-preface.md	f396ed245b76	the preface: what the book is and how it was made
 preliminaries.md	ae70a48248c7	definitions and notation only; the rules that use them cite the chapters
 01-two-distances.md	d79c91714fbb	

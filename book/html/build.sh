@@ -89,6 +89,17 @@ sort -u "$parts/assets.txt" | while read -r asset; do
   cp "../$asset" "$destination"
 done
 
+# The page with sliders for the formulas of the rules of thumb is plain HTML and JavaScript, with
+# its copy of three.js: copy the folder as it is. The checklist and the formulas page are Markdown
+# with MathJax and are not pages of the site, so the links to them go to the repository.
+widget="$site/rules-of-thumb/widget"
+mkdir -p "$site/rules-of-thumb"
+cp -r rules-of-thumb/widget "$widget"
+rm -f "$widget/formulas.test.mjs" "$widget/README.md"
+checklist="https://github.com/Ghost---Shadow/squiggly-line-theorem/blob/main/book/rules-of-thumb"
+sed -i -E "s#href=\"\.\./(README|formulas)\.md\"#href=\"${checklist}/\1.md\"#g" \
+  "$widget/index.html" "$widget/widget.js"
+
 python3 tools/check_site.py "$site"
 
 echo "built book/$site (version ${version})"
