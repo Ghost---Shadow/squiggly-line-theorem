@@ -80,11 +80,14 @@ theorem loop_with_a_step_counter_runs_the_later_layers
     RUN_LOOP (ADD_STEP_COUNTER all_layers) later_layers.length (earlier_layers.length, state)
       = (earlier_layers.length + later_layers.length, RUN_LAYERS later_layers state) := by
   unfold_named_pieces
+  -- Induction on the later layers: one loop runs the next layer and moves the
+  -- counter on by one, and what is left is the same claim for the rest.
   induction later_layers generalizing earlier_layers state with
   | nil => rfl
   | cons layer rest earlier_claim =>
     have one_loop :
-        ADD_STEP_COUNTER (earlier_layers ++ layer :: rest) (earlier_layers.length, state)
+        ADD_STEP_COUNTER (earlier_layers ++ layer :: rest)
+            (earlier_layers.length, state)
           = ((earlier_layers ++ [layer]).length, layer state) := by
       simp [ADD_STEP_COUNTER]
     have the_rest := earlier_claim (earlier_layers ++ [layer]) (layer state)
@@ -92,8 +95,8 @@ theorem loop_with_a_step_counter_runs_the_later_layers
     show (ADD_STEP_COUNTER (earlier_layers ++ layer :: rest))^[rest.length + 1]
         (earlier_layers.length, state) = _
     rw [Function.iterate_succ_apply, one_loop]
-    show RUN_LOOP (ADD_STEP_COUNTER (earlier_layers ++ layer :: rest)) rest.length
-        ((earlier_layers ++ [layer]).length, layer state) = _
+    show RUN_LOOP (ADD_STEP_COUNTER (earlier_layers ++ layer :: rest))
+        rest.length ((earlier_layers ++ [layer]).length, layer state) = _
     rw [the_rest, List.length_append, List.length_singleton, List.length_cons]
     exact Prod.ext (by show _ + 1 + _ = _ + (_ + 1); omega) rfl
 
@@ -109,8 +112,10 @@ theorem a_stack_is_a_loop_with_a_step_counter
     let stack_output := RUN_LAYERS layers input
     loop_output = (layers.length, stack_output) := by
   unfold_named_pieces
+  -- Start the counter at zero: no layer has run, every layer is a later layer.
   have from_the_start :=
-    loop_with_a_step_counter_runs_the_later_layers ([] : LayerStack State) layers input
+    loop_with_a_step_counter_runs_the_later_layers
+      ([] : LayerStack State) layers input
   simpa using from_the_start
 
 end LoopAndStack
@@ -172,6 +177,7 @@ theorem parabola_is_a_quarter_of_the_tent_plus_a_quarter_of_the_parabola_of_the_
     let folded := APPLY_TENT input
     input * (1 - input) = folded / 4 + folded * (1 - folded) / 4 := by
   unfold_named_pieces
+  -- The tent is a straight line on each side of the fold; check both sides.
   by_cases left_of_the_fold : input ≤ 1 / 2
   · have tent_value : APPLY_TENT input = 2 * input :=
       tent_rises_left_of_the_fold input_is_not_negative left_of_the_fold
@@ -197,19 +203,24 @@ theorem retained_tent_loops_with_weights_one_over_four_to_the_loop_leave_the_par
     input * (1 - input) = readout + last_output * (1 - last_output) / 4 ^ loop_count := by
   unfold_named_pieces
   unfold READ_RETAINED_TENT_LOOPS RUN_LOOP
+  -- Each extra loop folds the leftover parabola once more, and the fold splits
+  -- it into one more term of the sum and a leftover a quarter as large.
   induction loop_count with
   | zero => simp
   | succ earlier_count earlier_claim =>
     have last_output_is_in_the_unit_interval :=
-      tent_layers_keep_the_unit_interval input_is_not_negative input_is_at_most_one earlier_count
+      tent_layers_keep_the_unit_interval
+        input_is_not_negative input_is_at_most_one earlier_count
     have one_more_fold :=
       parabola_is_a_quarter_of_the_tent_plus_a_quarter_of_the_parabola_of_the_tent
         last_output_is_in_the_unit_interval.1
     have next_output :
-        APPLY_TENT^[earlier_count + 1] input = APPLY_TENT (APPLY_TENT^[earlier_count] input) :=
+        APPLY_TENT^[earlier_count + 1] input
+          = APPLY_TENT (APPLY_TENT^[earlier_count] input) :=
       Function.iterate_succ_apply' APPLY_TENT earlier_count input
     rw [Finset.sum_range_succ, earlier_claim, one_more_fold, next_output]
-    have four_power_is_not_zero : (4 : ℝ) ^ earlier_count ≠ 0 := by positivity
+    have four_power_is_not_zero : (4 : ℝ) ^ earlier_count ≠ 0 := by
+      positivity
     field_simp
     ring
 
@@ -227,22 +238,27 @@ theorem retained_tent_loops_fit_the_parabola_within_one_over_four_to_the_loops_p
     let miss := input * (1 - input) - readout
     0 ≤ miss ∧ miss ≤ 1 / 4 ^ (loop_count + 1) := by
   unfold_named_pieces
+  -- The miss is the parabola of the last output over `4 ^ loop_count`; that
+  -- parabola is between 0 and a quarter, which gives both bounds.
   have what_is_left :=
     retained_tent_loops_with_weights_one_over_four_to_the_loop_leave_the_parabola_of_the_last_output
       input_is_not_negative input_is_at_most_one loop_count
   have last_output_is_in_the_unit_interval :=
-    tent_layers_keep_the_unit_interval input_is_not_negative input_is_at_most_one loop_count
+    tent_layers_keep_the_unit_interval
+      input_is_not_negative input_is_at_most_one loop_count
   simp only [RUN_LOOP] at what_is_left
   set last_output := APPLY_TENT^[loop_count] input with last_output_name
   have four_power_is_positive : (0 : ℝ) < 4 ^ loop_count := by positivity
   have parabola_is_not_negative : 0 ≤ last_output * (1 - last_output) :=
     mul_nonneg last_output_is_in_the_unit_interval.1
       (by linarith [last_output_is_in_the_unit_interval.2])
-  have parabola_is_at_most_a_quarter : last_output * (1 - last_output) ≤ 1 / 4 := by
+  have parabola_is_at_most_a_quarter :
+      last_output * (1 - last_output) ≤ 1 / 4 := by
     nlinarith [sq_nonneg (last_output - 1 / 2)]
   have miss_is_the_rest :
       input * (1 - input)
-          - READ_RETAINED_TENT_LOOPS (fun loop => 1 / 4 ^ (loop + 1)) loop_count input
+          - READ_RETAINED_TENT_LOOPS (fun loop => 1 / 4 ^ (loop + 1))
+              loop_count input
         = last_output * (1 - last_output) / 4 ^ loop_count := by
     linarith
   rw [miss_is_the_rest]
@@ -257,6 +273,7 @@ theorem tent_is_the_same_at_mirrored_inputs
     (input_is_not_negative : 0 ≤ input)
     (input_is_at_most_one : input ≤ 1) :
     APPLY_TENT (1 - input) = APPLY_TENT input := by
+  -- Both sides are straight lines in `input`; compare them on each side.
   by_cases left_of_the_fold : input ≤ 1 / 2
   · have here : APPLY_TENT input = 2 * input :=
       tent_rises_left_of_the_fold input_is_not_negative left_of_the_fold
@@ -267,7 +284,8 @@ theorem tent_is_the_same_at_mirrored_inputs
   · have here : APPLY_TENT input = 2 - 2 * input :=
       tent_falls_right_of_the_fold (le_of_lt (not_le.mp left_of_the_fold))
     have mirrored : APPLY_TENT (1 - input) = 2 * (1 - input) :=
-      tent_rises_left_of_the_fold (by linarith) (by linarith [not_le.mp left_of_the_fold])
+      tent_rises_left_of_the_fold (by linarith)
+        (by linarith [not_le.mp left_of_the_fold])
     rw [here, mirrored]
     ring
 
@@ -281,8 +299,10 @@ theorem every_tent_loop_output_is_the_same_at_mirrored_inputs
     RUN_LOOP APPLY_TENT (loops_after_the_first + 1) (1 - input)
       = RUN_LOOP APPLY_TENT (loops_after_the_first + 1) input := by
   unfold RUN_LOOP
+  -- The first loop already sends `input` and `1 - input` to the same place.
   rw [Function.iterate_succ_apply, Function.iterate_succ_apply,
-    tent_is_the_same_at_mirrored_inputs input_is_not_negative input_is_at_most_one]
+    tent_is_the_same_at_mirrored_inputs
+      input_is_not_negative input_is_at_most_one]
 
 /-- Whatever the weights, the readout of the retained tent loops is the same
 at `x` and at `1 - x`. -/
@@ -295,9 +315,10 @@ theorem readout_of_retained_tent_loops_is_the_same_at_mirrored_inputs
     READ_RETAINED_TENT_LOOPS weights loop_count (1 - input)
       = READ_RETAINED_TENT_LOOPS weights loop_count input := by
   unfold READ_RETAINED_TENT_LOOPS
+  -- Every term of the sum is the same at the two inputs.
   refine Finset.sum_congr rfl fun loop _ => ?_
-  rw [every_tent_loop_output_is_the_same_at_mirrored_inputs input_is_not_negative
-    input_is_at_most_one loop]
+  rw [every_tent_loop_output_is_the_same_at_mirrored_inputs
+    input_is_not_negative input_is_at_most_one loop]
 
 /-- **The retained tent loops are not a full series of waves: they miss a
 target by half its mirror gap.** Whatever the weights and the offset, at `x` or
@@ -319,19 +340,28 @@ theorem readout_of_retained_tent_loops_misses_a_target_by_half_its_mirror_gap
     mirror_gap / 2 ≤ max miss_here miss_at_the_mirror := by
   unfold_named_pieces
   show |target input - target (1 - input)| / 2
-    ≤ max |offset + READ_RETAINED_TENT_LOOPS weights loop_count input - target input|
-        |offset + READ_RETAINED_TENT_LOOPS weights loop_count (1 - input) - target (1 - input)|
-  rw [readout_of_retained_tent_loops_is_the_same_at_mirrored_inputs weights loop_count
-    input_is_not_negative input_is_at_most_one]
-  generalize offset + READ_RETAINED_TENT_LOOPS weights loop_count input = readout_value
+    ≤ max
+        |offset + READ_RETAINED_TENT_LOOPS weights loop_count input
+          - target input|
+        |offset + READ_RETAINED_TENT_LOOPS weights loop_count (1 - input)
+          - target (1 - input)|
+  -- The readout is one number at both inputs. The two misses then add up to at
+  -- least the gap between the targets, so the larger one is at least half.
+  rw [readout_of_retained_tent_loops_is_the_same_at_mirrored_inputs weights
+    loop_count input_is_not_negative input_is_at_most_one]
+  generalize offset + READ_RETAINED_TENT_LOOPS weights loop_count input
+    = readout_value
   have gap_splits :
       |target input - target (1 - input)|
-        ≤ |readout_value - target input| + |readout_value - target (1 - input)| := by
+        ≤ |readout_value - target input|
+          + |readout_value - target (1 - input)| := by
     calc |target input - target (1 - input)|
-        = |(readout_value - target (1 - input)) - (readout_value - target input)| := by
+        = |(readout_value - target (1 - input))
+            - (readout_value - target input)| := by
           congr 1
           ring
-      _ ≤ |readout_value - target (1 - input)| + |readout_value - target input| :=
+      _ ≤ |readout_value - target (1 - input)|
+            + |readout_value - target input| :=
           abs_sub _ _
       _ = _ := add_comm _ _
   have first_is_at_most := le_max_left |readout_value - target input|
@@ -357,6 +387,7 @@ theorem scaling_the_retained_outputs_does_not_change_what_a_readout_can_reach
       = READ_RETAINED_TENT_LOOPS weights loop_count input := by
   unfold_named_pieces
   unfold READ_RETAINED_TENT_LOOPS
+  -- Term by term the scale cancels against the divided weight.
   refine Finset.sum_congr rfl fun loop _ => ?_
   have scale_is_not_zero := no_scale_is_zero loop
   field_simp
@@ -386,18 +417,22 @@ theorem each_loop_multiplies_the_distance_to_the_answer_by_the_shrink_factor
     let state_after_loops := RUN_LOOP layer loop_count start
     dist state_after_loops answer ≤ shrink_factor ^ loop_count * dist start answer := by
   unfold_named_pieces
+  -- One more loop applies the layer once to the earlier state. The layer
+  -- leaves the answer alone, so that step shrinks the distance by the factor.
   induction loop_count with
   | zero => simp [RUN_LOOP]
   | succ earlier_count earlier_claim =>
     have one_more_loop :
-        RUN_LOOP layer (earlier_count + 1) start = layer (RUN_LOOP layer earlier_count start) :=
+        RUN_LOOP layer (earlier_count + 1) start
+          = layer (RUN_LOOP layer earlier_count start) :=
       Function.iterate_succ_apply' layer earlier_count start
     calc dist (RUN_LOOP layer (earlier_count + 1) start) answer
         = dist (layer (RUN_LOOP layer earlier_count start)) (layer answer) := by
           rw [one_more_loop, layer_keeps_the_answer]
       _ ≤ shrink_factor * dist (RUN_LOOP layer earlier_count start) answer :=
           layer_shrinks _ _
-      _ ≤ shrink_factor * (shrink_factor ^ earlier_count * dist start answer) :=
+      _ ≤ shrink_factor
+            * (shrink_factor ^ earlier_count * dist start answer) :=
           mul_le_mul_of_nonneg_left earlier_claim shrink_factor_is_not_negative
       _ = shrink_factor ^ (earlier_count + 1) * dist start answer := by ring
 
@@ -417,8 +452,11 @@ theorem last_step_bounds_the_distance_to_the_answer
     let still_to_go := dist state answer
     still_to_go ≤ last_step / (1 - shrink_factor) := by
   unfold_named_pieces
+  -- Go to the answer by way of the next state. The second leg is at most the
+  -- shrink factor times the whole distance, so the whole distance is boxed in.
   have through_the_next_state :
-      dist state answer ≤ dist state (layer state) + dist (layer state) answer :=
+      dist state answer
+        ≤ dist state (layer state) + dist (layer state) answer :=
     dist_triangle _ _ _
   have next_state_is_closer :
       dist (layer state) answer ≤ shrink_factor * dist state answer := by
@@ -456,17 +494,22 @@ theorem looped_answer_slope_is_at_most_input_slope_over_one_minus_shrink_factor
     let answer_slope := input_slope / (1 - shrink_factor)
     dist (answer input) (answer other_input) ≤ answer_slope * dist input other_input := by
   unfold_named_pieces
+  -- Go from one answer to the other in two legs: change the input with the
+  -- state held, then change the state with the input held.
   have through_the_mixed_state :
       dist (layer input (answer input)) (layer other_input (answer other_input))
         ≤ dist (layer input (answer input)) (layer other_input (answer input))
-          + dist (layer other_input (answer input)) (layer other_input (answer other_input)) :=
+          + dist (layer other_input (answer input))
+              (layer other_input (answer other_input)) :=
     dist_triangle _ _ _
   have input_part := layer_follows_the_input input other_input (answer input)
-  have state_part := layer_shrinks other_input (answer input) (answer other_input)
+  have state_part :=
+    layer_shrinks other_input (answer input) (answer other_input)
   -- The layer leaves both answers alone, so the left side is the distance between the answers.
   have answers_apart :
       dist (answer input) (answer other_input)
-        = dist (layer input (answer input)) (layer other_input (answer other_input)) := by
+        = dist (layer input (answer input))
+            (layer other_input (answer other_input)) := by
     rw [layer_keeps_the_answer input, layer_keeps_the_answer other_input]
   rw [div_mul_eq_mul_div, le_div_iff₀ (by linarith)]
   linarith
@@ -487,8 +530,11 @@ theorem mixing_the_input_back_in_makes_a_shrinking_loop
     let layer : Layer Space := fun tokens => (1 - mix) • input + mix • average tokens
     dist (layer state) (layer other) ≤ mix * dist state other := by
   unfold_named_pieces
+  -- The input part is the same for both states and drops out; what is left is
+  -- `mix` times the distance between the two averages.
   rw [dist_add_left, dist_smul₀, Real.norm_of_nonneg mix_is_not_negative]
-  exact mul_le_mul_of_nonneg_left (average_never_spreads state other) mix_is_not_negative
+  exact mul_le_mul_of_nonneg_left
+    (average_never_spreads state other) mix_is_not_negative
 
 end InputFedIn
 

@@ -92,22 +92,27 @@ theorem uncorrelated_label_noise_has_the_same_variance_along_every_direction
   have square_is_a_sum_over_pairs :
       (fun outcome => (∑ point, direction point * noise outcome point) ^ 2)
         = fun outcome => ∑ point, ∑ other,
-            (direction point * direction other) * (noise outcome point * noise outcome other) := by
+            (direction point * direction other)
+              * (noise outcome point * noise outcome other) := by
     funext outcome
     rw [pow_two, Finset.sum_mul_sum]
-    refine Finset.sum_congr rfl fun point _ => Finset.sum_congr rfl fun other _ => ?_
+    refine Finset.sum_congr rfl fun point _ =>
+      Finset.sum_congr rfl fun other _ => ?_
     ring
   rw [square_is_a_sum_over_pairs]
   -- Average pair by pair: only a label with itself is left.
   rw [integral_finsetSum _ fun point _ =>
-    integrable_finsetSum _ fun other _ => (products_have_mean point other).const_mul _]
+    integrable_finsetSum _ fun other _ =>
+      (products_have_mean point other).const_mul _]
   have one_row : ∀ point,
       ∫ outcome, ∑ other,
-          (direction point * direction other) * (noise outcome point * noise outcome other)
+          (direction point * direction other)
+            * (noise outcome point * noise outcome other)
           ∂noise_distribution
         = noise_variance * direction point ^ 2 := by
     intro point
-    rw [integral_finsetSum _ fun other _ => (products_have_mean point other).const_mul _]
+    rw [integral_finsetSum _ fun other _ =>
+      (products_have_mean point other).const_mul _]
     simp only [integral_const_mul, noise_is_uncorrelated]
     simp [pow_two, mul_comm]
   simp only [one_row, Finset.mul_sum]
@@ -144,16 +149,20 @@ theorem expected_test_error_is_the_clean_error_plus_noise_variance_times_amplifi
         ∂noise_distribution
     expected_error = clean_error + noise_variance * amplification := by
   unfold_named_pieces
+  -- The error is the clean miss plus the recorded noise, squared. The noise
+  -- averages to zero, so the cross term vanishes and the mean squares add.
   have error_is_clean_miss_plus_recorded_noise :
-      (fun outcome => (inner ℝ influence (clean_labels + noise outcome) - truth) ^ 2)
+      (fun outcome =>
+          (inner ℝ influence (clean_labels + noise outcome) - truth) ^ 2)
         = fun outcome =>
-            ((inner ℝ influence clean_labels - truth) + inner ℝ influence (noise outcome)) ^ 2 := by
+            ((inner ℝ influence clean_labels - truth)
+              + inner ℝ influence (noise outcome)) ^ 2 := by
     funext outcome
     rw [inner_add_right]
     ring
   rw [error_is_clean_miss_plus_recorded_noise,
-    bias_variance noise_distribution recorded_noise_has_mean recorded_noise_sq_has_mean
-      recorded_noise_mean_zero,
+    bias_variance noise_distribution recorded_noise_has_mean
+      recorded_noise_sq_has_mean recorded_noise_mean_zero,
     recorded_noise_mean_square]
 
 end Split
@@ -170,6 +179,7 @@ theorem gap_to_the_noise_free_curve_is_noise_variance_times_amplification
     let gap := expected_error - clean_error
     gap = noise_variance * amplification := by
   unfold_named_pieces
+  -- The gap is the noise term, moved to the other side.
   linarith
 
 /-- **Reading 1: the height says how much noise.** The noise variance is the
@@ -182,6 +192,7 @@ theorem noise_variance_is_the_gap_over_the_amplification
     let gap := expected_error - clean_error
     noise_variance = gap / amplification := by
   unfold_named_pieces
+  -- Multiply out the division; what is left is the split.
   rw [eq_div_iff amplification_is_positive.ne']
   linarith
 
@@ -214,11 +225,14 @@ theorem amplification_is_at_least_use_squared_over_strength
     let amplification := ‖influence‖ ^ 2
     use ^ 2 ≤ amplification * strength := by
   unfold_named_pieces
+  -- The use is the fit's reading of the labels, and Cauchy-Schwarz bounds
+  -- that reading by the influence length times the label length.
   have use_is_read_off_the_labels :
       inner ℝ features direction = inner ℝ influence (predict direction) :=
     (exact_on_the_models_own_labels direction).symm
   have cauchy_schwarz :
-      |inner ℝ influence (predict direction)| ≤ ‖influence‖ * ‖predict direction‖ :=
+      |inner ℝ influence (predict direction)|
+        ≤ ‖influence‖ * ‖predict direction‖ :=
     abs_real_inner_le_norm _ _
   calc inner ℝ features direction ^ 2
       = |inner ℝ influence (predict direction)| ^ 2 := by
@@ -245,29 +259,39 @@ theorem amplification_is_at_most_feature_length_squared_over_kernel_floor
     let amplification := ‖influence‖ ^ 2
     kernel_floor * amplification ≤ ‖features‖ ^ 2 := by
   unfold_named_pieces
+  -- Pull the influence back to weight space. Its squared length is the
+  -- kernel's value on the influence, and that is at most the features' squared
+  -- length, because the overlap of the features with it is at most the product
+  -- of their lengths.
   set pulled_back := adjoint predict influence with pulled_back_def
   -- The kernel's value on the influence is the squared length of the pulled-back vector.
   have kernel_value_is_squared_length :
       inner ℝ (predict pulled_back) influence = ‖pulled_back‖ ^ 2 := by
-    rw [← adjoint_inner_right predict pulled_back influence, ← pulled_back_def,
-      real_inner_self_eq_norm_sq]
+    rw [← adjoint_inner_right predict pulled_back influence,
+      ← pulled_back_def, real_inner_self_eq_norm_sq]
   -- It is also the overlap of the features with the pulled-back vector.
   have kernel_value_is_an_overlap :
-      inner ℝ (predict pulled_back) influence = inner ℝ features pulled_back := by
-    rw [influence_solves_the_kernel_equation, ← adjoint_inner_right predict features influence]
-  have overlap_is_small : inner ℝ features pulled_back ≤ ‖features‖ * ‖pulled_back‖ :=
+      inner ℝ (predict pulled_back) influence
+        = inner ℝ features pulled_back := by
+    rw [influence_solves_the_kernel_equation,
+      ← adjoint_inner_right predict features influence]
+  have overlap_is_small :
+      inner ℝ features pulled_back ≤ ‖features‖ * ‖pulled_back‖ :=
     real_inner_le_norm _ _
   have pulled_back_is_short : ‖pulled_back‖ ^ 2 ≤ ‖features‖ ^ 2 := by
     rcases eq_or_lt_of_le (norm_nonneg pulled_back) with zero | positive
     · rw [← zero, zero_pow two_ne_zero]
       exact sq_nonneg _
     · have shorter : ‖pulled_back‖ ≤ ‖features‖ := by
-        have times_length : ‖pulled_back‖ * ‖pulled_back‖ ≤ ‖features‖ * ‖pulled_back‖ := by
-          nlinarith [kernel_value_is_squared_length, kernel_value_is_an_overlap, overlap_is_small]
+        have times_length :
+            ‖pulled_back‖ * ‖pulled_back‖ ≤ ‖features‖ * ‖pulled_back‖ := by
+          nlinarith [kernel_value_is_squared_length,
+            kernel_value_is_an_overlap, overlap_is_small]
         exact le_of_mul_le_mul_right times_length positive
       exact pow_le_pow_left₀ (norm_nonneg _) shorter 2
   calc kernel_floor * ‖influence‖ ^ 2
-      ≤ inner ℝ (predict (adjoint predict influence)) influence := kernel_above_floor influence
+      ≤ inner ℝ (predict (adjoint predict influence)) influence :=
+        kernel_above_floor influence
     _ = ‖pulled_back‖ ^ 2 := kernel_value_is_squared_length
     _ ≤ ‖features‖ ^ 2 := pulled_back_is_short
 
@@ -293,11 +317,16 @@ theorem noise_part_is_at_most_noise_variance_times_feature_length_squared_over_k
     let noise_part := noise_variance * ‖influence‖ ^ 2
     noise_part ≤ noise_variance * (‖features‖ ^ 2 / kernel_floor) := by
   unfold_named_pieces
-  have amplification_is_small : ‖influence‖ ^ 2 ≤ ‖features‖ ^ 2 / kernel_floor := by
+  -- Bound the amplification by the second-descent theorem, then scale it by
+  -- the noise variance.
+  have amplification_is_small :
+      ‖influence‖ ^ 2 ≤ ‖features‖ ^ 2 / kernel_floor := by
     rw [le_div_iff₀ kernel_floor_pos, mul_comm]
-    exact amplification_is_at_most_feature_length_squared_over_kernel_floor predict influence
-      features influence_solves_the_kernel_equation kernel_above_floor
-  exact mul_le_mul_of_nonneg_left amplification_is_small noise_variance_is_not_negative
+    exact amplification_is_at_most_feature_length_squared_over_kernel_floor
+      predict influence features influence_solves_the_kernel_equation
+      kernel_above_floor
+  exact mul_le_mul_of_nonneg_left
+    amplification_is_small noise_variance_is_not_negative
 
 end PeakAndDescent
 
