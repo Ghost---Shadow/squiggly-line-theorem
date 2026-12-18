@@ -4,7 +4,8 @@
 [the proposal](../../proposals/proposal-20261215.md#noise-and-the-double-descent-curve).
 **Experiments:** [`denoising_double_descent.ipynb`](../../../experiments/connections/denoising_double_descent.ipynb).
 
-> The peak of the double descent curve says that there is noise in the labels, and roughly how much.
+> The peak of the double descent curve says that there is noise in the labels and, when the
+> amplification is known, roughly how much.
 > It does not say which labels are wrong. For that, look at the models on either side of the peak.
 
 This page builds on [double descent, as the travel peak](double-descent.md). The words *travel*,
@@ -98,7 +99,9 @@ do not point at the wrong label. The two other models do:
   the average of the values a little to the left and right.
 
 Neither needs a model to be trained again: each point takes a few predictions. 2 of 20 labels were
-shifted, 2 points were flagged, over 2000 datasets. Chance is 10% (**measured**):
+shifted, 2 points were flagged, over 2000 datasets. The other 18 labels are exactly on the true curve
+here, unlike in sections 1 and 2; with noise on every label as well the scores catch fewer
+([review of 18 Dec 2026](../review-2026-12-18.md)). Chance is 10% (**measured**):
 
 | score | share of wrong labels caught, shift 0.4 | shift 1.0 |
 |---|---|---|
@@ -197,6 +200,11 @@ the time.
 
 We had predicted that the left model's miss would flag the hard sample at least 30% of the time. It
 **failed**: 4%. So this bump is not very hard for these models, and harder cases are **open**.
+The second prediction, that harm with the right model flags the wrong label more and the hard
+sample less than the left miss does, held for the wrong label in all three settings (0.85, 0.73
+and 0.69 against 0.68) and for the hard sample only with 1000 clean held-out points (0.01 against
+0.04; with 40 held-out points both are 0.04). The third, that harm with the middle model separates
+them worse than with the right model, held (0.58 against 0.85) (**measured**).
 
 So flag, then test the harm, then ask.
 
@@ -242,16 +250,18 @@ check is simulated by putting the true value back):
 
 ## Summary
 
-- The peak says there is noise: its height is the noise times an amplification set by the inputs.
+- The peak says there is noise: its height is the noise times an amplification set by the inputs,
+  plus a part that is there even without noise (section 2).
 - The left and right models point at suspicious labels. The middle one does not.
 - A suspicious label may be wrong or only hard, so it has to be checked.
 - How the three models together could separate the two is open.
 
 ## What is not shown
 
-- Nothing on this page is in Lean. The peak's link to the weakest strength is
-  ([`DoubleDescentShape.lean`](../../../lean/SquigglyLine/Networks/DoubleDescentShape.lean)); the
-  amplification formula, the scores and the recipe are not (**open**).
+- Nothing on this page is in Lean. That the weakest strength is smallest at the threshold is proved
+  ([`DoubleDescentShape.lean`](../../../lean/SquigglyLine/Networks/DoubleDescentShape.lean)); that
+  the test error peaks there is measured. The amplification formula, the scores and the recipe are
+  not in Lean (**open**).
 - Only one toy curve of one input, with waves, was tried. The left model does well here partly because
   9 parameters can follow this target; on data it cannot follow, hard points would be flagged along with
   noisy ones (**open**).

@@ -313,8 +313,8 @@ pattern.
 | exchange rate `√s` | output change per unit of weight step (chapter 9's name) | [y]/[w] |
 | price | `1 / √s` | [w]/[y] |
 | travel | `r × price` | [y] · [w]/[y] = [w] |
-| the most [stubborn](#stubbornness-order-and-steadfastness-order) pattern | the `u` with the least `s` | none (it is a pattern) |
-| its strength, the weakest strength | the least `s` | ([y]/[w])² |
+| the most [stubborn](#stubbornness-order-and-steadfastness-order) pattern | the `u` with the least `s`, among the patterns the weights can move at all | none (it is a pattern) |
+| its strength, the weakest strength | the least `s` among those | ([y]/[w])² |
 | a point's [steadfastness](#stubbornness-order-and-steadfastness-order), smaller is steadier | `K[i, i]` | ([y]/[w])² |
 | most an output moves under a weight step of length `d` | `√s × d` along a pattern, `√K[i, i] × d` at a point | [y]/[w] · [w] = [y] |
 
@@ -393,7 +393,10 @@ resist? Let the weights move by a length `d`, in any direction.
   1.01 at input 0.1: the first point is slightly more steadfast.
 
 (Both bounds are the Cauchy-Schwarz inequality, and some weight change reaches
-each of them. They are not stated in the Lean.)
+each of them. The bound at a point is proved in Lean as
+`output_moves_at_most_length_times_distance`, with the point's row of `A` as the
+feature vector. The bound along a pattern is the same inequality and is not
+stated in that form in the Lean.)
 
 These are ceilings over every possible weight change. What one particular new
 task does to point `i` depends on how alike the features find point `i` and the

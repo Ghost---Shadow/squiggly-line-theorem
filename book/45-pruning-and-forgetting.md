@@ -230,7 +230,9 @@ largest the **steadfastness order**
 ([preliminaries](preliminaries.md#stubbornness-order-and-steadfastness-order)).
 The patterns that are slowest to learn are the ones later training can disturb
 least. These are ceilings over every weight change, by the Cauchy-Schwarz
-inequality; they are not stated in the Lean.
+inequality. The one at a point is proved in Lean
+(`output_moves_at_most_length_times_distance`); the one along a pattern is not
+stated in that form.
 
 ## How this meets the squiggly line
 

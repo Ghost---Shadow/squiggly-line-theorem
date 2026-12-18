@@ -73,8 +73,9 @@ the kernel. This book calls the list from smallest to largest the
 **steadfastness order**: of patterns by `s`, of points by `K[i, i]`
 ([preliminaries](../../../preliminaries.md#stubbornness-order-and-steadfastness-order)).
 For patterns it is the stubbornness order again: what is hardest to learn is
-hardest to disturb. (Both bounds are the Cauchy-Schwarz inequality; they are
-not stated in the Lean.)
+hardest to disturb. (Both bounds are the Cauchy-Schwarz inequality. The one at a
+point is proved in Lean as `output_moves_at_most_length_times_distance`; the one
+along a pattern is not stated in that form.)
 
 It is a ceiling over every weight change. What one new task actually does goes
 through the cross kernel, as above.

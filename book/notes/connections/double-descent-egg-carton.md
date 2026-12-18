@@ -50,7 +50,7 @@ Below the peak the three scalings agree, because scaling a feature does not chan
 
 **Is it worth going past the peak? Not here.** The 25-parameter model has error 0.087, and no model past the
 peak gets below 0.099. A later run with up to a million parameters (below) did not get below
-it either.
+0.087 either: its best is 0.095, a median over 10 data sets.
 
 ## The code
 

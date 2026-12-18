@@ -100,7 +100,8 @@ claim turns out false in general ends as a conditional statement with a countere
 
 ### A post-merge review
 
-- [ ] Check everything committed after `bc03092` up to the next Fable commit for factual mistakes (45 commits, 71 files, about 2,950 lines on 18 Dec 2026): the notes, the three new notebooks rerun, the numbers in the text against the notebook outputs. Findings in one page; fixes as separate commits
+- [x] Check everything committed after `bc03092` up to the next Fable commit for factual mistakes (46 commits, 71 files, about 2,950 lines on 18 Dec 2026): the notes, the three new notebooks rerun, the numbers in the text against the notebook outputs. No false theorem and no wrong number; nine corrections, five things noted (`book/notes/review-2026-12-18.md`)
+- [ ] From the review: put the catch rates with noise on every label into `denoising_double_descent.ipynb` (a scratch check gave about 26% and 59% against the page's 49% and 68%), and commit a prediction file before the run from now on
 
 ### Noise and the double descent curve
 

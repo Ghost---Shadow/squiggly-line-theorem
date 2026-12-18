@@ -95,7 +95,8 @@ def hidden(x):
 ```
 
 There is no frequency to scale. A weight here is a change of slope, so small weights mean little bending.
-The curve has no corners, and it swings widely between noisy points.
+The corners are too close together to see (the thresholds are 1/256 apart), and the curve swings
+widely between noisy points.
 
 ## The numbers
 
