@@ -43,7 +43,7 @@ chapter lacks any of the four is also an item.
 <!-- burndown:start -->
 ![Burn-down chart: items still to do against the date, with the straight line to zero](book/notes/burndown.svg)
 
-**ETA 2027-02-16.** 345.0 items are left. The pace so far is 40 items per working day (280 items ticked on 7 working days), and the project is worked on 1 day a week, so that is 8.6 more working days. That is a short history, and the items are not of equal size, so treat it as a guess, not a promise. 6 more items were ticked in overtime, outside the working day. They lower the items left and are not counted in the pace. As of 2026-12-18. The blue line is read from git (every commit that changed this list); the dashed line is the straight line to zero at that pace. When items are added to the list the blue line goes up; such a step is not counted in the pace.
+**ETA 2027-02-23.** 386.0 items are left. The pace so far is 40 items per working day (280 items ticked on 7 working days), and the project is worked on 1 day a week, so that is 9.7 more working days. That is a short history, and the items are not of equal size, so treat it as a guess, not a promise. 6 more items were ticked in overtime, outside the working day. They lower the items left and are not counted in the pace. As of 2026-12-18. The blue line is read from git (every commit that changed this list); the dashed line is the straight line to zero at that pace. When items are added to the list the blue line goes up; such a step is not counted in the pace.
 <!-- burndown:end -->
 
 ## First priority since 2 Dec 2026: the egg carton model
@@ -144,6 +144,60 @@ claim turns out false in general ends as a conditional statement with a countere
 - [ ] The sources checked: universal transformers (Dehghani et al. 2018), looped transformers (Giannou et al. 2023; Yang et al. 2023), deep equilibrium models (Bai et al. 2019)
 - [ ] Test-time compute: one page on its three forms here (more loops, more samples averaged, more steps before an answer as in the amplification page), each with what is proved
 - [ ] Notebook: a looped tent layer and a looped attention layer, error against loops at test time, prediction first
+
+## Polish the pages the README links (asked 18 Dec 2026)
+
+Added on 18 Dec 2026 at the author's word ("This week, after the immediate ask of
+book/proposals/proposal-20261215.md is done, dont continue with the progress.md rather lets get these
+documents polished instead in the same quality as book/notes/networks/double-descent.md"). "These
+documents" are the pages linked from the paragraph "What it connects to" of `README.md`. **Until the
+author says otherwise, the sections below this one wait.** A page is done when it has the layout of
+the double-descent note (how to read the page, prerequisites, markers, numbered sections, each
+theorem with its statement in plain words and in Lean, the idea of the proof, a picture and a key
+takeaway, then "Key takeaways" and "What is not shown"), its claims are still checked by
+`scripts/check_docs_lean.py`, and a second reader has compared it with the Lean sources.
+
+- [ ] `book/notes/supporting/new-inputs/lottery-ticket.md` (lottery tickets)
+- [ ] `book/notes/supporting/new-inputs/dimpled-manifold.md` (adversarial examples and the dimpled manifold)
+- [ ] `book/notes/supporting/new-inputs/benign-overfitting.md` (benign overfitting)
+- [ ] `book/notes/supporting/training/spectral-bias.md` (spectral bias, early stopping and grokking)
+- [ ] `book/notes/supporting/training/edge-of-stability.md` (the edge of stability)
+- [ ] `book/notes/supporting/training/flat-minima.md` (flat minima)
+- [ ] `book/notes/supporting/new-inputs/forgetting.md` (catastrophic forgetting)
+- [ ] `book/notes/supporting/network-shape/mode-connectivity.md` (mode connectivity)
+- [ ] `book/notes/supporting/network-shape/neural-collapse.md` (neural collapse)
+- [ ] `book/notes/supporting/network-shape/information-bottleneck.md` (the information bottleneck)
+- [ ] `book/notes/supporting/new-inputs/same-kernel.md` (the platonic representation hypothesis)
+- [ ] `book/notes/supporting/network-shape/depth-separation.md` (depth separation)
+- [ ] `book/notes/supporting/network-shape/universal-approximation.md` (universal approximation)
+- [ ] `book/notes/supporting/network-shape/vanishing-gradients.md` (vanishing and exploding gradients)
+- [ ] `book/notes/supporting/network-shape/skip-and-norm.md` (skip connections and normalisation)
+- [ ] `book/notes/supporting/training/weight-decay.md` (weight decay)
+- [ ] `book/notes/supporting/new-inputs/bias-variance.md` (bias and variance)
+- [ ] `book/notes/supporting/training/batch-size.md` (the linear scaling rule for batch size)
+- [ ] `book/notes/supporting/network-shape/capacity.md` (storage capacity)
+- [ ] `book/notes/supporting/network-shape/code-length.md` (compression and code length)
+- [ ] `book/notes/supporting/training/compute-budget.md` (the Chinchilla scaling rule)
+- [ ] `book/notes/supporting/training/cross-entropy.md` (softmax and cross-entropy)
+- [ ] `book/notes/supporting/training/gan-game.md` (the GAN game)
+- [ ] `book/notes/supporting/training/dropout.md` (dropout)
+- [ ] `book/notes/supporting/network-shape/attention.md` (attention and in-context learning)
+- [ ] `book/notes/supporting/network-shape/signed-distance.md` (signed distance functions)
+- [ ] `book/notes/networks/kernel-trick.md` (the kernel trick)
+- [ ] `book/notes/networks/fourier-lift.md` (Fourier features and position signals)
+- [ ] `book/notes/networks/position-embeddings.md` (position embeddings)
+- [ ] `book/notes/supporting/network-shape/convolution.md` (convolution)
+- [ ] `book/notes/supporting/new-inputs/neighbours.md` (nearest neighbours, k-means and contrastive learning)
+- [ ] `book/notes/supporting/new-inputs/mixing.md` (graph networks, diffusion schedules and guidance)
+- [ ] `book/notes/supporting/new-inputs/counting.md` (why image models miscount)
+- [ ] `book/notes/networks/radial-basis.md` (radial basis functions)
+- [ ] `book/notes/supporting/training/perceptron.md` (the perceptron, XOR and no free lunch)
+- [ ] `book/notes/supporting/network-shape/network-slope.md` (adversarial examples and temperature)
+- [ ] `book/notes/supporting/new-inputs/averaging.md` (ensembles and diffusion)
+- [ ] `book/notes/supporting/training/symmetry.md` (normalisation)
+- [ ] `book/notes/supporting/training/step-rules.md` (Adam, clipping and low-rank training)
+- [ ] `book/notes/supporting/network-shape/gain.md` (He initialisation)
+- [ ] The looped transformer page, once it exists, with a link in that paragraph of `README.md` (the author, 18 Dec 2026: "A link to looped transformer PDF should go in")
 
 ## The proposal of 8 Dec 2026
 
