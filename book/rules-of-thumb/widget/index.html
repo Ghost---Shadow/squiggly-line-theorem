@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The formulas of the checklist, with sliders</title>
+<script type="importmap">
+{ "imports": { "three": "./vendor/three.module.js" } }
+</script>
+<style>
+  :root {
+    color-scheme: light dark;
+    --bg: #fbfaf7;
+    --panel: #ffffff;
+    --text: #1d2127;
+    --muted: #596270;
+    --line: #d9d6cd;
+    --link: #0173b2;
+    --scene-bg: #f3f1ea;
+    --scene-text: #1d2127;
+    --scene-grid: #8b8f96;
+    --stable: #0173b2;
+    --warn: #d55e00;
+    --now: #de8f05;
+    --lowest: #029e73;
+    --other: #cc78bc;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #14171c;
+      --panel: #1c2027;
+      --text: #e6e8ea;
+      --muted: #a4abb4;
+      --line: #343a45;
+      --link: #5eb1e6;
+      --scene-bg: #0f1216;
+      --scene-text: #e6e8ea;
+      --scene-grid: #9aa1ab;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  a { color: var(--link); }
+  header, main { max-width: 1280px; margin: 0 auto; padding: 0 16px; }
+  header { padding-top: 16px; }
+  h1 { font-size: 1.5rem; margin: 0 0 4px; }
+  h2 { font-size: 1.05rem; margin: 0 0 8px; }
+  h3 { font-size: .95rem; margin: 14px 0 6px; color: var(--muted); font-weight: 600; }
+  p { margin: 4px 0; }
+  .muted { color: var(--muted); }
+  .small { font-size: .85rem; }
+  main {
+    display: grid; grid-template-columns: minmax(300px, 360px) minmax(0, 1fr);
+    gap: 16px; padding-bottom: 32px; align-items: start; margin-top: 12px;
+  }
+  .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; }
+  .right > .panel + .panel { margin-top: 16px; }
+  .presets { display: flex; flex-wrap: wrap; gap: 6px; }
+  button {
+    font: inherit; color: var(--text); background: var(--bg); border: 1px solid var(--line);
+    border-radius: 6px; padding: 4px 10px; cursor: pointer;
+  }
+  button:hover { border-color: var(--link); }
+  button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid var(--link); outline-offset: 1px; }
+  .control { display: grid; grid-template-columns: 1fr 96px; gap: 2px 8px; margin: 8px 0; align-items: center; }
+  .control label { grid-column: 1 / 2; font-weight: 500; }
+  .control input[type=number] { grid-column: 2 / 3; grid-row: 1 / 2; width: 100%; }
+  .control input[type=range] { grid-column: 1 / 3; width: 100%; margin: 0; }
+  .control .hint { grid-column: 1 / 3; color: var(--muted); font-size: .8rem; }
+  input[type=number], select {
+    font: inherit; color: var(--text); background: var(--bg);
+    border: 1px solid var(--line); border-radius: 4px; padding: 2px 6px;
+  }
+  #scene { width: 100%; height: min(72vh, 640px); min-height: 340px; background: var(--scene-bg); border-radius: 6px; position: relative; overflow: hidden; }
+  #scene canvas { display: block; width: 100%; height: 100%; }
+  #scene .corner { position: absolute; right: 8px; top: 8px; }
+  .legend { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 8px 0 0; padding: 0; list-style: none; font-size: .88rem; }
+  .legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+  .legend i.ball { border-radius: 50%; }
+  .legend i.plate { height: 4px; vertical-align: 3px; background: var(--scene-text); }
+  table { border-collapse: collapse; width: 100%; font-size: .92rem; }
+  th, td { text-align: left; padding: 4px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-weight: 600; color: var(--muted); font-size: .8rem; }
+  td.num { font-variant-numeric: tabular-nums; }
+  td.rule a { margin-right: 6px; white-space: nowrap; }
+  .updating { opacity: .55; }
+  .bad { color: var(--warn); font-weight: 600; }
+  details summary { cursor: pointer; color: var(--muted); font-size: .82rem; }
+  details .list { font-variant-numeric: tabular-nums; font-size: .82rem; display: flex; flex-wrap: wrap; gap: 2px 12px; margin-top: 2px; }
+  .notice { border-left: 4px solid var(--warn); padding: 4px 10px; margin: 0 0 8px; background: var(--bg); }
+  .factor-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 8px 0; }
+  .factor-row label { display: block; font-size: .85rem; color: var(--muted); }
+  .factor-row input { width: 100%; }
+  .factor-row input.filled { border-style: dashed; }
+  @media (max-width: 860px) {
+    main { grid-template-columns: minmax(0, 1fr); }
+    .right { display: contents; }
+    #picture-panel { order: 1; }
+    #controls { order: 2; }
+    .right > .panel + .panel { margin-top: 0; }
+    main > .panel, .right > .panel { margin-bottom: 0; }
+    .right > .panel:nth-child(2) { order: 3; }
+    .right > .panel:nth-child(3) { order: 4; }
+    #scene { height: 56vh; min-height: 300px; }
+    .factor-row { grid-template-columns: minmax(0, 1fr); }
+    th:nth-child(3), td.rule { white-space: normal; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>The formulas of the checklist, with sliders</h1>
+  <p>Set the settings of a training run with the sliders. The read-out gives every derived setting, with the rule it comes from.</p>
+  <p>The bars show how much of each pattern has been learned; the surface shows the expected error over step count and weight decay.</p>
+  <p class="small muted"><a href="../formulas.md">The formulas behind this page</a> · <a href="../README.md">the checklist of rules</a></p>
+</header>
+<main>
+  <section class="panel" id="controls" aria-label="Settings">
+    <h2>Presets</h2>
+    <div class="presets" id="presets"></div>
+    <p class="small muted" id="preset-note"></p>
+    <div id="control-list"></div>
+  </section>
+
+  <div class="right">
+    <section class="panel" id="picture-panel" aria-label="The picture">
+      <div id="scene" role="img" aria-label="A row of bars for the share learned of each pattern, and a surface for the expected error over step count and weight decay">
+        <div class="corner"><button id="reset-view" type="button">Reset view</button></div>
+      </div>
+      <ul class="legend" id="legend"></ul>
+      <p class="small muted">Drag to turn the picture, scroll to zoom, right-drag to move it.</p>
+      <p class="small">The model: linear in its weights, trained from zero by gradient descent on squared error, with the error measured at the training inputs against the true labels. Adam and depth are not in it.</p>
+      <p class="small muted" id="scene-note"></p>
+    </section>
+
+    <section class="panel" aria-label="Read-out">
+      <h2>Read-out</h2>
+      <div id="notice"></div>
+      <div id="readout"></div>
+      <p class="small muted">Numbers are to 3 significant digits. With momentum above 0 only the two lines for the stability edge use it; every other line is for plain gradient descent. A rule label links to the checklist.</p>
+    </section>
+
+    <section class="panel" aria-label="One factor">
+      <h2>One factor</h2>
+      <p class="small muted">Left = factor<sup>repeats</sup>. Type any two boxes and the third is filled in (it is shown dashed).</p>
+      <div class="factor-row">
+        <div><label for="f-factor">Factor</label><input id="f-factor" type="number" step="any"></div>
+        <div><label for="f-repeats" id="f-repeats-label">Repeats</label><input id="f-repeats" type="number" step="any"></div>
+        <div><label for="f-left" id="f-left-label">What is left</label><input id="f-left" type="number" step="any"></div>
+      </div>
+      <p><label for="f-name">The factor is </label>
+        <select id="f-name"></select> <span id="f-rules" class="small"></span></p>
+      <p class="small muted" id="f-meaning"></p>
+      <p id="f-reach"></p>
+    </section>
+  </div>
+</main>
+<script type="module" src="./widget.js"></script>
+</body>
+</html>

@@ -9,7 +9,14 @@ others, or to build a calculator. The rule labels (O1, R1, T4 and so on) are the
 the checklist, where the conditions and the pages to read are.
 
 **In the repository:** the functions on this page are plain Python and run as written. A
-page with sliders made from them is in [`widget/`](widget/).
+page with sliders and a 3D picture, made from them, is
+[`widget/index.html`](widget/index.html). It needs a local server, because it loads its
+formulas as a module:
+
+```bash
+python -m http.server 8000 --directory book/rules-of-thumb/widget   # then open http://localhost:8000
+node book/rules-of-thumb/widget/formulas.test.mjs                   # the JavaScript against the by-hand numbers
+```
 
 The formulas of the checklist come in three shapes: a factor that is applied again and
 again, a trade between slope and distance, and a balance between a term that falls and one
