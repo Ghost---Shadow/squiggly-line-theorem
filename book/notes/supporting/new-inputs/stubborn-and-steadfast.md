@@ -1,20 +1,23 @@
 # Stubbornness and steadfastness: two orders, one ellipse
 
 **Proofs:** [`Steadfastness.lean`](../../../../lean/SquigglyLine/Supporting/NewInputs/Steadfastness.lean).
-**Experiments:** [`steadfast_points.ipynb`](../../../../experiments/connections/steadfast_points.ipynb).
+**Experiments:** [`steadfast_points.ipynb`](../../../../experiments/connections/steadfast_points.ipynb), [`steadfast_points_egg_carton.ipynb`](../../../../experiments/connections/steadfast_points_egg_carton.ipynb).
 
 > A weight change of length 1 can move the outputs anywhere inside one ellipse. The
 > patterns are ordered by the ellipse's axes: that is the stubbornness order, and for
 > patterns it is also the steadfastness order. The points are ordered by the box around the
 > ellipse: that is the steadfastness order of points. As the model grows, the set of the
 > most steadfast points settles when the points' average squared features have different
-> limits, and keeps changing when they all have the same limit.
+> limits, and keeps changing when they all have the same limit. With two inputs and product
+> features, the egg carton, both orders multiply: a point's number is the product of its
+> two coordinates' numbers, and the strengths are the products of the strengths.
 
 **How to read this page.** Section 1 is the picture and one example by hand. Sections 2
 and 3 turn the two orders of the
 [preliminaries](../../../preliminaries.md#stubbornness-order-and-steadfastness-order) into
 definitions and theorems. Section 4 answers the question about growth. Section 5 is about
-the "19%". Section 6 has the measured numbers, and Section 7 lists what opens up next.
+the "19%". Section 6 has the measured numbers. Section 7 does it all again for two inputs,
+the egg carton, where both orders multiply. Section 8 lists what opens up next.
 
 **Where this comes from.** The author's ask in the
 [proposal of 15 Dec 2026](../../../proposals/proposal-20261215.md), "Stubbornness and
@@ -461,7 +464,334 @@ The model's share goes from 0.153 down to 0.025 over the five settings, a factor
 0.15 and 0.25. The 19% of the first run was the 3-of-12 setting with 100 seeds; with 400
 seeds it is 15.8%, and the model says 15.3%.
 
-## 7. What opens up
+## 7. Two inputs: the egg carton
+
+The author's ask of 18 Dec 2026: extend this page to the egg carton model. The
+[egg carton](../../../50-the-egg-carton.md) has two inputs, `x` across and `y` up, and its
+features are products: a feature across times a feature up.
+
+```python
+E = np.kron(A, B)      # A: [positions across, features across], B: [positions up, features up]
+# row (i, j) of E is the point (x_i, y_j); column (a, b) is feature a across times feature b up
+K = E @ E.T            # the kernel of the egg carton on the grid of all pairs of positions
+```
+
+**Example (by hand).** Across, the two positions and two features of Section 1. Up, two
+more:
+
+```python
+A = np.array([[1.0, 0.0],
+              [1.2, 0.5]])      # K across: diagonal 1.00, 1.69; eigenvalues 2.59, 0.096
+B = np.array([[2.0, 0.0],
+              [1.0, 1.0]])      # K up:     diagonal 4, 2;       eigenvalues 5.24, 0.76
+```
+
+Both orders of the egg carton are multiplication tables.
+
+| `K[i, i]` of the point | up position 1 (4) | up position 2 (2) |
+|---|---|---|
+| across position 1 (1.00) | 4.00 | **2.00** |
+| across position 2 (1.69) | 6.76 | 3.38 |
+
+| strength of the pattern | strong pattern up (5.24) | weak pattern up (0.76) |
+|---|---|---|
+| strong pattern across (2.59) | 13.58 | 1.98 |
+| weak pattern across (0.096) | 0.50 | **0.074** |
+
+The steadiest of the four points is the one that is steadiest across and steadiest up. The
+most stubborn of the four eigen-patterns is the weak pattern across times the weak pattern
+up, and it is more than six times weaker than the next one.
+
+![A diagram drawn by the notebook steadfast_points_egg_carton.ipynb from its numbers: two multiplication tables. Left: the K[i,i] of the two positions across (1.00, 1.69) down the side, of the two positions up (4, 2) along the top, and the four products in the cells; the cell 2.00 is marked as the steadiest point. Right: the strengths across (2.594, 0.096) and up (5.236, 0.764) and their four products; the cell 0.074 is marked as the most stubborn pattern.](../../../figures/steadfast-egg-carton-product-diagram.png)
+
+In the picture of Section 1: the egg carton's ellipse has one axis for every pair of an
+axis across and an axis up, and its half-length is the product of the two half-lengths. The
+box around it has, at every point, the product of the two half-widths.
+
+### Theorem 13 (the product of two eigen-patterns is an eigen-pattern, and the strengths multiply)
+
+> Take an eigen-pattern of the kernel across, with its strength (eigenvalue), and one of
+> the kernel up. On the grid of all pairs of positions, the pattern "one times the other"
+> is an eigen-pattern of the egg carton's kernel, and its strength is the product of the two
+> strengths (**proved**).
+
+```lean
+theorem product_of_two_eigen_patterns_is_an_eigen_pattern_of_the_egg_carton
+    [Fintype PointsAcross] [Fintype PointsUp]
+    (across : Matrix PointsAcross FeaturesAcross ℝ)
+    (up : Matrix PointsUp FeaturesUp ℝ)
+    (pattern_across : PointsAcross → ℝ)
+    (pattern_up : PointsUp → ℝ)
+    (strength_across strength_up : ℝ)
+    (is_an_eigen_pattern_across : ∀ point,
+      ∑ other, GET_KERNEL_ENTRY across point other * pattern_across other
+        = strength_across * pattern_across point)
+    (is_an_eigen_pattern_up : ∀ point,
+      ∑ other, GET_KERNEL_ENTRY up point other * pattern_up other
+        = strength_up * pattern_up point) :
+    let product_pattern : PointsAcross × PointsUp → ℝ :=
+      fun point => pattern_across point.1 * pattern_up point.2
+    let egg_carton := MAKE_EGG_CARTON_FEATURES across up
+    ∀ point,
+      ∑ other, GET_KERNEL_ENTRY egg_carton point other * product_pattern other
+        = strength_across * strength_up * product_pattern point := by
+```
+
+**Idea of the proof.** By Theorem 14 the kernel is a product, so the sum over all points of
+the grid splits into a sum across times a sum up. Each is the eigen-pattern's own equation.
+
+With `m` positions across and `n` up this gives `m × n` eigen-patterns, which are all of
+them (**recalled**: the eigenvalues of a Kronecker product; checked in the notebook). So
+the **stubbornness order of the egg carton is the order of the products**, and:
+
+- **The most stubborn pattern is the product of the two most stubborn ones.**
+- **The spread of the strengths multiplies.** Across, the weakest strength is 27 times
+  below the strongest; up, 6.9 times; in the egg carton, 184 times. A model that is
+  moderately hard to fit along each input is very hard to fit along both. This is why the
+  wall of [chapter 61](../../../61-double-descent.md) is no lower with two inputs
+  (**argued**: the travel along a pattern is the residual over the root of its strength).
+
+The same holds for the strength of any product pattern, eigen-pattern or not
+(`strength_of_a_product_pattern_on_the_egg_carton_is_the_product_of_the_two_strengths`,
+**proved**).
+
+### Theorem 14 (the kernel of the egg carton is the product of the two kernels)
+
+> How alike two points of the plane look to the egg carton is how alike their positions
+> across look, times how alike their positions up look (**proved**; **recalled** as the
+> product kernel, or tensor product kernel).
+
+```lean
+theorem kernel_of_the_egg_carton_is_the_product_of_the_two_kernels
+    (across : Matrix PointsAcross FeaturesAcross ℝ)
+    (up : Matrix PointsUp FeaturesUp ℝ)
+    (first second : PointsAcross × PointsUp) :
+    GET_KERNEL_ENTRY (MAKE_EGG_CARTON_FEATURES across up) first second
+      = GET_KERNEL_ENTRY across first.1 second.1 * GET_KERNEL_ENTRY up first.2 second.2 := by
+```
+
+**Idea of the proof.** A sum over pairs of features of a product of two terms, one that
+depends only on the feature across and one only on the feature up, is the product of the
+two sums.
+
+The theorem is for any two points, on a grid or not: only their own rows of features enter.
+
+### Theorem 15 (a point's number is the product of its two coordinates' numbers)
+
+> `K[i, i]` of the point `(x, y)` is `K[i, i]` of `x` across times `K[i, i]` of `y` up. So
+> a point that is at least as steadfast in both coordinates is at least as steadfast
+> (**proved**).
+
+```lean
+theorem steadfastness_of_an_egg_carton_point_is_the_product_of_its_two_coordinates
+    (across : Matrix PointsAcross FeaturesAcross ℝ)
+    (up : Matrix PointsUp FeaturesUp ℝ)
+    (point : PointsAcross × PointsUp) :
+    GET_POINT_STEADFASTNESS (MAKE_EGG_CARTON_FEATURES across up) point
+      = GET_POINT_STEADFASTNESS across point.1 * GET_POINT_STEADFASTNESS up point.2 := by
+```
+
+```lean
+theorem egg_carton_point_steadier_in_both_coordinates_is_steadier
+    (across : Matrix PointsAcross FeaturesAcross ℝ)
+    (up : Matrix PointsUp FeaturesUp ℝ)
+    (first second : PointsAcross × PointsUp)
+    (steadier_across :
+      GET_POINT_STEADFASTNESS across first.1 ≤ GET_POINT_STEADFASTNESS across second.1)
+    (steadier_up :
+      GET_POINT_STEADFASTNESS up first.2 ≤ GET_POINT_STEADFASTNESS up second.2) :
+    GET_POINT_STEADFASTNESS (MAKE_EGG_CARTON_FEATURES across up) first
+      ≤ GET_POINT_STEADFASTNESS (MAKE_EGG_CARTON_FEATURES across up) second := by
+```
+
+**What it says about the order.** Inside one row, the order of the points is the order of
+their positions across, and inside one column the order of their positions up. Between a
+point that is steadier across and one that is steadier up, the products decide (in the
+example, 2.00 against 6.76 on one diagonal, 4.00 against 3.38 on the other).
+
+**As the model grows.** Where a one-input family has a limit `L(x)` for `K[i, i] / p`
+(Section 4), the egg carton with every pair of features has the limit `L(x) L(y)`
+(**proved** by Theorem 15 at every size). For random ReLU products
+`max(w1 x + b1, 0) × max(w2 y + b2, 0)` the limit is `(x² + 1/3)(y² + 1/3) / 4`
+(**argued**; checked by simulation). By Theorem 10 the set of the most steadfast points
+settles, on the points nearest the centre in the sense of this product. Its level curves
+are not circles: a point on an axis is steadier than a point on the diagonal at the same
+distance.
+
+### Theorem 16 (sine and cosine products tie every point)
+
+> Keep any set of frequency pairs, and for each pair the four products of a cosine or sine
+> across with a cosine or sine up. The sum of the squared features is the number of pairs,
+> at every point of the plane (**proved**).
+
+```lean
+theorem egg_carton_sine_and_cosine_products_make_every_point_equally_steadfast
+    (frequency_pairs : Finset (ℝ × ℝ))
+    (across up : ℝ) :
+    ∑ pair ∈ frequency_pairs,
+        ((Real.cos (pair.1 * across) * Real.cos (pair.2 * up)) ^ 2
+          + (Real.cos (pair.1 * across) * Real.sin (pair.2 * up)) ^ 2
+          + (Real.sin (pair.1 * across) * Real.cos (pair.2 * up)) ^ 2
+          + (Real.sin (pair.1 * across) * Real.sin (pair.2 * up)) ^ 2)
+      = frequency_pairs.card := by
+```
+
+This is Theorem 11 for two inputs, and it holds for any shape of the kept set: a square of
+frequency pairs, a quarter circle, or one pair. For the egg carton made of sines the box
+around the ellipse is a cube. Every point is as steadfast as every other, and all the
+difference is between patterns.
+
+### Theorem 17 (tent-wave products do not tie)
+
+> A triangle wave with the zeros and peaks of the cosine, and the same wave moved a quarter
+> period, have heights that add to one. Their squares add to between a half and one: to one
+> exactly at a zero of one of them, and to a half where the two are equally high. The four
+> products of one frequency pair add to between a quarter and one (**proved**).
+
+```lean
+theorem tent_wave_pair_adds_to_between_a_half_and_one
+    (cosine_like sine_like : ℝ)
+    (heights_add_to_one : |cosine_like| + |sine_like| = 1) :
+    let sum_of_squares := cosine_like ^ 2 + sine_like ^ 2
+    let is_between_a_half_and_one := 1 / 2 ≤ sum_of_squares ∧ sum_of_squares ≤ 1
+    let is_one_exactly_at_a_zero_of_one_wave :=
+      sum_of_squares = 1 ↔ cosine_like = 0 ∨ sine_like = 0
+    is_between_a_half_and_one ∧ is_one_exactly_at_a_zero_of_one_wave := by
+```
+
+```lean
+theorem tent_wave_egg_carton_products_add_to_between_a_quarter_and_one
+    (cosine_like_across sine_like_across cosine_like_up sine_like_up : ℝ)
+    (heights_across_add_to_one : |cosine_like_across| + |sine_like_across| = 1)
+    (heights_up_add_to_one : |cosine_like_up| + |sine_like_up| = 1) :
+    let sum_of_squares :=
+      (cosine_like_across * cosine_like_up) ^ 2 + (cosine_like_across * sine_like_up) ^ 2
+        + (sine_like_across * cosine_like_up) ^ 2 + (sine_like_across * sine_like_up) ^ 2
+    1 / 4 ≤ sum_of_squares ∧ sum_of_squares ≤ 1 := by
+```
+
+**Which points the tents prefer.** At a position `x`, the pair of frequency `j` adds to
+`1 − 2 q (1 − q)`, with `q` the part of `2 j x` after the point. Averaged over the
+frequencies `1 … K` this tends to
+
+    2/3 + 1 / (3 b²)     when 2x = a / b in lowest terms,     and to 2/3 when x is irrational
+
+(**argued**: for `2x = a/b` the values of `q` run evenly through the multiples of `1/b`;
+checked in the notebook). So with tent waves the least steadfast positions are the simple
+fractions: `x = 0` and `x = 1/2` carry the full 1, `x = 1/4` carries 0.75, `x = 1/3`
+carries 0.70. The most steadfast positions are those far from every simple fraction. For
+the egg carton the two coordinates multiply (Theorem 15): the least steadfast points are
+the corners of the coarse lattice, where every tent wave has a peak or a zero in both
+directions.
+
+> **Key takeaway.** In the egg carton both orders are multiplication tables. Sines tie
+> every point, as they do for one input. Tents single out the simple fractions, and ReLU
+> products the centre.
+
+### When the limits tie, in two inputs
+
+Random product waves `cos(3 w1 x + π b1) × cos(3 w2 y + π b2)` have the same mean square,
+`1/4`, at every point. As in Section 5 the order is then decided by the leftovers, and half
+of every leftover is new after a doubling (Theorem 12 does not care how many inputs there
+are). What changes is the covariance of the leftovers of two points:
+
+    (e1 + e2) / 32 + e1 e2 / 64,    e1 = exp(−18 (x − x')²),    e2 = exp(−18 (y − y')²)
+
+(**argued**: the one-input average `1/4 + e/8`, multiplied for the two independent
+coordinates, minus `1/16`; checked by simulation). Two far points in the same row have
+`e2 = 1`, so their leftovers have correlation `(1/32) / (5/64) = 0.4`. **A row and a
+column tie their points together**, however far apart the points are. With one input, only
+neighbours were alike.
+
+### Measured, for the egg carton
+
+From [`steadfast_points_egg_carton.ipynb`](../../../../experiments/connections/steadfast_points_egg_carton.ipynb).
+The predictions were written and committed on 18 Dec 2026 before the notebook existed
+([the prediction file](../../../../experiments/connections/PREDICTIONS-steadfast-egg-carton.md)).
+**All 16 items held**: 7 predictions, 4 checks of formulas derived by hand, and 5 checks of
+proved or recalled statements. A second reader recomputed the three derived formulas and
+the weakest of the shares with a separate script and seed (below).
+
+**The proved statements** hold to 13 digits on random matrices, and the strengths of the
+egg carton's kernel are the products of the two lists of strengths (the **recalled** fact;
+largest difference `2e-13`).
+
+**ReLU products: the set settles, on the product limit.** 25 points on a 5 × 5 grid, the 3
+most steadfast, 100 seeds (**measured**):
+
+| features | same set at this size and the next: ReLU products | random product waves |
+|---|---|---|
+| 32 → 128 | 0.12 | 0.03 |
+| 128 → 500 | 0.36 | 0.03 |
+| 500 → 2000 | 0.56 | 0.01 |
+| 2000 → 4000 | 0.87 | 0.05 |
+| 4000 → 8000 | 0.96 | 0.05 |
+| 8000 → 16000 | 1.00 | 0.04 |
+
+![The share of 100 seeds with the same 3 steadiest points at one size and the next, against the number of features. ReLU products rise from 0.12 to 1.00. Random product waves stay below 0.06.](../../../figures/steadfast-egg-carton-relu-settles.png)
+
+- **The limit formula holds:** with two million features `K[i, i] / p` is within 0.7% of
+  `(x² + 1/3)(y² + 1/3) / 4` at all 25 points (a check of a derived formula).
+- **The set settles on the limit's set** in every one of 100 seeds at 16,000 features
+  (predicted: at least 90%; **held**). It needs more features than with one input, where
+  4,000 were enough: a product of two features varies more.
+- **The egg carton's order is not the round one.** Of the points `A = (1, 0)` and
+  `B = (0.6, 0.6)`, the ReLU products make `A` the steadier in 99% of the seeds, and ridge
+  features `max(w1 x + w2 y + b, 0)`, which are not an egg carton, make `B` the steadier in
+  100% (both predicted; **held**). `A` is further from the centre and still steadier,
+  because it is on an axis.
+
+![Two panels over the square of inputs. Left, ReLU products: filled contours of the limit of K[i,i] over p, shaped like rounded diamonds, with the 25 grid points, the three steadiest marked by stars, and the points A on the axis and B on the diagonal. Right, ridge features: the contours are circles.](../../../figures/steadfast-egg-carton-relu-limit.png)
+
+**Tent waves: the simple fractions are the least steadfast** (no randomness; 4096
+frequencies; **measured**).
+
+| position `x` | `2x = a / b` | `K1(x) / K` | `2/3 + 1 / (3 b²)` |
+|---|---|---|---|
+| 0 and 1/2 | `b = 1` | 1.0000 | 1.0000 |
+| 1/4 | `b = 2` | 0.7500 | 0.7500 |
+| 1/3 | `b = 3` | 0.7037 | 0.7037 |
+| 1/8 | `b = 4` | 0.6875 | 0.6875 |
+| 0.3 | `b = 5` | 0.6800 | 0.6800 |
+| 1/√7 | irrational | 0.6666 | 0.6667 |
+
+![Left: K1(x) over K at 4096 frequencies against the position x from 0 to 1. A flat floor at two thirds with thin spikes at the simple fractions: up to 1 at 0, 1/2 and 1, to 0.75 at 1/4 and 3/4, lower at 1/3, 1/8 and others. Right: a heat map of the product K1(x) K1(y) over K squared on 49 points; the four corners where both positions are 0 or 1/2 are 1.000, and the three steadiest cells, around (1/√7, 1/√7), are framed.](../../../figures/steadfast-egg-carton-tent-fractions.png)
+
+- **The formula holds** within 0.00006 at the seven positions (a check of a derived
+  formula).
+- **The order of the positions is the order of the formula** at 1024 and at 4096
+  frequencies, and `0` and `1/2` tie (predicted; **held**).
+- **For the egg carton the three steadiest of the 49 points** are `(1/√7, 1/√7)`,
+  `(1/√7, 0.3)` and `(0.3, 1/√7)` at 1024, 2048 and 4096 frequencies (predicted; **held**).
+  The four corners of the coarse lattice carry 1.000, the steadiest point 0.444.
+
+**Random product waves: the limits tie, and the set does not settle.**
+
+![For five settings, the measured share of 400 seeds with the same set at 2000 and 4000 features, with a bar of two standard errors, beside the share from the Gaussian model with the covariance of the product waves and from the same model with independent points.](../../../figures/steadfast-egg-carton-tie-shares.png)
+
+| the N most steadfast of n points | measured (400 seeds) | model | model with independent points |
+|---|---|---|---|
+| 3 of 16 | 0.110 | 0.111 | 0.094 |
+| 3 of 25 | 0.035 | 0.072 | 0.058 |
+| 5 of 25 | 0.028 | 0.027 | 0.016 |
+| 5 of 49 | 0.007 | 0.010 | 0.005 |
+| 10 of 49 | 0.000 | 0.001 | 0.000 |
+
+- **The covariance formula holds:** largest gap to a simulation 0.0004, and the measured
+  correlation of two far points in the same row or column is 0.401 against the 0.4 of the
+  formula (a check of a derived formula).
+- **The model with no free number is within 0.037 of the measured share** in all five
+  settings (predicted: within 0.05; **held**). The largest gap is at 3 of 25. The second
+  reader measured that setting again with 600 other seeds: 0.082, with a standard error of
+  0.011, against the model's 0.071. So the 0.035 was a low draw.
+- **The set does not settle:** every measured share is below 0.12 (predicted: below 0.5;
+  **held**).
+- **The shares are lower than with one input** (0.158 for 3 of 12 points there). On these
+  grids the points are far apart, 0.3 to 0.6, so only the rows and columns tie them
+  together, and the independent-points model is not far off. With one input and 50 points
+  it was off by a factor of 20.
+
+## 8. What opens up
 
 With the two orders in Lean, these can now be stated. Each is an item, not a result.
 
@@ -492,12 +822,25 @@ With the two orders in Lean, these can now be stated. Each is an item, not a res
   it (ReLU), and never settles when all the limits are equal (random-phase waves).
 - **The 19% is not an 80-20 rule.** It is the agreement between a Gaussian vector and a
   half-renewed copy of it, and it changes with `N` and `n`.
+- **For the egg carton both orders multiply.** A point's `K[i, i]` is the product of its two
+  coordinates' numbers, and the strengths are the products of the strengths, so the spread
+  between the strongest and the weakest pattern multiplies too.
+- **Sines tie every point of the egg carton, tents do not:** with tent waves the simple
+  fractions are the least steadfast positions.
 
 ## What is not shown
 
 - The limits `(x² + 1/3) / 2` and `1/2` are **argued** and checked by simulation. They are
   not in Lean, and neither is the law of large numbers that gives them.
 - The Gaussian model of Section 5 is **argued**. Only the correlation `1/√2` is in Lean.
+- For the egg carton, that the products of eigen-patterns are *all* the eigen-patterns is
+  **recalled**, and the three limits of Section 7 (ReLU products, tent waves, the covariance
+  of product waves) are **argued** and checked by simulation, not in Lean.
+- Section 7 is for product features with every pair kept, or for random products. A set of
+  pairs cut by total frequency (a quarter circle) is not a Kronecker product: Theorems 14 to
+  17 still hold point by point, Theorem 13 does not apply.
+- That the triangle waves of the notebook have heights that add to one is a hypothesis of
+  Theorem 17, checked with numbers, not proved.
 - Everything is for features that do not move during training.
 - The steadfastness of a point bounds how far it *can* be moved. How far a given new task
   *does* move it is the cross kernel of [Catastrophic forgetting](forgetting.md).
@@ -507,4 +850,5 @@ With the two orders in Lean, these can now be stated. Each is an item, not a res
 ```bash
 cd lean && lake build SquigglyLine.Supporting.NewInputs.Steadfastness
 jupyter nbconvert --to notebook --execute --inplace experiments/connections/steadfast_points.ipynb
+jupyter nbconvert --to notebook --execute --inplace experiments/connections/steadfast_points_egg_carton.ipynb
 ```
