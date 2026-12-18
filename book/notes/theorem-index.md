@@ -3,7 +3,7 @@
 This page is written by `python scripts/find_theorem.py index --write`. Do not edit it by
 hand. `python scripts/find_theorem.py index --check` fails when it is out of date.
 
-It lists 1005 theorems and 315 definitions of the Lean library.
+It lists 1014 theorems and 316 definitions of the Lean library.
 
 ## How to look something up
 
@@ -136,6 +136,7 @@ its doc comment says first, and the file (under `lean/SquigglyLine/`).
 - `GET_GATED_PARAMETER_COUNT`: The number of parameters of a gated layer: per unit two readouts of ... `Connections/SwiGLUTrade.lean`
 - `GET_GATED_UNIT`: One gated unit with the plain gate: the product of two readouts of ... `Connections/SwiGLU.lean`
 - `GET_GAUSSIAN_FEATURES_RISK`: The expected test error of least squares in the Gaussian-features ... `Networks/DoubleDescentSides.lean`
+- `GET_GAUSSIAN_FEATURES_RISK_PAST_THE_PEAK`: The expected test error of the smallest-weights fit in the ... `Networks/DoubleDescentSides.lean`
 - `GET_GEOMETRIC_SERIES`: The Weierstrass-type series, with every wave in it: the limit of the ... `Connections/FourierSeries.lean`
 - `GET_GEOMETRIC_WAVE_SUM`: The Weierstrass-type sum of the first `wave_count` waves: the ... `Connections/FourierSeries.lean`
 - `GET_GRAPH`: The squiggly line: the graph of the model. `Theorem/Defs.lean`
@@ -548,6 +549,15 @@ write the name.
 - `slowly_falling_tail_stops_the_best_model_early`: A slowly falling tail stops the best model early.
 - `quickly_falling_tail_keeps_the_next_feature_worth_adding`: A quickly falling tail keeps the next feature worth adding.
 - `power_tail_with_exponent_at_most_one_falls_slowly`: A power tail with exponent at most one falls slowly.
+- `past_the_peak_the_risk_is_predicting_zero_minus_signal_recovered_plus_noise_let_in`: Past the peak: predicting zero, minus the signal recovered, plus what is let in.
+- `past_the_peak_one_more_empty_feature_helps_exactly_when_it_damps_more_than_it_loses`: Past the peak, one more feature with no signal helps exactly when it damps more than it loses.
+- `twice_the_geometric_mean_is_at_most_the_sum`: Twice the geometric mean of two numbers that are not negative is at most their sum.
+- `past_the_peak_the_risk_is_above_kept_signal_plus_the_rest_over_the_kept_share`: Past the peak the risk is above the kept share of the signal plus the rest divided by the kept ...
+- `past_the_peak_the_risk_is_above_twice_the_geometric_mean_of_signal_and_the_rest`: Past the peak the risk is above twice the geometric mean of the signal in the model and the rest.
+- `target_that_fits_in_half_the_points_is_best_learned_on_the_left_when_signal_is_above_noise`: A target that fits in half the points is best learned on the left when the signal is above the ...
+- `with_equally_weak_features_no_model_on_the_left_beats_predicting_zero`: With equally weak features no model on the left beats predicting zero.
+- `with_equally_weak_features_every_feature_added_past_the_peak_helps`: With equally weak features every feature added past the peak helps.
+- `with_equally_weak_features_all_of_them_beat_predicting_zero_exactly_when_signal_per_feature_is_above_noise_per_spare_feature`: With equally weak features, going beyond the wall is worth it exactly when the signal per feature ...
 
 #### [EggCartonTransformer.lean](../../lean/SquigglyLine/Networks/EggCartonTransformer.lean): The egg carton transformer: the attention score of a head that reads
 

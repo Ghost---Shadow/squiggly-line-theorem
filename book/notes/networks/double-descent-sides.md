@@ -14,7 +14,8 @@
 **How to read this page.** Section 1 is the question and the short answer. Section 2 is
 left against right. Sections 3 to 5 are about where the best model on the left is: the
 general rule, the exact count at the training inputs, and a stated model in which "half
-way" is a theorem. Section 6 has the measured numbers.
+way" is a theorem. Section 6 has the measured numbers. Section 7 is the egg carton: two
+inputs.
 
 **Where this comes from.** The author's ask in the
 [proposal of 15 Dec 2026](../../proposals/proposal-20261215.md), "Is it worth going beyond the
@@ -432,6 +433,139 @@ cleaner model wins below the crossing).
 For 5 draws of 20 inputs and 1 to 18 features, the amplification summed over the training
 inputs equals the feature count to 12 digits (a check of Theorem 4).
 
+## 7. Two inputs: the egg carton
+
+The proposal asks for the same with two inputs, where the target is an **egg carton**: a
+product of a wave in each input, here `0.8 sin(1.5π x₁) sin(1.5π x₂)`. The features are
+products of one wave in `x₁` and one in `x₂`, taken in the order of `k₁² + k₂²`.
+
+Sections 2 to 4 do not change: they never used the number of inputs. The lines in the
+noise variance (Theorems 1 and 2), the balance (Theorem 3) and one share of the noise per
+feature (Theorems 4 and 5) hold as they stand. What changes is **how fast the target's
+unexplained part falls** as features are added, and with it where the best model on the
+left is.
+
+![Two panels. One input: 25 features are the constant and a cosine and a sine for each frequency up to 12, drawn as dots along a line. Two inputs: the frequency pairs (k1, k2) drawn as a grid; the first 25 product features fill only the pairs inside a quarter circle of radius about 2. The same number of features reaches a much lower frequency with two inputs.](../../figures/sides-egg-carton-reach-diagram.png)
+
+**Why it falls more slowly** (**argued**). With one input, `p` features reach frequency
+`p / 2`. With two inputs, the pairs up to frequency `K` number about `K²` times a constant,
+so `p` features reach only about `√p`. A target with a jump at the edge of the square has
+energy about `1 / (k₁² k₂²)` on the pair `(k₁, k₂)`. What is left beyond radius `K` is
+mostly the pairs next to the axes, and adds up to about `1 / K`. So the unexplained part
+falls as about `1 / p` with one input and as about `1 / √p` with two.
+
+### Theorems 10 and 11 (the speed of the tail sets the best model)
+
+In the Gaussian-features model of Section 5, let the unexplained part fall like
+`1 / p^b` (the energy on feature `j` then falls like `1 / j^a` with `a = b + 1`, the `a` of
+Section 5).
+
+> If the tail falls no faster than that over a step, and `b × (points left after the
+> step) ≤ p + 1`, one more feature does not lower the risk. If it falls at least that fast,
+> there is no label noise, and `(b + 1) p + 2b + 1 < b n`, one more feature lowers the
+> risk. Together: the best model on the left has about `b / (b + 1)` of the points as
+> features (**proved**, each direction under its hypothesis on the tail).
+
+```lean
+theorem slowly_falling_tail_stops_the_best_model_early
+    {unexplained_now unexplained_with_one_more noise_variance : ℝ}
+    {point_count feature_count falling_power : ℝ}
+    (unexplained_with_one_more_is_not_negative : 0 ≤ unexplained_with_one_more)
+    (noise_variance_is_not_negative : 0 ≤ noise_variance)
+    (feature_count_is_not_negative : 0 ≤ feature_count)
+    (room_for_one_more : 2 < point_count - feature_count)
+    (more_than_one_point : 1 < point_count)
+    (tail_falls_slowly :
+      unexplained_now
+        ≤ unexplained_with_one_more * (1 + falling_power / (feature_count + 1)))
+    (past_the_best_share :
+      falling_power * (point_count - feature_count - 2) ≤ feature_count + 1) :
+    let risk_now :=
+```
+
+```lean
+theorem quickly_falling_tail_keeps_the_next_feature_worth_adding
+    {unexplained_now unexplained_with_one_more : ℝ}
+    {point_count feature_count falling_power : ℝ}
+    (unexplained_with_one_more_is_positive : 0 < unexplained_with_one_more)
+    (feature_count_is_not_negative : 0 ≤ feature_count)
+    (room_for_one_more : 2 < point_count - feature_count)
+    (more_than_one_point : 1 < point_count)
+    (tail_falls_quickly :
+      unexplained_with_one_more * (1 + falling_power / (feature_count + 1))
+        ≤ unexplained_now)
+    (before_the_best_share :
+      (falling_power + 1) * feature_count + 2 * falling_power + 1
+        < falling_power * point_count) :
+    let risk_now :=
+```
+
+**Idea of the proof.** By Theorem 6 a feature helps when the tail falls by more than one
+share of the points left: `T(p + 1) (n − p − 1) < T(p) (n − p − 2)`. A tail `1 / p^b` falls
+by the factor `1 + b / (p + 1)` over a step, to first order. Setting that against
+`1 + 1 / (n − p − 2)` gives `b (n − p − 2)` against `p + 1`.
+
+For `b = 1` the second theorem's condition is `2p + 3 < n`: Theorem 7 again.
+
+### Theorem 12 (a power tail with exponent at most one is slow)
+
+> The tail `C / (p + 1)^b` with `0 ≤ b ≤ 1` meets the hypothesis of Theorem 10 at every
+> count (**proved**; Bernoulli's inequality for real exponents).
+
+```lean
+theorem power_tail_with_exponent_at_most_one_falls_slowly
+    {signal_scale feature_count falling_power : ℝ}
+    (signal_scale_is_not_negative : 0 ≤ signal_scale)
+    (feature_count_is_not_negative : 0 ≤ feature_count)
+    (falling_power_is_not_negative : 0 ≤ falling_power)
+    (falling_power_is_at_most_one : falling_power ≤ 1) :
+    let unexplained_after : ℝ → ℝ := fun count => signal_scale / (count + 1) ^ falling_power
+    unexplained_after feature_count
+      ≤ unexplained_after (feature_count + 1) * (1 + falling_power / (feature_count + 1)) := by
+```
+
+**Example (by hand).** `n = 80` points.
+
+| tail | `b` | best share `b / (b + 1)` | best feature count, about |
+|---|---|---|---|
+| one input, target with a jump: `1 / p` | 1 | 1/2 | 39 (one more helps while `2p + 3 < 80`) |
+| egg carton with a jump: `1 / √p` | 1/2 | 1/3 | at most 26 (`0.5 × (78 − p) ≤ p + 1` from `p = 26` on) |
+| a smoother target: `1 / p²` | 2 | 2/3 | at least 52 (one more helps while `3p + 5 < 160`) |
+
+So with the same kind of target, **two inputs move the best model on the left further
+left**: to about a third of the points in the model, against half with one input. The
+left side has less to offer, and the question "is it worth going beyond the wall" tilts
+towards yes.
+
+### Measured (one run, fixed seeds)
+
+The items were written before the run in
+[`PREDICTIONS-sides-egg-carton.md`](../../../experiments/connections/PREDICTIONS-sides-egg-carton.md);
+the notebook is
+[`double_descent_sides_egg_carton.ipynb`](../../../experiments/connections/double_descent_sides_egg_carton.ipynb).
+8 of 10 items held and **2 predictions failed** (**measured**). The notebook has had one reader
+so far: its figures were looked at, and its numbers were not yet recomputed with a second seed.
+
+![The share of the target not explained by the first p features, on log axes. One input falls with slope about minus 0.92; the egg carton stays flat for about the first 20 features and then falls with slope about minus 0.50.](../../figures/sides-egg-carton-tail.png)
+
+- **The tail.** Slope −0.50 for the egg carton and −0.92 for one input (both predicted). The
+  first 20 features explain 20% of the egg carton and 96% of the one-input target.
+- **The best model on the left** with the measured tails in the Gaussian formula: 0.31 and 0.28 of
+  the points at `n` = 80 and 160 for the egg carton, 0.49 and 0.48 for one input. For the waves
+  themselves (200 draws, no noise): 0.33 and 0.33 for the egg carton, below one input in every case.
+- **Failed: the egg carton at 40 points.** We predicted a best share between 0.20 and 0.45. It
+  is 0.025: the best left model is the constant alone, because the tail is still flat where 40
+  points end. **Failed too:** the waves' best share was predicted to be at most 0.30, and is 0.33
+  at 80 and 160 points.
+- **Which side wins** (`n = 40`, noise 0.2, 200 draws, the left model chosen in hindsight): the
+  right side wins in 86.5% of the draws with two inputs and 26.5% with one. Median test errors:
+  0.162 (best left) against 0.143 (right) for the egg carton, 0.041 against 0.050 for one input.
+
+![Two panels for 80 points: the Gaussian-features risk with the measured tails, and the median test error of the wave models, against features per point. The egg carton's lowest point is at about 0.31 in both; one input's is at 0.49 and 0.29.](../../figures/sides-egg-carton-best-left.png)
+
+![Bars: the right side of the peak wins in 26.5% of draws with one input and 86.5% with two; beside them the median test errors of the best left model and the right model.](../../figures/sides-egg-carton-which-side.png)
+
+
 ## Key takeaways
 
 - **Left against right is a comparison of two straight lines** in the noise variance. The
@@ -452,10 +586,13 @@ inputs equals the feature count to 12 digits (a check of Theorem 4).
 - Waves at random inputs are not independent Gaussian features. The measurement gives a
   third of the way, not half, and why is **open**.
 - The medians are over 300 draws of the inputs for one target and one noise level.
-- The fraction `1 − 1/a` for other rates of decay is **argued**, not in Lean.
+- The fraction `1 − 1/a` for other rates of decay is **proved** only as two one-sided
+  statements (Theorems 10 and 11), each under a hypothesis on how the tail falls over one
+  step. Theorem 12 supplies that hypothesis for exponents up to one; for larger exponents
+  it is not in Lean.
 - The right side of the peak in the Gaussian model (its formula past the threshold) is not
   used here.
-- The egg carton (two inputs) is the next step and is not done.
+- For the egg carton the exponent of the tail is **argued** and **measured**, not proved. Three and more inputs were not run.
 - Everything is for a fit that is linear in the labels.
 
 ## Run it yourself
