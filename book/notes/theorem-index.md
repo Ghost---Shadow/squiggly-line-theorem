@@ -3,7 +3,7 @@
 This page is written by `python scripts/find_theorem.py index --write`. Do not edit it by
 hand. `python scripts/find_theorem.py index --check` fails when it is out of date.
 
-It lists 924 theorems and 305 definitions of the Lean library.
+It lists 940 theorems and 306 definitions of the Lean library.
 
 ## How to look something up
 
@@ -129,6 +129,7 @@ its doc comment says first, and the file (under `lean/SquigglyLine/`).
 - `GET_FAR_SHARE_LIMIT`: The most the far tokens can get: the geometric tail ... `Connections/LongContextBounds.lean`
 - `GET_FAR_TOKENS`: The tokens more than `distance_limit` steps back. `Connections/LongContextBounds.lean`
 - `GET_FIT_DISTANCES`: The distances from the start to the weight vectors that fit the data. `Networks/LinearModel.lean`
+- `GET_FITTED_LABEL_MATRIX`: The matrix that turns the labels into the fitted labels of least ... `Networks/DoubleDescentSides.lean`
 - `GET_FLAT_BOUNDARY`: The flat boundary through the origin at right angles to `direction`. `Supporting/Training/Perceptron.lean`
 - `GET_GATED_LAYER`: A gated layer with the gate function `gate_function`, one output. `Connections/SwiGLUTrade.lean`
 - `GET_GATED_PARAMETER_COUNT`: The number of parameters of a gated layer: per unit two readouts of ... `Connections/SwiGLUTrade.lean`
@@ -496,6 +497,17 @@ write the name.
 - `one_training_point_has_tight_features`: With one training point and feature vector `feature_vector`, the kernel is the squared length of ...
 - `travel_for_one_point_equals_error_over_feature_length`: One training point.
 
+#### [DoubleDescentNoise.lean](../../lean/SquigglyLine/Networks/DoubleDescentNoise.lean): Noise on the double descent curve.
+
+- `prediction_from_noisy_labels_is_clean_prediction_plus_recorded_noise`: The noise is recorded beside the pattern.
+- `uncorrelated_label_noise_has_the_same_variance_along_every_direction`: Independent label noise looks the same along every direction.
+- `expected_test_error_is_the_clean_error_plus_noise_variance_times_amplification`: The expected test error is the clean error plus the noise variance times the amplification.
+- `gap_to_the_noise_free_curve_is_noise_variance_times_amplification`: Reading 2: the gap to the noise-free curve.
+- `noise_variance_is_the_gap_over_the_amplification`: Reading 1: the height says how much noise.
+- `amplification_is_at_least_use_squared_over_strength`: The peak: a new input that uses a weak weight direction amplifies the noise.
+- `amplification_is_at_most_feature_length_squared_over_kernel_floor`: The second descent: a strong kernel keeps the amplification small.
+- `noise_part_is_at_most_noise_variance_times_feature_length_squared_over_kernel_floor`: Reading 3: what the recorded noise costs at a new input.
+
 #### [DoubleDescentShape.lean](../../lean/SquigglyLine/Networks/DoubleDescentShape.lean): Double descent, the shape: the hardest direction is weakest at the threshold.
 
 - `weakest_strength_is_at_least_zero`: The weakest strength is never negative: it is the least of squares.
@@ -509,6 +521,17 @@ write the name.
 - `weakest_weight_strength_falls_as_features_are_added`: A new feature can only weaken the weakest weight direction.
 - `weakest_output_strength_rises_as_features_are_added`: A new feature can only strengthen the weakest output direction.
 - `weakest_strength_falls_until_the_threshold_and_rises_after`: Double descent, the shape: the weakest strength dips at the threshold.
+
+#### [DoubleDescentSides.lean](../../lean/SquigglyLine/Networks/DoubleDescentSides.lean): The two sides of the double descent peak: when is the model on the left the
+
+- `left_model_is_better_exactly_when_the_noise_is_above_the_crossing_level`: The left model is better exactly when the noise is above the crossing level.
+- `with_no_more_amplification_on_the_right_the_noise_never_makes_the_left_better`: When the right model amplifies no more, noise never helps the left.
+- `best_model_on_the_left_balances_clean_gain_against_noise_let_in`: The best model balances clean gain against noise let in.
+- `fitted_labels_of_least_squares_add_up_to_one_share_per_feature`: One share per feature.
+- `fitted_label_matrix_is_symmetric`: The fitted-label matrix is its own transpose.
+- `fitting_twice_is_fitting_once`: Fitting the fitted labels again changes nothing.
+- `squared_influences_at_the_training_inputs_add_up_to_the_feature_count`: At the training inputs the amplification adds up to the feature count.
+- `at_the_training_inputs_each_feature_lets_in_one_share_of_the_noise`: At the training inputs each feature lets in one share of the noise.
 
 #### [EggCartonTransformer.lean](../../lean/SquigglyLine/Networks/EggCartonTransformer.lean): The egg carton transformer: the attention score of a head that reads
 

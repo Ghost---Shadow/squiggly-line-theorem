@@ -43,7 +43,7 @@ chapter lacks any of the four is also an item.
 <!-- burndown:start -->
 ![Burn-down chart: items still to do against the date, with the straight line to zero](book/notes/burndown.svg)
 
-**ETA 2027-02-23.** 383.0 items are left. The pace so far is 40 items per working day (280 items ticked on 7 working days), and the project is worked on 1 day a week, so that is 9.6 more working days. That is a short history, and the items are not of equal size, so treat it as a guess, not a promise. 6 more items were ticked in overtime, outside the working day. They lower the items left and are not counted in the pace. As of 2026-12-18. The blue line is read from git (every commit that changed this list); the dashed line is the straight line to zero at that pace. When items are added to the list the blue line goes up; such a step is not counted in the pace.
+**ETA 2027-02-22.** 380.0 items are left. The pace so far is 40 items per working day (280 items ticked on 7 working days), and the project is worked on 1 day a week, so that is 9.5 more working days. That is a short history, and the items are not of equal size, so treat it as a guess, not a promise. 6 more items were ticked in overtime, outside the working day. They lower the items left and are not counted in the pace. As of 2026-12-18. The blue line is read from git (every commit that changed this list); the dashed line is the straight line to zero at that pace. When items are added to the list the blue line goes up; such a step is not counted in the pace.
 <!-- burndown:end -->
 
 ## First priority since 2 Dec 2026: the egg carton model
@@ -105,10 +105,11 @@ claim turns out false in general ends as a conditional statement with a countere
 
 ### Noise and the double descent curve
 
-- [ ] Plain English: the expected test error is a part without noise plus the noise variance times a number that depends on the inputs only; the author's three readings (the peak, the gap, the second descent) as consequences, with what each needs
-- [ ] Lean: that split for least squares with fixed features, and the number for the inputs written with the strengths
-- [ ] Lean: past the threshold the noise part does not grow when a feature is added, with the hypotheses it needs (reading 3)
-- [ ] Notebook: estimate the noise of a data set from the height of its peak, prediction first
+- [x] Plain English: the expected test error is a part without noise plus the noise variance times a number that depends on the inputs only (the amplification); the author's three readings as consequences, with what each needs (`book/notes/networks/noise-on-double-descent.md`, 18 Dec)
+- [x] Lean: that split for any fit that is linear in the labels, readings 1 and 2, and the amplification bounded below by use squared over strength for every weight direction (`DoubleDescentNoise.lean`, 8 theorems)
+- [x] Lean: past the threshold the noise part is at most the noise variance times the feature length squared over the weakest strength, a ceiling that falls as the weakest strength rises (reading 3). That the noise part itself never grows with a feature is not proved
+- [x] Notebook: the split, the three readings and the noise estimated from the height (`noise_on_double_descent.ipynb`; of 6 predictions 5 held; the one that failed: the estimate is not steadier away from the threshold, 622 of 2,000 estimates negative at 10 features)
+- [ ] Noise, still open: the amplification written pattern by pattern in Lean (the sum of use squared over strength); an estimate of the noise from one data set that removes the cross term; the same numbers over many draws of the inputs; the Lean restyled (step 4) and a section in chapter 10 (step 5)
 - [ ] The denoising draft (`book/notes/networks/denoising-with-double-descent.md`): formalize the scores and bring the page to the five steps
 - [ ] Wrong label or hard sample: what the three fitted models can and cannot tell apart (an example where they cannot, then the extra assumption under which they can)
 - [ ] At-risk test samples (right on the left and the right model, wrong in the middle): what follows from the three models only, no retraining

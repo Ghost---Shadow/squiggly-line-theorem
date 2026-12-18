@@ -19,6 +19,9 @@ the exact hypotheses.
 **Two inputs instead of one?** The same experiment on a surface is
 [Double descent for the egg carton](../connections/double-descent-egg-carton.md).
 
+**Noise.** What the height of the peak, the gap to the noise-free curve and the second descent say
+about label noise is [Noise on the double descent curve: three readings](noise-on-double-descent.md).
+
 **Cleaning data.** What the peak says about noisy labels, and how to find them, is in the draft
 [Denoising a dataset with double descent](denoising-with-double-descent.md).
 
