@@ -43,7 +43,7 @@ chapter lacks any of the four is also an item.
 <!-- burndown:start -->
 ![Burn-down chart: items still to do against the date, with the straight line to zero](book/notes/burndown.svg)
 
-**ETA 2027-02-20.** 369.0 items are left. The pace so far is 40 items per working day (282 items ticked on 7 working days), and the project is worked on 1 day a week, so that is 9.2 more working days. That is a short history, and the items are not of equal size, so treat it as a guess, not a promise. 6 more items were ticked in overtime, outside the working day. They lower the items left and are not counted in the pace. As of 2026-12-18. The blue line is read from git (every commit that changed this list); the dashed line is the straight line to zero at that pace. When items are added to the list the blue line goes up; such a step is not counted in the pace.
+**ETA 2027-02-23.** 383.0 items are left. The pace so far is 40 items per working day (282 items ticked on 7 working days), and the project is worked on 1 day a week, so that is 9.5 more working days. That is a short history, and the items are not of equal size, so treat it as a guess, not a promise. 6 more items were ticked in overtime, outside the working day. They lower the items left and are not counted in the pace. As of 2026-12-18. The blue line is read from git (every commit that changed this list); the dashed line is the straight line to zero at that pace. When items are added to the list the blue line goes up; such a step is not counted in the pace.
 <!-- burndown:end -->
 
 ## First priority since 2 Dec 2026: the egg carton model
@@ -212,6 +212,12 @@ takeaway, then "Key takeaways" and "What is not shown"), its claims are still ch
 - [ ] `book/notes/supporting/training/step-rules.md` (Adam, clipping and low-rank training)
 - [ ] `book/notes/supporting/network-shape/gain.md` (He initialisation)
 - [ ] `book/notes/connections/looped-transformers.md` (looped transformers and test-time compute; written 18 Dec 2026 in the layout of the model page, and linked from that paragraph of `README.md` as the author asked; needs the second reader)
+
+## Rules of thumb (asked 18 Dec 2026)
+
+- [ ] `book/rules-of-thumb/README.md`: the checklist of best practices, what the model says against what practitioners say, with the page to read (written 18 Dec 2026, 93 rules; waiting for the author's review)
+- [ ] `book/rules-of-thumb/inverted-index.md`: from each page of the book to its rules, made by `scripts/rules_of_thumb.py`, with a check that fails when a page was not read or changed after it was read
+- [ ] The formulas of the checklist as a widget (the author plans it next; the back end is `get_training_report` in the checklist)
 
 ## The proposal of 8 Dec 2026
 
@@ -762,6 +768,22 @@ using the codebase." It comes before the egg carton.
 - [ ] Long proof steps split into named lines, repeated steps made lemmas: `Theorem/Verdict.lean`
 - [ ] Long proof steps split into named lines, repeated steps made lemmas: `Theorem/Vocabulary.lean`
 - [x] Double descent, the shape: the weakest strength falls until the threshold and rises after (`Networks/DoubleDescentShape.lean`, `weakest_strength_falls_until_the_threshold_and_rises_after`)
+
+### Argued in the rules of thumb, to be proved one day (asked 18 Dec 2026)
+
+Every statement that `book/rules-of-thumb/README.md` labels **argued**. Each is to be attempted as a Lean proof, or the item closed with the reason it cannot be one.
+
+- [ ] Formulas, "One function with every setting in it": gradient descent with weight decay learns, after `t` steps, the share `s / (s + μ) × (1 − (1 − η (s + μ))^t)` of a pattern (proved apart so far: the factor per step and the share weight decay leaves, chapters 18 and 20)
+- [ ] Formulas, "One function with every setting in it": with momentum and weight decay together, the edge of stability is at `η × (s_max + μ) = 2 × (1 + m)` (proved so far without the decay, chapter 19)
+- [ ] Rule A3: that skip connections and normalisation are both needed for depth, each failing alone (chapter 31 proves what each piece does and calls the rest a reading)
+- [ ] Rule O3: that warm-up works because a small first step keeps the sharpest directions from a factor above one (chapter 19)
+- [ ] Rule O6: that Adam removes the wait of the weak directions, and so fits the noise in them sooner than gradient descent (chapter 23)
+- [ ] Rule O9: that weight decay on weights that feed a normalisation sets the effective step size (chapter 24)
+- [ ] Rule O10: that grokking is the long clock of a weak direction (chapter 18)
+- [ ] Rule R4: that early stopping and weight decay give a classifier with hard labels the floor that label smoothing gives (chapter 25)
+- [ ] Rule X3: that leaving the fast position clocks alone works when the positions are stretched past the trained length (chapter 54)
+- [ ] Rule X9: that chrono initialisation agrees in scale with the bound "within `1 / n` of one" on the forget gate (chapter 58)
+- [ ] Rule Q3: the comparison of the forms of test-time compute side by side, that loops and steps are the only forms that add squiggles (`book/notes/connections/test-time-compute.md`, Section 6)
 
 ## Book
 
