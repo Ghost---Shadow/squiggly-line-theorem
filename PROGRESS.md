@@ -43,7 +43,7 @@ chapter lacks any of the four is also an item.
 <!-- burndown:start -->
 ![Burn-down chart: items still to do against the date, with the straight line to zero](book/notes/burndown.svg)
 
-**ETA 2027-02-19.** 375.0 items are left. The pace so far is 41 items per working day (290 items ticked on 7 working days), and the project is worked on 1 day a week, so that is 9.1 more working days. That is a short history, and the items are not of equal size, so treat it as a guess, not a promise. 6 more items were ticked in overtime, outside the working day. They lower the items left and are not counted in the pace. As of 2026-12-18. The blue line is read from git (every commit that changed this list); the dashed line is the straight line to zero at that pace. When items are added to the list the blue line goes up; such a step is not counted in the pace.
+**ETA 2027-02-20.** 376.0 items are left. The pace so far is 41 items per working day (290 items ticked on 7 working days), and the project is worked on 1 day a week, so that is 9.1 more working days. That is a short history, and the items are not of equal size, so treat it as a guess, not a promise. 6 more items were ticked in overtime, outside the working day. They lower the items left and are not counted in the pace. As of 2026-12-18. The blue line is read from git (every commit that changed this list); the dashed line is the straight line to zero at that pace. When items are added to the list the blue line goes up; such a step is not counted in the pace.
 <!-- burndown:end -->
 
 ## First priority since 2 Dec 2026: the egg carton model
@@ -89,7 +89,11 @@ clearance.
 
 ## The proposal of 22 Dec 2026
 
-`book/proposals/proposal-20261222.md` was collected on 18 Dec 2026 from the hand-offs of 2 Dec and 18 Dec, at the author's word. It adds no item: everything in it is an unticked item of this file already, or a decision that is the author's.
+`book/proposals/proposal-20261222.md` was collected on 18 Dec 2026 from the hand-offs of 2 Dec and 18 Dec, at the author's word. Apart from the first priority below, it adds no item: everything else in it is an unticked item of this file already, or a decision that is the author's.
+
+**First priority since 18 Dec 2026** (the author: "Make this the priority"). It comes before the polishing of the README-linked pages.
+
+- [ ] The calculator of the rules-of-thumb skill (`.claude/skills/training-rules-of-thumb/scripts/calculate.py`) asks for what a working training repository already knows (train steps, batch size and the like), not for strengths and other numbers no codebase computes; or a guide for Claude or a downstream agent on how to take the hyperparameters already in a working repository and fix them (the author, 18 Dec 2026)
 
 ## The proposal of 15 Dec 2026
 
