@@ -78,6 +78,7 @@ lists them in that order.
 ## After chapter 20, Weight decay and early stopping
 
 - [Weight decay, early stopping and spare parameters are one thing](supporting/training/weight-decay.md)
+- [When to stop training: what can be said formally](supporting/training/when-to-stop.md)
 
 ## After chapter 21, Dropout, noise and other regularisers
 

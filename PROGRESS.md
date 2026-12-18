@@ -43,7 +43,7 @@ chapter lacks any of the four is also an item.
 <!-- burndown:start -->
 ![Burn-down chart: items still to do against the date, with the straight line to zero](book/notes/burndown.svg)
 
-**ETA 2027-02-21.** 374.0 items are left. The pace so far is 40 items per working day (280 items ticked on 7 working days), and the project is worked on 1 day a week, so that is 9.3 more working days. That is a short history, and the items are not of equal size, so treat it as a guess, not a promise. 6 more items were ticked in overtime, outside the working day. They lower the items left and are not counted in the pace. As of 2026-12-18. The blue line is read from git (every commit that changed this list); the dashed line is the straight line to zero at that pace. When items are added to the list the blue line goes up; such a step is not counted in the pace.
+**ETA 2027-02-21.** 371.0 items are left. The pace so far is 40 items per working day (280 items ticked on 7 working days), and the project is worked on 1 day a week, so that is 9.3 more working days. That is a short history, and the items are not of equal size, so treat it as a guess, not a promise. 6 more items were ticked in overtime, outside the working day. They lower the items left and are not counted in the pace. As of 2026-12-18. The blue line is read from git (every commit that changed this list); the dashed line is the straight line to zero at that pace. When items are added to the list the blue line goes up; such a step is not counted in the pace.
 <!-- burndown:end -->
 
 ## First priority since 2 Dec 2026: the egg carton model
@@ -134,10 +134,11 @@ claim turns out false in general ends as a conditional statement with a countere
 
 ### When to stop training
 
-- [ ] Plain English: what is known. Along one pattern the error is a signal part that shrinks and a noise part that grows; the best step count per pattern; the discrepancy principle (stop when the residual reaches the noise level; recalled, Morozov); stopping on held-out error
-- [ ] Lean: the best step count for one pattern, and that one step count for all patterns is at most a stated factor worse
-- [ ] Notebook: the stop rules against the best step count in hindsight, prediction first
-- [ ] Book: a section in chapter 20
+- [x] Plain English: what is known. Along one pattern the error is a signal part that shrinks and a noise part that grows; the best step count per pattern; the discrepancy principle (stop when the residual reaches the noise level; recalled, Morozov); stopping on held-out error
+- [x] Lean: the best step count for one pattern, and that one step count for all patterns is at most a stated factor worse
+- [x] Notebook: the stop rules against the best step count in hindsight, prediction first
+- [x] Book: a section in chapter 20
+- [ ] When to stop, still open: a factor for the discrepancy principle with one threshold for the whole residual (the theorems are pattern by pattern); the size of the held-out estimate's error in Lean (Hoeffding and a union bound; recalled so far); the test error at new inputs, which does not split along the patterns; curves that dip twice over the steps; the Lean restyled (step 4)
 
 ### Looped transformers and test-time compute
 

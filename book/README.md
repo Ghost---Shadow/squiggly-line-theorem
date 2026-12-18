@@ -100,6 +100,7 @@ chapter, in the order to read them.
 | [The edge of stability](notes/supporting/training/edge-of-stability.md) | Early access. |
 | [20. Weight decay and early stopping](20-weight-decay-and-early-stopping.md) | Two habits that put the same floor under every direction. |
 | [Weight decay, early stopping and spare parameters are one thing](notes/supporting/training/weight-decay.md) | Early access. |
+| [When to stop training: what can be said formally](notes/supporting/training/when-to-stop.md) | Early access. |
 | [21. Dropout, noise and other regularisers](21-dropout-and-noise.md) | Dropout, lasso, input noise, mixup, distillation. |
 | [Dropout is weight decay](notes/supporting/training/dropout.md) | Early access. |
 | [22. Batches, small steps and budgets](22-batches-steps-and-budgets.md) | The linear scaling rule, warm-up, and how to split a compute budget. |

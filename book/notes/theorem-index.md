@@ -3,7 +3,7 @@
 This page is written by `python scripts/find_theorem.py index --write`. Do not edit it by
 hand. `python scripts/find_theorem.py index --check` fails when it is out of date.
 
-It lists 956 theorems and 310 definitions of the Lean library.
+It lists 976 theorems and 311 definitions of the Lean library.
 
 ## How to look something up
 
@@ -156,6 +156,7 @@ its doc comment says first, and the file (under `lean/SquigglyLine/`).
 - `GET_NEAREST_DISTANCE`: The Euclidean distance from a data point to the nearest point of the ... `Theorem/Defs.lean`
 - `GET_OUTPUT_CHANGE`: How far the output on `features` has moved from its value at the ... `Networks/DoubleDescent.lean`
 - `GET_PARITY`: The parity of a string of bits: 0 if an even number are on, 1 if an ... `Connections/ParityZigzag.lean`
+- `GET_PATTERN_ERROR`: The expected squared error along one pattern when a share ... `Supporting/Training/WhenToStop.lean`
 - `GET_PATTERN_STRENGTH`: The strength of an output pattern: `u @ K @ u` with the kernel ... `Supporting/NewInputs/Steadfastness.lean`
 - `GET_PERCEPTRON_WEIGHTS`: The perceptron's weights after `mistake_count` mistakes. `Supporting/Training/Perceptron.lean`
 - `GET_PHASES_THAT_REACH`: The draws of the phases for which the surface takes the value `label` ... `Theorem/HyperEggCartonReach.lean`
@@ -1045,6 +1046,17 @@ write the name.
 - `swish_and_its_mirror_make_half_a_square`: The swish plus its mirror is half the square, up to a fourth power ... (ch 53)
 - `four_swiglu_units_make_a_product_to_any_error`: Four SwiGLU units make a product to any error. (ch 53)
 
+#### [TestTimeCompute.lean](../../lean/SquigglyLine/Connections/TestTimeCompute.lean): Test-time compute: what more samples buy.
+
+- `average_of_samples_keeps_the_bias_and_divides_the_noise_by_the_count`: Averaging samples keeps the bias and divides the noise by the count.
+- `averaging_samples_never_gets_below_the_bias`: Averaging never gets below the bias.
+- `doubling_the_samples_halves_the_noise_part`: Doubling the samples halves the noise part.
+- `sample_count_for_a_target_noise_part`: How many samples a target needs.
+- `chance_that_every_try_fails_is_the_failure_chance_to_the_power_of_tries`: The chance that every try fails.
+- `chance_that_every_try_fails_falls_geometrically`: The chance that every try fails falls geometrically.
+- `enough_tries_make_failure_as_rare_as_wanted`: Enough tries make failure as rare as wanted.
+- `majority_of_three_beats_one_sample_exactly_when_one_sample_beats_a_coin`: A vote of three helps exactly when one sample beats a coin.
+
 #### [ThinnedKeys.lean](../../lean/SquigglyLine/Connections/ThinnedKeys.lean): Thinning the keys of a continuous score.
 
 - `nearby_scores_give_nearby_shares`: Nearby scores, nearby shares.
@@ -1666,3 +1678,18 @@ write the name.
 - `weight_decay_fit_is_a_resting_point`: The resting point. (ch 20)
 - `decay_step_rests_at_the_weight_decay_fit`: Gradient descent with weight decay rests there. (ch 20)
 - `weight_decay_is_spare_parameters`: Weight decay is spare parameters. (ch 20)
+
+#### [WhenToStop.lean](../../lean/SquigglyLine/Supporting/Training/WhenToStop.lean): When to stop training.
+
+- `expected_error_along_a_pattern_is_unlearned_signal_plus_learned_noise`: The error along a pattern is unlearned signal plus learned noise. (ch 20)
+- `pattern_error_is_a_parabola_around_the_best_share`: The error along a pattern is a parabola in the learned share, with its lowest point at ...
+- `best_share_to_learn_is_signal_over_signal_plus_noise`: The best share to learn is signal over signal plus noise. (ch 20)
+- `error_along_a_pattern_falls_until_the_best_share_and_rises_after`: The error falls until the best share and rises after. (ch 20)
+- `best_error_is_between_half_and_all_of_the_smaller_of_signal_and_noise`: The best error is between half and all of the smaller of signal and noise.
+- `residual_at_the_noise_level_is_half_way_to_the_best_stop`: When the residual reaches the noise level, the best stop is twice as far. (ch 20)
+- `stopping_when_the_residual_reaches_the_noise_level_costs_at_most_twice_the_best`: Stopping when the residual reaches the noise level costs at most twice the best. (ch 20)
+- `signal_pattern_error_is_at_most_slowest_shrink_squared_signal_plus_noise`: A pattern that carries signal and is learned at least as fast as `slowest_rate`: after `step_count` ...
+- `noise_pattern_error_is_at_most_step_count_times_rate_squared_noise`: A pattern with no signal that is learned slowly: after `step_count` steps it has let in at most ...
+- `one_step_count_for_all_patterns_costs_at_most_unlearned_signal_plus_noise_let_in`: One step count for every pattern. (ch 20)
+- `step_chosen_on_held_out_data_is_within_twice_the_estimate_error_of_the_best_step`: Stopping on held-out data. (ch 20)
+- `small_gradient_means_close_to_the_fully_trained_weights`: A small gradient means training has nearly finished. (ch 20)

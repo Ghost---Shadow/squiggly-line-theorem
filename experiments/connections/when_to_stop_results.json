@@ -1,0 +1,264 @@
+{
+ "closed_form_largest_gap": 7.327471962526033e-15,
+ "T1a": {
+  "steps": [
+   1,
+   27,
+   98,
+   338,
+   1231,
+   4489,
+   16370,
+   59692,
+   217667,
+   752063,
+   2742377,
+   10000000,
+   null
+  ],
+  "simulated_mean": [
+   0.21145944436191816,
+   0.011167167871427658,
+   0.013937574825648105,
+   0.021184912437489295,
+   0.028357082406772528,
+   0.03250793032982925,
+   0.03582793720180526,
+   0.038120796593968755,
+   0.03902488313858064,
+   0.039096013588075955,
+   0.03938792325236258,
+   0.04002007869050852,
+   0.04012580783172682
+  ],
+  "standard_error": [
+   0.00011633285646318376,
+   9.209381706185521e-05,
+   0.00010572247477093496,
+   0.00013220345194573643,
+   0.00016065369758943773,
+   0.00017446397481352377,
+   0.0001852703557676777,
+   0.0001930417637715572,
+   0.0001968476541058318,
+   0.0001970305884111038,
+   0.00019743770517583034,
+   0.00019992954921689175,
+   0.00020055728658194852
+  ],
+  "formula": [
+   0.21117742614967164,
+   0.010984265288134482,
+   0.013802643631105952,
+   0.021088019953351335,
+   0.028252956112008898,
+   0.032370971137539346,
+   0.035686120377256166,
+   0.03802123742946184,
+   0.03897002597260535,
+   0.039040432630220535,
+   0.03931243410292142,
+   0.039901480721379466,
+   0.04000000000000001
+  ],
+  "z": [
+   2.424235257523932,
+   1.9860462854995902,
+   1.2762772989802151,
+   0.7329043433580698,
+   0.6481412897805319,
+   0.785028499071481,
+   0.765458801876134,
+   0.5157389911994948,
+   0.2786782815598169,
+   0.2820930410025979,
+   0.3823441392510674,
+   0.5931988022460498,
+   0.6272912536409164
+  ]
+ },
+ "T1b": {
+  "largest_amount_below_the_best_error": 0.0,
+  "patterns_not_at_nearest_grid_point": []
+ },
+ "T1c": {
+  "largest_error_minus_twice_best": -1.1048783751749223e-09
+ },
+ "conditioning": {
+  "median_condition_number": 314355.1552175625,
+  "largest_condition_number": 70220718860.6542,
+  "never_stop_eigen_route_against_pinv_largest_relative_difference": 3.946059436654714e-06
+ },
+ "T2": {
+  "median_never_stop_over_best_in_sample": 2.444194265718153,
+  "quartiles": [
+   1.827691198905452,
+   3.388117395842044
+  ],
+  "smallest": 1.0104842161736138,
+  "largest": 15.225969224022393,
+  "median_best_in_sample_error": 0.015597435596885301,
+  "median_never_stop_in_sample_error": 0.03809601099143554
+ },
+ "T3": {
+  "share_no_later": 0.9633333333333334,
+  "median_step_ratio": 0.36254107338444685,
+  "step_ratio_quartiles": [
+   0.21068951019550136,
+   0.5435049019607843
+  ],
+  "median_error_ratio": 1.3330033266077048,
+  "error_ratio_quartiles": [
+   1.1362140501017965,
+   1.7150145977524809
+  ],
+  "data_sets_with_infinite_discrepancy_step": 0,
+  "data_sets_with_infinite_hindsight_step": 0
+ },
+ "T4a": {
+  "median_ratio": 1.1018408200265024,
+  "quartiles": [
+   1.0293188722088364,
+   1.3090050828845192
+  ],
+  "largest": 56.95897010012087
+ },
+ "T4b": {
+  "violations": [],
+  "median_eps": 0.1248305432553408,
+  "median_hindsight_best_test_error_30_points": 0.04153797426381429,
+  "largest_error_minus_best_minus_2eps": -0.03950499531648168,
+  "median_error_above_best": 0.004293852643811002
+ },
+ "T5": {
+  "smallest_expected_minus_floor": 0.0009639592988738045,
+  "median_ratio_one_step_count_over_per_pattern_best": 1.4421103237867468,
+  "ratio_quartiles": [
+   1.2995527850608615,
+   1.6752710201548824
+  ],
+  "ratio_largest": 4.453808386620003,
+  "share_of_data_sets_with_90_percent_in_top_ten": 0.79,
+  "median_top_ten_energy_share": 0.946994038906411,
+  "smallest_top_ten_energy_share": 0.817752369075352,
+  "median_per_pattern_best": 0.011415919386008673,
+  "median_smallest_expected": 0.016632620338548967
+ },
+ "no_prediction": {
+  "median_hindsight_in_sample_step": 88.0,
+  "median_hindsight_test_step": 88.0,
+  "median_discrepancy_step": 30.0,
+  "median_held_out_step": 67.0,
+  "median_test_error": {
+   "hindsight (best test step, 40 points)": 0.03432409169602213,
+   "discrepancy (40 points)": 0.043360798117624694,
+   "held-out (own 30-point run)": 0.0494072671072361,
+   "never stop (40 points)": 0.1440349273094794,
+   "for reference: hindsight best of the 30-point run": 0.04153797426381429
+  },
+  "median_in_sample_clean_error": {
+   "hindsight": 0.015597435596885301,
+   "discrepancy": 0.022080204743764417,
+   "never_stop": 0.03809601099143554,
+   "per_pattern_best_from_formula": 0.011415919386008673
+  }
+ },
+ "diagram": {
+  "best_share": 0.8,
+  "best_error": 0.032,
+  "residual_share": 0.5527864045000421
+ },
+ "first_data_set": {
+  "hindsight_in_sample_step": 37.0,
+  "hindsight_test_step": 39.0,
+  "discrepancy_step": 11.0,
+  "held_out_step": 30.0,
+  "in_sample_error_never_stop": 0.02473631930685641,
+  "test_error_never_stop": 0.10004932029733844,
+  "per_pattern_best": 0.00842184829631216
+ },
+ "ratio_medians": {
+  "discrepancy": 1.3330033266077048,
+  "never_stop": 2.444194265718153,
+  "held_out": 1.1018408200265024
+ },
+ "pattern_clocks": {
+  "best_step_of_each_of_the_six_strongest_patterns": [
+   1.0,
+   4.0,
+   6.0,
+   37.0,
+   1.0,
+   51.0
+  ],
+  "hindsight_in_sample_step": 37.0
+ },
+ "verdicts": {
+  "CF": {
+   "held": true,
+   "kind": "check of a proved statement",
+   "detail": "largest difference between the closed form and 200 explicit steps 7.33e-15 (limit 1e-8)"
+  },
+  "T1a": {
+   "held": true,
+   "kind": "check of a proved statement",
+   "detail": "largest |z| over 13 step counts is 2.42 (limit 4)"
+  },
+  "T1b": {
+   "held": true,
+   "kind": "check of a proved statement",
+   "detail": "largest amount below the best error 0.00e+00 (slack 1e-12); patterns whose grid minimum is not at the nearest grid point: none of 40"
+  },
+  "T1c": {
+   "held": true,
+   "kind": "check of a proved statement",
+   "detail": "largest (error at the residual-equals-noise share) - 2 (best error) over 40 patterns is -1.10e-09 (slack 1e-12, from the formula)"
+  },
+  "T2": {
+   "held": true,
+   "kind": "prediction",
+   "detail": "median ratio 2.444 (needs to be above 2), 300 data sets"
+  },
+  "T3a": {
+   "held": true,
+   "kind": "prediction",
+   "detail": "discrepancy step <= hindsight-best step in 96.3% of 300 data sets (needs at least 70%)"
+  },
+  "T3b": {
+   "held": true,
+   "kind": "prediction",
+   "detail": "median of discrepancy step / hindsight-best step is 0.363 (quartiles 0.211, 0.544; needs 0.2 to 1.0)"
+  },
+  "T3c": {
+   "held": true,
+   "kind": "prediction",
+   "detail": "median of in-sample error at the discrepancy step / hindsight-best is 1.333 (quartiles 1.136, 1.715; needs 1.0 to 2.5)"
+  },
+  "T4a": {
+   "held": true,
+   "kind": "prediction",
+   "detail": "median of held-out test error / own-run hindsight-best is 1.102 (quartiles 1.029, 1.309; largest 56.959; needs below 1.6)"
+  },
+  "T4b": {
+   "held": true,
+   "kind": "check of a proved statement",
+   "detail": "data sets where the chosen step's test error exceeds best + 2 eps: 0 of 300; largest (chosen - best - 2 eps) is -3.950e-02"
+  },
+  "T5a": {
+   "held": true,
+   "kind": "check of a proved statement",
+   "detail": "smallest (expected error at any step - per-pattern best) over 300 data sets x 264 steps is 9.640e-04 (needs at least -1e-12); from the formula"
+  },
+  "T5b": {
+   "held": true,
+   "kind": "prediction",
+   "detail": "median of (best single step count) / (per-pattern best) is 1.442 (quartiles 1.300, 1.675; largest 4.454; needs below 3); from the formula"
+  },
+  "T5c": {
+   "held": false,
+   "kind": "prediction",
+   "detail": "79.0% of data sets have at least 90% of the signal energy in the 10 strongest patterns (needs at least 80%); median share 0.9470, smallest 0.8178"
+  }
+ },
+ "run_seconds": 2.6902689933776855
+}

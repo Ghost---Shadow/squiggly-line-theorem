@@ -2,7 +2,9 @@
 
 **In the repository:**
 [`WeightDecay.lean`](../lean/SquigglyLine/Supporting/Training/WeightDecay.lean),
-note [`weight-decay.md`](notes/supporting/training/weight-decay.md).
+[`WhenToStop.lean`](../lean/SquigglyLine/Supporting/Training/WhenToStop.lean),
+notes [`weight-decay.md`](notes/supporting/training/weight-decay.md) and
+[`when-to-stop.md`](notes/supporting/training/when-to-stop.md).
 **You need:** chapters 10 and 13.
 
 ## The idea
@@ -191,6 +193,71 @@ a new input by `overlap / (kernel_strength + decay_strength)`
 (`weight_decay_is_spare_parameters`). That is the same formula as when a pile of spare
 features each add strength to every pattern. So a model with many spare
 parameters acts like a smaller one with weight decay.
+
+## When to stop
+
+The proof above says what stopping does. It does not say when to stop. The author's
+question (proposal of 15 Dec 2026): is there a formal method for that? There are several,
+and each comes with what it needs and what it guarantees. The page
+[When to stop training](notes/supporting/training/when-to-stop.md) has them in full, with
+the proofs in [`WhenToStop.lean`](../lean/SquigglyLine/Supporting/Training/WhenToStop.lean).
+
+**One pattern.** Along one pattern the label is a signal `a` plus noise of variance `σ²`.
+A fit trained from zero has learned a share `f` of the label, the signal and the noise
+alike. Its expected error against the signal is
+
+`(1 − f)² a² + f² σ²`
+
+(**proved**, `expected_error_along_a_pattern_is_unlearned_signal_plus_learned_noise`). The
+first part is the signal still missing and it falls. The second is the noise let in and it
+rises.
+
+![For one pattern whose squared signal is four times the noise variance, against the share of the label learned: the signal still missing falls from 0.16 to zero, the noise let in rises from zero to 0.04, and their sum is lowest, 0.032, at a share of 0.8. Marked: the best share 0.8; the share 0.55 at which the residual equals the noise level; the share 1, never stopping, where the error is the whole noise, 0.04.](figures/stop-one-pattern-diagram.png)
+
+By hand, with `a = 0.4` and `σ² = 0.04`:
+
+| share learned | signal still missing | noise let in | error |
+|---|---|---|---|
+| 0 | 0.160 | 0 | 0.160 |
+| 0.5 | 0.040 | 0.010 | 0.050 |
+| 0.8 | 0.0064 | 0.0256 | **0.032** |
+| 1 (never stop) | 0 | 0.040 | 0.040 |
+
+```lean
+theorem best_share_to_learn_is_signal_over_signal_plus_noise
+    {signal noise_variance : ℝ}
+    (something_to_fit : 0 < signal ^ 2 + noise_variance) :
+    let best_share := signal ^ 2 / (signal ^ 2 + noise_variance)
+    let best_error := signal ^ 2 * noise_variance / (signal ^ 2 + noise_variance)
+    GET_PATTERN_ERROR signal noise_variance best_share = best_error
+      ∧ ∀ learned_share,
+          best_error ≤ GET_PATTERN_ERROR signal noise_variance learned_share := by
+```
+
+*In words:* the best share to learn is signal over signal plus noise: here
+`0.16 / 0.20 = 0.8`. The error falls until that share and rises after
+(`error_along_a_pattern_falls_until_the_best_share_and_rises_after`). Each pattern reaches
+its best share at its own step count, because each runs on its own clock ([chapter 18](18-strong-directions-first.md)). One
+step count for the whole model is a compromise between the patterns.
+
+**The rules.**
+
+| Rule | What it needs | What it guarantees |
+|---|---|---|
+| Stop when the training residual falls to the noise level (the discrepancy principle; **recalled**, Morozov 1966) | the noise level | pattern by pattern: half the best number of steps, and at most twice the best error (**proved**, `residual_at_the_noise_level_is_half_way_to_the_best_stop`, `stopping_when_the_residual_reaches_the_noise_level_costs_at_most_twice_the_best`) |
+| Stop at the step with the smallest error on held-out data | data set aside | a true error within twice the estimate's error of the best step (**proved**, `step_chosen_on_held_out_data_is_within_twice_the_estimate_error_of_the_best_step`) |
+| One step count in a window | that the strong patterns carry the signal | the signal not yet learned, plus the noise of the strong patterns, plus a small leak from the weak ones (**proved**, `one_step_count_for_all_patterns_costs_at_most_unlearned_signal_plus_noise_let_in`) |
+| Stop when the gradient is small | a floor on the kernel | the weights are close to the fully trained ones (**proved**, `small_gradient_means_close_to_the_fully_trained_weights`). This says training has finished. It does not say the finished model is the one to want. |
+
+**Measured** ([`when_to_stop.ipynb`](../experiments/connections/when_to_stop.ipynb): 40
+points, 200 wave features, noise 0.2, 300 data sets, one run, predictions written first).
+The best step in hindsight was step 88 (median). The discrepancy principle stopped at step
+30, with 1.33 times the best error. The held-out rule, with 10 of the 40 points set aside,
+was within 1.10 of the best step of its own run. Never stopping cost 2.44 times the best.
+Twelve of thirteen checks held; one of my thresholds failed by a point (79% against 80%;
+the page has it).
+
+![Box plots on a logarithmic axis of each rule's error divided by the best error in hindsight, over 300 data sets. Discrepancy principle: median 1.33. Never stopping: median 2.44. Held-out data: median 1.10, with a few data sets far above. Lines at ratio 1 and ratio 2.](figures/stop-rules-ratios.png)
 
 ## How this meets the squiggly line
 

@@ -85,6 +85,7 @@ In `SquigglyLine/Supporting/Training/`.
 | `Reparam`         | rescaling: same function, flatter by `c²`, farther by `|c|`      |
 | `SmallSteps`      | a square-law loss over `N` steps is at most `c D² / N`           |
 | `WeightDecay`     | weight decay leaves `mu / (lam + mu)`; early stopping matches it |
+| `WhenToStop` | the best stop for one pattern (signal over signal plus noise), the discrepancy principle within a factor two, one step count for all patterns, stopping on held-out data |
 | `BatchSize`       | two small steps = one big step minus an `η²` cross-kernel term   |
 | `ComputeBudget`   | `A / N + B / D` with `N D` fixed is least when the terms balance |
 | `CrossEntropy`    | softmax loss pushes by prediction minus label; same kernel       |
@@ -159,6 +160,7 @@ one. The notes are in `book/notes/connections/`.
 | `PrimeWaves`   | the waves of two primes reach every pair of phases and cover their band within a finite reach |
 | `ParityZigzag` | parity flips with every bit; deep tents compute it; a shallow network needs a unit per bit, less one |
 | `SquigglesPerParameter` | squiggles per number: steps pay a unit each at any depth; one wave pays in the size of its frequency; a leaky ReLU layer is a ReLU layer plus a line |
+| `TestTimeCompute` | more samples at test time: averaging keeps the bias and divides the noise by the count; tries with an exact checker fail geometrically; a vote of three helps above one half |
 -/
 -- 0. How statements are written
 import SquigglyLine.Style
@@ -219,6 +221,7 @@ import SquigglyLine.Supporting.Training.EdgeOfStability
 import SquigglyLine.Supporting.Training.Reparam
 import SquigglyLine.Supporting.Training.SmallSteps
 import SquigglyLine.Supporting.Training.WeightDecay
+import SquigglyLine.Supporting.Training.WhenToStop
 import SquigglyLine.Supporting.Training.BatchSize
 import SquigglyLine.Supporting.Training.ComputeBudget
 import SquigglyLine.Supporting.Training.CrossEntropy
@@ -279,6 +282,7 @@ import SquigglyLine.Connections.LongContextState
 import SquigglyLine.Connections.LoopedNetworks
 import SquigglyLine.Connections.LongContextPositions
 import SquigglyLine.Connections.Amplification
+import SquigglyLine.Connections.TestTimeCompute
 import SquigglyLine.Connections.ThinnedKeys
 import SquigglyLine.Connections.FourierSeries
 import SquigglyLine.Connections.SwiGLU

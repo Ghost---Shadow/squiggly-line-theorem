@@ -52,6 +52,7 @@ AFTER_CHAPTER = {
          "networks/polarizer-classifier.md", "networks/rubber-discs.md",
          "networks/rubber-disc-plate.md", "networks/packed-discs.md"],
     16: ["insights.md"],
+    20: ["supporting/training/weight-decay.md", "supporting/training/when-to-stop.md"],
     30: ["supporting/network-shape/vanishing-gradients.md", "supporting/network-shape/gain.md"],
     32: ["supporting/network-shape/depth-separation.md",
          "supporting/network-shape/universal-approximation.md",
