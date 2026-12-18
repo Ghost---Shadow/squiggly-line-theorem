@@ -42,6 +42,10 @@ python scripts/rules_of_thumb.py stale            # the pages changed since thei
 python scripts/rules_of_thumb.py mark-read 19-the-largest-step.md   # after reading a page again for rules
 ```
 
+The same two pages are also a Claude skill, `.claude/skills/training-rules-of-thumb/`, for an agent
+that checks a training run. Its copies of the checklist and the formulas are made by
+`python scripts/make_rules_skill.py --write` (run it after changing either page; CI runs `--check`).
+
 A new page of the book needs a row in `book/rules-of-thumb/pages-read.tsv`: read the page, add its
 rules to the checklist or a reason for having none, then `mark-read` it. A new result that changes
 what a practitioner should do gets a rule in the checklist in the same commit as its page.

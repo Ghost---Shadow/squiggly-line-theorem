@@ -217,6 +217,7 @@ takeaway, then "Key takeaways" and "What is not shown"), its claims are still ch
 
 - [x] `book/rules-of-thumb/README.md`: the checklist of best practices, what the model says against what practitioners say, with the page to read (written 18 Dec 2026, 93 rules; the author read it and said "seems good"; the formulas are on `formulas.md`)
 - [x] `book/rules-of-thumb/inverted-index.md`: from each page of the book to its rules, made by `scripts/rules_of_thumb.py`, with a check that fails when a page was not read or changed after it was read
+- [x] The rules of thumb as a Claude skill (asked 18 Dec 2026): `.claude/skills/training-rules-of-thumb/` (`SKILL.md`, a calculator `scripts/calculate.py`, and copies of the checklist and the formulas made and checked by `scripts/make_rules_skill.py`; a Sonnet helper wrote it, second read done). Not done: tried on a real training run; the links are built from the `origin` remote, so the check fails in a fork until `--write` is run there
 - [x] The formulas of the checklist as a widget: `book/rules-of-thumb/widget/` (three.js, kept in the repository, no request to another host; sliders for every setting, bars for the share of each pattern learned, a surface of the expected error over step count and weight decay, the read-out of `get_training_report` with the rule beside each line; a Sonnet helper wrote it, second read done). Not done: it is not in the site build, and orbiting with a real mouse was not tested
 
 ## The proposal of 8 Dec 2026
