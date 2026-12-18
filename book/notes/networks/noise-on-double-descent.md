@@ -134,6 +134,9 @@ theorem uncorrelated_label_noise_has_the_same_variance_along_every_direction
         ∫ outcome, noise outcome point * noise outcome other ∂noise_distribution
           = if point = other then noise_variance else 0) :
     let noise_along_direction : NoiseTerm Outcomes :=
+      fun outcome => ∑ point, direction point * noise outcome point
+    ∫ outcome, noise_along_direction outcome ^ 2 ∂noise_distribution
+      = noise_variance * ∑ point, direction point ^ 2 := by
 ```
 
 **Idea of the proof.** The square of a sum is a sum over all pairs. A pair of two different
@@ -164,6 +167,9 @@ theorem expected_test_error_is_the_clean_error_plus_noise_variance_times_amplifi
     let clean_error      := (clean_prediction - truth) ^ 2
     let amplification    := ‖influence‖ ^ 2                        -- it depends on the inputs only
     let expected_error   :=
+      ∫ outcome, (inner ℝ influence (clean_labels + noise outcome) - truth) ^ 2
+        ∂noise_distribution
+    expected_error = clean_error + noise_variance * amplification := by
 ```
 
 *In words:* `E (prediction − truth)² = (clean prediction − truth)² + σ² × |c|²`.

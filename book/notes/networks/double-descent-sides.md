@@ -63,6 +63,8 @@ theorem left_model_is_better_exactly_when_the_noise_is_above_the_crossing_level
     let left_error     := left_clean + noise_variance * left_amplification
     let right_error    := right_clean + noise_variance * right_amplification
     let crossing_level :=
+      (left_clean - right_clean) / (right_amplification - left_amplification)
+    left_error < right_error ↔ crossing_level < noise_variance := by
 ```
 
 **Idea of the proof.** Two lines. Subtract one from the other and solve for `σ²`.
@@ -142,6 +144,11 @@ theorem best_model_on_the_left_balances_clean_gain_against_noise_let_in
         ≤ clean_error (best_count + 2) + noise_variance * amplification (best_count + 2)) :
     let last_clean_gain    := clean_error best_count - clean_error (best_count + 1)
     let last_noise_let_in  :=
+      noise_variance * (amplification (best_count + 1) - amplification best_count)
+    let next_clean_gain    := clean_error (best_count + 1) - clean_error (best_count + 2)
+    let next_noise_let_in  :=
+      noise_variance * (amplification (best_count + 2) - amplification (best_count + 1))
+    last_noise_let_in ≤ last_clean_gain ∧ next_clean_gain ≤ next_noise_let_in := by
 ```
 
 Here the *noise let in* by a feature is `σ²` times the rise of the amplification when it is
@@ -168,6 +175,8 @@ theorem squared_influences_at_the_training_inputs_add_up_to_the_feature_count
     (features_are_independent : IsUnit (feature_matrixᵀ * feature_matrix).det) :
     let fitted_label_matrix := GET_FITTED_LABEL_MATRIX feature_matrix
     let amplification_at : Points → ℝ :=
+      fun point => ∑ label, fitted_label_matrix point label ^ 2
+    ∑ point, amplification_at point = Fintype.card Features := by
 ```
 
 **Idea of the proof.** The matrix `H = A (AᵀA)⁻¹ Aᵀ` turns the labels into the fitted
@@ -190,6 +199,8 @@ theorem at_the_training_inputs_each_feature_lets_in_one_share_of_the_noise
     let point_count : ℝ := Fintype.card Points
     let feature_count : ℝ := Fintype.card Features
     let mean_noise_part :=
+      (∑ point, noise_variance * ∑ label, fitted_label_matrix point label ^ 2) / point_count
+    mean_noise_part = noise_variance * (feature_count / point_count) := by
 ```
 
 At the training inputs, then, a feature is worth adding exactly when it removes more clean
@@ -242,6 +253,11 @@ theorem next_feature_helps_exactly_when_its_energy_is_above_the_noise_per_point_
     (more_than_one_point : 1 < point_count) :
     let points_left := point_count - feature_count - 1
     let risk_now :=
+      GET_GAUSSIAN_FEATURES_RISK unexplained noise_variance point_count feature_count
+    let risk_with_one_more :=
+      GET_GAUSSIAN_FEATURES_RISK (unexplained - next_energy) noise_variance point_count
+        (feature_count + 1)
+    risk_with_one_more < risk_now ↔ (unexplained + noise_variance) / points_left < next_energy := by
 ```
 
 **Idea of the proof.** Write the two risks, cross-multiply, and cancel.
@@ -266,6 +282,11 @@ theorem with_energy_falling_as_one_over_the_square_the_best_model_is_half_way
     (more_than_one_point : 1 < point_count) :
     let unexplained_after : ℝ → ℝ := fun count => signal_scale / (count + 1)
     let risk_now :=
+      GET_GAUSSIAN_FEATURES_RISK (unexplained_after feature_count) 0 point_count feature_count
+    let risk_with_one_more :=
+      GET_GAUSSIAN_FEATURES_RISK (unexplained_after (feature_count + 1)) 0 point_count
+        (feature_count + 1)
+    risk_with_one_more < risk_now ↔ 2 * feature_count + 3 < point_count := by
 ```
 
 **Idea of the proof.** By Theorem 6 the next feature helps when
@@ -481,6 +502,11 @@ theorem slowly_falling_tail_stops_the_best_model_early
     (past_the_best_share :
       falling_power * (point_count - feature_count - 2) ≤ feature_count + 1) :
     let risk_now :=
+      GET_GAUSSIAN_FEATURES_RISK unexplained_now noise_variance point_count feature_count
+    let risk_with_one_more :=
+      GET_GAUSSIAN_FEATURES_RISK unexplained_with_one_more noise_variance point_count
+        (feature_count + 1)
+    risk_now ≤ risk_with_one_more := by
 ```
 
 ```lean
@@ -498,6 +524,10 @@ theorem quickly_falling_tail_keeps_the_next_feature_worth_adding
       (falling_power + 1) * feature_count + 2 * falling_power + 1
         < falling_power * point_count) :
     let risk_now :=
+      GET_GAUSSIAN_FEATURES_RISK unexplained_now 0 point_count feature_count
+    let risk_with_one_more :=
+      GET_GAUSSIAN_FEATURES_RISK unexplained_with_one_more 0 point_count (feature_count + 1)
+    risk_with_one_more < risk_now := by
 ```
 
 **Idea of the proof.** By Theorem 6 a feature helps when the tail falls by more than one

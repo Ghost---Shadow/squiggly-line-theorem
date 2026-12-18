@@ -74,6 +74,9 @@ theorem average_of_samples_keeps_the_bias_and_divides_the_noise_by_the_count
           = if sample = other then noise_variance else 0) :
     let sample_count : ℝ := Fintype.card Samples
     let average_of_samples : Outcomes → ℝ :=
+      fun outcome => (∑ sample, (truth + bias + noise outcome sample)) / sample_count
+    ∫ outcome, (average_of_samples outcome - truth) ^ 2 ∂sampling_distribution
+      = bias ^ 2 + noise_variance / sample_count := by
 ```
 
 **Idea of the proof.** The average minus the truth is the bias plus the average of the
@@ -148,6 +151,10 @@ theorem averaging_correlated_samples_stalls_at_the_shared_part
           = if sample = other then noise_variance else shared_share * noise_variance) :
     let sample_count : ℝ := Fintype.card Samples
     let average_of_samples : Outcomes → ℝ :=
+      fun outcome => (∑ sample, (truth + bias + noise outcome sample)) / sample_count
+    ∫ outcome, (average_of_samples outcome - truth) ^ 2 ∂sampling_distribution
+      = bias ^ 2
+        + noise_variance * (shared_share + (1 - shared_share) / sample_count) := by
 ```
 
 In the example with `c = 0.25`: the error goes to `0.01 + 0.04 × 0.25 = 0.02`, however many
@@ -180,6 +187,8 @@ theorem majority_of_three_beats_one_sample_exactly_when_one_sample_beats_a_coin
     (right_chance_is_positive : 0 < right_chance)
     (right_chance_is_below_one : right_chance < 1) :
     let majority_right_chance :=
+      right_chance ^ 3 + 3 * right_chance ^ 2 * (1 - right_chance)
+    right_chance < majority_right_chance ↔ 1 / 2 < right_chance := by
 ```
 
 **Idea of the proof.** The gain is `p (1 − p) (2p − 1)`, and only the last factor can
@@ -213,6 +222,11 @@ theorem chance_that_every_try_fails_is_the_failure_chance_to_the_power_of_tries
     (wrong_answers : Set Answers)
     (try_count : ℕ) :
     let independent_tries : Measure (Fin try_count → Answers) :=
+      Measure.pi (fun _ => answer_distribution)
+    let every_try_fails : Set (Fin try_count → Answers) :=
+      Set.pi Set.univ (fun _ => wrong_answers)
+    independent_tries.real every_try_fails
+      = (answer_distribution.real wrong_answers) ^ try_count := by
 ```
 
 ### Theorems 8 and 9 (geometric, and how many tries)
@@ -261,6 +275,8 @@ theorem questions_of_mixed_difficulty_fail_more_often_than_the_average_chance_sa
     let question_count : ℝ := Fintype.card Questions
     let average_chance := (∑ question, success_chance question) / question_count
     let share_of_questions_still_failed :=
+      (∑ question, (1 - success_chance question) ^ try_count) / question_count
+    (1 - average_chance) ^ try_count ≤ share_of_questions_still_failed := by
 ```
 
 **Example (by hand).** Half the questions have `p = 0.4` and half have `p = 0`. The

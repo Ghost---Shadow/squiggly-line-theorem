@@ -120,9 +120,9 @@ theorem tent_loop_zigzags_on_the_grid
     (loop_count : ℕ)
     (grid_index : ℕ)
     (index_is_on_grid : grid_index ≤ 2 ^ loop_count) :
-    let grid_point : ℝ := (grid_index : ℝ) / 2 ^ loop_count
-    let loop_output := RUN_LOOP APPLY_TENT loop_count grid_point
-    let zigzag_value : ℝ := if Even grid_index then 0 else 1
+    let grid_point : ℝ := (grid_index : ℝ) / 2 ^ loop_count       -- the grid cuts [0, 1] into 2 ^ loop_count equal steps
+    let loop_output := RUN_LOOP APPLY_TENT loop_count grid_point  -- the same tent layer, run loop_count times
+    let zigzag_value : ℝ := if Even grid_index then 0 else 1      -- 0, 1, 0, 1, ... along the grid
     loop_output = zigzag_value :=
   tent_layers_zigzag_on_the_grid loop_count grid_index index_is_on_grid
 

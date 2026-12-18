@@ -165,6 +165,9 @@ These rules matter more than anything above.
   down to the line ending in `:= by`. You may leave out the comment. For
   a long statement you may quote a run of whole lines and say what you
   left out. Never retype, shorten or tidy a line.
+  `python scripts/sync_lean_blocks.py` lists the quotes that are no longer
+  the text of the theorem they name, and `--write` copies them again from
+  the source.
 - **Every theorem or definition name in backticks must exist** in the
   Lean files.
 - **Say which model.** Nearly every proof is for a simplified model: a

@@ -77,6 +77,8 @@ theorem expected_error_along_a_pattern_is_unlearned_signal_plus_learned_noise
     (noise_mean_square : ∫ outcome, noise outcome ^ 2 ∂noise_distribution = noise_variance)
     (signal learned_share : ℝ) :
     let expected_error :=
+      ∫ outcome, (learned_share * (signal + noise outcome) - signal) ^ 2 ∂noise_distribution
+    expected_error = GET_PATTERN_ERROR signal noise_variance learned_share := by
 ```
 
 **Idea of the proof.** The fit minus the signal is `−(1 − f) a + f ε`: a fixed miss plus
@@ -276,6 +278,17 @@ theorem one_step_count_for_all_patterns_costs_at_most_unlearned_signal_plus_nois
     (fastest_weak_rate_is_at_most_one : fastest_weak_rate ≤ 1)
     (step_count : ℕ) :
     let total_error :=
+      (∑ pattern, GET_PATTERN_ERROR (signal pattern) noise_variance
+          (1 - (1 - strong_rate pattern) ^ step_count))
+        + ∑ pattern, GET_PATTERN_ERROR 0 noise_variance
+          (1 - (1 - weak_rate pattern) ^ step_count)
+    let unlearned_signal :=
+      ((1 - slowest_strong_rate) ^ step_count) ^ 2 * ∑ pattern, signal pattern ^ 2
+    let noise_of_the_strong_patterns := Fintype.card Strong * noise_variance
+    let noise_let_in_by_the_weak_patterns :=
+      Fintype.card Weak * ((step_count * fastest_weak_rate) ^ 2 * noise_variance)
+    total_error
+      ≤ unlearned_signal + noise_of_the_strong_patterns + noise_let_in_by_the_weak_patterns := by
 ```
 
 *In words:* there is a window of step counts, late enough that the strong patterns are

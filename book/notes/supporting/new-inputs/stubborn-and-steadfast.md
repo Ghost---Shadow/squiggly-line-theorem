@@ -92,6 +92,14 @@ theorem outputs_along_a_pattern_move_at_most_root_strength_times_distance
     (pattern : Outputs)
     (weights start_weights : Weights) :
     let move_along_pattern :=
+      |inner ℝ pattern (predict weights - predict start_weights)|
+    let strength       := GET_PATTERN_STRENGTH predict pattern
+    let distance_moved := ‖weights - start_weights‖
+    move_along_pattern ≤ √strength * distance_moved := by
+  unfold_named_pieces
+  unfold GET_PATTERN_STRENGTH
+  rw [← map_sub, ← adjoint_inner_left, Real.sqrt_sq (norm_nonneg _)]
+  exact abs_real_inner_le_norm _ _
 ```
 
 **Idea of the proof.** The change along `u` is `u @ A @ d`, which is `(A.T @ u) @ d`. A dot
@@ -145,6 +153,10 @@ theorem more_stubborn_pattern_is_moved_less_by_every_weight_change_budget
     (weight_change_budget : ℝ)
     (budget_is_not_negative : 0 ≤ weight_change_budget) :
     let largest_move_of_first :=
+      √(GET_PATTERN_STRENGTH predict first) * weight_change_budget
+    let largest_move_of_second :=
+      √(GET_PATTERN_STRENGTH predict second) * weight_change_budget
+    largest_move_of_first ≤ largest_move_of_second := by
 ```
 
 **Why one word is about learning and the other about forgetting.** Both are read off the
@@ -228,6 +240,12 @@ theorem adding_features_never_makes_a_point_more_steadfast
     (added_features : Matrix Points Extra ℝ)
     (point : Points) :
     let grown_features : Matrix Points (Features ⊕ Extra) ℝ :=
+      Matrix.of (fun point => Sum.elim (old_features point) (added_features point))
+    GET_POINT_STEADFASTNESS grown_features point
+        = GET_POINT_STEADFASTNESS old_features point
+          + GET_POINT_STEADFASTNESS added_features point
+      ∧ GET_POINT_STEADFASTNESS old_features point
+        ≤ GET_POINT_STEADFASTNESS grown_features point := by
 ```
 
 ### Theorem 8 (when two points keep their order)
@@ -246,6 +264,9 @@ theorem order_of_two_points_is_kept_while_the_added_features_differ_by_less_than
         < GET_POINT_STEADFASTNESS old_features other
           - GET_POINT_STEADFASTNESS old_features steadier) :
     let grown_features : Matrix Points (Features ⊕ Extra) ℝ :=
+      Matrix.of (fun point => Sum.elim (old_features point) (added_features point))
+    GET_POINT_STEADFASTNESS grown_features steadier
+      < GET_POINT_STEADFASTNESS grown_features other := by
 ```
 
 **Example (by hand).** In the example `K[0, 0] = 1` and `K[1, 1] = 1.69`, a gap of 0.69.
@@ -346,6 +367,8 @@ theorem doubling_the_features_leaves_a_correlation_of_one_over_root_two
     (first_half_is_not_zero : first_half ≠ 0) :
     let after_doubling := first_half + second_half
     let correlation :=
+      inner ℝ first_half after_doubling / (‖first_half‖ * ‖after_doubling‖)
+    correlation = 1 / √2 := by
 ```
 
 **What follows** (**argued**, with the central limit theorem, **recalled**). For large `p`

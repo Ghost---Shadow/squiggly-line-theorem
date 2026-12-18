@@ -22,6 +22,11 @@ scripts/find_theorem.py index --write` and commit the page with the change. A ho
 first half: `scripts/refresh_theorem_index.py` says how to set it up. The tool does not know
 Mathlib, and `--help` says what else it misses.
 
+A Lean statement quoted in a Markdown file goes out of date when the source changes.
+`python scripts/sync_lean_blocks.py` lists the quotes that are no longer the text of the theorem
+they name, and `--write` rewrites them from the source (`--complete` also fills in quotes that
+leave lines out; a chapter may leave lines out on purpose, `book/WRITING.md`). CI runs the check.
+
 ## How a new result is made
 
 The author's order of work (2 Dec 2026), for every item of `PROGRESS.md`:
@@ -162,7 +167,7 @@ reached, the manager session does this, in order:
 6. **Push everything and release a tag, when the author says so** (pushes and tags wait for
    the author's word since 6 Dec 2026; until then leave the commits local and say so in the
    pick-up list): all checks green (`lake build`, `scripts/print_axioms.py
-   --check`, `scripts/find_theorem.py index --check`, `scripts/check_docs_lean.py`, `python
+   --check`, `scripts/find_theorem.py index --check`, `scripts/check_docs_lean.py`, `scripts/sync_lean_blocks.py`, `python
    book/tools/check_book.py`), then an annotated tag `v<next>` with release notes (what was added since
    the last tag, from `git log`), pushed with `git push origin <tag>`, and a GitHub release for it with
    `gh api`.
