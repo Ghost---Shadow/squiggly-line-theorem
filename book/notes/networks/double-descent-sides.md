@@ -1,7 +1,7 @@
 # The two sides of the double descent peak
 
 **Proofs:** [`DoubleDescentSides.lean`](../../../lean/SquigglyLine/Networks/DoubleDescentSides.lean), on top of [`DoubleDescentNoise.lean`](../../../lean/SquigglyLine/Networks/DoubleDescentNoise.lean).
-**Experiments:** [`double_descent_sides.ipynb`](../../../experiments/connections/double_descent_sides.ipynb).
+**Experiments:** [`double_descent_sides.ipynb`](../../../experiments/connections/double_descent_sides.ipynb), and for Section 8 [`double_descent_sides_right.ipynb`](../../../experiments/connections/double_descent_sides_right.ipynb).
 
 > Each side's expected test error is a straight line in the noise variance. The model with
 > the smaller clean error wins when the noise is small, the model that amplifies less wins
@@ -597,6 +597,265 @@ winning in 89% and 26% of 100 draws against the notebook's 86.5% and 26.5% of 20
 ![Bars: the right side of the peak wins in 26.5% of draws with one input and 86.5% with two; beside them the median test errors of the best left model and the right model.](../../figures/sides-egg-carton-which-side.png)
 
 
+## 8. The right side of the peak, in the Gaussian model
+
+Sections 5 and 6 used the Gaussian-features model on the left of the peak only. The same
+model has a formula on the right, for the fit with the **smallest weights** among those that
+pass through every label (the *minimum-norm interpolant*, also called ridgeless least
+squares). With `p > n + 1` features in the model, signal energy `S` on those features
+(**explained**) and `T` on the features left out (**unexplained**), the expected squared
+error at a fresh input is
+
+`S × (1 − n/p) + (T + σ²) × (p − 1) / (p − n − 1)`
+
+(**recalled**: Belkin, Hsu and Xu 2020, Theorem 1. It is a definition in Lean, not proved
+there. The notebook checks it by simulation, below.)
+
+```lean
+noncomputable def GET_GAUSSIAN_FEATURES_RISK_PAST_THE_PEAK
+    (explained unexplained noise_variance point_count feature_count : ℝ) : ℝ :=
+```
+
+*In words.* The fit can only move the weights inside the span of the `n` training inputs,
+which is `n` of the `p` directions. So it recovers the share `n/p` of the signal on its
+features and leaves `1 − n/p` of it out of reach. Everything it cannot explain, `T + σ²`, is
+let in with the factor `n / (p − n − 1)`, which is huge just past the peak and falls as
+features are added. The two shares move in opposite directions:
+
+![Two curves against the number of features p in the model, from 42 to 400, for 40 points, on log scales. The share of the signal kept out of reach, 1 − n/p, rises from 0.05 towards 1. The share of everything unexplained that is let in, n/(p − n − 1), falls from 40 to 0.11. They cross near p = 105.](../../figures/sides-right-two-shares-diagram.png)
+
+*The two shares of the formula for 40 points, drawn from the formula. More features lose
+more of the signal and let less of the rest in.*
+
+The theorems below are all read off this formula. The one that uses the most of the others
+comes first.
+
+### Theorem 13 (a target that fits in half the points is best learned on the left)
+
+> Suppose the whole signal sits on at most half as many features as there are points, and
+> the signal energy is above the noise variance. Then the left model with those features
+> beats every model on the right of the peak, however many features that model has and
+> whichever part of the signal they carry (**proved** from the two recalled formulas).
+
+```lean
+theorem target_that_fits_in_half_the_points_is_best_learned_on_the_left_when_signal_is_above_noise
+    {signal explained unexplained noise_variance : ℝ}
+    {point_count left_feature_count right_feature_count : ℝ}
+    (explained_is_not_negative : 0 ≤ explained)
+    (unexplained_is_not_negative : 0 ≤ unexplained)
+    (the_two_parts_are_the_signal : explained + unexplained = signal)
+    (noise_variance_is_positive : 0 < noise_variance)
+    (signal_is_above_noise : noise_variance < signal)
+    (at_most_half_the_points : 2 * left_feature_count + 1 ≤ point_count)
+    (more_than_one_point : 1 < point_count)
+    (past_the_peak : point_count + 1 < right_feature_count) :
+    let left_risk :=
+      GET_GAUSSIAN_FEATURES_RISK 0 noise_variance point_count left_feature_count
+    let right_risk :=
+      GET_GAUSSIAN_FEATURES_RISK_PAST_THE_PEAK explained unexplained noise_variance point_count
+        right_feature_count
+    left_risk < right_risk := by
+```
+
+**Idea of the proof.** The left model explains everything, so its error is the noise times
+`(n − 1) / (n − p − 1)`, and with `p` at most half of `n` that factor is at most 2: the error
+is at most `2σ²`. The right model's error is above its kept signal plus the rest over the
+kept share (the step behind Theorem 16). That bound is lowest when the right model's
+features carry all the signal, and then it is at least `2 √(signal × σ²)`, which is above
+`2σ²` because the signal is above the noise.
+
+**Example (by hand).** 40 points, signal 1 on the first ten features, noise variance 0.25.
+Left, 10 features: `0.25 × 39/29 = 0.34`. Right, with 80 features of which 70 are empty:
+`1 × (1 − 40/80) + 0.25 × 79/39 = 0.50 + 0.51 = 1.01`. With 120: `0.67 + 0.38 = 1.04`. No
+number of features on the right gets below `2 √(1 × 0.25) = 1`.
+
+*So for a target the small model can already hold, going past the peak is a loss, however
+far.* The waves at height 1 in Section 6 behave this way (**measured** there: the left side
+wins in every draw), though waves at random inputs are not Gaussian features.
+
+### Theorem 14 (equally weak features: when going past the peak is worth it)
+
+> Let the signal be spread equally over `D` features, with `D` at least `n − 1`.
+> 1. No model on the left beats predicting zero.
+> 2. Past the peak every added feature helps, so the best model on the right has all `D`.
+> 3. The model with all `D` features beats predicting zero exactly when the signal per
+>    feature is above the noise per spare feature: `σ² / (D − n − 1) < S / D`
+>
+> (**proved** from the recalled formulas).
+
+```lean
+theorem with_equally_weak_features_all_of_them_beat_predicting_zero_exactly_when_signal_per_feature_is_above_noise_per_spare_feature
+    {signal noise_variance point_count all_feature_count : ℝ}
+    (point_count_is_positive : 0 < point_count)
+    (past_the_peak : point_count + 1 < all_feature_count) :
+    let risk_with_all_features :=
+      GET_GAUSSIAN_FEATURES_RISK_PAST_THE_PEAK signal 0 noise_variance point_count
+        all_feature_count
+    let risk_of_predicting_zero := signal + noise_variance
+    risk_with_all_features < risk_of_predicting_zero
+      ↔ noise_variance / (all_feature_count - point_count - 1) < signal / all_feature_count := by
+```
+
+```lean
+theorem with_equally_weak_features_every_feature_added_past_the_peak_helps
+    {signal noise_variance point_count feature_count all_feature_count : ℝ}
+    (signal_is_positive : 0 < signal)
+    (noise_variance_is_not_negative : 0 ≤ noise_variance)
+    (point_count_is_positive : 0 < point_count)
+    (past_the_peak : point_count + 1 < feature_count)
+    (not_the_last_feature : feature_count + 1 ≤ all_feature_count) :
+    let risk_with : ℝ → ℝ := fun count =>
+      GET_GAUSSIAN_FEATURES_RISK_PAST_THE_PEAK (signal * (count / all_feature_count))
+        (signal * (1 - count / all_feature_count)) noise_variance point_count count
+    risk_with (feature_count + 1) < risk_with feature_count := by
+```
+
+```lean
+theorem with_equally_weak_features_no_model_on_the_left_beats_predicting_zero
+    {signal noise_variance point_count feature_count all_feature_count : ℝ}
+    (signal_is_not_negative : 0 ≤ signal)
+    (noise_variance_is_not_negative : 0 ≤ noise_variance)
+    (feature_count_is_not_negative : 0 ≤ feature_count)
+    (before_the_peak : feature_count + 1 < point_count)
+    (at_least_as_many_features_as_points : point_count - 1 ≤ all_feature_count) :
+    let unexplained := signal * (1 - feature_count / all_feature_count)
+    signal + noise_variance
+      ≤ GET_GAUSSIAN_FEATURES_RISK unexplained noise_variance point_count feature_count := by
+```
+
+**Idea of the proof.** On the left, a model with `p` of the `D` features explains the share
+`p/D` and pays the factor `(n − 1)/(n − p − 1)` on the rest; with `D ≥ n − 1` the product is
+never below 1. On the right, an added feature brings its own share of signal into the model
+and damps the rest, and both help. For part 3, write the error with all the features as
+"predicting zero, minus the signal recovered, plus the noise let in" (Theorem 17) and
+compare the last two.
+
+**Example (by hand).** 40 points, 120 features, signal 1 spread equally. With noise variance
+0.25: `1 × (1 − 40/120) + 0.25 × 119/79 = 0.67 + 0.38 = 1.04`, against 1.25 for predicting
+zero. Worth it. With noise variance 1.5: `0.67 + 2.26 = 2.93`, against 2.5. Not worth it.
+The border is at `σ² = 79/120`, about 0.66.
+
+*This is the opposite case to Theorem 13: a target that no small model can hold. Then the
+left side is useless, and the right side is worth it only when the noise is low enough.*
+
+### Theorem 15 (one more feature with no signal)
+
+> Past the peak, adding a feature that carries no signal helps exactly when
+> `S / (p (p + 1)) < (T + σ²) / ((p − n − 1)(p − n))`: the signal it puts out of reach is
+> less than the noise it damps (**proved**).
+
+```lean
+theorem past_the_peak_one_more_empty_feature_helps_exactly_when_it_damps_more_than_it_loses
+    {explained unexplained noise_variance point_count feature_count : ℝ}
+    (point_count_is_positive : 0 < point_count)
+    (past_the_peak : point_count + 1 < feature_count) :
+    let risk_now :=
+      GET_GAUSSIAN_FEATURES_RISK_PAST_THE_PEAK explained unexplained noise_variance point_count
+        feature_count
+    let risk_with_one_more :=
+      GET_GAUSSIAN_FEATURES_RISK_PAST_THE_PEAK explained unexplained noise_variance point_count
+        (feature_count + 1)
+    let signal_lost := explained / (feature_count * (feature_count + 1))
+    let noise_damped :=
+      (unexplained + noise_variance)
+        / ((feature_count - point_count - 1) * (feature_count - point_count))
+    risk_with_one_more < risk_now ↔ signal_lost < noise_damped := by
+```
+
+**Idea of the proof.** Subtract the formula at `p` from the formula at `p + 1`. The first
+term rises by `S n / (p (p + 1))` and the second falls by
+`(T + σ²) n / ((p − n − 1)(p − n))`.
+
+**Example (by hand).** 40 points, signal 1 on the first ten features, 46 features in the
+model. With noise variance 0.01: signal lost `1/(46 × 47) = 0.00046`, noise damped
+`0.01/(5 × 6) = 0.00033`. One more empty feature hurts. With noise variance 1.5 the noise
+damped is `1.5/30 = 0.05`, and it helps; it goes on helping at every `p`, because
+`(p − 41)(p − 40) < 1.5 p (p + 1)` always.
+
+*Empty features act like a regulariser: they spread the fit over more directions, which
+shrinks both the signal and the noise in it.* (**Recalled:** adding features of no signal to
+a minimum-norm fit is known to act like ridge regression.)
+
+### Theorem 16 (a floor on the right)
+
+> Past the peak the error is above `2 √(S × (T + σ²))`, whatever the number of features.
+> Predicting zero costs `S + T + σ²` (**proved**).
+
+```lean
+theorem past_the_peak_the_risk_is_above_twice_the_geometric_mean_of_signal_and_the_rest
+    {explained unexplained noise_variance point_count feature_count : ℝ}
+    (explained_is_not_negative : 0 ≤ explained)
+    (the_rest_is_positive : 0 < unexplained + noise_variance)
+    (point_count_is_positive : 0 < point_count)
+    (past_the_peak : point_count + 1 < feature_count) :
+    2 * Real.sqrt (explained * (unexplained + noise_variance))
+      < GET_GAUSSIAN_FEATURES_RISK_PAST_THE_PEAK explained unexplained noise_variance
+          point_count feature_count := by
+```
+
+**Idea of the proof.** The error is above `S k + (T + σ²) / k` for the kept share
+`k = 1 − n/p`
+(`past_the_peak_the_risk_is_above_kept_signal_plus_the_rest_over_the_kept_share`), and a
+number plus a product over that number is at least twice the root of the product.
+
+### Theorem 17 (the formula taken apart)
+
+> Past the peak, the error is the error of predicting zero, minus the signal recovered
+> `S × n/p`, plus what is let in, `(T + σ²) × n / (p − n − 1)` (**proved**; it is the formula
+> rearranged).
+
+```lean
+theorem past_the_peak_the_risk_is_predicting_zero_minus_signal_recovered_plus_noise_let_in
+    {explained unexplained noise_variance point_count feature_count : ℝ}
+    (point_count_is_positive : 0 < point_count)
+    (past_the_peak : point_count + 1 < feature_count) :
+    let risk_of_predicting_zero := explained + unexplained + noise_variance
+    let signal_recovered := explained * (point_count / feature_count)
+    let noise_let_in :=
+      (unexplained + noise_variance) * (point_count / (feature_count - point_count - 1))
+    GET_GAUSSIAN_FEATURES_RISK_PAST_THE_PEAK explained unexplained noise_variance point_count
+        feature_count
+      = risk_of_predicting_zero - signal_recovered + noise_let_in := by
+```
+
+### Measured: the recalled formula, and the three cases
+
+[`double_descent_sides_right.ipynb`](../../../experiments/connections/double_descent_sides_right.ipynb):
+40 points, 120 features in all, signal energy 1, 4000 draws of the inputs and the noise for
+every setting, one seed. The six items were written before the run
+([`PREDICTIONS-sides-right-of-the-peak.md`](../../../experiments/connections/PREDICTIONS-sides-right-of-the-peak.md))
+and all six held.
+
+![Two panels of mean test error against the number of features, on a log scale, with a dotted line at 40 features. Left panel, equal energy on every feature: the error rises to the peak from the left and falls all the way to 120 features on the right, for noise variance 0 and 0.25. Right panel, energy falling as one over j squared: the lowest error is on the left near 20 features; on the right the error falls from the peak, and with no noise it rises again after 46 features. Measured points lie on the lines of the formulas.](../../figures/sides-right-formula-check.png)
+
+*Both recalled formulas against 4000 draws. Points are measured means with their standard
+errors, lines are the formulas.*
+
+- **The recalled formula holds in simulation** (a check, not a proof): at all 32 points on the
+  right from 46 to 120 features the mean is within the margin set before the run (4 standard
+  errors or 3%), and the largest gap is half the margin. The left formula holds at its 20
+  points too. With the `− 1` dropped from `p − n − 1` the same check rejects 15 of the 32
+  points, so it can fail.
+- **Theorem 13** (signal on the first ten features, noise variance 0.25): the left model with
+  10 features has mean error 0.337. The best on the right is 1.004, at 80 features. The floor
+  of Theorem 16 is 1.
+- **Theorem 14** (equal energies): the mean falls at every step from 46 to 120 features. With
+  all 120 it is 1.045 against 1.25 for predicting zero at noise variance 0.25, and 2.928
+  against 2.50 at noise variance 1.5, on either side of the border 0.66 as the theorem says.
+- **Theorem 15** (signal on the first ten features, the rest empty): at noise variance 1.5
+  the mean falls at every step to 120 features. At noise variance 0.01 the lowest point of
+  both the measured mean and the formula is at 46 features, and more empty features make it
+  worse.
+
+![Two panels, signal on the first ten features only: mean test error against the number of features from 46 to 120. At noise variance 1.5 the error falls all the way. At noise variance 0.01 it is lowest at 46 features and rises after. Measured points lie on the formula's line.](../../figures/sides-right-empty-features.png)
+
+*Adding features that carry no signal: it helps at high noise and hurts at low noise.
+Measured, 4000 draws, one seed.*
+
+A second read with another script and seed (3000 draws) gave the same numbers at seven
+points, for example 1.044 ± 0.001 against the formula's 1.043, and 0.335 ± 0.001 against
+0.336.
+
 ## Key takeaways
 
 - **Left against right is a comparison of two straight lines** in the noise variance. The
@@ -607,6 +866,13 @@ winning in 89% and 26% of 100 draws against the notebook's 86.5% and 26.5% of 20
   lets in. At the training inputs that cost is exactly `σ² / n` per feature.
 - **Half way** is exact in the Gaussian-features model for energy falling as `1/j²` with
   clean labels. Noise moves the best model left; faster decay moves it right.
+- **Which side, in the Gaussian model, depends on where the signal sits.** A target that fits
+  in half the points is best learned on the left, however large the right model (Theorem 13).
+  A signal spread over more features than there are points is out of reach on the left, and
+  the right side is worth it exactly when the signal per feature is above the noise per spare
+  feature (Theorem 14).
+- **Features with no signal act as a regulariser past the peak:** they help when the noise is
+  high and hurt when it is low (Theorem 15).
 - **For the waves** the best left model is at about a third of the way (0.35, 0.33, 0.31 of
   `n` for 20, 40, 80 points), and at 0.35, 0.28, 0.21 with noise 0.2.
 
@@ -621,8 +887,8 @@ winning in 89% and 26% of 100 draws against the notebook's 86.5% and 26.5% of 20
   statements (Theorems 10 and 11), each under a hypothesis on how the tail falls over one
   step. Theorem 12 supplies that hypothesis for exponents up to one; for larger exponents
   it is not in Lean.
-- The right side of the peak in the Gaussian model (its formula past the threshold) is not
-  used here.
+- The formula on the right of the peak is **recalled** too (Section 8). Its proof is not in the
+  repository, and the theorems of Section 8 are about the formula, not about a trained network.
 - For the egg carton the exponent of the tail is **argued** and **measured**, not proved. Three and more inputs were not run.
 - Everything is for a fit that is linear in the labels.
 
@@ -631,4 +897,5 @@ winning in 89% and 26% of 100 draws against the notebook's 86.5% and 26.5% of 20
 ```bash
 cd lean && lake build SquigglyLine.Networks.DoubleDescentSides
 jupyter nbconvert --to notebook --execute --inplace experiments/connections/double_descent_sides.ipynb
+jupyter nbconvert --to notebook --execute --inplace experiments/connections/double_descent_sides_right.ipynb   # Section 8, about a minute
 ```

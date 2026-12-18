@@ -288,7 +288,8 @@ below the peak, as for one input.
 ![Bars: the right side of the peak wins in 26.5% of draws with one input and 86.5% with two; beside them the median test errors of the best left model and the right model.](figures/sides-egg-carton-which-side.png)
 
 **The right side in the same model** (**proved** from a second recalled formula, Belkin,
-Hsu and Xu, 2020, which the repository has not yet checked with numbers). A target that
+Hsu and Xu, 2020; it held in a simulation of 4000 draws, see
+[the two sides of the peak](notes/networks/double-descent-sides.md), Section 8). A target that
 fits in half the points is best learned on the left whenever the signal is above the noise
 (`target_that_fits_in_half_the_points_is_best_learned_on_the_left_when_signal_is_above_noise`).
 A target spread evenly over many weak features is the opposite case: no model on the left
@@ -343,7 +344,7 @@ chapter 44.
   test error peaks at the wall is **measured**, and **proved** only through Theorem 2, for
   the part that the noise adds.
 - The two risk formulas of the Gaussian-features model are **recalled** and taken as
-  definitions. The one for the right side has not been checked with numbers here.
+  definitions. Both held in simulation; neither is proved in the repository.
 - Waves at random inputs are not Gaussian features: the best left model is at a third, not
   half, and why is **open**.
 - The egg carton numbers of Section 6 are for one target, one noise level and 40 points.

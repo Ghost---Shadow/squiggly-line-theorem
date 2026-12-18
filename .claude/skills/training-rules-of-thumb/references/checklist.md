@@ -137,7 +137,12 @@ calculator are on their own page: **[Formulas](formulas.md)**.
   - **Model:** on each side the expected test error is a straight line in the noise variance.
     The model with the smaller clean error wins at low noise, the one that amplifies noise
     less wins at high noise, and the lines cross at one noise level (**proved**). Both orders
-    occur in the repository's runs (**measured**).
+    occur in the repository's runs (**measured**). In the Gaussian-features model it also
+    depends on where the signal sits: a target that fits in half as many features as there
+    are points is learned better by the small model than by any large one, and a signal
+    spread over more features than points is worth a large model exactly when the signal per
+    feature is above the noise per spare feature (**proved** from a recalled formula that
+    held in 4000 simulated draws).
   - **Verdict:** limits both sayings. Neither side wins always.
   - **Read:** [the two sides of the peak](https://github.com/Ghost---Shadow/squiggly-line-theorem/blob/main/book/notes/networks/double-descent-sides.md), [61. Double descent](https://github.com/Ghost---Shadow/squiggly-line-theorem/blob/main/book/61-double-descent.md)
 - [ ] **S5. Under the peak, the best model is well short of the peak.**
