@@ -573,8 +573,9 @@ The items were written before the run in
 [`PREDICTIONS-sides-egg-carton.md`](../../../experiments/connections/PREDICTIONS-sides-egg-carton.md);
 the notebook is
 [`double_descent_sides_egg_carton.ipynb`](../../../experiments/connections/double_descent_sides_egg_carton.ipynb).
-8 of 10 items held and **2 predictions failed** (**measured**). The notebook has had one reader
-so far: its figures were looked at, and its numbers were not yet recomputed with a second seed.
+8 of 10 items held and **2 predictions failed** (**measured**). A second reader recomputed the
+main numbers with a separate script and seed: the same slopes and best shares, and the right side
+winning in 89% and 26% of 100 draws against the notebook's 86.5% and 26.5% of 200.
 
 ![The share of the target not explained by the first p features, on log axes. One input falls with slope about minus 0.92; the egg carton stays flat for about the first 20 features and then falls with slope about minus 0.50.](../../figures/sides-egg-carton-tail.png)
 

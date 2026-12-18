@@ -281,8 +281,8 @@ about `√p`, so the unexplained part falls more slowly.
 The measured slope of the tail is −0.50 with two inputs and −0.92 with one, which puts the
 best left model at about a third of the points against about a half. The left side then has
 less to offer: with 40 points and noise 0.2 the right side wins in 86.5% of the draws with
-two inputs and in 26.5% with one (**measured**, one run of 200 draws, features scaled by
-`1/k`). With features at height 1 the earlier run on the egg carton found the best model
+two inputs and in 26.5% with one (**measured**, 200 draws, features scaled by `1/k`; a
+second script with its own seed gave 89% and 26% over 100 draws). With features at height 1 the earlier run on the egg carton found the best model
 below the peak, as for one input.
 
 ![Bars: the right side of the peak wins in 26.5% of draws with one input and 86.5% with two; beside them the median test errors of the best left model and the right model.](figures/sides-egg-carton-which-side.png)
@@ -346,7 +346,7 @@ chapter 44.
   definitions. The one for the right side has not been checked with numbers here.
 - Waves at random inputs are not Gaussian features: the best left model is at a third, not
   half, and why is **open**.
-- The egg carton numbers of Section 6 are one run that has had one reader.
+- The egg carton numbers of Section 6 are for one target, one noise level and 40 points.
 - Deep double descent against training time, and against the amount of data, are not
   treated.
 

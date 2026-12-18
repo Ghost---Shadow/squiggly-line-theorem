@@ -43,7 +43,7 @@ chapter lacks any of the four is also an item.
 <!-- burndown:start -->
 ![Burn-down chart: items still to do against the date, with the straight line to zero](book/notes/burndown.svg)
 
-**ETA 2027-02-21.** 370.0 items are left. The pace so far is 40 items per working day (281 items ticked on 7 working days), and the project is worked on 1 day a week, so that is 9.2 more working days. That is a short history, and the items are not of equal size, so treat it as a guess, not a promise. 6 more items were ticked in overtime, outside the working day. They lower the items left and are not counted in the pace. As of 2026-12-18. The blue line is read from git (every commit that changed this list); the dashed line is the straight line to zero at that pace. When items are added to the list the blue line goes up; such a step is not counted in the pace.
+**ETA 2027-02-20.** 369.0 items are left. The pace so far is 40 items per working day (282 items ticked on 7 working days), and the project is worked on 1 day a week, so that is 9.2 more working days. That is a short history, and the items are not of equal size, so treat it as a guess, not a promise. 6 more items were ticked in overtime, outside the working day. They lower the items left and are not counted in the pace. As of 2026-12-18. The blue line is read from git (every commit that changed this list); the dashed line is the straight line to zero at that pace. When items are added to the list the blue line goes up; such a step is not counted in the pace.
 <!-- burndown:end -->
 
 ## First priority since 2 Dec 2026: the egg carton model
@@ -122,7 +122,7 @@ claim turns out false in general ends as a conditional statement with a countere
 - [x] Lean: the best left model balances clean gain against noise let in; one share of the noise per feature at the training inputs (the trace of the fitted-label matrix); in the Gaussian model one more feature helps exactly while `2p + 3 < n` when the energy falls as one over the square, and noise moves the best model left
 - [x] Notebook: `double_descent_sides.ipynb` (of 8 predictions 7 held). For the waves the best left model is at about a third of the way, not half (7, 13, 25 features for 20, 40, 80 points). Failed: for the `1/k` waves the right side wins in 55% of 300 draws at noise 0.2, not over 60%
 - [ ] The two sides, still open: why the waves put the best left model at a third when the Gaussian model says half (the target's energy does fall as one over the square); the right side of the peak in the Gaussian model; the Lean restyled (step 4) and a section in chapter 10 (step 5)
-- [ ] The same for the egg carton (two inputs), after one input is done
+- [x] The same for the egg carton (two inputs): with two inputs the unexplained part falls as about one over the root of the feature count (slope -0.50 against -0.92), which puts the best left model at about a third of the points, and the right side wins in 86.5% of draws against 26.5% (`book/notes/networks/double-descent-sides.md` section 7, three theorems in `DoubleDescentSides.lean`, `experiments/connections/double_descent_sides_egg_carton.ipynb`; 8 of 10 items held, P2b and P3a failed; second read done). Not done: the Lean restyled, three and more inputs
 - [x] A chapter of its own from the five double descent pages: `book/61-double-descent.md` (asked for by the author on 18 Dec 2026; appended as chapter 61 so that no chapter is renumbered; the five pages now follow it in the contents)
 
 ### Stubbornness and steadfastness
