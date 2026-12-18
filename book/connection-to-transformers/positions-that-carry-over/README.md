@@ -435,10 +435,10 @@ shows none, by `stretched_clock_shows_only_phases_seen_in_training`.
 
 ## Bibliography
 
+- [@su2021roformer]
+- [@raffel2019t5]
+- [@press2021alibi]
 - [@chen2023positional]
 - [@peng2023yarn]
-- [@press2021alibi]
-- [@raffel2019t5]
-- [@su2021roformer]
 
 Previous: [53. Gated layers: SwiGLU, products and squiggles](../../connection-to-gated-layers/gated-layers/README.md) · Next: [55. Attending to less](../attending-to-less/README.md)

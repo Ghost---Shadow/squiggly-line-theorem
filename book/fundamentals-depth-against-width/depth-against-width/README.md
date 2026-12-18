@@ -21,8 +21,8 @@ network with one hidden layer follows a function of slope at most
 `slope_limit` to within `tolerance` with about `slope_limit / tolerance`
 units. From below: a function with many turns costs one unit per turn
 when the network is wide and shallow, and only a few neurons when it is
-deep (**recalled**: Telgarsky 2016, "Benefits of depth in neural
-networks"). Chapter 8 met the second result. Here you see both together,
+deep (**recalled**: Telgarsky 2016 [@telgarsky2016benefits], "Benefits of depth in neural
+networks" [@telgarsky2016benefits]). Chapter 8 met the second result. Here you see both together,
 and a third result that follows from the first.
 
 > Wide and shallow pays one unit per turn. Deep pays one layer per
@@ -267,5 +267,9 @@ units. (2) The error bound is `2 × 3 / piece_count = 6 / piece_count`.
 For this to be at most 0.1 you need `piece_count` of at least 60, which
 means `2 × 60 = 120` units. (3) At most `2 × (1 + 2 + 3) / 100 = 0.12`, by
 `edge_curve_is_a_few_folds`.
+
+## Bibliography
+
+- [@telgarsky2016benefits]
 
 Previous: [31. Skips and normalisation](../../fundamentals-skips-and-normalisation/skips-and-normalisation/README.md) · Next: [33. Convolution](../../fundamentals-convolution/convolution/README.md)

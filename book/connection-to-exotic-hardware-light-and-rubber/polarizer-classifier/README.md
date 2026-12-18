@@ -1,6 +1,6 @@
 # A trained plate between two polarizers
 
-**Code:** [`book/utils/optics/`](../../utils/optics). **Proofs:**
+**Code:** [`polarizer-classifier/`](.). **Proofs:**
 [`TrainedPlate.lean`](TrainedPlate.lean),
 [`TravellingLight.lean`](../polarizers/TravellingLight.lean).
 **Builds on:**
@@ -245,8 +245,8 @@ when it counts as failed, and the same rule is applied to every seed.
 Everything in this section is **measured** or **checked**, and every number
 is printed in
 [`polarizer_classifier.ipynb`](polarizer_classifier.ipynb).
-The training runs are in [`run_sweep.py`](../../utils/optics/run_sweep.py)
-and the model in [`optics.py`](../../utils/optics/optics.py).
+The training runs are in [`run_sweep.py`](run_sweep.py)
+and the model in [`optics.py`](../polarizers/optics.py).
 
 **The setting.** Pixels of 2 wavelengths. The digit is 56 pixels wide, the
 plate 96, the ten windows 12 each. The gap is 636 wavelengths, from the rule
@@ -339,7 +339,7 @@ All **measured**, three seeds, the 10,000 test digits. The numbers are
 printed in
 [`plates_that_can_be_made.ipynb`](plates_that_can_be_made.ipynb)
 and the runs are in
-[`run_fabrication.py`](../../utils/optics/run_fabrication.py). Two of
+[`run_fabrication.py`](run_fabrication.py). Two of
 the five predictions failed.
 
 | what was done to the plates | one plate between crossed polarizers | three polarizer plates |
@@ -389,7 +389,7 @@ angles hardly matters. Position matters most: a plate that is 2 pixels off,
 4 wavelengths, costs the free stack about a quarter of its accuracy, and
 training with random shifts brings that down to about 0.015. The four-level
 plates of one run are saved as images in
-[`book/utils/optics/results/`](../../utils/optics/results), with a
+[`results/`](results), with a
 note on how to read them.
 
 ## Two more runs: predictions, written before the run (19 Nov 2026)
@@ -417,7 +417,7 @@ per seed and counts as failed if it fails on two of three seeds.
 section of
 [`plates_that_can_be_made.ipynb`](plates_that_can_be_made.ipynb).
 The runs are in
-[`run_made_plate.py`](../../utils/optics/run_made_plate.py).
+[`run_made_plate.py`](run_made_plate.py).
 
 - **R1 held on all three seeds, barely on one.** With the slope taken at the
   unrounded angle, the plate of two angles trains: 0.831, 0.856 and 0.837.
@@ -478,7 +478,7 @@ on two of three seeds.
 **Measured**, three seeds, the 10,000 test digits, printed in the section
 "An ordinary lamp" of
 [`plates_that_can_be_made.ipynb`](plates_that_can_be_made.ipynb).
-The runs are in [`run_lamp.py`](../../utils/optics/run_lamp.py). The
+The runs are in [`run_lamp.py`](run_lamp.py). The
 lamp was simulated exactly, one glowing point at a time, and the training
 used random phases, whose average is the same thing (**checked**: the two
 agreed within the scatter of 256 draws).

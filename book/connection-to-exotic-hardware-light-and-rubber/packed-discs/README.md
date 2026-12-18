@@ -1,7 +1,7 @@
 # Rubber discs packed in a frame: the pressure comes from the walls
 
 **Proofs:** [`PackedDiscs.lean`](PackedDiscs.lean), on top of [`RubberDisc.lean`](../polarizers/RubberDisc.lean).
-**Experiments:** [`packed_discs.ipynb`](packed_discs.ipynb) (predictions in [`PREDICTIONS-packed-discs.md`](../../utils/optics/PREDICTIONS-packed-discs.md)).
+**Experiments:** [`packed_discs.ipynb`](packed_discs.ipynb) (predictions in [`PREDICTIONS-packed-discs.md`](PREDICTIONS-packed-discs.md)).
 
 > You cannot squeeze one disc in the middle of a plate. You can only push the
 > walls. The push travels through the contacts between the discs, and each
@@ -311,7 +311,7 @@ squeeze (`squeeze_across_is_a_negative_squeeze`).
 ## 8. What is measured
 
 All **measured** in `book/connection-to-exotic-hardware-light-and-rubber/packed-discs/packed_discs.ipynb`; the predictions were written
-first (`book/utils/optics/PREDICTIONS-packed-discs.md`) and all four hold. The square
+first (`book/connection-to-exotic-hardware-light-and-rubber/packed-discs/PREDICTIONS-packed-discs.md`) and all four hold. The square
 packing has 96 by 96 discs and 192 pistons; the honeycomb has 10505 discs and 150 pistons.
 
 ![Force chains in a square packing and in a honeycomb](packed-discs-diagram-force-chains.png)
@@ -381,7 +381,7 @@ One plate of discs is used, a single layer, as in the printed plate of chapter 1
 
 **Measured** in [`packed_discs_turns_and_stacks.ipynb`](packed_discs_turns_and_stacks.ipynb),
 with the predictions written first
-([`PREDICTIONS-packed-discs-turns-and-stacks.md`](../../utils/optics/PREDICTIONS-packed-discs-turns-and-stacks.md));
+([`PREDICTIONS-packed-discs-turns-and-stacks.md`](PREDICTIONS-packed-discs-turns-and-stacks.md));
 five of eight hold. The author cut the seeds during the run, so the three-plate stacks
 rest on **one seed** each.
 

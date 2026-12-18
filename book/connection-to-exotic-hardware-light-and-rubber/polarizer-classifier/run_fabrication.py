@@ -1,10 +1,10 @@
 """
-Round 2: plates that can be made. Writes book/utils/optics/results/fabrication.json, every trained plate as
+Round 2: plates that can be made. Writes results/fabrication.json, every trained plate as
 results/fab_<name>_seed<k>.npy (shape (plates, 96, 96), radians, the trained parameters before any rounding), and the
 8-bit PNG export of the 4-level plates of seed 0.
 
 Same recipe (results/recipe.json), 4 epochs, seeds 0, 1, 2, full test set, as in round 1 (run_sweep.py).
-Run: /c/ProgramData/miniconda3/python.exe book/utils/optics/run_fabrication.py
+Run: /c/ProgramData/miniconda3/python.exe book/connection-to-exotic-hardware-light-and-rubber/polarizer-classifier/run_fabrication.py
 
 Fixed before the run
   * Determinism check: the retrained free linear3 and pol_stack3 are compared with the round-1 accuracy in sweep.json.
@@ -26,6 +26,7 @@ import torch
 from PIL import Image
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / \"polarizers\"))   # optics.py
 import optics
 
 DEVICE = "cuda" if torch.cuda.is_available() else "cpu"

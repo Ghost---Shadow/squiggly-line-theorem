@@ -114,7 +114,7 @@ The results below divide by which part they use.
 
 With more parameters, a small nudge to each one adds up to a large change in
 the output. So a solution sits close to wherever the model starts. This is the
-known lazy-training picture (**recalled**: Jacot et al. 2018, Du et al. 2019,
+known lazy-training picture (**recalled**: Jacot et al. 2018 [@jacot2018ntk], Du et al. 2019 [@du2019gradient],
 Chizat and Bach 2019). It is not a new result.
 
 ## Loss and travel are one quantity at an exchange rate
@@ -175,3 +175,8 @@ parameters and the measurement is 16.
 - Everything proved about training is for squared error with no link. What
   carries over to other links, such as the logistic one, is listed in
   `book/what-is-not-here/wishlist/README.md`, items 25 to 28.
+
+## Bibliography
+
+- [@jacot2018ntk]
+- [@du2019gradient]

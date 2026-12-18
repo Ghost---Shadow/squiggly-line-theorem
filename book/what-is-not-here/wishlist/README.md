@@ -44,17 +44,17 @@ The rest are long.
 
 | What I want proved | What exists | What is in the way |
 |---|---|---|
-| A wide network trains like a model linear in its weights: its kernel hardly moves. This one result would carry every fixed-kernel proof to real, wide networks. | Jacot et al. 2018; Lee et al. 2019 | Limits of wide random layers, and control of the kernel along the whole training path. |
+| A wide network trains like a model linear in its weights: its kernel hardly moves. This one result would carry every fixed-kernel proof to real, wide networks. | Jacot et al. 2018 [@jacot2018ntk]; Lee et al. 2019 | Limits of wide random layers, and control of the kernel along the whole training path. |
 | Random features are nearly orthogonal, so travel falls like one over the root of the parameter count. | Measured in section 5 of the README | A concentration bound for random matrices. |
 | The height of the double-descent peak, and that the test error peaks where the travel does. | Hastie et al. 2022; here only the travel is proved | The spectrum of a large random matrix. |
-| Fitting noise is harmless exactly when the weak directions are many and even. | Bartlett et al. 2020; here one junk direction | The same. |
-| Cross-entropy on separable data sends the weights toward the widest-margin direction. | Soudry et al. 2018; here only that no finite score is best | A long limit argument on the training path. |
+| Fitting noise is harmless exactly when the weak directions are many and even. | Bartlett et al. 2020 [@bartlett2020benign]; here one junk direction | The same. |
+| Cross-entropy on separable data sends the weights toward the widest-margin direction. | Soudry et al. 2018 [@soudry2018implicit]; here only that no finite score is best | A long limit argument on the training path. |
 | A big enough random network already contains a small one that fits (the strong lottery ticket). | Malach et al. 2020; here pruning for a fixed kernel | Counting arguments with chance in them. |
-| Depth beats width for networks of any depth. | Telgarsky 2016; here one hidden layer against a deep one | The general bound on how many straight pieces a network draws. |
+| Depth beats width for networks of any depth. | Telgarsky 2016 [@telgarsky2016benefits]; here one hidden layer against a deep one | The general bound on how many straight pieces a network draws. |
 | Approximation with a rate in many dimensions. | Barron 1993; here one dimension | Fourier analysis in many dimensions. |
 | A linear autoencoder learns the principal directions of the data. | Baldi and Hornik 1989; Eckart and Young 1936 | The best low-rank approximation of a matrix, which needs more of the theory of singular values than the library has. |
 | Neural collapse comes out of training. | Proved for a simplified model in the literature; here only that the simplex is the limit | The training path, even for the simplified model. |
-| Dropout and weight decay under cross-entropy. | Wager, Wang and Liang 2013, to second order | The error is no longer linear in the outputs. |
+| Dropout and weight decay under cross-entropy. | Wager, Wang and Liang 2013 [@wager2013dropout], to second order | The error is no longer linear in the outputs. |
 | The error on new data is close to the error on the training data, for a model picked from a finite set. | Valiant 1984; the classical counting bound | A tail bound for a sum of independent terms, used once for every model in the set. The library has the pieces; not attempted. |
 | The ideal denoiser points up the slope of the log of the data's density (Tweedie's formula). | Classical; here only that it is an average | Derivatives of a mixture of bell curves. |
 | A wide random network, before training, is a Gaussian process. | Neal 1996; Lee et al. 2018 | Limits of wide random layers. |
@@ -69,13 +69,13 @@ These need new mathematics, or a statement precise enough to prove.
 |---|---|---|
 | How squiggly a network with random weights is, as a function of width, depth and weight scale. This is the original conjecture for networks. | [open problems](#open-problems), item 1 | No known formula for the oscillation scale. |
 | What happens when the lift moves. A network that learns features is choosing its own upstairs. Every fixed-kernel proof would need a version for it. | Theories for special cases | No general theory of feature learning. |
-| Why the sharpness of a real network rises to `2 / η` and then stays there. | Observed: Cohen et al. 2021; here only the threshold | The kernel moves, and why it stops at the edge is not understood. |
+| Why the sharpness of a real network rises to `2 / η` and then stays there. | Observed: Cohen et al. 2021 [@cohen2021edge]; here only the threshold | The kernel moves, and why it stops at the edge is not understood. |
 | Grokking: why a network can start to generalise long after it fits. | Observed: Power et al. 2022; argued here from the clocks of spectral bias | No agreed statement to prove. |
 | Why Adam beats plain gradient descent on transformers. | Observed | Not understood. |
 | Whether flat minima generalise, and in what sense of flat. | [`Reparam.lean`](../../connection-to-regularisation-losses-and-games/symmetry/Reparam.lean) shows plain flatness cannot be the reason | No measure of flatness that survives rescaling and still predicts. |
-| No hill between two trained networks once the neurons of one are relabelled. | Conjectured: Entezari et al. 2022; here the linear case | Open even for small networks. |
+| No hill between two trained networks once the neurons of one are relabelled. | Conjectured: Entezari et al. 2022 [@entezari2022role]; here the linear case | Open even for small networks. |
 | That training a transformer finds heads that run gradient descent on the prompt, and what softmax attention with feed-forward layers computes. | Proved for linear attention in the literature; here only that one head can be one step | The softmax and the other layers. |
-| Why the loss falls as a power of parameters and of data, and what sets the powers. | Measured: Kaplan et al. 2020; Hoffmann et al. 2022; here only the balance rule | The form of the loss is a measurement with no derivation. |
+| Why the loss falls as a power of parameters and of data, and what sets the powers. | Measured: Kaplan et al. 2020 [@kaplan2020scaling]; Hoffmann et al. 2022 [@hoffmann2022chinchilla]; here only the balance rule | The form of the loss is a measurement with no derivation. |
 | A bound on test error that is tight enough to mean something for a real network. | Bounds exist and are mostly far too loose | Not known what quantity to bound with. |
 | Why a network trained to remove noise makes new images and does not copy its training set. | Observed in diffusion models | Not understood. The ideal denoiser only averages its training set. |
 | How many features a layer can hold in fewer dimensions, and how training lays them out (superposition). | Observed: Elhage et al. 2022; here the opposite bound for well-separated directions | No theory of the training side. |
@@ -212,7 +212,7 @@ change of link or loss. Added 12 Nov 2026.
     into the part no weights can remove and the part still to go.
 
 28. **Yes-or-no labels.** (**known, not formalised**; recalled from Cover 1965
-    and Soudry et al. 2018, not verified here)
+    and Soudry et al. 2018 [@soudry2018implicit], not verified here)
     Under the logistic link no finite weights fit, so travel is infinite and
     the threshold changes. Random labels on `n` points can be separated about
     half the time when there are `n / 2` parameters. Gradient descent then
@@ -310,3 +310,15 @@ change of link or loss. Added 12 Nov 2026.
     weakly, does the same thing in one piece. This would make every layer a
     small change, which is the "many small turns" regime where almost nothing
     is lost.
+
+## Bibliography
+
+- [@jacot2018ntk]
+- [@bartlett2020benign]
+- [@soudry2018implicit]
+- [@telgarsky2016benefits]
+- [@wager2013dropout]
+- [@cohen2021edge]
+- [@entezari2022role]
+- [@kaplan2020scaling]
+- [@hoffmann2022chinchilla]

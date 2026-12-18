@@ -13,7 +13,7 @@ You have a fixed amount of compute. You can spend it on a bigger model or on
 more training data. Which?
 
 A study of large language models fitted their loss to a simple form and read
-the answer off it (**recalled**: Hoffmann et al. 2022, known as the Chinchilla
+the answer off it (**recalled**: Hoffmann et al. 2022 [@hoffmann2022chinchilla], known as the Chinchilla
 paper):
 
 ```
@@ -108,3 +108,7 @@ A / B` it wants more parameters for each piece of data.
 and none of them has a slope limit, a nearest distance, a squeeze or the travel in it. The page
 shares methods with the book and is not evidence for the squiggly line conjecture. See
 [the audit](../../what-is-not-here/an-audit-of-the-connections/README.md).
+
+## Bibliography
+
+- [@hoffmann2022chinchilla]

@@ -37,16 +37,19 @@ it again, `T` times. Nothing about the fan changes between passes.
 
 ![Left: a stack, three differently coloured fans in a row, with three sets of weights. Right: a loop, one fan whose output is led back to its input T times, with one set of weights and T chosen at test time; a dashed arrow feeds the input in again at every loop.](looped-wind-tunnel.png)
 
-**The papers (recalled; the titles, authors and years were checked against the arXiv pages on 18 Dec 2026, the results were not rederived).**
+**The papers (recalled; the titles, authors and years were checked against the arXiv pages on 18 Dec 2026, the results were not rederived; the last three rows were added the same day, with the claim taken from the abstract).**
 
 | Paper | What it does with a loop |
 |---|---|
-| Dehghani, Gouws, Vinyals, Uszkoreit and Kaiser 2018, *Universal Transformers* ([PDF](https://arxiv.org/pdf/1807.03819)) | one transformer block applied repeatedly, with a learned rule for when each position stops |
-| Bai, Kolter and Koltun 2019, *Deep Equilibrium Models* ([PDF](https://arxiv.org/pdf/1909.01377)) | the loop run "for ever": the output is the state the layer leaves alone, found by a root finder |
-| Dong, Cordonnier and Loukas 2021, *Attention is not all you need: pure attention loses rank doubly exponentially with depth* ([PDF](https://arxiv.org/pdf/2103.03404)) | attention without skip connections or MLPs makes all tokens the same, very fast |
-| von Oswald and others 2023, *Transformers learn in-context by gradient descent* ([PDF](https://arxiv.org/pdf/2212.07677)) | one linear attention layer can do one step of gradient descent on the examples in the context |
-| Giannou, Rajput, Sohn, Lee, Lee and Papailiopoulos 2023, *Looped Transformers as Programmable Computers* ([PDF](https://arxiv.org/pdf/2301.13196)) | a fixed 13-layer transformer in a loop runs programs; the input holds the instructions and a program counter |
-| Yang, Lee, Nowak and Papailiopoulos 2024, *Looped Transformers are Better at Learning Learning Algorithms* ([PDF](https://arxiv.org/pdf/2311.12424)) | a looped transformer matches a standard one at in-context data fitting with under 10% of the parameters |
+| Dehghani, Gouws, Vinyals, Uszkoreit and Kaiser 2018, *Universal Transformers* [@dehghani2018universal] ([PDF](https://arxiv.org/pdf/1807.03819)) | one transformer block applied repeatedly, with a learned rule for when each position stops |
+| Bai, Kolter and Koltun 2019, *Deep Equilibrium Models* [@bai2019deep] ([PDF](https://arxiv.org/pdf/1909.01377)) | the loop run "for ever": the output is the state the layer leaves alone, found by a root finder |
+| Dong, Cordonnier and Loukas 2021, *Attention is not all you need: pure attention loses rank doubly exponentially with depth* [@dong2021attention] ([PDF](https://arxiv.org/pdf/2103.03404)) | attention without skip connections or MLPs makes all tokens the same, very fast |
+| von Oswald and others 2023, *Transformers learn in-context by gradient descent* [@vonoswald2023transformers] ([PDF](https://arxiv.org/pdf/2212.07677)) | one linear attention layer can do one step of gradient descent on the examples in the context |
+| Giannou, Rajput, Sohn, Lee, Lee and Papailiopoulos 2023, *Looped Transformers as Programmable Computers* [@giannou2023looped] ([PDF](https://arxiv.org/pdf/2301.13196)) | a fixed 13-layer transformer in a loop runs programs; the input holds the instructions and a program counter |
+| Yang, Lee, Nowak and Papailiopoulos 2024, *Looped Transformers are Better at Learning Learning Algorithms* [@yang2024looped] ([PDF](https://arxiv.org/pdf/2311.12424)) | a looped transformer matches a standard one at in-context data fitting with under 10% of the parameters |
+| Fan, Du, Ramchandran and Lee 2024, *Looped Transformers for Length Generalization* [@fan2024looped] ([PDF](https://arxiv.org/pdf/2409.15647)) | a looped transformer with an adaptive number of steps handles input lengths it was not trained on, for tasks with a known iterative solution |
+| Saunshi, Dikkala, Li, Kumar and Reddi 2025, *Reasoning with Latent Thoughts: On the Power of Looped Transformers* [@saunshi2025reasoning] ([PDF](https://arxiv.org/pdf/2502.17416)) | a `k`-layer transformer looped `L` times nearly matches a `kL`-layer one on reasoning problems that have an iterative solution: depth, not parameters, is what such problems need |
+| Geiping, McLeish, Jain, Kirchenbauer, Singh, Bartoldson, Kailkhura, Bhatele and Goldstein 2025, *Scaling up Test-Time Compute with Latent Reasoning: A Recurrent Depth Approach* [@geiping2025scaling] ([PDF](https://arxiv.org/pdf/2502.05171)) | a language model whose recurrent block is iterated more times at test time, up to the compute of a much larger model, with no extra training data for the reasoning |
 
 ## 2. Setting and notation
 
@@ -113,7 +116,7 @@ theorem a_stack_is_a_loop_with_a_step_counter
 `3 → 6 → 7`. The loop starts at `(0, 3)`. Step 0 is "double": `(1, 6)`. Step 1 is "add
 one": `(2, 7)`. The loop ends on the stack's answer, with the count beside it.
 
-This is the simplest form of the program counter of Giannou and others (**recalled**):
+This is the simplest form of the program counter of Giannou and others (**recalled**: [@giannou2023looped]):
 their looped transformer keeps a counter in the input and uses it to pick the next
 instruction.
 
@@ -206,7 +209,7 @@ theorems answer it. The first rests on the other results of this part, so it com
 > Keep the output of every loop of the tent layer and add them with the weights
 > `1/4, 1/16, 1/64, …`. For every input between 0 and 1 the sum is below the parabola
 > `x (1 − x)` by at most `1 / 4^(T + 1)` after `T` loops, and never above it (**proved**;
-> the construction is Yarotsky's, 2017, **recalled**).
+> the construction is Yarotsky's, 2017, **recalled**: [@yarotsky2017error]).
 
 ```lean
 theorem retained_tent_loops_fit_the_parabola_within_one_over_four_to_the_loops_plus_one
@@ -330,7 +333,7 @@ Call `K` the **shrink factor**.
 The loop draws a curve that gets flatter with every pass: fewer squiggles, in the end none.
 So a shrinking loop has to be **fed the input again at every loop**: the layer takes the
 input `x` and the state `z`, and the loop is `z ← layer(x, z)`. Deep equilibrium models,
-and the looped transformers of Yang and others, do this (**recalled**).
+and the looped transformers of Yang and others, do this (**recalled**: [@yang2024looped]).
 
 The **answer** for an input is the state the layer leaves alone: `layer(x, a) = a`.
 
@@ -465,7 +468,7 @@ That is a loop, so they are theorems about looped attention as they stand:
 
 So attention alone, looped, is a shrinking loop with no input fed in: by Section 5 it
 forgets. The true rate is much faster than this bound. Dong, Cordonnier and Loukas show
-that what is left of the differences is cubed at every layer (**recalled**), and the
+that what is left of the differences is cubed at every layer (**recalled**: [@dong2021attention]), and the
 notebook sees it (**measured**, Section 8).
 
 ### Theorem 8 (mixing the input back in keeps the tokens apart)
@@ -514,7 +517,7 @@ One step of gradient descent on the examples in the context is one linear attent
 head reading the errors still left (**proved**,
 `further_gradient_step_is_a_head_that_reads_the_errors`). So that head in a loop is gradient
 descent, one step per loop. This is the reading of von Oswald and others, and the setting of
-Yang and others (**recalled**). For a squared error it is a shrinking loop (**recalled**:
+Yang and others (**recalled**: [@yang2024looped]). For a squared error it is a shrinking loop (**recalled**:
 with step `1 / λ_max` the shrink factor is `1 − λ_min / λ_max`), so Theorems 5 and 6 apply:
 each loop at test time takes a fixed fraction off the error, and the size of the last step
 says when to stop.
@@ -729,12 +732,26 @@ weakest direction, where the step is exactly `1 − K` times the error (**argued
   two sharpness values. Whether another one does is open.
 - The per-position stopping rule of the Universal Transformer is learned. The rule of
   Theorem 6 is not that rule; it is the one that follows from the shrink factor.
-- The cubic rate of Dong, Cordonnier and Loukas is recalled and measured, not proved here.
+- The cubic rate of Dong, Cordonnier and Loukas [@dong2021attention] is recalled and measured, not proved here.
 
 ## Run it yourself
 
 ```bash
-cd lean && lake build SquigglyLine.Connections.LoopedNetworks
+cd book && lake build «connection-to-transformers».«looped-transformers».LoopedNetworks
 jupyter nbconvert --to notebook --execute --inplace book/connection-to-transformers/looped-transformers/looped_networks.ipynb
 jupyter nbconvert --to notebook --execute --inplace book/connection-to-transformers/looped-transformers/looped_retained_outputs.ipynb
 ```
+
+## Bibliography
+
+- [@dehghani2018universal]
+- [@bai2019deep]
+- [@dong2021attention]
+- [@vonoswald2023transformers]
+- [@giannou2023looped]
+- [@yang2024looped]
+- [@fan2024looped]
+- [@saunshi2025reasoning]
+- [@geiping2025scaling]
+- [@yarotsky2017error]
+

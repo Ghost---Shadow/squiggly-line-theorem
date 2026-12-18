@@ -2,14 +2,15 @@
 Choose the training recipe ONCE, on a validation split of 5000 training digits, with the three-plate polarizer stack
 (kind pol_stack3, seed 0). Each candidate is trained for TUNE_EPOCHS epochs on the first TUNE_DIGITS digits of the fit set
 (a shortened run, to keep the search cheap) and scored by accuracy on the 5000 validation digits. The best one is written to
-book/utils/optics/results/recipe.json and is used for every device in run_sweep.py.
-Run: /c/ProgramData/miniconda3/python.exe book/utils/optics/tune_recipe.py
+results/recipe.json and is used for every device in run_sweep.py.
+Run: /c/ProgramData/miniconda3/python.exe book/connection-to-exotic-hardware-light-and-rubber/polarizer-classifier/tune_recipe.py
 """
 import itertools, json, sys, time
 from pathlib import Path
 import torch
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / \"polarizers\"))   # optics.py
 import optics
 
 DEVICE = "cuda" if torch.cuda.is_available() else "cpu"

@@ -155,7 +155,7 @@ exponential of its log.
 - **Training longer means more confidence.** On data it can separate, a
   classifier's loss only falls as its scores grow, so there is no fit at
   a finite distance. The drift toward overconfidence is known
-  (**recalled**: Guo et al. 2017). That it follows from the proved facts is
+  (**recalled**: Guo et al. 2017 [@guo2017calibration]). That it follows from the proved facts is
   **argued**.
 - **Label smoothing gives the loss a floor.** This one is proved: for a
   label strictly between zero and one, a finite best score exists. Early
@@ -231,7 +231,7 @@ jupyter nbconvert --to notebook --execute --inplace book/fundamentals-classifica
   rate. Under cross-entropy the error is not a linear function of the
   outputs, so those rates change as training goes. **Open** here.
 - **Where the weights go.** On separable data the direction tends to the
-  widest-margin one (**recalled**: Soudry et al. 2018). Not formalised.
+  widest-margin one (**recalled**: Soudry et al. 2018 [@soudry2018implicit]). Not formalised.
 - **Many classes on a model.** The statements about a model are for two
   classes. The one-example statements are for any number.
 - **Policy gradient** is proved for one step only, not for a reward that
@@ -251,5 +251,10 @@ jupyter nbconvert --to notebook --execute --inplace book/fundamentals-classifica
 positive, about 0.000045 here. Yes: by `no_finite_score_is_best_for_label_yes` a higher
 score always has a smaller loss. (3) The score whose sigmoid is 0.8,
 which is `ln 4`, about 1.39. It is finite, by `soft_label_has_a_finite_best_score`.
+
+## Bibliography
+
+- [@guo2017calibration]
+- [@soudry2018implicit]
 
 Previous: [24. Symmetry: flat minima and normalisation](../../connection-to-regularisation-losses-and-games/symmetry/README.md) · Next: [26. The perceptron, XOR and no free lunch](../../fundamentals-the-perceptron-xor-and-no-free-lunch/the-perceptron/README.md)

@@ -10,11 +10,11 @@ done. Each statement is marked **proved** (in
 
 There is an old belief that a network generalises well when training ends in a
 flat place: a wide valley of the loss, not a narrow one (**recalled**:
-Hochreiter and Schmidhuber 1997; Keskar et al. 2017). There is also a known
+Hochreiter and Schmidhuber 1997; Keskar et al. 2017 [@keskar2017large]). There is also a known
 objection. You can rewrite the same network with rescaled parameters and make
 any valley as narrow or as wide as you like, without changing a single output
 (**recalled**: Dinh, Pascanu, Bengio and Bengio 2017, "Sharp Minima Can
-Generalize For Deep Nets").
+Generalize For Deep Nets" [@dinh2017sharp]).
 
 For a model that is linear in its weights both sides can be made exact, and
 they fit together into one rule.
@@ -75,3 +75,9 @@ how the parameters were written down.
 - **Whether flat valleys generalise once units are fixed.** With a fixed way of
   measuring parameters the question is real again. It is not answered here.
   **open**
+
+## Bibliography
+
+- [@keskar2017large]
+- [@dinh2017sharp]
+

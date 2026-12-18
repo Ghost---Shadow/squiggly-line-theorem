@@ -44,7 +44,7 @@ variance term of `book/fundamentals-bias-and-variance/bias-variance/README.md`.
 Averaging the answers of ten models costs ten times the compute at test
 time. Averaging their weights gives one model. This is done along one
 training run, or across several fine-tuned copies (**recalled**: Izmailov et
-al. 2018; Wortsman et al. 2022, "model soups").
+al. 2018; Wortsman et al. 2022 [@wortsman2022soups], "model soups").
 
 For a model that is linear in its weights the two are the same thing.
 Averaging the weights is averaging the lines (**proved**:
@@ -56,7 +56,7 @@ the midpoint between a fit and its mirror image outputs zero
 (`halfway_to_the_mirror_image_everything_is_lost` in [`ModeConnectivity.lean`](ModeConnectivity.lean)). Weight averaging
 works for networks only when the copies are close enough for the network to
 behave like a linear model between them, which is the case when they share a
-starting point (**argued**; **recalled**: Neyshabur et al. 2020).
+starting point (**argued**; **recalled**: Neyshabur et al. 2020 [@neyshabur2020transferred]).
 
 ## The ideal denoiser
 
@@ -103,3 +103,8 @@ it draws in its place is the open question (`book/what-is-not-here/wishlist/READ
   cross-entropy the ensemble is still no worse than the average member, by
   convexity (`log_loss_is_convex` in [`CrossEntropy.lean`](../../fundamentals-the-perceptron-xor-and-no-free-lunch/perceptron/CrossEntropy.lean)), but that is not
   written out.
+
+## Bibliography
+
+- [@wortsman2022soups]
+- [@neyshabur2020transferred]

@@ -171,7 +171,7 @@ only the slope of `soft` is left.
 **Temperature as a dial for the slope.** Dividing the scores by a
 temperature changes their slope by that factor, and never changes their
 order. The note says the same dial is used to repair an overconfident
-classifier after training (**recalled**: Guo et al. 2017). The two proofs
+classifier after training (**recalled**: Guo et al. 2017 [@guo2017calibration]). The two proofs
 here give the sampling side. One dial moves quality up and variety down,
 and the dial is the slope of the scores: the colder the sampler, the
 steeper, the closer to a hard choice.
@@ -266,5 +266,9 @@ is at most `exp(−2) = 0.135` (`cold_softmax_picks_the_top_score`). The top sco
 has at least 0.86. (2) The miss is at most `exp(−4)`, about 0.018, so the
 top share is at least 0.98. (3) The value is 1, by `straight_through_forward_is_the_hard_step`,
 and the slope is 2, by `straight_through_backward_has_the_stand_in_slope`.
+
+## Bibliography
+
+- [@guo2017calibration]
 
 Previous: [38. Mixing: graphs, noise schedules and guidance](../../connection-to-ensembles-and-diffusion/mixing/README.md) · Next: [40. Neighbours](../neighbours/README.md)

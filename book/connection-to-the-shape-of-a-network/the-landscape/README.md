@@ -13,15 +13,15 @@ Train the same network twice from different starts. You get two sets of
 weights that both fit. Walk in a straight line from one to the other. Often
 the loss rises on the way: there is a hill between them. People have
 reported that the two fits can still be joined by a curved path with no
-hill (**recalled**: Garipov et al. 2018; Draxler et al. 2018), and that
+hill (**recalled**: Garipov et al. 2018 [@garipov2018loss]; Draxler et al. 2018 [@garipov2018loss; @draxler2018essentially]), and that
 after relabelling the neurons, even the straight line has no hill
-(**recalled**: Entezari et al. 2022; Ainsworth et al. 2023). The last claim
+(**recalled**: Entezari et al. 2022 [@entezari2022role]; Ainsworth et al. 2023 [@entezari2022role; @ainsworth2023git]). The last claim
 is a conjecture.
 
 Keep training a classifier long after it gets every training label right,
 and its last layer is reported to settle into a tidy shape: one point for
 each class, the points as far apart as they can be (**recalled**: Papyan,
-Han and Donoho 2020). This is **neural collapse**.
+Han and Donoho 2020 [@papyan2020prevalence]). This is **neural collapse**.
 
 The repository does not prove either report. It proves the small exact
 statements that sit under them.
@@ -228,5 +228,13 @@ jupyter nbconvert --to notebook --execute --inplace book/connection-to-the-shape
 `6 + 2 = 8`. (2) By `simplex_is_as_far_apart_as_arrows_get`, four times the limit is at
 least `−1`, so it is `−1 / 4`. (3) Zero, by `line_between_two_fits_is_all_fits`: the line between
 two fits is all fits.
+
+## Bibliography
+
+- [@garipov2018loss]
+- [@draxler2018essentially]
+- [@entezari2022role]
+- [@ainsworth2023git]
+- [@papyan2020prevalence]
 
 Previous: [34. Capacity and compression](../capacity-and-compression/README.md) · Next: [36. Attention](../../fundamentals-attention/attention/README.md)

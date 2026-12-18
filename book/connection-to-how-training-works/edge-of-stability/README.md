@@ -12,9 +12,9 @@ done. Each statement is marked **proved** (in
 Train a network with plain gradient descent and watch how sharp the loss is in
 its sharpest direction. Two things are reported. The sharpness climbs during
 training. Then it stops at about `2 / step size` and hovers there, while the
-loss keeps going down in a jumpy way (**recalled**: Cohen et al. 2021,
+loss keeps going down in a jumpy way (**recalled**: Cohen et al. 2021 [@cohen2021edge],
 "Gradient Descent on Neural Networks Typically Occurs at the Edge of
-Stability").
+Stability" [@cohen2021edge]).
 
 Why that number? For a model that is linear in its weights the number `2` is
 exact, and it comes from the same line of algebra as spectral bias.
@@ -77,3 +77,8 @@ directions, so for a fixed step size it sits nearer the edge.
 and none of them has a slope limit, a nearest distance, a squeeze or the travel in it. The page
 shares methods with the book and is not evidence for the squiggly line conjecture. See
 [the audit](../../what-is-not-here/an-audit-of-the-connections/README.md).
+
+## Bibliography
+
+- [@cohen2021edge]
+

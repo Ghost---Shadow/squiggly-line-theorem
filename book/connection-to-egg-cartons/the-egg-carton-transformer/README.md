@@ -32,7 +32,7 @@ A transformer keeps, for each head, a table of **scores**: one number for each p
 tokens, saying how much the query token looks at the key token. The table has
 whole-number rows and columns, because tokens sit at positions 0, 1, 2 and so on.
 
-With sinusoidal position features (**recalled**: Vaswani and others, 2017) that table is
+With sinusoidal position features (**recalled**: Vaswani and others, 2017 [@vaswani2017attention]) that table is
 not really a table. It is a smooth surface over two real numbers, and the table is the
 surface read at the whole numbers.
 
@@ -644,10 +644,11 @@ smooth in the query's position but exist only at the keys.
 
 ## Bibliography
 
-- [@leethorp2021fnet]
+- [@vaswani2017attention]
 - [@luo2021stable]
-- [@qin2023toeplitz]
-- [@su2021roformer]
 - [@wang2020encoding]
+- [@qin2023toeplitz]
+- [@leethorp2021fnet]
+- [@su2021roformer]
 
 Previous: [59. The prompt](../../connection-to-transformers/the-prompt/README.md) · Next: [61. Double descent](../../connection-to-double-descent/double-descent/README.md)

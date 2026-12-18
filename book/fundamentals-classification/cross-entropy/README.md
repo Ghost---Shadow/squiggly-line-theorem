@@ -76,7 +76,7 @@ meaning. What does have meaning is the travel to a given loss.
 Three things follow (**argued**).
 
 - **Training longer makes the model more confident, right or wrong.** That is
-  the known drift toward overconfidence (**recalled**: Guo et al. 2017).
+  the known drift toward overconfidence (**recalled**: Guo et al. 2017 [@guo2017calibration]).
 - **Early stopping and weight decay do real work here.** With squared error
   they cut off weak directions. With cross-entropy they are also what stops
   the weights growing without end.
@@ -136,7 +136,7 @@ minus label.
   cross-entropy the error is not a linear function of the outputs, so those
   rates change as training goes. **open** here.
 - **Where the weights go.** On separable data the direction of the weights
-  tends to the widest-margin one (**recalled**: Soudry et al. 2018). Not
+  tends to the widest-margin one (**recalled**: Soudry et al. 2018 [@soudry2018implicit]). Not
   formalised.
 - **Many classes on a model.** The model-level statements are for two
   classes. The one-example statement is for any number.
@@ -144,3 +144,9 @@ minus label.
   not themselves in Lean.
 - **Deep networks.** The kernel is fixed, as everywhere in these notes.
   **open**
+
+## Bibliography
+
+- [@guo2017calibration]
+- [@soudry2018implicit]
+

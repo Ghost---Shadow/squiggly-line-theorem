@@ -159,11 +159,11 @@ so the length is at most `limit`. Each step is then at most
   directions is **argued** from the two proved rates. It is a reason Adam
   can fit noise sooner.
 - **Why AdamW replaced Adam with an L2 penalty** (**recalled**: Loshchilov
-  and Hutter 2019). Chapter 20 read weight decay as a floor on travel.
+  and Hutter 2019 [@loshchilov2019decoupled]). Chapter 20 read weight decay as a floor on travel.
   Inside Adam that floor has no fixed height, because the loss can be
   rescaled to move it. Only the outside form keeps it.
 - **Why clipping is used where one bad step is costly** (**recalled**:
-  Pascanu, Mikolov and Bengio 2013). It is a cap on travel: a fit at
+  Pascanu, Mikolov and Bengio 2013 [@pascanu2013difficulty]). It is a cap on travel: a fit at
   distance `gap` cannot be reached in fewer than
   `gap / (learning_rate × limit)` steps.
 
@@ -247,5 +247,10 @@ is made only on a landscape whose directions are the coordinates.
 (2) By `adamw_with_no_gradient_after_many_steps` it is `0.95 ^ 20`, about 0.36.
 (3) No. By `clipping_caps_the_travel` the weights move at most
 `100 × (0.2 × 5) = 100`, and 250 needs at least `250 / 1 = 250` steps.
+
+## Bibliography
+
+- [@loshchilov2019decoupled]
+- [@pascanu2013difficulty]
 
 Previous: [22. Batches, small steps and budgets](../../fundamentals-batches-small-steps-and-budgets/batches-steps-and-budgets/README.md) · Next: [24. Symmetry: flat minima and normalisation](../../connection-to-regularisation-losses-and-games/symmetry/README.md)

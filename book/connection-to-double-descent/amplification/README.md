@@ -29,7 +29,7 @@ Amodei, "Supervising strong learners by amplifying weak experts", 2018
 [@christiano2018amplification], the paper the author asked to be cited (8 Dec 2026). Its
 abstract, read for this page, describes building a training signal for a hard problem by
 combining solutions to easier subproblems, and calls the scheme closely related to expert
-iteration, without an external reward. Expert iteration is from Anthony, Tian and Barber, 2017
+iteration, without an external reward. Expert iteration is from Anthony, Tian and Barber, 2017 [@anthony2017thinking]
 [@anthony2017thinking]: tree search plans new policies and a deep network generalises the plans.
 AlphaGo Zero (Silver and others, 2017 [@silver2017mastering]) trains a network to predict the
 move choices of its own search and the winner of its own games. For these two the title, authors
@@ -188,6 +188,14 @@ architecture can draw.
   any task, is in. For value functions the Bellman backup shrinks (**recalled**), which
   suggests the shrinking regime for value targets; for policies no such statement is made.
 - **Approximation, not exact copying.** Statement 4 is about copying the tent on its grid. How
-  large the error of a too-small student must be is **recalled** (Telgarsky, 2016) and not
+  large the error of a too-small student must be is **recalled** (Telgarsky, 2016 [@telgarsky2016benefits]) and not
   proved here.
 - **Training.** Nothing here says whether gradient descent finds the student.
+
+## Bibliography
+
+- [@christiano2018amplification]
+- [@anthony2017thinking]
+- [@silver2017mastering]
+- [@telgarsky2016benefits]
+

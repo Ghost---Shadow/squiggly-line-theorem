@@ -24,7 +24,7 @@ refuted here. **Recalled**: from memory, not checked against a source.
 
 Many recent language models replace the usual feed-forward layer, a sum of ReLU
 units, by a gated one called SwiGLU (**recalled**: Shazeer 2020 for the form,
-Ramachandran and others 2017 for the swish, not checked against the papers).
+Ramachandran and others 2017 for the swish, not checked against the papers [@shazeer2020glu; @ramachandran2017searching]).
 One **gated unit** is
 
 ```
@@ -259,7 +259,7 @@ does not turn: the ReLU side grows without bound, the gated side does not.
 **A common misunderstanding.** "A ReLU network needs `1 / √tolerance` units for
 a product." The theorem is for one hidden layer. A deep ReLU network squares a
 number with about `log(1 / tolerance)` units (**recalled**: Yarotsky 2017, not
-checked), by the folds of chapter 32. The notebook builds such a network and
+checked [@yarotsky2017error]), by the folds of chapter 32. The notebook builds such a network and
 measures it below the bound (see "Run it yourself").
 
 The sixth statement is about squiggles. A model **makes** `squiggle_count`
@@ -466,7 +466,7 @@ book/connection-to-gated-layers/gated-layers/swiglu_trade.ipynb`.
 
 - **One hidden layer only.** The bound for a ReLU layer is for one hidden
   layer. A deep ReLU network squares a number with about `log(1 / tolerance)`
-  units (**recalled**: Yarotsky 2017, not checked), and the notebook's tent
+  units (**recalled**: Yarotsky 2017, not checked [@yarotsky2017error]), and the notebook's tent
   network goes below the bound at 4 folds. Comparing a deep ReLU network with a
   SwiGLU layer is **open**.
 - **The bound is far from tight.** The smallest `tolerance × (unit_count + 1) ^ 2`
@@ -531,5 +531,11 @@ so `(unit_count + 1) ^ 2` is at least 25, `unit_count + 1` at least 5, and
 bilinear layer makes at most 2, however many units, by
 `bilinear_layer_makes_at_most_two_squiggles`. A ReLU layer needs at least
 `(5 - 1) × (3 + 2) + 1` = 21 parameters, by `relu_layer_squiggles_need_parameters`.
+
+## Bibliography
+
+- [@shazeer2020glu]
+- [@ramachandran2017searching]
+- [@yarotsky2017error]
 
 Previous: [52. Heat: smoothing as a way to be less steep](../../connection-to-heat-and-smoothing/heat/README.md) · Next: [54. Positions that carry over](../../connection-to-transformers/positions-that-carry-over/README.md)

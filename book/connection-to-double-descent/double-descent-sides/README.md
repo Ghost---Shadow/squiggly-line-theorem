@@ -602,7 +602,7 @@ error at a fresh input is
 
 `S × (1 − n/p) + (T + σ²) × (p − 1) / (p − n − 1)`
 
-(**recalled**: Belkin, Hsu and Xu 2020, Theorem 1. It is a definition in Lean, not proved
+(**recalled**: Belkin, Hsu and Xu 2020 [@belkin2020twomodels], Theorem 1. It is a definition in Lean, not proved
 there. The notebook checks it by simulation, below.)
 
 ```lean
@@ -889,7 +889,11 @@ points, for example 1.044 ± 0.001 against the formula's 1.043, and 0.335 ± 0.0
 ## Run it yourself
 
 ```bash
-cd lean && lake build SquigglyLine.Networks.DoubleDescentSides
+cd book && lake build «connection-to-double-descent».«double-descent».DoubleDescentSides
 jupyter nbconvert --to notebook --execute --inplace book/connection-to-double-descent/double-descent/double_descent_sides.ipynb
 jupyter nbconvert --to notebook --execute --inplace book/connection-to-double-descent/double-descent-sides/double_descent_sides_right.ipynb   # Section 8, about a minute
 ```
+
+## Bibliography
+
+- [@belkin2020twomodels]

@@ -40,15 +40,15 @@ its own reach.
 
 Five habits are named in the research (all **recalled**, from the source
 check). A **sliding window**: each position reads itself and a few places
-before it (Longformer, Beltagy and others 2020; Mistral 7B, Jiang and others
+before it (Longformer, Beltagy and others 2020 [@beltagy2020longformer]; Mistral 7B, Jiang and others
 2023). **Doubling gaps**: layer after layer, read twice as far back (the
-schedule 1, 2, 4, up to 512 of WaveNet, van den Oord and others 2016, which
+schedule 1, 2, 4, up to 512 of WaveNet, van den Oord and others 2016 [@vandenoord2016wavenet], which
 was built for audio and is a stack of convolutions, not of attention). A
 **global token**: one position that reads everyone and that everyone reads
-(Longformer; Big Bird, Zaheer and others 2020). **Top-k**: keep the `k` best
+(Longformer; Big Bird, Zaheer and others 2020 [@zaheer2020bigbird]). **Top-k**: keep the `k` best
 scores and set the rest aside (the Explicit Sparse Transformer, Zhao and others
 2019). **Random features**: build the weights from random waves (the Performer,
-Choromanski and others 2021, which does not do what the last item of this
+Choromanski and others 2021 [@choromanski2021performers], which does not do what the last item of this
 chapter proves, as "What it explains" says).
 
 > A stack of layers that each read a few fixed positions has a reach that
@@ -498,9 +498,10 @@ They are the same as in the example, because only the gap of the exponents,
 
 ## Bibliography
 
-- [@choromanski2021performers]
+- [@beltagy2020longformer]
 - [@vandenoord2016wavenet]
 - [@zaheer2020bigbird]
+- [@choromanski2021performers]
 - [@zhao2019explicit]
 
 Previous: [54. Positions that carry over](../positions-that-carry-over/README.md) · Next: [56. Keeping what was computed](../keeping-what-was-computed/README.md)

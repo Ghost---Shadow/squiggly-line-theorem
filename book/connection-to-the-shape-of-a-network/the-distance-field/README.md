@@ -14,7 +14,7 @@ learns. Or you can store a **field**: for each point of the plane, the
 distance to the nearest point of the curve. This is a **signed distance
 function** once you add a plus sign above the curve and a minus sign
 below. Networks that learn shapes this way are in wide use in graphics
-and 3D vision (**recalled**: Park et al. 2019, DeepSDF).
+and 3D vision (**recalled**: Park et al. 2019 [@park2019deepsdf], DeepSDF [@park2019deepsdf]).
 
 You have been using the field since chapter 1. The nearest distance of the
 theorem is the field, read at the data points. So this project has been
@@ -242,5 +242,9 @@ step shorter than that cannot reach the line. (2) By
 `0.25 × 0.8 = 0.2`, and by `fall_in_distance_equals_length_walked` the field
 fell by exactly that, from 0.8 to 0.6. (3) No. By
 `slope_of_distance_cannot_be_less_than_one`, no slope limit below one holds.
+
+## Bibliography
+
+- [@park2019deepsdf]
 
 Previous: [28. The slope of a network](../the-slope-of-a-network/README.md) · Next: [30. Signals through depth](../../fundamentals-signals-through-depth/signals-through-depth/README.md)

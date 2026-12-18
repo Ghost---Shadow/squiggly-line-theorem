@@ -165,7 +165,7 @@ stays as close as possible to the starting function. That is why
 
 For the layers, the note says a trained network with skip connections is
 reported to take straighter paths as it trains (**recalled**: Hosseini
-and Fedorenko). The plate inequality gives the reason such a path would
+and Fedorenko [@hosseini2023straighten]). The plate inequality gives the reason such a path would
 lose least. It does not show that trained layers do turn evenly.
 
 **A common misunderstanding.** "Equal steps lose least" says which path
@@ -256,5 +256,9 @@ along the features, and `moving_along_the_features_is_moving_least` shows a fit
 reached that way is at least as near as any other. (3) `cos 90° ×
 cos 0° = 0`, and `cos 45° × cos 45° = 0.5`. The even pair keeps more, as
 `two_turns_keep_at_most_two_equal_turns` says.
+
+## Bibliography
+
+- [@hosseini2023straighten]
 
 Previous: [16. New inputs](../../a-map/new-inputs/README.md) · Next: [18. Strong directions first](../../fundamentals-strong-directions-first/strong-directions-first/README.md)

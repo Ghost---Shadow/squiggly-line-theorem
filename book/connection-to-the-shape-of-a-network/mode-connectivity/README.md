@@ -12,9 +12,9 @@ Train the same network twice from different starts. You get two sets of
 weights that both fit. Walk in a straight line from one to the other. Often
 the loss rises on the way: there is a hill between them. But it is reported
 that the two can be joined by a curved path with no hill
-(**recalled**: Garipov et al. 2018; Draxler et al. 2018), and that after
+(**recalled**: Garipov et al. 2018 [@garipov2018loss]; Draxler et al. 2018 [@garipov2018loss; @draxler2018essentially]), and that after
 relabelling the neurons of one network, even the straight line has no hill
-(**recalled**: Entezari et al. 2022; Ainsworth et al. 2023, "Git Re-Basin").
+(**recalled**: Entezari et al. 2022 [@entezari2022role]; Ainsworth et al. 2023, "Git Re-Basin" [@entezari2022role; @ainsworth2023git]).
 That last claim is a conjecture.
 
 Two exact statements sit under this. One says where there is no hill. The
@@ -90,3 +90,11 @@ lets a network bend also splits its fits into separate valleys.
 and none of them has a slope limit, a nearest distance, a squeeze or the travel in it. The page
 shares methods with the book and is not evidence for the squiggly line conjecture. See
 [the audit](../../what-is-not-here/an-audit-of-the-connections/README.md).
+
+## Bibliography
+
+- [@garipov2018loss]
+- [@draxler2018essentially]
+- [@entezari2022role]
+- [@ainsworth2023git]
+

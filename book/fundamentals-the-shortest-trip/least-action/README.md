@@ -60,7 +60,7 @@ on a circle.
 
 So the least-loss route through the layers is the evenest one. This matches
 what is reported for trained networks with skip connections: their paths get
-straighter with training (**recalled**: Hosseini and Fedorenko).
+straighter with training (**recalled**: Hosseini and Fedorenko [@hosseini2023straighten]).
 
 ## What this gives the wind tunnel picture
 
@@ -87,3 +87,8 @@ Both say the same thing in different spaces: no movement that was not needed.
   the light and the equal split need not be best.
 - **That a trained network's layers do turn evenly.** That is an observation
   from the literature, not something derived here. **open**
+
+## Bibliography
+
+- [@hosseini2023straighten]
+

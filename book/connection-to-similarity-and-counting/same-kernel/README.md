@@ -167,7 +167,7 @@ The **platonic representation hypothesis** says that different networks,
 trained in different ways and even on different kinds of data, drift
 towards the same way of representing the world, and that "the same way"
 can be measured with kernels (**recalled**: Huh, Cheung, Wang and Isola
-2024). The hypothesis is a claim about real networks. It is not proved
+2024 [@huh2024platonic]). The hypothesis is a claim about real networks. It is not proved
 here.
 
 What this chapter adds is what the hypothesis would buy. Once two models
@@ -260,5 +260,9 @@ test row of B would be `1.2×5 = 6`, which is not the 3 of model A, so
 `same_test_row` fails, and the first step already differs: `0.02 × 6 ×
 10 = 1.2` against 0.6. (3) They are equal, by `same_kernel_gives_same_final_answer`,
 because the number of weights does not appear in its assumptions.
+
+## Bibliography
+
+- [@huh2024platonic]
 
 Previous: [41. Counting](../counting/README.md) · Next: [43. Bias and variance](../../fundamentals-bias-and-variance/bias-and-variance/README.md)

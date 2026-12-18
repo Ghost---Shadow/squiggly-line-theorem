@@ -106,7 +106,7 @@ linear layer).
 - If the earlier layers are frozen, the lift is fixed and all of this
   applies as it stands.
 - If the network is very wide and trained gently, the lift barely moves and
-  it applies approximately (**recalled**: Jacot et al. 2018).
+  it applies approximately (**recalled**: Jacot et al. 2018 [@jacot2018ntk]).
 - Otherwise the lift moves during training. The network is then choosing its
   own upstairs, which is what "learning features" means. Nothing here covers
   that. **open**
@@ -120,3 +120,7 @@ linear layer).
 - **How much stretch a given lift has.** For the Fourier lift of one
   frequency `w` it is at most `w` (`fourier_lift_stretches_at_most_by_its_frequency`). Other lifts
   are not computed.
+
+## Bibliography
+
+- [@jacot2018ntk]

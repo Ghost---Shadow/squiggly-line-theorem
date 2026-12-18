@@ -11,7 +11,7 @@ or **open**.
 
 The lottery ticket hypothesis says a big network contains a small one that
 could have been trained on its own, from the same starting weights, to do just
-as well (**recalled**: Frankle and Carbin 2019). The small network is the
+as well (**recalled**: Frankle and Carbin 2019 [@frankle2019lottery]). The small network is the
 winning ticket. The other weights were never needed.
 
 The squiggly line picture says more parameters put a fit nearer. Pruning takes
@@ -76,3 +76,8 @@ what is cut was pointing somewhere the data never looks.
   starting error.
 - **Deep networks.** Kernels of a deep network do not simply add when weights
   are removed. **open**
+
+## Bibliography
+
+- [@frankle2019lottery]
+

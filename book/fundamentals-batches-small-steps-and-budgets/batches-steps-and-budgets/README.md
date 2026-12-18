@@ -13,7 +13,7 @@ notes [`batch-size.md`](../batch-size/README.md),
 
 Three rules of practice are about how to spend training. Make the batch
 `factor` times bigger and the learning rate `factor` times bigger (**recalled**:
-Goyal et al. 2017). Cut one big jump into many small ones, as diffusion
+Goyal et al. 2017 [@goyal2017accurate]). Cut one big jump into many small ones, as diffusion
 and annealing do. Split a fixed compute budget between model size and
 data. Each has a short proof for a simple model.
 
@@ -176,7 +176,7 @@ square law. That is **argued**, not proved. The old name for the
 polarizers is the quantum Zeno effect (**recalled**: Misra and Sudarshan
 1977).
 
-For a budget, the fitted loss of Hoffmann et al. 2022 (**recalled**) has a
+For a budget, the fitted loss of Hoffmann et al. 2022 [@hoffmann2022chinchilla] (**recalled**) has a
 model term and a data term. With both powers equal to one, parameters and
 data should grow together: for four times the compute, double each. The
 loss above the floor falls as one over the square root of the budget. The
@@ -259,7 +259,7 @@ jupyter nbconvert --to notebook --execute --inplace book/fundamentals-batches-sm
 
 - Batches: two batches, a fixed kernel and no chance in choosing them.
   The jitter that goes as learning rate over batch size (**recalled**:
-  Smith et al. 2018) is **open**.
+  Smith et al. 2018 [@smith2018dont]) is **open**.
 - Steps: that diffusion, curricula or annealing have square-law steps is
   **open**. The price of running more steps is not counted.
 - Budget: why loss has this form is **open**. Compute as parameters times
@@ -284,5 +284,11 @@ nothing yet: the steps are too few. With 100 steps it is `1 − 0.12 =
 `param_count × data_count = 400`. So `param_count` is four times
 `data_count`, which gives `data_count = 10` and `param_count = 40`. The loss is `0.2 + 0.2 = 0.4`, and its square
 0.16 is `4 × 16 / 400` as `balanced_split_loss_squared` says.
+
+## Bibliography
+
+- [@goyal2017accurate]
+- [@hoffmann2022chinchilla]
+- [@smith2018dont]
 
 Previous: [21. Dropout, noise and other regularisers](../../fundamentals-dropout-noise-and-other-regularisers/dropout-and-noise/README.md) · Next: [23. Adam, AdamW and clipping](../../fundamentals-adam-adamw-and-clipping/adam-and-clipping/README.md)

@@ -3,7 +3,7 @@ Make the picture of what the trained three-plate polarizer stack does to the dig
 
 Run from the repository root (CPU only, deterministic):
 
-    /c/ProgramData/miniconda3/python.exe book/utils/optics/make_digit_animation.py
+    /c/ProgramData/miniconda3/python.exe book/connection-to-exotic-hardware-light-and-rubber/polarizers/make_digit_animation.py
 
 Writes
     book/connection-to-exotic-hardware-light-and-rubber/polarizers/optical-digits.gif   ten frames, digits 0..9 in order, looping, 1.2 s a frame
@@ -33,12 +33,12 @@ import torch
 from matplotlib.patches import Rectangle
 from PIL import Image
 
-REPO = Path.cwd()
-OPTICS_DIR = REPO / "book" / "utils" / "optics"
-RESULTS = OPTICS_DIR / "results"
-FIGURES = REPO / "book" / "figures"
-sys.path.insert(0, str(OPTICS_DIR))
-sys.path.insert(0, str(REPO / "book" / "utils"))
+HERE = Path(__file__).resolve().parent
+OPTICS_DIR = HERE
+RESULTS = HERE.parent / "polarizer-classifier" / "results"   # the trained plates
+FIGURES = HERE
+sys.path.insert(0, str(HERE))
+sys.path.insert(0, str(HERE.parents[1] / "utils"))
 import optics
 from common import use_style
 

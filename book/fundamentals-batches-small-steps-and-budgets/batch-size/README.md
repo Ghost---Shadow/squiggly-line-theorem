@@ -11,7 +11,7 @@ done. Each statement is marked **proved** (in
 
 There is a rule of thumb for training with large batches: if you make the
 batch `k` times bigger, make the learning rate `k` times bigger too
-(**recalled**: Goyal et al. 2017, the linear scaling rule). It works up to a
+(**recalled**: Goyal et al. 2017 [@goyal2017accurate], the linear scaling rule [@goyal2017accurate]). It works up to a
 point and then stops working.
 
 For a model that is linear in its weights the rule and its limit come out of
@@ -77,7 +77,7 @@ big steps agree more closely.
 
 - **The noise.** Small batches make the path of training jitter, and the size
   of the jitter is reported to go as learning rate over batch size
-  (**recalled**: Smith et al. 2018). That needs batches chosen by chance,
+  (**recalled**: Smith et al. 2018 [@smith2018dont]). That needs batches chosen by chance,
   which is not modelled here. **open**
 - **More than two batches.** The identity is for two. Repeating it gives the
   general case, with one correction term for each pair, and that is not
@@ -90,3 +90,9 @@ big steps agree more closely.
 and none of them has a slope limit, a nearest distance, a squeeze or the travel in it. The page
 shares methods with the book and is not evidence for the squiggly line conjecture. See
 [the audit](../../what-is-not-here/an-audit-of-the-connections/README.md).
+
+## Bibliography
+
+- [@goyal2017accurate]
+- [@smith2018dont]
+

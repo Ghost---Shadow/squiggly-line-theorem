@@ -3,7 +3,7 @@ Check the disc layer of discs.py against the theorems of book/connection-to-exot
 
 Runs on the processor in a few seconds; it trains nothing and needs no data.
 
-    python book/utils/optics/test_discs.py
+    python book/connection-to-exotic-hardware-light-and-rubber/polarizers/test_discs.py
 
 Prints one line per check and exits with 1 if any check fails.
 """

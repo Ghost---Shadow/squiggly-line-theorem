@@ -1,5 +1,5 @@
 """
-Round 4: an ordinary lamp (predictions S1 to S3 in book/connection-to-exotic-hardware-light-and-rubber/polarizer-classifier/README.md). Writes results/lamp.json and
+Round 4: an ordinary lamp (predictions S1 to S3 in README.md). Writes results/lamp.json and
 results/lamp_<device>_seed<k>.npy (trained parameters, (plates, 96, 96), radians).
 
 Lamp light: every pixel under the digit glows on its own (horizontally polarized), brightness adds on the screen.
@@ -13,7 +13,7 @@ Checks stated before the run
     must agree with the mean over 256 random-phase draws to within 5 standard errors (the standard error of the mean from the 256
     draws), for every one of the 200 x 10 entries (plus 1e-9 for entries with no spread).
   * Every entry of W is >= 0 (by construction, cannot fail).
-Run: /c/ProgramData/miniconda3/python.exe book/utils/optics/run_lamp.py
+Run: /c/ProgramData/miniconda3/python.exe book/connection-to-exotic-hardware-light-and-rubber/polarizer-classifier/run_lamp.py
 """
 import json
 import sys
@@ -24,6 +24,7 @@ import numpy as np
 import torch
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / \"polarizers\"))   # optics.py
 import optics
 
 DEVICE = "cuda" if torch.cuda.is_available() else "cpu"

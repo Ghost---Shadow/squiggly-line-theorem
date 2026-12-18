@@ -842,7 +842,7 @@ With the two orders in Lean, these can now be stated. Each is an item, not a res
 ## Run it yourself
 
 ```bash
-cd lean && lake build SquigglyLine.Supporting.NewInputs.Steadfastness
+cd book && lake build «connection-to-generalisation-and-robustness».«stubborn-and-steadfast».Steadfastness
 jupyter nbconvert --to notebook --execute --inplace book/connection-to-generalisation-and-robustness/stubborn-and-steadfast/steadfast_points.ipynb
 jupyter nbconvert --to notebook --execute --inplace book/connection-to-generalisation-and-robustness/stubborn-and-steadfast/steadfast_points_egg_carton.ipynb
 ```

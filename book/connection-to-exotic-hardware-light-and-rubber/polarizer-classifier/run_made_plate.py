@@ -1,5 +1,5 @@
 """
-Round 3: two runs (predictions R1 and R2 in book/connection-to-exotic-hardware-light-and-rubber/polarizer-classifier/README.md). Writes results/made_plate.json and
+Round 3: two runs (predictions R1 and R2 in README.md). Writes results/made_plate.json and
 results/made_<name>_seed<k>.npy (the trained parameters, shape (plates, 96, 96), radians).
 Same recipe (results/recipe.json), 4 epochs, seeds 0, 1, 2, full test set.
 
@@ -9,7 +9,7 @@ R1  linear3 with the angles rounded to 45 and 135 degrees: the light is computed
 R2  pol_stack3 trained with the standard four-level rounding of round 2 and a fresh random shift of every plate in [-2, 2] pixels
     (rows and columns) at every step. Evaluated four ways: (a) four levels; (b) plus plates 2 and 3 moved 2 px (+x);
     (c) plus 5 degrees of Gaussian angle error (mean of 5 draws); (d) (b) and (c) together (mean of 5 draws).
-Run: /c/ProgramData/miniconda3/python.exe book/utils/optics/run_made_plate.py
+Run: /c/ProgramData/miniconda3/python.exe book/connection-to-exotic-hardware-light-and-rubber/polarizer-classifier/run_made_plate.py
 """
 import json
 import sys
@@ -20,6 +20,7 @@ import numpy as np
 import torch
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / \"polarizers\"))   # optics.py
 import optics
 
 DEVICE = "cuda" if torch.cuda.is_available() else "cpu"

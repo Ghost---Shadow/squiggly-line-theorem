@@ -150,7 +150,7 @@ The product explains several habits. Weight decay shrinks every factor of
 the product. Spectral normalisation holds every factor at one, which is
 Miyato et al. 2018 (**recalled**); chapter 30 says more about it. The
 best-known test-error bounds for deep networks are written in this
-product (**recalled**: Bartlett, Foster and Telgarsky 2017). The proof
+product (**recalled**: Bartlett, Foster and Telgarsky 2017 [@bartlett2017spectrally]). The proof
 here is the product itself, not those bounds.
 
 The flip result is the usual account of adversarial examples: a steep
@@ -159,7 +159,7 @@ result makes it exact. With a thousand inputs and every weight of size
 0.01, the sum of sizes is 10, so a nudge of 0.01 per input moves the score
 by 0.1. Each input moved a little, and the total is large. That is the
 account of why images can be changed invisibly (**recalled**: Goodfellow,
-Shlens and Szegedy 2015).
+Shlens and Szegedy 2015 [@goodfellow2015explaining]).
 
 The gradient result says slope and gradient share one fate. A product well
 below one is a flat network and a vanishing gradient. A product well above
@@ -230,5 +230,10 @@ which is 4. (2) By `flipping_a_classifier_needs_a_move_of_score_over_slope`, `2 
 0.5. (3) By `worst_small_nudge_moves_the_score_by_size_times_summed_weights`, the nudge times the sum of the sizes of the
 weights: `0.01 × (100 × 0.02) = 0.01 × 2 = 0.02`. By `no_nudge_moves_the_score_by_more`
 no nudge of that size does more.
+
+## Bibliography
+
+- [@bartlett2017spectrally]
+- [@goodfellow2015explaining]
 
 Previous: [27. Two players: the GAN game](../../connection-to-regularisation-losses-and-games/two-players/README.md) · Next: [29. The distance field](../the-distance-field/README.md)

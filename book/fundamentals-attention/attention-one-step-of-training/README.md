@@ -46,7 +46,7 @@ one. That is the table of a Markov chain on the tokens (**argued**: it is the
 definition). An attention layer is one step of that chain, and chains of this
 kind pull their states together. A transformer made of attention alone is
 known to lose the differences between its tokens very fast with depth
-(**recalled**: Dong, Cordonnier and Loukas 2021).
+(**recalled**: Dong, Cordonnier and Loukas 2021 [@dong2021attention]).
 
 ## How fast the tokens merge
 
@@ -95,7 +95,7 @@ error still left on it (**proved**: `further_gradient_step_is_a_head_that_reads_
 So a stack of such heads can run gradient descent on the examples in its
 prompt, one step per layer, without changing any of its own weights. This is
 the simplest account of in-context learning (**recalled**: von Oswald et al.
-2023). The overlap used as the score is the kernel of
+2023 [@vonoswald2023transformers]). The overlap used as the score is the kernel of
 `book/connection-to-the-shape-of-a-network/kernel-trick/README.md`.
 
 With the softmax kept, the head is a weighted average of the labels of the
@@ -153,8 +153,8 @@ whose examples lie along weak directions of the kernel needs more layers.
 
 - **That trained transformers do this.** The proofs show a head *can* be one
   gradient step. That training finds such heads is reported for linear
-  attention (**recalled**: von Oswald et al. 2023; Zhang, Frei and Bartlett
-  2024) and is not shown here.
+  attention (**recalled**: von Oswald et al. 2023 [@vonoswald2023transformers]; Zhang, Frei and Bartlett
+  2024 [@vonoswald2023transformers]) and is not shown here.
 - **In-context learning with the softmax kept.** **open** here.
 - **How fast the tokens merge, for vector tokens and with skips.** The rate
   is proved for number-valued tokens and attention alone. A skip connection
@@ -171,3 +171,9 @@ whose examples lie along weak directions of the kernel needs more layers.
 and none of them has a slope limit, a nearest distance, a squeeze or the travel in it. The page
 shares methods with the book and is not evidence for the squiggly line conjecture. See
 [the audit](../../what-is-not-here/an-audit-of-the-connections/README.md).
+
+## Bibliography
+
+- [@dong2021attention]
+- [@vonoswald2023transformers]
+

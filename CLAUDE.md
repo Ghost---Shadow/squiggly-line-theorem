@@ -218,7 +218,7 @@ diagram goes in a **Jupyter notebook** (`.ipynb`) in the folder of its page (`bo
 - **A `.py` file is allowed only for tooling or utils.** *Tooling* is what runs the repository:
   `scripts/` (search tool, checks, progress bar, hooks) and `book/tools/` (the book checks).
   *Utils* are helper modules that a notebook imports and that hold functions only, no experiment
-  (for example `book/utils/common.py`, `book/utils/optics/optics.py`). If code makes a
+  (for example `book/utils/common.py`, `book/connection-to-exotic-hardware-light-and-rubber/polarizers/optics.py`). If code makes a
   claim or a picture, it is not a util: put it in a notebook.
 - **Section headers.** A notebook is laid out as a short document: a title cell, then one `##`
   section per experiment (claim and prediction, run, result), then `## Diagrams` and

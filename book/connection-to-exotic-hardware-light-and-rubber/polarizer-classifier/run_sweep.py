@@ -1,13 +1,13 @@
 """
 Train every device for seeds 0, 1, 2 on the fit set (the 60000 training digits minus the 5000 validation digits used by
-tune_recipe.py), evaluate on the 10000 test digits, and write book/utils/optics/results/sweep.json and one trained
+tune_recipe.py), evaluate on the 10000 test digits, and write results/sweep.json and one trained
 angle map per device kind, plate_<device>.npy (seed 0; shape (plates, 96, 96), radians).
 
 The recipe (learning rate, temperature, light weight) is read from results/recipe.json, chosen once on validation data.
 Every device uses the same recipe and the same number of epochs. pixels_linear uses Adam at the fixed learning rate 1e-3
 (a reference; it was not tuned).
 
-Run: /c/ProgramData/miniconda3/python.exe book/utils/optics/run_sweep.py [epochs]
+Run: /c/ProgramData/miniconda3/python.exe book/connection-to-exotic-hardware-light-and-rubber/polarizer-classifier/run_sweep.py [epochs]
 """
 import json, sys, time
 from pathlib import Path
@@ -15,6 +15,7 @@ import numpy as np
 import torch
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / \"polarizers\"))   # optics.py
 import optics
 
 DEVICE = "cuda" if torch.cuda.is_available() else "cpu"

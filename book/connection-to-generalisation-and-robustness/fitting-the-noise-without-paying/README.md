@@ -10,10 +10,10 @@ done. Each statement is marked **proved** (in
 ## The idea
 
 Big networks fit their training labels exactly, mistakes and all, and still do
-well on new data (**recalled**: Zhang et al. 2017). The old advice said a model
+well on new data (**recalled**: Zhang et al. 2017 [@zhang2017rethinking]). The old advice said a model
 that fits the noise must do badly. For some linear models it is now proved
 that it need not: the fit can swallow the noise harmlessly
-(**recalled**: Bartlett, Long, Lugosi and Tsigler 2020).
+(**recalled**: Bartlett, Long, Lugosi and Tsigler 2020 [@bartlett2020benign]).
 
 How can a model fit noise and not be hurt by it? The kernel picture gives a
 short answer.
@@ -96,3 +96,9 @@ long. Benign overfitting is the case with plenty.
 - **That junk features are spread evenly.** Real extra features are not
   exactly orthogonal. **open**
 - **Deep networks.** As everywhere here, the kernel is fixed. **open**
+
+## Bibliography
+
+- [@zhang2017rethinking]
+- [@bartlett2020benign]
+

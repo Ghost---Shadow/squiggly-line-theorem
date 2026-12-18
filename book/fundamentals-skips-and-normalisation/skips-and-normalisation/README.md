@@ -11,7 +11,7 @@ note [`skip-and-norm.md`](../skip-and-norm/README.md).
 Two tricks made very deep networks trainable: **skip connections**, where
 a layer's input is added to its output, and **normalisation**, where a
 layer's output is rescaled to a standard size (**recalled**: He et al.
-2016; Ioffe and Szegedy 2015; Ba, Kiros and Hinton 2016). Nearly every
+2016; Ioffe and Szegedy 2015; Ba, Kiros and Hinton 2016 [@ioffe2015batch; @ba2016layer; @he2016deep]). Nearly every
 large network uses both. Chapter 14 said what a skip does to slope. This
 chapter shows it twice: first in the polarizer picture of chapter 12,
 then as a statement about slope.
@@ -301,5 +301,11 @@ is `(2, 2)`. Its squared length is 8, and `‖(1, 2)‖² + 3 × 1² = 5 + 3 =
 plain product bound is `1.5 ^ 4`, about 5.06, which is smaller here:
 the theorem gives a bound that holds for every `layer_count`, not the best
 one for four.)
+
+## Bibliography
+
+- [@ioffe2015batch]
+- [@ba2016layer]
+- [@he2016deep]
 
 Previous: [30. Signals through depth](../../fundamentals-signals-through-depth/signals-through-depth/README.md) · Next: [32. Depth against width](../../fundamentals-depth-against-width/depth-against-width/README.md)

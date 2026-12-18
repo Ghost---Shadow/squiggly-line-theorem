@@ -12,7 +12,7 @@ People who train networks see a pattern. Early in training the model has
 the broad shape of the data and misses the fine detail. The detail comes
 later. This is called **spectral bias**: the model is reported to learn
 the smooth, slow-changing part of a function first and the fine wiggles
-last (**recalled**: Rahaman et al. 2019).
+last (**recalled**: Rahaman et al. 2019 [@rahaman2019spectral]).
 
 For a model that is linear in its weights, this is one line of algebra
 from chapter 10. Along a pattern of strength `strength`, one gradient
@@ -438,5 +438,9 @@ After 5 steps the share is `0.8^5`, about 0.33. It lies between the bounds
 `strong_directions_first` with rates 0.3 and 0.2. (4) Half the number
 of inputs times the square of the amplitude: `16 / 2 × 0.25 = 2`, by
 `fourier_direction_is_stretched`.
+
+## Bibliography
+
+- [@rahaman2019spectral]
 
 Previous: [17. The shortest trip](../../fundamentals-the-shortest-trip/the-shortest-trip/README.md) · Next: [19. The largest step](../../connection-to-how-training-works/the-largest-step/README.md)

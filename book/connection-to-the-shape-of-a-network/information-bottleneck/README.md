@@ -12,7 +12,7 @@ done. Each statement is marked **proved** (in
 The information bottleneck view says a deep network does two things as data
 passes through its layers. It throws away what the input says that the label
 does not need, and it keeps what the label does need
-(**recalled**: Tishby and Zaslavsky 2015). Whether real networks do compress
+(**recalled**: Tishby and Zaslavsky 2015 [@tishby2015deep]). Whether real networks do compress
 in this way during training is disputed (**recalled**: Saxe et al. 2018).
 
 The usual statement is in terms of mutual information, which is hard to
@@ -86,3 +86,8 @@ the fewest coops that can work is one for each colour.
 and none of them has a slope limit, a nearest distance, a squeeze or the travel in it. The page
 shares methods with the book and is not evidence for the squiggly line conjecture. See
 [the audit](../../what-is-not-here/an-audit-of-the-connections/README.md).
+
+## Bibliography
+
+- [@tishby2015deep]
+

@@ -11,7 +11,7 @@ done. Each statement is marked **proved** (in
 
 Keep training a classifier long after it gets every training label right. Its
 last layer is reported to settle into a very tidy shape
-(**recalled**: Papyan, Han and Donoho 2020):
+(**recalled**: Papyan, Han and Donoho 2020 [@papyan2020prevalence]):
 
 1. All the inputs of one class land on one point.
 2. The points for the different classes are equally long and equally far
@@ -90,3 +90,8 @@ makes that distance as large as it can be for every pair at once.
 and none of them has a slope limit, a nearest distance, a squeeze or the travel in it. The page
 shares methods with the book and is not evidence for the squiggly line conjecture. See
 [the audit](../../what-is-not-here/an-audit-of-the-connections/README.md).
+
+## Bibliography
+
+- [@papyan2020prevalence]
+

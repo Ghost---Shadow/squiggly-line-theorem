@@ -199,13 +199,13 @@ sum over examples, it is `ATTEND_LINEARLY`.
 
 **Why transformers need more than attention.** A transformer made of
 attention alone is known to lose the differences between its tokens fast
-(**recalled**: Dong, Cordonnier and Loukas 2021). The proof gives the rate
+(**recalled**: Dong, Cordonnier and Loukas 2021 [@dong2021attention]). The proof gives the rate
 for a simple case: it depends only on how large the scores may be. The cure
 sits in skip connections and feed-forward layers (chapter 31).
 
 **In-context learning.** A stack of linear-attention heads can run one
 gradient step per layer on the examples in its prompt, without changing
-its own weights (**recalled**: von Oswald et al. 2023).
+its own weights (**recalled**: von Oswald et al. 2023 [@vonoswald2023transformers]).
 
 ## How this meets the squiggly line
 
@@ -275,5 +275,10 @@ and 3. (2) The factor is `1 − exp(−2 × score_bound)`
 (`one_attention_layer_shrinks_the_spread`), here `1 − exp(−2)`, about
 `1 − 0.135 = 0.865`. (3) By `one_gradient_step_is_a_linear_attention_head` it is
 `0.5 × (4 × 2) = 4`.
+
+## Bibliography
+
+- [@dong2021attention]
+- [@vonoswald2023transformers]
 
 Previous: [35. The landscape: connected fits and collapsed classes](../../connection-to-the-shape-of-a-network/the-landscape/README.md) · Next: [37. Ensembles and the ideal denoiser](../../connection-to-ensembles-and-diffusion/ensembles-and-the-denoiser/README.md)

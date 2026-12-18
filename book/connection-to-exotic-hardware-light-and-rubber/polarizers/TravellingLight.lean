@@ -6,7 +6,7 @@ and the screen the light travels across a gap. This file assumes two things
 about a gap and nothing else: it is linear (the light of two sources is the
 sum of their lights), and it is the same at every place (move the light one
 point sideways, and what arrives moves one point sideways). The gap of the
-simulation in `book/utils/optics/optics.py` has both properties.
+simulation in `book/connection-to-exotic-hardware-light-and-rubber/polarizers/optics.py` has both properties.
 
 * `wave_keeps_its_direction`: a wave that enters such a gap leaves as the
   same wave, multiplied by one number. A gap never turns one wave into

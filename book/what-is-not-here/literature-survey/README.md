@@ -42,7 +42,7 @@
 
 ## 4. Double Descent & Benign Overfitting
 
-- **Nakkiran et al. (2019) - "Deep Double Descent: Where Bigger Models and More Data Hurt" (ICLR 2020)** - A variety of modern deep learning tasks exhibit a "double-descent" phenomenon in model size
+- **Nakkiran et al. (2019) [@nakkiran2019deep] - "Deep Double Descent: Where Bigger Models and More Data Hurt" (ICLR 2020)** - A variety of modern deep learning tasks exhibit a "double-descent" phenomenon in model size
 - **Benign overfitting in deep neural networks under lazy training (ICML 2023)**
 - **NeurIPS 2023 Tutorial: Reconsidering Overfitting in the Age of Overparameterized Models**
 
@@ -112,3 +112,7 @@
 12. **Chen, X., Cheng, Y., Wang, S., et al.** "The elastic lottery ticket hypothesis." *NeurIPS*, 2021.
 
 13. **Shamir, A., Melamed, O., and BenShmuel, O.** "The dimpled manifold model of adversarial examples in machine learning." *arXiv preprint arXiv:2106.10151*, 2021.
+
+## Bibliography
+
+- [@nakkiran2019deep]

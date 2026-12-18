@@ -83,7 +83,7 @@ The tent is two ReLU units: `tent(x) = 2 relu(x) - 4 relu(x - 1/2)` on `[0, 1]`.
 squiggles around the level `1/2` (`tent_zigzag_makes_two_to_the_layers_squiggles`). A single ReLU layer that follows it needs
 `2^d - 1` units (`depth_separation_one_unit_per_inner_grid_point`).
 
-**The ceiling (recalled, Telgarsky 2016; not in Lean, open here).** A ReLU network with `d` layers of width `w` on one input has
+**The ceiling (recalled, Telgarsky 2016 [@telgarsky2016benefits]; not in Lean, open here).** A ReLU network with `d` layers of width `w` on one input has
 at most `(2w)^d` straight pieces. So depth buys at most a constant factor per layer, and the tent stack is within that.
 
 ## Part 4: one sine. The frequency pays (**proved**)
@@ -183,3 +183,7 @@ with the matching shape wins.
   seed and one recipe.
 - **Fit to scattered features.** Squiggles count crossings, not where they are. A model with few numbers cannot place many
   crossings freely, whatever its units (argued by counting; not in Lean).
+
+## Bibliography
+
+- [@telgarsky2016benefits]

@@ -60,7 +60,7 @@ four parts from one product, sharing the same two matrices. The position-score t
 keeps `token-token` (the content score) and `position-position` (the egg carton) as two
 separate terms and has no cross terms. This is the positions-only head of chapter 60 with content put
 back. Separate position terms in the score are an established idea (**recalled**:
-relative position biases, Shaw and others, 2018); what is particular here is that the
+relative position biases, Shaw and others, 2018 [@shaw2018relative]); what is particular here is that the
 term is a sum of wave times wave.
 
 **Difference 2: a surface, not a table.** With learned positions the
@@ -180,3 +180,7 @@ trained on. This is one model size and one recipe, not tuned for any of the four
 **The big picture.** The position-score transformer is a normal transformer whose position
 enters as a separate egg carton term in the score. It is a relative of position biases
 (**recalled**), not a frequency-domain model.
+
+## Bibliography
+
+- [@shaw2018relative]

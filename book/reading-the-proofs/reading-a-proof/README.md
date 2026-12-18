@@ -133,7 +133,7 @@ are the outline of the argument.
 - A misspelt name is an error, not a new variable.
 
 To run the checker yourself, install Lean and run `lake exe cache get` and
-then `lake build` in the `lean` folder. Nothing in this book needs that.
+then `lake build` in the `book` folder. Nothing in this book needs that.
 
 ## Check yourself
 

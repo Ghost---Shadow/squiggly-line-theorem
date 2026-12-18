@@ -12,7 +12,7 @@ named), **argued**, **recalled** or **open**.
 A generative adversarial network is two players. The **maker** turns noise
 into samples. The **critic** scores each sample: high for real, low for
 made. The critic is trained to tell them apart, and the maker is trained to
-fool it (**recalled**: Goodfellow et al. 2014).
+fool it (**recalled**: Goodfellow et al. 2014 [@goodfellow2014generative]).
 
 Two facts about this game are classical. Both come out of things already in
 this project.
@@ -55,7 +55,7 @@ grows as long as it trains (**argued**).
 
 That is the known trouble with the original game: a critic that is too good
 gives the maker nothing to learn from (**recalled**: Arjovsky and Bottou
-2017). The Wasserstein version answers it by holding the critic to slope
+2017 [@arjovsky2017principled]). The Wasserstein version answers it by holding the critic to slope
 one. Then the gap it reports between a real sample and a made one is at most
 their distance (**proved**: `critic_of_slope_one_reports_at_most_the_distance` in [`NetworkSlope.lean`](../../fundamentals-the-perceptron-xor-and-no-free-lunch/the-perceptron/NetworkSlope.lean)), and
 a distance field is such a critic (**proved**:
@@ -104,3 +104,9 @@ steps travel away from it. A game is not a descent.
   terms (**recalled**).
 - **Fixes.** Alternating steps, looking ahead, and averaging the weights
   all change the factor `1 + η²`. None is analysed here. **open**
+
+## Bibliography
+
+- [@goodfellow2014generative]
+- [@arjovsky2017principled]
+

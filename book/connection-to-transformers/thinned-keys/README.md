@@ -334,3 +334,9 @@ cost).
 - **Lemma 2.** Scores within `error` give an output within `(exp(2 × error) - 1)` of the range.
 - **Theorem 3.** Moving keys by `spacing` costs at most `(exp(2 × L × spacing) - 1)` of the range.
 - **Corollary 4.** Frequencies divided by `m` and spacing multiplied by `m`: the same bound.
+
+## Bibliography
+
+- [@martins2020sparse]
+- [@bolya2023tome]
+

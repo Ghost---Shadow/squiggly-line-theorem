@@ -898,7 +898,7 @@ check is simulated by putting the true value back):
 ## Run it yourself
 
 ```bash
-cd lean && lake build SquigglyLine.Networks.LabelNoiseScores
+cd book && lake build «connection-to-double-descent».«double-descent».LabelNoiseScores
 jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=3600 book/connection-to-double-descent/double-descent/denoising_double_descent.ipynb
 jupyter nbconvert --to notebook --execute --inplace book/connection-to-double-descent/denoising-with-double-descent/harm_of_a_sample.ipynb   # the harm section, about a minute
 ```

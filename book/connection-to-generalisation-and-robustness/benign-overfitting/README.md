@@ -8,10 +8,10 @@ note [`README.md`](../fitting-the-noise-without-paying/README.md).
 ## The idea
 
 Big networks fit their training labels exactly, mistakes and all, and
-still do well on new data (**recalled**: Zhang et al. 2017). The old
+still do well on new data (**recalled**: Zhang et al. 2017 [@zhang2017rethinking]). The old
 advice said a model that fits the noise must do badly. For some linear
 models it is now proved that it need not: the fit can swallow the noise
-harmlessly (**recalled**: Bartlett, Long, Lugosi and Tsigler 2020).
+harmlessly (**recalled**: Bartlett, Long, Lugosi and Tsigler 2020 [@bartlett2020benign]).
 
 How can a model fit noise and not be hurt by it? The kernel picture gives
 a short answer. Split what is left to fit into two parts. The **signal**
@@ -283,5 +283,10 @@ most `2 × 1 / 10 = 0.2`. (3) Very little. The allowed loss is the term
 times `30 / 3 = 10`, ten times the term itself, so the bound allows the
 signal to be lost completely. The junk has to be much weaker than the
 signal for this result to protect it.
+
+## Bibliography
+
+- [@zhang2017rethinking]
+- [@bartlett2020benign]
 
 Previous: [43. Bias and variance](../../fundamentals-bias-and-variance/bias-and-variance/README.md) · Next: [45. Pruning and forgetting](../pruning-and-forgetting/README.md)

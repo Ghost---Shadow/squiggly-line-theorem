@@ -72,10 +72,10 @@ get different scores and the statement does not apply as it stands).
   (the penalty makes nearer tokens score higher, other things equal), and is not in the Lean.
 - **Position in a long context.** The proposal also notes that accuracy is lower for facts in
   the middle of a long context than at its ends. That is a measurement of task accuracy, not
-  of attention weights (Liu et al. 2024, `../long-context-sources/README.md` row 26). Nothing here explains
+  of attention weights (Liu et al. 2024 [@liu2024lost], `../long-context-sources/README.md` row 26). Nothing here explains
   it. **Open.**
 - The same `log` appears in the "proportional attention" of token merging for vision models
-  (Bolya et al. 2023, row 43 of the source check): a token that stands for `k` merged ones gets
+  (Bolya et al. 2023 [@bolya2023tome], row 43 of the source check): a token that stands for `k` merged ones gets
   `log k` added to its score. That is a reading of the same identity, **argued**, not used.
 
 ## A2. A penalty on distance
@@ -241,7 +241,7 @@ layer, so a comparison and not a use).
 
 **What is not shown.**
 - **The source of the schedule.** Doubling dilations `1, 2, 4, ...` is the design of WaveNet
-  (van den Oord et al. 2016, arXiv:1609.03499; see `../long-context-sources/README.md`, row 7, for the
+  (van den Oord et al. 2016 [@vandenoord2016wavenet], arXiv:1609.03499; see `../long-context-sources/README.md`, row 7, for the
   check). Other sparse-attention designs (for instance Longformer's dilated window) grow the
   reach by a fixed amount per layer, and are not what is proved here.
 - **The price.** `stride_doubles_the_slope` gives the cost of striding by two, for convolution.
@@ -264,3 +264,9 @@ layer, so a comparison and not a use).
 and none of them has a slope limit, a nearest distance, a squeeze or the travel in it. The page
 shares methods with the book and is not evidence for the squiggly line conjecture. See
 [the audit](../../what-is-not-here/an-audit-of-the-connections/README.md).
+
+## Bibliography
+
+- [@liu2024lost]
+- [@bolya2023tome]
+- [@vandenoord2016wavenet]

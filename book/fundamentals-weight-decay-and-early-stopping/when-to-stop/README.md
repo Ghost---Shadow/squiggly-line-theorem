@@ -464,7 +464,7 @@ noise.
   one threshold for the whole residual.
 - The size of the held-out estimate's error is **recalled**, not proved here.
 - Curves that dip twice as training goes on (**recalled**: epoch-wise double descent,
-  Nakkiran and others 2019) are not covered. A sum of patterns that each fall and rise at
+  Nakkiran and others 2019) [@nakkiran2019deep] are not covered. A sum of patterns that each fall and rise at
   their own time need not have one dip (**argued**).
 - The noise level, which the discrepancy principle needs, has to come from somewhere. One
   way is the height of the double descent peak
@@ -474,6 +474,10 @@ noise.
 ## Run it yourself
 
 ```bash
-cd lean && lake build SquigglyLine.Supporting.Training.WhenToStop
+cd book && lake build «fundamentals-weight-decay-and-early-stopping».«weight-decay-and-early-stopping».WhenToStop
 jupyter nbconvert --to notebook --execute --inplace book/fundamentals-weight-decay-and-early-stopping/weight-decay-and-early-stopping/when_to_stop.ipynb
 ```
+
+## Bibliography
+
+- [@nakkiran2019deep]

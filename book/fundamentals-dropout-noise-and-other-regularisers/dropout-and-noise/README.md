@@ -16,7 +16,7 @@ so that nothing changes on average (**recalled**: Srivastava et al.
 2014). That sounds unlike weight decay. For a model that is linear in its
 weights, with squared error, it is weight decay under another name. This
 is known (**recalled**: Srivastava et al. 2014, section 9; Wager, Wang
-and Liang 2013). Here it is proved.
+and Liang 2013 [@wager2013dropout]). Here it is proved.
 
 The same idea works for other habits that add noise or a nudge. Each one
 turns out to be a charge on slope, or a floor on travel, as in chapter
@@ -258,7 +258,7 @@ distillation are not tested. Command:
   pulls them towards where they started. The two agree for a start at
   zero.
 - For cross-entropy the dropout identity holds to second order only
-  (**recalled**: Wager, Wang and Liang 2013). Dropout inside a deep
+  (**recalled**: Wager, Wang and Liang 2013 [@wager2013dropout]). Dropout inside a deep
   network is **open**. Lasso is shown for one weight, not many.
 - That Fourier features have nearly equal total size on scattered points,
   which makes dropout close to plain weight decay there, is **argued**.
@@ -277,5 +277,9 @@ error is 0, so by `dropout_adds_a_penalty` the penalty is
 `3 × (2² + 2²) = 24`. (2) `0.1² × 5² = 0.25`, by `input_noise_is_a_charge_on_slope`.
 (3) Lasso gives 0, since `0.8 ≤ 1` (`lasso_sets_a_weak_direction_to_zero`). Weight decay
 gives `0.8 / (1 + 1) = 0.4`, by `weight_decay_only_shrinks`.
+
+## Bibliography
+
+- [@wager2013dropout]
 
 Previous: [20. Weight decay and early stopping](../../fundamentals-weight-decay-and-early-stopping/weight-decay-and-early-stopping/README.md) · Next: [22. Batches, small steps and budgets](../../fundamentals-batches-small-steps-and-budgets/batches-steps-and-budgets/README.md)

@@ -45,7 +45,7 @@ and its parameters say how much of each wave to use.
 
 The error falls, rises to a peak where the model has as many parameters as points, and
 falls again. That is **double descent** (**recalled**: Belkin and others, 2019; Nakkiran
-and others, 2020). The **travel**, how far the weights move from the start to the fit,
+and others, 2020 [@belkin2019reconciling; @nakkiran2020double]). The **travel**, how far the weights move from the start to the fit,
 peaks in the same place.
 
 ![A diagram drawn by the notebook noise_on_double_descent.ipynb from its numbers. Three panels for 9, 20 and 513 parameters on one data set: the true curve, the fit to clean labels and the fit to noisy labels. At 9 the two fits are close. At 20 the noisy fit swings far off the page between the points. At 513 it passes through every noisy label and stays near the true curve between them.](noise-split-diagram.png)

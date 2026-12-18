@@ -484,6 +484,6 @@ question, and the family of features decides it.
 ## Run it yourself
 
 ```bash
-cd lean && lake build SquigglyLine.Networks.DoubleDescentNoise
+cd book && lake build «connection-to-double-descent».«double-descent».DoubleDescentNoise
 jupyter nbconvert --to notebook --execute --inplace book/connection-to-double-descent/double-descent/noise_on_double_descent.ipynb
 ```

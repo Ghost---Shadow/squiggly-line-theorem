@@ -439,6 +439,6 @@ A second read with other random draws gave the same numbers (0.229 for the avera
 ## Run it yourself
 
 ```bash
-cd lean && lake build SquigglyLine.Connections.TestTimeCompute
+cd book && lake build «connection-to-transformers».«test-time-compute».TestTimeCompute
 jupyter nbconvert --to notebook --execute --inplace book/connection-to-transformers/test-time-compute/test_time_compute.ipynb
 ```

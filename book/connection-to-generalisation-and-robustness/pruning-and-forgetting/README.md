@@ -21,13 +21,13 @@ says exactly what the change costs.
 Pruning takes weights away. More weights put the fit nearer (chapter 9),
 so fewer weights should put it farther. Yet the **lottery ticket**
 hypothesis says a small network inside a big one can do as well
-(**recalled**: Frankle and Carbin 2019). The proof says when both are
+(**recalled**: Frankle and Carbin 2019 [@frankle2019lottery]). The proof says when both are
 true.
 
 Forgetting is the loss of an old task after training on a new one
 (**recalled**: McCloskey and Cohen 1989; French 1999). The usual
 remedies protect the weights the old task relied on (**recalled**:
-Kirkpatrick et al. 2017). The proof says
+Kirkpatrick et al. 2017 [@kirkpatrick2017overcoming]). The proof says
 that a step on the new task reaches the old task only through one table:
 how alike the model finds the old inputs and the new ones.
 
@@ -321,5 +321,10 @@ the same starting error. (2) The whole strength is 5, and
 model has `0.5² = 0.25` left and the pruned model has
 `(1 − 0.1)² = 0.81` left. (3) At most `3 × 0.5 = 1.5`, from
 `forgetting_is_at_most_predict_size_times_travel`, if gradient descent fits the new task.
+
+## Bibliography
+
+- [@frankle2019lottery]
+- [@kirkpatrick2017overcoming]
 
 Previous: [44. Benign overfitting](../benign-overfitting/README.md) · Next: [46. The dimpled manifold](../the-dimpled-manifold/README.md)

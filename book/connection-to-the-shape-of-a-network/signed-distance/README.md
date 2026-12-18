@@ -16,8 +16,8 @@ There are two ways to store a line.
 - **As a field.** For each point of space, the distance to the nearest point
   of the line, with a plus sign above the line and a minus sign below. This
   is a signed distance function. Networks that learn shapes this way are in
-  wide use in graphics and 3D vision (**recalled**: Park et al. 2019,
-  DeepSDF).
+  wide use in graphics and 3D vision (**recalled**: Park et al. 2019 [@park2019deepsdf],
+  DeepSDF [@park2019deepsdf]).
 
 The theorem of this repository is about the distance from a data point to the
 nearest point of the line. That distance is the field, read at the data
@@ -117,3 +117,8 @@ the field of a flat one both fall at rate one.
   hold for any set.
 - **That networks learn fields more easily.** Argued above, not measured
   here.
+
+## Bibliography
+
+- [@park2019deepsdf]
+

@@ -18,7 +18,7 @@ classifier draws its boundary along the sheet, and dips a little to one
 side or the other, in shallow **dimples**, to put each training example on
 the right side. An adversarial example is then a small step straight off
 the sheet, across a dimple (**recalled**: Shamir, Melamed and BenShmuel
-2021).
+2021 [@shamir2021dimpled]).
 
 This chapter proves the part of that picture which fits the squiggly
 line. Split an input into a `position` on the sheet and a `height` off it.
@@ -265,5 +265,9 @@ jupyter nbconvert --to notebook --execute --inplace book/connection-to-generalis
 (3) The total slope limit is 11, so the lower bound is `3 / √(1 + 11²)`,
 which is `3 / √122`, about 0.27. The upper bound is `3 / 10 = 0.3`. That
 is `nearest_distance_of_dimpled_model_is_between_two_bounds`.
+
+## Bibliography
+
+- [@shamir2021dimpled]
 
 Previous: [45. Pruning and forgetting](../pruning-and-forgetting/README.md) · Next: [47. What is not here](../../what-is-not-here/what-is-not-here/README.md)

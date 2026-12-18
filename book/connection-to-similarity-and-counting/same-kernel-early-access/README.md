@@ -12,7 +12,7 @@ done. Each statement is marked **proved** (in
 The platonic representation hypothesis says that different networks, trained
 in different ways and even on different kinds of data, are drifting towards the
 same way of representing the world (**recalled**: Huh, Cheung, Wang and Isola
-2024). "The same way" is measured with kernels: for each pair of inputs, how
+2024 [@huh2024platonic]). "The same way" is measured with kernels: for each pair of inputs, how
 alike does the network think they are? Two networks agree when their tables of
 likeness agree.
 
@@ -154,3 +154,8 @@ yet. **open**
 **What is not shown.** The bound is an upper limit: it does not say the curves must differ. The
 by-hand example meets it, with one training point; for many points, how often it is nearly met
 is the experiment's question. And the kernels are fixed, as everywhere on this page.
+
+## Bibliography
+
+- [@huh2024platonic]
+

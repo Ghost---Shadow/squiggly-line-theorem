@@ -148,9 +148,11 @@ def get_window_masks(aperture_pixels=APERTURE_PIXELS, window_pixels=WINDOW_PIXEL
 # ----------------------------------------------------------------------------------------------
 # Data
 # ----------------------------------------------------------------------------------------------
-def load_mnist(root="book/utils/optics/data", device="cpu"):
+def load_mnist(root=None, device="cpu"):
     """Digits as float32 in 0..1 (the size of the light), shape (n, 28, 28), and int64 labels."""
+    from pathlib import Path
     from torchvision import datasets
+    root = str(Path(__file__).resolve().parent / "data") if root is None else root
     out = {}
     for name, train in (("train", True), ("test", False)):
         data = datasets.MNIST(root=root, train=train, download=False)

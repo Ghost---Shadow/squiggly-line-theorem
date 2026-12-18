@@ -13,8 +13,8 @@ only its shadow on the plate's axis. A turn of angle `a` keeps `cos a` of the
 length, and a plate at a right angle to the light blocks it.
 
 Two tricks made very deep networks trainable: skip connections and
-normalisation (**recalled**: He et al. 2016; Ioffe and Szegedy 2015; Ba, Kiros
-and Hinton 2016). What are they, as optics?
+normalisation (**recalled**: He et al. 2016 [@he2016deep]; Ioffe and Szegedy 2015; Ba, Kiros
+and Hinton 2016 [@ioffe2015batch; @ba2016layer; @he2016deep]). What are they, as optics?
 
 Here a plate is written for light of any number of dimensions, so the same
 statements hold for a flock of activations of any width.
@@ -121,3 +121,10 @@ time, which is how an LSTM avoids the fading of `fundamentals-signals-through-de
   **open**
 - **Training.** Nothing here is about how these tricks change gradient
   descent. **open**
+
+## Bibliography
+
+- [@he2016deep]
+- [@ioffe2015batch]
+- [@ba2016layer]
+

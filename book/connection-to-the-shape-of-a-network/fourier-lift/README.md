@@ -40,7 +40,7 @@ size of its weights times its frequency (**proved**:
 
 A plain network fed raw coordinates draws blurry pictures. Fed sines and
 cosines of the coordinates at many frequencies, it draws sharp ones
-(**recalled**: Tancik et al. 2020; Mildenhall et al. 2020).
+(**recalled**: Tancik et al. 2020 [@tancik2020fourier]; Mildenhall et al. 2020 [@mildenhall2020nerf]).
 
 In the terms of this repository the reason is one line. Nearness is bought
 with slope. Slope is tilt times stretch. The network's own weights supply
@@ -57,7 +57,7 @@ high).
 ## Position signals
 
 A transformer is told where each token sits by adding sines and cosines of
-its position, at several frequencies (**recalled**: Vaswani et al. 2017).
+its position, at several frequencies (**recalled**: Vaswani et al. 2017 [@vaswani2017attention]).
 That is the Fourier lift applied to position.
 
 The kernel of the lift is `cos(w·(x − x′))` (**proved**:
@@ -66,7 +66,7 @@ are, not on where they are (**proved**: `fourier_kernel_does_not_change_under_a_
 an attention head that scores by this kernel attends by relative position.
 Moving along the sequence by `d` turns every lifted point through the same
 angle `w·d` (**recalled**: the angle-addition formulas), which is what
-rotary position signals use directly (**recalled**: Su et al. 2021).
+rotary position signals use directly (**recalled**: Su et al. 2021 [@su2021roformer]).
 
 ## Convolution
 
@@ -99,3 +99,10 @@ of weight.
 - **A convolution layer itself** is not modelled in this note, only the
   property it is built to have. The layer is in
   `book/fundamentals-convolution/convolution-stride-and-upsampling/README.md`.
+
+## Bibliography
+
+- [@tancik2020fourier]
+- [@mildenhall2020nerf]
+- [@vaswani2017attention]
+- [@su2021roformer]

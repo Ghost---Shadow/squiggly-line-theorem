@@ -17,7 +17,7 @@ Your prompt names your chapter. Everything else is here.
 
 ## What to make
 
-- The notebook, in the folder of its page (`book/<part>/<page>/chNN_short_name.ipynb`); the shared helpers (`common.py`, the optics modules) are in `book/utils/`.
+- The notebook, in the folder of its page (`book/<part>/<page>/chNN_short_name.ipynb`); the shared helpers (`common.py`) are in `book/utils/`.
 - Its figures, saved as PNG next to the notebook (`what-it-shows.png`, no number).
   **Every chapter gets at least one figure** (see "Rules for figures").
 - In your chapter file, each figure next to the claim it shows, and a section

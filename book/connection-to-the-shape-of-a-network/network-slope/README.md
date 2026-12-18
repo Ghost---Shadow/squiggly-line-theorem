@@ -36,7 +36,7 @@ Two habits act on this product directly. Weight decay shrinks every factor.
 Spectral normalisation holds every factor at one (**recalled**: Miyato et al.
 2018). Both are limits on how squiggly the network may get. The product is
 also what the best-known bounds on test error for deep networks are written
-in (**recalled**: Bartlett, Foster and Telgarsky 2017).
+in (**recalled**: Bartlett, Foster and Telgarsky 2017 [@bartlett2017spectrally]).
 
 ## The gradient comes back through the same product
 
@@ -65,7 +65,7 @@ of the sizes of the weights, and no nudge of that size moves it more
 (**proved**: `worst_small_nudge_moves_the_score_by_size_times_summed_weights`, `no_nudge_moves_the_score_by_more`). With a thousand
 inputs the sum is large even when each weight is small. That is the usual
 account of why images can be changed invisibly (**recalled**: Goodfellow,
-Shlens and Szegedy 2015).
+Shlens and Szegedy 2015 [@goodfellow2015explaining]).
 
 ## Temperature
 
@@ -75,7 +75,7 @@ changes their order, so it never changes which answer is ranked first
 
 So temperature is a way to change the slope of a classifier after training
 without touching what it gets right. That is why it is used to repair
-overconfidence (**recalled**: Guo et al. 2017). The overconfidence came from
+overconfidence (**recalled**: Guo et al. 2017 [@guo2017calibration]). The overconfidence came from
 cross-entropy asking for more slope without end
 (`book/fundamentals-classification/cross-entropy/README.md`).
 
@@ -144,3 +144,10 @@ the gradient is passed across it by the straight-through trick
 - **That the best slope-one critic gives a distance between distributions.**
   Only the easy direction is proved.
 - **Test-error bounds.** Recalled, not proved.
+
+## Bibliography
+
+- [@bartlett2017spectrally]
+- [@goodfellow2015explaining]
+- [@guo2017calibration]
+

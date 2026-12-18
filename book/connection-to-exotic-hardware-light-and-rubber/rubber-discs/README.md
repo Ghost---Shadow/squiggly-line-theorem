@@ -3,7 +3,7 @@
 **Source:** [Steve Mould's video on photoelastic discs](https://www.youtube.com/watch?v=FaxbxdI64UM)
 (watched 2 Dec 2026). The notes
 below are a summary in my own words. The transcript is kept locally in
-`book/utils/optics/data/sources/` (ignored by git), not in the repository.
+`book/connection-to-exotic-hardware-light-and-rubber/polarizers/data/sources/` (ignored by git), not in the repository.
 Every physical statement here is **recalled** from the video or from textbook
 optics and is not checked against a paper.
 

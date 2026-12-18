@@ -13,7 +13,7 @@ How much can a network store? The question is old. A single neuron with `N`
 inputs can store about `2N` random yes-or-no answers
 (**recalled**: Cover 1965; Gardner 1988). Big modern networks can memorise
 their whole training set, even with random labels (**recalled**: Zhang et al.
-2017). The rough rule is that capacity goes with the number of parameters.
+2017 [@zhang2017rethinking]). The rough rule is that capacity goes with the number of parameters.
 
 "Store" here means the hard case: labels with no pattern, so there is nothing
 to learn and everything must be remembered. Three counts bound it, and each
@@ -119,7 +119,7 @@ point and has only `2L` neurons to set.
   The first count is for models linear in their weights and the second needs
   weights of finite precision. For ReLU networks with real weights the known
   bounds are of the order of weights times layers (**recalled**: Bartlett et
-  al. 2019). **open** here.
+  al. 2019 [@bartlett2019nearly]). **open** here.
 - **Random labels are the worst case.** Capacity for labels with structure is
   a different and harder question. **open**
 - **Associative memories.** The capacity of a Hopfield network is not
@@ -131,3 +131,9 @@ point and has only `2L` neurons to set.
 and none of them has a slope limit, a nearest distance, a squeeze or the travel in it. The page
 shares methods with the book and is not evidence for the squiggly line conjecture. See
 [the audit](../../what-is-not-here/an-audit-of-the-connections/README.md).
+
+## Bibliography
+
+- [@zhang2017rethinking]
+- [@bartlett2019nearly]
+

@@ -14,7 +14,7 @@ For a long time deep networks were hard to train. The signal died on its
 way through the layers, or it blew up, and the gradient did the same on
 its way back (**recalled**: Hochreiter 1991; Bengio, Simard and Frasconi
 1994). The cures were careful starting weights, skip connections and
-normalisation (**recalled**: Glorot and Bengio 2010; He et al. 2015).
+normalisation (**recalled**: Glorot and Bengio 2010; He et al. 2015 [@glorot2010understanding; @he2015delving]).
 
 In the picture of chapter 12 this is one piece of arithmetic. Suppose
 each layer multiplies the size of the signal by a **gain**. After
@@ -175,12 +175,12 @@ the sigmoid returns. This is largest at `output = 1/2`, where it is `1/4`. A sta
 
 A gain of one is why the starting weights are chosen to keep the size of
 the signal the same from layer to layer. He initialisation is that choice
-when the layers are ReLU folds (**recalled**: He et al. 2015; Glorot and
-Bengio 2010 for the version without the fold). Unless the weights make
+when the layers are ReLU folds (**recalled**: He et al. 2015 [@he2015delving]; Glorot and
+Bengio 2010 for the version without the fold [@he2015delving; @glorot2010understanding]). Unless the weights make
 up a factor of four at every layer, sigmoid layers fade fast (**proved**:
 `sigmoid_slope_is_at_most_one_quarter`, `sigmoid_layers_shrink_differences`), and that is
 the saturation ReLU was brought in to avoid (**recalled**: Glorot and
-Bengio 2010; Nair and Hinton 2010). A leaky ReLU with a positive leak
+Bengio 2010; Nair and Hinton 2010 [@glorot2010understanding]). A leaky ReLU with a positive leak
 merges no two inputs and cannot go dead. Spectral normalisation divides a
 layer by its own size and so caps its slope at one, which is a cap put in
 by hand, as in a Wasserstein critic.
@@ -283,5 +283,10 @@ jupyter nbconvert --to notebook --execute --inplace book/fundamentals-signals-th
 about 0.107, which is below that. (2) By `sigmoid_layers_shrink_differences`
 at most `(1/4) ^ 4 = 1/256`. (3) By `he_gain` it is `2 / 200 = 0.01`:
 `200 × 0.01 × 1/2 = 1`.
+
+## Bibliography
+
+- [@glorot2010understanding]
+- [@he2015delving]
 
 Previous: [29. The distance field](../../connection-to-the-shape-of-a-network/the-distance-field/README.md) · Next: [31. Skips and normalisation](../../fundamentals-skips-and-normalisation/skips-and-normalisation/README.md)

@@ -11,7 +11,7 @@ questions. Has every page been read for rules? And has a page changed since it w
 - **Pages a rule comes from:** 128.
 - **Pages with no rule, and the reason given:** 21.
 - **Rules:** 93.
-- **Pages changed since their rules were collected:** 145.
+- **Pages changed since their rules were collected:** 146.
 
 ## Pages changed since their rules were collected
 
@@ -79,6 +79,7 @@ Read these again, change the checklist if their rules changed, and then run
 - [Long context: putting less in, and carrying a state](../../connection-to-transformers/long-context-state/README.md)
 - [58. A state instead of a context](../../connection-to-transformers/a-state-instead-of-a-context/README.md)
 - [59. The prompt: saying it again, and working in steps](../../connection-to-transformers/the-prompt/README.md)
+- [Long context: the recalled names checked against their sources](../../connection-to-transformers/long-context-sources/README.md)
 - [The position-score transformer](../../connection-to-transformers/position-score-transformer/README.md)
 - [A continuous Q, K and V: thinning the keys](../../connection-to-transformers/thinned-keys/README.md)
 - [Looped transformers, as the wind tunnel in a loop](../../connection-to-transformers/looped-transformers/README.md)
@@ -227,7 +228,7 @@ Read these again, change the checklist if their rules changed, and then run
 | [Long context: putting less in, and carrying a state](../../connection-to-transformers/long-context-state/README.md) | **X7** Merge stored tokens that have the same value, and add the log of the count; **X9** To remember over `n` steps in a state, keep the forget gate within about `1 / n` of one; **X10** A summary is safe only for the questions it keeps the answer to | changed since read |
 | [58. A state instead of a context](../../connection-to-transformers/a-state-instead-of-a-context/README.md) | **X9** To remember over `n` steps in a state, keep the forget gate within about `1 / n` of one | changed since read |
 | [59. The prompt: saying it again, and working in steps](../../connection-to-transformers/the-prompt/README.md) | **X8** Repeat an instruction once or twice, not ten times | changed since read |
-| [Long context: the recalled names checked against their sources](../../connection-to-transformers/long-context-sources/README.md) | **H4** Check a recalled name or number against its source | current |
+| [Long context: the recalled names checked against their sources](../../connection-to-transformers/long-context-sources/README.md) | **H4** Check a recalled name or number against its source | changed since read |
 | [The position-score transformer](../../connection-to-transformers/position-score-transformer/README.md) | **X2** For a pattern that should hold at any place, score the gap between positions | changed since read |
 | [A continuous Q, K and V: thinning the keys](../../connection-to-transformers/thinned-keys/README.md) | **X7** Merge stored tokens that have the same value, and add the log of the count | changed since read |
 | [Looped transformers, as the wind tunnel in a loop](../../connection-to-transformers/looped-transformers/README.md) | **A13** Loop a layer only when the work is one step repeated; **Q3** For a harder question, add loops or steps, not samples | changed since read |

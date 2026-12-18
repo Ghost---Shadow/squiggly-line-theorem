@@ -8,7 +8,7 @@ note [`gan-game.md`](../gan-game/README.md).
 ## The idea
 
 A **generative adversarial network** is two players (**recalled**:
-Goodfellow et al. 2014). The **maker** turns noise into samples. The
+Goodfellow et al. 2014 [@goodfellow2014generative]). The **maker** turns noise into samples. The
 **critic** scores each sample: high for real, low for made. The critic is
 trained to tell them apart. The maker is trained to fool it.
 
@@ -139,7 +139,7 @@ critic's scores are pushed up without limit on the real side and down
 without limit on the made side. A critic that goes from very low to very
 high across the gap between them is steep. That its slope really grows as
 it trains is **argued**, not proved. A critic that is too good gives the
-maker nothing to learn from (**recalled**: Arjovsky and Bottou 2017).
+maker nothing to learn from (**recalled**: Arjovsky and Bottou 2017 [@arjovsky2017principled]).
 
 **The Wasserstein critic.** The remedy holds the critic to slope one.
 Then the gap it reports between a real sample and a made one is at most
@@ -205,5 +205,10 @@ jupyter nbconvert --to notebook --execute --inplace book/connection-to-regularis
 is `1.04 ^ 25`, about 2.7, from `players_spiral_outward`. (3) No. By
 `no_score_is_best_where_made_data_is_absent` a higher score always has a lower
 loss, so the loss keeps asking for a steeper critic.
+
+## Bibliography
+
+- [@goodfellow2014generative]
+- [@arjovsky2017principled]
 
 Previous: [26. The perceptron, XOR and no free lunch](../../fundamentals-the-perceptron-xor-and-no-free-lunch/the-perceptron/README.md) · Next: [28. The slope of a network](../../connection-to-the-shape-of-a-network/the-slope-of-a-network/README.md)

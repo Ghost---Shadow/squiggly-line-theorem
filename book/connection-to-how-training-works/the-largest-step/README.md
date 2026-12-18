@@ -29,7 +29,7 @@ factor is below one in size.
 This is the **edge of stability**. People also report that when a
 network is trained with plain gradient descent, the sharpness of the loss
 climbs until it sits at about `2 / learning_rate` and hovers there
-(**recalled**: Cohen et al. 2021). For a model that is linear in its
+(**recalled**: Cohen et al. 2021 [@cohen2021edge]). For a model that is linear in its
 weights, the number 2 is exact.
 
 > A direction is stable exactly when the learning rate is below
@@ -242,5 +242,9 @@ with `jupyter nbconvert --to notebook --execute --inplace book/connection-to-how
 −1.08, by `shrinks_below_edge`. (3) `2 / (2 + 8) = 0.2`. The weakest
 factor is `1 − 0.2 × 2 = 0.6`, which is `(8 − 2) / (8 + 2)`, by
 `weakest_direction_shrinks_by_exactly_that_factor`.
+
+## Bibliography
+
+- [@cohen2021edge]
 
 Previous: [18. Strong directions first](../../fundamentals-strong-directions-first/strong-directions-first/README.md) · Next: [20. Weight decay and early stopping](../../fundamentals-weight-decay-and-early-stopping/weight-decay-and-early-stopping/README.md)

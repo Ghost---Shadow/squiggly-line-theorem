@@ -80,7 +80,7 @@ clearance.
 - [x] Rubber disc, Lean: the light a disc passes between crossed polarizers
 - [x] Rubber disc, Lean: a half-wave disc copies any polarizer plate with twice the amplitude, four times the light
 - [x] Rubber disc, Lean: the fringes wrap, and a squeeze across is a negative squeeze
-- [x] Rubber disc: a disc layer (`book/utils/optics/discs.py`), with a test against the Lean formulas
+- [x] Rubber disc: a disc layer (`book/connection-to-exotic-hardware-light-and-rubber/polarizers/discs.py`), with a test against the Lean formulas
 - [x] Rubber disc: discs that do not touch trained on MNIST, and the prediction has a verdict (R1, R2, R3 hold; `book/connection-to-exotic-hardware-light-and-rubber/polarizers/rubber_discs.ipynb`)
 - [x] Rubber disc: discs that touch (force chains) in the simulation (`PackedDiscs.lean`, `book/connection-to-exotic-hardware-light-and-rubber/packed-discs/README.md`, `book/connection-to-exotic-hardware-light-and-rubber/packed-discs/packed_discs.ipynb`; D1 to D4 hold)
 - [x] Rubber disc: discs that touch trained on MNIST, and the prediction has a verdict (W1, W2, W4 hold; W3 fails; `book/connection-to-exotic-hardware-light-and-rubber/packed-discs/packed_discs_trained.ipynb`)
@@ -512,8 +512,8 @@ experiment, draws a graph or draws a diagram goes in a notebook; a `.py` file is
 - **Allowed, 20 files**: tooling (`book/tools/` 3, `book/tools/have_stats.py`, `scripts/`: `check_docs_lean`,
   `chime_when_idle`, `find_theorem`, `keep_going_hook`, `make_references_page`, `print_axioms`,
   `readme_progress`, `refresh_theorem_index`, `rename_theorems`, `usage_statusline`) and utils
-  (`scripts/utils.py`, `scripts/curves.py`, `book/utils/common.py`, `book/utils/optics/optics.py`,
-  `book/utils/optics/discs.py`, `book/utils/optics/test_discs.py`).
+  (`scripts/utils.py`, `scripts/curves.py`, `book/utils/common.py`, `book/connection-to-exotic-hardware-light-and-rubber/polarizers/optics.py`,
+  `book/connection-to-exotic-hardware-light-and-rubber/polarizers/discs.py`, `book/connection-to-exotic-hardware-light-and-rubber/polarizers/test_discs.py`).
 - **Violations, 31 files**: experiment, graph or diagram code in a script (items below), and 3 files that
   need a decision.
 - **Notebooks**: every notebook has a title cell and, except chapter 47's, section headers; 9 lack a link
@@ -536,15 +536,15 @@ Diagram scripts (each moves into the notebook of its chapter or chapters, in a `
 - [x] Script to notebook: `experiments/diagrams/draw_ch25_to_32.py` (chapters 25 to 32; being written, 2 Dec 2026)
 - [x] Script to notebook: `experiments/diagrams/draw_ch33_to_40.py` (chapters 33 to 40; being written, 2 Dec 2026)
 
-Experiment scripts in `book/utils/optics/` (long runs, some on the graphics card: a thin notebook that imports the utils and calls the run; the graphics-card clearance rule still applies):
+Experiment scripts in the optics pages of `book/connection-to-exotic-hardware-light-and-rubber/` (long runs, some on the graphics card: a thin notebook that imports the utils and calls the run; the graphics-card clearance rule still applies):
 
-- [ ] Script to notebook: `book/utils/optics/make_digit_animation.py`
-- [x] Script to notebook: `book/utils/optics/run_discs.py`
-- [ ] Script to notebook: `book/utils/optics/run_fabrication.py`
-- [ ] Script to notebook: `book/utils/optics/run_lamp.py`
-- [ ] Script to notebook: `book/utils/optics/run_made_plate.py`
-- [ ] Script to notebook: `book/utils/optics/run_sweep.py`
-- [ ] Script to notebook: `book/utils/optics/tune_recipe.py`
+- [ ] Script to notebook: `book/connection-to-exotic-hardware-light-and-rubber/polarizers/make_digit_animation.py`
+- [x] Script to notebook: `book/connection-to-exotic-hardware-light-and-rubber/polarizers/run_discs.py`
+- [ ] Script to notebook: `book/connection-to-exotic-hardware-light-and-rubber/polarizer-classifier/run_fabrication.py`
+- [ ] Script to notebook: `book/connection-to-exotic-hardware-light-and-rubber/polarizer-classifier/run_lamp.py`
+- [ ] Script to notebook: `book/connection-to-exotic-hardware-light-and-rubber/polarizer-classifier/run_made_plate.py`
+- [ ] Script to notebook: `book/connection-to-exotic-hardware-light-and-rubber/polarizer-classifier/run_sweep.py`
+- [ ] Script to notebook: `book/connection-to-exotic-hardware-light-and-rubber/polarizer-classifier/tune_recipe.py`
 
 Experiment scripts in `scripts/` (each is moved into a notebook, or deleted if a notebook already covers it; the chapters that cite it keep working):
 

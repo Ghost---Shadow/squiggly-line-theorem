@@ -370,8 +370,8 @@ no `read` exists.
 
 ## Bibliography
 
-- [@child2019sparse]
 - [@lewis2020rag]
 - [@zhao2019explicit]
+- [@child2019sparse]
 
 Previous: [56. Keeping what was computed](../keeping-what-was-computed/README.md) · Next: [58. A state instead of a context](../a-state-instead-of-a-context/README.md)

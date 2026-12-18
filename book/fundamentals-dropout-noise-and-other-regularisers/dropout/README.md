@@ -17,7 +17,7 @@ Srivastava et al. 2014).
 That sounds unlike any other habit in training. For a model that is linear in
 its weights, with squared error, it is weight decay under another name. The
 result is known (**recalled**: Srivastava et al. 2014, section 9; Wager, Wang
-and Liang 2013 for generalized linear models). Here it is proved and tied to
+and Liang 2013 for generalized linear models [@wager2013dropout]). Here it is proved and tied to
 the rest.
 
 ## One example
@@ -86,7 +86,7 @@ keeps the line from getting squigglier than the data pays for. (**argued**)
   a start at zero.
 - **Other losses.** The identity is exact for squared error. For
   cross-entropy it holds to second order only (**recalled**: Wager, Wang and
-  Liang 2013).
+  Liang 2013 [@wager2013dropout]).
 - **Dropout inside a deep network.** Masks on hidden units pass through
   later layers that are not linear. Nothing here covers that. **open**
 - **Dropout as an average of many thinned networks.** A different account of
@@ -98,3 +98,8 @@ keeps the line from getting squigglier than the data pays for. (**argued**)
 and none of them has a slope limit, a nearest distance, a squeeze or the travel in it. The page
 shares methods with the book and is not evidence for the squiggly line conjecture. See
 [the audit](../../what-is-not-here/an-audit-of-the-connections/README.md).
+
+## Bibliography
+
+- [@wager2013dropout]
+

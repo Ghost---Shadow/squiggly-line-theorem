@@ -70,7 +70,7 @@ files and the finished files they build on.
 ## Building
 
 - From the `lean` directory run only `lake build <your module>`, for
-  example `lake build SquigglyLine.Networks.Lift`. Never a bare
+  example `lake build «connection-to-the-shape-of-a-network».«the-lift».Lift`. Never a bare
   `lake build`, and never build a module that is not yours: other helpers
   are working on other files at the same time.
 - A file of yours may fail at first because a file it imports was ported.

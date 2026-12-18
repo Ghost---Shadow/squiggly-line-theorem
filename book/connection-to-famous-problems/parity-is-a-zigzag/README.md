@@ -442,4 +442,8 @@ proved; and that the repository's method is "natural" is the author's reading.
 and a search that finds nothing does not prove that nothing exists. The bound
 itself is proved in Lean and does not need the search.
 
+## Bibliography
+
+- [@christiano2018amplification]
+
 Previous: [48. The waves of the primes](../the-waves-of-the-primes/README.md) · Next: [50. The egg carton](../../connection-to-egg-cartons/the-egg-carton/README.md)

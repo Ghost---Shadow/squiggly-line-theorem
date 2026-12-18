@@ -10,7 +10,7 @@ done. Each statement is marked **proved** (in
 
 A network does not learn everything at the same speed. It is reported to learn
 the smooth, slow-changing part of a function first and the fine wiggles later
-(**recalled**: Rahaman et al. 2019, "On the Spectral Bias of Neural Networks").
+(**recalled**: Rahaman et al. 2019 [@rahaman2019spectral], "On the Spectral Bias of Neural Networks" [@rahaman2019spectral]).
 This is called spectral bias.
 
 For a model that is linear in its weights the whole thing is one line of
@@ -162,3 +162,8 @@ strength `N / 2 × a_m²` (`fourier_direction_is_stretched`,
 and none of them has a slope limit, a nearest distance, a squeeze or the travel in it. The page
 shares methods with the book and is not evidence for the squiggly line conjecture. See
 [the audit](../../what-is-not-here/an-audit-of-the-connections/README.md).
+
+## Bibliography
+
+- [@rahaman2019spectral]
+

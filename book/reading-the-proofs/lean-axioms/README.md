@@ -166,7 +166,7 @@ theorem, `different_labels_must_stay_apart`, lost its axiom because it rests on 
 ## Run it yourself
 
 ```bash
-cd lean && lake build
+cd book && lake build
 python scripts/print_axioms.py               # every theorem and its axioms
 python scripts/print_axioms.py --statements  # the floor: axioms of the statement against the proof's
 ```

@@ -75,13 +75,13 @@ In the terms of `book/fundamentals-weight-decay-and-early-stopping/weight-decay-
 a floor on travel: directions weaker than the floor are not learned. Inside
 Adam that floor has no fixed height. Only the outside form keeps it. That is
 the reason AdamW replaced Adam with a penalty (**recalled**: Loshchilov and
-Hutter 2019).
+Hutter 2019 [@loshchilov2019decoupled]).
 
 ## Gradient clipping
 
 Clipping shortens any gradient longer than a limit `c` to length `c`, and
 leaves the rest alone (**recalled**: Pascanu, Mikolov and Bengio 2013;
-**proved**: `clipped_gradient_is_at_most_the_limit`, `gradient_within_the_limit_is_left_alone`).
+**proved**: `clipped_gradient_is_at_most_the_limit`, `gradient_within_the_limit_is_left_alone` [@pascanu2013difficulty]).
 
 It is a cap on travel. After `t` steps of size `η` the weights have moved at
 most `t·η·c`, whatever the gradients were (**proved**: `clipping_caps_the_travel`).
@@ -136,3 +136,9 @@ its data by being steep. (**argued**)
 - **Rounding a deep network.** The bound is for a model linear in its
   weights. Through several layers the error is multiplied by the slope of
   the layers after it (**argued** from [`NetworkSlope.lean`](../../fundamentals-the-perceptron-xor-and-no-free-lunch/the-perceptron/NetworkSlope.lean)).
+
+## Bibliography
+
+- [@loshchilov2019decoupled]
+- [@pascanu2013difficulty]
+
