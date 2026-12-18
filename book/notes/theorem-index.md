@@ -3,7 +3,7 @@
 This page is written by `python scripts/find_theorem.py index --write`. Do not edit it by
 hand. `python scripts/find_theorem.py index --check` fails when it is out of date.
 
-It lists 1022 theorems and 317 definitions of the Lean library.
+It lists 1030 theorems and 319 definitions of the Lean library.
 
 ## How to look something up
 
@@ -146,6 +146,7 @@ its doc comment says first, and the file (under `lean/SquigglyLine/`).
 - `GET_HYPER_EGG_CARTON_BASE`: The same sum with every frequency-times-input set to zero: only the ... `Theorem/HyperEggCarton.lean`
 - `GET_HYPER_EGG_CARTON_VALUE`: The sum of hyper egg-carton terms at one point, for given phases. `Theorem/HyperEggCarton.lean`
 - `GET_INPUT`: The input (the `x` part) of a data point. `Theorem/Defs.lean`
+- `GET_KERNEL_ENTRY`: One entry of the kernel `K = A @ A.T`: how alike two points look to ... `Supporting/NewInputs/Steadfastness.lean`
 - `GET_LABEL`: The label (the `y` part) of a data point. `Theorem/Defs.lean`
 - `GET_LASSO_COST`: The lasso cost of one weight: half the squared miss of the target ... `Supporting/Training/Regularisers.lean`
 - `GET_LEAKY_LAYER`: One hidden layer of leaky ReLU units on one input. `Connections/SquigglesPerParameter.lean`
@@ -251,6 +252,7 @@ its doc comment says first, and the file (under `lean/SquigglyLine/`).
 - `LightOnLine`: Light along a line of points: one complex number at every point. `Networks/TravellingLight.lean`
 - `LinearPredictor`: A model whose outputs on the data are linear in its weights: doubling ... `Networks/LinearModel.lean`
 - `MAKE_DIMPLE`: The adversarial input for the label `label`: step straight off the ... `Supporting/NewInputs/Dimple.lean`
+- `MAKE_EGG_CARTON_FEATURES`: The features of the egg carton: one feature for each pair of a ... `Supporting/NewInputs/Steadfastness.lean`
 - `MAKE_FEATURE_PREDICT`: The model that uses the first `parameter_count` features. `Networks/DoubleDescentShape.lean`
 - `MAKE_LIGHT`: An arrow of length `amplitude` at angle `light_angle`: light of ... `Networks/ThreePolarizers.lean`
 - `MAKE_PLATE_MATRIX`: The transition matrix of one plate. `Networks/MarkovChains.lean`
@@ -1507,6 +1509,14 @@ write the name.
 - `set_of_most_steadfast_points_settles_when_the_limits_separate_it`: The set of the most steadfast points settles when the limits separate it.
 - `sine_and_cosine_pairs_make_every_point_equally_steadfast`: Sine and cosine pairs make every point equally steadfast.
 - `doubling_the_features_leaves_a_correlation_of_one_over_root_two`: Doubling the features leaves a correlation of one over root two.
+- `kernel_of_the_egg_carton_is_the_product_of_the_two_kernels`: The kernel of the egg carton is the product of the two kernels.
+- `steadfastness_of_an_egg_carton_point_is_the_product_of_its_two_coordinates`: The steadfastness of an egg carton point is the product of its two coordinates' numbers.
+- `egg_carton_point_steadier_in_both_coordinates_is_steadier`: An egg carton point that is steadier in both coordinates is steadier.
+- `product_of_two_eigen_patterns_is_an_eigen_pattern_of_the_egg_carton`: The product of two eigen-patterns is an eigen-pattern of the egg carton, and the strengths multiply.
+- `strength_of_a_product_pattern_on_the_egg_carton_is_the_product_of_the_two_strengths`: The strength of a product pattern on the egg carton is the product of the two strengths.
+- `egg_carton_sine_and_cosine_products_make_every_point_equally_steadfast`: Sine and cosine products make every point of the egg carton equally steadfast.
+- `tent_wave_pair_adds_to_between_a_half_and_one`: A pair of tent waves does not tie the points: its squares add to between a half and one.
+- `tent_wave_egg_carton_products_add_to_between_a_quarter_and_one`: For tent waves the four products of one frequency pair add to between a quarter and one.
 
 ### Supporting/Training
 

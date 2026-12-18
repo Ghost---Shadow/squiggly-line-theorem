@@ -1,7 +1,7 @@
 # Looped transformers, as the wind tunnel in a loop
 
 **Proofs:** [`LoopedNetworks.lean`](../../../lean/SquigglyLine/Connections/LoopedNetworks.lean), with [`Depth.lean`](../../../lean/SquigglyLine/Networks/Depth.lean), [`Amplification.lean`](../../../lean/SquigglyLine/Connections/Amplification.lean), [`Attention.lean`](../../../lean/SquigglyLine/Supporting/NetworkShape/Attention.lean) and [`AttentionRate.lean`](../../../lean/SquigglyLine/Supporting/NetworkShape/AttentionRate.lean).
-**Experiments:** [`looped_networks.ipynb`](../../../experiments/connections/looped_networks.ipynb).
+**Experiments:** [`looped_networks.ipynb`](../../../experiments/connections/looped_networks.ipynb), [`looped_retained_outputs.ipynb`](../../../experiments/connections/looped_retained_outputs.ipynb).
 
 > A looped network is one layer used again and again. The number of loops can
 > be chosen when the model is used, and the parameter count does not change
@@ -181,6 +181,147 @@ count to the precision.
 **What it cannot do.** The `2^T` pieces are not free to go anywhere: they are all copies of
 one fold. A loop of one fixed layer draws one curve for each `T`, not a family to fit data
 with. What the loop trades for its parameters is the freedom of the pieces (**argued**).
+
+### Keeping every loop's output
+
+So far the loop is read once, after its last pass. A readout can also keep the output of
+every pass and take a weighted sum of them, as a network with a skip connection from every
+layer to the output does (**recalled**).
+
+![A diagram drawn by the notebook looped_retained_outputs.ipynb. Left: the input goes through the same tent layer four times, and an arrow from each pass goes down to one readout, with weights 1/4, 1/16, 1/64 and 1/256. Right, from its numbers: the parabola x(1 - x) and the readouts after 1, 2 and 3 loops, which are straight-line pieces under it.](../../figures/looped-retained-readout-diagram.png)
+
+```python
+def tent(x):                               # one layer, 6 numbers
+    return 2 * torch.relu(x) - 4 * torch.relu(x - 0.5)
+
+def looped_readout(x, weights):            # weights: [T]
+    total = torch.zeros_like(x)
+    for t in range(len(weights)):
+        x = tent(x)                        # the same layer again
+        total = total + weights[t] * x     # keep this loop's output
+    return total
+```
+
+The output after loop `t` is a triangle wave with `2^(t−1)` teeth. So the readout is a sum
+of waves whose frequency doubles from one to the next. The author's question (18 Dec 2026):
+is that a full Fourier series, and does it need the `1/k` scale of the wave models? Three
+theorems answer it. The first rests on the other results of this part, so it comes first.
+
+#### Theorem 9 (the retained loops draw the parabola)
+
+> Keep the output of every loop of the tent layer and add them with the weights
+> `1/4, 1/16, 1/64, …`. For every input between 0 and 1 the sum is below the parabola
+> `x (1 − x)` by at most `1 / 4^(T + 1)` after `T` loops, and never above it (**proved**;
+> the construction is Yarotsky's, 2017, **recalled**).
+
+```lean
+theorem retained_tent_loops_fit_the_parabola_within_one_over_four_to_the_loops_plus_one
+    {input : ℝ}
+    (input_is_not_negative : 0 ≤ input)
+    (input_is_at_most_one : input ≤ 1)
+    (loop_count : ℕ) :
+    let weights : ℕ → ℝ := fun loop => 1 / 4 ^ (loop + 1)  -- one over the square of the frequency 2 ^ (loop + 1)
+    let readout := READ_RETAINED_TENT_LOOPS weights loop_count input
+    let miss := input * (1 - input) - readout
+    0 ≤ miss ∧ miss ≤ 1 / 4 ^ (loop_count + 1) := by
+```
+
+The weight `1 / 4^t` is one over the square of `2^t`, and `2^t` is the frequency of loop
+`t` up to a factor of 2. So the scale is not `1/k` here but `1/k²`, and it is not a trick:
+it is the parabola's own series. Nothing in the readout is trained. The six numbers of the
+layer and the number of loops are all there is, and each loop divides the miss by 4.
+
+**Idea of the proof.** One fold of the parabola gives it back at a quarter of the height,
+on top of a quarter of the tent:
+`x (1 − x) = tent(x) / 4 + tent(x) (1 − tent(x)) / 4`
+(`parabola_is_a_quarter_of_the_tent_plus_a_quarter_of_the_parabola_of_the_tent`; check it
+left of the fold, where `tent(x) = 2x`, and right of it, where `tent(x) = 2 − 2x`). Use it
+again on the parabola of `tent(x)`, and again. After `T` uses what is left is the parabola
+of the last output over `4^T`
+(`retained_tent_loops_with_weights_one_over_four_to_the_loop_leave_the_parabola_of_the_last_output`),
+and a parabola of a number between 0 and 1 is between 0 and 1/4.
+
+**Example (by hand).** `x = 1/4`. The parabola is `1/4 × 3/4` = 0.1875. The loop gives
+1/2, then 1, then 0. The sum is `(1/2)/4 + 1/16 + 0` = 0.1875: exact after two loops.
+`x = 1/3`. The parabola is 2/9 = 0.2222. The loop gives 2/3 every time. After two loops
+the sum is `(2/3) × (1/4 + 1/16)` = 0.2083, a miss of 0.0139, under the bound
+`1/64` = 0.0156.
+
+#### Theorem 10 (the retained outputs are not a full series of waves)
+
+> After one loop or more, the tent loop gives the same output at `x` and at `1 − x`. So
+> does every readout of the retained outputs, whatever its weights. At `x` or at `1 − x`
+> it misses a target by at least half of how much the target differs between the two
+> (**proved**).
+
+```lean
+theorem readout_of_retained_tent_loops_misses_a_target_by_half_its_mirror_gap
+    (target : ℝ → ℝ)
+    (weights : ℕ → ℝ)
+    (offset : ℝ)
+    (loop_count : ℕ)
+    {input : ℝ}
+    (input_is_not_negative : 0 ≤ input)
+    (input_is_at_most_one : input ≤ 1) :
+    let readout : ℝ → ℝ := fun at_input =>
+      offset + READ_RETAINED_TENT_LOOPS weights loop_count at_input
+    let mirror_gap := |target input - target (1 - input)|
+    let miss_here := |readout input - target input|
+    let miss_at_the_mirror := |readout (1 - input) - target (1 - input)|
+    mirror_gap / 2 ≤ max miss_here miss_at_the_mirror := by
+```
+
+**Idea of the proof.** The first fold puts `x` and `1 − x` in the same place
+(`tent_is_the_same_at_mirrored_inputs`), and nothing after it can tell them apart
+(`readout_of_retained_tent_loops_is_the_same_at_mirrored_inputs`). A number that is the
+same at both inputs cannot be near two targets that are far apart.
+
+A Fourier series has a sine and a cosine at **every** whole frequency. The retained
+outputs fall short of it in three ways:
+
+- **One phase.** Every wave has its peak in the same place. Theorem 10 is that statement.
+  A target like `sin(2πx)`, which is opposite at `x` and `1 − x`, is out of reach.
+- **One wave per octave.** The frequencies are 1, 2, 4, 8, …. A triangle wave of frequency
+  `k` also contains the odd multiples `3k, 5k, …`, each at a fixed share, so every whole
+  frequency appears in exactly one loop's output, but tied to that loop's first frequency.
+  A wave of frequency 3 cannot be picked out (**argued**; **measured** in Section 8).
+- **Too few numbers.** The last output has `2^T` straight pieces, and a full series up to
+  that frequency has about `2^T` numbers. The readout has `T` (**argued**, a count).
+
+#### Theorem 11 (a scale changes nothing while the fit is free)
+
+> Multiply the output of each loop by any number that is not zero. Every readout of the
+> plain outputs is a readout of the scaled ones, with each weight divided by its loop's
+> scale (**proved**).
+
+```lean
+theorem scaling_the_retained_outputs_does_not_change_what_a_readout_can_reach
+    (weights scales : ℕ → ℝ)
+    (no_scale_is_zero : ∀ loop, scales loop ≠ 0)
+    (loop_count : ℕ)
+    (input : ℝ) :
+    let rescaled_weights : ℕ → ℝ := fun loop => weights loop / scales loop
+    ∑ loop ∈ Finset.range loop_count,
+        rescaled_weights loop * (scales loop * RUN_LOOP APPLY_TENT (loop + 1) input)
+      = READ_RETAINED_TENT_LOOPS weights loop_count input := by
+```
+
+So "with the `1/k` scale against without" can differ only where the size of the weights
+matters: in the smallest-weights fit past the wall, or under a penalty on the weights.
+Below the wall the two fits are the same fit.
+
+**Does the doubling of squiggles mean a double descent against the loop count?** Not by
+itself (**argued**; **measured** in Section 8). A double descent needs a model that can
+just fit its training labels at some size and has many ways to fit them beyond it
+([chapter 61](../../61-double-descent.md)). Three cases:
+
+- **The last output alone.** It has `2^T` pieces, but its readout has two numbers. It
+  cannot fit 20 noisy labels at any `T`, so there is no wall and no peak.
+- **Every output kept, with a trained readout.** The readout has one number per loop, so
+  it can fit `n` labels from about `T = n` on. There is a wall there, and a peak.
+- **The layer itself trained, one model per loop count.** The parameter count does not
+  grow with `T`. Whether such a model can fit noise by tuning its few numbers very finely,
+  as a sine with a free frequency can, is **open**; Section 8 has one small run.
 
 > **Key takeaway.** In a folding loop the squiggles are paid for with time and with slope,
 > not with parameters.
@@ -420,6 +561,92 @@ are not evidence of anything except that the code matches the theorems.
 | the steepest slope is exactly `2^T` | it is, for `T` from 1 to 10 | held |
 | squiggles per parameter pass 100 at `T = 10`; one hidden ReLU layer stays near 1/3 | 170.7 for the loop; 0.50 at width 1, 0.337 at width 64, 0.334 at width 512 for one layer | held for the loop and for widths from 64 up; "whatever its width" was too strong at width 1 |
 
+### Keeping every loop's output
+
+From [`looped_retained_outputs.ipynb`](../../../experiments/connections/looped_retained_outputs.ipynb).
+The predictions were written and committed on 18 Dec 2026 before the notebook existed
+([the prediction file](../../../experiments/connections/PREDICTIONS-looped-retained-outputs.md)).
+**All 12 predictions held**, and the 5 checks of proved statements passed. A second reader
+recomputed the numbers of the first three parts with a separate script and seed and got the
+same ones (the peak 0.69 over 150 draws against 0.74 over 300). The tent loop is run exactly,
+on whole numbers below `2^256`: in floats every input reaches 0 after about 60 loops.
+
+**The parabola** (Theorem 9). The largest miss over 1000 inputs is the proved bound
+`1 / 4^(T + 1)` to four digits at every `T` up to 10, and the miss is never negative
+(**measured**; a check that can fail only on a bug).
+
+![The largest miss of the parabola against the number of loops, on a log scale: a straight line from 0.25 at no loops to 2e-10 at 15 loops, on top of the proved bound.](../../figures/looped-retained-parabola.png)
+
+**What the retained outputs reach** (Theorem 10). The share of a target that the best
+readout of 12 retained outputs, a constant and `x` leaves unexplained (**measured**):
+
+| target | share not explained | predicted |
+|---|---|---|
+| parabola `x (1 − x)` | 4 in a million billion | below a billionth (a check) |
+| wave `0.5 cos(2πx)`, frequency 1, same at `x` and `1 − x` | 0.014 | 0.005 to 0.025, held |
+| wave `0.5 cos(6πx)`, frequency 3, same at `x` and `1 − x` | 0.988 | at least 0.95, held |
+| tilted wave `0.5 sin(2πx)`, opposite at `x` and `1 − x` | 0.392, the same at 4, 8 and 12 loops | 0.35 to 0.43, held |
+| tilted wave, with a second loop started at `x + 1/3` | 0.033 | below 0.10, held |
+
+![Bars of the share not explained for the five rows of the table.](../../figures/looped-retained-what-it-reaches.png)
+
+So the retained outputs are **not a full Fourier series**. They miss the frequency between
+the octaves almost completely, and the opposite phase completely: what is explained of the
+tilted wave is the straight line `x` alone (`1 − 6/π²` = 0.392 left). A second loop started
+at a shifted input supplies the other phase. That row is a check of what is missing, not a
+method.
+
+**Double descent against the loop count.** 20 training inputs, labels `0.5 cos(2πx)` plus
+noise of size 0.1, the median test error of 300 draws (**measured**). Predicting the mean
+has error 0.125.
+
+![Median test error against the number of loops, log scale. Last output only: flat just above 0.125 from 2 loops on. The three retained readouts: one curve rising from 0.003 at 1 loop to a peak of 0.74 at 18 loops, where the readout has 20 numbers. Past the peak they part: height 1 falls to 0.08 and creeps back to 0.11, height 1/t keeps falling to 0.017, height 1/2^t stays at 0.26.](../../figures/looped-retained-double-descent.png)
+
+| loops `T` | last output only | retained, height 1 | retained, height `1/t` | retained, height `1/2^t` |
+|---|---|---|---|---|
+| 1 | 0.0027 | 0.0035 | 0.0035 | 0.0035 |
+| 10 | 0.136 | 0.019 | 0.019 | 0.019 |
+| 18 (the wall) | 0.136 | 0.74 | 0.74 | 0.74 |
+| 30 | 0.136 | 0.078 | 0.031 | 0.26 |
+| 100 | 0.136 | 0.110 | 0.017 | 0.26 |
+
+- **The last output alone has no double descent.** From 2 loops on it predicts the mean
+  (prediction P3a, **held**). Its `2^T` squiggles come with two numbers to train, so there
+  is no wall.
+- **The retained outputs have one,** at `T + 2 = n`: the error at 18 loops is 39 times the
+  error at 10 loops and 6.7 times the error at 100 (P3b, **held**).
+- **With against without the scale.** Below the wall the three heights are the same fit to
+  14 digits (Theorem 11; a check). Past it they part. The scale `1/2^t`, one over the
+  frequency, gives no second descent at all: 0.26 at 100 loops, stuck near the fit at the
+  wall (P3d, **held**). The scale `1/t` is the best of the three: 0.017 at 100 loops
+  against 0.110 for height 1 (P3e, **held**).
+- **Why `1/k` fails here and worked for waves** (**argued**, written before the run). For
+  waves each octave holds many features, and the high ones are a cheap crowd that takes up
+  the noise. Here each octave holds one feature. Dividing it by its frequency `2^t` makes
+  every late loop too expensive to use, so the fit past the wall has to use the early loops
+  to reach the noisy labels, as at the wall.
+- **Going past the wall is not worth it here.** The best model is one loop (0.0035), 32
+  times better than height 1 at 100 loops and 4.9 times better than height `1/t` (P3f,
+  **held**). The target is a wave of frequency 1, which the first loop's output nearly is.
+
+**The layer itself trained, one model per loop count.** `c0 + c1 × layer^T(x)` with all 8
+numbers trained by Adam from near the tent, 20 draws, 5 starts each (**measured**, one
+setting).
+
+![Median training and test error of the trained looped layer against the number of loops from 1 to 10. Both are low at 1 and 2 loops and jump at 3 loops: training error to about 0.05, test error to between 0.10 and 0.18.](../../figures/looped-trained-layer.png)
+
+| Prediction | Measured | Verdict |
+|---|---|---|
+| no loop count lets 8 numbers fit 20 noisy labels (median training error above 0.0025) | smallest 0.0093, at 2 loops | held |
+| no peak: the largest median test error is below 0.25 | 0.18, at 7 loops | held |
+| the best loop count is at most 4 | 1 loop, 0.0043 | held |
+
+From 3 loops on the trained layer does not even reach the fit that 1 loop gives: its
+training error is 0.04 to 0.07 where the noise alone would leave 0.01. Training a fold
+through a loop is hard, as the slope `2^T` of Section 4 suggests (**argued**). So this run
+does not answer whether a trained loop can fit noise by tuning its numbers finely. It shows
+that Adam did not find such a fit.
+
 ### The shrinking loop
 
 The layer is `tanh(W z + U x + b)` with the largest singular value of `W` set to `K`; 20
@@ -478,6 +705,12 @@ weakest direction, where the step is exactly `1 − K` times the error (**argued
   saves parameters only when the work is one step repeated.
 - **Folding:** `2^T` squiggles from six numbers. No fixed number of squiggles per parameter
   holds. The price is slope `2^T`.
+- **Keeping every loop's output** draws the parabola with weights `1/4^t`, each loop
+  dividing the miss by 4. It is not a full Fourier series: one wave per octave, one phase.
+- **Double descent against the loop count** appears when the outputs are kept and a readout
+  is trained, at "loops + 2 = training points". It does not appear for the last output
+  alone. Past the wall the scale one over the loop number helps and one over the frequency
+  hurts.
 - **Shrinking:** each loop takes a factor `K` off the distance to the answer; the last step
   says how far there is to go; the answer's slope is at most `M / (1 − K)` however long the
   loop runs.
@@ -486,8 +719,14 @@ weakest direction, where the step is exactly `1 − K` times the error (**argued
 
 ## What is not shown
 
-- Nothing here is about *training* a looped model. Whether a trained looped transformer's
-  layer shrinks or folds is not measured.
+- Nothing here is about *training* a looped transformer. Whether its layer shrinks or folds
+  is not measured. The one trained looped layer of Section 8 has 8 numbers, and Adam did not
+  fit it from 3 loops on.
+- The double descent against the loop count is one target (a wave of frequency 1), 20
+  points and one noise level. For a target that needs the late loops the best loop count
+  would be larger; that was not run.
+- That every whole frequency appears in exactly one loop's output is **argued**, not in
+  Lean.
 - Theorems 5 to 7 take the answer as given. Its existence is the Banach fixed point theorem,
   which is in Mathlib and is not restated here.
 - Theorem 8 is for a step that never spreads two states. Attention with scores that depend
@@ -503,4 +742,5 @@ weakest direction, where the step is exactly `1 − K` times the error (**argued
 ```bash
 cd lean && lake build SquigglyLine.Connections.LoopedNetworks
 jupyter nbconvert --to notebook --execute --inplace experiments/connections/looped_networks.ipynb
+jupyter nbconvert --to notebook --execute --inplace experiments/connections/looped_retained_outputs.ipynb
 ```
