@@ -75,36 +75,49 @@ theorem averaging_correlated_samples_stalls_at_the_shared_part
   unfold_named_pieces
   have count_is_positive : (0 : ℝ) < Fintype.card Samples := by
     exact_mod_cast Fintype.card_pos
+  -- Idea: the miss is the bias plus the average of the noise. The bias gives
+  -- `bias²`. The square of the average noise is a sum over pairs of samples,
+  -- and a pair of two different samples shares `shared_share` of the variance.
   -- The average of the noise.
   let average_noise : NoiseTerm Outcomes :=
-    fun outcome => ∑ sample, 1 / (Fintype.card Samples : ℝ) * noise outcome sample
+    fun outcome =>
+      ∑ sample, 1 / (Fintype.card Samples : ℝ) * noise outcome sample
   have miss_is_bias_plus_average_noise :
       (fun outcome =>
-          ((∑ sample, (truth + bias + noise outcome sample)) / (Fintype.card Samples : ℝ)
+          ((∑ sample, (truth + bias + noise outcome sample))
+              / (Fintype.card Samples : ℝ)
             - truth) ^ 2)
         = fun outcome => (bias + average_noise outcome) ^ 2 := by
     funext outcome
     have sum_splits :
         (∑ sample, (truth + bias + noise outcome sample))
-          = (Fintype.card Samples : ℝ) * (truth + bias) + ∑ sample, noise outcome sample := by
-      rw [Finset.sum_add_distrib, Finset.sum_const, Finset.card_univ, nsmul_eq_mul]
+          = (Fintype.card Samples : ℝ) * (truth + bias)
+            + ∑ sample, noise outcome sample := by
+      rw [Finset.sum_add_distrib, Finset.sum_const, Finset.card_univ,
+        nsmul_eq_mul]
     have average_noise_is_sum_over_count :
         average_noise outcome
-          = (∑ sample, noise outcome sample) / (Fintype.card Samples : ℝ) := by
-      show (∑ sample, 1 / (Fintype.card Samples : ℝ) * noise outcome sample) = _
+          = (∑ sample, noise outcome sample)
+            / (Fintype.card Samples : ℝ) := by
+      show (∑ sample,
+        1 / (Fintype.card Samples : ℝ) * noise outcome sample) = _
       rw [← Finset.mul_sum]
       ring
     rw [sum_splits, average_noise_is_sum_over_count]
     congr 1
     field_simp
     ring
-  have average_noise_has_mean : Integrable average_noise sampling_distribution :=
-    integrable_finsetSum _ (fun sample _ => (noise_has_mean sample).const_mul _)
+  have average_noise_has_mean :
+      Integrable average_noise sampling_distribution :=
+    integrable_finsetSum _
+      (fun sample _ => (noise_has_mean sample).const_mul _)
   have average_noise_mean_zero :
       ∫ outcome, average_noise outcome ∂sampling_distribution = 0 := by
-    show ∫ outcome, (∑ sample, 1 / (Fintype.card Samples : ℝ) * noise outcome sample)
+    show ∫ outcome,
+        (∑ sample, 1 / (Fintype.card Samples : ℝ) * noise outcome sample)
       ∂sampling_distribution = 0
-    rw [integral_finsetSum _ (fun sample _ => (noise_has_mean sample).const_mul _)]
+    rw [integral_finsetSum _
+      (fun sample _ => (noise_has_mean sample).const_mul _)]
     apply Finset.sum_eq_zero
     intro sample _
     rw [integral_const_mul, noise_mean_zero, mul_zero]
@@ -115,50 +128,64 @@ theorem averaging_correlated_samples_stalls_at_the_shared_part
             (1 / (Fintype.card Samples : ℝ)) ^ 2
               * (noise outcome sample * noise outcome other) := by
     funext outcome
-    show (∑ sample, 1 / (Fintype.card Samples : ℝ) * noise outcome sample) ^ 2 = _
+    show (∑ sample,
+      1 / (Fintype.card Samples : ℝ) * noise outcome sample) ^ 2 = _
     rw [pow_two, Finset.sum_mul_sum]
-    refine Finset.sum_congr rfl fun sample _ => Finset.sum_congr rfl fun other _ => ?_
+    refine Finset.sum_congr rfl fun sample _ =>
+      Finset.sum_congr rfl fun other _ => ?_
     ring
   have average_noise_sq_has_mean :
-      Integrable (fun outcome => average_noise outcome ^ 2) sampling_distribution := by
+      Integrable (fun outcome => average_noise outcome ^ 2)
+        sampling_distribution := by
     rw [average_noise_sq_is_a_sum_over_pairs]
     exact integrable_finsetSum _ (fun sample _ =>
-      integrable_finsetSum _ (fun other _ => (products_have_mean sample other).const_mul _))
-  -- A pair of the same sample counts the variance, a pair of two samples the shared part.
+      integrable_finsetSum _ (fun other _ =>
+        (products_have_mean sample other).const_mul _))
+  -- A pair of the same sample counts the variance, a pair of two samples the
+  -- shared part.
   have each_pair : ∀ sample other : Samples,
       (1 / (Fintype.card Samples : ℝ)) ^ 2
-          * (if sample = other then noise_variance else shared_share * noise_variance)
-        = (1 / (Fintype.card Samples : ℝ)) ^ 2 * (shared_share * noise_variance)
+          * (if sample = other then noise_variance
+              else shared_share * noise_variance)
+        = (1 / (Fintype.card Samples : ℝ)) ^ 2
+            * (shared_share * noise_variance)
           + (if sample = other
-              then (1 / (Fintype.card Samples : ℝ)) ^ 2 * ((1 - shared_share) * noise_variance)
+              then (1 / (Fintype.card Samples : ℝ)) ^ 2
+                * ((1 - shared_share) * noise_variance)
               else 0) := by
     intro sample other
     split_ifs <;> ring
   have average_noise_mean_square :
       ∫ outcome, average_noise outcome ^ 2 ∂sampling_distribution
         = noise_variance
-          * (shared_share + (1 - shared_share) / (Fintype.card Samples : ℝ)) := by
+          * (shared_share
+            + (1 - shared_share) / (Fintype.card Samples : ℝ)) := by
     rw [average_noise_sq_is_a_sum_over_pairs,
       integral_finsetSum _ fun sample _ =>
-        integrable_finsetSum _ fun other _ => (products_have_mean sample other).const_mul _]
+        integrable_finsetSum _ fun other _ =>
+          (products_have_mean sample other).const_mul _]
     have inner_integral : ∀ sample : Samples,
         ∫ outcome, (∑ other, (1 / (Fintype.card Samples : ℝ)) ^ 2
-            * (noise outcome sample * noise outcome other)) ∂sampling_distribution
-          = ∑ other, ((1 / (Fintype.card Samples : ℝ)) ^ 2 * (shared_share * noise_variance)
+            * (noise outcome sample * noise outcome other))
+            ∂sampling_distribution
+          = ∑ other, ((1 / (Fintype.card Samples : ℝ)) ^ 2
+                * (shared_share * noise_variance)
               + (if sample = other
                   then (1 / (Fintype.card Samples : ℝ)) ^ 2
                     * ((1 - shared_share) * noise_variance)
                   else 0)) := by
       intro sample
-      rw [integral_finsetSum _ fun other _ => (products_have_mean sample other).const_mul _]
+      rw [integral_finsetSum _ fun other _ =>
+        (products_have_mean sample other).const_mul _]
       refine Finset.sum_congr rfl fun other _ => ?_
       rw [integral_const_mul, noise_is_correlated, each_pair]
-    simp_rw [inner_integral, Finset.sum_add_distrib, Finset.sum_ite_eq, Finset.mem_univ,
-      ite_true, Finset.sum_const, Finset.card_univ, nsmul_eq_mul]
+    simp_rw [inner_integral, Finset.sum_add_distrib, Finset.sum_ite_eq,
+      Finset.mem_univ, ite_true, Finset.sum_const, Finset.card_univ,
+      nsmul_eq_mul]
     field_simp
   rw [miss_is_bias_plus_average_noise,
-    bias_variance sampling_distribution average_noise_has_mean average_noise_sq_has_mean
-      average_noise_mean_zero,
+    bias_variance sampling_distribution average_noise_has_mean
+      average_noise_sq_has_mean average_noise_mean_zero,
     average_noise_mean_square]
 
 /-- **Averaging samples keeps the bias and divides the noise by the count.**
@@ -187,19 +214,24 @@ theorem average_of_samples_keeps_the_bias_and_divides_the_noise_by_the_count
     ∫ outcome, (average_of_samples outcome - truth) ^ 2 ∂sampling_distribution
       = bias ^ 2 + noise_variance / sample_count := by
   unfold_named_pieces
+  -- Idea: this is the general case with `shared_share = 0`.
   have nothing_is_shared :
       ∀ sample other,
-        ∫ outcome, noise outcome sample * noise outcome other ∂sampling_distribution
+        ∫ outcome, noise outcome sample * noise outcome other
+            ∂sampling_distribution
           = if sample = other then noise_variance else 0 * noise_variance := by
     intro sample other
     rw [noise_is_uncorrelated, zero_mul]
   have general_case :
       ∫ outcome,
-          ((∑ sample, (truth + bias + noise outcome sample)) / (Fintype.card Samples : ℝ)
+          ((∑ sample, (truth + bias + noise outcome sample))
+              / (Fintype.card Samples : ℝ)
             - truth) ^ 2 ∂sampling_distribution
-        = bias ^ 2 + noise_variance * (0 + (1 - 0) / (Fintype.card Samples : ℝ)) :=
-    averaging_correlated_samples_stalls_at_the_shared_part sampling_distribution noise truth
-      bias noise_has_mean noise_mean_zero products_have_mean nothing_is_shared
+        = bias ^ 2
+          + noise_variance * (0 + (1 - 0) / (Fintype.card Samples : ℝ)) :=
+    averaging_correlated_samples_stalls_at_the_shared_part
+      sampling_distribution noise truth bias noise_has_mean noise_mean_zero
+      products_have_mean nothing_is_shared
   rw [general_case]
   ring
 
@@ -232,7 +264,9 @@ theorem sample_count_for_a_target_noise_part
     (sample_count_is_positive : 0 < sample_count)
     (target_is_positive : 0 < target) :
     noise_variance / sample_count ≤ target ↔ noise_variance / target ≤ sample_count := by
-  rw [div_le_iff₀ sample_count_is_positive, div_le_iff₀ target_is_positive, mul_comm]
+  -- Multiplying out, both sides say `noise_variance ≤ target * sample_count`.
+  rw [div_le_iff₀ sample_count_is_positive, div_le_iff₀ target_is_positive,
+    mul_comm]
 
 /-! ### Tries with an exact checker -/
 
@@ -264,6 +298,8 @@ theorem chance_that_every_try_fails_falls_geometrically
     (success_chance_is_at_most_one : success_chance ≤ 1)
     (try_count : ℕ) :
     (1 - success_chance) ^ try_count ≤ Real.exp (-(try_count * success_chance)) := by
+  -- Idea: `1 - x ≤ exp (-x)` (the tangent line of `exp` at 0), raised to the
+  -- power `try_count`.
   have one_try : 1 - success_chance ≤ Real.exp (-success_chance) := by
     have tangent := Real.add_one_le_exp (-success_chance)
     linarith
@@ -287,15 +323,21 @@ theorem enough_tries_make_failure_as_rare_as_wanted
     (try_count : ℕ)
     (enough_tries : Real.log (1 / allowed_failure) / success_chance ≤ try_count) :
     (1 - success_chance) ^ try_count ≤ allowed_failure := by
-  have log_is_covered : Real.log (1 / allowed_failure) ≤ try_count * success_chance :=
+  -- Idea: the chance is at most `exp (-(try_count × success_chance))`, and the
+  -- assumed count makes that at most `exp (-log (1 / allowed_failure))`, which
+  -- is `allowed_failure`.
+  have log_is_covered :
+      Real.log (1 / allowed_failure) ≤ try_count * success_chance :=
     (div_le_iff₀ success_chance_is_positive).mp enough_tries
   calc (1 - success_chance) ^ try_count
       ≤ Real.exp (-(try_count * success_chance)) :=
-        chance_that_every_try_fails_falls_geometrically success_chance_is_at_most_one try_count
+        chance_that_every_try_fails_falls_geometrically
+          success_chance_is_at_most_one try_count
     _ ≤ Real.exp (-Real.log (1 / allowed_failure)) :=
         Real.exp_le_exp.mpr (by linarith)
     _ = allowed_failure := by
-        rw [one_div, Real.log_inv, neg_neg, Real.exp_log allowed_failure_is_positive]
+        rw [one_div, Real.log_inv, neg_neg,
+          Real.exp_log allowed_failure_is_positive]
 
 /-- **Questions of mixed difficulty fail more often than the average chance
 says.** Each question has its own chance of success for one try. The share of
@@ -315,6 +357,8 @@ theorem questions_of_mixed_difficulty_fail_more_often_than_the_average_chance_sa
   unfold_named_pieces
   have count_is_positive : (0 : ℝ) < Fintype.card Questions := by
     exact_mod_cast Fintype.card_pos
+  -- Idea: Jensen's inequality for the power `try_count`, with the equal
+  -- weights `1 / question_count` on the failure chances `1 - success_chance`.
   have power_of_the_mean_is_at_most_the_mean_of_the_powers :=
     Real.pow_arith_mean_le_arith_mean_pow Finset.univ
       (fun _ : Questions => 1 / (Fintype.card Questions : ℝ))
@@ -326,13 +370,15 @@ theorem questions_of_mixed_difficulty_fail_more_often_than_the_average_chance_sa
   have mean_of_the_failure_chances :
       (∑ question : Questions,
           1 / (Fintype.card Questions : ℝ) * (1 - success_chance question))
-        = 1 - (∑ question, success_chance question) / (Fintype.card Questions : ℝ) := by
-    rw [← Finset.mul_sum, Finset.sum_sub_distrib, Finset.sum_const, Finset.card_univ,
-      nsmul_eq_mul]
+        = 1 - (∑ question, success_chance question)
+            / (Fintype.card Questions : ℝ) := by
+    rw [← Finset.mul_sum, Finset.sum_sub_distrib, Finset.sum_const,
+      Finset.card_univ, nsmul_eq_mul]
     field_simp
   have mean_of_the_powers :
       (∑ question : Questions,
-          1 / (Fintype.card Questions : ℝ) * (1 - success_chance question) ^ try_count)
+          1 / (Fintype.card Questions : ℝ)
+            * (1 - success_chance question) ^ try_count)
         = (∑ question, (1 - success_chance question) ^ try_count)
             / (Fintype.card Questions : ℝ) := by
     rw [← Finset.mul_sum]
@@ -358,8 +404,11 @@ theorem majority_of_three_beats_one_sample_exactly_when_one_sample_beats_a_coin
       right_chance ^ 3 + 3 * right_chance ^ 2 * (1 - right_chance)
     right_chance < majority_right_chance ↔ 1 / 2 < right_chance := by
   unfold_named_pieces
+  -- Idea: the gain of the majority over one sample factors as
+  -- `p (1 - p) (2 p - 1)`, which is positive exactly when `p > 1 / 2`.
   have gain_factors :
-      right_chance ^ 3 + 3 * right_chance ^ 2 * (1 - right_chance) - right_chance
+      right_chance ^ 3 + 3 * right_chance ^ 2 * (1 - right_chance)
+          - right_chance
         = right_chance * (1 - right_chance) * (2 * right_chance - 1) := by
     ring
   have room_is_positive : 0 < right_chance * (1 - right_chance) :=
@@ -374,7 +423,8 @@ theorem majority_of_three_beats_one_sample_exactly_when_one_sample_beats_a_coin
     have last_factor_is_not_positive : 2 * right_chance - 1 ≤ 0 := by linarith
     have gain_is_not_positive :
         right_chance * (1 - right_chance) * (2 * right_chance - 1) ≤ 0 :=
-      mul_nonpos_of_nonneg_of_nonpos room_is_positive.le last_factor_is_not_positive
+      mul_nonpos_of_nonneg_of_nonpos room_is_positive.le
+        last_factor_is_not_positive
     linarith
   · intro better_than_a_coin
     have gain_is_positive :

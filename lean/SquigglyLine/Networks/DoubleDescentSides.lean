@@ -39,8 +39,8 @@ Theorems:
   `power_tail_with_exponent_at_most_one_falls_slowly`: how fast the unexplained
   part falls decides where the best model is (the egg carton, two inputs).
 * `in_the_gaussian_model_noise_is_amplified_exactly_past_half_way`.
-* `GET_GAUSSIAN_FEATURES_RISK_PAST_THE_PEAK` and the theorems after it: the right
-  side of the peak in the same model. A target that fits in half the points is
+* `GET_GAUSSIAN_FEATURES_RISK_PAST_THE_PEAK` and the theorems after it: the
+  right side of the peak in the same model. A target that fits in half the points is
   best learned on the left; with equally weak features the right side wins
   exactly when the signal per feature is above the noise per spare feature.
 -/
@@ -69,8 +69,11 @@ theorem left_model_is_better_exactly_when_the_noise_is_above_the_crossing_level
       (left_clean - right_clean) / (right_amplification - left_amplification)
     left_error < right_error ↔ crossing_level < noise_variance := by
   unfold_named_pieces
-  have extra_amplification_is_positive : 0 < right_amplification - left_amplification := by
+  have extra_amplification_is_positive :
+      0 < right_amplification - left_amplification := by
     linarith
+  -- Idea: clearing the denominator, both sides are one straight line in
+  -- `noise_variance`, and they meet at the crossing level.
   rw [div_lt_iff₀ extra_amplification_is_positive]
   constructor <;> intro given <;> nlinarith
 
@@ -86,7 +89,9 @@ theorem with_no_more_amplification_on_the_right_the_noise_never_makes_the_left_b
     let right_error := right_clean + noise_variance * right_amplification
     right_error < left_error := by
   unfold_named_pieces
-  nlinarith [mul_le_mul_of_nonneg_left right_amplifies_no_more noise_variance_is_not_negative]
+  -- The right model is cleaner, and noise adds no more to it than to the left.
+  nlinarith [mul_le_mul_of_nonneg_left right_amplifies_no_more
+    noise_variance_is_not_negative]
 
 end Crossing
 
@@ -117,6 +122,7 @@ theorem best_model_on_the_left_balances_clean_gain_against_noise_let_in
       noise_variance * (amplification (best_count + 2) - amplification (best_count + 1))
     last_noise_let_in ≤ last_clean_gain ∧ next_clean_gain ≤ next_noise_let_in := by
   unfold_named_pieces
+  -- Each claim is one of the two neighbour comparisons, rearranged.
   constructor <;> nlinarith
 
 end BestOnTheLeft
@@ -146,6 +152,8 @@ theorem fitted_labels_of_least_squares_add_up_to_one_share_per_feature
     fitted_label_matrix.trace = Fintype.card Features := by
   unfold_named_pieces
   unfold GET_FITTED_LABEL_MATRIX
+  -- Idea: a trace can be rotated, so `tr (A (AᵀA)⁻¹ Aᵀ)` is
+  -- `tr ((AᵀA)⁻¹ AᵀA)`, the trace of the identity (the feature count).
   rw [Matrix.mul_assoc, Matrix.trace_mul_comm, Matrix.mul_assoc,
     Matrix.nonsing_inv_mul _ features_are_independent, Matrix.trace_one]
 
@@ -154,9 +162,10 @@ theorem fitted_label_matrix_is_symmetric
     (feature_matrix : Matrix Points Features ℝ) :
     (GET_FITTED_LABEL_MATRIX feature_matrix)ᵀ = GET_FITTED_LABEL_MATRIX feature_matrix := by
   unfold GET_FITTED_LABEL_MATRIX
+  -- Idea: transposing reverses the product, and `AᵀA` is its own transpose.
   rw [Matrix.transpose_mul, Matrix.transpose_mul, Matrix.transpose_transpose,
-    Matrix.transpose_nonsing_inv, Matrix.transpose_mul, Matrix.transpose_transpose,
-    Matrix.mul_assoc]
+    Matrix.transpose_nonsing_inv, Matrix.transpose_mul,
+    Matrix.transpose_transpose, Matrix.mul_assoc]
 
 /-- Fitting the fitted labels again changes nothing. -/
 theorem fitting_twice_is_fitting_once
@@ -165,9 +174,12 @@ theorem fitting_twice_is_fitting_once
     GET_FITTED_LABEL_MATRIX feature_matrix * GET_FITTED_LABEL_MATRIX feature_matrix
       = GET_FITTED_LABEL_MATRIX feature_matrix := by
   unfold GET_FITTED_LABEL_MATRIX
+  -- Idea: the middle `AᵀA (AᵀA)⁻¹` is the identity, so fitting twice is
+  -- fitting once.
   have middle_cancels :
       feature_matrixᵀ
-          * (feature_matrix * ((feature_matrixᵀ * feature_matrix)⁻¹ * feature_matrixᵀ))
+          * (feature_matrix
+              * ((feature_matrixᵀ * feature_matrix)⁻¹ * feature_matrixᵀ))
         = feature_matrixᵀ := by
     rw [← Matrix.mul_assoc, ← Matrix.mul_assoc,
       Matrix.mul_nonsing_inv _ features_are_independent, Matrix.one_mul]
@@ -186,15 +198,19 @@ theorem squared_influences_at_the_training_inputs_add_up_to_the_feature_count
       fun point => ∑ label, fitted_label_matrix point label ^ 2
     ∑ point, amplification_at point = Fintype.card Features := by
   unfold_named_pieces
+  -- Idea: the sum of the squared entries is the trace of the matrix times its
+  -- transpose. The matrix is symmetric and fits twice as once, so that is the
+  -- trace of the matrix itself.
   have squares_are_a_trace :
-      ∑ point, ∑ label, GET_FITTED_LABEL_MATRIX feature_matrix point label ^ 2
+      ∑ point, ∑ label,
+          GET_FITTED_LABEL_MATRIX feature_matrix point label ^ 2
         = (GET_FITTED_LABEL_MATRIX feature_matrix
             * (GET_FITTED_LABEL_MATRIX feature_matrix)ᵀ).trace := by
     simp [Matrix.trace, Matrix.mul_apply, pow_two]
   rw [squares_are_a_trace, fitted_label_matrix_is_symmetric,
     fitting_twice_is_fitting_once feature_matrix features_are_independent]
-  exact fitted_labels_of_least_squares_add_up_to_one_share_per_feature feature_matrix
-    features_are_independent
+  exact fitted_labels_of_least_squares_add_up_to_one_share_per_feature
+    feature_matrix features_are_independent
 
 /-- **At the training inputs each feature lets in one share of the noise.**
 The noise part of the expected error, averaged over the training inputs, is the
@@ -211,9 +227,10 @@ theorem at_the_training_inputs_each_feature_lets_in_one_share_of_the_noise
       (∑ point, noise_variance * ∑ label, fitted_label_matrix point label ^ 2) / point_count
     mean_noise_part = noise_variance * (feature_count / point_count) := by
   unfold_named_pieces
+  -- The noise variance factors out; what is left adds up to the feature count.
   rw [← Finset.mul_sum,
-    squared_influences_at_the_training_inputs_add_up_to_the_feature_count feature_matrix
-      features_are_independent]
+    squared_influences_at_the_training_inputs_add_up_to_the_feature_count
+      feature_matrix features_are_independent]
   ring
 
 end AtTheTrainingInputs
@@ -256,18 +273,24 @@ theorem next_feature_helps_exactly_when_its_energy_is_above_the_noise_per_point_
     risk_with_one_more < risk_now ↔ (unexplained + noise_variance) / points_left < next_energy := by
   unfold_named_pieces
   unfold GET_GAUSSIAN_FEATURES_RISK
-  have points_left_is_positive : 0 < point_count - feature_count - 1 := by linarith
-  have one_fewer_is_positive : 0 < point_count - (feature_count + 1) - 1 := by linarith
+  have points_left_is_positive :
+      0 < point_count - feature_count - 1 := by linarith
+  have one_fewer_is_positive :
+      0 < point_count - (feature_count + 1) - 1 := by linarith
   have point_factor_is_positive : 0 < point_count - 1 := by linarith
+  -- Idea: cross-multiplying, the risk falls exactly when the energy of the
+  -- next feature beats everything unexplained, spread over the points left.
   rw [div_lt_div_iff₀ one_fewer_is_positive points_left_is_positive,
     div_lt_iff₀ points_left_is_positive]
   constructor
   · intro risk_falls
     by_contra energy_is_too_small
     have energy_bound :
-        next_energy * (point_count - feature_count - 1) ≤ unexplained + noise_variance := by
+        next_energy * (point_count - feature_count - 1)
+          ≤ unexplained + noise_variance := by
       linarith [not_lt.mp energy_is_too_small]
-    nlinarith [mul_le_mul_of_nonneg_left energy_bound point_factor_is_positive.le]
+    nlinarith [mul_le_mul_of_nonneg_left energy_bound
+      point_factor_is_positive.le]
   · intro energy_is_enough
     nlinarith [mul_lt_mul_of_pos_left energy_is_enough point_factor_is_positive]
 
@@ -291,13 +314,16 @@ theorem with_energy_falling_as_one_over_the_square_the_best_model_is_half_way
         (feature_count + 1)
     risk_with_one_more < risk_now ↔ 2 * feature_count + 3 < point_count := by
   unfold_named_pieces
-  show GET_GAUSSIAN_FEATURES_RISK (signal_scale / (feature_count + 1 + 1)) 0 point_count
-        (feature_count + 1)
-      < GET_GAUSSIAN_FEATURES_RISK (signal_scale / (feature_count + 1)) 0 point_count
-        feature_count ↔ _
+  -- Idea: feature `j` carries `signal_scale / (j (j + 1))`, so the general rule
+  -- reduces to comparing `feature_count + 2` with the points left.
+  show GET_GAUSSIAN_FEATURES_RISK (signal_scale / (feature_count + 1 + 1)) 0
+        point_count (feature_count + 1)
+      < GET_GAUSSIAN_FEATURES_RISK (signal_scale / (feature_count + 1)) 0
+        point_count feature_count ↔ _
   have count_plus_one_is_positive : 0 < feature_count + 1 := by linarith
   have count_plus_two_is_positive : 0 < feature_count + 1 + 1 := by linarith
-  have points_left_is_positive : 0 < point_count - feature_count - 1 := by linarith
+  have points_left_is_positive :
+      0 < point_count - feature_count - 1 := by linarith
   have next_energy_is_the_difference :
       signal_scale / (feature_count + 1 + 1)
         = signal_scale / (feature_count + 1)
@@ -309,18 +335,21 @@ theorem with_energy_falling_as_one_over_the_square_the_best_model_is_half_way
           (signal_scale / (feature_count + 1)
             - signal_scale / ((feature_count + 1) * (feature_count + 1 + 1)))
           0 point_count (feature_count + 1)
-        < GET_GAUSSIAN_FEATURES_RISK (signal_scale / (feature_count + 1)) 0 point_count
-          feature_count
-      ↔ (signal_scale / (feature_count + 1) + 0) / (point_count - feature_count - 1)
+        < GET_GAUSSIAN_FEATURES_RISK (signal_scale / (feature_count + 1)) 0
+          point_count feature_count
+      ↔ (signal_scale / (feature_count + 1) + 0)
+          / (point_count - feature_count - 1)
         < signal_scale / ((feature_count + 1) * (feature_count + 1 + 1)) :=
     next_feature_helps_exactly_when_its_energy_is_above_the_noise_per_point_left
       room_for_one_more more_than_one_point
   have energy_beats_noise_exactly_when_points_left_exceed_the_count :
-      (signal_scale / (feature_count + 1) + 0) / (point_count - feature_count - 1)
+      (signal_scale / (feature_count + 1) + 0)
+          / (point_count - feature_count - 1)
           < signal_scale / ((feature_count + 1) * (feature_count + 1 + 1))
         ↔ feature_count + 1 + 1 < point_count - feature_count - 1 := by
     rw [add_zero, div_div,
-      div_lt_div_iff₀ (mul_pos count_plus_one_is_positive points_left_is_positive)
+      div_lt_div_iff₀
+        (mul_pos count_plus_one_is_positive points_left_is_positive)
         (mul_pos count_plus_one_is_positive count_plus_two_is_positive)]
     constructor
     · intro scaled
@@ -352,24 +381,31 @@ theorem label_noise_never_moves_the_best_model_to_the_right
         < GET_GAUSSIAN_FEATURES_RISK unexplained noise_variance point_count feature_count) :
     GET_GAUSSIAN_FEATURES_RISK (unexplained - next_energy) 0 point_count (feature_count + 1)
       < GET_GAUSSIAN_FEATURES_RISK unexplained 0 point_count feature_count := by
-  have points_left_is_positive : 0 < point_count - feature_count - 1 := by linarith
+  have points_left_is_positive :
+      0 < point_count - feature_count - 1 := by linarith
   have rule_with_noise :
-      GET_GAUSSIAN_FEATURES_RISK (unexplained - next_energy) noise_variance point_count
-          (feature_count + 1)
-        < GET_GAUSSIAN_FEATURES_RISK unexplained noise_variance point_count feature_count
-      ↔ (unexplained + noise_variance) / (point_count - feature_count - 1) < next_energy :=
+      GET_GAUSSIAN_FEATURES_RISK (unexplained - next_energy) noise_variance
+          point_count (feature_count + 1)
+        < GET_GAUSSIAN_FEATURES_RISK unexplained noise_variance point_count
+          feature_count
+      ↔ (unexplained + noise_variance) / (point_count - feature_count - 1)
+        < next_energy :=
     next_feature_helps_exactly_when_its_energy_is_above_the_noise_per_point_left
       room_for_one_more more_than_one_point
   have rule_without_noise :
-      GET_GAUSSIAN_FEATURES_RISK (unexplained - next_energy) 0 point_count (feature_count + 1)
+      GET_GAUSSIAN_FEATURES_RISK (unexplained - next_energy) 0 point_count
+          (feature_count + 1)
         < GET_GAUSSIAN_FEATURES_RISK unexplained 0 point_count feature_count
-      ↔ (unexplained + 0) / (point_count - feature_count - 1) < next_energy :=
+      ↔ (unexplained + 0) / (point_count - feature_count - 1)
+        < next_energy :=
     next_feature_helps_exactly_when_its_energy_is_above_the_noise_per_point_left
       room_for_one_more more_than_one_point
+  -- Idea: noise only raises the bar the next feature must clear.
   rw [rule_without_noise]
   have less_to_beat :
       (unexplained + 0) / (point_count - feature_count - 1)
-        ≤ (unexplained + noise_variance) / (point_count - feature_count - 1) := by
+        ≤ (unexplained + noise_variance)
+          / (point_count - feature_count - 1) := by
     apply div_le_div_of_nonneg_right _ points_left_is_positive.le
     linarith
   exact lt_of_le_of_lt less_to_beat (rule_with_noise.mp helps_with_noise)
@@ -384,7 +420,8 @@ theorem in_the_gaussian_model_noise_is_amplified_exactly_past_half_way
     let amplification := feature_count / (point_count - feature_count - 1)
     1 < amplification ↔ point_count - 1 < 2 * feature_count := by
   unfold_named_pieces
-  have points_left_is_positive : 0 < point_count - feature_count - 1 := by linarith
+  have points_left_is_positive :
+      0 < point_count - feature_count - 1 := by linarith
   rw [lt_div_iff₀ points_left_is_positive]
   constructor <;> intro given <;> linarith
 
@@ -423,32 +460,46 @@ theorem slowly_falling_tail_stops_the_best_model_early
     risk_now ≤ risk_with_one_more := by
   unfold_named_pieces
   unfold GET_GAUSSIAN_FEATURES_RISK
-  have points_left_is_positive : 0 < point_count - feature_count - 1 := by linarith
-  have one_fewer_is_positive : 0 < point_count - (feature_count + 1) - 1 := by linarith
-  have point_factor_is_positive : 0 < point_count - 1 := sub_pos.mpr more_than_one_point
+  have points_left_is_positive :
+      0 < point_count - feature_count - 1 := by linarith
+  have one_fewer_is_positive :
+      0 < point_count - (feature_count + 1) - 1 := by linarith
+  have point_factor_is_positive : 0 < point_count - 1 :=
+    sub_pos.mpr more_than_one_point
   have count_plus_one_is_positive : 0 < feature_count + 1 := by linarith
-  -- The step lets the unexplained part fall by at most one share of the points left.
+  -- The step lets the unexplained part fall by at most one share of the points
+  -- left.
   have gain_is_at_most_one_share :
       unexplained_now * (point_count - feature_count - 2)
         ≤ unexplained_with_one_more * (point_count - feature_count - 1) := by
     have power_share_is_at_most_one :
-        falling_power / (feature_count + 1) * (point_count - feature_count - 2) ≤ 1 := by
+        falling_power / (feature_count + 1)
+            * (point_count - feature_count - 2) ≤ 1 := by
       rw [div_mul_eq_mul_div, div_le_one count_plus_one_is_positive]
       exact past_the_best_share
-    have points_after_are_positive : 0 < point_count - feature_count - 2 := by linarith
+    have points_after_are_positive :
+        0 < point_count - feature_count - 2 := by linarith
     calc unexplained_now * (point_count - feature_count - 2)
-        ≤ unexplained_with_one_more * (1 + falling_power / (feature_count + 1))
+        ≤ unexplained_with_one_more
+            * (1 + falling_power / (feature_count + 1))
             * (point_count - feature_count - 2) :=
-          mul_le_mul_of_nonneg_right tail_falls_slowly points_after_are_positive.le
+          mul_le_mul_of_nonneg_right tail_falls_slowly
+            points_after_are_positive.le
       _ = unexplained_with_one_more
             * ((point_count - feature_count - 2)
-              + falling_power / (feature_count + 1) * (point_count - feature_count - 2)) := by
+              + falling_power / (feature_count + 1)
+                * (point_count - feature_count - 2)) := by
           ring
-      _ ≤ unexplained_with_one_more * ((point_count - feature_count - 2) + 1) :=
-          mul_le_mul_of_nonneg_left (by linarith) unexplained_with_one_more_is_not_negative
-      _ = unexplained_with_one_more * (point_count - feature_count - 1) := by ring
+      _ ≤ unexplained_with_one_more
+            * ((point_count - feature_count - 2) + 1) :=
+          mul_le_mul_of_nonneg_left (by linarith)
+            unexplained_with_one_more_is_not_negative
+      _ = unexplained_with_one_more
+            * (point_count - feature_count - 1) := by ring
   rw [div_le_div_iff₀ points_left_is_positive one_fewer_is_positive]
-  nlinarith [mul_le_mul_of_nonneg_left gain_is_at_most_one_share point_factor_is_positive.le,
+  -- Idea: with the gain at most one share, the risk can only go up.
+  nlinarith [mul_le_mul_of_nonneg_left gain_is_at_most_one_share
+      point_factor_is_positive.le,
     mul_nonneg noise_variance_is_not_negative point_factor_is_positive.le]
 
 /-- **A quickly falling tail keeps the next feature worth adding.** No label
@@ -477,31 +528,44 @@ theorem quickly_falling_tail_keeps_the_next_feature_worth_adding
     risk_with_one_more < risk_now := by
   unfold_named_pieces
   unfold GET_GAUSSIAN_FEATURES_RISK
-  have points_left_is_positive : 0 < point_count - feature_count - 1 := by linarith
-  have one_fewer_is_positive : 0 < point_count - (feature_count + 1) - 1 := by linarith
-  have point_factor_is_positive : 0 < point_count - 1 := sub_pos.mpr more_than_one_point
+  have points_left_is_positive :
+      0 < point_count - feature_count - 1 := by linarith
+  have one_fewer_is_positive :
+      0 < point_count - (feature_count + 1) - 1 := by linarith
+  have point_factor_is_positive : 0 < point_count - 1 :=
+    sub_pos.mpr more_than_one_point
   have count_plus_one_is_positive : 0 < feature_count + 1 := by linarith
-  have points_after_are_positive : 0 < point_count - feature_count - 2 := by linarith
-  -- The step lets the unexplained part fall by more than one share of the points left.
+  have points_after_are_positive :
+      0 < point_count - feature_count - 2 := by linarith
+  -- The step lets the unexplained part fall by more than one share of the
+  -- points left.
   have gain_is_more_than_one_share :
       unexplained_with_one_more * (point_count - feature_count - 1)
         < unexplained_now * (point_count - feature_count - 2) := by
     have power_share_is_more_than_one :
-        1 < falling_power / (feature_count + 1) * (point_count - feature_count - 2) := by
+        1 < falling_power / (feature_count + 1)
+            * (point_count - feature_count - 2) := by
       rw [div_mul_eq_mul_div, one_lt_div count_plus_one_is_positive]
       linarith
     calc unexplained_with_one_more * (point_count - feature_count - 1)
-        = unexplained_with_one_more * ((point_count - feature_count - 2) + 1) := by ring
+        = unexplained_with_one_more
+            * ((point_count - feature_count - 2) + 1) := by ring
       _ < unexplained_with_one_more
             * ((point_count - feature_count - 2)
-              + falling_power / (feature_count + 1) * (point_count - feature_count - 2)) :=
-          mul_lt_mul_of_pos_left (by linarith) unexplained_with_one_more_is_positive
+              + falling_power / (feature_count + 1)
+                * (point_count - feature_count - 2)) :=
+          mul_lt_mul_of_pos_left (by linarith)
+            unexplained_with_one_more_is_positive
       _ = unexplained_with_one_more * (1 + falling_power / (feature_count + 1))
             * (point_count - feature_count - 2) := by ring
       _ ≤ unexplained_now * (point_count - feature_count - 2) :=
-          mul_le_mul_of_nonneg_right tail_falls_quickly points_after_are_positive.le
-  rw [add_zero, add_zero, div_lt_div_iff₀ one_fewer_is_positive points_left_is_positive]
-  nlinarith [mul_lt_mul_of_pos_left gain_is_more_than_one_share point_factor_is_positive]
+          mul_le_mul_of_nonneg_right tail_falls_quickly
+            points_after_are_positive.le
+  -- Idea: with the gain above one share, the risk falls.
+  rw [add_zero, add_zero,
+    div_lt_div_iff₀ one_fewer_is_positive points_left_is_positive]
+  nlinarith [mul_lt_mul_of_pos_left gain_is_more_than_one_share
+    point_factor_is_positive]
 
 /-- **A power tail with exponent at most one falls slowly.** The tail
 `signal_scale / (count + 1) ^ falling_power`, with `falling_power` between 0
@@ -521,34 +585,41 @@ theorem power_tail_with_exponent_at_most_one_falls_slowly
     ≤ signal_scale / (feature_count + 1 + 1) ^ falling_power
       * (1 + falling_power / (feature_count + 1))
   have count_plus_one_is_positive : 0 < feature_count + 1 := by linarith
+  have one_over_count_is_positive : 0 < 1 / (feature_count + 1) :=
+    one_div_pos.mpr count_plus_one_is_positive
+  -- Idea: Bernoulli's inequality for a power between 0 and 1,
+  -- `(1 + x) ^ p ≤ 1 + p x`, bounds how fast the tail can fall.
   have ratio_is_bounded :
       (1 + 1 / (feature_count + 1)) ^ falling_power
         ≤ 1 + falling_power * (1 / (feature_count + 1)) :=
     rpow_one_add_le_one_add_mul_self
-      (by have := one_div_pos.mpr count_plus_one_is_positive; linarith)
+      (by linarith)
       falling_power_is_not_negative falling_power_is_at_most_one
   have next_count_splits :
       (feature_count + 1 + 1) ^ falling_power
         = (feature_count + 1) ^ falling_power
           * (1 + 1 / (feature_count + 1)) ^ falling_power := by
-    rw [← Real.mul_rpow count_plus_one_is_positive.le
-      (by have := one_div_pos.mpr count_plus_one_is_positive; linarith)]
+    rw [← Real.mul_rpow count_plus_one_is_positive.le (by linarith)]
     congr 1
     field_simp
   have power_now_is_positive : 0 < (feature_count + 1) ^ falling_power :=
     Real.rpow_pos_of_pos count_plus_one_is_positive _
   have power_next_is_positive : 0 < (feature_count + 1 + 1) ^ falling_power :=
     Real.rpow_pos_of_pos (by linarith) _
-  rw [div_mul_eq_mul_div, div_le_div_iff₀ power_now_is_positive power_next_is_positive,
+  rw [div_mul_eq_mul_div,
+    div_le_div_iff₀ power_now_is_positive power_next_is_positive,
     next_count_splits]
   have next_power_is_at_most :
-      (feature_count + 1) ^ falling_power * (1 + 1 / (feature_count + 1)) ^ falling_power
-        ≤ (feature_count + 1) ^ falling_power * (1 + falling_power / (feature_count + 1)) := by
+      (feature_count + 1) ^ falling_power
+          * (1 + 1 / (feature_count + 1)) ^ falling_power
+        ≤ (feature_count + 1) ^ falling_power
+          * (1 + falling_power / (feature_count + 1)) := by
     apply mul_le_mul_of_nonneg_left _ power_now_is_positive.le
     calc (1 + 1 / (feature_count + 1)) ^ falling_power
         ≤ 1 + falling_power * (1 / (feature_count + 1)) := ratio_is_bounded
       _ = 1 + falling_power / (feature_count + 1) := by ring
-  nlinarith [mul_le_mul_of_nonneg_left next_power_is_at_most signal_scale_is_not_negative]
+  nlinarith [mul_le_mul_of_nonneg_left next_power_is_at_most
+    signal_scale_is_not_negative]
 
 /-! ### The right side of the peak in the same model
 
@@ -586,7 +657,8 @@ theorem past_the_peak_the_risk_is_predicting_zero_minus_signal_recovered_plus_no
   unfold_named_pieces
   unfold GET_GAUSSIAN_FEATURES_RISK_PAST_THE_PEAK
   have feature_count_is_not_zero : feature_count ≠ 0 := by linarith
-  have spare_features_are_not_zero : feature_count - point_count - 1 ≠ 0 := by linarith
+  have spare_features_are_not_zero :
+      feature_count - point_count - 1 ≠ 0 := by linarith
   field_simp
   ring
 
@@ -613,12 +685,19 @@ theorem past_the_peak_one_more_empty_feature_helps_exactly_when_it_damps_more_th
   unfold GET_GAUSSIAN_FEATURES_RISK_PAST_THE_PEAK
   have feature_count_is_not_zero : feature_count ≠ 0 := by linarith
   have next_count_is_not_zero : feature_count + 1 ≠ 0 := by linarith
-  have spare_features_are_not_zero : feature_count - point_count - 1 ≠ 0 := by linarith
-  have next_spare_features_are_not_zero : feature_count - point_count ≠ 0 := by linarith
-  have next_spare_features_again : feature_count + 1 - point_count - 1 ≠ 0 := by
-    have same : feature_count + 1 - point_count - 1 = feature_count - point_count := by ring
+  have spare_features_are_not_zero :
+      feature_count - point_count - 1 ≠ 0 := by linarith
+  have next_spare_features_are_not_zero :
+      feature_count - point_count ≠ 0 := by linarith
+  have next_spare_features_again :
+      feature_count + 1 - point_count - 1 ≠ 0 := by
+    have same :
+        feature_count + 1 - point_count - 1 = feature_count - point_count := by
+      ring
     rw [same]
     exact next_spare_features_are_not_zero
+  -- Idea: the fall in risk from one more feature is `point_count` times what
+  -- the damped noise gains less what the lost signal costs.
   have the_fall :
       explained * (1 - point_count / feature_count)
           + (unexplained + noise_variance) * (feature_count - 1)
@@ -628,9 +707,12 @@ theorem past_the_peak_one_more_empty_feature_helps_exactly_when_it_damps_more_th
             / (feature_count + 1 - point_count - 1))
         = point_count
           * ((unexplained + noise_variance)
-              / ((feature_count - point_count - 1) * (feature_count - point_count))
+              / ((feature_count - point_count - 1)
+                * (feature_count - point_count))
             - explained / (feature_count * (feature_count + 1))) := by
-    have same : feature_count + 1 - point_count - 1 = feature_count - point_count := by ring
+    have same :
+        feature_count + 1 - point_count - 1 = feature_count - point_count := by
+      ring
     rw [same]
     field_simp
     ring
@@ -639,17 +721,20 @@ theorem past_the_peak_one_more_empty_feature_helps_exactly_when_it_damps_more_th
     have fall_is_positive :
         0 < point_count
           * ((unexplained + noise_variance)
-              / ((feature_count - point_count - 1) * (feature_count - point_count))
+              / ((feature_count - point_count - 1)
+                * (feature_count - point_count))
             - explained / (feature_count * (feature_count + 1))) := by
       rw [← the_fall]
       linarith
-    have gap_is_positive := (mul_pos_iff_of_pos_left point_count_is_positive).mp fall_is_positive
+    have gap_is_positive :=
+      (mul_pos_iff_of_pos_left point_count_is_positive).mp fall_is_positive
     linarith
   · intro damps_more
     have fall_is_positive :
         0 < point_count
           * ((unexplained + noise_variance)
-              / ((feature_count - point_count - 1) * (feature_count - point_count))
+              / ((feature_count - point_count - 1)
+                * (feature_count - point_count))
             - explained / (feature_count * (feature_count + 1))) :=
       mul_pos point_count_is_positive (by linarith)
     rw [← the_fall] at fall_is_positive
@@ -661,9 +746,11 @@ theorem twice_the_geometric_mean_is_at_most_the_sum
     {first second : ℝ} (first_is_not_negative : 0 ≤ first)
     (second_is_not_negative : 0 ≤ second) :
     2 * Real.sqrt (first * second) ≤ first + second := by
+  -- Idea: `(√first - √second) ^ 2` is not negative.
   rw [Real.sqrt_mul first_is_not_negative]
   nlinarith [sq_nonneg (Real.sqrt first - Real.sqrt second),
-    Real.mul_self_sqrt first_is_not_negative, Real.mul_self_sqrt second_is_not_negative]
+    Real.mul_self_sqrt first_is_not_negative,
+    Real.mul_self_sqrt second_is_not_negative]
 
 /-- Past the peak the risk is above the kept share of the signal plus the rest
 divided by the kept share. The kept share is `1 - point_count / feature_count`. -/
@@ -677,14 +764,19 @@ theorem past_the_peak_the_risk_is_above_kept_signal_plus_the_rest_over_the_kept_
       < GET_GAUSSIAN_FEATURES_RISK_PAST_THE_PEAK explained unexplained noise_variance
           point_count feature_count := by
   unfold GET_GAUSSIAN_FEATURES_RISK_PAST_THE_PEAK
-  have spare_features_are_positive : 0 < feature_count - point_count - 1 := by linarith
-  have features_beyond_points_are_positive : 0 < feature_count - point_count := by linarith
+  have spare_features_are_positive :
+      0 < feature_count - point_count - 1 := by linarith
+  have features_beyond_points_are_positive :
+      0 < feature_count - point_count := by linarith
+  -- Idea: taking one off the top and the bottom makes the ratio larger.
   have amplification_is_larger :
       feature_count / (feature_count - point_count)
         < (feature_count - 1) / (feature_count - point_count - 1) := by
-    rw [div_lt_div_iff₀ features_beyond_points_are_positive spare_features_are_positive]
+    rw [div_lt_div_iff₀ features_beyond_points_are_positive
+      spare_features_are_positive]
     nlinarith
-  have scaled := mul_lt_mul_of_pos_left amplification_is_larger the_rest_is_positive
+  have scaled :=
+    mul_lt_mul_of_pos_left amplification_is_larger the_rest_is_positive
   rw [mul_div_assoc]
   linarith
 
@@ -701,29 +793,36 @@ theorem past_the_peak_the_risk_is_above_twice_the_geometric_mean_of_signal_and_t
       < GET_GAUSSIAN_FEATURES_RISK_PAST_THE_PEAK explained unexplained noise_variance
           point_count feature_count := by
   have feature_count_is_positive : 0 < feature_count := by linarith
-  have features_beyond_points_are_positive : 0 < feature_count - point_count := by linarith
+  have features_beyond_points_are_positive :
+      0 < feature_count - point_count := by linarith
   have kept_share_is_positive : 0 < 1 - point_count / feature_count := by
     rw [sub_pos, div_lt_one feature_count_is_positive]
     linarith
   have the_two_factors_cancel :
       explained * (1 - point_count / feature_count)
-          * ((unexplained + noise_variance) * (feature_count / (feature_count - point_count)))
+          * ((unexplained + noise_variance)
+              * (feature_count / (feature_count - point_count)))
         = explained * (unexplained + noise_variance) := by
-    have feature_count_is_not_zero : feature_count ≠ 0 := feature_count_is_positive.ne'
+    have feature_count_is_not_zero : feature_count ≠ 0 :=
+      feature_count_is_positive.ne'
     have beyond_is_not_zero : feature_count - point_count ≠ 0 :=
       features_beyond_points_are_positive.ne'
     field_simp
+  -- Idea: scale the two terms so that their product is `explained × the rest`,
+  -- then use that twice the geometric mean is at most the sum.
   calc 2 * Real.sqrt (explained * (unexplained + noise_variance))
       = 2 * Real.sqrt (explained * (1 - point_count / feature_count)
           * ((unexplained + noise_variance)
             * (feature_count / (feature_count - point_count)))) := by
         rw [the_two_factors_cancel]
     _ ≤ explained * (1 - point_count / feature_count)
-          + (unexplained + noise_variance) * (feature_count / (feature_count - point_count)) :=
+          + (unexplained + noise_variance)
+            * (feature_count / (feature_count - point_count)) :=
         twice_the_geometric_mean_is_at_most_the_sum
           (mul_nonneg explained_is_not_negative kept_share_is_positive.le)
           (mul_nonneg the_rest_is_positive.le
-            (div_nonneg feature_count_is_positive.le features_beyond_points_are_positive.le))
+            (div_nonneg feature_count_is_positive.le
+              features_beyond_points_are_positive.le))
     _ < _ :=
         past_the_peak_the_risk_is_above_kept_signal_plus_the_rest_over_the_kept_share
           the_rest_is_positive point_count_is_positive past_the_peak
@@ -754,43 +853,51 @@ theorem target_that_fits_in_half_the_points_is_best_learned_on_the_left_when_sig
   have point_count_is_positive : 0 < point_count := by linarith
   have the_rest_is_positive : 0 < unexplained + noise_variance := by linarith
   have feature_count_is_positive : 0 < right_feature_count := by linarith
-  have features_beyond_points_are_positive : 0 < right_feature_count - point_count := by
+  have features_beyond_points_are_positive :
+      0 < right_feature_count - point_count := by
     linarith
   -- The left model costs at most twice the noise.
   have left_is_at_most_twice_the_noise :
       GET_GAUSSIAN_FEATURES_RISK 0 noise_variance point_count left_feature_count
         ≤ 2 * noise_variance := by
     unfold GET_GAUSSIAN_FEATURES_RISK
-    have points_left_are_positive : 0 < point_count - left_feature_count - 1 := by linarith
+    have points_left_are_positive :
+        0 < point_count - left_feature_count - 1 := by linarith
     rw [div_le_iff₀ points_left_are_positive]
     nlinarith
   -- The right model costs more than twice the noise.
   have kept_share_is_positive : 0 < 1 - point_count / right_feature_count := by
     rw [sub_pos, div_lt_one feature_count_is_positive]
     linarith
-  have kept_share_is_at_most_one : 1 - point_count / right_feature_count ≤ 1 := by
-    have := div_pos point_count_is_positive feature_count_is_positive
+  have kept_share_is_at_most_one :
+      1 - point_count / right_feature_count ≤ 1 := by
+    have share_is_positive :=
+      div_pos point_count_is_positive feature_count_is_positive
     linarith
   have amplification_is_positive :
       0 < right_feature_count / (right_feature_count - point_count) :=
     div_pos feature_count_is_positive features_beyond_points_are_positive
   have the_two_cancel :
       (1 - point_count / right_feature_count)
-          * (right_feature_count / (right_feature_count - point_count)) = 1 := by
-    have feature_count_is_not_zero : right_feature_count ≠ 0 := feature_count_is_positive.ne'
+          * (right_feature_count / (right_feature_count - point_count))
+        = 1 := by
+    have feature_count_is_not_zero : right_feature_count ≠ 0 :=
+      feature_count_is_positive.ne'
     have beyond_is_not_zero : right_feature_count - point_count ≠ 0 :=
       features_beyond_points_are_positive.ne'
     field_simp
   have right_is_above :=
     past_the_peak_the_risk_is_above_kept_signal_plus_the_rest_over_the_kept_share
-      (explained := explained) the_rest_is_positive point_count_is_positive past_the_peak
+      (explained := explained) the_rest_is_positive point_count_is_positive
+      past_the_peak
   have lower_bound_is_at_least_twice_the_noise :
       2 * noise_variance
         ≤ explained * (1 - point_count / right_feature_count)
           + (unexplained + noise_variance)
             * (right_feature_count / (right_feature_count - point_count)) := by
     generalize 1 - point_count / right_feature_count = kept at *
-    generalize right_feature_count / (right_feature_count - point_count) = amplification at *
+    generalize right_feature_count / (right_feature_count - point_count)
+      = amplification at *
     have amplification_is_at_least_one : 1 ≤ amplification := by nlinarith
     by_cases rest_is_larger : explained ≤ unexplained + noise_variance
     · -- Then the bound is at least the cost of predicting zero.
@@ -805,25 +912,31 @@ theorem target_that_fits_in_half_the_points_is_best_learned_on_the_left_when_sig
         mul_le_mul_of_nonneg_left (by linarith) explained_is_not_negative
       nlinarith
     · -- Then the product of the two parts is above the square of the noise.
-      have signal_in_the_model_is_larger : unexplained + noise_variance < explained :=
+      have signal_in_the_model_is_larger :
+          unexplained + noise_variance < explained :=
         not_le.mp rest_is_larger
       have product_is_above :
-          noise_variance * noise_variance ≤ explained * (unexplained + noise_variance) := by
+          noise_variance * noise_variance
+            ≤ explained * (unexplained + noise_variance) := by
         nlinarith [mul_nonneg unexplained_is_not_negative
           (by linarith : 0 ≤ explained - noise_variance)]
       have product_of_the_two_terms :
           explained * kept * ((unexplained + noise_variance) * amplification)
             = explained * (unexplained + noise_variance) := by
         calc explained * kept * ((unexplained + noise_variance) * amplification)
-            = explained * (unexplained + noise_variance) * (kept * amplification) := by ring
-          _ = explained * (unexplained + noise_variance) := by rw [the_two_cancel, mul_one]
+            = explained * (unexplained + noise_variance)
+              * (kept * amplification) := by ring
+          _ = explained * (unexplained + noise_variance) := by
+            rw [the_two_cancel, mul_one]
       have first_term_is_not_negative : 0 ≤ explained * kept :=
         mul_nonneg explained_is_not_negative kept_share_is_positive.le
-      have second_term_is_not_negative : 0 ≤ (unexplained + noise_variance) * amplification :=
+      have second_term_is_not_negative :
+          0 ≤ (unexplained + noise_variance) * amplification :=
         mul_nonneg the_rest_is_positive.le amplification_is_positive.le
       by_contra bound_fails
       have sum_is_small := not_le.mp bound_fails
-      nlinarith [sq_nonneg (explained * kept - (unexplained + noise_variance) * amplification),
+      nlinarith [sq_nonneg (explained * kept
+          - (unexplained + noise_variance) * amplification),
         mul_pos noise_variance_is_positive noise_variance_is_positive]
   linarith
 
@@ -846,22 +959,29 @@ theorem with_equally_weak_features_no_model_on_the_left_beats_predicting_zero
       ≤ GET_GAUSSIAN_FEATURES_RISK unexplained noise_variance point_count feature_count := by
   unfold_named_pieces
   unfold GET_GAUSSIAN_FEATURES_RISK
-  have points_left_are_positive : 0 < point_count - feature_count - 1 := by linarith
+  have points_left_are_positive :
+      0 < point_count - feature_count - 1 := by linarith
   have all_feature_count_is_positive : 0 < all_feature_count := by linarith
-  have share_of_the_points_is_at_most_one : (point_count - 1) / all_feature_count ≤ 1 := by
+  have share_of_the_points_is_at_most_one :
+      (point_count - 1) / all_feature_count ≤ 1 := by
     rw [div_le_one all_feature_count_is_positive]
     exact at_least_as_many_features_as_points
+  -- Idea: with at least as many features as points less one, the signal the
+  -- model explains, times the points less one, is at most
+  -- `signal * feature_count`.
   have explained_times_points :
       signal * (feature_count / all_feature_count) * (point_count - 1)
         ≤ signal * feature_count := by
     calc signal * (feature_count / all_feature_count) * (point_count - 1)
-        = signal * feature_count * ((point_count - 1) / all_feature_count) := by ring
+        = signal * feature_count
+            * ((point_count - 1) / all_feature_count) := by ring
       _ ≤ signal * feature_count * 1 :=
           mul_le_mul_of_nonneg_left share_of_the_points_is_at_most_one
             (mul_nonneg signal_is_not_negative feature_count_is_not_negative)
       _ = signal * feature_count := by ring
   rw [le_div_iff₀ points_left_are_positive]
-  nlinarith [mul_nonneg noise_variance_is_not_negative feature_count_is_not_negative]
+  nlinarith [mul_nonneg noise_variance_is_not_negative
+    feature_count_is_not_negative]
 
 /-- **With equally weak features every feature added past the peak helps.** So
 the best model on the right is the one with all the features. -/
@@ -879,50 +999,66 @@ theorem with_equally_weak_features_every_feature_added_past_the_peak_helps
   unfold_named_pieces
   have all_feature_count_is_positive : 0 < all_feature_count := by linarith
   have closed_form : ∀ count : ℝ, point_count + 1 < count →
-      GET_GAUSSIAN_FEATURES_RISK_PAST_THE_PEAK (signal * (count / all_feature_count))
-          (signal * (1 - count / all_feature_count)) noise_variance point_count count
+      GET_GAUSSIAN_FEATURES_RISK_PAST_THE_PEAK
+          (signal * (count / all_feature_count))
+          (signal * (1 - count / all_feature_count)) noise_variance point_count
+          count
         = signal * (1 - point_count / all_feature_count) + noise_variance
-          + point_count * (signal * (1 - count / all_feature_count) + noise_variance)
+          + point_count
+            * (signal * (1 - count / all_feature_count) + noise_variance)
             / (count - point_count - 1) := by
     intro count count_is_past_the_peak
     unfold GET_GAUSSIAN_FEATURES_RISK_PAST_THE_PEAK
     have count_is_not_zero : count ≠ 0 := by linarith
     have spare_is_not_zero : count - point_count - 1 ≠ 0 := by linarith
-    have all_is_not_zero : all_feature_count ≠ 0 := all_feature_count_is_positive.ne'
+    have all_is_not_zero : all_feature_count ≠ 0 :=
+      all_feature_count_is_positive.ne'
     field_simp
     ring
+  -- Idea: in closed form the risk is a fixed part plus `point_count` times the
+  -- rest of the signal and the noise over the spare features; the rest falls
+  -- and the spare features grow, so the risk falls.
   show GET_GAUSSIAN_FEATURES_RISK_PAST_THE_PEAK
         (signal * ((feature_count + 1) / all_feature_count))
-        (signal * (1 - (feature_count + 1) / all_feature_count)) noise_variance point_count
-        (feature_count + 1)
-      < GET_GAUSSIAN_FEATURES_RISK_PAST_THE_PEAK (signal * (feature_count / all_feature_count))
-        (signal * (1 - feature_count / all_feature_count)) noise_variance point_count
-        feature_count
-  rw [closed_form (feature_count + 1) (by linarith), closed_form feature_count past_the_peak]
+        (signal * (1 - (feature_count + 1) / all_feature_count))
+        noise_variance point_count (feature_count + 1)
+      < GET_GAUSSIAN_FEATURES_RISK_PAST_THE_PEAK
+        (signal * (feature_count / all_feature_count))
+        (signal * (1 - feature_count / all_feature_count))
+        noise_variance point_count feature_count
+  rw [closed_form (feature_count + 1) (by linarith),
+    closed_form feature_count past_the_peak]
   have spare_is_positive : 0 < feature_count - point_count - 1 := by linarith
-  have next_spare_is_positive : 0 < feature_count + 1 - point_count - 1 := by linarith
+  have next_spare_is_positive :
+      0 < feature_count + 1 - point_count - 1 := by linarith
   have share_step :
       (feature_count + 1) / all_feature_count
         = feature_count / all_feature_count + 1 / all_feature_count := by ring
   have one_share_is_positive : 0 < 1 / all_feature_count :=
     one_div_pos.mpr all_feature_count_is_positive
-  have share_after_is_at_most_one : (feature_count + 1) / all_feature_count ≤ 1 := by
+  have share_after_is_at_most_one :
+      (feature_count + 1) / all_feature_count ≤ 1 := by
     rw [div_le_one all_feature_count_is_positive]
     exact not_the_last_feature
   have rest_after_is_not_negative :
-      0 ≤ signal * (1 - (feature_count + 1) / all_feature_count) + noise_variance := by
-    have := mul_nonneg signal_is_positive.le
+      0 ≤ signal * (1 - (feature_count + 1) / all_feature_count)
+        + noise_variance := by
+    have signal_left_is_not_negative := mul_nonneg signal_is_positive.le
       (by linarith : 0 ≤ 1 - (feature_count + 1) / all_feature_count)
     linarith
   have rest_falls :
       signal * (1 - (feature_count + 1) / all_feature_count) + noise_variance
-        < signal * (1 - feature_count / all_feature_count) + noise_variance := by
+        < signal * (1 - feature_count / all_feature_count)
+          + noise_variance := by
     rw [share_step]
     nlinarith [mul_pos signal_is_positive one_share_is_positive]
   have quotient_falls :
-      point_count * (signal * (1 - (feature_count + 1) / all_feature_count) + noise_variance)
+      point_count
+          * (signal * (1 - (feature_count + 1) / all_feature_count)
+            + noise_variance)
           / (feature_count + 1 - point_count - 1)
-        < point_count * (signal * (1 - feature_count / all_feature_count) + noise_variance)
+        < point_count
+          * (signal * (1 - feature_count / all_feature_count) + noise_variance)
           / (feature_count - point_count - 1) := by
     rw [div_lt_div_iff₀ next_spare_is_positive spare_is_positive]
     nlinarith [mul_lt_mul_of_pos_left rest_falls point_count_is_positive,
@@ -945,10 +1081,12 @@ theorem with_equally_weak_features_all_of_them_beat_predicting_zero_exactly_when
     risk_with_all_features < risk_of_predicting_zero
       ↔ noise_variance / (all_feature_count - point_count - 1) < signal / all_feature_count := by
   unfold_named_pieces
+  -- Idea: the risk is predicting zero, less the signal recovered, plus the
+  -- noise let in; each of the last two is `point_count` times a share.
   have split :=
     past_the_peak_the_risk_is_predicting_zero_minus_signal_recovered_plus_noise_let_in
-      (explained := signal) (unexplained := 0) (noise_variance := noise_variance)
-      point_count_is_positive past_the_peak
+      (explained := signal) (unexplained := 0)
+      (noise_variance := noise_variance) point_count_is_positive past_the_peak
   simp only [add_zero, zero_add] at split
   rw [split]
   have recovered_is_points_times_share :
@@ -956,7 +1094,8 @@ theorem with_equally_weak_features_all_of_them_beat_predicting_zero_exactly_when
         = point_count * (signal / all_feature_count) := by ring
   have let_in_is_points_times_share :
       noise_variance * (point_count / (all_feature_count - point_count - 1))
-        = point_count * (noise_variance / (all_feature_count - point_count - 1)) := by ring
+        = point_count
+            * (noise_variance / (all_feature_count - point_count - 1)) := by ring
   rw [recovered_is_points_times_share, let_in_is_points_times_share]
   constructor
   · intro all_features_win
@@ -965,7 +1104,9 @@ theorem with_equally_weak_features_all_of_them_beat_predicting_zero_exactly_when
           < point_count * (signal / all_feature_count) := by linarith
     exact lt_of_mul_lt_mul_left scaled point_count_is_positive.le
   · intro signal_per_feature_is_larger
-    have scaled := mul_lt_mul_of_pos_left signal_per_feature_is_larger point_count_is_positive
+    have scaled :=
+      mul_lt_mul_of_pos_left signal_per_feature_is_larger
+        point_count_is_positive
     linarith
 
 end GaussianFeatures
