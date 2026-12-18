@@ -17,12 +17,6 @@ example by hand. Section 7 puts them side by side as an answer to "what does one
 loop at test time buy?". Section 8 has the measured numbers. Read a theorem's plain
 words first and its Lean statement only if you want the exact hypotheses.
 
-**Where this comes from.** The author's ask in the
-[proposal of 15 Dec 2026](../../proposals/proposal-20261215.md): "create a connection with looped
-transformers: the relation between the ReLU wind tunnel run in a loop and looped transformers", then
-"wind tunnel attention, followed by looped attention". The loop itself was first met in
-[Amplification and distillation](amplification.md), where a policy takes several steps.
-
 **Prerequisites.** The wind tunnel picture (birds, fans) is in
 [The wind tunnel, in plain words](../networks/wind-tunnel-and-polarizers.md). *Slope limit*
 (the Lipschitz constant) and *squiggle* each have a picture in

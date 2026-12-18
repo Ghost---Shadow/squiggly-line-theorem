@@ -19,12 +19,6 @@ definitions and theorems. Section 4 answers the question about growth. Section 5
 the "19%". Section 6 has the measured numbers. Section 7 does it all again for two inputs,
 the egg carton, where both orders multiply. Section 8 lists what opens up next.
 
-**Where this comes from.** The author's ask in the
-[proposal of 15 Dec 2026](../../../proposals/proposal-20261215.md), "Stubbornness and
-steadfastness": formalize the two in Lean; then, does the set of the N most steadfast
-points stay the same as the model grows; and is the 19% found in the notebook an 80-20
-rule.
-
 **Prerequisites.** *Pattern*, *strength* and *kernel* each have a picture in the
 [preliminaries](../../../preliminaries.md). Standard names are given beside the book's
 words: the stubbornness order is the **spectrum** of the kernel, and the steadfastness

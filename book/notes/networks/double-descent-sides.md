@@ -17,12 +17,6 @@ general rule, the exact count at the training inputs, and a stated model in whic
 way" is a theorem. Section 6 has the measured numbers. Section 7 is the egg carton: two
 inputs.
 
-**Where this comes from.** The author's ask in the
-[proposal of 15 Dec 2026](../../proposals/proposal-20261215.md), "Is it worth going beyond the
-double descent wall?": a Lean proof which checks whether the left side of the peak is
-better than the right; and, the same day, "if the left side is better, where on it is the
-best model? Eyeballing it, about halfway to the peak. Try to formalize this too."
-
 **Prerequisites.** [Noise on the double descent curve](noise-on-double-descent.md), Sections
 2 to 4: the *influence*, the *amplification*, and the split
 `expected test error = clean error + noise variance × amplification`. The curve itself is

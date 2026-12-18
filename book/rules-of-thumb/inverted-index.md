@@ -11,11 +11,20 @@ questions. Has every page been read for rules? And has a page changed since it w
 - **Pages a rule comes from:** 141.
 - **Pages with no rule, and the reason given:** 21.
 - **Rules:** 93.
-- **Pages changed since their rules were collected:** 0.
+- **Pages changed since their rules were collected:** 7.
 
 ## Pages changed since their rules were collected
 
-None.
+Read these again, change the checklist if their rules changed, and then run
+`python scripts/rules_of_thumb.py mark-read` on them.
+
+- [When to stop training: what can be said formally](../notes/supporting/training/when-to-stop.md)
+- [Stubbornness and steadfastness: two orders, one ellipse](../notes/supporting/new-inputs/stubborn-and-steadfast.md)
+- [Looped transformers, as the wind tunnel in a loop](../notes/connections/looped-transformers.md)
+- [Test-time compute: three ways to spend more on one question](../notes/connections/test-time-compute.md)
+- [Noise on the double descent curve: three readings](../notes/networks/noise-on-double-descent.md)
+- [The two sides of the double descent peak](../notes/networks/double-descent-sides.md)
+- [Denoising a dataset with double descent](../notes/networks/denoising-with-double-descent.md)
 
 ## Page by page
 
@@ -61,7 +70,7 @@ None.
 | [The edge of stability](../notes/supporting/training/edge-of-stability.md) | **O1** Keep the learning rate times the sharpness below 2 | current |
 | [20. Weight decay and early stopping](../20-weight-decay-and-early-stopping.md) | **R1** Use weight decay or early stopping as one tool with two handles; **R2** Set the regulariser between the strength of the signal and of the noise; **T1** Ask two questions apart: has training finished, and should it stop early?; **T4** With noisy labels, do not train to the end unless far past the threshold | current |
 | [Weight decay, early stopping and spare parameters are one thing](../notes/supporting/training/weight-decay.md) | **R1** Use weight decay or early stopping as one tool with two handles | current |
-| [When to stop training: what can be said formally](../notes/supporting/training/when-to-stop.md) | **T1** Ask two questions apart: has training finished, and should it stop early?; **T2** If the noise level is known, stop when the training residual reaches it; **T3** Otherwise set data aside and stop at its lowest error; **T4** With noisy labels, do not train to the end unless far past the threshold; **T5** Trust one stopping step only when the strong patterns carry the signal | current |
+| [When to stop training: what can be said formally](../notes/supporting/training/when-to-stop.md) | **T1** Ask two questions apart: has training finished, and should it stop early?; **T2** If the noise level is known, stop when the training residual reaches it; **T3** Otherwise set data aside and stop at its lowest error; **T4** With noisy labels, do not train to the end unless far past the threshold; **T5** Trust one stopping step only when the strong patterns carry the signal | changed since read |
 | [21. Dropout, noise and other regularisers](../21-dropout-and-noise.md) | **R3** Count dropout as weight decay; **R5** Read input noise as smoothing, and know its charge; **R6** Read mixup, adversarial training and stochastic depth as charges on slope; **F4** Distil from soft labels | current |
 | [Dropout is weight decay](../notes/supporting/training/dropout.md) | **R3** Count dropout as weight decay | current |
 | [22. Batches, small steps and budgets](../22-batches-steps-and-budgets.md) | **S3** With data to spare, grow the model and the data together; **O3** Warm up, and change things in small steps; **O4** Double the batch and the learning rate together only while the rate is small | current |
@@ -119,7 +128,7 @@ None.
 | [Benign overfitting: fitting the noise without paying for it](../notes/supporting/new-inputs/benign-overfitting.md) | **S10** If you fit noisy labels exactly, have many spare features | current |
 | [45. Pruning and forgetting](../45-pruning-and-forgetting.md) | **F1** Fine-tune gently; **F2** To see what later training can disturb least, sort by strength; **F3** Prune the weights that carry no strength in the directions the labels use | current |
 | [Catastrophic forgetting: what a new task costs an old one](../notes/supporting/new-inputs/forgetting.md) | **F1** Fine-tune gently | current |
-| [Stubbornness and steadfastness: two orders, one ellipse](../notes/supporting/new-inputs/stubborn-and-steadfast.md) | **F2** To see what later training can disturb least, sort by strength | current |
+| [Stubbornness and steadfastness: two orders, one ellipse](../notes/supporting/new-inputs/stubborn-and-steadfast.md) | **F2** To see what later training can disturb least, sort by strength | changed since read |
 | [Lottery tickets: what pruning costs](../notes/supporting/new-inputs/lottery-ticket.md) | **F3** Prune the weights that carry no strength in the directions the labels use | current |
 | [46. The dimpled manifold](../46-the-dimpled-manifold.md) | **A11** Hold the slope down where robustness matters | current |
 | [The dimpled manifold, in the squiggly line picture](../notes/supporting/new-inputs/dimpled-manifold.md) | **A11** Hold the slope down where robustness matters | current |
@@ -127,8 +136,8 @@ None.
 | [49. Parity is a zigzag](../49-parity-is-a-zigzag.md) | **S9** Count the squiggles the target needs before choosing depth or width | current |
 | [The squiggly line and P versus NP](../notes/connections/p-versus-np.md) | **S9** Count the squiggles the target needs before choosing depth or width | current |
 | [Amplification and distillation](../notes/connections/amplification.md) | **F5** Distil many steps into one only when each step shrinks distances | current |
-| [Looped transformers, as the wind tunnel in a loop](../notes/connections/looped-transformers.md) | **A13** Loop a layer only when the work is one step repeated; **Q3** For a harder question, add loops or steps, not samples | current |
-| [Test-time compute: three ways to spend more on one question](../notes/connections/test-time-compute.md) | **E2** Ensemble when the members disagree, and expect only the noise to fall; **Q1** Vote only when one sample is right more than half the time; **Q2** With an exact checker, retry; **Q3** For a harder question, add loops or steps, not samples | current |
+| [Looped transformers, as the wind tunnel in a loop](../notes/connections/looped-transformers.md) | **A13** Loop a layer only when the work is one step repeated; **Q3** For a harder question, add loops or steps, not samples | changed since read |
+| [Test-time compute: three ways to spend more on one question](../notes/connections/test-time-compute.md) | **E2** Ensemble when the members disagree, and expect only the noise to fall; **Q1** Vote only when one sample is right more than half the time; **Q2** With an exact checker, retry; **Q3** For a harder question, add loops or steps, not samples | changed since read |
 | [50. The egg carton](../50-the-egg-carton.md) | **S7** Do not expect a bigger model to start with a lower loss | current |
 | [The egg carton: the squiggly line theorem for a surface](../notes/connections/egg-carton.md) | **S7** Do not expect a bigger model to start with a lower loss | current |
 | [The egg carton with no dominant term: closer, in distribution](../notes/connections/hyper-egg-carton-reach.md) | **S7** Do not expect a bigger model to start with a lower loss | current |
@@ -158,10 +167,10 @@ None.
 | [An audit of the connections](../notes/connections/README.md) | **H5** Say what kind of connection a claim is | current |
 | [61. Double descent](../61-double-descent.md) | **S1** Keep away from "as many parameters as training points"; **S4** Choose the side of the peak by how noisy the labels are; **S5** Under the peak, the best model is well short of the peak; **N1** Read a high peak as noise times an amplification, not as a broken model | current |
 | [Double descent, as the travel peak](../notes/networks/double-descent.md) | **S1** Keep away from "as many parameters as training points"; **S2** With fixed data, go well past the threshold or stay well under it; **S6** Make the fast features small | current |
-| [Noise on the double descent curve: three readings](../notes/networks/noise-on-double-descent.md) | **N1** Read a high peak as noise times an amplification, not as a broken model | current |
-| [The two sides of the double descent peak](../notes/networks/double-descent-sides.md) | **S4** Choose the side of the peak by how noisy the labels are; **S5** Under the peak, the best model is well short of the peak | current |
+| [Noise on the double descent curve: three readings](../notes/networks/noise-on-double-descent.md) | **N1** Read a high peak as noise times an amplification, not as a broken model | changed since read |
+| [The two sides of the double descent peak](../notes/networks/double-descent-sides.md) | **S4** Choose the side of the peak by how noisy the labels are; **S5** Under the peak, the best model is well short of the peak | changed since read |
 | [Double descent for the egg carton](../notes/connections/double-descent-egg-carton.md) | **S6** Make the fast features small; **H1** Write the prediction and the stop rule before the run, and report a failed one as failed | current |
-| [Denoising a dataset with double descent](../notes/networks/denoising-with-double-descent.md) | **N2** Look for wrong labels with a small model and a large one, never one at the threshold; **N3** Recheck a flagged label. Do not delete the point; **N4** Judge a sample by where its pull lands; **N5** Do not expect distillation to clean the labels | current |
+| [Denoising a dataset with double descent](../notes/networks/denoising-with-double-descent.md) | **N2** Look for wrong labels with a small model and a large one, never one at the threshold; **N3** Recheck a flagged label. Do not delete the point; **N4** Judge a sample by where its pull lands; **N5** Do not expect distillation to clean the labels | changed since read |
 
 ## Pages with no rule of thumb
 

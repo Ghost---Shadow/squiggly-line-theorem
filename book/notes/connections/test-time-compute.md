@@ -14,13 +14,6 @@ samples: averaged, voted on, checked. Each theorem has its statement in plain wo
 Lean, the idea of the proof, and an example by hand. Section 5 recalls what is proved for
 loops and steps. Section 6 puts the forms side by side. Section 7 has the measured numbers.
 
-**Where this comes from.** The author's ask in the
-[proposal of 15 Dec 2026](../../proposals/proposal-20261215.md): "take up test-time
-compute". The loops were done first, in
-[Looped transformers](looped-transformers.md) (its Section 7), and the steps in
-[Amplification and distillation](amplification.md). This page adds the samples and the
-comparison.
-
 **Prerequisites.** *Bias* and *variance* from
 [chapter 43](../../43-bias-and-variance.md). *Slope limit* and *squiggle* from the
 [preliminaries](../../preliminaries.md).

@@ -14,12 +14,6 @@ is one pattern, with an example by hand. Sections 3 to 5 are the rules: the disc
 principle, one step count for all patterns, held-out data. Section 6 is the other question,
 whether training has finished. Section 7 has the measured numbers.
 
-**Where this comes from.** The author's ask in the
-[proposal of 15 Dec 2026](../../../proposals/proposal-20261215.md), "When to stop training":
-is there any formal method of knowing when to stop training? The book's chapter on the
-subject is [chapter 20](../../../20-weight-decay-and-early-stopping.md), and the page behind
-it is [Weight decay, early stopping and spare parameters are one thing](weight-decay.md).
-
 **Prerequisites.** *Pattern* and *strength* from the
 [preliminaries](../../../preliminaries.md), and one fact from
 [Spectral bias](spectral-bias.md): a gradient step multiplies the error along a pattern of

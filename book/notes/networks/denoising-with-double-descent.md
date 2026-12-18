@@ -14,11 +14,6 @@ labels, with the scores as theorems. Section 4 is the limit: wrong label or hard
 Section 5 is what test samples and the three models add, and Section 6 is distillation.
 Section 7 is a recipe. Each measured table says how many data sets it has.
 
-**Where this comes from.** The author's asks in the
-[proposal of 15 Dec 2026](../../proposals/proposal-20261215.md#noise-and-the-double-descent-curve):
-formalize this page, separate a wrong label from a hard sample, use the at-risk test
-samples, and say when a distilled student gets the clean model.
-
 **Prerequisites.** [Double descent, as the travel peak](double-descent.md) and
 [Noise on the double descent curve](noise-on-double-descent.md). The words *travel*,
 *strength* and *pattern* are in [Preliminaries](../../preliminaries.md).
