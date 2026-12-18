@@ -3,7 +3,7 @@
 This page is written by `python scripts/find_theorem.py index --write`. Do not edit it by
 hand. `python scripts/find_theorem.py index --check` fails when it is out of date.
 
-It lists 940 theorems and 306 definitions of the Lean library.
+It lists 944 theorems and 307 definitions of the Lean library.
 
 ## How to look something up
 
@@ -134,6 +134,7 @@ its doc comment says first, and the file (under `lean/SquigglyLine/`).
 - `GET_GATED_LAYER`: A gated layer with the gate function `gate_function`, one output. `Connections/SwiGLUTrade.lean`
 - `GET_GATED_PARAMETER_COUNT`: The number of parameters of a gated layer: per unit two readouts of ... `Connections/SwiGLUTrade.lean`
 - `GET_GATED_UNIT`: One gated unit with the plain gate: the product of two readouts of ... `Connections/SwiGLU.lean`
+- `GET_GAUSSIAN_FEATURES_RISK`: The expected test error of least squares in the Gaussian-features ... `Networks/DoubleDescentSides.lean`
 - `GET_GEOMETRIC_SERIES`: The Weierstrass-type series, with every wave in it: the limit of the ... `Connections/FourierSeries.lean`
 - `GET_GEOMETRIC_WAVE_SUM`: The Weierstrass-type sum of the first `wave_count` waves: the ... `Connections/FourierSeries.lean`
 - `GET_GRAPH`: The squiggly line: the graph of the model. `Theorem/Defs.lean`
@@ -532,6 +533,10 @@ write the name.
 - `fitting_twice_is_fitting_once`: Fitting the fitted labels again changes nothing.
 - `squared_influences_at_the_training_inputs_add_up_to_the_feature_count`: At the training inputs the amplification adds up to the feature count.
 - `at_the_training_inputs_each_feature_lets_in_one_share_of_the_noise`: At the training inputs each feature lets in one share of the noise.
+- `next_feature_helps_exactly_when_its_energy_is_above_the_noise_per_point_left`: One more feature helps exactly when its energy is above the noise per point left.
+- `with_energy_falling_as_one_over_the_square_the_best_model_is_half_way`: With energy falling as one over the square, the best model is half way.
+- `label_noise_never_moves_the_best_model_to_the_right`: Label noise never moves the best model to the right.
+- `in_the_gaussian_model_noise_is_amplified_exactly_past_half_way`: In the Gaussian model the noise is amplified exactly past half way.
 
 #### [EggCartonTransformer.lean](../../lean/SquigglyLine/Networks/EggCartonTransformer.lean): The egg carton transformer: the attention score of a head that reads
 

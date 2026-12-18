@@ -56,6 +56,7 @@ to it when a word is new.
 | [The bridge between the Fourier model and the ReLU wind tunnel](notes/networks/fourier-and-relu-bridge.md) | Early access. |
 | [Double descent, as the travel peak](notes/networks/double-descent.md) | Early access. |
 | [Noise on the double descent curve: three readings](notes/networks/noise-on-double-descent.md) | Early access. |
+| [The two sides of the double descent peak](notes/networks/double-descent-sides.md) | Early access. |
 | [Denoising a dataset with double descent](notes/networks/denoising-with-double-descent.md) | Early access. |
 | [Tent waves and hinges: the two wave families with ReLUs](notes/networks/relu-tent-families.md) | Early access. |
 | [How many different features a ReLU layer has at the training points](notes/networks/relu-rank.md) | Early access. |

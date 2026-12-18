@@ -26,6 +26,15 @@ Theorems:
 * `at_the_training_inputs_each_feature_lets_in_one_share_of_the_noise`: so
   there a feature is worth adding exactly when it removes more clean error
   than `noise_variance / point_count`.
+* `GET_GAUSSIAN_FEATURES_RISK` and
+  `next_feature_helps_exactly_when_its_energy_is_above_the_noise_per_point_left`:
+  a stated model (independent Gaussian features, a classical formula taken as
+  the definition), and the rule for one more feature in it.
+* `with_energy_falling_as_one_over_the_square_the_best_model_is_half_way`: in
+  that model, with no label noise and signal energy `C / (j (j + 1))` on
+  feature `j`, one more feature helps exactly while `2 p + 3 < n`.
+* `label_noise_never_moves_the_best_model_to_the_right`.
+* `in_the_gaussian_model_noise_is_amplified_exactly_past_half_way`.
 -/
 import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 import Mathlib.LinearAlgebra.Matrix.Trace
@@ -199,5 +208,177 @@ theorem at_the_training_inputs_each_feature_lets_in_one_share_of_the_noise
   ring
 
 end AtTheTrainingInputs
+
+/-! ### A stated model: independent Gaussian features
+
+The features are independent standard Gaussian numbers, the label is a weighted
+sum of all of them plus noise, and the model fits the first `feature_count` of
+them by least squares on `point_count` points. The signal on the features left
+out is the **unexplained** energy. A classical formula (recalled: the mean of an
+inverse Wishart matrix; Belkin, Hsu and Xu 2019 use it for double descent)
+gives the expected squared error at a fresh point, including that point's own
+noise. It is taken here as the definition of the model's risk; the notebook
+checks it by simulation. -/
+
+section GaussianFeatures
+
+/-- The expected test error of least squares in the Gaussian-features model,
+for `feature_count + 1 < point_count`.
+Python: `(unexplained + noise_variance) * (n - 1) / (n - p - 1)`. -/
+noncomputable def GET_GAUSSIAN_FEATURES_RISK
+    (unexplained noise_variance point_count feature_count : ℝ) : ℝ :=
+  (unexplained + noise_variance) * (point_count - 1) / (point_count - feature_count - 1)
+
+/-- **One more feature helps exactly when its energy is above the noise per
+point left.** The next feature removes `next_energy` from the unexplained
+signal. The risk falls exactly when that energy is more than everything the
+model cannot explain now (unexplained signal plus label noise) divided by the
+points left over, `point_count - feature_count - 1`. -/
+theorem next_feature_helps_exactly_when_its_energy_is_above_the_noise_per_point_left
+    {unexplained next_energy noise_variance point_count feature_count : ℝ}
+    (room_for_one_more : 2 < point_count - feature_count)
+    (more_than_one_point : 1 < point_count) :
+    let points_left := point_count - feature_count - 1
+    let risk_now :=
+      GET_GAUSSIAN_FEATURES_RISK unexplained noise_variance point_count feature_count
+    let risk_with_one_more :=
+      GET_GAUSSIAN_FEATURES_RISK (unexplained - next_energy) noise_variance point_count
+        (feature_count + 1)
+    risk_with_one_more < risk_now ↔ (unexplained + noise_variance) / points_left < next_energy := by
+  unfold_named_pieces
+  unfold GET_GAUSSIAN_FEATURES_RISK
+  have points_left_is_positive : 0 < point_count - feature_count - 1 := by linarith
+  have one_fewer_is_positive : 0 < point_count - (feature_count + 1) - 1 := by linarith
+  have point_factor_is_positive : 0 < point_count - 1 := by linarith
+  rw [div_lt_div_iff₀ one_fewer_is_positive points_left_is_positive,
+    div_lt_iff₀ points_left_is_positive]
+  constructor
+  · intro risk_falls
+    by_contra energy_is_too_small
+    have energy_bound :
+        next_energy * (point_count - feature_count - 1) ≤ unexplained + noise_variance := by
+      linarith [not_lt.mp energy_is_too_small]
+    nlinarith [mul_le_mul_of_nonneg_left energy_bound point_factor_is_positive.le]
+  · intro energy_is_enough
+    nlinarith [mul_lt_mul_of_pos_left energy_is_enough point_factor_is_positive]
+
+/-- **With energy falling as one over the square, the best model is half way.**
+No label noise, and the unexplained energy after `count` features is
+`signal_scale / (count + 1)`, so feature `j` carries `signal_scale / (j (j + 1))`.
+Then one more feature helps exactly while `2 * feature_count + 3 < point_count`:
+the risk falls until the model has about half as many features as points, and
+rises after. -/
+theorem with_energy_falling_as_one_over_the_square_the_best_model_is_half_way
+    {signal_scale point_count feature_count : ℝ}
+    (signal_scale_is_positive : 0 < signal_scale)
+    (feature_count_is_not_negative : 0 ≤ feature_count)
+    (room_for_one_more : 2 < point_count - feature_count)
+    (more_than_one_point : 1 < point_count) :
+    let unexplained_after : ℝ → ℝ := fun count => signal_scale / (count + 1)
+    let risk_now :=
+      GET_GAUSSIAN_FEATURES_RISK (unexplained_after feature_count) 0 point_count feature_count
+    let risk_with_one_more :=
+      GET_GAUSSIAN_FEATURES_RISK (unexplained_after (feature_count + 1)) 0 point_count
+        (feature_count + 1)
+    risk_with_one_more < risk_now ↔ 2 * feature_count + 3 < point_count := by
+  unfold_named_pieces
+  show GET_GAUSSIAN_FEATURES_RISK (signal_scale / (feature_count + 1 + 1)) 0 point_count
+        (feature_count + 1)
+      < GET_GAUSSIAN_FEATURES_RISK (signal_scale / (feature_count + 1)) 0 point_count
+        feature_count ↔ _
+  have count_plus_one_is_positive : 0 < feature_count + 1 := by linarith
+  have count_plus_two_is_positive : 0 < feature_count + 1 + 1 := by linarith
+  have points_left_is_positive : 0 < point_count - feature_count - 1 := by linarith
+  have next_energy_is_the_difference :
+      signal_scale / (feature_count + 1 + 1)
+        = signal_scale / (feature_count + 1)
+          - signal_scale / ((feature_count + 1) * (feature_count + 1 + 1)) := by
+    field_simp
+    ring
+  have rule_for_one_more :
+      GET_GAUSSIAN_FEATURES_RISK
+          (signal_scale / (feature_count + 1)
+            - signal_scale / ((feature_count + 1) * (feature_count + 1 + 1)))
+          0 point_count (feature_count + 1)
+        < GET_GAUSSIAN_FEATURES_RISK (signal_scale / (feature_count + 1)) 0 point_count
+          feature_count
+      ↔ (signal_scale / (feature_count + 1) + 0) / (point_count - feature_count - 1)
+        < signal_scale / ((feature_count + 1) * (feature_count + 1 + 1)) :=
+    next_feature_helps_exactly_when_its_energy_is_above_the_noise_per_point_left
+      room_for_one_more more_than_one_point
+  have energy_beats_noise_exactly_when_points_left_exceed_the_count :
+      (signal_scale / (feature_count + 1) + 0) / (point_count - feature_count - 1)
+          < signal_scale / ((feature_count + 1) * (feature_count + 1 + 1))
+        ↔ feature_count + 1 + 1 < point_count - feature_count - 1 := by
+    rw [add_zero, div_div,
+      div_lt_div_iff₀ (mul_pos count_plus_one_is_positive points_left_is_positive)
+        (mul_pos count_plus_one_is_positive count_plus_two_is_positive)]
+    constructor
+    · intro scaled
+      by_contra too_few_points_left
+      have products :=
+        mul_le_mul_of_nonneg_left
+          (mul_le_mul_of_nonneg_left (not_lt.mp too_few_points_left)
+            count_plus_one_is_positive.le)
+          signal_scale_is_positive.le
+      linarith
+    · intro enough_points_left
+      exact mul_lt_mul_of_pos_left
+        (mul_lt_mul_of_pos_left enough_points_left count_plus_one_is_positive)
+        signal_scale_is_positive
+  rw [next_energy_is_the_difference, rule_for_one_more,
+    energy_beats_noise_exactly_when_points_left_exceed_the_count]
+  constructor <;> intro given <;> linarith
+
+/-- **Label noise never moves the best model to the right.** If one more
+feature helps when the labels are noisy, it also helps when they are clean. -/
+theorem label_noise_never_moves_the_best_model_to_the_right
+    {unexplained next_energy noise_variance point_count feature_count : ℝ}
+    (room_for_one_more : 2 < point_count - feature_count)
+    (more_than_one_point : 1 < point_count)
+    (noise_variance_is_not_negative : 0 ≤ noise_variance)
+    (helps_with_noise :
+      GET_GAUSSIAN_FEATURES_RISK (unexplained - next_energy) noise_variance point_count
+          (feature_count + 1)
+        < GET_GAUSSIAN_FEATURES_RISK unexplained noise_variance point_count feature_count) :
+    GET_GAUSSIAN_FEATURES_RISK (unexplained - next_energy) 0 point_count (feature_count + 1)
+      < GET_GAUSSIAN_FEATURES_RISK unexplained 0 point_count feature_count := by
+  have points_left_is_positive : 0 < point_count - feature_count - 1 := by linarith
+  have rule_with_noise :
+      GET_GAUSSIAN_FEATURES_RISK (unexplained - next_energy) noise_variance point_count
+          (feature_count + 1)
+        < GET_GAUSSIAN_FEATURES_RISK unexplained noise_variance point_count feature_count
+      ↔ (unexplained + noise_variance) / (point_count - feature_count - 1) < next_energy :=
+    next_feature_helps_exactly_when_its_energy_is_above_the_noise_per_point_left
+      room_for_one_more more_than_one_point
+  have rule_without_noise :
+      GET_GAUSSIAN_FEATURES_RISK (unexplained - next_energy) 0 point_count (feature_count + 1)
+        < GET_GAUSSIAN_FEATURES_RISK unexplained 0 point_count feature_count
+      ↔ (unexplained + 0) / (point_count - feature_count - 1) < next_energy :=
+    next_feature_helps_exactly_when_its_energy_is_above_the_noise_per_point_left
+      room_for_one_more more_than_one_point
+  rw [rule_without_noise]
+  have less_to_beat :
+      (unexplained + 0) / (point_count - feature_count - 1)
+        ≤ (unexplained + noise_variance) / (point_count - feature_count - 1) := by
+    apply div_le_div_of_nonneg_right _ points_left_is_positive.le
+    linarith
+  exact lt_of_le_of_lt less_to_beat (rule_with_noise.mp helps_with_noise)
+
+/-- **In the Gaussian model the noise is amplified exactly past half way.** The
+risk is the total noise times `1 + amplification`, with amplification
+`feature_count / (point_count - feature_count - 1)`. It is above 1 exactly when
+the model has more than half as many features as points (less one). -/
+theorem in_the_gaussian_model_noise_is_amplified_exactly_past_half_way
+    {point_count feature_count : ℝ}
+    (room_for_the_fit : 1 < point_count - feature_count) :
+    let amplification := feature_count / (point_count - feature_count - 1)
+    1 < amplification ↔ point_count - 1 < 2 * feature_count := by
+  unfold_named_pieces
+  have points_left_is_positive : 0 < point_count - feature_count - 1 := by linarith
+  rw [lt_div_iff₀ points_left_is_positive]
+  constructor <;> intro given <;> linarith
+
+end GaussianFeatures
 
 end SquigglyLine

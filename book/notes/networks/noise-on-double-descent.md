@@ -21,6 +21,7 @@ you want the exact hypotheses.
 curve": formalize the three readings marked on the graph below. The curve itself, without the
 noise, is [Double descent, as the travel peak](double-descent.md). Finding *which* labels
 are noisy is the draft [Denoising a dataset with double descent](denoising-with-double-descent.md).
+Which side of the peak is better is [The two sides of the double descent peak](double-descent-sides.md).
 
 **Prerequisites.** *Strength*, *travel* and *kernel* each have a picture in
 [Preliminaries](../../preliminaries.md). The double-descent note's Theorem 1 (the weakest

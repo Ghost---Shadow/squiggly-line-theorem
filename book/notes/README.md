@@ -38,6 +38,7 @@ lists them in that order.
 - [The bridge between the Fourier model and the ReLU wind tunnel](networks/fourier-and-relu-bridge.md)
 - [Double descent, as the travel peak](networks/double-descent.md)
 - [Noise on the double descent curve: three readings](networks/noise-on-double-descent.md)
+- [The two sides of the double descent peak](networks/double-descent-sides.md)
 - [Denoising a dataset with double descent](networks/denoising-with-double-descent.md)
 - [Tent waves and hinges: the two wave families with ReLUs](networks/relu-tent-families.md)
 - [How many different features a ReLU layer has at the training points](networks/relu-rank.md)

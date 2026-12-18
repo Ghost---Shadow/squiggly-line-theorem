@@ -21,6 +21,8 @@ the exact hypotheses.
 
 **Noise.** What the height of the peak, the gap to the noise-free curve and the second descent say
 about label noise is [Noise on the double descent curve: three readings](noise-on-double-descent.md).
+Which side of the peak is the better one, and where the best model on the left is, is
+[The two sides of the double descent peak](double-descent-sides.md).
 
 **Cleaning data.** What the peak says about noisy labels, and how to find them, is in the draft
 [Denoising a dataset with double descent](denoising-with-double-descent.md).

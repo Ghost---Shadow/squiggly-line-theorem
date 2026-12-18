@@ -43,6 +43,7 @@ AFTER_CHAPTER = {
     9: ["networks/fourier-parameters.md", "networks/travel-loss.md"],
     10: ["networks/chain-of-markov-chains.md", "networks/fourier-and-relu-bridge.md",
          "networks/double-descent.md", "networks/noise-on-double-descent.md",
+         "networks/double-descent-sides.md",
          "networks/denoising-with-double-descent.md", "networks/relu-tent-families.md",
          "networks/relu-rank.md"],
     11: ["networks/kernel-trick.md", "networks/fourier-lift.md", "networks/radial-basis.md",

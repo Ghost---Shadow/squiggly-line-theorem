@@ -43,7 +43,7 @@ chapter lacks any of the four is also an item.
 <!-- burndown:start -->
 ![Burn-down chart: items still to do against the date, with the straight line to zero](book/notes/burndown.svg)
 
-**ETA 2027-02-22.** 380.0 items are left. The pace so far is 40 items per working day (280 items ticked on 7 working days), and the project is worked on 1 day a week, so that is 9.5 more working days. That is a short history, and the items are not of equal size, so treat it as a guess, not a promise. 6 more items were ticked in overtime, outside the working day. They lower the items left and are not counted in the pace. As of 2026-12-18. The blue line is read from git (every commit that changed this list); the dashed line is the straight line to zero at that pace. When items are added to the list the blue line goes up; such a step is not counted in the pace.
+**ETA 2027-02-22.** 377.0 items are left. The pace so far is 40 items per working day (280 items ticked on 7 working days), and the project is worked on 1 day a week, so that is 9.4 more working days. That is a short history, and the items are not of equal size, so treat it as a guess, not a promise. 6 more items were ticked in overtime, outside the working day. They lower the items left and are not counted in the pace. As of 2026-12-18. The blue line is read from git (every commit that changed this list); the dashed line is the straight line to zero at that pace. When items are added to the list the blue line goes up; such a step is not counted in the pace.
 <!-- burndown:end -->
 
 ## First priority since 2 Dec 2026: the egg carton model
@@ -117,10 +117,11 @@ claim turns out false in general ends as a conditional statement with a countere
 
 ### Is it worth going beyond the double descent wall?
 
-- [ ] Plain English: the test error on the two sides of the peak, and the condition on signal and noise under which the best model is on the left (recalled: Hastie, Montanari, Rosset and Tibshirani 2019, to be checked against the source)
-- [ ] Lean: that condition for a stated model, both directions, and an example on each side (the repository's own table without noise has the `1/k` waves better on the right)
-- [ ] Lean: where the best model on the left is, and when that is half way to the peak
-- [ ] Notebook: the condition and the place of the best model against the fits, prediction first
+- [x] Plain English: the two sides of the peak as two straight lines in the noise variance, and where the best model on the left is (`book/notes/networks/double-descent-sides.md`, 18 Dec; the stated model is Gaussian features with the classical formula, recalled, which Belkin, Hsu and Xu 2019 use)
+- [x] Lean: the left model is better exactly when the noise variance is past one crossing level, both directions, and the case with no crossing (`DoubleDescentSides.lean`); the examples on each side are by hand on the page, with measured numbers
+- [x] Lean: the best left model balances clean gain against noise let in; one share of the noise per feature at the training inputs (the trace of the fitted-label matrix); in the Gaussian model one more feature helps exactly while `2p + 3 < n` when the energy falls as one over the square, and noise moves the best model left
+- [x] Notebook: `double_descent_sides.ipynb` (of 8 predictions 7 held). For the waves the best left model is at about a third of the way, not half (7, 13, 25 features for 20, 40, 80 points). Failed: for the `1/k` waves the right side wins in 55% of 300 draws at noise 0.2, not over 60%
+- [ ] The two sides, still open: why the waves put the best left model at a third when the Gaussian model says half (the target's energy does fall as one over the square); the right side of the peak in the Gaussian model; the Lean restyled (step 4) and a section in chapter 10 (step 5)
 - [ ] The same for the egg carton (two inputs), after one input is done
 
 ### Stubbornness and steadfastness

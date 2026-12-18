@@ -372,6 +372,7 @@ SquigglyLine.ideal_denoiser_blends_two_equally_far_examples: Classical.choice, Q
 SquigglyLine.ideal_denoiser_equals_weighted_mean_of_examples: Classical.choice, Quot.sound, propext
 SquigglyLine.ideal_denoiser_is_the_best_guess: Classical.choice, Quot.sound, propext
 SquigglyLine.ideal_denoiser_stays_inside_the_examples: Classical.choice, Quot.sound, propext
+SquigglyLine.in_the_gaussian_model_noise_is_amplified_exactly_past_half_way: Classical.choice, Quot.sound, propext
 SquigglyLine.input_is_at_most_exponential_sum_bound: Classical.choice, Quot.sound, propext
 SquigglyLine.input_noise_is_a_charge_on_slope: Classical.choice, Quot.sound, propext
 SquigglyLine.input_noise_is_heat_plus_a_charge_for_a_curve_with_a_slope_limit: Classical.choice, Quot.sound, propext
@@ -383,6 +384,7 @@ SquigglyLine.kernel_is_symmetric: Classical.choice, Quot.sound, propext
 SquigglyLine.kernel_of_predictor_in_coordinates: Classical.choice, Quot.sound, propext
 SquigglyLine.kernel_trick: Classical.choice, Quot.sound, propext
 SquigglyLine.keys_at_one_position_merge_into_one: Classical.choice, Quot.sound, propext
+SquigglyLine.label_noise_never_moves_the_best_model_to_the_right: Classical.choice, Quot.sound, propext
 SquigglyLine.labels_are_read_off_the_places: Classical.choice, Quot.sound, propext
 SquigglyLine.larger_rate_leaves_a_smaller_share: Classical.choice, Quot.sound, propext
 SquigglyLine.larger_score_has_larger_share: Classical.choice, Quot.sound, propext
@@ -483,6 +485,7 @@ SquigglyLine.nearly_same_kernel_gives_nearly_same_correction: Classical.choice, 
 SquigglyLine.nearly_same_kernel_gives_nearly_same_fitted_curve: Classical.choice, Quot.sound, propext
 SquigglyLine.network_slope_is_at_most_product_of_layer_slopes: Classical.choice, Quot.sound, propext
 SquigglyLine.network_with_no_kink_inside_is_a_straight_line: Classical.choice, Quot.sound, propext
+SquigglyLine.next_feature_helps_exactly_when_its_energy_is_above_the_noise_per_point_left: Classical.choice, Quot.sound, propext
 SquigglyLine.no_barrier: Classical.choice, Quot.sound, propext
 SquigglyLine.no_code_beats_the_entropy: Classical.choice, Quot.sound, propext
 SquigglyLine.no_finite_score_is_best_for_label_yes: Classical.choice, Quot.sound, propext
@@ -937,6 +940,7 @@ SquigglyLine.weighted_squared_distance_splits_at_the_mean: Classical.choice, Quo
 SquigglyLine.weighted_squared_distance_to_a_centre_expanded: Classical.choice, Quot.sound, propext
 SquigglyLine.window_moves_with_the_shift: Classical.choice, Quot.sound, propext
 SquigglyLine.winning_ticket: Classical.choice, Quot.sound, propext
+SquigglyLine.with_energy_falling_as_one_over_the_square_the_best_model_is_half_way: Classical.choice, Quot.sound, propext
 SquigglyLine.with_no_more_amplification_on_the_right_the_noise_never_makes_the_left_better: Classical.choice, Quot.sound, propext
 SquigglyLine.worst_nudge_costs_at_most_size_times_summed_weights: Classical.choice, Quot.sound, propext
 SquigglyLine.worst_nudge_costs_exactly_that: Classical.choice, Quot.sound, propext
