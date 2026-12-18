@@ -232,6 +232,8 @@ SquigglyLine.egg_carton_base_is_measurable: Classical.choice, Quot.sound, propex
 SquigglyLine.egg_carton_has_the_same_output_distribution_at_every_input: Classical.choice, Quot.sound, propext
 SquigglyLine.egg_carton_output_is_the_base_at_uniform_phases: Classical.choice, Quot.sound, propext
 SquigglyLine.egg_carton_pays_the_slope_tax: Classical.choice, Quot.sound, propext
+SquigglyLine.egg_carton_point_steadier_in_both_coordinates_is_steadier: Classical.choice, Quot.sound, propext
+SquigglyLine.egg_carton_sine_and_cosine_products_make_every_point_equally_steadfast: Classical.choice, Quot.sound, propext
 SquigglyLine.enough_tries_make_failure_as_rare_as_wanted: Classical.choice, Quot.sound, propext
 SquigglyLine.ensemble_error_is_at_most_average_member_error: Classical.choice, Quot.sound, propext
 SquigglyLine.equal_marginals_give_equal_expected_loss: Classical.choice, Quot.sound, propext
@@ -404,6 +406,7 @@ SquigglyLine.inverses_of_nearly_equal_kernels_differ_by_gap_over_floors: Classic
 SquigglyLine.irrational_steps_come_near_every_point_in_bounded_time: Classical.choice, Quot.sound, propext
 SquigglyLine.kernel_is_symmetric: Classical.choice, Quot.sound, propext
 SquigglyLine.kernel_of_predictor_in_coordinates: Classical.choice, Quot.sound, propext
+SquigglyLine.kernel_of_the_egg_carton_is_the_product_of_the_two_kernels: Classical.choice, Quot.sound, propext
 SquigglyLine.kernel_trick: Classical.choice, Quot.sound, propext
 SquigglyLine.keys_at_one_position_merge_into_one: Classical.choice, Quot.sound, propext
 SquigglyLine.label_noise_never_moves_the_best_model_to_the_right: Classical.choice, Quot.sound, propext
@@ -626,6 +629,7 @@ SquigglyLine.product_is_no_steeper_than_twice_the_box_size_on_a_box: Classical.c
 SquigglyLine.product_of_bounded_numbers_changes_by_at_most_the_sum_of_the_changes: Classical.choice, Quot.sound, propext
 SquigglyLine.product_of_sines: Classical.choice, Quot.sound, propext
 SquigglyLine.product_of_sines_changes_by_at_most_the_angle_changes: Classical.choice, Quot.sound, propext
+SquigglyLine.product_of_two_eigen_patterns_is_an_eigen_pattern_of_the_egg_carton: Classical.choice, Quot.sound, propext
 SquigglyLine.product_slope_in_one_factor_can_reach_the_box_size: Classical.choice, Quot.sound, propext
 SquigglyLine.product_slope_in_one_factor_is_at_most_the_box_size: Classical.choice, Quot.sound, propext
 SquigglyLine.proportional_cost_does_not_shrink: Classical.choice, Quot.sound, propext
@@ -841,6 +845,7 @@ SquigglyLine.squiggly_line_theorem_general: Classical.choice, Quot.sound, propex
 SquigglyLine.stable_exactly_below_two_over_strength: Classical.choice, Quot.sound, propext
 SquigglyLine.start_and_its_mirror_average_to_zero_start_plus_start: Classical.choice, Quot.sound, propext
 SquigglyLine.start_and_its_mirror_travel_no_less_on_average_than_the_zero_start: Classical.choice, Quot.sound, propext
+SquigglyLine.steadfastness_of_an_egg_carton_point_is_the_product_of_its_two_coordinates: Classical.choice, Quot.sound, propext
 SquigglyLine.step_at_right_angles_lengthens_the_weights: Classical.choice, Quot.sound, propext
 SquigglyLine.step_chosen_on_held_out_data_is_within_twice_the_estimate_error_of_the_best_step: Classical.choice, Quot.sound, propext
 SquigglyLine.step_network_makes_at_most_one_squiggle_per_unit: Classical.choice, Quot.sound, propext
@@ -854,6 +859,7 @@ SquigglyLine.stopping_when_the_residual_reaches_the_noise_level_costs_at_most_tw
 SquigglyLine.stored_outputs_stay_right_when_tokens_are_added: Classical.choice, Quot.sound, propext
 SquigglyLine.straight_through_backward_has_the_stand_in_slope: Classical.choice, Quot.sound, propext
 SquigglyLine.straight_through_forward_is_the_hard_step: Classical.choice, Quot.sound, propext
+SquigglyLine.strength_of_a_product_pattern_on_the_egg_carton_is_the_product_of_the_two_strengths: Classical.choice, Quot.sound, propext
 SquigglyLine.strength_of_an_eigen_pattern_is_its_eigenvalue: Classical.choice, Quot.sound, propext
 SquigglyLine.strength_times_travel_squared_does_not_change: Classical.choice, Quot.sound, propext
 SquigglyLine.strengths_add: Classical.choice, Quot.sound, propext
@@ -909,6 +915,8 @@ SquigglyLine.tent_layers_zigzag_on_the_grid: Classical.choice, Quot.sound, prope
 SquigglyLine.tent_loop_outgrows_any_squiggles_per_parameter: propext
 SquigglyLine.tent_loop_zigzags_on_the_grid: Classical.choice, Quot.sound, propext
 SquigglyLine.tent_rises_left_of_the_fold: Classical.choice, Quot.sound, propext
+SquigglyLine.tent_wave_egg_carton_products_add_to_between_a_quarter_and_one: Classical.choice, Quot.sound, propext
+SquigglyLine.tent_wave_pair_adds_to_between_a_half_and_one: Classical.choice, Quot.sound, propext
 SquigglyLine.tent_zigzag_makes_two_to_the_layers_squiggles: Classical.choice, Quot.sound, propext
 SquigglyLine.the_root_gate_remembers_exactly_the_threshold: Classical.choice, Quot.sound, propext
 SquigglyLine.the_shortfall_of_the_root_gate_is_between_two_log_bounds: Classical.choice, Quot.sound, propext

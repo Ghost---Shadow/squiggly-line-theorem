@@ -34,6 +34,10 @@ Theorems:
 * `doubling_the_features_leaves_a_correlation_of_one_over_root_two`: when the
   limits tie, the order is decided by the fluctuations, and half of those are
   new after each doubling.
+* `product_of_two_eigen_patterns_is_an_eigen_pattern_of_the_egg_carton` and
+  `steadfastness_of_an_egg_carton_point_is_the_product_of_its_two_coordinates`:
+  with two inputs and product features, strengths multiply and so do the
+  points' numbers.
 -/
 import Mathlib.Analysis.InnerProductSpace.Adjoint
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
@@ -328,5 +332,263 @@ theorem doubling_the_features_leaves_a_correlation_of_one_over_root_two
   field_simp
 
 end Doubling
+
+/-! ### The egg carton: two inputs, and features that are products -/
+
+section EggCarton
+
+variable {PointsAcross PointsUp FeaturesAcross FeaturesUp : Type*}
+  [Fintype FeaturesAcross] [Fintype FeaturesUp]
+
+/-- The features of the egg carton: one feature for each pair of a feature
+across and a feature up, and its value at the point `(across, up)` is the
+product of the two. Python: `np.kron(A_across, A_up)`. -/
+def MAKE_EGG_CARTON_FEATURES
+    (across : Matrix PointsAcross FeaturesAcross ℝ)
+    (up : Matrix PointsUp FeaturesUp ℝ) :
+    Matrix (PointsAcross × PointsUp) (FeaturesAcross × FeaturesUp) ℝ :=
+  Matrix.of (fun point feature => across point.1 feature.1 * up point.2 feature.2)
+
+/-- One entry of the kernel `K = A @ A.T`: how alike two points look to the
+model. Python: `A[i] @ A[j]`. -/
+def GET_KERNEL_ENTRY
+    {Points Features : Type*} [Fintype Features]
+    (feature_matrix : Matrix Points Features ℝ) (first second : Points) : ℝ :=
+  ∑ feature, feature_matrix first feature * feature_matrix second feature
+
+/-- **The kernel of the egg carton is the product of the two kernels.** How
+alike two points of the plane look is how alike their positions across look,
+times how alike their positions up look.
+Python: `np.kron(A, B) @ np.kron(A, B).T == np.kron(A @ A.T, B @ B.T)`. -/
+theorem kernel_of_the_egg_carton_is_the_product_of_the_two_kernels
+    (across : Matrix PointsAcross FeaturesAcross ℝ)
+    (up : Matrix PointsUp FeaturesUp ℝ)
+    (first second : PointsAcross × PointsUp) :
+    GET_KERNEL_ENTRY (MAKE_EGG_CARTON_FEATURES across up) first second
+      = GET_KERNEL_ENTRY across first.1 second.1 * GET_KERNEL_ENTRY up first.2 second.2 := by
+  unfold GET_KERNEL_ENTRY MAKE_EGG_CARTON_FEATURES
+  rw [Fintype.sum_prod_type, Finset.sum_mul_sum]
+  refine Finset.sum_congr rfl (fun feature_across _ =>
+    Finset.sum_congr rfl (fun feature_up _ => ?_))
+  simp only [Matrix.of_apply]
+  ring
+
+/-- **The steadfastness of an egg carton point is the product of its two
+coordinates' numbers.** `K[i, i]` of the point `(across, up)` is `K[i, i]` of
+its position across times `K[i, i]` of its position up. -/
+theorem steadfastness_of_an_egg_carton_point_is_the_product_of_its_two_coordinates
+    (across : Matrix PointsAcross FeaturesAcross ℝ)
+    (up : Matrix PointsUp FeaturesUp ℝ)
+    (point : PointsAcross × PointsUp) :
+    GET_POINT_STEADFASTNESS (MAKE_EGG_CARTON_FEATURES across up) point
+      = GET_POINT_STEADFASTNESS across point.1 * GET_POINT_STEADFASTNESS up point.2 := by
+  unfold GET_POINT_STEADFASTNESS MAKE_EGG_CARTON_FEATURES
+  rw [Fintype.sum_prod_type, Finset.sum_mul_sum]
+  refine Finset.sum_congr rfl (fun feature_across _ =>
+    Finset.sum_congr rfl (fun feature_up _ => ?_))
+  simp only [Matrix.of_apply]
+  ring
+
+/-- **An egg carton point that is steadier in both coordinates is steadier.**
+If the first point's position across is at least as steadfast as the second's,
+and its position up too, then the first point is at least as steadfast. -/
+theorem egg_carton_point_steadier_in_both_coordinates_is_steadier
+    (across : Matrix PointsAcross FeaturesAcross ℝ)
+    (up : Matrix PointsUp FeaturesUp ℝ)
+    (first second : PointsAcross × PointsUp)
+    (steadier_across :
+      GET_POINT_STEADFASTNESS across first.1 ≤ GET_POINT_STEADFASTNESS across second.1)
+    (steadier_up :
+      GET_POINT_STEADFASTNESS up first.2 ≤ GET_POINT_STEADFASTNESS up second.2) :
+    GET_POINT_STEADFASTNESS (MAKE_EGG_CARTON_FEATURES across up) first
+      ≤ GET_POINT_STEADFASTNESS (MAKE_EGG_CARTON_FEATURES across up) second := by
+  rw [steadfastness_of_an_egg_carton_point_is_the_product_of_its_two_coordinates,
+    steadfastness_of_an_egg_carton_point_is_the_product_of_its_two_coordinates]
+  have up_is_not_negative : 0 ≤ GET_POINT_STEADFASTNESS up first.2 :=
+    Finset.sum_nonneg (fun feature _ => sq_nonneg _)
+  have across_is_not_negative : 0 ≤ GET_POINT_STEADFASTNESS across second.1 :=
+    Finset.sum_nonneg (fun feature _ => sq_nonneg _)
+  exact mul_le_mul steadier_across steadier_up up_is_not_negative across_is_not_negative
+
+/-- **The product of two eigen-patterns is an eigen-pattern of the egg carton,
+and the strengths multiply.** Take an eigen-pattern of the kernel across, with
+its strength (eigenvalue), and one of the kernel up. On the grid of all pairs
+of positions, the pattern "one times the other" is an eigen-pattern of the egg
+carton's kernel, and its strength is the product of the two strengths.
+Python: `np.kron(K1, K2) @ np.kron(u, v) == lam * mu * np.kron(u, v)`. -/
+theorem product_of_two_eigen_patterns_is_an_eigen_pattern_of_the_egg_carton
+    [Fintype PointsAcross] [Fintype PointsUp]
+    (across : Matrix PointsAcross FeaturesAcross ℝ)
+    (up : Matrix PointsUp FeaturesUp ℝ)
+    (pattern_across : PointsAcross → ℝ)
+    (pattern_up : PointsUp → ℝ)
+    (strength_across strength_up : ℝ)
+    (is_an_eigen_pattern_across : ∀ point,
+      ∑ other, GET_KERNEL_ENTRY across point other * pattern_across other
+        = strength_across * pattern_across point)
+    (is_an_eigen_pattern_up : ∀ point,
+      ∑ other, GET_KERNEL_ENTRY up point other * pattern_up other
+        = strength_up * pattern_up point) :
+    let product_pattern : PointsAcross × PointsUp → ℝ :=
+      fun point => pattern_across point.1 * pattern_up point.2
+    let egg_carton := MAKE_EGG_CARTON_FEATURES across up
+    ∀ point,
+      ∑ other, GET_KERNEL_ENTRY egg_carton point other * product_pattern other
+        = strength_across * strength_up * product_pattern point := by
+  unfold_named_pieces
+  intro point
+  simp only [kernel_of_the_egg_carton_is_the_product_of_the_two_kernels]
+  rw [Fintype.sum_prod_type]
+  -- The double sum splits into the sum across times the sum up.
+  have splits :
+      ∑ other_across, ∑ other_up,
+          GET_KERNEL_ENTRY across point.1 other_across * GET_KERNEL_ENTRY up point.2 other_up
+            * (pattern_across other_across * pattern_up other_up)
+        = (∑ other_across, GET_KERNEL_ENTRY across point.1 other_across
+              * pattern_across other_across)
+          * (∑ other_up, GET_KERNEL_ENTRY up point.2 other_up * pattern_up other_up) := by
+    rw [Finset.sum_mul_sum]
+    refine Finset.sum_congr rfl (fun other_across _ =>
+      Finset.sum_congr rfl (fun other_up _ => ?_))
+    ring
+  rw [splits, is_an_eigen_pattern_across point.1, is_an_eigen_pattern_up point.2]
+  ring
+
+/-- **The strength of a product pattern on the egg carton is the product of
+the two strengths.** For any pattern across and any pattern up, eigen-pattern
+or not. Python:
+`np.sum((np.kron(A, B).T @ np.kron(u, v)) ** 2) == np.sum((A.T @ u) ** 2) * np.sum((B.T @ v) ** 2)`. -/
+theorem strength_of_a_product_pattern_on_the_egg_carton_is_the_product_of_the_two_strengths
+    [Fintype PointsAcross] [Fintype PointsUp]
+    (across : Matrix PointsAcross FeaturesAcross ℝ)
+    (up : Matrix PointsUp FeaturesUp ℝ)
+    (pattern_across : PointsAcross → ℝ)
+    (pattern_up : PointsUp → ℝ) :
+    let strength_across := ∑ feature, Matrix.vecMul pattern_across across feature ^ 2
+    let strength_up := ∑ feature, Matrix.vecMul pattern_up up feature ^ 2
+    let product_pattern : PointsAcross × PointsUp → ℝ :=
+      fun point => pattern_across point.1 * pattern_up point.2
+    let strength :=
+      ∑ feature,
+        Matrix.vecMul product_pattern (MAKE_EGG_CARTON_FEATURES across up) feature ^ 2
+    strength = strength_across * strength_up := by
+  unfold_named_pieces
+  have pulled_back_is_a_product (feature : FeaturesAcross × FeaturesUp) :
+      Matrix.vecMul (fun point : PointsAcross × PointsUp =>
+          pattern_across point.1 * pattern_up point.2)
+          (MAKE_EGG_CARTON_FEATURES across up) feature
+        = Matrix.vecMul pattern_across across feature.1
+          * Matrix.vecMul pattern_up up feature.2 := by
+    unfold Matrix.vecMul dotProduct MAKE_EGG_CARTON_FEATURES
+    rw [Fintype.sum_prod_type, Finset.sum_mul_sum]
+    refine Finset.sum_congr rfl (fun point_across _ =>
+      Finset.sum_congr rfl (fun point_up _ => ?_))
+    simp only [Matrix.of_apply]
+    ring
+  simp only [pulled_back_is_a_product]
+  rw [Fintype.sum_prod_type, Finset.sum_mul_sum]
+  refine Finset.sum_congr rfl (fun feature_across _ =>
+    Finset.sum_congr rfl (fun feature_up _ => ?_))
+  ring
+
+/-- **Sine and cosine products make every point of the egg carton equally
+steadfast.** Keep any set of frequency pairs, and for each pair the four
+products of a cosine or sine across with a cosine or sine up. The sum of the
+squared features is the number of pairs, at every point of the plane. -/
+theorem egg_carton_sine_and_cosine_products_make_every_point_equally_steadfast
+    (frequency_pairs : Finset (ℝ × ℝ))
+    (across up : ℝ) :
+    ∑ pair ∈ frequency_pairs,
+        ((Real.cos (pair.1 * across) * Real.cos (pair.2 * up)) ^ 2
+          + (Real.cos (pair.1 * across) * Real.sin (pair.2 * up)) ^ 2
+          + (Real.sin (pair.1 * across) * Real.cos (pair.2 * up)) ^ 2
+          + (Real.sin (pair.1 * across) * Real.sin (pair.2 * up)) ^ 2)
+      = frequency_pairs.card := by
+  have each_pair_gives_one (pair : ℝ × ℝ) :
+      (Real.cos (pair.1 * across) * Real.cos (pair.2 * up)) ^ 2
+          + (Real.cos (pair.1 * across) * Real.sin (pair.2 * up)) ^ 2
+          + (Real.sin (pair.1 * across) * Real.cos (pair.2 * up)) ^ 2
+          + (Real.sin (pair.1 * across) * Real.sin (pair.2 * up)) ^ 2
+        = 1 := by
+    have across_pair := Real.sin_sq_add_cos_sq (pair.1 * across)
+    have up_pair := Real.sin_sq_add_cos_sq (pair.2 * up)
+    calc (Real.cos (pair.1 * across) * Real.cos (pair.2 * up)) ^ 2
+            + (Real.cos (pair.1 * across) * Real.sin (pair.2 * up)) ^ 2
+            + (Real.sin (pair.1 * across) * Real.cos (pair.2 * up)) ^ 2
+            + (Real.sin (pair.1 * across) * Real.sin (pair.2 * up)) ^ 2
+        = (Real.sin (pair.1 * across) ^ 2 + Real.cos (pair.1 * across) ^ 2)
+            * (Real.sin (pair.2 * up) ^ 2 + Real.cos (pair.2 * up) ^ 2) := by ring
+      _ = 1 := by rw [across_pair, up_pair, mul_one]
+  simp [each_pair_gives_one]
+
+/-- **A pair of tent waves does not tie the points: its squares add to between
+a half and one.** A triangle wave with the zeros and peaks of the cosine, and
+the same wave moved a quarter period, have heights that add to one. Their
+squares add to one only at a peak or a zero of one of them, and to a half
+where the two are equally high. -/
+theorem tent_wave_pair_adds_to_between_a_half_and_one
+    (cosine_like sine_like : ℝ)
+    (heights_add_to_one : |cosine_like| + |sine_like| = 1) :
+    let sum_of_squares := cosine_like ^ 2 + sine_like ^ 2
+    let is_between_a_half_and_one := 1 / 2 ≤ sum_of_squares ∧ sum_of_squares ≤ 1
+    let is_one_exactly_at_a_zero_of_one_wave :=
+      sum_of_squares = 1 ↔ cosine_like = 0 ∨ sine_like = 0
+    is_between_a_half_and_one ∧ is_one_exactly_at_a_zero_of_one_wave := by
+  unfold_named_pieces
+  have first_height : 0 ≤ |cosine_like| := abs_nonneg _
+  have second_height : 0 ≤ |sine_like| := abs_nonneg _
+  have squares_from_heights :
+      cosine_like ^ 2 + sine_like ^ 2 = 1 - 2 * (|cosine_like| * |sine_like|) := by
+    rw [← sq_abs cosine_like, ← sq_abs sine_like]
+    have : (|cosine_like| + |sine_like|) ^ 2 = 1 := by rw [heights_add_to_one, one_pow]
+    linarith [add_sq |cosine_like| |sine_like|]
+  have product_is_not_negative : 0 ≤ |cosine_like| * |sine_like| :=
+    mul_nonneg first_height second_height
+  have product_is_at_most_a_quarter : |cosine_like| * |sine_like| ≤ 1 / 4 := by
+    nlinarith [sq_nonneg (|cosine_like| - |sine_like|)]
+  refine ⟨⟨by linarith, by linarith⟩, ?_⟩
+  constructor
+  · intro is_one
+    have product_is_zero : |cosine_like| * |sine_like| = 0 := by linarith
+    rcases mul_eq_zero.mp product_is_zero with first_is_zero | second_is_zero
+    · exact Or.inl (abs_eq_zero.mp first_is_zero)
+    · exact Or.inr (abs_eq_zero.mp second_is_zero)
+  · intro one_is_zero
+    have product_is_zero : |cosine_like| * |sine_like| = 0 := by
+      rcases one_is_zero with first_is_zero | second_is_zero
+      · rw [first_is_zero, abs_zero, zero_mul]
+      · rw [second_is_zero, abs_zero, mul_zero]
+    linarith
+
+/-- **For tent waves the four products of one frequency pair add to between a
+quarter and one.** So the tent-wave egg carton does not tie its points: a
+point at a peak or a zero in both directions carries the full 1, and a point
+half way between in both directions a quarter. -/
+theorem tent_wave_egg_carton_products_add_to_between_a_quarter_and_one
+    (cosine_like_across sine_like_across cosine_like_up sine_like_up : ℝ)
+    (heights_across_add_to_one : |cosine_like_across| + |sine_like_across| = 1)
+    (heights_up_add_to_one : |cosine_like_up| + |sine_like_up| = 1) :
+    let sum_of_squares :=
+      (cosine_like_across * cosine_like_up) ^ 2 + (cosine_like_across * sine_like_up) ^ 2
+        + (sine_like_across * cosine_like_up) ^ 2 + (sine_like_across * sine_like_up) ^ 2
+    1 / 4 ≤ sum_of_squares ∧ sum_of_squares ≤ 1 := by
+  unfold_named_pieces
+  obtain ⟨⟨across_at_least_half, across_at_most_one⟩, _⟩ :=
+    tent_wave_pair_adds_to_between_a_half_and_one cosine_like_across sine_like_across
+      heights_across_add_to_one
+  obtain ⟨⟨up_at_least_half, up_at_most_one⟩, _⟩ :=
+    tent_wave_pair_adds_to_between_a_half_and_one cosine_like_up sine_like_up
+      heights_up_add_to_one
+  have is_a_product :
+      (cosine_like_across * cosine_like_up) ^ 2 + (cosine_like_across * sine_like_up) ^ 2
+          + (sine_like_across * cosine_like_up) ^ 2 + (sine_like_across * sine_like_up) ^ 2
+        = (cosine_like_across ^ 2 + sine_like_across ^ 2)
+          * (cosine_like_up ^ 2 + sine_like_up ^ 2) := by ring
+  rw [is_a_product]
+  constructor
+  · nlinarith
+  · nlinarith
+
+end EggCarton
 
 end SquigglyLine
