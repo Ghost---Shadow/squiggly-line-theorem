@@ -3,7 +3,7 @@
 This page is written by `python scripts/find_theorem.py index --write`. Do not edit it by
 hand. `python scripts/find_theorem.py index --check` fails when it is out of date.
 
-It lists 913 theorems and 303 definitions of the Lean library.
+It lists 915 theorems and 303 definitions of the Lean library.
 
 ## How to look something up
 
@@ -743,6 +743,8 @@ write the name.
 - `steps_multiply_the_slope_limit`: The slope limits multiply. (ch 49)
 - `distilled_step_used_many_times_stays_within_the_error_sum`: The error of a distilled step, used many times.
 - `shrinking_steps_keep_the_error_bounded`: Shrinking steps. (ch 49)
+- `running_a_sum_of_steps_is_running_one_count_after_the_other`: Running `first_count + second_count` steps is running `second_count` of them and then `first_count` ...
+- `repeating_a_repeat_multiplies_the_counts`: Repeating `outer_count` times a step that is itself `inner_count` steps gives ...
 - `rounds_of_amplifying_raise_the_steps_to_a_power`: Rounds of amplifying. (ch 49)
 - `one_layer_student_of_tent_steps_needs_a_unit_per_inner_grid_point`: What a one-layer student of the tent needs. (ch 49)
 - `one_layer_student_of_amplified_tent_needs_a_unit_per_inner_grid_point`: The student after rounds of amplifying.

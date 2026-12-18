@@ -32,6 +32,7 @@ to it when a word is new.
 |---|---|
 | [1. Two distances](01-two-distances.md) | The picture, the conjecture as three claims, and the two meanings of "close". |
 | [2. How to read a proof here](02-reading-a-proof.md) | Enough Lean to read every statement in the repository. |
+| [Which theorems need no axiom](notes/lean-axioms.md) | Early access. |
 | [3. Slope](03-slope.md) | The slope sandwich: a curve buys nearness with slope and nothing else. |
 | [4. Nearness](04-nearness.md) | What "squiggly" means as a number, and the small shift that fits anything. |
 | [5. What the loss cannot see](05-the-blind-loss.md) | The loss at the start reads one input at a time, so it is blind to squiggle. |

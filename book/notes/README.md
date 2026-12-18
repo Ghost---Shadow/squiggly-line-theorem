@@ -10,6 +10,10 @@ names of theorems in them are checked against the Lean sources by CI. Each note 
 the reading order of the book, on the web and in the PDF, after the chapter it follows; this page
 lists them in that order.
 
+## After chapter 2, How to read a proof here
+
+- [Which theorems need no axiom](lean-axioms.md)
+
 ## After chapter 6, The theorem for sines
 
 - [Training can use the nearness, once the phase matches](theorem/phase-matching.md)

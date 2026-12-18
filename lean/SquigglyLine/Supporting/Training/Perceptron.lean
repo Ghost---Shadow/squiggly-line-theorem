@@ -424,7 +424,7 @@ theorem flip_gives_the_opposite_label
     let flipped_labels := FLIP_LABEL_AT input labels
     flipped_labels input = !labels input := by
   unfold_named_pieces
-  simp [FLIP_LABEL_AT]
+  exact Function.update_self input (!labels input) labels
 
 omit [Fintype Inputs] in
 /-- Flipping twice gives back the labelling you started with. -/
@@ -435,7 +435,16 @@ theorem flipping_twice_gives_the_labelling_back
     let flipped_twice := FLIP_LABEL_AT input flipped_once
     flipped_twice = labels := by
   unfold_named_pieces
-  simp [FLIP_LABEL_AT]
+  unfold FLIP_LABEL_AT
+  -- Two labellings are equal when they agree at every input (`funext`, which
+  -- needs the axiom `Quot.sound` and no other).
+  funext other
+  exact Decidable.byCases (p := other = input)
+    (fun is_the_input => by
+      subst is_the_input
+      rw [Function.update_self, Function.update_self, Bool.not_not])
+    (fun is_another_input => by
+      rw [Function.update_of_ne is_another_input, Function.update_of_ne is_another_input])
 
 /-- **No free lunch.** Fix an unseen input `input` and any guess for its
 label. Of all the ways to label the inputs, exactly as many agree with the

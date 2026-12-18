@@ -82,8 +82,9 @@ theorem running_two_stacks_is_running_one_after_the_other
   induction early_layers with
   | nil => rfl
   | cons layer later_early_layers earlier_case =>
-    simp only [List.cons_append, RUN_LAYERS, earlier_case,
-      Function.comp_assoc]
+    -- Both sides start with `layer`; what follows is the earlier case. No `simp`
+    -- here, so that the proof uses no axiom.
+    exact congrArg (fun run_the_rest => run_the_rest ∘ layer) earlier_case
 
 /-- **Merged stays merged.** Two birds at the same place after some layers are
 at the same place after any further layers. -/
@@ -103,7 +104,8 @@ theorem merged_stays_merged
       RUN_LAYERS (early_layers ++ late_layers)
         = RUN_LAYERS late_layers ∘ RUN_LAYERS early_layers :=
     running_two_stacks_is_running_one_after_the_other early_layers late_layers
-  simp only [run_append, Function.comp_apply, merged_after_early]
+  rw [run_append]
+  exact congrArg (RUN_LAYERS late_layers) merged_after_early
 
 /-- **The flock never spreads over more places.** Further layers cannot
 increase the number of distinct places a flock occupies. -/

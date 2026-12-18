@@ -36,6 +36,7 @@ BOOK_README = BOOK / "README.md"
 
 # The chapter number -> the notes that follow it, in order.
 AFTER_CHAPTER = {
+    2: ["lean-axioms.md"],
     6: ["theorem/phase-matching.md"],
     7: ["theorem/general-theorem.md"],
     8: ["RESOLUTION.md", "EXPERIMENT_LOG.md"],

@@ -116,6 +116,32 @@ theorem shrinking_steps_keep_the_error_bounded
 
 end Steps
 
+/-- Running `first_count + second_count` steps is running `second_count` of them and then
+`first_count` more. Proved with `congrArg` alone, so it uses no axiom. -/
+theorem running_a_sum_of_steps_is_running_one_count_after_the_other
+    {State : Type*}
+    (step : State → State)
+    (first_count second_count : ℕ) :
+    step^[first_count + second_count] = step^[first_count] ∘ step^[second_count] := by
+  induction second_count with
+  | zero => rfl
+  | succ earlier_count earlier_claim =>
+    exact congrArg (fun run_the_rest => run_the_rest ∘ step) earlier_claim
+
+/-- Repeating `outer_count` times a step that is itself `inner_count` steps gives
+`inner_count * outer_count` steps. It uses no axiom. -/
+theorem repeating_a_repeat_multiplies_the_counts
+    {State : Type*}
+    (step : State → State)
+    (inner_count outer_count : ℕ) :
+    (step^[inner_count])^[outer_count] = step^[inner_count * outer_count] := by
+  induction outer_count with
+  | zero => rfl
+  | succ earlier_count earlier_claim =>
+    exact (congrArg (fun run_the_rest => run_the_rest ∘ step^[inner_count]) earlier_claim).trans
+      (running_a_sum_of_steps_is_running_one_count_after_the_other
+        step (inner_count * earlier_count) inner_count).symm
+
 /-- **Rounds of amplifying.** One round turns a step into the step applied
 `step_count` times. `round_count` rounds give the step applied
 `step_count ^ round_count` times. This holds for a step on any set. -/
@@ -127,11 +153,20 @@ theorem rounds_of_amplifying_raise_the_steps_to_a_power
       fun policy => policy^[step_count]
     amplify^[round_count] step = step^[step_count ^ round_count] := by
   intro amplify
-  induction round_count with
-  | zero => simp
+  -- The proof uses no lemma about functions being equal point by point, so its
+  -- only axiom is the one the statement itself carries (`propext`).
+  induction round_count generalizing step with
+  | zero => rfl
   | succ earlier_rounds earlier_claim =>
-    rw [Function.iterate_succ_apply', earlier_claim, pow_succ]
-    exact (Function.iterate_mul step _ _).symm
+    -- One more round first amplifies the step, then runs the earlier rounds on the result.
+    have earlier : amplify^[earlier_rounds] (step^[step_count])
+        = (step^[step_count])^[step_count ^ earlier_rounds] := earlier_claim (step^[step_count])
+    have counted : (step^[step_count])^[step_count ^ earlier_rounds]
+        = step^[step_count * step_count ^ earlier_rounds] :=
+      repeating_a_repeat_multiplies_the_counts step step_count (step_count ^ earlier_rounds)
+    have same_count : step_count * step_count ^ earlier_rounds = step_count ^ (earlier_rounds + 1) :=
+      (Nat.mul_comm _ _).trans (Nat.pow_succ ..).symm
+    exact earlier.trans (counted.trans (congrArg (fun count => step^[count]) same_count))
 
 section Tent
 

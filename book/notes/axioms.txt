@@ -170,7 +170,7 @@ SquigglyLine.depth_separation_one_unit_per_inner_grid_point: Classical.choice, Q
 SquigglyLine.diagonal_point_has_both_inputs_equal_to_the_fraction: Classical.choice, Quot.sound, propext
 SquigglyLine.difference_of_two_phases_has_brightness: Classical.choice, Quot.sound, propext
 SquigglyLine.different_grid_waves_multiply_and_add_to_zero: Classical.choice, Quot.sound, propext
-SquigglyLine.different_labels_must_stay_apart: propext
+SquigglyLine.different_labels_must_stay_apart: (none)
 SquigglyLine.digits_name_at_most_two_to_the_digits_things: Classical.choice, Quot.sound, propext
 SquigglyLine.dimple_does_not_move_along_the_manifold: Classical.choice, Quot.sound, propext
 SquigglyLine.dimpled_model_on_the_manifold_equals_profile: Classical.choice, Quot.sound, propext
@@ -259,11 +259,11 @@ SquigglyLine.flat_layer_names_the_nearest_anchor: Classical.choice, Quot.sound, 
 SquigglyLine.flat_model_of_a_blend_is_the_blend: Classical.choice, Quot.sound, propext
 SquigglyLine.flat_plane_over_the_circle_is_a_wave: Classical.choice, Quot.sound, propext
 SquigglyLine.flatter_is_farther: Classical.choice, Quot.sound, propext
-SquigglyLine.flip_gives_the_opposite_label: propext
+SquigglyLine.flip_gives_the_opposite_label: (none)
 SquigglyLine.flipping_a_classifier_needs_a_move_of_score_over_slope: Classical.choice, Quot.sound, propext
 SquigglyLine.flipping_any_bit_flips_parity: Classical.choice, Quot.sound, propext
 SquigglyLine.flipping_error_at_the_momentum_edge_keeps_its_size: Classical.choice, Quot.sound, propext
-SquigglyLine.flipping_twice_gives_the_labelling_back: Classical.choice, Quot.sound, propext
+SquigglyLine.flipping_twice_gives_the_labelling_back: Quot.sound
 SquigglyLine.flock_never_spreads_over_more_places: Classical.choice, Quot.sound, propext
 SquigglyLine.floor_passes_to_the_adjoint: Classical.choice, Quot.sound, propext
 SquigglyLine.floor_shrinks_the_signal_term: Classical.choice, Quot.sound, propext
@@ -432,7 +432,7 @@ SquigglyLine.memorising_needs_one_bit_per_stored_bit: Classical.choice, Quot.sou
 SquigglyLine.memorising_needs_two_to_the_inputs_settings: Classical.choice, Quot.sound, propext
 SquigglyLine.memory_gap_after_many_steps_is_product_of_gates: Classical.choice, Quot.sound, propext
 SquigglyLine.merged_context_has_the_same_total: Classical.choice, Quot.sound, propext
-SquigglyLine.merged_stays_merged: propext
+SquigglyLine.merged_stays_merged: (none)
 SquigglyLine.merged_token_carries_the_weights_of_the_group: Classical.choice, Quot.sound, propext
 SquigglyLine.merged_token_gets_the_shares_of_the_group: Classical.choice, Quot.sound, propext
 SquigglyLine.merging_tokens_with_the_same_value_keeps_the_output: Classical.choice, Quot.sound, propext
@@ -605,6 +605,7 @@ SquigglyLine.remembering_a_difference_bounds_the_total_gate_shortfall: Classical
 SquigglyLine.repeated_sweeps_pull_every_guess_to_one_answer: Classical.choice, Quot.sound, propext
 SquigglyLine.repeated_token_gets_the_share_of_one_copy_with_log_added: Classical.choice, Quot.sound, propext
 SquigglyLine.repeated_token_gives_the_output_of_one_copy_with_log_added: Classical.choice, Quot.sound, propext
+SquigglyLine.repeating_a_repeat_multiplies_the_counts: (none)
 SquigglyLine.rescaled_kernel_is_weaker_by_scale_squared: Classical.choice, Quot.sound, propext
 SquigglyLine.rescaled_model_gives_same_outputs: Classical.choice, Quot.sound, propext
 SquigglyLine.rescaled_model_has_same_error: Classical.choice, Quot.sound, propext
@@ -632,8 +633,9 @@ SquigglyLine.rotary_score_is_a_random_phase_sine_of_the_gap: Classical.choice, Q
 SquigglyLine.rotary_score_is_two_egg_carton_terms_with_tied_phases: Classical.choice, Quot.sound, propext
 SquigglyLine.rounding_changes_the_slope_a_little: Classical.choice, Quot.sound, propext
 SquigglyLine.rounding_moves_each_output_a_little: Classical.choice, Quot.sound, propext
-SquigglyLine.rounds_of_amplifying_raise_the_steps_to_a_power: Quot.sound, propext
-SquigglyLine.running_two_stacks_is_running_one_after_the_other: propext
+SquigglyLine.rounds_of_amplifying_raise_the_steps_to_a_power: propext
+SquigglyLine.running_a_sum_of_steps_is_running_one_count_after_the_other: (none)
+SquigglyLine.running_two_stacks_is_running_one_after_the_other: (none)
 SquigglyLine.safe_step_from_the_height_alone: Classical.choice, Quot.sound, propext
 SquigglyLine.same_grid_waves_multiply_and_add_to_half_the_length: Classical.choice, Quot.sound, propext
 SquigglyLine.same_kernel_gives_same_final_answer: Classical.choice, Quot.sound, propext

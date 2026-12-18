@@ -5,6 +5,8 @@
     python scripts/print_axioms.py --check      # fail if book/notes/axioms.txt is stale,
                                                 # or if a theorem uses an axiom outside
                                                 # the three standard ones, or sorryAx
+    python scripts/print_axioms.py --statements # which theorems could do with fewer axioms:
+                                                # the axioms of the statement against the proof's
 
 The README says each theorem depends only on Lean's three standard axioms
 (propext, Classical.choice, Quot.sound). A text search for `sorry` cannot show
@@ -89,10 +91,58 @@ run_cmd Elab.Command.liftCoreM do
 """
 
 
-def run_lean() -> list[str]:
+# The same walk, but with two lists per theorem: the axioms of the statement alone (of every constant
+# the statement names) and the axioms of statement and proof together. No proof can use fewer axioms
+# than its statement has, so the first list is the floor for that theorem.
+STATEMENT_PROGRAM = f"""import SquigglyLine
+open Lean
+
+def isOurs (env : Environment) (name : Name) : Bool :=
+  match env.getModuleIdxFor? name with
+  | some idx => (env.header.moduleNames[idx.toNat]!).getRoot == `SquigglyLine
+  | none => false
+
+def isHelper (name : Name) : Bool :=
+  let shown := (privateToUserName? name).getD name
+  shown.isInternalDetail || shown.isInaccessibleUserName
+
+def showAxioms (names : Array Name) : String :=
+  let sorted := (names.map toString).qsort (· < ·)
+  if sorted.isEmpty then "(none)" else ", ".intercalate sorted.toList
+
+run_cmd Elab.Command.liftCoreM do
+  let env ← getEnv
+  let mut known : Std.HashMap Name (Array Name) := {{}}
+  let mut rows : Array String := #[]
+  for (name, info) in env.constants.map₁.toList do
+    match info with
+    | .thmInfo _ =>
+      if isOurs env name && !isHelper name then
+        let ofProof ← collectAxioms name
+        let mut ofStatement : Array Name := #[]
+        for used in info.type.getUsedConstants do
+          let found ← match known[used]? with
+            | some seen => pure seen
+            | none => do
+              let fresh ← collectAxioms used
+              known := known.insert used fresh
+              pure fresh
+          for one in found do
+            unless ofStatement.contains one do ofStatement := ofStatement.push one
+        let shown := (privateToUserName? name).getD name
+        rows := rows.push s!"{{shown}}: {{showAxioms ofStatement}} | {{showAxioms ofProof}}"
+    | _ => pure ()
+  IO.println "{START}"
+  for row in rows.qsort (· < ·) do
+    IO.println row
+  IO.println "{END}"
+"""
+
+
+def run_lean(program: str = LEAN_PROGRAM) -> list[str]:
     with tempfile.TemporaryDirectory() as folder:
         scratch = Path(folder) / "PrintAxioms.lean"
-        scratch.write_text(LEAN_PROGRAM, encoding="utf-8", newline="\n")
+        scratch.write_text(program, encoding="utf-8", newline="\n")
         result = subprocess.run(
             ["lake", "env", "lean", str(scratch)],
             cwd=LEAN_DIR,
@@ -155,11 +205,34 @@ def render(rows: list[str]) -> str:
     return HEADER + "\n".join(rows) + "\n"
 
 
+def print_statement_axioms() -> int:
+    """The theorems that could be proved with fewer than the three axioms, and whether they are."""
+    wanted = source_theorem_names()
+    rows = [row for row in run_lean(STATEMENT_PROGRAM) if row.partition(": ")[0] in wanted]
+    all_three = ", ".join(sorted(STANDARD))
+    free = [row for row in rows if row.partition(": ")[2].partition(" | ")[0] != all_three]
+    print("theorem: axioms of the statement | axioms of statement and proof")
+    for row in free:
+        print(row)
+    at_floor = sum(1 for row in free if len(set(row.partition(": ")[2].split(" | "))) == 1)
+    print(f"\n{len(rows)} theorems; the statement of {len(rows) - len(free)} names all three axioms", file=sys.stderr)
+    print(f"  {len(free)} statements name fewer; {at_floor} of their proofs use no more than the statement", file=sys.stderr)
+    return 0
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--write", action="store_true", help="rewrite book/notes/axioms.txt")
     parser.add_argument("--check", action="store_true", help="fail if the file is stale or an axiom is not standard")
+    parser.add_argument(
+        "--statements",
+        action="store_true",
+        help="print, for each theorem whose statement needs fewer than the three axioms, "
+        "the axioms of the statement and the axioms of the proof",
+    )
     args = parser.parse_args()
+    if args.statements:
+        return print_statement_axioms()
     rows = run_lean()
 
     # Keep only the theorems a person wrote. The environment walk also finds the
