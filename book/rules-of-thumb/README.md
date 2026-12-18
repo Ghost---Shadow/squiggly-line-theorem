@@ -496,7 +496,9 @@ calculator are on their own page: **[Formulas](formulas.md)**.
   - **Model:** a wrong label and a correct label on a sharp part of the curve give the same
     training labels, so no score of the training labels can tell them apart (**proved**). A
     held-out label near the point, a second label of the same input, or an assumed slope
-    limit can. Rechecking 2 flagged labels cut the median test error from 0.113 to 0.074;
+    limit can. The nearest held-out label called a wrong label right in 94% of the data sets
+    and a hard sample in 73%, and five nearest labels did worse than one (**measured**, one
+    seed). Rechecking 2 flagged labels cut the median test error from 0.113 to 0.074;
     rechecking 2 random ones gave 0.105 (**measured**).
   - **Verdict:** disagrees with deleting.
   - **Read:** [denoising a data set with double descent](../notes/networks/denoising-with-double-descent.md)
@@ -504,13 +506,17 @@ calculator are on their own page: **[Formulas](formulas.md)**.
   - **Practice:** influence scores.
   - **Model:** adding a sample helps the other labelled points exactly when more than half
     of the move it causes lands on what was missing there. A wrong label where nothing was
-    missing only harms. **Proved.**
+    missing only harms. **Proved.** With a large model a wrong label counted as harmful in 96%
+    of the data sets and a correct sample on a sharp part in 19%. The model at the threshold
+    counted nearly every sample as harmful, so do not measure harm with it. **Measured**, one seed.
   - **Verdict:** sharpens.
   - **Read:** [denoising a data set with double descent](../notes/networks/denoising-with-double-descent.md)
 - [ ] **N5. Do not expect distillation to clean the labels.**
   - **Practice:** a distilled student is sometimes said to denoise its teacher.
   - **Model:** a student is as clean as its teacher, not cleaner, apart from what it is too
-    small to copy. **Measured**, one model.
+    small to copy. That part was small: test error 0.066 for a small student taught at fresh
+    inputs, 0.069 for its teacher, 0.092 for the small model trained on the noisy labels.
+    Taught at the training inputs, the student is the small model. **Measured**, one model.
   - **Verdict:** limits.
   - **Read:** [denoising a data set with double descent](../notes/networks/denoising-with-double-descent.md)
 

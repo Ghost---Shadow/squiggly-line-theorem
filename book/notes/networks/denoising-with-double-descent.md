@@ -244,7 +244,30 @@ labels are exactly on the true curve here. Chance is 10% (**measured**):
 We had predicted that the flat waves would be at least 10 points worse than the `1/k` waves. That held
 for the small shift and **failed** for the large one (9 points).
 
-<!--M6-->
+**With noise on every label.** The table above has 18 labels exactly on the true curve.
+With noise of size 0.2 on every label as well, the scores catch fewer (**measured**, 2000
+data sets, one seed; chance is 10%):
+
+| score | shift 0.4 | shift 1.0 |
+|---|---|---|
+| left and right together | 28% | 59% |
+| left: miss | 27% | 59% |
+| right, waves at `1/k`: bump | 26% | 54% |
+| middle: bump | 10% | 10% |
+
+A shift of 0.4 is twice the noise, and only about a quarter of such labels are caught.
+The order of the scores is the same as without noise. We had predicted that the left miss
+and the right bump would stay within 10 points of each other, and that the middle bump
+would stay at chance; both **held**.
+
+![Bar chart of the share of wrong labels caught by each score, for shifts 0.4 and 1.0, with noise 0.2 on every label. Left miss, right bump and the two together are between 26% and 28% for the small shift and between 54% and 59% for the large one. The middle bump is at 10%, the chance level.](../../figures/denoising-noise-on-every-label.png)
+
+*Wrong labels caught when every label is noisy. Measured.*
+
+The three statements of this section were also checked on the same data (checks of proved
+statements, which cannot fail if the code is right): the leverage of every point lay between
+0.14 and 1, and the largest-miss rule of Theorem 6 had no exception in the 152 and 323 data
+sets where its condition held.
 
 ### In torch
 
@@ -370,7 +393,14 @@ This is "assume the curve is smooth" with its price written down. Under the assu
 flagged pair holds a wrong label for certain. If the assumption is false, as it is for a
 hard sample, the rule flags the hard sample too.
 
-<!--M9-->
+**Measured** (1000 data sets, one seed; the slope limit is that of the smooth target,
+about 3.77). The theorem had no exception in any flagged pair. With two labels shifted by
+1.0, 99% of the shifted labels were in a flagged pair; with a shift of 0.4, 90%. We had
+predicted at least 70%, and between 40% and 90%: both **held**. And the price is as the
+theorem says: in the story with a real bump, where the slope limit is false (the steepest
+slope there has median 53), the rule flagged the correct hard sample in 99% of the data
+sets (predicted at least 70%: **held**). A slope limit finds surprising labels. It does
+not say which of them are wrong.
 
 ### Other labelled points: harm
 
@@ -413,6 +443,194 @@ sample less than the left miss does, held for the wrong label in all three setti
 and 0.69 against 0.68) and for the hard sample only with 1000 clean held-out points (0.01 against
 0.04; with 40 held-out points both are 0.04). The third, that harm with the middle model separates
 them worse than with the right model, held (0.58 against 0.85) (**measured**).
+
+### Harm, taken apart (Theorems 18 to 20)
+
+The author's ask of 18 Dec 2026: see what of harm can be proved that gives insight. Three
+statements can, and they say what harm measures. It is not the label.
+
+**Notation.** Fit the model without the sample. `missing` is what it still misses at each
+held-out point: the held-out label minus the prediction. Put the sample in. `move` is how
+far each held-out prediction moves. Then
+
+```python
+harm = np.sum((missing - move) ** 2) - np.sum(missing ** 2)     # below zero: the sample helps
+```
+
+For a fit that is linear in the labels the move has one more piece of structure
+(**recalled**: the leave-one-out identity, for least squares and for the fit of smallest
+weights; checked in the notebook):
+
+```python
+surprise = y[i] - model_without_i(x[i])      # how far the label is from what was expected
+move     = weight * surprise                 # weight[t]: the sample's weight at held-out point t
+reach    = np.sum(weight ** 2)               # how much of the held-out set the sample touches
+asked    = np.sum(weight * missing)          # what the held-out points want from this sample
+```
+
+#### Theorem 18 (a sample helps exactly when its surprise is inside a window)
+
+> Harm is a parabola in the surprise: `reach × surprise² − 2 × asked × surprise`. The sample
+> helps exactly when its surprise is strictly between zero and twice the best surprise,
+> `asked / reach` (**proved**).
+
+```lean
+theorem sample_helps_exactly_when_its_surprise_is_between_zero_and_twice_the_best_one
+    (missing weight : HeldOut → ℝ)
+    (surprise : ℝ)
+    (some_held_out_point_is_within_reach : 0 < ∑ point, weight point ^ 2) :
+    let reach := ∑ point, weight point ^ 2
+    let asked := ∑ point, weight point * missing point
+    let best_surprise := asked / reach
+    let move : HeldOut → ℝ := fun point => surprise * weight point
+    GET_HARM missing move < 0 ↔ |surprise - best_surprise| < |best_surprise| := by
+```
+
+*Read aloud:* the held-out points ask for one particular surprise. A sample that delivers
+it helps most. One that delivers up to twice as much still helps. One that delivers more
+than twice as much, or any amount in the other direction, harms.
+
+**Example (by hand).** Two held-out points. The model without the sample misses the first
+by 0.6 (a real bump is there) and the second by nothing: `missing = (0.6, 0.0)`. The sample
+has weight 0.5 at both: `weight = (0.5, 0.5)`. So `reach = 0.5`, `asked = 0.3`, the best
+surprise is 0.6, and the window is from 0 to 1.2.
+
+| the sample | surprise | harm `0.5 s² − 0.6 s` | |
+|---|---|---|---|
+| correct, in the bump | 1.0 | −0.10 | helps |
+| the same, label shifted by +1 | 2.0 | +0.80 | harms |
+| the same, label shifted by −1 | 0.0 | 0 | not seen |
+| correct, at the tip of a narrower bump | 1.5 | +0.225 | harms |
+
+![A parabola: harm to the held-out points against the surprise of one sample, for the by-hand example. It is below zero between surprise 0 and surprise 1.2, with its lowest point at the best surprise 0.6. Four samples are marked on it: the correct sample at surprise 1.0 (harm −0.10), the same with its label shifted by +1 at surprise 2.0 (harm +0.80), shifted by −1 at surprise 0 (harm 0), and a correct sample at the tip of a narrower bump at surprise 1.5 (harm +0.225).](../../figures/harm-window-diagram.png)
+
+*The by-hand example drawn. A sample helps when its surprise is inside the shaded window.
+The label's being right or wrong does not appear in the picture: only where the surprise
+lands.*
+
+Three things can be read off the table.
+
+- **A wrong label counts as harmful when its shift carries the surprise out of the
+  window.** A shift that lands inside the window is counted as help, and one that cancels
+  the surprise is not seen at all (`sample_that_is_no_surprise_does_no_harm_and_no_good`).
+- **A correct label can count as harmful.** The last row is a correct sample. The model
+  spreads its height over held-out points where the bump is lower, and overshoots. This
+  happens when the bump is narrow next to the model's response, and it is why harm is
+  evidence and not proof (**argued**; measured below, where it happened in a third of the
+  data sets at most, not in most).
+- **Harm depends on the model through the weights.** A model that responds over a wide
+  stretch has a large reach and a small best surprise for a narrow bump. So the left model
+  should count a correct hard sample as harmful more often than the right model does
+  (**argued**; measured below).
+
+#### Theorem 19 (more than half of the move must land on what was missing)
+
+> Harm is the squared move minus twice the overlap of the move with what was missing. So a
+> sample helps exactly when more than half of its move lands on what was missing, and harms
+> exactly when less than half does (**proved**; no linearity is needed).
+
+```lean
+theorem sample_helps_exactly_when_more_than_half_its_move_lands_on_what_was_missing
+    (missing move : HeldOut → ℝ) :
+    let squared_move := ∑ point, move point ^ 2
+    let overlap := ∑ point, move point * missing point
+    let helps := GET_HARM missing move < 0
+    let harms := 0 < GET_HARM missing move
+    (helps ↔ squared_move / 2 < overlap) ∧ (harms ↔ overlap < squared_move / 2) := by
+```
+
+**Idea of the proof.** `(missing − move)² − missing² = move² − 2 × move × missing`, at
+every held-out point. Add them up.
+
+This is the statement behind Theorem 18, and it holds for any model, linear in its labels
+or not. Neither statement mentions whether the label is right.
+
+#### Theorem 20 (noise on the held-out labels)
+
+> Measured against noisy held-out labels, the harm is the harm against the clean ones
+> minus twice the overlap of the move with the noise (**proved**).
+
+```lean
+theorem noise_on_the_held_out_labels_changes_the_harm_by_twice_its_overlap_with_the_move
+    (missing noise move : HeldOut → ℝ) :
+    let noisy_missing : HeldOut → ℝ := fun point => missing point + noise point
+    GET_HARM noisy_missing move
+      = GET_HARM missing move - 2 * ∑ point, move point * noise point := by
+```
+
+**What follows for a wrong label on smooth ground.** Where nothing was missing, a label
+shifted by `shift` harms by exactly `reach × shift²`
+(`wrong_label_where_nothing_was_missing_harms_by_the_reach_times_the_shift_squared`,
+**proved**). Noise of size `σ` on the held-out labels adds a random number of mean zero and
+standard deviation `2σ × |shift| × √reach` (**argued** from Theorem 20 and the variance of
+a weighted sum; checked in the notebook). So the wrong label stands out by
+
+    |shift| × √reach / (2σ)     standard deviations.
+
+The reach is a sum over the held-out points near the sample, so this grows as the root of
+their number. That is the reason harm needed many good held-out points in the table above:
+1000 clean ones gave 85%, 40 noisy ones 69%.
+
+**Why the middle model is a poor meter of harm** (**argued**; measured below). The model
+fitted without one sample has 19 points and 20 features. It is just past its own wall, and
+its prediction at the left-out input is wild. So at the wall every sample is a surprise,
+whether its label is wrong or not, and the surprise no longer tells them apart.
+
+### Measured
+
+300 data sets for each width of the bump, one seed. 20 training inputs; the truth is the
+smooth target plus a bump of the given width. Sample 0 is a **hard sample** (a correct label
+within 0.02 of the bump's centre), sample 1 has its **label shifted by 1**, and the other 18
+are ordinary. Harm is measured on 1000 clean held-out points unless said otherwise. A sample
+"counts as harmful" when its harm is above zero. The predictions were written before the run
+([`PREDICTIONS-harm-of-a-sample.md`](../../../experiments/connections/PREDICTIONS-harm-of-a-sample.md)).
+
+| | result | |
+|---|---|---|
+| The sign of the harm against the window of Theorem 18 (right model) | agree in 6000 of 6000 samples | check of a proved statement |
+| Move = weight × surprise (the recalled identity) | gap below `1e-13` for left and right; `1.6e-5` for the middle model | check |
+| Standard deviation of the harm under held-out noise, against `2σ |shift| √reach` | ratio between 0.97 and 1.04 in 20 of 20 data sets | check of the derived formula |
+| Wrong label counts as harmful, right model, 1000 clean held-out points | 96% | predicted at least 90%: **held** |
+| The same with 40 held-out points and noise 0.2 on them | 88% | predicted at least 85%: **held** |
+| Hard sample helps, right model, bump width 0.08 | 81% | predicted at least 80%: **held** |
+| Hard sample counts as harmful, left model against right, width 0.08 | 61% against 19% | predicted left above right: **held** |
+| Hard sample counts as harmful, right model, width 0.01 | 32% | predicted at least 80%: **failed** |
+| Median surprise of an ordinary sample: middle model against right | 0.89 against 0.038 (23 times) | predicted at least 5 times: **held** |
+
+![Share of data sets in which the correct hard sample counts as harmful, against the width of the bump from 0.01 to 0.16, for two models. The right model goes from 0.32 at the narrowest bump down to 0.08 at the widest. The left model stays between 0.38 and 0.64.](../../figures/harm-hard-sample-against-width.png)
+
+*A correct hard sample counting as harmful, against the width of its bump. Measured, 300
+data sets for each point, one seed.*
+
+**The failed prediction.** We expected a narrow bump to make the right model count the
+hard sample as harmful in most data sets. It did so in a third of them: 32%, 34%, 26%, 19%
+and 8% for widths 0.01 to 0.16. The share does rise as the bump narrows, as argued above,
+but it never passes one half. One reason is in the setting and was not thought of before
+the run: the hard sample lies up to 0.02 from the centre of the bump, which is two widths
+of the narrowest bump, so its label often carries little of the bump. Its median surprise
+at width 0.01 was 0.31, against a median best surprise of 0.24, and that is inside the
+window. A sample placed exactly at the tip was not measured.
+
+A second read with other random draws gave the same picture: 34% at width 0.01, and at
+width 0.08 the hard sample counted as harmful in 15% (right model) and 59% (left model),
+and the wrong label in 94%.
+
+**So for the right model, harm separates the two cases in most data sets, but not all.**
+At width 0.08 the wrong label counts as harmful in 96% and the hard sample in 19%. The
+ordinary samples count as harmful in 14%, so "harm above zero" alone flags many good
+samples; ranking by the size of the harm does better (the wrong label has the largest harm
+of the 20 in 87% of the data sets, and in 72% with 40 noisy held-out points; one seed, and
+no prediction was written for these two numbers).
+
+![Box plots of the absolute surprise on a log scale for the left, middle and right model, each split into ordinary samples, the hard sample and the wrong label. For the left and right models the wrong label sits near 1 and the ordinary samples well below it. For the middle model the three boxes overlap, and single values reach above ten million.](../../figures/harm-surprise-by-model.png)
+
+*The surprise of each kind of sample, by model, at bump width 0.08. Measured.*
+
+**The middle model as a meter of harm.** As argued, it cannot tell the samples apart. Its
+median surprise is 0.89 for an ordinary sample, 1.03 for the hard sample and 1.01 for the
+wrong label, and it counts 97% of the hard samples and 99% of the wrong labels as harmful.
+The wrong label has its largest harm in 55% of the data sets, about the same as for the
+left model (54%).
 
 ## 5. Test samples and the three models
 
@@ -504,7 +722,36 @@ def wrong_label_or_hard_sample(left, right, near_x, near_y):
     return "wrong label" if sides_with_left.float().mean() > 0.5 else "hard sample"
 ```
 
-<!--M8-->
+**Measured** (1000 data sets, one seed; each data set in both stories: the special point
+is a wrong label in story A and a hard sample in story B).
+
+- Theorems 11 and 12 had no exception: outside the bump the at-risk status was the same in
+  both stories in every data set, and no test input was at risk where left and right
+  differed by more than 0.4.
+- **At-risk inputs do not point at the special point, as predicted for story A and not for
+  story B.** Within the bump, 0.07% of the test inputs were at risk in story A and 13.3% in
+  story B. We had predicted below 5% in both: **failed** for story B. So a real bump does
+  leave some at-risk inputs on itself. A wrong label leaves almost none.
+- **The deciding rule works better with one nearest label than with five.** We had
+  predicted at least 80% correct calls in each story from the five nearest held-out labels
+  (noise 0.2 on them): it was 88% in story A and 66% in story B, **failed**. We had also
+  predicted that five labels would be at least as good as one: with one label it was 94%
+  and 73%, so five were worse by 6 and 7 points, **failed**. With three it was 90% and 71%.
+
+![One data set: the left, middle and right fits over the inputs, with the true curve, and a black strip marking the test inputs that are at risk.](../../figures/denoising-at-risk-map.png)
+
+*One data set: the three fits, and the test inputs that are at risk. Measured.*
+
+![Share of correct calls by the 1, 3 and 5 nearest held-out labels, for story A (wrong label) and story B (hard sample). Story A: 94%, 90%, 88%. Story B: 73%, 71%, 66%.](../../figures/denoising-deciding-samples.png)
+
+*Correct calls of the deciding rule, by the number of nearest held-out labels used.
+Measured, 1000 data sets.*
+
+A reason for the second failure, **argued** after the run and not tested: the bump is
+narrow, so the second to fifth nearest held-out inputs are often outside it. There both
+stories have the same truth, the left model is the better one, and those labels vote
+"wrong label" whichever story is true. The rule is right about a hard sample in about
+seven cases of ten at best here, so it is a hint and not a test.
 
 > **Key takeaway.** At-risk samples say where the middle model is fragile. Deciding
 > samples, where left and right disagree, say whether a surprising label is wrong or hard.
@@ -575,7 +822,29 @@ teacher's clean curve.
 moves a model from one size to another. It is not a filter for label noise, except by the
 student being too small to copy the teacher's bumps (**argued** from Theorems 15 to 17).
 
-<!--M10-->
+**Measured** (300 data sets, noise 0.2 on every label, 400 fresh inputs, one seed; the
+teacher is the right model, the small student has 9 features).
+
+- Theorems 15 and 16 held to rounding: the small student taught at the training inputs is
+  the left model trained on the noisy labels (largest gap `3e-14`).
+- Theorem 17: at the fresh inputs the small student kept at most 95% of the teacher's
+  response to the noise, and 64% in the median data set. It never kept more than all of it.
+- Median test error: small student taught at fresh inputs 0.066, left model trained on the
+  noisy labels 0.092, teacher 0.069. We had predicted that the student would beat the left
+  model (**held**) and would be worse than its teacher (**failed**: it was a little
+  better, 0.066 against 0.069).
+- A student with the teacher's own features copied the teacher (0.0687 for both).
+
+![Box plots of the test error of four models over 300 data sets: the left model trained on noisy labels, the right model as teacher, a small student of the teacher taught at fresh inputs, and a big student. The small student and the teacher are close, both below the left model.](../../figures/denoising-distillation.png)
+
+*Test error of a teacher, two students and the left model. Measured.*
+
+So the failed prediction corrects the paragraph above in one place. A small student taught
+at fresh inputs was not worse than its teacher here: it dropped about a third of the
+teacher's noise response and lost less than that by missing the teacher's clean curve. The
+gain is small (0.003 in the median, one seed), and it is the "too small to copy the bumps"
+effect, not a filter. Taught at the training inputs, the same student gets nothing: it is
+the left model.
 
 ## 7. A recipe, and whether it helps
 
@@ -605,8 +874,14 @@ check is simulated by putting the true value back):
 - The left and right models point at suspicious labels. The middle one does not.
 - A suspicious label may be wrong or only hard, and no score of the training labels can say which.
 - A held-out label near the point, a second label of the same input, or an assumed slope limit can.
-- At-risk test samples mark the middle model's swings, not the wrong labels.
+  The nearest held-out label called a wrong label right in 94% and a hard sample in 73%: a hint, not a test.
+- Harm reads where a sample's pull lands, not whether its label is right (Theorems 18 to 20). With the
+  right model a wrong label counted as harmful in 96% of the data sets and a correct hard sample in 19%.
+  The middle model counts nearly every sample as harmful.
+- At-risk test samples mark the middle model's swings, not the wrong labels. A real bump leaves some
+  at-risk inputs on itself (13%), a wrong label almost none.
 - A distilled student is as clean as its teacher, not cleaner, apart from what it is too small to copy.
+  That part was small here: test error 0.066 against the teacher's 0.069.
 
 ## What is not shown
 
@@ -630,4 +905,5 @@ check is simulated by putting the true value back):
 ```bash
 cd lean && lake build SquigglyLine.Networks.LabelNoiseScores
 jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=3600 experiments/connections/denoising_double_descent.ipynb
+jupyter nbconvert --to notebook --execute --inplace experiments/connections/harm_of_a_sample.ipynb   # the harm section, about a minute
 ```

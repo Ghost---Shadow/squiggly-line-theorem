@@ -3,7 +3,7 @@
 This page is written by `python scripts/find_theorem.py index --write`. Do not edit it by
 hand. `python scripts/find_theorem.py index --check` fails when it is out of date.
 
-It lists 1030 theorems and 319 definitions of the Lean library.
+It lists 1037 theorems and 320 definitions of the Lean library.
 
 ## How to look something up
 
@@ -143,6 +143,7 @@ its doc comment says first, and the file (under `lean/SquigglyLine/`).
 - `GET_GRATING_STEP`: The step of the wave made by a plate whose axis turns half a turn ... `Networks/TravellingLight.lean`
 - `GET_GROWTH`: How much steeper each wave is than the one before: the product of the ... `Connections/FourierSeries.lean`
 - `GET_HALF_WAVE`: Half a wave across or up of the main term, whichever is longer. `Theorem/EggCartonTheorem.lean`
+- `GET_HARM`: The harm of a sample to the held-out points: the squared error on ... `Networks/LabelNoiseScores.lean`
 - `GET_HYPER_EGG_CARTON_BASE`: The same sum with every frequency-times-input set to zero: only the ... `Theorem/HyperEggCarton.lean`
 - `GET_HYPER_EGG_CARTON_VALUE`: The sum of hyper egg-carton terms at one point, for given phases. `Theorem/HyperEggCarton.lean`
 - `GET_INPUT`: The input (the `x` part) of a data point. `Theorem/Defs.lean`
@@ -643,6 +644,13 @@ write the name.
 - `student_of_a_teacher_that_fits_every_label_is_trained_on_the_noisy_labels`: A student of a teacher that fits every label is trained on the noisy labels.
 - `student_with_the_teachers_features_copies_the_teacher_at_the_training_inputs`: A student with the teacher's features copies the teacher.
 - `student_fit_never_holds_more_than_it_was_handed`: The student's fit never holds more than it was handed.
+- `harm_is_the_squared_move_minus_twice_its_overlap_with_what_was_missing`: Harm is the squared move minus twice its overlap with what was missing.
+- `sample_helps_exactly_when_more_than_half_its_move_lands_on_what_was_missing`: A sample helps exactly when more than half of its move lands on what was missing, and harms exactly ...
+- `harm_is_a_parabola_in_the_surprise`: Harm is a parabola in the surprise.
+- `sample_helps_exactly_when_its_surprise_is_between_zero_and_twice_the_best_one`: A sample helps exactly when its surprise is between zero and twice what the held-out points ask for.
+- `sample_that_is_no_surprise_does_no_harm_and_no_good`: A sample that is no surprise does no harm and no good.
+- `wrong_label_where_nothing_was_missing_harms_by_the_reach_times_the_shift_squared`: A wrong label where nothing was missing harms by the reach times the shift squared.
+- `noise_on_the_held_out_labels_changes_the_harm_by_twice_its_overlap_with_the_move`: Noise on the held-out labels changes the harm by twice its overlap with the move.
 
 #### [Lift.lean](../../lean/SquigglyLine/Networks/Lift.lean): Squiggly below, flat above: the kernel trick.
 

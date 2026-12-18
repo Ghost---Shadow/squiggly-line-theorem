@@ -43,7 +43,7 @@ chapter lacks any of the four is also an item.
 <!-- burndown:start -->
 ![Burn-down chart: items still to do against the date, with the straight line to zero](book/notes/burndown.svg)
 
-**ETA 2027-02-21.** 380.0 items are left. The pace so far is 41 items per working day (285 items ticked on 7 working days), and the project is worked on 1 day a week, so that is 9.3 more working days. That is a short history, and the items are not of equal size, so treat it as a guess, not a promise. 6 more items were ticked in overtime, outside the working day. They lower the items left and are not counted in the pace. As of 2026-12-18. The blue line is read from git (every commit that changed this list); the dashed line is the straight line to zero at that pace. When items are added to the list the blue line goes up; such a step is not counted in the pace.
+**ETA 2027-02-19.** 375.0 items are left. The pace so far is 41 items per working day (290 items ticked on 7 working days), and the project is worked on 1 day a week, so that is 9.1 more working days. That is a short history, and the items are not of equal size, so treat it as a guess, not a promise. 6 more items were ticked in overtime, outside the working day. They lower the items left and are not counted in the pace. As of 2026-12-18. The blue line is read from git (every commit that changed this list); the dashed line is the straight line to zero at that pace. When items are added to the list the blue line goes up; such a step is not counted in the pace.
 <!-- burndown:end -->
 
 ## First priority since 2 Dec 2026: the egg carton model
@@ -101,7 +101,7 @@ claim turns out false in general ends as a conditional statement with a countere
 ### A post-merge review
 
 - [x] Check everything committed after `bc03092` up to the next Fable commit for factual mistakes (46 commits, 71 files, about 2,950 lines on 18 Dec 2026): the notes, the three new notebooks rerun, the numbers in the text against the notebook outputs. No false theorem and no wrong number; nine corrections, five things noted (`book/notes/review-2026-12-18.md`)
-- [ ] From the review: put the catch rates with noise on every label into `denoising_double_descent.ipynb` (a scratch check gave about 26% and 59% against the page's 49% and 68%), and commit a prediction file before the run from now on
+- [x] From the review: put the catch rates with noise on every label into `denoising_double_descent.ipynb` (a scratch check gave about 26% and 59% against the page's 49% and 68%), and commit a prediction file before the run from now on. Done 18 Dec 2026: 27% and 59% for the left miss (2000 data sets, one seed), on the page with a figure; `PREDICTIONS-denoising-follow-ups.md` was committed before the run
 
 ### Noise and the double descent curve
 
@@ -110,10 +110,10 @@ claim turns out false in general ends as a conditional statement with a countere
 - [x] Lean: past the threshold the noise part is at most the noise variance times the feature length squared over the weakest strength, a ceiling that falls as the weakest strength rises (reading 3). That the noise part itself never grows with a feature is not proved
 - [x] Notebook: the split, the three readings and the noise estimated from the height (`noise_on_double_descent.ipynb`; of 6 predictions 5 held; the one that failed: the estimate is not steadier away from the threshold, 622 of 2,000 estimates negative at 10 features)
 - [ ] Noise, still open: the amplification written pattern by pattern in Lean (the sum of use squared over strength); an estimate of the noise from one data set that removes the cross term; the same numbers over many draws of the inputs; the Lean restyled (step 4) and a section in chapter 10 (step 5)
-- [ ] The denoising draft (`book/notes/networks/denoising-with-double-descent.md`): formalize the scores and bring the page to the five steps
-- [ ] Wrong label or hard sample: what the three fitted models can and cannot tell apart (an example where they cannot, then the extra assumption under which they can)
-- [ ] At-risk test samples (right on the left and the right model, wrong in the middle): what follows from the three models only, no retraining
-- [ ] Distillation: when the student gets the clean model. A teacher that fits every training label hands back the noisy labels at the training inputs, so the claim needs fresh inputs or a teacher that does not interpolate; state and check which
+- [x] The denoising draft (`book/notes/networks/denoising-with-double-descent.md`): formalize the scores and bring the page to the five steps. Done 18 Dec 2026: 20 theorems in `LabelNoiseScores.lean`, predictions before the run, measured paragraphs and figures on the page. Not done: the Lean style port (step 4)
+- [x] Wrong label or hard sample: what the three fitted models can and cannot tell apart (an example where they cannot, then the extra assumption under which they can). Done: Theorems 7 to 10 and 18 to 20 (the same labels; a second label; a slope limit; harm taken apart, asked 18 Dec 2026), `harm_of_a_sample.ipynb` (11 items, 2 failed: a narrow bump did not make the right model count the hard sample as harmful in most data sets, 32% against a predicted 80%)
+- [x] At-risk test samples (right on the left and the right model, wrong in the middle): what follows from the three models only, no retraining. Done: Theorems 11 to 14; measured, 3 predictions failed (at-risk inputs do sit on a real bump, 13%; the deciding rule is right about a hard sample in 73% at best; five nearest labels are worse than one)
+- [x] Distillation: when the student gets the clean model. A teacher that fits every training label hands back the noisy labels at the training inputs, so the claim needs fresh inputs or a teacher that does not interpolate; state and check which. Done: Theorems 15 to 17; measured, 1 prediction failed (a small student taught at fresh inputs was a little better than its teacher, 0.066 against 0.069)
 
 ### Is it worth going beyond the double descent wall?
 

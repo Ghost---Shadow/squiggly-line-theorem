@@ -1,0 +1,315 @@
+{
+ "section1": {
+  "b1_gap": 1.6626700016786344e-12,
+  "r2_gaps": {
+   "left": 1.6257828416854636e-14,
+   "middle": 1.565580365081587e-05,
+   "right": 8.527792187684735e-14
+  }
+ },
+ "section2": {
+  "widths": [
+   0.01,
+   0.02,
+   0.04,
+   0.08,
+   0.16
+  ],
+  "harmful_share": {
+   "left": [
+    0.48,
+    0.5566666666666666,
+    0.6433333333333333,
+    0.61,
+    0.38
+   ],
+   "middle": [
+    0.9733333333333334,
+    0.96,
+    0.98,
+    0.9666666666666667,
+    0.9433333333333334
+   ],
+   "right": [
+    0.3233333333333333,
+    0.34,
+    0.25666666666666665,
+    0.19,
+    0.08333333333333333
+   ]
+  },
+  "helps_share_right_main": 0.81
+ },
+ "section3": {
+  "wrong_clean_share": 0.9633333333333334,
+  "wrong_noisy_share": 0.88,
+  "d9_ratios": [
+   1.010971062345156,
+   0.9887915151564002,
+   0.9907148273299733,
+   1.0248330306774682,
+   0.9742681297300568,
+   0.9839955430408477,
+   1.003719321296868,
+   1.0014403822469515,
+   0.9975331031633635,
+   1.012124334100172,
+   0.9846891666233095,
+   1.0031300022909426,
+   0.9812075669151736,
+   1.0158745887079366,
+   1.016248144997637,
+   1.0370929418711556,
+   0.9885209529280724,
+   1.0171613242385806,
+   0.9660178999420032,
+   0.9792870954493917
+  ],
+  "d9_mean_gaps": [
+   0.017891279006088535,
+   0.029274509607724358,
+   0.02618318379251756,
+   0.011629910467068096,
+   0.014602042806152692,
+   0.0030445033117111457,
+   0.008770117036315745,
+   0.0011771192823368723,
+   0.015003381434572161,
+   0.007898616515675513,
+   0.031091780236589997,
+   0.004329289843343297,
+   0.0014114474677917733,
+   0.009996053493341286,
+   0.004465793371621247,
+   0.02264764119183478,
+   0.0038436706692308777,
+   0.026577436105224166,
+   0.015639710147248933,
+   0.03467316039733601
+  ],
+  "d9_std": [
+   0.0020115620068699336,
+   0.7098427090071918,
+   0.5792443564790657,
+   0.27474848111075295,
+   0.4571677683144378,
+   0.4999366467590686,
+   0.10788127137793985,
+   0.49475020400952047,
+   2.921951952559627,
+   0.12954458007934702,
+   0.1480375442157924,
+   0.8156208357327422,
+   0.330883771887065,
+   0.2353162505354239,
+   0.5291429780664519,
+   0.8180091195431407,
+   0.006217265505349365,
+   0.7761065555269309,
+   0.7397850853574564,
+   0.011621468368128551
+  ],
+  "d9_formula": [
+   0.0019897325272631447,
+   0.7178891587625666,
+   0.584673147610154,
+   0.26809096983254904,
+   0.4692422489906413,
+   0.508067999184337,
+   0.1074815130972576,
+   0.49403859958137464,
+   2.9291779323348495,
+   0.1279927531774231,
+   0.15033936518611443,
+   0.8130759062833651,
+   0.3372209744848719,
+   0.23163907548343765,
+   0.5206828476598915,
+   0.7887519879050212,
+   0.00628946254192525,
+   0.7630122548238876,
+   0.7658088793198043,
+   0.011867274083495909
+  ]
+ },
+ "section4": {
+  "median_ordinary_abs_surprise": {
+   "left": 0.17436520862596436,
+   "middle": 0.8884145799213299,
+   "right": 0.03848772486389568
+  },
+  "ratio_middle_over_right": 23.083063056157112
+ },
+ "section5": {
+  "agreement": 1.0,
+  "counted": 6000,
+  "disagree": 0,
+  "reach_too_small": 0,
+  "harm_exactly_zero": 0
+ },
+ "printed_with_no_prediction": {
+  "width_0.08_by_model": {
+   "left": {
+    "hard sample (0)": {
+     "median_reach": 33.406904004684854,
+     "median_abs_surprise": 0.4260795055755404,
+     "harmful_share": 0.61
+    },
+    "wrong label (1)": {
+     "median_reach": 32.486969946884194,
+     "median_abs_surprise": 1.0114548730180615,
+     "harmful_share": 0.7166666666666667
+    },
+    "ordinary (2 to 19)": {
+     "median_reach": 31.95463485468871,
+     "median_abs_surprise": 0.17436520862596436,
+     "harmful_share": 0.36185185185185187
+    }
+   },
+   "middle": {
+    "hard sample (0)": {
+     "median_reach": 630735.9617027051,
+     "median_abs_surprise": 1.0290429616545087,
+     "harmful_share": 0.9666666666666667
+    },
+    "wrong label (1)": {
+     "median_reach": 597536.6768074041,
+     "median_abs_surprise": 1.0114348257841392,
+     "harmful_share": 0.9866666666666667
+    },
+    "ordinary (2 to 19)": {
+     "median_reach": 1966373.5692511892,
+     "median_abs_surprise": 0.8884145799213299,
+     "harmful_share": 0.9668518518518519
+    }
+   },
+   "right": {
+    "hard sample (0)": {
+     "median_reach": 33.43439367354915,
+     "median_abs_surprise": 0.3409902088600534,
+     "harmful_share": 0.19
+    },
+    "wrong label (1)": {
+     "median_reach": 32.833849752008476,
+     "median_abs_surprise": 0.9996295811726272,
+     "harmful_share": 0.9633333333333334
+    },
+    "ordinary (2 to 19)": {
+     "median_reach": 30.822017404512515,
+     "median_abs_surprise": 0.03848772486389568,
+     "harmful_share": 0.14185185185185184
+    }
+   }
+  },
+  "right_model_by_width": {
+   "0.01": {
+    "median_best_surprise": 0.24446992818871655,
+    "median_surprise": 0.30752586148586625,
+    "median_abs_surprise": 0.3634429764596148
+   },
+   "0.02": {
+    "median_best_surprise": 0.35274340324868386,
+    "median_surprise": 0.5305135329607186,
+    "median_abs_surprise": 0.5461800052142263
+   },
+   "0.04": {
+    "median_best_surprise": 0.4460219163758937,
+    "median_surprise": 0.5542375244536089,
+    "median_abs_surprise": 0.5680710935994264
+   },
+   "0.08": {
+    "median_best_surprise": 0.34769974419354566,
+    "median_surprise": 0.3292338407859665,
+    "median_abs_surprise": 0.3409902088600534
+   },
+   "0.16": {
+    "median_best_surprise": 0.19322947408114777,
+    "median_surprise": 0.12794120848117535,
+    "median_abs_surprise": 0.13423652872551614
+   }
+  },
+  "wrong_label_largest_harm": {
+   "left": {
+    "clean_1000_points": 0.5433333333333333,
+    "noisy_40_points": 0.48
+   },
+   "middle": {
+    "clean_1000_points": 0.55,
+    "noisy_40_points": 0.52
+   },
+   "right": {
+    "clean_1000_points": 0.8733333333333333,
+    "noisy_40_points": 0.7233333333333334
+   }
+  }
+ },
+ "diagram": {
+  "reach": 0.5,
+  "asked": 0.3,
+  "best_surprise": 0.6,
+  "marked_harms": {
+   "correct sample, surprise 1.0": -0.09999999999999998,
+   "label shifted by +1, surprise 2.0": 0.8000000000000002,
+   "label shifted by -1, surprise 0": 0.0,
+   "correct sample at the tip of a narrower bump, surprise 1.5": 0.22499999999999998
+  }
+ },
+ "verdicts": {
+  "B1": {
+   "held": true,
+   "kind": "by construction, cannot fail",
+   "detail": "right model, 20 data sets, 20 samples: largest gap between the harm of two refits and (squared move - 2 x overlap) is 1.663e-12 (needs <= 1e-9)"
+  },
+  "R2": {
+   "held": true,
+   "kind": "check of a recalled identity",
+   "detail": "largest |move - weight x surprise| over 20 data sets and 20 samples: left 1.626e-14, right 8.528e-14 (each needs < 1e-6); middle 1.566e-05 (printed, no threshold)"
+  },
+  "P3": {
+   "held": true,
+   "kind": "prediction",
+   "detail": "width 0.08, right model: the hard sample helps (harm < 0) in 0.810 of the data sets (needs >= 0.8)"
+  },
+  "P4": {
+   "held": false,
+   "kind": "prediction",
+   "detail": "width 0.01, right model: the hard sample counts as harmful in 0.323 of the data sets (needs >= 0.8)"
+  },
+  "P5": {
+   "held": false,
+   "kind": "prediction",
+   "detail": "right model, harmful share at widths 0.01, 0.02, 0.04, 0.08, 0.16: 0.323, 0.340, 0.257, 0.190, 0.083 (needs >= 0.5 at 0.01, <= 0.2 at 0.08 and 0.16); largest rise between neighbouring widths +0.017 (needs <= 0.05)"
+  },
+  "P6": {
+   "held": true,
+   "kind": "prediction",
+   "detail": "width 0.08, hard sample counts as harmful: left model 0.610, right model 0.190 (needs left > right)"
+  },
+  "P7": {
+   "held": true,
+   "kind": "prediction",
+   "detail": "width 0.08, right model, 1000 clean held-out points: the wrong label counts as harmful in 0.963 of the data sets (needs >= 0.9)"
+  },
+  "P8": {
+   "held": true,
+   "kind": "prediction",
+   "detail": "width 0.08, right model, 40 held-out points with noise 0.2: the wrong label counts as harmful in 0.880 of the data sets (needs >= 0.85)"
+  },
+  "D9": {
+   "held": true,
+   "kind": "check of a derived formula",
+   "detail": "20 data sets, 2000 noise redraws: std / formula lies in [0.9660, 1.0371] (needs within 0.9 to 1.1 in every one); |mean noisy harm - clean harm| <= 0.1 std in 20 of 20 (needs >= 18; largest 0.0347)"
+  },
+  "P10": {
+   "held": true,
+   "kind": "prediction",
+   "detail": "width 0.08: median |surprise| of ordinary samples is 0.8884 for the middle model and 0.03849 for the right model, ratio 23.1 (needs >= 5)"
+  },
+  "P11": {
+   "held": true,
+   "kind": "prediction",
+   "detail": "width 0.08, right model: the sign of the harm agrees with the window in 1.00000 of 6000 counted samples (0 disagree; 0 left out for reach <= 1e-12, 0 left out for harm exactly 0) (needs >= 0.999)"
+  }
+ },
+ "run_time_seconds": 29.35793685913086
+}
