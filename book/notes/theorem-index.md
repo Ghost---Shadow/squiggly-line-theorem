@@ -3,7 +3,7 @@
 This page is written by `python scripts/find_theorem.py index --write`. Do not edit it by
 hand. `python scripts/find_theorem.py index --check` fails when it is out of date.
 
-It lists 915 theorems and 303 definitions of the Lean library.
+It lists 924 theorems and 305 definitions of the Lean library.
 
 ## How to look something up
 
@@ -39,6 +39,7 @@ Every definition, abbreviation, structure and class, by name. Each line: the nam
 its doc comment says first, and the file (under `lean/SquigglyLine/`).
 
 - `ADD_SKIP`: A residual layer: the input, plus what the branch makes of it. `Supporting/NetworkShape/Residual.lean`
+- `ADD_STEP_COUNTER`: One layer that does the work of a whole stack. `Connections/LoopedNetworks.lean`
 - `Ambient`: The Euclidean space in which the line and the data live: the plane ... `Theorem/Defs.lean`
 - `APPLY_ATTENTION_BY_GAP`: A layer of such heads: the query at `position` reads the positions in ... `Connections/LongContextBounds.lean`
 - `APPLY_ATTENTION_LAYER`: A layer of attention: every token is a query. `Supporting/NetworkShape/Attention.lean`
@@ -301,6 +302,7 @@ its doc comment says first, and the file (under `lean/SquigglyLine/`).
 - `ROTATE`: Rotation of the plane about the origin, anticlockwise, by an angle. `Networks/Polarizer.lean`
 - `RUN_CELL`: The cell after `step_count` steps, with the gates and candidates of ... `Supporting/NetworkShape/Residual.lean`
 - `RUN_LAYERS`: Run a stack of layers. `Networks/MarkovChains.lean`
+- `RUN_LOOP`: Run one layer `loop_count` times. `Connections/LoopedNetworks.lean`
 - `RUN_MASKED_STACK`: A stack of masked layers. `Connections/LongContextBounds.lean`
 - `RUN_NARROW_CHAIN`: A network with one neuron per layer. `Networks/NarrowChain.lean`
 - `RUN_RESIDUAL_LAYERS`: A stack of residual layers: layer `layer_index` adds ... `Supporting/NetworkShape/Residual.lean`
@@ -482,7 +484,7 @@ write the name.
 
 #### [DoubleDescent.lean](../../lean/SquigglyLine/Networks/DoubleDescent.lean): Double descent, as the travel peak.
 
-- `output_moves_at_most_length_times_distance`: The output on a feature vector moves by at most its length times the distance moved in parameter ...
+- `output_moves_at_most_length_times_distance`: The output on a feature vector moves by at most its length times the distance moved in parameter ... (ch 45)
 - `fit_near_the_start_is_tame_everywhere`: A fit near the start is tame everywhere. (ch 10, 17)
 - `root_of_squared_size_over_strength_equals_size_over_root`: The square root of a size squared over a strength is the size over the root of the strength.
 - `floor_times_preimage_length_is_at_most_residual_length`: A strong kernel keeps the preimage short.
@@ -887,6 +889,18 @@ write the name.
 - `carried_cache_reaches_everything_within_layer_count_times_segment_length`: Everything within `layer_count * segment_length` is reached. (ch 58)
 - `carried_cache_reach_is_less_than_layer_count_plus_one_segments`: Nothing further than `layer_count + 1` segments back is reached. (ch 58)
 - `carried_cache_stack_reads_only_its_reach`: What the reach means for the output. (ch 58)
+
+#### [LoopedNetworks.lean](../../lean/SquigglyLine/Connections/LoopedNetworks.lean): Looped networks: one layer used again and again, as in a looped transformer.
+
+- `loop_is_a_stack_of_copies_of_one_layer`: A loop is a stack with tied weights.
+- `loop_with_a_step_counter_runs_the_later_layers`: The loop with a counter, started part of the way through the stack.
+- `a_stack_is_a_loop_with_a_step_counter`: A stack is a loop with a step counter.
+- `tent_loop_zigzags_on_the_grid`: The tent in a loop.
+- `tent_loop_outgrows_any_squiggles_per_parameter`: No fixed number of squiggles per parameter holds a loop.
+- `each_loop_multiplies_the_distance_to_the_answer_by_the_shrink_factor`: Each loop multiplies the distance to the answer by the shrink factor.
+- `last_step_bounds_the_distance_to_the_answer`: A stopping rule.
+- `looped_answer_slope_is_at_most_input_slope_over_one_minus_shrink_factor`: The looped answer has a slope limit that the loop count does not enter.
+- `mixing_the_input_back_in_makes_a_shrinking_loop`: Mixing the input back in makes a shrinking loop.
 
 #### [ParityZigzag.lean](../../lean/SquigglyLine/Connections/ParityZigzag.lean): Parity is a zigzag: a first link to circuit lower bounds and P versus NP.
 

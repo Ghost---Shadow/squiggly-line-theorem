@@ -270,6 +270,7 @@ import SquigglyLine.Connections.PrimeWaves
 import SquigglyLine.Connections.LongContext
 import SquigglyLine.Connections.LongContextBounds
 import SquigglyLine.Connections.LongContextState
+import SquigglyLine.Connections.LoopedNetworks
 import SquigglyLine.Connections.LongContextPositions
 import SquigglyLine.Connections.Amplification
 import SquigglyLine.Connections.ThinnedKeys

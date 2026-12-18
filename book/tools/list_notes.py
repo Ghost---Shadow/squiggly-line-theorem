@@ -56,7 +56,8 @@ AFTER_CHAPTER = {
          "supporting/network-shape/universal-approximation.md",
          "connections/squiggles-per-parameter.md"],
     47: ["supporting-proofs.md", "wishlist.md", "literature-survey.md"],
-    49: ["connections/p-versus-np.md", "connections/amplification.md"],
+    49: ["connections/p-versus-np.md", "connections/amplification.md",
+         "connections/looped-transformers.md"],
     50: ["connections/egg-carton.md", "connections/double-descent-egg-carton.md",
          "connections/hyper-egg-carton-reach.md"],
     51: ["connections/fourier-series.md", "connections/fourier-fractal.md"],
@@ -72,7 +73,7 @@ AFTER_CHAPTER = {
 
 THEOREM_INDEX = "theorem-index.md"   # back matter, web only
 BACK_MATTER = ["glossary.md", "references.md", "how-to-cite.md", "license.md"]
-HOUSEKEEPING = re.compile(r"^(handoff-.*|release-notes-v.*)\.md$")
+HOUSEKEEPING = re.compile(r"^(handoff-.*|release-notes-v.*|review-.*)\.md$")
 # The answer keys to the exercises are kept out of the public repository (.gitignore), so they are
 # on the author's disk and not in CI. They are never pages of the book.
 PRIVATE_FOLDERS = ("answer-keys",)

@@ -43,7 +43,7 @@ chapter lacks any of the four is also an item.
 <!-- burndown:start -->
 ![Burn-down chart: items still to do against the date, with the straight line to zero](book/notes/burndown.svg)
 
-**ETA 2027-02-23.** 386.0 items are left. The pace so far is 40 items per working day (280 items ticked on 7 working days), and the project is worked on 1 day a week, so that is 9.7 more working days. That is a short history, and the items are not of equal size, so treat it as a guess, not a promise. 6 more items were ticked in overtime, outside the working day. They lower the items left and are not counted in the pace. As of 2026-12-18. The blue line is read from git (every commit that changed this list); the dashed line is the straight line to zero at that pace. When items are added to the list the blue line goes up; such a step is not counted in the pace.
+**ETA 2027-02-23.** 383.0 items are left. The pace so far is 40 items per working day (280 items ticked on 7 working days), and the project is worked on 1 day a week, so that is 9.6 more working days. That is a short history, and the items are not of equal size, so treat it as a guess, not a promise. 6 more items were ticked in overtime, outside the working day. They lower the items left and are not counted in the pace. As of 2026-12-18. The blue line is read from git (every commit that changed this list); the dashed line is the straight line to zero at that pace. When items are added to the list the blue line goes up; such a step is not counted in the pace.
 <!-- burndown:end -->
 
 ## First priority since 2 Dec 2026: the egg carton model
@@ -138,13 +138,18 @@ claim turns out false in general ends as a conditional statement with a countere
 
 ### Looped transformers and test-time compute
 
-- [ ] Plain English: the ReLU wind tunnel run in a loop is one fold layer repeated (`Depth.lean`): the squiggles double per loop and the parameter count stays. More loops at test time buy squiggles with time instead of parameters
-- [ ] Lean: a looped layer as a definition, the tent loop's `2^loops` squiggles at a fixed parameter count, and the slope it costs
-- [ ] Wind tunnel attention: attention as the averaging stage of the tunnel, plain English and Lean
-- [ ] Looped attention: repeated averaging pulls the tokens together (recalled: rank collapse, Dong, Cordonnier and Loukas 2021), so a loop needs the fold to push apart what the average pulls together
-- [ ] The sources checked: universal transformers (Dehghani et al. 2018), looped transformers (Giannou et al. 2023; Yang et al. 2023), deep equilibrium models (Bai et al. 2019)
-- [ ] Test-time compute: one page on its three forms here (more loops, more samples averaged, more steps before an answer as in the amplification page), each with what is proved
-- [ ] Notebook: a looped tent layer and a looped attention layer, error against loops at test time, prediction first
+- [x] Plain English: the ReLU wind tunnel run in a loop is one fold layer repeated (`Depth.lean`): the squiggles double per loop and the parameter count stays. More loops at test time buy squiggles with time instead of parameters (`book/notes/connections/looped-transformers.md`, 18 Dec 2026)
+- [x] Lean: a looped layer as a definition, the tent loop's `2^loops` squiggles at a fixed parameter count, and the slope it costs (`LoopedNetworks.lean`: a loop is a stack of copies, a stack is a loop with a step counter, no fixed rate of squiggles per parameter holds a loop)
+- [x] The shrinking loop: a factor per loop off the distance to the answer, a stopping rule from the last step, and a slope limit for the answer that the loop count does not enter (three theorems, not asked for, found on the way)
+- [x] Wind tunnel attention: attention as the averaging stage of the tunnel, plain English; the Lean was already there (`Attention.lean`, `AttentionRate.lean`)
+- [x] Looped attention: the existing theorems use one scorer for every layer, so they are about the loop; mixing the input back in makes a shrinking loop (proved). The first wording of this item said a fold pushes the tokens apart again: measured, it did not (prediction failed at two sharpness values)
+- [x] The sources checked against the arXiv pages: Dehghani et al. 2018, Bai et al. 2019, Dong et al. 2021, von Oswald et al. 2023, Giannou et al. 2023, Yang et al. 2024 (titles, authors, years; the results are recalled, not rederived)
+- [x] Notebook: a looped tent layer, a shrinking loop, a looped attention layer and a looped gradient-step head, against loops at test time, prediction first (`looped_networks.ipynb`: 8 of 10 predictions held, P4c and P4e failed)
+- [x] A link to the page in the README paragraph "What it connects to"
+- [ ] Test-time compute: one page on its three forms here (more loops, more samples averaged, more steps before an answer as in the amplification page), each with what is proved. The loops are section 7 of the looped page; the other two are not written
+- [ ] Looped networks: the Lean restyled by a helper (step 4), and a section in a chapter (step 5)
+- [ ] Looped attention with scores that depend on the tokens: is the mixed-in layer still a shrinking layer, and under what bound on the scores
+- [ ] A trained looped model: does the trained layer shrink or fold, and do more loops than it was trained with help
 
 ## Polish the pages the README links (asked 18 Dec 2026)
 
@@ -198,7 +203,7 @@ takeaway, then "Key takeaways" and "What is not shown"), its claims are still ch
 - [ ] `book/notes/supporting/training/symmetry.md` (normalisation)
 - [ ] `book/notes/supporting/training/step-rules.md` (Adam, clipping and low-rank training)
 - [ ] `book/notes/supporting/network-shape/gain.md` (He initialisation)
-- [ ] The looped transformer page, once it exists, with a link in that paragraph of `README.md` (the author, 18 Dec 2026: "A link to looped transformer PDF should go in")
+- [ ] `book/notes/connections/looped-transformers.md` (looped transformers and test-time compute; written 18 Dec 2026 in the layout of the model page, and linked from that paragraph of `README.md` as the author asked; needs the second reader)
 
 ## The proposal of 8 Dec 2026
 

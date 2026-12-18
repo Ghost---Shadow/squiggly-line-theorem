@@ -1,0 +1,404 @@
+{
+ "experiment_1": {
+  "tent_loop": [
+   {
+    "loop_count": 1,
+    "grid_points": 129,
+    "pieces": 2,
+    "steepest_slope": 2.0,
+    "loop_parameters": 6,
+    "stack_parameters": 6,
+    "pieces_per_parameter_loop": 0.3333333333333333
+   },
+   {
+    "loop_count": 2,
+    "grid_points": 257,
+    "pieces": 4,
+    "steepest_slope": 4.0,
+    "loop_parameters": 6,
+    "stack_parameters": 12,
+    "pieces_per_parameter_loop": 0.6666666666666666
+   },
+   {
+    "loop_count": 3,
+    "grid_points": 513,
+    "pieces": 8,
+    "steepest_slope": 8.0,
+    "loop_parameters": 6,
+    "stack_parameters": 18,
+    "pieces_per_parameter_loop": 1.3333333333333333
+   },
+   {
+    "loop_count": 4,
+    "grid_points": 1025,
+    "pieces": 16,
+    "steepest_slope": 16.0,
+    "loop_parameters": 6,
+    "stack_parameters": 24,
+    "pieces_per_parameter_loop": 2.6666666666666665
+   },
+   {
+    "loop_count": 5,
+    "grid_points": 2049,
+    "pieces": 32,
+    "steepest_slope": 32.0,
+    "loop_parameters": 6,
+    "stack_parameters": 30,
+    "pieces_per_parameter_loop": 5.333333333333333
+   },
+   {
+    "loop_count": 6,
+    "grid_points": 4097,
+    "pieces": 64,
+    "steepest_slope": 64.0,
+    "loop_parameters": 6,
+    "stack_parameters": 36,
+    "pieces_per_parameter_loop": 10.666666666666666
+   },
+   {
+    "loop_count": 7,
+    "grid_points": 8193,
+    "pieces": 128,
+    "steepest_slope": 128.0,
+    "loop_parameters": 6,
+    "stack_parameters": 42,
+    "pieces_per_parameter_loop": 21.333333333333332
+   },
+   {
+    "loop_count": 8,
+    "grid_points": 16385,
+    "pieces": 256,
+    "steepest_slope": 256.0,
+    "loop_parameters": 6,
+    "stack_parameters": 48,
+    "pieces_per_parameter_loop": 42.666666666666664
+   },
+   {
+    "loop_count": 9,
+    "grid_points": 32769,
+    "pieces": 512,
+    "steepest_slope": 512.0,
+    "loop_parameters": 6,
+    "stack_parameters": 54,
+    "pieces_per_parameter_loop": 85.33333333333333
+   },
+   {
+    "loop_count": 10,
+    "grid_points": 65537,
+    "pieces": 1024,
+    "steepest_slope": 1024.0,
+    "loop_parameters": 6,
+    "stack_parameters": 60,
+    "pieces_per_parameter_loop": 170.66666666666666
+   }
+  ],
+  "one_hidden_layer": [
+   {
+    "width": 1,
+    "pieces": 2,
+    "parameters": 4,
+    "pieces_per_parameter": 0.5
+   },
+   {
+    "width": 2,
+    "pieces": 3,
+    "parameters": 7,
+    "pieces_per_parameter": 0.42857142857142855
+   },
+   {
+    "width": 4,
+    "pieces": 5,
+    "parameters": 13,
+    "pieces_per_parameter": 0.38461538461538464
+   },
+   {
+    "width": 8,
+    "pieces": 9,
+    "parameters": 25,
+    "pieces_per_parameter": 0.36
+   },
+   {
+    "width": 16,
+    "pieces": 17,
+    "parameters": 49,
+    "pieces_per_parameter": 0.3469387755102041
+   },
+   {
+    "width": 32,
+    "pieces": 33,
+    "parameters": 97,
+    "pieces_per_parameter": 0.3402061855670103
+   },
+   {
+    "width": 64,
+    "pieces": 65,
+    "parameters": 193,
+    "pieces_per_parameter": 0.33678756476683935
+   },
+   {
+    "width": 128,
+    "pieces": 129,
+    "parameters": 385,
+    "pieces_per_parameter": 0.33506493506493507
+   },
+   {
+    "width": 256,
+    "pieces": 257,
+    "parameters": 769,
+    "pieces_per_parameter": 0.3342002600780234
+   },
+   {
+    "width": 512,
+    "pieces": 513,
+    "parameters": 1537,
+    "pieces_per_parameter": 0.33376707872478856
+   }
+  ]
+ },
+ "experiment_2": {
+  "part_a_largest_difference": 0.0,
+  "part_b_largest_difference": 0.0,
+  "control_difference_loop_of_layer_0_vs_different_stack": 5.370965852005354,
+  "numbers_per_layer": 72,
+  "loop_parameters": 72,
+  "stack_of_three_parameters": 216,
+  "counter_layer_holds_numbers": 216
+ },
+ "experiment_3": {
+  "input_largest_singular_value": 2.7925693468491404,
+  "by_shrink_factor": {
+   "0.5": {
+    "p3a_ok": true,
+    "worst_bound_ratio": 0.48785763023083617,
+    "measured_rate": 0.18149190379505592,
+    "literal_rate": NaN,
+    "below_floor_in_rate_window": 167,
+    "rate_terms_dropped": 167,
+    "rate_terms_kept": 253,
+    "rate_per_input_smallest": 0.10095004815551244,
+    "rate_per_input_largest": 0.2699926300450486,
+    "p3c_ok": true,
+    "left_out": 528,
+    "kept": 292,
+    "factor_min": 1.4516714465268097,
+    "factor_median": 2.0869713746536136,
+    "factor_max": 2.458530161574795,
+    "factor_upper_limit": 3.0,
+    "slope_bound": 5.585138693698281,
+    "largest_ratio_random_pairs": 2.2527566202857408,
+    "largest_ratio_nearby_pairs_control": 2.9206974997319204
+   },
+   "0.9": {
+    "p3a_ok": true,
+    "worst_bound_ratio": 0.4440014175897225,
+    "measured_rate": 0.3307900724264291,
+    "literal_rate": 0.33230210548001204,
+    "below_floor_in_rate_window": 18,
+    "rate_terms_dropped": 18,
+    "rate_terms_kept": 402,
+    "rate_per_input_smallest": 0.2165530017231799,
+    "rate_per_input_largest": 0.47030171491784534,
+    "p3c_ok": true,
+    "left_out": 371,
+    "kept": 449,
+    "factor_min": 5.257347145408295,
+    "factor_median": 11.173441133374283,
+    "factor_max": 14.02471568233189,
+    "factor_upper_limit": 19.000000000000004,
+    "slope_bound": 27.92569346849141,
+    "largest_ratio_random_pairs": 2.6696265168650326,
+    "largest_ratio_nearby_pairs_control": 3.4039670062252503
+   }
+  }
+ },
+ "experiment_4": {
+  "plain_beta_1_ranges": [
+   0.9323339236176201,
+   0.10130353380204515,
+   0.00014171875998569838,
+   3.914646384828302e-13,
+   2.220446049250313e-16
+  ],
+  "proved_bound_beta_1": [
+   0.9323339236176201,
+   0.8061562479937271,
+   0.6970548638385311,
+   0.602718746409485,
+   0.5211496341521412
+  ],
+  "usable_ratios": [
+   0.1086558487638952,
+   0.001398951790394871,
+   2.7622640680904565e-09
+  ],
+  "slope": NaN,
+  "slope_pair_count": 1,
+  "pooled_slope_control": 2.9786644224485483,
+  "slope_without_window_control": 2.9913016670287176,
+  "pooled_point_count": 261,
+  "mixed_ranges": [
+   0.9323339236176201,
+   0.5168187287098326,
+   0.4751507966641397,
+   0.47317400585523095,
+   0.4730903206025635,
+   0.47308791941583894,
+   0.473088446301743,
+   0.47308879370997303,
+   0.473088975751248,
+   0.4730890695571207,
+   0.47308911782982577,
+   0.47308914266874524,
+   0.47308915544974955,
+   0.47308916202632406,
+   0.47308916541036794,
+   0.4730891671516651,
+   0.4730891680476699,
+   0.4730891685087195,
+   0.4730891687459584,
+   0.4730891688680324,
+   0.47308916893084685,
+   0.4730891689631691,
+   0.47308916897980063,
+   0.4730891689883587,
+   0.47308916899276243,
+   0.4730891689950283,
+   0.47308916899619424,
+   0.4730891689967942,
+   0.473089168997103,
+   0.47308916899726183,
+   0.47308916899734355,
+   0.4730891689973856,
+   0.47308916899740716,
+   0.4730891689974185,
+   0.4730891689974241,
+   0.47308916899742703,
+   0.47308916899742864,
+   0.47308916899742937,
+   0.4730891689974297,
+   0.47308916899743,
+   0.47308916899743014
+  ],
+  "mixed_ratio": 0.507424600792987,
+  "attention_then_tent_beta_1_ranges": [
+   0.9323339236176201,
+   0.2026070676040903,
+   0.0023402979934099566,
+   3.525721936625814e-09,
+   1.1102230246251565e-16
+  ],
+  "attention_then_tent_beta_64_ranges": [
+   0.9323339236176201,
+   0.8035760864760588,
+   0.10733499437905403,
+   0.01706776701323648,
+   9.422231719935503e-05,
+   1.8171020244039937e-11,
+   1.1102230246251565e-16
+  ],
+  "beta_64_control_sets_with_range_above_0.1_after_40_loops_of_20": 0
+ },
+ "experiment_5": {
+  "eigenvalue_min": 0.252172796179941,
+  "eigenvalue_max": 1.9094012334923802,
+  "step_size": 0.5237243919503264,
+  "shrink_factor": 0.8679309556542468,
+  "true_norm": 1.782042956224839,
+  "loops_to_reach_1e-6": 75,
+  "loops_predicted_by_log_ratio": 97.53746861238801,
+  "stopping_rule_loop": 75,
+  "true_error_at_stopping_loop_relative": 9.715479327240096e-07
+ },
+ "verdicts": {
+  "P1a": {
+   "held": true,
+   "check_of_a_proved_bound": true,
+   "detail": "pieces == 2**T for every T = 1..10"
+  },
+  "P1b": {
+   "held": true,
+   "check_of_a_proved_bound": false,
+   "detail": "steepest slope == 2**T for every T = 1..10 (exact comparison)"
+  },
+  "P1c": {
+   "held": true,
+   "check_of_a_proved_bound": false,
+   "detail": "loop at T = 10: 170.7 pieces per parameter; one hidden layer: largest 0.500 (width 1), largest for width >= 64: 0.3368"
+  },
+  "P2": {
+   "held": true,
+   "check_of_a_proved_bound": true,
+   "detail": "(a) 0.0e+00, (b) 0.0e+00, counter reads 3: True; control difference 5.371"
+  },
+  "P3a": {
+   "held": true,
+   "check_of_a_proved_bound": true,
+   "detail": "distance[T] <= K**T * distance[0] for T = 0..40, 20 inputs, both K (slack 1e-13)"
+  },
+  "P3b": {
+   "held": true,
+   "check_of_a_proved_bound": false,
+   "detail": "K = 0.5: rate 0.1815 vs 0.9K = 0.450; K = 0.9: rate 0.3308 vs 0.9K = 0.810"
+  },
+  "P3c": {
+   "held": true,
+   "check_of_a_proved_bound": true,
+   "detail": "last_step / (1 - K) >= distance wherever distance >= 1e-10, both K"
+  },
+  "P3d": {
+   "held": true,
+   "check_of_a_proved_bound": false,
+   "detail": "K = 0.5: factor in [1.452, 2.459], median 2.087, limit 3.0; K = 0.9: factor in [5.257, 14.025], median 11.173, limit 19.0"
+  },
+  "P3e": {
+   "held": true,
+   "check_of_a_proved_bound": true,
+   "detail": "K = 0.5: 2.253 <= 5.585; K = 0.9: 2.670 <= 27.926"
+  },
+  "P3f": {
+   "held": true,
+   "check_of_a_proved_bound": false,
+   "detail": "K = 0.5: largest ratio 2.253 vs half the bound 2.793; K = 0.9: largest ratio 2.670 vs half the bound 13.963"
+  },
+  "P4a": {
+   "held": true,
+   "check_of_a_proved_bound": true,
+   "detail": "range[T] <= (1 - exp(-2))**T * range[0] for T = 0..4; worst range/bound 1.26e-01"
+  },
+  "P4b": {
+   "held": true,
+   "check_of_a_proved_bound": false,
+   "detail": "range after 5 loops 0.00e+00 (series had already stopped below 1e-14 after 4 loops); the bound allows 0.4833 of the first range, 0.451 in absolute size"
+  },
+  "P4c": {
+   "held": false,
+   "check_of_a_proved_bound": false,
+   "detail": "ratios [1.09e-01 1.40e-03 2.76e-09] fall at every loop: True; slope nan from 1 pair(s) (needs 2)"
+  },
+  "P4d": {
+   "held": true,
+   "check_of_a_proved_bound": false,
+   "detail": "range[40] / range[0] = 0.5074"
+  },
+  "P4e": {
+   "held": false,
+   "check_of_a_proved_bound": false,
+   "detail": "beta = 1 part (held): smallest range 1.11e-16 after 4 loops; beta = 64 part (failed): the series ran 6 loops, last range 1.11e-16"
+  },
+  "P5a": {
+   "held": true,
+   "check_of_a_proved_bound": true,
+   "detail": "error[T] <= K**T * |w_true| for T = 0..200; worst error/bound 0.7636"
+  },
+  "P5b": {
+   "held": true,
+   "check_of_a_proved_bound": false,
+   "detail": "falls at every one of 200 loops: True; loops to reach 1e-6 |w_true|: 75; log(1e-6)/log(K) = 97.5; ratio 0.769"
+  },
+  "P5c": {
+   "held": true,
+   "check_of_a_proved_bound": true,
+   "detail": "last_step/(1-K) >= error for T = 0..200; smallest estimate/error 0.993"
+  }
+ }
+}
