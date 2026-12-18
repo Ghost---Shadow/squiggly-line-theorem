@@ -549,6 +549,8 @@ theorem harm_is_the_squared_move_minus_twice_its_overlap_with_what_was_missing
     GET_HARM missing move = squared_move - 2 * overlap := by
   unfold_named_pieces
   unfold GET_HARM
+  -- Put the three sums under one sum; then each held-out point is a square
+  -- to expand.
   rw [Finset.mul_sum, ← Finset.sum_sub_distrib, ← Finset.sum_sub_distrib]
   refine Finset.sum_congr rfl fun point _ => ?_
   ring
@@ -564,6 +566,8 @@ theorem sample_helps_exactly_when_more_than_half_its_move_lands_on_what_was_miss
     let harms := 0 < GET_HARM missing move
     (helps ↔ squared_move / 2 < overlap) ∧ (harms ↔ overlap < squared_move / 2) := by
   unfold_named_pieces
+  -- Harm is the squared move minus twice the overlap, so its sign is the
+  -- comparison of the overlap with half the squared move.
   have harm_split :=
     harm_is_the_squared_move_minus_twice_its_overlap_with_what_was_missing missing move
   simp only at harm_split
@@ -583,13 +587,16 @@ theorem harm_is_a_parabola_in_the_surprise
     let move : HeldOut → ℝ := fun point => surprise * weight point
     GET_HARM missing move = reach * surprise ^ 2 - 2 * asked * surprise := by
   unfold_named_pieces
+  -- The move is the surprise times the weights, so both of its sums pull the
+  -- surprise out of the sum over the held-out points.
   have harm_split :=
     harm_is_the_squared_move_minus_twice_its_overlap_with_what_was_missing missing
       (fun point => surprise * weight point)
   simp only at harm_split
   rw [harm_split]
   have squared_move_is_reach_times_surprise_squared :
-      ∑ point, (surprise * weight point) ^ 2 = (∑ point, weight point ^ 2) * surprise ^ 2 := by
+      ∑ point, (surprise * weight point) ^ 2
+        = (∑ point, weight point ^ 2) * surprise ^ 2 := by
     rw [Finset.sum_mul]
     refine Finset.sum_congr rfl fun point _ => ?_
     ring
@@ -599,7 +606,8 @@ theorem harm_is_a_parabola_in_the_surprise
     rw [Finset.sum_mul]
     refine Finset.sum_congr rfl fun point _ => ?_
     ring
-  rw [squared_move_is_reach_times_surprise_squared, overlap_is_asked_times_surprise]
+  rw [squared_move_is_reach_times_surprise_squared,
+    overlap_is_asked_times_surprise]
   ring
 
 /-- **A sample helps exactly when its surprise is between zero and twice what
@@ -616,12 +624,15 @@ theorem sample_helps_exactly_when_its_surprise_is_between_zero_and_twice_the_bes
     let move : HeldOut → ℝ := fun point => surprise * weight point
     GET_HARM missing move < 0 ↔ |surprise - best_surprise| < |best_surprise| := by
   unfold_named_pieces
+  -- The harm is a parabola in the surprise; complete the square to see that
+  -- it is below zero exactly inside the window around its best value.
   have parabola := harm_is_a_parabola_in_the_surprise missing weight surprise
   simp only at parabola
   rw [parabola, ← sq_lt_sq]
   set reach := ∑ point, weight point ^ 2
   set asked := ∑ point, weight point * missing point
-  have reach_is_not_zero : reach ≠ 0 := some_held_out_point_is_within_reach.ne'
+  have reach_is_not_zero : reach ≠ 0 :=
+    some_held_out_point_is_within_reach.ne'
   have completed_square :
       reach * surprise ^ 2 - 2 * asked * surprise
         = reach * ((surprise - asked / reach) ^ 2 - (asked / reach) ^ 2) := by
@@ -630,10 +641,13 @@ theorem sample_helps_exactly_when_its_surprise_is_between_zero_and_twice_the_bes
   rw [completed_square]
   constructor
   · intro helps
-    have bracket_is_negative : (surprise - asked / reach) ^ 2 - (asked / reach) ^ 2 < 0 := by
+    have bracket_is_negative :
+        (surprise - asked / reach) ^ 2 - (asked / reach) ^ 2 < 0 := by
       by_contra not_negative
-      have : 0 ≤ reach * ((surprise - asked / reach) ^ 2 - (asked / reach) ^ 2) :=
-        mul_nonneg some_held_out_point_is_within_reach.le (not_lt.mp not_negative)
+      have bracket_gives_no_harm :
+          0 ≤ reach * ((surprise - asked / reach) ^ 2 - (asked / reach) ^ 2) :=
+        mul_nonneg some_held_out_point_is_within_reach.le
+          (not_lt.mp not_negative)
       linarith
     linarith
   · intro inside_the_window
@@ -644,6 +658,7 @@ the model without it already predicts moves nothing. -/
 theorem sample_that_is_no_surprise_does_no_harm_and_no_good
     (missing weight : HeldOut → ℝ) :
     GET_HARM missing (fun point => (0 : ℝ) * weight point) = 0 := by
+  -- A surprise of zero is the parabola at its origin.
   have parabola := harm_is_a_parabola_in_the_surprise missing weight 0
   simp only at parabola
   rw [parabola]
@@ -661,7 +676,10 @@ theorem wrong_label_where_nothing_was_missing_harms_by_the_reach_times_the_shift
     let move : HeldOut → ℝ := fun point => shift * weight point
     GET_HARM nothing_missing move = reach * shift ^ 2 := by
   unfold_named_pieces
-  have parabola := harm_is_a_parabola_in_the_surprise (fun _ : HeldOut => (0 : ℝ)) weight shift
+  -- Nothing missing makes the held-out asks zero, which leaves the reach
+  -- times the shift squared.
+  have parabola :=
+    harm_is_a_parabola_in_the_surprise (fun _ : HeldOut => (0 : ℝ)) weight shift
   simp only at parabola
   rw [parabola]
   simp
@@ -677,6 +695,7 @@ theorem noise_on_the_held_out_labels_changes_the_harm_by_twice_its_overlap_with_
       = GET_HARM missing move - 2 * ∑ point, move point * noise point := by
   unfold_named_pieces
   unfold GET_HARM
+  -- Again one sum over the held-out points, with a square to expand at each.
   rw [Finset.mul_sum, ← Finset.sum_sub_distrib, ← Finset.sum_sub_distrib,
     ← Finset.sum_sub_distrib]
   refine Finset.sum_congr rfl fun point _ => ?_

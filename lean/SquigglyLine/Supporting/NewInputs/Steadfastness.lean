@@ -367,6 +367,8 @@ theorem kernel_of_the_egg_carton_is_the_product_of_the_two_kernels
     GET_KERNEL_ENTRY (MAKE_EGG_CARTON_FEATURES across up) first second
       = GET_KERNEL_ENTRY across first.1 second.1 * GET_KERNEL_ENTRY up first.2 second.2 := by
   unfold GET_KERNEL_ENTRY MAKE_EGG_CARTON_FEATURES
+  -- A sum over pairs of features is a sum across of a sum up, and the product
+  -- of two sums is the sum of the products.
   rw [Fintype.sum_prod_type, Finset.sum_mul_sum]
   refine Finset.sum_congr rfl (fun feature_across _ =>
     Finset.sum_congr rfl (fun feature_up _ => ?_))
@@ -383,6 +385,7 @@ theorem steadfastness_of_an_egg_carton_point_is_the_product_of_its_two_coordinat
     GET_POINT_STEADFASTNESS (MAKE_EGG_CARTON_FEATURES across up) point
       = GET_POINT_STEADFASTNESS across point.1 * GET_POINT_STEADFASTNESS up point.2 := by
   unfold GET_POINT_STEADFASTNESS MAKE_EGG_CARTON_FEATURES
+  -- The same split of the sum over pairs of features, on the diagonal.
   rw [Fintype.sum_prod_type, Finset.sum_mul_sum]
   refine Finset.sum_congr rfl (fun feature_across _ =>
     Finset.sum_congr rfl (fun feature_up _ => ?_))
@@ -402,13 +405,16 @@ theorem egg_carton_point_steadier_in_both_coordinates_is_steadier
       GET_POINT_STEADFASTNESS up first.2 ≤ GET_POINT_STEADFASTNESS up second.2) :
     GET_POINT_STEADFASTNESS (MAKE_EGG_CARTON_FEATURES across up) first
       ≤ GET_POINT_STEADFASTNESS (MAKE_EGG_CARTON_FEATURES across up) second := by
+  -- Both numbers are products, and a product of larger non-negative numbers
+  -- is larger.
   rw [steadfastness_of_an_egg_carton_point_is_the_product_of_its_two_coordinates,
     steadfastness_of_an_egg_carton_point_is_the_product_of_its_two_coordinates]
   have up_is_not_negative : 0 ≤ GET_POINT_STEADFASTNESS up first.2 :=
     Finset.sum_nonneg (fun feature _ => sq_nonneg _)
   have across_is_not_negative : 0 ≤ GET_POINT_STEADFASTNESS across second.1 :=
     Finset.sum_nonneg (fun feature _ => sq_nonneg _)
-  exact mul_le_mul steadier_across steadier_up up_is_not_negative across_is_not_negative
+  exact mul_le_mul steadier_across steadier_up up_is_not_negative
+    across_is_not_negative
 
 /-- **The product of two eigen-patterns is an eigen-pattern of the egg carton,
 and the strengths multiply.** Take an eigen-pattern of the kernel across, with
@@ -437,21 +443,26 @@ theorem product_of_two_eigen_patterns_is_an_eigen_pattern_of_the_egg_carton
         = strength_across * strength_up * product_pattern point := by
   unfold_named_pieces
   intro point
+  -- The kernel of the egg carton is a product, so the sum over all positions
+  -- splits into one sum across and one sum up.
   simp only [kernel_of_the_egg_carton_is_the_product_of_the_two_kernels]
   rw [Fintype.sum_prod_type]
   -- The double sum splits into the sum across times the sum up.
   have splits :
       ∑ other_across, ∑ other_up,
-          GET_KERNEL_ENTRY across point.1 other_across * GET_KERNEL_ENTRY up point.2 other_up
+          GET_KERNEL_ENTRY across point.1 other_across
+            * GET_KERNEL_ENTRY up point.2 other_up
             * (pattern_across other_across * pattern_up other_up)
         = (∑ other_across, GET_KERNEL_ENTRY across point.1 other_across
               * pattern_across other_across)
-          * (∑ other_up, GET_KERNEL_ENTRY up point.2 other_up * pattern_up other_up) := by
+          * (∑ other_up,
+              GET_KERNEL_ENTRY up point.2 other_up * pattern_up other_up) := by
     rw [Finset.sum_mul_sum]
     refine Finset.sum_congr rfl (fun other_across _ =>
       Finset.sum_congr rfl (fun other_up _ => ?_))
     ring
-  rw [splits, is_an_eigen_pattern_across point.1, is_an_eigen_pattern_up point.2]
+  rw [splits, is_an_eigen_pattern_across point.1,
+    is_an_eigen_pattern_up point.2]
   ring
 
 /-- **The strength of a product pattern on the egg carton is the product of
@@ -473,6 +484,9 @@ theorem strength_of_a_product_pattern_on_the_egg_carton_is_the_product_of_the_tw
         Matrix.vecMul product_pattern (MAKE_EGG_CARTON_FEATURES across up) feature ^ 2
     strength = strength_across * strength_up := by
   unfold_named_pieces
+  -- The pattern pulled back to the features is, feature by feature, the
+  -- product of the two pulled-back patterns; then the sum of squares splits
+  -- across the pairs of features.
   have pulled_back_is_a_product (feature : FeaturesAcross × FeaturesUp) :
       Matrix.vecMul (fun point : PointsAcross × PointsUp =>
           pattern_across point.1 * pattern_up point.2)
@@ -510,6 +524,7 @@ theorem egg_carton_sine_and_cosine_products_make_every_point_equally_steadfast
           + (Real.sin (pair.1 * across) * Real.cos (pair.2 * up)) ^ 2
           + (Real.sin (pair.1 * across) * Real.sin (pair.2 * up)) ^ 2
         = 1 := by
+    -- Each direction contributes sine squared plus cosine squared, which is 1.
     have across_pair := Real.sin_sq_add_cos_sq (pair.1 * across)
     have up_pair := Real.sin_sq_add_cos_sq (pair.2 * up)
     calc (Real.cos (pair.1 * across) * Real.cos (pair.2 * up)) ^ 2
@@ -517,7 +532,8 @@ theorem egg_carton_sine_and_cosine_products_make_every_point_equally_steadfast
             + (Real.sin (pair.1 * across) * Real.cos (pair.2 * up)) ^ 2
             + (Real.sin (pair.1 * across) * Real.sin (pair.2 * up)) ^ 2
         = (Real.sin (pair.1 * across) ^ 2 + Real.cos (pair.1 * across) ^ 2)
-            * (Real.sin (pair.2 * up) ^ 2 + Real.cos (pair.2 * up) ^ 2) := by ring
+            * (Real.sin (pair.2 * up) ^ 2 + Real.cos (pair.2 * up) ^ 2) := by
+          ring
       _ = 1 := by rw [across_pair, up_pair, mul_one]
   simp [each_pair_gives_one]
 
@@ -537,14 +553,19 @@ theorem tent_wave_pair_adds_to_between_a_half_and_one
   unfold_named_pieces
   have first_height : 0 ≤ |cosine_like| := abs_nonneg _
   have second_height : 0 ≤ |sine_like| := abs_nonneg _
+  -- Squaring "the heights add to one" gives the squares as one minus twice
+  -- the product of the heights.
   have squares_from_heights :
-      cosine_like ^ 2 + sine_like ^ 2 = 1 - 2 * (|cosine_like| * |sine_like|) := by
+      cosine_like ^ 2 + sine_like ^ 2
+        = 1 - 2 * (|cosine_like| * |sine_like|) := by
     rw [← sq_abs cosine_like, ← sq_abs sine_like]
-    have : (|cosine_like| + |sine_like|) ^ 2 = 1 := by rw [heights_add_to_one, one_pow]
+    have heights_squared_add_to_one : (|cosine_like| + |sine_like|) ^ 2 = 1 := by
+      rw [heights_add_to_one, one_pow]
     linarith [add_sq |cosine_like| |sine_like|]
   have product_is_not_negative : 0 ≤ |cosine_like| * |sine_like| :=
     mul_nonneg first_height second_height
-  have product_is_at_most_a_quarter : |cosine_like| * |sine_like| ≤ 1 / 4 := by
+  have product_is_at_most_a_quarter :
+      |cosine_like| * |sine_like| ≤ 1 / 4 := by
     nlinarith [sq_nonneg (|cosine_like| - |sine_like|)]
   refine ⟨⟨by linarith, by linarith⟩, ?_⟩
   constructor
@@ -573,6 +594,8 @@ theorem tent_wave_egg_carton_products_add_to_between_a_quarter_and_one
         + (sine_like_across * cosine_like_up) ^ 2 + (sine_like_across * sine_like_up) ^ 2
     1 / 4 ≤ sum_of_squares ∧ sum_of_squares ≤ 1 := by
   unfold_named_pieces
+  -- The sum of the four squares is the product of the sum across and the sum
+  -- up, each between a half and one.
   obtain ⟨⟨across_at_least_half, across_at_most_one⟩, _⟩ :=
     tent_wave_pair_adds_to_between_a_half_and_one cosine_like_across sine_like_across
       heights_across_add_to_one
@@ -580,8 +603,10 @@ theorem tent_wave_egg_carton_products_add_to_between_a_quarter_and_one
     tent_wave_pair_adds_to_between_a_half_and_one cosine_like_up sine_like_up
       heights_up_add_to_one
   have is_a_product :
-      (cosine_like_across * cosine_like_up) ^ 2 + (cosine_like_across * sine_like_up) ^ 2
-          + (sine_like_across * cosine_like_up) ^ 2 + (sine_like_across * sine_like_up) ^ 2
+      (cosine_like_across * cosine_like_up) ^ 2
+          + (cosine_like_across * sine_like_up) ^ 2
+          + (sine_like_across * cosine_like_up) ^ 2
+          + (sine_like_across * sine_like_up) ^ 2
         = (cosine_like_across ^ 2 + sine_like_across ^ 2)
           * (cosine_like_up ^ 2 + sine_like_up ^ 2) := by ring
   rw [is_a_product]
