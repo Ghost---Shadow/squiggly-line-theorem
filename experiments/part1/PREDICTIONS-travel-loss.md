@@ -1,9 +1,9 @@
 # Predictions for the travel-loss notebook
 
-Written on 8 Dec 2026 by the manager session, **before** `travel_loss.ipynb` exists and before
+Written on 8 Dec 2026 by the manager session, **before** `../../book/details-travel/travel-loss/travel_loss.ipynb` exists and before
 any run. The claims are those of
-[`book/notes/networks/travel-loss.md`](../../book/notes/networks/travel-loss.md) and
-[`TravelLoss.lean`](../../lean/SquigglyLine/Networks/TravelLoss.lean). The bounds below are fixed
+[`book/details-travel/travel-loss/README.md`](../../book/details-travel/travel-loss/README.md) and
+[`TravelLoss.lean`](../../book/details-travel/travel-loss/TravelLoss.lean). The bounds below are fixed
 here and are not moved after the run. A prediction that fails is reported as failed.
 
 ## Setup
@@ -91,7 +91,7 @@ network's trip at this width, and the page says so.
 
 ## Verdict (8 Dec 2026, after the run)
 
-From `travel_loss.ipynb` and `results/travel_loss.json`. Nothing above was changed after the run.
+From `../../book/details-travel/travel-loss/travel_loss.ipynb` and `results/travel_loss.json`. Nothing above was changed after the run.
 The run was on the CPU.
 
 | item | measured | verdict |

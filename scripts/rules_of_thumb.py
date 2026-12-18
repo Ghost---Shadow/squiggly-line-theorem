@@ -1,6 +1,6 @@
 """The rules of thumb, turned round: from each page of the book to the rules collected from it.
 
-    python scripts/rules_of_thumb.py index             # print book/rules-of-thumb/inverted-index.md
+    python scripts/rules_of_thumb.py index             # print book/rules-of-thumb/inverted-index/README.md
     python scripts/rules_of_thumb.py index --write     # write it
     python scripts/rules_of_thumb.py index --check     # exit 1 when it is out of date or a page is missed
     python scripts/rules_of_thumb.py stale             # the pages changed since their rules were collected
@@ -9,14 +9,14 @@
 
 What is written by hand, and what is made from it:
 
-- `book/rules-of-thumb/README.md` is written by hand. It is the checklist. A rule is a line
+- `book/rules-of-thumb/the-checklist/README.md` is written by hand. It is the checklist. A rule is a line
   `- [ ] **O1. The rule.**` followed by indented lines, and the links to pages of the book in
   those lines say where the rule comes from.
 - `book/rules-of-thumb/pages-read.tsv` is the record of the reading: one row for each page of the
   book, with a fingerprint of the page's text when its rules were collected, and, for a page that
   no rule comes from, the reason. `mark-read` writes the fingerprints; the reasons are written by
   hand.
-- `book/rules-of-thumb/inverted-index.md` is made by this script from the two. Do not edit it.
+- `book/rules-of-thumb/inverted-index/README.md` is made by this script from the two. Do not edit it.
 
 The check fails when
 - the index is not what `index --write` would write. That happens when the checklist changed, and
@@ -41,9 +41,9 @@ from pathlib import Path
 REPOSITORY = Path(__file__).resolve().parent.parent
 BOOK = REPOSITORY / "book"
 FOLDER = BOOK / "rules-of-thumb"
-CHECKLIST = FOLDER / "README.md"
+CHECKLIST = FOLDER / "the-checklist" / "README.md"
 PAGES_READ = FOLDER / "pages-read.tsv"
-INDEX = FOLDER / "inverted-index.md"
+INDEX = FOLDER / "inverted-index" / "README.md"
 LIST_NOTES = BOOK / "tools" / "list_notes.py"
 
 NOT_TRACKED = "-"   # the fingerprint of a page a script writes: it changes too often to follow
@@ -59,7 +59,8 @@ def read_text(path: Path) -> str:
 def list_book_pages() -> list[str]:
     """The pages of the book in reading order, as paths from book/."""
     result = subprocess.run([sys.executable, str(LIST_NOTES), "web"], capture_output=True, text=True, check=True)
-    return [line.strip() for line in result.stdout.splitlines() if line.strip()]
+    pages = [line.strip() for line in result.stdout.splitlines() if line.strip()]
+    return [page for page in pages if not page.startswith("rules-of-thumb/")]   # the part about the rules is not one of the pages they come from
 
 
 def get_fingerprint(page: str) -> str:
@@ -90,8 +91,8 @@ def read_rules() -> tuple[list[dict], list[str]]:
             rule = None
         if rule is not None:
             for link in PAGE_LINK.findall(line):
-                page = (FOLDER / link).resolve().relative_to(BOOK.resolve()).as_posix()
-                if page not in rule["pages"]:
+                page = (CHECKLIST.parent / link).resolve().relative_to(BOOK.resolve()).as_posix()
+                if page not in rule["pages"] and not page.startswith("rules-of-thumb/"):
                     rule["pages"].append(page)
     labels = [rule["label"] for rule in rules]
     for label in sorted(set(labels)):
@@ -162,7 +163,7 @@ def make_index() -> tuple[str, list[str]]:
         "",
         "# Inverted index: from each page of the book to its rules of thumb",
         "",
-        "The [checklist](README.md) goes from a rule to the pages it comes from. This page goes the other",
+        "The [checklist](../the-checklist/README.md) goes from a rule to the pages it comes from. This page goes the other",
         "way: every page of the book, in reading order, with the rules collected from it. It answers two",
         "questions. Has every page been read for rules? And has a page changed since it was read?",
         "",

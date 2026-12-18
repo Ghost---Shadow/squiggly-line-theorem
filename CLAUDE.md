@@ -29,9 +29,9 @@ leave lines out; a chapter may leave lines out on purpose, `book/WRITING.md`). C
 
 ## The rules of thumb
 
-`book/rules-of-thumb/README.md` is a checklist of best practices for a training run: what
+`book/rules-of-thumb/the-checklist/README.md` is a checklist of best practices for a training run: what
 practitioners say, what the model of the book says, and the page to read. It is written by hand,
-and `book/rules-of-thumb/formulas.md` has its formulas. `book/rules-of-thumb/inverted-index.md`
+and `book/rules-of-thumb/formulas/README.md` has its formulas. `book/rules-of-thumb/inverted-index/README.md`
 goes the other way, from each page of the book to its rules, and is generated. CI fails when it is
 out of date, and it goes out of date whenever a page of the book changes: the index then marks
 the page "changed since read".
@@ -39,7 +39,7 @@ the page "changed since read".
 ```bash
 python scripts/rules_of_thumb.py index --write    # after any change to a page of the book or to the checklist
 python scripts/rules_of_thumb.py stale            # the pages changed since their rules were collected
-python scripts/rules_of_thumb.py mark-read 19-the-largest-step.md   # after reading a page again for rules
+python scripts/rules_of_thumb.py mark-read connection-to-how-training-works/the-largest-step/README.md   # after reading a page again for rules
 ```
 
 The same two pages are also a Claude skill, `.claude/skills/training-rules-of-thumb/`, for an agent
@@ -85,8 +85,8 @@ that file.
    the call, and write down any decision that is not obvious in the commit message and in the
    closing message. When a turn leaves an obvious next step (a follow-up experiment, a fix,
    an open item you named), do it in the same turn instead of offering it.
-2. Build only what you changed: `cd lean && lake build SquigglyLine.Theorem.<File>`. A new
-   file must be added to `lean/SquigglyLine.lean` or CI and the axiom check will not see it.
+2. Build only what you changed: `cd book && lake build «<part>».«<page>».<File>`. A new
+   file must be imported by `book/SquigglyLine.lean` or CI and the axiom check will not see it.
    Then `lake build` for the whole library, and `python scripts/print_axioms.py --write`
    and `--check`.
 3. Regenerate the pages: `python scripts/find_theorem.py index --write`, and
@@ -204,7 +204,7 @@ A fresh container has no Lean and no PyTorch. Install them once:
 
     curl -sSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
     export PATH=$HOME/.elan/bin:$PATH
-    (cd lean && lake exe cache get)            # prebuilt Mathlib, a few minutes
+    (cd book && lake exe cache get)            # prebuilt Mathlib, a few minutes
     pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
     pip install -r requirements.txt
 
@@ -227,7 +227,7 @@ diagram goes in a **Jupyter notebook** (`.ipynb`) under `experiments/`, not in a
   (`../../book/NN-name.md`), to the Lean file it tests and to the plain-English page. Each
   section header names the chapter section its claim comes from. The chapter links to its
   notebook in turn ("In the repository" and "Run it yourself").
-- **Diagrams and graphs are drawn in the notebook** and saved to `book/figures/` from a cell
+- **Diagrams and graphs are drawn in the notebook** and saved next to the page (the page's own folder, no number in the name) from a cell
   there, so a figure can be traced to the cell that made it.
 - **Existing scripts** that draw diagrams (`experiments/connections/draw_*_diagrams.py`,
   `experiments/diagrams/draw_ch*.py`) are to be moved into notebooks; `PROGRESS.md` lists it.
@@ -242,7 +242,7 @@ and still apply. They are what keeps a measured claim honest.
   confirm is not evidence. (Thresholds of regression-style assertions in notebooks are set
   from measured numbers with a stated margin, as `experiments/WRITING.md` says.)
 - **No hardcoded conclusion blocks.** Print only what the script computed. A "KEY FINDINGS"
-  block of literal text is a conclusion written before the data. See `book/notes/EXPERIMENT_LOG.md`.
+  block of literal text is a conclusion written before the data. See `book/details-folds/EXPERIMENT_LOG/README.md`.
 - **Report the vertical residual next to every Euclidean distance.** The loss only sees the
   vertical one.
 - **Hold amplitude fixed when varying squiggliness.** Polynomial degree and unscaled width
@@ -256,4 +256,4 @@ and still apply. They are what keeps a measured claim honest.
 
 Where the rules for the work itself are kept: `lean/STYLE.md` and `lean/PORTING.md` for the
 Lean code, `book/WRITING.md` for chapters, `experiments/WRITING.md` for notebooks and figures,
-`book/notes/wishlist.md` for what to prove next, and `CONTRIBUTING.md` for contributors.
+`book/what-is-not-here/wishlist/README.md` for what to prove next, and `CONTRIBUTING.md` for contributors.

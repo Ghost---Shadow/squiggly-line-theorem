@@ -1,27 +1,26 @@
-"""The reading order of the book with its notes in it, and the pages that list them.
+"""The reading order of the book, from its contents, and the page that lists the early access pages.
 
     python3 book/tools/list_notes.py web                  # the pages of the site, one path per line
     python3 book/tools/list_notes.py pdf [markers-folder] # the files of the PDF, in reading order
-    python3 book/tools/list_notes.py placement            # the reading order, notes in place
+    python3 book/tools/list_notes.py placement            # the reading order
     python3 book/tools/list_notes.py placement --tsv      # the same for the build scripts
     python3 book/tools/list_notes.py index                # print book/notes/README.md
-    python3 book/tools/list_notes.py index --write        # write book/notes/README.md and the rows
-                                                          # of the notes in the tables of book/README.md
-    python3 book/tools/list_notes.py index --check        # exit 1 when either is out of date
+    python3 book/tools/list_notes.py index --write        # write book/notes/README.md
+    python3 book/tools/list_notes.py index --check        # exit 1 when it is out of date, or when a
+                                                          # page is missing from the contents
 
-This is the one place that says which notes are in the book and where. Every Markdown page under
-book/notes/ is a page of the book (early access, not yet edited to the standard of the chapters),
-except the housekeeping pages (a hand-off and the release notes). A page follows a chapter:
+The contents in book/README.md is the one place that says which pages are in the book and in what
+order. The book is a set of parts. Each part is a folder of book/, and each page of a part is a
+folder with a README.md in it; the figures, the notebooks and the Lean files of the page sit next to
+it. A page with a number in chapters.py is a chapter. Every other page is early access (not yet
+edited to the standard of the chapters). The housekeeping pages of book/notes/ (a hand-off and the
+release notes) are not pages of the book.
 
-1. if it is in AFTER_CHAPTER below, the chapter given there;
-2. otherwise the lowest-numbered chapter that links to it;
-3. a page with neither is an error, so that a new note is either linked from a chapter or placed in
-   AFTER_CHAPTER. Every command fails and names it.
-
-The pages after one chapter go in the order of AFTER_CHAPTER, then the others by the place of their
-first link in the chapter, then by path. The theorem index is not placed: on the web it is back
-matter after the glossary, and it is not in the PDF. book/notes/README.md, the list of all the
-notes, is not in the PDF either, and not in the reading order.
+Every page folder must be listed in the contents, once, and every page in the contents must exist:
+every command fails and names what is wrong. The theorem index is not in the contents: on the web
+it is back matter after the glossary, and it is not in the PDF. The Rules of thumb part is on the
+web and not in the PDF. book/notes/README.md, the list of the early access pages, is not in the PDF
+and not in the reading order.
 
 Only the standard library is needed.
 """
@@ -29,53 +28,16 @@ import pathlib
 import re
 import sys
 
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from chapters import CHAPTERS, NUMBER_OF  # noqa: E402
+
 BOOK = pathlib.Path(__file__).resolve().parent.parent
 NOTES = BOOK / "notes"
 INDEX = NOTES / "README.md"
 BOOK_README = BOOK / "README.md"
 
-# The chapter number -> the notes that follow it, in order.
-AFTER_CHAPTER = {
-    2: ["lean-axioms.md"],
-    6: ["theorem/phase-matching.md"],
-    7: ["theorem/general-theorem.md"],
-    8: ["RESOLUTION.md", "EXPERIMENT_LOG.md"],
-    9: ["networks/fourier-parameters.md", "networks/travel-loss.md"],
-    10: ["networks/chain-of-markov-chains.md", "networks/fourier-and-relu-bridge.md",
-         "networks/relu-tent-families.md", "networks/relu-rank.md"],
-    11: ["networks/kernel-trick.md", "networks/fourier-lift.md", "networks/radial-basis.md",
-         "networks/position-embeddings.md"],
-    12: ["networks/three-polarizers.md", "networks/wind-tunnel-and-polarizers.md",
-         "networks/polarizer-classifier.md", "networks/rubber-discs.md",
-         "networks/rubber-disc-plate.md", "networks/packed-discs.md"],
-    16: ["insights.md"],
-    20: ["supporting/training/weight-decay.md", "supporting/training/when-to-stop.md"],
-    30: ["supporting/network-shape/vanishing-gradients.md", "supporting/network-shape/gain.md"],
-    32: ["supporting/network-shape/depth-separation.md",
-         "supporting/network-shape/universal-approximation.md",
-         "connections/squiggles-per-parameter.md"],
-    45: ["supporting/new-inputs/forgetting.md",
-         "supporting/new-inputs/stubborn-and-steadfast.md"],
-    47: ["supporting-proofs.md", "wishlist.md", "literature-survey.md"],
-    49: ["connections/p-versus-np.md", "connections/amplification.md",
-         "connections/looped-transformers.md", "connections/test-time-compute.md"],
-    50: ["connections/egg-carton.md", "connections/hyper-egg-carton-reach.md"],
-    51: ["connections/fourier-series.md", "connections/fourier-fractal.md"],
-    53: ["connections/swiglu.md", "connections/swiglu-trade.md"],
-    54: ["connections/long-context-positions.md"],
-    55: ["connections/long-context-bounds.md"],
-    56: ["connections/long-context.md"],
-    57: ["connections/long-context-state.md"],
-    59: ["connections/long-context-sources.md"],
-    60: ["connections/egg-carton-transformer.md", "connections/position-score-transformer.md",
-         "connections/thinned-keys.md", "connections/README.md"],
-    61: ["networks/double-descent.md", "networks/noise-on-double-descent.md",
-         "networks/double-descent-sides.md", "connections/double-descent-egg-carton.md",
-         "networks/denoising-with-double-descent.md"],
-}
-
 THEOREM_INDEX = "theorem-index.md"   # back matter, web only
-BACK_MATTER = ["glossary.md", "references.md", "how-to-cite.md", "license.md"]
+BACK_MATTER = ["front-and-back-matter/glossary/README.md", "front-and-back-matter/references/README.md", "front-and-back-matter/how-to-cite/README.md", "front-and-back-matter/license/README.md"]
 HOUSEKEEPING = re.compile(r"^(handoff-.*|release-notes-v.*|review-.*)\.md$")
 # The answer keys to the exercises are kept out of the public repository (.gitignore), so they are
 # on the author's disk and not in CI. They are never pages of the book.
@@ -94,8 +56,10 @@ HEADER = """\
 hand. `python3 book/tools/list_notes.py index --check` fails when it is out of date. -->
 """
 
-ROW_TEXT = "Early access."
-LINK = re.compile(r"\]\((?:\./)?notes/([^)#\s]+\.md)")
+
+PART_HEADING = re.compile(r"^### Part [IVXLC]+\.\s*(.*)$")
+ROW_LINK = re.compile(r"^\|\s*\[[^\]]*\]\(([^)#\s]+/README\.md)\)")
+NOT_IN_THE_PDF = ("rules-of-thumb/",)
 
 
 def title_of(path):
@@ -109,90 +73,79 @@ def title_of(path):
     return path.stem
 
 
+def contents():
+    """[(part title, [page path relative to book/])] from the contents in book/README.md."""
+    parts = []
+    for line in BOOK_README.read_text(encoding="utf-8").splitlines():
+        heading = PART_HEADING.match(line)
+        if heading:
+            parts.append((heading.group(1).strip(), []))
+        elif line.startswith("## "):
+            if parts and parts[-1][0] is not None:
+                parts.append((None, []))
+        elif parts and parts[-1][0] is not None:
+            row = ROW_LINK.match(line)
+            if row:
+                parts[-1][1].append(row.group(1))
+    return [(title, pages) for title, pages in parts if title is not None]
+
+
+def page_folders():
+    """Every folder of book/ that holds a page: <part>/<page>/README.md."""
+    return sorted(
+        path.relative_to(BOOK).as_posix()
+        for path in BOOK.glob("*/*/README.md")
+        if path.parts[len(BOOK.parts)] not in ("notes", "tools", "html", "pdf", "build", "figures", "proposals")
+    )
+
+
+def listed_pages():
+    """The pages of the contents plus the front and back matter, as paths relative to book/."""
+    pages = [page for _, group in contents() for page in group]
+    return pages
+
+
+def check_contents():
+    """The problems with the contents, as a list of sentences."""
+    problems = []
+    listed = listed_pages()
+    seen = set()
+    for page in listed:
+        if page in seen:
+            problems.append(f"the contents lists {page} twice")
+        seen.add(page)
+        if not (BOOK / page).exists():
+            problems.append(f"the contents lists {page}, which does not exist")
+    front = {file for number, file in CHAPTERS if number == 0} | set(BACK_MATTER)
+    front.add("front-and-back-matter/preliminaries/README.md")
+    for folder in page_folders():
+        if folder not in seen and folder not in front:
+            problems.append(f"{folder} is a page that the contents does not list")
+    titles = {}
+    for page in listed:
+        if (BOOK / page).exists():
+            title = title_of(BOOK / page)
+            if title in titles:
+                problems.append(f"the pages {titles[title]} and {page} have the same title")
+            titles[title] = page
+    return problems
+
+
 def chapter_files():
     """Chapter files, preface included, as (number, file name, title as written)."""
-    return [(int(path.name[:2]), path.name, title_of(path)) for path in sorted(BOOK.glob("[0-9][0-9]-*.md"))]
-
-
-def note_paths():
-    """Every note except the index page, the housekeeping pages and the theorem index."""
-    result = []
-    for path in sorted(NOTES.rglob("*.md")):
-        relative = path.relative_to(NOTES).as_posix()
-        if path == INDEX or HOUSEKEEPING.match(path.name) or relative == THEOREM_INDEX:
-            continue
-        if relative.split("/")[0] in PRIVATE_FOLDERS:
-            continue
-        result.append(relative)
-    return result
-
-
-def placement():
-    """{chapter number: [note paths under book/notes/]} in reading order. Exits on a lost note."""
-    notes = note_paths()
-    listed = {}
-    for number, paths in AFTER_CHAPTER.items():
-        for note in paths:
-            if note not in notes:
-                sys.exit(f"list_notes.py: AFTER_CHAPTER names a note that does not exist: {note}")
-            if note in listed:
-                sys.exit(f"list_notes.py: AFTER_CHAPTER lists {note} twice")
-            listed[note] = (number, paths.index(note))
-
-    first_link = {}   # (chapter number, note) -> place of the first link
-    for number, file, _ in chapter_files():
-        if number == 0:
-            continue
-        text = (BOOK / file).read_text(encoding="utf-8")
-        for match in LINK.finditer(text):
-            first_link.setdefault((number, match.group(1)), match.start())
-    lowest = {}
-    for (number, note), _ in first_link.items():
-        lowest[note] = min(number, lowest.get(note, number))
-
-    entries = {}
-    lost = []
-    for note in notes:
-        if note in listed:
-            number, rank = listed[note]
-            key = (0, rank, 0, note)
-        elif note in lowest:
-            number = lowest[note]
-            key = (1, 0, first_link[(number, note)], note)
-        else:
-            lost.append(note)
-            continue
-        entries.setdefault(number, []).append((key, note))
-    if lost:
-        sys.exit("list_notes.py: these notes have no place in the book: no chapter links to them and they "
-                 "are not in AFTER_CHAPTER: " + ", ".join(lost))
-    result = {number: [note for _, note in sorted(items)] for number, items in entries.items()}
-
-    numbers = {number for number, _, _ in chapter_files()}
-    missing = [number for number in result if number not in numbers]
-    if missing:
-        sys.exit(f"list_notes.py: no chapter file for chapter number(s) {missing}")
-
-    titles = {}
-    for items in result.values():
-        for note in items:
-            title = title_of(NOTES / note)
-            if title in titles:
-                sys.exit(f"list_notes.py: the notes {titles[title]} and {note} have the same title")
-            titles[title] = note
-    return result
+    return [(number, name, title_of(BOOK / name)) for number, name in CHAPTERS]
 
 
 def reading_order():
     """(path relative to book/, title, is_early_access_page) for every page of the reading order."""
-    by_number = placement()
     order = []
-    for number, file, title in chapter_files():
-        order.append((file, title, False))
-        if number == 0:
-            order.append(("preliminaries.md", title_of(BOOK / "preliminaries.md"), False))
-        for note in by_number.get(number, []):
-            order.append((f"notes/{note}", title_of(NOTES / note), True))
+    preface = [file for number, file in CHAPTERS if number == 0][0]
+    order.append((preface, title_of(BOOK / preface), False))
+    preliminaries = "front-and-back-matter/preliminaries/README.md"
+    order.append((preliminaries, title_of(BOOK / preliminaries), False))
+    for _, pages in contents():
+        for page in pages:
+            order.append((page, title_of(BOOK / page), page not in NUMBER_OF))
     return order
 
 
@@ -212,11 +165,13 @@ def web_pages():
 
 
 def pdf_files(markers):
-    """The files of the PDF. A marker file before each note makes the filter put the line "Early
-    access: ..." under the note's title, which the filter cannot find out by itself."""
+    """The files of the PDF. A marker file before each early access page makes the filter put the
+    line "Early access: ..." under the page's title, which the filter cannot find out by itself."""
     files = []
     count = 0
     for path, _, early in reading_order() + back_matter(with_theorem_index=False):
+        if path.startswith(NOT_IN_THE_PDF):
+            continue
         if early and markers is not None:
             count += 1
             marker = markers / f"note-{count:03d}.md"
@@ -227,44 +182,17 @@ def pdf_files(markers):
 
 
 def index_page():
-    by_number = placement()
-    titles = {number: re.sub(r"^\d+\.\s*", "", title) for number, _, title in chapter_files()}
-    lines = [HEADER, "# Notes (early access)", "", INTRO, ""]
-    for number in sorted(by_number):
-        lines += [f"## After chapter {number}, {titles[number]}", ""]
-        for note in by_number[number]:
-            lines.append(f"- [{title_of(NOTES / note)}]({note})")
+    lines = [HEADER, "# Early access pages", "", INTRO, ""]
+    for title, pages in contents():
+        early = [page for page in pages if page not in NUMBER_OF]
+        if not early:
+            continue
+        lines += [f"## {title}", ""]
+        for page in early:
+            lines.append(f"- [{title_of(BOOK / page)}](../{page})")
         lines.append("")
     lines += ["## Back matter", "", f"- [{title_of(NOTES / THEOREM_INDEX)}]({THEOREM_INDEX})", ""]
     return "\n".join(lines).rstrip("\n") + "\n"
-
-
-def book_readme():
-    """book/README.md with one row under each chapter row for each page that follows the chapter."""
-    raw = BOOK_README.read_bytes().decode("utf-8")
-    newline = "\r\n" if "\r\n" in raw else "\n"
-    by_number = placement()
-    result = []
-    in_chapter_table = False
-    for line in raw.split(newline):
-        if not line.startswith("|"):
-            in_chapter_table = False
-            result.append(line)
-            continue
-        cells = [cell.strip() for cell in line.strip().strip("|").split("|")]
-        if cells[0] == "Chapter":
-            in_chapter_table = True
-        if in_chapter_table:
-            if cells[0].startswith("[") and "](notes/" in cells[0]:
-                continue   # a generated row: written again below
-            if len(cells) > 2:   # the third column of an earlier version of this tool
-                line = "|---|---|" if cells[0].startswith("-") else "| " + " | ".join(cells[:2]) + " |"
-        result.append(line)
-        chapter = re.match(r"\[[^\]]*\]\((\d\d)-[^)]*\.md\)$", cells[0])
-        if in_chapter_table and chapter:
-            for note in by_number.get(int(chapter.group(1)), []):
-                result.append(f"| [{title_of(NOTES / note)}](notes/{note}) | {ROW_TEXT} |")
-    return newline.join(result)
 
 
 def check_text(path, expected, name):
@@ -282,6 +210,11 @@ def print_lines(lines):
 def main(arguments):
     command = arguments[0] if arguments else ""
     rest = arguments[1:]
+    problems = check_contents()
+    if problems:
+        for problem in problems:
+            print(f"list_notes.py: {problem}", file=sys.stderr)
+        return 1
     if command == "web" and not rest:
         print_lines(web_pages())
         return 0
@@ -301,21 +234,19 @@ def main(arguments):
         return 0
     if command == "index" and len(rest) <= 1:
         mode = rest[0] if rest else None
-        page, readme = index_page(), book_readme()
+        page = index_page()
         if mode is None:
             sys.stdout.write(page)
             return 0
         if mode == "--write":
             INDEX.write_text(page, encoding="utf-8", newline="\n")
-            BOOK_README.write_bytes(readme.encode("utf-8"))
-            print("wrote book/notes/README.md and the rows of the notes in book/README.md")
+            print("wrote book/notes/README.md")
             return 0
         if mode == "--check":
-            good = check_text(INDEX, page, "book/notes/README.md")
-            good = check_text(BOOK_README, readme, "book/README.md") and good
-            if good:
-                print("book/notes/README.md and the rows of the notes in book/README.md are up to date")
-            return 0 if good else 1
+            if check_text(INDEX, page, "book/notes/README.md"):
+                print("book/notes/README.md is up to date, and every page is in the contents")
+                return 0
+            return 1
     print(__doc__)
     return 2
 

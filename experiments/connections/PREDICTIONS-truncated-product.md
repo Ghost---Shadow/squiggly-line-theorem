@@ -1,10 +1,10 @@
 # Predictions: multiplying two matrices on their lowest frequencies only
 
-Written on 8 Dec 2026, before the notebook `truncated_product.ipynb` exists. The author's
+Written on 8 Dec 2026, before the notebook `../../book/connection-to-egg-cartons/the-egg-carton-transformer/truncated_product.ipynb` exists. The author's
 question (8 Dec 2026): take the Fourier transform of two `N × N` matrices, drop the higher
 frequencies so that each has a fixed size, and multiply those; the multiply then does not grow
 with `N`. The chapter is
-[`60-the-egg-carton-transformer.md`](../../book/60-the-egg-carton-transformer.md), section 4.
+[`connection-to-egg-cartons/the-egg-carton-transformer/README.md`](../../book/connection-to-egg-cartons/the-egg-carton-transformer/README.md), section 4.
 Keeping a fixed number of components of an attention matrix is an established family of
 methods (low-rank attention); this checks what the Fourier version keeps and loses.
 

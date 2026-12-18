@@ -21,25 +21,25 @@ would silence it.
 
 Everything below was compared. Matches are not listed. Mismatches:
 
-1. `book/01-two-distances.md` line 104: text says "To run all of Part I:
+1. `book/the-squiggly-line-theorem/two-distances/README.md` line 104: text says "To run all of Part I:
    `python experiments/part1/run_all.py`". Notebook side: there is no `run_all.py` in
    `experiments/part1/` (and `experiments/part1/README.md` does not mention one; it uses
    `jupyter nbconvert --execute`). **Wrong, must fix.**
-2. `book/03-slope.md` "Run it yourself": text says "For 720 random sine models of 1, 3, 10 and
+2. `book/the-squiggly-line-theorem/slope/README.md` "Run it yourself": text says "For 720 random sine models of 1, 3, 10 and
    30 terms ... and random data points". Notebook says 4 sizes x 3 models = 12 models, with 60
    data points each = 720 (model, point) trials. The figure legend ("720 random sine models
    and data points") has the same loose wording. Say "720 trials on 12 random sine models".
-3. `book/03-slope.md`: text says the measured gap for straight lines is "below 1e-15". Notebook
+3. `book/the-squiggly-line-theorem/slope/README.md`: text says the measured gap for straight lines is "below 1e-15". Notebook
    prints 4.4e-16 (true) but the assertion only demands `< 2e-4`. The number is right; the
    check would not catch a 1e-5 error.
-4. `book/04-nearness.md` caption of `04-before-and-after-warp.png`: "about 0.4 to 0.6 before the
+4. `book/the-squiggly-line-theorem/nearness/README.md` caption of `04-before-and-after-warp.png`: "about 0.4 to 0.6 before the
    warp and about 1e-14 after". Notebook/figure: before 0.36, 0.56, 0.57; after 2e-15, 6e-15,
    2e-14. Rounded, acceptable, but "about 0.4 to 0.6" starts at 0.36 and "about 1e-14" spans
    a factor of ten. Nit.
-5. `book/06-the-sine.md` text and figure title "falls thirty times / about 30 times": this
+5. `book/the-squiggly-line-theorem/the-sine/README.md` text and figure title "falls thirty times / about 30 times": this
    notebook measures 28 (0.6128 / 0.0220); the book's own table gives 29.6. Fine as "about",
    nit only.
-6. `book/06-the-sine.md` "A model that learns": "larger models reached a loss of 0.05 in fewer
+6. `book/the-squiggly-line-theorem/the-sine/README.md` "A model that learns": "larger models reached a loss of 0.05 in fewer
    steps". Notebook medians for sizes 1, 2, 4, 8, 16, 32, 64 are 186, 133, 111, 155, 133, 57,
    19: not monotone (4 terms 111, 8 terms 155). The figure title in the notebook ("larger
    models also reach a fixed loss in fewer steps") says the general thing; the chapter's
@@ -191,7 +191,7 @@ Thresholds changed after a failed run (the four the proposal lists):
 I ran `scripts/initial_mse.py` (about 10 seconds, not "~1 minute" as its docstring says). It
 gives He means 1.073, 1.021, 1.069, 1.104, 1.034 against theory 1.034, so "the widths agree"
 holds within about 2 standard errors (width 256 is the largest, at 1.9 s.e.). That matches
-`graphs/readme_initial_mse.png`.
+`book/the-squiggly-line-theorem/the-blind-loss/readme_initial_mse.png`.
 
 How the two setups differ:
 
@@ -224,9 +224,9 @@ this is the state of the files when I ran it.)
 
 ## Must fix before publishing
 
-1. `book/01-two-distances.md` line 104: remove or correct "`python experiments/part1/run_all.py`"
+1. `book/the-squiggly-line-theorem/two-distances/README.md` line 104: remove or correct "`python experiments/part1/run_all.py`"
    (the file does not exist), or add a `run_all.py`.
-2. `book/03-slope.md`: "720 random sine models" should be 720 trials on 12 models.
+2. `book/the-squiggly-line-theorem/slope/README.md`: "720 random sine models" should be 720 trials on 12 models.
 3. Checks that cannot fail, but are described as tests of the claim: ch1 and ch3 "nearest <=
    vertical" (the helper clamps to the vertical error), ch4 "slope tax" (vertical <= 2 < the
    budget always). Either fix the check (do not clamp in the helper for these; use a regime

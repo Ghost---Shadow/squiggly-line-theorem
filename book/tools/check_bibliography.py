@@ -42,6 +42,8 @@ import pathlib
 import re
 import sys
 
+from chapters import CHAPTERS
+
 BOOK = pathlib.Path(__file__).resolve().parent.parent
 ROOT = BOOK.parent
 BIB = ROOT / "references.bib"
@@ -151,8 +153,8 @@ def check_entries(entries):
 def chapter_files(wanted=()):
     wanted = {number.zfill(2) for number in wanted}
     return [
-        chapter for chapter in sorted(BOOK.glob("[0-9][0-9]-*.md"))
-        if not chapter.name.startswith("00-") and (not wanted or chapter.name[:2] in wanted)
+        BOOK / name for number, name in CHAPTERS
+        if number != 0 and (not wanted or str(number).zfill(2) in wanted)
     ]
 
 
@@ -174,9 +176,9 @@ def run(wanted=(), strict=False, out=print):
         cited |= keys
         count += len(chapter_problems)
         for kind, detail in chapter_problems:
-            out(f"PROBLEM  {chapter.name}: {kind}: {detail}")
+            out(f"PROBLEM  {chapter.relative_to(BOOK).as_posix()}: {kind}: {detail}")
         for kind, detail in warnings:
-            out(f"warning  {chapter.name}: {kind}" + (f": {detail}" if detail else ""))
+            out(f"warning  {chapter.relative_to(BOOK).as_posix()}: {kind}" + (f": {detail}" if detail else ""))
     if strict and not wanted:
         for key in sorted(set(entries) - cited):
             out(f"warning  references.bib: entry cited by no chapter: {key}")

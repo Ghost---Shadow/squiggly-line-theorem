@@ -32,12 +32,15 @@ import pathlib
 import re
 import sys
 
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from chapters import NUMBER_OF  # noqa: E402
+
 BOOK = pathlib.Path(__file__).resolve().parent.parent
 ROOT = BOOK.parent
 
 lean_sources = [
     path.read_text(encoding="utf-8")
-    for path in (ROOT / "lean").rglob("*.lean")
+    for path in BOOK.rglob("*.lean")
     if ".lake" not in path.parts
 ]
 ALL_LEAN = "\n".join(lean_sources)
@@ -50,6 +53,13 @@ NOT_LEAN = {"snake_case", "SCREAMING_SNAKE_CASE", "PascalCase", "CITATION.bib"}
 
 def slug(heading):
     return re.sub(r"[^a-z0-9 _-]", "", heading.lower()).replace(" ", "-")
+
+
+def key(chapter):
+    try:
+        return chapter.relative_to(BOOK).as_posix()
+    except ValueError:
+        return chapter.name
 
 
 def check(chapter):
@@ -87,7 +97,7 @@ def check(chapter):
             if anchor not in {slug(heading) for heading in headings}:
                 problems.append(("broken anchor", target))
 
-    if chapter.name == "glossary.md":
+    if key(chapter) == "front-and-back-matter/glossary/README.md":
         rows = re.findall(r"^\| (`[^|]*) \|[^|]*\| \[`[^`]*`\]\(([^)]*)\) \|$", text, flags=re.M)
         for names, path in rows:
             source = (chapter.parent / path).read_text(encoding="utf-8")
@@ -95,7 +105,7 @@ def check(chapter):
                 if not re.search(r"(def|abbrev|structure|theorem)\s+" + re.escape(name) + r"\b", source):
                     problems.append(("not defined in " + pathlib.Path(path).name, name))
 
-    if re.match(r"\d\d-", chapter.name) and not chapter.name.startswith("00-"):
+    if NUMBER_OF.get(key(chapter), 0) != 0:
         if not re.match(r"# \d+\. \S", text):
             problems.append(("first line is not '# N. Title'", text.split("\n")[0][:60]))
         last = text.rstrip("\n").split("\n")[-1]
@@ -127,9 +137,10 @@ def main():
     strict = "--strict" in sys.argv[1:]
     require_diagrams = "--allow-missing-diagrams" not in sys.argv[1:]  # a diagram is required since 2 Dec 2026
     wanted = {number.zfill(2) for number in sys.argv[1:] if not number.startswith("--")}
+    candidates = sorted(set(BOOK / name for name in NUMBER_OF) | set(BOOK.glob("front-and-back-matter/*/README.md")))
     chapters = [
-        chapter for chapter in sorted(BOOK.glob("*.md"))
-        if chapter.name != "WRITING.md" and (not wanted or chapter.name[:2] in wanted)
+        chapter for chapter in candidates
+        if str(NUMBER_OF.get(key(chapter), "x")).zfill(2) in wanted or not wanted
     ]
     if wanted and len(chapters) != len(wanted):
         print("note: found", len(chapters), "chapter files for", len(wanted), "numbers")
@@ -138,13 +149,13 @@ def main():
         problems, warnings, pending = check(chapter)
         total += len(problems)
         for kind, detail in problems:
-            print(f"PROBLEM  {chapter.name}: {kind}: {detail}")
+            print(f"PROBLEM  {key(chapter)}: {kind}: {detail}")
         for kind, detail in warnings:
-            print(f"warning  {chapter.name}: {kind}: {detail}")
+            print(f"warning  {key(chapter)}: {kind}: {detail}")
         for path in sorted(set(pending)):
-            print(f"pending  {chapter.name}: links to {path}, not written yet")
+            print(f"pending  {key(chapter)}: links to {path}, not written yet")
         lines = chapter.read_text(encoding="utf-8").count("\n")
-        print(f"checked  {chapter.name} ({lines} lines)")
+        print(f"checked  {key(chapter)} ({lines} lines)")
     total += load_standard_checker().run(chapters, require_diagrams)
     total += load_bibliography_checker().run(wanted, strict)
     print("problems:", total)

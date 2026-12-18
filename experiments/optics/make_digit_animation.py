@@ -6,14 +6,14 @@ Run from the repository root (CPU only, deterministic):
     /c/ProgramData/miniconda3/python.exe experiments/optics/make_digit_animation.py
 
 Writes
-    book/figures/12-optical-digits.gif   ten frames, digits 0..9 in order, looping, 1.2 s a frame
-    book/figures/12-optical-digits.png   all ten digits at once (two rows of five input/screen pairs)
+    book/connection-to-exotic-hardware-light-and-rubber/polarizers/optical-digits.gif   ten frames, digits 0..9 in order, looping, 1.2 s a frame
+    book/connection-to-exotic-hardware-light-and-rubber/polarizers/optical-digits.png   all ten digits at once (two rows of five input/screen pairs)
 
 Which images: for each digit d the FIRST image labelled d in the MNIST test set. The rule is fixed
 here and is not changed by how an image looks, and a wrongly read one stays in.
 
 Device: kind "pol_stack3", seed 0, the saved plates results/plate_pol_stack3.npy, design gap read
-from results/sweep.json (the same rebuild as in polarizer_classifier.ipynb).
+from results/sweep.json (the same rebuild as in ../../book/connection-to-exotic-hardware-light-and-rubber/polarizer-classifier/polarizer_classifier.ipynb).
 
 Left panel: the strength of the light (|E|, as the digit sends it) over the 96 x 96 plate aperture.
 Right panel: the brightness |E_x|^2 + |E_y|^2 on the screen over the same 96 x 96 region. Every
@@ -44,8 +44,8 @@ from common import use_style
 
 torch.set_default_dtype(torch.float32)      # common.py sets float64; every tensor here says its dtype anyway
 use_style()
-GIF_PATH = FIGURES / "12-optical-digits.gif"
-PNG_PATH = FIGURES / "12-optical-digits.png"
+GIF_PATH = FIGURES / "optical-digits.gif"
+PNG_PATH = FIGURES / "optical-digits.png"
 FRAME_MILLISECONDS = 1200
 HALF = optics.WINDOW_PIXELS // 2
 LIGHT_MAP = "mako"          # single hue, dark to light, for the light in

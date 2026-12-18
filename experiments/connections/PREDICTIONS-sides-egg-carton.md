@@ -1,11 +1,11 @@
 # Predictions: the two sides of the peak for the egg carton (two inputs)
 
 Written on 18 Dec 2026 by the manager session, **before** the notebook
-[`double_descent_sides_egg_carton.ipynb`](double_descent_sides_egg_carton.ipynb) exists, and
+[`../../book/connection-to-double-descent/double-descent/double_descent_sides_egg_carton.ipynb`](../../book/connection-to-double-descent/double-descent/double_descent_sides_egg_carton.ipynb) exists, and
 committed before it is run. The page is
-[`double-descent-sides.md`](../../book/notes/networks/double-descent-sides.md) (a new section "Two
+[`double-descent-sides.md`](../../book/connection-to-double-descent/double-descent-sides/README.md) (a new section "Two
 inputs: the egg carton") and the Lean file is
-[`DoubleDescentSides.lean`](../../lean/SquigglyLine/Networks/DoubleDescentSides.lean) (the three
+[`DoubleDescentSides.lean`](../../book/connection-to-double-descent/double-descent/DoubleDescentSides.lean) (the three
 theorems about how fast the unexplained part falls).
 
 Each item is a **prediction** (it can fail), a **check of a proved statement** (it can fail only on

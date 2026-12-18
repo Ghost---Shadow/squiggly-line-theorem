@@ -1,12 +1,12 @@
 # Predictions: stubbornness and steadfastness for the egg carton
 
 Written on 18 Dec 2026 by the manager session, **before** the notebook
-[`steadfast_points_egg_carton.ipynb`](steadfast_points_egg_carton.ipynb) exists, and committed
+[`../../book/connection-to-generalisation-and-robustness/stubborn-and-steadfast/steadfast_points_egg_carton.ipynb`](../../book/connection-to-generalisation-and-robustness/stubborn-and-steadfast/steadfast_points_egg_carton.ipynb) exists, and committed
 before it is run. The page is
-[`stubborn-and-steadfast.md`](../../book/notes/supporting/new-inputs/stubborn-and-steadfast.md) (a
+[`stubborn-and-steadfast.md`](../../book/connection-to-generalisation-and-robustness/stubborn-and-steadfast/README.md) (a
 new section, "Two inputs: the egg carton") and the Lean is the section `EggCarton` of
-[`Steadfastness.lean`](../../lean/SquigglyLine/Supporting/NewInputs/Steadfastness.lean). The
-one-input notebook is [`steadfast_points.ipynb`](steadfast_points.ipynb).
+[`Steadfastness.lean`](../../book/connection-to-generalisation-and-robustness/stubborn-and-steadfast/Steadfastness.lean). The
+one-input notebook is [`../../book/connection-to-generalisation-and-robustness/stubborn-and-steadfast/steadfast_points.ipynb`](../../book/connection-to-generalisation-and-robustness/stubborn-and-steadfast/steadfast_points.ipynb).
 
 The author's ask (18 Dec 2026): extend "Stubbornness and steadfastness: two orders, one ellipse" to
 the egg carton model.

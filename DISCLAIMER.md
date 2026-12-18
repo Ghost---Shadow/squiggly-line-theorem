@@ -133,7 +133,7 @@ any of them could in principle accept a false proof. This is rare, but it is not
 
 The Lean code was rewritten to be readable ("pythonic"). A restyle can change a statement by
 accident. This repository guards against it with
-`lean/SquigglyLine/Tests/StatementsUnchanged.lean` and `lean/tools/StatementFingerprint.lean`,
+`book/lean-tests/StatementsUnchanged.lean` and `lean/tools/StatementFingerprint.lean`,
 which hash every statement. These catch accidental changes in what was checked at the time.
 They cannot say the original statement was the right one.
 

@@ -2,7 +2,7 @@
 packed.py
 
 Utils (functions only, no experiment) for rubber discs packed in a frame and pressed from the walls.
-The model is book/notes/networks/packed-discs.md, section 2 and 3. The experiments are in packed_discs.ipynb.
+The model is book/connection-to-exotic-hardware-light-and-rubber/packed-discs/README.md, section 2 and 3. The experiments are in ../../book/connection-to-exotic-hardware-light-and-rubber/packed-discs/packed_discs.ipynb.
 
 Frame: the left wall (x = 0) and the bottom wall (y = 0) are fixed. The right wall and the top wall are rows of
 pistons, one per disc that touches the wall. Discs have radius 1/2. A contact is a linear spring of stiffness 1

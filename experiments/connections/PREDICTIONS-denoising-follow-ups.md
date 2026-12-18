@@ -1,11 +1,11 @@
 # Predictions: the follow-ups to "Denoising a dataset with double descent"
 
 Written on 18 Dec 2026 by the manager session, **before** the new sections 6 to 10 of the notebook
-[`denoising_double_descent.ipynb`](denoising_double_descent.ipynb) exist, and committed before
+[`../../book/connection-to-double-descent/double-descent/denoising_double_descent.ipynb`](../../book/connection-to-double-descent/double-descent/denoising_double_descent.ipynb) exist, and committed before
 they are run (the review of 18 Dec 2026 asked for this). The page is
-[`denoising-with-double-descent.md`](../../book/notes/networks/denoising-with-double-descent.md)
+[`denoising-with-double-descent.md`](../../book/connection-to-double-descent/denoising-with-double-descent/README.md)
 and the Lean file is
-[`LabelNoiseScores.lean`](../../lean/SquigglyLine/Networks/LabelNoiseScores.lean).
+[`LabelNoiseScores.lean`](../../book/connection-to-double-descent/double-descent/LabelNoiseScores.lean).
 
 Each item is a **prediction** (it can fail), a **check of a proved statement** (it can fail only on
 a bug or a broken hypothesis), or a **re-measurement** (a number of which a scratch value was seen

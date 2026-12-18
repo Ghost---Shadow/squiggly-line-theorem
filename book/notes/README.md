@@ -1,7 +1,7 @@
 <!-- This page is written by `python3 book/tools/list_notes.py index --write`. Do not edit it by
 hand. `python3 book/tools/list_notes.py index --check` fails when it is out of date. -->
 
-# Notes (early access)
+# Early access pages
 
 These are the working notes behind the chapters of the book. They are longer and less edited than the
 chapters, and each one gives the predictions and the stop rules of its experiments before the numbers.
@@ -10,253 +10,189 @@ names of theorems in them are checked against the Lean sources by CI. Each note 
 the reading order of the book, on the web and in the PDF, after the chapter it follows; this page
 lists them in that order.
 
-## After chapter 2, How to read a proof here
+## Connection to egg cartons
 
-- [Which theorems need no axiom](lean-axioms.md)
+- [The egg carton with no dominant term: closer, in distribution](../connection-to-egg-cartons/hyper-egg-carton-reach/README.md)
+- [Double descent for the egg carton](../connection-to-egg-cartons/double-descent-egg-carton/README.md)
 
-## After chapter 6, The theorem for sines
+## Connection to the wind tunnel
 
-- [Training can use the nearness, once the phase matches](theorem/phase-matching.md)
+- [The wind tunnel, in plain words](../connection-to-the-wind-tunnel/wind-tunnel-and-polarizers/README.md)
+- [The bridge between the Fourier model and the ReLU wind tunnel](../connection-to-the-wind-tunnel/fourier-and-relu-bridge/README.md)
+- [Tent waves and hinges: the two wave families with ReLUs](../connection-to-the-wind-tunnel/relu-tent-families/README.md)
+- [How many different features a ReLU layer has at the training points](../connection-to-the-wind-tunnel/relu-rank/README.md)
 
-## After chapter 7, The theorem for any function
+## Connection to double descent
 
-- [The squiggly line theorem, without the sines](theorem/general-theorem.md)
+- [Double descent, as the travel peak](../connection-to-double-descent/double-descent-as-the-travel-peak/README.md)
+- [Noise on the double descent curve: three readings](../connection-to-double-descent/noise-on-double-descent/README.md)
+- [The two sides of the double descent peak](../connection-to-double-descent/double-descent-sides/README.md)
+- [Denoising a dataset with double descent](../connection-to-double-descent/denoising-with-double-descent/README.md)
+- [Amplification and distillation](../connection-to-double-descent/amplification/README.md)
 
-## After chapter 8, Folds
+## Fundamentals: The perceptron, XOR and no free lunch
 
-- [Resolution of the Squiggly Line Conjecture](RESOLUTION.md)
-- [Experiment Log — full re-run, 19 September 2026](EXPERIMENT_LOG.md)
+- [The perceptron, XOR and no free lunch: nearness to a boundary](../fundamentals-the-perceptron-xor-and-no-free-lunch/perceptron/README.md)
 
-## After chapter 9, Travel
+## Fundamentals: Classification
 
-- [What adding parameters changes, in plain words](networks/fourier-parameters.md)
-- [A loss that measures travel](networks/travel-loss.md)
+- [Cross-entropy: classification in the same picture](../fundamentals-classification/cross-entropy/README.md)
 
-## After chapter 10, The kernel
+## Fundamentals: The shortest trip
 
-- [A chain of Markov chains](networks/chain-of-markov-chains.md)
-- [The bridge between the Fourier model and the ReLU wind tunnel](networks/fourier-and-relu-bridge.md)
-- [Tent waves and hinges: the two wave families with ReLUs](networks/relu-tent-families.md)
-- [How many different features a ReLU layer has at the training points](networks/relu-rank.md)
+- [The trained path as a path of least action](../fundamentals-the-shortest-trip/least-action/README.md)
 
-## After chapter 11, The lift
+## Fundamentals: Strong directions first
 
-- [Squiggly below, flat above: the kernel trick](networks/kernel-trick.md)
-- [The Fourier lift: Fourier features, position signals and convolution](networks/fourier-lift.md)
-- [Radial basis functions: the width of a bump is its slope](networks/radial-basis.md)
-- [Position embeddings](networks/position-embeddings.md)
+- [Spectral bias: strong directions first](../fundamentals-strong-directions-first/spectral-bias/README.md)
 
-## After chapter 12, Layers as polarizers
+## Fundamentals: Bias and variance
 
-- [Three polarizers, and the photon's squiggly line](networks/three-polarizers.md)
-- [The wind tunnel, in plain words](networks/wind-tunnel-and-polarizers.md)
-- [A trained plate between two polarizers](networks/polarizer-classifier.md)
-- [Squeezed rubber discs as plates you can set by hand](networks/rubber-discs.md)
-- [A plate of squeezed rubber discs: how one disc works](networks/rubber-disc-plate.md)
-- [Rubber discs packed in a frame: the pressure comes from the walls](networks/packed-discs.md)
+- [Bias and variance, and what the dial is](../fundamentals-bias-and-variance/bias-variance/README.md)
 
-## After chapter 16, New inputs
+## Fundamentals: Weight decay and early stopping
 
-- [Insights: what the proofs have in common](insights.md)
+- [When to stop training: what can be said formally](../fundamentals-weight-decay-and-early-stopping/when-to-stop/README.md)
 
-## After chapter 17, The shortest trip
+## Fundamentals: Dropout, noise and other regularisers
 
-- [The trained path as a path of least action](supporting/training/least-action.md)
+- [Dropout is weight decay](../fundamentals-dropout-noise-and-other-regularisers/dropout/README.md)
 
-## After chapter 18, Strong directions first
+## Fundamentals: Batches, small steps and budgets
 
-- [Spectral bias: strong directions first](supporting/training/spectral-bias.md)
+- [Batch size and learning rate](../fundamentals-batches-small-steps-and-budgets/batch-size/README.md)
+- [Many small steps](../fundamentals-batches-small-steps-and-budgets/small-steps/README.md)
+- [Chinchilla: how to split a compute budget](../fundamentals-batches-small-steps-and-budgets/compute-budget/README.md)
 
-## After chapter 19, The largest step
+## Fundamentals: Adam, AdamW and clipping
 
-- [The edge of stability](supporting/training/edge-of-stability.md)
+- [Rules for the step: Adam, clipping, low-rank training and rounding](../fundamentals-adam-adamw-and-clipping/step-rules/README.md)
 
-## After chapter 20, Weight decay and early stopping
+## Fundamentals: Skips and normalisation
 
-- [Weight decay, early stopping and spare parameters are one thing](supporting/training/weight-decay.md)
-- [When to stop training: what can be said formally](supporting/training/when-to-stop.md)
+- [Skip connections and normalisation, as polarizers](../fundamentals-skips-and-normalisation/skip-and-norm/README.md)
 
-## After chapter 21, Dropout, noise and other regularisers
+## Fundamentals: Convolution
 
-- [Dropout is weight decay](supporting/training/dropout.md)
+- [Convolution, stride and upsampling](../fundamentals-convolution/convolution-stride-and-upsampling/README.md)
 
-## After chapter 22, Batches, small steps and budgets
+## Fundamentals: Attention
 
-- [Batch size and learning rate](supporting/training/batch-size.md)
-- [Many small steps](supporting/training/small-steps.md)
-- [Chinchilla: how to split a compute budget](supporting/training/compute-budget.md)
+- [Attention: a weighted average, and one step of training](../fundamentals-attention/attention-one-step-of-training/README.md)
 
-## After chapter 23, Adam, AdamW and clipping
+## Connection to transformers
 
-- [Rules for the step: Adam, clipping, low-rank training and rounding](supporting/training/step-rules.md)
+- [Long context: stretched positions, slow clocks, and attention as random waves](../connection-to-transformers/long-context-positions/README.md)
+- [Long context: five more bounds](../connection-to-transformers/long-context-bounds/README.md)
+- [Long context: the dropped share and the key-value cache](../connection-to-transformers/long-context/README.md)
+- [Long context: putting less in, and carrying a state](../connection-to-transformers/long-context-state/README.md)
+- [Long context: the recalled names checked against their sources](../connection-to-transformers/long-context-sources/README.md)
+- [The position-score transformer](../connection-to-transformers/position-score-transformer/README.md)
+- [A continuous Q, K and V: thinning the keys](../connection-to-transformers/thinned-keys/README.md)
+- [Looped transformers, as the wind tunnel in a loop](../connection-to-transformers/looped-transformers/README.md)
+- [Test-time compute: three ways to spend more on one question](../connection-to-transformers/test-time-compute/README.md)
 
-## After chapter 24, Symmetry: flat minima and normalisation
+## Connection to how training works
 
-- [Flat minima: flatter is farther](supporting/training/flat-minima.md)
-- [Symmetries: changes to the weights that leave the line alone](supporting/training/symmetry.md)
+- [The edge of stability](../connection-to-how-training-works/edge-of-stability/README.md)
 
-## After chapter 25, Classification
+## Connection to generalisation and robustness
 
-- [Cross-entropy: classification in the same picture](supporting/training/cross-entropy.md)
+- [Benign overfitting: fitting the noise without paying for it](../connection-to-generalisation-and-robustness/fitting-the-noise-without-paying/README.md)
+- [Stubbornness and steadfastness: two orders, one ellipse](../connection-to-generalisation-and-robustness/stubborn-and-steadfast/README.md)
+- [Lottery tickets: what pruning costs](../connection-to-generalisation-and-robustness/lottery-ticket/README.md)
+- [The dimpled manifold, in the squiggly line picture](../connection-to-generalisation-and-robustness/dimpled-manifold/README.md)
 
-## After chapter 26, The perceptron, XOR and no free lunch
+## Connection to ensembles and diffusion
 
-- [The perceptron, XOR and no free lunch: nearness to a boundary](supporting/training/perceptron.md)
+- [Averages: ensembles, weight averaging and the ideal denoiser](../connection-to-ensembles-and-diffusion/averaging/README.md)
+- [Mixing: graph networks, diffusion schedules, augmentation, guidance](../connection-to-ensembles-and-diffusion/mixing-graphs-diffusion-augmentation/README.md)
 
-## After chapter 27, Two players: the GAN game
+## Connection to famous problems
 
-- [The GAN game: the best critic, and why the players spiral](supporting/training/gan-game.md)
+- [The squiggly line and the Riemann zeta function](../connection-to-famous-problems/riemann-hypothesis/README.md)
 
-## After chapter 28, The slope of a network
+## Connection to the shape of a network
 
-- [How steep a network can be, and what that slope costs](supporting/network-shape/network-slope.md)
+- [Squiggly below, flat above: the kernel trick](../connection-to-the-shape-of-a-network/kernel-trick/README.md)
+- [The Fourier lift: Fourier features, position signals and convolution](../connection-to-the-shape-of-a-network/fourier-lift/README.md)
+- [Radial basis functions: the width of a bump is its slope](../connection-to-the-shape-of-a-network/radial-basis/README.md)
+- [Position embeddings](../connection-to-the-shape-of-a-network/position-embeddings/README.md)
+- [How steep a network can be, and what that slope costs](../connection-to-the-shape-of-a-network/network-slope/README.md)
+- [Signed distance functions](../connection-to-the-shape-of-a-network/signed-distance/README.md)
+- [Storage capacity: what a network can memorise](../connection-to-the-shape-of-a-network/capacity/README.md)
+- [The information bottleneck, by counting](../connection-to-the-shape-of-a-network/information-bottleneck/README.md)
+- [Compression: folds, code length and travel](../connection-to-the-shape-of-a-network/code-length/README.md)
+- [Mode connectivity: when two fits are joined by a straight line](../connection-to-the-shape-of-a-network/mode-connectivity/README.md)
+- [Neural collapse: why the classes end up on a simplex](../connection-to-the-shape-of-a-network/neural-collapse/README.md)
+- [Squiggles per parameter: steps, ramps, leaky ramps, folds and waves](../connection-to-the-shape-of-a-network/squiggles-per-parameter/README.md)
 
-## After chapter 29, The distance field
+## Connection to regularisation, losses and games
 
-- [Signed distance functions](supporting/network-shape/signed-distance.md)
+- [Flat minima: flatter is farther](../connection-to-regularisation-losses-and-games/flat-minima/README.md)
+- [Symmetries: changes to the weights that leave the line alone](../connection-to-regularisation-losses-and-games/symmetries-of-the-weights/README.md)
+- [The GAN game: the best critic, and why the players spiral](../connection-to-regularisation-losses-and-games/gan-game/README.md)
 
-## After chapter 30, Signals through depth
+## Connection to similarity and counting
 
-- [Vanishing and exploding signals](supporting/network-shape/vanishing-gradients.md)
-- [A gain per step: He initialisation and the Bellman update](supporting/network-shape/gain.md)
+- [Nearness in use: neighbours, k-means, contrastive learning](../connection-to-similarity-and-counting/nearness-in-use/README.md)
+- [Counting: why a model can draw six fingers](../connection-to-similarity-and-counting/counting-six-fingers/README.md)
+- [Same kernel, same predictions](../connection-to-similarity-and-counting/same-kernel-early-access/README.md)
 
-## After chapter 31, Skips and normalisation
+## Connection to surfaces and waves
 
-- [Skip connections and normalisation, as polarizers](supporting/network-shape/skip-and-norm.md)
+- [Is a Fourier series a fractal?](../connection-to-surfaces-and-waves/fourier-fractal/README.md)
 
-## After chapter 32, Depth against width
+## Connection to heat and smoothing
 
-- [Depth separation: what a wide, shallow network cannot do cheaply](supporting/network-shape/depth-separation.md)
-- [Universal approximation, and what it costs](supporting/network-shape/universal-approximation.md)
-- [Squiggles per parameter: steps, ramps, leaky ramps, folds and waves](connections/squiggles-per-parameter.md)
+- [Heat and the squiggly line](../connection-to-heat-and-smoothing/heat-equation/README.md)
 
-## After chapter 33, Convolution
+## Connection to exotic hardware: light and rubber
 
-- [Convolution, stride and upsampling](supporting/network-shape/convolution.md)
+- [A trained plate between two polarizers](../connection-to-exotic-hardware-light-and-rubber/polarizer-classifier/README.md)
+- [Squeezed rubber discs as plates you can set by hand](../connection-to-exotic-hardware-light-and-rubber/rubber-discs/README.md)
+- [A plate of squeezed rubber discs: how one disc works](../connection-to-exotic-hardware-light-and-rubber/rubber-disc-plate/README.md)
+- [Rubber discs packed in a frame: the pressure comes from the walls](../connection-to-exotic-hardware-light-and-rubber/packed-discs/README.md)
 
-## After chapter 34, Capacity and compression
+## A map
 
-- [Storage capacity: what a network can memorise](supporting/network-shape/capacity.md)
-- [The information bottleneck, by counting](supporting/network-shape/information-bottleneck.md)
-- [Compression: folds, code length and travel](supporting/network-shape/code-length.md)
+- [Insights: what the proofs have in common](../a-map/insights/README.md)
 
-## After chapter 35, The landscape: connected fits and collapsed classes
+## Details: the theorem
 
-- [Mode connectivity: when two fits are joined by a straight line](supporting/network-shape/mode-connectivity.md)
-- [Neural collapse: why the classes end up on a simplex](supporting/network-shape/neural-collapse.md)
+- [Training can use the nearness, once the phase matches](../details-the-theorem/phase-matching/README.md)
+- [The squiggly line theorem, without the sines](../details-the-theorem/general-theorem/README.md)
 
-## After chapter 36, Attention
+## Details: folds
 
-- [Attention: a weighted average, and one step of training](supporting/network-shape/attention.md)
+- [Resolution of the Squiggly Line Conjecture](../details-folds/RESOLUTION/README.md)
+- [Experiment Log — full re-run, 19 September 2026](../details-folds/EXPERIMENT_LOG/README.md)
 
-## After chapter 37, Ensembles and the ideal denoiser
+## Details: travel
 
-- [Averages: ensembles, weight averaging and the ideal denoiser](supporting/new-inputs/averaging.md)
+- [What adding parameters changes, in plain words](../details-travel/fourier-parameters/README.md)
+- [A loss that measures travel](../details-travel/travel-loss/README.md)
 
-## After chapter 38, Mixing: graphs, noise schedules and guidance
+## Details: the kernel
 
-- [Mixing: graph networks, diffusion schedules, augmentation, guidance](supporting/new-inputs/mixing.md)
+- [A chain of Markov chains](../details-the-kernel/chain-of-markov-chains/README.md)
 
-## After chapter 40, Neighbours
+## Reading the proofs
 
-- [Nearness in use: neighbours, k-means, contrastive learning](supporting/new-inputs/neighbours.md)
+- [Which theorems need no axiom](../reading-the-proofs/lean-axioms/README.md)
 
-## After chapter 41, Counting
+## What is not here
 
-- [Counting: why a model can draw six fingers](supporting/new-inputs/counting.md)
+- [Supporting proofs](../what-is-not-here/supporting-proofs/README.md)
+- [Wishlist and open problems](../what-is-not-here/wishlist/README.md)
+- [Literature Survey: Squiggly Line Conjecture](../what-is-not-here/literature-survey/README.md)
+- [An audit of the connections](../what-is-not-here/an-audit-of-the-connections/README.md)
 
-## After chapter 42, Same kernel, same predictions
+## Rules of thumb
 
-- [Same kernel, same predictions](supporting/new-inputs/same-kernel.md)
-
-## After chapter 43, Bias and variance
-
-- [Bias and variance, and what the dial is](supporting/new-inputs/bias-variance.md)
-
-## After chapter 44, Benign overfitting
-
-- [Benign overfitting: fitting the noise without paying for it](supporting/new-inputs/benign-overfitting.md)
-
-## After chapter 45, Pruning and forgetting
-
-- [Catastrophic forgetting: what a new task costs an old one](supporting/new-inputs/forgetting.md)
-- [Stubbornness and steadfastness: two orders, one ellipse](supporting/new-inputs/stubborn-and-steadfast.md)
-- [Lottery tickets: what pruning costs](supporting/new-inputs/lottery-ticket.md)
-
-## After chapter 46, The dimpled manifold
-
-- [The dimpled manifold, in the squiggly line picture](supporting/new-inputs/dimpled-manifold.md)
-
-## After chapter 47, What is not here
-
-- [Supporting proofs](supporting-proofs.md)
-- [Wishlist and open problems](wishlist.md)
-- [Literature Survey: Squiggly Line Conjecture](literature-survey.md)
-
-## After chapter 48, The waves of the primes
-
-- [The squiggly line and the Riemann zeta function](connections/riemann-hypothesis.md)
-
-## After chapter 49, Parity is a zigzag
-
-- [The squiggly line and P versus NP](connections/p-versus-np.md)
-- [Amplification and distillation](connections/amplification.md)
-- [Looped transformers, as the wind tunnel in a loop](connections/looped-transformers.md)
-- [Test-time compute: three ways to spend more on one question](connections/test-time-compute.md)
-
-## After chapter 50, The egg carton
-
-- [The egg carton: the squiggly line theorem for a surface](connections/egg-carton.md)
-- [The egg carton with no dominant term: closer, in distribution](connections/hyper-egg-carton-reach.md)
-
-## After chapter 51, Sums of waves and fractal curves
-
-- [How steep is a sum of waves? Fourier series and fractals, step 1 and 2](connections/fourier-series.md)
-- [Is a Fourier series a fractal?](connections/fourier-fractal.md)
-
-## After chapter 52, Heat: smoothing as a way to be less steep
-
-- [Heat and the squiggly line](connections/heat-equation.md)
-
-## After chapter 53, Gated layers: SwiGLU, products and squiggles
-
-- [SwiGLU: a gate that multiplies, and a smooth ReLU as the gate](connections/swiglu.md)
-- [SwiGLU against ReLU: what a product costs, and where the trade turns](connections/swiglu-trade.md)
-
-## After chapter 54, Positions that carry over
-
-- [Long context: stretched positions, slow clocks, and attention as random waves](connections/long-context-positions.md)
-
-## After chapter 55, Attending to less: long context, part 2
-
-- [Long context: five more bounds](connections/long-context-bounds.md)
-
-## After chapter 56, Keeping what was computed
-
-- [Long context: the dropped share and the key-value cache](connections/long-context.md)
-
-## After chapter 57, Putting less in
-
-- [Long context: putting less in, and carrying a state](connections/long-context-state.md)
-
-## After chapter 59, The prompt: saying it again, and working in steps
-
-- [Long context: the recalled names checked against their sources](connections/long-context-sources.md)
-
-## After chapter 60, The egg carton transformer
-
-- [The egg carton transformer](connections/egg-carton-transformer.md)
-- [The position-score transformer](connections/position-score-transformer.md)
-- [A continuous Q, K and V: thinning the keys](connections/thinned-keys.md)
-- [An audit of the connections](connections/README.md)
-
-## After chapter 61, Double descent
-
-- [Double descent, as the travel peak](networks/double-descent.md)
-- [Noise on the double descent curve: three readings](networks/noise-on-double-descent.md)
-- [The two sides of the double descent peak](networks/double-descent-sides.md)
-- [Double descent for the egg carton](connections/double-descent-egg-carton.md)
-- [Denoising a dataset with double descent](networks/denoising-with-double-descent.md)
+- [Rules of thumb: a checklist for a training run](../rules-of-thumb/the-checklist/README.md)
+- [Formulas: from the settings you have to the settings you need](../rules-of-thumb/formulas/README.md)
+- [Inverted index: from each page of the book to its rules of thumb](../rules-of-thumb/inverted-index/README.md)
 
 ## Back matter
 

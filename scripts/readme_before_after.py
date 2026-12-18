@@ -16,7 +16,7 @@ import matplotlib.pyplot as plt
 from matplotlib.patches import FancyBboxPatch
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-LEAN_FILE = "lean/SquigglyLine/Theorem/SquigglyLineTheorem.lean"
+LEAN_FILE = "book/the-squiggly-line-theorem/the-sine/SquigglyLineTheorem.lean"
 FIRST_VERSION = "d1e1686"          # the last commit before the restyle
 
 PAGE, INK, MUTED = "#ece8e1", "#1b1b22", "#55555e"

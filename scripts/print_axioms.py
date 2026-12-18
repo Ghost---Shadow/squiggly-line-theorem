@@ -24,7 +24,7 @@ theorems the compiler made: structure projections such as
 versions, so listing them would make the file drift for no reason. The names
 in the file are exactly the declarations a reader can find in the sources.
 
-It needs the library built (`lake build` from lean/), because it imports the
+It needs the library built (`lake build` from book/), because it imports the
 compiled modules. Run it when no other `lake build` is running. A source
 theorem missing from the built environment is an error: it means the build is
 older than the source, and writing the table then would leave the theorem out.
@@ -46,7 +46,7 @@ import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-LEAN_DIR = ROOT / "lean"
+LEAN_DIR = ROOT / "book"   # the Lean project (lakefile.lean) is in book/
 OUTPUT = ROOT / "book" / "notes" / "axioms.txt"
 STANDARD = {"propext", "Classical.choice", "Quot.sound"}
 START = "AXIOMS-BEGIN"
@@ -59,12 +59,25 @@ HEADER = (
     "# The three standard axioms are propext, Classical.choice and Quot.sound.\n"
 )
 
+def _our_roots():
+    """The top modules of the library, as a Lean list: the folders of the parts, which hold Lean files."""
+    names = sorted({
+        path.relative_to(ROOT / "book").parts[0] for path in (ROOT / "book").rglob("*.lean")
+        if ".lake" not in path.parts and len(path.relative_to(ROOT / "book").parts) > 1
+    })
+    return "[" + ", ".join("`«" + name + "»" for name in names) + ", `SquigglyLine]"
+
+
+OUR_ROOTS = _our_roots()
+
 LEAN_PROGRAM = f"""import SquigglyLine
 open Lean
 
+def OUR_ROOTS : List Name := {OUR_ROOTS}
+
 def isOurs (env : Environment) (name : Name) : Bool :=
   match env.getModuleIdxFor? name with
-  | some idx => (env.header.moduleNames[idx.toNat]!).getRoot == `SquigglyLine
+  | some idx => OUR_ROOTS.contains (env.header.moduleNames[idx.toNat]!).getRoot
   | none => false
 
 def isHelper (name : Name) : Bool :=
@@ -97,9 +110,11 @@ run_cmd Elab.Command.liftCoreM do
 STATEMENT_PROGRAM = f"""import SquigglyLine
 open Lean
 
+def OUR_ROOTS : List Name := {OUR_ROOTS}
+
 def isOurs (env : Environment) (name : Name) : Bool :=
   match env.getModuleIdxFor? name with
-  | some idx => (env.header.moduleNames[idx.toNat]!).getRoot == `SquigglyLine
+  | some idx => OUR_ROOTS.contains (env.header.moduleNames[idx.toNat]!).getRoot
   | none => false
 
 def isHelper (name : Name) : Bool :=
@@ -153,12 +168,12 @@ def run_lean(program: str = LEAN_PROGRAM) -> list[str]:
     lines = result.stdout.splitlines()
     if START not in lines or END not in lines:
         sys.stderr.write(result.stdout[-3000:] + result.stderr[-3000:])
-        raise SystemExit("Lean did not print the table (is the library built? run `lake build` in lean/)")
+        raise SystemExit("Lean did not print the table (is the library built? run `lake build` in book/)")
     return [line for line in lines[lines.index(START) + 1 : lines.index(END)] if line.strip()]
 
 
 def source_theorem_names() -> set[str]:
-    """The qualified names of the theorems a person wrote in lean/SquigglyLine.
+    """The qualified names of the theorems a person wrote in the folders of the pages of book/.
 
     This is the parse that scripts/find_theorem.py uses for the theorem index, so
     the two generated pages describe the same declarations. `include_tests=True`
@@ -241,7 +256,7 @@ def main() -> int:
     # that says nothing about the proofs. See `source_theorem_names`.
     wanted = source_theorem_names()
     if not wanted:
-        print("no theorem names were parsed from lean/SquigglyLine", file=sys.stderr)
+        print("no theorem names were parsed from book/", file=sys.stderr)
         return 1
     built = {row.partition(": ")[0] for row in rows}
     missing = sorted(wanted - built)
@@ -254,7 +269,7 @@ def main() -> int:
             print(f"  {name}", file=sys.stderr)
         if len(missing) > 20:
             print(f"  ... and {len(missing) - 20} more", file=sys.stderr)
-        print("run `lake build` in lean/ and try again", file=sys.stderr)
+        print("run `lake build` in book/ and try again", file=sys.stderr)
         return 1
     generated = sum(1 for row in rows if row.partition(": ")[0] not in wanted)
     rows = [row for row in rows if row.partition(": ")[0] in wanted]

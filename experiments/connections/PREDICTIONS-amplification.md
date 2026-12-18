@@ -1,9 +1,9 @@
 # Predictions for the amplification notebook
 
-Written on 8 Dec 2026 by the manager session, **before** `amplification.ipynb` exists and before
+Written on 8 Dec 2026 by the manager session, **before** `../../book/connection-to-double-descent/amplification/amplification.ipynb` exists and before
 any run. The claims are those of
-[`book/notes/connections/amplification.md`](../../book/notes/connections/amplification.md) and
-[`Amplification.lean`](../../lean/SquigglyLine/Connections/Amplification.lean). The bounds below
+[`book/connection-to-double-descent/amplification/README.md`](../../book/connection-to-double-descent/amplification/README.md) and
+[`Amplification.lean`](../../book/connection-to-double-descent/amplification/Amplification.lean). The bounds below
 are fixed here and are not moved after the run. A prediction that fails is reported as failed.
 
 ## Setup
@@ -72,7 +72,7 @@ changes from round 3 to round 4.
 
 ## Verdict (8 Dec 2026, after the run)
 
-From `amplification.ipynb` and `results/amplification.json`. Nothing above was changed after the
+From `../../book/connection-to-double-descent/amplification/amplification.ipynb` and `results/amplification.json`. Nothing above was changed after the
 run.
 
 | item | measured | verdict |

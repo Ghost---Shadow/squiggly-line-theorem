@@ -4,7 +4,10 @@ name: Lean proofs
 on:
   push:
     paths:
-      - "lean/**"
+      - "book/**/*.lean"
+      - "book/lakefile.lean"
+      - "book/lake-manifest.json"
+      - "book/lean-toolchain"
       - "book/notes/axioms.txt"
       - "scripts/print_axioms.py"
       # print_axioms.py takes the theorem names from find_theorem.py's parser;
@@ -13,7 +16,10 @@ on:
       - ".github/workflows/lean.yml"
   pull_request:
     paths:
-      - "lean/**"
+      - "book/**/*.lean"
+      - "book/lakefile.lean"
+      - "book/lake-manifest.json"
+      - "book/lean-toolchain"
       - "book/notes/axioms.txt"
       - "scripts/print_axioms.py"
       - "scripts/find_theorem.py"
@@ -27,12 +33,12 @@ jobs:
       - uses: actions/checkout@v7
       - uses: leanprover/lean-action@v1
         with:
-          lake-package-directory: lean
-          # Caches lean/.lake (the downloaded Mathlib build and our own) between runs, keyed on
+          lake-package-directory: book
+          # Caches book/.lake (the downloaded Mathlib build and our own) between runs, keyed on
           # the lockfile and the toolchain; the default, written out so that it is visible.
           use-github-cache: true
       - name: No sorry in the sources
-        run: "! grep -rn 'sorry' lean/SquigglyLine lean/SquigglyLine.lean"
+        run: "! grep -rn --include='*.lean' --exclude-dir=.lake 'sorry' book"
       - name: Axioms of every theorem have not drifted
         # Fails if book/notes/axioms.txt is stale, or a theorem uses an axiom outside
         # propext, Classical.choice and Quot.sound (or sorryAx). To update it,

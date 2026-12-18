@@ -1,6 +1,6 @@
 # Predictions: a sine against ReLU units and step units, at the same parameter count
 
-Written on 9 Dec 2026, before the notebook `sine_against_relu_and_steps.ipynb` exists.
+Written on 9 Dec 2026, before the notebook `../../book/connection-to-the-shape-of-a-network/squiggles-per-parameter/sine_against_relu_and_steps.ipynb` exists.
 
 **The author's claim (9 Dec 2026).** At the same number of trainable parameters a sine reaches a
 lower trained loss than ReLU units or Heaviside steps, and this holds even on data with no
@@ -14,9 +14,9 @@ through the digits of its frequency, but not the loss on fresh data; each unit w
 target made of its own shape.
 
 Both are tested below. Related Lean: `layer_of_ramps_following_a_wave_needs_a_unit_per_half_wave`
-(`lean/SquigglyLine/Supporting/NetworkShape/WaveAgainstRamps.lean`),
+(`book/connection-to-the-shape-of-a-network/squiggles-per-parameter/WaveAgainstRamps.lean`),
 `tent_zigzag_makes_two_to_the_layers_squiggles` and `relu_layer_squiggles_need_parameters`
-(`lean/SquigglyLine/Connections/SwiGLUTrade.lean`). Nothing below is proved in Lean.
+(`book/connection-to-the-shape-of-a-network/squiggles-per-parameter/SwiGLUTrade.lean`). Nothing below is proved in Lean.
 
 One seed (seed 0) for everything. CPU only. "MSE" is the mean squared error. "Flat" is the
 constant at the mean of the training values.

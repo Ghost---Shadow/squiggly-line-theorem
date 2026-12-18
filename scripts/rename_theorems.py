@@ -37,13 +37,15 @@ def read_mapping():
 
 
 def list_files():
+    book = ROOT / "book"
+    skipped = (".lake", "build", "proposals")
     files = []
-    for path in (ROOT / "lean").rglob("*.lean"):
-        if ".lake" not in path.parts:
-            files.append(path)
+    for pattern in ("*.lean", "*.md", "*.ipynb"):
+        files += [
+            path for path in book.rglob(pattern)
+            if not any(part in skipped for part in path.relative_to(book).parts)
+        ]
     files += [path for path in (ROOT / "lean").glob("*.md")]
-    files += [path for path in (ROOT / "book").glob("*.md")]
-    files += list((ROOT / "book" / "notes").rglob("*.md"))
     files += [ROOT / "README.md", ROOT / "CONTRIBUTING.md"]
     files += list((ROOT / "paper").rglob("*.tex"))
     files += list((ROOT / "experiments").rglob("*.ipynb"))

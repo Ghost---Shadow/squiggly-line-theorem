@@ -1,10 +1,10 @@
 # Predictions, written before the run: the right side of the peak in the Gaussian model
 
-For the notebook `double_descent_sides_right.ipynb` (written 18 Dec 2026, before any of it was run).
+For the notebook `../../book/connection-to-double-descent/double-descent-sides/double_descent_sides_right.ipynb` (written 18 Dec 2026, before any of it was run).
 It checks the section `GaussianFeatures` of
-[`DoubleDescentSides.lean`](../../lean/SquigglyLine/Networks/DoubleDescentSides.lean) from
+[`DoubleDescentSides.lean`](../../book/connection-to-double-descent/double-descent/DoubleDescentSides.lean) from
 `GET_GAUSSIAN_FEATURES_RISK_PAST_THE_PEAK` on, and the page
-[the two sides of the peak](../../book/notes/networks/double-descent-sides.md).
+[the two sides of the peak](../../book/connection-to-double-descent/double-descent-sides/README.md).
 
 ## What is taken on trust, and what is proved
 

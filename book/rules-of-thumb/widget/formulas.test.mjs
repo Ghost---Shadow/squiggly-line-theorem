@@ -1,4 +1,4 @@
-// Checks the JavaScript port against the numbers of book/rules-of-thumb/formulas.md.
+// Checks the JavaScript port against the numbers of book/rules-of-thumb/formulas/README.md.
 // Run: node formulas.test.mjs      Exit code 1 when one check fails.
 import * as f from "./formulas.js";
 

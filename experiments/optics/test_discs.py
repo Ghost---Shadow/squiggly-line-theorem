@@ -1,5 +1,5 @@
 """
-Check the disc layer of discs.py against the theorems of lean/SquigglyLine/Networks/RubberDisc.lean, with numbers.
+Check the disc layer of discs.py against the theorems of book/connection-to-exotic-hardware-light-and-rubber/polarizers/RubberDisc.lean, with numbers.
 
 Runs on the processor in a few seconds; it trains nothing and needs no data.
 

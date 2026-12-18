@@ -1,9 +1,9 @@
 # Predictions for the egg carton transformer notebook
 
-Written on 8 Dec 2026 by the manager session, **before** `egg_carton_transformer.ipynb` exists
+Written on 8 Dec 2026 by the manager session, **before** `../../book/connection-to-egg-cartons/the-egg-carton/egg_carton_transformer.ipynb` exists
 and before any run. The claims are those of
-[`book/notes/connections/egg-carton-transformer.md`](../../book/notes/connections/egg-carton-transformer.md)
-and [`EggCartonTransformer.lean`](../../lean/SquigglyLine/Networks/EggCartonTransformer.lean).
+[`book/connection-to-egg-cartons/the-egg-carton-transformer/README.md`](../../book/connection-to-egg-cartons/the-egg-carton-transformer/README.md)
+and [`EggCartonTransformer.lean`](../../book/connection-to-egg-cartons/the-egg-carton/EggCartonTransformer.lean).
 The bounds below are fixed here and are not moved after the run. A prediction that fails is
 reported as failed.
 
@@ -96,7 +96,7 @@ cleared it on 8 Dec 2026).
 
 ## Verdict (8 Dec 2026, after the run)
 
-From `egg_carton_transformer.ipynb` and `results/egg_carton_transformer.json`. Nothing above was
+From `../../book/connection-to-egg-cartons/the-egg-carton/egg_carton_transformer.ipynb` and `results/egg_carton_transformer.json`. Nothing above was
 changed after the run.
 
 | item | measured | verdict |
@@ -129,4 +129,4 @@ squeezed start is worse for it.
 
 **P5 is now a theorem.** The scaling argument was proved the same day
 (`squeezing_divides_the_reach_and_keeps_the_share`,
-[`HyperEggCartonReach.lean`](../../lean/SquigglyLine/Theorem/HyperEggCartonReach.lean)).
+[`HyperEggCartonReach.lean`](../../book/connection-to-egg-cartons/the-egg-carton/HyperEggCartonReach.lean)).

@@ -1,4 +1,4 @@
-// A JavaScript port of the Python in book/rules-of-thumb/formulas.md
+// A JavaScript port of the Python in book/rules-of-thumb/formulas/README.md
 // (the sections "One factor, solved for different unknowns", "One function with every
 // setting in it" and "From one setting to another").
 // No dependency. Arrays of numbers stand in for the tensors of the Python.

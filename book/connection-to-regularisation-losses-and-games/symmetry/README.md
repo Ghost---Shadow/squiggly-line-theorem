@@ -1,0 +1,268 @@
+# 24. Symmetry: flat minima and normalisation
+
+**In the repository:**
+[`Reparam.lean`](Reparam.lean),
+[`Symmetry.lean`](Symmetry.lean),
+[`RmsNorm.lean`](RmsNorm.lean),
+notes [`flat-minima.md`](../flat-minima/README.md) and
+[`README.md`](../symmetries-of-the-weights/README.md).
+**You need:** chapters 9, 10 and 13.
+
+## The idea
+
+People who train models like flat minima: a wide valley of the loss is
+said to generalise better than a narrow one (**recalled**: Hochreiter and
+Schmidhuber 1997; Keskar et al. 2017). There is a known objection. You can
+rewrite the same network with rescaled parameters, and make any valley as
+wide or narrow as you like, without changing one output (**recalled**:
+Dinh, Pascanu, Bengio and Bengio 2017).
+
+Behind both is one fact. The line lives in function space and the weights
+live in weight space, and many settings of the weights draw the same
+line. A change to the weights that leaves the line alone is a
+**symmetry**. The loss has no slope along it, so training does not move
+that way.
+
+> Rescaling a model by `scale` keeps every output, makes the loss
+> flatter by `scale²` and the nearest fit farther by `|scale|`. For
+> a loss that ignores the scale of the weights, the gradient is at
+> right angles to the weights, so training only makes them longer.
+
+## An example you can do by hand
+
+**Rescaling.** A model has output `2 × weight`. The label is 4 and the
+start is 0. The fit is weight 2, so the travel is 2. Rescale by 10: the
+model is now `0.2 × weight`, the fit is weight 20 and the travel is 20,
+ten times farther. The kernel was `2 × 2 = 4` and is now
+`0.2 × 0.2 = 0.04`, a hundred times weaker. Strength times travel
+squared is `4 × 2² = 16` before and `0.04 × 20² = 16` after, and the
+error squared is `4² = 16`.
+
+**Right angles.** Weights `(3, 4)` have length 5. The vector `(4, −3)`
+has dot product `12 − 12 = 0` with them. Step with `learning_rate = 0.1`
+along it: the weights become `(2.6, 4.3)`, with squared length
+`6.76 + 18.49 = 25.25`. That is `25 + 0.1² × 25`, the old squared length
+plus the squared step.
+
+![Diagram of the examples of this chapter, a schematic drawn by a script from the chapter's numbers. Left: the error squared against the weight for the model 2 times weight, with its fit at 2, and for the rescaled model 0.2 times weight, with a wider valley and its fit at 20, both starting at 16. Middle: the weights (3, 4) on a circle of length 5 and a step at right angles to them. Right: a zoom showing the length squared rising from 25 to 25.25.](../../fundamentals-the-shortest-trip/the-shortest-trip/diagram-symmetry.png)
+
+*Diagram of the first two examples above, drawn from their numbers by `book/fundamentals-the-shortest-trip/the-shortest-trip/diagrams_ch17_to_24.ipynb`; it is a schematic, not a measurement, and the step in the middle panel is drawn four times as long. On the left, look at the two valleys: the same outputs, a hundredth of the curvature and ten times the travel. On the right, look at the dashed circle: a step at a right angle always lands outside the circle it left.*
+
+**Balance.** The model is `first_weight × second_weight`, the label is 0,
+`first_weight = 3`, `second_weight = 1` and `learning_rate = 0.1`. The
+error is 3. The weights become `3 − 0.1 × 3 × 1 = 2.7` and
+`1 − 0.1 × 3 × 3 = 0.1`. The imbalance `first² − second²` goes from
+`9 − 1 = 8` to `7.29 − 0.01 = 7.28`, which is 8 times
+`1 − 0.1² × 3² = 0.91`.
+
+## The statement
+
+```lean
+theorem flatter_is_farther
+    {scale : ℝ}
+    (scale_ne_zero : scale ≠ 0)
+    (predict : Weights →L[ℝ] Outputs)
+    (labels : Outputs)
+    (start_weights : Weights) :
+    let rescaled_predict : LinearPredictor Weights Outputs :=
+      RESCALE scale predict
+    let linear_predict : LinearPredictor Weights Outputs := predict
+    let error_is_kept :=
+      GET_RESIDUAL rescaled_predict labels (scale • start_weights)
+        = GET_RESIDUAL linear_predict labels start_weights
+    let loss_is_flatter := ∀ move : Weights,
+      ‖RESCALE scale predict move‖ ^ 2 = ‖predict move‖ ^ 2 / scale ^ 2
+    let fit_is_farther :=
+      GET_TRAVEL rescaled_predict labels (scale • start_weights)
+        = |scale| * GET_TRAVEL linear_predict labels start_weights
+    error_is_kept ∧ loss_is_flatter ∧ fit_is_farther := by
+```
+
+*Read aloud:* rescaling by `scale` keeps the error, divides the
+curvature of the loss by `scale²`, and multiplies the travel by
+`|scale|`.
+
+`RESCALE scale predict` is the model with its parameters in other units:
+the new parameters are `scale` times the old ones, and are divided by
+`scale` before use. `∧` means "and". The three parts are
+`rescaled_model_has_same_error`, `rescaled_model_is_flatter_by_scale_squared` and `rescaled_model_travels_farther_by_scale`. The same
+file shows `rescaled_kernel_is_weaker_by_scale_squared` (the kernel is weaker by `scale²`) and
+`rescaling_is_a_change_of_step_size`: a step of the rescaled model with step size
+`learning_rate` is a step of the old model with step size
+`learning_rate / scale²`.
+
+**Measured** on a linear model with 3 outputs and 6 weights, with the sharpness
+found by autograd and the travel by running gradient descent to the labels. The
+points sit on the proved lines at every scale from 0.1 to 30.
+
+![Two panels against the rescaling. Left: sharpness of the loss, falling as one over scale squared, measured points on the proved line. Right: travel of gradient descent, rising in proportion to the scale, measured points on the proved line, with the unscaled travel as a dotted level.](flatter-is-farther.png)
+
+```lean
+theorem step_at_right_angles_lengthens_the_weights
+    {weights gradient : Weights}
+    (gradient_is_at_right_angles : inner ℝ gradient weights = 0)
+    (learning_rate : ℝ) :
+    let weights_after_step  := weights - learning_rate • gradient  -- one step of gradient descent
+    let step_length_squared := learning_rate ^ 2 * ‖gradient‖ ^ 2
+    ‖weights_after_step‖ ^ 2 = ‖weights‖ ^ 2 + step_length_squared := by  -- Pythagoras: the step is at right angles
+```
+
+*Read aloud:* a step at right angles to the weights adds exactly the
+squared step to their squared length.
+
+`inner ℝ gradient weights` is the dot product, and `‖ ‖` is length. The
+theorem `gradient_is_at_right_angles_to_the_weights` says that a **scale invariant**
+loss (`IS_SCALE_INVARIANT`: unchanged when all weights are multiplied by
+a positive number) has a gradient at right angles to the weights. Then
+`gradient_descent_never_shortens_the_weights` says the weights never get shorter.
+
+**Measured** on a one-hidden-layer network with an RMSNorm after the hidden
+layer, trained by gradient descent with `learning_rate = 0.1` from long weights.
+The dashed curve adds up the measured squared steps, so it is the Pythagoras
+check summed and not a separate test. The same network without the norm
+loses length.
+
+![Length of the weights against gradient steps. The normalised layer rises very slightly and lies on the curve built from its measured steps; the same network without the norm falls from 20.5 to 15.7.](weights-only-grow.png)
+
+```lean
+theorem balance_after_step
+    (first_weight second_weight label learning_rate : ℝ) :
+    let error := GET_PRODUCT_ERROR first_weight second_weight label
+    let first_weight_after :=
+      TAKE_STEP_ON_FIRST_WEIGHT first_weight second_weight label learning_rate
+    let second_weight_after :=
+      TAKE_STEP_ON_SECOND_WEIGHT first_weight second_weight label learning_rate
+    let imbalance_before := first_weight ^ 2 - second_weight ^ 2  -- zero when the two layers have the same size
+    let imbalance_after  := first_weight_after ^ 2 - second_weight_after ^ 2
+    let shrink_factor    := 1 - learning_rate ^ 2 * error ^ 2  -- no first power of `learning_rate`: a small step barely moves it
+    imbalance_after = imbalance_before * shrink_factor := by
+```
+
+*Read aloud:* one gradient step multiplies the gap between the two
+squared weights by `1 - learning_rate² × error²`.
+
+From this, `balanced_stays_balanced` says equal layers stay equal, and
+`balanced_layers_have_the_same_size` says each then carries the same share of the
+slope. Two more results: `shuffling_hidden_units_gives_the_same_function` says shuffling the
+hidden units of a one-layer network gives the same function, and for
+RMSNorm, `rms_norm_forgets_the_scale` says it forgets the scale.
+
+## Why it is true
+
+**Rescaling.** The model is divided by `scale` and the weights multiplied
+by it, so the outputs cancel. Dividing the outputs by `scale` divides
+their squares by `scale²`, which is the curvature. The fits are the
+weights that give the labels, and they are all multiplied by `scale`, so
+the nearest is `|scale|` times as far. Since `strength × travel²` equals
+the error squared (`strength_times_travel_squared_does_not_change`), flat and far are one
+number read two ways.
+
+**Right angles.** Stretch the weights a little along themselves. That is
+rescaling, so the loss does not change, so its rate of change is zero.
+The rate of change is the dot product of the gradient with the weights.
+Then `norm_sub_sq_real` expands the square of the step, and the cross
+term is that dot product, which is zero. What is left is Pythagoras.
+
+**Balance.** Write out the two steps and subtract the squares. The terms
+in the first power of `learning_rate` cancel, and `ring` collects the
+rest.
+
+**RMSNorm.** It divides a vector by its root mean square, so doubling the
+vector doubles the divisor, and the output is unchanged.
+`loss_through_rms_norm_is_scale_invariant` then feeds this into the right
+angles result, giving `gradient_through_rms_norm_is_at_right_angles_to_weights`.
+
+## What it explains
+
+- **Flatness depends on units.** A valley made ten times flatter costs a
+  fit that is `√10` times as far, when rescaling by `√10`. So flatness on
+  its own says nothing about the function. Flat means far, sharp means
+  near, until you fix how the parameters are measured.
+- **Normalised layers grow.** For weights that feed a normalisation
+  (**recalled**: Ioffe and Szegedy 2015; Ba, Kiros and Hinton 2016), a
+  step never shortens them. The size of those weights then stops meaning
+  slope. That weight decay on them sets the step size is **argued**
+  (**recalled**: van Laarhoven 2017; Hoffer et al. 2018).
+- **Pre-norm against post-norm.** `pre_norm_leaves_the_skip_path_alone` and
+  `pre_norm_branch_ignores_the_stream_size` say a pre-norm branch adds what it always
+  added, and the skip path carries the scale through.
+  `post_norm_resets_the_size` says post-norm resets the size at every
+  block. That is the usual reason given for why pre-norm trains more
+  easily at depth (**recalled**: Xiong et al. 2020).
+- **Layers stay in balance.** The law behind deep linear networks
+  (**recalled**: Saxe, McClelland and Ganguli 2014; Arora, Cohen and
+  Hazan 2018).
+
+## How this meets the squiggly line
+
+The theorem ties nearness to slope in data space (chapters 3 and 6).
+Rescaling leaves the function alone, and so leaves that slope alone.
+This is the reason to measure steepness of the function and not
+flatness of the loss. The **travel** (chapter 9) and the **kernel**
+(chapter 10) both do change, which is why this chapter is about the gap
+between weights and line.
+
+## Run it yourself
+
+[`ch24_symmetry.ipynb`](ch24_symmetry.ipynb) runs
+`jupyter nbconvert --to notebook --execute --inplace book/connection-to-regularisation-losses-and-games/symmetry/ch24_symmetry.ipynb`
+and makes 23 checks that can fail. It prints 9 more lines marked "by construction,
+cannot fail", which are not evidence: the linear rescaling identity and its
+half-rescaling control, the two worked-example kernel lines, RMS equal to 1, the
+summed Pythagoras curve, the hand numbers 7.28 and 6, and equal weights staying
+equal.
+
+On a linear model the **measured** sharpness times `scale²` and the travel over
+`|scale|` were each the same at all 8 scales to `6e-16`, and the travel of gradient
+descent matched the least-squares travel. The by-hand example (travel 2 then 20,
+kernel 4 then 0.04, and 16 both times) is **from the formula**, not measured. As a
+control, rescaling only half the weights by 10 broke both laws: sharpness times
+`scale²` was 52.4 times the old sharpness, and the travel was 0.62 of `scale` times
+the old travel. Through a real forward pass of a ReLU network, rescaling kept the
+outputs to `5e-15`, while scaling only the first layer moved them by 144.3.
+
+In the network with an RMSNorm, the cosine between gradient and weights was at most
+`7e-17` over 100 settings, against 0.65 without the norm, and the loss changed by a
+relative 45.968 under a scale of 7 without the norm. Over 300 steps the squared
+length grew by the squared step (largest relative gap `7e-10`), and the length went
+from 20.5310 to 20.5391 and never fell; without the norm it fell to 15.676.
+
+The balance formula held to `4e-15` in 1000 random cases. From weights 3 and 1,
+200 steps of 0.1 took the imbalance from 8.0000 to 7.6788, within `4e-15` of the
+start times the product of the shrink factors. With weight decay 0.1 the formula
+missed by 5% on average. RMSNorm ignored a positive scale and flipped under a
+negative one. Shuffling hidden units kept the function to `2e-15`, and shuffling
+only the first layer changed it by 17.9. These are checks by measurement, not
+proofs.
+
+## What is not shown
+
+- **Deep networks.** The rescaling rule covers the whole model. Scaling
+  one layer up and the next down is the balance case, proved only for two
+  numbers. That flat valleys generalise once units are fixed is **open**.
+- **Normalisation over a batch.** The proofs use only that the loss does
+  not change under rescaling. What batch statistics do beyond that is
+  **open**.
+- **The effective step size.** That the angle turned shrinks as the
+  weights grow is argued, not proved.
+- **No hill after matching units.** That two trained networks have no hill
+  between them once their units are matched is **open**.
+
+## Check yourself
+
+1. A model is rescaled by 2. By what factor does the loss curvature
+   change, and by what factor does the travel change?
+2. Weights `(6, 8)` take a step of `learning_rate = 0.2` along `(8, −6)`,
+   at right angles to them. What is their length afterwards?
+3. In the balance example the layers are `3` and `1`, the label is 2 and
+   `learning_rate = 0.5`. What is the imbalance after one step?
+
+**Answers.** (1) By `rescaled_model_is_flatter_by_scale_squared` the curvature is divided by
+`2² = 4`, and by `rescaled_model_travels_farther_by_scale` the travel is multiplied by 2. (2) The
+squared length grows by `0.2² × 10²`, which is 4. It was
+`6² + 8² = 100`, so it is 104 and the length is about 10.2, by
+`step_at_right_angles_lengthens_the_weights`. (3) The error is `3 × 1 − 2 = 1`,
+so the imbalance `8` is multiplied by `1 − 0.5² × 1² = 0.75`, giving 6,
+by `balance_after_step`.
+
+Previous: [23. Adam, AdamW and clipping](../../fundamentals-adam-adamw-and-clipping/adam-and-clipping/README.md) · Next: [25. Classification](../../fundamentals-classification/classification/README.md)

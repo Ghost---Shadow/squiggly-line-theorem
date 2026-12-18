@@ -98,9 +98,11 @@ local function is_folder(path)
   return listed
 end
 
--- Figures and graphs are copied into the site: book/figures/x is figures/x, graphs/x is graphs/x.
+-- Figures and graphs are copied into the site, each at its own path: a figure next to its page is
+-- <part>/<page>/x.png, and graphs/x.png stays graphs/x.png.
 local function is_asset(path)
-  return path:match("^book/figures/") or path:match("^graphs/")
+  local is_picture = path:match("%.png$") or path:match("%.gif$") or path:match("%.svg$") or path:match("%.jpg$")
+  return is_picture and (path:match("^book/") or path:match("^graphs/"))
 end
 
 -- The page with sliders for the rules of thumb is plain HTML: build.sh copies its folder as it is.

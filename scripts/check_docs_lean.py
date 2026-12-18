@@ -1,10 +1,10 @@
-"""Check what book/notes/ and the README say about the Lean sources.
+"""Check what the early access pages (the pages of the parts that are not chapters), book/notes/ and the README say about the Lean sources.
 
     python scripts/check_docs_lean.py                 # every file
     python scripts/check_docs_lean.py book/notes/networks   # only files under a path
 
 The checks are the ones book/tools/check_book.py applies to the chapters of
-the book, here applied to book/notes/**/*.md and README.md:
+the book, here applied to those pages and README.md:
 
 1. every line inside a ```lean block is a whole line of some Lean file;
 2. every name in backticks that looks like a Lean name (it has an
@@ -29,10 +29,20 @@ check_book = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(check_book)
 
 
+def early_access_pages():
+    """The pages of the parts that are not chapters of the book: every page folder with a README.md."""
+    book = ROOT / "book"
+    skip = ("notes", "tools", "html", "pdf", "build", "figures", "proposals", "rules-of-thumb", "front-and-back-matter")
+    return sorted(
+        path for path in book.glob("*/*/README.md")
+        if path.parts[len(book.parts)] not in skip and path.relative_to(book).as_posix() not in check_book.NUMBER_OF
+    )
+
+
 def main():
     sys.stdout.reconfigure(encoding="utf-8")  # a Windows console may not be UTF-8
     wanted = [(ROOT / argument).resolve() for argument in sys.argv[1:]]
-    files = sorted((ROOT / "book" / "notes").rglob("*.md")) + [ROOT / "README.md"]
+    files = early_access_pages() + sorted((ROOT / "book" / "notes").rglob("*.md")) + [ROOT / "README.md"]
     if wanted:
         files = [
             path for path in files

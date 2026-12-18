@@ -1,8 +1,8 @@
 # Predictions: Q, K and V in the frequency domain
 
-Written on 8 Dec 2026, before the notebook `frequency_domain_head.ipynb` exists. The chapter
+Written on 8 Dec 2026, before the notebook `../../book/connection-to-egg-cartons/the-egg-carton-transformer/frequency_domain_head.ipynb` exists. The chapter
 section is "Stored as waves" of
-[`60-the-egg-carton-transformer.md`](../../book/60-the-egg-carton-transformer.md). The author's
+[`connection-to-egg-cartons/the-egg-carton-transformer/README.md`](../../book/connection-to-egg-cartons/the-egg-carton-transformer/README.md). The author's
 idea (8 Dec 2026): store `Q`, `K`, `V` as frequencies, amplitudes and phases, and do the product
 `Q K V` there. These are checks of derived formulas, so each is an identity that should hold to
 rounding error; a failure means the formula in the chapter is wrong.

@@ -1,11 +1,11 @@
-"""Write book/references.md from references.bib, the one bibliography of the repository.
+"""Write book/front-and-back-matter/references/README.md from references.bib, the one bibliography of the repository.
 
-    python scripts/make_references_page.py          # rewrite book/references.md
+    python scripts/make_references_page.py          # rewrite book/front-and-back-matter/references/README.md
     python scripts/make_references_page.py --check  # fail if it is out of date
 
 The paper reads references.bib through BibTeX. The book reads it through this
 script: each entry becomes a small section whose heading is the BibTeX key, so
-a chapter can link to it as `references.md#belkin2019reconciling`.
+a chapter can link to it as `front-and-back-matter/references/README.md#belkin2019reconciling`.
 
 Two fields that BibTeX ignores record how far an entry has been checked:
 
@@ -24,7 +24,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 BIBLIOGRAPHY = ROOT / "references.bib"
-PAGE = ROOT / "book" / "references.md"
+PAGE = ROOT / "book" / "front-and-back-matter/references/README.md"
 
 ACCENTS = {"'": "́", "`": "̀", '"': "̈", "^": "̂", "~": "̃", "c": "̧", "v": "̌"}
 
@@ -147,7 +147,7 @@ def make_page():
     ]
     for entry_type, key, fields in entries:
         lines.extend(format_entry(entry_type, key, fields))
-    lines.append("Previous: [Glossary](glossary.md) · Next: [How to cite this book](how-to-cite.md)")
+    lines.append("Previous: [Glossary](front-and-back-matter/glossary/README.md) · Next: [How to cite this book](front-and-back-matter/how-to-cite/README.md)")
     return "\n".join(lines) + "\n"
 
 
@@ -157,9 +157,9 @@ def main():
     if "--check" in sys.argv[1:]:
         current = PAGE.read_text(encoding="utf-8") if PAGE.exists() else ""
         if current != page:
-            print("book/references.md is out of date: run python scripts/make_references_page.py")
+            print("book/front-and-back-matter/references/README.md is out of date: run python scripts/make_references_page.py")
             sys.exit(1)
-        print("book/references.md is up to date")
+        print("book/front-and-back-matter/references/README.md is up to date")
         return
     PAGE.write_text(page, encoding="utf-8", newline="\n")
     print("wrote", PAGE.relative_to(ROOT).as_posix())

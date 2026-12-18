@@ -1,8 +1,8 @@
 # A plate of rubber discs on MNIST: predictions and stop rule, written before any run
 
-Written on 2 Dec 2026. The code (`discs.py`, and the run now in `rubber_discs.ipynb`) exists and passes
+Written on 2 Dec 2026. The code (`discs.py`, and the run now in `../../book/connection-to-exotic-hardware-light-and-rubber/polarizers/rubber_discs.ipynb`) exists and passes
 `test_discs.py`, which checks it against the theorems of
-`lean/SquigglyLine/Networks/RubberDisc.lean`. No training run has been made. The
+`book/connection-to-exotic-hardware-light-and-rubber/polarizers/RubberDisc.lean`. No training run has been made. The
 run on the graphics card waits for the author's clearance.
 
 ## What is run
@@ -48,7 +48,7 @@ No prediction is made for `disc_diagonal` beyond R2.
 
 The twelve runs above (four devices, three seeds) and nothing more. Nothing is
 changed after the results are seen. If R2 fails, the model of one disc is wrong
-or too weak, and `book/notes/networks/rubber-disc-plate.md` says so before any work on
+or too weak, and `book/connection-to-exotic-hardware-light-and-rubber/rubber-disc-plate/README.md` says so before any work on
 touching discs.
 
 A smoke test of a few steps on the processor may be run first to see that the
@@ -59,7 +59,7 @@ code does not crash. Its numbers are thrown away.
 The twelve runs were made on the graphics card (RTX 4070 laptop) on 3 Dec 2026,
 cleared by the author; 24 minutes. Nothing above was changed after the results
 were seen. The numbers and the scoring are in
-[`rubber_discs.ipynb`](rubber_discs.ipynb), loaded from `results/discs.json`.
+[`../../book/connection-to-exotic-hardware-light-and-rubber/polarizers/rubber_discs.ipynb`](../../book/connection-to-exotic-hardware-light-and-rubber/polarizers/rubber_discs.ipynb), loaded from `results/discs.json`.
 
 | device | test accuracy (mean of 3 seeds) | light in the windows |
 |---|---|---|

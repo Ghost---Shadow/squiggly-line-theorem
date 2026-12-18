@@ -2,8 +2,8 @@
 
 Written on 8 Dec 2026 by the manager session, at the author's request ("can we see the
 comparison of a trained egg carton transformer with a regular transformer?"), **before**
-`egg_carton_vs_regular.ipynb` exists and before any run. The page is
-[`book/notes/connections/egg-carton-transformer.md`](../../book/notes/connections/egg-carton-transformer.md).
+`../../book/connection-to-transformers/position-score-transformer/egg_carton_vs_regular.ipynb` exists and before any run. The page is
+[`book/connection-to-egg-cartons/the-egg-carton-transformer/README.md`](../../book/connection-to-egg-cartons/the-egg-carton-transformer/README.md).
 The bounds below are fixed here and are not moved after the run. A prediction that fails is
 reported as failed. No theorem of the page says that an egg carton transformer trains better or
 worse; these are predictions from judgement, and they are marked as such.
@@ -77,10 +77,10 @@ accuracy of every model on every task.
 
 ## Verdict
 
-Run on 8 Dec 2026 (`egg_carton_vs_regular.ipynb`, 4000 steps, seeds 0, 1, 2, on the CPU, 72
+Run on 8 Dec 2026 (`../../book/connection-to-transformers/position-score-transformer/egg_carton_vs_regular.ipynb`, 4000 steps, seeds 0, 1, 2, on the CPU, 72
 minutes; numbers in `results/egg_carton_vs_regular.json`). The model called "egg carton"
 here is the one now named the position-score transformer
-(`book/notes/connections/position-score-transformer.md`).
+(`book/connection-to-transformers/position-score-transformer/README.md`).
 
 - **V1 holds.** It reaches 0.95 on all three tasks on 3 of 3 seeds.
 - **V2 fails, on the slow side, and the stop rule fires.** Median steps to 0.95 against the

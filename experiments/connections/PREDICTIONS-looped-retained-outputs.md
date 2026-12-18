@@ -1,10 +1,10 @@
 # Predictions: keeping every loop's output, and double descent against the loop count
 
 Written on 18 Dec 2026 by the manager session, **before** the notebook
-[`looped_retained_outputs.ipynb`](looped_retained_outputs.ipynb) exists, and committed before it is
-run. The page is [`looped-transformers.md`](../../book/notes/connections/looped-transformers.md) (a
+[`../../book/connection-to-transformers/looped-transformers/looped_retained_outputs.ipynb`](../../book/connection-to-transformers/looped-transformers/looped_retained_outputs.ipynb) exists, and committed before it is
+run. The page is [`looped-transformers.md`](../../book/connection-to-transformers/looped-transformers/README.md) (a
 new section "Keeping every loop's output") and the Lean file is
-[`LoopedNetworks.lean`](../../lean/SquigglyLine/Connections/LoopedNetworks.lean) (section
+[`LoopedNetworks.lean`](../../book/connection-to-transformers/looped-transformers/LoopedNetworks.lean) (section
 `RetainedLoops`).
 
 The author's three questions (18 Dec 2026): does the doubling of squiggles per loop mean a double

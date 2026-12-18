@@ -82,7 +82,7 @@ while read -r source; do
 done < "$parts/pages.txt"
 
 # Copy the images and figures the pages use. The filter listed them as paths in the repository:
-# "book/figures/x.png" is figures/x.png in the site, "graphs/y.png" is graphs/y.png.
+# "book/<part>/<page>/x.png" is <part>/<page>/x.png in the site, "graphs/y.png" is graphs/y.png.
 sort -u "$parts/assets.txt" | while read -r asset; do
   destination="$site/${asset#book/}"
   mkdir -p "$(dirname "$destination")"
@@ -97,7 +97,7 @@ mkdir -p "$site/rules-of-thumb"
 cp -r rules-of-thumb/widget "$widget"
 rm -f "$widget/formulas.test.mjs" "$widget/README.md"
 checklist="https://github.com/Ghost---Shadow/squiggly-line-theorem/blob/main/book/rules-of-thumb"
-sed -i -E "s#href=\"\.\./(README|formulas)\.md\"#href=\"${checklist}/\1.md\"#g" \
+sed -i -E "s#href=\"\.\./(the-checklist|formulas)/README\.md\"#href=\"${checklist}/\1/README.md\"#g" \
   "$widget/index.html" "$widget/widget.js"
 
 python3 tools/check_site.py "$site"

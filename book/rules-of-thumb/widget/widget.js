@@ -1,5 +1,5 @@
 // The page: sliders, a three.js picture, the read-out and the "One factor" panel.
-// The formulas are in formulas.js (a port of ../formulas.md); nothing here adds a formula.
+// The formulas are in formulas.js (a port of ../formulas/README.md); nothing here adds a formula.
 import * as THREE from "three";
 import { OrbitControls } from "./vendor/OrbitControls.js";
 import {
@@ -572,7 +572,7 @@ const ROWS = [
   { key: "weight decay that matches this step count", name: "Weight decay that matches this step count", rules: ["R1"] },
   { key: "patterns below the floor", name: "Patterns below the floor", rules: ["R1", "R2"], kind: "integer" },
 ];
-const ruleLinks = (rules) => rules.map((rule) => `<a href="../README.md" title="Rule ${rule} in the checklist">${rule}</a>`).join("");
+const ruleLinks = (rules) => rules.map((rule) => `<a href="../the-checklist/README.md" title="Rule ${rule} in the checklist">${rule}</a>`).join("");
 
 let reportTimer = null;
 function scheduleReport(immediate) {

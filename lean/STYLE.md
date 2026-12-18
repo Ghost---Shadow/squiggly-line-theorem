@@ -3,9 +3,9 @@
 A proof is code. It is read more often than it is written. Every statement in
 this project is written so that a reader with high-school mathematics and
 good Python can follow what is claimed. The model file is
-[`SquigglyLine/Theorem/SquigglyLineTheorem.lean`](SquigglyLine/Theorem/SquigglyLineTheorem.lean).
+[`../book/the-squiggly-line-theorem/the-sine/SquigglyLineTheorem.lean`](../book/the-squiggly-line-theorem/the-sine/SquigglyLineTheorem.lean).
 A file of definitions and small lemmas in the same style is
-[`SquigglyLine/Theorem/Defs.lean`](SquigglyLine/Theorem/Defs.lean).
+[`../book/the-squiggly-line-theorem/two-distances/Defs.lean`](../book/the-squiggly-line-theorem/two-distances/Defs.lean).
 
 A restyle changes names and layout. It never changes the mathematics.
 
@@ -71,8 +71,8 @@ Names used across the project for the same thing:
 ## Types
 
 No type inside a type in a signature. Give the inner type a name once, in
-[`Style.lean`](SquigglyLine/Style.lean),
-[`Vocabulary.lean`](SquigglyLine/Theorem/Vocabulary.lean) or at the top of
+[`Style.lean`](../book/reading-the-proofs/reading-a-proof/Style.lean),
+[`Vocabulary.lean`](../book/reading-the-proofs/reading-a-proof/Vocabulary.lean) or at the top of
 the file that needs it, and use the name: `RealFunction` for `ℝ → ℝ`,
 `Model Inputs` for `Inputs → ℝ`, `DataDistribution` for
 `Measure (DataPoint ℝ)`. A new name is an `abbrev`,
@@ -120,7 +120,7 @@ A statement is the interface and a proof is the implementation. Proofs keep
 their tactics. What changes:
 
 - The first line of a tactic proof is `unfold_named_pieces` (from
-  [`Style.lean`](SquigglyLine/Style.lean)), which replaces each `let` of the
+  [`Style.lean`](../book/reading-the-proofs/reading-a-proof/Style.lean)), which replaces each `let` of the
   statement by what it stands for. The rest of the proof then runs as
   before. A proof written as a single term needs no such line.
 - `rw [some_lemma]` does not accept a lemma whose statement is an "if and

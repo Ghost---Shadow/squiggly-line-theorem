@@ -12,7 +12,6 @@ on:
     paths:
       - 'book/**'
       - 'book/notes/**'
-      - 'lean/**'
       - 'README.md'
       - 'scripts/check_docs_lean.py'
       - 'scripts/sync_lean_blocks.py'
@@ -27,7 +26,6 @@ on:
     paths:
       - 'book/**'
       - 'book/notes/**'
-      - 'lean/**'
       - 'README.md'
       - 'scripts/check_docs_lean.py'
       - 'scripts/sync_lean_blocks.py'

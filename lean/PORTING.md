@@ -21,7 +21,7 @@ files and the finished files they build on.
 ## Read first, and only these
 
 1. [`STYLE.md`](STYLE.md): the rules.
-2. [`SquigglyLine/Theorem/Sandwich.lean`](SquigglyLine/Theorem/Sandwich.lean):
+2. [`../book/the-squiggly-line-theorem/slope/Sandwich.lean`](../book/the-squiggly-line-theorem/slope/Sandwich.lean):
    a finished lemma file to copy the look from.
 3. The finished files named in your message. Your files build on them, so
    reuse their names and type aliases.

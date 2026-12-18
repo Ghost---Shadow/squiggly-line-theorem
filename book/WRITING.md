@@ -30,7 +30,7 @@ tool. Then run the checker on them and fix what it reports.
 ## What to read, once each
 
 1. Three finished chapters, to see the form and the voice:
-   `book/03-slope.md`, `book/04-nearness.md`, `book/10-the-kernel.md`.
+   `book/the-squiggly-line-theorem/slope/README.md`, `book/the-squiggly-line-theorem/nearness/README.md`, `book/why-networks-obey-it/the-kernel/README.md`.
 2. The map chapter of your part (the table below says which): it already
    states your results in one line each. Your chapter must agree with it.
 3. For each of your chapters, the **notes** listed in the table. A note
@@ -53,8 +53,7 @@ title says the same thing better.
 # N. Title
 
 **In the repository:**
-[`File.lean`](../lean/SquigglyLine/.../File.lean),
-note [`name.md`](notes/supporting/.../name.md).
+[`File.lean`](File.lean) and the notebook [`name.ipynb`](name.ipynb), in the folder of this page.
 **You need:** chapters ... (the earlier chapters this one leans on)
 
 ## The idea
@@ -179,7 +178,7 @@ These rules matter more than anything above.
 - **Papers.** Cite from [`references.bib`](../references.bib), the one
   bibliography of the repository (the paper and the book both read it; do
   not start a second copy). Name a paper or its authors where the note or
-  `book/notes/supporting-proofs.md` names it, mark it the way the notes do,
+  `book/what-is-not-here/supporting-proofs/README.md` names it, mark it the way the notes do,
   `(**recalled**: Author year)`, and add the key next to it:
   `(**recalled**: Frankle and Carbin 2019 [@frankle2019lottery])`. The
   syntax is `[@key]`, `[@key1; @key2]`, or `[@key, section 7.8]` with a
@@ -220,8 +219,8 @@ in a formula, not a theorem.
 It also runs `book/tools/check_chapter_standard.py`, which holds every chapter
 to the four points of `PROGRESS.md` ("What every chapter has"): a Lean
 reference (a ```` ```lean ```` block or a link or path to an existing
-`lean/SquigglyLine/....lean`), an experiment reference (a link or path to an
-existing `experiments/....ipynb` or `.py`), a graph (an image that is not a
+a `.lean` file in the folder of the page), an experiment reference (a link to a
+notebook or script that exists, normally a `.ipynb` in the folder of the page), a graph (an image that is not a
 diagram, and a "Run it yourself" heading), and a diagram (an image whose alt text
 says "diagram" or "schematic" and which says it is drawn from the chapter's
 numbers or by a script, in its alt text or the caption below it). A missing
@@ -236,9 +235,18 @@ Under 80 words: the files you wrote, the checker's last line, and any
 place where a note and a Lean file disagreed or where you were unsure a
 claim was proved. Do not summarise the chapters.
 
+## Where a page lives
+
+A part is a folder of `book/` and a page is a folder of the part: `book/<part>/<page>/README.md`. The
+page's figures (no number in the name), its notebooks and its Lean files sit in the same folder, and
+the Lean project (`book/lakefile.lean`) builds them from there: a module is
+`«<part>».«<page>».<File>`. `book/README.md` is the contents and the one place where the reading
+order is kept; a page belongs to exactly one part. `scripts/make_lakefile.py` is not needed: the
+lakefile lists the part folders, so a new part folder is added there.
+
 ## Contents of the book
 
-Lean paths are under `lean/SquigglyLine/`. Note paths are under `book/notes/`.
+Every page is `book/<part>/<page>/README.md`; its Lean files, notebooks and figures are in its folder.
 `T/` is `Supporting/Training/`, `S/` is `Supporting/NetworkShape/`,
 `N/` is `Supporting/NewInputs/`. For notes, `t/` is
 `supporting/training/`, `s/` is `supporting/network-shape/`, `n/` is
@@ -248,82 +256,82 @@ Lean paths are under `lean/SquigglyLine/`. Note paths are under `book/notes/`.
 
 | # | File | Title |
 |---|---|---|
-| 1 | `01-two-distances.md` | Two distances |
-| 2 | `02-reading-a-proof.md` | How to read a proof here |
-| 3 | `03-slope.md` | Slope |
-| 4 | `04-nearness.md` | Nearness |
-| 5 | `05-the-blind-loss.md` | What the loss cannot see |
-| 6 | `06-the-sine.md` | The theorem for sines |
-| 7 | `07-any-function.md` | The theorem for any function |
-| 8 | `08-folds.md` | Folds |
-| 9 | `09-travel.md` | Travel |
-| 10 | `10-the-kernel.md` | The kernel |
-| 11 | `11-the-lift.md` | The lift |
-| 12 | `12-polarizers.md` | Layers as polarizers |
-| 13 | `13-one-factor.md` | One factor, again and again (map of part IV) |
-| 14 | `14-combining-slope.md` | Three ways to combine slope (map of part V) |
-| 15 | `15-averages.md` | Averages (map of part VI) |
-| 16 | `16-new-inputs.md` | New inputs (map of part VII) |
+| 1 | `the-squiggly-line-theorem/two-distances/README.md` | Two distances |
+| 2 | `reading-the-proofs/reading-a-proof/README.md` | How to read a proof here |
+| 3 | `the-squiggly-line-theorem/slope/README.md` | Slope |
+| 4 | `the-squiggly-line-theorem/nearness/README.md` | Nearness |
+| 5 | `the-squiggly-line-theorem/the-blind-loss/README.md` | What the loss cannot see |
+| 6 | `the-squiggly-line-theorem/the-sine/README.md` | The theorem for sines |
+| 7 | `the-squiggly-line-theorem/any-function/README.md` | The theorem for any function |
+| 8 | `connection-to-the-wind-tunnel/folds/README.md` | Folds |
+| 9 | `why-networks-obey-it/travel/README.md` | Travel |
+| 10 | `why-networks-obey-it/the-kernel/README.md` | The kernel |
+| 11 | `connection-to-the-shape-of-a-network/the-lift/README.md` | The lift |
+| 12 | `connection-to-exotic-hardware-light-and-rubber/polarizers/README.md` | Layers as polarizers |
+| 13 | `a-map/one-factor/README.md` | One factor, again and again (map of part IV) |
+| 14 | `a-map/combining-slope/README.md` | Three ways to combine slope (map of part V) |
+| 15 | `a-map/averages/README.md` | Averages (map of part VI) |
+| 16 | `a-map/new-inputs/README.md` | New inputs (map of part VII) |
 
 ### Part IV. Training, proof by proof (map: chapter 13)
 
 | # | File | Title | Lean files | Notes |
 |---|---|---|---|---|
-| 17 | `17-the-shortest-trip.md` | The shortest trip | `T/LeastAction.lean` | `t/least-action.md` |
-| 18 | `18-strong-directions-first.md` | Strong directions first | `T/SpectralBias.lean` | `t/spectral-bias.md` |
-| 19 | `19-the-largest-step.md` | The largest step | `T/EdgeOfStability.lean`, `T/Optimisers.lean` | `t/edge-of-stability.md`, `t/spectral-bias.md` |
-| 20 | `20-weight-decay-and-early-stopping.md` | Weight decay and early stopping | `T/WeightDecay.lean` | `t/weight-decay.md` |
-| 21 | `21-dropout-and-noise.md` | Dropout, noise and other regularisers | `T/Dropout.lean`, `T/Regularisers.lean` | `t/dropout.md`, `t/weight-decay.md` |
-| 22 | `22-batches-steps-and-budgets.md` | Batches, small steps and budgets | `T/BatchSize.lean`, `T/SmallSteps.lean`, `T/ComputeBudget.lean` | `t/batch-size.md`, `t/small-steps.md`, `t/compute-budget.md` |
-| 23 | `23-adam-and-clipping.md` | Adam, AdamW and clipping | `T/StepRules.lean`, `T/AdamW.lean` | `t/step-rules.md` |
-| 24 | `24-symmetry.md` | Symmetry: flat minima and normalisation | `T/Reparam.lean`, `T/Symmetry.lean`, `S/RmsNorm.lean` | `t/flat-minima.md`, `t/symmetry.md` |
-| 25 | `25-classification.md` | Classification | `T/CrossEntropy.lean`, `T/PolicyGradient.lean` | `t/cross-entropy.md` |
-| 26 | `26-the-perceptron.md` | The perceptron, XOR and no free lunch | `T/Perceptron.lean` | `t/perceptron.md` |
-| 27 | `27-two-players.md` | Two players: the GAN game | `T/GanGame.lean` | `t/gan-game.md` |
+| 17 | `fundamentals-the-shortest-trip/the-shortest-trip/README.md` | The shortest trip | `T/LeastAction.lean` | `t/least-action.md` |
+| 18 | `fundamentals-strong-directions-first/strong-directions-first/README.md` | Strong directions first | `T/SpectralBias.lean` | `t/spectral-bias.md` |
+| 19 | `connection-to-how-training-works/the-largest-step/README.md` | The largest step | `T/EdgeOfStability.lean`, `T/Optimisers.lean` | `t/edge-of-stability.md`, `t/spectral-bias.md` |
+| 20 | `fundamentals-weight-decay-and-early-stopping/weight-decay-and-early-stopping/README.md` | Weight decay and early stopping | `T/WeightDecay.lean` | (merged into the chapter) |
+| 21 | `fundamentals-dropout-noise-and-other-regularisers/dropout-and-noise/README.md` | Dropout, noise and other regularisers | `T/Dropout.lean`, `T/Regularisers.lean` | `t/dropout.md` |
+| 22 | `fundamentals-batches-small-steps-and-budgets/batches-steps-and-budgets/README.md` | Batches, small steps and budgets | `T/BatchSize.lean`, `T/SmallSteps.lean`, `T/ComputeBudget.lean` | `t/batch-size.md`, `t/small-steps.md`, `t/compute-budget.md` |
+| 23 | `fundamentals-adam-adamw-and-clipping/adam-and-clipping/README.md` | Adam, AdamW and clipping | `T/StepRules.lean`, `T/AdamW.lean` | `t/step-rules.md` |
+| 24 | `connection-to-regularisation-losses-and-games/symmetry/README.md` | Symmetry: flat minima and normalisation | `T/Reparam.lean`, `T/Symmetry.lean`, `S/RmsNorm.lean` | `t/flat-minima.md`, `t/symmetry.md` |
+| 25 | `fundamentals-classification/classification/README.md` | Classification | `T/CrossEntropy.lean`, `T/PolicyGradient.lean` | `t/cross-entropy.md` |
+| 26 | `fundamentals-the-perceptron-xor-and-no-free-lunch/the-perceptron/README.md` | The perceptron, XOR and no free lunch | `T/Perceptron.lean` | `t/perceptron.md` |
+| 27 | `connection-to-regularisation-losses-and-games/two-players/README.md` | Two players: the GAN game | `T/GanGame.lean` | `t/gan-game.md` |
 
 ### Part V. Architecture, proof by proof (map: chapter 14)
 
 | # | File | Title | Lean files | Notes |
 |---|---|---|---|---|
-| 28 | `28-the-slope-of-a-network.md` | The slope of a network | `S/NetworkSlope.lean` | `s/network-slope.md` |
-| 29 | `29-the-distance-field.md` | The distance field | `S/SignedDistance.lean`, `S/Eikonal.lean` | `s/signed-distance.md` |
-| 30 | `30-signals-through-depth.md` | Signals through depth | `S/VanishingGradients.lean`, `S/Gain.lean`, `S/Activations.lean` | `s/vanishing-gradients.md`, `s/gain.md` |
-| 31 | `31-skips-and-normalisation.md` | Skips and normalisation | `S/SkipAndNorm.lean`, `S/Residual.lean` | `s/skip-and-norm.md` |
-| 32 | `32-depth-against-width.md` | Depth against width | `S/DepthSeparation.lean`, `S/UniversalApproximation.lean`, `S/KolmogorovArnold.lean` | `s/depth-separation.md`, `s/universal-approximation.md` |
-| 33 | `33-convolution.md` | Convolution | `S/Convolution.lean` | `s/convolution.md` |
-| 34 | `34-capacity-and-compression.md` | Capacity and compression | `S/Capacity.lean`, `S/Bottleneck.lean`, `S/CodeLength.lean`, `S/Mixtures.lean` | `s/capacity.md`, `s/information-bottleneck.md`, `s/code-length.md` |
-| 35 | `35-the-landscape.md` | The landscape: connected fits and collapsed classes | `S/ModeConnectivity.lean`, `S/NeuralCollapse.lean` | `s/mode-connectivity.md`, `s/neural-collapse.md` |
+| 28 | `connection-to-the-shape-of-a-network/the-slope-of-a-network/README.md` | The slope of a network | `S/NetworkSlope.lean` | `s/network-slope.md` |
+| 29 | `connection-to-the-shape-of-a-network/the-distance-field/README.md` | The distance field | `S/SignedDistance.lean`, `S/Eikonal.lean` | `s/signed-distance.md` |
+| 30 | `fundamentals-signals-through-depth/signals-through-depth/README.md` | Signals through depth | `S/VanishingGradients.lean`, `S/Gain.lean`, `S/Activations.lean` | (merged into the chapter) |
+| 31 | `fundamentals-skips-and-normalisation/skips-and-normalisation/README.md` | Skips and normalisation | `S/SkipAndNorm.lean`, `S/Residual.lean` | `s/skip-and-norm.md` |
+| 32 | `fundamentals-depth-against-width/depth-against-width/README.md` | Depth against width | `S/DepthSeparation.lean`, `S/UniversalApproximation.lean`, `S/KolmogorovArnold.lean` | (merged into the chapter) |
+| 33 | `fundamentals-convolution/convolution/README.md` | Convolution | `S/Convolution.lean` | `s/convolution.md` |
+| 34 | `connection-to-the-shape-of-a-network/capacity-and-compression/README.md` | Capacity and compression | `S/Capacity.lean`, `S/Bottleneck.lean`, `S/CodeLength.lean`, `S/Mixtures.lean` | `s/capacity.md`, `s/information-bottleneck.md`, `s/code-length.md` |
+| 35 | `connection-to-the-shape-of-a-network/the-landscape/README.md` | The landscape: connected fits and collapsed classes | `S/ModeConnectivity.lean`, `S/NeuralCollapse.lean` | `s/mode-connectivity.md`, `s/neural-collapse.md` |
 
 ### Part VI. Averages, proof by proof (map: chapter 15)
 
 | # | File | Title | Lean files | Notes |
 |---|---|---|---|---|
-| 36 | `36-attention.md` | Attention | `S/Attention.lean`, `S/AttentionRate.lean` | `s/attention.md` |
-| 37 | `37-ensembles-and-the-denoiser.md` | Ensembles and the ideal denoiser | `N/Averaging.lean` | `n/averaging.md` |
-| 38 | `38-mixing.md` | Mixing: graphs, noise schedules and guidance | `N/Mixing.lean`, `N/OnAverage.lean` | `n/mixing.md` |
-| 39 | `39-hard-choices-and-temperature.md` | Hard choices and temperature | `S/HardChoices.lean`, `S/Temperature.lean` | `s/attention.md`, `s/network-slope.md` |
-| 40 | `40-neighbours.md` | Neighbours | `N/Neighbours.lean` | `n/neighbours.md` |
-| 41 | `41-counting.md` | Counting | `N/Counting.lean` | `n/counting.md` |
+| 36 | `fundamentals-attention/attention/README.md` | Attention | `S/Attention.lean`, `S/AttentionRate.lean` | `s/attention.md` |
+| 37 | `connection-to-ensembles-and-diffusion/ensembles-and-the-denoiser/README.md` | Ensembles and the ideal denoiser | `N/Averaging.lean` | `n/averaging.md` |
+| 38 | `connection-to-ensembles-and-diffusion/mixing/README.md` | Mixing: graphs, noise schedules and guidance | `N/Mixing.lean`, `N/OnAverage.lean` | `n/mixing.md` |
+| 39 | `connection-to-similarity-and-counting/hard-choices-and-temperature/README.md` | Hard choices and temperature | `S/HardChoices.lean`, `S/Temperature.lean` | `s/attention.md`, `s/network-slope.md` |
+| 40 | `connection-to-similarity-and-counting/neighbours/README.md` | Neighbours | `N/Neighbours.lean` | `n/neighbours.md` |
+| 41 | `connection-to-similarity-and-counting/counting/README.md` | Counting | `N/Counting.lean` | `n/counting.md` |
 
 ### Part VII. New inputs, proof by proof (map: chapter 16)
 
 | # | File | Title | Lean files | Notes |
 |---|---|---|---|---|
-| 42 | `42-same-kernel.md` | Same kernel, same predictions | `N/SameKernel.lean` | `n/same-kernel.md` |
-| 43 | `43-bias-and-variance.md` | Bias and variance | `N/BiasVariance.lean` | `n/bias-variance.md` |
-| 44 | `44-benign-overfitting.md` | Benign overfitting | `N/BenignOverfitting.lean` | `n/benign-overfitting.md` |
-| 45 | `45-pruning-and-forgetting.md` | Pruning and forgetting | `N/Pruning.lean`, `N/Forgetting.lean` | `n/lottery-ticket.md`, `n/forgetting.md` |
-| 46 | `46-the-dimpled-manifold.md` | The dimpled manifold | `N/Dimple.lean` | `n/dimpled-manifold.md` |
+| 42 | `connection-to-similarity-and-counting/same-kernel/README.md` | Same kernel, same predictions | `N/SameKernel.lean` | `n/same-kernel.md` |
+| 43 | `fundamentals-bias-and-variance/bias-and-variance/README.md` | Bias and variance | `N/BiasVariance.lean` | `n/bias-variance.md` |
+| 44 | `connection-to-generalisation-and-robustness/benign-overfitting/README.md` | Benign overfitting | `N/BenignOverfitting.lean` | `n/benign-overfitting.md` |
+| 45 | `connection-to-generalisation-and-robustness/pruning-and-forgetting/README.md` | Pruning and forgetting | `N/Pruning.lean`, `N/Forgetting.lean` | `n/lottery-ticket.md` |
+| 46 | `connection-to-generalisation-and-robustness/the-dimpled-manifold/README.md` | The dimpled manifold | `N/Dimple.lean` | `n/dimpled-manifold.md` |
 
 ### Closing
 
 | # | File | Title |
 |---|---|---|
-| 47 | `47-what-is-not-here.md` | What is not here |
+| 47 | `what-is-not-here/what-is-not-here/README.md` | What is not here |
 
 The navigation line of a chapter links the chapter before it and the
 chapter after it in this list, for example for chapter 18:
 
 ```
-Previous: [17. The shortest trip](17-the-shortest-trip.md) · Next: [19. The largest step](19-the-largest-step.md)
+Previous: [17. The shortest trip](fundamentals-the-shortest-trip/the-shortest-trip/README.md) · Next: [19. The largest step](connection-to-how-training-works/the-largest-step/README.md)
 ```

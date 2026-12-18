@@ -1,0 +1,297 @@
+/-
+The Squiggly Line Theorem, formalised.
+
+The files come in three groups, one folder each. The first proves the
+theorem. The second carries it to networks and to parameter space. The third
+is supporting material: the same tools pointed at known puzzles, none of it
+needed for the theorem. The README lists the files in the same groups.
+
+## 0. Style
+
+`reading-the-proofs/reading-a-proof/Style.lean` holds the proof step `unfold_named_pieces` and
+the names `RealFunction` and `PI`. `../lean/STYLE.md` sets out how every statement
+is written.
+
+## 1. The theorem
+
+In `SquigglyLine/Theorem/`.
+
+| File                  | Contents                                                       |
+|-----------------------|----------------------------------------------------------------|
+| `Defs`                | the curve, the data, the two costs                             |
+| `RandomFunction`      | a randomly initialised model, its marginals, its expected cost |
+| `Conjecture`          | the original conjecture and the learning claim, as statements  |
+| `Sandwich`            | `vertical / √(1 + K²) ≤ nearest ≤ vertical`                    |
+| `Coverage`            | mean distance = uncovered mass integrated over tube radii      |
+| `Marginal`            | a regression loss sees only one-point marginals                |
+| `Oscillation`         | `nearest ≤ ρ` when `f` covers the labels within `ρ`; the warp  |
+| `RandomPhase`         | frequency does not change the marginals of a random-phase wave |
+| `SineCloser`          | sines: `vertical / √(1 + (A w)²) ≤ nearest ≤ π / w`            |
+| `Verdict`             | so the learning claim fails for random-phase waves             |
+| `SquigglyLineTheorem` | the four statements for sines, as one theorem                  |
+| `Compression`         | any function squeezed by `w`: closer, steeper, no better       |
+| `Vocabulary`          | readable second names for the above; proves nothing            |
+
+`SquigglyLine/Tests/` checks that each restyled statement says what its
+original said.
+
+| File                        | Contents                                         |
+|-----------------------------|--------------------------------------------------|
+| `Tests/StatementsUnchanged` | restyled statements against their original text  |
+
+## 2. Networks and parameter space
+
+In `SquigglyLine/Networks/`.
+
+| File              | Contents                                                              |
+|-------------------|-----------------------------------------------------------------------|
+| `NarrowChain`     | one neuron per layer: the network never turns                         |
+| `Depth`           | `L` two-neuron layers turn `2 ^ L - 1` times                          |
+| `TentCloser`      | and pass within `1 / 2 ^ L` of every point of the unit square         |
+| `Bridge`          | `L` folds are one Fourier term of frequency `2 ^ L`                   |
+| `Polarizer`       | ReLU is a projection; a turn keeps `cos θ`; small turns survive       |
+| `ThreePolarizers` | Malus's law, the plate chain, and more plates arriving closer         |
+| `TrainedPlate`    | a plate with a chosen angle is a mask, and a phase plate for circular light |
+| `TravellingLight` | a gap keeps each wave; a brighter lamp changes no answer; one plate cannot steer lamp light |
+| `MarkovChains`    | merged stays merged; the photon's chain; training with tight features |
+| `LinearModel`     | parameter space: a budget of movement buys `ε / d` of the loss        |
+| `ExchangeRate`    | tight features: `travel = ‖residual‖ / √c`                            |
+| `Kernel`          | same kernel: same gradient-descent path and same travel               |
+| `DoubleDescent`   | a near fit is tame; travel is large only where the kernel is weak     |
+| `DoubleDescentShape` | the weakest strength dips where parameters equal training points |
+| `DoubleDescentNoise` | expected test error = clean error + noise variance × amplification; the peak and the second descent of the amplification |
+| `DoubleDescentSides` | which side of the peak is better: two lines in the noise variance; the best model on the left; one share of the noise per feature at the training inputs |
+| `LabelNoiseScores` | finding wrong labels: a linear score moves by the shift times one weight; a wrong label and a sharp curve give the same labels; test samples where left and right disagree decide; what a distilled student can drop of the noise |
+| `Initialisation`  | one hidden layer: the expected squared error at the start has no width in it |
+| `Lift`            | squiggly below is flat above; slope ≤ tilt × stretch; kernel trick   |
+| `FourierLift`     | the Fourier lift stretches by at most `w`; its kernel sees only gaps  |
+| `RadialBasis`     | a bump of width `σ` has slope ≤ `1 / σ`; narrow bumps fit anything   |
+| `Positions`       | sinusoidal overlap sees only the gap; rotary; relative bias; table   |
+| `EggCartonTransformer` | the attention score is an egg carton; rotary is a sine of the gap |
+| `FrequencyDomainHead`  | Q, K, V as waves: the product on the waves; a gap head keeps each wave |
+| `RandomFourier`   | the Fourier-lift kernel, averaged over frequencies, is the bump      |
+
+## 3. Supporting material
+
+### How training moves
+
+In `SquigglyLine/Supporting/Training/`.
+
+| File              | Contents                                                         |
+|-------------------|------------------------------------------------------------------|
+| `LeastAction`     | gradient descent reaches the nearest fit; even steps lose least  |
+| `SpectralBias`    | each kernel direction shrinks by `(1 - η lam)^t`; strong first   |
+| `KernelSpectrum`  | the whole error as a sum over directions; sampled waves, evenly spaced |
+| `EdgeOfStability` | that error shrinks iff `η lam < 2`, and grows past it            |
+| `Reparam`         | rescaling: same function, flatter by `c²`, farther by `|c|`      |
+| `SmallSteps`      | a square-law loss over `N` steps is at most `c D² / N`           |
+| `WeightDecay`     | weight decay leaves `mu / (lam + mu)`; early stopping matches it |
+| `WhenToStop` | the best stop for one pattern (signal over signal plus noise), the discrepancy principle within a factor two, one step count for all patterns, stopping on held-out data |
+| `BatchSize`       | two small steps = one big step minus an `η²` cross-kernel term   |
+| `ComputeBudget`   | `A / N + B / D` with `N D` fixed is least when the terms balance |
+| `CrossEntropy`    | softmax loss pushes by prediction minus label; same kernel       |
+| `GanGame`         | the best critic predicts the real share; the players spiral      |
+| `PolicyGradient`  | the push is action taken minus prediction, times the reward      |
+| `Dropout`         | expected dropout loss = loss + `v` × squared shares: weight decay |
+| `Perceptron`      | margin is nearness; at most `(R / γ)²` mistakes; XOR; no free lunch |
+| `Symmetry`        | rescaling: gradient ⟂ weights, they only grow; `a² − b²` is kept    |
+| `StepRules`       | Adam's step is a sign; clipping caps travel; subspaces; rounding    |
+| `AdamW`           | decay inside Adam is rescaled away; outside it shrinks by `1 − η μ` |
+| `Optimisers`      | schedules multiply; condition number; momentum's edge; SGD on average |
+| `Regularisers`    | lasso zeroes; input noise and adversarial training charge slope; mixup |
+
+### What a fit does to new inputs
+
+In `SquigglyLine/Supporting/NewInputs/`.
+
+| File                | Contents                                                         |
+|---------------------|------------------------------------------------------------------|
+| `SameKernel`        | same kernel and test row: same prediction at every step          |
+| `BenignOverfitting` | the nearest fit swallows noise; junk features cap the damage     |
+| `BiasVariance`      | expected squared error = bias² + variance; the floor is the dial |
+| `Forgetting`        | a new task changes old errors through the cross kernel only      |
+| `Steadfastness` | the stubbornness order of patterns and the steadfastness order of points as definitions; when the set of the most steadfast points settles as the model grows |
+| `Pruning`           | pruning subtracts a kernel: slower, farther; when a ticket wins  |
+| `Dimple`            | gentle on the data manifold, steep off it: loss blind, fragile   |
+| `Averaging`         | ensemble error = mean error − spread; the ideal denoiser averages |
+| `Neighbours`        | nearest-neighbour error ≤ slope × distance; k-means; contrastive   |
+| `Mixing`            | graph nets blur; noising schedule; augmentation; baseline; guidance |
+| `OnAverage`         | absolute error is least at a median; random directions overlap 1/d |
+| `Counting`          | between two counts is a half; denoisers blend; counting costs slope |
+
+### The shape of a network
+
+In `SquigglyLine/Supporting/NetworkShape/`.
+
+| File                     | Contents                                                            |
+|--------------------------|---------------------------------------------------------------------|
+| `DepthSeparation`        | one hidden layer needs `2^(L+1) - 1` units to follow `L + 1` tent layers, and no fewer will do |
+| `WaveAgainstRamps`       | one hidden layer needs a unit per half wave to follow a sine that is set by two numbers |
+| `UniversalApproximation` | `2n` ReLU units in one layer are within `2K / n` of `f`             |
+| `Capacity`               | storing arbitrary labels costs a parameter, or a bit, for each      |
+| `SkipAndNorm`            | a skip is a bypass (never dims); a norm is an amplifier             |
+| `VanishingGradients`     | a gain below one dies, above one blows up; gradients likewise       |
+| `Bottleneck`             | labels ≤ places after any layer ≤ inputs; full compression          |
+| `CodeLength`             | a fold loses one bit; loss ≥ entropy; travel² is description length |
+| `NeuralCollapse`         | `K` unit arrows: every pair ≤ `c` forces `(K - 1) c ≥ -1`           |
+| `CountingWithoutAxioms` | tent folds, parity and the smallest pigeonhole over `Nat` and `Bool`, each proved with no axiom |
+| `ModeConnectivity`       | linear in weights: no hill between fits; `a * b`: the hill          |
+| `Attention`              | attention averages, so it never spreads tokens; one head = one step |
+| `SignedDistance`         | the theorem's distance is a distance field: slope ≤ 1; safe steps   |
+| `NetworkSlope`           | slope ≤ product of layers; flipping costs score / slope; temperature |
+| `Gain`                   | a fold keeps half (He initialisation); a Bellman sweep has slope `γ` |
+| `Eikonal`                | toward the nearest point the distance falls at rate exactly one     |
+| `AttentionRate`          | bounded scores: each layer shrinks the spread by `1 − exp(−2B)`     |
+| `KolmogorovArnold`       | a node of edge curves is within `2 × slope / n` of a ReLU layer     |
+| `RmsNorm`                | RMSNorm forgets the scale; pre-norm leaves the skip path alone     |
+| `Residual`               | a skip keeps points apart; turns are bought in the branch; LSTM cell |
+| `Activations`            | sigmoid slope ≤ 1/4; leaky ReLU; max pooling; spectral normalisation |
+| `Convolution`            | conv slope ≤ summed kernel; local window `L n`; stride is squeezing  |
+| `Mixtures`               | gates add slope via expert spread; VAE penalty; softmax bottleneck   |
+| `HardChoices`            | straight-through trick; a cold softmax picks; Hopfield recall       |
+| `Temperature`            | colder samples score higher on average; a codebook snaps to nearest |
+
+## 4. Connections to other problems
+
+In `SquigglyLine/Connections/`. Each file proves a small fact that this
+project shares with a famous open problem. None is a step towards solving
+one. The notes are in `book/notes/connections/`.
+
+| File           | Contents                                                          |
+|----------------|-------------------------------------------------------------------|
+| `PrimeWaves`   | the waves of two primes reach every pair of phases and cover their band within a finite reach |
+| `ParityZigzag` | parity flips with every bit; deep tents compute it; a shallow network needs a unit per bit, less one |
+| `SquigglesPerParameter` | squiggles per number: steps pay a unit each at any depth; one wave pays in the size of its frequency; a leaky ReLU layer is a ReLU layer plus a line |
+| `TestTimeCompute` | more samples at test time: averaging keeps the bias and divides the noise by the count; tries with an exact checker fail geometrically; a vote of three helps above one half |
+-/
+-- 0. How statements are written
+import «reading-the-proofs».«reading-a-proof».Style
+-- 1. The theorem
+import «the-squiggly-line-theorem».«two-distances».Defs
+import «the-squiggly-line-theorem».«the-blind-loss».RandomFunction
+import «the-squiggly-line-theorem».«two-distances».Conjecture
+import «the-squiggly-line-theorem».slope.Sandwich
+import «the-squiggly-line-theorem».nearness.Coverage
+import «the-squiggly-line-theorem».«the-blind-loss».Marginal
+import «the-squiggly-line-theorem».nearness.Oscillation
+import «the-squiggly-line-theorem».«the-sine».RandomPhase
+import «the-squiggly-line-theorem».«the-sine».SineCloser
+import «the-squiggly-line-theorem».«the-sine».Verdict
+import «the-squiggly-line-theorem».«the-sine».SquigglyLineTheorem
+import «the-squiggly-line-theorem».«any-function».Compression
+import «connection-to-egg-cartons».«the-egg-carton».EggCarton
+import «connection-to-egg-cartons».«the-egg-carton».EggCartonTheorem
+import «connection-to-egg-cartons».«the-egg-carton».HyperEggCarton
+import «connection-to-egg-cartons».«the-egg-carton».HyperEggCartonTheorem
+import «connection-to-egg-cartons».«the-egg-carton».HyperEggCartonReach
+import «reading-the-proofs».«reading-a-proof».Vocabulary
+import «lean-tests».StatementsUnchanged
+-- 2. Networks and parameter space
+import «connection-to-the-wind-tunnel».folds.NarrowChain
+import «connection-to-the-wind-tunnel».folds.Depth
+import «connection-to-the-wind-tunnel».folds.TentCloser
+import «connection-to-the-wind-tunnel».folds.Bridge
+import «connection-to-the-wind-tunnel».«wind-tunnel-and-polarizers».Polarizer
+import «fundamentals-batches-small-steps-and-budgets».«small-steps».ThreePolarizers
+import «connection-to-exotic-hardware-light-and-rubber».«polarizer-classifier».TrainedPlate
+import «connection-to-exotic-hardware-light-and-rubber».polarizers.RubberDisc
+import «connection-to-exotic-hardware-light-and-rubber».«packed-discs».PackedDiscs
+import «connection-to-exotic-hardware-light-and-rubber».«packed-discs».StackedPlates
+import «connection-to-exotic-hardware-light-and-rubber».polarizers.TravellingLight
+import «fundamentals-attention».«attention-one-step-of-training».MarkovChains
+import «connection-to-the-wind-tunnel».«wind-tunnel-and-polarizers».LinearModel
+import «connection-to-the-wind-tunnel».«wind-tunnel-and-polarizers».ExchangeRate
+import «connection-to-the-wind-tunnel».«fourier-and-relu-bridge».Kernel
+import «details-travel».«travel-loss».TravelLoss
+import «connection-to-double-descent».«double-descent».DoubleDescent
+import «connection-to-egg-cartons».«double-descent-egg-carton».DoubleDescentShape
+import «connection-to-double-descent».«double-descent».DoubleDescentNoise
+import «connection-to-double-descent».«double-descent».DoubleDescentSides
+import «connection-to-double-descent».«double-descent».LabelNoiseScores
+import «connection-to-the-shape-of-a-network».«the-lift».Lift
+import «connection-to-the-shape-of-a-network».«the-lift».FourierLift
+import «connection-to-the-shape-of-a-network».«the-lift».RadialBasis
+import «connection-to-the-shape-of-a-network».«the-lift».Positions
+import «connection-to-egg-cartons».«the-egg-carton».EggCartonTransformer
+import «connection-to-egg-cartons».«the-egg-carton-transformer».FrequencyDomainHead
+import «connection-to-the-shape-of-a-network».«the-lift».RandomFourier
+import «the-squiggly-line-theorem».«the-blind-loss».Initialisation
+-- 3. Supporting material: how training moves
+import «fundamentals-the-shortest-trip».«the-shortest-trip».LeastAction
+import «connection-to-double-descent».«double-descent-as-the-travel-peak».SpectralBias
+import «fundamentals-strong-directions-first».«strong-directions-first».KernelSpectrum
+import «fundamentals-classification».«cross-entropy».EdgeOfStability
+import «connection-to-regularisation-losses-and-games».symmetry.Reparam
+import «fundamentals-batches-small-steps-and-budgets».«batches-steps-and-budgets».SmallSteps
+import «connection-to-double-descent».«double-descent-as-the-travel-peak».WeightDecay
+import «fundamentals-weight-decay-and-early-stopping».«weight-decay-and-early-stopping».WhenToStop
+import «fundamentals-batches-small-steps-and-budgets».«batches-steps-and-budgets».BatchSize
+import «fundamentals-batches-small-steps-and-budgets».«batches-steps-and-budgets».ComputeBudget
+import «fundamentals-the-perceptron-xor-and-no-free-lunch».perceptron.CrossEntropy
+import «connection-to-regularisation-losses-and-games».«two-players».GanGame
+import «fundamentals-classification».classification.PolicyGradient
+import «connection-to-ensembles-and-diffusion».mixing.OnAverage
+import «connection-to-similarity-and-counting».counting.Counting
+import «fundamentals-dropout-noise-and-other-regularisers».«dropout-and-noise».Dropout
+import «fundamentals-the-perceptron-xor-and-no-free-lunch».«the-perceptron».Perceptron
+import «connection-to-regularisation-losses-and-games».symmetry.Symmetry
+import «fundamentals-adam-adamw-and-clipping».«adam-and-clipping».StepRules
+import «fundamentals-adam-adamw-and-clipping».«adam-and-clipping».AdamW
+import «fundamentals-strong-directions-first».«spectral-bias».Optimisers
+import «fundamentals-dropout-noise-and-other-regularisers».«dropout-and-noise».Regularisers
+import «connection-to-regularisation-losses-and-games».symmetry.RmsNorm
+import «fundamentals-skips-and-normalisation».«skips-and-normalisation».Residual
+import «fundamentals-signals-through-depth».«signals-through-depth».Activations
+import «fundamentals-convolution».convolution.Convolution
+import «connection-to-the-shape-of-a-network».«capacity-and-compression».Mixtures
+import «fundamentals-attention».«attention-one-step-of-training».HardChoices
+import «connection-to-the-shape-of-a-network».«network-slope».Temperature
+-- 3. Supporting material: what a fit does to new inputs
+import «connection-to-similarity-and-counting».«same-kernel».SameKernel
+import «connection-to-similarity-and-counting».«same-kernel-early-access».SameKernelSameCurve
+import «connection-to-similarity-and-counting».«same-kernel-early-access».NearlySameKernel
+import «fundamentals-bias-and-variance».«bias-variance».BenignOverfitting
+import «connection-to-double-descent».«noise-on-double-descent».BiasVariance
+import «connection-to-generalisation-and-robustness».«pruning-and-forgetting».Forgetting
+import «connection-to-generalisation-and-robustness».«stubborn-and-steadfast».Steadfastness
+import «connection-to-generalisation-and-robustness».«fitting-the-noise-without-paying».Pruning
+import «connection-to-generalisation-and-robustness».«the-dimpled-manifold».Dimple
+import «connection-to-transformers».«test-time-compute».Averaging
+import «connection-to-similarity-and-counting».neighbours.Neighbours
+import «connection-to-ensembles-and-diffusion».mixing.Mixing
+-- 3. Supporting material: the shape of a network
+import «connection-to-the-wind-tunnel».folds.DepthSeparation
+import «connection-to-the-shape-of-a-network».«squiggles-per-parameter».WaveAgainstRamps
+import «connection-to-the-wind-tunnel».folds.UniversalApproximation
+import «connection-to-the-shape-of-a-network».«kernel-trick».Capacity
+import «fundamentals-signals-through-depth».«signals-through-depth».SkipAndNorm
+import «fundamentals-signals-through-depth».«signals-through-depth».VanishingGradients
+import «connection-to-the-shape-of-a-network».«capacity-and-compression».Bottleneck
+import «fundamentals-batches-small-steps-and-budgets».«compute-budget».CodeLength
+import «connection-to-the-shape-of-a-network».«the-landscape».NeuralCollapse
+import «connection-to-ensembles-and-diffusion».averaging.ModeConnectivity
+import «fundamentals-attention».attention.Attention
+import «connection-to-the-shape-of-a-network».«network-slope».SignedDistance
+import «fundamentals-the-perceptron-xor-and-no-free-lunch».«the-perceptron».NetworkSlope
+import «fundamentals-signals-through-depth».«signals-through-depth».Gain
+import «connection-to-the-shape-of-a-network».«the-distance-field».Eikonal
+import «fundamentals-attention».attention.AttentionRate
+import «fundamentals-depth-against-width».«depth-against-width».KolmogorovArnold
+import «reading-the-proofs».«lean-axioms».CountingWithoutAxioms
+-- 4. Connections to other problems
+import «connection-to-famous-problems».«the-waves-of-the-primes».PrimeWaves
+import «connection-to-transformers».«attending-to-less».LongContext
+import «connection-to-transformers».«positions-that-carry-over».LongContextBounds
+import «connection-to-transformers».«keeping-what-was-computed».LongContextState
+import «connection-to-transformers».«looped-transformers».LoopedNetworks
+import «connection-to-transformers».«positions-that-carry-over».LongContextPositions
+import «connection-to-double-descent».amplification.Amplification
+import «connection-to-transformers».«test-time-compute».TestTimeCompute
+import «connection-to-transformers».«thinned-keys».ThinnedKeys
+import «connection-to-surfaces-and-waves».«the-wave-series».FourierSeries
+import «connection-to-gated-layers».«gated-layers».SwiGLU
+import «connection-to-the-shape-of-a-network».«squiggles-per-parameter».SwiGLUTrade
+import «connection-to-the-shape-of-a-network».«squiggles-per-parameter».SquigglesPerParameter
+import «connection-to-heat-and-smoothing».heat.HeatEquation
+import «connection-to-heat-and-smoothing».heat.HeatSandwich
+import «connection-to-famous-problems».«parity-is-a-zigzag».ParityZigzag

@@ -51,8 +51,8 @@ chapter lacks any of the four is also an item.
 Marked a priority by the author on 24 Nov 2026, and put at the top of the list on 2 Dec 2026. Work it in the order of
 "How a new result is made" in [`CLAUDE.md`](CLAUDE.md). The model has two inputs:
 `z(x, y)` is a sum of terms `amplitude × sin(frequency_x × x + phase_x) ×
-sin(frequency_y × y + phase_y)` with random phases. The Lean file is `lean/SquigglyLine/Theorem/EggCarton.lean` and the plain-English page is
-[`book/notes/connections/egg-carton.md`](book/notes/connections/egg-carton.md); both were written on 2 Dec 2026, and the Lean compiles with only the three standard axioms (checked 2 Dec 2026).
+sin(frequency_y × y + phase_y)` with random phases. The Lean file is `book/connection-to-egg-cartons/the-egg-carton/EggCarton.lean` and the plain-English page is
+[`book/notes/connections/egg-carton.md`](book/connection-to-egg-cartons/the-egg-carton/README.md); both were written on 2 Dec 2026, and the Lean compiles with only the three standard axioms (checked 2 Dec 2026).
 The plan is in
 [the proposal](book/proposals/proposal-20261117.md), under "hyper-egg-cartons".
 
@@ -81,9 +81,9 @@ clearance.
 - [x] Rubber disc, Lean: a half-wave disc copies any polarizer plate with twice the amplitude, four times the light
 - [x] Rubber disc, Lean: the fringes wrap, and a squeeze across is a negative squeeze
 - [x] Rubber disc: a disc layer (`experiments/optics/discs.py`), with a test against the Lean formulas
-- [x] Rubber disc: discs that do not touch trained on MNIST, and the prediction has a verdict (R1, R2, R3 hold; `experiments/optics/rubber_discs.ipynb`)
-- [x] Rubber disc: discs that touch (force chains) in the simulation (`PackedDiscs.lean`, `book/notes/networks/packed-discs.md`, `experiments/optics/packed_discs.ipynb`; D1 to D4 hold)
-- [x] Rubber disc: discs that touch trained on MNIST, and the prediction has a verdict (W1, W2, W4 hold; W3 fails; `experiments/optics/packed_discs_trained.ipynb`)
+- [x] Rubber disc: discs that do not touch trained on MNIST, and the prediction has a verdict (R1, R2, R3 hold; `book/connection-to-exotic-hardware-light-and-rubber/polarizers/rubber_discs.ipynb`)
+- [x] Rubber disc: discs that touch (force chains) in the simulation (`PackedDiscs.lean`, `book/connection-to-exotic-hardware-light-and-rubber/packed-discs/README.md`, `book/connection-to-exotic-hardware-light-and-rubber/packed-discs/packed_discs.ipynb`; D1 to D4 hold)
+- [x] Rubber disc: discs that touch trained on MNIST, and the prediction has a verdict (W1, W2, W4 hold; W3 fails; `book/connection-to-exotic-hardware-light-and-rubber/packed-discs/packed_discs_trained.ipynb`)
 - [x] Rubber disc: a figure, and the comparison with the printed plate written up
 - [x] Rubber disc: a place in the book (a section of chapter 12, the author chose on 3 Dec 2026)
 
@@ -103,8 +103,8 @@ claim turns out false in general ends as a conditional statement with a countere
 
 ### Lean axioms (quick)
 
-- [x] List which theorems build without the three standard axioms and say why the rest cannot: 10 of 915 use none, and the statement of 901 already names all three (`book/notes/lean-axioms.md`, `scripts/print_axioms.py --statements`; five proofs rewritten, six theorems use fewer, 18 Dec 2026)
-- [x] Restate a few more counting results over the whole numbers (tent folds, parity, pigeonhole) and prove them with no axiom: six theorems in `lean/SquigglyLine/Supporting/NetworkShape/CountingWithoutAxioms.lean` (a file that imports nothing), 17 of 1005 theorems now use none (`book/notes/lean-axioms.md`, section "Counting, restated"). The pigeonhole is the smallest case (three inputs, two labels); stating it with "two different numbers of `Fin 3`" cost `propext`, so it takes three inputs by name. Not done: the general pigeonhole. The fractions are no help: `Rat.add` already carries all three.
+- [x] List which theorems build without the three standard axioms and say why the rest cannot: 10 of 915 use none, and the statement of 901 already names all three (`book/reading-the-proofs/lean-axioms/README.md`, `scripts/print_axioms.py --statements`; five proofs rewritten, six theorems use fewer, 18 Dec 2026)
+- [x] Restate a few more counting results over the whole numbers (tent folds, parity, pigeonhole) and prove them with no axiom: six theorems in `book/reading-the-proofs/lean-axioms/CountingWithoutAxioms.lean` (a file that imports nothing), 17 of 1005 theorems now use none (`book/reading-the-proofs/lean-axioms/README.md`, section "Counting, restated"). The pigeonhole is the smallest case (three inputs, two labels); stating it with "two different numbers of `Fin 3`" cost `propext`, so it takes three inputs by name. Not done: the general pigeonhole. The fractions are no help: `Rat.add` already carries all three.
 
 ### A post-merge review
 
@@ -113,34 +113,34 @@ claim turns out false in general ends as a conditional statement with a countere
 
 ### Noise and the double descent curve
 
-- [x] Plain English: the expected test error is a part without noise plus the noise variance times a number that depends on the inputs only (the amplification); the author's three readings as consequences, with what each needs (`book/notes/networks/noise-on-double-descent.md`, 18 Dec)
+- [x] Plain English: the expected test error is a part without noise plus the noise variance times a number that depends on the inputs only (the amplification); the author's three readings as consequences, with what each needs (`book/connection-to-double-descent/noise-on-double-descent/README.md`, 18 Dec)
 - [x] Lean: that split for any fit that is linear in the labels, readings 1 and 2, and the amplification bounded below by use squared over strength for every weight direction (`DoubleDescentNoise.lean`, 8 theorems)
 - [x] Lean: past the threshold the noise part is at most the noise variance times the feature length squared over the weakest strength, a ceiling that falls as the weakest strength rises (reading 3). That the noise part itself never grows with a feature is not proved
 - [x] Notebook: the split, the three readings and the noise estimated from the height (`noise_on_double_descent.ipynb`; of 6 predictions 5 held; the one that failed: the estimate is not steadier away from the threshold, 622 of 2,000 estimates negative at 10 features)
 - [ ] Noise, still open: the amplification written pattern by pattern in Lean (the sum of use squared over strength); an estimate of the noise from one data set that removes the cross term; the same numbers over many draws of the inputs; a section in chapter 10 (step 5). The Lean was restyled on 18 Dec 2026 (step 4)
-- [x] The denoising draft (`book/notes/networks/denoising-with-double-descent.md`): formalize the scores and bring the page to the five steps. Done 18 Dec 2026: 20 theorems in `LabelNoiseScores.lean`, predictions before the run, measured paragraphs and figures on the page. Not done: the Lean style port (step 4)
+- [x] The denoising draft (`book/connection-to-double-descent/denoising-with-double-descent/README.md`): formalize the scores and bring the page to the five steps. Done 18 Dec 2026: 20 theorems in `LabelNoiseScores.lean`, predictions before the run, measured paragraphs and figures on the page. Not done: the Lean style port (step 4)
 - [x] Wrong label or hard sample: what the three fitted models can and cannot tell apart (an example where they cannot, then the extra assumption under which they can). Done: Theorems 7 to 10 and 18 to 20 (the same labels; a second label; a slope limit; harm taken apart, asked 18 Dec 2026), `harm_of_a_sample.ipynb` (11 items, 2 failed: a narrow bump did not make the right model count the hard sample as harmful in most data sets, 32% against a predicted 80%)
 - [x] At-risk test samples (right on the left and the right model, wrong in the middle): what follows from the three models only, no retraining. Done: Theorems 11 to 14; measured, 3 predictions failed (at-risk inputs do sit on a real bump, 13%; the deciding rule is right about a hard sample in 73% at best; five nearest labels are worse than one)
 - [x] Distillation: when the student gets the clean model. A teacher that fits every training label hands back the noisy labels at the training inputs, so the claim needs fresh inputs or a teacher that does not interpolate; state and check which. Done: Theorems 15 to 17; measured, 1 prediction failed (a small student taught at fresh inputs was a little better than its teacher, 0.066 against 0.069)
 
 ### Is it worth going beyond the double descent wall?
 
-- [x] Plain English: the two sides of the peak as two straight lines in the noise variance, and where the best model on the left is (`book/notes/networks/double-descent-sides.md`, 18 Dec; the stated model is Gaussian features with the classical formula, recalled, which Belkin, Hsu and Xu 2019 use)
+- [x] Plain English: the two sides of the peak as two straight lines in the noise variance, and where the best model on the left is (`book/connection-to-double-descent/double-descent-sides/README.md`, 18 Dec; the stated model is Gaussian features with the classical formula, recalled, which Belkin, Hsu and Xu 2019 use)
 - [x] Lean: the left model is better exactly when the noise variance is past one crossing level, both directions, and the case with no crossing (`DoubleDescentSides.lean`); the examples on each side are by hand on the page, with measured numbers
 - [x] Lean: the best left model balances clean gain against noise let in; one share of the noise per feature at the training inputs (the trace of the fitted-label matrix); in the Gaussian model one more feature helps exactly while `2p + 3 < n` when the energy falls as one over the square, and noise moves the best model left
 - [x] Notebook: `double_descent_sides.ipynb` (of 8 predictions 7 held). For the waves the best left model is at about a third of the way, not half (7, 13, 25 features for 20, 40, 80 points). Failed: for the `1/k` waves the right side wins in 55% of 300 draws at noise 0.2, not over 60%
 - [x] The two sides: the right side of the peak in the Gaussian model (Lean in `1db565e`; on 18 Dec 2026 the recalled formula checked against 4000 draws in `double_descent_sides_right.ipynb`, 6 of 6 items held, and Section 8 of the page with Theorems 13 to 17)
 - [ ] The two sides, still open: why the waves put the best left model at a third when the Gaussian model says half (the target's energy does fall as one over the square); a section in chapter 10 (step 5). The Lean was restyled on 18 Dec 2026 (step 4)
-- [x] The same for the egg carton (two inputs): with two inputs the unexplained part falls as about one over the root of the feature count (slope -0.50 against -0.92), which puts the best left model at about a third of the points, and the right side wins in 86.5% of draws against 26.5% (`book/notes/networks/double-descent-sides.md` section 7, three theorems in `DoubleDescentSides.lean`, `experiments/connections/double_descent_sides_egg_carton.ipynb`; 8 of 10 items held, P2b and P3a failed; second read done). Not done: the Lean restyled, three and more inputs
-- [x] A chapter of its own from the five double descent pages: `book/61-double-descent.md` (asked for by the author on 18 Dec 2026; appended as chapter 61 so that no chapter is renumbered; the five pages now follow it in the contents)
+- [x] The same for the egg carton (two inputs): with two inputs the unexplained part falls as about one over the root of the feature count (slope -0.50 against -0.92), which puts the best left model at about a third of the points, and the right side wins in 86.5% of draws against 26.5% (`book/connection-to-double-descent/double-descent-sides/README.md` section 7, three theorems in `DoubleDescentSides.lean`, `book/connection-to-double-descent/double-descent/double_descent_sides_egg_carton.ipynb`; 8 of 10 items held, P2b and P3a failed; second read done). Not done: the Lean restyled, three and more inputs
+- [x] A chapter of its own from the five double descent pages: `book/connection-to-double-descent/double-descent/README.md` (asked for by the author on 18 Dec 2026; appended as chapter 61 so that no chapter is renumbered; the five pages now follow it in the contents)
 
 ### Stubbornness and steadfastness
 
-- [x] Lean: the two orders as definitions (`GET_PATTERN_STRENGTH`, `IS_AT_LEAST_AS_STUBBORN`, `GET_POINT_STEADFASTNESS`), the bound along a pattern and that it is reached, and where the orders agree: a point's number is the strength of the point's own pattern (`Steadfastness.lean`, 12 theorems; page `book/notes/supporting/new-inputs/stubborn-and-steadfast.md`)
+- [x] Lean: the two orders as definitions (`GET_PATTERN_STRENGTH`, `IS_AT_LEAST_AS_STUBBORN`, `GET_POINT_STEADFASTNESS`), the bound along a pattern and that it is reached, and where the orders agree: a point's number is the strength of the point's own pattern (`Steadfastness.lean`, 12 theorems; page `book/connection-to-generalisation-and-robustness/stubborn-and-steadfast/README.md`)
 - [x] Does the set of the N most steadfast points stay the same as the model grows? Lean: yes from some size on when the limits of `K[i, i] / p` separate the set (ReLU: the points nearest 0); the limit says nothing when every point has the same limit (random-phase waves), and sine and cosine pairs tie exactly
 - [x] The 19%: predicted from nested features alone with no free number (a Gaussian vector and a half-renewed copy; Lean: the correlation is one over root two). The model is within 0.011 of the measured share in all five settings (6 predictions, all held). Not an 80-20 rule: the share runs from 0.15 to 0.03 with N and the point count
 - [x] What opens up once both are in Lean: the list is Section 7 of the page; the items are the next line
-- [x] The two orders for the egg carton (asked by the author on 18 Dec 2026): with product features the kernel is the product of the two kernels, a point's `K[i, i]` is the product of its coordinates' numbers and the strengths multiply; sines tie every point, tent waves single out the simple fractions (`2/3 + 1/(3 b²)`), ReLU products the centre, and random product waves tie in the limit with rows and columns correlated at 0.4 (`Steadfastness.lean`, section `EggCarton`, 8 theorems; `experiments/connections/steadfast_points_egg_carton.ipynb`, 16 of 16 items held, second read done; `book/notes/supporting/new-inputs/stubborn-and-steadfast.md`, Section 7). Not done: the Lean restyled; the three limits in Lean
+- [x] The two orders for the egg carton (asked by the author on 18 Dec 2026): with product features the kernel is the product of the two kernels, a point's `K[i, i]` is the product of its coordinates' numbers and the strengths multiply; sines tie every point, tent waves single out the simple fractions (`2/3 + 1/(3 b²)`), ReLU products the centre, and random product waves tie in the limit with rows and columns correlated at 0.4 (`Steadfastness.lean`, section `EggCarton`, 8 theorems; `book/connection-to-generalisation-and-robustness/stubborn-and-steadfast/steadfast_points_egg_carton.ipynb`, 16 of 16 items held, second read done; `book/connection-to-generalisation-and-robustness/stubborn-and-steadfast/README.md`, Section 7). Not done: the Lean restyled; the three limits in Lean
 - [ ] Steadfastness, opened up: when the points learned last also resist longest (a point's learning speed uses its whole row of the kernel); the order under training, where the features move; pruning by steadfastness (chapter 45); `K[i, i]` against the influence of a point's own label; the chance that the set stays as a formula for independent points; the limits `(x² + 1/3)/2` and `1/2` in Lean; the Lean restyled (step 4) and a section in chapter 45 (step 5)
 
 ### When to stop training
@@ -153,7 +153,7 @@ claim turns out false in general ends as a conditional statement with a countere
 
 ### Looped transformers and test-time compute
 
-- [x] Plain English: the ReLU wind tunnel run in a loop is one fold layer repeated (`Depth.lean`): the squiggles double per loop and the parameter count stays. More loops at test time buy squiggles with time instead of parameters (`book/notes/connections/looped-transformers.md`, 18 Dec 2026)
+- [x] Plain English: the ReLU wind tunnel run in a loop is one fold layer repeated (`Depth.lean`): the squiggles double per loop and the parameter count stays. More loops at test time buy squiggles with time instead of parameters (`book/connection-to-transformers/looped-transformers/README.md`, 18 Dec 2026)
 - [x] Lean: a looped layer as a definition, the tent loop's `2^loops` squiggles at a fixed parameter count, and the slope it costs (`LoopedNetworks.lean`: a loop is a stack of copies, a stack is a loop with a step counter, no fixed rate of squiggles per parameter holds a loop)
 - [x] The shrinking loop: a factor per loop off the distance to the answer, a stopping rule from the last step, and a slope limit for the answer that the loop count does not enter (three theorems, not asked for, found on the way)
 - [x] Wind tunnel attention: attention as the averaging stage of the tunnel, plain English; the Lean was already there (`Attention.lean`, `AttentionRate.lean`)
@@ -163,7 +163,7 @@ claim turns out false in general ends as a conditional statement with a countere
 - [x] A link to the page in the README paragraph "What it connects to"
 - [x] Test-time compute: one page on its three forms here (more loops, more samples averaged, more steps before an answer as in the amplification page), each with what is proved. The loops are section 7 of the looped page; the other two are not written
 - [ ] Test-time compute, still open: the vote of more than three and its rate in Lean (recalled so far); the noisy checker in Lean (argued for bell-curve numbers and measured); how to split one budget between loops, steps and samples; samples from a model that is not a linear fit with dropout; a section in a chapter (step 5). The Lean was restyled on 18 Dec 2026 (step 4)
-- [x] Keeping every loop's output (asked by the author on 18 Dec 2026): the retained tent loops draw the parabola with weights `1/4^t` within `1/4^(T+1)`, are the same at `x` and `1 - x` (so not a full Fourier series), and a scale does not change what a free readout reaches (`LoopedNetworks.lean`, section `RetainedLoops`); double descent against the loop count measured: none for the last output alone, a peak at loops + 2 = points for a readout of all outputs, the scale one over the loop number helps past it and one over the frequency hurts (`experiments/connections/looped_retained_outputs.ipynb`, 12 of 12 predictions held, second read done; `book/notes/connections/looped-transformers.md`, Sections 4 and 8)
+- [x] Keeping every loop's output (asked by the author on 18 Dec 2026): the retained tent loops draw the parabola with weights `1/4^t` within `1/4^(T+1)`, are the same at `x` and `1 - x` (so not a full Fourier series), and a scale does not change what a free readout reaches (`LoopedNetworks.lean`, section `RetainedLoops`); double descent against the loop count measured: none for the last output alone, a peak at loops + 2 = points for a readout of all outputs, the scale one over the loop number helps past it and one over the frequency hurts (`book/connection-to-transformers/looped-transformers/looped_retained_outputs.ipynb`, 12 of 12 predictions held, second read done; `book/connection-to-transformers/looped-transformers/README.md`, Sections 4 and 8)
 - [x] Looped networks: the Lean restyled by a helper (step 4; 18 Dec 2026, proofs and comments only, no statement changed)
 - [ ] Looped networks: a section in a chapter (step 5)
 - [ ] Looped attention with scores that depend on the tokens: is the mixed-in layer still a shrinking layer, and under what bound on the scores
@@ -173,7 +173,7 @@ claim turns out false in general ends as a conditional statement with a countere
 
 Added on 18 Dec 2026 at the author's word ("This week, after the immediate ask of
 book/proposals/proposal-20261215.md is done, dont continue with the progress.md rather lets get these
-documents polished instead in the same quality as book/notes/networks/double-descent.md"). "These
+documents polished instead in the same quality as book/connection-to-double-descent/double-descent-as-the-travel-peak/README.md"). "These
 documents" are the pages linked from the paragraph "What it connects to" of `README.md`. **Until the
 author says otherwise, the sections below this one wait.** A page is done when it has the layout of
 the double-descent note (how to read the page, prerequisites, markers, numbered sections, each
@@ -181,52 +181,52 @@ theorem with its statement in plain words and in Lean, the idea of the proof, a 
 takeaway, then "Key takeaways" and "What is not shown"), its claims are still checked by
 `scripts/check_docs_lean.py`, and a second reader has compared it with the Lean sources.
 
-- [ ] `book/notes/supporting/new-inputs/lottery-ticket.md` (lottery tickets)
-- [ ] `book/notes/supporting/new-inputs/dimpled-manifold.md` (adversarial examples and the dimpled manifold)
-- [ ] `book/notes/supporting/new-inputs/benign-overfitting.md` (benign overfitting)
-- [ ] `book/notes/supporting/training/spectral-bias.md` (spectral bias, early stopping and grokking)
-- [ ] `book/notes/supporting/training/edge-of-stability.md` (the edge of stability)
-- [ ] `book/notes/supporting/training/flat-minima.md` (flat minima)
-- [ ] `book/notes/supporting/new-inputs/forgetting.md` (catastrophic forgetting)
-- [ ] `book/notes/supporting/network-shape/mode-connectivity.md` (mode connectivity)
-- [ ] `book/notes/supporting/network-shape/neural-collapse.md` (neural collapse)
-- [ ] `book/notes/supporting/network-shape/information-bottleneck.md` (the information bottleneck)
-- [ ] `book/notes/supporting/new-inputs/same-kernel.md` (the platonic representation hypothesis)
-- [ ] `book/notes/supporting/network-shape/depth-separation.md` (depth separation)
-- [ ] `book/notes/supporting/network-shape/universal-approximation.md` (universal approximation)
-- [ ] `book/notes/supporting/network-shape/vanishing-gradients.md` (vanishing and exploding gradients)
-- [ ] `book/notes/supporting/network-shape/skip-and-norm.md` (skip connections and normalisation)
-- [ ] `book/notes/supporting/training/weight-decay.md` (weight decay)
-- [ ] `book/notes/supporting/new-inputs/bias-variance.md` (bias and variance)
-- [ ] `book/notes/supporting/training/batch-size.md` (the linear scaling rule for batch size)
-- [ ] `book/notes/supporting/network-shape/capacity.md` (storage capacity)
-- [ ] `book/notes/supporting/network-shape/code-length.md` (compression and code length)
-- [ ] `book/notes/supporting/training/compute-budget.md` (the Chinchilla scaling rule)
-- [ ] `book/notes/supporting/training/cross-entropy.md` (softmax and cross-entropy)
-- [ ] `book/notes/supporting/training/gan-game.md` (the GAN game)
-- [ ] `book/notes/supporting/training/dropout.md` (dropout)
-- [ ] `book/notes/supporting/network-shape/attention.md` (attention and in-context learning)
-- [ ] `book/notes/supporting/network-shape/signed-distance.md` (signed distance functions)
-- [ ] `book/notes/networks/kernel-trick.md` (the kernel trick)
-- [ ] `book/notes/networks/fourier-lift.md` (Fourier features and position signals)
-- [ ] `book/notes/networks/position-embeddings.md` (position embeddings)
-- [ ] `book/notes/supporting/network-shape/convolution.md` (convolution)
-- [ ] `book/notes/supporting/new-inputs/neighbours.md` (nearest neighbours, k-means and contrastive learning)
-- [ ] `book/notes/supporting/new-inputs/mixing.md` (graph networks, diffusion schedules and guidance)
-- [ ] `book/notes/supporting/new-inputs/counting.md` (why image models miscount)
-- [ ] `book/notes/networks/radial-basis.md` (radial basis functions)
-- [ ] `book/notes/supporting/training/perceptron.md` (the perceptron, XOR and no free lunch)
-- [ ] `book/notes/supporting/network-shape/network-slope.md` (adversarial examples and temperature)
-- [ ] `book/notes/supporting/new-inputs/averaging.md` (ensembles and diffusion)
-- [ ] `book/notes/supporting/training/symmetry.md` (normalisation)
-- [ ] `book/notes/supporting/training/step-rules.md` (Adam, clipping and low-rank training)
-- [ ] `book/notes/supporting/network-shape/gain.md` (He initialisation)
-- [ ] `book/notes/connections/looped-transformers.md` (looped transformers and test-time compute; written 18 Dec 2026 in the layout of the model page, and linked from that paragraph of `README.md` as the author asked; needs the second reader)
+- [ ] `book/connection-to-generalisation-and-robustness/lottery-ticket/README.md` (lottery tickets)
+- [ ] `book/connection-to-generalisation-and-robustness/dimpled-manifold/README.md` (adversarial examples and the dimpled manifold)
+- [ ] `book/connection-to-generalisation-and-robustness/fitting-the-noise-without-paying/README.md` (benign overfitting)
+- [ ] `book/fundamentals-strong-directions-first/spectral-bias/README.md` (spectral bias, early stopping and grokking)
+- [ ] `book/connection-to-how-training-works/edge-of-stability/README.md` (the edge of stability)
+- [ ] `book/connection-to-regularisation-losses-and-games/flat-minima/README.md` (flat minima)
+- [ ] `book/connection-to-generalisation-and-robustness/pruning-and-forgetting/README.md` (catastrophic forgetting)
+- [ ] `book/connection-to-the-shape-of-a-network/mode-connectivity/README.md` (mode connectivity)
+- [ ] `book/connection-to-the-shape-of-a-network/neural-collapse/README.md` (neural collapse)
+- [ ] `book/connection-to-the-shape-of-a-network/information-bottleneck/README.md` (the information bottleneck)
+- [ ] `book/connection-to-similarity-and-counting/same-kernel-early-access/README.md` (the platonic representation hypothesis)
+- [ ] `book/fundamentals-depth-against-width/depth-against-width/README.md` (depth separation)
+- [ ] `book/fundamentals-depth-against-width/depth-against-width/README.md` (universal approximation)
+- [ ] `book/fundamentals-signals-through-depth/signals-through-depth/README.md` (vanishing and exploding gradients)
+- [ ] `book/fundamentals-skips-and-normalisation/skip-and-norm/README.md` (skip connections and normalisation)
+- [ ] `book/fundamentals-weight-decay-and-early-stopping/weight-decay-and-early-stopping/README.md` (weight decay)
+- [ ] `book/fundamentals-bias-and-variance/bias-variance/README.md` (bias and variance)
+- [ ] `book/fundamentals-batches-small-steps-and-budgets/batch-size/README.md` (the linear scaling rule for batch size)
+- [ ] `book/connection-to-the-shape-of-a-network/capacity/README.md` (storage capacity)
+- [ ] `book/connection-to-the-shape-of-a-network/code-length/README.md` (compression and code length)
+- [ ] `book/fundamentals-batches-small-steps-and-budgets/compute-budget/README.md` (the Chinchilla scaling rule)
+- [ ] `book/fundamentals-classification/cross-entropy/README.md` (softmax and cross-entropy)
+- [ ] `book/connection-to-regularisation-losses-and-games/gan-game/README.md` (the GAN game)
+- [ ] `book/fundamentals-dropout-noise-and-other-regularisers/dropout/README.md` (dropout)
+- [ ] `book/fundamentals-attention/attention-one-step-of-training/README.md` (attention and in-context learning)
+- [ ] `book/connection-to-the-shape-of-a-network/signed-distance/README.md` (signed distance functions)
+- [ ] `book/connection-to-the-shape-of-a-network/kernel-trick/README.md` (the kernel trick)
+- [ ] `book/connection-to-the-shape-of-a-network/fourier-lift/README.md` (Fourier features and position signals)
+- [ ] `book/connection-to-the-shape-of-a-network/position-embeddings/README.md` (position embeddings)
+- [ ] `book/fundamentals-convolution/convolution-stride-and-upsampling/README.md` (convolution)
+- [ ] `book/connection-to-similarity-and-counting/nearness-in-use/README.md` (nearest neighbours, k-means and contrastive learning)
+- [ ] `book/connection-to-ensembles-and-diffusion/mixing-graphs-diffusion-augmentation/README.md` (graph networks, diffusion schedules and guidance)
+- [ ] `book/connection-to-similarity-and-counting/counting-six-fingers/README.md` (why image models miscount)
+- [ ] `book/connection-to-the-shape-of-a-network/radial-basis/README.md` (radial basis functions)
+- [ ] `book/fundamentals-the-perceptron-xor-and-no-free-lunch/perceptron/README.md` (the perceptron, XOR and no free lunch)
+- [ ] `book/connection-to-the-shape-of-a-network/network-slope/README.md` (adversarial examples and temperature)
+- [ ] `book/connection-to-ensembles-and-diffusion/averaging/README.md` (ensembles and diffusion)
+- [ ] `book/connection-to-regularisation-losses-and-games/symmetries-of-the-weights/README.md` (normalisation)
+- [ ] `book/fundamentals-adam-adamw-and-clipping/step-rules/README.md` (Adam, clipping and low-rank training)
+- [ ] `book/fundamentals-signals-through-depth/signals-through-depth/README.md` (He initialisation)
+- [ ] `book/connection-to-transformers/looped-transformers/README.md` (looped transformers and test-time compute; written 18 Dec 2026 in the layout of the model page, and linked from that paragraph of `README.md` as the author asked; needs the second reader)
 
 ## Rules of thumb (asked 18 Dec 2026)
 
-- [x] `book/rules-of-thumb/README.md`: the checklist of best practices, what the model says against what practitioners say, with the page to read (written 18 Dec 2026, 93 rules; the author read it and said "seems good"; the formulas are on `formulas.md`)
-- [x] `book/rules-of-thumb/inverted-index.md`: from each page of the book to its rules, made by `scripts/rules_of_thumb.py`, with a check that fails when a page was not read or changed after it was read
+- [x] `book/rules-of-thumb/the-checklist/README.md`: the checklist of best practices, what the model says against what practitioners say, with the page to read (written 18 Dec 2026, 93 rules; the author read it and said "seems good"; the formulas are on `formulas.md`)
+- [x] `book/rules-of-thumb/inverted-index/README.md`: from each page of the book to its rules, made by `scripts/rules_of_thumb.py`, with a check that fails when a page was not read or changed after it was read
 - [x] The rules of thumb as a Claude skill (asked 18 Dec 2026): `.claude/skills/training-rules-of-thumb/` (`SKILL.md`, a calculator `scripts/calculate.py`, and copies of the checklist and the formulas made and checked by `scripts/make_rules_skill.py`; a Sonnet helper wrote it, second read done). Not done: tried on a real training run; the links are built from the `origin` remote, so the check fails in a fork until `--write` is run there
 - [x] The formulas of the checklist as a widget: `book/rules-of-thumb/widget/` (three.js, kept in the repository, no request to another host; sliders for every setting, bars for the share of each pattern learned, a surface of the expected error over step count and weight decay, the read-out of `get_training_report` with the rule beside each line; a Sonnet helper wrote it, second read done). Not done: it is not in the site build, and orbiting with a real mouse was not tested
 
@@ -245,8 +245,8 @@ checks it. A notebook item is done when it runs and its prediction has a verdict
 - [x] E2, Lean: tied (rotary) phases, the statement that survives or a counterexample (all three survive, through the one-input theorem in the gap; the rotary score reaches its band within a quarter wave)
 - [x] E3: a notebook, "look g positions back" with squeezed position frequencies, and the prediction has a verdict (P1 to P5 and P7a hold; P6 and P7b fail)
 - [x] E4: a place in the book (two sections of chapter 50)
-- [x] A chapter of its own, with four diagrams: `book/60-the-egg-carton-transformer.md` (asked for by the author on 8 Dec 2026)
-- [x] Thinned keys (the author's idea of 8 Dec 2026: `Q`, `K`, `V` continuous in the position, keys sampled less densely): Lean and page (`ThinnedKeys.lean`, `book/notes/connections/thinned-keys.md`)
+- [x] A chapter of its own, with four diagrams: `book/connection-to-egg-cartons/the-egg-carton-transformer/README.md` (asked for by the author on 8 Dec 2026)
+- [x] Thinned keys (the author's idea of 8 Dec 2026: `Q`, `K`, `V` continuous in the position, keys sampled less densely): Lean and page (`ThinnedKeys.lean`, `book/connection-to-transformers/thinned-keys/README.md`)
 - [x] Thinned keys: the notebook, with its verdicts written into the page
 - [x] `Q`, `K`, `V` in the frequency domain (the author's idea of 8 Dec 2026): Lean (`FrequencyDomainHead.lean`), notebook, and section 4 of chapter 60 with two diagrams and code
 - [x] Chapter 60: how it differs from a normal transformer (table, two diagrams, code)
@@ -254,13 +254,13 @@ checks it. A notebook item is done when it runs and its prediction has a verdict
 - [ ] The older graphs of the book given "(lower is better)" or "(higher is better)" (rule of 8 Dec 2026 in `experiments/WRITING.md`)
 - [ ] Frequency domain: the softmax for a score that does not read the gap (open); a context with ends and a causal mask
 - [ ] Frequency domain: a trained head stored as waves, with the product done on the waves
-- [x] The two models of chapter 60 separated (asked by the author on 8 Dec 2026): the wave-stored one keeps the name egg carton transformer; the other is the position-score transformer, on `book/notes/connections/position-score-transformer.md`
+- [x] The two models of chapter 60 separated (asked by the author on 8 Dec 2026): the wave-stored one keeps the name egg carton transformer; the other is the position-score transformer, on `book/connection-to-transformers/position-score-transformer/README.md`
 - [ ] Position-score transformer: the name changed in `egg_carton_vs_regular.ipynb` after its run, and the verdicts written into its page
 - [x] Position-score transformer (called egg carton until 8 Dec 2026) against regular transformers, trained: the notebook and its verdicts (V1 holds; V2, V3, V4 fail)
 
 ### The hyperdimensional egg carton (Priority 2)
 
-- [x] Hyper egg carton: does the closeness claim hold for `d` inputs beyond one dominant term (yes, in distribution: `HyperEggCartonReach.lean`, `book/notes/connections/hyper-egg-carton-reach.md`)
+- [x] Hyper egg carton: does the closeness claim hold for `d` inputs beyond one dominant term (yes, in distribution: `HyperEggCartonReach.lean`, `book/connection-to-egg-cartons/hyper-egg-carton-reach/README.md`)
 - [x] Hyper egg carton: does the number of terms needed depend on `d` (no term count is needed for the statement in distribution)
 - [ ] Hyper egg carton: does a folding construction fill a `d`-cube
 - [ ] Hyper egg carton: the Lean restyled by a helper
@@ -279,7 +279,7 @@ checks it. A notebook item is done when it runs and its prediction has a verdict
 
 The two open "discs that touch" items of the second priority above are items 2 and 3 of this section of the proposal.
 
-- [x] Chapter 12 and `book/notes/networks/rubber-disc-plate.md` say that the trained plates have one clamp per disc, cannot be built, and that their numbers are a bound
+- [x] Chapter 12 and `book/connection-to-exotic-hardware-light-and-rubber/rubber-disc-plate/README.md` say that the trained plates have one clamp per disc, cannot be built, and that their numbers are a bound
 - [ ] The animation's middle panel shows the walls, the packing and the force chains
 
 ### The platonic representation hypothesis
@@ -288,12 +288,12 @@ The two open "discs that touch" items of the second priority above are items 2 a
 - [x] K2: plain English, then Lean: nearly the same kernel gives nearly the same curve at new inputs (the two-term bound)
 - [ ] K3: a notebook, kernel agreement against curve distance through the threshold, the models matched by rank (after R2), and the prediction has a verdict
 - [ ] K4: a section of chapter 42, "The same kernel draws the same squiggly line"
-- [x] K5: the connections audit (proved, measured or analogy) in `book/notes/connections/README.md`, and each analogy marked on its page
-- [x] "Cheng" corrected to "Cheung" in `same-kernel.md` and chapter 42
+- [x] K5: the connections audit (proved, measured or analogy) in `book/what-is-not-here/an-audit-of-the-connections/README.md`, and each analogy marked on its page
+- [x] "Cheng" corrected to "Cheung" in `connection-to-similarity-and-counting/same-kernel/README.md` and chapter 42
 
 ### A loss that measures travel
 
-- [x] T1: a page `book/notes/networks/travel-loss.md`, with the two dials and the limits
+- [x] T1: a page `book/details-travel/travel-loss/README.md`, with the two dials and the limits
 - [x] T2, Lean: `travel_loss_equals_travel_squared`
 - [x] T2, Lean: `travel_loss_does_not_read_one_input_at_a_time`
 - [x] T2, Lean: `more_features_never_lengthen_the_trip` (the control)
@@ -313,10 +313,10 @@ The two open "discs that touch" items of the second priority above are items 2 a
 ### One tutorial layout for every page
 
 - [ ] The layout written once in `book/WRITING.md`, with the double-descent note as the golden example
-- [x] Tutorial layout: `60-the-egg-carton-transformer.md`, with the names `Q`, `K`, `V` and a PyTorch sketch
+- [x] Tutorial layout: `connection-to-egg-cartons/the-egg-carton-transformer/README.md`, with the names `Q`, `K`, `V` and a PyTorch sketch
 - [ ] Tutorial layout: every page under `book/notes/` (asked by the author on 8 Dec 2026: the layout of the double-descent note for all pages)
-- [ ] Tutorial layout: `10-the-kernel.md`
-- [ ] Tutorial layout: `preliminaries.md`
+- [ ] Tutorial layout: `why-networks-obey-it/the-kernel/README.md`
+- [ ] Tutorial layout: `front-and-back-matter/preliminaries/README.md`
 - [ ] Tutorial layout: the chapters of parts I to III
 - [ ] Tutorial layout: the remaining chapters
 - [ ] Tutorial layout: the note pages with Lean theorems, oldest first
@@ -341,8 +341,8 @@ verdict "only a likeness".
 - [ ] The kink, Lean: `4 arctan(exp(x))` solves `curve'' = sin(curve)` and goes from 0 to a full turn (checked with numbers on 8 Dec 2026: residual 1e-6, energy 8.000)
 - [ ] The kink is the cheapest step between two dimples, Lean: any curve from one dimple to the next costs at least 8 in spring energy plus carton height, and the kink costs exactly 8 (the Bogomolny bound, recalled). The link to the squiggly line is travel: the cost is bounded below by a travel measured with the weight `2 sin(curve / 2)`; compare `LeastAction.lean`
 - [ ] The kink: a notebook that lets a chain settle on the egg carton and compares it with the formula, prediction first
-- [ ] The slope of tanh is a soliton's shape: the travelling hump of the Korteweg-de Vries equation is `sech^2`, which is the slope of the `tanh` activation. Decide whether this says anything about a tanh layer or is only a likeness, and write the answer in `book/notes/connections/README.md`
-- [ ] Packed discs with real contacts: a page section. The disc pages use straight-line springs. Real touching discs and balls push back as overlap to the power 3/2 (Hertz), and a row of them carries a tap as a solitary wave (Nesterenko 1983, recalled; the Newton's cradle). Say in `book/notes/networks/packed-discs.md` that this is about a moving tap, not the still squeeze the plate uses, and whether the 3/2 law changes Theorems 1 to 10
+- [ ] The slope of tanh is a soliton's shape: the travelling hump of the Korteweg-de Vries equation is `sech^2`, which is the slope of the `tanh` activation. Decide whether this says anything about a tanh layer or is only a likeness, and write the answer in `book/what-is-not-here/an-audit-of-the-connections/README.md`
+- [ ] Packed discs with real contacts: a page section. The disc pages use straight-line springs. Real touching discs and balls push back as overlap to the power 3/2 (Hertz), and a row of them carries a tap as a solitary wave (Nesterenko 1983, recalled; the Newton's cradle). Say in `book/connection-to-exotic-hardware-light-and-rubber/packed-discs/README.md` that this is about a moving tap, not the still squeeze the plate uses, and whether the 3/2 law changes Theorems 1 to 10
 - [ ] Light that does not spread: a page section. In the stacked plates the gap spreads light and the plates only delay it. In a medium whose delay grows with brightness (the Kerr effect) the spreading can cancel, which is an optical soliton. Say what such a gap would do to `one_plate_cannot_steer_the_light_of_one_pixel`, which needs the gap to be linear (open)
 
 ## The notes in the book (asked 10 Dec 2026)
@@ -364,13 +364,13 @@ the book, at its place in the reading order, marked "Early access". The order is
 Added on 9 Dec 2026 at the author's word ("Can we make some proofs with claims for parameter
 efficiency for the 4 different types of model. ... all of them are squiggly lines just some are
 low poly than others", and later "could you also add leaky relu to the mix"). The page is
-`book/notes/connections/squiggles-per-parameter.md`.
+`book/connection-to-the-shape-of-a-network/squiggles-per-parameter/README.md`.
 
 - [x] Plain English: one table for steps, a ReLU layer, a leaky ReLU layer, the two stacks and one sine, with what pays for a squiggle in each (9 Dec 2026)
 - [x] Lean, steps: a network whose first layer is `K` Heaviside steps makes at most `K` squiggles at any depth (`step_network_makes_at_most_one_squiggle_per_unit`, 9 Dec 2026)
 - [x] Lean, one sine: `k` squiggles need frequency above `(k - 1) × π / length`, and `(k + 3/2) × π` is enough on the unit stretch (`wave_squiggles_are_paid_for_by_the_frequency`, `wave_makes_squiggles_inside_the_unit_stretch`, 9 Dec 2026)
 - [x] Lean, leaky ReLU: a ReLU plus a straight line; one layer of `K` units makes at most `K + 2` squiggles; two leaky units fold like the tent, so a stack makes `2^d` (`leaky_layer_makes_at_most_unit_count_plus_two_squiggles`, `leaky_tent_stack_makes_two_to_the_layers_squiggles`, 9 Dec 2026)
-- [x] Experiment: `experiments/connections/sine_against_relu_and_steps.ipynb`, predictions first, one seed: 13 of 17 held (9 Dec 2026)
+- [x] Experiment: `book/connection-to-the-shape-of-a-network/squiggles-per-parameter/sine_against_relu_and_steps.ipynb`, predictions first, one seed: 13 of 17 held (9 Dec 2026)
 - [x] Experiment: leaky ReLU (leak 0.01) added to the same notebook, predictions L1 to L6 written first: 6 of 6 held, and the first run's numbers came out unchanged (9 Dec 2026)
 - [ ] Lean style: port `SquigglesPerParameter.lean` to `lean/STYLE.md` (a Sonnet helper, brief `lean/PORTING.md`)
 - [ ] Book: a section or chapter for the table, with a diagram of the three kinds of squiggly line (flat pieces, straight pieces, smooth) and the graphs of the notebook
@@ -387,7 +387,7 @@ runs and its prediction has a verdict.
 
 ### Long context (sections A to F)
 
-- [x] Long context: every recalled name of a method or paper checked against its source (27 of 33 confirmed, 5 corrected, 1 not found; the corrections are listed in book/notes/connections/long-context-sources.md and not yet applied to the proposal)
+- [x] Long context: every recalled name of a method or paper checked against its source (27 of 33 confirmed, 5 corrected, 1 not found; the corrections are listed in book/connection-to-transformers/long-context-sources/README.md and not yet applied to the proposal)
 - [x] A1, Lean: an attention layer with relative scores gives the same outputs when every position is shifted
 - [x] A2, Lean: with a penalty on distance, the far tokens together get a share that falls geometrically
 - [x] A3, Lean: stretched positions put every gap inside the trained range, and the price in slope for position codes
@@ -572,15 +572,15 @@ Decisions (graphing or measuring code that may count as tooling; the author deci
 
 Notebooks that need a link back to a book chapter (and chapter 47's needs section headers):
 
-- [x] Notebook link to the book: `experiments/connections/egg_carton.ipynb` (chapter 50)
-- [x] Notebook link to the book: `experiments/connections/fourier_series.ipynb` (chapter 51)
-- [x] Notebook link to the book: `experiments/connections/heat_equation.ipynb` (chapter 52)
-- [x] Notebook link to the book: `experiments/connections/swiglu_trade.ipynb` (chapter 53)
-- [x] Notebook link to the book: `experiments/connections/parity_zigzag.ipynb` (chapter 49)
-- [x] Notebook link to the book: `experiments/connections/prime_clocks.ipynb` (chapter 48)
-- [ ] Notebook link to the book: `experiments/optics/plates_that_can_be_made.ipynb` (no chapter cites it, only `book/notes/networks/polarizer-classifier.md`; chapter 12 is the nearest, the author decides)
-- [ ] Notebook link to the book: `experiments/optics/polarizer_classifier.ipynb` (no chapter cites it, only `book/notes/networks/polarizer-classifier.md`; chapter 12 is the nearest, the author decides)
-- [x] Notebook section headers: `experiments/part7/ch47_what_is_not_here.ipynb` (1 section header; add one per experiment)
+- [x] Notebook link to the book: `book/connection-to-egg-cartons/the-egg-carton/egg_carton.ipynb` (chapter 50)
+- [x] Notebook link to the book: `book/connection-to-surfaces-and-waves/the-wave-series/fourier_series.ipynb` (chapter 51)
+- [x] Notebook link to the book: `book/connection-to-heat-and-smoothing/heat/heat_equation.ipynb` (chapter 52)
+- [x] Notebook link to the book: `book/connection-to-gated-layers/gated-layers/swiglu_trade.ipynb` (chapter 53)
+- [x] Notebook link to the book: `book/connection-to-famous-problems/parity-is-a-zigzag/parity_zigzag.ipynb` (chapter 49)
+- [x] Notebook link to the book: `book/connection-to-famous-problems/the-waves-of-the-primes/prime_clocks.ipynb` (chapter 48)
+- [ ] Notebook link to the book: `book/connection-to-exotic-hardware-light-and-rubber/polarizer-classifier/plates_that_can_be_made.ipynb` (no chapter cites it, only `book/connection-to-exotic-hardware-light-and-rubber/polarizer-classifier/README.md`; chapter 12 is the nearest, the author decides)
+- [ ] Notebook link to the book: `book/connection-to-exotic-hardware-light-and-rubber/polarizer-classifier/polarizer_classifier.ipynb` (no chapter cites it, only `book/connection-to-exotic-hardware-light-and-rubber/polarizer-classifier/README.md`; chapter 12 is the nearest, the author decides)
+- [x] Notebook section headers: `book/what-is-not-here/what-is-not-here/ch47_what_is_not_here.ipynb` (1 section header; add one per experiment)
 
 ## Priority 1: a search tool over the theorems
 
@@ -782,10 +782,10 @@ using the codebase." It comes before the egg carton.
 
 ### Argued in the rules of thumb, to be proved one day (asked 18 Dec 2026)
 
-Every statement that `book/rules-of-thumb/README.md` or its formulas page labels **argued**. Each is to be attempted as a Lean proof, or the item closed with the reason it cannot be one.
+Every statement that `book/rules-of-thumb/the-checklist/README.md` or its formulas page labels **argued**. Each is to be attempted as a Lean proof, or the item closed with the reason it cannot be one.
 
-- [ ] `book/rules-of-thumb/formulas.md`, "One function with every setting in it": gradient descent with weight decay learns, after `t` steps, the share `s / (s + μ) × (1 − (1 − η (s + μ))^t)` of a pattern (proved apart so far: the factor per step and the share weight decay leaves, chapters 18 and 20)
-- [ ] `book/rules-of-thumb/formulas.md`, "One function with every setting in it": with momentum and weight decay together, the edge of stability is at `η × (s_max + μ) = 2 × (1 + m)` (proved so far without the decay, chapter 19)
+- [ ] `book/rules-of-thumb/formulas/README.md`, "One function with every setting in it": gradient descent with weight decay learns, after `t` steps, the share `s / (s + μ) × (1 − (1 − η (s + μ))^t)` of a pattern (proved apart so far: the factor per step and the share weight decay leaves, chapters 18 and 20)
+- [ ] `book/rules-of-thumb/formulas/README.md`, "One function with every setting in it": with momentum and weight decay together, the edge of stability is at `η × (s_max + μ) = 2 × (1 + m)` (proved so far without the decay, chapter 19)
 - [ ] Rule A3: that skip connections and normalisation are both needed for depth, each failing alone (chapter 31 proves what each piece does and calls the rest a reading)
 - [ ] Rule O3: that warm-up works because a small first step keeps the sharpest directions from a factor above one (chapter 19)
 - [ ] Rule O6: that Adam removes the wait of the weak directions, and so fits the noise in them sooner than gradient descent (chapter 23)
@@ -794,7 +794,7 @@ Every statement that `book/rules-of-thumb/README.md` or its formulas page labels
 - [ ] Rule R4: that early stopping and weight decay give a classifier with hard labels the floor that label smoothing gives (chapter 25)
 - [ ] Rule X3: that leaving the fast position clocks alone works when the positions are stretched past the trained length (chapter 54)
 - [ ] Rule X9: that chrono initialisation agrees in scale with the bound "within `1 / n` of one" on the forget gate (chapter 58)
-- [ ] Rule Q3: the comparison of the forms of test-time compute side by side, that loops and steps are the only forms that add squiggles (`book/notes/connections/test-time-compute.md`, Section 6)
+- [ ] Rule Q3: the comparison of the forms of test-time compute side by side, that loops and steps are the only forms that add squiggles (`book/connection-to-transformers/test-time-compute/README.md`, Section 6)
 
 ## Book
 
@@ -1017,10 +1017,10 @@ Every statement that `book/rules-of-thumb/README.md` or its formulas page labels
 - [x] Chapter 33: the reach of a convolution stack, read against the chapter and settled
 - [x] Chapter 39: the hypothesis on the Hopfield state, read against the chapter and settled
 - [x] Chapter 46: which distance on inputs the chapter uses, stated
-- [x] Double descent note rewritten: preliminaries, takeaways, one subsection per theorem, ordered by dependency (`book/notes/networks/double-descent.md`)
-- [x] Preliminaries page with diagrams (`book/preliminaries.md`, drawn by `experiments/diagrams/diagrams_preliminaries.ipynb`). It sits between the preface and chapter 1 in the site and PDF builds
+- [x] Double descent note rewritten: preliminaries, takeaways, one subsection per theorem, ordered by dependency (`book/connection-to-double-descent/double-descent-as-the-travel-peak/README.md`)
+- [x] Preliminaries page with diagrams (`book/front-and-back-matter/preliminaries/README.md`, drawn by `book/front-and-back-matter/preliminaries/diagrams_preliminaries.ipynb`). It sits between the preface and chapter 1 in the site and PDF builds
 - [ ] Chapter 10: a section on the double-descent shape theorem (statement, the dip graph from the notebook, a diagram of the weakest pattern), linking the note and the notebook
-- [ ] Link `book/preliminaries.md` from the chapters that use its words (1, 4, 9, 10); the "Chapter N: a Preliminaries section" items can point to it as well
+- [ ] Link `book/front-and-back-matter/preliminaries/README.md` from the chapters that use its words (1, 4, 9, 10); the "Chapter N: a Preliminaries section" items can point to it as well
 
 ## Experiments
 
@@ -1109,7 +1109,7 @@ Every statement that `book/rules-of-thumb/README.md` or its formulas page labels
 - [x] The notebook of chapter 48 read by a second reader
 - [x] The notebook of chapter 49 read by a second reader
 - [ ] A test of whether the theory can guess hyperparameters
-- [x] Double descent: the weakest-strength dip at the threshold measured (Experiment 2 of `experiments/scripts_moved/double_descent.ipynb`)
+- [x] Double descent: the weakest-strength dip at the threshold measured (Experiment 2 of `book/connection-to-the-wind-tunnel/relu-tent-families/double_descent.ipynb`)
 
 ## Publishing
 
@@ -1118,16 +1118,16 @@ Every statement that `book/rules-of-thumb/README.md` or its formulas page labels
 - [x] A draft of the paper
 - [x] Lean highlighting on the website, built and looked at
 - [x] The book and `book/notes/` checked against the Lean sources on every push
-- [x] Lean names, links and code blocks checked against the sources: `book/notes/theorem/general-theorem.md`
-- [x] Lean names, links and code blocks checked against the sources: `book/notes/theorem/phase-matching.md`
-- [x] Lean names, links and code blocks checked against the sources: `book/notes/networks/chain-of-markov-chains.md`
-- [x] Lean names, links and code blocks checked against the sources: `book/notes/networks/double-descent.md`
-- [x] Lean names, links and code blocks checked against the sources: `book/notes/networks/fourier-and-relu-bridge.md`
-- [x] Lean names, links and code blocks checked against the sources: `book/notes/networks/fourier-lift.md`
-- [x] Lean names, links and code blocks checked against the sources: `book/notes/networks/fourier-parameters.md`
-- [x] Lean names, links and code blocks checked against the sources: `book/notes/networks/kernel-trick.md`
-- [x] Lean names, links and code blocks checked against the sources: `book/notes/networks/polarizer-classifier.md`
-- [x] Lean names, links and code blocks checked against the sources: `book/notes/networks/position-embeddings.md`
-- [x] Lean names, links and code blocks checked against the sources: `book/notes/networks/radial-basis.md`
-- [x] Lean names, links and code blocks checked against the sources: `book/notes/networks/three-polarizers.md`
-- [x] Lean names, links and code blocks checked against the sources: `book/notes/networks/wind-tunnel-and-polarizers.md`
+- [x] Lean names, links and code blocks checked against the sources: `book/details-the-theorem/general-theorem/README.md`
+- [x] Lean names, links and code blocks checked against the sources: `book/details-the-theorem/phase-matching/README.md`
+- [x] Lean names, links and code blocks checked against the sources: `book/details-the-kernel/chain-of-markov-chains/README.md`
+- [x] Lean names, links and code blocks checked against the sources: `book/connection-to-double-descent/double-descent-as-the-travel-peak/README.md`
+- [x] Lean names, links and code blocks checked against the sources: `book/connection-to-the-wind-tunnel/fourier-and-relu-bridge/README.md`
+- [x] Lean names, links and code blocks checked against the sources: `book/connection-to-the-shape-of-a-network/fourier-lift/README.md`
+- [x] Lean names, links and code blocks checked against the sources: `book/details-travel/fourier-parameters/README.md`
+- [x] Lean names, links and code blocks checked against the sources: `book/connection-to-the-shape-of-a-network/kernel-trick/README.md`
+- [x] Lean names, links and code blocks checked against the sources: `book/connection-to-exotic-hardware-light-and-rubber/polarizer-classifier/README.md`
+- [x] Lean names, links and code blocks checked against the sources: `book/connection-to-the-shape-of-a-network/position-embeddings/README.md`
+- [x] Lean names, links and code blocks checked against the sources: `book/connection-to-the-shape-of-a-network/radial-basis/README.md`
+- [x] Lean names, links and code blocks checked against the sources: `book/connection-to-exotic-hardware-light-and-rubber/polarizers/README.md`
+- [x] Lean names, links and code blocks checked against the sources: `book/connection-to-the-wind-tunnel/wind-tunnel-and-polarizers/README.md`

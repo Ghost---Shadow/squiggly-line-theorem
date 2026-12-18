@@ -26,7 +26,7 @@ import torch
 torch.set_default_dtype(torch.float64)
 
 HERE = Path(__file__).resolve().parent
-FIGURES = HERE.parent.parent / "book" / "figures"
+FIGURES = Path.cwd()   # a notebook saves its figures next to itself, in the folder of its page
 
 # Seaborn's default theme and its "deep" palette. Colour follows the quantity in every figure:
 # blue is the nearest distance, orange is the vertical error, purple is the model, green is a
@@ -42,10 +42,10 @@ def use_style():
 
 
 def save_figure(figure, name):
-    """Write a figure to book/figures/<name>.png, where the chapters link it."""
+    """Write a figure to <name>.png in the notebook's own folder, where the page links it."""
     FIGURES.mkdir(parents=True, exist_ok=True)
     figure.savefig(FIGURES / f"{name}.png", dpi=160, bbox_inches="tight")
-    print(f"wrote book/figures/{name}.png")
+    print(f"wrote {name}.png")
 
 TWO_PI = 2.0 * math.pi
 

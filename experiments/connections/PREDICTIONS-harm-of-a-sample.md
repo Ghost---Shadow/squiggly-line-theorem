@@ -1,11 +1,11 @@
 # Predictions: harm, taken apart
 
 Written on 18 Dec 2026 by the manager session, **before** the notebook
-[`harm_of_a_sample.ipynb`](harm_of_a_sample.ipynb) exists, and committed before it is run. The page
-is [`denoising-with-double-descent.md`](../../book/notes/networks/denoising-with-double-descent.md),
+[`../../book/connection-to-double-descent/denoising-with-double-descent/harm_of_a_sample.ipynb`](../../book/connection-to-double-descent/denoising-with-double-descent/harm_of_a_sample.ipynb) exists, and committed before it is run. The page
+is [`denoising-with-double-descent.md`](../../book/connection-to-double-descent/denoising-with-double-descent/README.md),
 subsection "Other labelled points: harm", and the Lean is the section `Harm` of
-[`LabelNoiseScores.lean`](../../lean/SquigglyLine/Networks/LabelNoiseScores.lean). The earlier harm
-experiment is section 5 of [`denoising_double_descent.ipynb`](denoising_double_descent.ipynb).
+[`LabelNoiseScores.lean`](../../book/connection-to-double-descent/double-descent/LabelNoiseScores.lean). The earlier harm
+experiment is section 5 of [`../../book/connection-to-double-descent/double-descent/denoising_double_descent.ipynb`](../../book/connection-to-double-descent/double-descent/denoising_double_descent.ipynb).
 
 The author's ask (18 Dec 2026): for "Other labelled points: harm", see if anything can be
 formalized in Lean and proved which gives insight.

@@ -7,7 +7,7 @@ One disc per pixel of the plate. Each disc is a wave plate: the light along its 
 squeeze) passes as it is, the light across it comes out `delay` later. The delay grows with the pressure; here
 it is `MAXIMUM_DELAY * sigmoid(pressure_setting)`, so a setting can never squeeze a disc past one full wave.
 The fringes wrap at one wave (`squeezing_one_more_wave_changes_nothing` in
-lean/SquigglyLine/Networks/RubberDisc.lean), so nothing is lost by that bound.
+book/connection-to-exotic-hardware-light-and-rubber/polarizers/RubberDisc.lean), so nothing is lost by that bound.
 
 The light path is the one of the printed plate "linear3" in optics.py: horizontal light from the digit, the
 plate, the aperture, a vertical polarizer, the gap, the screen. Only the plate is different.
@@ -17,7 +17,7 @@ Kinds (how many settings each disc has):
     disc_diagonal    every disc squeezed on the diagonal, the force trained       (1 setting: a pressure)
     disc_free        direction and force both trained                             (2 settings)
 
-The plain English of what one disc does is book/notes/networks/rubber-disc-plate.md. The discs here do not touch;
+The plain English of what one disc does is book/connection-to-exotic-hardware-light-and-rubber/rubber-disc-plate/README.md. The discs here do not touch;
 discs that touch (force chains) are not modelled yet.
 """
 

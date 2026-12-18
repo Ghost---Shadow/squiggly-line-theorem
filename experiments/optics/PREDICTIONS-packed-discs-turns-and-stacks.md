@@ -67,7 +67,7 @@ as failed. The sweep has one seed, so T1 is a statement about seed 0.
 
 ## Verdict
 
-Run on 8 Dec 2026 (`packed_discs_turns_and_stacks.ipynb`, numbers in
+Run on 8 Dec 2026 (`../../book/connection-to-exotic-hardware-light-and-rubber/packed-discs/packed_discs_turns_and_stacks.ipynb`, numbers in
 `results/packed_discs_turns_and_stacks.json`). The author cut the seeds during the run
 ("1 seed is fine for now"): the three three-plate devices have seed 0 only, `square_stack2`
 has seeds 0 and 1, the sweep has seed 0 as planned, the rest have three seeds. Each

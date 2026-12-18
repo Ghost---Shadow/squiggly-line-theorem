@@ -1,9 +1,9 @@
 # Predictions: a context with ends, done round a padded circle
 
-Written on 8 Dec 2026, before the notebook `padded_circle_head.ipynb` exists. The chapter is
-[`60-the-egg-carton-transformer.md`](../../book/60-the-egg-carton-transformer.md), section 4
+Written on 8 Dec 2026, before the notebook `../../book/connection-to-egg-cartons/the-egg-carton-transformer/padded_circle_head.ipynb` exists. The chapter is
+[`connection-to-egg-cartons/the-egg-carton-transformer/README.md`](../../book/connection-to-egg-cartons/the-egg-carton-transformer/README.md), section 4
 ("Stored as waves"); the Lean file is
-[`FrequencyDomainHead.lean`](../../lean/SquigglyLine/Networks/FrequencyDomainHead.lean). The
+[`FrequencyDomainHead.lean`](../../book/connection-to-egg-cartons/the-egg-carton-transformer/FrequencyDomainHead.lean). The
 author asked on 8 Dec 2026 whether the circle that Theorem 8 needs can be had for a real
 context, which has a first and a last token. The method is established (zero padding and
 normalized convolution); these are checks of an identity.

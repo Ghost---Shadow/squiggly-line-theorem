@@ -1,8 +1,8 @@
 # Rubber discs pressed from the walls: predictions and stop rule, written before any run
 
-Written on 8 Dec 2026, before `packed_discs.ipynb` exists. The model is section 3 of
-`book/notes/networks/packed-discs.md`; the proofs are in
-`lean/SquigglyLine/Networks/PackedDiscs.lean`.
+Written on 8 Dec 2026, before `../../book/connection-to-exotic-hardware-light-and-rubber/packed-discs/packed_discs.ipynb` exists. The model is section 3 of
+`book/connection-to-exotic-hardware-light-and-rubber/packed-discs/README.md`; the proofs are in
+`book/connection-to-exotic-hardware-light-and-rubber/packed-discs/PackedDiscs.lean`.
 
 ## The model that is run
 
@@ -62,7 +62,7 @@ prediction is reported as failed. The same criterion is applied to every device.
 
 ## Verdict
 
-Part 1, run on 8 Dec 2026 (`packed_discs.ipynb`, numbers in `results/packed_discs.json`).
+Part 1, run on 8 Dec 2026 (`../../book/connection-to-exotic-hardware-light-and-rubber/packed-discs/packed_discs.ipynb`, numbers in `results/packed_discs.json`).
 Part 2 was run the same day and is below.
 
 - **D1 holds.** Largest errors: contacts 5.0e-14, squeeze 9.1e-14, diagonal 2.5e-16, mixed
@@ -80,7 +80,7 @@ Decisions the helper made, not in the text above: a piston counts as a contact o
 disc; the honeycomb has 110 rows, 10505 discs and 150 pistons (55 right, 95 top), against
 192 for the square; D4 is judged on the worst of 20 seeded draws.
 
-Part 2, run on 8 Dec 2026 (`packed_discs_trained.ipynb`, numbers in
+Part 2, run on 8 Dec 2026 (`../../book/connection-to-exotic-hardware-light-and-rubber/packed-discs/packed_discs_trained.ipynb`, numbers in
 `results/packed_discs_trained.json`; nine runs, 18.8 minutes on the graphics card). Mean
 test accuracy of three seeds; baselines from `results/discs.json`: `linear3` 0.879,
 `disc_free` 0.923.

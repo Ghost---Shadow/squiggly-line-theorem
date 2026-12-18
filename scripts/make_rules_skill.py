@@ -5,7 +5,7 @@
 
 What is written by hand, and what is made from it:
 
-- `book/rules-of-thumb/README.md` (the checklist of 93 rules) and `book/rules-of-thumb/formulas.md`
+- `book/rules-of-thumb/the-checklist/README.md` (the checklist of 93 rules) and `book/rules-of-thumb/formulas/README.md`
   (the formulas, with their Python) are written by hand. They are the source.
 - `.claude/skills/training-rules-of-thumb/SKILL.md` and `scripts/calculate.py` in that folder are also
   written by hand. This script does not touch them.
@@ -15,7 +15,7 @@ What is written by hand, and what is made from it:
     scripts/formulas.py       the Python blocks of the formulas page, joined in order, unchanged
 
 The skill is meant to be copied into another repository, so a link in a copy that would break there is
-rewritten. A relative link (`../13-one-factor.md`, `../notes/...`, `../../scripts/...`, `widget/`,
+rewritten. A relative link (`../one-factor.md`, `../notes/...`, `../../scripts/...`, `widget/`,
 `inverted-index.md`) becomes the page on GitHub, `blob/main/...` for a file and `tree/main/...` for a
 folder. The address comes from `git remote get-url origin` (only `origin`). A link between the two pages
 (`README.md`, `formulas.md`) points at the other copy in `references/`. Links inside code blocks are left
@@ -41,8 +41,8 @@ from pathlib import Path
 
 REPOSITORY = Path(__file__).resolve().parent.parent
 SOURCE_FOLDER = REPOSITORY / "book" / "rules-of-thumb"
-CHECKLIST = SOURCE_FOLDER / "README.md"
-FORMULAS = SOURCE_FOLDER / "formulas.md"
+CHECKLIST = SOURCE_FOLDER / "the-checklist" / "README.md"
+FORMULAS = SOURCE_FOLDER / "formulas" / "README.md"
 
 SKILL_NAME = "training-rules-of-thumb"
 SKILL = REPOSITORY / ".claude" / "skills" / SKILL_NAME
@@ -52,8 +52,8 @@ FORMULAS_COPY = SKILL / "references" / "formulas.md"
 CODE_COPY = SKILL / "scripts" / "formulas.py"
 
 BRANCH = "main"
-SOURCE_PREFIX = "book/rules-of-thumb"   # where the two pages are, from the root of the repository
-OTHER_COPY = {"README.md": "checklist.md", "formulas.md": "formulas.md"}
+SOURCE_PREFIX = "book/rules-of-thumb"   # the part folder; each page is in a folder of its own, and its links start there
+OTHER_COPY = {"../the-checklist/README.md": "checklist.md", "../formulas/README.md": "formulas.md"}
 
 LINK = re.compile(r"\]\(([^)\s]+)\)")
 FENCE = re.compile(r"^```")
@@ -89,7 +89,7 @@ def rewrite_target(target: str, github: str) -> str:
     anchor = "#" + anchor if anchor else ""
     if path in OTHER_COPY:
         return OTHER_COPY[path] + anchor
-    resolved = posixpath.normpath(posixpath.join(SOURCE_PREFIX, path))
+    resolved = posixpath.normpath(posixpath.join(SOURCE_PREFIX, "the-checklist", path))
     kind = "tree" if path.endswith("/") or (REPOSITORY / resolved).is_dir() else "blob"
     return f"{github}/{kind}/{BRANCH}/{resolved}{anchor}"
 

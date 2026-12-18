@@ -1,0 +1,444 @@
+# Test-time compute: three ways to spend more on one question
+
+**Proofs:** [`TestTimeCompute.lean`](TestTimeCompute.lean), with [`LoopedNetworks.lean`](../looped-transformers/LoopedNetworks.lean), [`Amplification.lean`](../../connection-to-double-descent/amplification/Amplification.lean) and [`Averaging.lean`](Averaging.lean).
+**Experiments:** [`test_time_compute.ipynb`](test_time_compute.ipynb).
+
+> A trained model can spend more computation on one question in three ways: run more
+> loops, take more steps before it answers, or draw more samples and combine them. Samples
+> that are averaged lose their noise and keep their bias. Samples that are checked fail
+> together with a chance that falls geometrically, if there is a checker. Loops and steps
+> are the only ones of the three that can add squiggles.
+
+**How to read this page.** Section 1 is the picture and the names. Sections 2 to 4 are the
+samples: averaged, voted on, checked. Each theorem has its statement in plain words and in
+Lean, the idea of the proof, and an example by hand. Section 5 recalls what is proved for
+loops and steps. Section 6 puts the forms side by side. Section 7 has the measured numbers.
+
+**Prerequisites.** *Bias* and *variance* from
+[chapter 43](../../fundamentals-bias-and-variance/bias-and-variance/README.md). *Slope limit* and *squiggle* from the
+[preliminaries](../../front-and-back-matter/preliminaries/README.md).
+
+**Markers.** Each claim is marked **proved** (in Lean), **measured** (in the
+notebook), **recalled** (from the literature, not checked here), **argued** (a reason in
+words) or **open**.
+
+## 1. The three forms
+
+![Three panels. More loops: one layer whose output is led back to its input T times; each loop multiplies the error by K if the layer shrinks. More samples: the question goes into k copies of the model, and their outputs are combined by averaging, voting or checking; averaging divides the noise by k and keeps the bias, and with a checker all tries fail with chance (1 - p) to the power k. More steps: a chain of steps that write intermediate results before the answer; rounds of amplifying raise the steps to a power.](ttc-three-forms-diagram.png)
+
+*Test-time compute* is computation spent when the model is used, with its weights fixed.
+
+| Form | What is repeated | Names in the literature (**recalled**) |
+|---|---|---|
+| **More loops** | one layer, on its own output | looped and universal transformers, deep equilibrium models, the sampling steps of a diffusion model |
+| **More steps** | the whole model, on what it has written so far | chain of thought, a scratchpad, search |
+| **More samples** | the whole model, on the same question, with different random draws | ensembles and dropout at test time, test-time augmentation, self-consistency (a vote over sampled answers), best-of-`k` with a verifier |
+
+The weights do not change in any of them. What changes is how many times they are used.
+
+## 2. Samples that are averaged
+
+A model that answers at random gives, on one question, the truth plus a miss. Split the
+miss in two: the **bias**, the part every sample shares, and the **noise**, the part that
+differs from sample to sample and averages to zero.
+
+### Theorem 1 (the bias stays, the noise is divided by the count)
+
+> If the noise of different samples is uncorrelated and has variance `v`, the expected
+> squared distance from the average of `k` samples to the truth is `bias² + v / k`
+> (**proved**).
+
+```lean
+theorem average_of_samples_keeps_the_bias_and_divides_the_noise_by_the_count
+    {Samples : Type*} [Fintype Samples] [DecidableEq Samples] [Nonempty Samples]
+    (noise : Outcomes → Samples → ℝ)
+    (truth bias : ℝ)
+    {noise_variance : ℝ}
+    (noise_has_mean :
+      ∀ sample, Integrable (fun outcome => noise outcome sample) sampling_distribution)
+    (noise_mean_zero :
+      ∀ sample, ∫ outcome, noise outcome sample ∂sampling_distribution = 0)
+    (products_have_mean :
+      ∀ sample other, Integrable (fun outcome => noise outcome sample * noise outcome other)
+        sampling_distribution)
+    (noise_is_uncorrelated :
+      ∀ sample other,
+        ∫ outcome, noise outcome sample * noise outcome other ∂sampling_distribution
+          = if sample = other then noise_variance else 0) :
+    let sample_count : ℝ := Fintype.card Samples
+    let average_of_samples : Outcomes → ℝ :=
+      fun outcome => (∑ sample, (truth + bias + noise outcome sample)) / sample_count
+    ∫ outcome, (average_of_samples outcome - truth) ^ 2 ∂sampling_distribution
+      = bias ^ 2 + noise_variance / sample_count := by
+```
+
+**Idea of the proof.** The average minus the truth is the bias plus the average of the
+noise. The cross term averages to zero (`bias_variance`). The square of the average noise
+is a sum over pairs of samples; only the `k` pairs of a sample with itself are left, each
+with weight `1/k²`.
+
+**Example (by hand).** Bias 0.1 and noise variance 0.04.
+
+| samples `k` | bias² | noise part `v / k` | error |
+|---|---|---|---|
+| 1 | 0.01 | 0.04 | 0.05 |
+| 4 | 0.01 | 0.01 | 0.02 |
+| 16 | 0.01 | 0.0025 | 0.0125 |
+| any number | 0.01 | above 0 | above 0.01 |
+
+### Theorems 2 to 4 (what that costs)
+
+> The error never gets below `bias²`. Each halving of the noise part costs as many samples
+> again as have been drawn so far. The noise part is at most a target exactly when
+> `k ≥ v / target` (all **proved**).
+
+```lean
+theorem averaging_samples_never_gets_below_the_bias
+    {bias noise_variance sample_count : ℝ}
+    (noise_variance_is_not_negative : 0 ≤ noise_variance)
+    (sample_count_is_positive : 0 < sample_count) :
+    bias ^ 2 ≤ bias ^ 2 + noise_variance / sample_count := by
+```
+
+```lean
+theorem doubling_the_samples_halves_the_noise_part
+    (noise_variance : ℝ)
+    {sample_count : ℝ}
+    (sample_count_is_positive : 0 < sample_count) :
+    noise_variance / (2 * sample_count) = (noise_variance / sample_count) / 2 := by
+```
+
+```lean
+theorem sample_count_for_a_target_noise_part
+    {noise_variance sample_count target : ℝ}
+    (sample_count_is_positive : 0 < sample_count)
+    (target_is_positive : 0 < target) :
+    noise_variance / sample_count ≤ target ↔ noise_variance / target ≤ sample_count := by
+```
+
+In the example, a noise part of 0.001 needs `0.04 / 0.001 = 40` samples, and 0.0001 needs
+400. The return on each new sample falls.
+
+### Theorem 5 (samples that share part of their noise)
+
+> If the noise of two different samples has the share `c` of its variance in common, the
+> error of the average is `bias² + v (c + (1 − c) / k)`. More samples remove only the part
+> that is not shared (**proved**).
+
+```lean
+theorem averaging_correlated_samples_stalls_at_the_shared_part
+    {Samples : Type*} [Fintype Samples] [DecidableEq Samples] [Nonempty Samples]
+    (noise : Outcomes → Samples → ℝ)
+    (truth bias : ℝ)
+    {noise_variance shared_share : ℝ}
+    (noise_has_mean :
+      ∀ sample, Integrable (fun outcome => noise outcome sample) sampling_distribution)
+    (noise_mean_zero :
+      ∀ sample, ∫ outcome, noise outcome sample ∂sampling_distribution = 0)
+    (products_have_mean :
+      ∀ sample other, Integrable (fun outcome => noise outcome sample * noise outcome other)
+        sampling_distribution)
+    (noise_is_correlated :
+      ∀ sample other,
+        ∫ outcome, noise outcome sample * noise outcome other ∂sampling_distribution
+          = if sample = other then noise_variance else shared_share * noise_variance) :
+    let sample_count : ℝ := Fintype.card Samples
+    let average_of_samples : Outcomes → ℝ :=
+      fun outcome => (∑ sample, (truth + bias + noise outcome sample)) / sample_count
+    ∫ outcome, (average_of_samples outcome - truth) ^ 2 ∂sampling_distribution
+      = bias ^ 2
+        + noise_variance * (shared_share + (1 - shared_share) / sample_count) := by
+```
+
+In the example with `c = 0.25`: the error goes to `0.01 + 0.04 × 0.25 = 0.02`, however many
+samples are drawn. (**Recalled:** this is the formula behind random forests, where the
+trees are made different on purpose so that `c` is small.)
+
+### Averaging adds no squiggle
+
+The average of several curves is never steeper than the steepest of them (**proved**,
+`average_slope_is_at_most_steepest_member`,
+[Averages](../../connection-to-ensembles-and-diffusion/averaging/README.md)). So if every sample is a curve too
+gentle to follow the truth, their average is too. In this book's words: a miss that needs
+a steeper line is bias, and averaging does not touch it.
+
+> **Key takeaway.** Averaging samples is a cure for noise and for nothing else.
+
+## 3. Votes
+
+When the answer is a class and not a number, the samples vote.
+
+### Theorem 6 (a vote of three)
+
+> Each of three independent samples is right with chance `p`. The majority is right with
+> chance `p³ + 3p²(1 − p)`. That is more than `p` exactly when `p > 1/2` (**proved** for
+> the comparison; the count of the cases is by hand).
+
+```lean
+theorem majority_of_three_beats_one_sample_exactly_when_one_sample_beats_a_coin
+    {right_chance : ℝ}
+    (right_chance_is_positive : 0 < right_chance)
+    (right_chance_is_below_one : right_chance < 1) :
+    let majority_right_chance :=
+      right_chance ^ 3 + 3 * right_chance ^ 2 * (1 - right_chance)
+    right_chance < majority_right_chance ↔ 1 / 2 < right_chance := by
+```
+
+**Idea of the proof.** The gain is `p (1 − p) (2p − 1)`, and only the last factor can
+change sign.
+
+**Example (by hand).** With `p = 0.7`: `0.343 + 3 × 0.49 × 0.3 = 0.784`, better than 0.7.
+With `p = 0.4`: `0.064 + 3 × 0.16 × 0.6 = 0.352`, worse than 0.4.
+
+For more votes (**recalled**: Condorcet's jury theorem, 1785; the rate is Hoeffding's
+inequality): with `p > 1/2` the chance that the majority of `k` is wrong is at most
+`exp(−2k (p − 1/2)²)`, and with `p < 1/2` the majority is wrong with a chance that goes
+to 1. A vote makes the likely answer certain. On a question where the likely answer is
+the wrong one, it makes the wrong answer certain.
+
+## 4. Tries with a checker
+
+Suppose a wrong answer can be told from a right one: a proof that checks, a test that
+passes, a puzzle whose solution can be verified. Then the model can try until a try
+passes.
+
+### Theorem 7 (all tries fail with the failure chance to the power of the tries)
+
+> For `k` independent tries, the chance that every one is wrong is the chance that one is
+> wrong, to the power `k` (**proved**, on the product of `k` copies of the distribution of
+> answers).
+
+```lean
+theorem chance_that_every_try_fails_is_the_failure_chance_to_the_power_of_tries
+    {Answers : Type*} [MeasurableSpace Answers]
+    (answer_distribution : Measure Answers) [IsProbabilityMeasure answer_distribution]
+    (wrong_answers : Set Answers)
+    (try_count : ℕ) :
+    let independent_tries : Measure (Fin try_count → Answers) :=
+      Measure.pi (fun _ => answer_distribution)
+    let every_try_fails : Set (Fin try_count → Answers) :=
+      Set.pi Set.univ (fun _ => wrong_answers)
+    independent_tries.real every_try_fails
+      = (answer_distribution.real wrong_answers) ^ try_count := by
+```
+
+### Theorems 8 and 9 (geometric, and how many tries)
+
+> With a success chance `p` for one try, `(1 − p)ᵏ ≤ exp(−k p)`. So
+> `k ≥ ln(1/δ) / p` tries bring the chance of failure down to `δ` (**proved**).
+
+```lean
+theorem chance_that_every_try_fails_falls_geometrically
+    {success_chance : ℝ}
+    (success_chance_is_at_most_one : success_chance ≤ 1)
+    (try_count : ℕ) :
+    (1 - success_chance) ^ try_count ≤ Real.exp (-(try_count * success_chance)) := by
+```
+
+```lean
+theorem enough_tries_make_failure_as_rare_as_wanted
+    {success_chance allowed_failure : ℝ}
+    (success_chance_is_positive : 0 < success_chance)
+    (success_chance_is_at_most_one : success_chance ≤ 1)
+    (allowed_failure_is_positive : 0 < allowed_failure)
+    (try_count : ℕ)
+    (enough_tries : Real.log (1 / allowed_failure) / success_chance ≤ try_count) :
+    (1 - success_chance) ^ try_count ≤ allowed_failure := by
+```
+
+**Example (by hand).** With `p = 0.2`: ten tries all fail with chance `0.8¹⁰ = 0.107`
+(the bound gives `exp(−2) = 0.135`). For a failure chance of 0.01 the theorem asks for
+`ln(100) / 0.2 = 23.03`, so 24 tries. (21 are in fact enough: `0.8²¹ = 0.0092`.)
+
+Compare the cost with Section 2. Averaging buys a factor of ten in the noise part with ten
+times the samples. A checker buys a factor of ten in the failure chance with a fixed
+number of extra tries, `ln(10) / p`.
+
+### Theorem 10 (mixed difficulty)
+
+> If the questions differ in their success chance, the share of questions on which all `k`
+> tries fail is at least `(1 − average chance)ᵏ` (**proved**; Jensen's inequality).
+
+```lean
+theorem questions_of_mixed_difficulty_fail_more_often_than_the_average_chance_says
+    {Questions : Type*} [Fintype Questions] [Nonempty Questions]
+    (success_chance : Questions → ℝ)
+    (chances_are_at_most_one : ∀ question, success_chance question ≤ 1)
+    (try_count : ℕ) :
+    let question_count : ℝ := Fintype.card Questions
+    let average_chance := (∑ question, success_chance question) / question_count
+    let share_of_questions_still_failed :=
+      (∑ question, (1 - success_chance question) ^ try_count) / question_count
+    (1 - average_chance) ^ try_count ≤ share_of_questions_still_failed := by
+```
+
+**Example (by hand).** Half the questions have `p = 0.4` and half have `p = 0`. The
+average chance is 0.2. After ten tries the share still failed is
+`(0.6¹⁰ + 1) / 2 = 0.503`, not `0.8¹⁰ = 0.107`. The easy questions are solved early and
+the hard ones stay. A success rate measured over many questions overstates what more tries
+will do.
+
+### A checker that is itself noisy
+
+**Argued** (a derivation for bell-curve numbers; the notebook checks it). Let the quality
+of each of `k` candidates be a standard bell-curve number, and let the checker see the
+quality plus its own bell-curve noise of standard deviation `τ`. The checker picks the
+highest score. Given a score `s`, the expected quality is `s / (1 + τ²)`, and the highest
+of `k` scores is `√(1 + τ²)` times the highest of `k` standard numbers. So the expected
+quality of the pick is
+
+`(expected best of k) / √(1 + τ²)`.
+
+A checker whose noise is as large as the spread of the candidates (`τ = 1`) keeps
+`1/√2 = 71%` of the gain of an exact one.
+
+### Where the checker comes from
+
+The whole section rests on being able to check an answer for less than it costs to find
+one. Whether that is always so is the open question of
+[P versus NP](../../connection-to-famous-problems/parity-is-a-zigzag/README.md). Where there is no checker, the samples can only be
+averaged or voted on, and Sections 2 and 3 apply.
+
+## 5. More loops, more steps
+
+These are proved elsewhere in the book. The statements, for comparison:
+
+| Form | Statement | Theorem (**proved**) |
+|---|---|---|
+| A loop that shrinks, with the input fed in | each loop multiplies the distance to the answer by the shrink factor `K < 1` | `each_loop_multiplies_the_distance_to_the_answer_by_the_shrink_factor` |
+| The same loop | the size of the last step bounds the distance still to go, so the loop carries its own stopping rule | `last_step_bounds_the_distance_to_the_answer` |
+| A loop that folds (the tent) | each loop doubles the squiggles, with the same parameters, and doubles the slope | `tent_loop_outgrows_any_squiggles_per_parameter` |
+| Steps taken one after another | rounds of amplifying raise the number of steps to a power | `rounds_of_amplifying_raise_the_steps_to_a_power` |
+| A step with a small error, used many times | the errors add up, and stay bounded if the step shrinks | `distilled_step_used_many_times_stays_within_the_error_sum`, `shrinking_steps_keep_the_error_bounded` |
+
+The pages are [Looped transformers](../looped-transformers/README.md) and
+[Amplification and distillation](../../connection-to-double-descent/amplification/README.md).
+
+## 6. Side by side
+
+| Form | Error after `k` units of compute | What it cannot remove | What it needs |
+|---|---|---|---|
+| Average of samples | `bias² + v / k`: falls as one over `k` | the bias, and noise the samples share | samples whose noise differs |
+| Vote | wrong with chance at most `exp(−2k (p − 1/2)²)` (**recalled**) | a question where one sample is right less than half the time: the vote makes it worse | one sample that beats a coin |
+| Tries with a checker | all fail with chance `(1 − p)ᵏ`: geometric | a question the model never gets right (`p = 0`) | an exact checker |
+| Loops that shrink | distance `Kᵏ` times the first: geometric | a wrong resting point of the layer | a layer that shrinks, with the input fed in |
+| Loops that fold, and steps | squiggles double per loop | nothing in principle; it pays in slope, so input errors double too | a layer that folds |
+
+**What this says, in the book's terms** (**argued** from the theorems above). The squiggly
+line theorem says a curve gets near scattered targets by being steep. Of the three forms,
+only loops and steps make the model's curve steeper at test time. Samples do not: their
+average is no steeper than they are. So:
+
+- If the model is **noisy but right on average**, draw more samples and average them.
+- If the model is **sometimes right and a checker exists**, draw more tries. This is the
+  one way samples get past the model's own bias, and the checker is what pays for it.
+- If the question **needs more squiggles than one pass has**, only more loops or more
+  steps can supply them.
+
+## 7. Measured
+
+All numbers are from [`test_time_compute.ipynb`](test_time_compute.ipynb),
+**one data set, one run**, items written before the run. The model: 30 wave features fitted
+to 40 noisy points of `0.8 sin(1.5πx)`. A *sample* is that model with dropout left on at
+test time (each feature kept with chance 0.8), so its average is the full model's answer.
+Every item is evaluated at 400 test inputs with 300 repeats.
+
+The full model is a poor one on purpose: 30 features on 40 noisy points is close to the
+double descent peak. Its squared error is 0.221. That is the bias every sample shares. The
+dropout noise adds 0.131 on average, so one sample has an error of 0.351.
+
+**Averaging.**
+
+![Mean squared error of the average of k samples against k, both axes logarithmic. Independent samples: measured points on the line 0.221 + 0.131 / k, flattening onto the horizontal line at 0.221, the full model's own error. Half-shared samples: measured points on the line 0.221 + 0.110 + 0.021 / k, flattening at 0.331.](ttc-averaging.png)
+
+With independent samples the error follows `0.221 + 0.131 / k` (Theorem 1; largest gap 1.5
+standard errors over nine values of `k`). With the dropout masks of half the features
+shared between the samples of a question, it follows `0.221 + 0.110 + 0.021 / k`
+(Theorem 5): at 256 samples the error is 0.336 against 0.221, because 84% of the noise is
+shared. The average of 16 sampled curves was never steeper than the steepest of the 16
+(200 of 200 repeats; at most 0.88 of it).
+
+**Votes.** The class of an input is whether the target is above zero.
+
+![Share of votes that are right against the number of votes k, for three groups of test inputs. The 348 inputs where one sample is right more than 60% of the time rise to 1. The 33 inputs where one sample is right less than 40% of the time fall to 0. The 19 inputs in between stay near one half, rising from 0.51 to 0.61.](ttc-votes.png)
+
+A vote of 101 is right 99.99% of the time on the 348 inputs where one sample beats 0.6,
+and 0.00% on the 33 inputs where one sample is below 0.4. Over all inputs the vote is
+right on 89.9%, one sample on 81.2%, and the full model on 90.3%. The vote agrees with the
+full model on 99.2% of the questions. So the vote recovers the model the samples come
+from, and stops there.
+
+**Tries with a checker.** A try succeeds when it lands within 0.05 of the target.
+
+![Share of questions on which all k tries failed against k, logarithmic vertical axis. Measured points lie on the line "mean over inputs of (1 - p(x)) to the power k" and fall from 0.92 at one try to 0.12 at 64. The pooled line (1 - average chance) to the power k falls much faster, to 0.004 at 64.](ttc-tries.png)
+
+One try succeeds with a chance of 8.3% on average; the chance differs by input, from 0 (17
+inputs) to 18%. The measured share of failed questions follows the per-input formula
+(Theorems 7 and 10; largest gap 2.3 standard errors) and stays above the pooled formula:
+by a factor 1.35 at 16 tries, 3.0 at 32 and 29 at 64. **My prediction that the factor
+would be at least 3 at 16 tries failed.** The difficulty here is mixed only mildly, so the
+gap opens later than I expected; it does open.
+
+**The same samples, three uses.**
+
+![Mean absolute error against the number of samples k, for three uses of the same k samples. The average of the samples falls from 0.45 to 0.31 and flattens onto the full model's error, 0.31. The pick of an exact checker falls to 0.052 at 64 samples. The pick of a noisy checker falls to 0.16.](ttc-same-samples-three-uses.png)
+
+| samples `k` | average of the `k` | pick of the exact checker | pick of a noisy checker |
+|---|---|---|---|
+| 1 | 0.448 | 0.448 | 0.448 |
+| 4 | 0.353 | 0.207 | 0.279 |
+| 16 | 0.322 | 0.096 | 0.201 |
+| 64 | 0.313 | 0.052 | 0.160 |
+
+The average stops at the full model's error, 0.310. The checker goes far below it: it is
+the one use of samples that gets past the bias, and it is paid for by knowing the answer
+when it sees it. The noisy checker (noise as large as the spread of the candidates' errors)
+kept 70% of the exact checker's gain at 16 samples. The bell-curve derivation of Section 4
+says 71%; I had predicted a band from 50% to 90%. On bell-curve numbers themselves the
+derivation held within 0.3% in nine settings.
+
+**The items.**
+
+| | Item (written before the run) | Measured | Verdict |
+|---|---|---|---|
+| C1a, C2 | checks of Theorems 1 and 5 | within 1.5 and 1.1 standard errors | held |
+| C1b | check: the average is no steeper than its steepest member | 200 of 200 | held |
+| C3a, C3b | checks of the recalled jury theorem | 0.9999 and 0.0000 | held |
+| P3c | the vote of 101 agrees with the full model on at least 95% | 99.2% | held |
+| P3d | the vote is at most 0.01 more accurate than the full model | 0.899 against 0.903 | held |
+| P3e | the vote is at least as accurate as one sample | 0.899 against 0.812 | held |
+| C4a | checks of Theorems 7 and 10 | within 2.3 standard errors; never below the pooled line | held |
+| P4a | failed questions at 16 tries are at least 3 times the pooled formula | 1.35 times | **failed** |
+| C4b | check of the noisy-checker derivation on bell-curve numbers | within 0.3% | held |
+| P4b | the noisy checker keeps between 50% and 90% of the gain | 70% | held |
+
+A second read with other random draws gave the same numbers (0.229 for the average of 16,
+1.34 for P4a, 0.900 for the vote, 0.70 for P4b).
+
+## Key takeaways
+
+- **Averaging** divides the noise by the number of samples and leaves the bias. Shared
+  noise stays too.
+- **Voting** helps exactly when one sample is right more than half the time.
+- **A checker** turns samples into tries, and the chance that all fail falls
+  geometrically. Questions of mixed difficulty fall more slowly than the average chance
+  says.
+- **Loops and steps** are the forms that add squiggles. Samples cannot.
+
+## What is not shown
+
+- The samples are taken as independent, or correlated in the one way Theorem 5 states.
+  Samples from a language model at a fixed temperature are neither checked nor modelled
+  here.
+- The vote for more than three samples and its rate are **recalled**, not proved here.
+- The noisy checker is **argued** for bell-curve numbers and measured; it is not in Lean.
+- Nothing here says how to split a fixed budget between loops, steps and samples.
+  **Open.**
+- The cost of the checker itself is not counted.
+
+## Run it yourself
+
+```bash
+cd lean && lake build SquigglyLine.Connections.TestTimeCompute
+jupyter nbconvert --to notebook --execute --inplace book/connection-to-transformers/test-time-compute/test_time_compute.ipynb
+```

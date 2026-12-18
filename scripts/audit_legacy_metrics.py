@@ -6,7 +6,7 @@ Run this before trusting any number in the older scripts or in main.tex.
 
 Three defects, all reproduced below.
 
-1. utils.measure_coverage / experiments/scripts_moved/more_effects.ipynb (measure_scaling_vs_dimension)
+1. utils.measure_coverage / book/details-folds/RESOLUTION/more_effects.ipynb (measure_scaling_vs_dimension)
    ------------------------------------------------------------------
    The line labelled "simplified" reads:
 
@@ -118,6 +118,6 @@ if __name__ == "__main__":
     audit_diagonal_bug()
     print()
     print("=" * 70)
-    print("See book/notes/RESOLUTION.md. The corrected experiment is in")
+    print("See book/details-folds/RESOLUTION/README.md. The corrected experiment is in")
     print("scripts/frequency_isolation.py.")
     print("=" * 70)

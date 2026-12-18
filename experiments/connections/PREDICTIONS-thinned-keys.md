@@ -1,8 +1,8 @@
 # Predictions: thinning the keys of a head with continuous Q and K
 
-Written on 8 Dec 2026, before the notebook `thinned_keys.ipynb` exists. The page is
-[`thinned-keys.md`](../../book/notes/connections/thinned-keys.md) and the Lean file is
-[`ThinnedKeys.lean`](../../lean/SquigglyLine/Connections/ThinnedKeys.lean).
+Written on 8 Dec 2026, before the notebook `../../book/connection-to-transformers/thinned-keys/thinned_keys.ipynb` exists. The page is
+[`thinned-keys.md`](../../book/connection-to-transformers/thinned-keys/README.md) and the Lean file is
+[`ThinnedKeys.lean`](../../book/connection-to-transformers/thinned-keys/ThinnedKeys.lean).
 
 ## The setting
 

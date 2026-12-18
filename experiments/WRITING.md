@@ -7,22 +7,22 @@ Your prompt names your chapter. Everything else is here.
 ## Read first, once each
 
 1. `experiments/part1/README.md`, `experiments/part1/common.py` and one
-   finished notebook, `experiments/part1/ch04_nearness.ipynb`. Copy their
+   finished notebook, `book/the-squiggly-line-theorem/nearness/ch04_nearness.ipynb`. Copy their
    form: what a cell explains, how a check is asserted, how a figure is
    drawn and saved.
 2. Your chapter in `book/`, and its "Run it yourself" counterpart in
-   `book/04-nearness.md`, to see how a chapter reports measured numbers.
+   `book/the-squiggly-line-theorem/nearness/README.md`, to see how a chapter reports measured numbers.
 3. The Lean file your chapter names, statements only, so that each
    experiment checks what the theorem says and nothing wider.
 
 ## What to make
 
-- `experiments/partN/chNN_short_name.ipynb`, where `partN` is the part of
+- The notebook, in the folder of its page (`book/<part>/<page>/chNN_short_name.ipynb`); `experiments/partN/` keeps only the shared helpers (`common.py`). Earlier, where `partN` is the part of
   the book your chapter is in: `part1` for chapters 1 to 7, `part2` for 8
   to 12, `part3` for 13 to 16, `part4` for 17 to 27, `part5` for 28 to 35,
   `part6` for 36 to 41, `part7` for 42 to 46. Create the folder if it is
   missing.
-- Its figures, saved as PNG into `book/figures/NN-what-it-shows.png`.
+- Its figures, saved as PNG next to the notebook (`what-it-shows.png`, no number).
   **Every chapter gets at least one figure** (see "Rules for figures").
 - In your chapter file, each figure next to the claim it shows, and a section
   `## Run it yourself` just before `## What is not shown` (or before
@@ -112,7 +112,7 @@ Your prompt names your chapter. Everything else is here.
   wide so the text is legible on the site.
 - In the chapter, the image link carries alt text that says what is shown
   and what differs between the curves:
-  `![Error left against steps, for a strong and a weak direction, between the two bounds](figures/18-two-bounds.png)`.
+  `![Error left against steps, for a strong and a weak direction, between the two bounds](fundamentals-strong-directions-first/strong-directions-first/two-bounds.png)`.
   Put the label (**measured**, or **proved** for an exact curve) in the
   sentence before the figure.
 

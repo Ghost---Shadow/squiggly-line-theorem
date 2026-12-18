@@ -19,7 +19,7 @@ build, no network, no cache) and takes well under two seconds.
 
 What it reads:
 
-* lean/SquigglyLine/**/*.lean and lean/SquigglyLine.lean (the folders named
+* lean/SquigglyLine/**/*.lean and book/SquigglyLine.lean (the folders named
   Tests are skipped unless --include-tests is given);
 * book/*.md, book/notes/**/*.md, README.md, paper/**/*.tex, experiments/**/*.ipynb
   and experiments/**/*.py, to find where each name is mentioned;
@@ -35,6 +35,7 @@ import bisect
 import contextlib
 import dataclasses
 import difflib
+import importlib.util
 import io
 import json
 import re
@@ -43,8 +44,8 @@ from collections import defaultdict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-LEAN_FOLDER = ROOT / "lean" / "SquigglyLine"
-LEAN_ROOT_FILE = ROOT / "lean" / "SquigglyLine.lean"
+LEAN_FOLDER = ROOT / "book"   # the Lean files sit in the folders of the pages of the book
+LEAN_ROOT_FILE = ROOT / "book" / "SquigglyLine.lean"
 RENAMES_FILE = ROOT / "lean" / "RENAMES-theorems.txt"
 INDEX_PAGE = ROOT / "book" / "notes" / "theorem-index.md"
 
@@ -417,12 +418,14 @@ def parse_source_file(path: Path) -> SourceFile:
 
 def lean_paths(include_tests: bool) -> list[Path]:
     """The Lean files to index, in a fixed order."""
-    paths = [LEAN_ROOT_FILE] + sorted(LEAN_FOLDER.rglob("*.lean"), key=lambda path: path.as_posix())
+    paths = [LEAN_ROOT_FILE] + sorted(
+        (path for path in LEAN_FOLDER.rglob("*.lean") if path != LEAN_ROOT_FILE), key=lambda path: path.as_posix()
+    )
     wanted = []
     for path in paths:
         if ".lake" in path.parts or "scratch" in path.parts:
             continue
-        if "Tests" in path.parts and not include_tests:
+        if "lean-tests" in path.parts and not include_tests:
             continue
         wanted.append(path)
     return wanted
@@ -497,22 +500,33 @@ CODE_SPAN = re.compile(r"`[^`\n]+`")
 def text_file_paths() -> list[Path]:
     """The files in which a mention of a Lean name is looked for."""
     paths: list[Path] = []
-    paths += sorted((ROOT / "book").glob("*.md"))
-    paths += sorted(path for path in (ROOT / "book" / "notes").rglob("*.md") if path != INDEX_PAGE)
+    skipped = (".lake", "build", "proposals", "rules-of-thumb", "tools")
+    paths += sorted(
+        path for path in (ROOT / "book").rglob("*.md")
+        if path != INDEX_PAGE and not any(part in skipped for part in path.relative_to(ROOT / "book").parts)
+    )
     if (ROOT / "README.md").exists():
         paths.append(ROOT / "README.md")
     paths += sorted((ROOT / "paper").rglob("*.tex"))
-    for pattern in ("*.ipynb", "*.py"):
+    for folder, pattern in (("experiments", "*.ipynb"), ("experiments", "*.py"), ("book", "*.ipynb")):
         paths += sorted(
-            path for path in (ROOT / "experiments").rglob(pattern)
-            if ".ipynb_checkpoints" not in path.parts
+            path for path in (ROOT / folder).rglob(pattern)
+            if ".ipynb_checkpoints" not in path.parts and ".lake" not in path.parts
         )
     return paths
 
 
+def _chapter_numbers() -> dict[str, int]:
+    """File name to chapter number, from book/tools/chapters.py (the names carry no number)."""
+    spec = importlib.util.spec_from_file_location("chapters", ROOT / "book" / "tools" / "chapters.py")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module.NUMBER_OF
+
+
 def chapter_number(relative: str) -> int | None:
-    match = re.match(r"book/(\d+)-[^/]*\.md$", relative)
-    return int(match.group(1)) if match else None
+    match = re.match(r"book/(.+/README\.md)$", relative)
+    return _chapter_numbers().get(match.group(1)) if match else None
 
 
 def tail_aliases(declarations: list[Declaration]) -> dict[str, Declaration]:
@@ -611,8 +625,9 @@ def follow_rename(index: Index, name: str) -> list[Declaration]:
 
 
 def module_path(module: str) -> str:
-    """The repository path of a module such as SquigglyLine.Theorem.Defs."""
-    return "lean/" + module.replace(".", "/") + ".lean"
+    """The repository path of a module such as «the-squiggly-line-theorem».«two-distances».Defs."""
+    parts = [part.strip("«»") for part in re.findall(r"«[^»]*»|[^.«»]+", module)]
+    return "book/" + "/".join(parts) + ".lean"
 
 
 def compute_import_closures(files: dict[str, SourceFile]) -> None:
@@ -1607,10 +1622,10 @@ def render_index_page(index: Index) -> str:
     out.append("## Definitions")
     out.append("")
     out.append("Every definition, abbreviation, structure and class, by name. Each line: the name, what")
-    out.append("its doc comment says first, and the file (under `lean/SquigglyLine/`).")
+    out.append("its doc comment says first, and the file (under `book/`).")
     out.append("")
     for declaration in sorted(definitions, key=lambda d: (d.display.lower(), d.display, d.path, d.line)):
-        short_path = declaration.path[len("lean/SquigglyLine/"):] if declaration.path.startswith("lean/SquigglyLine/") else declaration.path
+        short_path = declaration.path[len("book/"):] if declaration.path.startswith("book/") else declaration.path
         out.append(f"- `{declaration.display}`: {page_sentence(declaration, 70)} `{short_path}`")
     out.append("")
     out.append("## Theorems")
@@ -1706,7 +1721,7 @@ def independent_closures() -> dict[str, set[str]]:
         relative = path.relative_to(ROOT).as_posix()
         text = BLOCK_COMMENT.sub("", path.read_text(encoding="utf-8"))
         direct[relative] = {
-            module_path(module) for module in re.findall(r"^import\s+(SquigglyLine[\w.]*)", text, flags=re.MULTILINE)
+            module_path(module) for module in re.findall(r"^import\s+(SquigglyLine\b[\w.]*|«[^\s]+)", text, flags=re.MULTILINE)
         }
     closures: dict[str, set[str]] = {}
     for start in direct:

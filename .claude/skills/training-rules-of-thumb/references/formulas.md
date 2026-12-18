@@ -54,7 +54,7 @@ For training, the "something" is the error along one pattern, the repeat is a st
 
 $$\rho_k \;=\; 1-\eta\,(s_k+\mu)$$
 
-This is chapter 13, [One factor, again and again](https://github.com/Ghost---Shadow/squiggly-line-theorem/blob/main/book/13-one-factor.md). Each rule below
+This is chapter 13, [One factor, again and again](https://github.com/Ghost---Shadow/squiggly-line-theorem/blob/main/book/a-map/one-factor/README.md). Each rule below
 is this formula solved for a different unknown.
 
 | Solve for | Step | Result | Rule |
@@ -214,7 +214,7 @@ def get_training_report(strength, signal, noise_variance, learning_rate, step_co
     }
 ```
 
-**Read:** [13. One factor, again and again](https://github.com/Ghost---Shadow/squiggly-line-theorem/blob/main/book/13-one-factor.md), [weight decay, early stopping and spare parameters](https://github.com/Ghost---Shadow/squiggly-line-theorem/blob/main/book/notes/supporting/training/weight-decay.md), [when to stop training](https://github.com/Ghost---Shadow/squiggly-line-theorem/blob/main/book/notes/supporting/training/when-to-stop.md), [61. Double descent](https://github.com/Ghost---Shadow/squiggly-line-theorem/blob/main/book/61-double-descent.md)
+**Read:** [13. One factor, again and again](https://github.com/Ghost---Shadow/squiggly-line-theorem/blob/main/book/a-map/one-factor/README.md), [weight decay, early stopping and spare parameters](https://github.com/Ghost---Shadow/squiggly-line-theorem/blob/main/book/fundamentals-weight-decay-and-early-stopping/weight-decay-and-early-stopping/README.md), [when to stop training](https://github.com/Ghost---Shadow/squiggly-line-theorem/blob/main/book/fundamentals-weight-decay-and-early-stopping/when-to-stop/README.md), [61. Double descent](https://github.com/Ghost---Shadow/squiggly-line-theorem/blob/main/book/connection-to-double-descent/double-descent/README.md)
 
 ### From one setting to another
 

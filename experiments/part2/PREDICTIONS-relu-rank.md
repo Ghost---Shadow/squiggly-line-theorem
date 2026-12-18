@@ -1,8 +1,8 @@
 # Predictions for the ReLU rank notebook (R1)
 
-Written on 8 Dec 2026 by the manager session, **before** `relu_rank.ipynb` exists and before any
+Written on 8 Dec 2026 by the manager session, **before** `../../book/connection-to-the-wind-tunnel/relu-rank/relu_rank.ipynb` exists and before any
 run. The claims are those of
-[`book/notes/networks/relu-rank.md`](../../book/notes/networks/relu-rank.md). The bounds below
+[`book/connection-to-the-wind-tunnel/relu-rank/README.md`](../../book/connection-to-the-wind-tunnel/relu-rank/README.md). The bounds below
 are fixed here and are not moved after the run. A prediction that fails is reported as failed.
 No number below was computed: the only measured numbers known are the median ranks of the
 removed runs of 6 Dec 2026 (spread start: 8, 14, 18, 19, 20 at `P` = 9, 20, 41, 65, 97).
@@ -54,7 +54,7 @@ inner points with no link, and the first `P` at which the median rank is 20.
 
 ## Verdict (8 Dec 2026, after the run)
 
-From `relu_rank.ipynb` and `results/relu_rank.json`. Nothing above was changed after the run.
+From `../../book/connection-to-the-wind-tunnel/relu-rank/relu_rank.ipynb` and `results/relu_rank.json`. Nothing above was changed after the run.
 
 | item | measured | verdict |
 |---|---|---|

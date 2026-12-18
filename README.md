@@ -10,7 +10,7 @@
 factor. And the loss at the start cannot tell the difference.** What the
 nearness buys is a short distance to move, not a head start.
 
-![The same 16 points beside a smooth curve and a squiggly curve. The lines to the nearest point of the curve get much shorter on the squiggly curve. The vertical lines do not.](graphs/readme_two_distances.png)
+![The same 16 points beside a smooth curve and a squiggly curve. The lines to the nearest point of the curve get much shorter on the squiggly curve. The vertical lines do not.](book/the-squiggly-line-theorem/two-distances/readme_two_distances.png)
 
 This repository holds an idea about why large neural networks learn
 fast, the experiments that tested it, and a machine-checked proof of what
@@ -26,60 +26,60 @@ A PDF is attached to every
 
 **What it connects to.** The tools behind the theorem also give short,
 machine-checked statements about well-known puzzles of deep learning:
-[double descent](book/notes/networks/double-descent.md),
-[lottery tickets](book/notes/supporting/new-inputs/lottery-ticket.md),
-[adversarial examples and the dimpled manifold](book/notes/supporting/new-inputs/dimpled-manifold.md),
-[benign overfitting](book/notes/supporting/new-inputs/benign-overfitting.md),
-[spectral bias, early stopping and grokking](book/notes/supporting/training/spectral-bias.md),
-[the edge of stability](book/notes/supporting/training/edge-of-stability.md),
-[flat minima](book/notes/supporting/training/flat-minima.md),
-[catastrophic forgetting](book/notes/supporting/new-inputs/forgetting.md),
-[mode connectivity](book/notes/supporting/network-shape/mode-connectivity.md),
-[neural collapse](book/notes/supporting/network-shape/neural-collapse.md),
-[the information bottleneck](book/notes/supporting/network-shape/information-bottleneck.md),
-[the platonic representation hypothesis](book/notes/supporting/new-inputs/same-kernel.md),
-[depth separation](book/notes/supporting/network-shape/depth-separation.md),
-[universal approximation](book/notes/supporting/network-shape/universal-approximation.md),
-[vanishing and exploding gradients](book/notes/supporting/network-shape/vanishing-gradients.md),
-[skip connections and normalisation](book/notes/supporting/network-shape/skip-and-norm.md),
-[weight decay](book/notes/supporting/training/weight-decay.md),
-[bias and variance](book/notes/supporting/new-inputs/bias-variance.md),
-[the linear scaling rule for batch size](book/notes/supporting/training/batch-size.md),
-[storage capacity](book/notes/supporting/network-shape/capacity.md),
-[compression and code length](book/notes/supporting/network-shape/code-length.md),
-[the Chinchilla scaling rule](book/notes/supporting/training/compute-budget.md),
-[softmax and cross-entropy](book/notes/supporting/training/cross-entropy.md),
-[the GAN game](book/notes/supporting/training/gan-game.md),
-[dropout](book/notes/supporting/training/dropout.md),
-[attention and in-context learning](book/notes/supporting/network-shape/attention.md),
-[looped transformers](book/notes/connections/looped-transformers.md) and
-[test-time compute](book/notes/connections/test-time-compute.md),
-[signed distance functions](book/notes/supporting/network-shape/signed-distance.md),
-[the kernel trick](book/notes/networks/kernel-trick.md),
-[Fourier features and position signals](book/notes/networks/fourier-lift.md),
-[position embeddings](book/notes/networks/position-embeddings.md),
-[convolution](book/notes/supporting/network-shape/convolution.md),
-[nearest neighbours, k-means and contrastive learning](book/notes/supporting/new-inputs/neighbours.md),
-[graph networks, diffusion schedules and guidance](book/notes/supporting/new-inputs/mixing.md),
-[why image models miscount](book/notes/supporting/new-inputs/counting.md),
-[radial basis functions](book/notes/networks/radial-basis.md),
-[the perceptron, XOR and no free lunch](book/notes/supporting/training/perceptron.md),
-[adversarial examples and temperature](book/notes/supporting/network-shape/network-slope.md),
-[ensembles and diffusion](book/notes/supporting/new-inputs/averaging.md),
-[normalisation](book/notes/supporting/training/symmetry.md),
-[Adam, clipping and low-rank training](book/notes/supporting/training/step-rules.md), and
-[He initialisation](book/notes/supporting/network-shape/gain.md).
+[double descent](book/connection-to-double-descent/double-descent-as-the-travel-peak/README.md),
+[lottery tickets](book/connection-to-generalisation-and-robustness/lottery-ticket/README.md),
+[adversarial examples and the dimpled manifold](book/connection-to-generalisation-and-robustness/dimpled-manifold/README.md),
+[benign overfitting](book/connection-to-generalisation-and-robustness/fitting-the-noise-without-paying/README.md),
+[spectral bias, early stopping and grokking](book/fundamentals-strong-directions-first/spectral-bias/README.md),
+[the edge of stability](book/connection-to-how-training-works/edge-of-stability/README.md),
+[flat minima](book/connection-to-regularisation-losses-and-games/flat-minima/README.md),
+[catastrophic forgetting](book/connection-to-generalisation-and-robustness/pruning-and-forgetting/README.md),
+[mode connectivity](book/connection-to-the-shape-of-a-network/mode-connectivity/README.md),
+[neural collapse](book/connection-to-the-shape-of-a-network/neural-collapse/README.md),
+[the information bottleneck](book/connection-to-the-shape-of-a-network/information-bottleneck/README.md),
+[the platonic representation hypothesis](book/connection-to-similarity-and-counting/same-kernel-early-access/README.md),
+[depth separation](book/fundamentals-depth-against-width/depth-against-width/README.md),
+[universal approximation](book/fundamentals-depth-against-width/depth-against-width/README.md),
+[vanishing and exploding gradients](book/fundamentals-signals-through-depth/signals-through-depth/README.md),
+[skip connections and normalisation](book/fundamentals-skips-and-normalisation/skip-and-norm/README.md),
+[weight decay](book/fundamentals-weight-decay-and-early-stopping/weight-decay-and-early-stopping/README.md),
+[bias and variance](book/fundamentals-bias-and-variance/bias-variance/README.md),
+[the linear scaling rule for batch size](book/fundamentals-batches-small-steps-and-budgets/batch-size/README.md),
+[storage capacity](book/connection-to-the-shape-of-a-network/capacity/README.md),
+[compression and code length](book/connection-to-the-shape-of-a-network/code-length/README.md),
+[the Chinchilla scaling rule](book/fundamentals-batches-small-steps-and-budgets/compute-budget/README.md),
+[softmax and cross-entropy](book/fundamentals-classification/cross-entropy/README.md),
+[the GAN game](book/connection-to-regularisation-losses-and-games/gan-game/README.md),
+[dropout](book/fundamentals-dropout-noise-and-other-regularisers/dropout/README.md),
+[attention and in-context learning](book/fundamentals-attention/attention-one-step-of-training/README.md),
+[looped transformers](book/connection-to-transformers/looped-transformers/README.md) and
+[test-time compute](book/connection-to-transformers/test-time-compute/README.md),
+[signed distance functions](book/connection-to-the-shape-of-a-network/signed-distance/README.md),
+[the kernel trick](book/connection-to-the-shape-of-a-network/kernel-trick/README.md),
+[Fourier features and position signals](book/connection-to-the-shape-of-a-network/fourier-lift/README.md),
+[position embeddings](book/connection-to-the-shape-of-a-network/position-embeddings/README.md),
+[convolution](book/fundamentals-convolution/convolution-stride-and-upsampling/README.md),
+[nearest neighbours, k-means and contrastive learning](book/connection-to-similarity-and-counting/nearness-in-use/README.md),
+[graph networks, diffusion schedules and guidance](book/connection-to-ensembles-and-diffusion/mixing-graphs-diffusion-augmentation/README.md),
+[why image models miscount](book/connection-to-similarity-and-counting/counting-six-fingers/README.md),
+[radial basis functions](book/connection-to-the-shape-of-a-network/radial-basis/README.md),
+[the perceptron, XOR and no free lunch](book/fundamentals-the-perceptron-xor-and-no-free-lunch/perceptron/README.md),
+[adversarial examples and temperature](book/connection-to-the-shape-of-a-network/network-slope/README.md),
+[ensembles and diffusion](book/connection-to-ensembles-and-diffusion/averaging/README.md),
+[normalisation](book/connection-to-regularisation-losses-and-games/symmetries-of-the-weights/README.md),
+[Adam, clipping and low-rank training](book/fundamentals-adam-adamw-and-clipping/step-rules/README.md), and
+[He initialisation](book/fundamentals-signals-through-depth/signals-through-depth/README.md).
 Each is proved for a simplified model, most often a fixed kernel (the
 lazy-training, or neural tangent kernel, regime), and none is needed for the
 theorem. They are collected under [supporting material](#8-supporting-material).
 
 - Book: [`book/`](book/README.md), a guided tour of the proofs
-- Proofs: [`lean/`](lean), rebuilt on every push [![Lean proofs](https://github.com/Ghost---Shadow/squiggly-line-theorem/actions/workflows/lean.yml/badge.svg)](https://github.com/Ghost---Shadow/squiggly-line-theorem/actions/workflows/lean.yml)
+- Proofs: [`book/`](book), next to the pages they prove, rebuilt on every push [![Lean proofs](https://github.com/Ghost---Shadow/squiggly-line-theorem/actions/workflows/lean.yml/badge.svg)](https://github.com/Ghost---Shadow/squiggly-line-theorem/actions/workflows/lean.yml)
 - Paper (draft of 11 Nov 2026): [`paper/main.pdf`](paper/main.pdf)
 - Write-up: [ad-absurdum.me/blog/squiggly-line-conjecture](https://ad-absurdum.me/blog/squiggly-line-conjecture)
 - Slides: [Google Slides](https://docs.google.com/presentation/d/1xFoVq8pzuHHCICbLZh_NTZbHF80gQJMp8VbFF8Pzskc/edit?usp=sharing)
-- Findings in full: [`book/notes/RESOLUTION.md`](book/notes/RESOLUTION.md)
-- What the proofs have in common: [`book/notes/insights.md`](book/notes/insights.md)
+- Findings in full: [`book/details-folds/RESOLUTION/README.md`](book/details-folds/RESOLUTION/README.md)
+- What the proofs have in common: [`book/a-map/insights/README.md`](book/a-map/insights/README.md)
 
 > **Looking for an arXiv endorsement.** I would like to post the paper on arXiv
 > and I am not affiliated with an institution, so I need an endorsement for
@@ -126,7 +126,7 @@ style. Lean checks that the two say the same thing.
 
 Traditional (three lines cut from the middle of the original statement, as
 it is kept in
-[`Tests/StatementsUnchanged.lean`](lean/SquigglyLine/Tests/StatementsUnchanged.lean)):
+[`Tests/StatementsUnchanged.lean`](book/lean-tests/StatementsUnchanged.lean)):
 
 ```lean
           GET_VERTICAL_ERROR ((MAKE_RANDOM_PHASE_SINE A w).eval φ) p / √(1 + (A * w) ^ 2)
@@ -157,7 +157,7 @@ The rules:
   `DRAW_SINE_CURVE` builds a curve, and `IS_IN_SINE_BAND` answers yes or no.
 - **No type inside a type.** `Measure (DataPoint ℝ)` is written
   `DataDistribution`. The names are listed in
-  [`Vocabulary.lean`](lean/SquigglyLine/Theorem/Vocabulary.lean).
+  [`Vocabulary.lean`](book/reading-the-proofs/reading-a-proof/Vocabulary.lean).
 - **Helpers live outside the theorem.** A quantity the statement needs more
   than once is a function defined above it and called where it is used.
 - **One idea per line.** Each quantity gets a `let`. Each claim gets a name.
@@ -173,11 +173,11 @@ The rules:
   and the hash before and after must agree
   ([`StatementFingerprint.lean`](lean/tools/StatementFingerprint.lean)). The
   headline theorem is also checked against its original text in
-  [`Tests/`](lean/SquigglyLine/Tests). A misspelt name is a build error.
+  [`lean-tests/`](book/lean-tests). A misspelt name is a build error.
 
 Every Lean file in the project is written this way. The rules are in
 [`lean/STYLE.md`](lean/STYLE.md), the model file is
-[`SquigglyLineTheorem.lean`](lean/SquigglyLine/Theorem/SquigglyLineTheorem.lean),
+[`SquigglyLineTheorem.lean`](book/the-squiggly-line-theorem/the-sine/SquigglyLineTheorem.lean),
 and [`lean/RENAMES.txt`](lean/RENAMES.txt) lists the old and new name of
 every definition, for readers who come from the paper.
 
@@ -215,23 +215,23 @@ point to.
 |---|---|---|
 | The loss at step zero is a sanity check and tells you nothing else. | The expected loss at the start depends only on the outputs one input at a time. It cannot see structure. | [section 3](#3-why-it-is-true) |
 | Bigger models are easier to train. | The loss at the start is the same, but the nearest fit is closer, by `‖residual‖ / √c`. | [section 5](#5-where-the-idea-is-right) |
-| Do not size the model to just fit the data. Go much bigger. | The distance to a fit is largest with just enough parameters, and so is the test error. | [double descent](book/notes/networks/double-descent.md) |
-| Fitting noisy labels exactly is often harmless in a big model. | Spare features take over the noise and cap what it does to new inputs. | [benign overfitting](book/notes/supporting/new-inputs/benign-overfitting.md) |
-| Go deeper, not only wider. | A layer can double the turns of the curve. A neuron in one hidden layer adds one. | [depth separation](book/notes/supporting/network-shape/depth-separation.md) |
-| Deep networks need skip connections and normalisation. | A skip keeps any layer from dimming or blocking the signal. A normalisation restores its strength. | [skip and norm](book/notes/supporting/network-shape/skip-and-norm.md) |
-| Change things gradually: warm up, small steps, easy examples first. | If a step's cost goes as the square of its size, `N` small steps cost `1 / N` of one big one. | [small steps](book/notes/supporting/training/small-steps.md) |
-| Weight decay, early stopping and a bigger model all fight overfitting. | All three add a floor to the strength of every direction. Stopping after `t` steps cuts at least as hard as weight decay `1 / (step size × t)`. | [weight decay](book/notes/supporting/training/weight-decay.md) |
-| Regularise more and you underfit, less and you overfit. | Expected squared error is bias² plus variance. Raising the floor raises the first and lowers the second. | [bias and variance](book/notes/supporting/new-inputs/bias-variance.md) |
-| With a compute budget and data to spare, grow the model and the data together. | If the loss above its floor is `A / parameters + B / data`, the best split of a fixed budget has the two terms equal. | [compute budget](book/notes/supporting/training/compute-budget.md) |
-| Double the batch size, double the learning rate. | Two small steps equal one big step up to a term of order `step size²`. | [batch size](book/notes/supporting/training/batch-size.md) |
-| Start the weights so the signal keeps its size from layer to layer. | A per-layer gain below one dies with depth and above one blows up, and the gradient follows the signal. | [vanishing gradients](book/notes/supporting/network-shape/vanishing-gradients.md) |
-| There is a largest learning rate, and sharper loss means a smaller one. | A direction is stable exactly when the step size is below `2 / sharpness`. | [edge of stability](book/notes/supporting/training/edge-of-stability.md) |
-| Networks learn the coarse pattern first. Stopping early keeps out noise. | Each direction is learned on its own clock, `1 / (step size × strength)`, strong ones first. | [spectral bias](book/notes/supporting/training/spectral-bias.md) |
-| Flat minima are good, but sharpness numbers are slippery. | Rescaling the weights changes the flatness and not the model. Flatter always means farther. | [flat minima](book/notes/supporting/training/flat-minima.md) |
-| Most weights can be pruned. | Pruning costs nothing along directions where the dropped weights had no strength. | [lottery tickets](book/notes/supporting/new-inputs/lottery-ticket.md) |
-| Fine-tune gently, or the model forgets. | What is forgotten is at most the distance moved, and it goes through inputs the model treats as alike. | [forgetting](book/notes/supporting/new-inputs/forgetting.md) |
-| Tiny changes to an input can fool a model, and robustness costs accuracy. | Nearness to the data is bought with slope and with nothing else. | [section 3](#3-why-it-is-true), [dimpled manifold](book/notes/supporting/new-inputs/dimpled-manifold.md) |
-| Well-trained models of different designs end up alike. | Two models with the same kernel make the same predictions at every step, whatever their weights. | [same kernel](book/notes/supporting/new-inputs/same-kernel.md) |
+| Do not size the model to just fit the data. Go much bigger. | The distance to a fit is largest with just enough parameters, and so is the test error. | [double descent](book/connection-to-double-descent/double-descent-as-the-travel-peak/README.md) |
+| Fitting noisy labels exactly is often harmless in a big model. | Spare features take over the noise and cap what it does to new inputs. | [benign overfitting](book/connection-to-generalisation-and-robustness/fitting-the-noise-without-paying/README.md) |
+| Go deeper, not only wider. | A layer can double the turns of the curve. A neuron in one hidden layer adds one. | [depth separation](book/fundamentals-depth-against-width/depth-against-width/README.md) |
+| Deep networks need skip connections and normalisation. | A skip keeps any layer from dimming or blocking the signal. A normalisation restores its strength. | [skip and norm](book/fundamentals-skips-and-normalisation/skip-and-norm/README.md) |
+| Change things gradually: warm up, small steps, easy examples first. | If a step's cost goes as the square of its size, `N` small steps cost `1 / N` of one big one. | [small steps](book/fundamentals-batches-small-steps-and-budgets/small-steps/README.md) |
+| Weight decay, early stopping and a bigger model all fight overfitting. | All three add a floor to the strength of every direction. Stopping after `t` steps cuts at least as hard as weight decay `1 / (step size × t)`. | [weight decay](book/fundamentals-weight-decay-and-early-stopping/weight-decay-and-early-stopping/README.md) |
+| Regularise more and you underfit, less and you overfit. | Expected squared error is bias² plus variance. Raising the floor raises the first and lowers the second. | [bias and variance](book/fundamentals-bias-and-variance/bias-variance/README.md) |
+| With a compute budget and data to spare, grow the model and the data together. | If the loss above its floor is `A / parameters + B / data`, the best split of a fixed budget has the two terms equal. | [compute budget](book/fundamentals-batches-small-steps-and-budgets/compute-budget/README.md) |
+| Double the batch size, double the learning rate. | Two small steps equal one big step up to a term of order `step size²`. | [batch size](book/fundamentals-batches-small-steps-and-budgets/batch-size/README.md) |
+| Start the weights so the signal keeps its size from layer to layer. | A per-layer gain below one dies with depth and above one blows up, and the gradient follows the signal. | [vanishing gradients](book/fundamentals-signals-through-depth/signals-through-depth/README.md) |
+| There is a largest learning rate, and sharper loss means a smaller one. | A direction is stable exactly when the step size is below `2 / sharpness`. | [edge of stability](book/connection-to-how-training-works/edge-of-stability/README.md) |
+| Networks learn the coarse pattern first. Stopping early keeps out noise. | Each direction is learned on its own clock, `1 / (step size × strength)`, strong ones first. | [spectral bias](book/fundamentals-strong-directions-first/spectral-bias/README.md) |
+| Flat minima are good, but sharpness numbers are slippery. | Rescaling the weights changes the flatness and not the model. Flatter always means farther. | [flat minima](book/connection-to-regularisation-losses-and-games/flat-minima/README.md) |
+| Most weights can be pruned. | Pruning costs nothing along directions where the dropped weights had no strength. | [lottery tickets](book/connection-to-generalisation-and-robustness/lottery-ticket/README.md) |
+| Fine-tune gently, or the model forgets. | What is forgotten is at most the distance moved, and it goes through inputs the model treats as alike. | [forgetting](book/connection-to-generalisation-and-robustness/pruning-and-forgetting/README.md) |
+| Tiny changes to an input can fool a model, and robustness costs accuracy. | Nearness to the data is bought with slope and with nothing else. | [section 3](#3-why-it-is-true), [dimpled manifold](book/connection-to-generalisation-and-robustness/dimpled-manifold/README.md) |
+| Well-trained models of different designs end up alike. | Two models with the same kernel make the same predictions at every step, whatever their weights. | [same kernel](book/connection-to-similarity-and-counting/same-kernel-early-access/README.md) |
 
 **How far to trust it.** Each proof is for a simplified model, most often one
 whose features do not change during training. So it confirms the direction of
@@ -253,10 +253,10 @@ least
 trainable parameters, or keep weight decay on and stop worrying. The peak
 sits where the model can just barely fit its training labels. That takes one
 parameter for each number to be fitted (**proved** for a model linear in its
-weights: [capacity](book/notes/supporting/network-shape/capacity.md)), and a sample with `k` classes has
+weights: [capacity](book/connection-to-the-shape-of-a-network/capacity/README.md)), and a sample with `k` classes has
 `k − 1` free numbers. The factor of 3 comes from one experiment here: with 20
 points the error was still bad at 1.65 times the threshold and had settled by
-3.25 times ([double descent](book/notes/networks/double-descent.md)). So the rule is a
+3.25 times ([double descent](book/connection-to-double-descent/double-descent-as-the-travel-peak/README.md)). So the rule is a
 guide and not a theorem. It counts samples, not megabytes. With clean labels
 the peak is small anyway, and the rule matters most when the labels are
 noisy. It applies to the part of the model you train: a single layer on top
@@ -264,15 +264,15 @@ of a frozen network has only that layer's parameters.
 
 This rule is for a fixed set of data. If you can always get more data and
 are limited by compute, the rule is different: grow the model and the data
-together ([compute budget](book/notes/supporting/training/compute-budget.md)). The two rules agree in
+together ([compute budget](book/fundamentals-batches-small-steps-and-budgets/compute-budget/README.md)). The two rules agree in
 staying away from the peak, one from above and one from below.
 
 #### A checklist for a training run, and a Claude skill
 
-[`book/rules-of-thumb/`](book/rules-of-thumb/README.md) collects the rules from every page
+[`book/rules-of-thumb/`](book/rules-of-thumb/the-checklist/README.md) collects the rules from every page
 of the book as a checklist: 93 rules in 13 groups, each with what practitioners say, what
 the model of the book says (labelled proved, measured, argued or recalled) and the page to
-read. [Its formulas](book/rules-of-thumb/formulas.md) compute one setting from others, and
+read. [Its formulas](book/rules-of-thumb/formulas/README.md) compute one setting from others, and
 [a page with sliders](book/rules-of-thumb/widget/index.html) lets you play with them. The
 book is work in progress, so the rules will change.
 
@@ -334,12 +334,12 @@ call it by name with `/training-rules-of-thumb`. Its calculator,
   in its weights: that is where the nearest fit is farthest away, exactly
   `‖residual‖ / √λ` along a direction of strength `λ`.
 - For a fixed kernel, several separate observations come from one factor,
-  `1 − ηλ` per step: [spectral bias](book/notes/supporting/training/spectral-bias.md), the threshold
-  `2 / η` at the [edge of stability](book/notes/supporting/training/edge-of-stability.md), and the long
+  `1 − ηλ` per step: [spectral bias](book/fundamentals-strong-directions-first/spectral-bias/README.md), the threshold
+  `2 / η` at the [edge of stability](book/connection-to-how-training-works/edge-of-stability/README.md), and the long
   wait before a weak direction is learned.
 - For a fixed kernel, kernels add when features are put side by side, which
-  gives what [pruning](book/notes/supporting/new-inputs/lottery-ticket.md) costs and when
-  [overfitting is harmless](book/notes/supporting/new-inputs/benign-overfitting.md).
+  gives what [pruning](book/connection-to-generalisation-and-robustness/lottery-ticket/README.md) costs and when
+  [overfitting is harmless](book/connection-to-generalisation-and-robustness/fitting-the-noise-without-paying/README.md).
 
 **What is not settled.** Every one of these for a network whose kernel moves
 during training, and the size of `ρ` for random weights. See
@@ -378,11 +378,11 @@ So the nearness is real, and training can use it by moving the input. It is a
 distance to move. It is not a lower loss at the start, and its price is slope.
 
 This is `squiggly_line_theorem_general` in
-[`lean/SquigglyLine/Theorem/Compression.lean`](lean/SquigglyLine/Theorem/Compression.lean). A
+[`book/the-squiggly-line-theorem/any-function/Compression.lean`](book/the-squiggly-line-theorem/any-function/Compression.lean). A
 sine with a random phase is the standard example (`squiggly_line_theorem`, with
 `ρ / w = π / w`). Plain-language accounts:
-[`book/notes/theorem/general-theorem.md`](book/notes/theorem/general-theorem.md) and
-[`book/notes/theorem/phase-matching.md`](book/notes/theorem/phase-matching.md).
+[`book/details-the-theorem/general-theorem/README.md`](book/details-the-theorem/general-theorem/README.md) and
+[`book/details-the-theorem/phase-matching/README.md`](book/details-the-theorem/phase-matching/README.md).
 
 ## 3. Why it is true
 
@@ -426,17 +426,17 @@ weights does not buy it: the loss at the start is the same at every width,
 and the curve is no longer (see [the evidence](#6-the-evidence)).
 
 What is still open is how squiggly a network with **random** weights is as it
-grows. [`book/notes/wishlist.md`](book/notes/wishlist.md#open-problems) says what that reduces
+grows. [`book/what-is-not-here/wishlist/README.md`](book/what-is-not-here/wishlist/README.md#open-problems) says what that reduces
 to. The pictures used for networks, a wind tunnel and a stack of polarizers,
-are in [`book/notes/networks/wind-tunnel-and-polarizers.md`](book/notes/networks/wind-tunnel-and-polarizers.md)
-and [`book/notes/networks/three-polarizers.md`](book/notes/networks/three-polarizers.md).
+are in [`book/connection-to-the-wind-tunnel/wind-tunnel-and-polarizers/README.md`](book/connection-to-the-wind-tunnel/wind-tunnel-and-polarizers/README.md)
+and [`book/connection-to-exotic-hardware-light-and-rubber/polarizers/README.md`](book/connection-to-exotic-hardware-light-and-rubber/polarizers/README.md).
 
 ## 5. Where the idea is right
 
 The theorem says nearness is a distance to move. In parameter space that
 distance can be measured, and there the original idea holds.
 
-[`experiments/scripts_moved/fourier_params.ipynb`](experiments/scripts_moved/fourier_params.ipynb) uses a family where
+[`book/connection-to-the-wind-tunnel/wind-tunnel-and-polarizers/fourier_params.ipynb`](book/connection-to-the-wind-tunnel/wind-tunnel-and-polarizers/fourier_params.ipynb) uses a family where
 the number of parameters is the only dial: a Fourier series with random
 coefficients, scaled so the output has the same variance at every size. There
 are 20 points with random labels.
@@ -462,14 +462,14 @@ is the known lazy-training picture, not a new result.
 
 **The exchange rate.** When the features are orthogonal on the data side with
 squared length `c`, the travel is exactly `‖residual‖ / √c`
-([`ExchangeRate.lean`](lean/SquigglyLine/Networks/ExchangeRate.lean)). For the Fourier model `c` is about the number of
+([`ExchangeRate.lean`](book/connection-to-the-wind-tunnel/wind-tunnel-and-polarizers/ExchangeRate.lean)). For the Fourier model `c` is about the number of
 parameters, which predicts 0.45, 0.32 and 0.22 for 129, 257 and 513
 parameters, against 0.48, 0.34 and 0.23 measured. Loss and distance are one
 quantity at an exchange rate that grows like the root of the parameter count.
 
 **Double descent is the far side of the same fact.** Fit the same model to
 noisy points and score it on fresh ones
-([`experiments/scripts_moved/double_descent.ipynb`](experiments/scripts_moved/double_descent.ipynb)).
+([`book/connection-to-the-wind-tunnel/relu-tent-families/double_descent.ipynb`](book/connection-to-the-wind-tunnel/relu-tent-families/double_descent.ipynb)).
 
 | parameters | test error | travel to the fit |
 |---|---|---|
@@ -478,16 +478,16 @@ noisy points and score it on fresh ones
 | 65 | 0.31 | 0.56 |
 | 513 | 0.31 | 0.17 |
 
-![Test error and travel against the number of parameters. Both peak where the model has as many parameters as training points.](graphs/double_descent.png)
+![Test error and travel against the number of parameters. Both peak where the model has as many parameters as training points.](book/connection-to-the-wind-tunnel/relu-tent-families/double_descent.png)
 
 The test error and the travel peak at the same place: where the model has just
 enough parameters to fit. Along a direction of the labels where the model has
 strength `λ`, no fit exists if `λ = 0`, and the travel is exactly the size of
-that part divided by `√λ` if `λ > 0` ([`DoubleDescent.lean`](lean/SquigglyLine/Networks/DoubleDescent.lean)). Unable to fit the
+that part divided by `√λ` if `λ > 0` ([`DoubleDescent.lean`](book/connection-to-double-descent/double-descent/DoubleDescent.lean)). Unable to fit the
 noise is safe, barely able is the worst case, and easily able is safe again.
 That the test error peaks there is measured, not proved. More in
-[`book/notes/networks/fourier-parameters.md`](book/notes/networks/fourier-parameters.md) and
-[`book/notes/networks/double-descent.md`](book/notes/networks/double-descent.md).
+[`book/details-travel/fourier-parameters/README.md`](book/details-travel/fourier-parameters/README.md) and
+[`book/connection-to-double-descent/double-descent-as-the-travel-peak/README.md`](book/connection-to-double-descent/double-descent-as-the-travel-peak/README.md).
 
 ## 6. The evidence
 
@@ -503,14 +503,14 @@ of one amplitude and a random phase. Only the frequency changes.
 | 16 | 52.31 | 0.0338 | 0.6665 |
 | 64 | 208.92 | 0.0207 | 0.6688 |
 
-![Mean nearest-point distance and mean vertical error against frequency. The nearest-point distance falls 30 times and stays above the lower bound of the slope sandwich. The vertical error is flat.](graphs/readme_frequency.png)
+![Mean nearest-point distance and mean vertical error against frequency. The nearest-point distance falls 30 times and stays above the lower bound of the slope sandwich. The vertical error is flat.](book/the-squiggly-line-theorem/the-sine/readme_frequency.png)
 
 The nearest-point distance falls by a factor of 30. The vertical error does not
 move. The distance stops falling at 0.0169 only because this sine sweeps the
 band `|y| ≤ 0.816` and some points lie outside it. With an amplitude that
 covers the data there is no floor, and the distance follows
-`0.2974 / frequency` ([`experiments/scripts_moved/saturation_scaling.ipynb`](experiments/scripts_moved/saturation_scaling.ipynb);
-the constant is `(2 − 8/π²) / 4`, derived in `book/notes/RESOLUTION.md` §6).
+`0.2974 / frequency` ([`book/details-folds/RESOLUTION/saturation_scaling.ipynb`](book/details-folds/RESOLUTION/saturation_scaling.ipynb);
+the constant is `(2 − 8/π²) / 4`, derived in `book/details-folds/RESOLUTION/README.md` §6).
 
 ![Nearest-point distance against frequency for two amplitudes. With the narrow band the curve levels off at the floor. With the band that covers the data it keeps falling along the closed form.](graphs/readme_floor.png)
 
@@ -528,7 +528,7 @@ inputs, 200 points, two hidden layers, 200 untrained ReLU networks per width.
 | He initialisation, predicted | 1.03 | 1.03 | 1.03 | 1.03 | 1.03 |
 | Unscaled weights, measured | 15 | 220 | 3 450 | 60 200 | 823 000 |
 
-![Initial MSE of untrained ReLU networks at five widths. Every width sits on the predicted value.](graphs/readme_initial_mse.png)
+![Initial MSE of untrained ReLU networks at five widths. Every width sits on the predicted value.](book/the-squiggly-line-theorem/the-blind-loss/readme_initial_mse.png)
 
 A wider network does not start closer. With unscaled weights it starts much
 further away, because the output grows with width. For a 1-D input, width does
@@ -538,10 +538,10 @@ to 5.1 from 1 to 16 layers;
 
 ## 7. The proofs
 
-[`lean/`](lean) is a Lean 4 project on Mathlib. There is no `sorry`, and each
-theorem depends only on Lean's three standard axioms. The files are in one
-folder for each group below, and the notes in [`book/notes/`](book/notes) are grouped the
-same way.
+[`book/`](book) is also a Lean 4 project on Mathlib (`book/lakefile.lean`). There is no `sorry`, and each
+theorem depends only on Lean's three standard axioms. The Lean files sit in the folder of the page of
+the book that explains them, next to its figures and its notebooks, and the part folders are the
+groups below.
 
 The Lean code is written to be read: readable, pythonic and "enterprise
 grade". [The style philosophy](#the-style-philosophy-readable-pythonic-enterprise_grade) is set
@@ -559,57 +559,54 @@ out near the top. In every file it means:
 You should be able to open a file and follow what is claimed without knowing
 Lean.
 
-**The theorem.** Proofs in
-[`lean/SquigglyLine/Theorem/`](lean/SquigglyLine/Theorem), notes in
-[`book/notes/theorem/`](book/notes/theorem).
+**The theorem.** Proofs and pages in
+[`book/the-squiggly-line-theorem/`](book/the-squiggly-line-theorem) and the folders of the details of the theorem.
 
 | File | What it proves |
 |---|---|
-| [`SquigglyLineTheorem`](lean/SquigglyLine/Theorem/SquigglyLineTheorem.lean) | **the theorem for sines**, as one statement of four claims: the distance is squeezed between `vertical / √(1 + (A·w)²)` and `π / w`, it goes to zero, the loss does not depend on the frequency, and a small shift of the input fits any target in the band |
-| [`Vocabulary`](lean/SquigglyLine/Theorem/Vocabulary.lean) | nothing: the readable names used in restyled statements, each a second name for something defined elsewhere |
-| [`Defs`](lean/SquigglyLine/Theorem/Defs.lean), [`RandomFunction`](lean/SquigglyLine/Theorem/RandomFunction.lean), [`Conjecture`](lean/SquigglyLine/Theorem/Conjecture.lean) | definitions: the curve, the data, the two costs, a randomly initialised model, and the original conjecture as a statement |
-| [`Sandwich`](lean/SquigglyLine/Theorem/Sandwich.lean) | `vertical / √(1 + K²) ≤ nearest ≤ vertical` |
-| [`Marginal`](lean/SquigglyLine/Theorem/Marginal.lean) | a regression loss sees only one-point marginals |
-| [`Coverage`](lean/SquigglyLine/Theorem/Coverage.lean) | the mean distance to a set is its uncovered mass, integrated over the radius |
-| [`Oscillation`](lean/SquigglyLine/Theorem/Oscillation.lean) | `nearest ≤ ρ` when `f` covers the labels within `ρ`; any target in range is fitted after moving each input by at most `ρ` |
-| [`RandomPhase`](lean/SquigglyLine/Theorem/RandomPhase.lean), [`SineCloser`](lean/SquigglyLine/Theorem/SineCloser.lean), [`Verdict`](lean/SquigglyLine/Theorem/Verdict.lean) | the sine case, lemma by lemma: `vertical / √(1 + (A·w)²) ≤ nearest ≤ π / w`, the loss does not depend on the frequency, and so the learning claim fails |
-| [`Compression`](lean/SquigglyLine/Theorem/Compression.lean) | **the theorem for any function**: squeezing by `w` divides the oscillation scale by `w`, multiplies the slope by `w`, and leaves the expected loss unchanged |
+| [`SquigglyLineTheorem`](book/the-squiggly-line-theorem/the-sine/SquigglyLineTheorem.lean) | **the theorem for sines**, as one statement of four claims: the distance is squeezed between `vertical / √(1 + (A·w)²)` and `π / w`, it goes to zero, the loss does not depend on the frequency, and a small shift of the input fits any target in the band |
+| [`Vocabulary`](book/reading-the-proofs/reading-a-proof/Vocabulary.lean) | nothing: the readable names used in restyled statements, each a second name for something defined elsewhere |
+| [`Defs`](book/the-squiggly-line-theorem/two-distances/Defs.lean), [`RandomFunction`](book/the-squiggly-line-theorem/the-blind-loss/RandomFunction.lean), [`Conjecture`](book/the-squiggly-line-theorem/two-distances/Conjecture.lean) | definitions: the curve, the data, the two costs, a randomly initialised model, and the original conjecture as a statement |
+| [`Sandwich`](book/the-squiggly-line-theorem/slope/Sandwich.lean) | `vertical / √(1 + K²) ≤ nearest ≤ vertical` |
+| [`Marginal`](book/the-squiggly-line-theorem/the-blind-loss/Marginal.lean) | a regression loss sees only one-point marginals |
+| [`Coverage`](book/the-squiggly-line-theorem/nearness/Coverage.lean) | the mean distance to a set is its uncovered mass, integrated over the radius |
+| [`Oscillation`](book/the-squiggly-line-theorem/nearness/Oscillation.lean) | `nearest ≤ ρ` when `f` covers the labels within `ρ`; any target in range is fitted after moving each input by at most `ρ` |
+| [`RandomPhase`](book/the-squiggly-line-theorem/the-sine/RandomPhase.lean), [`SineCloser`](book/the-squiggly-line-theorem/the-sine/SineCloser.lean), [`Verdict`](book/the-squiggly-line-theorem/the-sine/Verdict.lean) | the sine case, lemma by lemma: `vertical / √(1 + (A·w)²) ≤ nearest ≤ π / w`, the loss does not depend on the frequency, and so the learning claim fails |
+| [`Compression`](book/the-squiggly-line-theorem/any-function/Compression.lean) | **the theorem for any function**: squeezing by `w` divides the oscillation scale by `w`, multiplies the slope by `w`, and leaves the expected loss unchanged |
 
-[`Tests/StatementsUnchanged`](lean/SquigglyLine/Tests/StatementsUnchanged.lean)
+[`Tests/StatementsUnchanged`](book/lean-tests/StatementsUnchanged.lean)
 checks that each restyled statement says what its original said.
 
-**Networks and parameter space.** Proofs in
-[`lean/SquigglyLine/Networks/`](lean/SquigglyLine/Networks), notes in
-[`book/notes/networks/`](book/notes/networks).
+**Networks and parameter space.** Proofs and pages in
+[`book/connection-to-the-wind-tunnel/`](book/connection-to-the-wind-tunnel) and the folders of the other parts about networks.
 
 | File | What it proves |
 |---|---|
-| [`NarrowChain`](lean/SquigglyLine/Networks/NarrowChain.lean) | a ReLU network with one neuron per layer never turns, at any depth |
-| [`Depth`](lean/SquigglyLine/Networks/Depth.lean), [`TentCloser`](lean/SquigglyLine/Networks/TentCloser.lean) | `L` layers of two neurons make `2^L` straight pieces and pass within `1 / 2^L` of every point of the unit square |
-| [`Bridge`](lean/SquigglyLine/Networks/Bridge.lean) | one fold doubles a frequency, so `L` folds seen through a fixed lens are one Fourier term of frequency `2^L` |
-| [`Polarizer`](lean/SquigglyLine/Networks/Polarizer.lean), [`ThreePolarizers`](lean/SquigglyLine/Networks/ThreePolarizers.lean) | ReLU sends a point to the nearest point of the positive quadrant; Malus's law; a quarter turn in `N` plates delivers at least `1 − π²/(8N)` |
-| [`TrainedPlate`](lean/SquigglyLine/Networks/TrainedPlate.lean) | a plate at angle `θ` between crossed polarizers passes `sin(2θ)/2`; on circular light it passes half unchanged and half with the phase `2θ` |
-| [`TravellingLight`](lean/SquigglyLine/Networks/TravellingLight.lean) | a gap that is linear and the same at every place keeps each wave, so beams stay beams; a plate with a turning axis makes three waves from linear light and one from circular light; a brighter lamp changes no answer; under an ordinary lamp one plate cannot steer light |
-| [`MarkovChains`](lean/SquigglyLine/Networks/MarkovChains.lean) | through the layers: merged stays merged, dead stays dead; through training with orthogonal features: the error after `t` steps is `(1 − η·c)ᵗ` times the start |
-| [`LinearModel`](lean/SquigglyLine/Networks/LinearModel.lean), [`ExchangeRate`](lean/SquigglyLine/Networks/ExchangeRate.lean) | on the straight path to a fit the error shrinks in proportion; adding parameters never moves the nearest fit away; with orthogonal features the travel is `‖residual‖ / √c` |
-| [`Kernel`](lean/SquigglyLine/Networks/Kernel.lean) | a gradient step sends the error `r` to `r − η·K·r`; two models with the same kernel have the same training path and the same travel |
-| [`DoubleDescent`](lean/SquigglyLine/Networks/DoubleDescent.lean) | a fit near the start is tame everywhere; along a direction of strength `λ` the travel is exactly `‖residual‖ / √λ` |
-| [`Lift`](lean/SquigglyLine/Networks/Lift.lean) | a model linear in its weights is a flat plane seen through a lift: a point is on the squiggly line exactly when its lift is on the plane; the slope is at most the size of the weights times the stretch of the lift; weights moved along the lifted data predict through the kernel alone ([note](book/notes/networks/kernel-trick.md)) |
-| [`FourierLift`](lean/SquigglyLine/Networks/FourierLift.lean) | winding the input round a circle at frequency `w` stretches distances by at most `w`, so a wave is no steeper than its weights times its frequency; the kernel is `cos(w(x − x′))`, which sees only the gap, so shifting data and question together changes no answer ([note](book/notes/networks/fourier-lift.md)) |
-| [`RadialBasis`](lean/SquigglyLine/Networks/RadialBasis.lean) | a Gaussian bump of width `σ` is the unit bump squeezed by `1 / σ`, so it has slope at most `1 / σ`; a network of bumps is no steeper than its heights over its width, is a flat model on the lift by bumps, and fits any labels once the bumps hardly overlap |
-| [`Positions`](lean/SquigglyLine/Networks/Positions.lean) | position embeddings: the overlap of two sinusoidal position signals is a sum of cosines of their gap; with rotary positions the score depends on the positions only through the gap and no length changes; a relative bias survives a shift of the sequence; a learned table ties no two positions together |
-| [`RandomFourier`](lean/SquigglyLine/Networks/RandomFourier.lean) | random Fourier features: the kernel of the Fourier lift, averaged over frequencies drawn from a bell curve of variance `v`, is the Gaussian bump `exp(−v gap² / 2)`, so the Fourier lift and the radial basis kernel are one thing on average |
-| [`Initialisation`](lean/SquigglyLine/Networks/Initialisation.lean) | standard initialisation, one hidden layer: with outer weights independent of each other and of the first layer, of mean zero and mean square `c / width`, the mean output is zero and the mean squared output is `c` times the mean square of one hidden unit, so the expected squared error at the start is the same at every width; no Gaussian weights and no ReLU needed |
+| [`NarrowChain`](book/connection-to-the-wind-tunnel/folds/NarrowChain.lean) | a ReLU network with one neuron per layer never turns, at any depth |
+| [`Depth`](book/connection-to-the-wind-tunnel/folds/Depth.lean), [`TentCloser`](book/connection-to-the-wind-tunnel/folds/TentCloser.lean) | `L` layers of two neurons make `2^L` straight pieces and pass within `1 / 2^L` of every point of the unit square |
+| [`Bridge`](book/connection-to-the-wind-tunnel/folds/Bridge.lean) | one fold doubles a frequency, so `L` folds seen through a fixed lens are one Fourier term of frequency `2^L` |
+| [`Polarizer`](book/connection-to-the-wind-tunnel/wind-tunnel-and-polarizers/Polarizer.lean), [`ThreePolarizers`](book/fundamentals-batches-small-steps-and-budgets/small-steps/ThreePolarizers.lean) | ReLU sends a point to the nearest point of the positive quadrant; Malus's law; a quarter turn in `N` plates delivers at least `1 − π²/(8N)` |
+| [`TrainedPlate`](book/connection-to-exotic-hardware-light-and-rubber/polarizer-classifier/TrainedPlate.lean) | a plate at angle `θ` between crossed polarizers passes `sin(2θ)/2`; on circular light it passes half unchanged and half with the phase `2θ` |
+| [`TravellingLight`](book/connection-to-exotic-hardware-light-and-rubber/polarizers/TravellingLight.lean) | a gap that is linear and the same at every place keeps each wave, so beams stay beams; a plate with a turning axis makes three waves from linear light and one from circular light; a brighter lamp changes no answer; under an ordinary lamp one plate cannot steer light |
+| [`MarkovChains`](book/fundamentals-attention/attention-one-step-of-training/MarkovChains.lean) | through the layers: merged stays merged, dead stays dead; through training with orthogonal features: the error after `t` steps is `(1 − η·c)ᵗ` times the start |
+| [`LinearModel`](book/connection-to-the-wind-tunnel/wind-tunnel-and-polarizers/LinearModel.lean), [`ExchangeRate`](book/connection-to-the-wind-tunnel/wind-tunnel-and-polarizers/ExchangeRate.lean) | on the straight path to a fit the error shrinks in proportion; adding parameters never moves the nearest fit away; with orthogonal features the travel is `‖residual‖ / √c` |
+| [`Kernel`](book/connection-to-the-wind-tunnel/fourier-and-relu-bridge/Kernel.lean) | a gradient step sends the error `r` to `r − η·K·r`; two models with the same kernel have the same training path and the same travel |
+| [`DoubleDescent`](book/connection-to-double-descent/double-descent/DoubleDescent.lean) | a fit near the start is tame everywhere; along a direction of strength `λ` the travel is exactly `‖residual‖ / √λ` |
+| [`Lift`](book/connection-to-the-shape-of-a-network/the-lift/Lift.lean) | a model linear in its weights is a flat plane seen through a lift: a point is on the squiggly line exactly when its lift is on the plane; the slope is at most the size of the weights times the stretch of the lift; weights moved along the lifted data predict through the kernel alone ([note](book/connection-to-the-shape-of-a-network/kernel-trick/README.md)) |
+| [`FourierLift`](book/connection-to-the-shape-of-a-network/the-lift/FourierLift.lean) | winding the input round a circle at frequency `w` stretches distances by at most `w`, so a wave is no steeper than its weights times its frequency; the kernel is `cos(w(x − x′))`, which sees only the gap, so shifting data and question together changes no answer ([note](book/connection-to-the-shape-of-a-network/fourier-lift/README.md)) |
+| [`RadialBasis`](book/connection-to-the-shape-of-a-network/the-lift/RadialBasis.lean) | a Gaussian bump of width `σ` is the unit bump squeezed by `1 / σ`, so it has slope at most `1 / σ`; a network of bumps is no steeper than its heights over its width, is a flat model on the lift by bumps, and fits any labels once the bumps hardly overlap |
+| [`Positions`](book/connection-to-the-shape-of-a-network/the-lift/Positions.lean) | position embeddings: the overlap of two sinusoidal position signals is a sum of cosines of their gap; with rotary positions the score depends on the positions only through the gap and no length changes; a relative bias survives a shift of the sequence; a learned table ties no two positions together |
+| [`RandomFourier`](book/connection-to-the-shape-of-a-network/the-lift/RandomFourier.lean) | random Fourier features: the kernel of the Fourier lift, averaged over frequencies drawn from a bell curve of variance `v`, is the Gaussian bump `exp(−v gap² / 2)`, so the Fourier lift and the radial basis kernel are one thing on average |
+| [`Initialisation`](book/the-squiggly-line-theorem/the-blind-loss/Initialisation.lean) | standard initialisation, one hidden layer: with outer weights independent of each other and of the first layer, of mean zero and mean square `c / width`, the mean output is zero and the mean squared output is `c` times the mean square of one hidden unit, so the expected squared error at the start is the same at every width; no Gaussian weights and no ReLU needed |
 
-**Connections to other problems.** Proofs in
-[`lean/SquigglyLine/Connections/`](lean/SquigglyLine/Connections), notes in
-[`book/notes/connections/`](book/notes/connections). Each is a small fact shared with a
+**Connections to other problems.** Proofs and pages in
+the `connection-to-...` folders of [`book/`](book). Each is a small fact shared with a
 famous open problem. None is a step towards solving one.
 
 | File | What it proves |
 |---|---|
-| [`PrimeWaves`](lean/SquigglyLine/Connections/PrimeWaves.lean) | on a vertical line the zeta function is a sum of waves, one of frequency `log p` for each prime; the waves of two different primes have no common period, so they reach every pair of phases, and their sum takes every label inside its band; it does so within a fixed distance of every height (`COVERS_WITHIN`), so any target in a narrower band is fitted exactly after a bounded warp of the input, and both bounds of the squiggly line theorem hold for it ([note](book/notes/connections/riemann-hypothesis.md)) |
-| [`ParityZigzag`](lean/SquigglyLine/Connections/ParityZigzag.lean) | parity is a zigzag: flipping any bit flips it; `L` tent layers compute the parity of `2^L` bits from their count, and one hidden layer needs at least a unit for every bit, less one. Among all functions of bits, half change at any given flip. Some lower bounds for weak circuits have a similar shape, and the natural proofs barrier says that, if pseudorandom functions exist, counting of this kind cannot separate P from NP ([note](book/notes/connections/p-versus-np.md)) |
+| [`PrimeWaves`](book/connection-to-famous-problems/the-waves-of-the-primes/PrimeWaves.lean) | on a vertical line the zeta function is a sum of waves, one of frequency `log p` for each prime; the waves of two different primes have no common period, so they reach every pair of phases, and their sum takes every label inside its band; it does so within a fixed distance of every height (`COVERS_WITHIN`), so any target in a narrower band is fitted exactly after a bounded warp of the input, and both bounds of the squiggly line theorem hold for it ([note](book/connection-to-famous-problems/riemann-hypothesis/README.md)) |
+| [`ParityZigzag`](book/connection-to-famous-problems/parity-is-a-zigzag/ParityZigzag.lean) | parity is a zigzag: flipping any bit flips it; `L` tent layers compute the parity of `2^L` bits from their count, and one hidden layer needs at least a unit for every bit, less one. Among all functions of bits, half change at any given flip. Some lower bounds for weak circuits have a similar shape, and the natural proofs barrier says that, if pseudorandom functions exist, counting of this kind cannot separate P from NP ([note](book/connection-to-famous-problems/parity-is-a-zigzag/README.md)) |
 
 **Not formalised:** the constant `0.2974` for sines, the length bound
 `V / (4·l)`, the rate at which travel falls with parameter count, that the
@@ -619,13 +616,13 @@ random weights.
 To build (the first build downloads Mathlib):
 
 ```bash
-cd lean
+cd book
 lake exe cache get
 lake build
 ```
 
 `lake build` passes with Lean 4.36.0-rc1 and the Mathlib commit pinned in
-[`lean/lake-manifest.json`](lean/lake-manifest.json).
+[`book/lake-manifest.json`](book/lake-manifest.json).
 
 ## A network made of polarizers
 
@@ -643,15 +640,15 @@ speed of light and with no power spent on the plates.
 **What is proved here.** Only the arithmetic, not the hardware.
 
 - A plate is a projection, and Malus's law follows (`malus_law` in
-  [`ThreePolarizers`](lean/SquigglyLine/Networks/ThreePolarizers.lean)). In the plane,
+  [`ThreePolarizers`](book/fundamentals-batches-small-steps-and-budgets/small-steps/ThreePolarizers.lean)). In the plane,
   ReLU is also a projection, onto a quadrant where the plate's is onto a line
-  (`relu_is_a_projection_onto_the_quadrant` in [`Polarizer`](lean/SquigglyLine/Networks/Polarizer.lean)).
+  (`relu_is_a_projection_onto_the_quadrant` in [`Polarizer`](book/connection-to-the-wind-tunnel/wind-tunnel-and-polarizers/Polarizer.lean)).
 - Depth is affordable. A quarter turn spread over `N` plates loses at most
   `π² / (8N)` of the light (`quarter_turn_arrives`), and any turn `φ` loses at
   most `φ² / (2N)` once each step is small (`any_turn_in_enough_plates_keeps_almost_everything`).
 - The two tricks of deep networks have optical parts. A skip connection is a
   beam that goes around the plate and rejoins. A normalisation is an amplifier
-  after it ([`SkipAndNorm`](lean/SquigglyLine/Supporting/NetworkShape/SkipAndNorm.lean)).
+  after it ([`SkipAndNorm`](book/fundamentals-signals-through-depth/signals-through-depth/SkipAndNorm.lean)).
 
 **What is missing.** The nonlinearity. A stack of polarizers is one linear
 map, however many plates it has, so on its own it is a network with no
@@ -678,15 +675,15 @@ light travel to a screen with ten marks. In a simulation, three such plates
 read handwritten digits with 97.5% accuracy on the MNIST test set, the same
 as three lossless phase plates, on about a tenth of the light. One point of
 such a plate is proved in
-[`TrainedPlate`](lean/SquigglyLine/Networks/TrainedPlate.lean), and what a
+[`TrainedPlate`](book/connection-to-exotic-hardware-light-and-rubber/polarizer-classifier/TrainedPlate.lean), and what a
 gap can and cannot do in
-[`TravellingLight`](lean/SquigglyLine/Networks/TravellingLight.lean); the rest is
-in [`book/notes/networks/polarizer-classifier.md`](book/notes/networks/polarizer-classifier.md).
+[`TravellingLight`](book/connection-to-exotic-hardware-light-and-rubber/polarizers/TravellingLight.lean); the rest is
+in [`book/connection-to-exotic-hardware-light-and-rubber/polarizer-classifier/README.md`](book/connection-to-exotic-hardware-light-and-rubber/polarizer-classifier/README.md).
 Nothing is built.
 
-More in [`book/notes/networks/wind-tunnel-and-polarizers.md`](book/notes/networks/wind-tunnel-and-polarizers.md)
-and [`book/notes/networks/three-polarizers.md`](book/notes/networks/three-polarizers.md). The open question
-is item 18 of [`book/notes/wishlist.md`](book/notes/wishlist.md#open-problems): what can a
+More in [`book/connection-to-the-wind-tunnel/wind-tunnel-and-polarizers/README.md`](book/connection-to-the-wind-tunnel/wind-tunnel-and-polarizers/README.md)
+and [`book/connection-to-exotic-hardware-light-and-rubber/polarizers/README.md`](book/connection-to-exotic-hardware-light-and-rubber/polarizers/README.md). The open question
+is item 18 of [`book/what-is-not-here/wishlist/README.md`](book/what-is-not-here/wishlist/README.md#open-problems): what can a
 network whose activation is a polarizer compute?
 
 ## 8. Supporting material
@@ -700,11 +697,11 @@ simplified model, with a plain-language note and a Lean proof, and each
 note says what it does **not** show.
 
 The full list is in
-[`book/notes/supporting-proofs.md`](book/notes/supporting-proofs.md), topic by topic
+[`book/what-is-not-here/supporting-proofs/README.md`](book/what-is-not-here/supporting-proofs/README.md), topic by topic
 and paper by paper.
 
 What the proofs have in common, read across all of them, is in
-[`book/notes/insights.md`](book/notes/insights.md): one factor applied again and again,
+[`book/a-map/insights/README.md`](book/a-map/insights/README.md): one factor applied again and again,
 three ways to combine slope, and one dial behind frequency, width, stride
 and temperature.
 
@@ -722,8 +719,8 @@ python readme_figures.py         # redraws the figures on this page, ~2 min
 cd ..
 
 # the experiments that moved into notebooks (experiments/scripts_moved/):
-jupyter nbconvert --to notebook --execute --inplace experiments/scripts_moved/fourier_params.ipynb       # what adding parameters changes, ~1 min
-jupyter nbconvert --to notebook --execute --inplace experiments/scripts_moved/double_descent.ipynb       # test error and travel against model size, ~1 min
+jupyter nbconvert --to notebook --execute --inplace book/connection-to-the-wind-tunnel/wind-tunnel-and-polarizers/fourier_params.ipynb       # what adding parameters changes, ~1 min
+jupyter nbconvert --to notebook --execute --inplace book/connection-to-the-wind-tunnel/relu-tent-families/double_descent.ipynb       # test error and travel against model size, ~1 min
 jupyter nbconvert --to notebook --execute --inplace experiments/scripts_moved/random_relu_length.ipynb   # arc length of random ReLU curves
 ```
 
@@ -732,23 +729,20 @@ jupyter nbconvert --to notebook --execute --inplace experiments/scripts_moved/ra
 | Path | Contents |
 |---|---|
 | `book/` | the book: a guided tour of the proofs, chapter by chapter, with the scripts that build its PDF |
-| `lean/SquigglyLine/Theorem/` | the proof of the theorem |
-| `lean/SquigglyLine/Tests/` | checks that each restyled statement says what its original said |
+| `book/the-squiggly-line-theorem/` | the first part of the book: the proof of the theorem, with its figures and notebooks |
+| `book/lean-tests/` | checks that each restyled statement says what its original said |
 | `lean/STYLE.md` | how every statement is written |
-| `lean/SquigglyLine/Style.lean` | the proof step `unfold_named_pieces`, and the names `RealFunction` and `PI` |
+| `book/reading-the-proofs/reading-a-proof/Style.lean` | the proof step `unfold_named_pieces`, and the names `RealFunction` and `PI` |
 | `lean/tools/StatementFingerprint.lean` | the check that a restyle changed no statement |
 | `lean/RENAMES.txt` | old and new names of the definitions |
-| `lean/SquigglyLine/Networks/` | the proofs for networks and parameter space |
-| `lean/SquigglyLine/Supporting/` | the proofs of the supporting material, in `Training/`, `NewInputs/` and `NetworkShape/` |
+| `book/lakefile.lean` | the Lean project: each folder of a page of the book holds the proofs, figures and notebooks of the page |
 | `book/rules-of-thumb/` | a checklist for a training run, its formulas, a page with sliders, and an index from each page of the book to its rules |
 | `.claude/skills/training-rules-of-thumb/` | the same checklist as a Claude skill, with a calculator |
 | `paper/` | a NeurIPS-format draft of the paper |
-| `book/notes/RESOLUTION.md` | the findings in full |
-| `book/notes/theorem/` | the theorem in plain words |
-| `book/notes/networks/` | the pictures used for networks; parameter space, travel and double descent |
-| `book/notes/supporting/` | the notes for the supporting material, in `training/`, `new-inputs/` and `network-shape/` |
-| `book/notes/wishlist.md` | what this repository leaves open, each item marked open, known but not formalised, or measured |
-| `book/notes/EXPERIMENT_LOG.md`, `book/notes/literature-survey.md` | a re-run of every script with raw output; related work |
+| `book/details-folds/RESOLUTION/README.md` | the findings in full |
+| `book/<part>/<page>/README.md` | a page of the book; its figures, notebooks and Lean files are in the same folder |
+| `book/what-is-not-here/wishlist/README.md` | what this repository leaves open, each item marked open, known but not formalised, or measured |
+| `book/details-folds/EXPERIMENT_LOG/README.md`, `book/what-is-not-here/literature-survey/README.md` | a re-run of every script with raw output; related work |
 | `scripts/curves.py` | shared sine-curve geometry, with an exact point-to-curve distance |
 | `scripts/` (experiments) | the scripts listed above |
 | `scripts/` (other) | the first exploratory code, kept as a record |
@@ -763,7 +757,7 @@ each one.
 
 1. **The "distance" was a neuron count.** `utils.measure_coverage` compared the
    label with the number of active neurons, about half the width.
-2. **The scaling law was the output fading.** `experiments/scripts_moved/relu_chain.ipynb` measured
+2. **The scaling law was the output fading.** `book/details-folds/RESOLUTION/relu_chain.ipynb` measured
    `‖net(x) − x‖`. Under Xavier initialisation the output shrinks as the width
    grows, so the value converged to `‖x‖`, the score of a network that returns
    nothing.
@@ -777,12 +771,12 @@ Two later corrections were numerical. A fixed sampling grid overestimated
 distances for steep curves (fixed 19 Sep 2026). The replacement still chose
 the wrong stroke of the curve once the strokes were closer together than the
 sample spacing, which overestimated one control by 11% at frequency 1000
-(fixed 11 Nov 2026). Both are described in `book/notes/RESOLUTION.md` §2.
+(fixed 11 Nov 2026). Both are described in `book/details-folds/RESOLUTION/README.md` §2.
 
 ## Open questions
 
 The full list, with a status for each, is in
-[`book/notes/wishlist.md`](book/notes/wishlist.md#open-problems). The main ones:
+[`book/what-is-not-here/wishlist/README.md`](book/what-is-not-here/wishlist/README.md#open-problems). The main ones:
 
 - How does the oscillation scale of a network with random weights depend on
   width, depth and weight scale? This is what the "parameters" claim reduces
@@ -800,11 +794,11 @@ rules it held for experiments are now in [`CLAUDE.md`](CLAUDE.md).
 
 The aim is to say all of deep learning in the terms of the squiggly line
 (slope, nearness, travel, the kernel and the lift, folds, and averages) with
-every step machine-checked. [`book/notes/wishlist.md`](book/notes/wishlist.md) lists
+every step machine-checked. [`book/what-is-not-here/wishlist/README.md`](book/what-is-not-here/wishlist/README.md) lists
 the well-known papers that are not proved yet under whichever of those they
 connect through, says each in those terms, and marks it next or out of
 reach, with what is in the way. What is proved is in
-[`book/notes/supporting-proofs.md`](book/notes/supporting-proofs.md).
+[`book/what-is-not-here/supporting-proofs/README.md`](book/what-is-not-here/supporting-proofs/README.md).
 
 ## Citing
 
@@ -837,7 +831,7 @@ With human authors only:
 ```
 
 Both entries are in [`book/CITATION.bib`](book/CITATION.bib), and
-[the book's page on citing](book/how-to-cite.md) says who wrote what. GitHub's
+[the book's page on citing](book/front-and-back-matter/how-to-cite/README.md) says who wrote what. GitHub's
 "Cite this repository" button gives the second entry in other formats (from
 [`CITATION.cff`](CITATION.cff)).
 
@@ -850,4 +844,4 @@ contributors.
 The code (Lean, notebooks, scripts) is MIT. See [`LICENSE`](LICENSE).
 
 The book in [`book/`](book/), as Markdown, website and PDF, is in the public domain under
-[CC0 1.0](book/license.md).
+[CC0 1.0](book/front-and-back-matter/license/README.md).

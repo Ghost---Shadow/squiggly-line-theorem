@@ -36,11 +36,13 @@ import pathlib
 import re
 import sys
 
+from chapters import CHAPTERS, NUMBER_OF
+
 BOOK = pathlib.Path(__file__).resolve().parent.parent
 ROOT = BOOK.parent
 
-LEAN_PATH = re.compile(r"(?:\.\./)*(lean/SquigglyLine/[^\s)`\]\"'<>]*\.lean)")
-EXPERIMENT_PATH = re.compile(r"(?:\.\./)*(experiments/[^\s)`\]\"'<>]*\.(?:ipynb|py))\b")
+LEAN_PATH = re.compile(r"\]\(([^)\s#]+\.lean)\)")
+EXPERIMENT_PATH = re.compile(r"\]\(([^)\s#]+\.(?:ipynb|py))\)")
 IMAGE = re.compile(r"!\[((?:[^\]\\]|\\.)*)\]\(([^)\s]+)[^)]*\)")
 DIAGRAM_WORD = re.compile(r"diagram|schematic", re.I)
 DRAWN = re.compile(r"drawn|script|from (?:its|the|their) numbers|\.py\b", re.I)
@@ -65,31 +67,35 @@ def is_diagram(alt, caption):
     return bool(DIAGRAM_WORD.search(alt)) and bool(DRAWN.search(alt + " " + caption))
 
 
-def existing(pattern, text):
+def key(chapter):
+    return chapter.relative_to(BOOK).as_posix()
+
+
+def existing(pattern, text, folder):
     """Return (found, missing): the distinct paths matched, split by whether the file exists."""
     paths = sorted({path for path in pattern.findall(text) if not re.search(r"[*?\[{]", path)})  # not a glob
-    return ([p for p in paths if (ROOT / p).exists()], [p for p in paths if not (ROOT / p).exists()])
+    return ([p for p in paths if (folder / p).exists()], [p for p in paths if not (folder / p).exists()])
 
 
 def check_chapter(chapter):
     """Return (problems, diagram_warnings) for one chapter file; each is a list of (kind, detail)."""
-    number = int(chapter.name[:2])
+    number = NUMBER_OF[key(chapter)]
     text = chapter.read_text(encoding="utf-8")
     problems, diagram = [], []
     if number == 0:
         return problems, diagram
     measured = number != 2
 
-    lean_found, lean_missing = existing(LEAN_PATH, text)
+    lean_found, lean_missing = existing(LEAN_PATH, text, chapter.parent)
     if not lean_found and not re.search(r"```lean\n", text):
-        problems.append(("no Lean reference", "a ```lean block or a path lean/SquigglyLine/...lean"))
+        problems.append(("no Lean reference", "a ```lean block or a link to a .lean file in the page folder"))
     for path in lean_missing:
         problems.append(("Lean path does not exist", path))
 
     if measured:
-        experiment_found, experiment_missing = existing(EXPERIMENT_PATH, text)
+        experiment_found, experiment_missing = existing(EXPERIMENT_PATH, text, chapter.parent)
         if not experiment_found:
-            problems.append(("no experiment reference", "a link or path experiments/....ipynb or .py to an existing file"))
+            problems.append(("no experiment reference", "a link to a notebook (.ipynb) or script (.py) that exists"))
         for path in experiment_missing:
             problems.append(("experiment path does not exist", path))
 
@@ -110,20 +116,20 @@ def run(chapters, require_diagrams=False):
     """Print the findings for the chapter files given and return the number of problems."""
     total, without_diagram, checked = 0, 0, 0
     for chapter in chapters:
-        if not re.match(r"\d\d-", chapter.name):
+        if key(chapter) not in NUMBER_OF:
             continue
-        checked += chapter.name[:2] != "00"
+        checked += NUMBER_OF[key(chapter)] != 0
         problems, diagram = check_chapter(chapter)
         total += len(problems)
         for kind, detail in problems:
-            print(f"PROBLEM  {chapter.name}: standard: {kind}: {detail}")
+            print(f"PROBLEM  {key(chapter)}: standard: {kind}: {detail}")
         for kind, detail in diagram:
             without_diagram += 1
             if require_diagrams:
                 total += 1
-                print(f"PROBLEM  {chapter.name}: standard: {kind}: {detail}")
+                print(f"PROBLEM  {key(chapter)}: standard: {kind}: {detail}")
             else:
-                print(f"warning  {chapter.name}: {kind} (a problem with --require-diagrams)")
+                print(f"warning  {key(chapter)}: {kind} (a problem with --require-diagrams)")
     print(f"{without_diagram} chapters without a diagram (of {checked} checked)")
     return total
 
@@ -133,8 +139,8 @@ def main():
     args = sys.argv[1:]
     wanted = {number.zfill(2) for number in args if not number.startswith("--")}
     chapters = [
-        chapter for chapter in sorted(BOOK.glob("*.md"))
-        if re.match(r"\d\d-", chapter.name) and (not wanted or chapter.name[:2] in wanted)
+        BOOK / name for number, name in CHAPTERS
+        if not wanted or str(number).zfill(2) in wanted
     ]
     total = run(chapters, "--require-diagrams" in args)
     print("problems:", total)
