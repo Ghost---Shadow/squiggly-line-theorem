@@ -15,6 +15,12 @@ Theorems:
 * `tent_loop_zigzags_on_the_grid` and
   `tent_loop_outgrows_any_squiggles_per_parameter`: the folding loop makes
   `2 ^ loop_count` squiggles with a parameter count that does not grow.
+* `retained_tent_loops_fit_the_parabola_within_one_over_four_to_the_loops_plus_one`:
+  keeping every loop's output, with weights one over the square of the
+  frequency, gives the parabola (Yarotsky 2017).
+* `readout_of_retained_tent_loops_misses_a_target_by_half_its_mirror_gap`: the
+  retained outputs are not a full series of waves.
+* `scaling_the_retained_outputs_does_not_change_what_a_readout_can_reach`.
 * `each_loop_multiplies_the_distance_to_the_answer_by_the_shrink_factor`: a
   shrinking loop gets `shrink_factor` times closer to its answer per loop.
 * `last_step_bounds_the_distance_to_the_answer`: a stopping rule, the distance
@@ -26,6 +32,7 @@ Theorems:
   two states apart, mixed with the input, is a shrinking step.
 -/
 import Mathlib.Analysis.Normed.Module.Basic
+import SquigglyLine.Networks.Bridge
 import SquigglyLine.Networks.Depth
 import SquigglyLine.Networks.MarkovChains
 
@@ -136,6 +143,225 @@ theorem tent_loop_outgrows_any_squiggles_per_parameter
   ⟨squiggles_per_parameter * parameter_count, Nat.lt_two_pow_self⟩
 
 end FoldingLoop
+
+/-! ### Keeping every loop's output
+
+The folding loop above reads only its last output. Here a readout takes a
+weighted sum of the outputs after every loop. With the weights
+`1 / 4 ^ loop` (one over the square of the loop's frequency) that sum is the
+parabola `x (1 - x)` up to `1 / 4 ^ (loop_count + 1)`: the construction of
+Yarotsky (2017). The readout is never a full series of waves: every loop's
+output is the same at `x` and at `1 - x`, so the sum is too. -/
+
+section RetainedLoops
+
+/-- The readout of a tent loop that keeps every loop's output: a weighted sum
+of the outputs after loops 1 to `loop_count`. `weights loop` multiplies the
+output after `loop + 1` loops.
+Python: `sum(weights[loop] * run_loop(tent, loop + 1)(x) for loop in range(loop_count))`. -/
+noncomputable def READ_RETAINED_TENT_LOOPS
+    (weights : ℕ → ℝ) (loop_count : ℕ) (input : ℝ) : ℝ :=
+  ∑ loop ∈ Finset.range loop_count, weights loop * RUN_LOOP APPLY_TENT (loop + 1) input
+
+/-- **The parabola is a quarter of the tent plus a quarter of the parabola of
+the tent.** One fold of `x (1 - x)`: the same parabola comes back at a quarter
+of the height, on top of a quarter of the tent. -/
+theorem parabola_is_a_quarter_of_the_tent_plus_a_quarter_of_the_parabola_of_the_tent
+    {input : ℝ}
+    (input_is_not_negative : 0 ≤ input) :
+    let folded := APPLY_TENT input
+    input * (1 - input) = folded / 4 + folded * (1 - folded) / 4 := by
+  unfold_named_pieces
+  by_cases left_of_the_fold : input ≤ 1 / 2
+  · have tent_value : APPLY_TENT input = 2 * input :=
+      tent_rises_left_of_the_fold input_is_not_negative left_of_the_fold
+    rw [tent_value]
+    ring
+  · have tent_value : APPLY_TENT input = 2 - 2 * input :=
+      tent_falls_right_of_the_fold (le_of_lt (not_le.mp left_of_the_fold))
+    rw [tent_value]
+    ring
+
+/-- **The retained loops, with weights one over four to the loop, leave the
+parabola of the last output.** What the sum of the first `loop_count` outputs
+misses of `x (1 - x)` is the same parabola of the last output, at
+`1 / 4 ^ loop_count` of the height. -/
+theorem retained_tent_loops_with_weights_one_over_four_to_the_loop_leave_the_parabola_of_the_last_output
+    {input : ℝ}
+    (input_is_not_negative : 0 ≤ input)
+    (input_is_at_most_one : input ≤ 1)
+    (loop_count : ℕ) :
+    let weights : ℕ → ℝ := fun loop => 1 / 4 ^ (loop + 1)  -- one over the square of the frequency 2 ^ (loop + 1)
+    let readout := READ_RETAINED_TENT_LOOPS weights loop_count input
+    let last_output := RUN_LOOP APPLY_TENT loop_count input
+    input * (1 - input) = readout + last_output * (1 - last_output) / 4 ^ loop_count := by
+  unfold_named_pieces
+  unfold READ_RETAINED_TENT_LOOPS RUN_LOOP
+  induction loop_count with
+  | zero => simp
+  | succ earlier_count earlier_claim =>
+    have last_output_is_in_the_unit_interval :=
+      tent_layers_keep_the_unit_interval input_is_not_negative input_is_at_most_one earlier_count
+    have one_more_fold :=
+      parabola_is_a_quarter_of_the_tent_plus_a_quarter_of_the_parabola_of_the_tent
+        last_output_is_in_the_unit_interval.1
+    have next_output :
+        APPLY_TENT^[earlier_count + 1] input = APPLY_TENT (APPLY_TENT^[earlier_count] input) :=
+      Function.iterate_succ_apply' APPLY_TENT earlier_count input
+    rw [Finset.sum_range_succ, earlier_claim, one_more_fold, next_output]
+    have four_power_is_not_zero : (4 : ℝ) ^ earlier_count ≠ 0 := by positivity
+    field_simp
+    ring
+
+/-- **The retained tent loops fit the parabola within one over four to the
+loops plus one.** The readout has fixed weights, `1 / 4 ^ loop`, and no trained
+number beyond the six of the tent layer. It never overshoots the parabola, and
+each extra loop divides the miss by 4. -/
+theorem retained_tent_loops_fit_the_parabola_within_one_over_four_to_the_loops_plus_one
+    {input : ℝ}
+    (input_is_not_negative : 0 ≤ input)
+    (input_is_at_most_one : input ≤ 1)
+    (loop_count : ℕ) :
+    let weights : ℕ → ℝ := fun loop => 1 / 4 ^ (loop + 1)  -- one over the square of the frequency 2 ^ (loop + 1)
+    let readout := READ_RETAINED_TENT_LOOPS weights loop_count input
+    let miss := input * (1 - input) - readout
+    0 ≤ miss ∧ miss ≤ 1 / 4 ^ (loop_count + 1) := by
+  unfold_named_pieces
+  have what_is_left :=
+    retained_tent_loops_with_weights_one_over_four_to_the_loop_leave_the_parabola_of_the_last_output
+      input_is_not_negative input_is_at_most_one loop_count
+  have last_output_is_in_the_unit_interval :=
+    tent_layers_keep_the_unit_interval input_is_not_negative input_is_at_most_one loop_count
+  simp only [RUN_LOOP] at what_is_left
+  set last_output := APPLY_TENT^[loop_count] input with last_output_name
+  have four_power_is_positive : (0 : ℝ) < 4 ^ loop_count := by positivity
+  have parabola_is_not_negative : 0 ≤ last_output * (1 - last_output) :=
+    mul_nonneg last_output_is_in_the_unit_interval.1
+      (by linarith [last_output_is_in_the_unit_interval.2])
+  have parabola_is_at_most_a_quarter : last_output * (1 - last_output) ≤ 1 / 4 := by
+    nlinarith [sq_nonneg (last_output - 1 / 2)]
+  have miss_is_the_rest :
+      input * (1 - input)
+          - READ_RETAINED_TENT_LOOPS (fun loop => 1 / 4 ^ (loop + 1)) loop_count input
+        = last_output * (1 - last_output) / 4 ^ loop_count := by
+    linarith
+  rw [miss_is_the_rest]
+  constructor
+  · exact div_nonneg parabola_is_not_negative four_power_is_positive.le
+  · rw [div_le_div_iff₀ four_power_is_positive (by positivity), pow_succ]
+    nlinarith
+
+/-- The tent gives the same output at `x` and at `1 - x`. -/
+theorem tent_is_the_same_at_mirrored_inputs
+    {input : ℝ}
+    (input_is_not_negative : 0 ≤ input)
+    (input_is_at_most_one : input ≤ 1) :
+    APPLY_TENT (1 - input) = APPLY_TENT input := by
+  by_cases left_of_the_fold : input ≤ 1 / 2
+  · have here : APPLY_TENT input = 2 * input :=
+      tent_rises_left_of_the_fold input_is_not_negative left_of_the_fold
+    have mirrored : APPLY_TENT (1 - input) = 2 - 2 * (1 - input) :=
+      tent_falls_right_of_the_fold (by linarith)
+    rw [here, mirrored]
+    ring
+  · have here : APPLY_TENT input = 2 - 2 * input :=
+      tent_falls_right_of_the_fold (le_of_lt (not_le.mp left_of_the_fold))
+    have mirrored : APPLY_TENT (1 - input) = 2 * (1 - input) :=
+      tent_rises_left_of_the_fold (by linarith) (by linarith [not_le.mp left_of_the_fold])
+    rw [here, mirrored]
+    ring
+
+/-- After one loop or more, the tent loop gives the same output at `x` and at
+`1 - x`: the first fold has already put the two inputs in the same place. -/
+theorem every_tent_loop_output_is_the_same_at_mirrored_inputs
+    {input : ℝ}
+    (input_is_not_negative : 0 ≤ input)
+    (input_is_at_most_one : input ≤ 1)
+    (loops_after_the_first : ℕ) :
+    RUN_LOOP APPLY_TENT (loops_after_the_first + 1) (1 - input)
+      = RUN_LOOP APPLY_TENT (loops_after_the_first + 1) input := by
+  unfold RUN_LOOP
+  rw [Function.iterate_succ_apply, Function.iterate_succ_apply,
+    tent_is_the_same_at_mirrored_inputs input_is_not_negative input_is_at_most_one]
+
+/-- Whatever the weights, the readout of the retained tent loops is the same
+at `x` and at `1 - x`. -/
+theorem readout_of_retained_tent_loops_is_the_same_at_mirrored_inputs
+    (weights : ℕ → ℝ)
+    (loop_count : ℕ)
+    {input : ℝ}
+    (input_is_not_negative : 0 ≤ input)
+    (input_is_at_most_one : input ≤ 1) :
+    READ_RETAINED_TENT_LOOPS weights loop_count (1 - input)
+      = READ_RETAINED_TENT_LOOPS weights loop_count input := by
+  unfold READ_RETAINED_TENT_LOOPS
+  refine Finset.sum_congr rfl fun loop _ => ?_
+  rw [every_tent_loop_output_is_the_same_at_mirrored_inputs input_is_not_negative
+    input_is_at_most_one loop]
+
+/-- **The retained tent loops are not a full series of waves: they miss a
+target by half its mirror gap.** Whatever the weights and the offset, at `x` or
+at `1 - x` the readout is off by at least half of how much the target differs
+between the two. -/
+theorem readout_of_retained_tent_loops_misses_a_target_by_half_its_mirror_gap
+    (target : ℝ → ℝ)
+    (weights : ℕ → ℝ)
+    (offset : ℝ)
+    (loop_count : ℕ)
+    {input : ℝ}
+    (input_is_not_negative : 0 ≤ input)
+    (input_is_at_most_one : input ≤ 1) :
+    let readout : ℝ → ℝ := fun at_input =>
+      offset + READ_RETAINED_TENT_LOOPS weights loop_count at_input
+    let mirror_gap := |target input - target (1 - input)|
+    let miss_here := |readout input - target input|
+    let miss_at_the_mirror := |readout (1 - input) - target (1 - input)|
+    mirror_gap / 2 ≤ max miss_here miss_at_the_mirror := by
+  unfold_named_pieces
+  show |target input - target (1 - input)| / 2
+    ≤ max |offset + READ_RETAINED_TENT_LOOPS weights loop_count input - target input|
+        |offset + READ_RETAINED_TENT_LOOPS weights loop_count (1 - input) - target (1 - input)|
+  rw [readout_of_retained_tent_loops_is_the_same_at_mirrored_inputs weights loop_count
+    input_is_not_negative input_is_at_most_one]
+  generalize offset + READ_RETAINED_TENT_LOOPS weights loop_count input = readout_value
+  have gap_splits :
+      |target input - target (1 - input)|
+        ≤ |readout_value - target input| + |readout_value - target (1 - input)| := by
+    calc |target input - target (1 - input)|
+        = |(readout_value - target (1 - input)) - (readout_value - target input)| := by
+          congr 1
+          ring
+      _ ≤ |readout_value - target (1 - input)| + |readout_value - target input| :=
+          abs_sub _ _
+      _ = _ := add_comm _ _
+  have first_is_at_most := le_max_left |readout_value - target input|
+    |readout_value - target (1 - input)|
+  have second_is_at_most := le_max_right |readout_value - target input|
+    |readout_value - target (1 - input)|
+  linarith
+
+/-- **Scaling the retained outputs does not change what a readout can reach.**
+Multiply the output of each loop by a number that is not zero. Every readout of
+the plain outputs is a readout of the scaled ones, with each weight divided by
+that loop's scale. So a scale such as one over the frequency changes nothing
+for a fit that is free to choose its weights; it matters only when the size of
+the weights is penalised. -/
+theorem scaling_the_retained_outputs_does_not_change_what_a_readout_can_reach
+    (weights scales : ℕ → ℝ)
+    (no_scale_is_zero : ∀ loop, scales loop ≠ 0)
+    (loop_count : ℕ)
+    (input : ℝ) :
+    let rescaled_weights : ℕ → ℝ := fun loop => weights loop / scales loop
+    ∑ loop ∈ Finset.range loop_count,
+        rescaled_weights loop * (scales loop * RUN_LOOP APPLY_TENT (loop + 1) input)
+      = READ_RETAINED_TENT_LOOPS weights loop_count input := by
+  unfold_named_pieces
+  unfold READ_RETAINED_TENT_LOOPS
+  refine Finset.sum_congr rfl fun loop _ => ?_
+  have scale_is_not_zero := no_scale_is_zero loop
+  field_simp
+
+end RetainedLoops
 
 /-! ### The shrinking loop: more loops at test time, a closer answer -/
 

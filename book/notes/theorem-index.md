@@ -3,7 +3,7 @@
 This page is written by `python scripts/find_theorem.py index --write`. Do not edit it by
 hand. `python scripts/find_theorem.py index --check` fails when it is out of date.
 
-It lists 1014 theorems and 316 definitions of the Lean library.
+It lists 1022 theorems and 317 definitions of the Lean library.
 
 ## How to look something up
 
@@ -304,6 +304,7 @@ its doc comment says first, and the file (under `lean/SquigglyLine/`).
 - `RandomMask`: A random multiplier for each feature: `mask feature outcome` is what ... `Supporting/Training/Dropout.lean`
 - `RandomSignal`: A signal whose size depends on a random outcome. `Supporting/NetworkShape/Gain.lean`
 - `RandomVector`: A random vector: for each outcome, one number per coordinate. `Supporting/NewInputs/OnAverage.lean`
+- `READ_RETAINED_TENT_LOOPS`: The readout of a tent loop that keeps every loop's output: a weighted ... `Connections/LoopedNetworks.lean`
 - `RealFunction`: A function from real numbers to real numbers. `Style.lean`
 - `REMEMBERS_A_FRACTION`: The gap after `step_count` steps is at least `threshold` times the ... `Connections/LongContextState.lean`
 - `RENORMALIZE`: An amplifier that brings the light back to full strength. `Supporting/NetworkShape/SkipAndNorm.lean`
@@ -967,6 +968,14 @@ write the name.
 - `a_stack_is_a_loop_with_a_step_counter`: A stack is a loop with a step counter.
 - `tent_loop_zigzags_on_the_grid`: The tent in a loop.
 - `tent_loop_outgrows_any_squiggles_per_parameter`: No fixed number of squiggles per parameter holds a loop.
+- `parabola_is_a_quarter_of_the_tent_plus_a_quarter_of_the_parabola_of_the_tent`: The parabola is a quarter of the tent plus a quarter of the parabola of the tent.
+- `retained_tent_loops_with_weights_one_over_four_to_the_loop_leave_the_parabola_of_the_last_output`: The retained loops, with weights one over four to the loop, leave the parabola of the last output.
+- `retained_tent_loops_fit_the_parabola_within_one_over_four_to_the_loops_plus_one`: The retained tent loops fit the parabola within one over four to the loops plus one.
+- `tent_is_the_same_at_mirrored_inputs`: The tent gives the same output at `x` and at `1 - x`.
+- `every_tent_loop_output_is_the_same_at_mirrored_inputs`: After one loop or more, the tent loop gives the same output at `x` and at `1 - x`: the first fold ...
+- `readout_of_retained_tent_loops_is_the_same_at_mirrored_inputs`: Whatever the weights, the readout of the retained tent loops is the same at `x` and at `1 - x`.
+- `readout_of_retained_tent_loops_misses_a_target_by_half_its_mirror_gap`: The retained tent loops are not a full series of waves: they miss a target by half its mirror gap.
+- `scaling_the_retained_outputs_does_not_change_what_a_readout_can_reach`: Scaling the retained outputs does not change what a readout can reach.
 - `each_loop_multiplies_the_distance_to_the_answer_by_the_shrink_factor`: Each loop multiplies the distance to the answer by the shrink factor.
 - `last_step_bounds_the_distance_to_the_answer`: A stopping rule.
 - `looped_answer_slope_is_at_most_input_slope_over_one_minus_shrink_factor`: The looped answer has a slope limit that the loop count does not enter.
