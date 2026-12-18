@@ -35,6 +35,10 @@ Theorems:
 * `student_of_a_teacher_that_fits_every_label_is_trained_on_the_noisy_labels`,
   `student_with_the_teachers_features_copies_the_teacher_at_the_training_inputs`,
   `student_fit_never_holds_more_than_it_was_handed`: distillation.
+* `sample_helps_exactly_when_more_than_half_its_move_lands_on_what_was_missing`,
+  `sample_helps_exactly_when_its_surprise_is_between_zero_and_twice_the_best_one`,
+  `noise_on_the_held_out_labels_changes_the_harm_by_twice_its_overlap_with_the_move`:
+  harm, the effect of one sample on the other labelled points.
 -/
 import Mathlib.Data.Matrix.Mul
 import Mathlib.Algebra.Order.BigOperators.Ring.Finset
@@ -519,5 +523,165 @@ theorem student_fit_never_holds_more_than_it_was_handed
   linarith
 
 end Distillation
+
+/-! ### Harm: what one sample does to the other labelled points -/
+
+section Harm
+
+variable {HeldOut : Type*} [Fintype HeldOut]
+
+/-- The harm of a sample to the held-out points: the squared error on them
+with the sample, minus the squared error without it. `missing` is what the
+model without the sample still misses at each held-out point (the held-out
+label minus the prediction), and `move` is how far the sample moves each
+prediction. Below zero the sample helps.
+Python: `np.sum((missing - move) ** 2) - np.sum(missing ** 2)`. -/
+def GET_HARM (missing move : HeldOut → ℝ) : ℝ :=
+  ∑ point, (missing point - move point) ^ 2 - ∑ point, missing point ^ 2
+
+/-- **Harm is the squared move minus twice its overlap with what was
+missing.** Moving the predictions costs the square of the move, and pays back
+twice the part of the move that goes where the model was missing. -/
+theorem harm_is_the_squared_move_minus_twice_its_overlap_with_what_was_missing
+    (missing move : HeldOut → ℝ) :
+    let squared_move := ∑ point, move point ^ 2
+    let overlap := ∑ point, move point * missing point
+    GET_HARM missing move = squared_move - 2 * overlap := by
+  unfold_named_pieces
+  unfold GET_HARM
+  rw [Finset.mul_sum, ← Finset.sum_sub_distrib, ← Finset.sum_sub_distrib]
+  refine Finset.sum_congr rfl fun point _ => ?_
+  ring
+
+/-- **A sample helps exactly when more than half of its move lands on what
+was missing, and harms exactly when less than half does.** This holds for a
+correct label and for a wrong one alike: harm reads the move, not the label. -/
+theorem sample_helps_exactly_when_more_than_half_its_move_lands_on_what_was_missing
+    (missing move : HeldOut → ℝ) :
+    let squared_move := ∑ point, move point ^ 2
+    let overlap := ∑ point, move point * missing point
+    let helps := GET_HARM missing move < 0
+    let harms := 0 < GET_HARM missing move
+    (helps ↔ squared_move / 2 < overlap) ∧ (harms ↔ overlap < squared_move / 2) := by
+  unfold_named_pieces
+  have harm_split :=
+    harm_is_the_squared_move_minus_twice_its_overlap_with_what_was_missing missing move
+  simp only at harm_split
+  rw [harm_split]
+  constructor <;> constructor <;> intro given <;> linarith
+
+/-- **Harm is a parabola in the surprise.** A fit that is linear in the labels
+moves each held-out prediction by the sample's weight there times its
+surprise: its label minus what the model without it predicts at its input.
+Then the harm is the reach (the sum of the squared weights) times the surprise
+squared, minus twice the surprise times what the held-out points ask for. -/
+theorem harm_is_a_parabola_in_the_surprise
+    (missing weight : HeldOut → ℝ)
+    (surprise : ℝ) :
+    let reach := ∑ point, weight point ^ 2
+    let asked := ∑ point, weight point * missing point
+    let move : HeldOut → ℝ := fun point => surprise * weight point
+    GET_HARM missing move = reach * surprise ^ 2 - 2 * asked * surprise := by
+  unfold_named_pieces
+  have harm_split :=
+    harm_is_the_squared_move_minus_twice_its_overlap_with_what_was_missing missing
+      (fun point => surprise * weight point)
+  simp only at harm_split
+  rw [harm_split]
+  have squared_move_is_reach_times_surprise_squared :
+      ∑ point, (surprise * weight point) ^ 2 = (∑ point, weight point ^ 2) * surprise ^ 2 := by
+    rw [Finset.sum_mul]
+    refine Finset.sum_congr rfl fun point _ => ?_
+    ring
+  have overlap_is_asked_times_surprise :
+      ∑ point, surprise * weight point * missing point
+        = (∑ point, weight point * missing point) * surprise := by
+    rw [Finset.sum_mul]
+    refine Finset.sum_congr rfl fun point _ => ?_
+    ring
+  rw [squared_move_is_reach_times_surprise_squared, overlap_is_asked_times_surprise]
+  ring
+
+/-- **A sample helps exactly when its surprise is between zero and twice what
+the held-out points ask for.** `best_surprise` is the surprise that would
+lower the held-out error most. A surprise of the wrong sign harms, and so does
+one of the right sign that is more than twice too large. -/
+theorem sample_helps_exactly_when_its_surprise_is_between_zero_and_twice_the_best_one
+    (missing weight : HeldOut → ℝ)
+    (surprise : ℝ)
+    (some_held_out_point_is_within_reach : 0 < ∑ point, weight point ^ 2) :
+    let reach := ∑ point, weight point ^ 2
+    let asked := ∑ point, weight point * missing point
+    let best_surprise := asked / reach
+    let move : HeldOut → ℝ := fun point => surprise * weight point
+    GET_HARM missing move < 0 ↔ |surprise - best_surprise| < |best_surprise| := by
+  unfold_named_pieces
+  have parabola := harm_is_a_parabola_in_the_surprise missing weight surprise
+  simp only at parabola
+  rw [parabola, ← sq_lt_sq]
+  set reach := ∑ point, weight point ^ 2
+  set asked := ∑ point, weight point * missing point
+  have reach_is_not_zero : reach ≠ 0 := some_held_out_point_is_within_reach.ne'
+  have completed_square :
+      reach * surprise ^ 2 - 2 * asked * surprise
+        = reach * ((surprise - asked / reach) ^ 2 - (asked / reach) ^ 2) := by
+    field_simp
+    ring
+  rw [completed_square]
+  constructor
+  · intro helps
+    have bracket_is_negative : (surprise - asked / reach) ^ 2 - (asked / reach) ^ 2 < 0 := by
+      by_contra not_negative
+      have : 0 ≤ reach * ((surprise - asked / reach) ^ 2 - (asked / reach) ^ 2) :=
+        mul_nonneg some_held_out_point_is_within_reach.le (not_lt.mp not_negative)
+      linarith
+    linarith
+  · intro inside_the_window
+    exact mul_neg_of_pos_of_neg some_held_out_point_is_within_reach (by linarith)
+
+/-- **A sample that is no surprise does no harm and no good.** A label that
+the model without it already predicts moves nothing. -/
+theorem sample_that_is_no_surprise_does_no_harm_and_no_good
+    (missing weight : HeldOut → ℝ) :
+    GET_HARM missing (fun point => (0 : ℝ) * weight point) = 0 := by
+  have parabola := harm_is_a_parabola_in_the_surprise missing weight 0
+  simp only at parabola
+  rw [parabola]
+  ring
+
+/-- **A wrong label where nothing was missing harms by the reach times the
+shift squared.** If the model without the sample already has the held-out
+labels right, a label shifted by `shift` costs exactly `reach * shift ^ 2`.
+It costs nothing only when no held-out point is within the sample's reach. -/
+theorem wrong_label_where_nothing_was_missing_harms_by_the_reach_times_the_shift_squared
+    (weight : HeldOut → ℝ)
+    (shift : ℝ) :
+    let reach := ∑ point, weight point ^ 2
+    let nothing_missing : HeldOut → ℝ := fun _ => 0
+    let move : HeldOut → ℝ := fun point => shift * weight point
+    GET_HARM nothing_missing move = reach * shift ^ 2 := by
+  unfold_named_pieces
+  have parabola := harm_is_a_parabola_in_the_surprise (fun _ : HeldOut => (0 : ℝ)) weight shift
+  simp only at parabola
+  rw [parabola]
+  simp
+
+/-- **Noise on the held-out labels changes the harm by twice its overlap with
+the move.** The harm measured against noisy held-out labels is the harm
+against the clean ones minus twice the sum of move times noise. So the noise
+hides a harm only when it lines up with the move. -/
+theorem noise_on_the_held_out_labels_changes_the_harm_by_twice_its_overlap_with_the_move
+    (missing noise move : HeldOut → ℝ) :
+    let noisy_missing : HeldOut → ℝ := fun point => missing point + noise point
+    GET_HARM noisy_missing move
+      = GET_HARM missing move - 2 * ∑ point, move point * noise point := by
+  unfold_named_pieces
+  unfold GET_HARM
+  rw [Finset.mul_sum, ← Finset.sum_sub_distrib, ← Finset.sum_sub_distrib,
+    ← Finset.sum_sub_distrib]
+  refine Finset.sum_congr rfl fun point _ => ?_
+  ring
+
+end Harm
 
 end SquigglyLine

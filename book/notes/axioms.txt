@@ -367,6 +367,8 @@ SquigglyLine.half_turn_in_many_steps_keeps_almost_everything: Classical.choice, 
 SquigglyLine.half_wave_disc_is_twice_a_polarizer_plate: Classical.choice, Quot.sound, propext
 SquigglyLine.halfway_to_the_mirror_image_everything_is_lost: Classical.choice, Quot.sound, propext
 SquigglyLine.hard_step_sends_no_gradient_back: Classical.choice, Quot.sound, propext
+SquigglyLine.harm_is_a_parabola_in_the_surprise: Classical.choice, Quot.sound, propext
+SquigglyLine.harm_is_the_squared_move_minus_twice_its_overlap_with_what_was_missing: Classical.choice, Quot.sound, propext
 SquigglyLine.he_gain: Classical.choice, Quot.sound, propext
 SquigglyLine.head_on_a_line_is_two_sums_round_the_circle_divided: Classical.choice, Quot.sound, propext
 SquigglyLine.head_that_reads_the_gap_keeps_each_wave: Classical.choice, Quot.sound, propext
@@ -534,6 +536,7 @@ SquigglyLine.no_slope_limit_below_the_geometric_sum_holds_for_zero_phases: Class
 SquigglyLine.noise_charge_is_at_most_slope_limit_squared_times_spread_squared: Classical.choice, Quot.sound, propext
 SquigglyLine.noise_charge_of_a_line_is_slope_squared_times_spread_squared: Classical.choice, Quot.sound, propext
 SquigglyLine.noise_damage_at_a_new_input_is_at_most_its_cap: Classical.choice, Quot.sound, propext
+SquigglyLine.noise_on_the_held_out_labels_changes_the_harm_by_twice_its_overlap_with_the_move: Classical.choice, Quot.sound, propext
 SquigglyLine.noise_part_is_at_most_noise_variance_times_feature_length_squared_over_kernel_floor: Classical.choice, Quot.sound, propext
 SquigglyLine.noise_pattern_error_is_at_most_step_count_times_rate_squared_noise: Classical.choice, Quot.sound, propext
 SquigglyLine.noise_variance_is_the_gap_over_the_amplification: Classical.choice, Quot.sound, propext
@@ -726,6 +729,9 @@ SquigglyLine.same_kernel_gives_same_slope_limit_and_nearest_distance: Classical.
 SquigglyLine.same_kernel_gives_same_training_path: Classical.choice, Quot.sound, propext
 SquigglyLine.same_kernel_gives_same_travel: Classical.choice, Quot.sound, propext
 SquigglyLine.sample_count_for_a_target_noise_part: Classical.choice, Quot.sound, propext
+SquigglyLine.sample_helps_exactly_when_its_surprise_is_between_zero_and_twice_the_best_one: Classical.choice, Quot.sound, propext
+SquigglyLine.sample_helps_exactly_when_more_than_half_its_move_lands_on_what_was_missing: Classical.choice, Quot.sound, propext
+SquigglyLine.sample_that_is_no_surprise_does_no_harm_and_no_good: Classical.choice, Quot.sound, propext
 SquigglyLine.sampled_waves_of_different_frequencies_do_not_overlap: Classical.choice, Quot.sound, propext
 SquigglyLine.sandwich_after_heat: Classical.choice, Quot.sound, propext
 SquigglyLine.sandwich_for_the_relu_layer_and_the_clipped_swiglu_layer: Classical.choice, Quot.sound, propext
@@ -1031,4 +1037,5 @@ SquigglyLine.with_no_more_amplification_on_the_right_the_noise_never_makes_the_l
 SquigglyLine.worst_nudge_costs_at_most_size_times_summed_weights: Classical.choice, Quot.sound, propext
 SquigglyLine.worst_nudge_costs_exactly_that: Classical.choice, Quot.sound, propext
 SquigglyLine.worst_small_nudge_moves_the_score_by_size_times_summed_weights: Classical.choice, Quot.sound, propext
+SquigglyLine.wrong_label_where_nothing_was_missing_harms_by_the_reach_times_the_shift_squared: Classical.choice, Quot.sound, propext
 SquigglyLine.zero_phase_geometric_wave_sum_has_slope_at_least_the_last_term: Classical.choice, Quot.sound, propext
