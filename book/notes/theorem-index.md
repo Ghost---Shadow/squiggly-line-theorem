@@ -3,7 +3,7 @@
 This page is written by `python scripts/find_theorem.py index --write`. Do not edit it by
 hand. `python scripts/find_theorem.py index --check` fails when it is out of date.
 
-It lists 996 theorems and 313 definitions of the Lean library.
+It lists 1005 theorems and 315 definitions of the Lean library.
 
 ## How to look something up
 
@@ -109,6 +109,7 @@ its doc comment says first, and the file (under `lean/SquigglyLine/`).
 - `GET_AVERAGE_DISTANCE`: The nearest distance, averaged over the data and the random phase. `Theorem/SquigglyLineTheorem.lean`
 - `GET_AVERAGE_LOSS`: The loss, averaged over the data and the random phase. `Theorem/SquigglyLineTheorem.lean`
 - `GET_BIAS_FACTOR`: The part of the signal term that a floor takes away: none of it with ... `Supporting/NewInputs/BiasVariance.lean`
+- `GET_BIT_PARITY`: The parity of a list of bits: `true` when an odd number of them are ... `Supporting/NetworkShape/CountingWithoutAxioms.lean`
 - `GET_BIT_SIGN`: A bit as a sign: `+1` for an off bit and `-1` for an on bit. `Connections/SwiGLU.lean`
 - `GET_BUMP`: The Gaussian bump of the given width, at an offset from its centre. `Networks/RadialBasis.lean`
 - `GET_CARRIED_CACHE_PATTERN`: What a layer reads when the states of the segment before are carried ... `Connections/LongContextState.lean`
@@ -160,6 +161,7 @@ its doc comment says first, and the file (under `lean/SquigglyLine/`).
 - `GET_PATTERN_STRENGTH`: The strength of an output pattern: `u @ K @ u` with the kernel ... `Supporting/NewInputs/Steadfastness.lean`
 - `GET_PERCEPTRON_WEIGHTS`: The perceptron's weights after `mistake_count` mistakes. `Supporting/Training/Perceptron.lean`
 - `GET_PHASES_THAT_REACH`: The draws of the phases for which the surface takes the value `label` ... `Theorem/HyperEggCartonReach.lean`
+- `GET_PIECE_COUNT`: The number of straight pieces of a tent map folded `fold_count` ... `Supporting/NetworkShape/CountingWithoutAxioms.lean`
 - `GET_PLANE_DOT`: The dot product of two points of the plane. `Networks/Positions.lean`
 - `GET_POINT_ON_LINE`: The point of the input space at fraction `fraction` along a line. `Connections/SwiGLUTrade.lean`
 - `GET_POINT_STEADFASTNESS`: A point's steadfastness number: `K[i, i]`, the sum of its squared ... `Supporting/NewInputs/Steadfastness.lean`
@@ -543,6 +545,9 @@ write the name.
 - `with_energy_falling_as_one_over_the_square_the_best_model_is_half_way`: With energy falling as one over the square, the best model is half way.
 - `label_noise_never_moves_the_best_model_to_the_right`: Label noise never moves the best model to the right.
 - `in_the_gaussian_model_noise_is_amplified_exactly_past_half_way`: In the Gaussian model the noise is amplified exactly past half way.
+- `slowly_falling_tail_stops_the_best_model_early`: A slowly falling tail stops the best model early.
+- `quickly_falling_tail_keeps_the_next_feature_worth_adding`: A quickly falling tail keeps the next feature worth adding.
+- `power_tail_with_exponent_at_most_one_falls_slowly`: A power tail with exponent at most one falls slowly.
 
 #### [EggCartonTransformer.lean](../../lean/SquigglyLine/Networks/EggCartonTransformer.lean): The egg carton transformer: the attention score of a head that reads
 
@@ -1161,6 +1166,15 @@ write the name.
 - `squeezing_twice_multiplies_the_factors`: Squeezing twice multiplies the factors. (ch 33)
 - `stride_after_upsampling_gives_the_signal_back`: A stride of two after an upsampling by two gives the signal back. (ch 33)
 - `stride_doubles_the_slope`: Each stride doubles the slope of what the later layers see. (ch 33, 55)
+
+#### [CountingWithoutAxioms.lean](../../lean/SquigglyLine/Supporting/NetworkShape/CountingWithoutAxioms.lean): Counting results over the whole numbers and the two truth values, proved with
+
+- `each_fold_doubles_the_pieces`: Each fold doubles the pieces.
+- `deep_tent_stack_has_fewer_units_than_pieces_from_three_layers_on`: From three layers on, a deep tent stack has fewer units than pieces.
+- `flipping_the_first_bit_flips_the_parity`: Flipping the first bit flips the parity.
+- `flipping_any_one_bit_flips_the_parity`: Flipping any one bit flips the parity.
+- `two_of_three_labels_agree`: Of three labels that are each `true` or `false`, two are the same.
+- `three_inputs_with_two_labels_have_two_that_share_a_label`: Three inputs with two labels: two of them share a label.
 
 #### [DepthSeparation.lean](../../lean/SquigglyLine/Supporting/NetworkShape/DepthSeparation.lean): Depth separation: a shallow network pays one unit per turn.
 

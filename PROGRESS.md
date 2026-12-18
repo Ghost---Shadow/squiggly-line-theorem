@@ -43,7 +43,7 @@ chapter lacks any of the four is also an item.
 <!-- burndown:start -->
 ![Burn-down chart: items still to do against the date, with the straight line to zero](book/notes/burndown.svg)
 
-**ETA 2027-02-21.** 371.0 items are left. The pace so far is 40 items per working day (280 items ticked on 7 working days), and the project is worked on 1 day a week, so that is 9.3 more working days. That is a short history, and the items are not of equal size, so treat it as a guess, not a promise. 6 more items were ticked in overtime, outside the working day. They lower the items left and are not counted in the pace. As of 2026-12-18. The blue line is read from git (every commit that changed this list); the dashed line is the straight line to zero at that pace. When items are added to the list the blue line goes up; such a step is not counted in the pace.
+**ETA 2027-02-20.** 370.0 items are left. The pace so far is 40 items per working day (281 items ticked on 7 working days), and the project is worked on 1 day a week, so that is 9.2 more working days. That is a short history, and the items are not of equal size, so treat it as a guess, not a promise. 6 more items were ticked in overtime, outside the working day. They lower the items left and are not counted in the pace. As of 2026-12-18. The blue line is read from git (every commit that changed this list); the dashed line is the straight line to zero at that pace. When items are added to the list the blue line goes up; such a step is not counted in the pace.
 <!-- burndown:end -->
 
 ## First priority since 2 Dec 2026: the egg carton model
@@ -96,7 +96,7 @@ claim turns out false in general ends as a conditional statement with a countere
 ### Lean axioms (quick)
 
 - [x] List which theorems build without the three standard axioms and say why the rest cannot: 10 of 915 use none, and the statement of 901 already names all three (`book/notes/lean-axioms.md`, `scripts/print_axioms.py --statements`; five proofs rewritten, six theorems use fewer, 18 Dec 2026)
-- [ ] Restate a few more counting results over the whole numbers (tent folds, parity, pigeonhole) and prove them with no axiom; two are done (`repeating_a_repeat_multiplies_the_counts` and the sum of steps). The fractions are no help: `Rat.add` already carries all three
+- [x] Restate a few more counting results over the whole numbers (tent folds, parity, pigeonhole) and prove them with no axiom: six theorems in `lean/SquigglyLine/Supporting/NetworkShape/CountingWithoutAxioms.lean` (a file that imports nothing), 17 of 1005 theorems now use none (`book/notes/lean-axioms.md`, section "Counting, restated"). The pigeonhole is the smallest case (three inputs, two labels); stating it with "two different numbers of `Fin 3`" cost `propext`, so it takes three inputs by name. Not done: the general pigeonhole. The fractions are no help: `Rat.add` already carries all three.
 
 ### A post-merge review
 

@@ -134,6 +134,7 @@ In `SquigglyLine/Supporting/NetworkShape/`.
 | `Bottleneck`             | labels ≤ places after any layer ≤ inputs; full compression          |
 | `CodeLength`             | a fold loses one bit; loss ≥ entropy; travel² is description length |
 | `NeuralCollapse`         | `K` unit arrows: every pair ≤ `c` forces `(K - 1) c ≥ -1`           |
+| `CountingWithoutAxioms` | tent folds, parity and the smallest pigeonhole over `Nat` and `Bool`, each proved with no axiom |
 | `ModeConnectivity`       | linear in weights: no hill between fits; `a * b`: the hill          |
 | `Attention`              | attention averages, so it never spreads tokens; one head = one step |
 | `SignedDistance`         | the theorem's distance is a distance field: slope ≤ 1; safe steps   |
@@ -276,6 +277,7 @@ import SquigglyLine.Supporting.NetworkShape.Gain
 import SquigglyLine.Supporting.NetworkShape.Eikonal
 import SquigglyLine.Supporting.NetworkShape.AttentionRate
 import SquigglyLine.Supporting.NetworkShape.KolmogorovArnold
+import SquigglyLine.Supporting.NetworkShape.CountingWithoutAxioms
 -- 4. Connections to other problems
 import SquigglyLine.Connections.PrimeWaves
 import SquigglyLine.Connections.LongContext

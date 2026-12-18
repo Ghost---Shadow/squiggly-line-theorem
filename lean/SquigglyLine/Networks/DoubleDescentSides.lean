@@ -34,8 +34,13 @@ Theorems:
   that model, with no label noise and signal energy `C / (j (j + 1))` on
   feature `j`, one more feature helps exactly while `2 p + 3 < n`.
 * `label_noise_never_moves_the_best_model_to_the_right`.
+* `slowly_falling_tail_stops_the_best_model_early`,
+  `quickly_falling_tail_keeps_the_next_feature_worth_adding`,
+  `power_tail_with_exponent_at_most_one_falls_slowly`: how fast the unexplained
+  part falls decides where the best model is (the egg carton, two inputs).
 * `in_the_gaussian_model_noise_is_amplified_exactly_past_half_way`.
 -/
+import Mathlib.Analysis.Convex.SpecificFunctions.Basic
 import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 import Mathlib.LinearAlgebra.Matrix.Trace
 import SquigglyLine.Style
@@ -378,6 +383,168 @@ theorem in_the_gaussian_model_noise_is_amplified_exactly_past_half_way
   have points_left_is_positive : 0 < point_count - feature_count - 1 := by linarith
   rw [lt_div_iff₀ points_left_is_positive]
   constructor <;> intro given <;> linarith
+
+/-! ### How fast the unexplained part falls decides where the best model is
+
+With one input, `p` wave features reach frequency about `p / 2`. With two
+inputs (the egg carton) they reach only about the square root of `p`. So the
+same target leaves a tail that falls more slowly in the feature count when
+there are more inputs. The two theorems below say what the speed of the tail
+does to the best model on the left. -/
+
+/-- **A slowly falling tail stops the best model early.** `falling_power`
+measures how fast the unexplained part falls over this step: the hypothesis
+says it falls no faster than a tail `1 / (count + 1) ^ falling_power` would.
+If `falling_power × (points left after the step) ≤ feature_count + 1`, one more
+feature does not lower the risk. So the best model has at most about
+`falling_power / (falling_power + 1)` of the points as features. -/
+theorem slowly_falling_tail_stops_the_best_model_early
+    {unexplained_now unexplained_with_one_more noise_variance : ℝ}
+    {point_count feature_count falling_power : ℝ}
+    (unexplained_with_one_more_is_not_negative : 0 ≤ unexplained_with_one_more)
+    (noise_variance_is_not_negative : 0 ≤ noise_variance)
+    (feature_count_is_not_negative : 0 ≤ feature_count)
+    (room_for_one_more : 2 < point_count - feature_count)
+    (more_than_one_point : 1 < point_count)
+    (tail_falls_slowly :
+      unexplained_now
+        ≤ unexplained_with_one_more * (1 + falling_power / (feature_count + 1)))
+    (past_the_best_share :
+      falling_power * (point_count - feature_count - 2) ≤ feature_count + 1) :
+    let risk_now :=
+      GET_GAUSSIAN_FEATURES_RISK unexplained_now noise_variance point_count feature_count
+    let risk_with_one_more :=
+      GET_GAUSSIAN_FEATURES_RISK unexplained_with_one_more noise_variance point_count
+        (feature_count + 1)
+    risk_now ≤ risk_with_one_more := by
+  unfold_named_pieces
+  unfold GET_GAUSSIAN_FEATURES_RISK
+  have points_left_is_positive : 0 < point_count - feature_count - 1 := by linarith
+  have one_fewer_is_positive : 0 < point_count - (feature_count + 1) - 1 := by linarith
+  have point_factor_is_positive : 0 < point_count - 1 := sub_pos.mpr more_than_one_point
+  have count_plus_one_is_positive : 0 < feature_count + 1 := by linarith
+  -- The step lets the unexplained part fall by at most one share of the points left.
+  have gain_is_at_most_one_share :
+      unexplained_now * (point_count - feature_count - 2)
+        ≤ unexplained_with_one_more * (point_count - feature_count - 1) := by
+    have power_share_is_at_most_one :
+        falling_power / (feature_count + 1) * (point_count - feature_count - 2) ≤ 1 := by
+      rw [div_mul_eq_mul_div, div_le_one count_plus_one_is_positive]
+      exact past_the_best_share
+    have points_after_are_positive : 0 < point_count - feature_count - 2 := by linarith
+    calc unexplained_now * (point_count - feature_count - 2)
+        ≤ unexplained_with_one_more * (1 + falling_power / (feature_count + 1))
+            * (point_count - feature_count - 2) :=
+          mul_le_mul_of_nonneg_right tail_falls_slowly points_after_are_positive.le
+      _ = unexplained_with_one_more
+            * ((point_count - feature_count - 2)
+              + falling_power / (feature_count + 1) * (point_count - feature_count - 2)) := by
+          ring
+      _ ≤ unexplained_with_one_more * ((point_count - feature_count - 2) + 1) :=
+          mul_le_mul_of_nonneg_left (by linarith) unexplained_with_one_more_is_not_negative
+      _ = unexplained_with_one_more * (point_count - feature_count - 1) := by ring
+  rw [div_le_div_iff₀ points_left_is_positive one_fewer_is_positive]
+  nlinarith [mul_le_mul_of_nonneg_left gain_is_at_most_one_share point_factor_is_positive.le,
+    mul_nonneg noise_variance_is_not_negative point_factor_is_positive.le]
+
+/-- **A quickly falling tail keeps the next feature worth adding.** No label
+noise. If the unexplained part falls at least as fast over this step as a tail
+`1 / (count + 1) ^ falling_power` would, and
+`(falling_power + 1) × feature_count + 2 × falling_power + 1 < falling_power × point_count`,
+one more feature lowers the risk. So the best model has at least about
+`falling_power / (falling_power + 1)` of the points as features. -/
+theorem quickly_falling_tail_keeps_the_next_feature_worth_adding
+    {unexplained_now unexplained_with_one_more : ℝ}
+    {point_count feature_count falling_power : ℝ}
+    (unexplained_with_one_more_is_positive : 0 < unexplained_with_one_more)
+    (feature_count_is_not_negative : 0 ≤ feature_count)
+    (room_for_one_more : 2 < point_count - feature_count)
+    (more_than_one_point : 1 < point_count)
+    (tail_falls_quickly :
+      unexplained_with_one_more * (1 + falling_power / (feature_count + 1))
+        ≤ unexplained_now)
+    (before_the_best_share :
+      (falling_power + 1) * feature_count + 2 * falling_power + 1
+        < falling_power * point_count) :
+    let risk_now :=
+      GET_GAUSSIAN_FEATURES_RISK unexplained_now 0 point_count feature_count
+    let risk_with_one_more :=
+      GET_GAUSSIAN_FEATURES_RISK unexplained_with_one_more 0 point_count (feature_count + 1)
+    risk_with_one_more < risk_now := by
+  unfold_named_pieces
+  unfold GET_GAUSSIAN_FEATURES_RISK
+  have points_left_is_positive : 0 < point_count - feature_count - 1 := by linarith
+  have one_fewer_is_positive : 0 < point_count - (feature_count + 1) - 1 := by linarith
+  have point_factor_is_positive : 0 < point_count - 1 := sub_pos.mpr more_than_one_point
+  have count_plus_one_is_positive : 0 < feature_count + 1 := by linarith
+  have points_after_are_positive : 0 < point_count - feature_count - 2 := by linarith
+  -- The step lets the unexplained part fall by more than one share of the points left.
+  have gain_is_more_than_one_share :
+      unexplained_with_one_more * (point_count - feature_count - 1)
+        < unexplained_now * (point_count - feature_count - 2) := by
+    have power_share_is_more_than_one :
+        1 < falling_power / (feature_count + 1) * (point_count - feature_count - 2) := by
+      rw [div_mul_eq_mul_div, one_lt_div count_plus_one_is_positive]
+      linarith
+    calc unexplained_with_one_more * (point_count - feature_count - 1)
+        = unexplained_with_one_more * ((point_count - feature_count - 2) + 1) := by ring
+      _ < unexplained_with_one_more
+            * ((point_count - feature_count - 2)
+              + falling_power / (feature_count + 1) * (point_count - feature_count - 2)) :=
+          mul_lt_mul_of_pos_left (by linarith) unexplained_with_one_more_is_positive
+      _ = unexplained_with_one_more * (1 + falling_power / (feature_count + 1))
+            * (point_count - feature_count - 2) := by ring
+      _ ≤ unexplained_now * (point_count - feature_count - 2) :=
+          mul_le_mul_of_nonneg_right tail_falls_quickly points_after_are_positive.le
+  rw [add_zero, add_zero, div_lt_div_iff₀ one_fewer_is_positive points_left_is_positive]
+  nlinarith [mul_lt_mul_of_pos_left gain_is_more_than_one_share point_factor_is_positive]
+
+/-- **A power tail with exponent at most one falls slowly.** The tail
+`signal_scale / (count + 1) ^ falling_power`, with `falling_power` between 0
+and 1, meets the hypothesis of
+`slowly_falling_tail_stops_the_best_model_early` at every count. -/
+theorem power_tail_with_exponent_at_most_one_falls_slowly
+    {signal_scale feature_count falling_power : ℝ}
+    (signal_scale_is_not_negative : 0 ≤ signal_scale)
+    (feature_count_is_not_negative : 0 ≤ feature_count)
+    (falling_power_is_not_negative : 0 ≤ falling_power)
+    (falling_power_is_at_most_one : falling_power ≤ 1) :
+    let unexplained_after : ℝ → ℝ := fun count => signal_scale / (count + 1) ^ falling_power
+    unexplained_after feature_count
+      ≤ unexplained_after (feature_count + 1) * (1 + falling_power / (feature_count + 1)) := by
+  unfold_named_pieces
+  show signal_scale / (feature_count + 1) ^ falling_power
+    ≤ signal_scale / (feature_count + 1 + 1) ^ falling_power
+      * (1 + falling_power / (feature_count + 1))
+  have count_plus_one_is_positive : 0 < feature_count + 1 := by linarith
+  have ratio_is_bounded :
+      (1 + 1 / (feature_count + 1)) ^ falling_power
+        ≤ 1 + falling_power * (1 / (feature_count + 1)) :=
+    rpow_one_add_le_one_add_mul_self
+      (by have := one_div_pos.mpr count_plus_one_is_positive; linarith)
+      falling_power_is_not_negative falling_power_is_at_most_one
+  have next_count_splits :
+      (feature_count + 1 + 1) ^ falling_power
+        = (feature_count + 1) ^ falling_power
+          * (1 + 1 / (feature_count + 1)) ^ falling_power := by
+    rw [← Real.mul_rpow count_plus_one_is_positive.le
+      (by have := one_div_pos.mpr count_plus_one_is_positive; linarith)]
+    congr 1
+    field_simp
+  have power_now_is_positive : 0 < (feature_count + 1) ^ falling_power :=
+    Real.rpow_pos_of_pos count_plus_one_is_positive _
+  have power_next_is_positive : 0 < (feature_count + 1 + 1) ^ falling_power :=
+    Real.rpow_pos_of_pos (by linarith) _
+  rw [div_mul_eq_mul_div, div_le_div_iff₀ power_now_is_positive power_next_is_positive,
+    next_count_splits]
+  have next_power_is_at_most :
+      (feature_count + 1) ^ falling_power * (1 + 1 / (feature_count + 1)) ^ falling_power
+        ≤ (feature_count + 1) ^ falling_power * (1 + falling_power / (feature_count + 1)) := by
+    apply mul_le_mul_of_nonneg_left _ power_now_is_positive.le
+    calc (1 + 1 / (feature_count + 1)) ^ falling_power
+        ≤ 1 + falling_power * (1 / (feature_count + 1)) := ratio_is_bounded
+      _ = 1 + falling_power / (feature_count + 1) := by ring
+  nlinarith [mul_le_mul_of_nonneg_left next_power_is_at_most signal_scale_is_not_negative]
 
 end GaussianFeatures
 

@@ -1,13 +1,13 @@
 # Which theorems need no axiom
 
-**Proofs:** [`MarkovChains.lean`](../../lean/SquigglyLine/Networks/MarkovChains.lean), [`Bottleneck.lean`](../../lean/SquigglyLine/Supporting/NetworkShape/Bottleneck.lean), [`Perceptron.lean`](../../lean/SquigglyLine/Supporting/Training/Perceptron.lean), [`Amplification.lean`](../../lean/SquigglyLine/Connections/Amplification.lean). **The list of every theorem's axioms:** [`axioms.txt`](axioms.txt).
+**Proofs:** [`MarkovChains.lean`](../../lean/SquigglyLine/Networks/MarkovChains.lean), [`Bottleneck.lean`](../../lean/SquigglyLine/Supporting/NetworkShape/Bottleneck.lean), [`Perceptron.lean`](../../lean/SquigglyLine/Supporting/Training/Perceptron.lean), [`Amplification.lean`](../../lean/SquigglyLine/Connections/Amplification.lean), [`CountingWithoutAxioms.lean`](../../lean/SquigglyLine/Supporting/NetworkShape/CountingWithoutAxioms.lean). **The list of every theorem's axioms:** [`axioms.txt`](axioms.txt).
 
 Written on 18 Dec 2026, for the author's ask in the [proposal of 15 Dec 2026](../proposals/proposal-20261215.md):
 "See which ones compile without the 3 fundamental lean axioms." Each statement below is marked
 **measured** (Lean was asked and printed it), **proved** (in Lean), **recalled** (a known fact, not checked here)
 or **argued** (a reason in words).
 
-> Of 915 theorems, 10 use no axiom at all. The other 905 are not careless: 901 of them cannot do
+> Of 1005 theorems, 17 use no axiom at all. The other 988 are not careless: 981 of them cannot do
 > without the three, because their statement is about real numbers, and the real numbers of Mathlib are
 > built with all three.
 
@@ -30,13 +30,15 @@ That `funext` needs `Quot.sound` and nothing else is **measured** (`#print axiom
 
 | Axioms a theorem uses | Theorems |
 |---|---|
-| all three | 903 |
-| none | 10 |
+| all three | 985 |
+| none | 17 |
 | `Quot.sound` only | 1 |
-| `propext` only | 1 |
+| `propext` only | 2 |
 
 Before this page the count of "none" was 4. Five proofs were rewritten, which freed six theorems of one
-or more axioms, and two small theorems were added (see "What was changed").
+or more axioms, and two small theorems were added (see "What was changed"). That gave 10. Later the same
+day one theorem about loops came with none, and six counting results were restated over the whole numbers
+and the two truth values (see "Counting, restated"). The library also grew from 915 to 1005 theorems.
 
 ## Why most theorems cannot do without
 
@@ -45,8 +47,8 @@ real numbers are defined with an axiom, then the theorem depends on that axiom w
 
 So ask Lean about the statements alone. **Measured** (`python scripts/print_axioms.py --statements`):
 
-- the statement of **901** of the 915 theorems already names all three axioms;
-- **14** statements name fewer.
+- the statement of **981** of the 1005 theorems already names all three axioms;
+- **24** statements name fewer.
 
 Where they come in, **measured** with `#print axioms`:
 
@@ -63,7 +65,7 @@ is the fractions. They could be done with no axiom, but Mathlib's proofs about t
 So "no axiom" is only possible for the theorems that never mention a real number: the ones about stacks of
 layers, about which inputs a model has merged, about labels, and about counting steps.
 
-## The 14 theorems that could
+## The 24 theorems that could
 
 | Theorem | In plain words | Statement needs | Proof uses |
 |---|---|---|---|
@@ -77,13 +79,23 @@ layers, about which inputs a model has merged, about labels, and about counting 
 | `flip_gives_the_opposite_label` | flipping the label at an input gives the opposite label there | none | none |
 | `running_a_sum_of_steps_is_running_one_count_after_the_other` | `m + n` steps are `n` steps and then `m` more | none | none |
 | `repeating_a_repeat_multiplies_the_counts` | `n` rounds of `m` steps are `m × n` steps | none | none |
+| `loop_is_a_stack_of_copies_of_one_layer` | a loop is a stack whose layers are all the same | none | none |
+| `each_fold_doubles_the_pieces` | a tent folded `n` times has `2^n` pieces | none | none |
+| `deep_tent_stack_has_fewer_units_than_pieces_from_three_layers_on` | `2n` units make `2^n` pieces, and `2n < 2^n` from `n = 3` | none | none |
+| `flipping_the_first_bit_flips_the_parity` | change the first bit and the parity changes | none | none |
+| `flipping_any_one_bit_flips_the_parity` | change any one bit and the parity changes | none | none |
+| `two_of_three_labels_agree` | of three labels that are yes or no, two are the same | none | none |
+| `three_inputs_with_two_labels_have_two_that_share_a_label` | three inputs, two labels: two inputs share one | none | none |
 | `rounds_of_amplifying_raise_the_steps_to_a_power` | `r` rounds of repeating `s` times are `s^r` steps | `propext` | `propext` |
+| `tent_loop_outgrows_any_squiggles_per_parameter` | a looped tent passes any fixed count of squiggles per parameter | `propext` | `propext` |
+| `a_stack_is_a_loop_with_a_step_counter` | a stack is a loop that also counts its steps | `propext` | all three |
+| `loop_with_a_step_counter_runs_the_later_layers` | started part way, that loop runs the layers that are left | `propext` | all three |
 | `flipping_twice_gives_the_labelling_back` | flipping the same label twice gives the labelling back | none | `Quot.sound` |
 | `summary_loses_nothing_when_the_answer_depends_only_on_what_it_keeps` | a summary loses nothing exactly when no two contexts it merges have different answers | none | all three |
 | `gap_round_a_padded_circle_is_the_gap_on_the_line` | round a circle padded to twice the length, the gap is the gap on the line | `Quot.sound`, `propext` | all three |
 
-All of the columns are **measured**. The first eleven are at their floor. The last three are not, and
-two of them cannot be:
+All of the columns are **measured**. The first nineteen are at their floor. The last five are not. The
+two about a loop with a step counter were not attempted. Of the other three, two cannot be:
 
 - **`flipping_twice_gives_the_labelling_back`** says that two labellings are equal. A labelling is a
   function, and in Lean two functions that agree at every input are equal only by `funext`, which needs
@@ -98,6 +110,32 @@ two of them cannot be:
   proof rests on Mathlib's `ZMod.valMinAbs_spec`, which uses all three (**measured**). Not attempted.
 
 So a statement with no axiom in it can still need one. The statement gives a floor, not the answer.
+
+## Counting, restated
+
+Three counting facts that the book uses about real-valued networks, stated again over the whole numbers
+(`Nat`) and the two truth values (`Bool`), in a file that imports nothing. Each is **proved** with no
+axiom (**measured**).
+
+| The fact in the book | Restated as | How it is proved |
+|---|---|---|
+| A tent layer folds the line, and each layer doubles the pieces ([chapter 8](../08-folds.md)) | `each_fold_doubles_the_pieces`: the count that starts at 1 and doubles `n` times is `2^n` | induction, with `congrArg` for the step |
+| Depth is cheaper than width: `2n` units against `2^n` pieces ([chapter 32](../32-depth-against-width.md)) | `deep_tent_stack_has_fewer_units_than_pieces_from_three_layers_on`: `2 (m + 3) < 2^(m + 3)` | induction; the first case by computing, the step by adding 2 to one side and at least 2 to the other |
+| Parity is the hardest label: every neighbour has the other label ([chapter 49](../49-parity-is-a-zigzag.md)) | `flipping_any_one_bit_flips_the_parity`: for bits before, one bit, and bits after | induction on the bits before; four cases of two bits |
+| More inputs than labels forces two to share (the pigeonhole principle) | `three_inputs_with_two_labels_have_two_that_share_a_label` | eight cases of three bits |
+
+**Example (by hand).** Bits `1 0 1`: two are on, parity even. Flip the middle one: `1 1 1`, three on,
+parity odd. Flip the first of the original instead: `0 0 1`, one on, parity odd. Each flip changes it.
+
+Three things the restating showed, all **measured**:
+
+- **`decide` is safe on closed arithmetic.** `2 * 3 < 2^3` by `decide` brings no axiom.
+- **`rw` with a hypothesis is safe; `simp` is not.** The parity proof rewrites with the induction
+  hypothesis and stays at none.
+- **"Not equal" between two numbers of `Fin 3` costs `propext`.** The first version of the pigeonhole
+  said "there are two *different* inputs among `0, 1, 2` with the same label". Proving `0 ≠ 1` there
+  brought `propext`. The version kept takes three inputs by name and says two of the three labels agree,
+  which needs no such step. The general pigeonhole (any `n + 1` inputs, `n` labels) is not done.
 
 ## What was changed
 
@@ -120,9 +158,10 @@ theorem, `different_labels_must_stay_apart`, lost its axiom because it rests on 
 - What it does show is which part of the book is pure bookkeeping: stacks, merging, causality and
   counting steps hold in any logic at all. Everything about slope, distance and waves is about real
   numbers and inherits their axioms.
-- **Not done:** restating results about real numbers over the whole numbers, to see which survive. The two
-  counting theorems above are the only such restatements so far. Fractions are no help
-  (`Rat.add` already carries all three).
+- **Partly done:** restating results about real numbers over the whole numbers, to see which survive.
+  Tent folds, parity and the smallest pigeonhole are restated ("Counting, restated"). Not done: the
+  general pigeonhole, and anything with a slope in it. Fractions are no help (`Rat.add` already carries
+  all three).
 
 ## Run it yourself
 
