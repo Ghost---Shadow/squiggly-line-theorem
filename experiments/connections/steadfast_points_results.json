@@ -1,0 +1,188 @@
+{
+  "results": {
+    "G0": {
+      "max_abs_difference": 0.0003158651537381735,
+      "pairs": 144,
+      "max_abs_difference_of_mean_from_half": 0.0010337998580460805
+    },
+    "G1": {
+      "3 of 12": {
+        "measured": 0.1575,
+        "model": 0.153365,
+        "independent": 0.12911,
+        "abs_difference": 0.004135
+      },
+      "6 of 12": {
+        "measured": 0.1025,
+        "model": 0.091175,
+        "independent": 0.07059,
+        "abs_difference": 0.011324999999999988
+      },
+      "3 of 24": {
+        "measured": 0.1475,
+        "model": 0.146415,
+        "independent": 0.06082,
+        "abs_difference": 0.0010850000000000026
+      },
+      "5 of 50": {
+        "measured": 0.1025,
+        "model": 0.093205,
+        "independent": 0.00465,
+        "abs_difference": 0.009294999999999998
+      },
+      "10 of 50": {
+        "measured": 0.03,
+        "model": 0.024925,
+        "independent": 8e-05,
+        "abs_difference": 0.005075
+      }
+    },
+    "G4": {
+      "largest_model_share": 0.153365,
+      "smallest_model_share": 0.024925,
+      "ratio": 6.153059177532598
+    },
+    "G2": {
+      "500 to 1000": {
+        "measured": 0.12,
+        "model": 0.153365,
+        "abs_difference": 0.033365000000000006
+      },
+      "1000 to 2000": {
+        "measured": 0.18,
+        "model": 0.153365,
+        "abs_difference": 0.026634999999999992
+      },
+      "2000 to 4000": {
+        "measured": 0.19,
+        "model": 0.153365,
+        "abs_difference": 0.036635
+      }
+    },
+    "G3": {
+      "8 to 32": {
+        "growth": 1.7320508075688772,
+        "measured": 0.06,
+        "model": 0.069995,
+        "abs_difference": 0.009995000000000004
+      },
+      "32 to 128": {
+        "growth": 1.7320508075688772,
+        "measured": 0.07,
+        "model": 0.07059,
+        "abs_difference": 0.0005899999999999933
+      },
+      "128 to 500": {
+        "growth": 1.704772712123232,
+        "measured": 0.07,
+        "model": 0.071975,
+        "abs_difference": 0.0019749999999999907
+      }
+    },
+    "growth_row_3_of_12": {
+      "q/p=1.1": {
+        "growth_factor": 0.31622776601683805,
+        "model_share": 0.51288
+      },
+      "q/p=1.25": {
+        "growth_factor": 0.5,
+        "model_share": 0.351085
+      },
+      "q/p=1.5": {
+        "growth_factor": 0.7071067811865476,
+        "model_share": 0.240405
+      },
+      "q/p=2": {
+        "growth_factor": 1.0,
+        "model_share": 0.151685
+      },
+      "q/p=4": {
+        "growth_factor": 1.7320508075688772,
+        "model_share": 0.069655
+      },
+      "q/p=8": {
+        "growth_factor": 2.6457513110645907,
+        "model_share": 0.042115
+      },
+      "q/p=16": {
+        "growth_factor": 3.872983346207417,
+        "model_share": 0.02958
+      }
+    },
+    "G5": {
+      "largest_relative_gap": 0.005577565402851148,
+      "mean": [
+        0.5748504291204727,
+        0.43353412943676634,
+        0.3221622659674616,
+        0.24075726016730495,
+        0.18936102994028836,
+        0.16802564208711185,
+        0.1767524183913092,
+        0.21548785714737514,
+        0.2841559694066623,
+        0.3827026486548203,
+        0.5110956332199317,
+        0.6693184118466032
+      ],
+      "limit": [
+        0.5716666666666667,
+        0.431129476584022,
+        0.3204269972451791,
+        0.23955922865013773,
+        0.18852617079889805,
+        0.16732782369146004,
+        0.17596418732782368,
+        0.21443526170798893,
+        0.2827410468319559,
+        0.3808815426997246,
+        0.5088567493112948,
+        0.6666666666666666
+      ]
+    },
+    "old_outputs_reused": {
+      "waves_same_set_2000_vs_4000_100_seeds": 0.19,
+      "relu_same_set_2000_vs_4000_100_seeds": 1.0,
+      "shares_400_seeds": {
+        "3 of 12": 0.1575,
+        "6 of 12": 0.1025,
+        "3 of 24": 0.1475,
+        "5 of 50": 0.1025,
+        "10 of 50": 0.03
+      }
+    },
+    "run_seconds_new_sections": 5.2
+  },
+  "verdicts": {
+    "G0": {
+      "kind": "check of a derived formula",
+      "held": true,
+      "detail": "largest difference 0.00032, must be below 0.003"
+    },
+    "G1": {
+      "kind": "prediction",
+      "held": true,
+      "detail": "largest |model - measured| over the five settings is 0.011, must be at most 0.05"
+    },
+    "G4": {
+      "kind": "prediction",
+      "held": true,
+      "detail": "largest model share 0.153 over smallest 0.025 is 6.15, must be more than 2"
+    },
+    "G2": {
+      "kind": "prediction",
+      "held": true,
+      "detail": "largest |model - measured| over the three doubling steps is 0.037, must be at most 0.09"
+    },
+    "G3": {
+      "kind": "prediction",
+      "held": true,
+      "detail": "largest |model - measured| over the three larger steps is 0.010, must be at most 0.06"
+    },
+    "G5": {
+      "kind": "check of a derived formula",
+      "held": true,
+      "detail": "largest relative gap 0.0056, must be at most 0.01"
+    }
+  }
+}

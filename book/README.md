@@ -172,8 +172,9 @@ chapter, in the order to read them.
 | [44. Benign overfitting](44-benign-overfitting.md) | How fitting noise exactly can be harmless. |
 | [Benign overfitting: fitting the noise without paying for it](notes/supporting/new-inputs/benign-overfitting.md) | Early access. |
 | [45. Pruning and forgetting](45-pruning-and-forgetting.md) | Lottery tickets and catastrophic forgetting. |
-| [Lottery tickets: what pruning costs](notes/supporting/new-inputs/lottery-ticket.md) | Early access. |
 | [Catastrophic forgetting: what a new task costs an old one](notes/supporting/new-inputs/forgetting.md) | Early access. |
+| [Stubbornness and steadfastness: two orders, one ellipse](notes/supporting/new-inputs/stubborn-and-steadfast.md) | Early access. |
+| [Lottery tickets: what pruning costs](notes/supporting/new-inputs/lottery-ticket.md) | Early access. |
 | [46. The dimpled manifold](46-the-dimpled-manifold.md) | Adversarial examples as a step off the data. |
 | [The dimpled manifold, in the squiggly line picture](notes/supporting/new-inputs/dimpled-manifold.md) | Early access. |
 

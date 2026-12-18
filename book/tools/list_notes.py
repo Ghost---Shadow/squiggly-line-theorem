@@ -56,6 +56,8 @@ AFTER_CHAPTER = {
     32: ["supporting/network-shape/depth-separation.md",
          "supporting/network-shape/universal-approximation.md",
          "connections/squiggles-per-parameter.md"],
+    45: ["supporting/new-inputs/forgetting.md",
+         "supporting/new-inputs/stubborn-and-steadfast.md"],
     47: ["supporting-proofs.md", "wishlist.md", "literature-survey.md"],
     49: ["connections/p-versus-np.md", "connections/amplification.md",
          "connections/looped-transformers.md"],

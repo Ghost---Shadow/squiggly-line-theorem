@@ -182,8 +182,9 @@ lists them in that order.
 
 ## After chapter 45, Pruning and forgetting
 
-- [Lottery tickets: what pruning costs](supporting/new-inputs/lottery-ticket.md)
 - [Catastrophic forgetting: what a new task costs an old one](supporting/new-inputs/forgetting.md)
+- [Stubbornness and steadfastness: two orders, one ellipse](supporting/new-inputs/stubborn-and-steadfast.md)
+- [Lottery tickets: what pruning costs](supporting/new-inputs/lottery-ticket.md)
 
 ## After chapter 46, The dimpled manifold
 

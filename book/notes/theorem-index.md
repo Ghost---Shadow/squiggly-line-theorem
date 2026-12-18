@@ -3,7 +3,7 @@
 This page is written by `python scripts/find_theorem.py index --write`. Do not edit it by
 hand. `python scripts/find_theorem.py index --check` fails when it is out of date.
 
-It lists 944 theorems and 307 definitions of the Lean library.
+It lists 956 theorems and 310 definitions of the Lean library.
 
 ## How to look something up
 
@@ -156,10 +156,12 @@ its doc comment says first, and the file (under `lean/SquigglyLine/`).
 - `GET_NEAREST_DISTANCE`: The Euclidean distance from a data point to the nearest point of the ... `Theorem/Defs.lean`
 - `GET_OUTPUT_CHANGE`: How far the output on `features` has moved from its value at the ... `Networks/DoubleDescent.lean`
 - `GET_PARITY`: The parity of a string of bits: 0 if an even number are on, 1 if an ... `Connections/ParityZigzag.lean`
+- `GET_PATTERN_STRENGTH`: The strength of an output pattern: `u @ K @ u` with the kernel ... `Supporting/NewInputs/Steadfastness.lean`
 - `GET_PERCEPTRON_WEIGHTS`: The perceptron's weights after `mistake_count` mistakes. `Supporting/Training/Perceptron.lean`
 - `GET_PHASES_THAT_REACH`: The draws of the phases for which the surface takes the value `label` ... `Theorem/HyperEggCartonReach.lean`
 - `GET_PLANE_DOT`: The dot product of two points of the plane. `Networks/Positions.lean`
 - `GET_POINT_ON_LINE`: The point of the input space at fraction `fraction` along a line. `Connections/SwiGLUTrade.lean`
+- `GET_POINT_STEADFASTNESS`: A point's steadfastness number: `K[i, i]`, the sum of its squared ... `Supporting/NewInputs/Steadfastness.lean`
 - `GET_POSITION_OVERLAP`: The overlap of the sinusoidal signals of two positions, with one ... `Networks/Positions.lean`
 - `GET_PRODUCT_ERROR`: The error of the two-weight model `first_weight * second_weight` on ... `Supporting/Training/Symmetry.lean`
 - `GET_REACHED_POSITIONS`: The input positions that the output at `position` can depend on after ... `Connections/LongContextBounds.lean`
@@ -221,6 +223,7 @@ its doc comment says first, and the file (under `lean/SquigglyLine/`).
 - `INTERPOLATE_WITH_RELU`: The network made of the first `ramp_count` ramps, each scaled to ... `Supporting/NetworkShape/UniversalApproximation.lean`
 - `IS_AFFINE_ON`: `model` is a straight line on the set `stretch`. `Supporting/NetworkShape/DepthSeparation.lean`
 - `IS_ANSWERED_BY_SUMMARY`: The answer depends on the context only through its summary: some ... `Connections/LongContextState.lean`
+- `IS_AT_LEAST_AS_STUBBORN`: The first pattern is at least as stubborn as the second: its strength ... `Supporting/NewInputs/Steadfastness.lean`
 - `IS_BALANCED_SPLIT`: A split is balanced when the two terms of the loss are equal. `Supporting/Training/ComputeBudget.lean`
 - `IS_CAUSAL`: A layer is causal when its output at a position reads no later ... `Connections/LongContext.lean`
 - `IS_IN_SINE_BAND`: The value lies in the band a sine of this amplitude sweeps. `Theorem/RandomPhase.lean`
@@ -1419,6 +1422,21 @@ write the name.
 
 - `same_kernel_gives_same_fitted_curve`: Same kernel, same fitted curve.
 - `same_kernel_gives_same_slope_limit_and_nearest_distance`: Same kernel, same squiggly line.
+
+#### [Steadfastness.lean](../../lean/SquigglyLine/Supporting/NewInputs/Steadfastness.lean): Stubbornness and steadfastness: the two orders of the preliminaries, as
+
+- `outputs_along_a_pattern_move_at_most_root_strength_times_distance`: The outputs along a pattern move by at most root strength times the distance.
+- `some_weight_change_moves_a_pattern_by_root_strength_times_its_length`: The bound is reached.
+- `strength_of_an_eigen_pattern_is_its_eigenvalue`: The strength of an eigen-pattern is its eigenvalue.
+- `more_stubborn_pattern_is_moved_less_by_every_weight_change_budget`: For patterns the steadfastness order is the stubbornness order.
+- `output_at_a_point_moves_at_most_root_steadfastness_times_distance`: The output at a point moves by at most root steadfastness times the distance.
+- `point_steadfastness_is_the_strength_of_the_points_own_pattern`: A point's steadfastness is the strength of the point's own pattern.
+- `adding_features_never_makes_a_point_more_steadfast`: Adding features never makes a point more steadfast.
+- `order_of_two_points_is_kept_while_the_added_features_differ_by_less_than_the_gap`: The order of two points is kept while the added features differ by less than the gap.
+- `points_with_different_limits_keep_their_order_from_some_size_on`: Points with different limits keep their order from some size on.
+- `set_of_most_steadfast_points_settles_when_the_limits_separate_it`: The set of the most steadfast points settles when the limits separate it.
+- `sine_and_cosine_pairs_make_every_point_equally_steadfast`: Sine and cosine pairs make every point equally steadfast.
+- `doubling_the_features_leaves_a_correlation_of_one_over_root_two`: Doubling the features leaves a correlation of one over root two.
 
 ### Supporting/Training
 

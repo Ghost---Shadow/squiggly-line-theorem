@@ -43,7 +43,7 @@ chapter lacks any of the four is also an item.
 <!-- burndown:start -->
 ![Burn-down chart: items still to do against the date, with the straight line to zero](book/notes/burndown.svg)
 
-**ETA 2027-02-22.** 377.0 items are left. The pace so far is 40 items per working day (280 items ticked on 7 working days), and the project is worked on 1 day a week, so that is 9.4 more working days. That is a short history, and the items are not of equal size, so treat it as a guess, not a promise. 6 more items were ticked in overtime, outside the working day. They lower the items left and are not counted in the pace. As of 2026-12-18. The blue line is read from git (every commit that changed this list); the dashed line is the straight line to zero at that pace. When items are added to the list the blue line goes up; such a step is not counted in the pace.
+**ETA 2027-02-21.** 374.0 items are left. The pace so far is 40 items per working day (280 items ticked on 7 working days), and the project is worked on 1 day a week, so that is 9.3 more working days. That is a short history, and the items are not of equal size, so treat it as a guess, not a promise. 6 more items were ticked in overtime, outside the working day. They lower the items left and are not counted in the pace. As of 2026-12-18. The blue line is read from git (every commit that changed this list); the dashed line is the straight line to zero at that pace. When items are added to the list the blue line goes up; such a step is not counted in the pace.
 <!-- burndown:end -->
 
 ## First priority since 2 Dec 2026: the egg carton model
@@ -126,10 +126,11 @@ claim turns out false in general ends as a conditional statement with a countere
 
 ### Stubbornness and steadfastness
 
-- [ ] Lean: the two orders as definitions (the spectrum from the weakest pattern; the diagonal of the kernel), and that they agree where the preliminaries say they do
-- [ ] Does the set of the N most steadfast points stay the same as the model grows? Plain English and Lean: yes when the diagonal has a limit that differs between points (ReLU), no when every point has the same limit (waves with random phase)
-- [ ] The 19%: predict the share of seeds from nested features alone (doubling the features leaves a correlation of 1 over root 2 between the two orders) and compare with the notebook for every N and point count; then say whether an 80-20 rule is involved
-- [ ] What opens up once both are in Lean (a list, then items)
+- [x] Lean: the two orders as definitions (`GET_PATTERN_STRENGTH`, `IS_AT_LEAST_AS_STUBBORN`, `GET_POINT_STEADFASTNESS`), the bound along a pattern and that it is reached, and where the orders agree: a point's number is the strength of the point's own pattern (`Steadfastness.lean`, 12 theorems; page `book/notes/supporting/new-inputs/stubborn-and-steadfast.md`)
+- [x] Does the set of the N most steadfast points stay the same as the model grows? Lean: yes from some size on when the limits of `K[i, i] / p` separate the set (ReLU: the points nearest 0); the limit says nothing when every point has the same limit (random-phase waves), and sine and cosine pairs tie exactly
+- [x] The 19%: predicted from nested features alone with no free number (a Gaussian vector and a half-renewed copy; Lean: the correlation is one over root two). The model is within 0.011 of the measured share in all five settings (6 predictions, all held). Not an 80-20 rule: the share runs from 0.15 to 0.03 with N and the point count
+- [x] What opens up once both are in Lean: the list is Section 7 of the page; the items are the next line
+- [ ] Steadfastness, opened up: when the points learned last also resist longest (a point's learning speed uses its whole row of the kernel); the order under training, where the features move; pruning by steadfastness (chapter 45); `K[i, i]` against the influence of a point's own label; the chance that the set stays as a formula for independent points; the limits `(x² + 1/3)/2` and `1/2` in Lean; the Lean restyled (step 4) and a section in chapter 45 (step 5)
 
 ### When to stop training
 

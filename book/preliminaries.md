@@ -395,8 +395,12 @@ resist? Let the weights move by a length `d`, in any direction.
 (Both bounds are the Cauchy-Schwarz inequality, and some weight change reaches
 each of them. The bound at a point is proved in Lean as
 `output_moves_at_most_length_times_distance`, with the point's row of `A` as the
-feature vector. The bound along a pattern is the same inequality and is not
-stated in that form in the Lean.)
+feature vector. The bound along a pattern, and that it is reached, are
+`outputs_along_a_pattern_move_at_most_root_strength_times_distance` and
+`some_weight_change_moves_a_pattern_by_root_strength_times_its_length`. The two
+orders as definitions, and what happens to the order of the points as the model
+grows, are in
+[Stubbornness and steadfastness: two orders, one ellipse](notes/supporting/new-inputs/stubborn-and-steadfast.md).)
 
 These are ceilings over every possible weight change. What one particular new
 task does to point `i` depends on how alike the features find point `i` and the

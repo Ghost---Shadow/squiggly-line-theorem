@@ -108,6 +108,7 @@ In `SquigglyLine/Supporting/NewInputs/`.
 | `BenignOverfitting` | the nearest fit swallows noise; junk features cap the damage     |
 | `BiasVariance`      | expected squared error = bias² + variance; the floor is the dial |
 | `Forgetting`        | a new task changes old errors through the cross kernel only      |
+| `Steadfastness` | the stubbornness order of patterns and the steadfastness order of points as definitions; when the set of the most steadfast points settles as the model grows |
 | `Pruning`           | pruning subtracts a kernel: slower, farther; when a ticket wins  |
 | `Dimple`            | gentle on the data manifold, steep off it: loss blind, fragile   |
 | `Averaging`         | ensemble error = mean error − spread; the ideal denoiser averages |
@@ -246,6 +247,7 @@ import SquigglyLine.Supporting.NewInputs.NearlySameKernel
 import SquigglyLine.Supporting.NewInputs.BenignOverfitting
 import SquigglyLine.Supporting.NewInputs.BiasVariance
 import SquigglyLine.Supporting.NewInputs.Forgetting
+import SquigglyLine.Supporting.NewInputs.Steadfastness
 import SquigglyLine.Supporting.NewInputs.Pruning
 import SquigglyLine.Supporting.NewInputs.Dimple
 import SquigglyLine.Supporting.NewInputs.Averaging

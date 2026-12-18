@@ -26,6 +26,7 @@ SquigglyLine.adamw_decay_does_not_depend_on_loss_scale: Classical.choice, Quot.s
 SquigglyLine.adamw_shrinks_then_steps: Classical.choice, Quot.sound, propext
 SquigglyLine.adamw_with_no_gradient_after_many_steps: Classical.choice, Quot.sound, propext
 SquigglyLine.adamw_with_no_gradient_shrinks_every_weight: Classical.choice, Quot.sound, propext
+SquigglyLine.adding_features_never_makes_a_point_more_steadfast: Classical.choice, Quot.sound, propext
 SquigglyLine.adding_one_more_ramp: Classical.choice, Quot.sound, propext
 SquigglyLine.adjoint_of_predictor_sums_the_lifts: Classical.choice, Quot.sound, propext
 SquigglyLine.adjoint_of_rescaled_model: Classical.choice, Quot.sound, propext
@@ -202,6 +203,7 @@ SquigglyLine.dominant_term_hyper_egg_carton_covers_its_band: Classical.choice, Q
 SquigglyLine.dot_product_after_two_turns_depends_on_angle_gap: Classical.choice, Quot.sound, propext
 SquigglyLine.doubling_gap_stack_reads_only_its_window: Classical.choice, Quot.sound, propext
 SquigglyLine.doubling_gaps_reach_exactly_a_power_of_two: Classical.choice, Quot.sound, propext
+SquigglyLine.doubling_the_features_leaves_a_correlation_of_one_over_root_two: Classical.choice, Quot.sound, propext
 SquigglyLine.dropout_adds_a_penalty: Classical.choice, Quot.sound, propext
 SquigglyLine.dropout_adds_a_penalty_over_a_dataset: Classical.choice, Quot.sound, propext
 SquigglyLine.dropout_is_weight_decay_for_equal_features: Classical.choice, Quot.sound, propext
@@ -462,6 +464,7 @@ SquigglyLine.momentum_moves_the_edge_of_stability: Classical.choice, Quot.sound,
 SquigglyLine.momentum_step_with_no_momentum_is_the_plain_step: Classical.choice, Quot.sound, propext
 SquigglyLine.more_features_never_lengthen_the_trip: Classical.choice, Quot.sound, propext
 SquigglyLine.more_plates_never_hurt: Classical.choice, Quot.sound, propext
+SquigglyLine.more_stubborn_pattern_is_moved_less_by_every_weight_change_budget: Classical.choice, Quot.sound, propext
 SquigglyLine.more_weights_never_move_the_fit_away: Classical.choice, Quot.sound, propext
 SquigglyLine.moving_a_centre_away_from_the_median_does_not_help: Classical.choice, Quot.sound, propext
 SquigglyLine.moving_along_the_features_is_moving_least: Classical.choice, Quot.sound, propext
@@ -535,10 +538,13 @@ SquigglyLine.one_unit_per_crossing_less_one: Classical.choice, Quot.sound, prope
 SquigglyLine.one_unit_per_turn: Classical.choice, Quot.sound, propext
 SquigglyLine.open_gate_is_a_skip_through_time: Classical.choice, Quot.sound, propext
 SquigglyLine.opposite_signs_of_sine_are_in_different_half_turns: Classical.choice, Quot.sound, propext
+SquigglyLine.order_of_two_points_is_kept_while_the_added_features_differ_by_less_than_the_gap: Classical.choice, Quot.sound, propext
 SquigglyLine.output_and_squared_output_have_means: Classical.choice, Quot.sound, propext
+SquigglyLine.output_at_a_point_moves_at_most_root_steadfastness_times_distance: Classical.choice, Quot.sound, propext
 SquigglyLine.output_at_one_input_is_overlap_with_weights: Classical.choice, Quot.sound, propext
 SquigglyLine.output_mean_is_zero_and_mean_square_has_no_width: Classical.choice, Quot.sound, propext
 SquigglyLine.output_moves_at_most_length_times_distance: Classical.choice, Quot.sound, propext
+SquigglyLine.outputs_along_a_pattern_move_at_most_root_strength_times_distance: Classical.choice, Quot.sound, propext
 SquigglyLine.overlap_of_unit_vectors_equals_one_minus_half_squared_distance: Classical.choice, Quot.sound, propext
 SquigglyLine.overlap_with_pulled_back_vector_is_a_sum: Classical.choice, Quot.sound, propext
 SquigglyLine.overlaps_of_one_arrow_with_all_arrows: Classical.choice, Quot.sound, propext
@@ -562,6 +568,8 @@ SquigglyLine.plates_vanish: Classical.choice, Quot.sound, propext
 SquigglyLine.players_spiral_outward: Classical.choice, Quot.sound, propext
 SquigglyLine.point_is_on_the_line_exactly_when_its_lift_is_on_the_plane: Classical.choice, Quot.sound, propext
 SquigglyLine.point_is_uncovered_exactly_when_further_than_radius: Classical.choice, Quot.sound, propext
+SquigglyLine.point_steadfastness_is_the_strength_of_the_points_own_pattern: Classical.choice, Quot.sound, propext
+SquigglyLine.points_with_different_limits_keep_their_order_from_some_size_on: Classical.choice, Quot.sound, propext
 SquigglyLine.policy_gradient: Classical.choice, Quot.sound, propext
 SquigglyLine.pooling_never_steepens: Classical.choice, Quot.sound, propext
 SquigglyLine.position_is_in_its_own_reach: Classical.choice, Quot.sound, propext
@@ -682,6 +690,7 @@ SquigglyLine.schedule_never_grows_the_error_below_the_edge: Classical.choice, Qu
 SquigglyLine.score_is_at_most_distance_to_a_boundary_point: Classical.choice, Quot.sound, propext
 SquigglyLine.score_whose_prediction_equals_the_label_is_best: Classical.choice, Quot.sound, propext
 SquigglyLine.separate_features_forget_nothing: Classical.choice, Quot.sound, propext
+SquigglyLine.set_of_most_steadfast_points_settles_when_the_limits_separate_it: Classical.choice, Quot.sound, propext
 SquigglyLine.shallow_network_is_continuous: Classical.choice, Quot.sound, propext
 SquigglyLine.shallow_network_needs_one_unit_per_bit_less_one: Classical.choice, Quot.sound, propext
 SquigglyLine.shallow_network_needs_one_unit_per_two_bits: Classical.choice, Quot.sound, propext
@@ -705,6 +714,7 @@ SquigglyLine.signal_is_nearly_untouched_by_junk: Classical.choice, Quot.sound, p
 SquigglyLine.signal_share_after_many_noising_steps: Classical.choice, Quot.sound, propext
 SquigglyLine.signed_distance_has_the_size_of_nearest_distance: Classical.choice, Quot.sound, propext
 SquigglyLine.simplex_is_as_far_apart_as_arrows_get: Classical.choice, Quot.sound, propext
+SquigglyLine.sine_and_cosine_pairs_make_every_point_equally_steadfast: Classical.choice, Quot.sound, propext
 SquigglyLine.sine_covers_its_band_within_half_a_wave: Classical.choice, Quot.sound, propext
 SquigglyLine.sine_fits_any_target_in_its_band_after_a_small_warp: Classical.choice, Quot.sound, propext
 SquigglyLine.sine_has_the_sign_of_its_half_turn: Classical.choice, Quot.sound, propext
@@ -738,6 +748,7 @@ SquigglyLine.softmax_shares_add_to_one: Classical.choice, Quot.sound, propext
 SquigglyLine.some_bit_string_has_each_count: Classical.choice, Quot.sound, propext
 SquigglyLine.some_score_table_cannot_be_matched: Classical.choice, Quot.sound, propext
 SquigglyLine.some_stretch_of_an_even_cut_has_no_kink: Classical.choice, Quot.sound, propext
+SquigglyLine.some_weight_change_moves_a_pattern_by_root_strength_times_its_length: Classical.choice, Quot.sound, propext
 SquigglyLine.spectral_bias: Classical.choice, Quot.sound, propext
 SquigglyLine.split_fit_fits_signal_and_noise: Classical.choice, Quot.sound, propext
 SquigglyLine.split_fit_is_the_nearest_fit: Classical.choice, Quot.sound, propext
@@ -789,6 +800,7 @@ SquigglyLine.stochastic_depth_on_average: Classical.choice, Quot.sound, propext
 SquigglyLine.stored_outputs_stay_right_when_tokens_are_added: Classical.choice, Quot.sound, propext
 SquigglyLine.straight_through_backward_has_the_stand_in_slope: Classical.choice, Quot.sound, propext
 SquigglyLine.straight_through_forward_is_the_hard_step: Classical.choice, Quot.sound, propext
+SquigglyLine.strength_of_an_eigen_pattern_is_its_eigenvalue: Classical.choice, Quot.sound, propext
 SquigglyLine.strength_times_travel_squared_does_not_change: Classical.choice, Quot.sound, propext
 SquigglyLine.strengths_add: Classical.choice, Quot.sound, propext
 SquigglyLine.stretched_clock_shows_only_phases_seen_in_training: Classical.choice, Quot.sound, propext
