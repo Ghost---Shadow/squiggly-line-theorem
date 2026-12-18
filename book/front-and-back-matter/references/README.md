@@ -1,8 +1,8 @@
 # References
 
 Every paper this repository cites, from the one file
-[`references.bib`](../references.bib) that the book and the paper both read.
-This page is written by [`scripts/make_references_page.py`](../scripts/make_references_page.py);
+[`references.bib`](../../../references.bib) that the book and the paper both read.
+This page is written by [`scripts/make_references_page.py`](../../../scripts/make_references_page.py);
 edit the `.bib`, not this page.
 
 A reference is checked at two levels. The first is that the paper exists and
@@ -303,4 +303,4 @@ Guangxiang Zhao, Junyang Lin, Zhiyuan Zhang, Xuancheng Ren, Qi Su and Xu Sun (20
 
 Authors, title and year checked against the publisher or arXiv on 2026-12-02. What this repository says about it is **recalled**, not yet read in the paper.
 
-Previous: [Glossary](front-and-back-matter/glossary/README.md) · Next: [How to cite this book](front-and-back-matter/how-to-cite/README.md)
+Previous: [Glossary](../glossary/README.md) · Next: [How to cite this book](../how-to-cite/README.md)

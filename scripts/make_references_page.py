@@ -132,8 +132,8 @@ def make_page():
         "# References",
         "",
         "Every paper this repository cites, from the one file",
-        "[`references.bib`](../references.bib) that the book and the paper both read.",
-        "This page is written by [`scripts/make_references_page.py`](../scripts/make_references_page.py);",
+        "[`references.bib`](../../../references.bib) that the book and the paper both read.",
+        "This page is written by [`scripts/make_references_page.py`](../../../scripts/make_references_page.py);",
         "edit the `.bib`, not this page.",
         "",
         "A reference is checked at two levels. The first is that the paper exists and",
@@ -147,7 +147,7 @@ def make_page():
     ]
     for entry_type, key, fields in entries:
         lines.extend(format_entry(entry_type, key, fields))
-    lines.append("Previous: [Glossary](front-and-back-matter/glossary/README.md) · Next: [How to cite this book](front-and-back-matter/how-to-cite/README.md)")
+    lines.append("Previous: [Glossary](../glossary/README.md) · Next: [How to cite this book](../how-to-cite/README.md)")
     return "\n".join(lines) + "\n"
 
 
