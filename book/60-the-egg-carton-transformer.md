@@ -643,4 +643,4 @@ smooth in the query's position but exist only at the keys.
 - [@su2021roformer]
 - [@wang2020encoding]
 
-Previous: [59. The prompt](59-the-prompt.md) · Next: [Glossary](glossary.md)
+Previous: [59. The prompt](59-the-prompt.md) · Next: [61. Double descent](61-double-descent.md)

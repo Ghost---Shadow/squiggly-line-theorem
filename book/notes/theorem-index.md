@@ -497,13 +497,13 @@ write the name.
 #### [DoubleDescent.lean](../../lean/SquigglyLine/Networks/DoubleDescent.lean): Double descent, as the travel peak.
 
 - `output_moves_at_most_length_times_distance`: The output on a feature vector moves by at most its length times the distance moved in parameter ... (ch 45)
-- `fit_near_the_start_is_tame_everywhere`: A fit near the start is tame everywhere. (ch 10, 17)
+- `fit_near_the_start_is_tame_everywhere`: A fit near the start is tame everywhere. (ch 10, 17, 61)
 - `root_of_squared_size_over_strength_equals_size_over_root`: The square root of a size squared over a strength is the size over the root of the strength.
 - `floor_times_preimage_length_is_at_most_residual_length`: A strong kernel keeps the preimage short.
 - `travel_is_at_most_residual_over_root_of_kernel_floor`: The travel is large only where the kernel is weak.
 - `kernel_is_symmetric`: The kernel is symmetric.
-- `no_fit_along_a_direction_of_zero_strength`: Strength zero: out of reach. (ch 10)
-- `travel_along_a_direction_equals_residual_over_root_of_strength`: Strength `strength`: the exact price. (ch 10)
+- `no_fit_along_a_direction_of_zero_strength`: Strength zero: out of reach. (ch 10, 61)
+- `travel_along_a_direction_equals_residual_over_root_of_strength`: Strength `strength`: the exact price. (ch 10, 61)
 - `weaker_direction_needs_at_least_as_much_travel`: The peak.
 - `one_training_point_has_tight_features`: With one training point and feature vector `feature_vector`, the kernel is the squared length of ...
 - `travel_for_one_point_equals_error_over_feature_length`: One training point.
@@ -512,10 +512,10 @@ write the name.
 
 - `prediction_from_noisy_labels_is_clean_prediction_plus_recorded_noise`: The noise is recorded beside the pattern.
 - `uncorrelated_label_noise_has_the_same_variance_along_every_direction`: Independent label noise looks the same along every direction.
-- `expected_test_error_is_the_clean_error_plus_noise_variance_times_amplification`: The expected test error is the clean error plus the noise variance times the amplification.
+- `expected_test_error_is_the_clean_error_plus_noise_variance_times_amplification`: The expected test error is the clean error plus the noise variance times the amplification. (ch 61)
 - `gap_to_the_noise_free_curve_is_noise_variance_times_amplification`: Reading 2: the gap to the noise-free curve.
-- `noise_variance_is_the_gap_over_the_amplification`: Reading 1: the height says how much noise.
-- `amplification_is_at_least_use_squared_over_strength`: The peak: a new input that uses a weak weight direction amplifies the noise.
+- `noise_variance_is_the_gap_over_the_amplification`: Reading 1: the height says how much noise. (ch 61)
+- `amplification_is_at_least_use_squared_over_strength`: The peak: a new input that uses a weak weight direction amplifies the noise. (ch 61)
 - `amplification_is_at_most_feature_length_squared_over_kernel_floor`: The second descent: a strong kernel keeps the amplification small.
 - `noise_part_is_at_most_noise_variance_times_feature_length_squared_over_kernel_floor`: Reading 3: what the recorded noise costs at a new input.
 
@@ -531,11 +531,11 @@ write the name.
 - `squared_length_of_correlations_equals_sum_of_squares`: The adjoint of the model sends a vector of outputs to its inner product with each column, and its ...
 - `weakest_weight_strength_falls_as_features_are_added`: A new feature can only weaken the weakest weight direction.
 - `weakest_output_strength_rises_as_features_are_added`: A new feature can only strengthen the weakest output direction.
-- `weakest_strength_falls_until_the_threshold_and_rises_after`: Double descent, the shape: the weakest strength dips at the threshold.
+- `weakest_strength_falls_until_the_threshold_and_rises_after`: Double descent, the shape: the weakest strength dips at the threshold. (ch 61)
 
 #### [DoubleDescentSides.lean](../../lean/SquigglyLine/Networks/DoubleDescentSides.lean): The two sides of the double descent peak: when is the model on the left the
 
-- `left_model_is_better_exactly_when_the_noise_is_above_the_crossing_level`: The left model is better exactly when the noise is above the crossing level.
+- `left_model_is_better_exactly_when_the_noise_is_above_the_crossing_level`: The left model is better exactly when the noise is above the crossing level. (ch 61)
 - `with_no_more_amplification_on_the_right_the_noise_never_makes_the_left_better`: When the right model amplifies no more, noise never helps the left.
 - `best_model_on_the_left_balances_clean_gain_against_noise_let_in`: The best model balances clean gain against noise let in.
 - `fitted_labels_of_least_squares_add_up_to_one_share_per_feature`: One share per feature.
@@ -543,20 +543,20 @@ write the name.
 - `fitting_twice_is_fitting_once`: Fitting the fitted labels again changes nothing.
 - `squared_influences_at_the_training_inputs_add_up_to_the_feature_count`: At the training inputs the amplification adds up to the feature count.
 - `at_the_training_inputs_each_feature_lets_in_one_share_of_the_noise`: At the training inputs each feature lets in one share of the noise.
-- `next_feature_helps_exactly_when_its_energy_is_above_the_noise_per_point_left`: One more feature helps exactly when its energy is above the noise per point left.
-- `with_energy_falling_as_one_over_the_square_the_best_model_is_half_way`: With energy falling as one over the square, the best model is half way.
-- `label_noise_never_moves_the_best_model_to_the_right`: Label noise never moves the best model to the right.
+- `next_feature_helps_exactly_when_its_energy_is_above_the_noise_per_point_left`: One more feature helps exactly when its energy is above the noise per point left. (ch 61)
+- `with_energy_falling_as_one_over_the_square_the_best_model_is_half_way`: With energy falling as one over the square, the best model is half way. (ch 61)
+- `label_noise_never_moves_the_best_model_to_the_right`: Label noise never moves the best model to the right. (ch 61)
 - `in_the_gaussian_model_noise_is_amplified_exactly_past_half_way`: In the Gaussian model the noise is amplified exactly past half way.
-- `slowly_falling_tail_stops_the_best_model_early`: A slowly falling tail stops the best model early.
-- `quickly_falling_tail_keeps_the_next_feature_worth_adding`: A quickly falling tail keeps the next feature worth adding.
+- `slowly_falling_tail_stops_the_best_model_early`: A slowly falling tail stops the best model early. (ch 61)
+- `quickly_falling_tail_keeps_the_next_feature_worth_adding`: A quickly falling tail keeps the next feature worth adding. (ch 61)
 - `power_tail_with_exponent_at_most_one_falls_slowly`: A power tail with exponent at most one falls slowly.
 - `past_the_peak_the_risk_is_predicting_zero_minus_signal_recovered_plus_noise_let_in`: Past the peak: predicting zero, minus the signal recovered, plus what is let in.
 - `past_the_peak_one_more_empty_feature_helps_exactly_when_it_damps_more_than_it_loses`: Past the peak, one more feature with no signal helps exactly when it damps more than it loses.
 - `twice_the_geometric_mean_is_at_most_the_sum`: Twice the geometric mean of two numbers that are not negative is at most their sum.
 - `past_the_peak_the_risk_is_above_kept_signal_plus_the_rest_over_the_kept_share`: Past the peak the risk is above the kept share of the signal plus the rest divided by the kept ...
 - `past_the_peak_the_risk_is_above_twice_the_geometric_mean_of_signal_and_the_rest`: Past the peak the risk is above twice the geometric mean of the signal in the model and the rest.
-- `target_that_fits_in_half_the_points_is_best_learned_on_the_left_when_signal_is_above_noise`: A target that fits in half the points is best learned on the left when the signal is above the ...
-- `with_equally_weak_features_no_model_on_the_left_beats_predicting_zero`: With equally weak features no model on the left beats predicting zero.
+- `target_that_fits_in_half_the_points_is_best_learned_on_the_left_when_signal_is_above_noise`: A target that fits in half the points is best learned on the left when the signal is above the ... (ch 61)
+- `with_equally_weak_features_no_model_on_the_left_beats_predicting_zero`: With equally weak features no model on the left beats predicting zero. (ch 61)
 - `with_equally_weak_features_every_feature_added_past_the_peak_helps`: With equally weak features every feature added past the peak helps.
 - `with_equally_weak_features_all_of_them_beat_predicting_zero_exactly_when_signal_per_feature_is_above_noise_per_spare_feature`: With equally weak features, going beyond the wall is worth it exactly when the signal per feature ...
 
@@ -629,9 +629,9 @@ write the name.
 - `leverage_is_between_zero_and_one`: Leverage is between zero and one.
 - `influence_on_another_fit_is_at_most_root_of_leverage_times_one_minus_leverage`: The influence on another point's fit is limited by the leverage.
 - `miss_of_a_shifted_label_moves_by_the_shift_times_one_minus_leverage`: The miss at a wrong label moves by the shift times one minus the leverage.
-- `model_that_fits_every_label_has_no_miss_to_score`: A model that fits every label has no miss to score.
+- `model_that_fits_every_label_has_no_miss_to_score`: A model that fits every label has no miss to score. (ch 61)
 - `a_wrong_label_and_a_sharp_curve_give_the_same_labels`: A wrong label and a sharp curve give the same labels.
-- `no_score_of_the_labels_alone_tells_a_wrong_label_from_a_sharp_curve`: No score of the labels alone tells the two apart.
+- `no_score_of_the_labels_alone_tells_a_wrong_label_from_a_sharp_curve`: No score of the labels alone tells the two apart. (ch 61)
 - `two_labels_too_far_apart_for_the_slope_limit_cannot_both_be_nearly_right`: With a slope limit, two labels too far apart cannot both be nearly right.
 - `label_that_does_not_come_back_was_wrong`: A label that does not come back was wrong.
 - `models_that_disagree_by_more_than_twice_the_tolerance_cannot_both_be_right`: Two models that disagree by more than twice the tolerance cannot both be right.
@@ -663,7 +663,7 @@ write the name.
 - `residual_size_falls_in_a_straight_line`: The size of the residual falls in a straight line along the path to a fit.
 - `fraction_of_the_path_is_that_fraction_of_the_distance`: A fraction of the way along the path is that fraction of the whole distance away from the start.
 - `budget_of_travel_buys_its_share_of_the_loss`: Loss gap = distance × steepness. (ch 9)
-- `more_weights_never_move_the_fit_away`: More weights never move the fit away. (ch 9)
+- `more_weights_never_move_the_fit_away`: More weights never move the fit away. (ch 9, 61)
 
 #### [MarkovChains.lean](../../lean/SquigglyLine/Networks/MarkovChains.lean): A chain of Markov chains.
 
@@ -1730,7 +1730,7 @@ write the name.
 
 #### [WeightDecay.lean](../../lean/SquigglyLine/Supporting/Training/WeightDecay.lean): Weight decay, early stopping and spare parameters are one thing.
 
-- `early_stopping_leaves_at_most_what_weight_decay_leaves`: Early stopping cuts at least as hard as weight decay. (ch 20)
+- `early_stopping_leaves_at_most_what_weight_decay_leaves`: Early stopping cuts at least as hard as weight decay. (ch 20, 61)
 - `matching_penalty_gives_the_same_share`: The matching penalty. (ch 20)
 - `weight_decay_leaves_a_share_of_the_residual`: What weight decay leaves. (ch 20)
 - `weight_decay_fit_is_a_resting_point`: The resting point. (ch 20)

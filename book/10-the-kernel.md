@@ -122,7 +122,9 @@ has no such leash.
 ![Test error and travel against the number of parameters. Both peak where the model has as many parameters as training points.](../graphs/double_descent.png)
 
 Unable to fit the noise is safe. Barely able is the worst case. Easily
-able is safe again. That is double descent.
+able is safe again. That is double descent. What the noise adds, which
+side of the peak is better and what the peak says about wrong labels are
+in [chapter 61](61-double-descent.md).
 
 ## Run it yourself
 

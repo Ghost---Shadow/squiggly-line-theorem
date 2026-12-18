@@ -54,10 +54,6 @@ to it when a word is new.
 | [10. The kernel](10-the-kernel.md) | Training sees only the kernel; one factor per step; double descent. |
 | [A chain of Markov chains](notes/networks/chain-of-markov-chains.md) | Early access. |
 | [The bridge between the Fourier model and the ReLU wind tunnel](notes/networks/fourier-and-relu-bridge.md) | Early access. |
-| [Double descent, as the travel peak](notes/networks/double-descent.md) | Early access. |
-| [Noise on the double descent curve: three readings](notes/networks/noise-on-double-descent.md) | Early access. |
-| [The two sides of the double descent peak](notes/networks/double-descent-sides.md) | Early access. |
-| [Denoising a dataset with double descent](notes/networks/denoising-with-double-descent.md) | Early access. |
 | [Tent waves and hinges: the two wave families with ReLUs](notes/networks/relu-tent-families.md) | Early access. |
 | [How many different features a ReLU layer has at the training points](notes/networks/relu-rank.md) | Early access. |
 | [11. The lift](11-the-lift.md) | Squiggly below, flat above: Fourier features, bumps and positions. |
@@ -205,7 +201,6 @@ each says so.
 | [Test-time compute: three ways to spend more on one question](notes/connections/test-time-compute.md) | Early access. |
 | [50. The egg carton](50-the-egg-carton.md) | The squiggly line theorem for a surface with two inputs: steeper and no better in full, closer for one term and under a squeeze. |
 | [The egg carton: the squiggly line theorem for a surface](notes/connections/egg-carton.md) | Early access. |
-| [Double descent for the egg carton](notes/connections/double-descent-egg-carton.md) | Early access. |
 | [The egg carton with no dominant term: closer, in distribution](notes/connections/hyper-egg-carton-reach.md) | Early access. |
 | [51. Sums of waves and fractal curves](51-the-wave-series.md) | The slope of a sum of waves, and when a series of waves keeps a finite slope: the geometric case, proved and measured. |
 | [How steep is a sum of waves? Fourier series and fractals, step 1 and 2](notes/connections/fourier-series.md) | Early access. |
@@ -231,6 +226,12 @@ each says so.
 | [The position-score transformer](notes/connections/position-score-transformer.md) | Early access. |
 | [A continuous Q, K and V: thinning the keys](notes/connections/thinned-keys.md) | Early access. |
 | [An audit of the connections](notes/connections/README.md) | Early access. |
+| [61. Double descent](61-double-descent.md) | The peak where a model can just fit its data: why it is there, what label noise adds to it, which side of it is better, with one input and with two, and what it says about wrong labels. |
+| [Double descent, as the travel peak](notes/networks/double-descent.md) | Early access. |
+| [Noise on the double descent curve: three readings](notes/networks/noise-on-double-descent.md) | Early access. |
+| [The two sides of the double descent peak](notes/networks/double-descent-sides.md) | Early access. |
+| [Double descent for the egg carton](notes/connections/double-descent-egg-carton.md) | Early access. |
+| [Denoising a dataset with double descent](notes/networks/denoising-with-double-descent.md) | Early access. |
 
 ### Back matter
 

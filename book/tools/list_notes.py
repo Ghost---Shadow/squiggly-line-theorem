@@ -42,10 +42,7 @@ AFTER_CHAPTER = {
     8: ["RESOLUTION.md", "EXPERIMENT_LOG.md"],
     9: ["networks/fourier-parameters.md", "networks/travel-loss.md"],
     10: ["networks/chain-of-markov-chains.md", "networks/fourier-and-relu-bridge.md",
-         "networks/double-descent.md", "networks/noise-on-double-descent.md",
-         "networks/double-descent-sides.md",
-         "networks/denoising-with-double-descent.md", "networks/relu-tent-families.md",
-         "networks/relu-rank.md"],
+         "networks/relu-tent-families.md", "networks/relu-rank.md"],
     11: ["networks/kernel-trick.md", "networks/fourier-lift.md", "networks/radial-basis.md",
          "networks/position-embeddings.md"],
     12: ["networks/three-polarizers.md", "networks/wind-tunnel-and-polarizers.md",
@@ -62,8 +59,7 @@ AFTER_CHAPTER = {
     47: ["supporting-proofs.md", "wishlist.md", "literature-survey.md"],
     49: ["connections/p-versus-np.md", "connections/amplification.md",
          "connections/looped-transformers.md", "connections/test-time-compute.md"],
-    50: ["connections/egg-carton.md", "connections/double-descent-egg-carton.md",
-         "connections/hyper-egg-carton-reach.md"],
+    50: ["connections/egg-carton.md", "connections/hyper-egg-carton-reach.md"],
     51: ["connections/fourier-series.md", "connections/fourier-fractal.md"],
     53: ["connections/swiglu.md", "connections/swiglu-trade.md"],
     54: ["connections/long-context-positions.md"],
@@ -73,6 +69,9 @@ AFTER_CHAPTER = {
     59: ["connections/long-context-sources.md"],
     60: ["connections/egg-carton-transformer.md", "connections/position-score-transformer.md",
          "connections/thinned-keys.md", "connections/README.md"],
+    61: ["networks/double-descent.md", "networks/noise-on-double-descent.md",
+         "networks/double-descent-sides.md", "connections/double-descent-egg-carton.md",
+         "networks/denoising-with-double-descent.md"],
 }
 
 THEOREM_INDEX = "theorem-index.md"   # back matter, web only

@@ -36,10 +36,6 @@ lists them in that order.
 
 - [A chain of Markov chains](networks/chain-of-markov-chains.md)
 - [The bridge between the Fourier model and the ReLU wind tunnel](networks/fourier-and-relu-bridge.md)
-- [Double descent, as the travel peak](networks/double-descent.md)
-- [Noise on the double descent curve: three readings](networks/noise-on-double-descent.md)
-- [The two sides of the double descent peak](networks/double-descent-sides.md)
-- [Denoising a dataset with double descent](networks/denoising-with-double-descent.md)
 - [Tent waves and hinges: the two wave families with ReLUs](networks/relu-tent-families.md)
 - [How many different features a ReLU layer has at the training points](networks/relu-rank.md)
 
@@ -211,7 +207,6 @@ lists them in that order.
 ## After chapter 50, The egg carton
 
 - [The egg carton: the squiggly line theorem for a surface](connections/egg-carton.md)
-- [Double descent for the egg carton](connections/double-descent-egg-carton.md)
 - [The egg carton with no dominant term: closer, in distribution](connections/hyper-egg-carton-reach.md)
 
 ## After chapter 51, Sums of waves and fractal curves
@@ -254,6 +249,14 @@ lists them in that order.
 - [The position-score transformer](connections/position-score-transformer.md)
 - [A continuous Q, K and V: thinning the keys](connections/thinned-keys.md)
 - [An audit of the connections](connections/README.md)
+
+## After chapter 61, Double descent
+
+- [Double descent, as the travel peak](networks/double-descent.md)
+- [Noise on the double descent curve: three readings](networks/noise-on-double-descent.md)
+- [The two sides of the double descent peak](networks/double-descent-sides.md)
+- [Double descent for the egg carton](connections/double-descent-egg-carton.md)
+- [Denoising a dataset with double descent](networks/denoising-with-double-descent.md)
 
 ## Back matter
 
