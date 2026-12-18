@@ -87,6 +87,10 @@ clearance.
 - [x] Rubber disc: a figure, and the comparison with the printed plate written up
 - [x] Rubber disc: a place in the book (a section of chapter 12, the author chose on 3 Dec 2026)
 
+## The proposal of 22 Dec 2026
+
+`book/proposals/proposal-20261222.md` was collected on 18 Dec 2026 from the hand-offs of 2 Dec and 18 Dec, at the author's word. It adds no item: everything in it is an unticked item of this file already, or a decision that is the author's.
+
 ## The proposal of 15 Dec 2026
 
 Added on 18 Dec 2026 from `book/proposals/proposal-20261215.md` (the author's asks of 11, 12 and 16 Dec
