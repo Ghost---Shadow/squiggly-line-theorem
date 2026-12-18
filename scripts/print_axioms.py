@@ -63,7 +63,8 @@ def _our_roots():
     """The top modules of the library, as a Lean list: the folders of the parts, which hold Lean files."""
     names = sorted({
         path.relative_to(ROOT / "book").parts[0] for path in (ROOT / "book").rglob("*.lean")
-        if ".lake" not in path.parts and len(path.relative_to(ROOT / "book").parts) > 1
+        if ".lake" not in path.parts and path.relative_to(ROOT / "book").parts[0] != "tools"
+        and len(path.relative_to(ROOT / "book").parts) > 1
     })
     return "[" + ", ".join("`«" + name + "»" for name in names) + ", `SquigglyLine]"
 

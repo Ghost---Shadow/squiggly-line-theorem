@@ -1,4 +1,4 @@
-"""Rename theorems everywhere they are named, from lean/RENAMES-theorems.txt.
+"""Rename theorems everywhere they are named, from book/notes/lean/RENAMES-theorems.txt.
 
     python scripts/rename_theorems.py            # apply every pair
     python scripts/rename_theorems.py --check    # fail if an old name is still in use
@@ -10,7 +10,7 @@ Lean sources, the Markdown of the book (not its proposals), book/notes/, the REA
 the paper (where an underscore is written `\\_`), and the notebooks and scripts
 of experiments/.
 
-After a run, build Lean (`lake build` in lean/) and run the two text checks
+After a run, build Lean (`lake build` in book/) and run the two text checks
 (`book/tools/check_book.py`, `scripts/check_docs_lean.py`). A rename never
 changes the mathematics, so the build must pass exactly as before.
 """
@@ -19,7 +19,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-MAPPING = ROOT / "lean" / "RENAMES-theorems.txt"
+MAPPING = ROOT / "book" / "notes" / "lean" / "RENAMES-theorems.txt"
 NAME_CHARACTER = r"[A-Za-z0-9_']"
 
 
@@ -45,11 +45,8 @@ def list_files():
             path for path in book.rglob(pattern)
             if not any(part in skipped for part in path.relative_to(book).parts)
         ]
-    files += [path for path in (ROOT / "lean").glob("*.md")]
     files += [ROOT / "README.md", ROOT / "CONTRIBUTING.md"]
     files += list((ROOT / "paper").rglob("*.tex"))
-    files += list((ROOT / "experiments").rglob("*.ipynb"))
-    files += list((ROOT / "experiments").rglob("*.py"))
     return sorted(set(files))
 
 

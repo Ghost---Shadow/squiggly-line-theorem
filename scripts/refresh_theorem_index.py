@@ -35,7 +35,7 @@ TOOL = REPOSITORY / "scripts" / "find_theorem.py"
 def list_sources() -> list[Path]:
     """Every file the page is made from."""
     book = REPOSITORY / "book"
-    sources = [TOOL, book / "SquigglyLine.lean", REPOSITORY / "lean" / "RENAMES-theorems.txt"]
+    sources = [TOOL, book / "SquigglyLine.lean", book / "notes" / "lean" / "RENAMES-theorems.txt"]
     sources.extend(path for path in book.rglob("*.lean") if ".lake" not in path.parts)
     sources.extend(path for path in book.rglob("*.md") if ".lake" not in path.parts and "build" not in path.parts)
     return [source for source in sources if source.exists()]

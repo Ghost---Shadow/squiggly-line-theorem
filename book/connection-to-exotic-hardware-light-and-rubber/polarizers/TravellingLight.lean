@@ -6,7 +6,7 @@ and the screen the light travels across a gap. This file assumes two things
 about a gap and nothing else: it is linear (the light of two sources is the
 sum of their lights), and it is the same at every place (move the light one
 point sideways, and what arrives moves one point sideways). The gap of the
-simulation in `experiments/optics/optics.py` has both properties.
+simulation in `book/utils/optics/optics.py` has both properties.
 
 * `wave_keeps_its_direction`: a wave that enters such a gap leaves as the
   same wave, multiplied by one number. A gap never turns one wave into
@@ -463,7 +463,7 @@ value for `book/connection-to-exotic-hardware-light-and-rubber/polarizer-classif
 1. **The second pass.** `turning_plate_makes_three_waves`,
    `turning_plate_makes_one_wave_of_circular_light` and
    `three_waves_arrive_as_three_waves` were written straight into this file
-   and have not had the port and second pass of `lean/PORTING.md`.
+   and have not had the port and second pass of `book/notes/lean/PORTING.md`.
 2. **The up part.** `plate_on_horizontal_light` also gives an up part,
    `sin(2θ)/2`. Show that across a turning plate it is two waves, to the two
    sides, with no wave straight on. With the across part that gives the

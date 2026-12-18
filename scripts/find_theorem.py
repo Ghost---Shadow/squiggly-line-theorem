@@ -19,11 +19,11 @@ build, no network, no cache) and takes well under two seconds.
 
 What it reads:
 
-* lean/SquigglyLine/**/*.lean and book/SquigglyLine.lean (the folders named
+* book/**/*.lean and book/SquigglyLine.lean (the folders named
   Tests are skipped unless --include-tests is given);
 * book/*.md, book/notes/**/*.md, README.md, paper/**/*.tex, experiments/**/*.ipynb
   and experiments/**/*.py, to find where each name is mentioned;
-* lean/RENAMES-theorems.txt, so that an old name finds the new one.
+* book/notes/lean/RENAMES-theorems.txt, so that an old name finds the new one.
 
 Run `python scripts/find_theorem.py --help` for the examples and for what the
 tool does not do.
@@ -46,7 +46,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 LEAN_FOLDER = ROOT / "book"   # the Lean files sit in the folders of the pages of the book
 LEAN_ROOT_FILE = ROOT / "book" / "SquigglyLine.lean"
-RENAMES_FILE = ROOT / "lean" / "RENAMES-theorems.txt"
+RENAMES_FILE = ROOT / "book" / "notes" / "lean" / "RENAMES-theorems.txt"
 INDEX_PAGE = ROOT / "book" / "notes" / "theorem-index.md"
 
 ROOT_NAMESPACE = "SquigglyLine"
@@ -79,7 +79,7 @@ matches follow with exit 0.
 
 what this does not do:
   * It does not know Mathlib. A name that is not declared under
-    lean/SquigglyLine is not in the index.
+    book is not in the index.
   * Cross references are by name. A name used only through `open`, through an
     alias, through a macro or through a structure projection such as
     `random_model.marginal` is matched only when the declared name is dotted
@@ -423,7 +423,7 @@ def lean_paths(include_tests: bool) -> list[Path]:
     )
     wanted = []
     for path in paths:
-        if ".lake" in path.parts or "scratch" in path.parts:
+        if ".lake" in path.parts or "scratch" in path.parts or "tools" in path.relative_to(ROOT / "book").parts[:1]:
             continue
         if "lean-tests" in path.parts and not include_tests:
             continue
@@ -508,7 +508,7 @@ def text_file_paths() -> list[Path]:
     if (ROOT / "README.md").exists():
         paths.append(ROOT / "README.md")
     paths += sorted((ROOT / "paper").rglob("*.tex"))
-    for folder, pattern in (("experiments", "*.ipynb"), ("experiments", "*.py"), ("book", "*.ipynb")):
+    for folder, pattern in (("book", "*.ipynb"), ("book", "*.py")):
         paths += sorted(
             path for path in (ROOT / folder).rglob(pattern)
             if ".ipynb_checkpoints" not in path.parts and ".lake" not in path.parts
@@ -592,7 +592,7 @@ def collect_text_mentions(index: Index) -> int:
 
 
 def read_renames() -> dict[str, str]:
-    """The pairs `old_name new_name` of lean/RENAMES-theorems.txt."""
+    """The pairs `old_name new_name` of book/notes/lean/RENAMES-theorems.txt."""
     renames: dict[str, str] = {}
     if not RENAMES_FILE.exists():
         return renames
@@ -1607,12 +1607,12 @@ def render_index_page(index: Index) -> str:
     out.append("The output is YAML, without the keys that are empty. Add `--json` for JSON with every key.")
     out.append("`search` ranks by name, doc comment, section heading and statement. `show` prints the")
     out.append("statement, where it is quoted and what uses it. An old name from")
-    out.append(f"[RENAMES-theorems.txt]({link_to('lean/RENAMES-theorems.txt')}) finds the new one.")
+    out.append(f"[RENAMES-theorems.txt]({link_to('book/notes/lean/RENAMES-theorems.txt')}) finds the new one.")
     out.append("`python scripts/find_theorem.py --help` has more examples.")
     out.append("")
     out.append("## What this does not do")
     out.append("")
-    out.append("- It does not know Mathlib. Only names declared under `lean/SquigglyLine` are here.")
+    out.append("- It does not know Mathlib. Only names declared under `book` are here.")
     out.append("- Cross references are by name. A name used only through `open`, an alias, a macro or a")
     out.append("  structure projection may be missed. A name inside a comment is not a use.")
     out.append("  A name counts as used only if its file is the same file or one it imports.")

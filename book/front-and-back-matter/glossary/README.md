@@ -80,6 +80,6 @@ introduced.
 | `GET_PARITY` | 0 if an even number of bits are on, 1 if an odd number are | [`ParityZigzag.lean`](../../connection-to-famous-problems/parity-is-a-zigzag/ParityZigzag.lean) |
 
 The names of older definitions, for readers who come from the paper, are
-listed in [`lean/RENAMES.txt`](../../../lean/RENAMES.txt).
+listed in [`book/notes/lean/RENAMES.txt`](../../notes/lean/RENAMES.txt).
 
 Previous: [61. Double descent](../../connection-to-double-descent/double-descent/README.md) · Next: [References](../references/README.md)

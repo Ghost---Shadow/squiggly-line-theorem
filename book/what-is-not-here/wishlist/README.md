@@ -105,7 +105,7 @@ Each problem has a status:
 
 Larger aims that are out of reach for now are in `book/what-is-not-here/wishlist/README.md`.
 
-Definitions and proved results are in `lean/SquigglyLine/`, in one folder
+Definitions and proved results are in `book/`, in one folder
 for each group of the README. Plain-language background is in the other
 notes under `book/notes/`, grouped the same way.
 

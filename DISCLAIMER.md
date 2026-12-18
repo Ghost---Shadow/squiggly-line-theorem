@@ -133,7 +133,7 @@ any of them could in principle accept a false proof. This is rare, but it is not
 
 The Lean code was rewritten to be readable ("pythonic"). A restyle can change a statement by
 accident. This repository guards against it with
-`book/lean-tests/StatementsUnchanged.lean` and `lean/tools/StatementFingerprint.lean`,
+`book/lean-tests/StatementsUnchanged.lean` and `book/tools/StatementFingerprint.lean`,
 which hash every statement. These catch accidental changes in what was checked at the time.
 They cannot say the original statement was the right one.
 
@@ -180,14 +180,14 @@ the link from model to real networks as a claim of a different kind.
 2. **Read the definitions it uses.** Follow each capitalised name to where it is defined,
    and ask what each one assumes (the optimiser, the loss, linearity, the setting). These
    assumptions are not in the hypothesis list.
-3. **Build it.** From `lean/`, run `lake build`. Search for `sorry`, `axiom`,
-   `native_decide` and `unsafe` in `lean/SquigglyLine`.
+3. **Build it.** From `book/`, run `lake build`. Search for `sorry`, `axiom`,
+   `native_decide` and `unsafe` in `book`.
 4. **List the axioms a theorem uses.** Add `#print axioms SquigglyLine.theorem_name` to a
    scratch file importing `SquigglyLine`. Expect only `propext`, `Classical.choice` and
    `Quot.sound`. Anything else, or `sorryAx`, is a red flag.
 5. **Look for an instance.** Can you find numbers that satisfy every hypothesis? If not, the
    theorem may be empty.
-6. **Check against the experiments.** The notebooks under `experiments/` test the claims with
+6. **Check against the experiments.** The notebooks in the folders of the pages test the claims with
    numbers. A check that cannot fail would prove nothing, so they are written to be able to
    fail.
 7. **Read the "What is not shown" section** of each chapter for what the theorem does not

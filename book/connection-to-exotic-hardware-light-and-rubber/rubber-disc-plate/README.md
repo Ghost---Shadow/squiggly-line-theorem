@@ -134,7 +134,7 @@ delay, and squeezing across is how to get a negative delay.
   are not known here.
 - **Nothing about light spreading.** These are statements at one point. What the
   whole array does to a digit, with the light spreading between the plate and
-  the screen, is the simulation's job (`experiments/optics/`).
+  the screen, is the simulation's job (`book/utils/optics/`).
 
 ## How this meets the squiggly line
 

@@ -701,7 +701,7 @@ neighbours were alike.
 
 From [`steadfast_points_egg_carton.ipynb`](steadfast_points_egg_carton.ipynb).
 The predictions were written and committed on 18 Dec 2026 before the notebook existed
-([the prediction file](../../../experiments/connections/PREDICTIONS-steadfast-egg-carton.md)).
+([the prediction file](PREDICTIONS-steadfast-egg-carton.md)).
 **All 16 items held**: 7 predictions, 4 checks of formulas derived by hand, and 5 checks of
 proved or recalled statements. A second reader recomputed the three derived formulas and
 the weakest of the shares with a separate script and seed (below).

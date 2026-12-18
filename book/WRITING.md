@@ -126,7 +126,7 @@ A chapter explains with pictures as well as words. While you write it, add:
   disagree with the text.
 - **Graphs** of the measured numbers of "Run it yourself", from the notebook:
   the quantity the theorem is about against what it depends on, with the
-  bound drawn on the same axes (the rules are in `experiments/WRITING.md`,
+  bound drawn on the same axes (the rules are in `book/utils/WRITING.md`,
   "Rules for figures").
 
 Put each picture right after the sentence it explains, with one sentence

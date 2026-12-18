@@ -5,7 +5,7 @@
 Notes from 11 Nov 2026. This corrects a slogan used earlier in this project:
 "a squigglier curve is closer to the data, in a direction training cannot
 use". That was too strong. Each statement below is marked **proved** (in
-`lean/`), **checked**, or **open**.
+the Lean files of the page), **checked**, or **open**.
 
 ## What the nearest-point distance really measures
 

@@ -115,7 +115,7 @@ It is also hard to maintain, because nobody can safely change a line they
 cannot read. The position taken here is that named, chunked statements beat
 it: they are easier to check, easier to change and open to far more readers.
 
-![The squiggly line theorem side by side. On the left, the statement as first written, with 13 single-letter and Greek names marked. On the right, the same statement with named givens, one quantity per line, a short comment where a line needs a reason, and one named claim per block.](graphs/readme_before_and_after.png)
+![The squiggly line theorem side by side. On the left, the statement as first written, with 13 single-letter and Greek names marked. On the right, the same statement with named givens, one quantity per line, a short comment where a line needs a reason, and one named claim per block.](book/figures/readme_before_and_after.png)
 
 The picture is drawn from the repository by
 [`scripts/readme_before_after.py`](scripts/readme_before_after.py): the left
@@ -171,14 +171,14 @@ The rules:
 - **Tested.** The move to this style was checked by fingerprint: every
   theorem and definition is hashed with names, `let`s and layout ignored,
   and the hash before and after must agree
-  ([`StatementFingerprint.lean`](lean/tools/StatementFingerprint.lean)). The
+  ([`StatementFingerprint.lean`](book/tools/StatementFingerprint.lean)). The
   headline theorem is also checked against its original text in
   [`lean-tests/`](book/lean-tests). A misspelt name is a build error.
 
 Every Lean file in the project is written this way. The rules are in
-[`lean/STYLE.md`](lean/STYLE.md), the model file is
+[`book/notes/lean/STYLE.md`](book/notes/lean/STYLE.md), the model file is
 [`SquigglyLineTheorem.lean`](book/the-squiggly-line-theorem/the-sine/SquigglyLineTheorem.lean),
-and [`lean/RENAMES.txt`](lean/RENAMES.txt) lists the old and new name of
+and [`book/notes/lean/RENAMES.txt`](book/notes/lean/RENAMES.txt) lists the old and new name of
 every definition, for readers who come from the paper.
 
 ## How does this help me?
@@ -512,7 +512,7 @@ covers the data there is no floor, and the distance follows
 `0.2974 / frequency` ([`book/details-folds/RESOLUTION/saturation_scaling.ipynb`](book/details-folds/RESOLUTION/saturation_scaling.ipynb);
 the constant is `(2 − 8/π²) / 4`, derived in `book/details-folds/RESOLUTION/README.md` §6).
 
-![Nearest-point distance against frequency for two amplitudes. With the narrow band the curve levels off at the floor. With the band that covers the data it keeps falling along the closed form.](graphs/readme_floor.png)
+![Nearest-point distance against frequency for two amplitudes. With the narrow band the curve levels off at the floor. With the band that covers the data it keeps falling along the closed form.](book/figures/readme_floor.png)
 
 **Length alone is not enough.** A straight line as long as the frequency-64
 sine has a nearest-point distance of 0.50, against 0.02 for the sine. About 99%
@@ -534,7 +534,7 @@ A wider network does not start closer. With unscaled weights it starts much
 further away, because the output grows with width. For a 1-D input, width does
 not add arc length (3.4 to 3.6 from width 2 to 512) and depth adds some (3.4
 to 5.1 from 1 to 16 layers;
-[`experiments/scripts_moved/random_relu_length.ipynb`](experiments/scripts_moved/random_relu_length.ipynb)).
+[`book/connection-to-the-wind-tunnel/relu-rank/random_relu_length.ipynb`](book/connection-to-the-wind-tunnel/relu-rank/random_relu_length.ipynb)).
 
 ## 7. The proofs
 
@@ -712,16 +712,16 @@ pip install -r requirements.txt
 cd scripts
 
 python frequency_isolation.py    # the main experiment, ~10 s
-jupyter nbconvert --to notebook --execute --inplace ../experiments/scripts_moved/saturation_scaling.ipynb   # what sets the floor, several minutes
+jupyter nbconvert --to notebook --execute --inplace ../book/connection-to-the-wind-tunnel/relu-rank/random_relu_length.ipynb   # what sets the floor, several minutes
 python initial_mse.py            # random networks at five widths, ~1 min
 python audit_legacy_metrics.py   # reproduces the defects listed below
 python readme_figures.py         # redraws the figures on this page, ~2 min
 cd ..
 
-# the experiments that moved into notebooks (experiments/scripts_moved/):
+# the experiments that moved into notebooks (next to their pages):
 jupyter nbconvert --to notebook --execute --inplace book/connection-to-the-wind-tunnel/wind-tunnel-and-polarizers/fourier_params.ipynb       # what adding parameters changes, ~1 min
 jupyter nbconvert --to notebook --execute --inplace book/connection-to-the-wind-tunnel/relu-tent-families/double_descent.ipynb       # test error and travel against model size, ~1 min
-jupyter nbconvert --to notebook --execute --inplace experiments/scripts_moved/random_relu_length.ipynb   # arc length of random ReLU curves
+jupyter nbconvert --to notebook --execute --inplace book/connection-to-the-wind-tunnel/relu-rank/random_relu_length.ipynb   # arc length of random ReLU curves
 ```
 
 ## Repository layout
@@ -731,10 +731,10 @@ jupyter nbconvert --to notebook --execute --inplace experiments/scripts_moved/ra
 | `book/` | the book: a guided tour of the proofs, chapter by chapter, with the scripts that build its PDF |
 | `book/the-squiggly-line-theorem/` | the first part of the book: the proof of the theorem, with its figures and notebooks |
 | `book/lean-tests/` | checks that each restyled statement says what its original said |
-| `lean/STYLE.md` | how every statement is written |
+| `book/notes/lean/STYLE.md` | how every statement is written |
 | `book/reading-the-proofs/reading-a-proof/Style.lean` | the proof step `unfold_named_pieces`, and the names `RealFunction` and `PI` |
-| `lean/tools/StatementFingerprint.lean` | the check that a restyle changed no statement |
-| `lean/RENAMES.txt` | old and new names of the definitions |
+| `book/tools/StatementFingerprint.lean` | the check that a restyle changed no statement |
+| `book/notes/lean/RENAMES.txt` | old and new names of the definitions |
 | `book/lakefile.lean` | the Lean project: each folder of a page of the book holds the proofs, figures and notebooks of the page |
 | `book/rules-of-thumb/` | a checklist for a training run, its formulas, a page with sliders, and an index from each page of the book to its rules |
 | `.claude/skills/training-rules-of-thumb/` | the same checklist as a Claude skill, with a calculator |
@@ -746,7 +746,7 @@ jupyter nbconvert --to notebook --execute --inplace experiments/scripts_moved/ra
 | `scripts/curves.py` | shared sine-curve geometry, with an exact point-to-curve distance |
 | `scripts/` (experiments) | the scripts listed above |
 | `scripts/` (other) | the first exploratory code, kept as a record |
-| `graphs/` | figures |
+| `book/figures/` | figures that no single page owns |
 
 ## What went wrong the first time
 

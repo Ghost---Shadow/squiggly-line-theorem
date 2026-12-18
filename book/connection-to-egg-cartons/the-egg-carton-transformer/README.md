@@ -398,7 +398,7 @@ product done on the waves as "hear at one frequency, answer at another". Not fin
 in a short search is not evidence that there is none.
 
 The six checks and their predictions, written first, are in
-[`PREDICTIONS-frequency-domain-head.md`](../../../experiments/connections/PREDICTIONS-frequency-domain-head.md)
+[`PREDICTIONS-frequency-domain-head.md`](PREDICTIONS-frequency-domain-head.md)
 and [`frequency_domain_head.ipynb`](frequency_domain_head.ipynb).
 Five hold; one threshold failed (a coefficient predicted to be zero was `1.5e-8`, the
 eleventh Bessel term wrapped round the circle).
@@ -563,7 +563,7 @@ function of the gap alone, and in the gap it is the one-input model the book sta
 `python -m jupyter nbconvert --to notebook --execute --inplace book/connection-to-egg-cartons/the-egg-carton/egg_carton_transformer.ipynb`
 
 The predictions were written before the notebook existed
-([`PREDICTIONS-egg-carton-transformer.md`](../../../experiments/connections/PREDICTIONS-egg-carton-transformer.md)).
+([`PREDICTIONS-egg-carton-transformer.md`](../the-egg-carton/PREDICTIONS-egg-carton-transformer.md)).
 200 draws of the phases, squeezes 1, 2, 4, 8, positions as real numbers. All
 **measured**. No draw was over the slope bound, no data point was beyond the reach, and
 the loss at the start was the same at every squeeze (within 1.3 standard errors).

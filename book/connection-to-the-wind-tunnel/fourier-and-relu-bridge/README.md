@@ -3,7 +3,7 @@
 **Proofs:** [`Bridge.lean`](../folds/Bridge.lean), [`Depth.lean`](../folds/Depth.lean), [`Kernel.lean`](Kernel.lean), [`LinearModel.lean`](../wind-tunnel-and-polarizers/LinearModel.lean).
 
 Notes from 11 Nov 2026. Written before the proofs, then updated once they were
-done. Each statement is marked **proved** (in `lean/`), **checked** (by a
+done. Each statement is marked **proved** (in the Lean files of the page), **checked** (by a
 calculation here), or **recalled** (from the literature).
 
 ## The short answer

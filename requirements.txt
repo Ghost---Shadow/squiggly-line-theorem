@@ -7,7 +7,7 @@ torchvision>=0.10.0
 scipy>=1.6.0
 scikit-learn>=0.24.0
 
-# notebooks (experiments/part1)
+# notebooks (book/utils)
 nbformat>=5.0
 nbclient>=0.8
 nbconvert>=7.0

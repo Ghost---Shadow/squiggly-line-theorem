@@ -229,13 +229,13 @@ Pure illustration, no experimental content.
 ## Figures
 
 26 figures regenerate from the above. They were produced in a remote
-environment and have **not** been copied back into `graphs/` — the connector
+environment and have **not** been copied back into `book/figures/` — the connector
 available for this run writes text only.
 
 *Follow-up:* `book/details-folds/EXPERIMENT_LOG/frequency_isolation.png` and `book/details-folds/RESOLUTION/saturation_scaling.png`
 are now generated locally. The committed figures for the defective metrics
 (`coverage_*`, `relu_*`, `more_effects_*`, `quantum_*`) have been removed from
-`graphs/` and remain in git history. To refresh:
+`book/figures/` and remain in git history. To refresh:
 
 ```bash
 cd scripts

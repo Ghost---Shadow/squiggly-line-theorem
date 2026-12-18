@@ -112,7 +112,7 @@ and sine models, that the nearest distance was never larger than the
 vertical error. The measurement does not use the point straight above or
 below the data point as a sample, so it could have failed. This is a
 check by measurement, not a proof. Chapter 3 proves it. To run all of
-Part I: `jupyter nbconvert --to notebook --execute --inplace experiments/part1/ch*.ipynb`.
+Part I: `jupyter nbconvert --to notebook --execute --inplace book/utils/ch*.ipynb`.
 
 ## Check yourself
 

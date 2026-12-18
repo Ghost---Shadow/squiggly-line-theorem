@@ -12,8 +12,8 @@ the [CC0 1.0 legal code](https://creativecommons.org/publicdomain/zero/1.0/legal
 
 - The text of every chapter and page of the book, in every form: the
   Markdown files in `book/`, the website and the PDF.
-- The figures and graphs drawn for the book: `book/figures/` and the
-  images from `graphs/` that the chapters show.
+- The figures and graphs drawn for the book: the images next to each page
+  and in `book/figures/`.
 - The Lean and Python lines quoted in the chapters, as they appear in the
   book.
 
@@ -23,9 +23,9 @@ says how.
 
 ## What it does not cover
 
-- **The rest of the repository.** The Lean proofs in `lean/`, the
-  notebooks in `experiments/` and the scripts stay under the MIT license
-  of the repository, in [`LICENSE`](../LICENSE).
+- **The rest of the repository.** The Lean proofs and the notebooks in the
+  folders of the pages, and the scripts stay under the MIT license
+  of the repository, in [`LICENSE`](../../../LICENSE).
 - **The works the book quotes or cites.** A short quotation from a paper
   or a book stays under its author's terms; the dedication covers only
   what the authors of this book made.

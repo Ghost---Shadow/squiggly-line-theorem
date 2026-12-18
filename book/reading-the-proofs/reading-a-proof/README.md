@@ -1,7 +1,7 @@
 # 2. How to read a proof here
 
 **In the repository:**
-[`STYLE.md`](../../../lean/STYLE.md),
+[`STYLE.md`](../../notes/lean/STYLE.md),
 [`Vocabulary.lean`](Vocabulary.lean),
 [`Style.lean`](Style.lean).
 **You need:** chapter 1.

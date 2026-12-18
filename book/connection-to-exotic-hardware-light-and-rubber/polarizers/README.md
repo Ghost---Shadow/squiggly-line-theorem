@@ -213,7 +213,7 @@ outlined. Nine of the ten are read correctly. The 5 is read as a 6
 
 The picture above is all ten at once. [The animation](optical-digits.gif)
 steps through them one at a time, and is made by
-[`make_digit_animation.py`](../../../experiments/optics/make_digit_animation.py).
+[`make_digit_animation.py`](../../utils/optics/make_digit_animation.py).
 
 ![Top: the trained angle map of one plate, for crossed linear polarizers on the left. Under the digit it is made of two angles, near 45 and 135 degrees. Bottom: the screen for one digit, with ten windows drawn and the correct one marked and brightest.](../polarizer-classifier/optics_plate.png)
 
@@ -249,7 +249,7 @@ trained for a laser read at chance under a lamp.
 The training happens in a computer, on a simulation of the light. When it
 is done the angles are fixed, and a plate made with those angles would do
 the same job with no computer. Here is every part of it. The code is
-[`experiments/optics/optics.py`](../../../experiments/optics/optics.py).
+[`book/utils/optics/optics.py`](../../utils/optics/optics.py).
 
 **The input is the digit, as light.** A digit is a picture of 28 × 28
 pixels, each a number from 0 (black) to 1 (white). That number is the
@@ -520,7 +520,7 @@ settings. Twelve runs on the digits, the same recipe as the printed plate
 
 Look at the orange points: about the printed plate's accuracy, five times
 its light. The predictions were written before the run
-([`PREDICTIONS-discs.md`](../../../experiments/optics/PREDICTIONS-discs.md)), and
+([`PREDICTIONS-discs.md`](../../utils/optics/PREDICTIONS-discs.md)), and
 all three held. One thing was not predicted: the diagonal discs, with only
 a force to set, beat the printed plate while passing less light.
 

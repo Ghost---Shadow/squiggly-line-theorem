@@ -5,7 +5,7 @@
 Notes from 11 Nov 2026. This is the picture behind the ReLU part of the
 conjecture, written down before any of it was proved.
 
-Each statement below is marked **proved** (in `lean/`), **checked** (by a
+Each statement below is marked **proved** (in the Lean files of the page), **checked** (by a
 simulation or a calculation here), or **recalled** (from the literature, not
 verified in this repository).
 

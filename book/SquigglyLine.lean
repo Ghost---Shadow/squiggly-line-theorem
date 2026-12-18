@@ -9,7 +9,7 @@ needed for the theorem. The README lists the files in the same groups.
 ## 0. Style
 
 `reading-the-proofs/reading-a-proof/Style.lean` holds the proof step `unfold_named_pieces` and
-the names `RealFunction` and `PI`. `../lean/STYLE.md` sets out how every statement
+the names `RealFunction` and `PI`. `book/notes/lean/STYLE.md` sets out how every statement
 is written.
 
 ## 1. The theorem

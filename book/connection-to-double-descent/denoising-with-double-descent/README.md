@@ -1,7 +1,7 @@
 # Denoising a dataset with double descent
 
 **Proofs:** [`LabelNoiseScores.lean`](../double-descent/LabelNoiseScores.lean), with [`DoubleDescentNoise.lean`](../double-descent/DoubleDescentNoise.lean) and [`DoubleDescentSides.lean`](../double-descent/DoubleDescentSides.lean).
-**Experiments:** [`denoising_double_descent.ipynb`](../double-descent/denoising_double_descent.ipynb), with the predictions of its later sections committed first in [`PREDICTIONS-denoising-follow-ups.md`](../../../experiments/connections/PREDICTIONS-denoising-follow-ups.md).
+**Experiments:** [`denoising_double_descent.ipynb`](../double-descent/denoising_double_descent.ipynb), with the predictions of its later sections committed first in [`PREDICTIONS-denoising-follow-ups.md`](PREDICTIONS-denoising-follow-ups.md).
 
 > The peak of the double descent curve says that there is noise in the labels and, when the
 > amplification is known, roughly how much. It does not say which labels are wrong. The
@@ -578,7 +578,7 @@ smooth target plus a bump of the given width. Sample 0 is a **hard sample** (a c
 within 0.02 of the bump's centre), sample 1 has its **label shifted by 1**, and the other 18
 are ordinary. Harm is measured on 1000 clean held-out points unless said otherwise. A sample
 "counts as harmful" when its harm is above zero. The predictions were written before the run
-([`PREDICTIONS-harm-of-a-sample.md`](../../../experiments/connections/PREDICTIONS-harm-of-a-sample.md)).
+([`PREDICTIONS-harm-of-a-sample.md`](PREDICTIONS-harm-of-a-sample.md)).
 
 | | result | |
 |---|---|---|

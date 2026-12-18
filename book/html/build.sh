@@ -82,7 +82,7 @@ while read -r source; do
 done < "$parts/pages.txt"
 
 # Copy the images and figures the pages use. The filter listed them as paths in the repository:
-# "book/<part>/<page>/x.png" is <part>/<page>/x.png in the site, "graphs/y.png" is graphs/y.png.
+# "book/<part>/<page>/x.png" is <part>/<page>/x.png in the site, "book/figures/y.png" is book/figures/y.png.
 sort -u "$parts/assets.txt" | while read -r asset; do
   destination="$site/${asset#book/}"
   mkdir -p "$(dirname "$destination")"

@@ -21,7 +21,7 @@ GLOBS = re.compile(r"globs := #\[(.*?)\]", re.DOTALL)
 def part_folders() -> list[str]:
     return sorted({
         path.relative_to(BOOK).parts[0] for path in BOOK.rglob("*.lean")
-        if ".lake" not in path.parts and len(path.relative_to(BOOK).parts) > 1
+        if ".lake" not in path.parts and path.relative_to(BOOK).parts[0] != "tools" and len(path.relative_to(BOOK).parts) > 1
     })
 
 

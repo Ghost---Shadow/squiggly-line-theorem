@@ -276,7 +276,7 @@ start. G is true. P is false for width and weak for depth. L is false.
   from above by the oscillation scale `ρ` of the function and from below by
   the slope. A shrinking `ρ` is sufficient for the conjecture and a growing
   slope is necessary. For random networks, how `ρ` depends on size is open.
-- **Formalisation.** [`lean/`](../../../lean) states the conjecture and the
+- **Formalisation.** The Lean files in [`book/`](../..) state the conjecture and the
   learning claim
   ([`Conjecture.lean`](../../the-squiggly-line-theorem/two-distances/Conjecture.lean)) and
   proves the sandwich

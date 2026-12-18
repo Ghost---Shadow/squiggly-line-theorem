@@ -20,7 +20,7 @@ priority on 25 Nov 2026. The
 Set by the author on 2 Dec 2026. Every chapter of the book (chapters 1 to 53 and each one added later)
 must have at least:
 
-1. **A Lean proof**: a theorem in `lean/SquigglyLine/` that the chapter quotes or names, built by CI with
+1. **A Lean proof**: a theorem in `book/` that the chapter quotes or names, built by CI with
    only the three standard axioms.
 2. **An experimental verification with Python code**: a notebook or script under `experiments/` that
    checks the chapter's claims with numbers, predictions written before the run, `[PASS]` lines.
@@ -56,7 +56,7 @@ sin(frequency_y × y + phase_y)` with random phases. The Lean file is `book/conn
 The plan is in
 [the proposal](book/proposals/proposal-20261117.md), under "hyper-egg-cartons".
 
-- [x] Egg carton: the draft moved into `lean/SquigglyLine/`, so CI checks it
+- [x] Egg carton: the draft moved into `book/`, so CI checks it
 - [x] Egg carton: theorem names as sentences, and the readable-style pass
 - [x] Egg carton, no better: squeezing changes no one-point marginal
 - [x] Egg carton, closer: it covers its band within a reach (a squeeze divides the reach; one term; one dominant term; with no dominant term a draw can cancel, so no band holds for every draw)
@@ -80,7 +80,7 @@ clearance.
 - [x] Rubber disc, Lean: the light a disc passes between crossed polarizers
 - [x] Rubber disc, Lean: a half-wave disc copies any polarizer plate with twice the amplitude, four times the light
 - [x] Rubber disc, Lean: the fringes wrap, and a squeeze across is a negative squeeze
-- [x] Rubber disc: a disc layer (`experiments/optics/discs.py`), with a test against the Lean formulas
+- [x] Rubber disc: a disc layer (`book/utils/optics/discs.py`), with a test against the Lean formulas
 - [x] Rubber disc: discs that do not touch trained on MNIST, and the prediction has a verdict (R1, R2, R3 hold; `book/connection-to-exotic-hardware-light-and-rubber/polarizers/rubber_discs.ipynb`)
 - [x] Rubber disc: discs that touch (force chains) in the simulation (`PackedDiscs.lean`, `book/connection-to-exotic-hardware-light-and-rubber/packed-discs/README.md`, `book/connection-to-exotic-hardware-light-and-rubber/packed-discs/packed_discs.ipynb`; D1 to D4 hold)
 - [x] Rubber disc: discs that touch trained on MNIST, and the prediction has a verdict (W1, W2, W4 hold; W3 fails; `book/connection-to-exotic-hardware-light-and-rubber/packed-discs/packed_discs_trained.ipynb`)
@@ -234,7 +234,7 @@ takeaway, then "Key takeaways" and "What is not shown"), its claims are still ch
 
 Added on 8 Dec 2026 at the author's word. Each item points to a section of
 [the proposal](book/proposals/proposal-20261208.md), which gives the order of the week, the
-predictions and the stop rules. A proof item is done when it is in `lean/SquigglyLine/` and CI
+predictions and the stop rules. A proof item is done when it is in `book/` and CI
 checks it. A notebook item is done when it runs and its prediction has a verdict.
 
 ### Egg carton transformers (Priority 1)
@@ -251,7 +251,7 @@ checks it. A notebook item is done when it runs and its prediction has a verdict
 - [x] `Q`, `K`, `V` in the frequency domain (the author's idea of 8 Dec 2026): Lean (`FrequencyDomainHead.lean`), notebook, and section 4 of chapter 60 with two diagrams and code
 - [x] Chapter 60: how it differs from a normal transformer (table, two diagrams, code)
 - [x] Frequency domain: keeping only the low frequencies of both matrices (the author's question of 8 Dec 2026): notebook and a part of chapter 60, section 4
-- [ ] The older graphs of the book given "(lower is better)" or "(higher is better)" (rule of 8 Dec 2026 in `experiments/WRITING.md`)
+- [ ] The older graphs of the book given "(lower is better)" or "(higher is better)" (rule of 8 Dec 2026 in `book/utils/WRITING.md`)
 - [ ] Frequency domain: the softmax for a score that does not read the gap (open); a context with ends and a causal mask
 - [ ] Frequency domain: a trained head stored as waves, with the product done on the waves
 - [x] The two models of chapter 60 separated (asked by the author on 8 Dec 2026): the wave-stored one keeps the name egg carton transformer; the other is the position-score transformer, on `book/connection-to-transformers/position-score-transformer/README.md`
@@ -372,7 +372,7 @@ low poly than others", and later "could you also add leaky relu to the mix"). Th
 - [x] Lean, leaky ReLU: a ReLU plus a straight line; one layer of `K` units makes at most `K + 2` squiggles; two leaky units fold like the tent, so a stack makes `2^d` (`leaky_layer_makes_at_most_unit_count_plus_two_squiggles`, `leaky_tent_stack_makes_two_to_the_layers_squiggles`, 9 Dec 2026)
 - [x] Experiment: `book/connection-to-the-shape-of-a-network/squiggles-per-parameter/sine_against_relu_and_steps.ipynb`, predictions first, one seed: 13 of 17 held (9 Dec 2026)
 - [x] Experiment: leaky ReLU (leak 0.01) added to the same notebook, predictions L1 to L6 written first: 6 of 6 held, and the first run's numbers came out unchanged (9 Dec 2026)
-- [ ] Lean style: port `SquigglesPerParameter.lean` to `lean/STYLE.md` (a Sonnet helper, brief `lean/PORTING.md`)
+- [ ] Lean style: port `SquigglesPerParameter.lean` to `book/notes/lean/STYLE.md` (a Sonnet helper, brief `book/notes/lean/PORTING.md`)
 - [ ] Book: a section or chapter for the table, with a diagram of the three kinds of squiggly line (flat pieces, straight pieces, smooth) and the graphs of the notebook
 - [ ] Lean: the ceiling for a ReLU stack, at most `(2 × width)^depth` straight pieces on one input (recalled from Telgarsky 2016; needs a count of pieces under sums and compositions)
 - [ ] Lean: `K` steps do reach `K` squiggles (argued by an example on the page), and the leaky layer's bound tightened from `K + 2` to `K + 1`
@@ -382,7 +382,7 @@ low poly than others", and later "could you also add leaky relu to the mix"). Th
 
 Added on 2 Dec 2026 at the author's word. Each item points to a section of
 [the proposal](book/proposals/proposal-20261201.md). A proof item is done when
-it is in `lean/SquigglyLine/` and CI checks it. A notebook item is done when it
+it is in `book/` and CI checks it. A notebook item is done when it
 runs and its prediction has a verdict.
 
 ### Long context (sections A to F)
@@ -509,11 +509,11 @@ Added on 2 Dec 2026 with the rule "Where Python code lives" in [`CLAUDE.md`](CLA
 experiment, draws a graph or draws a diagram goes in a notebook; a `.py` file is only tooling or utils.
 **Scan of 2 Dec 2026** (all tracked files: 51 `.py`, 54 `.ipynb`):
 
-- **Allowed, 20 files**: tooling (`book/tools/` 3, `lean/tools/have_stats.py`, `scripts/`: `check_docs_lean`,
+- **Allowed, 20 files**: tooling (`book/tools/` 3, `book/tools/have_stats.py`, `scripts/`: `check_docs_lean`,
   `chime_when_idle`, `find_theorem`, `keep_going_hook`, `make_references_page`, `print_axioms`,
   `readme_progress`, `refresh_theorem_index`, `rename_theorems`, `usage_statusline`) and utils
-  (`scripts/utils.py`, `scripts/curves.py`, `experiments/part1/common.py`, `experiments/optics/optics.py`,
-  `experiments/optics/discs.py`, `experiments/optics/test_discs.py`).
+  (`scripts/utils.py`, `scripts/curves.py`, `book/utils/common.py`, `book/utils/optics/optics.py`,
+  `book/utils/optics/discs.py`, `book/utils/optics/test_discs.py`).
 - **Violations, 31 files**: experiment, graph or diagram code in a script (items below), and 3 files that
   need a decision.
 - **Notebooks**: every notebook has a title cell and, except chapter 47's, section headers; 9 lack a link
@@ -536,15 +536,15 @@ Diagram scripts (each moves into the notebook of its chapter or chapters, in a `
 - [x] Script to notebook: `experiments/diagrams/draw_ch25_to_32.py` (chapters 25 to 32; being written, 2 Dec 2026)
 - [x] Script to notebook: `experiments/diagrams/draw_ch33_to_40.py` (chapters 33 to 40; being written, 2 Dec 2026)
 
-Experiment scripts in `experiments/optics/` (long runs, some on the graphics card: a thin notebook that imports the utils and calls the run; the graphics-card clearance rule still applies):
+Experiment scripts in `book/utils/optics/` (long runs, some on the graphics card: a thin notebook that imports the utils and calls the run; the graphics-card clearance rule still applies):
 
-- [ ] Script to notebook: `experiments/optics/make_digit_animation.py`
-- [x] Script to notebook: `experiments/optics/run_discs.py`
-- [ ] Script to notebook: `experiments/optics/run_fabrication.py`
-- [ ] Script to notebook: `experiments/optics/run_lamp.py`
-- [ ] Script to notebook: `experiments/optics/run_made_plate.py`
-- [ ] Script to notebook: `experiments/optics/run_sweep.py`
-- [ ] Script to notebook: `experiments/optics/tune_recipe.py`
+- [ ] Script to notebook: `book/utils/optics/make_digit_animation.py`
+- [x] Script to notebook: `book/utils/optics/run_discs.py`
+- [ ] Script to notebook: `book/utils/optics/run_fabrication.py`
+- [ ] Script to notebook: `book/utils/optics/run_lamp.py`
+- [ ] Script to notebook: `book/utils/optics/run_made_plate.py`
+- [ ] Script to notebook: `book/utils/optics/run_sweep.py`
+- [ ] Script to notebook: `book/utils/optics/tune_recipe.py`
 
 Experiment scripts in `scripts/` (each is moved into a notebook, or deleted if a notebook already covers it; the chapters that cite it keep working):
 

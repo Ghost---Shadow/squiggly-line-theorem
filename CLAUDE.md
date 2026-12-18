@@ -62,8 +62,8 @@ The author's order of work (2 Dec 2026), for every item of `PROGRESS.md`:
 3. **Experiment.** A Sonnet agent writes the code for it, in a notebook (see "Where Python code
    lives"), and checks it with numbers, with the prediction written before the run (the rules
    below).
-4. **Lean style.** Another Sonnet agent translates the proof into the style of `lean/STYLE.md`
-   (brief: `lean/PORTING.md`).
+4. **Lean style.** Another Sonnet agent translates the proof into the style of `book/notes/lean/STYLE.md`
+   (brief: `book/notes/lean/PORTING.md`).
 5. **Book.** Add a chapter, or a section of one, in the style of the existing chapters
    (`book/WRITING.md`), with explanatory
    diagrams and graphs. A **diagram** shows the mechanism or the proof step (the by-hand
@@ -213,12 +213,12 @@ There is no graphics card in the container; a GPU run waits for the author's cle
 ## Where Python code lives: notebooks, not scripts
 
 Set by the author on 2 Dec 2026. Python code that runs an experiment, draws a graph or draws a
-diagram goes in a **Jupyter notebook** (`.ipynb`) under `experiments/`, not in a `.py` script.
+diagram goes in a **Jupyter notebook** (`.ipynb`) in the folder of its page (`book/<part>/<page>/`), not in a `.py` script.
 
 - **A `.py` file is allowed only for tooling or utils.** *Tooling* is what runs the repository:
   `scripts/` (search tool, checks, progress bar, hooks) and `book/tools/` (the book checks).
   *Utils* are helper modules that a notebook imports and that hold functions only, no experiment
-  (for example `experiments/part1/common.py`, `experiments/optics/optics.py`). If code makes a
+  (for example `book/utils/common.py`, `book/utils/optics/optics.py`). If code makes a
   claim or a picture, it is not a util: put it in a notebook.
 - **Section headers.** A notebook is laid out as a short document: a title cell, then one `##`
   section per experiment (claim and prediction, run, result), then `## Diagrams` and
@@ -229,8 +229,6 @@ diagram goes in a **Jupyter notebook** (`.ipynb`) under `experiments/`, not in a
   notebook in turn ("In the repository" and "Run it yourself").
 - **Diagrams and graphs are drawn in the notebook** and saved next to the page (the page's own folder, no number in the name) from a cell
   there, so a figure can be traced to the cell that made it.
-- **Existing scripts** that draw diagrams (`experiments/connections/draw_*_diagrams.py`,
-  `experiments/diagrams/draw_ch*.py`) are to be moved into notebooks; `PROGRESS.md` lists it.
 
 ## Rules for experiments
 
@@ -240,7 +238,7 @@ and still apply. They are what keeps a measured claim honest.
 - **State the prediction and the stop rule before the run**, for any experiment that tests a
   hypothesis, and apply the same criterion to every curve or setting. A result that can only
   confirm is not evidence. (Thresholds of regression-style assertions in notebooks are set
-  from measured numbers with a stated margin, as `experiments/WRITING.md` says.)
+  from measured numbers with a stated margin, as `book/utils/WRITING.md` says.)
 - **No hardcoded conclusion blocks.** Print only what the script computed. A "KEY FINDINGS"
   block of literal text is a conclusion written before the data. See `book/details-folds/EXPERIMENT_LOG/README.md`.
 - **Report the vertical residual next to every Euclidean distance.** The loss only sees the
@@ -254,6 +252,6 @@ and still apply. They are what keeps a measured claim honest.
 - **Check a derived formula numerically before relying on it.** The first derivation of
   diminishing returns in this project had a sign error that a numerical check caught.
 
-Where the rules for the work itself are kept: `lean/STYLE.md` and `lean/PORTING.md` for the
-Lean code, `book/WRITING.md` for chapters, `experiments/WRITING.md` for notebooks and figures,
+Where the rules for the work itself are kept: `book/notes/lean/STYLE.md` and `book/notes/lean/PORTING.md` for the
+Lean code, `book/WRITING.md` for chapters, `book/utils/WRITING.md` for notebooks and figures,
 `book/what-is-not-here/wishlist/README.md` for what to prove next, and `CONTRIBUTING.md` for contributors.

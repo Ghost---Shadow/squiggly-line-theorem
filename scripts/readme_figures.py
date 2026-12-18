@@ -1,7 +1,7 @@
 """
 readme_figures.py
 
-Draws the four figures of README.md into graphs/. Every number plotted is
+Draws the four figures of README.md into book/figures/. Every number plotted is
 computed here from the same functions the experiments use; nothing is typed in.
 
     readme_two_distances.png   the two distances, on one smooth and one squiggly curve
@@ -28,7 +28,7 @@ import initial_mse
 from curves import (AMPLITUDE, euclid_distance, floor_distance, peak, phase_pool,
                     sine_curve, sine_grid, vertical_distance)
 
-GRAPHS = Path(__file__).resolve().parent.parent / "graphs"
+GRAPHS = Path(__file__).resolve().parent.parent / "book" / "figures"
 
 SURFACE = "#fcfcfb"
 TEXT = "#0b0b0b"

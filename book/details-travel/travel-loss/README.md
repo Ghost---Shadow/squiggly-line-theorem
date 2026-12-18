@@ -144,7 +144,7 @@ does not move with it, or rises. The second by-hand example is a warning for the
 whose errors alternate in sign between neighbouring training points is far from a fit in weight
 space, and a squigglier starting curve makes such alternation more likely. Statement 4 points
 the same way. The prediction is written in
-[`PREDICTIONS-travel-loss.md`](../../../experiments/part1/PREDICTIONS-travel-loss.md), before
+[`PREDICTIONS-travel-loss.md`](PREDICTIONS-travel-loss.md), before
 the notebook exists.
 
 ## The limits
@@ -168,7 +168,7 @@ the notebook exists.
 
 [`travel_loss.ipynb`](travel_loss.ipynb), with the predictions written
 before it existed
-([`PREDICTIONS-travel-loss.md`](../../../experiments/part1/PREDICTIONS-travel-loss.md)). 20
+([`PREDICTIONS-travel-loss.md`](PREDICTIONS-travel-loss.md)). 20
 training points, starting curves `sin(ω x + phase)` with 400 phases for each `ω`, two fixed sets
 of features. All **measured**.
 

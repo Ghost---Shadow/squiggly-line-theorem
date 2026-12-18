@@ -355,7 +355,7 @@ and the query and the key each walk half of it.
 
 **What was measured.** The predictions were written before the notebook
 existed
-([`PREDICTIONS-egg-carton-transformer.md`](../../../experiments/connections/PREDICTIONS-egg-carton-transformer.md)).
+([`PREDICTIONS-egg-carton-transformer.md`](PREDICTIONS-egg-carton-transformer.md)).
 Over 200 draws and squeezes 1, 2, 4 and 8: no draw is over the slope bound,
 no data point is beyond the reach, the mean nearest distance times the
 squeeze is constant to 0.4%, and the loss at the start is the same at every

@@ -2,7 +2,7 @@
 Tools for writing a statement as a short script.
 
 Every statement in this project names its pieces with `let`, one per line,
-and ends with a line that only combines those names. `lean/STYLE.md` sets
+and ends with a line that only combines those names. `book/notes/lean/STYLE.md` sets
 out the rules. This file holds the two things every other file needs for it:
 
 * `unfold_named_pieces`  a proof step that replaces each named piece of the

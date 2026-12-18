@@ -9,7 +9,7 @@
 A quote is a declaration inside a ```lean block: it starts at a line such as
 `theorem name` or `def NAME` and runs to the next declaration, the next
 `/--` comment or the end of the block. The tool looks the name up in the Lean
-sources (an old name is followed through lean/RENAMES-theorems.txt) and
+sources (an old name is followed through book/notes/lean/RENAMES-theorems.txt) and
 compares the quote with the source, line by line.
 
 What scripts/check_docs_lean.py and book/tools/check_book.py already check is

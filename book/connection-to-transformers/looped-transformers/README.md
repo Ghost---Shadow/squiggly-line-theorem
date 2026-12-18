@@ -559,7 +559,7 @@ are not evidence of anything except that the code matches the theorems.
 
 From [`looped_retained_outputs.ipynb`](looped_retained_outputs.ipynb).
 The predictions were written and committed on 18 Dec 2026 before the notebook existed
-([the prediction file](../../../experiments/connections/PREDICTIONS-looped-retained-outputs.md)).
+([the prediction file](PREDICTIONS-looped-retained-outputs.md)).
 **All 12 predictions held**, and the 5 checks of proved statements passed. A second reader
 recomputed the numbers of the first three parts with a separate script and seed and got the
 same ones (the peak 0.69 over 150 draws against 0.74 over 300). The tent loop is run exactly,

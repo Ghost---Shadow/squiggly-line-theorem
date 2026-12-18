@@ -21,12 +21,12 @@ python scripts/find_theorem.py chapter 36
 The output is YAML, without the keys that are empty. Add `--json` for JSON with every key.
 `search` ranks by name, doc comment, section heading and statement. `show` prints the
 statement, where it is quoted and what uses it. An old name from
-[RENAMES-theorems.txt](../../lean/RENAMES-theorems.txt) finds the new one.
+[RENAMES-theorems.txt](../../book/notes/lean/RENAMES-theorems.txt) finds the new one.
 `python scripts/find_theorem.py --help` has more examples.
 
 ## What this does not do
 
-- It does not know Mathlib. Only names declared under `lean/SquigglyLine` are here.
+- It does not know Mathlib. Only names declared under `book` are here.
 - Cross references are by name. A name used only through `open`, an alias, a macro or a
   structure projection may be missed. A name inside a comment is not a use.
   A name counts as used only if its file is the same file or one it imports.

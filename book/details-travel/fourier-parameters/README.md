@@ -5,7 +5,7 @@
 Notes from 11 Nov 2026. This is the Fourier-series version of the conjecture:
 the one family here where the number of parameters is the only dial.
 
-Each statement is marked **proved** (in `lean/`), **checked** (by
+Each statement is marked **proved** (in the Lean files of the page), **checked** (by
 `book/connection-to-the-wind-tunnel/wind-tunnel-and-polarizers/fourier_params.ipynb` or a calculation), or **recalled** (from the
 literature, not verified in this repository).
 

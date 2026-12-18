@@ -153,7 +153,7 @@ def make_index() -> tuple[str, list[str]]:
             problems.append(f"{PAGES_READ.name} has a row for {page}, which is not a page of the book")
 
     def link(page: str) -> str:
-        return f"[{get_title(page)}](../{page})"
+        return f"[{get_title(page)}](../../{page})"
 
     with_rules = [page for page in pages if rules_of_page[page]]
     without = [page for page in pages if not rules_of_page[page]]

@@ -298,7 +298,7 @@ units, more than 33 million.
 **What was measured**
 ([`amplification.ipynb`](../../connection-to-double-descent/amplification/amplification.ipynb), predictions
 written first in
-[`PREDICTIONS-amplification.md`](../../../experiments/connections/PREDICTIONS-amplification.md)).
+[`PREDICTIONS-amplification.md`](../../connection-to-double-descent/amplification/PREDICTIONS-amplification.md)).
 A student with one hidden layer of 64 units, 4 rounds of 5 steps, 3 seeds. With
 shrinking steps (`L = 0.5` and `0.8`) the error is at most `1.8e-4` in every
 round. With folding steps the first round already fails: error 0.248 at `L = 2`,

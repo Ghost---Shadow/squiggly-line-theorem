@@ -45,7 +45,7 @@ local function folder_of(path)
   return path:match("^(.*)/[^/]*$") or ""
 end
 
--- The path of a target in the repository ("book/notes/x.md", "graphs/y.png"), or nil when it
+-- The path of a target in the repository ("book/notes/x.md", "book/figures/y.png"), or nil when it
 -- leaves the repository.
 local function resolve(path)
   local parts = split_path(folder_of(source))
@@ -99,10 +99,10 @@ local function is_folder(path)
 end
 
 -- Figures and graphs are copied into the site, each at its own path: a figure next to its page is
--- <part>/<page>/x.png, and graphs/x.png stays graphs/x.png.
+-- <part>/<page>/x.png, and book/figures/x.png stays book/figures/x.png.
 local function is_asset(path)
   local is_picture = path:match("%.png$") or path:match("%.gif$") or path:match("%.svg$") or path:match("%.jpg$")
-  return is_picture and (path:match("^book/") or path:match("^graphs/"))
+  return is_picture and path:match("^book/")
 end
 
 -- The page with sliders for the rules of thumb is plain HTML: build.sh copies its folder as it is.

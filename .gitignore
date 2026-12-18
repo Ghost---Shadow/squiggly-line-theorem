@@ -537,9 +537,9 @@ scripts/data
 scratch
 main.pdf
 data
-lean/FINGERPRINT.txt
-lean/MAIN_FINGERPRINT.txt
-lean/port-log/
+book/notes/lean/FINGERPRINT.txt
+book/notes/lean/MAIN_FINGERPRINT.txt
+book/notes/lean/port-log/
 
 # the book, built
 book/build/

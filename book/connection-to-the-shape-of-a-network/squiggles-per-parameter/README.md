@@ -7,7 +7,7 @@ statements (Parts 1, 4 and 6). The others are already in
 [`WaveAgainstRamps.lean`](WaveAgainstRamps.lean) and
 [`Bridge.lean`](../../connection-to-the-wind-tunnel/folds/Bridge.lean).
 **Measured:** [`sine_against_relu_and_steps.ipynb`](sine_against_relu_and_steps.ipynb), with its
-[predictions](../../../experiments/connections/PREDICTIONS-sine-against-relu-and-steps.md).
+[predictions](PREDICTIONS-sine-against-relu-and-steps.md).
 Written on 9 Dec 2026, steps 1 and 2 of the order of work (plain English, then Lean). No chapter yet.
 
 Each statement is marked:

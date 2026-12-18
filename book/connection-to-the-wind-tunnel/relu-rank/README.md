@@ -110,7 +110,7 @@ rank at 20 units was 14 (**measured**, 6 Dec 2026, in the removed runs).
 
 [`relu_rank.ipynb`](relu_rank.ipynb), with the predictions written
 before it existed
-([`PREDICTIONS-relu-rank.md`](../../../experiments/part2/PREDICTIONS-relu-rank.md)). 300 data
+([`PREDICTIONS-relu-rank.md`](PREDICTIONS-relu-rank.md)). 300 data
 sets for each number of units, two starts (bends spread over the data; the standard start).
 All **measured**, and all four predictions hold.
 

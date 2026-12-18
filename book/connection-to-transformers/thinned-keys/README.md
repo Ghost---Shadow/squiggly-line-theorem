@@ -1,7 +1,7 @@
 # A continuous Q, K and V: thinning the keys
 
 **Proofs:** [`ThinnedKeys.lean`](ThinnedKeys.lean), [`EggCartonTransformer.lean`](../../connection-to-egg-cartons/the-egg-carton/EggCartonTransformer.lean), [`LongContextBounds.lean`](../positions-that-carry-over/LongContextBounds.lean).
-**Experiments:** [`thinned_keys.ipynb`](thinned_keys.ipynb), with the predictions written before it existed in [`PREDICTIONS-thinned-keys.md`](../../../experiments/connections/PREDICTIONS-thinned-keys.md).
+**Experiments:** [`thinned_keys.ipynb`](thinned_keys.ipynb), with the predictions written before it existed in [`PREDICTIONS-thinned-keys.md`](PREDICTIONS-thinned-keys.md).
 
 > With sinusoidal positions, `Q` and `K` are continuous functions of the position, so the
 > score `Q @ K.T` can be read at any positions, not only at the whole numbers. The keys can

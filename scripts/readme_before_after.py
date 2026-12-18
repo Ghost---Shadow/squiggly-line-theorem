@@ -1,4 +1,4 @@
-"""Draw graphs/readme_before_and_after.png: the headline theorem in both styles.
+"""Draw book/figures/readme_before_and_after.png: the headline theorem in both styles.
 
 The left panel is the statement as it was first written, read from git
 history. The right panel is an excerpt of the statement as it is now, read
@@ -152,7 +152,7 @@ def main():
             "Both are copied from the repository without edits.", color=MUTED, family=SANS,
             fontsize=10, va="top", ha="right")
 
-    fig.savefig(ROOT / "graphs" / "readme_before_and_after.png", facecolor=PAGE)
+    fig.savefig(ROOT / "book" / "figures" / "readme_before_and_after.png", facecolor=PAGE)
     print("lines before:", len(before), "after:", len(after))
 
 

@@ -142,7 +142,7 @@ state until it is trained. The student is asked to draw that squeezed curve in o
 
 [`amplification.ipynb`](amplification.ipynb), with the
 predictions written before it existed
-([`PREDICTIONS-amplification.md`](../../../experiments/connections/PREDICTIONS-amplification.md)).
+([`PREDICTIONS-amplification.md`](PREDICTIONS-amplification.md)).
 The step is the tent scaled to slope limit `L`; the student has one hidden layer of 64 ReLU
 units; one round amplifies 5 steps and distils; 4 rounds, 3 seeds. All **measured**.
 

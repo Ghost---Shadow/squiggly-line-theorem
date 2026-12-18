@@ -28,7 +28,7 @@ torch.manual_seed(42)
 np.random.seed(42)
 
 # Create output directory
-os.makedirs("graphs", exist_ok=True)
+os.makedirs("book/figures", exist_ok=True)
 
 
 class SnakeNet(nn.Module):
@@ -426,7 +426,7 @@ def visualize_flock_trajectories_1_vs_5(model, test_loader, num_samples=1000):
     axes[1, 2].set_yscale("log")
 
     plt.tight_layout()
-    plt.savefig("graphs/flock_trajectories_1_vs_5.png", dpi=300, bbox_inches="tight")
+    plt.savefig("book/figures/flock_trajectories_1_vs_5.png", dpi=300, bbox_inches="tight")
     plt.close()
 
     print("\n" + "=" * 70)
@@ -708,13 +708,13 @@ def create_flock_animation(model, test_loader, num_samples=1000):
 
     # Save as GIF
     print("Saving animation as GIF (this may take a moment)...")
-    anim.save("graphs/flock_migration.gif", writer="pillow", fps=1.2, dpi=100)
+    anim.save("book/figures/flock_migration.gif", writer="pillow", fps=1.2, dpi=100)
     plt.close()
 
     print("\n" + "=" * 70)
     print("🎬 FLOCK MIGRATION ANIMATION CREATED! 🎬")
     print("=" * 70)
-    print("Animation saved as: graphs/flock_migration.gif")
+    print("Animation saved as: book/figures/flock_migration.gif")
     print("Watch how:")
     print("1. 🐦 Pigeon and raven flocks move through wind layers")
     print("2. 🌪️ Wind fields change and guide the flocks")
@@ -862,10 +862,10 @@ def create_embedding_squiggle_animation(model, test_loader, num_samples=500):
 
     # Save as GIF
     print("Saving embedding squiggle front view animation...")
-    anim.save("graphs/embedding_squiggle_front.gif", writer="pillow", fps=5, dpi=80)
+    anim.save("book/figures/embedding_squiggle_front.gif", writer="pillow", fps=5, dpi=80)
     plt.close()
 
-    print("Front view animation saved as: graphs/embedding_squiggle_front.gif")
+    print("Front view animation saved as: book/figures/embedding_squiggle_front.gif")
 
 
 def create_embedding_squiggle_side_animation(model, test_loader, num_samples=500):
@@ -1037,7 +1037,7 @@ def create_embedding_squiggle_side_animation(model, test_loader, num_samples=500
 
     # Save as GIF
     print("Saving embedding squiggle side view animation...")
-    anim.save("graphs/embedding_squiggle_side.gif", writer="pillow", fps=5, dpi=80)
+    anim.save("book/figures/embedding_squiggle_side.gif", writer="pillow", fps=5, dpi=80)
     plt.close()
 
     # Also create a static side view plot
@@ -1102,12 +1102,12 @@ def create_embedding_squiggle_side_animation(model, test_loader, num_samples=500
     fig.suptitle("Embedding Space Spiral - Static Side Views", fontsize=16)
     plt.tight_layout()
     plt.savefig(
-        "graphs/embedding_squiggle_side_static.png", dpi=150, bbox_inches="tight"
+        "book/figures/embedding_squiggle_side_static.png", dpi=150, bbox_inches="tight"
     )
     plt.close()
 
-    print("Side view animation saved as: graphs/embedding_squiggle_side.gif")
-    print("Static side view saved as: graphs/embedding_squiggle_side_static.png")
+    print("Side view animation saved as: book/figures/embedding_squiggle_side.gif")
+    print("Static side view saved as: book/figures/embedding_squiggle_side_static.png")
 
 
 def main():
@@ -1152,7 +1152,7 @@ def main():
     create_embedding_squiggle_side_animation(model, test_loader, num_samples=500)
 
     print("\n" + "=" * 60)
-    print("Analysis complete! Generated files in graphs/:")
+    print("Analysis complete! Generated files in book/figures/:")
     print(
         "1. flock_trajectories_1_vs_5.png - Shows pigeon vs raven flocks through wind streams"
     )

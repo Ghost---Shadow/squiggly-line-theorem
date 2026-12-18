@@ -14,7 +14,7 @@ The exact test, on the text of the chapter (fenced blocks other than the Lean
 check of point 1 are ignored when looking for images):
 
 1. LEAN. The chapter has a ```lean block, or a link or backticked path of the
-   form `lean/SquigglyLine/....lean` (a leading `../` is fine). A path must name
+   form `book/....lean` (a leading `../` is fine). A path must name
    a file that exists. A problem if there is none.
 2. EXPERIMENT. The chapter has a link or backticked path of the form
    `experiments/....ipynb` or `experiments/....py` (a leading `../` is fine),

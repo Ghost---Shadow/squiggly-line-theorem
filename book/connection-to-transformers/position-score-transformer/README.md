@@ -1,7 +1,7 @@
 # The position-score transformer
 
 **Proofs:** [`EggCartonTransformer.lean`](../../connection-to-egg-cartons/the-egg-carton/EggCartonTransformer.lean) (the position part of its score).
-**Experiments:** [`egg_carton_vs_regular.ipynb`](egg_carton_vs_regular.ipynb), predictions in [`PREDICTIONS-egg-carton-vs-regular.md`](../../../experiments/connections/PREDICTIONS-egg-carton-vs-regular.md).
+**Experiments:** [`egg_carton_vs_regular.ipynb`](egg_carton_vs_regular.ipynb), predictions in [`PREDICTIONS-egg-carton-vs-regular.md`](PREDICTIONS-egg-carton-vs-regular.md).
 
 > A normal transformer with one change: nothing is added to the token embedding, and every
 > head's score is the usual content score plus an egg carton over the two positions. It
@@ -136,7 +136,7 @@ class PositionScoreHead(nn.Module):
 **What is not claimed.** Nothing here says the position-score transformer learns faster or
 better than a normal one. The comparison of the four trained models is being run; its
 predictions were written first
-([`PREDICTIONS-egg-carton-vs-regular.md`](../../../experiments/connections/PREDICTIONS-egg-carton-vs-regular.md)).
+([`PREDICTIONS-egg-carton-vs-regular.md`](PREDICTIONS-egg-carton-vs-regular.md)).
 
 > **Key takeaway.** A normal transformer mixes the position into the token and lets one product do everything. The position-score transformer gives the position its own term in the score, and that term is a surface with a formula.
 
@@ -145,7 +145,7 @@ predictions were written first
 All **measured** in [`egg_carton_vs_regular.ipynb`](egg_carton_vs_regular.ipynb)
 (4000 steps, three seeds, two layers; the notebook and its graphs still call this model
 "egg carton"). The predictions were written first
-([`PREDICTIONS-egg-carton-vs-regular.md`](../../../experiments/connections/PREDICTIONS-egg-carton-vs-regular.md)).
+([`PREDICTIONS-egg-carton-vs-regular.md`](PREDICTIONS-egg-carton-vs-regular.md)).
 One of four holds.
 
 | Median steps to 0.95 accuracy (lower is better) | learned | sinusoidal | rotary | position-score |

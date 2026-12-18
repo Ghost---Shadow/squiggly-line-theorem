@@ -564,7 +564,7 @@ towards yes.
 ### Measured (one run, fixed seeds)
 
 The items were written before the run in
-[`PREDICTIONS-sides-egg-carton.md`](../../../experiments/connections/PREDICTIONS-sides-egg-carton.md);
+[`PREDICTIONS-sides-egg-carton.md`](../double-descent/PREDICTIONS-sides-egg-carton.md);
 the notebook is
 [`double_descent_sides_egg_carton.ipynb`](../double-descent/double_descent_sides_egg_carton.ipynb).
 8 of 10 items held and **2 predictions failed** (**measured**). A second reader recomputed the
@@ -817,7 +817,7 @@ theorem past_the_peak_the_risk_is_predicting_zero_minus_signal_recovered_plus_no
 [`double_descent_sides_right.ipynb`](double_descent_sides_right.ipynb):
 40 points, 120 features in all, signal energy 1, 4000 draws of the inputs and the noise for
 every setting, one seed. The six items were written before the run
-([`PREDICTIONS-sides-right-of-the-peak.md`](../../../experiments/connections/PREDICTIONS-sides-right-of-the-peak.md))
+([`PREDICTIONS-sides-right-of-the-peak.md`](PREDICTIONS-sides-right-of-the-peak.md))
 and all six held.
 
 ![Two panels of mean test error against the number of features, on a log scale, with a dotted line at 40 features. Left panel, equal energy on every feature: the error rises to the peak from the left and falls all the way to 120 features on the right, for noise variance 0 and 0.25. Right panel, energy falling as one over j squared: the lowest error is on the left near 20 features; on the right the error falls from the peak, and with no noise it rises again after 46 features. Measured points lie on the lines of the formulas.](sides-right-formula-check.png)

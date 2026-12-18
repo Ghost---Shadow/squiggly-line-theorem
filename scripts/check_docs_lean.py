@@ -42,7 +42,7 @@ def early_access_pages():
 def main():
     sys.stdout.reconfigure(encoding="utf-8")  # a Windows console may not be UTF-8
     wanted = [(ROOT / argument).resolve() for argument in sys.argv[1:]]
-    files = early_access_pages() + sorted((ROOT / "book" / "notes").rglob("*.md")) + [ROOT / "README.md"]
+    files = early_access_pages() + sorted(path for path in (ROOT / "book" / "notes").rglob("*.md") if "lean" not in path.relative_to(ROOT / "book" / "notes").parts[:1]) + [ROOT / "README.md"]
     if wanted:
         files = [
             path for path in files
