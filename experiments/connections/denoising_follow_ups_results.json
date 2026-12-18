@@ -1,0 +1,356 @@
+{
+  "seeds": {
+    "section 6": [
+      6001,
+      6002
+    ],
+    "section 7": 7001,
+    "section 8": 8001,
+    "section 9": 9001,
+    "section 10": 10001,
+    "diagram and graphs": [
+      7101,
+      7102
+    ]
+  },
+  "items": {
+    "D6a": {
+      "kind": "re-measurement",
+      "verdict": "HELD",
+      "measured": "left miss catches 0.268 at shift 0.4 (need 0.20 to 0.35) and 0.587 at shift 1.0 (need 0.50 to 0.68)",
+      "numbers": {
+        "left_miss_0.4": 0.2675,
+        "left_miss_1.0": 0.587
+      }
+    },
+    "D6b": {
+      "kind": "prediction",
+      "verdict": "HELD",
+      "measured": "left miss 0.268 / right bump 0.259 at 0.4 (gap 0.009); 0.587 / 0.543 at 1.0 (gap 0.043); need gaps <= 0.10",
+      "numbers": {
+        "left_miss": {
+          "0.4": 0.2675,
+          "1.0": 0.587
+        },
+        "right_bump": {
+          "0.4": 0.259,
+          "1.0": 0.5435
+        },
+        "gap": {
+          "0.4": 0.008500000000000008,
+          "1.0": 0.04349999999999998
+        }
+      }
+    },
+    "D6c": {
+      "kind": "prediction",
+      "verdict": "HELD",
+      "measured": "middle bump catches 0.095 at 0.4 and 0.100 at 1.0; need within 0.05 of 0.10",
+      "numbers": {
+        "middle_bump": {
+          "0.4": 0.095,
+          "1.0": 0.0995
+        }
+      }
+    },
+    "C6d": {
+      "kind": "check of a proved statement",
+      "verdict": "HELD",
+      "measured": "leverage in [0.14, 1]; worst H[j,i]^2 - H[i,i](1-H[i,i]) = -7.06e-05; worst |trace - 9| = 7.11e-15",
+      "numbers": {
+        "0.4": {
+          "lowest_leverage": 0.14037813537064953,
+          "highest_leverage": 0.9999093815894747,
+          "worst_cross_excess": -7.061097423233402e-05,
+          "worst_trace_gap": 7.105427357601002e-15,
+          "worst_move_gap": 4.583139423530724e-15,
+          "condition_holds": 152,
+          "exceptions": 0,
+          "largest_although_condition_fails": 326,
+          "runs": 1000
+        },
+        "1.0": {
+          "lowest_leverage": 0.14037813537064953,
+          "highest_leverage": 0.9999093815894747,
+          "worst_cross_excess": -7.061097423233402e-05,
+          "worst_trace_gap": 7.105427357601002e-15,
+          "worst_move_gap": 6.045402893561924e-15,
+          "condition_holds": 323,
+          "exceptions": 0,
+          "largest_although_condition_fails": 395,
+          "runs": 1000
+        }
+      }
+    },
+    "C6e": {
+      "kind": "check of a proved statement",
+      "verdict": "HELD",
+      "measured": "worst gap between the measured and the predicted move of the miss vector = 6.05e-15",
+      "numbers": {
+        "0.4": 4.583139423530724e-15,
+        "1.0": 6.045402893561924e-15
+      }
+    },
+    "C6f": {
+      "kind": "check of a proved statement",
+      "verdict": "HELD",
+      "measured": "exceptions 0 of 152 (condition holds) at shift 0.4 and 0 of 323 (condition holds) at shift 1.0",
+      "numbers": {
+        "0.4": {
+          "condition_holds": 152,
+          "exceptions": 0,
+          "largest_although_condition_fails": 326
+        },
+        "1.0": {
+          "condition_holds": 323,
+          "exceptions": 0,
+          "largest_although_condition_fails": 395
+        }
+      }
+    },
+    "C7a": {
+      "kind": "check of a proved statement",
+      "verdict": "HELD",
+      "measured": "labels differ in 0 of 200 data sets; models differ by at most 0 on XT",
+      "numbers": {
+        "data_sets_with_different_labels": 0,
+        "largest_model_gap": 0.0
+      }
+    },
+    "C8a": {
+      "kind": "check of a proved statement",
+      "verdict": "HELD",
+      "measured": "the at-risk status differs outside the bump in 0 of 1000 data sets",
+      "numbers": {
+        "data_sets_where_status_differs": 0,
+        "runs": 1000
+      }
+    },
+    "C8b": {
+      "kind": "check of a proved statement",
+      "verdict": "HELD",
+      "measured": "at-risk inputs where |left - right| > 0.4: 0 (story A), 0 (story B); inputs there where both models are right: 0 (story A), 0 (story B)",
+      "numbers": {
+        "at_risk_where_far": {
+          "A": 0,
+          "B": 0
+        },
+        "both_right_where_far": {
+          "A": 0,
+          "B": 0
+        }
+      }
+    },
+    "P8c": {
+      "kind": "prediction",
+      "verdict": "FAILED",
+      "measured": "share of test inputs within the bump that are at risk: 0.0007 (story A), 0.1331 (story B); need below 0.05",
+      "numbers": {
+        "share_at_risk_within_bump": {
+          "A": 0.0006581664257691513,
+          "B": 0.13313029114185423
+        },
+        "points_within_bump": {
+          "A": 77488,
+          "B": 77488
+        }
+      }
+    },
+    "P8d": {
+      "kind": "prediction",
+      "verdict": "FAILED",
+      "measured": "m = 5 correct in 0.880 (story A), 0.659 (story B); need at least 0.80 in each",
+      "numbers": {
+        "correct_share": {
+          "A": {
+            "1": 0.935,
+            "3": 0.9,
+            "5": 0.88
+          },
+          "B": {
+            "1": 0.729,
+            "3": 0.711,
+            "5": 0.659
+          }
+        }
+      }
+    },
+    "P8e": {
+      "kind": "prediction",
+      "verdict": "FAILED",
+      "measured": "m = 1 correct in 0.935 (story A), 0.729 (story B) (need at least 0.65); m = 5 minus m = 1: -0.055 (story A), -0.070 (story B) (need not below 0)",
+      "numbers": {
+        "m1": {
+          "A": 0.935,
+          "B": 0.729
+        },
+        "m5_minus_m1": {
+          "A": -0.05500000000000005,
+          "B": -0.06999999999999995
+        }
+      }
+    },
+    "C9a": {
+      "kind": "check of a proved statement",
+      "verdict": "HELD",
+      "measured": "exceptions 0 (story A), 0 (two labels shifted by 1.0), 0 (two labels shifted by 0.4)",
+      "numbers": {
+        "exceptions": {
+          "story A": 0,
+          "two labels shifted by 1.0": 0,
+          "two labels shifted by 0.4": 0
+        },
+        "flagged_pairs": {
+          "story A": 5688,
+          "two labels shifted by 1.0": 10637,
+          "two labels shifted by 0.4": 5545
+        }
+      }
+    },
+    "P9b": {
+      "kind": "prediction",
+      "verdict": "HELD",
+      "measured": "share of shifted labels in a flagged pair: 0.986 at shift 1.0 (need at least 0.70), 0.898 at shift 0.4 (need 0.40 to 0.90)",
+      "numbers": {
+        "shift_1.0": 0.9855,
+        "shift_0.4": 0.8985
+      }
+    },
+    "P9c": {
+      "kind": "prediction",
+      "verdict": "HELD",
+      "measured": "story B: point 0 is in a flagged pair in 0.994 of the data sets (need at least 0.70)",
+      "numbers": {
+        "story_B_point_0_flagged": 0.994,
+        "story_A_point_0_flagged": 0.994,
+        "steepest_slope_median": 53.166444644126514,
+        "slope_limit": 3.769911184307752
+      }
+    },
+    "C10a": {
+      "kind": "check of a proved statement",
+      "verdict": "HELD",
+      "measured": "largest gap on XT between the small student (taught at the training inputs) and the left model = 3.2e-14",
+      "numbers": {
+        "largest_gap": 3.197442310920451e-14
+      }
+    },
+    "C10b": {
+      "kind": "check of a proved statement",
+      "verdict": "HELD",
+      "measured": "largest gap on XT between the left model and its own student = 1.95e-14",
+      "numbers": {
+        "largest_gap": 1.9539925233402755e-14
+      }
+    },
+    "C10c": {
+      "kind": "check of a proved statement",
+      "verdict": "HELD",
+      "measured": "largest (kept / noise response - 1) over the data sets = -0.0516 (need at most 1e-9); largest share kept 0.948",
+      "numbers": {
+        "largest_relative_excess": -0.051571892372474504,
+        "largest_share_kept": 0.9484281076275255,
+        "median_share_kept": 0.6418421461608104
+      }
+    },
+    "P10d": {
+      "kind": "prediction",
+      "verdict": "HELD",
+      "measured": "median test error: small student at fresh inputs 0.06603, left model on noisy labels 0.09215; need the first lower",
+      "numbers": {
+        "small_student_fresh": 0.0660316169510076,
+        "left_model": 0.09215458534598236
+      }
+    },
+    "P10e": {
+      "kind": "prediction",
+      "verdict": "FAILED",
+      "measured": "median test error: small student at fresh inputs 0.06603, teacher 0.06867; need the first higher",
+      "numbers": {
+        "small_student_fresh": 0.0660316169510076,
+        "teacher": 0.06866896331724215
+      }
+    },
+    "P10f": {
+      "kind": "prediction",
+      "verdict": "HELD",
+      "measured": "median test error: big student 0.06867, teacher 0.06867; relative difference 0.000, need at most 0.10",
+      "numbers": {
+        "big_student": 0.068668584322766,
+        "teacher": 0.06866896331724215,
+        "relative_difference": 5.519152435702609e-06
+      }
+    }
+  },
+  "section_6_shares": {
+    "exact_other_labels_section_3": {
+      "0.4": {
+        "left and right together": 0.48875,
+        "left: miss at the point": 0.48825,
+        "middle: bump at the point": 0.113,
+        "right (1/k): bump at the point": 0.46275,
+        "right (flat): bump at the point": 0.32275
+      },
+      "1.0": {
+        "left and right together": 0.6905,
+        "left: miss at the point": 0.6845,
+        "middle: bump at the point": 0.1145,
+        "right (1/k): bump at the point": 0.65625,
+        "right (flat): bump at the point": 0.56625
+      }
+    },
+    "noise_on_every_label": {
+      "0.4": {
+        "left: miss at the point": 0.2675,
+        "right (1/k): bump at the point": 0.259,
+        "left and right together": 0.27575,
+        "middle: bump at the point": 0.095
+      },
+      "1.0": {
+        "left: miss at the point": 0.587,
+        "right (1/k): bump at the point": 0.5435,
+        "left and right together": 0.58775,
+        "middle: bump at the point": 0.0995
+      }
+    }
+  },
+  "section_8_correct_call_share": {
+    "A": {
+      "1": 0.935,
+      "3": 0.9,
+      "5": 0.88
+    },
+    "B": {
+      "1": 0.729,
+      "3": 0.711,
+      "5": 0.659
+    }
+  },
+  "section_10_test_error_quartiles": {
+    "left model, noisy labels": [
+      0.06558748879090479,
+      0.09215458534598236,
+      0.16971529555574572
+    ],
+    "teacher (right model)": [
+      0.04746365947784698,
+      0.06866896331724215,
+      0.11251217699397603
+    ],
+    "small student, training inputs": [
+      0.06558748879090498,
+      0.09215458534598234,
+      0.16971529555574474
+    ],
+    "small student, fresh inputs": [
+      0.05253456754418999,
+      0.0660316169510076,
+      0.09682075231606518
+    ],
+    "big student, fresh inputs": [
+      0.047437998207297584,
+      0.068668584322766,
+      0.11251087559500247
+    ]
+  }
+}
