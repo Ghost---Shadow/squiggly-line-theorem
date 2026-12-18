@@ -43,7 +43,7 @@ chapter lacks any of the four is also an item.
 <!-- burndown:start -->
 ![Burn-down chart: items still to do against the date, with the straight line to zero](book/notes/burndown.svg)
 
-**ETA 2027-01-26.** 315.0 items are left. The pace so far is 46 items per working day (279 items ticked on 6 working days), and the project is worked on 1 day a week, so that is 6.8 more working days. That is a short history, and the items are not of equal size, so treat it as a guess, not a promise. 6 more items were ticked in overtime, outside the working day. They lower the items left and are not counted in the pace. As of 2026-12-10. The blue line is read from git (every commit that changed this list); the dashed line is the straight line to zero at that pace. When items are added to the list the blue line goes up; such a step is not counted in the pace.
+**ETA 2027-02-08.** 346.0 items are left. The pace so far is 46 items per working day (279 items ticked on 6 working days), and the project is worked on 1 day a week, so that is 7.4 more working days. That is a short history, and the items are not of equal size, so treat it as a guess, not a promise. 6 more items were ticked in overtime, outside the working day. They lower the items left and are not counted in the pace. As of 2026-12-18. The blue line is read from git (every commit that changed this list); the dashed line is the straight line to zero at that pace. When items are added to the list the blue line goes up; such a step is not counted in the pace.
 <!-- burndown:end -->
 
 ## First priority since 2 Dec 2026: the egg carton model
@@ -86,6 +86,64 @@ clearance.
 - [x] Rubber disc: discs that touch trained on MNIST, and the prediction has a verdict (W1, W2, W4 hold; W3 fails; `experiments/optics/packed_discs_trained.ipynb`)
 - [x] Rubber disc: a figure, and the comparison with the printed plate written up
 - [x] Rubber disc: a place in the book (a section of chapter 12, the author chose on 3 Dec 2026)
+
+## The proposal of 15 Dec 2026
+
+Added on 18 Dec 2026 from `book/proposals/proposal-20261215.md` (the author's asks of 11, 12 and 16 Dec
+2026; "the details are Fable's to work out"). Each ask is worked in the usual five steps. An ask whose
+claim turns out false in general ends as a conditional statement with a counterexample, and says so.
+
+### Lean axioms (quick)
+
+- [ ] List which theorems build without the three standard axioms (9 of 913 use fewer than three on 18 Dec 2026, 4 use none) and say why the rest cannot: the real numbers of Mathlib are built with choice
+- [ ] Restate a few counting results over the whole numbers or the rationals (tent folds, parity, pigeonhole) and prove them with no axiom, as a page with the list
+
+### A post-merge review
+
+- [ ] Check everything committed after `bc03092` up to the next Fable commit for factual mistakes (45 commits, 71 files, about 2,950 lines on 18 Dec 2026): the notes, the three new notebooks rerun, the numbers in the text against the notebook outputs. Findings in one page; fixes as separate commits
+
+### Noise and the double descent curve
+
+- [ ] Plain English: the expected test error is a part without noise plus the noise variance times a number that depends on the inputs only; the author's three readings (the peak, the gap, the second descent) as consequences, with what each needs
+- [ ] Lean: that split for least squares with fixed features, and the number for the inputs written with the strengths
+- [ ] Lean: past the threshold the noise part does not grow when a feature is added, with the hypotheses it needs (reading 3)
+- [ ] Notebook: estimate the noise of a data set from the height of its peak, prediction first
+- [ ] The denoising draft (`book/notes/networks/denoising-with-double-descent.md`): formalize the scores and bring the page to the five steps
+- [ ] Wrong label or hard sample: what the three fitted models can and cannot tell apart (an example where they cannot, then the extra assumption under which they can)
+- [ ] At-risk test samples (right on the left and the right model, wrong in the middle): what follows from the three models only, no retraining
+- [ ] Distillation: when the student gets the clean model. A teacher that fits every training label hands back the noisy labels at the training inputs, so the claim needs fresh inputs or a teacher that does not interpolate; state and check which
+
+### Is it worth going beyond the double descent wall?
+
+- [ ] Plain English: the test error on the two sides of the peak, and the condition on signal and noise under which the best model is on the left (recalled: Hastie, Montanari, Rosset and Tibshirani 2019, to be checked against the source)
+- [ ] Lean: that condition for a stated model, both directions, and an example on each side (the repository's own table without noise has the `1/k` waves better on the right)
+- [ ] Lean: where the best model on the left is, and when that is half way to the peak
+- [ ] Notebook: the condition and the place of the best model against the fits, prediction first
+- [ ] The same for the egg carton (two inputs), after one input is done
+
+### Stubbornness and steadfastness
+
+- [ ] Lean: the two orders as definitions (the spectrum from the weakest pattern; the diagonal of the kernel), and that they agree where the preliminaries say they do
+- [ ] Does the set of the N most steadfast points stay the same as the model grows? Plain English and Lean: yes when the diagonal has a limit that differs between points (ReLU), no when every point has the same limit (waves with random phase)
+- [ ] The 19%: predict the share of seeds from nested features alone (doubling the features leaves a correlation of 1 over root 2 between the two orders) and compare with the notebook for every N and point count; then say whether an 80-20 rule is involved
+- [ ] What opens up once both are in Lean (a list, then items)
+
+### When to stop training
+
+- [ ] Plain English: what is known. Along one pattern the error is a signal part that shrinks and a noise part that grows; the best step count per pattern; the discrepancy principle (stop when the residual reaches the noise level; recalled, Morozov); stopping on held-out error
+- [ ] Lean: the best step count for one pattern, and that one step count for all patterns is at most a stated factor worse
+- [ ] Notebook: the stop rules against the best step count in hindsight, prediction first
+- [ ] Book: a section in chapter 20
+
+### Looped transformers and test-time compute
+
+- [ ] Plain English: the ReLU wind tunnel run in a loop is one fold layer repeated (`Depth.lean`): the squiggles double per loop and the parameter count stays. More loops at test time buy squiggles with time instead of parameters
+- [ ] Lean: a looped layer as a definition, the tent loop's `2^loops` squiggles at a fixed parameter count, and the slope it costs
+- [ ] Wind tunnel attention: attention as the averaging stage of the tunnel, plain English and Lean
+- [ ] Looped attention: repeated averaging pulls the tokens together (recalled: rank collapse, Dong, Cordonnier and Loukas 2021), so a loop needs the fold to push apart what the average pulls together
+- [ ] The sources checked: universal transformers (Dehghani et al. 2018), looped transformers (Giannou et al. 2023; Yang et al. 2023), deep equilibrium models (Bai et al. 2019)
+- [ ] Test-time compute: one page on its three forms here (more loops, more samples averaged, more steps before an answer as in the amplification page), each with what is proved
+- [ ] Notebook: a looped tent layer and a looped attention layer, error against loops at test time, prediction first
 
 ## The proposal of 8 Dec 2026
 

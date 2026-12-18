@@ -78,9 +78,9 @@ that file.
   once, and each helper gets only its own part. Near the usage limit run one helper at a time
   and commit its work before the next starts.
 - A helper's notebook needs a second reader: early ones had checks that could not fail.
-- Prefer the CUDA graphics card for PyTorch training. The machine is shared, so a GPU run needs
-  the author's clearance first (given on 8 Dec 2026 for the optics runs), and stops when the
-  author says to hold.
+- Prefer the CUDA graphics card for PyTorch training. The machine is shared. Since 18 Dec 2026
+  the graphics card is cleared for runs without asking ("GPU is clear unless I say otherwise");
+  a run stops, and the clearance ends, when the author says to hold or that it is busy.
 - Do not overdo a first run: one seed is enough to see whether an idea works (the author,
   8 Dec 2026: "1 seed is fine for now. Dont overdo it"). Say how many seeds a number has.
 
