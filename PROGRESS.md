@@ -93,7 +93,7 @@ clearance.
 
 **First priority since 18 Dec 2026** (the author: "Make this the priority"). It comes before the polishing of the README-linked pages.
 
-- [ ] The calculator of the rules-of-thumb skill (`.claude/skills/training-rules-of-thumb/scripts/calculate.py`) asks for what a working training repository already knows (train steps, batch size and the like), not for strengths and other numbers no codebase computes; or a guide for Claude or a downstream agent on how to take the hyperparameters already in a working repository and fix them (the author, 18 Dec 2026)
+- [ ] The calculator of the rules-of-thumb skill (`.claude/skills/training-rules-of-thumb/scripts/calculate.py`) asks for what a working training repository already knows (train steps, batch size and the like), not for strengths and other numbers no codebase computes; or a guide for Claude or a downstream agent on how to take the hyperparameters already in a working repository and fix them (the author, 18 Dec 2026). Refined the same day: the flow is that Claude, given the skill and a repository, fixes all the hyperparameters according to the theory and the formulas (`book/proposals/proposal-20261222.md`, first section, with what done looks like)
 
 ## The proposal of 15 Dec 2026
 
