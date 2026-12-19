@@ -176,6 +176,15 @@ def make_index() -> tuple[str, list[str]]:
     def link(page: str) -> str:
         return f"[{get_title(page)}](../../{page})"
 
+    def hash_cell(page: str) -> str:
+        """The fingerprint when the rules were collected; for a page that changed, also the one now."""
+        recorded = rows.get(page, {}).get("fingerprint", "")
+        if recorded == NOT_TRACKED:
+            return "not followed"
+        if page in changed:
+            return f"`{recorded or 'none'}` now `{get_fingerprint(page)}`"
+        return f"`{recorded}`"
+
     with_rules = [page for page in pages if rules_of_page[page]]
     without = [page for page in pages if not rules_of_page[page]]
     lines = [
@@ -194,6 +203,8 @@ def make_index() -> tuple[str, list[str]]:
         f"- **Pages with no rule, and the reason given:** {len(without)}.",
         f"- **Rules:** {len(rules)}.",
         f"- **Pages changed since their rules were collected:** {len(changed)}.",
+        "- **Page hash:** twelve hex digits of the page's text, recorded in `pages-read.tsv` when its rules were",
+        "  collected. A page whose text no longer has that hash is marked \"changed since read\"; its rules may need to change.",
         "",
         "## Pages changed since their rules were collected",
         "",
@@ -201,25 +212,25 @@ def make_index() -> tuple[str, list[str]]:
     if changed:
         lines += ["Read these again, change the checklist if their rules changed, and then run",
                   "`python scripts/rules_of_thumb.py mark-read` on them.", ""]
-        lines += [f"- {link(page)}" for page in changed]
+        lines += [f"- {link(page)}: {hash_cell(page)}" for page in changed]
     else:
         lines.append("None.")
     lines += ["", "## Page by page", "",
-              "| Page | Rules of thumb collected from it | Read |", "|---|---|---|"]
+              "| Page | Rules of thumb collected from it | Read | Page hash when read |", "|---|---|---|---|"]
     for page in pages:
         if not rules_of_page[page]:
             continue
         cell = "; ".join(f"**{rule['label']}** {rule['title']}" for rule in rules_of_page[page])
         status = "changed since read" if page in changed else "current"
-        lines.append(f"| {link(page)} | {cell.replace('|', '/')} | {status} |")
+        lines.append(f"| {link(page)} | {cell.replace('|', '/')} | {status} | {hash_cell(page)} |")
     lines += ["", "## Pages with no rule of thumb", "",
               "A page is here on purpose, with the reason. A page with neither a rule nor a reason fails the check.",
-              "", "| Page | Why no rule comes from it | Read |", "|---|---|---|"]
+              "", "| Page | Why no rule comes from it | Read | Page hash when read |", "|---|---|---|---|"]
     for page in without:
         row = rows.get(page, {"reason": "", "fingerprint": ""})
         status = "not followed" if row["fingerprint"] == NOT_TRACKED else (
             "changed since read" if page in changed else "current")
-        lines.append(f"| {link(page)} | {row['reason'] or '**no reason given**'} | {status} |")
+        lines.append(f"| {link(page)} | {row['reason'] or '**no reason given**'} | {status} | {hash_cell(page)} |")
     lines += ["", "## Run it yourself", "", "```bash",
               "python scripts/rules_of_thumb.py index --check   # is this page up to date, and is every page covered?",
               "python scripts/rules_of_thumb.py stale           # which pages changed since they were read?",
