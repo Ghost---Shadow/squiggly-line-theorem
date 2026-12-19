@@ -109,11 +109,12 @@ point x = 0.1 [   1           0.1   ]
 The residual is what is still missing at the start: at each training point,
 the label minus the model's output, `labels - A @ start`. Lean: `GET_RESIDUAL`.
 
-*Think of it as* the to-do list training starts from. It is a list with one
-number per training point, and its size is its ordinary length,
-`‖residual‖ = √(r1² + r2² + ...)`: not the plain sum, in which a `+1` and a
-`-1` would cancel. The unit is [y]. This is how far the model's **outputs** are
-from the **labels**: the distance to the data, measured in output space.
+The residual is a list with one number per training point: positive where the
+model's output is below the label, negative where it is above. Its size is its
+ordinary length, `‖residual‖ = √(r1² + r2² + ...)`, not the plain sum, in which
+a `+1` and a `-1` would cancel. The unit is [y]. This is how far the model's
+**outputs** are from the **labels**: the distance to the data, measured in
+output space.
 
 ## Travel
 
