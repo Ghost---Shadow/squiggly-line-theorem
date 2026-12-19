@@ -50,7 +50,7 @@ build_page() {
 
   printf '<div class="topbar"><a href="%sindex.html">%s</a></div>\n' "$root" "$book_title" \
     > "$parts/before.html"
-  sed "s|LICENSE_PAGE|${root}license.html|" "$parts/after.template" > "$parts/after.html"
+  sed "s|LICENSE_PAGE|${root}front-and-back-matter/license/index.html|" "$parts/after.template" > "$parts/after.html"
 
   mkdir -p "$site/$folder"
   pandoc \
