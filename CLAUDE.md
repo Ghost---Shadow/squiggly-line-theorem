@@ -248,6 +248,11 @@ diagram goes in a **Jupyter notebook** (`.ipynb`) in the folder of its page (`bo
   notebook in turn ("In the repository" and "Run it yourself").
 - **Diagrams and graphs are drawn in the notebook** and saved next to the page (the page's own folder, no number in the name) from a cell
   there, so a figure can be traced to the cell that made it.
+- **Every diagram and graph uses seaborn with the paper theme and its default palette** (set by the
+  author, 19 Dec 2026: "I like that"). A notebook starts with `from common import *` and
+  `use_style()`, which is `sns.set_theme(context="paper")`, and draws in the "deep" palette through the
+  colour constants of `book/utils/common.py` (blue nearest distance, orange vertical error, purple
+  model, green bound, grey before or without). Do not set another style or palette.
 
 ## Rules for experiments
 
