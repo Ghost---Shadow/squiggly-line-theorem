@@ -40,8 +40,6 @@ through both, so its error on the training data is 0.
   It climbs at most 1 for each step of `x`, and it has 0.5 of `x` to climb.
 - If its slope may reach 10, it can be 5 high at `x = 0.5`.
 
-![Two training points at (0, 0) and (1, 0). Between them, a narrow region for slope limit 1, reaching 0.5 at the middle, and a wide region for slope limit 10, reaching 5.](slope-trade-tent.png)
-
 The training loss cannot tell these two models apart, because both have error
 0 at both points. The difference only shows between the points. In general, at
 an input a distance `gap` from a data point, the model is off by at most its
@@ -55,23 +53,6 @@ needed: if the true curve really is steep or wavy, a model with a small slope
 limit cannot follow it, and misses both at the points it saw and at the points
 it did not. Slope that the true curve does not need is room for a dent
 between the points (the dimple of chapter 16).
-
-**Measured.** The same trade on noisy data. The target is `sin(6x)`, whose slope
-reaches 6, with noise of size 0.3 on every label. For each slope limit, take the
-curve with the smallest training error whose slope stays under the limit. The
-graph shows the average of 20 random draws of 25 training points.
-
-![Training error falls from 0.66 to 0.002 as the slope limit grows from 0.5 to 60. Validation error falls to 0.34 at a limit near 5 and then rises slowly to 0.39. The cap between the points, from the formula, rises steeply.](slope-trade.png)
-
-- The training error (blue) only goes down as the slope limit goes up. That is
-  what slope buys: nearness to the points the model sees.
-- The validation error (orange) goes down until the limit is about the slope of
-  the target, near 5 to 6, and then goes back up, from 0.34 to 0.39. That is the
-  price in practice: with more slope than the target needs, the curve spends it
-  on the noise in the labels.
-- The cap between the points (green, from the formula) grows in proportion to the
-  slope limit. The measured validation error rises far less than the cap allows.
-  The cap is the worst case, and this curve does not reach it.
 
 ![Left: a curve with slope at most the slope limit stays inside a shaded wedge, so the nearest point cannot be closer than the wedge allows. Right: 720 measured points of nearest distance over vertical error, all between the lower bound and 1.](slope-sandwich.png)
 
@@ -156,14 +137,6 @@ straight above or below the data point as a sample, so it could have
 failed. The picture above is drawn from those 720 points.
 The nearest distance is measured on a fine polyline, so the check allows
 a slack of `3e-4`. This is a measurement. The Lean proof is the proof.
-
-The same notebook measures the trade of the section "Is there a price?": 20 draws of 25
-noisy training points, curves with the smallest training error under 22 slope limits from
-0.5 to 60. The training error never rose with the limit in any draw (a check that could
-fail). Its mean fell from 0.662 to 0.002. The mean validation error had its minimum, 0.337,
-at limit 4.9, and was 0.391 at limit 60, which is above the minimum by the 10% the notebook
-asked for before the run. The cap in the graph is from the formula, not measured. Run it
-with `jupyter nbconvert --to notebook --execute --inplace book/the-squiggly-line-theorem/slope/ch03_slope_sandwich.ipynb`.
 
 ## Check yourself
 
