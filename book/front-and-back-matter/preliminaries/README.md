@@ -139,14 +139,15 @@ The **travel** is the distance in weight space from the start to the
 Here "fit" means a perfect fit, with residual 0: it is where training is
 headed, not any model met on the way. The models along the way, the start
 included, have a nonzero residual and are not fits; their distance from the
-start is the progress made so far, not the travel. Lean: `GET_TRAVEL`. In the literature: the **distance from initialization** to
+start is the progress made so far, not the travel. The travel is fixed by the
+start and the data: it is the whole trip, start to the nearest fit. Lean: `GET_TRAVEL`. In the literature: the **distance from initialization** to
 the minimum-norm interpolating solution (a fit is an **interpolating
 solution**). Its unit is [w]. Do not confuse it with the residual:
 
 | | Measured in | How far from what |
 |---|---|---|
 | **residual length** | output space, [y] | the current outputs from the labels: "how far from the data" |
-| **travel** | weight space, [w] | the current weights from the nearest fit: "how much the model must change to reach the data" |
+| **travel** | weight space, [w] | the **start** weights from the nearest fit: "how much the model must change, from where it started, to reach the data" |
 
 Two models can be equally far from the data and need very different trips; the
 next section is about why.
