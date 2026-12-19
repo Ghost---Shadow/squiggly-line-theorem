@@ -136,7 +136,10 @@ them.
 
 The **travel** is the distance in weight space from the start to the
 **nearest** fit (the nearest point of the blue line, not the line as a whole).
-Lean: `GET_TRAVEL`. In the literature: the **distance from initialization** to
+Here "fit" means a perfect fit, with residual 0: it is where training is
+headed, not any model met on the way. The models along the way, the start
+included, have a nonzero residual and are not fits; their distance from the
+start is the progress made so far, not the travel. Lean: `GET_TRAVEL`. In the literature: the **distance from initialization** to
 the minimum-norm interpolating solution (a fit is an **interpolating
 solution**). Its unit is [w]. Do not confuse it with the residual:
 
