@@ -49,8 +49,15 @@ python scripts/rules_of_thumb.py stale            # the pages changed since thei
 python scripts/rules_of_thumb.py mark-read connection-to-how-training-works/the-largest-step/README.md   # after reading a page again for rules
 ```
 
-The checklist is sharded by the kind of model: `the-checklist/` holds the general rules, and one page
-next to it holds the rules of each kind of model (attention, convolution, ...). A rule keeps its label
+The checklist is sharded by the kind of model: `general-rules/` holds the general rules, and one page
+next to it holds the rules of each kind of model (attention, convolution, ...). `the-checklist/` holds
+no rules: it says how to read one and links to the pages.
+
+**CI fails when a page changed after its rules were collected.** `pages-read.tsv` holds the hash of each
+page (of its text without the navigation line, the Bibliography, citation keys, link targets and file
+paths) from when its rules were last read. `index --check` fails for every page whose hash differs. Then:
+run `index --write` first (the inverted index lists the pages with the old and the new hash), read each
+page again, change the rules that come from it, run `mark-read PAGE`, run `index --write` again, commit. A rule keeps its label
 wherever it is. A new rule goes on the page of the model it is about, and in the table of `SKILL.md`.
 
 The folder `book/rules-of-thumb/` is also the Claude skill `training-rules-of-thumb` (`SKILL.md` in it);

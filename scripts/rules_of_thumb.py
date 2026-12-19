@@ -21,10 +21,12 @@ What is written by hand, and what is made from it:
 - `book/rules-of-thumb/inverted-index/README.md` is made by this script from the two. Do not edit it.
 
 The check fails when
-- the index is not what `index --write` would write. That happens when the checklist changed, and
-  also when a page of the book changed after its rules were collected: the index then marks the
-  page "changed since read". Run `index --write` and commit. Read the page again when there is
-  time, change the checklist if its rules changed, and run `mark-read` on it;
+- the index is not what `index --write` would write (the checklist changed, or a page did);
+- a page of the book changed after its rules were collected: its hash is no longer the one in
+  `pages-read.tsv` (the hash is of the text without the navigation line, the Bibliography and the
+  citation keys). The rules that come from it may need to change. Run `index --write` first: the
+  index then lists the page with the old and the new hash. Then read the page again, change the
+  rules, run `mark-read PAGE` and `index --write` again, and commit all three. CI fails until then;
 - a page of the book has no row in `pages-read.tsv` (a new page: read it first);
 - a page has no rule and no reason;
 - a rule has no link to a page of the book, or links to a file that is not one;
@@ -66,9 +68,28 @@ def list_book_pages() -> list[str]:
     return [page for page in pages if not page.startswith("rules-of-thumb/")]   # the part about the rules is not one of the pages they come from
 
 
+def get_rule_text(text: str) -> str:
+    """The text of a page that its rules can come from: without the parts a script or a citation changes.
+
+    Left out: the `Previous: ... Next: ...` line (made by make_navigation.py), the `## Bibliography`
+    section, the citation keys `[@key]` (made from references.bib) and the targets of links and the file paths in code spans, which
+    change when a page moves. A change to these cannot change a rule; the words of a link still count."""
+    text = re.sub(r"^## Bibliography\n.*?(?=^## |^Previous:|^Next:|\Z)", "", text, flags=re.S | re.M)
+    text = re.sub(r"^(Previous|Next):.*$", "", text, flags=re.M)
+    text = re.sub(r" ?\[@[^\]]*\]", "", text)
+    text = re.sub(r"\]\([^)]*\)", "]()", text)
+    text = re.sub(r"`[^`\n]*/[^`\n]*`", "``", text)
+    text = re.sub(r"(?<=[\s(])(?:\.\./)+[\w./#-]+", "", text)
+    return re.sub(r"\n{3,}", "\n\n", text).strip() + "\n"
+
+
+def get_fingerprint_of_text(text: str) -> str:
+    """Twelve hex digits of the rule text of a page, with line endings made the same on every system."""
+    return hashlib.sha256(get_rule_text(text.replace("\r\n", "\n")).encode("utf-8")).hexdigest()[:12]
+
+
 def get_fingerprint(page: str) -> str:
-    """Twelve hex digits of the page's text, with line endings made the same on every system."""
-    return hashlib.sha256(read_text(BOOK / page).encode("utf-8")).hexdigest()[:12]
+    return get_fingerprint_of_text(read_text(BOOK / page))
 
 
 def get_title(page: str) -> str:
@@ -169,6 +190,13 @@ def make_index() -> tuple[str, list[str]]:
             problems.append(f"{page} has no rule and no reason in {PAGES_READ.name}")
         if rows[page]["fingerprint"] != NOT_TRACKED and rows[page]["fingerprint"] != get_fingerprint(page):
             changed.append(page)
+    if changed:
+        problems.append(
+            f"{len(changed)} page(s) changed since their rules were collected ({', '.join(changed[:3])}"
+            f"{', ...' if len(changed) > 3 else ''}). Update the inverted index first "
+            f"(python scripts/rules_of_thumb.py index --write), which lists them with their old and new hash. "
+            f"Then read each page again, change the rules of thumb it feeds, run "
+            f"python scripts/rules_of_thumb.py mark-read PAGE, and run index --write again")
     for page in rows:
         if page not in rules_of_page:
             problems.append(f"{PAGES_READ.name} has a row for {page}, which is not a page of the book")

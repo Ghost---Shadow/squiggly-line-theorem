@@ -29,7 +29,8 @@ apply. A rule starts with `- [ ] **O1. ...**`, so `grep -n "O1\." <page>` finds 
 
 | Page | Read it when the run has | Rules |
 |---|---|---|
-| `the-checklist/README.md` | any network: always | D, S, O, R, T, N, E, F, H, A1 to A5, A11, A14 |
+| `the-checklist/README.md` | how to read a rule and the two formulas; no rules of its own | none |
+| `general-rules/README.md` | any network: always | D, S, O, R, T, N, E, F, H, A1 to A5, A11, A14 |
 | `attention-and-transformers/README.md` | attention, a transformer, long context, prompts | A6, A8, A9, X1 to X8 |
 | `convolutional-networks/README.md` | convolutions, strides, upsampling | A7, A10 |
 | `recurrent-and-state-models/README.md` | a recurrent or state-space model, a summary kept as a state | X9, X10 |
@@ -48,7 +49,7 @@ apply. A rule starts with `- [ ] **O1. ...**`, so `grep -n "O1\." <page>` finds 
 1. **Learn the run.** What is trained (model, data size, number of parameters), with which settings
    (learning rate, batch size, optimiser, weight decay, steps), how the labels were made, and what went
    wrong or what is to be decided. Ask for a missing number only if no rule can be checked without it.
-2. **Pick the pages.** Always the general page. Then one page for each kind of model the run uses (a
+2. **Pick the pages.** Always the general rules page (`general-rules/`), and read `the-checklist/` once for how to read a rule. Then one page for each kind of model the run uses (a
    transformer with a convolutional front end needs two). On the general page, most runs need the groups
    on size, learning rate, regularisation and stopping, and the honest-experiment group if results will
    be reported. Skip a group the run has nothing to do with.

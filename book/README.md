@@ -410,7 +410,8 @@ A checklist for a training run, the formulas behind it, and an index from each p
 
 | Page | What you learn |
 |---|---|
-| [Rules of thumb: a checklist for a training run](rules-of-thumb/the-checklist/README.md) | The general rules for any network, with what practitioners say, what the model of the book says, and the page to read; the rules of each kind of model have a page below. |
+| [Rules of thumb: a checklist for a training run](rules-of-thumb/the-checklist/README.md) | How to read a rule, the two formulas behind most of them, and the page of the rules for each kind of model. |
+| [Rules of thumb for any network](rules-of-thumb/general-rules/README.md) | The general rules: data, size, learning rate, regularisation, stopping, noisy labels, comparing models, fine-tuning, honest experiments. |
 | [Rules of thumb for convolutional networks](rules-of-thumb/convolutional-networks/README.md) | Local patterns, strides and what a local layer cannot do. |
 | [Rules of thumb for attention and transformers](rules-of-thumb/attention-and-transformers/README.md) | Blocks around attention, positions, long context, the cache and prompts. |
 | [Rules of thumb for recurrent and state models](rules-of-thumb/recurrent-and-state-models/README.md) | Forget gates and summaries. |

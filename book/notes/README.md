@@ -191,6 +191,7 @@ lists them in that order.
 ## Rules of thumb
 
 - [Rules of thumb: a checklist for a training run](../rules-of-thumb/the-checklist/README.md)
+- [Rules of thumb for any network](../rules-of-thumb/general-rules/README.md)
 - [Rules of thumb for convolutional networks](../rules-of-thumb/convolutional-networks/README.md)
 - [Rules of thumb for attention and transformers](../rules-of-thumb/attention-and-transformers/README.md)
 - [Rules of thumb for recurrent and state models](../rules-of-thumb/recurrent-and-state-models/README.md)
