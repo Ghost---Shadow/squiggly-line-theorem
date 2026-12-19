@@ -106,8 +106,8 @@ def check(chapter):
                     problems.append(("not defined in " + pathlib.Path(path).name, name))
 
     if NUMBER_OF.get(key(chapter), 0) != 0:
-        if not re.match(r"# \d+\. \S", text):
-            problems.append(("first line is not '# N. Title'", text.split("\n")[0][:60]))
+        if not re.match(r"# [^\s\d]", text):
+            problems.append(("first line is not '# Title' (no number: the order is in chapters.py)", text.split("\n")[0][:60]))
         last = text.rstrip("\n").split("\n")[-1]
         if not last.startswith(("Previous:", "Next:")):
             problems.append(("last line is not the navigation line", last[:60]))

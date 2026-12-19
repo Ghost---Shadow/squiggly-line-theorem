@@ -15,6 +15,7 @@ on:
       - 'README.md'
       - 'scripts/check_docs_lean.py'
       - 'scripts/sync_lean_blocks.py'
+      - 'scripts/sync_reuse_claims.py'
       - 'scripts/make_references_page.py'
       - 'scripts/make_navigation.py'
       - 'scripts/find_theorem.py'
@@ -29,6 +30,7 @@ on:
       - 'README.md'
       - 'scripts/check_docs_lean.py'
       - 'scripts/sync_lean_blocks.py'
+      - 'scripts/sync_reuse_claims.py'
       - 'scripts/find_theorem.py'
       - 'scripts/rules_of_thumb.py'
       - 'scripts/make_rules_skill.py'
@@ -39,12 +41,16 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0   # the tags, for the version of the skill (scripts/make_rules_skill.py)
       - name: The book against the Lean sources
         run: python3 book/tools/check_book.py | grep -v '^checked' ; exit ${PIPESTATUS[0]}
       - name: book/notes/ and the README against the Lean sources
         run: python3 scripts/check_docs_lean.py | grep -v '^checked' ; exit ${PIPESTATUS[0]}
       - name: Every quoted Lean statement is the current text of the theorem it names
         run: python3 scripts/sync_lean_blocks.py
+      - name: The counts of how often a theorem is used (reuse claims) are not stale
+        run: python3 scripts/sync_reuse_claims.py --check
       - name: The references page is made from references.bib
         run: python3 scripts/make_references_page.py --check
       - name: The Previous and Next line of every page follows the reading order

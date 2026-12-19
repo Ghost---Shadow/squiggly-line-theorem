@@ -10,7 +10,7 @@ Everything is plain PyTorch in float64. The model is the sine model:
 
 Term `term` has the fixed integer frequency `term`. The amplitudes and the
 phases are the learnable parameters, so the model has 2 * num_terms of them and
-trains with ordinary SGD. With num_terms = 1 it is the single sine of chapter 6.
+trains with ordinary SGD. With num_terms = 1 it is the single sine of chapter 1.
 
 Names follow the book: `slope_limit`, `vertical_error`, `nearest_distance`.
 """
@@ -72,7 +72,7 @@ class SineModel(torch.nn.Module):
 
 
 def evaluate_sine(amplitude, frequency, phase, inputs):
-    """The single sine of chapter 6: amplitude * sin(frequency * input + phase)."""
+    """The single sine of chapter 1: amplitude * sin(frequency * input + phase)."""
     return amplitude * torch.sin(frequency * inputs + phase)
 
 
@@ -149,7 +149,7 @@ def get_nearest_hit(amplitude, frequency, phase, inputs, labels):
     The inputs that hit a label are known in closed form:
         (asin(label / amplitude) - phase + 2 pi k) / frequency
         (pi - asin(label / amplitude) - phase + 2 pi k) / frequency
-    so the answer is exact, not estimated. This is the warp of chapter 4.
+    so the answer is exact, not estimated. This is the warp of chapter 5.
     """
     angle = torch.asin((labels / amplitude).clamp(-1.0, 1.0))
     candidates = []

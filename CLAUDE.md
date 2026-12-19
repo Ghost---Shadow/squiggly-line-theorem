@@ -27,6 +27,12 @@ A Lean statement quoted in a Markdown file goes out of date when the source chan
 they name, and `--write` rewrites them from the source (`--complete` also fills in quotes that
 leave lines out; a chapter may leave lines out on purpose, `book/WRITING.md`). CI runs the check.
 
+A claim in a page about how often a theorem is used ("the most reused theorem", "fourteen other files call
+it") goes between two comment lines, `<!-- reuse:begin theorem_name -->` and `<!-- reuse:end -->`, and is
+made by `python scripts/sync_reuse_claims.py --write` from the index of the search tool. `--check` runs
+in CI and fails when a claim is stale, for example after a new theorem calls the one the page names. The
+text between the markers is not edited by hand and does not count for the page hash of the rules of thumb.
+
 ## Previous and next page
 
 The last line of every page of the reading order (`book/README.md`) is made by
@@ -65,6 +71,12 @@ there is no second copy. After changing the formulas page, run
 `python scripts/make_rules_skill.py --write` (it writes `scripts/formulas.py`); CI runs `--check`, which
 also fails when a rule page or a rule is missing from the table of `SKILL.md`.
 
+The skill has a version, `metadata: version` in the frontmatter of `SKILL.md`, and it follows the git
+tags: `--write` sets it to the latest tag (`git describe --tags --abbrev=0`, without the `v`), and
+`--check` fails in CI when it is older than the latest tag. CI checks out with `fetch-depth: 0` for
+the tags. To release, run `python scripts/make_rules_skill.py --write --version <next>` and commit
+before tagging (a version newer than the latest tag passes, so the tagged commit passes too).
+
 A new page of the book needs a row in `book/rules-of-thumb/pages-read.tsv`: read the page, add its
 rules to the checklist or a reason for having none, then `mark-read` it. A new result that changes
 what a practitioner should do gets a rule in the checklist in the same commit as its page.
@@ -91,7 +103,7 @@ The author's order of work (2 Dec 2026), for every item of `PROGRESS.md`:
    prose, not afterwards.
    Every chapter must have at least: (1) a Lean proof, (2) an experimental verification with
    Python code, (3) a diagram that explains the concept, (4) experimental results and graphs
-   (`PROGRESS.md`, "What every chapter has"; chapter 2 needs only 1 and 3).
+   (`PROGRESS.md`, "What every chapter has"; chapter 3 needs only 1 and 3).
 
 Tick the item in `PROGRESS.md` when its step is done. Only the "FABLE 5.2: main" session edits
 that file.
@@ -110,7 +122,9 @@ that file.
    and `--check`.
 3. Regenerate the pages: `python scripts/find_theorem.py index --write`, and
    `python scripts/readme_progress.py` after ticking an item.
-4. Commit after each step of the order above, not only at the end, once the step is verified.
+4. **Do not commit unless the author asks** (19 Dec 2026: "stop auto-commiting with every change"):
+   leave the work in the working tree, verified, and say what changed. This replaces the rule to commit
+   after each step; when a Stop hook asks for a commit, answer that the author asked for none.
    **Do not push until the author says so** (6 Dec 2026: "Dont auto push now. Only push when I
    say."; this replaces the rule of 2 Dec 2026 to push after each step). When the author says
    push: `git push origin HEAD:main`, never with `--force`; if `main` has moved, fetch and
@@ -213,6 +227,8 @@ reached, the manager session does this, in order:
    book/tools/check_book.py`), then an annotated tag `v<next>` with release notes (what was added since
    the last tag, from `git log`), pushed with `git push origin <tag>`, and a GitHub release for it with
    `gh api`.
+   Before tagging, `python scripts/make_rules_skill.py --write --version <next>` and commit the
+   new version of the skill, or CI fails on the tagged commit.
 
 The Stop hook starts this (once) when it can see the weekly figure at 95% or more, and then switches itself off. It sees the figure
 only if a status line runs (`scripts/usage_statusline.py`); where none runs, the author says when.

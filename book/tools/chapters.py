@@ -1,18 +1,18 @@
 """The chapter files of the book and the number each has in the reading order.
 
-The file names carry no number (renamed on 18 Dec 2026). The number is the one in the chapter's
-title (`# 8. Folds`), and the order that the PDF and the web version follow. A new chapter
+The file names carry no number (renamed on 18 Dec 2026). The number is the place of the chapter in this list, and this list is the order that the PDF and the web
+version follow. The title carries no number (removed 19 Dec 2026, so that the order can be changed here alone). A new chapter
 is added here.
 """
 
 CHAPTERS = [
     (0, "front-and-back-matter/preface/README.md"),
-    (1, "the-squiggly-line-theorem/two-distances/README.md"),
-    (2, "reading-the-proofs/reading-a-proof/README.md"),
-    (3, "the-squiggly-line-theorem/slope/README.md"),
-    (4, "the-squiggly-line-theorem/nearness/README.md"),
-    (5, "the-squiggly-line-theorem/the-blind-loss/README.md"),
-    (6, "the-squiggly-line-theorem/the-sine/README.md"),
+    (1, "the-squiggly-line-theorem/the-sine/README.md"),
+    (2, "the-squiggly-line-theorem/two-distances/README.md"),
+    (3, "reading-the-proofs/reading-a-proof/README.md"),
+    (4, "the-squiggly-line-theorem/slope/README.md"),
+    (5, "the-squiggly-line-theorem/nearness/README.md"),
+    (6, "the-squiggly-line-theorem/the-blind-loss/README.md"),
     (7, "the-squiggly-line-theorem/any-function/README.md"),
     (8, "connection-to-the-wind-tunnel/folds/README.md"),
     (9, "why-networks-obey-it/travel/README.md"),
