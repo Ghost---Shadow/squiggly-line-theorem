@@ -49,9 +49,14 @@ python scripts/rules_of_thumb.py stale            # the pages changed since thei
 python scripts/rules_of_thumb.py mark-read connection-to-how-training-works/the-largest-step/README.md   # after reading a page again for rules
 ```
 
-The same two pages are also a Claude skill, `.claude/skills/training-rules-of-thumb/`, for an agent
-that checks a training run. Its copies of the checklist and the formulas are made by
-`python scripts/make_rules_skill.py --write` (run it after changing either page; CI runs `--check`).
+The checklist is sharded by the kind of model: `the-checklist/` holds the general rules, and one page
+next to it holds the rules of each kind of model (attention, convolution, ...). A rule keeps its label
+wherever it is. A new rule goes on the page of the model it is about, and in the table of `SKILL.md`.
+
+The folder `book/rules-of-thumb/` is also the Claude skill `training-rules-of-thumb` (`SKILL.md` in it);
+there is no second copy. After changing the formulas page, run
+`python scripts/make_rules_skill.py --write` (it writes `scripts/formulas.py`); CI runs `--check`, which
+also fails when a rule page or a rule is missing from the table of `SKILL.md`.
 
 A new page of the book needs a row in `book/rules-of-thumb/pages-read.tsv`: read the page, add its
 rules to the checklist or a reason for having none, then `mark-read` it. A new result that changes

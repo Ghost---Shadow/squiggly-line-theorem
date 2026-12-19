@@ -9,9 +9,11 @@
 
 What is written by hand, and what is made from it:
 
-- `book/rules-of-thumb/the-checklist/README.md` is written by hand. It is the checklist. A rule is a line
-  `- [ ] **O1. The rule.**` followed by indented lines, and the links to pages of the book in
-  those lines say where the rule comes from.
+- `book/rules-of-thumb/the-checklist/README.md` and the pages of the other kinds of model next to it
+  (`attention-and-transformers/`, `convolutional-networks/` and so on: every folder of the part that is
+  not `formulas`, `inverted-index` or `widget`) are written by hand. They are the checklist, sharded by
+  the kind of model. A rule is a line `- [ ] **O1. The rule.**` followed by indented lines, and the
+  links to pages of the book in those lines say where the rule comes from.
 - `book/rules-of-thumb/pages-read.tsv` is the record of the reading: one row for each page of the
   book, with a fingerprint of the page's text when its rules were collected, and, for a page that
   no rule comes from, the reason. `mark-read` writes the fingerprints; the reasons are written by
@@ -42,6 +44,7 @@ REPOSITORY = Path(__file__).resolve().parent.parent
 BOOK = REPOSITORY / "book"
 FOLDER = BOOK / "rules-of-thumb"
 CHECKLIST = FOLDER / "the-checklist" / "README.md"
+NOT_RULE_PAGES = ("formulas", "inverted-index", "widget")
 PAGES_READ = FOLDER / "pages-read.tsv"
 INDEX = FOLDER / "inverted-index" / "README.md"
 LIST_NOTES = BOOK / "tools" / "list_notes.py"
@@ -75,25 +78,43 @@ def get_title(page: str) -> str:
     return page
 
 
+def rule_pages() -> list[Path]:
+    """The pages that hold rules: the general checklist first, then one page for each kind of model."""
+    others = sorted(path for path in FOLDER.glob("*/README.md")
+                    if path.parent.name not in NOT_RULE_PAGES and path != CHECKLIST)
+    return [CHECKLIST] + others
+
+
 def read_rules() -> tuple[list[dict], list[str]]:
-    """The rules of the checklist, each with its section and the pages it links to."""
-    rules, problems, section, rule = [], [], "", None
-    for line in read_text(CHECKLIST).split("\n"):
+    """The rules of the checklist pages, each with its section, its page and the pages it links to."""
+    rules, problems = [], []
+    for page_path in rule_pages():
+        read_rules_of_page(page_path, rules)
+    return finish_rules(rules, problems)
+
+
+def read_rules_of_page(page_path: Path, rules: list[dict]) -> None:
+    section, rule = "", None
+    for line in read_text(page_path).split("\n"):
         heading = HEADING.match(line)
         if heading:
             section, rule = heading.group(1), None
             continue
         start = RULE_LINE.match(line)
         if start:
-            rule = {"label": start.group(1), "title": start.group(2).rstrip("."), "section": section, "pages": []}
+            rule = {"label": start.group(1), "title": start.group(2).rstrip("."), "section": section, "pages": [],
+                    "source": page_path}
             rules.append(rule)
         elif rule is not None and line and not line.startswith(" "):
             rule = None
         if rule is not None:
             for link in PAGE_LINK.findall(line):
-                page = (CHECKLIST.parent / link).resolve().relative_to(BOOK.resolve()).as_posix()
+                page = (page_path.parent / link).resolve().relative_to(BOOK.resolve()).as_posix()
                 if page not in rule["pages"] and not page.startswith("rules-of-thumb/"):
                     rule["pages"].append(page)
+
+
+def finish_rules(rules: list[dict], problems: list[str]) -> tuple[list[dict], list[str]]:
     labels = [rule["label"] for rule in rules]
     for label in sorted(set(labels)):
         if labels.count(label) > 1:
@@ -163,7 +184,8 @@ def make_index() -> tuple[str, list[str]]:
         "",
         "# Inverted index: from each page of the book to its rules of thumb",
         "",
-        "The [checklist](../the-checklist/README.md) goes from a rule to the pages it comes from. This page goes the other",
+        "The [checklist](../the-checklist/README.md), and the pages of the rules for each kind of model next to it,",
+        "go from a rule to the pages it comes from. This page goes the other",
         "way: every page of the book, in reading order, with the rules collected from it. It answers two",
         "questions. Has every page been read for rules? And has a page changed since it was read?",
         "",

@@ -3,7 +3,8 @@
 
 # Inverted index: from each page of the book to its rules of thumb
 
-The [checklist](../the-checklist/README.md) goes from a rule to the pages it comes from. This page goes the other
+The [checklist](../the-checklist/README.md), and the pages of the rules for each kind of model next to it,
+go from a rule to the pages it comes from. This page goes the other
 way: every page of the book, in reading order, with the rules collected from it. It answers two
 questions. Has every page been read for rules? And has a page changed since it was read?
 
@@ -11,13 +12,14 @@ questions. Has every page been read for rules? And has a page changed since it w
 - **Pages a rule comes from:** 128.
 - **Pages with no rule, and the reason given:** 21.
 - **Rules:** 93.
-- **Pages changed since their rules were collected:** 146.
+- **Pages changed since their rules were collected:** 147.
 
 ## Pages changed since their rules were collected
 
 Read these again, change the checklist if their rules changed, and then run
 `python scripts/rules_of_thumb.py mark-read` on them.
 
+- [The Squiggly Line Theorem: A Guided Tour of the Proofs](../../README.md)
 - [Preface](../../front-and-back-matter/preface/README.md)
 - [Preliminaries: the words, with pictures](../../front-and-back-matter/preliminaries/README.md)
 - [1. Two distances](../../the-squiggly-line-theorem/two-distances/README.md)
@@ -171,7 +173,7 @@ Read these again, change the checklist if their rules changed, and then run
 |---|---|---|
 | [1. Two distances](../../the-squiggly-line-theorem/two-distances/README.md) | **S7** Do not expect a bigger model to start with a lower loss; **H3** Size the sampling grid for the steepest curve, and report the vertical error beside any distance | changed since read |
 | [3. Slope](../../the-squiggly-line-theorem/slope/README.md) | **D1** Where the target is steep, plan for more data | changed since read |
-| [4. Nearness](../../the-squiggly-line-theorem/nearness/README.md) | **A12** For a shape, learn the distance field and step by its value; **H3** Size the sampling grid for the steepest curve, and report the vertical error beside any distance | changed since read |
+| [4. Nearness](../../the-squiggly-line-theorem/nearness/README.md) | **H3** Size the sampling grid for the steepest curve, and report the vertical error beside any distance; **A12** For a shape, learn the distance field and step by its value | changed since read |
 | [5. What the loss cannot see](../../the-squiggly-line-theorem/the-blind-loss/README.md) | **S7** Do not expect a bigger model to start with a lower loss; **A2** Set the last bias to zero before comparing the starting loss across widths | changed since read |
 | [6. The theorem for sines](../../the-squiggly-line-theorem/the-sine/README.md) | **S7** Do not expect a bigger model to start with a lower loss | changed since read |
 | [7. The theorem for any function](../../the-squiggly-line-theorem/any-function/README.md) | **S7** Do not expect a bigger model to start with a lower loss; **A14** Treat frequency, bump width, stride and temperature as one dial | changed since read |
@@ -256,7 +258,7 @@ Read these again, change the checklist if their rules changed, and then run
 | [How steep a network can be, and what that slope costs](../../connection-to-the-shape-of-a-network/network-slope/README.md) | **A11** Hold the slope down where robustness matters; **E5** Calibrate with a temperature after training | changed since read |
 | [29. The distance field](../../connection-to-the-shape-of-a-network/the-distance-field/README.md) | **A12** For a shape, learn the distance field and step by its value | changed since read |
 | [Signed distance functions](../../connection-to-the-shape-of-a-network/signed-distance/README.md) | **A12** For a shape, learn the distance field and step by its value | changed since read |
-| [34. Capacity and compression](../../connection-to-the-shape-of-a-network/capacity-and-compression/README.md) | **S2** With fixed data, go well past the threshold or stay well under it; **S8** Count one parameter for each arbitrary label you must store; **A8** Do not make the layer before the scores narrower than the table you want; **E4** Treat a log-loss below the entropy of the data as a bug | changed since read |
+| [34. Capacity and compression](../../connection-to-the-shape-of-a-network/capacity-and-compression/README.md) | **S2** With fixed data, go well past the threshold or stay well under it; **S8** Count one parameter for each arbitrary label you must store; **E4** Treat a log-loss below the entropy of the data as a bug; **A8** Do not make the layer before the scores narrower than the table you want | changed since read |
 | [Storage capacity: what a network can memorise](../../connection-to-the-shape-of-a-network/capacity/README.md) | **S8** Count one parameter for each arbitrary label you must store | changed since read |
 | [The information bottleneck, by counting](../../connection-to-the-shape-of-a-network/information-bottleneck/README.md) | **A8** Do not make the layer before the scores narrower than the table you want | changed since read |
 | [Compression: folds, code length and travel](../../connection-to-the-shape-of-a-network/code-length/README.md) | **E4** Treat a log-loss below the entropy of the data as a bug | changed since read |
@@ -285,7 +287,7 @@ Read these again, change the checklist if their rules changed, and then run
 | [14. Three ways to combine slope](../../a-map/combining-slope/README.md) | **A3** For depth, use skip connections and normalisation together; **A9** Do not expect an averaging layer to add detail | changed since read |
 | [15. Averages](../../a-map/averages/README.md) | **A9** Do not expect an averaging layer to add detail; **X1** Keep skips and feed-forward layers around attention; **G3** Check a diffusion model for copies of its training set | changed since read |
 | [16. New inputs](../../a-map/new-inputs/README.md) | **S10** If you fit noisy labels exactly, have many spare features | changed since read |
-| [Insights: what the proofs have in common](../../a-map/insights/README.md) | **A9** Do not expect an averaging layer to add detail; **A14** Treat frequency, bump width, stride and temperature as one dial; **R4** With hard labels, give the loss a floor | changed since read |
+| [Insights: what the proofs have in common](../../a-map/insights/README.md) | **A14** Treat frequency, bump width, stride and temperature as one dial; **R4** With hard labels, give the loss a floor; **A9** Do not expect an averaging layer to add detail | changed since read |
 | [9. Travel](../../why-networks-obey-it/travel/README.md) | **S7** Do not expect a bigger model to start with a lower loss | changed since read |
 | [10. The kernel](../../why-networks-obey-it/the-kernel/README.md) | **S1** Keep away from "as many parameters as training points"; **E1** Compare two learners by their kernels before their architectures | changed since read |
 | [Training can use the nearness, once the phase matches](../../details-the-theorem/phase-matching/README.md) | **S7** Do not expect a bigger model to start with a lower loss | changed since read |
@@ -304,7 +306,7 @@ A page is here on purpose, with the reason. A page with neither a rule nor a rea
 
 | Page | Why no rule comes from it | Read |
 |---|---|---|
-| [The Squiggly Line Theorem: A Guided Tour of the Proofs](../../README.md) | the contents page of the book | current |
+| [The Squiggly Line Theorem: A Guided Tour of the Proofs](../../README.md) | the contents page of the book | changed since read |
 | [Preface](../../front-and-back-matter/preface/README.md) | the preface: what the book is and how it was made | changed since read |
 | [Preliminaries: the words, with pictures](../../front-and-back-matter/preliminaries/README.md) | definitions and notation only; the rules that use them cite the chapters | changed since read |
 | [48. The waves of the primes](../../connection-to-famous-problems/the-waves-of-the-primes/README.md) | number theory; no statement about training | changed since read |

@@ -21,6 +21,19 @@ rules, is [the inverted index](../inverted-index/README.md). It is made by
 [`scripts/rules_of_thumb.py`](../../../scripts/rules_of_thumb.py), which also checks that every
 page of the book has been read for rules.
 
+## The rules by kind of model
+
+The rules are in one page for every network and one page for each kind of model. Start with this page, which has the general rules, then read the page of each kind of model the run uses (a transformer with a convolutional front end has two). A rule keeps its label wherever it is: the letter says what it is about, not which page it is on.
+
+| Kind of model | Page | Rules |
+|---|---|---|
+| **Any network** | this page | D, S, O, R, T, N, E, F, H, and A1 to A5, A11, A14 |
+| **Convolutional networks** | [Rules of thumb for convolutional networks](../convolutional-networks/README.md) | A7, A10 |
+| **Attention and transformers** | [Rules of thumb for attention and transformers](../attention-and-transformers/README.md) | A6, A8, A9, X1, X2, X3, X4, X5, X6, X7, X8 |
+| **Recurrent and state models** | [Rules of thumb for recurrent and state models](../recurrent-and-state-models/README.md) | X9, X10 |
+| **Generative and shape models** | [Rules of thumb for generative and shape models](../generative-and-shape-models/README.md) | A12, G1, G2, G3, G4, G5, G6 |
+| **Looped models and test-time compute** | [Rules of thumb for looped models and test-time compute](../looped-models-and-test-time-compute/README.md) | A13, Q1, Q2, Q3 |
+
 ## How to read a rule
 
 - **Practice** is the tribal knowledge: what people do, and the reason usually given.
@@ -67,7 +80,7 @@ $$\text{expected error} \;=\; \sum_k \Bigl[(1-f_k)^2\,a_k^2 \;+\; f_k^2\,\sigma^
 Every formula, the table that turns one setting into another, and the Python for a
 calculator are on their own page: **[Formulas](../formulas/README.md)**.
 
-## 1. Data and labels
+## Data and labels
 
 - [ ] **D1. Where the target is steep, plan for more data.**
   - **Practice:** more data is better.
@@ -110,7 +123,7 @@ calculator are on their own page: **[Formulas](../formulas/README.md)**.
   - **Verdict:** agrees.
   - **Read:** [26. The perceptron, XOR and no free lunch](../../fundamentals-the-perceptron-xor-and-no-free-lunch/the-perceptron/README.md), [the perceptron note](../../fundamentals-the-perceptron-xor-and-no-free-lunch/perceptron/README.md)
 
-## 2. How big a model
+## How big a model
 
 - [ ] **S1. Keep away from "as many parameters as training points".**
   - **Practice:** test error peaks at the interpolation threshold (double descent).
@@ -203,7 +216,7 @@ calculator are on their own page: **[Formulas](../formulas/README.md)**.
   - **Verdict:** limits. Harmless only with enough unrelated spare features.
   - **Read:** [44. Benign overfitting](../../connection-to-generalisation-and-robustness/benign-overfitting/README.md), [the benign overfitting note](../../connection-to-generalisation-and-robustness/fitting-the-noise-without-paying/README.md), [16. New inputs](../../a-map/new-inputs/README.md)
 
-## 3. Architecture and initialisation
+## Architecture and initialisation
 
 - [ ] **A1. Initialise for a gain of one per layer.**
   - **Practice:** He or Glorot initialisation.
@@ -241,43 +254,6 @@ calculator are on their own page: **[Formulas](../formulas/README.md)**.
     state stays dead. A leaky ReLU with a positive leak merges no two inputs. **Proved.**
   - **Verdict:** agrees.
   - **Read:** [12. Layers as polarizers](../../connection-to-exotic-hardware-light-and-rubber/polarizers/README.md), [30. Signals through depth](../../fundamentals-signals-through-depth/signals-through-depth/README.md)
-- [ ] **A6. Where the target needs products, use a gated layer.**
-  - **Practice:** SwiGLU in transformer blocks.
-  - **Model:** one gated unit multiplies two readings, which a one-layer ReLU network needs
-    more and more units for. The price is slope: a product is steeper where its inputs are
-    large, so the slope bound grows with the size of the input box (**proved**). The
-    reported advantage of SwiGLU at equal parameters is **recalled** and is not explained
-    here.
-  - **Verdict:** agrees, and adds the price.
-  - **Read:** [53. Gated layers](../../connection-to-gated-layers/gated-layers/README.md)
-- [ ] **A7. Use convolution for local patterns, and count what each stride costs.**
-  - **Practice:** convolutional networks; downsample, then upsample.
-  - **Model:** the slope a convolution can add is bounded by a few numbers that do not grow
-    with the length of the signal, and a pattern is made from a window of the input. Each
-    stride doubles the slope, and so the frequency, that later layers see (**proved**).
-  - **Verdict:** sharpens.
-  - **Read:** [33. Convolution](../../fundamentals-convolution/convolution/README.md), [convolution, stride and upsampling](../../fundamentals-convolution/convolution-stride-and-upsampling/README.md)
-- [ ] **A8. Do not make the layer before the scores narrower than the table you want.**
-  - **Practice:** the softmax bottleneck.
-  - **Model:** the table of scores of a last layer with `hidden_count` hidden numbers has
-    rank at most `hidden_count`. A layer squeezed to `k` places keeps at most `k` things
-    apart. **Proved.**
-  - **Verdict:** agrees.
-  - **Read:** [34. Capacity and compression](../../connection-to-the-shape-of-a-network/capacity-and-compression/README.md), [the information bottleneck by counting](../../connection-to-the-shape-of-a-network/information-bottleneck/README.md)
-- [ ] **A9. Do not expect an averaging layer to add detail.**
-  - **Practice:** attention-only and deep graph networks over-smooth.
-  - **Model:** stacking multiplies slope, averaging never raises it, and a skip adds one. An
-    average never leaves the region its inputs span. Squiggle comes only from pieces that are
-    steep or that fold. **Proved.**
-  - **Verdict:** sharpens.
-  - **Read:** [14. Three ways to combine slope](../../a-map/combining-slope/README.md), [15. Averages](../../a-map/averages/README.md), [38. Mixing](../../connection-to-ensembles-and-diffusion/mixing/README.md), [a chain of Markov chains](../../details-the-kernel/chain-of-markov-chains/README.md), [insights](../../a-map/insights/README.md)
-- [ ] **A10. Do not ask an average to count.**
-  - **Practice:** image models draw six fingers.
-  - **Model:** between two counts an average gives a value that is neither; telling two close
-    images apart sharply takes a large slope; a local layer does not see the whole picture.
-    Three separate reasons. **Proved** for the model.
-  - **Verdict:** agrees, and says why.
-  - **Read:** [41. Counting](../../connection-to-similarity-and-counting/counting/README.md), [the counting note](../../connection-to-similarity-and-counting/counting-six-fingers/README.md)
 - [ ] **A11. Hold the slope down where robustness matters.**
   - **Practice:** spectral normalisation, weight decay, adversarial training.
   - **Model:** a network is no steeper than the product of its layers' slopes. A function can
@@ -287,21 +263,6 @@ calculator are on their own page: **[Formulas](../formulas/README.md)**.
     how fragile they are.
   - **Verdict:** sharpens. The loss cannot see fragility; measure it apart.
   - **Read:** [28. The slope of a network](../../connection-to-the-shape-of-a-network/the-slope-of-a-network/README.md), [how steep a network can be](../../connection-to-the-shape-of-a-network/network-slope/README.md), [46. The dimpled manifold](../../connection-to-generalisation-and-robustness/the-dimpled-manifold/README.md), [the dimpled manifold note](../../connection-to-generalisation-and-robustness/dimpled-manifold/README.md)
-- [ ] **A12. For a shape, learn the distance field and step by its value.**
-  - **Practice:** signed distance functions and sphere tracing.
-  - **Model:** the distance field of any curve has slope at most one, however squiggly the
-    curve. The safe step is as long as the field. When only the height above the curve is
-    known, dividing it by `√(1 + slope_limit²)` is safe. **Proved.**
-  - **Verdict:** agrees, with the factor.
-  - **Read:** [29. The distance field](../../connection-to-the-shape-of-a-network/the-distance-field/README.md), [signed distance functions](../../connection-to-the-shape-of-a-network/signed-distance/README.md), [4. Nearness](../../the-squiggly-line-theorem/nearness/README.md)
-- [ ] **A13. Loop a layer only when the work is one step repeated.**
-  - **Practice:** weight-tied and looped networks save parameters.
-  - **Model:** a loop is a stack with tied weights. A loop that folds doubles the squiggles
-    and the slope with each pass. A loop that shrinks takes a fixed factor off the distance
-    to its answer with each pass. A loop of attention alone merges the tokens, and mixing the
-    input back in keeps them apart. **Proved**, with numbers **measured**.
-  - **Verdict:** sharpens.
-  - **Read:** [looped transformers](../../connection-to-transformers/looped-transformers/README.md)
 - [ ] **A14. Treat frequency, bump width, stride and temperature as one dial.**
   - **Practice:** each is tuned as its own setting.
   - **Model:** squeezing a function by a factor multiplies its slope by that factor and
@@ -310,7 +271,7 @@ calculator are on their own page: **[Formulas](../formulas/README.md)**.
   - **Verdict:** new.
   - **Read:** [7. The theorem for any function](../../the-squiggly-line-theorem/any-function/README.md), [insights](../../a-map/insights/README.md), [radial basis functions](../../connection-to-the-shape-of-a-network/radial-basis/README.md)
 
-## 4. Learning rate, batch and optimiser
+## Learning rate, batch and optimiser
 
 - [ ] **O1. Keep the learning rate times the sharpness below 2.**
   - **Practice:** there is a largest stable learning rate.
@@ -398,7 +359,7 @@ calculator are on their own page: **[Formulas](../formulas/README.md)**.
   - **Verdict:** agrees, with the direction of the cost.
   - **Read:** [23. Adam, AdamW and clipping](../../fundamentals-adam-adamw-and-clipping/adam-and-clipping/README.md), [rules for the step](../../fundamentals-adam-adamw-and-clipping/step-rules/README.md)
 
-## 5. Regularisation
+## Regularisation
 
 - [ ] **R1. Use weight decay or early stopping as one tool with two handles.**
   - **Practice:** both are used, often together, as if they were separate.
@@ -446,7 +407,7 @@ calculator are on their own page: **[Formulas](../formulas/README.md)**.
   - **Verdict:** sharpens.
   - **Read:** [21. Dropout, noise and other regularisers](../../fundamentals-dropout-noise-and-other-regularisers/dropout-and-noise/README.md)
 
-## 6. When to stop
+## When to stop
 
 - [ ] **T1. Ask two questions apart: has training finished, and should it stop early?**
   - **Practice:** "stop when the loss is flat" is used for both.
@@ -485,7 +446,7 @@ calculator are on their own page: **[Formulas](../formulas/README.md)**.
   - **Verdict:** limits.
   - **Read:** [when to stop training](../../fundamentals-weight-decay-and-early-stopping/when-to-stop/README.md), [18. Strong directions first](../../fundamentals-strong-directions-first/strong-directions-first/README.md)
 
-## 7. Noisy labels and cleaning a data set
+## Noisy labels and cleaning a data set
 
 - [ ] **N1. Read a high peak as noise times an amplification, not as a broken model.**
   - **Practice:** the peak of double descent is a nuisance to avoid.
@@ -530,7 +491,7 @@ calculator are on their own page: **[Formulas](../formulas/README.md)**.
   - **Verdict:** limits.
   - **Read:** [denoising a data set with double descent](../../connection-to-double-descent/denoising-with-double-descent/README.md)
 
-## 8. Reading results and comparing models
+## Reading results and comparing models
 
 - [ ] **E1. Compare two learners by their kernels before their architectures.**
   - **Practice:** models of different designs end up alike.
@@ -565,7 +526,7 @@ calculator are on their own page: **[Formulas](../formulas/README.md)**.
   - **Verdict:** agrees.
   - **Read:** [39. Hard choices and temperature](../../connection-to-similarity-and-counting/hard-choices-and-temperature/README.md), [how steep a network can be](../../connection-to-the-shape-of-a-network/network-slope/README.md)
 
-## 9. Fine-tuning, pruning and distillation
+## Fine-tuning, pruning and distillation
 
 - [ ] **F1. Fine-tune gently.**
   - **Practice:** a small learning rate and few steps, or the model forgets.
@@ -613,148 +574,7 @@ calculator are on their own page: **[Formulas](../formulas/README.md)**.
   - **Verdict:** sharpens.
   - **Read:** [23. Adam, AdamW and clipping](../../fundamentals-adam-adamw-and-clipping/adam-and-clipping/README.md), [rules for the step](../../fundamentals-adam-adamw-and-clipping/step-rules/README.md)
 
-## 10. Transformers, long context and prompts
-
-- [ ] **X1. Keep skips and feed-forward layers around attention.**
-  - **Practice:** attention alone collapses to rank one.
-  - **Model:** attention is a weighted average, so its output lies among its values, and a
-    stack of attention alone merges the tokens at a geometric rate that depends only on how
-    large the scores may be. **Proved** for a simple case.
-  - **Verdict:** agrees, with a rate.
-  - **Read:** [36. Attention](../../fundamentals-attention/attention/README.md), [attention: a weighted average](../../fundamentals-attention/attention-one-step-of-training/README.md), [15. Averages](../../a-map/averages/README.md)
-- [ ] **X2. For a pattern that should hold at any place, score the gap between positions.**
-  - **Practice:** relative and rotary position encodings carry over better than absolute
-    ones.
-  - **Model:** a score that reads only the gap is unchanged by a shift of the whole context
-    (**proved**). With sinusoidal positions the score is an egg carton over the two
-    positions; with rotary positions it is one wave in the gap (**proved**).
-  - **Verdict:** agrees.
-  - **Read:** [54. Positions that carry over](../../connection-to-transformers/positions-that-carry-over/README.md), [position embeddings](../../connection-to-the-shape-of-a-network/position-embeddings/README.md), [60. The egg carton transformer](../../connection-to-egg-cartons/the-egg-carton-transformer/README.md), [the position-score transformer](../../connection-to-transformers/position-score-transformer/README.md), [five more bounds](../../connection-to-transformers/long-context-bounds/README.md)
-- [ ] **X3. To go past the trained length, stretch only the slow position clocks.**
-  - **Practice:** position interpolation and YaRN.
-  - **Model:** stretching the positions puts every gap back inside the trained range. A
-    clock that has already turned once within the trained length shows no new phase beyond
-    it, so only the slow clocks need the squeeze (**proved**). That leaving the fast ones
-    alone works in a trained model is **argued**.
-  - **Verdict:** agrees.
-  - **Read:** [54. Positions that carry over](../../connection-to-transformers/positions-that-carry-over/README.md), [stretched positions and slow clocks](../../connection-to-transformers/long-context-positions/README.md)
-- [ ] **X4. Before using sparse attention, count its reach in layers.**
-  - **Practice:** windows, dilation and global tokens for long inputs.
-  - **Model:** a stack of plain windows reads a fixed number of positions further back per
-    layer; doubling gaps double the reach with each layer; a global token puts any two
-    positions two layers apart (**proved**). Say which window convention you mean, as the
-    numbers differ by one.
-  - **Verdict:** sharpens.
-  - **Read:** [55. Attending to less](../../connection-to-transformers/attending-to-less/README.md), [five more bounds](../../connection-to-transformers/long-context-bounds/README.md)
-- [ ] **X5. Before dropping tokens or passages, read off what it costs.**
-  - **Practice:** top-k attention, retrieval, reading only the best passages.
-  - **Model:** the answer of an average changes by at most the weight of what was left out
-    times how far apart the values can be. With bounded scores every token keeps at least
-    `exp(−2 × bound) / token_count` of the weight, so with many tokens the dropped share is
-    not small unless the scores are spread out. **Proved.**
-  - **Verdict:** sharpens.
-  - **Read:** [57. Putting less in](../../connection-to-transformers/putting-less-in/README.md), [the dropped share and the cache](../../connection-to-transformers/long-context/README.md), [55. Attending to less](../../connection-to-transformers/attending-to-less/README.md)
-- [ ] **X6. Use the key-value cache freely; its price is memory.**
-  - **Practice:** caching keys and values during generation.
-  - **Model:** a token is never read by the tokens before it, so the cache is exact
-    (**proved** in the model). It holds one key and one value per token per layer.
-  - **Verdict:** agrees.
-  - **Read:** [56. Keeping what was computed](../../connection-to-transformers/keeping-what-was-computed/README.md), [the dropped share and the cache](../../connection-to-transformers/long-context/README.md)
-- [ ] **X7. Merge stored tokens that have the same value, and add the log of the count.**
-  - **Practice:** token merging.
-  - **Model:** keys with one score are one key with `log(count)` added to the score and the
-    mean value; nothing is lost (**proved**). Moving keys to fewer kept positions costs at
-    most a known amount that is small only for the slow position waves (**proved**; the
-    measured change was far below the bound).
-  - **Verdict:** sharpens.
-  - **Read:** [putting less in, and carrying a state](../../connection-to-transformers/long-context-state/README.md), [thinning the keys](../../connection-to-transformers/thinned-keys/README.md), [56. Keeping what was computed](../../connection-to-transformers/keeping-what-was-computed/README.md)
-- [ ] **X8. Repeat an instruction once or twice, not ten times.**
-  - **Practice:** say the important thing again in the prompt.
-  - **Model:** a token written `k` times with the same score acts as one token with `log k`
-    added to its score, so each further copy adds less. **Proved** in a simplified model.
-  - **Verdict:** limits.
-  - **Read:** [59. The prompt](../../connection-to-transformers/the-prompt/README.md), [five more bounds](../../connection-to-transformers/long-context-bounds/README.md)
-- [ ] **X9. To remember over `n` steps in a state, keep the forget gate within about `1 / n` of one.**
-  - **Practice:** chrono initialisation; forget-gate bias set high.
-  - **Model:** a gate that keeps a share per step leaves that share to the power `n` after
-    `n` steps, so to keep 0.37 of a memory the gate must be within about `1 / n` of one
-    (**proved** for one gate). That chrono initialisation matches this scale is **argued**.
-  - **Verdict:** agrees.
-  - **Read:** [58. A state instead of a context](../../connection-to-transformers/a-state-instead-of-a-context/README.md), [putting less in, and carrying a state](../../connection-to-transformers/long-context-state/README.md)
-- [ ] **X10. A summary is safe only for the questions it keeps the answer to.**
-  - **Practice:** summarise or compact a long context.
-  - **Model:** nothing is lost for questions that depend only on what the summary keeps.
-    For the others the loss is a count of contexts that can no longer be told apart, not a
-    small error (**proved**, by counting).
-  - **Verdict:** limits.
-  - **Read:** [57. Putting less in](../../connection-to-transformers/putting-less-in/README.md), [putting less in, and carrying a state](../../connection-to-transformers/long-context-state/README.md)
-
-## 11. Generative models and sampling
-
-- [ ] **G1. In a GAN, hold the critic to slope one.**
-  - **Practice:** Wasserstein critics, gradient penalties, spectral normalisation.
-  - **Model:** where real and made data do not overlap, the critic's loss asks it to be
-    steeper for ever. A critic of slope one reports at most the distance between a real
-    sample and a made one. **Proved.**
-  - **Verdict:** agrees.
-  - **Read:** [27. Two players](../../connection-to-regularisation-losses-and-games/two-players/README.md), [the GAN game](../../connection-to-regularisation-losses-and-games/gan-game/README.md)
-- [ ] **G2. Expect two players that step together to spiral.**
-  - **Practice:** GAN training oscillates.
-  - **Model:** in the simplest game, two players stepping together move away from rest by
-    the factor `1 + learning_rate²` per step. A smaller rate slows it and does not stop it.
-    **Proved.**
-  - **Verdict:** agrees.
-  - **Read:** [27. Two players](../../connection-to-regularisation-losses-and-games/two-players/README.md), [the GAN game](../../connection-to-regularisation-losses-and-games/gan-game/README.md)
-- [ ] **G3. Check a diffusion model for copies of its training set.**
-  - **Practice:** memorisation in diffusion models.
-  - **Model:** the ideal denoiser is a weighted average of the training examples, and at low
-    noise it returns copies (**proved**, given Bayes' rule). A model that reached its target
-    would only blend what it saw. Why real models do not is open.
-  - **Verdict:** agrees.
-  - **Read:** [37. Ensembles and the ideal denoiser](../../connection-to-ensembles-and-diffusion/ensembles-and-the-denoiser/README.md), [15. Averages](../../a-map/averages/README.md), [averages](../../connection-to-ensembles-and-diffusion/averaging/README.md)
-- [ ] **G4. Use guidance knowing it is the one step that leaves the examples' span.**
-  - **Practice:** classifier-free guidance with a scale above one.
-  - **Model:** every averaging step stays among its inputs. Guidance extrapolates, so it can
-    push past them. **Proved.**
-  - **Verdict:** agrees.
-  - **Read:** [38. Mixing](../../connection-to-ensembles-and-diffusion/mixing/README.md), [the mixing note](../../connection-to-ensembles-and-diffusion/mixing-graphs-diffusion-augmentation/README.md)
-- [ ] **G5. Use temperature as the one dial between quality and variety.**
-  - **Practice:** lower the temperature for safer samples.
-  - **Model:** the colder the sampler, the steeper its scores and the closer to a hard
-    choice; the order of the choices never changes. **Proved.**
-  - **Verdict:** agrees.
-  - **Read:** [39. Hard choices and temperature](../../connection-to-similarity-and-counting/hard-choices-and-temperature/README.md)
-- [ ] **G6. Do not trust a straight-through gradient to point the right way.**
-  - **Practice:** straight-through estimators and Gumbel-softmax for discrete choices.
-  - **Model:** the trick keeps the value of a step and borrows the slope of a line. The
-    proofs say that and no more. A cold softmax is within a stated bound of the hard choice.
-    **Proved.**
-  - **Verdict:** limits.
-  - **Read:** [39. Hard choices and temperature](../../connection-to-similarity-and-counting/hard-choices-and-temperature/README.md)
-
-## 12. Spending more compute on one question
-
-- [ ] **Q1. Vote only when one sample is right more than half the time.**
-  - **Practice:** self-consistency; majority vote over samples.
-  - **Model:** voting helps exactly when one sample beats a coin. Below that it makes the
-    answer worse. **Proved.**
-  - **Verdict:** limits.
-  - **Read:** [test-time compute](../../connection-to-transformers/test-time-compute/README.md)
-- [ ] **Q2. With an exact checker, retry.**
-  - **Practice:** generate and verify.
-  - **Model:** the chance that all `k` tries fail is `(1 − p)^k`. Questions of mixed
-    difficulty fall more slowly than the average chance says. **Proved.**
-  - **Verdict:** sharpens.
-  - **Read:** [test-time compute](../../connection-to-transformers/test-time-compute/README.md)
-- [ ] **Q3. For a harder question, add loops or steps, not samples.**
-  - **Practice:** think longer.
-  - **Model:** samples that are averaged lose noise and keep bias. Loops and steps are the
-    only forms that can add squiggles, and a folding loop pays for them in slope, so input
-    errors double too. **Proved**; the comparison is **argued**.
-  - **Verdict:** sharpens.
-  - **Read:** [test-time compute](../../connection-to-transformers/test-time-compute/README.md), [looped transformers](../../connection-to-transformers/looped-transformers/README.md)
-
-## 13. Running the experiment honestly
+## Running the experiment honestly
 
 These come from the mistakes this project made and found.
 
@@ -789,3 +609,4 @@ These come from the mistakes this project made and found.
     tool, so it connects to almost anything.
   - **Verdict:** new.
   - **Read:** [an audit of the connections](../../what-is-not-here/an-audit-of-the-connections/README.md)
+

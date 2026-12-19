@@ -410,7 +410,12 @@ A checklist for a training run, the formulas behind it, and an index from each p
 
 | Page | What you learn |
 |---|---|
-| [Rules of thumb: a checklist for a training run](rules-of-thumb/the-checklist/README.md) | What practitioners say, what the model of the book says, and the page to read. |
+| [Rules of thumb: a checklist for a training run](rules-of-thumb/the-checklist/README.md) | The general rules for any network, with what practitioners say, what the model of the book says, and the page to read; the rules of each kind of model have a page below. |
+| [Rules of thumb for convolutional networks](rules-of-thumb/convolutional-networks/README.md) | Local patterns, strides and what a local layer cannot do. |
+| [Rules of thumb for attention and transformers](rules-of-thumb/attention-and-transformers/README.md) | Blocks around attention, positions, long context, the cache and prompts. |
+| [Rules of thumb for recurrent and state models](rules-of-thumb/recurrent-and-state-models/README.md) | Forget gates and summaries. |
+| [Rules of thumb for generative and shape models](rules-of-thumb/generative-and-shape-models/README.md) | GANs, diffusion, sampling and distance fields. |
+| [Rules of thumb for looped models and test-time compute](rules-of-thumb/looped-models-and-test-time-compute/README.md) | Repeating a layer; voting, retrying and looping on one question. |
 | [Formulas: from the settings you have to the settings you need](rules-of-thumb/formulas/README.md) | The formulas that compute a setting instead of guessing it. |
 | [Rules of thumb, by page of the book](rules-of-thumb/inverted-index/README.md) | From each page to its rules. |
 

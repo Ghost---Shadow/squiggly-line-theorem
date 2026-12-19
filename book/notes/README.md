@@ -191,6 +191,11 @@ lists them in that order.
 ## Rules of thumb
 
 - [Rules of thumb: a checklist for a training run](../rules-of-thumb/the-checklist/README.md)
+- [Rules of thumb for convolutional networks](../rules-of-thumb/convolutional-networks/README.md)
+- [Rules of thumb for attention and transformers](../rules-of-thumb/attention-and-transformers/README.md)
+- [Rules of thumb for recurrent and state models](../rules-of-thumb/recurrent-and-state-models/README.md)
+- [Rules of thumb for generative and shape models](../rules-of-thumb/generative-and-shape-models/README.md)
+- [Rules of thumb for looped models and test-time compute](../rules-of-thumb/looped-models-and-test-time-compute/README.md)
 - [Formulas: from the settings you have to the settings you need](../rules-of-thumb/formulas/README.md)
 - [Inverted index: from each page of the book to its rules of thumb](../rules-of-thumb/inverted-index/README.md)
 

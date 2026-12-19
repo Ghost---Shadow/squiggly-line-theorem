@@ -20,7 +20,6 @@ on:
       - 'scripts/find_theorem.py'
       - 'scripts/rules_of_thumb.py'
       - 'scripts/make_rules_skill.py'
-      - '.claude/skills/**'
       - 'references.bib'
       - '.github/workflows/text.yml'
   pull_request:
@@ -33,7 +32,6 @@ on:
       - 'scripts/find_theorem.py'
       - 'scripts/rules_of_thumb.py'
       - 'scripts/make_rules_skill.py'
-      - '.claude/skills/**'
       - '.github/workflows/text.yml'
 
 jobs:
@@ -57,7 +55,7 @@ jobs:
         run: python3 book/tools/list_notes.py index --check
       - name: Every page of the book was read for rules of thumb, and none changed since
         run: python3 scripts/rules_of_thumb.py index --check
-      - name: The skill made from the rules of thumb holds the current checklist and formulas
+      - name: The rules-of-thumb skill is complete and its formulas file is current
         run: python3 scripts/make_rules_skill.py --check
       - name: The search tool passes its own test
         run: python3 scripts/find_theorem.py selftest

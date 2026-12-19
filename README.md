@@ -270,33 +270,35 @@ staying away from the peak, one from above and one from below.
 #### A checklist for a training run, and a Claude skill
 
 [`book/rules-of-thumb/`](book/rules-of-thumb/the-checklist/README.md) collects the rules from every page
-of the book as a checklist: 93 rules in 13 groups, each with what practitioners say, what
+of the book as a checklist: 93 rules, general ones for any network followed by the rules of each
+kind of model (attention, convolution, recurrent and state models, generative models, looped models), each with what practitioners say, what
 the model of the book says (labelled proved, measured, argued or recalled) and the page to
 read. [Its formulas](book/rules-of-thumb/formulas/README.md) compute one setting from others, and
 [a page with sliders](book/rules-of-thumb/widget/index.html) lets you play with them. The
 book is work in progress, so the rules will change.
 
-The same checklist is a **Claude skill**,
-[`.claude/skills/training-rules-of-thumb/`](.claude/skills/training-rules-of-thumb/SKILL.md).
+The same folder is a **Claude skill**,
+[`book/rules-of-thumb/SKILL.md`](book/rules-of-thumb/SKILL.md): one copy, read by people as a part of the
+book and by Claude as a skill.
 With it, Claude checks a training run against the rules, says which are followed, and
 computes settings with the formulas instead of guessing them.
 
-- **In this repository** nothing has to be installed: Claude Code finds the skill when it is
-  started here.
-- **For all your projects,** copy the folder into your own skills folder and start a new
-  Claude Code session:
+- **In this repository** copy the folder to `.claude/skills/training-rules-of-thumb/` (the skill
+  is not installed here, so that the rules exist once), or ask Claude to read `book/rules-of-thumb/SKILL.md`.
+- **For all your projects,** copy the folder into your own skills folder, under the name
+  `training-rules-of-thumb`, and start a new Claude Code session:
 
   ```bash
   git clone https://github.com/Ghost---Shadow/squiggly-line-theorem.git
   mkdir -p ~/.claude/skills
-  cp -r squiggly-line-theorem/.claude/skills/training-rules-of-thumb ~/.claude/skills/
+  cp -r squiggly-line-theorem/book/rules-of-thumb ~/.claude/skills/training-rules-of-thumb
   ```
 
   On Windows, in PowerShell:
 
   ```powershell
   New-Item -ItemType Directory -Force "$env:USERPROFILE\.claude\skills"
-  Copy-Item -Recurse squiggly-line-theorem\.claude\skills\training-rules-of-thumb "$env:USERPROFILE\.claude\skills\"
+  Copy-Item -Recurse squiggly-line-theorem\book\rules-of-thumb "$env:USERPROFILE\.claude\skills\training-rules-of-thumb"
   ```
 
 - **For one project only,** copy the folder into that project's `.claude/skills/` instead.
@@ -736,8 +738,7 @@ jupyter nbconvert --to notebook --execute --inplace book/connection-to-the-wind-
 | `book/tools/StatementFingerprint.lean` | the check that a restyle changed no statement |
 | `book/notes/lean/RENAMES.txt` | old and new names of the definitions |
 | `book/lakefile.lean` | the Lean project: each folder of a page of the book holds the proofs, figures and notebooks of the page |
-| `book/rules-of-thumb/` | a checklist for a training run, its formulas, a page with sliders, and an index from each page of the book to its rules |
-| `.claude/skills/training-rules-of-thumb/` | the same checklist as a Claude skill, with a calculator |
+| `book/rules-of-thumb/` | a checklist for a training run, sharded by kind of model, its formulas, a page with sliders, an index from each page of the book to its rules, and the same folder as a Claude skill (`SKILL.md`) with a calculator |
 | `paper/` | a NeurIPS-format draft of the paper |
 | `book/details-folds/RESOLUTION/README.md` | the findings in full |
 | `book/<part>/<page>/README.md` | a page of the book; its figures, notebooks and Lean files are in the same folder |
