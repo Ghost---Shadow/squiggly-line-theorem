@@ -8,7 +8,10 @@
 ## Architecture and initialisation
 
 - [ ] **A13. Loop a layer only when the work is one step repeated.**
-  - **Practice:** weight-tied and looped networks save parameters.
+  - **Practice:** weight-tied and looped networks save parameters. A `k`-layer transformer looped `L`
+    times is reported to nearly match a `kL`-layer one on reasoning tasks that have an iterative
+    solution (**recalled**: Saunshi and others 2025), and a looped transformer with an adaptive number of
+    steps to handle longer inputs than it was trained on (**recalled**: Fan and others 2024).
   - **Model:** a loop is a stack with tied weights. A loop that folds doubles the squiggles
     and the slope with each pass. A loop that shrinks takes a fixed factor off the distance
     to its answer with each pass. A loop of attention alone merges the tokens, and mixing the
@@ -31,7 +34,8 @@
   - **Verdict:** sharpens.
   - **Read:** [test-time compute](../../connection-to-transformers/test-time-compute/README.md)
 - [ ] **Q3. For a harder question, add loops or steps, not samples.**
-  - **Practice:** think longer.
+  - **Practice:** think longer, in tokens or in a recurrent block run more times at test time
+    (**recalled**: Geiping and others 2025).
   - **Model:** samples that are averaged lose noise and keep bias. Loops and steps are the
     only forms that can add squiggles, and a folding loop pays for them in slope, so input
     errors double too. **Proved**; the comparison is **argued**.
