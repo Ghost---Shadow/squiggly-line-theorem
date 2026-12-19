@@ -60,7 +60,14 @@ Functions are verbs. `GET_…` returns a value, `IS_…` and `HAS_…` answer ye
 or no, `MAKE_…` and `DRAW_…` build something. A theorem name is a
 sentence that says what is true
 (`nearest_distance_is_at_most_vertical_distance`). A few well-known
-results keep a short name, such as `squiggly_line_theorem`.
+results keep a short name, such as `squiggly_line_theorem`. Some theorem
+names were written before this convention and are kept short: read them as
+labels, not as sentences.
+
+A given that is a claim, such as `slope_is_bounded`, is named for what it
+says, like a theorem, and is in `snake_case`. It is a proof that the slope is
+bounded, not a function to call, so it does not start with a verb. A name in
+`SCREAMING_SNAKE_CASE` is the one that is called.
 
 ## The symbols you will meet
 

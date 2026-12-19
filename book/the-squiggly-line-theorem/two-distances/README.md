@@ -33,6 +33,11 @@ this book is about what happens to each of them.
   point to the curve. This is what training measures: the label minus the
   prediction.
 
+However many dimensions the input has (1, 2, 3 or a million), the output is
+one number, so the error, and the gradient of the loss with respect to the
+output, has only one direction: the vertical one. Training never sees the
+sideways distance. That is why the vertical line is the one that matters.
+
 **An example.** The model is the straight line `y = 3x`. The data point is
 `(0, 1)`. Straight down from the point, the line is at height 0, so the
 vertical error is 1. But the line is steep, and it passes much closer than
