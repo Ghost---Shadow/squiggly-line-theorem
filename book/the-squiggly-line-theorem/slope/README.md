@@ -128,4 +128,4 @@ line is nearest straight up or down. (2) No closer than `1 / √2`, about
 0.71. (3) `√(1 + slope_limit²)` is at least 100, so the slope reaches at
 least 99.99 somewhere.
 
-Previous: [2. How to read a proof here](../../reading-the-proofs/reading-a-proof/README.md) · Next: [4. Nearness](../nearness/README.md)
+Previous: [1. Two distances](../two-distances/README.md) · Next: [4. Nearness](../nearness/README.md)

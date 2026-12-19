@@ -651,4 +651,4 @@ smooth in the query's position but exist only at the keys.
 - [@leethorp2021fnet]
 - [@su2021roformer]
 
-Previous: [59. The prompt](../../connection-to-transformers/the-prompt/README.md) · Next: [61. Double descent](../../connection-to-double-descent/double-descent/README.md)
+Previous: [50. The egg carton](../the-egg-carton/README.md) · Next: [8. Folds](../../connection-to-the-wind-tunnel/folds/README.md)

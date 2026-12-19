@@ -146,4 +146,4 @@ The old errors change only through the kernel between the two tasks,
 and that is zero. (3) Not in general. It can fit arbitrary labels on at
 most 50 points.
 
-Previous: [15. Averages](../averages/README.md) · Next: [17. The shortest trip](../../fundamentals-the-shortest-trip/the-shortest-trip/README.md)
+Previous: [15. Averages](../averages/README.md) · Next: [9. Travel](../../why-networks-obey-it/travel/README.md)

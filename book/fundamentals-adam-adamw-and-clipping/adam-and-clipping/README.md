@@ -253,4 +253,4 @@ is made only on a landscape whose directions are the coordinates.
 - [@loshchilov2019decoupled]
 - [@pascanu2013difficulty]
 
-Previous: [22. Batches, small steps and budgets](../../fundamentals-batches-small-steps-and-budgets/batches-steps-and-budgets/README.md) · Next: [24. Symmetry: flat minima and normalisation](../../connection-to-regularisation-losses-and-games/symmetry/README.md)
+Previous: [22. Batches, small steps and budgets](../../fundamentals-batches-small-steps-and-budgets/batches-steps-and-budgets/README.md) · Next: [31. Skips and normalisation](../../fundamentals-skips-and-normalisation/skips-and-normalisation/README.md)

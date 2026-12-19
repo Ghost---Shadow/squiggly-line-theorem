@@ -237,4 +237,4 @@ two fits is all fits.
 - [@ainsworth2023git]
 - [@papyan2020prevalence]
 
-Previous: [34. Capacity and compression](../capacity-and-compression/README.md) · Next: [36. Attention](../../fundamentals-attention/attention/README.md)
+Previous: [34. Capacity and compression](../capacity-and-compression/README.md) · Next: [24. Symmetry: flat minima and normalisation](../../connection-to-regularisation-losses-and-games/symmetry/README.md)

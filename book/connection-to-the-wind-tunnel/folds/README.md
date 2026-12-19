@@ -171,4 +171,4 @@ about random weights is proved here.
 hidden layer needs about 31, one per corner. (3) Seven, since `2 ^ 7` is
 128.
 
-Previous: [7. The theorem for any function](../../the-squiggly-line-theorem/any-function/README.md) · Next: [9. Travel](../../why-networks-obey-it/travel/README.md)
+Previous: [60. The egg carton transformer](../../connection-to-egg-cartons/the-egg-carton-transformer/README.md) · Next: [61. Double descent](../../connection-to-double-descent/double-descent/README.md)

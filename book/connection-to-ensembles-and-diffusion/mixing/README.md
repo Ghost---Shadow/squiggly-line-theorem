@@ -261,4 +261,4 @@ jupyter nbconvert --to notebook --execute --inplace book/connection-to-ensembles
 (`guidance_is_not_an_average`). (3) `0.5^3 = 0.125`
 (`signal_share_after_many_noising_steps`).
 
-Previous: [37. Ensembles and the ideal denoiser](../ensembles-and-the-denoiser/README.md) · Next: [39. Hard choices and temperature](../../connection-to-similarity-and-counting/hard-choices-and-temperature/README.md)
+Previous: [37. Ensembles and the ideal denoiser](../ensembles-and-the-denoiser/README.md) · Next: [48. The waves of the primes](../../connection-to-famous-problems/the-waves-of-the-primes/README.md)

@@ -446,4 +446,4 @@ itself is proved in Lean and does not need the search.
 
 - [@christiano2018amplification]
 
-Previous: [48. The waves of the primes](../the-waves-of-the-primes/README.md) · Next: [50. The egg carton](../../connection-to-egg-cartons/the-egg-carton/README.md)
+Previous: [48. The waves of the primes](../the-waves-of-the-primes/README.md) · Next: [11. The lift](../../connection-to-the-shape-of-a-network/the-lift/README.md)

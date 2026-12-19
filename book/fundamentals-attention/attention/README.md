@@ -281,4 +281,4 @@ and 3. (2) The factor is `1 − exp(−2 × score_bound)`
 - [@dong2021attention]
 - [@vonoswald2023transformers]
 
-Previous: [35. The landscape: connected fits and collapsed classes](../../connection-to-the-shape-of-a-network/the-landscape/README.md) · Next: [37. Ensembles and the ideal denoiser](../../connection-to-ensembles-and-diffusion/ensembles-and-the-denoiser/README.md)
+Previous: [33. Convolution](../../fundamentals-convolution/convolution/README.md) · Next: [54. Positions that carry over](../../connection-to-transformers/positions-that-carry-over/README.md)

@@ -236,4 +236,4 @@ no nudge of that size does more.
 - [@bartlett2017spectrally]
 - [@goodfellow2015explaining]
 
-Previous: [27. Two players: the GAN game](../../connection-to-regularisation-losses-and-games/two-players/README.md) · Next: [29. The distance field](../the-distance-field/README.md)
+Previous: [11. The lift](../the-lift/README.md) · Next: [29. The distance field](../the-distance-field/README.md)

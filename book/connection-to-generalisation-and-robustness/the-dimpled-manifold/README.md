@@ -270,4 +270,4 @@ is `nearest_distance_of_dimpled_model_is_between_two_bounds`.
 
 - [@shamir2021dimpled]
 
-Previous: [45. Pruning and forgetting](../pruning-and-forgetting/README.md) · Next: [47. What is not here](../../what-is-not-here/what-is-not-here/README.md)
+Previous: [45. Pruning and forgetting](../pruning-and-forgetting/README.md) · Next: [37. Ensembles and the ideal denoiser](../../connection-to-ensembles-and-diffusion/ensembles-and-the-denoiser/README.md)

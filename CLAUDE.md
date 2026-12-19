@@ -27,6 +27,13 @@ A Lean statement quoted in a Markdown file goes out of date when the source chan
 they name, and `--write` rewrites them from the source (`--complete` also fills in quotes that
 leave lines out; a chapter may leave lines out on purpose, `book/WRITING.md`). CI runs the check.
 
+## Previous and next page
+
+The last line of every page of the reading order (`book/README.md`) is made by
+`python scripts/make_navigation.py --write`; `--check` runs in CI. After adding, moving or renaming a
+page, or changing the order or a title, run it and commit the pages it rewrites. Early access pages
+get no line in the Markdown; the site build adds one that also walks them.
+
 ## The rules of thumb
 
 `book/rules-of-thumb/the-checklist/README.md` is a checklist of best practices for a training run: what

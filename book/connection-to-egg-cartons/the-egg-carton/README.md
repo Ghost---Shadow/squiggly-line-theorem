@@ -465,4 +465,4 @@ distribution at any input is the one with only the amplitudes and the random
 phases left, by `egg_carton_output_is_the_base_at_uniform_phases`. A squeeze
 only changes the frequencies, which do not appear in it.
 
-Previous: [49. Parity is a zigzag](../../connection-to-famous-problems/parity-is-a-zigzag/README.md) · Next: [51. Sums of waves and fractal curves](../../connection-to-surfaces-and-waves/the-wave-series/README.md)
+Previous: [7. The theorem for any function](../../the-squiggly-line-theorem/any-function/README.md) · Next: [60. The egg carton transformer](../the-egg-carton-transformer/README.md)

@@ -375,4 +375,4 @@ weight 0.9744, by `merging_tokens_with_the_same_value_keeps_the_output`.
 - [@liu2024lost]
 - [@bolya2023tome]
 
-Previous: [58. A state instead of a context](../a-state-instead-of-a-context/README.md) · Next: [60. The egg carton transformer](../../connection-to-egg-cartons/the-egg-carton-transformer/README.md)
+Previous: [58. A state instead of a context](../a-state-instead-of-a-context/README.md) · Next: [19. The largest step](../../connection-to-how-training-works/the-largest-step/README.md)

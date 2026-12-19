@@ -271,4 +271,4 @@ and the slope is 2, by `straight_through_backward_has_the_stand_in_slope`.
 
 - [@guo2017calibration]
 
-Previous: [38. Mixing: graphs, noise schedules and guidance](../../connection-to-ensembles-and-diffusion/mixing/README.md) · Next: [40. Neighbours](../neighbours/README.md)
+Previous: [27. Two players: the GAN game](../../connection-to-regularisation-losses-and-games/two-players/README.md) · Next: [40. Neighbours](../neighbours/README.md)

@@ -662,4 +662,4 @@ connection carries something round layers 3 to 7. Chapter 14.
 (4) `sin(60°) / 2`, about 0.43, at the first, and `sin(300°) / 2`, about
 −0.43, at the second. Equal strength and opposite sign, so they cancel.
 
-Previous: [11. The lift](../../connection-to-the-shape-of-a-network/the-lift/README.md) · Next: [13. One factor, again and again](../../a-map/one-factor/README.md)
+Previous: [53. Gated layers: SwiGLU, products and squiggles](../../connection-to-gated-layers/gated-layers/README.md) · Next: [13. One factor, again and again](../../a-map/one-factor/README.md)

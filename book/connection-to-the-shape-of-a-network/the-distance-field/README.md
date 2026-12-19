@@ -247,4 +247,4 @@ fell by exactly that, from 0.8 to 0.6. (3) No. By
 
 - [@park2019deepsdf]
 
-Previous: [28. The slope of a network](../the-slope-of-a-network/README.md) · Next: [30. Signals through depth](../../fundamentals-signals-through-depth/signals-through-depth/README.md)
+Previous: [28. The slope of a network](../the-slope-of-a-network/README.md) · Next: [34. Capacity and compression](../capacity-and-compression/README.md)

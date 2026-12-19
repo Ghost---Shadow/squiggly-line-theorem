@@ -276,4 +276,4 @@ fall as the layers go on.
 - [@tishby2015deep]
 - [@bartlett2019nearly]
 
-Previous: [33. Convolution](../../fundamentals-convolution/convolution/README.md) · Next: [35. The landscape: connected fits and collapsed classes](../the-landscape/README.md)
+Previous: [29. The distance field](../the-distance-field/README.md) · Next: [35. The landscape: connected fits and collapsed classes](../the-landscape/README.md)

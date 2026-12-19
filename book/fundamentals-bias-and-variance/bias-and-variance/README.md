@@ -245,4 +245,4 @@ error is `(1 + 1) ^ 2 = 4`, and `bias ^ 2 + variance = 1 + 1 = 2`. The
 theorem needs `noise_part_mean_zero`, and here the mean is 1, so the
 cross term does not vanish.
 
-Previous: [42. Same kernel, same predictions](../../connection-to-similarity-and-counting/same-kernel/README.md) · Next: [44. Benign overfitting](../../connection-to-generalisation-and-robustness/benign-overfitting/README.md)
+Previous: [18. Strong directions first](../../fundamentals-strong-directions-first/strong-directions-first/README.md) · Next: [20. Weight decay and early stopping](../../fundamentals-weight-decay-and-early-stopping/weight-decay-and-early-stopping/README.md)

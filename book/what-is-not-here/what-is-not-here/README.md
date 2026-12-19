@@ -90,4 +90,4 @@ The notebook counts the five labels in each chapter two ways, per line and with 
 jupyter nbconvert --to notebook --execute --inplace book/what-is-not-here/what-is-not-here/ch47_what_is_not_here.ipynb
 ```
 
-Previous: [46. The dimpled manifold](../../connection-to-generalisation-and-robustness/the-dimpled-manifold/README.md) · Next: [48. The waves of the primes](../../connection-to-famous-problems/the-waves-of-the-primes/README.md)
+Previous: [2. How to read a proof here](../../reading-the-proofs/reading-a-proof/README.md) · Next: [Glossary](../../front-and-back-matter/glossary/README.md)

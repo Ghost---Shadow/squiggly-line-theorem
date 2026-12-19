@@ -308,4 +308,4 @@ one for four.)
 - [@ba2016layer]
 - [@he2016deep]
 
-Previous: [30. Signals through depth](../../fundamentals-signals-through-depth/signals-through-depth/README.md) · Next: [32. Depth against width](../../fundamentals-depth-against-width/depth-against-width/README.md)
+Previous: [23. Adam, AdamW and clipping](../../fundamentals-adam-adamw-and-clipping/adam-and-clipping/README.md) · Next: [33. Convolution](../../fundamentals-convolution/convolution/README.md)

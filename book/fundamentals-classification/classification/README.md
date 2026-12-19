@@ -257,4 +257,4 @@ which is `ln 4`, about 1.39. It is finite, by `soft_label_has_a_finite_best_scor
 - [@guo2017calibration]
 - [@soudry2018implicit]
 
-Previous: [24. Symmetry: flat minima and normalisation](../../connection-to-regularisation-losses-and-games/symmetry/README.md) · Next: [26. The perceptron, XOR and no free lunch](../../fundamentals-the-perceptron-xor-and-no-free-lunch/the-perceptron/README.md)
+Previous: [26. The perceptron, XOR and no free lunch](../../fundamentals-the-perceptron-xor-and-no-free-lunch/the-perceptron/README.md) · Next: [32. Depth against width](../../fundamentals-depth-against-width/depth-against-width/README.md)

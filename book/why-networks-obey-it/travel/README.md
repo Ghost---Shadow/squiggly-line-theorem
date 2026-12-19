@@ -190,4 +190,4 @@ jupyter nbconvert --to notebook --execute --inplace book/why-networks-obey-it/tr
 **Answers.** (1) 70%. (2) `2 / √25`, which is 0.4. (3) It starts with the
 same loss. It trains faster because a fit is nearer in weight space.
 
-Previous: [8. Folds](../../connection-to-the-wind-tunnel/folds/README.md) · Next: [10. The kernel](../the-kernel/README.md)
+Previous: [16. New inputs](../../a-map/new-inputs/README.md) · Next: [10. The kernel](../the-kernel/README.md)

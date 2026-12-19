@@ -277,4 +277,4 @@ by `balance_after_step`.
 - [@saxe2014exact]
 - [@arora2018optimization]
 
-Previous: [23. Adam, AdamW and clipping](../../fundamentals-adam-adamw-and-clipping/adam-and-clipping/README.md) · Next: [25. Classification](../../fundamentals-classification/classification/README.md)
+Previous: [35. The landscape: connected fits and collapsed classes](../../connection-to-the-shape-of-a-network/the-landscape/README.md) · Next: [27. Two players: the GAN game](../two-players/README.md)

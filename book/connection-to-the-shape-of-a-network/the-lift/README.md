@@ -192,4 +192,4 @@ it stands at one moment.
 heights. They pay in slope: up to ten times steeper for the same
 heights. The wide ones can only with very large heights.
 
-Previous: [10. The kernel](../../why-networks-obey-it/the-kernel/README.md) · Next: [12. Layers as polarizers](../../connection-to-exotic-hardware-light-and-rubber/polarizers/README.md)
+Previous: [49. Parity is a zigzag](../../connection-to-famous-problems/parity-is-a-zigzag/README.md) · Next: [28. The slope of a network](../the-slope-of-a-network/README.md)

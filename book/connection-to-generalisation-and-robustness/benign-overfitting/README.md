@@ -289,4 +289,4 @@ signal for this result to protect it.
 - [@zhang2017rethinking]
 - [@bartlett2020benign]
 
-Previous: [43. Bias and variance](../../fundamentals-bias-and-variance/bias-and-variance/README.md) · Next: [45. Pruning and forgetting](../pruning-and-forgetting/README.md)
+Previous: [19. The largest step](../../connection-to-how-training-works/the-largest-step/README.md) · Next: [45. Pruning and forgetting](../pruning-and-forgetting/README.md)

@@ -538,4 +538,4 @@ bilinear layer makes at most 2, however many units, by
 - [@ramachandran2017searching]
 - [@yarotsky2017error]
 
-Previous: [52. Heat: smoothing as a way to be less steep](../../connection-to-heat-and-smoothing/heat/README.md) · Next: [54. Positions that carry over](../../connection-to-transformers/positions-that-carry-over/README.md)
+Previous: [52. Heat: smoothing as a way to be less steep](../../connection-to-heat-and-smoothing/heat/README.md) · Next: [12. Layers as polarizers](../../connection-to-exotic-hardware-light-and-rubber/polarizers/README.md)

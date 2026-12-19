@@ -262,4 +262,4 @@ Run it with
 by `stride_doubles_the_slope`. A second stride is applied to the strided
 model, which has slope at most 3, so it gives `2 × 3 = 6`.
 
-Previous: [32. Depth against width](../../fundamentals-depth-against-width/depth-against-width/README.md) · Next: [34. Capacity and compression](../../connection-to-the-shape-of-a-network/capacity-and-compression/README.md)
+Previous: [31. Skips and normalisation](../../fundamentals-skips-and-normalisation/skips-and-normalisation/README.md) · Next: [36. Attention](../../fundamentals-attention/attention/README.md)

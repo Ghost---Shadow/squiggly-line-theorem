@@ -164,4 +164,4 @@ factor, to within 0.0003. This is one model of one kind. The proof is
 If the output's distribution differed from input to input, that could
 change the marginals, and then chapter 5 would not apply.
 
-Previous: [6. The theorem for sines](../the-sine/README.md) · Next: [8. Folds](../../connection-to-the-wind-tunnel/folds/README.md)
+Previous: [6. The theorem for sines](../the-sine/README.md) · Next: [50. The egg carton](../../connection-to-egg-cartons/the-egg-carton/README.md)

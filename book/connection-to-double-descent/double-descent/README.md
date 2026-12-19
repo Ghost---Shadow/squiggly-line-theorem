@@ -405,4 +405,4 @@ seen. The labels decide how much it hurts.
 - [@belkin2019reconciling]
 - [@nakkiran2020double]
 
-Previous: [60. The egg carton transformer](../../connection-to-egg-cartons/the-egg-carton-transformer/README.md) · Next: [Glossary](../../front-and-back-matter/glossary/README.md)
+Previous: [8. Folds](../../connection-to-the-wind-tunnel/folds/README.md) · Next: [26. The perceptron, XOR and no free lunch](../../fundamentals-the-perceptron-xor-and-no-free-lunch/the-perceptron/README.md)

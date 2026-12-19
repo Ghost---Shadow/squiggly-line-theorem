@@ -272,4 +272,4 @@ means `2 × 60 = 120` units. (3) At most `2 × (1 + 2 + 3) / 100 = 0.12`, by
 
 - [@telgarsky2016benefits]
 
-Previous: [31. Skips and normalisation](../../fundamentals-skips-and-normalisation/skips-and-normalisation/README.md) · Next: [33. Convolution](../../fundamentals-convolution/convolution/README.md)
+Previous: [25. Classification](../../fundamentals-classification/classification/README.md) · Next: [30. Signals through depth](../../fundamentals-signals-through-depth/signals-through-depth/README.md)

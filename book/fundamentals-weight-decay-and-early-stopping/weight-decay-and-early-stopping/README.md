@@ -340,4 +340,4 @@ most `1 / (1 + 20 × 0.5) = 1 / 11`. The matching decay is
 `matching_penalty_gives_the_same_share` says. (3) By `weight_decay_is_spare_parameters` the shift is
 `6 / (2 + 1) = 2` and `6 / (2 + 4) = 1`.
 
-Previous: [19. The largest step](../../connection-to-how-training-works/the-largest-step/README.md) · Next: [21. Dropout, noise and other regularisers](../../fundamentals-dropout-noise-and-other-regularisers/dropout-and-noise/README.md)
+Previous: [43. Bias and variance](../../fundamentals-bias-and-variance/bias-and-variance/README.md) · Next: [21. Dropout, noise and other regularisers](../../fundamentals-dropout-noise-and-other-regularisers/dropout-and-noise/README.md)

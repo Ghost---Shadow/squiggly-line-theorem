@@ -247,4 +247,4 @@ factor is `1 − 0.2 × 2 = 0.6`, which is `(8 − 2) / (8 + 2)`, by
 
 - [@cohen2021edge]
 
-Previous: [18. Strong directions first](../../fundamentals-strong-directions-first/strong-directions-first/README.md) · Next: [20. Weight decay and early stopping](../../fundamentals-weight-decay-and-early-stopping/weight-decay-and-early-stopping/README.md)
+Previous: [59. The prompt: saying it again, and working in steps](../../connection-to-transformers/the-prompt/README.md) · Next: [44. Benign overfitting](../../connection-to-generalisation-and-robustness/benign-overfitting/README.md)

@@ -191,4 +191,4 @@ jupyter nbconvert --to notebook --execute --inplace book/connection-to-double-de
 grows by half each step and flips sign. (2) `3 / √0.0001`, which is 300.
 (3) No.
 
-Previous: [9. Travel](../travel/README.md) · Next: [11. The lift](../../connection-to-the-shape-of-a-network/the-lift/README.md)
+Previous: [9. Travel](../travel/README.md) · Next: [2. How to read a proof here](../../reading-the-proofs/reading-a-proof/README.md)

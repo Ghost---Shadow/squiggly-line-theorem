@@ -346,4 +346,4 @@ outputs may or may not.
 - [@bolya2023tome]
 - [@gim2024promptcache]
 
-Previous: [55. Attending to less](../attending-to-less/README.md) · Next: [57. Putting less in](../putting-less-in/README.md)
+Previous: [55. Attending to less: long context, part 2](../attending-to-less/README.md) · Next: [57. Putting less in](../putting-less-in/README.md)

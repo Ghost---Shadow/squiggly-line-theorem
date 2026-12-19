@@ -289,4 +289,4 @@ at most `(1/4) ^ 4 = 1/256`. (3) By `he_gain` it is `2 / 200 = 0.01`:
 - [@glorot2010understanding]
 - [@he2015delving]
 
-Previous: [29. The distance field](../../connection-to-the-shape-of-a-network/the-distance-field/README.md) · Next: [31. Skips and normalisation](../../fundamentals-skips-and-normalisation/skips-and-normalisation/README.md)
+Previous: [32. Depth against width](../../fundamentals-depth-against-width/depth-against-width/README.md) · Next: [17. The shortest trip](../../fundamentals-the-shortest-trip/the-shortest-trip/README.md)

@@ -441,4 +441,4 @@ shows none, by `stretched_clock_shows_only_phases_seen_in_training`.
 - [@chen2023positional]
 - [@peng2023yarn]
 
-Previous: [53. Gated layers: SwiGLU, products and squiggles](../../connection-to-gated-layers/gated-layers/README.md) · Next: [55. Attending to less](../attending-to-less/README.md)
+Previous: [36. Attention](../../fundamentals-attention/attention/README.md) · Next: [55. Attending to less: long context, part 2](../attending-to-less/README.md)

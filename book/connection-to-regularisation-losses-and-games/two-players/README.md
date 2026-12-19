@@ -211,4 +211,4 @@ loss, so the loss keeps asking for a steeper critic.
 - [@goodfellow2014generative]
 - [@arjovsky2017principled]
 
-Previous: [26. The perceptron, XOR and no free lunch](../../fundamentals-the-perceptron-xor-and-no-free-lunch/the-perceptron/README.md) · Next: [28. The slope of a network](../../connection-to-the-shape-of-a-network/the-slope-of-a-network/README.md)
+Previous: [24. Symmetry: flat minima and normalisation](../symmetry/README.md) · Next: [39. Hard choices and temperature](../../connection-to-similarity-and-counting/hard-choices-and-temperature/README.md)

@@ -16,6 +16,7 @@ on:
       - 'scripts/check_docs_lean.py'
       - 'scripts/sync_lean_blocks.py'
       - 'scripts/make_references_page.py'
+      - 'scripts/make_navigation.py'
       - 'scripts/find_theorem.py'
       - 'scripts/rules_of_thumb.py'
       - 'scripts/make_rules_skill.py'
@@ -48,6 +49,8 @@ jobs:
         run: python3 scripts/sync_lean_blocks.py
       - name: The references page is made from references.bib
         run: python3 scripts/make_references_page.py --check
+      - name: The Previous and Next line of every page follows the reading order
+        run: python3 scripts/make_navigation.py --check
       - name: The theorem index is made from the Lean sources
         run: python3 scripts/find_theorem.py index --check
       - name: The index page of the notes is made from the notes

@@ -443,4 +443,4 @@ of inputs times the square of the amplitude: `16 / 2 × 0.25 = 2`, by
 
 - [@rahaman2019spectral]
 
-Previous: [17. The shortest trip](../../fundamentals-the-shortest-trip/the-shortest-trip/README.md) · Next: [19. The largest step](../../connection-to-how-training-works/the-largest-step/README.md)
+Previous: [17. The shortest trip](../../fundamentals-the-shortest-trip/the-shortest-trip/README.md) · Next: [43. Bias and variance](../../fundamentals-bias-and-variance/bias-and-variance/README.md)

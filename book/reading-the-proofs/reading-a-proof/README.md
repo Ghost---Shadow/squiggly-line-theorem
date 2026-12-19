@@ -170,4 +170,4 @@ at one input; it says `count + 1` at another. (2) The output change of
 one is at most the largest change the slope allows, which is the slope
 limit times the distance between the two inputs. (3) At least 10.
 
-Previous: [1. Two distances](../../the-squiggly-line-theorem/two-distances/README.md) · Next: [3. Slope](../../the-squiggly-line-theorem/slope/README.md)
+Previous: [10. The kernel](../../why-networks-obey-it/the-kernel/README.md) · Next: [47. What is not here](../../what-is-not-here/what-is-not-here/README.md)

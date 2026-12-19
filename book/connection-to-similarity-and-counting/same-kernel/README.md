@@ -265,4 +265,4 @@ because the number of weights does not appear in its assumptions.
 
 - [@huh2024platonic]
 
-Previous: [41. Counting](../counting/README.md) · Next: [43. Bias and variance](../../fundamentals-bias-and-variance/bias-and-variance/README.md)
+Previous: [41. Counting](../counting/README.md) · Next: [51. Sums of waves and fractal curves](../../connection-to-surfaces-and-waves/the-wave-series/README.md)

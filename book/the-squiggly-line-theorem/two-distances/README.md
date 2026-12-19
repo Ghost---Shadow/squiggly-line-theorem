@@ -130,4 +130,4 @@ Part I: `jupyter nbconvert --to notebook --execute --inplace book/utils/ch*.ipyn
 below. (2) No. Straight up or down is one way to reach the curve, so the
 nearest way is no longer. Chapter 3 proves it. (3) The vertical error.
 
-Previous: [Preliminaries](../../front-and-back-matter/preliminaries/README.md) · Next: [2. How to read a proof here](../../reading-the-proofs/reading-a-proof/README.md)
+Previous: [Preliminaries: the words, with pictures](../../front-and-back-matter/preliminaries/README.md) · Next: [3. Slope](../slope/README.md)

@@ -518,4 +518,4 @@ the zeros of the zeta function. (5) Between 9.9 and 33.0 times longer,
 about ten to thirty times, measured for 2 to 5 primes and one tolerance.
 It says nothing about the zeta function itself.
 
-Previous: [47. What is not here](../../what-is-not-here/what-is-not-here/README.md) · Next: [49. Parity is a zigzag](../parity-is-a-zigzag/README.md)
+Previous: [38. Mixing: graphs, noise schedules and guidance](../../connection-to-ensembles-and-diffusion/mixing/README.md) · Next: [49. Parity is a zigzag](../parity-is-a-zigzag/README.md)

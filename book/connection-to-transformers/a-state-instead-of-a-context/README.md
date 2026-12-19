@@ -392,4 +392,4 @@ least `exp(-1 / 200)` = 0.99501. By
 `the_shortfall_of_the_root_gate_is_between_two_log_bounds` the shortfall is
 between `1 / 201` = 0.004975 and `1 / 200` = 0.005. (It is 0.0049875.)
 
-Previous: [57. Putting less in](../putting-less-in/README.md) · Next: [59. The prompt](../the-prompt/README.md)
+Previous: [57. Putting less in](../putting-less-in/README.md) · Next: [59. The prompt: saying it again, and working in steps](../the-prompt/README.md)

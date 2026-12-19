@@ -261,4 +261,4 @@ cos 0° = 0`, and `cos 45° × cos 45° = 0.5`. The even pair keeps more, as
 
 - [@hosseini2023straighten]
 
-Previous: [16. New inputs](../../a-map/new-inputs/README.md) · Next: [18. Strong directions first](../../fundamentals-strong-directions-first/strong-directions-first/README.md)
+Previous: [30. Signals through depth](../../fundamentals-signals-through-depth/signals-through-depth/README.md) · Next: [18. Strong directions first](../../fundamentals-strong-directions-first/strong-directions-first/README.md)

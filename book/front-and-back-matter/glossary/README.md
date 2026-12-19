@@ -82,4 +82,4 @@ introduced.
 The names of older definitions, for readers who come from the paper, are
 listed in [`book/notes/lean/RENAMES.txt`](../../notes/lean/RENAMES.txt).
 
-Previous: [61. Double descent](../../connection-to-double-descent/double-descent/README.md) · Next: [References](../references/README.md)
+Previous: [47. What is not here](../../what-is-not-here/what-is-not-here/README.md) · Next: [References](../references/README.md)

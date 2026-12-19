@@ -236,4 +236,4 @@ jupyter nbconvert --to notebook --execute --inplace book/fundamentals-the-percep
 not, as `no_flat_boundary_splits_xor` says. (3) There are `2⁴ = 16`
 labellings, and by `no_free_lunch` half agree: 8.
 
-Previous: [25. Classification](../../fundamentals-classification/classification/README.md) · Next: [27. Two players: the GAN game](../../connection-to-regularisation-losses-and-games/two-players/README.md)
+Previous: [61. Double descent](../../connection-to-double-descent/double-descent/README.md) · Next: [25. Classification](../../fundamentals-classification/classification/README.md)

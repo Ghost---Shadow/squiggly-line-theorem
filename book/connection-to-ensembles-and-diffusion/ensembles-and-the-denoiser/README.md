@@ -255,4 +255,4 @@ same. (2) The two scores are equal, so the shares are one half each, and
 the output is 2 (`attention_with_equal_scores_is_the_plain_average`). (3) No, by
 `ideal_denoiser_stays_inside_the_examples`.
 
-Previous: [36. Attention](../../fundamentals-attention/attention/README.md) · Next: [38. Mixing: graphs, noise schedules and guidance](../mixing/README.md)
+Previous: [46. The dimpled manifold](../../connection-to-generalisation-and-robustness/the-dimpled-manifold/README.md) · Next: [38. Mixing: graphs, noise schedules and guidance](../mixing/README.md)
