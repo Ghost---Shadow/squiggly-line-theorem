@@ -16,6 +16,7 @@ SquigglyLine.NEVER_TURNS.chain_never_turns: Classical.choice, Quot.sound, propex
 SquigglyLine.NEVER_TURNS.middle_output_is_between_the_outer_two: Classical.choice, Quot.sound, propext
 SquigglyLine.a_constant_gate_must_be_at_least_the_root_of_the_threshold: Classical.choice, Quot.sound, propext
 SquigglyLine.a_constant_gate_must_be_within_log_over_step_count_of_one: Classical.choice, Quot.sound, propext
+SquigglyLine.a_small_warp_fits_any_target_in_the_band: Classical.choice, Quot.sound, propext
 SquigglyLine.a_stack_is_a_loop_with_a_step_counter: Classical.choice, Quot.sound, propext
 SquigglyLine.a_stack_of_causal_layers_is_causal: (none)
 SquigglyLine.a_wrong_label_and_a_sharp_curve_give_the_same_labels: Classical.choice, Quot.sound, propext
@@ -924,6 +925,9 @@ SquigglyLine.tent_rises_left_of_the_fold: Classical.choice, Quot.sound, propext
 SquigglyLine.tent_wave_egg_carton_products_add_to_between_a_quarter_and_one: Classical.choice, Quot.sound, propext
 SquigglyLine.tent_wave_pair_adds_to_between_a_half_and_one: Classical.choice, Quot.sound, propext
 SquigglyLine.tent_zigzag_makes_two_to_the_layers_squiggles: Classical.choice, Quot.sound, propext
+SquigglyLine.the_average_distance_of_a_sine_goes_to_zero: Classical.choice, Quot.sound, propext
+SquigglyLine.the_average_loss_of_a_sine_does_not_change_with_frequency: Classical.choice, Quot.sound, propext
+SquigglyLine.the_distance_of_a_sine_is_squeezed_between_two_bounds: Classical.choice, Quot.sound, propext
 SquigglyLine.the_root_gate_remembers_exactly_the_threshold: Classical.choice, Quot.sound, propext
 SquigglyLine.the_shortfall_of_the_root_gate_is_between_two_log_bounds: Classical.choice, Quot.sound, propext
 SquigglyLine.three_cosines_a_third_of_a_turn_apart_add_to_zero: Classical.choice, Quot.sound, propext

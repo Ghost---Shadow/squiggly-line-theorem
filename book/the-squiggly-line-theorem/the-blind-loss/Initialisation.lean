@@ -1,7 +1,7 @@
 /-
 Standard initialisation: the squared loss at the start does not see the width.
 
-Chapter 5 of the book measures that a network's loss at the start is the
+Chapter 6 of the book measures that a network's loss at the start is the
 same at every width, and says that this is not proved. This file proves it
 for squared error and one hidden layer.
 
