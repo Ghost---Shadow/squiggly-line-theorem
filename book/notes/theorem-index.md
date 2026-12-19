@@ -3,7 +3,7 @@
 This page is written by `python scripts/find_theorem.py index --write`. Do not edit it by
 hand. `python scripts/find_theorem.py index --check` fails when it is out of date.
 
-It lists 1037 theorems and 320 definitions of the Lean library.
+It lists 1041 theorems and 324 definitions of the Lean library.
 
 ## How to look something up
 
@@ -88,6 +88,8 @@ its doc comment says first, and the file (under `book/`).
 - `DataPoint`: A labelled example: an input and its real label. `the-squiggly-line-theorem/two-distances/Defs.lean`
 - `DENOISE_IDEALLY`: The ideal denoiser for the training examples `examples` at noise ... `connection-to-transformers/test-time-compute/Averaging.lean`
 - `DimpledInput`: An input of the dimpled model: a position on the manifold and a ... `connection-to-generalisation-and-robustness/the-dimpled-manifold/Dimple.lean`
+- `DISTANCE_IS_SQUEEZED`: Claim 1: the distance is squeezed between two bounds. `the-squiggly-line-theorem/the-sine/SquigglyLineTheorem.lean`
+- `DISTANCE_VANISHES`: Claim 2: the average nearest distance goes to zero. `the-squiggly-line-theorem/the-sine/SquigglyLineTheorem.lean`
 - `DRAW_SINE_CURVE`: The curve drawn by one frequency and one phase. `the-squiggly-line-theorem/the-sine/SquigglyLineTheorem.lean`
 - `EggCartonPhases`: The phases of every term: one pair of angles per term. `connection-to-egg-cartons/the-egg-carton/EggCarton.lean`
 - `EMBED_DATA_POINT`: A data point, placed in the ambient Euclidean space. `the-squiggly-line-theorem/two-distances/Defs.lean`
@@ -252,6 +254,7 @@ its doc comment says first, and the file (under `book/`).
 - `LightArrow`: An arrow in the plane: how far it reaches across, and how far up. `fundamentals-batches-small-steps-and-budgets/small-steps/ThreePolarizers.lean`
 - `LightOnLine`: Light along a line of points: one complex number at every point. `connection-to-exotic-hardware-light-and-rubber/polarizers/TravellingLight.lean`
 - `LinearPredictor`: A model whose outputs on the data are linear in its weights: doubling ... `connection-to-the-wind-tunnel/wind-tunnel-and-polarizers/LinearModel.lean`
+- `LOSS_IS_FLAT`: Claim 3: the average loss is the same at every frequency. `the-squiggly-line-theorem/the-sine/SquigglyLineTheorem.lean`
 - `MAKE_DIMPLE`: The adversarial input for the label `label`: step straight off the ... `connection-to-generalisation-and-robustness/the-dimpled-manifold/Dimple.lean`
 - `MAKE_EGG_CARTON_FEATURES`: The features of the egg carton: one feature for each pair of a ... `connection-to-generalisation-and-robustness/stubborn-and-steadfast/Steadfastness.lean`
 - `MAKE_FEATURE_PREDICT`: The model that uses the first `parameter_count` features. `connection-to-egg-cartons/double-descent-egg-carton/DoubleDescentShape.lean`
@@ -355,6 +358,7 @@ its doc comment says first, and the file (under `book/`).
 - `UPDATE_CELL`: One step of the memory cell of an LSTM: keep the share `forget_gate` ... `fundamentals-skips-and-normalisation/skips-and-normalisation/Residual.lean`
 - `VarianceSplit`: The share of signal and the share of noise in the variance of a ... `connection-to-ensembles-and-diffusion/mixing/Mixing.lean`
 - `Warp`: A rearrangement of the inputs, when the inputs are real numbers. `reading-the-proofs/reading-a-proof/Vocabulary.lean`
+- `WARP_FITS_ANY_TARGET`: Claim 4: a small shift of the input fits any target in the band. `the-squiggly-line-theorem/the-sine/SquigglyLineTheorem.lean`
 - `WarpOver`: A rearrangement of the inputs: where each input is moved to. `reading-the-proofs/reading-a-proof/Vocabulary.lean`
 - `YesNoLabelling`: A yes or a no for each of the chosen inputs. `connection-to-the-shape-of-a-network/kernel-trick/Capacity.lean`
 - `YesNoNetwork`: A family of yes-or-no networks: a setting of the weights and an input ... `connection-to-the-shape-of-a-network/kernel-trick/Capacity.lean`
@@ -910,7 +914,7 @@ write the name.
 - `between_two_counts_there_is_a_half`: Between two counts there is a half. (ch 15, 41)
 - `equal_scores_give_the_point_half_way`: An attention head that scores two examples equally returns the point half way between them. (ch 15, 41)
 - `ideal_denoiser_blends_two_equally_far_examples`: The ideal denoiser blends counts. (ch 15, 41)
-- `sharp_count_costs_slope`: Being sharp about a count costs slope. (ch 2, 15, 41)
+- `sharp_count_costs_slope`: Being sharp about a count costs slope. (ch 3, 15, 41)
 
 ### connection-to-similarity-and-counting/neighbours
 
@@ -1826,9 +1830,9 @@ write the name.
 #### [Oscillation.lean](../../book/the-squiggly-line-theorem/nearness/Oscillation.lean): What "squiggly" has to mean for the conjecture to hold.
 
 - `nearest_distance_is_at_least_zero`: The distance to the nearest point of the line is never negative.
-- `nearest_distance_is_at_most_reach`: Covering bound. (ch 4)
-- `vertical_error_is_at_most_stretch_times_reach`: The slope tax. (ch 4)
-- `covering_model_fits_any_target_after_a_small_warp`: Nearness can be used, by moving the input. (ch 4)
+- `nearest_distance_is_at_most_reach`: Covering bound. (ch 5)
+- `vertical_error_is_at_most_stretch_times_reach`: The slope tax. (ch 5)
+- `covering_model_fits_any_target_after_a_small_warp`: Nearness can be used, by moving the input. (ch 5)
 - `expected_nearest_distance_is_at_least_zero`: The expected distance to the nearest point is never negative.
 - `expected_nearest_distance_is_at_most_reach`: Covering bound, in expectation.
 
@@ -1836,9 +1840,9 @@ write the name.
 
 #### [Sandwich.lean](../../book/the-squiggly-line-theorem/slope/Sandwich.lean): The slope sandwich.
 
-- `nearest_distance_is_at_most_vertical_distance`: The line is never further away than the vertical error. (ch 2)
-- `cauchy_schwarz_in_the_plane`: Cauchy–Schwarz in the plane, in the form that the lower bound needs. (ch 3)
-- `vertical_error_is_at_most_stretch_times_nearest_distance`: The vertical error is at most `√(1 + slope_limit²)` times the distance to the line. (ch 3)
+- `nearest_distance_is_at_most_vertical_distance`: The line is never further away than the vertical error. (ch 3)
+- `cauchy_schwarz_in_the_plane`: Cauchy–Schwarz in the plane, in the form that the lower bound needs. (ch 4)
+- `vertical_error_is_at_most_stretch_times_nearest_distance`: The vertical error is at most `√(1 + slope_limit²)` times the distance to the line. (ch 4)
 
 ### the-squiggly-line-theorem/the-blind-loss
 
@@ -1850,14 +1854,14 @@ write the name.
 - `mean_of_two_outer_weights_multiplied`: Two outer weights multiplied.
 - `output_and_squared_output_have_means`: The output of the network and its square both have a finite mean.
 - `squared_output_as_sum_over_pairs`: The square of the output is a sum over pairs of hidden units.
-- `output_mean_is_zero_and_mean_square_has_no_width`: At the start, the mean output is zero and the mean squared output has no width in it. (ch 5)
-- `expected_squared_error_at_start_has_no_width`: The expected squared error at the start has no width in it. (ch 5)
-- `expected_squared_error_at_start_is_same_at_two_widths`: The same at two widths. (ch 5)
+- `output_mean_is_zero_and_mean_square_has_no_width`: At the start, the mean output is zero and the mean squared output has no width in it. (ch 6)
+- `expected_squared_error_at_start_has_no_width`: The expected squared error at the start has no width in it. (ch 6)
+- `expected_squared_error_at_start_is_same_at_two_widths`: The same at two widths. (ch 6)
 
 #### [Marginal.lean](../../book/the-squiggly-line-theorem/the-blind-loss/Marginal.lean): A regression loss sees only one-point marginals.
 
-- `expected_loss_at_a_point_is_an_average_over_the_marginal`: The expected loss on one data point is an integral against the one-point marginal. (ch 5)
-- `equal_marginals_give_equal_expected_loss`: Marginal lemma. (ch 5)
+- `expected_loss_at_a_point_is_an_average_over_the_marginal`: The expected loss on one data point is an integral against the one-point marginal. (ch 6)
+- `equal_marginals_give_equal_expected_loss`: Marginal lemma. (ch 1, 6)
 
 ### the-squiggly-line-theorem/the-sine
 
@@ -1866,31 +1870,35 @@ write the name.
 - `marginal_of_random_phase_wave_is_profile_at_uniform_phase`: At every input, the wave's output is distributed as the profile at a uniform phase.
 - `frequency_does_not_change_the_marginals_of_a_random_phase_wave`: Frequency is invisible in the marginals.
 - `sine_on_the_circle_is_continuous`: The sine as a function on the circle of circumference `2 * PI`.
-- `frequency_does_not_change_the_marginals_of_a_random_phase_sine`: The frequency of a random-phase sine does not change its one-point marginals. (ch 6)
+- `frequency_does_not_change_the_marginals_of_a_random_phase_sine`: The frequency of a random-phase sine does not change its one-point marginals. (ch 1)
 
 #### [SineCloser.lean](../../book/the-squiggly-line-theorem/the-sine/SineCloser.lean): The conjecture, settled for sines.
 
-- `sine_covers_its_band_within_half_a_wave`: A real sine of frequency `frequency` takes every value in `[-|amplitude|, |amplitude|]` within ... (ch 6)
+- `sine_covers_its_band_within_half_a_wave`: A real sine of frequency `frequency` takes every value in `[-|amplitude|, |amplitude|]` within ... (ch 1)
 - `sine_passes_through_any_point_after_a_phase_shift`: Once the phase matches.
 - `random_phase_sine_is_the_usual_sine`: With the phase written as a real number, the random-phase sine is the usual sine.
 - `random_phase_sine_covers_its_band_within_half_a_wave`: Every draw of the random-phase sine covers its band within `PI / frequency`.
-- `sine_slope_is_at_most_amplitude_times_frequency`: A sine of amplitude `amplitude` and frequency `frequency` has slope at most ... (ch 6, 51)
-- `nearest_distance_of_sine_is_between_two_bounds`: The distance for sines, pinned from both sides, at every data point and every phase.
-- `sine_fits_any_target_in_its_band_after_a_small_warp`: A sine fits anything in its band, after a small warp. (ch 6, 48)
+- `sine_slope_is_at_most_amplitude_times_frequency`: A sine of amplitude `amplitude` and frequency `frequency` has slope at most ... (ch 1, 51)
+- `nearest_distance_of_sine_is_between_two_bounds`: The distance for sines, pinned from both sides, at every data point and every phase. (ch 1)
+- `sine_fits_any_target_in_its_band_after_a_small_warp`: A sine fits anything in its band, after a small warp. (ch 1, 48)
 - `expected_nearest_distance_of_sine_is_at_most_half_a_wave`: The average distance for sines, with a rate.
-- `expected_nearest_distance_of_sine_goes_to_zero`: The average distance for sines, in the limit. (ch 6)
-- `closer_but_no_better`: Closer, but no better. (ch 6)
+- `expected_nearest_distance_of_sine_goes_to_zero`: The average distance for sines, in the limit. (ch 1)
+- `closer_but_no_better`: Closer, but no better. (ch 1)
 
 #### [SquigglyLineTheorem.lean](../../book/the-squiggly-line-theorem/the-sine/SquigglyLineTheorem.lean): The squiggly line theorem, for sines.
 
-- `squiggly_line_theorem`: The squiggly line theorem (for sines). (ch 2)
+- `the_distance_of_a_sine_is_squeezed_between_two_bounds`: Lemma for claim 1. (ch 1)
+- `the_average_distance_of_a_sine_goes_to_zero`: Lemma for claim 2. (ch 1)
+- `the_average_loss_of_a_sine_does_not_change_with_frequency`: Lemma for claim 3. (ch 1)
+- `a_small_warp_fits_any_target_in_the_band`: Lemma for claim 4. (ch 1)
+- `squiggly_line_theorem`: The squiggly line theorem (for sines). (ch 1, 3)
 
 #### [Verdict.lean](../../book/the-squiggly-line-theorem/the-sine/Verdict.lean): The verdict on the learning claim.
 
 - `shared_marginals_never_start_closer`: A family with shared one-point marginals never starts closer in a regression loss.
 - `higher_frequency_never_starts_closer`: Squiggliness does not lower the training loss.
 - `learning_claim_fails_for_random_phase_waves`: The learning claim fails for random-phase waves whose frequency grows with size.
-- `learning_claim_fails_for_random_phase_sines`: The experiment of `scripts/frequency_isolation.py`, as a theorem: for sines of any amplitude and ... (ch 6)
+- `learning_claim_fails_for_random_phase_sines`: The experiment of `scripts/frequency_isolation.py`, as a theorem: for sines of any amplitude and ... (ch 1)
 
 ### the-squiggly-line-theorem/two-distances
 

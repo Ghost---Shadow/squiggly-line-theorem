@@ -137,7 +137,7 @@ lists them in that order.
 
 - [Nearness in use: neighbours, k-means, contrastive learning](../connection-to-similarity-and-counting/nearness-in-use/README.md)
 - [Counting: why a model can draw six fingers](../connection-to-similarity-and-counting/counting-six-fingers/README.md)
-- [Same kernel, same predictions](../connection-to-similarity-and-counting/same-kernel-early-access/README.md)
+- [Same kernel, same predictions (early access)](../connection-to-similarity-and-counting/same-kernel-early-access/README.md)
 
 ## Connection to surfaces and waves
 
