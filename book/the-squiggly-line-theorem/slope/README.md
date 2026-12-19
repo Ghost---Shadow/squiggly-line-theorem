@@ -31,19 +31,28 @@ than its vertical error. Then `√(1 + slope_limit²)` is at least 100, so
 the slope reaches about 100 somewhere. A curve buys nearness with slope.
 There is no other currency.
 
-**Is it a trade?** Read the currency carefully. Slope buys the gap between the
-two distances at the data points. It does not make the vertical error smaller,
-and the vertical error is what the loss sees. What slope does buy is room to
-fit: a curve that must pass through many points needs squiggles, and squiggles
-cost slope (chapters 8 and 32). The price is paid between the points. The
-bound `LipschitzWith slope_limit model` below says two outputs differ by at
-most `slope_limit` times the distance between their inputs. So at an unseen
-input at distance `gap` from a data point, the model can be wrong by its error
-at that data point plus `slope_limit × gap`. A larger slope limit loosens this
-cap in proportion. It is a cap on the worst case, not a measurement of the
-held-out error. If the true function needs the slope, a small slope limit
-underfits. If it does not, the spare slope is room for a dent between the
-points (the dimple of chapter 16).
+**Is there a price?** Yes, and it is paid at the points you cannot see.
+
+Take two training points, `(0, 0)` and `(1, 0)`, and a model that passes
+through both, so its error on the training data is 0.
+
+- If its slope is never more than 1, then at `x = 0.5` it is at most 0.5 high.
+  It climbs at most 1 for each step of `x`, and it has 0.5 of `x` to climb.
+- If its slope may reach 10, it can be 5 high at `x = 0.5`.
+
+The training loss cannot tell these two models apart, because both have error
+0 at both points. The difference only shows between the points. In general, at
+an input a distance `gap` from a data point, the model is off by at most its
+error at that point plus `slope_limit × gap`. This follows from the definition
+of `LipschitzWith` below. A bigger slope limit allows a bigger miss between the
+points.
+
+Two things this does not say. It is a limit, not a prediction: the model with
+slope 10 may still be right between the points. And the slope is sometimes
+needed: if the true curve really is steep or wavy, a model with a small slope
+limit cannot follow it, and misses both at the points it saw and at the points
+it did not. Slope that the true curve does not need is room for a dent
+between the points (the dimple of chapter 16).
 
 ![Left: a curve with slope at most the slope limit stays inside a shaded wedge, so the nearest point cannot be closer than the wedge allows. Right: 720 measured points of nearest distance over vertical error, all between the lower bound and 1.](slope-sandwich.png)
 
