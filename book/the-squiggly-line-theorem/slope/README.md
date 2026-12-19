@@ -31,6 +31,20 @@ than its vertical error. Then `√(1 + slope_limit²)` is at least 100, so
 the slope reaches about 100 somewhere. A curve buys nearness with slope.
 There is no other currency.
 
+**Is it a trade?** Read the currency carefully. Slope buys the gap between the
+two distances at the data points. It does not make the vertical error smaller,
+and the vertical error is what the loss sees. What slope does buy is room to
+fit: a curve that must pass through many points needs squiggles, and squiggles
+cost slope (chapters 8 and 32). The price is paid between the points. The
+bound `LipschitzWith slope_limit model` below says two outputs differ by at
+most `slope_limit` times the distance between their inputs. So at an unseen
+input at distance `gap` from a data point, the model can be wrong by its error
+at that data point plus `slope_limit × gap`. A larger slope limit loosens this
+cap in proportion. It is a cap on the worst case, not a measurement of the
+held-out error. If the true function needs the slope, a small slope limit
+underfits. If it does not, the spare slope is room for a dent between the
+points (the dimple of chapter 16).
+
 ![Left: a curve with slope at most the slope limit stays inside a shaded wedge, so the nearest point cannot be closer than the wedge allows. Right: 720 measured points of nearest distance over vertical error, all between the lower bound and 1.](slope-sandwich.png)
 
 ## The statement
