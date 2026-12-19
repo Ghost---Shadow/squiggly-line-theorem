@@ -1,4 +1,4 @@
-# 13. One factor, again and again
+# One factor, again and again
 
 **In the repository:** the proofs and the notes of the parts that this page maps sit in the folders of the parts named in the contents.
 **You need:** chapter 10.
@@ -27,7 +27,7 @@ repeating one step. And only three things can happen:
 ![Diagram of one factor repeated, a schematic drawn by a script from the chapter's numbers: a signal of length 1 passes through layers of gain 0.8, 1.0 and 1.2, and after 50 layers its length is 1.4 times ten to the minus five, 1 and 9100.](../../connection-to-the-shape-of-a-network/the-lift/diagram-factor-chain.png)
 
 *Diagram of the three cases, drawn from the numbers of the experiment below by
-`book/connection-to-the-shape-of-a-network/the-lift/diagrams_ch09_to_16.ipynb`; it is a schematic, not a measurement. Look at the bars in each
+`book/connection-to-the-shape-of-a-network/the-lift/diagrams.ipynb`; it is a schematic, not a measurement. Look at the bars in each
 row: the same multiplication at every layer makes them shrink, stay level or
 grow, and 50 layers turn that into 1.4 × 10⁻⁵, 1 and 9100.*
 
@@ -77,7 +77,7 @@ factor at one.
 
 ## Run it yourself
 
-[`ch13_one_factor.ipynb`](ch13_one_factor.ipynb) checks the
+[`one_factor.ipynb`](one_factor.ipynb) checks the
 rows of the first table and one row of the second on a model that is linear in
 its weights (a Fourier series, 21 weights, 60 random inputs, each column scaled
 by its frequency so the strengths run from 1.20 down to 0.0034). All numbers
@@ -128,7 +128,7 @@ rule, and the other rows of the second table.
 Run it with:
 
 ```bash
-jupyter nbconvert --to notebook --execute --inplace book/a-map/one-factor/ch13_one_factor.ipynb
+jupyter nbconvert --to notebook --execute --inplace book/a-map/one-factor/one_factor.ipynb
 ```
 
 ## What is not shown
@@ -152,4 +152,4 @@ the second it is 0.99: halving takes about 69 steps. (2) Above
 `2 / 50`, which is 0.04. (3) `1.01 ^ 100` is about 2.7. The players are
 further from rest than when they started, and it only gets worse.
 
-Previous: [12. Layers as polarizers](../../connection-to-exotic-hardware-light-and-rubber/polarizers/README.md) · Next: [14. Three ways to combine slope](../combining-slope/README.md)
+Previous: [Layers as polarizers](../../connection-to-exotic-hardware-light-and-rubber/polarizers/README.md) · Next: [Three ways to combine slope](../combining-slope/README.md)

@@ -1,9 +1,13 @@
-# 1. Two distances
+# Two distances
 
 **In the repository:**
 [`Defs.lean`](Defs.lean),
 [`Conjecture.lean`](Conjecture.lean).
 **You need:** nothing.
+
+> **Why it matters.** Training only ever sees the vertical error, so a model can look close to its data and still be far in the sense that the loss measures. Every result in the book is about the gap between the two distances.
+>
+> **Where it fits.** A detail of chapter 1, which states the result. This page draws the picture behind it and states the squiggly line conjecture as three claims in a chain: Geometry (a squigglier curve is closer to its data), Parameters (more parameters give a squigglier curve) and Learning (closer means a smaller loss at the start). Chapter 1 settles Geometry and Learning for sines, chapters 4 to 6 prove its pieces, and Part II takes up Parameters.
 
 ## The picture
 
@@ -69,9 +73,9 @@ The names in capitals are functions and constants. Functions are verbs:
 
 | # | Claim | What happens to it |
 |---|---|---|
-| 1 | **Geometry.** A squigglier curve has a smaller nearest distance. | True. Chapters 4, 6 and 7. |
+| 1 | **Geometry.** A squigglier curve has a smaller nearest distance. | True. Chapters 1, 5 and 7. |
 | 2 | **Parameters.** More parameters give a squigglier curve. | Mixed. True for depth, chapter 8. Open for random weights, chapter 47. |
-| 3 | **Learning.** A smaller nearest distance means a smaller loss at the start. | False for any loss that reads one input at a time, on average over the random start. Chapter 5. |
+| 3 | **Learning.** A smaller nearest distance means a smaller loss at the start. | False for any loss that reads one input at a time, on average over the random start. Chapter 6. |
 
 So the picture is right and the conclusion is wrong. The nearness is real,
 but the loss cannot see it. What the nearness does buy is a short distance
@@ -97,26 +101,26 @@ eight times narrower and no move is longer than `π / 8`, about `0.39`.
 ![Diagram of the warp example, a schematic and not a measurement. Top: the curve sin(x) and the target 0.5 as a dashed line. At input 0 the model says 0 and the moved input is 0.5236; at input 2 the model says 0.909 and the moved input is 2.618, a move of 0.618. Bottom: the curve sin(8x) with the same two inputs, where the moves are 0.065 and 0.102, inside the shaded reach of π / 8.](diagram-warp.png)
 
 *Diagram of the example above, drawn from its numbers by
-`book/the-squiggly-line-theorem/two-distances/diagrams_ch01_to_08.ipynb`; it is a schematic. Look
+`book/the-squiggly-line-theorem/two-distances/diagrams.ipynb`; it is a schematic. Look
 at the black segments along the dashed target: each is the move of one input
 to a place where the model already says 0.5. In the top panel they are 0.5236
 and 0.618, well inside π. In the bottom panel the waves are eight times
 narrower and the moves are short, inside the shaded window of π / 8.*
 
 So a warp is a way to move each input by at most `reach` so that the model,
-read at the moved input, equals the target. Chapter 4 states it in Lean and
+read at the moved input, equals the target. Chapter 5 states it in Lean and
 proves that one exists. A warp is not a new model, and the book does not
 claim that training finds it.
 
 ## Run it yourself
 
-[`ch01_two_distances.ipynb`](ch01_two_distances.ipynb)
+[`two_distances.ipynb`](two_distances.ipynb)
 checks this chapter in PyTorch. It measures the example (nearest distance 0.31623,
 and `1 / √10` is 0.31623), the flat-line answer, and, on 1200 random points
 and sine models, that the nearest distance was never larger than the
 vertical error. The measurement does not use the point straight above or
 below the data point as a sample, so it could have failed. This is a
-check by measurement, not a proof. Chapter 3 proves it. To run all of
+check by measurement, not a proof. Chapter 4 proves it. To run all of
 Part I: `jupyter nbconvert --to notebook --execute --inplace book/utils/ch*.ipynb`.
 
 ## Check yourself
@@ -128,6 +132,6 @@ Part I: `jupyter nbconvert --to notebook --execute --inplace book/utils/ch*.ipyn
 
 **Answers.** (1) Both are 5: the nearest point of a flat line is straight
 below. (2) No. Straight up or down is one way to reach the curve, so the
-nearest way is no longer. Chapter 3 proves it. (3) The vertical error.
+nearest way is no longer. Chapter 4 proves it. (3) The vertical error.
 
-Previous: [Preliminaries: the words, with pictures](../../front-and-back-matter/preliminaries/README.md) · Next: [3. Slope](../slope/README.md)
+Previous: [The theorem for sines](../the-sine/README.md) · Next: [Slope](../slope/README.md)

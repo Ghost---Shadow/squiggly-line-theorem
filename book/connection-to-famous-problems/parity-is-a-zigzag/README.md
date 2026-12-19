@@ -1,4 +1,4 @@
-# 49. Parity is a zigzag
+# Parity is a zigzag
 
 **In the repository:**
 [`ParityZigzag.lean`](ParityZigzag.lean),
@@ -8,7 +8,7 @@ For the section on distilling:
 [`Amplification.lean`](../../connection-to-double-descent/amplification/Amplification.lean),
 note [`amplification.md`](../../connection-to-double-descent/amplification/README.md),
 notebook [`amplification.ipynb`](../../connection-to-double-descent/amplification/amplification.ipynb).
-**You need:** chapters 3, 8 and 32.
+**You need:** chapters 4, 8 and 32.
 
 This chapter looks for a connection between the squiggly line and P versus NP, a
 famous open question about computers. Nothing in it is progress on that question.
@@ -61,7 +61,7 @@ of bits that are on: 0, 1/4, 1/2, 3/4, 1.
 
 ![Diagram of the example, a schematic drawn by a notebook from the chapter's numbers: the tent layer sending the shares 0, 1/4, 1/2, 3/4, 1 of four bits to 0, 1/2, 1, 1/2, 0, the same tent sending 0, 1/2, 1 to 0, 1, 0, and the two layers together giving the zigzag 0, 1, 0, 1, 0, which is the parity of the count.](../../fundamentals-bias-and-variance/bias-and-variance/diagram-tent-layers.png)
 
-*Diagram of the example above, drawn from its numbers by the notebook [`diagrams_ch41_to_49.ipynb`](../../fundamentals-bias-and-variance/bias-and-variance/diagrams_ch41_to_49.ipynb); it is a schematic, not a measurement. Look at the right panel: the output crosses one half at every step, so the zigzag has one tooth for each pair of counts.*
+*Diagram of the example above, drawn from its numbers by the notebook [`diagrams.ipynb`](../../fundamentals-bias-and-variance/bias-and-variance/diagrams.ipynb); it is a schematic, not a measurement. Look at the right panel: the output crosses one half at every step, so the zigzag has one tooth for each pair of counts.*
 
 Why can one straight piece not do this? The output must be below one half at count
 0, above at count 1 and below at count 2, and no straight piece is higher in the
@@ -247,7 +247,7 @@ gradient descent trains every day.
 Through **folds** (chapter 8) and **depth against width** (chapter 32): `L` tent
 layers give `2^L` turns from `2 L` neurons, while a wide and shallow network pays
 one unit per turn. "Squiggly" has two senses here. For a curve it means slope and
-reach (chapters 3 and 4). For a function of bits it means sensitivity or high
+reach (chapters 4 and 5). For a function of bits it means sensitivity or high
 frequency. Parity read through the count of bits is a zigzag in the first sense
 too, and that is the only place where a proof joins the two. Elsewhere only the
 word joins them, and the author's reading of the barrier.
@@ -446,4 +446,4 @@ itself is proved in Lean and does not need the search.
 
 - [@christiano2018amplification]
 
-Previous: [48. The waves of the primes](../the-waves-of-the-primes/README.md) · Next: [11. The lift](../../connection-to-the-shape-of-a-network/the-lift/README.md)
+Previous: [The waves of the primes](../the-waves-of-the-primes/README.md) · Next: [The lift](../../connection-to-the-shape-of-a-network/the-lift/README.md)

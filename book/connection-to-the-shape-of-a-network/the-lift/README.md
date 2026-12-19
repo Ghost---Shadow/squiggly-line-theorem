@@ -1,4 +1,4 @@
-# 11. The lift
+# The lift
 
 **In the repository:**
 [`Lift.lean`](Lift.lean),
@@ -7,7 +7,7 @@
 [`RandomFourier.lean`](RandomFourier.lean),
 [`Positions.lean`](Positions.lean),
 note [`kernel-trick.md`](../kernel-trick/README.md).
-**You need:** chapters 3, 7 and 10.
+**You need:** chapters 4, 7 and 10.
 
 ## The idea
 
@@ -36,7 +36,7 @@ seen as a function of the input, it is a squiggly line.
    plane** (`point_is_on_the_line_exactly_when_its_lift_is_on_the_plane`).
 2. **The slope downstairs is at most the size of the weights times the
    stretch of the lift** (`lifted_model_slope_is_at_most_tilt_times_stretch`). The stretch is how
-   much the lift can pull two nearby inputs apart. So chapter 3's price
+   much the lift can pull two nearby inputs apart. So chapter 4's price
    of nearness can be paid in two ways: big weights, or a lift that
    stretches.
 3. **The kernel trick** (`kernel_trick`). If the weights have
@@ -59,11 +59,11 @@ lift(input) = (cos(frequency × input), sin(frequency × input))
 
 A flat plane over that circle is, downstairs, a wave:
 `cosine_weight × cos(...) + sine_weight × sin(...)`. This is the sine of
-chapter 6, seen as a lifted model.
+chapter 1, seen as a lifted model.
 
 ![Diagram of the Fourier lift, a schematic drawn by a script from the chapter's formulas: on the left a wave downstairs with two inputs marked, on the right the same two inputs wound onto a circle upstairs, the weights as a direction, the output as the shadow of each lifted point on it, and the overlap of the two lifts equal to cosine of frequency times gap.](diagram-lift-and-kernel.png)
 
-*Diagram of the Fourier lift, drawn by `book/connection-to-the-shape-of-a-network/the-lift/diagrams_ch09_to_16.ipynb`
+*Diagram of the Fourier lift, drawn by `book/connection-to-the-shape-of-a-network/the-lift/diagrams.ipynb`
 with frequency 2 and weights 0.6 and 0.8 (chosen for the picture); it is a
 schematic, not a measurement. Look at the two coloured points: each has the
 same colour on the wave and on the circle, the height on the wave is the
@@ -131,7 +131,7 @@ no two positions together.
 
 ## Run it yourself
 
-[`ch11_the_lift.ipynb`](ch11_the_lift.ipynb) checks the
+[`the_lift.ipynb`](the_lift.ipynb) checks the
 claims on a Fourier lift whose cosine and sine coefficients are the weights
 (linear in the weights), and on Gaussian bumps. All numbers below are
 **measured**. An experiment is evidence, not a proof.
@@ -171,7 +171,7 @@ narrow.
 Run it with:
 
 ```bash
-jupyter nbconvert --to notebook --execute --inplace book/connection-to-the-shape-of-a-network/the-lift/ch11_the_lift.ipynb
+jupyter nbconvert --to notebook --execute --inplace book/connection-to-the-shape-of-a-network/the-lift/the_lift.ipynb
 ```
 
 ## What is not shown
@@ -192,4 +192,4 @@ it stands at one moment.
 heights. They pay in slope: up to ten times steeper for the same
 heights. The wide ones can only with very large heights.
 
-Previous: [49. Parity is a zigzag](../../connection-to-famous-problems/parity-is-a-zigzag/README.md) · Next: [28. The slope of a network](../the-slope-of-a-network/README.md)
+Previous: [Parity is a zigzag](../../connection-to-famous-problems/parity-is-a-zigzag/README.md) · Next: [The slope of a network](../the-slope-of-a-network/README.md)

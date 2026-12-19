@@ -1,9 +1,13 @@
-# 4. Nearness
+# Nearness
 
 **In the repository:**
 [`Oscillation.lean`](Oscillation.lean),
 [`Coverage.lean`](Coverage.lean).
-**You need:** chapters 1 to 3.
+**You need:** chapters 2 to 4.
+
+> **Why it matters.** "Squigglier curves start closer" is only a picture until "squiggly" is a number. The reach is that number, and with it the first claim of the conjecture can be proved.
+>
+> **Where it fits.** The Geometry claim: a squigglier curve is closer to its data. It is the other half of chapter 4, which says what that closeness forces in slope.
 
 ## The idea
 
@@ -28,7 +32,7 @@ reach. That is the definition doing its job.
 A flat line covers only its own height. A straight sloping line covers
 every label, but only with a reach as large as the labels are far away.
 
-![Two sines, sin(x) above and sin(8x) below, with the label 0.55 marked as a dashed line. The shaded window is the reach: from a black input, the nearest input that hits the label lies inside it. The window is eight times narrower for the second curve.](covers-within-reach.png)
+![Two sines, sin(x) above and sin(8x) below, with the label 0.55 marked as a dashed line. From a black input, the shaded window reaches the reach to the left and the reach to the right, so it is twice as wide as the reach, and it always holds an input that hits the label. The blue arrow runs from the black input to the nearest such input, the nearest hit. The reach is eight times smaller for the second curve.](covers-within-reach.png)
 
 ## The definition
 
@@ -69,7 +73,7 @@ point of the curve is at the same height as the data point and at most
 
 ![Diagram of fact 1, a schematic. The curve sin(x), a shaded label range from minus 1 to 1, and a data point at input 2 with label 0.5. A window of reach π, about 3.14, is drawn round the input. A green segment of length 0.618 runs sideways to the nearest input where the model says 0.5; the blue nearest distance 0.367 and the orange vertical error 0.409 are both drawn too. The title reads nearest distance 0.367 is at most 0.618, which is at most π.](../two-distances/diagram-reach-step.png)
 
-*Diagram of the step above, drawn by `book/the-squiggly-line-theorem/two-distances/diagrams_ch01_to_08.ipynb`;
+*Diagram of the step above, drawn by `book/the-squiggly-line-theorem/two-distances/diagrams.ipynb`;
 it is a schematic. Look at the green segment: it is the sideways move to a
 point of the curve at the label's own height, and it lies inside the window of
 width `reach`. The blue segment, the nearest distance, cannot be longer than
@@ -111,7 +115,7 @@ changes the answer at that input. **argued**
 
 ![The curve 0.8 sin(8x) in light purple and a target in black. For each of seventeen inputs, an arrow runs sideways to the input where the model equals the target there. No arrow is longer than pi over 8.](the-warp.png)
 
-**3. The slope tax.** Put chapter 3 after fact 1:
+**3. The slope tax.** Put chapter 4 after fact 1:
 
 ```
 vertical_error ≤ √(1 + slope_limit²) × reach
@@ -140,7 +144,7 @@ statement. Nothing later depends on it.
 
 ## Run it yourself
 
-[`ch04_nearness.ipynb`](ch04_nearness.ipynb) computes the
+[`nearness.ipynb`](nearness.ipynb) computes the
 reach of a sine exactly, because the inputs that hit a label are known in
 closed form. The measured reach of `sin(x)`, `sin(8x)` and `sin(20x)` is
 3.1416, 0.3927 and 0.1571: exactly `π` over the frequency. The warp
@@ -164,4 +168,4 @@ measurement. The Lean theorems cover any model that covers its labels.
 **Answers.** (1) `π / 20`, about 0.16. (2) At most `√5 × 0.01`, about
 0.022. (3) Only the range holding the single label 0.
 
-Previous: [3. Slope](../slope/README.md) · Next: [5. What the loss cannot see](../the-blind-loss/README.md)
+Previous: [Slope](../slope/README.md) · Next: [What the loss cannot see](../the-blind-loss/README.md)

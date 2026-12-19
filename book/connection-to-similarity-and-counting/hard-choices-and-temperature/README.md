@@ -1,11 +1,11 @@
-# 39. Hard choices and temperature
+# Hard choices and temperature
 
 **In the repository:**
 [`HardChoices.lean`](../../fundamentals-attention/attention-one-step-of-training/HardChoices.lean),
 [`Temperature.lean`](../../connection-to-the-shape-of-a-network/network-slope/Temperature.lean),
 notes [`../../fundamentals-attention/attention/README.md`](../../fundamentals-attention/attention-one-step-of-training/README.md) and
 [`network-slope.md`](../../connection-to-the-shape-of-a-network/network-slope/README.md).
-**You need:** chapters 3, 15 and 36.
+**You need:** chapters 4, 15 and 36.
 
 ## The idea
 
@@ -59,7 +59,7 @@ is 2: the slope of the stand-in.
 
 ![Diagram of the example, a schematic drawn by a script from the chapter's numbers. Left: the shares of the scores 3, 1 and 0 at temperature 1 (0.844, 0.114, 0.042), at temperature 0.5 (0.980, 0.018, 0.002) and in the limit of a hard choice, with the average scores 2.65, 2.96 and 3 and the misses of the top score under their bounds 0.27 and 0.037. Right: a hard step, its stand-in 2 times input and the straight-through function, which equals 1 at the point 0.3 and has slope 2; the place of the jump is illustrative.](../../fundamentals-convolution/convolution/diagram-cooling-to-a-hard-choice.png)
 
-*Diagram of the examples above, drawn from their numbers by `book/fundamentals-convolution/convolution/diagrams_ch33_to_40.ipynb`; it is a schematic, not a measurement. On the left, look at the blue bar: as the temperature falls it takes more of the share, the average score rises, and the miss stays under the bound. On the right, the blue line has the height of the grey step at 0.3 and the slope of the orange line; the text does not say where the step jumps, so it is drawn at 0.*
+*Diagram of the examples above, drawn from their numbers by `book/fundamentals-convolution/convolution/diagrams.ipynb`; it is a schematic, not a measurement. On the left, look at the blue bar: as the temperature falls it takes more of the share, the average score rises, and the miss stays under the bound. On the right, the blue line has the height of the grey step at 0.3 and the slope of the orange line; the text does not say where the step jumps, so it is drawn at 0.*
 
 ## The statement
 
@@ -190,7 +190,7 @@ region they span.
 
 ## How this meets the squiggly line
 
-Through **slope** (chapter 3) and **averages** (chapter 15). A hard
+Through **slope** (chapter 4) and **averages** (chapter 15). A hard
 choice is all slope at one point. A softmax is the average that lets you
 pay for that slope gradually, with the temperature as the price. The
 colder the temperature, the more slope is bought, and the more of the
@@ -199,7 +199,7 @@ softness is lost.
 ## Run it yourself
 
 The notebook
-[`ch39_hard_choices_and_temperature.ipynb`](ch39_hard_choices_and_temperature.ipynb)
+[`hard_choices_and_temperature.ipynb`](hard_choices_and_temperature.ipynb)
 makes 15 checks with seeded random draws. It is evidence, not a proof. It
 checks the hand example: the shares are 0.844, 0.114, 0.042 and 0.980,
 0.018, 0.002, and the averages are 2.646 and 2.957, as above. The bound
@@ -237,7 +237,7 @@ notebook, patterns of unequal length, is exactly the case this does not
 cover.
 
 Run it with
-`jupyter nbconvert --to notebook --execute --inplace book/connection-to-similarity-and-counting/hard-choices-and-temperature/ch39_hard_choices_and_temperature.ipynb`.
+`jupyter nbconvert --to notebook --execute --inplace book/connection-to-similarity-and-counting/hard-choices-and-temperature/hard_choices_and_temperature.ipynb`.
 
 ## What is not shown
 
@@ -271,4 +271,4 @@ and the slope is 2, by `straight_through_backward_has_the_stand_in_slope`.
 
 - [@guo2017calibration]
 
-Previous: [27. Two players: the GAN game](../../connection-to-regularisation-losses-and-games/two-players/README.md) · Next: [40. Neighbours](../neighbours/README.md)
+Previous: [Two players: the GAN game](../../connection-to-regularisation-losses-and-games/two-players/README.md) · Next: [Neighbours](../neighbours/README.md)

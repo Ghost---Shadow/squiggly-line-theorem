@@ -1,4 +1,4 @@
-# 59. The prompt: saying it again, and working in steps
+# The prompt: saying it again, and working in steps
 
 **In the repository:**
 [`LongContextBounds.lean`](../positions-that-carry-over/LongContextBounds.lean),
@@ -251,8 +251,8 @@ the Lean.
 It is an average, the idea of part VI (chapters 36 and 37): the head returns an
 average of values, and the shares are the weights. A repeated token moves a
 weight and so moves the average inside the range of the values. The chapters
-of the squiggly line about slope and distance (chapters 3 and 4) do not enter.
-Nothing here concerns the three claims of chapter 6.
+of the squiggly line about slope and distance (chapters 4 and 5) do not enter.
+Nothing here concerns the three claims of chapter 1.
 
 ## Run it yourself
 
@@ -375,4 +375,4 @@ weight 0.9744, by `merging_tokens_with_the_same_value_keeps_the_output`.
 - [@liu2024lost]
 - [@bolya2023tome]
 
-Previous: [58. A state instead of a context](../a-state-instead-of-a-context/README.md) · Next: [19. The largest step](../../connection-to-how-training-works/the-largest-step/README.md)
+Previous: [A state instead of a context](../a-state-instead-of-a-context/README.md) · Next: [The largest step](../../connection-to-how-training-works/the-largest-step/README.md)

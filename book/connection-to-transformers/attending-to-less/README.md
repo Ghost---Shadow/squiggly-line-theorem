@@ -1,4 +1,4 @@
-# 55. Attending to less: long context, part 2
+# Attending to less: long context, part 2
 
 **In the repository:**
 [`LongContextBounds.lean`](../positions-that-carry-over/LongContextBounds.lean),
@@ -376,7 +376,7 @@ same trade as the main theorem: a weight spread over many tokens, as a
 squiggly fit spreads over many places, loses a lot when tokens are dropped,
 and a concentrated weight loses little. That reading is **argued**, not
 proved. The bump kernel and the random waves are the kernel and the lift of
-chapters 10 and 11. The price of doubling gaps is slope, as in chapter 3.
+chapters 10 and 11. The price of doubling gaps is slope, as in chapter 4.
 
 ## Run it yourself
 
@@ -504,4 +504,4 @@ They are the same as in the example, because only the gap of the exponents,
 - [@choromanski2021performers]
 - [@zhao2019explicit]
 
-Previous: [54. Positions that carry over](../positions-that-carry-over/README.md) · Next: [56. Keeping what was computed](../keeping-what-was-computed/README.md)
+Previous: [Positions that carry over](../positions-that-carry-over/README.md) · Next: [Keeping what was computed](../keeping-what-was-computed/README.md)

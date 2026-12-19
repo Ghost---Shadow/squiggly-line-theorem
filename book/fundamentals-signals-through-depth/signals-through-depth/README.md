@@ -1,4 +1,4 @@
-# 30. Signals through depth
+# Signals through depth
 
 **In the repository:**
 [`VanishingGradients.lean`](VanishingGradients.lean),
@@ -48,7 +48,7 @@ The gain is `100 × 0.02 × 1/2 = 1`.
 ![Diagram of the example, a schematic drawn by a script from the chapter's numbers: a signal of 1 multiplied by a gain of 0.9, 1 or 1.1 at every layer reaches 0.00515, 1 or 117 after 50 layers, against the bounds 0.0067 and 6; the fold keeps the squares 9 plus 0 and 0 plus 4; and 100 inputs times weight variance 0.02 times one half gives gain 1.](../../fundamentals-the-perceptron-xor-and-no-free-lunch/the-perceptron/diagram-gain-and-fold.png)
 
 *Diagram of the example above, drawn from its numbers by
-`book/fundamentals-the-perceptron-xor-and-no-free-lunch/the-perceptron/diagrams_ch25_to_32.ipynb`; it is a schematic, not a measurement, and the numbers shown are exact, worked out by the script. Look at the top block: the same multiplication at every layer, and 50 layers turn a gain of 0.9 into almost nothing and a gain of 1.1 into 117.*
+`book/fundamentals-the-perceptron-xor-and-no-free-lunch/the-perceptron/diagrams.ipynb`; it is a schematic, not a measurement, and the numbers shown are exact, worked out by the script. Look at the top block: the same multiplication at every layer, and 50 layers turn a gain of 0.9 into almost nothing and a gain of 1.1 into 117.*
 
 ## The statement
 
@@ -213,7 +213,7 @@ layer, and the **fold** of chapter 8, which costs half the squared size.
 
 ## Run it yourself
 
-[`ch30_signals_through_depth.ipynb`](ch30_signals_through_depth.ipynb)
+[`signals_through_depth.ipynb`](signals_through_depth.ipynb)
 prints 18 `[PASS]` lines. Of these, 16 are evidence (a sampled or run
 model) and 2 are **from the formula**: the bounds
 `gain ^ layers <= exp(-layers (1 - gain))` and
@@ -246,7 +246,7 @@ stack) against the limit 9.5e−07, and a stack of `tanh` layers reached slope 1
 statements above.
 
 ```bash
-jupyter nbconvert --to notebook --execute --inplace book/fundamentals-signals-through-depth/signals-through-depth/ch30_signals_through_depth.ipynb
+jupyter nbconvert --to notebook --execute --inplace book/fundamentals-signals-through-depth/signals-through-depth/signals_through_depth.ipynb
 ```
 
 ## What is not shown
@@ -289,4 +289,4 @@ at most `(1/4) ^ 4 = 1/256`. (3) By `he_gain` it is `2 / 200 = 0.01`:
 - [@glorot2010understanding]
 - [@he2015delving]
 
-Previous: [32. Depth against width](../../fundamentals-depth-against-width/depth-against-width/README.md) · Next: [17. The shortest trip](../../fundamentals-the-shortest-trip/the-shortest-trip/README.md)
+Previous: [Depth against width](../../fundamentals-depth-against-width/depth-against-width/README.md) · Next: [The shortest trip](../../fundamentals-the-shortest-trip/the-shortest-trip/README.md)

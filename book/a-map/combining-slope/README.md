@@ -1,12 +1,12 @@
-# 14. Three ways to combine slope
+# Three ways to combine slope
 
 **In the repository:** the proofs and the notes of the parts that this page maps sit in the folders of the parts named in the contents.
-**You need:** chapters 3 and 7.
+**You need:** chapters 4 and 7.
 **The proofs, one by one:** part V, chapters 28 to 35.
 
 ## The idea
 
-Chapter 3 said nearness is bought with slope. So the question to ask of
+Chapter 4 said nearness is bought with slope. So the question to ask of
 any network design is: what does it do to slope? Across every result
 about architecture in the repository there are only three answers.
 
@@ -14,7 +14,7 @@ about architecture in the repository there are only three answers.
 
 ![Diagram of the three rules, a schematic drawn by a script from the chapter's numbers: stacking 8 layers of slope limit 1.3 gives 8.16, an average sits at or below its steepest member, and a skip with branch slope 0.3, 0.9 or 1.5 gives a layer slope between 0.7 and 1.3, 0.1 and 1.9, or minus 0.5 and 2.5.](../../connection-to-the-shape-of-a-network/the-lift/diagram-three-ways-to-combine.png)
 
-*Diagram of the three rules, drawn by `book/connection-to-the-shape-of-a-network/the-lift/diagrams_ch09_to_16.ipynb`; it is
+*Diagram of the three rules, drawn by `book/connection-to-the-shape-of-a-network/the-lift/diagrams.ipynb`; it is
 a schematic, not a measurement. The heights in the middle panel are
 illustrative, the chapter gives no numbers for averaging. Look at the three
 shapes: the stack climbs fast, the average stays under the steepest member,
@@ -31,7 +31,7 @@ Several known facts are this one fact.
 - **Adversarial examples.** To flip a classifier whose slope is at most
   `slope_limit`, an input must move by at least
   `score / slope_limit`. A steep classifier can be fooled by a small
-  nudge. This is chapter 3 read backwards.
+  nudge. This is chapter 4 read backwards.
 - **Vanishing and exploding gradients.** If each layer has gain `gain`,
   then `depth` layers have gain `gain ^ depth`. It dies below one and
   blows up above
@@ -96,7 +96,7 @@ Squiggle can only come from stacking pieces that are steep or that fold
 
 ## Run it yourself
 
-[`ch14_combining_slope.ipynb`](ch14_combining_slope.ipynb)
+[`combining_slope.ipynb`](combining_slope.ipynb)
 checks one thing per rule, on small random networks of `tanh`, sigmoid and
 linear layers. The steepest slope of a network of one input is read off a grid
 of 6001 inputs; the stacks with skips use 301 inputs and the exact derivative,
@@ -169,7 +169,7 @@ the input, and the vanishing-gradient table beyond the product of layers.
 Run it with:
 
 ```bash
-jupyter nbconvert --to notebook --execute --inplace book/a-map/combining-slope/ch14_combining_slope.ipynb
+jupyter nbconvert --to notebook --execute --inplace book/a-map/combining-slope/combining_slope.ipynb
 ```
 
 ## What is not shown
@@ -192,4 +192,4 @@ proved here.
 2.72. Without skips the slope is at most `0.01 ^ 100`: the signal is
 gone.
 
-Previous: [13. One factor, again and again](../one-factor/README.md) · Next: [15. Averages](../averages/README.md)
+Previous: [One factor, again and again](../one-factor/README.md) · Next: [Averages](../averages/README.md)

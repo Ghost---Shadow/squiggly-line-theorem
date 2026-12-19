@@ -1,12 +1,16 @@
-# 3. Slope
+# Slope
 
 **In the repository:**
 [`Sandwich.lean`](Sandwich.lean).
-**You need:** chapters 1 and 2.
+**You need:** chapters 2 and 3.
+
+> **Why it matters.** It turns "closer" into a requirement. A curve that passes only as far away as its vertical error, the furthest it can be, can be flat: a flat line does that. A curve that passes 100 times closer than its vertical error must be steep somewhere, with a slope of about 100. So nearness can never be read alone. The slope always comes with it.
+>
+> **Where it fits.** Chapter 5 shows that a squiggly curve is close. This chapter says what being that close forces. Chapter 1 puts the two together.
 
 ## The idea
 
-Chapter 1 had two distances, and an example where they differed: the line
+Chapter 2 had two distances, and an example where they differed: the line
 `y = 3x` had vertical error 1 at the point `(0, 1)` and nearest distance
 0.32. The line could pass that close only because it is steep.
 
@@ -31,11 +35,11 @@ than its vertical error. Then `√(1 + slope_limit²)` is at least 100, so
 the slope reaches about 100 somewhere. A curve buys nearness with slope.
 There is no other currency.
 
-![Left: a curve with slope at most the slope limit stays inside a shaded wedge, so the nearest point cannot be closer than the wedge allows. Right: 720 measured points of nearest distance over vertical error, all between the lower bound and 1.](slope-sandwich.png)
+![Left: a curve with slope at most the slope limit stays inside a shaded wedge, so the nearest point cannot be closer than the wedge allows; an arrow along the wedge's edge adds 1 to the right and the slope limit up, and its length, the square root of 1 plus the slope limit squared, is the stretch. Right: 720 measured points of nearest distance over vertical error, all between the lower bound and 1.](slope-sandwich.png)
 
 ## The statement
 
-The right side of the sandwich is the theorem you read in chapter 2. This
+The right side of the sandwich is the theorem you read in chapter 3. This
 is the left side.
 
 ```lean
@@ -53,7 +57,7 @@ theorem vertical_error_is_at_most_stretch_times_nearest_distance
 
 `LipschitzWith slope_limit model` is how Lean says "the model's slope is
 never more than `slope_limit`": two outputs differ by at most
-`slope_limit` times the distance between their inputs. Chapter 2 explains
+`slope_limit` times the distance between their inputs. Chapter 3 explains
 this line and the bracketed `Inputs` line above it. The claim is the
 left side of the sandwich with the square root moved across.
 
@@ -87,7 +91,7 @@ This holds for every point of the curve, so it holds for the nearest one.
 ![Diagram of the two steps of the left side of the sandwich, drawn for the line y = 3x and the data point (0, 1); a schematic. On the left, the vertical error 1 is split into up 0.1 plus slope_limit times across, 3 times 0.3 equals 0.9, with the nearest distance 0.32 shown as the blue segment. On the right, the three steps written with these numbers: 1 is at most 0.1 plus 0.9, which is at most 3.162 times 0.3162, which is 1.](../two-distances/diagram-slope-triangle.png)
 
 *Diagram of the two steps above, drawn from the numbers of the example of
-this chapter by `book/the-squiggly-line-theorem/two-distances/diagrams_ch01_to_08.ipynb`; it is a schematic.
+this chapter by `book/the-squiggly-line-theorem/two-distances/diagrams.ipynb`; it is a schematic.
 Look at the green path from the curve's point back to the foot of the vertical
 error: its height 0.9, plus the short black step `up` of 0.1, adds up to the
 whole vertical error, 1. Here the two sides of the last inequality are equal,
@@ -98,13 +102,16 @@ the small lemma `cauchy_schwarz_in_the_plane` just above it.
 
 ## Where it goes next
 
-This is the most reused theorem in the repository. Eight other files call
-it. Every time a later chapter says "that takes slope", this sandwich is
+<!-- reuse:begin vertical_error_is_at_most_stretch_times_nearest_distance -->
+This is the most reused theorem in the repository. Fourteen other files call it, in 15 places, and the next most used theorem is called in 9.
+<!-- reuse:end -->
+
+Every time a later chapter says "that takes slope", this sandwich is
 the reason.
 
 ## Run it yourself
 
-[`ch03_slope_sandwich.ipynb`](ch03_slope_sandwich.ipynb)
+[`slope_sandwich.ipynb`](slope_sandwich.ipynb)
 measures the sandwich in PyTorch. For straight lines the left side is an
 equality, and the measured gap from it is at most `4e-16`. For 720 trials on 12 random
 sine models of 1, 3, 10 and 30 terms (the slope limit is the sum of
@@ -128,4 +135,4 @@ line is nearest straight up or down. (2) No closer than `1 / √2`, about
 0.71. (3) `√(1 + slope_limit²)` is at least 100, so the slope reaches at
 least 99.99 somewhere.
 
-Previous: [1. Two distances](../two-distances/README.md) · Next: [4. Nearness](../nearness/README.md)
+Previous: [Two distances](../two-distances/README.md) · Next: [Nearness](../nearness/README.md)

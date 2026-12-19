@@ -1,4 +1,4 @@
-# 50. The egg carton
+# The egg carton
 
 **In the repository:**
 [`EggCarton.lean`](EggCarton.lean),
@@ -10,7 +10,7 @@ For the last two sections:
 notes [`hyper-egg-carton-reach.md`](../hyper-egg-carton-reach/README.md) and
 [`egg-carton-transformer.md`](../the-egg-carton-transformer/README.md),
 notebook [`egg_carton_transformer.ipynb`](egg_carton_transformer.ipynb).
-**You need:** chapters 3, 4, 6 and 7.
+**You need:** chapters 1, 4, 5 and 7.
 
 Every curve in this book has one input. This chapter gives the model a
 second input, so that its graph is a surface, and asks which parts of the
@@ -25,7 +25,7 @@ nor refuted here.
 
 ## The idea
 
-Chapter 6 drew a sine with a random phase. Its three claims were that a
+Chapter 1 drew a sine with a random phase. Its three claims were that a
 squeezed sine is **closer** to every label in its band, **steeper**, and
 **no better** in expected loss.
 
@@ -39,7 +39,7 @@ amplitude × sin(frequency_x × x + phase_x) × sin(frequency_y × y + phase_y)
 One term alone looks like the inside of an egg carton: rows of bumps and
 dips. The model is a sum of such terms. The amplitudes and the frequencies
 are chosen. Each phase is drawn on its own, uniformly on the circle. The
-sine of chapter 6 is the same idea with one input.
+sine of chapter 1 is the same idea with one input.
 
 > Squeezing an egg carton makes it steeper by the squeeze, leaves the
 > distribution of its output at any one input unchanged, and, for one term,
@@ -113,7 +113,7 @@ theorem every_egg_carton_has_bounded_slope
 limit times the distance moved, where the distance in the plane is the
 larger of the two coordinate distances.
 
-With it, `egg_carton_pays_the_slope_tax` gives the sandwich of chapter 3:
+With it, `egg_carton_pays_the_slope_tax` gives the sandwich of chapter 4:
 the vertical error is at most `√(1 + slope_limit ^ 2)` times the nearest
 distance to the surface.
 
@@ -139,7 +139,7 @@ theorem squeezed_egg_carton_covers_its_band_within_a_shorter_reach
 every input, then the same draw squeezed by a positive factor does so within
 the reach divided by the factor.
 
-`COVERS_WITHIN` is the nearness of chapter 4. The other halves are
+`COVERS_WITHIN` is the nearness of chapter 5. The other halves are
 `one_term_egg_carton_covers_its_band_within_half_a_wave`: with one term,
 every draw covers the band from minus to plus its amplitude within the
 larger of a half wave across and a half wave up; and
@@ -150,7 +150,7 @@ the sizes of all the other amplitudes. Every draw covers the band from
 the picked term. If `main` is not larger than `others`, the band is empty
 and the statement says nothing.
 
-All four claims of chapter 6's theorem hold together, for the squeezed egg
+All four claims of chapter 1's theorem hold together, for the squeezed egg
 carton with one dominant term, in `squiggly_line_theorem_for_the_egg_carton`.
 The distance to the nearest point is between the vertical error divided by
 `√(1 + (squeeze × slope_limit) ^ 2)` and the half wave of the main term divided
@@ -166,7 +166,7 @@ statements above, one per claim.
 circle leaves it uniform on the circle. The phases are independent, so the
 whole set of them is unchanged. The input and the frequencies only ever
 enter as such a shift, so they drop out of the distribution. This is the
-argument of chapter 6, run once per phase.
+argument of chapter 1, run once per phase.
 
 **Steeper.** One term is a product of two sines. A sine changes by at most
 the change of its angle, and every sine is at most 1 in size, so a product
@@ -216,8 +216,8 @@ argument. The one about nearness needs a dominant term once there are many.
 
 ## How this meets the squiggly line
 
-It uses slope (chapter 3), nearness (chapter 4) and the sine theorem
-(chapter 6), and the squeeze of chapter 7. The plane takes the place of
+It uses slope (chapter 4), nearness (chapter 5) and the sine theorem
+(chapter 1), and the squeeze of chapter 7. The plane takes the place of
 the line, and its distance is the larger of the two coordinate distances.
 
 ## More than two inputs
@@ -329,7 +329,7 @@ of positions.
 the dot product. The score is then
 `query_size × key_size × cos(ω (p − q) + angle)`
 (`rotary_score_is_a_cosine_of_the_gap`): a single sine of the gap `p − q`,
-the model of chapter 6. Written as an egg carton it is two terms whose four
+the model of chapter 1. Written as an egg carton it is two terms whose four
 phases are set by one angle
 (`rotary_score_is_two_egg_carton_terms_with_tied_phases`).
 
@@ -465,4 +465,4 @@ distribution at any input is the one with only the amplitudes and the random
 phases left, by `egg_carton_output_is_the_base_at_uniform_phases`. A squeeze
 only changes the frequencies, which do not appear in it.
 
-Previous: [7. The theorem for any function](../../the-squiggly-line-theorem/any-function/README.md) · Next: [60. The egg carton transformer](../the-egg-carton-transformer/README.md)
+Previous: [The theorem for any function](../../the-squiggly-line-theorem/any-function/README.md) · Next: [The egg carton transformer](../the-egg-carton-transformer/README.md)

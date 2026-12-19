@@ -10,7 +10,7 @@ they are hard to follow. This book puts them in the order of the ideas.
 
 You can read Python, and you remember school mathematics: slopes, sines,
 Pythagoras, averages. That is enough. You do not need to know Lean, the
-language the proofs are written in. Chapter 2 teaches as much of it as you
+language the proofs are written in. Chapter 3 teaches as much of it as you
 need, and that is not much, because the proofs here are written to be read.
 
 ## How each chapter works
@@ -47,10 +47,11 @@ statement disagree, the Lean statement is right.
 
 ## The parts
 
-- **Part I, the theorem (chapters 1 to 7).** One picture, two distances and
-  three short results. Together they give the theorem: a squigglier curve
-  is closer to the data, steeper by the same factor, and no better at the
-  start of training.
+- **Part I, the theorem (chapters 1 to 7).** Chapter 1 states the theorem and
+  is the one to read: a squigglier curve is closer to the data, steeper by the
+  same factor, and no better at the start of training. The other chapters of
+  Part I are its details, in the order they are needed (the two distances, the
+  proofs of its three pieces, and the general case), and you can skip them.
 - **Part II, networks (chapters 8 to 12).** What the theorem means for
   neural networks: depth and folds, the distance the weights travel, the
   kernel, the lift, and layers seen as polarizers.
@@ -76,7 +77,7 @@ statement disagree, the Lean statement is right.
 ## Four ways through
 
 - **The short way.** Chapters 1 to 7. This is the theorem, start to finish.
-- **If you train models.** Chapters 1, 3, 9, 10 and 13, then pick from
+- **If you train models.** Chapters 2, 4, 9, 10 and 13, then pick from
   part IV. Slope, travel and the one factor behind most training rules.
 - **If you came for one topic.** Read chapters 1 to 12 once. After that,
   every chapter from 17 on stands on its own and says which earlier

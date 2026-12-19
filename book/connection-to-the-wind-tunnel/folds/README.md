@@ -1,4 +1,4 @@
-# 8. Folds
+# Folds
 
 **In the repository:**
 [`NarrowChain.lean`](NarrowChain.lean),
@@ -6,10 +6,10 @@
 [`TentCloser.lean`](TentCloser.lean),
 [`Bridge.lean`](Bridge.lean),
 [`DepthSeparation.lean`](DepthSeparation.lean).
-**You need:** chapters 4 and 7.
+**You need:** chapters 5 and 7.
 
 Part I was about curves. Part II is about networks. The first question is
-the "parameters" claim of chapter 1: can a network buy squiggliness, and
+the "parameters" claim of chapter 2: can a network buy squiggliness, and
 with what?
 
 ## The idea
@@ -50,7 +50,7 @@ multiplied by depth and only added by width.
 ![Diagram of the tent layer folding the line, a schematic. Left: the graph of one tent layer on 0 to 1, rising with slope 2 to the fold at 1/2 and falling with slope 2 minus 4, minus 2, with the five inputs 0, 1/4, 1/2, 3/4, 1 marked at heights 0, 1/2, 1, 1/2, 0. Right: three copies of the unit line, the input, after one tent and after two tents, with the five inputs joined by lines: after one tent 1/4 and 3/4 land together at 1/2, and after two tents the five inputs sit at 0, 1, 0, 1, 0.](../../the-squiggly-line-theorem/two-distances/diagram-tent-fold.png)
 
 *Diagram of the example above, drawn from its numbers by
-`book/the-squiggly-line-theorem/two-distances/diagrams_ch01_to_08.ipynb`; it is a schematic. On the left,
+`book/the-squiggly-line-theorem/two-distances/diagrams.ipynb`; it is a schematic. On the left,
 look at the five marked inputs on one tent. On the right, follow one coloured
 line down: one tent sends 1/4 and 3/4 to the same place, 1/2, and the second
 tent sends that place to 1, so the five inputs end at 0, 1, 0, 1, 0.*
@@ -59,9 +59,9 @@ tent sends that place to 1, so the five inputs end at 0, 1, 0, 1, 0.*
 
 ## Folding is squeezing
 
-Each fold halves the reach of chapter 4. After `layer_count` folds every
+Each fold halves the reach of chapter 5. After `layer_count` folds every
 label between 0 and 1 is hit within `1 / 2 ^ layer_count` of every input
-(`tent_layers_cover_within_one_over_two_to_the_layers`). So by chapter 4 the curve is that close to every
+(`tent_layers_cover_within_one_over_two_to_the_layers`). So by chapter 5 the curve is that close to every
 point of the unit square:
 
 ```lean
@@ -85,12 +85,12 @@ thousandth of every point.
 
 ![Largest distance to the curve against the number of tent layers](tent-closer.png)
 
-And by chapter 3 the price is slope: each fold
+And by chapter 4 the price is slope: each fold
 doubles it.
 
 ## Depth is the logarithm of frequency
 
-There is an exact link between this network and the sine of chapter 6.
+There is an exact link between this network and the sine of chapter 1.
 Look at the tent's output through the fixed lens `sin²(PI/2 × y)`. One
 fold doubles the angle inside the sine (`one_fold_doubles_the_angle`), so `layer_count`
 folds give a single wave of frequency `2 ^ layer_count`
@@ -112,7 +112,7 @@ The cost in neurons goes as slope over error. Slope again.
 
 ## Run it yourself
 
-[`ch08_folds.ipynb`](ch08_folds.ipynb) checks the claims on
+[`folds.ipynb`](folds.ipynb) checks the claims on
 ReLU networks: a one-neuron chain, the tent layer, and random networks. All
 numbers below are **measured**. An experiment is evidence, not a proof.
 
@@ -143,7 +143,7 @@ numbers below are **measured**. An experiment is evidence, not a proof.
 To run it:
 
 ```bash
-jupyter nbconvert --to notebook --execute --inplace book/connection-to-the-wind-tunnel/folds/ch08_folds.ipynb
+jupyter nbconvert --to notebook --execute --inplace book/connection-to-the-wind-tunnel/folds/folds.ipynb
 ```
 
 ## What is not shown
@@ -171,4 +171,4 @@ about random weights is proved here.
 hidden layer needs about 31, one per corner. (3) Seven, since `2 ^ 7` is
 128.
 
-Previous: [60. The egg carton transformer](../../connection-to-egg-cartons/the-egg-carton-transformer/README.md) · Next: [61. Double descent](../../connection-to-double-descent/double-descent/README.md)
+Previous: [The egg carton transformer](../../connection-to-egg-cartons/the-egg-carton-transformer/README.md) · Next: [Double descent](../../connection-to-double-descent/double-descent/README.md)

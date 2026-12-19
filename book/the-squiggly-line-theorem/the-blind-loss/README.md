@@ -1,9 +1,13 @@
-# 5. What the loss cannot see
+# What the loss cannot see
 
 **In the repository:**
 [`RandomFunction.lean`](RandomFunction.lean),
 [`Marginal.lean`](Marginal.lean).
-**You need:** chapters 1 and 2.
+**You need:** chapters 2 and 3.
+
+> **Why it matters.** The loss at the start is what training begins from. This chapter shows that, averaged over the random start, a flat model and a jagged one have the same loss on any data. So a squiggly start is not a head start in the loss. What it can be is a head start in travel, the distance the weights have to move to a fit (chapter 9).
+>
+> **Where it fits.** The Learning claim, which turns out false: closer does not mean a lower loss at the start. Together with chapters 4 and 5 it completes the theorem, which chapter 1 states.
 
 ## The idea
 
@@ -80,7 +84,7 @@ equal averages, one data point at a time, and so in total.
 
 ![Diagram of the proof step above, a schematic. A flat model and a jagged model both feed one box, the output at the data point's one input, which is uniform from minus 1 to 1 for both. That feeds the loss, which reads label minus output and nothing else, and then the average over the draw, 0.25 plus 0.3333 equals 0.5833 for label 0.5. On the right, the squared error against the output is a parabola with its average over the uniform outputs drawn as a dashed line at 0.5833.](../two-distances/diagram-blind-loss.png)
 
-*Diagram of the step above for the label 0.5, drawn by `book/the-squiggly-line-theorem/two-distances/diagrams_ch01_to_08.ipynb`;
+*Diagram of the step above for the label 0.5, drawn by `book/the-squiggly-line-theorem/two-distances/diagrams.ipynb`;
 it is a schematic. Follow the arrows down the left: whatever differs between
 the flat and the jagged model is gone before the loss is read. On the right,
 look at the dashed line: the average of the parabola over all equally likely
@@ -88,11 +92,11 @@ outputs, 0.5833, is the number both models get.*
 
 ## What it does to the conjecture
 
-Claim 3 of chapter 1 said a curve nearer to the data starts with a
+Claim 3 of chapter 2 said a curve nearer to the data starts with a
 smaller loss. The nearest distance is not a one-point quantity: it
 depends on the curve at inputs to the side. The loss is a one-point
 quantity. So a family of models can get nearer and nearer while its loss
-does not move at all. Chapter 6 builds such a family.
+does not move at all. Chapter 1 builds such a family.
 
 It is also consistent with a measurement. Untrained networks of five
 widths, from 4 to 1024, start with the same error on average over the
@@ -225,11 +229,11 @@ bias at small width can hide it.
 
 A cost that reads two inputs at once is not covered, and the nearest
 distance is such a cost. That is not a gap in the lemma. It is the reason
-the two distances of chapter 1 can part ways.
+the two distances of chapter 2 can part ways.
 
 ## Run it yourself
 
-[`ch05_the_blind_loss.ipynb`](ch05_the_blind_loss.ipynb)
+[`the_blind_loss.ipynb`](the_blind_loss.ipynb)
 draws 400,000 flat models and 400,000 jagged ones. For labels `0`, `0.5`
 and `−1` both have the same average over the draw, `y² + 1/3` for
 squared error and `(1 + y²) / 2` for absolute error, to within 0.003. They are not alike draw by draw: over
@@ -252,4 +256,4 @@ lemma itself is in `Marginal.lean`.
 only the residual. (3) No. The flat and jagged models have the same
 marginals and look nothing alike.
 
-Previous: [4. Nearness](../nearness/README.md) · Next: [6. The theorem for sines](../the-sine/README.md)
+Previous: [Nearness](../nearness/README.md) · Next: [The theorem for any function](../any-function/README.md)

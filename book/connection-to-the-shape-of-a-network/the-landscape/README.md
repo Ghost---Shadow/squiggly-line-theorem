@@ -1,4 +1,4 @@
-# 35. The landscape: connected fits and collapsed classes
+# The landscape: connected fits and collapsed classes
 
 **In the repository:**
 [`ModeConnectivity.lean`](../../connection-to-ensembles-and-diffusion/averaging/ModeConnectivity.lean),
@@ -49,7 +49,7 @@ the limit for three classes is `−1 / 2`.
 
 ![Diagram of the two examples of the chapter, a schematic drawn by a script from the chapter's numbers. Left: the weight plane of the model first times second, with the curve first times second equals 6, the fits (2, 3), (3, 2) and the mirror (−2, −3), the halfway point (2.5, 2.5) with output 6.25, and the halfway point (0, 0) to the mirror with output 0. Right: three unit arrows at 120 degrees, each pair overlapping by −0.5 and adding up to zero.](../../fundamentals-convolution/convolution/diagram-hill-and-arrows.png)
 
-*Diagram of the example above, drawn from its numbers by `book/fundamentals-convolution/convolution/diagrams_ch33_to_40.ipynb`; it is a schematic, not a measurement. On the left, look at the grey curve (every fit) and the straight lines that leave it: the blue one by a little, the dashed red one to the origin. On the right, three arrows at 120 degrees overlap by −0.5 and cancel.*
+*Diagram of the example above, drawn from its numbers by `book/fundamentals-convolution/convolution/diagrams.ipynb`; it is a schematic, not a measurement. On the left, look at the grey curve (every fit) and the straight lines that leave it: the blue one by a little, the dashed red one to the origin. On the right, three arrows at 120 degrees overlap by −0.5 and cancel.*
 
 ## The statement
 
@@ -156,12 +156,12 @@ weights multiply. So it is depth, the thing that made the model squiggly,
 that made the hill. A model linear in its weights is the lift of chapter
 11 with the features held fixed, and chapter 10 showed its fits form one
 flat sheet. How far a point must be pushed to change its label depends on
-how far apart the class points are, which is the nearness of chapter 4. The
+how far apart the class points are, which is the nearness of chapter 5. The
 simplex makes that distance as large as it can be for every pair at once.
 
 ## Run it yourself
 
-[`ch35_the_landscape.ipynb`](ch35_the_landscape.ipynb) uses a linear model in its weights (fixed
+[`the_landscape.ipynb`](the_landscape.ipynb) uses a linear model in its weights (fixed
 sine and cosine features, 12 coefficients, 5 data points), the two-weight model, and unit arrows. It is evidence, not
 proof. It has 9 checks that could fail, all passing, and 6 lines that are not counted (a mirror identity, a
 control built as a counterexample, a curved path that fits by construction, two repeats of earlier checks, and one
@@ -196,7 +196,7 @@ This checks the geometry only; no network was trained to collapse.
 Run it:
 
 ```bash
-jupyter nbconvert --to notebook --execute --inplace book/connection-to-the-shape-of-a-network/the-landscape/ch35_the_landscape.ipynb
+jupyter nbconvert --to notebook --execute --inplace book/connection-to-the-shape-of-a-network/the-landscape/the_landscape.ipynb
 ```
 
 ## What is not shown
@@ -237,4 +237,4 @@ two fits is all fits.
 - [@ainsworth2023git]
 - [@papyan2020prevalence]
 
-Previous: [34. Capacity and compression](../capacity-and-compression/README.md) · Next: [24. Symmetry: flat minima and normalisation](../../connection-to-regularisation-losses-and-games/symmetry/README.md)
+Previous: [Capacity and compression](../capacity-and-compression/README.md) · Next: [Symmetry: flat minima and normalisation](../../connection-to-regularisation-losses-and-games/symmetry/README.md)

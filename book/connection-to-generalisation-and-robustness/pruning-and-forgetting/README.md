@@ -1,4 +1,4 @@
-# 45. Pruning and forgetting
+# Pruning and forgetting
 
 **In the repository:**
 [`Pruning.lean`](../fitting-the-noise-without-paying/Pruning.lean),
@@ -63,7 +63,7 @@ the cross kernel were 0, the old error would stay 1.
 
 ![Diagram of the two examples, a schematic drawn by a notebook from the chapter's numbers: the share of the error left over three steps, 0.5, 0.25, 0.125 for the whole model against 0.8, 0.64, 0.512 for the pruned one; and the cross kernel 0.5 between an old input with error 1 and a new input with error minus 4, which turns the old error into 1.4, against 1 for a cross kernel of 0.](../../fundamentals-bias-and-variance/bias-and-variance/diagram-pruning-and-cross-kernel.png)
 
-*Diagram of the two examples above, drawn from their numbers by the notebook [`diagrams_ch41_to_49.ipynb`](../../fundamentals-bias-and-variance/bias-and-variance/diagrams_ch41_to_49.ipynb); it is a schematic, not a measurement. On the left the pruned model keeps more of its error at every step. On the right the red bar is the only one that moves, and it moves because the cross kernel is not zero.*
+*Diagram of the two examples above, drawn from their numbers by the notebook [`diagrams.ipynb`](../../fundamentals-bias-and-variance/bias-and-variance/diagrams.ipynb); it is a schematic, not a measurement. On the left the pruned model keeps more of its error at every step. On the right the red bar is the only one that moves, and it moves because the cross kernel is not zero.*
 
 ## The statement
 
@@ -247,7 +247,7 @@ pruning uses the one factor per step of chapter 13.
 
 ## Run it yourself
 
-The notebook `book/connection-to-generalisation-and-robustness/pruning-and-forgetting/ch45_pruning_and_forgetting.ipynb` uses a model linear in its weights, with fixed feature
+The notebook `book/connection-to-generalisation-and-robustness/pruning-and-forgetting/pruning_and_forgetting.ipynb` uses a model linear in its weights, with fixed feature
 matrices, and 26 checks (3 more lines in the output are marked "by construction, cannot fail" and are not evidence). An experiment is evidence, not a proof. Every hand example above reproduces: `0.125` and `0.512`,
 `1.4`, and `0.25` and `0.81`.
 
@@ -283,7 +283,7 @@ that is not the nearest one (the control) broke the ceiling in 164 of 200 cases,
 ![Error on the old task against steps on the new task: rising to 2 for the overlapping task and flat at zero for the one at right angles, both below the green ceilings](forgetting-against-steps.png)
 
 The ceiling holds but is loose here: the measured change is well under it. Run it with
-`jupyter nbconvert --to notebook --execute --inplace book/connection-to-generalisation-and-robustness/pruning-and-forgetting/ch45_pruning_and_forgetting.ipynb`.
+`jupyter nbconvert --to notebook --execute --inplace book/connection-to-generalisation-and-robustness/pruning-and-forgetting/pruning_and_forgetting.ipynb`.
 
 ## What is not shown
 
@@ -327,4 +327,4 @@ model has `0.5² = 0.25` left and the pruned model has
 - [@frankle2019lottery]
 - [@kirkpatrick2017overcoming]
 
-Previous: [44. Benign overfitting](../benign-overfitting/README.md) · Next: [46. The dimpled manifold](../the-dimpled-manifold/README.md)
+Previous: [Benign overfitting](../benign-overfitting/README.md) · Next: [The dimpled manifold](../the-dimpled-manifold/README.md)

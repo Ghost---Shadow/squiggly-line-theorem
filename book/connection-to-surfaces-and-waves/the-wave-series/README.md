@@ -1,12 +1,12 @@
-# 51. Sums of waves and fractal curves
+# Sums of waves and fractal curves
 
 **In the repository:**
 [`FourierSeries.lean`](FourierSeries.lean),
 note [`README.md`](README.md),
 notebook [`fourier_series.ipynb`](fourier_series.ipynb).
-**You need:** chapters 3, 6 and 48.
+**You need:** chapters 1, 4 and 48.
 
-Chapter 6 gave one sine a random phase. Chapter 48 added two waves. This
+Chapter 1 gave one sine a random phase. Chapter 48 added two waves. This
 chapter adds as many as you like, and asks how steep the sum can be. The
 answer is proved, and it can be read off the waves one at a time. What the
 sum looks like in the limit, when it gets steeper without end, is mostly not
@@ -26,7 +26,7 @@ starts):
 wave_sum(input) = sum over waves of amplitude × sin(frequency × input + phase)
 ```
 
-One wave is a squiggly line of chapter 6. A sum of waves is another one. The
+One wave is a squiggly line of chapter 1. A sum of waves is another one. The
 simplest family has each wave smaller and faster than the one before by a
 fixed factor: the amplitudes are `amplitude_ratio ^ wave` and the frequencies
 are `frequency_ratio ^ wave`, for wave number 0, 1, 2 and so on. Such a sum is
@@ -66,7 +66,7 @@ Take `amplitude_ratio` 0.5 and `frequency_ratio` 1.2, so growth is
   0.1296, and so on, adding to `0.6 ^ 3 / (1 − 0.6)` = 0.54. So all the waves
   together add to `1.96 + 0.54` = 2.5, which is `1 / (1 − 0.6)`. However many
   waves you add, the limit stays 2.5.
-- **The tax.** For a limit of 1.96 the stretch of chapter 3 is
+- **The tax.** For a limit of 1.96 the stretch of chapter 4 is
   `√(1 + 1.96 ^ 2)`, about 2.20. For 2.5 it is `√(1 + 2.5 ^ 2)`, about 2.69.
 - **Growth above 1.** Keep `amplitude_ratio` 0.5 and take `frequency_ratio` 3,
   so growth is 1.5. The shares of three waves are 1, 1.5 and 2.25, adding to
@@ -102,7 +102,7 @@ the first `wave_count` waves never changes by more than the sum of
 `|amplitude| × |frequency|`, over those waves, times the distance moved.
 
 `Finset.range wave_count` is the waves numbered 0 up to `wave_count - 1`.
-`LipschitzWith slope_limit` is the slope limit of chapter 3.
+`LipschitzWith slope_limit` is the slope limit of chapter 4.
 
 The geometric case follows. For every number of waves, the first
 `wave_count` waves have slope at most `1 + growth + ... + growth ^ (wave_count - 1)`
@@ -164,7 +164,7 @@ below 1, the series with every wave in it has slope at most `1 / (1 - growth)`.
 The two hypotheses do different jobs. `geometric_wave_sums_converge_to_the_series`
 says that with the first one alone, the partial sums tend to the series at
 every input. `geometric_series_pays_the_slope_tax` puts the third statement
-into the sandwich of chapter 3: the vertical error is at most
+into the sandwich of chapter 4: the vertical error is at most
 `√(1 + slope_limit ^ 2)` times the nearest distance.
 
 **Two corrections to the proposal** that asked for this chapter's results.
@@ -241,7 +241,7 @@ The statement holds for any amplitudes, frequencies and phases, so it also
 covers a model that is a sum of sines with chosen frequencies and amplitudes
 of any size, but it says nothing about how such a model is trained.
 
-The proof adds a number to the picture of chapter 6. There, a sine is steeper
+The proof adds a number to the picture of chapter 1. There, a sine is steeper
 the more it is squeezed. Here, you can say how steep a whole sum is, and see
 which waves it comes from: the shares by wave number are the diagram above.
 The egg carton of chapter 50 has the same bound for a surface, a sum over
@@ -249,9 +249,9 @@ terms of amplitude times the frequencies.
 
 ## How this meets the squiggly line
 
-It uses slope (chapter 3), the sandwich between the nearest distance and the
-vertical error (chapter 3), and the sine of chapter 6, one wave at a time. It
-proves only the slope side. The other two claims of chapter 6, closer to
+It uses slope (chapter 4), the sandwich between the nearest distance and the
+vertical error (chapter 4), and the sine of chapter 1, one wave at a time. It
+proves only the slope side. The other two claims of chapter 1, closer to
 every label and no better in expected loss, are not proved here for sums of
 waves with growth.
 
@@ -350,4 +350,4 @@ the 20-wave and 30-wave sums there. The statement for partial sums,
 growth below 1, and the notebook's largest partial-sum slope, 1.1691, is under
 its limit 1.25. The statement for the series needs both.
 
-Previous: [42. Same kernel, same predictions](../../connection-to-similarity-and-counting/same-kernel/README.md) · Next: [52. Heat: smoothing as a way to be less steep](../../connection-to-heat-and-smoothing/heat/README.md)
+Previous: [Same kernel, same predictions](../../connection-to-similarity-and-counting/same-kernel/README.md) · Next: [Heat: smoothing as a way to be less steep](../../connection-to-heat-and-smoothing/heat/README.md)

@@ -1,4 +1,4 @@
-# 43. Bias and variance
+# Bias and variance
 
 **In the repository:**
 [`BiasVariance.lean`](../../connection-to-double-descent/noise-on-double-descent/BiasVariance.lean),
@@ -62,7 +62,7 @@ That is the old U-shaped curve, with the floor as its dial.
 
 ![Diagram of the example, a schematic drawn by a notebook from the chapter's numbers: at floor 1 the signal term is 1.5, bias minus 0.5, and the two noise draws give answers 2 and 1 with squared errors 0 and 1, mean 0.5; and stacked bars of bias squared and variance at floors 0, 1 and 3 add up to 1, 0.5 and 1.0625.](diagram-bias-plus-variance.png)
 
-*Diagram of the example above, drawn from its numbers by the notebook [`diagrams_ch41_to_49.ipynb`](diagrams_ch41_to_49.ipynb); it is a schematic, not a measurement. On the left the two answers sit half a unit either side of the signal term, so the error is bias plus noise. On the right the orange part grows and the blue part shrinks as the floor rises.*
+*Diagram of the example above, drawn from its numbers by the notebook [`diagrams.ipynb`](diagrams.ipynb); it is a schematic, not a measurement. On the left the two answers sit half a unit either side of the signal term, so the error is bias plus noise. On the right the orange part grows and the blue part shrinks as the floor rises.*
 
 **Measured** over 40 000 redraws of the noise, the points sit on the formula curves. The right panel compares the measured error at floor 1 with bias squared plus variance from the formulas (0.503 against 0.500), and shows the same comparison failing when the noise part has mean 0.5 (0.250 against 0.750):
 
@@ -179,7 +179,7 @@ long a trip the model will take.
 
 ## Run it yourself
 
-[`ch43_bias_and_variance.ipynb`](ch43_bias_and_variance.ipynb)
+[`bias_and_variance.ipynb`](bias_and_variance.ipynb)
 fits ridge regression, a model linear in its weights, with two directions of
 strength 3 (signal) and 1 (noise), a new input `(1, 1)` and true answer 2, as in
 the example. The floor is the ridge penalty. All numbers below are **measured**.
@@ -210,7 +210,7 @@ An experiment is evidence, not a proof.
 
 The noise is laid along the single noise direction, as the chapter assumes.
 Run it with
-`jupyter nbconvert --to notebook --execute --inplace book/fundamentals-bias-and-variance/bias-and-variance/ch43_bias_and_variance.ipynb`.
+`jupyter nbconvert --to notebook --execute --inplace book/fundamentals-bias-and-variance/bias-and-variance/bias_and_variance.ipynb`.
 
 ## What is not shown
 
@@ -245,4 +245,4 @@ error is `(1 + 1) ^ 2 = 4`, and `bias ^ 2 + variance = 1 + 1 = 2`. The
 theorem needs `noise_part_mean_zero`, and here the mean is 1, so the
 cross term does not vanish.
 
-Previous: [18. Strong directions first](../../fundamentals-strong-directions-first/strong-directions-first/README.md) · Next: [20. Weight decay and early stopping](../../fundamentals-weight-decay-and-early-stopping/weight-decay-and-early-stopping/README.md)
+Previous: [Strong directions first](../../fundamentals-strong-directions-first/strong-directions-first/README.md) · Next: [Weight decay and early stopping](../../fundamentals-weight-decay-and-early-stopping/weight-decay-and-early-stopping/README.md)

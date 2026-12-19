@@ -1,4 +1,4 @@
-# 61. Double descent
+# Double descent
 
 **Proofs:** [`DoubleDescentShape.lean`](../../connection-to-egg-cartons/double-descent-egg-carton/DoubleDescentShape.lean), [`DoubleDescent.lean`](DoubleDescent.lean), [`DoubleDescentNoise.lean`](DoubleDescentNoise.lean), [`DoubleDescentSides.lean`](DoubleDescentSides.lean), [`LabelNoiseScores.lean`](LabelNoiseScores.lean).
 **Experiments:** [`double_descent.ipynb`](../../connection-to-the-wind-tunnel/relu-tent-families/double_descent.ipynb), [`noise_on_double_descent.ipynb`](noise_on_double_descent.ipynb), [`double_descent_sides.ipynb`](double_descent_sides.ipynb), [`double_descent_sides_egg_carton.ipynb`](double_descent_sides_egg_carton.ipynb), [`denoising_double_descent.ipynb`](denoising_double_descent.ipynb).
@@ -330,7 +330,7 @@ and what was measured.
 ## How this meets the squiggly line
 
 A model that goes wild between its training points is a squiggly line bought with travel.
-Chapter 3 showed that nearness is paid for with slope, and chapter 9 that slope is paid for
+Chapter 4 showed that nearness is paid for with slope, and chapter 9 that slope is paid for
 with travel. The wall is where the travel is largest, because the kernel of chapter 10 has
 its weakest pattern there. Far past the wall the fit is squiggly only where the labels force
 it to be, at the noisy points themselves, and gentle in between: the benign overfitting of
@@ -361,7 +361,7 @@ jupyter nbconvert --to notebook --execute --inplace book/connection-to-double-de
 ```
 
 Each notebook states its predictions before its runs and prints a table of what held. The
-sweep of chapter 10's notebook, [`ch10_the_kernel.ipynb`](ch10_the_kernel.ipynb),
+sweep of chapter 10's notebook, [`the_kernel.ipynb`](the_kernel.ipynb),
 gives the table of Section 1 to within the spread of different data sets.
 
 ## Check yourself
@@ -405,4 +405,4 @@ seen. The labels decide how much it hurts.
 - [@belkin2019reconciling]
 - [@nakkiran2020double]
 
-Previous: [8. Folds](../../connection-to-the-wind-tunnel/folds/README.md) · Next: [26. The perceptron, XOR and no free lunch](../../fundamentals-the-perceptron-xor-and-no-free-lunch/the-perceptron/README.md)
+Previous: [Folds](../../connection-to-the-wind-tunnel/folds/README.md) · Next: [The perceptron, XOR and no free lunch](../../fundamentals-the-perceptron-xor-and-no-free-lunch/the-perceptron/README.md)

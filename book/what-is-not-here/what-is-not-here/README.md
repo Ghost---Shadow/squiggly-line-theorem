@@ -1,4 +1,4 @@
-# 47. What is not here
+# What is not here
 
 **In the repository:**
 [`book/what-is-not-here/wishlist/README.md`](../wishlist/README.md),
@@ -26,7 +26,7 @@ it does not explain what a network gains by learning its features.
 
 ![Diagram of the map of the book, a schematic drawn by a notebook from the chapter's own lists, with illustrative box sizes and no counts: the seven parts covering chapters 1 to 46 above a dashed box for the one missing piece, features that change during training, and below it the three open questions and the four items measured, not proved.](../../fundamentals-bias-and-variance/bias-and-variance/diagram-map-of-what-is-not-here.png)
 
-*Diagram of what the book covers and what it does not, drawn by the notebook [`diagrams_ch41_to_49.ipynb`](../../fundamentals-bias-and-variance/bias-and-variance/diagrams_ch41_to_49.ipynb) from the lists of this chapter; it is a schematic, and the sizes of the boxes are illustrative, not counts. The green boxes are what the book proves, the dashed red box is the piece that is missing, and the two lists below it are what the chapter names as open or only measured.*
+*Diagram of what the book covers and what it does not, drawn by the notebook [`diagrams.ipynb`](../../fundamentals-bias-and-variance/bias-and-variance/diagrams.ipynb) from the lists of this chapter; it is a schematic, and the sizes of the boxes are illustrative, not counts. The green boxes are what the book proves, the dashed red box is the piece that is missing, and the two lists below it are what the chapter names as open or only measured.*
 
 ## Three open questions about the theorem itself
 
@@ -34,8 +34,8 @@ it does not explain what a network gains by learning its features.
    chosen weights whose reach halves with every layer. For random
    weights, how the reach depends on width, depth and the scale of the
    weights is not known here. This is all that is left of the
-   "parameters" claim of chapter 1.
-2. **Does training find the shift?** Chapter 4 proved that a small move
+   "parameters" claim of chapter 2.
+2. **Does training find the shift?** Chapter 5 proved that a small move
    of each input makes the fit exact. Whether gradient descent finds
    that move is open.
 3. **What survives a moving kernel?** Each note in the repository says,
@@ -87,7 +87,7 @@ open an issue on the repository.
 The notebook counts the five labels in each chapter two ways, per line and with one regular expression over all the text, and checks that the totals agree. The totals over chapters 1 to 46 are 7 proved, 54 measured, 24 argued, 53 open and 68 recalled. The check can catch a bug in one of the two counting methods. It cannot catch a wrong idea of what to count, or a label used loosely in the text, because both methods read the same files for the same string.
 
 ```
-jupyter nbconvert --to notebook --execute --inplace book/what-is-not-here/what-is-not-here/ch47_what_is_not_here.ipynb
+jupyter nbconvert --to notebook --execute --inplace book/what-is-not-here/what-is-not-here/what_is_not_here.ipynb
 ```
 
-Previous: [2. How to read a proof here](../../reading-the-proofs/reading-a-proof/README.md) · Next: [Glossary](../../front-and-back-matter/glossary/README.md)
+Previous: [How to read a proof here](../../reading-the-proofs/reading-a-proof/README.md) · Next: [Glossary](../../front-and-back-matter/glossary/README.md)

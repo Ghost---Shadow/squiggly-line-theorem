@@ -1,10 +1,10 @@
-# 58. A state instead of a context
+# A state instead of a context
 
 **In the repository:**
 [`LongContextState.lean`](../keeping-what-was-computed/LongContextState.lean),
 note [`long-context-state.md`](../long-context-state/README.md),
 notebook [`long_context.ipynb`](../positions-that-carry-over/long_context.ipynb).
-**You need:** chapters 3, 28 and 31 (slope, and the memory cell), chapter 54
+**You need:** chapters 4, 28 and 31 (slope, and the memory cell), chapter 54
 for relative positions, and chapters 55 and 56 for the reach and the cache.
 
 This is the fifth chapter on long context. The chapters before it keep the
@@ -285,7 +285,7 @@ counting of contexts against summaries applies to the state.
 
 ## How this meets the squiggly line
 
-It uses slope (chapter 3) and the way slopes multiply through layers (chapter
+It uses slope (chapter 4) and the way slopes multiply through layers (chapter
 28). The slope of the memory cell in its own earlier value is the forget gate
 (`cell_slope_is_the_forget_gate`, chapter 31), and over `step_count` steps
 the slopes multiply: the product of the gates is how much of a difference
@@ -293,7 +293,7 @@ survives. Remembering is a lower bound on that product, so the proof is the
 slope idea turned round. A gate that forgets a little at each step has a small
 slope through time. The reach is the other end: an output that does not
 change when an input is changed has slope 0 in that input. Nothing here
-concerns the other two claims of chapter 6, closer to every label and no
+concerns the other two claims of chapter 1, closer to every label and no
 better in expected loss.
 
 ## Run it yourself
@@ -392,4 +392,4 @@ least `exp(-1 / 200)` = 0.99501. By
 `the_shortfall_of_the_root_gate_is_between_two_log_bounds` the shortfall is
 between `1 / 201` = 0.004975 and `1 / 200` = 0.005. (It is 0.0049875.)
 
-Previous: [57. Putting less in](../putting-less-in/README.md) · Next: [59. The prompt: saying it again, and working in steps](../the-prompt/README.md)
+Previous: [Putting less in](../putting-less-in/README.md) · Next: [The prompt: saying it again, and working in steps](../the-prompt/README.md)

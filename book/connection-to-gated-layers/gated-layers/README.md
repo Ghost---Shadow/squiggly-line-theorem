@@ -1,4 +1,4 @@
-# 53. Gated layers: SwiGLU, products and squiggles
+# Gated layers: SwiGLU, products and squiggles
 
 **In the repository:**
 [`SwiGLU.lean`](SwiGLU.lean),
@@ -6,7 +6,7 @@
 notes [`README.md`](README.md) and
 [`README.md`](README.md),
 notebook [`swiglu_trade.ipynb`](swiglu_trade.ipynb).
-**You need:** chapters 3, 28, 32 and 49.
+**You need:** chapters 4, 28, 32 and 49.
 
 The usual layer of a network reads its input once per unit and bends the
 result. A **gated layer** reads the input twice per unit and multiplies the two
@@ -195,7 +195,7 @@ theorem product_is_no_steeper_than_twice_the_box_size_on_a_box
 *Read aloud:* on the points whose two entries both have size at most
 `box_size`, the product has slope limit `2 × box_size`.
 
-`LipschitzOnWith` is the slope limit of chapter 3, held only on a set. For one
+`LipschitzOnWith` is the slope limit of chapter 4, held only on a set. For one
 factor the limit is `box_size` itself
 (`product_slope_in_one_factor_is_at_most_the_box_size`), and it is reached
 (`product_slope_in_one_factor_can_reach_the_box_size`). For both factors the change
@@ -209,7 +209,7 @@ is no steeper than its weights, on every input
 across layers, so a gated layer can make that product larger where its input is
 large. Whether a trained network does is **open**.
 
-To use the sandwich of chapter 3 the slope has to hold everywhere, so the input
+To use the sandwich of chapter 4 the slope has to hold everywhere, so the input
 is first clipped to the box (`CLIP_TO_BOX`, `clipped_swiglu_layer_is_no_steeper_than_its_box_times_its_weights`).
 `sandwich_for_the_relu_layer_and_the_clipped_swiglu_layer` puts both layers
 into the sandwich, and `swiglu_bound_is_smaller_exactly_below_the_turning_size`
@@ -391,12 +391,12 @@ squiggles there. The reported advantage of SwiGLU over ReLU at equal parameters
 
 ## How this meets the squiggly line
 
-It uses slope and the sandwich (chapters 3 and 28) and the crossing counts of
+It uses slope and the sandwich (chapters 4 and 28) and the crossing counts of
 folds (chapters 8, 32 and 49). The slope of a layer is a product of the slopes of
 its parts, and a gated unit has parts whose slope depends on the input size.
-Squiggles are the crossings that the theorem of chapter 6 asks of a model that
+Squiggles are the crossings that the theorem of chapter 1 asks of a model that
 passes close to wavy data. Nothing here concerns the other two claims of
-chapter 6, closer to every label and no better in expected loss.
+chapter 1, closer to every label and no better in expected loss.
 
 ## Run it yourself
 
@@ -538,4 +538,4 @@ bilinear layer makes at most 2, however many units, by
 - [@ramachandran2017searching]
 - [@yarotsky2017error]
 
-Previous: [52. Heat: smoothing as a way to be less steep](../../connection-to-heat-and-smoothing/heat/README.md) · Next: [12. Layers as polarizers](../../connection-to-exotic-hardware-light-and-rubber/polarizers/README.md)
+Previous: [Heat: smoothing as a way to be less steep](../../connection-to-heat-and-smoothing/heat/README.md) · Next: [Layers as polarizers](../../connection-to-exotic-hardware-light-and-rubber/polarizers/README.md)

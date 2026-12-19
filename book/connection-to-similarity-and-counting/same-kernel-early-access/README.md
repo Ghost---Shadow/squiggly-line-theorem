@@ -1,4 +1,4 @@
-# Same kernel, same predictions
+# Same kernel, same predictions (early access)
 
 **Proofs:** [`Kernel.lean`](../../connection-to-the-wind-tunnel/fourier-and-relu-bridge/Kernel.lean), [`SameKernel.lean`](../same-kernel/SameKernel.lean).
 

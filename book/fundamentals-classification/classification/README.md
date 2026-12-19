@@ -1,4 +1,4 @@
-# 25. Classification
+# Classification
 
 **In the repository:**
 [`CrossEntropy.lean`](../../fundamentals-the-perceptron-xor-and-no-free-lunch/perceptron/CrossEntropy.lean),
@@ -47,7 +47,7 @@ in place of 1. The best score is the one whose sigmoid is 0.9, which is
 ![Diagram of the example, a schematic drawn by a script from the chapter's numbers: scores 2, 0 and 0 give shares 0.787, 0.107 and 0.107; against the label (1, 0, 0) the push on the scores is minus 0.213, plus 0.107 and plus 0.107; and for two classes the loss for the label yes falls for ever (0.693, 0.127, 0.018 at scores 0, 2, 4) while the loss for the label 0.9 has its lowest point at ln 9, about 2.2.](../../fundamentals-the-perceptron-xor-and-no-free-lunch/the-perceptron/diagram-push-on-a-score.png)
 
 *Diagram of the example above, drawn from its numbers by
-`book/fundamentals-the-perceptron-xor-and-no-free-lunch/the-perceptron/diagrams_ch25_to_32.ipynb`; it is a schematic, not a measurement. Look at the third panel: the push on each score is the orange bar minus the grey one, so the first score goes up and the other two go down. In the fourth panel the blue curve has no lowest point and the purple one has.*
+`book/fundamentals-the-perceptron-xor-and-no-free-lunch/the-perceptron/diagrams.ipynb`; it is a schematic, not a measurement. Look at the third panel: the push on each score is the orange bar minus the grey one, so the first score goes up and the other two go down. In the fourth panel the blue curve has no lowest point and the purple one has.*
 
 ## The statement
 
@@ -178,7 +178,7 @@ a squigglier line, and the habits above are what hold it back.
 
 ## Run it yourself
 
-[`ch25_classification.ipynb`](ch25_classification.ipynb) uses small exact models: softmax scores on
+[`classification.ipynb`](classification.ipynb) uses small exact models: softmax scores on
 2 to 6 classes, and a model linear in its weights (12 examples, 30 weights, a sigmoid on each output). It makes 16
 checks that could fail and passed: 10 are checks of the theorem and 6 are controls. Six more are printed as "by
 construction, cannot fail" and are not counted: the worked example's shares, the one-step kernel identity (matrix
@@ -222,7 +222,7 @@ not evidence. The checks are measurements, not proofs.
 The final direction of the weights (the widest margin) and the speed under cross-entropy are not checked.
 
 ```bash
-jupyter nbconvert --to notebook --execute --inplace book/fundamentals-classification/classification/ch25_classification.ipynb
+jupyter nbconvert --to notebook --execute --inplace book/fundamentals-classification/classification/classification.ipynb
 ```
 
 ## What is not shown
@@ -257,4 +257,4 @@ which is `ln 4`, about 1.39. It is finite, by `soft_label_has_a_finite_best_scor
 - [@guo2017calibration]
 - [@soudry2018implicit]
 
-Previous: [26. The perceptron, XOR and no free lunch](../../fundamentals-the-perceptron-xor-and-no-free-lunch/the-perceptron/README.md) · Next: [32. Depth against width](../../fundamentals-depth-against-width/depth-against-width/README.md)
+Previous: [The perceptron, XOR and no free lunch](../../fundamentals-the-perceptron-xor-and-no-free-lunch/the-perceptron/README.md) · Next: [Depth against width](../../fundamentals-depth-against-width/depth-against-width/README.md)

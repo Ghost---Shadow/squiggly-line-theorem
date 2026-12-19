@@ -1,4 +1,4 @@
-# 44. Benign overfitting
+# Benign overfitting
 
 **In the repository:**
 [`BenignOverfitting.lean`](../../fundamentals-bias-and-variance/bias-variance/BenignOverfitting.lean),
@@ -63,7 +63,7 @@ moved.
 
 ![Diagram of the example, a schematic drawn by a notebook from the chapter's numbers: bars of the signal term (2, 1.935, 1.5) and the noise term (100, 9.09, 0.990) at junk strength 0, 0.1 and 1 on a log axis, with the caps 10 and 1 marked; and the signal lost (0.065 and 0.5) beside the allowed loss (0.067 and 0.667).](../../fundamentals-bias-and-variance/bias-and-variance/diagram-junk-shrinks-the-noise.png)
 
-*Diagram of the table above, drawn from its numbers by the notebook [`diagrams_ch41_to_49.ipynb`](../../fundamentals-bias-and-variance/bias-and-variance/diagrams_ch41_to_49.ipynb); it is a schematic, not a measurement. Look at the orange bars: they fall from 100 to 9.09 to 0.990, each under its red cap, while the blue bars barely change.*
+*Diagram of the table above, drawn from its numbers by the notebook [`diagrams.ipynb`](../../fundamentals-bias-and-variance/bias-and-variance/diagrams.ipynb); it is a schematic, not a measurement. Look at the orange bars: they fall from 100 to 9.09 to 0.990, each under its red cap, while the blue bars barely change.*
 
 ## The statement
 
@@ -123,7 +123,7 @@ theorem noise_damage_at_a_new_input_is_at_most_its_cap
 term is at most the size of the test row times the size of the noise,
 divided by `junk_strength`.
 
-`‖ ... ‖` is the length of a vector, as in chapter 4. The overlap is at
+`‖ ... ‖` is the length of a vector, as in chapter 5. The overlap is at
 most the product of the two lengths. In the example, take that product to
 be 1, so the cap is `1 / junk_strength`. The assumption
 `noise_strength_nonneg` is what lets the cap ignore how weak the noise
@@ -148,7 +148,7 @@ across, which is the test row. That gives the two terms.
 **The cap.** Dividing by `noise_strength + junk_strength` is dividing by
 something at least as big as `junk_strength`. That can only shrink the
 number. The overlap itself is at most the size of the test row times the
-size of the noise, by the Cauchy–Schwarz inequality you met in chapter 3.
+size of the noise, by the Cauchy–Schwarz inequality you met in chapter 4.
 
 **The signal.** The difference between `overlap / signal_strength` and
 `overlap / (signal_strength + junk_strength)` is the first term times
@@ -181,7 +181,7 @@ of features add.
 
 ## Run it yourself
 
-[`ch44_benign_overfitting.ipynb`](ch44_benign_overfitting.ipynb)
+[`benign_overfitting.ipynb`](benign_overfitting.ipynb)
 uses two models that are linear in their weights. The first has explicit
 features: real ones, and 200 junk ones built so that the junk kernel is
 exactly `junk_strength` times the identity. The second is a kernel model on
@@ -247,7 +247,7 @@ control above is the one where it was exceeded.
 Run it with
 
 ```bash
-jupyter nbconvert --to notebook --execute --inplace book/connection-to-generalisation-and-robustness/benign-overfitting/ch44_benign_overfitting.ipynb
+jupyter nbconvert --to notebook --execute --inplace book/connection-to-generalisation-and-robustness/benign-overfitting/benign_overfitting.ipynb
 ```
 
 It prints 21 `[PASS]` lines, the same on every run.
@@ -289,4 +289,4 @@ signal for this result to protect it.
 - [@zhang2017rethinking]
 - [@bartlett2020benign]
 
-Previous: [19. The largest step](../../connection-to-how-training-works/the-largest-step/README.md) · Next: [45. Pruning and forgetting](../pruning-and-forgetting/README.md)
+Previous: [The largest step](../../connection-to-how-training-works/the-largest-step/README.md) · Next: [Pruning and forgetting](../pruning-and-forgetting/README.md)

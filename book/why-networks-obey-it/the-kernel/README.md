@@ -1,4 +1,4 @@
-# 10. The kernel
+# The kernel
 
 **In the repository:**
 [`Kernel.lean`](../../connection-to-the-wind-tunnel/fourier-and-relu-bridge/Kernel.lean),
@@ -77,7 +77,7 @@ first. Weak ones wait.
 ![Diagram of the one factor per step, a schematic drawn by a script from the chapter's numbers: on the left the factor 1 minus learning rate times strength against strength, with the points for strength 5 (factor 0.5) and strength 0.05 (factor 0.995) and the limit at learning rate times strength 2; on the right the error left against steps for those two directions.](../../connection-to-the-shape-of-a-network/the-lift/diagram-one-factor-per-step.png)
 
 *Diagram of the numbers above (learning rate 0.1), drawn from them by
-`book/connection-to-the-shape-of-a-network/the-lift/diagrams_ch09_to_16.ipynb`; it is a schematic, not a measurement. On the left, look at where the two
+`book/connection-to-the-shape-of-a-network/the-lift/diagrams.ipynb`; it is a schematic, not a measurement. On the left, look at where the two
 points sit on the line: the factor is the whole story. On the right, look at
 the two curves: half the error is gone after 1 step for strength 5, and after
 about 140 steps for strength 0.05.*
@@ -128,7 +128,7 @@ in [chapter 61](../../connection-to-double-descent/double-descent/README.md).
 
 ## Run it yourself
 
-[`ch10_the_kernel.ipynb`](../../connection-to-double-descent/double-descent/ch10_the_kernel.ipynb) uses a model that is linear in its
+[`the_kernel.ipynb`](../../connection-to-double-descent/double-descent/the_kernel.ipynb) uses a model that is linear in its
 weights: fixed Fourier features, with the kernel `features @ features.T`. Each experiment checks one claim.
 
 - **One step.** Against PyTorch's own gradient step, the error after one step
@@ -166,7 +166,7 @@ every linear model.
 Run it with:
 
 ```bash
-jupyter nbconvert --to notebook --execute --inplace book/connection-to-double-descent/double-descent/ch10_the_kernel.ipynb
+jupyter nbconvert --to notebook --execute --inplace book/connection-to-double-descent/double-descent/the_kernel.ipynb
 ```
 
 ## What is not shown
@@ -191,4 +191,4 @@ jupyter nbconvert --to notebook --execute --inplace book/connection-to-double-de
 grows by half each step and flips sign. (2) `3 / √0.0001`, which is 300.
 (3) No.
 
-Previous: [9. Travel](../travel/README.md) · Next: [2. How to read a proof here](../../reading-the-proofs/reading-a-proof/README.md)
+Previous: [Travel](../travel/README.md) · Next: [How to read a proof here](../../reading-the-proofs/reading-a-proof/README.md)

@@ -1,4 +1,4 @@
-# 20. Weight decay and early stopping
+# Weight decay and early stopping
 
 **In the repository:**
 [`WeightDecay.lean`](../../connection-to-double-descent/double-descent-as-the-travel-peak/WeightDecay.lean),
@@ -69,7 +69,7 @@ share left is `0.995 ^ 10`, about 0.951. The bound is `1 / 1.05`, about
 
 ![Diagram of the example of this chapter, a schematic drawn by a script from the chapter's numbers. Left: the pull of the data, 2 times (10 minus 2 times weight), falling, and the pull of the penalty, 1 times weight, rising, crossing at weight 4 where both are 4. Top right: the two equal and opposite arrows at weight 4. Bottom right: bars of the share of the error left by weight decay and by early stopping for strengths 5 and 0.05.](../../fundamentals-the-shortest-trip/the-shortest-trip/diagram-decay-tug.png)
 
-*Diagram of the example above, drawn from its numbers by `book/fundamentals-the-shortest-trip/the-shortest-trip/diagrams_ch17_to_24.ipynb`; it is a schematic, not a measurement. On the left, look at the black dot where the two lines cross: the weight stops there because the pulls are equal. On the bottom right, look at the strong pattern, where both habits leave little, and the weak pattern, where both leave almost everything.*
+*Diagram of the example above, drawn from its numbers by `book/fundamentals-the-shortest-trip/the-shortest-trip/diagrams.ipynb`; it is a schematic, not a measurement. On the left, look at the black dot where the two lines cross: the weight stops there because the pulls are equal. On the bottom right, look at the strong pattern, where both habits leave little, and the weak pattern, where both leave almost everything.*
 
 ## The statement
 
@@ -280,7 +280,7 @@ refuses the long trips and takes the short ones.
 
 ## Run it yourself
 
-[`ch20_weight_decay_and_early_stopping.ipynb`](ch20_weight_decay_and_early_stopping.ipynb) runs
+[`weight_decay_and_early_stopping.ipynb`](weight_decay_and_early_stopping.ipynb) runs
 gradient descent on a model linear in its weights, and solves the weight-decay fit directly. These are measurements, not
 proofs. The chapter's example comes out as stated: with `decay_strength = 1` the weight rests at 4 and 0.2 of the error is
 left, and each step multiplies the distance to the rest by 0.5. Without decay the weight goes to 5 and the factor is 0.6.
@@ -311,7 +311,7 @@ the test error fell to the end, so there was nothing to stop for.
 ![Train error and test error against gradient descent steps on noisy labels, with the stopping step marked, beside the same run on noise-free labels where the test error keeps falling](stop-on-noise.png)
 
 ```bash
-jupyter nbconvert --to notebook --execute --inplace book/fundamentals-weight-decay-and-early-stopping/weight-decay-and-early-stopping/ch20_weight_decay_and_early_stopping.ipynb
+jupyter nbconvert --to notebook --execute --inplace book/fundamentals-weight-decay-and-early-stopping/weight-decay-and-early-stopping/weight_decay_and_early_stopping.ipynb
 ```
 
 ## What is not shown
@@ -340,4 +340,4 @@ most `1 / (1 + 20 × 0.5) = 1 / 11`. The matching decay is
 `matching_penalty_gives_the_same_share` says. (3) By `weight_decay_is_spare_parameters` the shift is
 `6 / (2 + 1) = 2` and `6 / (2 + 4) = 1`.
 
-Previous: [43. Bias and variance](../../fundamentals-bias-and-variance/bias-and-variance/README.md) · Next: [21. Dropout, noise and other regularisers](../../fundamentals-dropout-noise-and-other-regularisers/dropout-and-noise/README.md)
+Previous: [Bias and variance](../../fundamentals-bias-and-variance/bias-and-variance/README.md) · Next: [Dropout, noise and other regularisers](../../fundamentals-dropout-noise-and-other-regularisers/dropout-and-noise/README.md)

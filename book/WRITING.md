@@ -50,11 +50,15 @@ Follow this template. Keep the section titles, except where a different
 title says the same thing better.
 
 ```
-# N. Title
+# Title
 
 **In the repository:**
 [`File.lean`](File.lean) and the notebook [`name.ipynb`](name.ipynb), in the folder of this page.
 **You need:** chapters ... (the earlier chapters this one leans on)
+
+> **Why it matters.** ...
+>
+> **Where it fits.** ...
 
 ## The idea
 ## An example you can do by hand
@@ -67,6 +71,21 @@ title says the same thing better.
 
 Previous: [..](..) · Next: [..](..)
 ```
+
+**The box after "You need".** Every page of the reading order opens with the two lines of the box,
+`**Why it matters.**` and `**Where it fits.**`, set as a blockquote (added 19 Dec 2026, because a reader
+lost the thread between chapters). Write them for a reader who has just finished the page before.
+
+- *Why it matters* is one or two sentences, in the terms of the book's story, not of the page: what the
+  reader can do, see or no longer believe after the page. It names no Lean theorem and no symbol.
+  "This chapter shows the proof of X" is not a reason; "without it, Y could not be said" is.
+- *Where it fits* is one or two sentences: which of the three claims of the conjecture the page is about
+  (Geometry, Parameters or Learning, chapter 2), or which tool of the map it is, and which page comes
+  before and after in the argument. A page that is a tool or an aside says so.
+- Do not repeat the first paragraph of "The idea". If the box and the paragraph say the same thing,
+  keep the box and shorten the paragraph.
+
+`python scripts/check_big_picture.py` lists the pages of the reading order that have no box.
 
 - **The idea.** Start from something the reader has met: a habit of
   people who train models, or a well-known puzzle. Say in plain words
@@ -226,7 +245,7 @@ says "diagram" or "schematic" and which says it is drawn from the chapter's
 numbers or by a script, in its alt text or the caption below it). A missing
 diagram is a problem (since 2 Dec 2026, when every chapter had one); for a
 draft, `python book/tools/check_book.py --allow-missing-diagrams` makes it a
-warning with a summary line `N chapters without a diagram`. The preface is exempt; chapter 2 needs only the Lean reference and the
+warning with a summary line `N chapters without a diagram`. The preface is exempt; chapter 3 needs only the Lean reference and the
 diagram. The docstring of the script gives the exact test.
 
 ## Your report

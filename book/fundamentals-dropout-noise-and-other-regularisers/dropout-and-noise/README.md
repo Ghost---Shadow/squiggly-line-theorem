@@ -1,4 +1,4 @@
-# 21. Dropout, noise and other regularisers
+# Dropout, noise and other regularisers
 
 **In the repository:**
 [`Dropout.lean`](Dropout.lean),
@@ -49,7 +49,7 @@ variance is `(1/10) / (9/10) = 1/9`, and the penalty is `10 / 9`.
 
 ![Diagram of the example of this chapter, a schematic drawn by a script from the chapter's numbers. Five stacked bars for the answer made of the share 3 of feature 1 and the share 1 of feature 2, each times its mask: no dropout gives 4, and the four mask outcomes 0 and 0, 0 and 2, 2 and 0, 2 and 2 give answers 0, 2, 6 and 8 with squared errors 16, 4, 4 and 16, which average to 10.](../../fundamentals-the-shortest-trip/the-shortest-trip/diagram-dropout-masks.png)
 
-*Diagram of the example above, drawn from its numbers by `book/fundamentals-the-shortest-trip/the-shortest-trip/diagrams_ch17_to_24.ipynb`; it is a schematic, not a measurement. Look at the dashed line at the label 4: the plain answer sits on it, and the four random masks land off it by 4, 2, 2 and 4, whose squares average to the penalty 10.*
+*Diagram of the example above, drawn from its numbers by `book/fundamentals-the-shortest-trip/the-shortest-trip/diagrams.ipynb`; it is a schematic, not a measurement. Look at the dashed line at the label 4: the plain answer sits on it, and the four random masks land off it by 4, 2, 2 and 4, whose squares average to the penalty 10.*
 
 Noise on the input works the same way. Take the line `2 × input` at
 input 1 with label 2, and add noise of `+0.5` or `−0.5` with equal
@@ -131,7 +131,7 @@ the average squared error.
 ![Average squared error against mask variance (left) and input-noise spread (right): the exact averages (points), the plain loss (grey), and the plain loss plus the penalty from the formula (green); the points lie on the green line](penalty-on-average.png)
 
 The slope of the line `slope × input` is `slope`, so this is a charge on
-slope, the currency of chapter 3.
+slope, the currency of chapter 4.
 
 ```lean
 /-- **Lasso sets a weak direction to exactly zero.** If the target is no larger
@@ -197,7 +197,7 @@ are not learned. The note also reads other habits as charges.
 ## How this meets the squiggly line
 
 Every item above is a limit on slope or on travel. Noise and adversarial
-nudges charge slope directly: chapter 3 says a model buys nearness with
+nudges charge slope directly: chapter 4 says a model buys nearness with
 slope, and these charges make slope cost something. Dropout keeps the
 weights small, and a model linear in its weights is no steeper than the
 size of its weights times the stretch of its lift (chapter 11). That
@@ -205,7 +205,7 @@ last step is **argued** in the note, not proved here.
 
 ## Run it yourself
 
-[`ch21_dropout_and_noise.ipynb`](ch21_dropout_and_noise.ipynb)
+[`dropout_and_noise.ipynb`](dropout_and_noise.ipynb)
 checks these on models linear in their weights, listing every dropout mask
 so that each average is exact (the table values are exact, not measured). Of its
 printed lines, 27 are checks that could fail and passed, and 5 are printed as "by
@@ -248,7 +248,7 @@ trained one by 0.001 (relative) and gives the same numbers.
 The error against the true `sin(x)` is 1.949 without dropout and 0.497
 with it. These are evidence from one seed, not proofs. Mixup and
 distillation are not tested. Command:
-`jupyter nbconvert --to notebook --execute --inplace book/fundamentals-dropout-noise-and-other-regularisers/dropout-and-noise/ch21_dropout_and_noise.ipynb`.
+`jupyter nbconvert --to notebook --execute --inplace book/fundamentals-dropout-noise-and-other-regularisers/dropout-and-noise/dropout_and_noise.ipynb`.
 
 ## What is not shown
 
@@ -282,4 +282,4 @@ gives `0.8 / (1 + 1) = 0.4`, by `weight_decay_only_shrinks`.
 
 - [@wager2013dropout]
 
-Previous: [20. Weight decay and early stopping](../../fundamentals-weight-decay-and-early-stopping/weight-decay-and-early-stopping/README.md) · Next: [22. Batches, small steps and budgets](../../fundamentals-batches-small-steps-and-budgets/batches-steps-and-budgets/README.md)
+Previous: [Weight decay and early stopping](../../fundamentals-weight-decay-and-early-stopping/weight-decay-and-early-stopping/README.md) · Next: [Batches, small steps and budgets](../../fundamentals-batches-small-steps-and-budgets/batches-steps-and-budgets/README.md)

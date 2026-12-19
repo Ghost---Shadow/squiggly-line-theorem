@@ -1,9 +1,9 @@
-# 27. Two players: the GAN game
+# Two players: the GAN game
 
 **In the repository:**
 [`GanGame.lean`](GanGame.lean),
 note [`gan-game.md`](../gan-game/README.md).
-**You need:** chapters 3, 4 and 13.
+**You need:** chapters 4, 5 and 13.
 
 ## The idea
 
@@ -49,7 +49,7 @@ measure.
 ![Diagram of the example, a schematic drawn by a script from the chapter's numbers: the loop of maker, made sample, real sample, critic and score; the critic's best prediction at one input (3 real and 1 made gives 0.75, 2 and 2 give 0.5, no made data gives 1 that no score reaches); and the two steps of the spiral from (1, 0) to (1, 0.1) to (0.99, 0.2) with squared distance 1, 1.01 and 1.0201.](../../fundamentals-the-perceptron-xor-and-no-free-lunch/the-perceptron/diagram-two-player-loop.png)
 
 *Diagram of the example above, drawn from its numbers by
-`book/fundamentals-the-perceptron-xor-and-no-free-lunch/the-perceptron/diagrams_ch25_to_32.ipynb`; it is a schematic, not a measurement. Look at the right panel: both players walk downhill by their own measure, yet the squared distance from rest goes 1, 1.01, 1.0201, a factor of 1.01 each step.*
+`book/fundamentals-the-perceptron-xor-and-no-free-lunch/the-perceptron/diagrams.ipynb`; it is a schematic, not a measurement. Look at the right panel: both players walk downhill by their own measure, yet the squared distance from rest goes 1, 1.01, 1.0201, a factor of 1.01 each step.*
 
 ## The statement
 
@@ -145,13 +145,13 @@ maker nothing to learn from (**recalled**: Arjovsky and Bottou 2017 [@arjovsky20
 Then the gap it reports between a real sample and a made one is at most
 their distance (`critic_of_slope_one_reports_at_most_the_distance`), and a distance field is such a
 critic (`distance_field_slope_is_at_most_one`). This is the slope sandwich of
-chapter 3 at work: a critic of slope one can report a distance and no
+chapter 4 at work: a critic of slope one can report a distance and no
 more.
 
 ## How this meets the squiggly line
 
 Through **slope** and through **travel**. The theorem says nearness is
-bought with slope (chapter 3). The original critic, on data it can
+bought with slope (chapter 4). The original critic, on data it can
 separate, has a loss that never stops asking for slope, because there is
 no finite best score. The Wasserstein critic is the same critic with its
 slope capped at one.
@@ -163,7 +163,7 @@ chapter 13. A game is not a descent.
 
 ## Run it yourself
 
-The notebook [`ch27_two_players.ipynb`](ch27_two_players.ipynb) uses the one-input critic loss and the payoff `x × y`, in float64. The first three items below evaluate the chapter's formulas on a grid and are **from the formula**, not measured: they check the algebra and the hand numbers, not a trained critic. The spiral is the **exact iteration of the rule**, not a sampled model, and the alternating steps are a run of a different rule. An experiment is evidence, not a proof; the proofs are in `GanGame.lean`. 9 checks could fail and passed (printed as `[PASS]`). 7 more are printed as "by construction, cannot fail" and are not counted: the soft-label rearrangement, "no grid score beats the share's score", the prediction at the grid edge, the closed form `(1 + learning_rate²)ⁿ` over 300 steps, the same over 200 random starts, "every step grows", and the chapter's check-yourself numbers.
+The notebook [`two_players.ipynb`](two_players.ipynb) uses the one-input critic loss and the payoff `x × y`, in float64. The first three items below evaluate the chapter's formulas on a grid and are **from the formula**, not measured: they check the algebra and the hand numbers, not a trained critic. The spiral is the **exact iteration of the rule**, not a sampled model, and the alternating steps are a run of a different rule. An experiment is evidence, not a proof; the proofs are in `GanGame.lean`. 9 checks could fail and passed (printed as `[PASS]`). 7 more are printed as "by construction, cannot fail" and are not counted: the soft-label rearrangement, "no grid score beats the share's score", the prediction at the grid edge, the closed form `(1 + learning_rate²)ⁿ` over 300 steps, the same over 200 random starts, "every step grows", and the chapter's check-yourself numbers.
 
 - **Soft label (from the formula, by construction).** Over 200 random weight pairs and scores, the loss equals the total weight times the cross-entropy with the real share, to a relative gap of 1.9e-15. The right side is a rearrangement of the left, so this is not evidence.
 - **Best critic (from the formula).** On a score grid of step 0.001, the best prediction for weights (3, 1) is 0.7501, for (1, 3) is 0.2499, and for (2, 2) it is 0.5000 at score zero. These and the 200 random pairs are checks that could fail. Over the 200 random pairs the largest gap from the real share is 1.2e-4. The grid step in score is 1e-3, and the gap in prediction is about `p(1 − p)` times half a step, at most 1.25e-4. "No grid score beats the share's score" is by construction (the share's score is the true minimum) and is not counted.
@@ -172,7 +172,7 @@ The notebook [`ch27_two_players.ipynb`](ch27_two_players.ipynb) uses the one-inp
 - **Control: alternating steps (a run of a different rule, reported, not tested)** (not covered by the theorem). From `(1, 0)` at rate 0.1 the squared distance stays between 0.9524 and 1.0526 over 300 steps, against 19.79 for simultaneous steps, so it is bounded and oscillating, not growing. The test bound on this control (10 percent of 19.79) was set after a first result missed 1 percent, so the notebook now reports the numbers and does not test them. Two more learning rates (0.05 and 0.3) and two more seeded starts were tried, nine cases in all. The squared distance divided by its starting value stayed between 0.7474 and 1.2483 over 300 steps in every case, against simultaneous factors of 2.12, 19.79 and 1.7e11. For all nine cases tried, the factor `1 + learning_rate²` does not hold under alternating steps; this supports the chapter's "Fixes" bullet for this game only, and is not a proof.
 
 ```bash
-jupyter nbconvert --to notebook --execute --inplace book/connection-to-regularisation-losses-and-games/two-players/ch27_two_players.ipynb
+jupyter nbconvert --to notebook --execute --inplace book/connection-to-regularisation-losses-and-games/two-players/two_players.ipynb
 ```
 
 ## What is not shown
@@ -211,4 +211,4 @@ loss, so the loss keeps asking for a steeper critic.
 - [@goodfellow2014generative]
 - [@arjovsky2017principled]
 
-Previous: [24. Symmetry: flat minima and normalisation](../symmetry/README.md) · Next: [39. Hard choices and temperature](../../connection-to-similarity-and-counting/hard-choices-and-temperature/README.md)
+Previous: [Symmetry: flat minima and normalisation](../symmetry/README.md) · Next: [Hard choices and temperature](../../connection-to-similarity-and-counting/hard-choices-and-temperature/README.md)

@@ -1,4 +1,4 @@
-# 54. Positions that carry over
+# Positions that carry over
 
 **In the repository:**
 [`LongContextBounds.lean`](LongContextBounds.lean),
@@ -6,11 +6,11 @@
 notes [`long-context-bounds.md`](../long-context-bounds/README.md) and
 [`long-context-positions.md`](../long-context-positions/README.md),
 notebook [`long_context.ipynb`](long_context.ipynb).
-**You need:** chapters 3, 7, 11 and 36.
+**You need:** chapters 4, 7, 11 and 36.
 
 A model is trained on contexts up to some length and then used on longer ones.
 The tokens are the same kind of thing, but the positions and the gaps between
-them are new inputs, and chapter 4 says what a model does on a new input: only
+them are new inputs, and chapter 5 says what a model does on a new input: only
 its slope limit is certain. This chapter takes three habits of people who
 extend context and asks what is proved about each. The proved results are
 small and exact, and the section "What is not shown" is part of the result.
@@ -219,7 +219,7 @@ positions. For the price,
 `code_slope` has, once stretched, slope limit `stretch × code_slope`, and
 `telling_neighbours_apart_takes_more_slope_after_stretching` turns that into a
 **lower bound** on the slope of any reader that must tell two positions apart.
-The "reader" is any function of the code with a slope limit (chapter 3).
+The "reader" is any function of the code with a slope limit (chapter 4).
 
 **A common misunderstanding.** "After the stretch the model has seen every gap,
 so it is as good on the long context as on the short." The statement says that no
@@ -257,7 +257,7 @@ The other side is `fast_clock_shows_every_phase_inside_the_trained_range`: if
 however far, is the phase at some trained position.
 `stretched_clock_shows_only_phases_seen_in_training` says that after the stretch
 no clock, fast or slow, shows a new phase. `fast_clock_covers_its_band_within_the_trained_length`
-is the coverage form, with the threshold `π` (chapter 6, `COVERS_WITHIN`).
+is the coverage form, with the threshold `π` (chapter 1, `COVERS_WITHIN`).
 In the example a quarter turn per step is the frequency `π / 2`, and `π / 2 × 4`
 = `2 × π`: fast. An eighth of a turn is `π / 4`, with `π / 4 × 4` = `π` below
 `2 × π` and `π / 4 × 8` = `2 × π`: slow, and the hypotheses hold exactly.
@@ -317,12 +317,12 @@ number is 1.
 ## How this meets the squiggly line
 
 The stretch is the squeeze of chapter 7 applied to positions: sideways, so that
-the slope limit is multiplied (chapter 3), here as `stretch × code_slope`. The price
+the slope limit is multiplied (chapter 4), here as `stretch × code_slope`. The price
 is the one chapter 7's squeeze already had, a steeper reader. The clocks are the lift
 of chapter 11, and a slow clock is a low frequency, the kind of wave that a squeezed
-sine becomes. The shift theorem is about new inputs (chapter 4): it removes one kind of
+sine becomes. The shift theorem is about new inputs (chapter 5): it removes one kind of
 newness, the place, and leaves the other, the gap. The head is an average (chapter 36).
-Nothing here concerns the other two claims of chapter 6, closer to every label and no
+Nothing here concerns the other two claims of chapter 1, closer to every label and no
 better in expected loss.
 
 ## Run it yourself
@@ -441,4 +441,4 @@ shows none, by `stretched_clock_shows_only_phases_seen_in_training`.
 - [@chen2023positional]
 - [@peng2023yarn]
 
-Previous: [36. Attention](../../fundamentals-attention/attention/README.md) · Next: [55. Attending to less: long context, part 2](../attending-to-less/README.md)
+Previous: [Attention](../../fundamentals-attention/attention/README.md) · Next: [Attending to less: long context, part 2](../attending-to-less/README.md)

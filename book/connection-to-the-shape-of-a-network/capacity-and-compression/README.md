@@ -1,4 +1,4 @@
-# 34. Capacity and compression
+# Capacity and compression
 
 **In the repository:**
 [`Capacity.lean`](../kernel-trick/Capacity.lean),
@@ -49,7 +49,7 @@ would share a place and one of them would be wrong.
 
 ![Diagram of the two counts of the example, a schematic drawn by a script from the chapter's numbers. Left: bars of 512, 1024 and 2048 labellings of 9, 10 and 11 inputs against the 1024 settings of 10-bit weights. Right: 6 birds, three orange and three blue, in 6, 4, 3 and 2 places over four layers, never going up and never below the 2 colours; the layers are illustrative round numbers.](../../fundamentals-convolution/convolution/diagram-counting-bits-and-places.png)
 
-*Diagram of the counts above, drawn from their numbers by `book/fundamentals-convolution/convolution/diagrams_ch33_to_40.ipynb`; it is a schematic, not a measurement. Look at the dashed line on the left: 11 inputs need 2048 settings and 10 bits give 1024. On the right, birds of different colours never share a place, and once two birds share a place they stay together, so the count of places only falls. The text gives the walls (at most 6, at least 2); the layers drawn between them are an illustration.*
+*Diagram of the counts above, drawn from their numbers by `book/fundamentals-convolution/convolution/diagrams.ipynb`; it is a schematic, not a measurement. Look at the dashed line on the left: 11 inputs need 2048 settings and 10 bits give 1024. On the right, birds of different colours never share a place, and once two birds share a place they stay together, so the count of places only falls. The text gives the walls (at most 6, at least 2); the layers drawn between them are an illustration.*
 
 ## The statement
 
@@ -194,7 +194,7 @@ a real network to the lower wall is disputed (**recalled**: Saxe et al.
 ## How this meets the squiggly line
 
 A squiggly curve passes near every point, and it is tempting to read that
-as "it can fit anything". The counts say otherwise. Nearness (chapter 4)
+as "it can fit anything". The counts say otherwise. Nearness (chapter 5)
 is about where the curve goes. Fitting chosen labels at chosen inputs is
 about how many free numbers the curve has. The tent curve of chapter 8
 comes within `1 / 2 ^ fold_count` of every point and has only a few
@@ -203,7 +203,7 @@ and neither of them is storage.
 
 ## Run it yourself
 
-[`ch34_capacity_and_compression.ipynb`](ch34_capacity_and_compression.ipynb)
+[`capacity_and_compression.ipynb`](capacity_and_compression.ipynb)
 checks six counts with models small enough to enumerate. For a model linear
 in its weights (cosines and sines of fixed frequencies), the share of 40
 random label sets fitted exactly was 1 for every data count up to the weight
@@ -236,7 +236,7 @@ measurements, not proofs: they check small cases, not the theorems. Run it
 with
 
 ```
-jupyter nbconvert --to notebook --execute --inplace book/connection-to-the-shape-of-a-network/capacity-and-compression/ch34_capacity_and_compression.ipynb
+jupyter nbconvert --to notebook --execute --inplace book/connection-to-the-shape-of-a-network/capacity-and-compression/capacity_and_compression.ipynb
 ```
 
 ## What is not shown
@@ -276,4 +276,4 @@ fall as the layers go on.
 - [@tishby2015deep]
 - [@bartlett2019nearly]
 
-Previous: [29. The distance field](../the-distance-field/README.md) · Next: [35. The landscape: connected fits and collapsed classes](../the-landscape/README.md)
+Previous: [The distance field](../the-distance-field/README.md) · Next: [The landscape: connected fits and collapsed classes](../the-landscape/README.md)

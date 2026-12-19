@@ -1,4 +1,4 @@
-# 32. Depth against width
+# Depth against width
 
 **In the repository:**
 [`DepthSeparation.lean`](../../connection-to-the-wind-tunnel/folds/DepthSeparation.lean),
@@ -6,7 +6,7 @@
 [`KolmogorovArnold.lean`](KolmogorovArnold.lean),
 notes [`README.md`](README.md) and
 [`README.md`](README.md).
-**You need:** chapters 3, 7 and 8.
+**You need:** chapters 4, 7 and 8.
 
 ## The idea
 
@@ -53,7 +53,7 @@ chapter has `2 × piece_count` units and is within
 ![Diagram of the example, a schematic drawn by a script from the chapter's numbers: one, two and three stacked tent layers make 1, 2 and 4 peaks from 2, 4 and 6 neurons, with the values 0, 1, 0, 1, 0, 1, 0, 1, 0 on the nine grid points; a network with one hidden layer needs at least 4 units for the three layers and 512 for ten, against 6 and 20 neurons; and the price of a slope of 2 at tolerance 0.1 is 40 pieces and 80 units.](../../fundamentals-the-perceptron-xor-and-no-free-lunch/the-perceptron/diagram-deep-narrow-vs-wide.png)
 
 *Diagram of the example above, drawn from its numbers by
-`book/fundamentals-the-perceptron-xor-and-no-free-lunch/the-perceptron/diagrams_ch25_to_32.ipynb`; it is a schematic, not a measurement. Look at the bottom panel: the red line, the units a wide and shallow network needs, doubles with every tent layer, and the blue line, the neurons of the deep stack, only grows by two.*
+`book/fundamentals-the-perceptron-xor-and-no-free-lunch/the-perceptron/diagrams.ipynb`; it is a schematic, not a measurement. Look at the bottom panel: the red line, the units a wide and shallow network needs, doubles with every tent layer, and the blue line, the neurons of the deep stack, only grows by two.*
 
 ## The statement
 
@@ -168,7 +168,7 @@ with the wrong slope limit 3, lies above the bound.
 
 That the universal approximation theorem is true and is not the comfort it
 sounds like. The proof here is for one input, and it gives the size: the
-number of units goes as `slope_limit / tolerance`. This is chapter 3
+number of units goes as `slope_limit / tolerance`. This is chapter 4
 again. A squigglier target is a steeper one, and a steeper one costs
 units in proportion.
 
@@ -184,7 +184,7 @@ everywhere in this chapter.
 
 ## How this meets the squiggly line
 
-Through **slope** (chapter 3) and **folds** (chapter 8). A fold is how a
+Through **slope** (chapter 4) and **folds** (chapter 8). A fold is how a
 layer buys a turn. Squiggliness is what parameters buy, and this chapter
 says how the price depends on where they are put: in width, one turn per
 unit; in depth, double the turns per layer. By the theorem of chapter 7 a
@@ -192,7 +192,7 @@ squigglier line starts closer to the data.
 
 ## Run it yourself
 
-[`ch32_depth_against_width.ipynb`](ch32_depth_against_width.ipynb)
+[`depth_against_width.ipynb`](depth_against_width.ipynb)
 checks the claims on stacked tent layers and one-hidden-layer ReLU networks.
 Numbers are **measured** where a network was sampled or fitted, and **from the formula** where the chapter's
 formula or construction was evaluated. An experiment is evidence, not a proof.
@@ -231,7 +231,7 @@ formula or construction was evaluated. An experiment is evidence, not a proof.
 To run it:
 
 ```bash
-jupyter nbconvert --to notebook --execute --inplace book/fundamentals-depth-against-width/depth-against-width/ch32_depth_against_width.ipynb
+jupyter nbconvert --to notebook --execute --inplace book/fundamentals-depth-against-width/depth-against-width/depth_against_width.ipynb
 ```
 
 ## What is not shown
@@ -272,4 +272,4 @@ means `2 × 60 = 120` units. (3) At most `2 × (1 + 2 + 3) / 100 = 0.12`, by
 
 - [@telgarsky2016benefits]
 
-Previous: [25. Classification](../../fundamentals-classification/classification/README.md) · Next: [30. Signals through depth](../../fundamentals-signals-through-depth/signals-through-depth/README.md)
+Previous: [Classification](../../fundamentals-classification/classification/README.md) · Next: [Signals through depth](../../fundamentals-signals-through-depth/signals-through-depth/README.md)

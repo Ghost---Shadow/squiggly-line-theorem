@@ -1,9 +1,9 @@
-# 33. Convolution
+# Convolution
 
 **In the repository:**
 [`Convolution.lean`](Convolution.lean),
 note [`README.md`](../convolution-stride-and-upsampling/README.md).
-**You need:** chapters 3, 7 and 14.
+**You need:** chapters 4, 7 and 14.
 
 ## The idea
 
@@ -40,7 +40,7 @@ the bound is reached.
 
 ![Diagram of a width-3 kernel 1, −2, 1 sliding along two signals of length 5, a schematic drawn by a script from the chapter's numbers: signal A is all 5s and signal B is 5.1, 4.9, 5.1, 4.9, 5.1. At position 0 the outputs are 0 and 0.4, as in the example; positions 1 and 2 continue the same pattern for illustration and give gaps of 0.4 each, equal to the bound 4 × 0.1.](diagram-kernel-sliding.png)
 
-*Diagram of the example above, drawn from its numbers by `book/fundamentals-convolution/convolution/diagrams_ch33_to_40.ipynb`; it is a schematic, not a measurement. The first block is the check of the text; the other two positions use the same kernel on the same pattern (an illustration, not in the text). Look at the three coloured weights: they are the same at every position, and the gap between the two outputs is 0.4 each time, the summed sizes 4 times the input gap 0.1.*
+*Diagram of the example above, drawn from its numbers by `book/fundamentals-convolution/convolution/diagrams.ipynb`; it is a schematic, not a measurement. The first block is the check of the text; the other two positions use the same kernel on the same pattern (an illustration, not in the text). Look at the three coloured weights: they are the same at every position, and the gap between the two outputs is 0.4 each time, the summed sizes 4 times the input gap 0.1.*
 
 **Locality.** The output at one position depends on the three inputs
 under the kernel. Stack two such layers: the second output reads three
@@ -179,8 +179,8 @@ doubles the slope of what later layers see, and with it the frequency.
 
 ## How this meets the squiggly line
 
-Through **slope** (chapter 3) and through the general theorem of
-**nearness** (chapter 4 and chapter 7). A convolution layer's slope is
+Through **slope** (chapter 4) and through the general theorem of
+**nearness** (chapter 5 and chapter 7). A convolution layer's slope is
 set by a few kernel weights, and it makes squiggle locally. A stride is a
 squeeze in the exact sense of chapter 7: closer, steeper by the same
 factor, and no better in loss. This is the first of the three answers of
@@ -188,7 +188,7 @@ chapter 14: stacking multiplies slope.
 
 ## Run it yourself
 
-The notebook [`ch33_convolution.ipynb`](ch33_convolution.ipynb)
+The notebook [`convolution.ipynb`](convolution.ipynb)
 uses a one-dimensional convolution layer on random seeded signals, and a sine
 for stride. It has 8 checks that could fail, all passing, and 3 lines that are
 not counted: two identities printed as "by construction, cannot fail" and one
@@ -234,7 +234,7 @@ experiment is evidence, not a proof.
   construction, cannot fail): they are not evidence.
 
 Run it with
-`jupyter nbconvert --to notebook --execute --inplace book/fundamentals-convolution/convolution/ch33_convolution.ipynb`.
+`jupyter nbconvert --to notebook --execute --inplace book/fundamentals-convolution/convolution/convolution.ipynb`.
 
 ## What is not shown
 
@@ -262,4 +262,4 @@ Run it with
 by `stride_doubles_the_slope`. A second stride is applied to the strided
 model, which has slope at most 3, so it gives `2 × 3 = 6`.
 
-Previous: [31. Skips and normalisation](../../fundamentals-skips-and-normalisation/skips-and-normalisation/README.md) · Next: [36. Attention](../../fundamentals-attention/attention/README.md)
+Previous: [Skips and normalisation](../../fundamentals-skips-and-normalisation/skips-and-normalisation/README.md) · Next: [Attention](../../fundamentals-attention/attention/README.md)

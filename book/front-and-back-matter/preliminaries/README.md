@@ -515,9 +515,9 @@ against the sources.
 
 ## Where to go next
 
-- [Chapter 4, nearness](../../the-squiggly-line-theorem/nearness/README.md): nearest distance and reach, with the proofs.
+- [Chapter 5, nearness](../../the-squiggly-line-theorem/nearness/README.md): nearest distance and reach, with the proofs.
 - [Chapter 9](../../why-networks-obey-it/travel/README.md) and [chapter 10, the kernel](../../why-networks-obey-it/the-kernel/README.md): travel and the kernel.
 - [Double descent](../../connection-to-double-descent/double-descent-as-the-travel-peak/README.md): all of the second half at work.
 - The [glossary](../glossary/README.md): every Lean name of the book, with the file it is defined in.
 
-Previous: [Preface](../preface/README.md) · Next: [1. Two distances](../../the-squiggly-line-theorem/two-distances/README.md)
+Previous: [Preface](../preface/README.md) · Next: [The theorem for sines](../../the-squiggly-line-theorem/the-sine/README.md)

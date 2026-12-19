@@ -1,10 +1,10 @@
-# 48. The waves of the primes
+# The waves of the primes
 
 **In the repository:**
 [`PrimeWaves.lean`](PrimeWaves.lean),
 note [`riemann-hypothesis.md`](../riemann-hypothesis/README.md),
 notebook [`prime_clocks.ipynb`](prime_clocks.ipynb).
-**You need:** chapters 3, 4 and 6.
+**You need:** chapters 1, 4 and 5.
 
 This chapter looks for a connection between the squiggly line and the
 Riemann zeta function, a famous function from number theory. Nothing in it
@@ -22,7 +22,7 @@ against a source.
 
 ## The idea
 
-You have met sums of waves. Chapter 6 proved the squiggly line theorem for
+You have met sums of waves. Chapter 1 proved the squiggly line theorem for
 one wave: the squigglier the wave, the closer it passes to the data, and
 the steeper it must be. This chapter has a sum of two waves, and the
 frequencies are not chosen at random or learned. They come from prime
@@ -56,9 +56,9 @@ Four words, used from here on:
 - A curve **covers** a band **within a reach** if, near every input and
   for every label of the band, there is an input at most the reach away
   where the curve has exactly that label. This is `COVERS_WITHIN` from
-  chapter 4.
+  chapter 5.
 - A **warp** moves each input to another input. Nothing else is asked of
-  it: it need not be smooth or even continuous. Chapter 4 has the warp
+  it: it need not be smooth or even continuous. Chapter 5 has the warp
   theorem.
 
 The result of the chapter, in one sentence for two different primes:
@@ -110,7 +110,7 @@ height near 16,457.)
 
 ![Diagram of the example, a schematic drawn by a notebook from the chapter's numbers: the wave cos t + cos 2t over one period never going below minus 9/8, so the labels from minus 2 to minus 9/8 are never reached; and the wave cos(t log 2) + cos(t log 3) near height 16,457 dipping to minus 1.999998, inside that region.](../../fundamentals-bias-and-variance/bias-and-variance/diagram-two-clocks.png)
 
-*Diagram of the two examples above, drawn from their numbers by the notebook [`diagrams_ch41_to_49.ipynb`](../../fundamentals-bias-and-variance/bias-and-variance/diagrams_ch41_to_49.ipynb); it is a schematic, not a measurement of anything new. The shaded band is the set of labels the first wave never reaches. Look at the red dot in the right panel: the prime waves go down into the band.*
+*Diagram of the two examples above, drawn from their numbers by the notebook [`diagrams.ipynb`](../../fundamentals-bias-and-variance/bias-and-variance/diagrams.ipynb); it is a schematic, not a measurement of anything new. The shaded band is the set of labels the first wave never reaches. Look at the red dot in the right panel: the prime waves go down into the band.*
 
 ## The statement
 
@@ -338,8 +338,8 @@ clocks of the first statement. It shares no route to a proof.
 
 ## How this meets the squiggly line
 
-It uses nearness and slope, from chapters 3 and 4, and the squiggly line
-theorem for one wave, from chapter 6.
+It uses nearness and slope, from chapters 4 and 5, and the squiggly line
+theorem for one wave, from chapter 1.
 
 **The slope limit.** `two_prime_wave_slope_is_at_most_amplitudes_times_frequencies`
 says that the sum of the two waves has slope at most
@@ -518,4 +518,4 @@ the zeros of the zeta function. (5) Between 9.9 and 33.0 times longer,
 about ten to thirty times, measured for 2 to 5 primes and one tolerance.
 It says nothing about the zeta function itself.
 
-Previous: [38. Mixing: graphs, noise schedules and guidance](../../connection-to-ensembles-and-diffusion/mixing/README.md) · Next: [49. Parity is a zigzag](../parity-is-a-zigzag/README.md)
+Previous: [Mixing: graphs, noise schedules and guidance](../../connection-to-ensembles-and-diffusion/mixing/README.md) · Next: [Parity is a zigzag](../parity-is-a-zigzag/README.md)

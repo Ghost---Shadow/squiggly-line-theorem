@@ -1,10 +1,14 @@
-# 2. How to read a proof here
+# How to read a proof here
 
 **In the repository:**
 [`STYLE.md`](../../notes/lean/STYLE.md),
 [`Vocabulary.lean`](Vocabulary.lean),
 [`Style.lean`](Style.lean).
-**You need:** chapter 1.
+**You need:** chapter 2.
+
+> **Why it matters.** Every claim in the book is a Lean statement. If you can read one, you can see what is actually claimed instead of trusting the prose around it.
+>
+> **Where it fits.** A tool chapter with no new idea. Read it once, with chapter 4 open beside it.
 
 A Lean theorem has two halves. The **statement** says what is true. The
 **proof** convinces the checker. To know what the repository claims, you
@@ -13,7 +17,7 @@ short Python scripts.
 
 ## A whole theorem, read line by line
 
-This is the first theorem of chapter 3, copied from
+This is the first theorem of chapter 4, copied from
 [`Sandwich.lean`](../../the-squiggly-line-theorem/slope/Sandwich.lean).
 
 ```lean
@@ -40,7 +44,7 @@ theorem nearest_distance_is_at_most_vertical_distance
 
 ![Diagram of how to read the theorem above, a schematic. Two grey banners at the top hold the plain-words statement and the theorem name. Two blue boxes on the left are the givens, a model and a data point. Two orange boxes in the middle are the lets, the nearest distance and the vertical error, each fed by both givens. A green box on the right is the claim, the nearest distance is at most the vertical error, fed by the two lets. A grey bar at the bottom is the proof.](../../the-squiggly-line-theorem/two-distances/diagram-reading-a-theorem.png)
 
-*Diagram of the theorem above, drawn by `book/the-squiggly-line-theorem/two-distances/diagrams_ch01_to_08.ipynb`
+*Diagram of the theorem above, drawn by `book/the-squiggly-line-theorem/two-distances/diagrams.ipynb`
 from the lines of the Lean file; it is a schematic. Follow the arrows from left
 to right: the givens feed the two `let` names, and the two names feed the
 claim. The proof, at the bottom, is the part you can skip.*
@@ -97,7 +101,7 @@ exact. Unlike a Python `float`, it has no rounding.
 
 ## The Lipschitz line
 
-The statement below, and chapter 3, use `LipschitzWith slope_limit model`
+The statement below, and chapter 4, use `LipschitzWith slope_limit model`
 and the line `{Inputs : Type*} [PseudoMetricSpace Inputs]`. Here is what
 they say.
 
@@ -170,4 +174,4 @@ at one input; it says `count + 1` at another. (2) The output change of
 one is at most the largest change the slope allows, which is the slope
 limit times the distance between the two inputs. (3) At least 10.
 
-Previous: [10. The kernel](../../why-networks-obey-it/the-kernel/README.md) · Next: [47. What is not here](../../what-is-not-here/what-is-not-here/README.md)
+Previous: [The kernel](../../why-networks-obey-it/the-kernel/README.md) · Next: [What is not here](../../what-is-not-here/what-is-not-here/README.md)

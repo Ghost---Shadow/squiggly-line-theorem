@@ -2,7 +2,7 @@
 
 **In the repository:** the plan is in
 [the proposal of 8 Dec 2026](../../proposals/proposal-20261208.md), "A loss that measures
-travel". The blindness of the ordinary loss is [chapter 5](../../the-squiggly-line-theorem/the-blind-loss/README.md); the
+travel". The blindness of the ordinary loss is [chapter 6](../../the-squiggly-line-theorem/the-blind-loss/README.md); the
 travel is [chapter 9](../../why-networks-obey-it/travel/README.md) and the kernel is
 [chapter 10](../../why-networks-obey-it/the-kernel/README.md). The Lean file for this page is
 [`TravelLoss.lean`](TravelLoss.lean).
@@ -24,7 +24,7 @@ start) might be true.
 
 ## Where claim 3 fails today
 
-Chapter 5 proves claim 3 false for every loss that reads one input at a time: squared error,
+Chapter 6 proves claim 3 false for every loss that reads one input at a time: squared error,
 absolute error, any sum of one term per training point. Such a loss sees the vertical error at
 each training point and nothing else.
 
@@ -60,7 +60,7 @@ only at the start: the loss is always the rest of the trip, squared.
 
 Two models can have the same output at the training point and the same label, and different
 travel losses (`travel_loss_does_not_read_one_input_at_a_time`). So the travel loss is not a
-function of the outputs and the labels, which every loss of chapter 5 is.
+function of the outputs and the labels, which every loss of chapter 6 is.
 
 *The example in the Lean file, by hand.* One training point, label 1, both models start at
 output 0. Model one has one feature of size 1: it must move its weight by 1, and its travel loss

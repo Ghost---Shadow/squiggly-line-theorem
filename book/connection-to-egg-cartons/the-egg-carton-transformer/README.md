@@ -1,7 +1,7 @@
-# 60. The egg carton transformer
+# The egg carton transformer
 
 **Proofs:** [`EggCartonTransformer.lean`](../the-egg-carton/EggCartonTransformer.lean), [`FrequencyDomainHead.lean`](FrequencyDomainHead.lean).
-**Experiments:** [`egg_carton_transformer.ipynb`](../the-egg-carton/egg_carton_transformer.ipynb), diagrams in [`diagrams_ch60_egg_carton_transformer.ipynb`](diagrams_ch60_egg_carton_transformer.ipynb).
+**Experiments:** [`egg_carton_transformer.ipynb`](../the-egg-carton/egg_carton_transformer.ipynb), diagrams in [`diagrams_egg_carton_transformer.ipynb`](diagrams_egg_carton_transformer.ipynb).
 **In the repository:** what follows from it, [`thinned-keys.md`](../../connection-to-transformers/thinned-keys/README.md); the other model, [`position-score-transformer.md`](../../connection-to-transformers/position-score-transformer/README.md).
 
 > The **egg carton transformer** stores the position part of a head as waves: for each
@@ -19,7 +19,7 @@ the theorems about the score, one at a time: the statement in plain words and in
 Lean, the idea of the proof, and a picture. Section 9 is what was measured, and Section 10 what is not shown. Read a theorem's plain words first and its Lean statement only if you
 want the exact hypotheses.
 
-**Prerequisites.** **You need:** chapters 6 (the sine), 36 (the softmax), 50 (the egg
+**Prerequisites.** **You need:** chapters 1 (the sine), 36 (the softmax), 50 (the egg
 carton) and 54 (rotary positions).
 
 **Markers.** Each statement is marked. **Proved**: checked by Lean in the file above.
@@ -37,7 +37,7 @@ not really a table. It is a smooth surface over two real numbers, and the table 
 surface read at the whole numbers.
 
 This is the third step of a ladder. One input and a sum of waves is the squiggly line of
-chapter 6. Two inputs and a sum of wave-times-wave is the egg carton of chapter 50. An
+chapter 1. Two inputs and a sum of wave-times-wave is the egg carton of chapter 50. An
 attention head is where a transformer multiplies two inputs, a query and a key, so that is
 where the egg carton sits.
 
@@ -119,7 +119,7 @@ class SinusoidalHead(nn.Module):               # the score as a surface, positio
 ## 4. Stored as waves: Q, K and V in the frequency domain
 
 This is the main difference from a normal transformer, and it is the author's reading
-(8 Dec 2026). The squiggly line of chapter 6 is not stored as points. It is stored as a
+(8 Dec 2026). The squiggly line of chapter 1 is not stored as points. It is stored as a
 list of **frequency, amplitude, phase**, and a point is worked out when it is asked for.
 The egg carton of chapter 50 is stored the same way. So is the head of this chapter.
 
@@ -517,7 +517,7 @@ terms with tied phases (`rotary_score_is_two_egg_carton_terms_with_tied_phases`)
 
 ![Diagram, a schematic drawn by a notebook from the formulas, not a measurement: two heatmaps over the position of the query and the position of the key. Left, a sinusoidal score with a few channels, bumps and dips like an egg carton. Right, a rotary score, ridges along the diagonal.](../the-egg-carton/egg-carton-transformer-diagram-score-surfaces.png)
 
-> **Key takeaway.** A rotary head is the one-input squiggly line of chapter 6, with the gap as its input.
+> **Key takeaway.** A rotary head is the one-input squiggly line of chapter 1, with the gap as its input.
 
 ## 8. What the egg carton theorems then say about a head
 
@@ -540,13 +540,13 @@ time cannot tell the squeezed head from the plain one.
 
 **Proposition 6 (rotary; proved, `rotary_score_covers_its_band_within_a_quarter_wave`).**
 The rotary score is a random-phase sine of the gap, so all three parts hold through
-chapter 6, with no condition on a dominant channel. It reaches every value of its band
+chapter 1, with no condition on a dominant channel. It reaches every value of its band
 within a quarter of a wave, half the distance an egg carton term needs, because moving
 the query forward and the key back changes the gap twice as fast.
 
 ### How this meets the squiggly line
 
-Slope and nearness (chapters 3 and 4), for a surface (chapter 50). The head is the egg
+Slope and nearness (chapters 4 and 5), for a surface (chapter 50). The head is the egg
 carton with its two inputs named: the position of the query and the position of the key.
 
 ### Which parts survive tied phases
@@ -651,4 +651,4 @@ smooth in the query's position but exist only at the keys.
 - [@leethorp2021fnet]
 - [@su2021roformer]
 
-Previous: [50. The egg carton](../the-egg-carton/README.md) · Next: [8. Folds](../../connection-to-the-wind-tunnel/folds/README.md)
+Previous: [The egg carton](../the-egg-carton/README.md) · Next: [Folds](../../connection-to-the-wind-tunnel/folds/README.md)

@@ -1,15 +1,19 @@
-# 6. The theorem for sines
+# The theorem for sines
 
 **In the repository:**
 [`SquigglyLineTheorem.lean`](SquigglyLineTheorem.lean),
 [`RandomPhase.lean`](RandomPhase.lean),
 [`SineCloser.lean`](SineCloser.lean),
 [`Verdict.lean`](Verdict.lean).
-**You need:** chapters 3, 4 and 5.
+**You need:** nothing. The details are in the chapters after this one, and you can skip them.
+
+> **Why it matters.** This is the main result of the book, for the simplest curves there are. Turn the squiggliness of a sine up and the curve gets closer to its data, steeper by the same factor, and no better in loss at the start. That settles two of the three claims of the squiggly line conjecture, and it shows why the third one fails.
+>
+> **Where it fits.** The first chapter, and the only one you must read. Everything else in Part I is a detail of this page: chapter 2 draws the two distances and states the conjecture, chapter 4 proves the slope bound, chapter 5 the reach, chapter 6 the blind loss, and chapter 7 shows that sines are not special. Take our word for the claims, and follow a link when you want to see why.
 
 ## The idea
 
-Now put the three results together on one family of curves:
+Take one family of curves:
 
 ```
 curve(input) = amplitude × sin(frequency × input + phase)
@@ -19,77 +23,119 @@ The `frequency` is the squiggliness dial. The `phase` is drawn at random,
 which makes the curve a random model. The data's labels lie in the band
 the sine sweeps, from `−amplitude` to `amplitude`.
 
-Turn the dial up and four things are true.
+A data point can be close to a curve in two ways. The **vertical error** is
+the distance straight up or down to the curve, and it is what the loss
+measures. The **nearest distance** is the distance to the nearest point of
+the curve in any direction, and it is what the eye sees
+([chapter 2](../two-distances/README.md) draws both).
 
-1. **The distance is squeezed between two bounds.** Chapter 4 gives the
-   top: a sine passes every height of its band within half a wave, so the
-   nearest distance is at most `PI / frequency`. Chapter 3 gives the
-   bottom: the steepest slope of this sine is `amplitude × frequency`, so
-   the nearest distance is at least
-   `vertical_error / √(1 + (amplitude × frequency)²)`.
-2. **The average distance goes to zero.** It is at most `PI / frequency`.
-3. **The average loss is the same at every frequency.** Chapter 5: a
-   random phase makes the output at any one input have the same
-   distribution, whatever the frequency.
-4. **A small shift fits any target.** Chapter 4 again: moving each input
-   by at most `PI / frequency` makes the sine equal any target in the
-   band.
+Turn the dial up and four things are true. The chapter that proves each one is in
+brackets, and none of them is needed to follow this page.
+
+1. **The distance is squeezed between two bounds.** A sine passes every
+   height of its band within half a wave, so the nearest distance is at
+   most `PI / frequency` ([chapter 5](../nearness/README.md)). The
+   steepest slope of this sine is `amplitude × frequency`, so the nearest
+   distance is at least `vertical_error / √(1 + (amplitude × frequency)²)`
+   ([chapter 4](../slope/README.md)).
+2. **The average nearest distance goes to zero.** The nearest distance is the one to the nearest point of the curve, in any direction, not the vertical error. Averaged over the data and the random phase it is at most `PI / frequency`.
+3. **The average loss is the same at every frequency.** A random phase
+   makes the output at any one input have the same distribution, whatever
+   the frequency ([chapter 6](../the-blind-loss/README.md)).
+4. **A small shift fits any target.** Moving each input by at most
+   `PI / frequency` makes the sine equal any target in the band
+   ([chapter 5](../nearness/README.md)).
 
 That is the squiggly line theorem for sines. Closer, steeper, no better
 at the start, and the closeness is a distance to move.
 
 ## The statement
 
-The theorem is one statement with four named claims. Here is the first,
-as it stands in the file. The other three are written the same way.
+The theorem is one statement with four claims. They are the claims of the
+theorem, not the three claims of the conjecture in chapter 2 (Geometry,
+Parameters, Learning). The table says which is which.
+
+| Claim of the theorem | What it says | Claim of the conjecture |
+|---|---|---|
+| 1, the distance is squeezed | the nearest distance is between two bounds that both depend on the frequency | Geometry |
+| 2, the nearest distance vanishes | on average over the data and the random phase, the nearest distance (not the vertical error) goes to zero as the frequency grows | Geometry |
+| 3, the loss is flat | the average loss is the same at every frequency | Learning: this is why it fails |
+| 4, the warp fits any target | a shift of each input by at most `PI / frequency` makes the sine equal any target in its band | none: it is what the nearness does buy, chapter 5 |
+
+The Parameters claim is not in this theorem. Here the frequency is a dial,
+not a count of parameters, and Part II asks how parameters turn that dial.
+
+Each claim is a named statement in
+[`SquigglyLineTheorem.lean`](SquigglyLineTheorem.lean), written out in full, with a lemma that proves it,
+and the theorem is the four lemmas side by side. Here they are, each with a
+diagram of what it says.
+
+### Claim 1: the distance is squeezed between two bounds
+
+![Left: a sine, a black data point, an orange line straight down to the curve (the vertical error), a blue line to the nearest point of the curve (the nearest distance), and a green window of half a wave, PI over frequency, on each side of the point. Right: a number line with the nearest distance as a blue dot between a green lower bound, the vertical error divided by the stretch, and a green upper bound, PI over frequency.](claim-1-squeeze.png)
+
+*Diagram of claim 1, drawn by `sine_theorem.ipynb`, with amplitude 1, frequency 3 and one data point chosen to be readable.
+Left: the window of half a wave on each side of the point holds every height of the band, so the nearest point is inside it. Right:
+the slope sets the lower bound, and the window sets the upper bound.*
 
 ```lean
-    -- Claim 1: the distance is squeezed between two bounds.
-    let claim_1_distance_is_squeezed : Prop :=
-      HOLDS_FOR_EVERY_SINE amplitude fun frequency phase =>
-        ∀ data_point : DataPoint ℝ,
-          let curve            := DRAW_SINE_CURVE amplitude frequency phase
-          let vertical_error   := GET_VERTICAL_ERROR curve data_point    -- orange line in the graph: what training sees
-          let nearest_distance := GET_NEAREST_DISTANCE curve data_point  -- blue line in the graph: what the eye sees
-          let slope_bound      := √(1 + (amplitude * frequency) ^ 2)     -- Pythagoras: 1 across, amplitude * frequency up (steepest slope)
-          let lower_bound      := vertical_error / slope_bound           -- a curve no steeper than that cannot pass any closer
-          let upper_bound      := PI / frequency                         -- half a wave: within it the sine passes every height
-          let label_is_in_band :=
-            IS_IN_SINE_BAND amplitude (GET_LABEL data_point)             -- a sine never leaves its band
-          let is_above_lower_bound := lower_bound ≤ nearest_distance
-          let is_below_upper_bound := nearest_distance ≤ upper_bound
-          label_is_in_band →
-            is_above_lower_bound ∧ is_below_upper_bound
+abbrev DISTANCE_IS_SQUEEZED (amplitude : ℝ) : Prop :=
+    HOLDS_FOR_EVERY_SINE amplitude fun frequency phase =>
+      ∀ data_point : DataPoint ℝ,
+        let curve            := DRAW_SINE_CURVE amplitude frequency phase
+        let vertical_error   := GET_VERTICAL_ERROR curve data_point    -- orange line in the graph: what training sees
+        let nearest_distance := GET_NEAREST_DISTANCE curve data_point  -- blue line in the graph: what the eye sees
+        let slope_bound      := √(1 + (amplitude * frequency) ^ 2)     -- Pythagoras: 1 across, amplitude * frequency up (steepest slope)
+        let lower_bound      := vertical_error / slope_bound           -- a curve no steeper than that cannot pass any closer
+        let upper_bound      := PI / frequency                         -- half a wave: within it the sine passes every height
+        let label_is_in_band :=
+          IS_IN_SINE_BAND amplitude (GET_LABEL data_point)             -- a sine never leaves its band
+        let is_above_lower_bound := lower_bound ≤ nearest_distance
+        let is_below_upper_bound := nearest_distance ≤ upper_bound
+        label_is_in_band →
+          is_above_lower_bound ∧ is_below_upper_bound
+
+theorem the_distance_of_a_sine_is_squeezed_between_two_bounds
+    (amplitude : ℝ) :
+    DISTANCE_IS_SQUEEZED amplitude := by
+  intro frequency frequency_pos phase data_point
+  exact nearest_distance_of_sine_is_between_two_bounds amplitude frequency_pos phase
+    data_point
 ```
 
 `HOLDS_FOR_EVERY_SINE amplitude fun frequency phase => ...` reads "for
-every frequency above zero and every phase, the following holds". The
-theorem ends with one line that only combines names:
+every frequency above zero and every phase, the following holds".
+
+### Claim 2: the average nearest distance goes to zero
+
+![Left: four sines of frequency 1, 2, 4 and 8 on the same stretch of input, each with a green bar of length PI over its frequency; the bars shorten. Right: the curve PI over frequency against frequency, falling to zero, with the region below it shaded.](claim-2-vanishes.png)
+
+*Diagram of claim 2, drawn by `sine_theorem.ipynb`. The distance is the nearest distance, not the vertical error, which stays where it is (claim 3 is about the loss that reads it). It is the upper bound of claim 1 alone, so the average nearest distance, which is at most that
+bound and at least zero, goes to zero with it.*
 
 ```lean
-    claim_1_distance_is_squeezed ∧
-    claim_2_distance_vanishes ∧
-    claim_3_loss_is_flat ∧
-    claim_4_warp_fits_any_target := by
+abbrev DISTANCE_VANISHES
+    (amplitude : ℝ)
+    (data_distribution : DataDistribution) : Prop :=
+    GOES_TO_ZERO_AS_INPUT_GROWS fun frequency =>  -- it is at most PI / frequency, by claim 1
+      GET_AVERAGE_DISTANCE amplitude data_distribution frequency
+
+theorem the_average_distance_of_a_sine_goes_to_zero
+    (amplitude : ℝ)
+    {data_distribution : DataDistribution}
+    [IsProbabilityMeasure data_distribution]   -- the probabilities add up to 1
+    (labels_in_band :
+      ARE_LABELS_ALMOST_SURELY_IN_BAND amplitude data_distribution) :
+    DISTANCE_VANISHES amplitude data_distribution :=
+  expected_nearest_distance_of_sine_goes_to_zero amplitude labels_in_band
 ```
 
-Open the file and read the other three claims. With chapter 2 in hand,
-each should read like a short script.
+### Claim 3: the average loss is the same at every frequency
 
-## Why it is true
+This is the claim that decides the conjecture: whatever the frequency, the loss at the start is the same, so a
+squigglier curve has no head start in the loss.
 
-Nothing new is needed. The file's proof is four short blocks, one per
-claim, and each calls a lemma from the earlier chapters.
-
-| Claim | Lemma | From |
-|---|---|---|
-| 1, upper bound | `sine_covers_its_band_within_half_a_wave`: a sine reaches every height within half a wave | chapter 4 |
-| 1, lower bound | `sine_slope_is_at_most_amplitude_times_frequency`: its slope is at most `amplitude × frequency` | chapter 3 |
-| 2 | `expected_nearest_distance_of_sine_goes_to_zero` | claim 1, averaged |
-| 3 | `frequency_does_not_change_the_marginals_of_a_random_phase_sine`: the marginal does not depend on the frequency | chapter 5 |
-| 4 | `sine_fits_any_target_in_its_band_after_a_small_warp` | chapter 4 |
-
-The one step worth a sentence is claim 3. The output at an input is
+The step is this. The output at an input is
 `amplitude × sin(frequency × input + phase)`. The phase is uniform round
 the circle. Adding `frequency × input` to a uniform angle gives a uniform
 angle. So the output has the same distribution at every input and at
@@ -97,16 +143,117 @@ every frequency.
 
 ![Diagram of claim 3, a schematic. Left: a ring of evenly spaced phases round a circle, one marked, with its height as the output. Middle: the same ring after every phase is turned by frequency times input, 4 times 0.5, which is 2; the ring is the same set of positions. Right: histograms of the output amplitude times sin(angle) before and after the turn, which coincide, with their mean square, amplitude squared over 2, equal to 0.5.](../two-distances/diagram-phase-circle.png)
 
-*Diagram of the step above, with amplitude 1, frequency 4 and input 0.5, drawn by
-`book/the-squiggly-line-theorem/two-distances/diagrams_ch01_to_08.ipynb`; it is a schematic, and its 36 dots are evenly spaced phases that stand in for a
+*Diagram of the step, with amplitude 1, frequency 4 and input 0.5, drawn by
+`book/the-squiggly-line-theorem/two-distances/diagrams.ipynb`; it is a schematic, and its 36 dots are evenly spaced phases that stand in for a
 uniform draw. Look at the two circles: the shift turns every phase by the same
 angle, so the ring of phases is the same ring. Look at the right panel: the two histograms of the
 output lie on top of each other.*
 
+```lean
+abbrev LOSS_IS_FLAT
+    (amplitude : ℝ)
+    (loss_fn : RealFunction)
+    (data_distribution : DataDistribution) : Prop :=
+    ∀ frequency other_frequency : ℝ,
+      let loss_here :=
+        GET_AVERAGE_LOSS amplitude loss_fn data_distribution
+          frequency
+      let loss_there :=
+        GET_AVERAGE_LOSS amplitude loss_fn data_distribution
+          other_frequency
+      loss_here = loss_there  -- a new frequency only shifts the phase, and a random phase stays random
+
+theorem the_average_loss_of_a_sine_does_not_change_with_frequency
+    (amplitude : ℝ)
+    {loss_fn : RealFunction}
+    (loss_is_measurable : Measurable loss_fn)  -- so its average exists; every loss in common use passes
+    (data_distribution : DataDistribution) :
+    LOSS_IS_FLAT amplitude loss_fn data_distribution :=
+  fun frequency other_frequency =>
+    equal_marginals_give_equal_expected_loss loss_is_measurable
+      (frequency_does_not_change_the_marginals_of_a_random_phase_sine amplitude frequency other_frequency)
+      data_distribution
+```
+
+### Claim 4: a small shift of the input fits any target in the band
+
+![A sine, a grey dashed target, five black points on the target, and a blue arrow from each to the nearest input where the sine is at the same height; a green bar marks half a wave, which no arrow exceeds.](claim-4-warp.png)
+
+*Diagram of claim 4, drawn by `sine_theorem.ipynb`, with amplitude 1, frequency 3 and an arbitrary target. Each arrow is the shift of one
+input; the sine at the end of the arrow has the target's height at the start of it. Every arrow is shorter than half a wave.*
+
+```lean
+abbrev WARP_FITS_ANY_TARGET (amplitude : ℝ) : Prop :=
+    HOLDS_FOR_EVERY_SINE amplitude fun frequency phase =>
+      ∀ target : RealFunction,
+        let curve     := DRAW_SINE_CURVE amplitude frequency phase
+        let max_shift := PI / frequency  -- the same half wave as in claim 1
+        let target_stays_in_band :=
+          ∀ input, IS_IN_SINE_BAND amplitude (target input)
+        target_stays_in_band → ∃ warp : Warp,  -- each input goes to a nearby one where the sine is at the target's height
+          let moves_each_input_a_little :=
+            ∀ input, dist input (warp input) ≤ max_shift
+          let hits_the_target :=
+            ∀ input, curve (warp input) = target input
+          moves_each_input_a_little ∧ hits_the_target
+
+theorem a_small_warp_fits_any_target_in_the_band
+    (amplitude : ℝ) :
+    WARP_FITS_ANY_TARGET amplitude := by
+  intro frequency frequency_pos phase target
+  exact sine_fits_any_target_in_its_band_after_a_small_warp amplitude frequency_pos phase target
+```
+
+### The theorem
+
+The theorem says that the four claims hold, and its proof is the four lemmas side by side:
+
+```lean
+theorem squiggly_line_theorem
+    -- Given: the height of the sine.
+    (amplitude : ℝ)
+    -- Given: a loss on the residual, such as `r ^ 2` or `|r|`.
+    {loss_fn : RealFunction}
+    (loss_is_measurable : Measurable loss_fn)  -- so its average exists; every loss in common use passes
+    -- Given: the data, as a distribution over `(x, y)` pairs.
+    {data_distribution : DataDistribution}
+    [IsProbabilityMeasure data_distribution]   -- the probabilities add up to 1
+    -- Given: the labels lie in the band the sine sweeps.
+    (labels_in_band :
+      ARE_LABELS_ALMOST_SURELY_IN_BAND amplitude data_distribution) :
+
+    -- The theorem: all four claims hold.
+    DISTANCE_IS_SQUEEZED amplitude ∧
+    DISTANCE_VANISHES amplitude data_distribution ∧
+    LOSS_IS_FLAT amplitude loss_fn data_distribution ∧
+    WARP_FITS_ANY_TARGET amplitude :=
+  -- The four lemmas side by side.
+  ⟨the_distance_of_a_sine_is_squeezed_between_two_bounds amplitude,
+    the_average_distance_of_a_sine_goes_to_zero amplitude labels_in_band,
+    the_average_loss_of_a_sine_does_not_change_with_frequency amplitude loss_is_measurable
+      data_distribution,
+    a_small_warp_fits_any_target_in_the_band amplitude⟩
+```
+
+## Why it is true
+
+This section is for the reader who wants to drill down; skip it otherwise. The file's proof is four
+short lemmas, one per claim, and each calls a lemma proved in the chapter named in the table.
+
+| Claim | Lemma | From |
+|---|---|---|
+| 1, upper bound | `sine_covers_its_band_within_half_a_wave`: a sine reaches every height within half a wave | chapter 5 |
+| 1, lower bound | `sine_slope_is_at_most_amplitude_times_frequency`: its slope is at most `amplitude × frequency` | chapter 4 |
+| 2 | `expected_nearest_distance_of_sine_goes_to_zero` | claim 1, averaged |
+| 3 | `frequency_does_not_change_the_marginals_of_a_random_phase_sine`: the marginal does not depend on the frequency | chapter 6 |
+| 4 | `sine_fits_any_target_in_its_band_after_a_small_warp` | chapter 5 |
+
+Claim 3 is the only step that needs a sentence, and it is explained, with a diagram, under claim 3 above.
+
 ## The verdict on the conjecture
 
 [`Verdict.lean`](Verdict.lean) writes the
-"learning" claim of chapter 1 as a statement and proves it false for this
+"learning" claim of chapter 2 as a statement and proves it false for this
 family (`learning_claim_fails_for_random_phase_sines`). `closer_but_no_better` in
 [`SineCloser.lean`](SineCloser.lean) puts
 the two halves side by side: the nearest distance goes to zero while
@@ -176,7 +323,7 @@ with 4 terms, 155 with 8, 57 with 32 and 19 with 64. The 1-term and 2-term
 runs (medians 186 and 133, and one 2-term run did not reach it in 4000 steps)
 are held back by the target, which has a third frequency that they cannot
 fit. Their best loss is about 0.045, close to the 0.05 threshold, so they
-measure that floor and not the speed of a small model. The slope sandwich of chapter 3
+measure that floor and not the speed of a small model. The slope sandwich of chapter 4
 held at the start, the middle and the end of every run, with the slope
 limit worked out again from the current parameters each time.
 
@@ -188,7 +335,7 @@ fast any real network trains.
 
 ## Run it yourself
 
-[`ch06_sine_theorem.ipynb`](ch06_sine_theorem.ipynb)
+[`sine_theorem.ipynb`](sine_theorem.ipynb)
 checks the four claims and trains the sine model above. Claim 1 held in all 12 settings of amplitude and
 frequency, with 40 points each. Claim 3 held to `1e-15`. In claim 4 the
 shift was never more than `π` over the frequency. The table above is
@@ -209,4 +356,4 @@ measurement of the sine case. The theorem is the proof.
 far outside it, however fast it wiggles. In the experiment this shows up
 as a floor under the distance.
 
-Previous: [5. What the loss cannot see](../the-blind-loss/README.md) · Next: [7. The theorem for any function](../any-function/README.md)
+Previous: [Preliminaries: the words, with pictures](../../front-and-back-matter/preliminaries/README.md) · Next: [Two distances](../two-distances/README.md)

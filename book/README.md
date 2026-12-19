@@ -28,15 +28,15 @@ to it when a word is new.
 
 ### Part I. The squiggly line theorem
 
-Only the meat: the picture, the three claims and the proofs behind them. The Lean primer and the longer notes are in the later parts, so that this part can be read in an afternoon.
+Only the meat: the theorem first, then the picture, the three claims and the proofs behind it. Each page after the first is a detail of the first, and optional. The Lean primer and the longer notes are in the later parts, so that this part can be read in an afternoon.
 
 | Chapter | What you learn |
 |---|---|
+| [The theorem for sines](the-squiggly-line-theorem/the-sine/README.md) | The main result, stated and drawn for one family of curves. The chapters after it hold the proofs, and you can skip them. |
 | [Two distances](the-squiggly-line-theorem/two-distances/README.md) | The picture, the conjecture as three claims, and the two meanings of "close". |
 | [Slope](the-squiggly-line-theorem/slope/README.md) | The slope sandwich: a curve buys nearness with slope and nothing else. |
 | [Nearness](the-squiggly-line-theorem/nearness/README.md) | What "squiggly" means as a number, and the small shift that fits anything. |
 | [What the loss cannot see](the-squiggly-line-theorem/the-blind-loss/README.md) | The loss at the start reads one input at a time, so it is blind to squiggle. |
-| [The theorem for sines](the-squiggly-line-theorem/the-sine/README.md) | The three results put together on one family of curves. |
 | [The theorem for any function](the-squiggly-line-theorem/any-function/README.md) | Nothing was special about the sine: squeeze any function. |
 
 ### Part II. Connection to egg cartons

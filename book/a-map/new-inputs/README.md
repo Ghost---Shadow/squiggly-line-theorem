@@ -1,4 +1,4 @@
-# 16. New inputs
+# New inputs
 
 **In the repository:** the proofs and the notes of the parts that this page maps sit in the folders of the parts named in the contents.
 **You need:** chapters 9 and 10.
@@ -50,15 +50,15 @@ the cap is passed.
 **The dimple.** Picture the real data lying on a thin sheet inside a big
 space. A model can be correct on the whole sheet and still have a small
 dent just off it, where its answer is anything you like. The training
-loss never visits the dent, so by chapter 5 the loss cannot see it. An
+loss never visits the dent, so by chapter 6 the loss cannot see it. An
 adversarial example is a step off the sheet into a dent. This is the
-two distances of chapter 1 again: near in space, and not counted in the
+two distances of chapter 2 again: near in space, and not counted in the
 loss.
 
 ![Diagram of the dimple, a schematic drawn by a script from the chapter's numbers: on the left a data point 0.990 above the model on the sheet, on the right a cross-section through it where a model of slope 8 off the sheet reaches the label after a step of 0.124, with the nearest distance 0.123 and a circle of the lower bound 0.109.](../../connection-to-the-shape-of-a-network/the-lift/diagram-dimple-step.png)
 
 *Diagram of the dimple with slope 8 and vertical error 0.990, drawn from
-those numbers by `book/connection-to-the-shape-of-a-network/the-lift/diagrams_ch09_to_16.ipynb`; it is a schematic, not a
+those numbers by `book/connection-to-the-shape-of-a-network/the-lift/diagrams.ipynb`; it is a schematic, not a
 measurement, and the position of the data point is chosen for the picture.
 Look at the two sizes: the loss sees the long red arrow on the left, while on
 the right the label is only 0.124 away, straight off the sheet.*
@@ -73,10 +73,10 @@ generalisation, and it is not here.
 
 ## Run it yourself
 
-[`ch16_new_inputs.ipynb`](ch16_new_inputs.ipynb) runs one
+[`new_inputs.ipynb`](new_inputs.ipynb) runs one
 experiment for each row of the table, on models that are linear in their
 weights. Run it with
-`jupyter nbconvert --to notebook --execute --inplace book/a-map/new-inputs/ch16_new_inputs.ipynb`.
+`jupyter nbconvert --to notebook --execute --inplace book/a-map/new-inputs/new_inputs.ipynb`.
 It is evidence, not a proof. A number is called **measured** only if it came
 from running a model. Seven checks restate an identity or a definition (listed
 at the end); the notebook prints them as `[by construction, cannot fail]`, and
@@ -146,4 +146,4 @@ The old errors change only through the kernel between the two tasks,
 and that is zero. (3) Not in general. It can fit arbitrary labels on at
 most 50 points.
 
-Previous: [15. Averages](../averages/README.md) · Next: [9. Travel](../../why-networks-obey-it/travel/README.md)
+Previous: [Averages](../averages/README.md) · Next: [Travel](../../why-networks-obey-it/travel/README.md)

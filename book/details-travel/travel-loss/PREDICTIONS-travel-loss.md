@@ -41,12 +41,12 @@ here and are not moved after the run. A prediction that fails is reported as fai
   64`: the travel loss never rises as the band grows (`more_features_never_lengthen_the_trip`;
   the feature sets are nested).
 
-## S1. The ordinary loss does not track the nearest distance (chapter 5)
+## S1. The ordinary loss does not track the nearest distance (chapter 6)
 
 The mean squared error at the start, averaged over the phases, is the same at every `ω`: every
 pair of `ω` differs by less than 3 standard errors of the difference.
 
-## S2. The nearest distance falls with the squeeze (chapter 6)
+## S2. The nearest distance falls with the squeeze (chapter 1)
 
 The mean nearest distance at `ω = 16` is below one quarter of that at `ω = 1`, for both label
 sets. The mean vertical residual does not fall (within 10% at every `ω`).

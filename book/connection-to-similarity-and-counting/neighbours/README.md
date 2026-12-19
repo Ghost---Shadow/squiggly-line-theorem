@@ -1,9 +1,9 @@
-# 40. Neighbours
+# Neighbours
 
 **In the repository:**
 [`Neighbours.lean`](Neighbours.lean),
 note [`README.md`](../nearness-in-use/README.md).
-**You need:** chapters 3, 4, 15 and 37.
+**You need:** chapters 4, 5, 15 and 37.
 
 ## The idea
 
@@ -42,7 +42,7 @@ is `1 + 1 + 1 + 1 = 4`. The cost went 134, 14, 4. It did not rise.
 
 ![Diagram of the nearest-neighbour and k-means examples, a schematic drawn by a script from the chapter's numbers. Top: the truth 2 times input with training inputs 1, 4 and 6 and the query 3, whose nearest neighbour 4 gives the label 8 against the truth 6, an error of 2 equal to slope 2 times distance 1. Below: the points 0, 2, 7 and 9 with centres at 0 and 10, whose cost goes 134, then 14 after each point takes its nearest centre, then 4 after each centre moves to the mean of its points.](../../fundamentals-convolution/convolution/diagram-nearest-and-kmeans.png)
 
-*Diagram of the examples above, drawn from their numbers by `book/fundamentals-convolution/convolution/diagrams_ch33_to_40.ipynb`; it is a schematic, not a measurement. At the top, the red ring (the copied label) is 2 above the orange dot (the truth), exactly slope times distance. Below, the arcs join each point to its centre and shorten at each step: the cost does not rise.*
+*Diagram of the examples above, drawn from their numbers by `book/fundamentals-convolution/convolution/diagrams.ipynb`; it is a schematic, not a measurement. At the top, the red ring (the copied label) is 2 above the orange dot (the truth), exactly slope times distance. Below, the arcs join each point to its centre and shorten at each step: the cost does not rise.*
 
 **Contrastive scores.** Take two vectors of length one in the plane: the
 query `(1, 0)` and the keys `(1, 0)` and `(0, 1)`. The dot products are
@@ -79,7 +79,7 @@ theorem nearest_neighbour_error_is_at_most_slope_times_distance
 error of copying the nearest training label is at most `slope_limit`
 times the distance from the query to any training input.
 
-`LipschitzWith slope_limit model` is the slope condition of chapter 3.
+`LipschitzWith slope_limit model` is the slope condition of chapter 4.
 Taking `other` to be the nearest itself gives the tightest bound.
 
 ```lean
@@ -191,7 +191,7 @@ average.
 
 ## How this meets the squiggly line
 
-Through **nearness** (chapter 4) and **slope** (chapter 3). The
+Through **nearness** (chapter 5) and **slope** (chapter 4). The
 nearest-neighbour bound is the slope sandwich used as a method: distance
 to the data, times slope, is the error. The contrastive result adds
 **averages** (chapter 15): a softmax over similarity is a softmax over
@@ -199,7 +199,7 @@ distance, so it is the same average as in chapter 37.
 
 ## Run it yourself
 
-[`ch40_neighbours.ipynb`](ch40_neighbours.ipynb) checks the
+[`neighbours.ipynb`](neighbours.ipynb) checks the
 chapter's claims on small exact models: random sums of sines on the plane with a
 known slope limit, Lloyd's k-means on random points, and random vectors of length
 one. Costs, copy errors and shares below are **measured** on sampled or run models. Bounds and the worked examples are **from the formula**. An experiment is evidence, not a proof.
@@ -235,7 +235,7 @@ one. Costs, copy errors and shares below are **measured** on sampled or run mode
 Run it with:
 
 ```bash
-jupyter nbconvert --to notebook --execute --inplace book/connection-to-similarity-and-counting/neighbours/ch40_neighbours.ipynb
+jupyter nbconvert --to notebook --execute --inplace book/connection-to-similarity-and-counting/neighbours/neighbours.ipynb
 ```
 
 ## What is not shown
@@ -265,4 +265,4 @@ which is higher, as `mean_is_the_best_centre_of_a_cluster` says. (3) The dot pro
 `1 − 2 / 2 = 0` and `1 − 0.5 / 2 = 0.75`, so they differ by 0.75
 (`overlap_of_unit_vectors_equals_one_minus_half_squared_distance`).
 
-Previous: [39. Hard choices and temperature](../hard-choices-and-temperature/README.md) · Next: [41. Counting](../counting/README.md)
+Previous: [Hard choices and temperature](../hard-choices-and-temperature/README.md) · Next: [Counting](../counting/README.md)

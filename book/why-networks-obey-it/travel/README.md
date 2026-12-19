@@ -1,15 +1,15 @@
-# 9. Travel
+# Travel
 
 **In the repository:**
 [`LinearModel.lean`](../../connection-to-the-wind-tunnel/wind-tunnel-and-polarizers/LinearModel.lean),
 [`ExchangeRate.lean`](../../connection-to-the-wind-tunnel/wind-tunnel-and-polarizers/ExchangeRate.lean),
 note [`fourier-parameters.md`](../../details-travel/fourier-parameters/README.md).
-**You need:** chapters 1 and 5.
+**You need:** chapters 2 and 6.
 
 ## The idea
 
-Chapter 5 said a bigger model does not start with a lower loss. Chapters
-4 and 7 said nearness is a distance to move. This chapter moves to the
+Chapter 6 said a bigger model does not start with a lower loss. Chapters
+5 and 7 said nearness is a distance to move. This chapter moves to the
 place where that distance can be measured: the space of the weights.
 
 Training moves the weights from where they start to somewhere that fits
@@ -95,7 +95,7 @@ start was 1 both times.
 ![Diagram of the example, a schematic drawn by a script from the chapter's numbers: one data point and 4 or 100 features that each equal 1. Every weight moves from 0 to 1/4 or to 1/100, the prediction (the sum of the weights) goes from 0 to 1, and the length of the move is 0.5 for 4 features and 0.1 for 100.](../../connection-to-the-shape-of-a-network/the-lift/diagram-travel-by-hand.png)
 
 *Diagram of the example above, drawn from its numbers by
-`book/connection-to-the-shape-of-a-network/the-lift/diagrams_ch09_to_16.ipynb`; it is a schematic, not a measurement. Look at the blue bars: the same error of 1 is
+`book/connection-to-the-shape-of-a-network/the-lift/diagrams.ipynb`; it is a schematic, not a measurement. Look at the blue bars: the same error of 1 is
 fixed by four moves of 0.25 or by a hundred moves of 0.01, and the orange
 bar under each, the travel, is five times shorter for the larger model.*
 
@@ -113,7 +113,7 @@ same spread at every size, fitted to 20 points with random labels.
 | 129 | 0.66 | 0.48 | 13 |
 | 513 | 0.63 | 0.23 | 3 |
 
-The loss at the start is flat, as chapter 5 says it must be. The travel
+The loss at the start is flat, as chapter 6 says it must be. The travel
 falls, and training time falls with it. For this model `squared_length`
 is about the number of parameters, so the exchange rate predicts 0.45
 and 0.22 for 129 and 513 parameters. Measured: 0.48 and 0.23.
@@ -125,7 +125,7 @@ Chapter 10 comes back to it.
 
 ## Run it yourself
 
-[`ch09_travel.ipynb`](ch09_travel.ipynb) checks the four
+[`travel.ipynb`](travel.ipynb) checks the four
 claims on a model that is linear in its weights (a Fourier series whose sine and
 cosine coefficients are trained). All numbers below are **measured**. An
 experiment is evidence, not a proof.
@@ -167,7 +167,7 @@ draws are far from it.
 Run it with:
 
 ```bash
-jupyter nbconvert --to notebook --execute --inplace book/why-networks-obey-it/travel/ch09_travel.ipynb
+jupyter nbconvert --to notebook --execute --inplace book/why-networks-obey-it/travel/travel.ipynb
 ```
 
 ## What is not shown
@@ -190,4 +190,4 @@ jupyter nbconvert --to notebook --execute --inplace book/why-networks-obey-it/tr
 **Answers.** (1) 70%. (2) `2 / √25`, which is 0.4. (3) It starts with the
 same loss. It trains faster because a fit is nearer in weight space.
 
-Previous: [16. New inputs](../../a-map/new-inputs/README.md) · Next: [10. The kernel](../the-kernel/README.md)
+Previous: [New inputs](../../a-map/new-inputs/README.md) · Next: [The kernel](../the-kernel/README.md)

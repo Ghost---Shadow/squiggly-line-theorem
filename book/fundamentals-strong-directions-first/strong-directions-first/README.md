@@ -1,4 +1,4 @@
-# 18. Strong directions first
+# Strong directions first
 
 **In the repository:**
 [`SpectralBias.lean`](../../connection-to-double-descent/double-descent-as-the-travel-peak/SpectralBias.lean),
@@ -53,7 +53,7 @@ clock has run, and about two thirds of the error has gone.
 
 ![Diagram of the example of this chapter, a schematic drawn by a script from the chapter's numbers. Left: the error split into a strong and a weak part, both taken as 1 at the start (illustrative), moving from (1, 1) in steps; the strong part falls to 0.001 by step 10 while the weak part is 0.951, and the weak part reaches 0.37 only at step 200. Right: bars of the share left after 10 and 200 steps for strengths 5 and 0.05.](../../fundamentals-the-shortest-trip/the-shortest-trip/diagram-two-clocks.png)
 
-*Diagram of the example above, drawn from its numbers by `book/fundamentals-the-shortest-trip/the-shortest-trip/diagrams_ch17_to_24.ipynb`; it is a schematic, and the start error of 1 in each direction is illustrative, because the chapter gives none. On the left, look at the path: it runs left along the strong direction first and only then down the weak one. On the right, look at the purple bars: the weak direction is still at 0.951 when the strong one is gone.*
+*Diagram of the example above, drawn from its numbers by `book/fundamentals-the-shortest-trip/the-shortest-trip/diagrams.ipynb`; it is a schematic, and the start error of 1 in each direction is illustrative, because the chapter gives none. On the left, look at the path: it runs left along the strong direction first and only then down the weak one. On the right, look at the purple bars: the weak direction is still at 0.951 when the strong one is gone.*
 
 ## The statement
 
@@ -324,7 +324,7 @@ squiggly the model is at the start.
 
 ## Run it yourself
 
-[`ch18_strong_directions_first.ipynb`](ch18_strong_directions_first.ipynb)
+[`strong_directions_first.ipynb`](strong_directions_first.ipynb)
 trains models that are linear in their weights by real full-batch gradient
 descent, and compares the error along each direction with the statement. These
 are measurements on examples, not proofs. The proof is `spectral_bias`.
@@ -396,7 +396,7 @@ steps was `9e-10` at rate 1.5, 1 at rate 2, and `2e5` at rate 2.5.
 To run it:
 
 ```bash
-jupyter nbconvert --to notebook --execute --inplace book/fundamentals-strong-directions-first/strong-directions-first/ch18_strong_directions_first.ipynb
+jupyter nbconvert --to notebook --execute --inplace book/fundamentals-strong-directions-first/strong-directions-first/strong_directions_first.ipynb
 ```
 
 It makes 18 checks and prints the same lines every time.
@@ -443,4 +443,4 @@ of inputs times the square of the amplitude: `16 / 2 × 0.25 = 2`, by
 
 - [@rahaman2019spectral]
 
-Previous: [17. The shortest trip](../../fundamentals-the-shortest-trip/the-shortest-trip/README.md) · Next: [43. Bias and variance](../../fundamentals-bias-and-variance/bias-and-variance/README.md)
+Previous: [The shortest trip](../../fundamentals-the-shortest-trip/the-shortest-trip/README.md) · Next: [Bias and variance](../../fundamentals-bias-and-variance/bias-and-variance/README.md)

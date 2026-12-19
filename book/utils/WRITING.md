@@ -7,7 +7,7 @@ Your prompt names your chapter. Everything else is here.
 ## Read first, once each
 
 1. `book/utils/README.md`, `book/utils/common.py` and one
-   finished notebook, `book/the-squiggly-line-theorem/nearness/ch04_nearness.ipynb`. Copy their
+   finished notebook, `book/the-squiggly-line-theorem/nearness/nearness.ipynb`. Copy their
    form: what a cell explains, how a check is asserted, how a figure is
    drawn and saved.
 2. Your chapter in `book/`, and its "Run it yourself" counterpart in

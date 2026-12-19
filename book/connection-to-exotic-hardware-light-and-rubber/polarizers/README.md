@@ -1,4 +1,4 @@
-# 12. Layers as polarizers
+# Layers as polarizers
 
 **In the repository:**
 [`Polarizer.lean`](../../connection-to-the-wind-tunnel/wind-tunnel-and-polarizers/Polarizer.lean),
@@ -62,7 +62,7 @@ least 98.7%.
 ![Diagram of light through plates, a schematic drawn by a script from the chapter's numbers: one plate at 90 degrees passes nothing, two turns of 45 degrees keep 0.5, and ten turns of 9 degrees keep 0.883, above the bound 0.877.](../../connection-to-the-shape-of-a-network/the-lift/diagram-plates-turning-light.png)
 
 *Diagram of the quarter turn, drawn from the chapter's numbers by
-`book/connection-to-the-shape-of-a-network/the-lift/diagrams_ch09_to_16.ipynb`; it is a schematic, not a measurement. Look at the orange path of the
+`book/connection-to-the-shape-of-a-network/the-lift/diagrams.ipynb`; it is a schematic, not a measurement. Look at the orange path of the
 light after each plate: the more plates, the closer it stays to the dashed
 quarter circle of strength 1, so the arrow that comes out pointing up is
 longer.*
@@ -553,7 +553,7 @@ rubber.
 
 ## Run it yourself
 
-[`ch12_polarizers.ipynb`](ch12_polarizers.ipynb) checks the
+[`polarizers.ipynb`](polarizers.ipynb) checks the
 six claims on exact small models: ReLU on the plane, polarizers as 2 by 2
 projection matrices, random layers on a finite set of states, and a linear model
 with tight features. All numbers below are **measured**. An experiment is
@@ -583,7 +583,7 @@ evidence, not a proof.
 Run it with
 
 ```bash
-jupyter nbconvert --to notebook --execute --inplace book/connection-to-exotic-hardware-light-and-rubber/polarizers/ch12_polarizers.ipynb
+jupyter nbconvert --to notebook --execute --inplace book/connection-to-exotic-hardware-light-and-rubber/polarizers/polarizers.ipynb
 ```
 
 The rubber discs have their own notebook,
@@ -662,4 +662,4 @@ connection carries something round layers 3 to 7. Chapter 14.
 (4) `sin(60°) / 2`, about 0.43, at the first, and `sin(300°) / 2`, about
 −0.43, at the second. Equal strength and opposite sign, so they cancel.
 
-Previous: [53. Gated layers: SwiGLU, products and squiggles](../../connection-to-gated-layers/gated-layers/README.md) · Next: [13. One factor, again and again](../../a-map/one-factor/README.md)
+Previous: [Gated layers: SwiGLU, products and squiggles](../../connection-to-gated-layers/gated-layers/README.md) · Next: [One factor, again and again](../../a-map/one-factor/README.md)

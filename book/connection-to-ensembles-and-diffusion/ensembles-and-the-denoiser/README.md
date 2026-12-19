@@ -1,4 +1,4 @@
-# 37. Ensembles and the ideal denoiser
+# Ensembles and the ideal denoiser
 
 **In the repository:**
 [`Averaging.lean`](../../connection-to-transformers/test-time-compute/Averaging.lean),
@@ -48,7 +48,7 @@ average, 2.
 
 ![Diagram of the two examples, a schematic drawn by a script from the chapter's numbers. Top left: models predicting 8 and 14 for the label 10, average 11. Bottom left: the average error 10 split into the error of the average 1 and the spread 9. Right: the denoiser with examples 0 and 4 and a noisy input 1, at noise_level 1 with shares 0.982 and 0.018 and output 0.07, and at noise_level 10 with shares 0.51 and 0.49 and output 1.96.](../../fundamentals-convolution/convolution/diagram-ensemble-and-denoiser.png)
 
-*Diagram of the examples above, drawn from their numbers by `book/fundamentals-convolution/convolution/diagrams_ch33_to_40.ipynb`; it is a schematic, not a measurement. On the left, the orange bar is the average error and it is cut into what remains (1) and what the disagreement removes (9). On the right, look at the red diamond: with a small noise_level it sits on the nearest example, and with a large one it moves to the middle.*
+*Diagram of the examples above, drawn from their numbers by `book/fundamentals-convolution/convolution/diagrams.ipynb`; it is a schematic, not a measurement. On the left, the orange bar is the average error and it is cut into what remains (1) and what the disagreement removes (9). On the right, look at the red diamond: with a small noise_level it sits on the nearest example, and with a large one it moves to the middle.*
 
 ## The statement
 
@@ -183,11 +183,11 @@ its members. Each member fits the data by being squiggly in its own way.
 Between the data points the squiggles disagree and the average cancels
 them. That the ensemble thereby gives back some of the slope its members
 paid for is **argued**. The denoiser's shares are set by nearness
-(chapter 4) to the training set.
+(chapter 5) to the training set.
 
 ## Run it yourself
 
-[`ch37_ensembles_and_the_denoiser.ipynb`](ch37_ensembles_and_the_denoiser.ipynb) has 16 checks that
+[`ensembles_and_the_denoiser.ipynb`](ensembles_and_the_denoiser.ipynb) has 16 checks that
 could fail, all passing, and 13 lines that are not counted: 12 identities (or things the code forces), printed as "by
 construction, cannot fail", and one reported number. **Measured** means a fit, a training run or a sampled model was run;
 **from the formula** means the chapter's formula was evaluated (random numbers, hand examples, the denoiser's own
@@ -226,7 +226,7 @@ from opposite starts is also forced: the second run is the exact negation of the
   1.96, and exactly 2 half way. The output stayed inside the hull in 3000 cases in one dimension and 300 in the plane.
   Control: without the division by the sum of the weights, 299 of 300 outputs left the hull.
 
-Run it with `jupyter nbconvert --to notebook --execute --inplace book/connection-to-ensembles-and-diffusion/ensembles-and-the-denoiser/ch37_ensembles_and_the_denoiser.ipynb`.
+Run it with `jupyter nbconvert --to notebook --execute --inplace book/connection-to-ensembles-and-diffusion/ensembles-and-the-denoiser/ensembles_and_the_denoiser.ipynb`.
 
 ## What is not shown
 
@@ -255,4 +255,4 @@ same. (2) The two scores are equal, so the shares are one half each, and
 the output is 2 (`attention_with_equal_scores_is_the_plain_average`). (3) No, by
 `ideal_denoiser_stays_inside_the_examples`.
 
-Previous: [46. The dimpled manifold](../../connection-to-generalisation-and-robustness/the-dimpled-manifold/README.md) · Next: [38. Mixing: graphs, noise schedules and guidance](../mixing/README.md)
+Previous: [The dimpled manifold](../../connection-to-generalisation-and-robustness/the-dimpled-manifold/README.md) · Next: [Mixing: graphs, noise schedules and guidance](../mixing/README.md)

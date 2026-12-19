@@ -8,14 +8,14 @@ are the proofs.
 
 | Notebook | Chapter | What it checks |
 |---|---|---|
-| `../the-squiggly-line-theorem/two-distances/ch01_two_distances.ipynb` | 1 | the worked example, the answers, nearest distance at most vertical error |
-| `../the-squiggly-line-theorem/slope/ch03_slope_sandwich.ipynb` | 3 | `vertical_error / √(1 + slope_limit²) ≤ nearest_distance ≤ vertical_error` |
-| `../the-squiggly-line-theorem/nearness/ch04_nearness.ipynb` | 4 | the reach of a sine, the warp, the slope tax |
-| `../the-squiggly-line-theorem/the-blind-loss/ch05_the_blind_loss.ipynb` | 5 | flat and jagged models, one-point marginals, untrained widths |
-| `../the-squiggly-line-theorem/the-sine/ch06_sine_theorem.ipynb` | 6 | the four claims, the chapter's table, and the sine model trained by SGD |
-| `../the-squiggly-line-theorem/any-function/ch07_squeeze.ipynb` | 7 | reach, slope and loss under squeezing |
+| `../the-squiggly-line-theorem/two-distances/two_distances.ipynb` | 1 | the worked example, the answers, nearest distance at most vertical error |
+| `../the-squiggly-line-theorem/slope/slope_sandwich.ipynb` | 3 | `vertical_error / √(1 + slope_limit²) ≤ nearest_distance ≤ vertical_error` |
+| `../the-squiggly-line-theorem/nearness/nearness.ipynb` | 4 | the reach of a sine, the warp, the slope tax |
+| `../the-squiggly-line-theorem/the-blind-loss/the_blind_loss.ipynb` | 5 | flat and jagged models, one-point marginals, untrained widths |
+| `../the-squiggly-line-theorem/the-sine/sine_theorem.ipynb` | 6 | the four claims, the chapter's table, and the sine model trained by SGD |
+| `../the-squiggly-line-theorem/any-function/squeeze.ipynb` | 7 | reach, slope and loss under squeezing |
 
-Chapter 2 is about reading Lean and has nothing to measure. `common.py` holds the
+Chapter 3 is about reading Lean and has nothing to measure. `common.py` holds the
 shared helpers: the sine model, the nearest-distance measure, the figure style.
 
 The sine model is `sum over term of amplitudes[term] * sin(term * input + phases[term])`.

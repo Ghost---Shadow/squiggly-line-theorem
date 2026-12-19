@@ -1,10 +1,10 @@
-# 31. Skips and normalisation
+# Skips and normalisation
 
 **In the repository:**
 [`SkipAndNorm.lean`](../../fundamentals-signals-through-depth/signals-through-depth/SkipAndNorm.lean),
 [`Residual.lean`](Residual.lean),
 note [`skip-and-norm.md`](../skip-and-norm/README.md).
-**You need:** chapters 3, 12 and 14.
+**You need:** chapters 4, 12 and 14.
 
 ## The idea
 
@@ -58,7 +58,7 @@ on.
 ![Diagram of the example, a schematic drawn by a script from the chapter's numbers: light (3, 4) through plates with a bypass becomes (6, 4), (12, 4) and (24, 4) with squared lengths 52, 160 and 592; a crossed plate darkens light (0, 5) unless it has a bypass; and light (1, 0) meeting the axis (0.6, 0.8) leaves a shadow of length 0.6 that the amplifier brings back to full length.](../../fundamentals-the-perceptron-xor-and-no-free-lunch/the-perceptron/diagram-bypass-and-amplifier.png)
 
 *Diagram of the example above, drawn from its numbers by
-`book/fundamentals-the-perceptron-xor-and-no-free-lunch/the-perceptron/diagrams_ch25_to_32.ipynb`; it is a schematic, not a measurement. Look at the top panel: each plate with a bypass doubles the part of the light along the axis and leaves the rest alone, so the light leans towards the axis and never gets shorter.*
+`book/fundamentals-the-perceptron-xor-and-no-free-lunch/the-perceptron/diagrams.ipynb`; it is a schematic, not a measurement. Look at the top panel: each plate with a bypass doubles the part of the light along the axis and leaves the rest alone, so the light leans towards the axis and never gets shorter.*
 
 ## The statement
 
@@ -225,7 +225,7 @@ one (`gate_never_moves_two_memories_apart`), and exactly one with the gate fully
 
 ## How this meets the squiggly line
 
-Through **slope** (chapter 3) and the picture of **layers as polarizers**
+Through **slope** (chapter 4) and the picture of **layers as polarizers**
 (chapter 12). A skip adds one to the slope of its branch, and a stack of
 them stays inside `e ^ exponent`. A fold merges points, as chapter 8
 showed. A skip with a gentle branch cannot, so squiggle has to be bought
@@ -234,7 +234,7 @@ chapter 14: a skip adds one.
 
 ## Run it yourself
 
-[`ch31_skips_and_normalisation.ipynb`](ch31_skips_and_normalisation.ipynb)
+[`skips_and_normalisation.ipynb`](skips_and_normalisation.ipynb)
 runs plates in two to eight dimensions and branches
 `slope × tanh(orthogonal matrix × input)`, which have slope at most `slope`.
 Nothing is trained. Several lines of the notebook are printed as "by
@@ -266,7 +266,7 @@ The notebook says nothing about batch normalisation, ReLU layers or training,
 as the next section says.
 
 ```bash
-jupyter nbconvert --to notebook --execute --inplace book/fundamentals-skips-and-normalisation/skips-and-normalisation/ch31_skips_and_normalisation.ipynb
+jupyter nbconvert --to notebook --execute --inplace book/fundamentals-skips-and-normalisation/skips-and-normalisation/skips_and_normalisation.ipynb
 ```
 
 ## What is not shown
@@ -308,4 +308,4 @@ one for four.)
 - [@ba2016layer]
 - [@he2016deep]
 
-Previous: [23. Adam, AdamW and clipping](../../fundamentals-adam-adamw-and-clipping/adam-and-clipping/README.md) · Next: [33. Convolution](../../fundamentals-convolution/convolution/README.md)
+Previous: [Adam, AdamW and clipping](../../fundamentals-adam-adamw-and-clipping/adam-and-clipping/README.md) · Next: [Convolution](../../fundamentals-convolution/convolution/README.md)

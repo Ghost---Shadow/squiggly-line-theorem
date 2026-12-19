@@ -1,9 +1,9 @@
-# 26. The perceptron, XOR and no free lunch
+# The perceptron, XOR and no free lunch
 
 **In the repository:**
 [`Perceptron.lean`](Perceptron.lean),
 note [`perceptron.md`](../perceptron/README.md).
-**You need:** chapters 3, 4, 8 and 11.
+**You need:** chapters 4, 5, 8 and 11.
 
 ## The idea
 
@@ -45,7 +45,7 @@ sum cannot be negative while the other is positive. The fold
 ![Diagram of the perceptron and XOR examples, a schematic drawn by a script from the chapter's numbers: examples inside a circle of radius 10 and outside a band of margin 2 give at most 25 mistakes; one mistake adds label times example to the weights and turns the line (illustrative weights and example); and the XOR corners with scores minus 1, 1, 0 and 0, whose diagonals share a midpoint so the two sums are equal.](diagram-perceptron-and-xor.png)
 
 *Diagram of the examples above, drawn from their numbers by
-`book/fundamentals-the-perceptron-xor-and-no-free-lunch/the-perceptron/diagrams_ch25_to_32.ipynb`; it is a schematic, not a measurement, and the middle panel uses round illustrative numbers. Look at the right panel: the two diagonals of the square have the same midpoint, so the scores at the ends of one add up to the scores at the ends of the other, and then one pair cannot be negative while the other is positive.*
+`book/fundamentals-the-perceptron-xor-and-no-free-lunch/the-perceptron/diagrams.ipynb`; it is a schematic, not a measurement, and the middle panel uses round illustrative numbers. Look at the right panel: the two diagonals of the square have the same midpoint, so the scores at the ends of one add up to the scores at the ends of the other, and then one pair cannot be negative while the other is positive.*
 
 **Measured**: of 200 000 random flat scores, the best gets 3 of the 4 corners right and none gets 4. The figure shows the best one
 beside the same points after the fold.
@@ -162,7 +162,7 @@ truth has bounded slope. Part VII builds on that.
 
 ## How this meets the squiggly line
 
-Three of the six ideas. **Nearness** (chapter 4): the margin is the
+Three of the six ideas. **Nearness** (chapter 5): the margin is the
 nearest distance to a boundary, and the mistake bound is built from it.
 **Folds** (chapter 8): one fold splits XOR. **The lift** (chapter 11):
 the product feature splits XOR, and so does the table lookup. The lift
@@ -170,7 +170,7 @@ and the fold are the two ways this repository makes a squiggly line.
 
 ## Run it yourself
 
-[`ch26_the_perceptron.ipynb`](ch26_the_perceptron.ipynb)
+[`the_perceptron.ipynb`](the_perceptron.ipynb)
 runs the perceptron itself, in float64, and reads the margin and radius off
 each data set. In 300 random separable sets (dimension 2, 5 or 20, bounds
 from 32 to 53 758) the mistake count never passed `(radius / margin)²`
@@ -206,7 +206,7 @@ tested** by the notebook.
 These are measurements, not proofs. Run it with:
 
 ```bash
-jupyter nbconvert --to notebook --execute --inplace book/fundamentals-the-perceptron-xor-and-no-free-lunch/the-perceptron/ch26_the_perceptron.ipynb
+jupyter nbconvert --to notebook --execute --inplace book/fundamentals-the-perceptron-xor-and-no-free-lunch/the-perceptron/the_perceptron.ipynb
 ```
 
 ## What is not shown
@@ -236,4 +236,4 @@ jupyter nbconvert --to notebook --execute --inplace book/fundamentals-the-percep
 not, as `no_flat_boundary_splits_xor` says. (3) There are `2⁴ = 16`
 labellings, and by `no_free_lunch` half agree: 8.
 
-Previous: [61. Double descent](../../connection-to-double-descent/double-descent/README.md) · Next: [25. Classification](../../fundamentals-classification/classification/README.md)
+Previous: [Double descent](../../connection-to-double-descent/double-descent/README.md) · Next: [Classification](../../fundamentals-classification/classification/README.md)

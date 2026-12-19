@@ -1,4 +1,4 @@
-# 57. Putting less in
+# Putting less in
 
 **In the repository:**
 [`LongContext.lean`](../attending-to-less/LongContext.lean),
@@ -374,4 +374,4 @@ no `read` exists.
 - [@zhao2019explicit]
 - [@child2019sparse]
 
-Previous: [56. Keeping what was computed](../keeping-what-was-computed/README.md) · Next: [58. A state instead of a context](../a-state-instead-of-a-context/README.md)
+Previous: [Keeping what was computed](../keeping-what-was-computed/README.md) · Next: [A state instead of a context](../a-state-instead-of-a-context/README.md)

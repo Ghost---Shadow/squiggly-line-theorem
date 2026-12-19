@@ -1,9 +1,9 @@
-# 46. The dimpled manifold
+# The dimpled manifold
 
 **In the repository:**
 [`Dimple.lean`](Dimple.lean),
 note [`dimpled-manifold.md`](../dimpled-manifold/README.md).
-**You need:** chapters 1, 3 and 5.
+**You need:** chapters 2, 4 and 6.
 
 ## The idea
 
@@ -29,7 +29,7 @@ the sheet and has a steep slope across it.
 > that slope decides how far you must step to change any label: the error
 > divided by the slope.
 
-This is chapter 1 again. The loss sees the vertical error. The nearest
+This is chapter 2 again. The loss sees the vertical error. The nearest
 distance is something else, and here the loss cannot see it at all.
 
 ## An example you can do by hand
@@ -56,7 +56,7 @@ height there is 0.
 
 ![Diagram of the example, a schematic drawn by a notebook from the chapter's numbers: a data point on the sheet at height 0 with function value 2 and label 5, and the steps straight off the sheet that reach the label, 3, 0.3 and 0.03 for slopes 1, 10 and 100, beside bars showing the vertical error 3 that the loss sees is the same for all three slopes.](../../fundamentals-bias-and-variance/bias-and-variance/diagram-step-off-the-sheet.png)
 
-*Diagram of the example above, drawn from its numbers by the notebook [`diagrams_ch41_to_49.ipynb`](../../fundamentals-bias-and-variance/bias-and-variance/diagrams_ch41_to_49.ipynb); it is a schematic, not a measurement. Look at the right panel: the grey bars, which are all the loss sees, are equal, and the coloured bars, which are the steps, shrink as the slope grows.*
+*Diagram of the example above, drawn from its numbers by the notebook [`diagrams.ipynb`](../../fundamentals-bias-and-variance/bias-and-variance/diagrams.ipynb); it is a schematic, not a measurement. Look at the right panel: the grey bars, which are all the loss sees, are equal, and the coloured bars, which are the steps, shrink as the slope grows.*
 
 **From the formula** (the steps) and **measured** (the nearest distances): a
 cross-section at one position of a real profile with a label 1.2 above it. The
@@ -90,7 +90,7 @@ Here `DimpledInput Position` is a position together with a height.
 `PLACE_ON_MANIFOLD position` is a real input: that position at height
 zero. `EVALUATE_DIMPLED_MODEL profile slope` is the function
 `profile position + slope × height`. `loss_fn` is any loss, as in
-chapter 5.
+chapter 6.
 
 ```lean
 theorem any_label_is_one_step_off_the_manifold
@@ -144,7 +144,7 @@ bound needs.
 height off it. The distance between two inputs is the larger of the gap in
 position and the gap in height. That is how Lean measures a pair unless
 told otherwise, and the theorems are stated for it. The distance between
-two points with labels is then by Pythagoras, as in chapter 1: the square
+two points with labels is then by Pythagoras, as in chapter 2: the square
 root of the input gap squared plus the label gap squared. With the
 straight-line distance on the pair in its place, no distance changes by
 more than a factor of `√2`, because the larger of two gaps and the
@@ -168,7 +168,7 @@ that height.
 point of the curve. The point at the end of the step is on the curve, and
 its distance is the error divided by the slope.
 
-**The lower bound.** This is the slope sandwich of chapter 3. A function
+**The lower bound.** This is the slope sandwich of chapter 4. A function
 that is gentle along the sheet, with slope at most `profile_slope_limit`,
 and has slope `dimple_slope` across it, has total slope at most their sum.
 The sandwich then gives the lower bound with that total.
@@ -200,15 +200,15 @@ nearest adversarial example.
 
 ## How this meets the squiggly line
 
-It uses slope and nearness, from chapters 3 and 4. The sandwich of chapter
-3 gives the lower bound. The two distances of chapter 1 are the whole
+It uses slope and nearness, from chapters 4 and 5. The sandwich of chapter
+4 gives the lower bound. The two distances of chapter 2 are the whole
 story: the loss counts the vertical one, and the step off the sheet is the
 nearest one. That the loss is blind to the slope across the sheet is the
-point of chapter 5.
+point of chapter 6.
 
 ## Run it yourself
 
-[`ch46_the_dimpled_manifold.ipynb`](ch46_the_dimpled_manifold.ipynb)
+[`the_dimpled_manifold.ipynb`](the_dimpled_manifold.ipynb)
 uses the dimpled function of the theorems, with the profile
 `sin(3 position) + 0.5 sin(position)` (slope limit 3.5), and distances taken
 as in the Lean file: the larger of the position gap and the height gap, then
@@ -235,7 +235,7 @@ These are checks of one profile, not proofs. The Lean theorems cover any
 Lipschitz profile.
 
 ```
-jupyter nbconvert --to notebook --execute --inplace book/connection-to-generalisation-and-robustness/the-dimpled-manifold/ch46_the_dimpled_manifold.ipynb
+jupyter nbconvert --to notebook --execute --inplace book/connection-to-generalisation-and-robustness/the-dimpled-manifold/the_dimpled_manifold.ipynb
 ```
 
 ## What is not shown
@@ -270,4 +270,4 @@ is `nearest_distance_of_dimpled_model_is_between_two_bounds`.
 
 - [@shamir2021dimpled]
 
-Previous: [45. Pruning and forgetting](../pruning-and-forgetting/README.md) · Next: [37. Ensembles and the ideal denoiser](../../connection-to-ensembles-and-diffusion/ensembles-and-the-denoiser/README.md)
+Previous: [Pruning and forgetting](../pruning-and-forgetting/README.md) · Next: [Ensembles and the ideal denoiser](../../connection-to-ensembles-and-diffusion/ensembles-and-the-denoiser/README.md)

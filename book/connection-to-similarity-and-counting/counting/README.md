@@ -1,9 +1,9 @@
-# 41. Counting
+# Counting
 
 **In the repository:**
 [`Counting.lean`](Counting.lean),
 note [`README.md`](../counting-six-fingers/README.md).
-**You need:** chapters 3, 15, 36 and 37.
+**You need:** chapters 4, 15, 36 and 37.
 
 ## The idea
 
@@ -47,7 +47,7 @@ images are at distance 0.01, the slope is at least 100.
 
 ![Diagram of the example, a schematic drawn by a notebook from the chapter's numbers: a read-out `5 + fraction × fraction` rising from 5 to 6 and passing through 5.5 at fraction 0.707; hand A (5, 0), hand B (6, 2) and the noisy input (7.5, 0) with both distances 2.5 and the midpoint (5.5, 1); and two images 0.2 apart needing slope at least 5 and 0.01 apart needing slope at least 100.](../../fundamentals-bias-and-variance/bias-and-variance/diagram-counting-three-steps.png)
 
-*Diagram of the three examples above, drawn from their numbers by the notebook [`diagrams_ch41_to_49.ipynb`](../../fundamentals-bias-and-variance/bias-and-variance/diagrams_ch41_to_49.ipynb); it is a schematic, not a measurement. In the middle panel the dashed lines from the noisy input to the two hands have the same length, so the star at the midpoint has finger count 5.5. In the right panel the orange line is far steeper than the blue one.*
+*Diagram of the three examples above, drawn from their numbers by the notebook [`diagrams.ipynb`](../../fundamentals-bias-and-variance/bias-and-variance/diagrams.ipynb); it is a schematic, not a measurement. In the middle panel the dashed lines from the noisy input to the two hands have the same length, so the star at the midpoint has finger count 5.5. In the right panel the orange line is far steeper than the blue one.*
 
 ## The statement
 
@@ -117,7 +117,7 @@ theorem sharp_count_costs_slope
 at one input and `count + 1` at another, then 1 is at most `slope_limit`
 times the distance between the inputs.
 
-This is the statement you read in chapter 2. Divide both sides by the
+This is the statement you read in chapter 3. Divide both sides by the
 distance to get the slope bound.
 
 Two more results are named. `equal_scores_give_the_point_half_way` says an attention
@@ -162,14 +162,14 @@ separate ways: smoothness, blending and slope.
 
 ## How this meets the squiggly line
 
-Through **slope** (chapter 3) and **averages** (chapter 15). The theorem
+Through **slope** (chapter 4) and **averages** (chapter 15). The theorem
 says a line gets near the data by being steep. A count is the limit of
 that: all step, and no slope anywhere else. An average cannot make a
 step, and a model of limited slope can only round its corners.
 
 ## Run it yourself
 
-[`ch41_counting.ipynb`](ch41_counting.ipynb) checks the three
+[`counting.ipynb`](counting.ipynb) checks the three
 statements on small exact models, and one use of the third for an average
 over a sequence. It does not train anything. A read-out from 5 to 6 that is
 continuous said 5.5 in all four cases tried, at `fraction = 0.7071` for
@@ -202,7 +202,7 @@ level (**measured**); the nearest-example answer jumps.
 ![Finger count returned by the ideal denoiser against position between two hands, at three noise levels, all through 5.5 at the middle, beside a grey step](denoiser-passes-through-the-half.png)
 
 These are checks of small cases by measurement, not proofs. Run it with
-`jupyter nbconvert --to notebook --execute --inplace book/connection-to-similarity-and-counting/counting/ch41_counting.ipynb`.
+`jupyter nbconvert --to notebook --execute --inplace book/connection-to-similarity-and-counting/counting/counting.ipynb`.
 
 ## What is not shown
 
@@ -236,4 +236,4 @@ These are checks of small cases by measurement, not proofs. Run it with
 least 1, so the slope limit is at least `1 / 0.05 = 20`
 (`sharp_count_costs_slope`).
 
-Previous: [40. Neighbours](../neighbours/README.md) · Next: [42. Same kernel, same predictions](../same-kernel/README.md)
+Previous: [Neighbours](../neighbours/README.md) · Next: [Same kernel, same predictions](../same-kernel/README.md)

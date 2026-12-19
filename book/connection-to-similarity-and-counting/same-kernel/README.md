@@ -1,4 +1,4 @@
-# 42. Same kernel, same predictions
+# Same kernel, same predictions
 
 **In the repository:**
 [`SameKernel.lean`](SameKernel.lean),
@@ -61,7 +61,7 @@ gives `0.02 × 3 × 5 = 0.3`.
 
 ![Diagram of the example, a schematic drawn by a notebook from the chapter's numbers: over two steps the weights of model A (0.6, 0.8 then 0.9, 1.2) and of model B (1 then 1.5) differ, while their answers at the training point (0, 5, 7.5) and at the test point (0, 0.6, 0.9) lie on each other, each test step being 0.02 times the test row 3 times the error.](../../fundamentals-bias-and-variance/bias-and-variance/diagram-same-test-answers.png)
 
-*Diagram of the example above, drawn from its numbers by the notebook [`diagrams_ch41_to_49.ipynb`](../../fundamentals-bias-and-variance/bias-and-variance/diagrams_ch41_to_49.ipynb); it is a schematic, not a measurement. Look at the left panel against the right one: the weights part company, and the test answers do not.*
+*Diagram of the example above, drawn from its numbers by the notebook [`diagrams.ipynb`](../../fundamentals-bias-and-variance/bias-and-variance/diagrams.ipynb); it is a schematic, not a measurement. Look at the left panel against the right one: the weights part company, and the test answers do not.*
 
 ## The statement
 
@@ -187,7 +187,7 @@ point as seen from the test point.
 
 ## Run it yourself
 
-[`ch42_same_kernel.ipynb`](ch42_same_kernel.ipynb) uses
+[`same_kernel.ipynb`](same_kernel.ipynb) uses
 models linear in their weights. Model A is a Fourier lift (sines and cosines
 of frequencies 1 to 4, 8 weights). Model B has 30 weights and features that
 are a random isometric image of A's, so the kernel and the test row are the
@@ -226,7 +226,7 @@ within the first 41 steps and stays there.
 Run it with:
 
 ```bash
-jupyter nbconvert --to notebook --execute --inplace book/connection-to-similarity-and-counting/same-kernel/ch42_same_kernel.ipynb
+jupyter nbconvert --to notebook --execute --inplace book/connection-to-similarity-and-counting/same-kernel/same_kernel.ipynb
 ```
 
 ## What is not shown
@@ -265,4 +265,4 @@ because the number of weights does not appear in its assumptions.
 
 - [@huh2024platonic]
 
-Previous: [41. Counting](../counting/README.md) · Next: [51. Sums of waves and fractal curves](../../connection-to-surfaces-and-waves/the-wave-series/README.md)
+Previous: [Counting](../counting/README.md) · Next: [Sums of waves and fractal curves](../../connection-to-surfaces-and-waves/the-wave-series/README.md)

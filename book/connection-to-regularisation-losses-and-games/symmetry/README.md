@@ -1,4 +1,4 @@
-# 24. Symmetry: flat minima and normalisation
+# Symmetry: flat minima and normalisation
 
 **In the repository:**
 [`Reparam.lean`](Reparam.lean),
@@ -46,7 +46,7 @@ plus the squared step.
 
 ![Diagram of the examples of this chapter, a schematic drawn by a script from the chapter's numbers. Left: the error squared against the weight for the model 2 times weight, with its fit at 2, and for the rescaled model 0.2 times weight, with a wider valley and its fit at 20, both starting at 16. Middle: the weights (3, 4) on a circle of length 5 and a step at right angles to them. Right: a zoom showing the length squared rising from 25 to 25.25.](../../fundamentals-the-shortest-trip/the-shortest-trip/diagram-symmetry.png)
 
-*Diagram of the first two examples above, drawn from their numbers by `book/fundamentals-the-shortest-trip/the-shortest-trip/diagrams_ch17_to_24.ipynb`; it is a schematic, not a measurement, and the step in the middle panel is drawn four times as long. On the left, look at the two valleys: the same outputs, a hundredth of the curvature and ten times the travel. On the right, look at the dashed circle: a step at a right angle always lands outside the circle it left.*
+*Diagram of the first two examples above, drawn from their numbers by `book/fundamentals-the-shortest-trip/the-shortest-trip/diagrams.ipynb`; it is a schematic, not a measurement, and the step in the middle panel is drawn four times as long. On the left, look at the two valleys: the same outputs, a hundredth of the curvature and ten times the travel. On the right, look at the dashed circle: a step at a right angle always lands outside the circle it left.*
 
 **Balance.** The model is `first_weight × second_weight`, the label is 0,
 `first_weight = 3`, `second_weight = 1` and `learning_rate = 0.1`. The
@@ -195,7 +195,7 @@ angles result, giving `gradient_through_rms_norm_is_at_right_angles_to_weights`.
 
 ## How this meets the squiggly line
 
-The theorem ties nearness to slope in data space (chapters 3 and 6).
+The theorem ties nearness to slope in data space (chapters 1 and 4).
 Rescaling leaves the function alone, and so leaves that slope alone.
 This is the reason to measure steepness of the function and not
 flatness of the loss. The **travel** (chapter 9) and the **kernel**
@@ -204,8 +204,8 @@ between weights and line.
 
 ## Run it yourself
 
-[`ch24_symmetry.ipynb`](ch24_symmetry.ipynb) runs
-`jupyter nbconvert --to notebook --execute --inplace book/connection-to-regularisation-losses-and-games/symmetry/ch24_symmetry.ipynb`
+[`symmetry.ipynb`](symmetry.ipynb) runs
+`jupyter nbconvert --to notebook --execute --inplace book/connection-to-regularisation-losses-and-games/symmetry/symmetry.ipynb`
 and makes 23 checks that can fail. It prints 9 more lines marked "by construction,
 cannot fail", which are not evidence: the linear rescaling identity and its
 half-rescaling control, the two worked-example kernel lines, RMS equal to 1, the
@@ -277,4 +277,4 @@ by `balance_after_step`.
 - [@saxe2014exact]
 - [@arora2018optimization]
 
-Previous: [35. The landscape: connected fits and collapsed classes](../../connection-to-the-shape-of-a-network/the-landscape/README.md) · Next: [27. Two players: the GAN game](../two-players/README.md)
+Previous: [The landscape: connected fits and collapsed classes](../../connection-to-the-shape-of-a-network/the-landscape/README.md) · Next: [Two players: the GAN game](../two-players/README.md)

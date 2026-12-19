@@ -1,4 +1,4 @@
-# 17. The shortest trip
+# The shortest trip
 
 **In the repository:**
 [`LeastAction.lean`](LeastAction.lean),
@@ -52,7 +52,7 @@ For the polarizers, take turns of 60° and 0°. The pair keeps
 
 ![Diagram of the example of this chapter, a schematic drawn by a script from the chapter's numbers. Left: the line of fits weight 1 plus weight 2 equals 4, the start (1, 0), the move (1.5, 1.5) along the features (1, 1) to the landing point (2.5, 1.5) with a right angle there, and the other fits (4, 0) and (0, 4), each reached by the move plus a slide along the line. Right: bars of the light kept by plates turned 60° and 0° (0.5) and by plates turned 30° and 30° (0.75).](diagram-shortest-trip.png)
 
-*Diagram of the example above, drawn from its numbers by `book/fundamentals-the-shortest-trip/the-shortest-trip/diagrams_ch17_to_24.ipynb`; it is a schematic, not a measurement. On the left, look at the right angle at the landing point: every other trip is the move plus a slide along the line, so it can only be longer. On the right, look at the orange bars: the even pair keeps 0.75 and the uneven pair 0.5.*
+*Diagram of the example above, drawn from its numbers by `book/fundamentals-the-shortest-trip/the-shortest-trip/diagrams.ipynb`; it is a schematic, not a measurement. On the left, look at the right angle at the landing point: every other trip is the move plus a slide along the line, so it can only be longer. On the right, look at the orange bars: the even pair keeps 0.75 and the uneven pair 0.5.*
 
 ## The statement
 
@@ -137,7 +137,7 @@ Because `move` lies along the features, its inner product with
 ‖move‖² = inner(move, other_move) ≤ ‖move‖ × ‖other_move‖
 ```
 
-The last step is the Cauchy–Schwarz inequality of chapter 3. Divide by
+The last step is the Cauchy–Schwarz inequality of chapter 4. Divide by
 `‖move‖` and you have `‖move‖ ≤ ‖other_move‖`
 (`moving_along_the_features_is_moving_least`).
 
@@ -182,7 +182,7 @@ where a layer keeps only part of a signal.
 
 ## Run it yourself
 
-[`ch17_the_shortest_trip.ipynb`](ch17_the_shortest_trip.ipynb)
+[`the_shortest_trip.ipynb`](the_shortest_trip.ipynb)
 runs gradient descent on linear models, and computes plate stacks with 2 by 2
 matrices. **Measured**, in the example: one step lands on `(2.5, 1.5)` with
 travel 2.1213 and vertical error 0. A real descent whose steps leave the
@@ -261,4 +261,4 @@ cos 0° = 0`, and `cos 45° × cos 45° = 0.5`. The even pair keeps more, as
 
 - [@hosseini2023straighten]
 
-Previous: [30. Signals through depth](../../fundamentals-signals-through-depth/signals-through-depth/README.md) · Next: [18. Strong directions first](../../fundamentals-strong-directions-first/strong-directions-first/README.md)
+Previous: [Signals through depth](../../fundamentals-signals-through-depth/signals-through-depth/README.md) · Next: [Strong directions first](../../fundamentals-strong-directions-first/strong-directions-first/README.md)

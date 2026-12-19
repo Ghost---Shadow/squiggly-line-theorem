@@ -1,4 +1,4 @@
-# 22. Batches, small steps and budgets
+# Batches, small steps and budgets
 
 **In the repository:**
 [`BatchSize.lean`](BatchSize.lean),
@@ -44,7 +44,7 @@ of `param_count × data_count`. At 20 parameters and 5 data the terms are
 
 ![Diagram of the three examples of this chapter, a schematic drawn by a script from the chapter's numbers. Left: two small steps on two batches end at weight 0.39 and one big step ends at 0.4, a gap of 0.01. Middle: the cost of covering distance 1 is 1 in one step, 0.1 in ten steps when the cost is the square of the step, and 1 in ten steps when the cost is the step. Right: the two terms of the loss at 10 and 10, 20 and 5, and 40 and 2.5, summing to 1, 0.8 and 1.](../../fundamentals-the-shortest-trip/the-shortest-trip/diagram-batches-steps-budget.png)
 
-*Diagram of the examples above, drawn from their numbers by `book/fundamentals-the-shortest-trip/the-shortest-trip/diagrams_ch17_to_24.ipynb`; it is a schematic, not a measurement. In each panel look at the comparison the example makes: the 0.01 gap between the arrows, the short green bar of ten small steps, and the lowest stack, where the two terms are equal.*
+*Diagram of the examples above, drawn from their numbers by `book/fundamentals-the-shortest-trip/the-shortest-trip/diagrams.ipynb`; it is a schematic, not a measurement. In each panel look at the comparison the example makes: the 0.01 gap between the arrows, the short green bar of ten small steps, and the lowest stack, where the two terms are equal.*
 
 ## The statement
 
@@ -194,7 +194,7 @@ That last link is the note's reading.
 
 ## Run it yourself
 
-[`ch22_batches_steps_and_budgets.ipynb`](ch22_batches_steps_and_budgets.ipynb)
+[`batches_steps_and_budgets.ipynb`](batches_steps_and_budgets.ipynb)
 uses a model linear in its weights for batches, plates run as 2 by 2 matrices
 for steps, and a scan of the loss `param_cost / param_count + data_cost /
 data_count` for the budget. It has 17 checks that can fail. Lines the notebook
@@ -252,7 +252,7 @@ at 20 parameters.
 Run it with:
 
 ```bash
-jupyter nbconvert --to notebook --execute --inplace book/fundamentals-batches-small-steps-and-budgets/batches-steps-and-budgets/ch22_batches_steps_and_budgets.ipynb
+jupyter nbconvert --to notebook --execute --inplace book/fundamentals-batches-small-steps-and-budgets/batches-steps-and-budgets/batches_steps_and_budgets.ipynb
 ```
 
 ## What is not shown
@@ -291,4 +291,4 @@ nothing yet: the steps are too few. With 100 steps it is `1 − 0.12 =
 - [@hoffmann2022chinchilla]
 - [@smith2018dont]
 
-Previous: [21. Dropout, noise and other regularisers](../../fundamentals-dropout-noise-and-other-regularisers/dropout-and-noise/README.md) · Next: [23. Adam, AdamW and clipping](../../fundamentals-adam-adamw-and-clipping/adam-and-clipping/README.md)
+Previous: [Dropout, noise and other regularisers](../../fundamentals-dropout-noise-and-other-regularisers/dropout-and-noise/README.md) · Next: [Adam, AdamW and clipping](../../fundamentals-adam-adamw-and-clipping/adam-and-clipping/README.md)

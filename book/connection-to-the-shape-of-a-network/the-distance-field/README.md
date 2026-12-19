@@ -1,10 +1,10 @@
-# 29. The distance field
+# The distance field
 
 **In the repository:**
 [`SignedDistance.lean`](../network-slope/SignedDistance.lean),
 [`Eikonal.lean`](Eikonal.lean),
 note [`signed-distance.md`](../signed-distance/README.md).
-**You need:** chapters 1, 3 and 14.
+**You need:** chapters 2, 4 and 14.
 
 ## The idea
 
@@ -16,7 +16,7 @@ function** once you add a plus sign above the curve and a minus sign
 below. Networks that learn shapes this way are in wide use in graphics
 and 3D vision (**recalled**: Park et al. 2019 [@park2019deepsdf], DeepSDF [@park2019deepsdf]).
 
-You have been using the field since chapter 1. The nearest distance of the
+You have been using the field since chapter 2. The nearest distance of the
 theorem is the field, read at the data points. So this project has been
 about signed distance functions from the start, without the sign.
 
@@ -41,7 +41,7 @@ Take the line `y = 3x`. Its height has slope 3. Look at the point
 - The height above the line is 1. The nearest point of the line is
   `(0.3, 0.9)`. The distance to it is `√(0.3² + 0.1²) = √0.1`, which is
   about 0.316. That is the field at `(0, 1)`. It is `1 / √10`, as in
-  chapter 3.
+  chapter 4.
 - The point is above the line, so its signed distance is +0.316. The
   point `(1, 0)` is below the line, at distance `|3 − 0| / √10`, about
   0.949, so its signed distance is −0.949.
@@ -58,7 +58,7 @@ Take the line `y = 3x`. Its height has slope 3. Look at the point
 ![Diagram of the example, a schematic drawn by a script from the chapter's numbers: the signed distance field of the line y = 3x with the points (0, 1) at plus 0.316, (1, 0) at minus 0.949 and the half way point (0.15, 0.95) at 0.158, a safe step of 0.316 against a step of 1, the gradient of the field with length 1, and the field falling at rate 1 along the walk while the height falls faster.](../../fundamentals-the-perceptron-xor-and-no-free-lunch/the-perceptron/diagram-distance-field-gradient.png)
 
 *Diagram of the example above, drawn from its numbers by
-`book/fundamentals-the-perceptron-xor-and-no-free-lunch/the-perceptron/diagrams_ch25_to_32.ipynb`; it is a schematic, not a measurement. Look at the right panel: walking straight to the line, the blue field falls by exactly what you walk, while the orange height above the line falls about three times as fast.*
+`book/fundamentals-the-perceptron-xor-and-no-free-lunch/the-perceptron/diagrams.ipynb`; it is a schematic, not a measurement. Look at the right panel: walking straight to the line, the blue field falls by exactly what you walk, while the orange height above the line falls about three times as fast.*
 
 ## The statement
 
@@ -195,12 +195,12 @@ difficulty.
 The conjecture's loss is the mean size of the field at the data, so this
 chapter is the loss itself. A squigglier line has a field that is small in
 more of space, and that is the theorem. The ideas used are **slope** and
-**nearness**, from chapters 3 and 4. The new fact is that nearness has a
+**nearness**, from chapters 4 and 5. The new fact is that nearness has a
 slope of its own, and that slope is exactly one.
 
 ## Run it yourself
 
-[`ch29_the_distance_field.ipynb`](ch29_the_distance_field.ipynb) measures the field of sines of amplitude one, with
+[`the_distance_field.ipynb`](the_distance_field.ipynb) measures the field of sines of amplitude one, with
 slope limits 1, 2, 5, 10, 20 and 40, as the exact distance to a polyline of 600 000 samples. It reproduces the example by hand: the field at
 `(0, 1)` is 0.316, at `(1, 0)` it is 0.949 with a negative sign, and halfway to the nearest point it is 0.158. Over 5 000 random pairs per curve, with gaps from `1e-3` to 0.5, the largest change in the field per unit moved was 0.99999995, 0.99999998, 0.99999999, 0.99999976, 0.99999989 and 0.99999981 for slope limits 1, 2, 5, 10, 20 and 40: at most one, and close to it. Over 5 000 more pairs per curve taken toward the nearest point it was 1.00000000 on every curve, which is the identity of the next claim, so these show that the bound is attained and the random pairs show that it is not exceeded. The vertical error, taken from its formula, reached 40.012 at slope limit 40, which is its bound
 `√(1 + slope_limit²)`, so that is **from the formula** and not a measurement. Walking a random fraction of the way to the nearest point, the field matched `(1 − fraction) × field` to
@@ -209,7 +209,7 @@ point straight above or below fell by less than the length walked in 97 percent 
 Steps as long as the field crossed the curve in 0 of 3 000 tries at slope limits 5 and 20, and so did the height divided by `√(1 + slope_limit²)`,
 while steps as long as the height alone crossed it in 2 015 of 3 000 tries at slope limit 5 and 2 463 at slope limit 20. The control for the walk (toward the point straight above or below) was redesigned after its first prediction failed: the first version asked for the field to land above the rule by an absolute 0.05 on the steep curves, which was a wrong prediction, since the walk is longer and the field can land below the rule; it was replaced by the ratio of the fall to the length walked before the claim was rerun, and no threshold was loosened. The control for the vertical error (a ratio of 40.01 at slope limit 40) is the gradient length of its formula, so it is printed as by construction and not counted. The field was at most `8.0e-08` on
 the curve, and `vertical / nearest` reached 40.010 against the bound 40.012. 15 checks could fail and passed; 5 lines are printed as by construction and are not counted (the vertical error bound and its steep control, and the three items of claim 4). This is evidence from sines, not a proof. Run it with
-`jupyter nbconvert --to notebook --execute --inplace book/connection-to-the-shape-of-a-network/the-distance-field/ch29_the_distance_field.ipynb`.
+`jupyter nbconvert --to notebook --execute --inplace book/connection-to-the-shape-of-a-network/the-distance-field/the_distance_field.ipynb`.
 
 ## What is not shown
 
@@ -247,4 +247,4 @@ fell by exactly that, from 0.8 to 0.6. (3) No. By
 
 - [@park2019deepsdf]
 
-Previous: [28. The slope of a network](../the-slope-of-a-network/README.md) · Next: [34. Capacity and compression](../capacity-and-compression/README.md)
+Previous: [The slope of a network](../the-slope-of-a-network/README.md) · Next: [Capacity and compression](../capacity-and-compression/README.md)

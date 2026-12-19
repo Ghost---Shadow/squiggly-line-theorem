@@ -1,4 +1,4 @@
-# 15. Averages
+# Averages
 
 **In the repository:**
 [`Attention.lean`](../../fundamentals-attention/attention/Attention.lean),
@@ -23,7 +23,7 @@ This chapter is that one property, used five times.
 
 ![Diagram of an average as weights on values, a schematic drawn by a script from the chapter's numbers: the values 2, 4 and 9 on a number line with three choices of shares, each average inside the region from 2 to 9, and on the right an input half way between a five-finger and a six-finger example, answering 5.5.](../../connection-to-the-shape-of-a-network/the-lift/diagram-average-as-weights.png)
 
-*Diagram of the average, drawn by `book/connection-to-the-shape-of-a-network/the-lift/diagrams_ch09_to_16.ipynb` from
+*Diagram of the average, drawn by `book/connection-to-the-shape-of-a-network/the-lift/diagrams.ipynb` from
 the values 2, 4 and 9 and from the five and six fingers below; it is a
 schematic, not a measurement, and the three sets of shares are examples. On the
 left, look at the black triangle: however the shares change, it stays inside
@@ -101,7 +101,7 @@ has three short facts.
   the other a hand with six, the answer is a blend of the two.
 - Telling `count` from `count + 1` takes slope at least one over the
   distance between the inputs (`sharp_count_costs_slope`, the
-  statement you read in chapter 2).
+  statement you read in chapter 3).
 
 **From the formula** (the denoiser evaluated, not trained), and the head
 **evaluated** (a softmax computed on chosen scores, not trained or fitted). For two examples at 0 and 1 read as five and six fingers, the
@@ -136,7 +136,7 @@ draws six fingers. That needs experiments.
 
 ## Run it yourself
 
-[`ch15_averages.ipynb`](ch15_averages.ipynb) has one experiment for each rule of this
+[`averages.ipynb`](averages.ipynb) has one experiment for each rule of this
 chapter. Of its printed lines, 23 are checks that could fail and passed, and 10 are
 marked "by construction, cannot fail" and are not evidence (they hold by symmetry,
 by the grid, or by algebra). It is evidence, not a proof: the proofs are in Lean.
@@ -187,7 +187,7 @@ temperature sweep are **evaluated**, from the formula, and are labelled so.
   construction, not counted.
 
 ```bash
-jupyter nbconvert --to notebook --execute --inplace book/a-map/averages/ch15_averages.ipynb
+jupyter nbconvert --to notebook --execute --inplace book/a-map/averages/averages.ipynb
 ```
 
 ## What is not shown
@@ -209,4 +209,4 @@ jupyter nbconvert --to notebook --execute --inplace book/a-map/averages/ch15_ave
 (`equal_scores_give_the_point_half_way`). (3) An average is no steeper than its
 steepest member (chapter 14), and a sharp step needs a large slope.
 
-Previous: [14. Three ways to combine slope](../combining-slope/README.md) · Next: [16. New inputs](../new-inputs/README.md)
+Previous: [Three ways to combine slope](../combining-slope/README.md) · Next: [New inputs](../new-inputs/README.md)

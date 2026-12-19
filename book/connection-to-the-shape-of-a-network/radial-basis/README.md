@@ -107,7 +107,7 @@ exact sense of [`Compression.lean`](../../the-squiggly-line-theorem/any-function
 
 Narrow bumps reach every label and are steep. Wide bumps of modest height
 are gentle and cannot reach. Wide bumps can still fit any labels, but only
-with very large heights (**measured**: `book/connection-to-the-shape-of-a-network/the-lift/ch11_the_lift.ipynb`).
+with very large heights (**measured**: `book/connection-to-the-shape-of-a-network/the-lift/the_lift.ipynb`).
 Nothing else is traded.
 
 ## What is not shown

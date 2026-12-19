@@ -1,11 +1,11 @@
-# 52. Heat: smoothing as a way to be less steep
+# Heat: smoothing as a way to be less steep
 
 **In the repository:**
 [`HeatEquation.lean`](HeatEquation.lean),
 [`HeatSandwich.lean`](HeatSandwich.lean),
 note [`heat-equation.md`](../heat-equation/README.md),
 notebook [`heat_equation.ipynb`](heat_equation.ipynb).
-**You need:** chapters 3, 4, 6 and 51, and chapter 21 for the last statement.
+**You need:** chapters 1, 4, 5 and 51, and chapter 21 for the last statement.
 
 The squiggly line theorem charges a model for its slope. This chapter asks
 how a curve that is far too steep can be made less steep, and what that
@@ -60,7 +60,7 @@ and 4 (spread 2) at the second.
 - **The product.** 0.7979 × 0.7979 = 0.6366 and 0.3989 × 1.5958 = 0.6366, both
   `2 × bound × slope_limit / π` = `2 / π` for bound 1 and slope limit 1.
 - **The sandwich.** At time 0.5 a curve with bound 1 and slope limit 1 has
-  heated slope and vertical error at most 0.7979. The stretch of chapter 3 is
+  heated slope and vertical error at most 0.7979. The stretch of chapter 4 is
   `√(1 + 0.7979²)` = 1.2793. If the error is at its bound, the nearest
   distance is between `0.7979 / 1.2793` = 0.6237 and 0.7979.
 
@@ -138,7 +138,7 @@ for every positive time, a heated version of slope limit
 `bound / √(π × time)`.
 
 `Measurable` only rules out curves too wild to average, and `LipschitzWith
-slope_limit` is the slope limit of chapter 3.
+slope_limit` is the slope limit of chapter 4.
 `heated_curve_is_bounded_by_the_same_bound` adds that heat keeps the bound.
 The constant is sharp: the step of the example reaches it (**argued**: the
 formula `bound × erf(input / √(4 × time))` is textbook, and the notebook
@@ -170,7 +170,7 @@ The mean distance of the bell is
 no smaller constant holds. `heat_keeps_a_slope_limit` says the heated curve
 still has the slope limit: heat never steepens.
 
-The fourth statement puts these into the sandwich of chapter 3, with
+The fourth statement puts these into the sandwich of chapter 4, with
 `GET_SLOPE_AFTER_HEAT` = `min(slope_limit, bound / √(π × time))` and
 `GET_ERROR_AFTER_HEAT` = `min(slope_limit × √(4 × time / π), 2 × bound)`.
 
@@ -314,7 +314,7 @@ times the mean of `|shift|`. That mean is twice the variance times the peak:
 kept because each shifted copy has it, and an average of numbers at most a
 limit is at most the limit.
 
-**The sandwich.** Compose these with the sandwich of chapter 3. The error is
+**The sandwich.** Compose these with the sandwich of chapter 4. The error is
 at most `2 × bound` because the curve and its heated version are each at most
 `bound` in size. The product is `√time` against `1 / √time`.
 
@@ -364,14 +364,14 @@ paid for in distance, at a price that does not depend on the time: the product
 
 ## How this meets the squiggly line
 
-It uses slope and the sandwich (chapter 3), nearness (chapter 4) and the sine
-(chapter 6), and it is an average, the idea of part VI. Heat is the opposite of
+It uses slope and the sandwich (chapter 4), nearness (chapter 5) and the sine
+(chapter 1), and it is an average, the idea of part VI. Heat is the opposite of
 the squeeze: the squeeze multiplies every frequency, and heat multiplies each
 wave by a fade that falls with the frequency squared. The squiggly line
 theorem charged for slope. Heat reduces that charge at a price in distance,
-and the `tolerance` of the best-time question is chapter 4's "a small shift
+and the `tolerance` of the best-time question is chapter 5's "a small shift
 cashes it in", in numbers. Nothing here concerns the other two claims of
-chapter 6, closer to every label and no better in expected loss.
+chapter 1, closer to every label and no better in expected loss.
 
 ## Run it yourself
 
@@ -471,4 +471,4 @@ product is 3.8197. (3) Heat leaves a line unchanged
 `input_noise_on_a_line_costs_slope_squared_times_spread_squared`, and the noisy
 loss is the plain loss plus 1.
 
-Previous: [51. Sums of waves and fractal curves](../../connection-to-surfaces-and-waves/the-wave-series/README.md) · Next: [53. Gated layers: SwiGLU, products and squiggles](../../connection-to-gated-layers/gated-layers/README.md)
+Previous: [Sums of waves and fractal curves](../../connection-to-surfaces-and-waves/the-wave-series/README.md) · Next: [Gated layers: SwiGLU, products and squiggles](../../connection-to-gated-layers/gated-layers/README.md)

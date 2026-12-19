@@ -1,4 +1,4 @@
-# 19. The largest step
+# The largest step
 
 **In the repository:**
 [`EdgeOfStability.lean`](../../fundamentals-classification/cross-entropy/EdgeOfStability.lean),
@@ -53,7 +53,7 @@ promises at least `8 × (1 + 3 × 0.5) = 20`. It holds.
 
 ![Diagram of the example of this chapter, a schematic drawn by a script from the chapter's numbers. Three bowls for a direction of strength 10 with the error starting at 8: at learning rate 0.15 the steps hop across the bottom and land lower (8, −4, 2, −1), at 0.20, the edge 2 / 10, they land on the mirror point at the same height (8, −8, 8, −8), at 0.25 they land higher each time (8, −12, 18, −27).](../../fundamentals-the-shortest-trip/the-shortest-trip/diagram-edge-hops.png)
 
-*Diagram of the table above, drawn from its numbers by `book/fundamentals-the-shortest-trip/the-shortest-trip/diagrams_ch17_to_24.ipynb`; it is a schematic, and the bowl is drawn as the square of the error. Look at how high each landing point sits: below the edge each hop lands lower, on the edge at the same height, past it higher.*
+*Diagram of the table above, drawn from its numbers by `book/fundamentals-the-shortest-trip/the-shortest-trip/diagrams.ipynb`; it is a schematic, and the bowl is drawn as the square of the error. Look at how high each landing point sits: below the edge each hop lands lower, on the edge at the same height, past it higher.*
 
 **Measured**, on a model with strengths 1.03 to 17.28 whose edge is
 `2 / strongest = 0.1158`. Half the limit, the limit and 1.05 times the limit
@@ -190,7 +190,7 @@ is the idea of chapter 15.
 
 ## Run it yourself
 
-[`ch19_the_largest_step.ipynb`](ch19_the_largest_step.ipynb)
+[`the_largest_step.ipynb`](the_largest_step.ipynb)
 runs plain gradient descent on a model that is linear in its weights (sine
 and cosine features, and a square matrix whose strengths 1, 2, 4 and 9 were
 set by construction, so that kernel is not evidence), and projects the error on
@@ -216,7 +216,7 @@ which is where that equality stops. The answers below came out as edge 0.04, the
 0.2 with 0.6. The notebook has 29 checks that can fail, and two lines marked "by
 construction, cannot fail" that are not counted. This is evidence for a
 fixed kernel, not a proof, and it does not test the open questions below. Run it
-with `jupyter nbconvert --to notebook --execute --inplace book/connection-to-how-training-works/the-largest-step/ch19_the_largest_step.ipynb`.
+with `jupyter nbconvert --to notebook --execute --inplace book/connection-to-how-training-works/the-largest-step/the_largest_step.ipynb`.
 
 ## What is not shown
 
@@ -247,4 +247,4 @@ factor is `1 − 0.2 × 2 = 0.6`, which is `(8 − 2) / (8 + 2)`, by
 
 - [@cohen2021edge]
 
-Previous: [59. The prompt: saying it again, and working in steps](../../connection-to-transformers/the-prompt/README.md) · Next: [44. Benign overfitting](../../connection-to-generalisation-and-robustness/benign-overfitting/README.md)
+Previous: [The prompt: saying it again, and working in steps](../../connection-to-transformers/the-prompt/README.md) · Next: [Benign overfitting](../../connection-to-generalisation-and-robustness/benign-overfitting/README.md)

@@ -1,13 +1,13 @@
-# 28. The slope of a network
+# The slope of a network
 
 **In the repository:**
 [`NetworkSlope.lean`](../../fundamentals-the-perceptron-xor-and-no-free-lunch/the-perceptron/NetworkSlope.lean),
 note [`network-slope.md`](../network-slope/README.md).
-**You need:** chapters 3 and 14.
+**You need:** chapters 4 and 14.
 
 ## The idea
 
-Chapter 3 said a curve is near its data only by being steep. So the
+Chapter 4 said a curve is near its data only by being steep. So the
 first thing to ask of a network is how steep it can be. A network is a
 stack of layers, and a stack is easy to measure: if you know how much
 each layer can stretch a distance, you know how much the whole stack can.
@@ -25,7 +25,7 @@ on the last copy. The stretches multiply.
 A network has three layers with slopes at most 2, 0.5 and 3, and a
 readout of slope at most 1. The product is `2 × 0.5 × 3 × 1 = 3`.
 
-At a data point the vertical error is 1. By chapter 3 the nearest
+At a data point the vertical error is 1. By chapter 4 the nearest
 distance is at least `1 / √(1 + 3²) = 1 / √10`, which is about 0.32. This
 network cannot pass closer to that point than 0.32 unless its slope is
 larger than 3.
@@ -44,7 +44,7 @@ its weight: up, down, up. The score changes by
 ![Diagram of the example, a schematic drawn by a script from the chapter's numbers: a gap of 1 cm stretched by layers of slope 2, 0.5, 3 and 1 becomes at most 2, 1, 3 and 3 cm; a score of 0.6 under slope limit 3 cannot reach zero before a move of 0.2; and a linear model with weights 2, minus 3 and 1 changes by 0.15 plus 0.1 plus 0.05 equals 0.3 under a nudge of 0.05.](../../fundamentals-the-perceptron-xor-and-no-free-lunch/the-perceptron/diagram-slopes-multiply.png)
 
 *Diagram of the example above, drawn from its numbers by
-`book/fundamentals-the-perceptron-xor-and-no-free-lunch/the-perceptron/diagrams_ch25_to_32.ipynb`; it is a schematic, not a measurement. Look at the top row: the slopes multiply along the chain, so the last gap is at most 3 times the first.*
+`book/fundamentals-the-perceptron-xor-and-no-free-lunch/the-perceptron/diagrams.ipynb`; it is a schematic, not a measurement. Look at the top row: the slopes multiply along the chain, so the last gap is at most 3 times the first.*
 
 ## The statement
 
@@ -103,7 +103,7 @@ Dividing both sides by `slope_limit` gives the move of at least
 The rest of the file is named here. `relu_slope_is_at_most_one` says a ReLU has
 slope at most one. `layer_slope_is_at_most_weight_size` says a layer made of
 weights followed by such an activation is no steeper than the size of its
-weights. `vertical_error_of_network_is_at_most_stretch_times_nearest_distance` is the chapter 3 sandwich with the
+weights. `vertical_error_of_network_is_at_most_stretch_times_nearest_distance` is the chapter 4 sandwich with the
 product of slopes in place of the slope limit. `backpropagation_runs_the_layers_in_reverse`
 says the transpose of a two-step map is the two transposes in reverse
 order. `gradient_coming_back_is_at_most_the_same_product` says its size is at most the product of
@@ -168,7 +168,7 @@ that through depth.
 
 ## How this meets the squiggly line
 
-This chapter is chapter 3 applied to a stack. The idea used is **slope**,
+This chapter is chapter 4 applied to a stack. The idea used is **slope**,
 and the new fact is that slopes multiply when layers are stacked, which is
 the first of the three answers of chapter 14. The fold of chapter 8 enters
 through the ReLU, whose slope is at most one: a fold costs no slope, and
@@ -176,7 +176,7 @@ the slope of a network comes from its weights.
 
 ## Run it yourself
 
-[`ch28_the_slope_of_a_network.ipynb`](ch28_the_slope_of_a_network.ipynb)
+[`the_slope_of_a_network.ipynb`](the_slope_of_a_network.ipynb)
 builds random ReLU networks (width 64, input dimension 64, Gaussian weights) and
 takes each layer's slope as the spectral norm of its weight matrix. In 96
 networks of 1 to 8 layers, the largest gradient norm found over 3000 inputs
@@ -200,7 +200,7 @@ searches: the best of 20 000 random nudges in 100 dimensions reached 0.31 of
 the bound, and over all 4096 corners of the box in 12 dimensions none passed
 it. These are measurements of random networks, not a proof; the proofs are in
 `NetworkSlope.lean`. Run it with
-`jupyter nbconvert --to notebook --execute --inplace book/connection-to-the-shape-of-a-network/the-slope-of-a-network/ch28_the_slope_of_a_network.ipynb`.
+`jupyter nbconvert --to notebook --execute --inplace book/connection-to-the-shape-of-a-network/the-slope-of-a-network/the_slope_of_a_network.ipynb`.
 
 ## What is not shown
 
@@ -236,4 +236,4 @@ no nudge of that size does more.
 - [@bartlett2017spectrally]
 - [@goodfellow2015explaining]
 
-Previous: [11. The lift](../the-lift/README.md) · Next: [29. The distance field](../the-distance-field/README.md)
+Previous: [The lift](../the-lift/README.md) · Next: [The distance field](../the-distance-field/README.md)

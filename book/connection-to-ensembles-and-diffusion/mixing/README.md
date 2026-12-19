@@ -1,4 +1,4 @@
-# 38. Mixing: graphs, noise schedules and guidance
+# Mixing: graphs, noise schedules and guidance
 
 **In the repository:**
 [`Mixing.lean`](Mixing.lean),
@@ -39,7 +39,7 @@ signal's share is `0.9^10`, about 0.35, and the noise's share is 0.65.
 
 ![Diagram of mixing, a schematic drawn by a script from the chapter's numbers. Left: a 3 by 3 table of weights whose rows add to 1 with every weight at least 0.2. Middle: the values of three nodes over three layers inside grey bars of 10, 4, 1.6 and 0.64, the bound 10 times 0.4 per layer. Right: the signal's share 0.9 to the power of the steps against the noise's share, 0.35 and 0.65 after ten steps. The node values and rows other than 0.5, 0.3, 0.2 are illustrative.](../../fundamentals-convolution/convolution/diagram-mixing-graph-and-noise.png)
 
-*Diagram of the graph and noising examples above, drawn from their numbers by `book/fundamentals-convolution/convolution/diagrams_ch33_to_40.ipynb`; it is a schematic, not a measurement. The first row of the table, the weight floor, the range and the noise_rate are the text's; the node values 0, 5 and 10 and the other two rows are an illustration. Look at the middle panel: the nodes are pulled together and never leave the shrinking grey bar. On the right the signal's share falls by a factor of 0.9 per step.*
+*Diagram of the graph and noising examples above, drawn from their numbers by `book/fundamentals-convolution/convolution/diagrams.ipynb`; it is a schematic, not a measurement. The first row of the table, the weight floor, the range and the noise_rate are the text's; the node values 0, 5 and 10 and the other two rows are an illustration. Look at the middle panel: the nodes are pulled together and never leave the shrinking grey bar. On the right the signal's share falls by a factor of 0.9 per step.*
 
 **Guidance.** Without the prompt the model predicts 1, with it 2, and the
 guidance strength is 1. The guided prediction is `2 × 2 − 1 × 1 = 3`. The
@@ -212,7 +212,7 @@ average, and it can leave the region an average must stay in.
 
 ## Run it yourself
 
-[`ch38_mixing.ipynb`](ch38_mixing.ipynb) checks each statement on small models with 21 `[PASS]` lines. An experiment is
+[`mixing.ipynb`](mixing.ipynb) checks each statement on small models with 21 `[PASS]` lines. An experiment is
 evidence, not a proof. Numbers marked **measured** came from running a model; **from the formula** means the chapter's own
 formula was evaluated; two checks are by construction and are not evidence. Graph layer (**measured**): in 300 random graphs on 5 nodes with
 floor 0.1, every layer through 8 left a spread at most `0.5^k` times the range, the worst spread being 0.724 of the
@@ -230,7 +230,7 @@ for the labels 1, 2, 100. The mean square overlap was exact to 3.0e-16 in 10 dim
 in 100 (standard error 3.1e-05); with two coordinates made equal it was 1.960 where the formula gives 0.980.
 
 ```bash
-jupyter nbconvert --to notebook --execute --inplace book/connection-to-ensembles-and-diffusion/mixing/ch38_mixing.ipynb
+jupyter nbconvert --to notebook --execute --inplace book/connection-to-ensembles-and-diffusion/mixing/mixing.ipynb
 ```
 
 ## What is not shown
@@ -261,4 +261,4 @@ jupyter nbconvert --to notebook --execute --inplace book/connection-to-ensembles
 (`guidance_is_not_an_average`). (3) `0.5^3 = 0.125`
 (`signal_share_after_many_noising_steps`).
 
-Previous: [37. Ensembles and the ideal denoiser](../ensembles-and-the-denoiser/README.md) · Next: [48. The waves of the primes](../../connection-to-famous-problems/the-waves-of-the-primes/README.md)
+Previous: [Ensembles and the ideal denoiser](../ensembles-and-the-denoiser/README.md) · Next: [The waves of the primes](../../connection-to-famous-problems/the-waves-of-the-primes/README.md)

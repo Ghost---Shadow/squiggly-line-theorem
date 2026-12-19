@@ -1,4 +1,4 @@
-# 56. Keeping what was computed
+# Keeping what was computed
 
 **In the repository:**
 [`LongContext.lean`](../attending-to-less/LongContext.lean),
@@ -346,4 +346,4 @@ outputs may or may not.
 - [@bolya2023tome]
 - [@gim2024promptcache]
 
-Previous: [55. Attending to less: long context, part 2](../attending-to-less/README.md) · Next: [57. Putting less in](../putting-less-in/README.md)
+Previous: [Attending to less: long context, part 2](../attending-to-less/README.md) · Next: [Putting less in](../putting-less-in/README.md)

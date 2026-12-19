@@ -1,4 +1,4 @@
-# 23. Adam, AdamW and clipping
+# Adam, AdamW and clipping
 
 **In the repository:**
 [`StepRules.lean`](StepRules.lean),
@@ -47,7 +47,7 @@ gradient from the loss.
 
 ![Diagram of the example of this chapter, a schematic drawn by a script from the chapter's numbers. Left: the length of one step in a strong direction (strength 100) and a weak one (strength 0.01) for plain descent, 150 and 0.015, and for the sign rule, 0.5 in both. Middle: the gap of 3 closing by 0.5 a step to zero in 6 steps under the sign rule, against 2.91 left after 6 steps under plain descent with strength 0.01. Right: a weight of 4 and a weight of 0.1 after one step with decay put inside Adam (3.9 and 0) and with AdamW (3.8 and 0.095).](../../fundamentals-the-shortest-trip/the-shortest-trip/diagram-adam-scaling.png)
 
-*Diagram of the example above, drawn from its numbers by `book/fundamentals-the-shortest-trip/the-shortest-trip/diagrams_ch17_to_24.ipynb`; it is a schematic, not a measurement, and it does not draw the clipping paragraph. On the left, look at the two orange bars: whatever the strength, the sign rule takes the same step. On the right, look at the small weight: inside Adam it is gone, under AdamW it keeps its proportion.*
+*Diagram of the example above, drawn from its numbers by `book/fundamentals-the-shortest-trip/the-shortest-trip/diagrams.ipynb`; it is a schematic, not a measurement, and it does not draw the clipping paragraph. On the left, look at the two orange bars: whatever the strength, the sign rule takes the same step. On the right, look at the small weight: inside Adam it is gone, under AdamW it keeps its proportion.*
 
 Clipping: with `limit = 2` and `learning_rate = 0.1`, a gradient of
 length 100 is cut to length 2. After 50 steps the weights have moved at
@@ -180,13 +180,13 @@ The idea used is **travel** (chapter 9) and the **kernel** (chapter 10).
 Gradient descent moves through the kernel, so each direction has its own
 rate. The sign rule leaves the kernel out. Clipping and rounding are
 statements about how far the weights go, and the lift (chapter 11) turns
-that distance into slope. By the slope sandwich (chapter 3), a model
+that distance into slope. By the slope sandwich (chapter 4), a model
 whose lift stretches a great deal is one that runs near its data by being
 steep, and it is also the model that is hardest to round (**argued**).
 
 ## Run it yourself
 
-[`ch23_adam_and_clipping.ipynb`](ch23_adam_and_clipping.ipynb)
+[`adam_and_clipping.ipynb`](adam_and_clipping.ipynb)
 uses one weight at a time with a quadratic loss, and Adam with no memory.
 Nothing in it is a fit to data or a training run, so "run" below means a step
 rule iterated on a weight, and "from the formula" means one step evaluated.
@@ -253,4 +253,4 @@ is made only on a landscape whose directions are the coordinates.
 - [@loshchilov2019decoupled]
 - [@pascanu2013difficulty]
 
-Previous: [22. Batches, small steps and budgets](../../fundamentals-batches-small-steps-and-budgets/batches-steps-and-budgets/README.md) · Next: [31. Skips and normalisation](../../fundamentals-skips-and-normalisation/skips-and-normalisation/README.md)
+Previous: [Batches, small steps and budgets](../../fundamentals-batches-small-steps-and-budgets/batches-steps-and-budgets/README.md) · Next: [Skips and normalisation](../../fundamentals-skips-and-normalisation/skips-and-normalisation/README.md)
