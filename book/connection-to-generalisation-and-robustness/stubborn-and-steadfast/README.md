@@ -542,7 +542,7 @@ the **stubbornness order of the egg carton is the order of the products**, and:
 - **The spread of the strengths multiplies.** Across, the weakest strength is 27 times
   below the strongest; up, 6.9 times; in the egg carton, 184 times. A model that is
   moderately hard to fit along each input is very hard to fit along both. This is why the
-  wall of [chapter 61](../../connection-to-double-descent/double-descent/README.md) is no lower with two inputs
+  wall of [chapter 62](../../connection-to-double-descent/double-descent/README.md) is no lower with two inputs
   (**argued**: the travel along a pattern is the residual over the root of its strength).
 
 The same holds for the strength of any product pattern, eigen-pattern or not
@@ -794,7 +794,7 @@ With the two orders in Lean, these can now be stated. Each is an item, not a res
    `K[i, i]`. State when the two orders of points agree.
 2. **The order under training.** Everything here is for fixed features. In a trained network
    the features move, and `K[i, i]` with them.
-3. **Pruning by steadfastness.** [Chapter 45](../pruning-and-forgetting/README.md) prunes
+3. **Pruning by steadfastness.** [Chapter 46](../pruning-and-forgetting/README.md) prunes
    weights. The points that a pruned model still gets right should be the steadfast ones;
    Theorem 5 gives the bound to test.
 4. **Steadfast points and noisy labels.** A point's own label has an influence on the fit at

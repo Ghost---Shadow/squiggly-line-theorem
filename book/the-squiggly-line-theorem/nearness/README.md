@@ -3,11 +3,11 @@
 **In the repository:**
 [`Oscillation.lean`](Oscillation.lean),
 [`Coverage.lean`](Coverage.lean).
-**You need:** chapters 2 to 4.
+**You need:** chapters 3 to 5.
 
 > **Why it matters.** "Squigglier curves start closer" is only a picture until "squiggly" is a number. The reach is that number, and with it the first claim of the conjecture can be proved.
 >
-> **Where it fits.** The Geometry claim: a squigglier curve is closer to its data. It is the other half of chapter 4, which says what that closeness forces in slope.
+> **Where it fits.** The Geometry claim: a squigglier curve is closer to its data. It is the other half of chapter 5, which says what that closeness forces in slope.
 
 ## The idea
 
@@ -115,7 +115,7 @@ changes the answer at that input. **argued**
 
 ![The curve 0.8 sin(8x) in light purple and a target in black. For each of seventeen inputs, an arrow runs sideways to the input where the model equals the target there. No arrow is longer than pi over 8.](the-warp.png)
 
-**3. The slope tax.** Put chapter 4 after fact 1:
+**3. The slope tax.** Put chapter 5 after fact 1:
 
 ```
 vertical_error ≤ √(1 + slope_limit²) × reach

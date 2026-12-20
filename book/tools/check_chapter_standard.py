@@ -7,7 +7,7 @@
 `book/tools/check_book.py` calls this module (it passes --require-diagrams on unless --allow-missing-diagrams is given), so
 the book check runs it too. It applies to every chapter file `NN-name.md` with
 NN of 01 or more; the preface `00-` is exempt from all four points, and chapter
-3 ("How to read a proof here") has nothing to measure, so it needs only points
+4 ("How to read a proof here") has nothing to measure, so it needs only points
 1 and 3.
 
 The exact test, on the text of the chapter (fenced blocks other than the Lean
@@ -30,7 +30,7 @@ check of point 1 are ignored when looking for images):
 4. GRAPH. At least one image that is not a diagram of point 3, and a heading
    "Run it yourself" (any level). A problem if either is missing.
 
-Chapter 3 is checked for points 1 and 3 only.
+Chapter 4 is checked for points 1 and 3 only.
 """
 import pathlib
 import re
@@ -84,7 +84,7 @@ def check_chapter(chapter):
     problems, diagram = [], []
     if number == 0:
         return problems, diagram
-    measured = number != 3
+    measured = number != 4
 
     lean_found, lean_missing = existing(LEAN_PATH, text, chapter.parent)
     if not lean_found and not re.search(r"```lean\n", text):

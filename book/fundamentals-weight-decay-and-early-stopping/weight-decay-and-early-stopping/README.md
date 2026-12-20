@@ -5,7 +5,7 @@
 [`WhenToStop.lean`](WhenToStop.lean),
 notes [`README.md`](README.md) and
 [`when-to-stop.md`](../when-to-stop/README.md).
-**You need:** chapters 10 and 13.
+**You need:** chapters 11 and 14.
 
 ## The idea
 
@@ -16,7 +16,7 @@ parameters** means using a model far bigger than the data needs. They
 look unlike each other. The first two are known to act alike
 (**recollected**: Goodfellow, Bengio and Courville 2016, section 7.8).
 
-Chapter 10 gives the way to see why. Along a pattern of the labels with
+Chapter 11 gives the way to see why. Along a pattern of the labels with
 strength `kernel_strength`, training shrinks the error by a fixed factor
 per step. Weight decay adds a penalty `decay_strength` on how far the
 weights have moved from where they started. Then the error along that
@@ -91,7 +91,7 @@ theorem early_stopping_leaves_at_most_what_weight_decay_leaves
 error left is at most one over one plus steps times rate.
 
 Here `rate` is `learning_rate × kernel_strength`, the number from
-chapter 10. The name `ridge_share` is the share weight decay leaves
+chapter 11. The name `ridge_share` is the share weight decay leaves
 once it is matched to the stopping time. A **ridge** fit is the old
 statistics name for the weight-decay fit.
 
@@ -149,7 +149,7 @@ the start error times `decay_strength / (kernel_strength +
 decay_strength)`.
 
 `residual_is_stretched` is that condition: the kernel applied to the
-error is `kernel_strength` times the error, as in chapter 10. `GET_RIDGE_FIT`
+error is `kernel_strength` times the error, as in chapter 11. `GET_RIDGE_FIT`
 is the start weights plus the adjoint of the error divided by
 `kernel_strength + decay_strength`. The theorems `weight_decay_fit_is_a_resting_point` and
 `decay_step_rests_at_the_weight_decay_fit` say that this fit is where gradient descent with
@@ -204,7 +204,7 @@ All three add a floor to the strength of every pattern:
 
 A pattern weaker than the floor is not learned and does little harm. One stronger is learned
 almost as before. The other regularisers, in the same terms (lasso, noise on the input,
-adversarial training, mixup, distillation), are in chapter 21.
+adversarial training, mixup, distillation), are in chapter 22.
 
 ## When to stop
 
@@ -249,7 +249,7 @@ theorem best_share_to_learn_is_signal_over_signal_plus_noise
 *In words:* the best share to learn is signal over signal plus noise: here
 `0.16 / 0.20 = 0.8`. The error falls until that share and rises after
 (`error_along_a_pattern_falls_until_the_best_share_and_rises_after`). Each pattern reaches
-its best share at its own step count, because each runs on its own clock ([chapter 18](../../fundamentals-strong-directions-first/strong-directions-first/README.md)). One
+its best share at its own step count, because each runs on its own clock ([chapter 19](../../fundamentals-strong-directions-first/strong-directions-first/README.md)). One
 step count for the whole model is a compromise between the patterns.
 
 **The rules.**
@@ -273,8 +273,8 @@ the page has it).
 
 ## How this meets the squiggly line
 
-This uses the kernel and the one factor per step of chapters 10 and 13.
-It also uses travel (chapter 9). A weak pattern is a long trip in weight
+This uses the kernel and the one factor per step of chapters 11 and 14.
+It also uses travel (chapter 10). A weak pattern is a long trip in weight
 space, and a long trip disturbs the function everywhere. Each habit
 refuses the long trips and takes the short ones.
 
@@ -322,7 +322,7 @@ jupyter nbconvert --to notebook --execute --inplace book/fundamentals-weight-dec
   because the model is linear, but the sum is not written out.
 - This is a model linear in its weights with squared error and a fixed
   kernel. Weight decay inside Adam behaves differently: that is proved, for
-  Adam with no memory, under AdamW in chapter 23. Deep networks are **open**.
+  Adam with no memory, under AdamW in chapter 24. Deep networks are **open**.
 
 ## Check yourself
 

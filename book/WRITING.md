@@ -7,7 +7,7 @@ yours. Everything else you need is here.
 ## The book and its reader
 
 The book is a guided tour of the machine-checked proofs in this
-repository. Parts I to III (chapters 1 to 16) are written. They give the
+repository. Parts I to III (chapters 1 to 17) are written. They give the
 theorem, the tools, and a short map of what the tools say about deep
 learning. Parts IV to VII, which you are writing, go through the
 supporting proofs **one topic per chapter**, gently, and connect each to
@@ -15,7 +15,7 @@ the research or the practice it is about.
 
 The reader can read Python and remembers school mathematics. They do not
 know Lean, and they may not know the deep-learning result the chapter is
-about. They have read chapters 1 to 16.
+about. They have read chapters 1 to 17.
 
 ## Your job
 
@@ -80,7 +80,7 @@ lost the thread between chapters). Write them for a reader who has just finished
   reader can do, see or no longer believe after the page. It names no Lean theorem and no symbol.
   "This chapter shows the proof of X" is not a reason; "without it, Y could not be said" is.
 - *Where it fits* is one or two sentences: which of the three claims of the conjecture the page is about
-  (Geometry, Parameters or Learning, chapter 2), or which tool of the map it is, and which page comes
+  (Geometry, Parameters or Learning, chapter 3), or which tool of the map it is, and which page comes
   before and after in the argument. A page that is a tool or an aside says so.
 - Do not repeat the first paragraph of "The idea". If the box and the paragraph say the same thing,
   keep the box and shorten the paragraph.
@@ -96,7 +96,7 @@ lost the thread between chapters). Write them for a reader who has just finished
 - **The statement.** One to three statements copied from the Lean file,
   the most important first. After each, a line starting *Read aloud:*
   that says it in one plain sentence, and a short explanation of any
-  name or symbol chapters 1 to 16 did not introduce. Other results of
+  name or symbol chapters 1 to 17 did not introduce. Other results of
   the file can be named in a sentence with their theorem name in
   backticks, without being quoted.
 - **Why it is true.** The argument in words, in a few short paragraphs,
@@ -245,7 +245,7 @@ says "diagram" or "schematic" and which says it is drawn from the chapter's
 numbers or by a script, in its alt text or the caption below it). A missing
 diagram is a problem (since 2 Dec 2026, when every chapter had one); for a
 draft, `python book/tools/check_book.py --allow-missing-diagrams` makes it a
-warning with a summary line `N chapters without a diagram`. The preface is exempt; chapter 3 needs only the Lean reference and the
+warning with a summary line `N chapters without a diagram`. The preface is exempt; chapter 4 needs only the Lean reference and the
 diagram. The docstring of the script gives the exact test.
 
 ## Your report
@@ -292,7 +292,7 @@ Every page is `book/<part>/<page>/README.md`; its Lean files, notebooks and figu
 | 15 | `a-map/averages/README.md` | Averages (map of part VI) |
 | 16 | `a-map/new-inputs/README.md` | New inputs (map of part VII) |
 
-### Part IV. Training, proof by proof (map: chapter 13)
+### Part IV. Training, proof by proof (map: chapter 14)
 
 | # | File | Title | Lean files | Notes |
 |---|---|---|---|---|
@@ -308,7 +308,7 @@ Every page is `book/<part>/<page>/README.md`; its Lean files, notebooks and figu
 | 26 | `fundamentals-the-perceptron-xor-and-no-free-lunch/the-perceptron/README.md` | The perceptron, XOR and no free lunch | `T/Perceptron.lean` | `t/perceptron.md` |
 | 27 | `connection-to-regularisation-losses-and-games/two-players/README.md` | Two players: the GAN game | `T/GanGame.lean` | `t/gan-game.md` |
 
-### Part V. Architecture, proof by proof (map: chapter 14)
+### Part V. Architecture, proof by proof (map: chapter 15)
 
 | # | File | Title | Lean files | Notes |
 |---|---|---|---|---|
@@ -321,7 +321,7 @@ Every page is `book/<part>/<page>/README.md`; its Lean files, notebooks and figu
 | 34 | `connection-to-the-shape-of-a-network/capacity-and-compression/README.md` | Capacity and compression | `S/Capacity.lean`, `S/Bottleneck.lean`, `S/CodeLength.lean`, `S/Mixtures.lean` | `s/capacity.md`, `s/information-bottleneck.md`, `s/code-length.md` |
 | 35 | `connection-to-the-shape-of-a-network/the-landscape/README.md` | The landscape: connected fits and collapsed classes | `S/ModeConnectivity.lean`, `S/NeuralCollapse.lean` | `s/mode-connectivity.md`, `s/neural-collapse.md` |
 
-### Part VI. Averages, proof by proof (map: chapter 15)
+### Part VI. Averages, proof by proof (map: chapter 16)
 
 | # | File | Title | Lean files | Notes |
 |---|---|---|---|---|
@@ -332,7 +332,7 @@ Every page is `book/<part>/<page>/README.md`; its Lean files, notebooks and figu
 | 40 | `connection-to-similarity-and-counting/neighbours/README.md` | Neighbours | `N/Neighbours.lean` | `n/neighbours.md` |
 | 41 | `connection-to-similarity-and-counting/counting/README.md` | Counting | `N/Counting.lean` | `n/counting.md` |
 
-### Part VII. New inputs, proof by proof (map: chapter 16)
+### Part VII. New inputs, proof by proof (map: chapter 17)
 
 | # | File | Title | Lean files | Notes |
 |---|---|---|---|---|
@@ -349,7 +349,7 @@ Every page is `book/<part>/<page>/README.md`; its Lean files, notebooks and figu
 | 47 | `what-is-not-here/what-is-not-here/README.md` | What is not here |
 
 The navigation line of a chapter links the chapter before it and the
-chapter after it in this list, for example for chapter 18:
+chapter after it in this list, for example for chapter 19:
 
 ```
 Previous: [17. The shortest trip](fundamentals-the-shortest-trip/the-shortest-trip/README.md) · Next: [19. The largest step](connection-to-how-training-works/the-largest-step/README.md)

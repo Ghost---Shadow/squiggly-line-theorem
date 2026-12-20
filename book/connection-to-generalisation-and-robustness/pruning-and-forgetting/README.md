@@ -6,7 +6,7 @@
 [`LeastAction.lean`](../../fundamentals-the-shortest-trip/the-shortest-trip/LeastAction.lean),
 notes [`lottery-ticket.md`](../lottery-ticket/README.md) and
 [`README.md`](README.md).
-**You need:** chapters 9, 10 and 16.
+**You need:** chapters 10, 11 and 17.
 
 ## The idea
 
@@ -15,10 +15,10 @@ out of a trained network, because most of them seem unneeded. And they
 train a network on a second task, and watch it lose the first.
 
 Both are a change to a model that already fits something. In the book's
-terms, both are a change to the kernel of chapter 10, and a fixed kernel
+terms, both are a change to the kernel of chapter 11, and a fixed kernel
 says exactly what the change costs.
 
-Pruning takes weights away. More weights put the fit nearer (chapter 9),
+Pruning takes weights away. More weights put the fit nearer (chapter 10),
 so fewer weights should put it farther. Yet the **lottery ticket**
 hypothesis says a small network inside a big one can do as well
 (**recollected**: Frankle and Carbin 2019 [@frankle2019lottery]). The proof says when both are
@@ -67,12 +67,12 @@ the cross kernel were 0, the old error would stay 1.
 
 ## The statement
 
-Chapter 10 defined the kernel as `predict (adjoint predict ...)`. For
+Chapter 11 defined the kernel as `predict (adjoint predict ...)`. For
 pruning, `whole_predict` is the model with all its weights, `kept_predict`
 is the model with the weights you keep, and `dropped_predict` is the model
 with the weights you cut. `IS_KERNEL_SUM` says the whole kernel is the
 kept kernel plus the dropped kernel. `strengths_add` says that along a
-direction where the kept weights have one **strength** (chapter 10) and
+direction where the kept weights have one **strength** (chapter 11) and
 the dropped weights have another, the whole model has the sum.
 
 ```lean
@@ -100,7 +100,7 @@ Two more results finish the pruning half. `winning_ticket` says that if
 the dropped weights have no strength along a direction, the pruned and
 whole models keep the same error along it at every step, given the same
 starting error. `pruning_moves_the_fit_farther` says that with tight features
-(chapter 9) on both sides, the travel of the pruned model times
+(chapter 10) on both sides, the travel of the pruned model times
 `√kept_strength` equals the travel of the whole model times
 `√(kept_strength + dropped_strength)`.
 
@@ -128,7 +128,7 @@ theorem forgetting_goes_through_the_cross_kernel
 
 *Read aloud:* a gradient step on the new task changes the old errors by
 the learning rate times the **cross kernel** applied to the new errors.
-The cross kernel is `predict (adjoint new_predict ...)`: the chapter 10
+The cross kernel is `predict (adjoint new_predict ...)`: the chapter 11
 kernel, but with the old inputs on one side and the new inputs on the
 other. The weights do not appear.
 
@@ -177,11 +177,11 @@ the dropped kernel, by the meaning of `IS_KERNEL_SUM`. Apply both to the
 same direction. Each one gives its own strength times the direction, and
 the strengths add. The proof is one rewrite.
 
-**Pruning slows a direction.** By chapter 10, one step multiplies the
+**Pruning slows a direction.** By chapter 11, one step multiplies the
 error along the direction by `1 − learning_rate × strength`. After
 `step_count` steps the share left is that factor to the power
 `step_count`. The whole model has the larger strength, so its factor is
-smaller. This is the strong-directions-first result of chapter 18, used
+smaller. This is the strong-directions-first result of chapter 19, used
 twice: once for the pruned strength and once for the whole one.
 
 **A winning ticket.** With no dropped strength, the whole model has the
@@ -190,7 +190,7 @@ the same factor each step. If they start with the same error, they keep
 the same error.
 
 **The fit moves farther.** With tight features, the travel is the starting
-error divided by `√strength` (chapter 10). The pruned model has the kept
+error divided by `√strength` (chapter 11). The pruned model has the kept
 strength and the whole model has the sum. With the same starting error,
 cross-multiplying gives the statement. With kept strength 1 and dropped
 strength 3, the pruned travel is `√4 = 2` times the whole travel.
@@ -204,7 +204,7 @@ every step adds nothing, and an induction on the step count finishes it.
 **The ceiling.** Moving the weights by a distance changes the old outputs
 by at most `‖predict‖` times that distance (`forgetting_is_at_most_predict_size_times_distance`).
 Gradient descent that fits the new task has moved no further than the
-nearest fit (chapter 13, `gradient_descent_fit_is_the_nearest_fit`). The distance to
+nearest fit (chapter 14, `gradient_descent_fit_is_the_nearest_fit`). The distance to
 the nearest fit is the travel. Put the two together.
 
 ## What it explains
@@ -220,7 +220,7 @@ somewhere the data never looks.
 **Forgetting.** A step that corrects an answer at a new input also moves
 the answer at every old input the kernel ties to it. If the old label
 agrees, that is generalisation. If it disagrees, that is forgetting. It is
-the same mechanism as chapter 42, with the old task as the test set.
+the same mechanism as chapter 43, with the old task as the test set.
 Separate features, meaning a zero cross kernel, give no forgetting at all.
 The travel of the new task is the budget that forgetting cannot exceed,
 which is a reason for gentle fine-tuning: a small move spends a small
@@ -239,11 +239,11 @@ stated in that form.
 
 ## How this meets the squiggly line
 
-Travel (chapter 9) is the main idea. In pruning, cutting weights raises
+Travel (chapter 10) is the main idea. In pruning, cutting weights raises
 the travel by the exchange rate of `pruning_moves_the_fit_farther`. In
 forgetting, the travel of the new task becomes the ceiling on what the old
-task can lose. Both use the kernel and the strength of chapter 10, and
-pruning uses the one factor per step of chapter 13.
+task can lose. Both use the kernel and the strength of chapter 11, and
+pruning uses the one factor per step of chapter 14.
 
 ## Run it yourself
 

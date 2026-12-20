@@ -4,11 +4,11 @@
 [`STYLE.md`](../../notes/lean/STYLE.md),
 [`Vocabulary.lean`](Vocabulary.lean),
 [`Style.lean`](Style.lean).
-**You need:** chapter 2.
+**You need:** chapter 3.
 
 > **Why it matters.** Every claim in the book is a Lean statement. If you can read one, you can see what is actually claimed instead of trusting the prose around it.
 >
-> **Where it fits.** A tool chapter with no new idea. Read it once, with chapter 4 open beside it.
+> **Where it fits.** A tool chapter with no new idea. Read it once, with chapter 5 open beside it.
 
 A Lean theorem has two halves. The **statement** says what is true. The
 **proof** convinces the checker. To know what the repository claims, you
@@ -17,7 +17,7 @@ short Python scripts.
 
 ## A whole theorem, read line by line
 
-This is the first theorem of chapter 4, copied from
+This is the first theorem of chapter 5, copied from
 [`Sandwich.lean`](../../the-squiggly-line-theorem/slope/Sandwich.lean).
 
 ```lean
@@ -101,7 +101,7 @@ exact. Unlike a Python `float`, it has no rounding.
 
 ## The Lipschitz line
 
-The statement below, and chapter 4, use `LipschitzWith slope_limit model`
+The statement below, and chapter 5, use `LipschitzWith slope_limit model`
 and the line `{Inputs : Type*} [PseudoMetricSpace Inputs]`. Here is what
 they say.
 
@@ -148,7 +148,7 @@ then `lake build` in the `book` folder. Nothing in this book needs that.
 
 ## Check yourself
 
-Here is a statement from chapter 15.
+Here is a statement from chapter 16.
 
 ```lean
 theorem sharp_count_costs_slope

@@ -8,7 +8,7 @@ quotes it, without reading whole Lean files.
     python scripts/find_theorem.py show every_token_gets_a_share --used-by
     python scripts/find_theorem.py define COVERS_WITHIN
     python scripts/find_theorem.py file AttentionRate
-    python scripts/find_theorem.py chapter 36
+    python scripts/find_theorem.py chapter 37
     python scripts/find_theorem.py stats
     python scripts/find_theorem.py index --write            # rewrite book/notes/theorem-index.md
     python scripts/find_theorem.py index --check            # fail if that page is stale
@@ -65,7 +65,7 @@ examples:
   find_theorem.py show nearestDist_nonneg         an old name finds the new one
   find_theorem.py define COVERS_WITHIN            a definition and the theorems about it
   find_theorem.py file Attention                  one file: header and a line per declaration
-  find_theorem.py chapter 36                      the Lean names that book chapter 36 mentions
+  find_theorem.py chapter 37                      the Lean names that book chapter 37 mentions
   find_theorem.py stats                           counts, undocumented and unused theorems
   find_theorem.py index --check                   is book/notes/theorem-index.md up to date?
 
@@ -1601,7 +1601,7 @@ def render_index_page(index: Index) -> str:
     out.append("python scripts/find_theorem.py define COVERS_WITHIN")
     out.append("python scripts/find_theorem.py search --statement LipschitzWith --kind theorem --limit 5")
     out.append("python scripts/find_theorem.py file AttentionRate")
-    out.append("python scripts/find_theorem.py chapter 36")
+    out.append("python scripts/find_theorem.py chapter 37")
     out.append("```")
     out.append("")
     out.append("The output is YAML, without the keys that are empty. Add `--json` for JSON with every key.")

@@ -5,7 +5,7 @@
 [`Optimisers.lean`](../../fundamentals-strong-directions-first/spectral-bias/Optimisers.lean),
 notes [`edge-of-stability.md`](../edge-of-stability/README.md)
 and [`spectral-bias.md`](../../fundamentals-strong-directions-first/spectral-bias/README.md).
-**You need:** chapters 10, 13 and 18.
+**You need:** chapters 11, 14 and 19.
 
 ## The idea
 
@@ -13,7 +13,7 @@ Every practitioner has met a learning rate that is too big. The loss
 jumps about, then runs off to infinity. There is a largest step that
 training can take.
 
-Chapter 18 gave the reason. Along a direction of strength `strength`, a
+Chapter 19 gave the reason. Along a direction of strength `strength`, a
 step multiplies the error by `1 − learning_rate × strength`. That factor
 is below one in size, and the error shrinks, exactly when
 `learning_rate × strength` is between 0 and 2. At 2 the factor is −1. The
@@ -101,7 +101,7 @@ never grows, and `holds_at_edge`, where it keeps its size.
 
 ## Why it is true
 
-**The factor.** By chapter 18, the error after `step_count` steps is the
+**The factor.** By chapter 19, the error after `step_count` steps is the
 factor to the power `step_count`, times the start
 (`size_of_error_along_a_direction_after_many_steps`). So everything turns on
 whether `|1 − rate|` is below, at or above one. That is
@@ -180,13 +180,13 @@ and past the edge the model blows up.
 
 ## How this meets the squiggly line
 
-The strength is the kernel's (chapter 10), so the edge is a fact about
+The strength is the kernel's (chapter 11), so the edge is a fact about
 the kernel and the learning rate together. The note on flat minima shows
 that rescaling the weights changes the step size by the square of the
 scale, so what matters is the product `learning_rate × strength`, which
 rescaling leaves alone. A squigglier model has stronger directions, so
 for a fixed learning rate it sits nearer the edge. The averaging result
-is the idea of chapter 15.
+is the idea of chapter 16.
 
 ## Run it yourself
 

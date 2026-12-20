@@ -5,7 +5,7 @@
 [`NeuralCollapse.lean`](NeuralCollapse.lean),
 notes [`mode-connectivity.md`](../mode-connectivity/README.md) and
 [`neural-collapse.md`](../neural-collapse/README.md).
-**You need:** chapters 9, 10 and 14.
+**You need:** chapters 10, 11 and 15.
 
 ## The idea
 
@@ -145,7 +145,7 @@ it stays **open**.
 
 **Why the class points sum to zero.** Part of the shape in neural collapse
 is plain geometry. The farthest-apart arrangement is the centred one. And
-the counting result of chapter 34, `full_compression_merges_exactly_equal_labels`, gives the first
+the counting result of chapter 35, `full_compression_merges_exactly_equal_labels`, gives the first
 part in counting form: a layer squeezed to as many places as labels has one
 place for each class.
 
@@ -154,9 +154,9 @@ place for each class.
 The hill is a product of two differences, and a product only appears when
 weights multiply. So it is depth, the thing that made the model squiggly,
 that made the hill. A model linear in its weights is the lift of chapter
-11 with the features held fixed, and chapter 10 showed its fits form one
+12 with the features held fixed, and chapter 11 showed its fits form one
 flat sheet. How far a point must be pushed to change its label depends on
-how far apart the class points are, which is the nearness of chapter 5. The
+how far apart the class points are, which is the nearness of chapter 6. The
 simplex makes that distance as large as it can be for every pair at once.
 
 ## Run it yourself

@@ -7,7 +7,7 @@ notes [`long-context.md`](../long-context/README.md),
 [`long-context-state.md`](../long-context-state/README.md) and
 [`long-context-sources.md`](../long-context-sources/README.md),
 notebook [`long_context.ipynb`](../positions-that-carry-over/long_context.ipynb).
-**You need:** chapters 15, 34 and 36, and chapter 37 for the last remark of
+**You need:** chapters 16, 35 and 37, and chapter 38 for the last remark of
 "What it explains".
 
 A long context is expensive to read, so people read less of it. They fetch a
@@ -128,7 +128,7 @@ keeps the largest scores and sets the rest to minus infinity) makes the kept
 weights the renormalised ones above. A sliding window or a fixed stride
 (**recollected**: Child and others 2019, sparse transformers [@child2019sparse]) keeps tokens by
 position, whatever their score is, and can drop a token with a large share.
-The bound does not cover that. For it, chapter 55 has the reach of the
+The bound does not cover that. For it, chapter 56 has the reach of the
 pattern.
 
 The second statement is about a summary. A summary is any function from
@@ -248,7 +248,7 @@ same idea one level up: nothing is lost for the questions that depend on what
 the summary keeps (the second statement), and for the others the loss is a
 count, not a bound on size. Averaging the answers of several chunks of a long
 text is a different thing, an ensemble, with its own bound
-(`ensemble_error_is_at_most_average_member_error`, chapter 37).
+(`ensemble_error_is_at_most_average_member_error`, chapter 38).
 
 Two names for summaries of long contexts: map-reduce, summarise each piece and
 then the summaries (**recollected**: a pattern in the LangChain documentation,
@@ -259,14 +259,14 @@ about them.
 
 ## How this meets the squiggly line
 
-It uses averages (chapter 15) and the range of the values. The squiggly line
+It uses averages (chapter 16) and the range of the values. The squiggly line
 theorem charged a model for being steep. Here the charge for reading less is the
 dropped share, and a model whose weights are spread over many tokens has a large
 one: with `token_count` tokens of nearly equal weight, keeping a few leaves a dropped
 share near 1. A model with concentrated weights loses little. That this is the
 same trade as in the main theorem, a smooth fit against a fit that reads many
 places, is **argued**, not proved. The count of summaries is a counting
-argument of the kind of chapter 34, which this proof does not use.
+argument of the kind of chapter 35, which this proof does not use.
 
 ## Run it yourself
 

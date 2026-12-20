@@ -46,7 +46,7 @@ So as a function of the height, each term is a wave. Its amplitude is
 is a sum of waves: one squiggly line for its real part and one for its
 imaginary part. (**recollected**; this is the definition written out.)
 
-This repository already studies sums of waves. Chapter 11 of the book takes
+This repository already studies sums of waves. Chapter 12 of the book takes
 frequencies at random, and
 [`SineCloser.lean`](../../the-squiggly-line-theorem/the-sine/SineCloser.lean) proves
 the squiggly line theorem for one wave. What is different here is where the

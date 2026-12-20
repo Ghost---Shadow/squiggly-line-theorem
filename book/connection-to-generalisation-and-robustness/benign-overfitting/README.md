@@ -3,7 +3,7 @@
 **In the repository:**
 [`BenignOverfitting.lean`](../../fundamentals-bias-and-variance/bias-variance/BenignOverfitting.lean),
 note [`README.md`](../fitting-the-noise-without-paying/README.md).
-**You need:** chapters 9, 10, 16 and 43.
+**You need:** chapters 10, 11, 17 and 44.
 
 ## The idea
 
@@ -18,7 +18,7 @@ a short answer. Split what is left to fit into two parts. The **signal**
 is the real pattern, along a direction where the model is strong, of
 strength `signal_strength`. The **noise** is the mistakes in the labels,
 along a direction where the model is weak, of strength `noise_strength`.
-The nearest fit of chapter 9 fits both exactly. At a new input, each part
+The nearest fit of chapter 10 fits both exactly. At a new input, each part
 is divided by the strength of its direction. The noise is therefore
 divided by a small number, and does a lot of damage.
 
@@ -96,7 +96,7 @@ theorem answer_of_split_fit_at_a_new_input
 the signal's overlap with the test row divided by `signal_strength`,
 plus the noise's overlap with the test row divided by `noise_strength`.
 
-The **test row** is `whole_predict query_features`, as in chapter 42: how
+The **test row** is `whole_predict query_features`, as in chapter 43: how
 alike the new input is to each training point. The **overlap** of the
 signal with it is their inner product. Two companion results say that the
 fit gives the training labels exactly (`split_fit_fits_signal_and_noise`) and that no other
@@ -123,7 +123,7 @@ theorem noise_damage_at_a_new_input_is_at_most_its_cap
 term is at most the size of the test row times the size of the noise,
 divided by `junk_strength`.
 
-`‖ ... ‖` is the length of a vector, as in chapter 5. The overlap is at
+`‖ ... ‖` is the length of a vector, as in chapter 6. The overlap is at
 most the product of the two lengths. In the example, take that product to
 be 1, so the cap is `1 / junk_strength`. The assumption
 `noise_strength_nonneg` is what lets the cap ignore how weak the noise
@@ -148,7 +148,7 @@ across, which is the test row. That gives the two terms.
 **The cap.** Dividing by `noise_strength + junk_strength` is dividing by
 something at least as big as `junk_strength`. That can only shrink the
 number. The overlap itself is at most the size of the test row times the
-size of the noise, by the Cauchy–Schwarz inequality you met in chapter 4.
+size of the noise, by the Cauchy–Schwarz inequality you met in chapter 5.
 
 **The signal.** The difference between `overlap / signal_strength` and
 `overlap / (signal_strength + junk_strength)` is the first term times
@@ -158,9 +158,9 @@ most `junk_strength / signal_strength`.
 ## What it explains
 
 When the noise direction is very weak, the nearest fit pays a fortune to
-fit it. That is the peak of double descent (chapter 10). Plenty of spare
+fit it. That is the peak of double descent (chapter 11). Plenty of spare
 features gives the noise a cheap place to go: they fit it on the training
-set, and carry almost none of it to new inputs. Chapter 43 had the same
+set, and carry almost none of it to new inputs. Chapter 44 had the same
 fact as a floor under every strength. The floor is the junk.
 
 What had to be assumed is stated in plain sight. The cap is useful only
@@ -172,11 +172,11 @@ row so this assumption is visible.
 
 ## How this meets the squiggly line
 
-This is the **travel** of chapter 9 seen from the test set. More
+This is the **travel** of chapter 10 seen from the test set. More
 parameters put the nearest fit nearer. A short trip disturbs the function
 little. Double descent is the case with too few spare parameters, where
 the trip is long. Benign overfitting is the case with plenty. It also
-uses the **kernel** of chapter 10, in which strengths from separate sets
+uses the **kernel** of chapter 11, in which strengths from separate sets
 of features add.
 
 ## Run it yourself

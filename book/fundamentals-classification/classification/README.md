@@ -4,7 +4,7 @@
 [`CrossEntropy.lean`](../../fundamentals-the-perceptron-xor-and-no-free-lunch/perceptron/CrossEntropy.lean),
 [`PolicyGradient.lean`](PolicyGradient.lean),
 note [`cross-entropy.md`](../cross-entropy/README.md).
-**You need:** chapters 10, 17 and 19.
+**You need:** chapters 11, 18 and 20.
 
 ## The idea
 
@@ -129,7 +129,7 @@ the other term gives the label. Subtract.
 
 **The kernel.** A step adds a multiple of the transpose of the model
 applied to the push. The model is linear, so the outputs change by the
-model applied to that. This is the argument of chapter 10, with
+model applied to that. This is the argument of chapter 11, with
 "output minus label" replaced by any `error_of`.
 
 **No best score.** The slope of the loss for "yes" is the sigmoid minus
@@ -165,7 +165,7 @@ exponential of its log.
 
 ## How this meets the squiggly line
 
-It uses the **kernel** (chapter 10) and **travel** (chapter 9). The
+It uses the **kernel** (chapter 11) and **travel** (chapter 10). The
 theorem says a line gets near the data by being steep. For a model linear
 in its weights, doubling the weights doubles every score and the slope.
 A classifier trained for long on labels it can separate therefore grows

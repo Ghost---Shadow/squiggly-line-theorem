@@ -166,7 +166,7 @@ different numbers.
 `r = y - A @ w0`, what is still missing. When `p >= n` and the features are
 independent at the points, many weight vectors fit exactly; the **nearest fit** is
 the one closest to `w0`, and the **travel** is its distance from `w0`. Gradient
-descent from `w0` ends there (chapter 17). In matrix form, travel =
+descent from `w0` ends there (chapter 18). In matrix form, travel =
 `‖pinv(A) @ r‖`.
 
 **The kernel.** `K = A @ A.T` is an `n × n` matrix. Its eigenvectors are the

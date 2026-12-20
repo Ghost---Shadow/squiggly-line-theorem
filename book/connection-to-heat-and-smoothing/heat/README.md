@@ -5,7 +5,7 @@
 [`HeatSandwich.lean`](HeatSandwich.lean),
 note [`heat-equation.md`](../heat-equation/README.md),
 notebook [`heat_equation.ipynb`](heat_equation.ipynb).
-**You need:** chapters 1, 4, 5 and 51, and chapter 21 for the last statement.
+**You need:** chapters 1, 5, 6 and 52, and chapter 22 for the last statement.
 
 The squiggly line theorem charges a model for its slope. This chapter asks
 how a curve that is far too steep can be made less steep, and what that
@@ -60,7 +60,7 @@ and 4 (spread 2) at the second.
 - **The product.** 0.7979 × 0.7979 = 0.6366 and 0.3989 × 1.5958 = 0.6366, both
   `2 × bound × slope_limit / π` = `2 / π` for bound 1 and slope limit 1.
 - **The sandwich.** At time 0.5 a curve with bound 1 and slope limit 1 has
-  heated slope and vertical error at most 0.7979. The stretch of chapter 4 is
+  heated slope and vertical error at most 0.7979. The stretch of chapter 5 is
   `√(1 + 0.7979²)` = 1.2793. If the error is at its bound, the nearest
   distance is between `0.7979 / 1.2793` = 0.6237 and 0.7979.
 
@@ -138,7 +138,7 @@ for every positive time, a heated version of slope limit
 `bound / √(π × time)`.
 
 `Measurable` only rules out curves too wild to average, and `LipschitzWith
-slope_limit` is the slope limit of chapter 4.
+slope_limit` is the slope limit of chapter 5.
 `heated_curve_is_bounded_by_the_same_bound` adds that heat keeps the bound.
 The constant is sharp: the step of the example reaches it (**argued**: the
 formula `bound × erf(input / √(4 × time))` is textbook, and the notebook
@@ -170,7 +170,7 @@ The mean distance of the bell is
 no smaller constant holds. `heat_keeps_a_slope_limit` says the heated curve
 still has the slope limit: heat never steepens.
 
-The fourth statement puts these into the sandwich of chapter 4, with
+The fourth statement puts these into the sandwich of chapter 5, with
 `GET_SLOPE_AFTER_HEAT` = `min(slope_limit, bound / √(π × time))` and
 `GET_ERROR_AFTER_HEAT` = `min(slope_limit × √(4 × time / π), 2 × bound)`.
 
@@ -286,7 +286,7 @@ the heated curve (`noisy_loss_is_at_least_the_loss_of_the_heated_curve`). Heat
 leaves a line unchanged (`heat_leaves_a_line_unchanged`) and the charge is
 exactly `slope² × noise_spread²`
 (`input_noise_on_a_line_costs_slope_squared_times_spread_squared`): the
-statement `input_noise_is_a_charge_on_slope` of chapter 21.
+statement `input_noise_is_a_charge_on_slope` of chapter 22.
 
 ## Why it is true
 
@@ -295,7 +295,7 @@ at the input times `cos(frequency × shift)`, plus the cosine at the input
 times `sin(frequency × shift)`. The bell is even and that sine is odd, so the
 second part averages to 0. The first is the average cosine under a bell of
 variance `2 × time`, `exp(-frequency² × time)`
-(`average_cosine_under_a_bell_curve_is_a_bump`, from `RandomFourier.lean`, met in chapter 11). The
+(`average_cosine_under_a_bell_curve_is_a_bump`, from `RandomFourier.lean`, met in chapter 12). The
 slope follows because a sine changes at most as fast as its angle. For the
 ceiling, call `2 × frequency² × time` the number. The claim is that
 `number × exp(-number) × e` is at most 1, which is `number + 1 ≤ exp(number)`
@@ -314,7 +314,7 @@ times the mean of `|shift|`. That mean is twice the variance times the peak:
 kept because each shifted copy has it, and an average of numbers at most a
 limit is at most the limit.
 
-**The sandwich.** Compose these with the sandwich of chapter 4. The error is
+**The sandwich.** Compose these with the sandwich of chapter 5. The error is
 at most `2 × bound` because the curve and its heated version are each at most
 `bound` in size. The product is `√time` against `1 / √time`.
 
@@ -354,22 +354,22 @@ smoother model (**recollected**, common practice, no source named here). For
 squared error and a curve with a slope limit, the proof says what that is:
 noise of spread `noise_spread` is the loss of the curve heated for
 `noise_spread² / 2`, plus a charge of at most `slope_limit² × noise_spread²`,
-the line's charge of chapter 21 with the slope replaced by the slope limit.
+the line's charge of chapter 22 with the slope replaced by the slope limit.
 Heat also kills fast waves first. A wave of frequency 2 has fade
 `exp(-4 × time)` against `exp(-time)` for frequency 1, and squeezing a wave by
-2 (chapter 7) gives the same fade as waiting four times as long. A squeezed
+2 (chapter 8) gives the same fade as waiting four times as long. A squeezed
 sine is among the first things heat removes. And the slope bought with heat is
 paid for in distance, at a price that does not depend on the time: the product
 `2 × bound × slope_limit / π`.
 
 ## How this meets the squiggly line
 
-It uses slope and the sandwich (chapter 4), nearness (chapter 5) and the sine
+It uses slope and the sandwich (chapter 5), nearness (chapter 6) and the sine
 (chapter 1), and it is an average, the idea of part VI. Heat is the opposite of
 the squeeze: the squeeze multiplies every frequency, and heat multiplies each
 wave by a fade that falls with the frequency squared. The squiggly line
 theorem charged for slope. Heat reduces that charge at a price in distance,
-and the `tolerance` of the best-time question is chapter 5's "a small shift
+and the `tolerance` of the best-time question is chapter 6's "a small shift
 cashes it in", in numbers. Nothing here concerns the other two claims of
 chapter 1, closer to every label and no better in expected loss.
 
@@ -434,7 +434,7 @@ book/connection-to-heat-and-smoothing/heat/heat_equation.ipynb`.
 - **The sharpness of `bound / √(π × time)` is argued**, as above, and so is the
   worst-case error of a wave. The Lean states upper bounds only.
 - **One input, finite sums.** Every statement is for a curve of one input. The
-  sums of waves are finite, so the fractal series of chapter 51 is not covered.
+  sums of waves are finite, so the fractal series of chapter 52 is not covered.
 - **The charge.** `slope_limit² × noise_spread²` is reached by a line and is
   well below it near a kink (0.3634 of it at the tip of the cone). The
   minimiser of heated loss plus charge is not the heated curve, because the

@@ -3,7 +3,7 @@
 **In the repository:**
 [`LeastAction.lean`](LeastAction.lean),
 note [`least-action.md`](../least-action/README.md).
-**You need:** chapters 9, 10 and 12.
+**You need:** chapters 10, 11 and 13.
 
 ## The idea
 
@@ -13,7 +13,7 @@ does the same. A network is trained a step at a time, so what it arrives
 at should be, in some sense, the cheapest place to arrive.
 
 For a model that is linear in its weights, the idea can be made exact.
-Chapter 9 measured the **travel** to a fit: how far the weights must
+Chapter 10 measured the **travel** to a fit: how far the weights must
 move. Gradient descent never wastes movement. Each step moves the weights
 only along the features, and a move along the features is the shortest way
 to change the outputs.
@@ -21,7 +21,7 @@ to change the outputs.
 > If gradient descent arrives at a fit, no other fit is nearer to where
 > it started.
 
-The same idea holds, in a smaller way, for the polarizers of chapter 12.
+The same idea holds, in a smaller way, for the polarizers of chapter 13.
 Of two plates that turn the light by different angles, the pair that
 turns by the average of the two angles keeps at least as much light.
 
@@ -78,7 +78,7 @@ theorem gradient_descent_fit_is_the_nearest_fit
 
 *Read aloud:* if training for `step_count` steps lands on a fit, then
 any other fit is at least as far from the start. The bars `‖ ‖` are the
-length of a move, as in chapter 9. `[step_count]` on the step means
+length of a move, as in chapter 10. `[step_count]` on the step means
 "apply it that many times".
 
 The second statement is for the layers.
@@ -122,7 +122,7 @@ average turn. `∏` is a product over the plates, as `∑` is a sum.
 
 **Moving along the features.** After any number of steps, the weights
 differ from the start by a move of the form `adjoint predict vector`, the
-transpose of chapter 10 applied to some vector of outputs
+transpose of chapter 11 applied to some vector of outputs
 (`gradient_descent_stays_in_the_directions_of_the_features`). The proof is by counting steps. One more
 step adds a multiple of the error, and the error is itself pulled back by
 the transpose.
@@ -137,7 +137,7 @@ Because `move` lies along the features, its inner product with
 ‖move‖² = inner(move, other_move) ≤ ‖move‖ × ‖other_move‖
 ```
 
-The last step is the Cauchy–Schwarz inequality of chapter 4. Divide by
+The last step is the Cauchy–Schwarz inequality of chapter 5. Divide by
 `‖move‖` and you have `‖move‖ ≤ ‖other_move‖`
 (`moving_along_the_features_is_moving_least`).
 
@@ -161,7 +161,7 @@ People often say that gradient descent has an **implicit bias**: of all
 the fits, it prefers some. Here the preference is exact for a linear
 model. It prefers the fit nearest the start, and the function it ends with
 stays as close as possible to the starting function. That is why
-`fit_near_the_start_is_tame_everywhere` of chapter 10 has a leash on the fit.
+`fit_near_the_start_is_tame_everywhere` of chapter 11 has a leash on the fit.
 
 For the layers, the note says a trained network with skip connections is
 reported to take straighter paths as it trains (**recollected**: Hosseini
@@ -174,10 +174,10 @@ the second from the first.
 
 ## How this meets the squiggly line
 
-The travel of chapter 9 is the cost the squiggly line has to pay, and
+The travel of chapter 10 is the cost the squiggly line has to pay, and
 here it becomes the cost training actually pays. The transpose is the
-lift-and-kernel machinery of chapters 10 and 11: the move lives in the
-space the features span. The plates are the polarizers of chapter 12,
+lift-and-kernel machinery of chapters 11 and 12: the move lives in the
+space the features span. The plates are the polarizers of chapter 13,
 where a layer keeps only part of a signal.
 
 ## Run it yourself

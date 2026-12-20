@@ -6,7 +6,7 @@
 [`KolmogorovArnold.lean`](KolmogorovArnold.lean),
 notes [`README.md`](README.md) and
 [`README.md`](README.md).
-**You need:** chapters 4, 7 and 8.
+**You need:** chapters 5, 8 and 9.
 
 ## The idea
 
@@ -22,7 +22,7 @@ network with one hidden layer follows a function of slope at most
 units. From below: a function with many turns costs one unit per turn
 when the network is wide and shallow, and only a few neurons when it is
 deep (**recollected**: Telgarsky 2016 [@telgarsky2016benefits], "Benefits of depth in neural
-networks" [@telgarsky2016benefits]). Chapter 8 met the second result. Here you see both together,
+networks" [@telgarsky2016benefits]). Chapter 9 met the second result. Here you see both together,
 and a third result that follows from the first.
 
 > Wide and shallow pays one unit per turn. Deep pays one layer per
@@ -31,7 +31,7 @@ and a third result that follows from the first.
 
 ## An example you can do by hand
 
-**Depth.** The tent layer of chapter 8 is `2 × relu(input) − 4 × relu(input −
+**Depth.** The tent layer of chapter 9 is `2 × relu(input) − 4 × relu(input −
 1/2)`: two neurons. It sends `input` to `2 × input` up to one half and to `2 − 2 × input`
 after. Stack three of them. At `1/8` the first gives `1/4`, the second
 `1/2`, the third `1`. At `2/8` the values are `1/2`, `1`, `0`. On the
@@ -168,7 +168,7 @@ with the wrong slope limit 3, lies above the bound.
 
 That the universal approximation theorem is true and is not the comfort it
 sounds like. The proof here is for one input, and it gives the size: the
-number of units goes as `slope_limit / tolerance`. This is chapter 4
+number of units goes as `slope_limit / tolerance`. This is chapter 5
 again. A squigglier target is a steeper one, and a steeper one costs
 units in proportion.
 
@@ -184,10 +184,10 @@ everywhere in this chapter.
 
 ## How this meets the squiggly line
 
-Through **slope** (chapter 4) and **folds** (chapter 8). A fold is how a
+Through **slope** (chapter 5) and **folds** (chapter 9). A fold is how a
 layer buys a turn. Squiggliness is what parameters buy, and this chapter
 says how the price depends on where they are put: in width, one turn per
-unit; in depth, double the turns per layer. By the theorem of chapter 7 a
+unit; in depth, double the turns per layer. By the theorem of chapter 8 a
 squigglier line starts closer to the data.
 
 ## Run it yourself

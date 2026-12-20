@@ -3,7 +3,7 @@
 **In the repository:**
 [`Convolution.lean`](Convolution.lean),
 note [`README.md`](../convolution-stride-and-upsampling/README.md).
-**You need:** chapters 4, 7 and 14.
+**You need:** chapters 5, 8 and 15.
 
 ## The idea
 
@@ -19,7 +19,7 @@ In Python:
 
 People use convolutions because a pattern means the same wherever it
 appears, and because a kernel has few weights however long the signal is.
-This chapter asks the question of chapter 14: what does the layer do to
+This chapter asks the question of chapter 15: what does the layer do to
 slope? And two more: how far can an output see, and what do stride and
 upsampling do to squiggle? The signal has one dimension.
 
@@ -99,7 +99,7 @@ theorem stride_is_squeezing
 *Read aloud:* reading a model at every second position is exactly the
 model squeezed by a factor of two.
 
-`COMPRESS` is the squeeze of chapter 7. The result that follows from it
+`COMPRESS` is the squeeze of chapter 8. The result that follows from it
 is the slope claim.
 
 ```lean
@@ -150,7 +150,7 @@ change inside the reach, and it is above zero there.
 **Stride.** The function `fun input => model (2 * input)` and
 `COMPRESS 2 model` are the same function, by unfolding the definition. So
 everything proved about squeezing applies. In particular `stride_doubles_the_slope` is
-the squeeze theorem of chapter 7 read for a factor of two: the same climb
+the squeeze theorem of chapter 8 read for a factor of two: the same climb
 over half the run. Upsampling is `model(input / 2)`, which is a squeeze
 by one half, and two squeezes multiply their factors
 (`squeezing_twice_multiplies_the_factors`), so `2 × 1/2 = 1` and the signal comes back.
@@ -179,12 +179,12 @@ doubles the slope of what later layers see, and with it the frequency.
 
 ## How this meets the squiggly line
 
-Through **slope** (chapter 4) and through the general theorem of
-**nearness** (chapter 5 and chapter 7). A convolution layer's slope is
+Through **slope** (chapter 5) and through the general theorem of
+**nearness** (chapter 6 and chapter 8). A convolution layer's slope is
 set by a few kernel weights, and it makes squiggle locally. A stride is a
-squeeze in the exact sense of chapter 7: closer, steeper by the same
+squeeze in the exact sense of chapter 8: closer, steeper by the same
 factor, and no better in loss. This is the first of the three answers of
-chapter 14: stacking multiplies slope.
+chapter 15: stacking multiplies slope.
 
 ## Run it yourself
 

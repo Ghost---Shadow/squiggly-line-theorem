@@ -11,7 +11,7 @@ sources each run, needs no Lean build, and prints YAML (`--json` for JSON).
 python scripts/find_theorem.py search share token        # by words, best first
 python scripts/find_theorem.py show every_token_gets_a_share --used-by
 python scripts/find_theorem.py define COVERS_WITHIN      # a definition and the theorems about it
-python scripts/find_theorem.py chapter 36                # the Lean names a book chapter mentions
+python scripts/find_theorem.py chapter 37                # the Lean names a book chapter mentions
 python scripts/find_theorem.py search --statement LipschitzWith --folder Theorem
 ```
 
@@ -103,7 +103,7 @@ The author's order of work (2 Dec 2026), for every item of `PROGRESS.md`:
    prose, not afterwards.
    Every chapter must have at least: (1) a Lean proof, (2) an experimental verification with
    Python code, (3) a diagram that explains the concept, (4) experimental results and graphs
-   (`PROGRESS.md`, "What every chapter has"; chapter 3 needs only 1 and 3).
+   (`PROGRESS.md`, "What every chapter has"; chapter 4 needs only 1 and 3).
 
 Tick the item in `PROGRESS.md` when its step is done. Only the "FABLE 5.2: main" session edits
 that file.

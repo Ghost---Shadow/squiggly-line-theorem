@@ -1,8 +1,8 @@
 # New inputs
 
 **In the repository:** the proofs and the notes of the parts that this page maps sit in the folders of the parts named in the contents.
-**You need:** chapters 9 and 10.
-**The proofs, one by one:** part VII, chapters 42 to 46.
+**You need:** chapters 10 and 11.
+**The proofs, one by one:** part VII, chapters 43 to 47.
 
 ## The idea
 
@@ -13,8 +13,8 @@ an input it has never seen.
 For a model with a fixed kernel, the tools of Part II answer a good deal
 of it. Three ideas do the work.
 
-- Gradient descent reaches the **nearest** fit (chapter 13).
-- A fit near the start is **tame** everywhere (chapter 10).
+- Gradient descent reaches the **nearest** fit (chapter 14).
+- A fit near the start is **tame** everywhere (chapter 11).
 - What happens at a new input goes through the **kernel** between that
   input and the data.
 
@@ -38,7 +38,7 @@ fits its noisy labels exactly, and still predicts well. How? The nearest
 fit spreads the noise over many spare features, each of which matters
 very little at a new input. The more spare strength there is, the
 smaller the damage. This is the right-hand side of the double descent
-curve of chapter 10, where the test error comes back down.
+curve of chapter 11, where the test error comes back down.
 
 **Measured**: the damage the noise does at a new input, against the strength
 of the junk features. With junk in every direction it falls and stays under the
@@ -50,9 +50,9 @@ the cap is passed.
 **The dimple.** Picture the real data lying on a thin sheet inside a big
 space. A model can be correct on the whole sheet and still have a small
 dent just off it, where its answer is anything you like. The training
-loss never visits the dent, so by chapter 6 the loss cannot see it. An
+loss never visits the dent, so by chapter 7 the loss cannot see it. An
 adversarial example is a step off the sheet into a dent. This is the
-two distances of chapter 2 again: near in space, and not counted in the
+two distances of chapter 3 again: near in space, and not counted in the
 loss.
 
 ![Diagram of the dimple, a schematic drawn by a script from the chapter's numbers: on the left a data point 0.990 above the model on the sheet, on the right a cross-section through it where a model of slope 8 off the sheet reaches the label after a step of 0.124, with the nearest distance 0.123 and a circle of the lower bound 0.109.](../../connection-to-the-shape-of-a-network/the-lift/diagram-dimple-step.png)

@@ -6,10 +6,10 @@
 [`TentCloser.lean`](TentCloser.lean),
 [`Bridge.lean`](Bridge.lean),
 [`DepthSeparation.lean`](DepthSeparation.lean).
-**You need:** chapters 5 and 7.
+**You need:** chapters 6 and 8.
 
 Part I was about curves. Part II is about networks. The first question is
-the "parameters" claim of chapter 2: can a network buy squiggliness, and
+the "parameters" claim of chapter 3: can a network buy squiggliness, and
 with what?
 
 ## The idea
@@ -59,9 +59,9 @@ tent sends that place to 1, so the five inputs end at 0, 1, 0, 1, 0.*
 
 ## Folding is squeezing
 
-Each fold halves the reach of chapter 5. After `layer_count` folds every
+Each fold halves the reach of chapter 6. After `layer_count` folds every
 label between 0 and 1 is hit within `1 / 2 ^ layer_count` of every input
-(`tent_layers_cover_within_one_over_two_to_the_layers`). So by chapter 5 the curve is that close to every
+(`tent_layers_cover_within_one_over_two_to_the_layers`). So by chapter 6 the curve is that close to every
 point of the unit square:
 
 ```lean
@@ -85,7 +85,7 @@ thousandth of every point.
 
 ![Largest distance to the curve against the number of tent layers](tent-closer.png)
 
-And by chapter 4 the price is slope: each fold
+And by chapter 5 the price is slope: each fold
 doubles it.
 
 ## Depth is the logarithm of frequency

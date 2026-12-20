@@ -6,28 +6,28 @@
 > A normal transformer with one change: nothing is added to the token embedding, and every
 > head's score is the usual content score plus an egg carton over the two positions. It
 > keeps the tables and the `n × n` scores of a normal transformer. It is not the egg
-> carton transformer of [chapter 60](../../connection-to-egg-cartons/the-egg-carton-transformer/README.md), which stores
+> carton transformer of [chapter 61](../../connection-to-egg-cartons/the-egg-carton-transformer/README.md), which stores
 > `Q` and `K` as waves and multiplies on the waves.
 
 **How to read this page.** Section 1 says what the model is and why it has its own name.
 Section 2 sets it beside the three usual ways of handling position, in a table, a diagram
 and code. Section 3 is where the measurements will go.
 
-**Prerequisites.** Chapter 60, Sections 1 to 5.
+**Prerequisites.** Chapter 61, Sections 1 to 5.
 
 **Markers.** Each claim is marked **proved** (in Lean), **measured** (in the notebook),
 **recollected** (from the literature, not checked here) or **open**.
 
 ## 1. What it is, and its name
 
-Until 8 Dec 2026 this model was called "the egg carton transformer" in chapter 60, in the
+Until 8 Dec 2026 this model was called "the egg carton transformer" in chapter 61, in the
 predictions file and in the notebook. The author asked for the two models on that page to
 be separated. The name now belongs to the model that stores and multiplies waves. This
 one is named for what it adds: a **position score**. The notebook and its predictions
 file still say "egg carton" for it; they were written before the change, and the
 predictions file is not edited after the fact.
 
-| | egg carton transformer (chapter 60) | position-score transformer (this page) |
+| | egg carton transformer (chapter 61) | position-score transformer (this page) |
 |---|---|---|
 | what is stored for position | frequency, amplitude, phase for each channel | the same, as an extra term of each head |
 | content | handled as in a normal transformer | handled as in a normal transformer |
@@ -48,7 +48,7 @@ model the notebook `egg_carton_vs_regular.ipynb` trains.
 | the score | one product of mixed vectors | one product of mixed vectors | one product, read through the gap `i - j` | `content score + position score` |
 | the position part of the score | a table, no formula | an egg carton in which every channel reads every frequency | one wave in the gap for each pair of coordinates | an egg carton, one term for each channel |
 | what is trained for position | the table | nothing (the matrices do the work) | nothing | a size and an angle on each side of each channel |
-| what chapter 60 proves about its position part | nothing | slope and reach; "no better" is **open** | Theorem 3, Proposition 6 | Theorem 2, Propositions 4 and 5 |
+| what chapter 61 proves about its position part | nothing | slope and reach; "no better" is **open** | Theorem 3, Proposition 6 | Theorem 2, Propositions 4 and 5 |
 
 **Difference 1: the position is not mixed into the token.** A normal transformer adds the
 position to the token embedding, so everything after that is a mix of the two. Write
@@ -58,7 +58,7 @@ position to the token embedding, so everything after that is a mix of the two. W
 
 four parts from one product, sharing the same two matrices. The position-score transformer
 keeps `token-token` (the content score) and `position-position` (the egg carton) as two
-separate terms and has no cross terms. This is the positions-only head of chapter 60 with content put
+separate terms and has no cross terms. This is the positions-only head of chapter 61 with content put
 back. Separate position terms in the score are an established idea (**recollected**:
 relative position biases, Shaw and others, 2018 [@shaw2018relative]); what is particular here is that the
 term is a sum of wave times wave.
@@ -76,14 +76,14 @@ measurement, not something the formula gives.
 embedding, each coordinate of `Q` is a weighted sum of every wave, so the
 `position-position` part is still a sum of wave times wave (multiply the two sums out),
 but its terms share weights and phases. In the position-score transformer a channel is one
-wave on each side, with its own size and angle. That is the case Theorem 2 of chapter 60 states, and
+wave on each side, with its own size and angle. That is the case Theorem 2 of chapter 61 states, and
 the case where the phases at the start are independent and uniform, which "no better"
 needs.
 
 **What is the same.** The softmax, `V`, the feed-forward layers, the residual stream and
 the training are unchanged. Only the route by which the position reaches the score is
 different. With rotary positions the difference is smaller still: a rotary head is already
-one wave in the gap for each pair of coordinates (chapter 60, Section 7).
+one wave in the gap for each pair of coordinates (chapter 61, Section 7).
 
 **The two heads in code.** A sketch, not run. The lines that differ are marked.
 
@@ -122,7 +122,7 @@ class PositionScoreHead(nn.Module):
     def position_score(self, i, j):                   # i, j: any real numbers
         Q_waves = self.size_Q * torch.sin(i[:, None] * self.frequency_Q + self.angle_Q)
         K_waves = self.size_K * torch.sin(j[:, None] * self.frequency_K + self.angle_K)
-        return Q_waves @ K_waves.T                    # the egg carton of chapter 60, Theorem 2
+        return Q_waves @ K_waves.T                    # the egg carton of chapter 61, Theorem 2
 
     def forward(self, tokens, positions=None):
         if positions is None:

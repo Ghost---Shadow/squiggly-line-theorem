@@ -7,7 +7,7 @@ notes [`long-context-bounds.md`](../long-context-bounds/README.md) and
 [`long-context-state.md`](../long-context-state/README.md),
 source check [`long-context-sources.md`](../long-context-sources/README.md),
 notebook [`long_context.ipynb`](../positions-that-carry-over/long_context.ipynb).
-**You need:** chapters 36 and 49, and chapter 56 for the last statement.
+**You need:** chapters 37 and 50, and chapter 57 for the last statement.
 
 People who write prompts for language models have habits: say the important
 thing twice, put the question after the long text, ask the model to work in
@@ -24,7 +24,7 @@ of 2 Dec 2026 says which part of each paper it read.
 
 ## The idea
 
-A language model reads its context through attention (chapter 36). At one
+A language model reads its context through attention (chapter 37). At one
 position, one head gives every token in the context a **score**, and the
 **share** of a token is its softmax weight: `exp(score)` divided by the sum of
 `exp(score)` over all tokens. The shares are positive and add to 1, and the
@@ -160,7 +160,7 @@ denominators are the same number. That is the whole reason, see the next
 section. The statement needs every copy to have **the same** score.
 
 The third statement is the same idea for scores that may differ, found in
-`LongContextState.lean`. It is the merge of chapter 56. A group of stored
+`LongContextState.lean`. It is the merge of chapter 57. A group of stored
 tokens with the same value is replaced by one token with that value and the
 score `GET_MERGED_SCORE`, whose `exp` is the sum of the `exp` of the group's
 scores.
@@ -234,13 +234,13 @@ a token is written several times with the same score, the softmax treats the
 copies as one token with `log copy_count` added to its score, so the effect
 grows slowly, as the example and the graph show. It also says why merging
 stored copies into one is safe: one token with the summed weight does the same
-work (chapter 56). The same `log` appears in the "proportional attention" of
+work (chapter 57). The same `log` appears in the "proportional attention" of
 token merging for vision models (**recollected**: Bolya and others 2023,
 arXiv:2210.09461 [@bolya2023tome]; the source check read its full text): a token that stands for
 a number of merged ones has the logarithm of that number added to its logit.
 That is a reading of the same identity and is **argued**, not proved here.
 
-With a penalty on distance (chapter 54) the copies of a token that sit at
+With a penalty on distance (chapter 55) the copies of a token that sit at
 different distances have different scores, and the first statement does not
 apply as it stands. That the last tokens of a context then get the largest
 shares is **argued** from the penalty, in the plain-English page, and is not in
@@ -248,10 +248,10 @@ the Lean.
 
 ## How this meets the squiggly line
 
-It is an average, the idea of part VI (chapters 36 and 37): the head returns an
+It is an average, the idea of part VI (chapters 37 and 38): the head returns an
 average of values, and the shares are the weights. A repeated token moves a
 weight and so moves the average inside the range of the values. The chapters
-of the squiggly line about slope and distance (chapters 4 and 5) do not enter.
+of the squiggly line about slope and distance (chapters 5 and 6) do not enter.
 Nothing here concerns the three claims of chapter 1.
 
 ## Run it yourself
@@ -322,7 +322,7 @@ that is kept as stored, and `--allow-errors` lets the later cells run.
   thought, a scratchpad) has **no Lean statement** in this chapter. Its
   reading is that each written token sends the context through the layers once
   more, so many passes of a shallow model are a deep model. That reading is
-  **argued** and not proved. What is proved is in chapter 49: a deep narrow
+  **argued** and not proved. What is proved is in chapter 50: a deep narrow
   network computes parity, `deep_narrow_network_computes_parity`, and a network
   with one hidden layer needs one unit for each bit less one,
   `shallow_network_needs_one_unit_per_bit_less_one`. Those are statements about

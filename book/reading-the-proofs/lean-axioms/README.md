@@ -119,9 +119,9 @@ axiom (**measured**).
 
 | The fact in the book | Restated as | How it is proved |
 |---|---|---|
-| A tent layer folds the line, and each layer doubles the pieces ([chapter 8](../../connection-to-the-wind-tunnel/folds/README.md)) | `each_fold_doubles_the_pieces`: the count that starts at 1 and doubles `n` times is `2^n` | induction, with `congrArg` for the step |
-| Depth is cheaper than width: `2n` units against `2^n` pieces ([chapter 32](../../fundamentals-depth-against-width/depth-against-width/README.md)) | `deep_tent_stack_has_fewer_units_than_pieces_from_three_layers_on`: `2 (m + 3) < 2^(m + 3)` | induction; the first case by computing, the step by adding 2 to one side and at least 2 to the other |
-| Parity is the hardest label: every neighbour has the other label ([chapter 49](../../connection-to-famous-problems/parity-is-a-zigzag/README.md)) | `flipping_any_one_bit_flips_the_parity`: for bits before, one bit, and bits after | induction on the bits before; four cases of two bits |
+| A tent layer folds the line, and each layer doubles the pieces ([chapter 9](../../connection-to-the-wind-tunnel/folds/README.md)) | `each_fold_doubles_the_pieces`: the count that starts at 1 and doubles `n` times is `2^n` | induction, with `congrArg` for the step |
+| Depth is cheaper than width: `2n` units against `2^n` pieces ([chapter 33](../../fundamentals-depth-against-width/depth-against-width/README.md)) | `deep_tent_stack_has_fewer_units_than_pieces_from_three_layers_on`: `2 (m + 3) < 2^(m + 3)` | induction; the first case by computing, the step by adding 2 to one side and at least 2 to the other |
+| Parity is the hardest label: every neighbour has the other label ([chapter 50](../../connection-to-famous-problems/parity-is-a-zigzag/README.md)) | `flipping_any_one_bit_flips_the_parity`: for bits before, one bit, and bits after | induction on the bits before; four cases of two bits |
 | More inputs than labels forces two to share (the pigeonhole principle) | `three_inputs_with_two_labels_have_two_that_share_a_label` | eight cases of three bits |
 
 **Example (by hand).** Bits `1 0 1`: two are on, parity even. Flip the middle one: `1 1 1`, three on,

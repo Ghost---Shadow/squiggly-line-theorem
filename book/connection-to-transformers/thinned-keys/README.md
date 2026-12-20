@@ -15,8 +15,8 @@ the theorems, one at a time: the statement in plain words and in Lean, the idea 
 proof, and an example by hand. Section 7 is what was measured. Section 8 says what it means for long contexts and
 what is not shown.
 
-**Prerequisites.** [Chapter 60](../../connection-to-egg-cartons/the-egg-carton-transformer/README.md) (the score as a
-surface), chapter 36 (the softmax average) and chapter 59 (a repeated token).
+**Prerequisites.** [Chapter 61](../../connection-to-egg-cartons/the-egg-carton-transformer/README.md) (the score as a
+surface), chapter 37 (the softmax average) and chapter 60 (a repeated token).
 
 **Markers.** Each claim is marked **proved** (in Lean), **measured** (in the notebook),
 **recollected** (from the literature, not checked here) or **open**.
@@ -55,7 +55,7 @@ frequencies `ω`.
   range `[lower_bound, upper_bound]`; a vector of values is handled one coordinate at a
   time.
 
-**The score.** `score(i, j) = Q(i) @ K(j)`. By chapter 60 it is an egg carton over
+**The score.** `score(i, j) = Q(i) @ K(j)`. By chapter 61 it is an egg carton over
 `(i, j)` when each coordinate of `Q` and `K` reads one frequency (**proved**,
 `sinusoidal_score_is_an_egg_carton`). Its **slope limit** `L` is at most the sum over the
 channels of `amplitude × (query frequency + key frequency)` (**proved**,
@@ -143,7 +143,7 @@ theorem keys_at_one_position_merge_into_one
 *In words:* `bucket_of` says which bucket a key is in, and every key of a bucket has the
 bucket's score. The left side is the head over all the keys, the right side the head over
 one key for each bucket. It extends `repeated_token_gives_the_output_of_one_copy_with_log_added`
-of chapter 59, where the copies also had to carry the same value.
+of chapter 60, where the copies also had to carry the same value.
 
 **By hand.** Three keys with score 0 and values 1, 3 and 5. The output is the plain mean,
 3. Put the first two in one bucket: score `0 + log 2`, value 2. The weights are 2/3 and
@@ -224,7 +224,7 @@ theorem is for any score surface with a slope limit, not only an egg carton.
 `exp(2 × 0.098 × 0.5) - 1 = 0.10` of the range. In runs of four each moves by at most 1.5:
 `exp(0.29) - 1 = 0.34`.
 
-**By hand: a fast wave.** The example of chapter 60 has frequency `π / 2` and amplitude 2,
+**By hand: a fast wave.** The example of chapter 61 has frequency `π / 2` and amplitude 2,
 so `L` is at least `π = 3.14`. For pairs the bound is `exp(3.14) - 1 = 22` times the
 range: it says nothing. A fast channel tells neighbours apart, and thinning puts
 neighbours in one place.
@@ -239,7 +239,7 @@ neighbours in one place.
 statement).** Divide every frequency by `m` and multiply the spacing by `m`. The slope
 limit is divided by `m`, so `L × spacing` and the bound of Theorem 3 do not change.
 
-This is the stretch of chapter 54 (`stretched_position_code_is_less_steep`) joined to the
+This is the stretch of chapter 55 (`stretched_position_code_is_less_steep`) joined to the
 thinning. A context `m` times as long, read with frequencies `m` times as slow and keys `m`
 times as sparse, costs the same number of scores as before and has the same bound. What is
 given up is resolution: two tokens closer than the spacing can no longer be told apart by
@@ -257,7 +257,7 @@ missed that and failed (Section 7).
 output by at most `(exp(2 a) - 1)` times the range. Thinning by a factor needs the channels
 faster than the new spacing removed or stretched first, or they wrap round: on positions
 `spacing` apart, a frequency and that frequency plus `2π / spacing` are the same (chapter
-60 measured this failure on whole numbers).
+61 measured this failure on whole numbers).
 
 ## 7. What was measured
 

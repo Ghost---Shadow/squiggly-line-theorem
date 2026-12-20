@@ -3,7 +3,7 @@
 **In the repository:**
 [`GanGame.lean`](GanGame.lean),
 note [`gan-game.md`](../gan-game/README.md).
-**You need:** chapters 4, 5 and 13.
+**You need:** chapters 5, 6 and 14.
 
 ## The idea
 
@@ -54,7 +54,7 @@ measure.
 ## The statement
 
 The first fact is `critic_loss_is_a_log_loss_with_a_soft_label`: the critic's loss at an input
-is the total weight times the cross-entropy (`GET_LOG_LOSS`, chapter 25)
+is the total weight times the cross-entropy (`GET_LOG_LOSS`, chapter 26)
 against the label "share that is real". A **score** becomes a prediction
 through the sigmoid, which squeezes it between 0 and 1.
 
@@ -145,21 +145,21 @@ maker nothing to learn from (**recollected**: Arjovsky and Bottou 2017 [@arjovsk
 Then the gap it reports between a real sample and a made one is at most
 their distance (`critic_of_slope_one_reports_at_most_the_distance`), and a distance field is such a
 critic (`distance_field_slope_is_at_most_one`). This is the slope sandwich of
-chapter 4 at work: a critic of slope one can report a distance and no
+chapter 5 at work: a critic of slope one can report a distance and no
 more.
 
 ## How this meets the squiggly line
 
 Through **slope** and through **travel**. The theorem says nearness is
-bought with slope (chapter 4). The original critic, on data it can
+bought with slope (chapter 5). The original critic, on data it can
 separate, has a loss that never stops asking for slope, because there is
 no finite best score. The Wasserstein critic is the same critic with its
 slope capped at one.
 
 In every other chapter of Part IV, training travels to a fit and the
-travel is finite (chapter 9). Here the steps carry the players away from
+travel is finite (chapter 10). Here the steps carry the players away from
 the resting point, by the factor in the last row of the second table of
-chapter 13. A game is not a descent.
+chapter 14. A game is not a descent.
 
 ## Run it yourself
 

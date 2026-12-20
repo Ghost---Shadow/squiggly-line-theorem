@@ -6,7 +6,7 @@
 notes [`README.md`](README.md) and
 [`README.md`](README.md),
 notebook [`swiglu_trade.ipynb`](swiglu_trade.ipynb).
-**You need:** chapters 4, 28, 32 and 49.
+**You need:** chapters 5, 29, 33 and 50.
 
 The usual layer of a network reads its input once per unit and bends the
 result. A **gated layer** reads the input twice per unit and multiplies the two
@@ -35,7 +35,7 @@ where `·` is the sum of weight times input, a **readout**. The **swish** is
 `input × sigmoid(input)`, a ReLU with its corner rounded. A **SwiGLU layer** uses
 the swish as `gate_function`. A **bilinear layer** uses no function at all, so its
 gate is the **plain gate**. A **squiggle** is one crossing of a level, counted
-along a line through the input space, as in chapter 32.
+along a line through the input space, as in chapter 33.
 
 > One gated unit with the plain gate multiplies two inputs exactly, and so
 > gives the parity of two bits. A product is steeper where its factors are
@@ -147,7 +147,7 @@ theorem one_gated_unit_computes_the_parity_of_two_bits
 
 *Read aloud:* the parity of two bits is `(1 - output) / 2`, where the output is
 the plain gated unit reading the two signs. `BitString 2` is a list of two
-bits, and `GET_PARITY` is the parity of chapter 49. Chapter 49 shows that a
+bits, and `GET_PARITY` is the parity of chapter 50. Chapter 50 shows that a
 ReLU network pays for parity with bends. For two bits the gated unit pays with
 one product.
 
@@ -195,7 +195,7 @@ theorem product_is_no_steeper_than_twice_the_box_size_on_a_box
 *Read aloud:* on the points whose two entries both have size at most
 `box_size`, the product has slope limit `2 × box_size`.
 
-`LipschitzOnWith` is the slope limit of chapter 4, held only on a set. For one
+`LipschitzOnWith` is the slope limit of chapter 5, held only on a set. For one
 factor the limit is `box_size` itself
 (`product_slope_in_one_factor_is_at_most_the_box_size`), and it is reached
 (`product_slope_in_one_factor_can_reach_the_box_size`). For both factors the change
@@ -205,11 +205,11 @@ is at most `box_size` times the sum of the two changes
 the box has slope at most `1.1 × box_size` in the gate and `box_size` in the
 value (`swiglu_unit_changes_by_at_most_its_slope_in_each_factor`). A ReLU layer
 is no steeper than its weights, on every input
-(`relu_layer_is_no_steeper_than_its_weights`). Chapter 28 multiplies slopes
+(`relu_layer_is_no_steeper_than_its_weights`). Chapter 29 multiplies slopes
 across layers, so a gated layer can make that product larger where its input is
 large. Whether a trained network does is **open**.
 
-To use the sandwich of chapter 4 the slope has to hold everywhere, so the input
+To use the sandwich of chapter 5 the slope has to hold everywhere, so the input
 is first clipped to the box (`CLIP_TO_BOX`, `clipped_swiglu_layer_is_no_steeper_than_its_box_times_its_weights`).
 `sandwich_for_the_relu_layer_and_the_clipped_swiglu_layer` puts both layers
 into the sandwich, and `swiglu_bound_is_smaller_exactly_below_the_turning_size`
@@ -259,7 +259,7 @@ does not turn: the ReLU side grows without bound, the gated side does not.
 **A common misunderstanding.** "A ReLU network needs `1 / √tolerance` units for
 a product." The theorem is for one hidden layer. A deep ReLU network squares a
 number with about `log(1 / tolerance)` units (**recollected**: Yarotsky 2017, not
-checked [@yarotsky2017error]), by the folds of chapter 32. The notebook builds such a network and
+checked [@yarotsky2017error]), by the folds of chapter 33. The notebook builds such a network and
 measures it below the bound (see "Run it yourself").
 
 The sixth statement is about squiggles. A model **makes** `squiggle_count`
@@ -287,7 +287,7 @@ For a ReLU layer, `relu_layer_makes_at_most_unit_count_plus_one_squiggles` says 
 most `unit_count + 1`, `saw_layer_makes_unit_count_squiggles` says `unit_count`
 are reached, and `relu_layer_squiggles_need_parameters` says that
 `squiggle_count` squiggles need at least `(squiggle_count - 1) × (input_count + 2) + 1`
-parameters. For the tent zigzag of chapter 32,
+parameters. For the tent zigzag of chapter 33,
 `bilinear_layer_cannot_follow_a_tent_zigzag_of_two_layers` says no bilinear layer
 follows it, and `relu_layer_following_the_tent_zigzag_needs_these_parameters` gives
 the ReLU count. The SwiGLU statement goes the other way, and only one way:
@@ -380,7 +380,7 @@ within `(sum of |gain|) / scale` of the ReLU layer
 
 It gives a reason, in a simplified model, for something people already do:
 gating is a cheap way to multiply. One unit does what a one-hidden-layer ReLU
-layer needs more and more units for, and for two bits it does what chapter 49
+layer needs more and more units for, and for two bits it does what chapter 50
 pays for with bends. It adds that the swish is a smooth ReLU that a SwiGLU layer
 can imitate, with a bounded slope of 11/10, and that the extra power has a price
 in slope: a product is steeper where its inputs are large. It also removes a
@@ -391,8 +391,8 @@ squiggles there. The reported advantage of SwiGLU over ReLU at equal parameters
 
 ## How this meets the squiggly line
 
-It uses slope and the sandwich (chapters 4 and 28) and the crossing counts of
-folds (chapters 8, 32 and 49). The slope of a layer is a product of the slopes of
+It uses slope and the sandwich (chapters 5 and 29) and the crossing counts of
+folds (chapters 9, 33 and 50). The slope of a layer is a product of the slopes of
 its parts, and a gated unit has parts whose slope depends on the input size.
 Squiggles are the crossings that the theorem of chapter 1 asks of a model that
 passes close to wavy data. Nothing here concerns the other two claims of

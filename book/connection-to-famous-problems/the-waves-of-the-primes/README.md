@@ -4,7 +4,7 @@
 [`PrimeWaves.lean`](PrimeWaves.lean),
 note [`riemann-hypothesis.md`](../riemann-hypothesis/README.md),
 notebook [`prime_clocks.ipynb`](prime_clocks.ipynb).
-**You need:** chapters 1, 4 and 5.
+**You need:** chapters 1, 5 and 6.
 
 This chapter looks for a connection between the squiggly line and the
 Riemann zeta function, a famous function from number theory. Nothing in it
@@ -56,9 +56,9 @@ Four words, used from here on:
 - A curve **covers** a band **within a reach** if, near every input and
   for every label of the band, there is an input at most the reach away
   where the curve has exactly that label. This is `COVERS_WITHIN` from
-  chapter 5.
+  chapter 6.
 - A **warp** moves each input to another input. Nothing else is asked of
-  it: it need not be smooth or even continuous. Chapter 5 has the warp
+  it: it need not be smooth or even continuous. Chapter 6 has the warp
   theorem.
 
 The result of the chapter, in one sentence for two different primes:
@@ -338,7 +338,7 @@ clocks of the first statement. It shares no route to a proof.
 
 ## How this meets the squiggly line
 
-It uses nearness and slope, from chapters 4 and 5, and the squiggly line
+It uses nearness and slope, from chapters 5 and 6, and the squiggly line
 theorem for one wave, from chapter 1.
 
 **The slope limit.** `two_prime_wave_slope_is_at_most_amplitudes_times_frequencies`

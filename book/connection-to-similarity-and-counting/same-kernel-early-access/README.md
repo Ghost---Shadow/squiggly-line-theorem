@@ -145,7 +145,7 @@ term is `0.5 × 0.001 × 2 / (0.01 × 0.011) = 9.09`, and it is met.
 **What it says about the platonic hypothesis.** Agreement of kernels is what the hypothesis
 measures. The bound divides that agreement by the product of the floors. Near the
 interpolation threshold of double descent the floor is tiny: the last direction to appear is
-very weak ([chapter 10](../../why-networks-obey-it/the-kernel/README.md), "Double descent"; the floor is that
+very weak ([chapter 11](../../why-networks-obey-it/the-kernel/README.md), "Double descent"; the floor is that
 direction's strength). So two models can agree almost perfectly in the
 platonic sense and still draw very different curves between the training points. The hypothesis
 does not make this prediction. Whether real pairs of models show it is K3, a notebook, not run

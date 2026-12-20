@@ -7,8 +7,8 @@
 [`Counting.lean`](../../connection-to-similarity-and-counting/counting/Counting.lean),
 [`Temperature.lean`](../../connection-to-the-shape-of-a-network/network-slope/Temperature.lean),
 [`Neighbours.lean`](../../connection-to-similarity-and-counting/neighbours/Neighbours.lean).
-**You need:** chapters 10, 11 and 14.
-**The proofs, one by one:** part VI, chapters 36 to 41.
+**You need:** chapters 11, 12 and 15.
+**The proofs, one by one:** part VI, chapters 37 to 42.
 
 ## The idea
 
@@ -46,7 +46,7 @@ Stacked alone, attention also pulls the tokens together. If the scores
 are at most `score_bound` in size, each layer shrinks the spread of the
 tokens by a fixed factor below one, so `depth` layers shrink it by that
 factor to the power `depth` (`depth_merges_the_tokens_at_a_geometric_rate`). This
-is the one-factor rule of chapter 13, and the reason transformers need
+is the one-factor rule of chapter 14, and the reason transformers need
 their skip connections.
 
 **Measured**, against the **proved** bound, for scores of size at most 0.5:
@@ -63,7 +63,7 @@ above it (683 is also the largest ratio over all layers).
 
 Take a model that is linear in its weights, starting from zero. Give it
 some examples and one step of gradient descent. By the kernel trick of
-chapter 11, its prediction at a new input is
+chapter 12, its prediction at a new input is
 
 ```
 learning_rate × Σ kernel(example, new input) × label of the example
@@ -101,7 +101,7 @@ has three short facts.
   the other a hand with six, the answer is a blend of the two.
 - Telling `count` from `count + 1` takes slope at least one over the
   distance between the inputs (`sharp_count_costs_slope`, the
-  statement you read in chapter 3).
+  statement you read in chapter 4).
 
 **From the formula** (the denoiser evaluated, not trained), and the head
 **evaluated** (a softmax computed on chosen scores, not trained or fitted). For two examples at 0 and 1 read as five and six fingers, the
@@ -207,6 +207,6 @@ jupyter nbconvert --to notebook --execute --inplace book/a-map/averages/averages
 
 **Answers.** (1) No. A weighted average stays between 2 and 9. (2) 5.5
 (`equal_scores_give_the_point_half_way`). (3) An average is no steeper than its
-steepest member (chapter 14), and a sharp step needs a large slope.
+steepest member (chapter 15), and a sharp step needs a large slope.
 
 Previous: [Three ways to combine slope](../combining-slope/README.md) · Next: [New inputs](../new-inputs/README.md)

@@ -3,7 +3,7 @@
 **In the repository:**
 [`Dimple.lean`](Dimple.lean),
 note [`dimpled-manifold.md`](../dimpled-manifold/README.md).
-**You need:** chapters 2, 4 and 6.
+**You need:** chapters 3, 5 and 7.
 
 ## The idea
 
@@ -29,7 +29,7 @@ the sheet and has a steep slope across it.
 > that slope decides how far you must step to change any label: the error
 > divided by the slope.
 
-This is chapter 2 again. The loss sees the vertical error. The nearest
+This is chapter 3 again. The loss sees the vertical error. The nearest
 distance is something else, and here the loss cannot see it at all.
 
 ## An example you can do by hand
@@ -90,7 +90,7 @@ Here `DimpledInput Position` is a position together with a height.
 `PLACE_ON_MANIFOLD position` is a real input: that position at height
 zero. `EVALUATE_DIMPLED_MODEL profile slope` is the function
 `profile position + slope × height`. `loss_fn` is any loss, as in
-chapter 6.
+chapter 7.
 
 ```lean
 theorem any_label_is_one_step_off_the_manifold
@@ -144,7 +144,7 @@ bound needs.
 height off it. The distance between two inputs is the larger of the gap in
 position and the gap in height. That is how Lean measures a pair unless
 told otherwise, and the theorems are stated for it. The distance between
-two points with labels is then by Pythagoras, as in chapter 2: the square
+two points with labels is then by Pythagoras, as in chapter 3: the square
 root of the input gap squared plus the label gap squared. With the
 straight-line distance on the pair in its place, no distance changes by
 more than a factor of `√2`, because the larger of two gaps and the
@@ -168,7 +168,7 @@ that height.
 point of the curve. The point at the end of the step is on the curve, and
 its distance is the error divided by the slope.
 
-**The lower bound.** This is the slope sandwich of chapter 4. A function
+**The lower bound.** This is the slope sandwich of chapter 5. A function
 that is gentle along the sheet, with slope at most `profile_slope_limit`,
 and has slope `dimple_slope` across it, has total slope at most their sum.
 The sandwich then gives the lower bound with that total.
@@ -200,11 +200,11 @@ nearest adversarial example.
 
 ## How this meets the squiggly line
 
-It uses slope and nearness, from chapters 4 and 5. The sandwich of chapter
-4 gives the lower bound. The two distances of chapter 2 are the whole
+It uses slope and nearness, from chapters 5 and 6. The sandwich of chapter
+5 gives the lower bound. The two distances of chapter 3 are the whole
 story: the loss counts the vertical one, and the step off the sheet is the
 nearest one. That the loss is blind to the slope across the sheet is the
-point of chapter 6.
+point of chapter 7.
 
 ## Run it yourself
 

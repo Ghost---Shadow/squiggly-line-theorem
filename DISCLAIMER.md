@@ -55,7 +55,7 @@ can also make a wrong definition look right.
 
 ### 3. That the hypotheses describe the real world
 
-This is the largest gap. Chapter 18 shows it plainly. The proved decay along a direction is
+This is the largest gap. Chapter 19 shows it plainly. The proved decay along a direction is
 `(1 - rate) ^ step_count`, which is exponential. In Lean that is derived, not assumed. But it
 is derived *from a model*: linear in the weights, a fixed kernel, full-batch gradient descent
 on squared loss. Real training has minibatch noise, a kernel that moves, other optimisers.

@@ -7,7 +7,7 @@
 notes [`batch-size.md`](../batch-size/README.md),
 [`small-steps.md`](../small-steps/README.md) and
 [`compute-budget.md`](../compute-budget/README.md).
-**You need:** chapters 10, 12 and 13.
+**You need:** chapters 11, 13 and 14.
 
 ## The idea
 
@@ -78,7 +78,7 @@ step on both, minus `learning_rate²` times what the second batch sees of
 the first step.
 
 `first_predict` and `second_predict` are the two batches' features. The
-correction passes through the cross kernel of chapter 10, how alike the
+correction passes through the cross kernel of chapter 11, how alike the
 model finds the inputs of one batch and the other.
 `two_small_steps_equal_one_big_step_for_separate_batches` says that when that is zero the two
 ways are equal. `linear_scaling_rule` restates it with the push averaged
@@ -168,7 +168,7 @@ best split the loss above the floor, squared, is
 Doubling the batch and the learning rate keeps each example's effect, up
 to the correction. The correction is of size `learning_rate²`, so the rule
 works while the learning rate is small. It also hits the ceiling of
-chapter 19: a step is stable only below `2 / sharpness`.
+chapter 20: a step is stable only below `2 / sharpness`.
 
 Small steps help exactly when the cost of a step falls faster than its
 size. The note says diffusion, curricula and annealing might have that
@@ -184,9 +184,9 @@ fitted powers 0.34 and 0.28 are measurements.
 
 ## How this meets the squiggly line
 
-Batches use the kernel and the cross kernel of chapter 10. A squigglier
+Batches use the kernel and the cross kernel of chapter 11. A squigglier
 model ties fewer far inputs together, so its batches interfere less. Small
-steps are the polarizers of chapter 12: many small turns deliver what a
+steps are the polarizers of chapter 13: many small turns deliver what a
 few big ones lose. In the budget, the model term is the cost of a curve
 that cannot bend enough, so a squigglier target has a larger
 `param_cost`, and by `balanced_split_has_a_fixed_ratio` wants more parameters per datum.

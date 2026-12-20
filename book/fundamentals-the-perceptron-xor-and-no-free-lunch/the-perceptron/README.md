@@ -3,7 +3,7 @@
 **In the repository:**
 [`Perceptron.lean`](Perceptron.lean),
 note [`perceptron.md`](../perceptron/README.md).
-**You need:** chapters 4, 5, 8 and 11.
+**You need:** chapters 5, 6, 9 and 12.
 
 ## The idea
 
@@ -162,9 +162,9 @@ truth has bounded slope. Part VII builds on that.
 
 ## How this meets the squiggly line
 
-Three of the six ideas. **Nearness** (chapter 5): the margin is the
+Three of the six ideas. **Nearness** (chapter 6): the margin is the
 nearest distance to a boundary, and the mistake bound is built from it.
-**Folds** (chapter 8): one fold splits XOR. **The lift** (chapter 11):
+**Folds** (chapter 9): one fold splits XOR. **The lift** (chapter 12):
 the product feature splits XOR, and so does the table lookup. The lift
 and the fold are the two ways this repository makes a squiggly line.
 

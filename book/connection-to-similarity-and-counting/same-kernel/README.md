@@ -3,13 +3,13 @@
 **In the repository:**
 [`SameKernel.lean`](SameKernel.lean),
 note [`README.md`](../same-kernel-early-access/README.md).
-**You need:** chapters 9, 10 and 16.
+**You need:** chapters 10, 11 and 17.
 
 ## The idea
 
 People who compare neural networks often compare their **kernels**: for
 every pair of inputs, a number saying how alike the network finds them.
-Chapter 10 showed that for a model linear in its weights, the kernel on
+Chapter 11 showed that for a model linear in its weights, the kernel on
 the training set decides every training error at every step. The weights
 drop out.
 
@@ -92,7 +92,7 @@ learning rate times the test row matched against the current errors.
 `b` in pairs and add. It is how a linear model turns features and weights
 into an answer. `predict features` is the test row: the model applied to
 the test point's features. The `residual` is the list of errors on the
-training set, as in chapter 10. Neither `weights` nor `stepped_weights`
+training set, as in chapter 11. Neither `weights` nor `stepped_weights`
 appears in the `correction`.
 
 Now the main result.
@@ -132,7 +132,7 @@ give the same answer there after any number of steps.
 
 The two models have weight spaces `Weights` and `OtherWeights` that need
 not be alike. `same_kernel` says that applying the model to its own
-transpose (`adjoint`, chapter 10) gives the same result in both. The
+transpose (`adjoint`, chapter 11) gives the same result in both. The
 notation `^[step_count]` means "apply the step `step_count` times".
 
 A third result, `same_kernel_gives_same_final_answer`, says the same about the fit
@@ -153,7 +153,7 @@ The second theorem is an induction on the number of steps. At zero steps
 the claim is the assumption `same_start_answer`. Suppose the two answers
 agree after some steps. The next step adds the same correction to both:
 the test rows are equal by `same_test_row`, and the errors are equal
-because chapter 10 showed that models with the same kernel go through
+because chapter 11 showed that models with the same kernel go through
 the same errors (`same_kernel_gives_same_training_path`). Equal answers plus
 equal corrections are equal answers.
 
@@ -172,16 +172,16 @@ here.
 
 What this chapter adds is what the hypothesis would buy. Once two models
 have the same kernel, architecture, width and the values of the weights
-are all invisible, for training (chapter 10) and now for prediction as
+are all invisible, for training (chapter 11) and now for prediction as
 well. "These networks have the same representation" and "these networks
 are the same learner" become one statement, not two.
 
 ## How this meets the squiggly line
 
-This is the **kernel** idea of chapter 10 applied to a new point. The
-nearest fit of chapter 9 is the end of the trip, and the third theorem
+This is the **kernel** idea of chapter 11 applied to a new point. The
+nearest fit of chapter 10 is the end of the trip, and the third theorem
 says the answer at the test point at the end of that trip is the same for
-both models. Chapter 10 already said that their trips are equally long
+both models. Chapter 11 already said that their trips are equally long
 (`same_kernel_gives_same_travel`). Together: the same trip, the same arrival
 point as seen from the test point.
 

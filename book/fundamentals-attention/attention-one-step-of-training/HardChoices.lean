@@ -180,7 +180,7 @@ theorem hopfield_recall_equals_ideal_denoiser
 omit [Nonempty Choices] in
 /-- **Hopfield recall is the ideal denoiser, for a state of any length.**
 The state does not need length one. It is enough that the stored patterns
-all have the same length, whatever it is. (The notebook of chapter 39 found
+all have the same length, whatever it is. (The notebook of chapter 40 found
 that the equality still held for a state of length 1.5. This is why.) -/
 theorem hopfield_recall_equals_ideal_denoiser_for_any_state
     {query : Space}

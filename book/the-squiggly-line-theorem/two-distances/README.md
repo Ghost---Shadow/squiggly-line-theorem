@@ -7,7 +7,7 @@
 
 > **Why it matters.** Training only ever sees the vertical error, so a model can look close to its data and still be far in the sense that the loss measures. Every result in the book is about the gap between the two distances.
 >
-> **Where it fits.** A detail of chapter 1, which states the result. This page draws the picture behind it and states the squiggly line conjecture as three claims in a chain: Geometry (a squigglier curve is closer to its data), Parameters (more parameters give a squigglier curve) and Learning (closer means a smaller loss at the start). Chapter 1 settles Geometry and Learning for sines, chapters 4 to 6 prove its pieces, and Part II takes up Parameters.
+> **Where it fits.** A detail of chapter 1, which states the result. This page draws the picture behind it and states the squiggly line conjecture as three claims in a chain: Geometry (a squigglier curve is closer to its data), Parameters (more parameters give a squigglier curve) and Learning (closer means a smaller loss at the start). Chapter 1 settles Geometry and Learning for sines, chapters 5 to 7 prove its pieces, and Part II takes up Parameters.
 
 ## The picture
 
@@ -73,13 +73,13 @@ The names in capitals are functions and constants. Functions are verbs:
 
 | # | Claim | What happens to it |
 |---|---|---|
-| 1 | **Geometry.** A squigglier curve has a smaller nearest distance. | True. Chapters 1, 5 and 7. |
-| 2 | **Parameters.** More parameters give a squigglier curve. | Mixed. True for depth, chapter 8. Open for random weights, chapter 47. |
-| 3 | **Learning.** A smaller nearest distance means a smaller loss at the start. | False for any loss that reads one input at a time, on average over the random start. Chapter 6. |
+| 1 | **Geometry.** A squigglier curve has a smaller nearest distance. | True. Chapters 1, 6 and 8. |
+| 2 | **Parameters.** More parameters give a squigglier curve. | Mixed. True for depth, chapter 9. Open for random weights, chapter 48. |
+| 3 | **Learning.** A smaller nearest distance means a smaller loss at the start. | False for any loss that reads one input at a time, on average over the random start. Chapter 7. |
 
 So the picture is right and the conclusion is wrong. The nearness is real,
 but the loss cannot see it. What the nearness does buy is a short distance
-to move, and chapter 9 measures that distance.
+to move, and chapter 10 measures that distance.
 
 ## What the nearness does buy: the warp
 
@@ -108,7 +108,7 @@ and 0.618, well inside π. In the bottom panel the waves are eight times
 narrower and the moves are short, inside the shaded window of π / 8.*
 
 So a warp is a way to move each input by at most `reach` so that the model,
-read at the moved input, equals the target. Chapter 5 states it in Lean and
+read at the moved input, equals the target. Chapter 6 states it in Lean and
 proves that one exists. A warp is not a new model, and the book does not
 claim that training finds it.
 
@@ -120,7 +120,7 @@ and `1 / √10` is 0.31623), the flat-line answer, and, on 1200 random points
 and sine models, that the nearest distance was never larger than the
 vertical error. The measurement does not use the point straight above or
 below the data point as a sample, so it could have failed. This is a
-check by measurement, not a proof. Chapter 4 proves it. To run all of
+check by measurement, not a proof. Chapter 5 proves it. To run all of
 Part I: `jupyter nbconvert --to notebook --execute --inplace book/utils/ch*.ipynb`.
 
 ## Check yourself
@@ -132,6 +132,6 @@ Part I: `jupyter nbconvert --to notebook --execute --inplace book/utils/ch*.ipyn
 
 **Answers.** (1) Both are 5: the nearest point of a flat line is straight
 below. (2) No. Straight up or down is one way to reach the curve, so the
-nearest way is no longer. Chapter 4 proves it. (3) The vertical error.
+nearest way is no longer. Chapter 5 proves it. (3) The vertical error.
 
-Previous: [The theorem for sines](../the-sine/README.md) · Next: [Slope](../slope/README.md)
+Previous: [A model that learns](../a-model-that-learns/README.md) · Next: [Slope](../slope/README.md)

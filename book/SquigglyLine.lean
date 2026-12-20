@@ -178,6 +178,7 @@ import «the-squiggly-line-theorem».«the-sine».RandomPhase
 import «the-squiggly-line-theorem».«the-sine».SineCloser
 import «the-squiggly-line-theorem».«the-sine».Verdict
 import «the-squiggly-line-theorem».«the-sine».SquigglyLineTheorem
+import «the-squiggly-line-theorem».«a-model-that-learns».SineModel
 import «the-squiggly-line-theorem».«any-function».Compression
 import «connection-to-egg-cartons».«the-egg-carton».EggCarton
 import «connection-to-egg-cartons».«the-egg-carton».EggCartonTheorem

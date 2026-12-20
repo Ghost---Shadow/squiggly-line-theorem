@@ -57,6 +57,7 @@ build_page() {
     --from gfm \
     --to html5 \
     --standalone \
+    --mathjax \
     --lua-filter html/site.lua \
     --syntax-definition html/lean.xml \
     --css "${root}style.css" \

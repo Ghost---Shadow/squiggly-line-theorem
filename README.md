@@ -382,8 +382,9 @@ distance to move. It is not a lower loss at the start, and its price is slope.
 This is `squiggly_line_theorem_general` in
 [`book/the-squiggly-line-theorem/any-function/Compression.lean`](book/the-squiggly-line-theorem/any-function/Compression.lean). A
 sine with a random phase is the standard example (`squiggly_line_theorem`, with
-`ρ / w = π / w`). Plain-language accounts:
-[`book/details-the-theorem/general-theorem/README.md`](book/details-the-theorem/general-theorem/README.md) and
+`ρ / w = π / w`). Plain-language accounts: the chapter
+[a model that learns](book/the-squiggly-line-theorem/a-model-that-learns/README.md) (the four claims for a sum of sines that trains), the chapter
+[the theorem for any function](book/the-squiggly-line-theorem/any-function/README.md) and
 [`book/details-the-theorem/phase-matching/README.md`](book/details-the-theorem/phase-matching/README.md).
 
 ## 3. Why it is true

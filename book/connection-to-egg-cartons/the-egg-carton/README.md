@@ -10,7 +10,7 @@ For the last two sections:
 notes [`hyper-egg-carton-reach.md`](../hyper-egg-carton-reach/README.md) and
 [`egg-carton-transformer.md`](../the-egg-carton-transformer/README.md),
 notebook [`egg_carton_transformer.ipynb`](egg_carton_transformer.ipynb).
-**You need:** chapters 1, 4, 5 and 7.
+**You need:** chapters 1, 5, 6 and 8.
 
 Every curve in this book has one input. This chapter gives the model a
 second input, so that its graph is a surface, and asks which parts of the
@@ -47,6 +47,13 @@ sine of chapter 1 is the same idea with one input.
 > label in its band.
 
 (**Proved**, with the limits in "What is not shown".)
+
+### Try it
+
+<div id="egg-carton-widget"><p><em>On the website this is an interactive figure: drag the input point, turn the two frequencies,
+and press the button to squeeze both by 2. The purple square is how far you must move to change the label; the green dashed
+square is the bound. Without scripts, see the diagrams below.</em></p></div>
+<script src="egg-carton-widget.js"></script>
 
 ## An example you can do by hand
 
@@ -113,7 +120,7 @@ theorem every_egg_carton_has_bounded_slope
 limit times the distance moved, where the distance in the plane is the
 larger of the two coordinate distances.
 
-With it, `egg_carton_pays_the_slope_tax` gives the sandwich of chapter 4:
+With it, `egg_carton_pays_the_slope_tax` gives the sandwich of chapter 5:
 the vertical error is at most `√(1 + slope_limit ^ 2)` times the nearest
 distance to the surface.
 
@@ -139,7 +146,7 @@ theorem squeezed_egg_carton_covers_its_band_within_a_shorter_reach
 every input, then the same draw squeezed by a positive factor does so within
 the reach divided by the factor.
 
-`COVERS_WITHIN` is the nearness of chapter 5. The other halves are
+`COVERS_WITHIN` is the nearness of chapter 6. The other halves are
 `one_term_egg_carton_covers_its_band_within_half_a_wave`: with one term,
 every draw covers the band from minus to plus its amplitude within the
 larger of a half wave across and a half wave up; and
@@ -181,7 +188,7 @@ weighted by its amplitude, and you have the slope limit.
 (`squeezing_an_egg_carton_scales_its_frequencies`), which is the same as
 squeezing the plane. Squeezing the plane by a factor brings every point
 that factor closer to every other. A hit at distance `reach` becomes a hit
-at distance `reach / squeeze_factor`. It is the squeeze theorem of chapter 7,
+at distance `reach / squeeze_factor`. It is the squeeze theorem of chapter 8,
 used on the plane.
 
 **Closer, for one term.** Move up until the wave up is at its top. Now the
@@ -216,8 +223,8 @@ argument. The one about nearness needs a dominant term once there are many.
 
 ## How this meets the squiggly line
 
-It uses slope (chapter 4), nearness (chapter 5) and the sine theorem
-(chapter 1), and the squeeze of chapter 7. The plane takes the place of
+It uses slope (chapter 5), nearness (chapter 6) and the sine theorem
+(chapter 1), and the squeeze of chapter 8. The plane takes the place of
 the line, and its distance is the larger of the two coordinate distances.
 
 ## More than two inputs
@@ -290,8 +297,8 @@ likely as before. A dominant term adds one thing only, that no draw misses.
 
 The egg carton is two inputs that meet by multiplying. A transformer has one
 place where two inputs multiply: the attention score, a query times a key
-(chapter 36). Give each token the sinusoidal position features of chapter
-54, the pair `(sin(ω p), cos(ω p))` at position `p`, and let a channel of the
+(chapter 37). Give each token the sinusoidal position features of chapter
+55, the pair `(sin(ω p), cos(ω p))` at position `p`, and let a channel of the
 head read one such pair on the query side and one on the key side, with two
 weights each.
 
@@ -325,7 +332,7 @@ frequencies makes the scores steeper, closer, and no better at any one pair
 of positions.
 
 **Rotary positions give less than an egg carton.** Rotary positions
-(chapter 54) turn the query pair by `ω p` and the key pair by `ω q` before
+(chapter 55) turn the query pair by `ω p` and the key pair by `ω q` before
 the dot product. The score is then
 `query_size × key_size × cos(ω (p − q) + angle)`
 (`rotary_score_is_a_cosine_of_the_gap`): a single sine of the gap `p − q`,

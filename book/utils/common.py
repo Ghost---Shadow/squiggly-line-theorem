@@ -1,7 +1,7 @@
 """
 common.py
 
-Shared pieces for the Part I experiments (chapters 1 to 7 of the book).
+Shared pieces for the Part I experiments (chapters 1 to 8 of the book).
 
 Everything is plain PyTorch in float64. The model is the sine model:
 
@@ -149,7 +149,7 @@ def get_nearest_hit(amplitude, frequency, phase, inputs, labels):
     The inputs that hit a label are known in closed form:
         (asin(label / amplitude) - phase + 2 pi k) / frequency
         (pi - asin(label / amplitude) - phase + 2 pi k) / frequency
-    so the answer is exact, not estimated. This is the warp of chapter 5.
+    so the answer is exact, not estimated. This is the warp of chapter 6.
     """
     angle = torch.asin((labels / amplitude).clamp(-1.0, 1.0))
     candidates = []

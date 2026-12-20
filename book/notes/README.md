@@ -161,7 +161,6 @@ lists them in that order.
 ## Details: the theorem
 
 - [Training can use the nearness, once the phase matches](../details-the-theorem/phase-matching/README.md)
-- [The squiggly line theorem, without the sines](../details-the-theorem/general-theorem/README.md)
 
 ## Details: folds
 

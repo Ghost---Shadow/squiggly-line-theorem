@@ -2,7 +2,7 @@
 
 **In the repository:**
 [`Compression.lean`](Compression.lean),
-note [`general-theorem.md`](../../details-the-theorem/general-theorem/README.md).
+[`TentCloser.lean`](../../connection-to-the-wind-tunnel/folds/TentCloser.lean).
 **You need:** chapter 1.
 
 > **Why it matters.** It shows that the theorem is about squeezing a curve sideways, not about sines. Anything a network computes can be squeezed in the same way, so the theorem is not an accident of one family.
@@ -32,7 +32,7 @@ things follow, and each is one line of reasoning.
   now happens over a shorter run.
 - **No better.** If the output has the same distribution at every input,
   squeezing only changes which input is read. The marginals are the
-  same, so by chapter 6 the expected loss is the same.
+  same, so by chapter 7 the expected loss is the same.
 
 The sine is the special case of `sin` squeezed by its frequency, with
 `reach = PI`.
@@ -141,7 +141,7 @@ distance. It says nothing about power, heat or effort.
 The theorem says what squeezing does. It does not say how squiggly a
 network with **random** weights is to begin with, which is the `reach` of
 such a network as it grows. That is the open half of claim 2 of chapter
-2. See chapter 47.
+3. See chapter 48.
 
 ![Bars for the model and the same model squeezed by 8, relative to the model. The reach falls to 0.13, the steepest slope rises to 8, and the average loss at the start stays at 1.](before-and-after-squeeze.png)
 
@@ -166,6 +166,6 @@ factor, to within 0.0003. This is one model of one kind. The proof is
 **Answers.** (1) Reach 0.2, slope limit 10. (2) Between `1 / √101`, about
 0.1, and 0.2. (3) Squeezing changes which input is read at each place.
 If the output's distribution differed from input to input, that could
-change the marginals, and then chapter 6 would not apply.
+change the marginals, and then chapter 7 would not apply.
 
 Previous: [What the loss cannot see](../the-blind-loss/README.md) · Next: [The egg carton](../../connection-to-egg-cartons/the-egg-carton/README.md)

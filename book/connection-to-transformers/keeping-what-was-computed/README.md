@@ -6,7 +6,7 @@
 notes [`long-context.md`](../long-context/README.md) and
 [`long-context-state.md`](../long-context-state/README.md),
 notebook [`long_context.ipynb`](../positions-that-carry-over/long_context.ipynb).
-**You need:** chapters 15 and 36, and chapter 54 for positions.
+**You need:** chapters 16 and 37, and chapter 55 for positions.
 
 A language model that writes one token at a time looks at all the earlier
 tokens again for every new one. This chapter is about two ways to avoid doing
@@ -175,7 +175,7 @@ you replace them by one token with that value and the score
 `GET_MERGED_SCORE`, one attention head gives the same output.
 
 `Group ⊕ Others` is the group followed by the other tokens, and `ATTEND` is the
-head of chapter 36. The group can have any finite size. The Lean also has
+head of chapter 37. The group can have any finite size. The Lean also has
 `merged_token_carries_the_weights_of_the_group` (the weight of the merged token
 is the sum of theirs) and `two_tokens_with_the_same_value_merge_into_one` (the
 group of two, as in the example, with `log (exp first_score + exp second_score)`).
@@ -226,17 +226,17 @@ That price is where the merge comes in. Fewer stored tokens mean less memory,
 and the statement says when fewer tokens give the same output: when the
 tokens that are merged have the same value. The score of the merged token
 carries the weight of the group, as the weight of one repeated token does in
-chapter 59.
+chapter 60.
 
 ## How this meets the squiggly line
 
 This chapter has no slope and no distance, and it is not a squiggly line
 statement. Both results are exact: the cache returns the same numbers as
 recomputing, and the merge returns the same output. That is the average of
-part VI (chapters 15 and 36) used as an identity, not a bound. Where a cache
+part VI (chapters 16 and 37) used as an identity, not a bound. Where a cache
 is made coarser by moving values and not by merging equal ones, the price is a
 slope times a distance, as in `snapping_moves_output_at_most_slope_times_distance`
-(chapter 39). That is a different statement, and it is not proved here for a
+(chapter 40). That is a different statement, and it is not proved here for a
 cache.
 
 ## Run it yourself
@@ -273,7 +273,7 @@ computation would differ from a recomputed one by rounding, and the notebook
 does not bound that (**open**).
 
 Run it with the command in the last cell of the notebook, which holds the
-experiments of chapters 54 to 59.
+experiments of chapters 55 to 60.
 
 ## What is not shown
 
@@ -291,7 +291,7 @@ experiments of chapters 54 to 59.
   piece at another position is not exact; this is the position dependence
   that Prompt Cache works on (**recollected**: Gim and others, MLSys 2024 [@gim2024promptcache]). The
   stored start of a sequence, kept at the same positions, is the safe case.
-  Chapter 54 is about positions that carry over.
+  Chapter 55 is about positions that carry over.
 - **Floats.** Equal real numbers are not equal floats. A cache on a machine
   rounds differently from a recomputation, and the size is **open**.
 - **Code.** That a given program stores the right keys and values and uses them
@@ -299,7 +299,7 @@ experiments of chapters 54 to 59.
   mathematics.
 - **A cache that throws entries away.** A sliding window is another
   computation. For one layer its error is the dropped-share bound of chapter
-  57, where the dropped tokens are the evicted ones. Through several layers it
+  58, where the dropped tokens are the evicted ones. Through several layers it
   is **open**.
 - **Other masks.** Only "token `i` reads tokens 0 to `i`" is covered. A mask that
   lets a token read a later one is not causal.

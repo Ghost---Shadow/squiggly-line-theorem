@@ -6,7 +6,7 @@
 [`Activations.lean`](Activations.lean),
 notes [`README.md`](README.md) and
 [`README.md`](README.md).
-**You need:** chapters 12, 13 and 28.
+**You need:** chapters 13, 14 and 29.
 
 ## The idea
 
@@ -16,7 +16,7 @@ its way back (**recollected**: Hochreiter 1991; Bengio, Simard and Frasconi
 1994). The cures were careful starting weights, skip connections and
 normalisation (**recollected**: Glorot and Bengio 2010; He et al. 2015 [@glorot2010understanding; @he2015delving]).
 
-In the picture of chapter 12 this is one piece of arithmetic. Suppose
+In the picture of chapter 13 this is one piece of arithmetic. Suppose
 each layer multiplies the size of the signal by a **gain**. After
 `layer_count` layers the signal has been multiplied by
 `gain ^ layer_count`.
@@ -169,7 +169,7 @@ one by arithmetic.
 
 **The sigmoid.** The slope of a sigmoid is `output × (1 − output)` where `output` is what
 the sigmoid returns. This is largest at `output = 1/2`, where it is `1/4`. A stack of
-`layer_count` layers has the product of the slopes, as in chapter 28.
+`layer_count` layers has the product of the slopes, as in chapter 29.
 
 ## What it explains
 
@@ -200,16 +200,16 @@ The plates give the full picture of why the usual recipe has both parts.
 | Plate with a bypass | above one | blows up |
 | Plate with a bypass and an amplifier | held at one | survives |
 
-The last row is the normalisation of chapter 14. The proof for it is
-`amplified_plates_lose_nothing` in `SkipAndNorm.lean`, which chapter 31 goes
+The last row is the normalisation of chapter 15. The proof for it is
+`amplified_plates_lose_nothing` in `SkipAndNorm.lean`, which chapter 32 goes
 through.
 
 ## How this meets the squiggly line
 
 A squiggly path needs many layers, and many layers need the signal to
 survive them. The gain decides whether depth can be used at all. The idea
-is the **product of slopes** from chapter 28, now read as a gain per
-layer, and the **fold** of chapter 8, which costs half the squared size.
+is the **product of slopes** from chapter 29, now read as a gain per
+layer, and the **fold** of chapter 9, which costs half the squared size.
 
 ## Run it yourself
 

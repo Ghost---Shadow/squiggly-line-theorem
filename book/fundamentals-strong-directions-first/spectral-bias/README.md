@@ -140,7 +140,7 @@ stretches, the squared loss after `t` steps is the sum over the basis of
 period, with a kernel that is a sum of `a_k² cos(k × gap)` over frequencies
 below `N / 2`, the sampled wave of frequency `m` is such a direction, with
 strength `N / 2 × a_m²` (`fourier_direction_is_stretched`,
-`fourier_spectral_bias`). The book's chapter 18 has the plain-English proof.
+`fourier_spectral_bias`). The book's chapter 19 has the plain-English proof.
 
 ## What is not shown
 

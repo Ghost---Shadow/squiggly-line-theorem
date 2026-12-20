@@ -9,7 +9,7 @@ notes [`long-context-bounds.md`](../long-context-bounds/README.md),
 [`long-context-positions.md`](../long-context-positions/README.md),
 with the source check [`long-context-sources.md`](../long-context-sources/README.md),
 notebook [`long_context.ipynb`](../positions-that-carry-over/long_context.ipynb).
-**You need:** chapters 10, 11, 15, 36 and 39.
+**You need:** chapters 11, 12, 16, 37 and 40.
 
 A head of attention compares a position with every position it may read. For
 a context of a million tokens that is a lot of comparisons, so models read
@@ -31,7 +31,7 @@ neither proved nor refuted here.
 
 A **layer** here is a map from a sequence of tokens to a sequence. At each
 position, one head averages the values of the tokens it reads, with the
-**shares** of a softmax as weights (chapter 36). The set of positions a
+**shares** of a softmax as weights (chapter 37). The set of positions a
 position reads is its **pattern**. In this chapter a pattern is given in
 advance: it does not depend on the tokens. The **reach** of a position, after
 some number of layers, is the set of input positions it can depend on, found
@@ -288,7 +288,7 @@ not. The Performer authors analyse these sine and cosine features and reject
 them for softmax attention: they can be negative, which breaks the sum that
 renormalises the weights, and the authors report that training fails or gives
 poor models. They use positive random features (called FAVOR+). The Lean
-statement is only the mathematical joining of the bump kernel (chapter 11) and
+statement is only the mathematical joining of the bump kernel (chapter 12) and
 the softmax of one length of keys. It says nothing about the Performer's
 features, their error or their cost (**recollected**: Choromanski and others
 2021, section 2.3, from the source check [@choromanski2021performers]).
@@ -371,12 +371,12 @@ all frequencies, and a fixed number of waves only estimates it.
 
 ## How this meets the squiggly line
 
-Attention weights are averages (chapter 15), and the bound on dropping is the
+Attention weights are averages (chapter 16), and the bound on dropping is the
 same trade as the main theorem: a weight spread over many tokens, as a
 squiggly fit spreads over many places, loses a lot when tokens are dropped,
 and a concentrated weight loses little. That reading is **argued**, not
 proved. The bump kernel and the random waves are the kernel and the lift of
-chapters 10 and 11. The price of doubling gaps is slope, as in chapter 4.
+chapters 11 and 12. The price of doubling gaps is slope, as in chapter 5.
 
 ## Run it yourself
 
@@ -427,7 +427,7 @@ re-checked here.
 
 Run it with `jupyter nbconvert --to notebook --execute --allow-errors
 --inplace book/connection-to-transformers/positions-that-carry-over/long_context.ipynb`. The flag is needed
-because the stored output of Experiment 5, which belongs to chapter 54, ends in
+because the stored output of Experiment 5, which belongs to chapter 55, ends in
 an assertion error that the notebook keeps as it is.
 
 ## What is not shown

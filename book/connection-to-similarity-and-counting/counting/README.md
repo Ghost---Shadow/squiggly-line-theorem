@@ -3,7 +3,7 @@
 **In the repository:**
 [`Counting.lean`](Counting.lean),
 note [`README.md`](../counting-six-fingers/README.md).
-**You need:** chapters 4, 15, 36 and 37.
+**You need:** chapters 5, 16, 37 and 38.
 
 ## The idea
 
@@ -92,7 +92,7 @@ theorem ideal_denoiser_blends_two_equally_far_examples
 examples, the ideal denoiser returns the midpoint of the two.
 
 `Fin 2` is a list of two examples, numbered 0 and 1. `DENOISE_IDEALLY` is
-the ideal denoiser of chapter 37: an attention head over the training
+the ideal denoiser of chapter 38: an attention head over the training
 examples. `•` multiplies a point by a number.
 
 ```lean
@@ -117,7 +117,7 @@ theorem sharp_count_costs_slope
 at one input and `count + 1` at another, then 1 is at most `slope_limit`
 times the distance between the inputs.
 
-This is the statement you read in chapter 3. Divide both sides by the
+This is the statement you read in chapter 4. Divide both sides by the
 distance to get the slope bound.
 
 Two more results are named. `equal_scores_give_the_point_half_way` says an attention
@@ -162,7 +162,7 @@ separate ways: smoothness, blending and slope.
 
 ## How this meets the squiggly line
 
-Through **slope** (chapter 4) and **averages** (chapter 15). The theorem
+Through **slope** (chapter 5) and **averages** (chapter 16). The theorem
 says a line gets near the data by being steep. A count is the limit of
 that: all step, and no slope anywhere else. An average cannot make a
 step, and a model of limited slope can only round its corners.

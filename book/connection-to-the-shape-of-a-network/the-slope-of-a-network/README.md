@@ -3,11 +3,11 @@
 **In the repository:**
 [`NetworkSlope.lean`](../../fundamentals-the-perceptron-xor-and-no-free-lunch/the-perceptron/NetworkSlope.lean),
 note [`network-slope.md`](../network-slope/README.md).
-**You need:** chapters 4 and 14.
+**You need:** chapters 5 and 15.
 
 ## The idea
 
-Chapter 4 said a curve is near its data only by being steep. So the
+Chapter 5 said a curve is near its data only by being steep. So the
 first thing to ask of a network is how steep it can be. A network is a
 stack of layers, and a stack is easy to measure: if you know how much
 each layer can stretch a distance, you know how much the whole stack can.
@@ -25,7 +25,7 @@ on the last copy. The stretches multiply.
 A network has three layers with slopes at most 2, 0.5 and 3, and a
 readout of slope at most 1. The product is `2 × 0.5 × 3 × 1 = 3`.
 
-At a data point the vertical error is 1. By chapter 4 the nearest
+At a data point the vertical error is 1. By chapter 5 the nearest
 distance is at least `1 / √(1 + 3²) = 1 / √10`, which is about 0.32. This
 network cannot pass closer to that point than 0.32 unless its slope is
 larger than 3.
@@ -66,7 +66,7 @@ running all the layers one after another has a slope limit equal to the
 product of those limits.
 
 `RUN_LAYERS` feeds a state through a list of layers in order, as in
-chapter 12. `List.Forall₂` says the list of layers and the list of
+chapter 13. `List.Forall₂` says the list of layers and the list of
 slopes match up one to one. `slopes.prod` is the product of the list.
 
 **Measured.** The steepest slope found in 96 random ReLU networks of 1 to 8 layers, against the product of their layers' slope limits. Every network is below the line where measured equals the bound, and the gap widens with depth.
@@ -103,7 +103,7 @@ Dividing both sides by `slope_limit` gives the move of at least
 The rest of the file is named here. `relu_slope_is_at_most_one` says a ReLU has
 slope at most one. `layer_slope_is_at_most_weight_size` says a layer made of
 weights followed by such an activation is no steeper than the size of its
-weights. `vertical_error_of_network_is_at_most_stretch_times_nearest_distance` is the chapter 4 sandwich with the
+weights. `vertical_error_of_network_is_at_most_stretch_times_nearest_distance` is the chapter 5 sandwich with the
 product of slopes in place of the slope limit. `backpropagation_runs_the_layers_in_reverse`
 says the transpose of a two-step map is the two transposes in reverse
 order. `gradient_coming_back_is_at_most_the_same_product` says its size is at most the product of
@@ -111,7 +111,7 @@ the two sizes. `GET_LINEAR_SCORE` is the score of a linear model, and
 `worst_small_nudge_moves_the_score_by_size_times_summed_weights` and `no_nudge_moves_the_score_by_more` are the nudge result of the
 example. `larger_score_has_larger_share` and `temperature_never_changes_the_ranking` are
 about temperature, and `critic_of_slope_one_reports_at_most_the_distance` is about a critic of slope
-one. Chapter 39 comes back to temperature.
+one. Chapter 40 comes back to temperature.
 
 ## Why it is true
 
@@ -148,7 +148,7 @@ no more.
 
 The product explains several habits. Weight decay shrinks every factor of
 the product. Spectral normalisation holds every factor at one, which is
-Miyato et al. 2018 (**recollected**); chapter 30 says more about it. The
+Miyato et al. 2018 (**recollected**); chapter 31 says more about it. The
 best-known test-error bounds for deep networks are written in this
 product (**recollected**: Bartlett, Foster and Telgarsky 2017 [@bartlett2017spectrally]). The proof
 here is the product itself, not those bounds.
@@ -163,14 +163,14 @@ Shlens and Szegedy 2015 [@goodfellow2015explaining]).
 
 The gradient result says slope and gradient share one fate. A product well
 below one is a flat network and a vanishing gradient. A product well above
-one is a squiggly network and an exploding gradient. Chapter 30 follows
+one is a squiggly network and an exploding gradient. Chapter 31 follows
 that through depth.
 
 ## How this meets the squiggly line
 
-This chapter is chapter 4 applied to a stack. The idea used is **slope**,
+This chapter is chapter 5 applied to a stack. The idea used is **slope**,
 and the new fact is that slopes multiply when layers are stacked, which is
-the first of the three answers of chapter 14. The fold of chapter 8 enters
+the first of the three answers of chapter 15. The fold of chapter 9 enters
 through the ReLU, whose slope is at most one: a fold costs no slope, and
 the slope of a network comes from its weights.
 

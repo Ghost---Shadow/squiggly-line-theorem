@@ -3,11 +3,11 @@
 **In the repository:**
 [`RandomFunction.lean`](RandomFunction.lean),
 [`Marginal.lean`](Marginal.lean).
-**You need:** chapters 2 and 3.
+**You need:** chapters 3 and 4.
 
-> **Why it matters.** The loss at the start is what training begins from. This chapter shows that, averaged over the random start, a flat model and a jagged one have the same loss on any data. So a squiggly start is not a head start in the loss. What it can be is a head start in travel, the distance the weights have to move to a fit (chapter 9).
+> **Why it matters.** The loss at the start is what training begins from. This chapter shows that, averaged over the random start, a flat model and a jagged one have the same loss on any data. So a squiggly start is not a head start in the loss. What it can be is a head start in travel, the distance the weights have to move to a fit (chapter 10).
 >
-> **Where it fits.** The Learning claim, which turns out false: closer does not mean a lower loss at the start. Together with chapters 4 and 5 it completes the theorem, which chapter 1 states.
+> **Where it fits.** The Learning claim, which turns out false: closer does not mean a lower loss at the start. Together with chapters 5 and 6 it completes the theorem, which chapter 1 states.
 
 ## The idea
 
@@ -92,7 +92,7 @@ outputs, 0.5833, is the number both models get.*
 
 ## What it does to the conjecture
 
-Claim 3 of chapter 2 said a curve nearer to the data starts with a
+Claim 3 of chapter 3 said a curve nearer to the data starts with a
 smaller loss. The nearest distance is not a one-point quantity: it
 depends on the curve at inputs to the side. The loss is a one-point
 quantity. So a family of models can get nearer and nearer while its loss
@@ -229,7 +229,7 @@ bias at small width can hide it.
 
 A cost that reads two inputs at once is not covered, and the nearest
 distance is such a cost. That is not a gap in the lemma. It is the reason
-the two distances of chapter 2 can part ways.
+the two distances of chapter 3 can part ways.
 
 ## Run it yourself
 

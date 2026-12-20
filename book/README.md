@@ -33,6 +33,7 @@ Only the meat: the theorem first, then the picture, the three claims and the pro
 | Chapter | What you learn |
 |---|---|
 | [The theorem for sines](the-squiggly-line-theorem/the-sine/README.md) | The main result, stated and drawn for one family of curves. The chapters after it hold the proofs, and you can skip them. |
+| [A model that learns](the-squiggly-line-theorem/a-model-that-learns/README.md) | The theorem for a sum of sines that trains: all four claims checked as the number of terms grows, and how fast it learns. |
 | [Two distances](the-squiggly-line-theorem/two-distances/README.md) | The picture, the conjecture as three claims, and the two meanings of "close". |
 | [Slope](the-squiggly-line-theorem/slope/README.md) | The slope sandwich: a curve buys nearness with slope and nothing else. |
 | [Nearness](the-squiggly-line-theorem/nearness/README.md) | What "squiggly" means as a number, and the small shift that fits anything. |
@@ -355,11 +356,10 @@ The longer pages behind Part I. Early access: written first as notes, with every
 | Page | What you learn |
 |---|---|
 | [Training can use the nearness, once the phase matches](details-the-theorem/phase-matching/README.md) | Early access. |
-| [The squiggly line theorem, without the sines](details-the-theorem/general-theorem/README.md) | Early access. |
 
 ### Part XXXIV. Details: folds
 
-The pages behind chapter 8.
+The pages behind chapter 9.
 
 | Page | What you learn |
 |---|---|
