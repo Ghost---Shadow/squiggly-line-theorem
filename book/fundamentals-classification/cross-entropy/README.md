@@ -5,7 +5,7 @@
 Notes from 12 Nov 2026. Written before the proofs, then updated once they were
 done. Each statement is marked **proved** (in
 [`book/fundamentals-the-perceptron-xor-and-no-free-lunch/perceptron/CrossEntropy.lean`](../../fundamentals-the-perceptron-xor-and-no-free-lunch/perceptron/CrossEntropy.lean) unless another file is named),
-**argued**, **recalled**, or **open**.
+**argued**, **recollected**, or **open**.
 
 ## The idea
 
@@ -31,7 +31,7 @@ positive shares that add up to one (**proved**: `softmax_share_is_greater_than_z
 
 This is no accident of these two losses. In statistics both are generalized
 linear models with their natural link, and every such model has this form
-(**recalled**).
+(**recollected**).
 
 ## What survives
 
@@ -76,7 +76,7 @@ meaning. What does have meaning is the travel to a given loss.
 Three things follow (**argued**).
 
 - **Training longer makes the model more confident, right or wrong.** That is
-  the known drift toward overconfidence (**recalled**: Guo et al. 2017 [@guo2017calibration]).
+  the known drift toward overconfidence (**recollected**: Guo et al. 2017 [@guo2017calibration]).
 - **Early stopping and weight decay do real work here.** With squared error
   they cut off weak directions. With cross-entropy they are also what stops
   the weights growing without end.
@@ -93,7 +93,7 @@ Notes from 14 Nov 2026. Proofs in
 
 A policy picks an action with the softmax of its scores. Reinforcement
 learning by policy gradient raises the log of the share of the action that
-was taken, in proportion to the reward that followed (**recalled**:
+was taken, in proportion to the reward that followed (**recollected**:
 Williams 1992).
 
 - **The log of a share is minus a cross-entropy.** Label the action taken
@@ -136,7 +136,7 @@ minus label.
   cross-entropy the error is not a linear function of the outputs, so those
   rates change as training goes. **open** here.
 - **Where the weights go.** On separable data the direction of the weights
-  tends to the widest-margin one (**recalled**: Soudry et al. 2018 [@soudry2018implicit]). Not
+  tends to the widest-margin one (**recollected**: Soudry et al. 2018 [@soudry2018implicit]). Not
   formalised.
 - **Many classes on a model.** The model-level statements are for two
   classes. The one-example statement is for any number.

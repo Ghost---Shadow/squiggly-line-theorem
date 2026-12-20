@@ -23,7 +23,7 @@ inputs.
 [Double descent, as the travel peak](../double-descent-as-the-travel-peak/README.md).
 
 **Markers.** Each claim is marked **proved** (in Lean), **measured** (in a
-notebook), **recalled** (from the literature, not checked here), **argued** (a reason in
+notebook), **recollected** (from the literature, not checked here), **argued** (a reason in
 words) or **open**.
 
 ## 1. The question and the short answer
@@ -33,7 +33,7 @@ words) or **open**.
 | Is the left side better than the right? | It depends on three numbers, and the theorem says how. Each model has a clean error and an amplification. The left model is better exactly when the noise variance is on the right side of one crossing level (**proved**, Theorems 1 and 2). |
 | In our experiments? | Both happen (**measured**, 300 draws of 20 inputs, noise 0.2). With every wave at height 1 the best left model wins in every draw. With waves scaled by `1/k` it is close to even: the right model wins in 55% of the draws. |
 | Where on the left is the best model? | Where the next feature's clean gain falls below the noise it lets in (**proved**, Theorem 3). |
-| Is that half way? | In the Gaussian-features model, exactly half way when the signal energy on feature `j` falls like `1/j²` and the labels are clean; label noise moves it left (**proved** from a recalled formula, Theorems 6 to 8). The repository's target has that `1/j²` energy on the waves (**measured**). But waves at random inputs are not Gaussian features: there the best model is at about a third of the way with clean labels, and further left with noise (**measured**). |
+| Is that half way? | In the Gaussian-features model, exactly half way when the signal energy on feature `j` falls like `1/j²` and the labels are clean; label noise moves it left (**proved** from a recollected formula, Theorems 6 to 8). The repository's target has that `1/j²` energy on the waves (**measured**). But waves at random inputs are not Gaussian features: there the best model is at about a third of the way with clean labels, and further left with noise (**measured**). |
 
 ## 2. Left against right: two straight lines
 
@@ -199,7 +199,7 @@ theorem at_the_training_inputs_each_feature_lets_in_one_share_of_the_noise
 
 At the training inputs, then, a feature is worth adding exactly when it removes more clean
 error than `σ² / n`, and there is no peak: the cost per feature is the same all the way to
-the threshold. (**Recalled:** this count is behind Mallows' Cp statistic of 1973.) The peak
+the threshold. (**Recollected:** this count is behind Mallows' Cp statistic of 1973.) The peak
 belongs to new inputs, where the amplification is not `p / n` but grows without limit
 towards the threshold ([the noise page](../noise-on-double-descent/README.md), Section 6).
 
@@ -220,7 +220,7 @@ squared error at a fresh input (counting that input's own noise) is
 
 `(T(p) + σ²) × (n − 1) / (n − p − 1)`
 
-(**recalled**: the mean of an inverse Wishart matrix, a classical result; Belkin, Hsu and Xu
+(**recollected**: the mean of an inverse Wishart matrix, a classical result; Belkin, Hsu and Xu
 2019 use this form to study double descent. The notebook checks it by simulation.)
 
 *In words:* the features left out are independent of the ones used, so their signal acts as
@@ -339,7 +339,7 @@ theorem in_the_gaussian_model_noise_is_amplified_exactly_past_half_way
   best model at the fraction `1 − 1/a` of the way to the threshold: a third of the way for
   `a = 1.5`, half way for `a = 2`, two thirds for `a = 3`. Faster decay means the unexplained
   rest is small sooner, so less is amplified and the model can go further.
-- **Why `a = 2` is the case in the repository's experiments** (**recalled**, and **measured**
+- **Why `a = 2` is the case in the repository's experiments** (**recollected**, and **measured**
   in Section 6). The features are waves of period 2, and the target `0.8 sin(1.5π x)` does
   not repeat with period 2: continued periodically it has a jump. The wave amplitudes of a
   function with a jump fall like `1/k`, so its energies fall like `1/k²`.
@@ -359,7 +359,7 @@ The [notebook](../double-descent/double_descent_sides.ipynb) has five
 experiments. The predictions were written before the run and are in the notebook word for
 word, with what I had already seen when I wrote them (the sweep of the noise notebook for
 one draw of 20 inputs, and a scratch simulation of the Gaussian model). Of the 8 that could
-fail as predictions, 7 held and 1 failed. The check of the recalled formula held, and the 4
+fail as predictions, 7 held and 1 failed. The check of the recollected formula held, and the 4
 checks of proved statements passed (they can only fail on a bug). I recomputed the first
 two rows of the table of "The waves" with my own code and another seed: same minimiser at
 20 points, 15 instead of 13 at 40 points (the minimum is flat there).
@@ -368,7 +368,7 @@ two rows of the table of "The waves" with my own code and another seed: same min
 
 ![The simulated mean risk in the Gaussian-features model for 40 points, with and without label noise, on top of the formula, against the number of features. Both curves fall, turn near 18 features and rise; the one with noise turns a little earlier.](../double-descent/sides-gaussian-model.png)
 
-- **The recalled formula holds in simulation:** for 40 points, 30 feature counts and two
+- **The recollected formula holds in simulation:** for 40 points, 30 feature counts and two
   noise levels, the mean of 2,000 simulated risks is within 2.1 standard errors of it.
 - **The best model is half way:** with clean labels the simulated minimum is at 9, 19 and 39
   features for 20, 40 and 80 points; Theorem 7 gives 8.5, 18.5 and 38.5.
@@ -602,7 +602,7 @@ error at a fresh input is
 
 `S × (1 − n/p) + (T + σ²) × (p − 1) / (p − n − 1)`
 
-(**recalled**: Belkin, Hsu and Xu 2020 [@belkin2020twomodels], Theorem 1. It is a definition in Lean, not proved
+(**recollected**: Belkin, Hsu and Xu 2020 [@belkin2020twomodels], Theorem 1. It is a definition in Lean, not proved
 there. The notebook checks it by simulation, below.)
 
 ```lean
@@ -629,7 +629,7 @@ comes first.
 > Suppose the whole signal sits on at most half as many features as there are points, and
 > the signal energy is above the noise variance. Then the left model with those features
 > beats every model on the right of the peak, however many features that model has and
-> whichever part of the signal they carry (**proved** from the two recalled formulas).
+> whichever part of the signal they carry (**proved** from the two recollected formulas).
 
 ```lean
 theorem target_that_fits_in_half_the_points_is_best_learned_on_the_left_when_signal_is_above_noise
@@ -675,7 +675,7 @@ wins in every draw), though waves at random inputs are not Gaussian features.
 > 3. The model with all `D` features beats predicting zero exactly when the signal per
 >    feature is above the noise per spare feature: `σ² / (D − n − 1) < S / D`
 >
-> (**proved** from the recalled formulas).
+> (**proved** from the recollected formulas).
 
 ```lean
 theorem with_equally_weak_features_all_of_them_beat_predicting_zero_exactly_when_signal_per_feature_is_above_noise_per_spare_feature
@@ -767,7 +767,7 @@ damped is `1.5/30 = 0.05`, and it helps; it goes on helping at every `p`, becaus
 `(p − 41)(p − 40) < 1.5 p (p + 1)` always.
 
 *Empty features act like a regulariser: they spread the fit over more directions, which
-shrinks both the signal and the noise in it.* (**Recalled:** adding features of no signal to
+shrinks both the signal and the noise in it.* (**Recollected:** adding features of no signal to
 a minimum-norm fit is known to act like ridge regression.)
 
 ### Theorem 16 (a floor on the right)
@@ -812,7 +812,7 @@ theorem past_the_peak_the_risk_is_predicting_zero_minus_signal_recovered_plus_no
       = risk_of_predicting_zero - signal_recovered + noise_let_in := by
 ```
 
-### Measured: the recalled formula, and the three cases
+### Measured: the recollected formula, and the three cases
 
 [`double_descent_sides_right.ipynb`](double_descent_sides_right.ipynb):
 40 points, 120 features in all, signal energy 1, 4000 draws of the inputs and the noise for
@@ -822,10 +822,10 @@ and all six held.
 
 ![Two panels of mean test error against the number of features, on a log scale, with a dotted line at 40 features. Left panel, equal energy on every feature: the error rises to the peak from the left and falls all the way to 120 features on the right, for noise variance 0 and 0.25. Right panel, energy falling as one over j squared: the lowest error is on the left near 20 features; on the right the error falls from the peak, and with no noise it rises again after 46 features. Measured points lie on the lines of the formulas.](sides-right-formula-check.png)
 
-*Both recalled formulas against 4000 draws. Points are measured means with their standard
+*Both recollected formulas against 4000 draws. Points are measured means with their standard
 errors, lines are the formulas.*
 
-- **The recalled formula holds in simulation** (a check, not a proof): at all 32 points on the
+- **The recollected formula holds in simulation** (a check, not a proof): at all 32 points on the
   right from 46 to 120 features the mean is within the margin set before the run (4 standard
   errors or 3%), and the largest gap is half the margin. The left formula holds at its 20
   points too. With the `− 1` dropped from `p − n − 1` the same check rejects 15 of the 32
@@ -872,7 +872,7 @@ points, for example 1.044 ± 0.001 against the formula's 1.043, and 0.335 ± 0.0
 
 ## What is not shown
 
-- The Gaussian formula is **recalled** and taken as a definition in Lean. Its proof (the
+- The Gaussian formula is **recollected** and taken as a definition in Lean. Its proof (the
   mean of an inverse Wishart matrix) is not in the repository.
 - Waves at random inputs are not independent Gaussian features. The measurement gives a
   third of the way, not half, and why is **open**.
@@ -881,7 +881,7 @@ points, for example 1.044 ± 0.001 against the formula's 1.043, and 0.335 ± 0.0
   statements (Theorems 10 and 11), each under a hypothesis on how the tail falls over one
   step. Theorem 12 supplies that hypothesis for exponents up to one; for larger exponents
   it is not in Lean.
-- The formula on the right of the peak is **recalled** too (Section 8). Its proof is not in the
+- The formula on the right of the peak is **recollected** too (Section 8). Its proof is not in the
   repository, and the theorems of Section 8 are about the formula, not about a trained network.
 - For the egg carton the exponent of the tail is **argued** and **measured**, not proved. Three and more inputs were not run.
 - Everything is for a fit that is linear in the labels.

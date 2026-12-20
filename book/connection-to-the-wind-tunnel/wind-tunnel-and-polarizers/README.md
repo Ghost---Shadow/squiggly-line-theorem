@@ -6,7 +6,7 @@ Notes from 11 Nov 2026. This is the picture behind the ReLU part of the
 conjecture, written down before any of it was proved.
 
 Each statement below is marked **proved** (in the Lean files of the page), **checked** (by a
-simulation or a calculation here), or **recalled** (from the literature, not
+simulation or a calculation here), or **recollected** (from the literature, not
 verified in this repository).
 
 ## The picture
@@ -67,10 +67,10 @@ pieces, like pixels. Each neuron is one fold.
 
 The doubling is **proved** for two neurons per layer ([`Depth.lean`](../folds/Depth.lean)): `L` such
 layers draw a curve that alternates 0, 1, 0, 1 on `2^L + 1` evenly spaced
-inputs, so it turns `2^L − 1` times. The general `n^L` bound is **recalled**.
+inputs, so it turns `2^L − 1` times. The general `n^L` bound is **recollected**.
 
 So the maximum is width to the power of depth. Networks at a random start and
-after ordinary training use about width times depth (**recalled**: Hanin and
+after ordinary training use about width times depth (**recollected**: Hanin and
 Rolnick). The gap between the two is "possible but not practical".
 
 The truth needs only finite resolution. A target whose slope never exceeds `K`
@@ -159,7 +159,7 @@ polarizers with no room for a third.
 
 The weights of a layer are a linear map, which optics does for free: printed
 plates and interferometer meshes have been built as network layers
-(**recalled**).
+(**recollected**).
 
 Printed polarizers give the weights and not the ReLU, because a stack of
 polarizers is still one linear map. Two partial ways around it:
@@ -169,6 +169,6 @@ polarizers is still one linear map. Two partial ways around it:
 - Store a bird's position as a polarization angle. The light passing a
   polarizer goes as `cos²` of that angle, which is a nonlinear function of the
   stored value. One layer works. Chaining needs a material that turns
-  brightness back into an angle, which takes high power (**recalled**).
+  brightness back into an angle, which takes high power (**recollected**).
 
 Polarization is a two-dimensional state, so one beam is a layer of width 2.

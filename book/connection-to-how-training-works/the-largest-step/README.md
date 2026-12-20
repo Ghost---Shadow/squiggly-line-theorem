@@ -29,7 +29,7 @@ factor is below one in size.
 This is the **edge of stability**. People also report that when a
 network is trained with plain gradient descent, the sharpness of the loss
 climbs until it sits at about `2 / learning_rate` and hovers there
-(**recalled**: Cohen et al. 2021 [@cohen2021edge]). For a model that is linear in its
+(**recollected**: Cohen et al. 2021 [@cohen2021edge]). For a model that is linear in its
 weights, the number 2 is exact.
 
 > A direction is stable exactly when the learning rate is below

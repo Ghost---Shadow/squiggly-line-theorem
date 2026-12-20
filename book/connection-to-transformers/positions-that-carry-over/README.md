@@ -18,25 +18,25 @@ small and exact, and the section "What is not shown" is part of the result.
 Each statement is marked. **Proved**: checked by Lean in the files named above.
 **Argued**: written out in plain English in a note, not in Lean. **Measured**:
 the notebook's output only. **Open**: neither proved nor refuted here.
-**Recalled**: the name of a method, not proved here.
+**Recollected**: the name of a method, not proved here.
 
 ## The idea
 
-Three habits, each with a name from the literature (all **recalled**, with the
+Three habits, each with a name from the literature (all **recollected**, with the
 source check of
 [`long-context-sources.md`](../long-context-sources/README.md)).
 
-- **Read only the gap.** In rotary embeddings (**recalled**: Su and others
+- **Read only the gap.** In rotary embeddings (**recollected**: Su and others
   2021, RoFormer [@su2021roformer]) the score of a pair of tokens depends on how far apart they
-  are. A relative bias (**recalled**: Raffel and others 2019, the T5 paper [@raffel2019t5]) adds
+  are. A relative bias (**recollected**: Raffel and others 2019, the T5 paper [@raffel2019t5]) adds
   one number per gap to the score. A **score that reads only the gap** gives
   the same number to a pair wherever the pair sits.
-- **Charge for distance.** ALiBi (**recalled**: Press, Smith and Lewis 2021 [@press2021alibi])
+- **Charge for distance.** ALiBi (**recollected**: Press, Smith and Lewis 2021 [@press2021alibi])
   takes an amount off the score for each step of distance, with a slope fixed
   before training. A **penalty per step** makes far tokens score low.
-- **Stretch the positions.** Position interpolation (**recalled**: Chen and
+- **Stretch the positions.** Position interpolation (**recollected**: Chen and
   others 2023 [@chen2023positional]) scales the position indices down to the length seen in
-  training. YaRN (**recalled**: Peng and others 2023 [@peng2023yarn]) does it by parts and adds
+  training. YaRN (**recollected**: Peng and others 2023 [@peng2023yarn]) does it by parts and adds
   a temperature on the scores; none of that is proved here.
 
 A **share** is a token's softmax weight (chapter 36): positive, and the shares
@@ -310,7 +310,7 @@ trained length shows nothing new, so it is natural to leave it alone and to sque
 the slow ones (**argued**; the proof is that a fast clock shows no new phase, not that
 leaving it alone works). YaRN's rule is a ramp in the number of turns
 `trained_length / wavelength`, with no change above one end of the ramp and full
-interpolation below the other end (**recalled**: Peng and others 2023, from the
+interpolation below the other end (**recollected**: Peng and others 2023, from the
 source check [@peng2023yarn]), and `2 × π ≤ frequency × trained_length` is the edge at which that
 number is 1.
 

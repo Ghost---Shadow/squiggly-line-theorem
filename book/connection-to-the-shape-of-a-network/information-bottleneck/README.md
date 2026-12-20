@@ -5,15 +5,15 @@
 Notes from 12 Nov 2026. Written before the proofs, then updated once they were
 done. Each statement is marked **proved** (in
 [`book/connection-to-the-shape-of-a-network/capacity-and-compression/Bottleneck.lean`](../capacity-and-compression/Bottleneck.lean) unless another file is named),
-**recalled**, or **open**.
+**recollected**, or **open**.
 
 ## The idea
 
 The information bottleneck view says a deep network does two things as data
 passes through its layers. It throws away what the input says that the label
 does not need, and it keeps what the label does need
-(**recalled**: Tishby and Zaslavsky 2015 [@tishby2015deep]). Whether real networks do compress
-in this way during training is disputed (**recalled**: Saxe et al. 2018).
+(**recollected**: Tishby and Zaslavsky 2015 [@tishby2015deep]). Whether real networks do compress
+in this way during training is disputed (**recollected**: Saxe et al. 2018).
 
 The usual statement is in terms of mutual information, which is hard to
 measure in a network. There is a plainer version that needs only counting, and

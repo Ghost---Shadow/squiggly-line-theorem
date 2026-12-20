@@ -16,7 +16,7 @@ Citation syntax (Pandoc's, so a later `pandoc --citeproc` reads it as it is):
     [@key, section 7.8]          a source with a place in it (text after the key)
 
 A citation goes next to the claim it supports, usually inside the mark that
-the notes already use: `(**recalled**: Frankle and Carbin 2019 [@frankle2019lottery])`.
+the notes already use: `(**recollected**: Frankle and Carbin 2019 [@frankle2019lottery])`.
 The words "Author year" stay: a reader of the plain text still sees who is
 meant. Inside a fenced block or a backtick span nothing is read as a citation,
 so this syntax can be written about.
@@ -28,14 +28,14 @@ Checks, always:
 3. an entry with no `x-metadata-checked` field, or with a `note` that says
    "unchecked", is reported as a warning: its authors, title and year were not
    checked against the source. An entry without `x-claim-checked` is only
-   counted in one summary line: what the book says about it stays **recalled**.
+   counted in one summary line: what the book says about it stays **recollected**.
 
 With `--strict` (a warning for now, until every chapter has the section):
 
 4. a chapter has a section `## Bibliography` that lists, one per line as
    `- [@key]`, exactly the keys the chapter cites in its text;
 5. an entry of `references.bib` that no chapter cites;
-6. a `(**recalled**: Author year)` mark that carries no `[@key]` (the paper may
+6. a `(**recollected**: Author year)` mark that carries no `[@key]` (the paper may
    be missing from `references.bib`: add it only after checking it).
 """
 import pathlib
@@ -50,7 +50,7 @@ BIB = ROOT / "references.bib"
 
 KEY = r"[A-Za-z][A-Za-z0-9_:-]*"
 GROUP = re.compile(r"\[(@[^\[\]]*)\]")
-RECALLED = re.compile(r"\(\*\*recalled\*\*:[^()]*(?:\([^()]*\)[^()]*)*\)")
+RECALLED = re.compile(r"\(\*\*recollected\*\*:[^()]*(?:\([^()]*\)[^()]*)*\)")
 
 
 def parse_bib(path=BIB):
@@ -134,7 +134,7 @@ def check_chapter(chapter, entries, strict=False):
                 problems.append(("Bibliography lists a key not in references.bib", "@" + key))
         for mark in RECALLED.findall(main_text):
             if "@" not in mark:
-                warnings.append(("recalled mark without [@key]", mark[:70]))
+                warnings.append(("recollected mark without [@key]", mark[:70]))
     return problems, warnings, set(keys) | (set(citations("\n".join(section))[0]) if section else set())
 
 
@@ -168,7 +168,7 @@ def run(wanted=(), strict=False, out=print):
         out(f"warning  {kind}: {detail}")
     claims = sorted(key for key, fields in entries.items() if "x-claim-checked" not in fields)
     out(f"info     references.bib: {len(entries)} entries, {len(claims)} without x-claim-checked "
-        "(what the book says about them stays recalled)")
+        "(what the book says about them stays recollected)")
     cited, count = set(), len(problems)
     chapters = chapter_files(wanted)
     for chapter in chapters:

@@ -3,7 +3,7 @@
 **Proofs:** [`Compression.lean`](../../the-squiggly-line-theorem/any-function/Compression.lean), [`Convolution.lean`](../convolution/Convolution.lean).
 
 Notes from 14 Nov 2026. Each statement is marked **proved**, **argued**,
-**recalled** or **open**.
+**recollected** or **open**.
 
 ## The idea
 

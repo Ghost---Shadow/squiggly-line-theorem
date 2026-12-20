@@ -4,7 +4,7 @@
 
 Notes from 11 Nov 2026. Written before the proofs, then updated once they were
 done. Each statement is marked **proved** (in [`book/fundamentals-attention/attention-one-step-of-training/MarkovChains.lean`](../../fundamentals-attention/attention-one-step-of-training/MarkovChains.lean) unless
-another file is named) or **recalled** (not derived here).
+another file is named) or **recollected** (not derived here).
 
 ## What a Markov chain is
 
@@ -89,7 +89,7 @@ follow at once.
   error grows. That is training blowing up.
 
 With random mini-batches the outer chain has real chance in it, like the
-photon (**recalled**).
+photon (**recollected**).
 
 ## One chain inside the other
 

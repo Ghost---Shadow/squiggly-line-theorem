@@ -13,14 +13,14 @@ Train the same network twice from different starts. You get two sets of
 weights that both fit. Walk in a straight line from one to the other. Often
 the loss rises on the way: there is a hill between them. People have
 reported that the two fits can still be joined by a curved path with no
-hill (**recalled**: Garipov et al. 2018 [@garipov2018loss]; Draxler et al. 2018 [@garipov2018loss; @draxler2018essentially]), and that
+hill (**recollected**: Garipov et al. 2018 [@garipov2018loss]; Draxler et al. 2018 [@garipov2018loss; @draxler2018essentially]), and that
 after relabelling the neurons, even the straight line has no hill
-(**recalled**: Entezari et al. 2022 [@entezari2022role]; Ainsworth et al. 2023 [@entezari2022role; @ainsworth2023git]). The last claim
+(**recollected**: Entezari et al. 2022 [@entezari2022role]; Ainsworth et al. 2023 [@entezari2022role; @ainsworth2023git]). The last claim
 is a conjecture.
 
 Keep training a classifier long after it gets every training label right,
 and its last layer is reported to settle into a tidy shape: one point for
-each class, the points as far apart as they can be (**recalled**: Papyan,
+each class, the points as far apart as they can be (**recollected**: Papyan,
 Han and Donoho 2020 [@papyan2020prevalence]). This is **neural collapse**.
 
 The repository does not prove either report. It proves the small exact
@@ -209,7 +209,7 @@ jupyter nbconvert --to notebook --execute --inplace book/connection-to-the-shape
   path with no hill is not addressed. **open**
 - **That training goes to the simplex.** The geometry is proved. That the
   last layer of a trained network lands there is reported for simplified
-  models where the last-layer features are free to move (**recalled**, not
+  models where the last-layer features are free to move (**recollected**, not
   checked here). For real networks it is an observation. **open**
 
 ## Check yourself

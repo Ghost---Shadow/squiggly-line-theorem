@@ -5,7 +5,7 @@
 Notes from 12 Nov 2026. Written before the proofs, then updated once they were
 done. Each statement is marked **proved** (in
 [`book/connection-to-the-shape-of-a-network/network-slope/SignedDistance.lean`](../network-slope/SignedDistance.lean) unless another file is
-named), **argued**, **recalled**, or **open**.
+named), **argued**, **recollected**, or **open**.
 
 ## The idea
 
@@ -16,7 +16,7 @@ There are two ways to store a line.
 - **As a field.** For each point of space, the distance to the nearest point
   of the line, with a plus sign above the line and a minus sign below. This
   is a signed distance function. Networks that learn shapes this way are in
-  wide use in graphics and 3D vision (**recalled**: Park et al. 2019 [@park2019deepsdf],
+  wide use in graphics and 3D vision (**recollected**: Park et al. 2019 [@park2019deepsdf],
   DeepSDF [@park2019deepsdf]).
 
 The theorem of this repository is about the distance from a data point to the
@@ -43,7 +43,7 @@ nothing.
 To find where a ray meets a shape, graphics programs step along the ray. At
 each point they read the field and step forward by that amount. The step is
 safe: no point nearer than the field's value is on the line (**proved**:
-`step_shorter_than_the_field_cannot_reach_the_line`). This is sphere tracing (**recalled**: Hart 1996).
+`step_shorter_than_the_field_cannot_reach_the_line`). This is sphere tracing (**recollected**: Hart 1996).
 
 ## The sandwich, read as a statement about fields
 
@@ -62,7 +62,7 @@ So the height overstates the distance, by at most the slope factor. Stepping
 by the height would overshoot. Stepping by the height divided by `√(1 + K²)`
 is safe again (**proved**: `safe_step_from_the_height_alone`).
 Dividing by a bound on the slope is the usual fix in sphere tracing
-(**recalled**: Hart 1996).
+(**recollected**: Hart 1996).
 
 ## On the way in, the slope is exactly one
 

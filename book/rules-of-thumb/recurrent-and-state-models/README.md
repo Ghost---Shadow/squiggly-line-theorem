@@ -2,7 +2,7 @@
 
 > Rules for a model that carries a state forward instead of looking back at every input: forget gates and summaries. Read [the general checklist](../the-checklist/README.md) first: its rules hold for every
 > network, and it says how to read a rule (Practice, Model, Verdict, Read) and what the labels
-> proved, measured, argued and recalled mean. The rules of the other kinds of model are listed on
+> proved, measured, argued and recollected mean. The rules of the other kinds of model are listed on
 > [the same page](../the-checklist/README.md#the-rules-by-kind-of-model).
 
 ## Transformers, long context and prompts

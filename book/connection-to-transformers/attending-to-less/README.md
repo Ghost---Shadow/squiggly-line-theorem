@@ -23,7 +23,7 @@ of the result.
 
 Each statement is marked. **Proved**: checked by Lean in the files named
 above. **Argued**: written out in plain English in a note, not in Lean.
-**Measured**: the notebook's output only. **Recalled**: a method or a paper
+**Measured**: the notebook's output only. **Recollected**: a method or a paper
 named from the source check of 2 Dec 2026, not read again here. **Open**:
 neither proved nor refuted here.
 
@@ -38,7 +38,7 @@ some number of layers, is the set of input positions it can depend on, found
 by following the patterns down the layers. The position itself is always in
 its own reach.
 
-Five habits are named in the research (all **recalled**, from the source
+Five habits are named in the research (all **recollected**, from the source
 check). A **sliding window**: each position reads itself and a few places
 before it (Longformer, Beltagy and others 2020 [@beltagy2020longformer]; Mistral 7B, Jiang and others
 2023). **Doubling gaps**: layer after layer, read twice as far back (the
@@ -290,7 +290,7 @@ renormalises the weights, and the authors report that training fails or gives
 poor models. They use positive random features (called FAVOR+). The Lean
 statement is only the mathematical joining of the bump kernel (chapter 11) and
 the softmax of one length of keys. It says nothing about the Performer's
-features, their error or their cost (**recalled**: Choromanski and others
+features, their error or their cost (**recollected**: Choromanski and others
 2021, section 2.3, from the source check [@choromanski2021performers]).
 
 ## Why it is true
@@ -342,19 +342,19 @@ model. **Windows.** A stack of plain windows reads `layer_count` positions
 further back (here the window counts the position itself and one before it).
 Longformer counts its window on both sides, so its receptive field is `layer_count
 × window`, and Mistral 7B counts `window` places back, so its reach is `layer_count
-× window` (**recalled**, from the source check). Say which convention you mean,
+× window` (**recollected**, from the source check). Say which convention you mean,
 as the numbers differ by one. **Doubling gaps.** The reach grows by a factor of
 2 for each layer, against one fixed step for the plain window. The schedule 1,
-2, 4, up to 512 is WaveNet's (**recalled**: van den Oord and others 2016 [@vandenoord2016wavenet]). The
+2, 4, up to 512 is WaveNet's (**recollected**: van den Oord and others 2016 [@vandenoord2016wavenet]). The
 dilated window of Longformer uses one fixed gap, and its reach grows by a fixed
 amount per layer, so it is not what is proved here. **Global tokens.** The
 Lean puts any two positions two layers apart, whatever the length, which is the
-star graph that the Big Bird authors use in their argument (**recalled**:
+star graph that the Big Bird authors use in their argument (**recollected**:
 Zaheer and others 2020 [@zaheer2020bigbird]). **Top-k.** Zhao and others keep the `k` largest scores
-in each row (**recalled**: Explicit Sparse Transformer, 2019 [@zhao2019explicit]), which drops
+in each row (**recollected**: Explicit Sparse Transformer, 2019 [@zhao2019explicit]), which drops
 tokens by score, and the dropped-share bound is about that case. Sparse
 patterns that drop tokens by position, such as sliding windows, the patterns of
-Child and others 2019 (**recalled**) and the global tokens above, are covered
+Child and others 2019 (**recollected**) and the global tokens above, are covered
 by the reach theorems and not by the dropped-share bound.
 
 It adds what each habit gives up. A window gives up everything beyond its

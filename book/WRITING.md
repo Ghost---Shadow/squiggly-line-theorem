@@ -35,7 +35,7 @@ tool. Then run the checker on them and fix what it reports.
    states your results in one line each. Your chapter must agree with it.
 3. For each of your chapters, the **notes** listed in the table. A note
    is the plain-English account of the proofs, marks each statement
-   **proved**, **argued**, **recalled** or **open**, and ends with "How
+   **proved**, **argued**, **recollected** or **open**, and ends with "How
    this meets the squiggly line" and "What is not shown".
 4. For each of your chapters, the **Lean files** listed. Read the header
    comment, then the statements. For a file over 300 lines, read the
@@ -175,7 +175,7 @@ the notebook, and the images in `figures/`.
 These rules matter more than anything above.
 
 - **Claim nothing the Lean statement does not say.** If the note marks
-  something argued, recalled, measured or open, the chapter says so in
+  something argued, recollected, measured or open, the chapter says so in
   the same word.
 - **Quote Lean by copying.** Inside a ```` ```lean ```` block every line
   must be a whole line of the Lean file, unchanged, comments included.
@@ -198,8 +198,8 @@ These rules matter more than anything above.
   bibliography of the repository (the paper and the book both read it; do
   not start a second copy). Name a paper or its authors where the note or
   `book/what-is-not-here/supporting-proofs/README.md` names it, mark it the way the notes do,
-  `(**recalled**: Author year)`, and add the key next to it:
-  `(**recalled**: Frankle and Carbin 2019 [@frankle2019lottery])`. The
+  `(**recollected**: Author year)`, and add the key next to it:
+  `(**recollected**: Frankle and Carbin 2019 [@frankle2019lottery])`. The
   syntax is `[@key]`, `[@key1; @key2]`, or `[@key, section 7.8]` with a
   place in the source. Inside backticks or a code block it is not read as a
   citation. The checker fails on a key that is not in `references.bib`.
@@ -209,7 +209,7 @@ These rules matter more than anything above.
   write an entry from memory, and leave a field out rather than guess it.
   An entry whose details you could not check gets `note = {unchecked}` and
   no `x-metadata-checked`, and the checker warns about it. A claim from a
-  paper stays marked **recalled** until you have read it in the paper
+  paper stays marked **recollected** until you have read it in the paper
   itself; then the entry gets `x-claim-checked` and `x-claim` (the header
   of `references.bib` says how). Do not add an entry for a paper you
   cannot find.

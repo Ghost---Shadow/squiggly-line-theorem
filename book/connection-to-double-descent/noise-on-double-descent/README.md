@@ -21,7 +21,7 @@ you want the exact hypotheses.
 strength dips at the threshold) is used twice.
 
 **Markers.** Each claim is marked **proved** (in Lean), **measured** (in the
-notebook), **recalled** (from the literature, not checked here), **argued** (a reason in
+notebook), **recollected** (from the literature, not checked here), **argued** (a reason in
 words) or **open**.
 
 ## 1. The three readings

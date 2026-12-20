@@ -189,7 +189,7 @@ Attention as an average, loops, test-time compute and long context.
 | [Long context: putting less in, and carrying a state](connection-to-transformers/long-context-state/README.md) | Early access. |
 | [A state instead of a context](connection-to-transformers/a-state-instead-of-a-context/README.md) | Long context, part 5: remembering across n steps needs gates within about 1/n of one, and the reach of a cache carried between segments. |
 | [The prompt](connection-to-transformers/the-prompt/README.md) | Long context, part 6: a token repeated k times is one token with log k added to its score; what is and is not shown about the prompt. |
-| [Long context: the recalled names checked against their sources](connection-to-transformers/long-context-sources/README.md) | Early access. |
+| [Long context: the recollected names checked against their sources](connection-to-transformers/long-context-sources/README.md) | Early access. |
 | [The position-score transformer](connection-to-transformers/position-score-transformer/README.md) | Early access. |
 | [A continuous Q, K and V: thinning the keys](connection-to-transformers/thinned-keys/README.md) | Early access. |
 | [Looped transformers, as the wind tunnel in a loop](connection-to-transformers/looped-transformers/README.md) | Early access. |

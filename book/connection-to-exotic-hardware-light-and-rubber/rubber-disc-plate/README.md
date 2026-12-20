@@ -6,12 +6,12 @@ what the video shows, and what it does not settle, is in [../rubber-discs/README
 "Priority: rubber discs". Every proof below is in
 [`book/connection-to-exotic-hardware-light-and-rubber/polarizers/RubberDisc.lean`](../polarizers/RubberDisc.lean).
 
-Marks: **proved** (a Lean theorem of that name checks), **recalled** (physics
+Marks: **proved** (a Lean theorem of that name checks), **recollected** (physics
 from memory or from the video, not checked against a source), **my reading**.
 
 ## The physics, and what is assumed
 
-- **Recalled.** A relaxed disc of clear rubber treats every direction of
+- **Recollected.** A relaxed disc of clear rubber treats every direction of
   vibration the same. Squeezed, it delays light that vibrates across the
   squeeze against light that vibrates along it. The delay grows with the force,
   in proportion for small forces (the stress-optic law). The constant of that
@@ -96,7 +96,7 @@ on the diagonal: a size set by the force, and a phase that comes with it).
 
 **So:** squeezing harder does not keep changing the disc. Only the delay modulo
 one wave counts, and a reader setting the discs by hand can see where in the
-wave each one is by its colour (**recalled**: the fringes are coloured in white
+wave each one is by its colour (**recollected**: the fringes are coloured in white
 light because each colour has its own wavelength).
 
 **Lean:** `squeezing_one_more_wave_changes_nothing`.

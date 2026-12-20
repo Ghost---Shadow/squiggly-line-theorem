@@ -12,10 +12,10 @@ notes [`dropout.md`](../dropout/README.md) and
 **Dropout** switches off a random part of the model at every training
 step. In the usual form each feature is kept with probability
 `keep_probability`, and if kept it is scaled up by `1 / keep_probability`,
-so that nothing changes on average (**recalled**: Srivastava et al.
+so that nothing changes on average (**recollected**: Srivastava et al.
 2014). That sounds unlike weight decay. For a model that is linear in its
 weights, with squared error, it is weight decay under another name. This
-is known (**recalled**: Srivastava et al. 2014, section 9; Wager, Wang
+is known (**recollected**: Srivastava et al. 2014, section 9; Wager, Wang
 and Liang 2013 [@wager2013dropout]). Here it is proved.
 
 The same idea works for other habits that add noise or a nudge. Each one
@@ -258,7 +258,7 @@ distillation are not tested. Command:
   pulls them towards where they started. The two agree for a start at
   zero.
 - For cross-entropy the dropout identity holds to second order only
-  (**recalled**: Wager, Wang and Liang 2013 [@wager2013dropout]). Dropout inside a deep
+  (**recollected**: Wager, Wang and Liang 2013 [@wager2013dropout]). Dropout inside a deep
   network is **open**. Lasso is shown for one weight, not many.
 - That Fourier features have nearly equal total size on scattered points,
   which makes dropout close to plain weight decay there, is **argued**.

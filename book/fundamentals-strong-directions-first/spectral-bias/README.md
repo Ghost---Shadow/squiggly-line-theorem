@@ -4,13 +4,13 @@
 
 Notes from 12 Nov 2026. Written before the proofs, then updated once they were
 done. Each statement is marked **proved** (in
-[`book/connection-to-double-descent/double-descent-as-the-travel-peak/SpectralBias.lean`](../../connection-to-double-descent/double-descent-as-the-travel-peak/SpectralBias.lean)), **recalled**, **argued**, or **open**.
+[`book/connection-to-double-descent/double-descent-as-the-travel-peak/SpectralBias.lean`](../../connection-to-double-descent/double-descent-as-the-travel-peak/SpectralBias.lean)), **recollected**, **argued**, or **open**.
 
 ## The idea
 
 A network does not learn everything at the same speed. It is reported to learn
 the smooth, slow-changing part of a function first and the fine wiggles later
-(**recalled**: Rahaman et al. 2019 [@rahaman2019spectral], "On the Spectral Bias of Neural Networks" [@rahaman2019spectral]).
+(**recollected**: Rahaman et al. 2019 [@rahaman2019spectral], "On the Spectral Bias of Neural Networks" [@rahaman2019spectral]).
 This is called spectral bias.
 
 For a model that is linear in its weights the whole thing is one line of

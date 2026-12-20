@@ -12,7 +12,7 @@ notes [`batch-size.md`](../batch-size/README.md),
 ## The idea
 
 Three rules of practice are about how to spend training. Make the batch
-`factor` times bigger and the learning rate `factor` times bigger (**recalled**:
+`factor` times bigger and the learning rate `factor` times bigger (**recollected**:
 Goyal et al. 2017 [@goyal2017accurate]). Cut one big jump into many small ones, as diffusion
 and annealing do. Split a fixed compute budget between model size and
 data. Each has a short proof for a simple model.
@@ -173,10 +173,10 @@ chapter 19: a step is stable only below `2 / sharpness`.
 Small steps help exactly when the cost of a step falls faster than its
 size. The note says diffusion, curricula and annealing might have that
 square law. That is **argued**, not proved. The old name for the
-polarizers is the quantum Zeno effect (**recalled**: Misra and Sudarshan
+polarizers is the quantum Zeno effect (**recollected**: Misra and Sudarshan
 1977).
 
-For a budget, the fitted loss of Hoffmann et al. 2022 [@hoffmann2022chinchilla] (**recalled**) has a
+For a budget, the fitted loss of Hoffmann et al. 2022 [@hoffmann2022chinchilla] (**recollected**) has a
 model term and a data term. With both powers equal to one, parameters and
 data should grow together: for four times the compute, double each. The
 loss above the floor falls as one over the square root of the budget. The
@@ -258,13 +258,13 @@ jupyter nbconvert --to notebook --execute --inplace book/fundamentals-batches-sm
 ## What is not shown
 
 - Batches: two batches, a fixed kernel and no chance in choosing them.
-  The jitter that goes as learning rate over batch size (**recalled**:
+  The jitter that goes as learning rate over batch size (**recollected**:
   Smith et al. 2018 [@smith2018dont]) is **open**.
 - Steps: that diffusion, curricula or annealing have square-law steps is
   **open**. The price of running more steps is not counted.
 - Budget: why loss has this form is **open**. Compute as parameters times
   data is an assumption. For unequal powers, balance in proportion to
-  the powers is **recalled**, not proved.
+  the powers is **recollected**, not proved.
 
 ## Check yourself
 

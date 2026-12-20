@@ -5,7 +5,7 @@
 Notes from 12 Nov 2026. Written before the proofs, then updated once they were
 done. Each statement is marked **proved** (in
 [`book/connection-to-regularisation-losses-and-games/symmetry/Symmetry.lean`](../symmetry/Symmetry.lean) unless another file is named),
-**argued**, **recalled**, or **open**.
+**argued**, **recollected**, or **open**.
 
 ## The idea
 
@@ -21,7 +21,7 @@ This note takes three symmetries and reads off what each does to training.
 ## Normalisation: rescaling everything
 
 Batch normalisation and layer normalisation divide a layer's output by its
-own size (**recalled**: Ioffe and Szegedy 2015; Ba, Kiros and Hinton 2016 [@ioffe2015batch; @ba2016layer]).
+own size (**recollected**: Ioffe and Szegedy 2015; Ba, Kiros and Hinton 2016 [@ioffe2015batch; @ba2016layer]).
 So multiplying all the weights that feed the layer by a positive number
 changes nothing downstream. The loss is the same.
 
@@ -45,7 +45,7 @@ directly.
 **What weight decay does there is set the step size.** The weights grow with
 every step. The same step then turns them through a smaller angle. Weight
 decay pulls them back and keeps the angle from shrinking (**argued**;
-**recalled**: van Laarhoven 2017 [@vanlaarhoven2017l2]; Hoffer et al. 2018 [@hoffer2018norm]).
+**recollected**: van Laarhoven 2017 [@vanlaarhoven2017l2]; Hoffer et al. 2018 [@hoffer2018norm]).
 
 ## RMSNorm and pre-norm
 
@@ -78,7 +78,7 @@ Where the normalisation sits in a residual block matters.
   output.
 
 That is the usual reason given for why pre-norm transformers train more
-easily at depth (**recalled**: Xiong et al. 2020 [@xiong2020layer]). How fast either one
+easily at depth (**recollected**: Xiong et al. 2020 [@xiong2020layer]). How fast either one
 trains is not shown here.
 
 ## Deep linear networks: rescaling one layer against the next
@@ -97,7 +97,7 @@ at all. So:
 
 Training does not let one layer take all the slope while the other sits near
 zero, unless it started that way. This is the conservation law behind the
-theory of deep linear networks (**recalled**: Saxe, McClelland and Ganguli
+theory of deep linear networks (**recollected**: Saxe, McClelland and Ganguli
 2014; Arora, Cohen and Hazan 2018 [@saxe2014exact; @arora2018optimization]). It is also why the product of the layer
 sizes in the slope bound is spread evenly over the layers in practice
 (**argued**).
@@ -112,7 +112,7 @@ So every fit comes in as many copies as there are ways to shuffle the units.
 Two trained networks may sit far apart in weight space only because their
 units are numbered differently. The travel that matters is to the nearest
 copy (**argued**). The conjecture that two trained networks have no hill
-between them once their units are matched up (**recalled**: Entezari et al.
+between them once their units are matched up (**recollected**: Entezari et al.
 2022 [@entezari2022role; @ainsworth2023git]) is a statement about that nearest copy. It is open, and listed in
 `book/what-is-not-here/wishlist/README.md`.
 

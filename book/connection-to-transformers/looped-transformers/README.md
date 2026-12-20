@@ -24,7 +24,7 @@ words first and its Lean statement only if you want the exact hypotheses.
 [chapter 36](../../fundamentals-attention/attention/README.md).
 
 **Markers.** Each claim is marked **proved** (in Lean), **measured** (in the
-notebook), **recalled** (from the literature, not checked here), **argued** (a reason in
+notebook), **recollected** (from the literature, not checked here), **argued** (a reason in
 words) or **open**.
 
 ## 1. One fan, flown through many times
@@ -37,7 +37,7 @@ it again, `T` times. Nothing about the fan changes between passes.
 
 ![Left: a stack, three differently coloured fans in a row, with three sets of weights. Right: a loop, one fan whose output is led back to its input T times, with one set of weights and T chosen at test time; a dashed arrow feeds the input in again at every loop.](looped-wind-tunnel.png)
 
-**The papers (recalled; the titles, authors and years were checked against the arXiv pages on 18 Dec 2026, the results were not rederived; the last three rows were added the same day, with the claim taken from the abstract).**
+**The papers (recollected; the titles, authors and years were checked against the arXiv pages on 18 Dec 2026, the results were not rederived; the last three rows were added the same day, with the claim taken from the abstract).**
 
 | Paper | What it does with a loop |
 |---|---|
@@ -116,7 +116,7 @@ theorem a_stack_is_a_loop_with_a_step_counter
 `3 → 6 → 7`. The loop starts at `(0, 3)`. Step 0 is "double": `(1, 6)`. Step 1 is "add
 one": `(2, 7)`. The loop ends on the stack's answer, with the count beside it.
 
-This is the simplest form of the program counter of Giannou and others (**recalled**: [@giannou2023looped]):
+This is the simplest form of the program counter of Giannou and others (**recollected**: [@giannou2023looped]):
 their looped transformer keeps a counter in the input and uses it to pick the next
 instruction.
 
@@ -183,7 +183,7 @@ with. What the loop trades for its parameters is the freedom of the pieces (**ar
 
 So far the loop is read once, after its last pass. A readout can also keep the output of
 every pass and take a weighted sum of them, as a network with a skip connection from every
-layer to the output does (**recalled**).
+layer to the output does (**recollected**).
 
 ![A diagram drawn by the notebook looped_retained_outputs.ipynb. Left: the input goes through the same tent layer four times, and an arrow from each pass goes down to one readout, with weights 1/4, 1/16, 1/64 and 1/256. Right, from its numbers: the parabola x(1 - x) and the readouts after 1, 2 and 3 loops, which are straight-line pieces under it.](looped-retained-readout-diagram.png)
 
@@ -209,7 +209,7 @@ theorems answer it. The first rests on the other results of this part, so it com
 > Keep the output of every loop of the tent layer and add them with the weights
 > `1/4, 1/16, 1/64, …`. For every input between 0 and 1 the sum is below the parabola
 > `x (1 − x)` by at most `1 / 4^(T + 1)` after `T` loops, and never above it (**proved**;
-> the construction is Yarotsky's, 2017, **recalled**: [@yarotsky2017error]).
+> the construction is Yarotsky's, 2017, **recollected**: [@yarotsky2017error]).
 
 ```lean
 theorem retained_tent_loops_fit_the_parabola_within_one_over_four_to_the_loops_plus_one
@@ -333,7 +333,7 @@ Call `K` the **shrink factor**.
 The loop draws a curve that gets flatter with every pass: fewer squiggles, in the end none.
 So a shrinking loop has to be **fed the input again at every loop**: the layer takes the
 input `x` and the state `z`, and the loop is `z ← layer(x, z)`. Deep equilibrium models,
-and the looped transformers of Yang and others, do this (**recalled**: [@yang2024looped]).
+and the looped transformers of Yang and others, do this (**recollected**: [@yang2024looped]).
 
 The **answer** for an input is the state the layer leaves alone: `layer(x, a) = a`.
 
@@ -365,7 +365,7 @@ With `x = 1` from `z = 0`: 0, 1, 1.5, 1.75, ... The distance to the answer 2 is
 2, 1, 0.5, 0.25: halved by every loop.
 
 That an answer exists, and only one, when the space has no holes is the Banach fixed
-point theorem (**recalled**; Mathlib has it). The
+point theorem (**recollected**; Mathlib has it). The
 theorems here take the answer as given.
 
 ### Theorem 6 (a stopping rule)
@@ -468,7 +468,7 @@ That is a loop, so they are theorems about looped attention as they stand:
 
 So attention alone, looped, is a shrinking loop with no input fed in: by Section 5 it
 forgets. The true rate is much faster than this bound. Dong, Cordonnier and Loukas show
-that what is left of the differences is cubed at every layer (**recalled**: [@dong2021attention]), and the
+that what is left of the differences is cubed at every layer (**recollected**: [@dong2021attention]), and the
 notebook sees it (**measured**, Section 8).
 
 ### Theorem 8 (mixing the input back in keeps the tokens apart)
@@ -517,7 +517,7 @@ One step of gradient descent on the examples in the context is one linear attent
 head reading the errors still left (**proved**,
 `further_gradient_step_is_a_head_that_reads_the_errors`). So that head in a loop is gradient
 descent, one step per loop. This is the reading of von Oswald and others, and the setting of
-Yang and others (**recalled**: [@yang2024looped]). For a squared error it is a shrinking loop (**recalled**:
+Yang and others (**recollected**: [@yang2024looped]). For a squared error it is a shrinking loop (**recollected**:
 with step `1 / λ_max` the shrink factor is `1 − λ_min / λ_max`), so Theorems 5 and 6 apply:
 each loop at test time takes a fixed fraction off the error, and the size of the last step
 says when to stop.
@@ -530,7 +530,7 @@ says when to stop.
 | shrinks, input fed in | a factor `K` off the distance to the answer | nothing in slope: it stays under `M / (1 − K)` | **proved** (Theorems 5, 7) |
 | shrinks, input not fed in | nothing: it forgets a factor `K` of the input | the differences between inputs | **proved** (`steps_multiply_the_slope_limit`) |
 | averages only (attention alone) | nothing: the tokens merge | the differences between tokens | **proved** (`depth_merges_the_tokens_at_a_geometric_rate`) |
-| one gradient step on the context | one more step of learning from the context | time only | **proved** that it is a gradient step; the rate **recalled** |
+| one gradient step on the context | one more step of learning from the context | time only | **proved** that it is a gradient step; the rate **recollected** |
 
 The table says when more loops help. They help while there is an answer to walk to, or a
 fold still worth making. They do nothing, or harm, when the layer only averages.
@@ -732,7 +732,7 @@ weakest direction, where the step is exactly `1 − K` times the error (**argued
   two sharpness values. Whether another one does is open.
 - The per-position stopping rule of the Universal Transformer is learned. The rule of
   Theorem 6 is not that rule; it is the one that follows from the shrink factor.
-- The cubic rate of Dong, Cordonnier and Loukas [@dong2021attention] is recalled and measured, not proved here.
+- The cubic rate of Dong, Cordonnier and Loukas [@dong2021attention] is recollected and measured, not proved here.
 
 ## Run it yourself
 

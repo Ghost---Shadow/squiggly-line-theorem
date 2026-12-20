@@ -2796,12 +2796,12 @@
  "verdicts": {
   "F1": {
    "held": true,
-   "kind": "check of a recalled formula",
+   "kind": "check of a recollected formula",
    "detail": "32 of 32 points within max(4 standard errors, 3% of the formula); largest |deviation| / margin = 0.495 (equal, noise variance 0.0, p = 48); 4000 draws each, one seed"
   },
   "F2": {
    "held": true,
-   "kind": "check of a recalled formula",
+   "kind": "check of a recollected formula",
    "detail": "20 of 20 points within max(4 standard errors, 3% of the formula); largest |deviation| / margin = 0.445 (falling, noise variance 0.0, p = 30); 4000 draws each, one seed"
   },
   "P3": {

@@ -17,7 +17,7 @@ The list keeps to ideas that are well established and in common use. Niche
 results and rarely used optimisers are left to others. Nothing goes on it
 unless it connects to the squiggly line.
 
-The papers and years are recalled from memory and have not been checked.
+The papers and years are recollected from memory and have not been checked.
 
 ## Averages
 
@@ -98,7 +98,7 @@ one up. Written 11 Nov 2026.
 Each problem has a status:
 
 - **open**: I do not know the answer, and did not find it in the literature I
-  recalled. I have not done a proper search, so check before claiming it.
+  recollected. I have not done a proper search, so check before claiming it.
 - **known, not formalised**: the result is in the literature or is a standard
   exercise. What is missing is a machine-checked proof that fits this project.
 - **measured**: an experiment here supports it. No proof.
@@ -150,7 +150,7 @@ notes under `book/notes/`, grouped the same way.
    A ReLU network with `L` layers of `n` neurons and one input draws at most
    about `n^L` straight pieces. Only the doubling for `n = 2` is proved.
 
-7. **How many pieces does training use?** (**known, not formalised**; recalled
+7. **How many pieces does training use?** (**known, not formalised**; recollected
    from Hanin and Rolnick, not verified here)
    Random and normally trained networks are reported to use about as many
    pieces as they have neurons, far below the maximum. No experiment in this
@@ -211,7 +211,7 @@ change of link or loss. Added 12 Nov 2026.
     is at right angles to every feature. State it, and show the error splits
     into the part no weights can remove and the part still to go.
 
-28. **Yes-or-no labels.** (**known, not formalised**; recalled from Cover 1965
+28. **Yes-or-no labels.** (**known, not formalised**; recollected from Cover 1965
     and Soudry et al. 2018 [@soudry2018implicit], not verified here)
     Under the logistic link no finite weights fit, so travel is infinite and
     the threshold changes. Random labels on `n` points can be separated about

@@ -244,7 +244,7 @@ jupyter nbconvert --to notebook --execute --inplace book/connection-to-similarit
   settles on a final grouping is not shown.
 - **What the contrastive loss does to the lift as it trains.** **open**
 - **Nearest neighbours with noisy labels,** where the classical result
-  compares its error with the best possible (**recalled**: Cover and
+  compares its error with the best possible (**recollected**: Cover and
   Hart 1967).
 - **Any model but the one the proofs use.** The truth has a known slope
   limit, the vectors have length one, and the cluster is fixed while its

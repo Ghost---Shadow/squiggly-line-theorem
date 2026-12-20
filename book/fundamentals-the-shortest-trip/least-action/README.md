@@ -4,7 +4,7 @@
 
 Notes from 12 Nov 2026. Written before the proofs, then updated once they were
 done. Each statement is marked **proved** (in
-[`book/fundamentals-the-shortest-trip/the-shortest-trip/LeastAction.lean`](../the-shortest-trip/LeastAction.lean)), **recalled**, or **open**.
+[`book/fundamentals-the-shortest-trip/the-shortest-trip/LeastAction.lean`](../the-shortest-trip/LeastAction.lean)), **recollected**, or **open**.
 
 ## The idea
 
@@ -60,7 +60,7 @@ on a circle.
 
 So the least-loss route through the layers is the evenest one. This matches
 what is reported for trained networks with skip connections: their paths get
-straighter with training (**recalled**: Hosseini and Fedorenko [@hosseini2023straighten]).
+straighter with training (**recollected**: Hosseini and Fedorenko [@hosseini2023straighten]).
 
 ## What this gives the wind tunnel picture
 

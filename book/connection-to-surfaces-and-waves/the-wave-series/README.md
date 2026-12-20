@@ -305,7 +305,7 @@ book/connection-to-surfaces-and-waves/the-wave-series/fourier_series.ipynb`.
   exist there, with `|amplitude_ratio| < 1`, and the partial sums then
   converge to it. Whether the limit has a finite slope is not decided. For the
   classical Weierstrass parameters it does not: the series is nowhere
-  differentiable (**recalled**, a classical fact, not proved here). The Lean
+  differentiable (**recollected**, a classical fact, not proved here). The Lean
   says only that the slope bounds of the partial sums grow.
 - **No fractal dimension, and no continuity in the fractal regime.** Neither
   is stated or proved, so the title's word "fractal" names the setting and not

@@ -8,7 +8,7 @@ push travels from the wall through the contacts. This file says what that
 leaves free, for the packing where it can be worked out by hand: discs in
 straight rows and columns with smooth (frictionless) contacts.
 
-**Recalled** physics, not proved here: a smooth contact pushes along the line
+**Recollected** physics, not proved here: a smooth contact pushes along the line
 between the two centres; the average stress in a disc is the sum over its
 contacts of `push × direction ⊗ direction` divided by the area (the
 Love-Weber formula); and the delay of the light is in proportion to the

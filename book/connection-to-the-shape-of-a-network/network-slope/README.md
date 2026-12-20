@@ -5,7 +5,7 @@
 Notes from 12 Nov 2026. Written before the proofs, then updated once they were
 done. Each statement is marked **proved** (in
 [`book/fundamentals-the-perceptron-xor-and-no-free-lunch/the-perceptron/NetworkSlope.lean`](../../fundamentals-the-perceptron-xor-and-no-free-lunch/the-perceptron/NetworkSlope.lean) unless another file is
-named), **argued**, **recalled**, or **open**.
+named), **argued**, **recollected**, or **open**.
 
 ## The idea
 
@@ -33,10 +33,10 @@ point than its vertical error only by the factor `√(1 + product²)`
 (**proved**: `vertical_error_of_network_is_at_most_stretch_times_nearest_distance`).
 
 Two habits act on this product directly. Weight decay shrinks every factor.
-Spectral normalisation holds every factor at one (**recalled**: Miyato et al.
+Spectral normalisation holds every factor at one (**recollected**: Miyato et al.
 2018). Both are limits on how squiggly the network may get. The product is
 also what the best-known bounds on test error for deep networks are written
-in (**recalled**: Bartlett, Foster and Telgarsky 2017 [@bartlett2017spectrally]).
+in (**recollected**: Bartlett, Foster and Telgarsky 2017 [@bartlett2017spectrally]).
 
 ## The gradient comes back through the same product
 
@@ -64,7 +64,7 @@ the direction of the sign of its weight. The score moves by `ε` times the sum
 of the sizes of the weights, and no nudge of that size moves it more
 (**proved**: `worst_small_nudge_moves_the_score_by_size_times_summed_weights`, `no_nudge_moves_the_score_by_more`). With a thousand
 inputs the sum is large even when each weight is small. That is the usual
-account of why images can be changed invisibly (**recalled**: Goodfellow,
+account of why images can be changed invisibly (**recollected**: Goodfellow,
 Shlens and Szegedy 2015 [@goodfellow2015explaining]).
 
 ## Temperature
@@ -75,14 +75,14 @@ changes their order, so it never changes which answer is ranked first
 
 So temperature is a way to change the slope of a classifier after training
 without touching what it gets right. That is why it is used to repair
-overconfidence (**recalled**: Guo et al. 2017 [@guo2017calibration]). The overconfidence came from
+overconfidence (**recollected**: Guo et al. 2017 [@guo2017calibration]). The overconfidence came from
 cross-entropy asking for more slope without end
 (`book/fundamentals-classification/cross-entropy/README.md`).
 
 ## A critic of slope one
 
 One kind of generative model trains a critic to tell real samples from made
-ones, and holds the critic to slope one (**recalled**: Arjovsky, Chintala and
+ones, and holds the critic to slope one (**recollected**: Arjovsky, Chintala and
 Bottou 2017). Pair each real sample with a made one. The total gap such a
 critic can report is at most the total distance between the pairs
 (**proved**: `critic_of_slope_one_reports_at_most_the_distance`).
@@ -138,12 +138,12 @@ the gradient is passed across it by the straight-through trick
 
 - **That networks reach the bound.** The product of layer sizes is an upper
   limit. A trained network is usually far less steep than it
-  (**recalled**). How steep a random network is remains the main open
+  (**recollected**). How steep a random network is remains the main open
   problem.
 - **Tightness of the adversarial bound** for networks that are not linear.
 - **That the best slope-one critic gives a distance between distributions.**
   Only the easy direction is proved.
-- **Test-error bounds.** Recalled, not proved.
+- **Test-error bounds.** Recollected, not proved.
 
 ## Bibliography
 

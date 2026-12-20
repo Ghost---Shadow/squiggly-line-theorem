@@ -4,7 +4,7 @@
 
 Notes from 12 Nov 2026. Written before the proofs, then updated once they were
 done. Each statement is marked **proved** (in
-[`book/fundamentals-batches-small-steps-and-budgets/batches-steps-and-budgets/SmallSteps.lean`](../batches-steps-and-budgets/SmallSteps.lean)), **recalled**, **argued**, or **open**.
+[`book/fundamentals-batches-small-steps-and-budgets/batches-steps-and-budgets/SmallSteps.lean`](../batches-steps-and-budgets/SmallSteps.lean)), **recollected**, **argued**, or **open**.
 
 ## The idea
 
@@ -21,7 +21,7 @@ small ones.
 
 The last one has an old name in physics, the quantum Zeno effect: a state that
 is checked often enough follows wherever the checks lead it
-(**recalled**: Misra and Sudarshan 1977).
+(**recollected**: Misra and Sudarshan 1977).
 
 Why does cutting a jump into pieces help? And when does it not?
 

@@ -31,7 +31,7 @@ the equation itself. It needs only its solution formula, which here is the defin
 - **"Slope at most `S`"** means `S`-Lipschitz, as in the rest of the library (`LipschitzWith`):
   `|u(x) - u(x')| ≤ S · |x - x'|`. No derivative is used anywhere, so no differentiation under
   the integral is needed. A remark under statement 2 gives the derivative version.
-- **Check that this is the heat equation** (recalled, textbook; checked numerically below for the
+- **Check that this is the heat equation** (recollected, textbook; checked numerically below for the
   wave): `p_t` solves `∂p/∂t = ∂²p/∂y²`, which is why the variance is `2t` and not `t`. With the
   other convention `∂u/∂t = ½ ∂²u/∂x²` the variance is `t`, and every `t` below becomes `t / 2`.
 
@@ -477,7 +477,7 @@ best times come from the spectrum (4d). Section J of the proposal also says the 
   worked out. Not claimed.
 - **No sharp bound for `V` in statement 5.** `V ≤ L² σ²` is reached for lines and not shown to be
   close to the truth otherwise (the numbers above show `V` well below it near a kink).
-- **The proof that heat solves `∂u/∂t = ∂²u/∂x²`** is recalled (textbook), not used, and checked only
+- **The proof that heat solves `∂u/∂t = ∂²u/∂x²`** is recollected (textbook), not used, and checked only
   numerically for one wave.
 - **Discrete heat.** The links to message passing (`depth_blurs_the_nodes`) and attention
   (`depth_merges_the_tokens_at_a_geometric_rate`) in the proposal are readings, not shown here.

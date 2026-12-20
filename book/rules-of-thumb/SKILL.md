@@ -1,6 +1,6 @@
 ---
 name: training-rules-of-thumb
-description: A checklist of 93 rules of thumb, sharded by kind of model (any network, attention and transformers, convolutional networks, recurrent and state models, generative and shape models, looped models), for training neural networks, each labelled proved, measured, argued or recalled, plus formulas that compute a setting instead of guessing it. Use it whenever the user is planning, reviewing or debugging a training run, or asks how to choose the learning rate, weight decay, batch size, warm-up, model size or width, depth, initialisation, dropout, when to stop training, how to deal with noisy or wrong labels, why test error rises (double descent), how to fine-tune, prune, distil or quantise, how to compare or ensemble models, long-context, attention, prompt-repetition or sampling-temperature settings, or how many samples or retries to spend on one question. Use it even if the user does not ask for "rules of thumb" and only says that a run diverged, overfits, plateaus or got worse with a bigger model.
+description: A checklist of 93 rules of thumb, sharded by kind of model (any network, attention and transformers, convolutional networks, recurrent and state models, generative and shape models, looped models), for training neural networks, each labelled proved, measured, argued or recollected, plus formulas that compute a setting instead of guessing it. Use it whenever the user is planning, reviewing or debugging a training run, or asks how to choose the learning rate, weight decay, batch size, warm-up, model size or width, depth, initialisation, dropout, when to stop training, how to deal with noisy or wrong labels, why test error rises (double descent), how to fine-tune, prune, distil or quantise, how to compare or ensemble models, long-context, attention, prompt-repetition or sampling-temperature settings, or how many samples or retries to spend on one question. Use it even if the user does not ask for "rules of thumb" and only says that a run diverged, overfits, plateaus or got worse with a bigger model.
 metadata:
   version: "0.9.0"
 ---
@@ -88,7 +88,7 @@ The labels run across the pages: a letter says what a rule is about, not which p
 ## What to give the user
 
 1. A short table of the rules checked: label (for example O1), the rule in a few words, the status
-   (followed, not followed, does not apply), and the evidence label (proved, measured, argued, recalled).
+   (followed, not followed, does not apply), and the evidence label (proved, measured, argued, recollected).
    Leave out the rules that do not apply unless the user asked for the whole list.
 2. **Settings to change**, most important first. For each: the current value, the suggested value, the
    rule and the number that gives it (quote the command or formula). Put the settings that make the run
@@ -102,12 +102,12 @@ These matter because the rules come from a small model and are easy to over-sell
 
 - Say once that the checklist is from a book still in progress and may have changed since this copy.
 
-- Quote the label of a rule with it: **proved**, **measured**, **argued** or **recalled**. They are
+- Quote the label of a rule with it: **proved**, **measured**, **argued** or **recollected**. They are
   different strengths of evidence.
 - A rule that is **proved** is proved for the model it names. Write "proved for a model linear in its
   weights" (or the model the rule names), never plain "proved". Never say that a rule is a guarantee
   for the user's network. Say that it is a strong hint, and that **argued**, **measured** and
-  **recalled** rules are weaker hints.
+  **recollected** rules are weaker hints.
 - Where the verdict is *limits* or *disagrees* with common practice, say so and give the condition.
 - A calculated number comes from the model, with the user's inputs. Say which inputs were estimated.
 - Adam, depth and batch noise are mostly not in the formulas. Say so when a number is used for them.

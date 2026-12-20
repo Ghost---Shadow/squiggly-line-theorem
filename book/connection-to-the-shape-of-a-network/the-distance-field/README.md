@@ -14,7 +14,7 @@ learns. Or you can store a **field**: for each point of the plane, the
 distance to the nearest point of the curve. This is a **signed distance
 function** once you add a plus sign above the curve and a minus sign
 below. Networks that learn shapes this way are in wide use in graphics
-and 3D vision (**recalled**: Park et al. 2019 [@park2019deepsdf], DeepSDF [@park2019deepsdf]).
+and 3D vision (**recollected**: Park et al. 2019 [@park2019deepsdf], DeepSDF [@park2019deepsdf]).
 
 You have been using the field since chapter 2. The nearest distance of the
 theorem is the field, read at the data points. So this project has been
@@ -172,7 +172,7 @@ field, and the proof shows it cannot be longer in general: the step
 toward a nearest point lands on the line. When all you have is the height
 above the line, the sandwich says the height overstates the distance by at
 most `√(1 + slope_limit²)`, and dividing by that is safe. Dividing by a
-bound on the slope is the usual fix (**recalled**: Hart 1996).
+bound on the slope is the usual fix (**recollected**: Hart 1996).
 
 The second point is where the squiggle goes. The height of a squiggly line
 can be as steep as you like. The field of the same line is never steeper

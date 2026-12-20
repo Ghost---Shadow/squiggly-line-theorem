@@ -10,7 +10,7 @@
 Notes from 18 Nov 2026. Each statement is marked **proved** (in Lean),
 **derived** (worked out here, a few lines), **checked** (the simulation
 reproduces it; the number is in the notebook), **measured** (a training run)
-or **recalled** (textbook or a paper, not derived here). The predictions in
+or **recollected** (textbook or a paper, not derived here). The predictions in
 the last section were written before any training run of this note.
 
 ## The picture
@@ -32,7 +32,7 @@ point of the middle plate so that a 7 lights the mark for 7. The plate is
 then fixed. It computes as the light passes through, and it spends no power.
 
 This is a small diffractive optical network. Networks of printed diffracting
-plates that classify digits exist (Lin et al. 2018, **recalled**). What this
+plates that classify digits exist (Lin et al. 2018, **recollected**). What this
 note adds is the plate made of polarizer angles, what it costs in light, and
 the link to the proofs of this repository.
 
@@ -47,7 +47,7 @@ Lengths are in wavelengths. The light at a point is a pair of complex numbers
 - **A gap** of length `d` lets the light spread. Each of the two parts
   spreads by the angular-spectrum rule: take the Fourier transform, multiply
   the part at spatial frequency `(fx, fy)` by `exp(2πi d √(1 − fx² − fy²))`,
-  drop the parts with `fx² + fy² > 1`, transform back. (**recalled**. The two
+  drop the parts with `fx² + fy² > 1`, transform back. (**recollected**. The two
   parts are treated as two separate waves, which is right for small angles.)
 - **The screen** reads brightness, `|E_x|² + |E_y|²`, added up inside each of
   ten windows. The largest window is the answer.
@@ -88,7 +88,7 @@ E_x = ½ + ½ cos(2πx/Λ)        E_y = ½ sin(2πx/Λ)
 (**proved** at each point, `plate_on_horizontal_light`.)
 
 A wave `exp(±2πi x/Λ)` across the plate leaves at the angle `φ` with
-`sin φ = ±λ/Λ` (the grating rule, **recalled**). Reading the sizes off:
+`sin φ = ±λ/Λ` (the grating rule, **recollected**). Reading the sizes off:
 
 | where the light goes | share of the light that came in |
 |---|---|
@@ -109,7 +109,7 @@ u (u · E) = ½ (1, i)/√2  +  ½ exp(2iθ) (1, −i)/√2
 
 Half the size stays as it was. The other half has the opposite handedness
 and has picked up the phase `2θ`. (**proved**, `plate_on_circular_light`.
-This is the geometric phase, **recalled** as a name.) Keep only the
+This is the geometric phase, **recollected** as a name.) Keep only the
 opposite-handed light, with a circular analyzer, and the plate is a pure
 **phase plate**: it multiplies the light by `½ exp(2iθ(x))`. With
 `θ = πx/Λ` all of that light bends to `+φ` and none to `−φ`:
@@ -198,7 +198,7 @@ descent through the model above, done in torch.
    no light through crossed polarizers and has zero gradient there.
 5. **For a plate that will be made.** Train with what the making allows:
    angles rounded to the levels on offer (four, for micro-polarizer arrays:
-   0°, 45°, 90°, 135°, **recalled**), with the rounding in the forward pass
+   0°, 45°, 90°, 135°, **recollected**), with the rounding in the forward pass
    and the unrounded slope in the backward pass; a little noise on the
    angles; and a small sideways shift of each plate at every step.
 6. **Out.** Each plate is saved as an image of angles.

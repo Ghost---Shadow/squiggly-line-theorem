@@ -16,7 +16,7 @@ shown" is part of the result.
 
 Each statement is marked. **Proved**: checked by Lean in the files named
 above. **Argued**: written out in plain English in the note, not in Lean.
-**Measured**: the notebook's output only. **Recalled**: textbook, not
+**Measured**: the notebook's output only. **Recollected**: textbook, not
 proved here.
 
 ## The idea
@@ -28,7 +28,7 @@ old curve at nearby inputs, where the weight of a shift is a bell curve of
 mean 0 and **variance** `2 × time` (spread `√(2 × time)`). Time 0 changes
 nothing, and a longer time spreads the average wider. The name comes from
 the heat equation, of which this average is the solution formula
-(**recalled**, textbook). The Lean never uses the equation. The notebook
+(**recollected**, textbook). The Lean never uses the equation. The notebook
 checks the link on a zigzag: the two sides of the equation differ by 5.73e-05
 of the largest second difference, against 0.500 for a bell of variance `time`.
 
@@ -350,7 +350,7 @@ directly. The charge is below the ceiling `slope_limit² × noise_spread²` = 1.
 ## What it explains
 
 Adding noise to the input is common practice, and the expectation is a
-smoother model (**recalled**, common practice, no source named here). For
+smoother model (**recollected**, common practice, no source named here). For
 squared error and a curve with a slope limit, the proof says what that is:
 noise of spread `noise_spread` is the loss of the curve heated for
 `noise_spread² / 2`, plus a charge of at most `slope_limit² × noise_spread²`,

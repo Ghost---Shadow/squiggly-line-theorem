@@ -5,14 +5,14 @@
 Notes from 12 Nov 2026. Written before the proofs, then updated once they were
 done. Each statement is marked **proved** (in
 [`book/fundamentals-classification/cross-entropy/EdgeOfStability.lean`](../../fundamentals-classification/cross-entropy/EdgeOfStability.lean) unless another file is named),
-**recalled**, or **open**.
+**recollected**, or **open**.
 
 ## The idea
 
 Train a network with plain gradient descent and watch how sharp the loss is in
 its sharpest direction. Two things are reported. The sharpness climbs during
 training. Then it stops at about `2 / step size` and hovers there, while the
-loss keeps going down in a jumpy way (**recalled**: Cohen et al. 2021 [@cohen2021edge],
+loss keeps going down in a jumpy way (**recollected**: Cohen et al. 2021 [@cohen2021edge],
 "Gradient Descent on Neural Networks Typically Occurs at the Edge of
 Stability" [@cohen2021edge]).
 

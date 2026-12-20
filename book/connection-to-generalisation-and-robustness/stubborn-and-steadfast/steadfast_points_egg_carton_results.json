@@ -4406,7 +4406,7 @@
       "detail": "largest differences: kernel 2.84e-14, diagonal 2.84e-14, eigen-pattern 1.14e-13, strength of a product pattern 4.55e-13; each must be below 1e-9"
     },
     "C1b": {
-      "kind": "check of a recalled fact",
+      "kind": "check of a recollected fact",
       "held": true,
       "detail": "largest difference over the 12 sorted strengths is 1.85e-13, must be below 1e-9"
     },

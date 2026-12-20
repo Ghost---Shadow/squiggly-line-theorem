@@ -3,7 +3,7 @@
 **Proofs:** [`Positions.lean`](../the-lift/Positions.lean).
 
 Notes from 14 Nov 2026. Each statement is marked **proved**, **argued**,
-**recalled** or **open**.
+**recollected** or **open**.
 
 ## The idea
 

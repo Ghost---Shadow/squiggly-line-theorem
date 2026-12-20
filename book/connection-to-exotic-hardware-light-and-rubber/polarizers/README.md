@@ -91,7 +91,7 @@ tip on the other two, and the photon's state traces one curve through that space
 plates smoothed out it is a quarter turn of a helix around the beam: the same kind of line
 as in the squiggly line theorem, with the graph of the state against depth in place of the
 graph of the output against the input (**argued**). A twisted liquid-crystal cell, as in
-older LCD screens, is that limit built as a device (**recalled**).
+older LCD screens, is that limit built as a device (**recollected**).
 
 Split the 90° turn into `plate_count` equal steps. The length that arrives is
 `cos(90° / plate_count) ^ plate_count`, and the path gets longer as plates are added:
@@ -116,7 +116,7 @@ For a single photon the numbers are the same and the story is told differently. 
 is a measurement. The photon passes with probability `cos² angle`, and if it passes, its
 vibration lies exactly along that plate's axis. With many plates, each turned a little, it
 almost always passes every one and is dragged round by being looked at often, the quantum
-Zeno effect (**recalled**).
+Zeno effect (**recollected**).
 
 One difference decides everything. A polarizer casts a shadow on a line, which is linear, so
 a stack of them is one linear map and computes nothing a single plate could not. ReLU casts

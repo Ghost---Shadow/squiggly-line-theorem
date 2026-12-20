@@ -19,7 +19,7 @@ Section 7 is a recipe. Each measured table says how many data sets it has.
 *strength* and *pattern* are in [Preliminaries](../../front-and-back-matter/preliminaries/README.md).
 
 **Markers.** Each claim is marked **proved** (in Lean), **measured** (in the
-notebook), **recalled** (from the literature, not checked here), **argued** (a reason in
+notebook), **recollected** (from the literature, not checked here), **argued** (a reason in
 words) or **open**.
 
 **Setting.** 20 training points on the curve `0.8 sin(1.5πx)`. The model is a sum of sine and cosine
@@ -302,7 +302,7 @@ the one line `left_miss.topk(k)` does nearly as well.
 
 The scores find points whose label is **surprising**. A label can be surprising because it
 is wrong, or because it is right and the true curve really does something sharp there (a
-**hard sample**). Separating the two is a well-known problem (**recalled**).
+**hard sample**). Separating the two is a well-known problem (**recollected**).
 
 ### Theorems 7 and 8 (the same labels)
 
@@ -453,7 +453,7 @@ harm = np.sum((missing - move) ** 2) - np.sum(missing ** 2)     # below zero: th
 ```
 
 For a fit that is linear in the labels the move has one more piece of structure
-(**recalled**: the leave-one-out identity, for least squares and for the fit of smallest
+(**recollected**: the leave-one-out identity, for least squares and for the fit of smallest
 weights; checked in the notebook):
 
 ```python
@@ -583,7 +583,7 @@ are ordinary. Harm is measured on 1000 clean held-out points unless said otherwi
 | | result | |
 |---|---|---|
 | The sign of the harm against the window of Theorem 18 (right model) | agree in 6000 of 6000 samples | check of a proved statement |
-| Move = weight × surprise (the recalled identity) | gap below `1e-13` for left and right; `1.6e-5` for the middle model | check |
+| Move = weight × surprise (the recollected identity) | gap below `1e-13` for left and right; `1.6e-5` for the middle model | check |
 | Standard deviation of the harm under held-out noise, against `2σ |shift| √reach` | ratio between 0.97 and 1.04 in 20 of 20 data sets | check of the derived formula |
 | Wrong label counts as harmful, right model, 1000 clean held-out points | 96% | predicted at least 90%: **held** |
 | The same with 40 held-out points and noise 0.2 on them | 88% | predicted at least 85%: **held** |
@@ -892,7 +892,7 @@ check is simulated by putting the true value back):
 - Networks that learn their features were not tried (**open**).
 - How many points to flag when the number of wrong labels is unknown (**open**).
 - Finding wrong labels is well studied (leave-one-out, Cook's distance, "confident learning";
-  **recalled**, not compared here). What this page adds is the reading of it on the double descent
+  **recollected**, not compared here). What this page adds is the reading of it on the double descent
   curve.
 
 ## Run it yourself

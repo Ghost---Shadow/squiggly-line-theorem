@@ -28,7 +28,7 @@ Written on 8 Dec 2026, before `../../book/connection-to-exotic-hardware-light-an
 - **D3, one piston on a honeycomb spreads in proportion to depth.** Push only the middle
   top piston. Take the vertical part of the load carried through each row; its spread
   (standard deviation across the row) at 16 rows down is between 1.6 and 2.4 times its
-  spread at 8 rows down. (Reason, recalled: a spring honeycomb is an even elastic sheet
+  spread at 8 rows down. (Reason, recollected: a spring honeycomb is an even elastic sheet
   at long range, and a point load on an elastic half-plane spreads in proportion to
   depth.) In the square packing the same spread is 0 at every depth (Theorem 1).
 - **D4, few contacts would have to pull.** With random piston pushes in [0, 1] and no

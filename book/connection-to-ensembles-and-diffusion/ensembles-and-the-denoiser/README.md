@@ -161,7 +161,7 @@ sides, the gain is large. The spread is the variance term of chapter 43.
 
 **What a diffusion model aims at.** With Gaussian noise, the weight of an
 example falls with its squared distance from the noisy input, as the score
-above says. That this is the right weight is Bayes' rule (**recalled**, not
+above says. That this is the right weight is Bayes' rule (**recollected**, not
 proved here). Given it, the proof says the best possible denoiser is an
 attention head over the training set.
 
@@ -214,7 +214,7 @@ from opposite starts is also forced: the second run is the exact negation of the
   steeper of the two members. The control was changed after a first look (shares summing to 2 were tried first and were a
   poorer control), and "over half" was not stated beforehand, so this is a number, not a pass.
 - **The best guess.** A numerical minimiser started away from the weighted mean ends within `3.6e-08` of it.
-- **Bayes' rule (recalled in the chapter).** In a simulation of 4 million draws, the mean clean example at five noisy values
+- **Bayes' rule (recollected in the chapter).** In a simulation of 4 million draws, the mean clean example at five noisy values
   agrees with the ideal denoiser to within 1.51 standard errors. The denoiser at three times the noise level is off by up to
   487.2.
 
@@ -231,7 +231,7 @@ Run it with `jupyter nbconvert --to notebook --execute --inplace book/connection
 ## What is not shown
 
 - **That the shares are the softmax above.** That is Bayes' rule with
-  Gaussian noise, recalled, not proved.
+  Gaussian noise, recollected, not proved.
 - **The two limits** of high and low noise are argued, not proved.
 - **Why real diffusion models make new images.** Open.
 - **Weight averaging for networks.** Only the linear case is proved. For

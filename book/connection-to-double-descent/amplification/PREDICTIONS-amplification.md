@@ -55,7 +55,7 @@ training, not width, is what limits this student, and the page says so.
 
 At `L = 2`, the true policy after two rounds is `step^25`, which has `2^24` teeth and cannot be
 drawn on any grid here; its value at a uniformly drawn state is uniformly spread over `[0, 1]`
-(**recalled**: the tent map keeps the uniform distribution), so any fixed curve has mean absolute
+(**recollected**: the tent map keeps the uniform distribution), so any fixed curve has mean absolute
 error at least about `0.25` against it. This is not measured. What is measured: the turns of the
 loop's own target at each round (the student applied 5 times). Prediction: at `L = 2` the turns
 of the round-2, round-3 and round-4 targets are each **below 16 × 16 = 256**, far below the

@@ -150,13 +150,13 @@ Much of the repository is not proved:
 
 - **Experiments** are **measured**: they show what happened in particular runs, not what must
   happen.
-- **Cited results** marked **recalled** are written from memory of a paper, not checked
+- **Cited results** marked **recollected** are written from memory of a paper, not checked
   against it. They may be wrong. An audit is planned, and the label is to be removed only
-  when the paper has been read. Until then, treat every **recalled** claim as unverified.
+  when the paper has been read. Until then, treat every **recollected** claim as unverified.
 - Claims marked **argued** have a reasoning but no proof. Claims marked **open** are not known.
 - The plain-language text is not checked by anything.
 
-The book labels each claim in this way (**proved**, **measured**, **recalled**, **argued**,
+The book labels each claim in this way (**proved**, **measured**, **recollected**, **argued**,
 **open**). Read the label before relying on the claim.
 
 ## How much to trust it: by kind of claim
@@ -167,7 +167,7 @@ The book labels each claim in this way (**proved**, **measured**, **recalled**, 
 | "X is what the statement says" | High, if you have read the statement and its definitions. Lower if you only read the prose |
 | "H is a reasonable description of real networks" | Not checked by Lean. A modelling judgement; see the experiments and the **open** items |
 | "This was measured in a run" | Trust the run, not a general claim |
-| "**recalled**, from a paper" | Low until audited |
+| "**recollected**, from a paper" | Low until audited |
 | A plain-language explanation | As good as the author's reading, and checked by nothing |
 
 Do not trust the whole thing blindly. Trust the derivation, check the statement, and treat
@@ -204,12 +204,12 @@ the link from model to real networks as a claim of a different kind.
 - Runs experiments for the claims, including outside the stated model, where it can.
 
 What it does not yet do, and is listed as work to do: a standing audit of each theorem's
-hypotheses for satisfiability; checking each **recalled** claim against its paper.
+hypotheses for satisfiability; checking each **recollected** claim against its paper.
 
 ## If you find a problem
 
 A mistaken statement, a definition that does not match its name, a hypothesis that cannot
-hold, a **recalled** claim that does not match its paper: please open an issue. See
+hold, a **recollected** claim that does not match its paper: please open an issue. See
 [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ---

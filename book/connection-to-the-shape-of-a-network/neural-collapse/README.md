@@ -5,13 +5,13 @@
 Notes from 12 Nov 2026. Written before the proofs, then updated once they were
 done. Each statement is marked **proved** (in
 [`book/connection-to-the-shape-of-a-network/the-landscape/NeuralCollapse.lean`](../the-landscape/NeuralCollapse.lean) unless another file is named),
-**recalled**, or **open**.
+**recollected**, or **open**.
 
 ## The idea
 
 Keep training a classifier long after it gets every training label right. Its
 last layer is reported to settle into a very tidy shape
-(**recalled**: Papyan, Han and Donoho 2020 [@papyan2020prevalence]):
+(**recollected**: Papyan, Han and Donoho 2020 [@papyan2020prevalence]):
 
 1. All the inputs of one class land on one point.
 2. The points for the different classes are equally long and equally far
@@ -77,7 +77,7 @@ makes that distance as large as it can be for every pair at once.
 
 - **That training goes there.** This is the real claim. It is reported proved
   for simplified models where the last-layer features are free to move
-  (**recalled**, not checked here). For real networks it is an observation.
+  (**recollected**, not checked here). For real networks it is an observation.
   **open**
 - **Why each class collapses to one point.** The counting result says what
   full compression looks like, not that training reaches it. **open**

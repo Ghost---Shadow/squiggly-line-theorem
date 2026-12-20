@@ -5,7 +5,7 @@
 Notes from 12 Nov 2026. Written before the proofs, then updated once they were
 done. Each statement is marked **proved** (in
 [`book/connection-to-the-shape-of-a-network/the-lift/FourierLift.lean`](../the-lift/FourierLift.lean) unless another file is named),
-**argued**, **recalled**, or **open**.
+**argued**, **recollected**, or **open**.
 
 ## The idea
 
@@ -40,7 +40,7 @@ size of its weights times its frequency (**proved**:
 
 A plain network fed raw coordinates draws blurry pictures. Fed sines and
 cosines of the coordinates at many frequencies, it draws sharp ones
-(**recalled**: Tancik et al. 2020 [@tancik2020fourier]; Mildenhall et al. 2020 [@mildenhall2020nerf]).
+(**recollected**: Tancik et al. 2020 [@tancik2020fourier]; Mildenhall et al. 2020 [@mildenhall2020nerf]).
 
 In the terms of this repository the reason is one line. Nearness is bought
 with slope. Slope is tilt times stretch. The network's own weights supply
@@ -51,13 +51,13 @@ to fine detail. (**argued** from the proved bound)
 
 The same bound gives the known cost. A lift with a very high frequency makes
 a line that is squiggly everywhere, including between the data points
-(**recalled**: the same papers report noise when the frequencies are set too
+(**recollected**: the same papers report noise when the frequencies are set too
 high).
 
 ## Position signals
 
 A transformer is told where each token sits by adding sines and cosines of
-its position, at several frequencies (**recalled**: Vaswani et al. 2017 [@vaswani2017attention]).
+its position, at several frequencies (**recollected**: Vaswani et al. 2017 [@vaswani2017attention]).
 That is the Fourier lift applied to position.
 
 The kernel of the lift is `cos(w·(x − x′))` (**proved**:
@@ -65,8 +65,8 @@ The kernel of the lift is `cos(w·(x − x′))` (**proved**:
 are, not on where they are (**proved**: `fourier_kernel_does_not_change_under_a_shift`). So
 an attention head that scores by this kernel attends by relative position.
 Moving along the sequence by `d` turns every lifted point through the same
-angle `w·d` (**recalled**: the angle-addition formulas), which is what
-rotary position signals use directly (**recalled**: Su et al. 2021 [@su2021roformer]).
+angle `w·d` (**recollected**: the angle-addition formulas), which is what
+rotary position signals use directly (**recollected**: Su et al. 2021 [@su2021roformer]).
 
 ## Convolution
 
@@ -76,7 +76,7 @@ question by the same amount, and the answer is the same (**proved**:
 `shifting_data_and_question_changes_no_answer`, for any lift with such a kernel).
 
 A convolution layer builds this in by using the same weights at every place
-(**recalled**: LeCun et al. 1989). In the terms used here it is a choice of
+(**recollected**: LeCun et al. 1989). In the terms used here it is a choice of
 lift whose kernel sees only gaps.
 
 ## How this meets the squiggly line

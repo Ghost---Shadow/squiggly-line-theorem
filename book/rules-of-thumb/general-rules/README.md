@@ -1,6 +1,6 @@
 # Rules of thumb for any network
 
-> The general rules: data, model size, initialisation and skips, learning rate and optimiser, regularisation, stopping, noisy labels, comparing models, fine-tuning and honest experiments. They hold whatever the architecture. Read [the checklist page](../the-checklist/README.md) first: it says how to read a rule (Practice, Model, Verdict, Read), what the labels proved, measured, argued and recalled mean, and which page holds the rules of each kind of model.
+> The general rules: data, model size, initialisation and skips, learning rate and optimiser, regularisation, stopping, noisy labels, comparing models, fine-tuning and honest experiments. They hold whatever the architecture. Read [the checklist page](../the-checklist/README.md) first: it says how to read a rule (Practice, Model, Verdict, Read), what the labels proved, measured, argued and recollected mean, and which page holds the rules of each kind of model.
 
 ## Data and labels
 
@@ -67,7 +67,7 @@
   - **Model:** for a loss with a model term and a data term, both with power one, the loss
     under a fixed budget is smallest when the two terms are equal: for four times the
     compute, double each (**proved** for that loss). The fitted powers 0.34 and 0.28 are
-    **recalled**.
+    **recollected**.
   - **Verdict:** agrees. It does not conflict with S2: both keep away from the peak, one from
     above and one from below.
   - **Read:** [22. Batches, small steps and budgets](../../fundamentals-batches-small-steps-and-budgets/batches-steps-and-budgets/README.md), [how to split a compute budget](../../fundamentals-batches-small-steps-and-budgets/compute-budget/README.md)
@@ -81,7 +81,7 @@
     depends on where the signal sits: a target that fits in half as many features as there
     are points is learned better by the small model than by any large one, and a signal
     spread over more features than points is worth a large model exactly when the signal per
-    feature is above the noise per spare feature (**proved** from a recalled formula that
+    feature is above the noise per spare feature (**proved** from a recollected formula that
     held in 4000 simulated draws).
   - **Verdict:** limits both sayings. Neither side wins always.
   - **Read:** [the two sides of the peak](../../connection-to-double-descent/double-descent-sides/README.md), [61. Double descent](../../connection-to-double-descent/double-descent/README.md)
@@ -133,7 +133,7 @@
   - **Practice:** interpolating noise is often harmless in a very large model.
   - **Model:** spare features take over the noise, and the damage at a new input is at most
     `1 / junk_strength` (**proved**). It needs the spare features of a new input to be
-    unrelated to those of the training inputs (**recalled**). Spare features act like weight
+    unrelated to those of the training inputs (**recollected**). Spare features act like weight
     decay (**proved**).
   - **Verdict:** limits. Harmless only with enough unrelated spare features.
   - **Read:** [44. Benign overfitting](../../connection-to-generalisation-and-robustness/benign-overfitting/README.md), [the benign overfitting note](../../connection-to-generalisation-and-robustness/fitting-the-noise-without-paying/README.md), [16. New inputs](../../a-map/new-inputs/README.md)
@@ -144,7 +144,7 @@
   - **Practice:** He or Glorot initialisation.
   - **Model:** below a gain of one the signal dies exponentially with depth, above one it
     grows without limit, and the gradient comes back through the same product
-    (**proved**). He initialisation is that choice for ReLU layers (**recalled**).
+    (**proved**). He initialisation is that choice for ReLU layers (**recollected**).
   - **Verdict:** agrees.
   - **Read:** [30. Signals through depth](../../fundamentals-signals-through-depth/signals-through-depth/README.md), [28. The slope of a network](../../connection-to-the-shape-of-a-network/the-slope-of-a-network/README.md)
 - [ ] **A2. Set the last bias to zero before comparing the starting loss across widths.**
@@ -167,7 +167,7 @@
   - **Practice:** pre-norm transformers train more easily.
   - **Model:** a pre-norm branch adds what it always added and the skip path carries the
     scale through; post-norm resets the size at every block (**proved**). That this is the
-    reason for the easier training is **recalled**.
+    reason for the easier training is **recollected**.
   - **Verdict:** agrees.
   - **Read:** [24. Symmetry](../../connection-to-regularisation-losses-and-games/symmetry/README.md), [symmetries](../../connection-to-regularisation-losses-and-games/symmetries-of-the-weights/README.md)
 - [ ] **A5. Where units die, use a leaky ReLU.**
@@ -343,7 +343,7 @@
   - **Model:** pattern by pattern this stops at half the best number of steps and costs at
     most twice the best error (**proved**). In the repository's run it cost 1.33 times the
     best (**measured**, one run). The rule is Morozov's discrepancy principle
-    (**recalled**).
+    (**recollected**).
   - **Verdict:** new to most practitioners; established in inverse problems.
   - **Read:** [when to stop training](../../fundamentals-weight-decay-and-early-stopping/when-to-stop/README.md)
 - [ ] **T3. Otherwise set data aside and stop at its lowest error.**
@@ -444,7 +444,7 @@
 - [ ] **E5. Calibrate with a temperature after training.**
   - **Practice:** temperature scaling.
   - **Model:** dividing the scores by a temperature changes their slope by that factor and
-    never changes their order (**proved**). Its use for calibration is **recalled**.
+    never changes their order (**proved**). Its use for calibration is **recollected**.
   - **Verdict:** agrees.
   - **Read:** [39. Hard choices and temperature](../../connection-to-similarity-and-counting/hard-choices-and-temperature/README.md), [how steep a network can be](../../connection-to-the-shape-of-a-network/network-slope/README.md)
 
@@ -519,11 +519,11 @@ These come from the mistakes this project made and found.
     first results was that artifact. The loss sees only the vertical error (**proved**).
   - **Verdict:** new.
   - **Read:** [the experiment log](../../details-folds/EXPERIMENT_LOG/README.md), [1. Two distances](../../the-squiggly-line-theorem/two-distances/README.md), [4. Nearness](../../the-squiggly-line-theorem/nearness/README.md)
-- [ ] **H4. Check a recalled name or number against its source.**
+- [ ] **H4. Check a recollected name or number against its source.**
   - **Practice:** cite from memory.
   - **Model:** the check of the long-context names against their papers found corrections.
   - **Verdict:** agrees.
-  - **Read:** [the recalled names checked](../../connection-to-transformers/long-context-sources/README.md), [the literature survey](../../what-is-not-here/literature-survey/README.md)
+  - **Read:** [the recollected names checked](../../connection-to-transformers/long-context-sources/README.md), [the literature survey](../../what-is-not-here/literature-survey/README.md)
 - [ ] **H5. Say what kind of connection a claim is.**
   - **Practice:** "X is really Y".
   - **Model:** of 57 pages that connect an idea to the squiggly line, 32 have a statement

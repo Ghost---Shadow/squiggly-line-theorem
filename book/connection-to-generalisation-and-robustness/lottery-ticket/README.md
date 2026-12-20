@@ -4,14 +4,14 @@
 
 Notes from 12 Nov 2026. Written before the proofs, then updated once they were
 done. Each statement is marked **proved** (in
-[`book/connection-to-generalisation-and-robustness/fitting-the-noise-without-paying/Pruning.lean`](../fitting-the-noise-without-paying/Pruning.lean) unless another file is named), **recalled**,
+[`book/connection-to-generalisation-and-robustness/fitting-the-noise-without-paying/Pruning.lean`](../fitting-the-noise-without-paying/Pruning.lean) unless another file is named), **recollected**,
 or **open**.
 
 ## The idea
 
 The lottery ticket hypothesis says a big network contains a small one that
 could have been trained on its own, from the same starting weights, to do just
-as well (**recalled**: Frankle and Carbin 2019 [@frankle2019lottery]). The small network is the
+as well (**recollected**: Frankle and Carbin 2019 [@frankle2019lottery]). The small network is the
 winning ticket. The other weights were never needed.
 
 The squiggly line picture says more parameters put a fit nearer. Pruning takes

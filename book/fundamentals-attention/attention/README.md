@@ -199,13 +199,13 @@ sum over examples, it is `ATTEND_LINEARLY`.
 
 **Why transformers need more than attention.** A transformer made of
 attention alone is known to lose the differences between its tokens fast
-(**recalled**: Dong, Cordonnier and Loukas 2021 [@dong2021attention]). The proof gives the rate
+(**recollected**: Dong, Cordonnier and Loukas 2021 [@dong2021attention]). The proof gives the rate
 for a simple case: it depends only on how large the scores may be. The cure
 sits in skip connections and feed-forward layers (chapter 31).
 
 **In-context learning.** A stack of linear-attention heads can run one
 gradient step per layer on the examples in its prompt, without changing
-its own weights (**recalled**: von Oswald et al. 2023 [@vonoswald2023transformers]).
+its own weights (**recollected**: von Oswald et al. 2023 [@vonoswald2023transformers]).
 
 ## How this meets the squiggly line
 

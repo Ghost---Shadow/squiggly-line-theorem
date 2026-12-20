@@ -148,9 +148,9 @@ no more.
 
 The product explains several habits. Weight decay shrinks every factor of
 the product. Spectral normalisation holds every factor at one, which is
-Miyato et al. 2018 (**recalled**); chapter 30 says more about it. The
+Miyato et al. 2018 (**recollected**); chapter 30 says more about it. The
 best-known test-error bounds for deep networks are written in this
-product (**recalled**: Bartlett, Foster and Telgarsky 2017 [@bartlett2017spectrally]). The proof
+product (**recollected**: Bartlett, Foster and Telgarsky 2017 [@bartlett2017spectrally]). The proof
 here is the product itself, not those bounds.
 
 The flip result is the usual account of adversarial examples: a steep
@@ -158,7 +158,7 @@ classifier can be flipped by a small move. For a linear model the nudge
 result makes it exact. With a thousand inputs and every weight of size
 0.01, the sum of sizes is 10, so a nudge of 0.01 per input moves the score
 by 0.1. Each input moved a little, and the total is large. That is the
-account of why images can be changed invisibly (**recalled**: Goodfellow,
+account of why images can be changed invisibly (**recollected**: Goodfellow,
 Shlens and Szegedy 2015 [@goodfellow2015explaining]).
 
 The gradient result says slope and gradient share one fate. A product well
@@ -206,14 +206,14 @@ it. These are measurements of random networks, not a proof; the proofs are in
 
 - **That networks reach the bound.** The product of the sizes of the
   layers is an upper limit. A trained network is usually far less steep
-  than it (**recalled**). How steep a random network is remains the main
+  than it (**recollected**). How steep a random network is remains the main
   open problem.
 - **Tightness of the adversarial bound** for networks that are not
   linear. For a linear model the nudge result is exact. For a stack of
   layers only the flip bound is proved.
 - **That the best slope-one critic gives a distance between
   distributions.** Only the easy direction is proved.
-- **Test-error bounds.** Recalled, not proved.
+- **Test-error bounds.** Recollected, not proved.
 
 ## Check yourself
 

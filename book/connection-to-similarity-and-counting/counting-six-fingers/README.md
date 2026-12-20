@@ -4,7 +4,7 @@
 
 Notes from 14 Nov 2026. Each statement is marked **proved** (in
 [`book/connection-to-similarity-and-counting/counting/Counting.lean`](../counting/Counting.lean) unless another file
-is named), **argued**, **recalled** or **open**.
+is named), **argued**, **recollected** or **open**.
 
 ## The idea
 
@@ -72,6 +72,6 @@ can only round its corners.
   about pictures. It is not a statement these proofs can reach.
 - **That such a model cannot count at all.** It can, at a cost in slope and
   with layers that see the whole image. Newer models miscount less
-  (**recalled**), which fits "expensive" better than "impossible".
+  (**recollected**), which fits "expensive" better than "impossible".
 - **Attention.** An attention layer does see the whole image. What it can
   count, and at what cost, is not analysed here.

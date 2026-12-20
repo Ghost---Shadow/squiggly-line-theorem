@@ -4,7 +4,7 @@
 
 Notes from 13 Nov 2026. Written before the proofs, then updated once they
 were done. Each statement is marked **proved** (in
-[`book/connection-to-the-shape-of-a-network/the-lift/RadialBasis.lean`](../the-lift/RadialBasis.lean)), **argued**, **recalled** or
+[`book/connection-to-the-shape-of-a-network/the-lift/RadialBasis.lean`](../the-lift/RadialBasis.lean)), **argued**, **recollected** or
 **open**.
 
 ## The idea
@@ -96,7 +96,7 @@ model, on average. A wide spread of frequencies is a narrow bump: the two
 dials of squiggliness, frequency and one over width, are the same dial.
 
 Not shown: how many random features are needed for the average to be close
-(**recalled**: Rahimi and Recht 2007).
+(**recollected**: Rahimi and Recht 2007).
 
 ## How this meets the squiggly line
 
@@ -118,7 +118,7 @@ Nothing else is traded.
   sines is.
 - **The kernel as a lift in its own right.** The Gaussian kernel is the
   overlap of two lifts into a space of infinitely many dimensions
-  (**recalled**). Here only a network with finitely many centres is written
+  (**recollected**). Here only a network with finitely many centres is written
   as a lift.
 - **What training does.** Which heights gradient descent finds is the kernel
   story of [`Kernel.lean`](../../connection-to-the-wind-tunnel/fourier-and-relu-bridge/Kernel.lean), not repeated here.

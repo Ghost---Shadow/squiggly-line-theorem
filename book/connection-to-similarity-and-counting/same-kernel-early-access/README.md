@@ -5,13 +5,13 @@
 Notes from 12 Nov 2026. Written before the proofs, then updated once they were
 done. Each statement is marked **proved** (in
 [`book/connection-to-similarity-and-counting/same-kernel/SameKernel.lean`](../same-kernel/SameKernel.lean) unless another file is named),
-**recalled**, or **open**.
+**recollected**, or **open**.
 
 ## The idea
 
 The platonic representation hypothesis says that different networks, trained
 in different ways and even on different kinds of data, are drifting towards the
-same way of representing the world (**recalled**: Huh, Cheung, Wang and Isola
+same way of representing the world (**recollected**: Huh, Cheung, Wang and Isola
 2024 [@huh2024platonic]). "The same way" is measured with kernels: for each pair of inputs, how
 alike does the network think they are? Two networks agree when their tables of
 likeness agree.
@@ -128,7 +128,7 @@ The first piece is at most `‖k₁ − k₂‖ × ‖r‖ / s₁`. For the seco
 `K₁⁻¹ r − w = K₁⁻¹ (K₂ w − K₁ w)`, because `K₂ w = r` and `K₁⁻¹ K₁ w = w`. Its length is at most
 `δ ‖w‖ / s₁`, and `‖w‖ ≤ ‖r‖ / s₂`
 (`inverses_of_nearly_equal_kernels_differ_by_gap_over_floors`). This is the standard
-perturbation bound for the inverse of a matrix (**recalled**: for example Horn and Johnson,
+perturbation bound for the inverse of a matrix (**recollected**: for example Horn and Johnson,
 "Matrix Analysis").
 
 **An example by hand, far from the threshold.** One training point. `K₁ = 1`, `K₂ = 1.1`, so

@@ -5,17 +5,17 @@
 Notes from 12 Nov 2026. Written before the proofs, then updated once they were
 done. Each statement is marked **proved** (in
 [`book/fundamentals-batches-small-steps-and-budgets/compute-budget/CodeLength.lean`](../../fundamentals-batches-small-steps-and-budgets/compute-budget/CodeLength.lean) unless another file is named),
-**recalled**, or **open**.
+**recollected**, or **open**.
 
 ## The idea
 
 There is an old view that learning is compression: to predict data well is to
-be able to write it down briefly (**recalled**: Shannon 1948; Rissanen 1978).
+be able to write it down briefly (**recollected**: Shannon 1948; Rissanen 1978).
 Three parts of that view can be tied to this project. One is about counting,
 one about loss, and one about distance.
 
 Huffman coding is not among them. It is the method that builds the best code
-when some outcomes are likelier than others (**recalled**: Huffman 1952). The
+when some outcomes are likelier than others (**recollected**: Huffman 1952). The
 limit it reaches is in the second part below. The method itself is a separate
 subject and is not formalised here.
 
@@ -45,7 +45,7 @@ A layer is one binary digit. Depth is code length.
 
 Train a model with the usual log-loss. Then its loss on a piece of data is
 the number of digits it takes to write that data down with the model's help
-(**recalled**: this is arithmetic coding). A better model is a shorter code.
+(**recollected**: this is arithmetic coding). A better model is a shorter code.
 
 How short can it get? Not below the entropy of the data:
 
@@ -57,7 +57,7 @@ average log-loss of any model  ≥  entropy of the data
 code lengths obey the rule that every decodable code obeys, the average
 length is at least the entropy (**proved**: `no_code_beats_the_entropy`; the
 rule is Kraft's inequality, taken as an assumption). This is the limit a
-Huffman code comes within one digit of (**recalled**).
+Huffman code comes within one digit of (**recollected**).
 
 So "maximum compression" has an exact meaning for a model. It is the lowest
 loss any model can reach, and it is a property of the data.
@@ -68,7 +68,7 @@ To send someone a trained model you could send its weights. If they already
 have the starting weights, you only need to send the change. The cost of
 doing that, in the standard account, goes as the squared distance between
 the two, divided by twice the square of the precision `σ`
-(**recalled**: Hinton and van Camp 1993; this is the divergence between two
+(**recollected**: Hinton and van Camp 1993; this is the divergence between two
 Gaussians of the same width, and it is the quantity in PAC-Bayes bounds).
 Here that formula is taken as the definition of description length.
 
@@ -93,7 +93,7 @@ memorised much.
 
 - **Huffman's method**, and Kraft's inequality itself.
 - **That log-loss is a code length.** The inequality is proved. The coding
-  method that turns a model into a code of that length is recalled.
+  method that turns a model into a code of that length is recollected.
 - **The Gaussian formula.** That description length goes as squared distance
   is taken as a definition. Proving it needs Gaussian measures.
 - **The bound on generalisation** that follows from a short description

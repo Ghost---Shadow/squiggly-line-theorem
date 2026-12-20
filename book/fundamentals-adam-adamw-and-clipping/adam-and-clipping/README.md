@@ -158,11 +158,11 @@ so the length is at most `limit`. Each step is then at most
   `|gap| / learning_rate` steps. That Adam removes the wait for weak
   directions is **argued** from the two proved rates. It is a reason Adam
   can fit noise sooner.
-- **Why AdamW replaced Adam with an L2 penalty** (**recalled**: Loshchilov
+- **Why AdamW replaced Adam with an L2 penalty** (**recollected**: Loshchilov
   and Hutter 2019 [@loshchilov2019decoupled]). Chapter 20 read weight decay as a floor on travel.
   Inside Adam that floor has no fixed height, because the loss can be
   rescaled to move it. Only the outside form keeps it.
-- **Why clipping is used where one bad step is costly** (**recalled**:
+- **Why clipping is used where one bad step is costly** (**recollected**:
   Pascanu, Mikolov and Bengio 2013 [@pascanu2013difficulty]). It is a cap on travel: a fit at
   distance `gap` cannot be reached in fewer than
   `gap / (learning_rate × limit)` steps.

@@ -25,7 +25,7 @@ words: the stubbornness order is the **spectrum** of the kernel, and the steadfa
 number of a point is the **diagonal of the kernel**, `K[i, i]`.
 
 **Markers.** Each claim is marked **proved** (in Lean), **measured** (in the
-notebook), **recalled** (from the literature, not checked here), **argued** (a reason in
+notebook), **recollected** (from the literature, not checked here), **argued** (a reason in
 words) or **open**.
 
 ## 1. The picture
@@ -368,7 +368,7 @@ theorem doubling_the_features_leaves_a_correlation_of_one_over_root_two
     correlation = 1 / √2 := by
 ```
 
-**What follows** (**argued**, with the central limit theorem, **recalled**). For large `p`
+**What follows** (**argued**, with the central limit theorem, **recollected**). For large `p`
 the leftovers of the `n` points are close to a Gaussian vector `g` times `√p`. After the
 doubling they are `g + g'` with `g'` an independent copy. The chance that the `N` smallest
 entries are the same set before and after is then a fixed number: it depends on `N`, on
@@ -380,7 +380,7 @@ For these waves the covariance of the leftovers of two points is
 it the model has no free number, and its share can be compared with the measured one for
 every `N` and `n` (Section 6).
 
-**Is the 19% an 80-20 rule?** No. An 80-20 rule (**recalled**: the Pareto principle) is
+**Is the 19% an 80-20 rule?** No. An 80-20 rule (**recollected**: the Pareto principle) is
 about a few causes carrying most of an effect, and it comes from long-tailed distributions.
 Here nothing is long-tailed: the share is the chance that a Gaussian vector and a
 half-renewed copy of it agree on their `N` smallest entries. It moves with `N` and `n`
@@ -535,7 +535,7 @@ theorem product_of_two_eigen_patterns_is_an_eigen_pattern_of_the_egg_carton
 the grid splits into a sum across times a sum up. Each is the eigen-pattern's own equation.
 
 With `m` positions across and `n` up this gives `m × n` eigen-patterns, which are all of
-them (**recalled**: the eigenvalues of a Kronecker product; checked in the notebook). So
+them (**recollected**: the eigenvalues of a Kronecker product; checked in the notebook). So
 the **stubbornness order of the egg carton is the order of the products**, and:
 
 - **The most stubborn pattern is the product of the two most stubborn ones.**
@@ -552,7 +552,7 @@ The same holds for the strength of any product pattern, eigen-pattern or not
 ### Theorem 14 (the kernel of the egg carton is the product of the two kernels)
 
 > How alike two points of the plane look to the egg carton is how alike their positions
-> across look, times how alike their positions up look (**proved**; **recalled** as the
+> across look, times how alike their positions up look (**proved**; **recollected** as the
 > product kernel, or tensor product kernel).
 
 ```lean
@@ -703,11 +703,11 @@ From [`steadfast_points_egg_carton.ipynb`](steadfast_points_egg_carton.ipynb).
 The predictions were written and committed on 18 Dec 2026 before the notebook existed
 ([the prediction file](PREDICTIONS-steadfast-egg-carton.md)).
 **All 16 items held**: 7 predictions, 4 checks of formulas derived by hand, and 5 checks of
-proved or recalled statements. A second reader recomputed the three derived formulas and
+proved or recollected statements. A second reader recomputed the three derived formulas and
 the weakest of the shares with a separate script and seed (below).
 
 **The proved statements** hold to 13 digits on random matrices, and the strengths of the
-egg carton's kernel are the products of the two lists of strengths (the **recalled** fact;
+egg carton's kernel are the products of the two lists of strengths (the **recollected** fact;
 largest difference `2e-13`).
 
 **ReLU products: the set settles, on the product limit.** 25 points on a 5 × 5 grid, the 3
@@ -828,7 +828,7 @@ With the two orders in Lean, these can now be stated. Each is an item, not a res
   not in Lean, and neither is the law of large numbers that gives them.
 - The Gaussian model of Section 5 is **argued**. Only the correlation `1/√2` is in Lean.
 - For the egg carton, that the products of eigen-patterns are *all* the eigen-patterns is
-  **recalled**, and the three limits of Section 7 (ReLU products, tent waves, the covariance
+  **recollected**, and the three limits of Section 7 (ReLU products, tent waves, the covariance
   of product waves) are **argued** and checked by simulation, not in Lean.
 - Section 7 is for product features with every pair kept, or for random products. A set of
   pairs cut by total frequency (a quarter circle) is not a Kronecker product: Theorems 14 to

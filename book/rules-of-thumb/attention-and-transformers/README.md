@@ -2,7 +2,7 @@
 
 > Rules for a network with attention: the blocks around it, positions, long context, the key-value cache, sparse attention and prompts. Read [the general checklist](../the-checklist/README.md) first: its rules hold for every
 > network, and it says how to read a rule (Practice, Model, Verdict, Read) and what the labels
-> proved, measured, argued and recalled mean. The rules of the other kinds of model are listed on
+> proved, measured, argued and recollected mean. The rules of the other kinds of model are listed on
 > [the same page](../the-checklist/README.md#the-rules-by-kind-of-model).
 
 ## Architecture and initialisation
@@ -12,7 +12,7 @@
   - **Model:** one gated unit multiplies two readings, which a one-layer ReLU network needs
     more and more units for. The price is slope: a product is steeper where its inputs are
     large, so the slope bound grows with the size of the input box (**proved**). The
-    reported advantage of SwiGLU at equal parameters is **recalled** and is not explained
+    reported advantage of SwiGLU at equal parameters is **recollected** and is not explained
     here.
   - **Verdict:** agrees, and adds the price.
   - **Read:** [53. Gated layers](../../connection-to-gated-layers/gated-layers/README.md)

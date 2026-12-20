@@ -171,7 +171,7 @@ only the slope of `soft` is left.
 **Temperature as a dial for the slope.** Dividing the scores by a
 temperature changes their slope by that factor, and never changes their
 order. The note says the same dial is used to repair an overconfident
-classifier after training (**recalled**: Guo et al. 2017 [@guo2017calibration]). The two proofs
+classifier after training (**recollected**: Guo et al. 2017 [@guo2017calibration]). The two proofs
 here give the sampling side. One dial moves quality up and variety down,
 and the dial is the slope of the scores: the colder the sampler, the
 steeper, the closer to a hard choice.
@@ -217,7 +217,7 @@ by construction, so the notebook prints them as such and does not count
 them as evidence. What it does check is that the hard step has slope 0 at
 0.3 and a difference quotient of 50000 at its jump. The Hopfield update equals the ideal
 denoiser to 1.0e-15 over 500 draws; patterns of unequal length, as a
-control, break it by up to 0.950. The recalled vector is 3.6e-15 from the
+control, break it by up to 0.950. The recollected vector is 3.6e-15 from the
 span of the patterns. For a decoder with slope limit 6.897, no snap
 breaks the bound in 6000 pairs (the largest change per distance is 1.790).
 This claim has no control: the bound is the definition of a slope limit

@@ -11,10 +11,10 @@ notes [`flat-minima.md`](../flat-minima/README.md) and
 ## The idea
 
 People who train models like flat minima: a wide valley of the loss is
-said to generalise better than a narrow one (**recalled**: Hochreiter and
+said to generalise better than a narrow one (**recollected**: Hochreiter and
 Schmidhuber 1997; Keskar et al. 2017 [@keskar2017large]). There is a known objection. You can
 rewrite the same network with rescaled parameters, and make any valley as
-wide or narrow as you like, without changing one output (**recalled**:
+wide or narrow as you like, without changing one output (**recollected**:
 Dinh, Pascanu, Bengio and Bengio 2017 [@dinh2017sharp]).
 
 Behind both is one fact. The line lives in function space and the weights
@@ -179,18 +179,18 @@ angles result, giving `gradient_through_rms_norm_is_at_right_angles_to_weights`.
   its own says nothing about the function. Flat means far, sharp means
   near, until you fix how the parameters are measured.
 - **Normalised layers grow.** For weights that feed a normalisation
-  (**recalled**: Ioffe and Szegedy 2015; Ba, Kiros and Hinton 2016 [@ioffe2015batch; @ba2016layer]), a
+  (**recollected**: Ioffe and Szegedy 2015; Ba, Kiros and Hinton 2016 [@ioffe2015batch; @ba2016layer]), a
   step never shortens them. The size of those weights then stops meaning
   slope. That weight decay on them sets the step size is **argued**
-  (**recalled**: van Laarhoven 2017 [@vanlaarhoven2017l2]; Hoffer et al. 2018 [@vanlaarhoven2017l2; @hoffer2018norm]).
+  (**recollected**: van Laarhoven 2017 [@vanlaarhoven2017l2]; Hoffer et al. 2018 [@vanlaarhoven2017l2; @hoffer2018norm]).
 - **Pre-norm against post-norm.** `pre_norm_leaves_the_skip_path_alone` and
   `pre_norm_branch_ignores_the_stream_size` say a pre-norm branch adds what it always
   added, and the skip path carries the scale through.
   `post_norm_resets_the_size` says post-norm resets the size at every
   block. That is the usual reason given for why pre-norm trains more
-  easily at depth (**recalled**: Xiong et al. 2020 [@xiong2020layer]).
+  easily at depth (**recollected**: Xiong et al. 2020 [@xiong2020layer]).
 - **Layers stay in balance.** The law behind deep linear networks
-  (**recalled**: Saxe, McClelland and Ganguli 2014; Arora, Cohen and
+  (**recollected**: Saxe, McClelland and Ganguli 2014; Arora, Cohen and
   Hazan 2018 [@saxe2014exact; @arora2018optimization]).
 
 ## How this meets the squiggly line

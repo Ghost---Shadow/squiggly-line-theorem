@@ -242,7 +242,7 @@ conditions and the page.
 | steps to remember | how near one the forget gate must be | $1-\text{gate} \le \dfrac{1}{n_{\text{steps}}}$ | proved for one gate | X9 |
 | copies of a token | what is added to its score | $\ln(\text{copies})$ | proved in a simplified model | X8 |
 | chance $r$ that one try is right, chance $\delta$ of failure allowed | tries with a checker | $k \ge \dfrac{\ln \delta}{\ln(1-r)}$ | proved | Q2 |
-| the same, with a vote in place of a checker ($r > 1/2$) | samples to vote over | $k \ge \dfrac{\ln(1/\delta)}{2\,(r-1/2)^2}$ | recalled | Q1 |
+| the same, with a vote in place of a checker ($r > 1/2$) | samples to vote over | $k \ge \dfrac{\ln(1/\delta)}{2\,(r-1/2)^2}$ | recollected | Q1 |
 | factor $K < 1$ a loop takes off the distance, first distance $d_0$ | loops for a tolerance | $k \ge \dfrac{\ln(\text{tolerance}/d_0)}{\ln K}$ | proved | Q3 |
 
 ```python

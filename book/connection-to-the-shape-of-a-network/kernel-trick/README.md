@@ -5,7 +5,7 @@
 Notes from 12 Nov 2026. Written before the proofs, then updated once they were
 done. Each statement is marked **proved** (in
 [`book/connection-to-the-shape-of-a-network/the-lift/Lift.lean`](../the-lift/Lift.lean) unless another file is named),
-**argued**, **recalled**, or **open**.
+**argued**, **recollected**, or **open**.
 
 ## The question
 
@@ -38,7 +38,7 @@ The model is that flat function after the lift (**proved**:
 classifier. The inputs it scores zero form a squiggly boundary downstairs, and
 their lifts lie on a flat plane through the origin upstairs (**proved**:
 `squiggly_boundary_is_a_flat_boundary_upstairs`). This is the picture behind support vector machines
-(**recalled**: Boser, Guyon and Vapnik 1992).
+(**recollected**: Boser, Guyon and Vapnik 1992).
 
 One sine wave shows it. The lift `x ↦ (cos wx, sin wx)` winds the input round
 a circle. A flat plane over that circle, cut along the circle and unrolled, is
@@ -84,7 +84,7 @@ A kernel that comes from a lift is symmetric, and summed over all pairs of
 data points with any weights it is never negative, because the sum is the
 squared length of a vector upstairs (**proved**: `lift_kernel_is_symmetric`,
 `lift_kernel_over_all_pairs_is_at_least_zero`). The converse, that every such kernel comes from
-some lift, is a known theorem (**recalled**: Mercer, Moore and Aronszajn) and
+some lift, is a known theorem (**recollected**: Mercer, Moore and Aronszajn) and
 is not proved here.
 
 ## The catch
@@ -106,7 +106,7 @@ linear layer).
 - If the earlier layers are frozen, the lift is fixed and all of this
   applies as it stands.
 - If the network is very wide and trained gently, the lift barely moves and
-  it applies approximately (**recalled**: Jacot et al. 2018 [@jacot2018ntk]).
+  it applies approximately (**recollected**: Jacot et al. 2018 [@jacot2018ntk]).
 - Otherwise the lift moves during training. The network is then choosing its
   own upstairs, which is what "learning features" means. Nothing here covers
   that. **open**
@@ -114,7 +114,7 @@ linear layer).
 ## What is not shown
 
 - **A lift that moves.** See above.
-- **The converse for kernels.** Recalled, not proved.
+- **The converse for kernels.** Recollected, not proved.
 - **The sine wave picture** is now in [`FourierLift.lean`](../the-lift/FourierLift.lean); see
   `book/connection-to-the-shape-of-a-network/fourier-lift/README.md`.
 - **How much stretch a given lift has.** For the Fourier lift of one

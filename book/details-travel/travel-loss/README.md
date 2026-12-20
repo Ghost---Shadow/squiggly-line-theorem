@@ -8,7 +8,7 @@ travel is [chapter 9](../../why-networks-obey-it/travel/README.md) and the kerne
 [`TravelLoss.lean`](TravelLoss.lean).
 
 Written on 8 Dec 2026, as the plain English that comes before the Lean (step 1 of the order of
-work). Each claim is marked **proved** (in the Lean file above, or the one named), **recalled**
+work). Each claim is marked **proved** (in the Lean file above, or the one named), **recollected**
 (from the literature, not checked here) or **open**.
 
 > Measure the residual with the inverse kernel, and the loss is the squared distance from the
@@ -40,7 +40,7 @@ write
 This is not a new quantity. It is the squared length of the residual in the kernel's own space
 (the norm of the reproducing-kernel Hilbert space; a Mahalanobis distance with `K` in the place
 of the covariance). The same expression with the neural tangent kernel is the complexity measure
-in a generalization bound for wide two-layer networks (**recalled**: Arora, Du, Hu, Li and Wang,
+in a generalization bound for wide two-layer networks (**recollected**: Arora, Du, Hu, Li and Wang,
 2019; to be checked before it goes into `references.bib`).
 
 ## Statement 1: the travel loss is the travel, squared (**proved**)
@@ -114,7 +114,7 @@ travel no less, on average, than the zero start
 other. So **on average over the phase, a sine start of any frequency has a larger travel loss
 than the zero start**, by the kernel-norm of the sine on the training points. That the average
 over a uniform phase equals this average over mirror pairs is a fact about the uniform
-distribution and is not in the Lean file (**recalled**).
+distribution and is not in the Lean file (**recollected**).
 
 *By hand.* The two-point kernel above, `K = [[1, 0.5], [0.5, 1]]`, labels `(1, 1)`, start
 `(1, -1)`. The residuals are `(0, 2)` and `(2, 0)`, each with travel loss `4 / 0.75 = 5.33`.
@@ -157,10 +157,10 @@ the notebook exists.
   large. This is double descent seen through the loss.
 - **For a network the kernel moves.** The identity is exact for a linear model. For a network it
   holds at the start with the tangent kernel at the starting weights, and approximately while
-  the kernel stays put (**recalled**: the lazy regime). How far it drifts is to be measured.
+  the kernel stays put (**recollected**: the lazy regime). How far it drifts is to be measured.
 - **It costs a solve of size `n`.** One `n × n` kernel and one linear solve for each evaluation.
 - **Training on it is a different optimizer.** The gradient of the travel loss moves the weights
-  along `A.T @ solve(K, residual)`, the Gauss-Newton step (**recalled**): every pattern is fitted
+  along `A.T @ solve(K, residual)`, the Gauss-Newton step (**recollected**): every pattern is fitted
   at the same rate. That removes the order in which patterns are learned (chapter 18) and with
   it what early stopping does against noise. It is a measure, not a recommended training loss.
 

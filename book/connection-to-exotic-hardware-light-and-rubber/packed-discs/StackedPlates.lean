@@ -13,8 +13,8 @@ the light of one lit pixel lands on the screen in a pattern the mask cannot
 change. With two plates the order is *mask, gap, mask, gap*: the second mask
 acts on light that has already spread, and the second gap turns its phases
 into a choice of where the light lands. In the standard words this is a
-Mach-Zehnder interferometer (**recalled**), and stacks of masks with gaps are
-how multi-plane light converters work (**recalled**).
+Mach-Zehnder interferometer (**recollected**), and stacks of masks with gaps are
+how multi-plane light converters work (**recollected**).
 
 The two-pixel gap here (`MIX_TWO_PIXELS`) is a toy: each pixel's light goes
 half to each pixel, with a sign. The real gap spreads light by diffraction.

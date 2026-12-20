@@ -18,7 +18,7 @@ why a method like this repository's is **not expected** to settle it. The sectio
 
 Each statement is marked. **Proved**: checked by Lean in the files named above.
 **Cited**: a published theorem; the author read summaries of the sources, not the
-papers, for every cited item below. **Recalled**: from memory, not checked. **The
+papers, for every cited item below. **Recollected**: from memory, not checked. **The
 author's reading**: not a theorem. **Found by search**: the notebook's search only.
 
 ## The idea
@@ -26,13 +26,13 @@ author's reading**: not a theorem. **Found by search**: the notebook's search on
 A problem is in **P** if a computer can solve it in a number of steps that grows
 like a fixed power of the size of the input. It is in **NP** if a proposed answer
 can be checked that fast. Whether every problem that is quick to check is also
-quick to solve is the open question "P versus NP" (**recalled**).
+quick to solve is the open question "P versus NP" (**recollected**).
 
 One way to attack it is through **circuits**: networks of AND, OR and NOT gates,
 each taking one or two bits and giving one. The **size** of a circuit is its
 number of gates. Everything in P can be computed by circuits that are not too
 large, so to show that P is not NP it would be enough to show that some problem in
-NP needs very large circuits: a **lower bound** (**recalled**).
+NP needs very large circuits: a **lower bound** (**recollected**).
 
 Several known lower bounds, for weak kinds of circuit, have one shape: find
 something a small circuit of that kind cannot do much of, and a function that does
@@ -409,7 +409,7 @@ which it was when the notebook ran). An experiment is evidence, not a proof. To 
   the only place where the two senses are joined by a proof.
 - **The barrier has an assumption.** It needs pseudorandom functions to exist.
   That is believed and not proved. Proving it would itself show that P is not NP
-  (**recalled**).
+  (**recollected**).
 - **The search settled nothing.** The bound of `n − 1` units is proved in Lean.
   The search, 200 starts for each number of units for 8 bits, could not find
   even the network that exists, so it is evidence for nothing.

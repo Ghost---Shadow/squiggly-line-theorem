@@ -20,7 +20,7 @@ whether training has finished. Section 7 has the measured numbers.
 strength `s` by `1 − (learning rate) × s` (**proved**, `one_step_shrinks_one_direction`).
 
 **Markers.** Each claim is marked **proved** (in Lean), **measured** (in the
-notebook), **recalled** (from the literature, not checked here), **argued** (a reason in
+notebook), **recollected** (from the literature, not checked here), **argued** (a reason in
 words) or **open**.
 
 ## 1. Two questions, and the rules
@@ -108,7 +108,7 @@ theorem best_share_to_learn_is_signal_over_signal_plus_noise
 **Idea of the proof.** The error is a parabola in `f`:
 `(a² + σ²) (f − best)² + a² σ² / (a² + σ²)`.
 
-In the example: `0.16 / 0.20 = 0.8`, and `0.16 × 0.04 / 0.20 = 0.032`. (**Recalled:** this
+In the example: `0.16 / 0.20 = 0.8`, and `0.16 × 0.04 / 0.20 = 0.032`. (**Recollected:** this
 share is the Wiener filter of signal processing.)
 
 ### Theorem 3 (falls, then rises)
@@ -159,7 +159,7 @@ and gets there quickly. A weak pattern needs many steps. In the example with `ρ
 
 ## 3. The discrepancy principle
 
-The rule (**recalled**: Morozov 1966; it is the standard stopping rule for the Landweber
+The rule (**recollected**: Morozov 1966; it is the standard stopping rule for the Landweber
 iteration, which is gradient descent on the squared error): **stop at the first step where
 the training residual is no larger than the noise.** The reason in words: the true curve
 itself misses the noisy labels by the noise level, so a fit that is closer to the labels
@@ -335,7 +335,7 @@ theorem step_chosen_on_held_out_data_is_within_twice_the_estimate_error_of_the_b
 and each of the two looks can be wrong by `ε`.
 
 How large `ε` is: with `m` held-out points and `T` candidate steps, and losses that are
-bounded, it is of the order of `√(log T / m)` (**recalled**: Hoeffding's inequality and a
+bounded, it is of the order of `√(log T / m)` (**recollected**: Hoeffding's inequality and a
 union bound; not in Lean). This is the one rule in the table that needs nothing to be
 known about the noise or the patterns, and the only one that carries over unchanged to a
 network whose features move.
@@ -462,8 +462,8 @@ noise.
   measures it.
 - Theorems 5 and 6 are about the expected residual along one pattern. The rule in use has
   one threshold for the whole residual.
-- The size of the held-out estimate's error is **recalled**, not proved here.
-- Curves that dip twice as training goes on (**recalled**: epoch-wise double descent,
+- The size of the held-out estimate's error is **recollected**, not proved here.
+- Curves that dip twice as training goes on (**recollected**: epoch-wise double descent,
   Nakkiran and others 2019) [@nakkiran2019deep] are not covered. A sum of patterns that each fall and rise at
   their own time need not have one dip (**argued**).
 - The noise level, which the discrepancy principle needs, has to come from somewhere. One

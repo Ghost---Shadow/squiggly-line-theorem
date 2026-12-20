@@ -4,7 +4,7 @@
 
 Notes from 12 Nov 2026. Written before the proofs, then updated once they were
 done. Each statement is marked **proved** (in
-[`book/connection-to-ensembles-and-diffusion/averaging/ModeConnectivity.lean`](../../connection-to-ensembles-and-diffusion/averaging/ModeConnectivity.lean)), **recalled**, or **open**.
+[`book/connection-to-ensembles-and-diffusion/averaging/ModeConnectivity.lean`](../../connection-to-ensembles-and-diffusion/averaging/ModeConnectivity.lean)), **recollected**, or **open**.
 
 ## The idea
 
@@ -12,9 +12,9 @@ Train the same network twice from different starts. You get two sets of
 weights that both fit. Walk in a straight line from one to the other. Often
 the loss rises on the way: there is a hill between them. But it is reported
 that the two can be joined by a curved path with no hill
-(**recalled**: Garipov et al. 2018 [@garipov2018loss]; Draxler et al. 2018 [@garipov2018loss; @draxler2018essentially]), and that after
+(**recollected**: Garipov et al. 2018 [@garipov2018loss]; Draxler et al. 2018 [@garipov2018loss; @draxler2018essentially]), and that after
 relabelling the neurons of one network, even the straight line has no hill
-(**recalled**: Entezari et al. 2022 [@entezari2022role]; Ainsworth et al. 2023, "Git Re-Basin" [@entezari2022role; @ainsworth2023git]).
+(**recollected**: Entezari et al. 2022 [@entezari2022role]; Ainsworth et al. 2023, "Git Re-Basin" [@entezari2022role; @ainsworth2023git]).
 That last claim is a conjecture.
 
 Two exact statements sit under this. One says where there is no hill. The

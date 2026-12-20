@@ -23,7 +23,7 @@ was computed by a program: the derivations below were done by hand.
   the two kernels, a point's `K[i, i]` is the product of its two coordinates' numbers, and the
   strengths (eigenvalues) are all the products of one strength across and one strength up (the
   first three are **proved**; that the products are *all* the eigenvalues is the standard fact
-  about a Kronecker product, **recalled**).
+  about a Kronecker product, **recollected**).
 - So the questions of the one-input page have product answers. Where a one-input family has a
   limit `L(x)` for `K[i, i] / p`, the egg carton has `L(x) L(y)`.
 - **Random ReLU products** `max(w1 x + b1, 0) × max(w2 y + b2, 0)` (`w ~ N(0, 1)`, `b ~ U(-1, 1)`,
@@ -70,7 +70,7 @@ was computed by a program: the derivations below were done by hand.
   `steadfastness_of_an_egg_carton_point_is_the_product_of_its_two_coordinates`,
   `product_of_two_eigen_patterns_is_an_eigen_pattern_of_the_egg_carton`,
   `strength_of_a_product_pattern_on_the_egg_carton_is_the_product_of_the_two_strengths`).
-- **C1b (check of a recalled fact).** The sorted eigenvalues of `E @ E.T` are the sorted products
+- **C1b (check of a recollected fact).** The sorted eigenvalues of `E @ E.T` are the sorted products
   of the eigenvalues of `A @ A.T` and of `B @ B.T`, within `1e-9`.
 - **C1c (check of a proved statement).** Sine and cosine products: for the frequency pairs
   `(j, k)` with `j, k = 1 ... 8` and with `j² + k² <= 40`, the sum of the four squared products is

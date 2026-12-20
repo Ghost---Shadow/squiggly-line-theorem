@@ -5,7 +5,7 @@
 Notes from 12 Nov 2026. Written before the proofs, then updated once they were
 done. Each statement is marked **proved** (in
 [`book/connection-to-transformers/test-time-compute/Averaging.lean`](../../connection-to-transformers/test-time-compute/Averaging.lean) unless another file is named),
-**argued**, **recalled**, or **open**.
+**argued**, **recollected**, or **open**.
 
 ## The idea
 
@@ -25,7 +25,7 @@ members, minus how far the members are spread round the average:
 error of the average  =  average error  −  spread
 ```
 
-(**proved**: `error_of_the_average_equals_average_error_minus_spread`; **recalled**: Krogh and Vedelsby 1995.) The
+(**proved**: `error_of_the_average_equals_average_error_minus_spread`; **recollected**: Krogh and Vedelsby 1995.) The
 spread is never negative, so the ensemble is at least as good as its members
 are on average (**proved**: `ensemble_error_is_at_most_average_member_error`). It is strictly better
 whenever the members disagree.
@@ -43,7 +43,7 @@ variance term of `book/fundamentals-bias-and-variance/bias-variance/README.md`.
 
 Averaging the answers of ten models costs ten times the compute at test
 time. Averaging their weights gives one model. This is done along one
-training run, or across several fine-tuned copies (**recalled**: Izmailov et
+training run, or across several fine-tuned copies (**recollected**: Izmailov et
 al. 2018; Wortsman et al. 2022 [@wortsman2022soups], "model soups").
 
 For a model that is linear in its weights the two are the same thing.
@@ -56,7 +56,7 @@ the midpoint between a fit and its mirror image outputs zero
 (`halfway_to_the_mirror_image_everything_is_lost` in [`ModeConnectivity.lean`](ModeConnectivity.lean)). Weight averaging
 works for networks only when the copies are close enough for the network to
 behave like a linear model between them, which is the case when they share a
-starting point (**argued**; **recalled**: Neyshabur et al. 2020 [@neyshabur2020transferred]).
+starting point (**argued**; **recollected**: Neyshabur et al. 2020 [@neyshabur2020transferred]).
 
 ## The ideal denoiser
 
@@ -69,7 +69,7 @@ each weighted by how likely it is.
   (**proved**: `weighted_squared_distance_splits_at_the_mean`, `weighted_mean_is_the_best_single_guess`).
 - With Gaussian noise of size `σ`, the weight of a training example falls
   with its squared distance from the noisy input: it is the softmax of
-  `−distance² / 2σ²` (**recalled**: Bayes' rule; not proved here).
+  `−distance² / 2σ²` (**recollected**: Bayes' rule; not proved here).
 - So the ideal denoiser is an attention head. The query is the noisy input,
   the tokens are the training examples, and the score is nearness
   (**proved**: `ideal_denoiser_equals_weighted_mean_of_examples`, `ideal_denoiser_is_the_best_guess`).
@@ -95,7 +95,7 @@ it draws in its place is the open question (`book/what-is-not-here/wishlist/READ
 
 ## What is not shown
 
-- **The shares.** That the Bayes weights are the softmax above is recalled.
+- **The shares.** That the Bayes weights are the softmax above is recollected.
 - **The two limits** of high and low noise are argued.
 - **Why real diffusion models make new images.** **open**
 - **Weight averaging for networks.** Only the linear case is proved.

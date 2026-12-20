@@ -16,7 +16,7 @@ and code. Section 3 is where the measurements will go.
 **Prerequisites.** Chapter 60, Sections 1 to 5.
 
 **Markers.** Each claim is marked **proved** (in Lean), **measured** (in the notebook),
-**recalled** (from the literature, not checked here) or **open**.
+**recollected** (from the literature, not checked here) or **open**.
 
 ## 1. What it is, and its name
 
@@ -38,7 +38,7 @@ predictions file is not edited after the fact.
 ## 2. How it differs from a normal transformer
 
 "Normal" covers three ways to tell a transformer where a token is. All three are
-**recalled** from the literature. The position-score transformer is the fourth column: the
+**recollected** from the literature. The position-score transformer is the fourth column: the
 model the notebook `egg_carton_vs_regular.ipynb` trains.
 
 | | learned positions | sinusoidal, added (Vaswani and others) | rotary (Su and others) | position-score |
@@ -59,7 +59,7 @@ position to the token embedding, so everything after that is a mix of the two. W
 four parts from one product, sharing the same two matrices. The position-score transformer
 keeps `token-token` (the content score) and `position-position` (the egg carton) as two
 separate terms and has no cross terms. This is the positions-only head of chapter 60 with content put
-back. Separate position terms in the score are an established idea (**recalled**:
+back. Separate position terms in the score are an established idea (**recollected**:
 relative position biases, Shaw and others, 2018 [@shaw2018relative]); what is particular here is that the
 term is a sum of wave times wave.
 
@@ -179,7 +179,7 @@ trained on. This is one model size and one recipe, not tuned for any of the four
 
 **The big picture.** The position-score transformer is a normal transformer whose position
 enters as a separate egg carton term in the score. It is a relative of position biases
-(**recalled**), not a frequency-domain model.
+(**recollected**), not a frequency-domain model.
 
 ## Bibliography
 

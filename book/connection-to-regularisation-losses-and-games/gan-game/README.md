@@ -5,14 +5,14 @@
 Notes from 14 Nov 2026. Written before the proofs, then updated once they
 were done. Each statement is marked **proved** (in
 [`book/connection-to-regularisation-losses-and-games/two-players/GanGame.lean`](../two-players/GanGame.lean) unless another file is
-named), **argued**, **recalled** or **open**.
+named), **argued**, **recollected** or **open**.
 
 ## The idea
 
 A generative adversarial network is two players. The **maker** turns noise
 into samples. The **critic** scores each sample: high for real, low for
 made. The critic is trained to tell them apart, and the maker is trained to
-fool it (**recalled**: Goodfellow et al. 2014 [@goodfellow2014generative]).
+fool it (**recollected**: Goodfellow et al. 2014 [@goodfellow2014generative]).
 
 Two facts about this game are classical. Both come out of things already in
 this project.
@@ -54,7 +54,7 @@ low to very high across the gap between them is a steep one, and its slope
 grows as long as it trains (**argued**).
 
 That is the known trouble with the original game: a critic that is too good
-gives the maker nothing to learn from (**recalled**: Arjovsky and Bottou
+gives the maker nothing to learn from (**recollected**: Arjovsky and Bottou
 2017 [@arjovsky2017principled]). The Wasserstein version answers it by holding the critic to slope
 one. Then the gap it reports between a real sample and a made one is at most
 their distance (**proved**: `critic_of_slope_one_reports_at_most_the_distance` in [`NetworkSlope.lean`](../../fundamentals-the-perceptron-xor-and-no-free-lunch/the-perceptron/NetworkSlope.lean)), and
@@ -94,14 +94,14 @@ steps travel away from it. A game is not a descent.
 
 - **The whole game.** The best critic is found one input at a time. That
   the maker's loss against the best critic is a distance between the two
-  distributions (the Jensen–Shannon divergence) is **recalled** and not in
+  distributions (the Jensen–Shannon divergence) is **recollected** and not in
   Lean.
 - **That the slope really grows.** The scores are shown to have no finite
   best value where the data separates. That the critic's slope then grows is
   **argued**, as in `book/fundamentals-classification/cross-entropy/README.md`.
 - **Real networks.** The spiral is for the payoff `x * y`. Near a resting
   point of a real game the same turning is present but mixed with other
-  terms (**recalled**).
+  terms (**recollected**).
 - **Fixes.** Alternating steps, looking ahead, and averaging the weights
   all change the factor `1 + η²`. None is analysed here. **open**
 

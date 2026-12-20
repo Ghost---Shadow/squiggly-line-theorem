@@ -483,14 +483,14 @@ Two pairs mirror each other:
 The names *drag* and *sway* were given on 6 Dec 2026, at the author's request,
 for later chapters to use; no Lean statement or chapter uses them yet. The
 nearest established idea to the drag is the influence of perturbing a training
-input, from influence functions (**recalled**: Koh and Liang, 2017), which goes
+input, from influence functions (**recollected**: Koh and Liang, 2017), which goes
 through the whole training loss rather than one point.
 
 ## The standard names
 
 The book's words are plain-English names for quantities that mostly have
 standard names already. Where the standard name exists, it is the one to use
-when reading papers. The attributions are **recalled**, not yet checked
+when reading papers. The attributions are **recollected**, not yet checked
 against the sources.
 
 | Book's word | Standard name | Same word in the literature? |

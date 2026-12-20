@@ -15,7 +15,7 @@ Each statement is marked:
 - **proved**: checked by Lean, no `sorry`, only the three standard axioms;
 - **argued**: a reason in words, not checked by Lean;
 - **measured**: a number from the notebook, one seed;
-- **recalled**: a known result from the literature, not proved or measured here;
+- **recollected**: a known result from the literature, not proved or measured here;
 - **open**: not shown, and not argued either.
 
 ## The idea
@@ -39,7 +39,7 @@ separation already uses). All models here read one number `x` and give one numbe
 | Steps, `K` units in the first layer, anything after | at least `2K` | `K` | one unit each | upper bound **proved** (Part 1); that `K` are reached, **argued** |
 | One ReLU layer, `K` units | `3K + 1` | between `K` and `K + 1` | one unit each | **proved** (Part 2, already there) |
 | One leaky ReLU layer, `K` units | `3K + 1` | at most `K + 2` | one unit each | **proved** (Part 6); `K + 1` **argued** |
-| ReLU stack, `d` layers of 2 units | about `6d` | at least `2^d` | one layer doubles them | lower bound **proved** (Part 3, already there); the ceiling is **recalled** |
+| ReLU stack, `d` layers of 2 units | about `6d` | at least `2^d` | one layer doubles them | lower bound **proved** (Part 3, already there); the ceiling is **recollected** |
 | Leaky ReLU stack, `d` layers of 2 units | about `6d` | at least `2^d` | one layer doubles them | lower bound **proved** (Part 6) |
 | One sine | 3 | any number `k`, but only with frequency above `(k - 1) × π / length` | the size of one number | both halves **proved** (Part 4) |
 
@@ -77,13 +77,13 @@ A layer of `K` ReLU units makes at most `K + 1` squiggles (`one_unit_per_crossin
 `relu_layer_makes_at_most_unit_count_plus_one_squiggles`), so `k` squiggles need at least `3(k - 1) + 1` numbers on one input
 (`relu_layer_squiggles_need_parameters`). `K` units do make `K` squiggles (`relu_layer_makes_squiggles_with_one_per_unit`).
 
-## Part 3: the ReLU stack (**proved** from below; ceiling **recalled**)
+## Part 3: the ReLU stack (**proved** from below; ceiling **recollected**)
 
 The tent is two ReLU units: `tent(x) = 2 relu(x) - 4 relu(x - 1/2)` on `[0, 1]`. A stack of `d` tents makes exactly `2^d`
 squiggles around the level `1/2` (`tent_zigzag_makes_two_to_the_layers_squiggles`). A single ReLU layer that follows it needs
 `2^d - 1` units (`depth_separation_one_unit_per_inner_grid_point`).
 
-**The ceiling (recalled, Telgarsky 2016 [@telgarsky2016benefits]; not in Lean, open here).** A ReLU network with `d` layers of width `w` on one input has
+**The ceiling (recollected, Telgarsky 2016 [@telgarsky2016benefits]; not in Lean, open here).** A ReLU network with `d` layers of width `w` on one input has
 at most `(2w)^d` straight pieces. So depth buys at most a constant factor per layer, and the tent stack is within that.
 
 ## Part 4: one sine. The frequency pays (**proved**)
@@ -177,7 +177,7 @@ with the matching shape wins.
 - **The ceiling for the ReLU stack** in Lean (Part 3). It needs a count of straight pieces under sums and compositions.
 - **That `K` steps reach `K` squiggles** in Lean (Part 1, argued by an example).
 - **Sums of sines.** Part 4 is one wave. For a sum of `K` waves the number of crossings is bounded by the largest frequency
-  and `K` together (recalled; not attempted).
+  and `K` together (recollected; not attempted).
 - **More than one input.** Along a line the step and ReLU counts carry over as in `SwiGLUTrade.lean`; not done for steps.
 - **Any claim about training.** The theorems count what can be stored. What gradient descent finds is measured only, on one
   seed and one recipe.

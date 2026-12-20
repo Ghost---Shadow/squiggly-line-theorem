@@ -4,7 +4,7 @@
 
 Notes from 12 Nov 2026. Written before the proofs, then updated once they were
 done. Each statement is marked **proved** (in
-[`book/fundamentals-signals-through-depth/signals-through-depth/SkipAndNorm.lean`](../../fundamentals-signals-through-depth/signals-through-depth/SkipAndNorm.lean)), **recalled**, or **open**.
+[`book/fundamentals-signals-through-depth/signals-through-depth/SkipAndNorm.lean`](../../fundamentals-signals-through-depth/signals-through-depth/SkipAndNorm.lean)), **recollected**, or **open**.
 
 ## The question
 
@@ -13,7 +13,7 @@ only its shadow on the plate's axis. A turn of angle `a` keeps `cos a` of the
 length, and a plate at a right angle to the light blocks it.
 
 Two tricks made very deep networks trainable: skip connections and
-normalisation (**recalled**: He et al. 2016 [@he2016deep]; Ioffe and Szegedy 2015; Ba, Kiros
+normalisation (**recollected**: He et al. 2016 [@he2016deep]; Ioffe and Szegedy 2015; Ba, Kiros
 and Hinton 2016 [@ioffe2015batch; @ba2016layer; @he2016deep]). What are they, as optics?
 
 Here a plate is written for light of any number of dimensions, so the same

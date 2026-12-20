@@ -13,7 +13,7 @@ Each statement is marked:
 - **cited**: a published theorem. I read it in a survey or on Wikipedia, not
   in the original paper. The source I read is named;
 - **checked**: a number computed for this note;
-- **recalled**: from memory, not checked against a source.
+- **recollected**: from memory, not checked against a source.
 
 ## Words used
 
@@ -44,7 +44,7 @@ term of the sum is then
 So as a function of the height, each term is a wave. Its amplitude is
 `n^(-σ)` and its frequency is `log n`. The zeta function on a vertical line
 is a sum of waves: one squiggly line for its real part and one for its
-imaginary part. (**recalled**; this is the definition written out.)
+imaginary part. (**recollected**; this is the definition written out.)
 
 This repository already studies sums of waves. Chapter 11 of the book takes
 frequencies at random, and
@@ -60,7 +60,7 @@ a clock hand that turns at the speed `log p`. Then the whole sum is driven
 by the prime clocks. Euler's product formula says the same thing: the zeta
 function is a product of one factor for each prime, and the factor of `p`
 depends on the height only through the hand of the clock of `p`.
-(**recalled**)
+(**recollected**)
 
 ## What is proved here
 
@@ -211,7 +211,7 @@ at a positive share of heights, to a target with a zero, it would have very
 many zeros to the right of 1/2. It is known, without assuming the Riemann
 hypothesis, that it has too few zeros there for that. So the condition on
 the target holds whether or not the hypothesis is true; it does not depend
-on it. (**recalled**: the first step is Rouché's or Hurwitz's theorem, and
+on it. (**recollected**: the first step is Rouché's or Hurwitz's theorem, and
 the count of zeros is the kind of result proved by Bohr and Landau. I have
 not checked either against a source. Wikipedia makes the weaker remark that
 under the hypothesis the zeta function has no zeros in the strip and so
@@ -231,7 +231,7 @@ make up a positive share of all heights.
 
 One direction is short. If the hypothesis is true, the zeta function has no
 zero in the strip, so it is itself an allowed target in Voronin's theorem.
-(**recalled** reasoning; the other direction uses known bounds on how many
+(**recollected** reasoning; the other direction uses known bounds on how many
 zeros can lie to the right of 1/2.)
 
 So here is the connection in one sentence. **By Bagchi's theorem, the

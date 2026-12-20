@@ -14,7 +14,7 @@ noise. **Weight decay** pulls the weights back a little at every step.
 **Early stopping** ends training before the loss reaches zero. **Spare
 parameters** means using a model far bigger than the data needs. They
 look unlike each other. The first two are known to act alike
-(**recalled**: Goodfellow, Bengio and Courville 2016, section 7.8).
+(**recollected**: Goodfellow, Bengio and Courville 2016, section 7.8).
 
 Chapter 10 gives the way to see why. Along a pattern of the labels with
 strength `kernel_strength`, training shrinks the error by a fixed factor
@@ -256,7 +256,7 @@ step count for the whole model is a compromise between the patterns.
 
 | Rule | What it needs | What it guarantees |
 |---|---|---|
-| Stop when the training residual falls to the noise level (the discrepancy principle; **recalled**, Morozov 1966) | the noise level | pattern by pattern: half the best number of steps, and at most twice the best error (**proved**, `residual_at_the_noise_level_is_half_way_to_the_best_stop`, `stopping_when_the_residual_reaches_the_noise_level_costs_at_most_twice_the_best`) |
+| Stop when the training residual falls to the noise level (the discrepancy principle; **recollected**, Morozov 1966) | the noise level | pattern by pattern: half the best number of steps, and at most twice the best error (**proved**, `residual_at_the_noise_level_is_half_way_to_the_best_stop`, `stopping_when_the_residual_reaches_the_noise_level_costs_at_most_twice_the_best`) |
 | Stop at the step with the smallest error on held-out data | data set aside | a true error within twice the estimate's error of the best step (**proved**, `step_chosen_on_held_out_data_is_within_twice_the_estimate_error_of_the_best_step`) |
 | One step count in a window | that the strong patterns carry the signal | the signal not yet learned, plus the noise of the strong patterns, plus a small leak from the weak ones (**proved**, `one_step_count_for_all_patterns_costs_at_most_unlearned_signal_plus_noise_let_in`) |
 | Stop when the gradient is small | a floor on the kernel | the weights are close to the fully trained ones (**proved**, `small_gradient_means_close_to_the_fully_trained_weights`). This says training has finished. It does not say the finished model is the one to want. |

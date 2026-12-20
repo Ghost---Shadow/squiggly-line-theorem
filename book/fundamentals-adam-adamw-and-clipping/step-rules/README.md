@@ -5,7 +5,7 @@
 Notes from 12 Nov 2026. Written before the proofs, then updated once they were
 done. Each statement is marked **proved** (in
 [`book/fundamentals-adam-adamw-and-clipping/adam-and-clipping/StepRules.lean`](../adam-and-clipping/StepRules.lean) unless another file is named),
-**argued**, **recalled**, or **open**.
+**argued**, **recollected**, or **open**.
 
 ## The idea
 
@@ -16,7 +16,7 @@ else. This note takes four common rules and says what each does to travel.
 ## Adam
 
 Adam divides each coordinate of the gradient by a running estimate of that
-coordinate's size (**recalled**: Kingma and Ba 2015). Take the simplest case,
+coordinate's size (**recollected**: Kingma and Ba 2015). Take the simplest case,
 with no memory of earlier steps. The estimate is then the size of the
 present gradient, and:
 
@@ -74,13 +74,13 @@ loss alone, then shrink the weight.
 In the terms of `book/fundamentals-weight-decay-and-early-stopping/weight-decay-and-early-stopping/README.md`, weight decay is
 a floor on travel: directions weaker than the floor are not learned. Inside
 Adam that floor has no fixed height. Only the outside form keeps it. That is
-the reason AdamW replaced Adam with a penalty (**recalled**: Loshchilov and
+the reason AdamW replaced Adam with a penalty (**recollected**: Loshchilov and
 Hutter 2019 [@loshchilov2019decoupled]).
 
 ## Gradient clipping
 
 Clipping shortens any gradient longer than a limit `c` to length `c`, and
-leaves the rest alone (**recalled**: Pascanu, Mikolov and Bengio 2013;
+leaves the rest alone (**recollected**: Pascanu, Mikolov and Bengio 2013;
 **proved**: `clipped_gradient_is_at_most_the_limit`, `gradient_within_the_limit_is_left_alone` [@pascanu2013difficulty]).
 
 It is a cap on travel. After `t` steps of size `η` the weights have moved at
@@ -93,9 +93,9 @@ which is where the slope product of
 ## Training inside a subspace
 
 Low-rank adaptation trains a small number of new directions and freezes the
-rest (**recalled**: Hu et al. 2021). Earlier work found that many tasks can
+rest (**recollected**: Hu et al. 2021). Earlier work found that many tasks can
 be fitted inside a random subspace of far fewer dimensions than the model
-has (**recalled**: Li et al. 2018).
+has (**recollected**: Li et al. 2018).
 
 Confining the weights to a subspace never shortens the trip. If a fit exists
 inside the subspace, it is at least as far from the start as the nearest fit
@@ -109,7 +109,7 @@ what "the update has low rank" means (**argued**).
 
 ## Rounding the weights
 
-Quantisation stores each weight in a few bits (**recalled**: Courbariaux,
+Quantisation stores each weight in a few bits (**recollected**: Courbariaux,
 Bengio and David 2015, and much since). That moves the weights by a rounding
 error `δ`.
 

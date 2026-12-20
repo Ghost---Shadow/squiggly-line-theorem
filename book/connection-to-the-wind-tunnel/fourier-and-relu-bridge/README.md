@@ -4,7 +4,7 @@
 
 Notes from 11 Nov 2026. Written before the proofs, then updated once they were
 done. Each statement is marked **proved** (in the Lean files of the page), **checked** (by a
-calculation here), or **recalled** (from the literature).
+calculation here), or **recollected** (from the literature).
 
 ## The short answer
 
@@ -112,13 +112,13 @@ squeezes others, so distances in parameter space do not match.
 So the two models are equal in what they can draw and far apart in how hard it
 is to get there. For a raw ReLU model the exchange rate depends strongly on
 direction. Smooth targets are cheap. Sharp, wiggly ones are expensive. This is
-the known "spectral bias" of ReLU networks (**recalled**).
+the known "spectral bias" of ReLU networks (**recollected**).
 
 There is a second difference. The Fourier model is exactly linear in its
 parameters. A ReLU network is linear only in its last layer. Moving an earlier
 weight moves a kink, which is not a linear change. The skeleton above holds
 exactly for last-layer training, and approximately for a very wide network
-(**recalled**: the lazy-training results).
+(**recollected**: the lazy-training results).
 
 ## What was to prove (all three now proved)
 

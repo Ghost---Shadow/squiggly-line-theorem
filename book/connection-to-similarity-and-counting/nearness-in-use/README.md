@@ -3,7 +3,7 @@
 **Proofs:** [`Averaging.lean`](../../connection-to-transformers/test-time-compute/Averaging.lean), [`Neighbours.lean`](../neighbours/Neighbours.lean).
 
 Notes from 14 Nov 2026. Each statement is marked **proved**, **argued**,
-**recalled** or **open**.
+**recollected** or **open**.
 
 ## The idea
 
@@ -55,5 +55,5 @@ softmax over distance, so its temperature is a width, as in
 - **That k-means stops.** Only that its cost never rises.
 - **What the contrastive loss does to the lift as it trains.** **open**
 - **Nearest neighbours with noisy labels**, where the classical result
-  compares its error with the best possible (**recalled**: Cover and Hart
+  compares its error with the best possible (**recollected**: Cover and Hart
   1967).

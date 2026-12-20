@@ -15,7 +15,7 @@ Two fields that BibTeX ignores record how far an entry has been checked:
                                         paper was read in the paper itself
     x-claim            = {...}          that claim, in one line
 
-An entry without `x-claim-checked` is still "recalled" wherever it is cited.
+An entry without `x-claim-checked` is still "recollected" wherever it is cited.
 """
 import re
 import sys
@@ -114,7 +114,7 @@ def format_entry(entry_type, key, fields):
     if "x-claim-checked" in fields:
         status += f" What this repository says about it was read in the paper on {fields['x-claim-checked']}."
     else:
-        status += " What this repository says about it is **recalled**, not yet read in the paper."
+        status += " What this repository says about it is **recollected**, not yet read in the paper."
     lines.append(status)
     if "x-claim" in fields:
         lines.append("")
@@ -139,10 +139,10 @@ def make_page():
         "A reference is checked at two levels. The first is that the paper exists and",
         "its authors, title and year are right. The second is that what this",
         "repository says the paper shows was read in the paper itself. Until the",
-        "second is done, the claim is marked **recalled** where it is made.",
+        "second is done, the claim is marked **recollected** where it is made.",
         "",
         f"There are {len(entries)} entries. Chapters that cite a paper not yet listed here",
-        "name it in the text, marked **recalled**.",
+        "name it in the text, marked **recollected**.",
         "",
     ]
     for entry_type, key, fields in entries:

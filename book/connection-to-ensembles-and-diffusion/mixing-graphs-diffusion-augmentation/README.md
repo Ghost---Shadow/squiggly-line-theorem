@@ -3,7 +3,7 @@
 **Proofs:** [`Averaging.lean`](../../connection-to-transformers/test-time-compute/Averaging.lean), [`Mixing.lean`](../mixing/Mixing.lean), [`OnAverage.lean`](../mixing/OnAverage.lean).
 
 Notes from 14 Nov 2026. Each statement is marked **proved**, **argued**,
-**recalled** or **open**.
+**recollected** or **open**.
 
 ## The idea
 

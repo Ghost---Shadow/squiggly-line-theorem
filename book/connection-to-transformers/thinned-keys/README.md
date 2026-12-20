@@ -19,7 +19,7 @@ what is not shown.
 surface), chapter 36 (the softmax average) and chapter 59 (a repeated token).
 
 **Markers.** Each claim is marked **proved** (in Lean), **measured** (in the notebook),
-**recalled** (from the literature, not checked here) or **open**.
+**recollected** (from the literature, not checked here) or **open**.
 
 ## 1. The idea
 
@@ -35,10 +35,10 @@ With sinusoidal position features the rows of `Q` and `K` are sums of waves in t
 position. Nothing forces the position to be a whole number. So the keys can sit at
 fewer positions than there are tokens.
 
-Attention over a continuous domain is an established idea (**recalled**: Martins and
+Attention over a continuous domain is an established idea (**recollected**: Martins and
 others, "Sparse and Continuous Attention Mechanisms", 2020 [@martins2020sparse]; its
 title, authors and venue were checked, its content was read in summary only). Merging
-tokens to shorten a context is too (**recalled**: [@bolya2023tome]). What this page adds is
+tokens to shorten a context is too (**recollected**: [@bolya2023tome]). What this page adds is
 what the squiggly line's tools say about the price.
 
 ## 2. Setting and notation
@@ -308,12 +308,12 @@ buys length at the cost of resolution.
 
 - **Content.** Every statement here is for a score that reads positions only. With content
   in the score, the keys of a bucket have different scores and Theorem 1 does not apply;
-  merging is then an approximation (**recalled**: token merging), with no bound here.
+  merging is then an approximation (**recollected**: token merging), with no bound here.
 - **`V` as a continuous function.** The values are averaged in buckets, which is a
   staircase, not a sum of waves. Fitting `V` with waves is not done.
 - **A query between tokens.** `Q(i)` is defined for any real `i`; nothing here uses it.
 - **A fully continuous attention,** with an integral over `j` in place of the sum
-  (**recalled**: Martins and others).
+  (**recollected**: Martins and others).
 - **Training.** Whether a head trained with thinned keys learns as well is not tested.
 - **Why the bound is so loose.** The measured change was a hundred to ten thousand times
   below it. The bound takes every key to move the far way and every score to change the

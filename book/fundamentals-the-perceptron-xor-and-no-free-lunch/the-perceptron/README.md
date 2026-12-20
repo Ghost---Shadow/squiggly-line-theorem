@@ -14,7 +14,7 @@ data to that boundary is called the **margin**.
 
 Three old results are statements about this distance. The
 **perceptron**, the oldest learning rule, adds each example it gets
-wrong to its weights, with the sign of its label (**recalled**:
+wrong to its weights, with the sign of its label (**recollected**:
 Rosenblatt 1958). **XOR** is the puzzle that no flat boundary splits
 four points. **No free lunch** says that with no assumption about the
 labels, no learner beats a coin on unseen inputs.
@@ -217,8 +217,8 @@ jupyter nbconvert --to notebook --execute --inplace book/fundamentals-the-percep
   `NetworkSlope.lean`.
 - **How large the margin of real data is** after a network's lift. This
   is **open**.
-- **A bound on test error from the margin.** Known (**recalled**:
-  Vapnik), not in Lean. The mistake bound is Novikoff 1962 (**recalled**).
+- **A bound on test error from the margin.** Known (**recollected**:
+  Vapnik), not in Lean. The mistake bound is Novikoff 1962 (**recollected**).
 
 ## Check yourself
 

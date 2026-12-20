@@ -4,7 +4,7 @@
 
 Written on 18 Dec 2026, for the author's ask in the [proposal of 15 Dec 2026](../../proposals/proposal-20261215.md):
 "See which ones compile without the 3 fundamental lean axioms." Each statement below is marked
-**measured** (Lean was asked and printed it), **proved** (in Lean), **recalled** (a known fact, not checked here)
+**measured** (Lean was asked and printed it), **proved** (in Lean), **recollected** (a known fact, not checked here)
 or **argued** (a reason in words).
 
 > Of 1005 theorems, 17 use no axiom at all. The other 988 are not careless: 981 of them cannot do
@@ -14,7 +14,7 @@ or **argued** (a reason in words).
 ## The three axioms
 
 Lean's logic can prove a lot with no axiom. Mathlib adds three, and almost all of mathematics as it is
-usually done uses them (**recalled**):
+usually done uses them (**recollected**):
 
 | Axiom | In plain words | What it is mostly used for |
 |---|---|---|
@@ -59,7 +59,7 @@ Where they come in, **measured** with `#print axioms`:
 | `Real` (the type of real numbers itself) | all three |
 
 A real number in Mathlib is a set of sequences of fractions that come to the same place: a quotient, and
-its order and its division are decided by cases that no program can decide (**recalled**). The surprise
+its order and its division are decided by cases that no program can decide (**recollected**). The surprise
 is the fractions. They could be done with no axiom, but Mathlib's proofs about them do not bother.
 
 So "no axiom" is only possible for the theorems that never mention a real number: the ones about stacks of
@@ -100,7 +100,7 @@ two about a loop with a step counter were not attempted. Of the other three, two
 - **`flipping_twice_gives_the_labelling_back`** says that two labellings are equal. A labelling is a
   function, and in Lean two functions that agree at every input are equal only by `funext`, which needs
   `Quot.sound`. The statement names no axiom, and still no proof without one is known to exist
-  (**argued**; that function equality cannot be had for free is **recalled**). The proof now uses
+  (**argued**; that function equality cannot be had for free is **recollected**). The proof now uses
   `Quot.sound` and nothing else; before, it used all three.
 - **`summary_loses_nothing_when_the_answer_depends_only_on_what_it_keeps`** has to *make* a function
   that reads the answer off a summary. For each summary it must find some context with that summary,

@@ -17,7 +17,7 @@ The hypothesis of Shamir, Melamed and BenShmuel (2021) is that a trained
 classifier draws its boundary along the sheet, and dips a little to one
 side or the other, in shallow **dimples**, to put each training example on
 the right side. An adversarial example is then a small step straight off
-the sheet, across a dimple (**recalled**: Shamir, Melamed and BenShmuel
+the sheet, across a dimple (**recollected**: Shamir, Melamed and BenShmuel
 2021 [@shamir2021dimpled]).
 
 This chapter proves the part of that picture which fits the squiggly

@@ -19,7 +19,7 @@ and the section "What is not shown" says so first.
 Each statement is marked. **Proved**: checked by Lean in the files named above.
 **Argued**: written out in plain English in a note, not in Lean. **Measured**:
 the notebook's output only. **Open**: neither proved nor refuted here.
-**Recalled**: the name of a method or paper, not proved here; the source check
+**Recollected**: the name of a method or paper, not proved here; the source check
 of 2 Dec 2026 says which part of each paper it read.
 
 ## The idea
@@ -44,10 +44,10 @@ average than a single copy would. How much more?
 these habits called it "saying it again".)
 
 Three other habits are named in this chapter, and none of them is proved.
-**Repeating the whole prompt** (**recalled**: Leviathan, Kalman and Matias
+**Repeating the whole prompt** (**recollected**: Leviathan, Kalman and Matias
 2025, arXiv:2512.14982, "Prompt Repetition Improves Non-Reasoning LLMs" [@leviathan2025repetition]) is not
 the statement above, and the paper gives a different reason. **Putting the
-question where the model will find it** (**recalled**: Liu and others 2024,
+question where the model will find it** (**recollected**: Liu and others 2024,
 "Lost in the Middle", arXiv:2307.03172 [@liu2024lost]) was measured on task accuracy, not on
 attention. **Working in steps**, that is chain of thought and scratchpads, has
 no Lean statement either. The last three sections come back to each.
@@ -235,7 +235,7 @@ copies as one token with `log copy_count` added to its score, so the effect
 grows slowly, as the example and the graph show. It also says why merging
 stored copies into one is safe: one token with the summed weight does the same
 work (chapter 56). The same `log` appears in the "proportional attention" of
-token merging for vision models (**recalled**: Bolya and others 2023,
+token merging for vision models (**recollected**: Bolya and others 2023,
 arXiv:2210.09461 [@bolya2023tome]; the source check read its full text): a token that stands for
 a number of merged ones has the logarithm of that number added to its logit.
 That is a reading of the same identity and is **argued**, not proved here.
@@ -289,7 +289,7 @@ that is kept as stored, and `--allow-errors` lets the later cells run.
 ## What is not shown
 
 - **Repeating the whole prompt is a different setting, and it is not shown.**
-  The published prompt repetition (**recalled**: Leviathan, Kalman and Matias
+  The published prompt repetition (**recollected**: Leviathan, Kalman and Matias
   2025, arXiv:2512.14982; the source check read the full text [@leviathan2025repetition]) repeats the
   whole input prompt, not one token, and gives another reason: a causal model
   cannot let early tokens read later ones, and a second copy lets every prompt
@@ -309,7 +309,7 @@ that is kept as stored, and `--allow-errors` lets the later cells run.
   different query would give a different one. Nothing is said about many layers
   or many heads. **Open.**
 - **Putting the question last, and the middle of a context.** There is no Lean
-  statement. Liu and others 2024 (**recalled**: "Lost in the Middle",
+  statement. Liu and others 2024 (**recollected**: "Lost in the Middle",
   arXiv:2307.03172; the source check read the full text [@liu2024lost]) measured **task
   accuracy**: it is highest when the relevant passage is at the start or the end
   of the input and falls when it is in the middle. They did **not** measure
@@ -327,7 +327,7 @@ that is kept as stored, and `--allow-errors` lets the later cells run.
   with one hidden layer needs one unit for each bit less one,
   `shallow_network_needs_one_unit_per_bit_less_one`. Those are statements about
   networks of different depth, not about a model that reads back what it has
-  written, and nothing in the Lean connects them. The papers are **recalled**,
+  written, and nothing in the Lean connects them. The papers are **recollected**,
   and the source check read only their abstract pages: chain of thought
   (Wei and others 2022, arXiv:2201.11903) and scratchpads (Nye and others 2021,
   arXiv:2112.00114) are measurements, and Li and others 2024

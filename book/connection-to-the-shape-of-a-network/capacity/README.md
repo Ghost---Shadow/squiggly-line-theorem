@@ -5,14 +5,14 @@
 Notes from 12 Nov 2026. Written before the proofs, then updated once they were
 done. Each statement is marked **proved** (in
 [`book/connection-to-the-shape-of-a-network/kernel-trick/Capacity.lean`](../kernel-trick/Capacity.lean) unless another file is named),
-**recalled**, or **open**.
+**recollected**, or **open**.
 
 ## The idea
 
 How much can a network store? The question is old. A single neuron with `N`
 inputs can store about `2N` random yes-or-no answers
-(**recalled**: Cover 1965; Gardner 1988). Big modern networks can memorise
-their whole training set, even with random labels (**recalled**: Zhang et al.
+(**recollected**: Cover 1965; Gardner 1988). Big modern networks can memorise
+their whole training set, even with random labels (**recollected**: Zhang et al.
 2017 [@zhang2017rethinking]). The rough rule is that capacity goes with the number of parameters.
 
 "Store" here means the hard case: labels with no pattern, so there is nothing
@@ -83,7 +83,7 @@ Notes from 14 Nov 2026. Proofs in
 - **The penalty of a variational autoencoder.** The encoder gives each
   input a code drawn from a bell curve with a centre and a width. The
   penalty on that code has the closed form
-  `(centre² + width² - 1 - log(width²)) / 2` (**recalled**: Kingma and
+  `(centre² + width² - 1 - log(width²)) / 2` (**recollected**: Kingma and
   Welling 2014; the closed form is taken as the definition here). It is at
   least half the squared distance of the centre from the origin
   (**proved**: `code_penalty_charges_for_travel`), so it is never negative
@@ -118,7 +118,7 @@ point and has only `2L` neurons to set.
 - **Networks that are not linear in their weights, with exact real weights.**
   The first count is for models linear in their weights and the second needs
   weights of finite precision. For ReLU networks with real weights the known
-  bounds are of the order of weights times layers (**recalled**: Bartlett et
+  bounds are of the order of weights times layers (**recollected**: Bartlett et
   al. 2019 [@bartlett2019nearly]). **open** here.
 - **Random labels are the worst case.** Capacity for labels with structure is
   a different and harder question. **open**

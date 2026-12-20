@@ -4,7 +4,7 @@ A squeezed rubber disc: a wave plate whose setting is a squeeze.
 `book/connection-to-exotic-hardware-light-and-rubber/rubber-disc-plate/README.md` has the plain English of every proof
 here. A relaxed disc of clear rubber does nothing to light. Squeezed, it
 delays the light that vibrates across the squeeze against the light that
-vibrates along it (**recalled** physics: photoelasticity). So a squeezed disc
+vibrates along it (**recollected** physics: photoelasticity). So a squeezed disc
 is a wave plate: its axis is the direction of the squeeze, and its delay grows
 with the force.
 

@@ -272,7 +272,7 @@ staying away from the peak, one from above and one from below.
 [`book/rules-of-thumb/`](book/rules-of-thumb/the-checklist/README.md) collects the rules from every page
 of the book as a checklist: 93 rules, general ones for any network followed by the rules of each
 kind of model (attention, convolution, recurrent and state models, generative models, looped models), each with what practitioners say, what
-the model of the book says (labelled proved, measured, argued or recalled) and the page to
+the model of the book says (labelled proved, measured, argued or recollected) and the page to
 read. [Its formulas](book/rules-of-thumb/formulas/README.md) compute one setting from others, and
 [a page with sliders](book/rules-of-thumb/widget/index.html) lets you play with them. The
 book is work in progress, so the rules will change.
@@ -667,7 +667,7 @@ More width needs more beams.
 
 **What already exists.** Optical neural networks are not new. Layers have been
 built from printed diffracting plates and from meshes of interferometers
-(recalled: Lin et al. 2018; Shen et al. 2017). What this adds is the reading
+(recollected: Lin et al. 2018; Shen et al. 2017). What this adds is the reading
 of a weight as the angle of a plate, with the loss worked out. I have not
 checked whether that reading is in the literature.
 

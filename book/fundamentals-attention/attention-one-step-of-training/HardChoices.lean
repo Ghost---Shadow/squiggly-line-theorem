@@ -162,10 +162,10 @@ theorem hopfield_recall_equals_ideal_denoiser
     (keys_are_unit : ∀ i, ‖keys i‖ = 1)
     {temperature : ℝ}
     (temperature_nonneg : 0 ≤ temperature) :
-    let recalled :=
+    let recollected :=
       ATTEND (fun i => inner ℝ query (keys i) / temperature) keys
     let denoised := DENOISE_IDEALLY (√temperature) keys query
-    recalled = denoised := by
+    recollected = denoised := by
   unfold_named_pieces
   -- Cosine scores and squared-distance scores give the same shares.
   have same_shares :
@@ -189,10 +189,10 @@ theorem hopfield_recall_equals_ideal_denoiser_for_any_state
     (keys_have_same_length : ∀ i, ‖keys i‖ = key_length)
     {temperature : ℝ}
     (temperature_nonneg : 0 ≤ temperature) :
-    let recalled :=
+    let recollected :=
       ATTEND (fun i => inner ℝ query (keys i) / temperature) keys
     let denoised := DENOISE_IDEALLY (√temperature) keys query
-    recalled = denoised := by
+    recollected = denoised := by
   unfold_named_pieces
   -- Overlap scores and squared-distance scores give the same shares.
   have same_shares :

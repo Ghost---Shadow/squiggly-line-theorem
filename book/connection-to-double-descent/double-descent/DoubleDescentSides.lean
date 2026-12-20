@@ -240,7 +240,7 @@ end AtTheTrainingInputs
 The features are independent standard Gaussian numbers, the label is a weighted
 sum of all of them plus noise, and the model fits the first `feature_count` of
 them by least squares on `point_count` points. The signal on the features left
-out is the **unexplained** energy. A classical formula (recalled: the mean of an
+out is the **unexplained** energy. A classical formula (recollected: the mean of an
 inverse Wishart matrix; Belkin, Hsu and Xu 2019 use it for double descent)
 gives the expected squared error at a fresh point, including that point's own
 noise. It is taken here as the definition of the model's risk; the notebook

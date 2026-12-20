@@ -10,7 +10,7 @@ note [`skip-and-norm.md`](../skip-and-norm/README.md).
 
 Two tricks made very deep networks trainable: **skip connections**, where
 a layer's input is added to its output, and **normalisation**, where a
-layer's output is rescaled to a standard size (**recalled**: He et al.
+layer's output is rescaled to a standard size (**recollected**: He et al.
 2016; Ioffe and Szegedy 2015; Ba, Kiros and Hinton 2016 [@ioffe2015batch; @ba2016layer; @he2016deep]). Nearly every
 large network uses both. Chapter 14 said what a skip does to slope. This
 chapter shows it twice: first in the polarizer picture of chapter 12,

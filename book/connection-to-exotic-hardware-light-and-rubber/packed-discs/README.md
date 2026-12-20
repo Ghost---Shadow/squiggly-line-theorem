@@ -24,7 +24,7 @@ is a wave plate with an axis (the direction of the squeeze) and a delay (how
 hard).
 
 **Markers.** Each claim is marked **proved** (in Lean), **measured** (in the
-notebook), **recalled** (from the literature, not checked here) or **open**.
+notebook), **recollected** (from the literature, not checked here) or **open**.
 
 ## 1. The idea
 
@@ -45,7 +45,7 @@ of reach whatever the walls do.
 - **Disc.** All discs have the same size. A disc touches its neighbours and
   perhaps a wall. Each touching point is a **contact**.
 - **Push.** `push[c]` is the force at contact `c`, positive when it presses.
-  **Recalled:** a smooth (frictionless) contact pushes along the line between
+  **Recollected:** a smooth (frictionless) contact pushes along the line between
   the two centres.
 - **Direction.** `direction[c]` is the angle of contact `c` seen from the
   centre of the disc, from the row direction.
@@ -54,14 +54,14 @@ of reach whatever the walls do.
       squeeze_rows     = sum(push[c] * cos(2 * direction[c]))
       squeeze_diagonal = sum(push[c] * sin(2 * direction[c]))
 
-  **Recalled:** the average stress in a disc is the sum over its contacts of
+  **Recollected:** the average stress in a disc is the sum over its contacts of
   `push × direction ⊗ direction`, divided by the area (the Love-Weber formula
   of granular mechanics). The two numbers above are the part of that stress
   that is not the same in all directions. The angle is doubled because a push
   from the left and a push from the right squeeze the disc the same way.
 - **Axis and delay.** The axis of the disc is half the angle of the point
   `(squeeze_rows, squeeze_diagonal)`, and the delay is `gain` times its
-  length. **Recalled:** the delay is in proportion to the difference of the
+  length. **Recollected:** the delay is in proportion to the difference of the
   two principal stresses (the stress-optic law). `gain` is not known for a
   real rubber.
 - **Assumed.** One disc is one uniform wave plate, as on the page for one
@@ -168,7 +168,7 @@ three waves a third of a turn apart add to zero.
 
 So even pressure shows nothing between crossed polarizers. Only the uneven
 part of the pushes is seen. This is why a photograph of pressed discs shows
-the chains and not the pressure (**recalled**: Majmudar and Behringer 2005).
+the chains and not the pressure (**recollected**: Majmudar and Behringer 2005).
 
 ## 6. What the walls of a square packing can and cannot set
 
@@ -287,7 +287,7 @@ two it is *plate, gap, plate, gap*.
 The second plate works because it meets light that has already spread, and the second
 gap turns its phases into a choice of where the light lands. In the standard words this
 is a Mach-Zehnder interferometer, and stacks of phase plates with gaps are how
-multi-plane light converters are built (**recalled**, no source checked here).
+multi-plane light converters are built (**recollected**, no source checked here).
 
 **What this does not show.** It is the mechanism, not the accuracy. One plate is not
 powerless on a digit: a digit lights many pixels, and their light interferes after the
@@ -429,13 +429,13 @@ rest on **one seed** each.
   How a push spreads there is solved with numbers, not by hand.
 - **Friction, discs of several sizes, contacts that open.** Not in the model.
   Real force chains in a disordered packing are known to be uneven
-  (**recalled**: Majmudar and Behringer 2005).
+  (**recollected**: Majmudar and Behringer 2005).
 - **A real rubber.** `gain` is not known, and a real disc is not one uniform
   wave plate: the delay is largest where the force enters.
 - **A disc pressed until it glows.** "A disc cannot add light to its pixel"
   (`one_disc_only_dims_its_pixel`) is about a passive disc, one that only delays light.
   Press a disc hard enough to glow red hot and it gives off light of its own, which the
-  model does not have (the author's remark, 8 Dec 2026). **Recalled, not checked:** that
+  model does not have (the author's remark, 8 Dec 2026). **Recollected, not checked:** that
   glow is not polarized and does not interfere with the digit's light, so it would add an
   even background and wash out the ten windows; and rubber softens and breaks down long
   before it glows, so the plate would stop being this plate first. It is the same

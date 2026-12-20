@@ -10,7 +10,7 @@ experiment is section 5 of [`../../book/connection-to-double-descent/double-desc
 The author's ask (18 Dec 2026): for "Other labelled points: harm", see if anything can be
 formalized in Lean and proved which gives insight.
 
-Each item is a **prediction** (it can fail), a **check of a derived formula** or of a **recalled
+Each item is a **prediction** (it can fail), a **check of a derived formula** or of a **recollected
 identity** (it fails if the formula is wrong for these models), or **by construction** (it cannot
 fail and is not evidence). A failed item is reported as failed and is not edited. No number of this
 file was computed by a program.
@@ -24,7 +24,7 @@ file was computed by a program.
   was missing (**proved**). Harm reads the move, not the label.
 - For a fit that is linear in the labels, `move = weight × surprise`: the sample's weight at each
   held-out point, times its surprise, which is its label minus what the model fitted without it
-  predicts at its input (**recalled**: the leave-one-out identity for least squares and for the
+  predicts at its input (**recollected**: the leave-one-out identity for least squares and for the
   fit of smallest weights). Then harm is a parabola in the surprise, and the sample helps exactly
   when its surprise is between zero and twice the best surprise, `asked / reach`, with
   `reach = sum of weight²` and `asked = sum of weight × missing` (**proved**).
@@ -65,7 +65,7 @@ file was computed by a program.
   from two refits equals `sum(move²) − 2 sum(move × missing)` with `move` and `missing` taken from
   the same two refits, within `1e-9`
   (`harm_is_the_squared_move_minus_twice_its_overlap_with_what_was_missing`).
-- **R2 (check of a recalled identity).** For 20 data sets and every sample `i`: the prediction at
+- **R2 (check of a recollected identity).** For 20 data sets and every sample `i`: the prediction at
   the held-out points of the model fitted **with** sample `i`, minus that of the model fitted
   **without** it, equals `weight × surprise`, where `weight` is column `i` of
   `features(held) @ pinv(features(train))` and `surprise = y_i − (the without-model's prediction

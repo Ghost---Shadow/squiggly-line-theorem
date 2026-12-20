@@ -5,7 +5,7 @@
 Notes from 12 Nov 2026. Written before the proofs, then updated once they were
 done. Each statement is marked **proved** (in
 [`book/fundamentals-batches-small-steps-and-budgets/batches-steps-and-budgets/ComputeBudget.lean`](../batches-steps-and-budgets/ComputeBudget.lean) unless another file is named),
-**recalled**, or **open**.
+**recollected**, or **open**.
 
 ## The idea
 
@@ -13,7 +13,7 @@ You have a fixed amount of compute. You can spend it on a bigger model or on
 more training data. Which?
 
 A study of large language models fitted their loss to a simple form and read
-the answer off it (**recalled**: Hoffmann et al. 2022 [@hoffmann2022chinchilla], known as the Chinchilla
+the answer off it (**recollected**: Hoffmann et al. 2022 [@hoffmann2022chinchilla], known as the Chinchilla
 paper):
 
 ```
@@ -76,7 +76,7 @@ This rule and the rule of thumb for double descent look as if they disagree.
 - **Fixed compute, data to spare.** You can always get more data, and each
   example is seen about once. Then balance: grow the model and the data
   together. For language models the measured balance was about twenty tokens
-  for each parameter (**recalled**), which is far fewer parameters than
+  for each parameter (**recollected**), which is far fewer parameters than
   data.
 
 They do not disagree. Both stay away from the peak, one from above and one
@@ -98,7 +98,7 @@ A / B` it wants more parameters for each piece of data.
   derived at all. **open**
 - **The powers.** About 0.34 and 0.28 are measured. With unequal powers the
   best split balances the two terms in proportion to their powers
-  (**recalled**), and that is not proved here.
+  (**recollected**), and that is not proved here.
 - **Compute as parameters times data.** That is a fair count for one pass
   over the data with a model of fixed shape. It is an assumption.
 

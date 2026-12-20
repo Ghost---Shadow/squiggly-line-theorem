@@ -4,7 +4,7 @@
 (watched 2 Dec 2026). The notes
 below are a summary in my own words. The transcript is kept locally in
 `book/connection-to-exotic-hardware-light-and-rubber/polarizers/data/sources/` (ignored by git), not in the repository.
-Every physical statement here is **recalled** from the video or from textbook
+Every physical statement here is **recollected** from the video or from textbook
 optics and is not checked against a paper.
 
 ## What the video shows

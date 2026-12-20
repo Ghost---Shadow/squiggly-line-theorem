@@ -23,7 +23,7 @@ early stopping), 43 (bias and variance) and 44 (benign overfitting). Section 6 a
 chapter 50 (the egg carton).
 
 **Markers.** Each statement is marked. **Proved**: checked by Lean in the files above.
-**Measured**: a number from a notebook. **Recalled**: from the literature, not checked
+**Measured**: a number from a notebook. **Recollected**: from the literature, not checked
 here. **Argued**: a reason in words. **Open**: not known.
 
 ## 1. The curve
@@ -44,7 +44,7 @@ and its parameters say how much of each wave to use.
 ![Test error and travel against the number of parameters. Both peak where the model has as many parameters as training points.](../../connection-to-the-wind-tunnel/relu-tent-families/double_descent.png)
 
 The error falls, rises to a peak where the model has as many parameters as points, and
-falls again. That is **double descent** (**recalled**: Belkin and others, 2019; Nakkiran
+falls again. That is **double descent** (**recollected**: Belkin and others, 2019; Nakkiran
 and others, 2020 [@belkin2019reconciling; @nakkiran2020double]). The **travel**, how far the weights move from the start to the fit,
 peaks in the same place.
 
@@ -260,7 +260,7 @@ needle at each point and predict zero elsewhere, and waves scaled by `1/k` find 
 explains is above the noise per point left
 (`next_feature_helps_exactly_when_its_energy_is_above_the_noise_per_point_left`,
 **proved** in the Gaussian-features model, whose risk formula `GET_GAUSSIAN_FEATURES_RISK`
-is **recalled** and taken as a definition). In that model:
+is **recollected** and taken as a definition). In that model:
 
 - If the unexplained part of the target falls like `1 / p^b` in the number of features,
   the best model has about `b / (b + 1)` of the points as features
@@ -287,7 +287,7 @@ below the peak, as for one input.
 
 ![Bars: the right side of the peak wins in 26.5% of draws with one input and 86.5% with two; beside them the median test errors of the best left model and the right model.](sides-egg-carton-which-side.png)
 
-**The right side in the same model** (**proved** from a second recalled formula, Belkin,
+**The right side in the same model** (**proved** from a second recollected formula, Belkin,
 Hsu and Xu, 2020; it held in a simulation of 4000 draws, see
 [the two sides of the peak](../double-descent-sides/README.md), Section 8). A target that
 fits in half the points is best learned on the left whenever the signal is above the noise
@@ -343,7 +343,7 @@ chapter 44.
 - Theorem 1 is about the weakest strength, and the travel bound that follows. That the
   test error peaks at the wall is **measured**, and **proved** only through Theorem 2, for
   the part that the noise adds.
-- The two risk formulas of the Gaussian-features model are **recalled** and taken as
+- The two risk formulas of the Gaussian-features model are **recollected** and taken as
   definitions. Both held in simulation; neither is proved in the repository.
 - Waves at random inputs are not Gaussian features: the best left model is at a third, not
   half, and why is **open**.

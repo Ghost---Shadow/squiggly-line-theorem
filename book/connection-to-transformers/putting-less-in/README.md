@@ -19,13 +19,13 @@ small. The section "What is not shown" is part of the result.
 Each statement is marked. **Proved**: checked by Lean in the files named
 above. **Argued**: written out in plain English in a note, not in Lean.
 **Measured**: the notebook's output only. **Open**: neither proved nor
-refuted here. **Recalled**: from memory, or from a source the sources page
+refuted here. **Recollected**: from memory, or from a source the sources page
 checked, and not proved here.
 
 ## The idea
 
 **Retrieval** fetches the few passages that match a question and reads only
-those (**recalled**: retrieval-augmented generation, Lewis and others 2020 [@lewis2020rag];
+those (**recollected**: retrieval-augmented generation, Lewis and others 2020 [@lewis2020rag];
 its retriever scores passages with an inner product, keeps the top few, and
 the model then averages over them). Keeping the passages with the largest
 scores is **dropping by score**. Reading a long text through a **summary**
@@ -123,10 +123,10 @@ for that reading, not here.
 **A common misunderstanding.** "So sparse attention moves the output by at
 most the dropped share times the range." Only if the tokens are dropped by
 score. Keeping the tokens with the largest scores before the softmax
-(**recalled**: Zhao and others 2019, the explicit sparse transformer [@zhao2019explicit], which
+(**recollected**: Zhao and others 2019, the explicit sparse transformer [@zhao2019explicit], which
 keeps the largest scores and sets the rest to minus infinity) makes the kept
 weights the renormalised ones above. A sliding window or a fixed stride
-(**recalled**: Child and others 2019, sparse transformers [@child2019sparse]) keeps tokens by
+(**recollected**: Child and others 2019, sparse transformers [@child2019sparse]) keeps tokens by
 position, whatever their score is, and can drop a token with a large share.
 The bound does not cover that. For it, chapter 55 has the reach of the
 pattern.
@@ -251,9 +251,9 @@ text is a different thing, an ensemble, with its own bound
 (`ensemble_error_is_at_most_average_member_error`, chapter 37).
 
 Two names for summaries of long contexts: map-reduce, summarise each piece and
-then the summaries (**recalled**: a pattern in the LangChain documentation,
+then the summaries (**recollected**: a pattern in the LangChain documentation,
 named after Dean and Ghemawat 2004), and compaction, summarising older content
-as the context window fills (**recalled**: a feature of the Anthropic API
+as the context window fills (**recollected**: a feature of the Anthropic API
 documentation). They are products and patterns. This chapter has no theorem
 about them.
 

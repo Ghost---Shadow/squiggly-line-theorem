@@ -21,12 +21,12 @@ says exactly what the change costs.
 Pruning takes weights away. More weights put the fit nearer (chapter 9),
 so fewer weights should put it farther. Yet the **lottery ticket**
 hypothesis says a small network inside a big one can do as well
-(**recalled**: Frankle and Carbin 2019 [@frankle2019lottery]). The proof says when both are
+(**recollected**: Frankle and Carbin 2019 [@frankle2019lottery]). The proof says when both are
 true.
 
 Forgetting is the loss of an old task after training on a new one
-(**recalled**: McCloskey and Cohen 1989; French 1999). The usual
-remedies protect the weights the old task relied on (**recalled**:
+(**recollected**: McCloskey and Cohen 1989; French 1999). The usual
+remedies protect the weights the old task relied on (**recollected**:
 Kirkpatrick et al. 2017 [@kirkpatrick2017overcoming]). The proof says
 that a step on the new task reaches the old task only through one table:
 how alike the model finds the old inputs and the new ones.

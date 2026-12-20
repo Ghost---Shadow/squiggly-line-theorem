@@ -8,10 +8,10 @@ note [`README.md`](../fitting-the-noise-without-paying/README.md).
 ## The idea
 
 Big networks fit their training labels exactly, mistakes and all, and
-still do well on new data (**recalled**: Zhang et al. 2017 [@zhang2017rethinking]). The old
+still do well on new data (**recollected**: Zhang et al. 2017 [@zhang2017rethinking]). The old
 advice said a model that fits the noise must do badly. For some linear
 models it is now proved that it need not: the fit can swallow the noise
-harmlessly (**recalled**: Bartlett, Long, Lugosi and Tsigler 2020 [@bartlett2020benign]).
+harmlessly (**recollected**: Bartlett, Long, Lugosi and Tsigler 2020 [@bartlett2020benign]).
 
 How can a model fit noise and not be hurt by it? The kernel picture gives
 a short answer. Split what is left to fit into two parts. The **signal**
@@ -166,7 +166,7 @@ fact as a floor under every strength. The floor is the junk.
 What had to be assumed is stated in plain sight. The cap is useful only
 if the size of the test row does not grow with the junk. That holds when
 a new input's junk features are unrelated to those of the training
-inputs, which is what happens with many random features (**recalled**,
+inputs, which is what happens with many random features (**recollected**,
 not proved here). The bound is written in terms of the size of the test
 row so this assumption is visible.
 

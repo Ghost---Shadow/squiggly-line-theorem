@@ -7,7 +7,7 @@ note [`gan-game.md`](../gan-game/README.md).
 
 ## The idea
 
-A **generative adversarial network** is two players (**recalled**:
+A **generative adversarial network** is two players (**recollected**:
 Goodfellow et al. 2014 [@goodfellow2014generative]). The **maker** turns noise into samples. The
 **critic** scores each sample: high for real, low for made. The critic is
 trained to tell them apart. The maker is trained to fool it.
@@ -139,7 +139,7 @@ critic's scores are pushed up without limit on the real side and down
 without limit on the made side. A critic that goes from very low to very
 high across the gap between them is steep. That its slope really grows as
 it trains is **argued**, not proved. A critic that is too good gives the
-maker nothing to learn from (**recalled**: Arjovsky and Bottou 2017 [@arjovsky2017principled]).
+maker nothing to learn from (**recollected**: Arjovsky and Bottou 2017 [@arjovsky2017principled]).
 
 **The Wasserstein critic.** The remedy holds the critic to slope one.
 Then the gap it reports between a real sample and a made one is at most
@@ -179,14 +179,14 @@ jupyter nbconvert --to notebook --execute --inplace book/connection-to-regularis
 
 - **The whole game.** The best critic is found one input at a time. That
   the maker's loss against the best critic is a distance between the two
-  distributions (the Jensen–Shannon divergence) is **recalled** and not
+  distributions (the Jensen–Shannon divergence) is **recollected** and not
   in Lean.
 - **That the slope really grows.** The scores are shown to have no finite
   best value where the data separates. That the critic's slope then
   grows is **argued**.
 - **Real networks.** The spiral is for the payoff `x × y`. Near a resting
   point of a real game the same turning is present but mixed with other
-  terms (**recalled**).
+  terms (**recollected**).
 - **Fixes.** Alternating steps, looking ahead and averaging the weights
   all change the factor `1 + learning_rate²`. None is analysed here. This
   is **open**.

@@ -12,7 +12,7 @@ People who train networks see a pattern. Early in training the model has
 the broad shape of the data and misses the fine detail. The detail comes
 later. This is called **spectral bias**: the model is reported to learn
 the smooth, slow-changing part of a function first and the fine wiggles
-last (**recalled**: Rahaman et al. 2019 [@rahaman2019spectral]).
+last (**recollected**: Rahaman et al. 2019 [@rahaman2019spectral]).
 
 For a model that is linear in its weights, this is one line of algebra
 from chapter 10. Along a pattern of strength `strength`, one gradient

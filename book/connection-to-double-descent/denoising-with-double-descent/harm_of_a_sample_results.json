@@ -262,7 +262,7 @@
   },
   "R2": {
    "held": true,
-   "kind": "check of a recalled identity",
+   "kind": "check of a recollected identity",
    "detail": "largest |move - weight x surprise| over 20 data sets and 20 samples: left 1.626e-14, right 8.528e-14 (each needs < 1e-6); middle 1.566e-05 (printed, no threshold)"
   },
   "P3": {

@@ -19,7 +19,7 @@ loops and steps. Section 6 puts the forms side by side. Section 7 has the measur
 [preliminaries](../../front-and-back-matter/preliminaries/README.md).
 
 **Markers.** Each claim is marked **proved** (in Lean), **measured** (in the
-notebook), **recalled** (from the literature, not checked here), **argued** (a reason in
+notebook), **recollected** (from the literature, not checked here), **argued** (a reason in
 words) or **open**.
 
 ## 1. The three forms
@@ -28,7 +28,7 @@ words) or **open**.
 
 *Test-time compute* is computation spent when the model is used, with its weights fixed.
 
-| Form | What is repeated | Names in the literature (**recalled**) |
+| Form | What is repeated | Names in the literature (**recollected**) |
 |---|---|---|
 | **More loops** | one layer, on its own output | looped and universal transformers, deep equilibrium models, the sampling steps of a diffusion model |
 | **More steps** | the whole model, on what it has written so far | chain of thought, a scratchpad, search |
@@ -151,7 +151,7 @@ theorem averaging_correlated_samples_stalls_at_the_shared_part
 ```
 
 In the example with `c = 0.25`: the error goes to `0.01 + 0.04 × 0.25 = 0.02`, however many
-samples are drawn. (**Recalled:** this is the formula behind random forests, where the
+samples are drawn. (**Recollected:** this is the formula behind random forests, where the
 trees are made different on purpose so that `c` is small.)
 
 ### Averaging adds no squiggle
@@ -190,7 +190,7 @@ change sign.
 **Example (by hand).** With `p = 0.7`: `0.343 + 3 × 0.49 × 0.3 = 0.784`, better than 0.7.
 With `p = 0.4`: `0.064 + 3 × 0.16 × 0.6 = 0.352`, worse than 0.4.
 
-For more votes (**recalled**: Condorcet's jury theorem, 1785; the rate is Hoeffding's
+For more votes (**recollected**: Condorcet's jury theorem, 1785; the rate is Hoeffding's
 inequality): with `p > 1/2` the chance that the majority of `k` is wrong is at most
 `exp(−2k (p − 1/2)²)`, and with `p < 1/2` the majority is wrong with a chance that goes
 to 1. A vote makes the likely answer certain. On a question where the likely answer is
@@ -319,7 +319,7 @@ The pages are [Looped transformers](../looped-transformers/README.md) and
 | Form | Error after `k` units of compute | What it cannot remove | What it needs |
 |---|---|---|---|
 | Average of samples | `bias² + v / k`: falls as one over `k` | the bias, and noise the samples share | samples whose noise differs |
-| Vote | wrong with chance at most `exp(−2k (p − 1/2)²)` (**recalled**) | a question where one sample is right less than half the time: the vote makes it worse | one sample that beats a coin |
+| Vote | wrong with chance at most `exp(−2k (p − 1/2)²)` (**recollected**) | a question where one sample is right less than half the time: the vote makes it worse | one sample that beats a coin |
 | Tries with a checker | all fail with chance `(1 − p)ᵏ`: geometric | a question the model never gets right (`p = 0`) | an exact checker |
 | Loops that shrink | distance `Kᵏ` times the first: geometric | a wrong resting point of the layer | a layer that shrinks, with the input fed in |
 | Loops that fold, and steps | squiggles double per loop | nothing in principle; it pays in slope, so input errors double too | a layer that folds |
@@ -403,7 +403,7 @@ derivation held within 0.3% in nine settings.
 |---|---|---|---|
 | C1a, C2 | checks of Theorems 1 and 5 | within 1.5 and 1.1 standard errors | held |
 | C1b | check: the average is no steeper than its steepest member | 200 of 200 | held |
-| C3a, C3b | checks of the recalled jury theorem | 0.9999 and 0.0000 | held |
+| C3a, C3b | checks of the recollected jury theorem | 0.9999 and 0.0000 | held |
 | P3c | the vote of 101 agrees with the full model on at least 95% | 99.2% | held |
 | P3d | the vote is at most 0.01 more accurate than the full model | 0.899 against 0.903 | held |
 | P3e | the vote is at least as accurate as one sample | 0.899 against 0.812 | held |
@@ -430,7 +430,7 @@ A second read with other random draws gave the same numbers (0.229 for the avera
 - The samples are taken as independent, or correlated in the one way Theorem 5 states.
   Samples from a language model at a fixed temperature are neither checked nor modelled
   here.
-- The vote for more than three samples and its rate are **recalled**, not proved here.
+- The vote for more than three samples and its rate are **recollected**, not proved here.
 - The noisy checker is **argued** for bell-curve numbers and measured; it is not in Lean.
 - Nothing here says how to split a fixed budget between loops, steps and samples.
   **Open.**

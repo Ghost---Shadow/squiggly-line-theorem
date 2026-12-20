@@ -164,7 +164,7 @@ stays as close as possible to the starting function. That is why
 `fit_near_the_start_is_tame_everywhere` of chapter 10 has a leash on the fit.
 
 For the layers, the note says a trained network with skip connections is
-reported to take straighter paths as it trains (**recalled**: Hosseini
+reported to take straighter paths as it trains (**recollected**: Hosseini
 and Fedorenko [@hosseini2023straighten]). The plate inequality gives the reason such a path would
 lose least. It does not show that trained layers do turn evenly.
 

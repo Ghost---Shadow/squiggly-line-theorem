@@ -4540,7 +4540,7 @@
  "verdicts": {
   "S1a": {
    "held": true,
-   "kind": "check of a recalled formula",
+   "kind": "check of a recollected formula",
    "detail": "largest |mean - formula| is 2.14 standard errors (at p = 6, sigma2 = 0.0) over p = 1..30 and both noise levels at n = 40"
   },
   "S1b": {

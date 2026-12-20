@@ -11,7 +11,7 @@ notes [`README.md`](README.md) and
 ## The idea
 
 "A network with one hidden layer can approximate any continuous
-function." This is the universal approximation theorem (**recalled**:
+function." This is the universal approximation theorem (**recollected**:
 Cybenko 1989; Hornik 1991; Leshno et al. 1993), and it is often quoted as
 "a network can learn anything". It says less. It says a good network
 exists. It does not say how big it is, or that training finds it.
@@ -21,7 +21,7 @@ network with one hidden layer follows a function of slope at most
 `slope_limit` to within `tolerance` with about `slope_limit / tolerance`
 units. From below: a function with many turns costs one unit per turn
 when the network is wide and shallow, and only a few neurons when it is
-deep (**recalled**: Telgarsky 2016 [@telgarsky2016benefits], "Benefits of depth in neural
+deep (**recollected**: Telgarsky 2016 [@telgarsky2016benefits], "Benefits of depth in neural
 networks" [@telgarsky2016benefits]). Chapter 8 met the second result. Here you see both together,
 and a third result that follows from the first.
 
@@ -242,9 +242,9 @@ jupyter nbconvert --to notebook --execute --inplace book/fundamentals-depth-agai
   Whether real data needs this many turns is not addressed (**open**).
 - **Functions that are only continuous.** The approximation proof is for
   bounded slope. A continuous function on a closed interval can be handled
-  with a little more care (**recalled**), and that is not done here.
+  with a little more care (**recollected**), and that is not done here.
 - **More than one input.** The construction is for one input. In many
-  dimensions the count of pieces grows very fast (**recalled**).
+  dimensions the count of pieces grows very fast (**recollected**).
 - **Training.** That a network exists does not mean gradient descent finds
   it (**open**).
 - **Other activations.** The counting uses the fact that a ReLU unit has

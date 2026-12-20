@@ -5,13 +5,13 @@
 Notes from 12 Nov 2026. Written before the proofs, then updated once they were
 done. Each statement is marked **proved** (in
 [`book/fundamentals-batches-small-steps-and-budgets/batches-steps-and-budgets/BatchSize.lean`](../batches-steps-and-budgets/BatchSize.lean) unless another file is named),
-**recalled**, or **open**.
+**recollected**, or **open**.
 
 ## The idea
 
 There is a rule of thumb for training with large batches: if you make the
 batch `k` times bigger, make the learning rate `k` times bigger too
-(**recalled**: Goyal et al. 2017 [@goyal2017accurate], the linear scaling rule [@goyal2017accurate]). It works up to a
+(**recollected**: Goyal et al. 2017 [@goyal2017accurate], the linear scaling rule [@goyal2017accurate]). It works up to a
 point and then stops working.
 
 For a model that is linear in its weights the rule and its limit come out of
@@ -77,7 +77,7 @@ big steps agree more closely.
 
 - **The noise.** Small batches make the path of training jitter, and the size
   of the jitter is reported to go as learning rate over batch size
-  (**recalled**: Smith et al. 2018 [@smith2018dont]). That needs batches chosen by chance,
+  (**recollected**: Smith et al. 2018 [@smith2018dont]). That needs batches chosen by chance,
   which is not modelled here. **open**
 - **More than two batches.** The identity is for two. Repeating it gives the
   general case, with one correction term for each pair, and that is not

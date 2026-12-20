@@ -4,7 +4,7 @@
 
 Notes from 12 Nov 2026. Written before the proofs, then updated once they were
 done. Each statement is marked **proved** (in [`book/connection-to-generalisation-and-robustness/the-dimpled-manifold/Dimple.lean`](../the-dimpled-manifold/Dimple.lean)),
-**recalled** (from the paper, not checked against it line by line), or **open**.
+**recollected** (from the paper, not checked against it line by line), or **open**.
 
 ## The hypothesis
 
@@ -22,7 +22,7 @@ little to one side or the other, in shallow dimples, to put each training
 example on the correct side. An adversarial example is then a small step
 straight off the sheet, across a dimple. The step is tiny because the boundary
 was already right next to the data, and it looks like noise because it points
-in a direction that no real data ever goes. (**recalled**)
+in a direction that no real data ever goes. (**recollected**)
 
 ## The same thing in our terms
 

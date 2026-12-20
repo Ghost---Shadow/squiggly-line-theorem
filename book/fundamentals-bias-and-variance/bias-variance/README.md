@@ -5,12 +5,12 @@
 Notes from 12 Nov 2026. Written before the proofs, then updated once they were
 done. Each statement is marked **proved** (in
 [`book/connection-to-double-descent/noise-on-double-descent/BiasVariance.lean`](../../connection-to-double-descent/noise-on-double-descent/BiasVariance.lean) unless another file is named),
-**recalled**, **argued**, or **open**.
+**recollected**, **argued**, or **open**.
 
 ## The idea
 
 The oldest rule about model size is the bias and variance trade-off
-(**recalled**: Geman, Bienenstock and Doursat 1992). A model that is too stiff
+(**recollected**: Geman, Bienenstock and Doursat 1992). A model that is too stiff
 misses the pattern: that is bias. A model that is too loose follows the noise:
 that is variance. The best model sits in between.
 

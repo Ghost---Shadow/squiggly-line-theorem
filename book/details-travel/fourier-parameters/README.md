@@ -6,7 +6,7 @@ Notes from 11 Nov 2026. This is the Fourier-series version of the conjecture:
 the one family here where the number of parameters is the only dial.
 
 Each statement is marked **proved** (in the Lean files of the page), **checked** (by
-`book/connection-to-the-wind-tunnel/wind-tunnel-and-polarizers/fourier_params.ipynb` or a calculation), or **recalled** (from the
+`book/connection-to-the-wind-tunnel/wind-tunnel-and-polarizers/fourier_params.ipynb` or a calculation), or **recollected** (from the
 literature, not verified in this repository).
 
 ## Why sines alone were not enough
@@ -36,7 +36,7 @@ it has 20 parameters. That is the threshold.
 
 ## This is a generalized linear model
 
-A generalized linear model has three parts (**recalled**: the standard
+A generalized linear model has three parts (**recollected**: the standard
 definition).
 
 - **A weighted sum of fixed features.** The features do not change in
@@ -114,7 +114,7 @@ The results below divide by which part they use.
 
 With more parameters, a small nudge to each one adds up to a large change in
 the output. So a solution sits close to wherever the model starts. This is the
-known lazy-training picture (**recalled**: Jacot et al. 2018 [@jacot2018ntk], Du et al. 2019 [@du2019gradient],
+known lazy-training picture (**recollected**: Jacot et al. 2018 [@jacot2018ntk], Du et al. 2019 [@du2019gradient],
 Chizat and Bach 2019). It is not a new result.
 
 ## Loss and travel are one quantity at an exchange rate

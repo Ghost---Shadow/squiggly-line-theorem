@@ -17,7 +17,7 @@ stops.
 One more thing to say before the start. The author of the note read a
 survey and Wikipedia about the two theorems cited below. The original
 papers were not read. Every cited statement is marked **cited**, and every
-statement from memory is marked **recalled**, which means not checked
+statement from memory is marked **recollected**, which means not checked
 against a source.
 
 ## The idea
@@ -37,7 +37,7 @@ minus one. This is the only place complex numbers appear in the chapter.
 Now walk up a vertical line: keep the real part fixed and let the height
 grow. One term of the sum, `1/n^s`, then turns out to be a wave in the
 height. Its amplitude is `n^(-real_part)` and its frequency is `log n`
-(**recalled**: this is the definition written out). So on a vertical line
+(**recollected**: this is the definition written out). So on a vertical line
 the zeta function is a sum of waves, one squiggly line for its real part
 and one for its imaginary part.
 
@@ -45,7 +45,7 @@ A whole number is a product of primes in exactly one way. So `log n` is a
 sum of logarithms of primes, and every frequency in the sum is built from
 the frequencies `log 2`, `log 3`, `log 5` and so on. Think of each prime as
 a **clock hand** that turns at the speed `log prime`. The whole sum is
-driven by the prime clocks (**recalled**).
+driven by the prime clocks (**recollected**).
 
 Four words, used from here on:
 
@@ -323,7 +323,7 @@ theorem describes: for every such set and every tolerance, the heights at
 which the shifted zeta function stays within the tolerance of the
 unshifted one on the whole set make up a positive share of all heights.
 
-One direction is short (**recalled** reasoning). If the hypothesis is true,
+One direction is short (**recollected** reasoning). If the hypothesis is true,
 the zeta function has no zero in the strip, so it is itself an allowed
 target in Voronin's theorem. The other direction uses known bounds on how
 many zeros can lie to the right of 1/2.

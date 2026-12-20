@@ -33,7 +33,7 @@ used below. Linear algebra at the level of matrices, transposes and eigenvalues 
 enough.
 
 **Markers.** Each claim is marked **proved** (in Lean), **measured** (in the
-notebook), **recalled** (from the literature, not checked here) or **open**.
+notebook), **recollected** (from the literature, not checked here) or **open**.
 
 ## 1. The phenomenon
 
@@ -135,7 +135,7 @@ One data set, fitted with 9, 21 and 513 parameters (**measured**):
 
 Those spikes are steep (largest slope 382, against the target's 3.8). The
 picture resembles the "dimpled manifold" account of adversarial examples
-(**recalled**: Shamir and others, about 2021): a decision boundary that lies
+(**recollected**: Shamir and others, about 2021): a decision boundary that lies
 flat along the data with dimples around the training points. Whether the
 cause is the same in deep networks is **open**.
 
@@ -860,14 +860,14 @@ mismatch of the target to act like noise; it does, but weakly.
    strong patterns first and weak ones last (**proved**), and early stopping
    cuts at least as hard as weight decay (**proved**). Or add weight decay
    `λ`, which keeps any pattern from costing more than about `r / (2√λ)`
-   (**recalled**).
+   (**recollected**).
 4. **Choose which patterns are cheap.** Scaling the fast waves down took the
    big model's error from 0.31 to 0.073. The scale of the features matters as
    much as their number.
 5. **Report the travel next to the test error.** A peak in the error without
    a peak in the travel would be a different effect.
 6. **Remember that the threshold counts training points.** More data moves
-   it, and can move a model onto the peak (**recalled**: "sample-wise" double
+   it, and can move a model onto the peak (**recollected**: "sample-wise" double
    descent, Nakkiran and others, about 2019).
 
 ### What is not shown

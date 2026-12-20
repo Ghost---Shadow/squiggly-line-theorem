@@ -106,7 +106,7 @@ with the file that proves it. Every statement is for a simplified model,
 most often a fixed kernel. They are grouped by which of six things they
 connect through: slope, nearness, travel, the kernel and the lift, folds,
 and averages. What is not proved yet is in
-[`../wishlist/README.md`](../wishlist/README.md). The papers and years are recalled
+[`../wishlist/README.md`](../wishlist/README.md). The papers and years are recollected
 from memory and have not been checked.
 
 ### Slope

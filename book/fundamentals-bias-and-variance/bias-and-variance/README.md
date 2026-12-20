@@ -8,7 +8,7 @@ note [`bias-variance.md`](../bias-variance/README.md).
 ## The idea
 
 The oldest rule about model size is the **bias and variance trade-off**
-(**recalled**: Geman, Bienenstock and Doursat 1992). A model that is too
+(**recollected**: Geman, Bienenstock and Doursat 1992). A model that is too
 stiff misses the pattern. That miss is the **bias**. A model that is too
 loose follows the noise in its training labels. That is the **variance**.
 The best model sits in between.

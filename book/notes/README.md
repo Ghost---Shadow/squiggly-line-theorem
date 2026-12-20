@@ -86,7 +86,7 @@ lists them in that order.
 - [Long context: five more bounds](../connection-to-transformers/long-context-bounds/README.md)
 - [Long context: the dropped share and the key-value cache](../connection-to-transformers/long-context/README.md)
 - [Long context: putting less in, and carrying a state](../connection-to-transformers/long-context-state/README.md)
-- [Long context: the recalled names checked against their sources](../connection-to-transformers/long-context-sources/README.md)
+- [Long context: the recollected names checked against their sources](../connection-to-transformers/long-context-sources/README.md)
 - [The position-score transformer](../connection-to-transformers/position-score-transformer/README.md)
 - [A continuous Q, K and V: thinning the keys](../connection-to-transformers/thinned-keys/README.md)
 - [Looped transformers, as the wind tunnel in a loop](../connection-to-transformers/looped-transformers/README.md)

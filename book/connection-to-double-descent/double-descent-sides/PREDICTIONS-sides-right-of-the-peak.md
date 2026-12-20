@@ -8,7 +8,7 @@ It checks the section `GaussianFeatures` of
 
 ## What is taken on trust, and what is proved
 
-- **Recalled** (Belkin, Hsu and Xu 2020, Theorem 1; a definition in Lean, not proved there). With
+- **Recollected** (Belkin, Hsu and Xu 2020, Theorem 1; a definition in Lean, not proved there). With
   `n` points, `p > n + 1` of the features in the model, features that are independent standard
   normal numbers, and the fit with the smallest weights that passes through every label:
 
@@ -34,16 +34,16 @@ It checks the section `GaussianFeatures` of
 - The test error of one draw is computed exactly, with no test sample:
   `sum((fitted − true weights on the model's features)²) + unexplained + noise variance`.
 - Grid of `p` on the right: 42, 44, 46, 48, 52, 56, 64, 80, 100, 120. At 42 and 44 the error of one
-  draw has no finite variance (recalled), so those two are printed and drawn but carry no threshold.
+  draw has no finite variance (recollected), so those two are printed and drawn but carry no threshold.
 - Energy profiles: **equal** (every feature `1/120`), **falling** (feature `j` in proportion to
   `1/j²`), **first ten** (the first 10 features `1/10` each, the rest none).
 
 ## Items
 
-- **F1 (check of the recalled formula).** Profiles equal and falling, noise variance 0 and 0.25,
+- **F1 (check of the recollected formula).** Profiles equal and falling, noise variance 0 and 0.25,
   `p` from 46 to 120 on the grid: the mean of the 4000 draws is within
   `max(4 standard errors, 3% of the formula)` of the formula, at every one of the 32 points.
-- **F2 (check of the recalled formula, left side, for the same draws).** `p` in 5, 10, 20, 30, 36,
+- **F2 (check of the recollected formula, left side, for the same draws).** `p` in 5, 10, 20, 30, 36,
   profiles equal and falling, the two noise levels: the mean is within the same margin of
   `(unexplained + noise variance) × (n − 1)/(n − p − 1)`.
 - **P3 (prediction: empty features).** Profile first ten, `p` from 46 to 120. With noise variance
@@ -64,5 +64,5 @@ It checks the section `GaussianFeatures` of
 ## Stop rule
 
 One run, one seed, no tuning after seeing numbers. A failed item is reported as failed. If F1 fails,
-the formula as recalled is wrong or the code is, and the notebook stops to say which settings fail
+the formula as recollected is wrong or the code is, and the notebook stops to say which settings fail
 before anything else is read off it.

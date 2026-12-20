@@ -18,7 +18,7 @@ have a limit that this chapter states with them.
 Each statement is marked. **Proved**: checked by Lean in the files named
 above. **Defined**: a definition, not a claim. **Argued**: written out in
 plain English in a note, not in Lean. **Measured**: the notebook's output
-only. **Open**: neither proved nor refuted here. **Recalled**: from memory,
+only. **Open**: neither proved nor refuted here. **Recollected**: from memory,
 not checked against a source in this book.
 
 ## The idea
@@ -29,7 +29,7 @@ before it and itself, never the ones after. So a row computed for a token
 depends on the tokens up to it and on nothing later. If a new token comes at
 the end, the old rows cannot have changed. The usual practice is to store them
 and compute only the new row. The store is the **key-value cache**
-(**recalled**: standard practice in the software that runs these models; no
+(**recollected**: standard practice in the software that runs these models; no
 paper is known that introduced it, so none is named here).
 
 > If every layer of a stack reads only the earlier tokens and the token
@@ -183,7 +183,7 @@ group of two, as in the example, with `log (exp first_score + exp second_score)`
 **A common misunderstanding.** "Tokens that are nearly alike can be merged for
 nothing." The statement needs the values to be **equal**. Tokens with close
 values give an approximation, and the Lean has nothing on its size. Token
-Merging (**recalled**: Bolya and others 2023, for vision transformers [@bolya2023tome]) merges
+Merging (**recollected**: Bolya and others 2023, for vision transformers [@bolya2023tome]) merges
 tokens by similarity and adds the log of the number of tokens a merged token
 stands for to its score. That added term is the equal-score case of the
 statement above (**argued**); the paper's other steps are not what is proved.
@@ -215,7 +215,7 @@ keeps its weight, its share and its term.
 
 ## What it explains
 
-The cache is common practice (**recalled**). The proof says why it is exact in
+The cache is common practice (**recollected**). The proof says why it is exact in
 this model: a token is never read by the tokens before it, so the work done for
 those tokens cannot depend on the new one. It also gives the cost. The cache
 holds one key and one value for every token at every layer, so it grows with
@@ -289,7 +289,7 @@ experiments of chapters 54 to 59.
   (**argued**, as `long-context.md` says). A model whose position codes depend
   on the length of the whole sequence is not causal here. Reusing a stored
   piece at another position is not exact; this is the position dependence
-  that Prompt Cache works on (**recalled**: Gim and others, MLSys 2024 [@gim2024promptcache]). The
+  that Prompt Cache works on (**recollected**: Gim and others, MLSys 2024 [@gim2024promptcache]). The
   stored start of a sequence, kept at the same positions, is the safe case.
   Chapter 54 is about positions that carry over.
 - **Floats.** Equal real numbers are not equal floats. A cache on a machine

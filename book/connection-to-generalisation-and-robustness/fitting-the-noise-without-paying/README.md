@@ -5,15 +5,15 @@
 Notes from 12 Nov 2026. Written before the proofs, then updated once they were
 done. Each statement is marked **proved** (in
 [`book/fundamentals-bias-and-variance/bias-variance/BenignOverfitting.lean`](../../fundamentals-bias-and-variance/bias-variance/BenignOverfitting.lean) unless another file is named),
-**recalled**, or **open**.
+**recollected**, or **open**.
 
 ## The idea
 
 Big networks fit their training labels exactly, mistakes and all, and still do
-well on new data (**recalled**: Zhang et al. 2017 [@zhang2017rethinking]). The old advice said a model
+well on new data (**recollected**: Zhang et al. 2017 [@zhang2017rethinking]). The old advice said a model
 that fits the noise must do badly. For some linear models it is now proved
 that it need not: the fit can swallow the noise harmlessly
-(**recalled**: Bartlett, Long, Lugosi and Tsigler 2020 [@bartlett2020benign]).
+(**recollected**: Bartlett, Long, Lugosi and Tsigler 2020 [@bartlett2020benign]).
 
 How can a model fit noise and not be hurt by it? The kernel picture gives a
 short answer.
@@ -78,7 +78,7 @@ almost none of it to new inputs.
 The cap is useful only if the new input's overlap with the noise does not grow
 with the junk. That holds when a new input's junk features are unrelated to
 those of the training inputs, which is what happens with many random features
-(**recalled**, not proved here). The bound is stated in terms of the overlap
+(**recollected**, not proved here). The bound is stated in terms of the overlap
 so the assumption is in plain sight.
 
 ## How this meets the squiggly line

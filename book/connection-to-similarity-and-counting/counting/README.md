@@ -214,7 +214,7 @@ These are checks of small cases by measurement, not proofs. Run it with
   about pictures, not a statement these proofs can reach.
 - **That such a model cannot count at all.** It can, at a cost in slope
   and with layers that see the whole image. Newer models miscount less
-  (**recalled**), which fits "expensive" better than "impossible".
+  (**recollected**), which fits "expensive" better than "impossible".
 - **Attention.** An attention layer does see the whole image. What it can
   count, and at what cost, is not analysed here.
 - **The model of the proofs.** A read-out that is continuous along a

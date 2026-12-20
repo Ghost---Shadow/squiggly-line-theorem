@@ -7,7 +7,7 @@
 **Work in progress.** The book these rules come from is still being written (early access).
 Rules will be added, reworded and withdrawn as pages change, as predictions fail and as
 statements labelled argued are proved or refuted. This copy is of 18 Dec 2026. Check the
-label of a rule (proved, measured, argued, recalled) before relying on it.
+label of a rule (proved, measured, argued, recollected) before relying on it.
 
 **For whom.** A practitioner, or an AI agent, who is about to start a training run or is
 looking at one that went wrong. No proof has to be read to use the list.
@@ -43,7 +43,7 @@ This page holds no rules. It says how to read one, and sends you to the page of 
   - **proved**: checked by the Lean proof checker, for the model named;
   - **measured**: a number from a notebook in this repository, often one run;
   - **argued**: reasoning from proved facts, not itself proved;
-  - **recalled**: from the literature, not checked here.
+  - **recollected**: from the literature, not checked here.
 - **Verdict** compares the two:
   - *agrees*: the model gives the same advice;
   - *sharpens*: the same advice, with a number or a condition;

@@ -23,7 +23,7 @@ want the exact hypotheses.
 carton) and 54 (rotary positions).
 
 **Markers.** Each statement is marked. **Proved**: checked by Lean in the file above.
-**Measured**: a number from the notebook. **Recalled**: from memory or from the
+**Measured**: a number from the notebook. **Recollected**: from memory or from the
 literature, not checked here. **Open**: not known.
 
 ## 1. The idea
@@ -32,7 +32,7 @@ A transformer keeps, for each head, a table of **scores**: one number for each p
 tokens, saying how much the query token looks at the key token. The table has
 whole-number rows and columns, because tokens sit at positions 0, 1, 2 and so on.
 
-With sinusoidal position features (**recalled**: Vaswani and others, 2017 [@vaswani2017attention]) that table is
+With sinusoidal position features (**recollected**: Vaswani and others, 2017 [@vaswani2017attention]) that table is
 not really a table. It is a smooth surface over two real numbers, and the table is the
 surface read at the whole numbers.
 
@@ -129,7 +129,7 @@ The egg carton of chapter 50 is stored the same way. So is the head of this chap
 and the same three on the key side. These are exactly the arguments of
 `GET_SINUSOIDAL_SCORE` in the Lean file. Nothing is stored for any position. Going from
 the waves to the points is sampling; going from points to waves is the Fourier transform
-(**recalled**).
+(**recollected**).
 
 | context length | numbers in a learned position table (width 64) | numbers in the waves (16 channels) | scores `n × n` | products on the waves |
 |---|---|---|---|---|
@@ -162,7 +162,7 @@ over the context, give zero
 (`different_grid_waves_multiply_and_add_to_zero`). The same wave twice gives `n / 2` times
 the cosine of the phase difference
 (`same_grid_waves_multiply_and_add_to_half_the_length`). This is the orthogonality of
-sines (**recalled** as a fact; proved here in Lean from the sum of a full turn of the
+sines (**recollected** as a fact; proved here in Lean from the sum of a full turn of the
 circle, `grid_wave_adds_to_zero_over_the_context`). The sum over the keys in
 `(Q @ K.T) @ V` is such a sum.
 
@@ -236,7 +236,7 @@ class EggCartonHead(nn.Module):
 
 **Idea of the proof.** Sum over the gap in place of the key. The wave at `i - gap` is the
 wave at `i` times the wave at `-gap`, and the first factor comes out of the sum. This is
-the convolution theorem (**recalled**).
+the convolution theorem (**recollected**).
 
 ```lean
 theorem head_that_reads_the_gap_keeps_each_wave
@@ -260,7 +260,7 @@ filter: it has one gain for each frequency, and the whole head is
 
 **What the softmax does to the waves.** The weights are `exp(score)`, and `exp` is not
 linear. A score that is one wave of the gap becomes weights with waves at every multiple
-of its frequency, with the sizes of the modified Bessel functions (**recalled**: the
+of its frequency, with the sizes of the modified Bessel functions (**recollected**: the
 Jacobi-Anger expansion; **measured**: within `1e-8`). So the softmax turns one stored
 frequency into a comb of them.
 
@@ -275,7 +275,7 @@ frequency into a comb of them.
   key. The kept keys are a context of `n / m` positions, and a wave with fewer than
   `n / (2m)` waves still fits it. So Theorem 7 holds on the kept keys with `n / m` in
   place of `n`: the output is the same wave, divided by `m`. (An instance of the same
-  Lean theorem, not a separate statement; the sampling theorem, **recalled**.) Compare
+  Lean theorem, not a separate statement; the sampling theorem, **recollected**.) Compare
   the note [`thinned-keys.md`](../../connection-to-transformers/thinned-keys/README.md), which has only a bound
   with the softmax.
 - **Off the grid it is not exact.** A frequency that does not fit the context a whole
@@ -316,7 +316,7 @@ depends on what the two tokens are, and that still takes one number for each pai
 transformer whose heads read content keeps its `n²` for the content part. What this
 chapter gives is the position part at `n log n`. Joining it to an approximate
 `n`-cost method for the content part is what Luo and others do [@luo2021stable]
-(**recalled**); nothing of that kind is built here.
+(**recollected**); nothing of that kind is built here.
 
 **Why not keep only the low frequencies of everything?** The author's question (8 Dec
 2026): take the Fourier form of two `N × N` matrices, keep a fixed `k × k` block of the
@@ -352,7 +352,7 @@ the softmax makes do **not** hurt when the other factor is smooth (error `1.6e-1
 a gap-reading head is a diagonal in the frequency form. They hurt when two such heads are
 chained: 0.0004, 0.010, 0.082 and 0.253 for scores of size 1, 2, 4 and 8. Keeping a fixed
 number of components of the attention matrix is an established family of methods
-(**recalled**, not checked: low-rank attention, for example Linformer).
+(**recollected**, not checked: low-rank attention, for example Linformer).
 
 **A context with ends.** Theorem 8 is for a circle; a real context has a first and a last
 token. Put the `n` tokens on a circle of at least `2n` places and fill the rest with
@@ -362,7 +362,7 @@ weight, so compute two sums round the circle and divide: the weighted sum of `V`
 weighted count of real tokens
 (`head_on_a_line_is_two_sums_round_the_circle_divided`, **proved**). A causal mask is the
 same with the weights set to zero for keys after the query. This is zero padding and
-normalized convolution, both established (**recalled**).
+normalized convolution, both established (**recollected**).
 
 ![Diagram, a schematic drawn by a notebook, not a measurement: a line of 12 tokens with one query and its gaps to two keys, and the same line bent onto a circle of 32 places whose other places are blanks; a gap that would wrap round lands on a blank.](padded-circle-head-diagram-line-on-circle.png)
 
@@ -377,7 +377,7 @@ was at other frequencies, against none on a true circle.
 
 The parts of `EggCartonHead` are existing research. For each paper below the title, the
 authors and the abstract were checked on 8 Dec 2026; the papers were not read in full, so
-what they contain beyond the abstract is **recalled**.
+what they contain beyond the abstract is **recollected**.
 
 - **Storing a position-dependent vector as frequency, amplitude and phase.** Wang and
   others make each coordinate of a word's embedding a wave over the position, with an
@@ -523,7 +523,7 @@ terms with tied phases (`rotary_score_is_two_egg_carton_terms_with_tied_phases`)
 
 **Where the random phases come from.** The egg carton theorem assumes phases drawn
 uniformly. A pair of weights drawn from a bell curve, as at the usual start of training,
-has an angle that is uniform on the circle (**recalled**; not in the Lean file). So an
+has an angle that is uniform on the circle (**recollected**; not in the Lean file). So an
 untrained head is a random egg carton.
 
 **Proposition 4 (steeper; proved, `sinusoidal_score_has_bounded_slope`).** The slope of

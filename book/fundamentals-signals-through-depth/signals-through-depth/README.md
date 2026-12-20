@@ -12,9 +12,9 @@ notes [`README.md`](README.md) and
 
 For a long time deep networks were hard to train. The signal died on its
 way through the layers, or it blew up, and the gradient did the same on
-its way back (**recalled**: Hochreiter 1991; Bengio, Simard and Frasconi
+its way back (**recollected**: Hochreiter 1991; Bengio, Simard and Frasconi
 1994). The cures were careful starting weights, skip connections and
-normalisation (**recalled**: Glorot and Bengio 2010; He et al. 2015 [@glorot2010understanding; @he2015delving]).
+normalisation (**recollected**: Glorot and Bengio 2010; He et al. 2015 [@glorot2010understanding; @he2015delving]).
 
 In the picture of chapter 12 this is one piece of arithmetic. Suppose
 each layer multiplies the size of the signal by a **gain**. After
@@ -175,17 +175,17 @@ the sigmoid returns. This is largest at `output = 1/2`, where it is `1/4`. A sta
 
 A gain of one is why the starting weights are chosen to keep the size of
 the signal the same from layer to layer. He initialisation is that choice
-when the layers are ReLU folds (**recalled**: He et al. 2015 [@he2015delving]; Glorot and
+when the layers are ReLU folds (**recollected**: He et al. 2015 [@he2015delving]; Glorot and
 Bengio 2010 for the version without the fold [@he2015delving; @glorot2010understanding]). Unless the weights make
 up a factor of four at every layer, sigmoid layers fade fast (**proved**:
 `sigmoid_slope_is_at_most_one_quarter`, `sigmoid_layers_shrink_differences`), and that is
-the saturation ReLU was brought in to avoid (**recalled**: Glorot and
+the saturation ReLU was brought in to avoid (**recollected**: Glorot and
 Bengio 2010; Nair and Hinton 2010 [@glorot2010understanding]). A leaky ReLU with a positive leak
 merges no two inputs and cannot go dead. Spectral normalisation divides a
 layer by its own size and so caps its slope at one, which is a cap put in
 by hand, as in a Wasserstein critic.
 
-A gain below one is also the point of the Bellman update of reinforcement learning (**recalled**:
+A gain below one is also the point of the Bellman update of reinforcement learning (**recollected**:
 Bellman 1957). A sweep of updates replaces each value by the reward now plus the discount `γ`, below
 one, times the average value of where you go next. Two different guesses differ after one sweep by at
 most `γ` times what they did, so after `n` sweeps by `γ^n`, and every starting guess is pulled to the
@@ -256,7 +256,7 @@ jupyter nbconvert --to notebook --execute --inplace book/fundamentals-signals-th
   in `he_gain`.
 - **Symmetry of the signal** is assumed, not derived. For a random first
   layer on centred inputs it holds (**argued**).
-- **Independence across units** behind "variance adds" is recalled.
+- **Independence across units** behind "variance adds" is recollected.
 - **The gradient for ReLU.** The backward pass of a ReLU network also
   switches off where the forward pass was zero. Not modelled.
 - **Recurrent networks.** The same count applies to steps in time. It is
@@ -265,9 +265,9 @@ jupyter nbconvert --to notebook --execute --inplace book/fundamentals-signals-th
 - **Tanh**, whose slope is at most one, and pooling over more than two
   lines.
 - **The best action.** The Bellman sweep above follows a fixed way of acting. Choosing the best action
-  at each state gives the same slope bound (**recalled**), not proved here.
+  at each state gives the same slope bound (**recollected**), not proved here.
 - **Value updates with a network** in place of a table. The network's own slope then enters, and the
-  bound can fail (**recalled**: the "deadly triad"). **Open** here.
+  bound can fail (**recollected**: the "deadly triad"). **Open** here.
 
 ## Check yourself
 

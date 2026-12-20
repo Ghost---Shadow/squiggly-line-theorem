@@ -9,7 +9,7 @@ page is [`Amplification.lean`](Amplification.lean).
 Written on 8 Dec 2026, from the author's definition: "If an RL policy gets the answer right in 5
 steps, we distill it down to 1 step." This page is the plain English that comes before the Lean
 (step 1 of the order of work). Each claim is marked **proved** (in the Lean file above),
-**recalled** (from the literature, not proved here) or **open**.
+**recollected** (from the literature, not proved here) or **open**.
 
 > Distilling 5 steps into 1 asks a one-step model to draw the step function applied 5 times.
 > If each step shrinks distances, that curve is flatter than one step and errors do not pile
@@ -34,7 +34,7 @@ iteration, without an external reward. Expert iteration is from Anthony, Tian an
 AlphaGo Zero (Silver and others, 2017 [@silver2017mastering]) trains a network to predict the
 move choices of its own search and the winner of its own games. For these two the title, authors
 and venue were checked on 8 Dec 2026 and the abstracts were read in summary only, so what is said
-about them stays **recalled**. The author points to Robert Miles's video on the loop, "How to Keep Improving When You're Better
+about them stays **recollected**. The author points to Robert Miles's video on the loop, "How to Keep Improving When You're Better
 Than Any Teacher: Iterated Distillation and Amplification"; this page was checked against a
 transcript of it that the author supplied (8 Dec 2026).
 
@@ -78,7 +78,7 @@ and `b` are the two results after `k` uses. Go through `step(a)`: the student is
 it, and `step(a)` is within `L × dist(a, b)` of `step(b)`. So the new error is at most `ε + L ×`
 the old one.
 
-This is a standard recursion (**recalled**: it is the error bound of approximate value
+This is a standard recursion (**recollected**: it is the error bound of approximate value
 iteration, where the step is the Bellman backup, whose slope limit in the largest-difference
 distance is the discount `γ`, giving the familiar `ε / (1 − γ)`; Bertsekas and Tsitsiklis,
 "Neuro-Dynamic Programming", 1996).
@@ -185,10 +185,10 @@ architecture can draw.
   branches, which is not the same function applied five times in a row. The
   model here is the simplest one in which "five steps into one" can be drawn.
 - **The slope limit of a real step is not measured.** Nothing here says which regime Go, or
-  any task, is in. For value functions the Bellman backup shrinks (**recalled**), which
+  any task, is in. For value functions the Bellman backup shrinks (**recollected**), which
   suggests the shrinking regime for value targets; for policies no such statement is made.
 - **Approximation, not exact copying.** Statement 4 is about copying the tent on its grid. How
-  large the error of a too-small student must be is **recalled** (Telgarsky, 2016 [@telgarsky2016benefits]) and not
+  large the error of a too-small student must be is **recollected** (Telgarsky, 2016 [@telgarsky2016benefits]) and not
   proved here.
 - **Training.** Nothing here says whether gradient descent finds the student.
 

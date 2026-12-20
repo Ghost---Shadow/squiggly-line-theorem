@@ -5,7 +5,7 @@
 Notes from 12 Nov 2026. Written before the proofs, then updated once they were
 done. Each statement is marked **proved** (in
 [`book/fundamentals-the-perceptron-xor-and-no-free-lunch/the-perceptron/Perceptron.lean`](../the-perceptron/Perceptron.lean) unless another file is named),
-**argued**, **recalled**, or **open**.
+**argued**, **recollected**, or **open**.
 
 ## The idea
 
@@ -26,7 +26,7 @@ of the theorem, measured to a boundary.
 
 ## The perceptron: nearness sets the number of steps
 
-The perceptron is the oldest learning rule (**recalled**: Rosenblatt 1958).
+The perceptron is the oldest learning rule (**recollected**: Rosenblatt 1958).
 Whenever it gets an example wrong, it adds that example to its weights, with
 the sign of its label.
 
@@ -46,7 +46,7 @@ root. They cannot both go on, so the perceptron makes at most
 ```
 
 (**proved**: `perceptron_mistake_bound`; the result is Novikoff's, 1962,
-**recalled**.)
+**recollected**.)
 
 This is the rule of the whole repository in its first form. The work of
 training is set by a distance. Data that sits near the boundary is slow to
@@ -56,7 +56,7 @@ not appear.
 ## XOR: when no flat boundary is near enough
 
 Four points: `(0,0)` and `(1,1)` are "no", `(0,1)` and `(1,0)` are "yes". No
-flat boundary splits them (**proved**: `no_flat_boundary_splits_xor`; **recalled**:
+flat boundary splits them (**proved**: `no_flat_boundary_splits_xor`; **recollected**:
 Minsky and Papert 1969). The margin is not small here. It does not exist.
 
 There are two repairs, and they are the two ways this repository makes a
@@ -108,7 +108,7 @@ bring cross-entropy to zero (**proved**: `cross_entropy_of_a_sure_label_is_great
 
 Fix an input the model has not seen, and any guess at its label. Among all
 the possible ways to label the inputs, exactly half agree with the guess
-there (**proved**: `no_free_lunch`; **recalled**: Wolpert
+there (**proved**: `no_free_lunch`; **recollected**: Wolpert
 1996). So with no assumption about the labels, no learner beats a coin on
 unseen inputs.
 
@@ -129,7 +129,7 @@ content (`book/notes/supporting/new-inputs/`).
 - **Margins for boundaries that are not flat.** For a score of slope `K` the
   matching statement is `flipping_a_classifier_needs_a_move_of_score_over_slope` in [`NetworkSlope.lean`](../the-perceptron/NetworkSlope.lean).
 - **How large the margin of real data is** after a network's lift. **open**
-- **A bound on test error from the margin.** Known (**recalled**: Vapnik),
+- **A bound on test error from the margin.** Known (**recollected**: Vapnik),
   not formalised.
 
 ## Audit of the connection (8 Dec 2026)

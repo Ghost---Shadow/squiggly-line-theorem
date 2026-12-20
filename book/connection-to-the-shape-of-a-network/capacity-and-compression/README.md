@@ -161,7 +161,7 @@ inputs share a place exactly when they share a label (`full_compression_merges_e
 
 ## What it explains
 
-**Memorisation.** Networks that fit random labels (**recalled**: Zhang et
+**Memorisation.** Networks that fit random labels (**recollected**: Zhang et
 al. 2017 [@zhang2017rethinking]) do so because they have the room. The first count gives the
 threshold for a model that is linear in its weights, and it is where the
 peak of double descent sits in chapter 10.
@@ -176,7 +176,7 @@ entropy of the data (`gibbs`). And the travel of chapter 9, taken as a
 description length, is shortest for gradient descent
 (`gradient_descent_finds_the_cheapest_fit_to_describe`) and falls as the model grows
 (`bigger_model_fit_is_cheaper_to_describe`). That the description length goes as
-squared distance is a definition here, taken from (**recalled**: Hinton
+squared distance is a definition here, taken from (**recollected**: Hinton
 and van Camp 1993).
 
 **Gates and bottlenecks.** `Mixtures.lean` adds two more results.
@@ -186,9 +186,9 @@ layer with `hidden_count` hidden numbers has rank at most that many
 (`softmax_bottleneck`), so it cannot be every table.
 
 **The information bottleneck.** The view that a network discards what the
-label does not need is (**recalled**: Tishby and Zaslavsky 2015 [@tishby2015deep]). The
+label does not need is (**recollected**: Tishby and Zaslavsky 2015 [@tishby2015deep]). The
 counting version above is the part that is proved. Whether training moves
-a real network to the lower wall is disputed (**recalled**: Saxe et al.
+a real network to the lower wall is disputed (**recollected**: Saxe et al.
 2018).
 
 ## How this meets the squiggly line
@@ -244,7 +244,7 @@ jupyter nbconvert --to notebook --execute --inplace book/connection-to-the-shape
 - **Networks that are not linear in their weights, with exact real
   weights.** The first count is for models linear in their weights. The
   second needs weights of finite precision. For ReLU networks with real
-  weights the known bounds are of another kind (**recalled**: Bartlett et
+  weights the known bounds are of another kind (**recollected**: Bartlett et
   al. 2019 [@bartlett2019nearly]). **open** here.
 - **Random labels are the worst case.** Capacity for labels with structure
   is a different and harder question. **open**

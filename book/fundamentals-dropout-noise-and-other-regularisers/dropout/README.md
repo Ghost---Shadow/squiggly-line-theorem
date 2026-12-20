@@ -5,18 +5,18 @@
 Notes from 12 Nov 2026. Written before the proofs, then updated once they were
 done. Each statement is marked **proved** (in
 [`book/fundamentals-dropout-noise-and-other-regularisers/dropout-and-noise/Dropout.lean`](../dropout-and-noise/Dropout.lean) unless another file is named),
-**argued**, **recalled**, or **open**.
+**argued**, **recollected**, or **open**.
 
 ## The idea
 
 Dropout switches off a random part of the model at every training step. In
 the usual form each feature is kept with probability `p` and, if kept, is
-scaled up by `1 / p` so that nothing changes on average (**recalled**:
+scaled up by `1 / p` so that nothing changes on average (**recollected**:
 Srivastava et al. 2014).
 
 That sounds unlike any other habit in training. For a model that is linear in
 its weights, with squared error, it is weight decay under another name. The
-result is known (**recalled**: Srivastava et al. 2014, section 9; Wager, Wang
+result is known (**recollected**: Srivastava et al. 2014, section 9; Wager, Wang
 and Liang 2013 for generalized linear models [@wager2013dropout]). Here it is proved and tied to
 the rest.
 
@@ -85,12 +85,12 @@ keeps the line from getting squigglier than the data pays for. (**argued**)
   [`WeightDecay.lean`](../../connection-to-double-descent/double-descent-as-the-travel-peak/WeightDecay.lean) pulls them toward where they started. The two agree for
   a start at zero.
 - **Other losses.** The identity is exact for squared error. For
-  cross-entropy it holds to second order only (**recalled**: Wager, Wang and
+  cross-entropy it holds to second order only (**recollected**: Wager, Wang and
   Liang 2013 [@wager2013dropout]).
 - **Dropout inside a deep network.** Masks on hidden units pass through
   later layers that are not linear. Nothing here covers that. **open**
 - **Dropout as an average of many thinned networks.** A different account of
-  the same habit (**recalled**: Srivastava et al. 2014). Not treated.
+  the same habit (**recollected**: Srivastava et al. 2014). Not treated.
 
 ## Audit of the connection (8 Dec 2026)
 

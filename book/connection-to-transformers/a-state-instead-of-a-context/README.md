@@ -19,7 +19,7 @@ second says which positions a query can be influenced by.
 Each statement is marked. **Proved**: checked by Lean in the files named
 above. **Argued**: written out in plain English in the note, not in Lean.
 **Measured**: the notebook's output only. **Open**: neither proved nor
-refuted here. **Recalled**: from memory, not proved here.
+refuted here. **Recollected**: from memory, not proved here.
 
 ## The idea
 
@@ -35,7 +35,7 @@ multiplied by all the gates together. Say the cell **remembers a fraction
 the start.
 
 Recurrent models and state-space models are built on a state like this
-(**recalled**, no source named here). The question is how much a gate may
+(**recollected**, no source named here). The question is how much a gate may
 forget and still let the cell remember.
 
 > If a memory cell remembers a fraction `threshold` of a difference over
@@ -257,7 +257,7 @@ before the start of its own.
 ## What it explains
 
 Models with a state of fixed size forget by a gate, and the question of how
-long they can remember is common (**recalled**: recurrent and state-space
+long they can remember is common (**recollected**: recurrent and state-space
 models). In this cell the proof says how near 1 a gate has to be: for one gate
 and a threshold of 1/e, which is 0.37, within 1 over `step_count`. A gate that
 forgets one part in ten leaves, after 10 steps, 0.3487 of the gap.
@@ -276,7 +276,7 @@ This is **argued**: arithmetic, in neither the Lean nor the notebook, and an
 agreement of scale only. The paper's reason for the method is another one,
 and nothing here proves that the method works.
 
-The cache part belongs to Transformer-XL and models like it (**recalled**): the
+The cache part belongs to Transformer-XL and models like it (**recollected**): the
 stored states of the segment before are read by the next one, and the reach of
 the model grows with the number of layers. The proof says what the growth is
 in the model below: `layer_count` segments for `layer_count` layers, up to
@@ -341,7 +341,7 @@ Run it with `jupyter nbconvert --to notebook --execute --allow-errors
   gap between two memories to survive. Whether gates of that size are enough
   for any task is not shown.
 - **State-space models.** Mamba has a gate that comes from the input, and S4
-  has one fixed decay per step, the constant-gate case (**recalled**; the
+  has one fixed decay per step, the constant-gate case (**recollected**; the
   note says so for Mamba and S4 and no theorem here is about either model).
   A model with many state numbers gets one bound for each.
 - **Chrono initialisation.** The agreement of scale is **argued**. The Lean has
