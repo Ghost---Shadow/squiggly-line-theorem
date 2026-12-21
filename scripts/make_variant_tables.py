@@ -52,6 +52,19 @@ def check_columns():
             if not (ROOT / "book" / page).exists()]
 
 
+def get_slugs(path):
+    """The anchors GitHub gives to the headings of a page."""
+    if not path.exists():
+        return set()
+    slugs = set()
+    for line in path.read_text(encoding="utf-8").split("\n"):
+        match = re.match(r"#{1,6}\s+(.*?)\s*$", line)
+        if match:
+            text = re.sub(r"[`*]", "", match.group(1)).lower()
+            slugs.add(re.sub(r"\s", "-", re.sub(r"[^\w\s-]", "", text)))
+    return slugs
+
+
 def read_rows():
     rows, problems = [], []
     for number, line in enumerate(DATA.read_text(encoding="utf-8").split("\n"), 1):
@@ -71,6 +84,13 @@ def read_rows():
             problems.append(f"variants.tsv:{number}: no page {page}")
         problems += [f"variants.tsv:{number}: feature '{c}' is not one of {sorted(FEATURE_VALUES)}" for c, _ in features if c not in FEATURE_VALUES]
         problems += [f"variants.tsv:{number}: status '{c}' is not one of {sorted(STATUSES)}" for c, _ in claims if c not in STATUSES]
+        # Every cell must point at a heading of the page of its row.
+        slugs = get_slugs(ROOT / "book" / page)
+        for column, (status, anchor) in zip(FEATURE_COLUMNS + CLAIM_COLUMNS, features + claims):
+            if not (anchor or (section if (status, anchor) in claims else "")):
+                problems.append(f"variants.tsv:{number}: {column[0]}: no anchor (a cell is written status@heading)")
+            elif anchor and anchor not in slugs:
+                problems.append(f"variants.tsv:{number}: {column[0]}: no heading '{anchor}' in {page}")
         rows.append((page, title, section, features, claims))
     # From the fewest yes to the most. The order of the file breaks ties.
     rows.sort(key=lambda row: sum(cell == "yes" for cell, _ in row[3]))
