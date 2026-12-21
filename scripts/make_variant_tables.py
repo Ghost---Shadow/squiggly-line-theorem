@@ -24,8 +24,8 @@ DATA = ROOT / "scripts" / "variants.tsv"
 TARGETS = [ROOT / "book/the-squiggly-line-theorem/the-sine/README.md", ROOT / "README.md"]
 STATUSES = {"proved", "measured", "argued", "open", "refuted", "-"}
 # A colour for each cell, as a square, because a table in Markdown has no background colour.
-COLOURS = {"yes": "🟩", "any": "🟩", "no": "🟥", "proved": "🟩", "measured": "🟨", "argued": "🟧", "open": "🟦", "refuted": "🟥", "-": "⬜"}
-FEATURE_VALUES = {"yes", "no", "any"}
+COLOURS = {"yes": "🟩", "no": "🟥", "proved": "🟩", "measured": "🟨", "argued": "🟧", "open": "🟦", "refuted": "🟥", "-": "⬜"}
+FEATURE_VALUES = {"yes", "no"}
 SINE = "the-squiggly-line-theorem/the-sine/README.md"
 LEARNS = "the-squiggly-line-theorem/a-model-that-learns/README.md"
 EGG = "connection-to-egg-cartons/the-egg-carton/README.md"
@@ -63,8 +63,8 @@ def read_rows():
         problems += [f"variants.tsv:{number}: feature '{c}' is not one of {sorted(FEATURE_VALUES)}" for c in features if c not in FEATURE_VALUES]
         problems += [f"variants.tsv:{number}: status '{c}' is not one of {sorted(STATUSES)}" for c in claims if c not in STATUSES]
         rows.append((page, title, features, claims))
-    # From the fewest yes to the most; "any" counts as yes. The order of the file breaks ties.
-    rows.sort(key=lambda row: sum(cell in ("yes", "any") for cell in row[2]))
+    # From the fewest yes to the most. The order of the file breaks ties.
+    rows.sort(key=lambda row: sum(cell == "yes" for cell in row[2]))
     return rows, problems
 
 

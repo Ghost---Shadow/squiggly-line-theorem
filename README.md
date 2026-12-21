@@ -401,7 +401,7 @@ sine with a random phase is the standard example (`squiggly_line_theorem`, with
 | [The egg carton transformer](book/connection-to-egg-cartons/the-egg-carton-transformer/README.md) | 🟩 yes | 🟩 yes | 🟥 no | 🟥 no | 🟥 no |
 | [Folds](book/connection-to-the-wind-tunnel/folds/README.md) | 🟥 no | 🟥 no | 🟥 no | 🟩 yes | 🟩 yes |
 | [Double descent for the egg carton](book/connection-to-egg-cartons/double-descent-egg-carton/README.md) | 🟩 yes | 🟩 yes | 🟥 no | 🟥 no | 🟥 no |
-| [The theorem for any function](book/the-squiggly-line-theorem/any-function/README.md) | 🟩 any | 🟩 any | 🟩 any | 🟩 any | 🟩 any |
+| [The theorem for any function](book/the-squiggly-line-theorem/any-function/README.md) | 🟩 yes | 🟩 yes | 🟩 yes | 🟩 yes | 🟩 yes |
 <!-- variants:end -->
 
 **What each page shows about the four claims.** The four claims of the theorem for sines are named for what they say: the distance is squeezed, the average

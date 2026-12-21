@@ -329,7 +329,7 @@ which of the four claims survive in its setting and which are open.
 | [The egg carton transformer](../../connection-to-egg-cartons/the-egg-carton-transformer/README.md) | 🟩 yes | 🟩 yes | 🟥 no | 🟥 no | 🟥 no |
 | [Folds](../../connection-to-the-wind-tunnel/folds/README.md) | 🟥 no | 🟥 no | 🟥 no | 🟩 yes | 🟩 yes |
 | [Double descent for the egg carton](../../connection-to-egg-cartons/double-descent-egg-carton/README.md) | 🟩 yes | 🟩 yes | 🟥 no | 🟥 no | 🟥 no |
-| [The theorem for any function](../any-function/README.md) | 🟩 any | 🟩 any | 🟩 any | 🟩 any | 🟩 any |
+| [The theorem for any function](../any-function/README.md) | 🟩 yes | 🟩 yes | 🟩 yes | 🟩 yes | 🟩 yes |
 <!-- variants:end -->
 
 **What each page shows about the four claims.** The four claims of the theorem for sines are named for what they say: the distance is squeezed, the average
