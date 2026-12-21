@@ -322,28 +322,33 @@ which of the four claims survive in its setting and which are open.
 <!-- variants:begin features -->
 | Page | [Learnable](../a-model-that-learns/README.md) | [2 inputs](../../connection-to-egg-cartons/the-egg-carton/README.md) | [More than 2 inputs](../../connection-to-egg-cartons/the-egg-carton/README.md#more-than-two-inputs) | [Multiple layers](../../connection-to-the-wind-tunnel/folds/README.md#depth-is-the-logarithm-of-frequency) | [Uses ReLU](../../connection-to-the-wind-tunnel/folds/README.md) |
 |---|---|---|---|---|---|
-| [The theorem for sines](README.md) | no | no | no | no | no |
-| [A model that learns](../a-model-that-learns/README.md) | yes | no | no | no | no |
-| [The theorem for any function](../any-function/README.md) | any | any | any | any | any |
-| [The egg carton](../../connection-to-egg-cartons/the-egg-carton/README.md) | no | yes | yes | no | no |
-| [The egg carton transformer](../../connection-to-egg-cartons/the-egg-carton-transformer/README.md) | yes | yes | no | no | no |
-| [Folds](../../connection-to-the-wind-tunnel/folds/README.md) | no | no | no | yes | yes |
-| [Sums of waves and fractal curves](../../connection-to-surfaces-and-waves/the-wave-series/README.md) | no | no | no | no | no |
+| [The theorem for sines](README.md) | 🟥 no | 🟥 no | 🟥 no | 🟥 no | 🟥 no |
+| [Sums of waves and fractal curves](../../connection-to-surfaces-and-waves/the-wave-series/README.md) | 🟥 no | 🟥 no | 🟥 no | 🟥 no | 🟥 no |
+| [A model that learns](../a-model-that-learns/README.md) | 🟩 yes | 🟥 no | 🟥 no | 🟥 no | 🟥 no |
+| [The egg carton](../../connection-to-egg-cartons/the-egg-carton/README.md) | 🟥 no | 🟩 yes | 🟩 yes | 🟥 no | 🟥 no |
+| [The egg carton transformer](../../connection-to-egg-cartons/the-egg-carton-transformer/README.md) | 🟩 yes | 🟩 yes | 🟥 no | 🟥 no | 🟥 no |
+| [Folds](../../connection-to-the-wind-tunnel/folds/README.md) | 🟥 no | 🟥 no | 🟥 no | 🟩 yes | 🟩 yes |
+| [Double descent for the egg carton](../../connection-to-egg-cartons/double-descent-egg-carton/README.md) | 🟩 yes | 🟩 yes | 🟥 no | 🟥 no | 🟥 no |
+| [The theorem for any function](../any-function/README.md) | 🟩 any | 🟩 any | 🟩 any | 🟩 any | 🟩 any |
 <!-- variants:end -->
 
-**What each page shows about the four claims.** The claims are named for what they say: the distance is squeezed
-(claim 1), the average nearest distance vanishes (claim 2), the loss is flat (claim 3) and a small warp fits
-any target (claim 4). Each cell is the strongest thing the page does: **proved** in Lean, **measured** by its
-notebook, **argued** in words, **open**, or **refuted**. A dash means the page does not state that claim.
+**What each page shows about the four claims.** The four claims of the theorem for sines are named for what they say: the distance is squeezed, the average
+nearest distance vanishes, the loss is flat, and a small warp fits any target. Each cell is the strongest thing
+the page does: 🟩 **proved** in Lean, 🟨 **measured** by its notebook, 🟧 **argued** in words, 🟦 **open**, 🟥 **refuted**,
+⬜ the page does not state it. In the first table 🟩 is yes and 🟥 is no. The pages are sorted from the fewest yes to the most.
 "Learns faster" asks whether a model that starts nearer trains in fewer steps.
 
 <!-- variants:begin claims -->
-| Page | [Claim 1, squeezed](README.md#claim-1-the-distance-is-squeezed-between-two-bounds) | [Claim 2, vanishes](README.md#claim-2-the-average-nearest-distance-goes-to-zero) | [Claim 3, flat](README.md#claim-3-the-average-loss-is-the-same-at-every-frequency) | [Claim 4, warp](README.md#claim-4-a-small-shift-of-the-input-fits-any-target-in-the-band) | [Learns faster](../a-model-that-learns/README.md#does-it-learn-faster) |
-|---|---|---|---|---|---|
-| [The theorem for sines](README.md) | proved | proved | proved | proved | – |
-| [A model that learns](../a-model-that-learns/README.md) | proved | measured | proved | measured | measured |
-| [The theorem for any function](../any-function/README.md) | proved | – | proved | – | – |
-| [The egg carton](../../connection-to-egg-cartons/the-egg-carton/README.md) | proved | – | proved | – | – |
+| Page | [Squeezed](README.md#claim-1-the-distance-is-squeezed-between-two-bounds) | [Vanishes](README.md#claim-2-the-average-nearest-distance-goes-to-zero) | [Flat](README.md#claim-3-the-average-loss-is-the-same-at-every-frequency) | [Warp](README.md#claim-4-a-small-shift-of-the-input-fits-any-target-in-the-band) | [Learns faster](../a-model-that-learns/README.md#does-it-learn-faster) | [Double descent](../../connection-to-double-descent/double-descent/README.md) |
+|---|---|---|---|---|---|---|
+| [The theorem for sines](README.md) | 🟩 proved | 🟩 proved | 🟩 proved | 🟩 proved | ⬜ not stated | ⬜ not stated |
+| [Sums of waves and fractal curves](../../connection-to-surfaces-and-waves/the-wave-series/README.md) | 🟩 proved | ⬜ not stated | ⬜ not stated | ⬜ not stated | ⬜ not stated | ⬜ not stated |
+| [A model that learns](../a-model-that-learns/README.md) | 🟩 proved | 🟨 measured | 🟩 proved | 🟨 measured | 🟨 measured | ⬜ not stated |
+| [The egg carton](../../connection-to-egg-cartons/the-egg-carton/README.md) | 🟩 proved | ⬜ not stated | 🟩 proved | ⬜ not stated | ⬜ not stated | ⬜ not stated |
+| [The egg carton transformer](../../connection-to-egg-cartons/the-egg-carton-transformer/README.md) | 🟩 proved | ⬜ not stated | 🟩 proved | ⬜ not stated | ⬜ not stated | ⬜ not stated |
+| [Folds](../../connection-to-the-wind-tunnel/folds/README.md) | 🟩 proved | ⬜ not stated | ⬜ not stated | ⬜ not stated | ⬜ not stated | ⬜ not stated |
+| [Double descent for the egg carton](../../connection-to-egg-cartons/double-descent-egg-carton/README.md) | ⬜ not stated | ⬜ not stated | ⬜ not stated | ⬜ not stated | ⬜ not stated | 🟨 measured |
+| [The theorem for any function](../any-function/README.md) | 🟩 proved | ⬜ not stated | 🟩 proved | ⬜ not stated | ⬜ not stated | ⬜ not stated |
 <!-- variants:end -->
 
 The tables are made from `scripts/variants.tsv` by `scripts/make_variant_tables.py`, and CI checks them.
