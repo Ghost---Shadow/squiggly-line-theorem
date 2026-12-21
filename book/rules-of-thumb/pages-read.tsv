@@ -2,18 +2,18 @@
 README.md	6a1243209f2b	the contents page of the book
 front-and-back-matter/preface/README.md	a6325fbc2c62	the preface: what the book is and how it was made
 front-and-back-matter/preliminaries/README.md	38e12410ca35	definitions and notation only; the rules that use them cite the chapters
-the-squiggly-line-theorem/the-sine/README.md	d67183c99b41	
-the-squiggly-line-theorem/a-model-that-learns/README.md	335f5ab6e2a5	it restates the claims of the theorem for sines (and the width theorem of the blind loss) for a sum of sines that trains; the rule about scaling output weights by 1/width is already in the checklist
+the-squiggly-line-theorem/the-sine/README.md	e5092a455978	
+the-squiggly-line-theorem/a-model-that-learns/README.md	917a3dad9f4f	it restates the claims of the theorem for sines (and the width theorem of the blind loss) for a sum of sines that trains; the rule about scaling output weights by 1/width is already in the checklist
 the-squiggly-line-theorem/two-distances/README.md	210adc736664	
 the-squiggly-line-theorem/slope/README.md	6d3ae647a684	
 the-squiggly-line-theorem/nearness/README.md	889d3e0ce34a	
 the-squiggly-line-theorem/the-blind-loss/README.md	baf3ebf44a62	
-the-squiggly-line-theorem/any-function/README.md	ce4d0222eec9	
-connection-to-egg-cartons/the-egg-carton/README.md	0425542a6e4a	
+the-squiggly-line-theorem/any-function/README.md	0d9c3630b8d3	
+connection-to-egg-cartons/the-egg-carton/README.md	d4dbc1732d5d	
 connection-to-egg-cartons/hyper-egg-carton-reach/README.md	cf4b60a59d35	
-connection-to-egg-cartons/the-egg-carton-transformer/README.md	704b26d025b5	
-connection-to-egg-cartons/double-descent-egg-carton/README.md	d2cb088c789d	
-connection-to-the-wind-tunnel/folds/README.md	19c92721805c	
+connection-to-egg-cartons/the-egg-carton-transformer/README.md	209019fdf219	
+connection-to-egg-cartons/double-descent-egg-carton/README.md	b2af97a467a3	
+connection-to-the-wind-tunnel/folds/README.md	bf23695110bf	
 connection-to-the-wind-tunnel/wind-tunnel-and-polarizers/README.md	0e490be38622	
 connection-to-the-wind-tunnel/fourier-and-relu-bridge/README.md	6711ea2666d6	
 connection-to-the-wind-tunnel/relu-tent-families/README.md	f29f4794f688	
@@ -112,7 +112,7 @@ connection-to-similarity-and-counting/counting/README.md	82e978272256
 connection-to-similarity-and-counting/counting-six-fingers/README.md	522354f1b88e	
 connection-to-similarity-and-counting/same-kernel/README.md	b900e3c4f9fb	
 connection-to-similarity-and-counting/same-kernel-early-access/README.md	21510a12960e	
-connection-to-surfaces-and-waves/the-wave-series/README.md	eb744ca39070	
+connection-to-surfaces-and-waves/the-wave-series/README.md	94cb0d3f8e30	
 connection-to-surfaces-and-waves/fourier-fractal/README.md	175aa9eadba9	
 connection-to-heat-and-smoothing/heat/README.md	caed8d1d0510	
 connection-to-heat-and-smoothing/heat-equation/README.md	6f4c52ebd8f2	

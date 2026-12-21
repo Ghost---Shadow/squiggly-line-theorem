@@ -175,7 +175,11 @@ the slope limit: from 2 to 16 terms it falls (28.5 to 3.3 at 16 terms), and at 3
 five runs of full-batch gradient descent at one learning rate on one kind of data. It shows the shape of the effect. It
 does not say how fast any real network trains.
 
-## Double descent
+## Robustness, spectral bias and double descent
+
+**Robustness** is **argued**: the slope limit of the model bounds how far a small change of the input can move its output (the slope sandwich of the chapter [Slope](../slope/README.md)). **Spectral bias** is **open**: the model has fixed frequencies 1 to `n`, and the notebook does not look at which of them gradient descent fits first, though [spectral bias](../../fundamentals-strong-directions-first/spectral-bias/README.md) says low ones come first for a fixed kernel.
+
+**Double descent**
 
 Double descent is **open** for the sine model. The notebook trains models of 1 to 64 terms on 40 points and reports the loss on the training points only, so it shows no test error. A model of 20 terms has 40 parameters, as many as there are points, and that is where a peak would be. The test is to fit noisy points with sizes around 20 terms and score fresh ones, as the chapter [Double descent](../../connection-to-double-descent/double-descent/README.md) does for its models.
 

@@ -404,6 +404,8 @@ the theorem does not ask: does the model learn faster, and does it show double d
 | Warp | argued | the same instantiation: a covering egg carton fits any target after a warp of at most its reach (`covering_model_fits_any_target_after_a_small_warp`); not written as one Lean theorem. |
 | Learns faster | refuted | a head trained to look three positions back did not travel less from a more squeezed start, and at squeeze 8 it did not learn in 2000 steps on any of 5 seeds (see "Inside a transformer" above). |
 | Double descent | measured | with two inputs the test error peaks where the model has as many parameters as training points: [Double descent for the egg carton](../double-descent-egg-carton/README.md). |
+| Robustness | argued | the slope tax: a squeezed model is nearer to a label only by being steeper, so a small change of the input can move its output by the slope limit times the change. Read this way the sandwich is the robustness cost of squeezing; [the dimpled manifold](../../connection-to-generalisation-and-robustness/dimpled-manifold/README.md) says it for networks. |
+| Spectral bias | open | not studied on this page: whether the model learns its low frequencies before its high ones ([spectral bias](../../fundamentals-strong-directions-first/spectral-bias/README.md) does it for a fixed kernel). |
 
 ## Run it yourself
 

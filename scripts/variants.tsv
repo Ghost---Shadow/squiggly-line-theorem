@@ -1,9 +1,9 @@
-# page (from book/)	title	learnable	2 inputs	more than 2 inputs	multiple layers	uses ReLU	whole-number inputs	random weights	claim 1	claim 2	claim 3	claim 4	learns faster	double descent	robustness	spectral bias
-the-squiggly-line-theorem/the-sine/README.md	The theorem for sines	no	no	no	no	no	no	yes	proved	proved	proved	proved	n/a	n/a	argued	-
-the-squiggly-line-theorem/a-model-that-learns/README.md	A model that learns	yes	no	no	no	no	no	yes	proved	measured	proved	measured	measured	open	argued	-
-the-squiggly-line-theorem/any-function/README.md	The theorem for any function	yes	yes	yes	yes	yes	no	yes	proved	proved	proved	proved	open	open	argued	-
-connection-to-egg-cartons/the-egg-carton/README.md	The egg carton	no	yes	yes	no	no	no	yes	proved	argued	proved	argued	refuted	measured	argued	-
-connection-to-egg-cartons/the-egg-carton-transformer/README.md	The egg carton transformer	yes	yes	no	no	no	yes	yes	proved	refuted	proved	argued	refuted	open	argued	-
-connection-to-the-wind-tunnel/folds/README.md	Folds	no	no	no	yes	yes	no	yes	proved	proved	measured	argued	n/a	n/a	argued	-
-connection-to-surfaces-and-waves/the-wave-series/README.md	Sums of waves and fractal curves	no	no	no	no	no	no	yes	proved	open	argued	open	n/a	n/a	argued	-
-connection-to-egg-cartons/double-descent-egg-carton/README.md	Double descent for the egg carton	yes	yes	no	no	no	no	yes	argued	open	open	open	open	measured	argued	-
+# page (from book/)	title	claims section	learnable	2 inputs	more than 2 inputs	multiple layers	uses ReLU	whole-number inputs	claim 1	claim 2	claim 3	claim 4	learns faster	double descent	robustness	spectral bias
+the-squiggly-line-theorem/the-sine/README.md	The theorem for sines	the-statement	no	no	no	no	no	no	proved@claim-1-the-distance-is-squeezed-between-two-bounds	proved@claim-2-the-average-nearest-distance-goes-to-zero	proved@claim-3-the-average-loss-is-the-same-at-every-frequency	proved@claim-4-a-small-shift-of-the-input-fits-any-target-in-the-band	open@learns-faster-and-double-descent-todo	open@learns-faster-and-double-descent-todo	argued	open
+the-squiggly-line-theorem/a-model-that-learns/README.md	A model that learns	what-carries-over	yes	no	no	no	no	no	proved	measured	proved	measured	measured@does-it-learn-faster	open@robustness-spectral-bias-and-double-descent	argued	open
+the-squiggly-line-theorem/any-function/README.md	The theorem for any function	the-four-claims-on-this-page	yes	yes	yes	yes	yes	no	proved	proved	proved	proved	open	open	open	open
+connection-to-egg-cartons/the-egg-carton/README.md	The egg carton	the-four-claims-on-this-page	no	yes	yes	no	no	no	proved	argued	proved	argued	refuted	measured	argued	open
+connection-to-egg-cartons/the-egg-carton-transformer/README.md	The egg carton transformer	the-four-claims-on-this-page	yes	yes	no	no	no	yes@9-what-was-measured	proved	refuted	proved	argued	refuted	open	argued	open
+connection-to-the-wind-tunnel/folds/README.md	Folds	the-four-claims-on-this-page	no	no	no	yes	yes	no	proved	proved	measured	argued	open	open	argued	open
+connection-to-surfaces-and-waves/the-wave-series/README.md	Sums of waves and fractal curves	the-four-claims-on-this-page	no	no	no	no	no	no	proved	open	argued	open	open	open	argued	open
+connection-to-egg-cartons/double-descent-egg-carton/README.md	Double descent for the egg carton	the-four-claims-on-this-page	yes	yes	no	no	no	no	argued	open	open	open	open	measured	argued	open

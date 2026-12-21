@@ -167,6 +167,8 @@ the theorem does not ask: does the model learn faster, and does it show double d
 | Warp | open | not studied here. |
 | Learns faster | open | the page measures the distance the weights travel to a fit, not the number of steps. |
 | Double descent | measured | test error and travel both peak where the number of parameters equals the number of training points (121), for sine waves and tent waves, medians of 50 data sets on one seed. `DoubleDescentShape.lean` proves the shape of the weakest strength, not the test error. |
+| Robustness | argued | the slope tax: a squeezed model is nearer to a label only by being steeper, so a small change of the input can move its output by the slope limit times the change. Read this way the sandwich is the robustness cost of squeezing; [the dimpled manifold](../../connection-to-generalisation-and-robustness/dimpled-manifold/README.md) says it for networks. |
+| Spectral bias | open | not studied on this page: whether the model learns its low frequencies before its high ones ([spectral bias](../../fundamentals-strong-directions-first/spectral-bias/README.md) does it for a fixed kernel). |
 
 ## The predictions
 

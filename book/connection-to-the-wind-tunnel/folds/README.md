@@ -124,8 +124,10 @@ the theorem does not ask: does the model learn faster, and does it show double d
 | Vanishes | proved | the same bound `1 / 2^L` holds at every point, so its average goes to zero as the depth grows. |
 | Flat | measured | with random weights the loss at the start does not change with width or depth in the notebooks of [What the loss cannot see](../../the-squiggly-line-theorem/the-blind-loss/README.md) (two hidden layers, widths 4 to 1024); proved there only for one hidden layer. |
 | Warp | argued | the tent network covers every label within `1 / 2^L`, so `covering_model_fits_any_target_after_a_small_warp` gives a warp of at most that size; not written for the tent network. |
-| Learns faster | n/a | the weights of the tent are chosen, not trained. |
-| Double descent | n/a | nothing is trained here. |
+| Learns faster | open | TODO: the weights of the tent are chosen, not trained. Train a network of the same depth from random weights and ask whether a start with more folds reaches a loss in fewer steps. |
+| Double descent | open | TODO: nothing is trained here. Ask whether the test error of a trained ReLU network peaks where its number of pieces equals the number of points. |
+| Robustness | argued | the slope tax: a squeezed model is nearer to a label only by being steeper, so a small change of the input can move its output by the slope limit times the change. Read this way the sandwich is the robustness cost of squeezing; [the dimpled manifold](../../connection-to-generalisation-and-robustness/dimpled-manifold/README.md) says it for networks. |
+| Spectral bias | open | not studied on this page: whether the model learns its low frequencies before its high ones ([spectral bias](../../fundamentals-strong-directions-first/spectral-bias/README.md) does it for a fixed kernel). |
 
 ## Run it yourself
 

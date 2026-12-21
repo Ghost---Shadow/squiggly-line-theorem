@@ -601,6 +601,8 @@ the theorem does not ask: does the model learn faster, and does it show double d
 | Warp | argued | a score that covers its band within a reach fits any target after a warp of at most that reach (`covering_model_fits_any_target_after_a_small_warp`); not written as one Lean theorem, and real positions are whole numbers. |
 | Learns faster | refuted | the trained head travelled 6.3, 5.6 and 9.5 at squeezes 1, 2 and 4, and at squeeze 8 it did not learn the task in 2000 steps on any of 5 seeds. |
 | Double descent | open | not studied for a head. |
+| Robustness | argued | the slope tax: a squeezed model is nearer to a label only by being steeper, so a small change of the input can move its output by the slope limit times the change. Read this way the sandwich is the robustness cost of squeezing; [the dimpled manifold](../../connection-to-generalisation-and-robustness/dimpled-manifold/README.md) says it for networks. |
+| Spectral bias | open | not studied on this page: whether the model learns its low frequencies before its high ones ([spectral bias](../../fundamentals-strong-directions-first/spectral-bias/README.md) does it for a fixed kernel). |
 
 ## 10. What to do with it, and what is not shown
 

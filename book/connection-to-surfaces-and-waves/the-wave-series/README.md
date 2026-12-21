@@ -269,8 +269,10 @@ the theorem does not ask: does the model learn faster, and does it show double d
 | Vanishes | open | whether a sum of waves covers its band within a reach that shrinks with its frequencies is not shown on this page. |
 | Flat | argued | with independent uniform phases every wave has the same marginal at every input, so the sum has too; this is the egg carton theorem for one input, and it is not written for this page's series. |
 | Warp | open | needs a reach, as for claim 2. |
-| Learns faster | n/a | nothing is trained here. |
-| Double descent | n/a | nothing is trained here. |
+| Learns faster | open | TODO: nothing is trained here. Fit the series by gradient descent and compare the steps to a loss for steep and shallow decay. |
+| Double descent | open | TODO: nothing is trained here. Fit noisy points with `n` terms of the series and look for a test-error peak at `n` equal to the number of points. |
+| Robustness | argued | the slope tax: a squeezed model is nearer to a label only by being steeper, so a small change of the input can move its output by the slope limit times the change. Read this way the sandwich is the robustness cost of squeezing; [the dimpled manifold](../../connection-to-generalisation-and-robustness/dimpled-manifold/README.md) says it for networks. |
+| Spectral bias | open | not studied on this page: whether the model learns its low frequencies before its high ones ([spectral bias](../../fundamentals-strong-directions-first/spectral-bias/README.md) does it for a fixed kernel). |
 
 ## Run it yourself
 

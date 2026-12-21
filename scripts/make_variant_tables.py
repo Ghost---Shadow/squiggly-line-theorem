@@ -3,7 +3,7 @@
     python scripts/make_variant_tables.py --write    # rewrite the tables between the markers
     python scripts/make_variant_tables.py --check    # fail when a table is stale or the data is wrong (CI)
 
-The data is `scripts/variants.tsv`: one row per page, the features of its model (learnable, inputs, layers) and the
+The data is `scripts/variants.tsv`: one row per page (its title, and the heading where its claims are written), the features of its model (learnable, inputs, layers) and the
 status of each claim of the theorem for sines on that page. The tables go between the comment lines
 `<!-- variants:begin features -->` / `<!-- variants:begin claims -->` and `<!-- variants:end -->` in
 `book/the-squiggly-line-theorem/the-sine/README.md` and in `README.md`. The links are made relative to the file
@@ -11,7 +11,8 @@ that holds the table. The check also fails when a page is missing or a status is
 Every column header links to the page, and the anchor, that explains it (`FEATURE_COLUMNS`, `CLAIM_COLUMNS`). The data
 file is the source of truth and is kept by hand: nothing is read from the Markdown pages, and the site build's link
 check catches an anchor that no longer exists. The check here only fails when a file is gone. A status says what the page does, and it is the author's reading of the page: change the data file in the same
-commit as the page. `n/a` means the question does not apply to the page (it trains nothing, or has one layer); `-` means the page does not state it ("not stated"). Every row is in both tables, in the same order (the fewest yes first). Standard library only.
+commit as the page. `n/a` means the question does not apply to the page; `-` means the page does not state it ("not stated"). Every cell links to where it is written: the page of its row, at the heading of the third column, or at `status@anchor` when
+the cell is written elsewhere on the page. Every row is in both tables, in the same order (the fewest yes first). Standard library only.
 """
 import os
 import pathlib
@@ -35,8 +36,7 @@ FOLDS = "connection-to-the-wind-tunnel/folds/README.md"
 FEATURE_COLUMNS = [("Learnable", LEARNS, None), ("2 inputs", EGG, None),
                    ("More than 2 inputs", EGG, "more-than-two-inputs"), ("Multiple layers", FOLDS, "depth-is-the-logarithm-of-frequency"),
                    ("Uses ReLU", FOLDS, None),
-                   ("Whole-number inputs", "connection-to-egg-cartons/the-egg-carton-transformer/README.md", None),
-                   ("Random weights", "the-squiggly-line-theorem/the-blind-loss/README.md", None)]
+                   ("Whole-number inputs", "connection-to-egg-cartons/the-egg-carton-transformer/README.md", None)]
 CLAIM_COLUMNS = [("Squeezed", SINE, "claim-1-the-distance-is-squeezed-between-two-bounds"),
                  ("Vanishes", SINE, "claim-2-the-average-nearest-distance-goes-to-zero"),
                  ("Flat", SINE, "claim-3-the-average-loss-is-the-same-at-every-frequency"),
@@ -58,19 +58,22 @@ def read_rows():
         if not line.strip() or line.startswith("#"):
             continue
         cells = [cell.strip() for cell in line.split("\t")]
-        wanted = 2 + len(FEATURE_COLUMNS) + len(CLAIM_COLUMNS)
+        wanted = 3 + len(FEATURE_COLUMNS) + len(CLAIM_COLUMNS)
         if len(cells) != wanted:
             problems.append(f"variants.tsv:{number}: {len(cells)} columns, not {wanted}")
             continue
         nf = len(FEATURE_COLUMNS)
-        page, title, features, claims = cells[0], cells[1], cells[2:2 + nf], cells[2 + nf:]
+        page, title, section = cells[0], cells[1], cells[2]
+        # A cell is `status` or `status@anchor`: the anchor in the page of the row where the cell is written.
+        pairs = [tuple(cell.partition("@")[::2]) for cell in cells[3:]]
+        features, claims = pairs[:nf], pairs[nf:]
         if not (ROOT / "book" / page).exists():
             problems.append(f"variants.tsv:{number}: no page {page}")
-        problems += [f"variants.tsv:{number}: feature '{c}' is not one of {sorted(FEATURE_VALUES)}" for c in features if c not in FEATURE_VALUES]
-        problems += [f"variants.tsv:{number}: status '{c}' is not one of {sorted(STATUSES)}" for c in claims if c not in STATUSES]
-        rows.append((page, title, features, claims))
+        problems += [f"variants.tsv:{number}: feature '{c}' is not one of {sorted(FEATURE_VALUES)}" for c, _ in features if c not in FEATURE_VALUES]
+        problems += [f"variants.tsv:{number}: status '{c}' is not one of {sorted(STATUSES)}" for c, _ in claims if c not in STATUSES]
+        rows.append((page, title, section, features, claims))
     # From the fewest yes to the most. The order of the file breaks ties.
-    rows.sort(key=lambda row: sum(cell == "yes" for cell in row[2]))
+    rows.sort(key=lambda row: sum(cell == "yes" for cell, _ in row[3]))
     return rows, problems
 
 
@@ -82,13 +85,18 @@ def get_table(kind, rows, target):
         header, page, heading = column
         path = os.path.relpath(ROOT / "book" / page, target.parent).replace(os.sep, "/")
         return f"[{header}]({path}" + (f"#{heading}" if heading else "") + ")"
+    def cell(page, text, anchor):
+        path = os.path.relpath(ROOT / "book" / page, target.parent).replace(os.sep, "/")
+        return f"[{text}]({path}" + (f"#{anchor}" if anchor else "") + ")"
     if kind == "features":
         lines = ["| Page | " + " | ".join(head(c) for c in FEATURE_COLUMNS) + " |", "|---|" + "---|" * len(FEATURE_COLUMNS)]
-        lines += [f"| {link(page, title)} | " + " | ".join(f"{COLOURS[c]} {c}" for c in features) + " |" for page, title, features, _ in rows]
+        lines += [f"| {link(page, title)} | " + " | ".join(cell(page, f"{COLOURS[c]} {c}", anchor) for c, anchor in features) + " |"
+                  for page, title, _, features, _ in rows]
     else:
         lines = ["| Page | " + " | ".join(head(c) for c in CLAIM_COLUMNS) + " |", "|---|" + "---|" * len(CLAIM_COLUMNS)]
-        lines += [f"| {link(page, title)} | " + " | ".join(f"{COLOURS[c]} {c if c != '-' else 'not stated'}" for c in claims) + " |"
-                  for page, title, _, claims in rows]
+        lines += [f"| {link(page, title)} | " + " | ".join(
+                      cell(page, f"{COLOURS[c]} {c if c != '-' else 'not stated'}", anchor or section) for c, anchor in claims) + " |"
+                  for page, title, section, _, claims in rows]
     return "\n".join(lines)
 
 

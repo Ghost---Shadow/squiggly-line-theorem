@@ -160,6 +160,8 @@ the theorem does not ask: does the model learn faster, and does it show double d
 | Warp | proved | the same theorem: a warp of size at most `reach / squeeze` fits any target in the range. |
 | Learns faster | open | the theorem is about the model at the start; nothing is trained here. It would be valuable to know whether a squeezed model, which starts nearer to every label, reaches a given loss in fewer steps for any model, and the variants say it does not always (the egg carton head). |
 | Double descent | open | no test error is computed here. A statement for any squeezed model, about where the test error peaks as the squeeze grows, would put the double descent pages under one theorem. |
+| Robustness | open | the slope tax is proved for any model, which is why closeness costs steepness, but a statement that a squeezed model is less robust to a small change of the input is not made here ([the dimpled manifold](../../connection-to-generalisation-and-robustness/dimpled-manifold/README.md) is the place). |
+| Spectral bias | open | whether a squeezed model learns its low frequencies first and its high ones later is not studied here ([spectral bias](../../fundamentals-strong-directions-first/spectral-bias/README.md) is the place). |
 
 ## Run it yourself
 
