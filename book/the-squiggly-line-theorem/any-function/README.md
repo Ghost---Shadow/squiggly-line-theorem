@@ -158,8 +158,8 @@ the theorem does not ask: does the model learn faster, and does it show double d
 | Vanishes | proved | the same theorem: the expected nearest distance goes to zero as the squeeze grows, because it is at most `reach / squeeze`. |
 | Flat | proved | the same theorem: no expected regression loss changes, because squeezing keeps every one-point marginal. |
 | Warp | proved | the same theorem: a warp of size at most `reach / squeeze` fits any target in the range. |
-| Learns faster | n/a | the theorem is about the model at the start; nothing is trained. |
-| Double descent | n/a | nothing is trained, so there is no test error to plot. |
+| Learns faster | open | the theorem is about the model at the start; nothing is trained here. It would be valuable to know whether a squeezed model, which starts nearer to every label, reaches a given loss in fewer steps for any model, and the variants say it does not always (the egg carton head). |
+| Double descent | open | no test error is computed here. A statement for any squeezed model, about where the test error peaks as the squeeze grows, would put the double descent pages under one theorem. |
 
 ## Run it yourself
 
