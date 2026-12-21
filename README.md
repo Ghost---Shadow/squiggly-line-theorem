@@ -374,16 +374,16 @@ sine with a random phase is the standard example (`squiggly_line_theorem`, with
 **Which pages test which model.** Yes or no for what the model of the page has.
 
 <!-- variants:begin features -->
-| Page | [Learnable](book/the-squiggly-line-theorem/a-model-that-learns/README.md) | [2 inputs](book/connection-to-egg-cartons/the-egg-carton/README.md) | [More than 2 inputs](book/connection-to-egg-cartons/the-egg-carton/README.md#more-than-two-inputs) | [Multiple layers](book/connection-to-the-wind-tunnel/folds/README.md#depth-is-the-logarithm-of-frequency) | [Uses ReLU](book/connection-to-the-wind-tunnel/folds/README.md) |
-|---|---|---|---|---|---|
-| [The theorem for sines](book/the-squiggly-line-theorem/the-sine/README.md) | 🟥 no | 🟥 no | 🟥 no | 🟥 no | 🟥 no |
-| [Sums of waves and fractal curves](book/connection-to-surfaces-and-waves/the-wave-series/README.md) | 🟥 no | 🟥 no | 🟥 no | 🟥 no | 🟥 no |
-| [A model that learns](book/the-squiggly-line-theorem/a-model-that-learns/README.md) | 🟩 yes | 🟥 no | 🟥 no | 🟥 no | 🟥 no |
-| [The egg carton](book/connection-to-egg-cartons/the-egg-carton/README.md) | 🟥 no | 🟩 yes | 🟩 yes | 🟥 no | 🟥 no |
-| [The egg carton transformer](book/connection-to-egg-cartons/the-egg-carton-transformer/README.md) | 🟩 yes | 🟩 yes | 🟥 no | 🟥 no | 🟥 no |
-| [Folds](book/connection-to-the-wind-tunnel/folds/README.md) | 🟥 no | 🟥 no | 🟥 no | 🟩 yes | 🟩 yes |
-| [Double descent for the egg carton](book/connection-to-egg-cartons/double-descent-egg-carton/README.md) | 🟩 yes | 🟩 yes | 🟥 no | 🟥 no | 🟥 no |
-| [The theorem for any function](book/the-squiggly-line-theorem/any-function/README.md) | 🟩 yes | 🟩 yes | 🟩 yes | 🟩 yes | 🟩 yes |
+| Page | [Learnable](book/the-squiggly-line-theorem/a-model-that-learns/README.md) | [2 inputs](book/connection-to-egg-cartons/the-egg-carton/README.md) | [More than 2 inputs](book/connection-to-egg-cartons/the-egg-carton/README.md#more-than-two-inputs) | [Multiple layers](book/connection-to-the-wind-tunnel/folds/README.md#depth-is-the-logarithm-of-frequency) | [Uses ReLU](book/connection-to-the-wind-tunnel/folds/README.md) | [Whole-number inputs](book/connection-to-egg-cartons/the-egg-carton-transformer/README.md) | [Random weights](book/the-squiggly-line-theorem/the-blind-loss/README.md) |
+|---|---|---|---|---|---|---|---|
+| [The theorem for sines](book/the-squiggly-line-theorem/the-sine/README.md) | 🟥 no | 🟥 no | 🟥 no | 🟥 no | 🟥 no | 🟥 no | 🟩 yes |
+| [Sums of waves and fractal curves](book/connection-to-surfaces-and-waves/the-wave-series/README.md) | 🟥 no | 🟥 no | 🟥 no | 🟥 no | 🟥 no | 🟥 no | 🟩 yes |
+| [A model that learns](book/the-squiggly-line-theorem/a-model-that-learns/README.md) | 🟩 yes | 🟥 no | 🟥 no | 🟥 no | 🟥 no | 🟥 no | 🟩 yes |
+| [The egg carton](book/connection-to-egg-cartons/the-egg-carton/README.md) | 🟥 no | 🟩 yes | 🟩 yes | 🟥 no | 🟥 no | 🟥 no | 🟩 yes |
+| [Folds](book/connection-to-the-wind-tunnel/folds/README.md) | 🟥 no | 🟥 no | 🟥 no | 🟩 yes | 🟩 yes | 🟥 no | 🟩 yes |
+| [Double descent for the egg carton](book/connection-to-egg-cartons/double-descent-egg-carton/README.md) | 🟩 yes | 🟩 yes | 🟥 no | 🟥 no | 🟥 no | 🟥 no | 🟩 yes |
+| [The egg carton transformer](book/connection-to-egg-cartons/the-egg-carton-transformer/README.md) | 🟩 yes | 🟩 yes | 🟥 no | 🟥 no | 🟥 no | 🟩 yes | 🟩 yes |
+| [The theorem for any function](book/the-squiggly-line-theorem/any-function/README.md) | 🟩 yes | 🟩 yes | 🟩 yes | 🟩 yes | 🟩 yes | 🟥 no | 🟩 yes |
 <!-- variants:end -->
 
 **What each page shows about the four claims.** The four claims of the theorem for sines are named for what they say: the distance is squeezed, the average
@@ -393,16 +393,16 @@ the page does: 🟩 **proved** in Lean, 🟨 **measured** by its notebook, 🟧 
 "Learns faster" asks whether a model that starts nearer trains in fewer steps.
 
 <!-- variants:begin claims -->
-| Page | [Squeezed](book/the-squiggly-line-theorem/the-sine/README.md#claim-1-the-distance-is-squeezed-between-two-bounds) | [Vanishes](book/the-squiggly-line-theorem/the-sine/README.md#claim-2-the-average-nearest-distance-goes-to-zero) | [Flat](book/the-squiggly-line-theorem/the-sine/README.md#claim-3-the-average-loss-is-the-same-at-every-frequency) | [Warp](book/the-squiggly-line-theorem/the-sine/README.md#claim-4-a-small-shift-of-the-input-fits-any-target-in-the-band) | [Learns faster](book/the-squiggly-line-theorem/a-model-that-learns/README.md#does-it-learn-faster) | [Double descent](book/connection-to-double-descent/double-descent/README.md) |
-|---|---|---|---|---|---|---|
-| [The theorem for sines](book/the-squiggly-line-theorem/the-sine/README.md) | 🟩 proved | 🟩 proved | 🟩 proved | 🟩 proved | ⬜ n/a | ⬜ n/a |
-| [Sums of waves and fractal curves](book/connection-to-surfaces-and-waves/the-wave-series/README.md) | 🟩 proved | 🟦 open | 🟧 argued | 🟦 open | ⬜ n/a | ⬜ n/a |
-| [A model that learns](book/the-squiggly-line-theorem/a-model-that-learns/README.md) | 🟩 proved | 🟨 measured | 🟩 proved | 🟨 measured | 🟨 measured | 🟦 open |
-| [The egg carton](book/connection-to-egg-cartons/the-egg-carton/README.md) | 🟩 proved | 🟧 argued | 🟩 proved | 🟧 argued | 🟥 refuted | 🟨 measured |
-| [The egg carton transformer](book/connection-to-egg-cartons/the-egg-carton-transformer/README.md) | 🟩 proved | 🟥 refuted | 🟩 proved | 🟧 argued | 🟥 refuted | 🟦 open |
-| [Folds](book/connection-to-the-wind-tunnel/folds/README.md) | 🟩 proved | 🟩 proved | 🟨 measured | 🟧 argued | ⬜ n/a | ⬜ n/a |
-| [Double descent for the egg carton](book/connection-to-egg-cartons/double-descent-egg-carton/README.md) | 🟧 argued | 🟦 open | 🟦 open | 🟦 open | 🟦 open | 🟨 measured |
-| [The theorem for any function](book/the-squiggly-line-theorem/any-function/README.md) | 🟩 proved | 🟩 proved | 🟩 proved | 🟩 proved | ⬜ n/a | ⬜ n/a |
+| Page | [Squeezed](book/the-squiggly-line-theorem/the-sine/README.md#claim-1-the-distance-is-squeezed-between-two-bounds) | [Vanishes](book/the-squiggly-line-theorem/the-sine/README.md#claim-2-the-average-nearest-distance-goes-to-zero) | [Flat](book/the-squiggly-line-theorem/the-sine/README.md#claim-3-the-average-loss-is-the-same-at-every-frequency) | [Warp](book/the-squiggly-line-theorem/the-sine/README.md#claim-4-a-small-shift-of-the-input-fits-any-target-in-the-band) | [Learns faster](book/the-squiggly-line-theorem/a-model-that-learns/README.md#does-it-learn-faster) | [Double descent](book/connection-to-double-descent/double-descent/README.md) | [Robustness](book/connection-to-generalisation-and-robustness/dimpled-manifold/README.md) | [Spectral bias](book/fundamentals-strong-directions-first/spectral-bias/README.md) |
+|---|---|---|---|---|---|---|---|---|
+| [The theorem for sines](book/the-squiggly-line-theorem/the-sine/README.md) | 🟩 proved | 🟩 proved | 🟩 proved | 🟩 proved | ⬜ n/a | ⬜ n/a | 🟧 argued | ⬜ not stated |
+| [Sums of waves and fractal curves](book/connection-to-surfaces-and-waves/the-wave-series/README.md) | 🟩 proved | 🟦 open | 🟧 argued | 🟦 open | ⬜ n/a | ⬜ n/a | 🟧 argued | ⬜ not stated |
+| [A model that learns](book/the-squiggly-line-theorem/a-model-that-learns/README.md) | 🟩 proved | 🟨 measured | 🟩 proved | 🟨 measured | 🟨 measured | 🟦 open | 🟧 argued | ⬜ not stated |
+| [The egg carton](book/connection-to-egg-cartons/the-egg-carton/README.md) | 🟩 proved | 🟧 argued | 🟩 proved | 🟧 argued | 🟥 refuted | 🟨 measured | 🟧 argued | ⬜ not stated |
+| [Folds](book/connection-to-the-wind-tunnel/folds/README.md) | 🟩 proved | 🟩 proved | 🟨 measured | 🟧 argued | ⬜ n/a | ⬜ n/a | 🟧 argued | ⬜ not stated |
+| [Double descent for the egg carton](book/connection-to-egg-cartons/double-descent-egg-carton/README.md) | 🟧 argued | 🟦 open | 🟦 open | 🟦 open | 🟦 open | 🟨 measured | 🟧 argued | ⬜ not stated |
+| [The egg carton transformer](book/connection-to-egg-cartons/the-egg-carton-transformer/README.md) | 🟩 proved | 🟥 refuted | 🟩 proved | 🟧 argued | 🟥 refuted | 🟦 open | 🟧 argued | ⬜ not stated |
+| [The theorem for any function](book/the-squiggly-line-theorem/any-function/README.md) | 🟩 proved | 🟩 proved | 🟩 proved | 🟩 proved | ⬜ n/a | ⬜ n/a | 🟧 argued | ⬜ not stated |
 <!-- variants:end -->
 
 The tables are made from `scripts/variants.tsv` by `scripts/make_variant_tables.py`, and CI checks them.

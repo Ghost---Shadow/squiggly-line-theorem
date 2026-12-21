@@ -11,7 +11,7 @@ that holds the table. The check also fails when a page is missing or a status is
 Every column header links to the page, and the anchor, that explains it (`FEATURE_COLUMNS`, `CLAIM_COLUMNS`). The data
 file is the source of truth and is kept by hand: nothing is read from the Markdown pages, and the site build's link
 check catches an anchor that no longer exists. The check here only fails when a file is gone. A status says what the page does, and it is the author's reading of the page: change the data file in the same
-commit as the page. `n/a` means the page trains nothing, so the cell does not apply; `-` means the page does not state it ("not stated"). Every row is in both tables, in the same order (the fewest yes first). Standard library only.
+commit as the page. `n/a` means the question does not apply to the page (it trains nothing, or has one layer); `-` means the page does not state it ("not stated"). Every row is in both tables, in the same order (the fewest yes first). Standard library only.
 """
 import os
 import pathlib
@@ -34,13 +34,17 @@ FOLDS = "connection-to-the-wind-tunnel/folds/README.md"
 # whose page does not exist yet gets a placeholder page and a line in PROGRESS.md before it is added here.
 FEATURE_COLUMNS = [("Learnable", LEARNS, None), ("2 inputs", EGG, None),
                    ("More than 2 inputs", EGG, "more-than-two-inputs"), ("Multiple layers", FOLDS, "depth-is-the-logarithm-of-frequency"),
-                   ("Uses ReLU", FOLDS, None)]
+                   ("Uses ReLU", FOLDS, None),
+                   ("Whole-number inputs", "connection-to-egg-cartons/the-egg-carton-transformer/README.md", None),
+                   ("Random weights", "the-squiggly-line-theorem/the-blind-loss/README.md", None)]
 CLAIM_COLUMNS = [("Squeezed", SINE, "claim-1-the-distance-is-squeezed-between-two-bounds"),
                  ("Vanishes", SINE, "claim-2-the-average-nearest-distance-goes-to-zero"),
                  ("Flat", SINE, "claim-3-the-average-loss-is-the-same-at-every-frequency"),
                  ("Warp", SINE, "claim-4-a-small-shift-of-the-input-fits-any-target-in-the-band"),
                  ("Learns faster", LEARNS, "does-it-learn-faster"),
-                 ("Double descent", "connection-to-double-descent/double-descent/README.md", None)]
+                 ("Double descent", "connection-to-double-descent/double-descent/README.md", None),
+                 ("Robustness", "connection-to-generalisation-and-robustness/dimpled-manifold/README.md", None),
+                 ("Spectral bias", "fundamentals-strong-directions-first/spectral-bias/README.md", None)]
 
 
 def check_columns():
@@ -54,10 +58,12 @@ def read_rows():
         if not line.strip() or line.startswith("#"):
             continue
         cells = [cell.strip() for cell in line.split("\t")]
-        if len(cells) != 13:
-            problems.append(f"variants.tsv:{number}: {len(cells)} columns, not 13")
+        wanted = 2 + len(FEATURE_COLUMNS) + len(CLAIM_COLUMNS)
+        if len(cells) != wanted:
+            problems.append(f"variants.tsv:{number}: {len(cells)} columns, not {wanted}")
             continue
-        page, title, features, claims = cells[0], cells[1], cells[2:7], cells[7:]
+        nf = len(FEATURE_COLUMNS)
+        page, title, features, claims = cells[0], cells[1], cells[2:2 + nf], cells[2 + nf:]
         if not (ROOT / "book" / page).exists():
             problems.append(f"variants.tsv:{number}: no page {page}")
         problems += [f"variants.tsv:{number}: feature '{c}' is not one of {sorted(FEATURE_VALUES)}" for c in features if c not in FEATURE_VALUES]
@@ -77,10 +83,10 @@ def get_table(kind, rows, target):
         path = os.path.relpath(ROOT / "book" / page, target.parent).replace(os.sep, "/")
         return f"[{header}]({path}" + (f"#{heading}" if heading else "") + ")"
     if kind == "features":
-        lines = ["| Page | " + " | ".join(head(c) for c in FEATURE_COLUMNS) + " |", "|---|" + "---|" * 5]
+        lines = ["| Page | " + " | ".join(head(c) for c in FEATURE_COLUMNS) + " |", "|---|" + "---|" * len(FEATURE_COLUMNS)]
         lines += [f"| {link(page, title)} | " + " | ".join(f"{COLOURS[c]} {c}" for c in features) + " |" for page, title, features, _ in rows]
     else:
-        lines = ["| Page | " + " | ".join(head(c) for c in CLAIM_COLUMNS) + " |", "|---|" + "---|" * 6]
+        lines = ["| Page | " + " | ".join(head(c) for c in CLAIM_COLUMNS) + " |", "|---|" + "---|" * len(CLAIM_COLUMNS)]
         lines += [f"| {link(page, title)} | " + " | ".join(f"{COLOURS[c]} {c if c != '-' else 'not stated'}" for c in claims) + " |"
                   for page, title, _, claims in rows]
     return "\n".join(lines)
