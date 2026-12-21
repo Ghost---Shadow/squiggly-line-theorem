@@ -45,7 +45,7 @@ The rest are long.
 | What I want proved | What exists | What is in the way |
 |---|---|---|
 | A wide network trains like a model linear in its weights: its kernel hardly moves. This one result would carry every fixed-kernel proof to real, wide networks. | Jacot et al. 2018 [@jacot2018ntk]; Lee et al. 2019 | Limits of wide random layers, and control of the kernel along the whole training path. |
-| Random features are nearly orthogonal, so travel falls like one over the root of the parameter count. | Measured in section 5 of the README | A concentration bound for random matrices. |
+| Random features are nearly orthogonal, so travel falls like one over the root of the parameter count. | Measured in the chapter [Travel](../../why-networks-obey-it/travel/README.md) | A concentration bound for random matrices. |
 | The height of the double-descent peak, and that the test error peaks where the travel does. | Hastie et al. 2022; here only the travel is proved | The spectrum of a large random matrix. |
 | Fitting noise is harmless exactly when the weak directions are many and even. | Bartlett et al. 2020 [@bartlett2020benign]; here one junk direction | The same. |
 | Cross-entropy on separable data sends the weights toward the widest-margin direction. | Soudry et al. 2018 [@soudry2018implicit]; here only that no finite score is best | A long limit argument on the training path. |

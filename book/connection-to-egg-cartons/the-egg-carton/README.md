@@ -388,6 +388,23 @@ which is about one pair of positions at a time, does not apply to it.
 So the three parts are true of the scores over real positions, and none of
 them is shown to help a trained head.
 
+## The four claims on this page
+
+The four claims of [the theorem for sines](../../the-squiggly-line-theorem/the-sine/README.md) are the distance is squeezed, the average nearest distance vanishes,
+the loss is flat, and a small warp fits any target. Here is what this page says about each, and about two questions
+the theorem does not ask: does the model learn faster, and does it show double descent. The strongest status is
+**proved** (in Lean), then **measured**, **argued** (a reason in words, not yet a Lean theorem), **open**, and **refuted**
+(measured, and the prediction failed). **n/a** means the page trains nothing.
+
+| Claim | Status | Why |
+|---|---|---|
+| Squeezed | proved | `egg_carton_pays_the_slope_tax` for the lower bound; `squeezed_egg_carton_covers_its_band_within_a_shorter_reach` for the upper one (one term or a dominant term). |
+| Vanishes | argued | the hypotheses of the general theorem of [the theorem for any function](../../the-squiggly-line-theorem/any-function/README.md) are three theorems above: the slope limit, the same marginal at every input, and the covering reach. With a dominant term it then gives that the expected nearest distance goes to zero. It is not written as one Lean theorem. |
+| Flat | proved | `egg_carton_has_the_same_output_distribution_at_every_input` and `squeezing_an_egg_carton_changes_no_one_point_distribution`. |
+| Warp | argued | the same instantiation: a covering egg carton fits any target after a warp of at most its reach (`covering_model_fits_any_target_after_a_small_warp`); not written as one Lean theorem. |
+| Learns faster | refuted | a head trained to look three positions back did not travel less from a more squeezed start, and at squeeze 8 it did not learn in 2000 steps on any of 5 seeds (see "Inside a transformer" above). |
+| Double descent | measured | with two inputs the test error peaks where the model has as many parameters as training points: [Double descent for the egg carton](../double-descent-egg-carton/README.md). |
+
 ## Run it yourself
 
 The notebook `book/connection-to-egg-cartons/the-egg-carton/egg_carton.ipynb` samples the random

@@ -596,8 +596,7 @@ scores the predictions and draws both pictures of the rubber-disc section.
 
 This is a way of seeing layers, with the arithmetic checked. A stack of
 real polarizers is one linear map, so it is a network with no activation
-function, and nothing has been built. The
-[README](../../../README.md#a-network-made-of-polarizers) says what is missing.
+function, and nothing has been built. What is missing is the nonlinearity, as the next sections say.
 
 The trained plate is a simulation of ideal plates and light of one colour
 from one source. The only step that is not linear is the screen, which reads

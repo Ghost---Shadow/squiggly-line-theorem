@@ -401,6 +401,7 @@ Where the proofs stop, what else is proved, and what is open.
 | [What is not here](what-is-not-here/what-is-not-here/README.md) | Where the proofs stop, and how to keep reading. |
 | [Supporting proofs](what-is-not-here/supporting-proofs/README.md) | Early access. |
 | [Wishlist and open problems](what-is-not-here/wishlist/README.md) | Early access. |
+| [Repository layout](what-is-not-here/repository-layout/README.md) | Early access. |
 | [Literature Survey: Squiggly Line Conjecture](what-is-not-here/literature-survey/README.md) | Early access. |
 | [An audit of the connections](what-is-not-here/an-audit-of-the-connections/README.md) | Early access. |
 

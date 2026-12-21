@@ -1841,7 +1841,7 @@ write the name.
 - `nearest_distance_is_at_least_zero`: The distance to the nearest point of the line is never negative.
 - `nearest_distance_is_at_most_reach`: Covering bound. (ch 1, 6)
 - `vertical_error_is_at_most_stretch_times_reach`: The slope tax. (ch 6)
-- `covering_model_fits_any_target_after_a_small_warp`: Nearness can be used, by moving the input. (ch 6)
+- `covering_model_fits_any_target_after_a_small_warp`: Nearness can be used, by moving the input. (ch 6, 9, 51, 61)
 - `expected_nearest_distance_is_at_least_zero`: The expected distance to the nearest point is never negative.
 - `expected_nearest_distance_is_at_most_reach`: Covering bound, in expectation.
 

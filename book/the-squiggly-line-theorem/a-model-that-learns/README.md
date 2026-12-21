@@ -175,6 +175,10 @@ the slope limit: from 2 to 16 terms it falls (28.5 to 3.3 at 16 terms), and at 3
 five runs of full-batch gradient descent at one learning rate on one kind of data. It shows the shape of the effect. It
 does not say how fast any real network trains.
 
+## Double descent
+
+Double descent is **open** for the sine model. The notebook trains models of 1 to 64 terms on 40 points and reports the loss on the training points only, so it shows no test error. A model of 20 terms has 40 parameters, as many as there are points, and that is where a peak would be. The test is to fit noisy points with sizes around 20 terms and score fresh ones, as the chapter [Double descent](../../connection-to-double-descent/double-descent/README.md) does for its models.
+
 ## What is not shown
 
 - **The squiggle is built in.** The sine model is squigglier with more terms because we gave the extra terms higher

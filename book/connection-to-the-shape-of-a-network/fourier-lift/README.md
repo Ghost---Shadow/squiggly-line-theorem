@@ -81,7 +81,7 @@ lift whose kernel sees only gaps.
 
 ## How this meets the squiggly line
 
-This is the model of the first experiments and of section 5 of the README.
+This is the model of the first experiments and of the chapter [Travel](../../why-networks-obey-it/travel/README.md).
 The frequency was the dial for squiggliness there. Here it has a precise
 meaning: it is the stretch of the lift, and so the limit on slope per unit
 of weight.

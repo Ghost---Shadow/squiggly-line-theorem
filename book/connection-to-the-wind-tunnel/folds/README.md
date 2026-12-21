@@ -110,6 +110,23 @@ unit interval with that slope
 ([`UniversalApproximation.lean`](UniversalApproximation.lean)).
 The cost in neurons goes as slope over error. Slope again.
 
+## The four claims on this page
+
+The four claims of [the theorem for sines](../../the-squiggly-line-theorem/the-sine/README.md) are the distance is squeezed, the average nearest distance vanishes,
+the loss is flat, and a small warp fits any target. Here is what this page says about each, and about two questions
+the theorem does not ask: does the model learn faster, and does it show double descent. The strongest status is
+**proved** (in Lean), then **measured**, **argued** (a reason in words, not yet a Lean theorem), **open**, and **refuted**
+(measured, and the prediction failed). **n/a** means the page trains nothing.
+
+| Claim | Status | Why |
+|---|---|---|
+| Squeezed | proved | `L` layers of two neurons make `2^L` pieces and pass within `1 / 2^L` of every point (`nearest_distance_of_tent_layers_is_at_most_one_over_two_to_the_layers`); the lower bound is the slope sandwich of the chapter [Slope](../../the-squiggly-line-theorem/slope/README.md). |
+| Vanishes | proved | the same bound `1 / 2^L` holds at every point, so its average goes to zero as the depth grows. |
+| Flat | measured | with random weights the loss at the start does not change with width or depth in the notebooks of [What the loss cannot see](../../the-squiggly-line-theorem/the-blind-loss/README.md) (two hidden layers, widths 4 to 1024); proved there only for one hidden layer. |
+| Warp | argued | the tent network covers every label within `1 / 2^L`, so `covering_model_fits_any_target_after_a_small_warp` gives a warp of at most that size; not written for the tent network. |
+| Learns faster | n/a | the weights of the tent are chosen, not trained. |
+| Double descent | n/a | nothing is trained here. |
+
 ## Run it yourself
 
 [`folds.ipynb`](folds.ipynb) checks the claims on

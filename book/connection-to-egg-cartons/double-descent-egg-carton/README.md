@@ -151,6 +151,23 @@ def hidden(x, y):
 
 Both draw taller bumps and dips than that, and a rougher surface, with ridges along the two axes.
 
+## The four claims on this page
+
+The four claims of [the theorem for sines](../../the-squiggly-line-theorem/the-sine/README.md) are the distance is squeezed, the average nearest distance vanishes,
+the loss is flat, and a small warp fits any target. Here is what this page says about each, and about two questions
+the theorem does not ask: does the model learn faster, and does it show double descent. The strongest status is
+**proved** (in Lean), then **measured**, **argued** (a reason in words, not yet a Lean theorem), **open**, and **refuted**
+(measured, and the prediction failed). **n/a** means the page trains nothing.
+
+| Claim | Status | Why |
+|---|---|---|
+| Squeezed | argued | a sum of cos and sin products is an egg carton with some amplitudes and phases, so `every_egg_carton_has_bounded_slope` gives its slope limit; the page does not instantiate it. |
+| Vanishes | open | the page does not measure the nearest distance. |
+| Flat | open | the loss at the start is not measured here. |
+| Warp | open | not studied here. |
+| Learns faster | open | the page measures the distance the weights travel to a fit, not the number of steps. |
+| Double descent | measured | test error and travel both peak where the number of parameters equals the number of training points (121), for sine waves and tent waves, medians of 50 data sets on one seed. `DoubleDescentShape.lean` proves the shape of the weakest strength, not the test error. |
+
 ## The predictions
 
 Written in the notebook before each run. The tent run came after the sine results were seen.

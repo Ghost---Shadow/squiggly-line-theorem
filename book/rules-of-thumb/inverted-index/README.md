@@ -8,9 +8,9 @@ go from a rule to the pages it comes from. This page goes the other
 way: every page of the book, in reading order, with the rules collected from it. It answers two
 questions. Has every page been read for rules? And has a page changed since it was read?
 
-- **Pages of the book:** 149.
+- **Pages of the book:** 150.
 - **Pages a rule comes from:** 127.
-- **Pages with no rule, and the reason given:** 22.
+- **Pages with no rule, and the reason given:** 23.
 - **Rules:** 93.
 - **Pages changed since their rules were collected:** 0.
 - **Page hash:** twelve hex digits of the page's text, recorded in `pages-read.tsv` when its rules were
@@ -24,17 +24,17 @@ None.
 
 | Page | Rules of thumb collected from it | Read | Page hash when read |
 |---|---|---|---|
-| [The theorem for sines](../../the-squiggly-line-theorem/the-sine/README.md) | **S7** Do not expect a bigger model to start with a lower loss | current | `8389ef7d8976` |
+| [The theorem for sines](../../the-squiggly-line-theorem/the-sine/README.md) | **S7** Do not expect a bigger model to start with a lower loss | current | `92b8bfe1541e` |
 | [Two distances](../../the-squiggly-line-theorem/two-distances/README.md) | **S7** Do not expect a bigger model to start with a lower loss; **H3** Size the sampling grid for the steepest curve, and report the vertical error beside any distance | current | `210adc736664` |
 | [Slope](../../the-squiggly-line-theorem/slope/README.md) | **D1** Where the target is steep, plan for more data | current | `6d3ae647a684` |
 | [Nearness](../../the-squiggly-line-theorem/nearness/README.md) | **H3** Size the sampling grid for the steepest curve, and report the vertical error beside any distance; **A12** For a shape, learn the distance field and step by its value | current | `889d3e0ce34a` |
 | [What the loss cannot see](../../the-squiggly-line-theorem/the-blind-loss/README.md) | **S7** Do not expect a bigger model to start with a lower loss; **A2** Set the last bias to zero before comparing the starting loss across widths | current | `baf3ebf44a62` |
-| [The theorem for any function](../../the-squiggly-line-theorem/any-function/README.md) | **S7** Do not expect a bigger model to start with a lower loss; **A14** Treat frequency, bump width, stride and temperature as one dial | current | `ae7219264566` |
-| [The egg carton](../../connection-to-egg-cartons/the-egg-carton/README.md) | **S7** Do not expect a bigger model to start with a lower loss | current | `4f4241ce6a21` |
+| [The theorem for any function](../../the-squiggly-line-theorem/any-function/README.md) | **S7** Do not expect a bigger model to start with a lower loss; **A14** Treat frequency, bump width, stride and temperature as one dial | current | `dc0dcc739f2d` |
+| [The egg carton](../../connection-to-egg-cartons/the-egg-carton/README.md) | **S7** Do not expect a bigger model to start with a lower loss | current | `0425542a6e4a` |
 | [The egg carton with no dominant term: closer, in distribution](../../connection-to-egg-cartons/hyper-egg-carton-reach/README.md) | **S7** Do not expect a bigger model to start with a lower loss | current | `cf4b60a59d35` |
-| [The egg carton transformer](../../connection-to-egg-cartons/the-egg-carton-transformer/README.md) | **X2** For a pattern that should hold at any place, score the gap between positions | current | `8310949f327b` |
-| [Double descent for the egg carton](../../connection-to-egg-cartons/double-descent-egg-carton/README.md) | **S6** Make the fast features small; **H1** Write the prediction and the stop rule before the run, and report a failed one as failed | current | `fdb79010de38` |
-| [Folds](../../connection-to-the-wind-tunnel/folds/README.md) | **S9** Count the squiggles the target needs before choosing depth or width | current | `baa9c2701b51` |
+| [The egg carton transformer](../../connection-to-egg-cartons/the-egg-carton-transformer/README.md) | **X2** For a pattern that should hold at any place, score the gap between positions | current | `704b26d025b5` |
+| [Double descent for the egg carton](../../connection-to-egg-cartons/double-descent-egg-carton/README.md) | **S6** Make the fast features small; **H1** Write the prediction and the stop rule before the run, and report a failed one as failed | current | `d2cb088c789d` |
+| [Folds](../../connection-to-the-wind-tunnel/folds/README.md) | **S9** Count the squiggles the target needs before choosing depth or width | current | `19c92721805c` |
 | [The wind tunnel, in plain words](../../connection-to-the-wind-tunnel/wind-tunnel-and-polarizers/README.md) | **A3** For depth, use skip connections and normalisation together | current | `0e490be38622` |
 | [The bridge between the Fourier model and the ReLU wind tunnel](../../connection-to-the-wind-tunnel/fourier-and-relu-bridge/README.md) | **S9** Count the squiggles the target needs before choosing depth or width | current | `6711ea2666d6` |
 | [Tent waves and hinges: the two wave families with ReLUs](../../connection-to-the-wind-tunnel/relu-tent-families/README.md) | **S6** Make the fast features small | current | `f29f4794f688` |
@@ -104,7 +104,7 @@ None.
 | [Parity is a zigzag](../../connection-to-famous-problems/parity-is-a-zigzag/README.md) | **S9** Count the squiggles the target needs before choosing depth or width | current | `84235fcb46a9` |
 | [The lift](../../connection-to-the-shape-of-a-network/the-lift/README.md) | **D5** Lift the input when the target is squiggly, and choose the top frequency on purpose | current | `a5fe7de397ef` |
 | [Squiggly below, flat above: the kernel trick](../../connection-to-the-shape-of-a-network/kernel-trick/README.md) | **D5** Lift the input when the target is squiggly, and choose the top frequency on purpose | current | `100c5c46c453` |
-| [The Fourier lift: Fourier features, position signals and convolution](../../connection-to-the-shape-of-a-network/fourier-lift/README.md) | **D5** Lift the input when the target is squiggly, and choose the top frequency on purpose | current | `7fe67e86fd0b` |
+| [The Fourier lift: Fourier features, position signals and convolution](../../connection-to-the-shape-of-a-network/fourier-lift/README.md) | **D5** Lift the input when the target is squiggly, and choose the top frequency on purpose | current | `4b1a1956fc62` |
 | [Radial basis functions: the width of a bump is its slope](../../connection-to-the-shape-of-a-network/radial-basis/README.md) | **D5** Lift the input when the target is squiggly, and choose the top frequency on purpose; **A14** Treat frequency, bump width, stride and temperature as one dial | current | `32561c7a6c29` |
 | [Position embeddings](../../connection-to-the-shape-of-a-network/position-embeddings/README.md) | **X2** For a pattern that should hold at any place, score the gap between positions | current | `9b6c69b4fc0a` |
 | [The slope of a network](../../connection-to-the-shape-of-a-network/the-slope-of-a-network/README.md) | **A1** Initialise for a gain of one per layer; **A11** Hold the slope down where robustness matters | current | `80c00533d943` |
@@ -130,12 +130,12 @@ None.
 | [Counting: why a model can draw six fingers](../../connection-to-similarity-and-counting/counting-six-fingers/README.md) | **A10** Do not ask an average to count | current | `522354f1b88e` |
 | [Same kernel, same predictions](../../connection-to-similarity-and-counting/same-kernel/README.md) | **E1** Compare two learners by their kernels before their architectures | current | `b900e3c4f9fb` |
 | [Same kernel, same predictions (early access)](../../connection-to-similarity-and-counting/same-kernel-early-access/README.md) | **E1** Compare two learners by their kernels before their architectures | current | `21510a12960e` |
-| [Sums of waves and fractal curves](../../connection-to-surfaces-and-waves/the-wave-series/README.md) | **S6** Make the fast features small | current | `153688d7344f` |
+| [Sums of waves and fractal curves](../../connection-to-surfaces-and-waves/the-wave-series/README.md) | **S6** Make the fast features small | current | `eb744ca39070` |
 | [Is a Fourier series a fractal?](../../connection-to-surfaces-and-waves/fourier-fractal/README.md) | **S6** Make the fast features small | current | `175aa9eadba9` |
 | [Heat: smoothing as a way to be less steep](../../connection-to-heat-and-smoothing/heat/README.md) | **R5** Read input noise as smoothing, and know its charge | current | `caed8d1d0510` |
 | [Heat and the squiggly line](../../connection-to-heat-and-smoothing/heat-equation/README.md) | **R5** Read input noise as smoothing, and know its charge | current | `6f4c52ebd8f2` |
 | [Gated layers: SwiGLU, products and squiggles](../../connection-to-gated-layers/gated-layers/README.md) | **A6** Where the target needs products, use a gated layer | current | `9d28a7dc9cc1` |
-| [Layers as polarizers](../../connection-to-exotic-hardware-light-and-rubber/polarizers/README.md) | **A3** For depth, use skip connections and normalisation together; **A5** Where units die, use a leaky ReLU | current | `282e7a2b035c` |
+| [Layers as polarizers](../../connection-to-exotic-hardware-light-and-rubber/polarizers/README.md) | **A3** For depth, use skip connections and normalisation together; **A5** Where units die, use a leaky ReLU | current | `7fe0bcef30b3` |
 | [One factor, again and again](../../a-map/one-factor/README.md) | **O1** Keep the learning rate times the sharpness below 2; **O10** Expect the coarse pattern first, and do not read a plateau as the end | current | `8a647b2eb351` |
 | [Three ways to combine slope](../../a-map/combining-slope/README.md) | **A9** Do not expect an averaging layer to add detail; **A3** For depth, use skip connections and normalisation together | current | `e9fe8218ebb5` |
 | [Averages](../../a-map/averages/README.md) | **A9** Do not expect an averaging layer to add detail; **X1** Keep skips and feed-forward layers around attention; **G3** Check a diffusion model for copies of its training set | current | `39feedbdaf3f` |
@@ -158,10 +158,10 @@ A page is here on purpose, with the reason. A page with neither a rule nor a rea
 
 | Page | Why no rule comes from it | Read | Page hash when read |
 |---|---|---|---|
-| [The Squiggly Line Theorem: A Guided Tour of the Proofs](../../README.md) | the contents page of the book | current | `232b82fbe766` |
+| [The Squiggly Line Theorem: A Guided Tour of the Proofs](../../README.md) | the contents page of the book | current | `6a1243209f2b` |
 | [Preface](../../front-and-back-matter/preface/README.md) | the preface: what the book is and how it was made | current | `a6325fbc2c62` |
 | [Preliminaries: the words, with pictures](../../front-and-back-matter/preliminaries/README.md) | definitions and notation only; the rules that use them cite the chapters | current | `38e12410ca35` |
-| [A model that learns](../../the-squiggly-line-theorem/a-model-that-learns/README.md) | it restates the claims of the theorem for sines (and the width theorem of the blind loss) for a sum of sines that trains; the rule about scaling output weights by 1/width is already in the checklist | current | `618bbbcb39b6` |
+| [A model that learns](../../the-squiggly-line-theorem/a-model-that-learns/README.md) | it restates the claims of the theorem for sines (and the width theorem of the blind loss) for a sum of sines that trains; the rule about scaling output weights by 1/width is already in the checklist | current | `335f5ab6e2a5` |
 | [The waves of the primes](../../connection-to-famous-problems/the-waves-of-the-primes/README.md) | number theory; no statement about training | current | `30f08e9c58ce` |
 | [The squiggly line and the Riemann zeta function](../../connection-to-famous-problems/riemann-hypothesis/README.md) | number theory; no statement about training | current | `d45c1f09f3ed` |
 | [Neural collapse: why the classes end up on a simplex](../../connection-to-the-shape-of-a-network/neural-collapse/README.md) | explains an observation (classes end on a centred simplex); it gives nothing to do | current | `0e015f553ef5` |
@@ -172,8 +172,9 @@ A page is here on purpose, with the reason. A page with neither a rule nor a rea
 | [How to read a proof here](../../reading-the-proofs/reading-a-proof/README.md) | how to read a Lean proof; nothing about training | current | `1dbf8ddebcb1` |
 | [Which theorems need no axiom](../../reading-the-proofs/lean-axioms/README.md) | a count of the axioms the proofs use | current | `e9bbeb763330` |
 | [What is not here](../../what-is-not-here/what-is-not-here/README.md) | a list of what the book does not cover | current | `3ccd11f93a93` |
-| [Supporting proofs](../../what-is-not-here/supporting-proofs/README.md) | a list of the proofs by topic and by paper | current | `4cf68fcae289` |
-| [Wishlist and open problems](../../what-is-not-here/wishlist/README.md) | a list of what is not proved yet | current | `17d4c2b4c99e` |
+| [Supporting proofs](../../what-is-not-here/supporting-proofs/README.md) | a list of the proofs by topic and by paper | current | `c302101a78a7` |
+| [Wishlist and open problems](../../what-is-not-here/wishlist/README.md) | a list of what is not proved yet | current | `01ba37cb4952` |
+| [Repository layout](../../what-is-not-here/repository-layout/README.md) | where things are in the repository and how to build the proofs; no rule of thumb for a training run comes from it | current | `805944bcdf9d` |
 | [Glossary](../../front-and-back-matter/glossary/README.md) | the glossary | current | `3b368eb525df` |
 | [Theorem index](../../notes/theorem-index.md) | written by a script from the Lean sources | not followed | not followed |
 | [References](../../front-and-back-matter/references/README.md) | the list of references | not followed | not followed |

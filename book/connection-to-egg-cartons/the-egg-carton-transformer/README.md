@@ -585,6 +585,23 @@ slow wave again.
 
 ![Diagram, a schematic drawn by a notebook from the formulas, not a measurement: a slow wave and a wave whose frequency is larger by two pi, drawn finely, with dots at the whole-number positions where the two agree.](ch60-diagram-whole-number-alias.png)
 
+## The four claims on this page
+
+The four claims of [the theorem for sines](../../the-squiggly-line-theorem/the-sine/README.md) are the distance is squeezed, the average nearest distance vanishes,
+the loss is flat, and a small warp fits any target. Here is what this page says about each, and about two questions
+the theorem does not ask: does the model learn faster, and does it show double descent. The strongest status is
+**proved** (in Lean), then **measured**, **argued** (a reason in words, not yet a Lean theorem), **open**, and **refuted**
+(measured, and the prediction failed). **n/a** means the page trains nothing.
+
+| Claim | Status | Why |
+|---|---|---|
+| Squeezed | proved | Propositions 5 and 6: with a dominant channel, or with rotary positions, the score covers its band within a shorter reach, and the slope tax is the egg carton's. |
+| Vanishes | refuted | argued for real positions (the general theorem applies as for the egg carton), and measured to fail on whole-number positions, which is what a real model has: the nearest distance was 2.44, 2.52, 4.21, 6.54, 6.39, 3.49 at squeezes 1 to 32. |
+| Flat | proved | for the score at one pair of positions before training, by the egg carton theorem; the softmax reads a whole row, so the loss of a head at the start is higher when squeezed (8.50 against 6.83, predicted). |
+| Warp | argued | a score that covers its band within a reach fits any target after a warp of at most that reach (`covering_model_fits_any_target_after_a_small_warp`); not written as one Lean theorem, and real positions are whole numbers. |
+| Learns faster | refuted | the trained head travelled 6.3, 5.6 and 9.5 at squeezes 1, 2 and 4, and at squeeze 8 it did not learn the task in 2000 steps on any of 5 seeds. |
+| Double descent | open | not studied for a head. |
+
 ## 10. What to do with it, and what is not shown
 
 **Sampling the keys less densely.** Because `Q(i)` and `K(j)` are defined at every

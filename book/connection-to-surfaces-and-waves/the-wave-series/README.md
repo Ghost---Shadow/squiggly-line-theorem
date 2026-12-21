@@ -255,6 +255,23 @@ proves only the slope side. The other two claims of the chapter [The theorem for
 every label and no better in expected loss, are not proved here for sums of
 waves with growth.
 
+## The four claims on this page
+
+The four claims of [the theorem for sines](../../the-squiggly-line-theorem/the-sine/README.md) are the distance is squeezed, the average nearest distance vanishes,
+the loss is flat, and a small warp fits any target. Here is what this page says about each, and about two questions
+the theorem does not ask: does the model learn faster, and does it show double descent. The strongest status is
+**proved** (in Lean), then **measured**, **argued** (a reason in words, not yet a Lean theorem), **open**, and **refuted**
+(measured, and the prediction failed). **n/a** means the page trains nothing.
+
+| Claim | Status | Why |
+|---|---|---|
+| Squeezed | proved | the slope of a sum of waves is at most the sum of amplitude times frequency (the lower bound of the sandwich); the upper bound is not proved here. |
+| Vanishes | open | whether a sum of waves covers its band within a reach that shrinks with its frequencies is not shown on this page. |
+| Flat | argued | with independent uniform phases every wave has the same marginal at every input, so the sum has too; this is the egg carton theorem for one input, and it is not written for this page's series. |
+| Warp | open | needs a reach, as for claim 2. |
+| Learns faster | n/a | nothing is trained here. |
+| Double descent | n/a | nothing is trained here. |
+
 ## Run it yourself
 
 The notebook `book/connection-to-surfaces-and-waves/the-wave-series/fourier_series.ipynb` evaluates sums of

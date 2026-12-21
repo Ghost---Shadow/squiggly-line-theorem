@@ -144,6 +144,23 @@ such a network as it grows. That is the open half of claim 2 of the chapter [Two
 
 ![Bars for the model and the same model squeezed by 8, relative to the model. The reach falls to 0.13, the steepest slope rises to 8, and the average loss at the start stays at 1.](before-and-after-squeeze.png)
 
+## The four claims on this page
+
+The four claims of [the theorem for sines](../the-sine/README.md) are the distance is squeezed, the average nearest distance vanishes,
+the loss is flat, and a small warp fits any target. Here is what this page says about each, and about two questions
+the theorem does not ask: does the model learn faster, and does it show double descent. The strongest status is
+**proved** (in Lean), then **measured**, **argued** (a reason in words, not yet a Lean theorem), **open**, and **refuted**
+(measured, and the prediction failed). **n/a** means the page trains nothing.
+
+| Claim | Status | Why |
+|---|---|---|
+| Squeezed | proved | `squiggly_line_theorem_general` in `Compression.lean`: the nearest distance is between the vertical error over `√(1 + (squeeze × slope limit)²)` and `reach / squeeze`. |
+| Vanishes | proved | the same theorem: the expected nearest distance goes to zero as the squeeze grows, because it is at most `reach / squeeze`. |
+| Flat | proved | the same theorem: no expected regression loss changes, because squeezing keeps every one-point marginal. |
+| Warp | proved | the same theorem: a warp of size at most `reach / squeeze` fits any target in the range. |
+| Learns faster | n/a | the theorem is about the model at the start; nothing is trained. |
+| Double descent | n/a | nothing is trained, so there is no test error to plot. |
+
 ## Run it yourself
 
 [`squeeze.ipynb`](squeeze.ipynb) squeezes a model

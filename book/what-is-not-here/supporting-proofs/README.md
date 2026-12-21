@@ -3,7 +3,7 @@
 This page lists everything in the repository that is proved beyond the
 theorem itself. It has two parts: the results topic by topic, and the same
 results paper by paper. The theorem and its proofs are in the
-[README](../../../README.md#7-the-proofs). What is not proved yet is in
+[theorem index](../../notes/theorem-index.md) and the [highlighted sections of the README](../../../README.md#highlighted-sections). What is not proved yet is in
 [`../wishlist/README.md`](../wishlist/README.md).
 
 For a gentle tour of these results, one topic per chapter and in the
@@ -86,10 +86,10 @@ the folders of the pages of the parts below.
 |---|---|
 | Neural tangent kernel, lazy training | The fixed-kernel setting of most rows above. [`Kernel`](../../connection-to-the-wind-tunnel/fourier-and-relu-bridge/Kernel.lean) is the statement that training sees only the kernel. |
 | Implicit bias of gradient descent | It reaches the nearest fit: `gradient_descent_fit_is_the_nearest_fit` in [`LeastAction`](../../fundamentals-the-shortest-trip/the-shortest-trip/LeastAction.lean). |
-| Robustness against accuracy | The slope sandwich of [section 3](../../../README.md#3-why-it-is-true), and the [dimpled manifold](../../connection-to-generalisation-and-robustness/dimpled-manifold/README.md). |
-| Memorising random labels | The travel table of [section 5](../../../README.md#5-where-the-idea-is-right) uses random labels, and [benign overfitting](../../connection-to-generalisation-and-robustness/fitting-the-noise-without-paying/README.md) says when that is harmless. |
+| Robustness against accuracy | The slope sandwich of the chapter [Slope](../../the-squiggly-line-theorem/slope/README.md), and the [dimpled manifold](../../connection-to-generalisation-and-robustness/dimpled-manifold/README.md). |
+| Memorising random labels | The travel table of the chapter [Travel](../../why-networks-obey-it/travel/README.md) uses random labels, and [benign overfitting](../../connection-to-generalisation-and-robustness/fitting-the-noise-without-paying/README.md) says when that is harmless. |
 | Kernel trick, support vector machines | A squiggly line or boundary is a flat plane after a lift, and prediction needs only the kernel: [`Lift`](../../connection-to-the-shape-of-a-network/the-lift/Lift.lean), [note](../../connection-to-the-shape-of-a-network/kernel-trick/README.md). |
-| Random Fourier features | The model of [section 5](../../../README.md#5-where-the-idea-is-right). |
+| Random Fourier features | The model of the chapter [Travel](../../why-networks-obey-it/travel/README.md). |
 | Dying ReLU | "Dead stays dead" in [`MarkovChains`](../../fundamentals-attention/attention-one-step-of-training/MarkovChains.lean). |
 | Grokking, and double descent over training time | Argued from the clocks in [spectral bias](../../fundamentals-strong-directions-first/spectral-bias/README.md). Not proved. |
 

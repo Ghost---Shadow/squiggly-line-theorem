@@ -184,6 +184,7 @@ lists them in that order.
 
 - [Supporting proofs](../what-is-not-here/supporting-proofs/README.md)
 - [Wishlist and open problems](../what-is-not-here/wishlist/README.md)
+- [Repository layout](../what-is-not-here/repository-layout/README.md)
 - [Literature Survey: Squiggly Line Conjecture](../what-is-not-here/literature-survey/README.md)
 - [An audit of the connections](../what-is-not-here/an-audit-of-the-connections/README.md)
 

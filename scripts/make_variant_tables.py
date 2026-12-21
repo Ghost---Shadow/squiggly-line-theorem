@@ -11,7 +11,7 @@ that holds the table. The check also fails when a page is missing or a status is
 Every column header links to the page, and the anchor, that explains it (`FEATURE_COLUMNS`, `CLAIM_COLUMNS`). The data
 file is the source of truth and is kept by hand: nothing is read from the Markdown pages, and the site build's link
 check catches an anchor that no longer exists. The check here only fails when a file is gone. A status says what the page does, and it is the author's reading of the page: change the data file in the same
-commit as the page. `-` means the page does not state that claim ("not stated"). Every row is in both tables, in the same order (the fewest yes first). Standard library only.
+commit as the page. `n/a` means the page trains nothing, so the cell does not apply; `-` means the page does not state it ("not stated"). Every row is in both tables, in the same order (the fewest yes first). Standard library only.
 """
 import os
 import pathlib
@@ -22,9 +22,9 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 
 DATA = ROOT / "scripts" / "variants.tsv"
 TARGETS = [ROOT / "book/the-squiggly-line-theorem/the-sine/README.md", ROOT / "README.md"]
-STATUSES = {"proved", "measured", "argued", "open", "refuted", "-"}
+STATUSES = {"proved", "measured", "argued", "open", "refuted", "n/a", "-"}
 # A colour for each cell, as a square, because a table in Markdown has no background colour.
-COLOURS = {"yes": "🟩", "no": "🟥", "proved": "🟩", "measured": "🟨", "argued": "🟧", "open": "🟦", "refuted": "🟥", "-": "⬜"}
+COLOURS = {"yes": "🟩", "no": "🟥", "proved": "🟩", "measured": "🟨", "argued": "🟧", "open": "🟦", "refuted": "🟥", "n/a": "⬜", "-": "⬜"}
 FEATURE_VALUES = {"yes", "no"}
 SINE = "the-squiggly-line-theorem/the-sine/README.md"
 LEARNS = "the-squiggly-line-theorem/a-model-that-learns/README.md"

@@ -335,20 +335,20 @@ which of the four claims survive in its setting and which are open.
 **What each page shows about the four claims.** The four claims of the theorem for sines are named for what they say: the distance is squeezed, the average
 nearest distance vanishes, the loss is flat, and a small warp fits any target. Each cell is the strongest thing
 the page does: 🟩 **proved** in Lean, 🟨 **measured** by its notebook, 🟧 **argued** in words, 🟦 **open**, 🟥 **refuted**,
-⬜ the page does not state it. In the first table 🟩 is yes and 🟥 is no. The pages are sorted from the fewest yes to the most.
+⬜ not applicable, the page trains nothing. In the first table 🟩 is yes and 🟥 is no. The pages are sorted from the fewest yes to the most.
 "Learns faster" asks whether a model that starts nearer trains in fewer steps.
 
 <!-- variants:begin claims -->
 | Page | [Squeezed](README.md#claim-1-the-distance-is-squeezed-between-two-bounds) | [Vanishes](README.md#claim-2-the-average-nearest-distance-goes-to-zero) | [Flat](README.md#claim-3-the-average-loss-is-the-same-at-every-frequency) | [Warp](README.md#claim-4-a-small-shift-of-the-input-fits-any-target-in-the-band) | [Learns faster](../a-model-that-learns/README.md#does-it-learn-faster) | [Double descent](../../connection-to-double-descent/double-descent/README.md) |
 |---|---|---|---|---|---|---|
-| [The theorem for sines](README.md) | 🟩 proved | 🟩 proved | 🟩 proved | 🟩 proved | ⬜ not stated | ⬜ not stated |
-| [Sums of waves and fractal curves](../../connection-to-surfaces-and-waves/the-wave-series/README.md) | 🟩 proved | ⬜ not stated | ⬜ not stated | ⬜ not stated | ⬜ not stated | ⬜ not stated |
-| [A model that learns](../a-model-that-learns/README.md) | 🟩 proved | 🟨 measured | 🟩 proved | 🟨 measured | 🟨 measured | ⬜ not stated |
-| [The egg carton](../../connection-to-egg-cartons/the-egg-carton/README.md) | 🟩 proved | ⬜ not stated | 🟩 proved | ⬜ not stated | ⬜ not stated | ⬜ not stated |
-| [The egg carton transformer](../../connection-to-egg-cartons/the-egg-carton-transformer/README.md) | 🟩 proved | ⬜ not stated | 🟩 proved | ⬜ not stated | ⬜ not stated | ⬜ not stated |
-| [Folds](../../connection-to-the-wind-tunnel/folds/README.md) | 🟩 proved | ⬜ not stated | ⬜ not stated | ⬜ not stated | ⬜ not stated | ⬜ not stated |
-| [Double descent for the egg carton](../../connection-to-egg-cartons/double-descent-egg-carton/README.md) | ⬜ not stated | ⬜ not stated | ⬜ not stated | ⬜ not stated | ⬜ not stated | 🟨 measured |
-| [The theorem for any function](../any-function/README.md) | 🟩 proved | ⬜ not stated | 🟩 proved | ⬜ not stated | ⬜ not stated | ⬜ not stated |
+| [The theorem for sines](README.md) | 🟩 proved | 🟩 proved | 🟩 proved | 🟩 proved | ⬜ n/a | ⬜ n/a |
+| [Sums of waves and fractal curves](../../connection-to-surfaces-and-waves/the-wave-series/README.md) | 🟩 proved | 🟦 open | 🟧 argued | 🟦 open | ⬜ n/a | ⬜ n/a |
+| [A model that learns](../a-model-that-learns/README.md) | 🟩 proved | 🟨 measured | 🟩 proved | 🟨 measured | 🟨 measured | 🟦 open |
+| [The egg carton](../../connection-to-egg-cartons/the-egg-carton/README.md) | 🟩 proved | 🟧 argued | 🟩 proved | 🟧 argued | 🟥 refuted | 🟨 measured |
+| [The egg carton transformer](../../connection-to-egg-cartons/the-egg-carton-transformer/README.md) | 🟩 proved | 🟥 refuted | 🟩 proved | 🟧 argued | 🟥 refuted | 🟦 open |
+| [Folds](../../connection-to-the-wind-tunnel/folds/README.md) | 🟩 proved | 🟩 proved | 🟨 measured | 🟧 argued | ⬜ n/a | ⬜ n/a |
+| [Double descent for the egg carton](../../connection-to-egg-cartons/double-descent-egg-carton/README.md) | 🟧 argued | 🟦 open | 🟦 open | 🟦 open | 🟦 open | 🟨 measured |
+| [The theorem for any function](../any-function/README.md) | 🟩 proved | 🟩 proved | 🟩 proved | 🟩 proved | ⬜ n/a | ⬜ n/a |
 <!-- variants:end -->
 
 The tables are made from `scripts/variants.tsv` by `scripts/make_variant_tables.py`, and CI checks them.
