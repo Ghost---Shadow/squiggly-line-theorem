@@ -387,6 +387,39 @@ sine with a random phase is the standard example (`squiggly_line_theorem`, with
 [the theorem for any function](book/the-squiggly-line-theorem/any-function/README.md) and
 [`book/details-the-theorem/phase-matching/README.md`](book/details-the-theorem/phase-matching/README.md).
 
+### The variants
+
+**Which pages test which model.** Yes or no for what the model of the page has.
+
+<!-- variants:begin features -->
+| Page | [Learnable](book/the-squiggly-line-theorem/a-model-that-learns/README.md) | [2 inputs](book/connection-to-egg-cartons/the-egg-carton/README.md) | [More than 2 inputs](book/connection-to-egg-cartons/the-egg-carton/README.md#more-than-two-inputs) | [Multiple layers](book/connection-to-the-wind-tunnel/folds/README.md#depth-is-the-logarithm-of-frequency) | [Uses ReLU](book/connection-to-the-wind-tunnel/folds/README.md) |
+|---|---|---|---|---|---|
+| [The theorem for sines](book/the-squiggly-line-theorem/the-sine/README.md) | no | no | no | no | no |
+| [A model that learns](book/the-squiggly-line-theorem/a-model-that-learns/README.md) | yes | no | no | no | no |
+| [The theorem for any function](book/the-squiggly-line-theorem/any-function/README.md) | any | any | any | any | any |
+| [The egg carton](book/connection-to-egg-cartons/the-egg-carton/README.md) | no | yes | yes | no | no |
+| [The egg carton transformer](book/connection-to-egg-cartons/the-egg-carton-transformer/README.md) | yes | yes | no | no | no |
+| [Folds](book/connection-to-the-wind-tunnel/folds/README.md) | no | no | no | yes | yes |
+| [Sums of waves and fractal curves](book/connection-to-surfaces-and-waves/the-wave-series/README.md) | no | no | no | no | no |
+<!-- variants:end -->
+
+**What each page shows about the four claims.** The claims are named for what they say: the distance is squeezed
+(claim 1), the average nearest distance vanishes (claim 2), the loss is flat (claim 3) and a small warp fits
+any target (claim 4). Each cell is the strongest thing the page does: **proved** in Lean, **measured** by its
+notebook, **argued** in words, **open**, or **refuted**. A dash means the page does not state that claim.
+"Learns faster" asks whether a model that starts nearer trains in fewer steps.
+
+<!-- variants:begin claims -->
+| Page | [Claim 1, squeezed](book/the-squiggly-line-theorem/the-sine/README.md#claim-1-the-distance-is-squeezed-between-two-bounds) | [Claim 2, vanishes](book/the-squiggly-line-theorem/the-sine/README.md#claim-2-the-average-nearest-distance-goes-to-zero) | [Claim 3, flat](book/the-squiggly-line-theorem/the-sine/README.md#claim-3-the-average-loss-is-the-same-at-every-frequency) | [Claim 4, warp](book/the-squiggly-line-theorem/the-sine/README.md#claim-4-a-small-shift-of-the-input-fits-any-target-in-the-band) | [Learns faster](book/the-squiggly-line-theorem/a-model-that-learns/README.md#does-it-learn-faster) |
+|---|---|---|---|---|---|
+| [The theorem for sines](book/the-squiggly-line-theorem/the-sine/README.md) | proved | proved | proved | proved | – |
+| [A model that learns](book/the-squiggly-line-theorem/a-model-that-learns/README.md) | proved | measured | proved | measured | measured |
+| [The theorem for any function](book/the-squiggly-line-theorem/any-function/README.md) | proved | – | proved | – | – |
+| [The egg carton](book/connection-to-egg-cartons/the-egg-carton/README.md) | proved | – | proved | – | – |
+<!-- variants:end -->
+
+The tables are made from `scripts/variants.tsv` by `scripts/make_variant_tables.py`, and CI checks them.
+
 ## 3. Why it is true
 
 The picture measures the distance from a data point to the nearest point of

@@ -48,7 +48,7 @@ build_page() {
     rest="$(dirname "$rest")"
   done
 
-  printf '<div class="topbar"><a href="%sindex.html">%s</a></div>\n' "$root" "$book_title" \
+  printf '<div class="topbar"><a href="%sindex.html">%s</a><a class="github" href="https://github.com/Ghost---Shadow/squiggly-line-theorem">GitHub</a></div>\n' "$root" "$book_title" \
     > "$parts/before.html"
   sed "s|LICENSE_PAGE|${root}front-and-back-matter/license/index.html|" "$parts/after.template" > "$parts/after.html"
 

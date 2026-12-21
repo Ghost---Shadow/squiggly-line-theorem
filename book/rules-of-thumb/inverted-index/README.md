@@ -24,7 +24,7 @@ None.
 
 | Page | Rules of thumb collected from it | Read | Page hash when read |
 |---|---|---|---|
-| [The theorem for sines](../../the-squiggly-line-theorem/the-sine/README.md) | **S7** Do not expect a bigger model to start with a lower loss | current | `c9ff0f260d37` |
+| [The theorem for sines](../../the-squiggly-line-theorem/the-sine/README.md) | **S7** Do not expect a bigger model to start with a lower loss | current | `85f525d720a4` |
 | [Two distances](../../the-squiggly-line-theorem/two-distances/README.md) | **S7** Do not expect a bigger model to start with a lower loss; **H3** Size the sampling grid for the steepest curve, and report the vertical error beside any distance | current | `210adc736664` |
 | [Slope](../../the-squiggly-line-theorem/slope/README.md) | **D1** Where the target is steep, plan for more data | current | `6d3ae647a684` |
 | [Nearness](../../the-squiggly-line-theorem/nearness/README.md) | **H3** Size the sampling grid for the steepest curve, and report the vertical error beside any distance; **A12** For a shape, learn the distance field and step by its value | current | `889d3e0ce34a` |

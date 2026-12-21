@@ -40,6 +40,13 @@ so that a change of the reading order breaks nothing. `python scripts/link_chapt
 a `chapter 5` typed by habit, and `--check` runs in CI. Dated records (`PROGRESS.md`, release notes, hand-off notes,
 dated proposals) keep their numbers.
 
+## The tables of the variants
+
+The two tables of the variants (what each model has, what each page shows about the four claims) are made by
+`python scripts/make_variant_tables.py --write` from `scripts/variants.tsv`, into the sine page and `README.md`;
+`--check` runs in CI. A new variant is a new row there, in the same commit as its page. Every row and column header
+links to a page.
+
 ## Previous and next page
 
 The last line of every page of the reading order (`book/README.md`) is made by

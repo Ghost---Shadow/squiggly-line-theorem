@@ -52,7 +52,9 @@ body {
   font-family: system-ui, sans-serif;
   font-size: 0.95rem;
 }
+.topbar { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
 .topbar a { color: var(--fg); text-decoration: none; font-weight: 600; }
+.topbar a.github { font-weight: 400; font-size: 0.9rem; color: var(--link); }
 body > :not(.topbar) {
   max-width: 46rem;
   margin-left: auto;

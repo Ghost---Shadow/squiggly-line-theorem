@@ -2,7 +2,7 @@
 README.md	232b82fbe766	the contents page of the book
 front-and-back-matter/preface/README.md	a6325fbc2c62	the preface: what the book is and how it was made
 front-and-back-matter/preliminaries/README.md	38e12410ca35	definitions and notation only; the rules that use them cite the chapters
-the-squiggly-line-theorem/the-sine/README.md	c9ff0f260d37	
+the-squiggly-line-theorem/the-sine/README.md	85f525d720a4	
 the-squiggly-line-theorem/a-model-that-learns/README.md	618bbbcb39b6	it restates the claims of the theorem for sines (and the width theorem of the blind loss) for a sum of sines that trains; the rule about scaling output weights by 1/width is already in the checklist
 the-squiggly-line-theorem/two-distances/README.md	210adc736664	
 the-squiggly-line-theorem/slope/README.md	6d3ae647a684	

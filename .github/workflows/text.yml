@@ -19,6 +19,8 @@ on:
       - 'scripts/make_references_page.py'
       - 'scripts/make_navigation.py'
       - 'scripts/link_chapter_references.py'
+      - 'scripts/make_variant_tables.py'
+      - 'scripts/variants.tsv'
       - 'scripts/find_theorem.py'
       - 'scripts/rules_of_thumb.py'
       - 'scripts/make_rules_skill.py'
@@ -54,6 +56,8 @@ jobs:
         run: python3 scripts/sync_reuse_claims.py --check
       - name: The references page is made from references.bib
         run: python3 scripts/make_references_page.py --check
+      - name: The tables of the variants are made from scripts/variants.tsv
+        run: python3 scripts/make_variant_tables.py --check
       - name: No chapter is named by its number in the prose
         run: python3 scripts/link_chapter_references.py --check
       - name: The Previous and Next line of every page follows the reading order
