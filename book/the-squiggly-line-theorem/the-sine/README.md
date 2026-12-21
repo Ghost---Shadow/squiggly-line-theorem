@@ -348,7 +348,7 @@ the page does: 🟩 **proved** in Lean, 🟨 **measured** by its notebook, 🟧 
 | [Folds](../../connection-to-the-wind-tunnel/folds/README.md) | 🟩 proved | 🟩 proved | 🟨 measured | 🟧 argued | ⬜ n/a | ⬜ n/a | 🟧 argued | ⬜ not stated |
 | [Double descent for the egg carton](../../connection-to-egg-cartons/double-descent-egg-carton/README.md) | 🟧 argued | 🟦 open | 🟦 open | 🟦 open | 🟦 open | 🟨 measured | 🟧 argued | ⬜ not stated |
 | [The egg carton transformer](../../connection-to-egg-cartons/the-egg-carton-transformer/README.md) | 🟩 proved | 🟥 refuted | 🟩 proved | 🟧 argued | 🟥 refuted | 🟦 open | 🟧 argued | ⬜ not stated |
-| [The theorem for any function](../any-function/README.md) | 🟩 proved | 🟩 proved | 🟩 proved | 🟩 proved | ⬜ n/a | ⬜ n/a | 🟧 argued | ⬜ not stated |
+| [The theorem for any function](../any-function/README.md) | 🟩 proved | 🟩 proved | 🟩 proved | 🟩 proved | 🟦 open | 🟦 open | 🟧 argued | ⬜ not stated |
 <!-- variants:end -->
 
 The tables are made from `scripts/variants.tsv` by `scripts/make_variant_tables.py`, and CI checks them.
