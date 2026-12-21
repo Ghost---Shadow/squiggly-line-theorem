@@ -8,7 +8,7 @@ For the section on distilling:
 [`Amplification.lean`](../../connection-to-double-descent/amplification/Amplification.lean),
 note [`amplification.md`](../../connection-to-double-descent/amplification/README.md),
 notebook [`amplification.ipynb`](../../connection-to-double-descent/amplification/amplification.ipynb).
-**You need:** chapters 5, 9 and 33.
+**You need:** the chapters [Slope](../../the-squiggly-line-theorem/slope/README.md), [Folds](../../connection-to-the-wind-tunnel/folds/README.md) and [Depth against width](../../fundamentals-depth-against-width/depth-against-width/README.md).
 
 This chapter looks for a connection between the squiggly line and P versus NP, a
 famous open question about computers. Nothing in it is progress on that question.
@@ -51,7 +51,7 @@ count    0  1  2  3  4
 parity   0  1  0  1  0
 ```
 
-Use the tent layer of chapter 9, `2 × relu(input) − 4 × relu(input − 1/2)`, which
+Use the tent layer of the chapter [Folds](../../connection-to-the-wind-tunnel/folds/README.md), `2 × relu(input) − 4 × relu(input − 1/2)`, which
 has two neurons. It sends `input` to `2 × input` up to one half and to
 `2 − 2 × input` after. Four bits is `2^2`, so use two layers and feed in the share
 of bits that are on: 0, 1/4, 1/2, 3/4, 1.
@@ -153,11 +153,11 @@ that is 1,023 units against 20 neurons.
 The flip changes the one bit and leaves the others alone, so the count moves by
 exactly one, which swaps even and odd.
 
-**The deep network.** This is `Depth.lean`, which chapter 9 met. Each tent layer
+**The deep network.** This is `Depth.lean`, which the chapter [Folds](../../connection-to-the-wind-tunnel/folds/README.md) met. Each tent layer
 doubles the number of turns, and on the grid of shares `0, 1/2^L, ..., 1` the stack
 alternates between 0 and 1. The count over `2^L` is a grid point (`tent_layers_zigzag_on_the_grid`).
 
-**The shallow network.** This is chapter 33 read for parity. "Closer than one half
+**The shallow network.** This is the chapter [Depth against width](../../fundamentals-depth-against-width/depth-against-width/README.md) read for parity. "Closer than one half
 to the parity" means below one half at an even count and above one half at an odd
 count (every count is the count of some string, `some_bit_string_has_each_count`).
 A ReLU unit is flat on one side of its kink and straight on the other, so on a
@@ -244,10 +244,10 @@ gradient descent trains every day.
 
 ## How this meets the squiggly line
 
-Through **folds** (chapter 9) and **depth against width** (chapter 33): `L` tent
+Through **folds** (the chapter [Folds](../../connection-to-the-wind-tunnel/folds/README.md)) and **depth against width** (the chapter [Depth against width](../../fundamentals-depth-against-width/depth-against-width/README.md)): `L` tent
 layers give `2^L` turns from `2 L` neurons, while a wide and shallow network pays
 one unit per turn. "Squiggly" has two senses here. For a curve it means slope and
-reach (chapters 5 and 6). For a function of bits it means sensitivity or high
+reach (the chapters [Slope](../../the-squiggly-line-theorem/slope/README.md) and [Nearness](../../the-squiggly-line-theorem/nearness/README.md)). For a function of bits it means sensitivity or high
 frequency. Parity read through the count of bits is a zigzag in the first sense
 too, and that is the only place where a proof joins the two. Elsewhere only the
 word joins them, and the author's reading of the barrier.

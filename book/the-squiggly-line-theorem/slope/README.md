@@ -2,15 +2,15 @@
 
 **In the repository:**
 [`Sandwich.lean`](Sandwich.lean).
-**You need:** chapters 3 and 4.
+**You need:** the chapters [Two distances](../two-distances/README.md) and [How to read a proof here](../../reading-the-proofs/reading-a-proof/README.md).
 
 > **Why it matters.** It turns "closer" into a requirement. A curve that passes only as far away as its vertical error, the furthest it can be, can be flat: a flat line does that. A curve that passes 100 times closer than its vertical error must be steep somewhere, with a slope of about 100. So nearness can never be read alone. The slope always comes with it.
 >
-> **Where it fits.** Chapter 6 shows that a squiggly curve is close. This chapter says what being that close forces. Chapter 1 puts the two together.
+> **Where it fits.** The chapter [Nearness](../nearness/README.md) shows that a squiggly curve is close. This chapter says what being that close forces. The chapter [The theorem for sines](../the-sine/README.md) puts the two together.
 
 ## The idea
 
-Chapter 3 had two distances, and an example where they differed: the line
+The chapter [Two distances](../two-distances/README.md) had two distances, and an example where they differed: the line
 `y = 3x` had vertical error 1 at the point `(0, 1)` and nearest distance
 0.32. The line could pass that close only because it is steep.
 
@@ -39,7 +39,7 @@ There is no other currency.
 
 ## The statement
 
-The right side of the sandwich is the theorem you read in chapter 4. This
+The right side of the sandwich is the theorem you read in the chapter [How to read a proof here](../../reading-the-proofs/reading-a-proof/README.md). This
 is the left side.
 
 ```lean
@@ -57,7 +57,7 @@ theorem vertical_error_is_at_most_stretch_times_nearest_distance
 
 `LipschitzWith slope_limit model` is how Lean says "the model's slope is
 never more than `slope_limit`": two outputs differ by at most
-`slope_limit` times the distance between their inputs. Chapter 4 explains
+`slope_limit` times the distance between their inputs. The chapter [How to read a proof here](../../reading-the-proofs/reading-a-proof/README.md) explains
 this line and the bracketed `Inputs` line above it. The claim is the
 left side of the sandwich with the square root moved across.
 

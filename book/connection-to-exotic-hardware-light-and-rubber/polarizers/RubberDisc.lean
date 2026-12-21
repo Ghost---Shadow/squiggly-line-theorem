@@ -18,7 +18,7 @@ with the force.
   passes `sin(2 * axis_angle) ^ 2 * sin(delay / 2) ^ 2` of the light.
 * `half_wave_disc_is_twice_a_polarizer_plate`: a disc squeezed to a delay
   of half a wave, at any angle, passes twice the amplitude of the polarizer
-  plate of chapter 13 at the same angle, with the same sign. That is four
+  plate of the chapter “Layers as polarizers” at the same angle, with the same sign. That is four
   times the light.
 * `squeezing_one_more_wave_changes_nothing`: the fringes wrap; a delay of
   one more full wave gives the same light.
@@ -169,7 +169,7 @@ theorem disc_between_crossed_polarizers
 
 /-- **A half-wave disc is twice a polarizer plate.** Squeezed to a delay of
 half a wave, a disc at any angle passes, between crossed polarizers, twice
-the amplitude of the polarizer plate of chapter 13 at the same angle
+the amplitude of the polarizer plate of the chapter “Layers as polarizers” at the same angle
 (`plate_between_crossed_polarizers`), with the same sign. So an array of
 half-wave discs can stand in for a trained polarizer plate, with four times
 the light. -/

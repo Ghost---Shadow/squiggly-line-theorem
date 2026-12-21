@@ -1818,7 +1818,7 @@ write the name.
 #### [SineModel.lean](../../book/the-squiggly-line-theorem/a-model-that-learns/SineModel.lean): The sine model: a sum of sines, one for each whole frequency.
 
 - `sine_model_slope_is_at_most_the_sum_of_frequency_times_amplitude`: The slope of a sum of sines is at most the sum of `frequency * |amplitude|`. (ch 2)
-- `nearest_distance_of_a_sine_model_is_at_least_the_slope_bound`: Claim 1 of chapter 1, lower bound, for the sine model. (ch 2)
+- `nearest_distance_of_a_sine_model_is_at_least_the_slope_bound`: Claim 1 of the chapter “The theorem for sines”, lower bound, for the sine model. (ch 2)
 
 ### the-squiggly-line-theorem/any-function
 

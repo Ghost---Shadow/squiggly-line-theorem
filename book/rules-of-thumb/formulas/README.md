@@ -54,7 +54,7 @@ For training, the "something" is the error along one pattern, the repeat is a st
 
 $$\rho_k \;=\; 1-\eta\,(s_k+\mu)$$
 
-This is chapter 14, [One factor, again and again](../../a-map/one-factor/README.md). Each rule below
+This is the chapter [One factor, again and again](../../a-map/one-factor/README.md), [One factor, again and again](../../a-map/one-factor/README.md). Each rule below
 is this formula solved for a different unknown.
 
 | Solve for | Step | Result | Rule |

@@ -21,7 +21,7 @@ words first and its Lean statement only if you want the exact hypotheses.
 [The wind tunnel, in plain words](../../connection-to-the-wind-tunnel/wind-tunnel-and-polarizers/README.md). *Slope limit*
 (the Lipschitz constant) and *squiggle* each have a picture in
 [Preliminaries](../../front-and-back-matter/preliminaries/README.md). Attention as a weighted average is
-[chapter 37](../../fundamentals-attention/attention/README.md).
+the chapter [Attention](../../fundamentals-attention/attention/README.md).
 
 **Markers.** Each claim is marked **proved** (in Lean), **measured** (in the
 notebook), **recollected** (from the literature, not checked here), **argued** (a reason in
@@ -310,7 +310,7 @@ Below the wall the two fits are the same fit.
 **Does the doubling of squiggles mean a double descent against the loop count?** Not by
 itself (**argued**; **measured** in Section 8). A double descent needs a model that can
 just fit its training labels at some size and has many ways to fit them beyond it
-([chapter 62](../../connection-to-double-descent/double-descent/README.md)). Three cases:
+(the chapter [Double descent](../../connection-to-double-descent/double-descent/README.md)). Three cases:
 
 - **The last output alone.** It has `2^T` pieces, but its readout has two numbers. It
   cannot fit 20 noisy labels at any `T`, so there is no wall and no peak.

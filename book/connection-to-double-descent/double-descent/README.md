@@ -18,9 +18,9 @@ side wins. Section 7 is what the peak says about wrong labels. Section 8 is what
 it. Read a theorem's plain words first and its Lean statement only if you want the exact
 hypotheses.
 
-**Prerequisites.** **You need:** chapters 10 (travel), 10 (the kernel), 20 (weight decay and
+**Prerequisites.** **You need:** the chapters [Travel](../../why-networks-obey-it/travel/README.md) (travel), 10 (the kernel), 20 (weight decay and
 early stopping), 43 (bias and variance) and 44 (benign overfitting). Section 6 also uses
-chapter 51 (the egg carton).
+the chapter [The egg carton](../../connection-to-egg-cartons/the-egg-carton/README.md) (the egg carton).
 
 **Markers.** Each statement is marked. **Proved**: checked by Lean in the files above.
 **Measured**: a number from a notebook. **Recollected**: from the literature, not checked
@@ -77,7 +77,7 @@ def predict(new_features, weights):        # new_features: [m, p]
 ```
 
 Everything below is for such a fit. A network trained by gradient descent is covered only
-as far as it behaves like one (chapter 43).
+as far as it behaves like one (the chapter [Same kernel, same predictions](../../connection-to-similarity-and-counting/same-kernel/README.md)).
 
 ## 3. An example you can do by hand
 
@@ -142,7 +142,7 @@ the matrix is square and the two views agree.
 ![The weakest strength against the number of features, on a log scale, for 20 training points: it falls to a sharp dip at 20 features and rises again.](../../connection-to-the-wind-tunnel/relu-tent-families/double_descent_weakest_strength.png)
 
 **From strength to travel to error.** The theorem needs no labels. The labels enter through
-three results of chapter 11 and its page:
+three results of the chapter [The kernel](../../why-networks-obey-it/the-kernel/README.md) and its page:
 
 - A part of the labels along a pattern costs its size divided by the square root of the
   strength (`travel_along_a_direction_equals_residual_over_root_of_strength`). A weak
@@ -203,7 +203,7 @@ average square is the noise variance times the sum of the squared weights.
 
 **Idea of the proof.** The fit is linear in the labels, so the prediction from noisy
 labels is the prediction from clean labels plus the same weighted sum of the noise. The
-cross term averages to zero. This is the bias and variance split of chapter 44 with the
+cross term averages to zero. This is the bias and variance split of the chapter [Bias and variance](../../fundamentals-bias-and-variance/bias-and-variance/README.md) with the
 variance written out.
 
 The peak of the curve is a peak of the amplification: a new input uses a pattern that the
@@ -319,7 +319,7 @@ and what was measured.
   the worst choice, and a little more data can put a model there that was safe before.
 - **Refuse the weak pattern.** Weight decay and early stopping both do, and early stopping
   does it at least as firmly (`early_stopping_leaves_at_most_what_weight_decay_leaves`,
-  chapter 21). Either flattens the peak.
+  the chapter [Weight decay and early stopping](../../fundamentals-weight-decay-and-early-stopping/weight-decay-and-early-stopping/README.md)). Either flattens the peak.
 - **On the left, use fewer features than half the points**, and fewer still when the labels
   are noisy or the inputs have more than one dimension.
 - **On the right, scale the features so that the gentle ones are cheap.** That is what made
@@ -330,11 +330,11 @@ and what was measured.
 ## How this meets the squiggly line
 
 A model that goes wild between its training points is a squiggly line bought with travel.
-Chapter 5 showed that nearness is paid for with slope, and chapter 10 that slope is paid for
-with travel. The wall is where the travel is largest, because the kernel of chapter 11 has
+The chapter [Slope](../../the-squiggly-line-theorem/slope/README.md) showed that nearness is paid for with slope, and the chapter [Travel](../../why-networks-obey-it/travel/README.md) that slope is paid for
+with travel. The wall is where the travel is largest, because the kernel of the chapter [The kernel](../../why-networks-obey-it/the-kernel/README.md) has
 its weakest pattern there. Far past the wall the fit is squiggly only where the labels force
 it to be, at the noisy points themselves, and gentle in between: the benign overfitting of
-chapter 45.
+the chapter [Benign overfitting](../../connection-to-generalisation-and-robustness/benign-overfitting/README.md).
 
 ## What is not shown
 
@@ -361,7 +361,7 @@ jupyter nbconvert --to notebook --execute --inplace book/connection-to-double-de
 ```
 
 Each notebook states its predictions before its runs and prints a table of what held. The
-sweep of chapter 11's notebook, [`the_kernel.ipynb`](the_kernel.ipynb),
+sweep of the chapter [The kernel](../../why-networks-obey-it/the-kernel/README.md)'s notebook, [`the_kernel.ipynb`](the_kernel.ipynb),
 gives the table of Section 1 to within the spread of different data sets.
 
 ## Check yourself

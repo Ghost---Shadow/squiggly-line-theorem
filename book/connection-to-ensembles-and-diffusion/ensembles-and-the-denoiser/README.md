@@ -3,7 +3,7 @@
 **In the repository:**
 [`Averaging.lean`](../../connection-to-transformers/test-time-compute/Averaging.lean),
 note [`averaging.md`](../averaging/README.md).
-**You need:** chapters 12, 15, 16 and 37.
+**You need:** the chapters [The lift](../../connection-to-the-shape-of-a-network/the-lift/README.md), [Three ways to combine slope](../../a-map/combining-slope/README.md), [Averages](../../a-map/averages/README.md) and [Attention](../../fundamentals-attention/attention/README.md).
 
 ## The idea
 
@@ -97,7 +97,7 @@ noncomputable def DENOISE_IDEALLY
 the noisy input, whose tokens are the training examples, and whose score
 is minus the squared distance divided by twice the squared noise level.
 
-`‖ ... ‖` is the length of a vector. `ATTEND` is the head of chapter 37.
+`‖ ... ‖` is the length of a vector. `ATTEND` is the head of the chapter [Attention](../../fundamentals-attention/attention/README.md).
 
 ```lean
 /-- **No other guess is better.** Among all outputs `other_output`, the ideal
@@ -153,7 +153,7 @@ best-guess result. The hull statement is `attention_output_lies_among_the_values
 
 **Why ensembles work.** The gain is exactly the disagreement. If the
 members agree, there is nothing to gain, and if they err on different
-sides, the gain is large. The spread is the variance term of chapter 44.
+sides, the gain is large. The spread is the variance term of the chapter [Bias and variance](../../fundamentals-bias-and-variance/bias-and-variance/README.md).
 
 **Measured.** Thirty fitted models, each linear in its weights, are averaged with equal shares. The purple curve is the squared error of the average. The green curve is the average squared error of the same models, which the theorem bounds it by. The black circles are that average error minus the spread, computed apart, and they sit on the purple curve; that is an identity (the circles are the green curve minus the spread, and the gain equals the spread), not a result.
 
@@ -177,13 +177,13 @@ reach the target. Why they do not, and what they draw instead, is
 
 ## How this meets the squiggly line
 
-Through **averages** (chapter 16). The theorem says a line gets near the
+Through **averages** (the chapter [Averages](../../a-map/averages/README.md)). The theorem says a line gets near the
 data by being steep, and an average is no steeper than the steepest of
 its members. Each member fits the data by being squiggly in its own way.
 Between the data points the squiggles disagree and the average cancels
 them. That the ensemble thereby gives back some of the slope its members
 paid for is **argued**. The denoiser's shares are set by nearness
-(chapter 6) to the training set.
+(the chapter [Nearness](../../the-squiggly-line-theorem/nearness/README.md)) to the training set.
 
 ## Run it yourself
 
@@ -236,7 +236,7 @@ Run it with `jupyter nbconvert --to notebook --execute --inplace book/connection
 - **Why real diffusion models make new images.** Open.
 - **Weight averaging for networks.** Only the linear case is proved. For
   two weights multiplied, the midpoint between a fit and its mirror image
-  outputs zero (`halfway_to_the_mirror_image_everything_is_lost`, chapter 36).
+  outputs zero (`halfway_to_the_mirror_image_everything_is_lost`, the chapter [The landscape: connected fits and collapsed classes](../../connection-to-the-shape-of-a-network/the-landscape/README.md)).
 - **Ensembles under other losses.** The split is for squared error.
 
 ## Check yourself

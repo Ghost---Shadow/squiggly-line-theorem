@@ -4,14 +4,14 @@
 [`Attention.lean`](Attention.lean),
 [`AttentionRate.lean`](AttentionRate.lean),
 note [`README.md`](../attention-one-step-of-training/README.md).
-**You need:** chapters 11, 12 and 16.
+**You need:** the chapters [The kernel](../../why-networks-obey-it/the-kernel/README.md), [The lift](../../connection-to-the-shape-of-a-network/the-lift/README.md) and [Averages](../../a-map/averages/README.md).
 
 ## The idea
 
 If you have read how a transformer works, you have met the attention
 head: every token asks a question, every token offers an answer, and the
 head returns a blend of the answers. This chapter takes that blend
-literally. It is a weighted average, and chapter 16 told you what an
+literally. It is a weighted average, and the chapter [Averages](../../a-map/averages/README.md) told you what an
 average cannot do.
 
 One head does three things for each query. It gives every token a
@@ -152,7 +152,7 @@ the learning rate times a head that scores each example by its overlap
 with the query and returns the labels.
 
 `ATTEND_LINEARLY` is attention without the softmax: the sum of score times
-value. `TAKE_GRADIENT_STEP` is the step of chapter 11, from weights `0`. A
+value. `TAKE_GRADIENT_STEP` is the step of the chapter [The kernel](../../why-networks-obey-it/the-kernel/README.md), from weights `0`. A
 second step does the same with each value replaced by the error still left
 (`further_gradient_step_is_a_head_that_reads_the_errors`).
 
@@ -187,10 +187,10 @@ differ by at most `1 − exp(−2 × score_bound)` times the old range
 Fourth, depth. Carry a band from the lowest to the highest token through
 the layers. Each layer shrinks its width by the factor, so after
 `layer_count` layers it is the factor to that power times the first range.
-This is the one-factor rule of chapter 14 again.
+This is the one-factor rule of the chapter [One factor, again and again](../../a-map/one-factor/README.md) again.
 
 **Attention as learning.** From zero weights, a gradient step adds
-`learning_rate × transpose × labels` to the weights (chapter 11). Take the
+`learning_rate × transpose × labels` to the weights (the chapter [The kernel](../../why-networks-obey-it/the-kernel/README.md)). Take the
 inner product with the query's features: that is the overlap of each
 example with the query, times its label (`one_gradient_step_from_zero_weights`). As a
 sum over examples, it is `ATTEND_LINEARLY`.
@@ -201,7 +201,7 @@ sum over examples, it is `ATTEND_LINEARLY`.
 attention alone is known to lose the differences between its tokens fast
 (**recollected**: Dong, Cordonnier and Loukas 2021 [@dong2021attention]). The proof gives the rate
 for a simple case: it depends only on how large the scores may be. The cure
-sits in skip connections and feed-forward layers (chapter 32).
+sits in skip connections and feed-forward layers (the chapter [Skips and normalisation](../../fundamentals-skips-and-normalisation/skips-and-normalisation/README.md)).
 
 **In-context learning.** A stack of linear-attention heads can run one
 gradient step per layer on the examples in its prompt, without changing
@@ -209,13 +209,13 @@ its own weights (**recollected**: von Oswald et al. 2023 [@vonoswald2023transfor
 
 ## How this meets the squiggly line
 
-Through **averages** (chapter 16). An average is no steeper than what it
+Through **averages** (the chapter [Averages](../../a-map/averages/README.md)). An average is no steeper than what it
 averages, so attention cannot supply the slope a line needs to pass near
 its data. The squiggle has to come from other layers.
 
-The second half uses the **kernel** (chapter 11): a token's score is the
+The second half uses the **kernel** (the chapter [The kernel](../../why-networks-obey-it/the-kernel/README.md)): a token's score is the
 overlap of its features with the query's. It also ties depth to **travel**
-(chapter 10): if each layer is one step of training on the prompt, depth is
+(the chapter [Travel](../../why-networks-obey-it/travel/README.md)): if each layer is one step of training on the prompt, depth is
 the number of steps. That reading is **argued**, not proved.
 
 ## Run it yourself

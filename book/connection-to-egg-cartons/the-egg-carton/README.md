@@ -10,7 +10,7 @@ For the last two sections:
 notes [`hyper-egg-carton-reach.md`](../hyper-egg-carton-reach/README.md) and
 [`egg-carton-transformer.md`](../the-egg-carton-transformer/README.md),
 notebook [`egg_carton_transformer.ipynb`](egg_carton_transformer.ipynb).
-**You need:** chapters 1, 5, 6 and 8.
+**You need:** the chapters [The theorem for sines](../../the-squiggly-line-theorem/the-sine/README.md), [Slope](../../the-squiggly-line-theorem/slope/README.md), [Nearness](../../the-squiggly-line-theorem/nearness/README.md) and [The theorem for any function](../../the-squiggly-line-theorem/any-function/README.md).
 
 Every curve in this book has one input. This chapter gives the model a
 second input, so that its graph is a surface, and asks which parts of the
@@ -25,7 +25,7 @@ nor refuted here.
 
 ## The idea
 
-Chapter 1 drew a sine with a random phase. Its three claims were that a
+The chapter [The theorem for sines](../../the-squiggly-line-theorem/the-sine/README.md) drew a sine with a random phase. Its three claims were that a
 squeezed sine is **closer** to every label in its band, **steeper**, and
 **no better** in expected loss.
 
@@ -39,7 +39,7 @@ amplitude × sin(frequency_x × x + phase_x) × sin(frequency_y × y + phase_y)
 One term alone looks like the inside of an egg carton: rows of bumps and
 dips. The model is a sum of such terms. The amplitudes and the frequencies
 are chosen. Each phase is drawn on its own, uniformly on the circle. The
-sine of chapter 1 is the same idea with one input.
+sine of the chapter [The theorem for sines](../../the-squiggly-line-theorem/the-sine/README.md) is the same idea with one input.
 
 > Squeezing an egg carton makes it steeper by the squeeze, leaves the
 > distribution of its output at any one input unchanged, and, for one term,
@@ -120,7 +120,7 @@ theorem every_egg_carton_has_bounded_slope
 limit times the distance moved, where the distance in the plane is the
 larger of the two coordinate distances.
 
-With it, `egg_carton_pays_the_slope_tax` gives the sandwich of chapter 5:
+With it, `egg_carton_pays_the_slope_tax` gives the sandwich of the chapter [Slope](../../the-squiggly-line-theorem/slope/README.md):
 the vertical error is at most `√(1 + slope_limit ^ 2)` times the nearest
 distance to the surface.
 
@@ -146,7 +146,7 @@ theorem squeezed_egg_carton_covers_its_band_within_a_shorter_reach
 every input, then the same draw squeezed by a positive factor does so within
 the reach divided by the factor.
 
-`COVERS_WITHIN` is the nearness of chapter 6. The other halves are
+`COVERS_WITHIN` is the nearness of the chapter [Nearness](../../the-squiggly-line-theorem/nearness/README.md). The other halves are
 `one_term_egg_carton_covers_its_band_within_half_a_wave`: with one term,
 every draw covers the band from minus to plus its amplitude within the
 larger of a half wave across and a half wave up; and
@@ -157,7 +157,7 @@ the sizes of all the other amplitudes. Every draw covers the band from
 the picked term. If `main` is not larger than `others`, the band is empty
 and the statement says nothing.
 
-All four claims of chapter 1's theorem hold together, for the squeezed egg
+All four claims of the chapter [The theorem for sines](../../the-squiggly-line-theorem/the-sine/README.md)'s theorem hold together, for the squeezed egg
 carton with one dominant term, in `squiggly_line_theorem_for_the_egg_carton`.
 The distance to the nearest point is between the vertical error divided by
 `√(1 + (squeeze × slope_limit) ^ 2)` and the half wave of the main term divided
@@ -173,7 +173,7 @@ statements above, one per claim.
 circle leaves it uniform on the circle. The phases are independent, so the
 whole set of them is unchanged. The input and the frequencies only ever
 enter as such a shift, so they drop out of the distribution. This is the
-argument of chapter 1, run once per phase.
+argument of the chapter [The theorem for sines](../../the-squiggly-line-theorem/the-sine/README.md), run once per phase.
 
 **Steeper.** One term is a product of two sines. A sine changes by at most
 the change of its angle, and every sine is at most 1 in size, so a product
@@ -188,7 +188,7 @@ weighted by its amplitude, and you have the slope limit.
 (`squeezing_an_egg_carton_scales_its_frequencies`), which is the same as
 squeezing the plane. Squeezing the plane by a factor brings every point
 that factor closer to every other. A hit at distance `reach` becomes a hit
-at distance `reach / squeeze_factor`. It is the squeeze theorem of chapter 8,
+at distance `reach / squeeze_factor`. It is the squeeze theorem of the chapter [The theorem for any function](../../the-squiggly-line-theorem/any-function/README.md),
 used on the plane.
 
 **Closer, for one term.** Move up until the wave up is at its top. Now the
@@ -223,8 +223,8 @@ argument. The one about nearness needs a dominant term once there are many.
 
 ## How this meets the squiggly line
 
-It uses slope (chapter 5), nearness (chapter 6) and the sine theorem
-(chapter 1), and the squeeze of chapter 8. The plane takes the place of
+It uses slope (the chapter [Slope](../../the-squiggly-line-theorem/slope/README.md)), nearness (the chapter [Nearness](../../the-squiggly-line-theorem/nearness/README.md)) and the sine theorem
+(the chapter [The theorem for sines](../../the-squiggly-line-theorem/the-sine/README.md)), and the squeeze of the chapter [The theorem for any function](../../the-squiggly-line-theorem/any-function/README.md). The plane takes the place of
 the line, and its distance is the larger of the two coordinate distances.
 
 ## More than two inputs
@@ -297,8 +297,7 @@ likely as before. A dominant term adds one thing only, that no draw misses.
 
 The egg carton is two inputs that meet by multiplying. A transformer has one
 place where two inputs multiply: the attention score, a query times a key
-(chapter 37). Give each token the sinusoidal position features of chapter
-55, the pair `(sin(ω p), cos(ω p))` at position `p`, and let a channel of the
+(the chapter [Attention](../../fundamentals-attention/attention/README.md)). Give each token the sinusoidal position features of the chapter [Positions that carry over](../../connection-to-transformers/positions-that-carry-over/README.md), the pair `(sin(ω p), cos(ω p))` at position `p`, and let a channel of the
 head read one such pair on the query side and one on the key side, with two
 weights each.
 
@@ -332,11 +331,11 @@ frequencies makes the scores steeper, closer, and no better at any one pair
 of positions.
 
 **Rotary positions give less than an egg carton.** Rotary positions
-(chapter 55) turn the query pair by `ω p` and the key pair by `ω q` before
+(the chapter [Positions that carry over](../../connection-to-transformers/positions-that-carry-over/README.md)) turn the query pair by `ω p` and the key pair by `ω q` before
 the dot product. The score is then
 `query_size × key_size × cos(ω (p − q) + angle)`
 (`rotary_score_is_a_cosine_of_the_gap`): a single sine of the gap `p − q`,
-the model of chapter 1. Written as an egg carton it is two terms whose four
+the model of the chapter [The theorem for sines](../../the-squiggly-line-theorem/the-sine/README.md). Written as an egg carton it is two terms whose four
 phases are set by one angle
 (`rotary_score_is_two_egg_carton_terms_with_tied_phases`).
 

@@ -7,11 +7,11 @@
 [`RandomFourier.lean`](RandomFourier.lean),
 [`Positions.lean`](Positions.lean),
 note [`kernel-trick.md`](../kernel-trick/README.md).
-**You need:** chapters 5, 8 and 11.
+**You need:** the chapters [Slope](../../the-squiggly-line-theorem/slope/README.md), [The theorem for any function](../../the-squiggly-line-theorem/any-function/README.md) and [The kernel](../../why-networks-obey-it/the-kernel/README.md).
 
 ## The idea
 
-Part I was about how squiggly the line is. Chapters 10 and 11 were about
+Part I was about how squiggly the line is. The chapters [Travel](../../why-networks-obey-it/travel/README.md) and [The kernel](../../why-networks-obey-it/the-kernel/README.md) were about
 how far the weights move. This chapter is the bridge between the two.
 
 A model that is linear in its weights works in two steps. First it
@@ -36,7 +36,7 @@ seen as a function of the input, it is a squiggly line.
    plane** (`point_is_on_the_line_exactly_when_its_lift_is_on_the_plane`).
 2. **The slope downstairs is at most the size of the weights times the
    stretch of the lift** (`lifted_model_slope_is_at_most_tilt_times_stretch`). The stretch is how
-   much the lift can pull two nearby inputs apart. So chapter 5's price
+   much the lift can pull two nearby inputs apart. So the chapter [Slope](../../the-squiggly-line-theorem/slope/README.md)'s price
    of nearness can be paid in two ways: big weights, or a lift that
    stretches.
 3. **The kernel trick** (`kernel_trick`). If the weights have
@@ -59,7 +59,7 @@ lift(input) = (cos(frequency × input), sin(frequency × input))
 
 A flat plane over that circle is, downstairs, a wave:
 `cosine_weight × cos(...) + sine_weight × sin(...)`. This is the sine of
-chapter 1, seen as a lifted model.
+the chapter [The theorem for sines](../../the-squiggly-line-theorem/the-sine/README.md), seen as a lifted model.
 
 ![Diagram of the Fourier lift, a schematic drawn by a script from the chapter's formulas: on the left a wave downstairs with two inputs marked, on the right the same two inputs wound onto a circle upstairs, the weights as a direction, the output as the shadow of each lifted point on it, and the overlap of the two lifts equal to cosine of frequency times gap.](diagram-lift-and-kernel.png)
 
@@ -76,7 +76,7 @@ frequency × gap, which sets the kernel.*
 - The lift stretches distances by at most `frequency`
   (`fourier_lift_stretches_at_most_by_its_frequency`). So by fact 2 the wave is no steeper than
   the size of its weights times its frequency. The frequency is the
-  squeeze factor of chapter 8, now appearing as the stretch of a lift.
+  squeeze factor of the chapter [The theorem for any function](../../the-squiggly-line-theorem/any-function/README.md), now appearing as the stretch of a lift.
 
 ![Slope of Fourier models against weights times stretch](slope-bound.png)
 
@@ -86,7 +86,7 @@ A radial basis network is a sum of bell-shaped bumps, one centred at each
 of some chosen places, all of one width.
 
 A bump of width `width` is the unit bump squeezed sideways by
-`1 / width` (`bump_is_the_unit_bump_squeezed`). So chapter 8 applies with `1 / width`
+`1 / width` (`bump_is_the_unit_bump_squeezed`). So the chapter [The theorem for any function](../../the-squiggly-line-theorem/any-function/README.md) applies with `1 / width`
 as the squeeze factor. Narrow bumps are steep, with slope up to
 `1 / width`, and reach every label: once the bumps hardly overlap, they
 fit any labels exactly (`bumps_fit_when_narrower_than_the_gap`). Wide bumps of modest height
@@ -106,7 +106,7 @@ exp(−variance × gap² / 2)
 
 which is the bump (`random_fourier_kernel_is_the_bump_kernel`). So a wide layer of
 random waves and a radial basis network have the same kernel on
-average, and by chapter 11 they are then the same learner. This is the
+average, and by the chapter [The kernel](../../why-networks-obey-it/the-kernel/README.md) they are then the same learner. This is the
 idea behind random Fourier features.
 
 **A common misunderstanding.** Frequencies drawn at random do not space

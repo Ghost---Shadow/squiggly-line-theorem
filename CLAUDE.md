@@ -33,6 +33,13 @@ made by `python scripts/sync_reuse_claims.py --write` from the index of the sear
 in CI and fails when a claim is stale, for example after a new theorem calls the one the page names. The
 text between the markers is not edited by hand and does not count for the page hash of the rules of thumb.
 
+## Referring to a chapter
+
+Prose names a chapter by its title and links to it ("the chapter [Slope](../slope/README.md)"), never by number,
+so that a change of the reading order breaks nothing. `python scripts/link_chapter_references.py --write` converts
+a `chapter 5` typed by habit, and `--check` runs in CI. Dated records (`PROGRESS.md`, release notes, hand-off notes,
+dated proposals) keep their numbers.
+
 ## Previous and next page
 
 The last line of every page of the reading order (`book/README.md`) is made by
@@ -103,7 +110,7 @@ The author's order of work (2 Dec 2026), for every item of `PROGRESS.md`:
    prose, not afterwards.
    Every chapter must have at least: (1) a Lean proof, (2) an experimental verification with
    Python code, (3) a diagram that explains the concept, (4) experimental results and graphs
-   (`PROGRESS.md`, "What every chapter has"; chapter 4 needs only 1 and 3).
+   (`PROGRESS.md`, "What every chapter has"; the chapter [How to read a proof here](book/reading-the-proofs/reading-a-proof/README.md) needs only 1 and 3).
 
 Tick the item in `PROGRESS.md` when its step is done. Only the "FABLE 5.2: main" session edits
 that file.

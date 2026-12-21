@@ -445,7 +445,7 @@ theorem geometric_series_has_finite_slope
 /-- **The series pays the slope tax.** With `|amplitude_ratio| < 1` and
 `growth < 1`, the vertical error of the series at any data point is at most
 the stretch `√(1 + slope_limit ^ 2)` times the distance to the nearest point
-of the series. This is the sandwich of chapter 29, for a curve with
+of the series. This is the sandwich of the chapter “The slope of a network”, for a curve with
 infinitely many waves. -/
 theorem geometric_series_pays_the_slope_tax
     {amplitude_ratio : ℝ}

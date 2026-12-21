@@ -3,7 +3,7 @@
 **In the repository:** the plan is item R1 of
 [the proposal of 8 Dec 2026](../../proposals/proposal-20261208.md), "The ReLU case". Double
 descent for waves is in [`../../connection-to-double-descent/double-descent-as-the-travel-peak/README.md`](../../connection-to-double-descent/double-descent-as-the-travel-peak/README.md) and
-[chapter 11](../../why-networks-obey-it/the-kernel/README.md). The dense ReLU runs this page explains were taken out of
+the chapter [The kernel](../../why-networks-obey-it/the-kernel/README.md). The dense ReLU runs this page explains were taken out of
 that note on 6 Dec 2026 to be redone; their text is in the git history (`f0453c4^`). There is no
 Lean for this page.
 

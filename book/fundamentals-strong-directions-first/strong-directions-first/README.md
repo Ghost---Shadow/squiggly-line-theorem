@@ -4,7 +4,7 @@
 [`SpectralBias.lean`](../../connection-to-double-descent/double-descent-as-the-travel-peak/SpectralBias.lean),
 [`KernelSpectrum.lean`](KernelSpectrum.lean),
 note [`spectral-bias.md`](../spectral-bias/README.md).
-**You need:** chapters 11 and 14.
+**You need:** the chapters [The kernel](../../why-networks-obey-it/the-kernel/README.md) and [One factor, again and again](../../a-map/one-factor/README.md).
 
 ## The idea
 
@@ -15,7 +15,7 @@ the smooth, slow-changing part of a function first and the fine wiggles
 last (**recollected**: Rahaman et al. 2019 [@rahaman2019spectral]).
 
 For a model that is linear in its weights, this is one line of algebra
-from chapter 11. Along a pattern of strength `strength`, one gradient
+from the chapter [The kernel](../../why-networks-obey-it/the-kernel/README.md). Along a pattern of strength `strength`, one gradient
 step multiplies the error by `1 − learning_rate × strength`. Strong
 patterns shrink fast. Weak ones shrink slowly. A pattern of strength
 zero does not shrink at all.
@@ -30,14 +30,14 @@ of sine waves. It means the spectrum of the kernel: its strengths, which
 are its eigenvalues. The statement below is about any direction the
 kernel only stretches. Those directions are sines in one special case:
 inputs evenly spaced over a period, and a kernel that depends only on
-the gap between two inputs, as the Fourier kernel of chapter 12 does.
+the gap between two inputs, as the Fourier kernel of the chapter [The lift](../../connection-to-the-shape-of-a-network/the-lift/README.md) does.
 With unevenly spaced inputs the sines are no longer such directions.
 The special case is **proved** below, in "The Fourier version". The
 failure for uneven inputs is **measured** in the notebook.
 
 ## An example you can do by hand
 
-Take learning rate 0.1 and two directions, as in chapter 11. One has
+Take learning rate 0.1 and two directions, as in the chapter [The kernel](../../why-networks-obey-it/the-kernel/README.md). One has
 strength 5, so `rate = learning_rate × strength = 0.5`. The other has
 strength 0.05, so its rate is 0.005.
 
@@ -294,7 +294,7 @@ ten times larger.
 
 ## What it explains
 
-**The order of learning.** The directions of chapter 11 are learned in
+**The order of learning.** The directions of the chapter [The kernel](../../why-networks-obey-it/the-kernel/README.md) are learned in
 order of strength. The proof does not say which directions are strong in a
 real network. For common networks the strong ones are reported to be the
 smooth ones. Here the strengths are given, not derived. **open**
@@ -314,7 +314,7 @@ happens for about that long, and the upper bound says it does get learned.
 
 ## How this meets the squiggly line
 
-This is the kernel of chapter 11, read one direction at a time. In the
+This is the kernel of the chapter [The kernel](../../why-networks-obey-it/the-kernel/README.md), read one direction at a time. In the
 Fourier model on evenly spaced inputs, the strength of a frequency is
 half the number of inputs times the square of the size its coefficient
 is allowed (`fourier_direction_is_stretched`). If high frequencies get small sizes, the smooth
@@ -416,7 +416,7 @@ It makes 18 checks and prints the same lines every time.
   number of inputs or above, a fast wave read at the inputs looks like a
   slower one. Neither case is covered by the Fourier version.
 - **Step size.** The bounds need `learning_rate × strength ≤ 1` for the
-  direction in question. Chapter 20 covers larger steps.
+  direction in question. The chapter [The largest step](../../connection-to-how-training-works/the-largest-step/README.md) covers larger steps.
 
 ## Check yourself
 

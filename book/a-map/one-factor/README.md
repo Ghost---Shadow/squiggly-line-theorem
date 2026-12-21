@@ -1,8 +1,8 @@
 # One factor, again and again
 
 **In the repository:** the proofs and the notes of the parts that this page maps sit in the folders of the parts named in the contents.
-**You need:** chapter 11.
-**The proofs, one by one:** part IV, chapters 18 to 28.
+**You need:** the chapter [The kernel](../../why-networks-obey-it/the-kernel/README.md).
+**The proofs, one by one:** part IV, the chapters [The shortest trip](../../fundamentals-the-shortest-trip/the-shortest-trip/README.md) to [Two players: the GAN game](../../connection-to-regularisation-losses-and-games/two-players/README.md).
 
 Part III takes the tools of the first two parts and points them at
 well-known results of deep learning. It is a map: four short chapters.
@@ -12,7 +12,7 @@ fixed kernel, and each linked note says what it does not show.
 
 ## The idea
 
-Chapter 11 found that one step of gradient descent multiplies the error
+The chapter [The kernel](../../why-networks-obey-it/the-kernel/README.md) found that one step of gradient descent multiplies the error
 along a direction by `1 − learning_rate × strength`. So `n` steps
 multiply it by that factor `n` times.
 
@@ -51,7 +51,7 @@ Two more results make the rest of Part III possible.
   only along the features. So any fit it reaches is the nearest one to
   where it started (`gradient_descent_fit_is_the_nearest_fit` in
   [`LeastAction`](../../fundamentals-the-shortest-trip/the-shortest-trip/LeastAction.lean)).
-  The travel of chapter 10 is the trip training really makes.
+  The travel of the chapter [Travel](../../why-networks-obey-it/travel/README.md) is the trip training really makes.
 - **Classification is the same machine.** The cross-entropy loss pushes
   each score by "prediction minus label", the same form as squared
   error. So a classifier moves through the same kernel
@@ -72,7 +72,7 @@ Two more results make the rest of Part III possible.
 | Two players stepping at once, as in a GAN | `1 + learning_rate²` | blows up |
 
 Training, depth, time and noise are one calculation. Skip connections,
-open gates and normalisation (chapter 15) are all ways to hold the
+open gates and normalisation (the chapter [Three ways to combine slope](../combining-slope/README.md)) are all ways to hold the
 factor at one.
 
 ## Run it yourself

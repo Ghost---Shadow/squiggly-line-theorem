@@ -4,8 +4,8 @@
 [`LongContextState.lean`](../keeping-what-was-computed/LongContextState.lean),
 note [`long-context-state.md`](../long-context-state/README.md),
 notebook [`long_context.ipynb`](../positions-that-carry-over/long_context.ipynb).
-**You need:** chapters 5, 29 and 32 (slope, and the memory cell), chapter 55
-for relative positions, and chapters 56 and 57 for the reach and the cache.
+**You need:** the chapters [Slope](../../the-squiggly-line-theorem/slope/README.md), [The slope of a network](../../connection-to-the-shape-of-a-network/the-slope-of-a-network/README.md) and [Skips and normalisation](../../fundamentals-skips-and-normalisation/skips-and-normalisation/README.md) (slope, and the memory cell), the chapter [Positions that carry over](../positions-that-carry-over/README.md)
+for relative positions, and the chapters [Attending to less: long context, part 2](../attending-to-less/README.md) and [Keeping what was computed](../keeping-what-was-computed/README.md) for the reach and the cache.
 
 This is the fifth chapter on long context. The chapters before it keep the
 whole context and read less of it, or store it better. This one asks how a
@@ -23,7 +23,7 @@ refuted here. **Recollected**: from memory, not proved here.
 
 ## The idea
 
-The memory cell of chapter 32 is one number. At every step it is multiplied
+The memory cell of the chapter [Skips and normalisation](../../fundamentals-skips-and-normalisation/skips-and-normalisation/README.md) is one number. At every step it is multiplied
 by a **forget gate**, a number that is not negative, and a term from the input
 is added: `forget_gate × cell + input_gate × candidate`. A gate of 1 keeps the
 cell as it is, an open gate that is a skip through time. Take two memories
@@ -176,7 +176,7 @@ The fourth statement is about a carried cache. `GET_SEGMENT_NUMBER` is the
 segment of a position, the position divided by `segment_length` and rounded
 down. `GET_CARRIED_CACHE_PATTERN` is the set of positions a layer reads: from
 the start of the previous segment up to the position. `GET_REACHED_POSITIONS`
-(chapter 56) is the set of positions that an output can depend on after some
+(the chapter [Attending to less: long context, part 2](../attending-to-less/README.md)) is the set of positions that an output can depend on after some
 layers.
 
 ```lean
@@ -223,7 +223,7 @@ far positions, and the Lean does not claim it.
 
 **The product of gates.** For two memories, the end gap is the start gap times
 the product of the gates, because the input terms are the same and cancel
-(`memory_gap_after_many_steps_is_product_of_gates`, chapter 32). Remembering
+(`memory_gap_after_many_steps_is_product_of_gates`, the chapter [Skips and normalisation](../../fundamentals-skips-and-normalisation/skips-and-normalisation/README.md)). Remembering
 says that product is at least `threshold`. So it is positive, and no gate is 0.
 Take logarithms: the sum of the `log` of the gates is at least `log
 threshold`. For any positive number, `1 - number ≤ -log(number)`, because the
@@ -280,20 +280,19 @@ The cache part belongs to Transformer-XL and models like it (**recollected**): t
 stored states of the segment before are read by the next one, and the reach of
 the model grows with the number of layers. The proof says what the growth is
 in the model below: `layer_count` segments for `layer_count` layers, up to
-one more. A state of fixed size is also the bottleneck of chapter 58: the
+one more. A state of fixed size is also the bottleneck of the chapter [Putting less in](../putting-less-in/README.md): the
 counting of contexts against summaries applies to the state.
 
 ## How this meets the squiggly line
 
-It uses slope (chapter 5) and the way slopes multiply through layers (chapter
-29). The slope of the memory cell in its own earlier value is the forget gate
-(`cell_slope_is_the_forget_gate`, chapter 32), and over `step_count` steps
+It uses slope (the chapter [Slope](../../the-squiggly-line-theorem/slope/README.md)) and the way slopes multiply through layers (the chapter [The slope of a network](../../connection-to-the-shape-of-a-network/the-slope-of-a-network/README.md)). The slope of the memory cell in its own earlier value is the forget gate
+(`cell_slope_is_the_forget_gate`, the chapter [Skips and normalisation](../../fundamentals-skips-and-normalisation/skips-and-normalisation/README.md)), and over `step_count` steps
 the slopes multiply: the product of the gates is how much of a difference
 survives. Remembering is a lower bound on that product, so the proof is the
 slope idea turned round. A gate that forgets a little at each step has a small
 slope through time. The reach is the other end: an output that does not
 change when an input is changed has slope 0 in that input. Nothing here
-concerns the other two claims of chapter 1, closer to every label and no
+concerns the other two claims of the chapter [The theorem for sines](../../the-squiggly-line-theorem/the-sine/README.md), closer to every label and no
 better in expected loss.
 
 ## Run it yourself
@@ -352,7 +351,7 @@ Run it with `jupyter nbconvert --to notebook --execute --allow-errors
   before. That it is the same function as this stack holds only if those
   stored states are what the stack computes at the same positions, with
   nothing in a score that depends on absolute position. That is why relative
-  positions matter (chapter 55). That a model with absolute positions breaks
+  positions matter (the chapter [Positions that carry over](../positions-that-carry-over/README.md)). That a model with absolute positions breaks
   it is **argued**.
 - **Reach is not use.** The reach is where information can come from, an
   upper bound. Whether a trained model uses a position that far back is not

@@ -1,7 +1,7 @@
 # Double descent for the egg carton
 
 **The model on this page** is the egg carton: see
-[chapter 51, the egg carton](../the-egg-carton/README.md) and its page,
+[the chapter “The egg carton”, the egg carton](../the-egg-carton/README.md) and its page,
 [the squiggly line theorem for a surface](../the-egg-carton/README.md). The one-input version of this experiment is
 [`connection-to-double-descent/double-descent/README.md`](../../connection-to-double-descent/double-descent-as-the-travel-peak/README.md).
 

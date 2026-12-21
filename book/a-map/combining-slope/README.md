@@ -1,12 +1,12 @@
 # Three ways to combine slope
 
 **In the repository:** the proofs and the notes of the parts that this page maps sit in the folders of the parts named in the contents.
-**You need:** chapters 5 and 8.
-**The proofs, one by one:** part V, chapters 29 to 36.
+**You need:** the chapters [Slope](../../the-squiggly-line-theorem/slope/README.md) and [The theorem for any function](../../the-squiggly-line-theorem/any-function/README.md).
+**The proofs, one by one:** part V, the chapters [The slope of a network](../../connection-to-the-shape-of-a-network/the-slope-of-a-network/README.md) to [The landscape: connected fits and collapsed classes](../../connection-to-the-shape-of-a-network/the-landscape/README.md).
 
 ## The idea
 
-Chapter 5 said nearness is bought with slope. So the question to ask of
+The chapter [Slope](../../the-squiggly-line-theorem/slope/README.md) said nearness is bought with slope. So the question to ask of
 any network design is: what does it do to slope? Across every result
 about architecture in the repository there are only three answers.
 
@@ -31,7 +31,7 @@ Several known facts are this one fact.
 - **Adversarial examples.** To flip a classifier whose slope is at most
   `slope_limit`, an input must move by at least
   `score / slope_limit`. A steep classifier can be fooled by a small
-  nudge. This is chapter 5 read backwards.
+  nudge. This is the chapter [Slope](../../the-squiggly-line-theorem/slope/README.md) read backwards.
 - **Vanishing and exploding gradients.** If each layer has gain `gain`,
   then `depth` layers have gain `gain ^ depth`. It dies below one and
   blows up above
@@ -45,7 +45,7 @@ Several known facts are this one fact.
   ([`Gain`](../../fundamentals-signals-through-depth/signals-through-depth/Gain.lean)).
 - **Convolution.** A convolution layer is no steeper than the summed
   sizes of its kernel weights. Reading every second position is a
-  squeeze by two, so by chapter 8 it doubles the slope
+  squeeze by two, so by the chapter [The theorem for any function](../../the-squiggly-line-theorem/any-function/README.md) it doubles the slope
   ([`Convolution`](../../fundamentals-convolution/convolution/Convolution.lean)).
 - **Temperature.** Dividing the scores by a temperature divides their
   slope and never changes their order.
@@ -56,7 +56,7 @@ An average of models is no steeper than the steepest of them
 ([`Averaging`](../../connection-to-transformers/test-time-compute/Averaging.lean)).
 The same holds for the higher of two lines, which covers max-pooling,
 and for a model averaged over shifted or turned copies of its input,
-which covers augmentation. Chapter 16 is about what averages can and
+which covers augmentation. The chapter [Averages](../averages/README.md) is about what averages can and
 cannot do.
 
 ## A skip adds one
@@ -68,17 +68,17 @@ slope at most `branch_slope`, the layer has slope between
 That one line says a lot.
 
 - With `branch_slope` below one, the lower bound is above zero. So the
-  layer never merges two inputs, which answers question 3 of chapter 13.
+  layer never merges two inputs, which answers question 3 of the chapter [Layers as polarizers](../../connection-to-exotic-hardware-light-and-rubber/polarizers/README.md).
 - A stack of `depth` such layers, each with a branch of slope
   `budget / depth`, has total slope at most `e ^ budget`, however deep
   it is. Depth without explosion.
 - The memory cell of an LSTM is the same thing. Its slope per step is
   the forget gate, and exactly one with the gate open.
 
-In the optics picture of chapter 13, a skip is a beam that goes round
+In the optics picture of the chapter [Layers as polarizers](../../connection-to-exotic-hardware-light-and-rubber/polarizers/README.md), a skip is a beam that goes round
 the plate and rejoins, and a normalisation is an amplifier after it
 ([`SkipAndNorm`](../../fundamentals-signals-through-depth/signals-through-depth/SkipAndNorm.lean)).
-Both hold the factor of chapter 14 at one.
+Both hold the factor of the chapter [One factor, again and again](../one-factor/README.md) at one.
 
 ## Gates, the one way round the rules
 
@@ -92,7 +92,7 @@ quickly between experts that disagree. Attention is such a gate.
 ## What follows
 
 Squiggle can only come from stacking pieces that are steep or that fold
-(chapter 9). No amount of averaging makes it, and skips only carry it.
+(the chapter [Folds](../../connection-to-the-wind-tunnel/folds/README.md)). No amount of averaging makes it, and skips only carry it.
 
 ## Run it yourself
 

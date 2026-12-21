@@ -6,7 +6,7 @@
 [`RmsNorm.lean`](RmsNorm.lean),
 notes [`flat-minima.md`](../flat-minima/README.md) and
 [`README.md`](../symmetries-of-the-weights/README.md).
-**You need:** chapters 10, 11 and 14.
+**You need:** the chapters [Travel](../../why-networks-obey-it/travel/README.md), [The kernel](../../why-networks-obey-it/the-kernel/README.md) and [One factor, again and again](../../a-map/one-factor/README.md).
 
 ## The idea
 
@@ -195,11 +195,11 @@ angles result, giving `gradient_through_rms_norm_is_at_right_angles_to_weights`.
 
 ## How this meets the squiggly line
 
-The theorem ties nearness to slope in data space (chapters 1 and 5).
+The theorem ties nearness to slope in data space (the chapters [The theorem for sines](../../the-squiggly-line-theorem/the-sine/README.md) and [Slope](../../the-squiggly-line-theorem/slope/README.md)).
 Rescaling leaves the function alone, and so leaves that slope alone.
 This is the reason to measure steepness of the function and not
-flatness of the loss. The **travel** (chapter 10) and the **kernel**
-(chapter 11) both do change, which is why this chapter is about the gap
+flatness of the loss. The **travel** (the chapter [Travel](../../why-networks-obey-it/travel/README.md)) and the **kernel**
+(the chapter [The kernel](../../why-networks-obey-it/the-kernel/README.md)) both do change, which is why this chapter is about the gap
 between weights and line.
 
 ## Run it yourself

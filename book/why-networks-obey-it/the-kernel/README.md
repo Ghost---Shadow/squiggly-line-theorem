@@ -5,11 +5,11 @@
 [`DoubleDescent.lean`](../../connection-to-double-descent/double-descent/DoubleDescent.lean),
 notes [`../../connection-to-double-descent/double-descent/README.md`](../../connection-to-double-descent/double-descent-as-the-travel-peak/README.md) and
 [`fourier-and-relu-bridge.md`](../../connection-to-the-wind-tunnel/fourier-and-relu-bridge/README.md).
-**You need:** chapter 10.
+**You need:** the chapter [Travel](../travel/README.md).
 
 ## The idea
 
-Chapter 10 measured how far the weights have to go. This chapter watches
+The chapter [Travel](../travel/README.md) measured how far the weights have to go. This chapter watches
 them go, one step of gradient descent at a time. The surprise is that
 you never need to look at the weights.
 
@@ -82,12 +82,12 @@ points sit on the line: the factor is the whole story. On the right, look at
 the two curves: half the error is gone after 1 step for strength 5, and after
 about 140 steps for strength 0.05.*
 
-This one factor is behind a long list of known effects, and chapter 14
+This one factor is behind a long list of known effects, and the chapter [One factor, again and again](../../a-map/one-factor/README.md)
 goes through them. Two are worth having now.
 
 - If `learning_rate × strength` is above 2, the factor is below −1 and
   the error grows. That is the largest usable learning rate.
-- With tight features (chapter 10) every direction has the same strength,
+- With tight features (the chapter [Travel](../travel/README.md)) every direction has the same strength,
   so the whole error shrinks by `(1 − learning_rate × squared_length)`
   per step, and the learning rate `1 / squared_length` fits in one step.
 
@@ -124,7 +124,7 @@ has no such leash.
 Unable to fit the noise is safe. Barely able is the worst case. Easily
 able is safe again. That is double descent. What the noise adds, which
 side of the peak is better and what the peak says about wrong labels are
-in [chapter 62](../../connection-to-double-descent/double-descent/README.md).
+in the chapter [Double descent](../../connection-to-double-descent/double-descent/README.md).
 
 ## Run it yourself
 
@@ -176,7 +176,7 @@ jupyter nbconvert --to notebook --execute --inplace book/connection-to-double-de
 - **A kernel that moves.** Everything here is for fixed features. In a
   real network the features change as it trains, and the kernel changes
   with them. This is the main limit of the whole repository, and
-  chapter 48 says more.
+  the chapter [What is not here](../../what-is-not-here/what-is-not-here/README.md) says more.
 
 ## Check yourself
 

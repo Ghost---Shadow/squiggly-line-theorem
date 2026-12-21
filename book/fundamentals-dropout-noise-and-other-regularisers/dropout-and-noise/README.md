@@ -5,7 +5,7 @@
 [`Regularisers.lean`](Regularisers.lean),
 notes [`dropout.md`](../dropout/README.md) and
 [`../../fundamentals-weight-decay-and-early-stopping/weight-decay-and-early-stopping/README.md`](../../fundamentals-weight-decay-and-early-stopping/weight-decay-and-early-stopping/README.md).
-**You need:** chapters 11, 14 and 21.
+**You need:** the chapters [The kernel](../../why-networks-obey-it/the-kernel/README.md), [One factor, again and again](../../a-map/one-factor/README.md) and [Weight decay and early stopping](../../fundamentals-weight-decay-and-early-stopping/weight-decay-and-early-stopping/README.md).
 
 ## The idea
 
@@ -19,8 +19,7 @@ is known (**recollected**: Srivastava et al. 2014, section 9; Wager, Wang
 and Liang 2013 [@wager2013dropout]). Here it is proved.
 
 The same idea works for other habits that add noise or a nudge. Each one
-turns out to be a charge on slope, or a floor on travel, as in chapter
-21.
+turns out to be a charge on slope, or a floor on travel, as in the chapter [Weight decay and early stopping](../../fundamentals-weight-decay-and-early-stopping/weight-decay-and-early-stopping/README.md).
 
 > Under dropout, the expected squared error is the plain squared error
 > plus a penalty: the variance of the mask times the sum of the squared
@@ -99,7 +98,7 @@ size of feature `j` over the data (`dropout_adds_a_penalty_over_a_dataset`). If
 every feature has the same total squared size `feature_size`, the
 penalty is `mask_variance × feature_size` times the squared length of the
 weights (`dropout_is_weight_decay_for_equal_features`). That is weight decay
-of chapter 21 with `decay_strength = mask_variance × feature_size`. The
+of the chapter [Weight decay and early stopping](../../fundamentals-weight-decay-and-early-stopping/weight-decay-and-early-stopping/README.md) with `decay_strength = mask_variance × feature_size`. The
 usual mask has variance `(1 − keep_probability) / keep_probability`
 (`variance_of_the_keep_mask`).
 
@@ -131,7 +130,7 @@ the average squared error.
 ![Average squared error against mask variance (left) and input-noise spread (right): the exact averages (points), the plain loss (grey), and the plain loss plus the penalty from the formula (green); the points lie on the green line](penalty-on-average.png)
 
 The slope of the line `slope × input` is `slope`, so this is a charge on
-slope, the currency of chapter 5.
+slope, the currency of the chapter [Slope](../../the-squiggly-line-theorem/slope/README.md).
 
 ```lean
 /-- **Lasso sets a weak direction to exactly zero.** If the target is no larger
@@ -176,7 +175,7 @@ then cannot beat zero.
 
 Dropout needs no separate story. For squared error it is weight decay,
 with a rate set by the dropout rate and the size of the features, and
-chapter 21 says what weight decay does: patterns weaker than the penalty
+the chapter [Weight decay and early stopping](../../fundamentals-weight-decay-and-early-stopping/weight-decay-and-early-stopping/README.md) says what weight decay does: patterns weaker than the penalty
 are not learned. The note also reads other habits as charges.
 
 - **Adversarial training.** No nudge of size at most `size_limit` on
@@ -197,10 +196,10 @@ are not learned. The note also reads other habits as charges.
 ## How this meets the squiggly line
 
 Every item above is a limit on slope or on travel. Noise and adversarial
-nudges charge slope directly: chapter 5 says a model buys nearness with
+nudges charge slope directly: the chapter [Slope](../../the-squiggly-line-theorem/slope/README.md) says a model buys nearness with
 slope, and these charges make slope cost something. Dropout keeps the
 weights small, and a model linear in its weights is no steeper than the
-size of its weights times the stretch of its lift (chapter 12). That
+size of its weights times the stretch of its lift (the chapter [The lift](../../connection-to-the-shape-of-a-network/the-lift/README.md)). That
 last step is **argued** in the note, not proved here.
 
 ## Run it yourself
@@ -254,7 +253,7 @@ distillation are not tested. Command:
 
 - These are statements for a model linear in its weights, with squared
   error and a fixed kernel.
-- The dropout penalty pulls the weights towards zero. Chapter 21's decay
+- The dropout penalty pulls the weights towards zero. The chapter [Weight decay and early stopping](../../fundamentals-weight-decay-and-early-stopping/weight-decay-and-early-stopping/README.md)'s decay
   pulls them towards where they started. The two agree for a start at
   zero.
 - For cross-entropy the dropout identity holds to second order only

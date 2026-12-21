@@ -4,7 +4,7 @@
 [`StepRules.lean`](StepRules.lean),
 [`AdamW.lean`](AdamW.lean),
 note [`step-rules.md`](../step-rules/README.md).
-**You need:** chapters 10, 11, 19 and 21.
+**You need:** the chapters [Travel](../../why-networks-obey-it/travel/README.md), [The kernel](../../why-networks-obey-it/the-kernel/README.md), [Strong directions first](../../fundamentals-strong-directions-first/strong-directions-first/README.md) and [Weight decay and early stopping](../../fundamentals-weight-decay-and-early-stopping/weight-decay-and-early-stopping/README.md).
 
 ## The idea
 
@@ -29,7 +29,7 @@ down to a limit, and says what it does to travel.
 
 A weight is off by a gap of 3, and the learning rate is 0.5.
 
-- Under plain gradient descent (chapter 19) a direction of strength 100
+- Under plain gradient descent (the chapter [Strong directions first](../../fundamentals-strong-directions-first/strong-directions-first/README.md)) a direction of strength 100
   has factor `1 − 0.5 × 100`, far below minus one, so it blows up. A
   direction of strength 0.01 has factor 0.995, so after 6 steps the gap is
   still about 2.9.
@@ -152,14 +152,14 @@ so the length is at most `limit`. Each step is then at most
 
 ## What it explains
 
-- **Adam trains fast and ignores the scale of the loss.** Chapter 19 said
+- **Adam trains fast and ignores the scale of the loss.** The chapter [Strong directions first](../../fundamentals-strong-directions-first/strong-directions-first/README.md) said
   strong directions are learned first and weak ones wait, each on its own
   clock. The sign rule has one clock for all of them: a gap of `gap` takes
   `|gap| / learning_rate` steps. That Adam removes the wait for weak
   directions is **argued** from the two proved rates. It is a reason Adam
   can fit noise sooner.
 - **Why AdamW replaced Adam with an L2 penalty** (**recollected**: Loshchilov
-  and Hutter 2019 [@loshchilov2019decoupled]). Chapter 21 read weight decay as a floor on travel.
+  and Hutter 2019 [@loshchilov2019decoupled]). The chapter [Weight decay and early stopping](../../fundamentals-weight-decay-and-early-stopping/weight-decay-and-early-stopping/README.md) read weight decay as a floor on travel.
   Inside Adam that floor has no fixed height, because the loss can be
   rescaled to move it. Only the outside form keeps it.
 - **Why clipping is used where one bad step is costly** (**recollected**:
@@ -176,11 +176,11 @@ stretch of the lift, `rounding_changes_the_slope_a_little`.
 
 ## How this meets the squiggly line
 
-The idea used is **travel** (chapter 10) and the **kernel** (chapter 11).
+The idea used is **travel** (the chapter [Travel](../../why-networks-obey-it/travel/README.md)) and the **kernel** (the chapter [The kernel](../../why-networks-obey-it/the-kernel/README.md)).
 Gradient descent moves through the kernel, so each direction has its own
 rate. The sign rule leaves the kernel out. Clipping and rounding are
-statements about how far the weights go, and the lift (chapter 12) turns
-that distance into slope. By the slope sandwich (chapter 5), a model
+statements about how far the weights go, and the lift (the chapter [The lift](../../connection-to-the-shape-of-a-network/the-lift/README.md)) turns
+that distance into slope. By the slope sandwich (the chapter [Slope](../../the-squiggly-line-theorem/slope/README.md)), a model
 whose lift stretches a great deal is one that runs near its data by being
 steep, and it is also the model that is hardest to round (**argued**).
 
@@ -226,7 +226,7 @@ is made only on a landscape whose directions are the coordinates.
   small constant to the divisor. Only the memoryless case, one coordinate,
   is proved.
 - **Coordinates against directions.** Adam works on single weights.
-  Chapter 19 is about directions of the kernel. The comparison is exact
+  the chapter [Strong directions first](../../fundamentals-strong-directions-first/strong-directions-first/README.md) is about directions of the kernel. The comparison is exact
   only when the two line up.
 - **That low-rank training finds the fit**, and how far a subspace is from
   the full model's nearest fit.

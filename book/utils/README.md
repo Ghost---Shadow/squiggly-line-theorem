@@ -15,7 +15,7 @@ are the proofs.
 | `../the-squiggly-line-theorem/the-sine/sine_theorem.ipynb` | 6 | the four claims, the chapter's table, and the sine model trained by SGD |
 | `../the-squiggly-line-theorem/any-function/squeeze.ipynb` | 7 | reach, slope and loss under squeezing |
 
-Chapter 4 is about reading Lean and has nothing to measure. `common.py` holds the
+The chapter [How to read a proof here](../reading-the-proofs/reading-a-proof/README.md) is about reading Lean and has nothing to measure. `common.py` holds the
 shared helpers: the sine model, the nearest-distance measure, the figure style.
 
 The sine model is `sum over term of amplitudes[term] * sin(term * input + phases[term])`.

@@ -8,7 +8,7 @@
 notes [`README.md`](README.md) and
 [`wind-tunnel-and-polarizers.md`](../../connection-to-the-wind-tunnel/wind-tunnel-and-polarizers/README.md) and
 [`rubber-disc-plate.md`](../rubber-disc-plate/README.md).
-**You need:** chapter 9. This chapter is a picture, and nothing in Part
+**You need:** the chapter [Folds](../../connection-to-the-wind-tunnel/folds/README.md). This chapter is a picture, and nothing in Part
 III depends on its proofs.
 
 ## The idea
@@ -151,8 +151,8 @@ and a detector computes, at most, sums of products of two inputs.
 
 Training has the same shape one level up. Each training step runs the
 chain of layers, and the steps themselves form a chain: the next weights
-depend only on the current ones. For tight features (chapter 10) the
-outer chain is the one-factor rule of chapter 11: after `step_count`
+depend only on the current ones. For tight features (the chapter [Travel](../../why-networks-obey-it/travel/README.md)) the
+outer chain is the one-factor rule of the chapter [The kernel](../../why-networks-obey-it/the-kernel/README.md): after `step_count`
 steps the error is `(1 − learning_rate × squared_length) ^ step_count`
 times what it was (`HAS_TIGHT_FEATURES.residual_after_many_gradient_steps`).
 
@@ -289,7 +289,7 @@ delivered = window_sums.sum() / light_from_digit    # how much of the light reac
 loss      = mistake - delivered
 ```
 
-The first part is the usual loss for choosing one of ten (chapter 26):
+The first part is the usual loss for choosing one of ten (the chapter [Classification](../../fundamentals-classification/classification/README.md)):
 turn the ten scores into ten chances with softmax, and take minus the
 logarithm of the chance given to the correct digit. The shares are divided
 by their total first, so a brighter lamp changes nothing. They are
@@ -336,7 +336,7 @@ Then each angle takes a step downhill:
 angle = angle - step_size * slope
 ```
 
-The runs here used Adam (chapter 24), which divides each angle's step by
+The runs here used Adam (the chapter [Adam, AdamW and clipping](../../fundamentals-adam-adamw-and-clipping/adam-and-clipping/README.md)), which divides each angle's step by
 the usual size of its recent slopes. The other numbers: 100 digits per
 step, 550 steps to pass once over 55,000 training digits, 4 passes, so
 2,200 steps. The step size starts at 0.1 radians, about 6°, and falls
@@ -658,7 +658,7 @@ design with an LLM.
 
 **Answers.** (1) `cos(60°)`, one half. (2) At least `1 − PI² / 16`,
 about 0.38. One half is more than that, so yes. (3) No, unless a skip
-connection carries something round layers 3 to 7. Chapter 15.
+connection carries something round layers 3 to 7. The chapter [Three ways to combine slope](../../a-map/combining-slope/README.md).
 (4) `sin(60°) / 2`, about 0.43, at the first, and `sin(300°) / 2`, about
 −0.43, at the second. Equal strength and opposite sign, so they cancel.
 

@@ -2,7 +2,7 @@
 A loss that measures travel.
 
 The ordinary loss reads the error at one training point at a time, so it
-cannot tell a squiggly curve from a smooth one (chapter 7). The travel loss
+cannot tell a squiggly curve from a smooth one (the chapter “What the loss cannot see”). The travel loss
 measures the residual with the inverse kernel:
 
     travel_loss = ⟪K⁻¹ residual, residual⟫.
@@ -79,7 +79,7 @@ theorem travel_loss_equals_travel_squared
 /-- **The travel loss does not read one input at a time.** Two models can have
 the same output at the training point and the same label there, and
 different travel losses. So the travel loss is not a function of the outputs
-and the labels, which is what every loss of chapter 7 is. -/
+and the labels, which is what every loss of the chapter “What the loss cannot see” is. -/
 theorem travel_loss_does_not_read_one_input_at_a_time :
     ∃ (predict other_predict : ℝ →L[ℝ] ℝ)
       (kernel_inverse other_kernel_inverse : ℝ → ℝ)

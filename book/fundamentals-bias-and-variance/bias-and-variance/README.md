@@ -3,7 +3,7 @@
 **In the repository:**
 [`BiasVariance.lean`](../../connection-to-double-descent/noise-on-double-descent/BiasVariance.lean),
 note [`bias-variance.md`](../bias-variance/README.md).
-**You need:** chapters 11, 17 and 43. Chapter 45 follows on from this one.
+**You need:** the chapters [The kernel](../../why-networks-obey-it/the-kernel/README.md), [New inputs](../../a-map/new-inputs/README.md) and [Same kernel, same predictions](../../connection-to-similarity-and-counting/same-kernel/README.md). The chapter [Benign overfitting](../../connection-to-generalisation-and-robustness/benign-overfitting/README.md) follows on from this one.
 
 ## The idea
 
@@ -13,10 +13,10 @@ stiff misses the pattern. That miss is the **bias**. A model that is too
 loose follows the noise in its training labels. That is the **variance**.
 The best model sits in between.
 
-Double descent (chapter 11) seemed to break the rule, because very loose
+Double descent (the chapter [The kernel](../../why-networks-obey-it/the-kernel/README.md)) seemed to break the rule, because very loose
 models do well. The kernel picture keeps the rule, and shows what it
 turns on. It is not the size of the model. It is a **floor** added to the
-strength of every direction (chapter 11 called the strength of a
+strength of every direction (the chapter [The kernel](../../why-networks-obey-it/the-kernel/README.md) called the strength of a
 direction `strength`). A floor can come from weight decay, from stopping
 early, or from spare parameters.
 
@@ -162,7 +162,7 @@ is very weak, `noise_strength` is tiny, the floor is near zero, and the
 variance `1 / (noise_strength + floor) ^ 2` is large. That is the peak.
 More parameters raise the floor again through spare features, and the
 variance comes down. This account is **argued** from the formulas above
-and from the travel peak of chapter 11. That a real sweep of model size
+and from the travel peak of the chapter [The kernel](../../why-networks-obey-it/the-kernel/README.md). That a real sweep of model size
 moves the strengths and the floor this way is **measured** there for one
 model, and is not proved.
 
@@ -171,7 +171,7 @@ describes the first. Double descent shows the second.
 
 ## How this meets the squiggly line
 
-This uses the **travel** of chapter 10 and the **kernel** of chapter 11.
+This uses the **travel** of the chapter [Travel](../../why-networks-obey-it/travel/README.md) and the **kernel** of the chapter [The kernel](../../why-networks-obey-it/the-kernel/README.md).
 Variance is the cost of a long trip: fitting noise along a weak direction
 means moving far in parameter space, and the function is disturbed
 everywhere. Bias is the cost of refusing the trip. The floor sets how

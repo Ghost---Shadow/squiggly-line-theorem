@@ -4,7 +4,7 @@
 [`PrimeWaves.lean`](PrimeWaves.lean),
 note [`riemann-hypothesis.md`](../riemann-hypothesis/README.md),
 notebook [`prime_clocks.ipynb`](prime_clocks.ipynb).
-**You need:** chapters 1, 5 and 6.
+**You need:** the chapters [The theorem for sines](../../the-squiggly-line-theorem/the-sine/README.md), [Slope](../../the-squiggly-line-theorem/slope/README.md) and [Nearness](../../the-squiggly-line-theorem/nearness/README.md).
 
 This chapter looks for a connection between the squiggly line and the
 Riemann zeta function, a famous function from number theory. Nothing in it
@@ -22,7 +22,7 @@ against a source.
 
 ## The idea
 
-You have met sums of waves. Chapter 1 proved the squiggly line theorem for
+You have met sums of waves. The chapter [The theorem for sines](../../the-squiggly-line-theorem/the-sine/README.md) proved the squiggly line theorem for
 one wave: the squigglier the wave, the closer it passes to the data, and
 the steeper it must be. This chapter has a sum of two waves, and the
 frequencies are not chosen at random or learned. They come from prime
@@ -56,9 +56,9 @@ Four words, used from here on:
 - A curve **covers** a band **within a reach** if, near every input and
   for every label of the band, there is an input at most the reach away
   where the curve has exactly that label. This is `COVERS_WITHIN` from
-  chapter 6.
+  the chapter [Nearness](../../the-squiggly-line-theorem/nearness/README.md).
 - A **warp** moves each input to another input. Nothing else is asked of
-  it: it need not be smooth or even continuous. Chapter 6 has the warp
+  it: it need not be smooth or even continuous. The chapter [Nearness](../../the-squiggly-line-theorem/nearness/README.md) has the warp
   theorem.
 
 The result of the chapter, in one sentence for two different primes:
@@ -338,8 +338,8 @@ clocks of the first statement. It shares no route to a proof.
 
 ## How this meets the squiggly line
 
-It uses nearness and slope, from chapters 5 and 6, and the squiggly line
-theorem for one wave, from chapter 1.
+It uses nearness and slope, from the chapters [Slope](../../the-squiggly-line-theorem/slope/README.md) and [Nearness](../../the-squiggly-line-theorem/nearness/README.md), and the squiggly line
+theorem for one wave, from the chapter [The theorem for sines](../../the-squiggly-line-theorem/the-sine/README.md).
 
 **The slope limit.** `two_prime_wave_slope_is_at_most_amplitudes_times_frequencies`
 says that the sum of the two waves has slope at most

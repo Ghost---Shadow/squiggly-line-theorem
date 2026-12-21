@@ -315,7 +315,7 @@ pattern.
 | entry of `A` | a feature value | [y]/[w] |
 | residual length `r` | `‖labels - outputs‖` | [y] |
 | strength `s` | `‖A.T @ u‖²` | ([y]/[w])² |
-| exchange rate `√s` | output change per unit of weight step (chapter 10's name) | [y]/[w] |
+| exchange rate `√s` | output change per unit of weight step (the chapter [Travel](../../why-networks-obey-it/travel/README.md)'s name) | [y]/[w] |
 | price | `1 / √s` | [w]/[y] |
 | travel | `r × price` | [y] · [w]/[y] = [w] |
 | the most [stubborn](#stubbornness-order-and-steadfastness-order) pattern | the `u` with the least `s`, among the patterns the weights can move at all | none (it is a pattern) |
@@ -324,7 +324,7 @@ pattern.
 | most an output moves under a weight step of length `d` | `√s × d` along a pattern, `√K[i, i] × d` at a point | [y]/[w] · [w] = [y] |
 
 Travel comes out in units of weights, as a distance in weight space must. The
-price is the reverse of chapter 10's **exchange rate** `√s`: the exchange rate
+price is the reverse of the chapter [Travel](../../why-networks-obey-it/travel/README.md)'s **exchange rate** `√s`: the exchange rate
 converts weight movement into output change, the price converts back.
 
 **Two hidden assumptions show up in the units.** The nearest distance,
@@ -476,7 +476,7 @@ Two pairs mirror each other:
   price asked in the other space. The step direction is the slope (the
   gradient in the input), and the reach is how far the input may have to walk.
   A small reach is why an adversarial example can be close to the original:
-  see [chapter 29, the slope of a network](../../connection-to-the-shape-of-a-network/the-slope-of-a-network/README.md). The
+  see [the chapter “The slope of a network”, the slope of a network](../../connection-to-the-shape-of-a-network/the-slope-of-a-network/README.md). The
   **sway** says how much such a found input has to move when the model is
   retrained.
 
@@ -515,8 +515,8 @@ against the sources.
 
 ## Where to go next
 
-- [Chapter 6, nearness](../../the-squiggly-line-theorem/nearness/README.md): nearest distance and reach, with the proofs.
-- [Chapter 10](../../why-networks-obey-it/travel/README.md) and [chapter 11, the kernel](../../why-networks-obey-it/the-kernel/README.md): travel and the kernel.
+- [the chapter “Nearness”, nearness](../../the-squiggly-line-theorem/nearness/README.md): nearest distance and reach, with the proofs.
+- The chapter [Travel](../../why-networks-obey-it/travel/README.md) and [the chapter “The kernel”, the kernel](../../why-networks-obey-it/the-kernel/README.md): travel and the kernel.
 - [Double descent](../../connection-to-double-descent/double-descent-as-the-travel-peak/README.md): all of the second half at work.
 - The [glossary](../glossary/README.md): every Lean name of the book, with the file it is defined in.
 

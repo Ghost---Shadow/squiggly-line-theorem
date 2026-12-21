@@ -3,7 +3,7 @@
 **In the repository:**
 [`Neighbours.lean`](Neighbours.lean),
 note [`README.md`](../nearness-in-use/README.md).
-**You need:** chapters 5, 6, 16 and 38.
+**You need:** the chapters [Slope](../../the-squiggly-line-theorem/slope/README.md), [Nearness](../../the-squiggly-line-theorem/nearness/README.md), [Averages](../../a-map/averages/README.md) and [Ensembles and the ideal denoiser](../../connection-to-ensembles-and-diffusion/ensembles-and-the-denoiser/README.md).
 
 ## The idea
 
@@ -79,7 +79,7 @@ theorem nearest_neighbour_error_is_at_most_slope_times_distance
 error of copying the nearest training label is at most `slope_limit`
 times the distance from the query to any training input.
 
-`LipschitzWith slope_limit model` is the slope condition of chapter 5.
+`LipschitzWith slope_limit model` is the slope condition of the chapter [Slope](../../the-squiggly-line-theorem/slope/README.md).
 Taking `other` to be the nearest itself gives the tightest bound.
 
 ```lean
@@ -98,7 +98,7 @@ theorem mean_is_the_best_centre_of_a_cluster [Nonempty Examples]
 *Read aloud:* for the points of one cluster, the mean has a cost no
 higher than any other centre.
 
-`GET_WEIGHTED_MEAN` is the weighted average of chapter 38, here with
+`GET_WEIGHTED_MEAN` is the weighted average of the chapter [Ensembles and the ideal denoiser](../../connection-to-ensembles-and-diffusion/ensembles-and-the-denoiser/README.md), here with
 equal shares of one over the count. The double bars `‖ ‖` are length.
 
 ```lean
@@ -150,7 +150,7 @@ and some points cross it.
 **k-means.** The first half is a sum of squares. Each point's new
 distance is no larger than its old one, so each square is no larger, and
 so the sum is no larger (`reassigning_points_does_not_raise_the_cost`). The second half is the
-best-guess fact of chapter 38. The weighted mean is the best single
+best-guess fact of the chapter [Ensembles and the ideal denoiser](../../connection-to-ensembles-and-diffusion/ensembles-and-the-denoiser/README.md). The weighted mean is the best single
 guess for a set of points under squared distance
 (`weighted_mean_is_the_best_single_guess`). With equal shares the weights are one over the
 count, a common factor on both sides, and the factor cancels.
@@ -180,22 +180,22 @@ bound, halve the distance to the nearest example.
 
 **k-means and vector quantisation.** The cost never rises, so the method
 cannot undo its own progress. Vector quantisation, the codebook layer of
-chapter 40, is the first half of a k-means step used as a layer.
+the chapter [Hard choices and temperature](../hard-choices-and-temperature/README.md), is the first half of a k-means step used as a layer.
 
 **Contrastive learning.** A contrastive loss scores pairs by nearness,
 and its temperature is a width. The shares are those of the ideal
-denoiser of chapter 38, with noise level the square root of the
+denoiser of the chapter [Ensembles and the ideal denoiser](../../connection-to-ensembles-and-diffusion/ensembles-and-the-denoiser/README.md), with noise level the square root of the
 temperature. So a contrastive loss at a low temperature is a hard
 nearest-neighbour choice, and at a high temperature it is a broad
 average.
 
 ## How this meets the squiggly line
 
-Through **nearness** (chapter 6) and **slope** (chapter 5). The
+Through **nearness** (the chapter [Nearness](../../the-squiggly-line-theorem/nearness/README.md)) and **slope** (the chapter [Slope](../../the-squiggly-line-theorem/slope/README.md)). The
 nearest-neighbour bound is the slope sandwich used as a method: distance
 to the data, times slope, is the error. The contrastive result adds
-**averages** (chapter 16): a softmax over similarity is a softmax over
-distance, so it is the same average as in chapter 38.
+**averages** (the chapter [Averages](../../a-map/averages/README.md)): a softmax over similarity is a softmax over
+distance, so it is the same average as in the chapter [Ensembles and the ideal denoiser](../../connection-to-ensembles-and-diffusion/ensembles-and-the-denoiser/README.md).
 
 ## Run it yourself
 

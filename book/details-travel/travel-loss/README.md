@@ -2,9 +2,9 @@
 
 **In the repository:** the plan is in
 [the proposal of 8 Dec 2026](../../proposals/proposal-20261208.md), "A loss that measures
-travel". The blindness of the ordinary loss is [chapter 7](../../the-squiggly-line-theorem/the-blind-loss/README.md); the
-travel is [chapter 10](../../why-networks-obey-it/travel/README.md) and the kernel is
-[chapter 11](../../why-networks-obey-it/the-kernel/README.md). The Lean file for this page is
+travel". The blindness of the ordinary loss is the chapter [What the loss cannot see](../../the-squiggly-line-theorem/the-blind-loss/README.md); the
+travel is the chapter [Travel](../../why-networks-obey-it/travel/README.md) and the kernel is
+the chapter [The kernel](../../why-networks-obey-it/the-kernel/README.md). The Lean file for this page is
 [`TravelLoss.lean`](TravelLoss.lean).
 
 Written on 8 Dec 2026, as the plain English that comes before the Lean (step 1 of the order of
@@ -24,7 +24,7 @@ start) might be true.
 
 ## Where claim 3 fails today
 
-Chapter 7 proves claim 3 false for every loss that reads one input at a time: squared error,
+The chapter [What the loss cannot see](../../the-squiggly-line-theorem/the-blind-loss/README.md) proves claim 3 false for every loss that reads one input at a time: squared error,
 absolute error, any sum of one term per training point. Such a loss sees the vertical error at
 each training point and nothing else.
 
@@ -60,7 +60,7 @@ only at the start: the loss is always the rest of the trip, squared.
 
 Two models can have the same output at the training point and the same label, and different
 travel losses (`travel_loss_does_not_read_one_input_at_a_time`). So the travel loss is not a
-function of the outputs and the labels, which every loss of chapter 7 is.
+function of the outputs and the labels, which every loss of the chapter [What the loss cannot see](../../the-squiggly-line-theorem/the-blind-loss/README.md) is.
 
 *The example in the Lean file, by hand.* One training point, label 1, both models start at
 output 0. Model one has one feature of size 1: it must move its weight by 1, and its travel loss
@@ -161,7 +161,7 @@ the notebook exists.
 - **It costs a solve of size `n`.** One `n × n` kernel and one linear solve for each evaluation.
 - **Training on it is a different optimizer.** The gradient of the travel loss moves the weights
   along `A.T @ solve(K, residual)`, the Gauss-Newton step (**recollected**): every pattern is fitted
-  at the same rate. That removes the order in which patterns are learned (chapter 19) and with
+  at the same rate. That removes the order in which patterns are learned (the chapter [Strong directions first](../../fundamentals-strong-directions-first/strong-directions-first/README.md)) and with
   it what early stopping does against noise. It is a measure, not a recommended training loss.
 
 ## What was measured

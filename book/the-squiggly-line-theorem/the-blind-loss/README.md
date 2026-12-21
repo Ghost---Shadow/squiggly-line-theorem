@@ -3,11 +3,11 @@
 **In the repository:**
 [`RandomFunction.lean`](RandomFunction.lean),
 [`Marginal.lean`](Marginal.lean).
-**You need:** chapters 3 and 4.
+**You need:** the chapters [Two distances](../two-distances/README.md) and [How to read a proof here](../../reading-the-proofs/reading-a-proof/README.md).
 
-> **Why it matters.** The loss at the start is what training begins from. This chapter shows that, averaged over the random start, a flat model and a jagged one have the same loss on any data. So a squiggly start is not a head start in the loss. What it can be is a head start in travel, the distance the weights have to move to a fit (chapter 10).
+> **Why it matters.** The loss at the start is what training begins from. This chapter shows that, averaged over the random start, a flat model and a jagged one have the same loss on any data. So a squiggly start is not a head start in the loss. What it can be is a head start in travel, the distance the weights have to move to a fit (the chapter [Travel](../../why-networks-obey-it/travel/README.md)).
 >
-> **Where it fits.** The Learning claim, which turns out false: closer does not mean a lower loss at the start. Together with chapters 5 and 6 it completes the theorem, which chapter 1 states.
+> **Where it fits.** The Learning claim, which turns out false: closer does not mean a lower loss at the start. Together with the chapters [Slope](../slope/README.md) and [Nearness](../nearness/README.md) it completes the theorem, which the chapter [The theorem for sines](../the-sine/README.md) states.
 
 ## The idea
 
@@ -92,11 +92,11 @@ outputs, 0.5833, is the number both models get.*
 
 ## What it does to the conjecture
 
-Claim 3 of chapter 3 said a curve nearer to the data starts with a
+Claim 3 of the chapter [Two distances](../two-distances/README.md) said a curve nearer to the data starts with a
 smaller loss. The nearest distance is not a one-point quantity: it
 depends on the curve at inputs to the side. The loss is a one-point
 quantity. So a family of models can get nearer and nearer while its loss
-does not move at all. Chapter 1 builds such a family.
+does not move at all. The chapter [The theorem for sines](../the-sine/README.md) builds such a family.
 
 It is also consistent with a measurement. Untrained networks of five
 widths, from 4 to 1024, start with the same error on average over the
@@ -229,7 +229,7 @@ bias at small width can hide it.
 
 A cost that reads two inputs at once is not covered, and the nearest
 distance is such a cost. That is not a gap in the lemma. It is the reason
-the two distances of chapter 3 can part ways.
+the two distances of the chapter [Two distances](../two-distances/README.md) can part ways.
 
 ## Run it yourself
 

@@ -8,7 +8,7 @@ run on the graphics card waits for the author's clearance.
 ## What is run
 
 - **Devices**, all with horizontal light from the digit, one plate, a vertical
-  polarizer, the design gap and the screen of chapter 13:
+  polarizer, the design gap and the screen of the chapter [Layers as polarizers](README.md):
   - `linear3`: the printed polarizer plate, trained in the same script as the
     baseline (one angle per pixel).
   - `disc_half_wave`: every disc squeezed to half a wave, the direction of

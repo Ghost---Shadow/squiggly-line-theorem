@@ -28,7 +28,7 @@ notebook), **recollected** (from the literature, not checked here) or **open**.
 
 ## 1. The idea
 
-The plates trained in chapter 13 give every disc its own direction and its own
+The plates trained in the chapter [Layers as polarizers](../polarizers/README.md) give every disc its own direction and its own
 force, as if each disc had its own clamp. That cannot be built (the author's
 correction, 3 Dec 2026). In a plate that can be built, the discs sit packed in
 a frame. Two walls of the frame are fixed. The other two are rows of small
@@ -343,7 +343,7 @@ the honeycomb is not evenly pressed and the ratio is 0.42.
 ### Trained through the walls on the digits
 
 **Measured** in [`packed_discs_trained.ipynb`](packed_discs_trained.ipynb):
-the plate of chapter 13, with only the pushes on the wall pistons trained (same recipe,
+the plate of the chapter [Layers as polarizers](../polarizers/README.md), with only the pushes on the wall pistons trained (same recipe,
 data and three seeds as the earlier disc plates). Three of the four predictions hold.
 
 ![Test accuracy of the wall-pressed plates against the printed plate and the plate with one clamp per disc](packed-discs-trained-accuracy.png)
@@ -353,7 +353,7 @@ data and three seeds as the earlier disc plates). Three of the four predictions 
 *"Turned an eighth of a turn" means the frame of discs is turned 45 degrees against the
 two polarizers (drawn here with the frame kept upright, so the red axes are what turn).
 Every axis then sits halfway between the polarizers, where a disc passes the most light.
-One plate of discs is used, a single layer, as in the printed plate of chapter 13.*
+One plate of discs is used, a single layer, as in the printed plate of the chapter [Layers as polarizers](../polarizers/README.md).*
 
 | Plate | Trained numbers | Test accuracy (higher is better) | Light on the screen |
 |---|---|---|---|
@@ -456,7 +456,7 @@ plates would tell two people apart is not known. What the pages do say: the plat
 uses no power, since discs and polarizers only pass or delay light. The light source and
 whatever reads the ten windows are outside the plate. To try it, swap the dataset in
 [`packed_discs_trained.ipynb`](packed_discs_trained.ipynb)
-(or in the notebook of chapter 13 for the printed plate), keep the recipe, and write down
+(or in the notebook of the chapter [Layers as polarizers](../polarizers/README.md) for the printed plate), keep the recipe, and write down
 what accuracy you expect before the run.
 
 **A second exercise: an analog comparator.** A comparator takes two inputs, A and B, each

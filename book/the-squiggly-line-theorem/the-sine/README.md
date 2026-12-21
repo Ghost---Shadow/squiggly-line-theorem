@@ -9,7 +9,7 @@
 
 > **Why it matters.** This is the main result of the book, for the simplest curves there are. Turn the squiggliness of a sine up and the curve gets closer to its data, steeper by the same factor, and no better in loss at the start. That settles two of the three claims of the squiggly line conjecture, and it shows why the third one fails.
 >
-> **Where it fits.** The first chapter, and the only one you must read. Everything else in Part I is a detail of this page: chapter 2 trains a model with parameters and checks the four claims for it, chapter 3 draws the two distances and states the conjecture, chapter 5 proves the slope bound, chapter 6 the reach, chapter 7 the blind loss, and chapter 8 shows that sines are not special. Take our word for the claims, and follow a link when you want to see why.
+> **Where it fits.** The first chapter, and the only one you must read. Everything else in Part I is a detail of this page: the chapter [A model that learns](../a-model-that-learns/README.md) trains a model with parameters and checks the four claims for it, the chapter [Two distances](../two-distances/README.md) draws the two distances and states the conjecture, the chapter [Slope](../slope/README.md) proves the slope bound, the chapter [Nearness](../nearness/README.md) the reach, the chapter [What the loss cannot see](../the-blind-loss/README.md) the blind loss, and the chapter [The theorem for any function](../any-function/README.md) shows that sines are not special. Take our word for the claims, and follow a link when you want to see why.
 
 ## The idea
 
@@ -27,24 +27,24 @@ A data point can be close to a curve in two ways. The **vertical error** is
 the distance straight up or down to the curve, and it is what the loss
 measures. The **nearest distance** is the distance to the nearest point of
 the curve in any direction, and it is what the eye sees
-([chapter 3](../two-distances/README.md) draws both).
+(the chapter [Two distances](../two-distances/README.md) draws both).
 
 Turn the dial up and four things are true. The chapter that proves each one is in
 brackets, and none of them is needed to follow this page.
 
 1. **The distance is squeezed between two bounds.** A sine passes every
    height of its band within half a wave, so the nearest distance is at
-   most `PI / frequency` ([chapter 6](../nearness/README.md)). The
+   most `PI / frequency` (the chapter [Nearness](../nearness/README.md)). The
    steepest slope of this sine is `amplitude × frequency`, so the nearest
    distance is at least `vertical_error / √(1 + (amplitude × frequency)²)`
-   ([chapter 5](../slope/README.md)).
+   (the chapter [Slope](../slope/README.md)).
 2. **The average nearest distance goes to zero.** The nearest distance is the one to the nearest point of the curve, in any direction, not the vertical error. Averaged over the data and the random phase it is at most `PI / frequency`.
 3. **The average loss is the same at every frequency.** A random phase
    makes the output at any one input have the same distribution, whatever
-   the frequency ([chapter 7](../the-blind-loss/README.md)).
+   the frequency (the chapter [What the loss cannot see](../the-blind-loss/README.md)).
 4. **A small shift fits any target.** Moving each input by at most
    `PI / frequency` makes the sine equal any target in the band
-   ([chapter 6](../nearness/README.md)).
+   (the chapter [Nearness](../nearness/README.md)).
 
 That is the squiggly line theorem for sines. Closer, steeper, no better
 at the start, and the closeness is a distance to move.
@@ -52,7 +52,7 @@ at the start, and the closeness is a distance to move.
 ## The statement
 
 The theorem is one statement with four claims. They are the claims of the
-theorem, not the three claims of the conjecture in chapter 3 (Geometry,
+theorem, not the three claims of the conjecture in the chapter [Two distances](../two-distances/README.md) (Geometry,
 Parameters, Learning). The table says which is which.
 
 | Claim of the theorem | What it says | Claim of the conjecture |
@@ -60,22 +60,22 @@ Parameters, Learning). The table says which is which.
 | 1, the distance is squeezed | the nearest distance is between two bounds that both depend on the frequency | Geometry |
 | 2, the nearest distance vanishes | on average over the data and the random phase, the nearest distance (not the vertical error) goes to zero as the frequency grows | Geometry |
 | 3, the loss is flat | the average loss is the same at every frequency | Learning: this is why it fails |
-| 4, the warp fits any target | a shift of each input by at most `PI / frequency` makes the sine equal any target in its band | none: it is what the nearness does buy, chapter 6 |
+| 4, the warp fits any target | a shift of each input by at most `PI / frequency` makes the sine equal any target in its band | none: it is what the nearness does buy, the chapter [Nearness](../nearness/README.md) |
 
 The Parameters claim is not in this theorem. Here the frequency is a dial,
 not a count of parameters: the theorem says what turning the dial does, and the pages after this one say what
 turns it.
 
-- **More parameters, the same dial?** [Chapter 2](../a-model-that-learns/README.md) takes a model whose
+- **More parameters, the same dial?** The chapter [A model that learns](../a-model-that-learns/README.md) takes a model whose
   parameters are amplitudes and phases, with the frequencies fixed, and checks all four claims as the number
   of parameters grows. Claim 3 holds for it: the loss at the start does not change with the number of
   parameters, as long as the output weights are scaled the standard way
-  ([chapter 7](../the-blind-loss/README.md) proves it for squared error and one hidden layer).
-- **Depth.** [Chapter 9](../../connection-to-the-wind-tunnel/folds/README.md) shows that in ReLU networks it
+  (the chapter [What the loss cannot see](../the-blind-loss/README.md) proves it for squared error and one hidden layer).
+- **Depth.** The chapter [Folds](../../connection-to-the-wind-tunnel/folds/README.md) shows that in ReLU networks it
   is depth, not width, that turns the dial.
 - **Parameters against test error.** The calculation that plots the number of parameters against the test
-  error is [double descent](../../connection-to-double-descent/double-descent/README.md) (chapter 62), and
-  [chapter 10](../../why-networks-obey-it/travel/README.md) says how far the weights must travel to a fit.
+  error is [double descent](../../connection-to-double-descent/double-descent/README.md) (the chapter [Double descent](../../connection-to-double-descent/double-descent/README.md)), and
+  the chapter [Travel](../../why-networks-obey-it/travel/README.md) says how far the weights must travel to a fit.
   Both come later, in the parts that are about networks.
 
 Each claim is a named statement in
@@ -260,18 +260,18 @@ name links to its file.
 
 | Claim | Lemma | From |
 |---|---|---|
-| 1, upper bound | [`sine_covers_its_band_within_half_a_wave`](SineCloser.lean): a sine reaches every height within half a wave; [`nearest_distance_is_at_most_reach`](../nearness/Oscillation.lean) turns that into a distance | [chapter 6](../nearness/README.md) |
-| 1, lower bound | [`sine_slope_is_at_most_amplitude_times_frequency`](SineCloser.lean): its slope is at most `amplitude × frequency`; [`vertical_error_is_at_most_stretch_times_nearest_distance`](../slope/Sandwich.lean) turns that into a distance | [chapter 5](../slope/README.md) |
+| 1, upper bound | [`sine_covers_its_band_within_half_a_wave`](SineCloser.lean): a sine reaches every height within half a wave; [`nearest_distance_is_at_most_reach`](../nearness/Oscillation.lean) turns that into a distance | the chapter [Nearness](../nearness/README.md) |
+| 1, lower bound | [`sine_slope_is_at_most_amplitude_times_frequency`](SineCloser.lean): its slope is at most `amplitude × frequency`; [`vertical_error_is_at_most_stretch_times_nearest_distance`](../slope/Sandwich.lean) turns that into a distance | the chapter [Slope](../slope/README.md) |
 | 2 | [`expected_nearest_distance_of_sine_goes_to_zero`](SineCloser.lean) | claim 1, averaged |
-| 3 | [`frequency_does_not_change_the_marginals_of_a_random_phase_sine`](RandomPhase.lean): the marginal does not depend on the frequency; [`equal_marginals_give_equal_expected_loss`](../the-blind-loss/Marginal.lean) turns that into a loss | [chapter 7](../the-blind-loss/README.md) |
-| 4 | [`sine_fits_any_target_in_its_band_after_a_small_warp`](SineCloser.lean) | [chapter 6](../nearness/README.md) |
+| 3 | [`frequency_does_not_change_the_marginals_of_a_random_phase_sine`](RandomPhase.lean): the marginal does not depend on the frequency; [`equal_marginals_give_equal_expected_loss`](../the-blind-loss/Marginal.lean) turns that into a loss | the chapter [What the loss cannot see](../the-blind-loss/README.md) |
+| 4 | [`sine_fits_any_target_in_its_band_after_a_small_warp`](SineCloser.lean) | the chapter [Nearness](../nearness/README.md) |
 
 Claim 3 is the only step that needs a sentence, and it is explained, with a diagram, under claim 3 above.
 
 ## The verdict on the conjecture
 
 [`Verdict.lean`](Verdict.lean) writes the
-"learning" claim of chapter 3 as a statement and proves it false for this
+"learning" claim of the chapter [Two distances](../two-distances/README.md) as a statement and proves it false for this
 family (`learning_claim_fails_for_random_phase_sines`). `closer_but_no_better` in
 [`SineCloser.lean`](SineCloser.lean) puts
 the two halves side by side: the nearest distance goes to zero while
@@ -317,9 +317,9 @@ The theorem above is for one family: a sine with a random phase and one input. T
 steeper by the same factor and no better at the start, hold for other families, and each has a page that says
 which of the four claims survive in its setting and which are open.
 
-- **A sum of sines that learns.** [Chapter 2](../a-model-that-learns/README.md): the amplitudes and phases are
+- **A sum of sines that learns.** The chapter [A model that learns](../a-model-that-learns/README.md): the amplitudes and phases are
   parameters and train, the number of terms is the width, and the four claims are checked as it grows.
-- **Any function, any number of inputs.** [Chapter 8](../any-function/README.md): squeeze any model sideways. Nothing
+- **Any function, any number of inputs.** The chapter [The theorem for any function](../any-function/README.md): squeeze any model sideways. Nothing
   was special about the sine.
 - **Two inputs.** [The egg carton](../../connection-to-egg-cartons/the-egg-carton/README.md): a surface made of
   sines across and up, and [the egg carton transformer](../../connection-to-egg-cartons/the-egg-carton-transformer/README.md),

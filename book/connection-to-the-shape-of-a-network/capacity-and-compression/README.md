@@ -8,7 +8,7 @@
 notes [`capacity.md`](../capacity/README.md),
 [`information-bottleneck.md`](../information-bottleneck/README.md) and
 [`code-length.md`](../code-length/README.md).
-**You need:** chapters 9, 10 and 15.
+**You need:** the chapters [Folds](../../connection-to-the-wind-tunnel/folds/README.md), [Travel](../../why-networks-obey-it/travel/README.md) and [Three ways to combine slope](../../a-map/combining-slope/README.md).
 
 ## The idea
 
@@ -18,7 +18,7 @@ network can learn a pattern far smaller than the data. Two questions sit
 under this. How much can a network store? And how much does it have to
 throw away on the way to an answer?
 
-Both have answers that are only counting. Chapter 9 showed that a stack of
+Both have answers that are only counting. The chapter [Folds](../../connection-to-the-wind-tunnel/folds/README.md) showed that a stack of
 folds draws a zigzag with exponentially many turns, so it is tempting to
 think depth stores exponentially much. It does not. **Storing** arbitrary
 answers costs one parameter, or one bit, for each. **Expressing** a
@@ -32,7 +32,7 @@ pattern with structure can be far cheaper.
 Take 20 data points and a model that is linear in its weights, with 19
 weights. Some set of 20 labels cannot be fitted, whatever the weights.
 Give it a 20th weight and every set of labels can be fitted, if the
-features are independent enough. This is the threshold of chapter 11, where
+features are independent enough. This is the threshold of the chapter [The kernel](../../why-networks-obey-it/the-kernel/README.md), where
 the travel peaked.
 
 Now count bits. A network whose weights are written in 10 bits has at most
@@ -164,7 +164,7 @@ inputs share a place exactly when they share a label (`full_compression_merges_e
 **Memorisation.** Networks that fit random labels (**recollected**: Zhang et
 al. 2017 [@zhang2017rethinking]) do so because they have the room. The first count gives the
 threshold for a model that is linear in its weights, and it is where the
-peak of double descent sits in chapter 11.
+peak of double descent sits in the chapter [The kernel](../../why-networks-obey-it/the-kernel/README.md).
 
 **Compression.** The note `code-length.md` reads three earlier results as
 statements about writing things down briefly. A code of `digit_count`
@@ -172,7 +172,7 @@ digits names at most `2 ^ digit_count` things (`digits_name_at_most_two_to_the_d
 A fold throws away one bit, and `fold_count` folds throw away at most
 `fold_count` bits (`folds_throw_away_at_most_one_bit_each`). A layer is one
 digit, and depth is code length. No model has average log-loss below the
-entropy of the data (`gibbs`). And the travel of chapter 10, taken as a
+entropy of the data (`gibbs`). And the travel of the chapter [Travel](../../why-networks-obey-it/travel/README.md), taken as a
 description length, is shortest for gradient descent
 (`gradient_descent_finds_the_cheapest_fit_to_describe`) and falls as the model grows
 (`bigger_model_fit_is_cheaper_to_describe`). That the description length goes as
@@ -194,11 +194,11 @@ a real network to the lower wall is disputed (**recollected**: Saxe et al.
 ## How this meets the squiggly line
 
 A squiggly curve passes near every point, and it is tempting to read that
-as "it can fit anything". The counts say otherwise. Nearness (chapter 6)
+as "it can fit anything". The counts say otherwise. Nearness (the chapter [Nearness](../../the-squiggly-line-theorem/nearness/README.md))
 is about where the curve goes. Fitting chosen labels at chosen inputs is
-about how many free numbers the curve has. The tent curve of chapter 9
+about how many free numbers the curve has. The tent curve of the chapter [Folds](../../connection-to-the-wind-tunnel/folds/README.md)
 comes within `1 / 2 ^ fold_count` of every point and has only a few
-neurons to set. It has the folds of chapter 9 and the travel of chapter 10,
+neurons to set. It has the folds of the chapter [Folds](../../connection-to-the-wind-tunnel/folds/README.md) and the travel of the chapter [Travel](../../why-networks-obey-it/travel/README.md),
 and neither of them is storage.
 
 ## Run it yourself

@@ -6,11 +6,11 @@
 notes [`long-context-bounds.md`](../long-context-bounds/README.md) and
 [`long-context-positions.md`](../long-context-positions/README.md),
 notebook [`long_context.ipynb`](long_context.ipynb).
-**You need:** chapters 5, 8, 12 and 37.
+**You need:** the chapters [Slope](../../the-squiggly-line-theorem/slope/README.md), [The theorem for any function](../../the-squiggly-line-theorem/any-function/README.md), [The lift](../../connection-to-the-shape-of-a-network/the-lift/README.md) and [Attention](../../fundamentals-attention/attention/README.md).
 
 A model is trained on contexts up to some length and then used on longer ones.
 The tokens are the same kind of thing, but the positions and the gaps between
-them are new inputs, and chapter 6 says what a model does on a new input: only
+them are new inputs, and the chapter [Nearness](../../the-squiggly-line-theorem/nearness/README.md) says what a model does on a new input: only
 its slope limit is certain. This chapter takes three habits of people who
 extend context and asks what is proved about each. The proved results are
 small and exact, and the section "What is not shown" is part of the result.
@@ -39,7 +39,7 @@ source check of
   training. YaRN (**recollected**: Peng and others 2023 [@peng2023yarn]) does it by parts and adds
   a temperature on the scores; none of that is proved here.
 
-A **share** is a token's softmax weight (chapter 37): positive, and the shares
+A **share** is a token's softmax weight (the chapter [Attention](../../fundamentals-attention/attention/README.md)): positive, and the shares
 in one head add to 1. The **trained length** is the longest context seen in
 training and the **new length** the longer one it is used on.
 
@@ -97,7 +97,7 @@ training and the **new length** the longer one it is used on.
 The second item is a warning against a quick reading. Every score moved by the
 same number, 1, and a softmax ignores a number added to every score (the
 shares are the same). So this example shows that the scores change with
-absolute position, not that the shares do. Chapter 12 and the Lean say the
+absolute position, not that the shares do. The chapter [The lift](../../connection-to-the-shape-of-a-network/the-lift/README.md) and the Lean say the
 sharper thing: a learned table of positions ties no two positions together.
 
 ## The statement
@@ -133,14 +133,14 @@ says that the window of the `width` positions before a query, and the query,
 satisfies the hypothesis, and `relative_head_does_not_change_under_a_shift` is
 the same for one head. The reason is one line: the gap
 `(position + shift) - (other + shift)` is `position - other`
-(`rotary_score_depends_on_position_gap` of chapter 12 says a rotary score reads
+(`rotary_score_depends_on_position_gap` of the chapter [The lift](../../connection-to-the-shape-of-a-network/the-lift/README.md) says a rotary score reads
 the gap, and `relative_bias_does_not_change_under_a_shift` says a bias on the
 gap does).
 
 The second statement is the penalty. The token `distance` steps back has the
 score `other_part distance - penalty_per_step × distance`, with
 `GET_SCORES_WITH_PENALTY`. `GET_FAR_TOKENS distance_limit` are the tokens more
-than `distance_limit` steps back, and `APPLY_SOFTMAX` is the softmax of chapter 37.
+than `distance_limit` steps back, and `APPLY_SOFTMAX` is the softmax of the chapter [Attention](../../fundamentals-attention/attention/README.md).
 `GET_FAR_SHARE_LIMIT` is
 `exp(2 × bound) × exp(-penalty × (distance_limit + 1)) / (1 - exp(-penalty))`.
 
@@ -213,13 +213,13 @@ theorem stretched_positions_put_every_gap_inside_the_trained_range
 `new_length` goes to one between 0 and `trained_length`, and
 `stretching_positions_slows_every_clock` says that stretching the positions and
 keeping the frequency gives the same angle as keeping the positions and
-multiplying the frequency by the stretch. This is the squeeze of chapter 8, on
+multiplying the frequency by the stretch. This is the squeeze of the chapter [The theorem for any function](../../the-squiggly-line-theorem/any-function/README.md), on
 positions. For the price,
 `stretched_position_code_is_less_steep` says a position code with slope limit
 `code_slope` has, once stretched, slope limit `stretch × code_slope`, and
 `telling_neighbours_apart_takes_more_slope_after_stretching` turns that into a
 **lower bound** on the slope of any reader that must tell two positions apart.
-The "reader" is any function of the code with a slope limit (chapter 5).
+The "reader" is any function of the code with a slope limit (the chapter [Slope](../../the-squiggly-line-theorem/slope/README.md)).
 
 **A common misunderstanding.** "After the stretch the model has seen every gap,
 so it is as good on the long context as on the short." The statement says that no
@@ -228,7 +228,7 @@ on every gap up to the trained length, or that the stretched neighbours are stil
 told apart: that is the price above.
 
 The fourth statement is about clocks. `LIFT_BY_FOURIER frequency position` is the
-lift of chapter 12: the angle `frequency × position`, as a point of the circle,
+lift of the chapter [The lift](../../connection-to-the-shape-of-a-network/the-lift/README.md): the angle `frequency × position`, as a point of the circle,
 which is its **phase**.
 
 ```lean
@@ -257,7 +257,7 @@ The other side is `fast_clock_shows_every_phase_inside_the_trained_range`: if
 however far, is the phase at some trained position.
 `stretched_clock_shows_only_phases_seen_in_training` says that after the stretch
 no clock, fast or slow, shows a new phase. `fast_clock_covers_its_band_within_the_trained_length`
-is the coverage form, with the threshold `π` (chapter 1, `COVERS_WITHIN`).
+is the coverage form, with the threshold `π` (the chapter [The theorem for sines](../../the-squiggly-line-theorem/the-sine/README.md), `COVERS_WITHIN`).
 In the example a quarter turn per step is the frequency `π / 2`, and `π / 2 × 4`
 = `2 × π`: fast. An eighth of a turn is `π / 4`, with `π / 4 × 4` = `π` below
 `2 × π` and `π / 4 × 8` = `2 × π`: slow, and the hypotheses hold exactly.
@@ -316,13 +316,13 @@ number is 1.
 
 ## How this meets the squiggly line
 
-The stretch is the squeeze of chapter 8 applied to positions: sideways, so that
-the slope limit is multiplied (chapter 5), here as `stretch × code_slope`. The price
-is the one chapter 8's squeeze already had, a steeper reader. The clocks are the lift
-of chapter 12, and a slow clock is a low frequency, the kind of wave that a squeezed
-sine becomes. The shift theorem is about new inputs (chapter 6): it removes one kind of
-newness, the place, and leaves the other, the gap. The head is an average (chapter 37).
-Nothing here concerns the other two claims of chapter 1, closer to every label and no
+The stretch is the squeeze of the chapter [The theorem for any function](../../the-squiggly-line-theorem/any-function/README.md) applied to positions: sideways, so that
+the slope limit is multiplied (the chapter [Slope](../../the-squiggly-line-theorem/slope/README.md)), here as `stretch × code_slope`. The price
+is the one the chapter [The theorem for any function](../../the-squiggly-line-theorem/any-function/README.md)'s squeeze already had, a steeper reader. The clocks are the lift
+of the chapter [The lift](../../connection-to-the-shape-of-a-network/the-lift/README.md), and a slow clock is a low frequency, the kind of wave that a squeezed
+sine becomes. The shift theorem is about new inputs (the chapter [Nearness](../../the-squiggly-line-theorem/nearness/README.md)): it removes one kind of
+newness, the place, and leaves the other, the gap. The head is an average (the chapter [Attention](../../fundamentals-attention/attention/README.md)).
+Nothing here concerns the other two claims of the chapter [The theorem for sines](../../the-squiggly-line-theorem/the-sine/README.md), closer to every label and no
 better in expected loss.
 
 ## Run it yourself
@@ -332,7 +332,7 @@ shares of one head from random numbers (seeded), and compares them with the Lean
 formulas. It trains nothing. Its predictions and stop rules are in its cells, written
 before each run. It has 57 `[PASS]` lines and 1 `[MISS]`, and its stored output ends
 in an assertion error, described below. The `[MISS]` and most of the `[PASS]` lines
-belong to other chapters (the reach of Experiment 6 is chapter 56). This is evidence
+belong to other chapters (the reach of Experiment 6 is the chapter [Attending to less: long context, part 2](../attending-to-less/README.md)). This is evidence
 and not a proof: the Lean proves, the notebook measures. No experiment was run for the
 stretch or the clocks (A3): the diagram of this chapter is a schematic.
 
@@ -376,7 +376,7 @@ at the miss.
 - **A1 and absolute positions.** If a code of absolute position is added to the tokens
   before the layer, the theorem does not apply (the notebook's control).
   A stack of such layers is not stated: it is **argued** to follow when each layer has
-  the property. Rotary scores are covered only through the chapter 12 statement
+  the property. Rotary scores are covered only through the the chapter [The lift](../../connection-to-the-shape-of-a-network/the-lift/README.md) statement
   `rotary_score_depends_on_position_gap`, read as a score of the gap (**argued**), and
   no Lean here mentions rotary. Gaps longer than any seen in training are new inputs, **open**.
 - **A2 is loose for a small penalty.** The bound is above 1 when

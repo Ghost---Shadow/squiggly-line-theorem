@@ -6,10 +6,10 @@
 [`TentCloser.lean`](TentCloser.lean),
 [`Bridge.lean`](Bridge.lean),
 [`DepthSeparation.lean`](DepthSeparation.lean).
-**You need:** chapters 6 and 8.
+**You need:** the chapters [Nearness](../../the-squiggly-line-theorem/nearness/README.md) and [The theorem for any function](../../the-squiggly-line-theorem/any-function/README.md).
 
 Part I was about curves. Part II is about networks. The first question is
-the "parameters" claim of chapter 3: can a network buy squiggliness, and
+the "parameters" claim of the chapter [Two distances](../../the-squiggly-line-theorem/two-distances/README.md): can a network buy squiggliness, and
 with what?
 
 ## The idea
@@ -59,9 +59,9 @@ tent sends that place to 1, so the five inputs end at 0, 1, 0, 1, 0.*
 
 ## Folding is squeezing
 
-Each fold halves the reach of chapter 6. After `layer_count` folds every
+Each fold halves the reach of the chapter [Nearness](../../the-squiggly-line-theorem/nearness/README.md). After `layer_count` folds every
 label between 0 and 1 is hit within `1 / 2 ^ layer_count` of every input
-(`tent_layers_cover_within_one_over_two_to_the_layers`). So by chapter 6 the curve is that close to every
+(`tent_layers_cover_within_one_over_two_to_the_layers`). So by the chapter [Nearness](../../the-squiggly-line-theorem/nearness/README.md) the curve is that close to every
 point of the unit square:
 
 ```lean
@@ -85,12 +85,12 @@ thousandth of every point.
 
 ![Largest distance to the curve against the number of tent layers](tent-closer.png)
 
-And by chapter 5 the price is slope: each fold
+And by the chapter [Slope](../../the-squiggly-line-theorem/slope/README.md) the price is slope: each fold
 doubles it.
 
 ## Depth is the logarithm of frequency
 
-There is an exact link between this network and the sine of chapter 1.
+There is an exact link between this network and the sine of the chapter [The theorem for sines](../../the-squiggly-line-theorem/the-sine/README.md).
 Look at the tent's output through the fixed lens `sin²(PI/2 × y)`. One
 fold doubles the angle inside the sine (`one_fold_doubles_the_angle`), so `layer_count`
 folds give a single wave of frequency `2 ^ layer_count`

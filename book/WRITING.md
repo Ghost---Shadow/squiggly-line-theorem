@@ -7,7 +7,7 @@ yours. Everything else you need is here.
 ## The book and its reader
 
 The book is a guided tour of the machine-checked proofs in this
-repository. Parts I to III (chapters 1 to 17) are written. They give the
+repository. Parts I to III (the chapters [The theorem for sines](the-squiggly-line-theorem/the-sine/README.md) to [New inputs](a-map/new-inputs/README.md)) are written. They give the
 theorem, the tools, and a short map of what the tools say about deep
 learning. Parts IV to VII, which you are writing, go through the
 supporting proofs **one topic per chapter**, gently, and connect each to
@@ -15,7 +15,7 @@ the research or the practice it is about.
 
 The reader can read Python and remembers school mathematics. They do not
 know Lean, and they may not know the deep-learning result the chapter is
-about. They have read chapters 1 to 17.
+about. They have read the chapters [The theorem for sines](the-squiggly-line-theorem/the-sine/README.md) to [New inputs](a-map/new-inputs/README.md).
 
 ## Your job
 
@@ -80,7 +80,7 @@ lost the thread between chapters). Write them for a reader who has just finished
   reader can do, see or no longer believe after the page. It names no Lean theorem and no symbol.
   "This chapter shows the proof of X" is not a reason; "without it, Y could not be said" is.
 - *Where it fits* is one or two sentences: which of the three claims of the conjecture the page is about
-  (Geometry, Parameters or Learning, chapter 3), or which tool of the map it is, and which page comes
+  (Geometry, Parameters or Learning, the chapter [Two distances](the-squiggly-line-theorem/two-distances/README.md)), or which tool of the map it is, and which page comes
   before and after in the argument. A page that is a tool or an aside says so.
 - Do not repeat the first paragraph of "The idea". If the box and the paragraph say the same thing,
   keep the box and shorten the paragraph.
@@ -96,7 +96,7 @@ lost the thread between chapters). Write them for a reader who has just finished
 - **The statement.** One to three statements copied from the Lean file,
   the most important first. After each, a line starting *Read aloud:*
   that says it in one plain sentence, and a short explanation of any
-  name or symbol chapters 1 to 17 did not introduce. Other results of
+  name or symbol the chapters [The theorem for sines](the-squiggly-line-theorem/the-sine/README.md) to [New inputs](a-map/new-inputs/README.md) did not introduce. Other results of
   the file can be named in a sentence with their theorem name in
   backticks, without being quoted.
 - **Why it is true.** The argument in words, in a few short paragraphs,
@@ -155,6 +155,9 @@ the notebook, and the images in `figures/`.
 
 ## Voice
 
+- Name a chapter by its title, as a link: "the chapter [Slope](../slope/README.md)". Never by its number: the reading
+  order changes, and a number goes stale without a sound. `python scripts/link_chapter_references.py --write` turns a
+  `chapter 5` you typed into such a link, and CI runs `--check`.
 - Plain English. Short sentences. One idea per sentence.
 - Address the reader as "you". Do not write "we".
 - British spelling, as in the repository: normalisation, initialisation.

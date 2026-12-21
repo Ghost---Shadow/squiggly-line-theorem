@@ -5,7 +5,7 @@
 [`Temperature.lean`](../../connection-to-the-shape-of-a-network/network-slope/Temperature.lean),
 notes [`../../fundamentals-attention/attention/README.md`](../../fundamentals-attention/attention-one-step-of-training/README.md) and
 [`network-slope.md`](../../connection-to-the-shape-of-a-network/network-slope/README.md).
-**You need:** chapters 5, 16 and 37.
+**You need:** the chapters [Slope](../../the-squiggly-line-theorem/slope/README.md), [Averages](../../a-map/averages/README.md) and [Attention](../../fundamentals-attention/attention/README.md).
 
 ## The idea
 
@@ -15,7 +15,7 @@ answer. Turn it up and the answers vary, and some are worse.
 
 Sampling at a temperature means taking the softmax of the scores
 divided by the temperature. The softmax turns scores into shares that
-add up to one, as in chapter 37. Dividing by a small temperature makes
+add up to one, as in the chapter [Attention](../../fundamentals-attention/attention/README.md). Dividing by a small temperature makes
 the gaps between scores large, so the best score takes almost all the
 share. In the limit the softmax is a **hard choice**: it picks the top
 score and nothing else.
@@ -85,7 +85,7 @@ theorem cold_softmax_picks_the_top_score
 the share the top score fails to get is at most the number of other
 choices times `exp(−gap / temperature)`.
 
-`APPLY_SOFTMAX` is the softmax of chapter 37. `Fintype.card Choices` is
+`APPLY_SOFTMAX` is the softmax of the chapter [Attention](../../fundamentals-attention/attention/README.md). `Fintype.card Choices` is
 the number of choices. As `temperature` falls, `−gap / temperature`
 becomes very negative, and the bound goes to zero.
 
@@ -133,7 +133,7 @@ says a hard step has slope zero away from its jump.
 value of the hard step. `straight_through_backward_has_the_stand_in_slope` says it has the
 slope of the stand-in. `hopfield_recall_equals_ideal_denoiser` says that for patterns and
 a state of length one, the update of a modern Hopfield network is the
-ideal denoiser of chapter 38.
+ideal denoiser of the chapter [Ensembles and the ideal denoiser](../../connection-to-ensembles-and-diffusion/ensembles-and-the-denoiser/README.md).
 `hopfield_recall_equals_ideal_denoiser_for_any_state` says the same with
 less assumed: the state may have any length, and the patterns need only
 have the same length as each other. `snapping_moves_output_at_most_slope_times_distance` and
@@ -190,7 +190,7 @@ region they span.
 
 ## How this meets the squiggly line
 
-Through **slope** (chapter 5) and **averages** (chapter 16). A hard
+Through **slope** (the chapter [Slope](../../the-squiggly-line-theorem/slope/README.md)) and **averages** (the chapter [Averages](../../a-map/averages/README.md)). A hard
 choice is all slope at one point. A softmax is the average that lets you
 pay for that slope gradually, with the temperature as the price. The
 colder the temperature, the more slope is bought, and the more of the

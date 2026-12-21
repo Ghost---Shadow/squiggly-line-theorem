@@ -4,12 +4,11 @@
 [`LinearModel.lean`](../../connection-to-the-wind-tunnel/wind-tunnel-and-polarizers/LinearModel.lean),
 [`ExchangeRate.lean`](../../connection-to-the-wind-tunnel/wind-tunnel-and-polarizers/ExchangeRate.lean),
 note [`fourier-parameters.md`](../../details-travel/fourier-parameters/README.md).
-**You need:** chapters 3 and 7.
+**You need:** the chapters [Two distances](../../the-squiggly-line-theorem/two-distances/README.md) and [What the loss cannot see](../../the-squiggly-line-theorem/the-blind-loss/README.md).
 
 ## The idea
 
-Chapter 7 said a bigger model does not start with a lower loss. Chapters
-6 and 8 said nearness is a distance to move. This chapter moves to the
+The chapter [What the loss cannot see](../../the-squiggly-line-theorem/the-blind-loss/README.md) said a bigger model does not start with a lower loss. The chapters [Nearness](../../the-squiggly-line-theorem/nearness/README.md) and [The theorem for any function](../../the-squiggly-line-theorem/any-function/README.md) said nearness is a distance to move. This chapter moves to the
 place where that distance can be measured: the space of the weights.
 
 Training moves the weights from where they start to somewhere that fits
@@ -113,13 +112,13 @@ same spread at every size, fitted to 20 points with random labels.
 | 129 | 0.66 | 0.48 | 13 |
 | 513 | 0.63 | 0.23 | 3 |
 
-The loss at the start is flat, as chapter 7 says it must be. The travel
+The loss at the start is flat, as the chapter [What the loss cannot see](../../the-squiggly-line-theorem/the-blind-loss/README.md) says it must be. The travel
 falls, and training time falls with it. For this model `squared_length`
 is about the number of parameters, so the exchange rate predicts 0.45
 and 0.22 for 129 and 513 parameters. Measured: 0.48 and 0.23.
 
 The row with 21 parameters, just enough to fit 20 points, is the worst.
-Chapter 11 comes back to it.
+The chapter [The kernel](../the-kernel/README.md) comes back to it.
 
 ![Start loss, travel and steps against the number of weights](travel-sweep.png)
 

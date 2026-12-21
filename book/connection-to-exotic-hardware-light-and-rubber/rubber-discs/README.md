@@ -24,7 +24,7 @@ optics and is not checked against a paper.
 
 ## Why it matters here
 
-The polarizer classifier of chapter 13
+The polarizer classifier of the chapter [Layers as polarizers](../polarizers/README.md)
 ([../polarizer-classifier/README.md](../polarizer-classifier/README.md)) is a stack of plates whose
 angles are trained on a computer and then made. A squeezed disc is a wave plate
 whose strength (the delay) and axis (the direction of the squeeze) are set by a

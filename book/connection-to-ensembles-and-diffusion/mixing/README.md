@@ -4,12 +4,12 @@
 [`Mixing.lean`](Mixing.lean),
 [`OnAverage.lean`](OnAverage.lean),
 note [`README.md`](../mixing-graphs-diffusion-augmentation/README.md).
-**You need:** chapters 16, 37 and 38.
+**You need:** the chapters [Averages](../../a-map/averages/README.md), [Attention](../../fundamentals-attention/attention/README.md) and [Ensembles and the ideal denoiser](../ensembles-and-the-denoiser/README.md).
 
 ## The idea
 
-Chapter 37 showed that tokens under attention are pulled together, and
-chapter 38 that an average of models is no steeper than they are. Many
+The chapter [Attention](../../fundamentals-attention/attention/README.md) showed that tokens under attention are pulled together, and
+the chapter [Ensembles and the ideal denoiser](../ensembles-and-the-denoiser/README.md) that an average of models is no steeper than they are. Many
 other parts of modern models are averages under another name. This chapter
 goes through five, then one that looks like an average and is not, then
 two facts about averages themselves.
@@ -83,7 +83,7 @@ its weight, then after one layer any two nodes differ by at most
 
 After `layer_count` layers the factor is to that power
 (`depth_blurs_the_nodes`). It is the same statement as the
-merging of tokens in chapter 37.
+merging of tokens in the chapter [Attention](../../fundamentals-attention/attention/README.md).
 
 The curves are **measured**, the green line **proved**: the spread of the node values of 40 random graphs falls below the bound at every layer, while two groups that only listen to themselves (a case with zeros in the weights, no floor) do not shrink at all.
 
@@ -156,7 +156,7 @@ length (`random_directions_are_nearly_at_right_angles`).
 **Graph layer.** Two weighted sums whose weights all sit above a floor
 share `node_count × weight_floor` of their weight, and the shared part
 cancels. The rest is `1 − node_count × weight_floor`, times the range of
-the values. This is the lemma behind chapter 37, `two_weighted_averages_differ_by_at_most_the_spread`.
+the values. This is the lemma behind the chapter [Attention](../../fundamentals-attention/attention/README.md), `two_weighted_averages_differ_by_at_most_the_spread`.
 Depth is the same induction on bands as there.
 
 **Noising.** One step multiplies the signal by `1 − noise_rate`. Do it
@@ -204,7 +204,7 @@ is the on-average form of the fact behind travel falling as the model grows.
 
 ## How this meets the squiggly line
 
-Through **averages** (chapter 16). A layer that averages cannot add
+Through **averages** (the chapter [Averages](../../a-map/averages/README.md)). A layer that averages cannot add
 squiggle, and pulls its inputs together: the blurring of graph networks,
 the fading of the signal in the schedule, and the gentleness of a model
 averaged over moves. Guidance has one negative weight, so it is not an

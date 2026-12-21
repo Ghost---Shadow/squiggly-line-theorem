@@ -18,7 +18,7 @@ from memory or from the video, not checked against a source), **my reading**.
   proportion for a given rubber is not known here.
 - **Assumed.** One disc is one uniform wave plate. A real disc is not uniform:
   the delay is largest where the force enters. The page treats each disc as a
-  single point, as the polarizer plate of chapter 13 treats each pixel.
+  single point, as the polarizer plate of the chapter [Layers as polarizers](../polarizers/README.md) treats each pixel.
 - **The model.** Light at one point is two complex numbers, the across part and
   the up part, as in `TrainedPlate.lean`. A disc with its axis at `axis_angle`
   and a delay `delay` splits the light into the part along the axis and the
@@ -73,7 +73,7 @@ fringes of the video, at one point.
 
 **Statement.** Squeeze a disc to a delay of exactly half a wave. Then, between
 crossed polarizers, a disc at any angle passes twice the amplitude of the
-polarizer plate of chapter 13 at the same angle, with the same sign. That is
+polarizer plate of the chapter [Layers as polarizers](../polarizers/README.md) at the same angle, with the same sign. That is
 four times the light.
 
 **Why.** At half a wave, `exp(delay · i) = −1`, so the amplitude above is
@@ -124,7 +124,7 @@ delay, and squeezing across is how to get a negative delay.
   chains of the video). Then the settings are not free, and none of the above
   says what such an array can compute.
 - **The trained plates cannot be built.** The plates trained on the digits
-  (`book/connection-to-exotic-hardware-light-and-rubber/polarizers/rubber_discs.ipynb`, chapter 13) set every disc's squeeze
+  (`book/connection-to-exotic-hardware-light-and-rubber/polarizers/rubber_discs.ipynb`, the chapter [Layers as polarizers](../polarizers/README.md)) set every disc's squeeze
   on its own, as if each disc had its own clamp. A disc in the middle of a plate
   cannot be squeezed alone: the pressure comes from the walls (the author's
   correction, 3 Dec 2026). Their numbers are a ceiling for a plate pressed from

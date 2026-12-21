@@ -301,7 +301,7 @@ as large as the smaller of `k` and `a²/σ²`. Early stopping works because, for
 targets, the strong patterns are the ones that carry the signal
 ([Spectral bias](../../fundamentals-strong-directions-first/spectral-bias/README.md)).
 
-**The link to weight decay** (**proved** in chapter 21's file,
+**The link to weight decay** (**proved** in the chapter [Weight decay and early stopping](../weight-decay-and-early-stopping/README.md)'s file,
 `early_stopping_leaves_at_most_what_weight_decay_leaves`): stopping after `t` steps leaves
 at most the share of the error that a weight decay of matching size leaves. So a rule for
 the step count is also a rule for the weight decay.

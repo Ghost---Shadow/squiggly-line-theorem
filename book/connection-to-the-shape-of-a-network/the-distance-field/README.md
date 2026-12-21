@@ -4,7 +4,7 @@
 [`SignedDistance.lean`](../network-slope/SignedDistance.lean),
 [`Eikonal.lean`](Eikonal.lean),
 note [`signed-distance.md`](../signed-distance/README.md).
-**You need:** chapters 3, 5 and 15.
+**You need:** the chapters [Two distances](../../the-squiggly-line-theorem/two-distances/README.md), [Slope](../../the-squiggly-line-theorem/slope/README.md) and [Three ways to combine slope](../../a-map/combining-slope/README.md).
 
 ## The idea
 
@@ -16,7 +16,7 @@ function** once you add a plus sign above the curve and a minus sign
 below. Networks that learn shapes this way are in wide use in graphics
 and 3D vision (**recollected**: Park et al. 2019 [@park2019deepsdf], DeepSDF [@park2019deepsdf]).
 
-You have been using the field since chapter 3. The nearest distance of the
+You have been using the field since the chapter [Two distances](../../the-squiggly-line-theorem/two-distances/README.md). The nearest distance of the
 theorem is the field, read at the data points. So this project has been
 about signed distance functions from the start, without the sign.
 
@@ -41,7 +41,7 @@ Take the line `y = 3x`. Its height has slope 3. Look at the point
 - The height above the line is 1. The nearest point of the line is
   `(0.3, 0.9)`. The distance to it is `√(0.3² + 0.1²) = √0.1`, which is
   about 0.316. That is the field at `(0, 1)`. It is `1 / √10`, as in
-  chapter 5.
+  the chapter [Slope](../../the-squiggly-line-theorem/slope/README.md).
 - The point is above the line, so its signed distance is +0.316. The
   point `(1, 0)` is below the line, at distance `|3 − 0| / √10`, about
   0.949, so its signed distance is −0.949.
@@ -186,7 +186,7 @@ stays at one. The vertical error, taken from its formula, rises with the slope l
 ![Largest change per unit moved against slope limit, for six sines: the measured distance field flat at one, and the vertical error from its formula rising along the bound](slope-of-the-field.png)
 
 That suggests why a field can be easier to learn than a height, since
-training learns gentle functions first (chapter 19). This is **argued**,
+training learns gentle functions first (the chapter [Strong directions first](../../fundamentals-strong-directions-first/strong-directions-first/README.md)). This is **argued**,
 not proved: the field has creases, which are a different kind of
 difficulty.
 
@@ -195,7 +195,7 @@ difficulty.
 The conjecture's loss is the mean size of the field at the data, so this
 chapter is the loss itself. A squigglier line has a field that is small in
 more of space, and that is the theorem. The ideas used are **slope** and
-**nearness**, from chapters 5 and 6. The new fact is that nearness has a
+**nearness**, from the chapters [Slope](../../the-squiggly-line-theorem/slope/README.md) and [Nearness](../../the-squiggly-line-theorem/nearness/README.md). The new fact is that nearness has a
 slope of its own, and that slope is exactly one.
 
 ## Run it yourself

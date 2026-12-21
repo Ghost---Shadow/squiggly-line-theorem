@@ -142,7 +142,7 @@ So each layer reaches `kernel_width - 1` further, and after `layer_count`
 layers an output depends only on the inputs from its position up to
 `layer_count * (kernel_width - 1)` beyond it. That is
 `layer_count * (kernel_width - 1) + 1` positions, which is the reach the
-notebook of chapter 34 measured. `convolution_stack_reads_only_its_window` above allows a
+notebook of the chapter “Convolution” measured. `convolution_stack_reads_only_its_window` above allows a
 wider window and is a consequence of this one. -/
 theorem convolution_stack_reads_only_its_exact_window
     (kernel_width : ℕ)

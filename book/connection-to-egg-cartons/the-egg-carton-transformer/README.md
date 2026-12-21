@@ -19,7 +19,7 @@ the theorems about the score, one at a time: the statement in plain words and in
 Lean, the idea of the proof, and a picture. Section 9 is what was measured, and Section 10 what is not shown. Read a theorem's plain words first and its Lean statement only if you
 want the exact hypotheses.
 
-**Prerequisites.** **You need:** chapters 1 (the sine), 36 (the softmax), 50 (the egg
+**Prerequisites.** **You need:** the chapters [The theorem for sines](../../the-squiggly-line-theorem/the-sine/README.md) (the sine), 36 (the softmax), 50 (the egg
 carton) and 54 (rotary positions).
 
 **Markers.** Each statement is marked. **Proved**: checked by Lean in the file above.
@@ -37,7 +37,7 @@ not really a table. It is a smooth surface over two real numbers, and the table 
 surface read at the whole numbers.
 
 This is the third step of a ladder. One input and a sum of waves is the squiggly line of
-chapter 1. Two inputs and a sum of wave-times-wave is the egg carton of chapter 51. An
+the chapter [The theorem for sines](../../the-squiggly-line-theorem/the-sine/README.md). Two inputs and a sum of wave-times-wave is the egg carton of the chapter [The egg carton](../the-egg-carton/README.md). An
 attention head is where a transformer multiplies two inputs, a query and a key, so that is
 where the egg carton sits.
 
@@ -77,7 +77,7 @@ is about the scores.
 - `GET_SINUSOIDAL_SCORE` is the function `(i, j) ↦ Q(i) @ K(j)`.
 - `SurfaceInput` is a pair of real numbers; `positions.1` is `i` and `positions.2` is `j`.
 - `MAKE_RANDOM_EGG_CARTON amplitudes frequencies_1 frequencies_2` is the egg carton of
-  chapter 51, and `.eval phases` gives it its phases.
+  the chapter [The egg carton](../the-egg-carton/README.md), and `.eval phases` gives it its phases.
 
 ## 3. The score surface, as PyTorch pseudocode
 
@@ -119,9 +119,9 @@ class SinusoidalHead(nn.Module):               # the score as a surface, positio
 ## 4. Stored as waves: Q, K and V in the frequency domain
 
 This is the main difference from a normal transformer, and it is the author's reading
-(8 Dec 2026). The squiggly line of chapter 1 is not stored as points. It is stored as a
+(8 Dec 2026). The squiggly line of the chapter [The theorem for sines](../../the-squiggly-line-theorem/the-sine/README.md) is not stored as points. It is stored as a
 list of **frequency, amplitude, phase**, and a point is worked out when it is asked for.
-The egg carton of chapter 51 is stored the same way. So is the head of this chapter.
+The egg carton of the chapter [The egg carton](../the-egg-carton/README.md) is stored the same way. So is the head of this chapter.
 
 ![Diagram, a schematic drawn by a notebook from the formulas, not a measurement: one channel of Q for a context of 32 positions. Left, the 32 stored numbers of a table. Middle, the same channel stored as two waves, six numbers: frequency, amplitude and phase of each. Right, the curve the two waves draw, with the 32 points on it, running on past position 31.](ch60-diagram-table-vs-spectrum.png)
 
@@ -436,7 +436,7 @@ The same formula has a value between the rows: at `i = 0.5`, `j = 0` it is
 ![Diagram of the example, a schematic drawn by a notebook from the chapter's numbers: on the left the score surface as a heatmap with a dot and its value at each of the sixteen whole-number pairs and one marked point in between at 1.41; on the right the same sixteen numbers as the usual four by four score table.](ch60-diagram-table-is-samples.png)
 
 **What the head does with a row.** It takes the scores of one query, turns them into
-weights with the softmax (chapter 37), and averages `V` with those weights. For `i = 1`
+weights with the softmax (the chapter [Attention](../../fundamentals-attention/attention/README.md)), and averages `V` with those weights. For `i = 1`
 the scores are 2, 0, -2, 0 and the weights are 0.776, 0.105, 0.014, 0.105. Move the query
 half a step, to `i = 1.5`: the scores are 1.41, 0, -1.41, 0 and the weights 0.647, 0.157,
 0.038, 0.157.
@@ -484,7 +484,7 @@ theorem sinusoidal_score_is_an_egg_carton
 ```
 
 *In words:* the left side is the head's score as a function of `(i, j)`; the right side
-is the egg carton of chapter 51 with the head's numbers put in.
+is the egg carton of the chapter [The egg carton](../the-egg-carton/README.md) with the head's numbers put in.
 
 > **Key takeaway.** Every theorem about the egg carton is a theorem about `Q @ K.T`.
 
@@ -492,7 +492,7 @@ is the egg carton of chapter 51 with the head's numbers put in.
 
 ### Theorem 3 (the rotary score is a cosine of the gap)
 
-> With rotary positions (chapter 55; [@su2021roformer]) the score depends on `i` and `j`
+> With rotary positions (the chapter [Positions that carry over](../../connection-to-transformers/positions-that-carry-over/README.md); [@su2021roformer]) the score depends on `i` and `j`
 > only through the gap `i - j`, and along the gap it is one wave (**proved**).
 
 **Idea of the proof.** Turning the query pair by `ω i` and the key pair by `ω j` adds
@@ -517,7 +517,7 @@ terms with tied phases (`rotary_score_is_two_egg_carton_terms_with_tied_phases`)
 
 ![Diagram, a schematic drawn by a notebook from the formulas, not a measurement: two heatmaps over the position of the query and the position of the key. Left, a sinusoidal score with a few channels, bumps and dips like an egg carton. Right, a rotary score, ridges along the diagonal.](../the-egg-carton/egg-carton-transformer-diagram-score-surfaces.png)
 
-> **Key takeaway.** A rotary head is the one-input squiggly line of chapter 1, with the gap as its input.
+> **Key takeaway.** A rotary head is the one-input squiggly line of the chapter [The theorem for sines](../../the-squiggly-line-theorem/the-sine/README.md), with the gap as its input.
 
 ## 8. What the egg carton theorems then say about a head
 
@@ -535,18 +535,18 @@ frequency)`. Multiply every frequency by a squeeze `s` and the bound is `s` time
 larger than the rest together, every score in its band is reached within `1/s` of the
 distance.
 
-**No better (chapter 51).** Before training, a loss that reads one pair `(i, j)` at a
+**No better (the chapter [The egg carton](../the-egg-carton/README.md)).** Before training, a loss that reads one pair `(i, j)` at a
 time cannot tell the squeezed head from the plain one.
 
 **Proposition 6 (rotary; proved, `rotary_score_covers_its_band_within_a_quarter_wave`).**
 The rotary score is a random-phase sine of the gap, so all three parts hold through
-chapter 1, with no condition on a dominant channel. It reaches every value of its band
+the chapter [The theorem for sines](../../the-squiggly-line-theorem/the-sine/README.md), with no condition on a dominant channel. It reaches every value of its band
 within a quarter of a wave, half the distance an egg carton term needs, because moving
 the query forward and the key back changes the gap twice as fast.
 
 ### How this meets the squiggly line
 
-Slope and nearness (chapters 5 and 6), for a surface (chapter 51). The head is the egg
+Slope and nearness (the chapters [Slope](../../the-squiggly-line-theorem/slope/README.md) and [Nearness](../../the-squiggly-line-theorem/nearness/README.md)), for a surface (the chapter [The egg carton](../the-egg-carton/README.md)). The head is the egg
 carton with its two inputs named: the position of the query and the position of the key.
 
 ### Which parts survive tied phases
@@ -603,7 +603,7 @@ keys to fewer positions and merge them there (`moving_the_keys_moves_the_output_
 - **Content.** The score here reads positions only.
 - **A channel that reads many frequencies,** as dense query and key matrices do. The slope
   bound and the reach still hold; "no better" with shared phases is **open**.
-- **No dominant channel.** Then no band is guaranteed (chapter 51).
+- **No dominant channel.** Then no band is guaranteed (the chapter [The egg carton](../the-egg-carton/README.md)).
 - **A fully continuous attention,** with an integral over `j` in place of the sum.
 - **Training.** No egg carton transformer, stored and multiplied as waves, has been
   trained. The trained comparison is of the position-score transformer, on its page.

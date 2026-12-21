@@ -5,7 +5,7 @@
 [`TravellingLight.lean`](../polarizers/TravellingLight.lean).
 **Builds on:**
 [three polarizers](../polarizers/README.md) and
-[chapter 13 of the book](../polarizers/README.md).
+[the chapter “Layers as polarizers” of the book](../polarizers/README.md).
 
 Notes from 18 Nov 2026. Each statement is marked **proved** (in Lean),
 **derived** (worked out here, a few lines), **checked** (the simulation
@@ -128,7 +128,7 @@ horizontal light and one from circular light (**proved**,
 `turning_plate_makes_three_waves`,
 `turning_plate_makes_one_wave_of_circular_light`), and they are still those
 waves at the screen (**proved**, `three_waves_arrive_as_three_waves`). No
-gap creates a new direction. Only a plate can. Chapter 13 of the book has this with the
+gap creates a new direction. Only a plate can. The chapter [Layers as polarizers](../polarizers/README.md) of the book has this with the
 Lean statement:
 [What a gap can and cannot do](../polarizers/README.md#what-a-gap-can-and-cannot-do).
 
@@ -169,7 +169,7 @@ with the matrix of each window symmetric and never negative. Three things follow
 
 1. **Each score is a sum of squares of straight-line readings** of the
    digit, at most four per screen point (two vibrations, each with a real and
-   an imaginary part). This is the degree-two lift of chapter 12 with
+   an imaginary part). This is the degree-two lift of the chapter [The lift](../../connection-to-the-shape-of-a-network/the-lift/README.md) with
    constrained weights. No plate count changes that: more plates only change
    which `T` can be reached.
 2. **A brighter lamp changes nothing.** `score_j(c x) = c² score_j(x)` for
@@ -205,7 +205,7 @@ descent through the model above, done in torch.
 
 The numbers used in the runs, the encoding of the digit and of the answer,
 a loss worked by hand and the slope at one plate pixel are in
-[chapter 13 of the book](../polarizers/README.md#how-the-plate-is-trained).
+[the chapter “Layers as polarizers” of the book](../polarizers/README.md#how-the-plate-is-trained).
 
 ## Predictions, written before the run (18 Nov 2026)
 

@@ -359,7 +359,7 @@ The longer pages behind Part I. Early access: written first as notes, with every
 
 ### Part XXXIV. Details: folds
 
-The pages behind chapter 9.
+The pages behind the chapter [Folds](connection-to-the-wind-tunnel/folds/README.md).
 
 | Page | What you learn |
 |---|---|

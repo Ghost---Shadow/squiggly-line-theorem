@@ -2,7 +2,7 @@
 
 **In the repository:**
 [`HyperEggCartonReach.lean`](../the-egg-carton/HyperEggCartonReach.lean); the
-egg carton is in [chapter 51](../the-egg-carton/README.md) and [`egg-carton.md`](../the-egg-carton/README.md);
+egg carton is in the chapter [The egg carton](../the-egg-carton/README.md) and [`egg-carton.md`](../the-egg-carton/README.md);
 the plan is "Priority 2" of [the proposal of 8 Dec 2026](../../proposals/proposal-20261208.md).
 
 Written on 8 Dec 2026. It answers the first question the plan of 14 Nov 2026 left open: does
@@ -15,7 +15,7 @@ the closeness claim hold for `d` inputs beyond one dominant term? Each claim is 
 
 ## What was known, and the gap
 
-Chapter 51 and the hyper egg carton prove "closer" for **every draw** when one term is larger
+The chapter [The egg carton](../the-egg-carton/README.md) and the hyper egg carton prove "closer" for **every draw** when one term is larger
 than all the others together: every label in the band is within half a wave, and a squeeze
 divides that. With no dominant term a draw of the phases can cancel, so no band is reached by
 every draw, and the chapter left the case open.

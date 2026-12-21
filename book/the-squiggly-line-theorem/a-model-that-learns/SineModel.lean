@@ -1,7 +1,7 @@
 /-
 The sine model: a sum of sines, one for each whole frequency.
 
-Chapter 1 is about one sine. A model that learns needs parameters to learn, so the sine model is the
+The chapter “The theorem for sines” is about one sine. A model that learns needs parameters to learn, so the sine model is the
 sum of `num_terms` sines. The term number `term` (counted from zero) has the fixed frequency
 `term + 1`, and its amplitude and its phase are the parameters:
 
@@ -10,7 +10,7 @@ sum of `num_terms` sines. The term number `term` (counted from zero) has the fix
                              for term in range(num_terms))
 
 Its steepest slope is at most the sum of `frequency * |amplitude|` over the terms. The slope sandwich
-of chapter 5 then gives the lower bound of claim 1 of chapter 1 for the model: the nearest distance
+of the chapter “Slope” then gives the lower bound of claim 1 of the chapter “The theorem for sines” for the model: the nearest distance
 is at least the vertical error divided by `√(1 + slope_limit²)`.
 
 Theorems:
@@ -87,7 +87,7 @@ theorem sine_model_slope_is_at_most_the_sum_of_frequency_times_amplitude
         rw [← Finset.sum_mul]
         simp [GET_SINE_MODEL_SLOPE_LIMIT]
 
-/-- **Claim 1 of chapter 1, lower bound, for the sine model.** At every value of the parameters, the
+/-- **Claim 1 of the chapter “The theorem for sines”, lower bound, for the sine model.** At every value of the parameters, the
 nearest distance is at least the vertical error divided by `√(1 + slope_limit²)`. -/
 theorem nearest_distance_of_a_sine_model_is_at_least_the_slope_bound
     {num_terms : ℕ}

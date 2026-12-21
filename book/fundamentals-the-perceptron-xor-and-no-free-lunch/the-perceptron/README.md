@@ -3,7 +3,7 @@
 **In the repository:**
 [`Perceptron.lean`](Perceptron.lean),
 note [`perceptron.md`](../perceptron/README.md).
-**You need:** chapters 5, 6, 9 and 12.
+**You need:** the chapters [Slope](../../the-squiggly-line-theorem/slope/README.md), [Nearness](../../the-squiggly-line-theorem/nearness/README.md), [Folds](../../connection-to-the-wind-tunnel/folds/README.md) and [The lift](../../connection-to-the-shape-of-a-network/the-lift/README.md).
 
 ## The idea
 
@@ -162,9 +162,9 @@ truth has bounded slope. Part VII builds on that.
 
 ## How this meets the squiggly line
 
-Three of the six ideas. **Nearness** (chapter 6): the margin is the
+Three of the six ideas. **Nearness** (the chapter [Nearness](../../the-squiggly-line-theorem/nearness/README.md)): the margin is the
 nearest distance to a boundary, and the mistake bound is built from it.
-**Folds** (chapter 9): one fold splits XOR. **The lift** (chapter 12):
+**Folds** (the chapter [Folds](../../connection-to-the-wind-tunnel/folds/README.md)): one fold splits XOR. **The lift** (the chapter [The lift](../../connection-to-the-shape-of-a-network/the-lift/README.md)):
 the product feature splits XOR, and so does the table lookup. The lift
 and the fold are the two ways this repository makes a squiggly line.
 

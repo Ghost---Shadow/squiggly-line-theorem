@@ -4,7 +4,7 @@
 [`SkipAndNorm.lean`](../../fundamentals-signals-through-depth/signals-through-depth/SkipAndNorm.lean),
 [`Residual.lean`](Residual.lean),
 note [`skip-and-norm.md`](../skip-and-norm/README.md).
-**You need:** chapters 5, 13 and 15.
+**You need:** the chapters [Slope](../../the-squiggly-line-theorem/slope/README.md), [Layers as polarizers](../../connection-to-exotic-hardware-light-and-rubber/polarizers/README.md) and [Three ways to combine slope](../../a-map/combining-slope/README.md).
 
 ## The idea
 
@@ -12,8 +12,8 @@ Two tricks made very deep networks trainable: **skip connections**, where
 a layer's input is added to its output, and **normalisation**, where a
 layer's output is rescaled to a standard size (**recollected**: He et al.
 2016; Ioffe and Szegedy 2015; Ba, Kiros and Hinton 2016 [@ioffe2015batch; @ba2016layer; @he2016deep]). Nearly every
-large network uses both. Chapter 15 said what a skip does to slope. This
-chapter shows it twice: first in the polarizer picture of chapter 13,
+large network uses both. The chapter [Three ways to combine slope](../../a-map/combining-slope/README.md) said what a skip does to slope. This
+chapter shows it twice: first in the polarizer picture of the chapter [Layers as polarizers](../../connection-to-exotic-hardware-light-and-rubber/polarizers/README.md),
 then as a statement about slope.
 
 In the picture, a layer is a plate. Light that meets a plate keeps only
@@ -208,7 +208,7 @@ bound.
 
 Why networks with skips can be deep. In the picture, no single plate can
 kill the signal, and the light leans towards each axis a little at a
-time instead of snapping onto it. That is the kind of path chapter 18
+time instead of snapping onto it. That is the kind of path the chapter [The shortest trip](../../fundamentals-the-shortest-trip/the-shortest-trip/README.md)
 found to lose least. In slope, a gentle branch cannot merge points, and
 a deep stack has bounded slope.
 
@@ -225,12 +225,12 @@ one (`gate_never_moves_two_memories_apart`), and exactly one with the gate fully
 
 ## How this meets the squiggly line
 
-Through **slope** (chapter 5) and the picture of **layers as polarizers**
-(chapter 13). A skip adds one to the slope of its branch, and a stack of
-them stays inside `e ^ exponent`. A fold merges points, as chapter 9
+Through **slope** (the chapter [Slope](../../the-squiggly-line-theorem/slope/README.md)) and the picture of **layers as polarizers**
+(the chapter [Layers as polarizers](../../connection-to-exotic-hardware-light-and-rubber/polarizers/README.md)). A skip adds one to the slope of its branch, and a stack of
+them stays inside `e ^ exponent`. A fold merges points, as the chapter [Folds](../../connection-to-the-wind-tunnel/folds/README.md)
 showed. A skip with a gentle branch cannot, so squiggle has to be bought
 in the branch, where the slope is above one. That is the third answer of
-chapter 15: a skip adds one.
+the chapter [Three ways to combine slope](../../a-map/combining-slope/README.md): a skip adds one.
 
 ## Run it yourself
 

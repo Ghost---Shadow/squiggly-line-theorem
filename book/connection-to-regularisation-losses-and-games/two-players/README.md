@@ -3,7 +3,7 @@
 **In the repository:**
 [`GanGame.lean`](GanGame.lean),
 note [`gan-game.md`](../gan-game/README.md).
-**You need:** chapters 5, 6 and 14.
+**You need:** the chapters [Slope](../../the-squiggly-line-theorem/slope/README.md), [Nearness](../../the-squiggly-line-theorem/nearness/README.md) and [One factor, again and again](../../a-map/one-factor/README.md).
 
 ## The idea
 
@@ -54,7 +54,7 @@ measure.
 ## The statement
 
 The first fact is `critic_loss_is_a_log_loss_with_a_soft_label`: the critic's loss at an input
-is the total weight times the cross-entropy (`GET_LOG_LOSS`, chapter 26)
+is the total weight times the cross-entropy (`GET_LOG_LOSS`, the chapter [Classification](../../fundamentals-classification/classification/README.md))
 against the label "share that is real". A **score** becomes a prediction
 through the sigmoid, which squeezes it between 0 and 1.
 
@@ -145,21 +145,21 @@ maker nothing to learn from (**recollected**: Arjovsky and Bottou 2017 [@arjovsk
 Then the gap it reports between a real sample and a made one is at most
 their distance (`critic_of_slope_one_reports_at_most_the_distance`), and a distance field is such a
 critic (`distance_field_slope_is_at_most_one`). This is the slope sandwich of
-chapter 5 at work: a critic of slope one can report a distance and no
+the chapter [Slope](../../the-squiggly-line-theorem/slope/README.md) at work: a critic of slope one can report a distance and no
 more.
 
 ## How this meets the squiggly line
 
 Through **slope** and through **travel**. The theorem says nearness is
-bought with slope (chapter 5). The original critic, on data it can
+bought with slope (the chapter [Slope](../../the-squiggly-line-theorem/slope/README.md)). The original critic, on data it can
 separate, has a loss that never stops asking for slope, because there is
 no finite best score. The Wasserstein critic is the same critic with its
 slope capped at one.
 
 In every other chapter of Part IV, training travels to a fit and the
-travel is finite (chapter 10). Here the steps carry the players away from
+travel is finite (the chapter [Travel](../../why-networks-obey-it/travel/README.md)). Here the steps carry the players away from
 the resting point, by the factor in the last row of the second table of
-chapter 14. A game is not a descent.
+the chapter [One factor, again and again](../../a-map/one-factor/README.md). A game is not a descent.
 
 ## Run it yourself
 

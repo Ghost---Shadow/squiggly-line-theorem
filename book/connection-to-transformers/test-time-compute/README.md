@@ -15,7 +15,7 @@ Lean, the idea of the proof, and an example by hand. Section 5 recalls what is p
 loops and steps. Section 6 puts the forms side by side. Section 7 has the measured numbers.
 
 **Prerequisites.** *Bias* and *variance* from
-[chapter 44](../../fundamentals-bias-and-variance/bias-and-variance/README.md). *Slope limit* and *squiggle* from the
+the chapter [Bias and variance](../../fundamentals-bias-and-variance/bias-and-variance/README.md). *Slope limit* and *squiggle* from the
 [preliminaries](../../front-and-back-matter/preliminaries/README.md).
 
 **Markers.** Each claim is marked **proved** (in Lean), **measured** (in the

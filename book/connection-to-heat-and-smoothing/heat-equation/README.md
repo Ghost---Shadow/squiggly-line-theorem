@@ -147,7 +147,7 @@ Lean because it avoids the differentiation. It also gives the exact form `|u(x) 
 version does not give.
 
 **What it says in book terms.** A bounded curve, however squiggly, is pushed by heat into one the
-sandwich applies to (chapter 29), with stretch `√(1 + (M / √(π t))²)`. It falls like `1 / √t`.
+sandwich applies to (the chapter [The slope of a network](../../connection-to-the-shape-of-a-network/the-slope-of-a-network/README.md)), with stretch `√(1 + (M / √(π t))²)`. It falls like `1 / √t`.
 
 **Mathlib needed.** The five kernel facts. For the shift of variable: `integral_sub_right_eq_self`,
 `integral_sub_left_eq_self` or MeasureTheory.Measure.integral_comp_sub_right-style lemmas. For
@@ -379,7 +379,7 @@ both averages to exist),
 **Reading.** Training with input noise `σ` does two things at once. It fits the heated curve (the
 squiggles of `f` of wavelength below about `σ` are gone from what the loss sees), and it pays a
 charge `V ≤ L² σ²`, a charge on the slope exactly as for lines. This is the link between the
-dropout-and-noise chapter (chapter 22) and heat. It does **not** say that the trained network is
+dropout-and-noise chapter (the chapter [Dropout, noise and other regularisers](../../fundamentals-dropout-noise-and-other-regularisers/dropout-and-noise/README.md)) and heat. It does **not** say that the trained network is
 the heated curve: the charge `V` is not zero, and the minimiser of `(u - y)² + V` is not `u`.
 
 **An example, with the numbers.** `f = sin(2x)`, `σ = 0.4` (`t = 0.08`, `L = 2`). At `x = -3`:
@@ -448,7 +448,7 @@ best times come from the spectrum (4d). Section J of the proposal also says the 
 
 - **Heat pays the slope charge.** The squiggly line theorem charges for slope: a model of slope
   limit `S` has vertical error at most `√(1 + S²)` times the distance to the nearest point
-  (chapter 29). Statements 1 and 2 say heat turns any bounded curve, however squiggly, into one with
+  (the chapter [The slope of a network](../../connection-to-the-shape-of-a-network/the-slope-of-a-network/README.md)). Statements 1 and 2 say heat turns any bounded curve, however squiggly, into one with
   an explicit slope limit that falls like `1/√t`. Statement 3 says what it costs in distance, and
   statement 4a puts the two in the sandwich at once.
 - **Heat is the opposite of the squeeze.** The squeeze multiplies every frequency by `s` and
