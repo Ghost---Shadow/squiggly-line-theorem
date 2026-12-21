@@ -94,7 +94,7 @@ theorem. They are collected under [supporting proofs](book/what-is-not-here/supp
 > an idea and not a device. See [layers as polarizers](book/connection-to-exotic-hardware-light-and-rubber/polarizers/README.md).
 
 Start with [how this helps you](#how-does-this-help-me), or read the argument
-in order: [the idea](#1-the-idea), [the theorem](#2-the-theorem), and then the
+in order: [the theorem](#the-theorem), and then the
 [highlighted sections](#highlighted-sections), which point to the page of the book that has each part of it.
 
 ## The style philosophy: readable, pythonic, "enterprise_grade"
@@ -343,21 +343,7 @@ call it by name with `/training-rules-of-thumb`. Its calculator,
 during training, and the size of `ρ` for random weights. See
 [open questions](#open-questions-and-wishlist).
 
-## 1. The idea
-
-Scatter random points on a plane. Draw two curves without looking at the
-points: one smooth, one squiggly. The squiggly one passes closer to the points
-on average, because it visits more of the plane.
-
-A network computes a function, and the graph of that function is such a curve.
-The original conjecture said:
-
-> A network with more parameters draws a squigglier curve before training. So
-> it starts closer to its data. So it learns faster.
-
-That is three claims in a chain. Each can be tested on its own.
-
-## 2. The theorem
+## The theorem
 
 Take any function, of any number of inputs, and squeeze it sideways by a
 factor `w`, so that every wiggle is `w` times narrower. Then:
