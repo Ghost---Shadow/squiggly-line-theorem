@@ -163,6 +163,20 @@ the theorem does not ask: does the model learn faster, and does it show double d
 | Robustness | open | the slope tax is proved for any model, which is why closeness costs steepness, but a statement that a squeezed model is less robust to a small change of the input is not made here ([the dimpled manifold](../../connection-to-generalisation-and-robustness/dimpled-manifold/README.md) is the place). |
 | Spectral bias | open | whether a squeezed model learns its low frequencies first and its high ones later is not studied here ([spectral bias](../../fundamentals-strong-directions-first/spectral-bias/README.md) is the place). |
 
+## Habits of training (TODO)
+
+The table "If you train models" in the [README](../../../README.md#if-you-train-models) lists habits of practitioners, and each has a page of the book. Each is a column of the variants table, and for this page it is **open** unless the row says otherwise. TODO: for each, state whether it holds for the model of this page, with a result or a reason:
+
+- TODO: **Benign overfitting**: a fit to noisy labels does no harm to new inputs, for this model? ([page](../../connection-to-generalisation-and-robustness/fitting-the-noise-without-paying/README.md))
+- TODO: **Depth separation**: depth gives turns that width cannot match, for this model? ([page](../../fundamentals-depth-against-width/depth-against-width/README.md))
+- TODO: **Skip and norm**: skips and normalisation keep the signal alive in a deep model, for this model? ([page](../../fundamentals-skips-and-normalisation/skip-and-norm/README.md))
+- TODO: **Weight decay**: weight decay and early stopping raise a floor under every direction, for this model? ([page](../../fundamentals-weight-decay-and-early-stopping/weight-decay-and-early-stopping/README.md))
+- TODO: **Flat minima**: what flatness means for this model, for this model? ([page](../../connection-to-regularisation-losses-and-games/flat-minima/README.md))
+- TODO: **Pruning**: how many weights can be dropped, for this model? ([page](../../connection-to-generalisation-and-robustness/lottery-ticket/README.md))
+- TODO: **Forgetting**: how far fine-tuning moves what was learned, for this model? ([page](../../connection-to-generalisation-and-robustness/pruning-and-forgetting/README.md))
+- TODO: **Edge of stability**: the largest stable step size, for this model? ([page](../../connection-to-how-training-works/edge-of-stability/README.md))
+- TODO: **Same kernel**: models with the same kernel predict alike, for this model? ([page](../../connection-to-similarity-and-counting/same-kernel-early-access/README.md))
+
 ## Run it yourself
 
 [`squeeze.ipynb`](squeeze.ipynb) squeezes a model

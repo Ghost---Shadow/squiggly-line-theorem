@@ -44,7 +44,16 @@ CLAIM_COLUMNS = [("Squeezed", SINE, "claim-1-the-distance-is-squeezed-between-tw
                  ("Learns faster", LEARNS, "does-it-learn-faster"),
                  ("Double descent", "connection-to-double-descent/double-descent/README.md", None),
                  ("Robustness", "connection-to-generalisation-and-robustness/dimpled-manifold/README.md", None),
-                 ("Spectral bias", "fundamentals-strong-directions-first/spectral-bias/README.md", None)]
+                 ("Spectral bias", "fundamentals-strong-directions-first/spectral-bias/README.md", None),
+                 ("Benign overfitting", "connection-to-generalisation-and-robustness/fitting-the-noise-without-paying/README.md", None),
+                 ("Depth separation", "fundamentals-depth-against-width/depth-against-width/README.md", None),
+                 ("Skip and norm", "fundamentals-skips-and-normalisation/skip-and-norm/README.md", None),
+                 ("Weight decay", "fundamentals-weight-decay-and-early-stopping/weight-decay-and-early-stopping/README.md", None),
+                 ("Flat minima", "connection-to-regularisation-losses-and-games/flat-minima/README.md", None),
+                 ("Pruning", "connection-to-generalisation-and-robustness/lottery-ticket/README.md", None),
+                 ("Forgetting", "connection-to-generalisation-and-robustness/pruning-and-forgetting/README.md", None),
+                 ("Edge of stability", "connection-to-how-training-works/edge-of-stability/README.md", None),
+                 ("Same kernel", "connection-to-similarity-and-counting/same-kernel-early-access/README.md", None)]
 
 
 def check_columns():
