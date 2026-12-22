@@ -6,6 +6,7 @@ SquigglyLine.COVERS_WITHIN.squeezing_divides_the_reach: Classical.choice, Quot.s
 SquigglyLine.ContradictingLabels.a_label_that_is_never_contradicted_has_no_best_probability: Classical.choice, Quot.sound, propext
 SquigglyLine.ContradictingLabels.a_smoothed_label_has_a_best_probability_of_one_minus_the_smoothing: Classical.choice, Quot.sound, propext
 SquigglyLine.ContradictingLabels.absolute_loss_of_two_labels_is_at_least_their_gap: Classical.choice, Quot.sound, propext
+SquigglyLine.ContradictingLabels.an_extra_input_that_differs_lets_a_model_fit_both_labels: Classical.choice, Quot.sound, propext
 SquigglyLine.ContradictingLabels.at_the_mean_label_the_gradients_of_the_samples_cancel_and_do_not_vanish: Classical.choice, Quot.sound, propext
 SquigglyLine.ContradictingLabels.cross_entropy_of_contradicting_labels_is_least_at_the_share_of_each_label: Classical.choice, Quot.sound, propext
 SquigglyLine.ContradictingLabels.fitting_both_labels_needs_a_slope_of_their_difference_over_the_gap: Classical.choice, Quot.sound, propext
@@ -40,8 +41,12 @@ SquigglyLine.a_model_that_meets_the_conditions_obeys_the_four_claims: Classical.
 SquigglyLine.a_move_of_the_squeezed_reach_changes_the_answer_to_any_label_in_range: Classical.choice, Quot.sound, propext
 SquigglyLine.a_small_warp_fits_a_heated_sine_to_any_target_in_its_faded_band: Classical.choice, Quot.sound, propext
 SquigglyLine.a_small_warp_fits_any_target_in_the_band: Classical.choice, Quot.sound, propext
+SquigglyLine.a_squeeze_that_makes_two_inputs_collide_costs_at_least_half_the_squared_gap_of_their_labels: Classical.choice, Quot.sound, propext
+SquigglyLine.a_squeezed_periodic_model_gives_one_output_at_inputs_whole_periods_apart_after_the_stretch: Classical.choice, Quot.sound, propext
+SquigglyLine.a_squeezed_wave_cannot_fit_two_points_that_the_wave_fits: Classical.choice, Quot.sound, propext
 SquigglyLine.a_stack_is_a_loop_with_a_step_counter: Classical.choice, Quot.sound, propext
 SquigglyLine.a_stack_of_causal_layers_is_causal: (none)
+SquigglyLine.a_training_rule_that_reads_only_the_outputs_on_the_data_takes_the_same_path: Classical.choice, Quot.sound, propext
 SquigglyLine.a_wrong_label_and_a_sharp_curve_give_the_same_labels: Classical.choice, Quot.sound, propext
 SquigglyLine.absolute_error_is_least_at_a_median: Classical.choice, Quot.sound, propext
 SquigglyLine.adam_moves_every_coordinate_the_same_distance: Classical.choice, Quot.sound, propext
@@ -393,6 +398,7 @@ SquigglyLine.gradient_coming_back_is_at_most_the_same_product: Classical.choice,
 SquigglyLine.gradient_descent_finds_the_cheapest_fit_to_describe: Classical.choice, Quot.sound, propext
 SquigglyLine.gradient_descent_fit_is_the_nearest_fit: Classical.choice, Quot.sound, propext
 SquigglyLine.gradient_descent_never_shortens_the_weights: Classical.choice, Quot.sound, propext
+SquigglyLine.gradient_descent_on_a_squeezed_lift_is_gradient_descent_on_the_stretched_data: Classical.choice, Quot.sound, propext
 SquigglyLine.gradient_descent_stays_in_the_directions_of_the_features: Classical.choice, Quot.sound, propext
 SquigglyLine.gradient_is_at_right_angles_to_the_weights: Classical.choice, Quot.sound, propext
 SquigglyLine.gradient_step_changes_residual_by_the_kernel: Classical.choice, Quot.sound, propext
@@ -606,6 +612,8 @@ SquigglyLine.normalised_layer_size_equals_one: Classical.choice, Quot.sound, pro
 SquigglyLine.normalised_layer_size_is_at_most_one: Classical.choice, Quot.sound, propext
 SquigglyLine.normalised_layer_slope_is_at_most_one: Classical.choice, Quot.sound, propext
 SquigglyLine.offsets_from_the_weighted_mean_cancel: Classical.choice, Quot.sound, propext
+SquigglyLine.on_an_even_grid_a_whole_number_squeeze_makes_two_points_collide: Classical.choice, Quot.sound, propext
+SquigglyLine.on_whole_number_inputs_a_squeeze_and_the_squeeze_plus_the_period_give_the_same_outputs: Classical.choice, Quot.sound, propext
 SquigglyLine.one_attention_layer_shrinks_the_spread: Classical.choice, Quot.sound, propext
 SquigglyLine.one_bilinear_unit_is_exactly_a_product: Classical.choice, Quot.sound, propext
 SquigglyLine.one_disc_only_dims_its_pixel: Classical.choice, Quot.sound, propext
@@ -894,16 +902,25 @@ SquigglyLine.squared_length_of_correlations_equals_sum_of_squares: Classical.cho
 SquigglyLine.squared_length_of_sum_of_evenly_spread_arrows: Classical.choice, Quot.sound, propext
 SquigglyLine.squared_output_as_sum_over_pairs: Classical.choice, Quot.sound, propext
 SquigglyLine.squeeze_across_is_a_negative_squeeze: Classical.choice, Quot.sound, propext
+SquigglyLine.squeezed_amplitude_at_a_multiple_of_the_squeeze: Classical.choice, Quot.sound, propext
+SquigglyLine.squeezed_amplitude_is_zero_where_the_squeeze_does_not_divide: Classical.choice, Quot.sound, propext
 SquigglyLine.squeezed_dominant_egg_carton_covers_its_band: Classical.choice, Quot.sound, propext
 SquigglyLine.squeezed_dominant_hyper_egg_carton_covers_its_band: Classical.choice, Quot.sound, propext
 SquigglyLine.squeezed_egg_carton_covers_its_band_within_a_shorter_reach: Classical.choice, Quot.sound, propext
 SquigglyLine.squeezed_egg_carton_is_the_egg_carton_with_scaled_frequencies: Classical.choice, Quot.sound, propext
+SquigglyLine.squeezed_family_on_the_data_is_the_family_on_the_stretched_data: Classical.choice, Quot.sound, propext
+SquigglyLine.squeezed_fourier_series_kernel_is_a_sum_of_cosines_at_the_multiplied_frequencies: Classical.choice, Quot.sound, propext
+SquigglyLine.squeezed_fourier_series_learns_the_multiplied_frequency_on_the_clock_of_the_frequency: Classical.choice, Quot.sound, propext
+SquigglyLine.squeezed_fourier_series_never_learns_a_frequency_that_the_squeeze_does_not_divide: Classical.choice, Quot.sound, propext
+SquigglyLine.squeezed_fourier_series_stretches_each_sampled_wave_by_its_squeezed_amplitude: Classical.choice, Quot.sound, propext
 SquigglyLine.squeezed_hyper_egg_carton_covers_its_band_within_a_shorter_reach: Classical.choice, Quot.sound, propext
+SquigglyLine.squeezed_lifted_model_reads_the_lift_at_the_stretched_input: Classical.choice, Quot.sound, propext
 SquigglyLine.squeezed_sinusoidal_score_with_a_dominant_channel_covers_its_band: Classical.choice, Quot.sound, propext
 SquigglyLine.squeezing_a_hyper_egg_carton_changes_no_one_point_distribution: Classical.choice, Quot.sound, propext
 SquigglyLine.squeezing_a_hyper_egg_carton_scales_its_frequencies: Classical.choice, Quot.sound, propext
 SquigglyLine.squeezing_an_egg_carton_changes_no_one_point_distribution: Classical.choice, Quot.sound, propext
 SquigglyLine.squeezing_an_egg_carton_scales_its_frequencies: Classical.choice, Quot.sound, propext
+SquigglyLine.squeezing_divides_the_period: Classical.choice, Quot.sound, propext
 SquigglyLine.squeezing_divides_the_reach_and_keeps_the_share: Classical.choice, Quot.sound, propext
 SquigglyLine.squeezing_divides_the_smallest_move_to_a_label_by_the_factor: Classical.choice, Quot.sound, propext
 SquigglyLine.squeezing_does_not_change_the_marginals: Classical.choice, Quot.sound, propext
@@ -1121,6 +1138,7 @@ SquigglyLine.weighted_squared_distance_splits_at_the_mean: Classical.choice, Quo
 SquigglyLine.weighted_squared_distance_to_a_centre_expanded: Classical.choice, Quot.sound, propext
 SquigglyLine.window_moves_with_the_shift: Classical.choice, Quot.sound, propext
 SquigglyLine.winning_ticket: Classical.choice, Quot.sound, propext
+SquigglyLine.with_amplitudes_one_over_the_frequency_the_squeeze_multiplies_the_strength_of_its_multiples_by_its_square: Classical.choice, Quot.sound, propext
 SquigglyLine.with_energy_falling_as_one_over_the_square_the_best_model_is_half_way: Classical.choice, Quot.sound, propext
 SquigglyLine.with_equally_weak_features_all_of_them_beat_predicting_zero_exactly_when_signal_per_feature_is_above_noise_per_spare_feature: Classical.choice, Quot.sound, propext
 SquigglyLine.with_equally_weak_features_every_feature_added_past_the_peak_helps: Classical.choice, Quot.sound, propext

@@ -2,13 +2,13 @@
 README.md	91b466cab060	the contents page of the book
 front-and-back-matter/preface/README.md	a6325fbc2c62	the preface: what the book is and how it was made
 front-and-back-matter/preliminaries/README.md	38e12410ca35	definitions and notation only; the rules that use them cite the chapters
-the-squiggly-line-theorem/the-sine/README.md	4881ae244e72	
+the-squiggly-line-theorem/the-sine/README.md	16bb2fd56203	
 the-squiggly-line-theorem/a-model-that-learns/README.md	4d48d8172a09	it restates the claims of the theorem for sines (and the width theorem of the blind loss) for a sum of sines that trains; the rule about scaling output weights by 1/width is already in the checklist
 the-squiggly-line-theorem/two-distances/README.md	210adc736664	
 the-squiggly-line-theorem/slope/README.md	6d3ae647a684	
 the-squiggly-line-theorem/nearness/README.md	889d3e0ce34a	
 the-squiggly-line-theorem/the-blind-loss/README.md	baf3ebf44a62	
-the-squiggly-line-theorem/any-function/README.md	d97cea8ee64d	
+the-squiggly-line-theorem/any-function/README.md	086fdb1f06ed	
 connection-to-egg-cartons/the-egg-carton/README.md	fb64f7657fa7	
 connection-to-egg-cartons/hyper-egg-carton-reach/README.md	cf4b60a59d35	
 connection-to-egg-cartons/the-egg-carton-transformer/README.md	b83bc2dd6fe8	
@@ -23,7 +23,7 @@ connection-to-double-descent/double-descent-as-the-travel-peak/README.md	b103940
 connection-to-double-descent/noise-on-double-descent/README.md	03e6ccddbe5d	
 connection-to-double-descent/double-descent-sides/README.md	c1be5b35d647	
 connection-to-double-descent/denoising-with-double-descent/README.md	397f3e569ae2	
-connection-to-double-descent/contradicting-labels/README.md	76559b4d720c	
+connection-to-double-descent/contradicting-labels/README.md	af2ddc0b3e3b	
 connection-to-double-descent/amplification/README.md	e41c4b7023f8	
 fundamentals-the-perceptron-xor-and-no-free-lunch/the-perceptron/README.md	793675c5ca30	
 fundamentals-the-perceptron-xor-and-no-free-lunch/perceptron/README.md	02a29b9e3cab	

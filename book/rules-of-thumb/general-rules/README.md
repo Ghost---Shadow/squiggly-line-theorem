@@ -44,6 +44,26 @@
     that seems to avoid the hidden layer hides a lift. **Proved.**
   - **Verdict:** agrees.
   - **Read:** [26. The perceptron, XOR and no free lunch](../../fundamentals-the-perceptron-xor-and-no-free-lunch/the-perceptron/README.md), [the perceptron note](../../fundamentals-the-perceptron-xor-and-no-free-lunch/perceptron/README.md)
+- [ ] **D7. Treat the scale of the input as one dial with three prices, and count the inputs the model can still tell apart.**
+  - **Practice:** tune the scale of Fourier features, the `ω₀` of a sine layer or the
+    bandwidth of a kernel on a validation set, and standardise the inputs.
+  - **Model:** multiplying the input by a squeeze makes any model closer to every label and
+    steeper by that factor, and changes no expected loss at the start, so the loss at the
+    start cannot choose a scale. Training the squeezed model is training the model on the
+    inputs times the squeeze: the scale of the model and the scale of the data are one knob.
+    A Fourier series squeezed by a whole number learns the frequency `squeeze × k` at the
+    rate of `k`, and never learns a frequency the squeeze does not divide. A model with a
+    period reads two inputs as one when their gap times the squeeze is a whole number of
+    periods, and the spread of the labels inside such groups is a floor of the loss. At fixed
+    weights the smallest change of the input that changes the answer is divided by the
+    squeeze. **Proved.** For a target of frequency 12: 384 steps at the squeeze 3, 23 at the
+    squeeze 12, never at the squeezes 1, 5 and 7. The peak of double descent was within 2 of
+    the number of inputs the model tells apart in 79 of 80 runs. After training, one network
+    had the same robustness at the squeezes 1, 4 and 16. **Measured**: one seed for the
+    steps and for the network, 20 draws of the inputs for the peak.
+  - **Verdict:** sharpens. Before raising the scale, reduce `scale × input` by the period and
+    count the different values.
+  - **Read:** [the theorem for any function](../../the-squiggly-line-theorem/any-function/README.md)
 
 ## How big a model
 
@@ -453,6 +473,18 @@
     an input are right, the absolute loss answers the majority label and the minority does
     not pull (**proved**). **Measured** on planted contradictions, one input dimension.
   - **Verdict:** disagrees with keeping the first copy.
+  - **Read:** [two labels, one input](../../connection-to-double-descent/contradicting-labels/README.md)
+- [ ] **N8. When two answers to one question both look right, add the input that tells them apart (the source, the date, the units) before you merge them.**
+  - **Practice:** condition a model on where a sample came from (a source tag, a date) when
+    sources disagree.
+  - **Model:** two labels at one input cannot both be fitted, and a swap of the two changes
+    no model's loss, so the data set holds nothing that settles them. One more input that
+    differs between the two points lets a model fit both, with a slope of the difference of
+    the labels over the gap of that input (**proved**). So the new input should set the
+    points well apart (a source written as 0 or 1, not a tiny offset, which makes a harmful
+    near copy), and the model then needs it at use time. If the new input does not explain
+    the disagreement, the model memorises the noise with it. Not measured here.
+  - **Verdict:** agrees, and says how far apart the tag has to set the points.
   - **Read:** [two labels, one input](../../connection-to-double-descent/contradicting-labels/README.md)
 
 ## Reading results and comparing models

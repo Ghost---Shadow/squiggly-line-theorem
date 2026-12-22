@@ -185,6 +185,7 @@ import «the-squiggly-line-theorem».«a-model-that-learns».SineModel
 import «the-squiggly-line-theorem».«any-function».Compression
 import «the-squiggly-line-theorem».«any-function».Instances
 import «the-squiggly-line-theorem».«any-function».SqueezeRobustness
+import «the-squiggly-line-theorem».«any-function».SqueezeTraining
 import «connection-to-egg-cartons».«the-egg-carton».EggCarton
 import «connection-to-egg-cartons».«the-egg-carton».EggCartonTheorem
 import «connection-to-egg-cartons».«the-egg-carton».HyperEggCarton

@@ -3,7 +3,7 @@
 This page is written by `python scripts/find_theorem.py index --write`. Do not edit it by
 hand. `python scripts/find_theorem.py index --check` fails when it is out of date.
 
-It lists 1129 theorems and 342 definitions of the Lean library.
+It lists 1147 theorems and 344 definitions of the Lean library.
 
 ## How to look something up
 
@@ -170,6 +170,7 @@ its doc comment says first, and the file (under `book/`).
 - `GET_MERGED_SCORE`: The score of the one token that stands for a group of tokens: the ... `connection-to-transformers/keeping-what-was-computed/LongContextState.lean`
 - `GET_NEAREST_DISTANCE`: The Euclidean distance from a data point to the nearest point of the ... `the-squiggly-line-theorem/two-distances/Defs.lean`
 - `GET_OUTPUT_CHANGE`: How far the output on `features` has moved from its value at the ... `connection-to-double-descent/double-descent/DoubleDescent.lean`
+- `GET_OUTPUTS_ON_DATA`: The outputs of a family of models at the training inputs, as a ... `the-squiggly-line-theorem/any-function/SqueezeTraining.lean`
 - `GET_PARITY`: The parity of a string of bits: 0 if an even number are on, 1 if an ... `connection-to-famous-problems/parity-is-a-zigzag/ParityZigzag.lean`
 - `GET_PATTERN_ERROR`: The expected squared error along one pattern when a share ... `fundamentals-weight-decay-and-early-stopping/weight-decay-and-early-stopping/WhenToStop.lean`
 - `GET_PATTERN_STRENGTH`: The strength of an output pattern: `u @ K @ u` with the kernel ... `connection-to-generalisation-and-robustness/stubborn-and-steadfast/Steadfastness.lean`
@@ -208,6 +209,7 @@ its doc comment says first, and the file (under `book/`).
 - `GET_SMALLEST_MOVE_TO_LABEL`: The distance from an input to the nearest input where the model gives ... `the-squiggly-line-theorem/any-function/SqueezeRobustness.lean`
 - `GET_SPLIT_FIT`: The fit that gradient descent heads for when the residual is a signal ... `fundamentals-bias-and-variance/bias-variance/BenignOverfitting.lean`
 - `GET_SQUARE_BOX`: The points of the plane whose two entries are both within `box_size` ... `connection-to-gated-layers/gated-layers/SwiGLU.lean`
+- `GET_SQUEEZED_AMPLITUDE`: The amplitude that a Fourier series with frequencies `1` to ... `the-squiggly-line-theorem/any-function/SqueezeTraining.lean`
 - `GET_STEP_NETWORK`: A network whose first layer is `unit_count` step units on one input ... `connection-to-the-shape-of-a-network/squiggles-per-parameter/SquigglesPerParameter.lean`
 - `GET_STRETCHED_POSITION`: A position, stretched: multiplied by `trained_length / new_length`. `connection-to-transformers/positions-that-carry-over/LongContextPositions.lean`
 - `GET_SWIGLU_SLOPE_LIMIT`: The slope limit of a SwiGLU layer on a box of size `box_size` ... `connection-to-the-shape-of-a-network/squiggles-per-parameter/SwiGLUTrade.lean`
@@ -411,7 +413,7 @@ write the name.
 - `ContradictingLabels.no_model_fits_every_label_when_one_input_has_two_labels`: When one input has two different labels, every model has a loss above zero: no model, of any size ...
 - `ContradictingLabels.swapping_the_labels_of_two_points_at_one_input_changes_no_models_loss`: Swap the labels of two points that have the same input.
 - `ContradictingLabels.the_label_with_fewer_copies_is_farther_from_the_mean_label`: One input has `copies` points with one label and `other_copies` points with another.
-- `ContradictingLabels.two_labels_at_one_input_cost_twice_the_miss_of_the_mean_plus_half_their_squared_gap`: The loss of one output against two labels at the same input: twice the miss of their mean, plus ...
+- `ContradictingLabels.two_labels_at_one_input_cost_twice_the_miss_of_the_mean_plus_half_their_squared_gap`: The loss of one output against two labels at the same input: twice the miss of their mean, plus ... (ch 8)
 - `ContradictingLabels.at_the_mean_label_the_gradients_of_the_samples_cancel_and_do_not_vanish`: At the mean label the gradients of the two samples add up to zero, and each has the size of the gap ...
 - `ContradictingLabels.cross_entropy_of_contradicting_labels_is_least_at_the_share_of_each_label`: The cross-entropy of contradicting labels is least at the share of the labels that say yes.
 - `ContradictingLabels.one_yes_and_one_no_cost_at_least_two_log_two`: One label that says yes and one that says no, at one input: the cross-entropy is at least ...
@@ -423,6 +425,7 @@ write the name.
 - `ContradictingLabels.splitting_the_shortfall_reaches_that_cost`: That cost is reached: move each output half the shortfall towards the other label.
 - `ContradictingLabels.fitting_both_labels_needs_a_slope_of_their_difference_over_the_gap`: A model that fits both labels needs a slope of at least the difference of the labels over the gap.
 - `ContradictingLabels.fitting_two_labels_needs_travel_of_their_difference_over_the_feature_distance`: A model that is linear in its weights, `weights · features`.
+- `ContradictingLabels.an_extra_input_that_differs_lets_a_model_fit_both_labels`: Two points with the same input and different labels cannot both be fitted ...
 
 ### connection-to-double-descent/double-descent
 
@@ -444,7 +447,7 @@ write the name.
 
 - `prediction_from_noisy_labels_is_clean_prediction_plus_recorded_noise`: The noise is recorded beside the pattern.
 - `uncorrelated_label_noise_has_the_same_variance_along_every_direction`: Independent label noise looks the same along every direction.
-- `expected_test_error_is_the_clean_error_plus_noise_variance_times_amplification`: The expected test error is the clean error plus the noise variance times the amplification. (ch 62)
+- `expected_test_error_is_the_clean_error_plus_noise_variance_times_amplification`: The expected test error is the clean error plus the noise variance times the amplification. (ch 8, 62)
 - `gap_to_the_noise_free_curve_is_noise_variance_times_amplification`: Reading 2: the gap to the noise-free curve.
 - `noise_variance_is_the_gap_over_the_amplification`: Reading 1: the height says how much noise. (ch 62)
 - `amplification_is_at_least_use_squared_over_strength`: The peak: a new input that uses a weak weight direction amplifies the noise. (ch 62)
@@ -515,7 +518,7 @@ write the name.
 - `learning_does_run_out`: It does run out. (ch 19)
 - `strong_directions_first`: Strong directions are learned first. (ch 19, 62)
 - `one_step_shrinks_one_direction`: One step, one direction. (ch 10, 11, 19)
-- `each_direction_runs_on_its_own_clock`: Each direction on its own clock. (ch 19)
+- `each_direction_runs_on_its_own_clock`: Each direction on its own clock. (ch 8, 19)
 - `direction_of_zero_strength_is_never_learned`: Strength zero: never learned. (ch 19)
 - `spectral_bias`: Spectral bias. (ch 19)
 
@@ -620,7 +623,7 @@ write the name.
 
 #### [FrequencyDomainHead.lean](../../book/connection-to-egg-cartons/the-egg-carton-transformer/FrequencyDomainHead.lean): Q, K and V in the frequency domain.
 
-- `frequency_and_its_alias_agree_on_whole_numbers`: A frequency and its alias agree on whole numbers. (ch 61)
+- `frequency_and_its_alias_agree_on_whole_numbers`: A frequency and its alias agree on whole numbers. (ch 8, 61)
 - `grid_wave_adds_to_zero_over_the_context`: A grid wave adds to zero over the context. (ch 61)
 - `product_of_sines`: The product of two sines, as a difference of two cosines.
 - `different_grid_waves_multiply_and_add_to_zero`: Different grid waves multiply and add to zero. (ch 61)
@@ -1251,7 +1254,7 @@ write the name.
 - `bump_at_its_centre_equals_one`: At its centre a bump is one.
 - `bump_is_the_same_on_both_sides`: A bump is the same on both sides of its centre.
 - `bump_does_not_change_under_a_shift`: A bump sees only the distance between input and centre: shifting both changes nothing.
-- `bump_is_the_unit_bump_squeezed`: A bump of width `width` is the unit bump, squeezed by `1 / width`. (ch 12)
+- `bump_is_the_unit_bump_squeezed`: A bump of width `width` is the unit bump, squeezed by `1 / width`. (ch 8, 12)
 - `unit_bump_slope_is_at_most_one`: The unit bump never climbs faster than one.
 - `bump_slope_is_at_most_one_over_width`: A narrow bump is a steep one.
 - `bump_network_slope_is_at_most_heights_over_width`: The network is no steeper than its heights over its width.
@@ -1344,7 +1347,7 @@ write the name.
 - `gradient_step_changes_residual_by_the_kernel`: Gradient descent sees only the kernel. (ch 11)
 - `length_of_pulled_back_solution_depends_on_kernel_only`: The squared length of `A† K⁻¹ residual` is `⟪K⁻¹ residual, residual⟫`: it depends on the kernel ...
 - `travel_depends_on_the_kernel_only`: Travel sees only the kernel.
-- `same_kernel_gives_same_training_path`: Same kernel, same training path. (ch 10, 11, 43)
+- `same_kernel_gives_same_training_path`: Same kernel, same training path. (ch 8, 10, 11, 43)
 - `same_kernel_gives_same_travel`: Same kernel, same travel. (ch 10, 11, 43)
 
 ### connection-to-the-wind-tunnel/wind-tunnel-and-polarizers
@@ -1680,7 +1683,7 @@ write the name.
 - `convolution_reads_only_under_its_kernel`: A convolution is local. (ch 34)
 - `convolution_stack_reads_only_its_window`: After `layer_count` layers an output sees only the inputs within `layer_count * kernel_width` of it. (ch 34, 42)
 - `convolution_stack_reads_only_its_exact_window`: The window, one position tighter per layer. (ch 34)
-- `stride_is_squeezing`: Stride is squeezing. (ch 34)
+- `stride_is_squeezing`: Stride is squeezing. (ch 8, 34)
 - `upsampling_is_squeezing_by_one_half`: Upsampling is squeezing by one half: a stretch. (ch 34)
 - `squeezing_twice_multiplies_the_factors`: Squeezing twice multiplies the factors. (ch 34)
 - `stride_after_upsampling_gives_the_signal_back`: A stride of two after an upsampling by two gives the signal back. (ch 34)
@@ -1810,7 +1813,7 @@ write the name.
 - `output_at_one_input_is_overlap_with_weights`: The output at one input is the inner product of its lift with the weights.
 - `adjoint_of_predictor_sums_the_lifts`: The adjoint of the predictor sends a vector to the sum of the lifts of the inputs, each weighted by ...
 - `kernel_of_predictor_in_coordinates`: The kernel, in coordinates: a sum of the lift kernel against the vector. (ch 19)
-- `fourier_direction_is_stretched`: The Fourier version. (ch 19)
+- `fourier_direction_is_stretched`: The Fourier version. (ch 8, 19)
 - `fourier_spectral_bias`: Spectral bias, the Fourier version. (ch 19)
 - `fourier_series_kernel_sees_only_the_gap`: The kernel of a Fourier series sees only the gap. (ch 19)
 - `fourier_series_direction_is_stretched`: The Fourier version, with nothing assumed about the kernel. (ch 19)
@@ -1861,7 +1864,7 @@ write the name.
 - `worst_small_nudge_moves_the_score_by_size_times_summed_weights`: The worst small nudge. (ch 29)
 - `no_nudge_moves_the_score_by_more`: No nudge of at most `size_limit` per input moves the score by more. (ch 29)
 - `larger_score_has_larger_share`: A larger score has a larger share. (ch 29)
-- `temperature_never_changes_the_ranking`: Temperature changes confidence, never the ranking. (ch 29)
+- `temperature_never_changes_the_ranking`: Temperature changes confidence, never the ranking. (ch 8, 29)
 - `critic_of_slope_one_reports_at_most_the_distance`: A critic of slope one cannot report more than the distance. (ch 28, 29)
 
 #### [Perceptron.lean](../../book/fundamentals-the-perceptron-xor-and-no-free-lunch/the-perceptron/Perceptron.lean): The perceptron, XOR, and no free lunch: nearness to a boundary.
@@ -1946,10 +1949,30 @@ write the name.
 
 #### [SqueezeRobustness.lean](../../book/the-squiggly-line-theorem/any-function/SqueezeRobustness.lean): Robustness of a squeezed model: the smallest change of the input that changes
 
-- `squeezing_divides_the_smallest_move_to_a_label_by_the_factor`: Squeezing divides the smallest move by the factor, exactly.
+- `squeezing_divides_the_smallest_move_to_a_label_by_the_factor`: Squeezing divides the smallest move by the factor, exactly. (ch 8)
 - `smallest_move_to_a_label_is_between_the_gap_over_the_slope_and_the_reach`: The smallest move is between two bounds.
-- `smallest_move_to_a_label_of_a_squeezed_model_is_between_two_bounds_divided_by_the_factor`: For the squeezed model both bounds are divided by the factor.
-- `a_move_of_the_squeezed_reach_changes_the_answer_to_any_label_in_range`: A move of the squeezed reach changes the answer to any label in range.
+- `smallest_move_to_a_label_of_a_squeezed_model_is_between_two_bounds_divided_by_the_factor`: For the squeezed model both bounds are divided by the factor. (ch 8)
+- `a_move_of_the_squeezed_reach_changes_the_answer_to_any_label_in_range`: A move of the squeezed reach changes the answer to any label in range. (ch 8)
+
+#### [SqueezeTraining.lean](../../book/the-squiggly-line-theorem/any-function/SqueezeTraining.lean): Training a squeezed model: it is training the model on stretched data.
+
+- `squeezed_family_on_the_data_is_the_family_on_the_stretched_data`: Squeezing the model is stretching the data. (ch 8)
+- `a_training_rule_that_reads_only_the_outputs_on_the_data_takes_the_same_path`: Same path, same answers. (ch 8)
+- `squeezed_lifted_model_reads_the_lift_at_the_stretched_input`: A squeezed model that is linear in its weights is the model with the lift read at the stretched ...
+- `gradient_descent_on_a_squeezed_lift_is_gradient_descent_on_the_stretched_data`: Gradient descent on a squeezed lift is gradient descent on the stretched data. (ch 8)
+- `squeezing_divides_the_period`: Squeezing divides the period. (ch 8)
+- `a_squeezed_periodic_model_gives_one_output_at_inputs_whole_periods_apart_after_the_stretch`: Two inputs a whole number of periods apart, after the stretch, get one output. (ch 8)
+- `on_whole_number_inputs_a_squeeze_and_the_squeeze_plus_the_period_give_the_same_outputs`: On whole-number inputs the squeeze is known only up to the period. (ch 8)
+- `a_squeeze_that_makes_two_inputs_collide_costs_at_least_half_the_squared_gap_of_their_labels`: A collision costs half the squared gap of the labels. (ch 8)
+- `on_an_even_grid_a_whole_number_squeeze_makes_two_points_collide`: On an even grid a whole-number squeeze makes points collide. (ch 8)
+- `a_squeezed_wave_cannot_fit_two_points_that_the_wave_fits`: A squeezed wave can be unable to fit two points that the wave fits. (ch 8)
+- `squeezed_amplitude_at_a_multiple_of_the_squeeze`: At a multiple of the squeeze, the squeezed amplitude is the amplitude of the frequency that was ...
+- `squeezed_amplitude_is_zero_where_the_squeeze_does_not_divide`: At a frequency the squeeze does not divide, the squeezed amplitude is 0.
+- `squeezed_fourier_series_kernel_is_a_sum_of_cosines_at_the_multiplied_frequencies`: The kernel of a squeezed Fourier series is a sum of cosines at the multiplied frequencies. (ch 8)
+- `squeezed_fourier_series_stretches_each_sampled_wave_by_its_squeezed_amplitude`: A squeezed Fourier series stretches each sampled wave by its squeezed amplitude.
+- `squeezed_fourier_series_learns_the_multiplied_frequency_on_the_clock_of_the_frequency`: The squeezed series learns frequency `squeeze * k` on the clock of frequency `k`. (ch 8)
+- `squeezed_fourier_series_never_learns_a_frequency_that_the_squeeze_does_not_divide`: The squeezed series never learns a frequency that the squeeze does not divide. (ch 8)
+- `with_amplitudes_one_over_the_frequency_the_squeeze_multiplies_the_strength_of_its_multiples_by_its_square`: With amplitudes one over the frequency, the squeeze multiplies the strength of its multiples by its ... (ch 8)
 
 ### the-squiggly-line-theorem/nearness
 

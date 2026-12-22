@@ -11,7 +11,7 @@ questions. Has every page been read for rules? And has a page changed since it w
 - **Pages of the book:** 156.
 - **Pages a rule comes from:** 128.
 - **Pages with no rule, and the reason given:** 28.
-- **Rules:** 96.
+- **Rules:** 98.
 - **Pages changed since their rules were collected:** 0.
 - **Page hash:** twelve hex digits of the page's text, recorded in `pages-read.tsv` when its rules were
   collected. A page whose text no longer has that hash is marked "changed since read"; its rules may need to change.
@@ -24,12 +24,12 @@ None.
 
 | Page | Rules of thumb collected from it | Read | Page hash when read |
 |---|---|---|---|
-| [The theorem for sines](../../the-squiggly-line-theorem/the-sine/README.md) | **S7** Do not expect a bigger model to start with a lower loss | current | `4881ae244e72` |
+| [The theorem for sines](../../the-squiggly-line-theorem/the-sine/README.md) | **S7** Do not expect a bigger model to start with a lower loss | current | `16bb2fd56203` |
 | [Two distances](../../the-squiggly-line-theorem/two-distances/README.md) | **S7** Do not expect a bigger model to start with a lower loss; **H3** Size the sampling grid for the steepest curve, and report the vertical error beside any distance | current | `210adc736664` |
 | [Slope](../../the-squiggly-line-theorem/slope/README.md) | **D1** Where the target is steep, plan for more data | current | `6d3ae647a684` |
 | [Nearness](../../the-squiggly-line-theorem/nearness/README.md) | **H3** Size the sampling grid for the steepest curve, and report the vertical error beside any distance; **A12** For a shape, learn the distance field and step by its value | current | `889d3e0ce34a` |
 | [What the loss cannot see](../../the-squiggly-line-theorem/the-blind-loss/README.md) | **S7** Do not expect a bigger model to start with a lower loss; **A2** Set the last bias to zero before comparing the starting loss across widths | current | `baf3ebf44a62` |
-| [The theorem for any function](../../the-squiggly-line-theorem/any-function/README.md) | **S7** Do not expect a bigger model to start with a lower loss; **A14** Treat frequency, bump width, stride and temperature as one dial | current | `d97cea8ee64d` |
+| [The theorem for any function](../../the-squiggly-line-theorem/any-function/README.md) | **D7** Treat the scale of the input as one dial with three prices, and count the inputs the model can still tell apart; **S7** Do not expect a bigger model to start with a lower loss; **A14** Treat frequency, bump width, stride and temperature as one dial | current | `086fdb1f06ed` |
 | [The egg carton](../../connection-to-egg-cartons/the-egg-carton/README.md) | **S7** Do not expect a bigger model to start with a lower loss | current | `fb64f7657fa7` |
 | [The egg carton with no dominant term: closer, in distribution](../../connection-to-egg-cartons/hyper-egg-carton-reach/README.md) | **S7** Do not expect a bigger model to start with a lower loss | current | `cf4b60a59d35` |
 | [The egg carton transformer](../../connection-to-egg-cartons/the-egg-carton-transformer/README.md) | **X2** For a pattern that should hold at any place, score the gap between positions | current | `b83bc2dd6fe8` |
@@ -44,7 +44,7 @@ None.
 | [Noise on the double descent curve: three readings](../../connection-to-double-descent/noise-on-double-descent/README.md) | **N1** Read a high peak as noise times an amplification, not as a broken model | current | `03e6ccddbe5d` |
 | [The two sides of the double descent peak](../../connection-to-double-descent/double-descent-sides/README.md) | **S4** Choose the side of the peak by how noisy the labels are; **S5** Under the peak, the best model is well short of the peak | current | `c1be5b35d647` |
 | [Denoising a dataset with double descent](../../connection-to-double-descent/denoising-with-double-descent/README.md) | **N2** Look for wrong labels with a small model and a large one, never one at the threshold; **N3** Recheck a flagged label. Do not delete the point; **N4** Judge a sample by where its pull lands; **N5** Do not expect distillation to clean the labels | current | `397f3e569ae2` |
-| [Two labels, one input](../../connection-to-double-descent/contradicting-labels/README.md) | **N6** Group the data by input before you blame the model for a loss that will not reach zero; **N7** Merge copies and near copies with different labels into their mean. Do not drop one, and do not count on a little weight decay | current | `76559b4d720c` |
+| [Two labels, one input](../../connection-to-double-descent/contradicting-labels/README.md) | **N6** Group the data by input before you blame the model for a loss that will not reach zero; **N7** Merge copies and near copies with different labels into their mean. Do not drop one, and do not count on a little weight decay; **N8** When two answers to one question both look right, add the input that tells them apart (the source, the date, the units) before you merge them | current | `af2ddc0b3e3b` |
 | [Amplification and distillation](../../connection-to-double-descent/amplification/README.md) | **F5** Distil many steps into one only when each step shrinks distances | current | `e41c4b7023f8` |
 | [The perceptron, XOR and no free lunch](../../fundamentals-the-perceptron-xor-and-no-free-lunch/the-perceptron/README.md) | **D2** Write down the assumption that makes new inputs predictable; **D3** Expect the examples near the boundary to be the slow ones; **D6** When a flat boundary fails, add one lifted feature or one fold | current | `793675c5ca30` |
 | [The perceptron, XOR and no free lunch: nearness to a boundary](../../fundamentals-the-perceptron-xor-and-no-free-lunch/perceptron/README.md) | **D2** Write down the assumption that makes new inputs predictable; **D6** When a flat boundary fails, add one lifted feature or one fold | current | `02a29b9e3cab` |
