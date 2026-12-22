@@ -28,6 +28,7 @@ lists them in that order.
 - [Noise on the double descent curve: three readings](../connection-to-double-descent/noise-on-double-descent/README.md)
 - [The two sides of the double descent peak](../connection-to-double-descent/double-descent-sides/README.md)
 - [Denoising a dataset with double descent](../connection-to-double-descent/denoising-with-double-descent/README.md)
+- [Two labels, one input](../connection-to-double-descent/contradicting-labels/README.md)
 - [Amplification and distillation](../connection-to-double-descent/amplification/README.md)
 
 ## Fundamentals: The perceptron, XOR and no free lunch
@@ -111,6 +112,7 @@ lists them in that order.
 ## Connection to famous problems
 
 - [The squiggly line and the Riemann zeta function](../connection-to-famous-problems/riemann-hypothesis/README.md)
+- [Waves fitted to the primes](../connection-to-famous-problems/waves-fitted-to-the-primes/README.md)
 
 ## Connection to the shape of a network
 
@@ -142,10 +144,14 @@ lists them in that order.
 ## Connection to surfaces and waves
 
 - [Is a Fourier series a fractal?](../connection-to-surfaces-and-waves/fourier-fractal/README.md)
+- [A stack of sine layers](../connection-to-surfaces-and-waves/a-stack-of-sine-layers/README.md)
+- [A trained wave series](../connection-to-surfaces-and-waves/a-trained-wave-series/README.md)
 
 ## Connection to heat and smoothing
 
 - [Heat and the squiggly line](../connection-to-heat-and-smoothing/heat-equation/README.md)
+- [A denoiser that runs heat backwards](../connection-to-heat-and-smoothing/a-denoiser-that-runs-heat-backwards/README.md)
+- [The false vacuum: a wave in two valleys](../connection-to-heat-and-smoothing/a-wave-in-two-valleys/README.md)
 
 ## Connection to exotic hardware: light and rubber
 
@@ -157,6 +163,11 @@ lists them in that order.
 ## A map
 
 - [Insights: what the proofs have in common](../a-map/insights/README.md)
+
+## Why networks obey it
+
+- [A tent stack on a clock](../why-networks-obey-it/a-tent-stack-on-a-clock/README.md)
+- [A deep network in its kernel regime](../why-networks-obey-it/a-deep-network-in-its-kernel-regime/README.md)
 
 ## Details: the theorem
 
@@ -198,6 +209,7 @@ lists them in that order.
 - [Rules of thumb for generative and shape models](../rules-of-thumb/generative-and-shape-models/README.md)
 - [Rules of thumb for looped models and test-time compute](../rules-of-thumb/looped-models-and-test-time-compute/README.md)
 - [Formulas: from the settings you have to the settings you need](../rules-of-thumb/formulas/README.md)
+- [Fixing the hyperparameters of a repository](../rules-of-thumb/fixing-a-repository/README.md)
 - [Inverted index: from each page of the book to its rules of thumb](../rules-of-thumb/inverted-index/README.md)
 
 ## Back matter
