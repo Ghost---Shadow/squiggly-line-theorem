@@ -32,11 +32,11 @@ apply. A rule starts with `- [ ] **O1. ...**`, so `grep -n "O1\." <page>` finds 
 | Page | Read it when the run has | Rules |
 |---|---|---|
 | `the-checklist/README.md` | how to read a rule and the two formulas; no rules of its own | none |
-| `general-rules/README.md` | any network: always | D, S, O, R, T, N, E, F, H, A1 to A5, A11, A14 |
+| `general-rules/README.md` | any network: always | D, S, O, R, T, N, E, F, H, A1 to A5, A11, A14, A15 |
 | `attention-and-transformers/README.md` | attention, a transformer, long context, prompts | A6, A8, A9, X1 to X8 |
 | `convolutional-networks/README.md` | convolutions, strides, upsampling | A7, A10 |
 | `recurrent-and-state-models/README.md` | a recurrent or state-space model, a summary kept as a state | X9, X10 |
-| `generative-and-shape-models/README.md` | a GAN, a diffusion model, sampling, a distance field | A12, G1 to G6 |
+| `generative-and-shape-models/README.md` | a GAN, a diffusion model, sampling, a distance field | A12, G1 to G9 |
 | `looped-models-and-test-time-compute/README.md` | a looped or weight-tied layer, voting, retrying | A13, Q1 to Q3 |
 | `formulas/README.md` | a number to compute | the formulas, with their Python |
 | `fixing-a-repository/README.md` | a repository that trains a model, whose hyperparameters are to be checked or fixed | none of its own: the flow, what to measure and how, what each rule decides |
@@ -103,17 +103,17 @@ The labels run across the pages: a letter says what a rule is about, not which p
 
 - **D, data and labels** (D1 to D7): how much data a steep target needs, outlier labels, lifting the input.
 - **S, how big a model** (S1 to S10): double descent, the peak at parameters = points, width against noise.
-- **A, architecture and initialisation** (A1 to A14): gain per layer, skips and norms, activations, strides;
+- **A, architecture and initialisation** (A1 to A15): gain per layer, skips and norms, activations, strides;
   general ones on the general page, the rest on the page of their kind of model.
 - **O, learning rate, batch and optimiser** (O1 to O12): stability limit, warm-up, batch scaling, Adam, clipping.
 - **R, regularisation** (R1 to R7): weight decay, dropout, label floors, input noise and how much of it, mixup.
 - **T, when to stop** (T1 to T5): early stopping, noise-level stopping, validation, noisy labels.
 - **N, noisy labels and cleaning a data set** (N1 to N8): reading the peak as noise, flagging wrong labels, contradicting labels (the same input with two labels).
 - **E, reading results and comparing models** (E1 to E5): kernels, ensembles, weight averaging, calibration.
-- **F, fine-tuning, pruning and distillation** (F1 to F6): gentle fine-tuning, pruning, quantising.
+- **F, fine-tuning, pruning and distillation** (F1 to F9): gentle fine-tuning, keeping an old task, pruning, quantising.
 - **X, transformers, long context and prompts** (X1 to X10): attention, position, caches, repeated
   instructions (attention page), state and summaries (recurrent page).
-- **G, generative models and sampling** (G1 to G6): GANs, diffusion, guidance, temperature.
+- **G, generative models and sampling** (G1 to G9): GANs, diffusion, guidance, temperature, the floor of a denoising loss, undoing a blur.
 - **Q, spending more compute on one question** (Q1 to Q3): voting, retrying with a checker, loops.
 - **H, running the experiment honestly** (H1 to H5): prediction first, metrics, grids, sources.
 

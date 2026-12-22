@@ -152,10 +152,17 @@
 - [ ] **S10. If you fit noisy labels exactly, have many spare features.**
   - **Practice:** interpolating noise is often harmless in a very large model.
   - **Model:** spare features take over the noise, and the damage at a new input is at most
-    `1 / junk_strength` (**proved**). It needs the spare features of a new input to be
-    unrelated to those of the training inputs (**recollected**). Spare features act like weight
-    decay (**proved**).
-  - **Verdict:** limits. Harmless only with enough unrelated spare features.
+    `1 / junk_strength` (**proved**). The spare features need not be even: the cap is the
+    noise over the smallest strength of the whole kernel (**proved**). It needs the spare
+    features of a new input to be unrelated to those of the training inputs; then their
+    overlap falls as one over their count (**proved** for the second moments). Spare features
+    act like weight decay (**proved**). With 50 noisy labels the damage was 12.75 times the
+    noise variance at 55 Gaussian spare features, 0.33 at 200 and 0.016 at 3 200, within 3%
+    of `n / (D − n − 1)`; uneven spare features did twice the damage; random ReLU features
+    of a one-dimensional input left a median damage of 37 at any count (**measured**, 200
+    draws, one seed).
+  - **Verdict:** limits. Harmless only with many more unrelated spare features than
+    training points; in low input dimension, do not fit the noise exactly.
   - **Read:** [44. Benign overfitting](../../connection-to-generalisation-and-robustness/benign-overfitting/README.md), [the benign overfitting note](../../connection-to-generalisation-and-robustness/fitting-the-noise-without-paying/README.md), [16. New inputs](../../a-map/new-inputs/README.md)
 
 ## Architecture and initialisation
@@ -205,6 +212,22 @@
     how fragile they are.
   - **Verdict:** sharpens. The loss cannot see fragility; measure it apart.
   - **Read:** [28. The slope of a network](../../connection-to-the-shape-of-a-network/the-slope-of-a-network/README.md), [how steep a network can be](../../connection-to-the-shape-of-a-network/network-slope/README.md), [46. The dimpled manifold](../../connection-to-generalisation-and-robustness/the-dimpled-manifold/README.md), [the dimpled manifold note](../../connection-to-generalisation-and-robustness/dimpled-manifold/README.md)
+- [ ] **A15. For robustness, train off the data: the loss on real data will not do it for you.**
+  - **Practice:** weight decay, input noise, adversarial training; judge by test accuracy.
+  - **Model:** on real data the slope of the loss in the slope across the data is zero, so
+    plain training never moves it (**proved**). Weight decay multiplies it by
+    `1 − learning_rate × decay` per step; noise off the data charges the slope squared
+    times the noise squared; the worst step within a budget charges the slope times the
+    budget (**proved**). With two layers it grows by the factor by which the outer weight
+    grows (**proved**). In one small network plain training made it 17 times larger, weight
+    decay 0.1 brought it to 0.68 of that, an adversary to 2.5% and noise off the data to
+    1.3%, the last with the same loss on new real data (**measured**, one seed). The local
+    slope gave the smallest adversarial step within a factor 2 for 70% of the points
+    (**measured**, a failed prediction of 80%).
+  - **Verdict:** sharpens. Measure the slope in the input or the smallest step that changes
+    the answer; add noise or an adversary that leaves the data; do not expect longer
+    training to help.
+  - **Read:** [the dimpled manifold: what training does to the slope off the data](../../connection-to-generalisation-and-robustness/dimpled-manifold/README.md)
 - [ ] **A14. Treat frequency, bump width, stride and temperature as one dial.**
   - **Practice:** each is tuned as its own setting.
   - **Model:** squeezing a function by a factor multiplies its slope by that factor and
@@ -219,8 +242,17 @@
   - **Practice:** there is a largest stable learning rate.
   - **Model:** a direction of strength `s` shrinks when `learning_rate × s` is below 2, holds
     at 2 and grows past it. With momentum `m` the edge is at `2 × (1 + m)`. **Proved** for a
-    model linear in its weights. Why real training survives at the edge is not explained.
-  - **Verdict:** sharpens.
+    model linear in its weights. For a model that is a product of two weights the way back
+    from past the edge is **proved**: a step scales the gap between the two weights by
+    `1 − learning_rate² × miss²`, so a swinging miss moves the weights to a flatter fit, and
+    with a label of zero the strength falls at every step while `learning_rate × strength`
+    is under 4. Starts between 2 and 4 came back and a start above 4 diverged (**measured**).
+    In a small tanh network the sharpness rose until it met `2 / learning_rate` and stayed
+    there while the loss still fell (**measured**, one seed). With momentum 0.9 the sharpness
+    passed `3.8 / learning_rate` three times, fell back each time and did not rest there: a
+    prediction that it would **failed**.
+  - **Verdict:** sharpens. A loss that spikes and recovers while its trend falls is training
+    at the edge; lower the rate when the trend stops falling.
   - **Read:** [19. The largest step](../../connection-to-how-training-works/the-largest-step/README.md), [the edge of stability](../../connection-to-how-training-works/edge-of-stability/README.md), [13. One factor, again and again](../../a-map/one-factor/README.md)
 - [ ] **O2. If training is slow, look at how uneven the strengths are.**
   - **Practice:** badly conditioned problems train slowly; normalise the inputs.
@@ -268,8 +300,16 @@
   - **Practice:** flat minima generalise better.
   - **Model:** rescaling the weights by `c` keeps every output, makes the loss flatter by
     `c²` and the fit farther by `c`. Flatness means nothing until the units of the weights
-    are fixed. **Proved.**
-  - **Verdict:** limits.
+    are fixed. **Proved.** Scaling one layer up and the next down keeps the function of a
+    ReLU unit, can make a minimum as sharp as you like, and cannot make it flatter than a
+    floor set by the function (**proved** for one unit and for two weights that are
+    multiplied). In a trained network a scale of 10 made the loss 56 times sharper with no
+    output changed, and the sharpness for shifts measured as a share of each weight
+    (adaptive sharpness) did not move (**measured**). Across twelve networks the sharpness
+    followed the learning rate, and the flatter ones did not have the smaller gap: a
+    prediction that they would **failed** (one seed).
+  - **Verdict:** limits. If you report a flatness, report the one for shifts measured as a
+    share of each weight.
   - **Read:** [24. Symmetry](../../connection-to-regularisation-losses-and-games/symmetry/README.md), [flat minima](../../connection-to-regularisation-losses-and-games/flat-minima/README.md)
 - [ ] **O9. On weights that feed a normalisation, read weight decay as a step-size control.**
   - **Practice:** weight decay on normalised layers still matters.
@@ -283,9 +323,14 @@
     (grokking).
   - **Model:** each direction of the error has its own clock, about
     `1 / (learning_rate × strength)` steps. A strong direction is learned first, none can be
-    hurried, and every direction with some strength is learned in the end (**proved**). That
-    grokking is a weak direction's long clock is **argued**.
-  - **Verdict:** sharpens.
+    hurried, and every direction with some strength is learned in the end (**proved**). Half
+    of a direction takes between `1 / (2 × rate)` and `ln 2 / rate` steps, and while a
+    strong direction is learned a weak one has hardly moved (**proved**); that a real
+    grokking run is a weak direction's long clock is **open**. In a small ReLU network the
+    high-frequency part of the error sat still for 500 steps and reached 10% at step 1 575,
+    36 times later than the low-frequency part (**measured**, one seed).
+  - **Verdict:** sharpens. Before calling a run converged, wait a few times longer than the
+    last drop took.
   - **Read:** [18. Strong directions first](../../fundamentals-strong-directions-first/strong-directions-first/README.md), [spectral bias](../../fundamentals-strong-directions-first/spectral-bias/README.md), [13. One factor, again and again](../../a-map/one-factor/README.md)
 - [ ] **O11. Choose the starting weights knowing that training ends at the fit nearest to them.**
   - **Practice:** gradient descent has an implicit bias.
@@ -394,8 +439,14 @@
   - **Model:** along one pattern the error is the signal still missing plus the noise let in,
     and the best share to learn is signal over signal plus noise (**proved**). Never
     stopping cost 2.44 times the best in the repository's run (**measured**, noise 0.2).
+    Stopping while the noise clock reads at most `budget` fits at most that share of the
+    noise (**proved**). With 40 labels and 60 features the best stopping step left 9% of the
+    error of training to the end, and it came sooner with more noise: steps 23, 15, 9 and 3
+    for noise variances 0.01, 0.0625, 0.25 and 1 (**measured**, 50 draws). The error at new
+    inputs can turn twice (**proved** for one example with three clocks), so look once more
+    well after the first rise.
   - **Verdict:** limits.
-  - **Read:** [when to stop training](../../fundamentals-weight-decay-and-early-stopping/when-to-stop/README.md), [20. Weight decay and early stopping](../../fundamentals-weight-decay-and-early-stopping/weight-decay-and-early-stopping/README.md)
+  - **Read:** [when to stop training](../../fundamentals-weight-decay-and-early-stopping/when-to-stop/README.md), [20. Weight decay and early stopping](../../fundamentals-weight-decay-and-early-stopping/weight-decay-and-early-stopping/README.md), [spectral bias: strong directions first](../../fundamentals-strong-directions-first/spectral-bias/README.md)
 - [ ] **T5. Trust one stopping step only when the strong patterns carry the signal.**
   - **Practice:** one stopping step for the whole model.
   - **Model:** each pattern reaches its best share at its own step, so one step count is a
@@ -504,11 +555,19 @@
   - **Read:** [37. Ensembles and the ideal denoiser](../../connection-to-ensembles-and-diffusion/ensembles-and-the-denoiser/README.md), [averages](../../connection-to-ensembles-and-diffusion/averaging/README.md), [test-time compute](../../connection-to-transformers/test-time-compute/README.md)
 - [ ] **E3. Line the units up before averaging the weights of two networks.**
   - **Practice:** weight averaging and model merging need alignment.
-  - **Model:** a model linear in its weights has no hill between two fits. With two weights
-    multiplied there is a hill between a fit and its sign-flipped twin, and relabelling units
-    plays that part in a real network (**proved** for the small models). That aligned wide
-    networks are always joined is open.
-  - **Verdict:** agrees.
+  - **Model:** a model linear in its weights has no hill between two fits. When two layers
+    multiply, the hill between two fits is `fraction × (1 − fraction)` times the inner
+    product of how the fits differ in each layer. A network with its hidden units shuffled
+    is the same function, and halfway to a shuffled copy the output falls by a quarter of
+    the squared distance; lined up, nothing is left. With two hidden units a fit and its
+    mirror image are joined by an arc of fits, and with one they are not (all **proved**
+    for the small models). On MNIST with one hidden layer, lining up left 8% to 13% of the
+    hill, two runs from the same start had none, and averaging the outputs of two separate
+    runs beat averaging their weights (**measured**, one seed). The prediction that the
+    lined-up hill halves between the widths 32 and 512 **failed** (ratio 0.51). That aligned
+    wide networks are always joined is open.
+  - **Verdict:** agrees. Average weights only among runs that share a start, or after lining
+    the units up; otherwise average the outputs.
   - **Read:** [35. The landscape](../../connection-to-the-shape-of-a-network/the-landscape/README.md), [mode connectivity](../../connection-to-the-shape-of-a-network/mode-connectivity/README.md)
 - [ ] **E4. Treat a log-loss below the entropy of the data as a bug.**
   - **Practice:** a result that is too good is a leak.
@@ -541,14 +600,59 @@
     they tie (random-phase waves) (**proved** and **measured**).
   - **Verdict:** new.
   - **Read:** [stubbornness and steadfastness](../../connection-to-generalisation-and-robustness/stubborn-and-steadfast/README.md), [45. Pruning and forgetting](../../connection-to-generalisation-and-robustness/pruning-and-forgetting/README.md)
+- [ ] **F9. To keep an old task: replay it, penalise moves by its curvature, or project the steps.**
+  - **Practice:** rehearsal, elastic weight consolidation, orthogonal gradient descent; wide
+    networks are said to forget less.
+  - **Model:** a replay step adds the old task's own pull to the forgetting term. A penalty
+    by the curvature of the old loss at its best weights is replay without the data. A move
+    the old features cannot see forgets nothing, at the price of a longer trip. Fitting one
+    new input changes an old output by `(old · new) / ‖new‖²` times the correction, and no
+    shorter move fits. All **proved** for a model that is linear in its weights. A wider
+    random ReLU layer leaves that ratio where it is (0.32 for inputs at a right angle), and
+    more independent directions in the inputs lower it as `1 / √dimension` (**measured**).
+    On MNIST then permuted MNIST the three remedies left 0.41, 0.36 and 0.23 of the plain
+    forgetting, and a penalty with `learning_rate × strength × largest importance` above 2
+    diverged (**measured**, one seed; the network forgot under the 5 points the prediction
+    needed, so there is no verdict).
+  - **Verdict:** agrees, and adds a stability condition for the penalty: keep
+    `learning_rate × strength × largest importance` under 2.
+  - **Read:** [pruning and forgetting](../../connection-to-generalisation-and-robustness/pruning-and-forgetting/README.md), [the largest step](../../connection-to-how-training-works/the-largest-step/README.md)
 - [ ] **F3. Prune the weights that carry no strength in the directions the labels use.**
   - **Practice:** most weights can be pruned (lottery tickets).
   - **Model:** pruning subtracts a kernel, which makes training slower and the fit farther.
-    It costs nothing along a direction where the dropped weights had no strength.
-    **Proved.**
+    It costs nothing along a direction where the dropped weights had no strength. Deleting
+    a weight costs `0.5 × strength × weight²`, and a ticket is free exactly when every
+    deleted weight is zero or has no strength. **Proved**, for a model that is linear in
+    its weights. On MNIST a ticket found by cutting the smallest weights in rounds matched
+    the dense network down to 3.5% of the hidden weights (**measured**, one seed).
   - **Verdict:** limits. Pruning has a cost in general; a winning ticket is where the cost is
     zero.
   - **Read:** [45. Pruning and forgetting](../../connection-to-generalisation-and-robustness/pruning-and-forgetting/README.md), [lottery tickets](../../connection-to-generalisation-and-robustness/lottery-ticket/README.md)
+- [ ] **F7. Rank weights for pruning by cost, and never by size across units of different scale.**
+  - **Practice:** cut the weights of the smallest size, one ranking for the whole network.
+  - **Model:** the smallest weight is the cheapest only when the strengths are equal; a
+    weight of 0.2 with strength 100 costs four times a weight of 1 with strength 1
+    (**proved**). Multiplying the incoming weights of a unit by a number and dividing its
+    outgoing weights by it changes no output and any size (**proved** for the smallest
+    network with two layers). After such a rescaling of a trained network, cutting the 80%
+    smallest weights left 71% accuracy in place of 95.5% (**measured**, one seed). With the
+    Fisher diagonal as the strength, the cost order beat the size order when 60% or more
+    was cut at once and lost slightly at 50% or less (**measured**, a failed prediction).
+  - **Verdict:** limits. Rank within a layer, or normalise first; use the cost for heavy
+    pruning.
+  - **Read:** [lottery tickets](../../connection-to-generalisation-and-robustness/lottery-ticket/README.md)
+- [ ] **F8. Prune in rounds and retrain between them; keep the starting weights if you rewind.**
+  - **Practice:** iterative magnitude pruning with rewinding.
+  - **Model:** with orthogonal features retraining wins nothing back, and with two weights
+    that share a job it wins back nearly everything, so the cost of each weight alone
+    overstates the loss when weights are redundant (**proved**). In a model that is linear
+    in its weights a ticket does as well from any start (**proved**; **measured** on a
+    random-features model, within 0.02 points). In a trained network the same mask from
+    new random weights was 0.8 points worse at 3.5% of the weights left and 2.7 points
+    worse at 1.2% (**measured**, one seed). A weight that is small because training stopped
+    early is not cheap (**proved**): train to the end before ranking by size.
+  - **Verdict:** agrees, and says where the start matters.
+  - **Read:** [lottery tickets](../../connection-to-generalisation-and-robustness/lottery-ticket/README.md)
 - [ ] **F4. Distil from soft labels.**
   - **Practice:** train a student on the teacher's probabilities.
   - **Model:** against a teacher's soft label the teacher's own score is a best score, so the

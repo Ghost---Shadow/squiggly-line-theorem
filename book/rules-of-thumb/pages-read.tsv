@@ -1,8 +1,8 @@
 # page (from book/)	fingerprint when its rules were collected	why no rule comes from it (if none does)
-README.md	91b466cab060	the contents page of the book
+README.md	aed32f11b648	the contents page of the book
 front-and-back-matter/preface/README.md	a6325fbc2c62	the preface: what the book is and how it was made
 front-and-back-matter/preliminaries/README.md	38e12410ca35	definitions and notation only; the rules that use them cite the chapters
-the-squiggly-line-theorem/the-sine/README.md	16bb2fd56203	
+the-squiggly-line-theorem/the-sine/README.md	9630e602ccb5	
 the-squiggly-line-theorem/a-model-that-learns/README.md	4d48d8172a09	it restates the claims of the theorem for sines (and the width theorem of the blind loss) for a sum of sines that trains; the rule about scaling output weights by 1/width is already in the checklist
 the-squiggly-line-theorem/two-distances/README.md	210adc736664	
 the-squiggly-line-theorem/slope/README.md	6d3ae647a684	
@@ -34,7 +34,7 @@ fundamentals-signals-through-depth/signals-through-depth/README.md	c52ae6bc2367
 fundamentals-the-shortest-trip/the-shortest-trip/README.md	6be07a2b7e0a	
 fundamentals-the-shortest-trip/least-action/README.md	4122db476453	
 fundamentals-strong-directions-first/strong-directions-first/README.md	5fa32e0d2cc8	
-fundamentals-strong-directions-first/spectral-bias/README.md	90de43b2cd9a	
+fundamentals-strong-directions-first/spectral-bias/README.md	9ed397bd2816	
 fundamentals-bias-and-variance/bias-and-variance/README.md	7e00e7418b20	
 fundamentals-bias-and-variance/bias-variance/README.md	bb4fd6bed7ed	
 fundamentals-weight-decay-and-early-stopping/weight-decay-and-early-stopping/README.md	32938eebf910	
@@ -69,14 +69,14 @@ connection-to-transformers/thinned-keys/README.md	8a130cb3caab
 connection-to-transformers/looped-transformers/README.md	b3db31bb42c8	
 connection-to-transformers/test-time-compute/README.md	90571ff29750	
 connection-to-how-training-works/the-largest-step/README.md	311990539bcc	
-connection-to-how-training-works/edge-of-stability/README.md	6d23c39c3c42	
-connection-to-generalisation-and-robustness/benign-overfitting/README.md	8d9284dd89a6	
-connection-to-generalisation-and-robustness/fitting-the-noise-without-paying/README.md	f1b5abec2adb	
-connection-to-generalisation-and-robustness/pruning-and-forgetting/README.md	f64e89c3a084	
+connection-to-how-training-works/edge-of-stability/README.md	3f8bff10c0cd	
+connection-to-generalisation-and-robustness/benign-overfitting/README.md	44bbc872b4ee	
+connection-to-generalisation-and-robustness/fitting-the-noise-without-paying/README.md	2cecdd4a2246	
+connection-to-generalisation-and-robustness/pruning-and-forgetting/README.md	fef655c0244d	
 connection-to-generalisation-and-robustness/stubborn-and-steadfast/README.md	5cbdd6c6ee0b	
-connection-to-generalisation-and-robustness/lottery-ticket/README.md	24d7fbded947	
-connection-to-generalisation-and-robustness/the-dimpled-manifold/README.md	102dfc49c590	
-connection-to-generalisation-and-robustness/dimpled-manifold/README.md	101da5f90fb6	
+connection-to-generalisation-and-robustness/lottery-ticket/README.md	3f6cf8b0a937	
+connection-to-generalisation-and-robustness/the-dimpled-manifold/README.md	8554fd1958d6	
+connection-to-generalisation-and-robustness/dimpled-manifold/README.md	c13e75b5cbe6	
 connection-to-ensembles-and-diffusion/ensembles-and-the-denoiser/README.md	3dc905f919d3	
 connection-to-ensembles-and-diffusion/averaging/README.md	f08ecacfbe12	
 connection-to-ensembles-and-diffusion/mixing/README.md	6d7cc4a181f3	
@@ -99,11 +99,11 @@ connection-to-the-shape-of-a-network/capacity/README.md	eca6e00b0c62
 connection-to-the-shape-of-a-network/information-bottleneck/README.md	07284d8f158f	
 connection-to-the-shape-of-a-network/code-length/README.md	b1b9e076b748	
 connection-to-the-shape-of-a-network/the-landscape/README.md	c0946be2e40b	
-connection-to-the-shape-of-a-network/mode-connectivity/README.md	40fd396e10ad	
+connection-to-the-shape-of-a-network/mode-connectivity/README.md	7bc82be447e4	
 connection-to-the-shape-of-a-network/neural-collapse/README.md	0e015f553ef5	explains an observation (classes end on a centred simplex); it gives nothing to do
 connection-to-the-shape-of-a-network/squiggles-per-parameter/README.md	fffef3fe31e8	
 connection-to-regularisation-losses-and-games/symmetry/README.md	88883fa6ba46	
-connection-to-regularisation-losses-and-games/flat-minima/README.md	ae0e20060638	
+connection-to-regularisation-losses-and-games/flat-minima/README.md	6867f2e58af1	
 connection-to-regularisation-losses-and-games/symmetries-of-the-weights/README.md	eb34d5ab6fe0	
 connection-to-regularisation-losses-and-games/two-players/README.md	35a89416c0e3	
 connection-to-regularisation-losses-and-games/gan-game/README.md	e04e54a96fc1	
@@ -120,7 +120,7 @@ connection-to-surfaces-and-waves/a-stack-of-sine-layers/README.md	c85f4806c992	a
 connection-to-surfaces-and-waves/a-trained-wave-series/README.md	16ef2db35aed	a placeholder: it names a model and its open questions, and states no result
 connection-to-heat-and-smoothing/heat/README.md	00ac70b312c4	
 connection-to-heat-and-smoothing/heat-equation/README.md	7fb3fa8fd7ce	
-connection-to-heat-and-smoothing/a-denoiser-that-runs-heat-backwards/README.md	126e17bcd9c4	a placeholder: it names a model and its open questions, and states no result
+connection-to-heat-and-smoothing/a-denoiser-that-runs-heat-backwards/README.md	fd720ed85912	a placeholder: it names a model and its open questions, and states no result
 connection-to-gated-layers/gated-layers/README.md	d8d1c8acb895	
 connection-to-exotic-hardware-light-and-rubber/polarizers/README.md	7fe0bcef30b3	
 connection-to-exotic-hardware-light-and-rubber/polarizer-classifier/README.md	c4fecc60f7fa	an optical device, not a training run; its predictions and failures are reported on the page

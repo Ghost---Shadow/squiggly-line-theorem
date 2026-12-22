@@ -247,6 +247,11 @@ import «connection-to-regularisation-losses-and-games».symmetry.Symmetry
 import «fundamentals-adam-adamw-and-clipping».«adam-and-clipping».StepRules
 import «fundamentals-adam-adamw-and-clipping».«adam-and-clipping».AdamW
 import «fundamentals-strong-directions-first».«spectral-bias».Optimisers
+import «fundamentals-strong-directions-first».«spectral-bias».StoppingTime
+import «connection-to-how-training-works».«edge-of-stability».ProductModel
+import «connection-to-regularisation-losses-and-games».«flat-minima».LayerRescaling
+import «connection-to-generalisation-and-robustness».«pruning-and-forgetting».ForgettingRemedies
+import «connection-to-the-shape-of-a-network».«mode-connectivity».ShuffledUnits
 import «fundamentals-dropout-noise-and-other-regularisers».«dropout-and-noise».Regularisers
 import «connection-to-regularisation-losses-and-games».symmetry.RmsNorm
 import «fundamentals-skips-and-normalisation».«skips-and-normalisation».Residual
@@ -264,7 +269,10 @@ import «connection-to-double-descent».«noise-on-double-descent».BiasVariance
 import «connection-to-generalisation-and-robustness».«pruning-and-forgetting».Forgetting
 import «connection-to-generalisation-and-robustness».«stubborn-and-steadfast».Steadfastness
 import «connection-to-generalisation-and-robustness».«fitting-the-noise-without-paying».Pruning
+import «connection-to-generalisation-and-robustness».«lottery-ticket».LotteryTicket
 import «connection-to-generalisation-and-robustness».«the-dimpled-manifold».Dimple
+import «connection-to-generalisation-and-robustness».«dimpled-manifold».DimpleTraining
+import «connection-to-generalisation-and-robustness».«fitting-the-noise-without-paying».JunkFeatures
 import «connection-to-transformers».«test-time-compute».Averaging
 import «connection-to-similarity-and-counting».neighbours.Neighbours
 import «connection-to-ensembles-and-diffusion».mixing.Mixing
@@ -305,4 +313,5 @@ import «connection-to-heat-and-smoothing».heat.HeatEquation
 import «connection-to-heat-and-smoothing».heat.HeatSandwich
 import «connection-to-heat-and-smoothing».heat.HeatExact
 import «connection-to-heat-and-smoothing».heat.HeatFourClaims
+import «connection-to-heat-and-smoothing».«a-denoiser-that-runs-heat-backwards».HeatBackwards
 import «connection-to-famous-problems».«parity-is-a-zigzag».ParityZigzag

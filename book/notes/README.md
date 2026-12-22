@@ -101,7 +101,7 @@ lists them in that order.
 - [Benign overfitting: fitting the noise without paying for it](../connection-to-generalisation-and-robustness/fitting-the-noise-without-paying/README.md)
 - [Stubbornness and steadfastness: two orders, one ellipse](../connection-to-generalisation-and-robustness/stubborn-and-steadfast/README.md)
 - [Lottery tickets: what pruning costs](../connection-to-generalisation-and-robustness/lottery-ticket/README.md)
-- [The dimpled manifold, in the squiggly line picture](../connection-to-generalisation-and-robustness/dimpled-manifold/README.md)
+- [The dimpled manifold: what training does to the slope off the data](../connection-to-generalisation-and-robustness/dimpled-manifold/README.md)
 
 ## Connection to ensembles and diffusion
 

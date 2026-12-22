@@ -9,9 +9,9 @@ way: every page of the book, in reading order, with the rules collected from it.
 questions. Has every page been read for rules? And has a page changed since it was read?
 
 - **Pages of the book:** 156.
-- **Pages a rule comes from:** 128.
-- **Pages with no rule, and the reason given:** 28.
-- **Rules:** 98.
+- **Pages a rule comes from:** 129.
+- **Pages with no rule, and the reason given:** 27.
+- **Rules:** 105.
 - **Pages changed since their rules were collected:** 0.
 - **Page hash:** twelve hex digits of the page's text, recorded in `pages-read.tsv` when its rules were
   collected. A page whose text no longer has that hash is marked "changed since read"; its rules may need to change.
@@ -24,7 +24,7 @@ None.
 
 | Page | Rules of thumb collected from it | Read | Page hash when read |
 |---|---|---|---|
-| [The theorem for sines](../../the-squiggly-line-theorem/the-sine/README.md) | **S7** Do not expect a bigger model to start with a lower loss | current | `16bb2fd56203` |
+| [The theorem for sines](../../the-squiggly-line-theorem/the-sine/README.md) | **S7** Do not expect a bigger model to start with a lower loss | current | `9630e602ccb5` |
 | [Two distances](../../the-squiggly-line-theorem/two-distances/README.md) | **S7** Do not expect a bigger model to start with a lower loss; **H3** Size the sampling grid for the steepest curve, and report the vertical error beside any distance | current | `210adc736664` |
 | [Slope](../../the-squiggly-line-theorem/slope/README.md) | **D1** Where the target is steep, plan for more data | current | `6d3ae647a684` |
 | [Nearness](../../the-squiggly-line-theorem/nearness/README.md) | **H3** Size the sampling grid for the steepest curve, and report the vertical error beside any distance; **A12** For a shape, learn the distance field and step by its value | current | `889d3e0ce34a` |
@@ -55,7 +55,7 @@ None.
 | [The shortest trip](../../fundamentals-the-shortest-trip/the-shortest-trip/README.md) | **O11** Choose the starting weights knowing that training ends at the fit nearest to them | current | `6be07a2b7e0a` |
 | [The trained path as a path of least action](../../fundamentals-the-shortest-trip/least-action/README.md) | **O11** Choose the starting weights knowing that training ends at the fit nearest to them | current | `4122db476453` |
 | [Strong directions first](../../fundamentals-strong-directions-first/strong-directions-first/README.md) | **O10** Expect the coarse pattern first, and do not read a plateau as the end; **T5** Trust one stopping step only when the strong patterns carry the signal | current | `5fa32e0d2cc8` |
-| [Spectral bias: strong directions first](../../fundamentals-strong-directions-first/spectral-bias/README.md) | **O10** Expect the coarse pattern first, and do not read a plateau as the end | current | `90de43b2cd9a` |
+| [Spectral bias: strong directions first](../../fundamentals-strong-directions-first/spectral-bias/README.md) | **O10** Expect the coarse pattern first, and do not read a plateau as the end; **T4** With noisy labels, do not train to the end unless far past the threshold | current | `9ed397bd2816` |
 | [Bias and variance](../../fundamentals-bias-and-variance/bias-and-variance/README.md) | **R2** Set the regulariser between the strength of the signal and of the noise | current | `7e00e7418b20` |
 | [Bias and variance, and what the dial is](../../fundamentals-bias-and-variance/bias-variance/README.md) | **R2** Set the regulariser between the strength of the signal and of the noise | current | `bb4fd6bed7ed` |
 | [Weight decay and early stopping](../../fundamentals-weight-decay-and-early-stopping/weight-decay-and-early-stopping/README.md) | **R1** Use weight decay or early stopping as one tool with two handles; **R2** Set the regulariser between the strength of the signal and of the noise; **T1** Ask two questions apart: has training finished, and should it stop early?; **T4** With noisy labels, do not train to the end unless far past the threshold | current | `32938eebf910` |
@@ -89,15 +89,15 @@ None.
 | [A continuous Q, K and V: thinning the keys](../../connection-to-transformers/thinned-keys/README.md) | **X7** Merge stored tokens that have the same value, and add the log of the count | current | `8a130cb3caab` |
 | [Looped transformers, as the wind tunnel in a loop](../../connection-to-transformers/looped-transformers/README.md) | **A13** Loop a layer only when the work is one step repeated; **Q3** For a harder question, add loops or steps, not samples | current | `b3db31bb42c8` |
 | [Test-time compute: three ways to spend more on one question](../../connection-to-transformers/test-time-compute/README.md) | **E2** Ensemble when the members disagree, and expect only the noise to fall; **Q1** Vote only when one sample is right more than half the time; **Q2** With an exact checker, retry; **Q3** For a harder question, add loops or steps, not samples | current | `90571ff29750` |
-| [The largest step](../../connection-to-how-training-works/the-largest-step/README.md) | **O1** Keep the learning rate times the sharpness below 2; **O2** If training is slow, look at how uneven the strengths are; **O3** Warm up, and change things in small steps | current | `311990539bcc` |
-| [The edge of stability](../../connection-to-how-training-works/edge-of-stability/README.md) | **O1** Keep the learning rate times the sharpness below 2 | current | `6d23c39c3c42` |
-| [Benign overfitting](../../connection-to-generalisation-and-robustness/benign-overfitting/README.md) | **S10** If you fit noisy labels exactly, have many spare features | current | `8d9284dd89a6` |
-| [Benign overfitting: fitting the noise without paying for it](../../connection-to-generalisation-and-robustness/fitting-the-noise-without-paying/README.md) | **S10** If you fit noisy labels exactly, have many spare features | current | `f1b5abec2adb` |
-| [Pruning and forgetting](../../connection-to-generalisation-and-robustness/pruning-and-forgetting/README.md) | **F1** Fine-tune gently; **F2** To see what later training can disturb least, sort by strength; **F3** Prune the weights that carry no strength in the directions the labels use | current | `f64e89c3a084` |
+| [The largest step](../../connection-to-how-training-works/the-largest-step/README.md) | **O1** Keep the learning rate times the sharpness below 2; **O2** If training is slow, look at how uneven the strengths are; **O3** Warm up, and change things in small steps; **F9** To keep an old task: replay it, penalise moves by its curvature, or project the steps | current | `311990539bcc` |
+| [The edge of stability](../../connection-to-how-training-works/edge-of-stability/README.md) | **O1** Keep the learning rate times the sharpness below 2 | current | `3f8bff10c0cd` |
+| [Benign overfitting](../../connection-to-generalisation-and-robustness/benign-overfitting/README.md) | **S10** If you fit noisy labels exactly, have many spare features | current | `44bbc872b4ee` |
+| [Benign overfitting: fitting the noise without paying for it](../../connection-to-generalisation-and-robustness/fitting-the-noise-without-paying/README.md) | **S10** If you fit noisy labels exactly, have many spare features | current | `2cecdd4a2246` |
+| [Pruning and forgetting](../../connection-to-generalisation-and-robustness/pruning-and-forgetting/README.md) | **F1** Fine-tune gently; **F2** To see what later training can disturb least, sort by strength; **F9** To keep an old task: replay it, penalise moves by its curvature, or project the steps; **F3** Prune the weights that carry no strength in the directions the labels use | current | `fef655c0244d` |
 | [Stubbornness and steadfastness: two orders, one ellipse](../../connection-to-generalisation-and-robustness/stubborn-and-steadfast/README.md) | **F2** To see what later training can disturb least, sort by strength | current | `5cbdd6c6ee0b` |
-| [Lottery tickets: what pruning costs](../../connection-to-generalisation-and-robustness/lottery-ticket/README.md) | **F3** Prune the weights that carry no strength in the directions the labels use | current | `24d7fbded947` |
-| [The dimpled manifold](../../connection-to-generalisation-and-robustness/the-dimpled-manifold/README.md) | **A11** Hold the slope down where robustness matters | current | `102dfc49c590` |
-| [The dimpled manifold, in the squiggly line picture](../../connection-to-generalisation-and-robustness/dimpled-manifold/README.md) | **A11** Hold the slope down where robustness matters | current | `101da5f90fb6` |
+| [Lottery tickets: what pruning costs](../../connection-to-generalisation-and-robustness/lottery-ticket/README.md) | **F3** Prune the weights that carry no strength in the directions the labels use; **F7** Rank weights for pruning by cost, and never by size across units of different scale; **F8** Prune in rounds and retrain between them; keep the starting weights if you rewind | current | `3f6cf8b0a937` |
+| [The dimpled manifold](../../connection-to-generalisation-and-robustness/the-dimpled-manifold/README.md) | **A11** Hold the slope down where robustness matters | current | `8554fd1958d6` |
+| [The dimpled manifold: what training does to the slope off the data](../../connection-to-generalisation-and-robustness/dimpled-manifold/README.md) | **A11** Hold the slope down where robustness matters; **A15** For robustness, train off the data: the loss on real data will not do it for you | current | `c13e75b5cbe6` |
 | [Ensembles and the ideal denoiser](../../connection-to-ensembles-and-diffusion/ensembles-and-the-denoiser/README.md) | **E2** Ensemble when the members disagree, and expect only the noise to fall; **G3** Check a diffusion model for copies of its training set | current | `3dc905f919d3` |
 | [Averages: ensembles, weight averaging and the ideal denoiser](../../connection-to-ensembles-and-diffusion/averaging/README.md) | **E2** Ensemble when the members disagree, and expect only the noise to fall; **G3** Check a diffusion model for copies of its training set | current | `f08ecacfbe12` |
 | [Mixing: graphs, noise schedules and guidance](../../connection-to-ensembles-and-diffusion/mixing/README.md) | **A9** Do not expect an averaging layer to add detail; **D4** With a few wild labels, use absolute error; **G4** Use guidance knowing it is the one step that leaves the examples' span | current | `6d7cc4a181f3` |
@@ -117,10 +117,10 @@ None.
 | [The information bottleneck, by counting](../../connection-to-the-shape-of-a-network/information-bottleneck/README.md) | **A8** Do not make the layer before the scores narrower than the table you want | current | `07284d8f158f` |
 | [Compression: folds, code length and travel](../../connection-to-the-shape-of-a-network/code-length/README.md) | **E4** Treat a log-loss below the entropy of the data as a bug | current | `b1b9e076b748` |
 | [The landscape: connected fits and collapsed classes](../../connection-to-the-shape-of-a-network/the-landscape/README.md) | **E3** Line the units up before averaging the weights of two networks | current | `c0946be2e40b` |
-| [Mode connectivity: when two fits are joined by a straight line](../../connection-to-the-shape-of-a-network/mode-connectivity/README.md) | **E3** Line the units up before averaging the weights of two networks | current | `40fd396e10ad` |
+| [Mode connectivity: when two fits are joined by a straight line](../../connection-to-the-shape-of-a-network/mode-connectivity/README.md) | **E3** Line the units up before averaging the weights of two networks | current | `7bc82be447e4` |
 | [Squiggles per parameter: steps, ramps, leaky ramps, folds and waves](../../connection-to-the-shape-of-a-network/squiggles-per-parameter/README.md) | **S9** Count the squiggles the target needs before choosing depth or width | current | `fffef3fe31e8` |
 | [Symmetry: flat minima and normalisation](../../connection-to-regularisation-losses-and-games/symmetry/README.md) | **A4** At depth, prefer pre-norm; **O8** Do not compare models by sharpness alone; **O9** On weights that feed a normalisation, read weight decay as a step-size control | current | `88883fa6ba46` |
-| [Flat minima: flatter is farther](../../connection-to-regularisation-losses-and-games/flat-minima/README.md) | **O8** Do not compare models by sharpness alone | current | `ae0e20060638` |
+| [Flat minima: flatter is farther](../../connection-to-regularisation-losses-and-games/flat-minima/README.md) | **O8** Do not compare models by sharpness alone | current | `6867f2e58af1` |
 | [Symmetries: changes to the weights that leave the line alone](../../connection-to-regularisation-losses-and-games/symmetries-of-the-weights/README.md) | **A4** At depth, prefer pre-norm; **O9** On weights that feed a normalisation, read weight decay as a step-size control | current | `eb34d5ab6fe0` |
 | [Two players: the GAN game](../../connection-to-regularisation-losses-and-games/two-players/README.md) | **G1** In a GAN, hold the critic to slope one; **G2** Expect two players that step together to spiral | current | `35a89416c0e3` |
 | [The GAN game: the best critic, and why the players spiral](../../connection-to-regularisation-losses-and-games/gan-game/README.md) | **G1** In a GAN, hold the critic to slope one; **G2** Expect two players that step together to spiral | current | `e04e54a96fc1` |
@@ -133,8 +133,9 @@ None.
 | [Same kernel, same predictions (early access)](../../connection-to-similarity-and-counting/same-kernel-early-access/README.md) | **E1** Compare two learners by their kernels before their architectures | current | `21510a12960e` |
 | [Sums of waves and fractal curves](../../connection-to-surfaces-and-waves/the-wave-series/README.md) | **S6** Make the fast features small | current | `5456527476d5` |
 | [Is a Fourier series a fractal?](../../connection-to-surfaces-and-waves/fourier-fractal/README.md) | **S6** Make the fast features small | current | `175aa9eadba9` |
-| [Smoothing: what blurring a curve buys and what it costs](../../connection-to-heat-and-smoothing/heat/README.md) | **R5** Read input noise as smoothing, and know its charge; **R7** Set the spread of input noise to the input error you want to survive, and expect little from it for patterns much wider than that error | current | `00ac70b312c4` |
+| [Smoothing: what blurring a curve buys and what it costs](../../connection-to-heat-and-smoothing/heat/README.md) | **R5** Read input noise as smoothing, and know its charge; **R7** Set the spread of input noise to the input error you want to survive, and expect little from it for patterns much wider than that error; **G9** Do not sharpen a blurred signal without a limit on its detail | current | `00ac70b312c4` |
 | [Heat and the squiggly line](../../connection-to-heat-and-smoothing/heat-equation/README.md) | **R5** Read input noise as smoothing, and know its charge | current | `7fb3fa8fd7ce` |
+| [A denoiser that runs heat backwards](../../connection-to-heat-and-smoothing/a-denoiser-that-runs-heat-backwards/README.md) | **G3** Check a diffusion model for copies of its training set; **G7** Compare a denoising loss with its floor, one noise level at a time; **G8** Set the noise levels against the gaps in the data, and rescale both together; **G9** Do not sharpen a blurred signal without a limit on its detail | current | `fd720ed85912` |
 | [Gated layers: SwiGLU, products and squiggles](../../connection-to-gated-layers/gated-layers/README.md) | **A6** Where the target needs products, use a gated layer | current | `d8d1c8acb895` |
 | [Layers as polarizers](../../connection-to-exotic-hardware-light-and-rubber/polarizers/README.md) | **A3** For depth, use skip connections and normalisation together; **A5** Where units die, use a leaky ReLU | current | `7fe0bcef30b3` |
 | [One factor, again and again](../../a-map/one-factor/README.md) | **O1** Keep the learning rate times the sharpness below 2; **O10** Expect the coarse pattern first, and do not read a plateau as the end | current | `8a647b2eb351` |
@@ -159,7 +160,7 @@ A page is here on purpose, with the reason. A page with neither a rule nor a rea
 
 | Page | Why no rule comes from it | Read | Page hash when read |
 |---|---|---|---|
-| [The Squiggly Line Theorem: A Guided Tour of the Proofs](../../README.md) | the contents page of the book | current | `91b466cab060` |
+| [The Squiggly Line Theorem: A Guided Tour of the Proofs](../../README.md) | the contents page of the book | current | `aed32f11b648` |
 | [Preface](../../front-and-back-matter/preface/README.md) | the preface: what the book is and how it was made | current | `a6325fbc2c62` |
 | [Preliminaries: the words, with pictures](../../front-and-back-matter/preliminaries/README.md) | definitions and notation only; the rules that use them cite the chapters | current | `38e12410ca35` |
 | [A model that learns](../../the-squiggly-line-theorem/a-model-that-learns/README.md) | it restates the claims of the theorem for sines (and the width theorem of the blind loss) for a sum of sines that trains; the rule about scaling output weights by 1/width is already in the checklist | current | `4d48d8172a09` |
@@ -169,7 +170,6 @@ A page is here on purpose, with the reason. A page with neither a rule nor a rea
 | [Neural collapse: why the classes end up on a simplex](../../connection-to-the-shape-of-a-network/neural-collapse/README.md) | explains an observation (classes end on a centred simplex); it gives nothing to do | current | `0e015f553ef5` |
 | [A stack of sine layers](../../connection-to-surfaces-and-waves/a-stack-of-sine-layers/README.md) | a placeholder: it names a model and its open questions, and states no result | current | `c85f4806c992` |
 | [A trained wave series](../../connection-to-surfaces-and-waves/a-trained-wave-series/README.md) | a placeholder: it names a model and its open questions, and states no result | current | `16ef2db35aed` |
-| [A denoiser that runs heat backwards](../../connection-to-heat-and-smoothing/a-denoiser-that-runs-heat-backwards/README.md) | a placeholder: it names a model and its open questions, and states no result | current | `126e17bcd9c4` |
 | [A trained plate between two polarizers](../../connection-to-exotic-hardware-light-and-rubber/polarizer-classifier/README.md) | an optical device, not a training run; its predictions and failures are reported on the page | current | `c4fecc60f7fa` |
 | [Squeezed rubber discs as plates you can set by hand](../../connection-to-exotic-hardware-light-and-rubber/rubber-discs/README.md) | notes on a video about photoelastic discs; every statement is recollected | current | `6b0c8b5f646e` |
 | [A plate of squeezed rubber discs: how one disc works](../../connection-to-exotic-hardware-light-and-rubber/rubber-disc-plate/README.md) | the optics of one rubber disc | current | `d3f0e73972e1` |

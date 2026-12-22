@@ -115,7 +115,7 @@ Each part below is one subject. Pages may appear in more than one part; they poi
 | Chapter | What you learn |
 |---|---|
 | [Strong directions first](fundamentals-strong-directions-first/strong-directions-first/README.md) | Spectral bias, and why stopping early keeps out noise. |
-| [Spectral bias: strong directions first](fundamentals-strong-directions-first/spectral-bias/README.md) | Early access. |
+| [Spectral bias: strong directions first](fundamentals-strong-directions-first/spectral-bias/README.md) | Early access. Each direction of the labels is learned on its own clock: when to stop early, why a weak direction is learned late, how the test error can go down, up and down again, and what a schedule, the condition number and momentum do to the same factor. |
 
 ### Part XI. Fundamentals: Bias and variance
 
@@ -204,7 +204,7 @@ The shortest trip, spectral bias, the largest step, when to stop, the batch and 
 | Chapter | What you learn |
 |---|---|
 | [The largest step](connection-to-how-training-works/the-largest-step/README.md) | The edge of stability, schedules, momentum. |
-| [The edge of stability](connection-to-how-training-works/edge-of-stability/README.md) | Early access. |
+| [The edge of stability](connection-to-how-training-works/edge-of-stability/README.md) | Early access. Why training past the largest stable step comes back: in a product of two weights a swinging miss moves the weights to a flatter fit; the catapult up to twice the edge; a small network that climbs to `2 / learning rate` and stays there. |
 
 ### Part XXI. Connection to generalisation and robustness
 
@@ -213,12 +213,12 @@ Bias and variance, benign overfitting, pruning and forgetting, steadfast points,
 | Chapter | What you learn |
 |---|---|
 | [Benign overfitting](connection-to-generalisation-and-robustness/benign-overfitting/README.md) | How fitting noise exactly can be harmless. |
-| [Benign overfitting: fitting the noise without paying for it](connection-to-generalisation-and-robustness/fitting-the-noise-without-paying/README.md) | Early access. |
+| [Benign overfitting: fitting the noise without paying for it](connection-to-generalisation-and-robustness/fitting-the-noise-without-paying/README.md) | Early access. Junk features cap the damage of fitted noise, they do not have to be even, noise is spread evenly over directions, and the damage falls as the number of training points over the number of junk features. |
 | [Pruning and forgetting](connection-to-generalisation-and-robustness/pruning-and-forgetting/README.md) | Lottery tickets and catastrophic forgetting. |
 | [Stubbornness and steadfastness: two orders, one ellipse](connection-to-generalisation-and-robustness/stubborn-and-steadfast/README.md) | Early access. |
-| [Lottery tickets: what pruning costs](connection-to-generalisation-and-robustness/lottery-ticket/README.md) | Early access. |
+| [Lottery tickets: what pruning costs](connection-to-generalisation-and-robustness/lottery-ticket/README.md) | Early access. What deleting a weight costs, when a ticket is free, why the smallest weights are the right ones to cut only when the strengths are equal, what retraining wins back, and what changes with two layers. |
 | [The dimpled manifold](connection-to-generalisation-and-robustness/the-dimpled-manifold/README.md) | Adversarial examples as a step off the data. |
-| [The dimpled manifold, in the squiggly line picture](connection-to-generalisation-and-robustness/dimpled-manifold/README.md) | Early access. |
+| [The dimpled manifold: what training does to the slope off the data](connection-to-generalisation-and-robustness/dimpled-manifold/README.md) | Early access. Plain training cannot move the slope across the data, weight decay shrinks it, noise and an adversary charge it, two layers make it grow, and a sphere works like a flat sheet. |
 
 ### Part XXII. Connection to ensembles and diffusion
 
@@ -262,7 +262,7 @@ More pages will be added to this part as the subject grows. Lifts, slope through
 | [The information bottleneck, by counting](connection-to-the-shape-of-a-network/information-bottleneck/README.md) | Early access. |
 | [Compression: folds, code length and travel](connection-to-the-shape-of-a-network/code-length/README.md) | Early access. |
 | [The landscape](connection-to-the-shape-of-a-network/the-landscape/README.md) | Mode connectivity and neural collapse. |
-| [Mode connectivity: when two fits are joined by a straight line](connection-to-the-shape-of-a-network/mode-connectivity/README.md) | Early access. |
+| [Mode connectivity: when two fits are joined by a straight line](connection-to-the-shape-of-a-network/mode-connectivity/README.md) | Early access. The hill between two fits is an inner product of how they differ in each layer; a shuffled copy is the same function, a quarter of the squared distance away; with two hidden units there is a way round. Measured: lining the units up left about a tenth of the hill. |
 | [Neural collapse: why the classes end up on a simplex](connection-to-the-shape-of-a-network/neural-collapse/README.md) | Early access. |
 | [Squiggles per parameter: steps, ramps, leaky ramps, folds and waves](connection-to-the-shape-of-a-network/squiggles-per-parameter/README.md) | Early access. |
 
@@ -273,7 +273,7 @@ More pages will be added to this part as the subject grows.
 | Chapter | What you learn |
 |---|---|
 | [Symmetry: flat minima and normalisation](connection-to-regularisation-losses-and-games/symmetry/README.md) | Why sharpness is slippery, and what normalisation does to the weights. |
-| [Flat minima: flatter is farther](connection-to-regularisation-losses-and-games/flat-minima/README.md) | Early access. |
+| [Flat minima: flatter is farther](connection-to-regularisation-losses-and-games/flat-minima/README.md) | Early access. Rescaling makes a valley flatter and the fit farther; scaling one layer against the next can make a fit as sharp as you like and no flatter than a floor; what a flat place buys, and a flatness that rescaling cannot fake. |
 | [Symmetries: changes to the weights that leave the line alone](connection-to-regularisation-losses-and-games/symmetries-of-the-weights/README.md) | Early access. |
 | [Two players: the GAN game](connection-to-regularisation-losses-and-games/two-players/README.md) | Why training two networks against each other is unstable. |
 | [The GAN game: the best critic, and why the players spiral](connection-to-regularisation-losses-and-games/gan-game/README.md) | Early access. |
@@ -311,7 +311,7 @@ More pages will be added to this part as the subject grows.
 |---|---|
 | [Smoothing: what blurring a curve buys and what it costs](connection-to-heat-and-smoothing/heat/README.md) | Averaging a curve over nearby inputs makes it less steep and moves it: the slope it buys, the exact cost, the worst error when the input is wrong and the best amount of smoothing for it, input noise as smoothing plus a charge, and what to do with it. |
 | [Heat and the squiggly line](connection-to-heat-and-smoothing/heat-equation/README.md) | Early access. |
-| [A denoiser that runs heat backwards](connection-to-heat-and-smoothing/a-denoiser-that-runs-heat-backwards/README.md) | Early access. A placeholder: the model and the questions that are open about it. |
+| [A denoiser that runs heat backwards](connection-to-heat-and-smoothing/a-denoiser-that-runs-heat-backwards/README.md) | Early access. Why heat cannot be undone, and what a denoiser does instead: its slope is the spread of the training points over the noise squared, it copies its data at low noise, and a network with a slope limit cannot follow it there. |
 
 ### Part XXIX. Connection to gated layers
 

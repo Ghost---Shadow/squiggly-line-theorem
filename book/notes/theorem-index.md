@@ -3,7 +3,7 @@
 This page is written by `python scripts/find_theorem.py index --write`. Do not edit it by
 hand. `python scripts/find_theorem.py index --check` fails when it is out of date.
 
-It lists 1147 theorems and 344 definitions of the Lean library.
+It lists 1243 theorems and 365 definitions of the Lean library.
 
 ## How to look something up
 
@@ -95,6 +95,9 @@ its doc comment says first, and the file (under `book/`).
 - `DataPoint`: A labelled example: an input and its real label. `the-squiggly-line-theorem/two-distances/Defs.lean`
 - `DENOISE_IDEALLY`: The ideal denoiser for the training examples `examples` at noise ... `connection-to-transformers/test-time-compute/Averaging.lean`
 - `DimpledInput`: An input of the dimpled model: a position on the manifold and a ... `connection-to-generalisation-and-robustness/the-dimpled-manifold/Dimple.lean`
+- `DimpleTraining.EVALUATE_MODEL_ON_A_CURVED_SHEET`: A model on a curved sheet. `connection-to-generalisation-and-robustness/dimpled-manifold/DimpleTraining.lean`
+- `DimpleTraining.GET_TWO_LAYER_DIMPLED_OUTPUT`: A model with two layers on a flat sheet: one unit with a weight along ... `connection-to-generalisation-and-robustness/dimpled-manifold/DimpleTraining.lean`
+- `DimpleTraining.TAKE_STEP_ON_THE_DIMPLE_SLOPE`: One step of gradient descent with weight decay on the slope across ... `connection-to-generalisation-and-robustness/dimpled-manifold/DimpleTraining.lean`
 - `DISTANCE_IS_SQUEEZED`: Claim 1: the distance is squeezed between two bounds. `the-squiggly-line-theorem/the-sine/SquigglyLineTheorem.lean`
 - `DISTANCE_VANISHES`: Claim 2: the average nearest distance goes to zero. `the-squiggly-line-theorem/the-sine/SquigglyLineTheorem.lean`
 - `DRAW_SINE_CURVE`: The curve drawn by one frequency and one phase. `the-squiggly-line-theorem/the-sine/SquigglyLineTheorem.lean`
@@ -118,6 +121,7 @@ its doc comment says first, and the file (under `book/`).
 - `GET_AVERAGE`: The average of a random quantity. `fundamentals-dropout-noise-and-other-regularisers/dropout-and-noise/Dropout.lean`
 - `GET_AVERAGE_DISTANCE`: The nearest distance, averaged over the data and the random phase. `the-squiggly-line-theorem/the-sine/SquigglyLineTheorem.lean`
 - `GET_AVERAGE_LOSS`: The loss, averaged over the data and the random phase. `the-squiggly-line-theorem/the-sine/SquigglyLineTheorem.lean`
+- `GET_BELL_SUM`: The sum of one bell per example, each of width `noise_level`, at ... `connection-to-heat-and-smoothing/a-denoiser-that-runs-heat-backwards/HeatBackwards.lean`
 - `GET_BIAS_FACTOR`: The part of the signal term that a floor takes away: none of it with ... `connection-to-double-descent/noise-on-double-descent/BiasVariance.lean`
 - `GET_BIT_PARITY`: The parity of a list of bits: `true` when an odd number of them are ... `reading-the-proofs/lean-axioms/CountingWithoutAxioms.lean`
 - `GET_BIT_SIGN`: A bit as a sign: `+1` for an off bit and `-1` for an on bit. `connection-to-gated-layers/gated-layers/SwiGLU.lean`
@@ -259,6 +263,9 @@ its doc comment says first, and the file (under `book/`).
 - `Kernel`: The weights of a convolution: one number for each offset under the ... `fundamentals-convolution/convolution/Convolution.lean`
 - `Labelling`: A yes-or-no label for every input. `fundamentals-the-perceptron-xor-and-no-free-lunch/the-perceptron/Perceptron.lean`
 - `Layer`: One layer: it sends each state to the next state. `fundamentals-attention/attention-one-step-of-training/MarkovChains.lean`
+- `LayerRescaling.APPLY_RELU`: The ReLU of a number. `connection-to-regularisation-losses-and-games/flat-minima/LayerRescaling.lean`
+- `LayerRescaling.GET_HIDDEN_UNIT_OUTPUT`: The output of one hidden unit with a ReLU. `connection-to-regularisation-losses-and-games/flat-minima/LayerRescaling.lean`
+- `LayerRescaling.GET_LOSS_ALONG_A_DIRECTION`: The loss along one direction of the weights, with the lowest point at ... `connection-to-regularisation-losses-and-games/flat-minima/LayerRescaling.lean`
 - `LayerStack`: A stack of layers. `fundamentals-attention/attention-one-step-of-training/MarkovChains.lean`
 - `LEARNING_CLAIM_HOLDS`: The learning claim: more parameters, smaller expected training loss ... `the-squiggly-line-theorem/two-distances/Conjecture.lean`
 - `LearningRatePerStep`: One step size for each step of training. `fundamentals-strong-directions-first/spectral-bias/Optimisers.lean`
@@ -271,6 +278,12 @@ its doc comment says first, and the file (under `book/`).
 - `LightOnLine`: Light along a line of points: one complex number at every point. `connection-to-exotic-hardware-light-and-rubber/polarizers/TravellingLight.lean`
 - `LinearPredictor`: A model whose outputs on the data are linear in its weights: doubling ... `connection-to-the-wind-tunnel/wind-tunnel-and-polarizers/LinearModel.lean`
 - `LOSS_IS_FLAT`: Claim 3: the average loss is the same at every frequency. `the-squiggly-line-theorem/the-sine/SquigglyLineTheorem.lean`
+- `LotteryTicket.DELETE_WEIGHTS`: Delete the weights in `deleted`: set them to zero and keep the others. `connection-to-generalisation-and-robustness/lottery-ticket/LotteryTicket.lean`
+- `LotteryTicket.GET_LOSS_ABOVE_THE_BEST`: The loss above its lowest value, for a model whose features are ... `connection-to-generalisation-and-robustness/lottery-ticket/LotteryTicket.lean`
+- `LotteryTicket.GET_LOSS_OF_TWO_WEIGHTS_THAT_SHARE_A_JOB`: The loss of two weights that share a job: half of ... `connection-to-generalisation-and-robustness/lottery-ticket/LotteryTicket.lean`
+- `LotteryTicket.GET_TWO_LAYER_OUTPUT`: The output of the smallest network with two layers: one unit, an ... `connection-to-generalisation-and-robustness/lottery-ticket/LotteryTicket.lean`
+- `LotteryTicket.TAKE_STEP`: One step of gradient descent on `GET_LOSS_ABOVE_THE_BEST`. `connection-to-generalisation-and-robustness/lottery-ticket/LotteryTicket.lean`
+- `LotteryTicket.TAKE_STEP_ON_THE_TICKET`: One step of gradient descent on the ticket alone: the deleted weights ... `connection-to-generalisation-and-robustness/lottery-ticket/LotteryTicket.lean`
 - `MAKE_DIMPLE`: The adversarial input for the label `label`: step straight off the ... `connection-to-generalisation-and-robustness/the-dimpled-manifold/Dimple.lean`
 - `MAKE_EGG_CARTON_FEATURES`: The features of the egg carton: one feature for each pair of a ... `connection-to-generalisation-and-robustness/stubborn-and-steadfast/Steadfastness.lean`
 - `MAKE_FEATURE_PREDICT`: The model that uses the first `parameter_count` features. `connection-to-egg-cartons/double-descent-egg-carton/DoubleDescentShape.lean`
@@ -322,6 +335,11 @@ its doc comment says first, and the file (under `book/`).
 - `PlayerNumbers`: The two players' numbers: the maker's number and the critic's number. `connection-to-regularisation-losses-and-games/two-players/GanGame.lean`
 - `PositionedSequence`: A sequence with a value at every whole-number position, so that a ... `connection-to-transformers/positions-that-carry-over/LongContextBounds.lean`
 - `PREDICT_ON_EXAMPLES`: The outputs of a lifted model on a finite list of inputs, as a linear ... `fundamentals-strong-directions-first/strong-directions-first/KernelSpectrum.lean`
+- `ProductModel.GET_IMBALANCE`: The imbalance of the two weights. `connection-to-how-training-works/edge-of-stability/ProductModel.lean`
+- `ProductModel.GET_MISS`: The miss of the product model on the input 1. `connection-to-how-training-works/edge-of-stability/ProductModel.lean`
+- `ProductModel.GET_STRENGTH`: The strength: the squared length of the gradient of the output. `connection-to-how-training-works/edge-of-stability/ProductModel.lean`
+- `ProductModel.TAKE_STEP_ON_INNER`: One step of gradient descent on the inner weight. `connection-to-how-training-works/edge-of-stability/ProductModel.lean`
+- `ProductModel.TAKE_STEP_ON_OUTER`: One step of gradient descent on the outer weight. `connection-to-how-training-works/edge-of-stability/ProductModel.lean`
 - `Profile`: One period of a wave: a function on the circle of circumference ... `the-squiggly-line-theorem/the-sine/RandomPhase.lean`
 - `RandomFunction`: A model `Inputs → ℝ` whose parameters are drawn at random. `the-squiggly-line-theorem/the-blind-loss/RandomFunction.lean`
 - `RandomFunction.compress`: A random model, squeezed sideways by the factor `squeeze_factor`. `the-squiggly-line-theorem/any-function/Compression.lean`
@@ -351,6 +369,7 @@ its doc comment says first, and the file (under `book/`).
 - `SHIFT_ONE_LABEL`: The labels with one of them shifted: the label of `wrong_point` gets ... `connection-to-double-descent/double-descent/LabelNoiseScores.lean`
 - `SHIFT_TOKENS`: Move every token `shift` places along: the token that was at ... `connection-to-transformers/positions-that-carry-over/LongContextBounds.lean`
 - `Shuffle`: A reordering of the hidden units: each unit is sent to another, and ... `connection-to-regularisation-losses-and-games/symmetry/Symmetry.lean`
+- `ShuffledUnits.GET_NETWORK_OUTPUT`: The output of a network with one hidden layer: one term per hidden ... `connection-to-the-shape-of-a-network/mode-connectivity/ShuffledUnits.lean`
 - `Signal`: A signal: one number for each position. `fundamentals-convolution/convolution/Convolution.lean`
 - `SinePhase`: The phase of a random-phase sine: a point on the circle. `the-squiggly-line-theorem/the-sine/RandomPhase.lean`
 - `SlopeLimit`: The steepest a model is allowed to be: a number that is not negative. `the-squiggly-line-theorem/slope/Sandwich.lean`
@@ -358,6 +377,8 @@ its doc comment says first, and the file (under `book/`).
 - `SQUEEZE_ALONG_THE_ROWS`: How much harder a disc is pressed along the rows than along the ... `connection-to-exotic-hardware-light-and-rubber/packed-discs/PackedDiscs.lean`
 - `SQUIGGLY_LINE_CONJECTURE_HOLDS`: The squiggly line conjecture: more parameters, smaller expected ... `the-squiggly-line-theorem/two-distances/Conjecture.lean`
 - `STARTS_CLOSER`: A bigger model has a strictly smaller expected cost at initialisation. `the-squiggly-line-theorem/two-distances/Conjecture.lean`
+- `StoppingTime.GET_SHARE_LEFT`: The share of the error along a direction that is left after ... `fundamentals-strong-directions-first/spectral-bias/StoppingTime.lean`
+- `StoppingTime.GET_TEST_ERROR_WITH_THREE_CLOCKS`: The error at new inputs with three directions of squared amount one ... `fundamentals-strong-directions-first/spectral-bias/StoppingTime.lean`
 - `SurfaceInput`: A point of the plane: the pair of inputs `(across, up)`. `connection-to-egg-cartons/the-egg-carton/EggCarton.lean`
 - `TAKE_ADAM_STEP`: One coordinate of an Adam step with no memory of earlier steps: the ... `fundamentals-adam-adamw-and-clipping/adam-and-clipping/StepRules.lean`
 - `TAKE_ADAM_STEP_WITH_L2`: Adam with the decay inside the loss: the pull `decay * weight` toward ... `fundamentals-adam-adamw-and-clipping/adam-and-clipping/AdamW.lean`
@@ -786,7 +807,33 @@ write the name.
 - `swish_is_at_most_its_input_in_size`: The swish is no larger in size than its input: `|swish input| <= |input|`.
 - `swiglu_unit_changes_by_at_most_its_slope_in_each_factor`: A SwiGLU unit on a box. (ch 54)
 
+### connection-to-generalisation-and-robustness/dimpled-manifold
+
+#### [DimpleTraining.lean](../../book/connection-to-generalisation-and-robustness/dimpled-manifold/DimpleTraining.lean): The dimpled manifold: what training does to the slope across the sheet, and
+
+- `DimpleTraining.the_slope_of_the_loss_in_the_dimple_slope_is_zero_on_real_data`: The slope of the loss in the dimple slope is zero on real data.
+- `DimpleTraining.weight_decay_shrinks_the_dimple_slope_by_a_fixed_factor_each_step`: Weight decay shrinks the dimple slope by a fixed factor each step.
+- `DimpleTraining.gradient_descent_on_real_data_leaves_the_dimple_slope_where_it_started`: Gradient descent on real data leaves the dimple slope where it started.
+- `DimpleTraining.weight_decay_lengthens_the_adversarial_step_by_the_inverse_factor`: Weight decay lengthens the adversarial step by the inverse factor. (ch 47)
+- `DimpleTraining.noise_off_the_manifold_charges_the_dimple_slope_squared`: Noise off the manifold charges the dimple slope squared.
+- `DimpleTraining.with_noise_off_the_manifold_the_best_dimple_slope_is_zero`: With noise off the manifold the best dimple slope is zero.
+- `DimpleTraining.the_worst_step_off_the_manifold_adds_the_slope_times_the_budget`: The worst step off the manifold adds the slope times the budget.
+- `DimpleTraining.the_dimple_slope_of_two_layers_is_the_outer_weight_times_the_inner_weight_across`: The dimple slope of two layers is the outer weight times the inner weight across.
+- `DimpleTraining.the_slope_of_the_loss_in_the_inner_weight_across_is_zero_on_real_data`: The slope of the loss in the inner weight across is zero on real data.
+- `DimpleTraining.the_dimple_slope_of_two_layers_grows_with_the_outer_weight`: The dimple slope of two layers grows with the outer weight.
+- `DimpleTraining.on_a_curved_sheet_the_loss_does_not_see_the_slope_across`: On a curved sheet the loss does not see the slope across.
+- `DimpleTraining.on_a_curved_sheet_any_label_is_one_step_off_the_sheet`: On a curved sheet any label is one step off the sheet.
+- `DimpleTraining.a_sphere_is_a_curved_sheet`: A sphere is a curved sheet.
+
 ### connection-to-generalisation-and-robustness/fitting-the-noise-without-paying
+
+#### [JunkFeatures.lean](../../book/connection-to-generalisation-and-robustness/fitting-the-noise-without-paying/JunkFeatures.lean): Benign overfitting: junk features that are uneven, where the noise lies, and
+
+- `JunkFeatures.a_kernel_with_a_floor_shrinks_what_it_solves_for`: A kernel with a floor shrinks what it solves for.
+- `JunkFeatures.the_damage_of_fitted_noise_is_at_most_overlap_times_noise_over_the_floor`: The damage of fitted noise is at most overlap times noise over the floor.
+- `JunkFeatures.the_mean_square_along_a_direction_is_the_variance_times_the_squared_length`: The mean square along a direction is the variance times the squared length.
+- `JunkFeatures.noise_puts_an_equal_share_in_every_direction`: Noise puts an equal share in every direction.
+- `JunkFeatures.the_junk_overlap_over_the_junk_strength_falls_as_one_over_the_junk_count`: The junk overlap over the junk strength falls as one over the junk count.
 
 #### [Pruning.lean](../../book/connection-to-generalisation-and-robustness/fitting-the-noise-without-paying/Pruning.lean): Lottery tickets: what pruning costs.
 
@@ -795,6 +842,28 @@ write the name.
 - `winning_ticket`: A winning ticket. (ch 46)
 - `HAS_TIGHT_FEATURES.whole_model_has_tight_features`: With orthogonal features on both sides, the whole model has orthogonal features too, and the ...
 - `pruning_moves_the_fit_farther`: Pruning moves the fit farther. (ch 46)
+
+### connection-to-generalisation-and-robustness/lottery-ticket
+
+#### [LotteryTicket.lean](../../book/connection-to-generalisation-and-robustness/lottery-ticket/LotteryTicket.lean): Lottery tickets: which weights can be deleted, and what a ticket is.
+
+- `LotteryTicket.deleting_weights_costs_half_the_strength_times_the_weight_squared`: Deleting weights costs half the strength times the weight squared.
+- `LotteryTicket.deleting_one_weight_costs_half_its_strength_times_its_square`: Deleting one weight costs half its strength times its square.
+- `LotteryTicket.a_ticket_is_free_exactly_when_each_deleted_weight_is_zero_or_has_no_strength`: A ticket is free exactly when each deleted weight is zero or has no strength.
+- `LotteryTicket.with_equal_strengths_the_smaller_weight_is_the_cheaper_one_to_delete`: With equal strengths the smaller weight is the cheaper one to delete.
+- `LotteryTicket.with_unequal_strengths_the_smaller_weight_can_be_the_dearer_one_to_delete`: With unequal strengths the smaller weight can be the dearer one to delete.
+- `LotteryTicket.swapping_a_deleted_weight_for_one_that_costs_less_lowers_the_cost`: Swapping a deleted weight for one that costs less lowers the cost.
+- `LotteryTicket.retraining_a_ticket_wins_nothing_back_when_the_features_are_orthogonal`: Retraining a ticket wins nothing back when the features are orthogonal.
+- `LotteryTicket.each_weight_closes_its_gap_on_its_own_clock`: Each weight closes its gap on its own clock.
+- `LotteryTicket.a_weight_started_at_zero_is_its_best_value_times_the_share_trained`: A weight started at zero is its best value times the share trained.
+- `LotteryTicket.two_starts_of_a_ticket_end_a_shrinking_distance_apart`: Two starts of a ticket end a shrinking distance apart.
+- `LotteryTicket.a_ticket_trained_alone_takes_the_path_it_took_inside_the_whole_model`: A ticket trained alone takes the path it took inside the whole model.
+- `LotteryTicket.deleting_one_of_two_weights_that_share_a_job_costs_an_eighth_of_one_plus_the_difference_cost`: Deleting one of two weights that share a job costs an eighth of one plus the difference cost ...
+- `LotteryTicket.retraining_the_other_weight_wins_back_all_but_the_difference_cost`: Retraining the other weight wins back all but the difference cost.
+- `LotteryTicket.the_feature_of_the_outer_weight_is_the_inner_weight_times_the_input`: The feature of the outer weight is the inner weight times the input.
+- `LotteryTicket.deleting_the_inner_weight_leaves_the_outer_weight_no_feature`: Deleting the inner weight leaves the outer weight no feature.
+- `LotteryTicket.rescaling_a_unit_changes_no_output`: Rescaling a unit changes no output.
+- `LotteryTicket.rescaling_a_unit_makes_its_inner_weight_as_small_as_you_like`: Rescaling a unit makes its inner weight as small as you like.
 
 ### connection-to-generalisation-and-robustness/pruning-and-forgetting
 
@@ -805,6 +874,16 @@ write the name.
 - `separate_features_forget_nothing`: Separate features, nothing forgotten. (ch 46)
 - `forgetting_is_at_most_predict_size_times_distance`: Moving the weights changes the old errors by at most `‖predict‖` times the distance moved. (ch 46)
 - `forgetting_is_at_most_predict_size_times_travel`: A ceiling on forgetting. (ch 46)
+
+#### [ForgettingRemedies.lean](../../book/connection-to-generalisation-and-robustness/pruning-and-forgetting/ForgettingRemedies.lean): Catastrophic forgetting: the three remedies, and what more parameters do.
+
+- `ForgettingRemedies.a_move_the_old_features_cannot_see_forgets_nothing`: A move the old features cannot see forgets nothing. (ch 46)
+- `ForgettingRemedies.a_replay_step_pulls_the_old_errors_back`: A replay step pulls the old errors back. (ch 46)
+- `ForgettingRemedies.the_old_loss_is_its_lowest_value_plus_a_penalty_on_the_move`: The old loss is its lowest value plus a penalty on the move. (ch 46)
+- `ForgettingRemedies.the_slope_of_the_penalty_is_the_slope_of_the_old_loss`: The slope of the penalty is the slope of the old loss. (ch 46)
+- `ForgettingRemedies.fitting_one_new_input_changes_an_old_output_by_the_similarity_ratio`: Fitting one new input changes an old output by the similarity ratio. (ch 46)
+- `ForgettingRemedies.no_move_that_fits_the_new_input_is_shorter`: No move that fits the new input is shorter. (ch 46)
+- `ForgettingRemedies.inputs_at_right_angles_forget_nothing`: Inputs at right angles forget nothing. (ch 46)
 
 ### connection-to-generalisation-and-robustness/stubborn-and-steadfast
 
@@ -842,6 +921,36 @@ write the name.
 - `length_of_dimple_step_equals_error_over_slope`: The length of the adversarial step is the error divided by the slope. (ch 47)
 - `dimpled_model_slope_is_at_most_profile_slope_plus_dimple_slope`: A dimpled function is `(profile_slope_limit + dimple_slope)`-Lipschitz when `profile` is ... (ch 47)
 - `nearest_distance_of_dimpled_model_is_between_two_bounds`: The adversarial distance is the error over the slope. (ch 47)
+
+### connection-to-heat-and-smoothing/a-denoiser-that-runs-heat-backwards
+
+#### [HeatBackwards.lean](../../book/connection-to-heat-and-smoothing/a-denoiser-that-runs-heat-backwards/HeatBackwards.lean): A denoiser that runs heat backwards.
+
+- `heat_after_a_squeeze_is_a_squeeze_after_heat_for_the_squeeze_squared_times_as_long`: Squeeze, then heat.
+- `heat_turns_the_wave_grown_by_exp_frequency_squared_time_back_into_the_wave`: Heat backwards on one wave.
+- `two_curves_within_one_after_heat_can_be_any_distance_apart_before_it`: Nothing with a slope limit undoes heat.
+- `noise_on_the_points_fades_every_wave_measured_on_them`: Noise on the points is heat on what you measure.
+- `bell_sum_is_greater_than_zero`: The bell sum is greater than zero.
+- `one_bell_has_the_slope_of_the_bell_times_the_offset_over_noise_squared`: The slope of one bell: the bell times the offset of its centre from the input, over the noise ...
+- `ideal_denoiser_on_the_line_is_a_ratio_of_two_sums`: On the line the ideal denoiser is a ratio of two sums: the examples summed with their bells, over ...
+- `log_of_the_bell_sum_has_the_slope_of_the_pull_of_the_ideal_denoiser_over_noise_squared`: Tweedie's formula, as a slope.
+- `ideal_denoiser_is_the_input_plus_noise_squared_times_the_slope_of_the_log_density`: Tweedie's formula.
+- `ideal_denoiser_has_the_slope_of_the_spread_over_noise_squared`: The slope of the ideal denoiser is the spread over the noise squared.
+- `error_no_denoiser_removes_is_noise_squared_times_the_slope_of_the_ideal_denoiser`: The error that no denoiser removes is the noise squared times the slope of the ideal denoiser.
+- `ideal_denoiser_on_the_line_keeps_the_order_of_its_inputs`: The ideal denoiser keeps the order of its inputs.
+- `ideal_denoiser_slope_is_at_most_half_the_width_over_the_noise_squared`: A ceiling on the slope.
+- `two_examples_reach_that_slope_at_the_point_half_way`: Two examples reach the ceiling.
+- `ideal_denoiser_of_two_examples_is_a_tanh`: Two examples: the ideal denoiser is a tanh.
+- `lowering_the_noise_squeezes_the_denoiser_of_two_examples_by_the_factor_squared`: Lowering the noise squeezes the denoiser.
+- `lowering_the_noise_divides_the_smallest_move_of_the_denoiser_of_two_examples`: Lowering the noise divides the smallest move.
+- `tanh_is_one_minus_two_over_exp_of_twice_plus_one`: The tanh written with one exponential: `1 - 2 / (exp(2 * input) + 1)`.
+- `tanh_of_a_larger_input_is_larger`: The tanh rises strictly: a larger input gives a larger value.
+- `least_error_of_two_examples_is_half_gap_squared_minus_the_output_squared`: The least error of two examples.
+- `less_noise_means_a_lower_least_error_for_two_examples_away_from_the_point_half_way`: The error is not flat in the noise.
+- `scaling_the_examples_the_input_and_the_noise_scales_the_ideal_denoiser`: Only the ratio of the gaps to the noise counts.
+- `ideal_denoiser_at_low_noise_returns_the_nearest_example`: At low noise the ideal denoiser copies the data set.
+- `a_model_with_a_slope_limit_misses_a_steeper_target_by_half_the_shortfall`: A model with a slope limit misses a steeper target.
+- `a_model_with_a_slope_limit_misses_the_ideal_denoiser_of_two_examples`: The slope tax of denoising.
 
 ### connection-to-heat-and-smoothing/heat
 
@@ -956,6 +1065,32 @@ write the name.
 - `noise_charge_of_a_line_is_slope_squared_times_spread_squared`: The charge of noise on a line is `slope² * noise_spread²`.
 - `input_noise_on_a_line_costs_slope_squared_times_spread_squared`: For a line, noise on the input is exactly the library's charge on slope. (ch 53)
 - `two_waves_of_the_example_have_a_best_time_in_the_middle`: The page's example has a best time in the middle.
+
+### connection-to-how-training-works/edge-of-stability
+
+#### [ProductModel.lean](../../book/connection-to-how-training-works/edge-of-stability/ProductModel.lean): The edge of stability in the smallest model whose kernel moves.
+
+- `ProductModel.the_miss_after_a_step_is_the_linear_step_minus_a_second_order_term`: The miss after a step is the linear step minus a second-order term.
+- `ProductModel.the_strength_after_a_step`: The strength after a step.
+- `ProductModel.the_strength_grows_while_the_output_is_short_of_the_label`: The strength grows while the output is short of the label.
+- `ProductModel.the_imbalance_after_a_step_is_scaled_by_one_minus_the_squared_step`: The imbalance after a step is scaled by one minus the squared step.
+- `ProductModel.a_swinging_miss_shrinks_the_imbalance`: A swinging miss shrinks the imbalance.
+- `ProductModel.at_a_fit_the_strength_squared_is_the_imbalance_squared_plus_four_label_squared`: At a fit the strength squared is the imbalance squared plus four times the label squared.
+- `ProductModel.the_flattest_fit_is_the_balanced_one`: The flattest fit is the balanced one.
+- `ProductModel.with_a_label_of_zero_the_strength_changes_by_the_step_times_the_miss_squared`: With a label of zero the strength changes by the step times the miss squared.
+- `ProductModel.with_a_label_of_zero_the_strength_falls_while_the_rate_is_below_four`: With a label of zero the strength falls while the rate is below four.
+
+### connection-to-regularisation-losses-and-games/flat-minima
+
+#### [LayerRescaling.lean](../../book/connection-to-regularisation-losses-and-games/flat-minima/LayerRescaling.lean): Flat minima when one layer is scaled up and the next is scaled down.
+
+- `LayerRescaling.a_relu_passes_a_positive_scale_through`: A ReLU passes a positive scale through.
+- `LayerRescaling.scaling_one_layer_up_and_the_next_down_keeps_the_output`: Scaling one layer up and the next down keeps the output.
+- `LayerRescaling.the_strength_after_scaling_the_layers`: The strength after scaling the layers.
+- `LayerRescaling.a_fit_can_be_made_as_sharp_as_you_like`: A fit can be made as sharp as you like.
+- `LayerRescaling.no_scaling_of_the_layers_is_flatter_than_twice_the_output`: No scaling of the layers is flatter than twice the output.
+- `LayerRescaling.the_mean_cost_of_a_shift_of_the_weight_is_half_the_strength_times_the_shift_squared`: The mean cost of a shift of the weight is half the strength times the shift squared.
+- `LayerRescaling.the_cost_of_a_relative_shift_does_not_change_under_rescaling`: The cost of a relative shift does not change under rescaling.
 
 ### connection-to-regularisation-losses-and-games/symmetry
 
@@ -1092,6 +1227,18 @@ write the name.
 - `too_few_weights_cannot_fit_something`: Too few weights: something cannot be fitted. (ch 35)
 - `memorising_needs_two_to_the_inputs_settings`: Memorising `input_count` answers takes `2 ^ input_count` settings.
 - `memorising_needs_one_bit_per_stored_bit`: One bit for each stored bit. (ch 35)
+
+### connection-to-the-shape-of-a-network/mode-connectivity
+
+#### [ShuffledUnits.lean](../../book/connection-to-the-shape-of-a-network/mode-connectivity/ShuffledUnits.lean): Mode connectivity: shuffled hidden units, the hill between two wide fits, and a
+
+- `ShuffledUnits.shuffling_the_hidden_units_keeps_the_function`: Shuffling the hidden units keeps the function.
+- `ShuffledUnits.the_hill_between_two_wide_fits_is_an_inner_product`: The hill between two wide fits is an inner product.
+- `ShuffledUnits.halfway_to_a_shuffled_copy_the_output_falls_by_a_quarter_of_the_squared_distance`: Halfway to a shuffled copy, the output falls by a quarter of the squared distance.
+- `ShuffledUnits.lining_the_units_up_gives_back_the_same_weights`: Lining the units up gives back the same weights.
+- `ShuffledUnits.turning_both_layers_keeps_the_output`: Turning both layers keeps the output.
+- `ShuffledUnits.a_half_turn_is_the_mirror_image`: A half turn is the mirror image.
+- `ShuffledUnits.with_one_hidden_unit_every_path_to_the_mirror_image_loses_the_target`: With one hidden unit every path to the mirror image loses the target.
 
 ### connection-to-the-shape-of-a-network/network-slope
 
@@ -1800,6 +1947,15 @@ write the name.
 - `flipping_error_at_the_momentum_edge_keeps_its_size`: At that edge the flipping error never dies and never grows. (ch 20)
 - `average_of_steps_is_a_step_on_the_average`: An average of steps is a step on the average. (ch 20)
 - `step_on_a_random_example_is_the_full_step_on_average`: A step on a random example is the full step on average. (ch 20)
+
+#### [StoppingTime.lean](../../book/fundamentals-strong-directions-first/spectral-bias/StoppingTime.lean): Spectral bias: when to stop, how long a weak direction takes, and a test
+
+- `StoppingTime.the_share_left_is_between_a_line_and_an_exponential`: The share left is between a line and an exponential.
+- `StoppingTime.the_share_left_is_nonnegative`: The share left is never negative, for a rate of at most one.
+- `StoppingTime.stopping_early_keeps_the_signal_and_skips_the_noise`: Stopping early keeps the signal and skips the noise.
+- `StoppingTime.half_of_a_direction_takes_between_two_clock_readings`: Half of a direction takes between two clock readings.
+- `StoppingTime.while_the_strong_direction_is_learned_the_weak_one_has_hardly_moved`: While the strong direction is learned the weak one has hardly moved.
+- `StoppingTime.test_error_can_go_down_up_and_down_again_over_training_time`: Test error can go down, up and down again over training time.
 
 ### fundamentals-strong-directions-first/strong-directions-first
 

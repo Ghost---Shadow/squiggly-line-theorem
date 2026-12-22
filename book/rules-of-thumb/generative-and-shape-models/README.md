@@ -35,9 +35,13 @@
   - **Practice:** memorisation in diffusion models.
   - **Model:** the ideal denoiser is a weighted average of the training examples, and at low
     noise it returns copies (**proved**, given Bayes' rule). A model that reached its target
-    would only blend what it saw. Why real models do not is open.
+    would only blend what it saw. To reach it between two training points a model needs the
+    slope `(half_gap / noise)²`, and a model with a lower slope limit misses it by half the
+    shortfall (**proved**). One small network stayed far under that slope, and 40% of its
+    samples were within 0.05 of a training point where all of the ideal denoiser's were
+    (**measured**, one seed). A small data set closes the gap (**recollected**).
   - **Verdict:** agrees.
-  - **Read:** [37. Ensembles and the ideal denoiser](../../connection-to-ensembles-and-diffusion/ensembles-and-the-denoiser/README.md), [15. Averages](../../a-map/averages/README.md), [averages](../../connection-to-ensembles-and-diffusion/averaging/README.md)
+  - **Read:** [37. Ensembles and the ideal denoiser](../../connection-to-ensembles-and-diffusion/ensembles-and-the-denoiser/README.md), [15. Averages](../../a-map/averages/README.md), [averages](../../connection-to-ensembles-and-diffusion/averaging/README.md), [a denoiser that runs heat backwards](../../connection-to-heat-and-smoothing/a-denoiser-that-runs-heat-backwards/README.md)
 - [ ] **G4. Use guidance knowing it is the one step that leaves the examples' span.**
   - **Practice:** classifier-free guidance with a scale above one.
   - **Model:** every averaging step stays among its inputs. Guidance extrapolates, so it can
@@ -57,4 +61,34 @@
     **Proved.**
   - **Verdict:** limits.
   - **Read:** [39. Hard choices and temperature](../../connection-to-similarity-and-counting/hard-choices-and-temperature/README.md)
+- [ ] **G7. Compare a denoising loss with its floor, one noise level at a time.**
+  - **Practice:** the loss of a diffusion model is reported as one number, and it stops falling early.
+  - **Model:** at each noise level the least possible error is the average spread of the
+    training points around the ideal output, which is the noise squared times the average
+    slope of the ideal denoiser (**proved** on the line). For two points it is 0.45 at a
+    noise of one half gap and 0.94 at four half gaps, and a trained network sat on it
+    (**measured**, one seed). At low noise the floor is near zero and so is the charge for
+    a wrong shape: a network with a slope of 3.8 where the ideal slope is 100 paid 0.0002
+    (**measured**). So a low loss at low noise does not show that the shape is right.
+  - **Verdict:** adds a rule.
+  - **Read:** [a denoiser that runs heat backwards](../../connection-to-heat-and-smoothing/a-denoiser-that-runs-heat-backwards/README.md)
+- [ ] **G8. Set the noise levels against the gaps in the data, and rescale both together.**
+  - **Practice:** noise schedules are tuned for each data set and each resolution.
+  - **Model:** scaling the training points, the input and the noise level by one number
+    scales the ideal denoiser by that number, so only the gap over the noise counts. For
+    two training points, lowering the noise by a factor squeezes the denoiser by the factor
+    squared, and the smallest change of the input that changes its answer is divided by
+    the same number. **Proved.**
+  - **Verdict:** agrees, with the factor.
+  - **Read:** [a denoiser that runs heat backwards](../../connection-to-heat-and-smoothing/a-denoiser-that-runs-heat-backwards/README.md)
+- [ ] **G9. Do not sharpen a blurred signal without a limit on its detail.**
+  - **Practice:** deconvolution is regularised (Wiener filter, Tikhonov), and a restored image is not treated as a measurement.
+  - **Model:** heat fades a wave of frequency `k` by `exp(−k² × time)`, so undoing it
+    multiplies an error at that frequency by `exp(k² × time)`: an error of 0.001 at the
+    frequency 10 becomes 22 after undoing a heat time of 0.1. Two curves within any
+    tolerance after heat can be any distance apart before it. **Proved.** Detail that a
+    model adds to a blurred input is an average over its training set (**proved** for the
+    ideal denoiser), so it comes from the training data and not from the input.
+  - **Verdict:** agrees.
+  - **Read:** [a denoiser that runs heat backwards](../../connection-to-heat-and-smoothing/a-denoiser-that-runs-heat-backwards/README.md), [smoothing](../../connection-to-heat-and-smoothing/heat/README.md)
 
