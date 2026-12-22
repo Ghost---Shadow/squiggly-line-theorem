@@ -56,6 +56,12 @@ The last line of every page of the reading order (`book/README.md`) is made by
 page, or changing the order or a title, run it and commit the pages it rewrites. Early access pages
 get no line in the Markdown; the site build adds one that also walks them.
 
+## The index of the notes
+
+`book/notes/README.md` lists the pages of the book and is generated. After adding, moving or renaming a
+page, run `python book/tools/list_notes.py index --write` and commit the index with the page; `index --check`
+runs in CI ("Text matches Lean").
+
 ## The rules of thumb
 
 `book/rules-of-thumb/the-checklist/README.md` is a checklist of best practices for a training run: what
