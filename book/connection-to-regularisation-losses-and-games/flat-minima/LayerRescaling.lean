@@ -42,9 +42,16 @@ The plain English of the proofs.
   A flat place is one where an error in the weights is cheap.
 * If the shift is a fixed share of the weight, the cost does not change when
   the weight is multiplied by `c` and the strength divided by `c²`
-  (`the_cost_of_a_relative_shift_does_not_change_under_rescaling`). So
-  sharpness times the squared size of the weights is a flatness that
-  rescaling cannot fake.
+  (`the_cost_of_a_relative_shift_does_not_change_under_rescaling`). So for
+  one weight, sharpness times the square of that weight is a flatness that
+  rescaling cannot fake. For two layers the sharpness of the whole fit times
+  the squared size of all the weights is not such a number: scaling one layer
+  up and the next down changes it (measured on the page). What is kept there
+  is the cost of shifting each layer by a share of itself
+  (`the_cost_of_shifting_each_layer_by_a_share_of_itself_does_not_change_under_scaling_the_layers`).
+* At a fit the sharpness, the largest curvature of the loss, is
+  `outer² + inner²`
+  (`the_sharpness_of_a_fit_of_two_weights_in_a_row_is_the_sum_of_their_squares`).
 
 Definitions: `APPLY_RELU`, `GET_HIDDEN_UNIT_OUTPUT`, `GET_LOSS_ALONG_A_DIRECTION`.
 -/
@@ -193,6 +200,84 @@ theorem the_cost_of_a_relative_shift_does_not_change_under_rescaling
     rescaled_cost = cost := by
   unfold_named_pieces
   field_simp
+
+/-! ### A flatness that no scaling of the layers changes
+
+In plain English. A model with two weights in a row has the output
+`outer * inner`. Shift each weight by a share of itself: `outer` to
+`outer * (1 + outer_share)` and `inner` to `inner * (1 + inner_share)`. The
+output becomes `outer * inner * (1 + outer_share) * (1 + inner_share)`, so the
+cost of the two shifts depends on the weights only through the output. Scaling
+one layer up and the next down keeps the output, so it keeps that cost. For a
+model at a fit the cost is half of
+`target² * (outer_share + inner_share + outer_share * inner_share)²`. -/
+
+/-- **The cost of shifting each layer by a share of itself does not change when
+one layer is scaled up and the next down.** At a fit it is half of the target
+squared times the square of the two shares added, with their product. -/
+theorem the_cost_of_shifting_each_layer_by_a_share_of_itself_does_not_change_under_scaling_the_layers
+    {scale : ℝ}
+    (scale_ne_zero : scale ≠ 0)
+    (outer inner target outer_share inner_share : ℝ) :
+    let get_cost := fun (an_outer an_inner : ℝ) =>
+      (an_outer * (1 + outer_share) * (an_inner * (1 + inner_share)) - target) ^ 2 / 2
+    get_cost (outer / scale) (scale * inner) = get_cost outer inner
+      ∧ (outer * inner = target →
+          get_cost outer inner
+            = target ^ 2
+                * (outer_share + inner_share + outer_share * inner_share) ^ 2 / 2) := by
+  intro get_cost
+  constructor
+  · simp only [get_cost]
+    have the_output_is_kept :
+        outer / scale * (1 + outer_share) * (scale * inner * (1 + inner_share))
+          = outer * (1 + outer_share) * (inner * (1 + inner_share)) := by
+      field_simp
+    rw [the_output_is_kept]
+  · intro the_model_fits
+    simp only [get_cost]
+    rw [← the_model_fits]
+    ring
+
+/-! ### The sharpness of a fit of two weights in a row
+
+In plain English. At a fit, `outer * inner = target`. Shift the weights by
+`outer_shift` and `inner_shift`. The output moves by
+`inner * outer_shift + outer * inner_shift`, plus the product of the two shifts,
+and the cost is half the square of that. For small shifts the product of the
+shifts does not count, and the square of the rest is at most
+`(outer² + inner²)` times the squared length of the shift (the Cauchy-Schwarz
+inequality, here an identity with a square left over). A shift along
+`(inner, outer)` reaches it. So the sharpness of the fit, the largest curvature
+of the loss (the largest eigenvalue of its Hessian), is `outer² + inner²`. -/
+
+/-- **The sharpness of a fit of two weights in a row is the sum of their
+squares.** The first part is the cost of any shift. The second bounds its
+second-order part. The third says a shift along `(inner, outer)` reaches the
+bound. -/
+theorem the_sharpness_of_a_fit_of_two_weights_in_a_row_is_the_sum_of_their_squares
+    (outer inner target : ℝ)
+    (the_model_fits : outer * inner = target)
+    (outer_shift inner_shift size : ℝ) :
+    let get_cost := fun (an_outer an_inner : ℝ) => (an_outer * an_inner - target) ^ 2 / 2
+    let get_output_change := fun (an_outer_shift an_inner_shift : ℝ) =>
+      inner * an_outer_shift + outer * an_inner_shift
+    let sharpness := outer ^ 2 + inner ^ 2
+    get_cost (outer + outer_shift) (inner + inner_shift)
+        = (get_output_change outer_shift inner_shift + outer_shift * inner_shift) ^ 2 / 2
+      ∧ get_output_change outer_shift inner_shift ^ 2
+          ≤ sharpness * (outer_shift ^ 2 + inner_shift ^ 2)
+      ∧ get_output_change (size * inner) (size * outer) ^ 2
+          = sharpness * ((size * inner) ^ 2 + (size * outer) ^ 2) := by
+  intro get_cost get_output_change sharpness
+  refine ⟨?_, ?_, ?_⟩
+  · simp only [get_cost, get_output_change]
+    rw [← the_model_fits]
+    ring
+  · simp only [get_output_change, sharpness]
+    nlinarith [sq_nonneg (outer * outer_shift - inner * inner_shift)]
+  · simp only [get_output_change, sharpness]
+    ring
 
 end LayerRescaling
 

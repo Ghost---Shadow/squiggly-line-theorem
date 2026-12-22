@@ -1,7 +1,7 @@
 # The edge of stability
 
-**Proofs:** [`ProductModel.lean`](ProductModel.lean), [`EdgeOfStability.lean`](../../fundamentals-classification/cross-entropy/EdgeOfStability.lean), [`Optimisers.lean`](../../fundamentals-strong-directions-first/spectral-bias/Optimisers.lean).
-**Experiments:** [`edge_of_stability.ipynb`](edge_of_stability.ipynb), with the predictions written before the run in [`PREDICTIONS-edge-of-stability.md`](PREDICTIONS-edge-of-stability.md).
+**Proofs:** [`ProductModel.lean`](ProductModel.lean), [`LayerRescaling.lean`](../../connection-to-regularisation-losses-and-games/flat-minima/LayerRescaling.lean), [`EdgeOfStability.lean`](../../fundamentals-classification/cross-entropy/EdgeOfStability.lean), [`Optimisers.lean`](../../fundamentals-strong-directions-first/spectral-bias/Optimisers.lean).
+**Experiments:** [`edge_of_stability.ipynb`](edge_of_stability.ipynb), with the predictions written before each run in [`PREDICTIONS-edge-of-stability.md`](PREDICTIONS-edge-of-stability.md), [`PREDICTIONS-edge-of-stability-followup.md`](PREDICTIONS-edge-of-stability-followup.md) and [`PREDICTIONS-edge-of-stability-followup-2.md`](PREDICTIONS-edge-of-stability-followup-2.md).
 **In the repository:** the chapter [The largest step](../the-largest-step/README.md) has the edge for a model that is linear in its weights; this page is about what that model cannot say.
 
 > Train a network with plain gradient descent and watch how sharp the loss is in its
@@ -21,12 +21,15 @@
 > `2 / learning rate` when the learning rate was larger (one seed). Two predictions
 > **failed**: the start at 1.5 times the edge landed far under it, at 0.22 times, not
 > between 0.5 and 1; and with momentum 0.9 the sharpness did not rest at the moved edge.
+> A later prediction about which fits hold failed too, because some runs diverged.
+> With momentum, three more theorems are proved for one direction of the linear model.
 
 **How to read this page.** Section 1 is the idea in one picture. Section 2 fixes the
 notation, with the standard names beside the book's words, and the model as pseudocode.
-Section 3 is an example you can do by hand. Sections 4 to 8 are five theorems, the one with
+Section 3 is an example you can do by hand. Sections 4 to 8 are the theorems, the one with
 the most other theorems under it first: coming back from past the edge, the catapult, the
-climb, the miss after one step, and the edge of the linear model. Section 9 is what
+climb, the miss after one step, the edge of the linear model, with momentum three more
+(Theorems 6 to 8), and the sharpness of a fit (Theorem 9). Section 9 is what
 happens when no fit is flat enough, Section 10 is what a network does, and Section 11 is
 what to do with it.
 
@@ -54,11 +57,20 @@ over long stretches though not at every step.
 Take a model with two weights whose output is their product, `outer × inner`, and one
 label. Many pairs of weights fit the label: all of `outer × inner = label`. They are the
 same function with different weights, and they are not equally sharp. The sharpness at a
-fit is `outer² + inner²`. It is smallest where the two weights have the same size, and it
-grows without limit along the curve as the weights become unbalanced.
+fit is `outer² + inner²` (**proved**, Theorem 9). It
+is smallest where the two weights have the same size (**proved**, Theorem 1), and it
+grows without limit along the curve as the weights become unbalanced (**proved**,
+`a_fit_can_be_made_as_sharp_as_you_like` in
+[`LayerRescaling.lean`](../../connection-to-regularisation-losses-and-games/flat-minima/LayerRescaling.lean)).
 
 Gradient descent with learning rate `lr` can only stay at a fit whose sharpness is under
-`2 / lr`. Start it near a sharper fit and the miss swings from side to side and grows.
+`2 / lr` (**proved** for the linear rule, Theorem 5; for the product model **measured**: of
+100 fits with strengths from 3 to 30, each started just next to the fit, the 40 under the
+edge of 10 stayed, to 1.4e-6 in strength. The prediction that all 60 over it would end with a
+strength more than 0.05 away **failed** as written: 30 of them, from a strength of 20.22,
+which is over `4 / lr`, ran off to infinity, so there is no end strength to compare. The 30
+that stayed finite moved by at least 0.20 and ended under 9.90; that split was looked at
+after the run). Start it near a sharper fit and the miss swings from side to side and grows.
 Each swing moves the weights a little towards balance, where the fits are flatter. When
 the fits nearby are flat enough the swinging dies down.
 
@@ -160,8 +172,10 @@ cancel and what is left is `(1 − lr² × miss²) × (outer² − inner²)`. Fo
 `(outer² + inner²)² = (outer² − inner²)² + 4 × (outer × inner)²`, and at a fit
 `outer × inner` is the label.
 
-**What it means.** Past the edge the miss swings and grows (Theorem 5 with the strength of
-the moment, by Theorem 4). A swinging miss shrinks the imbalance. A smaller imbalance
+**What it means.** Past the edge a small miss swings and grows (**argued** from Theorem 4,
+whose second-order term is small then, and Theorem 5; **measured** on 60 fits over the edge
+with a miss of 1e-6: the ratio of the new miss to the old is below −1 and within 4e-8 of
+`1 − lr × strength`). A swinging miss shrinks the imbalance. A smaller imbalance
 means the fits nearby are flatter. The thing that is wrong, a sharpness above the edge,
 causes the thing that mends it. In the literature this is called self-stabilisation, and
 for a general loss it comes from the third-order term ([@damian2023self],
@@ -176,6 +190,10 @@ product model. That the run then settles at a fit under the edge is **measured**
 ![The strength at a fit against the imbalance for the labels 0.5, 1, 2 and 4: measured points on four curves that are lowest at an imbalance of zero, with the lowest points 1, 2, 4 and 8 marked by stars.](strength-at-a-fit.png)
 
 ***Measured** by the section C5 of [`edge_of_stability.ipynb`](edge_of_stability.ipynb). Markers: `outer² + inner²` at points of the curve `outer × inner = label`, for four labels. Green: `√(imbalance² + 4 × label²)`, to 5e-16. Stars: the lowest point of each curve, `2 × |label|`, at the balanced fit. A fit can be as sharp as you like and never flatter than twice the label.*
+
+**Rests on 2 theorems of the repository:** `the_imbalance_after_a_step_is_scaled_by_one_minus_the_squared_step`, `at_a_fit_the_strength_squared_is_the_imbalance_squared_plus_four_label_squared`.
+
+> **Key takeaway.** The swinging that a sharp place causes is what carries the weights to a flatter one.
 
 **The product model comes back from past the edge.** `label = 1` and `lr = 0.2`, so
 the edge is 10. The start is 1% off a fit whose strength is 1.1, 1.2 and 1.5 times the
@@ -234,12 +252,18 @@ the strength after a step (Theorem 3), `4 × lr × miss × outer × inner`, is
 `2 / strength` the model trains as the linear one, between `2 / strength` and
 `4 / strength` the loss first rises and the run ends at a flatter place, and above
 `4 / strength` it diverges. The fall of the strength is **proved** here. That the runs
-between 2 and 4 converge and the run above 4 diverges is **measured**. The largest step
+between 2 and 4 converge and the runs above 4 diverge is **measured**: from a start output
+of 0.01, all 200 rates times strength from 2.05 to 3.95 ended with a miss under 7e-14 and a
+rate under 2, and all 200 from 4.2 to 8 passed a miss of 1e6. The largest step
 that survives is then twice what the linear model allows, for this model and this label.
 
 ![Two panels against the step on a log axis for four starts. Left: the loss of the three starts at 1.25, 1.5 and 1.75 times the edge rises by four to six orders of magnitude within about ten steps and then falls to zero; the loss of the start at 2.25 times the edge rises without limit. Right: the strength over the edge of the first three falls below the line at 1 and stays at 0.64, 0.12 and 0.13; the fourth rises above the line at 2.](catapult.png)
 
 ***Measured** by the sections C7 and P2 of [`edge_of_stability.ipynb`](edge_of_stability.ipynb): the product model with `label = 0`, `lr = 0.2`, started with an output of 0.01. Left: the loss. Right: `strength / edge`, with the lines `2 / lr` (black) and `4 / lr` (grey). The three starts between the lines have a loss that rises 40 000, 160 000 and 420 000 times and then falls to zero, and they end with a strength of 0.64, 0.12 and 0.13 times the edge (predicted: **held**). The start above `4 / lr` diverges: its miss passes 1e7 in 9 steps. Over 9 375 random draws with `lr × strength` under 4 the strength never rose.*
+
+**Rests on 1 theorem of the repository:** `with_a_label_of_zero_the_strength_changes_by_the_step_times_the_miss_squared`.
+
+> **Key takeaway.** With nothing to fit, a learning rate up to twice the edge only throws the model to a flatter place.
 
 ## 6. Theorem 3: the strength grows while the output is short of the label
 
@@ -269,13 +293,18 @@ The equality is `the_strength_after_a_step` (**proved**).
 the strength is the sum of their squares. So in this model fitting the label and getting
 sharper are the same motion. This is the climb, progressive sharpening, in its smallest
 form (**proved** for the product model; for a network it is **measured** in Section 10
-and otherwise **open**). From a small balanced start the strength rises to `2 × |label|`
-and no further, so whether the climb reaches the edge depends on the label and the
+and otherwise **open**). From a small balanced start, with `lr × label` at most one half,
+the strength rises to `2 × label` and no further (**measured**: 20 runs, never fell, never
+passed it by more than 4e-15; with `2 × lr × label = 1.5` it did pass it). So whether the climb reaches the edge depends on the label and the
 learning rate: Section 9.
 
 ![Two panels. Left: the strength against the step from a small balanced start rises in an S-shaped curve from near zero to the dashed line at 8 within about 150 steps. Right: the change of the strength in one step against miss times outer times inner for random draws; every blue point, where that product is positive, is above zero, and grey points, where it is negative, are on both sides.](sharpening-from-a-small-start.png)
 
 ***Measured** by the sections C8 and C6 of [`edge_of_stability.ipynb`](edge_of_stability.ipynb). Left: `outer = inner = 0.1`, `label = 4`, `lr = 0.01`. The strength never falls from one step to the next and ends at `2 × label = 8` (green, dashed), the flattest fit. Right: one step from random weights. Blue: draws where the miss and the output have the same sign; of 2 184 none lost strength. Grey: the other sign, where 6 294 of 7 816 lost strength.*
+
+**Rests on 1 theorem of the repository:** `the_strength_after_a_step`.
+
+> **Key takeaway.** While the output is still short of the label, fitting it and getting sharper are one motion.
 
 ## 7. Theorem 4: the miss after a step is the linear step minus a second-order term
 
@@ -309,6 +338,10 @@ what happens next: what happens next is the strength moving (Theorems 1 to 3).
 
 ***Measured** by the sections C1 and C2 of [`edge_of_stability.ipynb`](edge_of_stability.ipynb), 10 000 random draws. Blue: the measured value after one step against the formula of Theorem 4 (left) and of Theorem 3 (right), on the line of equality (green) to 9e-12 and 5e-12. Grey: against the rule of a model that is linear in its weights, which leaves out the second-order term. It is right near the origin, where the miss is small, and wrong by more than 0.001 for 9 044 of the draws.*
 
+**Rests on no other theorem of the repository**, only on Mathlib.
+
+> **Key takeaway.** Near a fit the product model steps like a linear model whose strength slowly moves.
+
 ## 8. Theorem 5: in a model that is linear in its weights the edge is at two
 
 **In plain words.** Each step multiplies the error along a direction of strength `λ` by
@@ -330,8 +363,29 @@ theorem stable_exactly_below_two_over_strength
 The three fates are `shrinks_below_edge`, `holds_at_edge` and `grows_past_edge`, on top
 of `size_of_error_along_a_direction_after_many_steps` (all **proved**, in
 [`EdgeOfStability.lean`](../../fundamentals-classification/cross-entropy/EdgeOfStability.lean)).
-With momentum `β` the edge moves to `2 × (1 + β) / λ`
-(`momentum_moves_the_edge_of_stability`, **proved**):
+A linear model's sharpness is the same at every value of its weights (**argued**: its
+Hessian does not contain the weights; **measured** at 100 weight vectors, to a relative change of exactly zero).
+
+**What it means.** This is the whole content of the chapter
+[The largest step](../the-largest-step/README.md), which also has schedules and steps on
+part of the data. In that model the strength never changes, so it explains the number
+and not the climb or the hovering.
+
+![The size of the error against the step on a log axis for three rates. At a rate of 1 it is zero after one step, at a rate of 2 it stays at 1, and at a rate of 2.1 it grows steadily to about 300 after 60 steps. Measured markers lie on the formula lines.](three-fates.png)
+
+***Measured** by the section C9 of [`edge_of_stability.ipynb`](edge_of_stability.ipynb): one direction of strength 10 in a model that is linear in its weights. Markers: gradient descent. Lines: `|1 − lr × strength|^t`, to 2e-14. Below the edge the error dies, on the edge it keeps its size, and past the edge it grows: to 304 times its start after 60 steps at a rate of 2.1.*
+
+**Rests on 1 theorem of the repository:** `factor_is_less_than_one_exactly_below_two`.
+
+> **Key takeaway.** Without momentum the edge is at a rate of 2: below it a direction's error dies, above it it grows.
+
+### Momentum: the edge moves
+
+Heavy-ball momentum `β` keeps a share of the last move. Along one direction of strength `λ`
+one step sends `(now, before)` to `(turn × now − β × before, now)`, where
+`turn = 1 + β − rate` and `rate = lr × λ`. With momentum the edge is at
+`rate = 2 × (1 + β)`. On the edge itself a state that flips sign at every step keeps its
+size (**proved**, `momentum_moves_the_edge_of_stability`):
 
 ```lean
 theorem momentum_moves_the_edge_of_stability
@@ -345,14 +399,166 @@ theorem momentum_moves_the_edge_of_stability
     next_state = flipped_state := by
 ```
 
-**What it means.** This is the whole content of the chapter
-[The largest step](../the-largest-step/README.md), which also has schedules and steps on
-part of the data. In that model the strength never changes, so it explains the number
-and not the climb or the hovering.
+*Read aloud:* "If the rate is twice one plus the momentum, a step turns the state with
+`now = a` and `before = −a` into the state with `now = −a` and `before = a`."
 
-![The size of the error against the step on a log axis for three rates. At a rate of 1 it is zero after one step, at a rate of 2 it stays at 1, and at a rate of 2.1 it grows steadily to about 300 after 60 steps. Measured markers lie on the formula lines.](three-fates.png)
+That says nothing about either side of the edge. The next three theorems do (all in
+[`Optimisers.lean`](../../fundamentals-strong-directions-first/spectral-bias/Optimisers.lean),
+22 Dec 2026).
 
-***Measured** by the section C9 of [`edge_of_stability.ipynb`](edge_of_stability.ipynb): one direction of strength 10 in a model that is linear in its weights. Markers: gradient descent. Lines: `|1 − lr × strength|^t`, to 2e-14. Below the edge the error dies, on the edge it keeps its size, and past the edge it grows: to 304 times its start after 60 steps at a rate of 2.1.*
+### Theorem 6: over the momentum edge a flipping error grows
+
+**In plain words.** Over the edge there is a starting state that every step multiplies by one
+and the same number, and that number is below `−1`. So the error changes sign and grows.
+
+```lean
+theorem over_the_momentum_edge_a_flipping_error_grows_by_the_same_factor_at_every_step
+    {learning_rate momentum strength : ℝ}
+    (the_momentum_is_not_negative : 0 ≤ momentum)
+    (over_the_edge : 2 * (1 + momentum) < learning_rate * strength)
+    (amplitude : ℝ) :
+    let turn := 1 + momentum - learning_rate * strength
+    let factor := (turn - Real.sqrt (turn ^ 2 - 4 * momentum)) / 2
+    let state : MomentumState := (factor * amplitude, amplitude)
+    factor < -1
+      ∧ TAKE_MOMENTUM_STEP learning_rate momentum strength state
+          = (factor * (factor * amplitude), factor * amplitude) := by
+```
+
+*Read aloud:* "If the momentum is not negative and the rate is over twice one plus the
+momentum, then the lower root of `z² = turn × z − momentum` is below `−1`, and a step
+multiplies both entries of the state `(factor × a, a)` by it."
+
+**Why it is true.** Ask for a number `z` with `now = z × before` before and after the step.
+It must solve `z² = turn × z − β`. Over the edge `turn < −(1 + β)`, so this quadratic has
+two real roots and its value at `z = −1`, which is `1 + turn + β`, is negative: the lower
+root is left of `−1`.
+
+![Two panels of the size of the error against the step on a log axis. Left: at 1.1 times the edge, for momenta 0, 0.5, 0.9 and 0.99, the measured markers lie on straight rising lines, the factor to the power of the step. Right: at 0.9 times the edge the four curves fall or swing downwards, and on the edge the dashed line stays at 1.](momentum-over-the-edge.png)
+
+***Measured** by the sections M0 and M1 of [`edge_of_stability.ipynb`](edge_of_stability.ipynb). Left: 1.1 times the edge; markers the run, lines `factor^step`. Over 16 pairs of momentum and rate (1.001 to 1.5 times the edge) `now / before` equals the factor at every one of 30 steps, to a relative gap of 6e-16, with factors from −3.71 to −1.002. Right, the controls: at 0.9 times the edge no run grows (the largest size after 200 steps is 0.38 against a start of 1), and on the edge the size stays 1 to 8e-14.*
+
+**Rests on no other theorem of the repository**, only on Mathlib.
+
+> **Key takeaway.** Past `2 × (1 + β) / λ` there is always an error that flips and grows without end.
+
+### Theorem 7: under the momentum edge no real factor reaches one
+
+**In plain words.** Under the edge, with a momentum below 1, if a step multiplies some state
+by a real number, that number is strictly between `−1` and `1`.
+
+```lean
+theorem under_the_momentum_edge_every_real_growth_factor_is_between_minus_one_and_one
+    {learning_rate momentum strength factor : ℝ}
+    (the_momentum_is_under_one : momentum < 1)
+    (the_step_is_positive : 0 < learning_rate * strength)
+    (under_the_edge : learning_rate * strength < 2 * (1 + momentum))
+    (the_factor_is_a_root :
+      factor ^ 2 = (1 + momentum - learning_rate * strength) * factor - momentum) :
+    -1 < factor ∧ factor < 1 := by
+```
+
+*Read aloud:* "If the momentum is under one, the rate is positive and under twice one plus
+the momentum, and `z` solves `z² = turn × z − momentum`, then `z` lies strictly between
+`−1` and `1`."
+
+**Why it is true.** Put `z ≤ −1` into the quadratic: under the edge the two sides cannot be
+equal. Put `z ≥ 1`: with a positive rate and `β < 1` they cannot either.
+
+**What it does not say.** It is about real factors only. When the error swings
+(`turn² < 4 × β`) there is none, and the theorem says nothing; Theorem 8 is for that case.
+That every state shrinks under the edge is **not proved** here. Without a swing it is
+**argued** from the two real factors. **Measured** on a grid, below.
+
+![Two heat maps over momentum from 0 to 0.99 and the rate from 0 to 4.2. Left: the measured factor per step, below one everywhere under the solid line rate = 2 times (1 + momentum) and above one over it; the dotted line at rate 2 cuts through the shrinking region. Right: the gap between the factor and the square root of the momentum, shown only inside the swinging region between the two dashed curves, where it is nearly zero.](momentum-stability-map.png)
+
+***Measured** by the section M2 of [`edge_of_stability.ipynb`](edge_of_stability.ipynb), 4 000 steps from `(1, 0)` at each of 21 000 grid points (those within 0.02 of the line left out). Left: the factor per step over the last 2 000 steps; it is below 1 at all 14 751 points under the line (largest 0.995) and above 1 at all 6 050 points over it (smallest 1.02). The dotted line `rate = 2`, the edge without momentum, is the control: it puts 4 852 points on the wrong side. Right: in the region where the error swings (13 157 points) the factor is `√β` to 1.1e-3.*
+
+**Rests on no other theorem of the repository**, only on Mathlib.
+
+> **Key takeaway.** Under the edge, momentum has no real factor that lets an error keep its size.
+
+### Theorem 8: a step multiplies an energy by the momentum
+
+**In plain words.** Take `energy = now² − turn × now × before + β × before²`. One step
+multiplies it by exactly `β`, whatever the rate. And `4 × β × energy` is a square plus
+`(4 × β − turn²) × now²`, so when the error swings the energy is positive.
+
+```lean
+theorem a_step_with_momentum_multiplies_the_energy_by_the_momentum
+    (learning_rate momentum strength : ℝ) (state : MomentumState) :
+    let turn := 1 + momentum - learning_rate * strength
+    let get_energy := fun (a_state : MomentumState) =>
+      a_state.1 ^ 2 - turn * a_state.1 * a_state.2 + momentum * a_state.2 ^ 2
+    get_energy (TAKE_MOMENTUM_STEP learning_rate momentum strength state)
+        = momentum * get_energy state
+      ∧ 4 * momentum * get_energy state
+          = (2 * momentum * state.2 - turn * state.1) ^ 2
+            + (4 * momentum - turn ^ 2) * state.1 ^ 2 := by
+```
+
+*Read aloud:* "For every rate, momentum and state: the energy after a step is the momentum
+times the energy before; and four times the momentum times the energy is the square of
+`2 × β × before − turn × now` plus `(4 × β − turn²) × now²`."
+
+**Why it is true.** Both are identities: multiply out.
+
+**What it means.** When `turn² < 4 × β` a positive energy falls by `β` a step, so the state,
+which is measured by its square root, shrinks by `√β` a step while it swings. The two
+equalities are **proved**; the step from them to the shrinking of the state is **argued** (one
+line), and the factor `√β` is **measured** in the map above.
+
+![Two panels. Left: the energy after one step against momentum times the energy before, for random draws: every point of the energy lies on the line of equality, and the grey points of the form without the cross term scatter off it. Right: one swinging run on a log axis; the energy follows the momentum to the power of the step in a straight line, while the form without the cross term wiggles around it.](momentum-energy.png)
+
+***Measured** by the section M3 of [`edge_of_stability.ipynb`](edge_of_stability.ipynb). Left: 10 000 draws; the energy after a step is `β` times the energy before, to a scaled gap of 1.4e-16. Grey, the control: `now² + β × before²`, which misses by up to 129. Right: momentum 0.9 and rate 1: the energy is `0.9^step` of its start, and the control form is not.*
+
+**Rests on no other theorem of the repository**, only on Mathlib.
+
+> **Key takeaway.** While the error swings, momentum alone sets how fast it dies.
+
+
+### Theorem 9: the sharpness of a fit is `outer² + inner²`
+
+**In plain words.** At a fit, shift the two weights a little. The cost rises by half the
+square of the change of the output. For a small shift that change is at most
+`√(outer² + inner²)` times the length of the shift, and a shift along `(inner, outer)`
+reaches this. So the largest curvature of the loss, the sharpness (the largest eigenvalue of
+its Hessian), is `outer² + inner²`.
+
+```lean
+theorem the_sharpness_of_a_fit_of_two_weights_in_a_row_is_the_sum_of_their_squares
+    (outer inner target : ℝ)
+    (the_model_fits : outer * inner = target)
+    (outer_shift inner_shift size : ℝ) :
+    let get_cost := fun (an_outer an_inner : ℝ) => (an_outer * an_inner - target) ^ 2 / 2
+    let get_output_change := fun (an_outer_shift an_inner_shift : ℝ) =>
+      inner * an_outer_shift + outer * an_inner_shift
+    let sharpness := outer ^ 2 + inner ^ 2
+    get_cost (outer + outer_shift) (inner + inner_shift)
+        = (get_output_change outer_shift inner_shift + outer_shift * inner_shift) ^ 2 / 2
+      ∧ get_output_change outer_shift inner_shift ^ 2
+          ≤ sharpness * (outer_shift ^ 2 + inner_shift ^ 2)
+      ∧ get_output_change (size * inner) (size * outer) ^ 2
+          = sharpness * ((size * inner) ^ 2 + (size * outer) ^ 2) := by
+```
+
+*Read aloud:* "At a fit, the cost of any shift is half the square of the first-order change
+of the output plus the product of the two shifts; the squared first-order change is at most
+`outer² + inner²` times the squared length of the shift; and a shift along `(inner, outer)`
+gives equality."
+
+**Why it is true.** It is the Cauchy-Schwarz inequality: the difference of the two sides is
+the square `(outer × outer_shift − inner × inner_shift)²`. The theorem does not name the
+Hessian; the eigenvalue is read off from parts 2 and 3, since the product of the two shifts
+does not enter the second-order term of the cost.
+
+![Two panels. Left: twice the cost of a shift of length 0.0001 divided by its squared length, against the angle of the shift from the direction (inner, outer), for four fits; the markers lie on the curves sharpness times cosine squared, highest at angle zero and zero at plus and minus 90 degrees. Right: the largest numerical Hessian eigenvalue against outer squared plus inner squared for 1 000 random fits, all on the line of equality.](sharpness-of-a-fit.png)
+
+***Measured** by the sections S1 and S2 of [`edge_of_stability.ipynb`](edge_of_stability.ipynb). Left: four fits, `2 × cost / length²` (markers) on `sharpness × cos²` (lines), to 7e-5 of the sharpness; two fits have the sharpness 4.25, so their curves lie on each other. Right: the largest eigenvalue of the Hessian by finite differences against `outer² + inner²` at 1 000 fits, to a relative gap of 2e-12. Control: at points that are not fits (miss 0.5) the formula of part 1 misses the cost by at least 0.375.*
+
+**Rests on no other theorem of the repository**, only on Mathlib.
+
+> **Key takeaway.** At a fit of two weights in a row, the sharpness is the sum of their squares.
 
 ## 9. When no fit is flat enough
 
@@ -361,7 +567,12 @@ Every fit has a strength of at least `2 × |label|` (Theorem 1). If that is abov
 `label = 5.5`, so twice the label is 1.1 times the edge. From a balanced start the run
 does not blow up and does not converge. After the first 100 steps the miss is never
 above 1.85 in size, the loss is never under 0.91, and the miss alternates between −1.351
-and 1.851 exactly: a cycle of period two (predicted: **held**). A scan of 101 values of
+and 1.851 exactly: a cycle of period two (predicted: **held**). For balanced weights the cycle has a
+closed form (**argued** by solving the two equations, **not** a Lean theorem): when
+`lr × label > 1` the step swaps `(√(label + 3/lr) − √(label − 1/lr)) / 2` and
+`(√(label + 3/lr) + √(label − 1/lr)) / 2`. **Measured**: one step swaps them to 4e-15 for 100
+settings with `lr × label` from 1.01 to 3, and the run ends on them to 5e-15 for 40 settings
+from 1.01 to 1.2; at 0.9 it ends on the single weight `√label`. A scan of 101 values of
 `2 × lr × label` from 1.5 to 2.5 had no prediction. The run converges up to 1.99, cycles
 with period two from 2.00 to 2.47 and with period four from 2.48 to 2.50, and never
 diverges (**measured**; the value 2.00 is a very slow approach to zero that the rule
@@ -415,7 +626,7 @@ where the sharpness rests. Whether a longer run settles there is **open**.
 ## 11. What to do with it
 
 - **The learning rate chooses the sharpness.** A fit holds only where the sharpness is
-  under `2 / lr` (**proved** for one direction). A small network whose sharpness would have reached 122 stayed at 60.8 with `lr = 0.0329` and at 30.2 with `lr = 0.0658` (**measured**, one seed). To end in a flatter place, raise the learning rate.
+  under `2 / lr` (**proved** for one direction without momentum). A small network whose sharpness would have reached 122 stayed at 60.8 with `lr = 0.0329` and at 30.2 with `lr = 0.0658` (**measured**, one seed). To end in a flatter place, raise the learning rate.
 - **A loss that jumps is not a failed run.** Past the edge the miss swings, and the
   swinging is what lowers the sharpness (**proved** for the product model). In one run of the network the loss rose on 21% of the steps of the second half and still ended at 0.008% of its start (**measured**). Judge such a run by its trend over many steps.
 - **Above twice the edge, expect divergence; warm up to stay under it.** With a label of
@@ -426,7 +637,9 @@ where the sharpness rests. Whether a longer run settles there is **open**.
 - **If the loss settles into a steady swing, the learning rate is too large for any
   fit.** Every fit has a strength of at least `2 × |label|` (**proved**), and a fit
   sharper than the edge does not hold (**proved** for the linear rule). In the product model the run then swung between two values for ever, for every `2 × lr × label` from 2.00 to 2.47, and did not diverge (**measured**). Lower the learning rate until the swing dies.
-- **With momentum, use the edge `2 × (1 + β) / lr`.** (**proved** for the linear model.)
+- **With momentum, use the edge `2 × (1 + β) / lr`.** Over it a direction's error can grow
+  for ever (**proved** for the linear model, Theorem 6); under it no real factor reaches one
+  (**proved**, Theorem 7) and every grid point tried shrank (**measured**).
   In one network with momentum 0.9 the sharpness passed `3.8 / lr` three times and fell back each time, and it did not rest there: the prediction that it would **failed** (one seed). Read that number as the level where the swings start.
 
 ## How this meets the squiggly line
@@ -434,12 +647,16 @@ where the sharpness rests. Whether a longer run settles there is **open**.
 The fits of the product model are one function with many pairs of weights: multiply
 `outer` by `c` and divide `inner` by `c` and the output does not change. The sharpness
 does. The page [Flat minima: flatter is farther](../../connection-to-regularisation-losses-and-games/flat-minima/README.md)
-shows the same for any network: rescaling the parameters by `c` is the same as dividing
-the learning rate by `c²`. So the edge is not a fact about the function. It is a fact
+shows for a model that is linear in its weights (**proved**) that multiplying all the
+parameters by one number `c` is a change of the learning rate by a factor `c²`. The chain
+rule gives that for any network (**argued**; **measured** on a tanh network with 8 hidden
+units, to 2e-15). That is one number on all the weights, not the trade between `outer` and
+`inner`. So the edge is not a fact about the function. It is a fact
 about the learning rate measured against the sharpness of the weights that were chosen
 to write the function, and gradient descent at the edge moves towards the balanced way
-of writing it. A squigglier function needs larger weights however it is written, so for
-a fixed learning rate it sits nearer the edge.
+of writing it. In the product model a larger label raises the sharpness of the flattest fit,
+`2 × |label|`, towards the edge (**proved**, Theorem 1). That a squigglier function needs
+larger weights however it is written, and so sits nearer the edge, is **argued**.
 
 ## What is not shown
 
@@ -455,8 +672,13 @@ a fixed learning rate it sits nearer the edge.
   general.
 - **Mini-batches.** With steps on part of the data the edge is reported to be a
   different quantity. Not covered.
+- **That every state shrinks under the momentum edge.** Theorem 7 is about real factors and
+  Theorem 8 gives two equalities. **Measured** on a grid; without a swing **argued**.
+- **The product model past the edge.** That a fit
+  over the edge does not hold in this nonlinear model, the cycle of period two and its closed
+  form: **argued** or **measured**, no Lean theorem yet.
 - **Momentum in a model whose strength moves, and adaptive methods such as Adam.** The
-  edge with momentum is proved for the linear model and measured for one network.
+  momentum theorems are for the linear model; one network is measured.
 
 ## Audit of the connection (8 Dec 2026)
 
@@ -472,7 +694,7 @@ cd book/connection-to-how-training-works/edge-of-stability
 python -m jupyter nbconvert --to notebook --execute --inplace edge_of_stability.ipynb
 ```
 
-It runs in about ten minutes on a processor; most of that is the exact Hessian of the network. The last cell of the notebook gives the command used here. The predictions were written first, in [`PREDICTIONS-edge-of-stability.md`](PREDICTIONS-edge-of-stability.md): nine checks of formulas, which all hold and each of which has a control that fails as it should, and five hypotheses, of which three held and two failed.
+It runs on a processor; the last run took 50 minutes on a shared machine, the first about ten. Most of that is the exact Hessian of the network and the long product runs. The last cell of the notebook gives the command used here. The predictions were written first. [`PREDICTIONS-edge-of-stability.md`](PREDICTIONS-edge-of-stability.md): nine checks of formulas, which all hold and each of which has a control that fails as it should, and five hypotheses, of which three held and two failed. [`PREDICTIONS-edge-of-stability-followup.md`](PREDICTIONS-edge-of-stability-followup.md), written later and before its own run: three checks of the momentum theorems and nine hypotheses, of which the three checks and eight hypotheses held and one (Q3, which fits of the product model hold) **failed**; every control failed as it should, and one hypothesis (Q4) had no control of its own. [`PREDICTIONS-edge-of-stability-followup-2.md`](PREDICTIONS-edge-of-stability-followup-2.md), for Theorem 9: two hypotheses, which held, and a control that failed as it should.
 
 ## Check yourself
 
@@ -489,11 +711,17 @@ It runs in about ten minutes on a processor; most of that is the exact Hessian o
 6. `lr = 0.2` and the label is 6. Can gradient descent stay at a fit? *(No: every fit has
    a strength of at least 12, and the edge is 10.)*
 
+7. Momentum 0.9 and `lr × strength = 3.9`. Does the error grow? *(The edge is
+   `2 × 1.9 = 3.8`, and 3.9 is over it: there is a state that grows.)*
+8. Momentum 0.81 and the error swings. By what factor does it shrink per step?
+   *(`√0.81 = 0.9`.)*
+
 ## Key takeaways
 
 - A fit holds under gradient descent only where the sharpness is below `2 / lr`
   (**proved** for a model that is linear in its weights); with momentum `β` the number
-  is `2 × (1 + β) / lr`.
+  is `2 × (1 + β) / lr`: over it a flipping error grows, under it no real factor reaches
+  one, and a step multiplies an energy by `β` (**proved**).
 - In the product model the strength grows while the output is short of the label
   (**proved**): the climb.
 - A swinging miss multiplies the imbalance by `1 − lr² × miss²`, and at a fit
@@ -501,7 +729,7 @@ It runs in about ten minutes on a processor; most of that is the exact Hessian o
   flatter fit.
 - With a label of zero the strength falls at every step while `lr × strength` is under 4
   (**proved**): the catapult.
-- **Measured**, one seed: a small tanh network's sharpness rose from 12 to 122 with a small learning rate and stayed at 1.000 and 0.992 times `2 / lr` with two larger ones, while the loss still fell. Two predictions **failed**: a start at 1.5 times the edge landed at 0.22 times it, under the predicted range, and with momentum 0.9 the sharpness did not rest at `3.8 / lr`.
+- **Measured**, one seed: a small tanh network's sharpness rose from 12 to 122 with a small learning rate and stayed at 1.000 and 0.992 times `2 / lr` with two larger ones, while the loss still fell. Two predictions **failed**: a start at 1.5 times the edge landed at 0.22 times it, under the predicted range, and with momentum 0.9 the sharpness did not rest at `3.8 / lr`. A later prediction, that every fit over the edge ends with a different strength, **failed** because 30 of 60 runs diverged and had none.
 
 ## Bibliography
 

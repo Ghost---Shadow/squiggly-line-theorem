@@ -105,3 +105,31 @@ def get_tries_with_a_checker(chance_right, failure_allowed):
 
 def get_loops_for(tolerance, first_distance, shrink_factor):
     return math.ceil(math.log(tolerance / first_distance) / math.log(shrink_factor))
+
+def get_settings_after_rescaling_features(learning_rate, weight_decay, scale):
+    return learning_rate / scale ** 2, weight_decay * scale ** 2   # the same steps as before
+
+def get_largest_probe_learning_rate(strongest_strength, weight_decay=0.0):
+    return 1 / (strongest_strength + weight_decay)          # sharpness is 2 * (strength + decay)
+
+def get_steps_for_a_readout_direction(learning_rate, strength, weight_decay, share_left):
+    factor = abs(1 - 2 * learning_rate * (strength + weight_decay))
+    return math.log(share_left) / math.log(factor)          # loss written as strength * gap ** 2
+
+def get_rounding_cost(strength, weight_decay, grid_step):
+    return (strength + weight_decay) * grid_step ** 2 / 4   # for each weight, at most
+
+def get_best_weight_decay(noise_variance, target_weight):
+    return noise_variance / target_weight ** 2              # the strength does not enter
+
+def get_noise_variance_from_the_residual(residual_energy, point_count, feature_count):
+    return residual_energy / (point_count - feature_count)  # for a model under the threshold
+
+def get_noise_cap_of_a_floor(noise, floor):
+    return noise / (2 * math.sqrt(floor))                   # largest at strength equal to the floor
+
+def get_frequency_with_the_least_bound(period, reach, slope_limit):
+    frequency = round(math.sqrt(2 * period * reach / slope_limit))
+    while math.gcd(frequency, period) != 1:                 # share no factor with the period
+        frequency += 1
+    return frequency

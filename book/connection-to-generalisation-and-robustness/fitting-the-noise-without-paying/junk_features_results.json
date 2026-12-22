@@ -39,6 +39,30 @@
   "relu_20d": [
    0,
    9
+  ],
+  "follow_up_5": [
+   0,
+   105
+  ],
+  "follow_up_6": [
+   0,
+   106
+  ],
+  "follow_up_7": [
+   0,
+   107
+  ],
+  "follow_up_8": [
+   0,
+   108
+  ],
+  "follow_up_9": [
+   0,
+   109
+  ],
+  "follow_up_10": [
+   0,
+   110
   ]
  },
  "device": "CPU",
@@ -639,5 +663,149 @@
   "largest_draw": 584563.256149957,
   "largest_training_error": 0.8522477479427604
  },
- "run_seconds": 147.1
+ "C5": {
+  "passed": true,
+  "detail": "formula gap 5.3e-15; control (a) 32.8%; control (b) 0.003",
+  "rows": [
+   {
+    "c": 0.001,
+    "noise_over_cap_largest": 0.05002068043156798,
+    "signal_change": 9.999900001244953e-06,
+    "control_over_cap_median": 0.0010176797867603956,
+    "control_share_above_cap": 0.0
+   },
+   {
+    "c": 0.004641588833612777,
+    "noise_over_cap_largest": 0.10333207932487265,
+    "signal_change": 4.641373400156696e-05,
+    "control_over_cap_median": 0.004703973977340469,
+    "control_share_above_cap": 0.0
+   },
+   {
+    "c": 0.021544346900318832,
+    "noise_over_cap_largest": 0.16213543144010478,
+    "signal_change": 0.00021539706311280877,
+    "control_over_cap_median": 0.021368552333527198,
+    "control_share_above_cap": 0.0
+   },
+   {
+    "c": 0.1,
+    "noise_over_cap_largest": 0.26388398249497363,
+    "signal_change": 0.0009990009990011096,
+    "control_over_cap_median": 0.09172187593525918,
+    "control_share_above_cap": 0.002
+   },
+   {
+    "c": 0.46415888336127775,
+    "noise_over_cap_largest": 0.3075201239995253,
+    "signal_change": 0.004620144024698237,
+    "control_over_cap_median": 0.3436009103924802,
+    "control_share_above_cap": 0.11
+   },
+   {
+    "c": 2.154434690031882,
+    "noise_over_cap_largest": 0.3233496110692454,
+    "signal_change": 0.021089977117186486,
+    "control_over_cap_median": 1.1126530896613378,
+    "control_share_above_cap": 0.534
+   },
+   {
+    "c": 10.0,
+    "noise_over_cap_largest": 0.3816888546484266,
+    "signal_change": 0.09090909090909108,
+    "control_over_cap_median": 2.928442515736382,
+    "control_share_above_cap": 0.824
+   },
+   {
+    "c": 46.41588833612773,
+    "noise_over_cap_largest": 0.45683273263802787,
+    "signal_change": 0.31701401305280846,
+    "control_over_cap_median": 6.877915520064838,
+    "control_share_above_cap": 0.92
+   },
+   {
+    "c": 215.44346900318823,
+    "noise_over_cap_largest": 0.4919876780308718,
+    "signal_change": 0.6829859869471913,
+    "control_over_cap_median": 14.97026010420348,
+    "control_share_above_cap": 0.954
+   },
+   {
+    "c": 1000.0,
+    "noise_over_cap_largest": 0.5017687257852869,
+    "signal_change": 0.9090909090909092,
+    "control_over_cap_median": 32.245908522044516,
+    "control_share_above_cap": 0.97
+   }
+  ],
+  "label_gap": 5.842548667089886e-14,
+  "control_a_share_above_cap_at_c_1": 0.328,
+  "control_b_label_miss": 0.0026747020254284104
+ },
+ "C5a": {
+  "held": false,
+  "detail": "control (a) at c = 1 above the cap in 32.8% of new inputs; predicted more than 80%",
+  "share_above_cap": 0.328
+ },
+ "C6": {
+  "passed": true,
+  "detail": "broken in 1000 of 1000",
+  "broken": 1000,
+  "smallest_ratio": 7.336188592524563,
+  "largest_ratio": 21.438918216775843
+ },
+ "P6": {
+  "held": true,
+  "detail": "smallest eigenvalue, mean of 200 draws 0.581",
+  "mean_smallest_eigenvalue": 0.5806802497588182
+ },
+ "P7": {
+  "held": true,
+  "detail": "strong 0.993, 0.991, 0.990; weak 0.577, 0.517, 0.505",
+  "junk_counts": [
+   200,
+   800,
+   3200
+  ],
+  "strong": [
+   0.9926245472063115,
+   0.990711748185594,
+   0.9902765979520283
+  ],
+  "weak": [
+   0.5772608894038458,
+   0.5173524237367081,
+   0.5049173313026037
+  ]
+ },
+ "P8": {
+  "held": true,
+  "detail": "55 features 11.934; 3190 columns of copies 11.934 (relative gap 7.8e-16); 3190 separate 0.0160",
+  "few": 11.933543174240471,
+  "copied": 11.933543174240462,
+  "separate": 0.0160001943419365,
+  "relative_gap": 7.771561172376096e-16
+ },
+ "P9": {
+  "held": true,
+  "detail": "0.203, 0.402, 0.597, 0.801, 1.000",
+  "share": {
+   "10": 0.20284210168016983,
+   "20": 0.4020745082831458,
+   "30": 0.5969018893690029,
+   "40": 0.8011666970747041,
+   "55": 1.0
+  }
+ },
+ "P10": {
+  "held": true,
+  "detail": "exact fit 6.32, ridge, penalty 0.01 0.0322, stopped after 100 steps 0.154, answer zero 0.5",
+  "median_errors": {
+   "exact fit": 6.321321610569247,
+   "ridge, penalty 0.01": 0.03223244576762822,
+   "stopped after 100 steps": 0.15389804120196499,
+   "answer zero": 0.49992357604437226
+  }
+ },
+ "run_seconds": 531.7
 }

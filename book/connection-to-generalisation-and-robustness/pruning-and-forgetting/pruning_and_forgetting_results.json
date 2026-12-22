@@ -1,0 +1,759 @@
+{
+ "checks": [
+  {
+   "label": "by hand: whole model has 0.125 of its error after 3 steps",
+   "passed": true,
+   "detail": "measured 0.125000"
+  },
+  {
+   "label": "by hand: pruned model has 0.512 of its error after 3 steps",
+   "passed": true,
+   "detail": "measured 0.512000"
+  },
+  {
+   "label": "by hand: cross kernel 0.5, new error -4, rate 0.2 give old error 1.4",
+   "passed": true,
+   "detail": "cross kernel 0.5, measured 1.400000"
+  },
+  {
+   "label": "check yourself 2: shares 0.25 and 0.81",
+   "passed": true,
+   "detail": "whole 0.2500, pruned 0.8100"
+  },
+  {
+   "label": "whole kernel = kept kernel + dropped kernel, 50 random splits",
+   "passed": true,
+   "detail": "largest gap 5.3e-15"
+  },
+  {
+   "label": "the whole model's share along each used direction is (1 - rate * strength) ** steps",
+   "passed": true,
+   "detail": "largest gap 1.9e-16"
+  },
+  {
+   "label": "pruned share along each used direction is (1 - rate * kept strength) ** steps, 20 fractions, 2 orders",
+   "passed": true,
+   "detail": "largest gap 8.9e-16"
+  },
+  {
+   "label": "pruned share >= whole share along every used direction (pruning_slows_a_direction_down)",
+   "passed": true,
+   "detail": "largest whole minus pruned 3.9e-16"
+  },
+  {
+   "label": "control: with rate * strength well above 1 the whole share can exceed the pruned share",
+   "passed": true,
+   "detail": "largest whole minus pruned 49.14"
+  },
+  {
+   "label": "pruning the 60 smallest weights leaves the residual unchanged at 21 step counts",
+   "passed": true,
+   "detail": "largest entry difference 4.4e-16"
+  },
+  {
+   "label": "random pruning near one half costs at least 10 percent more error than the whole model",
+   "passed": true,
+   "detail": "random mean / whole 6.09"
+  },
+  {
+   "label": "smallest-first below the ticket size costs nothing (error equals the whole model's)",
+   "passed": true,
+   "detail": "fractions up to 0.5"
+  },
+  {
+   "label": "smallest-first beyond the ticket costs something",
+   "passed": true,
+   "detail": "at fraction 0.95: 0.783 against 0.059"
+  },
+  {
+   "label": "the curve computed from the formula matches the measured (gradient descent) smallest-first curve",
+   "passed": true,
+   "detail": "largest gap 1.1e-16"
+  },
+  {
+   "label": "pruned travel * sqrt(kept strength) = whole travel * sqrt(whole strength)",
+   "passed": true,
+   "detail": "1.952296 against 1.952296"
+  },
+  {
+   "label": "the pruned travel is twice the whole travel",
+   "passed": true,
+   "detail": "ratio 2.000000"
+  },
+  {
+   "label": "travel = starting error / sqrt(strength) on each side",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "label": "gradient descent to convergence travels the same distances",
+   "passed": true,
+   "detail": "descent 1.952296 and 0.976148"
+  },
+  {
+   "label": "control: with the kept rows of unequal lengths the product identity fails",
+   "passed": true,
+   "detail": "gap 0.153 against starting error 1.952"
+  },
+  {
+   "label": "old residual after = old residual before - rate * cross kernel @ new residual, 100 random cases",
+   "passed": true,
+   "detail": "largest entry gap 1.8e-15"
+  },
+  {
+   "label": "zero cross kernel: 100 steps on the new task leave the old residual unchanged",
+   "passed": true,
+   "detail": "largest entry change 1.3e-15"
+  },
+  {
+   "label": "control: with overlapping features the old residual changes by more than 1 percent",
+   "passed": true,
+   "detail": "relative change 0.60"
+  },
+  {
+   "label": "tight new features, one exact step: change <= ||old features|| * travel, 40 starts",
+   "passed": true,
+   "detail": "largest change minus ceiling -1.59e+00"
+  },
+  {
+   "label": "descent-fitted new tasks (overlapping and orthogonal): change <= ceiling, 80 cases (slack 1e-8)",
+   "passed": true,
+   "detail": "largest change / ceiling 0.423"
+  },
+  {
+   "label": "control: a fit that is not the nearest can break the ceiling",
+   "passed": true,
+   "detail": "164 of 200 cases above the ceiling, largest excess 5.317"
+  },
+  {
+   "label": "old error rises for the overlapping task and stays zero for the orthogonal one, below the ceiling at every step",
+   "passed": true,
+   "detail": "overlapping peak 2.000, orthogonal peak 6.5e-15"
+  },
+  {
+   "label": "T1 strengths add, 200 draws",
+   "passed": true,
+   "detail": "largest relative gap 8.1e-16"
+  },
+  {
+   "label": "T1 control: a direction the dropped kernel does not only stretch",
+   "passed": true,
+   "detail": "1.000 of draws over 1e-3, median gap 0.319"
+  },
+  {
+   "label": "T2 whole share <= pruned share, 1000 draws",
+   "passed": true,
+   "detail": "largest whole minus pruned 1.1e-16"
+  },
+  {
+   "label": "T2 control: rate * whole strength in (2, 3)",
+   "passed": true,
+   "detail": "largest whole minus pruned 255.27"
+  },
+  {
+   "label": "T3 same error along a direction the dropped weights do not have",
+   "passed": true,
+   "detail": "largest gap 8.1e-16"
+  },
+  {
+   "label": "T3 control: dropped strength 1 along it",
+   "passed": true,
+   "detail": "1.000 of draws over 1e-3"
+  },
+  {
+   "label": "T4 two tight blocks make a tight whole",
+   "passed": true,
+   "detail": "largest relative gap 2.7e-15"
+  },
+  {
+   "label": "T4 control: unequal rows in the dropped block",
+   "passed": true,
+   "detail": "smallest (largest - smallest eigenvalue)/sum 0.100"
+  },
+  {
+   "label": "T5 pruned travel / whole travel = sqrt((kept + dropped) / kept)",
+   "passed": true,
+   "detail": "largest relative gap 4.4e-16"
+  },
+  {
+   "label": "T5 control: unequal rows in the kept block",
+   "passed": true,
+   "detail": "smallest relative gap 0.036"
+  },
+  {
+   "label": "T6 old errors after one step = error - rate * cross kernel @ new error",
+   "passed": true,
+   "detail": "largest relative gap 4.7e-16"
+  },
+  {
+   "label": "T6 control: the old kernel in place of the cross kernel",
+   "passed": true,
+   "detail": "1.000 of draws over 1e-3"
+  },
+  {
+   "label": "T7 the same along one direction of the old labels",
+   "passed": true,
+   "detail": "largest gap 1.3e-15"
+  },
+  {
+   "label": "T7 control: the view of another direction",
+   "passed": true,
+   "detail": "1.000 of draws over 1e-6"
+  },
+  {
+   "label": "T8 zero cross kernel: 1000 steps change nothing",
+   "passed": true,
+   "detail": "largest relative change 5.9e-16"
+  },
+  {
+   "label": "T8 control: overlapping task",
+   "passed": true,
+   "detail": "largest relative change 0.322"
+  },
+  {
+   "label": "T9 change <= largest singular value * distance",
+   "passed": true,
+   "detail": "largest ratio 0.9806; worst direction ratio 1.0000000000"
+  },
+  {
+   "label": "T9 control: the mean singular value in place of the largest",
+   "passed": true,
+   "detail": "1000 of 2000 moves above that line"
+  },
+  {
+   "label": "T10 change <= size * travel for descent fits, 500 starts",
+   "passed": true,
+   "detail": "largest ratio 0.577; largest new-task error left 3.6e-16"
+  },
+  {
+   "label": "T10 control: a fit that is not the nearest",
+   "passed": true,
+   "detail": "341 of 500 above the ceiling, largest ratio 1.775"
+  },
+  {
+   "label": "T11 change of one output <= length of features * distance",
+   "passed": true,
+   "detail": "largest ratio 1.000000"
+  },
+  {
+   "label": "T11 control: the mean length in place of this input's",
+   "passed": true,
+   "detail": "504 of 2000 above"
+  },
+  {
+   "label": "T14 slope of penalty = slope of old loss, 100 draws",
+   "passed": true,
+   "detail": "largest relative gap 3.7e-10"
+  },
+  {
+   "label": "T14 control: best weights moved by 0.1",
+   "passed": true,
+   "detail": "smallest relative gap 7.7e-03"
+  },
+  {
+   "label": "T15 projected moves change nothing",
+   "passed": true,
+   "detail": "largest relative change 1.8e-15"
+  },
+  {
+   "label": "T15 control: the moves without projection",
+   "passed": true,
+   "detail": "1.000 above 1e-3, median 0.509"
+  },
+  {
+   "label": "T16 change of old output = similarity ratio * correction",
+   "passed": true,
+   "detail": "largest relative gap 9.1e-13"
+  },
+  {
+   "label": "T16 control: the old input's squared length below",
+   "passed": true,
+   "detail": "0.999 of pairs off"
+  },
+  {
+   "label": "T17 no fitting move is shorter",
+   "passed": true,
+   "detail": "smallest length ratio 1.000012"
+  },
+  {
+   "label": "T17 control: 0.9 of the move is shorter and misses",
+   "passed": true,
+   "detail": "misses by 0.100 of the error"
+  },
+  {
+   "label": "T18 right angles forget nothing",
+   "passed": true,
+   "detail": "largest scaled change 7.2e-15"
+  },
+  {
+   "label": "T18 control: before the right angle",
+   "passed": true,
+   "detail": "1.0000 above 1e-6"
+  }
+ ],
+ "hypotheses": {
+  "H1": {
+   "held": true,
+   "readings": 28,
+   "largest_ratio": 0.5794230009247164,
+   "control_broken_everywhere": true,
+   "smallest_random_ratio": 7.571559374582271
+  },
+  "H2": {
+   "held": false,
+   "largest_ratio": 0.5794230009247164,
+   "smallest_ratio": 0.09101992625216941
+  },
+  "H3": {
+   "held": true,
+   "spearman_distance": 0.9923371647509577,
+   "spearman_steps": 0.8378396805845554
+  },
+  "H4": {
+   "testable": true,
+   "held": true,
+   "largest_over_smallest": 1.0005507021897033,
+   "runs": {
+    "0.01": {
+     "change": 23.6209659576416,
+     "distance": 1.612058162689209,
+     "old_loss": 0.6029342412948608,
+     "old_accuracy": 0.12800000607967377,
+     "step": 1236,
+     "new_loss": 0.09999123960733414,
+     "new_accuracy": 0.9251999855041504
+    },
+    "0.03": {
+     "change": 23.625194549560547,
+     "distance": 1.6141071319580078,
+     "old_loss": 0.603146493434906,
+     "old_accuracy": 0.12800000607967377,
+     "step": 413,
+     "new_loss": 0.0998847708106041,
+     "new_accuracy": 0.9249999523162842
+    },
+    "0.1": {
+     "change": 23.633974075317383,
+     "distance": 1.6173046827316284,
+     "old_loss": 0.6035653352737427,
+     "old_accuracy": 0.12800000607967377,
+     "step": 124,
+     "new_loss": 0.09993709623813629,
+     "new_accuracy": 0.9243999719619751
+    }
+   }
+  },
+  "H5": {
+   "held": true,
+   "pearson": 0.9956054613801273,
+   "median_gap": 0.01175590232014656,
+   "control_shuffled_pearson": -0.10549254496064717,
+   "pearson_correction_1": 0.9683548843968357,
+   "median_gap_correction_1": 0.041729748249053955,
+   "pearson_pixel_cosine": 0.7205286661226176,
+   "ratio_range": [
+    0.16523149609565735,
+    1.0852490663528442
+   ]
+  },
+  "H6a": {
+   "held": true,
+   "largest_gap": 0.0007224380595810542,
+   "control_smallest_gap": 0.1756810226006159
+  },
+  "H6b": {
+   "held": true,
+   "spearman": 0.9999999999999999
+  }
+ },
+ "network": {
+  "size": 67.03359985351562,
+  "random_stretch": 0.8058304786682129,
+  "old_accuracy_after_A": 0.9820000529289246,
+  "records": [
+   {
+    "change": 0.5796597003936768,
+    "distance": 0.014923986047506332,
+    "old_loss": 0.03673073649406433,
+    "old_accuracy": 0.9820000529289246,
+    "rate": 0.01,
+    "step": 1,
+    "new_loss": 0.7158079743385315,
+    "new_accuracy": 0.0,
+    "ratio": 0.5794230009247164,
+    "random_ratio": 48.199727632668385
+   },
+   {
+    "change": 1.612389087677002,
+    "distance": 0.04235953837633133,
+    "old_loss": 0.0390092134475708,
+    "old_accuracy": 0.9780000448226929,
+    "rate": 0.01,
+    "step": 3,
+    "new_loss": 0.6790184378623962,
+    "new_accuracy": 0.0,
+    "ratio": 0.5678401399567988,
+    "random_ratio": 47.23619884114699
+   },
+   {
+    "change": 4.424091339111328,
+    "distance": 0.12137618660926819,
+    "old_loss": 0.05637972429394722,
+    "old_accuracy": 0.9820000529289246,
+    "rate": 0.01,
+    "step": 10,
+    "new_loss": 0.5898150205612183,
+    "new_accuracy": 0.0,
+    "ratio": 0.5437484768770182,
+    "random_ratio": 45.23211616439748
+   },
+   {
+    "change": 9.588078498840332,
+    "distance": 0.2739454209804535,
+    "old_loss": 0.13024456799030304,
+    "old_accuracy": 0.9820000529289246,
+    "rate": 0.01,
+    "step": 30,
+    "new_loss": 0.46551868319511414,
+    "new_accuracy": 0.032600000500679016,
+    "ratio": 0.5221256066051715,
+    "random_ratio": 43.43340182948804
+   },
+   {
+    "change": 15.82435417175293,
+    "distance": 0.4841458201408386,
+    "old_loss": 0.29098573327064514,
+    "old_accuracy": 0.8320000171661377,
+    "rate": 0.01,
+    "step": 100,
+    "new_loss": 0.3718342185020447,
+    "new_accuracy": 0.6663999557495117,
+    "ratio": 0.487592778825197,
+    "random_ratio": 40.560763203261196
+   },
+   {
+    "change": 18.39844512939453,
+    "distance": 0.8208592534065247,
+    "old_loss": 0.3814663290977478,
+    "old_accuracy": 0.41200003027915955,
+    "rate": 0.01,
+    "step": 300,
+    "new_loss": 0.2518113851547241,
+    "new_accuracy": 0.8375999927520752,
+    "ratio": 0.33436428407143903,
+    "random_ratio": 27.81433839632729
+   },
+   {
+    "change": 23.168819427490234,
+    "distance": 1.5013251304626465,
+    "old_loss": 0.5816420316696167,
+    "old_accuracy": 0.14000000059604645,
+    "rate": 0.01,
+    "step": 1000,
+    "new_loss": 0.11214762926101685,
+    "new_accuracy": 0.9177999496459961,
+    "ratio": 0.23021658529638706,
+    "random_ratio": 19.150735628547412
+   },
+   {
+    "change": 1.7163654565811157,
+    "distance": 0.0447719506919384,
+    "old_loss": 0.039343297481536865,
+    "old_accuracy": 0.9780000448226929,
+    "rate": 0.03,
+    "step": 1,
+    "new_loss": 0.676197350025177,
+    "new_accuracy": 0.0,
+    "ratio": 0.5718882925948519,
+    "random_ratio": 47.57294738971726
+   },
+   {
+    "change": 4.231418132781982,
+    "distance": 0.11528066545724869,
+    "old_loss": 0.05465929955244064,
+    "old_accuracy": 0.9820000529289246,
+    "rate": 0.03,
+    "step": 3,
+    "new_loss": 0.5966048240661621,
+    "new_accuracy": 0.0,
+    "ratio": 0.5475665695788952,
+    "random_ratio": 45.54972700831125
+   },
+   {
+    "change": 9.728779792785645,
+    "distance": 0.2782215476036072,
+    "old_loss": 0.13301506638526917,
+    "old_accuracy": 0.9820000529289246,
+    "rate": 0.03,
+    "step": 10,
+    "new_loss": 0.46374276280403137,
+    "new_accuracy": 0.03680000081658363,
+    "ratio": 0.5216450237491084,
+    "random_ratio": 43.393424191855075
+   },
+   {
+    "change": 15.58946704864502,
+    "distance": 0.46979451179504395,
+    "old_loss": 0.2834199368953705,
+    "old_accuracy": 0.8660000562667847,
+    "rate": 0.03,
+    "step": 30,
+    "new_loss": 0.37801551818847656,
+    "new_accuracy": 0.6369999647140503,
+    "ratio": 0.4950291653817428,
+    "random_ratio": 41.1793644773299
+   },
+   {
+    "change": 18.409194946289062,
+    "distance": 0.8196070790290833,
+    "old_loss": 0.3818470537662506,
+    "old_accuracy": 0.41200003027915955,
+    "rate": 0.03,
+    "step": 100,
+    "new_loss": 0.2527894973754883,
+    "new_accuracy": 0.8377999663352966,
+    "ratio": 0.33507077747667574,
+    "random_ratio": 27.87310856881326
+   },
+   {
+    "change": 22.86520004272461,
+    "distance": 1.4459123611450195,
+    "old_loss": 0.5675318241119385,
+    "old_accuracy": 0.14400000870227814,
+    "rate": 0.03,
+    "step": 300,
+    "new_loss": 0.1191883534193039,
+    "new_accuracy": 0.914199948310852,
+    "ratio": 0.23590681769061705,
+    "random_ratio": 19.624081786933875
+   },
+   {
+    "change": 24.617156982421875,
+    "distance": 2.1065258979797363,
+    "old_loss": 0.6513330340385437,
+    "old_accuracy": 0.04200000315904617,
+    "rate": 0.03,
+    "step": 1000,
+    "new_loss": 0.06292729079723358,
+    "new_accuracy": 0.9565999507904053,
+    "ratio": 0.17433257690610887,
+    "random_ratio": 14.50198337132879
+   },
+   {
+    "change": 5.505921840667725,
+    "distance": 0.14923985302448273,
+    "old_loss": 0.06720289587974548,
+    "old_accuracy": 0.9800000190734863,
+    "rate": 0.1,
+    "step": 1,
+    "new_loss": 0.5714101195335388,
+    "new_accuracy": 0.0,
+    "ratio": 0.5503673815652353,
+    "random_ratio": 45.78271460921156
+   },
+   {
+    "change": 10.290721893310547,
+    "distance": 0.29637107253074646,
+    "old_loss": 0.14449667930603027,
+    "old_accuracy": 0.9820000529289246,
+    "rate": 0.1,
+    "step": 3,
+    "new_loss": 0.45677927136421204,
+    "new_accuracy": 0.05559999868273735,
+    "ratio": 0.5179853621919308,
+    "random_ratio": 43.088992559002754
+   },
+   {
+    "change": 16.16231918334961,
+    "distance": 0.4961584210395813,
+    "old_loss": 0.3018490672111511,
+    "old_accuracy": 0.8160000443458557,
+    "rate": 0.1,
+    "step": 10,
+    "new_loss": 0.3725573718547821,
+    "new_accuracy": 0.6725999712944031,
+    "ratio": 0.4859490862245482,
+    "random_ratio": 40.42403142779376
+   },
+   {
+    "change": 18.452362060546875,
+    "distance": 0.8149645328521729,
+    "old_loss": 0.3833863139152527,
+    "old_accuracy": 0.41200003027915955,
+    "rate": 0.1,
+    "step": 30,
+    "new_loss": 0.2565487325191498,
+    "new_accuracy": 0.8363999724388123,
+    "ratio": 0.33776972180471626,
+    "random_ratio": 28.097622233786307
+   },
+   {
+    "change": 23.18234634399414,
+    "distance": 1.5044738054275513,
+    "old_loss": 0.582249641418457,
+    "old_accuracy": 0.14000000059604645,
+    "rate": 0.1,
+    "step": 100,
+    "new_loss": 0.11234887689352036,
+    "new_accuracy": 0.9181999564170837,
+    "ratio": 0.22986889953552783,
+    "random_ratio": 19.12181313332643
+   },
+   {
+    "change": 24.59718132019043,
+    "distance": 2.1101136207580566,
+    "old_loss": 0.6503714919090271,
+    "old_accuracy": 0.04400000348687172,
+    "rate": 0.1,
+    "step": 300,
+    "new_loss": 0.06293675303459167,
+    "new_accuracy": 0.9562000036239624,
+    "ratio": 0.173894945624555,
+    "random_ratio": 14.465578691948147
+   },
+   {
+    "change": 25.539098739624023,
+    "distance": 2.9850258827209473,
+    "old_loss": 0.6970790028572083,
+    "old_accuracy": 0.010000000707805157,
+    "rate": 0.1,
+    "step": 1000,
+    "new_loss": 0.030835427343845367,
+    "new_accuracy": 0.9827999472618103,
+    "ratio": 0.12763357190395377,
+    "random_ratio": 10.617292362811252
+   },
+   {
+    "change": 14.949070930480957,
+    "distance": 0.44771960377693176,
+    "old_loss": 0.26429903507232666,
+    "old_accuracy": 0.8340000510215759,
+    "rate": 0.3,
+    "step": 1,
+    "new_loss": 0.46302685141563416,
+    "new_accuracy": 0.094200000166893,
+    "ratio": 0.49809886164035205,
+    "random_ratio": 41.43471941378195
+   },
+   {
+    "change": 17.39990234375,
+    "distance": 0.5590149760246277,
+    "old_loss": 0.34443435072898865,
+    "old_accuracy": 0.6800000071525574,
+    "rate": 0.3,
+    "step": 3,
+    "new_loss": 0.38692137598991394,
+    "new_accuracy": 0.6074000000953674,
+    "ratio": 0.464334363714986,
+    "random_ratio": 38.62599487047047
+   },
+   {
+    "change": 20.225631713867188,
+    "distance": 0.8132656812667847,
+    "old_loss": 0.45907166600227356,
+    "old_accuracy": 0.484000027179718,
+    "rate": 0.3,
+    "step": 10,
+    "new_loss": 0.35958436131477356,
+    "new_accuracy": 0.5961999893188477,
+    "ratio": 0.371002730827556,
+    "random_ratio": 30.86213448262437
+   },
+   {
+    "change": 22.995548248291016,
+    "distance": 1.5115028619766235,
+    "old_loss": 0.575224757194519,
+    "old_accuracy": 0.06200000271201134,
+    "rate": 0.3,
+    "step": 30,
+    "new_loss": 0.16228574514389038,
+    "new_accuracy": 0.8629999756813049,
+    "ratio": 0.22695630478388096,
+    "random_ratio": 18.879526801044708
+   },
+   {
+    "change": 24.832136154174805,
+    "distance": 2.230158567428589,
+    "old_loss": 0.6623125672340393,
+    "old_accuracy": 0.046000003814697266,
+    "rate": 0.3,
+    "step": 100,
+    "new_loss": 0.06244127079844475,
+    "new_accuracy": 0.949999988079071,
+    "ratio": 0.16610618167759852,
+    "random_ratio": 13.81766464601053
+   },
+   {
+    "change": 25.433034896850586,
+    "distance": 2.976513147354126,
+    "old_loss": 0.6917990446090698,
+    "old_accuracy": 0.0,
+    "rate": 0.3,
+    "step": 300,
+    "new_loss": 0.033903397619724274,
+    "new_accuracy": 0.9781999588012695,
+    "ratio": 0.12746702195077292,
+    "random_ratio": 10.60343778270701
+   },
+   {
+    "change": 26.13435935974121,
+    "distance": 4.2833428382873535,
+    "old_loss": 0.7277116179466248,
+    "old_accuracy": 0.0,
+    "rate": 0.3,
+    "step": 1000,
+    "new_loss": 0.011323383077979088,
+    "new_accuracy": 0.996999979019165,
+    "ratio": 0.09101992625216941,
+    "random_ratio": 7.571559374582271
+   }
+  ]
+ },
+ "h6": [
+  {
+   "share": 0.0,
+   "push": 58.385135650634766,
+   "one_step": 0.05834295600652695,
+   "after_100": 18.409194946289062,
+   "distance_100": 0.8196070790290833,
+   "new_accuracy_100": 0.8377999663352966,
+   "old_accuracy_100": 0.41200003027915955
+  },
+  {
+   "share": 0.25,
+   "push": 48.143009185791016,
+   "one_step": 0.048127975314855576,
+   "after_100": 15.526888847351074,
+   "distance_100": 0.7850010395050049,
+   "new_accuracy_100": 0.8073999881744385,
+   "old_accuracy_100": 0.7880000472068787
+  },
+  {
+   "share": 0.5,
+   "push": 45.24681854248047,
+   "one_step": 0.04522568732500076,
+   "after_100": 13.883354187011719,
+   "distance_100": 0.7627803087234497,
+   "new_accuracy_100": 0.8303999900817871,
+   "old_accuracy_100": 0.9300000667572021
+  },
+  {
+   "share": 0.75,
+   "push": 38.74948501586914,
+   "one_step": 0.03874020650982857,
+   "after_100": 12.322324752807617,
+   "distance_100": 0.7599194645881653,
+   "new_accuracy_100": 0.7523999810218811,
+   "old_accuracy_100": 0.9700000286102295
+  },
+  {
+   "share": 1.0,
+   "push": 38.131343841552734,
+   "one_step": 0.03811980411410332,
+   "after_100": 12.197427749633789,
+   "distance_100": 0.7265726923942566,
+   "new_accuracy_100": 0.7325999736785889,
+   "old_accuracy_100": 0.9740000367164612
+  }
+ ]
+}

@@ -1,7 +1,7 @@
 # Flat minima: flatter is farther
 
 **Proofs:** [`Reparam.lean`](../symmetry/Reparam.lean), [`LayerRescaling.lean`](LayerRescaling.lean), [`ProductModel.lean`](../../connection-to-how-training-works/edge-of-stability/ProductModel.lean).
-**Experiments:** [`flat_minima.ipynb`](flat_minima.ipynb), with the predictions written before the run in [`PREDICTIONS-flat-minima.md`](PREDICTIONS-flat-minima.md).
+**Experiments:** [`flat_minima.ipynb`](flat_minima.ipynb), with the predictions written before the run in [`PREDICTIONS-flat-minima.md`](PREDICTIONS-flat-minima.md) and, for the later checks, in [`PREDICTIONS-flat-minima-followup.md`](PREDICTIONS-flat-minima-followup.md).
 **In the repository:** the chapter [Symmetry: flat minima and normalisation](../symmetry/README.md) has the rescaling of a whole model; this page adds the rescaling of one layer against the next, and what a flat place is good for.
 
 > There is an old belief that a network generalises well when training ends in a flat
@@ -24,13 +24,14 @@
 
 **How to read this page.** Section 1 is the idea in one picture. Section 2 fixes the
 notation, with the standard names beside the book's words, and the models as pseudocode.
-Section 3 is an example you can do by hand. Sections 4 to 8 are five theorems, the one with
+Section 3 is an example you can do by hand. Sections 4 to 9 are six theorems, the one with
 the most other theorems under it first: flatter is farther, rescaling is a change of step
-size, the two limits on scaling the layers, the ReLU that allows it, and what a flat
-place buys. Section 9 is what trained networks do, and Section 10 is what to do with it.
+size, the two limits on scaling the layers, the ReLU that allows it, what a flat place
+buys, and a cost of an error that no scaling of the layers changes. Section 10 is what
+trained networks do, and Section 11 is what to do with it.
 
 **Prerequisites.** **You need:** the chapters [The kernel](../../why-networks-obey-it/the-kernel/README.md)
-and [Symmetry: flat minima and normalisation](../symmetry/README.md). Sections 6 and 9 meet the page
+and [Symmetry: flat minima and normalisation](../symmetry/README.md). Sections 6 and 10 meet the page
 [The edge of stability](../../connection-to-how-training-works/edge-of-stability/README.md).
 
 **Markers.** Each statement is marked. **Proved**: checked by Lean in the files above.
@@ -53,7 +54,8 @@ you like.
 
 The smallest model with two layers has two weights, and its output is their product,
 `outer × inner`. Every pair of weights on the curve `outer × inner = 1` is the same
-function. The sharpness of the loss at such a pair is `outer² + inner²`. It is 2 at the
+function. The sharpness of the loss at such a pair is `outer² + inner²` (**proved**,
+Section 9). It is 2 at the
 balanced pair `(1, 1)`, 4.25 at `(2, 0.5)` and 16.06 at `(4, 0.25)`.
 
 ![Two panels. Left: the plane of the two weights with the curve outer times inner equals 1 and three points on it: (1, 1) with strength 2, (2, 0.5) with strength 4.25 and (4, 0.25) with strength 16.06. Right: the loss across the valley at each of the three points, three parabolas of the same lowest value, the one at (4, 0.25) the narrowest.](rescaling-diagram.png)
@@ -115,6 +117,10 @@ def relative_sharpness(hessian, weights):
   costs `9 / 2 × 0.1² = 0.045` on average. In the model rescaled by 10 the same shift of
   0.1 costs `0.09 / 2 × 0.01 = 0.00045`, and a shift of the same share of the weight,
   which is now 1.0, costs `0.09 / 2 × 1 = 0.045` again.
+- **A share of each layer.** `outer = 2`, `inner = 0.5`, target 1. Make each weight 10%
+  larger: the output is `2.2 × 0.55 = 1.21` and the loss `0.21² / 2 = 0.02205`. At
+  `(1, 1)` it is the same, `1.1 × 1.1 = 1.21`. Add 0.1 to each weight instead: at
+  `(2, 0.5)` the loss is `(2.1 × 0.6 − 1)² / 2 = 0.0338`, and at `(1, 1)` it is 0.02205.
 
 ## 4. Theorem 1: flatter is farther
 
@@ -124,6 +130,8 @@ them by `c` before use. Then the error is the same, the loss curves `c²` times 
 every direction, and the nearest fit is `|c|` times as far from the start. Along one
 direction of the labels of strength `λ`, `strength × travel² = error²`, and rescaling
 does not touch the right side.
+
+**Rests on 5 theorems of the repository:** `rescaled_model_has_same_error`, `rescaled_model_is_flatter_by_scale_squared`, `rescaled_model_travels_farther_by_scale`, `fit_distances_scale_with_the_rescaling`, `rescaled_model_gives_same_outputs`.
 
 ```lean
 theorem flatter_is_farther
@@ -145,6 +153,8 @@ theorem flatter_is_farther
         = |scale| * GET_TRAVEL linear_predict labels start_weights
     error_is_kept ∧ loss_is_flatter ∧ fit_is_farther := by
 ```
+
+**Rests on 5 theorems of the repository:** `travel_along_a_direction_equals_residual_over_root_of_strength`, `root_of_squared_size_over_strength_equals_size_over_root`, `kernel_is_symmetric`, `length_of_pulled_back_solution_depends_on_kernel_only`, `travel_depends_on_the_kernel_only`.
 
 ```lean
 theorem strength_times_travel_squared_does_not_change
@@ -190,10 +200,14 @@ anything about the function before the units of the parameters are fixed.
 
 ***Measured** by the section C7 of [`flat_minima.ipynb`](flat_minima.ipynb), a least-squares model with 40 examples and 8 features written with parameters `c` times as large. Blue: the sharpness, on `old / c²`. Orange: the distance from the start to the nearest fit, on `old × |c|`. Red: `strength × travel²` along the sharpest direction, which does not change. Green: the formulas. The largest relative gaps are 1e-16, 1e-16 and 3e-14.*
 
+> **Key takeaway.** A flatness number means something only once the units of the parameters are fixed: ten times flatter is `√10` times farther.
+
 ## 5. Theorem 2: rescaling is a change of step size
 
 **In plain words.** One step of gradient descent on the rescaled model with the learning
 rate `lr` is one step on the old model with the learning rate `lr / c²`.
+
+**Rests on 3 theorems of the repository:** `rescaled_model_has_same_error`, `rescaled_model_gives_same_outputs`, `adjoint_of_rescaled_model`.
 
 ```lean
 theorem rescaling_is_a_change_of_step_size
@@ -225,12 +239,16 @@ training find" depends on the units.
 
 ***Measured** by the section C7 of [`flat_minima.ipynb`](flat_minima.ipynb), with `c = 2` and `lr = 0.0492`, half the edge of the rescaled model. Left: fifty steps on the rescaled model with `lr` (blue markers) and on the old model with `lr / c²` (purple line) give the same losses, to 2e-16. Right: the control in grey. The old model with `lr` itself is at twice its edge and diverges, so the equality is not an accident of a small step.*
 
+> **Key takeaway.** Rescaling a model changes how fast training goes and nothing about which functions it passes through.
+
 ## 6. Theorem 3: scaling the layers can make a fit as sharp as you like, and no flatter than twice the output
 
 **In plain words.** In the product model divide `outer` by `c` and multiply `inner` by
 `c`. The output is the same and the strength becomes `outer² / c² + c² × inner²`. For
 every bound there is a `c` that puts the strength above it. And for every `c` the
 strength is at least `2 × |outer × inner|`, twice the size of the output.
+
+**Rests on no other theorem of the repository** (both statements below; they use the definition of the strength).
 
 ```lean
 theorem a_fit_can_be_made_as_sharp_as_you_like
@@ -266,17 +284,25 @@ function can be written sharply. Flat says something: the function sets a floor,
 balanced way of writing it is the flattest. For deeper linear networks the flattest
 minima are reported to be the balanced ones as well ([@mulayoff2020unique],
 **recollected**). So a low sharpness is evidence about the function, and a high one is
-evidence about the function or about how it was written.
+evidence about the function or about how it was written. For a chain of `L` weights,
+`output = w_1 × … × w_L`, the strength was never under `L × |output|^(2 (L − 1) / L)` and
+the weights of equal size reached it, for `L` from 2 to 6 and 10 000 draws each
+(**measured**, one seed; it is the inequality of the arithmetic and geometric means, not in
+Lean).
 
 ![The strength against the scale c on log axes. Measured points lie on the curve outer squared over c squared plus c squared times inner squared, which has its lowest point at the balanced c of 1.37 on the dashed floor of twice the output, and rises without limit on both sides. Three squares mark the scales that pass the bounds 10, 1 000 and 1 000 000.](strength-against-the-scale.png)
 
 ***Measured** by the sections C2 to C4 of [`flat_minima.ipynb`](flat_minima.ipynb), for `outer = 1.5` and `inner = 0.8`. Blue: the strength after scaling the layers by `c`, from finite differences of the model. Green: the formula. Dashed: the floor `2 × |outer × inner| = 2.4`. Purple star: the balanced scale, which reaches the floor to 7e-16. Orange squares: the scales `√((bound + 1) / inner²)` for the bounds 10, 1 000 and 1 000 000; the strengths there are 11.1, 1 001 and 1 000 001. Of 10 000 random draws none is under the floor.*
+
+> **Key takeaway.** A sharp fit says nothing about the function; a flat one says a little, because the function sets a floor.
 
 ## 7. Theorem 4: a ReLU lets one layer be scaled up and the next down
 
 **In plain words.** A ReLU passes a positive scale through: `relu(c × x) = c × relu(x)`
 for `c ≥ 0`. So a hidden unit `outer × relu(inner × input)` gives the same output with
 `inner` multiplied by `c > 0` and `outer` divided by `c`.
+
+**Rests on 1 theorem of the repository:** `a_relu_passes_a_positive_scale_through`.
 
 ```lean
 theorem scaling_one_layer_up_and_the_next_down_keeps_the_output
@@ -289,15 +315,15 @@ theorem scaling_one_layer_up_and_the_next_down_keeps_the_output
       = GET_HIDDEN_UNIT_OUTPUT outer inner input := by
 ```
 
-It rests on `a_relu_passes_a_positive_scale_through` (**proved**).
-
 **Why it is true.** The larger of `c × x` and zero is `c` times the larger of `x` and
 zero, because multiplying by a number that is not negative keeps the order. The `c` comes
 out of the ReLU and cancels against the `1 / c`.
 
 **What it means.** This is the rescaling of part of the parameters that the note left
 open. It needs `c` to be positive, and it needs an activation that passes a scale
-through: a ReLU or a leaky ReLU does, a tanh does not. In a trained network with two hidden layers of 64
+through: a ReLU does (**proved**). On the 10 000 draws of the first check a leaky ReLU
+did too (largest gap 4.4e-16), and a tanh changed the output by more than 0.001 in 94% of
+the draws (**measured**). In a trained network with two hidden layers of 64
 ReLU units (training loss 0.0006), multiplying the first layer by `c` and dividing the
 second by `c` changed the outputs on 2 000 new inputs by at most 5.6e-16 of their
 largest size. The sharpness went from 39.9 to 785 at `c = 0.1` (19.7 times) and to 2 220
@@ -312,12 +338,16 @@ digits (all three predicted: **held**, one seed).
 
 ***Measured** by the section P1 of [`flat_minima.ipynb`](flat_minima.ipynb), one trained network, one seed. Blue: the largest eigenvalue of the Hessian of the training loss after the first layer is multiplied by `c` and the second divided by `c`. Green: the relative sharpness, the largest eigenvalue of `D H D`. The function is the same at all five scales (the outputs change by at most 5.6e-16 of their largest size). The solver agrees with the exact Hessian to 2e-15.*
 
+> **Key takeaway.** With a ReLU between two layers, how the size is split between them is not a property of the function.
+
 ## 8. Theorem 5: a flat place is one where an error in the weights is cheap
 
 **In plain words.** Along one direction let the loss be `strength / 2 × weight²`. Move the
 weight by `shift` up and by `shift` down. On average the loss rises by
 `strength / 2 × shift²`. If the shift is a fixed share of the weight, that cost does not
 change when the model is rescaled.
+
+**Rests on no other theorem of the repository** (both statements below).
 
 ```lean
 theorem the_mean_cost_of_a_shift_of_the_weight_is_half_the_strength_times_the_shift_squared
@@ -344,21 +374,105 @@ theorem the_cost_of_a_relative_shift_does_not_change_under_rescaling
 rescaling the strength is divided by `c²` and a shift that is a share of the weight is
 multiplied by `c`, so its square brings the `c²` back.
 
-**What it means.** This is what a flat minimum is good for with the units fixed: noise in
-the weights, a rounding of them, or a small change of the data that moves the best
-weights costs little. Sharpness-aware minimisation looks for such places by lowering the
-loss at the worst nearby weights ([@foret2021sharpness], **recollected**). Its radius is
-in the units of the weights, so it has the problem of Theorem 1. Measuring the shift as
-a share of each weight removes it; this is called adaptive sharpness
-([@kwon2021asam], **recollected**), and here it is the relative sharpness. It does not
-change under the rescaling of Theorem 1 or the scaling of the layers of Theorem 4
-(**proved** for one direction, **measured** for a network in Section 7).
+**What it means.** This is what a flat minimum is good for with the units fixed: an error
+in the weights of a given size costs little. In the least-squares model written with
+parameters 2 and 10 times as large, Gaussian noise of standard deviation 0.01 and rounding to
+a grid of step 0.01 cost `1 / c²` as much as before, within 0.3% of `trace(H) / c²` times
+`0.01² / 2` and `0.01² / 24` (**measured**, 20 000 draws, one seed). A change of the data is a
+different matter. A change of the labels moves the best parameters `c` times as far in the
+model that is `c²` times flatter, so keeping the old parameters costs exactly the same
+(0.0862 at `c` of 0.1, 1 and 10), and a change of length 1 along the pattern of any of the 8
+directions costs 0.5, whatever its strength, from 19 to 81 (**measured**, one seed). So a
+flat place does not by itself make a change of the labels cheap. Sharpness-aware
+minimisation looks for flat places by lowering the loss at the worst nearby weights
+([@foret2021sharpness], **recollected**). Its radius is in the units of the weights, so it
+has the problem of Theorem 1. Measuring the shift as a share of each weight removes it; this
+is called adaptive sharpness ([@kwon2021asam], **recollected**), and here it is the relative
+sharpness. The cost of such a shift does not change under the rescaling of Theorem 1
+(**proved** for one direction) or the scaling of the layers of Theorem 4 (**proved** for two
+weights in a row, Section 9).
 
 ![Two panels on log axes. Left: the measured mean cost of a shift against the size of the shift for three directions of strengths 81.3, 32.4 and 19.2, each on its line strength over two times shift squared. Right: against the scale c, the cost of a shift of 1 percent of the weights is level, and the cost of a fixed shift of 0.01 falls as one over c squared.](cost-of-a-shift.png)
 
 ***Measured** by the sections C5 and C6 of [`flat_minima.ipynb`](flat_minima.ipynb), the least-squares model of C7. Left: the mean of the loss at the weights shifted up and down along a direction, minus the loss at the weights, for three of the eight directions (markers), on `strength / 2 × shift²` (green), to 2e-12. Right: the same model rescaled by `c`. Blue: a shift of 1% of the size of the weights costs the same at every `c`. Orange: a shift of the fixed size 0.01 costs `1 / c²` of what it did (green, dashed).*
 
-## 9. What trained networks do
+> **Key takeaway.** A flat place makes an error of a fixed size cheap; only the cost of an error that is a share of the weight is the same in all units tried here.
+
+## 9. Theorem 6: the cost of a share of each layer ignores the scaling of the layers
+
+**In plain words.** Two weights in a row, with the output `outer × inner`. Make `outer`
+larger by a share of itself and `inner` by a share of itself. The cost of this does not
+change when one layer is scaled up and the next down. At a fit it is
+`target² × (outer_share + inner_share + outer_share × inner_share)² / 2`: only the target and
+the two shares are in it.
+
+**Two layers, proved (22 Dec 2026).** [`LayerRescaling.lean`](LayerRescaling.lean)
+
+**Rests on no other theorem of the repository.**
+
+```lean
+theorem the_cost_of_shifting_each_layer_by_a_share_of_itself_does_not_change_under_scaling_the_layers
+    {scale : ℝ}
+    (scale_ne_zero : scale ≠ 0)
+    (outer inner target outer_share inner_share : ℝ) :
+    let get_cost := fun (an_outer an_inner : ℝ) =>
+      (an_outer * (1 + outer_share) * (an_inner * (1 + inner_share)) - target) ^ 2 / 2
+    get_cost (outer / scale) (scale * inner) = get_cost outer inner
+      ∧ (outer * inner = target →
+          get_cost outer inner
+            = target ^ 2
+                * (outer_share + inner_share + outer_share * inner_share) ^ 2 / 2) := by
+```
+
+*Read aloud:* for any scale that is not zero, the cost of the two shifts is the same before
+and after scaling the layers, and at a fit it is the formula above.
+
+**Why it is true.** The output after the two shifts is
+`outer × inner × (1 + outer_share) × (1 + inner_share)`. The weights enter only through
+`outer × inner`, and scaling one layer up and the next down keeps that product. At a fit
+the product is the target, and what is left over the target is
+`target × (outer_share + inner_share + outer_share × inner_share)`.
+
+![Two panels on log axes against the scale c from 0.1 to 10, for the weights 1/c and c with the target 1. Left: the measured sharpness falls from 100 to 2 at c equal to 1 and rises to 100 again, on the line outer squared plus inner squared. Right: the cost of shifting each weight by 10 percent of itself is a level line at 0.022, while the control, shifting each weight by 0.1, falls from 0.52 to 0.022 at c equal to 1 and rises again.](shares-of-two-layers.png)
+
+***Measured** by the section F1 of [`flat_minima.ipynb`](flat_minima.ipynb), the two weights `1 / c` and `c` with the target 1. Left: the sharpness `outer² + inner²` (green curve, **proved**; markers measured) is 2 at `c = 1` and 100.01 at `c` of 0.1 and 10. Right: each weight made 10% larger (blue) costs 0.02205 at every `c`, on the formula (green). Grey: the control, 0.1 added to each weight, costs 0.02205 at `c = 1` and 0.5202 at `c` of 0.1 and 10. Over 10 000 random draws the theorem holds to 7e-13.*
+
+**The curve in the left panel.** It is the sharpness of the fit, `outer² + inner²`, and it
+is **proved**. In plain words: at a fit, the largest curvature of the loss is the sum of the
+squares of the two weights.
+
+```lean
+theorem the_sharpness_of_a_fit_of_two_weights_in_a_row_is_the_sum_of_their_squares
+    (outer inner target : ℝ)
+    (the_model_fits : outer * inner = target)
+    (outer_shift inner_shift size : ℝ) :
+    let get_cost := fun (an_outer an_inner : ℝ) => (an_outer * an_inner - target) ^ 2 / 2
+    let get_output_change := fun (an_outer_shift an_inner_shift : ℝ) =>
+      inner * an_outer_shift + outer * an_inner_shift
+    let sharpness := outer ^ 2 + inner ^ 2
+    get_cost (outer + outer_shift) (inner + inner_shift)
+        = (get_output_change outer_shift inner_shift + outer_shift * inner_shift) ^ 2 / 2
+      ∧ get_output_change outer_shift inner_shift ^ 2
+          ≤ sharpness * (outer_shift ^ 2 + inner_shift ^ 2)
+      ∧ get_output_change (size * inner) (size * outer) ^ 2
+          = sharpness * ((size * inner) ^ 2 + (size * outer) ^ 2) := by
+```
+
+*Why it is true:* to first order the output moves by `inner × outer_shift + outer × inner_shift`,
+whose square is at most `(outer² + inner²)` times the squared length of the shift, with
+equality along `(inner, outer)`. The page on
+[the edge of stability](../../connection-to-how-training-works/edge-of-stability/README.md) has a
+figure of its own for this theorem (its Theorem 9).
+
+**What it means.** This is the second kind of rescaling, and the answer to it is the same as
+for the first: measure the error as a share of each weight. For a whole layer of many units
+it is not in Lean. In the trained network of Section 7, giving every one of the 128 hidden
+units its own scale between 0.1 and 10 changed no output (4.5e-16), multiplied the sharpness
+by 62 and left the relative sharpness at 1.4744 (**measured**, one seed of scales).
+
+> **Key takeaway.** Errors that are shares of the weights see the function and not how it is split between two layers.
+
+## 10. What trained networks do
 
 Large studies report that measures built on sharpness are among the better predictors of
 the gap, and that many measures built on the size of the weights are not
@@ -403,26 +517,30 @@ seed). The page [The edge of stability](../../connection-to-how-training-works/e
 
 ***Measured** by the section P3 of [`flat_minima.ipynb`](flat_minima.ipynb), the twelve networks of the last figure. Green, dashed: `2 / learning rate`, the edge of stability. With all the data in each step (red) the sharpness ends on that line for the three larger learning rates. Smaller batches (blue, 16) end flatter at every learning rate.*
 
-## 10. What to do with it
+## 11. What to do with it
 
 - **Do not compare two models by sharpness unless their weights are in the same units.**
-  Rescaling changes the sharpness by `c²` and scaling the layers by any factor above one,
-  with the function unchanged (**proved**). Different normalisation layers, weight decay
+  Rescaling changes the sharpness by `c²`, and scaling one layer up and the next down
+  changes it too, with the function unchanged (**proved**). Different normalisation layers, weight decay
   or initial scales are different units. In a trained ReLU network, scaling the first layer by 10 and the second by 1/10 changed no output and multiplied the sharpness by 56 (**measured**).
 - **Read a sharp minimum as no evidence and a flat one as some.** A function can be
   written as sharply as you like and no flatter than its floor (**proved** for the
   product model).
 - **If you report a flatness, report one that rescaling cannot fake.** Use the sharpness
-  for shifts that are a share of each weight, or `sharpness × size of the weights²`
-  (**proved** invariant for one direction). The relative sharpness of that network was 1.4744 at all five scales (**measured**).
+  for shifts that are a share of each weight. For one weight,
+  `sharpness × weight²` is unchanged by a change of its scale (**proved**). For two layers the
+  sharpness of the fit times the squared size of the weights is not such a number: scaling one
+  layer up and the next down changes it (in the product model it is `(outer² + inner²)²`). In the network of Section 7 that product was 946 and 2 316 times larger at the scales 0.1 and 10, while the relative sharpness was 1.4744 at all five (**measured**, one seed).
 - **Balance the layers before measuring.** Among the ways of writing a function the
   balanced one is the flattest (**proved** for the product model), so the sharpness after
   balancing is a property of the function.
 - **To get a flat place, raise the learning rate before reaching for a special
   optimiser.** A fit holds only where the sharpness is under `2 / lr` (**proved** for a
   model that is linear in its weights). Across twelve networks the final sharpness followed the learning rate with a rank correlation of −0.97 (**measured**, one seed). Do not expect a smaller gap from that alone: the prediction that the flatter networks would have the smaller gap **failed** in the same run.
-- **Count the price.** A flatter way of writing the same function has weights that are
-  farther from the start, and one step is then a smaller step (**proved**).
+- **Count the price.** Under a change of scale, a flatter way of writing the same
+  function has weights that are farther from the start, and one step is then a smaller
+  step (**proved**). Balancing two layers is the other way round: the balanced writing is
+  the flattest and its weights are the smallest (**proved** for the product model).
 
 ## How this meets the squiggly line
 
@@ -435,14 +553,16 @@ is the part that is not: twice the size of the output, which the function fixes.
 
 ## What is not shown
 
-- **Deep networks, exactly.** Theorem 4 is one hidden unit and Theorem 3 is two weights.
-  For a network the scaling of the layers is **measured** in Section 7, and the floor of
-  the sharpness over all ways of writing a deep network is not derived here. **Open.**
-- **Whether flat valleys generalise once the units are fixed.** Section 9 is one small
+- **Deep networks, exactly.** Theorem 4 is one hidden unit and Theorems 3 and 6 are two
+  weights. For a layer of many units the invariance is **measured** (Sections 7 and 9) and
+  not in Lean. The floor for a chain of weights is **measured** and not in Lean. The floor of
+  the sharpness over all ways of writing a deep ReLU network is not derived here. **Open.**
+- **Whether flat valleys generalise once the units are fixed.** Section 10 is one small
   test, twelve networks and one seed. It is not an answer. **Open.**
-- **Why a flat place should mean a small gap.** Theorem 5 says an error in the weights is
-  cheap there. That a small change of the data moves the best weights only a little, and
-  that this is the gap, is **argued** here and not proved.
+- **Why a flat place should mean a small gap.** Theorem 5 says an error in the weights of a
+  given size is cheap there. It does not follow that new data cost less: in the least-squares
+  model a change of the labels cost the same at every flatness (**measured**, Section 8).
+  What would link flatness to the gap is **open**.
 - **Other symmetries.** Permuting the hidden units, and the scale freedom of weights that
   feed a normalisation, are in the chapter [Symmetry: flat minima and normalisation](../symmetry/README.md).
 
@@ -453,7 +573,7 @@ cd book/connection-to-regularisation-losses-and-games/flat-minima
 python -m jupyter nbconvert --to notebook --execute --inplace flat_minima.ipynb
 ```
 
-It runs in about a minute on a processor. The last cell of the notebook gives the command used here. The predictions were written first, in [`PREDICTIONS-flat-minima.md`](PREDICTIONS-flat-minima.md): seven checks of formulas, which all hold and each of which has a control that fails as it should, and three hypotheses, of which two held and one failed.
+It runs in about five minutes on a processor. The last cell of the notebook gives the command used here. The predictions were written first, in [`PREDICTIONS-flat-minima.md`](PREDICTIONS-flat-minima.md): seven checks of formulas, which all hold and each of which has a control that fails as it should, and three hypotheses, of which two held and one failed. The later file has two more checks of formulas, with their controls, and six hypotheses (on layer scaling in the network, activations, noise, a change of the labels and the floor of a chain), all of which held.
 
 ## Check yourself
 
@@ -481,9 +601,10 @@ It runs in about a minute on a processor. The last cell of the notebook gives th
 - Scaling one layer up and the next down keeps the function of a ReLU unit, can make the
   fit as sharp as you like, and cannot make it flatter than twice the output
   (**proved**).
-- A flat place is one where a shift of the weights is cheap, `strength / 2 × shift²`, and
-  only a shift measured as a share of the weight has a cost that rescaling does not
-  change (**proved**).
+- A flat place is one where a shift of the weights is cheap, `strength / 2 × shift²`
+  (**proved**). A shift that is a share of each weight has a cost that rescaling and the
+  scaling of two layers do not change (**proved**); a shift of a fixed size does not
+  (**measured**).
 - **Measured**, one seed: in a trained ReLU network scaling the layers by 10 changed no output and made the loss 56 times sharper, and the relative sharpness did not move; across twelve networks the sharpness followed the learning rate (rank correlation −0.97). The prediction that flatter networks have the smaller gap **failed** (rank correlation −0.73).
 
 ## Bibliography

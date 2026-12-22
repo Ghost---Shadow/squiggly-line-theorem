@@ -327,4 +327,78 @@ theorem memory_gap_after_many_steps_is_product_of_gates
       Finset.prod_range_succ]
     linear_combination forget_gates step_count * earlier_steps
 
+/-! ### The size of the signal, and depth with and without the skip
+
+In plain English. Three facts that follow from "a skip keeps points apart".
+
+A branch that sends zero to zero and has slope at most `slope_limit` changes the
+length of the signal by at most that share: the output of the layer with the
+skip is between `1 - slope_limit` and `1 + slope_limit` times as long as its
+input. Take the second input to be zero in the two theorems above.
+
+Without the skip, a stack of `depth` copies of a layer of slope `slope_limit`
+brings two inputs within `slope_limit ^ depth` of their distance: under one, the
+gap dies with depth.
+
+With the skip, the gap after `depth` layers is at least
+`(1 - slope_limit) ^ depth` of the gap between the inputs: it cannot reach
+zero. -/
+
+/-- **A skip keeps the size of the signal within the slope of the branch.** -/
+theorem a_skip_keeps_the_size_of_the_signal_within_the_slope_of_the_branch
+    (slope_is_bounded : LipschitzWith slope_limit branch)
+    (the_branch_sends_zero_to_zero : branch 0 = 0)
+    (input : Space) :
+    (1 - slope_limit) * ‖input‖ ≤ ‖ADD_SKIP branch input‖
+      ∧ ‖ADD_SKIP branch input‖ ≤ (1 + slope_limit) * ‖input‖ := by
+  have the_layer_sends_zero_to_zero : ADD_SKIP branch 0 = 0 := by
+    simp [ADD_SKIP, the_branch_sends_zero_to_zero]
+  constructor
+  · have kept := skip_keeps_points_apart slope_is_bounded input 0
+    simpa [the_layer_sends_zero_to_zero, dist_zero_right] using kept
+  · have grown :=
+      (residual_layer_slope_is_at_most_one_plus_branch slope_is_bounded).dist_le_mul input 0
+    simpa [the_layer_sends_zero_to_zero, dist_zero_right] using grown
+
+/-- **Without a skip the gap between two inputs dies with depth.** A stack of
+`depth` copies of a layer of slope at most `slope_limit` brings two inputs
+within `slope_limit ^ depth` times their distance. -/
+theorem without_a_skip_the_gap_is_at_most_the_slope_to_the_depth
+    {layer : Space → Space}
+    (slope_is_bounded : LipschitzWith slope_limit layer)
+    (depth : ℕ)
+    (input other_input : Space) :
+    dist (layer^[depth] input) (layer^[depth] other_input)
+      ≤ (slope_limit : ℝ) ^ depth * dist input other_input := by
+  have stack := (slope_is_bounded.iterate depth).dist_le_mul input other_input
+  simpa using stack
+
+/-- **With a skip the gap after any depth is at least a fixed share to the
+depth.** After `depth` residual layers two outputs are at least
+`(1 - slope_limit) ^ depth` of the distance between their inputs. -/
+theorem with_a_skip_the_gap_is_at_least_the_kept_share_to_the_depth
+    (slope_is_bounded : LipschitzWith slope_limit branch)
+    (the_slope_is_at_most_one : slope_limit ≤ 1)
+    (depth : ℕ)
+    (input other_input : Space) :
+    (1 - (slope_limit : ℝ)) ^ depth * dist input other_input
+      ≤ dist ((ADD_SKIP branch)^[depth] input) ((ADD_SKIP branch)^[depth] other_input) := by
+  have the_kept_share_is_not_negative : (0 : ℝ) ≤ 1 - slope_limit := by
+    have : (slope_limit : ℝ) ≤ 1 := by exact_mod_cast the_slope_is_at_most_one
+    linarith
+  induction depth with
+  | zero => simp
+  | succ depth so_far =>
+    rw [Function.iterate_succ_apply', Function.iterate_succ_apply', pow_succ]
+    have one_more := skip_keeps_points_apart slope_is_bounded
+      ((ADD_SKIP branch)^[depth] input) ((ADD_SKIP branch)^[depth] other_input)
+    simp only at one_more
+    calc (1 - (slope_limit : ℝ)) ^ depth * (1 - slope_limit) * dist input other_input
+        = (1 - slope_limit) * ((1 - (slope_limit : ℝ)) ^ depth * dist input other_input) := by
+          ring
+      _ ≤ (1 - slope_limit)
+            * dist ((ADD_SKIP branch)^[depth] input) ((ADD_SKIP branch)^[depth] other_input) :=
+          mul_le_mul_of_nonneg_left so_far the_kept_share_is_not_negative
+      _ ≤ _ := one_more
+
 end SquigglyLine

@@ -1,0 +1,343 @@
+{
+ "checks": {
+  "C1 one step through the test row": {
+   "passed": true,
+   "detail": "largest difference 3.11e-15"
+  },
+  "C1 control: weight decay breaks it": {
+   "passed": true,
+   "detail": "largest difference 4.90e-02"
+  },
+  "C2 same training errors at every step": {
+   "passed": true,
+   "detail": "largest gap 9.99e-16"
+  },
+  "C2 one step is r - rate K r": {
+   "passed": true,
+   "detail": "largest difference 5.14e-16"
+  },
+  "C2 control: another kernel": {
+   "passed": true,
+   "detail": "largest gap 0.0579"
+  },
+  "C3 same predictions at every step": {
+   "passed": true,
+   "detail": "largest gap 4.44e-15; answers moved by up to 1.16"
+  },
+  "C3 control: another kernel": {
+   "passed": true,
+   "detail": "gap 0.243"
+  },
+  "C3 control: another test row": {
+   "passed": true,
+   "detail": "gap 0.638"
+  },
+  "C3 control: another start answer": {
+   "passed": true,
+   "detail": "gap 0.5"
+  },
+  "C3 control: another learning rate": {
+   "passed": true,
+   "detail": "gap 0.0731 at step 10"
+  },
+  "C4 same answer at the fit": {
+   "passed": true,
+   "detail": "largest gap 1.22e-15"
+  },
+  "C4 the fits pass through the labels": {
+   "passed": true,
+   "detail": "largest miss 1.11e-15"
+  },
+  "C4 control: another test row": {
+   "passed": true,
+   "detail": "largest gap 0.638"
+  },
+  "C4 model C: same rows, other kernel, shared inverse, same answers": {
+   "passed": true,
+   "detail": "answer gap 1.55e-15, kernel difference 1.5"
+  },
+  "C4 model C: its 'fit' misses the labels": {
+   "passed": true,
+   "detail": "largest miss 0.592"
+  },
+  "H0 descent reaches the fit": {
+   "passed": true,
+   "detail": "gap 4.33e-15 after 1712 steps"
+  },
+  "C5 same travel": {
+   "passed": true,
+   "detail": "relative gap 0.00e+00, travel 1.82"
+  },
+  "C5 control: another kernel": {
+   "passed": true,
+   "detail": "relative difference 0.0442"
+  },
+  "C6 same fitted curve": {
+   "passed": true,
+   "detail": "largest gap 1.33e-15"
+  },
+  "C6 control: another start curve, same start errors": {
+   "passed": true,
+   "detail": "largest gap 0.5; start errors differ by 4.0e-16"
+  },
+  "C7 same slope limit and nearest distances": {
+   "passed": true,
+   "detail": "slope 8.734, gap 9.7e-13; nearest gap 3.6e-16; mean nearest 0.06967, mean vertical 0.2422"
+  },
+  "C7 control: another kernel": {
+   "passed": true,
+   "detail": "slope differs by 0.154, a distance by 0.0121"
+  },
+  "C8 inverse bound never broken": {
+   "passed": true,
+   "detail": "largest observed/bound 0.5795"
+  },
+  "C8 aligned case meets the bound": {
+   "passed": true,
+   "detail": "relative gap 3.3e-15"
+  },
+  "C8 control: without 1/other_floor it is broken": {
+   "passed": true,
+   "detail": "largest observed/bound 401"
+  },
+  "C9 correction bound never broken": {
+   "passed": true,
+   "detail": "largest observed/bound 0.4237"
+  },
+  "C9 control: without the second term it is broken": {
+   "passed": true,
+   "detail": "largest observed/bound 1.61e+03"
+  },
+  "C10 fitted-curve bound never broken": {
+   "passed": true,
+   "detail": "largest observed/bound 0.9949 over 50000 inputs"
+  },
+  "C10 far example": {
+   "passed": true,
+   "detail": "observed 0.0909, bound 0.3091"
+  },
+  "C10 near-threshold example": {
+   "passed": true,
+   "detail": "observed 9.0909, bound 9.0909"
+  },
+  "C10 control: without the second term it is broken": {
+   "passed": true,
+   "detail": "observed 9.0909 against 0.0000"
+  },
+  "H1 slope 1 for small kernel gaps": {
+   "passed": true,
+   "detail": "slope 0.9998"
+  },
+  "H1 saturates for large gaps": {
+   "passed": true,
+   "detail": "slope 0.0747"
+  },
+  "H1 slope 1 when the features move": {
+   "passed": true,
+   "detail": "slope 1.0000"
+  },
+  "H2 the threshold amplifies": {
+   "passed": true,
+   "detail": "ratio p=20 to p=100 is 42.4"
+  },
+  "H3 the bound is loose for random changes": {
+   "passed": true,
+   "detail": "median observed/bound 3.59e-07, largest 2.24e-05"
+  },
+  "H4 Adam parts two models with one kernel": {
+   "passed": true,
+   "detail": "largest gap 1.04"
+  },
+  "H4 momentum 0.9 keeps them together": {
+   "passed": true,
+   "detail": "largest gap 1.11e-15"
+  },
+  "H4 weight decay 0.1 keeps them together": {
+   "passed": true,
+   "detail": "largest gap 9.99e-16"
+  },
+  "H4 minibatches of 4 keeps them together": {
+   "passed": true,
+   "detail": "largest gap 1.11e-15"
+  },
+  "H5 alignment tracks agreement": {
+   "passed": false,
+   "detail": "Spearman 0.332 over 91 pairs"
+  }
+ },
+ "numbers": {
+  "C1_gap": 3.1086244689504383e-15,
+  "C1_control_weight_decay": 0.04904911298932069,
+  "C3_gap": 4.440892098500626e-15,
+  "C3_answers_moved": 1.1611230704836002,
+  "C2_error_gap": 9.992007221626409e-16,
+  "C2_formula_gap": 5.142885049840707e-16,
+  "C2_control_other_kernel": 0.05787550002379735,
+  "C3_control_another kernel": 0.24289964565256592,
+  "C3_control_another test row": 0.6384050982789613,
+  "C3_control_another start answer": 0.5000000000000007,
+  "C3_control_another learning rate": 0.07314236935599777,
+  "C4_gap": 1.2212453270876722e-15,
+  "C4_label_miss": 1.1102230246251565e-15,
+  "C4_control_row": 0.6384050982789621,
+  "C4_model_C": {
+   "row_gap": 2.6645352591003757e-15,
+   "kernel_gap": 1.5012320470067322,
+   "answer_gap": 1.5543122344752192e-15,
+   "label_miss": 0.5922526656144677
+  },
+  "H0_gap": 4.3298697960381105e-15,
+  "H0_steps": 1712,
+  "C5_travels": {
+   "A: 25 weights": 1.8202498144191168,
+   "R: A rotated": 1.8202498144191168,
+   "M: 70 weights": 1.8202498144191168,
+   "control: another kernel": 1.90062525973737
+  },
+  "C5_gap": 0.0,
+  "C5_control": 0.044156271673019276,
+  "C6_gap": 1.3322676295501878e-15,
+  "C6_control_start_curve": 0.5001211375806882,
+  "C6_start_residual_gap": 4.0134652266013515e-16,
+  "C7": {
+   "slope": 8.733971895753802,
+   "slope_gap": 9.71667191151937e-13,
+   "nearest_gap": 3.608224830031759e-16,
+   "mean_nearest": 0.06966942845598213,
+   "mean_vertical": 0.2422209195727408,
+   "control_slope": 8.579797309548132,
+   "control_nearest_gap": 0.01209907481262984,
+   "control_mean_nearest": 0.06876611405011876,
+   "control_mean_vertical": 0.2428855464808132
+  },
+  "C8": {
+   "worst_ratio": 0.5795277154640684,
+   "median_ratio": 0.1027367729918805,
+   "aligned_relative_gap": 3.3306690738754696e-15,
+   "control_worst_ratio": 400.7645239339314,
+   "control_broken_share": 0.6265
+  },
+  "C9": {
+   "worst_ratio": 0.42367117537776083,
+   "median_ratio": 0.02849128598321727,
+   "control_worst_ratio": 1609.5404645650035,
+   "control_broken_share": 0.434
+  },
+  "C10": {
+   "worst_ratio": 0.994943319148577,
+   "median_ratio": 0.019514962219523715,
+   "far": [
+    0.09090909090909083,
+    0.30909090909090914,
+    0.19999999999999996
+   ],
+   "near": [
+    9.09090909090908,
+    9.090909090909085,
+    0.0
+   ]
+  },
+  "C10_picture": {
+   "largest_difference": 0.01846057308179272,
+   "largest_bound": 10.343498183190402,
+   "kernel_gap": 0.07222310615269283,
+   "floor": 0.28281506182713306
+  },
+  "H1": {
+   "small_slope": 0.9998252874946943,
+   "large_slope": 0.07470564305452439,
+   "feature_slope": 1.000034497743185,
+   "floor": 0.19469912881686777
+  },
+  "H2": {
+   "medians": {
+    "20": 120.59021888951656,
+    "22": 30.026217122376803,
+    "25": 16.035567760330107,
+    "30": 9.113585588784616,
+    "40": 6.623735725859911,
+    "60": 4.090426981553662,
+    "100": 2.847404581536238,
+    "200": 1.720712124713169
+   },
+   "ratio_20_over_100": 42.350925355488286,
+   "median_floor": {
+    "20": 2.6244917494327063e-05,
+    "22": 0.00030751649045538895,
+    "25": 0.0009529679162283115,
+    "30": 0.001995288406593127,
+    "40": 0.004133803497708927,
+    "60": 0.006507953400141776,
+    "100": 0.009233550452158013,
+    "200": 0.010880907939253032
+   },
+   "median_fit_size": {
+    "20": 4.0093344090204095,
+    "22": 1.7893360365566835,
+    "25": 1.408934476227978,
+    "30": 1.2395219132202207,
+    "40": 1.0919816028087346,
+    "60": 1.0328508050145755,
+    "100": 0.9803864679246802,
+    "200": 0.9632431490055597
+   },
+   "relative_at_20": 30.077366112990326,
+   "relative_at_100": 2.904369526400883
+  },
+  "H3": {
+   "median_ratio": 3.585270833482378e-07,
+   "largest_ratio": 2.236278152897739e-05
+  },
+  "H4": {
+   "Adam": 1.0399865893134923,
+   "momentum 0.9": 1.1102230246251565e-15,
+   "weight decay 0.1": 9.992007221626409e-16,
+   "minibatches of 4": 1.1102230246251565e-15
+  },
+  "H5": {
+   "spearman": 0.3323140627488454,
+   "spearman_with_error_sum": -0.2740404523013219,
+   "pair_count": 91,
+   "seeds": 1,
+   "alignment_range": [
+    0.11559889781536514,
+    0.9703615919724167
+   ],
+   "disagreement_range": [
+    0.17274811539815715,
+    0.4251732114233638
+   ],
+   "test_error_range": [
+    0.28514405647424734,
+    0.42830650251646335
+   ],
+   "target_spread": 1.5044076804880095,
+   "largest_train_loss": 0.024080121889710426
+  },
+  "H5_after_the_run": {
+   "both depth 1": {
+    "spearman": 0.7961038961038961,
+    "pair_count": 21,
+    "mean_dissimilarity": 0.17198277297925332,
+    "mean_disagreement": 0.2998002286906605
+   },
+   "both depth 3": {
+    "spearman": 0.5714285714285714,
+    "pair_count": 21,
+    "mean_dissimilarity": 0.1484232987997082,
+    "mean_disagreement": 0.3206098722847544
+   },
+   "mixed depths": {
+    "spearman": -0.02071428571428571,
+    "pair_count": 49,
+    "mean_dissimilarity": 0.8109938994564629,
+    "mean_disagreement": 0.3334218703738512
+   }
+  }
+ },
+ "passed": 40,
+ "total": 41,
+ "failed": [
+  "H5 alignment tracks agreement"
+ ]
+}

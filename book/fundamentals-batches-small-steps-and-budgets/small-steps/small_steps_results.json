@@ -1,0 +1,180 @@
+{
+  "T1": {
+    "passed": true,
+    "smallest_gap": "4.53e-08"
+  },
+  "T1 control": {
+    "passed": true,
+    "counts_that_break_it": {
+      "quarter turn": 4095,
+      "half turn": 4094,
+      "full turn": 4084,
+      "two turns": 4047,
+      "-3 radians": 4094
+    }
+  },
+  "T2": {
+    "passed": true,
+    "largest_across_part": "2.8e-16",
+    "smallest_margin": "4.53e-08"
+  },
+  "T2 control": {
+    "passed": true,
+    "length_with_64_plates_at_90": "6.1e-17",
+    "bound": "0.9807"
+  },
+  "T3": {
+    "passed": true,
+    "smallest_gap": "4.29e-06",
+    "first_allowed_N": 4
+  },
+  "T3 control a": {
+    "passed": true,
+    "kept": "0.00243",
+    "bound": "0.98800"
+  },
+  "T3 control b": {
+    "passed": true,
+    "kept": -27.0,
+    "bound": -11.0
+  },
+  "T4": {
+    "passed": true,
+    "relative_gap": "1.3e-13"
+  },
+  "T4 control": {
+    "passed": true,
+    "cubic_total": 0.0024000000000000007
+  },
+  "T5": {
+    "passed": true,
+    "relative_gap": "1.6e-13"
+  },
+  "T5 control": {
+    "passed": true,
+    "square_total": 0.1200000000000003
+  },
+  "T6": {
+    "passed": true,
+    "smallest_gap": "0.00e+00"
+  },
+  "T6 control": {
+    "passed": true,
+    "gap_at_turn_2_and_N_2": "-0.0880"
+  },
+  "T7": {
+    "passed": true,
+    "smallest_gap": "0.00e+00"
+  },
+  "T7 control": {
+    "passed": true,
+    "largest_excess": "1.000"
+  },
+  "T8": {
+    "passed": true,
+    "smallest_gap": "1.11e-07"
+  },
+  "T8 control": {
+    "passed": true,
+    "gap_for_turns_pi_pi_0": "-1.1250"
+  },
+  "H0": {
+    "passed": true,
+    "N_times_loss_ratio": "1.2335",
+    "pi_squared_over_8": "1.2337"
+  },
+  "H0 control": {
+    "passed": true,
+    "N_times_summed_cost_ratio": "1.0000"
+  },
+  "H1": {
+    "passed": true,
+    "one_step_slope": "2.032",
+    "end_error_slope": "-1.016"
+  },
+  "H1 control": {
+    "passed": true,
+    "one_step_slope": "1.000",
+    "end_error_slope": "-0.009"
+  },
+  "H2": {
+    "passed": true,
+    "lag_slope": "0.996",
+    "loss_slope": "1.995"
+  },
+  "H2 control": {
+    "passed": true,
+    "loss_slope": "1.323"
+  },
+  "H3": {
+    "passed": true,
+    "slope": "1.999",
+    "fit_loss": "1.2e-14"
+  },
+  "H3 control": {
+    "passed": true,
+    "slope": "1.189",
+    "fit_loss": "1.2e-01"
+  },
+  "H4": {
+    "passed": false,
+    "median_ratio": "1.000"
+  },
+  "H4 control": {
+    "passed": true,
+    "median_ratio": "1.000"
+  },
+  "T9": {
+    "passed": true,
+    "smallest_extra": "1.06e-07",
+    "equal_steps_extra": "4.4e-16"
+  },
+  "T9 control": {
+    "passed": true,
+    "one_step_then_nothing": "4.243",
+    "equal_steps": "6.000"
+  },
+  "T10": {
+    "passed": true,
+    "smallest_above_floor": "1.05e-12",
+    "minimiser_gap": "1.1e-05",
+    "equality_gap": "2.2e-16",
+    "best_whole_is_a_neighbour": true
+  },
+  "T10 control": {
+    "passed": true,
+    "floor_with_2_1_broken": [
+      true,
+      true,
+      true
+    ],
+    "total_with_negative_rates": "-1.300",
+    "floor": "0.693"
+  },
+  "T11": {
+    "passed": true,
+    "smallest_gap": "7.99e-13"
+  },
+  "T11 control a": {
+    "passed": true,
+    "kept": "0.8171",
+    "floor": "0.9000"
+  },
+  "T11 control b": {
+    "passed": true,
+    "kept": -27.0,
+    "floor": -11.0
+  },
+  "H5": {
+    "passed": true,
+    "slopes": {
+      "1.5": -0.4762,
+      "2": -0.999,
+      "3": -2.0
+    }
+  },
+  "H5 control": {
+    "passed": true,
+    "slope_for_p_1": "0.0000"
+  }
+}

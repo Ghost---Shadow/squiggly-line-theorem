@@ -911,6 +911,72 @@ theorem weights_that_fit_with_a_weak_spare_feature_for_each_training_point_are_a
     field_simp
     ring
 
+/-! ## Two questions of a training run: which labels are wrong, and how much decay
+
+In plain English. With one spare feature of height `√floor` for each training
+point, a fit goes through every label, so the spare weight of a point carries
+exactly what the waves left of its label, divided by the height. A label far
+from what the waves say has a large spare weight.
+
+A weight with strength `s` and decay `d` keeps `s / (s + d)` of its target `a`,
+so it is off by `a * d / (s + d)`, and noise `σ` in the labels enters it with
+the spread `σ * √s / (s + d)`. The expected squared error is the sum of the two
+squares. It is least at `d = σ² / a²`, whatever the strength: the classical
+best ridge. -/
+
+/-- **With a spare feature for each training point, the spare weight is what
+the waves left of the label, over the height of the spare feature.** -/
+theorem the_spare_weight_of_a_training_point_is_what_the_waves_left_of_its_label_over_the_height
+    (wave_part label spare_weight floor : ℝ)
+    (the_floor_is_positive : 0 < floor)
+    (the_point_is_fitted : wave_part + Real.sqrt floor * spare_weight = label) :
+    spare_weight = (label - wave_part) / Real.sqrt floor := by
+  have the_height_is_positive : 0 < Real.sqrt floor := Real.sqrt_pos.mpr the_floor_is_positive
+  rw [eq_div_iff the_height_is_positive.ne']
+  linarith [mul_comm spare_weight (Real.sqrt floor)]
+
+/-- **The expected squared error of a readout weight is least at the decay
+`noise² / target²`, whatever the strength.** The error is the squared bias
+`(target * decay / (strength + decay))²` plus the variance
+`noise² * strength / (strength + decay)²`. -/
+theorem the_expected_squared_error_of_a_readout_weight_is_least_at_the_decay_noise_squared_over_target_squared
+    (strength target noise decay : ℝ)
+    (the_strength_is_positive : 0 < strength)
+    (the_target_is_not_zero : target ≠ 0)
+    (the_decay_is_not_negative : 0 ≤ decay) :
+    let squared_bias := (target * decay / (strength + decay)) ^ 2
+    let variance := noise ^ 2 * strength / (strength + decay) ^ 2
+    let best_decay := noise ^ 2 / target ^ 2
+    let least_error := noise ^ 2 * target ^ 2 / (target ^ 2 * strength + noise ^ 2)
+    least_error ≤ squared_bias + variance
+      ∧ (target * best_decay / (strength + best_decay)) ^ 2
+          + noise ^ 2 * strength / (strength + best_decay) ^ 2 = least_error := by
+  intro squared_bias variance best_decay least_error
+  have target_squared_is_positive : 0 < target ^ 2 := by positivity
+  have the_sum_is_positive : 0 < strength + decay := by linarith
+  have the_other_sum_is_positive : 0 < target ^ 2 * strength + noise ^ 2 := by
+    have := mul_pos target_squared_is_positive the_strength_is_positive
+    have := sq_nonneg noise
+    linarith
+  constructor
+  · have as_one_fraction : squared_bias + variance
+        = (target ^ 2 * decay ^ 2 + noise ^ 2 * strength) / (strength + decay) ^ 2 := by
+      simp only [squared_bias, variance]
+      field_simp
+    rw [as_one_fraction]
+    simp only [least_error]
+    rw [div_le_div_iff₀ the_other_sum_is_positive (by positivity)]
+    nlinarith [mul_nonneg the_strength_is_positive.le
+      (sq_nonneg (target ^ 2 * decay - noise ^ 2))]
+  · have the_best_sum : strength + best_decay
+        = (target ^ 2 * strength + noise ^ 2) / target ^ 2 := by
+      simp only [best_decay]
+      field_simp
+    rw [the_best_sum]
+    simp only [best_decay, least_error]
+    field_simp
+    ring
+
 end TentClock
 
 end SquigglyLine

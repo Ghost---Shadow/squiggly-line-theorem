@@ -24,8 +24,23 @@ with `param_count` parameters and `data_count` data. The budget fixes
 * `chinchilla_optimal` : the same with the floor added.
 * `balanced_is_optimal_for_any_common_power` : the same when both terms fall as a common
   power of their size.
+* `with_unequal_powers_the_two_terms_of_the_best_split_are_in_the_ratio_of_the_powers` :
+  when the model term falls as `param_count ^ param_power` and the data term as
+  `data_count ^ data_power`, the sum of the two terms is never under a number that the
+  budget fixes, and it equals that number when `param_power * param_term = data_power * data_term`.
+* `the_budget_fixes_a_product_of_powers_of_the_two_terms` : the product behind that number.
+* `with_unequal_powers_no_split_of_the_same_budget_beats_the_one_in_the_ratio_of_the_powers` :
+  the two joined: no split of the same budget does better.
+
+In plain English, for unequal powers. Write `u` for the model term and `v` for the data
+term. The budget fixes `u ^ data_power * v ^ param_power`. The weighted inequality of the
+means says `u + v` is at least `(param_power + data_power)` times a weighted product of
+`u / data_power` and `v / param_power`, and that product depends only on what the budget
+fixes. The two are equal when `u / data_power = v / param_power`. So at the best split the
+term with the smaller power is the larger one.
 -/
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
+import Mathlib.Analysis.MeanInequalities
 import «reading-the-proofs».«reading-a-proof».Style
 
 namespace SquigglyLine
@@ -246,5 +261,200 @@ theorem balanced_is_optimal_for_any_common_power
     (by rw [← Real.mul_rpow balanced_param_count_pos.le
           balanced_data_count_pos.le,
         ← Real.mul_rpow param_count_pos.le data_count_pos.le, same_budget])
+
+/-- **With unequal powers the two terms of the best split are in the ratio of the
+powers.** The sum of the two terms is at least a number that depends only on a
+weighted product of them, and equals it when
+`param_power * param_term = data_power * data_term`. -/
+theorem with_unequal_powers_the_two_terms_of_the_best_split_are_in_the_ratio_of_the_powers
+    {param_power data_power param_term data_term : ℝ}
+    (param_power_pos : 0 < param_power) (data_power_pos : 0 < data_power)
+    (param_term_pos : 0 < param_term) (data_term_pos : 0 < data_term) :
+    let total_power := param_power + data_power
+    let least_sum :=
+      total_power * ((param_term / data_power) ^ (data_power / total_power)
+        * (data_term / param_power) ^ (param_power / total_power))
+    least_sum ≤ param_term + data_term
+      ∧ (param_power * param_term = data_power * data_term →
+          least_sum = param_term + data_term) := by
+  intro total_power least_sum
+  have total_power_pos : 0 < total_power := by simp only [total_power]; linarith
+  have the_weights_add_to_one :
+      data_power / total_power + param_power / total_power = 1 := by
+    rw [← add_div, add_comm]
+    exact div_self total_power_pos.ne'
+  have the_means := Real.geom_mean_le_arith_mean2_weighted
+    (div_nonneg data_power_pos.le total_power_pos.le)
+    (div_nonneg param_power_pos.le total_power_pos.le)
+    (div_nonneg param_term_pos.le data_power_pos.le)
+    (div_nonneg data_term_pos.le param_power_pos.le) the_weights_add_to_one
+  have the_arithmetic_mean :
+      data_power / total_power * (param_term / data_power)
+        + param_power / total_power * (data_term / param_power)
+        = (param_term + data_term) / total_power := by
+    field_simp
+  rw [the_arithmetic_mean] at the_means
+  constructor
+  · calc least_sum
+        ≤ total_power * ((param_term + data_term) / total_power) :=
+          mul_le_mul_of_nonneg_left the_means total_power_pos.le
+      _ = param_term + data_term := by field_simp
+  · intro in_the_ratio_of_the_powers
+    have the_same_base : data_term / param_power = param_term / data_power := by
+      rw [div_eq_div_iff param_power_pos.ne' data_power_pos.ne']
+      linarith
+    simp only [least_sum]
+    rw [the_same_base, ← Real.rpow_add (div_pos param_term_pos data_power_pos),
+      the_weights_add_to_one, Real.rpow_one]
+    simp only [total_power]
+    field_simp
+    linarith
+
+/-- **The budget fixes a product of powers of the two terms.** With the model term
+`param_cost / param_count ^ param_power` and the data term
+`data_cost / data_count ^ data_power`, the product
+`model_term ^ data_power * data_term ^ param_power` depends on the two counts only
+through `param_count * data_count`. -/
+theorem the_budget_fixes_a_product_of_powers_of_the_two_terms
+    {param_cost data_cost param_count data_count param_power data_power : ℝ}
+    (param_cost_pos : 0 < param_cost) (data_cost_pos : 0 < data_cost)
+    (param_count_pos : 0 < param_count) (data_count_pos : 0 < data_count) :
+    (param_cost / param_count ^ param_power) ^ data_power
+        * (data_cost / data_count ^ data_power) ^ param_power
+      = param_cost ^ data_power * data_cost ^ param_power
+          / (param_count * data_count) ^ (param_power * data_power) := by
+  rw [Real.div_rpow param_cost_pos.le (Real.rpow_nonneg param_count_pos.le _),
+    Real.div_rpow data_cost_pos.le (Real.rpow_nonneg data_count_pos.le _),
+    ← Real.rpow_mul param_count_pos.le, ← Real.rpow_mul data_count_pos.le,
+    Real.mul_rpow param_count_pos.le data_count_pos.le, mul_comm data_power param_power]
+  field_simp
+
+/-- **With unequal powers no split of the same budget beats the one whose terms
+are in the ratio of the powers.** Take a split with
+`param_power * model term = data_power * data term`. Any other split with the
+same `param_count * data_count` has a loss above the floor at least as large.
+In plain English: the two theorems above, joined. The least sum depends on the
+two terms only through `model_term ^ data_power * data_term ^ param_power`,
+which the budget fixes, and the split in the ratio of the powers reaches it. -/
+theorem with_unequal_powers_no_split_of_the_same_budget_beats_the_one_in_the_ratio_of_the_powers
+    {param_cost data_cost param_power data_power : ℝ}
+    {best_param_count best_data_count param_count data_count : ℝ}
+    (param_cost_pos : 0 < param_cost) (data_cost_pos : 0 < data_cost)
+    (param_power_pos : 0 < param_power) (data_power_pos : 0 < data_power)
+    (best_param_count_pos : 0 < best_param_count)
+    (best_data_count_pos : 0 < best_data_count)
+    (param_count_pos : 0 < param_count) (data_count_pos : 0 < data_count)
+    (same_budget : best_param_count * best_data_count = param_count * data_count)
+    (in_the_ratio_of_the_powers :
+      param_power * (param_cost / best_param_count ^ param_power)
+        = data_power * (data_cost / best_data_count ^ data_power)) :
+    param_cost / best_param_count ^ param_power + data_cost / best_data_count ^ data_power
+      ≤ param_cost / param_count ^ param_power + data_cost / data_count ^ data_power := by
+  have total_power_pos : 0 < param_power + data_power := by linarith
+  -- The weighted product depends on the two terms only through one product of powers.
+  have the_weighted_product :
+      ∀ model_term data_term : ℝ, 0 < model_term → 0 < data_term →
+        (model_term / data_power) ^ (data_power / (param_power + data_power))
+            * (data_term / param_power) ^ (param_power / (param_power + data_power))
+          = (model_term ^ data_power * data_term ^ param_power
+              / (data_power ^ data_power * param_power ^ param_power))
+            ^ (1 / (param_power + data_power)) := by
+    intro model_term data_term model_term_pos data_term_pos
+    rw [div_eq_mul_one_div data_power (param_power + data_power),
+      div_eq_mul_one_div param_power (param_power + data_power),
+      Real.rpow_mul (div_pos model_term_pos data_power_pos).le,
+      Real.rpow_mul (div_pos data_term_pos param_power_pos).le,
+      ← Real.mul_rpow (Real.rpow_nonneg (div_pos model_term_pos data_power_pos).le _)
+        (Real.rpow_nonneg (div_pos data_term_pos param_power_pos).le _),
+      Real.div_rpow model_term_pos.le data_power_pos.le,
+      Real.div_rpow data_term_pos.le param_power_pos.le, div_mul_div_comm]
+  have best_model_term_pos : 0 < param_cost / best_param_count ^ param_power :=
+    div_pos param_cost_pos (Real.rpow_pos_of_pos best_param_count_pos _)
+  have best_data_term_pos : 0 < data_cost / best_data_count ^ data_power :=
+    div_pos data_cost_pos (Real.rpow_pos_of_pos best_data_count_pos _)
+  have model_term_pos : 0 < param_cost / param_count ^ param_power :=
+    div_pos param_cost_pos (Real.rpow_pos_of_pos param_count_pos _)
+  have data_term_pos : 0 < data_cost / data_count ^ data_power :=
+    div_pos data_cost_pos (Real.rpow_pos_of_pos data_count_pos _)
+  have the_budget_fixes_the_product :
+      (param_cost / best_param_count ^ param_power) ^ data_power
+          * (data_cost / best_data_count ^ data_power) ^ param_power
+        = (param_cost / param_count ^ param_power) ^ data_power
+          * (data_cost / data_count ^ data_power) ^ param_power := by
+    rw [the_budget_fixes_a_product_of_powers_of_the_two_terms param_cost_pos data_cost_pos
+        best_param_count_pos best_data_count_pos,
+      the_budget_fixes_a_product_of_powers_of_the_two_terms param_cost_pos data_cost_pos
+        param_count_pos data_count_pos, same_budget]
+  have the_best_split_reaches_the_least :=
+    (with_unequal_powers_the_two_terms_of_the_best_split_are_in_the_ratio_of_the_powers
+      param_power_pos data_power_pos best_model_term_pos best_data_term_pos).2
+      in_the_ratio_of_the_powers
+  have any_split_is_above_the_least :=
+    (with_unequal_powers_the_two_terms_of_the_best_split_are_in_the_ratio_of_the_powers
+      param_power_pos data_power_pos model_term_pos data_term_pos).1
+  rw [the_weighted_product _ _ best_model_term_pos best_data_term_pos,
+    the_budget_fixes_the_product] at the_best_split_reaches_the_least
+  rw [the_weighted_product _ _ model_term_pos data_term_pos] at any_split_is_above_the_least
+  linarith
+
+/-- **The best split of a budget, in closed form.** For every budget the
+parameter count
+`(param_power * param_cost * budget ^ data_power / (data_power * data_cost))
+  ^ (1 / (param_power + data_power))`,
+with the rest of the budget as data, uses the whole budget and has its two terms
+in the ratio of the powers. By the theorem above no split of that budget does
+better. -/
+theorem the_best_split_of_a_budget_in_closed_form
+    {param_cost data_cost param_power data_power budget : ℝ}
+    (param_cost_pos : 0 < param_cost) (data_cost_pos : 0 < data_cost)
+    (param_power_pos : 0 < param_power) (data_power_pos : 0 < data_power)
+    (budget_pos : 0 < budget) :
+    let best_param_count :=
+      (param_power * param_cost * budget ^ data_power / (data_power * data_cost))
+        ^ (1 / (param_power + data_power))
+    let best_data_count := budget / best_param_count
+    0 < best_param_count ∧ 0 < best_data_count
+      ∧ best_param_count * best_data_count = budget
+      ∧ param_power * (param_cost / best_param_count ^ param_power)
+          = data_power * (data_cost / best_data_count ^ data_power) := by
+  intro best_param_count best_data_count
+  have total_power_pos : 0 < param_power + data_power := by linarith
+  have the_base_is_positive :
+      0 < param_power * param_cost * budget ^ data_power / (data_power * data_cost) :=
+    div_pos (mul_pos (mul_pos param_power_pos param_cost_pos)
+      (Real.rpow_pos_of_pos budget_pos _)) (mul_pos data_power_pos data_cost_pos)
+  have best_param_count_pos : 0 < best_param_count :=
+    Real.rpow_pos_of_pos the_base_is_positive _
+  have best_data_count_pos : 0 < best_data_count := div_pos budget_pos best_param_count_pos
+  have the_count_to_the_total_power :
+      best_param_count ^ param_power * best_param_count ^ data_power
+        = param_power * param_cost * budget ^ data_power / (data_power * data_cost) := by
+    rw [← Real.rpow_add best_param_count_pos]
+    simp only [best_param_count]
+    rw [← Real.rpow_mul the_base_is_positive.le,
+      one_div_mul_cancel total_power_pos.ne', Real.rpow_one]
+  have the_data_count_to_its_power :
+      best_data_count ^ data_power
+        = budget ^ data_power / best_param_count ^ data_power := by
+    simp only [best_data_count]
+    exact Real.div_rpow budget_pos.le best_param_count_pos.le _
+  refine ⟨best_param_count_pos, best_data_count_pos, ?_, ?_⟩
+  · simp only [best_data_count]
+    field_simp
+  · rw [the_data_count_to_its_power]
+    have the_first_power_is_positive : 0 < best_param_count ^ param_power :=
+      Real.rpow_pos_of_pos best_param_count_pos _
+    have the_second_power_is_positive : 0 < best_param_count ^ data_power :=
+      Real.rpow_pos_of_pos best_param_count_pos _
+    have the_budget_power_is_positive : 0 < budget ^ data_power :=
+      Real.rpow_pos_of_pos budget_pos _
+    have cleared :
+        best_param_count ^ param_power * best_param_count ^ data_power
+            * (data_power * data_cost)
+          = param_power * param_cost * budget ^ data_power := by
+      rw [the_count_to_the_total_power]
+      field_simp
+    field_simp
+    linarith
 
 end SquigglyLine

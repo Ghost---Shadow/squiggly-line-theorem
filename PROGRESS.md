@@ -43,7 +43,7 @@ chapter lacks any of the four is also an item.
 <!-- burndown:start -->
 ![Burn-down chart: items still to do against the date, with the straight line to zero](book/notes/burndown.svg)
 
-**ETA 2027-03-20.** 517.0 items are left. The pace so far is 41 items per working day (290 items ticked on 7 working days), and the project is worked on 1 day a week, so that is 12.5 more working days. That is a short history, and the items are not of equal size, so treat it as a guess, not a promise. 6 more items were ticked in overtime, outside the working day. They lower the items left and are not counted in the pace. As of 2026-12-22. The blue line is read from git (every commit that changed this list); the dashed line is the straight line to zero at that pace. When items are added to the list the blue line goes up; such a step is not counted in the pace.
+**ETA 2027-03-24.** 539.0 items are left. The pace so far is 41 items per working day (290 items ticked on 7 working days), and the project is worked on 1 day a week, so that is 13.0 more working days. That is a short history, and the items are not of equal size, so treat it as a guess, not a promise. 6 more items were ticked in overtime, outside the working day. They lower the items left and are not counted in the pace. As of 2026-12-23. The blue line is read from git (every commit that changed this list); the dashed line is the straight line to zero at that pace. When items are added to the list the blue line goes up; such a step is not counted in the pace.
 <!-- burndown:end -->
 
 ## First priority since 2 Dec 2026: the egg carton model
@@ -127,6 +127,9 @@ Placeholder rows (the author, 22 Dec 2026: "create placeholder models/pages for 
 - [ ] A denoiser that runs heat backwards: the failed prediction about `sin(12x)` (ratio 2.93 against 3), with more training points and more seeds
 - [ ] A denoiser that runs heat backwards: a network trained until it copies its training set, and the order in which the gentle and the steep parts are learned (the rows Benign overfitting and Spectral bias, now one network and one seed)
 - [x] A model with every cell of its row proved (asked 22 Dec 2026: "can you think of a variant which would have all green ticks everywhere", then "go for it"): `book/why-networks-obey-it/a-tent-stack-on-a-clock/README.md`. A fixed stack of tent layers in two phases on a clock of whole numbers, skips, a whitening norm, amplitudes `1 / f` and one trained layer. `TentClock.lean` with 29 theorems, the notebook `tent_clock.ipynb` (two runs, each with its own predictions file), 13 figures, a row of 17 proved cells, rules D8 and F10. Three cells are proved in a narrower form (Vanishes as the clock grows, Warp to within rounding, Double descent for the noise in the weights), and the page has a section on what the green row does not mean. Failed and reported: the first run (waves in one phase cannot tell a place from its mirror place), P1 parts a and c, two controls of C2, and C18 and C21a by rounding
+- [x] A tent stack on a clock: the questions people ask about a training run, as a section of the page (asked 22 Dec 2026): 22 questions with what each means in the model, the answer and its status. Three were worked out for it, with their own predictions file and notebook (`tent_clock_questions.ipynb`): the spare weights find the wrong labels (one theorem; precision 1.00 in an easy case), the noise level from the training error (recollected, measured), and the best weight decay `noise² / target²` (one theorem, measured). Rules N9, R2, T2, S2, S6, S10, A3, O2, O13 and H6, and six formulas
+- [ ] A tent stack on a clock: the questions still marked "not yet" in Section 15 (batch size, delayed generalisation on the clock, Adam and cross-entropy, how the noise part falls with more training places)
+- [ ] A tent stack on a clock: the wrong-label finder on a hard case (errors near the size of the noise, a target the waves do not contain)
 - [ ] A tent stack on a clock: `TentClock.lean` in the style of `book/notes/lean/STYLE.md`, by a helper (step 4)
 - [ ] A tent stack on a clock: the loss of the whole trained layer is the sum of the losses of its directions, in Lean (recollected; the same gap as for the matrix denoiser)
 - [ ] A tent stack on a clock: gradient descent from zero ends at the shortest weights that fit, in Lean (recollected)
@@ -186,6 +189,43 @@ The same `x` with two different `y`. In the five steps of `CLAUDE.md`. Done on 2
 - [ ] Contradicting labels: a stronger weight decay against merging, and early stopping
 - [ ] Contradicting labels: inputs of more than one dimension, and more than two classes
 - [ ] Contradicting labels: the Lean file was written in the house style in one pass; a second reader for the style (step 4)
+
+### The pages of "If you train models", to the quality of the double descent page and with everything proved (asked 22 Dec 2026)
+
+The author, 22 Dec 2026: "bring all the pages mentioned under 'If you train models' in README.md upto quality and proving everything". Three helpers read the 20 pages against the double descent page (22 Dec 2026): about 230 claims are not proved, about 160 of them were judged within reach of Lean.
+
+- [x] The claims the audit found wrong or stronger than their theorem, corrected on 14 pages and in rules A15, O1, F3 and F7 (22 Dec 2026): flat minima (two), edge of stability (two), spectral bias (two), depth against width, the dimpled manifold (the headline), lottery tickets (two), same kernel, batch size, the compute budget, travel, pruning and forgetting, double descent (two), a self-link on signals through depth, and a robustness section on Slope
+- [x] Five of the six short pages the table links, each rebuilt in the layout of the double descent page with its own predictions file, notebook, figures and Lean statements (22 Dec 2026; the author: "these ones", so the links stay on these pages): `small-steps`, `bias-variance`, `compute-budget`, `batch-size`, `same-kernel-early-access`
+- [x] The sixth short page, `skip-and-norm`, in the same layout (22 Dec 2026)
+- [x] Travel, rebuilt in that layout with one experiment in place of two tables (22 Dec 2026)
+- [x] Proved for those pages (22 Dec 2026): equal steps are the cheapest split; a best number of steps when each has a price; any loss of one step; a small enough floor beats no floor; no split of a budget beats the one in the ratio of the powers; two steps are within `rate² × ‖features‖² × ‖push‖` of one; three separate batches; early stopping and its weight decay differ by at most a half; training changes the slope by at most the travel times the slope of the features
+- [ ] Small steps: `N × (1 − cos(distance / N)^N)` tends to `distance² / 2`; more plates never hurt for any number of plates within a right angle; the lag `speed / stiffness` of a moving quadratic well
+- [ ] Bias and variance: the split for many directions with uncorrelated noise; the best floor for two directions (the root of the stated equation, and that it is the only one); the theorem of the best decay as a statement about a real fit with random noise
+- [ ] Compute budget: the best parameter count in closed form, that it is the only minimiser, and the growth `budget ^ (b / (a + b))`
+- [ ] Same kernel: gradient descent tends to the fit formula below the edge; a bound for every step when the kernels nearly agree; rotated features give equal answers under momentum and weight decay; the bound on the inverse from the smallest eigenvalue (now assumed); one example where Adam gives different answers
+- [ ] Travel: with tight features and a kernel that grows, the bigger model's travel is strictly smaller; the number of gradient steps bounded above and below from the strengths; some move attains the slope bound
+- [x] Momentum away from the edge, in Lean (22 Dec 2026, three theorems in `Optimisers.lean`): over the edge a flipping state grows by one factor below −1; under it every real growth factor is inside −1 to 1; a step multiplies the energy by the momentum. Not done: that every state shrinks when the error does not swing, as one theorem (argued from the two real factors)
+- [x] The compute budget with unequal powers, in Lean (22 Dec 2026, two theorems in `ComputeBudget.lean`): the sum of the two terms is never under a number the budget fixes, and equals it when `param_power × model term = data_power × data term`
+- [ ] The compute budget: a model term derived from a bound, not chosen
+- [x] Batch size: three batches, with the term of order `step size³` exactly, in Lean (22 Dec 2026, `three_small_steps_against_one_big_step_have_a_term_of_order_the_step_size_cubed`)
+- [ ] Batch size: any number of batches, as one theorem
+- [x] Flat minima: a flatness that no scaling of the layers changes, in Lean for two weights in a row (22 Dec 2026, in `LayerRescaling.lean`)
+- [ ] Flat minima: the same for a layer of many units
+- [x] Skips: the size of the signal stays within the slope of the branch; without a skip the gap between two inputs dies as `slope ^ depth`; with a skip it keeps at least `(1 − slope) ^ depth`, in Lean (22 Dec 2026, three theorems in `Residual.lean`)
+- [x] The sharpness of a fit of two weights in a row is `outer² + inner²`, in Lean (23 Dec 2026, `the_sharpness_of_a_fit_of_two_weights_in_a_row_is_the_sum_of_their_squares`)
+- [x] Training changes the slope of the model by at most the travel times the slope of the features, and the best split of a budget in closed form, in Lean (22 Dec 2026)
+- [ ] Skips and normalisation: a branch of slope one that merges two inputs; the angle after `n` plates with a bypass halves its tangent each time and never reaches zero; the length after `n` such plates grows without limit; the depth theorems for layers that differ
+- [ ] Slope: for a straight line the nearest distance is the vertical error over `√(1 + slope²)`; the two-labels floor on any metric space, and that some model reaches it; the smallest move when a label is attained
+- [ ] What the loss cannot see: equal first two moments give equal expected squared error; a ReLU network of any depth has expected squared output `2 × |x|² / d_in`; an output bias adds its mean square
+- [ ] Pruning and forgetting: the weights never move farther than the travel when a fit exists (without "must be fitted"); steps projected off the old features keep the old outputs; one new input moves the weights by exactly `(error / |features|²) × features`
+- [ ] Signals through depth: weights of mean zero and variance `v` give a unit of mean square `v × |x|²`, and half of it after a ReLU; layers of norm at most `g` grow the output and the gradient by at most `g ^ depth`; a stack of sigmoid layers has slope at most `(|w| / 4) ^ depth`
+- [ ] Edge of stability and spectral bias: under the momentum edge every state tends to zero; no step size beats the rate `(M − m) / (M + m)` for strengths between `m` and `M`; the balanced step swaps two points over the edge
+- [ ] Flat minima: a positive rescaling of each weight keeps the Hessian scaled by the weights; for `L` weights in a row the least sharpness of a fit, reached when the weights are equal in size
+- [ ] Fitting the noise without paying: repeated features give the same shortest fit; the share of noise an orthogonal projection of rank `D` keeps is `D / n`
+- [ ] The dimpled manifold: weight decay, noise, the worst step and two layers on a curved sheet (proved for a flat sheet only)
+- [ ] Depth against width: one hidden layer needs slope over error units, as a lower bound (the upper bound is proved)
+- [ ] Each page of the table in the layout of the double descent page, with its remaining argued and recollected claims proved or measured: What the loss cannot see, Travel, Slope, signals through depth, weight decay and early stopping, pruning and forgetting, depth against width, skips and normalisation, batches, steps and budgets, bias and variance, same kernel
+- [ ] The same for the pages that are near the layout: fitting the noise without paying, the dimpled manifold, edge of stability, spectral bias, flat minima, lottery tickets, and the double descent page itself (15 claims not proved)
 
 ### The open problems of the page on smoothing (asked 22 Dec 2026)
 

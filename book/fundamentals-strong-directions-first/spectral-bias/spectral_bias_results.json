@@ -120,17 +120,57 @@
     "model P5": [
       0,
       30
+    ],
+    "model M1 0.0 1.1": [
+      0,
+      31
+    ],
+    "model M1 0.0 0.9": [
+      0,
+      32
+    ],
+    "model M1 0.5 1.1": [
+      0,
+      33
+    ],
+    "model M1 0.5 0.9": [
+      0,
+      34
+    ],
+    "model M1 0.9 1.1": [
+      0,
+      35
+    ],
+    "model M1 0.9 0.9": [
+      0,
+      36
+    ],
+    "model momentum": [
+      0,
+      37
+    ],
+    "model Z1": [
+      0,
+      38
+    ],
+    "model H9": [
+      0,
+      39
+    ],
+    "H10 noise labels, 20 draws": [
+      0,
+      40
     ]
   },
   "device": "CPU",
-  "numpy_version": "2.4.2",
-  "torch_version": "2.6.0+cu124",
+  "numpy_version": "2.5.1",
+  "torch_version": "2.14.0+cpu",
   "label_count": 40,
   "feature_count": 60,
   "C1": {
     "passed": true,
-    "detail": "largest relative gap 9.57e-11, tolerance 1e-9",
-    "largest_relative_gap": 9.571587966661355e-11,
+    "detail": "largest relative gap 8.51e-11, tolerance 1e-9",
+    "largest_relative_gap": 8.506062521007607e-11,
     "rates": [
       0.04,
       0.02,
@@ -188,28 +228,48 @@
     "C12 with inputs drawn at random": {
       "conclusion_fails": true,
       "detail": "part not along the wave up to 0.21"
+    },
+    "M1 at 0.9 times the edge": {
+      "conclusion_fails": false,
+      "largest_size": 2.7783999999999924
+    },
+    "M1b late sizes at 0.9 times the edge": {
+      "conclusion_fails": true,
+      "detail": "largest size over steps 100 to 200: 1.59e-02; smallest size at step 60 over the edge: 5.6e+04"
+    },
+    "M2 at 1.1 times the edge": {
+      "conclusion_fails": true,
+      "detail": "lower root -1.772"
+    },
+    "M3 without the cross term": {
+      "conclusion_fails": true,
+      "detail": "gap 4.75"
+    },
+    "Z1 with strength 0.01": {
+      "conclusion_fails": true,
+      "detail": "its error moved by 1.000"
     }
   },
   "C2": {
     "passed": true,
-    "detail": "largest amount below the line 4.44e-16, above the exponential 1.16e-15, zero-strength share differs from 1 by 1.11e-15",
-    "largest_below_line": 4.440892098500626e-16,
-    "largest_above_exponential": 1.1596983547059911e-15,
-    "zero_strength_gap": 1.1102230246251565e-15
+    "detail": "largest amount below the line 5.55e-16, above the exponential 1.13e-15, zero-strength share differs from 1 by 9.99e-16",
+    "largest_below_line": 5.551115123125783e-16,
+    "largest_above_exponential": 1.1327964687862032e-15,
+    "zero_strength_gap": 9.992007221626409e-16
   },
   "C3": {
     "passed": true,
-    "detail": "largest (stronger share \u2212 weaker share) 1.60e-15 over 39 neighbouring pairs",
-    "largest_order_violation": 1.5959455978986633e-15
+    "detail": "largest (stronger share \u2212 weaker share) 1.39e-15 over 39 neighbouring pairs",
+    "largest_order_violation": 1.3877787807814459e-15
   },
   "C4": {
     "passed": true,
-    "detail": "largest (noise share fitted \u2212 t \u00d7 rate) 2.60e-15, largest (error \u2212 bound) -1.11e-15, t = 0..200",
-    "largest_noise_excess": 2.6000027124599692e-15,
+    "detail": "largest (noise share fitted \u2212 t \u00d7 rate) 2.25e-15, largest (error \u2212 bound) -1.11e-15, t = 0..200",
+    "largest_noise_excess": 2.2533356841319734e-15,
     "largest_error_excess": -1.1102230246251565e-15,
-    "noise_share_at_200": 0.18135117052136546,
+    "noise_share_at_200": 0.18135117052136596,
     "budget_at_200": 0.2,
-    "error_at_200": 0.008222061762367248,
+    "error_at_200": 0.008222061762367233,
     "bound_at_200": 0.010000000000000002
   },
   "C5": {
@@ -280,16 +340,16 @@
       0.995
     ],
     "smallest_margins": [
-      0.10637894486118493,
-      0.0012270462715759933,
-      1.2454317204979581e-05
+      0.10637894486118471,
+      0.0012270462715754382,
+      1.2454317204313448e-05
     ],
     "weak_share_at_the_clock_reading_5": [
-      0.6063789448611849,
-      0.951227046271576,
-      0.995012454317205
+      0.6063789448611847,
+      0.9512270462715754,
+      0.9950124543172043
     ],
-    "strong_share_there": 0.006570483042414643
+    "strong_share_there": 0.0065704830424147525
   },
   "C7": {
     "passed": true,
@@ -298,48 +358,48 @@
     "error_at_steps": {
       "0": 2.0,
       "1": 1.0599999999999998,
-      "4": 1.30937346,
-      "40": 1.0002184744987097
+      "4": 1.3093734599999998,
+      "40": 1.0002184744987095
     }
   },
   "C8": {
     "passed": true,
-    "detail": "gap to the product 2.12e-15; largest rise below the edge 9.99e-16; at \u03b7 \u00d7 strength = 2.1 the error grows 1.1000 times a step, 45.3 times in 40 steps",
-    "gap": 2.1233015345956127e-15,
-    "largest_rise_below_edge": 9.99200722162641e-16,
-    "growth_per_step_above_edge": 1.0999999999999994,
-    "growth_in_40_steps": 45.25925556817556
+    "detail": "gap to the product 2.58e-15; largest rise below the edge 1.37e-15; at \u03b7 \u00d7 strength = 2.1 the error grows 1.1000 times a step, 45.3 times in 40 steps",
+    "gap": 2.5812685322534917e-15,
+    "largest_rise_below_edge": 1.3739009929736312e-15,
+    "growth_per_step_above_edge": 1.0999999999999992,
+    "growth_in_40_steps": 45.25925556817555
   },
   "C9": {
     "passed": true,
-    "detail": "largest (factor \u2212 formula) 3.33e-16; weakest direction off the formula by 2.50e-15",
-    "largest_excess": 3.3306690738754696e-16,
-    "weakest_gap": 2.4980018054066022e-15,
+    "detail": "largest (factor \u2212 formula) 4.44e-16; weakest direction off the formula by 2.00e-15",
+    "largest_excess": 4.440892098500626e-16,
+    "weakest_gap": 1.9984014443252818e-15,
     "weakest_factor": {
-      "2": 0.3333333333333308,
-      "3": 0.4999999999999995,
-      "5": 0.666666666666667,
-      "10": 0.818181818181818,
+      "2": 0.3333333333333353,
+      "3": 0.4999999999999997,
+      "5": 0.6666666666666669,
+      "10": 0.8181818181818178,
       "20": 0.9047619047619048,
-      "50": 0.9607843137254902,
-      "100": 0.9801980198019802,
+      "50": 0.9607843137254903,
+      "100": 0.9801980198019803,
       "300": 0.9933554817275748,
       "1000": 0.9980019980019981
     }
   },
   "C10": {
     "passed": true,
-    "detail": "at the edge the size differs from 1 by 1.54e-13; after 50 steps below: 0.364, 0.0389, 0.0726; above: 2.69, 15.2, 1.48e+03",
-    "at_edge_gap": 1.5432100042289676e-13,
+    "detail": "at the edge the size differs from 1 by 1.57e-13; after 50 steps below: 0.364, 0.0389, 0.0726; above: 2.69, 15.2, 1.48e+03",
+    "at_edge_gap": 1.567634910770721e-13,
     "size_after_50_below": {
-      "0.0": 0.364169680087123,
-      "0.5": 0.03885023512668268,
-      "0.9": 0.07261093502559625
+      "0.0": 0.36416968008712225,
+      "0.5": 0.03885023512668555,
+      "0.9": 0.0726109350256018
     },
     "size_after_50_above": {
-      "0.0": 2.6915880290736434,
-      "0.5": 15.200814321518383,
-      "0.9": 1483.4377079778628
+      "0.0": 2.691588029073656,
+      "0.5": 15.200814321518417,
+      "0.9": 1483.4377079778633
     }
   },
   "C11": {
@@ -379,23 +439,23 @@
   },
   "P1": {
     "held": true,
-    "detail": "steps to 10%: low 44, high 1575, ratio 35.80 (needs 5); steps to 50%: low 3, high 844",
+    "detail": "steps to 10%: low 44, high 1633, ratio 37.11 (needs 5); steps to 50%: low 3, high 844",
     "steps_to_10_percent": {
       "low": 44,
-      "high": 1575
+      "high": 1633
     },
     "steps_to_50_percent": {
       "low": 3,
       "high": 844
     },
-    "ratio_at_10_percent": 35.79545454545455,
+    "ratio_at_10_percent": 37.11363636363637,
     "start_sizes": [
-      1.004992199904296,
-      0.9986594240568538
+      1.0049921999042957,
+      0.9986594240568534
     ],
     "final_shares": [
-      0.00018138708431680286,
-      0.0018497636676617127
+      0.0004910802413358526,
+      0.002638593776275268
     ]
   },
   "P2": {
@@ -405,7 +465,7 @@
     "step_of_lowest_mean_error": 8,
     "mean_error_at_last_step": 9.729355986114802,
     "ratio": 0.08721181176323853,
-    "mean_of_per_draw_ratios": 0.08619886429383543,
+    "mean_of_per_draw_ratios": 0.0861988642938354,
     "median_best_step": 9.0,
     "mean_error_at_each_draws_best_step": 0.8146778001966989,
     "with_cross_term": {
@@ -413,7 +473,7 @@
       "step_of_lowest_mean_error": 7,
       "mean_error_at_last_step": 9.729355986114802,
       "ratio": 0.08259542850618704,
-      "mean_of_per_draw_ratios": 0.07849628518958168,
+      "mean_of_per_draw_ratios": 0.07849628518958167,
       "median_best_step": 8.0,
       "mean_error_at_each_draws_best_step": 0.7384171165650965
     },
@@ -436,29 +496,29 @@
     ],
     "per_variance": [
       {
-        "lowest_mean_error": 0.05215814338495838,
+        "lowest_mean_error": 0.052158143384958396,
         "step_of_lowest_mean_error": 23,
         "mean_error_at_last_step": 0.3891742394445919,
-        "ratio": 0.13402259990125662,
+        "ratio": 0.13402259990125664,
         "mean_of_per_draw_ratios": 0.13453231505421412,
         "median_best_step": 23.0,
         "mean_error_at_each_draws_best_step": 0.05136520883274875
       },
       {
-        "lowest_mean_error": 0.26581216227989607,
+        "lowest_mean_error": 0.265812162279896,
         "step_of_lowest_mean_error": 14,
         "mean_error_at_last_step": 2.4323389965287006,
-        "ratio": 0.10928253120113951,
+        "ratio": 0.10928253120113948,
         "mean_of_per_draw_ratios": 0.10943319223733665,
         "median_best_step": 15.0,
-        "mean_error_at_each_draws_best_step": 0.26024665842228506
+        "mean_error_at_each_draws_best_step": 0.2602466584222851
       },
       {
         "lowest_mean_error": 0.8485147628385821,
         "step_of_lowest_mean_error": 8,
         "mean_error_at_last_step": 9.729355986114802,
         "ratio": 0.08721181176323853,
-        "mean_of_per_draw_ratios": 0.08619886429383543,
+        "mean_of_per_draw_ratios": 0.0861988642938354,
         "median_best_step": 9.0,
         "mean_error_at_each_draws_best_step": 0.8146778001966989
       },
@@ -486,71 +546,71 @@
     "minimum_step": 1,
     "minimum": 3.6987381058388493,
     "maximum_step": 146,
-    "maximum": 7.8785177591487505,
-    "end": 9.938346492158745,
-    "rise_from_minimum": 1.1300555848254508,
-    "end_below_maximum": -0.2614487643463219,
+    "maximum": 7.878517759148748,
+    "end": 9.938346492158747,
+    "rise_from_minimum": 1.1300555848254503,
+    "end_below_maximum": -0.2614487643463226,
     "total_squared_signal": 6.0,
     "draws": 50,
     "other_signal_sizes_not_judged": {
       "1.0": {
         "minimum_step": 0,
         "minimum": 1.0,
-        "maximum_step": 29349,
-        "maximum": 9.93834649215773,
-        "end": 9.938346492158745,
-        "rise_from_minimum": 8.93834649215773,
-        "end_below_maximum": -1.021405182655144e-13,
+        "maximum_step": 29164,
+        "maximum": 9.93834649215742,
+        "end": 9.938346492158747,
+        "rise_from_minimum": 8.93834649215742,
+        "end_below_maximum": -1.3344880755994382e-13,
         "held": false
       },
       "3.0": {
         "minimum_step": 1,
-        "minimum": 2.2017366058388497,
+        "minimum": 2.2017366058388492,
         "maximum_step": 196,
-        "maximum": 6.798815064048877,
-        "end": 9.938346492158745,
+        "maximum": 6.798815064048876,
+        "end": 9.938346492158747,
         "rise_from_minimum": 2.0879329734623573,
-        "end_below_maximum": -0.4617762652070423,
+        "end_below_maximum": -0.46177626520704274,
         "held": false
       },
       "10.0": {
         "minimum_step": 1,
-        "minimum": 5.69474010583885,
+        "minimum": 5.694740105838849,
         "maximum_step": 123,
-        "maximum": 9.409886502648725,
-        "end": 9.938346492158745,
-        "rise_from_minimum": 0.6523820802639815,
-        "end_below_maximum": -0.05616008114032711,
+        "maximum": 9.409886502648723,
+        "end": 9.938346492158747,
+        "rise_from_minimum": 0.6523820802639813,
+        "end_below_maximum": -0.056160081140327334,
         "held": false
       },
       "12.0": {
         "minimum_step": 1,
-        "minimum": 6.6927411058388495,
+        "minimum": 6.692741105838849,
         "maximum_step": 116,
         "maximum": 10.197573673553366,
-        "end": 9.938346492158745,
-        "rise_from_minimum": 0.5236766987231656,
-        "end_below_maximum": 0.02542047644793266,
+        "end": 9.938346492158747,
+        "rise_from_minimum": 0.5236766987231658,
+        "end_below_maximum": 0.02542047644793244,
         "held": false
       },
       "20.0": {
         "minimum_step": 2,
-        "minimum": 10.677708173431624,
+        "minimum": 10.677708173431622,
         "maximum_step": 95,
         "maximum": 13.443755772729752,
-        "end": 9.938346492158745,
-        "rise_from_minimum": 0.25904881032248417,
-        "end_below_maximum": 0.26074627803650097,
+        "end": 9.938346492158747,
+        "rise_from_minimum": 0.2590488103224844,
+        "end_below_maximum": 0.26074627803650086,
         "held": true
       },
       "40.0": {
         "minimum_step": 6,
-        "minimum": 20.600527466349334,
+        "minimum": 20.60052746634933,
         "maximum_step": 67,
-        "maximum": 21.975315694355515,
-        "end": 9.938346492158745,
+        "maximum": 21.975315694355512,
+        "end": 9.938346492158747,
         "rise_from_minimum": 0.0667355838461845,
-        "end_below_maximum": 0.5477495463370537,
+        "end_below_maximum": 0.5477495463370536,
         "held": true
       }
     }
@@ -563,5 +623,157 @@
     "new_error_under_10_percent_at_step": 1151,
     "size_not_squared_at_step_100": 0.9047921471137088
   },
-  "run_seconds": 46.7
+  "M1": {
+    "passed": true,
+    "detail": "largest relative gap to factor^step 2.26e-14; factors [-1.2, -1.457, -1.772]",
+    "relative_gap": 2.2648549702353193e-14,
+    "factors": [
+      -1.2000000000000002,
+      -1.4567764362830027,
+      -1.772139225171164
+    ]
+  },
+  "M2": {
+    "passed": true,
+    "detail": "65 real-factor points; largest root in size 0.999000; largest gap 5.11e-15",
+    "points": 65,
+    "largest_root_size": 0.999,
+    "gap": 5.10702591327572e-15
+  },
+  "M3": {
+    "passed": false,
+    "relative_gap": 7.430257035423438e-06,
+    "plain_form_gap": 4.747303274551346
+  },
+  "M3b": {
+    "passed": true,
+    "detail": "largest gap over the energy at step 0: 2.33e-13",
+    "gap": 2.3315767719300753e-13
+  },
+  "Z1": {
+    "passed": true,
+    "detail": "largest move of the error along the zero direction 3.33e-16",
+    "moved": 3.3306690738754696e-16
+  },
+  "H1": {
+    "held": true,
+    "detail": "factors [0.94868, 0.94868, 0.94868] against 0.94868",
+    "factors": [
+      0.9486832980505352,
+      0.9486832980505171,
+      0.9486832980505078
+    ],
+    "largest_relative_gap": 2.2648549702353193e-14
+  },
+  "H2": {
+    "held": true,
+    "detail": "first step at half, momentum 0.9: [1, 3, 13, 73]",
+    "half_steps": {
+      "0.0": [
+        1,
+        7,
+        69,
+        693
+      ],
+      "0.5": [
+        1,
+        4,
+        35,
+        347
+      ],
+      "0.9": [
+        1,
+        3,
+        13,
+        73
+      ]
+    }
+  },
+  "H3": {
+    "held": true,
+    "detail": "last step above 1%: momentum 0.9 [87, 80, 84] (ratio 1.09); none [0, 43, 458] (ratio 458, a last step of 0 counted as 1)",
+    "settle_steps": {
+      "0.0": [
+        0,
+        43,
+        458,
+        4602
+      ],
+      "0.5": [
+        13,
+        14,
+        224,
+        2296
+      ],
+      "0.9": [
+        87,
+        80,
+        84,
+        422
+      ]
+    },
+    "ratio_with": 1.0875,
+    "ratio_without": 458.0
+  },
+  "H4": {
+    "held": true,
+    "detail": "693 steps without, 73 with, ratio 9.49",
+    "ratio": 9.493150684931507
+  },
+  "H5": {
+    "held": true,
+    "detail": "steps with error under 0.05 for noise rates [0.001, 0.01, 0.03, 0.1, 0.3]: [250, 23, 6, 0, 0]",
+    "window_steps": [
+      250,
+      23,
+      6,
+      0,
+      0
+    ]
+  },
+  "H6": {
+    "held": true,
+    "detail": "strengths k = 1..8: [581.99, 131.73, 57.59, 31.05, 20.09, 14.3, 10.14, 8.45]; ratio 68.9",
+    "strengths": [
+      581.9873883800553,
+      131.7316783363453,
+      57.585878257152245,
+      31.05204677192049,
+      20.086711358578704,
+      14.304344720251812,
+      10.142821683395894,
+      8.451426250591222
+    ]
+  },
+  "H7": {
+    "held": true,
+    "detail": "error over its start after 400 steps: rate 2.1 constant 3.61e+16, warmup 6.38e+07; rate 1.9 4.98e-19, 5.98e-27",
+    "rate_2.1": [
+      3.606401402752559e+16,
+      63786811.123028256
+    ],
+    "rate_1.9": [
+      4.977414122938296e-19,
+      5.97989020655407e-27
+    ]
+  },
+  "H8": {
+    "held": true,
+    "detail": "best step on the grid 0.019800, 2 / (m + M) = 0.019802",
+    "best_step": 0.0198
+  },
+  "H9": {
+    "held": true,
+    "detail": "steps to 10%: 1151 at strength 0.001, 115 at 0.01, ratio 10.01",
+    "raised_step": 115,
+    "ratio": 10.008695652173913
+  },
+  "H10": {
+    "held": true,
+    "detail": "grows at every step: True; share of the final at step 4: mean 0.013, largest over 20 draws 0.018",
+    "grows": true,
+    "share_at_step_4_mean": 0.013336627073198059,
+    "share_at_step_4_max": 0.01760126217328379
+  },
+  "run_seconds": 266.3
 }

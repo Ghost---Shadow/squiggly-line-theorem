@@ -174,4 +174,48 @@ theorem travel_equals_residual_for_orthonormal_features
 
 end HAS_TIGHT_FEATURES
 
+/-! ### Travel and the slope of the model
+
+In plain English. A model that is linear in its weights answers
+`inner weights (features input)`. Training moves the weights by the travel. The
+answer at one input minus the answer at another changes by
+`inner (weights moved) (features of one - features of the other)`, which is at
+most the travel times the distance between the two feature vectors
+(Cauchy-Schwarz). If the features change by at most `feature_slope` times the
+distance between inputs, training changes the slope of the model by at most
+`travel * feature_slope`. A model that starts at zero has a slope of at most
+that after training. -/
+
+/-- **Training changes the slope of a model by at most the travel times the
+slope of its features.** -/
+theorem training_changes_the_slope_by_at_most_the_travel_times_the_slope_of_the_features
+    {Inputs FeatureSpace : Type*} [PseudoMetricSpace Inputs]
+    [NormedAddCommGroup FeatureSpace] [InnerProductSpace ℝ FeatureSpace]
+    {features : Inputs → FeatureSpace} {feature_slope : NNReal}
+    (the_features_have_bounded_slope : LipschitzWith feature_slope features)
+    (start_weights end_weights : FeatureSpace)
+    (input other_input : Inputs) :
+    let get_answer := fun (weights : FeatureSpace) (an_input : Inputs) =>
+      inner ℝ weights (features an_input)
+    let travel := ‖end_weights - start_weights‖
+    let change_after := get_answer end_weights input - get_answer end_weights other_input
+    let change_before :=
+      get_answer start_weights input - get_answer start_weights other_input
+    |change_after - change_before|
+      ≤ travel * (feature_slope * dist input other_input) := by
+  intro get_answer travel change_after change_before
+  have the_difference :
+      change_after - change_before
+        = inner ℝ (end_weights - start_weights) (features input - features other_input) := by
+    simp only [change_after, change_before, get_answer, inner_sub_left, inner_sub_right]
+    ring
+  rw [the_difference]
+  calc |inner ℝ (end_weights - start_weights) (features input - features other_input)|
+      ≤ ‖end_weights - start_weights‖ * ‖features input - features other_input‖ :=
+        abs_real_inner_le_norm _ _
+    _ ≤ travel * (feature_slope * dist input other_input) := by
+        refine mul_le_mul_of_nonneg_left ?_ (norm_nonneg _)
+        rw [← dist_eq_norm]
+        exact the_features_have_bounded_slope.dist_le_mul input other_input
+
 end SquigglyLine

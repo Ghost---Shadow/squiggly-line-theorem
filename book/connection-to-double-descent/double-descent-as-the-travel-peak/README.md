@@ -823,8 +823,9 @@ threshold, and what happens next depends on the family:
 
 - **The `1/k` waves** have a small bump at the threshold (0.21, against 0.069
   at 9 parameters), then settle at about 0.04. That floor is not noise: the
-  target's frequency `1.5π` is between two of the waves, so no sum of waves
-  matches it, and 0.04 is the best the family can do.
+  target's frequency `1.5π` is between two of the waves, so no finite sum
+  of the waves matches it exactly. 0.04 is where the fits of this run settle; whether a
+  larger family of the same waves goes lower was not measured.
 - **The flat waves are the exception.** Their small bump (0.33 at 19) is
   followed by a climb back to 0.31, the needles of the noisy case: the
   nearest fit through exact points is still a needle at each point, so the
@@ -891,7 +892,7 @@ mismatch of the target to act like noise; it does, but weakly.
 
 1. **Models learn easy to hard.** Gradient descent fits a pattern at a speed set by its strength, so strong patterns go first and weak ones last. Adding features does the same in model size: the first features give the strong patterns, and each new one makes a weaker pattern reachable, until the weakest is reached at the threshold.
 2. **Patterns and strengths exist without labels.** They are fixed by the features and the training inputs alone. The labels enter only through the residual, which says how much of each pattern still has to be fitted.
-3. **The labels decide whether the weak pattern hurts.** The travel is `r1²/s1 + r2²/s2 + …`, so a weak pattern is costly only when the residual has a part along it. Noise and conflicting labels on close neighbours do, a clean smooth target hardly does.
+3. **The labels decide whether the weak pattern hurts.** The squared travel is `r1²/s1 + r2²/s2 + …`, so a weak pattern is costly only when the residual has a part along it. Noise and conflicting labels on close neighbours do, a clean smooth target hardly does.
 
 The dip in the weakest strength is item 2, the cost of noise is item 3, and the long trip and the wild curve between the points follow from the two together.
 

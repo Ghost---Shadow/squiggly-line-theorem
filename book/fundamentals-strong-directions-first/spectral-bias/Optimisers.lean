@@ -241,6 +241,105 @@ theorem flipping_error_at_the_momentum_edge_keeps_its_size
     rw [Function.iterate_succ_apply', ih, one_flip]
     ext <;> simp [pow_succ]
 
+/-! ### Momentum away from the edge
+
+In plain English. Write `turn = 1 + momentum - learning_rate * strength`. One
+step sends `(now, before)` to `(turn * now - momentum * before, now)`.
+
+Over the edge, `learning_rate * strength > 2 * (1 + momentum)`, there is a state
+that every step multiplies by one number below `-1`: it flips sign and grows.
+
+Under the edge two facts cover the two cases. If a state is multiplied by a real
+number at every step, that number is strictly between `-1` and `1`. And the
+energy `now² - turn * now * before + momentum * before²` is multiplied by
+exactly `momentum` at every step, whatever the settings; when
+`turn² < 4 * momentum` (the error swings) that energy is positive, so the state
+shrinks by `√momentum` a step. -/
+
+/-- **Over the momentum edge a flipping error grows by the same factor at
+every step.** The factor is the lower root of `z² = turn * z - momentum` and it
+is below `-1`. -/
+theorem over_the_momentum_edge_a_flipping_error_grows_by_the_same_factor_at_every_step
+    {learning_rate momentum strength : ℝ}
+    (the_momentum_is_not_negative : 0 ≤ momentum)
+    (over_the_edge : 2 * (1 + momentum) < learning_rate * strength)
+    (amplitude : ℝ) :
+    let turn := 1 + momentum - learning_rate * strength
+    let factor := (turn - Real.sqrt (turn ^ 2 - 4 * momentum)) / 2
+    let state : MomentumState := (factor * amplitude, amplitude)
+    factor < -1
+      ∧ TAKE_MOMENTUM_STEP learning_rate momentum strength state
+          = (factor * (factor * amplitude), factor * amplitude) := by
+  intro turn factor state
+  have the_turn_is_far_below : turn < -(1 + momentum) := by
+    simp only [turn]; linarith
+  have under_the_root_is_positive : 0 < turn ^ 2 - 4 * momentum := by
+    nlinarith [sq_nonneg (1 - momentum)]
+  have the_root_squared :
+      Real.sqrt (turn ^ 2 - 4 * momentum) ^ 2 = turn ^ 2 - 4 * momentum :=
+    Real.sq_sqrt under_the_root_is_positive.le
+  have the_root_is_not_negative : 0 ≤ Real.sqrt (turn ^ 2 - 4 * momentum) :=
+    Real.sqrt_nonneg _
+  have the_factor_is_a_root : factor ^ 2 = turn * factor - momentum := by
+    simp only [factor]
+    nlinarith [the_root_squared]
+  refine ⟨?_, ?_⟩
+  · simp only [factor]
+    by_contra not_below
+    push Not at not_below
+    nlinarith [the_root_squared, the_root_is_not_negative]
+  · refine Prod.ext ?_ rfl
+    show (1 + momentum - learning_rate * strength) * (factor * amplitude)
+        - momentum * amplitude = factor * (factor * amplitude)
+    have : (1 + momentum - learning_rate * strength) = turn := rfl
+    rw [this]
+    linear_combination (-amplitude) * the_factor_is_a_root
+
+/-- **Under the momentum edge every real growth factor is strictly between
+`-1` and `1`.** A growth factor is a real root of `z² = turn * z - momentum`. -/
+theorem under_the_momentum_edge_every_real_growth_factor_is_between_minus_one_and_one
+    {learning_rate momentum strength factor : ℝ}
+    (the_momentum_is_under_one : momentum < 1)
+    (the_step_is_positive : 0 < learning_rate * strength)
+    (under_the_edge : learning_rate * strength < 2 * (1 + momentum))
+    (the_factor_is_a_root :
+      factor ^ 2 = (1 + momentum - learning_rate * strength) * factor - momentum) :
+    -1 < factor ∧ factor < 1 := by
+  constructor
+  · by_contra not_above
+    push Not at not_above
+    nlinarith [sq_nonneg (factor + 1), mul_nonneg (by linarith : 0 ≤ 3 + momentum - learning_rate * strength)
+      (by linarith : 0 ≤ -(factor + 1))]
+  · by_contra not_below
+    push Not at not_below
+    nlinarith [sq_nonneg (factor - 1), mul_nonneg (by linarith : 0 ≤ 1 - momentum + learning_rate * strength)
+      (by linarith : 0 ≤ factor - 1)]
+
+/-- **A step with momentum multiplies the energy by the momentum.** The energy
+of a state `(now, before)` is `now² - turn * now * before + momentum * before²`.
+Four times the momentum times the energy is a square plus
+`(4 * momentum - turn²) * now²`, so the energy is positive when the error swings. -/
+theorem a_step_with_momentum_multiplies_the_energy_by_the_momentum
+    (learning_rate momentum strength : ℝ) (state : MomentumState) :
+    let turn := 1 + momentum - learning_rate * strength
+    let get_energy := fun (a_state : MomentumState) =>
+      a_state.1 ^ 2 - turn * a_state.1 * a_state.2 + momentum * a_state.2 ^ 2
+    get_energy (TAKE_MOMENTUM_STEP learning_rate momentum strength state)
+        = momentum * get_energy state
+      ∧ 4 * momentum * get_energy state
+          = (2 * momentum * state.2 - turn * state.1) ^ 2
+            + (4 * momentum - turn ^ 2) * state.1 ^ 2 := by
+  intro turn get_energy
+  constructor
+  · show ((1 + momentum - learning_rate * strength) * state.1 - momentum * state.2) ^ 2
+        - turn * ((1 + momentum - learning_rate * strength) * state.1 - momentum * state.2) * state.1
+        + momentum * state.1 ^ 2
+        = momentum * (state.1 ^ 2 - turn * state.1 * state.2 + momentum * state.2 ^ 2)
+    simp only [turn]
+    ring
+  · simp only [get_energy]
+    ring
+
 variable {Parts Weights : Type*} [Fintype Parts] [AddCommGroup Weights]
   [Module ℝ Weights]
 

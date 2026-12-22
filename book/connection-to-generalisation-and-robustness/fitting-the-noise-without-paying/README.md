@@ -1,7 +1,8 @@
 # Benign overfitting: fitting the noise without paying for it
 
 **Proofs:** [`JunkFeatures.lean`](JunkFeatures.lean), [`BenignOverfitting.lean`](../../fundamentals-bias-and-variance/bias-variance/BenignOverfitting.lean), [`Pruning.lean`](Pruning.lean).
-**Experiments:** [`junk_features.ipynb`](junk_features.ipynb), with the predictions written before the run in [`PREDICTIONS-junk-features.md`](PREDICTIONS-junk-features.md).
+**Experiments:** [`junk_features.ipynb`](junk_features.ipynb), with the predictions written before the run in [`PREDICTIONS-junk-features.md`](PREDICTIONS-junk-features.md) and, for a second run,
+[`PREDICTIONS-fitting-the-noise-followup.md`](PREDICTIONS-fitting-the-noise-followup.md).
 **In the repository:** the chapter [Benign overfitting](../benign-overfitting/README.md) is the short version of Theorem 1.
 
 > A model can fit every training label exactly, wrong labels included, and still answer
@@ -13,22 +14,25 @@
 >
 > The junk does not have to be even: any kernel whose strength is at least a floor in
 > every direction caps the damage at the overlap times the noise over the floor. Noise
-> does not pick weak directions; it is spread evenly, so with few strong directions nearly
-> all of it is in the weak ones. And the damage falls as the junk grows, because the junk
-> of a new input overlaps the junk of a training input by one part in the junk count.
+> that is unrelated between training points and equally large does not pick weak
+> directions, so with few strong directions nearly all of it is in the weak ones. And
+> when the junk of a new input is unrelated to that of a training input, their overlap
+> over the squared junk strength is one over the junk count.
 > **Measured** (200 draws, one seed): with 50 training points of pure noise the damage is
-> 12.75 at 55 junk features and 0.016 at 3 200, within 3% of the textbook `n / (D − n − 1)`;
-> a strong signal keeps 99% of itself; uneven junk does twice the damage of even junk; and
-> junk that is related between nearby inputs does not help at all. All five predictions
-> held.
+> 12.75 at 55 junk features and 0.016 at 3 200, and from 100 junk features on it is within
+> 3.0% of the textbook `n / (D − n − 1)`; a strong signal keeps 99% of itself; uneven junk
+> does twice the damage of even junk; and junk that is related between nearby inputs does
+> not help at all. All ten hypotheses held. One of the two controls of the check of
+> Theorem 1 broke the bound less often than predicted (**failed**, Section 4).
 
 **How to read this page.** Section 1 is the puzzle in three numbers. Section 2 fixes the
 notation, with the standard names beside the book's words, and the model as pseudocode.
 Section 3 is an example you can do by hand. Sections 4 to 7 are four theorems, the one
 with the most other theorems under it first: overfitting is harmless when the junk
 strength sits between the two strengths, the junk can be uneven, more junk means less
-damage, and noise is spread evenly. Section 8 is what the measurements say, and Section 9
-is what to do with it.
+unrelated junk overlaps less, and noise that is spread evenly gives `k` directions the
+share `k / n`. Section 8 is what the measurements say, and Section 9 is what to do with
+it.
 
 **Prerequisites.** **You need:** the chapters [Travel](../../why-networks-obey-it/travel/README.md),
 [The kernel](../../why-networks-obey-it/the-kernel/README.md) and
@@ -110,8 +114,10 @@ Fifty training points, three strong directions, and noise of variance 1 in the l
 - **Without junk.** A weak direction of strength 0.01 turns a unit of noise with a unit of
   overlap into `1 / 0.01 = 100` at a new input.
 - **With 800 junk features.** Give each the variance `1 / 800`, so that together they add a
-  strength of about 1 to every direction. The noise term is now at most `1 / 1 = 1` per
-  unit of overlap. But the overlap of a new input with a training input through the junk
+  strength of about 1 to every direction. If they added exactly 1, the noise term would be
+  at most `1 / 1 = 1` per unit of overlap. Gaussian junk is not exactly even: its smallest
+  strength was 0.581 on average over 200 draws (**measured**), so the cap is about
+  `1 / 0.58 = 1.7`. But the overlap of a new input with a training input through the junk
   is itself small: its mean square over the squared junk strength is `1 / 800`
   (Theorem 3). Summed over the 50 training points the damage is about `50 / 800 = 0.06`
   (**argued** from Theorem 3; the textbook value for Gaussian junk is
@@ -120,9 +126,10 @@ Fifty training points, three strong directions, and noise of variance 1 in the l
 
 ## 4. Theorem 1: overfitting is harmless when the junk strength sits between the two strengths
 
-**In plain words.** Split the labels into a signal along a strong direction and noise
-along a weak one. The nearest fit fits both exactly. With junk of strength `c` in every
-direction, the noise term at a new input is at most the overlap over `c`, and the signal
+**In plain words.** Split the labels into a signal and a noise, each along one direction
+of the real features with a single strength (an eigenvector of their kernel): a strong one
+for the signal and a weak one for the noise. The nearest fit fits both exactly. With junk
+of exactly the strength `c` in every direction, the noise term at a new input is at most the overlap over `c`, and the signal
 term changes by at most the fraction `c / λs` of itself. So fitting the noise is harmless
 when `c` is far above the strength of the noise direction and far below the strength of
 the signal direction.
@@ -219,13 +226,34 @@ That the fit fits both parts and is the nearest one is `split_fit_fits_signal_an
 and `split_fit_is_the_nearest_fit`, and that the junk adds its strength to every
 direction is `strengths_add` in [`Pruning.lean`](Pruning.lean) (all **proved**).
 
+*Read aloud:* "if the junk adds the strength `c` to every direction, and what is left to
+fit is a signal along one direction and noise along another, then the fit with both
+divided by their total strengths fits the labels, moves a new answer by two terms, and the
+noise term is at most the overlap times the noise over `c`."
+
 **Why it is true.** Each part of the labels is divided by the strength of its direction.
 Adding `c` to a strength of 0.01 changes everything, and adding it to a strength of 100
 changes almost nothing.
 
 **What it means.** The junk takes over the job of fitting the noise on the training set.
 It does that cheaply, and it carries little of the noise to new inputs. The peak of
-double descent is the case with barely enough strength in the noise direction.
+double descent is the case with barely enough strength in the noise direction (**argued**;
+the peak is **measured** in Section 8).
+
+![Two panels on log axes against the junk strength c. Left: the noise term over its cap. With exactly even junk the largest value of 500 new inputs rises from 0.05 to 0.5 and stays under the line at 1; with junk that misses the noise direction the median rises from 0.001 to about 30 and crosses the line near c = 2. Right: the fraction of the signal term lost, on or under the line c over 100.](even-junk-two-terms.png)
+
+***Measured** by the section C5 of [`junk_features.ipynb`](junk_features.ipynb): 50 training points, a signal direction of strength 100, a noise direction of strength 0.01, 200 junk features made exactly even, 500 new inputs, one seed. The fit of `pinv` agrees with the formula to 5.3e-15 and fits the labels to 5.8e-14. Left, purple: the noise term over its cap never passes 0.502. Grey, the control: the same junk with the noise direction taken out of it. Right: the signal term loses at most the fraction `c / 100`.*
+
+*The controls.* With the noise direction taken out of the junk, the term breaks the cap
+for 32.8% of new inputs at `c = 1` and for 97.0% at `c = 1 000`. So the cap does need junk
+in the noise direction. The prediction said more than 80% at `c = 1`: it **failed**. The
+overlap in the cap is the whole overlap, the large signal features included, so the cap
+is looser than the prediction assumed. A second control gives the formula a "noise" that
+is not along a direction of one strength: the formula then misses the labels by 0.003,
+against 5.8e-14 (predicted more than 0.001: **held**).
+
+> **Key takeaway.** Junk of strength `c` in every direction caps the noise term at the
+> overlap times the noise over `c`, and costs the signal at most the fraction `c / λs`.
 
 ## 5. Theorem 2: the junk does not have to be even
 
@@ -260,21 +288,29 @@ theorem a_kernel_with_a_floor_shrinks_what_it_solves_for
     ‖weights‖ ≤ ‖kernel weights‖ / floor := by
 ```
 
+*Read aloud:* "if the kernel has at least the strength `floor` in every direction, then
+the weights that fit the noise add at most the overlap times the noise over the floor."
+
 **Why it is true.** The strength of the kernel along the weights is at least
 `floor × |weights|²`. By the inequality of Cauchy and Schwarz it is at most
 `|kernel weights| × |weights|`. Divide by `floor × |weights|`. The damage is an inner
 product with the overlap, and Cauchy and Schwarz bounds that too.
 
-**What it means.** Real spare features are not orthogonal and not equally strong. What
-matters is the weakest direction of the whole kernel, its smallest eigenvalue. Junk helps
-as much as it raises that floor. Junk that leaves one direction weak leaves the damage in
-that direction uncapped.
+**What it means.** Real spare features are not orthogonal and not equally strong. The cap
+is set by the weakest direction of the whole kernel, its smallest eigenvalue (**proved**),
+and junk tightens the cap as much as it raises that floor. It is a cap, not the damage
+itself: in the draws below the damage of a random noise vector stays at most 0.141 of it.
+Junk that leaves one direction weak leaves the cap large, and Theorem 1's control shows
+the term growing when the junk misses the noise (**measured**).
 
-![Two panels on log axes. Left: for 1 000 random kernels the measured damage against the cap; every point is on or under the line of equality, and the points with the noise and the overlap along the weakest direction lie on the line. Right: the damage against the junk count for even and for uneven junk; both fall, and the uneven one is about twice as high.](uneven-junk-cap.png)
+![Two panels on log axes. Left: for 1 000 random kernels the measured damage against the cap. The random cases are under the line of equality, the cases along the weakest direction lie on it, and a control that uses the median strength as the floor lies above it. Right: the damage against the junk count for even and for uneven junk; both fall, and the uneven one is about twice as high.](uneven-junk-cap.png)
 
-***Measured** by the sections C1 and P4 of [`junk_features.ipynb`](junk_features.ipynb). Left: 1 000 random positive definite kernels of size 50, a strong part plus uneven junk. Orange: the damage `|overlap · weights|` for a random noise vector and a random overlap, against the cap `|overlap| × |noise| / floor`; none is above the line. Blue: the noise and the overlap both along the weakest direction, where the two sides are equal to 3e-13. With a floor 1% too large the cap fails in all 1 000. Right: the damage of fitted noise against the junk count, for Gaussian junk of equal variances (blue) and of lognormal variances with the same total (orange), means of 200 draws. At 800 junk features the uneven junk does 2.07 times the damage (predicted between 1.5 and 5: **held**).*
+***Measured** by the sections C1, C6 and P4 of [`junk_features.ipynb`](junk_features.ipynb). Left: 1 000 random positive definite kernels of size 50, a strong part plus uneven junk. Orange: the damage `|overlap · weights|` for a random noise vector and a random overlap, against the cap `|overlap| × |noise| / floor`; none is above the line. Blue: the noise and the overlap both along the weakest direction, where the two sides are equal to 2.7e-13, so a floor 1% too large fails in all 1 000. Grey, the control: the median strength used as the floor; the damage is 7.3 to 21.4 times that wrong cap. Right: the damage of fitted noise against the junk count, for Gaussian junk of equal variances (blue) and of lognormal variances with the same total (orange), means of 200 draws. At 800 junk features the uneven junk does 2.07 times the damage (predicted between 1.5 and 5: **held**).*
 
-## 6. Theorem 3: more junk, less damage
+> **Key takeaway.** The weakest strength of the whole kernel, junk included, caps the
+> damage; even junk is not needed.
+
+## 6. Theorem 3: unrelated junk overlaps by one part in the junk count
 
 **In plain words.** The cap of Theorem 2 has the overlap of the new input in it, and junk
 adds to that overlap too. It adds little. If the junk features of a new input are
@@ -307,29 +343,40 @@ theorem the_mean_square_along_a_direction_is_the_variance_times_the_squared_leng
     mean_square_along_the_direction = variance * squared_length := by
 ```
 
+*Read aloud:* "with `D` junk features of one variance, the variance times the junk
+strength, over the junk strength squared, is one over `D`." The second lemma says that
+this first expression is the mean square of the overlap, when the entries of the new junk
+are uncorrelated and of equal variance.
+
 **Why it is true.** The overlap is a sum of products of two unrelated numbers, one for
 each junk feature. The mean of its square is a double sum in which every cross term is
 zero. What is left is the variance times the squared length of the training input's junk.
 With `D` junk features of that variance the squared length is `D × variance`.
 
 **What it means.** This is the assumption the note used to make in words: "the junk of a
-new input is unrelated to the junk of the training inputs". With it the damage falls like
-the number of training points over the junk count. Without it, it does not: Section 8
-measures junk that is related between nearby inputs. The theorem is stated for the table
+new input is unrelated to the junk of the training inputs". Neither theorem is about the
+damage. With the assumption, adding this overlap up over the training points suggests
+damage near the number of training points over the junk count (**argued**; **measured** in
+Section 8). Without it, the damage need not fall: Section 8 measures junk that is related
+between nearby inputs. The theorem is stated for the table
 of second moments, so it is a statement about averages, **proved** as algebra; that an
 average over draws is near it is **measured**.
 
-![The mean square of the overlap over the squared junk strength against the junk count on log axes: four measured points at 50, 200, 800 and 3 200 on the line one over the junk count.](junk-overlap-against-count.png)
+![The mean square of the overlap over the squared junk strength against the junk count on log axes. For unrelated junk four measured points at 50, 200, 800 and 3 200 lie on the line one over the junk count; for related junk, the control, four points stay near 0.5.](junk-overlap-against-count.png)
 
-***Measured** by the section C4 of [`junk_features.ipynb`](junk_features.ipynb). The junk of 20 000 new inputs against the junk of one training input, for four junk counts. Blue: the mean square of the overlap over the squared junk strength. Green: `1 / D`. The largest gap is 0.56%. With junk that is related between the two inputs the same ratio is 25 to 1 600 times `1 / D`.*
+***Measured** by the section C4 of [`junk_features.ipynb`](junk_features.ipynb). The junk of 20 000 new inputs against the junk of one training input, for four junk counts. Blue: the mean square of the overlap over the squared junk strength. Green: `1 / D`. The largest gap is 0.56%. Grey, the control: junk of which half the variance is shared by the two inputs; the same ratio is then 25.5 to 1 600 times `1 / D` and does not fall.*
 
-## 7. Theorem 4: noise is spread evenly
+> **Key takeaway.** Junk that is unrelated between inputs overlaps less the more of it
+> there is; junk that is related does not.
+
+## 7. Theorem 4: evenly spread noise puts the share k / n in k directions
 
 **In plain words.** The note assumed that the noise lies in weak directions. Noise does
 not choose. If the mistakes in the labels are unrelated from one training point to the
 next and equally large, then along every direction the mean square of the noise is the
-same, its variance. So `k` strong directions out of `n` hold the share `k / n` of the
-noise, and the rest is in the weak directions because that is where most directions are.
+same, its variance (the second lemma of Theorem 3, with the noise in place of the junk).
+Theorem 4 then counts: `k` strong directions out of `n` hold the share `k / n` of the mean
+squared noise, and the rest is in the weak directions because that is where most directions are.
 
 ```lean
 theorem noise_puts_an_equal_share_in_every_direction
@@ -344,18 +391,31 @@ theorem noise_puts_an_equal_share_in_every_direction
       = (strong_count : ℝ) / (direction_count : ℝ) := by
 ```
 
-**Why it is true.** It is the same double sum as in Theorem 3, with the noise in place of
-the junk and a direction of length one.
+*Read aloud:* "`k` times the variance, over `n` times the variance, is `k` over `n`."
+
+**Why it is true.** The variance cancels. That every direction holds the same variance is
+the double sum of Theorem 3, with the noise in place of the junk and a direction of length
+one.
 
 **What it means.** The assumption "the signal is simple and the noise is not" has two
-halves. The second half is free: noise is never simple. The first half is the real
-assumption, that the pattern lies along a few strong directions. The 6% of the noise that
-does fall in the strong directions is fitted like signal, and no amount of junk removes
-it (**argued**: it is divided by a strength that junk barely changes).
+halves. The second half needs no luck when the mistakes are unrelated from point to point
+and equally large: such noise does not line up with a few directions. Mistakes that are
+related, say all labels of one class shifted alike, are not covered. The first half is the
+other assumption, that the pattern lies along a few strong directions. The 6% of the noise
+that does fall in the strong directions is fitted like signal. Junk far weaker than those
+directions does not remove it: the term changes by at most the fraction `c / λs`
+(**proved**, `signal_is_nearly_untouched_by_junk`, which holds for any overlap). With a
+direction of strength 100 and junk of strength 1, noise along it kept 0.993, 0.991 and
+0.990 of its effect at 200, 800 and 3 200 junk features; along a direction of strength 1,
+the control, it kept 0.577, 0.517 and 0.505 (**measured**, section P7, 200 draws,
+predicted: **held**).
 
-![Two panels. Left: the mean square of the noise along each of the 50 directions of a kernel, strongest first; every bar is at the variance, 0.25, the three strong directions included. Right: the share of the squared noise in the k strongest directions against k, measured points on the straight line k over 50.](noise-is-spread-evenly.png)
+![Two panels. Left: the mean square of the noise along each of the 50 directions of a kernel, strongest first; every bar is at the variance, 0.25, the three strong directions included. Right: the share of the squared noise in the k strongest directions against k, measured points on the straight line k over 50, and above it the control, noise bent towards the strong directions.](noise-is-spread-evenly.png)
 
-***Measured** by the sections C2 and C3 of [`junk_features.ipynb`](junk_features.ipynb). Noise of variance 0.25 in 50 labels. Left: its mean square along each direction of a kernel with 3 strong directions (purple) and 47 weak ones (blue), over 20 000 draws; green is the variance. Right: the share of the squared noise in the `k` strongest directions, on the line `k / 50`. The 3 strong directions hold 0.06004 of it, against `3 / 50 = 0.06`. Noise that is bent towards the strong directions, as a control, puts 0.344 there.*
+***Measured** by the sections C2 and C3 of [`junk_features.ipynb`](junk_features.ipynb). Noise of variance 0.25 in 50 labels. Left: its mean square along each direction of a kernel with 3 strong directions (purple) and 47 weak ones (blue), over 20 000 draws; green is the variance. Right: the share of the squared noise in the `k` strongest directions, on the line `k / 50`. The 3 strong directions hold 0.06004 of it, against `3 / 50 = 0.06`. Grey, the control: noise bent towards the strong directions puts 0.344 there.*
+
+> **Key takeaway.** Noise that is unrelated and equally large at every training point gives
+> each direction the same share; few strong directions get little of it.
 
 ## 8. What the measurements say
 
@@ -369,14 +429,17 @@ seed).
 | damage | 1.60 | 12.90 | 12.75 | 2.16 | 1.00 | 0.33 | 0.068 | 0.016 |
 | `n / (D − n − 1)` | | | 12.5 | 2.08 | 1.02 | 0.336 | 0.0668 | 0.0159 |
 
-- **Past the threshold the damage is the number of training points over the junk count.**
-  From 100 to 3 200 junk features the measured damage is within 3.0% of `n / (D − n − 1)`
+- **Far past the threshold the damage is near the number of training points over the junk
+  count.** From 100 to 3 200 junk features the measured damage is within 3.0% of `n / (D − n − 1)`
   (predicted within 15%: **held**), and it falls at every step.
 - **At the threshold it is the opposite.** The damage at 55 junk features is 39 times the
   damage at 200 (predicted more than 10 times: **held**). This is the peak of double
   descent, seen from the noise alone.
 - Left of the threshold there are fewer features than labels, the labels are not all
-  fitted, and the damage is small again because little of the noise is fitted at all.
+  fitted, and the damage is small again because little of the noise is fitted at all: at
+  10, 20, 30 and 40 features the fit takes up the shares 0.203, 0.402, 0.597 and 0.801 of
+  the squared noise, near `D / 50`; at 55 it takes up 1.000 (section P9, 200 draws,
+  predicted within 0.02: **held**).
 
 ![The damage at new inputs against the number of junk features on log axes. It rises from 0.26 at 10 features to about 13 on both sides of 50, the number of training points, and then falls along the formula curve to 0.016 at 3 200.](damage-against-junk-count.png)
 
@@ -388,8 +451,9 @@ strength of 1. The slope of the fitted answers against the true signal at new in
 0.993, 0.991 and 0.990 at 200, 800 and 3 200 junk features (predicted above 0.95:
 **held**). Theorem 1 says the signal changes by at most `c / λs = 1%`. With a weak signal
 of squared length 1, the same as the junk strength, the slopes are 0.65, 0.52 and 0.52
-(no prediction was written for this): the junk then takes half of the signal, as
-`λs / (λs + c) = 1 / 2` says.
+(no prediction was written for this): at 800 and 3 200 features, where the junk is nearly
+even, it takes about half of the signal, as `λs / (λs + c) = 1 / 2` says (**argued** for
+exactly even junk).
 
 ![Two panels. Left: bars of the slope of the fitted answers against the true signal for 200, 800 and 3 200 junk features, all at 0.99, above the dashed line at 0.95. Right: the damage against the feature count on log axes for three kinds of features: Gaussian junk falls from 1 to 0.016; ReLU features of inputs in 20 dimensions level off near 0.7; ReLU features of inputs in 1 dimension stay between 19 and 59 in the median and in the thousands in the mean.](signal-kept-and-related-junk.png)
 
@@ -411,21 +475,34 @@ zero. So "many spare features" is not enough by itself. They have to be unrelate
 inputs, and that is easier in many dimensions than in one (**measured**; the literature
 calls the middle case tempered overfitting, **recollected**).
 
+**There, do not fit exactly.** Take the same 3 200 ReLU features of a one-dimensional
+input, labels `sin(πx)` plus noise of variance 0.25, and measure the squared vertical error
+against `sin(πx)` at new inputs. The median over 200 draws is 6.32 for the exact fit,
+0.0322 for ridge regression with penalty 0.01, 0.154 for gradient descent stopped after
+100 steps of size one over the largest eigenvalue, and 0.500 for answering zero (section
+P10; all predicted: **held**). One penalty and one step count were tried.
+
+![Four horizontal bars on a log axis, the median squared vertical error: exact fit 6.32, ridge with penalty 0.01 0.0322, stopped after 100 steps 0.154, answer zero 0.5.](smoothing-in-one-dimension.png)
+
+***Measured** by the section P10 of [`junk_features.ipynb`](junk_features.ipynb), 200 draws, one seed, 3 200 features.*
+
 ## 9. What to do with it
 
-- **If you fit noisy labels exactly, be far past the threshold.** The damage is about the
-  number of training points over the number of spare features (**argued**, and
+- **If you fit noisy labels exactly, be far past the threshold.** For unrelated spare
+  features the damage is about the number of training points over their number (**argued**, and
   **recollected** for Gaussian features). With 50 noisy labels the damage was 1.0 times the noise variance at 100 spare features, 0.33 at 200, and 0.016 at 3 200 (**measured**).
 - **Stay away from "as many parameters as training points".** At 55 features for 50 labels the damage was 12.75 times the noise variance, 39 times the value at 200 features (**measured**).
 - **Look at the weakest direction, not the average one.** The cap is the noise over the
-  smallest eigenvalue of the kernel (**proved**). Spare features with unequal variances and the same total did 2.07 times the damage of equal ones (**measured**); count the effective number of spare features, not the nominal one.
-- **Do not count features that move together as spare.** Theorem 3 needs the junk of a new input to be unrelated to the junk of the training inputs (**proved** under that assumption). Random ReLU features of a one-dimensional input left a median damage of 37 times the noise variance at 3 200 features, and in 20 dimensions the damage levelled off at 0.71 (**measured**). In low dimension, smooth the fit or stop early; do not fit the noise exactly.
+  smallest eigenvalue of the kernel (**proved**). Spare features with unequal variances and the same total did 2.07 times the damage of equal ones (**measured**).
+- **Do not count features that move together as spare.** Theorem 3 needs the junk of a new input to be unrelated to the junk of the training inputs (**proved** under that assumption). Random ReLU features of a one-dimensional input left a median damage of 37 times the noise variance at 3 200 features, and in 20 dimensions the damage levelled off at 0.71 (**measured**). Copies do not count at all: 55 features written 58 times each (3 190 columns) gave the damage of the 55, 11.93, where 3 190 separate ones gave 0.016 (**measured**, section P8).
+- **In low dimension, do not fit the noise exactly.** Add a ridge penalty or stop early: on a one-dimensional sine the median squared vertical error fell from 6.32 to 0.032 and to 0.154 (**measured**, one setting of each).
 - **Keep the signal strong.** Junk changes the signal by the fraction `c / λs`
   (**proved**). Scale or choose features so that the pattern lies along strong directions,
   far above the junk strength. A signal 100 times the junk strength kept 99% of itself; a signal equal to the junk strength kept half (**measured**).
-- **Expect the part of the noise that falls in the strong directions to stay.** It is the
-  share `k / n` (**proved**), and it is fitted like signal. Only cleaner labels or more
-  data remove it.
+- **Expect the part of the noise that falls in the strong directions to stay.** For evenly
+  spread noise it is the share `k / n` (**proved**), and it is fitted like signal. Weak junk
+  barely touches it (**proved**); junk strong enough to remove it would take the signal too
+  (**argued**). Cleaner labels help.
 
 ## How this meets the squiggly line
 
@@ -443,7 +520,10 @@ away and the trip gets longer.
   training. **Open.**
 - **The exact damage for junk that is not Gaussian.** The value `n / (D − n − 1)` is
   **recollected** for Gaussian features and **measured** here. Theorem 3 gives the rate
-  `1 / D` for one overlap, not the constant.
+  `1 / D` for one overlap, not the constant, and no theorem here bounds the damage summed
+  over the training points.
+- **That independent draws have the assumed second moments.** Theorem 3 takes the table of
+  second moments as given. That random draws are near it is **measured**.
 - **That the pattern lies along strong directions.** This is the one assumption left of
   "the signal is simple and the noise is not". It is a statement about the data and the
   features together. **Open** in general.
@@ -458,7 +538,14 @@ cd book/connection-to-generalisation-and-robustness/fitting-the-noise-without-pa
 python -m jupyter nbconvert --to notebook --execute --inplace junk_features.ipynb
 ```
 
-It runs in about 3 minutes on a processor; nothing is trained. The last cell of the notebook gives the command used here. The predictions were written first, in [`PREDICTIONS-junk-features.md`](PREDICTIONS-junk-features.md): four checks of formulas and five hypotheses, which all held. Each check has a control that fails as it should.
+Nothing is trained; it runs on a processor, and took 532 seconds on a busy machine (147
+seconds for the first run's sections alone on a quieter one). The predictions were written
+first, in [`PREDICTIONS-junk-features.md`](PREDICTIONS-junk-features.md) (checks C1 to C4,
+hypotheses P1 to P5) and in
+[`PREDICTIONS-fitting-the-noise-followup.md`](PREDICTIONS-fitting-the-noise-followup.md)
+(checks C5 and C6, hypotheses P6 to P10). All checks of formulas passed and all ten
+hypotheses held. One threshold failed: a control of C5 broke the cap for 32.8% of new
+inputs, not more than 80% as predicted.
 
 ## Check yourself
 
@@ -474,7 +561,8 @@ It runs in about 3 minutes on a processor; nothing is trained. The last cell of 
    per unit of noise variance? *(About 100 / 10 000 = 0.01.)*
 6. Why do 10 000 copies of the same junk feature not help? *(They are one feature. The
    junk of a new input is then fully related to the junk of the training inputs, and
-   Theorem 3 does not apply.)*
+   Theorem 3 does not apply. Measured with 55 features
+   written 58 times each: the damage is that of the 55.)*
 
 ## Key takeaways
 
@@ -486,9 +574,10 @@ It runs in about 3 minutes on a processor; nothing is trained. The last cell of 
 - The overlap that junk adds between a new input and a training input falls as one over
   the junk count, when the junk of different inputs is unrelated (**proved** for the
   second moments).
-- Noise is spread evenly over directions, so `k` strong directions out of `n` hold `k / n`
-  of it (**proved**).
-- **Measured**, 200 draws, one seed: the damage of 50 fitted noise labels is `n / (D − n − 1)` to 3% from 100 to 3 200 Gaussian junk features and peaks at 12.75 near `D = n`; a strong signal keeps 99% of itself; uneven junk does twice the damage; ReLU features of a one-dimensional input leave a median damage of 37 however many there are.
+- Noise that is unrelated and equally large at every training point is spread evenly over
+  directions, so `k` strong directions out of `n` hold `k / n` of it (**proved** for the
+  second moments).
+- **Measured**, 200 draws, one seed: the damage of 50 fitted noise labels is `n / (D − n − 1)` to 3.0% from 100 to 3 200 Gaussian junk features and peaks near `D = n` (12.90 at 45, 12.75 at 55); a strong signal keeps 99% of itself; uneven junk does twice the damage; ReLU features of a one-dimensional input leave a median damage of 37 however many there are, and there a ridge penalty or early stopping beats the exact fit.
 
 ## Bibliography
 

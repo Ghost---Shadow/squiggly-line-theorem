@@ -244,6 +244,16 @@ conditions and the page.
 | chance $r$ that one try is right, chance $\delta$ of failure allowed | tries with a checker | $k \ge \dfrac{\ln \delta}{\ln(1-r)}$ | proved | Q2 |
 | the same, with a vote in place of a checker ($r > 1/2$) | samples to vote over | $k \ge \dfrac{\ln(1/\delta)}{2\,(r-1/2)^2}$ | recollected | Q1 |
 | factor $K < 1$ a loop takes off the distance, first distance $d_0$ | loops for a tolerance | $k \ge \dfrac{\ln(\text{tolerance}/d_0)}{\ln K}$ | proved | Q3 |
+| features multiplied by $c$, a learning rate and weight decay that work | the learning rate and weight decay that take the same steps | $\eta_2 = \dfrac{\eta_1}{c^2}$, $\mu_2 = c^2\,\mu_1$ | proved for one trained layer | O13 |
+| strongest strength and weight decay of a linear probe | the largest learning rate | $\eta_{\max} = \dfrac{1}{s_{\max}+\mu}$ | proved | F10 |
+| learning rate, strength and decay of a direction of a readout, the share of its gap that may be left | the steps it needs | $t = \dfrac{\ln(\text{share left})}{\ln\lvert 1-2\,\eta\,(s+\mu)\rvert}$, with the loss written as $s \times \text{gap}^2$ | proved | O10 |
+| what is left of each feature on the training points | the amplification of the noise | $\sum_j \dfrac{1}{\lVert \text{left}_j \rVert^2}$ | proved for a readout under the threshold | N1 |
+| heights of orthonormal features, the errors of their weights | the error on inputs never seen | $\sum_j (\text{height}_j \times \text{weight error}_j)^2$ | proved | F10 |
+| strength and decay of a weight of a readout, the step of a rounding grid | the most that rounding adds to the loss | $(s+\mu)\,\dfrac{q^2}{4}$ for each weight | proved | F6 |
+| noise in the labels, the size of a target weight | the weight decay with the least expected error | $\mu^{*} = \dfrac{\sigma^2}{a^2}$, whatever the strength | proved | R2 |
+| training residual energy of a model under the threshold, points $n$, features $p$ | the noise variance | $\hat\sigma^2 = \dfrac{\text{residual energy}}{n-p}$ | recollected, measured | T2 |
+| noise in the labels, a floor (weight decay) | the most noise a direction lets into its weight | $\dfrac{\sigma}{2\sqrt{\text{floor}}}$ | proved | F10 |
+| period $n$ of a whole-number input, reach, slope limit | the frequency at which the bound on the distance is least | $f = \sqrt{\dfrac{2\,n \times \text{reach}}{\text{slope limit}}}$, with no factor shared with $n$ | proved for the bound; past it the distance was level (measured) | D8 |
 
 ```python
 import math
@@ -294,6 +304,34 @@ def get_tries_with_a_checker(chance_right, failure_allowed):
 
 def get_loops_for(tolerance, first_distance, shrink_factor):
     return math.ceil(math.log(tolerance / first_distance) / math.log(shrink_factor))
+
+def get_settings_after_rescaling_features(learning_rate, weight_decay, scale):
+    return learning_rate / scale ** 2, weight_decay * scale ** 2   # the same steps as before
+
+def get_largest_probe_learning_rate(strongest_strength, weight_decay=0.0):
+    return 1 / (strongest_strength + weight_decay)          # sharpness is 2 * (strength + decay)
+
+def get_steps_for_a_readout_direction(learning_rate, strength, weight_decay, share_left):
+    factor = abs(1 - 2 * learning_rate * (strength + weight_decay))
+    return math.log(share_left) / math.log(factor)          # loss written as strength * gap ** 2
+
+def get_rounding_cost(strength, weight_decay, grid_step):
+    return (strength + weight_decay) * grid_step ** 2 / 4   # for each weight, at most
+
+def get_best_weight_decay(noise_variance, target_weight):
+    return noise_variance / target_weight ** 2              # the strength does not enter
+
+def get_noise_variance_from_the_residual(residual_energy, point_count, feature_count):
+    return residual_energy / (point_count - feature_count)  # for a model under the threshold
+
+def get_noise_cap_of_a_floor(noise, floor):
+    return noise / (2 * math.sqrt(floor))                   # largest at strength equal to the floor
+
+def get_frequency_with_the_least_bound(period, reach, slope_limit):
+    frequency = round(math.sqrt(2 * period * reach / slope_limit))
+    while math.gcd(frequency, period) != 1:                 # share no factor with the period
+        frequency += 1
+    return frequency
 ```
 
 **By hand.** Signal 0.4 and noise variance 0.04 along a pattern of strength 2, with

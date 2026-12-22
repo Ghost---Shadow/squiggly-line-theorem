@@ -1,0 +1,341 @@
+{
+ "checks": {
+  "T1": {
+   "passed": true,
+   "detail": "largest relative win of another split -1.63e-13"
+  },
+  "T1 control": {
+   "passed": true,
+   "detail": "with a moving floor another split wins by 0.444"
+  },
+  "T2": {
+   "passed": true,
+   "detail": "largest relative win of another split -1.18e-14"
+  },
+  "T2 control": {
+   "passed": true,
+   "detail": "with unequal powers another split wins by 0.142"
+  },
+  "T3": {
+   "passed": true,
+   "detail": "largest relative win of another split -2.11e-10"
+  },
+  "T3 control": {
+   "passed": true,
+   "detail": "with negative costs another split is smaller by 200.714 (relative)"
+  },
+  "T4": {
+   "passed": true,
+   "detail": "smallest (loss\u00b2 \u2212 4AB/budget) / scale 2.32e-11"
+  },
+  "T4 control": {
+   "passed": true,
+   "detail": "with 5 in place of 4 the smallest is -0.200"
+  },
+  "T5": {
+   "passed": true,
+   "detail": "largest relative difference 6.66e-16"
+  },
+  "T5 control": {
+   "passed": true,
+   "detail": "the moved split differs by at least 0.5625"
+  },
+  "T6": {
+   "passed": true,
+   "detail": "N/D against A/B = 0.25, largest relative difference 1.13e-07"
+  },
+  "T6 control": {
+   "passed": true,
+   "detail": "with powers 0.34 and 0.28 the ratio changes by a factor 9.3"
+  },
+  "T7": {
+   "passed": true,
+   "detail": "u/v differs from 1 by at most 0.00e+00"
+  },
+  "T7 control": {
+   "passed": true,
+   "detail": "with unequal powers u/v moves from 1 by 0.318"
+  },
+  "T8 ratio": {
+   "passed": true,
+   "detail": "a\u00b7u / (b\u00b7v) at the best split differs from 1 by at most 2.50e-07"
+  },
+  "T8 bound": {
+   "passed": true,
+   "detail": "smallest (u + v \u2212 bound) / (u + v) 1.87e-12"
+  },
+  "T8 control": {
+   "passed": true,
+   "detail": "the equal-terms split loses 0.0583 to the best at a = 2b"
+  },
+  "T9": {
+   "passed": true,
+   "detail": "largest relative difference 5.22e-15"
+  },
+  "T9 control": {
+   "passed": true,
+   "detail": "u^a v^b varies by 0.293 along one budget"
+  },
+  "T10": {
+   "passed": true,
+   "detail": "smallest log-loss minus entropy 2.16e-02"
+  },
+  "T10 control": {
+   "passed": true,
+   "detail": "with total 1.5 the smallest is -0.384"
+  },
+  "T11": {
+   "passed": true,
+   "detail": "largest relative win of another split -1.82e-12"
+  },
+  "T11 control": {
+   "passed": true,
+   "detail": "another split beats the equal-terms split by 0.1418 to 0.1418"
+  },
+  "T12": {
+   "passed": true,
+   "detail": "formula against search 5.41e-08; N\u00b7D = budget 2.22e-16; a\u00b7u = b\u00b7v 6.00e-15"
+  },
+  "T12 control": {
+   "passed": true,
+   "detail": "the swapped formula differs from the search by at least 0.843"
+  },
+  "H1": {
+   "passed": false,
+   "detail": "median relative error 0.067 on fitting cells, 0.348 on held-out cells, largest 1.057"
+  },
+  "H1 control": {
+   "passed": true,
+   "detail": "one-term form median error 0.253 against 0.067"
+  },
+  "H2": {
+   "passed": false,
+   "detail": "best N within one grid step of the predicted N on 0 of 4 budgets"
+  },
+  "H3": {
+   "passed": false,
+   "detail": "regret at most 10% on 0 of 4 budgets"
+  },
+  "H3 control": {
+   "passed": false,
+   "detail": "the cell a factor 16 away loses more than 10% on 2 of 4 budgets"
+  },
+  "H4": {
+   "passed": true,
+   "detail": "powers 0.921 and 0.238; summed regret 1.455 for a\u00b7u = b\u00b7v, 2.733 for u = v"
+  },
+  "H5": {
+   "passed": false,
+   "detail": "slope of log best N 0.560, b/(a+b) = 0.205, best N [64, 64, 256, 256, 512, 512, 512, 1024]"
+  }
+ },
+ "numbers": {
+  "excess": [
+   [
+    0.4815932517813188,
+    0.4507216239157916,
+    0.44358891119768606,
+    0.44130838807453865,
+    0.4346115677276764,
+    0.4328717784211212,
+    0.43172926239523274,
+    0.43142199469519715
+   ],
+   [
+    0.3284692612439488,
+    0.29113515333729284,
+    0.28028714225423523,
+    0.27442148126036675,
+    0.26738925408746383,
+    0.2648181242310087,
+    0.2627954321271616,
+    0.26189673290542886
+   ],
+   [
+    0.2524373440800345,
+    0.22411552849065788,
+    0.2063443379528436,
+    0.1968820513471577,
+    0.1913388705912574,
+    0.18843089667587448,
+    0.1859312909889965,
+    0.184961512647454
+   ],
+   [
+    0.22792307300161938,
+    0.19156367344085057,
+    0.17314875123025456,
+    0.1569155368907851,
+    0.14821796070500812,
+    0.14269816404261898,
+    0.1401741183382746,
+    0.13811212909104953
+   ],
+   [
+    0.22337739257774072,
+    0.185831453697472,
+    0.15740090028343245,
+    0.13699492666649765,
+    0.1241543194328548,
+    0.11470558150412682,
+    0.10994516796527667,
+    0.10730304382016226
+   ],
+   [
+    0.22565128315475033,
+    0.16964776708296886,
+    0.12919700233310574,
+    0.10866015585507004,
+    0.09075070780769812,
+    0.07806333454685883,
+    0.07274727390574595,
+    0.06939817912103652
+   ],
+   [
+    0.2163867147369775,
+    0.1609810970603226,
+    0.11424510608208846,
+    0.08935223531718636,
+    0.07137587700458346,
+    0.05773703006858844,
+    0.05141649269225852,
+    0.04735882395088031
+   ],
+   [
+    0.2191313378932071,
+    0.15388319798617084,
+    0.10631554258737767,
+    0.08049516489801767,
+    0.06311107960503726,
+    0.05063248324811768,
+    0.04257461140744127,
+    0.0373470263120127
+   ],
+   [
+    0.22001476949560442,
+    0.14771812036293974,
+    0.10087512390715773,
+    0.07409793484332554,
+    0.05604670421799804,
+    0.0435612317040242,
+    0.03498578086206876,
+    0.02897787950505123
+   ]
+  ],
+  "param_counts": [
+   8,
+   16,
+   32,
+   64,
+   128,
+   256,
+   512,
+   1024,
+   2048
+  ],
+  "data_counts": [
+   64,
+   128,
+   256,
+   512,
+   1024,
+   2048,
+   4096,
+   8192
+  ],
+  "fit": {
+   "param_cost": 2.274521422617306,
+   "data_cost": 0.4893789984287706,
+   "param_power": 0.9206248578273817,
+   "data_power": 0.23750650230403825,
+   "fit_median": 0.0666277822159414,
+   "held_median": 0.34789928068014475,
+   "largest": 1.0568572365181788,
+   "one_term_median": 0.25251251555603277,
+   "fit_cells": 44,
+   "held_cells": 28
+  },
+  "splits": [
+   {
+    "log_budget": 18,
+    "cells": 7,
+    "best_param": 512,
+    "predicted": 156.82844801457912,
+    "predicted_cell": 128,
+    "steps_off": 1.7069565282790014,
+    "regret": 0.2837460763789521,
+    "equal_cell": 64,
+    "equal_regret": 0.5687813275255906,
+    "far_cell": 2048,
+    "far_regret": 0.6532112469102052,
+    "best_at_edge": false
+   },
+   {
+    "log_budget": 19,
+    "cells": 6,
+    "best_param": 512,
+    "predicted": 180.7837023987968,
+    "predicted_cell": 128,
+    "steps_off": 1.501879185172527,
+    "regret": 0.5403687153044221,
+    "equal_cell": 64,
+    "equal_regret": 0.9349972972266323,
+    "far_cell": 2048,
+    "far_regret": 0.41329435294616346,
+    "best_at_edge": false
+   },
+   {
+    "log_budget": 20,
+    "cells": 5,
+    "best_param": 512,
+    "predicted": 208.39807743285482,
+    "predicted_cell": 256,
+    "steps_off": 1.2968018420660534,
+    "regret": 0.259976029583201,
+    "equal_cell": 128,
+    "equal_regret": 0.858478756054686,
+    "far_cell": null,
+    "far_regret": null,
+    "best_at_edge": false
+   },
+   {
+    "log_budget": 21,
+    "cells": 4,
+    "best_param": 1024,
+    "predicted": 240.23049700523885,
+    "predicted_cell": 256,
+    "steps_off": 2.0,
+    "regret": 0.3706256274447388,
+    "equal_cell": 256,
+    "equal_regret": 0.3706256274447388,
+    "far_cell": null,
+    "far_regret": null,
+    "best_at_edge": false
+   }
+  ],
+  "growth": {
+   "best_params": [
+    64,
+    64,
+    256,
+    256,
+    512,
+    512,
+    512,
+    1024
+   ],
+   "log_budgets": [
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21
+   ],
+   "slope": 0.5595238095238091,
+   "expected": 0.20507734310647371
+  }
+ }
+}

@@ -3,7 +3,7 @@
 This page is written by `python scripts/find_theorem.py index --write`. Do not edit it by
 hand. `python scripts/find_theorem.py index --check` fails when it is out of date.
 
-It lists 1304 theorems and 372 definitions of the Lean library.
+It lists 1327 theorems and 372 definitions of the Lean library.
 
 ## How to look something up
 
@@ -460,14 +460,14 @@ write the name.
 #### [DoubleDescent.lean](../../book/connection-to-double-descent/double-descent/DoubleDescent.lean): Double descent, as the travel peak.
 
 - `output_moves_at_most_length_times_distance`: The output on a feature vector moves by at most its length times the distance moved in parameter ... (ch 46)
-- `fit_near_the_start_is_tame_everywhere`: A fit near the start is tame everywhere. (ch 11, 18, 62)
+- `fit_near_the_start_is_tame_everywhere`: A fit near the start is tame everywhere. (ch 11, 18, 21, 62)
 - `root_of_squared_size_over_strength_equals_size_over_root`: The square root of a size squared over a strength is the size over the root of the strength.
 - `floor_times_preimage_length_is_at_most_residual_length`: A strong kernel keeps the preimage short.
-- `travel_is_at_most_residual_over_root_of_kernel_floor`: The travel is large only where the kernel is weak.
+- `travel_is_at_most_residual_over_root_of_kernel_floor`: The travel is large only where the kernel is weak. (ch 10)
 - `kernel_is_symmetric`: The kernel is symmetric.
 - `no_fit_along_a_direction_of_zero_strength`: Strength zero: out of reach. (ch 11, 62)
 - `travel_along_a_direction_equals_residual_over_root_of_strength`: Strength `strength`: the exact price. (ch 11, 62)
-- `weaker_direction_needs_at_least_as_much_travel`: The peak.
+- `weaker_direction_needs_at_least_as_much_travel`: The peak. (ch 10)
 - `one_training_point_has_tight_features`: With one training point and feature vector `feature_vector`, the kernel is the squared length of ...
 - `travel_for_one_point_equals_error_over_feature_length`: One training point.
 
@@ -520,7 +520,7 @@ write the name.
 - `model_that_fits_every_label_has_no_miss_to_score`: A model that fits every label has no miss to score. (ch 62)
 - `a_wrong_label_and_a_sharp_curve_give_the_same_labels`: A wrong label and a sharp curve give the same labels.
 - `no_score_of_the_labels_alone_tells_a_wrong_label_from_a_sharp_curve`: No score of the labels alone tells the two apart. (ch 62)
-- `two_labels_too_far_apart_for_the_slope_limit_cannot_both_be_nearly_right`: With a slope limit, two labels too far apart cannot both be nearly right.
+- `two_labels_too_far_apart_for_the_slope_limit_cannot_both_be_nearly_right`: With a slope limit, two labels too far apart cannot both be nearly right. (ch 5)
 - `label_that_does_not_come_back_was_wrong`: A label that does not come back was wrong.
 - `models_that_disagree_by_more_than_twice_the_tolerance_cannot_both_be_right`: Two models that disagree by more than twice the tolerance cannot both be right.
 - `at_risk_test_sample_is_never_where_left_and_right_disagree`: An at-risk test sample is never where left and right disagree.
@@ -542,10 +542,10 @@ write the name.
 #### [SpectralBias.lean](../../book/connection-to-double-descent/double-descent-as-the-travel-peak/SpectralBias.lean): Spectral bias: strong directions are learned first.
 
 - `larger_rate_leaves_a_smaller_share`: A larger rate leaves a smaller share. (ch 19)
-- `learning_cannot_be_hurried`: It cannot be hurried. (ch 19)
-- `learning_does_run_out`: It does run out. (ch 19)
+- `learning_cannot_be_hurried`: It cannot be hurried. (ch 19, 21)
+- `learning_does_run_out`: It does run out. (ch 19, 31)
 - `strong_directions_first`: Strong directions are learned first. (ch 19, 62)
-- `one_step_shrinks_one_direction`: One step, one direction. (ch 10, 11, 19)
+- `one_step_shrinks_one_direction`: One step, one direction. (ch 10, 11, 19, 21)
 - `each_direction_runs_on_its_own_clock`: Each direction on its own clock. (ch 8, 19)
 - `direction_of_zero_strength_is_never_learned`: Strength zero: never learned. (ch 19)
 - `spectral_bias`: Spectral bias. (ch 19)
@@ -553,6 +553,7 @@ write the name.
 #### [WeightDecay.lean](../../book/connection-to-double-descent/double-descent-as-the-travel-peak/WeightDecay.lean): Weight decay, early stopping and spare parameters are one thing.
 
 - `early_stopping_leaves_at_most_what_weight_decay_leaves`: Early stopping cuts at least as hard as weight decay. (ch 10, 11, 21, 62)
+- `early_stopping_and_its_matching_weight_decay_differ_by_at_most_a_half`: Early stopping and its matching weight decay differ by at most a half. (ch 21)
 - `matching_penalty_gives_the_same_share`: The matching penalty. (ch 21)
 - `weight_decay_leaves_a_share_of_the_residual`: What weight decay leaves. (ch 21)
 - `weight_decay_fit_is_a_resting_point`: The resting point. (ch 21)
@@ -566,8 +567,9 @@ write the name.
 - `floor_shrinks_the_signal_term`: The bias. (ch 44)
 - `raising_the_floor_raises_the_bias`: Raising the floor raises the bias. (ch 44)
 - `raising_the_floor_lowers_the_variance`: Raising the floor lowers the variance. (ch 44)
-- `bias_variance`: Bias squared plus variance. (ch 44)
+- `bias_variance`: Bias squared plus variance. (ch 21, 44)
 - `expected_squared_error_splits_into_signal_and_noise`: The split for a signal and a noise. (ch 44)
+- `a_small_enough_floor_beats_no_floor`: A small enough floor beats no floor.
 
 ### connection-to-egg-cartons/double-descent-egg-carton
 
@@ -844,11 +846,11 @@ write the name.
 
 #### [Pruning.lean](../../book/connection-to-generalisation-and-robustness/fitting-the-noise-without-paying/Pruning.lean): Lottery tickets: what pruning costs.
 
-- `strengths_add`: Strengths add. (ch 46)
+- `strengths_add`: Strengths add. (ch 21, 46)
 - `pruning_slows_a_direction_down`: Pruning slows a direction down. (ch 46)
 - `winning_ticket`: A winning ticket. (ch 46)
-- `HAS_TIGHT_FEATURES.whole_model_has_tight_features`: With orthogonal features on both sides, the whole model has orthogonal features too, and the ...
-- `pruning_moves_the_fit_farther`: Pruning moves the fit farther. (ch 46)
+- `HAS_TIGHT_FEATURES.whole_model_has_tight_features`: With orthogonal features on both sides, the whole model has orthogonal features too, and the ... (ch 10, 46)
+- `pruning_moves_the_fit_farther`: Pruning moves the fit farther. (ch 10, 46)
 
 ### connection-to-generalisation-and-robustness/lottery-ticket
 
@@ -1138,6 +1140,8 @@ write the name.
 - `LayerRescaling.no_scaling_of_the_layers_is_flatter_than_twice_the_output`: No scaling of the layers is flatter than twice the output.
 - `LayerRescaling.the_mean_cost_of_a_shift_of_the_weight_is_half_the_strength_times_the_shift_squared`: The mean cost of a shift of the weight is half the strength times the shift squared.
 - `LayerRescaling.the_cost_of_a_relative_shift_does_not_change_under_rescaling`: The cost of a relative shift does not change under rescaling.
+- `LayerRescaling.the_cost_of_shifting_each_layer_by_a_share_of_itself_does_not_change_under_scaling_the_layers`: The cost of shifting each layer by a share of itself does not change when one layer is scaled up ...
+- `LayerRescaling.the_sharpness_of_a_fit_of_two_weights_in_a_row_is_the_sum_of_their_squares`: The sharpness of a fit of two weights in a row is the sum of their squares.
 
 ### connection-to-regularisation-losses-and-games/symmetry
 
@@ -1224,7 +1228,7 @@ write the name.
 
 - `inverses_of_nearly_equal_kernels_differ_by_gap_over_floors`: The inverses differ by the gap over both floors.
 - `nearly_same_kernel_gives_nearly_same_correction`: Nearly the same kernel, nearly the same correction.
-- `nearly_same_kernel_gives_nearly_same_fitted_curve`: Nearly the same kernel, nearly the same fitted curve, at a new input.
+- `nearly_same_kernel_gives_nearly_same_fitted_curve`: Nearly the same kernel, nearly the same fitted curve, at a new input. (ch 43)
 
 #### [SameKernelSameCurve.lean](../../book/connection-to-similarity-and-counting/same-kernel-early-access/SameKernelSameCurve.lean): Same kernel, same squiggly line.
 
@@ -1338,10 +1342,10 @@ write the name.
 - `network_with_no_kink_inside_is_a_straight_line`: A network with no kink inside a stretch is a straight line on it. (ch 54)
 - `some_stretch_of_an_even_cut_has_no_kink`: Some stretch of an even cut has no kink. (ch 54)
 - `diagonal_point_has_both_inputs_equal_to_the_fraction`: Along the diagonal from zero, the two inputs both equal the fraction, and every input is between 0 ...
-- `relu_layer_needs_more_units_as_the_error_falls`: A ReLU layer needs more units as the error falls. (ch 54)
+- `relu_layer_needs_more_units_as_the_error_falls`: A ReLU layer needs more units as the error falls. (ch 33, 54)
 - `relu_layer_is_never_exactly_a_product`: No ReLU layer with one hidden layer is exactly `input first * input second` on a box that has any ... (ch 54)
 - `units_needed_are_unbounded_as_the_error_falls`: The units needed are unbounded. (ch 54)
-- `relu_layer_makes_at_most_unit_count_plus_one_squiggles`: A ReLU layer makes at most one squiggle more than it has units. (ch 54)
+- `relu_layer_makes_at_most_unit_count_plus_one_squiggles`: A ReLU layer makes at most one squiggle more than it has units. (ch 33, 54)
 - `relu_layer_squiggles_need_parameters`: Squiggles per parameter for a ReLU layer. (ch 54)
 - `quadratic_makes_at_most_two_squiggles`: A quadratic is below, above, below and above a level at four increasing inputs only if it is not a ... (ch 54)
 - `bilinear_layer_along_a_line_is_a_quadratic`: A bilinear layer along a line is a quadratic. (ch 54)
@@ -1477,7 +1481,7 @@ write the name.
 
 - `tent_rises_left_of_the_fold`: Left of the fold the tent rises: it doubles its input.
 - `tent_falls_right_of_the_fold`: Right of the fold the tent falls: from 1 at the fold back to 0 at 1.
-- `tent_layers_zigzag_on_the_grid`: Depth doubles the turns. (ch 50)
+- `tent_layers_zigzag_on_the_grid`: Depth doubles the turns. (ch 33, 50)
 
 #### [DepthSeparation.lean](../../book/connection-to-the-wind-tunnel/folds/DepthSeparation.lean): Depth separation: a shallow network pays one unit per turn.
 
@@ -1491,7 +1495,7 @@ write the name.
 - `depth_separation`: Depth separation. (ch 9, 33)
 - `evaluate_shallow_network_with_negated_gains`: Changing the sign of every output weight changes the sign of the output.
 - `shallow_network_is_continuous`: A network with one hidden layer is continuous: a small change of the input makes a small change of ...
-- `two_crossings_hold_a_kink_between_them`: Between two crossings of a level there is a kink.
+- `two_crossings_hold_a_kink_between_them`: Between two crossings of a level there is a kink. (ch 33)
 - `one_unit_per_crossing_less_one`: One unit per crossing, less one. (ch 33, 50)
 - `depth_separation_one_unit_per_inner_grid_point`: Depth separation, counted by crossings. (ch 33)
 
@@ -1540,7 +1544,7 @@ write the name.
 
 - `gradient_step_changes_residual_by_the_kernel`: Gradient descent sees only the kernel. (ch 11)
 - `length_of_pulled_back_solution_depends_on_kernel_only`: The squared length of `A† K⁻¹ residual` is `⟪K⁻¹ residual, residual⟫`: it depends on the kernel ...
-- `travel_depends_on_the_kernel_only`: Travel sees only the kernel.
+- `travel_depends_on_the_kernel_only`: Travel sees only the kernel. (ch 10)
 - `same_kernel_gives_same_training_path`: Same kernel, same training path. (ch 8, 10, 11, 43)
 - `same_kernel_gives_same_travel`: Same kernel, same travel. (ch 10, 11, 43)
 
@@ -1551,7 +1555,8 @@ write the name.
 - `HAS_TIGHT_FEATURES.pulling_back_scales_the_squared_length`: Pulling a vector back to weight space scales its squared length by `squared_length`.
 - `HAS_TIGHT_FEATURES.outputs_change_at_most_root_of_squared_length_times_step`: A move of size `‖step‖` in parameter space changes the outputs by at most `√squared_length ‖step‖`.
 - `HAS_TIGHT_FEATURES.travel_equals_residual_over_root_of_squared_length`: The exchange rate. (ch 10)
-- `HAS_TIGHT_FEATURES.travel_equals_residual_for_orthonormal_features`: Parameter space is data space.
+- `HAS_TIGHT_FEATURES.travel_equals_residual_for_orthonormal_features`: Parameter space is data space. (ch 10)
+- `training_changes_the_slope_by_at_most_the_travel_times_the_slope_of_the_features`: Training changes the slope of a model by at most the travel times the slope of its features. (ch 10)
 
 #### [LinearModel.lean](../../book/connection-to-the-wind-tunnel/wind-tunnel-and-polarizers/LinearModel.lean): Where "a bigger model starts closer" is true: parameter space.
 
@@ -1772,7 +1777,7 @@ write the name.
 
 #### [MarkovChains.lean](../../book/fundamentals-attention/attention-one-step-of-training/MarkovChains.lean): A chain of Markov chains.
 
-- `running_two_stacks_is_running_one_after_the_other`: Running two stacks one after the other: first the early layers, then the late ones.
+- `running_two_stacks_is_running_one_after_the_other`: Running two stacks one after the other: first the early layers, then the late ones. (ch 31)
 - `merged_stays_merged`: Merged stays merged. (ch 13, 35)
 - `flock_never_spreads_over_more_places`: The flock never spreads over more places.
 - `dead_stays_dead`: Dead stays dead. (ch 13)
@@ -1791,6 +1796,9 @@ write the name.
 - `two_small_steps_against_one_big_step`: Two small steps against one big step. (ch 23)
 - `two_small_steps_equal_one_big_step_for_separate_batches`: When the batches share nothing, the two are equal. (ch 23)
 - `linear_scaling_rule`: The linear scaling rule. (ch 23)
+- `three_small_steps_against_one_big_step_have_a_term_of_order_the_step_size_cubed`: Three small steps against one big step have a term of order the step size cubed.
+- `three_small_steps_equal_one_big_step_for_separate_batches`: Three small steps equal one big step for separate batches.
+- `two_small_steps_are_within_the_step_size_squared_of_one_big_step`: Two small steps are within the step size squared of one big step.
 
 #### [ComputeBudget.lean](../../book/fundamentals-batches-small-steps-and-budgets/batches-steps-and-budgets/ComputeBudget.lean): Chinchilla: how to split a compute budget.
 
@@ -1801,12 +1809,19 @@ write the name.
 - `balanced_split_scales_together`: They grow together. (ch 23)
 - `chinchilla_optimal`: With the floor.
 - `balanced_is_optimal_for_any_common_power`: Any common power.
+- `with_unequal_powers_the_two_terms_of_the_best_split_are_in_the_ratio_of_the_powers`: With unequal powers the two terms of the best split are in the ratio of the powers.
+- `the_budget_fixes_a_product_of_powers_of_the_two_terms`: The budget fixes a product of powers of the two terms.
+- `with_unequal_powers_no_split_of_the_same_budget_beats_the_one_in_the_ratio_of_the_powers`: With unequal powers no split of the same budget beats the one whose terms are in the ratio of the ...
+- `the_best_split_of_a_budget_in_closed_form`: The best split of a budget, in closed form.
 
 #### [SmallSteps.lean](../../book/fundamentals-batches-small-steps-and-budgets/batches-steps-and-budgets/SmallSteps.lean): Many small steps.
 
 - `square_law_cost_shrinks_with_step_count`: A square-law cost shrinks with the number of steps. (ch 23)
 - `proportional_cost_does_not_shrink`: A cost in proportion to the step does not. (ch 23)
 - `small_steps_keep`: Many small steps. (ch 23)
+- `equal_steps_are_the_cheapest_way_to_cut_a_distance_under_a_square_law_cost`: Equal steps are the cheapest way to cut a distance under a square-law cost.
+- `with_a_price_for_each_step_the_total_is_least_when_the_price_equals_the_cost`: With a price for each step there is a best number of steps.
+- `steps_lose_at_most_the_number_of_steps_times_the_loss_of_one`: Steps lose at most the number of steps times the loss of one.
 - `any_turn_in_enough_plates_keeps_almost_everything`: Any turn, in enough plates. (ch 23)
 - `one_plate_keeps_at_most_two_half_plates`: One plate keeps no more than two plates of half the turn.
 - `more_plates_never_hurt`: More plates never hurt.
@@ -1843,11 +1858,11 @@ write the name.
 
 - `damage_is_at_most_one_over_junk_strength`: The damage is capped by the junk.
 - `signal_is_nearly_untouched_by_junk`: The signal is nearly untouched. (ch 45)
-- `split_fit_fits_signal_and_noise`: It fits the signal and the noise exactly. (ch 45)
+- `split_fit_fits_signal_and_noise`: It fits the signal and the noise exactly. (ch 21, 45)
 - `split_fit_is_the_nearest_fit`: No fit is nearer. (ch 45)
-- `answer_of_split_fit_at_a_new_input`: What the fit does to a new input. (ch 45)
-- `noise_damage_at_a_new_input_is_at_most_its_cap`: The damage the noise does to the answer at a new input. (ch 45)
-- `benign_overfitting`: Benign overfitting. (ch 45)
+- `answer_of_split_fit_at_a_new_input`: What the fit does to a new input. (ch 21, 45)
+- `noise_damage_at_a_new_input_is_at_most_its_cap`: The damage the noise does to the answer at a new input. (ch 21, 45)
+- `benign_overfitting`: Benign overfitting. (ch 21, 45)
 
 ### fundamentals-classification/classification
 
@@ -1923,8 +1938,8 @@ write the name.
 - `leaky_relu_slope_is_at_least_its_leak`: A leaky ReLU keeps a slope of at least its leak. (ch 31)
 - `leaky_relu_always_rises`: With a positive leak it is always rising: it merges no two inputs and is never dead. (ch 31)
 - `pooling_never_steepens`: Pooling never steepens. (ch 31)
-- `normalised_layer_size_is_at_most_one`: After spectral normalisation a layer has size at most one.
-- `normalised_layer_size_equals_one`: For a layer that is not zero, the size is exactly one.
+- `normalised_layer_size_is_at_most_one`: After spectral normalisation a layer has size at most one. (ch 31)
+- `normalised_layer_size_equals_one`: For a layer that is not zero, the size is exactly one. (ch 31)
 - `normalised_layer_slope_is_at_most_one`: A spectrally normalised layer has slope at most one. (ch 31)
 
 #### [Gain.lean](../../book/fundamentals-signals-through-depth/signals-through-depth/Gain.lean): A gain per step: where it should be one, and where it should be below one.
@@ -1937,18 +1952,18 @@ write the name.
 
 #### [SkipAndNorm.lean](../../book/fundamentals-signals-through-depth/signals-through-depth/SkipAndNorm.lean): Skip connections and normalisation, as polarizers.
 
-- `plate_keeps_length_of_the_overlap`: Malus's law.
+- `plate_keeps_length_of_the_overlap`: Malus's law. (ch 31)
 - `crossed_plate_blocks`: Crossed plates block.
 - `crossed_plate_with_bypass_does_nothing`: A crossed plate with a bypass does nothing. (ch 32)
 - `squared_length_after_a_plate_with_bypass`: The squared length after a plate with a bypass. (ch 32)
 - `plate_with_bypass_never_dims`: A plate with a bypass never dims the light. (ch 32)
-- `part_along_the_axis_doubles`: The part along the axis doubles.
+- `part_along_the_axis_doubles`: The part along the axis doubles. (ch 31)
 - `rest_is_left_as_it_was`: The rest is left as it was.
-- `part_along_the_axis_after_many_bypass_plates`: After `plate_count` plates with a bypass on the same axis, the part along the axis has grown ... (ch 32)
+- `part_along_the_axis_after_many_bypass_plates`: After `plate_count` plates with a bypass on the same axis, the part along the axis has grown ... (ch 31, 32)
 - `bypass_plates_get_closer_and_never_arrive`: Closer at every plate, never there. (ch 32)
 - `amplifier_gives_full_strength`: Full strength.
 - `amplifier_of_nothing_is_nothing`: Nothing in, nothing out.
-- `plate_and_amplifier_turn_without_loss`: A plate and an amplifier turn the light without loss. (ch 32)
+- `plate_and_amplifier_turn_without_loss`: A plate and an amplifier turn the light without loss. (ch 31, 32)
 - `plate_and_amplifier_give_full_strength`: With any overlap at all, of either sign, the output has full strength.
 - `amplifier_cannot_raise_the_dead`: An amplifier cannot raise the dead. (ch 32)
 - `amplified_plates_lose_nothing`: With amplifiers the loss is gone. (ch 31, 32)
@@ -1979,6 +1994,9 @@ write the name.
 - `gate_never_moves_two_memories_apart`: A gate between zero and one never makes two memories differ by more. (ch 32)
 - `open_gate_is_a_skip_through_time`: With the gate open the cell is a skip through time. (ch 32)
 - `memory_gap_after_many_steps_is_product_of_gates`: After `step_count` steps the difference between two memories has been multiplied by every forget ... (ch 59)
+- `a_skip_keeps_the_size_of_the_signal_within_the_slope_of_the_branch`: A skip keeps the size of the signal within the slope of the branch.
+- `without_a_skip_the_gap_is_at_most_the_slope_to_the_depth`: Without a skip the gap between two inputs dies with depth.
+- `with_a_skip_the_gap_is_at_least_the_kept_share_to_the_depth`: With a skip the gap after any depth is at least a fixed share to the depth.
 
 ### fundamentals-strong-directions-first/spectral-bias
 
@@ -1992,6 +2010,9 @@ write the name.
 - `momentum_step_with_no_momentum_is_the_plain_step`: With no momentum it is the plain step. (ch 20)
 - `momentum_moves_the_edge_of_stability`: Momentum moves the edge of stability. (ch 20)
 - `flipping_error_at_the_momentum_edge_keeps_its_size`: At that edge the flipping error never dies and never grows. (ch 20)
+- `over_the_momentum_edge_a_flipping_error_grows_by_the_same_factor_at_every_step`: Over the momentum edge a flipping error grows by the same factor at every step.
+- `under_the_momentum_edge_every_real_growth_factor_is_between_minus_one_and_one`: Under the momentum edge every real growth factor is strictly between `-1` and `1`.
+- `a_step_with_momentum_multiplies_the_energy_by_the_momentum`: A step with momentum multiplies the energy by the momentum.
 - `average_of_steps_is_a_step_on_the_average`: An average of steps is a step on the average. (ch 20)
 - `step_on_a_random_example_is_the_full_step_on_average`: A step on a random example is the full step on average. (ch 20)
 
@@ -2107,14 +2128,14 @@ write the name.
 #### [WhenToStop.lean](../../book/fundamentals-weight-decay-and-early-stopping/weight-decay-and-early-stopping/WhenToStop.lean): When to stop training.
 
 - `expected_error_along_a_pattern_is_unlearned_signal_plus_learned_noise`: The error along a pattern is unlearned signal plus learned noise. (ch 21)
-- `pattern_error_is_a_parabola_around_the_best_share`: The error along a pattern is a parabola in the learned share, with its lowest point at ...
+- `pattern_error_is_a_parabola_around_the_best_share`: The error along a pattern is a parabola in the learned share, with its lowest point at ... (ch 21)
 - `best_share_to_learn_is_signal_over_signal_plus_noise`: The best share to learn is signal over signal plus noise. (ch 21)
 - `error_along_a_pattern_falls_until_the_best_share_and_rises_after`: The error falls until the best share and rises after. (ch 21)
 - `best_error_is_between_half_and_all_of_the_smaller_of_signal_and_noise`: The best error is between half and all of the smaller of signal and noise.
 - `residual_at_the_noise_level_is_half_way_to_the_best_stop`: When the residual reaches the noise level, the best stop is twice as far. (ch 21)
 - `stopping_when_the_residual_reaches_the_noise_level_costs_at_most_twice_the_best`: Stopping when the residual reaches the noise level costs at most twice the best. (ch 21)
-- `signal_pattern_error_is_at_most_slowest_shrink_squared_signal_plus_noise`: A pattern that carries signal and is learned at least as fast as `slowest_rate`: after `step_count` ...
-- `noise_pattern_error_is_at_most_step_count_times_rate_squared_noise`: A pattern with no signal that is learned slowly: after `step_count` steps it has let in at most ...
+- `signal_pattern_error_is_at_most_slowest_shrink_squared_signal_plus_noise`: A pattern that carries signal and is learned at least as fast as `slowest_rate`: after `step_count` ... (ch 21)
+- `noise_pattern_error_is_at_most_step_count_times_rate_squared_noise`: A pattern with no signal that is learned slowly: after `step_count` steps it has let in at most ... (ch 21)
 - `one_step_count_for_all_patterns_costs_at_most_unlearned_signal_plus_noise_let_in`: One step count for every pattern. (ch 21)
 - `step_chosen_on_held_out_data_is_within_twice_the_estimate_error_of_the_best_step`: Stopping on held-out data. (ch 21)
 - `small_gradient_means_close_to_the_fully_trained_weights`: A small gradient means training has nearly finished. (ch 21)
@@ -2135,14 +2156,14 @@ write the name.
 #### [SineModel.lean](../../book/the-squiggly-line-theorem/a-model-that-learns/SineModel.lean): The sine model: a sum of sines, one for each whole frequency.
 
 - `sine_model_slope_is_at_most_the_sum_of_frequency_times_amplitude`: The slope of a sum of sines is at most the sum of `frequency * |amplitude|`. (ch 2)
-- `nearest_distance_of_a_sine_model_is_at_least_the_slope_bound`: Claim 1 of the chapter “The theorem for sines”, lower bound, for the sine model. (ch 2)
+- `nearest_distance_of_a_sine_model_is_at_least_the_slope_bound`: Claim 1 of the chapter “The theorem for sines”, lower bound, for the sine model. (ch 2, 5)
 
 ### the-squiggly-line-theorem/any-function
 
 #### [Compression.lean](../../book/the-squiggly-line-theorem/any-function/Compression.lean): The squiggly line theorem, for any function.
 
 - `COVERS_WITHIN.squeezing_divides_the_reach`: Closer. (ch 8)
-- `squeezing_multiplies_the_slope_limit`: Steeper. (ch 8)
+- `squeezing_multiplies_the_slope_limit`: Steeper. (ch 5, 8)
 - `squeezing_does_not_change_the_marginals`: No better. (ch 8)
 - `squiggly_line_theorem_general`: The squiggly line theorem. (ch 8)
 
@@ -2152,9 +2173,9 @@ write the name.
 
 #### [SqueezeRobustness.lean](../../book/the-squiggly-line-theorem/any-function/SqueezeRobustness.lean): Robustness of a squeezed model: the smallest change of the input that changes
 
-- `squeezing_divides_the_smallest_move_to_a_label_by_the_factor`: Squeezing divides the smallest move by the factor, exactly. (ch 8)
-- `smallest_move_to_a_label_is_between_the_gap_over_the_slope_and_the_reach`: The smallest move is between two bounds.
-- `smallest_move_to_a_label_of_a_squeezed_model_is_between_two_bounds_divided_by_the_factor`: For the squeezed model both bounds are divided by the factor. (ch 8)
+- `squeezing_divides_the_smallest_move_to_a_label_by_the_factor`: Squeezing divides the smallest move by the factor, exactly. (ch 5, 8)
+- `smallest_move_to_a_label_is_between_the_gap_over_the_slope_and_the_reach`: The smallest move is between two bounds. (ch 5)
+- `smallest_move_to_a_label_of_a_squeezed_model_is_between_two_bounds_divided_by_the_factor`: For the squeezed model both bounds are divided by the factor. (ch 5, 8)
 - `a_move_of_the_squeezed_reach_changes_the_answer_to_any_label_in_range`: A move of the squeezed reach changes the answer to any label in range. (ch 8)
 
 #### [SqueezeTraining.lean](../../book/the-squiggly-line-theorem/any-function/SqueezeTraining.lean): Training a squeezed model: it is training the model on stretched data.
@@ -2197,7 +2218,7 @@ write the name.
 
 #### [Sandwich.lean](../../book/the-squiggly-line-theorem/slope/Sandwich.lean): The slope sandwich.
 
-- `nearest_distance_is_at_most_vertical_distance`: The line is never further away than the vertical error. (ch 4)
+- `nearest_distance_is_at_most_vertical_distance`: The line is never further away than the vertical error. (ch 4, 5)
 - `cauchy_schwarz_in_the_plane`: Cauchy–Schwarz in the plane, in the form that the lower bound needs. (ch 5)
 - `vertical_error_is_at_most_stretch_times_nearest_distance`: The vertical error is at most `√(1 + slope_limit²)` times the distance to the line. (ch 1, 2, 5)
 
@@ -2208,7 +2229,7 @@ write the name.
 - `one_outer_weight_as_product`: One outer weight, written as a product over all the units: the weight itself for the chosen unit ...
 - `two_outer_weights_as_product`: Two outer weights multiplied, written as a product over all the units.
 - `mean_of_one_outer_weight_equals_weight_mean`: The mean of one outer weight, when all are drawn independently from the same distribution, is the ...
-- `mean_of_two_outer_weights_multiplied`: Two outer weights multiplied.
+- `mean_of_two_outer_weights_multiplied`: Two outer weights multiplied. (ch 7)
 - `output_and_squared_output_have_means`: The output of the network and its square both have a finite mean.
 - `squared_output_as_sum_over_pairs`: The square of the output is a sum over pairs of hidden units.
 - `output_mean_is_zero_and_mean_square_has_no_width`: At the start, the mean output is zero and the mean squared output has no width in it. (ch 7)
@@ -2218,7 +2239,7 @@ write the name.
 #### [Marginal.lean](../../book/the-squiggly-line-theorem/the-blind-loss/Marginal.lean): A regression loss sees only one-point marginals.
 
 - `expected_loss_at_a_point_is_an_average_over_the_marginal`: The expected loss on one data point is an integral against the one-point marginal. (ch 7)
-- `equal_marginals_give_equal_expected_loss`: Marginal lemma. (ch 1, 7)
+- `equal_marginals_give_equal_expected_loss`: Marginal lemma. (ch 1, 7, 10)
 
 ### the-squiggly-line-theorem/the-sine
 
@@ -2227,7 +2248,7 @@ write the name.
 - `marginal_of_random_phase_wave_is_profile_at_uniform_phase`: At every input, the wave's output is distributed as the profile at a uniform phase.
 - `frequency_does_not_change_the_marginals_of_a_random_phase_wave`: Frequency is invisible in the marginals.
 - `sine_on_the_circle_is_continuous`: The sine as a function on the circle of circumference `2 * PI`.
-- `frequency_does_not_change_the_marginals_of_a_random_phase_sine`: The frequency of a random-phase sine does not change its one-point marginals. (ch 1)
+- `frequency_does_not_change_the_marginals_of_a_random_phase_sine`: The frequency of a random-phase sine does not change its one-point marginals. (ch 1, 7)
 
 #### [SineCloser.lean](../../book/the-squiggly-line-theorem/the-sine/SineCloser.lean): The conjecture, settled for sines.
 
@@ -2252,10 +2273,10 @@ write the name.
 
 #### [Verdict.lean](../../book/the-squiggly-line-theorem/the-sine/Verdict.lean): The verdict on the learning claim.
 
-- `shared_marginals_never_start_closer`: A family with shared one-point marginals never starts closer in a regression loss.
+- `shared_marginals_never_start_closer`: A family with shared one-point marginals never starts closer in a regression loss. (ch 7)
 - `higher_frequency_never_starts_closer`: Squiggliness does not lower the training loss.
 - `learning_claim_fails_for_random_phase_waves`: The learning claim fails for random-phase waves whose frequency grows with size.
-- `learning_claim_fails_for_random_phase_sines`: The experiment of `scripts/frequency_isolation.py`, as a theorem: for sines of any amplitude and ... (ch 1)
+- `learning_claim_fails_for_random_phase_sines`: The experiment of `scripts/frequency_isolation.py`, as a theorem: for sines of any amplitude and ... (ch 1, 7)
 
 ### the-squiggly-line-theorem/two-distances
 
@@ -2298,3 +2319,5 @@ write the name.
 - `TentClock.past_the_threshold_one_more_feature_never_lengthens_the_shortest_weights`: Past the threshold one more feature never lengthens the shortest weights.
 - `TentClock.on_waves_orthonormal_over_the_clock_the_error_is_the_squared_length_of_the_weights_through_the_amplitudes`: On waves orthonormal over the clock, the error is the squared length of the weights through the ...
 - `TentClock.weights_that_fit_with_a_weak_spare_feature_for_each_training_point_are_as_long_as_the_ridge_loss_over_the_floor`: Weights that fit with a weak spare feature for each training point are as long as the ridge loss ...
+- `TentClock.the_spare_weight_of_a_training_point_is_what_the_waves_left_of_its_label_over_the_height`: With a spare feature for each training point, the spare weight is what the waves left of the label ...
+- `TentClock.the_expected_squared_error_of_a_readout_weight_is_least_at_the_decay_noise_squared_over_target_squared`: The expected squared error of a readout weight is least at the decay `noise² / target²`, whatever ...

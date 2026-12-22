@@ -14,7 +14,11 @@
     "new inputs and noise": 3,
     "batch order": 4,
     "layer scales of P2": 5,
-    "Lanczos start": 6
+    "Lanczos start": 6,
+    "unit scales": 7,
+    "noise and rounding": 8,
+    "label change": 9,
+    "chains": 10
   },
   "controls": {
     "C1 with -c": {
@@ -53,6 +57,21 @@
       "check_fails": true,
       "detail": "largest relative gap 1",
       "largest_gap": 1.0
+    },
+    "F1 fixed amounts": {
+      "check_fails": true,
+      "detail": "9924 draws change their cost by more than 1e-3",
+      "draws_changed": 9924
+    },
+    "F2 product model judged as unchanged": {
+      "check_fails": true,
+      "detail": "4 at c = 1, 10002 at c = 10",
+      "at_one": 4.0,
+      "at_ten": 10002.000100000001
+    },
+    "H9 floor 1% higher": {
+      "check_fails": true,
+      "detail": "the balanced weights are under it"
     }
   },
   "C1": {
@@ -303,9 +322,9 @@
       {
         "scale": 1.0,
         "relative": true,
-        "exact": 1.4744276761443142,
+        "exact": 1.4744276761443138,
         "lanczos": 1.4744276761443122,
-        "gap": 1.3553743439971089e-15
+        "gap": 1.054180045331085e-15
       },
       {
         "scale": 0.1,
@@ -713,5 +732,279 @@
     ],
     "held": true
   },
-  "run_time_seconds": 75.21937417984009
+  "F1": {
+    "passed": true,
+    "detail": "after against before: 4.40e-13 relative; against the formula: 7.42e-13 relative",
+    "same_gap": [
+      4.3991445861589987e-13,
+      4.566036981292713e-20
+    ],
+    "formula_gap": [
+      7.415515003923985e-13,
+      3.015073332755786e-20
+    ]
+  },
+  "F2": {
+    "passed": true,
+    "detail": "product model against (c^2 + 1/c^2)^2: 4.37e-16; whole rescaling: 1.90e-15",
+    "product_gap": 4.3650772957793844e-16,
+    "whole_rescaling_gap": 1.895255419192672e-15
+  },
+  "H4": {
+    "parts": {
+      "ends": {
+        "held": true,
+        "detail": "946.4 at c = 0.1, 2316 at c = 10 (bar: at least 10)",
+        "rows": [
+          {
+            "scale": 0.1,
+            "squared_size": 3565.4295757712675,
+            "sharpness_times_size": 2799381.7972517777,
+            "over_base": 946.393910138645
+          },
+          {
+            "scale": 0.3,
+            "squared_size": 405.78672277346493,
+            "sharpness_times_size": 39307.493051977915,
+            "over_base": 13.288781145797806
+          },
+          {
+            "scale": 1.0,
+            "squared_size": 74.10017914168681,
+            "sharpness_times_size": 2957.945700265203,
+            "over_base": 1.0
+          },
+          {
+            "scale": 3.0,
+            "squared_size": 288.6581172551306,
+            "sharpness_times_size": 60733.68477337317,
+            "over_base": 20.532386638445704
+          },
+          {
+            "scale": 10.0,
+            "squared_size": 3085.3471723877346,
+            "sharpness_times_size": 6850670.983020948,
+            "over_base": 2316.023239509343
+          }
+        ]
+      }
+    },
+    "held": true
+  },
+  "H5": {
+    "parts": {
+      "a": {
+        "held": true,
+        "detail": "outputs change 4.49e-16",
+        "output_change": 4.494179735468767e-16,
+        "sharpness": 2467.6857403908357,
+        "sharpness_factor": 61.818563948605444,
+        "relative_sharpness": 1.4744276761443131,
+        "relative_gap": 6.023885973320492e-16,
+        "residuals": [
+          9.082176139204084e-16,
+          1.3637656142876841e-15
+        ]
+      },
+      "b": {
+        "held": true,
+        "detail": "sharpness 39.92 -> 2468, factor 61.82",
+        "output_change": 4.494179735468767e-16,
+        "sharpness": 2467.6857403908357,
+        "sharpness_factor": 61.818563948605444,
+        "relative_sharpness": 1.4744276761443131,
+        "relative_gap": 6.023885973320492e-16,
+        "residuals": [
+          9.082176139204084e-16,
+          1.3637656142876841e-15
+        ]
+      },
+      "c": {
+        "held": true,
+        "detail": "relative sharpness 1.474427676, gap 6.02e-16",
+        "output_change": 4.494179735468767e-16,
+        "sharpness": 2467.6857403908357,
+        "sharpness_factor": 61.818563948605444,
+        "relative_sharpness": 1.4744276761443131,
+        "relative_gap": 6.023885973320492e-16,
+        "residuals": [
+          9.082176139204084e-16,
+          1.3637656142876841e-15
+        ]
+      }
+    },
+    "held": true
+  },
+  "H6": {
+    "parts": {
+      "leaky": {
+        "held": true,
+        "detail": "largest gap 4.44e-16",
+        "gap": 4.4377802030621184e-16
+      },
+      "tanh": {
+        "held": true,
+        "detail": "share of draws changed by more than 1e-3: 0.935",
+        "share": 0.9351
+      }
+    },
+    "held": true
+  },
+  "H7": {
+    "parts": {
+      "noise": {
+        "held": true,
+        "detail": "largest relative gap to the formula 0.003 (bar: 0.1)",
+        "gap": 0.002820918067429946,
+        "rows": [
+          {
+            "scale": 1.0,
+            "noise": 0.016764125376116823,
+            "noise_formula": 0.016718603457081125,
+            "rounding": 0.0013913225763548809,
+            "rounding_formula": 0.0013932169547567605
+          },
+          {
+            "scale": 2.0,
+            "noise": 0.0041914413169088505,
+            "noise_formula": 0.004179650864270281,
+            "rounding": 0.00034764938187770156,
+            "rounding_formula": 0.0003483042386891901
+          },
+          {
+            "scale": 10.0,
+            "noise": 0.000167333826187388,
+            "noise_formula": 0.00016718603457081124,
+            "rounding": 1.3936713836315562e-05,
+            "rounding_formula": 1.3932169547567604e-05
+          }
+        ]
+      },
+      "rounding": {
+        "held": true,
+        "detail": "largest relative gap to the formula 0.002 (bar: 0.1)",
+        "gap": 0.0018801287459292923,
+        "rows": [
+          {
+            "scale": 1.0,
+            "noise": 0.016764125376116823,
+            "noise_formula": 0.016718603457081125,
+            "rounding": 0.0013913225763548809,
+            "rounding_formula": 0.0013932169547567605
+          },
+          {
+            "scale": 2.0,
+            "noise": 0.0041914413169088505,
+            "noise_formula": 0.004179650864270281,
+            "rounding": 0.00034764938187770156,
+            "rounding_formula": 0.0003483042386891901
+          },
+          {
+            "scale": 10.0,
+            "noise": 0.000167333826187388,
+            "noise_formula": 0.00016718603457081124,
+            "rounding": 1.3936713836315562e-05,
+            "rounding_formula": 1.3932169547567604e-05
+          }
+        ]
+      }
+    },
+    "held": true
+  },
+  "H8": {
+    "parts": {
+      "cost and move": {
+        "held": true,
+        "detail": "cost gap 2.06e-14, move gap 7.27e-16",
+        "rows": [
+          {
+            "scale": 0.1,
+            "cost": 0.08623444469321306,
+            "move": 0.007634372379452328
+          },
+          {
+            "scale": 1.0,
+            "cost": 0.08623444469321484,
+            "move": 0.07634372379452327
+          },
+          {
+            "scale": 10.0,
+            "cost": 0.08623444469321306,
+            "move": 0.7634372379452321
+          }
+        ]
+      },
+      "every direction": {
+        "held": true,
+        "detail": "costs between 0.5 and 0.5 for strengths 19.2 to 81.3",
+        "costs": [
+          0.5000000000000018,
+          0.5000000000000018,
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.4999999999999982,
+          0.5000000000000018
+        ]
+      }
+    },
+    "held": true
+  },
+  "H9": {
+    "parts": {
+      "floor": {
+        "held": true,
+        "detail": "no draw under the floor and the balanced weights reach it",
+        "rows": [
+          {
+            "length": 2,
+            "lowest_strength_over_floor": 1.000000019129221,
+            "balanced_gap": 2.2201245051543938e-16,
+            "control_broken": true
+          },
+          {
+            "length": 3,
+            "lowest_strength_over_floor": 1.0000053016118913,
+            "balanced_gap": 7.381074240658464e-16,
+            "control_broken": true
+          },
+          {
+            "length": 4,
+            "lowest_strength_over_floor": 1.002843377818457,
+            "balanced_gap": 1.0909632043702014e-15,
+            "control_broken": true
+          },
+          {
+            "length": 5,
+            "lowest_strength_over_floor": 1.0225994960464144,
+            "balanced_gap": 1.325737898157002e-15,
+            "control_broken": true
+          },
+          {
+            "length": 6,
+            "lowest_strength_over_floor": 1.0546832856122095,
+            "balanced_gap": 2.522037056914748e-15,
+            "control_broken": true
+          }
+        ]
+      }
+    },
+    "held": true
+  },
+  "F1 graph": {
+    "share": 0.1,
+    "share_cost": 0.02205000000000004,
+    "fixed_cost_at_c": {
+      "0.1": 0.5202,
+      "1": 0.02205000000000004,
+      "10": 0.5202
+    },
+    "sharpness_at_c": {
+      "0.1": 100.01,
+      "1": 2.0,
+      "10": 100.01
+    }
+  },
+  "run_time_seconds": 284.11309266090393
 }

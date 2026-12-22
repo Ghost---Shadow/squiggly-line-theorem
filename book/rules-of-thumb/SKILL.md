@@ -105,17 +105,17 @@ The labels run across the pages: a letter says what a rule is about, not which p
 - **S, how big a model** (S1 to S10): double descent, the peak at parameters = points, width against noise.
 - **A, architecture and initialisation** (A1 to A15): gain per layer, skips and norms, activations, strides;
   general ones on the general page, the rest on the page of their kind of model.
-- **O, learning rate, batch and optimiser** (O1 to O12): stability limit, warm-up, batch scaling, Adam, clipping.
+- **O, learning rate, batch and optimiser** (O1 to O13): stability limit, warm-up, batch scaling, Adam, clipping.
 - **R, regularisation** (R1 to R7): weight decay, dropout, label floors, input noise and how much of it, mixup.
 - **T, when to stop** (T1 to T5): early stopping, noise-level stopping, validation, noisy labels.
-- **N, noisy labels and cleaning a data set** (N1 to N8): reading the peak as noise, flagging wrong labels, contradicting labels (the same input with two labels).
+- **N, noisy labels and cleaning a data set** (N1 to N9): reading the peak as noise, flagging wrong labels, contradicting labels (the same input with two labels).
 - **E, reading results and comparing models** (E1 to E5): kernels, ensembles, weight averaging, calibration.
 - **F, fine-tuning, pruning and distillation** (F1 to F10): gentle fine-tuning, keeping an old task, pruning, quantising.
 - **X, transformers, long context and prompts** (X1 to X10): attention, position, caches, repeated
   instructions (attention page), state and summaries (recurrent page).
 - **G, generative models and sampling** (G1 to G12): GANs, diffusion, guidance, temperature, the floor of a denoising loss, undoing a blur, the learning rate, the skip and the noise of a denoiser.
 - **Q, spending more compute on one question** (Q1 to Q3): voting, retrying with a checker, loops.
-- **H, running the experiment honestly** (H1 to H5): prediction first, metrics, grids, sources.
+- **H, running the experiment honestly** (H1 to H6): prediction first, metrics, grids, sources.
 
 ## What to give the user
 

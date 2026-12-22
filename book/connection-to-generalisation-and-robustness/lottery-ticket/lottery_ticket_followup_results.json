@@ -1,0 +1,69 @@
+{
+  "seed": 0,
+  "device": "CPU",
+  "F1": {
+    "held": true,
+    "trials": 1000,
+    "cheaper_swap_raised_the_cost": 0,
+    "dearer_swap_raised_the_cost": 1000
+  },
+  "F2 orthogonal": {
+    "held": true,
+    "largest_relative_gap": 1.3592493425443672e-15,
+    "ranked_set_not_cheapest": 0,
+    "models": 200
+  },
+  "F2 overlapping (control)": {
+    "held": true,
+    "sets_with_gap_over_1_percent": 199,
+    "ranked_set_not_cheapest": 66,
+    "median_loss_over_cheapest": 1.0,
+    "largest_loss_over_cheapest": 3.35349546798389,
+    "models": 200
+  },
+  "F3 orthogonal": {
+    "held": true,
+    "largest_difference": 4.440892098500626e-16
+  },
+  "F3 overlapping (control)": {
+    "held": true,
+    "largest_difference": 0.2601707469345362
+  },
+  "F4": {
+    "held": true,
+    "distance_after_200_steps_over_start": {
+      "0.0": 1.0,
+      "0.1": 7.055080629785701e-10,
+      "1.9": 7.055079227324429e-10,
+      "2.1": 189905276.4604646
+    }
+  },
+  "F5": {
+    "held": true,
+    "lowest_with_equal_strengths": 0.9999999999999999,
+    "unequal_at_t5": 0.5586074429771909,
+    "unequal_at_t200": 0.9251860744297719
+  },
+  "F6 tight": {
+    "held": true,
+    "largest_gap_from_root_3": 1.3322676295501878e-15,
+    "labels": 200
+  },
+  "F6 random features (control)": {
+    "held": true,
+    "lowest_ratio": 1.575719886799297,
+    "highest_ratio": 3.6686730492434574,
+    "spread": 0.9041892426387216
+  },
+  "F7": {
+    "held": true,
+    "whole_and_pruned_at_0.9": [
+      1.0000000000000088e-10,
+      0.02824752489999998
+    ],
+    "whole_and_pruned_at_2.5": [
+      57.6650390625,
+      1.6538171687920164e-08
+    ]
+  }
+}

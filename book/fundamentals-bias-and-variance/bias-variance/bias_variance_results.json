@@ -1,0 +1,373 @@
+{
+  "check 1 split": {
+    "passed": true,
+    "control_failed_as_it_should": true,
+    "worst_gap_in_standard_errors": 0.52,
+    "control_gap_in_standard_errors": 82.2,
+    "control_measured": 0.3109,
+    "control_formula": 0.5621,
+    "table": {
+      "0": 0.996,
+      "0.25": 0.6605,
+      "0.5": 0.5234,
+      "0.75": 0.4842,
+      "1": 0.4978,
+      "1.5": 0.6026,
+      "2": 0.7494,
+      "3": 1.0611,
+      "6": 1.7972
+    },
+    "draws": 20000
+  },
+  "check 2 bias_variance": {
+    "passed": true,
+    "control_failed_as_it_should": true,
+    "measured": 0.4995,
+    "bias_squared_plus_variance": 0.5,
+    "gap_in_standard_errors": 0.57,
+    "control_measured": 0.2501,
+    "control_bias_squared_plus_mean_square": 0.75,
+    "control_gap_in_standard_errors": 445.6,
+    "draws": 400000
+  },
+  "check 3 signal shrinks": {
+    "passed": true,
+    "control_failed_as_it_should": true,
+    "worst_gap": 1.42e-14,
+    "control_median_gap": 0.0813,
+    "problems": 200
+  },
+  "check 4 new input": {
+    "passed": true,
+    "control_failed_as_it_should": true,
+    "worst_gap_bare": 2.22e-15,
+    "worst_gap_spare": 1.78e-15,
+    "control_median_gap": 0.037,
+    "problems": 100
+  },
+  "check 5 best decay": {
+    "passed": true,
+    "control_failed_as_it_should": true,
+    "table": [
+      {
+        "strength": 3,
+        "target": 2,
+        "noise": 1,
+        "best_decay_measured": 0.2503,
+        "noise_squared_over_target_squared": 0.25,
+        "least_error_measured": 0.3061,
+        "least_error_formula": 0.3077
+      },
+      {
+        "strength": 1,
+        "target": 2,
+        "noise": 1,
+        "best_decay_measured": 0.2503,
+        "noise_squared_over_target_squared": 0.25,
+        "least_error_measured": 0.7994,
+        "least_error_formula": 0.8
+      },
+      {
+        "strength": 10,
+        "target": 0.5,
+        "noise": 1,
+        "best_decay_measured": 3.9949,
+        "noise_squared_over_target_squared": 4.0,
+        "least_error_measured": 0.0712,
+        "least_error_formula": 0.0714
+      },
+      {
+        "strength": 0.3,
+        "target": 1,
+        "noise": 0.5,
+        "best_decay_measured": 0.2503,
+        "noise_squared_over_target_squared": 0.25,
+        "least_error_measured": 0.4569,
+        "least_error_formula": 0.4545
+      }
+    ],
+    "control_best_decay": 1.072,
+    "draws": 40000
+  },
+  "check 6 bias rises": {
+    "passed": true,
+    "control_failed_as_it_should": true,
+    "smallest_step": 0.00238,
+    "control_bias_squared_at_minus_4": 64.0,
+    "control_bias_squared_at_minus_2": 16.0
+  },
+  "check 7 variance falls": {
+    "passed": true,
+    "control_failed_as_it_should": true,
+    "largest_step": -0.000123,
+    "control_variance_at_minus_2": 0.987,
+    "control_variance_at_minus_half": 3.948,
+    "draws": 20000
+  },
+  "H1 best floor, two directions": {
+    "passed": true,
+    "control_failed_as_it_should": null,
+    "best_floor_measured": 0.794,
+    "root_of_equation": 0.791,
+    "least_error_measured": 0.4851,
+    "error_at_quarter": 0.6641,
+    "positive_floor_always_beat_zero": true,
+    "draws": 200000,
+    "problems": 200
+  },
+  "check 8 a small floor beats no floor": {
+    "passed": true,
+    "control_failed_as_it_should": true,
+    "table": [
+      {
+        "problem": [
+          3,
+          1,
+          2,
+          1
+        ],
+        "range_end": 1.0,
+        "error_at_zero": 0.9991,
+        "all_inside_beat_zero": true,
+        "largest_measured_floor_that_beats_zero": 2.774,
+        "control_some_floor_beats_zero": false
+      },
+      {
+        "problem": [
+          1,
+          2,
+          2,
+          1
+        ],
+        "range_end": 0.0156,
+        "error_at_zero": 0.2498,
+        "all_inside_beat_zero": true,
+        "largest_measured_floor_that_beats_zero": 0.067,
+        "control_some_floor_beats_zero": false
+      },
+      {
+        "problem": [
+          2,
+          0.5,
+          3,
+          0.25
+        ],
+        "range_end": 0.4444,
+        "error_at_zero": 0.9991,
+        "all_inside_beat_zero": true,
+        "largest_measured_floor_that_beats_zero": 0.902,
+        "control_some_floor_beats_zero": false
+      },
+      {
+        "problem": [
+          10,
+          2,
+          1,
+          4
+        ],
+        "range_end": 2.0,
+        "error_at_zero": 0.9991,
+        "all_inside_beat_zero": true,
+        "largest_measured_floor_that_beats_zero": null,
+        "control_some_floor_beats_zero": false
+      }
+    ],
+    "random_problems_where_all_floors_in_range_won": 300,
+    "random_problems": 300,
+    "draws": 200000
+  },
+  "H2 many directions": {
+    "passed": true,
+    "control_failed_as_it_should": true,
+    "table": [
+      {
+        "floor": 0.1,
+        "measured": 91.606,
+        "sum_then_square": 91.3076,
+        "square_then_sum": 96.3784,
+        "gap": 1.5,
+        "control_gap": 23.9
+      },
+      {
+        "floor": 1,
+        "measured": 238.0822,
+        "sum_then_square": 238.0006,
+        "square_then_sum": 286.6756,
+        "gap": 0.83,
+        "control_gap": 496.3
+      },
+      {
+        "floor": 3,
+        "measured": 246.5192,
+        "sum_then_square": 246.4925,
+        "square_then_sum": 326.3379,
+        "gap": 0.49,
+        "control_gap": 1468.9
+      }
+    ],
+    "draws": 100000
+  },
+  "H3 peak at the threshold": {
+    "passed": true,
+    "control_failed_as_it_should": null,
+    "size_of_largest_variance": 30,
+    "variance_at_300_over_peak": 0.00411,
+    "size_of_weakest_strength": 30,
+    "rank_correlation": 0.958,
+    "feature_seeds": 20,
+    "noise_draws": 200,
+    "table": {
+      "5": {
+        "variance": 0.0101,
+        "travel_squared": 0.193,
+        "weakest_strength": 0.363,
+        "moved_fraction": 0.023,
+        "test_error": 0.261
+      },
+      "10": {
+        "variance": 0.0232,
+        "travel_squared": 1.25,
+        "weakest_strength": 0.0726,
+        "moved_fraction": 0.136,
+        "test_error": 0.234
+      },
+      "15": {
+        "variance": 0.0451,
+        "travel_squared": 5.41,
+        "weakest_strength": 0.0198,
+        "moved_fraction": 0.437,
+        "test_error": 0.209
+      },
+      "20": {
+        "variance": 0.0913,
+        "travel_squared": 20.2,
+        "weakest_strength": 0.00468,
+        "moved_fraction": 0.85,
+        "test_error": 0.323
+      },
+      "25": {
+        "variance": 0.233,
+        "travel_squared": 75.7,
+        "weakest_strength": 0.0014,
+        "moved_fraction": 0.989,
+        "test_error": 0.49
+      },
+      "30": {
+        "variance": 9.95,
+        "travel_squared": 5090.0,
+        "weakest_strength": 8.21e-06,
+        "moved_fraction": 1.0,
+        "test_error": 21.6
+      },
+      "35": {
+        "variance": 0.342,
+        "travel_squared": 144.0,
+        "weakest_strength": 0.000697,
+        "moved_fraction": 1.0,
+        "test_error": 0.559
+      },
+      "45": {
+        "variance": 0.136,
+        "travel_squared": 53.4,
+        "weakest_strength": 0.00288,
+        "moved_fraction": 0.991,
+        "test_error": 0.23
+      },
+      "60": {
+        "variance": 0.0841,
+        "travel_squared": 33.4,
+        "weakest_strength": 0.0056,
+        "moved_fraction": 0.954,
+        "test_error": 0.132
+      },
+      "100": {
+        "variance": 0.0559,
+        "travel_squared": 21.5,
+        "weakest_strength": 0.0106,
+        "moved_fraction": 0.806,
+        "test_error": 0.0796
+      },
+      "300": {
+        "variance": 0.0409,
+        "travel_squared": 16.4,
+        "weakest_strength": 0.0172,
+        "moved_fraction": 0.483,
+        "test_error": 0.0551
+      },
+      "1000": {
+        "variance": 0.0377,
+        "travel_squared": 15.1,
+        "weakest_strength": 0.0207,
+        "moved_fraction": 0.359,
+        "test_error": 0.0483
+      }
+    }
+  },
+  "H4 the noise moves the function widely at the threshold only": {
+    "passed": false,
+    "control_failed_as_it_should": null,
+    "fraction_of_inputs_at_30": 1.0,
+    "fraction_of_inputs_at_1000": 0.359
+  },
+  "H5 stopping is close to a floor and not the same": {
+    "passed": true,
+    "control_failed_as_it_should": null,
+    "largest_difference_of_shares": 0.214,
+    "steps": 5000,
+    "directions": 50
+  },
+  "H6 network": {
+    "passed": false,
+    "control_failed_as_it_should": null,
+    "bias_never_fell_by_more_than_a_tenth": false,
+    "variance_never_rose_by_more_than_a_tenth": false,
+    "least_error_inside": true,
+    "table": [
+      {
+        "decay": 0.0,
+        "bias_squared": 0.0054,
+        "variance": 0.3252,
+        "error": 0.3306,
+        "training_error": 0.0075
+      },
+      {
+        "decay": 1e-05,
+        "bias_squared": 0.0023,
+        "variance": 0.2585,
+        "error": 0.2607,
+        "training_error": 0.012
+      },
+      {
+        "decay": 0.0001,
+        "bias_squared": 0.0011,
+        "variance": 0.1175,
+        "error": 0.1186,
+        "training_error": 0.0373
+      },
+      {
+        "decay": 0.001,
+        "bias_squared": 0.0011,
+        "variance": 0.0268,
+        "error": 0.0279,
+        "training_error": 0.0679
+      },
+      {
+        "decay": 0.01,
+        "bias_squared": 0.0145,
+        "variance": 0.0116,
+        "error": 0.0261,
+        "training_error": 0.0901
+      },
+      {
+        "decay": 0.1,
+        "bias_squared": 0.3217,
+        "variance": 0.0155,
+        "error": 0.3371,
+        "training_error": 0.3747
+      }
+    ],
+    "noise_draws": 64,
+    "initialisation_seeds": 1,
+    "device": "cuda"
+  }
+}

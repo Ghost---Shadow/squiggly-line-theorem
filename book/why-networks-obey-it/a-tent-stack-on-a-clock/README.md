@@ -38,7 +38,8 @@ squeeze does to it, and what whole numbers cost. Sections 6 to 9 are about the t
 last layer, one direction at a time. Sections 10 and 11 are the two results that needed a
 new proof: where the noise in the weights peaks, and why spare features are weight decay.
 Section 12 is the tent stack itself. Section 13 says what the green row does not mean, and
-Section 14 what to do with it.
+Section 14 what to do with it. Section 15 lists the questions people ask about a
+training run and what this model answers.
 
 **Prerequisites.** **You need:** the chapter [The theorem for sines](../../the-squiggly-line-theorem/the-sine/README.md)
 and the chapter [The kernel](../the-kernel/README.md). Section 10 uses the chapter
@@ -1077,6 +1078,112 @@ wording matters, and so does what the model leaves out.
   every direction has the same clock. With unequal amplitudes the strong ones are learned
   first (Theorem 5), which is a preference for the low frequencies that can be wanted.
 
+## 15. The questions people ask, in this model
+
+People who train models ask the same questions again and again, and most have no formula
+for an answer. In this model each of them has a definition, and many have an answer. The
+table says which. "Not yet" means the question can be asked of this model and the answer
+is not worked out on this page; the last rows say what the model cannot be asked.
+
+| The question | What it means in this model | The answer here | Status |
+|---|---|---|---|
+| What should the learning rate be? | The largest step for which every gap still shrinks. | Under `1 / (largest strength + decay)`, which is `learning_rate × sharpness < 2`. | **Proved** (Theorem 4) |
+| How long should I train? | The steps until the gap of the weakest direction you need is small enough. | `ln(1 / share_left) / −ln(factor)` steps, with `factor = 1 − 2 × learning_rate × (strength + decay)`. With amplitudes `1 / f` the wave of index `f` needs `f²` times the steps of the first. | **Proved** (Theorems 4 and 5); the formula gave 1 656.7 steps and the run 1 657 |
+| Is a plateau the end of training? | Whether a direction with a factor near 1 still has a gap. | No: the strong directions finish first and the loss then falls at the rate of the weak ones. | **Proved** (Theorem 5) |
+| What should the weight decay be? | The decay that makes the error on new places smallest. | A decay keeps `strength / (strength + decay)` of a direction and caps its noise at `noise / (2 × √decay)`. The expected squared error of a weight is least at `decay = noise² / target²`, whatever the strength. | **Proved** (Theorem 6 and the theorem below); the measured error was least at the same value of a grid of 41 |
+| Does a learning rate carry over when the scale of the features changes? | Whether the same steps are taken. | Only with the rate divided by `scale²` and the decay times `scale²`. | **Proved** (Theorem 7) |
+| How many features (how wide)? | The number of waves the last layer reads. | As many as the target has waves, or far more than the training places with falling amplitudes. Never about as many as the places. | **Proved** for the noise (Theorem 8); that the small model wins is **measured** |
+| How deep? | The number of tent layers. | `log₂` of the squiggles the target needs, plus one. One layer needs `2^depth − 1` units for the same wave. | **Proved** (Theorem 12) |
+| Which frequencies for a whole-number input? | The squeezes the waves are read at. | Two phases of each, no factor shared with the period, none above `√(2 × period × reach / slope_limit)`. | **Proved** (Theorems 1, 3 and 11) |
+| How noisy are my labels? | The variance of a label around the clean table. | The noise in a weight is `noise² / ‖what_is_left‖²`, so the noise part of the error over the clock, divided by `Σ 1 / ‖what_is_left‖²`, is the noise variance (equal amplitudes). From the training error alone, under the threshold: `residual energy / (places − features)`. | **Proved** for the weights (Theorem 8). The estimate is the classical one, **recollected**, and **measured**: 0.2499 for a true 0.25, and 0.172 when divided by the places |
+| Which labels are wrong? | The training places whose label is far from the clean table. | With spare features, the weight of the spare feature of a place is what the waves left of its label, over `√floor`. The largest spare weights are the suspects. | **Proved** (the theorem below) that the spare weight is what the waves left; that the largest are the wrong labels is **measured** in one easy case |
+| How much data do I need? | The number of training places for a given error. | At least as many places with different rows as the target has waves. How the noise part falls with more places: not yet. | **Proved** for the rows (Theorem 11); the rest is not yet |
+| Does it work on inputs it has not seen? | The error over the whole clock. | It is `Σ (amplitude × weight_error)²`, so it is known exactly from the weights. | **Proved** (Theorem 9) |
+| Is fitting the noise harmful? | The noise that reaches a new place when the training error is zero. | Not with spare features: the noise in a weight is at most `noise / (2 × √floor)`. | **Proved** (Theorems 6 and 10) |
+| Does a bigger model beat a smaller one? | The error at 256 features against the error at 5. | Not here: 6 to 60 times worse. | **Measured** |
+| How much does a small change of the input change the answer? | The change over one place. | At most `slope_limit × squeeze / clock_size`, and that much at some place. | **Proved** (Theorem 2) |
+| How much can I prune, or round the weights? | The loss added by setting a weight to zero, or by moving it. | Pruning a direction costs at most `strength × target²`. Moving a weight costs `(strength + decay) × move²`. | **Proved** (Theorem 7) |
+| Will later training make it forget? | The loss added on the old task by a move of the weights. | `(strength + decay) × move²` in each direction. | **Proved** (Theorem 7) |
+| What does it learn first? | The order in which the gaps close. | The direction with the most strength, which is the lowest frequency. | **Proved** (Theorem 5) |
+| What batch size? | The size of the sample a step is computed on. | Not yet: the page trains on all places at once. | Not yet |
+| Does it generalise long after it has fitted (grokking)? | The steps between a low training error and a low error over the clock. | Not yet. The task is the one where this was first reported [@power2022grokking]. | Not yet |
+| Which optimiser? Which loss? | Adam against gradient descent; cross-entropy against squared error. | Not yet. | Not yet |
+| Which architecture learns the best features? | It cannot be asked: the features are fixed. | The page [A deep network in its kernel regime](../a-deep-network-in-its-kernel-regime/README.md) holds that case. | Not in this model |
+
+Three of the answers were worked out for this section, after the row of the table of
+the variants was done. Their predictions were written first, in
+[`PREDICTIONS-tent-clock-questions.md`](PREDICTIONS-tent-clock-questions.md), and the run is
+[`tent_clock_questions.ipynb`](tent_clock_questions.ipynb).
+
+**Which labels are wrong.** A fit with spare features goes through every label, so the
+spare weight of a training place holds what the waves could not explain of its label.
+
+```lean
+theorem the_spare_weight_of_a_training_point_is_what_the_waves_left_of_its_label_over_the_height
+    (wave_part label spare_weight floor : ℝ)
+    (the_floor_is_positive : 0 < floor)
+    (the_point_is_fitted : wave_part + Real.sqrt floor * spare_weight = label) :
+    spare_weight = (label - wave_part) / Real.sqrt floor := by
+```
+
+*Read aloud:* if the waves and the spare feature together give the label, the spare weight
+is the label minus the part of the waves, divided by the height of the spare feature.
+
+By Theorem 10 the waves' part is ridge regression with the floor as the decay. So the
+places with the largest spare weights are the places with the largest ridge residuals,
+which is the classical way to look for outliers (**recollected**).
+
+![Two panels. Left: the size of the spare weight at each of 128 training places of one draw, sorted from large to small on a log axis. The 13 places with a wrong label are orange and are the first 13, above 20; the others are blue and fall from 8 to 0.01. Right: the precision of the first 13 against the floor on a log axis. It is 1 at the floors 0.001, 0.01 and 0.1, 0.77 at the floor 1 and 0.54 at the floor 10, where it meets a grey line, the precision of ranking by the label alone.](wrong-labels-found-by-spare-weights.png)
+
+*What was measured. 128 training places, 40 waves, noise of 0.1 on every label, and 13
+labels with an added error of 3. All three parts of the prediction held: the median
+precision of the first 13 at the floor 0.01 is 1.00, ranking by the size of the label
+alone gives 0.54, and at the floor 10 the mean precision is 0.56. Reported with no
+prediction: the precision is 1.00 at the floors 0.001 to 0.1 and 0.77 at the floor 1. A
+floor far above the strengths makes the waves fit nothing, and the residual is then the
+label itself. This is an easy case: the errors are 30 times the noise and the waves
+contain the target. It does not show that small errors are found. The check that the
+spare weight times the height is the residual passed (4.0e-15), and it could not have
+failed: any fit satisfies it. 200 draws, one seed.*
+
+**How noisy the labels are, and what the decay should be.**
+
+```lean
+theorem the_expected_squared_error_of_a_readout_weight_is_least_at_the_decay_noise_squared_over_target_squared
+    (strength target noise decay : ℝ)
+    (the_strength_is_positive : 0 < strength)
+    (the_target_is_not_zero : target ≠ 0)
+    (the_decay_is_not_negative : 0 ≤ decay) :
+    let squared_bias := (target * decay / (strength + decay)) ^ 2
+    let variance := noise ^ 2 * strength / (strength + decay) ^ 2
+    let best_decay := noise ^ 2 / target ^ 2
+    let least_error := noise ^ 2 * target ^ 2 / (target ^ 2 * strength + noise ^ 2)
+    least_error ≤ squared_bias + variance
+      ∧ (target * best_decay / (strength + best_decay)) ^ 2
+          + noise ^ 2 * strength / (strength + best_decay) ^ 2 = least_error := by
+```
+
+*Read aloud:* a weight with decay misses its target by the share the decay takes, and
+carries noise from the labels. The sum of the two squared is never under
+`noise² × target² / (target² × strength + noise²)`, and at the decay `noise² / target²`
+it is exactly that. The strength does not enter the best decay. This is the classical best
+ridge parameter (**recollected**; the statement is **proved** here).
+
+![Two panels. Left: a histogram of 2 000 estimates of the noise variance, residual energy over 128 minus 40, centred on the true value 0.25, which is marked; a dashed line at 0.172 marks the mean when the energy is divided by 128. Right: the summed squared weight error against the weight decay on log axes for two target sizes. Each curve of the formula has measured means on it and a lowest point at the dotted line noise squared over target squared, 0.0625 for the target 2 and 0.25 for the target 1.](noise-level-and-best-decay.png)
+
+*What was measured. Left: 128 training places and 40 waves that contain the target, noise
+variance 0.25. The mean of `residual energy / (128 − 40)` over 2 000 draws is 0.2499; one
+estimate has a spread of 0.037. Divided by 128 the mean is 0.172, 31% too low. Right:
+trained on the whole clock, five waves with the target weight 2. The formula and the mean
+of 4 000 draws are both least at the grid value 0.0631, the nearest to 0.0625, and the
+mean there is within 0.92% of the formula. With the target weight 1 both are least at
+0.2512. One seed.*
+
+*What to do.* To find wrong labels, fit with a small decay and look at the largest
+residuals; do not use a decay far above the strengths. To choose the decay, estimate the
+noise from the training error of a model under the threshold, and divide it by the square
+of the size of the weights you expect.
+
 ## How this meets the squiggly line
 
 The squiggly line theorem is about a curve that is squeezed: it comes closer to every
@@ -1092,6 +1199,21 @@ falling there: past it more squeeze buys nothing and still costs slope.
 For training, the model says the same as the chapter [The kernel](../the-kernel/README.md): a
 model that is linear in its trained weights is a set of directions, each with its own
 clock. What this page adds is that nothing else is needed for every cell of the row.
+
+**Is this the egg carton made of ReLUs?** Nearly. The
+[egg carton](../../connection-to-egg-cartons/the-egg-carton/README.md) is a sum of terms,
+each an amplitude times a wave across times a wave along, with two inputs and random
+phases. This model is also a sum of waves with amplitudes, and its waves are made of ReLUs
+(a tent is two of them). The skips are what make it a sum: without them the last layer
+would read only the wave of the deepest tent layer, one frequency, and with them it reads
+every wave and adds them with its weights. Three things differ. This model has one input,
+because the two tokens are added on the clock before the first layer, so it is one row of
+an egg carton and not the surface. Its phases are fixed at two values, a quarter turn
+apart, and only the amplitudes are trained. And the stack alone makes the frequencies 1,
+2, 4, 8 and so on, as the picture of Section 1 shows; the other frequencies come from
+multiplying the place by a whole number before the stack, which is the squeeze. The skips
+here go from each layer to the last layer only. In a residual network each layer also
+reads the sum of what the earlier layers wrote, and that case is not this model.
 
 ## What is not shown
 

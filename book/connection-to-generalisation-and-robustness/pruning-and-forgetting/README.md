@@ -1,143 +1,112 @@
 # Pruning and forgetting
 
-**In the repository:**
-[`Pruning.lean`](../fitting-the-noise-without-paying/Pruning.lean),
-[`Forgetting.lean`](Forgetting.lean),
-[`ForgettingRemedies.lean`](ForgettingRemedies.lean),
-[`LeastAction.lean`](../../fundamentals-the-shortest-trip/the-shortest-trip/LeastAction.lean),
-notes [`lottery-ticket.md`](../lottery-ticket/README.md) and
-[`README.md`](README.md).
-**You need:** the chapters [Travel](../../why-networks-obey-it/travel/README.md), [The kernel](../../why-networks-obey-it/the-kernel/README.md) and [New inputs](../../a-map/new-inputs/README.md).
+**Proofs:** [`Pruning.lean`](../fitting-the-noise-without-paying/Pruning.lean), [`Forgetting.lean`](Forgetting.lean), [`ForgettingRemedies.lean`](ForgettingRemedies.lean), [`LeastAction.lean`](../../fundamentals-the-shortest-trip/the-shortest-trip/LeastAction.lean), [`DoubleDescent.lean`](../../connection-to-double-descent/double-descent/DoubleDescent.lean).
+**Experiments:** [`pruning_and_forgetting.ipynb`](pruning_and_forgetting.ipynb), with predictions written first in [`PREDICTIONS-pruning-and-forgetting.md`](PREDICTIONS-pruning-and-forgetting.md); [`forgetting_remedies.ipynb`](forgetting_remedies.ipynb), with [`PREDICTIONS-forgetting-remedies.md`](PREDICTIONS-forgetting-remedies.md).
+**In the repository:** the page [Lottery tickets](../lottery-ticket/README.md) is the fuller treatment of pruning.
 
-## The idea
-
-Two habits of people who train models look unrelated. They cut weights
-out of a trained network, because most of them seem unneeded. And they
-train a network on a second task, and watch it lose the first.
-
-Both are a change to a model that already fits something. In the book's
-terms, both are a change to the kernel of the chapter [The kernel](../../why-networks-obey-it/the-kernel/README.md), and a fixed kernel
-says exactly what the change costs.
-
-Pruning takes weights away. More weights put the fit nearer (the chapter [Travel](../../why-networks-obey-it/travel/README.md)),
-so fewer weights should put it farther. Yet the **lottery ticket**
-hypothesis says a small network inside a big one can do as well
-(**recollected**: Frankle and Carbin 2019 [@frankle2019lottery]). The proof says when both are
-true.
-
-Forgetting is the loss of an old task after training on a new one
-(**recollected**: McCloskey and Cohen 1989 [@mccloskey1989catastrophic]; French 1999
-[@french1999catastrophic]). The usual
-remedies protect the weights the old task relied on (**recollected**:
-Kirkpatrick et al. 2017 [@kirkpatrick2017overcoming]). The proof says
-that a step on the new task reaches the old task only through one table:
-how alike the model finds the old inputs and the new ones.
-
-> Pruning subtracts a kernel, so it slows training and moves the fit
-> farther, and it costs nothing along a direction where the dropped
-> weights had no strength. A step on a new task changes the old errors
-> only through the cross kernel, and by at most the new task's travel
-> times the size of the old features.
+> Cutting weights out of a model, and training it on a second task, are both a
+> change to a model that already fits something. A fixed kernel says what each
+> change costs. **Pruning** subtracts a kernel: along a shared direction, with a
+> small enough step, the pruned model learns no faster than the whole one, and when the kept and dropped
+> features are both **tight** (every direction has the same strength) the fit moves
+> farther. **Forgetting** goes only through the **cross kernel**, how alike the
+> model finds old and new inputs, and it is at most the size of the old features
+> times the distance the weights moved. Replay adds the old task's own pull, a
+> penalty by the old curvature is replay without the data, and a move the old
+> features cannot see forgets nothing.
 >
-> Against forgetting: a replay step adds the old task's own pull, a penalty by the old
-> task's curvature is replay without the data, and a move the old features cannot see
-> forgets nothing. Fitting one new input changes an old output by the similarity ratio of
-> the two inputs, and more parameters help only when they lower it.
+> All of that is **proved** in Lean, for a model that is **linear in its weights**.
+> On a small ReLU network the ceiling built from its slopes held in all 28
+> readings and the cross kernel ordered five new tasks correctly (**measured**, one
+> seed). The prediction that the ceiling would be loose by more than half
+> **failed**.
 
-## An example you can do by hand
+**How to read this page.** Section 1 gives the idea and Section 2 two examples by
+hand. Sections 3 to 20 are one theorem each: plain words, the Lean statement, why
+it is true and a measured picture with a control. Sections 3 to 8 are about how
+far weights move and about pruning, 9 to 14 about forgetting, 15 to 20 about the
+remedies and the size of the model. Sections 21 to 23 measure networks. Section 24
+says what to do with it. Read a theorem's plain words first and its Lean statement
+only if you want the exact hypotheses.
 
-**Pruning.** Take learning rate 0.1. Along one direction of the labels
-the kept weights have strength 2 and the dropped weights have strength 3.
-The whole model has strength 5.
+**Prerequisites.** The chapters [Travel](../../why-networks-obey-it/travel/README.md), [The kernel](../../why-networks-obey-it/the-kernel/README.md) and [New inputs](../../a-map/new-inputs/README.md). Matrices and their transposes are enough linear algebra.
 
-- The whole model multiplies its error by `1 − 0.1 × 5 = 0.5` per step.
-- The pruned model multiplies it by `1 − 0.1 × 2 = 0.8` per step.
+**Markers.** Each claim is marked **proved** (a Lean theorem, named),
+**measured** (from a notebook), **argued** (a reason in words), **recollected**
+(from the literature, not checked here) or **open**.
 
-After 3 steps the whole model has `0.5³ = 0.125` of its error left and
-the pruned model has `0.8³ = 0.512`. Now suppose the dropped weights had
-strength 0. Both models would multiply by 0.8, and nothing is lost.
+## 1. The idea
 
-**Forgetting.** Take learning rate 0.2. At one old input the old error is
-1. The cross kernel between that input and the one new input is 0.5, and
-the new error is −4. One step on the new task gives
+Two habits of people who train models look unrelated. They cut weights out of a
+trained network, because most of them seem unneeded. And they train a network on a
+second task, and watch it lose the first.
+
+Both are a change to the kernel of the chapter [The kernel](../../why-networks-obey-it/the-kernel/README.md).
+
+Pruning takes weights away. More weights put the fit nearer (the chapter [Travel](../../why-networks-obey-it/travel/README.md)), so fewer should put it farther. Yet the **lottery ticket** hypothesis says a small network inside a big one can do as well (**recollected** [@frankle2019lottery]).
+
+Forgetting is the loss of an old task after training on a new one (**recollected**: McCloskey and Cohen [@mccloskey1989catastrophic]; French [@french1999catastrophic]). The usual remedies protect what the old task relied on (**recollected** [@kirkpatrick2017overcoming]).
+
+A few words are used all over the page.
+
+- A model **linear in its weights** has outputs `features × weights`, with fixed
+  features. Its matrix of features is `predict`. This is also the setting of
+  Evron and others for forgetting (**recollected** [@evron2022catastrophic]).
+- The **kernel** is `predict (adjoint predict ...)`. A direction of the labels has
+  a **strength** (eigenvalue) if the kernel only stretches it by that number.
+- The **residual**, or old error, is `labels − outputs`: the vertical error.
+- The **travel** of a task is the distance from the start to the nearest weights
+  that fit it.
+- The **cross kernel** `predict (adjoint new_predict ...)` has the old inputs on
+  one side and the new ones on the other.
+
+## 2. Examples you can do by hand
+
+**Pruning.** Take learning rate 0.1. Along one direction of the labels the kept
+weights have strength 2 and the dropped weights strength 3. The whole model has
+strength 5. The whole model multiplies its error by `1 − 0.1 × 5 = 0.5` per step,
+the pruned one by `1 − 0.1 × 2 = 0.8`. After 3 steps they have `0.125` and `0.512`
+of their error left. If the dropped weights had strength 0, both would multiply by
+0.8 and nothing would be lost.
+
+**Forgetting.** Take learning rate 0.2. At one old input the old error is 1, the
+cross kernel with the one new input is 0.5 and the new error is −4. One step on
+the new task gives
 
 ```
 old error after = 1 − 0.2 × 0.5 × (−4) = 1.4
 ```
 
-The step fixed the new input and made the old error larger. If instead
-the cross kernel were 0, the old error would stay 1.
+The step fixed the new input and made the old error larger. With a cross kernel of
+0 the old error would stay 1.
 
-![Diagram of the two examples, a schematic drawn by a notebook from the chapter's numbers: the share of the error left over three steps, 0.5, 0.25, 0.125 for the whole model against 0.8, 0.64, 0.512 for the pruned one; and the cross kernel 0.5 between an old input with error 1 and a new input with error minus 4, which turns the old error into 1.4, against 1 for a cross kernel of 0.](../../fundamentals-bias-and-variance/bias-and-variance/diagram-pruning-and-cross-kernel.png)
+![A schematic in two panels drawn from the numbers of the examples. Left: the share of error left over three steps, 1, 0.5, 0.25, 0.125 for the whole model against 1, 0.8, 0.64, 0.512 for the pruned one. Right: with a cross kernel of 0.5 the old error goes from 1 to 1.4; with a cross kernel of 0 it stays 1.](by-hand-diagram.png)
 
-*Diagram of the two examples above, drawn from their numbers by the notebook [`diagrams.ipynb`](../../fundamentals-bias-and-variance/bias-and-variance/diagrams.ipynb); it is a schematic, not a measurement. On the left the pruned model keeps more of its error at every step. On the right the red bar is the only one that moves, and it moves because the cross kernel is not zero.*
+*Diagram drawn by the section "Diagrams" of [`pruning_and_forgetting.ipynb`](pruning_and_forgetting.ipynb) from the numbers above; a schematic, not a measurement. Look at the right panel: the only bar that moves is the one with a cross kernel.*
 
-## The statement
+**Three remedies, two weights.** The old task has one input with features `(1, 0)`
+and label 1, so its fits are the line `w1 = 1`. The new task has features `(1, 1)`
+and label 3, so its fits are `w1 + w2 = 3`. Start at `(1, 0)`, which fits the old
+task; the new error is 2.
 
-The chapter [The kernel](../../why-networks-obey-it/the-kernel/README.md) defined the kernel as `predict (adjoint predict ...)`. For
-pruning, `whole_predict` is the model with all its weights, `kept_predict`
-is the model with the weights you keep, and `dropped_predict` is the model
-with the weights you cut. `IS_KERNEL_SUM` says the whole kernel is the
-kept kernel plus the dropped kernel. `strengths_add` says that along a
-direction where the kept weights have one **strength** (the chapter [The kernel](../../why-networks-obey-it/the-kernel/README.md)) and
-the dropped weights have another, the whole model has the sum.
+- **No remedy.** Gradient descent ends at `(2, 1)` after a trip of `√2 = 1.41`. The
+  old error is now −1.
+- **Only moves the old task cannot see**, along `(0, 1)`: it ends at `(1, 2)`, the
+  old error still 0, after a trip of 2.
+- **Replay**, training on both losses, ends where the lines meet, at `(1, 2)`.
 
-```lean
-theorem pruning_slows_a_direction_down
-    {learning_rate : ℝ}
-    {kept_strength : ℝ}
-    {dropped_strength : ℝ}
-    (learning_rate_nonneg : 0 ≤ learning_rate)
-    (dropped_strength_nonneg : 0 ≤ dropped_strength)
-    (whole_rate_le_one :
-      learning_rate * (kept_strength + dropped_strength) ≤ 1)
-    (step_count : ℕ) :
-    let whole_strength := kept_strength + dropped_strength
-    let whole_share    := (1 - learning_rate * whole_strength) ^ step_count
-    let pruned_share   := (1 - learning_rate * kept_strength) ^ step_count
-    whole_share ≤ pruned_share := by
-```
+Keeping the old task did not cost the new task its fit. It cost a longer trip.
 
-*Read aloud:* after any number of steps, the pruned model has at least as
-large a share of its error left as the whole model. The condition
-`whole_rate_le_one` keeps the learning rate small enough that the whole
-model does not overshoot.
+![The plane of the two weights. The fits of the old task are the line w1 = 1, those of the new task the line w1 + w2 = 3. From (1, 0), gradient descent on the new task alone goes to (2, 1), off the old line; with projected steps it goes up the old line to (1, 2); on both losses it bends off the line and returns to (1, 2).](remedies-diagram.png)
 
-Two more results finish the pruning half. `winning_ticket` says that if
-the dropped weights have no strength along a direction, the pruned and
-whole models keep the same error along it at every step, given the same
-starting error. `pruning_moves_the_fit_farther` says that with tight features
-(the chapter [Travel](../../why-networks-obey-it/travel/README.md)) on both sides, the travel of the pruned model times
-`√kept_strength` equals the travel of the whole model times
-`√(kept_strength + dropped_strength)`.
+*The example above, **measured**: three runs of gradient descent (section C8 of [`forgetting_remedies.ipynb`](forgetting_remedies.ipynb)). The end points are the stated ones to 3e-15.*
 
-For forgetting there is one set of weights and two tasks. The old task has
-`predict` and `labels`. The new task has `new_predict` and `new_labels`.
+## 3. Forgetting is at most the size of the old features times the travel
 
-```lean
-theorem forgetting_goes_through_the_cross_kernel
-    (predict : Weights →L[ℝ] Outputs)
-    (new_predict : Weights →L[ℝ] NewOutputs)
-    (labels : Outputs)
-    (new_labels : NewOutputs)
-    (learning_rate : ℝ)
-    (weights : Weights) :
-    let linear_predict : LinearPredictor Weights Outputs := predict
-    let new_linear_predict : LinearPredictor Weights NewOutputs := new_predict
-    let stepped_weights :=
-      TAKE_GRADIENT_STEP new_predict new_labels learning_rate weights
-    let residual_after  := GET_RESIDUAL linear_predict labels stepped_weights
-    let residual_before := GET_RESIDUAL linear_predict labels weights
-    let new_residual    := GET_RESIDUAL new_linear_predict new_labels weights
-    let cross_push      := predict (adjoint new_predict new_residual)  -- the cross kernel applied to the new error
-    residual_after = residual_before - learning_rate • cross_push := by
-```
-
-*Read aloud:* a gradient step on the new task changes the old errors by
-the learning rate times the **cross kernel** applied to the new errors.
-The cross kernel is `predict (adjoint new_predict ...)`: the the chapter [The kernel](../../why-networks-obey-it/the-kernel/README.md)
-kernel, but with the old inputs on one side and the new inputs on the
-other. The weights do not appear.
+**In plain words.** If gradient descent fits the new task, the old errors have
+changed by no more than: the most the old features can stretch a move of the
+weights, times the travel of the new task. The new task must really be fitted.
+The theorem says nothing about a run stopped early or about a small learning rate.
 
 ```lean
 theorem forgetting_is_at_most_predict_size_times_travel
@@ -166,160 +135,460 @@ theorem forgetting_is_at_most_predict_size_times_travel
     residual_change ≤ ceiling := by
 ```
 
-*Read aloud:* if gradient descent fits the new task, the old errors have
-changed by at most the size of the old features times the new task's
-travel. `‖predict‖` is the most that `predict` can stretch a move of the
-weights.
+*Read aloud:* if the new task is fitted after `step_count` steps, the old
+residual has moved at most `‖predict‖ × new_travel`.
 
-Other results in `Forgetting.lean`: `forgetting_along_one_direction` reads the
-change along one direction of the old labels, and
-`separate_features_forget_nothing` says that if the cross kernel
-is zero, any number of steps on the new task leave the old errors exactly
-where they were.
+**Why it is true.** A move of the weights changes the old outputs by at most
+`‖predict‖` times its length (Section 7). Gradient descent that reaches a fit has
+moved no further than the nearest fit
+(`gradient_descent_fit_is_the_nearest_fit`, chapter [One factor, again and again](../../a-map/one-factor/README.md)).
 
-## Why it is true
+![Two histograms of the change of the old errors over the ceiling, for 500 starts. Fits reached by gradient descent all lie below the ceiling at 1, between about 0.3 and 0.6. Fits placed three travels further out spread to both sides of 1.](ceiling-by-travel.png)
 
-**Strengths add.** The kernel of the whole model is the kept kernel plus
-the dropped kernel, by the meaning of `IS_KERNEL_SUM`. Apply both to the
-same direction. Each one gives its own strength times the direction, and
-the strengths add. The proof is one rewrite.
+**Measured** (one setting, 500 starts): the largest change over ceiling was 0.577
+for the fits reached by descent. The control, a fit that is not the nearest, broke
+the ceiling in 341 of 500 starts, up to 1.775 times.
 
-**Pruning slows a direction.** By the chapter [The kernel](../../why-networks-obey-it/the-kernel/README.md), one step multiplies the
-error along the direction by `1 − learning_rate × strength`. After
-`step_count` steps the share left is that factor to the power
-`step_count`. The whole model has the larger strength, so its factor is
-smaller. This is the strong-directions-first result of the chapter [Strong directions first](../../fundamentals-strong-directions-first/strong-directions-first/README.md), used
-twice: once for the pruned strength and once for the whole one.
+![Error on the old task against steps on the new task: rising to 2 for the overlapping new task and flat at zero for the one at right angles, both far below their ceilings.](forgetting-against-steps.png)
 
-**A winning ticket.** With no dropped strength, the whole model has the
-same strength as the kept model. Both models then multiply the error by
-the same factor each step. If they start with the same error, they keep
-the same error.
+**Measured** (an earlier run): an overlapping new task raised the old error from 0
+to 2.000 against a ceiling of 5.786 (new-task travel 3.800, starting new error
+3.901); in 80 cases the change was at most 0.423 of the ceiling.
 
-**The fit moves farther.** With tight features, the travel is the starting
-error divided by `√strength` (the chapter [The kernel](../../why-networks-obey-it/the-kernel/README.md)). The pruned model has the kept
-strength and the whole model has the sum. With the same starting error,
-cross-multiplying gives the statement. With kept strength 1 and dropped
-strength 3, the pruned travel is `√4 = 2` times the whole travel.
+**Key takeaway.** For a fitted new task, the travel is the budget forgetting cannot exceed.
 
-**Forgetting.** A step on the new task adds `learning_rate × transpose ×
-new error` to the weights. The old outputs change by the old matrix times
-that. The old error changes by the same amount with a minus sign. That is
-the cross kernel applied to the new error. If the cross kernel is zero,
-every step adds nothing, and an induction on the step count finishes it.
+## 4. Pruning moves the fit farther
 
-**The ceiling.** Moving the weights by a distance changes the old outputs
-by at most `‖predict‖` times that distance (`forgetting_is_at_most_predict_size_times_distance`).
-Gradient descent that fits the new task has moved no further than the
-nearest fit (the chapter [One factor, again and again](../../a-map/one-factor/README.md), `gradient_descent_fit_is_the_nearest_fit`). The distance to
-the nearest fit is the travel. Put the two together.
-
-## What it explains
-
-**Lottery tickets.** The puzzle was that parameters buy nearness, so
-cutting them should hurt, and yet small networks can win. The proof does
-not remove the cost. Pruning costs in general. It costs nothing along a
-direction where the dropped weights had no strength. So a winning ticket
-is not a small model that is as good in every way. It holds all the
-strength in the directions the labels use, and what was cut pointed
-somewhere the data never looks.
-
-**Forgetting.** A step that corrects an answer at a new input also moves
-the answer at every old input the kernel ties to it. If the old label
-agrees, that is generalisation. If it disagrees, that is forgetting. It is
-the same mechanism as the chapter [Same kernel, same predictions](../../connection-to-similarity-and-counting/same-kernel/README.md), with the old task as the test set.
-Separate features, meaning a zero cross kernel, give no forgetting at all.
-The travel of the new task is the budget that forgetting cannot exceed,
-which is a reason for gentle fine-tuning: a small move spends a small
-budget.
-
-**What holds firm.** A weight change of length `d` moves the old outputs along
-a pattern of strength `s` by at most `√s × d`, and the output at one old point
-`i` by at most `√K[i, i] × d`. This book calls the list from smallest to
-largest the **steadfastness order**
-([preliminaries](../../front-and-back-matter/preliminaries/README.md#stubbornness-order-and-steadfastness-order)).
-The patterns that are slowest to learn are the ones later training can disturb
-least. These are ceilings over every weight change, by the Cauchy-Schwarz
-inequality. The one at a point is proved in Lean
-(`output_moves_at_most_length_times_distance`); the one along a pattern is not
-stated in that form.
-
-## Three remedies, in the same model
-
-Three remedies for forgetting are in use. Train on some of the old data again, which is
-called replay or rehearsal (**recollected**: Robins 1995 [@robins1995catastrophic]).
-Penalise a move of the weights that the old task relied on (**recollected**: elastic
-weight consolidation, Kirkpatrick et al. 2017). Allow only moves that the old task cannot
-see (**recollected**: orthogonal gradient descent, Farajtabar et al. 2020
-[@farajtabar2020orthogonal]). [`ForgettingRemedies.lean`](ForgettingRemedies.lean) proves
-what each does in the model of this chapter: one set of weights, an old task and a new
-task, and a model that is linear in its weights (the setting of Evron et al. 2022
-[@evron2022catastrophic], **recollected**).
-
-**An example you can do by hand.** Two weights. The old task has one input with the
-features `(1, 0)` and the label 1, so its fits are the line `w1 = 1`. The new task has one
-input with the features `(1, 1)` and the label 3, so its fits are the line `w1 + w2 = 3`.
-Start at `(1, 0)`. It fits the old task. The new output there is 1, so the new error is 2.
-
-- **No remedy.** The nearest fit of the new task is the start plus `(2 / 2) × (1, 1)`,
-  the point `(2, 1)`. The trip has length `√2 = 1.41`. The old output is now 2, so the old
-  error is −1.
-- **Only moves the old task cannot see.** The old features `(1, 0)` cannot see a move
-  along `(0, 1)`. Going that way, the new task is fitted at `(1, 2)`. The old error is
-  still 0. The trip has length 2.
-- **Replay.** Training on both losses ends where the two lines meet, the same point
-  `(1, 2)`.
-
-Keeping the old task did not cost the new task its fit. It cost a longer trip: 2 against
-1.41.
-
-![The plane of the two weights. The fits of the old task are the vertical line w1 = 1 and the fits of the new task are the line w1 + w2 = 3. From the start (1, 0), gradient descent on the new task alone goes straight to (2, 1), off the old line. Gradient descent with each step projected goes up the old line to (1, 2). Gradient descent on both losses first follows the new-task path and then bends back to (1, 2).](remedies-diagram.png)
-
-*The example above, **measured**: three runs of gradient descent drawn by the section C8 of
-[`forgetting_remedies.ipynb`](forgetting_remedies.ipynb), one marker per step for the first steps. Green: the fits of the old task. Purple: the
-fits of the new task. Orange: the new task alone, which ends at `(2, 1)` with an old error
-of −1. Blue: only moves the old task cannot see, which ends at `(1, 2)` with an old error
-of 0 after a trip of 2. Red: replay, which is pushed off the old line at first and pulled
-back to `(1, 2)`. The end points are the stated ones to 3e-15.*
-
-### A penalty by the old task's curvature is replay without the data
+**In plain words.** Suppose the kept features and the dropped features are each
+**tight**: every direction of the labels has the same strength. Then the travel of
+the pruned model is `√((kept + dropped) / kept)` times that of the whole model,
+from the same starting error. This holds only for tight features.
 
 ```lean
-theorem the_old_loss_is_its_lowest_value_plus_a_penalty_on_the_move
-    (predict : Weights →L[ℝ] Outputs)
+theorem pruning_moves_the_fit_farther
+    (kernel_is_sum : IS_KERNEL_SUM whole_predict kept_predict dropped_predict)
+    {kept_strength : ℝ}
+    {dropped_strength : ℝ}
+    (kept_strength_pos : 0 < kept_strength)
+    (dropped_strength_nonneg : 0 ≤ dropped_strength)
+    (kept_tight : HAS_TIGHT_FEATURES kept_predict kept_strength)
+    (dropped_tight : HAS_TIGHT_FEATURES dropped_predict dropped_strength)
     (labels : Outputs)
-    (best_weights weights : Weights)
-    (old_loss_has_no_slope_at_the_best_weights :
-      adjoint predict (labels - predict best_weights) = 0) :
-    let old_error := labels - predict weights
-    let lowest_old_error := labels - predict best_weights
-    let change_of_the_old_outputs := predict (weights - best_weights)
-    ‖old_error‖ ^ 2 = ‖lowest_old_error‖ ^ 2 + ‖change_of_the_old_outputs‖ ^ 2 := by
+    {kept_weights : KeptWeights}
+    {whole_weights : WholeWeights}
+    (same_start_residual :
+      GET_RESIDUAL (kept_predict : KeptWeights →ₗ[ℝ] Outputs) labels
+          kept_weights
+        = GET_RESIDUAL (whole_predict : WholeWeights →ₗ[ℝ] Outputs) labels
+          whole_weights) :
+    let kept_linear : LinearPredictor KeptWeights Outputs := kept_predict
+    let whole_linear : LinearPredictor WholeWeights Outputs := whole_predict
+    let whole_strength := kept_strength + dropped_strength
+    let kept_travel    := GET_TRAVEL kept_linear labels kept_weights
+    let whole_travel   := GET_TRAVEL whole_linear labels whole_weights
+    let pruned_side    := kept_travel * √kept_strength
+    let whole_side     := whole_travel * √whole_strength  -- travel is error over `√strength`
+    pruned_side = whole_side := by
 ```
 
-*Read aloud:* take weights `best_weights` at which the old loss has no slope. At any other
-weights, the squared old error is its value at `best_weights` plus the squared size of the
-change of the old outputs. So the old loss can be written down without the old data. It
-needs `best_weights` and one matrix: the one that turns a move of the weights into the
-squared change of the old outputs. That matrix is the curvature of the old loss (its
-Hessian; for a squared loss it is also the Fisher information matrix that elastic weight
-consolidation uses).
+*Read aloud:* pruned travel times `√kept_strength` equals whole travel times
+`√(kept_strength + dropped_strength)`.
 
-`the_slope_of_the_penalty_is_the_slope_of_the_old_loss` adds that the penalty and the old
-loss have the same slope at every setting of the weights. So gradient descent on the new
-loss plus the penalty takes exactly the steps of replay. Keeping the curvature is as good
-as keeping the old data, in this model. Elastic weight consolidation keeps only the
-diagonal of the matrix, and that part is an approximation.
+**Why it is true.** With tight features the travel is the error over `√strength`
+(chapter [The kernel](../../why-networks-obey-it/the-kernel/README.md)). The whole model has strength `kept + dropped` (Section 5). The errors are equal, so cross-multiply.
 
-![Two panels. Top: the old loss along a random line through its best weights is a parabola with its lowest value 7.9 at the best weights; the measured points lie on the curve lowest loss plus penalty. Bottom: the formula minus the measured loss is zero at every point for the right best weights and between 0.007 and 0.021 for the control in which the best weights are moved by 0.1.](penalty-is-the-old-loss.png)
+![Travel of the pruned model over travel of the whole model against the dropped strength from 0 to 8. The points for tight features lie on the curve square root of one plus the dropped strength; the squares for kept rows of unequal length lie above it.](pruned-travel.png)
 
-***Measured** by the section C3 of [`forgetting_remedies.ipynb`](forgetting_remedies.ipynb): an old task with 80 examples and 60 weights, so
-that its lowest loss is not zero. Blue: the old loss at weights along a random line
-through `best_weights`. Green: the lowest loss plus the penalty; over 1 000 random
-weights the two agree to 1e-15. Grey: the control, the same formula around weights 0.1
-away from the best ones, which is off at every point (lower panel).*
+**Measured** (gradient descent to a fit, kept strength 1): the ratio matched the
+formula to 4.4e-16. The control, kept rows of unequal length, was off by at least
+0.036 at every positive dropped strength. In the hand-sized case with dropped
+strength 3 the travels are 1.952 and 0.976, from the same starting error 1.952.
 
-### A replay step
+**Key takeaway.** With tight features, cutting weights lengthens the trip by the root of the strength ratio.
+
+## 5. Tight blocks make a tight whole
+
+**In plain words.** If the kept features are tight with one strength and the
+dropped features tight with another, the whole model is tight with the sum.
+
+```lean
+theorem HAS_TIGHT_FEATURES.whole_model_has_tight_features
+    (kernel_is_sum : IS_KERNEL_SUM whole_predict kept_predict dropped_predict)
+    {kept_strength : ℝ}
+    {dropped_strength : ℝ}
+    (kept_tight : HAS_TIGHT_FEATURES kept_predict kept_strength)
+    (dropped_tight : HAS_TIGHT_FEATURES dropped_predict dropped_strength) :
+    let whole_strength := kept_strength + dropped_strength
+    HAS_TIGHT_FEATURES whole_predict whole_strength := by
+```
+
+*Read aloud:* two tight blocks add to one tight model.
+
+**Why it is true.** The whole kernel is the sum of the two (`IS_KERNEL_SUM`), and
+each only stretches every vector by its strength.
+
+![Histogram of the eigenvalues of the whole kernel over kept plus dropped strength: with two tight blocks every one is 1; with unequal rows in the dropped block they spread from about 0.4 to 2.](tight-features-add.png)
+
+**Measured** (200 draws): every eigenvalue matched the sum to 2.7e-15. The control,
+unequal rows in the dropped block, spread the eigenvalues by at least 0.100 of the
+sum in every draw.
+
+**Key takeaway.** Tightness survives adding blocks, so Section 4 applies to the whole model.
+
+## 6. Strengths add
+
+**In plain words.** If the kept weights only stretch a direction by
+`kept_strength`, and the dropped ones by `dropped_strength`, the whole model
+stretches it by the sum. It needs the same direction for both.
+
+```lean
+theorem strengths_add
+    (kernel_is_sum : IS_KERNEL_SUM whole_predict kept_predict dropped_predict)
+    {direction : Outputs}
+    {kept_strength : ℝ}
+    {dropped_strength : ℝ}
+    (kept_stretches :
+      kept_predict (adjoint kept_predict direction)
+        = kept_strength • direction)
+    (dropped_stretches :
+      dropped_predict (adjoint dropped_predict direction)
+        = dropped_strength • direction) :
+    let whole_strength := kept_strength + dropped_strength
+    let whole_kernel   := whole_predict (adjoint whole_predict direction)
+    let stretched      := whole_strength • direction
+    whole_kernel = stretched := by
+```
+
+*Read aloud:* along a shared direction the whole kernel multiplies by the sum.
+
+**Why it is true.** Apply the two kernels to the direction and add.
+
+![Left: the measured strength of the whole model against kept plus dropped strength, on the line of equality. Right: histograms of the relative gap, near 1e-15 for a shared direction and near 1 for the control.](strengths-add.png)
+
+**Measured** (200 draws): largest relative gap 8.1e-16. The control, a dropped
+kernel that does not only stretch the direction, was off by over 1e-3 in every
+draw (median 0.319).
+
+**Key takeaway.** Along a shared direction a model is as strong as its parts together.
+
+## 7. Pruning slows a direction down
+
+**In plain words.** Along that direction, the pruned model has at least as large a
+share of its error left as the whole model after any number of steps, if the whole
+model's rate times strength is at most 1.
+
+```lean
+theorem pruning_slows_a_direction_down
+    {learning_rate : ℝ}
+    {kept_strength : ℝ}
+    {dropped_strength : ℝ}
+    (learning_rate_nonneg : 0 ≤ learning_rate)
+    (dropped_strength_nonneg : 0 ≤ dropped_strength)
+    (whole_rate_le_one :
+      learning_rate * (kept_strength + dropped_strength) ≤ 1)
+    (step_count : ℕ) :
+    let whole_strength := kept_strength + dropped_strength
+    let whole_share    := (1 - learning_rate * whole_strength) ^ step_count
+    let pruned_share   := (1 - learning_rate * kept_strength) ^ step_count
+    whole_share ≤ pruned_share := by
+```
+
+*Read aloud:* the whole model is never behind.
+
+**Why it is true.** One step multiplies the error by `1 − rate × strength`. The
+whole model has the larger strength, so the smaller factor, and no factor is
+negative (chapter [Strong directions first](../../fundamentals-strong-directions-first/strong-directions-first/README.md)).
+
+![Two panels of the share of error left against gradient steps. With rate times whole strength 0.5 the whole model stays below the pruned one. With 2.5 the whole model oscillates and grows to about 25 while the pruned one is at zero.](pruning-slows.png)
+
+**Measured** (1 000 draws): never violated. The control, rate times whole strength
+between 2 and 3, broke it by up to 255.
+
+**Key takeaway.** Pruning slows learning, as long as the step is not too large for the whole model.
+
+## 8. A winning ticket
+
+**In plain words.** If the dropped weights have no strength along a direction, and
+both models start with the same error along it, they keep the same error there at
+every step.
+
+```lean
+theorem winning_ticket
+    (kernel_is_sum : IS_KERNEL_SUM whole_predict kept_predict dropped_predict)
+    (labels : Outputs)
+    (learning_rate : ℝ)
+    {direction : Outputs}
+    {kept_strength : ℝ}
+    (kept_stretches :
+      kept_predict (adjoint kept_predict direction)
+        = kept_strength • direction)
+    (dropped_kills_direction :
+      dropped_predict (adjoint dropped_predict direction) = 0)
+    {kept_weights : KeptWeights}
+    {whole_weights : WholeWeights}
+    (same_start_error :
+      inner ℝ direction
+          (GET_RESIDUAL (kept_predict : KeptWeights →ₗ[ℝ] Outputs) labels
+            kept_weights)
+        = inner ℝ direction
+          (GET_RESIDUAL (whole_predict : WholeWeights →ₗ[ℝ] Outputs) labels
+            whole_weights))
+    (step_count : ℕ) :
+    let kept_linear : LinearPredictor KeptWeights Outputs := kept_predict
+    let whole_linear : LinearPredictor WholeWeights Outputs := whole_predict
+    let kept_trained  :=
+      (TAKE_GRADIENT_STEP kept_predict labels learning_rate)^[step_count]
+        kept_weights
+    let whole_trained :=
+      (TAKE_GRADIENT_STEP whole_predict labels learning_rate)^[step_count]
+        whole_weights
+    let kept_error  := inner ℝ direction
+      (GET_RESIDUAL kept_linear labels kept_trained)
+    let whole_error := inner ℝ direction
+      (GET_RESIDUAL whole_linear labels whole_trained)
+    kept_error = whole_error := by
+```
+
+*Read aloud:* what was cut did no work along this direction.
+
+**Why it is true.** With no dropped strength the two models have the same strength,
+so the same factor per step.
+
+![Histogram of the largest gap between the pruned and whole errors over 30 steps: near 1e-15 when the dropped weights have no strength along the direction, and between 0.001 and 1 when they have strength 1.](winning-ticket-gap.png)
+
+**Measured** (200 draws): largest gap 8.1e-16; the control, dropped strength 1,
+differed by over 1e-3 in every draw.
+
+![Error left after 8 steps against the fraction pruned: flat at the whole model's value for the smallest weights up to one half, rising at once for random pruning, and the curve from the formula on the measured one.](pruning-smallest-against-random.png)
+
+**Measured** (an earlier run, a model built so that the 60 smallest of 120 weights
+point at directions the labels never use): cutting them left the residual the same
+to 4.4e-16; cutting 60 at random left 0.3596 of the error after 8 steps against
+0.0590 (mean of 20 draws). This shows what a ticket is, not that size finds one in
+a real network (**open**).
+
+**Key takeaway.** A ticket holds all the strength in the directions the labels use.
+
+## 9. Forgetting goes through the cross kernel
+
+**In plain words.** A gradient step on the new task changes the old errors by the
+learning rate times the cross kernel applied to the new errors. The weights appear
+only through those errors.
+
+```lean
+theorem forgetting_goes_through_the_cross_kernel
+    (predict : Weights →L[ℝ] Outputs)
+    (new_predict : Weights →L[ℝ] NewOutputs)
+    (labels : Outputs)
+    (new_labels : NewOutputs)
+    (learning_rate : ℝ)
+    (weights : Weights) :
+    let linear_predict : LinearPredictor Weights Outputs := predict
+    let new_linear_predict : LinearPredictor Weights NewOutputs := new_predict
+    let stepped_weights :=
+      TAKE_GRADIENT_STEP new_predict new_labels learning_rate weights
+    let residual_after  := GET_RESIDUAL linear_predict labels stepped_weights
+    let residual_before := GET_RESIDUAL linear_predict labels weights
+    let new_residual    := GET_RESIDUAL new_linear_predict new_labels weights
+    let cross_push      := predict (adjoint new_predict new_residual)  -- the cross kernel applied to the new error
+    residual_after = residual_before - learning_rate • cross_push := by
+```
+
+*Read aloud:* new errors, seen through how alike the inputs are, land on the old errors.
+
+**Why it is true.** The step adds `learning_rate × adjoint new_predict (new error)`
+to the weights. The old outputs change by `predict` of that.
+
+![Old error after one step from the formula against measured: the cross kernel formula lies on the line of equality, the control with the old kernel scatters widely.](cross-kernel-step.png)
+
+**Measured** (1 000 draws): relative gap at most 4.7e-16. The control, the old
+kernel in place of the cross kernel, was off by over 1e-3 in every draw.
+
+A step that corrects an answer at a new input also moves the answer at every old
+input the kernel ties to it. If the old label agrees, that is generalisation; if it
+disagrees, forgetting (**argued**; the step formula is what is proved).
+
+**Key takeaway.** No cross kernel, no forgetting.
+
+## 10. Forgetting along one direction
+
+**In plain words.** Read the old error along one direction of the old labels. It
+changes by the learning rate times the new task's view of that direction, matched
+against the new errors.
+
+```lean
+theorem forgetting_along_one_direction
+    (predict : Weights →L[ℝ] Outputs)
+    (new_predict : Weights →L[ℝ] NewOutputs)
+    (labels : Outputs)
+    (new_labels : NewOutputs)
+    (learning_rate : ℝ)
+    (weights : Weights)
+    (direction : Outputs) :
+    let linear_predict : LinearPredictor Weights Outputs := predict
+    let new_linear_predict : LinearPredictor Weights NewOutputs := new_predict
+    let stepped_weights :=
+      TAKE_GRADIENT_STEP new_predict new_labels learning_rate weights
+    let error_after :=
+      inner ℝ direction (GET_RESIDUAL linear_predict labels stepped_weights)
+    let error_before :=
+      inner ℝ direction (GET_RESIDUAL linear_predict labels weights)
+    let new_residual := GET_RESIDUAL new_linear_predict new_labels weights
+    let new_view :=
+      inner ℝ (new_predict (adjoint predict direction)) new_residual
+    error_after = error_before - learning_rate * new_view := by
+```
+
+*Read aloud:* each old direction is disturbed by what the new task sees of it.
+
+**Why it is true.** Take the inner product of Section 9 with the direction and move
+the two adjoints across.
+
+![Old error along a direction from the formula against measured: the formula lies on the line of equality, the control with another direction's view scatters.](forgetting-one-direction.png)
+
+**Measured** (1 000 draws): gap at most 1.3e-15; the control, another direction's
+view, was off in every draw.
+
+**Key takeaway.** An old pattern the new inputs do not see is left alone.
+
+## 11. Separate features forget nothing
+
+**In plain words.** If the cross kernel is zero, any number of steps on the new task
+leaves the old errors exactly where they were.
+
+```lean
+theorem separate_features_forget_nothing
+    (predict : Weights →L[ℝ] Outputs)
+    (new_predict : Weights →L[ℝ] NewOutputs)
+    (cross_kernel_zero : ∀ vector, predict (adjoint new_predict vector) = 0)
+    (labels : Outputs)
+    (new_labels : NewOutputs)
+    (learning_rate : ℝ)
+    (start_weights : Weights)
+    (step_count : ℕ) :
+    let linear_predict : LinearPredictor Weights Outputs := predict
+    let trained_weights :=
+      (TAKE_GRADIENT_STEP new_predict new_labels learning_rate)^[step_count]
+        start_weights
+    let residual_after  := GET_RESIDUAL linear_predict labels trained_weights
+    let residual_before := GET_RESIDUAL linear_predict labels start_weights
+    residual_after = residual_before := by
+```
+
+*Read aloud:* if `predict (adjoint new_predict vector)` is zero for every vector,
+the old residual never moves.
+
+**Why it is true.** Each step's push is zero (Section 9); induct on the step count.
+
+![Change of the old errors against steps on the new task: flat at zero for a new task with zero cross kernel, rising to 0.32 for an overlapping one.](separate-features.png)
+
+**Measured** (one setting): over 1 000 steps the change was at most 5.9e-16 of the
+old error; the control, an overlapping task, reached 0.322.
+
+**Key takeaway.** Features at right angles cost nothing.
+
+## 12. Forgetting is at most the size times the distance
+
+**In plain words.** However the weights got there, moving them a distance `d`
+changes the old errors by at most `‖predict‖ × d`.
+
+```lean
+theorem forgetting_is_at_most_predict_size_times_distance
+    (predict : Weights →L[ℝ] Outputs)
+    (labels : Outputs)
+    (weights : Weights)
+    (other_weights : Weights) :
+    let linear_predict : LinearPredictor Weights Outputs := predict
+    let residual_change :=
+      ‖GET_RESIDUAL linear_predict labels other_weights
+        - GET_RESIDUAL linear_predict labels weights‖
+    let weight_distance := ‖other_weights - weights‖
+    let ceiling         := ‖predict‖ * weight_distance  -- operator norm: the most `predict` stretches a move
+    residual_change ≤ ceiling := by
+```
+
+*Read aloud:* the change of the old residual is at most the operator norm of the
+old features times the distance moved.
+
+**Why it is true.** The change of the old residual is `predict` of the move, and a
+matrix stretches a vector by at most its largest singular value.
+
+![Change of the old errors against the distance the weights moved for 2000 moves: every point under the line of the largest stretch, half of them above the dashed line of the mean stretch.](ceiling-by-distance.png)
+
+**Measured** (2 000 moves): no move above the ceiling (largest ratio 0.981), and the
+worst direction reaches it to 1e-10. The control, the mean singular value in place
+of the largest, was broken by 1 000 moves.
+
+**Key takeaway.** Forgetting is at most what the distance moved allows.
+
+## 13. The ceiling at one input
+
+**In plain words.** At one old input with features of length `l`, the output moves
+by at most `l` times the distance moved.
+
+```lean
+theorem output_moves_at_most_length_times_distance
+    (features : Weights)
+    (weights : Weights)
+    (start_weights : Weights) :
+    let output_here    := inner ℝ features weights
+    let output_start   := inner ℝ features start_weights
+    let output_change  := |output_here - output_start|
+    let distance_moved := ‖weights - start_weights‖
+    output_change ≤ ‖features‖ * distance_moved := by
+```
+
+*Read aloud:* one output changes by at most its feature length times the distance.
+
+**Why it is true.** The Cauchy–Schwarz inequality.
+
+![Change of one output against length times distance for 2000 draws: with this input's own length every point is on or under the ceiling; with the mean length of all inputs many are above.](ceiling-at-one-point.png)
+
+**Measured** (2 000 draws): never above the ceiling; the control, the mean feature
+length, was broken in 504.
+
+Along a whole pattern of strength `s` the matching ceiling is `√s × d`. It is
+**argued** by the same inequality and not stated in that form in Lean. The book
+calls the list from smallest to largest ceiling the **steadfastness order**
+([preliminaries](../../front-and-back-matter/preliminaries/README.md#stubbornness-order-and-steadfastness-order)).
+
+**Key takeaway.** Inputs with short features are hard to disturb.
+
+## 14. A move the old features cannot see
+
+**In plain words.** If the old features cannot see a move of the weights, the old
+errors after it are the old errors before it.
+
+```lean
+theorem a_move_the_old_features_cannot_see_forgets_nothing
+    (predict : Weights →L[ℝ] Outputs)
+    (labels : Outputs)
+    (weights move : Weights)
+    (old_features_cannot_see_the_move : predict move = 0) :
+    let old_error_before := labels - predict weights
+    let old_error_after := labels - predict (weights + move)
+    old_error_after = old_error_before := by
+```
+
+*Read aloud:* `predict move = 0` means no forgetting.
+
+**Why it is true.** The model adds the effect of a move to its outputs, and here
+the effect is zero. Orthogonal gradient descent removes from each step its parts
+along stored slopes of the old outputs (**recollected** [@farajtabar2020orthogonal]).
+That makes each step such a move when all the slopes are stored (**argued**; not in
+Lean).
+
+![Change of the old errors against the length of the move on a log axis: moves the old features cannot see are near 1e-15, other moves near 0.5.](unseen-move.png)
+
+**Measured** (1 000 moves): projected moves changed the old errors by at most
+1.8e-15 (relative); the control, the unprojected moves, by a median 0.509.
+
+**Key takeaway.** Hidden directions are free to use.
+
+## 15. A replay step pulls the old errors back
+
+**In plain words.** A step on the sum of the two losses changes the old errors by
+two terms: the old task's own pull towards zero, and the forgetting of Section 9.
 
 ```lean
 theorem a_replay_step_pulls_the_old_errors_back
@@ -339,104 +608,94 @@ theorem a_replay_step_pulls_the_old_errors_back
     old_error_after = old_error - learning_rate • own_pull - learning_rate • cross_push := by
 ```
 
-*Read aloud:* a gradient step on the sum of the two losses changes the old errors by two
-terms. The second, `cross_push`, is the forgetting of the statement above: the cross
-kernel applied to the new errors. The first, `own_pull`, is the old task's own kernel
-applied to the old errors, and it pulls them towards zero. Replay does not remove the
-forgetting term. It sets a pull against it at every step.
+*Read aloud:* replay does not remove the push of the new task; it sets a pull against it.
 
-![Scatter of the old error measured after one replay step against the old error given by the formula. The blue points lie on the line of equality. Grey points, for the formula without the old task's own pull, are scattered widely around the line.](replay-step.png)
+**Why it is true.** Apply `predict` to the step and multiply out.
 
-***Measured** by the section C2 of [`forgetting_remedies.ipynb`](forgetting_remedies.ipynb): 1 000 random weights and learning rates in the
-linear setting (60 weights, 15 old examples, 10 new examples that overlap them). Blue:
-each component of the old error after one step on both losses, against the formula; the
-largest relative gap is 9e-16. Grey: the control, the formula without `own_pull`, which is
-off in every draw.*
+![Old error measured after one replay step against the formula: the points lie on the line of equality; without the old task's own pull they scatter widely.](replay-step.png)
 
-### A move the old features cannot see forgets nothing
+**Measured** (1 000 draws): largest relative gap 9e-16; the control, the formula
+without `own_pull`, was off in every draw. Replay is an old remedy (**recollected**
+[@robins1995catastrophic]).
 
-`a_move_the_old_features_cannot_see_forgets_nothing` says: if `predict move = 0`, the old
-errors after the move are the old errors before it. Orthogonal gradient descent removes
-from every step on the new task its parts along stored slopes of the old outputs, and in
-this model that makes every step such a move.
+**Key takeaway.** Replay keeps a pull on the old task at every step.
 
-### Why they are true
+## 16. The old loss is its lowest value plus a penalty on the move
 
-**Frozen directions.** A model that is linear in its weights adds the effect of a move to
-its outputs, and here the effect is zero.
+**In plain words.** Take weights at which the old loss has no slope. At any other
+weights, the squared old error is its value there plus the squared change of the
+old outputs. So the old loss can be written without the old data: it needs those
+weights and one matrix.
 
-**Replay.** The step adds `learning_rate` times the sum of two slopes to the weights.
-Apply `predict` to it and multiply out: one term has the old kernel and one has the cross
-kernel.
+```lean
+theorem the_old_loss_is_its_lowest_value_plus_a_penalty_on_the_move
+    (predict : Weights →L[ℝ] Outputs)
+    (labels : Outputs)
+    (best_weights weights : Weights)
+    (old_loss_has_no_slope_at_the_best_weights :
+      adjoint predict (labels - predict best_weights) = 0) :
+    let old_error := labels - predict weights
+    let lowest_old_error := labels - predict best_weights
+    let change_of_the_old_outputs := predict (weights - best_weights)
+    ‖old_error‖ ^ 2 = ‖lowest_old_error‖ ^ 2 + ‖change_of_the_old_outputs‖ ^ 2 := by
+```
 
-**The penalty.** Write the old error at any weights as the old error at `best_weights`
-minus the change of the old outputs. The squared size of a difference is the two squared
-sizes minus twice their inner product. That inner product is the old error at the best
-weights matched against a change of the old outputs, which is the slope of the old loss
-at `best_weights` matched against the move, and the slope there is zero.
+*Read aloud:* old error squared equals lowest error squared plus the squared change
+of the outputs.
 
-### Measured
+**Why it is true.** Write the error as the lowest error minus the change. The cross
+term is the slope of the loss at the best weights, which is zero.
 
-**The linear setting.** 60 weights, 15 old examples, 10 new examples that overlap them,
-started at a fit of the old task, 200 gradient steps on the new task in six ways.
+![The old loss along a line through its best weights: the measured points lie on the curve lowest loss plus penalty; the formula around weights moved by 0.1 is off at every point.](penalty-is-the-old-loss.png)
 
-| run | old loss at step 200 | new loss at step 200 |
-|---|---|---|
-| no remedy | 1.677 | 7e-26 |
-| every step projected onto moves the old features cannot see | 8e-29 | 5e-12 |
-| replay | 0.0000116 | 0.0000050 |
-| the penalty with the whole curvature matrix | the weights of replay at every step, to 2e-15 | |
-| the penalty with the diagonal of the matrix only | 1.292 | 0.216 |
-| control: a plain pull towards the old weights | 1.228 | 0.246 |
+**Measured** (80 examples, 60 weights, 1 000 draws): the two agree to 1e-15; the
+control, best weights moved by 0.1, is off at every point.
 
-The first four rows are the theorems (**proved**, and checked here). The fifth had no
-prediction: in this setting the diagonal alone kept little, about as much as a plain pull
-towards the old weights. The features here are dense and random, so the curvature is far
-from diagonal (**measured**, one draw of the setting).
+The matrix is the curvature (Hessian) of the old loss. For this squared loss it is
+also the Fisher information used by elastic weight consolidation, which keeps only
+its diagonal (**recollected** [@kirkpatrick2017overcoming]; not in Lean).
 
-![Two panels against the gradient step. Left: the loss on the old task rises to 1.68 with no remedy, stays at zero for the projected run, rises to 0.5 and falls back to zero for replay with the full-penalty run drawn as circles on the same curve, and levels at 1.29 for the diagonal penalty and 1.23 for the plain pull. Right: the loss on the new task on a log axis falls fastest with no remedy, more slowly for the projected run, more slowly still for replay and the full penalty, and stops falling near 0.2 for the diagonal penalty and the plain pull.](four-ways-linear.png)
+**Key takeaway.** For a model linear in its weights, curvature replaces the data.
 
-***Measured** by the sections C1, C2 and C4 of [`forgetting_remedies.ipynb`](forgetting_remedies.ipynb). Left: the loss on the old task. Right:
-the loss on the new task. Orange: no remedy. Blue: projected steps. Red: replay. Green
-circles: the penalty with the whole curvature matrix, which lies on replay. Purple: the
-penalty with the diagonal only. Grey: the control. The remedies that keep the old task are
-slower on the new one.*
+## 17. The slope of the penalty is the slope of the old loss
 
-**A network.** A ReLU network 784-256-256-10 was trained on 10 000 images of MNIST (task
-A) and then on the same images with their pixels permuted (task B), four ways from the
-same weights. Forgetting is the accuracy on A's test set after A minus the same after B.
+**In plain words.** At every setting of the weights, the penalty and the old loss
+have the same slope. So a gradient step with the penalty is the step replay takes.
 
-| run | accuracy on A after B | accuracy on B | forgetting, points | share of the plain run's | distance the weights moved |
-|---|---|---|---|---|---|
-| no remedy | 86.99 | 92.25 | 3.38 | 1 | 4.15 |
-| replay, 1 000 stored images | 88.97 | 92.60 | 1.40 | 0.41 | 5.03 |
-| penalty, diagonal, strength 100 | 89.16 | 91.19 | 1.21 | 0.36 | 3.92 |
-| projection, 200 stored slopes | 89.60 | 92.27 | 0.77 | 0.23 | 4.19 |
+```lean
+theorem the_slope_of_the_penalty_is_the_slope_of_the_old_loss
+    (predict : Weights →L[ℝ] Outputs)
+    (labels : Outputs)
+    (best_weights weights : Weights)
+    (old_loss_has_no_slope_at_the_best_weights :
+      adjoint predict (labels - predict best_weights) = 0) :
+    let old_error := labels - predict weights
+    let slope_of_the_penalty := adjoint predict (predict (weights - best_weights))
+    let slope_of_the_old_loss := - adjoint predict old_error
+    slope_of_the_penalty = slope_of_the_old_loss := by
+```
 
-The prediction, written before the run, was that each remedy would leave at most half of
-the plain forgetting with the accuracy on B within 5 points. Its own rule made it **not
-testable**: the plain forgetting had to be at least 5 points and was 3.38. For the record
-all three remedies left under half (**measured**, one seed, no verdict).
+*Read aloud:* `adjoint predict (predict (weights − best_weights))` is minus
+`adjoint predict old_error`.
 
-One thing the run showed that was not predicted. The penalty was tried at the strengths
-100, 1 000 and 10 000, and the last two diverged. A step on the penalty alone multiplies
-the distance to the old weights by `1 − learning_rate × strength × importance`, the factor
-of the chapter [The largest step](../../connection-to-how-training-works/the-largest-step/README.md),
-so it is stable only while `learning_rate × strength × largest importance` is under 2.
-Here that product was 0.49, 4.9 and 49 (**measured**; the bound is **proved** for a model
-linear in its weights).
+**Why it is true.** Split the old error as in Section 16; the part at the best
+weights has no slope. That whole runs then coincide follows by induction
+(**argued**; not stated in Lean).
 
-![Two panels for the four runs. Left: the accuracy on A's test set after B and on B's test set after B, with a dashed line at the accuracy on A before B, 90.4. Right: the forgetting in points, 3.38 with no remedy, 1.40 for replay, 1.21 for the penalty and 0.77 for projection, with a dashed line at half of the plain run's.](network-remedies.png)
+![Left: slope of the penalty against slope of the old loss by central differences, on the line of equality. Right: histograms of the relative gap, near 1e-10 at the best weights and near 0.01 when they are moved.](slope-of-the-penalty.png)
 
-***Measured** by the section P3 of [`forgetting_remedies.ipynb`](forgetting_remedies.ipynb), one seed. Left: accuracy after task B. Right: the
-forgetting of task A. The penalty is the one with strength 100, the only one of the three
-strengths that did not diverge.*
+**Measured** (100 draws, one setting): relative gap at most 3.7e-10 against finite
+differences; the control, best weights moved by 0.1, at least 7.7e-3. In the run
+of Section 22 the full penalty followed replay's weights at every step to 2e-15.
 
-## Do more parameters help?
+**Key takeaway.** A penalty by the whole curvature is replay.
 
-More parameters shorten the travel of the new task, and they can also enlarge the old
-task's features, so the ceiling of the statement above does not settle it. One input of
-each task does.
+## 18. Fitting one new input changes an old output by the similarity ratio
+
+**In plain words.** Correct the output at one new input by the shortest move. The
+output at an old input changes by `cross_kernel / new_kernel` times the
+correction. Call that the **similarity ratio**: how alike the model finds the two
+inputs, over how large it finds the new one.
 
 ```lean
 theorem fitting_one_new_input_changes_an_old_output_by_the_similarity_ratio
@@ -453,12 +712,28 @@ theorem fitting_one_new_input_changes_an_old_output_by_the_similarity_ratio
       ∧ change_of_the_old_output = cross_kernel / new_kernel * new_error := by
 ```
 
-*Read aloud:* take one old input with the features `old_feature` and one new input with
-the features `new_feature`. The move `(new_error / new_kernel) × new_feature` corrects the
-new output by exactly `new_error`, and it changes the old output by
-`cross_kernel / new_kernel` times `new_error`. Call `cross_kernel / new_kernel` the
-**similarity ratio** of the two inputs: how alike the model finds them, over how large it
-finds the new one.
+*Read aloud:* the new output changes by the new error, the old one by the ratio
+times it.
+
+**Why it is true.** The move is a multiple of the new features, so both changes are
+inner products with them.
+
+![Formula against measured change of the old output per unit of correction: the similarity ratio lies on the line of equality, the control with the old input's length below does not.](one-new-input.png)
+
+**Measured** (10 000 random pairs, 2 to 50 dimensions): relative gap at most
+9.1e-13; the control, the old input's squared length in the denominator, was off in
+0.999 of pairs.
+
+The correction is the ratio times the new error, and both depend on the model
+(**proved**). Gradient descent on the one new input makes this move (**argued** from
+`gradient_descent_fit_is_the_nearest_fit` and Section 19).
+
+**Key takeaway.** For one input, more parameters help when they lower the ratio or the new error.
+
+## 19. No move that fits the new input is shorter
+
+**In plain words.** Every other move that corrects the new output by the same amount
+is at least as long.
 
 ```lean
 theorem no_move_that_fits_the_new_input_is_shorter
@@ -472,43 +747,155 @@ theorem no_move_that_fits_the_new_input_is_shorter
     ‖nearest_move‖ ≤ ‖other_move‖ := by
 ```
 
-*Read aloud:* no other move that corrects the new output by `new_error` is shorter. This
-is the Cauchy–Schwarz inequality. Gradient descent on the new input from these weights
-makes exactly this move (the chapter [One factor, again and again](../../a-map/one-factor/README.md)).
+*Read aloud:* the nearest move is the nearest.
 
-`inputs_at_right_angles_forget_nothing` is the case of a ratio of zero. So the forgetting
-from fitting one new input is the similarity ratio times the correction, and nothing else
-about the model enters. **More parameters help exactly when they lower that ratio.**
+**Why it is true.** By Cauchy–Schwarz the correction is at most the length of the
+feature times the length of the move.
 
-![Two panels. Left: the measured change of the old output divided by the new error against the similarity ratio, for 10 000 random pairs of feature vectors; the points lie on the line of equality, and the pairs at right angles sit at zero. Right: a histogram on a log axis of the length of other moves that fit the new input over the length of the nearest move; every bar is to the right of 1.](similarity-ratio.png)
+![Histogram of the length of other fitting moves over the length of the nearest one: all are at or above 1; the control at 0.9 is left of them.](shortest-move.png)
 
-***Measured** by the sections C5 to C7 of [`forgetting_remedies.ipynb`](forgetting_remedies.ipynb): 10 000 random pairs of feature vectors in 2
-to 50 dimensions. Left, blue: the change of the old output per unit of correction against
-the similarity ratio, to 2e-12; orange circle: the pairs made to stand at right angles,
-which do not move the old output. Right: other moves that fit the new input are between
-1.00006 and millions of times as long as the nearest one; none is shorter.*
+**Measured** (10 000 pairs): the shortest other move was 1.000012 times as long. The
+control, 0.9 of the nearest move, is shorter and misses the new output by 10%.
 
-Two ways of adding parameters were **measured**, with the prediction written first (it
-**held**):
+**Key takeaway.** You cannot correct an input with less movement.
 
-- **A wider layer does not lower the ratio.** For random ReLU features of two inputs at a
-  right angle, the mean ratio is 0.384, 0.322, 0.316, 0.320 and 0.319 at the widths 16,
-  64, 256, 1 024 and 4 096. For two inputs with cosine 0.9 it is 0.925, 0.919, 0.909,
-  0.910 and 0.910. The limits of infinite width are `1 / π = 0.318` and 0.9095 (the arc-cosine
-  kernel, **recollected**: Cho and Saul 2009 [@cho2009kernel]). A wider layer makes the
-  ratio less random, and that is all: its spread over draws at width 4 096 is 0.11 of the
-  spread at width 64.
-- **More independent directions in the inputs do.** For two independent random inputs
-  used as they are, the mean size of the ratio is `0.80 / √dimension`: 0.20 in 16
-  dimensions and 0.012 in 4 096.
+## 20. Inputs at right angles forget nothing
 
-![Two panels. Left: the similarity ratio of random ReLU features against the width from 16 to 4 096, mean and a band of one standard deviation, for inputs with cosine 0.9 and inputs at a right angle; the means stay on the dashed limits 0.9095 and 0.3183 and the bands narrow. Right: the mean size of the ratio for independent random inputs against the dimension on log axes, falling on the line root of 2 over pi times the dimension.](width-and-similarity.png)
+**In plain words.** If the old and new features are at right angles, fitting the
+new input leaves the old output alone.
 
-***Measured** by the section P1 of [`forgetting_remedies.ipynb`](forgetting_remedies.ipynb). Left: 200 draws of a random ReLU layer per width;
-the band is one standard deviation. Green, dashed: the limits of infinite width. Right:
-2 000 pairs of independent inputs per dimension, on the line `√(2 / (π × dimension))`.*
+```lean
+theorem inputs_at_right_angles_forget_nothing
+    {old_feature new_feature : Weights}
+    (features_are_at_right_angles : inner ℝ old_feature new_feature = 0)
+    (new_error : ℝ) :
+    let new_kernel := inner ℝ new_feature new_feature
+    let move := (new_error / new_kernel) • new_feature
+    inner ℝ old_feature move = 0 := by
+```
 
-**A trained network.** The same two tasks as above, at four widths.
+*Read aloud:* zero similarity, zero change.
+
+**Why it is true.** The move is along the new features, which the old input does not see.
+
+![Histogram of the change of the old output: near 1e-16 for features at right angles and between 0.001 and 1 for the control.](right-angles.png)
+
+**Measured** (10 000 pairs): largest scaled change 7.2e-15; before the right angle
+was made, every pair changed by over 1e-6.
+
+**Key takeaway.** Inputs the model keeps apart do not disturb each other.
+
+## 21. A small network
+
+The theorems are about a model linear in its weights. A network is not. This is
+what a small one did (**measured**, one seed). A ReLU network 784-128-128-10 learned
+the MNIST digits 0 to 4 with a squared loss (probe accuracy 98.2% on 500 test
+images), then the digits 5 to 9 with the same ten outputs. The stand-in for the
+size of the old features is the largest stretch of the probe's outputs by a small
+move of the weights after the first task (largest singular value of the Jacobian),
+67.0.
+
+**The ceiling held, and was not very loose.** At the rates 0.01, 0.03, 0.1 and 0.3,
+read at 1 to 1 000 steps, the change of the old outputs was at most size times
+distance in all 28 readings (H1, **held**), at most 0.579 of it and as little as
+0.091. The prediction that it would stay under 0.5 (H2) **failed**: the first steps
+use 0.58 of the ceiling. The control, the stretch of a random move, was broken in
+every reading (by at least 7.6 times). Change rose with distance (rank correlation
+0.99, against 0.84 with the number of steps; H3 **held**). The old accuracy fell
+from 98.2% to 1% after 1 000 steps at rate 0.1.
+
+![Two panels against the distance moved, for four learning rates. Left: the change of the old outputs falls under the line size times distance, above the dashed line of a random move's stretch, and the four rates lie on one curve. Right: change over ceiling starts near 0.58 and falls to 0.09.](network-distance.png)
+
+**A smaller rate was not gentler.** Run until the loss on the new task first fell to
+0.1, the rates 0.01, 0.03 and 0.1 needed 1236, 413 and 124 steps and arrived having
+moved 1.61, 1.61 and 1.62, with the old outputs changed by 23.62, 23.63 and 23.63
+(H4, **held**: the largest is 1.0006 times the smallest). The old accuracy was 12.8%
+in all three.
+
+**One new input followed the similarity ratio.** For 300 pairs of an old image and
+a new one, the old output's change per unit of correction (correction 0.1) matched
+the ratio computed from the network's slopes: correlation 0.996, median gap 0.012
+(H5, **held**). Shuffled ratios gave −0.11 and pixel cosine alone 0.72. With a
+correction of 1 the correlation was 0.97 and the gap 0.042 (no prediction).
+
+![Two panels of the measured change of the old output per unit correction against the similarity ratio. With correction 0.1 the points hug the line of equality; with correction 1 they scatter a little more; shuffled ratios form a cloud.](network-new-input.png)
+
+**The cross kernel said which new task forgets.** New tasks were the digits 5 to 9
+with 0%, 25%, 50%, 75% and 100% of the pixels permuted. The **push** is the cross
+kernel applied to the new error at the start. After one small step the change of
+the old outputs was rate times push to within 0.07% (H6a, **held**; the control,
+another task's push, missed by at least 17%). After 100 steps the five changes were
+ordered as the five pushes (rank correlation 1.0, H6b **held**): from 18.4 with no
+pixels permuted down to 12.2 with all of them, and old accuracy 41% up to 97%. The
+permuted tasks were also learned less (new accuracy 84% down to 73%), so this is not
+a comparison at equal learning.
+
+![Left: the change of the old outputs after one step against rate times push, five points on the line of equality. Right: the change after 100 steps against the push, rising from the fully permuted task to the unpermuted one.](network-cross-kernel.png)
+
+## 22. The remedies in a model and in a network
+
+**The linear setting.** 60 weights, 15 old examples, 10 new examples that overlap
+them, started at a fit of the old task, 200 gradient steps (**measured**, one draw).
+
+| run | old loss at step 200 | new loss at step 200 |
+|---|---|---|
+| no remedy | 1.677 | 7e-26 |
+| steps projected onto moves the old features cannot see | 8e-29 | 5e-12 |
+| replay | 0.0000116 | 0.0000050 |
+| penalty by the whole curvature matrix | replay's weights at every step, to 2e-15 | |
+| penalty by the diagonal only | 1.292 | 0.216 |
+| control: a plain pull towards the old weights | 1.228 | 0.246 |
+
+All numbers in this table are **measured**. What is **proved** is narrower: that
+projected (unseen) moves leave the old errors alone (Section 14), that a replay
+step is the formula of Section 15, and that the full penalty has replay's slope
+(Section 17). No theorem says that replay brings the old loss back to zero. The
+diagonal kept little here, where the features are dense and random.
+
+![Loss on the old and new task against gradient steps for the six runs: no remedy rises to 1.68, projected stays at zero, replay and the full penalty rise and return to zero, the diagonal penalty and the plain pull level near 1.25.](four-ways-linear.png)
+
+**A network.** A ReLU network 784-256-256-10, 10 000 MNIST images (task A) and then
+the same with pixels permuted (task B), four ways from the same weights.
+
+| run | accuracy on A after B | accuracy on B | forgetting, points | share of plain | distance moved |
+|---|---|---|---|---|---|
+| no remedy | 86.99 | 92.25 | 3.38 | 1 | 4.15 |
+| replay, 1 000 stored images | 88.97 | 92.60 | 1.40 | 0.41 | 5.03 |
+| penalty, diagonal, strength 100 | 89.16 | 91.19 | 1.21 | 0.36 | 3.92 |
+| projection, 200 stored slopes | 89.60 | 92.27 | 0.77 | 0.23 | 4.19 |
+
+The prediction, that each remedy would leave at most half the plain forgetting, was
+**not testable** by its own rule: the plain forgetting had to be at least 5 points
+and was 3.38. For the record all three left under half (**measured**, one seed, no
+verdict). Note that replay moved *further* than no remedy and forgot less: distance
+sets a ceiling, not the amount.
+
+The penalty strengths 1 000 and 10 000 diverged. A step on the penalty alone
+multiplies the distance to the old weights by `1 − rate × strength × importance`
+(chapter [The largest step](../../connection-to-how-training-works/the-largest-step/README.md)),
+so it needs `rate × strength × largest importance` under 2; here the product was
+0.49, 4.9 and 49 (**measured**; the bound is **proved** for a linear model).
+
+![Accuracy on A and B after task B, and forgetting of A, for the four runs: 3.38, 1.40, 1.21 and 0.77 points.](network-remedies.png)
+
+## 23. Do more parameters help?
+
+The ceiling of Section 3 does not settle it, since more parameters can also enlarge
+the old features. Section 18 does, for one input. Two ways of adding parameters were
+**measured**, with the prediction written first (it **held**).
+
+- **A wider random layer does not lower the ratio.** For random ReLU features of two
+  inputs at a right angle the mean ratio is 0.384, 0.322, 0.316, 0.320 and 0.319 at
+  widths 16 to 4 096; for cosine 0.9 it is 0.925, 0.919, 0.909, 0.910 and 0.910.
+  The infinite-width limits are `1/π = 0.318` and 0.9095 (**recollected**
+  [@cho2009kernel]). Width only makes the ratio less random.
+- **More independent directions in the inputs do.** For independent random inputs
+  the mean size of the ratio is `0.80 / √dimension`: 0.20 in 16 dimensions, 0.012 in
+  4 096.
+
+![Left: the similarity ratio of random ReLU features against width, means on the limits 0.9095 and 0.3183 with narrowing bands. Right: the mean ratio for independent inputs falling with dimension on the line root of 2 over pi times the dimension.](width-and-similarity.png)
+
+**A trained network** (the tasks of Section 22 at four widths, one seed):
 
 | width | accuracy on A after A | on A after B | on B after B | forgetting, points |
 |---|---|---|---|---|
@@ -517,152 +904,121 @@ the band is one standard deviation. Green, dashed: the limits of infinite width.
 | 512 | 90.51 | 88.29 | 92.48 | 2.22 |
 | 2 048 | 91.47 | 89.79 | 92.87 | 1.68 |
 
-The prediction, taken from the random layer above, was that width does not cure
-forgetting: at width 2 048 at least half of the forgetting at width 32. Its own rule made
-it **not testable**, because the forgetting at width 32 had to be at least 5 points and
-was 4.01. For the record the forgetting at 2 048 was 0.42 of that at 32, under the half:
-with a verdict allowed, the prediction would have failed. That agrees with the report that
-wide networks forget less (**recollected**: Mirzadeh et al. 2022 [@mirzadeh2022wide]). So
-a random layer is not the whole account of a trained wide network. Why the trained one
-forgets less is **open** here (one seed).
+The prediction that width does not cure forgetting was **not testable** by its own
+rule (4.01 points, under 5). For the record the forgetting at width 2 048 was 0.42
+of that at 32, so with a verdict it would have failed. That agrees with the report
+that wide networks forget less (**recollected** [@mirzadeh2022wide]). Why is
+**open** here.
 
-![Two panels against the width of the two hidden layers. Top: the accuracy on A's test set after A rises from 90.0 to 91.5, the accuracy on A after B rises from 86.0 to 89.8, and the accuracy on B after B rises from 91.5 to 92.9. Bottom: the forgetting of A is 4.0, 4.1, 2.2 and 1.7 points at the widths 32, 128, 512 and 2 048, with a dashed line at half of the value at width 32.](network-width.png)
+![Accuracy and forgetting against the width of the two hidden layers: forgetting 4.0, 4.1, 2.2 and 1.7 points at widths 32, 128, 512 and 2048.](network-width.png)
 
-***Measured** by the section P2 of [`forgetting_remedies.ipynb`](forgetting_remedies.ipynb), one seed. Top: accuracy on the test sets. Bottom:
-the forgetting of task A, with half of its value at width 32 as a dashed line.*
+## 24. What to do with it
 
-## What to do about it
-
-- **Measure how alike the two tasks are to the model before you fine-tune.** The
-  forgetting from one new input is the similarity ratio times the correction
-  (**proved**). Features of old and new inputs that are at right angles cost nothing.
-- **If you can keep some old data, replay it.** Each step then carries the old task's own
-  pull (**proved**). In the network run 1 000 stored images left 0.41 of the forgetting
-  (**measured**, one seed).
-- **If you cannot keep the data, keep the curvature.** A penalty by the whole curvature
-  matrix at the old weights is replay (**proved** for a model linear in its weights). The
-  diagonal is what fits in memory. It kept little in the dense linear setting and left
-  0.36 of the forgetting in the network (**measured**).
-- **Keep `learning_rate × penalty strength × largest importance` under 2.** Above it the
-  penalty itself diverges, as two of the three strengths here did (**measured**).
-- **If you can store slopes of the old outputs, project the steps.** A move the old
-  features cannot see forgets nothing (**proved**), and the price is a longer trip: 2
-  against 1.41 in the example. In the network 200 stored slopes left 0.23 of the
-  forgetting (**measured**).
-- **Do not count on width alone.** A wider random layer does not change how alike two
-  inputs are (**measured**). In the trained network the forgetting fell from 4.0 to 1.7
-  points between the widths 32 and 2 048 and did not go away (**measured**, one seed).
-- **Fine-tune gently.** The travel of the new task is the budget that forgetting cannot
-  exceed (**proved**, the statement above).
+- **Watch how far the weights move.** For a model linear in its weights the old
+  errors change by at most size times distance (**proved**). In a small network the
+  linearised ceiling held (**measured**, one seed).
+- **Do not count on a small learning rate to be gentle.** Reaching the same new-task
+  loss, three rates moved the same distance and forgot the same (**measured**, one
+  seed, plain gradient descent). Stopping earlier, at a higher new loss, moves less.
+- **Check how alike old and new inputs are to the model before fine-tuning.** One new
+  input disturbs an old output by the similarity ratio times the correction
+  (**proved** for a linear model; **measured** in a network).
+- **If you can keep some old data, replay it.** Each step then carries the old task's
+  own pull (**proved**). 1 000 stored images left 0.41 of the forgetting (**measured**,
+  one seed).
+- **If you cannot keep the data, keep the curvature.** The whole matrix is replay
+  (**proved** for a linear model). The diagonal is what fits in memory: it kept
+  little in the dense linear setting and left 0.36 of the forgetting in the network
+  (**measured**).
+- **Keep `rate × penalty strength × largest importance` under 2** (**proved** for a
+  linear model, on the penalty alone, in the chapter on the largest step; two of
+  three strengths here diverged, **measured**).
+- **If you can store slopes of the old outputs, project the steps.** An unseen move
+  forgets nothing (**proved**); the price is a longer trip (2 against 1.41 by hand).
+  200 stored slopes left 0.23 of the forgetting (**measured**).
+- **Do not count on width alone** (**measured**: a random layer keeps the ratio; a
+  trained network forgot less when wider but not nothing).
+- **When pruning, ask whether the cut weights carry strength in the directions your
+  labels use.** If not, the cost along them is zero (**proved**). How to find such
+  weights in a real network is **open** here.
 
 ## How this meets the squiggly line
 
-Travel (the chapter [Travel](../../why-networks-obey-it/travel/README.md)) is the main idea. In pruning, cutting weights raises
-the travel by the exchange rate of `pruning_moves_the_fit_farther`. In
-forgetting, the travel of the new task becomes the ceiling on what the old
-task can lose. Both use the kernel and the strength of the chapter [The kernel](../../why-networks-obey-it/the-kernel/README.md), and
-pruning uses the one factor per step of the chapter [One factor, again and again](../../a-map/one-factor/README.md).
-
-## Run it yourself
-
-The notebook `book/connection-to-generalisation-and-robustness/pruning-and-forgetting/pruning_and_forgetting.ipynb` uses a model linear in its weights, with fixed feature
-matrices, and 26 checks (3 more lines in the output are marked "by construction, cannot fail" and are not evidence). An experiment is evidence, not a proof. Every hand example above reproduces: `0.125` and `0.512`,
-`1.4`, and `0.25` and `0.81`.
-
-**Pruning.** The model has 20 data points and 120 weights, each pointing at one of 20 directions of the labels; the labels use
-10 of them, and the 60 smallest weights point at the other 10 (built that way). The whole kernel equals the kept kernel plus the
-dropped kernel for 50 random splits, to rounding. At every fraction pruned, in both orders, the share of error left along each used
-direction is `(1 − learning_rate × kept_strength)^step_count` to `10⁻¹⁵` and is at least the whole model's. With a learning rate
-that gives `learning_rate × strength = 2.79`, the whole share exceeds the pruned share by up to 49: the condition
-`whole_rate_le_one` matters. Pruning the 60 smallest leaves the residual identical to the whole model's at 21 step counts
-(**measured**: difference `4 × 10⁻¹⁶`). Pruning 60 at random leaves 0.3596 of the error after 8 steps, against 0.0590 for the whole
-model (measured by training).
-
-**measured**, from the notebook:
-
-![Error left after 8 steps against the fraction pruned: flat at the whole model's value for the smallest weights up to one half, rising at once for random pruning, and the curve computed from the formula lying on the measured one](pruning-smallest-against-random.png)
-
-The smallest-first curve lies on the curve computed from the formula (**from the formula**, not a run) and stays flat until the 60 weights that the labels never use are gone, then
-rises. Whether magnitude pruning finds such a ticket in a real network is not tested here.
-
-**Travel.** With tight features (kept strength 1, dropped strength 3), the pruned travel is 1.952 and the whole travel is 0.976, so the
-product identity holds to rounding and the ratio is 2. The starting vertical error is 1.952 for both, so the longer travel is not
-from a larger error. With the kept rows of unequal lengths the identity fails by 0.153.
-
-**Forgetting.** One step on the new task changes the old residual by `−learning_rate` times the cross kernel applied to the new
-residual, to `2 × 10⁻¹⁵`, over 100 random cases. With a cross kernel of zero, 100 steps leave the old residual unchanged to
-`7 × 10⁻¹⁶`; with an overlapping new task the old residual changes by 0.60 of its length. After fitting the old task, the old
-error after fitting an overlapping new task is 2.000 against a ceiling of 5.786 (new-task travel 3.800, starting vertical error
-3.901); at right angles it stays at `3 × 10⁻¹⁵`. For 80 descent-fitted cases the change is at most 0.423 of the ceiling. A fit
-that is not the nearest one (the control) broke the ceiling in 164 of 200 cases, by up to 5.317.
-
-**measured**, from the notebook (the ceiling is `‖predict‖` times the travel, computed from the matrices):
-
-![Error on the old task against steps on the new task: rising to 2 for the overlapping task and flat at zero for the one at right angles, both below the green ceilings](forgetting-against-steps.png)
-
-The ceiling holds but is loose here: the measured change is well under it. Run it with
-`jupyter nbconvert --to notebook --execute --inplace book/connection-to-generalisation-and-robustness/pruning-and-forgetting/pruning_and_forgetting.ipynb`.
-
-**The remedies and the parameters.** The notebook [`forgetting_remedies.ipynb`](forgetting_remedies.ipynb) has the checks and the
-runs of the sections [Three remedies](#three-remedies-in-the-same-model) and
-[Do more parameters help?](#do-more-parameters-help). The predictions were written first,
-in [`PREDICTIONS-forgetting-remedies.md`](PREDICTIONS-forgetting-remedies.md): eight
-checks of formulas, which all hold and each of which has a control that fails as it
-should, and three hypotheses. One held, and two were not testable by their own rule,
-because the network forgot less than the 5 points they needed. It runs in under a minute
-on a graphics card; the last cell gives the command.
+Travel (the chapter [Travel](../../why-networks-obey-it/travel/README.md)) is the main idea. In pruning with tight features on both sides, cutting weights raises the travel by the root of the strength ratio (Section 4). In forgetting, the travel of the new task is the ceiling on what the old task can lose (Section 3). Both use the kernel and strength of the chapter [The kernel](../../why-networks-obey-it/the-kernel/README.md), and pruning uses one factor per step (chapter [One factor, again and again](../../a-map/one-factor/README.md)).
 
 ## What is not shown
 
-- **That real networks contain tickets.** This is the hypothesis, an
-  observation about trained networks, and it is not derived here.
-  **open**
-- **Finding the ticket.** Why cutting the smallest weights should find the
-  unused directions is not shown. **open**
-- **The starting function.** The two models are compared from the same
-  starting error. Dropping weights also changes what a model computes
-  before training, and that is not modelled.
-- **Deep networks.** Both halves are for a model linear in its weights,
-  with fixed features. Kernels of a deep network do not simply add when
-  weights are removed, and the cross kernel of a deep network changes as
-  it trains. **open**
-- **The remedies in a network.** The three statements are for a model linear
-  in its weights. In the network they were measured once, on one seed, and
-  the prediction about them was not testable. **open**
-- **Why a trained wide network forgets less.** A wider random layer leaves
-  the similarity ratio where it is, and the trained network still forgot
-  less as it got wider. **open**
-- **The diagonal penalty.** How much of the curvature its diagonal keeps,
-  and when that is enough, is not derived. **open**
-- **A harder pair of tasks.** The two tasks here cost the plain network 3 to
-  4 points. A pair on which it loses most of the old task is not run.
-  **open**
+- **That real networks contain tickets**, and that cutting the smallest weights
+  finds the unused directions. **Open** (**recollected** for the reports).
+- **The starting function.** The two models are compared from the same starting
+  error. Dropping weights also changes what a model computes before training.
+- **Deep networks.** All theorems are for fixed features. Kernels of a deep network
+  do not simply add when weights are removed, and its cross kernel changes as it
+  trains. The network measurements of Section 21 are one seed, one small network,
+  one pair of tasks each. **Open**.
+- **The ceiling along one pattern** (`√s × d`) is **argued**, not in Lean.
+- **Whole trajectories.** That replay and the full penalty give the same run, and that
+  projected gradient descent makes every step unseen, are **argued** and measured,
+  not stated in Lean.
+- **The Fisher information** and the diagonal penalty: how much the diagonal keeps,
+  and when that is enough, is **open**.
+- **That replay returns the old loss to zero.** **Measured** in one setting; no theorem.
+- **Why a trained wide network forgets less.** **Open**.
+- **The limits of infinite width** (`1/π`, 0.9095) and the mean ratio
+  `√(2/(π × dimension))` are **recollected** or **argued**, and measured.
+- **A small learning rate at matched loss** (H4) is **measured** only, with plain
+  full-batch gradient descent; momentum, Adam and weight decay were not tried.
+
+## Run it yourself
+
+[`pruning_and_forgetting.ipynb`](pruning_and_forgetting.ipynb) has claims 0 to 5 (the
+hand examples and the earlier linear checks), one check and control for each theorem
+(T1 to T18, except T12 and T13, Sections 15 and 16, which are in the other
+notebook) and the six network hypotheses of Section 21. Of 58 checks and
+controls none failed; of the hypotheses, H1, H3, H4, H5, H6a and H6b held and H2
+failed. Two runs gave the same results file. Run it from this folder (a graphics
+card is used; a few minutes):
+
+```bash
+jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.kernel_name=conda-base pruning_and_forgetting.ipynb
+jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.kernel_name=conda-base forgetting_remedies.ipynb
+```
+
+The second has the remedies and width runs of Sections 15, 16, 22 and 23: eight
+checks of formulas, which all hold and whose controls fail as they should, and three
+hypotheses, of which one held and two were not testable.
 
 ## Check yourself
 
-1. The kept weights have strength 2 along a direction and the dropped
-   weights have strength 0 there. After 10 steps, how do the pruned and
-   whole models compare along it?
-2. Learning rate 0.1, kept strength 1, dropped strength 4. What share of
-   the error is left after 2 steps for each model?
-3. The old task's features have size 3 and the new task's travel is 0.5.
-   At most how much can the old errors change?
-4. The old input has the features `(3, 0)` and the new input `(1, 1)`.
-   Fitting the new input needs a correction of 2. By how much does the old
-   output change?
-5. Learning rate 0.05, a penalty of strength 500, and a largest importance
-   of 0.3. Is a step on the penalty stable?
+1. The kept weights have strength 2 along a direction and the dropped weights have
+   strength 0 there. After 10 steps, how do the pruned and whole models compare
+   along it?
+2. Learning rate 0.1, kept strength 1, dropped strength 4. What share of the error
+   is left after 2 steps for each model?
+3. The old features have size 3 and the new task's travel is 0.5. Gradient descent
+   fits the new task. At most how much can the old errors change?
+4. The old input has features `(3, 0)` and the new input `(1, 1)`. Fitting the new
+   input needs a correction of 2. By how much does the old output change?
+5. Learning rate 0.05, a penalty of strength 500, largest importance 0.3. Is a step
+   on the penalty stable?
 
-**Answers.** (1) They have the same error, from `winning_ticket`, given
-the same starting error. (2) The whole strength is 5, and
-`0.1 × 5 = 0.5` is at most 1, so `pruning_slows_a_direction_down` applies. The whole
-model has `0.5² = 0.25` left and the pruned model has
-`(1 − 0.1)² = 0.81` left. (3) At most `3 × 0.5 = 1.5`, from
-`forgetting_is_at_most_predict_size_times_travel`, if gradient descent fits the new task.
-(4) The similarity ratio is `(3 × 1 + 0 × 1) / (1 + 1) = 1.5`, so the old output
-changes by `1.5 × 2 = 3`, from
-`fitting_one_new_input_changes_an_old_output_by_the_similarity_ratio`. (5) No:
-`0.05 × 500 × 0.3 = 7.5` is above 2.
+**Answers.** (1) Equal errors, by `winning_ticket`, given the same start. (2) The
+whole strength is 5 and `0.1 × 5 = 0.5 ≤ 1`: the whole model has `0.5² = 0.25`
+left, the pruned model `0.9² = 0.81`. (3) At most `3 × 0.5 = 1.5`
+(`forgetting_is_at_most_predict_size_times_travel`). (4) The ratio is
+`(3 × 1) / (1 + 1) = 1.5`, so the old output changes by 3. (5) No:
+`0.05 × 500 × 0.3 = 7.5`, above 2.
+
+## Key takeaways
+
+- Forgetting goes only through the cross kernel, and is at most size times distance
+  (**proved** for a model linear in its weights).
+- A fitted new task's travel bounds it (**proved**).
+- Pruning is free along directions the cut weights did not serve, and with tight
+  features it moves the fit farther (**proved**).
+- Replay, the full curvature penalty and unseen moves act on the forgetting
+  directly (**proved**); how much they save in a network is **measured** once.
+- At equal new-task loss, a smaller rate forgot the same (**measured**, one seed).
 
 ## Bibliography
 

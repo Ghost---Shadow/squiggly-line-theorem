@@ -1,0 +1,754 @@
+{
+ "checks": [
+  {
+   "group": "A",
+   "label": "aligned stacks over compound bound (largest ratio)",
+   "passed": true,
+   "value": 0.999999999725668,
+   "by_construction": false,
+   "control": false
+  },
+  {
+   "group": "A",
+   "label": "aligned stacks, largest stretch at most e^2",
+   "passed": true,
+   "value": 7.331850556325684,
+   "by_construction": false,
+   "control": false
+  },
+  {
+   "group": "A",
+   "label": "random stacks over compound bound (largest ratio)",
+   "passed": true,
+   "value": 0.9964576064653948,
+   "by_construction": false,
+   "control": false
+  },
+  {
+   "group": "A",
+   "label": "random stacks, largest stretch at most e^2",
+   "passed": true,
+   "value": 3.399783157199672,
+   "by_construction": false,
+   "control": false
+  },
+  {
+   "group": "A",
+   "label": "one layer, slope 0.25: stretch at most 1.25",
+   "passed": true,
+   "value": 1.2499999999424185,
+   "by_construction": false,
+   "control": false
+  },
+  {
+   "group": "A",
+   "label": "one layer, slope 0.5: stretch at most 1.5",
+   "passed": true,
+   "value": 1.4999999998487734,
+   "by_construction": false,
+   "control": false
+  },
+  {
+   "group": "A",
+   "label": "one layer, slope 0.9: stretch at most 1.9",
+   "passed": true,
+   "value": 1.89999999958535,
+   "by_construction": false,
+   "control": false
+  },
+  {
+   "group": "A",
+   "label": "one layer, slope 1.5: stretch at most 2.5",
+   "passed": true,
+   "value": 2.4999999996623834,
+   "by_construction": false,
+   "control": false
+  },
+  {
+   "group": "A",
+   "label": "(1+x/n)^n - e^x, largest",
+   "passed": true,
+   "value": 0.0,
+   "by_construction": true,
+   "control": false
+  },
+  {
+   "group": "A",
+   "label": "1.5 times the budget passes e^2 at 256 layers",
+   "passed": true,
+   "value": 19.738242253653116,
+   "by_construction": false,
+   "control": true
+  },
+  {
+   "group": "B",
+   "label": "shadow length minus size of overlap",
+   "passed": true,
+   "value": 2.220446049250313e-16,
+   "by_construction": false,
+   "control": false
+  },
+  {
+   "group": "B",
+   "label": "output minus axis",
+   "passed": true,
+   "value": 3.3823104336622004e-16,
+   "by_construction": false,
+   "control": false
+  },
+  {
+   "group": "B",
+   "label": "negative overlap: distance from the axis",
+   "passed": true,
+   "value": 1.9999999999999996,
+   "by_construction": false,
+   "control": true
+  },
+  {
+   "group": "B",
+   "label": "40-plate stacks: end minus last axis (worst of 200)",
+   "passed": true,
+   "value": 3.93212491342579e-16,
+   "by_construction": false,
+   "control": false
+  },
+  {
+   "group": "B",
+   "label": "one turn of 100 degrees: end minus last axis",
+   "passed": true,
+   "value": 2.0,
+   "by_construction": false,
+   "control": true
+  },
+  {
+   "group": "C",
+   "label": "amplifier: length minus 1, lengths 1e-8 to 1e8",
+   "passed": true,
+   "value": 3.3306690738754696e-16,
+   "by_construction": false,
+   "control": false
+  },
+  {
+   "group": "C",
+   "label": "plate and amplifier, either sign: length minus 1",
+   "passed": true,
+   "value": 2.220446049250313e-16,
+   "by_construction": false,
+   "control": false
+  },
+  {
+   "group": "C",
+   "label": "exactly crossed light: largest output",
+   "passed": true,
+   "value": 0.0,
+   "by_construction": true,
+   "control": false
+  },
+  {
+   "group": "C",
+   "label": "divisor with 1 added: smallest error of the length",
+   "passed": true,
+   "value": 0.5,
+   "by_construction": false,
+   "control": true
+  },
+  {
+   "group": "D",
+   "label": "squared length identity, relative error",
+   "passed": true,
+   "value": 5.379898834515984e-16,
+   "by_construction": false,
+   "control": false
+  },
+  {
+   "group": "D",
+   "label": "smallest length after / before",
+   "passed": true,
+   "value": 1.0000000076132027,
+   "by_construction": false,
+   "control": false
+  },
+  {
+   "group": "D",
+   "label": "crossed light with bypass, largest change",
+   "passed": true,
+   "value": 8.881784197001252e-16,
+   "by_construction": false,
+   "control": false
+  },
+  {
+   "group": "D",
+   "label": "axis of length 1.5: mean relative error",
+   "passed": true,
+   "value": 0.19648804829807692,
+   "by_construction": false,
+   "control": true
+  },
+  {
+   "group": "D",
+   "label": "branch -input: largest output",
+   "passed": true,
+   "value": 0.0,
+   "by_construction": false,
+   "control": true
+  },
+  {
+   "group": "D",
+   "label": "branch relu(-input) on negative inputs: largest output",
+   "passed": true,
+   "value": 0.0,
+   "by_construction": false,
+   "control": true
+  },
+  {
+   "group": "E",
+   "label": "overlap against 2^count, relative error",
+   "passed": true,
+   "value": 5.551115123125783e-16,
+   "by_construction": false,
+   "control": false
+  },
+  {
+   "group": "E",
+   "label": "off-axis part changed, relative",
+   "passed": true,
+   "value": 2.603092851063059e-11,
+   "by_construction": false,
+   "control": false
+  },
+  {
+   "group": "E",
+   "label": "tangent ratio, largest distance from 0.5",
+   "passed": true,
+   "value": 3.8813396940895473e-13,
+   "by_construction": false,
+   "control": false
+  },
+  {
+   "group": "E",
+   "label": "smallest angle left (radians)",
+   "passed": true,
+   "value": 2.2786861560134005e-06,
+   "by_construction": false,
+   "control": false
+  },
+  {
+   "group": "E",
+   "label": "turn at plate 1 over turn at plate 3",
+   "passed": true,
+   "value": 1.706422936371007,
+   "by_construction": false,
+   "control": false
+  },
+  {
+   "group": "E",
+   "label": "5 different axes: off-axis part changed, relative",
+   "passed": true,
+   "value": 1.9875410064394852,
+   "by_construction": false,
+   "control": true
+  },
+  {
+   "group": "F",
+   "label": "slope 0.1: smallest gap ratio (bound 0.9)",
+   "passed": true,
+   "value": 0.9000000063597653,
+   "by_construction": false,
+   "control": false
+  },
+  {
+   "group": "F",
+   "label": "slope 0.3: smallest gap ratio (bound 0.7)",
+   "passed": true,
+   "value": 0.7000001440395622,
+   "by_construction": false,
+   "control": false
+  },
+  {
+   "group": "F",
+   "label": "slope 0.5: smallest gap ratio (bound 0.5)",
+   "passed": true,
+   "value": 0.5000001155198822,
+   "by_construction": false,
+   "control": false
+  },
+  {
+   "group": "F",
+   "label": "slope 0.7: smallest gap ratio (bound 0.3)",
+   "passed": true,
+   "value": 0.30000060368326026,
+   "by_construction": false,
+   "control": false
+  },
+  {
+   "group": "F",
+   "label": "slope 0.9: smallest gap ratio (bound 0.1)",
+   "passed": true,
+   "value": 0.10000005584285612,
+   "by_construction": false,
+   "control": false
+  },
+  {
+   "group": "F",
+   "label": "slope 2: smallest gap ratio",
+   "passed": true,
+   "value": 0.04041630656719613,
+   "by_construction": false,
+   "control": true
+  },
+  {
+   "group": "F",
+   "label": "one input, slope 0.1: falling steps",
+   "passed": true,
+   "value": 0.0,
+   "by_construction": false,
+   "control": false
+  },
+  {
+   "group": "F",
+   "label": "one input, slope 0.5: falling steps",
+   "passed": true,
+   "value": 0.0,
+   "by_construction": false,
+   "control": false
+  },
+  {
+   "group": "F",
+   "label": "one input, slope 0.9: falling steps",
+   "passed": true,
+   "value": 0.0,
+   "by_construction": false,
+   "control": false
+  },
+  {
+   "group": "F",
+   "label": "one input, slope 2: falling steps",
+   "passed": true,
+   "value": 74336.0,
+   "by_construction": false,
+   "control": true
+  },
+  {
+   "group": "G",
+   "label": "gap against product of gates, relative error",
+   "passed": true,
+   "value": 6.328271240363392e-15,
+   "by_construction": true,
+   "control": false
+  },
+  {
+   "group": "G",
+   "label": "gate 1: change of the gap",
+   "passed": true,
+   "value": 9.992007221626409e-16,
+   "by_construction": true,
+   "control": false
+  },
+  {
+   "group": "G",
+   "label": "gate 1.1, 50 steps: growth",
+   "passed": true,
+   "value": 117.39085287969579,
+   "by_construction": true,
+   "control": true
+  },
+  {
+   "group": "H",
+   "label": "norm output changed by scale",
+   "passed": true,
+   "value": 8.881784197001252e-16,
+   "by_construction": false,
+   "control": false
+  },
+  {
+   "group": "H",
+   "label": "root mean square minus 1",
+   "passed": true,
+   "value": 2.220446049250313e-16,
+   "by_construction": false,
+   "control": false
+  },
+  {
+   "group": "H",
+   "label": "pre-norm block against scaled stream plus old addition",
+   "passed": true,
+   "value": 2.215545214223301e-15,
+   "by_construction": false,
+   "control": false
+  },
+  {
+   "group": "H",
+   "label": "post-norm output root mean square minus 1",
+   "passed": true,
+   "value": 2.220446049250313e-16,
+   "by_construction": false,
+   "control": false
+  },
+  {
+   "group": "H",
+   "label": "norm with 1 added to divisor: changed by scale",
+   "passed": true,
+   "value": 1.8136038951913227,
+   "by_construction": false,
+   "control": true
+  },
+  {
+   "group": "I",
+   "label": "product of cosines minus even-turn value, largest",
+   "passed": true,
+   "value": -1.0387982576354204e-05,
+   "by_construction": false,
+   "control": false
+  },
+  {
+   "group": "I",
+   "label": "turns 0, 0, 180, 180: amount the inequality is broken",
+   "passed": true,
+   "value": 1.0,
+   "by_construction": false,
+   "control": true
+  },
+  {
+   "group": "J",
+   "label": "slope 0.1: smallest length ratio (bound 0.9)",
+   "passed": true,
+   "value": 0.9000000000987084,
+   "by_construction": false,
+   "control": false
+  },
+  {
+   "group": "J",
+   "label": "slope 0.1: largest length ratio (bound 1.1)",
+   "passed": true,
+   "value": 1.0999999998998344,
+   "by_construction": false,
+   "control": false
+  },
+  {
+   "group": "J",
+   "label": "slope 0.3: smallest length ratio (bound 0.7)",
+   "passed": true,
+   "value": 0.7000000002925847,
+   "by_construction": false,
+   "control": false
+  },
+  {
+   "group": "J",
+   "label": "slope 0.3: largest length ratio (bound 1.3)",
+   "passed": true,
+   "value": 1.299999999669881,
+   "by_construction": false,
+   "control": false
+  },
+  {
+   "group": "J",
+   "label": "slope 0.5: smallest length ratio (bound 0.5)",
+   "passed": true,
+   "value": 0.5000000004825711,
+   "by_construction": false,
+   "control": false
+  },
+  {
+   "group": "J",
+   "label": "slope 0.5: largest length ratio (bound 1.5)",
+   "passed": true,
+   "value": 1.4999999995179032,
+   "by_construction": false,
+   "control": false
+  },
+  {
+   "group": "J",
+   "label": "slope 0.7: smallest length ratio (bound 0.3)",
+   "passed": true,
+   "value": 0.30000000080261013,
+   "by_construction": false,
+   "control": false
+  },
+  {
+   "group": "J",
+   "label": "slope 0.7: largest length ratio (bound 1.7)",
+   "passed": true,
+   "value": 1.699999999159023,
+   "by_construction": false,
+   "control": false
+  },
+  {
+   "group": "J",
+   "label": "slope 0.9: smallest length ratio (bound 0.1)",
+   "passed": true,
+   "value": 0.10000000102109777,
+   "by_construction": false,
+   "control": false
+  },
+  {
+   "group": "J",
+   "label": "slope 0.9: largest length ratio (bound 1.9)",
+   "passed": true,
+   "value": 1.8999999989078693,
+   "by_construction": false,
+   "control": false
+  },
+  {
+   "group": "J",
+   "label": "slope 1.0: smallest length ratio (bound 0)",
+   "passed": true,
+   "value": 1.0661070144212575e-09,
+   "by_construction": false,
+   "control": false
+  },
+  {
+   "group": "J",
+   "label": "slope 1.0: largest length ratio (bound 2)",
+   "passed": true,
+   "value": 1.9999999988687207,
+   "by_construction": false,
+   "control": false
+  },
+  {
+   "group": "J",
+   "label": "branch(0) not zero: smallest ratio",
+   "passed": true,
+   "value": 0.0,
+   "by_construction": false,
+   "control": true
+  },
+  {
+   "group": "J",
+   "label": "branch(0) not zero: largest ratio",
+   "passed": true,
+   "value": 9992.431798362944,
+   "by_construction": false,
+   "control": true
+  },
+  {
+   "group": "K",
+   "label": "without skip: largest ratio over 0.5^depth",
+   "passed": true,
+   "value": 0.9999999999479664,
+   "by_construction": false,
+   "control": false
+  },
+  {
+   "group": "K",
+   "label": "with skip: smallest ratio over 0.5^depth",
+   "passed": true,
+   "value": 1.0000000003370089,
+   "by_construction": false,
+   "control": false
+  },
+  {
+   "group": "K",
+   "label": "no skip, slope 1.5: ratio over 0.5^depth",
+   "passed": true,
+   "value": 157952461863474.47,
+   "by_construction": false,
+   "control": true
+  },
+  {
+   "group": "K",
+   "label": "skip, branch slope 0.9: ratio over 0.5^depth",
+   "passed": true,
+   "value": 1.0737418262382064e-21,
+   "by_construction": false,
+   "control": true
+  }
+ ],
+ "numbers": {
+  "depth": {
+   "counts": [
+    1,
+    2,
+    4,
+    8,
+    16,
+    32,
+    64,
+    128,
+    256
+   ],
+   "aligned": [
+    2.999999999177004,
+    3.9999999970326057,
+    5.062499992102584,
+    5.9604644378836715,
+    6.583250148565256,
+    6.958666704493119,
+    7.166276071548013,
+    7.275669733233318,
+    7.331850556325684
+   ],
+   "random": [
+    2.9893728193961846,
+    3.155369470000482,
+    3.399783157199672,
+    2.9681830346006484,
+    2.49725212088355,
+    2.2346355529808863,
+    2.300143555841568,
+    2.351008426205814,
+    2.1929369101463028
+   ],
+   "over": [
+    3.9999999997439413,
+    6.249999986816905,
+    9.378906220857983,
+    12.776784529001667,
+    15.636439536078147,
+    17.59454709176711,
+    18.76156345031019,
+    19.40214335375545,
+    19.738242253653116
+   ],
+   "plain": [
+    1.999999999968008,
+    0.9999999992248738,
+    0.06249999997957576,
+    1.5258789052713962e-05,
+    3.5527136769528187e-15,
+    2.9387358760337726e-39,
+    4.6816763528358723e-97,
+    0.0,
+    0.0
+   ],
+   "compound": [
+    3.0,
+    4.0,
+    5.0625,
+    5.9604644775390625,
+    6.583250172027423,
+    6.958666757218808,
+    7.166276152788219,
+    7.275669793128415,
+    7.331850598741042
+   ]
+  },
+  "light_30_plates": {
+   "bare plate": 0.01989021825028098,
+   "plate with amplifier": 1.0,
+   "plate with bypass": 34101825.33811773
+  },
+  "soft_amplifier_tiny_shadow": 0.0909090909090909,
+  "angle_left_degrees": [
+   60.0,
+   40.8933946491309,
+   23.41322444637053,
+   12.216348839727265,
+   6.178390695182689,
+   3.0982018091631978,
+   1.5502341171401117,
+   0.7752589434463776,
+   0.3876472146385718
+  ],
+  "gap_ratio": {
+   "slopes": [
+    0.1,
+    0.3,
+    0.5,
+    0.7,
+    0.9,
+    1.0,
+    1.5,
+    2.0
+   ],
+   "smallest": [
+    0.9000000063597653,
+    0.7000001440395622,
+    0.5000001155198822,
+    0.30000060368326026,
+    0.10000005584285612,
+    6.629149543731166e-07,
+    0.04690082076763148,
+    0.04041630656719613
+   ],
+   "largest": [
+    1.0998995403641125,
+    1.299399891484898,
+    1.494732594901672,
+    1.6988290213402908,
+    1.8972324050348237,
+    1.9896915022335577,
+    2.49317082485198,
+    2.9973999304266217
+   ]
+  },
+  "gap_after_50": {
+   "forget gate 0.9": 0.005153775207320965,
+   "forget gate 1.0": 1.0,
+   "forget gate 1.1": 117.39085287969579
+  },
+  "training_test_mse": {
+   "4": {
+    "plain": 0.0002570500704071795,
+    "skip": 0.0026644831523299217,
+    "norm": 0.0003606679189639787,
+    "skip and norm": 0.0006981725843312839
+   },
+   "64": {
+    "plain": 0.08202976040289893,
+    "skip": 7.593761550141218e+28,
+    "norm": 0.2528026004632314,
+    "skip and norm": 0.017913298060496647
+   }
+  },
+  "growth": {
+   "plain": 0.673449639413309,
+   "skip": 9946034.371653205,
+   "norm": 0.9111561483545376,
+   "skip and norm": 15.184544421229988
+  },
+  "size_ratio": {
+   "slopes": [
+    0.1,
+    0.3,
+    0.5,
+    0.7,
+    0.9,
+    1.0
+   ],
+   "smallest": [
+    0.9000000000987084,
+    0.7000000002925847,
+    0.5000000004825711,
+    0.30000000080261013,
+    0.10000000102109777,
+    1.0661070144212575e-09
+   ],
+   "largest": [
+    1.0999999998998344,
+    1.299999999669881,
+    1.4999999995179032,
+    1.699999999159023,
+    1.8999999989078693,
+    1.9999999988687207
+   ],
+   "control_smallest": 0.0,
+   "control_largest": 9992.431798362944
+  },
+  "gap_against_depth": {
+   "with_skip_smallest_at_30": 9.313225750339632e-10,
+   "without_skip_largest_at_30": 9.313225744863489e-10,
+   "rate_at_30": 9.313225746154785e-10,
+   "steep_no_skip_at_30": 147104.69344954423,
+   "steep_skip_at_30": 1.0000000020844922e-30
+  }
+ },
+ "hypotheses": {
+  "H1": {
+   "held": true,
+   "ratio": 0.2183755989596136
+  },
+  "H2": {
+   "held": true,
+   "plain": 0.673449639413309,
+   "skip": 9946034.371653205,
+   "norm": 0.9111561483545376,
+   "skip and norm": 15.184544421229988
+  },
+  "H3": {
+   "held": true,
+   "spread": 0.19257024670178816,
+   "moved": 1.6692308061456662,
+   "rms_norm_moved": 0.0
+  }
+ }
+}

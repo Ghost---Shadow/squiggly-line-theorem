@@ -1,0 +1,1232 @@
+{
+ "verdicts": [
+  {
+   "check": "T1",
+   "what": "reversed order gives the forward reading",
+   "passed": true,
+   "detail": "largest gap 6.9e-18"
+  },
+  {
+   "check": "T1 control",
+   "what": "same order does not",
+   "passed": true,
+   "detail": "largest gap 0.039"
+  },
+  {
+   "check": "T1 control",
+   "what": "ReLU read back without the switches disagrees by more than 1%",
+   "passed": true,
+   "detail": "median relative gap 7.00, share of nets above 1%: 1.00"
+  },
+  {
+   "check": "T2",
+   "what": "one sigmoid: derivative at most 1/4 and reaches it",
+   "passed": true,
+   "detail": "largest 0.250000000"
+  },
+  {
+   "check": "T2",
+   "what": "100 000 pairs: output gap over input gap at most 1/4",
+   "passed": true,
+   "detail": "largest 0.250000"
+  },
+  {
+   "check": "T2",
+   "what": "stacks of 1 to 10 sigmoids are at most (1/4)^n",
+   "passed": true,
+   "detail": "ten layers 3.90e-07 against 9.54e-07"
+  },
+  {
+   "check": "T2 control",
+   "what": "weight 8 breaks (1/4)^n at every depth",
+   "passed": false,
+   "detail": "ten layers 3.64e-12"
+  },
+  {
+   "check": "W1",
+   "what": "weight 2: slope at most (w/4)^n",
+   "passed": true,
+   "detail": "ten layers 6.45e-06 against 0.000977"
+  },
+  {
+   "check": "W1",
+   "what": "weight 4: slope at most (w/4)^n",
+   "passed": true,
+   "detail": "ten layers 2.24e-09 against 1"
+  },
+  {
+   "check": "W1",
+   "what": "weight 8: slope at most (w/4)^n",
+   "passed": true,
+   "detail": "ten layers 3.64e-12 against 1.02e+03"
+  },
+  {
+   "check": "T3",
+   "what": "orthogonal layers times gain stay below exp(-n(1-gain)), gains 0.5, 0.9, 0.99, 300 layers",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "T3",
+   "what": "plates at turns 0.1, 0.3, 1.0 stay below exp(-n(1-cos turn))",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "T3 control",
+   "what": "a shear with eigenvalues 0.9 goes above the bound",
+   "passed": true,
+   "detail": "largest size 3.89 where the bound is 0.407"
+  },
+  {
+   "check": "T3 control",
+   "what": "turn pi (cos < 0): light stays above exp(-2n)",
+   "passed": true,
+   "detail": "length after 20 plates 1.000, bound 4.2e-18"
+  },
+  {
+   "check": "T4",
+   "what": "length at least 2^n |first overlap|",
+   "passed": true,
+   "detail": "smallest ratio 1.000000000000"
+  },
+  {
+   "check": "T4 control",
+   "what": "without the bypass the length is below the bound from 10 plates on",
+   "passed": true,
+   "detail": "196 of 200 lights; largest ratio from 10 plates 9.77e-04"
+  },
+  {
+   "check": "T5",
+   "what": "output is the last axis",
+   "passed": true,
+   "detail": "largest distance 2.5e-16"
+  },
+  {
+   "check": "T5 control",
+   "what": "without amplifiers the length after 60 plates is below 0.5",
+   "passed": true,
+   "detail": "largest 4.37e-33"
+  },
+  {
+   "check": "T5 control",
+   "what": "last axis flipped (turn above a right angle): distance above 1",
+   "passed": true,
+   "detail": "smallest distance 2.000"
+  },
+  {
+   "check": "T6",
+   "what": "relu(x)^2 + relu(-x)^2 = x^2",
+   "passed": true,
+   "detail": "largest relative gap 0.0e+00"
+  },
+  {
+   "check": "T6 control",
+   "what": "a leaky fold (0.3) breaks the identity",
+   "passed": true,
+   "detail": "relative gap 0.090"
+  },
+  {
+   "check": "T6",
+   "what": "kept share of a symmetric signal is 0.5",
+   "passed": true,
+   "detail": "[0.5002, 0.5002, 0.5006, 0.4994]"
+  },
+  {
+   "check": "T6 control",
+   "what": "shifted signal keeps more than 0.55",
+   "passed": true,
+   "detail": "0.963"
+  },
+  {
+   "check": "T6",
+   "what": "variance 2/n gives unit gain 1",
+   "passed": true,
+   "detail": "[1.016, 1.009, 1.01, 0.976, 0.973]"
+  },
+  {
+   "check": "T6 control",
+   "what": "variance 1/n gives 0.5",
+   "passed": true,
+   "detail": "[0.497, 0.498, 0.496, 0.514, 0.513]"
+  },
+  {
+   "check": "T6 control",
+   "what": "one shared weight gives a gain near n, not 1",
+   "passed": true,
+   "detail": "[10.1, 30.6, 100.9, 304.5, 982.6]"
+  },
+  {
+   "check": "T7",
+   "what": "orthogonal layers times gain are at least 1 + n(gain-1)",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "T7 control",
+   "what": "tanh with weight gain 1.5 stays below 1 + n/2 from layer 10 on",
+   "passed": true,
+   "detail": "size at layer 100 0.605, bound 51"
+  },
+  {
+   "check": "T8",
+   "what": "100 000 plates never lengthen",
+   "passed": true,
+   "detail": "largest 0.997813"
+  },
+  {
+   "check": "T8 control",
+   "what": "axis of length 2 does",
+   "passed": true,
+   "detail": "largest 3.991; share of cases above 1: 0.63"
+  },
+  {
+   "check": "T9",
+   "what": "gap ratio within [leak, 1] for leaks 0.01, 0.1, 0.5, 1",
+   "passed": true,
+   "detail": "{0.01: (0.009999999981941432, 1.0), 0.1: (0.09999999999977159, 1.0), 0.5: (0.5, 1.0), 1.0: (1.0, 1.0)}"
+  },
+  {
+   "check": "T9 control",
+   "what": "leak 1.5 gives ratios above 1",
+   "passed": true,
+   "detail": "largest 1.50"
+  },
+  {
+   "check": "T9 control",
+   "what": "leak -0.2 gives falling pairs",
+   "passed": true,
+   "detail": "share falling 0.30"
+  },
+  {
+   "check": "T9 control",
+   "what": "leak 0 merges some pairs exactly",
+   "passed": true,
+   "detail": "share merged 0.250"
+  },
+  {
+   "check": "T10",
+   "what": "size 1 after division by the largest singular value",
+   "passed": true,
+   "detail": "largest gap 8.9e-16"
+  },
+  {
+   "check": "T10",
+   "what": "stretch of random vectors at most 1",
+   "passed": true,
+   "detail": "largest 1.000000"
+  },
+  {
+   "check": "T10 control",
+   "what": "dividing by the largest eigenvalue magnitude gives size above 1 in over 90%",
+   "passed": true,
+   "detail": "share 1.000, median size 1.74"
+  },
+  {
+   "check": "T10 control",
+   "what": "the zero matrix has size 0, not 1",
+   "passed": true,
+   "detail": "size 0.0"
+  },
+  {
+   "check": "T11",
+   "what": "gap at most discount^n times the first gap (plus 1e-12)",
+   "passed": true,
+   "detail": "largest excess 0.0e+00"
+  },
+  {
+   "check": "T11 control",
+   "what": "rows that add up to 1.3 break the bound",
+   "passed": true,
+   "detail": "largest excess 1.74e+11"
+  },
+  {
+   "check": "B1",
+   "what": "best-action sweep contracts by the discount, 200 processes, 50 sweeps",
+   "passed": true,
+   "detail": "200 of 200"
+  },
+  {
+   "check": "B1 control",
+   "what": "discount/2 is broken for tables differing by a constant",
+   "passed": true,
+   "detail": "200 of 200"
+  },
+  {
+   "check": "T12",
+   "what": "maximum of two functions is no steeper than the steeper",
+   "passed": true,
+   "detail": "largest 1.000000"
+  },
+  {
+   "check": "T12 control",
+   "what": "their sum is steeper in at least half the pairs",
+   "passed": true,
+   "detail": "share 0.992, largest 1.99"
+  },
+  {
+   "check": "S1",
+   "what": "zero-mean weights: kept share 0.5",
+   "passed": true,
+   "detail": "0.4974"
+  },
+  {
+   "check": "S1 control",
+   "what": "weights of mean 0.1: share above 0.6",
+   "passed": true,
+   "detail": "0.9611"
+  },
+  {
+   "check": "N1",
+   "what": "ReLU gain 0.8: forward slope log g - 5/(4n) within 0.005",
+   "passed": true,
+   "detail": "-0.2256 against -0.2256"
+  },
+  {
+   "check": "N1",
+   "what": "ReLU gain 0.8: backward slope log g within 0.008",
+   "passed": true,
+   "detail": "-0.2253 against -0.2231"
+  },
+  {
+   "check": "N1 control",
+   "what": "ReLU gain 0.8: log of 0.9 is rejected",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "N1",
+   "what": "ReLU gain 0.9: forward slope log g - 5/(4n) within 0.005",
+   "passed": true,
+   "detail": "-0.1104 against -0.1078"
+  },
+  {
+   "check": "N1",
+   "what": "ReLU gain 0.9: backward slope log g within 0.008",
+   "passed": true,
+   "detail": "-0.1050 against -0.1054"
+  },
+  {
+   "check": "N1 control",
+   "what": "ReLU gain 0.9: log of 1.0 is rejected",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "N1",
+   "what": "ReLU gain 1.0: forward slope log g - 5/(4n) within 0.005",
+   "passed": true,
+   "detail": "-0.0009 against -0.0024"
+  },
+  {
+   "check": "N1",
+   "what": "ReLU gain 1.0: backward slope log g within 0.008",
+   "passed": true,
+   "detail": "-0.0015 against +0.0000"
+  },
+  {
+   "check": "N1 control",
+   "what": "ReLU gain 1.0: log of 1.1 is rejected",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "N1",
+   "what": "ReLU gain 1.1: forward slope log g - 5/(4n) within 0.005",
+   "passed": true,
+   "detail": "+0.0922 against +0.0929"
+  },
+  {
+   "check": "N1",
+   "what": "ReLU gain 1.1: backward slope log g within 0.008",
+   "passed": true,
+   "detail": "+0.0936 against +0.0953"
+  },
+  {
+   "check": "N1 control",
+   "what": "ReLU gain 1.1: log of 1.2 is rejected",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "N1",
+   "what": "ReLU gain 1.3: forward slope log g - 5/(4n) within 0.005",
+   "passed": true,
+   "detail": "+0.2580 against +0.2599"
+  },
+  {
+   "check": "N1",
+   "what": "ReLU gain 1.3: backward slope log g within 0.008",
+   "passed": true,
+   "detail": "+0.2609 against +0.2624"
+  },
+  {
+   "check": "N1 control",
+   "what": "ReLU gain 1.3: log of 1.4 is rejected",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "N1",
+   "what": "ReLU gain 1.5: forward slope log g - 5/(4n) within 0.005",
+   "passed": true,
+   "detail": "+0.4029 against +0.4030"
+  },
+  {
+   "check": "N1",
+   "what": "ReLU gain 1.5: backward slope log g within 0.008",
+   "passed": true,
+   "detail": "+0.4042 against +0.4055"
+  },
+  {
+   "check": "N1 control",
+   "what": "ReLU gain 1.5: log of 1.6 is rejected",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "N2",
+   "what": "tanh gain 0.8: both slopes are log g within 0.01",
+   "passed": true,
+   "detail": "forward -0.2229, backward -0.2266, log g -0.2231"
+  },
+  {
+   "check": "N2",
+   "what": "tanh gain 0.9: both slopes are log g within 0.01",
+   "passed": true,
+   "detail": "forward -0.1052, backward -0.1092, log g -0.1054"
+  },
+  {
+   "check": "N3",
+   "what": "tanh gain 1.1: forward size at 100 is sqrt(q*) within 10%",
+   "passed": true,
+   "detail": "0.3035 against 0.3358"
+  },
+  {
+   "check": "N3",
+   "what": "tanh gain 1.1: backward slope log sqrt(chi)",
+   "passed": true,
+   "detail": "+0.0019 against +0.0051 (chi = 1.0102)"
+  },
+  {
+   "check": "N3",
+   "what": "tanh gain 1.3: forward size at 100 is sqrt(q*) within 10%",
+   "passed": false,
+   "detail": "0.4920 against 0.6395"
+  },
+  {
+   "check": "N3",
+   "what": "tanh gain 1.3: backward slope log sqrt(chi)",
+   "passed": true,
+   "detail": "+0.0306 against +0.0312 (chi = 1.0644)"
+  },
+  {
+   "check": "N3",
+   "what": "tanh gain 1.5: forward size at 100 is sqrt(q*) within 10%",
+   "passed": false,
+   "detail": "0.5935 against 0.8907"
+  },
+  {
+   "check": "N3",
+   "what": "tanh gain 1.5: backward slope log sqrt(chi)",
+   "passed": true,
+   "detail": "+0.0648 against +0.0652 (chi = 1.1393)"
+  },
+  {
+   "check": "N4",
+   "what": "tanh gain 1: log size against log layer has slope -0.5 within 0.12",
+   "passed": true,
+   "detail": "-0.517"
+  },
+  {
+   "check": "N4",
+   "what": "tanh gain 1: gradient at input over gradient at output matches the recursion within a factor 1.5",
+   "passed": true,
+   "detail": "measured 0.083, recursion 0.084"
+  },
+  {
+   "check": "D1",
+   "what": "width 64: mean squared size is 1 within 4 standard errors",
+   "passed": true,
+   "detail": "1.080 +- 0.248"
+  },
+  {
+   "check": "D2",
+   "what": "width 64: mean log size is -5L/(4n) within 25%",
+   "passed": true,
+   "detail": "-0.9916 against -0.9766"
+  },
+  {
+   "check": "D2 control",
+   "what": "width 64: 0 is more than 4 standard errors away",
+   "passed": true,
+   "detail": "19.9 standard errors"
+  },
+  {
+   "check": "D1",
+   "what": "width 128: mean squared size is 1 within 4 standard errors",
+   "passed": true,
+   "detail": "0.941 +- 0.114"
+  },
+  {
+   "check": "D2",
+   "what": "width 128: mean log size is -5L/(4n) within 25%",
+   "passed": true,
+   "detail": "-0.5205 against -0.4883"
+  },
+  {
+   "check": "D2 control",
+   "what": "width 128: 0 is more than 4 standard errors away",
+   "passed": true,
+   "detail": "14.9 standard errors"
+  },
+  {
+   "check": "D1",
+   "what": "width 256: mean squared size is 1 within 4 standard errors",
+   "passed": true,
+   "detail": "0.959 +- 0.062"
+  },
+  {
+   "check": "D2",
+   "what": "width 256: mean log size is -5L/(4n) within 25%",
+   "passed": true,
+   "detail": "-0.2562 against -0.2441"
+  },
+  {
+   "check": "D2 control",
+   "what": "width 256: 0 is more than 4 standard errors away",
+   "passed": true,
+   "detail": "10.7 standard errors"
+  },
+  {
+   "check": "D1",
+   "what": "width 512: mean squared size is 1 within 4 standard errors",
+   "passed": true,
+   "detail": "0.977 +- 0.034"
+  },
+  {
+   "check": "D2",
+   "what": "width 512: mean log size is -5L/(4n) within 25%",
+   "passed": true,
+   "detail": "-0.1155 against -0.1221"
+  },
+  {
+   "check": "D2 control",
+   "what": "width 512: 0 is more than 4 standard errors away",
+   "passed": true,
+   "detail": "7.1 standard errors"
+  },
+  {
+   "check": "R1",
+   "what": "relu: depth 100, gain 1 trains",
+   "passed": false,
+   "detail": "accuracy 0.225"
+  },
+  {
+   "check": "R2",
+   "what": "relu: depth 100, gain 0.5 does not train",
+   "passed": true,
+   "detail": "accuracy 0.140"
+  },
+  {
+   "check": "R2",
+   "what": "relu: depth 100, gain 2.0 does not train",
+   "passed": true,
+   "detail": "accuracy 0.110"
+  },
+  {
+   "check": "R1",
+   "what": "tanh: depth 100, gain 1 trains",
+   "passed": false,
+   "detail": "accuracy 0.682"
+  },
+  {
+   "check": "R2",
+   "what": "tanh: depth 100, gain 0.5 does not train",
+   "passed": true,
+   "detail": "accuracy 0.140"
+  },
+  {
+   "check": "R2",
+   "what": "tanh: depth 100, gain 2.0 does not train",
+   "passed": true,
+   "detail": "accuracy 0.143"
+  },
+  {
+   "check": "R3",
+   "what": "relu: depth 100, gain 0.9 does not train",
+   "passed": true,
+   "detail": "accuracy 0.140"
+  },
+  {
+   "check": "R3",
+   "what": "relu: depth 100, gain 1.1 does not train",
+   "passed": true,
+   "detail": "accuracy 0.110"
+  },
+  {
+   "check": "R3",
+   "what": "tanh: depth 100, gain 0.9 does not train",
+   "passed": true,
+   "detail": "accuracy 0.140"
+  },
+  {
+   "check": "R3",
+   "what": "tanh: depth 100, gain 1.1 trains",
+   "passed": false,
+   "detail": "accuracy 0.884"
+  },
+  {
+   "check": "R4",
+   "what": "relu: depth 5, gain 0.9 trains",
+   "passed": true,
+   "detail": "accuracy 1.000"
+  },
+  {
+   "check": "R4",
+   "what": "relu: depth 5, gain 1.0 trains",
+   "passed": true,
+   "detail": "accuracy 1.000"
+  },
+  {
+   "check": "R4",
+   "what": "relu: depth 5, gain 1.1 trains",
+   "passed": true,
+   "detail": "accuracy 1.000"
+  },
+  {
+   "check": "R4",
+   "what": "tanh: depth 5, gain 0.9 trains",
+   "passed": true,
+   "detail": "accuracy 1.000"
+  },
+  {
+   "check": "R4",
+   "what": "tanh: depth 5, gain 1.0 trains",
+   "passed": true,
+   "detail": "accuracy 1.000"
+  },
+  {
+   "check": "R4",
+   "what": "tanh: depth 5, gain 1.1 trains",
+   "passed": true,
+   "detail": "accuracy 1.000"
+  },
+  {
+   "check": "F1",
+   "what": "centred stack with w = 8 has slope (w/4)^n within 1%, so (1/4)^n is broken",
+   "passed": true,
+   "detail": "ten layers 1024.0 against 1024"
+  },
+  {
+   "check": "F1 control",
+   "what": "with w = 2 the slope stays at most (1/2)^n",
+   "passed": true,
+   "detail": "ten layers 9.77e-04"
+  },
+  {
+   "check": "F2",
+   "what": "tanh gain 1.2: output size at 100 is sqrt(q*)/g within 5%",
+   "passed": true,
+   "detail": "0.4166 against 0.4163"
+  },
+  {
+   "check": "F2 control",
+   "what": "tanh gain 1.2: sqrt(q*) is off by more than 10%",
+   "passed": true,
+   "detail": "0.4166 against 0.4995"
+  },
+  {
+   "check": "F2",
+   "what": "tanh gain 1.4: output size at 100 is sqrt(q*)/g within 5%",
+   "passed": true,
+   "detail": "0.5485 against 0.5488"
+  },
+  {
+   "check": "F2 control",
+   "what": "tanh gain 1.4: sqrt(q*) is off by more than 10%",
+   "passed": true,
+   "detail": "0.5485 against 0.7684"
+  },
+  {
+   "check": "F2",
+   "what": "tanh gain 2.0: output size at 100 is sqrt(q*)/g within 5%",
+   "passed": true,
+   "detail": "0.7284 against 0.7283"
+  },
+  {
+   "check": "F2 control",
+   "what": "tanh gain 2.0: sqrt(q*) is off by more than 10%",
+   "passed": true,
+   "detail": "0.7284 against 1.4565"
+  },
+  {
+   "check": "F3",
+   "what": "relu gain 0.9 at depth 100, 6000 steps, does not train",
+   "passed": true,
+   "detail": "accuracy 0.140 at rate 0.001"
+  },
+  {
+   "check": "F3",
+   "what": "relu gain 1.0 at depth 100, 6000 steps, trains",
+   "passed": false,
+   "detail": "accuracy 0.492 at rate 0.003"
+  },
+  {
+   "check": "F3",
+   "what": "relu gain 1.1 at depth 100, 6000 steps, does not train",
+   "passed": true,
+   "detail": "accuracy 0.110 at rate 0.001"
+  },
+  {
+   "check": "F3",
+   "what": "tanh gain 0.9 at depth 100, 6000 steps, does not train",
+   "passed": true,
+   "detail": "accuracy 0.140 at rate 0.001"
+  },
+  {
+   "check": "F3",
+   "what": "tanh gain 1.0 at depth 100, 6000 steps, trains",
+   "passed": true,
+   "detail": "accuracy 0.998 at rate 0.01"
+  },
+  {
+   "check": "F3",
+   "what": "tanh gain 1.1 at depth 100, 6000 steps, trains",
+   "passed": true,
+   "detail": "accuracy 1.000 at rate 0.001"
+  }
+ ],
+ "numbers": {
+  "T1": {
+   "gap": 6.938893903907228e-18,
+   "same_order": 0.038692565263650745,
+   "relu_without_median": 6.997192382371923,
+   "relu_with_max": 2.846473161206906e-14
+  },
+  "T2": {
+   "pairs_max": 0.2499997205827179,
+   "ten_layers": {
+    "1": 3.901295713149011e-07,
+    "2": 6.448599378927611e-06,
+    "4": 2.240994945168495e-09,
+    "8": 3.637978807091713e-12
+   },
+   "limit10": 9.5367431640625e-07
+  },
+  "T3": {
+   "gain09_n50": 0.005153775207320118,
+   "bound_n50": 0.006737946999085467,
+   "shear_max": 3.893527727523835,
+   "plate03_n100": 0.010366606082584658,
+   "plate03_bound": 0.011489162405877804
+  },
+  "T4": {
+   "min_ratio": 0.9999999999999839
+  },
+  "T5": {
+   "max_dist": 2.5222187350731675e-16,
+   "plain_max_60": 4.369373904082897e-33,
+   "flip_min": 1.9999999999999996
+  },
+  "T6": {
+   "shares": {
+    "normal": 0.5001932949038836,
+    "uniform": 0.500185179975143,
+    "coin +-1": 0.500607,
+    "Laplace": 0.4994493936999848,
+    "shifted x+1\n(control)": 0.9625245676815141
+   },
+   "he": [
+    1.0164887711408137,
+    1.0089964952428268,
+    1.0104832795472216,
+    0.9758060664494904,
+    0.9726490823731189
+   ],
+   "half": [
+    0.4973960810024148,
+    0.49827653325474147,
+    0.49550675389217413,
+    0.5138438413087025,
+    0.513379929423479
+   ],
+   "shared": [
+    10.064518872044923,
+    30.619662711151538,
+    100.93708182730253,
+    304.48453390137723,
+    982.6288993231833
+   ]
+  },
+  "T7": {
+   "sizes100": {
+    "1.01": 2.7048138294215307,
+    "1.1": 13780.612339822379,
+    "1.5": 4.065611775352148e+17
+   },
+   "tanh100": 0.6054205148770114
+  },
+  "T8": {
+   "max": 0.9978133766725693,
+   "long_axis_max": 3.9912535066902772,
+   "long_axis_share": 0.63332
+  },
+  "T9": {
+   "share_falling": 0.300535,
+   "share_merged": 0.249775
+  },
+  "T10": {
+   "eig_share": 1.0,
+   "eig_median": 1.7353316369456668,
+   "stretch_max": 0.9999999999823239
+  },
+  "T11": {
+   "excess": 0.0,
+   "bad_excess": 174491932161.10825,
+   "best_held": 200,
+   "half_broken": 200
+  },
+  "T12": {
+   "max_ratio": 0.9999999981712892,
+   "sum_share": 0.992
+  },
+  "S1": {
+   "zero_mean": 0.49737753393881934,
+   "mean01": 0.961135175480212
+  },
+  "networks": [
+   [
+    "relu",
+    0.8,
+    -0.2256216991319662,
+    -0.22527847308041363,
+    1.6529785305294781e-10,
+    1.803112893198386e-10
+   ],
+   [
+    "relu",
+    0.9,
+    -0.11038012943858637,
+    -0.10496647335792514,
+    1.8788748892429807e-05,
+    2.3789948873628605e-05
+   ],
+   [
+    "relu",
+    1.0,
+    -0.0008551950791712023,
+    -0.0015048379970897035,
+    0.8692336762652912,
+    0.7790972957942163
+   ],
+   [
+    "relu",
+    1.1,
+    0.09216839248035053,
+    0.09356776822778237,
+    9910.138251400265,
+    12144.27943592922
+   ],
+   [
+    "relu",
+    1.3,
+    0.25802847969510606,
+    0.2608543327379624,
+    190476988799.99915,
+    229014048340.41193
+   ],
+   [
+    "relu",
+    1.5,
+    0.4029218356689144,
+    0.40422499464930334,
+    3.455043961509622e+17,
+    3.859296951884708e+17
+   ],
+   [
+    "tanh",
+    0.8,
+    -0.22287133219863062,
+    -0.22656286567111977,
+    9.939123671741665e-11,
+    9.357761631941249e-11
+   ],
+   [
+    "tanh",
+    0.9,
+    -0.10520663023765027,
+    -0.10918244835649668,
+    9.025534913470064e-06,
+    9.126193002514663e-06
+   ],
+   [
+    "tanh",
+    1.0,
+    -0.00854386210647284,
+    -0.020587274976566254,
+    0.06987246327162996,
+    0.08270036818221618
+   ],
+   [
+    "tanh",
+    1.1,
+    -5.1233814995971225e-05,
+    0.0018968882553139666,
+    0.3035026427279344,
+    0.6905967039589511
+   ],
+   [
+    "tanh",
+    1.3,
+    4.081905217864718e-05,
+    0.030593985550698064,
+    0.49201054188811777,
+    13.745075466713924
+   ],
+   [
+    "tanh",
+    1.5,
+    -3.525541978648037e-07,
+    0.06478546592615105,
+    0.5934921942278691,
+    500.60720204371626
+   ]
+  ],
+  "N": {
+   "loglog": -0.5168572307474206,
+   "ratio": 0.08270036818221618,
+   "ratio_theory": 0.0844645082467468,
+   "tanh_theory": {
+    "1.1": [
+     0.11274988586549298,
+     1.0101893643027888
+    ],
+    "1.3": [
+     0.4089832256513588,
+     1.0643691710288643
+    ],
+    "1.5": [
+     0.7933540426067767,
+     1.1393232249854877
+    ]
+   }
+  },
+  "drift_64": {
+   "mean_sq": 1.0802641528795156,
+   "se_sq": 0.24771462488844387,
+   "mean_log": -0.9915515539680949,
+   "pred": -0.9765625,
+   "median_size": 0.3673528980397688
+  },
+  "drift_128": {
+   "mean_sq": 0.941228665183504,
+   "se_sq": 0.11400176741339621,
+   "mean_log": -0.5204746887688634,
+   "pred": -0.48828125,
+   "median_size": 0.6119466405853579
+  },
+  "drift_256": {
+   "mean_sq": 0.9592998062018975,
+   "se_sq": 0.062228873751838366,
+   "mean_log": -0.25618146359193344,
+   "pred": -0.244140625,
+   "median_size": 0.7846268480198293
+  },
+  "drift_512": {
+   "mean_sq": 0.9774227555185158,
+   "se_sq": 0.033506231536997076,
+   "mean_log": -0.11551396967989483,
+   "pred": -0.1220703125,
+   "median_size": 0.907789841879795
+  },
+  "training": {
+   "relu_5_0.5": [
+    1.0,
+    0.1,
+    true,
+    0.002592946145789928
+   ],
+   "relu_5_0.9": [
+    1.0,
+    0.03,
+    true,
+    0.016573111494367184
+   ],
+   "relu_5_1.0": [
+    1.0,
+    0.03,
+    true,
+    0.01346808490603494
+   ],
+   "relu_5_1.1": [
+    1.0,
+    0.03,
+    true,
+    0.011162658470284297
+   ],
+   "relu_5_2.0": [
+    1.0,
+    0.01,
+    true,
+    0.04762161942745815
+   ],
+   "relu_20_0.5": [
+    0.13950000703334808,
+    0.0003,
+    false,
+    2.2991266102882824
+   ],
+   "relu_20_0.9": [
+    1.0,
+    0.03,
+    true,
+    0.00035157868736922357
+   ],
+   "relu_20_1.0": [
+    1.0,
+    0.01,
+    true,
+    0.002010850234260445
+   ],
+   "relu_20_1.1": [
+    1.0,
+    0.003,
+    true,
+    0.029066092379782547
+   ],
+   "relu_20_2.0": [
+    0.10950000584125519,
+    0.0003,
+    false,
+    NaN
+   ],
+   "relu_50_0.5": [
+    0.13950000703334808,
+    0.0003,
+    false,
+    2.298700290264996
+   ],
+   "relu_50_0.9": [
+    0.22700001299381256,
+    0.01,
+    false,
+    1.9351772270984298
+   ],
+   "relu_50_1.0": [
+    0.6635000109672546,
+    0.01,
+    false,
+    0.8204613613628369
+   ],
+   "relu_50_1.1": [
+    0.2710000276565552,
+    0.001,
+    false,
+    1.905114601685913
+   ],
+   "relu_50_2.0": [
+    0.10950000584125519,
+    0.0003,
+    false,
+    NaN
+   ],
+   "relu_100_0.5": [
+    0.13950000703334808,
+    0.0003,
+    false,
+    2.299018612812939
+   ],
+   "relu_100_0.9": [
+    0.13950000703334808,
+    0.0003,
+    false,
+    2.2979697076425163
+   ],
+   "relu_100_1.0": [
+    0.22500000894069672,
+    0.01,
+    false,
+    2.107077008534283
+   ],
+   "relu_100_1.1": [
+    0.10950000584125519,
+    0.0003,
+    false,
+    NaN
+   ],
+   "relu_100_2.0": [
+    0.10950000584125519,
+    0.0003,
+    false,
+    NaN
+   ],
+   "tanh_5_0.5": [
+    1.0,
+    0.3,
+    true,
+    0.0033244941723795346
+   ],
+   "tanh_5_0.9": [
+    1.0,
+    0.1,
+    true,
+    0.010906514726118902
+   ],
+   "tanh_5_1.0": [
+    1.0,
+    0.1,
+    true,
+    0.009504906396357947
+   ],
+   "tanh_5_1.1": [
+    1.0,
+    0.1,
+    true,
+    0.008640536440982099
+   ],
+   "tanh_5_2.0": [
+    1.0,
+    0.03,
+    true,
+    0.05655487187551689
+   ],
+   "tanh_20_0.5": [
+    0.13950000703334808,
+    0.0003,
+    false,
+    2.2973210458648836
+   ],
+   "tanh_20_0.9": [
+    1.0,
+    0.1,
+    true,
+    0.0019900148595959253
+   ],
+   "tanh_20_1.0": [
+    1.0,
+    0.03,
+    true,
+    0.007792837877640582
+   ],
+   "tanh_20_1.1": [
+    1.0,
+    0.01,
+    true,
+    0.051719570515565465
+   ],
+   "tanh_20_2.0": [
+    1.0,
+    0.01,
+    true,
+    0.029099126399196155
+   ],
+   "tanh_50_0.5": [
+    0.13950000703334808,
+    0.0003,
+    false,
+    2.2970255547335174
+   ],
+   "tanh_50_0.9": [
+    0.5580000281333923,
+    0.03,
+    false,
+    1.1595305795160062
+   ],
+   "tanh_50_1.0": [
+    0.9980000257492065,
+    0.03,
+    true,
+    0.020967282957501995
+   ],
+   "tanh_50_1.1": [
+    1.0,
+    0.01,
+    true,
+    0.01248894877828859
+   ],
+   "tanh_50_2.0": [
+    0.22100001573562622,
+    0.003,
+    false,
+    2.1444212465850905
+   ],
+   "tanh_100_0.5": [
+    0.13950000703334808,
+    0.0003,
+    false,
+    2.2964146824015383
+   ],
+   "tanh_100_0.9": [
+    0.13950000703334808,
+    0.001,
+    false,
+    2.2767480713336234
+   ],
+   "tanh_100_1.0": [
+    0.6815000176429749,
+    0.01,
+    false,
+    0.9545977982124231
+   ],
+   "tanh_100_1.1": [
+    0.8840000629425049,
+    0.003,
+    false,
+    0.4063028826254513
+   ],
+   "tanh_100_2.0": [
+    0.14250001311302185,
+    0.1,
+    false,
+    2.278026282298805
+   ]
+  },
+  "F1": {
+   "w8_ten": 1023.9980911361636
+  },
+  "F2": {
+   "1.2": [
+    0.41659219835140343,
+    0.4162606690640961,
+    0.4995128028769153
+   ],
+   "1.4": [
+    0.5484939970541016,
+    0.5488496185654673,
+    0.7683894659916543
+   ],
+   "2.0": [
+    0.72838469046128,
+    0.7282639576829987,
+    1.4565279153659973
+   ]
+  },
+  "F3": {
+   "relu_0.9": [
+    0.13950000703334808,
+    0.001
+   ],
+   "relu_1.0": [
+    0.49150002002716064,
+    0.003
+   ],
+   "relu_1.1": [
+    0.10950000584125519,
+    0.001
+   ],
+   "tanh_0.9": [
+    0.13950000703334808,
+    0.001
+   ],
+   "tanh_1.0": [
+    0.9975000619888306,
+    0.01
+   ],
+   "tanh_1.1": [
+    1.0,
+    0.001
+   ]
+  }
+ }
+}

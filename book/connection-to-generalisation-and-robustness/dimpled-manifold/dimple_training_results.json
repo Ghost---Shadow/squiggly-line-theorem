@@ -7,7 +7,16 @@
   "network_start": 0,
   "training_points": 10,
   "new_real_points": 11,
-  "training_noise": 12
+  "training_noise": 12,
+  "h1_heights": 20,
+  "h6_points": 21,
+  "g_circle": 22,
+  "g2_2": 23,
+  "g2_10": 24,
+  "g3_noise": 25,
+  "g4_points": 26,
+  "g6_points": 27,
+  "g6_network_start": 0
  },
  "device": "CPU",
  "torch_version": "2.6.0+cu124",
@@ -457,5 +466,108 @@
   "ratio": 0.02460345171414263,
   "threshold": 0.5
  },
- "run_seconds": 38.1
+ "run_seconds": 908.2,
+ "H1": {
+  "held": false,
+  "detail": "data off the sheet: first gradient 0.05662, K after 200 steps 8.944, gap from the decay formula 5.4%",
+  "first_gradient": 0.05662101933775256,
+  "slope_after": 8.943728491568798,
+  "gap_from_formula": 0.053988693588180814
+ },
+ "H2": {
+  "held": true,
+  "detail": "best K with +noise only 7.0000",
+  "best_slope": 7.0
+ },
+ "H3": {
+  "held": true,
+  "detail": "slope in K at 0+: worst step 0.070000 (miss 0.7), 2.5e-09 (miss 0); noise 0",
+  "worst_step": 0.07000000251666805,
+  "worst_step_perfect_fit": 2.500000002919336e-09,
+  "noise": 0.0
+ },
+ "H4": {
+  "held": true,
+  "detail": "inner_across on the decay formula within 3.1e-15; the two-layer formula is off by 86.5%",
+  "across_gap": 3.1086244689504383e-15,
+  "formula_off_by": 0.8653419570739862
+ },
+ "H5": {
+  "held": true,
+  "detail": "|K| after 10 steps 576.7; step 0.0012 against 0.07",
+  "slope_after": 576.650390625
+ },
+ "H6": {
+  "held": true,
+  "detail": "largest relative rise as K rises -0.12; at K = 200 largest gap from error/K 1.48% (46 points)",
+  "largest_rise": -0.11720492183406783,
+  "gap_at_200": 0.014789804100123094
+ },
+ "H7": {
+  "held": true,
+  "detail": "best K -1e-16; best slope along 1.5499, formula 1.5499, without noise 2",
+  "best_slope_across": -1.0467283057891839e-16,
+  "best_slope_along": 1.5498645118995058,
+  "formula": 1.549864511899506
+ },
+ "H8": {
+  "held": true,
+  "detail": "rate x decay 0.01: 0.50% off; 0.5: 27.9% off",
+  "gap_at_0.01": 0.005008375265779352,
+  "gap_at_0.5": 0.2786524795555183
+ },
+ "G1": {
+  "held": true,
+  "detail": "no decay: K moves 0; decay: relative gap 1.3e-15",
+  "move": 0.0,
+  "decay_gap": 1.3322676295501878e-15
+ },
+ "G2": {
+  "held": true,
+  "detail": "radial noise: largest gap 4.4e-16",
+  "largest_gap": 4.440892098500626e-16
+ },
+ "G3": {
+  "held": true,
+  "detail": "best K on the circle 0.2427 (1/(2R) = 0.25); on a straight sheet -0.0088",
+  "best_slope_circle": 0.2426555750358832,
+  "best_slope_line": -0.008842867146589696,
+  "draws": 4000000
+ },
+ "G4": {
+  "held": false,
+  "detail": "constant profile: largest gap 8.9e-06; sin 3 angle: 15% of points exceed by more than 0.1, median excess 0.051",
+  "constant_gap": 8.906145936515841e-06,
+  "share_exceeding": 0.15,
+  "median_excess": 0.050993359446544595,
+  "largest_excess": 0.12104841396791399
+ },
+ "G5": {
+  "held": true,
+  "detail": "inner_across moves 0; gap from the formula 0",
+  "move": 0.0,
+  "gap": 0.0,
+  "outer_growth": 2.8284271247461894
+ },
+ "G6": {
+  "held": true,
+  "detail": "columns off the plane move 0.0; median radial slope 0.015 -> 0.599 (39.2 times)",
+  "off_plane_move": 0.0,
+  "radial_before": 0.01528502746932544,
+  "radial_after": 0.5991443959871656,
+  "train_loss": 3.1265657998960154e-07
+ },
+ "G7": {
+  "held": true,
+  "detail": "t <= 0.49: largest gap 1.1e-16; at t = 1 short by 0.184",
+  "gap_within_bend": 1.1102230246251565e-16,
+  "short_at_1": 0.1835034190700222,
+  "distance_at_1": 0.8164965809299778
+ },
+ "G8": {
+  "held": true,
+  "detail": "moved 3.0, height -1.0 (offset -3), foot is the opposite point",
+  "moved": 3.0,
+  "height": -1.0
+ }
 }

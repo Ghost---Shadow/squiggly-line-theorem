@@ -57,6 +57,66 @@
     "C9: rate 2.1 judged against 'does not grow'": {
       "conclusion_fails": true,
       "detail": "size at step 60 is 304"
+    },
+    "M0 at 1.01 times the edge": {
+      "conclusion_fails": true,
+      "detail": "size off 1 by at least 6.24",
+      "smallest_gap": 6.244646118252347
+    },
+    "M1 at 0.9 times the edge": {
+      "conclusion_fails": true,
+      "detail": "largest size after 200 steps 0.377, start 1: it does not grow",
+      "largest_end_size": 0.37675624138844077
+    },
+    "M2 with the line at rate 2": {
+      "conclusion_fails": true,
+      "detail": "4852 points on the wrong side",
+      "wrong_points": 4852
+    },
+    "M3 with the form now^2 + beta x before^2": {
+      "conclusion_fails": true,
+      "detail": "largest miss 129",
+      "largest_gap": 128.77892966328938
+    },
+    "Q1 away from a fit (miss 0.5)": {
+      "conclusion_fails": true,
+      "detail": "largest difference 0.5",
+      "largest_gap": 0.4999999999620801
+    },
+    "Q2 on the product model": {
+      "conclusion_fails": true,
+      "detail": "sharpness from 0.77 to 23.9",
+      "lowest": 0.7697352819989571,
+      "highest": 23.860215629259415
+    },
+    "Q3 with the line at 2.5 / lr": {
+      "conclusion_fails": true,
+      "detail": "8 fits on the wrong side",
+      "wrong_fits": 8
+    },
+    "Q5: convergence claimed above 4.2": {
+      "conclusion_fails": true,
+      "detail": "200 of 200 diverged"
+    },
+    "Q6 with 2 x lr x label = 1.5": {
+      "conclusion_fails": true,
+      "detail": "largest excess 0.395",
+      "largest_excess": 0.39531206249575845
+    },
+    "Q7 at lr x label = 0.9 (one weight, not two)": {
+      "conclusion_fails": true,
+      "detail": "off sqrt(label) by 4.44e-16",
+      "gap": 4.440892098500626e-16
+    },
+    "Q8 with lr x c": {
+      "conclusion_fails": true,
+      "detail": "smallest relative gap 0.0198",
+      "smallest_gap": 0.01978076033956179
+    },
+    "S1 at a point that is not a fit": {
+      "conclusion_fails": true,
+      "detail": "part 1 misses by at least 0.375",
+      "smallest_miss": 0.375
     }
   },
   "C2": {
@@ -1393,5 +1453,201 @@
     "start_loss": 0.5462278454512852,
     "end_loss": 0.0004618797586643126
   },
-  "run_seconds": 555.8
+  "M0": {
+    "passed": true,
+    "detail": "size of now off 1 by at most 7.82e-14 over 100 steps",
+    "largest_gap": 7.815970093361102e-14
+  },
+  "M1": {
+    "passed": true,
+    "detail": "largest relative gap of now / before against the factor 5.55e-16; factors from -3.7134 to -1.0020",
+    "largest_relative_gap": 5.551115123125783e-16,
+    "smallest_factor": -3.713397806659855,
+    "largest_factor": -1.0019999999999998,
+    "runs": 16
+  },
+  "M2": {
+    "held": true,
+    "parts": {
+      "a (under the line: factor below 1)": {
+        "held": true,
+        "detail": "14751 points, largest factor 0.995346"
+      },
+      "b (over the line: factor above 1)": {
+        "held": true,
+        "detail": "6050 points, smallest factor 1.020000"
+      },
+      "c (swinging: factor sqrt(beta))": {
+        "held": true,
+        "detail": "13157 points, largest gap 1.08e-03"
+      },
+      "d (real roots inside -1 and 1)": {
+        "held": true,
+        "detail": "1566 points, largest size 0.980000"
+      }
+    },
+    "points_under": 14751,
+    "points_over": 6050,
+    "points_swinging": 13157,
+    "largest_factor_under": 0.9953463981889641,
+    "smallest_factor_over": 1.02,
+    "swing_gap": 0.0010842550614150737,
+    "largest_real_root_under": 0.98,
+    "points_real_under": 1566
+  },
+  "M3": {
+    "passed": true,
+    "detail": "largest scaled gap 1.35e-16 (step), 3.92e-16 (square form)",
+    "largest_scaled_gap": 1.350849098759971e-16,
+    "square_form_gap": 3.920693774134617e-16
+  },
+  "Q1": {
+    "held": true,
+    "parts": {
+      "sharpness equals strength at a fit": {
+        "held": true,
+        "detail": "largest relative gap 2.22e-16"
+      }
+    },
+    "largest_relative_gap": 2.220446049250313e-16,
+    "fits": 1000
+  },
+  "Q2": {
+    "held": true,
+    "parts": {
+      "linear sharpness does not change": {
+        "held": true,
+        "detail": "largest relative change 0.00e+00"
+      }
+    },
+    "largest_relative_change": 0.0
+  },
+  "Q3": {
+    "held": false,
+    "parts": {
+      "under the edge the fit holds": {
+        "held": true,
+        "detail": "largest change 1.33e-06"
+      },
+      "over the edge it does not": {
+        "held": false,
+        "detail": "smallest change nan"
+      }
+    },
+    "largest_change_under": 1.3333326300823956e-06,
+    "smallest_change_over": NaN,
+    "largest_end_over": NaN,
+    "fits": 100
+  },
+  "Q4": {
+    "held": true,
+    "parts": {
+      "a small miss flips and grows": {
+        "held": true,
+        "detail": "largest gap 4.02e-08, ratios from -5.000 to -1.020"
+      }
+    },
+    "largest_gap": 4.02201827398585e-08,
+    "lowest_ratio": -5.000000040079051,
+    "highest_ratio": -1.0200000400657285
+  },
+  "Q5": {
+    "held": true,
+    "parts": {
+      "between 2 and 4 converge under the edge": {
+        "held": true,
+        "detail": "largest end miss 7.40e-14, largest end lr x strength 1.9482"
+      },
+      "above 4.2 diverge": {
+        "held": true,
+        "detail": "200 of 200 passed 1e6"
+      }
+    },
+    "largest_end_miss_low": 7.401787047949978e-14,
+    "largest_end_rate_low": 1.9481958257930836,
+    "diverged_high": 200
+  },
+  "Q6": {
+    "held": true,
+    "parts": {
+      "never falls": {
+        "held": true,
+        "detail": "smallest one-step change -7.11e-15"
+      },
+      "never passes 2 x label": {
+        "held": true,
+        "detail": "largest excess 3.55e-15"
+      },
+      "ends on 2 x label": {
+        "held": true,
+        "detail": "largest end gap 2.31e-14"
+      }
+    },
+    "smallest_change": -7.105427357601002e-15,
+    "largest_excess": 3.552713678800501e-15,
+    "largest_end_gap": 2.3092638912203256e-14,
+    "runs": 20
+  },
+  "Q7": {
+    "held": true,
+    "parts": {
+      "a (the step swaps a and b)": {
+        "held": true,
+        "detail": "largest relative gap 3.33e-15"
+      },
+      "b (the run ends on them)": {
+        "held": true,
+        "detail": "largest gap 4.88e-15 over 40 runs"
+      }
+    },
+    "formula_gap": 3.3306690738754696e-15,
+    "run_gap": 4.884981308350689e-15
+  },
+  "Q8": {
+    "held": true,
+    "parts": {
+      "same path at lr x c^2": {
+        "held": true,
+        "detail": "largest relative gap 1.22e-15"
+      }
+    },
+    "largest_relative_gap": 1.2199943722452547e-15
+  },
+  "run_seconds": 3034.9,
+  "S1": {
+    "held": true,
+    "parts": {
+      "curve": {
+        "held": true,
+        "detail": "largest gap over sharpness 7.07e-05"
+      },
+      "part 1": {
+        "held": true,
+        "detail": "largest gap 9.99e-16"
+      },
+      "part 2": {
+        "held": true,
+        "detail": "largest excess 1.11e-16"
+      },
+      "part 3": {
+        "held": true,
+        "detail": "largest gap 0.00e+00"
+      }
+    },
+    "curve_gap": 7.071192587626562e-05,
+    "identity_gap": 9.992007221626409e-16,
+    "excess": 1.1102230246251565e-16,
+    "equality_gap": 0.0
+  },
+  "S2": {
+    "held": true,
+    "parts": {
+      "largest eigenvalue is outer^2 + inner^2": {
+        "held": true,
+        "detail": "largest relative gap 1.92e-12"
+      }
+    },
+    "largest_relative_gap": 1.922906278650771e-12,
+    "fits": 1000
+  }
 }

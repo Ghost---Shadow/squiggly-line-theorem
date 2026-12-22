@@ -23,6 +23,7 @@ Definitions and theorems:
 * `GET_RIDGE_FIT`          the fit that weight decay rests at;
 * `TAKE_DECAY_STEP`        one step of gradient descent with weight decay;
 * `early_stopping_leaves_at_most_what_weight_decay_leaves`  early stopping cuts at least as hard;
+* `early_stopping_and_its_matching_weight_decay_differ_by_at_most_a_half`  and by at most a half;
 * `matching_penalty_gives_the_same_share`         the matching penalty;
 * `weight_decay_leaves_a_share_of_the_residual`      what weight decay leaves;
 * `weight_decay_fit_is_a_resting_point`       the resting point;
@@ -59,6 +60,39 @@ theorem early_stopping_leaves_at_most_what_weight_decay_leaves
     _ ≤ 1 / (1 + step_count * rate) :=
         one_div_le_one_div_of_le (by linarith)
           (by linarith [Real.add_one_le_exp ((step_count : ℝ) * rate)])
+
+/-- **Early stopping and its matching weight decay differ by at most a half.**
+The share of the error that weight decay leaves, `1 / (1 + step_count * rate)`,
+is above the share that early stopping leaves, `(1 - rate) ^ step_count`, by at
+most `1 / 2`. In plain English: if `step_count * rate` is at least one, the first
+share is itself at most a half. If it is under one, the second share is at least
+`1 - step_count * rate` (Bernoulli), and the gap is at most
+`(step_count * rate)² / (1 + step_count * rate)`, under a half. One step at rate
+one reaches the half. -/
+theorem early_stopping_and_its_matching_weight_decay_differ_by_at_most_a_half
+    {rate : ℝ}
+    (rate_nonneg : 0 ≤ rate)
+    (rate_le_one : rate ≤ 1)
+    (step_count : ℕ) :
+    let stopped_share := (1 - rate) ^ step_count
+    let ridge_share   := 1 / (1 + step_count * rate)
+    ridge_share - stopped_share ≤ 1 / 2 := by
+  intro stopped_share ridge_share
+  have exponent_nonneg : 0 ≤ (step_count : ℝ) * rate :=
+    mul_nonneg (Nat.cast_nonneg step_count) rate_nonneg
+  have stopped_share_nonneg : 0 ≤ stopped_share :=
+    pow_nonneg (by linarith) step_count
+  have bernoulli : 1 - step_count * rate ≤ stopped_share :=
+    learning_cannot_be_hurried rate_le_one step_count
+  have denominator_pos : 0 < 1 + (step_count : ℝ) * rate := by linarith
+  have ridge_share_times :
+      ridge_share * (1 + step_count * rate) = 1 := by
+    simp only [ridge_share]
+    field_simp
+  by_cases many_steps : 1 ≤ (step_count : ℝ) * rate
+  · nlinarith
+  · push Not at many_steps
+    nlinarith [mul_nonneg exponent_nonneg exponent_nonneg]
 
 /-- **The matching penalty.** Weight decay with
 `decay_strength = 1 / (learning_rate * step_count)` leaves the share

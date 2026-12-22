@@ -1,0 +1,572 @@
+{
+ "C1": {
+  "residual": 2.6645352591003757e-15,
+  "formula": 2.525757381022231e-15,
+  "ridge": 1.3114509478384662e-15,
+  "control": 0.27098177193403516
+ },
+ "C2": {
+  "moves": {
+   "residual along one direction": 9.739201700399851e-17,
+   "control: two directions": 0.4688734093388096
+  },
+  "ends": {
+   "residual along one direction": 4.1955928891754187e-16,
+   "control: two directions": 0.9573006815133102
+  }
+ },
+ "C3": {
+  "residual along one direction": {
+   "at_fit": 2.61418626242731e-15,
+   "lowest": 2.61418626242731e-15
+  },
+  "control: two directions": {
+   "at_fit": 12.76950236502732,
+   "lowest": 1.2962860884582197
+  }
+ },
+ "C4": {
+  "worst": 3.3306690738754696e-16,
+  "control": 0.45485863441193114
+ },
+ "C5": {
+  "worst": 1.3322676295501878e-15,
+  "control": 4.010712539685892
+ },
+ "C6": {
+  "margin": 0.0,
+  "control": 0.5797462686567163
+ },
+ "C7": {
+  "max": 0.5,
+  "min": 0.0,
+  "two_steps": 0.3480762108345534,
+  "from_50_min": 0.19110632549598494,
+  "from_50_max": 0.20876931043757252,
+  "rate_le_0.1": 0.214400921833778,
+  "rate_le_0.1_step": 23,
+  "limit": 0.2036321887908846,
+  "control": 1.2448275862068965
+ },
+ "C8": {
+  "comparisons": 2080,
+  "worst": 2.0792964789198565e-15,
+  "control": 0.1715727803892183
+ },
+ "C9": {
+  "z": 0.7112865301462534,
+  "control_z": 263.40874186483114
+ },
+ "C10": {
+  "clean": {
+   "step": 40,
+   "share": 0.7999999999999998,
+   "error": 0.03222422519478146,
+   "se": 0.00031523891607416153
+  },
+  "control": {
+   "step": 19,
+   "share": 0.5344254330970454,
+   "error": 0.012175840474738575,
+   "se": 0.00012157908242421166
+  }
+ },
+ "C11": {
+  "clean": 0,
+  "control: noise mean 0.3": 15
+ },
+ "C12": {
+  "clean": {
+   "residual_at_20": 0.039937111364434806,
+   "se": 0.00024086962188266345,
+   "best_step": 40
+  },
+  "control": {
+   "residual_at_20": 0.10585733595907416,
+   "se": 0.00040524893436137476,
+   "best_step": 19
+  }
+ },
+ "C13": {
+  "max": 1.8368639071995654,
+  "control": 25.545043295493304
+ },
+ "C14": {
+  "excess": -0.011034997040738233,
+  "control": 2.6560017207231956,
+  "best_step": 15,
+  "best_total": 0.19984941716368299,
+  "bound_at_best": 0.2032534354946778
+ },
+ "C15": {
+  "violations": 0,
+  "control_violations": 27,
+  "median_eps": 0.11988392044435588,
+  "median_best": 0.011522130788599833,
+  "median_excess_over_best": 0.002245117003962952
+ },
+ "C16": {
+  "floor": 10.934848783655386,
+  "excess": 3.1051967857149184e-16,
+  "control": 0.6331291829992407
+ },
+ "network": {
+  "steps": [
+   10,
+   20,
+   40,
+   79,
+   159,
+   317,
+   632,
+   1261,
+   2516,
+   5022,
+   10022,
+   20000
+  ],
+  "stop_test": [
+   0.0994262625200298,
+   0.08588641832544829,
+   0.06617309336885768,
+   0.043455867845227605,
+   0.02785538938076707,
+   0.024399760561400564,
+   0.0236248072839973,
+   0.022225359926596695,
+   0.02137092239373372,
+   0.021629754078146966,
+   0.022461881809987594,
+   0.02516298956287985
+  ],
+  "decay_test": [
+   0.10232519563000611,
+   0.08679610863327053,
+   0.06813572278178527,
+   0.04971426810548115,
+   0.036225912414673704,
+   0.02910314932388459,
+   0.02544533679486695,
+   0.0222912428389392,
+   0.022867175843261613,
+   0.021493371499329682,
+   0.02258519160854868,
+   0.027919344229858287
+  ],
+  "rms": [
+   [
+    0.06151065254624571,
+    0.03494365986462839,
+    0.029156664154647693,
+    0.04062553640096025,
+    0.05401629799040131,
+    0.04133623446395921,
+    0.02474289851997561,
+    0.017843868326809374,
+    0.014958323933215797,
+    0.01133925145277873,
+    0.01560152133490191,
+    0.053119264210554504
+   ],
+   [
+    2.093091745323212,
+    0.22212834946765503,
+    0.18507149884029947,
+    0.1987076559394725,
+    0.22282917071705377,
+    0.20075287500580152,
+    0.15219249018041478,
+    0.1033980138851627,
+    0.07204948077449133,
+    0.06965552722546206,
+    0.06952679025555798,
+    0.07078436771611779
+   ],
+   [
+    0.1448728453893355,
+    0.1577223709489916,
+    0.1359909233991895,
+    0.08328482676935461,
+    0.034250248608531444,
+    0.04023311460249324,
+    0.05739554503325272,
+    0.06402364630359814,
+    0.09957207596078614,
+    0.11581575747151024,
+    0.27085239999079785,
+    0.2640850659669644
+   ]
+  ],
+  "train_stop": [
+   0.1816243939988146,
+   0.16022253239754408,
+   0.13171443243189995,
+   0.10571697300718211,
+   0.09450382925323116,
+   0.09302355483014113,
+   0.0921429669186706,
+   0.09109430847227144,
+   0.08951496214459331,
+   0.08794657933870734,
+   0.08732365815313349,
+   0.08562393918553343
+  ],
+  "train_decay": [
+   0.18660843419327242,
+   0.16454746363797593,
+   0.13896836678831265,
+   0.11607787689223048,
+   0.1016981135922087,
+   0.09563089801763891,
+   0.09318677181305143,
+   0.09173239897409122,
+   0.08961917308284029,
+   0.08802906127213012,
+   0.0870829180751691,
+   0.08138004059270168
+  ],
+  "chosen_step": 10022,
+  "relative_test_difference": 0.005489735882514441,
+  "leftover_gradient": 6.51675223824863,
+  "rms_train_vertical_at_chosen": [
+   0.2955057667003023,
+   0.2950981499012983
+  ],
+  "linear_gap": [
+   0.1743091444324539,
+   0.11168470983614671,
+   0.062120561705424536,
+   0.04694879951864521,
+   0.06692966952553452,
+   0.08962315264054159,
+   0.08453143415231426,
+   0.05408589838519227,
+   0.029088677824672244,
+   0.015132573132217976,
+   0.008061292368009976,
+   0.00600581182739937
+  ]
+ },
+ "C7b": {
+  "two_steps": 0.3480755521145441,
+  "from_50_min": 0.2037600884508849,
+  "from_50_max": 0.20877472574209444,
+  "rate_le_0.1": 0.21439207504757396
+ },
+ "followup": {
+  "runs_retrained": [
+   7,
+   8,
+   11,
+   23,
+   28,
+   29,
+   32,
+   34,
+   35
+  ],
+  "matched_gradient_left": [
+   4.4912076681173003e-13,
+   4.812952708541625e-13,
+   4.84992616403598e-13,
+   4.946122410901929e-13,
+   4.922813008602378e-13,
+   4.848436964464048e-13,
+   4.5459634212922704e-13,
+   2.0575394016226563e-12,
+   3.261572797579376e-09,
+   5.449861080037946e-10,
+   1.101578468358849e-06,
+   7.96366439334375e-05
+  ],
+  "gradient_left_after": [
+   2.0575394016226563e-12,
+   3.261572797579376e-09,
+   7.96366439334375e-05,
+   5.480275715832409e-12,
+   2.0601144914875695e-12,
+   3.4717914980935076e-09,
+   0.00012323931847601949,
+   0.005199595681766349,
+   0.037875347911140986
+  ],
+  "stop_test": [
+   0.0994262625200298,
+   0.08588641832544829,
+   0.06617309336885768,
+   0.043455867845227605,
+   0.02785538938076707,
+   0.024399760561400564,
+   0.0236248072839973,
+   0.022225359926596695,
+   0.02137092239373372,
+   0.021629754078146966,
+   0.022461881809987594,
+   0.02516298956287985
+  ],
+  "decay_test": [
+   0.10232519563000611,
+   0.08679610863327053,
+   0.06813572278178527,
+   0.04971426810548115,
+   0.036225912414673704,
+   0.02910314932388459,
+   0.02544533679486695,
+   0.02322447548807993,
+   0.021686462299961254,
+   0.021493371499329682,
+   0.02258519160854868,
+   0.027326306462148318
+  ],
+  "rms": [
+   [
+    0.06151065254624571,
+    0.03494365986462839,
+    0.029156664154647693,
+    0.04062553640096025,
+    0.05401629799040131,
+    0.04133623446395921,
+    0.02474289851997561,
+    0.014000901758018365,
+    0.009684343427339856,
+    0.01133925145277873,
+    0.01560152133490191,
+    0.05388899698999065
+   ],
+   [
+    2.093091745323212,
+    0.22212834946765503,
+    0.18507149884029947,
+    0.1987076559394725,
+    0.22282917071705377,
+    0.20075287500580152,
+    0.15219249018041478,
+    0.1033980138851627,
+    0.07204948077449133,
+    0.06965552722546206,
+    0.06952679025555798,
+    0.07479818637148686
+   ],
+   [
+    0.1448728453893355,
+    0.1577223709489916,
+    0.1359909233991895,
+    0.08328482676935461,
+    0.033030594860360266,
+    0.0413264090775195,
+    0.05739554503325272,
+    0.06402364630359814,
+    0.10074896982928089,
+    0.11581575747151024,
+    0.3125748268196425,
+    0.47424948338864714
+   ]
+  ],
+  "train_stop": [
+   0.1816243939988146,
+   0.16022253239754408,
+   0.13171443243189995,
+   0.10571697300718211,
+   0.09450382925323116,
+   0.09302355483014113,
+   0.0921429669186706,
+   0.09109430847227144,
+   0.08951496214459331,
+   0.08794657933870734,
+   0.08732365815313349,
+   0.08562393918553343
+  ],
+  "train_decay": [
+   0.18660843419327242,
+   0.16454746363797593,
+   0.13896836678831265,
+   0.11607787689223048,
+   0.1016981135922087,
+   0.09563089801763891,
+   0.09318677181305143,
+   0.09159377932009653,
+   0.08952642752894038,
+   0.08802906127213012,
+   0.0870829180751691,
+   0.08135348987265825
+  ],
+  "decay_test_at_chosen": 0.02258519160854868,
+  "relative": 0.005489735882514441,
+  "closer": 10,
+  "smaller": 10
+ },
+ "verdicts": {
+  "C1": {
+   "held": true,
+   "detail": "training residual at most 2.7e-15; answer off the formula by 2.5e-15, off ridge by 1.3e-15; caps broken 0"
+  },
+  "C1 control": {
+   "held": true,
+   "detail": "25 loose junk columns: answer differs from ridge by up to 0.271"
+  },
+  "C2": {
+   "held": true,
+   "detail": "one step from the formula fit moves 9.7e-17; descent ends 4.2e-16 from it"
+  },
+  "C2 control": {
+   "held": true,
+   "detail": "mixed residual: one step moves 0.469, descent ends 0.957 away"
+  },
+  "C3": {
+   "held": true,
+   "detail": "difference of the pulls at the fit 2.6e-15"
+  },
+  "C3 control": {
+   "held": true,
+   "detail": "mixed residual: smallest difference on the line 1.296"
+  },
+  "C4": {
+   "held": true,
+   "detail": "share off decay/(strength+decay) by at most 3.3e-16 over 25 decays"
+  },
+  "C4 control": {
+   "held": true,
+   "detail": "mixed residual: error vector off the formula by up to 0.455 of the start error"
+  },
+  "C5": {
+   "held": true,
+   "detail": "measured shift off overlap/(strength+decay) by at most 1.3e-15"
+  },
+  "C5 control": {
+   "held": true,
+   "detail": "mixed residual: measured shift differs from the formula by up to 4.011"
+  },
+  "C6": {
+   "held": true,
+   "detail": "smallest (matched share - stopped share) 0.00e+00 over 201201 cases"
+  },
+  "C6 control": {
+   "held": true,
+   "detail": "rate 1.9: share 0.729 against 0.149 at step 3"
+  },
+  "C7": {
+   "held": true,
+   "detail": "gap between 0.0e+00 and 0.500000"
+  },
+  "C7 places": {
+   "held": false,
+   "detail": "predicted places of the largest gap: 2 steps 0.3481; 50+ steps 0.1911-0.2088; rates<=0.1 0.2144"
+  },
+  "C7 control": {
+   "held": true,
+   "detail": "rate 1.9: gap 1.245"
+  },
+  "C8": {
+   "held": true,
+   "detail": "2080 comparisons, largest difference 2.1e-15"
+  },
+  "C8 control": {
+   "held": true,
+   "detail": "penalty for twice the steps: largest difference 0.172"
+  },
+  "C9": {
+   "held": true,
+   "detail": "largest distance from the formula 0.71 SE over 9 step counts"
+  },
+  "C9 control": {
+   "held": true,
+   "detail": "noise mean 0.3: 263 SE off"
+  },
+  "C10": {
+   "held": true,
+   "detail": "smallest measured error 0.03222 (formula 0.03200) at share 0.800 (formula 0.800)"
+  },
+  "C10 control": {
+   "held": true,
+   "detail": "noise mean 0.3: best share 0.534"
+  },
+  "C11": {
+   "held": true,
+   "detail": "steps against the predicted direction: 0"
+  },
+  "C11 control": {
+   "held": true,
+   "detail": "noise mean 0.3: 15 steps against it"
+  },
+  "C12": {
+   "held": true,
+   "detail": "mean squared residual at step 20: 0.03994 (noise variance 0.04000); smallest error at step 40"
+  },
+  "C12 control": {
+   "held": true,
+   "detail": "noise mean 0.3: smallest error at step 19"
+  },
+  "C13": {
+   "held": true,
+   "detail": "largest ratio 1.837 over 41 signal-to-noise ratios"
+  },
+  "C13 control": {
+   "held": true,
+   "detail": "stopping at a residual of a quarter of the noise variance: ratio up to 25.5"
+  },
+  "C14": {
+   "held": true,
+   "detail": "largest (measured - bound - 4 SE) -0.0110"
+  },
+  "C14 control": {
+   "held": true,
+   "detail": "weak patterns carrying signal: measured exceeds the bound by up to 2.66"
+  },
+  "C15": {
+   "held": true,
+   "detail": "data sets over best + 2 eps: 0 of 300; median eps 0.120, median best error 0.0115"
+  },
+  "C15 control": {
+   "held": true,
+   "detail": "claiming eps/10: 27 of 300 data sets break it"
+  },
+  "C16": {
+   "held": true,
+   "detail": "largest (distance - gradient/floor) 3.11e-16; floor 10.935"
+  },
+  "C16 control": {
+   "held": true,
+   "detail": "floor claimed ten times larger: broken by up to 0.633"
+  },
+  "H1": {
+   "held": true,
+   "detail": "at the validation step 10022: test error 0.0225 stopped against 0.0226 decay (1 percent)"
+  },
+  "H2": {
+   "held": true,
+   "detail": "root mean square difference of the two functions there 0.0156"
+  },
+  "H3": {
+   "held": true,
+   "detail": "matched decay closest for 10 of 12 step counts"
+  },
+  "H4": {
+   "held": true,
+   "detail": "early stopping training error no larger for 10 of 12"
+  },
+  "H5": {
+   "held": true,
+   "detail": "largest difference of outputs over the length of the labels 0.174; training error no larger for 12 of 12"
+  },
+  "C7b": {
+   "held": true,
+   "detail": "2 steps 0.3481; 50 to 2000 steps 0.2038 to 0.2088; rates at most 0.1 0.2144"
+  },
+  "H1b": {
+   "held": true,
+   "detail": "test errors 0.0225 and 0.0226 (1 percent)"
+  },
+  "H2b": {
+   "held": true,
+   "detail": "root mean square difference 0.0156"
+  },
+  "H3b": {
+   "held": true,
+   "detail": "matched decay closest for 10 of 12"
+  },
+  "H4b": {
+   "held": true,
+   "detail": "early stopping training error no larger for 10 of 12"
+  }
+ }
+}

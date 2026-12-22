@@ -1,0 +1,454 @@
+{
+ "nested_medians": {
+  "21": {
+   "loss": 1.0109915099447844,
+   "travel": 1290.1378486813044,
+   "predicted": 1.3876941219458852,
+   "steps": 245592396.0,
+   "ratio": 826.3531596298758
+  },
+  "25": {
+   "loss": 1.0109915099447844,
+   "travel": 86.35337285997352,
+   "predicted": 1.2718426710524597,
+   "steps": 720094.5,
+   "ratio": 74.91802446038835
+  },
+  "33": {
+   "loss": 1.0109915099447844,
+   "travel": 13.877315903503664,
+   "predicted": 1.1069969546062293,
+   "steps": 29103.5,
+   "ratio": 12.754573255542157
+  },
+  "65": {
+   "loss": 1.0109915099447844,
+   "travel": 1.518047207738444,
+   "predicted": 0.788763340716109,
+   "steps": 371.5,
+   "ratio": 2.1332586060610135
+  },
+  "129": {
+   "loss": 1.0109915099447844,
+   "travel": 0.694303598102472,
+   "predicted": 0.5598975162158701,
+   "steps": 34.0,
+   "ratio": 1.1334441882172737
+  },
+  "257": {
+   "loss": 1.0109915099447844,
+   "travel": 0.4249100099275582,
+   "predicted": 0.39667683039639734,
+   "steps": 8.0,
+   "ratio": 1.0270485371607894
+  },
+  "513": {
+   "loss": 1.0109915099447844,
+   "travel": 0.2896301089813618,
+   "predicted": 0.28076612848416926,
+   "steps": 3.5,
+   "ratio": 1.0033911311698238
+  },
+  "1025": {
+   "loss": 1.0109915099447844,
+   "travel": 0.19800116325131034,
+   "predicted": 0.19862845446871558,
+   "steps": 2.0,
+   "ratio": 1.0031726705507062
+  }
+ },
+ "H2_slope": -0.6002123197457939,
+ "fresh_medians": {
+  "9": {
+   "loss": 0.9109051218045127,
+   "travel": Infinity,
+   "steps": Infinity,
+   "ratio_median": Infinity,
+   "ratio_max": Infinity
+  },
+  "21": {
+   "loss": 1.0109915099447844,
+   "travel": 1290.1378486813044,
+   "steps": 245592396.0,
+   "ratio_median": 826.3531596298758,
+   "ratio_max": 10767206.403289735
+  },
+  "25": {
+   "loss": 1.017936840280088,
+   "travel": 86.37536643074466,
+   "steps": 720133.0,
+   "ratio_median": 72.52433976249287,
+   "ratio_max": 188251.05795551607
+  },
+  "65": {
+   "loss": 0.8874160595310482,
+   "travel": 1.53765707995864,
+   "steps": 386.5,
+   "ratio_median": 2.2145391699772126,
+   "ratio_max": 178.0243747145966
+  },
+  "129": {
+   "loss": 0.893148843960777,
+   "travel": 0.6964693048816145,
+   "steps": 41.5,
+   "ratio_median": 1.162441365976019,
+   "ratio_max": 34.12661460353268
+  },
+  "513": {
+   "loss": 0.9165912918603036,
+   "travel": 0.27203565501013716,
+   "steps": 4.0,
+   "ratio_median": 1.00101827627264,
+   "ratio_max": 8.536237310969602
+  }
+ },
+ "T1": {
+  "worst_gap": 6.483702463810914e-14,
+  "control_gap": 2.8103463876345764
+ },
+ "T2": {
+  "worst_distance": 1.556811939836616e-16,
+  "worst_size": 2.607836216303021e-12,
+  "control_share_left": [
+   5982.529067005766,
+   156.5345366622256,
+   1.3049139581490552,
+   1.1712052519292153,
+   1.007965371275222
+  ],
+  "travel": {
+   "21": 7725.106323369999,
+   "25": 182.5635370794163,
+   "65": 0.7440237049314181,
+   "129": 0.5028539168734282,
+   "513": 0.26282854161198754
+  }
+ },
+ "T3": {
+  "trials": 800,
+  "violations": 0,
+  "fresh_larger": 347,
+  "nonzero_larger": 304
+ },
+ "T4": {
+  "tight_worst": 0.0,
+  "loose_travel": 3.4896719287581637,
+  "loose_formula": 3.7350390950389794,
+  "figure_loose_ratio_range": [
+   0.9312437552321208,
+   2.1878679766667055
+  ],
+  "figure_tight_worst_relative": 5.551115123125783e-16
+ },
+ "T5": {
+  "worst": 1.1102230246251565e-16,
+  "control_worst_relative": 0.6887006125824635,
+  "tight_ratio": [
+   0.894427190999916,
+   0.8164965809277261,
+   0.7071067811865477,
+   0.5773502691896257,
+   0.4472135954999578,
+   0.33333333333333326,
+   0.24253562503633297,
+   0.1740776559556978,
+   0.12403473458920845
+  ],
+  "loose_ratio": [
+   0.8796322174645567,
+   0.8505606319215694,
+   0.7498092844934072,
+   0.6039146876388067,
+   0.5414492824983795,
+   0.32175192791115326,
+   0.29537937193213165,
+   0.23418617830886146,
+   0.2094575322822996
+  ]
+ },
+ "cause": {
+  "spearman": -0.764468611715293,
+  "num_ratio_above_2": 44,
+  "share_of_those_with_close_pair": 1.0,
+  "random_ratio_median": 1.1644724937812359,
+  "random_ratio_max": 456.27927438183514,
+  "grid_ratio_median": 1.0002388878259039,
+  "grid_ratio_max": 1.0323386102423209,
+  "grid_ratio_min": 0.9771462255816578,
+  "over_floor": 0.9112261172192143,
+  "breaks_typical": 169,
+  "num_with_close_pair": 193,
+  "ratio_max_without_close_pair": 1.032035893472575,
+  "median_floor_over_travel": 3.270214315669655
+ },
+ "H3": {
+  "across_exponent": 2.0395294400336543,
+  "across_sizes": [
+   21,
+   25,
+   33,
+   65,
+   129
+  ],
+  "draws": {
+   "21": {
+    "exponent": 1.8968990411491495,
+    "kept": 196
+   },
+   "25": {
+    "exponent": 1.9592584169833134,
+    "kept": 200
+   }
+  }
+ },
+ "T7": {
+  "table": {
+   "21": {
+    "travel": 1290.3215154578893,
+    "slope": 18734.755567427892,
+    "change_travel": 1290.1378486813044,
+    "change_slope": 18736.347877214233,
+    "feature_slope": 27.748873851023216,
+    "bound": 35804.96895970207
+   },
+   "25": {
+    "travel": 86.68299197208697,
+    "slope": 1848.6523059481674,
+    "change_travel": 86.35337285997352,
+    "change_slope": 1843.1434385941175,
+    "feature_slope": 36.05551275463989,
+    "bound": 3125.399722659929
+   },
+   "33": {
+    "travel": 13.954011907963116,
+    "slope": 534.8755529002208,
+    "change_travel": 13.877315903503664,
+    "change_slope": 529.1727861187103,
+    "feature_slope": 54.699177324709375,
+    "bound": 763.2729717447806
+   },
+   "65": {
+    "travel": 1.44966132867252,
+    "slope": 190.338362300033,
+    "change_travel": 1.518047207738444,
+    "change_slope": 194.3558560496393,
+    "feature_slope": 151.2613632095123,
+    "bound": 219.27774876711823
+   },
+   "129": {
+    "travel": 0.5826915811545712,
+    "slope": 135.1841189824147,
+    "change_travel": 0.694303598102472,
+    "change_slope": 136.61402589258864,
+    "feature_slope": 422.9420764123617,
+    "bound": 246.4447872415165
+   },
+   "257": {
+    "travel": 0.31145687072789596,
+    "slope": 154.16368618154291,
+    "change_travel": 0.4249100099275582,
+    "change_slope": 205.11898381850403,
+    "feature_slope": 1189.339312391548,
+    "bound": 370.427900471139
+   },
+   "513": {
+    "travel": 0.20446915427134207,
+    "slope": 263.65817763880517,
+    "change_travel": 0.28963010898136177,
+    "change_slope": 383.44240002965955,
+    "feature_slope": 3354.1663643892202,
+    "bound": 685.823559812046
+   },
+   "1025": {
+    "travel": 0.1398019507253531,
+    "slope": 482.7877293404701,
+    "change_travel": 0.19800116325131034,
+    "change_slope": 728.6685772299048,
+    "feature_slope": 9473.162090875465,
+    "bound": 1324.3665398418545
+   }
+  },
+  "share_zero": 0.9962538397271575,
+  "share_moved": 0.9956206511734765,
+  "control_a_broken": 233,
+  "control_b_above": 40,
+  "reached": 0.9999659209074819
+ },
+ "verdicts": [
+  {
+   "check": "T3 nested Fourier: travel never rises when weights are added",
+   "passed": true,
+   "detail": "0 of 280 steps of size rose"
+  },
+  {
+   "check": "H2 slope of log travel against log size over 129..1025 is in [-0.6, -0.45]",
+   "passed": false,
+   "detail": "slope -0.600"
+  },
+  {
+   "check": "9 weights cannot fit 20 points",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "H1 median start loss is in [0.8, 1.2] at every size (new start at every size)",
+   "passed": true,
+   "detail": "0.887 to 1.018"
+  },
+  {
+   "check": "closed-form step count equals real gradient descent (65 weights)",
+   "passed": true,
+   "detail": "13 vs 13"
+  },
+  {
+   "check": "closed-form step count equals real gradient descent (129 weights)",
+   "passed": true,
+   "detail": "6 vs 6"
+  },
+  {
+   "check": "closed-form step count equals real gradient descent (513 weights)",
+   "passed": true,
+   "detail": "3 vs 3"
+  },
+  {
+   "check": "T1 residual on the path = (1 - fraction) * start residual, 31 fractions",
+   "passed": true,
+   "detail": "largest entry gap 6.5e-14"
+  },
+  {
+   "check": "T1 control: a point off the path breaks the proportion",
+   "passed": true,
+   "detail": "gap 2.81"
+  },
+  {
+   "check": "T2 distance moved equals the budget",
+   "passed": true,
+   "detail": "worst 1.6e-16"
+  },
+  {
+   "check": "T2 residual size equals (1 - budget / travel) times the start",
+   "passed": true,
+   "detail": "worst 2.6e-12"
+  },
+  {
+   "check": "T2 control: a random direction misses by more than 1%",
+   "passed": true,
+   "detail": "smallest share left 1.01"
+  },
+  {
+   "check": "T3 Gaussian: travel never rises with nested weights starting at zero",
+   "passed": true,
+   "detail": "0 of 800"
+  },
+  {
+   "check": "T3 control: fresh bigger models sometimes travel further",
+   "passed": true,
+   "detail": "347 of 800"
+  },
+  {
+   "check": "T3 control: new weights with a non-zero start sometimes travel further",
+   "passed": true,
+   "detail": "304 of 800"
+  },
+  {
+   "check": "T4 hand example, 4 features: travel = 0.5",
+   "passed": true,
+   "detail": "0.500000"
+  },
+  {
+   "check": "T4 hand example, 100 features: travel = 0.1",
+   "passed": true,
+   "detail": "0.100000"
+  },
+  {
+   "check": "T4 three random tight examples match within 1e-10",
+   "passed": true,
+   "detail": "worst 0.0e+00"
+  },
+  {
+   "check": "T4 control: loose features miss the formula by more than 5%",
+   "passed": true,
+   "detail": "travel 3.490, formula 3.735"
+  },
+  {
+   "check": "T5 travel_whole / travel_old = sqrt(c / (c + d))",
+   "passed": true,
+   "detail": "worst 1.1e-16"
+  },
+  {
+   "check": "T5 control: loose new features miss by more than 1%",
+   "passed": true,
+   "detail": "worst miss 68.9%"
+  },
+  {
+   "check": "T6 travel <= residual / sqrt(smallest strength), 200 draws",
+   "passed": true,
+   "detail": "largest travel / bound 0.911226"
+  },
+  {
+   "check": "T6 control: residual / sqrt(num_weights) is not an upper bound",
+   "passed": true,
+   "detail": "broken by 169 of 200"
+  },
+  {
+   "check": "H4a rank correlation of ratio with the smallest gap is at most -0.6",
+   "passed": true,
+   "detail": "-0.764"
+  },
+  {
+   "check": "H4b at least 90% of draws with ratio > 2 have gap < 2 pi / 129",
+   "passed": true,
+   "detail": "100% of 44"
+  },
+  {
+   "check": "H4c jittered grid: largest ratio below 1.3",
+   "passed": true,
+   "detail": "largest 1.032"
+  },
+  {
+   "check": "H4c control: uniform inputs: largest ratio above 2",
+   "passed": true,
+   "detail": "largest 456"
+  },
+  {
+   "check": "H3a across sizes with median steps >= 30, exponent in [1.7, 2.3]",
+   "passed": true,
+   "detail": "2.04 over sizes [21, 25, 33, 65, 129]"
+  },
+  {
+   "check": "H3b across 200 draws at 21 weights, exponent in [1.6, 2.4]",
+   "passed": true,
+   "detail": "1.90, 196 draws with finite steps"
+  },
+  {
+   "check": "H3b across 200 draws at 25 weights, exponent in [1.6, 2.4]",
+   "passed": true,
+   "detail": "1.96, 200 draws with finite steps"
+  },
+  {
+   "check": "T7 slope of the fit from zero <= travel x feature slope",
+   "passed": true,
+   "detail": "largest share of the bound 0.996"
+  },
+  {
+   "check": "T7 change of slope from a random start <= travel x feature slope",
+   "passed": true,
+   "detail": "largest share of the bound 0.996"
+  },
+  {
+   "check": "T7 control a: with the 21-weight feature slope at every size the bound breaks",
+   "passed": true,
+   "detail": "broken in 233 of 320 runs"
+  },
+  {
+   "check": "T7 control b: a model that did not start at zero can be steeper than travel x feature slope",
+   "passed": true,
+   "detail": "40 of 40"
+  },
+  {
+   "check": "T7 some move of the weights reaches the bound",
+   "passed": false,
+   "detail": "share of the bound 0.9999659"
+  }
+ ]
+}

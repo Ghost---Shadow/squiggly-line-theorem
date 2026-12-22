@@ -1,7 +1,7 @@
 # Spectral bias: strong directions first
 
 **Proofs:** [`StoppingTime.lean`](StoppingTime.lean), [`Optimisers.lean`](Optimisers.lean), [`SpectralBias.lean`](../../connection-to-double-descent/double-descent-as-the-travel-peak/SpectralBias.lean), [`KernelSpectrum.lean`](../strong-directions-first/KernelSpectrum.lean).
-**Experiments:** [`spectral_bias.ipynb`](spectral_bias.ipynb), with the predictions written before the run in [`PREDICTIONS-spectral-bias.md`](PREDICTIONS-spectral-bias.md).
+**Experiments:** [`spectral_bias.ipynb`](spectral_bias.ipynb), with the predictions written before each run in [`PREDICTIONS-spectral-bias.md`](PREDICTIONS-spectral-bias.md) and three follow-up files ([1](PREDICTIONS-spectral-bias-followup.md), [2](PREDICTIONS-spectral-bias-followup2.md), [3](PREDICTIONS-spectral-bias-followup3.md)).
 **In the repository:** the chapter [Strong directions first](../strong-directions-first/README.md) has the plain-English proof of the clock; this page is what follows from it.
 
 > A model does not learn everything at the same speed. For a model that is linear in its
@@ -20,13 +20,15 @@
 > 9% of the error of training to the end (50 draws). Two predictions failed: a
 > random-features model built with three groups of strengths did not end below its middle
 > peak, and a late direction had 82% of its squared error left at step 100, not over 90%.
+> With momentum 0.9 the strong directions are no longer finished first: three strengths a
+> hundred times apart got under 1% within 7 steps of each other.
 
 **How to read this page.** Section 1 is the idea in one picture. Section 2 fixes the
 notation, with the standard names beside the book's words, and the model as pseudocode.
-Section 3 is an example you can do by hand. Sections 4 to 9 are six theorems, the one with
+Section 3 is an example you can do by hand. Sections 4 to 10 are nine theorems, the one with
 the most other theorems under it first: early stopping, down-up-down, the late direction,
-the two bounds on a clock, four changes to the step, and the Fourier case. Section 10 is
-what a network does, and Section 11 is what to do with it.
+the two bounds on a clock, four changes to the step, three more about momentum, and the
+Fourier case. Section 11 is what a network does, and Section 12 is what to do with it.
 
 **Prerequisites.** **You need:** the chapters [The kernel](../../why-networks-obey-it/the-kernel/README.md)
 and [Strong directions first](../strong-directions-first/README.md). Section 8 meets the
@@ -138,16 +140,22 @@ The exponential says the signal runs out.
 
 **What it means.** There is a window of stopping steps, from a few signal clocks to a
 small part of a noise clock. The window is wide when the strengths are far apart, and it
-closes when they are not. This is the statement the note used to argue. It is the reason
+closes when they are not: with a signal rate of 0.5 the number of steps with an error under
+0.05 was 250, 23, 6, 0 and 0 for noise rates of 0.001, 0.01, 0.03, 0.1 and 0.3
+(**measured**, H5 held; the theorem gives only the upper bound). This is the statement the note used to argue. It is the reason
 the number of steps acts like a regulariser ([@yao2007early], **recollected**). What it
 needs from the data is that the signal lies along strong directions; the noise is spread
 over all directions (**proved** on the page
 [Benign overfitting: fitting the noise without paying for it](../../connection-to-generalisation-and-robustness/fitting-the-noise-without-paying/README.md)),
-so most of it is on slow clocks and the part on fast clocks is fitted with the signal.
+so most of it is on slow clocks (**argued**) and the part on fast clocks is fitted with the signal.
 
 ![Three panels. Left: against the stopping step on log axes, the squared signal left falls steeply, the squared noise fitted rises as a straight line and then levels off, and their sum has a sharp minimum near step 9 under the dashed proved bound. Middle: the best stopping step falls from 23 to 3 as the noise variance grows from 0.01 to 1. Right: the mean error at new inputs at the best step is about a tenth of the error at step 100 000, for each of four noise variances.](early-stopping-window.png)
 
 ***Measured** by the sections C4, P2 and P3 of [`spectral_bias.ipynb`](spectral_bias.ipynb). Left: one signal direction of rate 0.5 and one noise direction of rate 0.001, by gradient descent. Blue: the squared signal left. Orange: the squared noise fitted. Purple: their sum, the error at new inputs. Green, dashed: the bound of Theorem 1 with `budget = t × noise rate`; the error is never above it. Middle and right: 40 labels, 60 features, strengths falling as `1 / k²`, the signal in the 3 strongest directions, 50 draws of the noise. Middle: the median best stopping step for four noise variances: 23, 15, 9 and 3. Right: the mean error at the best step (purple) and at step 100 000 (grey).*
+
+**Rests on** `the_share_left_is_between_a_line_and_an_exponential` (Theorem 4) and `the_share_left_is_nonnegative`.
+
+> **Key takeaway.** Stop while the noise's clock has hardly started: the noise fitted is at most `t × noise rate`.
 
 ## 5. Theorem 2: the error at new inputs can go down, up and down again
 
@@ -176,6 +184,10 @@ so it shows the shape can happen. It does not say when it must.
 ![Two panels of the error at new inputs against the training step on a log axis. Left: the three clocks of the theorem: 2 at the start, 1.06 after one step, 1.31 after four and 1.0002 after forty, with the four proved points marked. Right: a random-features model with three groups of strengths: the mean error falls to 3.7 at step 1, rises to 7.9 near step 146, dips a little, and then rises to 9.9.](down-up-down.png)
 
 ***Measured** by the sections C7 and P4 of [`spectral_bias.ipynb`](spectral_bias.ipynb). Left: gradient descent on three directions with the rates 1, 1/2 and 1/10 (purple), and the four values that Theorem 2 proves (orange); they agree to 4e-16. Right: the model of the prediction P4, 40 directions in three groups of strengths with noise in all of them, the mean of 50 draws. It goes down, up, a little down and then up for good, and ends 26% above its middle peak. The prediction was that it ends at least 5% below it (green, dashed): **failed**.*
+
+**Rests on** no other theorem of the repository: it is arithmetic on four steps.
+
+> **Key takeaway.** Three clocks of different lengths are enough for the error to turn twice.
 
 ## 6. Theorem 3: a weak direction is learned late
 
@@ -215,7 +227,7 @@ before", and the exponential gives the "by then".
 **What it means.** Suppose the training labels are carried mostly by strong directions,
 and what matters at new inputs is carried by a weak one. Then the training loss falls at
 once, and the error at new inputs sits still for about `1 / (weak rate)` steps and then
-falls. On a log axis of steps that looks sudden. This is the shape of grokking
+falls (**argued** from the two clocks; the losses are **measured** below, one run). On a log axis of steps that looks sudden. This is the shape of grokking
 ([@power2022grokking], **recollected**) in a model with a fixed kernel (**proved** for the
 two clocks; that a real grokking run is this and not a change of the features is
 **open**).
@@ -227,6 +239,10 @@ two clocks; that a real grokking run is this and not a change of the features is
 ![The training loss and the error at new inputs against the training step on a log axis, each as a share of its start. The training loss falls to 5 percent in one step. The error at new inputs is still at 82 percent at step 100 and falls below 10 percent near step 1 150.](late-learning.png)
 
 ***Measured** by the section P5 of [`spectral_bias.ipynb`](spectral_bias.ipynb), one run. A least-squares model with a strong group of 10 directions (strength 1) that carries 95% of the energy of the training labels and one weak direction (strength 0.001) that carries what matters at new inputs. Blue: the training loss. Purple: the squared error at new inputs. The training loss is under 10% of its start after one step. The error at new inputs is under 10% from step 1 151. At step 100 it is at 81.9%; the prediction said above 90% and **failed**, because it was written for the error and the measurement is its square (`0.905² = 0.819`).*
+
+**Rests on** Theorem 4, for both statements.
+
+> **Key takeaway.** A weak direction shows little for about its clock and is then learned.
 
 ## 7. Theorem 4: the share left is between a line and an exponential
 
@@ -284,6 +300,10 @@ theorem direction_of_zero_strength_is_never_learned
     trained_error = start_error := by
 ```
 
+![The size of the error along three directions against the training step on a log axis. The direction of strength 1 is learned at once, the one of strength 0.01 falls over a few hundred steps, and the one of strength zero stays at one for all 1 000 steps, with momentum (dotted) and without.](zero-strength-never-learned.png)
+
+***Measured** by the section Z1 of [`spectral_bias.ipynb`](spectral_bias.ipynb). Over 1 000 steps the error along the direction of strength zero moved by at most 3e-16, with momentum 0 and 0.9 (dotted). The control, strength 0.01, is learned.*
+
 That one step multiplies the error along a direction by `1 − rate`, and `t` steps by its
 power, is `one_step_shrinks_one_direction` and `each_direction_runs_on_its_own_clock`
 (**proved**).
@@ -293,12 +313,17 @@ most `exp(−rate)`, and both sides are raised to the power `t`.
 
 **What it means.** The exponential says every direction with some strength is learned in
 the end. The line says it cannot be hurried: until `t` is near `1 / rate` almost all of
-the error is still there. A plateau in the loss is a gap between two clocks, not the end
-of learning.
+the error is still there. In this model a plateau of the loss can be a gap between two clocks
+and not the end of learning (**argued**; a direction of strength zero also gives a plateau,
+and that one never ends).
 
 ![Two panels. Left: the measured share left against the step for six rates on a log axis, markers on straight formula lines, steeper for larger rates. Right: for the rate 0.01 the measured share left lies in the shaded gap between the line one minus step times rate, which reaches zero at step 100, and the exponential.](share-left-between-two-bounds.png)
 
 ***Measured** by the sections C1 to C3 of [`spectral_bias.ipynb`](spectral_bias.ipynb), gradient descent on a least-squares model with 40 labels and 60 features. Left: the share of the error left along six directions of the kernel (markers), on `(1 − rate)^t` (lines); the largest relative gap is 1e-10. Right: the rate 0.01. Blue: measured. Green, dashed: the line `1 − t × rate`. Green, wide: `exp(−t × rate)`. The measured share is between the two at every step, and a direction of strength zero keeps all of its error.*
+
+**Rests on** no other theorem (the bounds use Mathlib only); `strong_directions_first` rests on `larger_rate_leaves_a_smaller_share`, and the zero-strength statement on `each_direction_runs_on_its_own_clock`.
+
+> **Key takeaway.** The share left is squeezed between `1 − t × rate` and `exp(−t × rate)`.
 
 ## 8. Theorem 5: the same factor under four changes to the step
 
@@ -308,8 +333,10 @@ to the step can be read off the same factor.
 **A schedule.** If the learning rate changes from step to step, what is left of the error
 is the product of the factors. While every `η_t λ` is between zero and two the error never
 grows, and a step that is too large for a direction makes its error grow. Warmup starts
-with small steps so that the strongest directions are not hit with a factor above one
-(**argued**).
+with small steps. In a fixed kernel this does not move the edge: with a final rate of 2.1 the
+error grew with and without a 20-step warmup, to 6e7 and 4e16 times its start after 400 steps
+(**measured**, H7 held). That warmup protects a network whose strongest directions weaken
+during training is **argued**.
 
 ```lean
 theorem schedule_multiplies_its_factors
@@ -327,7 +354,9 @@ theorem schedule_multiplies_its_factors
 **The condition number.** With strengths between `m` and `M`, the step `2 / (m + M)`
 shrinks every direction by at least `(M − m) / (M + m)` per step and the weakest by
 exactly that. With `κ = M / m` the factor is `(κ − 1) / (κ + 1)`: the more uneven the
-strengths, the slower the best plain step.
+strengths, the slower the step `2 / (m + M)`. That no other constant step does better is not
+proved; on a grid of 4 001 steps for strengths from 1 to 100 the best was 0.019800, against
+`2 / 101 = 0.019802` (**measured**, H8 held).
 
 ```lean
 theorem condition_number_sets_the_speed
@@ -343,7 +372,8 @@ theorem condition_number_sets_the_speed
 ```
 
 **Momentum.** With momentum `β`, an error that flips sign every step keeps its size at
-`η λ = 2 (1 + β)`. So momentum moves the edge of stability from `2 / η` to `2 (1 + β) / η`.
+`η λ = 2 (1 + β)` (**proved**). That is one orbit at the boundary. What happens on each
+side of it is Theorems 6 to 8, in Section 9.
 
 ```lean
 theorem momentum_moves_the_edge_of_stability
@@ -393,7 +423,130 @@ The other statements of [`Optimisers.lean`](Optimisers.lean) are
 
 ***Measured** by the section C11 of [`spectral_bias.ipynb`](spectral_bias.ipynb). Left: every weight after the average of five clients' steps, weighted by their shares of the data, against the same weight after one step on all the data; the largest gap is 2e-16. Right: the move of one weight in a step on each single example (grey). Their mean (blue) is the full step (orange, dashed), to 4e-16. A single example can move the weight the other way.*
 
-## 9. Theorem 6: in the Fourier model the strength of a frequency is its allowed size squared
+**Rests on** no other theorem of the repository (each of the four is proved from its definitions and Mathlib).
+
+> **Key takeaway.** Schedules, the condition number, momentum and averaged steps are all read off the factor of one step.
+
+## 9. Theorems 6 to 8: momentum, and which directions are learned first
+
+Heavy ball keeps a share `β` of the last move. Along one direction a step sends the error
+`(now, before)` to `(turn × now − β × before, now)`, with `turn = 1 + β − rate`. The page
+[The edge of stability](../../connection-to-how-training-works/edge-of-stability/README.md#theorem-6-over-the-momentum-edge-a-flipping-error-grows)
+reads the same three theorems for one direction. Here the question is the order in which
+many directions are learned.
+
+### Theorem 6: over the momentum edge one direction grows alone
+
+**In plain words.** If a direction's rate is over `2 (1 + β)`, there is a state along it
+that every step multiplies by one number below `−1`. The other directions do not notice.
+
+```lean
+theorem over_the_momentum_edge_a_flipping_error_grows_by_the_same_factor_at_every_step
+    {learning_rate momentum strength : ℝ}
+    (the_momentum_is_not_negative : 0 ≤ momentum)
+    (over_the_edge : 2 * (1 + momentum) < learning_rate * strength)
+    (amplitude : ℝ) :
+    let turn := 1 + momentum - learning_rate * strength
+    let factor := (turn - Real.sqrt (turn ^ 2 - 4 * momentum)) / 2
+    let state : MomentumState := (factor * amplitude, amplitude)
+    factor < -1
+      ∧ TAKE_MOMENTUM_STEP learning_rate momentum strength state
+          = (factor * (factor * amplitude), factor * amplitude) := by
+```
+
+*Read aloud:* "If the momentum is not negative and the rate is over twice one plus the
+momentum, the lower root of `z² = turn × z − momentum` is below `−1`, and a step multiplies
+both entries of the state `(factor × a, a)` by it."
+
+**Why it is true.** A state that one step only rescales by `z` needs `z² = turn × z − β`.
+Over the edge this quadratic is negative at `z = −1`, so one root lies to the left of it.
+
+![Three panels, for momentum 0, 0.5 and 0.9, of the size of the error along four directions against the step on a log axis. In each the one direction over the edge rises along a straight line with the slope of its factor, while the directions of rate 0.1, 0.01 and 0.001 stay level or fall.](momentum-one-direction-over-the-edge.png)
+
+***Measured** by the section M1 of [`spectral_bias.ipynb`](spectral_bias.ipynb). One direction at 1.1 times its edge and three under it, heavy ball on the weights. From the state of the theorem the error is `factor^step` times its start to 2e-14, with factors −1.20, −1.46 and −1.77. From rest (drawn) it soon takes the same slope. The control was predicted as "at 0.9 times the edge no run from rest is ever larger than its start" and **failed**: the largest size was 2.8, because an error with momentum can overshoot before it dies. The corrected control, predicted in a second file, held: over steps 100 to 200 the size is at most 0.016.*
+
+**Rests on** no other theorem of the repository, only on Mathlib.
+
+> **Key takeaway.** Too large a learning rate breaks the strongest direction first, while the weak ones carry on.
+
+### Theorem 7: under the edge no real factor reaches one
+
+**In plain words.** Under the edge, with a momentum below 1, a real number that a state can
+be multiplied by at every step is strictly between `−1` and `1`.
+
+```lean
+theorem under_the_momentum_edge_every_real_growth_factor_is_between_minus_one_and_one
+    {learning_rate momentum strength factor : ℝ}
+    (the_momentum_is_under_one : momentum < 1)
+    (the_step_is_positive : 0 < learning_rate * strength)
+    (under_the_edge : learning_rate * strength < 2 * (1 + momentum))
+    (the_factor_is_a_root :
+      factor ^ 2 = (1 + momentum - learning_rate * strength) * factor - momentum) :
+    -1 < factor ∧ factor < 1 := by
+```
+
+*Read aloud:* "If the momentum is under one, the rate is positive and under twice one plus
+the momentum, and `z` solves `z² = turn × z − momentum`, then `z` lies strictly between
+`−1` and `1`."
+
+**Why it is true.** Put `z ≤ −1` or `z ≥ 1` into the quadratic: with these rates the two
+sides cannot be equal.
+
+**What it does not say.** When the error swings (`turn² < 4 β`) there is no real factor and
+this theorem says nothing; Theorem 8 is for that case.
+
+![The error factor per step against the strength of the direction on a log axis, for momentum 0, 0.5 and 0.9. Every curve is under one. Without momentum the factor falls as the strength grows, to zero at strength 1. With momentum the curve falls and then lies flat at the square root of the momentum: 0.71 for 0.5 and 0.95 for 0.9.](momentum-factor-by-strength.png)
+
+***Measured** by the section M2 of [`spectral_bias.ipynb`](spectral_bias.ipynb). Markers: the factor measured from the recursion at 65 strengths where the factors are real; they are the root of larger size to 5e-15, and the largest is 0.999. Lines: that root, and `√β` where the error swings. Control: at 1.1 times the edge the lower root is −1.77. With momentum 0.9 every strength above about 0.0027 has the same factor.*
+
+**Rests on** no other theorem of the repository, only on Mathlib.
+
+> **Key takeaway.** Under the edge every direction dies, and with momentum many of them die at the same speed.
+
+### Theorem 8: a step multiplies an energy by the momentum
+
+**In plain words.** Take `energy = now² − turn × now × before + β × before²`. One step
+multiplies it by exactly `β`, whatever the strength of the direction. When the error swings
+the energy is positive.
+
+```lean
+theorem a_step_with_momentum_multiplies_the_energy_by_the_momentum
+    (learning_rate momentum strength : ℝ) (state : MomentumState) :
+    let turn := 1 + momentum - learning_rate * strength
+    let get_energy := fun (a_state : MomentumState) =>
+      a_state.1 ^ 2 - turn * a_state.1 * a_state.2 + momentum * a_state.2 ^ 2
+    get_energy (TAKE_MOMENTUM_STEP learning_rate momentum strength state)
+        = momentum * get_energy state
+      ∧ 4 * momentum * get_energy state
+          = (2 * momentum * state.2 - turn * state.1) ^ 2
+            + (4 * momentum - turn ^ 2) * state.1 ^ 2 := by
+```
+
+*Read aloud:* "For every rate, momentum and state the energy after a step is the momentum
+times the energy before, and four times the momentum times the energy is a square plus
+`(4 × momentum − turn²) × now²`."
+
+**Why it is true.** Both are identities: multiply out.
+
+**What it means for the order.** The strength of a direction is not in the factor `β`. So
+every swinging direction loses its energy at one speed, and the size of its error at `√β`
+a step. The equalities are **proved**; this reading of them is **argued** (one line) and
+**measured** below. Momentum therefore does not keep the clocks of Section 1. A weak
+direction is sped up, by about `1 / (1 − β)`, and a strong one can be slowed down.
+
+![Two panels against the step, both log axes in the share of the start. Left: the energy along directions of strength 1, 0.1, 0.01 and 0.001 lies on one straight line, 0.9 to the power of the step. Right: without the cross term the same four runs wiggle and do not follow the line.](momentum-energy-by-direction.png)
+
+***Measured** by the section M3 of [`spectral_bias.ipynb`](spectral_bias.ipynb), momentum 0.9. The first check, a step-to-step ratio of `β` to a relative gap of 1e-6, **failed** at 7e-6: the energy falls to 1e-9 of its start and runs into rounding. The corrected check, predicted in a third file, held: `energy after − β × energy before` is at most 2e-13 of the starting energy. Control: without the cross term the ratio is off by up to 4.7.*
+
+![Three panels, for momentum 0, 0.5 and 0.9, of the size of the error along four directions against the training step on log axes. Without momentum the four curves fall one after another, strongest first. With momentum 0.9 the directions of strength 1, 0.1 and 0.01 swing and fall together, and only the direction of strength 0.001 comes later.](momentum-which-first.png)
+
+***Measured** by the sections H1 to H4 of [`spectral_bias.ipynb`](spectral_bias.ipynb), one model, four directions, learning rate 1. With momentum 0.9 the errors of strength 1, 0.1 and 0.01 each shrink by 0.9487 = `√0.9` a step (H1 held). They still reach half of their start in order, at steps 1, 3 and 13, and the weak one at step 73 (H2 held). The last step above 1% is 87, 80 and 84: the order is gone (H3 held); without momentum it is 0, 43 and 458. The weak direction reaches half 9.5 times sooner than without momentum (693 against 73, H4 held).*
+
+**Rests on** no other theorem of the repository, only on Mathlib.
+
+> **Key takeaway.** With momentum, "strong first" holds for the first big drop, not for when a direction is finished.
+
+## 10. Theorem 9: in the Fourier model the strength of a frequency is its allowed size squared
 
 **In plain words.** Take inputs evenly spaced over one period and a model whose features
 are waves, the wave of frequency `k` with a coefficient of size `a_k`. Then the sampled
@@ -447,11 +600,19 @@ It rests on `fourier_direction_is_stretched`, and the loss after `t` steps as a 
 the directions is `loss_after_many_steps_is_a_sum_over_directions` (both **proved**, in
 [`KernelSpectrum.lean`](../strong-directions-first/KernelSpectrum.lean)).
 
+![Two panels. Left: the strength of the wave sin(k pi x) in a ReLU network at its starting weights, on a log axis, falling steadily from 582 at k = 1 to 8.5 at k = 8. Right: the slope limit of the Fourier model fitting noise labels, as a share of its final value, rising slowly from zero to 0.28 at step 200.](smooth-first-strength-and-slope.png)
+
+***Measured** by the sections H6 and H10 of [`spectral_bias.ipynb`](spectral_bias.ipynb). Left: a ReLU network of the size used in Section 11, at its starting weights (one seed): the strength falls at every `k` and is 69 times larger at `k = 1` than at `k = 8` (held). Right: the Fourier model with `a_k = 1 / k` and white noise labels, 20 draws: the slope limit grows at every step, and at step 4 it is at most 1.8% of its final value (predicted under 25%: held).*
+
 **What it means.** Which directions are strong depends on the model. That the sizes fall
 with frequency is a choice of model here. For common networks the strong directions are
-reported to be the smooth ones (**recollected**); Section 10 measures it for one.
+reported to be the smooth ones (**recollected**); Section 11 measures it for one.
 
-## 10. What a network does
+**Rests on** `fourier_direction_is_stretched` and `each_direction_runs_on_its_own_clock`.
+
+> **Key takeaway.** In this model the sizes allowed to the frequencies decide which are learned first.
+
+## 11. What a network does
 
 **A network learns the low frequency first.** A ReLU network of 1, 256, 256 and 1 units,
 Adam, 256 evenly spaced inputs, and the target `sin(π x) + sin(8 π x)`. Project the error
@@ -460,15 +621,16 @@ onto the two waves at every step.
 | | reaches 50% of its start | reaches 10% of its start |
 |---|---|---|
 | low frequency, `sin(π x)` | step 3 | step 44 |
-| high frequency, `sin(8 π x)` | step 844 | step 1 575 |
+| high frequency, `sin(8 π x)` | step 844 | step 1 633 |
 
-The low frequency reached 10% 36 times sooner (predicted at least 5 times: **held**, one
-seed). Until about step 500 the high-frequency part had not moved: its curve is flat at 1
+The low frequency reached 10% 37 times sooner (predicted at least 5 times: **held**, one
+seed). The first run of the notebook gave step 1 575 for the high frequency and a ratio of 36;
+the rerun with the same seed gave these. Until about step 500 the high-frequency part had not moved: its curve is flat at 1
 while the low one is at 2%. That is the picture of Section 1 in a model whose kernel is
 not fixed (**measured**; why the smooth directions of a ReLU network are the strong ones
 is **recollected**, [@rahaman2019spectral]).
 
-![Two panels on log axes. Left: the low-frequency and the high-frequency part of the error of a network against the training step. The low part falls below 10 percent at step 44 while the high part stays at one until about step 500 and falls below 10 percent at step 1 575. Right: the measured strength of each Fourier direction against its frequency, on the line N over two times the coefficient size squared, falling from 32 at frequency 1 to 0.08 at frequency 20.](network-low-frequency-first.png)
+![Two panels on log axes. Left: the low-frequency and the high-frequency part of the error of a network against the training step. The low part falls below 10 percent at step 44 while the high part stays at one until about step 500 and falls below 10 percent at step 1 633. Right: the measured strength of each Fourier direction against its frequency, on the line N over two times the coefficient size squared, falling from 32 at frequency 1 to 0.08 at frequency 20.](network-low-frequency-first.png)
 
 ***Measured** by the sections P1 and C12 of [`spectral_bias.ipynb`](spectral_bias.ipynb). Left: the network. Blue: the part of the error along `sin(π x)` over its start. Orange: the part along `sin(8 π x)`. The dashed lines mark where each reaches 10% (dotted). One seed. Right: the Fourier model on 64 evenly spaced inputs with coefficient sizes `a_k = 1 / k`. The sampled waves of frequency 1 to 20 are only stretched by the kernel, with the strength `N / 2 × a_m²` (green), to 9e-14.*
 
@@ -486,24 +648,29 @@ The mean error went down to 3.70 at step 1, up to 7.88 at step 146, dipped a lit
 then rose to 9.94: it ended 26% above the middle peak, not 5% below it (**failed**). The
 noise in the 17 weakest directions, fitted last, cost more than the late half of the
 signal won back. The notebook also ran other signal sizes, with no prediction: the shape
-is there when the squared signal is 20 or 40 and absent at 1, 3, 10 and 12. So the second
-descent needs the late signal to outweigh the noise that is fitted along with it, and
-Theorem 2 is an example of that, not a rule.
+is there when the squared signal is 20 or 40 and absent at 1, 3, 10 and 12 (**measured**,
+not predicted). That suggests the second descent needs the late signal to outweigh the noise
+that is fitted along with it (**argued**), and Theorem 2 is an example, not a rule.
 
-## 11. What to do with it
+## 12. What to do with it
 
-- **Read a plateau as a gap between clocks.** A direction of rate `r` shows almost nothing
-  before `1 / (2 r)` steps (**proved**). In a small network the high-frequency part of the error sat at 100% for 500 steps while the low-frequency part fell to 2%, and then it was learned (**measured**, one seed). Before calling a run converged, wait a few times longer than the last drop took.
+- **Read a plateau as a gap between clocks.** A direction of rate `r` has learned less
+  than half of its target before `1 / (2 r)` steps (**proved**). In a small network the high-frequency part of the error sat at 100% for 500 steps while the low-frequency part fell to 2%, and then it was learned (**measured**, one seed). Before calling a run converged, wait a few times longer than the last drop took.
 - **Stop early when the labels are noisy and the model is near the threshold.** The noise
   fitted by step `t` is at most `t × noise rate` (**proved**). With 40 labels and 60 features, the best stopping step left 9% of the error of training to the end, and the best step fell from 23 to 3 as the noise variance rose from 0.01 to 1 (**measured**, 50 draws). More noise means stop sooner.
 - **Do not expect one best stopping step when the signal has a slow part.** With three
   clocks the error at new inputs turns twice (**proved** for one example). It did so in a random-features model only when the late signal outweighed the noise fitted with it (**measured**; a prediction that it would at one size **failed**). If the validation error rises, look once more after ten times as many steps before taking the first minimum.
 - **If the late part matters, shorten its clock instead of waiting.** The clock is
   `1 / (η λ)`: raise the strength of the weak direction by rescaling or lifting the input,
-  or use an optimiser that evens out the rates (**argued**). A direction of rate 0.001 needed 1 151 steps to get under 10% of its squared error, while the training loss was under 10% after one step (**measured**, one run).
+  or use an optimiser that evens out the rates (**argued**). In the least-squares model, ten times the weak strength cut the steps to 10% of its squared error from 1 151 to 115 (**measured**, H9 held). A direction of rate 0.001 needed 1 151 steps to get under 10% of its squared error, while the training loss was under 10% after one step (**measured**, one run).
 - **Set the learning rate from the strongest direction and the patience from the
-  weakest.** The edge is `η λ = 2` for the strongest, `2 (1 + β)` with momentum, and the
-  time is `1 / (η λ)` for the weakest (**proved**). The ratio is the condition number.
+  weakest.** The edge is `η λ = 2` for the strongest and `2 (1 + β)` with momentum (**proved**: over it a
+  state grows, under it no real factor reaches one), and without momentum the time is
+  `1 / (η λ)` for the weakest (**proved**). The ratio is the condition number.
+- **With momentum, do not read the order of finishing from the strengths.** Every swinging
+  direction dies at `√β` a step (**proved** for its energy; **measured** for its size).
+  Momentum 0.9 brought the weak direction to half 9.5 times sooner and took the strong one
+  from 1 step to 87 to get under 1% (**measured**).
 - **Make the frequencies you want first the strong ones.** In the Fourier model the
   strength of a frequency is `N / 2` times its allowed size squared (**proved**).
 
@@ -512,14 +679,16 @@ Theorem 2 is an example of that, not a rule.
 In the Fourier model the strength of a frequency is the square of the size its coefficient
 is allowed. So the order in which squiggles appear during training is set by the same
 sizes that set how squiggly the model is at the start: the smooth part first, the
-squiggles last. Stopping early is then a limit on squiggliness that nobody wrote down, and
-training to the end removes it.
+squiggles last (**proved** for the clocks). Stopping early is then a limit on squiggliness
+that nobody wrote down, and training to the end removes it: with noise labels the slope limit
+at step 4 was under 2% of its final value (**measured**, 20 draws; a bound on the slope limit
+after `t` steps is not proved).
 
 ## What is not shown
 
 - **Deep networks.** The kernel of a deep network changes while it trains. The statements
   here are for a fixed kernel. The order of frequencies in one small network is
-  **measured** in Section 10. **Open** in general.
+  **measured** in Section 11. **Open** in general.
 - **That smooth means strong.** For the Fourier model on evenly spaced inputs the
   strengths follow from the sizes of the coefficients. For common networks the strong
   directions are reported to be the smooth ones; that is not derived here. **Open.**
@@ -527,9 +696,13 @@ training to the end removes it.
   run is a slow clock or a change of the features is **open**.
 - **When the error at new inputs must turn twice.** Theorem 2 is one example. A condition
   on the strengths and the amounts is not proved.
+- **The best constant step, the closing window and the slope limit during training.**
+  Measured only.
 - **Step size.** The bounds need a rate of at most one for the direction in question.
-- **Momentum below its edge, the noise of a random example around its mean, and federated
-  averaging after more than one local step.** Not shown.
+- **Every state under the momentum edge.** Theorem 7 covers real factors and Theorem 8 the
+  energy; that every state shrinks is not stated as one theorem.
+- **The noise of a random example around its mean, and federated averaging after more than
+  one local step.** Not shown.
 
 ## Audit of the connection (8 Dec 2026)
 
@@ -545,7 +718,7 @@ cd book/fundamentals-strong-directions-first/spectral-bias
 python -m jupyter nbconvert --to notebook --execute --inplace spectral_bias.ipynb
 ```
 
-It runs in under a minute; only the network of Section 10 is trained. The last cell of the notebook gives the command used here. The predictions were written first, in [`PREDICTIONS-spectral-bias.md`](PREDICTIONS-spectral-bias.md): twelve checks of formulas, which all hold and each of which has a control that fails as it should, and five hypotheses, of which three held and two failed.
+It takes a few minutes; the network of Section 11 is the only one trained. The last cell of the notebook gives the command used here. The predictions were written first, in [`PREDICTIONS-spectral-bias.md`](PREDICTIONS-spectral-bias.md): twelve checks of formulas, which all hold and each of which has a control that fails as it should, and five hypotheses, of which three held and two failed. The follow-up files add the momentum checks and ten hypotheses, H1 to H10, which all held. One control (M1) and one check (M3) failed as first written; both are reported above and their corrected forms, predicted before the rerun, passed.
 
 ## Check yourself
 
@@ -560,7 +733,9 @@ It runs in under a minute; only the network of Section 10 is trained. The last c
    direction by, per step? *(99 / 101 ≈ 0.98.)*
 5. With momentum 0.9 and a learning rate of 0.01, above which strength does a
    sign-flipping error stop shrinking? *(2 × 1.9 / 0.01 = 380.)*
-6. Why can the error at new inputs rise in the middle of training? *(The noise on a middle
+6. With momentum 0.9, by what factor per step does a swinging direction's error shrink,
+   and does it depend on the strength? *(`√0.9 ≈ 0.95`; no.)*
+7. Why can the error at new inputs rise in the middle of training? *(The noise on a middle
    clock is being fitted while the late part of the signal has not started.)*
 
 ## Key takeaways
@@ -575,7 +750,9 @@ It runs in under a minute; only the network of Section 10 is trained. The last c
   one example).
 - A schedule multiplies its factors, the condition number sets the speed, momentum moves
   the edge to `2 (1 + β)`, and the average of steps is a step on the average (**proved**).
-- **Measured**: a ReLU network reached 10% of the low-frequency error at step 44 and of the high-frequency error at step 1 575 (one seed); near the threshold the best stopping step had 9% of the error of training to the end, and it came sooner with more noise (50 draws). Two predictions **failed**: a three-group model did not end below its middle peak, and a late direction had 82% of its squared error left at step 100.
+- With momentum a swinging direction's energy falls by `β` a step, whatever its strength
+  (**proved**), so strong directions are no longer finished first (**measured**).
+- **Measured**: a ReLU network reached 10% of the low-frequency error at step 44 and of the high-frequency error at step 1 633 (one seed); near the threshold the best stopping step had 9% of the error of training to the end, and it came sooner with more noise (50 draws). Two predictions **failed**: a three-group model did not end below its middle peak, and a late direction had 82% of its squared error left at step 100.
 
 ## Bibliography
 

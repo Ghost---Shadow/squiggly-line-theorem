@@ -233,4 +233,70 @@ theorem expected_squared_error_splits_into_signal_and_noise
 
 end Split
 
+/-! ### A small floor beats no floor
+
+In plain English. The signal lies along a direction of strength `signal_strength`
+and the noise along a direction of strength `noise_strength`. With a floor the
+squared bias is `(target * floor / (signal_strength + floor))²` and the variance
+is `noise_variance / (noise_strength + floor)²`. At floor zero the bias is zero.
+Near zero the squared bias grows like the floor squared, and the variance falls
+in proportion to the floor. So every small enough floor lowers the sum. The
+theorem gives a range: any floor up to `noise_strength` with
+`2 * target² * noise_strength³ * floor < noise_variance * signal_strength²`. -/
+
+/-- **A small enough floor beats no floor.** With the signal and the noise along
+two directions, every floor in the stated range has a smaller bias squared plus
+variance than floor zero. -/
+theorem a_small_enough_floor_beats_no_floor
+    {signal_strength noise_strength noise_variance floor : ℝ}
+    (the_signal_strength_is_positive : 0 < signal_strength)
+    (the_noise_strength_is_positive : 0 < noise_strength)
+    (the_noise_variance_is_positive : 0 < noise_variance)
+    (the_floor_is_positive : 0 < floor)
+    (the_floor_is_at_most_the_noise_strength : floor ≤ noise_strength)
+    (target : ℝ)
+    (the_floor_is_small :
+      2 * target ^ 2 * noise_strength ^ 3 * floor
+        < noise_variance * signal_strength ^ 2) :
+    let get_error := fun (a_floor : ℝ) =>
+      (target * a_floor / (signal_strength + a_floor)) ^ 2
+        + noise_variance / (noise_strength + a_floor) ^ 2
+    get_error floor < get_error 0 := by
+  intro get_error
+  simp only [get_error, mul_zero, zero_div, add_zero]
+  have the_bias_is_small :
+      (target * floor / (signal_strength + floor)) ^ 2
+        ≤ target ^ 2 * floor ^ 2 / signal_strength ^ 2 := by
+    rw [div_pow, mul_pow]
+    exact div_le_div_of_nonneg_left (by positivity) (by positivity) (by nlinarith)
+  have the_bias_is_under_the_gain :
+      target ^ 2 * floor ^ 2 / signal_strength ^ 2
+        < noise_variance * floor / (2 * noise_strength ^ 3) := by
+    rw [div_lt_div_iff₀ (by positivity) (by positivity)]
+    nlinarith [mul_lt_mul_of_pos_left the_floor_is_small the_floor_is_positive]
+  have the_variance_falls_by :
+      noise_variance / noise_strength ^ 2 - noise_variance / (noise_strength + floor) ^ 2
+        = noise_variance * floor * (2 * noise_strength + floor)
+            / (noise_strength ^ 2 * (noise_strength + floor) ^ 2) := by
+    field_simp
+    ring
+  have the_gain_is_large :
+      noise_variance * floor / (2 * noise_strength ^ 3)
+        ≤ noise_variance / noise_strength ^ 2
+            - noise_variance / (noise_strength + floor) ^ 2 := by
+    rw [the_variance_falls_by, div_le_div_iff₀ (by positivity) (by positivity)]
+    have the_sum_squared_is_small :
+        (noise_strength + floor) ^ 2 ≤ 4 * noise_strength ^ 2 := by nlinarith
+    have the_product_is_positive : 0 < noise_variance * floor :=
+      mul_pos the_noise_variance_is_positive the_floor_is_positive
+    have the_denominators :
+        noise_strength ^ 2 * (noise_strength + floor) ^ 2
+          ≤ (2 * noise_strength + floor) * (2 * noise_strength ^ 3) := by
+      nlinarith [mul_le_mul_of_nonneg_left the_sum_squared_is_small (sq_nonneg noise_strength),
+        mul_pos the_noise_strength_is_positive the_floor_is_positive,
+        pow_pos the_noise_strength_is_positive 3]
+    nlinarith [mul_le_mul_of_nonneg_left the_denominators the_product_is_positive.le]
+  simp only [zero_pow, ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true, zero_add]
+  linarith
+
 end SquigglyLine

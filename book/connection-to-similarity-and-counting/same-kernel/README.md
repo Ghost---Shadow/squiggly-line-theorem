@@ -237,8 +237,10 @@ kernel**.
 - **That kernels converge.** This is the hypothesis itself. It is
   **open**.
 - **Nearly the same kernel.** Real kernels would agree only roughly.
-  That nearly equal kernels give nearly equal predictions is expected and
-  is **open** here.
+  That nearly equal kernels give nearly equal fitted curves is **proved**, with a
+  bound, on the page [Same kernel, same predictions (early access)](../same-kernel-early-access/README.md)
+  (`nearly_same_kernel_gives_nearly_same_fitted_curve`). A bound for every
+  step of training, not only the fit, is **open**.
 - **Kernels that move.** A deep network's kernel changes while it
   trains. The result is for kernels that stay fixed. **open**.
 

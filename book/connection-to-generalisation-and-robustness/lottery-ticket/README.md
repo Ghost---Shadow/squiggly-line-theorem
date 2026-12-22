@@ -803,8 +803,9 @@ that ranks all weights by size is a rule about how the network happens to be wri
   smallest weights are the cheapest, and with unequal strengths they need not be
   (Theorem 1, **proved**). On one trained network the cost order, with the Fisher diagonal as the strength, left a lower loss than the size order when 60% or more was cut at once, and a slightly higher one at 50% or less (**measured**, one seed, a failed prediction), so for light pruning this page gives no reason to leave the size order.
 - **Do not rank by size across units or layers of different scale.** The size of a weight
-  changes under a rescaling that changes no output (Theorem 7, **proved**). Rank within a
-  layer, or normalise first, or rank by a number that the rescaling leaves alone.
+  changes under a rescaling that changes no output (Theorem 7, **proved**). Ranking within
+  a layer does not cure it: a rescaling of single units reorders the weights of one layer
+  too. Normalise each unit first, or rank by a number that the rescaling leaves alone.
   **Measured**: after a random rescaling of the units that changed no output, cutting the 80% smallest weights of all layers left 71% accuracy in place of 95.5%.
 - **Retrain after cutting, and expect the most from weights that share a job.** With
   orthogonal features retraining wins nothing back, and with two weights that share a job
@@ -812,7 +813,9 @@ that ranks all weights by size is a rule about how the network happens to be wri
   overstates what is lost when several are redundant, so cut in rounds and retrain between
   them.
 - **Do not prune a model that was stopped early by size.** A weight can be small because
-  its clock is slow (Theorem 5, **proved**). Train to the end first, or rank by cost.
+  its clock is slow (Theorem 5, **proved**). Train to the end first. Ranking by the cost
+  at the weights of that step does not help: the cost of a slow weight is small too until
+  it is trained, and the cost that counts is the one at the trained weight.
 - **Keep the starting weights if you mean to retrain a ticket.** In the model that is
   linear in its weights the start does not matter (Theorem 5, **proved**). In a trained network it did: at 3.5% of the weights left, the same mask from new random weights was 0.8 points worse, and at 1.2% it was 2.7 points worse (**measured**, one seed; [@frankle2019lottery], **recollected**).
 - **Expect a pruned network to learn more slowly and to sit farther from a fit**, by the
