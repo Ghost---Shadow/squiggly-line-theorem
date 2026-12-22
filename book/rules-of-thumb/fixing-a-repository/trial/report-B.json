@@ -1,0 +1,191 @@
+[
+  {
+    "hyperparameter": "learning_rate",
+    "old": 20.0,
+    "new": 8.17993,
+    "rule": "O1",
+    "label": "proved for a model linear in its weights",
+    "formula": "ceiling (sharpness_at_start) = 2 * (1 + 0) / 0.120096 = 16.6534; ceiling (sharpness_after_start) = 2 * (1 + 0) / 0.12225 = 16.3599; the learning rate 20 is above it; half the ceiling = 8.17993",
+    "measured": [
+      "sharpness_at_start",
+      "sharpness_after_start"
+    ],
+    "read_from": "word_language_model/main.py:24"
+  },
+  {
+    "hyperparameter": "warmup_steps",
+    "old": 0,
+    "new": "left as it was",
+    "rule": "O3",
+    "label": "argued",
+    "formula": "ceiling at the start = 2 * (1 + 0) / 0.120096 = 16.6534; learning rate 8.17993 is not above it",
+    "measured": [
+      "sharpness_at_start"
+    ],
+    "read_from": "word_language_model/main.py:220"
+  },
+  {
+    "hyperparameter": "steps",
+    "old": 17904,
+    "new": "left as it was",
+    "rule": "T3",
+    "label": "proved (the step chosen is within twice the estimate's error of the best)",
+    "formula": "the kept weights are chosen on held-out data",
+    "measured": [],
+    "read_from": "word_language_model/main.py:28"
+  },
+  {
+    "hyperparameter": "optimizer",
+    "old": "sgd",
+    "new": "not decided by the rules",
+    "rule": "O5",
+    "label": "proved for Adam with no memory",
+    "formula": "O5 speaks only of adam with a weight decay",
+    "measured": [],
+    "read_from": "word_language_model/main.py:194"
+  },
+  {
+    "hyperparameter": "weight_decay",
+    "old": 0,
+    "new": "not decided by the rules",
+    "rule": "R1",
+    "label": "proved for a model linear in its weights",
+    "formula": "the page gives no sum of the learning rates for the schedule 'other'",
+    "measured": [],
+    "read_from": "word_language_model/main.py:194"
+  },
+  {
+    "hyperparameter": "dropout",
+    "old": 0.2,
+    "new": "not decided by the rules",
+    "rule": "R3",
+    "label": "proved for squared error",
+    "formula": "weight decay added = 0.0570045 * 0.2 / (1 - 0.2) = 0.0142511, next to the weight decay 0",
+    "measured": [
+      "feature_size"
+    ],
+    "read_from": "word_language_model/main.py:34"
+  },
+  {
+    "hyperparameter": "label_smoothing",
+    "old": 0,
+    "new": "left as it was",
+    "rule": "R4",
+    "label": "proved; that the four do the same job is argued",
+    "formula": "the loss has a floor: steps = 17904, dropout = 0.2",
+    "measured": [],
+    "read_from": "word_language_model/main.py:109"
+  },
+  {
+    "hyperparameter": "parameters",
+    "old": 13987678,
+    "new": "left as it was",
+    "rule": "S1",
+    "label": "proved for a model linear in its weights",
+    "formula": "numbers to fit = 2088600 * 33278 = 69504430800; parameters / numbers = 13987678 / 69504430800 = 0.000201249: not between half and twice the threshold (S2; three parameters for each number is only a rule of thumb)",
+    "measured": [
+      "parameters"
+    ],
+    "read_from": "word_language_model/main.py:107"
+  },
+  {
+    "hyperparameter": "initialisation",
+    "old": null,
+    "new": "not decided by the rules",
+    "rule": "A1",
+    "label": "the gain product is proved; that He initialisation is that choice is recollected",
+    "formula": "needs the product of the layer gains",
+    "measured": [],
+    "needs": "layer_gains (probe.get_layer_gains)"
+  },
+  {
+    "hyperparameter": "activation",
+    "old": "other",
+    "new": "not decided by the rules",
+    "rule": "A5",
+    "label": "proved (a leaky ReLU merges no two inputs)",
+    "formula": "A5 speaks only of relu",
+    "measured": [],
+    "read_from": "word_language_model/main.py:16"
+  },
+  {
+    "hyperparameter": "clip_norm",
+    "old": 0.25,
+    "new": "left as it was",
+    "rule": "O7",
+    "label": "proved",
+    "formula": "the page gives no sum of the learning rates for the schedule 'other'",
+    "measured": [],
+    "read_from": "word_language_model/main.py:26"
+  },
+  {
+    "hyperparameter": "batch_size",
+    "old": 20,
+    "new": "not decided by the rules",
+    "rule": "O4",
+    "label": "proved for a model linear in its weights",
+    "formula": "if you change it, change the learning rate by the same factor, up to the ceiling of O1",
+    "measured": [],
+    "read_from": "word_language_model/main.py:30"
+  },
+  {
+    "hyperparameter": "momentum",
+    "old": 0,
+    "new": "not decided by the rules",
+    "rule": "none",
+    "label": "",
+    "formula": "no rule of the checklist gives a value",
+    "measured": [],
+    "read_from": "word_language_model/main.py:194"
+  },
+  {
+    "hyperparameter": "schedule",
+    "old": "other",
+    "new": "not decided by the rules",
+    "rule": "O3",
+    "label": "",
+    "formula": "no rule of the checklist gives a value",
+    "measured": [],
+    "read_from": "word_language_model/main.py:241"
+  },
+  {
+    "hyperparameter": "augmentation",
+    "old": false,
+    "new": "not decided by the rules",
+    "rule": "R5, R6",
+    "label": "",
+    "formula": "no rule of the checklist gives a value",
+    "measured": [],
+    "read_from": "word_language_model/main.py:136"
+  },
+  {
+    "hyperparameter": "depth",
+    "old": 4,
+    "new": "not decided by the rules",
+    "rule": "S9",
+    "label": "",
+    "formula": "no rule of the checklist gives a value",
+    "measured": [],
+    "read_from": "word_language_model/main.py:22"
+  },
+  {
+    "hyperparameter": "skips",
+    "old": false,
+    "new": "not decided by the rules",
+    "rule": "A3",
+    "label": "",
+    "formula": "no rule of the checklist gives a value",
+    "measured": [],
+    "read_from": "word_language_model/main.py:16"
+  },
+  {
+    "hyperparameter": "normalisation",
+    "old": "none",
+    "new": "not decided by the rules",
+    "rule": "A3, A4",
+    "label": "",
+    "formula": "no rule of the checklist gives a value",
+    "measured": [],
+    "read_from": "word_language_model/main.py:16"
+  }
+]

@@ -227,6 +227,11 @@ It uses slope (the chapter [Slope](../../the-squiggly-line-theorem/slope/README.
 (the chapter [The theorem for sines](../../the-squiggly-line-theorem/the-sine/README.md)), and the squeeze of the chapter [The theorem for any function](../../the-squiggly-line-theorem/any-function/README.md). The plane takes the place of
 the line, and its distance is the larger of the two coordinate distances.
 
+In Lean the egg carton is an instance of that last chapter's theorem. With one dominant term it meets the theorem's
+three conditions (`the_egg_carton_meets_the_conditions_of_the_theorem`), and squeezing it is multiplying its
+frequencies (`squeezed_egg_carton_is_the_egg_carton_with_scaled_frequencies`). So the four claims below need no
+proof of their own, although `squiggly_line_theorem_for_the_egg_carton` also proves them directly.
+
 ## More than two inputs
 
 Nothing above needs exactly two. A term can be a product of one wave per
@@ -391,35 +396,58 @@ them is shown to help a trained head.
 ## The four claims on this page
 
 The four claims of [the theorem for sines](../../the-squiggly-line-theorem/the-sine/README.md) are the distance is squeezed, the average nearest distance vanishes,
-the loss is flat, and a small warp fits any target. Here is what this page says about each, and about two questions
-the theorem does not ask: does the model learn faster, and does it show double descent. The strongest status is
-**proved** (in Lean), then **measured**, **argued** (a reason in words, not yet a Lean theorem), **open**, and **refuted**
-(measured, and the prediction failed). **n/a** means the page trains nothing.
+the loss is flat, and a small warp fits any target. Here is what this page says about each, for its own model.
+The rows after the first four are questions the theorem does not ask: four about learning and robustness, and then
+the nine habits of the table "If you train models" in the [README](../../../README.md#if-you-train-models).
+The strongest status is **proved** (in Lean), then **measured**, **argued** (a reason in words, or a theorem for
+a wider class of models that is applied here in words), **open**, and **refuted** (measured, and the prediction
+failed). **n/a** means the question cannot be asked of this model, or is asked of its trained form in another row.
 
 | Claim | Status | Why |
 |---|---|---|
 | Squeezed | proved | `egg_carton_pays_the_slope_tax` for the lower bound; `squeezed_egg_carton_covers_its_band_within_a_shorter_reach` for the upper one (one term or a dominant term). |
-| Vanishes | argued | the hypotheses of the general theorem of [the theorem for any function](../../the-squiggly-line-theorem/any-function/README.md) are three theorems above: the slope limit, the same marginal at every input, and the covering reach. With a dominant term it then gives that the expected nearest distance goes to zero. It is not written as one Lean theorem. |
+| Vanishes | proved | with one dominant term it is the second claim of `squiggly_line_theorem_for_the_egg_carton`: the expected nearest distance is at most `reach / squeeze`, so it goes to zero. The same follows from [the theorem for any function](../../the-squiggly-line-theorem/any-function/README.md), whose three conditions the egg carton meets (`the_egg_carton_meets_the_conditions_of_the_theorem`). With no dominant term it holds for the share of the draws ([closer, in distribution](#with-no-dominant-term-closer-in-distribution)). |
 | Flat | proved | `egg_carton_has_the_same_output_distribution_at_every_input` and `squeezing_an_egg_carton_changes_no_one_point_distribution`. |
-| Warp | argued | the same instantiation: a covering egg carton fits any target after a warp of at most its reach (`covering_model_fits_any_target_after_a_small_warp`); not written as one Lean theorem. |
-| Learns faster | refuted | a head trained to look three positions back did not travel less from a more squeezed start, and at squeeze 8 it did not learn in 2000 steps on any of 5 seeds (see "Inside a transformer" above). |
-| Double descent | measured | with two inputs the test error peaks where the model has as many parameters as training points: [Double descent for the egg carton](../double-descent-egg-carton/README.md). |
-| Robustness | argued | the slope tax: a squeezed model is nearer to a label only by being steeper, so a small change of the input can move its output by the slope limit times the change. Read this way the sandwich is the robustness cost of squeezing; [the dimpled manifold](../../connection-to-generalisation-and-robustness/dimpled-manifold/README.md) says it for networks. |
-| Spectral bias | open | not studied on this page: whether the model learns its low frequencies before its high ones ([spectral bias](../../fundamentals-strong-directions-first/spectral-bias/README.md) does it for a fixed kernel). |
+| Warp | proved | with one dominant term it is the fourth claim of `squiggly_line_theorem_for_the_egg_carton`: a warp of at most `reach / squeeze` fits any target in the band. |
+| Learns faster | n/a | the surface of this page is drawn, not trained. The question is asked of a trained head whose score is this surface, and there it is **refuted**: the head did not travel less from a more squeezed start, and at squeeze 8 it did not learn in 2000 steps on any of 5 seeds ([the egg carton transformer](../the-egg-carton-transformer/README.md#the-four-claims-on-this-page)). |
+| Double descent | n/a | nothing is fitted on this page. For a read-out fitted on egg-carton features it is **measured**: the test error peaks where the model has as many parameters as training points ([double descent for the egg carton](../double-descent-egg-carton/README.md)). |
+| Robustness | argued | the slope tax: a squeezed model is nearer to a label only by being steeper, so a small change of the input can move its output by the slope limit times the change. Read this way the sandwich is the robustness cost of squeezing; [the dimpled manifold](../../connection-to-generalisation-and-robustness/the-dimpled-manifold/README.md) proves it for its own model. |
+| Spectral bias | n/a | the surface of this page is drawn, not trained. The question is asked of its trained forms: [double descent for the egg carton](../../connection-to-egg-cartons/double-descent-egg-carton/README.md), a read-out on egg-carton features, and [the egg carton transformer](../../connection-to-egg-cartons/the-egg-carton-transformer/README.md). |
+| Benign overfitting | n/a | the surface of this page is drawn, not trained. The question is asked of its trained forms: [double descent for the egg carton](../../connection-to-egg-cartons/double-descent-egg-carton/README.md), a read-out on egg-carton features, and [the egg carton transformer](../../connection-to-egg-cartons/the-egg-carton-transformer/README.md). |
+| Depth separation | n/a | The model has one layer, so there is no depth to compare with width. The question is asked of [the position-score transformer](../../connection-to-transformers/position-score-transformer/README.md#the-four-claims-on-this-page), which is a trained stack of layers; the cell is open there. |
+| Skip and norm | n/a | The model has no stack of layers to skip or to normalise. The question is asked of [the position-score transformer](../../connection-to-transformers/position-score-transformer/README.md#the-four-claims-on-this-page), which is a trained stack of layers; the cell is open there. |
+| Weight decay | n/a | the surface of this page is drawn, not trained. The question is asked of its trained forms: [double descent for the egg carton](../../connection-to-egg-cartons/double-descent-egg-carton/README.md), a read-out on egg-carton features, and [the egg carton transformer](../../connection-to-egg-cartons/the-egg-carton-transformer/README.md). |
+| Flat minima | n/a | the surface of this page is drawn, not trained. The question is asked of its trained forms: [double descent for the egg carton](../../connection-to-egg-cartons/double-descent-egg-carton/README.md), a read-out on egg-carton features, and [the egg carton transformer](../../connection-to-egg-cartons/the-egg-carton-transformer/README.md). |
+| Pruning | n/a | the surface of this page is drawn, not trained. The question is asked of its trained forms: [double descent for the egg carton](../../connection-to-egg-cartons/double-descent-egg-carton/README.md), a read-out on egg-carton features, and [the egg carton transformer](../../connection-to-egg-cartons/the-egg-carton-transformer/README.md). |
+| Forgetting | n/a | the surface of this page is drawn, not trained. The question is asked of its trained forms: [double descent for the egg carton](../../connection-to-egg-cartons/double-descent-egg-carton/README.md), a read-out on egg-carton features, and [the egg carton transformer](../../connection-to-egg-cartons/the-egg-carton-transformer/README.md). |
+| Edge of stability | n/a | the surface of this page is drawn, not trained. The question is asked of its trained forms: [double descent for the egg carton](../../connection-to-egg-cartons/double-descent-egg-carton/README.md), a read-out on egg-carton features, and [the egg carton transformer](../../connection-to-egg-cartons/the-egg-carton-transformer/README.md). |
+| Same kernel | n/a | the surface of this page is drawn, not trained. The question is asked of its trained forms: [double descent for the egg carton](../../connection-to-egg-cartons/double-descent-egg-carton/README.md), a read-out on egg-carton features, and [the egg carton transformer](../../connection-to-egg-cartons/the-egg-carton-transformer/README.md). |
 
-## Habits of training (TODO)
+## The four claims for more than two inputs
 
-The table "If you train models" in the [README](../../../README.md#if-you-train-models) lists habits of practitioners, and each has a page of the book. Each is a column of the variants table, and for this page it is **open** unless the row says otherwise. TODO: for each, state whether it holds for the model of this page, with a result or a reason:
+The same table for the hyper egg carton of [More than two inputs](#more-than-two-inputs): a term is a product of one wave
+for each input, for any finite number of inputs. It is a row of its own in [the variants table](../../the-squiggly-line-theorem/the-sine/README.md#variants).
+The notebook checks three inputs.
 
-- TODO: **Benign overfitting**: a fit to noisy labels does no harm to new inputs, for this model? ([page](../../connection-to-generalisation-and-robustness/fitting-the-noise-without-paying/README.md))
-- TODO: **Depth separation**: depth gives turns that width cannot match, for this model? ([page](../../fundamentals-depth-against-width/depth-against-width/README.md))
-- TODO: **Skip and norm**: skips and normalisation keep the signal alive in a deep model, for this model? ([page](../../fundamentals-skips-and-normalisation/skip-and-norm/README.md))
-- TODO: **Weight decay**: weight decay and early stopping raise a floor under every direction, for this model? ([page](../../fundamentals-weight-decay-and-early-stopping/weight-decay-and-early-stopping/README.md))
-- TODO: **Flat minima**: what flatness means for this model, for this model? ([page](../../connection-to-regularisation-losses-and-games/flat-minima/README.md))
-- TODO: **Pruning**: how many weights can be dropped, for this model? ([page](../../connection-to-generalisation-and-robustness/lottery-ticket/README.md))
-- TODO: **Forgetting**: how far fine-tuning moves what was learned, for this model? ([page](../../connection-to-generalisation-and-robustness/pruning-and-forgetting/README.md))
-- TODO: **Edge of stability**: the largest stable step size, for this model? ([page](../../connection-to-how-training-works/edge-of-stability/README.md))
-- TODO: **Same kernel**: models with the same kernel predict alike, for this model? ([page](../../connection-to-similarity-and-counting/same-kernel-early-access/README.md))
+| Claim | Status | Why |
+|---|---|---|
+| Squeezed | proved | with one dominant term, the first claim of `squiggly_line_theorem_for_the_hyper_egg_carton`: the nearest distance is between the vertical error over `√(1 + (squeeze × slope limit)²)` and `reach / squeeze`. The slope limit is `every_hyper_egg_carton_has_bounded_slope` and the reach is `dominant_term_hyper_egg_carton_covers_its_band`. |
+| Vanishes | proved | the second claim of the same theorem. With no dominant term, the share of the draws that reach a label within `reach / squeeze` is the share that reached it within `reach` (`squeezing_divides_the_reach_and_keeps_the_share`). |
+| Flat | proved | the third claim: the output has the same distribution at every input (`hyper_egg_carton_output_is_the_base_at_uniform_phases`), so no loss that reads one input at a time changes. |
+| Warp | proved | the fourth claim: a warp of at most `reach / squeeze` fits any target in the band. |
+| Learns faster | open | Nothing with more than two inputs is trained in the book. For two inputs the question is asked of [double descent for the egg carton](../../connection-to-egg-cartons/double-descent-egg-carton/README.md). |
+| Double descent | open | measured for two inputs only ([double descent for the egg carton](../../connection-to-egg-cartons/double-descent-egg-carton/README.md)). |
+| Robustness | argued | the slope tax, as for two inputs: the lower bound of the first claim says that a squeezed surface is nearer to a label only by being steeper. |
+| Spectral bias | open | Nothing with more than two inputs is trained in the book. For two inputs the question is asked of [double descent for the egg carton](../../connection-to-egg-cartons/double-descent-egg-carton/README.md). |
+| Benign overfitting | open | Nothing with more than two inputs is trained in the book. For two inputs the question is asked of [double descent for the egg carton](../../connection-to-egg-cartons/double-descent-egg-carton/README.md). The page of the habit is [fitting the noise without paying](../../connection-to-generalisation-and-robustness/fitting-the-noise-without-paying/README.md). |
+| Depth separation | n/a | The model has one layer, so there is no depth to compare with width. The question is asked of [the position-score transformer](../../connection-to-transformers/position-score-transformer/README.md#the-four-claims-on-this-page), which is a trained stack of layers for two inputs; the cell is open there. |
+| Skip and norm | n/a | The model has no stack of layers to skip or to normalise. The question is asked of [the position-score transformer](../../connection-to-transformers/position-score-transformer/README.md#the-four-claims-on-this-page), which is a trained stack of layers for two inputs; the cell is open there. |
+| Weight decay | open | Nothing with more than two inputs is trained in the book. For two inputs the question is asked of [double descent for the egg carton](../../connection-to-egg-cartons/double-descent-egg-carton/README.md). The page of the habit is [weight decay and early stopping](../../fundamentals-weight-decay-and-early-stopping/weight-decay-and-early-stopping/README.md). |
+| Flat minima | open | Nothing with more than two inputs is trained in the book. For two inputs the question is asked of [double descent for the egg carton](../../connection-to-egg-cartons/double-descent-egg-carton/README.md). The page of the habit is [flat minima](../../connection-to-regularisation-losses-and-games/flat-minima/README.md). |
+| Pruning | open | Nothing with more than two inputs is trained in the book. For two inputs the question is asked of [double descent for the egg carton](../../connection-to-egg-cartons/double-descent-egg-carton/README.md). The page of the habit is [lottery tickets](../../connection-to-generalisation-and-robustness/lottery-ticket/README.md). |
+| Forgetting | open | Nothing with more than two inputs is trained in the book. For two inputs the question is asked of [double descent for the egg carton](../../connection-to-egg-cartons/double-descent-egg-carton/README.md). The page of the habit is [pruning and forgetting](../../connection-to-generalisation-and-robustness/pruning-and-forgetting/README.md). |
+| Edge of stability | open | Nothing with more than two inputs is trained in the book. For two inputs the question is asked of [double descent for the egg carton](../../connection-to-egg-cartons/double-descent-egg-carton/README.md). The page of the habit is [the edge of stability](../../connection-to-how-training-works/edge-of-stability/README.md). |
+| Same kernel | open | Nothing with more than two inputs is trained in the book. For two inputs the question is asked of [double descent for the egg carton](../../connection-to-egg-cartons/double-descent-egg-carton/README.md). The page of the habit is [same kernel](../../connection-to-similarity-and-counting/same-kernel-early-access/README.md). |
 
 ## Run it yourself
 

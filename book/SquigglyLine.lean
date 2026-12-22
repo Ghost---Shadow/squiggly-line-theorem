@@ -30,6 +30,7 @@ In `SquigglyLine/Theorem/`.
 | `Verdict`             | so the learning claim fails for random-phase waves             |
 | `SquigglyLineTheorem` | the four statements for sines, as one theorem                  |
 | `Compression`         | any function squeezed by `w`: closer, steeper, no better       |
+| `Instances`           | the three conditions as one structure; a model that meets them |
 | `Vocabulary`          | readable second names for the above; proves nothing            |
 
 `SquigglyLine/Tests/` checks that each restyled statement says what its
@@ -49,6 +50,7 @@ In `SquigglyLine/Networks/`.
 | `Depth`           | `L` two-neuron layers turn `2 ^ L - 1` times                          |
 | `TentCloser`      | and pass within `1 / 2 ^ L` of every point of the unit square         |
 | `Bridge`          | `L` folds are one Fourier term of frequency `2 ^ L`                   |
+| `TentWave`        | `L` folds are a squeezed draw of a random tent wave, an instance      |
 | `Polarizer`       | ReLU is a projection; a turn keeps `cos θ`; small turns survive       |
 | `ThreePolarizers` | Malus's law, the plate chain, and more plates arriving closer         |
 | `TrainedPlate`    | a plate with a chosen angle is a mask, and a phase plate for circular light |
@@ -180,6 +182,7 @@ import «the-squiggly-line-theorem».«the-sine».Verdict
 import «the-squiggly-line-theorem».«the-sine».SquigglyLineTheorem
 import «the-squiggly-line-theorem».«a-model-that-learns».SineModel
 import «the-squiggly-line-theorem».«any-function».Compression
+import «the-squiggly-line-theorem».«any-function».Instances
 import «connection-to-egg-cartons».«the-egg-carton».EggCarton
 import «connection-to-egg-cartons».«the-egg-carton».EggCartonTheorem
 import «connection-to-egg-cartons».«the-egg-carton».HyperEggCarton
@@ -192,6 +195,7 @@ import «connection-to-the-wind-tunnel».folds.NarrowChain
 import «connection-to-the-wind-tunnel».folds.Depth
 import «connection-to-the-wind-tunnel».folds.TentCloser
 import «connection-to-the-wind-tunnel».folds.Bridge
+import «connection-to-the-wind-tunnel».folds.TentWave
 import «connection-to-the-wind-tunnel».«wind-tunnel-and-polarizers».Polarizer
 import «fundamentals-batches-small-steps-and-budgets».«small-steps».ThreePolarizers
 import «connection-to-exotic-hardware-light-and-rubber».«polarizer-classifier».TrainedPlate

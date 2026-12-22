@@ -351,6 +351,34 @@ the chapter [Benign overfitting](../../connection-to-generalisation-and-robustne
 - Deep double descent against training time, and against the amount of data, are not
   treated.
 
+## The four claims on this page
+
+The four claims of [the theorem for sines](../../the-squiggly-line-theorem/the-sine/README.md) are the distance is squeezed, the average nearest distance vanishes,
+the loss is flat, and a small warp fits any target. Here is what this page says about each for the sum of waves fitted by least squares, with the number of parameters as the dial,
+and about the other columns of the [table of variants](../../the-squiggly-line-theorem/the-sine/README.md#variants). The strongest status is
+**proved** (in Lean), then **measured**, **argued** (a reason in words, not yet a Lean theorem), **open**, and **refuted**
+(measured, and the prediction failed). **n/a** means the question cannot be asked of this model.
+
+| Claim | Status | Why |
+|---|---|---|
+| Squeezed | argued | from the wall on, the fit passes through every training label, and the page says what that nearness is bought with: travel, which is largest at the wall (409 at 21 parameters against 0.56 at 65, [Section 1](#1-the-curve)). The reason is in [How this meets the squiggly line](#how-this-meets-the-squiggly-line). The two bounds of the claim are not written for this model. |
+| Vanishes | open | from the wall on, the distance to every training label is zero, because the fit passes through it ([Section 4](#4-why-there-is-a-peak)). The distance to a label the model was not fitted to is not measured. |
+| Flat | open | every model on the page is fitted. The loss of a model of each size before the fit is not looked at. |
+| Warp | open | not studied here. |
+| Learns faster | open | the fit is one line of linear algebra, so no steps are counted ([Section 2](#2-setting-and-notation)). The page measures the travel to the fit, which falls past the wall: 0.56 at 65 parameters and 0.17 at 513. |
+| Double descent | measured | the test error is 0.094 at 5 parameters, 83 800 at 21 and 0.31 at 65, for 20 training points (medians of 300 data sets, [Section 1](#1-the-curve)). **Proved**: the weakest strength dips at the wall (`weakest_strength_falls_until_the_threshold_and_rises_after`), the travel never grows past it (`more_weights_never_move_the_fit_away`), and the noise adds its variance times the amplification (`expected_test_error_is_the_clean_error_plus_noise_variance_times_amplification`). That the test error itself peaks at the wall is measured ([What is not shown](#what-is-not-shown)). |
+| Robustness | argued | at the wall the fit swings far from the curve between the training points (the diagram of [Section 1](#1-the-curve)), so there a small move of the input changes the output most. The ceiling is **proved**: anywhere, the fit differs from the starting model by at most the size of the features times the travel (`fit_near_the_start_is_tame_everywhere`). No distance to a changed label is measured. |
+| Spectral bias | argued | gradient descent on a model like this one fits the strong patterns first and the weak ones last. That is **proved** on the page [the travel peak](../double-descent-as-the-travel-peak/README.md) (`strong_directions_first`), and [Section 8](#8-what-to-do-with-it) uses it: early stopping refuses the weak pattern. That the strong patterns are the low frequencies is not shown. |
+| Benign overfitting | measured | the model with 513 waves scaled by `1/k` passes through every noisy label and amplifies the noise by 0.68, against 1.98 for 9 features and 102 million at the wall. Its expected error at noise 0.2 is 0.039 against 0.124 ([Section 3](#3-an-example-you-can-do-by-hand)). With waves at height 1 the noise is amplified even less, 0.034, but the clean error is 0.305: harmless to the noise, and still a poor fit. |
+| Depth separation | n/a | the model is one layer of fixed waves. There is no depth to set against width. The question is asked of [a deep network in its kernel regime](../../why-networks-obey-it/a-deep-network-in-its-kernel-regime/README.md#the-four-claims-on-this-page), where it is open. |
+| Skip and norm | n/a | no layers, so no skips and no normalisation. The question is asked of [a deep network in its kernel regime](../../why-networks-obey-it/a-deep-network-in-its-kernel-regime/README.md#the-four-claims-on-this-page), where it is open. |
+| Weight decay | argued | weight decay and early stopping both refuse the weak pattern, and early stopping does it at least as firmly (`early_stopping_leaves_at_most_what_weight_decay_leaves`). [Section 8](#8-what-to-do-with-it) says either flattens the peak. That is not measured on this page. |
+| Flat minima | argued | for a model linear in its weights, rescaling the weights by `c` keeps every output, divides the curvature of the loss by `c²` and multiplies the distance to the fit by the size of `c` (`flatter_is_farther`, [flat minima](../../connection-to-regularisation-losses-and-games/flat-minima/README.md)). So flatness says nothing about this model until the units of its weights are fixed. Not studied on this page. |
+| Pruning | argued | not studied as pruning. Past the wall, more features never move the fit further away (`more_weights_never_move_the_fit_away`), which read backwards is the cost of dropping them ([lottery tickets](../../connection-to-generalisation-and-robustness/lottery-ticket/README.md)). How many can go is not measured. |
+| Forgetting | proved | there is one task on this page. For its features the answer is known: with a sine and a cosine of every frequency, every input has the same total feature size, so later training can move the output at every point equally far (`sine_and_cosine_pairs_make_every_point_equally_steadfast`, [stubborn and steadfast](../../connection-to-generalisation-and-robustness/stubborn-and-steadfast/README.md)). |
+| Edge of stability | open | the fit is computed in one line, with no steps and no step size. |
+| Same kernel | argued | the model is linear in its weights, the case that the chapter [Same kernel, same predictions](../../connection-to-similarity-and-counting/same-kernel/README.md) proves (`same_kernel_gives_same_predictions`). [Section 2](#2-setting-and-notation) uses it to say how far the page reaches: a trained network is covered only as far as it behaves like such a model. The theorem is not stated for the waves here. |
+
 ## Run it yourself
 
 ```bash

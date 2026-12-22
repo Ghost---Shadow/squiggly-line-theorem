@@ -548,6 +548,10 @@ the query forward and the key back changes the gap twice as fast.
 
 Slope and nearness (the chapters [Slope](../../the-squiggly-line-theorem/slope/README.md) and [Nearness](../../the-squiggly-line-theorem/nearness/README.md)), for a surface (the chapter [The egg carton](../the-egg-carton/README.md)). The head is the egg
 carton with its two inputs named: the position of the query and the position of the key.
+With a dominant channel the random score meets the three conditions of the chapter
+[The theorem for any function](../../the-squiggly-line-theorem/any-function/README.md)
+(`the_sinusoidal_score_meets_the_conditions_of_the_theorem`), so the four claims hold for it at positions that are
+real numbers. Section 9 shows what changes on whole-number positions.
 
 ### Which parts survive tied phases
 
@@ -588,35 +592,32 @@ slow wave again.
 ## The four claims on this page
 
 The four claims of [the theorem for sines](../../the-squiggly-line-theorem/the-sine/README.md) are the distance is squeezed, the average nearest distance vanishes,
-the loss is flat, and a small warp fits any target. Here is what this page says about each, and about two questions
-the theorem does not ask: does the model learn faster, and does it show double descent. The strongest status is
-**proved** (in Lean), then **measured**, **argued** (a reason in words, not yet a Lean theorem), **open**, and **refuted**
-(measured, and the prediction failed). **n/a** means the page trains nothing.
+the loss is flat, and a small warp fits any target. Here is what this page says about each, for its own model.
+The rows after the first four are questions the theorem does not ask: four about learning and robustness, and then
+the nine habits of the table "If you train models" in the [README](../../../README.md#if-you-train-models).
+The strongest status is **proved** (in Lean), then **measured**, **argued** (a reason in words, or a theorem for
+a wider class of models that is applied here in words), **open**, and **refuted** (measured, and the prediction
+failed). **n/a** means the question cannot be asked of this model, or is asked of its trained form in another row.
 
 | Claim | Status | Why |
 |---|---|---|
 | Squeezed | proved | Propositions 5 and 6: with a dominant channel, or with rotary positions, the score covers its band within a shorter reach, and the slope tax is the egg carton's. |
-| Vanishes | refuted | argued for real positions (the general theorem applies as for the egg carton), and measured to fail on whole-number positions, which is what a real model has: the nearest distance was 2.44, 2.52, 4.21, 6.54, 6.39, 3.49 at squeezes 1 to 32. |
+| Vanishes | refuted | **proved** for positions that are real numbers and a dominant channel: the random score then meets the conditions of [the theorem for any function](../../the-squiggly-line-theorem/any-function/README.md) (`the_sinusoidal_score_meets_the_conditions_of_the_theorem`). **Refuted** on whole-number positions, which is what a real model has: the prediction that the nearest distance falls with the squeeze failed, at 2.44, 2.52, 4.21, 6.54, 6.39 and 3.49 for squeezes 1 to 32. The cause is proved: on whole numbers a frequency and that frequency plus `2π` give the same numbers (`frequency_and_its_alias_agree_on_whole_numbers`). |
 | Flat | proved | for the score at one pair of positions before training, by the egg carton theorem; the softmax reads a whole row, so the loss of a head at the start is higher when squeezed (8.50 against 6.83, predicted). |
-| Warp | argued | a score that covers its band within a reach fits any target after a warp of at most that reach (`covering_model_fits_any_target_after_a_small_warp`); not written as one Lean theorem, and real positions are whole numbers. |
-| Learns faster | refuted | the trained head travelled 6.3, 5.6 and 9.5 at squeezes 1, 2 and 4, and at squeeze 8 it did not learn the task in 2000 steps on any of 5 seeds. |
+| Warp | proved | for positions that are real numbers and a dominant channel only, by the same theorem: a warp of at most `reach / squeeze` fits any target in the band. On whole-number positions a position cannot be moved by less than one, so the warp is not there to use. |
+| Learns faster | refuted | one attention head with the sinusoidal score (16 channels, 32 whole-number positions) was trained to look three positions back, and the prediction that a more squeezed start travels less failed: the travel was 6.3, 5.6 and 9.5 at squeezes 1, 2 and 4 (means of 5 seeds), and at squeeze 8 no seed reached accuracy 0.9 in 2000 steps. A whole transformer with this score was also slower than a regular one, 7 and 16 times on its two tasks ([the position-score transformer](../../connection-to-transformers/position-score-transformer/README.md), three seeds). |
 | Double descent | open | not studied for a head. |
-| Robustness | argued | the slope tax: a squeezed model is nearer to a label only by being steeper, so a small change of the input can move its output by the slope limit times the change. Read this way the sandwich is the robustness cost of squeezing; [the dimpled manifold](../../connection-to-generalisation-and-robustness/dimpled-manifold/README.md) says it for networks. |
+| Robustness | argued | the slope tax: a squeezed model is nearer to a label only by being steeper, so a small change of the input can move its output by the slope limit times the change. Read this way the sandwich is the robustness cost of squeezing; [the dimpled manifold](../../connection-to-generalisation-and-robustness/the-dimpled-manifold/README.md) proves it for its own model. |
 | Spectral bias | open | not studied on this page: whether the model learns its low frequencies before its high ones ([spectral bias](../../fundamentals-strong-directions-first/spectral-bias/README.md) does it for a fixed kernel). |
-
-## Habits of training (TODO)
-
-The table "If you train models" in the [README](../../../README.md#if-you-train-models) lists habits of practitioners, and each has a page of the book. Each is a column of the variants table, and for this page it is **open** unless the row says otherwise. TODO: for each, state whether it holds for the model of this page, with a result or a reason:
-
-- TODO: **Benign overfitting**: a fit to noisy labels does no harm to new inputs, for this model? ([page](../../connection-to-generalisation-and-robustness/fitting-the-noise-without-paying/README.md))
-- TODO: **Depth separation**: depth gives turns that width cannot match, for this model? ([page](../../fundamentals-depth-against-width/depth-against-width/README.md))
-- TODO: **Skip and norm**: skips and normalisation keep the signal alive in a deep model, for this model? ([page](../../fundamentals-skips-and-normalisation/skip-and-norm/README.md))
-- TODO: **Weight decay**: weight decay and early stopping raise a floor under every direction, for this model? ([page](../../fundamentals-weight-decay-and-early-stopping/weight-decay-and-early-stopping/README.md))
-- TODO: **Flat minima**: what flatness means for this model, for this model? ([page](../../connection-to-regularisation-losses-and-games/flat-minima/README.md))
-- TODO: **Pruning**: how many weights can be dropped, for this model? ([page](../../connection-to-generalisation-and-robustness/lottery-ticket/README.md))
-- TODO: **Forgetting**: how far fine-tuning moves what was learned, for this model? ([page](../../connection-to-generalisation-and-robustness/pruning-and-forgetting/README.md))
-- TODO: **Edge of stability**: the largest stable step size, for this model? ([page](../../connection-to-how-training-works/edge-of-stability/README.md))
-- TODO: **Same kernel**: models with the same kernel predict alike, for this model? ([page](../../connection-to-similarity-and-counting/same-kernel-early-access/README.md))
+| Benign overfitting | open | Not measured on this page. The score of a head is a product of a query and a key under a softmax, so the head is not linear in its weights, and the theorems for a fixed kernel do not cover it. The page of the habit is [fitting the noise without paying](../../connection-to-generalisation-and-robustness/fitting-the-noise-without-paying/README.md). |
+| Depth separation | n/a | One head is one layer, so there is no depth to compare with width. The question is asked of [the position-score transformer](../../connection-to-transformers/position-score-transformer/README.md#the-four-claims-on-this-page), which is a trained stack of layers; the cell is open there. |
+| Skip and norm | n/a | One head has no stack of layers to skip or to normalise. Skips around a stack of heads are on the page [attention](../../fundamentals-attention/attention/README.md). The question is asked of [the position-score transformer](../../connection-to-transformers/position-score-transformer/README.md#the-four-claims-on-this-page), which is a trained stack of layers; the cell is open there. |
+| Weight decay | open | Not measured on this page. The score of a head is a product of a query and a key under a softmax, so the head is not linear in its weights, and the theorems for a fixed kernel do not cover it. The page of the habit is [weight decay and early stopping](../../fundamentals-weight-decay-and-early-stopping/weight-decay-and-early-stopping/README.md). |
+| Flat minima | open | Not measured on this page. The score of a head is a product of a query and a key under a softmax, so the head is not linear in its weights, and the theorems for a fixed kernel do not cover it. The page of the habit is [flat minima](../../connection-to-regularisation-losses-and-games/flat-minima/README.md). |
+| Pruning | open | Not measured on this page. The score of a head is a product of a query and a key under a softmax, so the head is not linear in its weights, and the theorems for a fixed kernel do not cover it. The page of the habit is [lottery tickets](../../connection-to-generalisation-and-robustness/lottery-ticket/README.md). |
+| Forgetting | open | Not measured on this page. The score of a head is a product of a query and a key under a softmax, so the head is not linear in its weights, and the theorems for a fixed kernel do not cover it. The page of the habit is [pruning and forgetting](../../connection-to-generalisation-and-robustness/pruning-and-forgetting/README.md). |
+| Edge of stability | open | Not measured on this page. The score of a head is a product of a query and a key under a softmax, so the head is not linear in its weights, and the theorems for a fixed kernel do not cover it. The page of the habit is [the edge of stability](../../connection-to-how-training-works/edge-of-stability/README.md). |
+| Same kernel | open | Not measured on this page. The score of a head is a product of a query and a key under a softmax, so the head is not linear in its weights, and the theorems for a fixed kernel do not cover it. The page of the habit is [same kernel](../../connection-to-similarity-and-counting/same-kernel-early-access/README.md). |
 
 ## 10. What to do with it, and what is not shown
 

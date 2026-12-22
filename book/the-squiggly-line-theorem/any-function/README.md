@@ -2,6 +2,7 @@
 
 **In the repository:**
 [`Compression.lean`](Compression.lean),
+[`Instances.lean`](Instances.lean),
 [`TentCloser.lean`](../../connection-to-the-wind-tunnel/folds/TentCloser.lean).
 **You need:** the chapter [The theorem for sines](../the-sine/README.md).
 
@@ -136,6 +137,23 @@ a higher frequency draws more power. So it is tempting to read "steeper"
 as "costs more energy". The theorem proves bounds on a slope and on a
 distance. It says nothing about power, heat or effort.
 
+## Models that meet the conditions
+
+The theorem asks three things of a random model: every draw covers the labels within a reach, every draw has a slope
+limit, and the output has the same distribution at every input. In Lean the three are one structure,
+`MEETS_THE_CONDITIONS_OF_THE_THEOREM`, the four claims are one statement, `OBEYS_THE_FOUR_CLAIMS`, and one theorem joins
+them, `a_model_that_meets_the_conditions_obeys_the_four_claims` ([`Instances.lean`](Instances.lean)). To put a new
+model under the theorem, prove the three conditions for it. Three models of the book are proved to meet them:
+
+- the egg carton with one dominant term (`the_egg_carton_meets_the_conditions_of_the_theorem`, the chapter
+  [The egg carton](../../connection-to-egg-cartons/the-egg-carton/README.md));
+- the sinusoidal score of an attention head with a dominant channel
+  (`the_sinusoidal_score_meets_the_conditions_of_the_theorem`, the chapter
+  [The egg carton transformer](../../connection-to-egg-cartons/the-egg-carton-transformer/README.md));
+- the tent wave with a random shift, which a stack of tent layers is a squeezed draw of
+  (`the_tent_wave_meets_the_conditions_of_the_theorem`, the chapter
+  [Folds](../../connection-to-the-wind-tunnel/folds/README.md)).
+
 ## What is not shown
 
 The theorem says what squeezing does. It does not say how squiggly a
@@ -146,11 +164,13 @@ such a network as it grows. That is the open half of claim 2 of the chapter [Two
 
 ## The four claims on this page
 
-The four claims of [the theorem for sines](../the-sine/README.md) are the distance is squeezed, the average nearest distance vanishes,
-the loss is flat, and a small warp fits any target. Here is what this page says about each, and about two questions
-the theorem does not ask: does the model learn faster, and does it show double descent. The strongest status is
-**proved** (in Lean), then **measured**, **argued** (a reason in words, not yet a Lean theorem), **open**, and **refuted**
-(measured, and the prediction failed). **n/a** means the page trains nothing.
+The four claims of [the theorem for sines](../../the-squiggly-line-theorem/the-sine/README.md) are the distance is squeezed, the average nearest distance vanishes,
+the loss is flat, and a small warp fits any target. Here is what this page says about each, for its own model.
+The rows after the first four are questions the theorem does not ask: four about learning and robustness, and then
+the nine habits of the table "If you train models" in the [README](../../../README.md#if-you-train-models).
+The strongest status is **proved** (in Lean), then **measured**, **argued** (a reason in words, or a theorem for
+a wider class of models that is applied here in words), **open**, and **refuted** (measured, and the prediction
+failed). **n/a** means the question cannot be asked of this model, or is asked of its trained form in another row.
 
 | Claim | Status | Why |
 |---|---|---|
@@ -162,20 +182,15 @@ the theorem does not ask: does the model learn faster, and does it show double d
 | Double descent | open | no test error is computed here. A statement for any squeezed model, about where the test error peaks as the squeeze grows, would put the double descent pages under one theorem. |
 | Robustness | open | the slope tax is proved for any model, which is why closeness costs steepness, but a statement that a squeezed model is less robust to a small change of the input is not made here ([the dimpled manifold](../../connection-to-generalisation-and-robustness/dimpled-manifold/README.md) is the place). |
 | Spectral bias | open | whether a squeezed model learns its low frequencies first and its high ones later is not studied here ([spectral bias](../../fundamentals-strong-directions-first/spectral-bias/README.md) is the place). |
-
-## Habits of training (TODO)
-
-The table "If you train models" in the [README](../../../README.md#if-you-train-models) lists habits of practitioners, and each has a page of the book. Each is a column of the variants table, and for this page it is **open** unless the row says otherwise. TODO: for each, state whether it holds for the model of this page, with a result or a reason:
-
-- TODO: **Benign overfitting**: a fit to noisy labels does no harm to new inputs, for this model? ([page](../../connection-to-generalisation-and-robustness/fitting-the-noise-without-paying/README.md))
-- TODO: **Depth separation**: depth gives turns that width cannot match, for this model? ([page](../../fundamentals-depth-against-width/depth-against-width/README.md))
-- TODO: **Skip and norm**: skips and normalisation keep the signal alive in a deep model, for this model? ([page](../../fundamentals-skips-and-normalisation/skip-and-norm/README.md))
-- TODO: **Weight decay**: weight decay and early stopping raise a floor under every direction, for this model? ([page](../../fundamentals-weight-decay-and-early-stopping/weight-decay-and-early-stopping/README.md))
-- TODO: **Flat minima**: what flatness means for this model, for this model? ([page](../../connection-to-regularisation-losses-and-games/flat-minima/README.md))
-- TODO: **Pruning**: how many weights can be dropped, for this model? ([page](../../connection-to-generalisation-and-robustness/lottery-ticket/README.md))
-- TODO: **Forgetting**: how far fine-tuning moves what was learned, for this model? ([page](../../connection-to-generalisation-and-robustness/pruning-and-forgetting/README.md))
-- TODO: **Edge of stability**: the largest stable step size, for this model? ([page](../../connection-to-how-training-works/edge-of-stability/README.md))
-- TODO: **Same kernel**: models with the same kernel predict alike, for this model? ([page](../../connection-to-similarity-and-counting/same-kernel-early-access/README.md))
+| Benign overfitting | n/a | the theorem is about any random function at the start. A habit of training needs a model with weights and a rule that changes them, and the theorem has neither. Each row of [the variants table](../../the-squiggly-line-theorem/the-sine/README.md#variants) asks the question of its own model. |
+| Depth separation | n/a | the theorem is about one function, however it is built. [Folds](../../connection-to-the-wind-tunnel/folds/README.md) answers the question for ReLU networks. |
+| Skip and norm | n/a | the theorem has no layers. [Folds](../../connection-to-the-wind-tunnel/folds/README.md) is the row with a stack. |
+| Weight decay | n/a | the theorem is about any random function at the start. A habit of training needs a model with weights and a rule that changes them, and the theorem has neither. Each row of [the variants table](../../the-squiggly-line-theorem/the-sine/README.md#variants) asks the question of its own model. |
+| Flat minima | n/a | the theorem is about any random function at the start. A habit of training needs a model with weights and a rule that changes them, and the theorem has neither. Each row of [the variants table](../../the-squiggly-line-theorem/the-sine/README.md#variants) asks the question of its own model. |
+| Pruning | n/a | the theorem is about any random function at the start. A habit of training needs a model with weights and a rule that changes them, and the theorem has neither. Each row of [the variants table](../../the-squiggly-line-theorem/the-sine/README.md#variants) asks the question of its own model. |
+| Forgetting | n/a | the theorem is about any random function at the start. A habit of training needs a model with weights and a rule that changes them, and the theorem has neither. Each row of [the variants table](../../the-squiggly-line-theorem/the-sine/README.md#variants) asks the question of its own model. |
+| Edge of stability | n/a | the theorem is about any random function at the start. A habit of training needs a model with weights and a rule that changes them, and the theorem has neither. Each row of [the variants table](../../the-squiggly-line-theorem/the-sine/README.md#variants) asks the question of its own model. |
+| Same kernel | n/a | the theorem is about any random function at the start. A habit of training needs a model with weights and a rule that changes them, and the theorem has neither. Each row of [the variants table](../../the-squiggly-line-theorem/the-sine/README.md#variants) asks the question of its own model. |
 
 ## Run it yourself
 

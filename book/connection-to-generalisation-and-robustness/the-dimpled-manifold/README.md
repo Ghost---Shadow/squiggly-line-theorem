@@ -205,6 +205,34 @@ story: the loss counts the vertical one, and the step off the sheet is the
 nearest one. That the loss is blind to the slope across the sheet is the
 point of the chapter [What the loss cannot see](../../the-squiggly-line-theorem/the-blind-loss/README.md).
 
+## The four claims on this page
+
+The four claims of [the theorem for sines](../../the-squiggly-line-theorem/the-sine/README.md) are the distance is squeezed, the average nearest distance vanishes,
+the loss is flat, and a small warp fits any target. Here is what this page says about each for the dimpled function, with the slope across the sheet as the dial,
+and about the other columns of the [table of variants](../../the-squiggly-line-theorem/the-sine/README.md#variants). The strongest status is
+**proved** (in Lean), then **measured**, **argued** (a reason in words, not yet a Lean theorem), **open**, and **refuted**
+(measured, and the prediction failed). **n/a** means the question cannot be asked of this model.
+
+| Claim | Status | Why |
+|---|---|---|
+| Squeezed | proved | at a real data point the nearest distance is between the vertical error over `√(1 + (total slope limit)²)` and the vertical error over the slope across the sheet (`nearest_distance_of_dimpled_model_is_between_two_bounds`, [the statement](#the-statement)). |
+| Vanishes | proved | the same theorem: at every data point the nearest distance is at most the vertical error over the slope, so its average goes to zero as the slope grows. **Measured**: the median falls from 0.2784 at slope 1 to 0.00791 at slope 100 ([Run it yourself](#run-it-yourself)). |
+| Flat | proved | `loss_on_the_manifold_does_not_see_the_dimple_slope`: on real data every loss is the same at every slope. This is more than the claim asks. The loss is the same at each data point, not only on average. |
+| Warp | proved | `any_label_is_one_step_off_the_manifold` and `length_of_dimple_step_equals_error_over_slope`: a step of length error over slope, straight off the sheet, makes the function give any label. The step does not move along the sheet (`dimple_does_not_move_along_the_manifold`). |
+| Learns faster | open | nothing is trained here. The page says only that the loss leaves the slope free ([What is not shown](#what-is-not-shown)). |
+| Double descent | open | nothing is fitted, and no test error is computed. |
+| Robustness | proved | this is the subject of the page. A step off the sheet of length error over slope changes the output to any label (`any_label_is_one_step_off_the_manifold`), and no point of the curve is nearer to the data point than the error over `√(1 + (total slope limit)²)` (`nearest_distance_of_dimpled_model_is_between_two_bounds`). So a steep slope across the sheet means a short adversarial step. **Measured**: the nearest distance is 35.2 times smaller at slope 100 than at slope 1, with the same loss. |
+| Spectral bias | open | nothing is trained, so there is no order of learning to ask about yet. |
+| Benign overfitting | open | nothing is fitted to noisy labels here. |
+| Depth separation | n/a | the model has no layers. It is a profile plus the slope times the height. The question is asked of [folds](../../connection-to-the-wind-tunnel/folds/README.md#the-four-claims-on-this-page), a stack of ReLU layers. |
+| Skip and norm | n/a | no layers, so no skips and no normalisation. The question is asked of [folds](../../connection-to-the-wind-tunnel/folds/README.md#the-four-claims-on-this-page), a stack of ReLU layers. |
+| Weight decay | open | the loss leaves the slope across the sheet free ([What is not shown](#what-is-not-shown)). Whether a penalty on the weights picks a small slope is not studied here. |
+| Flat minima | open | not studied here. The loss on real data is the same at every slope, but the page does not ask what a flat minimum says about the fit. |
+| Pruning | open | nothing is trained or pruned. |
+| Forgetting | open | there is one task, and nothing is trained. |
+| Edge of stability | open | no gradient step is taken, so no step size is studied. |
+| Same kernel | open | the page does not write the model with a kernel. |
+
 ## Run it yourself
 
 [`the_dimpled_manifold.ipynb`](the_dimpled_manifold.ipynb)

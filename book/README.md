@@ -238,6 +238,7 @@ Neither chapter is a step towards solving its problem, and each says so.
 |---|---|
 | [The waves of the primes](connection-to-famous-problems/the-waves-of-the-primes/README.md) | The Riemann zeta function as a sum of waves, and what two primes can cover. |
 | [The squiggly line and the Riemann zeta function](connection-to-famous-problems/riemann-hypothesis/README.md) | Early access. |
+| [Waves fitted to the primes](connection-to-famous-problems/waves-fitted-to-the-primes/README.md) | Early access. A placeholder: the model and the questions that are open about it. |
 | [Parity is a zigzag](connection-to-famous-problems/parity-is-a-zigzag/README.md) | Why counting squiggles proves some lower bounds, and why it is not expected to settle P versus NP. |
 
 ### Part XXIV. Connection to the shape of a network
@@ -298,6 +299,8 @@ More pages will be added to this part as the subject grows. The Fourier series; 
 |---|---|
 | [Sums of waves and fractal curves](connection-to-surfaces-and-waves/the-wave-series/README.md) | The slope of a sum of waves, and when a series of waves keeps a finite slope: the geometric case, proved and measured. |
 | [Is a Fourier series a fractal?](connection-to-surfaces-and-waves/fourier-fractal/README.md) | Early access. |
+| [A stack of sine layers](connection-to-surfaces-and-waves/a-stack-of-sine-layers/README.md) | Early access. A placeholder: the model and the questions that are open about it. |
+| [A trained wave series](connection-to-surfaces-and-waves/a-trained-wave-series/README.md) | Early access. A placeholder: the model and the questions that are open about it. |
 
 ### Part XXVIII. Connection to heat and smoothing
 
@@ -307,6 +310,7 @@ More pages will be added to this part as the subject grows.
 |---|---|
 | [Heat: smoothing as a way to be less steep](connection-to-heat-and-smoothing/heat/README.md) | Averaging a curve against a bell makes it less steep: the slope bound M over root pi t, how far heat moves a curve, the sandwich, and input noise as heat. |
 | [Heat and the squiggly line](connection-to-heat-and-smoothing/heat-equation/README.md) | Early access. |
+| [A denoiser that runs heat backwards](connection-to-heat-and-smoothing/a-denoiser-that-runs-heat-backwards/README.md) | Early access. A placeholder: the model and the questions that are open about it. |
 
 ### Part XXIX. Connection to gated layers
 
@@ -348,6 +352,7 @@ Three chapters that carry the theorem into neural networks: folds buy squiggle, 
 |---|---|
 | [Travel](why-networks-obey-it/travel/README.md) | A bigger model does not start lower. It starts nearer to a fit. |
 | [The kernel](why-networks-obey-it/the-kernel/README.md) | Training sees only the kernel; one factor per step; double descent. |
+| [A deep network in its kernel regime](why-networks-obey-it/a-deep-network-in-its-kernel-regime/README.md) | Early access. A placeholder: the model and the questions that are open about it. |
 
 ### Part XXXIII. Details: the theorem
 
@@ -419,6 +424,7 @@ A checklist for a training run, the formulas behind it, and an index from each p
 | [Rules of thumb for generative and shape models](rules-of-thumb/generative-and-shape-models/README.md) | GANs, diffusion, sampling and distance fields. |
 | [Rules of thumb for looped models and test-time compute](rules-of-thumb/looped-models-and-test-time-compute/README.md) | Repeating a layer; voting, retrying and looping on one question. |
 | [Formulas: from the settings you have to the settings you need](rules-of-thumb/formulas/README.md) | The formulas that compute a setting instead of guessing it. |
+| [Fixing the hyperparameters of a repository](rules-of-thumb/fixing-a-repository/README.md) | From a repository that trains a model to a report: each hyperparameter, its old and new value, the rule and the formula. |
 | [Rules of thumb, by page of the book](rules-of-thumb/inverted-index/README.md) | From each page to its rules. |
 
 ### Back matter

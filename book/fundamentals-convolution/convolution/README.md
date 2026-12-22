@@ -186,6 +186,34 @@ squeeze in the exact sense of the chapter [The theorem for any function](../../t
 factor, and no better in loss. This is the first of the three answers of
 the chapter [Three ways to combine slope](../../a-map/combining-slope/README.md): stacking multiplies slope.
 
+## The four claims on this page
+
+The four claims of [the theorem for sines](../../the-squiggly-line-theorem/the-sine/README.md) are the distance is squeezed, the average nearest distance vanishes,
+the loss is flat, and a small warp fits any target. Here is what this page says about each, for a signal read with strides, where the dial is the number of strides and each stride squeezes by two, and about
+thirteen questions the theorem does not ask, from learning faster to having the same kernel. The strongest status is
+**proved** (in Lean), then **measured**, **argued** (a reason in words, not yet a Lean theorem), **open**, and **refuted**
+(measured, and the prediction failed). **n/a** means the question cannot be asked of this model.
+
+| Claim | Status | Why |
+|---|---|---|
+| Squeezed | argued | A stride is the squeeze `COMPRESS 2` (`stride_is_squeezing`, proved), so the two bounds of the chapter [The theorem for any function](../../the-squiggly-line-theorem/any-function/README.md) are read for a factor of two. The slope half is proved here: `stride_doubles_the_slope`. The reach half, closer by the same factor, is not written as a Lean theorem for a strided signal. |
+| Vanishes | argued | Two squeezes multiply their factors (`squeezing_twice_multiplies_the_factors`), so `k` strides are a squeeze by `2^k`, and the general theorem then puts the average nearest distance under `reach / 2^k`. This is for real positions. The strided layer on whole-number positions was not run ([Run it yourself](#run-it-yourself)). |
+| Flat | argued | [How this meets the squiggly line](#how-this-meets-the-squiggly-line) says a stride is no better in loss, by the general theorem. That theorem needs the output to have the same distribution at every position, and the page does not state this for a signal. |
+| Warp | argued | [Why it is true](#why-it-is-true) says everything proved about squeezing applies to a stride, and the warp is part of it: a signal that reaches every label within a reach fits any target after a warp of at most half that reach, once strided. Not written as a Lean theorem for a strided signal. |
+| Learns faster | open | Nothing is trained on this page. Whether a network with more strides reaches a given loss in fewer steps is not studied ([A model that learns](../../the-squiggly-line-theorem/a-model-that-learns/README.md) asks it for sines). |
+| Double descent | open | No test error is computed here ([Double descent](../../connection-to-double-descent/double-descent/README.md)). |
+| Robustness | proved | `convolution_slope_is_at_most_summed_kernel`: when the input changes by at most `max_gap` at every position, the output of a layer changes by at most the summed kernel sizes times `max_gap`, at any length of signal. Measured: the ratio never passed 1, and a search reached 1.000 at every kernel width from 1 to 9. Each stride doubles the slope of what the later layers see (`stride_doubles_the_slope`), which is the cost of the squeeze ([the dimpled manifold](../../connection-to-generalisation-and-robustness/dimpled-manifold/README.md) says it for networks). |
+| Spectral bias | open | Not studied here: whether a convolution learns its low frequencies before its high ones ([Spectral bias: strong directions first](../../fundamentals-strong-directions-first/spectral-bias/README.md) does it for a fixed kernel). |
+| Benign overfitting | open | No noisy labels are fitted here ([Benign overfitting: fitting the noise without paying for it](../../connection-to-generalisation-and-robustness/fitting-the-noise-without-paying/README.md)). |
+| Depth separation | open | `convolution_stack_reads_only_its_exact_window` says what depth adds here: `layer_count × (kernel_width − 1)` more positions in the window. The page does not compare a deep stack with one wide layer ([Depth against width](../../fundamentals-depth-against-width/depth-against-width/README.md)). |
+| Skip and norm | open | The layers of this page have no skip and no normalisation ([Skip connections and normalisation, as polarizers](../../fundamentals-skips-and-normalisation/skip-and-norm/README.md)). |
+| Weight decay | open | Nothing is trained here. The proved slope bound is the summed sizes of the kernel weights, so smaller weights give a gentler layer, but weight decay itself is not studied ([Weight decay and early stopping](../../fundamentals-weight-decay-and-early-stopping/weight-decay-and-early-stopping/README.md)). |
+| Flat minima | open | No loss is minimised here ([Flat minima: flatter is farther](../../connection-to-regularisation-losses-and-games/flat-minima/README.md)). |
+| Pruning | open | Not studied here ([Lottery tickets: what pruning costs](../../connection-to-generalisation-and-robustness/lottery-ticket/README.md)). |
+| Forgetting | open | Not studied here ([Pruning and forgetting](../../connection-to-generalisation-and-robustness/pruning-and-forgetting/README.md)). |
+| Edge of stability | open | Nothing is trained here, so no step size is chosen ([The edge of stability](../../connection-to-how-training-works/edge-of-stability/README.md)). |
+| Same kernel | open | Not studied here. The kernel of this page is the list of weights of a layer, which is another thing than the kernel of [Same kernel, same predictions (early access)](../../connection-to-similarity-and-counting/same-kernel-early-access/README.md). |
+
 ## Run it yourself
 
 The notebook [`convolution.ipynb`](convolution.ipynb)

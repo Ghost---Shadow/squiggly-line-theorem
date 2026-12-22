@@ -23,6 +23,10 @@ trades against which, not as a promise for a real network.
     python calculate.py forget-gate --steps 50                      # X9
     python calculate.py tries --chance-right 0.3 --failure-allowed 0.01   # Q2
     python calculate.py loops --tolerance 0.001 --first-distance 1 --shrink-factor 0.5   # Q3
+    python calculate.py repository settings.json --text     # check the settings of a repository
+
+The command `repository` is described on the page fixing-a-repository; probe.py, next to this file,
+measures the numbers that no file of a repository holds.
 
 Describing the spectrum of a report. Either give the lists with `--strengths` and `--signals`
 (one number per pattern), or give `--patterns K`, `--strongest S` and `--signal A`, and then
@@ -112,6 +116,550 @@ def run_factor(args, formulas):
     show(result)
 
 
+# The command `repository`: the page fixing-a-repository/README.md is its specification.
+
+NOT_DECIDED = "not decided by the rules"
+LEFT = "left as it was"
+LINEAR = "proved for a model linear in its weights"
+ADAPTIVE = ("adam", "adamw", "adadelta", "rmsprop", "adagrad")
+
+WORDS = {
+    "schedule": ("constant", "cosine", "linear", "step", "other"),
+    "optimizer": ("sgd",) + ADAPTIVE + ("other",),
+    "loss": ("cross_entropy", "squared_error", "other"),
+    "activation": ("relu", "leaky_relu", "gelu", "tanh", "other"),
+    "normalisation": ("none", "batch", "layer", "other"),
+}
+FLAGS = ("stops_on_held_out_data", "skips", "augmentation", "recurrent")
+# key -> (smallest, largest) allowed
+NUMBERS = {
+    "steps": (1, None), "warmup_steps": (0, None), "schedule_factor": (0, None), "schedule_every": (1, None),
+    "batch_size": (1, None), "learning_rate": (0, None), "momentum": (0, 1), "clip_norm": (0, None),
+    "weight_decay": (0, None), "dropout": (0, 1), "label_smoothing": (0, 1), "parameters": (1, None),
+    "depth": (1, None), "train_examples": (1, None), "outputs": (1, None),
+    "sharpness_at_start": (None, None), "sharpness_after_start": (None, None),
+    "dead_unit_share": (0, 1), "feature_size": (0, None), "noise_variance": (0, None),
+    "clipped_share": (0, 1),
+}
+COUNTS = ("steps", "warmup_steps", "schedule_every")
+PROBES = {
+    "sharpness_at_start": "probe.get_sharpness", "sharpness_after_start": "probe.get_sharpness",
+    "layer_gains": "probe.get_layer_gains", "dead_unit_share": "probe.get_dead_unit_share",
+    "feature_size": "probe.get_feature_size", "parameters": "probe.count_parameters",
+    "clipped_share": "probe.get_clipped_share",
+}
+
+
+def get_checked_settings(settings):
+    """Refuse an unknown key or a value of the wrong kind: either would silently change the report."""
+    if not isinstance(settings, dict):
+        sys.exit("the settings file must hold one JSON object")
+
+    def is_number(value):
+        return isinstance(value, (int, float)) and not isinstance(value, bool) and math.isfinite(value)
+
+    for key, value in settings.items():
+        if key == "read_from":
+            if not (isinstance(value, dict) and all(isinstance(place, str) for place in value.values())):
+                sys.exit('read_from must be an object such as {"learning_rate": "train.py:42"}')
+        elif key == "layer_gains":
+            if not (isinstance(value, list) and value and all(
+                    is_number(item[-1] if isinstance(item, list) and item else item) for item in value)):
+                sys.exit("layer_gains must be a list of numbers or of [name, gain] pairs")
+        elif key in WORDS:
+            if value not in WORDS[key]:
+                sys.exit(f"{key} must be one of {', '.join(WORDS[key])}; got {value!r}")
+        elif key in FLAGS:
+            if not isinstance(value, bool):
+                sys.exit(f"{key} must be true or false; got {value!r}")
+        elif key in NUMBERS:
+            smallest, largest = NUMBERS[key]
+            if not (is_number(value)
+                    and (smallest is None or value >= smallest) and (largest is None or value <= largest)):
+                sys.exit(f"{key} has a value that is not a number in its range: {value!r}"
+                         " (leave a key out if it is not known)")
+            if key in COUNTS and value != int(value):
+                sys.exit(f"{key} must be a whole number; got {value!r}")
+        else:
+            sys.exit(f"unknown key: {key!r} (the keys are those of the page fixing-a-repository)")
+    for key in ("momentum", "dropout"):
+        if settings.get(key) == 1:
+            sys.exit(f"{key} must be below 1")
+    return settings
+
+
+def get_text_of(value):
+    return f"{value:.6g}" if isinstance(value, float) else str(value)
+
+
+def get_needs(keys):
+    return ", ".join(f"{key} ({PROBES[key]})" if key in PROBES else key for key in keys)
+
+
+def get_entry(hyperparameter, old, new, rule, label, formula, measured=(), missing=()):
+    entry = {"hyperparameter": hyperparameter, "old": old, "new": new, "rule": rule, "label": label,
+             "formula": formula, "measured": list(measured)}
+    if missing:
+        entry["needs"] = get_needs(missing)
+    return entry
+
+
+def get_sum_of_learning_rates(settings):
+    """The sum over the run, as the page says. Returns (sum or None, formula, missing keys)."""
+    keys = ["learning_rate", "steps", "schedule", "warmup_steps"]
+    if settings.get("schedule") == "step":
+        keys += ["schedule_factor", "schedule_every"]
+    missing = [key for key in keys if key not in settings]
+    if missing:
+        return None, "the sum of the learning rates needs " + ", ".join(missing), missing
+    if settings["schedule"] == "other":
+        return None, "the page gives no sum of the learning rates for the schedule 'other'", []
+    rate, steps, warmup = settings["learning_rate"], int(settings["steps"]), int(settings["warmup_steps"])
+    if settings["schedule"] == "constant":
+        total, formula = rate * steps, f"{get_text_of(rate)} * {steps}"
+    elif settings["schedule"] in ("cosine", "linear"):
+        total, formula = rate * steps / 2, f"{get_text_of(rate)} * {steps} / 2"
+    else:
+        factor, every = settings["schedule_factor"], int(settings["schedule_every"])
+        full, rest = divmod(steps, every)
+        total = rate * (every * math.fsum(factor ** cut for cut in range(full)) + rest * factor ** full)
+        formula = (f"{get_text_of(rate)} * ({every} * sum of {get_text_of(factor)}^i for i below {full}"
+                   f" + {rest} * {get_text_of(factor)}^{full})")
+    if warmup and settings["schedule"] in ("constant", "step"):
+        # the warm-up rises in a straight line, so it gives half of what its steps would have given;
+        # a cosine or linear schedule that falls to zero after the warm-up still sums to half the run
+        total -= rate * warmup / 2
+        formula += f" - {get_text_of(rate)} * {warmup} / 2"
+    if total <= 0:
+        return None, f"the sum of the learning rates = {formula} is not above zero", []
+    return total, f"sum of the learning rates = {formula} = {get_text_of(total)}", []
+
+
+def get_ceilings(settings, formulas):
+    """The ceiling of O1 at each moment the sharpness was measured: {key: ceiling}."""
+    return {key: formulas.get_largest_learning_rate(settings[key], settings["momentum"])
+            for key in ("sharpness_at_start", "sharpness_after_start")
+            if settings.get(key, 0) > 0 and "momentum" in settings}
+
+
+def get_learning_rate_entry(settings, formulas):
+    old = settings["learning_rate"]
+    optimizer = settings.get("optimizer")
+    if optimizer is None:
+        return get_entry("learning_rate", old, NOT_DECIDED, "O1", LINEAR,
+                         "O1 and O2 are for gradient descent; the optimiser is not given", missing=["optimizer"])
+    if optimizer in ADAPTIVE and optimizer not in ("adam", "adamw"):
+        return get_entry("learning_rate", old, NOT_DECIDED, "O1", "no rule is about this optimiser",
+                         "O1 and O2 are for gradient descent; an adaptive step is not the learning rate"
+                         " times the gradient, and the checklist has a rule for Adam only (O6)")
+    if optimizer in ADAPTIVE:
+        return get_entry("learning_rate", old, NOT_DECIDED, "O6", "proved for Adam with no memory",
+                         "O1 and O2 are for gradient descent; an Adam step with no memory has the size of"
+                         " the learning rate whatever the sharpness")
+    if optimizer != "sgd":
+        return get_entry("learning_rate", old, NOT_DECIDED, "O1", LINEAR,
+                         "O1 and O2 are for gradient descent; the optimiser is 'other'")
+    sharpness_keys = ["sharpness_at_start", "sharpness_after_start"]
+    measured = [key for key in sharpness_keys if key in settings]
+    missing = [] if measured else list(sharpness_keys)
+    if "momentum" not in settings:
+        missing.append("momentum")
+    if missing:
+        return get_entry("learning_rate", old, NOT_DECIDED, "O1", LINEAR,
+                         "ceiling = 2 * (1 + momentum) / sharpness; not all of these are given",
+                         measured, missing)
+    ceilings = get_ceilings(settings, formulas)
+    if len(ceilings) < len(measured):
+        return get_entry("learning_rate", old, NOT_DECIDED, "O1", LINEAR,
+                         "a measured sharpness is not above zero, so there is no ceiling", measured)
+    momentum = settings["momentum"]
+    formula = "; ".join(
+        f"ceiling ({key}) = 2 * (1 + {get_text_of(momentum)}) / {get_text_of(settings[key])}"
+        f" = {get_text_of(ceiling)}" for key, ceiling in ceilings.items())
+    # a rate written as the ceiling itself must not count as above it because of rounding
+    slack = 1e-9
+    at_start, after_start = ceilings.get("sharpness_at_start"), ceilings.get("sharpness_after_start")
+    # O1 lowers the rate when it is above the ceiling of the run under way; a ceiling that is too low
+    # only at the start is the business of the warm-up (O3), when both moments were measured.
+    deciding = after_start if after_start is not None else at_start
+    if old > deciding * (1 + slack) and settings.get("clip_norm"):
+        clip = settings["clip_norm"]
+        formula += (f"; the learning rate {get_text_of(old)} is above it, and the gradient is clipped at"
+                    f" {get_text_of(clip)}. O1 is proved for steps that are not clipped")
+        if "clipped_share" not in settings:
+            return get_entry("learning_rate", old, NOT_DECIDED, "O1, O7", LINEAR,
+                             formula + ": measure the share of the steps that are clipped", measured,
+                             ["clipped_share"])
+        share = settings["clipped_share"]
+        measured = measured + ["clipped_share"]
+        if share > 0.1:      # the margin of the page
+            return get_entry("learning_rate", old, NOT_DECIDED, "O1, O7", LINEAR,
+                             formula + f"; {get_text_of(share)} of the steps are clipped, more than one tenth:"
+                             f" a clipped step has the length learning rate * clip_norm ="
+                             f" {get_text_of(old * clip)} whatever the sharpness", measured)
+        formula += f"; {get_text_of(share)} of the steps are clipped, at most one tenth, so O1 is applied"
+    if old > deciding * (1 + slack):
+        formula += (f"; the learning rate {get_text_of(old)} is above it; half the ceiling = {get_text_of(deciding / 2)}"
+                    f"; at the same step count the sum of learning rates falls by the factor"
+                    f" {get_text_of(deciding / 2 / old)}, so weak patterns are learned later (R1)")
+        if after_start is None:
+            formula += ("; the sharpness was measured at the start only: a warm-up may be enough,"
+                        " measure sharpness_after_start to tell")
+        return get_entry("learning_rate", old, deciding / 2, "O1", LINEAR, formula, measured)
+    if after_start is not None and at_start is not None and old > at_start * (1 + slack):
+        formula += (f"; the learning rate {get_text_of(old)} is above the ceiling of the start only:"
+                    " the warm-up (O3) deals with it")
+        return get_entry("learning_rate", old, LEFT, "O1", LINEAR, formula, measured)
+    smallest = min(ceilings.values())
+    half, quarter = smallest / 2, smallest / 4
+    formula += f"; half the smallest ceiling = {get_text_of(half)}; a quarter = {get_text_of(quarter)}"
+    if len(measured) == 1:
+        formula += f"; the sharpness was measured at one moment only ({measured[0]}) and may move in training"
+    new = half if old < quarter * (1 - slack) else LEFT
+    return get_entry("learning_rate", old, new, "O2", LINEAR, formula, measured)
+
+
+def get_warmup_entry(settings, formulas, new_rate=None):
+    old = settings.get("warmup_steps")
+
+    def get_warmup(new, formula, measured=(), missing=()):
+        return get_entry("warmup_steps", old, new, "O3", "argued", formula, measured, missing)
+
+    if old is not None and old > 0:
+        return get_warmup(LEFT, "there is a warm-up; O3 adds one only where there is none")
+    missing = [key for key in ("warmup_steps", "learning_rate", "momentum", "sharpness_at_start")
+               if key not in settings]
+    if missing:
+        return get_warmup(NOT_DECIDED, "needs the warm-up, the learning rate and the ceiling at the start",
+                          missing=missing)
+    sharpness, momentum = settings["sharpness_at_start"], settings["momentum"]
+    # the rate the run will have: the new one if O1 or O2 changed it
+    rate = new_rate if isinstance(new_rate, (int, float)) else settings["learning_rate"]
+    if sharpness <= 0:
+        return get_warmup(NOT_DECIDED, "the sharpness at the start is not above zero, so there is no ceiling",
+                          ["sharpness_at_start"])
+    ceiling = formulas.get_largest_learning_rate(sharpness, momentum)
+    formula = (f"ceiling at the start = 2 * (1 + {get_text_of(momentum)}) / {get_text_of(sharpness)}"
+               f" = {get_text_of(ceiling)}; learning rate {get_text_of(rate)}")
+    clip = settings.get("clip_norm")
+    if rate > ceiling * (1 + 1e-9) and clip and settings.get("clipped_share", 1) > 0.1:
+        # the same reason as for the learning rate: the ceiling is for steps that are not clipped
+        missing = [] if "clipped_share" in settings else ["clipped_share"]
+        return get_warmup(NOT_DECIDED, formula + f" is above it, and the gradient is clipped at {get_text_of(clip)}:"
+                          " the ceiling is for steps that are not clipped, and more than one tenth of the steps"
+                          " are clipped or their share is not measured", ["sharpness_at_start"], missing)
+    if rate > ceiling * (1 + 1e-9):
+        return get_warmup("add a warm-up", formula + f" is above it: start below {get_text_of(ceiling / 2)};"
+                          " the length is not decided by the rules", ["sharpness_at_start"])
+    return get_warmup(LEFT, formula + " is not above it", ["sharpness_at_start"])
+
+
+def get_held_out_entry(settings):
+    old = settings.get("steps")
+    held_out = settings.get("stops_on_held_out_data")
+    label = "proved (the step chosen is within twice the estimate's error of the best)"
+    if held_out is None:
+        return get_entry("steps", old, NOT_DECIDED, "T3", label,
+                         "are the weights kept chosen on data set aside?", missing=["stops_on_held_out_data"])
+    if held_out:
+        return get_entry("steps", old, LEFT, "T3", label, "the kept weights are chosen on held-out data")
+    return get_entry("steps", old, "set data aside and keep the weights of its lowest loss", "T3", label,
+                     "the kept weights are not chosen on held-out data; the share to set aside is not decided"
+                     " by the rules")
+
+
+def get_noise_level_entry(settings):
+    old = settings.get("steps")
+    noise = settings["noise_variance"]
+    if "loss" not in settings:
+        return get_entry("steps", old, NOT_DECIDED, "T2", LINEAR, "T2 is for squared error", missing=["loss"])
+    return get_entry("steps", old, f"stop when the mean squared training error reaches {get_text_of(noise)}",
+                     "T2", LINEAR, f"mean squared training error <= noise variance = {get_text_of(noise)}",
+                     ["noise_variance"])
+
+
+def get_optimizer_entry(settings):
+    old = settings["optimizer"]
+
+    def get_optimizer(new, formula, missing=()):
+        label = "proved for Adam with no memory" if old in ("adam", "adamw") else "no rule is about this optimiser"
+        return get_entry("optimizer", old, new, "O5", label, formula, missing=missing)
+
+    if old == "adamw":
+        return get_optimizer(LEFT, "the decay is already applied outside Adam's rescaling")
+    if old != "adam":
+        return get_optimizer(NOT_DECIDED, "O5 speaks only of adam with a weight decay")
+    if "weight_decay" not in settings:
+        return get_optimizer(NOT_DECIDED, "O5 depends on whether there is a weight decay", ["weight_decay"])
+    decay = settings["weight_decay"]
+    if decay > 0:
+        return get_optimizer("adamw", f"weight decay {get_text_of(decay)} > 0 inside adam is divided away"
+                             " by its rescaling")
+    return get_optimizer(LEFT, "no weight decay, so nothing is divided away")
+
+
+def get_weight_decay_entry(settings, formulas):
+    old = settings["weight_decay"]
+    optimizer = settings.get("optimizer")
+
+    def get_decay(label, formula, missing=()):
+        return get_entry("weight_decay", old, NOT_DECIDED, "R1", label, formula, missing=missing)
+
+    if optimizer is None:
+        return get_decay(LINEAR, "the floor of R1 is for gradient descent", ["optimizer"])
+    if optimizer != "sgd":
+        return get_decay("", "the floor of R1 is in the units of gradient descent")
+    total, formula, missing = get_sum_of_learning_rates(settings)
+    if total is None:
+        return get_decay(LINEAR, formula, missing)
+    # one step of size `total` has the same sum of learning rates as the whole run
+    floor = formulas.get_matching_weight_decay(total, 1)
+    side = "below the floor, so it changes little" if old < floor else "not below the floor"
+    return get_decay(LINEAR, f"{formula}; floor = 1 / {get_text_of(total)} = {get_text_of(floor)};"
+                     f" the weight decay {get_text_of(old)} is {side}; the value is not decided:"
+                     " choose it on held-out data")
+
+
+def get_dropout_entry(settings):
+    drop = settings["dropout"]
+    label = "proved for squared error"
+
+    def get_dropout(formula, measured=(), missing=()):
+        return get_entry("dropout", drop, NOT_DECIDED, "R3", label, formula, measured, missing)
+
+    if drop == 0:
+        return get_dropout("no dropout, so it adds no weight decay")
+    if "feature_size" not in settings:
+        return get_dropout("weight decay added = feature_size * d / (1 - d)", missing=["feature_size"])
+    size = settings["feature_size"]
+    added = size * drop / (1 - drop)
+    formula = (f"weight decay added = {get_text_of(size)} * {get_text_of(drop)} / (1 - {get_text_of(drop)})"
+               f" = {get_text_of(added)}")
+    if "weight_decay" in settings:
+        formula += f", next to the weight decay {get_text_of(settings['weight_decay'])}"
+    return get_dropout(formula, ["feature_size"])
+
+
+def get_label_smoothing_entry(settings):
+    old = settings.get("label_smoothing")
+    label = "proved; that the four do the same job is argued"
+
+    def get_smoothing(new, formula, missing=()):
+        return get_entry("label_smoothing", old, new, "R4", label, formula, missing=missing)
+
+    if "loss" not in settings:
+        return get_smoothing(NOT_DECIDED, "R4 is for cross-entropy with hard labels", ["loss"])
+    if settings["loss"] != "cross_entropy":
+        return get_smoothing(NOT_DECIDED, "R4 is for cross-entropy with hard labels")
+    floors = [f"{key} = {get_text_of(settings[key])}"
+              for key in ("steps", "weight_decay", "dropout", "label_smoothing") if settings.get(key, 0) > 0]
+    if floors:
+        return get_smoothing(LEFT, "the loss has a floor: " + ", ".join(floors))
+    missing = [key for key in ("weight_decay", "dropout", "label_smoothing") if key not in settings]
+    if missing:
+        return get_smoothing(NOT_DECIDED, "is there any floor?", missing)
+    # `steps` left out means, by step 2 of the page, that the repository has no fixed step count
+    return get_smoothing("add label smoothing", "no fixed step count, weight decay, dropout or label"
+                         " smoothing; the value is not decided by the rules")
+
+
+def get_size_entry(settings):
+    old = settings["parameters"]
+
+    def get_model_size(new, formula, missing=()):
+        return get_entry("parameters", old, new, "S1", LINEAR, formula, ["parameters"], missing)
+
+    missing = [key for key in ("train_examples", "outputs") if key not in settings]
+    if missing:
+        return get_model_size(NOT_DECIDED, "numbers to fit = train_examples * outputs", missing)
+    examples, outputs = settings["train_examples"], settings["outputs"]
+    numbers = examples * outputs
+    ratio = old / numbers
+    formula = (f"numbers to fit = {get_text_of(examples)} * {get_text_of(outputs)} = {get_text_of(numbers)};"
+               f" parameters / numbers = {get_text_of(old)} / {get_text_of(numbers)} = {get_text_of(ratio)}")
+    if 0.5 <= ratio <= 2:     # the margin of the page
+        loose = ("; with a loss that is not the squared error the count of numbers to fit is loose"
+                 if settings.get("loss") in ("cross_entropy", "other") else "")
+        return get_model_size(NOT_DECIDED, formula + ": near the threshold (S1). The rules say to leave the"
+                              f" band from {get_text_of(numbers / 2)} to {get_text_of(2 * numbers)} parameters"
+                              " and do not say to which side without the noise level (S4)" + loose)
+    return get_model_size(LEFT, formula + ": not between half and twice the threshold (S2; three parameters"
+                          " for each number is only a rule of thumb)")
+
+
+def get_initialisation_entry(settings):
+    label = "the gain product is proved; that He initialisation is that choice is recollected"
+    gains = [item[-1] if isinstance(item, list) else item for item in settings.get("layer_gains", [])]
+    product = math.prod(gains) if gains else None
+    measured = ["layer_gains"] if gains else []
+
+    def get_initialisation(new, formula, missing=()):
+        return get_entry("initialisation", product, new, "A1", label, formula, measured, missing)
+
+    normalisation = settings.get("normalisation")
+    if normalisation is None:
+        return get_initialisation(NOT_DECIDED, "A1 depends on whether there is normalisation", ["normalisation"])
+    if normalisation != "none":
+        return get_initialisation(LEFT, "with normalisation the layers are rescaled")
+    if not gains:
+        return get_initialisation(NOT_DECIDED, "needs the product of the layer gains", ["layer_gains"])
+    formula = f"product of the {len(gains)} layer gains = {get_text_of(float(product))}"
+    if 0.5 <= product <= 2:   # the margin of the page
+        return get_initialisation(LEFT, formula + ", inside one half to two")
+    return get_initialisation("initialise for a gain of one per layer and measure again",
+                              formula + ", outside one half to two (He initialisation for ReLU layers,"
+                              " zero biases)")
+
+
+def get_activation_entry(settings):
+    old = settings.get("activation")
+    share = settings.get("dead_unit_share")
+
+    def get_activation(new, formula, missing=()):
+        return get_entry("activation", old, new, "A5", "proved (a leaky ReLU merges no two inputs)", formula,
+                         [] if share is None else ["dead_unit_share"], missing)
+
+    if old is None:
+        return get_activation(NOT_DECIDED, "A5 is for relu", ["activation"])
+    if old == "leaky_relu":
+        return get_activation(LEFT, "already a leaky ReLU")
+    if old != "relu":
+        return get_activation(NOT_DECIDED, "A5 speaks only of relu")
+    if share is None:
+        return get_activation(NOT_DECIDED, "needs the share of dead units", ["dead_unit_share"])
+    formula = f"dead unit share = {get_text_of(share)}"
+    if share > 0.1:           # the margin of the page
+        return get_activation("leaky_relu", formula + ", above one tenth")
+    return get_activation(LEFT, formula + ", not above one tenth")
+
+
+def get_clip_entry(settings):
+    limit = settings["clip_norm"]
+    optimizer = settings.get("optimizer")
+
+    def get_clip(formula):
+        return get_entry("clip_norm", limit, LEFT, "O7", "proved", formula)
+
+    if optimizer != "sgd":
+        return get_clip("the travel bound is for gradient descent; no number for optimiser "
+                        + (repr(optimizer) if optimizer else "not given"))
+    total, formula, missing = get_sum_of_learning_rates(settings)
+    if total is None:
+        return get_clip(formula)
+    if "momentum" not in settings:
+        return get_clip(formula + "; the travel bound needs momentum")
+    momentum = settings["momentum"]
+    farthest = total * limit / (1 - momentum)
+    bound = f"{get_text_of(total)} * {get_text_of(limit)}"
+    if momentum:
+        # the velocity of clipped gradients can reach limit / (1 - momentum)
+        bound += f" / (1 - {get_text_of(momentum)})"
+    return get_clip(f"{formula}; the weights travel at most {bound} = {get_text_of(farthest)}")
+
+
+def get_batch_entry(settings):
+    return get_entry("batch_size", settings["batch_size"], NOT_DECIDED, "O4", LINEAR,
+                     "if you change it, change the learning rate by the same factor, up to the ceiling of O1")
+
+
+def get_repository_report(settings, formulas):
+    """One entry per hyperparameter: O1 and O3 first, then T3 and T2, then the rest in the page's order."""
+    entries = []
+    optimizer = settings.get("optimizer")
+    new_rate = None
+    recurrent = settings.get("recurrent", False)
+    if recurrent:
+        # the book has no result on the training of a recurrent model: the linear model of O1 to O3 reads
+        # each input once, and here the same weights act at every position
+        for key, rule in (("learning_rate", "O1"), ("warmup_steps", "O3")):
+            if key in settings:
+                entries.append(get_entry(key, settings[key], NOT_DECIDED, rule, "no rule is about a recurrent model",
+                                         "O1 to O3 come from a model that is linear in its weights; the book has no"
+                                         " result on the training of a recurrent model, where the same weights act"
+                                         " at every position"))
+    elif "learning_rate" in settings:
+        entries.append(get_learning_rate_entry(settings, formulas))
+        new_rate = entries[-1]["new"]
+    if recurrent:
+        pass
+    elif optimizer == "sgd" and ("learning_rate" in settings or "warmup_steps" in settings):
+        entries.append(get_warmup_entry(settings, formulas, new_rate))
+    elif "warmup_steps" in settings:
+        entries.append(get_entry("warmup_steps", settings["warmup_steps"], NOT_DECIDED, "O3", "argued",
+                                 "O3 is applied only to sgd"))
+    if "steps" in settings or "stops_on_held_out_data" in settings:
+        entries.append(get_held_out_entry(settings))
+    if "noise_variance" in settings and settings.get("loss", "squared_error") == "squared_error":
+        entries.append(get_noise_level_entry(settings))
+    if "optimizer" in settings:
+        entries.append(get_optimizer_entry(settings))
+    if "weight_decay" in settings:
+        entries.append(get_weight_decay_entry(settings, formulas))
+    if "dropout" in settings:
+        entries.append(get_dropout_entry(settings))
+    if "label_smoothing" in settings or settings.get("loss") == "cross_entropy":
+        entries.append(get_label_smoothing_entry(settings))
+    if "parameters" in settings:
+        entries.append(get_size_entry(settings))
+    if "normalisation" in settings or "layer_gains" in settings:
+        entries.append(get_initialisation_entry(settings))
+    if "activation" in settings or "dead_unit_share" in settings:
+        entries.append(get_activation_entry(settings))
+    if "clip_norm" in settings:
+        entries.append(get_clip_entry(settings))
+    if "batch_size" in settings:
+        entries.append(get_batch_entry(settings))
+    for key, rule in (("momentum", "none"), ("schedule", "O3"), ("augmentation", "R5, R6"), ("depth", "S9"),
+                      ("skips", "A3"), ("normalisation", "A3, A4")):
+        if key in settings:
+            entries.append(get_entry(key, settings[key], NOT_DECIDED, rule, "",
+                                     "no rule of the checklist gives a value"))
+    # where each old value was read, if the settings file says so
+    places = settings.get("read_from", {})
+    for entry in entries:
+        place = places.get(entry["hyperparameter"]) or (places.get("steps") if entry["hyperparameter"] == "steps" else None)
+        if place:
+            entry["read_from"] = place
+    return entries
+
+
+def get_table(entries):
+    """The entries for a person: one row each, with the formula and what is needed below it."""
+    header = ("hyperparameter", "old", "new", "rule")
+    rows = [[get_text_of(to_plain(entry[name])) if entry[name] is not None else "-" for name in header]
+            for entry in entries]
+    widths = [max(len(row[column]) for row in [list(header)] + rows) for column in range(len(header))]
+
+    def get_line(cells):
+        return "  ".join(cell.ljust(width) for cell, width in zip(cells, widths)).rstrip()
+
+    lines = [get_line(header), get_line(["-" * width for width in widths])]
+    for row, entry in zip(rows, entries):
+        lines.append(get_line(row))
+        if entry["label"]:
+            lines.append("    label: " + entry["label"])
+        lines.append("    " + entry["formula"])
+        if "read_from" in entry:
+            lines.append("    read from: " + entry["read_from"])
+        if entry["measured"]:
+            lines.append("    measured: " + ", ".join(entry["measured"]))
+        if "needs" in entry:
+            lines.append("    needs: " + entry["needs"])
+    return "\n".join(lines)
+
+
+def run_repository(args, formulas):
+    try:
+        settings = json.loads(Path(args.settings).read_text(encoding="utf-8-sig"))
+    except (OSError, ValueError) as error:
+        sys.exit(f"cannot read {args.settings}: {error}")
+    entries = get_repository_report(get_checked_settings(settings), formulas)
+    if args.text:
+        print(get_table(entries))
+    else:
+        show(entries)
+
+
 def build_parser():
     parser = argparse.ArgumentParser(
         description="Compute a training setting from other settings. Needs torch, because formulas.py does.",
@@ -198,6 +746,11 @@ def build_parser():
         shares = torch.tensor(args.shares, dtype=torch.float64)
         show({"dropout penalty": formulas.get_dropout_penalty(args.keep_chance, shares)})
     dropout.set_defaults(run=run_dropout)
+
+    repository = commands.add_parser("repository", help="check the hyperparameters of a training repository")
+    repository.add_argument("settings", metavar="SETTINGS.json", help="the keys of fixing-a-repository/README.md")
+    repository.add_argument("--text", action="store_true", help="a plain table instead of JSON")
+    repository.set_defaults(run=run_repository)
     return parser
 
 

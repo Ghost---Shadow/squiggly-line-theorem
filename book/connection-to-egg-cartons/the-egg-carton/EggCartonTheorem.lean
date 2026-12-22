@@ -34,6 +34,7 @@ The proof is four calls, one per claim, to lemmas of `EggCarton.lean`,
 | `GET_HALF_WAVE`               | the half-wave reach of the main term       |
 -/
 import «connection-to-egg-cartons».«the-egg-carton».EggCarton
+import «the-squiggly-line-theorem».«any-function».Instances
 import «the-squiggly-line-theorem».«the-blind-loss».Marginal
 import «reading-the-proofs».«reading-a-proof».Vocabulary
 
@@ -243,5 +244,57 @@ theorem squiggly_line_theorem_for_the_egg_carton
   -- All four together.
   exact ⟨proof_of_claim_1, proof_of_claim_2, proof_of_claim_3,
     proof_of_claim_4⟩
+
+/-! ## The egg carton is an instance of the theorem for any function -/
+
+/-- **The egg carton meets the three conditions of the theorem for any
+function.** Every draw covers the dominant band within half a wave of the
+main term, no draw is steeper than the sum of `|amplitude| * (both
+frequencies)`, and the output has the same distribution at every input. So
+`a_model_that_meets_the_conditions_obeys_the_four_claims` gives the four
+claims for the egg carton squeezed by any factor, with nothing proved again. -/
+theorem the_egg_carton_meets_the_conditions_of_the_theorem
+    -- Given: the heights, and the two frequencies of every term, all positive.
+    (amplitude frequency_x frequency_y : Model Term)
+    (frequency_x_pos : ∀ term, 0 < frequency_x term)
+    (frequency_y_pos : ∀ term, 0 < frequency_y term)
+    -- Given: the term that is larger than all the others together.
+    (main : Term) :
+    let egg_carton := MAKE_RANDOM_EGG_CARTON amplitude frequency_x frequency_y
+    let half_wave := GET_HALF_WAVE frequency_x frequency_y main
+    let slope_limit : SlopeLimit :=  -- a term climbs at most amplitude * (both frequencies)
+      ∑ term, ‖amplitude term‖₊ * (‖frequency_x term‖₊ + ‖frequency_y term‖₊)
+    let dominant_band := GET_DOMINANT_BAND amplitude main
+    MEETS_THE_CONDITIONS_OF_THE_THEOREM egg_carton half_wave slope_limit
+      dominant_band := by
+  unfold_named_pieces
+  exact {
+    every_draw_covers := fun phases =>
+      dominant_term_egg_carton_covers_its_band_within_half_a_wave amplitude
+        frequency_x frequency_y frequency_x_pos frequency_y_pos phases main
+    every_slope_is_bounded := fun phases =>
+      every_egg_carton_has_bounded_slope amplitude frequency_x frequency_y
+        phases
+    marginals_are_homogeneous :=
+      egg_carton_has_the_same_output_distribution_at_every_input amplitude
+        frequency_x frequency_y }
+
+omit [DecidableEq Term] in
+/-- The squeeze of the theorem for any function is the squeeze of this file:
+squeezing the inputs of an egg carton is multiplying its frequencies. So the
+two theorems speak of the same surfaces. -/
+theorem squeezed_egg_carton_is_the_egg_carton_with_scaled_frequencies
+    (amplitude frequency_x frequency_y : Model Term)
+    (squeeze_factor : ℝ)
+    (phases : EggCartonPhases Term) :
+    let egg_carton := MAKE_RANDOM_EGG_CARTON amplitude frequency_x frequency_y
+    let squeezed_by_the_general_theorem :=
+      (egg_carton.compress squeeze_factor).eval phases
+    let squeezed_by_this_file :=
+      (MAKE_SQUEEZED_EGG_CARTON amplitude frequency_x frequency_y
+        squeeze_factor).eval phases
+    squeezed_by_the_general_theorem = squeezed_by_this_file :=
+  squeezing_an_egg_carton_scales_its_frequencies amplitude frequency_x
+    frequency_y squeeze_factor phases
 
 end SquigglyLine

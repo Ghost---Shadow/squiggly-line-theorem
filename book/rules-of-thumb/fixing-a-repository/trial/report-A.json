@@ -1,0 +1,169 @@
+[
+  {
+    "hyperparameter": "learning_rate",
+    "old": 1.0,
+    "new": "not decided by the rules",
+    "rule": "O6",
+    "label": "proved for Adam with no memory",
+    "formula": "O1 and O2 are for gradient descent; an Adam step with no memory has the size of the learning rate whatever the sharpness",
+    "measured": [],
+    "read_from": "mnist/main.py:81"
+  },
+  {
+    "hyperparameter": "warmup_steps",
+    "old": 0,
+    "new": "not decided by the rules",
+    "rule": "O3",
+    "label": "argued",
+    "formula": "O3 is applied only to sgd",
+    "measured": [],
+    "read_from": "mnist/main.py:130"
+  },
+  {
+    "hyperparameter": "steps",
+    "old": 13132,
+    "new": "set data aside and keep the weights of its lowest loss",
+    "rule": "T3",
+    "label": "proved (the step chosen is within twice the estimate's error of the best)",
+    "formula": "the kept weights are not chosen on held-out data; the share to set aside is not decided by the rules",
+    "measured": [],
+    "read_from": "mnist/main.py:79"
+  },
+  {
+    "hyperparameter": "optimizer",
+    "old": "adadelta",
+    "new": "not decided by the rules",
+    "rule": "O5",
+    "label": "proved for Adam with no memory",
+    "formula": "O5 speaks only of adam with a weight decay",
+    "measured": [],
+    "read_from": "mnist/main.py:128"
+  },
+  {
+    "hyperparameter": "weight_decay",
+    "old": 0,
+    "new": "not decided by the rules",
+    "rule": "R1",
+    "label": "",
+    "formula": "the floor of R1 is in the units of gradient descent",
+    "measured": [],
+    "read_from": "mnist/main.py:128"
+  },
+  {
+    "hyperparameter": "dropout",
+    "old": 0.5,
+    "new": "not decided by the rules",
+    "rule": "R3",
+    "label": "proved for squared error",
+    "formula": "weight decay added = 3.54456 * 0.5 / (1 - 0.5) = 3.54456, next to the weight decay 0",
+    "measured": [
+      "feature_size"
+    ],
+    "read_from": "mnist/main.py:16"
+  },
+  {
+    "hyperparameter": "label_smoothing",
+    "old": 0,
+    "new": "left as it was",
+    "rule": "R4",
+    "label": "proved; that the four do the same job is argued",
+    "formula": "the loss has a floor: steps = 13132, dropout = 0.5",
+    "measured": [],
+    "read_from": "mnist/main.py:42"
+  },
+  {
+    "hyperparameter": "parameters",
+    "old": 1199882,
+    "new": "change the size",
+    "rule": "S1",
+    "label": "proved for a model linear in its weights",
+    "formula": "numbers to fit = 60000 * 10 = 600000; parameters / numbers = 1199882 / 600000 = 1.9998: near the threshold (S1); which side to go to is not decided without the noise level (S4)",
+    "measured": [
+      "parameters"
+    ],
+    "read_from": "mnist/main.py:10"
+  },
+  {
+    "hyperparameter": "initialisation",
+    "old": 0.09108,
+    "new": "initialise for a gain of one per layer and measure again",
+    "rule": "A1",
+    "label": "the gain product is proved; that He initialisation is that choice is recollected",
+    "formula": "product of the 3 layer gains = 0.09108, outside one half to two (He initialisation for ReLU layers, zero biases)",
+    "measured": [
+      "layer_gains"
+    ]
+  },
+  {
+    "hyperparameter": "activation",
+    "old": "relu",
+    "new": "leaky_relu",
+    "rule": "A5",
+    "label": "proved (a leaky ReLU merges no two inputs)",
+    "formula": "dead unit share = 0.116071, above one tenth",
+    "measured": [
+      "dead_unit_share"
+    ],
+    "read_from": "mnist/main.py:22"
+  },
+  {
+    "hyperparameter": "batch_size",
+    "old": 64,
+    "new": "not decided by the rules",
+    "rule": "O4",
+    "label": "proved for a model linear in its weights",
+    "formula": "if you change it, change the learning rate by the same factor, up to the ceiling of O1",
+    "measured": [],
+    "read_from": "mnist/main.py:75"
+  },
+  {
+    "hyperparameter": "schedule",
+    "old": "step",
+    "new": "not decided by the rules",
+    "rule": "O3",
+    "label": "",
+    "formula": "no rule of the checklist gives a value",
+    "measured": [],
+    "read_from": "mnist/main.py:130"
+  },
+  {
+    "hyperparameter": "augmentation",
+    "old": false,
+    "new": "not decided by the rules",
+    "rule": "R5, R6",
+    "label": "",
+    "formula": "no rule of the checklist gives a value",
+    "measured": [],
+    "read_from": "mnist/main.py:116"
+  },
+  {
+    "hyperparameter": "depth",
+    "old": 4,
+    "new": "not decided by the rules",
+    "rule": "S9",
+    "label": "",
+    "formula": "no rule of the checklist gives a value",
+    "measured": [],
+    "read_from": "mnist/main.py:13"
+  },
+  {
+    "hyperparameter": "skips",
+    "old": false,
+    "new": "not decided by the rules",
+    "rule": "A3",
+    "label": "",
+    "formula": "no rule of the checklist gives a value",
+    "measured": [],
+    "read_from": "mnist/main.py:20"
+  },
+  {
+    "hyperparameter": "normalisation",
+    "old": "none",
+    "new": "not decided by the rules",
+    "rule": "A3, A4",
+    "label": "",
+    "formula": "no rule of the checklist gives a value",
+    "measured": [],
+    "read_from": "mnist/main.py:10"
+  }
+]

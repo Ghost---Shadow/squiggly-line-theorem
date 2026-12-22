@@ -320,6 +320,37 @@ measure and the prediction is recorded as failed.
 not one function applied five times in a row. Nothing here says which regime any
 real task is in. The note has the full list.
 
+## The four claims on this page
+
+The four claims of [the theorem for sines](../../the-squiggly-line-theorem/the-sine/README.md) are the distance is squeezed, the average nearest distance vanishes,
+the loss is flat, and a small warp fits any target. Here is what this page says about each for its own model,
+`layer_count` tent layers that read the share of bits that are on, set beside a ReLU network of one hidden layer that
+reads the count. The dial is the number of bits, `2 ^ layer_count`. The inputs are whole numbers: counts of bits.
+The rows after the four claims are the further questions of the tables of the variants: does the model learn faster,
+does it show double descent, and what does each habit of training do to it. The strongest status is
+**proved** (in Lean), then **measured**, **argued** (a reason in words, not yet a Lean theorem), **open**, and **refuted**
+(measured, and the prediction failed). **n/a** means the question cannot be asked of this model, and the row says why.
+
+| Claim | Status | Why |
+|---|---|---|
+| Squeezed | open | The page states no bound on the nearest distance. It proves an exact fit: `layer_count` tent layers give the parity at every count (`deep_narrow_network_computes_parity`). The two bounds for the tent stack on real inputs are in the chapter [Folds](../../connection-to-the-wind-tunnel/folds/README.md). |
+| Vanishes | open | No average over a random model is taken here. The network that is built is exact at every count, which is a fit and not this claim. |
+| Flat | open | No loss at the start is computed. The fourth statement, `half_of_all_functions_change_at_any_flip`, is an average over all functions of bits, not over the weights of a network. |
+| Warp | open | No warp of the input is stated here. |
+| Learns faster | open | Two measurements, and neither settles it. The search for the shallow network, 200 starts of 3,000 steps of gradient descent for each number of units, found no parity network at 7 or 8 units, where one exists. The page's verdict is "The search settled nothing". In the section on distilling, a student of one hidden layer fails on folding steps (error 0.248 at slope limit 2, where a constant scores about 0.25) and stays under `1.8e-4` on shrinking steps, and two predictions failed. Both are about a network that learns a squiggly target, not about a squigglier model that learns faster. |
+| Double descent | open | No test error is computed here ([Double descent](../../connection-to-double-descent/double-descent/README.md) is the place). |
+| Robustness | proved | Flip any one bit and the parity changes (`flipping_any_bit_flips_parity`). So a network that computes parity changes its answer at the smallest change of the bits, whatever its depth. This is a fact about parity, the target. On the side of slope, slope limits multiply over steps (`steps_multiply_the_slope_limit`), and the tent has slope limit 2. |
+| Spectral bias | open | **Cited**, not proved or measured here: a small circuit with few layers is made almost entirely of low frequencies, and parity of all the bits is the single wave of the highest (Linial, Mansour and Nisan 1993). Whether training learns that wave last is not studied ([Spectral bias: strong directions first](../../fundamentals-strong-directions-first/spectral-bias/README.md) is the place). |
+| Benign overfitting | open | Not studied on this page ([Benign overfitting: fitting the noise without paying for it](../../connection-to-generalisation-and-robustness/fitting-the-noise-without-paying/README.md) is the place). |
+| Depth separation | proved | `layer_count` tent layers compute the parity of `2 ^ layer_count` bits with `2 × layer_count` neurons (`deep_narrow_network_computes_parity`). A network of one hidden layer that reads the count needs at least `bit_count / 2` units (`shallow_network_needs_one_unit_per_two_bits`) and at least `bit_count - 1` (`shallow_network_needs_one_unit_per_bit_less_one`). For 1,024 bits that is 20 neurons against 1,023 units. The same count is the price of distilling: a student of one hidden layer needs a unit for each inner grid point (`one_layer_student_of_tent_steps_needs_a_unit_per_inner_grid_point`). Telgarsky's theorem for any fixed depth is cited, not proved here. |
+| Skip and norm | open | The deep network is a plain stack of tent layers, with no skip and no normalisation ([Skip connections and normalisation, as polarizers](../../fundamentals-skips-and-normalisation/skip-and-norm/README.md) is the place). |
+| Weight decay | open | Not studied on this page ([Weight decay and early stopping](../../fundamentals-weight-decay-and-early-stopping/weight-decay-and-early-stopping/README.md) is the place). |
+| Flat minima | open | Not studied on this page ([Flat minima: flatter is farther](../../connection-to-regularisation-losses-and-games/flat-minima/README.md) is the place). |
+| Pruning | open | Not studied on this page ([Lottery tickets: what pruning costs](../../connection-to-generalisation-and-robustness/lottery-ticket/README.md) is the place). |
+| Forgetting | open | Not studied on this page ([Pruning and forgetting](../../connection-to-generalisation-and-robustness/pruning-and-forgetting/README.md) is the place). |
+| Edge of stability | open | Not studied on this page ([The edge of stability](../../connection-to-how-training-works/edge-of-stability/README.md) is the place). |
+| Same kernel | open | Not studied on this page ([Same kernel, same predictions (early access)](../../connection-to-similarity-and-counting/same-kernel-early-access/README.md) is the place). |
+
 ## Run it yourself
 
 [`parity_zigzag.ipynb`](parity_zigzag.ipynb) tests four

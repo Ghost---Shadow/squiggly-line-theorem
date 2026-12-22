@@ -122,6 +122,35 @@ The chapter [The kernel](../the-kernel/README.md) comes back to it.
 
 ![Start loss, travel and steps against the number of weights](travel-sweep.png)
 
+## The four claims on this page
+
+The four claims of [the theorem for sines](../../the-squiggly-line-theorem/the-sine/README.md) are the distance is squeezed, the average nearest distance vanishes,
+the loss is flat, and a small warp fits any target. Here is what this page says about each, for its own model and its
+own dial: a model that is linear in its weights (a Fourier series whose coefficients are trained), made bigger by adding
+weights. The rows after the first four are questions the theorem does not ask. The strongest status is **proved** (in
+Lean), then **measured**, **argued** (a reason in words, not yet a Lean theorem), **open**, and **refuted** (measured,
+and the prediction failed). **n/a** means the question cannot be asked of this model.
+
+| Claim | Status | Why |
+|---|---|---|
+| Squeezed | open | This page measures a distance in the space of the weights. It gives no two bounds on the nearest distance from the curve to a data point. |
+| Vanishes | open | Not on this page. The note [Fourier parameters](../../details-travel/fourier-parameters/README.md#what-happens-as-parameters-are-added) measures it for the same model: the nearest distance falls from 0.229 at 9 parameters to 0.027 at 129. |
+| Flat | measured | The loss at the start is 0.65, 0.65, 0.64, 0.71, 0.66 and 0.63 for 9 to 513 parameters ([what the experiment shows](#what-the-experiment-shows)). The median of 40 seeds stays between 0.89 and 1.02 ([run it yourself](#run-it-yourself)). The page gives the reason by pointing at the chapter [What the loss cannot see](../../the-squiggly-line-theorem/the-blind-loss/README.md). |
+| Warp | open | This page moves the weights, not the input. It does not ask whether a small shift of the input fits any target. |
+| Learns faster | measured | Gradient descent takes 188 000 000 steps at 21 parameters and 3 at 513, and the travel falls from 448 to 0.23 ([what the experiment shows](#what-the-experiment-shows)). Three parts are proved for any model that is linear in its weights ([three facts](#three-facts)): a move toward a fit removes its share of the error (`budget_of_travel_buys_its_share_of_the_loss`), new weights that start at zero never move the fit away (`more_weights_never_move_the_fit_away`), and with tight features the travel is the residual over `√squared_length` (`travel_equals_residual_over_root_of_squared_length`). The count of steps is measured. |
+| Double descent | measured | Only the travel side. The row with 21 parameters for 20 points is the worst: a travel of 448 and 188 000 000 steps, against 35.5 and 79 300 at 25 parameters ([what the experiment shows](#what-the-experiment-shows)). No error on new inputs is computed here. The chapter [The kernel](../the-kernel/README.md#double-descent) has it. |
+| Robustness | open | The page does not compute the slope of the fitted curve, so it does not say what a small change of the input does. |
+| Spectral bias | proved | Not on this page, which only counts the steps to a loss of 0.001. For the same model the chapter [The kernel](../the-kernel/README.md#one-direction-at-a-time) proves that one step multiplies the error along a pattern by `1 − learning_rate × strength` (`one_step_shrinks_one_direction`), so strong patterns go first. |
+| Benign overfitting | open | The labels are random and the model fits them exactly. The error on new inputs is not measured on this page. |
+| Depth separation | n/a | The model is one layer of fixed features, so there is no depth to compare with width. The question is asked of [a deep network in its kernel regime](../../why-networks-obey-it/a-deep-network-in-its-kernel-regime/README.md#the-four-claims-on-this-page), where it is open. |
+| Skip and norm | n/a | The model has no stack of layers to skip or to normalise. The question is asked of [a deep network in its kernel regime](../../why-networks-obey-it/a-deep-network-in-its-kernel-regime/README.md#the-four-claims-on-this-page), where it is open. |
+| Weight decay | argued | No penalty on the weights is used on this page. The model is linear in its weights, and for such a model weight decay and early stopping both put a floor under the strength of every pattern: after `t` steps the share of the error left along a pattern is at most what weight decay of strength `1 / (learning_rate × t)` leaves (`early_stopping_leaves_at_most_what_weight_decay_leaves`, [weight decay and early stopping](../../fundamentals-weight-decay-and-early-stopping/weight-decay-and-early-stopping/README.md)). |
+| Flat minima | argued | Not compared on this page. For a model linear in its weights, rescaling the weights by `c` keeps every output, divides the curvature of the loss by `c²` and multiplies the distance to the fit by the size of `c` (`flatter_is_farther`, [flat minima](../../connection-to-regularisation-losses-and-games/flat-minima/README.md)). So flatness says nothing about this model until the units of its weights are fixed. |
+| Pruning | argued | Dropping weights is adding them, read backwards: more weights never move the nearest fit farther away (`more_weights_never_move_the_fit_away`), so fewer never bring it nearer ([lottery tickets](../../connection-to-generalisation-and-robustness/lottery-ticket/README.md)). How many weights can go, and at what cost on new inputs, is not measured. |
+| Forgetting | argued | One set of labels is fitted on this page. For a model linear in its weights, training on a second set of points moves the outputs on the first only through the kernel between the two sets (`forgetting_goes_through_the_cross_kernel`, [pruning and forgetting](../../connection-to-generalisation-and-robustness/pruning-and-forgetting/README.md)). Not measured here. |
+| Edge of stability | proved | The threshold only, and not on this page. For the same model the error along a pattern shrinks exactly when the learning rate is below `2 / strength` (`stable_exactly_below_two_over_strength`; [The kernel](../the-kernel/README.md#one-direction-at-a-time)). Every run here uses one step size, one over the largest curvature, which is below it. |
+| Same kernel | proved | Two models with the same kernel are equally far from their nearest fits (`same_kernel_gives_same_travel`) and go through the same errors at every step (`same_kernel_gives_same_training_path`). The chapter [The kernel](../the-kernel/README.md#same-kernel-same-learner) states both for this model. |
+
 ## Run it yourself
 
 [`travel.ipynb`](travel.ipynb) checks the four

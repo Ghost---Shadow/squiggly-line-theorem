@@ -5,6 +5,7 @@
 [`Depth.lean`](Depth.lean),
 [`TentCloser.lean`](TentCloser.lean),
 [`Bridge.lean`](Bridge.lean),
+[`TentWave.lean`](TentWave.lean),
 [`DepthSeparation.lean`](DepthSeparation.lean).
 **You need:** the chapters [Nearness](../../the-squiggly-line-theorem/nearness/README.md) and [The theorem for any function](../../the-squiggly-line-theorem/any-function/README.md).
 
@@ -88,6 +89,38 @@ thousandth of every point.
 And by the chapter [Slope](../../the-squiggly-line-theorem/slope/README.md) the price is slope: each fold
 doubles it.
 
+## An instance of the theorem for any function
+
+Continue the tent past the unit interval as a wave: `GET_TENT_WAVE input = 2 × |input − round input|`. It repeats
+every whole number, and on the unit interval it is the tent (`tent_wave_is_the_tent_on_the_unit_interval`). Then a
+stack of tent layers is this one wave, read at a scaled input:
+
+```lean
+theorem tent_layers_are_the_tent_wave_at_a_scaled_input
+    (layer_count : ℕ)
+    {input : ℝ}
+    (input_in_unit : input ∈ Set.Icc (0 : ℝ) 1) :
+    let tent_network := APPLY_TENT^[layer_count + 1]
+    let scaled_input := 2 ^ layer_count * input  -- each layer doubles the frequency
+    tent_network input = GET_TENT_WAVE scaled_input := by
+```
+
+So depth is a squeeze: one more layer doubles the squeeze factor of the chapter
+[The theorem for any function](../../the-squiggly-line-theorem/any-function/README.md).
+
+Give the wave a random shift, as the sine of the chapter [The theorem for sines](../../the-squiggly-line-theorem/the-sine/README.md)
+has a random phase. This random tent wave meets the three conditions of the theorem for any function: every draw
+passes every label from 0 to 1 within half a period, every draw has slope at most 2, and the output has the same
+distribution at every input (`the_tent_wave_meets_the_conditions_of_the_theorem`). So all four claims hold for it
+(`a_model_that_meets_the_conditions_obeys_the_four_claims`).
+
+The network itself has no random shift. Its weights are chosen, and it is the draw with shift zero, squeezed
+(`tent_layers_are_the_tent_wave_squeezed`). Claims 1, 2 and 4 are about every draw, so they hold for the network.
+Claim 3 is an average over the shift, so it is a statement about the random tent wave and not about the one network.
+For claim 4 there is also a direct statement about the network, with no wave: every input of the unit interval can be
+moved by at most `1 / 2 ^ layer_count`, staying in the interval, to where the network gives the target's value
+(`tent_layers_fit_any_target_after_a_small_warp`).
+
 ## Depth is the logarithm of frequency
 
 There is an exact link between this network and the sine of the chapter [The theorem for sines](../../the-squiggly-line-theorem/the-sine/README.md).
@@ -113,35 +146,32 @@ The cost in neurons goes as slope over error. Slope again.
 ## The four claims on this page
 
 The four claims of [the theorem for sines](../../the-squiggly-line-theorem/the-sine/README.md) are the distance is squeezed, the average nearest distance vanishes,
-the loss is flat, and a small warp fits any target. Here is what this page says about each, and about two questions
-the theorem does not ask: does the model learn faster, and does it show double descent. The strongest status is
-**proved** (in Lean), then **measured**, **argued** (a reason in words, not yet a Lean theorem), **open**, and **refuted**
-(measured, and the prediction failed). **n/a** means the page trains nothing.
+the loss is flat, and a small warp fits any target. Here is what this page says about each, for its own model.
+The rows after the first four are questions the theorem does not ask: four about learning and robustness, and then
+the nine habits of the table "If you train models" in the [README](../../../README.md#if-you-train-models).
+The strongest status is **proved** (in Lean), then **measured**, **argued** (a reason in words, or a theorem for
+a wider class of models that is applied here in words), **open**, and **refuted** (measured, and the prediction
+failed). **n/a** means the question cannot be asked of this model, or is asked of its trained form in another row.
 
 | Claim | Status | Why |
 |---|---|---|
 | Squeezed | proved | `L` layers of two neurons make `2^L` pieces and pass within `1 / 2^L` of every point (`nearest_distance_of_tent_layers_is_at_most_one_over_two_to_the_layers`); the lower bound is the slope sandwich of the chapter [Slope](../../the-squiggly-line-theorem/slope/README.md). |
-| Vanishes | proved | the same bound `1 / 2^L` holds at every point, so its average goes to zero as the depth grows. |
-| Flat | measured | with random weights the loss at the start does not change with width or depth in the notebooks of [What the loss cannot see](../../the-squiggly-line-theorem/the-blind-loss/README.md) (two hidden layers, widths 4 to 1024); proved there only for one hidden layer. |
-| Warp | argued | the tent network covers every label within `1 / 2^L`, so `covering_model_fits_any_target_after_a_small_warp` gives a warp of at most that size; not written for the tent network. |
-| Learns faster | open | TODO: the weights of the tent are chosen, not trained. Train a network of the same depth from random weights and ask whether a start with more folds reaches a loss in fewer steps. |
-| Double descent | open | TODO: nothing is trained here. Ask whether the test error of a trained ReLU network peaks where its number of pieces equals the number of points. |
-| Robustness | argued | the slope tax: a squeezed model is nearer to a label only by being steeper, so a small change of the input can move its output by the slope limit times the change. Read this way the sandwich is the robustness cost of squeezing; [the dimpled manifold](../../connection-to-generalisation-and-robustness/dimpled-manifold/README.md) says it for networks. |
+| Vanishes | proved | the same bound `1 / 2^L` holds at every point of the unit square, so its average goes to zero as the depth grows. |
+| Flat | proved | for the tent wave with a random shift, which is the model the claim is about: it meets the three conditions of [the theorem for any function](../../the-squiggly-line-theorem/any-function/README.md) (`the_tent_wave_meets_the_conditions_of_the_theorem`), and the network with its chosen weights is the draw with shift zero, squeezed by `2^(L-1)` (`tent_layers_are_the_tent_wave_squeezed`). For a ReLU network with random weights it is measured ([what the loss cannot see](../../the-squiggly-line-theorem/the-blind-loss/README.md), two hidden layers, widths 4 to 1024) and proved only for one hidden layer. |
+| Warp | proved | for the network itself: each input of the unit interval can be moved by at most `1 / 2^L`, staying in the interval, to where `L` tent layers give the target's value (`tent_layers_fit_any_target_after_a_small_warp`). |
+| Learns faster | open | the weights of the tent are chosen, not trained. A first answer for tied weights is on the page [looped transformers](../../connection-to-transformers/looped-transformers/README.md): a looped tent layer trained by Adam from near the tent did not fit from three loops on. A stack with weights of its own in each layer, trained from random weights, is not run. |
+| Double descent | open | nothing is trained here. The page [looped transformers](../../connection-to-transformers/looped-transformers/README.md) measures a peak against the loop count when the output of every loop is kept and a read-out is trained; whether the test error of a trained ReLU network peaks where its number of pieces equals the number of points is not run. |
+| Robustness | argued | the slope tax: a squeezed model is nearer to a label only by being steeper, so a small change of the input can move its output by the slope limit times the change. Read this way the sandwich is the robustness cost of squeezing; [the dimpled manifold](../../connection-to-generalisation-and-robustness/the-dimpled-manifold/README.md) proves it for its own model. |
 | Spectral bias | open | not studied on this page: whether the model learns its low frequencies before its high ones ([spectral bias](../../fundamentals-strong-directions-first/spectral-bias/README.md) does it for a fixed kernel). |
-
-## Habits of training (TODO)
-
-The table "If you train models" in the [README](../../../README.md#if-you-train-models) lists habits of practitioners, and each has a page of the book. Each is a column of the variants table, and for this page it is **open** unless the row says otherwise. TODO: for each, state whether it holds for the model of this page, with a result or a reason:
-
-- TODO: **Benign overfitting**: a fit to noisy labels does no harm to new inputs, for this model? ([page](../../connection-to-generalisation-and-robustness/fitting-the-noise-without-paying/README.md))
-- TODO: **Depth separation**: depth gives turns that width cannot match, for this model? ([page](../../fundamentals-depth-against-width/depth-against-width/README.md))
-- TODO: **Skip and norm**: skips and normalisation keep the signal alive in a deep model, for this model? ([page](../../fundamentals-skips-and-normalisation/skip-and-norm/README.md))
-- TODO: **Weight decay**: weight decay and early stopping raise a floor under every direction, for this model? ([page](../../fundamentals-weight-decay-and-early-stopping/weight-decay-and-early-stopping/README.md))
-- TODO: **Flat minima**: what flatness means for this model, for this model? ([page](../../connection-to-regularisation-losses-and-games/flat-minima/README.md))
-- TODO: **Pruning**: how many weights can be dropped, for this model? ([page](../../connection-to-generalisation-and-robustness/lottery-ticket/README.md))
-- TODO: **Forgetting**: how far fine-tuning moves what was learned, for this model? ([page](../../connection-to-generalisation-and-robustness/pruning-and-forgetting/README.md))
-- TODO: **Edge of stability**: the largest stable step size, for this model? ([page](../../connection-to-how-training-works/edge-of-stability/README.md))
-- TODO: **Same kernel**: models with the same kernel predict alike, for this model? ([page](../../connection-to-similarity-and-counting/same-kernel-early-access/README.md))
+| Benign overfitting | open | The weights of the tent are chosen, not trained, and a ReLU network is not linear in its weights, so the theorems for a fixed kernel do not cover it. A trained ReLU network is not a row of the table yet. The page of the habit is [fitting the noise without paying](../../connection-to-generalisation-and-robustness/fitting-the-noise-without-paying/README.md). |
+| Depth separation | proved | a network with one hidden layer needs `2^L` units to stay within one half of what `L + 1` tent layers draw (`depth_separation`; [width cannot keep up](#width-cannot-keep-up)). |
+| Skip and norm | open | the tent stack has no skip connection and no normalisation. [Skip and norm](../../fundamentals-skips-and-normalisation/skip-and-norm/README.md) proves that a stack of residual layers with gentle branches never turns; a tent layer has slope 2, so it is not one of those, and what a skip does to a folding stack is not studied. |
+| Weight decay | open | The weights of the tent are chosen, not trained, and a ReLU network is not linear in its weights, so the theorems for a fixed kernel do not cover it. A trained ReLU network is not a row of the table yet. The page of the habit is [weight decay and early stopping](../../fundamentals-weight-decay-and-early-stopping/weight-decay-and-early-stopping/README.md). |
+| Flat minima | open | The weights of the tent are chosen, not trained, and a ReLU network is not linear in its weights, so the theorems for a fixed kernel do not cover it. A trained ReLU network is not a row of the table yet. The page of the habit is [flat minima](../../connection-to-regularisation-losses-and-games/flat-minima/README.md). |
+| Pruning | open | The weights of the tent are chosen, not trained, and a ReLU network is not linear in its weights, so the theorems for a fixed kernel do not cover it. A trained ReLU network is not a row of the table yet. The page of the habit is [lottery tickets](../../connection-to-generalisation-and-robustness/lottery-ticket/README.md). |
+| Forgetting | open | The weights of the tent are chosen, not trained, and a ReLU network is not linear in its weights, so the theorems for a fixed kernel do not cover it. A trained ReLU network is not a row of the table yet. The page of the habit is [pruning and forgetting](../../connection-to-generalisation-and-robustness/pruning-and-forgetting/README.md). |
+| Edge of stability | open | The weights of the tent are chosen, not trained, and a ReLU network is not linear in its weights, so the theorems for a fixed kernel do not cover it. A trained ReLU network is not a row of the table yet. The page of the habit is [the edge of stability](../../connection-to-how-training-works/edge-of-stability/README.md). |
+| Same kernel | open | The weights of the tent are chosen, not trained, and a ReLU network is not linear in its weights, so the theorems for a fixed kernel do not cover it. A trained ReLU network is not a row of the table yet. The page of the habit is [same kernel](../../connection-to-similarity-and-counting/same-kernel-early-access/README.md). |
 
 ## Run it yourself
 

@@ -1,6 +1,6 @@
 ---
 name: training-rules-of-thumb
-description: A checklist of 93 rules of thumb, sharded by kind of model (any network, attention and transformers, convolutional networks, recurrent and state models, generative and shape models, looped models), for training neural networks, each labelled proved, measured, argued or recollected, plus formulas that compute a setting instead of guessing it. Use it whenever the user is planning, reviewing or debugging a training run, or asks how to choose the learning rate, weight decay, batch size, warm-up, model size or width, depth, initialisation, dropout, when to stop training, how to deal with noisy or wrong labels, why test error rises (double descent), how to fine-tune, prune, distil or quantise, how to compare or ensemble models, long-context, attention, prompt-repetition or sampling-temperature settings, or how many samples or retries to spend on one question. Use it even if the user does not ask for "rules of thumb" and only says that a run diverged, overfits, plateaus or got worse with a bigger model.
+description: A checklist of 93 rules of thumb, sharded by kind of model (any network, attention and transformers, convolutional networks, recurrent and state models, generative and shape models, looped models), for training neural networks, each labelled proved, measured, argued or recollected, plus formulas that compute a setting instead of guessing it. Use it whenever the user is planning, reviewing or debugging a training run, or asks how to choose the learning rate, weight decay, batch size, warm-up, model size or width, depth, initialisation, dropout, when to stop training, how to deal with noisy or wrong labels, why test error rises (double descent), how to fine-tune, prune, distil or quantise, how to compare or ensemble models, long-context, attention, prompt-repetition or sampling-temperature settings, or how many samples or retries to spend on one question, or gives a repository that trains a model and asks to check, tune or fix its hyperparameters. Use it even if the user does not ask for "rules of thumb" and only says that a run diverged, overfits, plateaus or got worse with a bigger model.
 metadata:
   version: "0.9.0"
 ---
@@ -39,12 +39,19 @@ apply. A rule starts with `- [ ] **O1. ...**`, so `grep -n "O1\." <page>` finds 
 | `generative-and-shape-models/README.md` | a GAN, a diffusion model, sampling, a distance field | A12, G1 to G6 |
 | `looped-models-and-test-time-compute/README.md` | a looped or weight-tied layer, voting, retrying | A13, Q1 to Q3 |
 | `formulas/README.md` | a number to compute | the formulas, with their Python |
+| `fixing-a-repository/README.md` | a repository that trains a model, whose hyperparameters are to be checked or fixed | none of its own: the flow, what to measure and how, what each rule decides |
 | `inverted-index/README.md` | a page of the book to look up | from each page to its rules |
 
 - `scripts/calculate.py`: a command-line tool around the formulas. Needs `torch`. Run
   `python scripts/calculate.py --help` for every command.
 - `scripts/formulas.py`: the Python of the formulas page, joined in order, importable. It is generated
   by `python scripts/make_rules_skill.py --write` in the repository; do not edit it.
+- `scripts/calculate.py repository SETTINGS.json`: the report for a repository. It takes only what a
+  repository knows, plus what you measured, and gives for each hyperparameter a new value, "left as
+  it was" or "not decided by the rules". `--text` prints it as a table.
+- `scripts/probe.py`: functions that measure, with the repository's own model, loss and batches, what
+  no file of a repository holds (sharpness, the gain of each layer, dead units, the size of the
+  features under dropout). Needs `torch`.
 
 ## How to work through it
 
@@ -64,6 +71,31 @@ apply. A rule starts with `- [ ] **O1. ...**`, so `grep -n "O1\." <page>` finds 
    largest one. For a real network, estimate the sharpness from the training run (for example with power
    iteration on the Hessian) and say that it is an estimate.
 5. **Give the answer** in the form below.
+
+## Given a repository: fix its hyperparameters
+
+When the user gives a repository that already trains a model and wants its settings checked, tuned
+or fixed, read `fixing-a-repository/README.md` and follow its flow. In short:
+
+1. Find every hyperparameter the repository sets, each with its file and line. Write them into a
+   settings file with the keys of that page. Do not guess a value the repository does not have.
+2. Measure what the rules need and no file holds, with `scripts/probe.py` and the repository's own
+   model, loss and data. Leave out what you cannot measure. If the repository clips the gradient,
+   measure the share of clipped steps (`clipped_share`): the ceiling of O1 is for steps that are not
+   clipped.
+3. Run `python scripts/calculate.py repository settings.json --text`.
+4. Change only what the report changes. Before the changed run, write down what it should do and
+   what would count as a failure. Then run the repository as it was and as changed, with the same
+   seed and the same budget, and report both. A worse result is reported as worse. Then run the
+   report again on the changed settings, because the changes act on each other.
+5. Report every hyperparameter: old value, then new value, "left as it was" or "not decided by the
+   rules", with the rule, its label and the formula with its numbers. Most hyperparameters of a real
+   repository are not decided by the rules. Say so. Never make a number up.
+
+The page ends with a trial on two public repositories (22 Dec 2026, one seed): on one the changes
+to a feed-forward network gave a test loss about 8% lower on three seeds, and on the other, an LSTM,
+the lower learning rate that O1 asked for made the run slower. The book has no theory of training
+recurrent models: set `recurrent` for one, and say so to a user who expects the rules to help there.
 
 ## The groups
 

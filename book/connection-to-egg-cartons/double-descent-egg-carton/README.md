@@ -154,35 +154,32 @@ Both draw taller bumps and dips than that, and a rougher surface, with ridges al
 ## The four claims on this page
 
 The four claims of [the theorem for sines](../../the-squiggly-line-theorem/the-sine/README.md) are the distance is squeezed, the average nearest distance vanishes,
-the loss is flat, and a small warp fits any target. Here is what this page says about each, and about two questions
-the theorem does not ask: does the model learn faster, and does it show double descent. The strongest status is
-**proved** (in Lean), then **measured**, **argued** (a reason in words, not yet a Lean theorem), **open**, and **refuted**
-(measured, and the prediction failed). **n/a** means the page trains nothing.
+the loss is flat, and a small warp fits any target. Here is what this page says about each, for its own model.
+The rows after the first four are questions the theorem does not ask: four about learning and robustness, and then
+the nine habits of the table "If you train models" in the [README](../../../README.md#if-you-train-models).
+The strongest status is **proved** (in Lean), then **measured**, **argued** (a reason in words, or a theorem for
+a wider class of models that is applied here in words), **open**, and **refuted** (measured, and the prediction
+failed). **n/a** means the question cannot be asked of this model, or is asked of its trained form in another row.
 
 | Claim | Status | Why |
 |---|---|---|
-| Squeezed | argued | a sum of cos and sin products is an egg carton with some amplitudes and phases, so `every_egg_carton_has_bounded_slope` gives its slope limit; the page does not instantiate it. |
+| Squeezed | argued | the lower bound only: a sum of cos and sin products is an egg carton with some amplitudes and phases, so `every_egg_carton_has_bounded_slope` gives its slope limit and the slope tax follows. The page does not instantiate it, and no reach is given, so there is no upper bound. |
 | Vanishes | open | the page does not measure the nearest distance. |
 | Flat | open | the loss at the start is not measured here. |
 | Warp | open | not studied here. |
 | Learns faster | open | the page measures the distance the weights travel to a fit, not the number of steps. |
 | Double descent | measured | test error and travel both peak where the number of parameters equals the number of training points (121), for sine waves and tent waves, medians of 50 data sets on one seed. `DoubleDescentShape.lean` proves the shape of the weakest strength, not the test error. |
-| Robustness | argued | the slope tax: a squeezed model is nearer to a label only by being steeper, so a small change of the input can move its output by the slope limit times the change. Read this way the sandwich is the robustness cost of squeezing; [the dimpled manifold](../../connection-to-generalisation-and-robustness/dimpled-manifold/README.md) says it for networks. |
-| Spectral bias | open | not studied on this page: whether the model learns its low frequencies before its high ones ([spectral bias](../../fundamentals-strong-directions-first/spectral-bias/README.md) does it for a fixed kernel). |
-
-## Habits of training (TODO)
-
-The table "If you train models" in the [README](../../../README.md#if-you-train-models) lists habits of practitioners, and each has a page of the book. Each is a column of the variants table, and for this page it is **open** unless the row says otherwise. TODO: for each, state whether it holds for the model of this page, with a result or a reason:
-
-- TODO: **Benign overfitting**: a fit to noisy labels does no harm to new inputs, for this model? ([page](../../connection-to-generalisation-and-robustness/fitting-the-noise-without-paying/README.md))
-- TODO: **Depth separation**: depth gives turns that width cannot match, for this model? ([page](../../fundamentals-depth-against-width/depth-against-width/README.md))
-- TODO: **Skip and norm**: skips and normalisation keep the signal alive in a deep model, for this model? ([page](../../fundamentals-skips-and-normalisation/skip-and-norm/README.md))
-- TODO: **Weight decay**: weight decay and early stopping raise a floor under every direction, for this model? ([page](../../fundamentals-weight-decay-and-early-stopping/weight-decay-and-early-stopping/README.md))
-- TODO: **Flat minima**: what flatness means for this model, for this model? ([page](../../connection-to-regularisation-losses-and-games/flat-minima/README.md))
-- TODO: **Pruning**: how many weights can be dropped, for this model? ([page](../../connection-to-generalisation-and-robustness/lottery-ticket/README.md))
-- TODO: **Forgetting**: how far fine-tuning moves what was learned, for this model? ([page](../../connection-to-generalisation-and-robustness/pruning-and-forgetting/README.md))
-- TODO: **Edge of stability**: the largest stable step size, for this model? ([page](../../connection-to-how-training-works/edge-of-stability/README.md))
-- TODO: **Same kernel**: models with the same kernel predict alike, for this model? ([page](../../connection-to-similarity-and-counting/same-kernel-early-access/README.md))
+| Robustness | argued | the slope tax: a squeezed model is nearer to a label only by being steeper, so a small change of the input can move its output by the slope limit times the change. Read this way the sandwich is the robustness cost of squeezing; [the dimpled manifold](../../connection-to-generalisation-and-robustness/the-dimpled-manifold/README.md) proves it for its own model. |
+| Spectral bias | argued | the read-out is linear in its weights, so strong directions are learned first: a stronger direction has a smaller share of its error left after any number of steps (`strong_directions_first`, [spectral bias](../../fundamentals-strong-directions-first/spectral-bias/README.md)). Whether the strong directions of this model are its low frequencies depends on the sizes of its features and on where the points are, and is not shown here. |
+| Benign overfitting | open | whether a fit to the noisy labels far past the threshold costs nothing is not settled for this model. [Fitting the noise without paying](../../connection-to-generalisation-and-robustness/fitting-the-noise-without-paying/README.md) proves it when the spare features have the same strength in every direction, which is not shown for these features. |
+| Depth separation | n/a | The model has one layer, so there is no depth to compare with width. The question is asked of [a deep network in its kernel regime](../../why-networks-obey-it/a-deep-network-in-its-kernel-regime/README.md#the-four-claims-on-this-page), where it is open. |
+| Skip and norm | n/a | The model has no stack of layers to skip or to normalise. The question is asked of [a deep network in its kernel regime](../../why-networks-obey-it/a-deep-network-in-its-kernel-regime/README.md#the-four-claims-on-this-page), where it is open. |
+| Weight decay | argued | the read-out is linear in its weights, and for such a model weight decay and early stopping both put a floor under the strength of every pattern: after `t` steps the share of the error left along a pattern is at most what weight decay of strength `1 / (learning_rate × t)` leaves (`early_stopping_leaves_at_most_what_weight_decay_leaves`, [weight decay and early stopping](../../fundamentals-weight-decay-and-early-stopping/weight-decay-and-early-stopping/README.md)). No run with weight decay is on this page. |
+| Flat minima | argued | for a model linear in its weights, rescaling the weights by `c` keeps every output, divides the curvature of the loss by `c²` and multiplies the distance to the fit by the size of `c` (`flatter_is_farther`, [flat minima](../../connection-to-regularisation-losses-and-games/flat-minima/README.md)). So flatness says nothing about this model until the units of its weights are fixed. Not measured on this page. |
+| Pruning | argued | dropping weights is adding them, read backwards: more weights never move the nearest fit farther away (`more_weights_never_move_the_fit_away`), so fewer never bring it nearer ([lottery tickets](../../connection-to-generalisation-and-robustness/lottery-ticket/README.md)). How many of this model's weights can go, and what that costs on new inputs, is not measured. |
+| Forgetting | proved | for the sine features: the four cos and sin products of a pair of frequencies give every point the same total feature size, so later training can move the output at every point equally far: every point is equally steadfast (`egg_carton_sine_and_cosine_products_make_every_point_equally_steadfast`, [stubborn and steadfast](../../connection-to-generalisation-and-robustness/stubborn-and-steadfast/README.md)). That page also shows that products of tent waves do not tie. No second task is trained on this page. |
+| Edge of stability | argued | along a pattern of strength `s` the error shrinks exactly when the learning rate is below `2 / s` (`stable_exactly_below_two_over_strength`, [the edge of stability](../../connection-to-how-training-works/edge-of-stability/README.md)), so for a read-out trained by gradient descent the largest stable step is 2 over the largest strength of its kernel. The fits of this page are computed without steps, and a fixed kernel has no climb of the sharpness. |
+| Same kernel | argued | two models that are linear in their weights and have the same kernel on the training points go through the same errors at every step (`same_kernel_gives_same_training_path`, [same kernel](../../connection-to-similarity-and-counting/same-kernel-early-access/README.md)). Which other features give this model's kernel is not worked out on this page. |
 
 ## The predictions
 

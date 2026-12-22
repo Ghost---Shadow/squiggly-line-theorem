@@ -11,7 +11,7 @@ that holds the table. The check also fails when a page is missing or a status is
 Every column header links to the page, and the anchor, that explains it (`FEATURE_COLUMNS`, `CLAIM_COLUMNS`). The data
 file is the source of truth and is kept by hand: nothing is read from the Markdown pages, and the site build's link
 check catches an anchor that no longer exists. The check here only fails when a file is gone. A status says what the page does, and it is the author's reading of the page: change the data file in the same
-commit as the page. `n/a` means the question does not apply to the page; `-` means the page does not state it ("not stated"). Every cell links to where it is written: the page of its row, at the heading of the third column, or at `status@anchor` when
+commit as the page. `n/a` means the question cannot be asked of the model of the page, or is asked of its trained form in another row; `-` means the page does not state it ("not stated"). Every cell links to where it is written: the page of its row, at the heading of the third column, or at `status@anchor` when
 the cell is written elsewhere on the page. Every row is in both tables, in the same order (the fewest yes first). Standard library only.
 """
 import os
@@ -43,7 +43,7 @@ CLAIM_COLUMNS = [("Squeezed", SINE, "claim-1-the-distance-is-squeezed-between-tw
                  ("Warp", SINE, "claim-4-a-small-shift-of-the-input-fits-any-target-in-the-band"),
                  ("Learns faster", LEARNS, "does-it-learn-faster"),
                  ("Double descent", "connection-to-double-descent/double-descent/README.md", None),
-                 ("Robustness", "connection-to-generalisation-and-robustness/dimpled-manifold/README.md", None),
+                 ("Robustness", "connection-to-generalisation-and-robustness/the-dimpled-manifold/README.md", None),
                  ("Spectral bias", "fundamentals-strong-directions-first/spectral-bias/README.md", None),
                  ("Benign overfitting", "connection-to-generalisation-and-robustness/fitting-the-noise-without-paying/README.md", None),
                  ("Depth separation", "fundamentals-depth-against-width/depth-against-width/README.md", None),

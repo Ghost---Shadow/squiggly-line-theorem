@@ -190,6 +190,38 @@ says how the price depends on where they are put: in width, one turn per
 unit; in depth, double the turns per layer. By the theorem of the chapter [The theorem for any function](../../the-squiggly-line-theorem/any-function/README.md) a
 squigglier line starts closer to the data.
 
+## The four claims on this page
+
+The model of this page is a ReLU network with one input. Its units sit in one hidden layer, or in a stack of tent
+layers, and the dial is the number of units or the number of layers. The four claims of
+[the theorem for sines](../../the-squiggly-line-theorem/the-sine/README.md) are the distance is squeezed, the average
+nearest distance vanishes, the loss is flat, and a small warp fits any target. Here is what this page says about each,
+and about the questions the theorem does not ask: does the model learn faster, does it show double descent, and do the
+habits of the table "If you train models" in the [README](../../../README.md#if-you-train-models) hold for it. The
+strongest status is **proved** (in Lean), then **measured**, **argued** (a reason in words, not yet a Lean theorem),
+**open**, and **refuted** (measured, and the prediction failed). **n/a** means the question cannot be asked of the
+model. No weight on this page is trained by gradient descent, so every question about training is **open** here.
+
+| Claim | Status | Why |
+|---|---|---|
+| Squeezed | argued | In width a network buys one turn per unit, and no more: `one_unit_per_turn`. In depth it doubles the turns with each layer. By [The theorem for any function](../../the-squiggly-line-theorem/any-function/README.md) a squigglier line is closer to the data ([How this meets the squiggly line](#how-this-meets-the-squiggly-line)). The reach of a network of `units` units is not written here. For the stack of tent layers it is proved in the chapter [Folds](../../connection-to-the-wind-tunnel/folds/README.md). |
+| Vanishes | open | The page has no bound on the average nearest distance of a network with one hidden layer. It would follow from a reach that holds at every point, as it does for the tent layers in the chapter [Folds](../../connection-to-the-wind-tunnel/folds/README.md). |
+| Flat | open | No network on this page has random weights, and no loss at the start is computed. [What the loss cannot see](../../the-squiggly-line-theorem/the-blind-loss/README.md) is the place. |
+| Warp | open | The page fits a target by choosing the weights: `relu_network_close` puts the network within `2 × slope_limit / piece_count` of any function with a slope limit. It does not fit a target by a small shift of the input. |
+| Learns faster | open | Nothing is trained here. The tent layers are chosen, the ramp network is built by a recipe, and the fitted networks come from a linear program. Whether gradient descent finds any of them is **open** ([What is not shown](#what-is-not-shown)). |
+| Double descent | open | No test error is computed on this page ([Double descent](../../connection-to-double-descent/double-descent/README.md) is the place). |
+| Robustness | open | The page counts units against slope: about `slope_limit / tolerance` of them. It does not say how far a small change of the input moves the output ([the dimpled manifold](../../connection-to-generalisation-and-robustness/dimpled-manifold/README.md) is the place). |
+| Spectral bias | open | Nothing is trained, so the order in which the turns are learned is not seen ([spectral bias](../../fundamentals-strong-directions-first/spectral-bias/README.md) proves an order for a fixed kernel). |
+| Benign overfitting | open | No noisy label is fitted on this page ([benign overfitting](../../connection-to-generalisation-and-robustness/fitting-the-noise-without-paying/README.md) is the place). |
+| Depth separation | proved | `depth_separation`: a network with one hidden layer that stays within one half of `layer_count + 1` tent layers at the grid points has at least `2 ^ layer_count` units. `depth_separation_one_unit_per_inner_grid_point` raises that to `2 ^ (layer_count + 1) - 1`. The stack uses `2 × (layer_count + 1)` neurons ([The statement](#the-statement)). The fitted networks needed 3 and 7 kinks for `layer_count` 1 and 2 (**measured**, [Run it yourself](#run-it-yourself)). |
+| Skip and norm | open | The stack of tent layers has no skip and no normalisation, and the page does not ask what either would do to it ([skips and norms as polarizers](../../fundamentals-skips-and-normalisation/skip-and-norm/README.md) is the place). |
+| Weight decay | open | Nothing is trained here, so no decay is applied. [Weight decay and early stopping](../../fundamentals-weight-decay-and-early-stopping/weight-decay-and-early-stopping/README.md) states its floor for a model linear in its weights with a fixed kernel. |
+| Flat minima | open | No loss landscape is studied on this page ([flat minima](../../connection-to-regularisation-losses-and-games/flat-minima/README.md) is the place). |
+| Pruning | open | The two theorems of depth separation are a floor on the units of a wide network that follows the stack: with fewer than `2 ^ (layer_count + 1) - 1` units it cannot. What dropping weights does to training is not studied here ([lottery tickets](../../connection-to-generalisation-and-robustness/lottery-ticket/README.md) is the place). |
+| Forgetting | open | No second task is trained on this page ([pruning and forgetting](../../connection-to-generalisation-and-robustness/pruning-and-forgetting/README.md) is the place). |
+| Edge of stability | open | No step size appears on this page ([the edge of stability](../../connection-to-how-training-works/edge-of-stability/README.md) is the place). |
+| Same kernel | open | No kernel is computed for these networks ([same kernel, same predictions](../../connection-to-similarity-and-counting/same-kernel-early-access/README.md) is the place). |
+
 ## Run it yourself
 
 [`depth_against_width.ipynb`](depth_against_width.ipynb)

@@ -1,0 +1,81 @@
+--- examples/mnist/main.py	2026-12-22 09:53:04.428631600 +0530
++++ examples/mnist/main_fixed.py	2026-12-22 09:57:44.489815100 +0530
+@@ -14,19 +14,23 @@
+         self.conv2 = nn.Conv2d(32, 64, 3, 1)
+         self.dropout1 = nn.Dropout(0.25)
+         self.dropout2 = nn.Dropout(0.5)
+-        self.fc1 = nn.Linear(9216, 128)
+-        self.fc2 = nn.Linear(128, 10)
++        self.fc1 = nn.Linear(9216, 256)
++        self.fc2 = nn.Linear(256, 10)
++        for layer in (self.conv1, self.conv2, self.fc1):   # A1: He initialisation
++            nn.init.kaiming_normal_(layer.weight, a=0.01, nonlinearity='leaky_relu')
++            nn.init.zeros_(layer.bias)
++        nn.init.zeros_(self.fc2.bias)
+ 
+     def forward(self, x):
+         x = self.conv1(x)
+-        x = F.relu(x)
++        x = F.leaky_relu(x)
+         x = self.conv2(x)
+-        x = F.relu(x)
++        x = F.leaky_relu(x)
+         x = F.max_pool2d(x, 2)
+         x = self.dropout1(x)
+         x = torch.flatten(x, 1)
+         x = self.fc1(x)
+-        x = F.relu(x)
++        x = F.leaky_relu(x)
+         x = self.dropout2(x)
+         x = self.fc2(x)
+         output = F.log_softmax(x, dim=1)
+@@ -50,7 +54,7 @@
+                 break
+ 
+ 
+-def test(model, device, test_loader):
++def test(model, device, test_loader, name='Test set'):
+     model.eval()
+     test_loss = 0
+     correct = 0
+@@ -64,9 +68,10 @@
+ 
+     test_loss /= len(test_loader.dataset)
+ 
+-    print('\nTest set: Average loss: {:.4f}, Accuracy: {}/{} ({:.0f}%)\n'.format(
+-        test_loss, correct, len(test_loader.dataset),
++    print('\n{}: Average loss: {:.4f}, Accuracy: {}/{} ({:.0f}%)\n'.format(
++        name, test_loss, correct, len(test_loader.dataset),
+         100. * correct / len(test_loader.dataset)))
++    return test_loss
+ 
+ 
+ def main():
+@@ -121,6 +126,10 @@
+                        transform=transform)
+     dataset2 = datasets.MNIST('../data', train=False,
+                        transform=transform)
++    # T3: the last 10,000 training images are set aside to choose the weights kept
++    held_out = torch.utils.data.Subset(dataset1, range(50000, 60000))
++    dataset1 = torch.utils.data.Subset(dataset1, range(50000))
++    held_out_loader = torch.utils.data.DataLoader(held_out, **test_kwargs)
+     train_loader = torch.utils.data.DataLoader(dataset1,**train_kwargs)
+     test_loader = torch.utils.data.DataLoader(dataset2, **test_kwargs)
+ 
+@@ -131,8 +140,16 @@
+     for epoch in range(1, args.epochs + 1):
+         train(args, model, device, train_loader, optimizer, epoch)
+         test(model, device, test_loader)
++        held_out_loss = test(model, device, held_out_loader, 'Held-out set')
++        if epoch == 1 or held_out_loss < best_loss:
++            best_loss, best_epoch = held_out_loss, epoch
++            best_state = {key: value.clone() for key, value in model.state_dict().items()}
+         scheduler.step()
+ 
++    model.load_state_dict(best_state)
++    print('Kept weights of epoch {}'.format(best_epoch))
++    test(model, device, test_loader, 'Kept weights')
++
+     if args.save_model:
+         torch.save(model.state_dict(), "mnist_cnn.pt")
+ 

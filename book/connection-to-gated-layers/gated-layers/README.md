@@ -398,6 +398,37 @@ Squiggles are the crossings that the theorem of the chapter [The theorem for sin
 passes close to wavy data. Nothing here concerns the other two claims of
 the chapter [The theorem for sines](../../the-squiggly-line-theorem/the-sine/README.md), closer to every label and no better in expected loss.
 
+## The four claims on this page
+
+The four claims of [the theorem for sines](../../the-squiggly-line-theorem/the-sine/README.md) are the distance is squeezed, the average nearest distance vanishes,
+the loss is flat, and a small warp fits any target. Here is what this page says about each for its own model,
+one hidden layer of gated units, with the plain gate (a bilinear layer) or the swish (a SwiGLU layer), set beside a
+ReLU layer of one hidden layer. The dials are `unit_count` and `box_size`.
+The rows after the four claims are the further questions of the tables of the variants: does the model learn faster,
+does it show double descent, and what does each habit of training do to it. The strongest status is
+**proved** (in Lean), then **measured**, **argued** (a reason in words, not yet a Lean theorem), **open**, and **refuted**
+(measured, and the prediction failed). **n/a** means the question cannot be asked of this model, and the row says why.
+
+| Claim | Status | Why |
+|---|---|---|
+| Squeezed | proved | Only the slope side. For every data point the vertical error is at most `√(1 + slope_limit²)` times the nearest distance, for the ReLU layer and for the SwiGLU layer with its input clipped to the box (`sandwich_for_the_relu_layer_and_the_clipped_swiglu_layer`, with the slope limit of `clipped_swiglu_layer_is_no_steeper_than_its_box_times_its_weights`). **Measured**: it held at all 120 points of each kind. No reach that falls with `unit_count` is proved, so the upper bound of the claim is open. |
+| Vanishes | open | The section "How this meets the squiggly line" says that nothing on this page concerns "closer to every label". |
+| Flat | open | The same sentence: nothing on this page concerns "no better in expected loss". |
+| Warp | open | No warp of the input is stated for a gated layer. |
+| Learns faster | open | "Whether gradient descent finds the product unit" is listed as open in "What is not shown". One measurement is about training, for the ReLU layer: the best fits found by Adam fall like `unit_count` to the power -1.239, and the constructed layer like the power -2.000. So Adam did not find the layers that exist. That prediction is one of the two misses of the notebook. |
+| Double descent | open | No test error is computed here ([Double descent](../../connection-to-double-descent/double-descent/README.md) is the place). |
+| Robustness | argued | The page says that "the extra power has a price in slope: a product is steeper where its inputs are large". On a box a product is no steeper than twice `box_size` (`product_is_no_steeper_than_twice_the_box_size_on_a_box`), and the slope in one factor reaches `box_size` (`product_slope_in_one_factor_can_reach_the_box_size`). How the slope of a trained gated layer behaves is open, and so is its robustness ([the dimpled manifold](../../connection-to-generalisation-and-robustness/dimpled-manifold/README.md) is the place). |
+| Spectral bias | open | Not studied on this page ([Spectral bias: strong directions first](../../fundamentals-strong-directions-first/spectral-bias/README.md) is the place). |
+| Benign overfitting | open | Not studied on this page ([Benign overfitting: fitting the noise without paying for it](../../connection-to-generalisation-and-robustness/fitting-the-noise-without-paying/README.md) is the place). |
+| Depth separation | proved | For the two layers set beside SwiGLU, not for SwiGLU. A bilinear layer makes at most two squiggles along a line (`bilinear_layer_makes_at_most_two_squiggles`), so no bilinear layer of any size follows the tent zigzag of two or more layers (`bilinear_layer_cannot_follow_a_tent_zigzag_of_two_layers`). A ReLU layer of one hidden layer needs more units as the error on a product falls (`relu_layer_needs_more_units_as_the_error_falls`). **Measured**: a deep network, the tent folded 4 times with 8 units, goes below that bound, at 0.0791 against 0.125. For the SwiGLU layer the question is open: every gated layer here has one hidden layer, and comparing a deep ReLU network with a SwiGLU layer is listed as open. |
+| Skip and norm | n/a | The layers here have one hidden layer and one output, so there is no stack to skip or to normalise. The question is asked of [folds](../../connection-to-the-wind-tunnel/folds/README.md#the-four-claims-on-this-page), a stack of ReLU layers, where it is open. |
+| Weight decay | open | Not studied on this page ([Weight decay and early stopping](../../fundamentals-weight-decay-and-early-stopping/weight-decay-and-early-stopping/README.md) is the place). |
+| Flat minima | open | Not studied on this page ([Flat minima: flatter is farther](../../connection-to-regularisation-losses-and-games/flat-minima/README.md) is the place). |
+| Pruning | open | Not studied on this page ([Lottery tickets: what pruning costs](../../connection-to-generalisation-and-robustness/lottery-ticket/README.md) is the place). |
+| Forgetting | open | Not studied on this page ([Pruning and forgetting](../../connection-to-generalisation-and-robustness/pruning-and-forgetting/README.md) is the place). |
+| Edge of stability | open | Not studied on this page ([The edge of stability](../../connection-to-how-training-works/edge-of-stability/README.md) is the place). |
+| Same kernel | open | Not studied on this page ([Same kernel, same predictions (early access)](../../connection-to-similarity-and-counting/same-kernel-early-access/README.md) is the place). |
+
 ## Run it yourself
 
 The notebook `book/connection-to-gated-layers/gated-layers/swiglu_trade.ipynb` evaluates the swish and

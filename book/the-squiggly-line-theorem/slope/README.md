@@ -103,7 +103,7 @@ the small lemma `cauchy_schwarz_in_the_plane` just above it.
 ## Where it goes next
 
 <!-- reuse:begin vertical_error_is_at_most_stretch_times_nearest_distance -->
-This is the most reused theorem in the repository. Fifteen other files call it, in 16 places, and the next most used theorem is called in 9.
+This is the most reused theorem in the repository. Fifteen other files call it, in 16 places, and the next most used theorem is called in 11.
 <!-- reuse:end -->
 
 Every time a later chapter says "that takes slope", this sandwich is

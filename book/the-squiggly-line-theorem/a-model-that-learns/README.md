@@ -177,11 +177,11 @@ does not say how fast any real network trains.
 
 ## Robustness, spectral bias and double descent
 
-**Robustness** is **argued**: the slope limit of the model bounds how far a small change of the input can move its output (the slope sandwich of the chapter [Slope](../slope/README.md)). **Spectral bias** is **open**: the model has fixed frequencies 1 to `n`, and the notebook does not look at which of them gradient descent fits first, though [spectral bias](../../fundamentals-strong-directions-first/spectral-bias/README.md) says low ones come first for a fixed kernel.
+**Robustness** is **argued**: the slope limit of the model bounds how far a small change of the input can move its output (the slope sandwich of the chapter [Slope](../slope/README.md)). **Spectral bias** is **open**: the model has fixed frequencies 1 to `n`, and the notebook does not look at which of them gradient descent fits first, and [spectral bias](../../fundamentals-strong-directions-first/spectral-bias/README.md) does not settle it: it proves that strong directions come first for a fixed kernel, and these are the low frequencies only where their features are the larger ones. This model also trains its phases, so its kernel is not fixed.
 
 **Double descent**
 
-Double descent is **open** for the sine model. The notebook trains models of 1 to 64 terms on 40 points and reports the loss on the training points only, so it shows no test error. A model of 20 terms has 40 parameters, as many as there are points, and that is where a peak would be. The test is to fit noisy points with sizes around 20 terms and score fresh ones, as the chapter [Double descent](../../connection-to-double-descent/double-descent/README.md) does for its models.
+Double descent is **open** for the sine model. The notebook trains models of 1 to 64 terms on 40 points and reports the loss on the training points only, so it shows no test error. A model of 20 terms has 40 parameters, as many as there are points, and that is where a peak would be. The test is to fit noisy points with sizes around 20 terms and score fresh ones, as the chapter [Double descent](../../connection-to-double-descent/double-descent/README.md) does for its models. With the phases held fixed and only the sine and cosine weights trained, the same family is linear in its weights, and for that model the peak is measured in the chapter [The kernel](../../why-networks-obey-it/the-kernel/README.md#double-descent).
 
 ## What is not shown
 
@@ -194,19 +194,26 @@ Double descent is **open** for the sine model. The notebook trains models of 1 t
 - **A loss that reads one input at a time.** Squared error does; claim 3 does not cover a loss that reads two inputs
   at once.
 
-## Habits of training (TODO)
+## Habits of training
 
-The table "If you train models" in the [README](../../../README.md#if-you-train-models) lists habits of practitioners, and each has a page of the book. Each is a column of the variants table, and for this page it is **open** unless the row says otherwise. TODO: for each, state whether it holds for the model of this page, with a result or a reason:
+The table "If you train models" in the [README](../../../README.md#if-you-train-models) lists habits of practitioners,
+and each is a column of [the variants table](../the-sine/README.md#variants). Most of their theorems are for a model
+that is linear in its weights with a fixed kernel. The sine model trains its phases as well as its amplitudes, so it is
+not such a model, and those theorems do not cover it as they stand. With the phases held fixed it is the model of the
+chapter [The kernel](../../why-networks-obey-it/the-kernel/README.md#the-four-claims-on-this-page), where the same
+questions have answers. **n/a** means the question cannot be asked of this model.
 
-- TODO: **Benign overfitting**: a fit to noisy labels does no harm to new inputs, for this model? ([page](../../connection-to-generalisation-and-robustness/fitting-the-noise-without-paying/README.md))
-- TODO: **Depth separation**: depth gives turns that width cannot match, for this model? ([page](../../fundamentals-depth-against-width/depth-against-width/README.md))
-- TODO: **Skip and norm**: skips and normalisation keep the signal alive in a deep model, for this model? ([page](../../fundamentals-skips-and-normalisation/skip-and-norm/README.md))
-- TODO: **Weight decay**: weight decay and early stopping raise a floor under every direction, for this model? ([page](../../fundamentals-weight-decay-and-early-stopping/weight-decay-and-early-stopping/README.md))
-- TODO: **Flat minima**: what flatness means for this model, for this model? ([page](../../connection-to-regularisation-losses-and-games/flat-minima/README.md))
-- TODO: **Pruning**: how many weights can be dropped, for this model? ([page](../../connection-to-generalisation-and-robustness/lottery-ticket/README.md))
-- TODO: **Forgetting**: how far fine-tuning moves what was learned, for this model? ([page](../../connection-to-generalisation-and-robustness/pruning-and-forgetting/README.md))
-- TODO: **Edge of stability**: the largest stable step size, for this model? ([page](../../connection-to-how-training-works/edge-of-stability/README.md))
-- TODO: **Same kernel**: models with the same kernel predict alike, for this model? ([page](../../connection-to-similarity-and-counting/same-kernel-early-access/README.md))
+| Habit | Status | Why |
+|---|---|---|
+| Benign overfitting | open | The notebook reports the loss on the training points only, so it does not show what fitting the noise costs on new inputs ([fitting the noise without paying](../../connection-to-generalisation-and-robustness/fitting-the-noise-without-paying/README.md)). |
+| Depth separation | n/a | The model has one hidden layer, so there is no depth to compare with width. The chapter [Folds](../../connection-to-the-wind-tunnel/folds/README.md) has the stack of ReLU layers, and the question is open for [a stack of sine layers](../../connection-to-surfaces-and-waves/a-stack-of-sine-layers/README.md#the-four-claims-on-this-page). |
+| Skip and norm | n/a | The model has no stack of layers to skip or to normalise. The question is open for [a stack of sine layers](../../connection-to-surfaces-and-waves/a-stack-of-sine-layers/README.md#the-four-claims-on-this-page). |
+| Weight decay | open | No run uses weight decay, and every run goes the full 4000 steps ([weight decay and early stopping](../../fundamentals-weight-decay-and-early-stopping/weight-decay-and-early-stopping/README.md)). |
+| Flat minima | open | The curvature at the fits is not measured ([flat minima](../../connection-to-regularisation-losses-and-games/flat-minima/README.md)). |
+| Pruning | open | No term is removed after training ([lottery tickets](../../connection-to-generalisation-and-robustness/lottery-ticket/README.md)). |
+| Forgetting | open | One target is fitted, and no second one after it ([pruning and forgetting](../../connection-to-generalisation-and-robustness/pruning-and-forgetting/README.md)). |
+| Edge of stability | open | Every run uses one learning rate, 0.05. The largest stable one is not looked for ([the edge of stability](../../connection-to-how-training-works/edge-of-stability/README.md)). |
+| Same kernel | open | The kernel of this model moves as the phases train, so "the same kernel" is a statement about the start only, and it is not tested ([same kernel](../../connection-to-similarity-and-counting/same-kernel-early-access/README.md)). |
 
 ## Run it yourself
 

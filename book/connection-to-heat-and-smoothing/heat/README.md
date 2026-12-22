@@ -373,6 +373,37 @@ and the `tolerance` of the best-time question is the chapter [Nearness](../../th
 cashes it in", in numbers. Nothing here concerns the other two claims of
 the chapter [The theorem for sines](../../the-squiggly-line-theorem/the-sine/README.md), closer to every label and no better in expected loss.
 
+## The four claims on this page
+
+The four claims of [the theorem for sines](../../the-squiggly-line-theorem/the-sine/README.md) are the distance is squeezed, the average nearest distance vanishes,
+the loss is flat, and a small warp fits any target. Here is what this page says about each for its own model,
+a curve after heat for a time `time` (`APPLY_HEAT`). The dial is `time`, and it turns the other way: more heat makes
+the curve less squiggly.
+The rows after the four claims are the further questions of the tables of the variants: does the model learn faster,
+does it show double descent, and what does each habit of training do to it. The strongest status is
+**proved** (in Lean), then **measured**, **argued** (a reason in words, not yet a Lean theorem), **open**, and **refuted**
+(measured, and the prediction failed). **n/a** means the question cannot be asked of this model, and the row says why.
+
+| Claim | Status | Why |
+|---|---|---|
+| Squeezed | proved | `sandwich_after_heat`: for a data point on the curve before heat, the nearest distance to the heated curve is between the vertical error over `√(1 + slope²)` and the vertical error, with the slope after heat at most `GET_SLOPE_AFTER_HEAT` and the vertical error at most `GET_ERROR_AFTER_HEAT`. The slope bound falls like `1 / √time` and the error bound rises like `√time`, and their product is at most `2 × bound × slope_limit / π` at every time (`slope_times_error_after_heat_is_at_most_two_bound_slope_limit_over_pi`). **Measured**: both sides held at 2914 data points. The upper side here is the vertical error, not a reach that falls with the dial. |
+| Vanishes | open | The section "How this meets the squiggly line" says that nothing on this page concerns "closer to every label". What is proved is how far heat moves a curve with a slope limit: at most `slope_limit × √(4 × time / π)` (`heat_moves_a_slope_limit_curve_by_at_most_slope_limit_times_root`), a bound that grows with the time. |
+| Flat | open | The same sentence: nothing on this page concerns "no better in expected loss". |
+| Warp | open | No warp theorem is stated. The `tolerance` of the best-time question is a shift of the input of a given size, and the page uses it to bound the worst error, not to fit a target. |
+| Learns faster | n/a | "The curve is given and nothing is trained." The question is asked of [a denoiser that runs heat backwards](../../connection-to-heat-and-smoothing/a-denoiser-that-runs-heat-backwards/README.md#the-four-claims-on-this-page), where it is open. |
+| Double descent | n/a | Nothing is fitted to data, so there is no test error. The question is asked of [a denoiser that runs heat backwards](../../connection-to-heat-and-smoothing/a-denoiser-that-runs-heat-backwards/README.md#the-four-claims-on-this-page), where it is open. |
+| Robustness | proved | The robust bound of the page is the error bound plus `tolerance` times the slope bound (`GET_CLASS_ROBUST_BOUND`): a bound on the worst vertical error over inputs within `tolerance`. For the class of curves with a bound and a slope limit, no time beats the better end (`class_bound_is_never_below_the_better_end`). For one wave the bound has no best time after zero (`wave_bound_has_no_best_time_after_zero`), and for a sum of waves it can have one in the middle (`wave_sum_has_a_best_time_in_the_middle_when_it_falls_first`). **Measured**: for two waves the best time of the error is 0.093, and of the bound 0.2701. These are statements about a given curve under heat, not about a trained network. |
+| Spectral bias | n/a | Nothing is trained, so nothing is learned first. What is proved is the fade of heat: a wave stays a wave and is multiplied by `exp(-frequency² × time)` (`heat_keeps_a_wave_a_wave`), so heat removes the high waves first. The question is asked of [a denoiser that runs heat backwards](../../connection-to-heat-and-smoothing/a-denoiser-that-runs-heat-backwards/README.md#the-four-claims-on-this-page), where it is open. |
+| Benign overfitting | n/a | Nothing is fitted to noisy labels. The question is asked of [a denoiser that runs heat backwards](../../connection-to-heat-and-smoothing/a-denoiser-that-runs-heat-backwards/README.md#the-four-claims-on-this-page), where it is open. |
+| Depth separation | n/a | The model is a curve of one input and has no layers. The question is asked of [a denoiser that runs heat backwards](../../connection-to-heat-and-smoothing/a-denoiser-that-runs-heat-backwards/README.md#the-four-claims-on-this-page), where it is open. |
+| Skip and norm | n/a | The model has no layers. The question is asked of [a denoiser that runs heat backwards](../../connection-to-heat-and-smoothing/a-denoiser-that-runs-heat-backwards/README.md#the-four-claims-on-this-page), where it is open. |
+| Weight decay | n/a | There are no weights. The regulariser on this page is noise on the input, which is heat plus a charge (`input_noise_is_heat_plus_a_variance_charge`). The question is asked of [a denoiser that runs heat backwards](../../connection-to-heat-and-smoothing/a-denoiser-that-runs-heat-backwards/README.md#the-four-claims-on-this-page), where it is open. |
+| Flat minima | n/a | No loss is minimised over weights. The question is asked of [a denoiser that runs heat backwards](../../connection-to-heat-and-smoothing/a-denoiser-that-runs-heat-backwards/README.md#the-four-claims-on-this-page), where it is open. |
+| Pruning | n/a | There are no weights to remove. The question is asked of [a denoiser that runs heat backwards](../../connection-to-heat-and-smoothing/a-denoiser-that-runs-heat-backwards/README.md#the-four-claims-on-this-page), where it is open. |
+| Forgetting | n/a | Nothing is trained, so nothing is forgotten. The question is asked of [a denoiser that runs heat backwards](../../connection-to-heat-and-smoothing/a-denoiser-that-runs-heat-backwards/README.md#the-four-claims-on-this-page), where it is open. |
+| Edge of stability | n/a | There is no training step. The question is asked of [a denoiser that runs heat backwards](../../connection-to-heat-and-smoothing/a-denoiser-that-runs-heat-backwards/README.md#the-four-claims-on-this-page), where it is open. |
+| Same kernel | n/a | Nothing is trained, so there is no kernel of training to compare. The question is asked of [a denoiser that runs heat backwards](../../connection-to-heat-and-smoothing/a-denoiser-that-runs-heat-backwards/README.md#the-four-claims-on-this-page), where it is open. |
+
 ## Run it yourself
 
 The notebook `book/connection-to-heat-and-smoothing/heat/heat_equation.ipynb` computes heat by

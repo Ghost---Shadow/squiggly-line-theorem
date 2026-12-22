@@ -3,7 +3,7 @@
 This page is written by `python scripts/find_theorem.py index --write`. Do not edit it by
 hand. `python scripts/find_theorem.py index --check` fails when it is out of date.
 
-It lists 1043 theorems and 326 definitions of the Lean library.
+It lists 1060 theorems and 331 definitions of the Lean library.
 
 ## How to look something up
 
@@ -204,6 +204,8 @@ its doc comment says first, and the file (under `book/`).
 - `GET_SWIGLU_SLOPE_LIMIT`: The slope limit of a SwiGLU layer on a box of size `box_size` ... `connection-to-the-shape-of-a-network/squiggles-per-parameter/SwiGLUTrade.lean`
 - `GET_SWISH`: The swish: the input times its sigmoid. `connection-to-gated-layers/gated-layers/SwiGLU.lean`
 - `GET_SWISH_SLOPE`: The slope of the swish, written as a formula ... `connection-to-gated-layers/gated-layers/SwiGLU.lean`
+- `GET_TENT_WAVE`: The tent wave: twice the distance from the input to the nearest whole ... `connection-to-the-wind-tunnel/folds/TentWave.lean`
+- `GET_TENT_WAVE_PROFILE`: One period of the tent wave, as a function on the circle of ... `connection-to-the-wind-tunnel/folds/TentWave.lean`
 - `GET_TOTAL_LOG_LOSS`: The cross-entropy loss of the model `predict` over all examples. `fundamentals-the-perceptron-xor-and-no-free-lunch/perceptron/CrossEntropy.lean`
 - `GET_TRAVEL`: The distance in weight space from the start to the nearest fit. `connection-to-the-wind-tunnel/wind-tunnel-and-polarizers/LinearModel.lean`
 - `GET_TRAVEL_LOSS`: The travel loss: the residual measured by the inverse kernel. `details-travel/travel-loss/TravelLoss.lean`
@@ -266,6 +268,7 @@ its doc comment says first, and the file (under `book/`).
 - `MAKE_RANDOM_HYPER_EGG_CARTON`: The hyper egg-carton sum with uniformly random, independent phases. `connection-to-egg-cartons/the-egg-carton/HyperEggCarton.lean`
 - `MAKE_RANDOM_PHASE_SINE`: The sine `amplitude * sin(frequency * input + phase)` with a ... `the-squiggly-line-theorem/the-sine/RandomPhase.lean`
 - `MAKE_RANDOM_PHASE_WAVE`: The wave `input ↦ profile(frequency * input + phase)` with a ... `the-squiggly-line-theorem/the-sine/RandomPhase.lean`
+- `MAKE_RANDOM_TENT_WAVE`: The tent wave with a uniformly random shift. `connection-to-the-wind-tunnel/folds/TentWave.lean`
 - `MAKE_SQUEEZED_EGG_CARTON`: The egg carton with every frequency multiplied by the squeeze factor. `connection-to-egg-cartons/the-egg-carton/EggCartonTheorem.lean`
 - `MAKE_SQUEEZED_HYPER_EGG_CARTON`: The hyper egg carton with every frequency multiplied by the squeeze ... `connection-to-egg-cartons/the-egg-carton/HyperEggCartonTheorem.lean`
 - `MAKE_TWO_PRIME_WAVE`: The sum of the waves of two primes, as a function of the height. `connection-to-famous-problems/the-waves-of-the-primes/PrimeWaves.lean`
@@ -273,6 +276,7 @@ its doc comment says first, and the file (under `book/`).
 - `MAKES_SQUIGGLES`: A model makes `squiggle_count` squiggles along the checkpoints if it ... `connection-to-the-shape-of-a-network/squiggles-per-parameter/SwiGLUTrade.lean`
 - `MARK_ACTION`: The label that says "action `taken_action` was taken": one for ... `fundamentals-classification/classification/PolicyGradient.lean`
 - `MASK_TWO_PIXELS`: A plate on two pixels: one phase for each. `connection-to-exotic-hardware-light-and-rubber/packed-discs/StackedPlates.lean`
+- `MEETS_THE_CONDITIONS_OF_THE_THEOREM`: The three conditions of the theorem. `the-squiggly-line-theorem/any-function/Instances.lean`
 - `MIX_TWO_PIXELS`: A toy gap on two pixels: the sum and the difference, scaled to keep ... `connection-to-exotic-hardware-light-and-rubber/packed-discs/StackedPlates.lean`
 - `Model`: A model: a function from inputs to real numbers. `the-squiggly-line-theorem/two-distances/Defs.lean`
 - `ModelFamily`: Random models indexed by a size: parameter count, depth, frequency. `the-squiggly-line-theorem/two-distances/Conjecture.lean`
@@ -289,6 +293,7 @@ its doc comment says first, and the file (under `book/`).
 - `NormBranch`: A branch of a block: it reads a vector and returns a vector of the ... `connection-to-regularisation-losses-and-games/symmetry/RmsNorm.lean`
 - `NumberPerExample`: One number for each training example. `connection-to-the-shape-of-a-network/the-lift/Lift.lean`
 - `NumberPerState`: One number for each state: a table of rewards, or of guessed values. `fundamentals-signals-through-depth/signals-through-depth/Gain.lean`
+- `OBEYS_THE_FOUR_CLAIMS`: The four claims of the theorem, for a random model squeezed by a ... `the-squiggly-line-theorem/any-function/Instances.lean`
 - `PASS_COMPLEX_LIGHT_THROUGH_POLARIZER`: A polarizer acting on light with a phase: the shadow on the axis, as ... `connection-to-exotic-hardware-light-and-rubber/polarizer-classifier/TrainedPlate.lean`
 - `PASS_THROUGH_NORMED_PLATES`: A stack of plates with axes `axes 1, axes 2, …`, an amplifier after ... `fundamentals-signals-through-depth/signals-through-depth/SkipAndNorm.lean`
 - `PASS_THROUGH_PLATE`: A polarizer plate: the shadow of the light on the axis of the plate. `fundamentals-signals-through-depth/signals-through-depth/SkipAndNorm.lean`
@@ -472,15 +477,15 @@ write the name.
 - `larger_rate_leaves_a_smaller_share`: A larger rate leaves a smaller share. (ch 19)
 - `learning_cannot_be_hurried`: It cannot be hurried. (ch 19)
 - `learning_does_run_out`: It does run out. (ch 19)
-- `strong_directions_first`: Strong directions are learned first. (ch 19)
-- `one_step_shrinks_one_direction`: One step, one direction. (ch 19)
+- `strong_directions_first`: Strong directions are learned first. (ch 19, 62)
+- `one_step_shrinks_one_direction`: One step, one direction. (ch 10, 11, 19)
 - `each_direction_runs_on_its_own_clock`: Each direction on its own clock. (ch 19)
 - `direction_of_zero_strength_is_never_learned`: Strength zero: never learned. (ch 19)
 - `spectral_bias`: Spectral bias. (ch 19)
 
 #### [WeightDecay.lean](../../book/connection-to-double-descent/double-descent-as-the-travel-peak/WeightDecay.lean): Weight decay, early stopping and spare parameters are one thing.
 
-- `early_stopping_leaves_at_most_what_weight_decay_leaves`: Early stopping cuts at least as hard as weight decay. (ch 21, 62)
+- `early_stopping_leaves_at_most_what_weight_decay_leaves`: Early stopping cuts at least as hard as weight decay. (ch 10, 11, 21, 62)
 - `matching_penalty_gives_the_same_share`: The matching penalty. (ch 21)
 - `weight_decay_leaves_a_share_of_the_residual`: What weight decay leaves. (ch 21)
 - `weight_decay_fit_is_a_resting_point`: The resting point. (ch 21)
@@ -534,6 +539,8 @@ write the name.
 
 - `squeezed_dominant_egg_carton_covers_its_band`: Every draw of the squeezed egg carton covers the dominant band within the half wave divided by the ...
 - `squiggly_line_theorem_for_the_egg_carton`: The squiggly line theorem (for an egg carton with one dominant term). (ch 51)
+- `the_egg_carton_meets_the_conditions_of_the_theorem`: The egg carton meets the three conditions of the theorem for any function. (ch 8, 51)
+- `squeezed_egg_carton_is_the_egg_carton_with_scaled_frequencies`: The squeeze of the theorem for any function is the squeeze of this file: squeezing the inputs of an ... (ch 51)
 
 #### [EggCartonTransformer.lean](../../book/connection-to-egg-cartons/the-egg-carton/EggCartonTransformer.lean): The egg carton transformer: the attention score of a head that reads
 
@@ -545,6 +552,7 @@ write the name.
 - `rotary_score_is_a_random_phase_sine_of_the_gap`: A cosine of the gap is a random-phase sine of the gap, a quarter turn on.
 - `rotary_score_is_two_egg_carton_terms_with_tied_phases`: One rotary frequency is two egg carton terms of the same amplitude and frequencies whose four ... (ch 51, 61)
 - `rotary_score_covers_its_band_within_a_quarter_wave`: Closer, in half the distance. (ch 51, 61)
+- `the_sinusoidal_score_meets_the_conditions_of_the_theorem`: The attention score meets the three conditions of the theorem for any function. (ch 8, 61)
 
 #### [HyperEggCarton.lean](../../book/connection-to-egg-cartons/the-egg-carton/HyperEggCarton.lean): The hyper egg carton: the egg carton of `EggCarton.lean` with any finite set
 
@@ -753,7 +761,7 @@ write the name.
 
 #### [Forgetting.lean](../../book/connection-to-generalisation-and-robustness/pruning-and-forgetting/Forgetting.lean): Catastrophic forgetting: what a new task costs an old one.
 
-- `forgetting_goes_through_the_cross_kernel`: Forgetting goes through the cross kernel. (ch 46)
+- `forgetting_goes_through_the_cross_kernel`: Forgetting goes through the cross kernel. (ch 10, 11, 46)
 - `forgetting_along_one_direction`: Forgetting along one direction. (ch 46)
 - `separate_features_forget_nothing`: Separate features, nothing forgotten. (ch 46)
 - `forgetting_is_at_most_predict_size_times_distance`: Moving the weights changes the old errors by at most `‖predict‖` times the distance moved. (ch 46)
@@ -773,7 +781,7 @@ write the name.
 - `order_of_two_points_is_kept_while_the_added_features_differ_by_less_than_the_gap`: The order of two points is kept while the added features differ by less than the gap.
 - `points_with_different_limits_keep_their_order_from_some_size_on`: Points with different limits keep their order from some size on.
 - `set_of_most_steadfast_points_settles_when_the_limits_separate_it`: The set of the most steadfast points settles when the limits separate it.
-- `sine_and_cosine_pairs_make_every_point_equally_steadfast`: Sine and cosine pairs make every point equally steadfast.
+- `sine_and_cosine_pairs_make_every_point_equally_steadfast`: Sine and cosine pairs make every point equally steadfast. (ch 62)
 - `doubling_the_features_leaves_a_correlation_of_one_over_root_two`: Doubling the features leaves a correlation of one over root two.
 - `kernel_of_the_egg_carton_is_the_product_of_the_two_kernels`: The kernel of the egg carton is the product of the two kernels.
 - `steadfastness_of_an_egg_carton_point_is_the_product_of_its_two_coordinates`: The steadfastness of an egg carton point is the product of its two coordinates' numbers.
@@ -868,7 +876,7 @@ write the name.
 - `rescaled_model_is_flatter_by_scale_squared`: Flatter by `scale²`. (ch 25)
 - `fit_distances_scale_with_the_rescaling`: The distances to the fits are all multiplied by `|scale|`.
 - `rescaled_model_travels_farther_by_scale`: Farther by `|scale|`. (ch 25)
-- `flatter_is_farther`: Flatter is farther. (ch 25)
+- `flatter_is_farther`: Flatter is farther. (ch 10, 11, 25, 62)
 - `adjoint_of_rescaled_model`: The adjoint of the rescaled model.
 - `rescaled_kernel_is_weaker_by_scale_squared`: The kernel is weaker by `scale²`. (ch 25)
 - `rescaling_is_a_change_of_step_size`: Rescaling is a change of step size. (ch 25)
@@ -935,7 +943,7 @@ write the name.
 #### [SameKernel.lean](../../book/connection-to-similarity-and-counting/same-kernel/SameKernel.lean): Same kernel, same predictions.
 
 - `gradient_step_moves_a_prediction_through_the_kernel`: A step moves a prediction through the kernel only. (ch 43)
-- `same_kernel_gives_same_predictions`: Same kernel, same predictions. (ch 43)
+- `same_kernel_gives_same_predictions`: Same kernel, same predictions. (ch 43, 62)
 - `same_kernel_gives_same_final_answer`: Same kernel, same answer in the end. (ch 43)
 
 ### connection-to-similarity-and-counting/same-kernel-early-access
@@ -1196,7 +1204,7 @@ write the name.
 - `relu_unit_is_straight_away_from_its_kink`: A ReLU unit is straight away from its kink. (ch 33)
 - `every_up_and_down_holds_a_kink`: Every up-and-down holds a kink. (ch 33, 50)
 - `one_unit_per_turn`: One unit per turn. (ch 33, 50)
-- `depth_separation`: Depth separation. (ch 33)
+- `depth_separation`: Depth separation. (ch 9, 33)
 - `evaluate_shallow_network_with_negated_gains`: Changing the sign of every output weight changes the sign of the output.
 - `shallow_network_is_continuous`: A network with one hidden layer is continuous: a small change of the input makes a small change of ...
 - `two_crossings_hold_a_kink_between_them`: Between two crossings of a level there is a kink.
@@ -1214,6 +1222,22 @@ write the name.
 
 - `tent_layers_cover_within_one_over_two_to_the_layers`: Each fold halves the distance. (ch 9)
 - `nearest_distance_of_tent_layers_is_at_most_one_over_two_to_the_layers`: More layers, closer. (ch 9)
+
+#### [TentWave.lean](../../book/connection-to-the-wind-tunnel/folds/TentWave.lean): The tent network is an instance of the squiggly line theorem for any function.
+
+- `tent_wave_ignores_a_whole_number_shift`: Adding a whole number to the input does not change the tent wave.
+- `tent_wave_repeats_every_whole_number`: The tent wave repeats every whole number.
+- `tent_wave_is_even`: The tent wave is even: it has the same value at `-input` and `input`.
+- `tent_wave_near_zero`: Within half a step of zero, the nearest whole number is zero: the tent wave is twice the size of ...
+- `tent_wave_is_the_tent_on_the_unit_interval`: On the unit interval the tent wave is the tent of `Depth.lean`. (ch 9)
+- `tent_layers_are_the_tent_wave_at_a_scaled_input`: Depth is a squeeze by a power of two. (ch 9)
+- `tent_wave_has_slope_at_most_two`: Steeper.
+- `shifted_tent_wave_covers_the_unit_interval_within_half_a_period`: Closer.
+- `tent_wave_profile_is_continuous`: The profile of the tent wave is continuous, so its distribution is defined.
+- `random_tent_wave_is_the_tent_wave_shifted`: A draw of the random tent wave is the tent wave shifted by a real number.
+- `the_tent_wave_meets_the_conditions_of_the_theorem`: The tent wave meets the three conditions of the theorem for any function. (ch 8, 9)
+- `tent_layers_are_the_tent_wave_squeezed`: The tent network is a draw of the squeezed tent wave. (ch 9)
+- `tent_layers_fit_any_target_after_a_small_warp`: A small shift of the input fits any target. (ch 9)
 
 #### [UniversalApproximation.lean](../../book/connection-to-the-wind-tunnel/folds/UniversalApproximation.lean): Universal approximation, and what it costs.
 
@@ -1233,8 +1257,8 @@ write the name.
 - `gradient_step_changes_residual_by_the_kernel`: Gradient descent sees only the kernel. (ch 11)
 - `length_of_pulled_back_solution_depends_on_kernel_only`: The squared length of `A† K⁻¹ residual` is `⟪K⁻¹ residual, residual⟫`: it depends on the kernel ...
 - `travel_depends_on_the_kernel_only`: Travel sees only the kernel.
-- `same_kernel_gives_same_training_path`: Same kernel, same training path. (ch 11, 43)
-- `same_kernel_gives_same_travel`: Same kernel, same travel. (ch 11, 43)
+- `same_kernel_gives_same_training_path`: Same kernel, same training path. (ch 10, 11, 43)
+- `same_kernel_gives_same_travel`: Same kernel, same travel. (ch 10, 11, 43)
 
 ### connection-to-the-wind-tunnel/wind-tunnel-and-polarizers
 
@@ -1251,7 +1275,7 @@ write the name.
 - `residual_size_falls_in_a_straight_line`: The size of the residual falls in a straight line along the path to a fit.
 - `fraction_of_the_path_is_that_fraction_of_the_distance`: A fraction of the way along the path is that fraction of the whole distance away from the start.
 - `budget_of_travel_buys_its_share_of_the_loss`: Loss gap = distance × steepness. (ch 10)
-- `more_weights_never_move_the_fit_away`: More weights never move the fit away. (ch 10, 62)
+- `more_weights_never_move_the_fit_away`: More weights never move the fit away. (ch 10, 11, 62)
 
 #### [Polarizer.lean](../../book/connection-to-the-wind-tunnel/wind-tunnel-and-polarizers/Polarizer.lean): ReLU as a polarizer with a wide opening.
 
@@ -1554,7 +1578,7 @@ write the name.
 #### [EdgeOfStability.lean](../../book/fundamentals-classification/cross-entropy/EdgeOfStability.lean): The edge of stability.
 
 - `factor_is_less_than_one_exactly_below_two`: The edge is at two. (ch 20)
-- `stable_exactly_below_two_over_strength`: Stable exactly below `2 / kernel_strength`. (ch 20)
+- `stable_exactly_below_two_over_strength`: Stable exactly below `2 / kernel_strength`. (ch 10, 11, 20)
 - `powers_past_the_edge_grow_at_least_linearly`: Past the edge the factor's powers grow at least linearly. (ch 20)
 - `size_of_error_along_a_direction_after_many_steps`: After `step_count` steps the size of the error along `direction` is ... (ch 20)
 - `shrinks_below_edge`: Below the edge the error never grows. (ch 20)
@@ -1829,6 +1853,10 @@ write the name.
 - `squeezing_does_not_change_the_marginals`: No better. (ch 8)
 - `squiggly_line_theorem_general`: The squiggly line theorem. (ch 8)
 
+#### [Instances.lean](../../book/the-squiggly-line-theorem/any-function/Instances.lean): What it takes to be an instance of the squiggly line theorem.
+
+- `a_model_that_meets_the_conditions_obeys_the_four_claims`: A model that meets the three conditions obeys the four claims. (ch 8, 9)
+
 ### the-squiggly-line-theorem/nearness
 
 #### [Coverage.lean](../../book/the-squiggly-line-theorem/nearness/Coverage.lean): The tube identity.
@@ -1841,7 +1869,7 @@ write the name.
 - `nearest_distance_is_at_least_zero`: The distance to the nearest point of the line is never negative.
 - `nearest_distance_is_at_most_reach`: Covering bound. (ch 1, 6)
 - `vertical_error_is_at_most_stretch_times_reach`: The slope tax. (ch 6)
-- `covering_model_fits_any_target_after_a_small_warp`: Nearness can be used, by moving the input. (ch 6, 9, 51, 61)
+- `covering_model_fits_any_target_after_a_small_warp`: Nearness can be used, by moving the input. (ch 6)
 - `expected_nearest_distance_is_at_least_zero`: The expected distance to the nearest point is never negative.
 - `expected_nearest_distance_is_at_most_reach`: Covering bound, in expectation.
 

@@ -360,6 +360,37 @@ formula. The theorem for a single wave says more: its reach is
 not proved for the prime wave. In particular, nothing here proves that a
 larger prime brings the wave closer to data.
 
+## The four claims on this page
+
+The four claims of [the theorem for sines](../../the-squiggly-line-theorem/the-sine/README.md) are the distance is squeezed, the average nearest distance vanishes,
+the loss is flat, and a small warp fits any target. Here is what this page says about each for its own model,
+the sum of the waves of two different primes (`MAKE_TWO_PRIME_WAVE`). The dial is the primes: the frequency of a wave
+is `log prime`.
+The rows after the four claims are the further questions of the tables of the variants: does the model learn faster,
+does it show double descent, and what does each habit of training do to it. The strongest status is
+**proved** (in Lean), then **measured**, **argued** (a reason in words, not yet a Lean theorem), **open**, and **refuted**
+(measured, and the prediction failed). **n/a** means the question cannot be asked of this model, and the row says why.
+
+| Claim | Status | Why |
+|---|---|---|
+| Squeezed | proved | Both bounds, for one fixed reach. For labels in the narrower band the wave passes within the reach of every data point, and the vertical error is at most `√(1 + slope_limit²)` times the nearest distance (`two_prime_wave_is_near_the_data_and_pays_the_slope_tax`, with the slope limit of `two_prime_wave_slope_is_at_most_amplitudes_times_frequencies`). The reach has no formula, and it is not proved to fall as the primes grow. The control: for the frequencies 1 and 2, which have a common period, the sum misses part of its band (`commensurate_wave_misses_part_of_its_band`). |
+| Vanishes | open | The page says that "nothing here proves that a larger prime brings the wave closer to data". For one wave the reach is `π / frequency`. For the prime wave the proof gets the reach from compactness and gives no number. |
+| Flat | open | No statement about the loss is made for the prime wave. |
+| Warp | proved | `two_prime_wave_fits_any_target_after_a_bounded_warp`: the sum fits any target in the narrower band after a warp that moves each input by at most the reach. The warp is bounded, with no number for the bound, so it is not shown to be small or to shrink as the primes grow. |
+| Learns faster | n/a | Nothing is trained: the frequencies come from the primes and the amplitudes are given. The question is asked of [waves fitted to the primes](../../connection-to-famous-problems/waves-fitted-to-the-primes/README.md#the-four-claims-on-this-page), where it is open. |
+| Double descent | n/a | Nothing is fitted to data, so there is no test error. The question is asked of [waves fitted to the primes](../../connection-to-famous-problems/waves-fitted-to-the-primes/README.md#the-four-claims-on-this-page), where it is open. |
+| Robustness | argued | The slope is at most the sum of the size of each amplitude times its `log prime` (`two_prime_wave_slope_is_at_most_amplitudes_times_frequencies`). "A larger prime has a larger frequency, so its wave may be steeper." That a steeper wave is less robust to a small change of the input is the argument of [the dimpled manifold](../../connection-to-generalisation-and-robustness/dimpled-manifold/README.md), not a theorem of this page. |
+| Spectral bias | n/a | Nothing is trained, so no wave is learned before another. The question is asked of [waves fitted to the primes](../../connection-to-famous-problems/waves-fitted-to-the-primes/README.md#the-four-claims-on-this-page), where it is open. |
+| Benign overfitting | n/a | Nothing is fitted to noisy labels. The question is asked of [waves fitted to the primes](../../connection-to-famous-problems/waves-fitted-to-the-primes/README.md#the-four-claims-on-this-page), where it is open. |
+| Depth separation | n/a | The model is a sum of two waves and has no layers. The question is asked of [a stack of sine layers](../../connection-to-surfaces-and-waves/a-stack-of-sine-layers/README.md#the-four-claims-on-this-page), where it is open. |
+| Skip and norm | n/a | The model has no layers. The question is asked of [a stack of sine layers](../../connection-to-surfaces-and-waves/a-stack-of-sine-layers/README.md#the-four-claims-on-this-page), where it is open. |
+| Weight decay | n/a | Nothing is trained: the frequencies come from the primes and the amplitudes are given. The question is asked of [waves fitted to the primes](../../connection-to-famous-problems/waves-fitted-to-the-primes/README.md#the-four-claims-on-this-page), where it is open. |
+| Flat minima | n/a | No loss is minimised. The question is asked of [waves fitted to the primes](../../connection-to-famous-problems/waves-fitted-to-the-primes/README.md#the-four-claims-on-this-page), where it is open. |
+| Pruning | n/a | There are no trained weights to remove. The question is asked of [waves fitted to the primes](../../connection-to-famous-problems/waves-fitted-to-the-primes/README.md#the-four-claims-on-this-page), where it is open. |
+| Forgetting | n/a | Nothing is trained, so nothing is forgotten. The question is asked of [waves fitted to the primes](../../connection-to-famous-problems/waves-fitted-to-the-primes/README.md#the-four-claims-on-this-page), where it is open. |
+| Edge of stability | n/a | There is no training step. The question is asked of [waves fitted to the primes](../../connection-to-famous-problems/waves-fitted-to-the-primes/README.md#the-four-claims-on-this-page), where it is open. |
+| Same kernel | n/a | Nothing is trained, so there is no kernel of training to compare. The question is asked of [waves fitted to the primes](../../connection-to-famous-problems/waves-fitted-to-the-primes/README.md#the-four-claims-on-this-page), where it is open. |
+
 ## Run it yourself
 
 The Lean statement says that a good height exists. It does not say how

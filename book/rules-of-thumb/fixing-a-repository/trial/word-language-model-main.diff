@@ -1,0 +1,11 @@
+--- examples/word_language_model/main.py	2026-12-22 09:53:04.492104500 +0530
++++ examples/word_language_model/main_fixed.py	2026-12-22 10:07:50.019022100 +0530
+@@ -21,7 +21,7 @@
+                     help='number of hidden units per layer')
+ parser.add_argument('--nlayers', type=int, default=2,
+                     help='number of layers')
+-parser.add_argument('--lr', type=float, default=20,
++parser.add_argument('--lr', type=float, default=8.17993,
+                     help='initial learning rate')
+ parser.add_argument('--clip', type=float, default=0.25,
+                     help='gradient clipping')

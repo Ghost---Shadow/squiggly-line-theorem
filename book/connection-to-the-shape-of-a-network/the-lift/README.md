@@ -129,6 +129,37 @@ turn the query and the key so that the score depends on the positions
 only through the gap, and no vector changes length. A learned table ties
 no two positions together.
 
+## The four claims on this page
+
+The four claims of [the theorem for sines](../../the-squiggly-line-theorem/the-sine/README.md) are the distance is squeezed, the average nearest distance vanishes,
+the loss is flat, and a small warp fits any target. Here is what this page says about each for its own model,
+a model that is linear in its weights over a fixed lift. Its two examples are the Fourier lift, where the dial is
+`frequency`, and the bump network, where the dial is `1 / width`.
+The rows after the four claims are the further questions of the tables of the variants: does the model learn faster,
+does it show double descent, and what does each habit of training do to it. The strongest status is
+**proved** (in Lean), then **measured**, **argued** (a reason in words, not yet a Lean theorem), **open**, and **refuted**
+(measured, and the prediction failed). **n/a** means the question cannot be asked of this model, and the row says why.
+
+| Claim | Status | Why |
+|---|---|---|
+| Squeezed | argued | The slope side is proved: the slope is at most the size of the weights times the stretch of the lift (`lifted_model_slope_is_at_most_tilt_times_stretch`), and the Fourier lift stretches by at most `frequency` (`fourier_lift_stretches_at_most_by_its_frequency`). **Measured**: in 2000 random models the largest ratio of the slope to that bound was 1.000. For the reach the page gives a reason and no theorem: a bump of width `width` is the unit bump squeezed by `1 / width` (`bump_is_the_unit_bump_squeezed`), so the chapter [The theorem for any function](../../the-squiggly-line-theorem/any-function/README.md) applies with `1 / width` as the squeeze factor. The conditions of that theorem are not checked on this page. |
+| Vanishes | argued | The same reason: narrow bumps reach every label. What is proved is a fit, not an average: once the bumps hardly overlap, they fit any labels exactly (`bumps_fit_when_narrower_than_the_gap`). **Measured**: with 10 inputs 0.5 apart, bumps of widths 0.02, 0.05 and 0.1 fit random labels to `1e-17`. |
+| Flat | open | The page says nothing about the loss at the start. With one frequency the Fourier lift is the sine of the chapter [The theorem for sines](../../the-squiggly-line-theorem/the-sine/README.md), where the claim is proved. For several frequencies and for bumps it is not asked here. |
+| Warp | open | No warp of the input is stated for a lifted model. With one frequency the model is the sine, and the warp of the chapter [The theorem for sines](../../the-squiggly-line-theorem/the-sine/README.md) is the one that applies. |
+| Learns faster | open | The weights are trained here only to check the kernel trick: 300 gradient steps on 8 data points and 40 weights, with a match to `2e-14`. No run compares the speed of training across frequencies or widths ([A model that learns](../../the-squiggly-line-theorem/a-model-that-learns/README.md) is the place). |
+| Double descent | open | No test error is computed here ([Double descent](../../connection-to-double-descent/double-descent/README.md) is the place). |
+| Robustness | argued | The price of nearness of the chapter [Slope](../../the-squiggly-line-theorem/slope/README.md) is paid in two ways: big weights, or a lift that stretches. Narrow bumps are steep, with slope up to `1 / width`. **Measured**: the steepest slope of one bump is `0.6065 / width`, and wide bumps fit the same labels only with total height 81.7 at width 0.5 and `4.7e5` at width 1.0, against 6.6 for the narrow ones. That a steeper model is less robust to a small change of the input is the argument of [the dimpled manifold](../../connection-to-generalisation-and-robustness/dimpled-manifold/README.md), not a theorem of this page. |
+| Spectral bias | open | Which frequencies of a lift are learned first is not studied here ([Spectral bias: strong directions first](../../fundamentals-strong-directions-first/spectral-bias/README.md) is the place). |
+| Benign overfitting | open | The bumps fit the labels exactly, and no test error is computed for that fit ([Benign overfitting: fitting the noise without paying for it](../../connection-to-generalisation-and-robustness/fitting-the-noise-without-paying/README.md) is the place). |
+| Depth separation | n/a | The model is one fixed lift and one layer of weights, so there is no depth to set against width. A lift that is learned by earlier layers is in "What is not shown". The question is asked of [folds](../../connection-to-the-wind-tunnel/folds/README.md#the-four-claims-on-this-page), a stack of ReLU layers. |
+| Skip and norm | n/a | There is no stack of layers to skip or to normalise. The question is asked of [folds](../../connection-to-the-wind-tunnel/folds/README.md#the-four-claims-on-this-page), a stack of ReLU layers. |
+| Weight decay | open | Not studied on this page ([Weight decay and early stopping](../../fundamentals-weight-decay-and-early-stopping/weight-decay-and-early-stopping/README.md) is the place). |
+| Flat minima | open | Not studied on this page ([Flat minima: flatter is farther](../../connection-to-regularisation-losses-and-games/flat-minima/README.md) is the place). |
+| Pruning | open | Not studied on this page ([Lottery tickets: what pruning costs](../../connection-to-generalisation-and-robustness/lottery-ticket/README.md) is the place). |
+| Forgetting | open | Not studied on this page ([Pruning and forgetting](../../connection-to-generalisation-and-robustness/pruning-and-forgetting/README.md) is the place). |
+| Edge of stability | open | Not studied on this page ([The edge of stability](../../connection-to-how-training-works/edge-of-stability/README.md) is the place). |
+| Same kernel | proved | After gradient descent the prediction is the starting prediction plus a sum over the data of a number times the kernel (`kernel_trick`), so the features never have to be written down. The Fourier kernel is `cos(frequency × gap)` (`fourier_kernel_is_cosine_of_the_gap`). Averaged over frequencies drawn from a bell curve it is the bump kernel (`random_fourier_kernel_is_the_bump_kernel`), so a wide layer of random waves and a radial basis network have the same kernel on average, and by the chapter [The kernel](../../why-networks-obey-it/the-kernel/README.md) they are then the same learner. **Measured**: the root mean squared error of the average fell from 0.139 with 10 frequencies to 0.0014 with 100 000. |
+
 ## Run it yourself
 
 [`the_lift.ipynb`](the_lift.ipynb) checks the

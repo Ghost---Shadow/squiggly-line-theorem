@@ -43,7 +43,7 @@ chapter lacks any of the four is also an item.
 <!-- burndown:start -->
 ![Burn-down chart: items still to do against the date, with the straight line to zero](book/notes/burndown.svg)
 
-**ETA 2027-02-20.** 376.0 items are left. The pace so far is 41 items per working day (290 items ticked on 7 working days), and the project is worked on 1 day a week, so that is 9.1 more working days. That is a short history, and the items are not of equal size, so treat it as a guess, not a promise. 6 more items were ticked in overtime, outside the working day. They lower the items left and are not counted in the pace. As of 2026-12-18. The blue line is read from git (every commit that changed this list); the dashed line is the straight line to zero at that pace. When items are added to the list the blue line goes up; such a step is not counted in the pace.
+**ETA 2027-03-10.** 459.0 items are left. The pace so far is 41 items per working day (290 items ticked on 7 working days), and the project is worked on 1 day a week, so that is 11.1 more working days. That is a short history, and the items are not of equal size, so treat it as a guess, not a promise. 6 more items were ticked in overtime, outside the working day. They lower the items left and are not counted in the pace. As of 2026-12-22. The blue line is read from git (every commit that changed this list); the dashed line is the straight line to zero at that pace. When items are added to the list the blue line goes up; such a step is not counted in the pace.
 <!-- burndown:end -->
 
 ## First priority since 2 Dec 2026: the egg carton model
@@ -89,11 +89,142 @@ clearance.
 
 ## The proposal of 22 Dec 2026
 
-`book/proposals/proposal-20261222.md` was collected on 18 Dec 2026 from the hand-offs of 2 Dec and 18 Dec, at the author's word. Apart from the first priority below, it adds no item: everything else in it is an unticked item of this file already, or a decision that is the author's.
+`book/proposals/proposal-20261222.md` was collected on 18 Dec 2026 from the hand-offs of 2 Dec and 18 Dec, and the author added to it until 21 Dec. On 22 Dec 2026 the author said: "Do 1 and 2 right now, put the rest to progress.md then I will review". 1 and 2 are the first two sections below. The rest of the proposal is the sections after them: an item there states the ask only. An ask of the proposal that was an item of this file already (the open questions carried over from 15 Dec, most of the housekeeping of 2 Dec) is not repeated.
 
-**First priority since 18 Dec 2026** (the author: "Make this the priority"). It comes before the polishing of the README-linked pages.
+### Top priority (21 Dec): Fable reviews the variants tables
 
-- [ ] The calculator of the rules-of-thumb skill (`.claude/skills/training-rules-of-thumb/scripts/calculate.py`) asks for what a working training repository already knows (train steps, batch size and the like), not for strengths and other numbers no codebase computes; or a guide for Claude or a downstream agent on how to take the hyperparameters already in a working repository and fix them (the author, 18 Dec 2026). Refined the same day: the flow is that Claude, given the skill and a repository, fixes all the hyperparameters according to the theory and the formulas (`book/proposals/proposal-20261222.md`, first section, with what done looks like)
+- [x] Every page of the book read for the model it is about and for its part in the four claims (22 Dec 2026, five readers, one part of the book each, then decided by Fable). The tables go from 8 rows to 21 (27 with the placeholder rows below): travel, the kernel (one model on two pages, so two rows), depth against width, double descent, the dimpled manifold, convolution, looped transformers, the lift, gated layers, parity is a zigzag, the waves of the primes, heat, and the hyper egg carton (a second row of the egg carton page). Read and not made rows, because the page states no claim for a model of its own with a dial: what the loss cannot see, Fourier parameters, amplification, ensembles and the denoiser, hard choices and temperature, attention, the position-score transformer (it is the trained half of the egg carton transformer row and is cited there), skips and normalisation, layers as polarizers, squiggles per parameter
+- [x] Each cell of a new row filled from what its page proves, measures or argues, with a section "The four claims on this page" on the page (17 rows: the four claims, four questions about learning, nine habits of training); the cells of the 8 old rows read again and corrected: the egg carton's Vanishes and Warp are proved; the wave series' Squeezed is measured (only the lower bound is proved); Folds' Flat and Warp are proved; the two **refuted** cells of the egg carton transformer were checked against the notebook's stored output and stand (Vanishes fails on whole-number positions, where the alias theorem says why; Learns faster fails by its stop rule on 5 seeds)
+- [x] The Lean instances that were only argued: `MEETS_THE_CONDITIONS_OF_THE_THEOREM` and `a_model_that_meets_the_conditions_obeys_the_four_claims` (`any-function/Instances.lean`); the egg carton (`the_egg_carton_meets_the_conditions_of_the_theorem`); the sinusoidal score of a head, for real positions (`the_sinusoidal_score_meets_the_conditions_of_the_theorem`); the tent stack as a squeezed draw of a random tent wave (`folds/TentWave.lean`: `the_tent_wave_meets_the_conditions_of_the_theorem`, `tent_layers_are_the_tent_wave_squeezed`, `tent_layers_fit_any_target_after_a_small_warp`). No `sorry`, the three standard axioms
+- [x] Every TODO placeholder replaced by a result or a reason: `n/a` now means that the question cannot be asked of the model of the page, or is asked of its trained form in another row (the sine, the egg carton surface, the wave series, the primes, heat; a one-layer model for depth separation and for skips). A model that could be trained and has no trained row stays **open**
+- [ ] The new Lean of 22 Dec restyled by a helper (step 4): `any-function/Instances.lean`, `folds/TentWave.lean` and the two instance theorems of the egg carton files
+- [ ] A notebook check of the tent wave instance (step 3): the tent stack against the tent wave at a scaled input, and the warp of at most `1 / 2^L`
+- [ ] Lean instances of the theorem for any function for the three rows whose four claims are still only argued: the strided layer (Convolution), the looped tent (Looped transformers), the bump network (The lift)
+- [ ] A trained ReLU network as a row of the tables (the habit cells of Folds wait for it)
+- [ ] A column of the first table: is the model a Lean instance of the theorem for any function
+- [ ] What the loss cannot see as a row (a network with one hidden layer, dial width): decide
+
+Placeholder rows (the author, 22 Dec 2026: "create placeholder models/pages for which the n/a becomes open and put that in todo"). Every n/a cell of the tables now names the row where its question is asked. Where the book had no such model, a placeholder page was made, with every cell open. Each is to be worked in the five steps, and its cells filled:
+
+- [x] The placeholder pages and their rows, and a pointer from every n/a cell (22 Dec 2026). The position-score transformer, an existing trained stack, is the row for depth in the egg carton family; Folds is the row for depth of the dimpled manifold, the lift and gated layers
+- [ ] Placeholder: a stack of sine layers (`book/connection-to-surfaces-and-waves/a-stack-of-sine-layers/README.md`), for depth separation and skip and norm of the sine, a model that learns, the wave series and the two placeholders with one layer
+- [ ] Placeholder: a trained wave series (`book/connection-to-surfaces-and-waves/a-trained-wave-series/README.md`), for the training cells of the wave series
+- [ ] Placeholder: a deep network in its kernel regime (`book/why-networks-obey-it/a-deep-network-in-its-kernel-regime/README.md`), for depth separation and skip and norm of travel, the kernel, double descent and double descent for the egg carton
+- [ ] Placeholder: waves fitted to the primes (`book/connection-to-famous-problems/waves-fitted-to-the-primes/README.md`), for the training cells of the waves of the primes; check the source first
+- [ ] Placeholder: a denoiser that runs heat backwards (`book/connection-to-heat-and-smoothing/a-denoiser-that-runs-heat-backwards/README.md`), for the training cells and the depth cells of heat
+- [ ] The position-score transformer as a row: its 17 cells are open; a run that varies the squeeze, the depth, and the skips
+- [ ] The sources of the five placeholders are recollected: check each against the paper
+
+The cells of the second table that are still open or only argued, one item per column (made from `scripts/variants.tsv` on 22 Dec 2026, with the placeholder rows; a cell is settled by a proof, a measurement with the prediction written first, or a reason why the question cannot be asked):
+
+- [ ] Variants tables, column **Squeezed (claim 1)**: open for Travel, The kernel, Parity is a zigzag, A stack of sine layers, A trained wave series, A deep network in its kernel regime, Waves fitted to the primes, A denoiser that runs heat backwards, The position-score transformer; argued, to be proved or measured, for Double descent for the egg carton, Depth against width, Double descent, Convolution, Looped transformers, The lift
+- [ ] Variants tables, column **Vanishes (claim 2)**: open for Sums of waves and fractal curves, Double descent for the egg carton, Travel, The kernel, Depth against width, Double descent, Gated layers, Parity is a zigzag, The waves of the primes, Heat, A stack of sine layers, A trained wave series, A deep network in its kernel regime, Waves fitted to the primes, A denoiser that runs heat backwards, The position-score transformer; argued, to be proved or measured, for Convolution, Looped transformers, The lift
+- [ ] Variants tables, column **Flat (claim 3)**: open for Double descent for the egg carton, The kernel, Depth against width, Double descent, Looped transformers, The lift, Gated layers, Parity is a zigzag, The waves of the primes, Heat, A stack of sine layers, A trained wave series, A deep network in its kernel regime, Waves fitted to the primes, A denoiser that runs heat backwards, The position-score transformer; argued, to be proved or measured, for Sums of waves and fractal curves, Convolution
+- [ ] Variants tables, column **Warp (claim 4)**: open for Sums of waves and fractal curves, Double descent for the egg carton, Travel, The kernel, Depth against width, Double descent, The lift, Gated layers, Parity is a zigzag, Heat, A stack of sine layers, A trained wave series, A deep network in its kernel regime, Waves fitted to the primes, A denoiser that runs heat backwards, The position-score transformer; argued, to be proved or measured, for Convolution, Looped transformers
+- [ ] Variants tables, column **Learns faster**: open for The theorem for any function, Folds, Double descent for the egg carton, The hyper egg carton, Depth against width, Double descent, The dimpled manifold, Convolution, The lift, Gated layers, Parity is a zigzag, A stack of sine layers, A trained wave series, A deep network in its kernel regime, Waves fitted to the primes, A denoiser that runs heat backwards, The position-score transformer; argued, to be proved or measured, for The kernel
+- [ ] Variants tables, column **Double descent**: open for A model that learns, The theorem for any function, The egg carton transformer, Folds, The hyper egg carton, Depth against width, The dimpled manifold, Convolution, The lift, Gated layers, Parity is a zigzag, A stack of sine layers, A trained wave series, A deep network in its kernel regime, Waves fitted to the primes, A denoiser that runs heat backwards, The position-score transformer
+- [ ] Variants tables, column **Robustness**: open for The theorem for any function, Travel, The kernel, Depth against width, A stack of sine layers, A trained wave series, A deep network in its kernel regime, Waves fitted to the primes, A denoiser that runs heat backwards, The position-score transformer; argued, to be proved or measured, for The theorem for sines, A model that learns, The egg carton, The egg carton transformer, Folds, Sums of waves and fractal curves, Double descent for the egg carton, The hyper egg carton, Double descent, The lift, Gated layers, The waves of the primes
+- [ ] Variants tables, column **Spectral bias**: open for A model that learns, The theorem for any function, The egg carton transformer, Folds, The hyper egg carton, Depth against width, The dimpled manifold, Convolution, Looped transformers, The lift, Gated layers, Parity is a zigzag, A stack of sine layers, A trained wave series, A deep network in its kernel regime, Waves fitted to the primes, A denoiser that runs heat backwards, The position-score transformer; argued, to be proved or measured, for Double descent for the egg carton, Double descent
+- [ ] Variants tables, column **Benign overfitting**: open for A model that learns, The egg carton transformer, Folds, Double descent for the egg carton, The hyper egg carton, Travel, The kernel, Depth against width, The dimpled manifold, Convolution, The lift, Gated layers, Parity is a zigzag, A stack of sine layers, A trained wave series, A deep network in its kernel regime, Waves fitted to the primes, A denoiser that runs heat backwards, The position-score transformer
+- [ ] Variants tables, column **Depth separation**: open for Convolution, A stack of sine layers, A deep network in its kernel regime, A denoiser that runs heat backwards, The position-score transformer
+- [ ] Variants tables, column **Skip and norm**: open for Folds, Depth against width, Convolution, Parity is a zigzag, A stack of sine layers, A deep network in its kernel regime, A denoiser that runs heat backwards, The position-score transformer
+- [ ] Variants tables, column **Weight decay**: open for A model that learns, The egg carton transformer, Folds, The hyper egg carton, Depth against width, The dimpled manifold, Convolution, Looped transformers, The lift, Gated layers, Parity is a zigzag, A stack of sine layers, A trained wave series, A deep network in its kernel regime, Waves fitted to the primes, A denoiser that runs heat backwards, The position-score transformer; argued, to be proved or measured, for Double descent for the egg carton, Travel, The kernel, Double descent
+- [ ] Variants tables, column **Flat minima**: open for A model that learns, The egg carton transformer, Folds, The hyper egg carton, Depth against width, The dimpled manifold, Convolution, Looped transformers, The lift, Gated layers, Parity is a zigzag, A stack of sine layers, A trained wave series, A deep network in its kernel regime, Waves fitted to the primes, A denoiser that runs heat backwards, The position-score transformer; argued, to be proved or measured, for Double descent for the egg carton, Travel, The kernel, Double descent
+- [ ] Variants tables, column **Pruning**: open for A model that learns, The egg carton transformer, Folds, The hyper egg carton, Depth against width, The dimpled manifold, Convolution, Looped transformers, The lift, Gated layers, Parity is a zigzag, A stack of sine layers, A trained wave series, A deep network in its kernel regime, Waves fitted to the primes, A denoiser that runs heat backwards, The position-score transformer; argued, to be proved or measured, for Double descent for the egg carton, Travel, The kernel, Double descent
+- [ ] Variants tables, column **Forgetting**: open for A model that learns, The egg carton transformer, Folds, The hyper egg carton, Depth against width, The dimpled manifold, Convolution, Looped transformers, The lift, Gated layers, Parity is a zigzag, A stack of sine layers, A trained wave series, A deep network in its kernel regime, Waves fitted to the primes, A denoiser that runs heat backwards, The position-score transformer; argued, to be proved or measured, for Travel, The kernel
+- [ ] Variants tables, column **Edge of stability**: open for A model that learns, The egg carton transformer, Folds, The hyper egg carton, Depth against width, Double descent, The dimpled manifold, Convolution, Looped transformers, The lift, Gated layers, Parity is a zigzag, A stack of sine layers, A trained wave series, A deep network in its kernel regime, Waves fitted to the primes, A denoiser that runs heat backwards, The position-score transformer; argued, to be proved or measured, for Double descent for the egg carton
+- [ ] Variants tables, column **Same kernel**: open for A model that learns, The egg carton transformer, Folds, The hyper egg carton, Depth against width, The dimpled manifold, Convolution, Looped transformers, Gated layers, Parity is a zigzag, A stack of sine layers, A trained wave series, A deep network in its kernel regime, Waves fitted to the primes, A denoiser that runs heat backwards, The position-score transformer; argued, to be proved or measured, for Double descent for the egg carton, Double descent
+
+### First priority (18 Dec): with the skill and a repository, Claude fixes the hyperparameters
+
+- [x] The calculator of the rules-of-thumb skill (now `book/rules-of-thumb/scripts/calculate.py`) asks for what a working training repository already knows (train steps, batch size and the like), not for strengths and other numbers no codebase computes; or a guide for Claude or a downstream agent on how to take the hyperparameters already in a working repository and fix them (the author, 18 Dec 2026). Refined the same day: the flow is that Claude, given the skill and a repository, fixes all the hyperparameters according to the theory and the formulas (`book/proposals/proposal-20261222.md`, first section, with what done looks like). Done 22 Dec 2026, both ways the author allowed: the command `calculate.py repository settings.json` takes only what a repository holds, `scripts/probe.py` measures the rest with the repository's own model (sharpness, gains, dead units, feature size, share of clipped steps), and `book/rules-of-thumb/fixing-a-repository/README.md` is the guide (the flow, the keys, what each rule decides, what the rules do not decide). Tried by a helper on two scripts of `pytorch/examples`, one seed each, predictions written first (`trial_on_a_repository.ipynb`, records in `trial/`): on MNIST 6 of 6 predictions held, and on three seeds the changed script has a lower test loss on each (mean 0.0253 against 0.0274, the criterion written before seeds 2 and 3 were read); on the LSTM language model the lower learning rate that O1 asked for made the run slower at every epoch but the last and no better at the end, so 1 of 4 predictions **failed**. The tool was then changed (a recurrent model is not decided by O1 to O3, after the author's word of 22 Dec that the book has little theory of RNNs and LSTMs; a clipped run is not decided by O1; the size near the threshold is not decided; Adadelta has no rule; a seventh step, the report run again). No formula changed, so the formulas page and the widget are as they were
+- [ ] Fixing a repository: which of the four changes on MNIST gives the gain (one change at a time, three seeds)
+- [ ] Fixing a repository: a second feed-forward repository, trained with plain gradient descent, where O1 or O2 changes the learning rate
+- [ ] Theory of training a recurrent model (the author, 22 Dec 2026: "We havent done much theory crafting with RNNs let alone LSTMs"): what the book can say about the learning rate of an RNN or an LSTM
+- [ ] Fixing a repository: when O1 lowers a rate, is half the ceiling the right place (a rate 22% above the ceiling is cut by 59%)
+- [ ] Fixing a repository: whether clipping is why the language model at rate 20, above the ceiling of O1, did not grow (41 of 100 gradients were clipped; the cause was not tested)
+- [ ] Fixing a repository: a threshold barely passed (the size at 1.9998 against 2, the dead share at 0.116 against 0.1) decides as firmly as one passed by far
+- [ ] Fixing a repository: recurrent models (no layer gains, dropout inside `nn.LSTM` not seen), and a repository that trains with Adam
+- [ ] Fixing a repository: the trial notebook reads its records from the folder of the clone; make it read `trial/` and run again with the tool of today
+
+### Training on paradoxical data (asked 19 Dec 2026)
+
+The same `x` with two different `y`. In the five steps of `CLAUDE.md`.
+
+- [ ] Paradoxical data: what the model fits at such an `x`, and what each loss (squared, cross-entropy) leaves at the floor
+- [ ] Paradoxical data: which of the two `y` values counts as the signal and which as the noise, and when that split means anything; the connection to label noise and to a wrong label against a hard sample
+- [ ] Paradoxical data: what happens to the squiggly line, and how the slope grows as the two copies are moved apart
+- [ ] Paradoxical data: where the peak of double descent is when part of the data is contradictory, and how much of the test error is the unavoidable part
+- [ ] Paradoxical data: the page, with a diagram and a graph
+
+### A Sonnet pass over this file, then a Fable check (planned 18 Dec 2026)
+
+- [ ] A Sonnet model at high effort goes through every item of this file: it does the item, or skips it and leaves a line that says why
+- [ ] How the list of theorems not yet checked by Fable is made, and where the mark "not yet checked by Fable" of a theorem is kept
+- [ ] Fable checks every new theorem of the Sonnet pass: that the Lean statement says what the plain-English claim says, that the proof is not a trick, and that the page and the glossary use it as it is; a rejected theorem goes back to unticked with the reason
+
+### Polish, added on 19 Dec 2026
+
+- [ ] The box "Why it matters / Where it fits" on every page of the reading order after Part I, part by part (`python scripts/check_big_picture.py` lists the pages without one); then `--strict` in CI
+- [ ] The book written top down for the parts after Part I: the first page of each part is the main claim in full, with its diagram and its Lean statement, and points forward to the details
+
+### Carried over from 15 Dec, and not an item yet
+
+- [ ] Wrong label or hard sample: measure a hard sample placed exactly at the tip of the bump (the prediction about harm failed on 18 Dec for a narrow bump)
+
+### Rules of thumb
+
+- [ ] The directory `book/rules-of-thumb/` in the web site and the PDF (its pages use MathJax, which the site and the PDF do not load)
+- [ ] The widget tried with a real mouse and in a wide window
+
+### Experimental backing for the Fourier series sine model (asked 19 Dec 2026)
+
+- [ ] An audit, as a table: every theorem about the Fourier series sine model, its page, and the notebook cell that tests it with numbers, or "no experiment"
+- [ ] An item here for every theorem of that table with no experiment
+
+### Ideas, not priority (the author, 19 and 20 Dec 2026)
+
+- [ ] Weight-space editing: what changes in the function when a weight, a row or a direction of a trained network is moved, and what the book's results say about it
+- [ ] Finite precision against the axiom of choice: selected theorems again with floating-point numbers and quantised weights, so that the proof needs no choice
+- [ ] Cycloidal looped transformers: the inner layers looped more often than the layers near the input and the output
+- [ ] Token-space test-time compute for egg carton models, beside the looped (latent-space) form
+- [ ] A `Float` version and a quantised version of `book/the-squiggly-line-theorem/slope/Sandwich.lean`
+- [ ] The notation `₣` for `Float`: the file that holds it, how the glyph looks on the site and in the PDF, and a sentence that it is a label only
+- [ ] The price of slope, in four cases: what is forgone when a curve buys nearness with slope, on the page Slope, or drop the word "currency"
+
+### The author's review of the site, 20 and 21 Dec 2026
+
+- [ ] The sine page: "The idea" and "The statement" merged into one, keeping the table of the claims against the conjecture
+- [ ] A model that learns: say whether its sum of sines is a Fourier series or a DFT, and link the wave series chapter
+- [ ] A model that learns: into early access, and a second pass (why the frequencies are not learned; numbers shown in a graph and not read off one in a sentence; the format of `book/WRITING.md`)
+- [ ] The egg carton page: back into early access (diagrams and other parts of the format are missing)
+- [ ] The egg carton page: a link on "What is not shown" in the line "(**Proved**, with the limits in "What is not shown".)"
+- [ ] The egg carton page: `egg_carton.marginal` explained where it first appears, before the code
+- [ ] The egg carton page: why the statement has `amplitude frequency_x frequency_y` and no phases and no separate amplitudes, said before the code, or the statement changed to the form the reader expects
+- [ ] The egg carton page: what belongs to the hyper egg carton and to the egg carton transformer moved to their own chapters; the page grouped by kind (the proofs together, the Python and the graphs together)
+- [ ] Double descent for the egg carton: another pass in Lean (list what can be proved, and prove it)
+- [ ] Folds, first paragraph: "Part I was about curves. Part II is about networks." removed, with a link to the Parameters claim of the chapter Two distances
+- [x] More rows for the variants tables (done 22 Dec 2026, the first item of this section; layers as polarizers and attention were read and are not rows)
+
+### Housekeeping from 2 Dec, and not an item yet
+
+- [ ] The long-context notebook (positions that carry over): one stored assertion error and one missed prediction
+- [ ] Lean files ported on 18 Dec: statement lines longer than 80 columns, which book pages quote
+
+### Found while reading every page (22 Dec 2026), not fixed
+
+- [ ] Chapter numbers and part numbers left in prose: the prerequisites of Double descent ("10 (the kernel), 20, 43, 44"), the glossary, the preface ("every chapter from 17 on"), Heat ("part VI"), The perceptron ("Part VII"), Two players ("Part IV"), The lift ("Part I was about"), What is not here, and 110 link labels of the rules of thumb
+- [ ] "In the repository" lines that link the page to itself as its note: gated layers, parity is a zigzag, layers as polarizers, depth against width, signals through depth, weight decay and early stopping, pruning and forgetting, the wave series, symmetry
+- [ ] One citation key twice in a sentence, or the wrong key: the distance field and signed distance (`park2019deepsdf`), the landscape and mode connectivity (`garipov2018loss`), amplification (`anthony2017thinking`), symmetry (`vanlaarhoven2017l2`), depth against width (`telgarsky2016benefits`), batch size (`goyal2017accurate`), attention as one step of training (Zhang, Frei and Bartlett under the key of von Oswald)
+- [ ] Figures stored in the folder of another page: depth against width, Adam, batches, dropout, symmetry, two players, capacity and compression, the landscape, parity is a zigzag, layers as polarizers, the first graph of Double descent
+- [ ] Pages that say something is not in Lean when it is: the heat equation note (`HeatEquation.lean`, `HeatSandwich.lean`, and old paths), same kernel ("nearly the same kernel is open"), pruning and forgetting (the bound along a pattern), amplification (names none of the theorems of `Amplification.lean`; "Statement 3" has no heading; "Statement 4" should be 5)
+- [ ] Depth against width: the by-hand example, the diagram and the answer to "Check yourself" use the weaker bound of `depth_separation` where the page's own `depth_separation_one_unit_per_inner_grid_point` gives more; rule S9 of the rules of thumb says `2^L` units, which is not what is proved
+- [ ] The kernel: the table of "Double descent" and "Run it yourself" give different numbers for the same run; Travel: "the four claims" means two things on one page
+- [ ] The position-score transformer: the introduction says the measurements "will go" in Section 3, which has them; Looped transformers: two headings "Keeping every loop's output"
+- [ ] Packed discs: the trained honeycomb accuracy is 0.147, 0.179 and "0.15" in three places; the rubber disc plate page is older than packed discs
+- [ ] An audit of the connections, a map of insights, the Lean axioms page: counts from older dates; the wishlist points at itself; the literature survey has entries with no authors or year
+- [ ] Two folders `dimpled-manifold/` (the note) and `the-dimpled-manifold/` (the chapter) under one part: the names are easy to confuse
+- [ ] Doubled words and clumsy link texts left by the conversion of chapter numbers ("the the chapter", "[the chapter “Nearness”, nearness]"): preliminaries, the slope of a network, positions that carry over, pruning and forgetting, the formulas of the rules of thumb
 
 ## The proposal of 15 Dec 2026
 

@@ -175,6 +175,40 @@ One of four holds.
 working model and a worse one than rotary: slower to train, and tied to the length it was
 trained on. This is one model size and one recipe, not tuned for any of the four.
 
+## The four claims on this page
+
+The model here is a trained stack: two layers, each with attention heads and a feed-forward block with a GELU,
+skip connections and normalisation, on whole-number positions. It is the row of
+[the variants table](../../the-squiggly-line-theorem/the-sine/README.md#variants) where the questions about depth are asked for the egg carton family.
+
+The four claims of [the theorem for sines](../../the-squiggly-line-theorem/the-sine/README.md) are the distance is squeezed, the average nearest distance vanishes,
+the loss is flat, and a small warp fits any target. Here is what this page says about each, for its own model.
+The rows after the first four are questions the theorem does not ask: four about learning and robustness, and then
+the nine habits of the table "If you train models" in the [README](../../../README.md#if-you-train-models).
+The strongest status is **proved** (in Lean), then **measured**, **argued** (a reason in words, or a theorem for
+a wider class of models that is applied here in words), **open**, and **refuted** (measured, and the prediction
+failed). **n/a** means the question cannot be asked of this model; the cell then names the row where it is asked.
+
+| Claim | Status | Why |
+|---|---|---|
+| Squeezed | open | The position part of every head's score is an egg carton over the two positions, and for that surface the claim is on the page [the egg carton transformer](../../connection-to-egg-cartons/the-egg-carton-transformer/README.md#the-four-claims-on-this-page). For the output of the whole model nothing is stated. |
+| Vanishes | open | As for Squeezed. On whole-number positions the claim is refuted for one head ([the egg carton transformer](../../connection-to-egg-cartons/the-egg-carton-transformer/README.md#the-four-claims-on-this-page)). |
+| Flat | open | Not stated for the whole model. |
+| Warp | open | Not stated for the whole model. |
+| Learns faster | open | No squeeze was varied, so the question of the column is not answered. Against regular transformers the model was slower, 7 times on task A and 16 times on task B ([Section 3](#3-what-was-measured), three seeds). |
+| Double descent | open | Not measured on this page. |
+| Robustness | open | Not measured on this page. |
+| Spectral bias | open | Not measured. Training did not turn the bumps of the position score into the ridge that task B needs ([Section 3](#3-what-was-measured)), which is about what was learned and not about the order. |
+| Benign overfitting | open | Not measured on this page. |
+| Depth separation | open | Every run has two layers. No run compares depths. |
+| Skip and norm | open | Every run has skip connections and normalisation before each block. No run is without them. |
+| Weight decay | open | The recipe has no weight decay. |
+| Flat minima | open | Not measured on this page. |
+| Pruning | open | Not measured on this page. |
+| Forgetting | open | Not measured on this page. |
+| Edge of stability | open | The recipe has one learning rate and no schedule. The largest stable one is not looked for. |
+| Same kernel | open | Not measured on this page. |
+
 ## Key takeaways
 
 **The big picture.** The position-score transformer is a normal transformer whose position

@@ -66,6 +66,12 @@ Most formulas in the rules are two formulas, solved for different unknowns. Each
 part by part. Every formula, the table that turns one setting into another, and the Python for a
 calculator are on their own page: **[Formulas](../formulas/README.md)**.
 
+The formulas ask for numbers of the model, such as the strength of a pattern. A training repository does not hold
+those. It holds a step count, a batch size and a learning rate. The page
+**[Fixing the hyperparameters of a repository](../fixing-a-repository/README.md)** goes from what a repository
+holds to the rules: what to read from the code, what to measure, what each rule then decides, and what the rules
+do not decide.
+
 ### Formula 1: what is left after $n$ repeats
 
 $$\text{left} \;=\; \rho^{\,n}, \qquad \rho_k \;=\; 1-\eta\,(s_k+\mu) \ \text{ for training}$$

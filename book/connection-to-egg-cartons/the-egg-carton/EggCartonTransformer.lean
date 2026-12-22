@@ -280,4 +280,34 @@ theorem rotary_score_covers_its_band_within_a_quarter_wave
       ring
     rw [new_gap, ← hits_the_label', ← add_assoc, sin_add_pi_div_two]
 
+/-! ## The score is an instance of the theorem for any function -/
+
+/-- **The attention score meets the three conditions of the theorem for any
+function.** The random model is the egg carton whose amplitudes are the
+products of the query and key sizes and whose frequencies are the query's and
+the key's. Every score is a draw of it: the draw whose phases are the angles
+of the weight pairs (`sinusoidal_score_is_an_egg_carton`). So the four claims
+hold for the score squeezed by any factor, with the angles drawn uniformly. -/
+theorem the_sinusoidal_score_meets_the_conditions_of_the_theorem
+    [DecidableEq Channel]
+    -- Given: the sizes of the query and key weight pairs, and the frequencies, all positive.
+    (query_size key_size query_frequency key_frequency : Model Channel)
+    (query_frequency_pos : ∀ channel, 0 < query_frequency channel)
+    (key_frequency_pos : ∀ channel, 0 < key_frequency channel)
+    -- Given: the channel that is larger than all the others together.
+    (main : Channel) :
+    let score_amplitude := GET_SCORE_AMPLITUDE query_size key_size
+    let random_score :=  -- the score with the angles of its weight pairs drawn uniformly
+      MAKE_RANDOM_EGG_CARTON score_amplitude query_frequency key_frequency
+    let half_wave := GET_HALF_WAVE query_frequency key_frequency main
+    let slope_limit : SlopeLimit :=
+      ∑ channel, ‖score_amplitude channel‖₊
+        * (‖query_frequency channel‖₊ + ‖key_frequency channel‖₊)
+    let dominant_band := GET_DOMINANT_BAND score_amplitude main
+    MEETS_THE_CONDITIONS_OF_THE_THEOREM random_score half_wave slope_limit
+      dominant_band :=
+  the_egg_carton_meets_the_conditions_of_the_theorem
+    (GET_SCORE_AMPLITUDE query_size key_size) query_frequency key_frequency
+    query_frequency_pos key_frequency_pos main
+
 end SquigglyLine
