@@ -53,5 +53,6 @@ lean_lib SquigglyLine where
     .submodules `«fundamentals-weight-decay-and-early-stopping»,
     .submodules `«lean-tests»,
     .submodules `«reading-the-proofs»,
-    .submodules `«the-squiggly-line-theorem»
+    .submodules `«the-squiggly-line-theorem»,
+    .submodules `«why-networks-obey-it»
   ]

@@ -10,7 +10,7 @@ its authors, title and year are right. The second is that what this
 repository says the paper shows was read in the paper itself. Until the
 second is done, the claim is marked **recollected** where it is made.
 
-There are 163 entries. Chapters that cite a paper not yet listed here
+There are 166 entries. Chapters that cite a paper not yet listed here
 name it in the text, marked **recollected**.
 
 #### ainsworth2023git
@@ -18,6 +18,12 @@ name it in the text, marked **recollected**.
 Samuel K. Ainsworth, Jonathan Hayase and Siddhartha Srinivasa (2022). *Git Re-Basin: Merging Models modulo Permutation Symmetries*. [arXiv:2209.04836](https://arxiv.org/abs/2209.04836).
 
 Authors, title and year checked against the publisher or arXiv on 2026-12-18. What this repository says about it is **recollected**, not yet read in the paper.
+
+#### alain2016understanding
+
+Guillaume Alain and Yoshua Bengio (2016). *Understanding intermediate layers using linear classifier probes*. [arXiv:1610.01644](https://arxiv.org/abs/1610.01644).
+
+Authors, title and year checked against the publisher or arXiv on 2026-12-22. What this repository says about it is **recollected**, not yet read in the paper.
 
 #### anthony2017thinking
 
@@ -411,6 +417,12 @@ Sepp Hochreiter and Jürgen Schmidhuber (1997). *Flat Minima*. Neural Computatio
 
 Authors, title and year checked against the publisher or arXiv on 2026-12-22. What this repository says about it is **recollected**, not yet read in the paper.
 
+#### hoerl1970ridge
+
+Arthur E. Hoerl and Robert W. Kennard (1970). *Ridge Regression: Biased Estimation for Nonorthogonal Problems*. Technometrics.
+
+Authors, title and year checked against the publisher or arXiv on 2026-12-22. What this repository says about it is **recollected**, not yet read in the paper.
+
 #### hoffer2018norm
 
 Elad Hoffer, Ron Banner, Itay Golan and Daniel Soudry (2018). *Norm matters: efficient and accurate normalization schemes in deep networks*. [arXiv:1803.01814;](https://arxiv.org/abs/1803.01814;).
@@ -506,6 +518,12 @@ Authors, title and year checked against the publisher or arXiv on 2026-12-22. Wh
 Nitish Shirish Keskar, Dheevatsa Mudigere, Jorge Nocedal, Mikhail Smelyanskiy and Ping Tak Peter Tang (2016). *On Large-Batch Training for Deep Learning: Generalization Gap and Sharp Minima*. [arXiv:1609.04836](https://arxiv.org/abs/1609.04836).
 
 Authors, title and year checked against the publisher or arXiv on 2026-12-18. What this repository says about it is **recollected**, not yet read in the paper.
+
+#### kessy2018optimal
+
+Agnan Kessy, Alex Lewin and Korbinian Strimmer (2018). *Optimal Whitening and Decorrelation*. The American Statistician. [arXiv:1512.00809](https://arxiv.org/abs/1512.00809).
+
+Authors, title and year checked against the publisher or arXiv on 2026-12-22. What this repository says about it is **recollected**, not yet read in the paper.
 
 #### kirkpatrick2017overcoming
 

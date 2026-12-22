@@ -9,6 +9,10 @@
 The chapters [Travel](../../why-networks-obey-it/travel/README.md) and [The kernel](../../why-networks-obey-it/the-kernel/README.md) are about a model that is linear in its
 weights. This is a network of several layers that is trained so gently that it behaves like one.
 
+The case in which only the last layer of a deep stack is trained is not open: it is the page
+[A tent stack on a clock](../a-tent-stack-on-a-clock/README.md), where the model is linear in its trained weights
+exactly and every cell of the row is proved. This page is about the harder case, with every layer trained.
+
 ## The model
 
 The model is a network of several ReLU layers, wide enough that training moves each weight only a little. Near

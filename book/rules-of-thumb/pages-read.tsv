@@ -1,8 +1,8 @@
 # page (from book/)	fingerprint when its rules were collected	why no rule comes from it (if none does)
-README.md	11c7b1973628	the contents page of the book
+README.md	47335a641f11	the contents page of the book
 front-and-back-matter/preface/README.md	a6325fbc2c62	the preface: what the book is and how it was made
 front-and-back-matter/preliminaries/README.md	38e12410ca35	definitions and notation only; the rules that use them cite the chapters
-the-squiggly-line-theorem/the-sine/README.md	a250e45f2774	
+the-squiggly-line-theorem/the-sine/README.md	0d27a6c435ec	
 the-squiggly-line-theorem/a-model-that-learns/README.md	4d48d8172a09	it restates the claims of the theorem for sines (and the width theorem of the blind loss) for a sum of sines that trains; the rule about scaling output weights by 1/width is already in the checklist
 the-squiggly-line-theorem/two-distances/README.md	210adc736664	
 the-squiggly-line-theorem/slope/README.md	6d3ae647a684	
@@ -135,7 +135,8 @@ a-map/new-inputs/README.md	441e42a7bb41
 a-map/insights/README.md	41e3ce10e81f	
 why-networks-obey-it/travel/README.md	da0e9b8eac24	
 why-networks-obey-it/the-kernel/README.md	cfb31fb4889d	
-why-networks-obey-it/a-deep-network-in-its-kernel-regime/README.md	2cda33e99a82	a placeholder: it names a model and its open questions, and states no result
+why-networks-obey-it/a-tent-stack-on-a-clock/README.md	a43259662d58	
+why-networks-obey-it/a-deep-network-in-its-kernel-regime/README.md	cbe9d551972d	a placeholder: it names a model and its open questions, and states no result
 details-the-theorem/phase-matching/README.md	df16d53bcd8b	
 details-folds/RESOLUTION/README.md	1d5a2fd97b68	
 details-folds/EXPERIMENT_LOG/README.md	1ecfda4f45ad	

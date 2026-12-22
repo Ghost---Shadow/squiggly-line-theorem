@@ -43,7 +43,7 @@ chapter lacks any of the four is also an item.
 <!-- burndown:start -->
 ![Burn-down chart: items still to do against the date, with the straight line to zero](book/notes/burndown.svg)
 
-**ETA 2027-03-18.** 509.0 items are left. The pace so far is 41 items per working day (290 items ticked on 7 working days), and the project is worked on 1 day a week, so that is 12.3 more working days. That is a short history, and the items are not of equal size, so treat it as a guess, not a promise. 6 more items were ticked in overtime, outside the working day. They lower the items left and are not counted in the pace. As of 2026-12-22. The blue line is read from git (every commit that changed this list); the dashed line is the straight line to zero at that pace. When items are added to the list the blue line goes up; such a step is not counted in the pace.
+**ETA 2027-03-20.** 517.0 items are left. The pace so far is 41 items per working day (290 items ticked on 7 working days), and the project is worked on 1 day a week, so that is 12.5 more working days. That is a short history, and the items are not of equal size, so treat it as a guess, not a promise. 6 more items were ticked in overtime, outside the working day. They lower the items left and are not counted in the pace. As of 2026-12-22. The blue line is read from git (every commit that changed this list); the dashed line is the straight line to zero at that pace. When items are added to the list the blue line goes up; such a step is not counted in the pace.
 <!-- burndown:end -->
 
 ## First priority since 2 Dec 2026: the egg carton model
@@ -126,6 +126,15 @@ Placeholder rows (the author, 22 Dec 2026: "create placeholder models/pages for 
 - [ ] A denoiser that runs heat backwards: the density of noisy points is the heated density of the training points, in Lean, so that Tweedie's formula is stated for heat (22 Dec 2026: done for a bell only, `a_bell_with_noise_added_is_a_wider_bell`)
 - [ ] A denoiser that runs heat backwards: the failed prediction about `sin(12x)` (ratio 2.93 against 3), with more training points and more seeds
 - [ ] A denoiser that runs heat backwards: a network trained until it copies its training set, and the order in which the gentle and the steep parts are learned (the rows Benign overfitting and Spectral bias, now one network and one seed)
+- [x] A model with every cell of its row proved (asked 22 Dec 2026: "can you think of a variant which would have all green ticks everywhere", then "go for it"): `book/why-networks-obey-it/a-tent-stack-on-a-clock/README.md`. A fixed stack of tent layers in two phases on a clock of whole numbers, skips, a whitening norm, amplitudes `1 / f` and one trained layer. `TentClock.lean` with 29 theorems, the notebook `tent_clock.ipynb` (two runs, each with its own predictions file), 13 figures, a row of 17 proved cells, rules D8 and F10. Three cells are proved in a narrower form (Vanishes as the clock grows, Warp to within rounding, Double descent for the noise in the weights), and the page has a section on what the green row does not mean. Failed and reported: the first run (waves in one phase cannot tell a place from its mirror place), P1 parts a and c, two controls of C2, and C18 and C21a by rounding
+- [ ] A tent stack on a clock: `TentClock.lean` in the style of `book/notes/lean/STYLE.md`, by a helper (step 4)
+- [ ] A tent stack on a clock: the loss of the whole trained layer is the sum of the losses of its directions, in Lean (recollected; the same gap as for the matrix denoiser)
+- [ ] A tent stack on a clock: gradient descent from zero ends at the shortest weights that fit, in Lean (recollected)
+- [ ] A tent stack on a clock: a squeeze commutes with the symmetric whitening over the clock, in Lean (measured to 8.9e-16)
+- [ ] A tent stack on a clock: the test error past the threshold with amplitudes that are not equal (proved: at most the noise in the weights; measured: it falls) and the part that comes from the clean labels
+- [ ] A tent stack on a clock: a lower bound on the nearest distance on a clock, and why the measured distance is level past the squeeze `√(n / 2)` (the failed prediction P1)
+- [ ] A tent stack on a clock: the checks that failed as written (the control of C2, C18, C21a), written again with tolerances and controls that fit, and run
+- [ ] A tent stack on a clock: the same row for cross-entropy, and for a stack whose layers are trained too (the page [A deep network in its kernel regime](book/why-networks-obey-it/a-deep-network-in-its-kernel-regime/README.md) holds that case)
 - [ ] The position-score transformer as a row: its 17 cells are open; a run that varies the squeeze, the depth, and the skips
 - [ ] The sources of the five placeholders are recollected: check each against the paper
 

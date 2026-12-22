@@ -3,7 +3,7 @@
 This page is written by `python scripts/find_theorem.py index --write`. Do not edit it by
 hand. `python scripts/find_theorem.py index --check` fails when it is out of date.
 
-It lists 1275 theorems and 369 definitions of the Lean library.
+It lists 1304 theorems and 372 definitions of the Lean library.
 
 ## How to look something up
 
@@ -395,6 +395,9 @@ its doc comment says first, and the file (under `book/`).
 - `TAKE_NOISING_STEP`: One noising step, on the pair (share of signal, share of noise) of ... `connection-to-ensembles-and-diffusion/mixing/Mixing.lean`
 - `TAKE_STEP_ON_FIRST_WEIGHT`: The first weight after one gradient step on the loss `error² / 2`. `connection-to-regularisation-losses-and-games/symmetry/Symmetry.lean`
 - `TAKE_STEP_ON_SECOND_WEIGHT`: The second weight after the same gradient step. `connection-to-regularisation-losses-and-games/symmetry/Symmetry.lean`
+- `TentClock.GET_BEST_WEIGHT`: The weight with the lowest loss (ridge regression in one direction). `why-networks-obey-it/a-tent-stack-on-a-clock/TentClock.lean`
+- `TentClock.GET_READOUT_LOSS`: The loss of one weight of the last layer, in a direction of the ... `why-networks-obey-it/a-tent-stack-on-a-clock/TentClock.lean`
+- `TentClock.TAKE_READOUT_STEP`: One step of gradient descent on the loss of a weight. `why-networks-obey-it/a-tent-stack-on-a-clock/TentClock.lean`
 - `TokenScorer`: A rule that scores every token against every query, and may look at ... `fundamentals-attention/attention/Attention.lean`
 - `TokenSequence`: A sequence of values, one for each position 0, 1, 2, ... `connection-to-transformers/attending-to-less/LongContext.lean`
 - `TokensWithCopies`: The tokens of a context with `copy_count` copies of one token and ... `connection-to-transformers/positions-that-carry-over/LongContextBounds.lean`
@@ -2261,3 +2264,37 @@ write the name.
 - `footpoint_is_on_the_line`: The point of the line directly above or below a data point.
 - `data_point_is_on_the_line_exactly_when_label_is_output`: A data point is on the line exactly when its label is the model's output.
 - `distance_between_data_points_is_by_pythagoras`: Pythagoras, for two data points in the ambient space.
+
+### why-networks-obey-it/a-tent-stack-on-a-clock
+
+#### [TentClock.lean](../../book/why-networks-obey-it/a-tent-stack-on-a-clock/TentClock.lean): A tent stack on a clock, with a trained last layer.
+
+- `TentClock.a_squeeze_that_shares_no_factor_with_the_clock_reorders_its_places`: A squeeze that shares no factor with the clock reorders its places.
+- `TentClock.summed_over_the_clock_a_squeezed_model_is_the_model`: Summed over the clock, a squeezed model is the model.
+- `TentClock.the_average_loss_over_all_shifts_is_the_same_at_every_squeeze`: The average loss over all shifts is the same at every squeeze.
+- `TentClock.every_frequency_on_the_clock_is_the_squeeze_times_exactly_one_frequency`: Every frequency on the clock is the squeeze times exactly one frequency.
+- `TentClock.a_tent_layer_keeps_the_energy_of_the_wave_on_an_odd_clock`: A tent layer keeps the energy of the wave on an odd clock.
+- `TentClock.after_a_squeeze_that_shares_no_factor_every_table_of_labels_can_still_be_fitted`: After a squeeze that shares no factor, every table of labels can still be fitted.
+- `TentClock.rounding_the_fit_to_a_whole_place_costs_at_most_the_slope_times_the_squeeze_over_twice_the_clock`: Rounding the fit to a whole place costs at most the slope times the squeeze over twice the clock.
+- `TentClock.the_two_prices_of_a_squeeze_on_a_clock_are_least_where_they_are_equal`: The two prices of a squeeze on a clock are least where they are equal.
+- `TentClock.at_the_best_squeeze_both_prices_vanish_as_the_clock_grows`: At the best squeeze both prices vanish as the clock grows.
+- `TentClock.moving_one_place_changes_the_answer_by_at_most_the_slope_times_the_squeeze_over_the_clock`: Moving one place changes the answer by at most the slope times the squeeze over the clock.
+- `TentClock.a_tent_layer_merges_two_inputs_and_a_skip_keeps_them_apart`: A tent layer merges two inputs, and a skip keeps them apart.
+- `TentClock.a_wave_in_two_phases_tells_every_place_of_the_circle_apart`: A wave in two phases tells every place of the circle apart.
+- `TentClock.the_loss_of_a_readout_weight_is_the_loss_of_a_linear_denoiser`: The loss of a readout weight is the loss of a linear denoiser.
+- `TentClock.the_readout_loss_is_its_lowest_value_plus_the_curvature_times_the_squared_gap`: The readout loss is its lowest value plus the curvature times the squared gap.
+- `TentClock.gradient_descent_on_a_readout_weight_multiplies_its_gap_by_the_same_factor_at_every_step`: Gradient descent on a readout weight multiplies its gap by the same factor at every step.
+- `TentClock.the_readout_converges_exactly_when_the_step_times_the_sharpness_is_under_two`: The readout converges exactly when the step times the sharpness is under two.
+- `TentClock.the_direction_with_more_strength_is_learned_first`: The direction with more strength is learned first.
+- `TentClock.a_squeeze_that_multiplies_the_strength_of_the_target_shrinks_its_gap_faster`: A squeeze that multiplies the strength of the target shrinks its gap faster.
+- `TentClock.weight_decay_shrinks_a_weak_direction_more_than_a_strong_one`: Weight decay shrinks a weak direction more than a strong one.
+- `TentClock.less_weight_decay_is_flatter_and_farther`: Less weight decay is flatter and farther.
+- `TentClock.a_floor_caps_the_noise_a_direction_lets_into_its_weight`: A floor caps the noise a direction lets into its weight.
+- `TentClock.pruning_a_readout_direction_costs_at_most_its_strength_times_its_target_squared`: Pruning a readout direction costs at most its strength times its target squared.
+- `TentClock.moving_a_readout_weight_costs_the_curvature_times_the_squared_move`: Moving a readout weight costs the curvature times the squared move.
+- `TentClock.a_rescaled_readout_weight_with_its_step_divided_by_the_scale_squared_takes_the_same_steps`: A rescaled readout weight with its step divided by the scale squared takes the same steps.
+- `TentClock.the_noise_in_the_weight_of_a_feature_is_set_by_what_is_left_of_it`: The noise in the weight of a feature is set by what is left of it.
+- `TentClock.one_more_feature_can_only_shorten_what_is_left_of_a_feature`: One more feature can only shorten what is left of a feature.
+- `TentClock.past_the_threshold_one_more_feature_never_lengthens_the_shortest_weights`: Past the threshold one more feature never lengthens the shortest weights.
+- `TentClock.on_waves_orthonormal_over_the_clock_the_error_is_the_squared_length_of_the_weights_through_the_amplitudes`: On waves orthonormal over the clock, the error is the squared length of the weights through the ...
+- `TentClock.weights_that_fit_with_a_weak_spare_feature_for_each_training_point_are_as_long_as_the_ridge_loss_over_the_floor`: Weights that fit with a weak spare feature for each training point are as long as the ridge loss ...

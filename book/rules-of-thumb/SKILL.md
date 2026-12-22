@@ -101,7 +101,7 @@ recurrent models: set `recurrent` for one, and say so to a user who expects the 
 
 The labels run across the pages: a letter says what a rule is about, not which page it is on.
 
-- **D, data and labels** (D1 to D7): how much data a steep target needs, outlier labels, lifting the input.
+- **D, data and labels** (D1 to D8): how much data a steep target needs, outlier labels, lifting the input.
 - **S, how big a model** (S1 to S10): double descent, the peak at parameters = points, width against noise.
 - **A, architecture and initialisation** (A1 to A15): gain per layer, skips and norms, activations, strides;
   general ones on the general page, the rest on the page of their kind of model.
@@ -110,7 +110,7 @@ The labels run across the pages: a letter says what a rule is about, not which p
 - **T, when to stop** (T1 to T5): early stopping, noise-level stopping, validation, noisy labels.
 - **N, noisy labels and cleaning a data set** (N1 to N8): reading the peak as noise, flagging wrong labels, contradicting labels (the same input with two labels).
 - **E, reading results and comparing models** (E1 to E5): kernels, ensembles, weight averaging, calibration.
-- **F, fine-tuning, pruning and distillation** (F1 to F9): gentle fine-tuning, keeping an old task, pruning, quantising.
+- **F, fine-tuning, pruning and distillation** (F1 to F10): gentle fine-tuning, keeping an old task, pruning, quantising.
 - **X, transformers, long context and prompts** (X1 to X10): attention, position, caches, repeated
   instructions (attention page), state and summaries (recurrent page).
 - **G, generative models and sampling** (G1 to G12): GANs, diffusion, guidance, temperature, the floor of a denoising loss, undoing a blur, the learning rate, the skip and the noise of a denoiser.

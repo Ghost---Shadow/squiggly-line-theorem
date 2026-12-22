@@ -64,6 +64,22 @@
   - **Verdict:** sharpens. Before raising the scale, reduce `scale × input` by the period and
     count the different values.
   - **Read:** [the theorem for any function](../../the-squiggly-line-theorem/any-function/README.md)
+- [ ] **D8. For a whole-number input with a period, use two phases of each frequency, frequencies that share no factor with the period, and stop raising the frequency near the square root of the period.**
+  - **Practice:** encode the hour of a day, the day of a week or a position in a window as a
+    sine and a cosine, at several frequencies.
+  - **Model:** on a clock of `n` places, a frequency that shares no factor with `n` reads
+    every place exactly once, so every table of labels can still be fitted. A frequency
+    that shares a factor reads some places several times and others never. One phase of a
+    wave cannot tell a place from its mirror place; two phases a quarter turn apart tell
+    every place apart. The answer changes by at most `slope × frequency / n` from one place
+    to the next, and the bound on the distance to a label is least at the frequency
+    `√(2 × n × reach / slope)`. **Proved.** Past that frequency the measured distance was
+    level, not rising: the prediction that it would rise **failed**. With one phase, 40
+    training places had fewer than 40 different rows of features in 196 of 200 draws, and
+    the peak of the test error moved from 40 features to 37 (**measured**, one seed).
+  - **Verdict:** agrees with the sine and cosine pair and says why it is needed. Adds the
+    condition on the factors and a place to stop.
+  - **Read:** [a tent stack on a clock](../../why-networks-obey-it/a-tent-stack-on-a-clock/README.md)
 
 ## How big a model
 
@@ -680,6 +696,25 @@
     times the size of the features. **Proved.**
   - **Verdict:** sharpens.
   - **Read:** [23. Adam, AdamW and clipping](../../fundamentals-adam-adamw-and-clipping/adam-and-clipping/README.md), [rules for the step](../../fundamentals-adam-adamw-and-clipping/step-rules/README.md)
+- [ ] **F10. For a linear probe on frozen features, read the learning rate and the decay off the strengths of the features.**
+  - **Practice:** train one linear layer on top of a frozen network, with the learning rate
+    and the weight decay found by a sweep.
+  - **Model:** with only the last layer trained, the loss is one parabola for each direction
+    of the features. The gap of a direction is multiplied by
+    `1 − 2 × learning_rate × (strength + decay)` at every step, so the probe converges
+    exactly when `learning_rate × 2 × (largest strength + decay)` is under 2, and strong
+    directions are learned first. A decay of `floor` caps the noise a direction lets into
+    its weight at `noise / (2 × √floor)`, and shrinks a direction to
+    `strength / (strength + floor)` of its target. One weak spare feature for each
+    training point, of squared height `floor`, gives the same weights as that decay with a
+    training error of zero. **Proved.** With 40 training places the median test error
+    peaked at 40 features, and at 256 features it was still 6 to 60 times the error at 5
+    features. With the spare features the best floor gave an error of 0.074 against 10.8
+    at a floor of 1e-6 (**measured**, 200 draws, one seed).
+  - **Verdict:** sharpens. The sweep has a formula for its upper end, and whitening the
+    features (equal strengths) removes the slow directions. Keep the number of features
+    away from the number of training points, or use a decay.
+  - **Read:** [a tent stack on a clock](../../why-networks-obey-it/a-tent-stack-on-a-clock/README.md)
 
 ## Running the experiment honestly
 

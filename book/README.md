@@ -348,12 +348,13 @@ Four short chapters. Each is the map of one group of connections.
 
 ### Part XXXII. Why networks obey it
 
-Three chapters that carry the theorem into neural networks: folds buy squiggle, a bigger model starts nearer to a fit, and training sees only the kernel. The connections stand on these.
+Three chapters that carry the theorem into neural networks: folds buy squiggle, a bigger model starts nearer to a fit, and training sees only the kernel. The connections stand on these. A fourth page builds a model in which every claim of the table of the variants is proved.
 
 | Chapter | What you learn |
 |---|---|
 | [Travel](why-networks-obey-it/travel/README.md) | A bigger model does not start lower. It starts nearer to a fit. |
 | [The kernel](why-networks-obey-it/the-kernel/README.md) | Training sees only the kernel; one factor per step; double descent. |
+| [A tent stack on a clock](why-networks-obey-it/a-tent-stack-on-a-clock/README.md) | Early access. A model with every cell of its row proved: a fixed stack of tent layers on whole numbers with one trained layer, and what a green row leaves out. |
 | [A deep network in its kernel regime](why-networks-obey-it/a-deep-network-in-its-kernel-regime/README.md) | Early access. A placeholder: the model and the questions that are open about it. |
 
 ### Part XXXIII. Details: the theorem

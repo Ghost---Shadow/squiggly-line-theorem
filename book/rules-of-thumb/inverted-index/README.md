@@ -8,10 +8,10 @@ go from a rule to the pages it comes from. This page goes the other
 way: every page of the book, in reading order, with the rules collected from it. It answers two
 questions. Has every page been read for rules? And has a page changed since it was read?
 
-- **Pages of the book:** 157.
-- **Pages a rule comes from:** 130.
+- **Pages of the book:** 158.
+- **Pages a rule comes from:** 131.
 - **Pages with no rule, and the reason given:** 27.
-- **Rules:** 108.
+- **Rules:** 110.
 - **Pages changed since their rules were collected:** 0.
 - **Page hash:** twelve hex digits of the page's text, recorded in `pages-read.tsv` when its rules were
   collected. A page whose text no longer has that hash is marked "changed since read"; its rules may need to change.
@@ -24,7 +24,7 @@ None.
 
 | Page | Rules of thumb collected from it | Read | Page hash when read |
 |---|---|---|---|
-| [The theorem for sines](../../the-squiggly-line-theorem/the-sine/README.md) | **S7** Do not expect a bigger model to start with a lower loss | current | `a250e45f2774` |
+| [The theorem for sines](../../the-squiggly-line-theorem/the-sine/README.md) | **S7** Do not expect a bigger model to start with a lower loss | current | `0d27a6c435ec` |
 | [Two distances](../../the-squiggly-line-theorem/two-distances/README.md) | **S7** Do not expect a bigger model to start with a lower loss; **H3** Size the sampling grid for the steepest curve, and report the vertical error beside any distance | current | `210adc736664` |
 | [Slope](../../the-squiggly-line-theorem/slope/README.md) | **D1** Where the target is steep, plan for more data | current | `6d3ae647a684` |
 | [Nearness](../../the-squiggly-line-theorem/nearness/README.md) | **H3** Size the sampling grid for the steepest curve, and report the vertical error beside any distance; **A12** For a shape, learn the distance field and step by its value | current | `889d3e0ce34a` |
@@ -146,6 +146,7 @@ None.
 | [Insights: what the proofs have in common](../../a-map/insights/README.md) | **A9** Do not expect an averaging layer to add detail; **A14** Treat frequency, bump width, stride and temperature as one dial; **R4** With hard labels, give the loss a floor | current | `41e3ce10e81f` |
 | [Travel](../../why-networks-obey-it/travel/README.md) | **S7** Do not expect a bigger model to start with a lower loss | current | `da0e9b8eac24` |
 | [The kernel](../../why-networks-obey-it/the-kernel/README.md) | **S1** Keep away from "as many parameters as training points"; **E1** Compare two learners by their kernels before their architectures | current | `cfb31fb4889d` |
+| [A tent stack on a clock](../../why-networks-obey-it/a-tent-stack-on-a-clock/README.md) | **D8** For a whole-number input with a period, use two phases of each frequency, frequencies that share no factor with the period, and stop raising the frequency near the square root of the period; **F10** For a linear probe on frozen features, read the learning rate and the decay off the strengths of the features | current | `a43259662d58` |
 | [Training can use the nearness, once the phase matches](../../details-the-theorem/phase-matching/README.md) | **S7** Do not expect a bigger model to start with a lower loss | current | `df16d53bcd8b` |
 | [Resolution of the Squiggly Line Conjecture](../../details-folds/RESOLUTION/README.md) | **S7** Do not expect a bigger model to start with a lower loss; **H2** Check that a metric measures what its name says | current | `1d5a2fd97b68` |
 | [Experiment Log — full re-run, 19 September 2026](../../details-folds/EXPERIMENT_LOG/README.md) | **H1** Write the prediction and the stop rule before the run, and report a failed one as failed; **H3** Size the sampling grid for the steepest curve, and report the vertical error beside any distance | current | `1ecfda4f45ad` |
@@ -161,7 +162,7 @@ A page is here on purpose, with the reason. A page with neither a rule nor a rea
 
 | Page | Why no rule comes from it | Read | Page hash when read |
 |---|---|---|---|
-| [The Squiggly Line Theorem: A Guided Tour of the Proofs](../../README.md) | the contents page of the book | current | `11c7b1973628` |
+| [The Squiggly Line Theorem: A Guided Tour of the Proofs](../../README.md) | the contents page of the book | current | `47335a641f11` |
 | [Preface](../../front-and-back-matter/preface/README.md) | the preface: what the book is and how it was made | current | `a6325fbc2c62` |
 | [Preliminaries: the words, with pictures](../../front-and-back-matter/preliminaries/README.md) | definitions and notation only; the rules that use them cite the chapters | current | `38e12410ca35` |
 | [A model that learns](../../the-squiggly-line-theorem/a-model-that-learns/README.md) | it restates the claims of the theorem for sines (and the width theorem of the blind loss) for a sum of sines that trains; the rule about scaling output weights by 1/width is already in the checklist | current | `4d48d8172a09` |
@@ -175,7 +176,7 @@ A page is here on purpose, with the reason. A page with neither a rule nor a rea
 | [Squeezed rubber discs as plates you can set by hand](../../connection-to-exotic-hardware-light-and-rubber/rubber-discs/README.md) | notes on a video about photoelastic discs; every statement is recollected | current | `6b0c8b5f646e` |
 | [A plate of squeezed rubber discs: how one disc works](../../connection-to-exotic-hardware-light-and-rubber/rubber-disc-plate/README.md) | the optics of one rubber disc | current | `d3f0e73972e1` |
 | [Rubber discs packed in a frame: the pressure comes from the walls](../../connection-to-exotic-hardware-light-and-rubber/packed-discs/README.md) | optical hardware: which settings a plate of packed discs has | current | `d335f0990ea2` |
-| [A deep network in its kernel regime](../../why-networks-obey-it/a-deep-network-in-its-kernel-regime/README.md) | a placeholder: it names a model and its open questions, and states no result | current | `2cda33e99a82` |
+| [A deep network in its kernel regime](../../why-networks-obey-it/a-deep-network-in-its-kernel-regime/README.md) | a placeholder: it names a model and its open questions, and states no result | current | `cbe9d551972d` |
 | [How to read a proof here](../../reading-the-proofs/reading-a-proof/README.md) | how to read a Lean proof; nothing about training | current | `1dbf8ddebcb1` |
 | [Which theorems need no axiom](../../reading-the-proofs/lean-axioms/README.md) | a count of the axioms the proofs use | current | `e9bbeb763330` |
 | [What is not here](../../what-is-not-here/what-is-not-here/README.md) | a list of what the book does not cover | current | `3ccd11f93a93` |
