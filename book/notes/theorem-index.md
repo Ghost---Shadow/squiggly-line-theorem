@@ -3,7 +3,7 @@
 This page is written by `python scripts/find_theorem.py index --write`. Do not edit it by
 hand. `python scripts/find_theorem.py index --check` fails when it is out of date.
 
-It lists 1060 theorems and 331 definitions of the Lean library.
+It lists 1080 theorems and 336 definitions of the Lean library.
 
 ## How to look something up
 
@@ -79,6 +79,11 @@ its doc comment says first, and the file (under `book/`).
 - `CLIP_TO_BOX`: Clip every input to the box: entries above `box_size` become ... `connection-to-the-shape-of-a-network/squiggles-per-parameter/SwiGLUTrade.lean`
 - `ComplexLight`: Light with a phase: an across part and an up part, each a complex ... `connection-to-exotic-hardware-light-and-rubber/polarizer-classifier/TrainedPlate.lean`
 - `COMPRESS`: Squeeze a model sideways by the factor `squeeze_factor`. `the-squiggly-line-theorem/any-function/Compression.lean`
+- `ContradictingLabels.GET_CROSS_ENTROPY`: The cross-entropy of a probability of "yes" against `yes_count` ... `connection-to-double-descent/contradicting-labels/ContradictingLabels.lean`
+- `ContradictingLabels.GET_LOSS_AGAINST_MEAN_LABELS`: The loss against the mean labels: every point counts, so an input ... `connection-to-double-descent/contradicting-labels/ContradictingLabels.lean`
+- `ContradictingLabels.GET_MEAN_LABEL`: The mean of the labels that the data set gives at one input. `connection-to-double-descent/contradicting-labels/ContradictingLabels.lean`
+- `ContradictingLabels.GET_SPREAD_INSIDE_INPUTS`: The spread of the labels inside the inputs: how far each label is ... `connection-to-double-descent/contradicting-labels/ContradictingLabels.lean`
+- `ContradictingLabels.GET_SQUARED_LOSS`: The squared loss of a model on the data set. `connection-to-double-descent/contradicting-labels/ContradictingLabels.lean`
 - `CosineSinePair`: A point of the plane, written `!₂[cosine_part, sine_part]`, with the ... `connection-to-the-shape-of-a-network/the-lift/FourierLift.lean`
 - `Cost`: A cost charged to a model on one data point. `the-squiggly-line-theorem/two-distances/Defs.lean`
 - `COUNT_ONES`: How many of the bits are on. `connection-to-famous-problems/parity-is-a-zigzag/ParityZigzag.lean`
@@ -387,6 +392,31 @@ write the name.
 - `rounds_of_amplifying_raise_the_steps_to_a_power`: Rounds of amplifying. (ch 50)
 - `one_layer_student_of_tent_steps_needs_a_unit_per_inner_grid_point`: What a one-layer student of the tent needs. (ch 50)
 - `one_layer_student_of_amplified_tent_needs_a_unit_per_inner_grid_point`: The student after rounds of amplifying.
+
+### connection-to-double-descent/contradicting-labels
+
+#### [ContradictingLabels.lean](../../book/connection-to-double-descent/contradicting-labels/ContradictingLabels.lean): Contradicting labels: the same input with two different labels.
+
+- `ContradictingLabels.labels_minus_their_mean_add_up_to_zero_inside_an_input`: Inside one input the labels' distances from their mean add up to zero.
+- `ContradictingLabels.loss_on_repeated_inputs_is_the_loss_against_the_mean_labels_plus_the_spread`: The split.
+- `ContradictingLabels.no_model_has_a_loss_below_the_spread_inside_the_inputs`: No model has a loss below the spread inside the inputs.
+- `ContradictingLabels.loss_equals_the_spread_exactly_when_the_model_gives_the_mean_label`: The loss is exactly the spread when the model gives the mean label at every input of the data set ...
+- `ContradictingLabels.models_are_ordered_by_their_loss_against_the_mean_labels`: Two models differ in loss by exactly what they differ against the mean labels, so the raw labels ...
+- `ContradictingLabels.no_model_fits_every_label_when_one_input_has_two_labels`: When one input has two different labels, every model has a loss above zero: no model, of any size ...
+- `ContradictingLabels.swapping_the_labels_of_two_points_at_one_input_changes_no_models_loss`: Swap the labels of two points that have the same input.
+- `ContradictingLabels.the_label_with_fewer_copies_is_farther_from_the_mean_label`: One input has `copies` points with one label and `other_copies` points with another.
+- `ContradictingLabels.two_labels_at_one_input_cost_twice_the_miss_of_the_mean_plus_half_their_squared_gap`: The loss of one output against two labels at the same input: twice the miss of their mean, plus ...
+- `ContradictingLabels.at_the_mean_label_the_gradients_of_the_samples_cancel_and_do_not_vanish`: At the mean label the gradients of the two samples add up to zero, and each has the size of the gap ...
+- `ContradictingLabels.cross_entropy_of_contradicting_labels_is_least_at_the_share_of_each_label`: The cross-entropy of contradicting labels is least at the share of the labels that say yes.
+- `ContradictingLabels.one_yes_and_one_no_cost_at_least_two_log_two`: One label that says yes and one that says no, at one input: the cross-entropy is at least ...
+- `ContradictingLabels.a_label_that_is_never_contradicted_has_no_best_probability`: A label that is never contradicted has no best probability: whatever the model gives, a probability ...
+- `ContradictingLabels.a_smoothed_label_has_a_best_probability_of_one_minus_the_smoothing`: Label smoothing gives every label a small contradiction on purpose: a share `smoothing` of the ...
+- `ContradictingLabels.absolute_loss_of_two_labels_is_at_least_their_gap`: With the absolute loss, two labels at one input cost at least their gap, whatever the model answers.
+- `ContradictingLabels.with_the_absolute_loss_the_label_with_more_copies_is_a_best_answer`: With the absolute loss, the label with more copies is a best answer: no other answer costs less.
+- `ContradictingLabels.two_labels_a_gap_apart_cost_at_least_half_the_square_of_what_the_slope_cannot_cover`: Two labels at inputs a gap apart, and a model whose outputs at the two inputs differ by at most the ...
+- `ContradictingLabels.splitting_the_shortfall_reaches_that_cost`: That cost is reached: move each output half the shortfall towards the other label.
+- `ContradictingLabels.fitting_both_labels_needs_a_slope_of_their_difference_over_the_gap`: A model that fits both labels needs a slope of at least the difference of the labels over the gap.
+- `ContradictingLabels.fitting_two_labels_needs_travel_of_their_difference_over_the_feature_distance`: A model that is linear in its weights, `weights · features`.
 
 ### connection-to-double-descent/double-descent
 

@@ -43,7 +43,7 @@ chapter lacks any of the four is also an item.
 <!-- burndown:start -->
 ![Burn-down chart: items still to do against the date, with the straight line to zero](book/notes/burndown.svg)
 
-**ETA 2027-03-10.** 459.0 items are left. The pace so far is 41 items per working day (290 items ticked on 7 working days), and the project is worked on 1 day a week, so that is 11.1 more working days. That is a short history, and the items are not of equal size, so treat it as a guess, not a promise. 6 more items were ticked in overtime, outside the working day. They lower the items left and are not counted in the pace. As of 2026-12-22. The blue line is read from git (every commit that changed this list); the dashed line is the straight line to zero at that pace. When items are added to the list the blue line goes up; such a step is not counted in the pace.
+**ETA 2027-03-10.** 460.0 items are left. The pace so far is 41 items per working day (290 items ticked on 7 working days), and the project is worked on 1 day a week, so that is 11.1 more working days. That is a short history, and the items are not of equal size, so treat it as a guess, not a promise. 6 more items were ticked in overtime, outside the working day. They lower the items left and are not counted in the pace. As of 2026-12-22. The blue line is read from git (every commit that changed this list); the dashed line is the straight line to zero at that pace. When items are added to the list the blue line goes up; such a step is not counted in the pace.
 <!-- burndown:end -->
 
 ## First priority since 2 Dec 2026: the egg carton model
@@ -149,13 +149,20 @@ The cells of the second table that are still open or only argued, one item per c
 
 ### Training on paradoxical data (asked 19 Dec 2026)
 
-The same `x` with two different `y`. In the five steps of `CLAUDE.md`.
+The same `x` with two different `y`. In the five steps of `CLAUDE.md`. Done on 22 Dec 2026 as the page "Two labels, one input" (`book/connection-to-double-descent/contradicting-labels/`); the author agreed to the name "contradicting labels" in place of "paradoxical data".
 
-- [ ] Paradoxical data: what the model fits at such an `x`, and what each loss (squared, cross-entropy) leaves at the floor
-- [ ] Paradoxical data: which of the two `y` values counts as the signal and which as the noise, and when that split means anything; the connection to label noise and to a wrong label against a hard sample
-- [ ] Paradoxical data: what happens to the squiggly line, and how the slope grows as the two copies are moved apart
-- [ ] Paradoxical data: where the peak of double descent is when part of the data is contradictory, and how much of the test error is the unavoidable part
-- [ ] Paradoxical data: the page, with a diagram and a graph
+- [x] Paradoxical data: what the model fits at such an `x`, and what each loss (squared, cross-entropy) leaves at the floor (16 theorems in `ContradictingLabels.lean`; the gradients cancel and do not vanish)
+- [x] Paradoxical data: which of the two `y` values counts as the signal and which as the noise, and when that split means anything; the connection to label noise and to a wrong label against a hard sample (Section 7 of the page)
+- [x] Paradoxical data: what happens to the squiggly line, and how the slope grows as the two copies are moved apart (Section 6; two predictions failed and are reported)
+- [x] Paradoxical data: where the peak of double descent is when part of the data is contradictory, and how much of the test error is the unavoidable part (Section 8; one prediction failed)
+- [x] Paradoxical data: the page, with a diagram and a graph
+- [x] What to do about contradicting labels (the author, 22 Dec 2026: "how to tackle contradicting labels and what to do about it? make model robust, how to identify and filter them out?"): Section 9 of the page, rules N6 and N7 (two predictions failed)
+- [ ] Contradicting labels: why the score at the contradicted input swings under plain gradient descent with cross-entropy, and whether training reaches the floor
+- [ ] Contradicting labels: the readings given for the two failed predictions of Section 6 (when the weights start to grow, the gap at which weight decay gives up)
+- [ ] Contradicting labels: naming the wrong label by counting the flagged pairs it is in; how to choose the slope limit and the tolerance of the rule on real data
+- [ ] Contradicting labels: a stronger weight decay against merging, and early stopping
+- [ ] Contradicting labels: inputs of more than one dimension, and more than two classes
+- [ ] Contradicting labels: the Lean file was written in the house style in one pass; a second reader for the style (step 4)
 
 ### A Sonnet pass over this file, then a Fable check (planned 18 Dec 2026)
 

@@ -8,10 +8,10 @@ go from a rule to the pages it comes from. This page goes the other
 way: every page of the book, in reading order, with the rules collected from it. It answers two
 questions. Has every page been read for rules? And has a page changed since it was read?
 
-- **Pages of the book:** 155.
-- **Pages a rule comes from:** 127.
+- **Pages of the book:** 156.
+- **Pages a rule comes from:** 128.
 - **Pages with no rule, and the reason given:** 28.
-- **Rules:** 93.
+- **Rules:** 95.
 - **Pages changed since their rules were collected:** 0.
 - **Page hash:** twelve hex digits of the page's text, recorded in `pages-read.tsv` when its rules were
   collected. A page whose text no longer has that hash is marked "changed since read"; its rules may need to change.
@@ -44,6 +44,7 @@ None.
 | [Noise on the double descent curve: three readings](../../connection-to-double-descent/noise-on-double-descent/README.md) | **N1** Read a high peak as noise times an amplification, not as a broken model | current | `03e6ccddbe5d` |
 | [The two sides of the double descent peak](../../connection-to-double-descent/double-descent-sides/README.md) | **S4** Choose the side of the peak by how noisy the labels are; **S5** Under the peak, the best model is well short of the peak | current | `c1be5b35d647` |
 | [Denoising a dataset with double descent](../../connection-to-double-descent/denoising-with-double-descent/README.md) | **N2** Look for wrong labels with a small model and a large one, never one at the threshold; **N3** Recheck a flagged label. Do not delete the point; **N4** Judge a sample by where its pull lands; **N5** Do not expect distillation to clean the labels | current | `397f3e569ae2` |
+| [Two labels, one input](../../connection-to-double-descent/contradicting-labels/README.md) | **N6** Group the data by input before you blame the model for a loss that will not reach zero; **N7** Merge copies and near copies with different labels into their mean. Do not drop one, and do not count on a little weight decay | current | `6573357ae89f` |
 | [Amplification and distillation](../../connection-to-double-descent/amplification/README.md) | **F5** Distil many steps into one only when each step shrinks distances | current | `e41c4b7023f8` |
 | [The perceptron, XOR and no free lunch](../../fundamentals-the-perceptron-xor-and-no-free-lunch/the-perceptron/README.md) | **D2** Write down the assumption that makes new inputs predictable; **D3** Expect the examples near the boundary to be the slow ones; **D6** When a flat boundary fails, add one lifted feature or one fold | current | `793675c5ca30` |
 | [The perceptron, XOR and no free lunch: nearness to a boundary](../../fundamentals-the-perceptron-xor-and-no-free-lunch/perceptron/README.md) | **D2** Write down the assumption that makes new inputs predictable; **D6** When a flat boundary fails, add one lifted feature or one fold | current | `02a29b9e3cab` |
@@ -158,7 +159,7 @@ A page is here on purpose, with the reason. A page with neither a rule nor a rea
 
 | Page | Why no rule comes from it | Read | Page hash when read |
 |---|---|---|---|
-| [The Squiggly Line Theorem: A Guided Tour of the Proofs](../../README.md) | the contents page of the book | current | `a9a778d94995` |
+| [The Squiggly Line Theorem: A Guided Tour of the Proofs](../../README.md) | the contents page of the book | current | `51f1342e8290` |
 | [Preface](../../front-and-back-matter/preface/README.md) | the preface: what the book is and how it was made | current | `a6325fbc2c62` |
 | [Preliminaries: the words, with pictures](../../front-and-back-matter/preliminaries/README.md) | definitions and notation only; the rules that use them cite the chapters | current | `38e12410ca35` |
 | [A model that learns](../../the-squiggly-line-theorem/a-model-that-learns/README.md) | it restates the claims of the theorem for sines (and the width theorem of the blind loss) for a sum of sines that trains; the rule about scaling output weights by 1/width is already in the checklist | current | `4d48d8172a09` |

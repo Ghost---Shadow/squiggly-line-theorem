@@ -64,6 +64,7 @@ In `SquigglyLine/Networks/`.
 | `DoubleDescentNoise` | expected test error = clean error + noise variance × amplification; the peak and the second descent of the amplification |
 | `DoubleDescentSides` | which side of the peak is better: two lines in the noise variance; the best model on the left; one share of the noise per feature at the training inputs |
 | `LabelNoiseScores` | finding wrong labels: a linear score moves by the shift times one weight; a wrong label and a sharp curve give the same labels; test samples where left and right disagree decide; what a distilled student can drop of the noise |
+| `ContradictingLabels` | the same input with two labels: the loss is the loss against the mean labels plus the spread; cross-entropy is least at the share of each label; two copies a gap apart need a slope of the difference over the gap |
 | `Initialisation`  | one hidden layer: the expected squared error at the start has no width in it |
 | `Lift`            | squiggly below is flat above; slope ≤ tilt × stretch; kernel trick   |
 | `FourierLift`     | the Fourier lift stretches by at most `w`; its kernel sees only gaps  |
@@ -213,6 +214,7 @@ import «connection-to-egg-cartons».«double-descent-egg-carton».DoubleDescent
 import «connection-to-double-descent».«double-descent».DoubleDescentNoise
 import «connection-to-double-descent».«double-descent».DoubleDescentSides
 import «connection-to-double-descent».«double-descent».LabelNoiseScores
+import «connection-to-double-descent».«contradicting-labels».ContradictingLabels
 import «connection-to-the-shape-of-a-network».«the-lift».Lift
 import «connection-to-the-shape-of-a-network».«the-lift».FourierLift
 import «connection-to-the-shape-of-a-network».«the-lift».RadialBasis

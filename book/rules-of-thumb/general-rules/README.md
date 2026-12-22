@@ -412,6 +412,32 @@
     Taught at the training inputs, the student is the small model. **Measured**, one model.
   - **Verdict:** limits.
   - **Read:** [denoising a data set with double descent](../../connection-to-double-descent/denoising-with-double-descent/README.md)
+- [ ] **N6. Group the data by input before you blame the model for a loss that will not reach zero.**
+  - **Practice:** a training loss that stalls above zero means the model is too small or the
+    learning rate is wrong.
+  - **Model:** when one input has two labels, the squared loss of every model is its loss
+    against the mean labels plus the spread of the labels inside the inputs, and no model of
+    any size gets under the spread. With cross-entropy the best answer is the share of each
+    label, and one yes with one no costs at least `2 log 2`. **Proved.** A network with 4 353
+    weights stopped at 0.50000000 on 13 points with one contradicting pair. With one sample
+    in a step its answer there kept moving, and halving the learning rate cut the movement by
+    a third and did not remove it. **Measured**, one seed.
+  - **Verdict:** limits. Compute the spread first; it is the floor.
+  - **Read:** [two labels, one input](../../connection-to-double-descent/contradicting-labels/README.md)
+- [ ] **N7. Merge copies and near copies with different labels into their mean. Do not drop one, and do not count on a little weight decay.**
+  - **Practice:** remove duplicates by keeping the first of each.
+  - **Model:** exact copies are fitted as their means whether merged or not (**proved**), and
+    put the peak of double descent at the number of different inputs (30 of 30 draws).
+    Near copies are the harmful case: fitting both needs a slope of the difference of the
+    labels over the gap (**proved**). With 60 features the test error was 13.9 and 1 430 for
+    gaps of 0.003 and 0.0003 when they were kept, 0.446 merged, 0.456 with one dropped, and
+    5.82 and 66 with weight decay 0.001. With 5 features dropping cost 0.062 against 0.033.
+    To name the wrong label of a pair, use a count or a small model (right in 100% of 1 000
+    planted pairs with 5 features, 49% with a model that fits everything). If most labels at
+    an input are right, the absolute loss answers the majority label and the minority does
+    not pull (**proved**). **Measured** on planted contradictions, one input dimension.
+  - **Verdict:** disagrees with keeping the first copy.
+  - **Read:** [two labels, one input](../../connection-to-double-descent/contradicting-labels/README.md)
 
 ## Reading results and comparing models
 

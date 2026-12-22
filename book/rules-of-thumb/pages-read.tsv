@@ -1,5 +1,5 @@
 # page (from book/)	fingerprint when its rules were collected	why no rule comes from it (if none does)
-README.md	a9a778d94995	the contents page of the book
+README.md	51f1342e8290	the contents page of the book
 front-and-back-matter/preface/README.md	a6325fbc2c62	the preface: what the book is and how it was made
 front-and-back-matter/preliminaries/README.md	38e12410ca35	definitions and notation only; the rules that use them cite the chapters
 the-squiggly-line-theorem/the-sine/README.md	214c3a01afdf	
@@ -23,6 +23,7 @@ connection-to-double-descent/double-descent-as-the-travel-peak/README.md	b103940
 connection-to-double-descent/noise-on-double-descent/README.md	03e6ccddbe5d	
 connection-to-double-descent/double-descent-sides/README.md	c1be5b35d647	
 connection-to-double-descent/denoising-with-double-descent/README.md	397f3e569ae2	
+connection-to-double-descent/contradicting-labels/README.md	6573357ae89f	
 connection-to-double-descent/amplification/README.md	e41c4b7023f8	
 fundamentals-the-perceptron-xor-and-no-free-lunch/the-perceptron/README.md	793675c5ca30	
 fundamentals-the-perceptron-xor-and-no-free-lunch/perceptron/README.md	02a29b9e3cab	

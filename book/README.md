@@ -74,6 +74,7 @@ Each part below is one subject. Pages may appear in more than one part; they poi
 | [Noise on the double descent curve: three readings](connection-to-double-descent/noise-on-double-descent/README.md) | Early access. |
 | [The two sides of the double descent peak](connection-to-double-descent/double-descent-sides/README.md) | Early access. |
 | [Denoising a dataset with double descent](connection-to-double-descent/denoising-with-double-descent/README.md) | Early access. |
+| [Two labels, one input](connection-to-double-descent/contradicting-labels/README.md) | Early access. Contradicting labels: what a model fits, the floor of the loss, the slope when the two copies are moved apart, where the peak of double descent goes, and what to do about them. |
 | [Amplification and distillation](connection-to-double-descent/amplification/README.md) | Early access. |
 
 ### Part V. Fundamentals: The perceptron, XOR and no free lunch
