@@ -37,6 +37,7 @@ SquigglyLine.NEVER_TURNS.middle_output_is_between_the_outer_two: Classical.choic
 SquigglyLine.a_constant_gate_must_be_at_least_the_root_of_the_threshold: Classical.choice, Quot.sound, propext
 SquigglyLine.a_constant_gate_must_be_within_log_over_step_count_of_one: Classical.choice, Quot.sound, propext
 SquigglyLine.a_model_that_meets_the_conditions_obeys_the_four_claims: Classical.choice, Quot.sound, propext
+SquigglyLine.a_move_of_the_squeezed_reach_changes_the_answer_to_any_label_in_range: Classical.choice, Quot.sound, propext
 SquigglyLine.a_small_warp_fits_a_heated_sine_to_any_target_in_its_faded_band: Classical.choice, Quot.sound, propext
 SquigglyLine.a_small_warp_fits_any_target_in_the_band: Classical.choice, Quot.sound, propext
 SquigglyLine.a_stack_is_a_loop_with_a_step_counter: Classical.choice, Quot.sound, propext
@@ -794,7 +795,6 @@ SquigglyLine.sample_helps_exactly_when_its_surprise_is_between_zero_and_twice_th
 SquigglyLine.sample_helps_exactly_when_more_than_half_its_move_lands_on_what_was_missing: Classical.choice, Quot.sound, propext
 SquigglyLine.sample_that_is_no_surprise_does_no_harm_and_no_good: Classical.choice, Quot.sound, propext
 SquigglyLine.sampled_waves_of_different_frequencies_do_not_overlap: Classical.choice, Quot.sound, propext
-SquigglyLine.sandwich_after_heat: Classical.choice, Quot.sound, propext
 SquigglyLine.sandwich_for_the_relu_layer_and_the_clipped_swiglu_layer: Classical.choice, Quot.sound, propext
 SquigglyLine.saw_alternates_between_zero_and_one: Classical.choice, Quot.sound, propext
 SquigglyLine.saw_gains_add_up_to_plus_or_minus_one: Classical.choice, Quot.sound, propext
@@ -862,6 +862,8 @@ SquigglyLine.slowly_falling_tail_stops_the_best_model_early: Classical.choice, Q
 SquigglyLine.small_gradient_means_close_to_the_fully_trained_weights: Classical.choice, Quot.sound, propext
 SquigglyLine.small_steps_keep: Classical.choice, Quot.sound, propext
 SquigglyLine.small_turns_lose_little: Classical.choice, Quot.sound, propext
+SquigglyLine.smallest_move_to_a_label_is_between_the_gap_over_the_slope_and_the_reach: Classical.choice, Quot.sound, propext
+SquigglyLine.smallest_move_to_a_label_of_a_squeezed_model_is_between_two_bounds_divided_by_the_factor: Classical.choice, Quot.sound, propext
 SquigglyLine.snapping_moves_output_at_most_slope_times_distance: Classical.choice, Quot.sound, propext
 SquigglyLine.soft_label_has_a_finite_best_score: Classical.choice, Quot.sound, propext
 SquigglyLine.softmax_bottleneck: Classical.choice, Quot.sound, propext
@@ -903,6 +905,7 @@ SquigglyLine.squeezing_a_hyper_egg_carton_scales_its_frequencies: Classical.choi
 SquigglyLine.squeezing_an_egg_carton_changes_no_one_point_distribution: Classical.choice, Quot.sound, propext
 SquigglyLine.squeezing_an_egg_carton_scales_its_frequencies: Classical.choice, Quot.sound, propext
 SquigglyLine.squeezing_divides_the_reach_and_keeps_the_share: Classical.choice, Quot.sound, propext
+SquigglyLine.squeezing_divides_the_smallest_move_to_a_label_by_the_factor: Classical.choice, Quot.sound, propext
 SquigglyLine.squeezing_does_not_change_the_marginals: Classical.choice, Quot.sound, propext
 SquigglyLine.squeezing_multiplies_the_slope_limit: Classical.choice, Quot.sound, propext
 SquigglyLine.squeezing_one_more_wave_changes_nothing: Classical.choice, Quot.sound, propext
@@ -1013,6 +1016,7 @@ SquigglyLine.three_inputs_with_two_labels_have_two_that_share_a_label: (none)
 SquigglyLine.three_polarizers: Classical.choice, Quot.sound, propext
 SquigglyLine.three_sines_a_third_of_a_turn_apart_add_to_zero: Classical.choice, Quot.sound, propext
 SquigglyLine.three_waves_arrive_as_three_waves: Classical.choice, Quot.sound, propext
+SquigglyLine.toasted_sandwich: Classical.choice, Quot.sound, propext
 SquigglyLine.too_few_weights_cannot_fit_something: Classical.choice, Quot.sound, propext
 SquigglyLine.total_log_loss_on_a_line_is_at_most_the_blend: Classical.choice, Quot.sound, propext
 SquigglyLine.total_log_loss_slope_is_error_times_features: Classical.choice, Quot.sound, propext

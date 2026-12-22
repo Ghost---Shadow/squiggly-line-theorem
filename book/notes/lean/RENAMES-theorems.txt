@@ -550,3 +550,6 @@ le_norm_iterate_skipPlate bypass_plates_blow_up
 #
 # 24 Nov 2026: the old name claimed that the bound cannot be improved, which is not proved.
 depth_separation_with_nothing_to_spare depth_separation_one_unit_per_inner_grid_point
+#
+# 22 Dec 2026: a sandwich after heat is a toasted sandwich (the author's name for it).
+sandwich_after_heat toasted_sandwich

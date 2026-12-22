@@ -3,7 +3,7 @@
 **Note, 8 Dec 2026:** this page says below that none of it is in Lean. That is out of date:
 [`HeatEquation.lean`](../heat/HeatEquation.lean) and
 [`HeatSandwich.lean`](../heat/HeatSandwich.lean) exist
-(`sandwich_after_heat`, `heat_keeps_a_slope_limit`). The lines "Lean: not yet" under each
+(`toasted_sandwich`, which is the sandwich after heat, and `heat_keeps_a_slope_limit`). The lines "Lean: not yet" under each
 statement have not been checked one by one against those files.
 
 Written on 2 Dec 2026, as step 1 ("Plain English") of section J of

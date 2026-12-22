@@ -118,8 +118,8 @@ connection-to-surfaces-and-waves/the-wave-series/README.md	5456527476d5
 connection-to-surfaces-and-waves/fourier-fractal/README.md	175aa9eadba9	
 connection-to-surfaces-and-waves/a-stack-of-sine-layers/README.md	c85f4806c992	a placeholder: it names a model and its open questions, and states no result
 connection-to-surfaces-and-waves/a-trained-wave-series/README.md	16ef2db35aed	a placeholder: it names a model and its open questions, and states no result
-connection-to-heat-and-smoothing/heat/README.md	b4b1b2c1a055	
-connection-to-heat-and-smoothing/heat-equation/README.md	6f4c52ebd8f2	
+connection-to-heat-and-smoothing/heat/README.md	00ac70b312c4	
+connection-to-heat-and-smoothing/heat-equation/README.md	7fb3fa8fd7ce	
 connection-to-heat-and-smoothing/a-denoiser-that-runs-heat-backwards/README.md	126e17bcd9c4	a placeholder: it names a model and its open questions, and states no result
 connection-to-gated-layers/gated-layers/README.md	d8d1c8acb895	
 connection-to-exotic-hardware-light-and-rubber/polarizers/README.md	7fe0bcef30b3	
@@ -148,7 +148,7 @@ what-is-not-here/supporting-proofs/README.md	c302101a78a7	a list of the proofs b
 what-is-not-here/wishlist/README.md	01ba37cb4952	a list of what is not proved yet
 what-is-not-here/repository-layout/README.md	805944bcdf9d	where things are in the repository and how to build the proofs; no rule of thumb for a training run comes from it
 what-is-not-here/literature-survey/README.md	6fec8f1275cc	
-what-is-not-here/an-audit-of-the-connections/README.md	b2a37fb9b45a	
+what-is-not-here/an-audit-of-the-connections/README.md	c2ff07d2b46b	
 front-and-back-matter/glossary/README.md	3b368eb525df	the glossary
 notes/theorem-index.md	-	written by a script from the Lean sources
 front-and-back-matter/references/README.md	-	the list of references

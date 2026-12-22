@@ -145,7 +145,10 @@ at the wider, lower bell for time 2: the wider the bell, the more the curve move
 
 ## 4. What smoothing buys and what it costs
 
-### Theorem 1 (the sandwich after heat)
+### Theorem 1 (the toasted sandwich)
+
+The sandwich of the chapter [Slope](../../the-squiggly-line-theorem/slope/README.md), after heat: a toasted sandwich. That is
+its name in Lean, `toasted_sandwich`.
 
 > A curve bounded by `bound` with slope limit `slope_limit`, heated for `time`, has slope at
 > most `min(slope_limit, bound / √(π × time))`. A data point that was on the curve is now at
@@ -154,7 +157,7 @@ at the wider, lower bell for time 2: the wider the bell, the more the curve move
 > `√(1 + slope²)` and the vertical distance itself. (**proved**)
 
 ```lean
-theorem sandwich_after_heat
+theorem toasted_sandwich
     (curve : RealFunction)
     (bound : ℝ≥0)
     (slope_limit : ℝ≥0)
@@ -237,7 +240,7 @@ three curves bounded by 1. Look at the circles, the step: they lie on the bound
 `1 / √(π × time)` at all 12 times (smallest ratio 0.99997), so the bound cannot be lowered.
 The square wave leaves the line once two of its jumps are inside the bell. Middle, what it
 costs: three curves with slope limit 1. The cone lies on `√(4 × time / π)` (smallest ratio
-0.99999). Right, the sandwich for a zigzag with bound 1 and slope limit 3 at heat time
+0.99999). Right, the toasted sandwich for a zigzag with bound 1 and slope limit 3 at heat time
 0.05: each dot is a data point on the curve before heat, with its vertical error to the
 heated curve across and its nearest distance up. All 300 dots are between the two lines.
 The lower line uses the slope after heat, `min(3, 1 / √(π × 0.05))` = 2.52. The upper side
@@ -1075,7 +1078,7 @@ does it show double descent, and what does each habit of training do to it. The 
 
 | Claim | Status | Why |
 |---|---|---|
-| Squeezed | proved | `sandwich_after_heat`: for a data point on the curve before heat, the nearest distance to the heated curve is between the vertical error over `√(1 + slope²)` and the vertical error, with the slope after heat at most `GET_SLOPE_AFTER_HEAT` and the vertical error at most `GET_ERROR_AFTER_HEAT`. The slope bound falls like `1 / √time` and the error bound rises like `√time`, and their product is at most `2 × bound × slope_limit / π` at every time (`slope_times_error_after_heat_is_at_most_two_bound_slope_limit_over_pi`). The exact cost is the average capped distance (`heat_moves_a_bounded_curve_with_a_slope_limit_by_at_most_the_average_capped_distance`). **Measured**: both sides held at 2914 data points. The upper side here is the vertical error, not a reach that falls with the dial. |
+| Squeezed | proved | `toasted_sandwich`, the sandwich after heat: for a data point on the curve before heat, the nearest distance to the heated curve is between the vertical error over `√(1 + slope²)` and the vertical error, with the slope after heat at most `GET_SLOPE_AFTER_HEAT` and the vertical error at most `GET_ERROR_AFTER_HEAT`. The slope bound falls like `1 / √time` and the error bound rises like `√time`, and their product is at most `2 × bound × slope_limit / π` at every time (`slope_times_error_after_heat_is_at_most_two_bound_slope_limit_over_pi`). The exact cost is the average capped distance (`heat_moves_a_bounded_curve_with_a_slope_limit_by_at_most_the_average_capped_distance`). **Measured**: both sides held at 2914 data points. The upper side here is the vertical error, not a reach that falls with the dial. |
 | Vanishes | ✅ proved, ❌ proved false | For a sine after heat (Section 9). ✅ It holds inside the faded band: the nearest distance is at most `π / frequency` for a label within `amplitude × fade` (`heated_sine_is_within_half_a_wave_of_a_label_in_its_faded_band`), and with the heat time in proportion to `1 / frequency²` the claim holds as it stands for the smaller band (`squiggly_line_theorem_after_heat_in_proportion_to_the_wavelength_squared`). ❌ At a fixed heat time it fails: the distance is within `amplitude × fade` of the size of the label and goes to it as the frequency grows (`nearest_distance_to_a_heated_sine_is_within_the_faded_amplitude_of_the_label_size`, `at_a_fixed_heat_time_the_nearest_distance_to_a_heated_sine_goes_to_the_label_size`). Measured: with heat for time 0.05 the average nearest distance is lowest at frequency 3.3 (0.328) and is the average label size, 0.4976, at frequency 32. |
 | Flat | ✅ proved, ❌ proved false | For a sine after heat (Section 9). ✅ The average loss depends on the fade alone, so it is the same wherever `frequency² × time` is the same, for every loss on the residual (`average_loss_of_a_heated_sine_is_the_same_wherever_the_fade_is_the_same`), so with the heat time in proportion to `1 / frequency²` it is flat. ❌ It is not flat in the heat time or, at a fixed time, in the frequency: the average squared miss is `label² + (amplitude × fade)² / 2`, which falls as the fade falls (`average_squared_miss_of_a_heated_sine_is_the_label_squared_plus_half_the_faded_amplitude_squared`, `more_heat_lowers_the_average_squared_miss_of_a_random_phase_sine`). |
 | Warp | ✅ proved, ❌ proved false | For a sine after heat (Section 9). ✅ A warp of at most `π / frequency` fits it to any target in its faded band (`a_small_warp_fits_a_heated_sine_to_any_target_in_its_faded_band`). ❌ No warp fits it to a target that leaves that band (`no_warp_fits_a_heated_sine_to_a_target_that_leaves_its_faded_band`), so at a fixed heat time the claim fails for the band the sine had before heat. Measured: the share of inputs a warp can fit equals the share where the target is inside the faded band, at 21 heat times. |
@@ -1110,7 +1113,7 @@ a measurement. This is evidence and not a proof: the Lean proves, the notebooks 
 | A wave | 24 draws: largest gap to `amplitude × fade × sin` 1.64e-15 times the amplitude (0.250 with the fade of the other convention). Largest slope against the ceiling: 4.28875 against 4.28882 at time 0.01, 0.19180 against 0.19180 at time 5; never above it, at least 0.99998 of it at four times, peak at 0.997 of `1 / √(2 × time)`. Control: at frequency `1 / √time` the slope is 0.858 of the ceiling. |
 | A bounded curve | 5 curves, 7 times: largest slope over `bound / √(π × time)` is 1.000000 at most, over 35 cases. The step reaches 1.0000 at every time. The square wave: 1.0000 at times 0.01 and 0.03, 0.0037 at time 3. Control: the curve `input` with bound taken as 6 has slope 1.0000 against the bound 3.3851 at time 1 (holds), 0.6180 at time 30 and 0.3385 at time 100 (broken). |
 | A slope limit | Slope limit 3, 4 curves, 6 times: largest move over `slope_limit × √(4 × time / π)` 0.999992, largest heated slope over the slope limit 1.000000; the cone is at least 0.999992. Control: the root of the size of the input has no slope limit and moves 3.44 times what its coarse slope allows. |
-| The sandwich | 3 curves (bound 1, slope limits 3, 3 and 0.5), 40 times: largest slope over its bound 1.000000, largest error over its bound 0.999993. At 2914 data points the nearest distance is at most the vertical error and at least the vertical error over the stretch. Control: with slope 0 the lower bound is false at 2254 of 2816 points with an error. |
+| The toasted sandwich | 3 curves (bound 1, slope limits 3, 3 and 0.5), 40 times: largest slope over its bound 1.000000, largest error over its bound 0.999993. At 2914 data points the nearest distance is at most the vertical error and at least the vertical error over the stretch. Control: with slope 0 the lower bound is false at 2254 of 2816 points with an error. |
 | The product of the bounds | From the formula: the product of the bounds of Theorem 1 equals the ceiling between the two times (worst gap 3.3e-16) and is at most 0.99436 of it outside. Measured, largest slope times error over the ceiling: 0.6115 for a triangle wave (time 0.022), 0.6566 for a reflected zigzag (time 0.034), 0.6118 for a gentle triangle wave (time 0.823). |
 | The worst error of one wave | 8 cases with the tolerance at most half a wavelength: measured largest distance against `GET_WAVE_WORST_ERROR`, worst gap 4.8e-08. Best time, 4 cases: equal to the formula to the grid spacing; smallest value within 2.4e-08 of the amplitude times the sine of the turn; value at time 0 within 2.9e-08 of its formula. Half a wavelength or more, 6 cases: within 9.3e-09 of the amplitude times `1 + fade`. Control: for frequency 5 and tolerance 1 at time 0.01 the short-tolerance formula gives 1.0792 against the measured 1.7788. |
 | The average capped distance | Seeded zigzags, 3 pairs of bound and slope limit, 6 times: the largest movement is 0.999992 of the cost of Theorem 2, and the cost is never above the error bound of Theorem 1 (0.725 of it at time 0.306 for bound 1 and slope limit 3). Closed form against quadrature: 4.4e-16. This checks the code more than the theorem: an average with positive weights obeys the inequality term by term. |
@@ -1197,7 +1200,7 @@ wavelength or more of what the model has fitted, and close to worthless where it
 
 **One line per result.**
 
-- **Theorem 1.** After heat a bounded curve has slope at most `bound / √(π × time)`, a curve
+- **Theorem 1, the toasted sandwich.** After heat a bounded curve has slope at most `bound / √(π × time)`, a curve
   with a slope limit is moved by at most `slope_limit × √(4 × time / π)`, and the product of
   the two bounds is at most `2 × bound × slope_limit / π`.
 - **Theorem 2.** The exact cost is the average of `min(slope_limit × |shift|, 2 × bound)`,

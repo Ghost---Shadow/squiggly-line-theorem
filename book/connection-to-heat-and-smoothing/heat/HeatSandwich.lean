@@ -1,5 +1,5 @@
 /-
-The sandwich after heat, the best time, and noise on the input as heat.
+The toasted sandwich (the sandwich after heat), the best time, and noise on the input as heat.
 
 `book/connection-to-heat-and-smoothing/heat-equation/README.md` has the plain English of every proof here
 (statements 4 and 5 of the page). The heat itself, `APPLY_HEAT`, and the facts
@@ -59,7 +59,7 @@ Definitions:
 
 Theorems, by statement:
 
-* 4a: `sandwich_after_heat`.
+* 4a: `toasted_sandwich`, the sandwich after heat.
 * 4b: `slope_times_error_after_heat_is_at_most_two_bound_slope_limit_over_pi`,
   `slope_times_error_after_heat_is_the_ceiling_exactly_between_two_times`.
 * 4c: `heated_wave_is_within_the_two_part_bound`,
@@ -139,13 +139,13 @@ lemma error_after_heat_is_at_least_zero
 
 /-! ### 4a. The sandwich at time `time` -/
 
-/-- **The sandwich after heat.** Take a curve of slope at most `slope_limit`
+/-- **The toasted sandwich: the sandwich after heat.** Take a curve of slope at most `slope_limit`
 and bounded by `bound`, and a data point on it. After heat for `time > 0`:
 the heated curve has slope at most `GET_SLOPE_AFTER_HEAT`, its vertical error
 at the data point is at most `GET_ERROR_AFTER_HEAT`, and the distance from the
 data point to the heated curve is between the vertical error over
 `sqrt(1 + slope²)` and the vertical error. -/
-theorem sandwich_after_heat
+theorem toasted_sandwich
     (curve : RealFunction)
     (bound : ℝ≥0)
     (slope_limit : ℝ≥0)

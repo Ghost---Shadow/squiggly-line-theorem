@@ -3,7 +3,7 @@
 This page is written by `python scripts/find_theorem.py index --write`. Do not edit it by
 hand. `python scripts/find_theorem.py index --check` fails when it is out of date.
 
-It lists 1125 theorems and 341 definitions of the Lean library.
+It lists 1129 theorems and 342 definitions of the Lean library.
 
 ## How to look something up
 
@@ -205,6 +205,7 @@ its doc comment says first, and the file (under `book/`).
 - `GET_SINE_MODEL_SLOPE_LIMIT`: The steepest slope of the sine model: each term climbs at most ... `the-squiggly-line-theorem/a-model-that-learns/SineModel.lean`
 - `GET_SINUSOIDAL_SCORE`: The attention score at a pair of positions ... `connection-to-egg-cartons/the-egg-carton/EggCartonTransformer.lean`
 - `GET_SLOPE_AFTER_HEAT`: The slope limit after heat. `connection-to-heat-and-smoothing/heat/HeatSandwich.lean`
+- `GET_SMALLEST_MOVE_TO_LABEL`: The distance from an input to the nearest input where the model gives ... `the-squiggly-line-theorem/any-function/SqueezeRobustness.lean`
 - `GET_SPLIT_FIT`: The fit that gradient descent heads for when the residual is a signal ... `fundamentals-bias-and-variance/bias-variance/BenignOverfitting.lean`
 - `GET_SQUARE_BOX`: The points of the plane whose two entries are both within `box_size` ... `connection-to-gated-layers/gated-layers/SwiGLU.lean`
 - `GET_STEP_NETWORK`: A network whose first layer is `unit_count` step units on one input ... `connection-to-the-shape-of-a-network/squiggles-per-parameter/SquigglesPerParameter.lean`
@@ -911,11 +912,11 @@ write the name.
 - `heat_in_proportion_to_the_wavelength_squared_turns_every_sine_into_the_sine_of_one_smaller_amplitude`: Heat in proportion. (ch 53)
 - `squiggly_line_theorem_after_heat_in_proportion_to_the_wavelength_squared`: The squiggly line theorem, after heat in proportion. (ch 53)
 
-#### [HeatSandwich.lean](../../book/connection-to-heat-and-smoothing/heat/HeatSandwich.lean): The sandwich after heat, the best time, and noise on the input as heat.
+#### [HeatSandwich.lean](../../book/connection-to-heat-and-smoothing/heat/HeatSandwich.lean): The toasted sandwich (the sandwich after heat), the best time, and noise on the input as heat.
 
 - `slope_after_heat_is_at_least_zero`: The slope limit after heat is not negative.
 - `error_after_heat_is_at_least_zero`: The vertical error bound after heat is not negative.
-- `sandwich_after_heat`: The sandwich after heat. (ch 53)
+- `toasted_sandwich`: The toasted sandwich: the sandwich after heat. (ch 53)
 - `uncapped_slope_times_uncapped_error_is_free_of_time`: The two roots of time cancel.
 - `slope_times_error_after_heat_is_at_most_two_bound_slope_limit_over_pi`: The product of the two bounds is at most `2 * bound * slope_limit / π`, at every time. (ch 53)
 - `slope_after_heat_is_the_bound_form_exactly_from_the_first_time`: The slope bound is its second argument exactly from the time `bound² / (π * slope_limit²)` on.
@@ -1942,6 +1943,13 @@ write the name.
 #### [Instances.lean](../../book/the-squiggly-line-theorem/any-function/Instances.lean): What it takes to be an instance of the squiggly line theorem.
 
 - `a_model_that_meets_the_conditions_obeys_the_four_claims`: A model that meets the three conditions obeys the four claims. (ch 8, 9)
+
+#### [SqueezeRobustness.lean](../../book/the-squiggly-line-theorem/any-function/SqueezeRobustness.lean): Robustness of a squeezed model: the smallest change of the input that changes
+
+- `squeezing_divides_the_smallest_move_to_a_label_by_the_factor`: Squeezing divides the smallest move by the factor, exactly.
+- `smallest_move_to_a_label_is_between_the_gap_over_the_slope_and_the_reach`: The smallest move is between two bounds.
+- `smallest_move_to_a_label_of_a_squeezed_model_is_between_two_bounds_divided_by_the_factor`: For the squeezed model both bounds are divided by the factor.
+- `a_move_of_the_squeezed_reach_changes_the_answer_to_any_label_in_range`: A move of the squeezed reach changes the answer to any label in range.
 
 ### the-squiggly-line-theorem/nearness
 
