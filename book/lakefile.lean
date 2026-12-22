@@ -28,6 +28,7 @@ lean_lib SquigglyLine where
     .submodules `«connection-to-famous-problems»,
     .submodules `«connection-to-gated-layers»,
     .submodules `«connection-to-generalisation-and-robustness»,
+    .submodules `«connection-to-how-training-works»,
     .submodules `«connection-to-heat-and-smoothing»,
     .submodules `«connection-to-regularisation-losses-and-games»,
     .submodules `«connection-to-similarity-and-counting»,
