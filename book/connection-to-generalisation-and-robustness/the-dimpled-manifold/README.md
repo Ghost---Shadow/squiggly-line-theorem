@@ -226,7 +226,7 @@ and about the other columns of the [table of variants](../../the-squiggly-line-t
 | Benign overfitting | open | nothing is fitted to noisy labels here. |
 | Depth separation | n/a | the model has no layers. It is a profile plus the slope times the height. The question is asked of [folds](../../connection-to-the-wind-tunnel/folds/README.md#the-four-claims-on-this-page), a stack of ReLU layers. |
 | Skip and norm | n/a | no layers, so no skips and no normalisation. The question is asked of [folds](../../connection-to-the-wind-tunnel/folds/README.md#the-four-claims-on-this-page), a stack of ReLU layers. |
-| Weight decay | open | the loss leaves the slope across the sheet free ([What is not shown](#what-is-not-shown)). Whether a penalty on the weights picks a small slope is not studied here. |
+| Weight decay | proved | on real data weight decay is the only force on the slope across the sheet: each step multiplies it by `1 − learning_rate × decay`, and the adversarial step grows by the inverse factor (`weight_decay_lengthens_the_adversarial_step_by_the_inverse_factor`, on the page [The dimpled manifold: what training does to the slope off the data](../dimpled-manifold/README.md)). |
 | Flat minima | open | not studied here. The loss on real data is the same at every slope, but the page does not ask what a flat minimum says about the fit. |
 | Pruning | open | nothing is trained or pruned. |
 | Forgetting | open | there is one task, and nothing is trained. |
@@ -268,13 +268,19 @@ jupyter nbconvert --to notebook --execute --inplace book/connection-to-generalis
 ## What is not shown
 
 - **That training produces dimples.** The hypothesis says training first
-  pulls the boundary onto the sheet and then dimples it. Nothing here is
-  about what training does. The statement is only that the loss leaves the
-  slope across the sheet free. **open**
-- **Curved sheets.** The model has a flat sheet and one direction off it.
-  The real claim is about curved, high-dimensional sheets. **open**
-- **Why the slope ends up large.** The loss does not care about it, but
-  that does not say which slope training picks. **open**
+  pulls the boundary onto the sheet and then dimples it. The page
+  [The dimpled manifold: what training does to the slope off the data](../dimpled-manifold/README.md)
+  proves what training does to the slope across the sheet: plain training
+  on real data does not move it, weight decay shrinks it, and noise off the
+  sheet or an adversary charges it. That a boundary is first pulled onto
+  the sheet is still **open**.
+- **Curved sheets.** The model here has a flat sheet and one direction off
+  it. The same statements are **proved** for any sheet with a foot, a
+  height and a way to place an input, and a sphere is one, on that page.
+  Sheets with sharp bends are **argued** only.
+- **Why the slope ends up large.** With two layers the slope across grows
+  by exactly the factor by which the outer weight grows (**proved** on
+  that page). Why the outer weights grow is **open**.
 
 ## Check yourself
 

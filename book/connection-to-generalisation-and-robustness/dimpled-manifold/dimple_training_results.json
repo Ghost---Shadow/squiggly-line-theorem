@@ -1,0 +1,461 @@
+{
+ "seeds": {
+  "flat_sheet_data": 0,
+  "c4_gaussian_draws": 1,
+  "c7_circle": 2,
+  "c7_sphere": 3,
+  "network_start": 0,
+  "training_points": 10,
+  "new_real_points": 11,
+  "training_noise": 12
+ },
+ "device": "CPU",
+ "torch_version": "2.6.0+cu124",
+ "C1": {
+  "passed": true,
+  "detail": "largest difference 0; control off the sheet 100",
+  "largest_difference": 0.0,
+  "losses": [
+   0.10201047022662423,
+   0.10201047022662423,
+   0.10201047022662423,
+   0.10201047022662423
+  ],
+  "control_losses_at_height_0.1": [
+   0.10201047022662423,
+   0.11370881125735438,
+   1.118993880533926,
+   100.27184457329965
+  ]
+ },
+ "C2": {
+  "passed": true,
+  "detail": "largest gradient 0.0, largest move of K 0.0",
+  "largest_gradient": 0.0,
+  "largest_move": 0.0
+ },
+ "C3": {
+  "passed": true,
+  "detail": "relative gap of K 1.33e-15, of the adversarial step 1.44e-15",
+  "relative_gap_slope": 1.3322676295501878e-15,
+  "relative_gap_step": 1.4432899320127035e-15,
+  "slope_after": 1.3397967485796185,
+  "step_before": 0.09999999999999998,
+  "step_after": 0.7463818680409149
+ },
+ "C4": {
+  "passed": true,
+  "detail": "+/- noise: largest gap 8.88e-16; Gaussian draws: largest relative gap 0.92%",
+  "largest_gap_plus_minus": 8.881784197001252e-16,
+  "largest_relative_gap_gaussian": 0.009243426862816095,
+  "mean_squared_miss": 0.10201047022662423,
+  "rows": [
+   {
+    "noise": 0.05,
+    "slope": 0.0,
+    "measured": 0.10201047022662423,
+    "gaussian": 0.10174783210623191,
+    "formula": 0.10201047022662423
+   },
+   {
+    "noise": 0.05,
+    "slope": 1.0,
+    "measured": 0.10451047022662423,
+    "gaussian": 0.10494310028027048,
+    "formula": 0.10451047022662423
+   },
+   {
+    "noise": 0.05,
+    "slope": 2.0,
+    "measured": 0.11201047022662422,
+    "gaussian": 0.11110871446043695,
+    "formula": 0.11201047022662422
+   },
+   {
+    "noise": 0.05,
+    "slope": 4.0,
+    "measured": 0.14201047022662422,
+    "gaussian": 0.14238858698277218,
+    "formula": 0.14201047022662422
+   },
+   {
+    "noise": 0.05,
+    "slope": 6.0,
+    "measured": 0.19201047022662426,
+    "gaussian": 0.19243398900903597,
+    "formula": 0.19201047022662426
+   },
+   {
+    "noise": 0.05,
+    "slope": 8.0,
+    "measured": 0.26201047022662427,
+    "gaussian": 0.25991861604717187,
+    "formula": 0.26201047022662427
+   },
+   {
+    "noise": 0.05,
+    "slope": 10.0,
+    "measured": 0.35201047022662424,
+    "gaussian": 0.35526425326310956,
+    "formula": 0.3520104702266243
+   },
+   {
+    "noise": 0.1,
+    "slope": 0.0,
+    "measured": 0.10201047022662423,
+    "gaussian": 0.10188333884730759,
+    "formula": 0.10201047022662423
+   },
+   {
+    "noise": 0.1,
+    "slope": 1.0,
+    "measured": 0.11201047022662422,
+    "gaussian": 0.11171097352868833,
+    "formula": 0.11201047022662422
+   },
+   {
+    "noise": 0.1,
+    "slope": 2.0,
+    "measured": 0.14201047022662422,
+    "gaussian": 0.14202922084808128,
+    "formula": 0.14201047022662422
+   },
+   {
+    "noise": 0.1,
+    "slope": 4.0,
+    "measured": 0.26201047022662427,
+    "gaussian": 0.2601539320947378,
+    "formula": 0.26201047022662427
+   },
+   {
+    "noise": 0.1,
+    "slope": 6.0,
+    "measured": 0.4620104702266243,
+    "gaussian": 0.4597633593622044,
+    "formula": 0.46201047022662434
+   },
+   {
+    "noise": 0.1,
+    "slope": 8.0,
+    "measured": 0.7420104702266243,
+    "gaussian": 0.7428123793842657,
+    "formula": 0.7420104702266244
+   },
+   {
+    "noise": 0.1,
+    "slope": 10.0,
+    "measured": 1.1020104702266242,
+    "gaussian": 1.108613901263994,
+    "formula": 1.1020104702266245
+   },
+   {
+    "noise": 0.2,
+    "slope": 0.0,
+    "measured": 0.10201047022662423,
+    "gaussian": 0.10190028964916248,
+    "formula": 0.10201047022662423
+   },
+   {
+    "noise": 0.2,
+    "slope": 1.0,
+    "measured": 0.14201047022662422,
+    "gaussian": 0.14212262016852947,
+    "formula": 0.14201047022662422
+   },
+   {
+    "noise": 0.2,
+    "slope": 2.0,
+    "measured": 0.26201047022662427,
+    "gaussian": 0.2620170172853062,
+    "formula": 0.26201047022662427
+   },
+   {
+    "noise": 0.2,
+    "slope": 4.0,
+    "measured": 0.7420104702266243,
+    "gaussian": 0.7391694772489354,
+    "formula": 0.7420104702266244
+   },
+   {
+    "noise": 0.2,
+    "slope": 6.0,
+    "measured": 1.5420104702266246,
+    "gaussian": 1.5345917302415188,
+    "formula": 1.5420104702266246
+   },
+   {
+    "noise": 0.2,
+    "slope": 8.0,
+    "measured": 2.6620104702266243,
+    "gaussian": 2.6596094220857545,
+    "formula": 2.6620104702266247
+   },
+   {
+    "noise": 0.2,
+    "slope": 10.0,
+    "measured": 4.102010470226624,
+    "gaussian": 4.077291912844349,
+    "formula": 4.102010470226625
+   }
+  ]
+ },
+ "C5": {
+  "passed": true,
+  "detail": "largest gap over 16 cases 4.44e-16",
+  "largest_gap": 4.440892098500626e-16,
+  "cases": [
+   {
+    "miss": 0.7,
+    "slope": 3.0,
+    "budget": 0.0,
+    "grid_search": 0.7000000000000001,
+    "formula": 0.7
+   },
+   {
+    "miss": 0.7,
+    "slope": 3.0,
+    "budget": 0.05,
+    "grid_search": 0.8500000000000001,
+    "formula": 0.85
+   },
+   {
+    "miss": 0.7,
+    "slope": 3.0,
+    "budget": 0.3,
+    "grid_search": 1.6,
+    "formula": 1.5999999999999999
+   },
+   {
+    "miss": 0.7,
+    "slope": 3.0,
+    "budget": 1.0,
+    "grid_search": 3.7,
+    "formula": 3.7
+   },
+   {
+    "miss": 0.7,
+    "slope": -3.0,
+    "budget": 0.0,
+    "grid_search": 0.7000000000000001,
+    "formula": 0.7
+   },
+   {
+    "miss": 0.7,
+    "slope": -3.0,
+    "budget": 0.05,
+    "grid_search": 0.8500000000000001,
+    "formula": 0.85
+   },
+   {
+    "miss": 0.7,
+    "slope": -3.0,
+    "budget": 0.3,
+    "grid_search": 1.6,
+    "formula": 1.5999999999999999
+   },
+   {
+    "miss": 0.7,
+    "slope": -3.0,
+    "budget": 1.0,
+    "grid_search": 3.7,
+    "formula": 3.7
+   },
+   {
+    "miss": -0.7,
+    "slope": 3.0,
+    "budget": 0.0,
+    "grid_search": 0.7,
+    "formula": 0.7
+   },
+   {
+    "miss": -0.7,
+    "slope": 3.0,
+    "budget": 0.05,
+    "grid_search": 0.85,
+    "formula": 0.85
+   },
+   {
+    "miss": -0.7,
+    "slope": 3.0,
+    "budget": 0.3,
+    "grid_search": 1.5999999999999996,
+    "formula": 1.5999999999999999
+   },
+   {
+    "miss": -0.7,
+    "slope": 3.0,
+    "budget": 1.0,
+    "grid_search": 3.6999999999999997,
+    "formula": 3.7
+   },
+   {
+    "miss": -0.7,
+    "slope": -3.0,
+    "budget": 0.0,
+    "grid_search": 0.7,
+    "formula": 0.7
+   },
+   {
+    "miss": -0.7,
+    "slope": -3.0,
+    "budget": 0.05,
+    "grid_search": 0.85,
+    "formula": 0.85
+   },
+   {
+    "miss": -0.7,
+    "slope": -3.0,
+    "budget": 0.3,
+    "grid_search": 1.5999999999999996,
+    "formula": 1.5999999999999999
+   },
+   {
+    "miss": -0.7,
+    "slope": -3.0,
+    "budget": 1.0,
+    "grid_search": 3.6999999999999997,
+    "formula": 3.7
+   }
+  ]
+ },
+ "C6": {
+  "passed": true,
+  "detail": "inner_across moved by 0.0; largest gap between the two ratios 4.44e-16; outer weight grew 2.828 times",
+  "move_of_inner_across": 0.0,
+  "largest_ratio_gap": 4.440892098500626e-16,
+  "outer_growth": 2.8284271247461885,
+  "slope_across_start": 0.4,
+  "slope_across_end": 1.1313708498984754
+ },
+ "C7": {
+  "passed": true,
+  "detail": "largest gap 6.64e-14",
+  "circle": {
+   "loss_gap": 8.881784197001252e-16,
+   "label_gap": 6.150635556423367e-14,
+   "distance_gap": 9.71445146547012e-16
+  },
+  "sphere": {
+   "loss_gap": 1.9984014443252818e-15,
+   "label_gap": 6.639133687258436e-14,
+   "distance_gap": 8.881784197001252e-16
+  }
+ },
+ "C8": {
+  "passed": true,
+  "detail": "largest move off the sheet: SGD 0.0, Adam 0.0",
+  "sgd": {
+   "off_sheet": 0.0,
+   "sheet": 0.4121180268644507
+  },
+  "adam": {
+   "off_sheet": 0.0,
+   "sheet": 0.33104103769145743
+  },
+  "sgd_learning_rate": 0.01,
+  "steps": 5000
+ },
+ "C9": {
+  "passed": true,
+  "detail": "share left by the formula 0.6065, largest relative gap 1.04e-14",
+  "share_left": 0.6065154956247782,
+  "largest_relative_gap": 1.0436096431476471e-14
+ },
+ "ways_of_training": {
+  "start": {
+   "median_slope_across": 0.08149222789502601,
+   "median_slope_along": 0.04385184187156442,
+   "median_share_off_sheet": 0.7682361162665909,
+   "training_loss": 0.847739758852058,
+   "new_points_loss": 0.9329962763327933,
+   "median_smallest_step": 18.096536907742742,
+   "points_that_never_reach_the_change": 31,
+   "largest_gap_of_the_rise_at_the_found_step": 3.219646771412954e-15
+  },
+  "plain": {
+   "median_slope_across": 1.425061073228253,
+   "median_slope_along": 2.274037251219856,
+   "median_share_off_sheet": 0.2996868148668395,
+   "training_loss": 1.107903802609141e-05,
+   "new_points_loss": 2.223635099041277e-05,
+   "median_smallest_step": 0.4035574981675943,
+   "points_that_never_reach_the_change": 64,
+   "largest_gap_of_the_rise_at_the_found_step": 1.9095836023552692e-14
+  },
+  "weight decay": {
+   "median_slope_across": 0.9648493350733387,
+   "median_slope_along": 2.2176407330727237,
+   "median_share_off_sheet": 0.18356513565637073,
+   "training_loss": 3.684631383992435e-05,
+   "new_points_loss": 4.9878238983041905e-05,
+   "median_smallest_step": 0.5716366346038162,
+   "points_that_never_reach_the_change": 72,
+   "largest_gap_of_the_rise_at_the_found_step": 3.1086244689504383e-15
+  },
+  "noise off sheet": {
+   "median_slope_across": 0.018178010091870266,
+   "median_slope_along": 2.187921686772917,
+   "median_share_off_sheet": 8.827455111660564e-05,
+   "training_loss": 1.5765507400457353e-05,
+   "new_points_loss": 2.075339594542255e-05,
+   "median_smallest_step": 20.58670506102459,
+   "points_that_never_reach_the_change": 157,
+   "largest_gap_of_the_rise_at_the_found_step": 1.199040866595169e-14
+  },
+  "adversarial off sheet": {
+   "median_slope_across": 0.03506142130487559,
+   "median_slope_along": 2.3206353523675496,
+   "median_share_off_sheet": 0.0002605912028558674,
+   "training_loss": 8.147067764737744e-05,
+   "new_points_loss": 9.300767751516764e-05,
+   "median_smallest_step": null,
+   "points_that_never_reach_the_change": 930,
+   "largest_gap_of_the_rise_at_the_found_step": 1.6209256159527285e-14
+  }
+ },
+ "P1": {
+  "held": true,
+  "detail": "median slope across 0.0815 at the start, 1.4251 after plain training, 17.487 times; needed more than 1.5",
+  "start": 0.08149222789502601,
+  "plain": 1.425061073228253,
+  "ratio": 17.48707956621264,
+  "threshold": 1.5
+ },
+ "P2": {
+  "held": false,
+  "detail": "70.0% of the points within a factor 2 (needed at least 80%); median of step / guess 1.034; 64 points never reach the change",
+  "share_within_factor_2": 0.7,
+  "threshold": 0.8,
+  "median_step_over_guess": 1.0335229634122707
+ },
+ "P3": {
+  "held": false,
+  "detail": "median share off the sheet 0.2997; needed above 0.5",
+  "median_share_off_sheet": 0.2996868148668395,
+  "threshold": 0.5,
+  "median_share_at_start": 0.7682361162665909
+ },
+ "P4": {
+  "held": true,
+  "detail": "median slope across 0.9648 with weight decay, 0.677 times the plain one; needed under 0.7",
+  "ratio": 0.6770582350464626,
+  "threshold": 0.7
+ },
+ "P5": {
+  "held": true,
+  "detail": "slope across 0.013 times the plain one (needed under 0.25); loss on new points 2.08e-05 (needed under 0.00104; plain 2.22e-05)",
+  "ratio": 0.012755951610334024,
+  "threshold_ratio": 0.25,
+  "slope_part_held": true,
+  "new_points_loss": 2.075339594542255e-05,
+  "loss_limit": 0.0010444727019808255,
+  "loss_part_held": true
+ },
+ "P6": {
+  "held": true,
+  "detail": "median slope across 0.0351, 0.025 times the plain one; needed under 0.5",
+  "ratio": 0.02460345171414263,
+  "threshold": 0.5
+ },
+ "run_seconds": 38.1
+}
