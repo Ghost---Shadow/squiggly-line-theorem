@@ -1,0 +1,717 @@
+{
+  "device": "CPU",
+  "numpy_version": "2.4.2",
+  "torch_version": "2.6.0+cu124",
+  "scipy_version": "1.17.1",
+  "python_version": "3.11.11",
+  "seeds": {
+    "C1 to C4 draws": 0,
+    "least squares data": 0,
+    "least squares start": 1,
+    "network start": 0,
+    "teacher": 1,
+    "training inputs and noise": 2,
+    "new inputs and noise": 3,
+    "batch order": 4,
+    "layer scales of P2": 5,
+    "Lanczos start": 6
+  },
+  "controls": {
+    "C1 with -c": {
+      "check_fails": true,
+      "detail": "9977 draws change by more than 1e-3; largest change 25.6",
+      "draws_changed": 9977,
+      "largest_change": 25.55349304691434
+    },
+    "C2 wrong formula": {
+      "check_fails": true,
+      "detail": "largest relative gap 98.9",
+      "largest_gap": 98.88467644075936
+    },
+    "C3 scale 1": {
+      "check_fails": true,
+      "detail": "strength 2.89 against the bound 10",
+      "strength": 2.89
+    },
+    "C4 floor of 3": {
+      "check_fails": true,
+      "detail": "1089 of the C1 draws are under it (10000 at the balanced scale)",
+      "draws_under_it": 1089,
+      "draws_under_it_at_balanced_scale": 10000
+    },
+    "C5 strength x shift^2": {
+      "check_fails": true,
+      "detail": "largest relative gap 0.5",
+      "largest_gap": 0.5000000000008757
+    },
+    "C6 fixed shift judged as unchanged": {
+      "check_fails": true,
+      "detail": "the smallest relative change over the four c is 0.75",
+      "smallest_change": 0.7499999999997815
+    },
+    "C7d old model with lr itself, c = 2": {
+      "check_fails": true,
+      "detail": "largest relative gap 1",
+      "largest_gap": 1.0
+    }
+  },
+  "C1": {
+    "passed": true,
+    "detail": "largest relative gap 4.19e-16; largest absolute gap at the 5049 zero outputs 0.00e+00",
+    "draws": 10000,
+    "largest_relative_gap": 4.189881151454336e-16,
+    "zero_outputs": 5049,
+    "largest_absolute_gap_at_zero": 0.0
+  },
+  "C2": {
+    "passed": true,
+    "detail": "strength: largest relative gap 8.52e-16; product: 3.00e-16",
+    "largest_strength_gap": 8.516084406308327e-16,
+    "largest_product_gap": 3.001101827678123e-16
+  },
+  "C3": {
+    "passed": true,
+    "detail": "every strength is above its bound and every product is kept",
+    "rows": [
+      {
+        "bound": 10.0,
+        "scale": 4.145780987944249,
+        "strength": 11.13090909090909,
+        "product_gap": 1.850371707708594e-16
+      },
+      {
+        "bound": 1000.0,
+        "scale": 39.548230048890936,
+        "strength": 1001.0014385614387,
+        "product_gap": 0.0
+      },
+      {
+        "bound": 1000000.0,
+        "scale": 1250.0006249998437,
+        "strength": 1000001.00000144,
+        "product_gap": 0.0
+      }
+    ]
+  },
+  "C4": {
+    "passed": true,
+    "detail": "smallest strength minus floor 2.97e-08; balanced scale: largest relative gap 6.52e-16",
+    "smallest_strength_minus_floor": 2.9686620939273212e-08,
+    "balanced_largest_gap": 6.524843509798874e-16
+  },
+  "C5": {
+    "passed": true,
+    "detail": "largest relative gap over 8 directions and 3 shifts 1.75e-12",
+    "largest_gap": 1.7514377104696298e-12,
+    "strengths": [
+      19.18419802922691,
+      21.29977453830101,
+      27.460622221527437,
+      32.37554313283723,
+      36.534825124762854,
+      55.34903094087278,
+      60.88757627090763,
+      81.28049888318665
+    ],
+    "loss_at_best": 14.944008206542048,
+    "shifts": [
+      0.01,
+      0.1,
+      1.0
+    ],
+    "costs": [
+      [
+        0.0009592099014614774,
+        0.09592099014613709,
+        9.59209901461345
+      ],
+      [
+        0.0010649887269131852,
+        0.10649887269150682,
+        10.649887269150508
+      ],
+      [
+        0.0013730311110773386,
+        0.1373031111076397,
+        13.7303111107637
+      ],
+      [
+        0.0016187771566436027,
+        0.16187771566418796,
+        16.187771566418622
+      ],
+      [
+        0.0018267412562380514,
+        0.1826741256238158,
+        18.267412562381427
+      ],
+      [
+        0.0027674515470472727,
+        0.27674515470436667,
+        27.674515470436393
+      ],
+      [
+        0.003044378813548576,
+        0.30443788135453964,
+        30.443788135453833
+      ],
+      [
+        0.004064024944160138,
+        0.4064024944159357,
+        40.64024944159334
+      ]
+    ]
+  },
+  "C6": {
+    "passed": true,
+    "detail": "largest relative gap 7.96e-11",
+    "largest_gap": 7.955091196605554e-11,
+    "old_relative_cost": 0.00030461117111713065,
+    "old_fixed_cost": 0.004064024944160138,
+    "rows": [
+      {
+        "scale": 0.1,
+        "strength_gap": 9.935987915014619e-16,
+        "relative_cost": 0.00030461117111713065,
+        "relative_cost_gap": 0.0,
+        "fixed_cost": 0.4064024944159339,
+        "fixed_cost_gap": 1.965552567204726e-13,
+        "fixed_cost_gap_to_unchanged": 98.99999999998033
+      },
+      {
+        "scale": 0.5,
+        "strength_gap": 0.0,
+        "relative_cost": 0.00030461117111713065,
+        "relative_cost_gap": 0.0,
+        "fixed_cost": 0.016256099776640554,
+        "fixed_cost_gap": 0.0,
+        "fixed_cost_gap_to_unchanged": 3.0
+      },
+      {
+        "scale": 2.0,
+        "strength_gap": 0.0,
+        "relative_cost": 0.00030461117111713065,
+        "relative_cost_gap": 0.0,
+        "fixed_cost": 0.0010160062360409228,
+        "fixed_cost_gap": 8.741859923634638e-13,
+        "fixed_cost_gap_to_unchanged": 0.7499999999997815
+      },
+      {
+        "scale": 10.0,
+        "strength_gap": 1.0127555450241144e-15,
+        "relative_cost": 0.00030461117111713065,
+        "relative_cost_gap": 0.0,
+        "fixed_cost": 4.064024944483435e-05,
+        "fixed_cost_gap": 7.955091196605554e-11,
+        "fixed_cost_gap_to_unchanged": 0.9899999999992045
+      }
+    ]
+  },
+  "C7a": {
+    "passed": true,
+    "detail": "largest relative gap 1.09e-16",
+    "largest_gap": 1.0870159247183773e-16
+  },
+  "C7b": {
+    "passed": true,
+    "detail": "largest relative gap 1.35e-16",
+    "largest_gap": 1.3528202042783995e-16
+  },
+  "C7c": {
+    "passed": true,
+    "detail": "largest relative gap 3.34e-14",
+    "largest_gap": 3.337753169168461e-14
+  },
+  "C7d": {
+    "passed": true,
+    "detail": "largest relative gap 2.38e-16",
+    "largest_gap": 2.3773498895427026e-16
+  },
+  "C7 rows": [
+    {
+      "scale": 0.1,
+      "output_gap": 5.782378637563843e-17,
+      "loss_gap": 0.0,
+      "distance": 0.20516825168525532,
+      "distance_gap": 1.3528202042783995e-16,
+      "sharpness": 8128.049888318658,
+      "invariant_sharpest": 17.303817754386188,
+      "invariant_gap": 2.9938771626636826e-14,
+      "learning_rate": 0.00012303074092066832,
+      "step_loss_gap": 2.0872851094171665e-16,
+      "plain_loss_gap": 0.8580198609988247
+    },
+    {
+      "scale": 0.5,
+      "output_gap": 0.0,
+      "loss_gap": 0.0,
+      "distance": 1.0258412584262764,
+      "distance_gap": 0.0,
+      "sharpness": 325.1219955327466,
+      "invariant_sharpest": 17.30381775438644,
+      "invariant_gap": 0.0,
+      "learning_rate": 0.0030757685230167055,
+      "step_loss_gap": 0.0,
+      "plain_loss_gap": 0.6893704321310097
+    },
+    {
+      "scale": 2.0,
+      "output_gap": 0.0,
+      "loss_gap": 0.0,
+      "distance": 4.1033650337051055,
+      "distance_gap": 0.0,
+      "sharpness": 20.320124720796663,
+      "invariant_sharpest": 17.30381775438644,
+      "invariant_gap": 0.0,
+      "learning_rate": 0.04921229636826729,
+      "step_loss_gap": 0.0,
+      "plain_loss_gap": 1.0
+    },
+    {
+      "scale": 10.0,
+      "output_gap": 1.0870159247183773e-16,
+      "loss_gap": 0.0,
+      "distance": 20.51682516852553,
+      "distance_gap": 0.0,
+      "sharpness": 0.8128049888318659,
+      "invariant_sharpest": 17.30381775438638,
+      "invariant_gap": 3.337753169168461e-14,
+      "learning_rate": 1.2303074092066832,
+      "step_loss_gap": 2.3773498895427026e-16,
+      "plain_loss_gap": 1.0
+    }
+  ],
+  "C7 old distance": 2.0516825168525528,
+  "training step against autograd": {
+    "passed": true,
+    "detail": "largest difference of a weight 2.78e-16",
+    "largest_difference": 2.7755575615628914e-16
+  },
+  "parameter_count": 4929,
+  "solver against the exact Hessian": {
+    "passed": true,
+    "detail": "largest relative gap 2.32e-15",
+    "largest_gap": 2.316753871795517e-15,
+    "rows": [
+      {
+        "scale": 1.0,
+        "relative": false,
+        "exact": 39.918199045232015,
+        "lanczos": 39.91819904523201,
+        "gap": 1.7799969757026657e-16
+      },
+      {
+        "scale": 1.0,
+        "relative": true,
+        "exact": 1.4744276761443142,
+        "lanczos": 1.4744276761443122,
+        "gap": 1.3553743439971089e-15
+      },
+      {
+        "scale": 0.1,
+        "relative": false,
+        "exact": 785.1457272567819,
+        "lanczos": 785.1457272567837,
+        "gap": 2.316753871795517e-15
+      },
+      {
+        "scale": 0.1,
+        "relative": true,
+        "exact": 1.4744276761443138,
+        "lanczos": 1.4744276761443125,
+        "gap": 9.03582895998073e-16
+      },
+      {
+        "scale": 10.0,
+        "relative": false,
+        "exact": 2220.389019534303,
+        "lanczos": 2220.389019534307,
+        "gap": 1.8432473417818343e-15
+      },
+      {
+        "scale": 10.0,
+        "relative": true,
+        "exact": 1.4744276761443142,
+        "lanczos": 1.474427676144313,
+        "gap": 9.035828959980726e-16
+      }
+    ]
+  },
+  "P1": {
+    "parts": {
+      "a": {
+        "held": true,
+        "detail": "largest change of the outputs on new inputs 5.62e-16 times their largest size (bar: under 1e-9)",
+        "largest_output_change": 5.617724669335958e-16
+      },
+      "b": {
+        "held": true,
+        "detail": "sharpness over the trained one: 19.67 at c = 0.1, 55.62 at c = 10 (bar: at least 10)",
+        "ratio_at_0.1": 19.66886648285714,
+        "ratio_at_10": 55.62347682615504
+      },
+      "c": {
+        "held": true,
+        "detail": "relative gap of the five relative sharpnesses 1.51e-15 (bar: 1e-6)",
+        "relative_spread": 1.505971493330123e-15
+      }
+    },
+    "held": true,
+    "rows": [
+      {
+        "scale": 0.1,
+        "output_change": 3.3706348016015746e-16,
+        "sharpness": 785.1457272567837,
+        "residual": 5.026332366484912e-13,
+        "iterations": 20,
+        "relative_sharpness": 1.4744276761443125,
+        "relative_residual": 1.4231181909049679e-15,
+        "relative_iterations": 15
+      },
+      {
+        "scale": 0.3,
+        "output_change": 4.494179735468767e-16,
+        "sharpness": 96.86737107443945,
+        "residual": 8.994157633626863e-14,
+        "iterations": 20,
+        "relative_sharpness": 1.4744276761443145,
+        "relative_residual": 1.5581051404269596e-15,
+        "relative_iterations": 15
+      },
+      {
+        "scale": 1.0,
+        "output_change": 0.0,
+        "sharpness": 39.91819904523201,
+        "residual": 3.026405539662934e-15,
+        "iterations": 15,
+        "relative_sharpness": 1.4744276761443122,
+        "relative_residual": 1.4885380219222963e-15,
+        "relative_iterations": 15
+      },
+      {
+        "scale": 3.0,
+        "output_change": 4.494179735468767e-16,
+        "sharpness": 210.40005855679325,
+        "residual": 2.097027672955276e-15,
+        "iterations": 15,
+        "relative_sharpness": 1.4744276761443131,
+        "relative_residual": 1.3207028393887683e-15,
+        "relative_iterations": 15
+      },
+      {
+        "scale": 10.0,
+        "output_change": 5.617724669335958e-16,
+        "sharpness": 2220.389019534307,
+        "residual": 2.4215555293559356e-15,
+        "iterations": 15,
+        "relative_sharpness": 1.474427676144313,
+        "relative_residual": 1.3753636688668061e-15,
+        "relative_iterations": 15
+      }
+    ],
+    "train_loss": 0.0006307283510041371,
+    "new_loss": 0.21446737617273715,
+    "gap": 0.213836647821733
+  },
+  "networks": [
+    {
+      "learning_rate": 0.02,
+      "batch_size": 16,
+      "steps": 5000,
+      "train_loss": 0.026580098152048048,
+      "kept": true,
+      "layer_scale": 4.073857629496691,
+      "new_loss": 0.15851839910994497,
+      "output_change_after_scaling": 3.7460301173969523e-16,
+      "gap": 0.13193830095789694,
+      "sharpness": 40.23471112967801,
+      "sharpness_residual": 7.655297415352046e-16,
+      "relative_sharpness": 1.2827059361401048,
+      "relative_sharpness_residual": 3.075208031386133e-11,
+      "sharpness_after_scaling": 404.8929411519772,
+      "sharpness_after_scaling_residual": 7.8623572251374e-16,
+      "relative_sharpness_after_scaling": 1.2827059361401043,
+      "relative_sharpness_after_scaling_residual": 3.075210328451213e-11
+    },
+    {
+      "learning_rate": 0.05,
+      "batch_size": 16,
+      "steps": 2500,
+      "train_loss": 0.027331167620565335,
+      "kept": true,
+      "layer_scale": 4.129348903019313,
+      "new_loss": 0.1682389034866215,
+      "output_change_after_scaling": 3.061856087665622e-16,
+      "gap": 0.14090773586605615,
+      "sharpness": 29.85821168226489,
+      "sharpness_residual": 1.2699243718206672e-15,
+      "relative_sharpness": 0.8521218290213656,
+      "relative_sharpness_residual": 8.376548939186828e-16,
+      "sharpness_after_scaling": 292.805531479877,
+      "sharpness_after_scaling_residual": 8.52687529055926e-16,
+      "relative_sharpness_after_scaling": 0.8521218290213661,
+      "relative_sharpness_after_scaling_residual": 1.0181668285704246e-15
+    },
+    {
+      "learning_rate": 0.1,
+      "batch_size": 16,
+      "steps": 2000,
+      "train_loss": 0.026394407472147174,
+      "kept": true,
+      "layer_scale": 1.0731270004412305,
+      "new_loss": 0.16631383210529474,
+      "output_change_after_scaling": 2.0714209859766111e-16,
+      "gap": 0.13991942463314758,
+      "sharpness": 16.523539558722803,
+      "sharpness_residual": 2.2931352264635075e-15,
+      "relative_sharpness": 0.4540099356227414,
+      "relative_sharpness_residual": 1.834405568956878e-15,
+      "sharpness_after_scaling": 17.554121498626436,
+      "sharpness_after_scaling_residual": 2.1063949505561424e-15,
+      "relative_sharpness_after_scaling": 0.4540099356227413,
+      "relative_sharpness_after_scaling_residual": 1.7643107074334751e-15
+    },
+    {
+      "learning_rate": 0.2,
+      "batch_size": 16,
+      "steps": 1500,
+      "train_loss": 0.018036962318582258,
+      "kept": true,
+      "layer_scale": 0.3729089099923998,
+      "new_loss": 0.17479882234743055,
+      "output_change_after_scaling": 1.939042315008349e-16,
+      "gap": 0.1567618600288483,
+      "sharpness": 8.344892363462957,
+      "sharpness_residual": 2.1279949668424864e-15,
+      "relative_sharpness": 0.2641786461036042,
+      "relative_sharpness_residual": 1.0544693246555498e-14,
+      "sharpness_after_scaling": 12.5718327689869,
+      "sharpness_after_scaling_residual": 2.5632929656515685e-11,
+      "relative_sharpness_after_scaling": 0.26417864610360414,
+      "relative_sharpness_after_scaling_residual": 1.0560595457406812e-14
+    },
+    {
+      "learning_rate": 0.02,
+      "batch_size": 64,
+      "steps": 4500,
+      "train_loss": 0.028757138072084375,
+      "kept": true,
+      "layer_scale": 0.12819214212169577,
+      "new_loss": 0.16015703353884728,
+      "output_change_after_scaling": 2.5967657416248697e-16,
+      "gap": 0.1313998954667629,
+      "sharpness": 42.57604304561832,
+      "sharpness_residual": 3.2583567158572976e-11,
+      "relative_sharpness": 1.3866961213640439,
+      "relative_sharpness_residual": 1.3608612841109244e-11,
+      "sharpness_after_scaling": 275.1847266437391,
+      "sharpness_after_scaling_residual": 4.033140097318069e-13,
+      "relative_sharpness_after_scaling": 1.3866961213640436,
+      "relative_sharpness_after_scaling_residual": 1.3608620993328755e-11
+    },
+    {
+      "learning_rate": 0.05,
+      "batch_size": 64,
+      "steps": 2000,
+      "train_loss": 0.028548718827742355,
+      "kept": true,
+      "layer_scale": 0.5844370791008395,
+      "new_loss": 0.16045766166782294,
+      "output_change_after_scaling": 3.144311966472254e-16,
+      "gap": 0.1319089428400806,
+      "sharpness": 37.834647347703644,
+      "sharpness_residual": 8.206144816983027e-11,
+      "relative_sharpness": 1.2018249228546196,
+      "relative_sharpness_residual": 3.4024039886764876e-11,
+      "sharpness_after_scaling": 30.451485967508212,
+      "sharpness_after_scaling_residual": 2.9038579474017644e-14,
+      "relative_sharpness_after_scaling": 1.2018249228546187,
+      "relative_sharpness_after_scaling_residual": 3.4024035837102565e-11
+    },
+    {
+      "learning_rate": 0.1,
+      "batch_size": 64,
+      "steps": 1500,
+      "train_loss": 0.028655136697353204,
+      "kept": true,
+      "layer_scale": 0.6560643071707601,
+      "new_loss": 0.17070512578284103,
+      "output_change_after_scaling": 1.994541372873304e-16,
+      "gap": 0.14204998908548783,
+      "sharpness": 20.66567746952027,
+      "sharpness_residual": 2.4222962261453004e-15,
+      "relative_sharpness": 0.5520557769150457,
+      "relative_sharpness_residual": 2.0355734471206114e-15,
+      "sharpness_after_scaling": 18.26182331017747,
+      "sharpness_after_scaling_residual": 4.485326794662363e-14,
+      "relative_sharpness_after_scaling": 0.5520557769150458,
+      "relative_sharpness_after_scaling_residual": 2.0122290638707962e-15
+    },
+    {
+      "learning_rate": 0.2,
+      "batch_size": 64,
+      "steps": 1000,
+      "train_loss": 0.022727314323596988,
+      "kept": true,
+      "layer_scale": 0.12318288969547642,
+      "new_loss": 0.16618623080416564,
+      "output_change_after_scaling": 2.0564068203987905e-16,
+      "gap": 0.14345891648056866,
+      "sharpness": 10.125980295105464,
+      "sharpness_residual": 1.1749877542313775e-14,
+      "relative_sharpness": 0.29486685890710834,
+      "relative_sharpness_residual": 4.3540440808962526e-14,
+      "sharpness_after_scaling": 107.07766891868545,
+      "sharpness_after_scaling_residual": 1.4418538210060476e-12,
+      "relative_sharpness_after_scaling": 0.2948668589071082,
+      "relative_sharpness_after_scaling_residual": 4.359249469317028e-14
+    },
+    {
+      "learning_rate": 0.02,
+      "batch_size": 512,
+      "steps": 4500,
+      "train_loss": 0.027513517688682092,
+      "kept": true,
+      "layer_scale": 0.12517437206742985,
+      "new_loss": 0.16221107302098425,
+      "output_change_after_scaling": 3.097998682874475e-16,
+      "gap": 0.13469755533230215,
+      "sharpness": 44.382823857326535,
+      "sharpness_residual": 3.120023488803959e-11,
+      "relative_sharpness": 1.4787906214459081,
+      "relative_sharpness_residual": 7.789894425309161e-12,
+      "sharpness_after_scaling": 297.5465823231116,
+      "sharpness_after_scaling_residual": 8.826056416999169e-13,
+      "relative_sharpness_after_scaling": 1.4787906214459081,
+      "relative_sharpness_after_scaling_residual": 7.789907760459206e-12
+    },
+    {
+      "learning_rate": 0.05,
+      "batch_size": 512,
+      "steps": 2500,
+      "train_loss": 0.028900608509870935,
+      "kept": true,
+      "layer_scale": 9.962130582791051,
+      "new_loss": 0.17326335920632385,
+      "output_change_after_scaling": 3.223907902156457e-16,
+      "gap": 0.1443627506964529,
+      "sharpness": 39.74129129131738,
+      "sharpness_residual": 6.745393425179067e-16,
+      "relative_sharpness": 1.2817523664571568,
+      "relative_sharpness_residual": 1.1568652544701658e-15,
+      "sharpness_after_scaling": 2339.5472821208978,
+      "sharpness_after_scaling_residual": 1.378592814651774e-15,
+      "relative_sharpness_after_scaling": 1.2817523664571573,
+      "relative_sharpness_after_scaling_residual": 1.2916254135125066e-15
+    },
+    {
+      "learning_rate": 0.1,
+      "batch_size": 512,
+      "steps": 2500,
+      "train_loss": 0.025029561449728205,
+      "kept": true,
+      "layer_scale": 2.01715013287067,
+      "new_loss": 0.18804385809707025,
+      "output_change_after_scaling": 2.444252282686945e-16,
+      "gap": 0.16301429664734204,
+      "sharpness": 20.150311509609345,
+      "sharpness_residual": 6.4720819088533675e-15,
+      "relative_sharpness": 0.5787435302787026,
+      "relative_sharpness_residual": 3.136187712899714e-14,
+      "sharpness_after_scaling": 46.489305584755606,
+      "sharpness_after_scaling_residual": 2.210668426436279e-15,
+      "relative_sharpness_after_scaling": 0.5787435302787024,
+      "relative_sharpness_after_scaling_residual": 3.139643455122081e-14
+    },
+    {
+      "learning_rate": 0.2,
+      "batch_size": 512,
+      "steps": 1500,
+      "train_loss": 0.02516623567978195,
+      "kept": true,
+      "layer_scale": 0.29445599672300743,
+      "new_loss": 0.18968934236888998,
+      "output_change_after_scaling": 1.7960659779876006e-16,
+      "gap": 0.16452310668910802,
+      "sharpness": 9.894009171798311,
+      "sharpness_residual": 1.7936427588707088e-13,
+      "relative_sharpness": 0.3689418182318642,
+      "relative_sharpness_residual": 5.398725690896683e-15,
+      "sharpness_after_scaling": 24.299709236715426,
+      "sharpness_after_scaling_residual": 6.765423380101292e-14,
+      "relative_sharpness_after_scaling": 0.3689418182318642,
+      "relative_sharpness_after_scaling_residual": 5.4153896354207775e-15
+    }
+  ],
+  "P2": {
+    "parts": {
+      "a": {
+        "held": false,
+        "detail": "Spearman of sharpness with gap -0.7273 (bar: at least 0.3)",
+        "spearman": -0.7272727272727274
+      },
+      "b": {
+        "held": false,
+        "detail": "after scaling -0.3007, lower by -0.4266 (bar: at least 0.2)",
+        "spearman_after": -0.30069930069930073,
+        "drop": -0.4265734265734267
+      },
+      "c": {
+        "held": false,
+        "detail": "Spearman of relative sharpness with gap -0.6713 (bar: at least 0.3); after scaling it differs by 0.00e+00 (bar: 1e-6)",
+        "spearman": -0.6713286713286714,
+        "difference_after_scaling": 0.0
+      }
+    },
+    "kept": 12,
+    "left_out": 0,
+    "testable": true,
+    "spearman_sharpness": -0.7272727272727274,
+    "spearman_sharpness_after_scaling": -0.30069930069930073,
+    "spearman_relative": -0.6713286713286714,
+    "spearman_relative_after_scaling": -0.6713286713286714,
+    "held": false
+  },
+  "P3": {
+    "parts": {
+      "edge": {
+        "held": true,
+        "detail": "largest sharpness over 2/lr in the full-batch networks 1.0075 (bar: at most 1.05)",
+        "largest_sharpness_over_edge": 1.0075155754804672
+      },
+      "correlation": {
+        "held": true,
+        "detail": "Spearman of learning rate with sharpness over the 12 kept -0.9716 (bar: at most -0.5)",
+        "spearman": -0.9716254134469436
+      }
+    },
+    "full_batch": [
+      {
+        "learning_rate": 0.02,
+        "kept": true,
+        "sharpness": 44.382823857326535,
+        "sharpness_over_edge": 0.44382823857326537
+      },
+      {
+        "learning_rate": 0.05,
+        "kept": true,
+        "sharpness": 39.74129129131738,
+        "sharpness_over_edge": 0.9935322822829346
+      },
+      {
+        "learning_rate": 0.1,
+        "kept": true,
+        "sharpness": 20.150311509609345,
+        "sharpness_over_edge": 1.0075155754804672
+      },
+      {
+        "learning_rate": 0.2,
+        "kept": true,
+        "sharpness": 9.894009171798311,
+        "sharpness_over_edge": 0.9894009171798311
+      }
+    ],
+    "held": true
+  },
+  "run_time_seconds": 75.21937417984009
+}
