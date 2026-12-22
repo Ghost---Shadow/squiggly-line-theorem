@@ -153,6 +153,18 @@ to zero, because that is what a mean is. So the products vanish and the two squa
 
 ![One input with two labels. The model's output is at their mean. The two misses are vertical bars of equal length, half the gap each, and the two samples pull with equal force in opposite directions.](two-labels-mean-and-spread.png)
 
+![Left: summed squared loss against the number of weights of a fit, from 1 to 12, falling from 11.3 to a green floor at 1.71 and staying on it; open circles for the loss against the mean labels plus the spread lie on the same points. Right: 200 random models, loss on the raw labels against loss against the mean labels plus the spread, all on the line y equals x and to the right of the floor.](two-labels-theorem-1-split.png)
+
+*Graph of Theorem 1, **measured** by the section "Graphs for the theorems" of
+`contradicting_labels.ipynb`: 12 inputs on `sin(3x)`, four of them with a second label
+moved up by 0.5 to 1.5, so 16 points. Left: least-squares fits with 1 to 12 weights. The
+orange dots are the loss on the 16 raw labels, and the open circles are the loss against
+the 12 mean labels plus the spread, computed separately; they agree to 1.4e-14. Look at the
+green line, the spread, 1.706: the loss comes down to it and stops. The fit with 12 weights
+can give any value at each of the 12 inputs, it gives the mean label at every repeated
+input, and its loss is the spread. Right: the same two numbers for 200 random models that
+were not fitted. Every dot is on the line, and none is left of the floor.*
+
 Four things follow, each **proved**:
 
 - **A floor.** No model has a loss below the spread
@@ -231,6 +243,17 @@ probability three quarters".
 the ratio of the model's probability to the share, once for yes and once for no, each
 weighted by its count. The two right-hand sides add up to zero, because the model's two
 probabilities add up to one just as the two shares do.
+
+![Left: cross-entropy against the probability given to yes, for one yes and one no, three yes and one no, nine yes and one no: three bowls with their lowest points at 0.5, 0.75 and 0.9, and a grey curve for a clean label that falls all the way to probability 1. Right: the probability of a model with one score against the step of gradient descent on a log axis: the three contradicted cases level off at 0.5, 0.75 and 0.9, and the clean label keeps rising towards 1.](two-labels-theorem-2-share.png)
+
+*Graph of Theorem 2, drawn by the same section. Left: the curves are from the formula and
+the dots are the lowest points found by a search over 100,001 probabilities: 0.5000, 0.7500
+and 0.9000, the shares (dashed lines). The grey curve is a label that is never
+contradicted: it has no lowest point inside the picture. Right, **measured**: one score
+trained by gradient descent on each of those cross-entropies. Look at where each curve
+levels off: at its share, 0.7500 and 0.9000 after 2,000 steps (the run with one yes and one
+no starts at its share, so it shows nothing). The clean label is at 0.9990 after 2,000
+steps and still rising.*
 
 With one yes and one no the floor is `2 log 2` = 1.386, whatever the model
 (`one_yes_and_one_no_cost_at_least_two_log_two`, **proved**).
@@ -387,6 +410,19 @@ So two contradicting labels prove that at least one of them is wrong. They do no
 - **Something from outside can.** If one of the two labels is known to be nearly right, the
   other was wrong (`label_that_does_not_come_back_was_wrong`, **proved** on the same page).
 
+![Left: at one input with ten labels, the vertical miss of the label yes and of the label no against the share of yes: two straight lines that cross at a share of one half, with measured markers on them. Right: loss after swapping the two labels at one input against loss before, for 200 random models and 12 fits, all on the line y equals x.](two-labels-count-and-swap.png)
+
+*Graph of the two proved statements above, **measured** by the section "Graphs for the
+theorems" of `contradicting_labels.ipynb`. Left: one input holds ten labels, `k` of them 1
+and the rest 0, next to eight clean inputs, and a fit that can reach the mean. The markers
+are the misses of the two labels read from the fit, and the lines are the theorem: the
+share of the other label times the gap. Look at the crossing at one half: with fewer copies
+a label is farther from the fit, and with five of each the misses tie at 0.5. Right: the
+labels of the two points at one input are swapped, for each of four inputs, and the loss of
+212 models is the same before and after (to 1.4e-14). The right panel holds by
+construction, since a swap leaves the set of pairs of input and label unchanged. It is here
+to show what the theorem says, not as evidence.*
+
 So "one answer is the model and the other is the noise" is a statement about counts or
 about outside knowledge. From one pair of labels alone, the mean is the signal and each
 label is the mean plus or minus half the gap. That is label noise of variance a quarter of
@@ -454,7 +490,7 @@ for exact copies.
 disagree, the expected squared error of any answer is the squared miss of the mean label
 plus the variance of the label there
 (`average_squared_error_is_squared_error_of_the_average_plus_variance`, **proved** in the
-chapter [Heat](../../connection-to-heat-and-smoothing/heat/README.md), read with the label as the thing that varies). The variance is
+chapter [Smoothing](../../connection-to-heat-and-smoothing/heat/README.md), read with the label as the thing that varies). The variance is
 the unavoidable part, known as the irreducible error. Scored against test labels with the
 same noise, the median error of the data set with exact copies was higher than against
 clean labels by 0.087 to 0.093 at every number of features (**measured**); the variance of
