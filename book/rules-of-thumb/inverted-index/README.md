@@ -11,7 +11,7 @@ questions. Has every page been read for rules? And has a page changed since it w
 - **Pages of the book:** 157.
 - **Pages a rule comes from:** 130.
 - **Pages with no rule, and the reason given:** 27.
-- **Rules:** 105.
+- **Rules:** 108.
 - **Pages changed since their rules were collected:** 0.
 - **Page hash:** twelve hex digits of the page's text, recorded in `pages-read.tsv` when its rules were
   collected. A page whose text no longer has that hash is marked "changed since read"; its rules may need to change.
@@ -24,7 +24,7 @@ None.
 
 | Page | Rules of thumb collected from it | Read | Page hash when read |
 |---|---|---|---|
-| [The theorem for sines](../../the-squiggly-line-theorem/the-sine/README.md) | **S7** Do not expect a bigger model to start with a lower loss | current | `9630e602ccb5` |
+| [The theorem for sines](../../the-squiggly-line-theorem/the-sine/README.md) | **S7** Do not expect a bigger model to start with a lower loss | current | `a250e45f2774` |
 | [Two distances](../../the-squiggly-line-theorem/two-distances/README.md) | **S7** Do not expect a bigger model to start with a lower loss; **H3** Size the sampling grid for the steepest curve, and report the vertical error beside any distance | current | `210adc736664` |
 | [Slope](../../the-squiggly-line-theorem/slope/README.md) | **D1** Where the target is steep, plan for more data | current | `6d3ae647a684` |
 | [Nearness](../../the-squiggly-line-theorem/nearness/README.md) | **H3** Size the sampling grid for the steepest curve, and report the vertical error beside any distance; **A12** For a shape, learn the distance field and step by its value | current | `889d3e0ce34a` |
@@ -133,9 +133,9 @@ None.
 | [Same kernel, same predictions (early access)](../../connection-to-similarity-and-counting/same-kernel-early-access/README.md) | **E1** Compare two learners by their kernels before their architectures | current | `21510a12960e` |
 | [Sums of waves and fractal curves](../../connection-to-surfaces-and-waves/the-wave-series/README.md) | **S6** Make the fast features small | current | `5456527476d5` |
 | [Is a Fourier series a fractal?](../../connection-to-surfaces-and-waves/fourier-fractal/README.md) | **S6** Make the fast features small | current | `175aa9eadba9` |
-| [Smoothing: what blurring a curve buys and what it costs](../../connection-to-heat-and-smoothing/heat/README.md) | **R5** Read input noise as smoothing, and know its charge; **R7** Set the spread of input noise to the input error you want to survive, and expect little from it for patterns much wider than that error; **G9** Do not sharpen a blurred signal without a limit on its detail | current | `00ac70b312c4` |
+| [Smoothing: what blurring a curve buys and what it costs](../../connection-to-heat-and-smoothing/heat/README.md) | **R5** Read input noise as smoothing, and know its charge; **R7** Set the spread of input noise to the input error you want to survive, and expect little from it for patterns much wider than that error; **G9** Do not sharpen a blurred signal without a limit on its detail | current | `f7c7b920428a` |
 | [Heat and the squiggly line](../../connection-to-heat-and-smoothing/heat-equation/README.md) | **R5** Read input noise as smoothing, and know its charge | current | `7fb3fa8fd7ce` |
-| [A denoiser that runs heat backwards](../../connection-to-heat-and-smoothing/a-denoiser-that-runs-heat-backwards/README.md) | **G3** Check a diffusion model for copies of its training set; **G7** Compare a denoising loss with its floor, one noise level at a time; **G8** Set the noise levels against the gaps in the data, and rescale both together; **G9** Do not sharpen a blurred signal without a limit on its detail | current | `fd720ed85912` |
+| [A denoiser that runs heat backwards](../../connection-to-heat-and-smoothing/a-denoiser-that-runs-heat-backwards/README.md) | **G3** Check a diffusion model for copies of its training set; **G7** Compare a denoising loss with its floor, one noise level at a time; **G8** Set the noise levels against the gaps in the data, and rescale both together; **G9** Do not sharpen a blurred signal without a limit on its detail; **G10** Set a denoiser's learning rate by its noisiest level, or scale every level to the same sharpness; **G11** Weight the skip of a denoiser by `spread / (spread + noise²)`, and tell it the noise level; **G12** Draw fresh noise at every step, and do not tune weight decay in place of noise | current | `a574606ce979` |
 | [The false vacuum: a wave in two valleys](../../connection-to-heat-and-smoothing/a-wave-in-two-valleys/README.md) | **O10** Expect the coarse pattern first, and do not read a plateau as the end | current | `12e56b7de21d` |
 | [Gated layers: SwiGLU, products and squiggles](../../connection-to-gated-layers/gated-layers/README.md) | **A6** Where the target needs products, use a gated layer | current | `d8d1c8acb895` |
 | [Layers as polarizers](../../connection-to-exotic-hardware-light-and-rubber/polarizers/README.md) | **A3** For depth, use skip connections and normalisation together; **A5** Where units die, use a leaky ReLU | current | `7fe0bcef30b3` |
@@ -161,7 +161,7 @@ A page is here on purpose, with the reason. A page with neither a rule nor a rea
 
 | Page | Why no rule comes from it | Read | Page hash when read |
 |---|---|---|---|
-| [The Squiggly Line Theorem: A Guided Tour of the Proofs](../../README.md) | the contents page of the book | current | `fb845ca4657b` |
+| [The Squiggly Line Theorem: A Guided Tour of the Proofs](../../README.md) | the contents page of the book | current | `11c7b1973628` |
 | [Preface](../../front-and-back-matter/preface/README.md) | the preface: what the book is and how it was made | current | `a6325fbc2c62` |
 | [Preliminaries: the words, with pictures](../../front-and-back-matter/preliminaries/README.md) | definitions and notation only; the rules that use them cite the chapters | current | `38e12410ca35` |
 | [A model that learns](../../the-squiggly-line-theorem/a-model-that-learns/README.md) | it restates the claims of the theorem for sines (and the width theorem of the blind loss) for a sum of sines that trains; the rule about scaling output weights by 1/width is already in the checklist | current | `4d48d8172a09` |

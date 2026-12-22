@@ -10,7 +10,7 @@ its authors, title and year are right. The second is that what this
 repository says the paper shows was read in the paper itself. Until the
 second is done, the claim is marked **recollected** where it is made.
 
-There are 161 entries. Chapters that cite a paper not yet listed here
+There are 163 entries. Chapters that cite a paper not yet listed here
 name it in the text, marked **recollected**.
 
 #### ainsworth2023git
@@ -495,6 +495,12 @@ Jared Kaplan, Sam McCandlish, Tom Henighan, Tom B. Brown, Benjamin Chess, Rewon 
 
 Authors, title and year checked against the publisher or arXiv on 2026-12-18. What this repository says about it is **recollected**, not yet read in the paper.
 
+#### karras2022elucidating
+
+Tero Karras, Miika Aittala, Timo Aila and Samuli Laine (2022). *Elucidating the Design Space of Diffusion-Based Generative Models*. Advances in Neural Information Processing Systems 35 (NeurIPS 2022). [arXiv:2206.00364](https://arxiv.org/abs/2206.00364).
+
+Authors, title and year checked against the publisher or arXiv on 2026-12-22. What this repository says about it is **recollected**, not yet read in the paper.
+
 #### keskar2017large
 
 Nitish Shirish Keskar, Dheevatsa Mudigere, Jorge Nocedal, Mikhail Smelyanskiy and Ping Tak Peter Tang (2016). *On Large-Batch Training for Deep Learning: Generalization Gap and Sharp Minima*. [arXiv:1609.04836](https://arxiv.org/abs/1609.04836).
@@ -926,6 +932,12 @@ Authors, title and year checked against the publisher or arXiv on 2026-12-18. Wh
 Benyou Wang, Donghao Zhao, Christina Lioma, Qiuchi Li, Peng Zhang and Jakob Grue Simonsen (2020). *Encoding Word Order in Complex Embeddings*. International Conference on Learning Representations (ICLR 2020). [arXiv:1912.12333](https://arxiv.org/abs/1912.12333).
 
 Authors, title and year checked against the publisher or arXiv on 2026-12-08. What this repository says about it is **recollected**, not yet read in the paper.
+
+#### wiener1949extrapolation
+
+Norbert Wiener (1949). *Extrapolation, Interpolation, and Smoothing of Stationary Time Series: With Engineering Applications*.
+
+Authors, title and year checked against the publisher or arXiv on 2026-12-22. What this repository says about it is **recollected**, not yet read in the paper.
 
 #### wortsman2022soups
 

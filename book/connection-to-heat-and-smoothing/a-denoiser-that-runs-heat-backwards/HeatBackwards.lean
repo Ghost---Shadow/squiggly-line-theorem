@@ -98,6 +98,7 @@ import «fundamentals-attention».«attention-one-step-of-training».HardChoices
 import «connection-to-similarity-and-counting».counting.Counting
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
 import Mathlib.Analysis.Calculus.Deriv.MeanValue
+import Mathlib.Analysis.SpecialFunctions.Artanh
 
 namespace SquigglyLine
 
@@ -1071,5 +1072,60 @@ theorem a_model_with_a_slope_limit_misses_the_ideal_denoiser_of_two_examples
   rw [rise_value, distance_value] at half_shortfall
   rw [at_reach, at_minus_reach, tanh_is_odd]
   linarith
+
+/-! ### A small shift of the input fits any target between two examples -/
+
+/-- **A shift of the input in proportion to the noise squared fits any target
+between two examples.** With the examples at `-half_gap` and `half_gap`, the
+ideal denoiser returns the target exactly at the input
+`noise_level² / half_gap * artanh(target / half_gap)`. With the noise divided
+by a factor, that input is divided by the factor squared.
+
+The ideal denoiser is `half_gap * tanh(half_gap * input / noise_level²)`, and
+`tanh` undoes `artanh` for a number strictly between -1 and 1. -/
+theorem a_shift_of_the_input_in_proportion_to_the_noise_squared_fits_any_target_between_two_examples
+    (noise_level : ℝ)
+    (half_gap : ℝ)
+    (target : ℝ)
+    (factor : ℝ)
+    (noise_level_ne_zero : noise_level ≠ 0)
+    (factor_ne_zero : factor ≠ 0)
+    (half_gap_pos : 0 < half_gap)
+    (the_target_is_strictly_between_the_examples : |target| < half_gap) :
+    let examples : Fin 2 → ℝ := ![-half_gap, half_gap]
+    let input_that_fits := noise_level ^ 2 / half_gap * Real.artanh (target / half_gap)
+    let input_that_fits_at_the_lower_noise :=
+      (noise_level / factor) ^ 2 / half_gap * Real.artanh (target / half_gap)
+    DENOISE_IDEALLY noise_level examples input_that_fits = target
+      ∧ DENOISE_IDEALLY (noise_level / factor) examples input_that_fits_at_the_lower_noise = target
+      ∧ input_that_fits_at_the_lower_noise = input_that_fits / factor ^ 2 := by
+  unfold_named_pieces
+  have the_share_is_inside : target / half_gap ∈ Set.Ioo (-1 : ℝ) 1 := by
+    have bounds := abs_lt.mp the_target_is_strictly_between_the_examples
+    constructor
+    · rw [lt_div_iff₀ half_gap_pos]
+      linarith [bounds.1]
+    · rw [div_lt_one half_gap_pos]
+      exact bounds.2
+  have lower_noise_ne_zero : noise_level / factor ≠ 0 :=
+    div_ne_zero noise_level_ne_zero factor_ne_zero
+  have at_any_noise (any_noise : ℝ) (any_noise_ne_zero : any_noise ≠ 0) :
+      DENOISE_IDEALLY any_noise ![-half_gap, half_gap]
+          (any_noise ^ 2 / half_gap * Real.artanh (target / half_gap))
+        = target := by
+    have as_a_tanh :=
+      ideal_denoiser_of_two_examples_is_a_tanh any_noise half_gap
+        (any_noise ^ 2 / half_gap * Real.artanh (target / half_gap)) any_noise_ne_zero
+    simp only at as_a_tanh
+    rw [as_a_tanh]
+    have the_inside_of_the_tanh :
+        half_gap * (any_noise ^ 2 / half_gap * Real.artanh (target / half_gap)) / any_noise ^ 2
+          = Real.artanh (target / half_gap) := by
+      field_simp
+    rw [the_inside_of_the_tanh, Real.tanh_artanh the_share_is_inside]
+    field_simp
+  refine ⟨at_any_noise noise_level noise_level_ne_zero,
+    at_any_noise (noise_level / factor) lower_noise_ne_zero, ?_⟩
+  field_simp
 
 end SquigglyLine

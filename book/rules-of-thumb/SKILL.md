@@ -36,7 +36,7 @@ apply. A rule starts with `- [ ] **O1. ...**`, so `grep -n "O1\." <page>` finds 
 | `attention-and-transformers/README.md` | attention, a transformer, long context, prompts | A6, A8, A9, X1 to X8 |
 | `convolutional-networks/README.md` | convolutions, strides, upsampling | A7, A10 |
 | `recurrent-and-state-models/README.md` | a recurrent or state-space model, a summary kept as a state | X9, X10 |
-| `generative-and-shape-models/README.md` | a GAN, a diffusion model, sampling, a distance field | A12, G1 to G9 |
+| `generative-and-shape-models/README.md` | a GAN, a diffusion model, sampling, a distance field | A12, G1 to G12 |
 | `looped-models-and-test-time-compute/README.md` | a looped or weight-tied layer, voting, retrying | A13, Q1 to Q3 |
 | `formulas/README.md` | a number to compute | the formulas, with their Python |
 | `fixing-a-repository/README.md` | a repository that trains a model, whose hyperparameters are to be checked or fixed | none of its own: the flow, what to measure and how, what each rule decides |
@@ -113,7 +113,7 @@ The labels run across the pages: a letter says what a rule is about, not which p
 - **F, fine-tuning, pruning and distillation** (F1 to F9): gentle fine-tuning, keeping an old task, pruning, quantising.
 - **X, transformers, long context and prompts** (X1 to X10): attention, position, caches, repeated
   instructions (attention page), state and summaries (recurrent page).
-- **G, generative models and sampling** (G1 to G9): GANs, diffusion, guidance, temperature, the floor of a denoising loss, undoing a blur.
+- **G, generative models and sampling** (G1 to G12): GANs, diffusion, guidance, temperature, the floor of a denoising loss, undoing a blur, the learning rate, the skip and the noise of a denoiser.
 - **Q, spending more compute on one question** (Q1 to Q3): voting, retrying with a checker, loops.
 - **H, running the experiment honestly** (H1 to H5): prediction first, metrics, grids, sources.
 

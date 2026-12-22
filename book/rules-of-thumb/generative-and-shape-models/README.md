@@ -91,4 +91,38 @@
     ideal denoiser), so it comes from the training data and not from the input.
   - **Verdict:** agrees.
   - **Read:** [a denoiser that runs heat backwards](../../connection-to-heat-and-smoothing/a-denoiser-that-runs-heat-backwards/README.md), [smoothing](../../connection-to-heat-and-smoothing/heat/README.md)
+- [ ] **G10. Set a denoiser's learning rate by its noisiest level, or scale every level to the same sharpness.**
+  - **Practice:** the loss of a diffusion model is weighted by the noise level and the output of the network is scaled, and training without that is unstable at high noise.
+  - **Model:** a denoiser with one gain in each direction of the data has the sharpness
+    `2 × (spread + noise²)`, and gradient descent on it converges exactly when
+    `learning_rate × sharpness < 2`. Noise also brings the clocks of the directions
+    nearer: the ratio of two sharpnesses is `(strong + noise²) / (weak + noise²)`, below
+    `strong / weak`. **Proved**, for the linear denoiser. A small network reached 10% above
+    its floor in 20 steps at the noises 0.5 to 2 and in 60 at the noise 0.25
+    (**measured**, one seed).
+  - **Verdict:** agrees, with the formula.
+  - **Read:** [a denoiser that runs heat backwards](../../connection-to-heat-and-smoothing/a-denoiser-that-runs-heat-backwards/README.md)
+- [ ] **G11. Weight the skip of a denoiser by `spread / (spread + noise²)`, and tell it the noise level.**
+  - **Practice:** a diffusion network predicts the noise at low noise levels and the clean point at high ones, later designs blend the two with a weight that depends on the noise level, and the noise level is an input.
+  - **Model:** from a start at zero the linear part travels `noise² / (spread + noise²)`
+    with a plain skip and `spread / (spread + noise²)` without one, so a plain skip is
+    the shorter trip exactly when `noise² < spread`. The weight `spread / (spread +
+    noise²)` is the best gain, so with it the trip is zero at every level. One gain for
+    two noise levels is the best gain of neither, and moving it costs the other level
+    `(spread + noise²) × move²`. **Proved**, for the linear denoiser. In a small network
+    a plain skip won at the noise 0.1 and lost at the noise 3 (**measured**, one seed).
+  - **Verdict:** agrees, with the formula.
+  - **Read:** [a denoiser that runs heat backwards](../../connection-to-heat-and-smoothing/a-denoiser-that-runs-heat-backwards/README.md)
+- [ ] **G12. Draw fresh noise at every step, and do not tune weight decay in place of noise.**
+  - **Practice:** noise is drawn anew for every batch, and diffusion models trained on few examples overfit.
+  - **Model:** with the loss averaged over the noise, `noise²` is added to every spread
+    before anything is divided by it, so a gain fitted on a small sample costs at most
+    `(sample_spread − spread)² / (spread + noise²)` extra. **Proved**, for the linear
+    denoiser. In 40 dimensions a linear denoiser fitted to one stored noisy copy of each
+    point had a test loss at 40 points that was 225 times its loss at 200, and with
+    fresh noise there was no peak (**measured**). For the linear denoiser weight decay
+    is exactly more noise (**proved**), but in a small tanh network it did not act like
+    more noise (the prediction **failed**, one seed).
+  - **Verdict:** agrees, and limits the trade of weight decay for noise.
+  - **Read:** [a denoiser that runs heat backwards](../../connection-to-heat-and-smoothing/a-denoiser-that-runs-heat-backwards/README.md)
 

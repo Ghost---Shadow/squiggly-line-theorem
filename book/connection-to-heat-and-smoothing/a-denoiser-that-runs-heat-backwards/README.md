@@ -1,7 +1,7 @@
 # A denoiser that runs heat backwards
 
-**Proofs:** [`HeatBackwards.lean`](HeatBackwards.lean).
-**Experiments:** [`heat_backwards.ipynb`](heat_backwards.ipynb), with the predictions written before the run in [`PREDICTIONS-heat-backwards.md`](PREDICTIONS-heat-backwards.md).
+**Proofs:** [`HeatBackwards.lean`](HeatBackwards.lean) and, for Section 12, [`LinearDenoiser.lean`](LinearDenoiser.lean).
+**Experiments:** [`heat_backwards.ipynb`](heat_backwards.ipynb) and, for Section 12, [`linear_denoiser.ipynb`](linear_denoiser.ipynb), with the predictions written before each run in [`PREDICTIONS-heat-backwards.md`](PREDICTIONS-heat-backwards.md), [`PREDICTIONS-linear-denoiser.md`](PREDICTIONS-linear-denoiser.md) and [`PREDICTIONS-linear-denoiser-followup.md`](PREDICTIONS-linear-denoiser-followup.md).
 **In the repository:** the ideal denoiser is defined in [`Averaging.lean`](../../connection-to-transformers/test-time-compute/Averaging.lean), heat in [`HeatEquation.lean`](../heat/HeatEquation.lean), the squeeze in [`Compression.lean`](../../the-squiggly-line-theorem/any-function/Compression.lean).
 
 > Add noise from a bell curve to the points of a data set. Whatever you then measure on the
@@ -18,6 +18,14 @@
 > trained network did not: at a noise of a tenth of the half gap its slope was 3.8 where the
 > ideal slope is 100, at a cost of 0.0002 in the loss, and its samples fell on the line
 > between the training points (**measured**, one seed).
+>
+> The smallest denoiser that is trained multiplies the noisy point by one number, the
+> gain, in each direction of the data. Its loss is an exact parabola in the gain, with the
+> curvature `spread + noise²` and its lowest point at the gain `spread / (spread + noise²)`.
+> For it the questions about training are **proved**: the largest learning rate that is
+> stable, which directions are learned first, and what weight decay, a skip, pruning and a
+> change of the noise level do. Of four predictions about small networks, two held and
+> two **failed** (one seed).
 
 **How to read this page.** Section 1 shows with three numbers why heat has no way back.
 Section 2 fixes the notation, with the standard names beside the book's words, and the
@@ -25,8 +33,10 @@ denoiser as PyTorch pseudocode. Section 3 is an example you can do by hand. Sect
 10 are seven theorems, the one with the most other theorems under it first: what a slope
 limit costs a network, why the noise level is a squeeze, the slope of the ideal denoiser,
 why it copies its data at low noise, Tweedie's formula, why heat cannot be undone, and why
-the squeeze and the heat time are one dial. Section 11 is what a trained network does,
-Section 12 says why none of this is a time machine, and Section 13 is what to do with it.
+the squeeze and the heat time are one dial. Section 11 is what a trained network does.
+Section 12 is a denoiser that is trained and is small enough for proofs, with ten more
+theorems, one for each habit of training. Section 13 says why none of this is a time
+machine, and Section 14 is what to do with it.
 Read a theorem's plain words first and its Lean statement only if you want the exact
 hypotheses.
 
@@ -34,7 +44,7 @@ hypotheses.
 [The theorem for any function](../../the-squiggly-line-theorem/any-function/README.md) and
 [Ensembles and the ideal denoiser](../../connection-to-ensembles-and-diffusion/ensembles-and-the-denoiser/README.md).
 Sections 4 and 11 use the chapter [Slope](../../the-squiggly-line-theorem/slope/README.md),
-and Section 12 the page [Two labels, one input](../../connection-to-double-descent/contradicting-labels/README.md).
+and Section 13 the page [Two labels, one input](../../connection-to-double-descent/contradicting-labels/README.md).
 
 **Markers.** Each statement is marked. **Proved**: checked by Lean in the file above.
 **Measured**: a number from the notebook. **Recollected**: from the literature, not checked
@@ -310,6 +320,65 @@ and easier to tip from one answer to the other, all by the same factor.
 
 *Graph of Theorem 2, **measured** by the sections C7 and P1 of
 [`heat_backwards.ipynb`](heat_backwards.ipynb). Left: the ideal denoiser of the points −1 and 1 at the noise levels 2, 1, 0.5, 0.25 and 0.1. Each is the one before it, squeezed. Right: the slope half way against the noise level: the formula `(1 / noise)²` (green), the slope of the ideal denoiser by a difference (blue) and the slope of the trained network of Section 11 (purple). The tanh form and the squeeze hold to 1e-15, and the slope half way is the formula to 1e-9 in ratio.*
+
+### A corollary of Theorem 2 (a shift in proportion to the noise squared fits any target between the two points)
+
+> For two training points at `−half_gap` and `half_gap` and any target strictly between
+> them, the ideal denoiser returns the target exactly at the input
+> `noise² / half_gap × artanh(target / half_gap)`. With the noise divided by a factor,
+> that input is divided by the factor squared (**proved**).
+
+```lean
+theorem a_shift_of_the_input_in_proportion_to_the_noise_squared_fits_any_target_between_two_examples
+    (noise_level : ℝ)
+    (half_gap : ℝ)
+    (target : ℝ)
+    (factor : ℝ)
+    (noise_level_ne_zero : noise_level ≠ 0)
+    (factor_ne_zero : factor ≠ 0)
+    (half_gap_pos : 0 < half_gap)
+    (the_target_is_strictly_between_the_examples : |target| < half_gap) :
+    let examples : Fin 2 → ℝ := ![-half_gap, half_gap]
+    let input_that_fits := noise_level ^ 2 / half_gap * Real.artanh (target / half_gap)
+    let input_that_fits_at_the_lower_noise :=
+      (noise_level / factor) ^ 2 / half_gap * Real.artanh (target / half_gap)
+    DENOISE_IDEALLY noise_level examples input_that_fits = target
+      ∧ DENOISE_IDEALLY (noise_level / factor) examples input_that_fits_at_the_lower_noise = target
+      ∧ input_that_fits_at_the_lower_noise = input_that_fits / factor ^ 2 := by
+```
+
+*Read aloud:* at the input named `input_that_fits` the output is the target. At the lower
+noise the same holds for the input named `input_that_fits_at_the_lower_noise`, and that
+input is the first one over `factor²`.
+
+**Idea of the proof.** The denoiser is `half_gap × tanh(half_gap × input / noise²)`, and
+`artanh` is the inverse of `tanh` for a number strictly between −1 and 1 (the inverse
+hyperbolic tangent). Put the input in and everything cancels.
+
+This is the fourth claim of
+[the theorem for sines](../../the-squiggly-line-theorem/the-sine/README.md) in the form
+it takes here: a small warp of the input fits any target in the band. The band is the
+open interval between the two training points. The warp is small in proportion to
+`noise²`: measured from the point half way, the input that fits is `noise² / half_gap`
+times a number that depends only on where the target sits in the band. A target outside
+the band is never returned at any input (`ideal_denoiser_stays_inside_the_examples`,
+**proved** in the chapter
+[Ensembles and the ideal denoiser](../../connection-to-ensembles-and-diffusion/ensembles-and-the-denoiser/README.md)).
+
+![Two panels. Left: the input at which the ideal denoiser of the points minus one and one returns a target, against the target, for the noises 0.25, 0.5 and 1: three curves through zero that bend away near the ends of the band, each a quarter of the height of the next. Right: the loss of a linear denoiser against the noise for three spreads; at the start it is a flat line at the spread, and at the fit it rises from zero towards the spread.](warp-and-flat-start.png)
+
+*Graph of the corollary (left) and of Theorem 12 of Section 12 (right), **measured** by
+the sections C12 and C11 of [`linear_denoiser.ipynb`](linear_denoiser.ipynb). Left: the
+input that fits, from a root finder (markers) on the formula (lines). Half the noise
+needs a quarter of the shift. Over 1 000 draws the denoiser returns the target at the
+input of the formula to 1.4e-14 of the half gap, and the root finder gives the same
+input to 2.4e-13. For a target 5% outside the band the denoiser stays below the target
+at all 2 001 inputs tried, in every draw. Right: the loss at a gain of zero (flat) and at
+the best gain (rising). One part of the check C11 **failed as it was written**: it said
+that the lowest loss would be larger at the larger noise in every draw, and it was in 984
+of 1 000. The two sets of kicks were drawn separately, and in the other 16 draws the
+kicks of the larger noise had the smaller mean square in the sample. No draw failed with
+the mean squares in the expected order (computed after the run).*
 
 **A common misunderstanding.** "Less noise is an easier problem, so the denoiser gets
 simpler." The problem gets easier: the error falls. The function gets harder: its slope
@@ -766,7 +835,693 @@ ideal denoiser can be written down from two properties of the network
 the miss a slope limit forces (Theorem 1), and one measured network that stays under that
 slope where the loss has no points.
 
-## 12. Why this is not a time machine
+## 12. A denoiser you can train on paper
+
+Sections 4 to 10 are about the ideal denoiser, which is a formula and is not trained.
+Section 11 trains a network and can only measure it. This section is about the smallest
+denoiser that is trained: in each direction of the data it multiplies the noisy point by
+one number, the gain. It is the linear shrinkage of statistics and the Wiener filter of
+signal processing ([@wiener1949extrapolation], **recollected**). Its loss is an exact
+parabola in the gain, so each habit of training becomes a statement that Lean can check.
+For data that follows a bell curve it is also the ideal denoiser (Theorem 17), so nothing
+is lost there by studying it.
+
+Proofs: [`LinearDenoiser.lean`](LinearDenoiser.lean). Experiments:
+[`linear_denoiser.ipynb`](linear_denoiser.ipynb), with the predictions written before the
+run in [`PREDICTIONS-linear-denoiser.md`](PREDICTIONS-linear-denoiser.md) and
+[`PREDICTIONS-linear-denoiser-followup.md`](PREDICTIONS-linear-denoiser-followup.md).
+
+### The model
+
+| The book's word | Standard name | What it is |
+|---|---|---|
+| direction | principal component, eigenvector of the covariance of the data | a direction in which the clean points are not correlated with the other directions |
+| spread, `spread` | variance of the data in the direction, eigenvalue of the covariance, signal power | the mean square of the clean points in the direction |
+| gain | shrinkage factor, Wiener gain | the number the noisy point is multiplied by |
+| best gain | Wiener filter, `signal / (signal + noise)` | `spread / (spread + noise²)`: the gain with the lowest loss |
+| sharpness | second derivative of the loss, eigenvalue of the Hessian | `2 × (spread + noise²)` |
+| curvature | half the sharpness | `spread + noise²`, the mean square of the noisy points |
+| factor | contraction factor of gradient descent | `1 − learning_rate × sharpness`: what one step multiplies the gap to the best gain by |
+| trip | distance from the start to the fit | how far the weight has to move |
+| all kicks | training with fresh noise at every step, the expected loss over the noise | the loss averaged over every possible noise, not over one stored noisy copy |
+
+```python
+def linear_denoiser(noisy, gains):                 # noisy: [m, d] in the directions of the data, gains: [d]
+    return gains * noisy
+
+def expected_loss(gains, spreads, noise_level):    # one parabola per direction: GET_DENOISING_LOSS
+    return (gains - 1) ** 2 * spreads + gains ** 2 * noise_level ** 2
+
+best_gains = spreads / (spreads + noise_level ** 2)          # GET_BEST_GAIN
+sharpness = 2 * (spreads + noise_level ** 2)                 # GET_SHARPNESS
+gains = gains - learning_rate * sharpness * (gains - best_gains)   # one step: TAKE_STEP
+```
+
+The theorems are for one direction. For a denoiser that is a matrix and noise of the same
+size in every direction, the loss is the sum of the losses of the directions
+(**recollected**, the standard calculation for a linear model; not in Lean here), and the
+best matrix is `S (S + noise² I)⁻¹` with `S` the covariance of the clean points.
+
+**An example by hand.** One direction with the spread 1.
+
+- At the noise 1 the loss is `(gain − 1)² + gain²`. Its lowest point is at the gain `1/2`,
+  where the loss is `1/2`. The sharpness is 4.
+- With the learning rate 0.1 the factor is `1 − 0.1 × 4 = 0.6`. From a gain of 0 the gap
+  to the best gain is 0.5, then 0.3, then 0.18: the gains are 0, 0.2, 0.32, 0.392.
+- With the learning rate 0.25 the factor is 0, and one step lands on `1/2` exactly.
+- At the noise 2 the best gain is `1 / 5` and the sharpness is 10. The learning rate 0.1
+  now lands in one step. The learning rate 0.25 has `0.25 × 10 = 2.5`, which is over 2:
+  the gap is multiplied by −1.5 at every step and the training blows up.
+
+So the same learning rate is perfect at one noise level and unstable at another. That is
+Theorem 8.
+
+![Two panels. Left: the loss against the gain for the spread 1 and the noises 0.5, 1 and 2, three bowls that all pass through the loss 1 at the gain 0, each with its lowest point marked, which moves towards zero as the noise grows; the two parts of the loss at the noise 1 are drawn faint. Right: the same three bowls with measured mean squared errors as dots on the lines.](linear-denoiser-diagram.png)
+
+*The model in one picture, **measured** by the sections C1 and C2 of
+[`linear_denoiser.ipynb`](linear_denoiser.ipynb). Left: the loss is a falling part,
+`(gain − 1)² × spread`, which is what the denoiser loses of the clean point, plus a rising
+part, `gain² × noise²`, which is the noise it lets through. More noise makes the bowl
+steeper and moves its lowest point towards zero. All three bowls pass through the same
+point at the gain 0. Right: mean squared errors on samples of 200 points (dots) on the
+formula (lines); the largest relative gap over 1 000 draws is 7.0e-16.*
+
+### Theorem 8 (training multiplies the gap by the same factor at every step)
+
+> A step of gradient descent multiplies the gap between the gain and the best gain by
+> `factor = 1 − learning_rate × sharpness`, with `sharpness = 2 × (spread + noise²)`.
+> After `steps` steps the gap is `factor ^ steps` times the gap at the start. The gain
+> converges exactly when `learning_rate × sharpness < 2` (**proved**).
+
+```lean
+theorem after_many_steps_the_gap_is_the_factor_to_the_power_of_the_steps
+    (spread noise learning_rate start_gain : ℝ)
+    (there_is_something_to_fit : 0 < spread + noise ^ 2)
+    (steps : ℕ) :
+    let best_gain := GET_BEST_GAIN spread noise
+    let factor := 1 - learning_rate * GET_SHARPNESS spread noise
+    let gain_after := (TAKE_STEP spread noise learning_rate)^[steps] start_gain
+    gain_after - best_gain = factor ^ steps * (start_gain - best_gain) := by
+```
+
+*Read aloud:* run `TAKE_STEP` any number of times from any start. The gain minus the best
+gain is the factor to the power of the number of steps, times what it was at the start.
+
+```lean
+theorem the_gain_converges_exactly_when_the_step_times_the_sharpness_is_under_two
+    (spread noise learning_rate : ℝ)
+    (there_is_something_to_fit : 0 < spread + noise ^ 2)
+    (learning_rate_pos : 0 < learning_rate) :
+    let sharpness := GET_SHARPNESS spread noise
+    let factor := 1 - learning_rate * sharpness
+    |factor| < 1 ↔ learning_rate * sharpness < 2 := by
+```
+
+*Read aloud:* the factor is strictly between −1 and 1 exactly when the learning rate
+times the sharpness is under 2.
+
+```lean
+theorem a_step_of_gradient_descent_multiplies_the_gap_by_one_minus_the_step_times_the_sharpness
+    (spread noise learning_rate gain : ℝ)
+    (there_is_something_to_fit : 0 < spread + noise ^ 2) :
+    let best_gain := GET_BEST_GAIN spread noise
+    let factor := 1 - learning_rate * GET_SHARPNESS spread noise   -- the same at every step
+    TAKE_STEP spread noise learning_rate gain - best_gain = factor * (gain - best_gain) := by
+```
+
+**Idea of the proof.** The slope of a parabola is its sharpness times the distance from
+its lowest point. A step subtracts the learning rate times that, so the distance is
+multiplied by `1 − learning_rate × sharpness`. Do it again and the factors multiply.
+
+**What it says about training.** This is the rule of the chapter
+[Edge of stability](../../connection-to-how-training-works/edge-of-stability/README.md),
+with the sharpness written out: it is twice the mean square of the noisy points. The
+noisiest level a denoiser is trained on has the largest sharpness, so it sets the
+largest learning rate that is stable. The number of steps is set by the factor, and the
+factor is the same whether the gain starts near or far.
+
+![Two panels. Left: the gap to the best gain against the step on a log axis for three learning rates, measured markers on the lines factor to the power of the step: at the product 0.5 it falls steeply, at 1.9 slowly, at 2.1 it grows. Right: the number of steps to within one percent against the noise for three spreads, measured dots on the formula, all falling as the noise grows.](gain-against-steps.png)
+
+*Graph of Theorem 8, **measured** by the sections C3 and C4. Left: the spread 1 and the
+noise 1, with the learning rate times the sharpness at 0.5, 1.9 and 2.1. Right: the
+number of steps until the gap is under 1% of the best gain, at the learning rate 0.01.
+After one step the formula holds to 5.3e-13 over 1 000 draws. At the product 1.9 at most
+7.1e-10 of the gap is left after 200 steps, and at 2.1 the gap has grown at least
+1.9e8 times. One part of this check **failed as it was written**: the gap after 50 steps
+was compared with `factor ^ 50` as a ratio, and where `factor ^ 50` is far below the
+rounding of the computer the ratio is meaningless (764 of the 1 000 draws). Divided by
+the gap at the start instead, the largest difference is 1.1e-13; that number was computed
+after the run and had no prediction.*
+
+### Theorem 9 (what is forgotten is the curvature times the squared move)
+
+> A gain that was best for one noise level and is moved to the best gain of another has
+> a loss at the first level that is higher by `(spread + old_noise²) × (move)²`. One gain
+> that must serve two noise levels is trained as if the squared noise were the mean of
+> the two squared noises (**proved**).
+
+```lean
+theorem moving_the_gain_to_another_noise_level_costs_the_curvature_times_the_squared_move
+    (spread old_noise new_noise : ℝ)
+    (there_is_something_to_fit : 0 < spread + old_noise ^ 2) :
+    let old_best := GET_BEST_GAIN spread old_noise
+    let new_best := GET_BEST_GAIN spread new_noise
+    let what_is_forgotten :=
+      GET_DENOISING_LOSS spread old_noise new_best - GET_DENOISING_LOSS spread old_noise old_best
+    what_is_forgotten = (spread + old_noise ^ 2) * (new_best - old_best) ^ 2 := by
+```
+
+*Read aloud:* the loss at the old noise, at the best gain of the new noise, minus its
+lowest value, is the curvature at the old noise times the square of how far the gain
+moved.
+
+```lean
+theorem one_gain_for_two_noise_levels_is_trained_at_the_mean_squared_noise
+    (spread first_noise second_noise gain : ℝ) :
+    let mean_of_the_two_losses :=
+      (GET_DENOISING_LOSS spread first_noise gain + GET_DENOISING_LOSS spread second_noise gain) / 2
+    let root_mean_square_noise := √((first_noise ^ 2 + second_noise ^ 2) / 2)
+    mean_of_the_two_losses = GET_DENOISING_LOSS spread root_mean_square_noise gain := by
+```
+
+**Idea of the proof.** By Theorem 12 the loss is its lowest value plus the curvature times
+the squared distance from the best gain, so a move away from the best gain costs exactly
+that. The mean of two parabolas in the gain is the parabola whose `noise²` is the mean of
+the two.
+
+**What it says about training.** This is forgetting, for a denoiser: fine-tune at a new
+noise level and the old level loses the curvature times the squared move, as the chapter
+[Catastrophic forgetting](../../connection-to-generalisation-and-robustness/pruning-and-forgetting/README.md)
+says for a model of any shape near a fit. With the spread 1, the best gain is 0.8 at the
+noise 0.5 and 0.2 at the noise 2. Moving from the first to the second costs
+`1.25 × 0.36 = 0.45` at the noise 0.5, and the other way costs `5 × 0.36 = 1.8` at the
+noise 2: the noisier level forgets more, because its bowl is steeper. One gain for both
+is 0.32, which is wrong at both. A denoiser that is told the noise level has a gain for
+each, and nothing to forget.
+
+![Two panels. Left: the cost of pruning a direction against its spread on log axes, measured dots on the formula, under a dashed bound. Right: the loss against a shared gain for the noises 0.5 and 2 and their mean, with four gains marked: the best for each noise at 0.8 and 0.2, the best shared one at 0.32 and the control at 0.39.](pruning-and-two-noise-levels.png)
+
+*Graph of Theorems 9 (right) and 15 (left), **measured** by the sections C6 and C7. Right:
+the best shared gain is the best gain at the noise `√((0.5² + 2²) / 2) = 1.46`, and the
+mean of the two noises (the control, 1.25) gives a gain with a higher mean loss. Over
+1 000 draws the mean of the two losses is the loss at the root mean square noise to
+4.6e-16, and the cost of a move is the formula to 8.3e-11. Left: see Theorem 15.*
+
+### Theorem 10 (noise is a floor under every spread, so a fit on few points cannot blow up)
+
+> Fit the gain to the spread of a sample, which is a little wrong, and use it on new
+> points. The extra loss is exactly
+> `noise⁴ × (sample_spread − spread)² / ((sample_spread + noise²)² × (spread + noise²))`,
+> and that is at most `(sample_spread − spread)² / (spread + noise²)` (**proved**). No
+> spread is divided by alone.
+
+```lean
+theorem a_gain_fitted_on_a_sample_costs_at_most_the_squared_error_of_its_spread_over_the_curvature
+    (true_spread sample_spread noise : ℝ)
+    (the_true_spread_is_not_negative : 0 ≤ true_spread)
+    (the_sample_spread_is_not_negative : 0 ≤ sample_spread)
+    (there_is_noise : noise ≠ 0) :
+    let fitted_gain := GET_BEST_GAIN sample_spread noise
+    let extra_loss :=
+      GET_DENOISING_LOSS true_spread noise fitted_gain
+        - GET_DENOISING_LOSS true_spread noise (GET_BEST_GAIN true_spread noise)
+    let error_of_the_spread := sample_spread - true_spread
+    extra_loss
+        = noise ^ 4 * error_of_the_spread ^ 2
+          / ((sample_spread + noise ^ 2) ^ 2 * (true_spread + noise ^ 2))
+      ∧ extra_loss ≤ error_of_the_spread ^ 2 / (true_spread + noise ^ 2) := by
+```
+
+*Read aloud:* the loss on the true spread at the gain fitted to the sample, minus the
+loss at the best gain, is the formula, and the formula is at most the squared error of
+the spread over the curvature.
+
+**Idea of the proof.** By Theorem 12 the extra loss is the curvature times the squared
+error of the gain. The two gains are `sample_spread / (sample_spread + noise²)` and
+`spread / (spread + noise²)`, and their difference has `noise² × (sample_spread − spread)`
+on top. Since `noise²` is at most `sample_spread + noise²`, one factor is at most 1.
+
+**What it says about double descent.** In the chapter
+[Double descent](../../connection-to-double-descent/double-descent/README.md) the test
+error peaks where a fit divides by a strength that is almost zero. Here every spread has
+`noise²` added before anything is divided by it. That is the floor of the chapter
+[Weight decay and early stopping](../../fundamentals-weight-decay-and-early-stopping/weight-decay-and-early-stopping/README.md),
+and the noise supplies it for nothing. But the floor is there only if the loss is
+averaged over the noise. A denoiser fitted to one stored noisy copy of each training
+point has no floor.
+
+![Two panels. Left: the median test loss per dimension against the number of training points for two fits on a log axis. The fit on one kick per point has a sharp peak at 40 points, the number of dimensions, and comes down slowly; the fit on all kicks falls at every step to the lowest possible value. Right: the largest singular value of the fitted matrix against the number of training points; for one kick per point it peaks near 46 at 40 points, for all kicks it stays just under 1.](no-double-descent-peak.png)
+
+*Graph of Theorem 10, **measured** by the section P1 (40 dimensions, noise 0.1, medians
+of 20 repeats, one seed). With one kick per point the test loss peaks at 40 training
+points, at 2.79, which is 225 times its value at 200 points, and the largest singular
+value of the fitted matrix reaches 45.8. With all kicks the test loss has no peak: its largest value is at the fewest points (0.876 at 5 points), at 200 points it is within 1% of the lowest possible value, and it rises at 3 of the 39 steps of `n`, by at most 0.11% (the count of rises was computed after the run), and the largest singular value never
+exceeds 0.9994. The prediction P1 **failed** in its part (b): it said that with all
+kicks the test loss at 40 points would be under 1.5 times the loss at 200 points, and it
+is 6.2 times (0.0619 against 0.0099). The ratio measures how much is still to be learned
+from 40 points and not a peak, so the part was a poor test, and it is reported as
+failed.*
+
+![Two panels of dots on log axes: the extra loss of a fitted gain against the true spread for 1 000 draws, each with the bound of its draw as a cross. Left: the gain fitted with the noise in it; every dot is at or under its cross. Right: the gain 1, fitted with the noise left out; most dots are far above their crosses, at an extra loss near 1 at every spread.](sample-spread-and-floor.png)
+
+*Graph of Theorem 10, **measured** by the section C13. Left: 1 000 draws of a true spread, a noise and a sample of 2 to 50 points. The extra loss of the fitted gain is under the bound in every draw, and the extra loss measured on 200 000 new points is within the tolerance of the formula in every draw. One part of the check **failed as it was written**: the formula and the difference of the two losses were to agree to 1e-9 as a ratio, and in 2 of the 1 000 draws the ratio was off by up to 1.3e-9. In those draws the two losses are almost equal and their difference is at the rounding of the computer (the largest difference itself is 1.2e-15, computed after the run). Right, the control: a gain fitted with the noise left out is 1 at every spread, and its extra loss is above the bound in 89% of the draws.*
+
+### Theorem 11 (with a skip the trip is the noise share)
+
+> Write the denoiser as the noisy point plus a correction, `noisy + residual_gain ×
+> noisy`. From a start at zero the correction has to travel `noise² / (spread + noise²)`,
+> and a denoiser without the skip has to travel `spread / (spread + noise²)`. The two
+> trips add to 1, and the skip is the shorter one exactly when `noise² < spread`
+> (**proved**).
+
+```lean
+theorem with_a_skip_the_trip_is_the_noise_share
+    (spread noise : ℝ)
+    (the_spread_is_not_negative : 0 ≤ spread)
+    (there_is_noise : noise ≠ 0) :
+    let trip_without_a_skip := |GET_BEST_GAIN spread noise - 0|      -- the gain itself is trained
+    let trip_with_a_skip := |(GET_BEST_GAIN spread noise - 1) - 0|   -- the gain is 1 + residual_gain
+    trip_without_a_skip = spread / (spread + noise ^ 2)
+      ∧ trip_with_a_skip = noise ^ 2 / (spread + noise ^ 2)
+      ∧ trip_without_a_skip + trip_with_a_skip = 1
+      ∧ (trip_with_a_skip < trip_without_a_skip ↔ noise ^ 2 < spread) := by
+```
+
+*Read aloud:* the distance from zero to the best gain is the share of the spread in
+`spread + noise²`, and the distance from zero to the best gain minus one is the share of
+the noise.
+
+**Idea of the proof.** The best gain is between 0 and 1 (Theorem 12), so its distance
+from 0 is itself and its distance from 1 is one minus itself.
+
+**What it says about skips.** A skip is the right start when the noise is small compared
+with the data, where the denoiser is close to "return the input", and the wrong start
+when the noise is large, where it is close to "return the mean". This is why a diffusion
+network is asked to predict the noise at low noise levels ([@ho2020denoising],
+**recollected**), and why a later design weights its skip by
+`spread / (spread + noise²)` for the spread of the whole data set
+([@karras2022elucidating], **recollected**). That weight is the best gain of this page:
+with it the trip of the linear part is zero at every noise level, and the network is
+left with what a linear denoiser cannot do.
+
+![Five panels. Left column: the two trips against the noise squared over the spread, crossing at 1, and under it the loss after 100 steps for both, which also cross at 1. Right column: the loss of a plain network and of a network with a skip against the step at the noises 0.1, 3 and 1.14; the skip is lower at 0.1 and higher at 3 and at 1.14.](skip-or-no-skip.png)
+
+*Graph of Theorem 11, **measured** by the sections C8 and P4. Left: the linear model. In
+all 931 draws where the two trips differ by more than 0.05, the one with the shorter
+trip has the lower loss after 100 steps, and at `noise² = spread` the two losses agree to
+1.8e-15. Right: two tanh networks from the same start, one with a skip, 200 steps, one
+seed. The prediction P4 **held**: at the noise 0.1 the skip has the lower loss (0.0099
+against 0.0162), and at the noise 3 the plain network has (1.150 against 1.222). At the
+noise 1.14, where `noise²` is about the spread of the training set, the plain network was
+a little lower (0.640 against 0.657); no prediction was made for it.*
+
+### Theorem 12 (the loss is a parabola in the gain, and the best gain is below one)
+
+> For any clean points and kicks of noise that are not correlated, the mean squared
+> error of `gain × noisy` is `(gain − 1)² × spread + gain² × noise²`. It equals its lowest
+> value, `spread × noise² / (spread + noise²)`, plus `(spread + noise²) × (gain −
+> best_gain)²`. The best gain is at least 0 and below 1. At a gain of zero the loss is
+> the spread at every noise level; at the best gain it rises with the noise (**proved**).
+
+```lean
+theorem the_loss_of_a_linear_denoiser_is_a_parabola_in_its_gain
+    {Example : Type*} [Fintype Example]
+    (clean kick : Example → ℝ)
+    (spread noise gain : ℝ)
+    (the_spread_is_the_mean_square_of_the_points :
+      (∑ example_, clean example_ ^ 2) / Fintype.card Example = spread)
+    (the_noise_squared_is_the_mean_square_of_the_kicks :
+      (∑ example_, kick example_ ^ 2) / Fintype.card Example = noise ^ 2)
+    (the_kicks_are_not_correlated_with_the_points :
+      (∑ example_, clean example_ * kick example_) / Fintype.card Example = 0) :
+    let noisy := fun example_ => clean example_ + kick example_
+    let mean_squared_error :=
+      (∑ example_, (gain * noisy example_ - clean example_) ^ 2) / Fintype.card Example
+    mean_squared_error = GET_DENOISING_LOSS spread noise gain := by
+```
+
+*Read aloud:* take any finite set of clean points and kicks. If the mean square of the
+points is `spread`, that of the kicks is `noise²` and the mean of their products is zero,
+then the mean squared error is the formula.
+
+```lean
+theorem the_loss_is_its_lowest_value_plus_the_curvature_times_the_squared_gap
+    (spread noise gain : ℝ)
+    (there_is_something_to_fit : 0 < spread + noise ^ 2) :
+    let best_gain := GET_BEST_GAIN spread noise
+    let lowest_loss := spread * noise ^ 2 / (spread + noise ^ 2)   -- what no gain removes
+    let curvature := spread + noise ^ 2                            -- half the sharpness
+    GET_DENOISING_LOSS spread noise gain = lowest_loss + curvature * (gain - best_gain) ^ 2 := by
+```
+
+```lean
+theorem the_best_gain_is_at_least_zero_and_below_one
+    (spread noise : ℝ)
+    (the_spread_is_not_negative : 0 ≤ spread)
+    (there_is_noise : noise ≠ 0) :
+    0 ≤ GET_BEST_GAIN spread noise ∧ GET_BEST_GAIN spread noise < 1 := by
+```
+
+```lean
+theorem before_training_the_loss_is_the_same_at_every_noise_level_and_after_it_rises_with_the_noise
+    (spread less_noise more_noise : ℝ)
+    (the_spread_is_positive : 0 < spread)
+    (less_noise_is_not_negative : 0 ≤ less_noise)
+    (there_is_more_noise : less_noise < more_noise) :
+    let loss_at_the_start_with_less := GET_DENOISING_LOSS spread less_noise 0
+    let loss_at_the_start_with_more := GET_DENOISING_LOSS spread more_noise 0
+    let loss_at_the_fit_with_less :=
+      GET_DENOISING_LOSS spread less_noise (GET_BEST_GAIN spread less_noise)
+    let loss_at_the_fit_with_more :=
+      GET_DENOISING_LOSS spread more_noise (GET_BEST_GAIN spread more_noise)
+    loss_at_the_start_with_less = spread
+      ∧ loss_at_the_start_with_more = spread
+      ∧ loss_at_the_fit_with_less < loss_at_the_fit_with_more := by
+```
+
+**Idea of the proof.** The error on one noisy point is
+`(gain − 1) × clean + gain × kick`. Square it and average: the cross term is zero. Then
+complete the square in the gain.
+
+**What it says about the four claims.** The third claim of
+[the theorem for sines](../../the-squiggly-line-theorem/the-sine/README.md) is that the
+loss is flat in the squeeze, and the squeeze of this page is the noise level (Theorem 2).
+For a denoiser that starts at zero the claim holds before training: the loss is the
+spread whatever the noise, so the loss at step zero says nothing about the noise level.
+After training it does not hold: the lowest loss rises with the noise. Both halves are
+proved. And since the best gain is below 1, the fitted linear denoiser never makes a
+change of its input larger: its slope limit is under 1 at every noise level, where the
+ideal denoiser of two points has the slope `(half_gap / noise)²`.
+
+*Graph: the figure "The model in one picture" above (all three bowls pass through the
+loss 1 at the gain 0, and their lowest points rise with the noise), and the right panel
+of the figure under the corollary of Theorem 2, **measured** by the section C11.
+At a gain of 0 the measured loss is the sample spread at both noise levels with no gap at all, and the lowest measured loss is the formula to 5.9e-16. One part of the check failed as it was written; the caption of that figure says which.*
+
+### Theorem 13 (more noise: a nearer fit, a faster clock, and more even clocks)
+
+> With more noise the best gain is nearer to a start at zero and the factor of a step is
+> smaller, so the gap shrinks faster. A direction with more spread has the smaller
+> factor: strong directions are learned first. The ratio of the sharpness of a strong
+> direction to that of a weak one is `(strong + noise²) / (weak + noise²)`, which is below
+> `strong / weak` (**proved**).
+
+```lean
+theorem more_noise_starts_nearer_and_shrinks_the_gap_faster
+    (spread less_noise more_noise learning_rate : ℝ)
+    (the_spread_is_positive : 0 < spread)
+    (less_noise_is_not_negative : 0 ≤ less_noise)
+    (there_is_more_noise : less_noise < more_noise)
+    (learning_rate_pos : 0 < learning_rate) :
+    let gap_at_the_start_with_less := GET_BEST_GAIN spread less_noise
+    let gap_at_the_start_with_more := GET_BEST_GAIN spread more_noise
+    let factor_with_less := 1 - learning_rate * GET_SHARPNESS spread less_noise
+    let factor_with_more := 1 - learning_rate * GET_SHARPNESS spread more_noise
+    gap_at_the_start_with_more < gap_at_the_start_with_less
+      ∧ factor_with_more < factor_with_less := by
+```
+
+```lean
+theorem the_direction_with_more_spread_is_learned_first
+    (weak_spread strong_spread noise learning_rate : ℝ)
+    (the_strong_direction_has_more_spread : weak_spread < strong_spread)
+    (learning_rate_pos : 0 < learning_rate) :
+    let factor_of_the_strong := 1 - learning_rate * GET_SHARPNESS strong_spread noise
+    let factor_of_the_weak := 1 - learning_rate * GET_SHARPNESS weak_spread noise
+    factor_of_the_strong < factor_of_the_weak := by
+```
+
+```lean
+theorem noise_makes_the_clocks_of_two_directions_more_alike
+    (weak_spread strong_spread noise : ℝ)
+    (the_weak_spread_is_positive : 0 < weak_spread)
+    (the_strong_direction_has_more_spread : weak_spread < strong_spread)
+    (there_is_noise : noise ≠ 0) :
+    let ratio_with_noise := GET_SHARPNESS strong_spread noise / GET_SHARPNESS weak_spread noise
+    let ratio_without_noise := strong_spread / weak_spread
+    ratio_with_noise < ratio_without_noise := by
+```
+
+*Read aloud (the third):* the sharpness of the strong direction over the sharpness of the
+weak one is below the spread of the strong direction over the spread of the weak one,
+whenever there is noise.
+
+**Idea of the proof.** All three compare `spread + noise²` for two values of the spread
+or of the noise. Adding the same `noise²` to two different spreads brings their ratio
+nearer to 1.
+
+**What it says about training.** The clock of a direction is
+`1 / (learning_rate × sharpness)`, as in the chapter
+[Strong directions first](../../fundamentals-strong-directions-first/spectral-bias/README.md).
+Without noise the clocks of two directions differ by the ratio of their spreads, which
+for real data is many thousands. Noise adds the same amount to every sharpness, so at a
+high noise level all directions are learned at almost the same rate, and at a low noise
+level the weak directions wait. A denoiser has less to learn at high noise and learns it
+faster.
+
+![Three panels. Left: the ratio of the sharpness of a direction of spread 4 to one of spread 0.04 against the noise on a log axis, falling from 100 towards 1. Middle: the gains of the two directions against the step at the noise 0; the strong one reaches its best gain in about ten steps and the weak one takes about a thousand. Right: the same at the noise 1; both reach their best gains within about thirty steps.](noise-evens-the-clocks.png)
+
+*Graph of Theorem 13, **measured** by the section C4. In all 1 000 draws the larger noise
+has the smaller best gain and the smaller factor, the stronger direction has the smaller
+factor, the ratio of the sharpnesses is below the ratio of the spreads, and the number
+of steps to within 1% is no larger at the larger noise.*
+
+![Two panels. Left: the loss above the ideal loss, as a share of the ideal loss, against the step on log axes for networks trained at the noises 0.25, 0.5, 1 and 2, with a line at ten percent; the three larger noises are under the line by the first measurement at 20 steps and the noise 0.25 crosses it later. Right: the steps to within ten percent against the noise: 60, 20, 20, 20.](noisier-task-is-learned-faster.png)
+
+*The same question for a network, **measured** by the section P2 (a tanh network, 8
+training points on a line, one seed). The prediction P2 **held**: the number of steps
+until the loss is within 10% of the ideal loss is 60, 20, 20 and 20 at the noises 0.25,
+0.5, 1 and 2. The loss was measured every 20 steps, so the last three cannot be told
+apart. After 4 000 steps the loss at the noise 0.25 is 0.0546 against an ideal 0.0540,
+and at the three larger noises it is the ideal loss to four digits.*
+
+### Theorem 14 (weight decay is more noise)
+
+> Adding the penalty `decay × gain²` to the loss gives the loss at the squared noise
+> `noise² + decay`. So the best gain with weight decay is `spread / (spread + noise² +
+> decay)` (**proved**).
+
+```lean
+theorem weight_decay_is_more_noise
+    (spread noise decay gain : ℝ)
+    (the_decay_is_not_negative : 0 ≤ decay) :
+    let loss_with_decay := GET_DENOISING_LOSS spread noise gain + decay * gain ^ 2
+    let larger_noise := √(noise ^ 2 + decay)
+    loss_with_decay = GET_DENOISING_LOSS spread larger_noise gain := by
+```
+
+*Read aloud:* the loss plus `decay × gain²` is the loss at the noise `√(noise² + decay)`.
+
+**Idea of the proof.** The noise enters the loss only as `gain² × noise²`. The penalty
+has the same form.
+
+**What it says about training.** For a linear model the two are one dial, in both
+directions: noise added to the inputs is a penalty on the weights
+([@bishop1995training], **recollected**). A denoiser already has the penalty `noise²` on
+every gain, and weight decay on top of it is as if the noise were larger. With the
+spread 1 and the noise 1, a decay of 2 gives the best gain `1 / 4`, which is the best
+gain at the noise `√3`.
+
+![Six panels. Top left: the best gain against the weight decay for the linear model, measured dots on the curve of the best gain at the larger noise. Top right: for a trained network, the noise at which the ideal denoiser matches it best against the weight decay; it falls from 0.48 to 0.46 while the linear rule rises from 0.50 to 0.53. Bottom: the trained network at four weight decays with the ideal denoiser at the matched noise; with more decay the network is straighter at its ends than any ideal denoiser.](weight-decay-is-noise.png)
+
+*Graph of Theorem 14, **measured** by the sections C5 and P3. Top left: the linear
+model; over 1 000 draws the loss with decay is the loss at the larger noise to 5.0e-16.
+The rest: a tanh network trained at the noise 0.5 with four weight decays, one seed. The
+prediction P3 **failed**: it said that the network with more weight decay would look
+like the ideal denoiser of a higher noise. The matched noise was 0.478, 0.459, 0.453
+and 0.459 at the decays 0, 0.003, 0.01 and 0.03, so it did not rise, and the match got
+worse (a mean squared difference of 2.6e-4 without decay and 8.8e-3 at the largest). In
+a network the decay is on the weights of every layer and not on a gain, and it did
+something else: it made the ends of the curve straighter. The theorem is for the linear
+model only.*
+
+### Theorem 15 (pruning a direction costs its best gain times its spread)
+
+> Setting the gain of a direction to zero raises the loss by `best_gain × spread`, which
+> is `spread² / (spread + noise²)` and at most `spread² / noise²` (**proved**).
+
+```lean
+theorem pruning_a_direction_costs_its_best_gain_times_its_spread
+    (spread noise : ℝ)
+    (the_spread_is_not_negative : 0 ≤ spread)
+    (there_is_noise : noise ≠ 0) :
+    let loss_when_pruned := GET_DENOISING_LOSS spread noise 0
+    let lowest_loss := GET_DENOISING_LOSS spread noise (GET_BEST_GAIN spread noise)
+    let cost := loss_when_pruned - lowest_loss
+    cost = GET_BEST_GAIN spread noise * spread ∧ cost ≤ spread ^ 2 / noise ^ 2 := by
+```
+
+**Idea of the proof.** At a gain of zero the loss is the spread. The lowest loss is
+`spread × noise² / (spread + noise²)`. Subtract.
+
+**What it says about pruning.** A direction whose spread is far below `noise²` costs
+about `spread² / noise²` to drop, which is far below the spread itself. With the noise 1,
+a direction of spread 0.1 costs 0.009 and one of spread 1 costs 0.5. So at a high noise
+level almost every direction of the data can be pruned from a denoiser, and at a low
+noise level almost none: the same statement as "a denoiser at high noise only needs the
+coarse shape of the data". This is the rule of the chapter
+[Lottery tickets](../../connection-to-generalisation-and-robustness/lottery-ticket/README.md),
+with the strength of a direction written out.
+
+*Graph: the left panel of the figure under Theorem 9, **measured** by the section C6:
+the cost of pruning at the noise 1 against the spread, on the formula, with the bound
+`spread² / noise²`. Over 1 000 draws the formula holds to 1.4e-14 and the cost is under
+the bound in every draw.*
+
+### Theorem 16 (less noise is flatter and farther, and another scale takes the same steps)
+
+> With less noise the sharpness is smaller and the best gain is larger, so the fit is
+> flatter and farther from a start at zero. And if the gain is written as `scale ×
+> weight` and the learning rate is divided by `scale²`, gradient descent on the weight
+> moves the gain exactly as before (**proved**).
+
+```lean
+theorem less_noise_is_flatter_and_farther
+    (spread less_noise more_noise : ℝ)
+    (the_spread_is_positive : 0 < spread)
+    (less_noise_is_not_negative : 0 ≤ less_noise)
+    (there_is_more_noise : less_noise < more_noise) :
+    GET_SHARPNESS spread less_noise < GET_SHARPNESS spread more_noise
+      ∧ GET_BEST_GAIN spread more_noise < GET_BEST_GAIN spread less_noise := by
+```
+
+```lean
+theorem a_rescaled_weight_with_its_step_divided_by_the_scale_squared_takes_the_same_steps
+    (spread noise learning_rate scale weight : ℝ)
+    (the_scale_is_not_zero : scale ≠ 0) :
+    let gain := scale * weight
+    let slope_in_the_gain := 2 * (gain - 1) * spread + 2 * gain * noise ^ 2
+    let slope_in_the_weight := scale * slope_in_the_gain           -- the chain rule
+    let weight_after := weight - learning_rate / scale ^ 2 * slope_in_the_weight
+    scale * weight_after = TAKE_STEP spread noise learning_rate gain := by
+```
+
+*Read aloud (the second):* one step on the weight, with the learning rate divided by the
+scale squared, then multiplied by the scale, is one step on the gain.
+
+**Idea of the proof.** The slope in the weight is `scale` times the slope in the gain, by
+the chain rule. The step in the weight is that slope times `learning_rate / scale²`, and
+multiplying by `scale` to get back to the gain leaves `learning_rate` times the slope in
+the gain.
+
+**What it says about flat minima and about kernels.** The chapter
+[Flat minima](../../connection-to-regularisation-losses-and-games/flat-minima/README.md)
+says that flatter means farther and that rescaling the weights changes the flatness and
+not the model. Both are exact here. The sharpness in the weight is `scale²` times the
+sharpness in the gain, so it can be made any number without changing one output, and
+what is left unchanged is `learning_rate × sharpness`. The second statement is also the
+chapter
+[Same kernel](../../connection-to-similarity-and-counting/same-kernel-early-access/README.md)
+for this model: the kernel of `scale × weight × noisy` is `scale²` times the kernel of
+`gain × noisy`, and two models whose learning rate times kernel agree make the same
+predictions at every step.
+
+![Three panels. Left: the sharpness against the noise for three spreads, rising. Middle: the best gain against the noise for the same spreads, falling. Right: the gain against the step for three scales of the weight; with the learning rate divided by the scale squared the three coincide, and with the rate not divided the scale 0.5 is slow and the scale 3 overshoots.](flatter-and-farther.png)
+
+*Graph of Theorem 16, **measured** by the section C9. Left and middle: in all 1 000 draws the smaller noise has the smaller sharpness and the larger best gain. Right: the spread 1 and the noise 0.5. With the learning rate divided by the scale squared, 50 steps on the weight give the same gains as 50 steps on the gain to 3.9e-15, for scales from 0.2 to 5 of either sign. With the rate not divided the gains differ in every draw judged.*
+
+### Theorem 17 (for bell-shaped data the ideal denoiser is this one, at any depth)
+
+> If the clean points follow a bell curve with the variance `spread`, the noisy points
+> follow a bell curve with the variance `spread + noise²`, and Tweedie's formula
+> (Theorem 5) gives the ideal denoiser `best_gain × input`. A stack of linear layers is
+> one gain, the product of the gains of the layers (**proved**).
+
+```lean
+theorem for_a_bell_the_ideal_denoiser_is_the_linear_denoiser_with_the_best_gain
+    (spread noise log_of_the_height input : ℝ)
+    (there_is_something_to_fit : 0 < spread + noise ^ 2) :
+    let log_density := fun place : ℝ =>
+      log_of_the_height - place ^ 2 / (2 * (spread + noise ^ 2))   -- the logarithm of a bell of variance spread + noise²
+    let slope_of_the_log_density := -input / (spread + noise ^ 2)
+    let tweedie := input + noise ^ 2 * slope_of_the_log_density
+    HasDerivAt log_density slope_of_the_log_density input
+      ∧ tweedie = GET_BEST_GAIN spread noise * input := by
+```
+
+*Read aloud:* the logarithm of a bell of variance `spread + noise²` has the slope
+`−input / (spread + noise²)`, and the input plus `noise²` times that slope is the best
+gain times the input.
+
+```lean
+theorem a_bell_with_noise_added_is_a_wider_bell
+    {Outcome : Type*} {measurable_outcomes : MeasurableSpace Outcome}
+    {chance : MeasureTheory.Measure Outcome}
+    (spread noise_squared : NNReal)
+    (clean kick : Outcome → ℝ)
+    (the_kicks_do_not_depend_on_the_points : ProbabilityTheory.IndepFun clean kick chance)
+    (the_points_follow_a_bell :
+      ProbabilityTheory.HasLaw clean (ProbabilityTheory.gaussianReal 0 spread) chance)
+    (the_kicks_follow_a_bell :
+      ProbabilityTheory.HasLaw kick (ProbabilityTheory.gaussianReal 0 noise_squared) chance) :
+    let noisy := clean + kick
+    chance.map noisy = ProbabilityTheory.gaussianReal 0 (spread + noise_squared) := by
+```
+
+*Read aloud:* if the clean points and the kicks are independent and each follows a bell
+curve centred at zero, their sum follows the bell curve whose variance is the sum of the
+two variances.
+
+```lean
+theorem a_stack_of_linear_layers_is_one_gain
+    (gains : List ℝ)
+    (noisy_input : ℝ) :
+    let through_the_stack := gains.foldr (fun gain signal => gain * signal) noisy_input
+    through_the_stack = gains.prod * noisy_input := by
+```
+
+**Idea of the proof.** The first is a derivative and one line of algebra. The second is
+Mathlib's theorem on the sum of two independent Gaussian numbers. It is the statement
+"the density of the noisy points is the heated density of the clean points" for a bell:
+heat for the time `noise² / 2` widens a bell of variance `spread` to the variance
+`spread + noise²`. For other densities that statement is still not in Lean. The third is
+an induction on the number of layers.
+
+**What it says about depth.** For bell-shaped data no denoiser of any depth or shape
+beats one gain per direction, and more linear layers add no function. For two training
+points the ideal denoiser is one tanh unit, exactly (Theorem 2). And on a line the ideal
+denoiser of any training set keeps the order of its inputs (Theorem 3), so it has no
+turns, and turns are what a layer buys in the chapter
+[Depth against width](../../fundamentals-depth-against-width/depth-against-width/README.md).
+So in these cases depth buys nothing. Whether it buys something for a denoiser of points
+in many dimensions is **open** here.
+
+![Three panels. Left: the mean of the clean point in 40 bins of the noisy point for bell-shaped data, dots on the straight line best gain times input. Middle: the same for clean points that are minus one or one; the dots follow a tanh and not the best straight line. Right: the histogram of the noisy points on the bell of variance 2.14.](bell-denoiser-is-linear.png)
+
+*Graph of Theorem 17, **measured** by the section C10 (200 000 points). Left: for a bell
+of variance 1.5 and noise of variance 0.64, every bin mean is within 0.023 of
+`best_gain × input`. Middle, the control: for clean points −1 or 1 the bin means follow
+the tanh of Theorem 2, and 38 of the 40 bins are further than 0.03 from the best
+straight line. This is what the linear denoiser cannot do: it cannot be steep between
+two training points and flat beyond them, so it cannot copy a training set. Right: the
+variance of the noisy points is 2.1405 against 2.14.*
+
+### What made every row provable
+
+The table at the end of this page had ten rows marked open before this section. The
+linear denoiser closes them, and it is worth saying why it could, because the reason is a
+recipe.
+
+- **The loss is an exact parabola in the weights.** Every habit of the table "If you
+  train models" is proved in its own chapter for a model whose features do not change in
+  training. A model that is linear in its weights is that model exactly, not nearly.
+- **The data enter through one number per direction, and the noise through one number.**
+  Everything above is a statement about two expressions: the curvature `spread + noise²`
+  and the best gain `spread / (spread + noise²)`.
+- **The noise is inside the loss.** That is what gives the floor (Theorem 10), the
+  evened clocks (Theorem 13) and the equivalence with weight decay (Theorem 14). A model
+  without noise in its loss has none of the three for nothing.
+
+What the recipe does not reach is on this page too. The linear denoiser cannot copy a
+training set or follow the tanh of two points, and the three rows that are still
+measured (benign overfitting, and the network halves of spectral bias and double
+descent) are about that part. Two of the four predictions about networks failed, and
+one of them (weight decay) is a statement that is proved for the linear model. So a
+model with every row proved can be built by splitting it: a linear part that is proved,
+which is the skip weighted by the best gain (Theorem 11), and a network for the rest,
+which can only be measured. The designs cited under Theorem 11 are built that way.
+
+## 13. Why this is not a time machine
 
 The name of the page promises heat run backwards. Three things on the page say it is not
 that.
@@ -791,7 +1546,7 @@ backwards. It moves points so that their density at each noise level is the heat
 of the data ([@song2021score], **recollected**). Each single path goes to a place that the
 data set makes likely, and never back to a place it came from.
 
-## 13. What to do with it
+## 14. What to do with it
 
 - **Think in the ratio of the gap to the noise.** The denoiser's shape depends only on the
   gaps between training points over the noise level (Theorem 7, **proved**). A noise level
@@ -807,10 +1562,34 @@ data set makes likely, and never back to a place it came from.
   ideal denoiser returns the nearest training point (Theorem 4, **proved**). If your samples must not be training points, the gap between your network and the ideal denoiser at low noise is what keeps them apart, and a small data set closes it ([@gu2025memorization], **recollected**). Check samples against their nearest training point (**measured** here: all of the ideal denoiser's samples were within 0.05 of one, and 40% of the network's).
 - **Do not try to recover fine detail by undoing a blur.** Sharpening multiplies the error
   at each frequency by `exp(frequency² × time)` (Theorem 6, **proved**). Detail that a
-  model adds to a blurred input comes from its training data (Section 12).
+  model adds to a blurred input comes from its training data (Section 13).
 - **Count the robustness you pay at low noise.** For two training points the smallest
   change of the input that tips the ideal denoiser from one to the other is divided by
   the square of the factor by which the noise falls (Theorem 2, **proved**).
+- **Set the learning rate by the noisiest level.** The sharpness of the linear part is
+  `2 × (spread + noise²)` (Theorem 8, **proved**), so a rate that is stable at low noise
+  can blow up at high noise. Scale the loss or the output of each noise level by its
+  `spread + noise²` so that every level has the same sharpness, as
+  [@karras2022elucidating] do (**recollected**).
+- **Weight the skip by `spread / (spread + noise²)`.** A plain skip is the shorter trip
+  only while `noise² < spread` (Theorem 11, **proved**; in a small network the skip won
+  at the noise 0.1 and lost at the noise 3, **measured**, one seed). With that weight the
+  linear part is right from the first step at every noise level.
+- **Tell the denoiser the noise level.** One gain for two noise levels is the best gain
+  of neither, and moving it to suit one costs the other the curvature times the squared
+  move (Theorem 9, **proved**).
+- **Draw fresh noise at every step, above all with few training points.** With the loss
+  averaged over the noise, `noise²` is a floor under every direction and a small sample
+  cannot blow the fit up (Theorem 10, **proved**). Fitted to one stored noisy copy of
+  each point, a linear denoiser had a test loss 225 times higher at 40 points in 40
+  dimensions than at 200 (**measured**).
+- **Count weight decay as extra noise, for the linear part only.** There the two are the
+  same dial (Theorem 14, **proved**). In a small tanh network weight decay did not act
+  like more noise (the prediction **failed**, one seed), so do not tune one in place of
+  the other.
+- **At a high noise level, spend the model on the strong directions.** Dropping a
+  direction costs `spread² / (spread + noise²)` (Theorem 15, **proved**), which is next
+  to nothing for every direction whose spread is far below `noise²`.
 
 ## How this meets the squiggly line
 
@@ -826,25 +1605,43 @@ follow can be tipped by a small change of its input (Theorem 2) and copies its t
 (Theorem 4). Heat is the squeeze run the other way: it makes a line less squiggly, and it
 cannot be made to give the squiggles back (Theorem 6).
 
+Section 12 is the part of the denoiser that has no squiggles: one slope in each
+direction, below 1 (Theorem 12). Everything about its training could be proved because
+nothing in it turns. The subject of the squiggly line theorem, a line that gets near its
+training points by getting steep, is the part that the linear denoiser cannot do
+(Theorem 17 and its control), and it is the part of this page that could only be
+measured.
+
 ## What is not shown
 
 - Theorems 1, 2, 3 and 5 are for points on a line. Theorems 4 and 7 (the scale law) are
   for any number of dimensions. The slope of the ideal denoiser in several dimensions is a
   matrix, the spread of the training points in every direction over the noise squared, and
-  nothing about it is proved here.
+  nothing about it is proved here. The linear denoiser of Section 12 is proved one
+  direction at a time; that the loss of a matrix denoiser is the sum over the directions
+  is **recollected**.
 - Theorem 2 is for two training points. With more points, lowering the noise is not a
   squeeze of one curve: each pair of neighbours has its own gap.
 - Theorem 6 is about curves and their waves. That the density of the noisy points is the
   heated density of the clean points is proved here only in the form "every wave measured
   on the points fades" (`noise_on_the_points_fades_every_wave_measured_on_them`). The
-  statement about densities themselves (a bell heated is a wider bell) is not in Lean.
-- Nothing is proved about a trained network. Section 11 is **measured** on small networks,
-  one seed each. Why a trained network draws new points, and which ones, is the subject of
-  the papers cited there and is not derived here.
+  statement about densities themselves is in Lean only for a bell (Theorem 17: a bell
+  heated is a wider bell).
+- Nothing is proved about a trained network that is not linear. Section 11 and the
+  network halves of Section 12 are **measured** on small networks, one seed each, and two
+  of the four predictions about networks in Section 12 failed. Why a trained network
+  draws new points, and which ones, is the subject of the papers cited in Section 11 and
+  is not derived here.
 - That the sampler moves the points so that their density follows the heat equation
   backwards is **recollected**, not proved. The notebook checks only where the samples end.
-- The rows of the table below that are **open** were not studied: how fast the network
-  learns the denoiser, double descent, and the nine habits of training.
+- Three checks of the notebook of Section 12 **failed as they were written** (C3, C11 and
+  C13). Each failed in a tolerance or in the wording of the check, and the captions under
+  Theorem 8, the corollary of Theorem 2 and Theorem 10 say how. They are not counted as
+  passed.
+- Two rows of the table below are not settled by a proof. Benign overfitting is
+  **measured** only. Depth is settled for the cases of Theorem 17 (bell-shaped data, two
+  points, points on a line) and is **open** for points in many dimensions. Normalisation
+  was not studied.
 
 ## The four claims on this page
 
@@ -860,21 +1657,21 @@ failed). Where a claim is proved in both directions, ✅ marks what is proved to
 |---|---|---|
 | Squeezed | proved | Theorem 2: for two training points, the ideal denoiser at a noise divided by a factor is the denoiser squeezed by the factor squared, so it is closer and steeper by that much. Theorem 7: only the ratio of the gaps to the noise counts. |
 | Vanishes | proved | Theorem 4: the distance from the output of the ideal denoiser to the nearest training point goes to zero with the noise, faster than any power of it. This is the denoiser's own form of the claim: the distance is from its output to a training point. |
-| Flat | ❌ proved false | The squeeze of this model is the noise level (Theorem 2), and the error is not flat in it. For two training points the least possible error at an input is the squared half gap minus the output squared, and at every input but the one half way a lower noise gives a strictly lower least error (Section 6). **Measured** for two points: the least error averaged over the noisy points is 0.069 at the noise 0.5 and 0.94 at the noise 4. |
-| Warp | 🟧 argued, ❌ proved false | No target outside the region the training points span is ever returned (`ideal_denoiser_stays_inside_the_examples`), so no warp of the input fits one. Inside, on a line, the denoiser is continuous and keeps the order of its inputs (Theorem 3), so it takes every value between the lowest and the highest training point at some input; how small the warp is was not studied. |
-| Learns faster | open | Not studied. |
-| Double descent | open | Not studied. |
-| Robustness | proved | Theorem 2: for two training points the smallest change of the input that changes the answer is divided by the square of the factor by which the noise falls. Theorem 3: the slope is at most half the width of the data over the noise, squared, and two points reach it. |
-| Spectral bias | measured | Section 11, one network and one seed: after training, the network has the slope of the ideal denoiser where that is gentle (0.23 against 0.25 at the noise 2) and not where it is steep (3.8 against 100 at the noise 0.1, and 3.0 against 400 at 0.05). The order in which the two parts are learned during training was not measured. |
+| Flat | ✅ proved, ❌ proved false | The squeeze of this model is the noise level (Theorem 2). ✅ Before training: a linear denoiser at a gain of zero has the loss `spread` at every noise level (Theorem 12). ❌ After training the error is not flat in the noise: the lowest loss of the linear denoiser, `spread × noise² / (spread + noise²)`, rises with the noise (Theorem 12). For two training points the least possible error at an input is the squared half gap minus the output squared, and at every input but the one half way a lower noise gives a strictly lower least error (Section 6). **Measured** for two points: the least error averaged over the noisy points is 0.069 at the noise 0.5 and 0.94 at the noise 4. |
+| Warp | ✅ proved, ❌ proved false | ✅ For two training points and any target strictly between them, the ideal denoiser returns the target at the input `noise² / half_gap × artanh(target / half_gap)`, and that input is divided by the factor squared when the noise is divided by the factor (the corollary of Theorem 2). ❌ No target outside the region the training points span is ever returned (`ideal_denoiser_stays_inside_the_examples`), so no warp of the input fits one. For more than two points on a line the denoiser is continuous and keeps the order of its inputs (Theorem 3), so it takes every value between the lowest and the highest training point at some input; how small the warp is there was not studied. |
+| Learns faster | proved | Theorem 13, for the linear denoiser: with more noise the fit is nearer to a start at zero and each step multiplies the gap by a smaller factor. Theorem 8: the number of steps is set by the factor. **Measured** for a network, one seed: 60 steps to within 10% of the ideal loss at the noise 0.25, and 20 at the noises 0.5, 1 and 2 (the prediction held; the loss was measured every 20 steps). |
+| Double descent | 🟨 measured, ❌ proved false | ❌ Theorem 10: a gain fitted with the loss averaged over the noise costs at most `(sample_spread − spread)² / (spread + noise²)` extra on new points, so no small spread can blow the fit up. **Measured** (a linear denoiser in 40 dimensions, medians of 20 repeats): fitted on all kicks the test loss has no peak, and fitted on one stored kick per point it peaks at 40 training points, at 225 times its value at 200. One part of the prediction failed (the caption under Theorem 10). |
+| Robustness | proved | Theorem 2: for two training points the smallest change of the input that changes the answer is divided by the square of the factor by which the noise falls. Theorem 3: the slope is at most half the width of the data over the noise, squared, and two points reach it. The fitted linear denoiser has a slope below 1 at every noise level (Theorem 12). |
+| Spectral bias | proved | Theorem 13, for the linear denoiser: the direction with more spread is learned first, and noise brings the clocks of two directions nearer (`(strong + noise²) / (weak + noise²)` against `strong / weak`). **Measured** for a network: Section 11, one network and one seed: after training, the network has the slope of the ideal denoiser where that is gentle (0.23 against 0.25 at the noise 2) and not where it is steep (3.8 against 100 at the noise 0.1, and 3.0 against 400 at 0.05). The order in which the two parts are learned during training was not measured. |
 | Benign overfitting | measured | Section 11, one network and one seed for each line. A perfect fit is not benign here: the ideal denoiser, which no model beats on the loss, copies its training set (Theorem 4, and all 2 000 samples within 0.05 of a training point). The trained network does not reach that fit, and 60% of its samples are new points within 0.05 of the line. A network trained until it copies was not measured. |
-| Depth separation | open | Not studied. |
-| Skip and norm | open | Not studied. |
-| Weight decay | open | Not studied. |
-| Flat minima | open | Not studied. |
-| Pruning | open | Not studied. |
-| Forgetting | open | Not studied. |
-| Edge of stability | open | Not studied. |
-| Same kernel | open | Not studied. |
+| Depth separation | ❌ proved false | Theorem 17: a stack of linear layers is one gain, and for bell-shaped data one gain in each direction is the ideal denoiser. Theorem 2: for two training points the ideal denoiser is one tanh unit. Theorem 3: on a line the ideal denoiser keeps the order of its inputs, so it has no turns for depth to buy. For points in many dimensions the question is **open**. |
+| Skip and norm | proved | Theorem 11: from a start at zero the trip is `noise² / (spread + noise²)` with a skip and `spread / (spread + noise²)` without, so the skip is the shorter trip exactly when `noise² < spread`. **Measured** for a network, one seed: after 200 steps the skip had the lower loss at the noise 0.1 and the higher at the noise 3 (the prediction held). Normalisation was not studied. |
+| Weight decay | ✅ proved, 🟥 refuted | ✅ Theorem 14, for the linear denoiser: the penalty `decay × gain²` gives the loss at the squared noise `noise² + decay`. 🟥 For a tanh network the prediction that weight decay acts like more noise failed: the noise of the ideal denoiser nearest to the network went from 0.478 to 0.459 as the decay rose from 0 to 0.03, where a rise was predicted (one seed). |
+| Flat minima | proved | Theorem 16: with less noise the fit is flatter (the sharpness `2 × (spread + noise²)` is smaller) and farther from a start at zero. With the gain written as `scale × weight` the sharpness is multiplied by `scale²` and the steps are the same once the learning rate is divided by `scale²`, so only `learning_rate × sharpness` says something about the model. |
+| Pruning | proved | Theorem 15: setting the gain of a direction to zero costs `spread² / (spread + noise²)`, at most `spread² / noise²`. |
+| Forgetting | proved | Theorem 9: a gain moved from the best gain of one noise level to that of another costs the first level `(spread + noise²) × move²`, and one gain for two noise levels is the best gain at the root mean square of the two noises. |
+| Edge of stability | proved | Theorem 8: gradient descent on the gain converges exactly when `learning_rate × sharpness < 2`, with `sharpness = 2 × (spread + noise²)`. |
+| Same kernel | proved | Theorem 16: the gain written as `scale × weight`, trained with the learning rate divided by `scale²`, takes the same steps as the gain itself. The kernel is multiplied by `scale²`, and the learning rate times the kernel is unchanged. Two denoisers of different designs were not compared. |
 
 ## Run it yourself
 
@@ -886,8 +1683,20 @@ jupyter nbconvert --to notebook --execute --inplace book/connection-to-heat-and-
 statements of Sections 4 to 10 and prints `[PASS]` for each. For each hypothesis it prints
 whether the prediction held against the text in
 [`PREDICTIONS-heat-backwards.md`](PREDICTIONS-heat-backwards.md), which was written before
-the run. Every measured number of this page is in its stored output and in
+the run. Every measured number of Sections 1 to 11 is in its stored output and in
 [`heat_backwards_results.json`](heat_backwards_results.json).
+
+```bash
+jupyter nbconvert --to notebook --execute --inplace book/connection-to-heat-and-smoothing/a-denoiser-that-runs-heat-backwards/linear_denoiser.ipynb
+```
+
+[`linear_denoiser.ipynb`](linear_denoiser.ipynb) runs in about 50 seconds on a graphics card (it trains fourteen small networks). It checks the
+proved statements of Section 12 and the corollary of Theorem 2 in the sections C1 to C14,
+eleven of which pass; C3, C11 and C13 fail as they were written, and the notebook prints
+that. It prints whether each of the hypotheses P1 to P4 held against
+[`PREDICTIONS-linear-denoiser.md`](PREDICTIONS-linear-denoiser.md) and
+[`PREDICTIONS-linear-denoiser-followup.md`](PREDICTIONS-linear-denoiser-followup.md).
+Its numbers are in [`linear_denoiser_results.json`](linear_denoiser_results.json).
 
 ## Check yourself
 
@@ -904,6 +1713,13 @@ the run. Every measured number of this page is in its stored output and in
    level is 0.5. Use Theorem 1 with `reach = 0.25` to bound its miss of the ideal denoiser.
 6. A sampler uses the ideal denoiser of 1 000 training images at every noise level. What
    does it produce? Why does a trained network produce something else?
+7. One direction of the data has the spread 4, and the noise level is 2. For the linear
+   denoiser of Section 12, what are the best gain, the lowest loss and the sharpness? Up
+   to which learning rate does gradient descent converge?
+8. The penalty `4 × gain²` is added to the loss of question 7. What is the best gain now,
+   and at which noise level would a denoiser without the penalty have it?
+9. At the noise level 1, what does it cost to prune a direction of spread 0.01? Is a skip
+   the shorter trip for a direction of spread 4 at that noise?
 
 **Answers.** (1) The fade is `exp(−9 × 0.5) = 0.011`. To undo it you multiply by
 `exp(4.5) = 90`. An error at the frequency 6 is multiplied by `exp(36 × 0.5) = exp(18)`,
@@ -917,7 +1733,12 @@ the noise 0.5 is the denoiser at the noise 1 squeezed by `2² = 4` about the poi
 the input 0.25 or −0.25. (6) One of the 1 000 training images, every time (Theorem 4). A
 trained network is less steep than the ideal denoiser where the data is thin, and the
 loss does not charge for that, so its outputs fall between the training points
-(Section 11, **measured**).
+(Section 11, **measured**). (7) The best gain is `4 / (4 + 4) = 0.5`, the lowest loss is
+`4 × 4 / 8 = 2`, and the sharpness is `2 × 8 = 16`. It converges for a learning rate
+below `2 / 16 = 0.125` (Theorems 8 and 12). (8) `4 / (4 + 4 + 4) = 1/3`, the best gain at
+the noise `√(4 + 4) = 2.83` (Theorem 14). (9) `0.01² / 1.01`, about 0.0001, where the
+direction's whole spread is 0.01 (Theorem 15). Yes: `noise² = 1` is below the spread 4,
+so the trip with a skip is `1 / 5` and without it `4 / 5` (Theorem 11).
 
 ## Key takeaways
 
@@ -944,10 +1765,24 @@ and the detail it adds comes from its training set.
   with a slope limit undoes heat.
 - **Theorem 7.** Squeeze then heat is heat for the squeeze squared times as long, then
   squeeze. Only the ratio of the gaps to the noise counts.
+- **Theorems 8 to 17 (Section 12).** A denoiser with one gain in each direction has the
+  loss `(gain − 1)² × spread + gain² × noise²`. Its best gain is `spread / (spread +
+  noise²)`, and a step of gradient descent multiplies the gap to it by `1 − learning_rate
+  × 2 × (spread + noise²)`. So the noisiest level sets the largest stable learning rate,
+  strong directions are learned first and noise evens their clocks, weight decay is more
+  noise, a skip is the shorter trip exactly when `noise² < spread`, pruning a direction
+  costs `spread² / (spread + noise²)`, and a change of the noise level costs the
+  curvature times the squared move. For bell-shaped data this denoiser is the ideal one.
+- **Networks against those theorems.** One seed, **measured**: a noisier task was learned
+  in fewer steps and a skip helped at low noise and hurt at high noise, as predicted.
+  Weight decay did not act like more noise, and one part of the prediction about double
+  descent failed.
 - **A trained network.** One small network and one seed, **measured**: it had the ideal slope down to a noise of half the half gap and a slope near 4 below that, where the ideal slope reaches 400, at a cost of 0.0002 in the loss. Its samples fell on the line between the training points, and the ideal denoiser's samples were training points. A prediction about a more squiggly line failed by a little (2.93 against 3).
 - **What to do.** Think in the ratio of the gap to the noise. Compare a denoising loss
   with its floor. Expect the low-noise steps to need the steepest function, and expect a
-  network that matches the ideal denoiser there to copy its data.
+  network that matches the ideal denoiser there to copy its data. Set the learning rate
+  by the noisiest level, weight the skip by `spread / (spread + noise²)`, tell the
+  denoiser the noise level, and draw fresh noise at every step.
 
 ## Bibliography
 
@@ -964,3 +1799,6 @@ and the detail it adds comes from its training set.
 - [@kamb2025analytic]
 - [@kadkhodaie2024generalization]
 - [@scarvelis2023closed]
+- [@wiener1949extrapolation]
+- [@karras2022elucidating]
+- [@bishop1995training]

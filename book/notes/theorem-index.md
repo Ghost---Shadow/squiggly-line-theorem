@@ -3,7 +3,7 @@
 This page is written by `python scripts/find_theorem.py index --write`. Do not edit it by
 hand. `python scripts/find_theorem.py index --check` fails when it is out of date.
 
-It lists 1253 theorems and 365 definitions of the Lean library.
+It lists 1275 theorems and 369 definitions of the Lean library.
 
 ## How to look something up
 
@@ -276,6 +276,10 @@ its doc comment says first, and the file (under `book/`).
 - `LightAfterEachPlate`: The light after 0 plates, after 1 plate, after 2 plates, ... `fundamentals-signals-through-depth/signals-through-depth/SkipAndNorm.lean`
 - `LightArrow`: An arrow in the plane: how far it reaches across, and how far up. `fundamentals-batches-small-steps-and-budgets/small-steps/ThreePolarizers.lean`
 - `LightOnLine`: Light along a line of points: one complex number at every point. `connection-to-exotic-hardware-light-and-rubber/polarizers/TravellingLight.lean`
+- `LinearDenoiser.GET_BEST_GAIN`: The gain with the lowest loss (the Wiener filter). `connection-to-heat-and-smoothing/a-denoiser-that-runs-heat-backwards/LinearDenoiser.lean`
+- `LinearDenoiser.GET_DENOISING_LOSS`: The expected squared error of the denoiser `gain × noisy_point` in ... `connection-to-heat-and-smoothing/a-denoiser-that-runs-heat-backwards/LinearDenoiser.lean`
+- `LinearDenoiser.GET_SHARPNESS`: The second derivative of the loss in the gain. `connection-to-heat-and-smoothing/a-denoiser-that-runs-heat-backwards/LinearDenoiser.lean`
+- `LinearDenoiser.TAKE_STEP`: One step of gradient descent on the loss. `connection-to-heat-and-smoothing/a-denoiser-that-runs-heat-backwards/LinearDenoiser.lean`
 - `LinearPredictor`: A model whose outputs on the data are linear in its weights: doubling ... `connection-to-the-wind-tunnel/wind-tunnel-and-polarizers/LinearModel.lean`
 - `LOSS_IS_FLAT`: Claim 3: the average loss is the same at every frequency. `the-squiggly-line-theorem/the-sine/SquigglyLineTheorem.lean`
 - `LotteryTicket.DELETE_WEIGHTS`: Delete the weights in `deleted`: set them to zero and keep the others. `connection-to-generalisation-and-robustness/lottery-ticket/LotteryTicket.lean`
@@ -951,6 +955,31 @@ write the name.
 - `ideal_denoiser_at_low_noise_returns_the_nearest_example`: At low noise the ideal denoiser copies the data set.
 - `a_model_with_a_slope_limit_misses_a_steeper_target_by_half_the_shortfall`: A model with a slope limit misses a steeper target.
 - `a_model_with_a_slope_limit_misses_the_ideal_denoiser_of_two_examples`: The slope tax of denoising.
+- `a_shift_of_the_input_in_proportion_to_the_noise_squared_fits_any_target_between_two_examples`: A shift of the input in proportion to the noise squared fits any target between two examples.
+
+#### [LinearDenoiser.lean](../../book/connection-to-heat-and-smoothing/a-denoiser-that-runs-heat-backwards/LinearDenoiser.lean): A denoiser you can train on paper: one gain per direction.
+
+- `LinearDenoiser.the_loss_of_a_linear_denoiser_is_a_parabola_in_its_gain`: The loss of a linear denoiser is a parabola in its gain.
+- `LinearDenoiser.the_loss_is_its_lowest_value_plus_the_curvature_times_the_squared_gap`: The loss is its lowest value plus the curvature times the squared gap.
+- `LinearDenoiser.the_best_gain_is_at_least_zero_and_below_one`: The best gain is at least zero and below one.
+- `LinearDenoiser.before_training_the_loss_is_the_same_at_every_noise_level_and_after_it_rises_with_the_noise`: Before training the loss is the same at every noise level, and after it rises with the noise.
+- `LinearDenoiser.a_step_of_gradient_descent_multiplies_the_gap_by_one_minus_the_step_times_the_sharpness`: A step of gradient descent multiplies the gap by one minus the step times the sharpness.
+- `LinearDenoiser.after_many_steps_the_gap_is_the_factor_to_the_power_of_the_steps`: After many steps the gap is the factor to the power of the steps.
+- `LinearDenoiser.the_gain_converges_exactly_when_the_step_times_the_sharpness_is_under_two`: The gain converges exactly when the step times the sharpness is under two.
+- `LinearDenoiser.more_noise_starts_nearer_and_shrinks_the_gap_faster`: More noise starts nearer and shrinks the gap faster.
+- `LinearDenoiser.the_direction_with_more_spread_is_learned_first`: The direction with more spread is learned first.
+- `LinearDenoiser.noise_makes_the_clocks_of_two_directions_more_alike`: Noise makes the clocks of two directions more alike.
+- `LinearDenoiser.weight_decay_is_more_noise`: Weight decay is more noise.
+- `LinearDenoiser.pruning_a_direction_costs_its_best_gain_times_its_spread`: Pruning a direction costs its best gain times its spread.
+- `LinearDenoiser.one_gain_for_two_noise_levels_is_trained_at_the_mean_squared_noise`: One gain for two noise levels is trained at the mean squared noise.
+- `LinearDenoiser.moving_the_gain_to_another_noise_level_costs_the_curvature_times_the_squared_move`: Moving the gain to another noise level costs the curvature times the squared move.
+- `LinearDenoiser.with_a_skip_the_trip_is_the_noise_share`: With a skip the trip is the noise share.
+- `LinearDenoiser.less_noise_is_flatter_and_farther`: Less noise is flatter and farther.
+- `LinearDenoiser.a_rescaled_weight_with_its_step_divided_by_the_scale_squared_takes_the_same_steps`: A rescaled weight with its step divided by the scale squared takes the same steps.
+- `LinearDenoiser.a_gain_fitted_on_a_sample_costs_at_most_the_squared_error_of_its_spread_over_the_curvature`: A gain fitted on a sample costs at most the squared error of its spread over the curvature.
+- `LinearDenoiser.a_stack_of_linear_layers_is_one_gain`: A stack of linear layers is one gain.
+- `LinearDenoiser.a_bell_with_noise_added_is_a_wider_bell`: A bell with noise added is a wider bell.
+- `LinearDenoiser.for_a_bell_the_ideal_denoiser_is_the_linear_denoiser_with_the_best_gain`: For a bell the ideal denoiser is the linear denoiser with the best gain.
 
 ### connection-to-heat-and-smoothing/a-wave-in-two-valleys
 
