@@ -258,10 +258,15 @@ The proofs are for a **fixed kernel**, with **one signal direction and
 one noise direction**, and junk features of the **same strength in every
 direction**.
 
-- **That real noise lies in weak directions.** This is the assumption
-  that the signal is simple and the noise is not. **open**
-- **That junk features are spread evenly.** Real extra features are not
-  exactly orthogonal. **open**
+- **That real noise lies in weak directions.** Noise is spread evenly
+  over directions, so `k` strong directions out of `n` hold the share
+  `k / n` of it (**proved** on the page
+  [Benign overfitting: fitting the noise without paying for it](../fitting-the-noise-without-paying/README.md)).
+  What is left of the assumption is that the signal lies along a few strong
+  directions. **open** in general.
+- **That junk features are spread evenly.** They do not have to be. The
+  damage is at most the overlap times the noise over the smallest strength
+  of the whole kernel (**proved** on that page).
 - **Deep networks.** As everywhere here, the kernel is fixed. **open**
 
 ## Check yourself
