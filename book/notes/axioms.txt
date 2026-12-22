@@ -37,6 +37,16 @@ SquigglyLine.DimpleTraining.the_worst_step_off_the_manifold_adds_the_slope_times
 SquigglyLine.DimpleTraining.weight_decay_lengthens_the_adversarial_step_by_the_inverse_factor: Classical.choice, Quot.sound, propext
 SquigglyLine.DimpleTraining.weight_decay_shrinks_the_dimple_slope_by_a_fixed_factor_each_step: Classical.choice, Quot.sound, propext
 SquigglyLine.DimpleTraining.with_noise_off_the_manifold_the_best_dimple_slope_is_zero: Classical.choice, Quot.sound, propext
+SquigglyLine.FalseVacuum.a_deeper_valley_makes_a_squigglier_wave: Classical.choice, Quot.sound, propext
+SquigglyLine.FalseVacuum.a_taller_hump_has_a_faster_decay: Classical.choice, Quot.sound, propext
+SquigglyLine.FalseVacuum.in_a_flat_valley_the_wave_is_a_sine: Classical.choice, Quot.sound, propext
+SquigglyLine.FalseVacuum.more_trial_waves_never_raise_the_lowest_energy: Classical.choice, Quot.sound, propext
+SquigglyLine.FalseVacuum.the_resting_place_of_noisy_descent_is_a_wave_at_zero_energy: Classical.choice, Quot.sound, propext
+SquigglyLine.FalseVacuum.the_steepest_slope_of_the_wave_is_amplitude_times_frequency: Classical.choice, Quot.sound, propext
+SquigglyLine.FalseVacuum.the_wave_in_a_flat_valley_obeys_the_squiggly_line_theorem: Classical.choice, Quot.sound, propext
+SquigglyLine.FalseVacuum.through_a_flat_hump_the_wave_shrinks_by_the_exponential_of_rate_times_width: Classical.choice, Quot.sound, propext
+SquigglyLine.FalseVacuum.under_a_flat_hump_the_wave_crosses_zero_at_most_once: Classical.choice, Quot.sound, propext
+SquigglyLine.FalseVacuum.under_a_flat_hump_the_wave_is_two_exponentials: Classical.choice, Quot.sound, propext
 SquigglyLine.ForgettingRemedies.a_move_the_old_features_cannot_see_forgets_nothing: Classical.choice, Quot.sound, propext
 SquigglyLine.ForgettingRemedies.a_replay_step_pulls_the_old_errors_back: Classical.choice, Quot.sound, propext
 SquigglyLine.ForgettingRemedies.fitting_one_new_input_changes_an_old_output_by_the_similarity_ratio: Classical.choice, Quot.sound, propext

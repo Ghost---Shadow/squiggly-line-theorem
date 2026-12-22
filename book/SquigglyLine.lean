@@ -314,4 +314,5 @@ import «connection-to-heat-and-smoothing».heat.HeatSandwich
 import «connection-to-heat-and-smoothing».heat.HeatExact
 import «connection-to-heat-and-smoothing».heat.HeatFourClaims
 import «connection-to-heat-and-smoothing».«a-denoiser-that-runs-heat-backwards».HeatBackwards
+import «connection-to-heat-and-smoothing».«a-wave-in-two-valleys».FalseVacuum
 import «connection-to-famous-problems».«parity-is-a-zigzag».ParityZigzag

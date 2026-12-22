@@ -1,5 +1,5 @@
 # page (from book/)	fingerprint when its rules were collected	why no rule comes from it (if none does)
-README.md	aed32f11b648	the contents page of the book
+README.md	fb845ca4657b	the contents page of the book
 front-and-back-matter/preface/README.md	a6325fbc2c62	the preface: what the book is and how it was made
 front-and-back-matter/preliminaries/README.md	38e12410ca35	definitions and notation only; the rules that use them cite the chapters
 the-squiggly-line-theorem/the-sine/README.md	9630e602ccb5	
@@ -121,6 +121,7 @@ connection-to-surfaces-and-waves/a-trained-wave-series/README.md	16ef2db35aed	a 
 connection-to-heat-and-smoothing/heat/README.md	00ac70b312c4	
 connection-to-heat-and-smoothing/heat-equation/README.md	7fb3fa8fd7ce	
 connection-to-heat-and-smoothing/a-denoiser-that-runs-heat-backwards/README.md	fd720ed85912	a placeholder: it names a model and its open questions, and states no result
+connection-to-heat-and-smoothing/a-wave-in-two-valleys/README.md	12e56b7de21d	
 connection-to-gated-layers/gated-layers/README.md	d8d1c8acb895	
 connection-to-exotic-hardware-light-and-rubber/polarizers/README.md	7fe0bcef30b3	
 connection-to-exotic-hardware-light-and-rubber/polarizer-classifier/README.md	c4fecc60f7fa	an optical device, not a training run; its predictions and failures are reported on the page

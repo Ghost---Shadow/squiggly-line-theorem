@@ -8,8 +8,8 @@ go from a rule to the pages it comes from. This page goes the other
 way: every page of the book, in reading order, with the rules collected from it. It answers two
 questions. Has every page been read for rules? And has a page changed since it was read?
 
-- **Pages of the book:** 156.
-- **Pages a rule comes from:** 129.
+- **Pages of the book:** 157.
+- **Pages a rule comes from:** 130.
 - **Pages with no rule, and the reason given:** 27.
 - **Rules:** 105.
 - **Pages changed since their rules were collected:** 0.
@@ -136,6 +136,7 @@ None.
 | [Smoothing: what blurring a curve buys and what it costs](../../connection-to-heat-and-smoothing/heat/README.md) | **R5** Read input noise as smoothing, and know its charge; **R7** Set the spread of input noise to the input error you want to survive, and expect little from it for patterns much wider than that error; **G9** Do not sharpen a blurred signal without a limit on its detail | current | `00ac70b312c4` |
 | [Heat and the squiggly line](../../connection-to-heat-and-smoothing/heat-equation/README.md) | **R5** Read input noise as smoothing, and know its charge | current | `7fb3fa8fd7ce` |
 | [A denoiser that runs heat backwards](../../connection-to-heat-and-smoothing/a-denoiser-that-runs-heat-backwards/README.md) | **G3** Check a diffusion model for copies of its training set; **G7** Compare a denoising loss with its floor, one noise level at a time; **G8** Set the noise levels against the gaps in the data, and rescale both together; **G9** Do not sharpen a blurred signal without a limit on its detail | current | `fd720ed85912` |
+| [The false vacuum: a wave in two valleys](../../connection-to-heat-and-smoothing/a-wave-in-two-valleys/README.md) | **O10** Expect the coarse pattern first, and do not read a plateau as the end | current | `12e56b7de21d` |
 | [Gated layers: SwiGLU, products and squiggles](../../connection-to-gated-layers/gated-layers/README.md) | **A6** Where the target needs products, use a gated layer | current | `d8d1c8acb895` |
 | [Layers as polarizers](../../connection-to-exotic-hardware-light-and-rubber/polarizers/README.md) | **A3** For depth, use skip connections and normalisation together; **A5** Where units die, use a leaky ReLU | current | `7fe0bcef30b3` |
 | [One factor, again and again](../../a-map/one-factor/README.md) | **O1** Keep the learning rate times the sharpness below 2; **O10** Expect the coarse pattern first, and do not read a plateau as the end | current | `8a647b2eb351` |
@@ -160,7 +161,7 @@ A page is here on purpose, with the reason. A page with neither a rule nor a rea
 
 | Page | Why no rule comes from it | Read | Page hash when read |
 |---|---|---|---|
-| [The Squiggly Line Theorem: A Guided Tour of the Proofs](../../README.md) | the contents page of the book | current | `aed32f11b648` |
+| [The Squiggly Line Theorem: A Guided Tour of the Proofs](../../README.md) | the contents page of the book | current | `fb845ca4657b` |
 | [Preface](../../front-and-back-matter/preface/README.md) | the preface: what the book is and how it was made | current | `a6325fbc2c62` |
 | [Preliminaries: the words, with pictures](../../front-and-back-matter/preliminaries/README.md) | definitions and notation only; the rules that use them cite the chapters | current | `38e12410ca35` |
 | [A model that learns](../../the-squiggly-line-theorem/a-model-that-learns/README.md) | it restates the claims of the theorem for sines (and the width theorem of the blind loss) for a sum of sines that trains; the rule about scaling output weights by 1/width is already in the checklist | current | `4d48d8172a09` |

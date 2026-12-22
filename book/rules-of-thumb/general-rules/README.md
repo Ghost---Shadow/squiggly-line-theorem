@@ -328,10 +328,17 @@
     strong direction is learned a weak one has hardly moved (**proved**); that a real
     grokking run is a weak direction's long clock is **open**. In a small ReLU network the
     high-frequency part of the error sat still for 500 steps and reached 10% at step 1 575,
-    36 times later than the low-frequency part (**measured**, one seed).
+    36 times later than the low-frequency part (**measured**, one seed). A second kind of
+    plateau: with noise in the steps, the weights can sit in a shallow valley of the loss
+    and leave it later. The wait is one over the first energy above zero of a wave problem
+    made from the loss, and grows as the exponential of the height of the hump over the
+    size of the noise (**recollected**: Kramers; the resting place of noisy descent as the
+    lowest wave is **proved**). On a loss with two valleys the mean loss came down twice
+    with no hump between, and the mean wait was 56.5 against a predicted 50.2 (**measured**,
+    one seed).
   - **Verdict:** sharpens. Before calling a run converged, wait a few times longer than the
-    last drop took.
-  - **Read:** [18. Strong directions first](../../fundamentals-strong-directions-first/strong-directions-first/README.md), [spectral bias](../../fundamentals-strong-directions-first/spectral-bias/README.md), [13. One factor, again and again](../../a-map/one-factor/README.md)
+    last drop took. More noise in the steps shortens the wait in a shallow valley.
+  - **Read:** [18. Strong directions first](../../fundamentals-strong-directions-first/strong-directions-first/README.md), [spectral bias](../../fundamentals-strong-directions-first/spectral-bias/README.md), [13. One factor, again and again](../../a-map/one-factor/README.md), [the false vacuum](../../connection-to-heat-and-smoothing/a-wave-in-two-valleys/README.md)
 - [ ] **O11. Choose the starting weights knowing that training ends at the fit nearest to them.**
   - **Practice:** gradient descent has an implicit bias.
   - **Model:** if gradient descent arrives at a fit, no other fit is nearer to where it

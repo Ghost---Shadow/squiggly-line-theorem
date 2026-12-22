@@ -10,7 +10,7 @@ its authors, title and year are right. The second is that what this
 repository says the paper shows was read in the paper itself. Until the
 second is done, the claim is marked **recollected** where it is made.
 
-There are 155 entries. Chapters that cite a paper not yet listed here
+There are 161 entries. Chapters that cite a paper not yet listed here
 name it in the text, marked **recollected**.
 
 #### ainsworth2023git
@@ -164,6 +164,12 @@ Authors, title and year checked against the publisher or arXiv on 2026-12-22. Wh
 Jeremy M. Cohen, Simran Kaur, Yuanzhi Li, J. Zico Kolter and Ameet Talwalkar (2021). *Gradient Descent on Neural Networks Typically Occurs at the Edge of Stability*. [arXiv:2103.00065](https://arxiv.org/abs/2103.00065).
 
 Authors, title and year checked against the publisher or arXiv on 2026-12-18. What this repository says about it is **recollected**, not yet read in the paper.
+
+#### coleman1977fate
+
+Sidney Coleman (1977). *Fate of the false vacuum: Semiclassical theory*.
+
+Authors, title and year checked against the publisher or arXiv on 2026-12-22. What this repository says about it is **recollected**, not yet read in the paper.
 
 #### damian2023self
 
@@ -327,6 +333,12 @@ Priya Goyal, Piotr Dollár, Ross Girshick, Pieter Noordhuis, Lukasz Wesolowski, 
 
 Authors, title and year checked against the publisher or arXiv on 2026-12-18. What this repository says about it is **recollected**, not yet read in the paper.
 
+#### griffiths2018introduction
+
+David J. Griffiths and Darrell F. Schroeter (2018). *Introduction to Quantum Mechanics*.
+
+Authors, title and year checked against the publisher or arXiv on 2026-12-22. What this repository says about it is **recollected**, not yet read in the paper.
+
 #### gu2025memorization
 
 Xiangming Gu, Chao Du, Tianyu Pang, Chongxuan Li, Min Lin and Ye Wang (2025). *On Memorization in Diffusion Models*. Transactions on Machine Learning Research. [arXiv:2310.02664](https://arxiv.org/abs/2310.02664).
@@ -435,6 +447,12 @@ Ahmed Imtiaz Humayun, Randall Balestriero and Richard Baraniuk (2024). *Deep Net
 
 Authors, title and year checked against the publisher or arXiv on 2026-11-11. What this repository says about it is **recollected**, not yet read in the paper.
 
+#### hut1983stable
+
+Piet Hut and Martin J. Rees (1983). *How stable is our vacuum?*.
+
+Authors, title and year checked against the publisher or arXiv on 2026-12-22. What this repository says about it is **recollected**, not yet read in the paper.
+
 #### ioffe2015batch
 
 Sergey Ioffe and Christian Szegedy (2015). *Batch Normalization: Accelerating Deep Network Training by Reducing Internal Covariate Shift*. [arXiv:1502.03167](https://arxiv.org/abs/1502.03167).
@@ -488,6 +506,12 @@ Authors, title and year checked against the publisher or arXiv on 2026-12-18. Wh
 James Kirkpatrick, Razvan Pascanu, Neil Rabinowitz, Joel Veness, Guillaume Desjardins, Andrei A. Rusu, Kieran Milan, John Quan, Tiago Ramalho, Agnieszka Grabska-Barwinska, Demis Hassabis, Claudia Clopath, Dharshan Kumaran and Raia Hadsell (2016). *Overcoming catastrophic forgetting in neural networks*. [arXiv:1612.00796](https://arxiv.org/abs/1612.00796).
 
 Authors, title and year checked against the publisher or arXiv on 2026-12-18. What this repository says about it is **recollected**, not yet read in the paper.
+
+#### kramers1940brownian
+
+H. A. Kramers (1940). *Brownian motion in a field of force and the diffusion model of chemical reactions*.
+
+Authors, title and year checked against the publisher or arXiv on 2026-12-22. What this repository says about it is **recollected**, not yet read in the paper.
 
 #### kwon2021asam
 
@@ -560,6 +584,12 @@ Authors, title and year checked against the publisher or arXiv on 2026-12-18. Wh
 Shengjie Luo, Shanda Li, Tianle Cai, Di He, Dinglan Peng, Shuxin Zheng, Guolin Ke, Liwei Wang and Tie-Yan Liu (2021). *Stable, Fast and Accurate: Kernelized Attention with Relative Positional Encoding*. Advances in Neural Information Processing Systems 34 (NeurIPS 2021). [arXiv:2106.12566](https://arxiv.org/abs/2106.12566).
 
 Authors, title and year checked against the publisher or arXiv on 2026-12-08. What this repository says about it is **recollected**, not yet read in the paper.
+
+#### macdonald1933successive
+
+J. K. L. MacDonald (1933). *Successive Approximations by the Rayleigh-Ritz Variation Method*.
+
+Authors, title and year checked against the publisher or arXiv on 2026-12-22. What this repository says about it is **recollected**, not yet read in the paper.
 
 #### madry2018towards
 
@@ -722,6 +752,12 @@ Authors, title and year checked against the publisher or arXiv on 2026-11-11. Wh
 Carl Edward Rasmussen and Christopher K. I. Williams (2006). *Gaussian Processes for Machine Learning*. MIT Press.
 
 Authors, title and year checked against the publisher or arXiv on 2026-11-11. What this repository says about it is **recollected**, not yet read in the paper.
+
+#### risken1989fokker
+
+Hannes Risken (1989). *The Fokker-Planck Equation: Methods of Solution and Applications*.
+
+Authors, title and year checked against the publisher or arXiv on 2026-12-22. What this repository says about it is **recollected**, not yet read in the paper.
 
 #### robbins1956empirical
 

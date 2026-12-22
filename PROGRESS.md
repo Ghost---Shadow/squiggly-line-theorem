@@ -43,7 +43,7 @@ chapter lacks any of the four is also an item.
 <!-- burndown:start -->
 ![Burn-down chart: items still to do against the date, with the straight line to zero](book/notes/burndown.svg)
 
-**ETA 2027-03-17.** 502.0 items are left. The pace so far is 41 items per working day (290 items ticked on 7 working days), and the project is worked on 1 day a week, so that is 12.1 more working days. That is a short history, and the items are not of equal size, so treat it as a guess, not a promise. 6 more items were ticked in overtime, outside the working day. They lower the items left and are not counted in the pace. As of 2026-12-22. The blue line is read from git (every commit that changed this list); the dashed line is the straight line to zero at that pace. When items are added to the list the blue line goes up; such a step is not counted in the pace.
+**ETA 2027-03-18.** 505.0 items are left. The pace so far is 41 items per working day (290 items ticked on 7 working days), and the project is worked on 1 day a week, so that is 12.2 more working days. That is a short history, and the items are not of equal size, so treat it as a guess, not a promise. 6 more items were ticked in overtime, outside the working day. They lower the items left and are not counted in the pace. As of 2026-12-22. The blue line is read from git (every commit that changed this list); the dashed line is the straight line to zero at that pace. When items are added to the list the blue line goes up; such a step is not counted in the pace.
 <!-- burndown:end -->
 
 ## First priority since 2 Dec 2026: the egg carton model
@@ -112,6 +112,10 @@ Placeholder rows (the author, 22 Dec 2026: "create placeholder models/pages for 
 - [ ] Placeholder: a deep network in its kernel regime (`book/why-networks-obey-it/a-deep-network-in-its-kernel-regime/README.md`), for depth separation and skip and norm of travel, the kernel, double descent and double descent for the egg carton
 - [ ] Placeholder: waves fitted to the primes (`book/connection-to-famous-problems/waves-fitted-to-the-primes/README.md`), for the training cells of the waves of the primes; check the source first
 - [x] Placeholder: a denoiser that runs heat backwards (`book/connection-to-heat-and-smoothing/a-denoiser-that-runs-heat-backwards/README.md`), for the training cells and the depth cells of heat (22 Dec 2026: `HeatBackwards.lean` with 25 theorems, the notebook `heat_backwards.ipynb` with the predictions written first, the page in the double descent format, rules G7 to G9; seven of its cells are settled and ten are open)
+- [x] The false vacuum picture (`book/connection-to-heat-and-smoothing/a-wave-in-two-valleys/README.md`) (22 Dec 2026: `FalseVacuum.lean` with 10 theorems, the notebook `false_vacuum.ipynb` with the predictions written first, ten figures, the page with the judgement call, rule O10 extended; three predictions held, four failed, one follow-up held; judged not dangerous and released to the public repository the same day)
+- [ ] False vacuum: `FalseVacuum.lean` in the style of `book/notes/lean/STYLE.md`, by a helper
+- [ ] False vacuum: the frequency `√(2 × (energy − V))` for a smooth landscape, proved or bounded, and the count of zeros (Sturm) proved
+- [ ] False vacuum: the three predictions that failed through their wording (the count of zeros on a grid, what gets through the hump read past its far edge, the flat-pieces residual with the grid's own frequency), written again and run
 - [ ] A denoiser that runs heat backwards: `HeatBackwards.lean` in the style of `book/notes/lean/STYLE.md`, by a helper
 - [ ] A denoiser that runs heat backwards: the slope of the ideal denoiser in several dimensions (the weighted covariance over the noise squared), in Lean
 - [ ] A denoiser that runs heat backwards: the density of noisy points is the heated density of the training points, in Lean, so that Tweedie's formula is stated for heat

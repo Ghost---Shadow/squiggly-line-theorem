@@ -312,6 +312,7 @@ More pages will be added to this part as the subject grows.
 | [Smoothing: what blurring a curve buys and what it costs](connection-to-heat-and-smoothing/heat/README.md) | Averaging a curve over nearby inputs makes it less steep and moves it: the slope it buys, the exact cost, the worst error when the input is wrong and the best amount of smoothing for it, input noise as smoothing plus a charge, and what to do with it. |
 | [Heat and the squiggly line](connection-to-heat-and-smoothing/heat-equation/README.md) | Early access. |
 | [A denoiser that runs heat backwards](connection-to-heat-and-smoothing/a-denoiser-that-runs-heat-backwards/README.md) | Early access. Why heat cannot be undone, and what a denoiser does instead: its slope is the spread of the training points over the noise squared, it copies its data at low noise, and a network with a slope limit cannot follow it there. |
+| [The false vacuum: a wave in two valleys](connection-to-heat-and-smoothing/a-wave-in-two-valleys/README.md) | Early access. The quantum mechanics under the false vacuum picture: a sine in each valley, squigglier in the deeper one, no squiggle under the hump; why the picture is a landscape and not a double descent curve; and the wave problem of gradient descent with noise. |
 
 ### Part XXIX. Connection to gated layers
 

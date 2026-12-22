@@ -3,7 +3,7 @@
 This page is written by `python scripts/find_theorem.py index --write`. Do not edit it by
 hand. `python scripts/find_theorem.py index --check` fails when it is out of date.
 
-It lists 1243 theorems and 365 definitions of the Lean library.
+It lists 1253 theorems and 365 definitions of the Lean library.
 
 ## How to look something up
 
@@ -951,6 +951,21 @@ write the name.
 - `ideal_denoiser_at_low_noise_returns_the_nearest_example`: At low noise the ideal denoiser copies the data set.
 - `a_model_with_a_slope_limit_misses_a_steeper_target_by_half_the_shortfall`: A model with a slope limit misses a steeper target.
 - `a_model_with_a_slope_limit_misses_the_ideal_denoiser_of_two_examples`: The slope tax of denoising.
+
+### connection-to-heat-and-smoothing/a-wave-in-two-valleys
+
+#### [FalseVacuum.lean](../../book/connection-to-heat-and-smoothing/a-wave-in-two-valleys/FalseVacuum.lean): The false vacuum picture: a wave in a landscape with two valleys.
+
+- `FalseVacuum.the_wave_in_a_flat_valley_obeys_the_squiggly_line_theorem`: The wave in a flat valley obeys the squiggly line theorem.
+- `FalseVacuum.in_a_flat_valley_the_wave_is_a_sine`: In a flat valley the wave is a sine.
+- `FalseVacuum.a_deeper_valley_makes_a_squigglier_wave`: A deeper valley makes a squigglier wave.
+- `FalseVacuum.the_steepest_slope_of_the_wave_is_amplitude_times_frequency`: The steepest slope of the wave is amplitude times frequency.
+- `FalseVacuum.under_a_flat_hump_the_wave_is_two_exponentials`: Under a flat hump the wave is two exponentials.
+- `FalseVacuum.under_a_flat_hump_the_wave_crosses_zero_at_most_once`: Under a flat hump the wave crosses zero at most once.
+- `FalseVacuum.through_a_flat_hump_the_wave_shrinks_by_the_exponential_of_rate_times_width`: Through a flat hump the wave shrinks by the exponential of rate times width.
+- `FalseVacuum.a_taller_hump_has_a_faster_decay`: A taller hump has a faster decay.
+- `FalseVacuum.more_trial_waves_never_raise_the_lowest_energy`: More trial waves never raise the lowest energy.
+- `FalseVacuum.the_resting_place_of_noisy_descent_is_a_wave_at_zero_energy`: The resting place of noisy descent is a wave at zero energy.
 
 ### connection-to-heat-and-smoothing/heat
 
