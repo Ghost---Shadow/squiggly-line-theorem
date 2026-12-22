@@ -1,8 +1,8 @@
 # page (from book/)	fingerprint when its rules were collected	why no rule comes from it (if none does)
-README.md	51f1342e8290	the contents page of the book
+README.md	91b466cab060	the contents page of the book
 front-and-back-matter/preface/README.md	a6325fbc2c62	the preface: what the book is and how it was made
 front-and-back-matter/preliminaries/README.md	38e12410ca35	definitions and notation only; the rules that use them cite the chapters
-the-squiggly-line-theorem/the-sine/README.md	214c3a01afdf	
+the-squiggly-line-theorem/the-sine/README.md	290ba7b813a9	
 the-squiggly-line-theorem/a-model-that-learns/README.md	4d48d8172a09	it restates the claims of the theorem for sines (and the width theorem of the blind loss) for a sum of sines that trains; the rule about scaling output weights by 1/width is already in the checklist
 the-squiggly-line-theorem/two-distances/README.md	210adc736664	
 the-squiggly-line-theorem/slope/README.md	6d3ae647a684	
@@ -23,7 +23,7 @@ connection-to-double-descent/double-descent-as-the-travel-peak/README.md	b103940
 connection-to-double-descent/noise-on-double-descent/README.md	03e6ccddbe5d	
 connection-to-double-descent/double-descent-sides/README.md	c1be5b35d647	
 connection-to-double-descent/denoising-with-double-descent/README.md	397f3e569ae2	
-connection-to-double-descent/contradicting-labels/README.md	3cc391258d7c	
+connection-to-double-descent/contradicting-labels/README.md	76559b4d720c	
 connection-to-double-descent/amplification/README.md	e41c4b7023f8	
 fundamentals-the-perceptron-xor-and-no-free-lunch/the-perceptron/README.md	793675c5ca30	
 fundamentals-the-perceptron-xor-and-no-free-lunch/perceptron/README.md	02a29b9e3cab	
@@ -118,9 +118,9 @@ connection-to-surfaces-and-waves/the-wave-series/README.md	5456527476d5
 connection-to-surfaces-and-waves/fourier-fractal/README.md	175aa9eadba9	
 connection-to-surfaces-and-waves/a-stack-of-sine-layers/README.md	c85f4806c992	a placeholder: it names a model and its open questions, and states no result
 connection-to-surfaces-and-waves/a-trained-wave-series/README.md	16ef2db35aed	a placeholder: it names a model and its open questions, and states no result
-connection-to-heat-and-smoothing/heat/README.md	dd9a9d8983b0	
+connection-to-heat-and-smoothing/heat/README.md	c9ccd4c54f12	
 connection-to-heat-and-smoothing/heat-equation/README.md	6f4c52ebd8f2	
-connection-to-heat-and-smoothing/a-denoiser-that-runs-heat-backwards/README.md	e7266bdcfb9b	a placeholder: it names a model and its open questions, and states no result
+connection-to-heat-and-smoothing/a-denoiser-that-runs-heat-backwards/README.md	126e17bcd9c4	a placeholder: it names a model and its open questions, and states no result
 connection-to-gated-layers/gated-layers/README.md	d8d1c8acb895	
 connection-to-exotic-hardware-light-and-rubber/polarizers/README.md	7fe0bcef30b3	
 connection-to-exotic-hardware-light-and-rubber/polarizer-classifier/README.md	c4fecc60f7fa	an optical device, not a training run; its predictions and failures are reported on the page

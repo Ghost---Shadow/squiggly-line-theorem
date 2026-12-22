@@ -43,7 +43,7 @@ chapter lacks any of the four is also an item.
 <!-- burndown:start -->
 ![Burn-down chart: items still to do against the date, with the straight line to zero](book/notes/burndown.svg)
 
-**ETA 2027-03-10.** 460.0 items are left. The pace so far is 41 items per working day (290 items ticked on 7 working days), and the project is worked on 1 day a week, so that is 11.1 more working days. That is a short history, and the items are not of equal size, so treat it as a guess, not a promise. 6 more items were ticked in overtime, outside the working day. They lower the items left and are not counted in the pace. As of 2026-12-22. The blue line is read from git (every commit that changed this list); the dashed line is the straight line to zero at that pace. When items are added to the list the blue line goes up; such a step is not counted in the pace.
+**ETA 2027-03-11.** 468.0 items are left. The pace so far is 41 items per working day (290 items ticked on 7 working days), and the project is worked on 1 day a week, so that is 11.3 more working days. That is a short history, and the items are not of equal size, so treat it as a guess, not a promise. 6 more items were ticked in overtime, outside the working day. They lower the items left and are not counted in the pace. As of 2026-12-22. The blue line is read from git (every commit that changed this list); the dashed line is the straight line to zero at that pace. When items are added to the list the blue line goes up; such a step is not counted in the pace.
 <!-- burndown:end -->
 
 ## First priority since 2 Dec 2026: the egg carton model
@@ -163,6 +163,27 @@ The same `x` with two different `y`. In the five steps of `CLAUDE.md`. Done on 2
 - [ ] Contradicting labels: a stronger weight decay against merging, and early stopping
 - [ ] Contradicting labels: inputs of more than one dimension, and more than two classes
 - [ ] Contradicting labels: the Lean file was written in the house style in one pass; a second reader for the style (step 4)
+
+### The open problems of the page on smoothing (asked 22 Dec 2026)
+
+The author, 22 Dec 2026: "try to do the open problems in 'Heat: smoothing as a way to be less steep', then match the format similar to the double descent page", and "think of a more clearer name than 'Heat' it sounds like the physics term". The page is now "Smoothing: what blurring a curve buys and what it costs" (same folder, `book/connection-to-heat-and-smoothing/heat/`; the Lean names keep the word heat).
+
+- [x] Smoothing: the true worst error of one heated wave within a tolerance, its best time and the gain of the best heat (was argued; 9 theorems of `HeatExact.lean`)
+- [x] Smoothing: the best time of the two-part bound of two waves, as a formula (was: a best time exists, with no value)
+- [x] Smoothing: the exact cost for a curve with a bound and a slope limit, reached by the cut-off cone; no curve reaches the product ceiling (was open; a ramp and a dip far apart reach 0.85 of it, measured)
+- [x] Smoothing: a series of waves without end is heated wave by wave and gets a slope limit (was: finite sums only)
+- [x] Smoothing: the charge of noise at the tip of a cone is `1 - 2/π` of the ceiling (was measured)
+- [x] Smoothing: the page in the form of the double descent page, with a section on what to do, rule R7 and a clearer name
+- [x] Smoothing: the claims "vanishes", "flat" and "warp" for a sine after heat (asked 22 Dec 2026: "even measured and argued are better than open"): a heated sine is a sine of a faded amplitude, so each holds in the faded band and with heat in proportion to the wavelength squared, and the first two fail at a fixed heat time (14 theorems of `HeatFourClaims.lean`, `heat_four_claims.ipynb`)
+- [x] Smoothing, and Two labels, one input: a graph of measured numbers next to every theorem (asked 22 Dec 2026)
+- [ ] Smoothing: the average nearest distance of a heated sine goes to the average label size, in Lean (proved at each data point; the average needs the labels to have a finite average size and the distance to be measurable in the phase)
+- [ ] Smoothing: the claims "vanishes", "flat" and "warp" for a curve after heat that is not a sine (a sum of waves fades wave by wave, so the band is not one number)
+- [ ] Smoothing: prove in Lean that the ramp cut off at the bound has the largest heated slope of its class, `slope_limit × erf(bound / (slope_limit × √(4 × time)))` (argued; a linear programme agrees to 5 parts in a million)
+- [ ] Smoothing: the closed form of the average capped distance, in Lean
+- [ ] Smoothing: the true worst error of a sum of waves within a tolerance (measured best time 0.093 for the two waves of the page, against 0.2701 for the bound)
+- [ ] Smoothing: training with noisy inputs against smoothing after training, on more seeds and on a trained network (one seed, two designs, and the order changed with the design)
+- [ ] Smoothing: inputs of more than one dimension
+- [ ] Smoothing: `HeatExact.lean` and `HeatFourClaims.lean` were written in the house style in one pass; a second reader for the style (step 4)
 
 ### A Sonnet pass over this file, then a Fable check (planned 18 Dec 2026)
 

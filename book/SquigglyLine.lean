@@ -301,4 +301,6 @@ import «connection-to-the-shape-of-a-network».«squiggles-per-parameter».SwiG
 import «connection-to-the-shape-of-a-network».«squiggles-per-parameter».SquigglesPerParameter
 import «connection-to-heat-and-smoothing».heat.HeatEquation
 import «connection-to-heat-and-smoothing».heat.HeatSandwich
+import «connection-to-heat-and-smoothing».heat.HeatExact
+import «connection-to-heat-and-smoothing».heat.HeatFourClaims
 import «connection-to-famous-problems».«parity-is-a-zigzag».ParityZigzag

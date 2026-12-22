@@ -569,4 +569,4 @@ bilinear layer makes at most 2, however many units, by
 - [@ramachandran2017searching]
 - [@yarotsky2017error]
 
-Previous: [Heat: smoothing as a way to be less steep](../../connection-to-heat-and-smoothing/heat/README.md) · Next: [Layers as polarizers](../../connection-to-exotic-hardware-light-and-rubber/polarizers/README.md)
+Previous: [Smoothing: what blurring a curve buys and what it costs](../../connection-to-heat-and-smoothing/heat/README.md) · Next: [Layers as polarizers](../../connection-to-exotic-hardware-light-and-rubber/polarizers/README.md)

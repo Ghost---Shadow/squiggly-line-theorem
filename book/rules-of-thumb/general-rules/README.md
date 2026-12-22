@@ -319,7 +319,7 @@
     loss of the curve smoothed by heat for time `σ² / 2`, plus at most `slope_limit² × σ²`.
     Heat removes fast waves first. **Proved.**
   - **Verdict:** sharpens.
-  - **Read:** [52. Heat](../../connection-to-heat-and-smoothing/heat/README.md), [heat and the squiggly line](../../connection-to-heat-and-smoothing/heat-equation/README.md), [21. Dropout, noise and other regularisers](../../fundamentals-dropout-noise-and-other-regularisers/dropout-and-noise/README.md)
+  - **Read:** [52. Smoothing](../../connection-to-heat-and-smoothing/heat/README.md), [heat and the squiggly line](../../connection-to-heat-and-smoothing/heat-equation/README.md), [21. Dropout, noise and other regularisers](../../fundamentals-dropout-noise-and-other-regularisers/dropout-and-noise/README.md)
 - [ ] **R6. Read mixup, adversarial training and stochastic depth as charges on slope.**
   - **Practice:** three separate tricks.
   - **Model:** a model that fits every blend of two examples is straight between them. The
@@ -328,6 +328,22 @@
     input plus `q` times the branch. **Proved.**
   - **Verdict:** sharpens.
   - **Read:** [21. Dropout, noise and other regularisers](../../fundamentals-dropout-noise-and-other-regularisers/dropout-and-noise/README.md)
+- [ ] **R7. Set the spread of input noise to the input error you want to survive, and expect little from it for patterns much wider than that error.**
+  - **Practice:** the noise level of an augmentation is tuned by hand, and noise is expected
+    to make a model robust.
+  - **Model:** for one wave and an input that may be wrong by `tolerance`, the best smoothing
+    is noise of about the spread `tolerance`, and it multiplies the worst error by
+    `cos(frequency × tolerance / 2)`: 0.97 when the tolerance is a twelfth of the wavelength
+    (**proved**). A sum of six long waves gained the factor 0.98 (**measured**, one seed). From
+    a quarter of a wavelength on, the best thing to do with a wave is to remove it, which needs
+    a spread of about half its wavelength (**proved**). A wave you want to keep holds 0.9 of
+    its amplitude only if the spread is under 0.073 of its wavelength, so whatever the model
+    fits at a finer scale than the noise is given up (**proved**, the fade). Whether to train with the noise or to
+    smooth after training depends on the plain fit: near the peak of double descent only
+    training with the noise helped, and for a sound fit the two were the same within 3%
+    (**measured**, one seed each).
+  - **Verdict:** sharpens.
+  - **Read:** [52. Smoothing](../../connection-to-heat-and-smoothing/heat/README.md)
 
 ## When to stop
 

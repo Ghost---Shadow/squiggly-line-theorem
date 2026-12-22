@@ -3,7 +3,7 @@
 This page is written by `python scripts/find_theorem.py index --write`. Do not edit it by
 hand. `python scripts/find_theorem.py index --check` fails when it is out of date.
 
-It lists 1080 theorems and 336 definitions of the Lean library.
+It lists 1125 theorems and 341 definitions of the Lean library.
 
 ## How to look something up
 
@@ -73,6 +73,8 @@ its doc comment says first, and the file (under `book/`).
 - `AVERAGE_OVER_MOVES`: A model averaged over a group of moves of the input. `connection-to-ensembles-and-diffusion/mixing/Mixing.lean`
 - `BitString`: A string of bits. `connection-to-famous-problems/parity-is-a-zigzag/ParityZigzag.lean`
 - `BLEND`: The average of the predictions `predictions` with shares `shares`. `connection-to-transformers/test-time-compute/Averaging.lean`
+- `CIRCLE_COSINE`: The cosine as a function on the circle of circumference `2 * PI`. `connection-to-heat-and-smoothing/heat/HeatFourClaims.lean`
+- `CIRCLE_SINE`: The sine as a function on the circle of circumference `2 * PI`. `connection-to-heat-and-smoothing/heat/HeatFourClaims.lean`
 - `CirclePoint`: A point on the circle of circumference `2 * PI`: an angle, taken ... `connection-to-egg-cartons/the-egg-carton/EggCarton.lean`
 - `ClassArrows`: One arrow for each class. `connection-to-the-shape-of-a-network/the-landscape/NeuralCollapse.lean`
 - `CLIP`: Clip a gradient to length at most `limit`, keeping its direction. `fundamentals-adam-adamw-and-clipping/adam-and-clipping/StepRules.lean`
@@ -135,6 +137,7 @@ its doc comment says first, and the file (under `book/`).
 - `GET_EGG_CARTON_BASE`: The same sum with every frequency-times-input set to zero: only the ... `connection-to-egg-cartons/the-egg-carton/EggCarton.lean`
 - `GET_EGG_CARTON_VALUE`: The sum of egg-carton terms at one point, for given phases. `connection-to-egg-cartons/the-egg-carton/EggCarton.lean`
 - `GET_ERROR_AFTER_HEAT`: The vertical error bound after heat. `connection-to-heat-and-smoothing/heat/HeatSandwich.lean`
+- `GET_FADE`: What heat leaves of a wave. `connection-to-heat-and-smoothing/heat/HeatFourClaims.lean`
 - `GET_FAR_SHARE_LIMIT`: The most the far tokens can get: the geometric tail ... `connection-to-transformers/positions-that-carry-over/LongContextBounds.lean`
 - `GET_FAR_TOKENS`: The tokens more than `distance_limit` steps back. `connection-to-transformers/positions-that-carry-over/LongContextBounds.lean`
 - `GET_FIT_DISTANCES`: The distances from the start to the weight vectors that fit the data. `connection-to-the-wind-tunnel/wind-tunnel-and-polarizers/LinearModel.lean`
@@ -222,6 +225,7 @@ its doc comment says first, and the file (under `book/`).
 - `GET_WAVE_SUM`: The sum of the first `wave_count` waves, as a function of the input. `connection-to-surfaces-and-waves/the-wave-series/FourierSeries.lean`
 - `GET_WAVE_SUM_BOUND_SLOPE`: The slope in time of the two-part bound of a sum of waves. `connection-to-heat-and-smoothing/heat/HeatSandwich.lean`
 - `GET_WAVE_SUM_ROBUST_BOUND`: The two-part bound of a sum of waves. `connection-to-heat-and-smoothing/heat/HeatSandwich.lean`
+- `GET_WAVE_WORST_ERROR`: The true worst error of a heated wave. `connection-to-heat-and-smoothing/heat/HeatExact.lean`
 - `GET_WEAKEST_STRENGTH`: The weakest strength of a linear map: the least squared length it ... `connection-to-egg-cartons/double-descent-egg-carton/DoubleDescentShape.lean`
 - `GET_WEAKEST_STRENGTH_AT`: The weakest strength of the model with `parameter_count` features, on ... `connection-to-egg-cartons/double-descent-egg-carton/DoubleDescentShape.lean`
 - `GET_WEIGHT_SIZE`: The size of a weight vector: the sum of the sizes of its entries. `connection-to-the-shape-of-a-network/squiggles-per-parameter/SwiGLUTrade.lean`
@@ -267,6 +271,7 @@ its doc comment says first, and the file (under `book/`).
 - `MAKE_DIMPLE`: The adversarial input for the label `label`: step straight off the ... `connection-to-generalisation-and-robustness/the-dimpled-manifold/Dimple.lean`
 - `MAKE_EGG_CARTON_FEATURES`: The features of the egg carton: one feature for each pair of a ... `connection-to-generalisation-and-robustness/stubborn-and-steadfast/Steadfastness.lean`
 - `MAKE_FEATURE_PREDICT`: The model that uses the first `parameter_count` features. `connection-to-egg-cartons/double-descent-egg-carton/DoubleDescentShape.lean`
+- `MAKE_HEATED_RANDOM_PHASE_SINE`: The sine with a random phase, after heat. `connection-to-heat-and-smoothing/heat/HeatFourClaims.lean`
 - `MAKE_LIGHT`: An arrow of length `amplitude` at angle `light_angle`: light of ... `fundamentals-batches-small-steps-and-budgets/small-steps/ThreePolarizers.lean`
 - `MAKE_PLATE_MATRIX`: The transition matrix of one plate. `fundamentals-attention/attention-one-step-of-training/MarkovChains.lean`
 - `MAKE_RANDOM_EGG_CARTON`: The egg-carton sum with uniformly random, independent phases. `connection-to-egg-cartons/the-egg-carton/EggCarton.lean`
@@ -855,6 +860,57 @@ write the name.
 - `heat_keeps_a_slope_limit`: Heat does not steepen a curve. (ch 53)
 - `heat_moves_the_cone_by_exactly_that_much`: The bound is reached. (ch 53)
 
+#### [HeatExact.lean](../../book/connection-to-heat-and-smoothing/heat/HeatExact.lean): Heat, exactly: answers to questions that the page on heat had left open.
+
+- `faded_turned_sine_minus_sine_squared_is_at_most_a_number_free_of_the_angle`: A faded sine that is turned by an angle, less the sine itself, is a wave in the angle.
+- `heated_wave_is_within_its_worst_error`: A heated wave is within its worst error. (ch 53)
+- `heated_wave_reaches_its_worst_error`: The worst error is reached. (ch 53)
+- `wave_worst_error_is_at_least_the_amplitude_times_the_sine_of_the_turn`: The worst error is never below the amplitude times the sine of the turn. (ch 53)
+- `wave_worst_error_is_smallest_where_the_fade_is_the_cosine_of_the_turn`: One wave has a best time. (ch 53)
+- `best_time_of_a_wave_is_about_half_the_tolerance_squared`: The best time of one wave is about half the tolerance squared. (ch 53)
+- `wave_worst_error_without_heat_is_twice_the_amplitude_times_the_sine_of_half_the_turn`: Without heat the worst error of a wave is `2 * |amplitude| * |sin(turn / 2)|`. (ch 53)
+- `wave_worst_error_is_at_least_the_amplitude_when_the_turn_is_a_quarter_or_more`: With a tolerance of a quarter wavelength or more, flattening is best. (ch 53)
+- `heated_wave_is_within_the_amplitude_times_one_plus_the_fade`: A heated wave is never farther than `|amplitude| * (1 + fade)` from a label. (ch 53)
+- `heated_wave_reaches_the_amplitude_times_one_plus_the_fade_when_the_tolerance_is_long`: With a tolerance of half a wavelength or more, that is reached. (ch 53)
+- `two_wave_bound_is_smallest_at_a_time_with_a_formula`: The best time of the two-part bound of two waves. (ch 53)
+- `two_waves_of_the_example_are_best_at_log_800_over_24_75`: The example of the page. (ch 53)
+- `capped_distance_has_a_finite_average`: The distance `slope_limit * |shift|`, cut off at `2 * bound`, has a finite average under any bell ...
+- `heat_moves_a_bounded_curve_with_a_slope_limit_by_at_most_the_average_capped_distance`: Heat moves a curve with a bound and a slope limit by at most the average capped distance. (ch 53)
+- `heat_moves_the_clipped_cone_by_exactly_that_much`: The bound is reached. (ch 53)
+- `average_capped_distance_is_at_most_the_old_error_bound`: The new bound is never above the old one. (ch 53)
+- `heat_keeps_a_summable_series_of_waves_a_series_of_faded_waves`: Heat keeps a series of waves a series of faded waves. (ch 53)
+- `heated_series_of_waves_has_a_slope_limit`: The heated series has a slope limit. (ch 53)
+- `noise_charge_at_the_tip_of_a_cone_is_one_minus_two_over_pi_of_the_ceiling`: At the tip of a cone the charge of noise is `1 - 2 / π` of the ceiling. (ch 53)
+
+#### [HeatFourClaims.lean](../../book/connection-to-heat-and-smoothing/heat/HeatFourClaims.lean): The four claims of the squiggly line theorem, after heat.
+
+- `heat_keeps_a_random_phase_sine_a_random_phase_sine_of_a_faded_amplitude`: Heat keeps a random-phase sine a random-phase sine. (ch 53)
+- `draws_of_the_heated_random_phase_sine_are_the_heated_draws`: The definition above is the right one: each of its draws is a draw of the sine, heated. (ch 53)
+- `random_phase_sine_stays_in_its_band`: A random-phase sine never leaves its band.
+- `size_of_the_faded_amplitude`: The size of the faded amplitude.
+- `heated_sine_is_within_half_a_wave_of_a_label_in_its_faded_band`: A heated sine is within half a wave of every label in its faded band. (ch 53)
+- `nearest_distance_to_a_bounded_curve_is_at_least_the_label_size_minus_the_bound`: A curve that stays within a bound is far from a label outside it. (ch 53)
+- `nearest_distance_to_a_heated_sine_is_within_the_faded_amplitude_of_the_label_size`: The nearest distance to a heated sine is the size of the label, give or take the faded amplitude. (ch 53)
+- `at_a_fixed_heat_time_the_nearest_distance_to_a_heated_sine_goes_to_the_label_size`: At a fixed heat time the distance does not vanish. (ch 53)
+- `average_loss_of_a_heated_sine_is_the_same_wherever_the_fade_is_the_same`: The average loss of a heated sine depends on the fade alone. (ch 53)
+- `circle_sine_is_continuous`: (no doc comment)
+- `circle_cosine_is_continuous`: (no doc comment)
+- `circle_sine_half_a_turn_on`: Half a turn on, the sine is its own negative.
+- `circle_sine_a_quarter_turn_on`: A quarter turn on, the sine is the cosine.
+- `circle_cosine_squared_plus_sine_squared_is_one`: (no doc comment)
+- `circle_sine_is_integrable`: (no doc comment)
+- `circle_sine_squared_is_integrable`: (no doc comment)
+- `circle_cosine_squared_is_integrable`: (no doc comment)
+- `average_sine_round_the_circle_is_zero`: The sine averages to zero round the circle: half a turn on, it is its own negative, and a uniform ...
+- `average_squared_sine_round_the_circle_is_a_half`: The squared sine averages to a half round the circle: a quarter turn on it is the squared cosine ...
+- `average_squared_miss_of_a_random_phase_sine_is_the_label_squared_plus_half_the_amplitude_squared`: The average squared miss of a random-phase sine.
+- `average_squared_miss_of_a_heated_sine_is_the_label_squared_plus_half_the_faded_amplitude_squared`: The average squared miss of a heated sine. (ch 53)
+- `more_heat_lowers_the_average_squared_miss_of_a_random_phase_sine`: More heat, lower loss. (ch 53)
+- `a_small_warp_fits_a_heated_sine_to_any_target_in_its_faded_band`: A small warp fits a heated sine to any target in its faded band. (ch 53)
+- `no_warp_fits_a_heated_sine_to_a_target_that_leaves_its_faded_band`: No warp fits a heated sine to a target that leaves its faded band. (ch 53)
+- `heat_in_proportion_to_the_wavelength_squared_turns_every_sine_into_the_sine_of_one_smaller_amplitude`: Heat in proportion. (ch 53)
+- `squiggly_line_theorem_after_heat_in_proportion_to_the_wavelength_squared`: The squiggly line theorem, after heat in proportion. (ch 53)
+
 #### [HeatSandwich.lean](../../book/connection-to-heat-and-smoothing/heat/HeatSandwich.lean): The sandwich after heat, the best time, and noise on the input as heat.
 
 - `slope_after_heat_is_at_least_zero`: The slope limit after heat is not negative.
@@ -865,19 +921,19 @@ write the name.
 - `slope_after_heat_is_the_bound_form_exactly_from_the_first_time`: The slope bound is its second argument exactly from the time `bound² / (π * slope_limit²)` on.
 - `error_after_heat_is_the_slope_form_exactly_until_the_last_time`: The error bound is its first argument exactly up to the time `π * bound² / slope_limit²`.
 - `slope_times_error_after_heat_is_the_ceiling_exactly_between_two_times`: The product of the two bounds equals `2 * bound * slope_limit / π` exactly between two times. (ch 53)
-- `heated_wave_is_within_the_two_part_bound`: The two-part bound holds.
-- `wave_bound_is_the_amplitude_plus_a_multiple_of_the_fade`: The two-part bound, written as `|amplitude|` plus a multiple of the fade ... (ch 53)
+- `heated_wave_is_within_the_two_part_bound`: The two-part bound holds. (ch 53)
+- `wave_bound_is_the_amplitude_plus_a_multiple_of_the_fade`: The two-part bound, written as `|amplitude|` plus a multiple of the fade ...
 - `wave_bound_has_the_slope_in_time`: The slope of the two-part bound in time.
 - `wave_bound_rises_when_the_tolerance_is_short`: A short tolerance keeps the wave: the bound only rises. (ch 53)
 - `wave_bound_falls_when_the_tolerance_is_long`: A long tolerance flattens the wave: the bound only falls, and never reaches its limit. (ch 53)
-- `wave_bound_is_flat_when_the_tolerance_is_the_wavelength_over_two_pi`: At the dividing frequency the bound does not move. (ch 53)
+- `wave_bound_is_flat_when_the_tolerance_is_the_wavelength_over_two_pi`: At the dividing frequency the bound does not move.
 - `wave_bound_has_no_best_time_after_zero`: One wave has no best time in between. (ch 53)
 - `uncapped_class_bound_is_at_least_its_floor`: Without the minima the bound has a floor, at every time. (ch 53)
 - `uncapped_class_bound_reaches_its_floor_at_the_balance_time`: The floor is reached, at the balance time. (ch 53)
 - `class_bound_is_never_below_the_better_end`: The robust bound for the class is never below the better end. (ch 53)
 - `class_bound_tends_to_do_nothing_as_time_goes_to_zero`: The first end: as time goes to zero the robust bound tends to `tolerance * slope_limit`. (ch 53)
 - `class_bound_tends_to_flatten_as_time_goes_to_infinity`: The second end: as time goes to infinity the robust bound tends to `2 * bound`. (ch 53)
-- `heated_sum_of_waves_is_within_the_sum_of_the_bounds`: Heat of a sum of waves is within the sum of the two-part bounds.
+- `heated_sum_of_waves_is_within_the_sum_of_the_bounds`: Heat of a sum of waves is within the sum of the two-part bounds. (ch 53)
 - `wave_sum_bound_has_the_summed_slope_in_time`: The bound of a sum of waves changes at the summed slope.
 - `wave_sum_bound_slope_is_continuous`: The summed slope of the bound of a sum of waves is continuous in time.
 - `curve_with_a_negative_slope_at_the_start_is_lower_soon_after`: A curve that has a negative slope at its start falls soon after it.
@@ -895,7 +951,7 @@ write the name.
 - `heat_leaves_a_line_unchanged`: Heat leaves a line unchanged. (ch 53)
 - `noise_charge_of_a_line_is_slope_squared_times_spread_squared`: The charge of noise on a line is `slope² * noise_spread²`.
 - `input_noise_on_a_line_costs_slope_squared_times_spread_squared`: For a line, noise on the input is exactly the library's charge on slope. (ch 53)
-- `two_waves_of_the_example_have_a_best_time_in_the_middle`: The page's example has a best time in the middle. (ch 53)
+- `two_waves_of_the_example_have_a_best_time_in_the_middle`: The page's example has a best time in the middle.
 
 ### connection-to-regularisation-losses-and-games/symmetry
 

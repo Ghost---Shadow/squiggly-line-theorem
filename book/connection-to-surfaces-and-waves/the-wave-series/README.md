@@ -380,4 +380,4 @@ the 20-wave and 30-wave sums there. The statement for partial sums,
 growth below 1, and the notebook's largest partial-sum slope, 1.1691, is under
 its limit 1.25. The statement for the series needs both.
 
-Previous: [Same kernel, same predictions](../../connection-to-similarity-and-counting/same-kernel/README.md) · Next: [Heat: smoothing as a way to be less steep](../../connection-to-heat-and-smoothing/heat/README.md)
+Previous: [Same kernel, same predictions](../../connection-to-similarity-and-counting/same-kernel/README.md) · Next: [Smoothing: what blurring a curve buys and what it costs](../../connection-to-heat-and-smoothing/heat/README.md)

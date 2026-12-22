@@ -106,7 +106,7 @@ The labels run across the pages: a letter says what a rule is about, not which p
 - **A, architecture and initialisation** (A1 to A14): gain per layer, skips and norms, activations, strides;
   general ones on the general page, the rest on the page of their kind of model.
 - **O, learning rate, batch and optimiser** (O1 to O12): stability limit, warm-up, batch scaling, Adam, clipping.
-- **R, regularisation** (R1 to R6): weight decay, dropout, label floors, input noise, mixup.
+- **R, regularisation** (R1 to R7): weight decay, dropout, label floors, input noise and how much of it, mixup.
 - **T, when to stop** (T1 to T5): early stopping, noise-level stopping, validation, noisy labels.
 - **N, noisy labels and cleaning a data set** (N1 to N7): reading the peak as noise, flagging wrong labels, contradicting labels (the same input with two labels).
 - **E, reading results and comparing models** (E1 to E5): kernels, ensembles, weight averaging, calibration.

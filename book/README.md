@@ -309,7 +309,7 @@ More pages will be added to this part as the subject grows.
 
 | Chapter | What you learn |
 |---|---|
-| [Heat: smoothing as a way to be less steep](connection-to-heat-and-smoothing/heat/README.md) | Averaging a curve against a bell makes it less steep: the slope bound M over root pi t, how far heat moves a curve, the sandwich, and input noise as heat. |
+| [Smoothing: what blurring a curve buys and what it costs](connection-to-heat-and-smoothing/heat/README.md) | Averaging a curve over nearby inputs makes it less steep and moves it: the slope it buys, the exact cost, the worst error when the input is wrong and the best amount of smoothing for it, input noise as smoothing plus a charge, and what to do with it. |
 | [Heat and the squiggly line](connection-to-heat-and-smoothing/heat-equation/README.md) | Early access. |
 | [A denoiser that runs heat backwards](connection-to-heat-and-smoothing/a-denoiser-that-runs-heat-backwards/README.md) | Early access. A placeholder: the model and the questions that are open about it. |
 

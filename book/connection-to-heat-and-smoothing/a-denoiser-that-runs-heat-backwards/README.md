@@ -6,7 +6,7 @@
 > proved or measured. It is here so that a question which cannot be asked of another model of the book
 > has a row in [the variants table](../../the-squiggly-line-theorem/the-sine/README.md#variants) where it can be asked.
 
-The chapter [Heat](../../connection-to-heat-and-smoothing/heat/README.md) smooths a fixed curve, and trains nothing. This is a network trained to undo a
+The chapter [Smoothing](../../connection-to-heat-and-smoothing/heat/README.md) smooths a fixed curve, and trains nothing. This is a network trained to undo a
 little heat.
 
 ## The model
@@ -20,7 +20,7 @@ The dial is the amount of heat.
 
 ## Why it is in the table
 
-Heat smooths a curve that is given, so no question about training can be asked of [Heat](../../connection-to-heat-and-smoothing/heat/README.md), and it
+Heat smooths a curve that is given, so no question about training can be asked of [Smoothing](../../connection-to-heat-and-smoothing/heat/README.md), and it
 has no layers. Here a network of several layers is trained, and all of them can. This row takes those cells of Heat.
 
 ## The four claims on this page
@@ -58,7 +58,7 @@ failed). **n/a** means the question cannot be asked of this model; the cell then
 The order of work of the book: the proof in plain English, then Lean, then a notebook with the prediction
 written before the run, then this page, with a diagram and a graph.
 
-- Say what the denoiser is in the words of [Heat](../../connection-to-heat-and-smoothing/heat/README.md): which curve is smoothed, and what is trained.
+- Say what the denoiser is in the words of [Smoothing](../../connection-to-heat-and-smoothing/heat/README.md): which curve is smoothed, and what is trained.
 - A notebook: a small denoiser on points on a curve, with the error against the amount of heat.
 - Whether undoing more heat needs a steeper network.
 
