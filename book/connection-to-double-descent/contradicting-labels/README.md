@@ -10,6 +10,10 @@
 > to the share of each label. Move the two copies a little apart and the contradiction is
 > gone, but the price is a slope of the difference of the labels over the gap, and that
 > price has no limit as the gap closes.
+>
+> The data set cannot settle the contradiction by itself: outside information is needed.
+> If you hold two answers to one question, give the model one more input that tells the two
+> apart. The metadata of the page each answer came from can be enough.
 
 The question was asked under the name "paradoxical data". The page says **contradicting
 labels**, because nothing here is a paradox: the data disagrees with itself, and the model
@@ -21,8 +25,9 @@ pseudocode. Section 3 is an example you can do by hand. Sections 4 to 6 are the 
 theorems, the one that the most other results rest on first: what the model fits, what
 cross-entropy does, and what the two copies cost when they are moved apart. Section 7 is
 which of the two labels is the wrong one. Section 8 is where the peak of double descent
-goes. Section 9 is what to do: how to find contradicting labels, whether to merge, drop or
-keep them, and how to make a model that they do not hurt. Read a theorem's plain words
+goes. Section 9 is what to do: how to find contradicting labels, what to add to the input
+so that the model can tell them apart, whether to merge, drop or keep them, and how to make
+a model that they do not hurt. Read a theorem's plain words
 first and its Lean statement only if you want the exact hypotheses.
 
 **Prerequisites.** **You need:** the chapters [Slope](../../the-squiggly-line-theorem/slope/README.md), [Travel](../../why-networks-obey-it/travel/README.md) and
@@ -423,6 +428,14 @@ labels of the two points at one input are swapped, for each of four inputs, and 
 construction, since a swap leaves the set of pairs of input and label unchanged. It is here
 to show what the theorem says, not as evidence.*
 
+**Outside information is needed.** Put the first and the last bullet together. From the
+pairs of input and label alone no model fits both labels, and no loss tells them apart
+(both **proved**). So a data set with one copy of each label holds nothing that settles
+the contradiction. What settles it has to be brought in: more labels for the same input,
+one label known to be right, an assumed slope limit, or one more input that differs
+between the two points, such as the source of each answer. Section 9 has the last of these
+as a theorem ("Give the model what tells them apart").
+
 So "one answer is the model and the other is the noise" is a statement about counts or
 about outside knowledge. From one pair of labels alone, the mean is the signal and each
 label is the mean plus or minus half the gap. That is label noise of variance a quarter of
@@ -555,6 +568,51 @@ too. Where the true curve has a sharp bump, a small model calls the correct labe
 nothing computed from the training labels can tell the two cases apart (**proved** on the
 page [finding wrong labels](../denoising-with-double-descent/README.md)).
 
+### Give the model what tells them apart
+
+Sections 4 and 7 together say what the data set lacks. No model fits both labels, because
+they sit at one input (**proved**). Swapping the two labels changes no model's loss, so
+nothing computed from the inputs and labels says which one is wrong (**proved**). So
+outside information is needed: whatever settles the matter comes from outside the pair,
+as another label or as another input.
+
+Another input is often there and was left out. Two answers to one question usually came
+from two places: two pages, two dates, two annotators, two units. Give each point one more
+number that says where it came from, and the two points are no longer one input:
+
+```lean
+theorem an_extra_input_that_differs_lets_a_model_fit_both_labels
+    {Inputs : Type*}
+    (input : Inputs)
+    {extra other_extra label other_label : ℝ}
+    (extras_differ : extra ≠ other_extra) :
+    let slope := (other_label - label) / (other_extra - extra)   -- the difference of the labels over the gap
+    let model : Inputs × ℝ → ℝ :=
+      fun point => label + slope * (point.2 - extra)              -- it reads only the extra input
+    let fits_label       := model (input, extra) = label
+    let fits_other_label := model (input, other_extra) = other_label
+    fits_label ∧ fits_other_label := by
+```
+
+*Read aloud:* if the extra inputs of the two points differ, the line through them fits both
+labels, and its slope along the extra input is the difference of the labels over the gap
+between the extra inputs.
+
+So for the researcher who holds two answers to one question: before merging or dropping,
+look for what differed when the answers were written down, and put it in the input. The
+metadata of the page is the cheapest such thing. That advice is **argued** from the three
+proved statements; it was not measured here. Two limits come from the same theorems.
+
+- **The extra input must set the two points well apart.** The slope the model needs is the
+  difference of the labels over the gap (Theorem 3). A source written as 0 or 1 gives a gap
+  of 1 and a gentle slope. An extra input that barely differs makes a near copy, which is
+  the harmful case of the next part.
+- **It makes the model able to fit both answers. It does not say which is right.** The
+  model now gives one answer for each source, and it needs the source when it is used. If
+  the extra input has nothing to do with why the answers differ, the model has spent a
+  feature on memorising noise: the wall of Section 8 moves back from the number of
+  different inputs to the number of points.
+
 ### Merge, drop or keep
 
 Ten inputs, each with a second copy a gap away, labels with noise 0.3, and the sum of waves
@@ -660,6 +718,9 @@ of zero the data asks for a vertical line, and a function is not allowed one.
   meets, and its results are for one input dimension. In many dimensions the gap is a
   distance, and which distance the model's slope limit is measured in matters; that is not
   treated.
+- Adding an input that tells two copies apart (Section 9) is proved to make both labels
+  fittable. It is not measured: no model here was trained with a source as an input, and
+  how often the metadata of real data explains a contradiction is not known to this page.
 - Where contradicting labels come from in a real data set (a missing input, two annotators,
   a target that changed over time) is **recollected** in Section 9 and not measured.
 - Section 9 is measured on planted contradictions: a known slope limit, a known noise
@@ -750,6 +811,9 @@ answer is the average.
   gap, and weights as long as the difference over the distance of the features.
 - **Which label is wrong.** A model at the floor cannot say: both misses are half the gap.
   A count can, and so can a label from outside or an assumed slope limit.
+- **What tells them apart.** One more input that differs between the two points lets a model
+  fit both, with a slope of the difference of the labels over the gap. Where two answers to
+  one question came from two sources, the source is such an input.
 
 - **Double descent.** Exact copies move the wall to the number of different inputs and
   are fitted as their means. Near copies leave the wall at the number of points, raise it,

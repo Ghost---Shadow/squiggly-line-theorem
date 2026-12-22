@@ -40,6 +40,11 @@ Theorems:
   `fitting_both_labels_needs_a_slope_of_their_difference_over_the_gap`,
   `fitting_two_labels_needs_travel_of_their_difference_over_the_feature_distance`:
   the two copies moved apart.
+* `an_extra_input_that_differs_lets_a_model_fit_both_labels`: what the data set
+  lacks is something that tells the two copies apart. Give each point one more
+  number, such as a number made from the page the answer came from. If the two
+  numbers differ, the line through the two points fits both labels, with the
+  slope of the theorem above.
 -/
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Analysis.InnerProductSpace.Basic
@@ -596,6 +601,38 @@ theorem fitting_two_labels_needs_travel_of_their_difference_over_the_feature_dis
     |label - other_label| ≤ ‖weights‖ * ‖features - other_features‖ := by
   rw [← fits_label, ← fits_other_label, ← inner_sub_right]
   exact abs_real_inner_le_norm weights (features - other_features)
+
+/-! ## Something from outside that tells the copies apart -/
+
+/-- Two points with the same input and different labels cannot both be fitted
+(`no_model_fits_every_label_when_one_input_has_two_labels`). Give each point
+one more number, an extra input that the data set did not have: for example a
+number made from the page the answer came from. If the two extra inputs differ,
+a model that reads the extra input fits both labels: the line through the two
+points. Its slope along the extra input is the difference of the labels over
+the gap of the extra inputs, the least slope that
+`fitting_both_labels_needs_a_slope_of_their_difference_over_the_gap` allows. -/
+theorem an_extra_input_that_differs_lets_a_model_fit_both_labels
+    {Inputs : Type*}
+    (input : Inputs)
+    {extra other_extra label other_label : ℝ}
+    (extras_differ : extra ≠ other_extra) :
+    let slope := (other_label - label) / (other_extra - extra)   -- the difference of the labels over the gap
+    let model : Inputs × ℝ → ℝ :=
+      fun point => label + slope * (point.2 - extra)              -- it reads only the extra input
+    let fits_label       := model (input, extra) = label
+    let fits_other_label := model (input, other_extra) = other_label
+    fits_label ∧ fits_other_label := by
+  intro slope model fits_label fits_other_label
+  have gap_is_not_zero : other_extra - extra ≠ 0 :=
+    sub_ne_zero.mpr (Ne.symm extras_differ)
+  refine ⟨?_, ?_⟩
+  · show label + (other_label - label) / (other_extra - extra) * (extra - extra) = label
+    rw [sub_self, mul_zero, add_zero]
+  · show label + (other_label - label) / (other_extra - extra) * (other_extra - extra)
+        = other_label
+    rw [div_mul_cancel₀ _ gap_is_not_zero]
+    ring
 
 end ContradictingLabels
 
