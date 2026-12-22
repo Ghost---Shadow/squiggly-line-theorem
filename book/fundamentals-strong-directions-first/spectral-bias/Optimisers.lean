@@ -394,4 +394,63 @@ theorem step_on_a_random_example_is_the_full_step_on_average
       gradients
   rwa [← Finset.smul_sum, ← Finset.smul_sum] at averaged
 
+/-! ### No learning rate beats the gap over the sum
+
+In plain English. Gradient descent multiplies the error along a direction of
+strength `s` by `1 - learning_rate * s` at every step. Take the weakest and the
+strongest direction. A small learning rate leaves the weakest one nearly
+untouched, and a large one makes the strongest one swing. The best that one
+learning rate can do for both is the factor
+`(strongest - weakest) / (strongest + weakest)`, reached at
+`learning_rate = 2 / (strongest + weakest)`. If both factors were smaller, the
+weakest direction would need `learning_rate * (strongest + weakest) > 2` and
+the strongest would need it under 2. This is the classical best rate of
+gradient descent on a quadratic; the ratio `strongest / weakest` is the
+condition number. -/
+
+/-- **No learning rate shrinks both the weakest and the strongest direction
+faster than the gap over the sum**, and `2 / (strongest + weakest)` reaches
+it. -/
+theorem no_learning_rate_shrinks_the_weakest_and_the_strongest_direction_faster_than_the_gap_over_the_sum
+    {weakest strongest : ℝ}
+    (weakest_pos : 0 < weakest)
+    (weakest_le_strongest : weakest ≤ strongest)
+    (learning_rate : ℝ) :
+    let best_factor := (strongest - weakest) / (strongest + weakest)
+    let get_worst_factor := fun (a_learning_rate : ℝ) =>
+      max |1 - a_learning_rate * weakest| |1 - a_learning_rate * strongest|
+    best_factor ≤ get_worst_factor learning_rate
+      ∧ get_worst_factor (2 / (strongest + weakest)) = best_factor := by
+  intro best_factor get_worst_factor
+  have strongest_pos : 0 < strongest := lt_of_lt_of_le weakest_pos weakest_le_strongest
+  have sum_pos : 0 < strongest + weakest := by linarith
+  constructor
+  · by_contra both_are_smaller
+    simp only [get_worst_factor, best_factor, not_le, max_lt_iff] at both_are_smaller
+    obtain ⟨the_weakest_shrinks, the_strongest_shrinks⟩ := both_are_smaller
+    have from_the_weakest := (abs_lt.mp the_weakest_shrinks).2
+    have from_the_strongest := (abs_lt.mp the_strongest_shrinks).1
+    rw [lt_div_iff₀ sum_pos] at from_the_weakest
+    rw [neg_lt, lt_div_iff₀ sum_pos] at from_the_strongest
+    have rate_is_large : 0 < weakest * (learning_rate * (strongest + weakest) - 2) := by
+      nlinarith
+    have rate_is_small : 0 < strongest * (2 - learning_rate * (strongest + weakest)) := by
+      nlinarith
+    have := (mul_pos_iff_of_pos_left weakest_pos).mp rate_is_large
+    have := (mul_pos_iff_of_pos_left strongest_pos).mp rate_is_small
+    linarith
+  · simp only [get_worst_factor, best_factor]
+    have at_the_weakest :
+        1 - 2 / (strongest + weakest) * weakest
+          = (strongest - weakest) / (strongest + weakest) := by
+      field_simp
+      ring
+    have at_the_strongest :
+        1 - 2 / (strongest + weakest) * strongest
+          = -((strongest - weakest) / (strongest + weakest)) := by
+      field_simp
+      ring
+    rw [at_the_weakest, at_the_strongest, abs_neg, max_self]
+    exact abs_of_nonneg (div_nonneg (by linarith) sum_pos.le)
+
 end SquigglyLine

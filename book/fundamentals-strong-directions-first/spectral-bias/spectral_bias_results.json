@@ -248,6 +248,10 @@
     "Z1 with strength 0.01": {
       "conclusion_fails": true,
       "detail": "its error moved by 1.000"
+    },
+    "R1 with momentum": {
+      "conclusion_fails": true,
+      "detail": "(factor, line): [(0.6926, 0.8182), (0.8619, 0.9802), (0.9895, 0.998)]"
     }
   },
   "C2": {
@@ -775,5 +779,37 @@
     "share_at_step_4_mean": 0.013336627073198059,
     "share_at_step_4_max": 0.01760126217328379
   },
-  "run_seconds": 266.3
+  "R1": {
+    "passed": true,
+    "detail": "smallest (worst factor - line) 1.98e-06; off the line at 2/(m+M) by 3.33e-16",
+    "smallest_excess": 1.9801980197797775e-06,
+    "touch_gap": 3.3306690738754696e-16
+  },
+  "H11": {
+    "held": true,
+    "detail": "measured [5, 23, 231, 2303], formula [5, 23, 231, 2303]",
+    "condition_numbers": [
+      2,
+      10,
+      100,
+      1000
+    ],
+    "plain_steps": [
+      5,
+      23,
+      231,
+      2303
+    ]
+  },
+  "H12": {
+    "held": true,
+    "detail": "momentum [4, 12, 45, 164], plain [5, 23, 231, 2303]",
+    "momentum_steps": [
+      4,
+      12,
+      45,
+      164
+    ]
+  },
+  "run_seconds": 111.8
 }

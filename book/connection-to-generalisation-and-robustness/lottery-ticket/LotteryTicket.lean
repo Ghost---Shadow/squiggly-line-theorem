@@ -598,6 +598,79 @@ theorem rescaling_a_unit_makes_its_inner_weight_as_small_as_you_like
     field_simp
   nlinarith [abs_nonneg inner]
 
+/-! ### The cheapest weights make the cheapest ticket of their size
+
+In plain English. With orthogonal features the cost of deleting a set of
+weights is the sum of the costs of its weights
+(`deleting_weights_costs_half_the_strength_times_the_weight_squared`). Suppose
+every deleted weight costs no more than every kept weight. Take any other set of
+the same size. The two sets share some weights. Of the rest, each set has the
+same number, the first set's are all among the cheap weights and the second
+set's are all among the kept, dearer ones. So the first sum is no larger. This
+is why ranking the weights one by one finds the cheapest ticket when the
+features do not overlap; with overlapping features the cost is not a sum over
+the weights and the ranking can miss. -/
+
+/-- **The cheapest weights make the cheapest ticket of their size**, for
+orthogonal features. -/
+theorem the_cheapest_weights_make_the_cheapest_ticket_of_their_size
+    (strengths : Weights → ℝ)
+    (best_weights : Weights → ℝ)
+    (deleted other_deleted : Finset Weights)
+    (the_two_sets_have_the_same_size : deleted.card = other_deleted.card)
+    (each_deleted_weight_costs_no_more_than_each_kept_one :
+      ∀ i ∈ deleted, ∀ j ∉ deleted,
+        strengths i * best_weights i ^ 2 ≤ strengths j * best_weights j ^ 2) :
+    GET_LOSS_ABOVE_THE_BEST strengths best_weights (DELETE_WEIGHTS deleted best_weights)
+      ≤ GET_LOSS_ABOVE_THE_BEST strengths best_weights
+          (DELETE_WEIGHTS other_deleted best_weights) := by
+  have cost_of_the_first :
+      GET_LOSS_ABOVE_THE_BEST strengths best_weights (DELETE_WEIGHTS deleted best_weights)
+        = ∑ i ∈ deleted, strengths i * best_weights i ^ 2 / 2 :=
+    deleting_weights_costs_half_the_strength_times_the_weight_squared strengths best_weights
+      deleted
+  have cost_of_the_second :
+      GET_LOSS_ABOVE_THE_BEST strengths best_weights
+          (DELETE_WEIGHTS other_deleted best_weights)
+        = ∑ i ∈ other_deleted, strengths i * best_weights i ^ 2 / 2 :=
+    deleting_weights_costs_half_the_strength_times_the_weight_squared strengths best_weights
+      other_deleted
+  rw [cost_of_the_first, cost_of_the_second]
+  have split_the_first := Finset.sum_inter_add_sum_sdiff deleted other_deleted
+    (fun i => strengths i * best_weights i ^ 2 / 2)
+  have split_the_second := Finset.sum_inter_add_sum_sdiff other_deleted deleted
+    (fun i => strengths i * best_weights i ^ 2 / 2)
+  rw [Finset.inter_comm] at split_the_second
+  have the_parts_not_shared_have_the_same_size :
+      (deleted \ other_deleted).card = (other_deleted \ deleted).card :=
+    Finset.card_sdiff_comm the_two_sets_have_the_same_size
+  suffices the_parts_not_shared :
+      ∑ i ∈ deleted \ other_deleted, strengths i * best_weights i ^ 2 / 2
+        ≤ ∑ i ∈ other_deleted \ deleted, strengths i * best_weights i ^ 2 / 2 by
+    linarith
+  by_cases something_is_swapped : (other_deleted \ deleted).Nonempty
+  · obtain ⟨cheapest_kept, cheapest_kept_mem, cheapest_kept_is_least⟩ :=
+      Finset.exists_min_image (other_deleted \ deleted)
+        (fun i => strengths i * best_weights i ^ 2 / 2) something_is_swapped
+    calc ∑ i ∈ deleted \ other_deleted, strengths i * best_weights i ^ 2 / 2
+        ≤ (deleted \ other_deleted).card
+            • (strengths cheapest_kept * best_weights cheapest_kept ^ 2 / 2) := by
+          refine Finset.sum_le_card_nsmul _ _ _ fun i i_mem => ?_
+          have := each_deleted_weight_costs_no_more_than_each_kept_one i
+            (Finset.mem_sdiff.mp i_mem).1 cheapest_kept
+            (Finset.mem_sdiff.mp cheapest_kept_mem).2
+          linarith
+      _ = (other_deleted \ deleted).card
+            • (strengths cheapest_kept * best_weights cheapest_kept ^ 2 / 2) := by
+          rw [the_parts_not_shared_have_the_same_size]
+      _ ≤ ∑ i ∈ other_deleted \ deleted, strengths i * best_weights i ^ 2 / 2 :=
+          Finset.card_nsmul_le_sum _ _ _ fun j j_mem => cheapest_kept_is_least j j_mem
+  · rw [Finset.not_nonempty_iff_eq_empty] at something_is_swapped
+    have nothing_is_swapped_the_other_way : deleted \ other_deleted = ∅ := by
+      rw [← Finset.card_eq_zero, the_parts_not_shared_have_the_same_size,
+        something_is_swapped, Finset.card_empty]
+    rw [nothing_is_swapped_the_other_way, something_is_swapped]
+
 end LotteryTicket
 
 end SquigglyLine

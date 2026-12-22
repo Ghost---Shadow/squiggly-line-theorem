@@ -1,7 +1,7 @@
 # Double descent, as the travel peak
 
 **Proofs:** [`DoubleDescent.lean`](../double-descent/DoubleDescent.lean), [`DoubleDescentShape.lean`](../../connection-to-egg-cartons/double-descent-egg-carton/DoubleDescentShape.lean), [`LinearModel.lean`](../../connection-to-the-wind-tunnel/wind-tunnel-and-polarizers/LinearModel.lean).
-**Experiments:** [`double_descent.ipynb`](../../connection-to-the-wind-tunnel/relu-tent-families/double_descent.ipynb).
+**Experiments:** [`double_descent.ipynb`](../../connection-to-the-wind-tunnel/relu-tent-families/double_descent.ipynb), and the checks of single claims in [`double_descent_travel_peak.ipynb`](double_descent_travel_peak.ipynb), with its [predictions](PREDICTIONS-double-descent-followup.md).
 
 > When a model has exactly as many parameters as training points, some
 > pattern in the labels becomes possible to fit but very expensive. The fit
@@ -107,12 +107,20 @@ with 513 parameters, by the nearest fit (one data set, **measured**).
 
 **Why straight lines.** With green features, the squared travel of a curve
 `f` is, apart from the constant term, `(1/π²) ∫ f′(x)² dx`: the total
-squared slope. (A calculation from the waves being orthogonal on `[-1, 1]`;
-not yet in Lean. The picture agrees with it: among the curves through a set
-of points, the one with the least total squared slope is the one made of
-straight pieces.) So for green, the nearest fit is the least sloped curve
-through the points, and travel *is* slope. For blue, travel counts every
+squared slope (**argued** from the waves being orthogonal on `[-1, 1]`, not
+in Lean; **measured** on 100 random weight vectors, equal to within `1e-15`,
+while the flat waves miss by a factor of 89 or more). So for green, the
+nearest fit is very nearly the least sloped curve through the points, which
+is made of straight pieces. The waves repeat every 2 units, so the last point
+is also joined to the first, around the end. For blue, travel counts every
 wave alike and does not care about slope at all.
+
+![The fit with 513 slow waves through 20 noisy points lies almost on the dashed straight lines from point to point, including a line that leaves at the right end and comes back at the left. Straight lines with the ends held flat miss it at both ends.](slow-wave-fit-is-nearly-straight-lines.png)
+
+Over 100 data sets the largest gap between the fit and the straight lines
+joined around the end has median 0.047; against lines held flat at the ends
+it is 1.02 (**measured**). The pieces are not exactly straight: the constant
+term is charged too, which bends them a little.
 
 So the two lines peak at the same place, the threshold, and differ in how
 low they go after it ("How low the second descent goes" in Section 9).
@@ -143,8 +151,8 @@ The rest of the page explains these pictures. The plan: the fit that gradient de
 reaches is the *nearest* fit, so its distance from the start (the travel) can be
 computed from the features alone (Sections 2, 3 and 5). The travel is largest where the
 weakest pattern is weakest, which happens at the threshold (the main theorem, Section 4).
-A weak pattern makes a long travel (Sections 5 and 6), and a long travel means a wild
-curve (Section 7). Training speed and the second descent follow (Sections 8 and 9).
+A weak pattern makes a long travel (Sections 5 and 6), and a curve can only go wild after a
+long travel (Section 7). Training speed and the second descent follow (Sections 8 and 9).
 
 ## 2. Setting and notation
 
@@ -159,8 +167,18 @@ feature matrix: any features, any training points, any number of inputs. They do
 assume sine waves, one input, or a smooth target. The sum of waves in the experiments
 is only a choice of example: it makes the graphs clean and legible and keeps the
 experiments fast (a few seconds on a CPU). Any other features (polynomials, random
-features, the first layer of a network held fixed) would show the same shapes, with
-different numbers.
+features, the first layer of a network held fixed) obey the theorems. Where their
+peak falls is another matter (**measured**, 300 data sets). Legendre polynomials peak
+at 20 features in both test error and travel, as the waves do. Random ReLU features
+`max(0, a x + b)` do **not**: the prediction of a peak at 19 to 21 **failed**. Their
+test error was largest at 129 features and their travel at 65 (of the sizes tried, up to
+129). The control, the weakest strength lowest at 20, failed too (its median is lowest
+already at 3). The reason seen is that these features are not independent: with 20 of
+them the matrix has median rank 10, and only a third of the draws reach rank 20 with 129.
+The number of features is then not the number of directions the model can move in.
+Where their peak sits against the rank was not tested (**open**).
+
+![Test error and travel against the number of features. Legendre polynomials have a tall sharp peak at 20; random ReLU features stay low and level with no peak there.](other-features-peak-too.png)
 
 **The fit.** Given labels `y` and a start `w0` (here zero), the **residual** is
 `r = y - A @ w0`, what is still missing. When `p >= n` and the features are
@@ -240,7 +258,7 @@ both of length one.
 
 Each minimum is taken only on its own side, because on the other side it is always zero: with more features
 than points some weight change moves no output at all, and with fewer features than points some pattern gets
-nothing from any feature. When the two counts are equal the minima agree (Lemma 4).
+nothing from any feature (**argued**: a count of dimensions, not stated in Lean). When the two counts are equal the minima agree (Lemma 4).
 
 ### Theorem 1 (the weakest strength dips at the threshold)
 
@@ -465,6 +483,9 @@ pattern `(1, -1)/√2` has strength about `ε²/2` and `(1, 1)/√2` has strengt
 that a residual of 1 along each costs travels of about `√2/ε` and `1/√2`. (This is the
 example of the Preliminaries.)
 
+At `ε = 0.01` the computed strengths and travels agree with these to 0.003 per cent
+(**measured**).
+
 > **Key takeaway.** A pattern costs its amount divided by the square root of its strength. Strong patterns are cheap, weak ones expensive.
 
 ### Remark: hard and easy samples
@@ -479,6 +500,16 @@ together, like the overall trend, lie along strong patterns and are easy. The
 same two points cost almost nothing when their labels agree. This is also why
 noise hurts at the threshold: noise is spread over all patterns, and its part
 along the weakest one is the part that needs the long trip.
+
+In symbols, the squared travel is `r1²/s1 + r2²/s2 + …`, and noise of size `σ`
+adds on average `σ²/s` for every pattern (**argued**, not in Lean). **Measured**
+with the inputs fixed and 4,000 draws of the noise, `σ = 0.2`: mean squared travel
+3.10 against 3.10 from the formula with 9 parameters, and 2.87 million against
+2.99 million with 33. Using the average strength instead of the sum of `1/s`
+gives 2.2 and 3.6: the second is wrong by a factor of almost a million, because
+one weak pattern carries the sum. The sum form of the squared travel agreed with
+the fit in the median of 200 data sets to `2e-11`; on the worst-conditioned one
+only to 0.3 per cent.
 
 ## 6. What a weak pattern costs
 
@@ -559,8 +590,9 @@ theorem travel_is_at_most_residual_over_root_of_kernel_floor
 The upper bound to go with the exact price. `kernel_above_floor` says every
 output pattern has strength at least `kernel_floor` (`u · A @ A.T @ u` is
 `‖A.T @ u‖²`). Then no part of the residual is expensive, and the whole trip
-is cheap. Read with the dip theorem: far from the threshold the floor is high,
-so the travel is small whatever the labels are.
+is cheap. Read with the dip theorem: moving away from the threshold the floor can
+only rise (**proved**), and in the experiment it rises a long way (**measured**, the
+table of Section 4), so there the travel is small whatever the labels are.
 
 ![Measured travel against the bound residual over the square root of the weakest strength, for 300 residuals of one model. Every dot is on or below the diagonal; the dots on the diagonal are dark, meaning most of their residual lies along the weakest pattern.](dd-thm-long-trip-weak.png)
 
@@ -619,10 +651,18 @@ the weights.
 
 The other end of the scale. If `A @ A.T @ u = 0`, then `A.T @ u = 0`: no
 feature overlaps with `u` at all. Every output the model can make is then
-perpendicular to `u`, so `u` itself is not one of them. Noise along such a
-pattern is ignored, which is why the region below the threshold is safe.
+perpendicular to `u`, so `u` itself is not one of them. That is all the theorem
+says. That noise along such a pattern leaves the fitted weights unchanged, because
+least squares only sees the part of the labels it can produce, is one step further
+(**argued**, and **measured** below). It is why noise out of reach does no harm.
 
 ![The plane of the outputs at two training points. The outputs the model can make are a line through the start; a residual along the perpendicular pattern, of strength zero, points away from the line, so it cannot be produced.](dd-thm-strength-zero.png)
+
+![Two groups of bars on a log scale of the change in the fitted weights. Noise out of reach changes them by about 1e-15; noise of the same size within reach changes them by about 1.](noise-out-of-reach-moves-nothing.png)
+
+With 9 parameters and 300 data sets, noise of length 0.5 out of reach moved the
+weights by at most `1.3e-14`. The control, noise of the same length within reach,
+moved them by a median of 0.59 and never less than 0.23 (**measured**).
 
 > **Key takeaway.** A pattern the features cannot reach is not paid for at all, so noise along it is ignored.
 
@@ -668,12 +708,19 @@ points if the trip was long.
 
 > **Key takeaway.** The curve can only go wild between the points if the trip was long.
 
+The theorem goes one way only: a long trip need not give a wild curve (the `1/k`
+waves of Section 1 travel further than the flat ones and stay calm). Within one
+model the two do go together: at 21 flat waves, over 300 data sets, the rank
+correlation between the travel and the largest `|fit|` on the interval is 0.999
+(**measured**).
+
 ### The three stages
 
 Each pattern goes through three stages as features are added:
 
 1. **Strength zero: out of reach.** The model cannot fit that part of the
-   labels and leaves it alone. Noise there does no harm (**proved**).
+   labels and leaves it alone. That it cannot be produced is **proved**; that
+   noise there does no harm is **argued** and **measured** (Proposition 9).
 2. **Strength small: reachable at a huge price.** The fit takes it anyway.
    If the pattern is mostly noise, the fit pays `r / √s` to copy the noise,
    and the curve is thrown off between the points. This is the peak.
@@ -721,6 +768,13 @@ fitted, and stopping early leaves them mostly unfitted. The condition
 
 ![The share of the error left against the number of gradient steps for patterns of strength 2, 0.5, 0.1 and 0.01. The stronger the pattern, the faster its curve falls; the curves never cross.](dd-thm-strong-first.png)
 
+![Measured share of error left against gradient steps for four patterns of one random model, with dots from the formula on the lines. The strongest falls at once, the weakest still has 0.7 left after 200 steps.](strong-patterns-learned-first-measured.png)
+
+Real gradient descent on a random 20 by 30 matrix, one seed, 200 steps: a
+stronger pattern never had more left than a weaker one (largest violation
+`4e-14`, rounding). The control, a step 1.9 times the reciprocal of the largest
+strength, broke the order by up to 0.59 (**measured**).
+
 > **Key takeaway.** Gradient descent fits strong patterns first and weak ones last, so the expensive patterns are the last to be learned.
 
 ### Theorem 12. Early stopping cuts at least as hard as weight decay
@@ -752,6 +806,110 @@ weight decay does, which is the advice "near the threshold, cap the price".
 ![The share of the error left against the number of steps for three rates. For each rate the solid line, stopping after t steps, is below the dashed line, weight decay.](dd-thm-early-stop-vs-decay.png)
 
 > **Key takeaway.** Stopping early refuses an expensive pattern at least as firmly as weight decay does.
+
+### Theorem 12, the other side: how far apart can the two be?
+
+[`WeightDecay.lean`](WeightDecay.lean)
+
+*In plain words:* early stopping cuts harder than the matching weight decay, but
+not by much. The share of the error it leaves is below the decay's by at most a
+half.
+
+**Rests on 1 theorem of the repository:** `learning_cannot_be_hurried`.
+
+```lean
+theorem early_stopping_and_its_matching_weight_decay_differ_by_at_most_a_half
+    {rate : ℝ}
+    (rate_nonneg : 0 ≤ rate)
+    (rate_le_one : rate ≤ 1)
+    (step_count : ℕ) :
+    let stopped_share := (1 - rate) ^ step_count
+    let ridge_share   := 1 / (1 + step_count * rate)
+    ridge_share - stopped_share ≤ 1 / 2 := by
+```
+
+*Read aloud:* what weight decay leaves, minus what stopping leaves, is at most one half.
+
+*Why it is true.* If `t × rate` is at least one, weight decay leaves at most a half
+itself. If it is under one, stopping leaves at least `1 - t × rate` (Bernoulli's
+inequality), and the gap to `1 / (1 + t × rate)` is under a half. One step at rate
+one reaches the half.
+
+*In plain words:* seen from the other side, early stopping learns at most twice as
+much of a pattern as its matching weight decay.
+
+**Rests on no other theorem of the repository**, only on Mathlib.
+
+```lean
+theorem early_stopping_learns_at_most_twice_what_its_matching_weight_decay_learns
+    {rate_times_strength : ℝ}
+    (rate_times_strength_nonneg : 0 ≤ rate_times_strength)
+    (rate_times_strength_le_one : rate_times_strength ≤ 1)
+    (step_count : ℕ) :
+    let learned_by_stopping := 1 - (1 - rate_times_strength) ^ step_count
+    let learned_by_decay    :=
+      step_count * rate_times_strength / (1 + step_count * rate_times_strength)
+    learned_by_stopping ≤ 2 * learned_by_decay := by
+```
+
+*Read aloud:* what stopping has learned is at most twice what weight decay has learned.
+
+*Why it is true.* Stopping has learned at most `t × rate` (Bernoulli again) and at
+most 1. The smaller of `x` and 1 is never more than `2x / (1 + x)`.
+
+![Two panels against steps times rate times strength. Left: the gap between the two shares stays at or below one half for four rates, touching it for rate 1 at one step; a cross at rate 1.9 is far above. Right: the learned share of stopping lies between that of weight decay and twice that; the cross at rate 1.9 is above twice.](stopping-against-matching-decay-measured.png)
+
+Shares **measured** by running gradient descent and by solving the penalised least
+squares, on the random matrix above, 200 step counts: the largest gap was 0.500
+and the largest ratio of learned shares 2.000, both at one step at rate 1. The
+control, one step at `rate = 1.9`, outside the theorems, gave a gap of 1.24 and a
+ratio of 2.9, so both bounds need the rate to be at most 1.
+
+> **Key takeaway.** On any one pattern, early stopping and its matching weight decay are never far apart: within a half in what is left, within a factor of two in what is learned.
+
+### The cap that weight decay puts on one pattern
+
+[`WeightDecay.lean`](WeightDecay.lean)
+
+*In plain words:* without weight decay a pattern costs `|r| / √s`, which has no
+ceiling as the strength goes to zero: that is the peak. With decay `λ` the travel
+along one pattern is at most `|r| / (2√λ)`, however weak the pattern is. The
+pattern whose strength equals `λ` reaches the cap.
+
+**Rests on no other theorem of the repository**, only on Mathlib.
+
+```lean
+theorem weight_decay_caps_the_travel_one_pattern_can_cause
+    {kernel_strength decay_strength : ℝ}
+    (kernel_strength_nonneg : 0 ≤ kernel_strength)
+    (decay_strength_pos : 0 < decay_strength)
+    (residual : ℝ) :
+    let get_travel := fun (a_strength : ℝ) =>
+      |residual| * Real.sqrt a_strength / (a_strength + decay_strength)
+    let cap := |residual| / (2 * Real.sqrt decay_strength)
+    get_travel kernel_strength ≤ cap ∧ get_travel decay_strength = cap := by
+```
+
+*Read aloud:* the travel of any pattern under weight decay is at most the residual
+over twice the root of the decay, and the pattern as strong as the decay gets there.
+
+*Why it is true.* The travel under decay is `|r| √s / (s + λ)`. The square of
+`√s - √λ` is not negative, so `2 √s √λ ≤ s + λ`, which is the bound. The two
+sides are equal when `s = λ`.
+
+![Travel along one pattern against its strength, both on log scales, residual 1. For decays 0.0001, 0.01 and 1 each curve rises, touches its dotted level line (50, 5 and 0.5) where the strength equals the decay, and falls. The dashed curve without decay climbs past all three lines to 10,000 at the weakest strength.](weight-decay-caps-the-travel-of-one-pattern.png)
+
+**Measured** by solving the penalised least squares on one random 20 by 30
+matrix, one seed, 41 strengths: the travel was never above the cap (ratio 1.000
+at most) and equal to it at `s = λ`. The control, no decay, reached 10,000 at
+strength `1e-8`, against a largest cap of 50.
+
+The theorem is about one pattern. Summed over the patterns it would give
+`travel² ≤ |residual|² / (4λ)`; that step uses the sum formula for the squared
+travel, which is **argued**, not in Lean. The height of the test-error peak under
+weight decay was not measured here.
+
+> **Key takeaway.** With weight decay no single pattern can be expensive without limit: the peak has a ceiling.
 
 ## 9. Past the threshold
 
@@ -823,9 +981,10 @@ threshold, and what happens next depends on the family:
 
 - **The `1/k` waves** have a small bump at the threshold (0.21, against 0.069
   at 9 parameters), then settle at about 0.04. That floor is not noise: the
-  target's frequency `1.5π` is between two of the waves, so no finite sum
-  of the waves matches it exactly. 0.04 is where the fits of this run settle; whether a
-  larger family of the same waves goes lower was not measured.
+  20 points do not pin the curve down. The target's frequency `1.5π` is between
+  two of the waves, so no finite sum matches it exactly, but the same 513
+  parameters fitted to 2,000 exact points reach 0.0009 (**measured**, one draw of
+  the points), against 0.038 from 20 points (median of 100 data sets).
 - **The flat waves are the exception.** Their small bump (0.33 at 19) is
   followed by a climb back to 0.31, the needles of the noisy case: the
   nearest fit through exact points is still a needle at each point, so the
@@ -860,16 +1019,22 @@ mismatch of the target to act like noise; it does, but weakly.
 3. **Near the threshold, cap the price.** Stop early: gradient descent learns
    strong patterns first and weak ones last (**proved**), and early stopping
    cuts at least as hard as weight decay (**proved**). Or add weight decay
-   `λ`, which keeps any pattern from costing more than about `r / (2√λ)`
-   (**recollected**).
+   `λ`, which keeps any pattern from costing more than `|r| / (2√λ)`
+   (**proved**, below).
 4. **Choose which patterns are cheap.** Scaling the fast waves down took the
    big model's error from 0.31 to 0.073. The scale of the features matters as
    much as their number.
 5. **Report the travel next to the test error.** A peak in the error without
    a peak in the travel would be a different effect.
 6. **Remember that the threshold counts training points.** More data moves
-   it, and can move a model onto the peak (**recollected**: "sample-wise" double
-   descent, Nakkiran and others, about 2019).
+   it, and can move a model onto the peak ("sample-wise" double descent:
+   **recollected**, Nakkiran and others, about 2019; **measured** here).
+
+![Test error against the number of training points for a model with 41 waves: it rises to a sharp peak at 41 points and falls after.](more-data-can-move-onto-the-peak.png)
+
+With 41 flat waves and 300 data sets per point count, the median test error was 0.82
+with 20 points, largest with 41, and 0.17 with 80 (**measured**). More data hurt all
+the way from 20 to 41.
 
 ### What is not shown
 
@@ -878,8 +1043,16 @@ mismatch of the target to act like noise; it does, but weakly.
 - Whether the travel itself peaks there. The theorem says the hardest pattern
   is most expensive there; how much of the labels' noise lies along it
   depends on the data.
-- How the curve moves at a new input as a formula (`overlap / s`). That is a
-  calculation, not yet in Lean.
+- How the curve moves at a new input as a formula: the sum over patterns of
+  `overlap × r / s`. A calculation, not yet in Lean (**measured**: equal to the
+  fit in the median of 200 data sets to `2e-11`, at worst 0.3 per cent; without
+  dividing by `s` it is wrong by a median of 185 per cent).
+- That any features peak where their number equals the number of points. It
+  **failed** for random ReLU features (Section 2).
+- The sum formula for the squared travel, the noise average and the sample-wise
+  peak: **argued** or **measured**, not in Lean.
+- The weight-decay cap is **proved** for one pattern only. The cap on the whole
+  travel is **argued**, and nothing here says how high the test error then is.
 - Networks trained in every layer. Their features change during training, and
   none of this applies as stated (**open**).
 - Anything new about double descent itself, which is well studied. What this
@@ -890,7 +1063,7 @@ mismatch of the target to act like noise; it does, but weakly.
 
 **The big picture.** Three facts fit together, and none of them needs the labels to state:
 
-1. **Models learn easy to hard.** Gradient descent fits a pattern at a speed set by its strength, so strong patterns go first and weak ones last. Adding features does the same in model size: the first features give the strong patterns, and each new one makes a weaker pattern reachable, until the weakest is reached at the threshold.
+1. **Models learn easy to hard.** Gradient descent fits a pattern at a speed set by its strength, so strong patterns go first and weak ones last. Adding features does the same in model size: the first features give the strong patterns, and each new one makes a weaker pattern reachable, until the weakest is reached at the threshold (this reading of model size is **argued**).
 2. **Patterns and strengths exist without labels.** They are fixed by the features and the training inputs alone. The labels enter only through the residual, which says how much of each pattern still has to be fitted.
 3. **The labels decide whether the weak pattern hurts.** The squared travel is `r1²/s1 + r2²/s2 + …`, so a weak pattern is costly only when the residual has a part along it. Noise and conflicting labels on close neighbours do, a clean smooth target hardly does.
 
@@ -909,5 +1082,6 @@ The dip in the weakest strength is item 2, the cost of noise is item 3, and the 
 - **Proposition 9.** A pattern the features cannot reach is not paid for at all, so noise along it is ignored.
 - **Theorem 10.** The curve can only go wild between the points if the trip was long.
 - **Theorem 11.** Gradient descent fits strong patterns first and weak ones last, so the expensive patterns are the last to be learned.
-- **Theorem 12.** Stopping early refuses an expensive pattern at least as firmly as weight decay does.
+- **Theorem 12.** Stopping early refuses an expensive pattern at least as firmly as weight decay does, and at most by a half more of it, or a factor of two in what is learned.
+- **The weight-decay cap.** With decay `λ` no pattern costs more than `|r| / (2√λ)`.
 - **Theorem 13.** Past the threshold, adding features never moves the fit further away: this is the second descent of the travel.

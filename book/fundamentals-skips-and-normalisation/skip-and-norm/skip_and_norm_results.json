@@ -551,6 +551,38 @@
    "value": 1.0737418262382064e-21,
    "by_construction": false,
    "control": true
+  },
+  {
+   "group": "L",
+   "label": "different layers: smallest gap ratio over 0.5^depth",
+   "passed": true,
+   "value": 1.0691486428878454,
+   "by_construction": false,
+   "control": false
+  },
+  {
+   "group": "L",
+   "label": "different layers: largest gap ratio over 1.5^depth",
+   "passed": true,
+   "value": 0.9853702523339679,
+   "by_construction": false,
+   "control": false
+  },
+  {
+   "group": "L",
+   "label": "slope 3 in every layer: ratio over 1.5^depth",
+   "passed": true,
+   "value": 5599.665672230452,
+   "by_construction": false,
+   "control": true
+  },
+  {
+   "group": "L",
+   "label": "one layer of slope 1: ratio over 0.5^depth",
+   "passed": true,
+   "value": 0.0,
+   "by_construction": false,
+   "control": true
   }
  ],
  "numbers": {
@@ -730,6 +762,15 @@
    "rate_at_30": 9.313225746154785e-10,
    "steep_no_skip_at_30": 147104.69344954423,
    "steep_skip_at_30": 1.0000000020844922e-30
+  },
+  "different_layers": {
+   "smallest_at_30": 0.01572206361551119,
+   "largest_at_30": 90.15309088174531,
+   "floor_at_30": 9.313225746154785e-10,
+   "ceiling_at_30": 191751.0592328841,
+   "over_floor": 1.0691486428878454,
+   "under_ceiling": 0.9853702523339679,
+   "control_steep_at_30": 1073741824.000209
   }
  },
  "hypotheses": {

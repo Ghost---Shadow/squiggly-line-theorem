@@ -5,7 +5,7 @@ front-and-back-matter/preliminaries/README.md	38e12410ca35	definitions and notat
 the-squiggly-line-theorem/the-sine/README.md	6506bc067232	
 the-squiggly-line-theorem/a-model-that-learns/README.md	4d48d8172a09	it restates the claims of the theorem for sines (and the width theorem of the blind loss) for a sum of sines that trains; the rule about scaling output weights by 1/width is already in the checklist
 the-squiggly-line-theorem/two-distances/README.md	210adc736664	
-the-squiggly-line-theorem/slope/README.md	fbadee193863	
+the-squiggly-line-theorem/slope/README.md	8798d3ce308e	
 the-squiggly-line-theorem/nearness/README.md	889d3e0ce34a	
 the-squiggly-line-theorem/the-blind-loss/README.md	cfbd37ca9a42	
 the-squiggly-line-theorem/any-function/README.md	086fdb1f06ed	
@@ -19,7 +19,7 @@ connection-to-the-wind-tunnel/fourier-and-relu-bridge/README.md	6711ea2666d6
 connection-to-the-wind-tunnel/relu-tent-families/README.md	f29f4794f688	
 connection-to-the-wind-tunnel/relu-rank/README.md	2602d42d15da	
 connection-to-double-descent/double-descent/README.md	9c2d919dcd0f	
-connection-to-double-descent/double-descent-as-the-travel-peak/README.md	09f3e36f8a92	
+connection-to-double-descent/double-descent-as-the-travel-peak/README.md	4cf1e0a7bc6f	
 connection-to-double-descent/noise-on-double-descent/README.md	03e6ccddbe5d	
 connection-to-double-descent/double-descent-sides/README.md	c1be5b35d647	
 connection-to-double-descent/denoising-with-double-descent/README.md	397f3e569ae2	
@@ -34,10 +34,10 @@ fundamentals-signals-through-depth/signals-through-depth/README.md	e2d1829814f3
 fundamentals-the-shortest-trip/the-shortest-trip/README.md	6be07a2b7e0a	
 fundamentals-the-shortest-trip/least-action/README.md	4122db476453	
 fundamentals-strong-directions-first/strong-directions-first/README.md	5fa32e0d2cc8	
-fundamentals-strong-directions-first/spectral-bias/README.md	c0c237da929f	
+fundamentals-strong-directions-first/spectral-bias/README.md	5ab76070b5cc	
 fundamentals-bias-and-variance/bias-and-variance/README.md	7e00e7418b20	
 fundamentals-bias-and-variance/bias-variance/README.md	78417aa08af5	
-fundamentals-weight-decay-and-early-stopping/weight-decay-and-early-stopping/README.md	b17da1c05ccb	
+fundamentals-weight-decay-and-early-stopping/weight-decay-and-early-stopping/README.md	a41a294e1ece	
 fundamentals-weight-decay-and-early-stopping/when-to-stop/README.md	3a07189a1d02	
 fundamentals-dropout-noise-and-other-regularisers/dropout-and-noise/README.md	81810605715c	
 fundamentals-dropout-noise-and-other-regularisers/dropout/README.md	8de3160bc703	
@@ -48,7 +48,7 @@ fundamentals-batches-small-steps-and-budgets/compute-budget/README.md	bd4c39047f
 fundamentals-adam-adamw-and-clipping/adam-and-clipping/README.md	6abf9db09014	
 fundamentals-adam-adamw-and-clipping/step-rules/README.md	07457269fb1c	
 fundamentals-skips-and-normalisation/skips-and-normalisation/README.md	4542125c27b1	
-fundamentals-skips-and-normalisation/skip-and-norm/README.md	f793f066f982	
+fundamentals-skips-and-normalisation/skip-and-norm/README.md	0e85362ac6b0	
 fundamentals-convolution/convolution/README.md	a12dfe7fcfa0	
 fundamentals-convolution/convolution-stride-and-upsampling/README.md	65559d8cb6ad	
 fundamentals-attention/attention/README.md	f338e300e6a4	
@@ -72,9 +72,9 @@ connection-to-how-training-works/the-largest-step/README.md	311990539bcc
 connection-to-how-training-works/edge-of-stability/README.md	4b23e89b9c2b	
 connection-to-generalisation-and-robustness/benign-overfitting/README.md	44bbc872b4ee	
 connection-to-generalisation-and-robustness/fitting-the-noise-without-paying/README.md	b6856cbb6b50	
-connection-to-generalisation-and-robustness/pruning-and-forgetting/README.md	76d0b9954639	
+connection-to-generalisation-and-robustness/pruning-and-forgetting/README.md	a0ec9b60679d	
 connection-to-generalisation-and-robustness/stubborn-and-steadfast/README.md	5cbdd6c6ee0b	
-connection-to-generalisation-and-robustness/lottery-ticket/README.md	88c303c56fc0	
+connection-to-generalisation-and-robustness/lottery-ticket/README.md	88b276d55e4b	
 connection-to-generalisation-and-robustness/the-dimpled-manifold/README.md	8554fd1958d6	
 connection-to-generalisation-and-robustness/dimpled-manifold/README.md	f69d5e1fc37d	
 connection-to-ensembles-and-diffusion/ensembles-and-the-denoiser/README.md	3dc905f919d3	

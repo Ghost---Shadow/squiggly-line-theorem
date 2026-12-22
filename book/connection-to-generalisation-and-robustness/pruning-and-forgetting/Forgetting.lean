@@ -213,4 +213,35 @@ theorem forgetting_is_at_most_predict_size_times_travel
   exact change_le.trans
     (mul_le_mul_of_nonneg_left trained_is_near (norm_nonneg predict))
 
+/-! ### Steps projected off the old features forget nothing
+
+In plain English. Suppose every step on the new task is first passed through a
+map `project` that the old model cannot see: `predict (project step) = 0` for
+every step (for example the projection onto the directions orthogonal to all the
+old features). Then no step changes the old outputs, whatever the new task, the
+learning rate and the number of steps are. One step changes the old outputs by
+`predict` of the step, which is zero; then count steps. This is the idea behind
+methods that project the gradient away from the old task (orthogonal gradient
+descent, gradient projection memory). -/
+
+omit [CompleteSpace Weights] [CompleteSpace Outputs] in
+/-- **Steps projected off the old features forget nothing**, for any steps and
+any number of them. -/
+theorem steps_projected_off_the_old_features_forget_nothing
+    (predict : Weights →L[ℝ] Outputs)
+    (project : Weights →L[ℝ] Weights)
+    (the_old_model_cannot_see_a_projected_step : ∀ step, predict (project step) = 0)
+    (learning_rate : ℝ)
+    (raw_steps : ℕ → Weights)
+    (weights : ℕ → Weights)
+    (each_step_is_projected :
+      ∀ n, weights (n + 1) = weights n - learning_rate • project (raw_steps n))
+    (step_count : ℕ) :
+    predict (weights step_count) = predict (weights 0) := by
+  induction step_count with
+  | zero => rfl
+  | succ n so_far =>
+    rw [each_step_is_projected n, map_sub, map_smul,
+      the_old_model_cannot_see_a_projected_step, smul_zero, sub_zero, so_far]
+
 end SquigglyLine

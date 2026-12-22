@@ -1,0 +1,142 @@
+{
+ "strong patterns first": {
+  "passed": true,
+  "worst_violation": 4.253026011302002e-14,
+  "control_violation": 0.58833915988971
+ },
+ "decay leaves at least what stopping leaves": {
+  "passed": true,
+  "smallest_gap": 2.994523045529718e-06
+ },
+ "gap at most a half": {
+  "passed": true,
+  "largest_gap": 0.500000000000006
+ },
+ "stopping learns at most twice": {
+  "passed": true,
+  "largest_ratio": 2.000000000000003
+ },
+ "control: r = 1.9 breaks both bounds": {
+  "passed": true,
+  "gap": 1.2448275862068965,
+  "ratio": 2.9
+ },
+ "travel is slope": {
+  "passed": true,
+  "worst_relative_error": 7.771561172376096e-16,
+  "control_smallest_error": 88.26109938366214
+ },
+ "nearly straight around the circle": {
+  "passed": true,
+  "median_from_periodic": 0.0473878459501455,
+  "median_from_ordinary": 1.0175168432512969
+ },
+ "exercise": {
+  "passed": true,
+  "worst_relative_error": 2.499999999971969e-05
+ },
+ "squared travel is the sum": {
+  "passed": true,
+  "median_error": 2.2223722861980377e-11,
+  "worst_error": 0.003209533463096159
+ },
+ "change at a new input is overlap over strength": {
+  "passed": true,
+  "median_error": 2.2511646171843763e-11,
+  "worst_error": 0.0032342137571774805,
+  "control_median": 1.8513981060383968
+ },
+ "noise spreads, 9 parameters": {
+  "passed": true,
+  "measured": 3.1015657434504846,
+  "formula": 3.0995628040186007,
+  "control": 2.2338901088393373
+ },
+ "noise spreads, 33 parameters": {
+  "passed": true,
+  "measured": 2868444.1017811145,
+  "formula": 2985068.8706472684,
+  "control": 3.609306406724819
+ },
+ "noise out of reach does no harm": {
+  "passed": true,
+  "largest_change_outside": 1.2747758488280535e-14,
+  "smallest_change_inside": 0.22842776746670237,
+  "median_change_inside": 0.5927912657467711
+ },
+ "weight decay caps the price": {
+  "passed": true,
+  "largest_ratio": 0.9999999994721833,
+  "control_violations": 0.3467
+ },
+ "sample-wise double descent": {
+  "passed": true,
+  "peak_n": 41.0,
+  "peak_error": 517341483529.9337,
+  "error_at_20": 0.8239262141256417,
+  "error_at_80": 0.16689326533937726
+ },
+ "random ReLU: test error peaks at threshold": {
+  "passed": false,
+  "peak_at": 129.0,
+  "peak": 0.7791077597400741
+ },
+ "random ReLU: travel peaks at threshold": {
+  "passed": false,
+  "peak_at": 65.0,
+  "peak": 185.20979310561438
+ },
+ "random ReLU: control, weakest strength lowest at 20": {
+  "passed": false,
+  "lowest_at": 3.0
+ },
+ "Legendre: test error peaks at threshold": {
+  "passed": true,
+  "peak_at": 20.0,
+  "peak": 34962928015184.74
+ },
+ "Legendre: travel peaks at threshold": {
+  "passed": true,
+  "peak_at": 20.0,
+  "peak": 19456474.614996582
+ },
+ "Legendre: control, weakest strength lowest at 20": {
+  "passed": true,
+  "lowest_at": 20.0
+ },
+ "random ReLU rank at 20 features": {
+  "median_rank": 10.0,
+  "share_full_rank": 0.0
+ },
+ "random ReLU rank at 65 features": {
+  "median_rank": 17.0,
+  "share_full_rank": 0.05
+ },
+ "random ReLU rank at 129 features": {
+  "median_rank": 19.0,
+  "share_full_rank": 0.33666666666666667
+ },
+ "random ReLU rank at 513 features": {
+  "median_rank": 20.0,
+  "share_full_rank": 0.88
+ },
+ "travel and wildness go together": {
+  "passed": true,
+  "rank_correlation": 0.9994097712196802
+ },
+ "floor is not the family's": {
+  "passed": true,
+  "error_2000_points": 0.0009050937141788898,
+  "error_20_points": 0.03798981660743978
+ },
+ "weight decay caps the travel of one pattern": {
+  "passed": true,
+  "largest_travel_over_cap": 1.000000000000006,
+  "error_at_equality": 5.995204332975845e-15
+ },
+ "control: no decay passes every cap": {
+  "passed": true,
+  "travel_at_weakest": 10000.000000012,
+  "largest_cap": 50.0
+ }
+}

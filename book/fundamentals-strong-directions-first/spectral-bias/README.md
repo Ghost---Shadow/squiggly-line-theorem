@@ -1,7 +1,7 @@
 # Spectral bias: strong directions first
 
 **Proofs:** [`StoppingTime.lean`](StoppingTime.lean), [`Optimisers.lean`](Optimisers.lean), [`SpectralBias.lean`](../../connection-to-double-descent/double-descent-as-the-travel-peak/SpectralBias.lean), [`KernelSpectrum.lean`](../strong-directions-first/KernelSpectrum.lean).
-**Experiments:** [`spectral_bias.ipynb`](spectral_bias.ipynb), with the predictions written before each run in [`PREDICTIONS-spectral-bias.md`](PREDICTIONS-spectral-bias.md) and three follow-up files ([1](PREDICTIONS-spectral-bias-followup.md), [2](PREDICTIONS-spectral-bias-followup2.md), [3](PREDICTIONS-spectral-bias-followup3.md)).
+**Experiments:** [`spectral_bias.ipynb`](spectral_bias.ipynb), with the predictions written before each run in [`PREDICTIONS-spectral-bias.md`](PREDICTIONS-spectral-bias.md) and four follow-up files ([1](PREDICTIONS-spectral-bias-followup.md), [2](PREDICTIONS-spectral-bias-followup2.md), [3](PREDICTIONS-spectral-bias-followup3.md), [4](PREDICTIONS-spectral-bias-followup-4.md)).
 **In the repository:** the chapter [Strong directions first](../strong-directions-first/README.md) has the plain-English proof of the clock; this page is what follows from it.
 
 > A model does not learn everything at the same speed. For a model that is linear in its
@@ -15,7 +15,7 @@
 > learned, which is the shape of grokking. And with three clocks the error at new inputs
 > can go down, up and down again. The same factor also reads off a schedule, the condition
 > number, momentum and steps on part of the data. **Measured**: a small
-> network reached 10% of the error of a low frequency 36 times sooner than of a high one
+> network reached 10% of the error of a low frequency 37 times sooner than of a high one
 > (one seed), and in a least-squares model near the threshold the best stopping step had
 > 9% of the error of training to the end (50 draws). Two predictions failed: a
 > random-features model built with three groups of strengths did not end below its middle
@@ -354,9 +354,9 @@ theorem schedule_multiplies_its_factors
 **The condition number.** With strengths between `m` and `M`, the step `2 / (m + M)`
 shrinks every direction by at least `(M − m) / (M + m)` per step and the weakest by
 exactly that. With `κ = M / m` the factor is `(κ − 1) / (κ + 1)`: the more uneven the
-strengths, the slower the step `2 / (m + M)`. That no other constant step does better is not
-proved; on a grid of 4 001 steps for strengths from 1 to 100 the best was 0.019800, against
-`2 / 101 = 0.019802` (**measured**, H8 held).
+strengths, the slower the step `2 / (m + M)`. No other constant step does better: that is the
+next theorem (**proved**). On a grid of 4 001 steps for strengths from 1 to 100 the best was
+0.019800, against `2 / 101 = 0.019802` (**measured**, H8 held).
 
 ```lean
 theorem condition_number_sets_the_speed
@@ -370,6 +370,44 @@ theorem condition_number_sets_the_speed
     let speed := (strongest - weakest) / (strongest + weakest)
     factor_size ≤ speed := by
 ```
+
+### No constant learning rate beats the gap over the sum
+
+**In plain words.** Take only the weakest and the strongest direction, of strengths `m` and
+`M`. Whatever the learning rate, one of the two keeps at least `(M − m) / (M + m)` of its
+error at each step, and the rate `2 / (M + m)` reaches that. This is the classical best rate
+of gradient descent on a quadratic; `M / m` is the condition number.
+
+```lean
+theorem no_learning_rate_shrinks_the_weakest_and_the_strongest_direction_faster_than_the_gap_over_the_sum
+    {weakest strongest : ℝ}
+    (weakest_pos : 0 < weakest)
+    (weakest_le_strongest : weakest ≤ strongest)
+    (learning_rate : ℝ) :
+    let best_factor := (strongest - weakest) / (strongest + weakest)
+    let get_worst_factor := fun (a_learning_rate : ℝ) =>
+      max |1 - a_learning_rate * weakest| |1 - a_learning_rate * strongest|
+    best_factor ≤ get_worst_factor learning_rate
+      ∧ get_worst_factor (2 / (strongest + weakest)) = best_factor := by
+```
+
+*Read aloud:* "For every learning rate, the larger of the two factors in size is at least the
+gap of the strengths over their sum, and at the rate two over the sum it equals it."
+
+**Why it is true.** For both factors to be smaller in size, the weakest would need
+`η (M + m) > 2` and the strongest `η (M + m) < 2`. At `η = 2 / (M + m)` the two factors are
+the same number with opposite signs.
+
+![Two panels. Left: the worse of the two error factors per step against the learning rate times the strongest strength, for strengths 1 and 2, 1 and 10, and 1 and 100. Each curve falls, touches its dotted level line at one point and rises. Right: on log axes, the steps to 1 percent error against the condition number: at the best constant rate 5, 23, 231 and 2 303 on the formula crosses, and with momentum 4, 12, 45 and 164.](best-constant-rate.png)
+
+***Measured** by the sections R1, H11 and H12 of [`spectral_bias.ipynb`](spectral_bias.ipynb), two directions. Left: on 1 001 rates each, no worse factor is under its line, and at `2 / (M + m)` it is on it to 3e-16. Right: the steps until both errors are at most 1%, at the best rate: 5, 23, 231 and 2 303 for `κ` = 2, 10, 100 and 1 000, as `ln 100 / ln(1 / line)` rounded up (H11 held). Control, momentum: 4, 12, 45 and 164 (H12 held), and its factor over 100 steps at `κ` = 10 is 0.69 under a line of 0.82.*
+
+The line binds plain steps with one constant rate only: momentum beats it, because it swings
+and every swinging direction then loses its energy at `β` a step (Theorem 8).
+
+**Rests on** no other theorem of the repository, only on Mathlib.
+
+> **Key takeaway.** With one constant rate and no momentum, the condition number alone decides the speed.
 
 **Momentum.** With momentum `β`, an error that flips sign every step keeps its size at
 `η λ = 2 (1 + β)` (**proved**). That is one orbit at the boundary. What happens on each
@@ -666,7 +704,9 @@ that is fitted along with it (**argued**), and Theorem 2 is an example, not a ru
 - **Set the learning rate from the strongest direction and the patience from the
   weakest.** The edge is `η λ = 2` for the strongest and `2 (1 + β)` with momentum (**proved**: over it a
   state grows, under it no real factor reaches one), and without momentum the time is
-  `1 / (η λ)` for the weakest (**proved**). The ratio is the condition number.
+  `1 / (η λ)` for the weakest (**proved**). The ratio `M / m` is the condition number, and no constant rate shrinks both ends
+  faster than `(κ − 1) / (κ + 1)` a step (**proved**). To go faster, use momentum: 45 steps
+  against 231 at `κ = 100` (**measured**).
 - **With momentum, do not read the order of finishing from the strengths.** Every swinging
   direction dies at `√β` a step (**proved** for its energy; **measured** for its size).
   Momentum 0.9 brought the weak direction to half 9.5 times sooner and took the strong one
@@ -696,8 +736,10 @@ after `t` steps is not proved).
   run is a slow clock or a change of the features is **open**.
 - **When the error at new inputs must turn twice.** Theorem 2 is one example. A condition
   on the strengths and the amounts is not proved.
-- **The best constant step, the closing window and the slope limit during training.**
-  Measured only.
+- **The closing window and the slope limit during training.** Measured only.
+- **Schedules against the condition number.** The best rate is proved for one constant rate,
+  not for a rate that changes, and the speed of momentum at its best setting is only
+  measured.
 - **Step size.** The bounds need a rate of at most one for the direction in question.
 - **Every state under the momentum edge.** Theorem 7 covers real factors and Theorem 8 the
   energy; that every state shrinks is not stated as one theorem.
@@ -718,7 +760,7 @@ cd book/fundamentals-strong-directions-first/spectral-bias
 python -m jupyter nbconvert --to notebook --execute --inplace spectral_bias.ipynb
 ```
 
-It takes a few minutes; the network of Section 11 is the only one trained. The last cell of the notebook gives the command used here. The predictions were written first, in [`PREDICTIONS-spectral-bias.md`](PREDICTIONS-spectral-bias.md): twelve checks of formulas, which all hold and each of which has a control that fails as it should, and five hypotheses, of which three held and two failed. The follow-up files add the momentum checks and ten hypotheses, H1 to H10, which all held. One control (M1) and one check (M3) failed as first written; both are reported above and their corrected forms, predicted before the rerun, passed.
+It takes a few minutes; the network of Section 11 is the only one trained. The last cell of the notebook gives the command used here. The predictions were written first, in [`PREDICTIONS-spectral-bias.md`](PREDICTIONS-spectral-bias.md): twelve checks of formulas, which all hold and each of which has a control that fails as it should, and five hypotheses, of which three held and two failed. The follow-up files add the momentum checks and ten hypotheses, H1 to H10, which all held. A fourth file adds the check of the best constant rate (R1) with H11 and H12, which held. One control (M1) and one check (M3) failed as first written; both are reported above and their corrected forms, predicted before the rerun, passed.
 
 ## Check yourself
 
@@ -750,6 +792,8 @@ It takes a few minutes; the network of Section 11 is the only one trained. The l
   one example).
 - A schedule multiplies its factors, the condition number sets the speed, momentum moves
   the edge to `2 (1 + β)`, and the average of steps is a step on the average (**proved**).
+- No constant learning rate shrinks both the weakest and the strongest direction faster than
+  `(M − m) / (M + m)` a step (**proved**); momentum does (**measured**).
 - With momentum a swinging direction's energy falls by `β` a step, whatever its strength
   (**proved**), so strong directions are no longer finished first (**measured**).
 - **Measured**: a ReLU network reached 10% of the low-frequency error at step 44 and of the high-frequency error at step 1 633 (one seed); near the threshold the best stopping step had 9% of the error of training to the end, and it came sooner with more noise (50 draws). Two predictions **failed**: a three-group model did not end below its middle peak, and a late direction had 82% of its squared error left at step 100.

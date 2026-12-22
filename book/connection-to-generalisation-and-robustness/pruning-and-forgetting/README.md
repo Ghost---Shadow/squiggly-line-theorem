@@ -1,7 +1,7 @@
 # Pruning and forgetting
 
 **Proofs:** [`Pruning.lean`](../fitting-the-noise-without-paying/Pruning.lean), [`Forgetting.lean`](Forgetting.lean), [`ForgettingRemedies.lean`](ForgettingRemedies.lean), [`LeastAction.lean`](../../fundamentals-the-shortest-trip/the-shortest-trip/LeastAction.lean), [`DoubleDescent.lean`](../../connection-to-double-descent/double-descent/DoubleDescent.lean).
-**Experiments:** [`pruning_and_forgetting.ipynb`](pruning_and_forgetting.ipynb), with predictions written first in [`PREDICTIONS-pruning-and-forgetting.md`](PREDICTIONS-pruning-and-forgetting.md); [`forgetting_remedies.ipynb`](forgetting_remedies.ipynb), with [`PREDICTIONS-forgetting-remedies.md`](PREDICTIONS-forgetting-remedies.md).
+**Experiments:** [`pruning_and_forgetting.ipynb`](pruning_and_forgetting.ipynb), with predictions written first in [`PREDICTIONS-pruning-and-forgetting.md`](PREDICTIONS-pruning-and-forgetting.md) and [`PREDICTIONS-pruning-and-forgetting-followup.md`](PREDICTIONS-pruning-and-forgetting-followup.md); [`forgetting_remedies.ipynb`](forgetting_remedies.ipynb), with [`PREDICTIONS-forgetting-remedies.md`](PREDICTIONS-forgetting-remedies.md).
 **In the repository:** the page [Lottery tickets](../lottery-ticket/README.md) is the fuller treatment of pruning.
 
 > Cutting weights out of a model, and training it on a second task, are both a
@@ -22,10 +22,10 @@
 > **failed**.
 
 **How to read this page.** Section 1 gives the idea and Section 2 two examples by
-hand. Sections 3 to 20 are one theorem each: plain words, the Lean statement, why
+hand. Sections 3 to 21 are one theorem each: plain words, the Lean statement, why
 it is true and a measured picture with a control. Sections 3 to 8 are about how
-far weights move and about pruning, 9 to 14 about forgetting, 15 to 20 about the
-remedies and the size of the model. Sections 21 to 23 measure networks. Section 24
+far weights move and about pruning, 9 to 14 about forgetting, 15 to 21 about the
+remedies and the size of the model. Sections 22 to 24 measure networks. Section 25
 says what to do with it. Read a theorem's plain words first and its Lean statement
 only if you want the exact hypotheses.
 
@@ -575,8 +575,7 @@ theorem a_move_the_old_features_cannot_see_forgets_nothing
 **Why it is true.** The model adds the effect of a move to its outputs, and here
 the effect is zero. Orthogonal gradient descent removes from each step its parts
 along stored slopes of the old outputs (**recollected** [@farajtabar2020orthogonal]).
-That makes each step such a move when all the slopes are stored (**argued**; not in
-Lean).
+When every step is passed through such a map, a whole run forgets nothing (Section 15).
 
 ![Change of the old errors against the length of the move on a log axis: moves the old features cannot see are near 1e-15, other moves near 0.5.](unseen-move.png)
 
@@ -585,7 +584,62 @@ Lean).
 
 **Key takeaway.** Hidden directions are free to use.
 
-## 15. A replay step pulls the old errors back
+## 15. Projected steps forget nothing, for any number of them
+
+**In plain words.** Pass every step on the new task through a map that drops all
+the old features can see. Then no old output ever changes, whatever the new task,
+the learning rate and the number of steps. This is the idea of **orthogonal
+gradient descent** (**recollected** [@farajtabar2020orthogonal]) and of **gradient
+projection memory** (**recollected**).
+
+```lean
+theorem steps_projected_off_the_old_features_forget_nothing
+    (predict : Weights →L[ℝ] Outputs)
+    (project : Weights →L[ℝ] Weights)
+    (the_old_model_cannot_see_a_projected_step : ∀ step, predict (project step) = 0)
+    (learning_rate : ℝ)
+    (raw_steps : ℕ → Weights)
+    (weights : ℕ → Weights)
+    (each_step_is_projected :
+      ∀ n, weights (n + 1) = weights n - learning_rate • project (raw_steps n))
+    (step_count : ℕ) :
+    predict (weights step_count) = predict (weights 0) := by
+```
+
+*Read aloud:* if the old model cannot see any projected step, then after
+`step_count` projected steps its outputs are the outputs at the start.
+
+**Why it is true.** One step changes the old outputs by `predict` of a projected
+step, which is zero. Then count the steps.
+
+**Rests on no other theorem of the repository**, only on Mathlib.
+
+![Three panels against gradient steps on log axes. Old task: plain steps change the old outputs by about 0.3, a projection that misses one old feature by about 0.1, projected steps stay near 1e-15. New task: all three reach zero loss, the projected run last. New task partly inside the old features: plain steps reach zero, the projected run and the control stop at about 0.16, the least loss off the old features.](projected-steps.png)
+
+**Measured** (60 weights, 15 old examples, 2 000 steps, one draw of the setting;
+section T19 of [`pruning_and_forgetting.ipynb`](pruning_and_forgetting.ipynb)). The
+change of the old outputs, over the old error at the start:
+
+| new task | plain steps | projected steps | control: projection misses one old feature |
+|---|---|---|---|
+| 10 examples that overlap the old ones | 0.275 | 1.4e-15 | 0.113 |
+| the same and 3 examples inside the old features | 0.297 | 7.3e-14 | 0.062 |
+
+On the first task the projected run still reaches zero new loss, since 45 free
+directions are left, but it moves further (4.41 against 3.49). On the second it
+ends at a loss of 0.160, which is 2.2% of the starting loss: the least that any
+move unseen by the old task can reach (they agree to 4e-16 of the start). Plain
+steps reach zero there. With 1 000 random steps at rate 10 the projected run
+changed the old outputs by 4.5e-13 at most, and the unprojected one by 213.
+
+The theorem needs `project` to hide every step from the whole old model. In a
+network the slopes are stored for a sample and change as the weights move, so
+this does not carry over (**open**).
+
+**Key takeaway.** Projecting protects the old task completely, and gives up
+whatever part of the new task needs the old features.
+
+## 16. A replay step pulls the old errors back
 
 **In plain words.** A step on the sum of the two losses changes the old errors by
 two terms: the old task's own pull towards zero, and the forgetting of Section 9.
@@ -620,7 +674,7 @@ without `own_pull`, was off in every draw. Replay is an old remedy (**recollecte
 
 **Key takeaway.** Replay keeps a pull on the old task at every step.
 
-## 16. The old loss is its lowest value plus a penalty on the move
+## 17. The old loss is its lowest value plus a penalty on the move
 
 **In plain words.** Take weights at which the old loss has no slope. At any other
 weights, the squared old error is its value there plus the squared change of the
@@ -657,7 +711,7 @@ its diagonal (**recollected** [@kirkpatrick2017overcoming]; not in Lean).
 
 **Key takeaway.** For a model linear in its weights, curvature replaces the data.
 
-## 17. The slope of the penalty is the slope of the old loss
+## 18. The slope of the penalty is the slope of the old loss
 
 **In plain words.** At every setting of the weights, the penalty and the old loss
 have the same slope. So a gradient step with the penalty is the step replay takes.
@@ -678,7 +732,7 @@ theorem the_slope_of_the_penalty_is_the_slope_of_the_old_loss
 *Read aloud:* `adjoint predict (predict (weights − best_weights))` is minus
 `adjoint predict old_error`.
 
-**Why it is true.** Split the old error as in Section 16; the part at the best
+**Why it is true.** Split the old error as in Section 17; the part at the best
 weights has no slope. That whole runs then coincide follows by induction
 (**argued**; not stated in Lean).
 
@@ -686,11 +740,11 @@ weights has no slope. That whole runs then coincide follows by induction
 
 **Measured** (100 draws, one setting): relative gap at most 3.7e-10 against finite
 differences; the control, best weights moved by 0.1, at least 7.7e-3. In the run
-of Section 22 the full penalty followed replay's weights at every step to 2e-15.
+of Section 23 the full penalty followed replay's weights at every step to 2e-15.
 
 **Key takeaway.** A penalty by the whole curvature is replay.
 
-## 18. Fitting one new input changes an old output by the similarity ratio
+## 19. Fitting one new input changes an old output by the similarity ratio
 
 **In plain words.** Correct the output at one new input by the shortest move. The
 output at an old input changes by `cross_kernel / new_kernel` times the
@@ -726,11 +780,11 @@ inner products with them.
 
 The correction is the ratio times the new error, and both depend on the model
 (**proved**). Gradient descent on the one new input makes this move (**argued** from
-`gradient_descent_fit_is_the_nearest_fit` and Section 19).
+`gradient_descent_fit_is_the_nearest_fit` and Section 20).
 
 **Key takeaway.** For one input, more parameters help when they lower the ratio or the new error.
 
-## 19. No move that fits the new input is shorter
+## 20. No move that fits the new input is shorter
 
 **In plain words.** Every other move that corrects the new output by the same amount
 is at least as long.
@@ -759,7 +813,7 @@ control, 0.9 of the nearest move, is shorter and misses the new output by 10%.
 
 **Key takeaway.** You cannot correct an input with less movement.
 
-## 20. Inputs at right angles forget nothing
+## 21. Inputs at right angles forget nothing
 
 **In plain words.** If the old and new features are at right angles, fitting the
 new input leaves the old output alone.
@@ -785,7 +839,7 @@ was made, every pair changed by over 1e-6.
 
 **Key takeaway.** Inputs the model keeps apart do not disturb each other.
 
-## 21. A small network
+## 22. A small network
 
 The theorems are about a model linear in its weights. A network is not. This is
 what a small one did (**measured**, one seed). A ReLU network 784-128-128-10 learned
@@ -832,7 +886,7 @@ a comparison at equal learning.
 
 ![Left: the change of the old outputs after one step against rate times push, five points on the line of equality. Right: the change after 100 steps against the push, rising from the fully permuted task to the unpermuted one.](network-cross-kernel.png)
 
-## 22. The remedies in a model and in a network
+## 23. The remedies in a model and in a network
 
 **The linear setting.** 60 weights, 15 old examples, 10 new examples that overlap
 them, started at a fit of the old task, 200 gradient steps (**measured**, one draw).
@@ -840,16 +894,16 @@ them, started at a fit of the old task, 200 gradient steps (**measured**, one dr
 | run | old loss at step 200 | new loss at step 200 |
 |---|---|---|
 | no remedy | 1.677 | 7e-26 |
-| steps projected onto moves the old features cannot see | 8e-29 | 5e-12 |
+| steps projected onto moves the old features cannot see (orthogonal gradient descent) | 8e-29 | 5e-12 |
 | replay | 0.0000116 | 0.0000050 |
 | penalty by the whole curvature matrix | replay's weights at every step, to 2e-15 | |
 | penalty by the diagonal only | 1.292 | 0.216 |
 | control: a plain pull towards the old weights | 1.228 | 0.246 |
 
 All numbers in this table are **measured**. What is **proved** is narrower: that
-projected (unseen) moves leave the old errors alone (Section 14), that a replay
-step is the formula of Section 15, and that the full penalty has replay's slope
-(Section 17). No theorem says that replay brings the old loss back to zero. The
+projected steps leave the old outputs alone for any number of steps (Sections 14
+and 15), that a replay step is the formula of Section 16, and that the full penalty
+has replay's slope (Section 18). No theorem says that replay brings the old loss back to zero. The
 diagonal kept little here, where the features are dense and random.
 
 ![Loss on the old and new task against gradient steps for the six runs: no remedy rises to 1.68, projected stays at zero, replay and the full penalty rise and return to zero, the diagonal penalty and the plain pull level near 1.25.](four-ways-linear.png)
@@ -878,10 +932,10 @@ so it needs `rate × strength × largest importance` under 2; here the product w
 
 ![Accuracy on A and B after task B, and forgetting of A, for the four runs: 3.38, 1.40, 1.21 and 0.77 points.](network-remedies.png)
 
-## 23. Do more parameters help?
+## 24. Do more parameters help?
 
 The ceiling of Section 3 does not settle it, since more parameters can also enlarge
-the old features. Section 18 does, for one input. Two ways of adding parameters were
+the old features. Section 19 does, for one input. Two ways of adding parameters were
 **measured**, with the prediction written first (it **held**).
 
 - **A wider random layer does not lower the ratio.** For random ReLU features of two
@@ -895,7 +949,7 @@ the old features. Section 18 does, for one input. Two ways of adding parameters 
 
 ![Left: the similarity ratio of random ReLU features against width, means on the limits 0.9095 and 0.3183 with narrowing bands. Right: the mean ratio for independent inputs falling with dimension on the line root of 2 over pi times the dimension.](width-and-similarity.png)
 
-**A trained network** (the tasks of Section 22 at four widths, one seed):
+**A trained network** (the tasks of Section 23 at four widths, one seed):
 
 | width | accuracy on A after A | on A after B | on B after B | forgetting, points |
 |---|---|---|---|---|
@@ -912,7 +966,7 @@ that wide networks forget less (**recollected** [@mirzadeh2022wide]). Why is
 
 ![Accuracy and forgetting against the width of the two hidden layers: forgetting 4.0, 4.1, 2.2 and 1.7 points at widths 32, 128, 512 and 2048.](network-width.png)
 
-## 24. What to do with it
+## 25. What to do with it
 
 - **Watch how far the weights move.** For a model linear in its weights the old
   errors change by at most size times distance (**proved**). In a small network the
@@ -933,9 +987,11 @@ that wide networks forget less (**recollected** [@mirzadeh2022wide]). Why is
 - **Keep `rate × penalty strength × largest importance` under 2** (**proved** for a
   linear model, on the penalty alone, in the chapter on the largest step; two of
   three strengths here diverged, **measured**).
-- **If you can store slopes of the old outputs, project the steps.** An unseen move
-  forgets nothing (**proved**); the price is a longer trip (2 against 1.41 by hand).
-  200 stored slopes left 0.23 of the forgetting (**measured**).
+- **If you can tell which moves the old model sees, project the steps.** A run of
+  steps it cannot see changes no old output, for any length and rate (**proved**,
+  linear model). The price is a longer trip (2 against 1.41 by hand), and what
+  needs the old features is not learned (**measured**, Section 15). In a network,
+  200 stored slopes left 0.23 of the forgetting, not zero (**measured**, one seed).
 - **Do not count on width alone** (**measured**: a random layer keeps the ratio; a
   trained network forgot less when wider but not nothing).
 - **When pruning, ask whether the cut weights carry strength in the directions your
@@ -954,12 +1010,15 @@ Travel (the chapter [Travel](../../why-networks-obey-it/travel/README.md)) is th
   error. Dropping weights also changes what a model computes before training.
 - **Deep networks.** All theorems are for fixed features. Kernels of a deep network
   do not simply add when weights are removed, and its cross kernel changes as it
-  trains. The network measurements of Section 21 are one seed, one small network,
+  trains. The network measurements of Section 22 are one seed, one small network,
   one pair of tasks each. **Open**.
 - **The ceiling along one pattern** (`√s × d`) is **argued**, not in Lean.
-- **Whole trajectories.** That replay and the full penalty give the same run, and that
-  projected gradient descent makes every step unseen, are **argued** and measured,
-  not stated in Lean.
+- **Whole trajectories.** That replay and the full penalty give the same run is
+  **argued** and measured, not stated in Lean.
+- **Projection in a network.** Section 15 assumes the projection hides each step
+  from the whole old model. Stored slopes of a sample in a network do not: **open**.
+  Nor is it proved how much of a new task a projected run must leave unlearned
+  (**measured** in one setting).
 - **The Fisher information** and the diagonal penalty: how much the diagonal keeps,
   and when that is enough, is **open**.
 - **That replay returns the old loss to zero.** **Measured** in one setting; no theorem.
@@ -973,10 +1032,12 @@ Travel (the chapter [Travel](../../why-networks-obey-it/travel/README.md)) is th
 
 [`pruning_and_forgetting.ipynb`](pruning_and_forgetting.ipynb) has claims 0 to 5 (the
 hand examples and the earlier linear checks), one check and control for each theorem
-(T1 to T18, except T12 and T13, Sections 15 and 16, which are in the other
-notebook) and the six network hypotheses of Section 21. Of 58 checks and
+(T1 to T19, except T12 and T13, Sections 16 and 17, which are in the other
+notebook) and the six network hypotheses of Section 22. Of 58 checks and
 controls none failed; of the hypotheses, H1, H3, H4, H5, H6a and H6b held and H2
-failed. Two runs gave the same results file. Run it from this folder (a graphics
+failed. Two runs gave the same results file. T19 (Section 15) was added later, stands
+alone on the CPU and saves `projected_steps_results.json`; its seven checks and
+controls all passed. Run it from this folder (a graphics
 card is used; a few minutes):
 
 ```bash
@@ -984,7 +1045,7 @@ jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.kernel
 jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.kernel_name=conda-base forgetting_remedies.ipynb
 ```
 
-The second has the remedies and width runs of Sections 15, 16, 22 and 23: eight
+The second has the remedies and width runs of Sections 16, 17, 23 and 24: eight
 checks of formulas, which all hold and whose controls fail as they should, and three
 hypotheses, of which one held and two were not testable.
 
@@ -1016,8 +1077,10 @@ left, the pruned model `0.9² = 0.81`. (3) At most `3 × 0.5 = 1.5`
 - A fitted new task's travel bounds it (**proved**).
 - Pruning is free along directions the cut weights did not serve, and with tight
   features it moves the fit farther (**proved**).
-- Replay, the full curvature penalty and unseen moves act on the forgetting
-  directly (**proved**); how much they save in a network is **measured** once.
+- Steps the old model cannot see change no old output, however many there are
+  (**proved**); what needs the old features is then not learned (**measured**).
+- Replay and the full curvature penalty act on the forgetting directly
+  (**proved**); how much any remedy saves in a network is **measured** once.
 - At equal new-task loss, a smaller rate forgot the same (**measured**, one seed).
 
 ## Bibliography

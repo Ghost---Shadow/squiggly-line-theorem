@@ -1,0 +1,16 @@
+{
+ "min": 1.0000999999998899,
+ "max": 2.0,
+ "rate_le_0.1": 1.3238691305021775,
+ "control": 2.9,
+ "verdicts": {
+  "C17": {
+   "held": true,
+   "detail": "ratio between 1.0001 and 2.0000; rates at most 0.1: 1.3239"
+  },
+  "C17 control": {
+   "held": true,
+   "detail": "rate 1.9: ratio 2.900"
+  }
+ }
+}

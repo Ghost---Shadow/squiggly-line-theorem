@@ -126,6 +126,97 @@ theorem matching_penalty_gives_the_same_share
   field_simp
   ring
 
+/-! ### Early stopping learns at most twice what its matching weight decay learns
+
+In plain English. Write `r` for the learning rate times the strength of a
+direction, between zero and one, and `t` for the number of steps. Early stopping
+has learned the share `1 - (1 - r) ^ t` of that direction. Weight decay of the
+matching strength `1 / (learning_rate * t)` learns the share
+`t * r / (1 + t * r)`. The theorem above the last says early stopping learns no
+less. This one says it learns no more than twice as much: `(1 - r) ^ t` is at
+least `1 - t * r` (Bernoulli's inequality) and at least zero, so the learned
+share is at most the smaller of `t * r` and one, and the smaller of `x` and one
+is at most `2 * x / (1 + x)`. -/
+
+/-- **Early stopping learns at most twice what its matching weight decay
+learns, in every direction.** -/
+theorem early_stopping_learns_at_most_twice_what_its_matching_weight_decay_learns
+    {rate_times_strength : ℝ}
+    (rate_times_strength_nonneg : 0 ≤ rate_times_strength)
+    (rate_times_strength_le_one : rate_times_strength ≤ 1)
+    (step_count : ℕ) :
+    let learned_by_stopping := 1 - (1 - rate_times_strength) ^ step_count
+    let learned_by_decay    :=
+      step_count * rate_times_strength / (1 + step_count * rate_times_strength)
+    learned_by_stopping ≤ 2 * learned_by_decay := by
+  intro learned_by_stopping learned_by_decay
+  have bernoulli : 1 + (step_count : ℝ) * (-rate_times_strength)
+      ≤ (1 + -rate_times_strength) ^ step_count :=
+    one_add_mul_le_pow (by linarith) step_count
+  have what_is_left_is_not_negative : 0 ≤ (1 - rate_times_strength) ^ step_count :=
+    pow_nonneg (by linarith) step_count
+  have steps_times_rate_nonneg : 0 ≤ (step_count : ℝ) * rate_times_strength :=
+    mul_nonneg (Nat.cast_nonneg step_count) rate_times_strength_nonneg
+  have denominator_pos : 0 < 1 + (step_count : ℝ) * rate_times_strength := by linarith
+  have at_most_the_steps : learned_by_stopping ≤ step_count * rate_times_strength := by
+    simp only [learned_by_stopping]
+    have : (1 + -rate_times_strength) = 1 - rate_times_strength := by ring
+    rw [this] at bernoulli
+    linarith
+  have at_most_one : learned_by_stopping ≤ 1 := by
+    simp only [learned_by_stopping]
+    linarith
+  simp only [learned_by_decay]
+  rw [← mul_div_assoc, le_div_iff₀ denominator_pos]
+  rcases le_total ((step_count : ℝ) * rate_times_strength) 1 with few_steps | many_steps
+  · nlinarith [mul_nonneg steps_times_rate_nonneg (sub_nonneg.mpr few_steps)]
+  · nlinarith
+
+/-! ### Weight decay caps the travel one pattern can cause
+
+In plain English. Along a pattern of strength `s`, a fit with weight decay
+`decay` moves the weights by `|residual| * √s / (s + decay)`, where `residual`
+is the part of the labels along the pattern that the start misses. Without
+decay that is `|residual| / √s`, which has no ceiling as `s` goes to zero: this
+is the peak of double descent. With decay it is at most
+`|residual| / (2 * √decay)` whatever `s` is, because `2 * √s * √decay` is at
+most `s + decay` (the square of `√s - √decay` is not negative). The pattern of
+strength equal to the decay reaches the cap. -/
+
+/-- **Weight decay caps the travel one pattern can cause**, whatever the
+strength of the pattern, and the pattern whose strength equals the decay
+reaches the cap. -/
+theorem weight_decay_caps_the_travel_one_pattern_can_cause
+    {kernel_strength decay_strength : ℝ}
+    (kernel_strength_nonneg : 0 ≤ kernel_strength)
+    (decay_strength_pos : 0 < decay_strength)
+    (residual : ℝ) :
+    let get_travel := fun (a_strength : ℝ) =>
+      |residual| * Real.sqrt a_strength / (a_strength + decay_strength)
+    let cap := |residual| / (2 * Real.sqrt decay_strength)
+    get_travel kernel_strength ≤ cap ∧ get_travel decay_strength = cap := by
+  intro get_travel cap
+  have root_of_decay_pos : 0 < Real.sqrt decay_strength := Real.sqrt_pos.mpr decay_strength_pos
+  have root_of_strength_nonneg : 0 ≤ Real.sqrt kernel_strength := Real.sqrt_nonneg _
+  have square_of_root_of_strength : Real.sqrt kernel_strength * Real.sqrt kernel_strength
+      = kernel_strength := Real.mul_self_sqrt kernel_strength_nonneg
+  have square_of_root_of_decay : Real.sqrt decay_strength * Real.sqrt decay_strength
+      = decay_strength := Real.mul_self_sqrt decay_strength_pos.le
+  constructor
+  · simp only [get_travel, cap]
+    rw [div_le_div_iff₀ (by linarith) (by positivity)]
+    have twice_the_roots_is_at_most_the_sum :
+        Real.sqrt kernel_strength * (2 * Real.sqrt decay_strength)
+          ≤ kernel_strength + decay_strength := by
+      nlinarith [sq_nonneg (Real.sqrt kernel_strength - Real.sqrt decay_strength)]
+    calc |residual| * Real.sqrt kernel_strength * (2 * Real.sqrt decay_strength)
+        = |residual| * (Real.sqrt kernel_strength * (2 * Real.sqrt decay_strength)) := by ring
+      _ ≤ |residual| * (kernel_strength + decay_strength) :=
+          mul_le_mul_of_nonneg_left twice_the_roots_is_at_most_the_sum (abs_nonneg residual)
+  · simp only [get_travel, cap]
+    rw [div_eq_div_iff (by linarith) (by positivity)]
+    linear_combination (2 * |residual|) * square_of_root_of_decay
+
 end Share
 
 /-! ### The fit that weight decay rests at -/

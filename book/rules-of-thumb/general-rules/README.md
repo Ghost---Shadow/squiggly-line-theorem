@@ -91,9 +91,14 @@
   - **Practice:** test error peaks at the interpolation threshold (double descent).
   - **Model:** whatever the features and the points, the hardest pattern in the labels is
     hardest exactly at the threshold. The peak is set by the inputs and the features before a
-    label is seen. **Proved** for a model linear in its weights.
+    label is seen. **Proved** for a model linear in its weights. The threshold counts the
+    directions the model can move in, not the features: with 20 training points, waves and
+    Legendre polynomials peaked at 20 features, and random ReLU features of one input,
+    whose matrix had a median rank of 10 at 20 features, peaked at 129 in test error and
+    65 in travel (**measured**, 300 data sets; the prediction of a peak at 19 to 21 for
+    them failed, and where the peak sits against the rank is open).
   - **Verdict:** sharpens. The place of the peak needs no labels. The labels decide how much
-    it hurts.
+    it hurts. Find the threshold from the rank of the features on the training inputs.
   - **Read:** [61. Double descent](../../connection-to-double-descent/double-descent/README.md), [10. The kernel](../../why-networks-obey-it/the-kernel/README.md), [double descent as the travel peak](../../connection-to-double-descent/double-descent-as-the-travel-peak/README.md)
 - [ ] **S2. With fixed data, go well past the threshold or stay well under it.**
   - **Practice:** make the model much larger than the data set.
@@ -262,7 +267,8 @@
     `k` under one that sends zero to zero, the size of the signal stays between `1 − k`
     and `1 + k` times the input and the gap between two inputs keeps at least
     `(1 − k) ^ depth` of itself, while without the skip it falls to at most `k ^ depth`
-    (**proved**; both reached `0.5 ^ 30` in the check). A branch of slope one can cancel
+    (**proved**; both reached `0.5 ^ 30` in the check; the lower bound holds for layers
+    that differ, each of slope at most `k`). A branch of slope one can cancel
     the signal (**measured**: `−input`). At 32 layers a skip alone grew the activations
     9.9 million times, a skip with a norm 15 times (**measured**). In training at 64
     layers the pre-written test favoured skip with norm, but two of three plain seeds beat
@@ -297,7 +303,9 @@
     task, decay from 0 to 3 and input factors from 1 to 32 barely moved the measured
     slope, and factors from 64 to 512 raised it a lot (**measured**, one seed). Two close
     inputs with far-apart labels set a floor on the error of any model with a slope
-    limit (**proved**), so look for them before capping the slope.
+    limit (**proved**), so look for them before capping the slope. For a straight line
+    the nearest distance is exactly the vertical error over `√(1 + slope²)`, so the
+    constant of the sandwich cannot be improved (**proved**).
   - **Verdict:** sharpens. The loss cannot see fragility; measure it apart.
   - **Read:** [28. The slope of a network](../../connection-to-the-shape-of-a-network/the-slope-of-a-network/README.md), [how steep a network can be](../../connection-to-the-shape-of-a-network/network-slope/README.md), [46. The dimpled manifold](../../connection-to-generalisation-and-robustness/the-dimpled-manifold/README.md), [the dimpled manifold note](../../connection-to-generalisation-and-robustness/dimpled-manifold/README.md), [a tent stack on a clock](../../why-networks-obey-it/a-tent-stack-on-a-clock/README.md)
 - [ ] **A15. For robustness, train off the data: the loss on real data will not do it for you.**
@@ -348,7 +356,10 @@
     In a small tanh network the sharpness rose until it met `2 / learning_rate` and stayed
     there while the loss still fell (**measured**, one seed). With momentum 0.9 the sharpness
     passed `3.8 / learning_rate` three times, fell back each time and did not rest there: a
-    prediction that it would **failed**.
+    prediction that it would **failed**. Staying under the edge is not the best rate: with
+    one learning rate for a weakest strength `m` and a strongest `M`, no rate shrinks both
+    faster than `(M − m) / (M + m)` a step, and `2 / (M + m)` reaches it (**proved**; the
+    ratio `M / m` is the condition number).
   - **Verdict:** sharpens. A loss that spikes and recovers while its trend falls is training
     at the edge; lower the rate when the trend stops falling.
   - **Read:** [19. The largest step](../../connection-to-how-training-works/the-largest-step/README.md), [the edge of stability](../../connection-to-how-training-works/edge-of-stability/README.md), [13. One factor, again and again](../../a-map/one-factor/README.md)
@@ -504,7 +515,12 @@
     for rates up to 0.1 the largest gap was 0.214 (**measured**). In a small network the
     two gave test errors of 0.0225 and 0.0226 and functions 0.016 apart at the matched
     setting, while at another stopping time the test errors differed by 30% (**measured**,
-    one seed).
+    one seed). What stopping has learned of a direction is between what the matching decay
+    has learned and twice that (**proved**). A decay `λ` also caps the travel that one
+    pattern of residual `r` can cause at `|r| / (2 × √λ)`, whatever the strength of the
+    pattern, where without decay it is `|r| / √strength` with no ceiling: that is how
+    decay takes the top off the peak of double descent (**proved**; the cap is reached by
+    the pattern whose strength equals the decay).
   - **Verdict:** sharpens. Alike, and not equal.
   - **Read:** [20. Weight decay and early stopping](../../fundamentals-weight-decay-and-early-stopping/weight-decay-and-early-stopping/README.md)
 - [ ] **R2. Set the regulariser between the strength of the signal and of the noise.**
@@ -794,7 +810,9 @@
     the bound of the linear model was respected in all 28 runs and used up to 0.58 of
     (a prediction that it would stay under half failed), and one step changed the old
     errors by the push through the kernel between the tasks to within 0.07%
-    (**measured**). A smaller learning rate alone was not gentler: at an equal loss on
+    (**measured**). Steps that are first projected off the old features change no old
+    output, for any new task and any number of steps (**proved**; the idea of orthogonal
+    gradient descent). A smaller learning rate alone was not gentler: at an equal loss on
     the new task the forgetting was the same (ratio 1.0006; **measured**).
   - **Verdict:** sharpens. What counts is how far the weights move and how alike the model
     treats the old and new inputs, not the size of each step.
@@ -836,9 +854,12 @@
     the dense network down to 3.5% of the hidden weights (**measured**, one seed).
     For a readout with weight decay, cutting one direction costs
     `strength² × target² / (strength + decay)`, which is at most `strength × target²`
-    (**proved**).
+    (**proved**). The price `0.5 × strength × weight²` ranks single weights, and for features that do not
+    overlap the set of the cheapest weights is the cheapest set of its size (**proved**).
+    With overlapping features (cosine 0.5) that ranking missed the cheapest
+    set in 66 of 200 models (**measured**, one seed).
   - **Verdict:** limits. Pruning has a cost in general; a winning ticket is where the cost is
-    zero.
+    zero. When features overlap, price a set of weights together, not one by one.
   - **Read:** [45. Pruning and forgetting](../../connection-to-generalisation-and-robustness/pruning-and-forgetting/README.md), [lottery tickets](../../connection-to-generalisation-and-robustness/lottery-ticket/README.md), [a tent stack on a clock](../../why-networks-obey-it/a-tent-stack-on-a-clock/README.md)
 - [ ] **F7. Rank weights for pruning by cost, and never by size across units of different scale.**
   - **Practice:** cut the weights of the smallest size, one ranking for the whole network.

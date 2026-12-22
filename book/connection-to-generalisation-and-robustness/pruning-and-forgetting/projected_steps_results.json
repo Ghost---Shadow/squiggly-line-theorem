@@ -1,0 +1,85 @@
+{
+ "checks": [
+  {
+   "label": "T19a projected steps leave the old outputs alone",
+   "passed": true,
+   "detail": "largest change 7.3e-14"
+  },
+  {
+   "label": "T19a control: projection that misses one old feature",
+   "passed": true,
+   "detail": "smallest of the two largest changes 0.062"
+  },
+  {
+   "label": "T19b any steps, rate 10, projected",
+   "passed": true,
+   "detail": "largest change 4.5e-13"
+  },
+  {
+   "label": "T19b control: the same steps unprojected",
+   "passed": true,
+   "detail": "largest change 213.1"
+  },
+  {
+   "label": "T19c projected run ends at the least loss reachable off the old features",
+   "passed": true,
+   "detail": "largest gap 4.1e-16"
+  },
+  {
+   "label": "T19c control: plain steps go below that floor",
+   "passed": true,
+   "detail": "below by 0.0219 of the starting loss"
+  },
+  {
+   "label": "T19 floor is zero on the first task and not on the second",
+   "passed": true,
+   "detail": "floor shares 5.9e-31 and 0.0219"
+  }
+ ],
+ "new task": {
+  "start_loss": 7.139283035747195,
+  "floor": 4.2185569501858014e-30,
+  "plain": {
+   "largest_change": 0.27459457795866393,
+   "final_loss": 7.703719777548943e-33,
+   "distance": 3.4933531030174865
+  },
+  "projected": {
+   "largest_change": 1.4354683790589928e-15,
+   "final_loss": 4.968899256519069e-32,
+   "distance": 4.41483568597679
+  },
+  "control": {
+   "largest_change": 0.11324346275301994,
+   "final_loss": 7.703719777548943e-33,
+   "distance": 4.289686555159161
+  }
+ },
+ "new task with 3 examples inside the old features": {
+  "start_loss": 7.299251277240498,
+  "floor": 0.15996824149330208,
+  "plain": {
+   "largest_change": 0.29730419010099385,
+   "final_loss": 3.602090849111752e-32,
+   "distance": 3.7646636136032376
+  },
+  "projected": {
+   "largest_change": 7.297471400430072e-14,
+   "final_loss": 0.15996824149330507,
+   "distance": 4.414835685976677
+  },
+  "control": {
+   "largest_change": 0.06232372332994005,
+   "final_loss": 0.15970905001115754,
+   "distance": 4.4315715536487295
+  }
+ },
+ "random_steps": {
+  "projected": 4.4833307758581963e-13,
+  "plain": 213.12099026816512
+ },
+ "floor_shares": {
+  "new task": 5.908936414291199e-31,
+  "new task with 3 examples inside the old features": 0.02191570551791971
+ }
+}

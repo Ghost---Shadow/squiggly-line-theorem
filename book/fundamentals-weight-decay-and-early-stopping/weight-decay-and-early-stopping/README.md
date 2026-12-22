@@ -113,7 +113,7 @@ with squared error. It means a different thing for each habit.
 | Habit | What is added to the strength | What exactly is proved |
 |---|---|---|
 | Weight decay `decay_strength` | `decay_strength` | An equality, for a residual along one pattern (Section 7). |
-| Stopping after `step_count` steps | about `1 / (learning_rate × step_count)` | An inequality and a gap: the share left is at most the floor's share, and at most 1/2 below it (Sections 9 and 10). |
+| Stopping after `step_count` steps | about `1 / (learning_rate × step_count)` | An inequality and a gap: the share left is at most the floor's share, and at most 1/2 below it; the share learned is at most twice the floor's (Sections 9 and 10). |
 | Spare features of strength `junk_strength` in every direction | `junk_strength` | The answer at a new input divides by `strength + junk_strength`. The training labels are still fitted exactly (Section 4). |
 
 So "a bigger model is weight decay" is about **new inputs** only. On the
@@ -449,6 +449,47 @@ control at rate 1.9 had a gap of 1.24.
 
 > **Key takeaway.** The matched pair never disagree by more than half of the
 > error, and by about a fifth at most when steps are small.
+
+### And stopping learns at most twice as much
+
+**In plain words.** Count the share **learned**, not the share left. With
+`r` the learning rate times the strength, between 0 and 1, and `t` steps,
+stopping learns at most twice what the matched weight decay learns. Section 9
+says it learns no less. So the share stopping has learned lies between the
+decay's share and twice it.
+
+```lean
+theorem early_stopping_learns_at_most_twice_what_its_matching_weight_decay_learns
+    {rate_times_strength : ℝ}
+    (rate_times_strength_nonneg : 0 ≤ rate_times_strength)
+    (rate_times_strength_le_one : rate_times_strength ≤ 1)
+    (step_count : ℕ) :
+    let learned_by_stopping := 1 - (1 - rate_times_strength) ^ step_count
+    let learned_by_decay    :=
+      step_count * rate_times_strength / (1 + step_count * rate_times_strength)
+    learned_by_stopping ≤ 2 * learned_by_decay := by
+```
+
+*Read aloud:* one minus `(1 − r)` to the power `t` is at most twice
+`t r / (1 + t r)`.
+
+**Why it is true.** By Bernoulli's inequality `(1 − r)^t` is at least
+`1 − t r`, so stopping learns at most `t r`. It also learns at most 1. So it
+learns at most the smaller of `x = t r` and 1, and `min(1, x) ≤ 2x / (1 + x)`.
+
+**Rests on no other theorem of the repository**, only on Mathlib.
+
+![Two panels against steps times rate on a log axis. Left: the learned share of stopping for rates 1, 0.5 and 0.01 lies between the matched weight decay's curve and the dashed curve of twice it; a grey control at rate 1.9 leaves that band. Right: the ratio of the two learned shares lies between 1 and 2, touching 2 at one step at rate 1; the control goes to 2.9.](stopping-learns-at-most-twice.png)
+
+**Measured** (gradient descent run, 4000 rates from 1e-4 to 1, 1 to 2000
+steps): the ratio lay between 1.0001 and 2.0000. It reached 2 only at one
+step at rate 1. For rates at most 0.1 it was at most 1.32. At rate 1.9
+(control) it was 2.9. This check was added later
+([`PREDICTIONS-weight-decay-followup-2.md`](PREDICTIONS-weight-decay-followup-2.md))
+and its notebook section was run on its own, on the CPU.
+
+> **Key takeaway.** Stopping never learns more than twice what its matched
+> weight decay learns.
 
 ## 11. The matching penalty
 
@@ -875,16 +916,15 @@ ones.
 - The statements follow one pattern of the labels. The patterns add because the
   model is linear, but the sum is not written out for weight decay (**open** in
   Lean).
-- No reverse bound of the form "stopping leaves at least a fixed fraction of
-  what decay leaves", and nothing about monotonicity in the steps. The
-  statement that training longer acts like turning the penalty down is
-  **argued**.
+- The factor of two is for one pattern at a time. Nothing is proved about
+  monotonicity in the steps, so the statement that training longer acts like
+  turning the penalty down is **argued**.
 - That a pattern much stronger than the floor is learned almost fully is read
   off the formulas, not stated as a theorem.
 - The junk features of Section 4 are tight: equally strong in every direction.
   Real extra features are not (the control of Section 4).
-- "About `1 / (learning_rate × step_count)`" is proved only as a one-sided bound
-  and the half-gap of Section 10.
+- "About `1 / (learning_rate × step_count)`" is proved as two-sided bounds (the
+  half-gap and the factor of two of Section 10), not as an equality.
 - Weight decay inside Adam behaves differently (**proved** for Adam with no
   memory, under AdamW in the chapter [Adam, AdamW and clipping](../../fundamentals-adam-adamw-and-clipping/adam-and-clipping/README.md); [@loshchilov2019decoupled]).
 - Deep networks are **open**. Section 20 is one small network and one seed.
@@ -895,6 +935,8 @@ ones.
 checks every theorem of this page. The new checks and their controls, written
 first in [`PREDICTIONS-weight-decay.md`](PREDICTIONS-weight-decay.md), are C1 to
 C16 and H1 to H5, with the follow-ups C7b and H1b to H4b: 42 of 43 held; failed: C7 places.
+A later check C17 and its control, for the factor of two, were run on their own
+on the CPU, and both held.
 
 ```bash
 jupyter nbconvert --to notebook --execute --inplace book/fundamentals-weight-decay-and-early-stopping/weight-decay-and-early-stopping/weight_decay_and_early_stopping.ipynb
@@ -937,6 +979,8 @@ says. (3) By `weight_decay_is_spare_parameters`, `6 / (2 + 1) = 2` and
 - Stopping after `t` steps leaves at most what decay `1 / (learning rate × t)`
   leaves, and at most 1/2 less (**proved**). For small steps the gap is about a
   fifth at most (**measured**).
+- Counted as the share learned, stopping learns between one and two times what
+  that decay learns (**proved**).
 - Equally strong spare features are a floor at new inputs (**proved**); the
   training labels are still fitted.
 - One pattern has one best share, `a² / (a² + σ²)` (**proved**).

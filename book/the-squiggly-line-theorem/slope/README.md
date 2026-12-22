@@ -1,7 +1,7 @@
 # Slope
 
 **Proofs:** [`Sandwich.lean`](Sandwich.lean), [`SqueezeRobustness.lean`](../any-function/SqueezeRobustness.lean), [`LabelNoiseScores.lean`](../../connection-to-double-descent/double-descent/LabelNoiseScores.lean).
-**Experiments:** [`slope_sandwich.ipynb`](slope_sandwich.ipynb), with the predictions written before the runs in [`PREDICTIONS-slope.md`](PREDICTIONS-slope.md) and [`PREDICTIONS-slope-followup.md`](PREDICTIONS-slope-followup.md).
+**Experiments:** [`slope_sandwich.ipynb`](slope_sandwich.ipynb), with the predictions written before the runs in [`PREDICTIONS-slope.md`](PREDICTIONS-slope.md), [`PREDICTIONS-slope-followup.md`](PREDICTIONS-slope-followup.md) and [`PREDICTIONS-slope-followup-2.md`](PREDICTIONS-slope-followup-2.md).
 **In the repository:** the files above are in the folder of this page and its neighbours.
 
 > A model draws a curve. A data point can be far from that curve straight
@@ -20,9 +20,9 @@
 > **Where it fits.** The chapter [Nearness](../nearness/README.md) shows that a squiggly curve is close. This chapter says what being that close forces. The chapter [The theorem for sines](../the-sine/README.md) puts the two together.
 
 **How to read this page.** Sections 1 and 2 give the idea and an example
-you can do with a pencil. Sections 3 to 7 are one theorem each: plain
+you can do with a pencil. Sections 3 to 8 are one theorem each: plain
 words, the Lean statement, why it is true, and a measured picture. Section
-8 tries the ideas on small trained networks. Section 9 says what to do
+9 tries the ideas on small trained networks. Section 10 says what to do
 with it. Read a theorem's plain words first. Read its Lean statement only
 if you want the exact conditions.
 
@@ -78,9 +78,8 @@ input 0 and label 1.
 - The stretch is `√(1 + 9) = √10`, about 3.162. And `1 / 3.162 = 0.316`.
 
 So the left side of the sandwich is met exactly. For a straight line it
-always is (**measured**: on lines of slope 0, 0.5, 1, 3 and 10 the gap was
-at most `4.4e-16`. That it is so for every straight line is **argued**, not
-in Lean).
+always is (**proved**, Section 5:
+`for_a_straight_line_the_nearest_distance_is_the_vertical_error_over_the_stretch`).
 
 ![A schematic diagram drawn by the notebook from the numbers of this example: the line y = 3 times input and the dot at (0, 1). Left panel: the orange vertical error of length 1 and the blue nearest distance of length 0.316. Right panel: the same, with the way from the dot to the point straight below it split into a short grey step up of 0.1 and a long green climb along the line of 0.9, which is 3 times the step across of 0.3.](stretch-diagram.png)
 
@@ -195,7 +194,54 @@ the curve sideways, wrong by 1 straight down.
 **Key takeaway.** Training on the vertical error also pushes down the
 nearest distance. The reverse does not hold.
 
-## 5. What it says about robustness
+## 5. A straight line reaches the floor
+
+**In plain words.** For a straight line the nearest distance is exactly the
+vertical error divided by `√(1 + slope²)`. So the floor of Section 3 is
+reached, and its constant cannot be made smaller.
+
+**Rests on 2 theorems of the repository:** `vertical_error_is_at_most_stretch_times_nearest_distance`, `distance_between_data_points_is_by_pythagoras`.
+
+```lean
+/-- **For a straight line the nearest distance is the vertical error over
+`√(1 + slope²)`.** -/
+theorem for_a_straight_line_the_nearest_distance_is_the_vertical_error_over_the_stretch
+    (slope intercept : ℝ)
+    (data_point : DataPoint ℝ) :
+    let line : Model ℝ   := fun input => slope * input + intercept
+    let vertical_error   := GET_VERTICAL_ERROR line data_point
+    let nearest_distance := GET_NEAREST_DISTANCE line data_point
+    let stretch          := √(1 + slope ^ 2)  -- Pythagoras: 1 across, slope up
+    nearest_distance = vertical_error / stretch := by
+```
+
+*Read aloud:* from any dot to a straight line, the shortest way is the
+vertical error divided by the stretch.
+
+**Why it is true.** Two halves. The line is never steeper than the size of
+its slope, so Section 3 says the nearest distance is at least the vertical
+error over the stretch. For the other half, find one point of the line that
+close. Call the label minus the line's answer `error`. The point at the input
+`input + slope × error / (1 + slope²)` is the **foot of the perpendicular**:
+the way from the dot to it meets the line at a right angle. By Pythagoras its
+distance is exactly the vertical error over the stretch.
+
+![Left, a schematic: a line of slope 2, the dot at (0, 1), the orange vertical error straight down, the blue way at a right angle to the foot, and a small right triangle on the line with sides 1 and slope. Right: the nearest distance found by search against the vertical error over the root of one plus slope squared, on log axes. Blue dots of 500 random straight lines lie on the green diagonal; orange crosses of a sine lie above it.](straight-line-reaches-the-floor.png)
+
+**Measured** (one seed, CPU; this section of the notebook was run on its own,
+with its prediction in
+[`PREDICTIONS-slope-followup-2.md`](PREDICTIONS-slope-followup-2.md)). The
+nearest distance was found by searching points of the curve, without the
+formula. On 500 random lines with slopes from −10 to 10 it matched the
+formula to a relative `2.7e-14`. Two controls: with half the slope in the
+formula it was off by more than 1 per cent in 493 of 500 cases. A sine,
+`sin(3 × input)`, stayed between `vertical / √10` and the vertical error in
+all 500 cases, and more than 1 per cent above `vertical / √10` in 489.
+
+**Key takeaway.** No better constant than `√(1 + slope_limit²)` exists:
+straight lines use all of it.
+
+## 6. What it says about robustness
 
 A slope that brings the curve near every label also makes the model easy
 to fool. A model with a slope limit changes its answer by at most the limit
@@ -263,7 +309,7 @@ same factor. The page
 [The dimpled manifold](../../connection-to-generalisation-and-robustness/dimpled-manifold/README.md)
 asks where a trained network puts its slope.
 
-## 6. The smallest move, between two bounds
+## 7. The smallest move, between two bounds
 
 **In plain words.** To change the answer by some amount, you must move the
 input by at least that amount divided by the slope limit. And if the model
@@ -314,7 +360,7 @@ in 96.4% of cases, a quarter of the reach in 48.7%.
 **Key takeaway.** A slope limit is a guarantee of safety: no change shorter
 than `gap / slope_limit` can move the answer by `gap`.
 
-## 7. Too little slope costs accuracy
+## 8. Too little slope costs accuracy
 
 Why not keep the slope limit small, then? Because some data need slope.
 
@@ -381,7 +427,7 @@ wrong there, not the theorem. At the other limits the gap was below 0.001.
 **Key takeaway.** When the data are steeper than the limit, robustness is
 paid for in error on those data.
 
-## 8. Small trained networks
+## 9. Small trained networks
 
 The theorems speak about slope limits. Does the slope you can measure on a
 trained network predict how easily it is moved? This section only
@@ -453,21 +499,21 @@ evidence. Over all the networks the median move was between 2.9 and 4.9
 times `0.2 / slope`. A typical input is that much safer than the steepest
 place allows.
 
-## 9. What to do with it
+## 10. What to do with it
 
 - **Never report nearness without the slope** (**proved**, Section 3: a
   small nearest distance with a large error needs a large slope).
 - **To promise that no change shorter than some size changes the answer by
-  some amount, bound the slope** (**proved**, Section 6). A measured slope
+  some amount, bound the slope** (**proved**, Section 7). A measured slope
   on samples is not a bound.
 - **Do not squeeze the input, or raise the input frequencies, without
-  counting the cost** (**proved** for squeezing one model, Section 5).
+  counting the cost** (**proved** for squeezing one model, Section 6).
 - **Before capping the slope, look for close inputs with far-apart labels**
-  (**proved**, Section 7). They set the price of the cap. They may also be
+  (**proved**, Section 8). They set the price of the cap. They may also be
   wrong labels.
 - **Do not assume that weight decay or an input factor sets the slope** of a
   trained network. Measure it (**measured**, one seed, one small task: in
-  Section 8 decay from 0 to 3 and factors from 1 to 32 barely moved it, and
+  Section 9 decay from 0 to 3 and factors from 1 to 32 barely moved it, and
   factors from 64 to 512 raised it a lot).
 - **Making a model robust by training on changed inputs** is the common
   method (**recollected** [@madry2018towards]). This page proves nothing
@@ -476,30 +522,28 @@ place allows.
 ## How this meets the squiggly line
 
 <!-- reuse:begin vertical_error_is_at_most_stretch_times_nearest_distance -->
-This is the most reused theorem in the repository. Fifteen other files call it, in 16 places, and the next most used theorem is called in 11.
+This is the most reused theorem in the repository. Fifteen other files call it, in 17 places, and the next most used theorem is called in 11.
 <!-- reuse:end -->
 
 Every time a later chapter says "that takes slope", this sandwich is the
 reason. The chapter [Nearness](../nearness/README.md) shows that a very
 squiggly curve passes near every label. This page says that it must then be
-steep. Sections 5 and 6 say what the steepness costs.
+steep. Sections 6 and 7 say what the steepness costs.
 
 ## What is not shown
 
 - That a curve many times nearer than its error must have that slope is
   only **argued** here, as the theorem read backwards.
-- That straight lines meet the left side exactly is **argued** and
-  **measured**, not in Lean.
 - A large slope limit does **not** prove that a model is easy to fool. The
   limit is a ceiling over all inputs. The exact statement is only for
   squeezing one model.
-- "Robustness costs accuracy" is **proved** only in the form of Section 7:
+- "Robustness costs accuracy" is **proved** only in the form of Section 8:
   error on two given points. Nothing here is about error on new data. In
-  Section 8 the flatter networks did better on new data (**measured**, one
+  Section 9 the flatter networks did better on new data (**measured**, one
   seed). The wider claim is **recollected** and **open** here.
 - Adversarial examples of real image classifiers: nothing here is about
   them.
-- The slopes of Section 8 are measured on a grid. The curve has one input
+- The slopes of Section 9 are measured on a grid. The curve has one input
   number. With many inputs the largest slope cannot be found by a grid.
 - That training, decay or a factor gives any particular slope is **open**.
 
@@ -515,6 +559,9 @@ From the folder of this page:
 ```
 jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.kernel_name=conda-base slope_sandwich.ipynb
 ```
+
+The section for the straight line (page section 5) was added later and run
+on its own, on the CPU, with the setup cell of the notebook.
 
 The numbers are saved to [`slope_sandwich_results.json`](slope_sandwich_results.json).
 
@@ -534,8 +581,8 @@ The numbers are saved to [`slope_sandwich_results.json`](slope_sandwich_results.
 line is nearest straight up or down. (2) No closer than `1 / √2`, about
 0.71. (3) `√(1 + slope_limit²)` is at least 100, so the slope reaches at
 least 99.99 somewhere. (4) Any change shorter than `1 / 5 = 0.2`
-(Section 6). (5) The limit times the distance is 1, plus twice the
-tolerance is 2. The labels differ by 3, which is more. So no (Section 7).
+(Section 7). (5) The limit times the distance is 1, plus twice the
+tolerance is 2. The labels differ by 3, which is more. So no (Section 8).
 
 ## Key takeaways
 
@@ -543,6 +590,8 @@ tolerance is 2. The labels differ by 3, which is more. So no (Section 7).
   distance, and the nearest distance is at most the vertical error
   (**proved**).
 - Nearness is bought with slope.
+- For a straight line the nearest distance is exactly the vertical error over
+  `√(1 + slope²)`, so the constant cannot be improved (**proved**).
 - Squeezing a model divides the smallest change that reaches a label by the
   squeeze factor (**proved**).
 - A slope limit protects against small changes, and costs error where the

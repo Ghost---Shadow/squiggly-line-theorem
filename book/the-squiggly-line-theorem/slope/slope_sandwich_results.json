@@ -403,5 +403,13 @@
   "F0": true,
   "F1": true,
   "F2": true
+ },
+ "straight_line": {
+  "cases": 500,
+  "largest_relative": 2.6626634452618495e-14,
+  "halved_off": 493,
+  "sine_cases": 500,
+  "sine_inside": true,
+  "sine_above_floor": 489
  }
 }

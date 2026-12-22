@@ -1,7 +1,7 @@
 # Lottery tickets: what pruning costs
 
 **Proofs:** [`LotteryTicket.lean`](LotteryTicket.lean), [`Pruning.lean`](../fitting-the-noise-without-paying/Pruning.lean).
-**Experiments:** [`lottery_ticket.ipynb`](lottery_ticket.ipynb), with the predictions written before the run in [`PREDICTIONS-lottery-ticket.md`](PREDICTIONS-lottery-ticket.md).
+**Experiments:** [`lottery_ticket.ipynb`](lottery_ticket.ipynb), with the predictions written before the run in [`PREDICTIONS-lottery-ticket.md`](PREDICTIONS-lottery-ticket.md); the controls are in [`lottery_ticket_followup.ipynb`](lottery_ticket_followup.ipynb), with [`PREDICTIONS-lottery-ticket-followup.md`](PREDICTIONS-lottery-ticket-followup.md).
 **In the repository:** the model that is linear in its weights is in [`LinearModel.lean`](../../connection-to-the-wind-tunnel/wind-tunnel-and-polarizers/LinearModel.lean); the chapter [Pruning and forgetting](../pruning-and-forgetting/README.md) is the short version of this page.
 
 > The lottery ticket hypothesis says that a big network holds a small one that could have
@@ -13,7 +13,8 @@
 > every deleted weight is zero or has no strength. The smallest weights are the right ones
 > to cut when the strengths are equal, and they can be the wrong ones when the strengths
 > differ. A ticket trained alone takes the path it took inside the whole model, and in this
-> model its starting weights do not matter in the end. Two weights that do the same job
+> model its starting weights do not matter in the end, if the learning rate is small enough
+> and each weight has some strength. Two weights that do the same job
 > look costly one at a time and are nearly free once the other is retrained. With two
 > layers none of this is safe: the size of a weight is not a property of the function, and
 > deleting a weight can take the feature of another away. On MNIST, in one run, a ticket
@@ -26,7 +27,7 @@
 **How to read this page.** Section 1 is the puzzle in three numbers. Section 2 fixes the
 notation, with the standard names beside the book's words, and the model as PyTorch
 pseudocode. Section 3 is an example you can do by hand. Sections 4 to 10 are seven
-theorems, the one with the most other theorems under it first: which set of weights to
+theorems, in the order a person pruning a model would ask them: which set of weights to
 delete, when a ticket is free, what deleting costs, what retraining wins back, what a
 ticket does when it is trained alone, what pruning does to a direction of the labels, and
 what changes with two layers. Section 11 is what trained networks do, and Section 12 is
@@ -144,12 +145,15 @@ Training starts at zero with the learning rate 0.1.
 
 ## 4. Which weights to delete
 
-### Theorem 1 (the cheapest set to delete holds the weights of lowest strength times weight squared)
+### Theorem 1 (a swap towards a lower strength times weight squared never raises the cost)
 
 > Take a set of deleted weights. Swap one of them for a kept weight that has a lower
-> `strength × weight²`. The cost does not rise. So among all sets of one size, the set of
-> the weights with the lowest `strength × weight²` costs least. With equal strengths that
-> is the set of the smallest weights. With unequal strengths it need not be (**proved**).
+> `strength × weight²`. The cost does not rise. And if every deleted weight's
+> `strength × weight²` is at most every kept weight's, no other set of the same size costs
+> less (**proved**, for orthogonal features). With equal strengths the smaller of two
+> weights is the cheaper one. With unequal strengths it need not be (**proved**).
+
+**Rests on 2 theorems of the repository:** `deleting_weights_costs_half_the_strength_times_the_weight_squared`, `deleting_one_weight_costs_half_its_strength_times_its_square`.
 
 ```lean
 theorem swapping_a_deleted_weight_for_one_that_costs_less_lowers_the_cost
@@ -228,14 +232,62 @@ Cutting the smallest weights is therefore a rule for normalised features. It is 
 of [@han2015learning]. The rule with the strength in it is Optimal Brain Damage
 ([@lecun1989optimal], **recollected**), and Theorem 3 is its formula.
 
+**When the features overlap, ranking single weights is not enough.** The follow-up takes
+orthogonality away and searches all sets.
+
+### The cheapest set
+
+> Rank the weights by `strength × weight²` and delete the lowest ones. With orthogonal
+> features, no other set of that many weights costs less (**proved**).
+
+**Rests on 1 theorem of the repository:** `deleting_weights_costs_half_the_strength_times_the_weight_squared`.
+
+```lean
+theorem the_cheapest_weights_make_the_cheapest_ticket_of_their_size
+    (strengths : Weights → ℝ)
+    (best_weights : Weights → ℝ)
+    (deleted other_deleted : Finset Weights)
+    (the_two_sets_have_the_same_size : deleted.card = other_deleted.card)
+    (each_deleted_weight_costs_no_more_than_each_kept_one :
+      ∀ i ∈ deleted, ∀ j ∉ deleted,
+        strengths i * best_weights i ^ 2 ≤ strengths j * best_weights j ^ 2) :
+    GET_LOSS_ABOVE_THE_BEST strengths best_weights (DELETE_WEIGHTS deleted best_weights)
+      ≤ GET_LOSS_ABOVE_THE_BEST strengths best_weights
+          (DELETE_WEIGHTS other_deleted best_weights) := by
+```
+
+*Read aloud:* take two sets of the same size. If every weight in the first has a
+`strength × weight²` at most that of every weight outside it, then deleting the first
+costs no more than deleting the second.
+
+**Why it is true.** The cost of a set is the sum of the costs of its weights. Leave out the
+weights the two sets share: what remains has the same number on each side, and each
+remaining weight of the first is no dearer than each remaining weight of the second.
+
+![Two panels. Left: for the first of 200 models, the rise of the loss for all 924 sets of 6 weights, sorted, with orthogonal and with overlapping features; the set ranked by strength times weight squared is marked at the cheap end of each. Right: for each of 200 models, the cost of the ranked set against the cheapest of the other 923 sets; every orthogonal point is on or under the line of equality, and many overlapping points are above it.](cheapest-set-against-all-others.png)
+
+*Graph of the cheapest set, **measured** by F8 of [`lottery_ticket_followup.ipynb`](lottery_ticket_followup.ipynb), predictions in [`PREDICTIONS-lottery-ticket-followup-2.md`](PREDICTIONS-lottery-ticket-followup-2.md): 200 least-squares models of 12 weights, no retraining, one seed. With orthogonal features the ranked set was beaten in none of the models, for 3, 6 and 9 deleted. With a cosine of 0.5 between every pair of features (control) it was beaten in 51, 58 and 83. With orthogonal features but the dearest deleted weight swapped for the dearest kept one, so that the hypothesis fails, the set was beaten in all 200.*
+
+> **Key takeaway.** With orthogonal features, ranking the weights one by one finds the cheapest ticket of each size. With overlapping features it can miss.
+
+### The control for the formula
+
+![Two panels. Left: the measured rise of the loss against half the sum of strength times weight squared for 200 random sets; with orthogonal features the points lie on the line of equality, with overlapping features they scatter around it. Right: a histogram of the loss of the set ranked by strength times weight squared over the loss of the cheapest of all sets, for overlapping features: most models at 1, a tail up to more than 3.](deleting-with-overlapping-features.png)
+
+*The control for Theorems 1 and 3, **measured** by F1 and F2 of [`lottery_ticket_followup.ipynb`](lottery_ticket_followup.ipynb): 200 least-squares models of 12 weights with 6 deleted, no retraining, one seed. Orthogonal features (blue): the rise of the loss is the formula to 1e-15, and the ranked set is the cheapest of all 924 in all 200. Features with the cosine 0.5 between every pair (orange): the formula is out by more than 1% in 199, and the ranked set is not the cheapest in 66; in the worst it loses 3.4 times as much as the cheapest set (the histogram stops at its 98th percentile). For the swap itself, 1 000 random swaps for a cheaper weight never raised the cost and 1 000 for a dearer one always did.*
+
+> **Key takeaway.** With orthogonal features, delete the lowest `strength × weight²`; with equal strengths that means smaller. With overlapping features no ranking of single weights is safe (**measured**).
+
 ## 5. When a ticket is free
 
 ### Theorem 2 (a ticket is free exactly when each deleted weight is zero or has no strength)
 
 > Deleting a set of weights adds no loss if and only if each deleted weight is zero at its
 > trained value or has a feature of length zero. And along a direction of the labels where
-> the dropped weights have no strength, the pruned model and the whole model have the same
-> error at every step of training (**proved**).
+> the dropped weights have no strength, the pruned model and the whole model that start with the
+> same error along it keep the same error at every step of training (**proved**).
+
+**Rests on 5 theorems of the repository:** `deleting_weights_costs_half_the_strength_times_the_weight_squared`, `each_direction_runs_on_its_own_clock`, `one_step_shrinks_one_direction`, `gradient_step_changes_residual_by_the_kernel`, `kernel_is_symmetric`.
 
 ```lean
 theorem a_ticket_is_free_exactly_when_each_deleted_weight_is_zero_or_has_no_strength
@@ -310,12 +362,16 @@ training, or pointed where the data never looks. That removes the puzzle of the 
 paragraph: pruning costs in general, and it costs nothing when what is cut carried
 nothing.
 
+> **Key takeaway.** A deleted weight is free only if its value or its strength is zero. A strong feature is no reason to keep a weight that the labels never used.
+
 ## 6. What deleting costs
 
 ### Theorem 3 (deleting weights costs half the strength times the weight squared)
 
 > At the trained weights, deleting a set of weights raises the loss by
 > `0.5 × Σ strength × weight²` over the deleted weights (**proved**).
+
+**Rests on no other theorem of the repository.**
 
 ```lean
 theorem deleting_weights_costs_half_the_strength_times_the_weight_squared
@@ -343,6 +399,10 @@ This is the saliency of Optimal Brain Damage ([@lecun1989optimal], **recollected
 assumes what this model has: a Hessian with nothing off its diagonal, at a minimum of the
 loss. Section 7 is what happens off the diagonal.
 
+The formula needs orthogonal features: the control in Section 4 takes that away.
+
+> **Key takeaway.** At a fitted model with orthogonal features, the price of a set of weights is a sum, one term for each weight.
+
 ## 7. What retraining wins back
 
 ### Theorem 4 (nothing with orthogonal features, and nearly everything for two weights that share a job)
@@ -351,6 +411,8 @@ loss. Section 7 is what happens off the diagonal.
 > cost of Theorem 3. With two weights that do the same job it is the other way: deleting
 > one costs `(1 + difference_cost) / 8` before the other is retrained and
 > `difference_cost / (2 × (1 + difference_cost))` after (**proved**).
+
+**Rests on no other theorem of the repository.**
 
 ```lean
 theorem retraining_a_ticket_wins_nothing_back_when_the_features_are_orthogonal
@@ -417,15 +479,21 @@ weight squared over twice its entry in the inverse Hessian (Optimal Brain Surgeo
 [@hassibi1992second], **recollected**; **measured** here on 20 random Hessians, not proved
 in Lean). For the two weights it gives the same number as the theorem.
 
+> **Key takeaway.** Retraining wins back what other weights can take over: nothing with orthogonal features, nearly everything for two weights that share a job.
+
 ## 8. A ticket trained alone
 
 ### Theorem 5 (a ticket trained alone takes the path it took inside the whole model)
 
 > Train the whole model from some starting weights. Train the ticket alone from the same
 > starting weights, with the deleted weights at zero. At every step every kept weight has
-> the same value in both. And two different starts of a ticket end a distance apart that
-> shrinks by the factor `1 − learning_rate × strength` at every step, so in this model the
-> start does not matter in the end (**proved**).
+> the same value in both. And for each weight, the difference between two runs from two
+> starts is multiplied by `1 − learning_rate × strength` at every step (**proved**). So if
+> `0 < learning_rate × strength < 2` for each kept weight, the difference goes to zero and
+> the start does not matter in the end (**argued** from the formula; measured below). A
+> weight with no strength keeps its start for ever.
+
+**Rests on 1 theorem of the repository:** `each_weight_closes_its_gap_on_its_own_clock`.
 
 ```lean
 theorem a_ticket_trained_alone_takes_the_path_it_took_inside_the_whole_model
@@ -510,11 +578,12 @@ counting steps.
 *Graph of Theorem 5, **measured** by the section C6 of
 [`lottery_ticket.ipynb`](lottery_ticket.ipynb). Left: three kept weights over 200 steps of gradient descent, inside the whole model (purple lines) and in the ticket trained alone from the same start (blue markers). The largest difference over all kept weights and steps is exactly zero. Grey: one deleted weight, as it trains in the whole model. Right: the distance between two starts of the same ticket for a strong weight (`learning_rate × strength = 0.10`) and a weak one (0.02), measured (blue) and the formula `(1 − learning_rate × strength)^t` (green), which agree to 1e-15.*
 
-**Why small weights mark the weights to cut.** The last statement answers a question the
-first version of this page left open. A weight started near zero is small after training
+**Why small weights mark the weights to cut.** The last statement says when. A weight started near zero is small after training
 for one of two reasons: its best value is small, or its clock is slow and training
 stopped early. With equal strengths every clock is the same, and then small means a small
-best value, which means cheap (Theorem 1). With unequal strengths a weight can be small
+best value, which means cheap (Theorem 1). (The step from equal clocks to the same order
+is **argued** from the statement above, and measured below; it is not a Lean theorem.)
+With unequal strengths a weight can be small
 because it is slow, and such a weight is not cheap: it has not arrived yet (the last line
 of Section 3).
 
@@ -525,15 +594,28 @@ The difference is what this model lacks: features that move during training. Wit
 features the mask is all there is to a ticket. With features that move, the starting
 weights decide which features the kept weights grow into (**argued**).
 
+**What the theorem needs.** Three controls, each taking one condition away.
+
+![Three panels. Left: the largest difference between a ticket trained alone and the same weights inside the whole model, zero for orthogonal features and up to 0.26 for overlapping ones. Middle: the distance between two starts over 200 steps: it falls when rate times strength is 0.1 or 1.9, stays put at 0 and grows at 2.1. Right: the rank correlation between the size of a weight during training and the size of its best value: 1 at every step for equal strengths, lower for unequal ones.](what-a-ticket-alone-needs.png)
+
+*The controls for Theorem 5, **measured** by F3 to F5 of [`lottery_ticket_followup.ipynb`](lottery_ticket_followup.ipynb), one seed. Left: 12 weights, 6 deleted, 200 steps. With orthogonal features the largest difference is 4e-16; with a cosine of 0.5 between every pair it reaches 0.26. Middle: after 200 steps the distance between two starts is 7e-10 of its start at `rate × strength` 0.1 and 1.9 (the two curves lie on each other), exactly 1 at 0 and 1.9e8 at 2.1. Right: 50 weights started at zero. With equal strengths the order of the sizes is the order of the best sizes at every step; with lognormal strengths (sigma 1.5) the rank correlation is 0.56 at step 5 and 0.93 at step 200.*
+
+> **Key takeaway.** In this model the mask decides everything and the start nothing, but only with orthogonal features, some strength in every weight and a learning rate below `2 / strength`.
+
 ## 9. What pruning does to a direction of the labels
 
 ### Theorem 6 (strengths add, so pruning slows a direction down and moves the fit farther)
 
-> Split the weights into kept and dropped. Along a direction of the labels the strength of
-> the whole model is the sum of the two strengths. So the pruned model has at least as
-> large a share of its error left at every step. With orthogonal features on both sides,
-> the travel of the pruned model times `√kept_strength` is the travel of the whole model
-> times `√(kept_strength + dropped_strength)` (**proved**).
+> Split the weights into kept and dropped. Along a direction of the labels that both parts
+> stretch, the strength of the whole model is the sum of the two strengths. So, if
+> `learning_rate × whole_strength ≤ 1`, the pruned model has at least as large a share of
+> its error left at every step. If both parts also have tight features (every direction of
+> the outputs has the same strength, `kept_strength` or `dropped_strength`) and the two
+> models start with the same error, the travel of the pruned model times `√kept_strength`
+> is the travel of the whole model times `√(kept_strength + dropped_strength)`
+> (**proved**).
+
+**Rests on 6 theorems of the repository:** `HAS_TIGHT_FEATURES.whole_model_has_tight_features`, `HAS_TIGHT_FEATURES.travel_equals_residual_over_root_of_squared_length`, `outputs_change_at_most_root_of_squared_length_times_step`, `pulling_back_scales_the_squared_length`, `strong_directions_first`, `larger_rate_leaves_a_smaller_share`.
 
 ```lean
 theorem pruning_moves_the_fit_farther
@@ -613,7 +695,7 @@ Travel is the error over the root of the strength
 ([Travel](../../why-networks-obey-it/travel/README.md)), so the two travels differ by the
 root of the ratio of the strengths.
 
-**With numbers.** Prune to a tenth of the strength and the fit is `√10 = 3.2` times
+**With numbers.** With tight features, prune to a tenth of the strength and the fit is `√10 = 3.2` times
 farther. Prune weights with no strength along the labels and it is no farther at all,
 which is Theorem 2 again.
 
@@ -621,6 +703,15 @@ which is Theorem 2 again.
 
 *Graph of Theorem 6, **measured** by the section C11 of
 [`lottery_ticket.ipynb`](lottery_ticket.ipynb). Outputs of dimension 20, 40 kept weights with strength 1 and 60 dropped weights. Left: the share of the error left along a direction, for the whole model with dropped strength 2 (purple), the pruned model (blue) and the whole model with dropped strength 0 (grey crosses, on the pruned one). Green: `(1 − learning_rate × strength)^t`; the measured shares agree to 8e-16. Right: the travel of the pruned model over the travel of the whole model, measured with a pseudo-inverse (blue), and the formula `√(1 + dropped / kept)` (green), to 3e-16. This check was added after the predictions file was written and before any result was seen.*
+
+**What the theorem needs.** Take tight features away and there is no one ratio; take the
+bound on the learning rate away and the order of the two speeds can reverse.
+
+![Two panels. Left: a histogram over 200 label vectors of the travel of the pruned model over that of the whole model, spread from 1.6 to 3.7 with random features, against a single line at the root of 3 for tight features. Right: the error left after 10 steps: the whole model is far lower when rate times total strength is 0.9 and far higher at 2.5.](pruning-without-equal-strengths.png)
+
+*The controls for Theorem 6, **measured** by F6 and F7 of [`lottery_ticket_followup.ipynb`](lottery_ticket_followup.ipynb), one seed. Left: outputs of dimension 20, 40 kept and 60 dropped weights. With tight features of strengths 1 and 2 the ratio of travels is `√3` for all 200 label vectors, to 1e-15. With random Gaussian features of the same total sizes it runs from 1.58 to 3.67. Right: kept strength 1, dropped strength 2. At `rate × 3 = 0.9` the whole model has 1e-10 of its error left and the pruned one 0.028; at 2.5 the whole model has 58 times its starting error and the pruned one 2e-8.*
+
+> **Key takeaway.** Dropping strength makes a direction slower and its fit farther. The exact factor, the root of the ratio, is for tight features only.
 
 ## 10. Two layers
 
@@ -632,6 +723,8 @@ which is Theorem 2 again.
 > kernel is not. And multiplying the outer weight by a number while dividing the inner
 > weight by it changes no output, and makes the inner weight as small as you like
 > (**proved**).
+
+**Rests on 2 theorems of the repository:** `the_feature_of_the_outer_weight_is_the_inner_weight_times_the_input`, `rescaling_a_unit_changes_no_output`.
 
 ```lean
 theorem deleting_the_inner_weight_leaves_the_outer_weight_no_feature
@@ -696,10 +789,11 @@ Two things follow for a network with more than one layer.
 - **Kernels do not subtract.** Theorems 2 and 6 take the whole kernel to be the kept
   kernel plus the dropped one. That holds for weights side by side. For weights in a
   chain, deleting one changes the features of the others, so the kernel of the pruned
-  network is not the kept part of the whole kernel. This was **open** in the first version
-  of this page, and it is now **proved** false by the smallest example.
-- **Size is not a property of the function.** Any rule that ranks single weights by size
-  gives a different ticket for two networks that compute the same function. The product
+  network is not the kept part of the whole kernel. The smallest example shows it
+  (**proved**).
+- **Size is not a property of the function.** A rule that ranks single weights by size
+  can give different tickets for two networks that compute the same function (**argued**
+  from the theorem; measured below). The product
   of the weights along a path does not change under the rescaling (**recollected**: the
   path norm, [@neyshabur2015path]). A network with ReLU units has the same rescaling, one
   number for each unit ([Symmetry](../../connection-to-regularisation-losses-and-games/symmetry/README.md)).
@@ -708,6 +802,8 @@ Two things follow for a network with more than one layer.
 
 *Graph of Theorem 7, **measured** by the sections C9, C10 and P6 of
 [`lottery_ticket.ipynb`](lottery_ticket.ipynb). The trained dense network of Section 11. Each of the 300 units of the first hidden layer has its incoming weights and bias multiplied by a random positive number (from 0.07 to 23) and its outgoing weights divided by it. The outputs on the test set change by 1e-15 of the largest output. Left: the sizes of the first-layer weights before (grey) and after (blue). Right: the test accuracy after deleting the smallest weights of all layers at once, with no retraining, before the rescaling (grey) and after (blue). For the smallest network of the theorem: the slope of the output in the outer weight is `inner × input` to 6e-11, and with the inner weight deleted 100 steps of gradient descent on the outer weight leave the loss at 0.5.*
+
+> **Key takeaway.** In a chain of weights, a deleted weight can silence its neighbour, and the size of one weight can be chosen at will without changing the function.
 
 ## 11. What trained networks do
 
@@ -819,8 +915,10 @@ that ranks all weights by size is a rule about how the network happens to be wri
 - **Keep the starting weights if you mean to retrain a ticket.** In the model that is
   linear in its weights the start does not matter (Theorem 5, **proved**). In a trained network it did: at 3.5% of the weights left, the same mask from new random weights was 0.8 points worse, and at 1.2% it was 2.7 points worse (**measured**, one seed; [@frankle2019lottery], **recollected**).
 - **Expect a pruned network to learn more slowly and to sit farther from a fit**, by the
-  root of the ratio of the strengths (Theorem 6, **proved**), unless what was cut carried
-  nothing (Theorem 2, **proved**).
+  root of the ratio of the strengths when the features are tight (Theorem 6, **proved**;
+  the learning rate at most one over the whole strength), unless what was cut carried
+  nothing (Theorem 2, **proved**). For other features there is no single ratio
+  (**measured**).
 - **Do not cut a whole path.** Deleting the one inner weight of a unit takes the feature of
   its outer weight (Theorem 7, **proved**). Check that no unit is left with no way in or
   no way out.
@@ -830,8 +928,8 @@ that ranks all weights by size is a rule about how the network happens to be wri
 The squiggly line theorem says that a more squiggly line is nearer to the data. Weights
 are what the squiggles are made of: each weight adds a feature, and more features put the
 fit nearer ([Travel](../../why-networks-obey-it/travel/README.md)). Pruning is the same
-exchange read backwards. Take strength away and the fit moves farther by the root of the
-ratio (Theorem 6). The lottery ticket is the case where the exchange is free: the weights
+exchange read backwards. Take strength away and, with tight features, the fit moves farther
+by the root of the ratio (Theorem 6). The lottery ticket is the case where the exchange is free: the weights
 that are cut made squiggles in directions the data never asked about, so the line is as
 near to the data without them (Theorem 2). The loss cannot see those squiggles, in the
 same way that it cannot see the distance it does not measure
@@ -854,19 +952,25 @@ same way that it cannot see the distance it does not measure
 - **Tickets that are never trained.** A large enough random network holds a good
   subnetwork without any training ([@ramanujan2020hidden], **recollected**). Nothing on
   this page is about that.
-- **The best set when features overlap.** Theorem 1 finds the cheapest set for orthogonal
-  features. With overlapping features the cheapest set is not found by ranking single
-  weights. **open**
+- **The best set when features overlap.** Theorem 1 is for orthogonal features. With
+  overlapping features ranking single weights missed the cheapest set in 66 of 200 small
+  models (**measured**, Section 4). A rule that finds it without trying every set is not
+  given here. **open**
+- **Two steps that are argued, not proved in Lean**: that two starts come
+  together when `0 < learning_rate × strength < 2`, and that with equal strengths the
+  smaller weight during training has the smaller best value.
 
 ## Run it yourself
 
 ```bash
 python -m nbconvert --to notebook --execute --inplace book/connection-to-generalisation-and-robustness/lottery-ticket/lottery_ticket.ipynb
+python -m nbconvert --to notebook --execute --inplace book/connection-to-generalisation-and-robustness/lottery-ticket/lottery_ticket_followup.ipynb
 ```
 
 [`lottery_ticket.ipynb`](lottery_ticket.ipynb) runs in about 3 minutes on a graphics card (it trains about 50 small networks on MNIST). On a machine with more than one Python, add `--ExecutePreprocessor.kernel_name=` with the kernel that has CUDA PyTorch; the last cell of the notebook gives the command used here. It writes its numbers to
 [`lottery_ticket_results.json`](lottery_ticket_results.json) and draws every figure of this
-page. The Lean files are checked by `cd book && lake build`.
+page except those of the follow-up, which [`lottery_ticket_followup.ipynb`](lottery_ticket_followup.ipynb) draws on the CPU in under a minute
+(numbers in [`lottery_ticket_followup_results.json`](lottery_ticket_followup_results.json)). The Lean files are checked by `cd book && lake build`.
 
 ## Check yourself
 
@@ -884,8 +988,8 @@ page. The Lean files are checked by `cd book && lake build`.
    *`1.1 / 8 = 0.1375` before and `0.1 / 2.2 = 0.045` after.*
 5. In the model that is linear in its weights, a ticket is trained from new random
    weights in place of its own. What is different at the end?
-   *Nothing in the limit: the two runs differ by the share left times their difference at
-   the start (Theorem 5).*
+   *Nothing in the limit, if `0 < rate × strength < 2` for each kept weight: the two runs
+   differ by the share left times their difference at the start (Theorem 5).*
 6. A unit has the inner weight 0.001 and the outer weight 500. Is the inner weight a good
    one to cut because it is small?
    *Its size says nothing. Multiply the inner weight by 1 000 and divide the outer by
@@ -896,14 +1000,19 @@ page. The Lean files are checked by `cd book && lake build`.
 
 - Deleting a weight costs `0.5 × strength × weight²`. A ticket is free exactly when every
   deleted weight is zero or has no strength (**proved**).
-- The smallest weights are the cheapest only when the strengths are equal. The cheapest
-  set is the one with the lowest `strength × weight²` (**proved**).
+- The smallest weights are the cheapest when the strengths are equal, and need not be when
+  they differ (**proved**). With orthogonal features, the set of the lowest
+  `strength × weight²` is the cheapest of its size (**proved**,
+  `the_cheapest_weights_make_the_cheapest_ticket_of_their_size`).
 - With orthogonal features retraining wins nothing back. Two weights that share a job
   look costly alone and are nearly free once the other is retrained (**proved**).
 - A ticket trained alone takes the path it took inside the whole model, and in a model
-  that is linear in its weights its start does not matter (**proved**).
-- Pruning adds no strength, so a pruned model is slower along every direction and its fit
-  is farther by the root of the ratio of the strengths (**proved**).
+  that is linear in its weights the difference between two starts shrinks by
+  `1 − learning_rate × strength` each step (**proved**), so for
+  `0 < learning_rate × strength < 2` the start does not matter (**argued**).
+- Pruning adds no strength, so along a direction both parts stretch, a pruned model is no
+  faster (learning rate at most one over the whole strength), and with tight features its
+  fit is farther by the root of the ratio of the strengths (**proved**).
 - With two layers, deleting a weight can take the feature of another, and the size of a
   weight changes under a rescaling that changes no output (**proved**).
 - One run on MNIST, **measured**: a ticket matched the dense network down to 3.5% of the hidden weights, the same mask from new random weights was 0.8 points worse there and a random mask 2.7 points worse; with fixed random features the start made no difference and pruning cost accuracy from the start; a rescaling that changes no output made cutting by size cost 24 points more. A prediction that the cost order beats the size order at 50% deleted **failed**.

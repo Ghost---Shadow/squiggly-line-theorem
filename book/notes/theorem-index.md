@@ -3,7 +3,7 @@
 This page is written by `python scripts/find_theorem.py index --write`. Do not edit it by
 hand. `python scripts/find_theorem.py index --check` fails when it is out of date.
 
-It lists 1327 theorems and 372 definitions of the Lean library.
+It lists 1334 theorems and 372 definitions of the Lean library.
 
 ## How to look something up
 
@@ -555,6 +555,8 @@ write the name.
 - `early_stopping_leaves_at_most_what_weight_decay_leaves`: Early stopping cuts at least as hard as weight decay. (ch 10, 11, 21, 62)
 - `early_stopping_and_its_matching_weight_decay_differ_by_at_most_a_half`: Early stopping and its matching weight decay differ by at most a half. (ch 21)
 - `matching_penalty_gives_the_same_share`: The matching penalty. (ch 21)
+- `early_stopping_learns_at_most_twice_what_its_matching_weight_decay_learns`: Early stopping learns at most twice what its matching weight decay learns, in every direction. (ch 21)
+- `weight_decay_caps_the_travel_one_pattern_can_cause`: Weight decay caps the travel one pattern can cause, whatever the strength of the pattern, and the ...
 - `weight_decay_leaves_a_share_of_the_residual`: What weight decay leaves. (ch 21)
 - `weight_decay_fit_is_a_resting_point`: The resting point. (ch 21)
 - `decay_step_rests_at_the_weight_decay_fit`: Gradient descent with weight decay rests there. (ch 21)
@@ -873,6 +875,7 @@ write the name.
 - `LotteryTicket.deleting_the_inner_weight_leaves_the_outer_weight_no_feature`: Deleting the inner weight leaves the outer weight no feature.
 - `LotteryTicket.rescaling_a_unit_changes_no_output`: Rescaling a unit changes no output.
 - `LotteryTicket.rescaling_a_unit_makes_its_inner_weight_as_small_as_you_like`: Rescaling a unit makes its inner weight as small as you like.
+- `LotteryTicket.the_cheapest_weights_make_the_cheapest_ticket_of_their_size`: The cheapest weights make the cheapest ticket of their size, for orthogonal features.
 
 ### connection-to-generalisation-and-robustness/pruning-and-forgetting
 
@@ -883,6 +886,7 @@ write the name.
 - `separate_features_forget_nothing`: Separate features, nothing forgotten. (ch 46)
 - `forgetting_is_at_most_predict_size_times_distance`: Moving the weights changes the old errors by at most `‖predict‖` times the distance moved. (ch 46)
 - `forgetting_is_at_most_predict_size_times_travel`: A ceiling on forgetting. (ch 46)
+- `steps_projected_off_the_old_features_forget_nothing`: Steps projected off the old features forget nothing, for any steps and any number of them. (ch 46)
 
 #### [ForgettingRemedies.lean](../../book/connection-to-generalisation-and-robustness/pruning-and-forgetting/ForgettingRemedies.lean): Catastrophic forgetting: the three remedies, and what more parameters do.
 
@@ -1997,6 +2001,7 @@ write the name.
 - `a_skip_keeps_the_size_of_the_signal_within_the_slope_of_the_branch`: A skip keeps the size of the signal within the slope of the branch.
 - `without_a_skip_the_gap_is_at_most_the_slope_to_the_depth`: Without a skip the gap between two inputs dies with depth.
 - `with_a_skip_the_gap_is_at_least_the_kept_share_to_the_depth`: With a skip the gap after any depth is at least a fixed share to the depth.
+- `a_stack_of_different_residual_layers_keeps_the_kept_share_to_the_depth`: A stack of different residual layers keeps a fixed share of every gap.
 
 ### fundamentals-strong-directions-first/spectral-bias
 
@@ -2015,6 +2020,7 @@ write the name.
 - `a_step_with_momentum_multiplies_the_energy_by_the_momentum`: A step with momentum multiplies the energy by the momentum.
 - `average_of_steps_is_a_step_on_the_average`: An average of steps is a step on the average. (ch 20)
 - `step_on_a_random_example_is_the_full_step_on_average`: A step on a random example is the full step on average. (ch 20)
+- `no_learning_rate_shrinks_the_weakest_and_the_strongest_direction_faster_than_the_gap_over_the_sum`: No learning rate shrinks both the weakest and the strongest direction faster than the gap over the ...
 
 #### [StoppingTime.lean](../../book/fundamentals-strong-directions-first/spectral-bias/StoppingTime.lean): Spectral bias: when to stop, how long a weak direction takes, and a test
 
@@ -2221,6 +2227,7 @@ write the name.
 - `nearest_distance_is_at_most_vertical_distance`: The line is never further away than the vertical error. (ch 4, 5)
 - `cauchy_schwarz_in_the_plane`: Cauchy–Schwarz in the plane, in the form that the lower bound needs. (ch 5)
 - `vertical_error_is_at_most_stretch_times_nearest_distance`: The vertical error is at most `√(1 + slope_limit²)` times the distance to the line. (ch 1, 2, 5)
+- `for_a_straight_line_the_nearest_distance_is_the_vertical_error_over_the_stretch`: For a straight line the nearest distance is the vertical error over `√(1 + slope²)`. (ch 5)
 
 ### the-squiggly-line-theorem/the-blind-loss
 
@@ -2284,7 +2291,7 @@ write the name.
 
 - `footpoint_is_on_the_line`: The point of the line directly above or below a data point.
 - `data_point_is_on_the_line_exactly_when_label_is_output`: A data point is on the line exactly when its label is the model's output.
-- `distance_between_data_points_is_by_pythagoras`: Pythagoras, for two data points in the ambient space.
+- `distance_between_data_points_is_by_pythagoras`: Pythagoras, for two data points in the ambient space. (ch 5)
 
 ### why-networks-obey-it/a-tent-stack-on-a-clock
 

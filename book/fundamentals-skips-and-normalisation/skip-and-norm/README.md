@@ -89,7 +89,7 @@ is proved.
 |---|---|---|
 | Never shorter than before | a **plate** (projection on a line) with a bypass, axis of length one (`plate_with_bypass_never_dims`) | any other branch. The branch `-input` gives output zero; the branch `relu(-input)` sends every all-negative input to zero (**measured**, controls; the arithmetic is one line) |
 | Length between `1 - slope_limit` and `1 + slope_limit` times the input's | any branch with that slope limit that **sends zero to zero** (`a_skip_keeps_the_size_of_the_signal_within_the_slope_of_the_branch`) | a branch with `branch(0)` not zero; a slope limit of one or more gives no lower bound |
-| The gap after `depth` layers stays at least `(1 - slope_limit) ^ depth` | the same residual layer repeated, slope limit at most one (`with_a_skip_the_gap_is_at_least_the_kept_share_to_the_depth`) | a steeper branch; at slope limit one the bound is zero |
+| The gap after `depth` layers stays at least `(1 - slope_limit) ^ depth` | residual layers, the same or different, each with slope limit at most one (`with_a_skip_the_gap_is_at_least_the_kept_share_to_the_depth`, `a_stack_of_different_residual_layers_keeps_the_kept_share_to_the_depth`) | a steeper branch; at slope limit one the bound is zero |
 | Crossed light passes unchanged | a plate with a bypass (`crossed_plate_with_bypass_does_nothing`) | other branches |
 | No two inputs are merged | **any** branch with slope limit below one (`residual_layer_merges_no_two_inputs`) | slope limit one or more |
 | Full length after normalising | **any** non-zero signal (`amplifier_gives_full_strength`); under RMSNorm, any post-norm branch whose sum with the stream is not zero (`post_norm_resets_the_size`) | a signal that is exactly zero, and a divisor with a constant added |
@@ -564,11 +564,50 @@ cover the blue ones. Controls: a plain stack of slope 1.5 reaches `1.5e5`, and
 a skip with branch slope 0.9 falls to `1.0e-30`, both on the wrong side of
 `0.5 ^ depth`.*
 
+#### Layers that differ
+
+**Rests on 1 theorem of the repository:** `skip_keeps_points_apart`.
+
+**In plain words.** The layers need not be copies. With `layer_count` residual
+layers whose branches all have slope limit at most `slope_limit`, at most one,
+the gap between two outputs is at least `(1 - slope_limit) ^ layer_count` of
+the gap between the inputs (**proved**). The matching ceiling,
+`(1 + slope_limit) ^ layer_count`, is
+`residual_stack_slope_is_at_most_compound_growth` of Section 5.
+
+```lean
+theorem a_stack_of_different_residual_layers_keeps_the_kept_share_to_the_depth
+    {branches : ℕ → Space → Space}
+    (slopes_are_bounded :
+      ∀ layer_index, LipschitzWith slope_limit (branches layer_index))
+    (the_slope_is_at_most_one : slope_limit ≤ 1)
+    (layer_count : ℕ)
+    (input other_input : Space) :
+    (1 - (slope_limit : ℝ)) ^ layer_count * dist input other_input
+      ≤ dist (RUN_RESIDUAL_LAYERS branches layer_count input)
+          (RUN_RESIDUAL_LAYERS branches layer_count other_input) := by
+```
+
+*Read aloud:* a stack of different gentle residual layers shrinks a gap at most
+at the rate of the kept share.
+
+**Why it is true.** Each layer keeps at least `1 - slope_limit` of the gap it is
+given, and the shares multiply.
+
+![Output gap over input gap against the number of layers, log axis. A shaded band, the gap ratios of ten stacks of 30 different random branches of slope 0.5, stays between the dashed lines 0.5 to the depth and 1.5 to the depth. One control, slope 3 in every layer, runs above the upper line. The other, one layer of slope 1 at layer 15, follows the lower line up to layer 14 and then drops to zero.](gap-against-depth-different-layers.png)
+
+*Measured, 4 dimensions, 10 stacks of 30 layers, 4000 pairs each, seed 2: at 30
+layers the gap ratios run from 0.016 to 90, between `0.5 ^ 30 = 9.3e-10` and
+`1.5 ^ 30 = 1.9e5`. At every depth the smallest ratio was at least 1.07 times
+the floor and the largest at most 0.99 times the ceiling. Controls: slope 3 in
+every layer reaches `1.1e9` at 30 layers, above the ceiling; one layer of slope
+1 among layers of slope 0.5 brings the gap to zero, below the floor.*
+
 The two rates are both `0.5 ^ depth` at slope 0.5, one a ceiling and one a
 floor. A floor that shrinks with depth is not a promise that a deep signal
 stays large (**argued**: it only says it is not zero).
 
-> **Key takeaway.** Without a skip `slope_limit ^ depth` is the most a gap can keep; with it, `(1 - slope_limit) ^ depth` is the least.
+> **Key takeaway.** Without a skip `slope_limit ^ depth` is the most a gap can keep; with it, `(1 - slope_limit) ^ depth` is the least, even when the layers differ.
 
 ## 11. Theorem 7: the memory cell is a skip through time
 
@@ -823,9 +862,9 @@ bought in the branch, where the slope is above one.
 - **ReLU branches.** A plate keeps the shadow on a line. A ReLU layer keeps the
   nearest point in a quadrant. Sections 6 to 9 are for plates; Sections 5, 10
   and 12 take any branch that meets their hypotheses.
-- **Different layers at different depths.** The two depth bounds of Section 10
-  are proved for one layer repeated, not for a stack of different layers
-  (**argued**, the same induction).
+- **Plain stacks of different layers.** With a skip, the depth bounds are proved
+  for layers that differ. Without one, the ceiling `slope_limit ^ depth` is
+  proved for one layer repeated only (**argued** for layers that differ).
 - **Real optics.** Joining two beams and amplifying light both have costs that
   the picture leaves out. It is a picture of the arithmetic, not a design
   (**open**).
@@ -843,8 +882,9 @@ bought in the branch, where the slope is above one.
 python -m jupyter nbconvert --to notebook --execute --inplace book/fundamentals-skips-and-normalisation/skip-and-norm/skip_and_norm.ipynb
 ```
 
-The notebook runs 69 checks, all passed: 48 that could fail, 16 controls that
-could fail and 5 by construction. The sections for the two theorem groups added after the first run have
+The notebook runs 73 checks, all passed: 50 that could fail, 18 controls that
+could fail and 5 by construction. The section on layers that differ has its
+predictions in [`PREDICTIONS-skip-and-norm-followup-2.md`](PREDICTIONS-skip-and-norm-followup-2.md). The sections for the two theorem groups added after the first run have
 their own predictions in [`PREDICTIONS-skip-and-norm-followup.md`](PREDICTIONS-skip-and-norm-followup.md). It saves [`skip_and_norm_results.json`](skip_and_norm_results.json).
 It takes about nine minutes with a free graphics card, much longer with a shared
 one, almost all of it training.
@@ -874,7 +914,7 @@ output is zero.
 - **Theorem 4.** A plate with a bypass never shortens the signal.
 - **Theorem 5.** It doubles the part along the axis, so it turns part of the way and never arrives.
 - **Theorem 6.** A branch with slope limit below one merges nothing and, with one input, never turns.
-  If it also sends zero to zero, the length changes by at most that share, and `depth` copies keep at least `(1 - slope_limit) ^ depth` of a gap, while a plain stack keeps at most `slope_limit ^ depth`.
+  If it also sends zero to zero, the length changes by at most that share, and `depth` copies keep at least `(1 - slope_limit) ^ depth` of a gap (residual layers that differ do too), while a plain stack of copies keeps at most `slope_limit ^ depth`.
 - **Theorem 7.** A memory cell's gap is multiplied by each forget gate.
 - **Theorem 8.** RMSNorm restores the size for any branch.
 - **Theorem 9.** Among bare plates, even turns lose least.

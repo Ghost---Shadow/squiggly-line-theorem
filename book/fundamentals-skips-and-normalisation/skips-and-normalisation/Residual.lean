@@ -401,4 +401,41 @@ theorem with_a_skip_the_gap_is_at_least_the_kept_share_to_the_depth
           mul_le_mul_of_nonneg_left so_far the_kept_share_is_not_negative
       _ ≤ _ := one_more
 
+/-- **A stack of different residual layers keeps a fixed share of every gap.**
+The layers need not be the same: if every branch has slope at most
+`slope_limit ≤ 1`, then after `layer_count` layers two outputs are at least
+`(1 - slope_limit) ^ layer_count` of the distance between their inputs. In
+plain English: each layer keeps at least `1 - slope_limit` of the gap it is
+given (`skip_keeps_points_apart`), and the shares multiply. -/
+theorem a_stack_of_different_residual_layers_keeps_the_kept_share_to_the_depth
+    {branches : ℕ → Space → Space}
+    (slopes_are_bounded :
+      ∀ layer_index, LipschitzWith slope_limit (branches layer_index))
+    (the_slope_is_at_most_one : slope_limit ≤ 1)
+    (layer_count : ℕ)
+    (input other_input : Space) :
+    (1 - (slope_limit : ℝ)) ^ layer_count * dist input other_input
+      ≤ dist (RUN_RESIDUAL_LAYERS branches layer_count input)
+          (RUN_RESIDUAL_LAYERS branches layer_count other_input) := by
+  have the_kept_share_is_not_negative : (0 : ℝ) ≤ 1 - slope_limit := by
+    have : (slope_limit : ℝ) ≤ 1 := by exact_mod_cast the_slope_is_at_most_one
+    linarith
+  induction layer_count with
+  | zero => simp [RUN_RESIDUAL_LAYERS]
+  | succ layer_count so_far =>
+    have one_more := skip_keeps_points_apart (slopes_are_bounded layer_count)
+      (RUN_RESIDUAL_LAYERS branches layer_count input)
+      (RUN_RESIDUAL_LAYERS branches layer_count other_input)
+    simp only [RUN_RESIDUAL_LAYERS, Function.comp_apply]
+    rw [pow_succ]
+    calc (1 - (slope_limit : ℝ)) ^ layer_count * (1 - slope_limit) * dist input other_input
+        = (1 - slope_limit)
+            * ((1 - (slope_limit : ℝ)) ^ layer_count * dist input other_input) := by
+          ring
+      _ ≤ (1 - slope_limit)
+            * dist (RUN_RESIDUAL_LAYERS branches layer_count input)
+                (RUN_RESIDUAL_LAYERS branches layer_count other_input) :=
+          mul_le_mul_of_nonneg_left so_far the_kept_share_is_not_negative
+      _ ≤ _ := one_more
+
 end SquigglyLine
