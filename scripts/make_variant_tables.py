@@ -11,7 +11,9 @@ that holds the table. The check also fails when a page is missing or a status is
 Every column header links to the page, and the anchor, that explains it (`FEATURE_COLUMNS`, `CLAIM_COLUMNS`). The data
 file is the source of truth and is kept by hand: nothing is read from the Markdown pages, and the site build's link
 check catches an anchor that no longer exists. The check here only fails when a file is gone. A status says what the page does, and it is the author's reading of the page: change the data file in the same
-commit as the page. `n/a` means the question cannot be asked of the model of the page, or is asked of its trained form in another row; `-` means the page does not state it ("not stated"). Every cell links to where it is written: the page of its row, at the heading of the third column, or at `status@anchor` when
+commit as the page. `proved` means proved to hold and is drawn with a check; `proved-false` means proved not to hold and is drawn with a
+cross. A cell may hold two statuses joined by `+` (`proved+proved-false`, `proved+refuted`) when the claim holds for one variant of the model of the page and fails for
+another: both marks are then drawn, so neither half is forgotten. `n/a` means the question cannot be asked of the model of the page, or is asked of its trained form in another row; `-` means the page does not state it ("not stated"). Every cell links to where it is written: the page of its row, at the heading of the third column, or at `status@anchor` when
 the cell is written elsewhere on the page. Every row is in both tables, in the same order (the fewest yes first). Standard library only.
 """
 import os
@@ -23,9 +25,11 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 
 DATA = ROOT / "scripts" / "variants.tsv"
 TARGETS = [ROOT / "book/the-squiggly-line-theorem/the-sine/README.md", ROOT / "README.md"]
-STATUSES = {"proved", "measured", "argued", "open", "refuted", "n/a", "-"}
+STATUSES = {"proved", "proved-false", "measured", "argued", "open", "refuted", "n/a", "-"}
+# What a cell may join with `+`: the claim holds for one variant of the model of the page and fails for another.
+JOINABLE = {"proved", "proved-false", "measured", "argued", "refuted"}
 # A colour for each cell, as a square, because a table in Markdown has no background colour.
-COLOURS = {"yes": "🟩", "no": "🟥", "proved": "🟩", "measured": "🟨", "argued": "🟧", "open": "🟦", "refuted": "🟥", "n/a": "⬜", "-": "⬜"}
+COLOURS = {"yes": "🟩", "no": "🟥", "proved": "✅", "proved-false": "❌", "measured": "🟨", "argued": "🟧", "open": "🟦", "refuted": "🟥", "n/a": "⬜", "-": "⬜"}
 FEATURE_VALUES = {"yes", "no"}
 SINE = "the-squiggly-line-theorem/the-sine/README.md"
 LEARNS = "the-squiggly-line-theorem/a-model-that-learns/README.md"
@@ -92,7 +96,8 @@ def read_rows():
         if not (ROOT / "book" / page).exists():
             problems.append(f"variants.tsv:{number}: no page {page}")
         problems += [f"variants.tsv:{number}: feature '{c}' is not one of {sorted(FEATURE_VALUES)}" for c, _ in features if c not in FEATURE_VALUES]
-        problems += [f"variants.tsv:{number}: status '{c}' is not one of {sorted(STATUSES)}" for c, _ in claims if c not in STATUSES]
+        problems += [f"variants.tsv:{number}: status '{c}' is not one of {sorted(STATUSES)}, or two of {sorted(JOINABLE)} joined by +"
+                     for c, _ in claims if not is_status(c)]
         # Every cell must point at a heading of the page of its row.
         slugs = get_slugs(ROOT / "book" / page)
         for column, (status, anchor) in zip(FEATURE_COLUMNS + CLAIM_COLUMNS, features + claims):
@@ -104,6 +109,18 @@ def read_rows():
     # From the fewest yes to the most. The order of the file breaks ties.
     rows.sort(key=lambda row: sum(cell == "yes" for cell, _ in row[3]))
     return rows, problems
+
+
+def is_status(cell):
+    """One status, or two different ones joined by `+` that can stand together."""
+    parts = cell.split("+")
+    return cell in STATUSES or (len(parts) == 2 and parts[0] != parts[1] and all(part in JOINABLE for part in parts))
+
+
+def get_status_text(cell):
+    """The text of a claims cell: a mark and a word for each status, as `✅ proved, ❌ proved false`."""
+    words = {"-": "not stated", "proved-false": "proved false"}
+    return ", ".join(f"{COLOURS[part]} {words.get(part, part)}" for part in (cell.split("+") if cell not in STATUSES else [cell]))
 
 
 def get_table(kind, rows, target):
@@ -124,7 +141,7 @@ def get_table(kind, rows, target):
     else:
         lines = ["| Page | " + " | ".join(head(c) for c in CLAIM_COLUMNS) + " |", "|---|" + "---|" * len(CLAIM_COLUMNS)]
         lines += [f"| {link(page, title)} | " + " | ".join(
-                      cell(page, f"{COLOURS[c]} {c if c != '-' else 'not stated'}", anchor or section) for c, anchor in claims) + " |"
+                      cell(page, get_status_text(c), anchor or section) for c, anchor in claims) + " |"
                   for page, title, section, _, claims in rows]
     return "\n".join(lines)
 

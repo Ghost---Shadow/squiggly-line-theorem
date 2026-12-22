@@ -44,7 +44,9 @@ dated proposals) keep their numbers.
 
 The two tables of the variants (what each model has, what each page shows about the four claims) are made by
 `python scripts/make_variant_tables.py --write` from `scripts/variants.tsv`, into the sine page and `README.md`;
-`--check` runs in CI. A new variant is a new row there, in the same commit as its page. Every row and column header
+`--check` runs in CI. A new variant is a new row there, in the same commit as its page. A claim proved to hold is `proved` (a check in the table), a claim
+proved not to hold is `proved-false` (a cross), and a claim that holds for one variant of the model of a page and fails for another is both, joined by `+`
+(`proved+proved-false`, `proved+refuted`), so that neither half is forgotten. Every row and column header
 links to a page.
 
 ## Previous and next page
