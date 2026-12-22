@@ -61,7 +61,7 @@ the difference of the two labels. No larger network does better, and Section 4 p
 | The book's word | Standard name | What it is |
 |---|---|---|
 | contradicting labels | conflicting or inconsistent labels, label noise at a repeated input | two or more data points with the same input and different labels |
-| mean label | conditional mean, the regression function `E[y | x]` on the sample | the average of the labels that the data set gives at one input |
+| mean label | conditional mean (the expected `y` given `x`), the regression function, on the sample | the average of the labels that the data set gives at one input |
 | spread inside the inputs | within-group sum of squares; irreducible error, aleatoric noise | how far each label is from the mean label of its own input, squared and added up |
 | floor | the least value of the training loss, the Bayes error of the sample | what is left of the loss when the model has done all it can |
 | share | empirical conditional probability | the fraction of the labels at one input that say yes |
