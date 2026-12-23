@@ -12,6 +12,12 @@
   - **Model:** the slope a convolution can add is bounded by a few numbers that do not grow
     with the length of the signal, and a pattern is made from a window of the input. Each
     stride doubles the slope, and so the frequency, that later layers see (**proved**).
+    For a signal on real positions, `k` strides are a squeeze by `2^k`: the signal passes
+    within `reach / 2^k` of every data point and a warp of that size fits any target
+    (**proved**). On sampled positions no theorem here covers it, and the samples left
+    after a stride are twice as far apart: **measured** with 1024 samples to a period, the
+    bound held up to 3 strides and broke from 4 on, with 64 samples to a period left (one
+    signal, one seed). So the nearness a stride buys ends well before the samples run out.
   - **Verdict:** sharpens.
   - **Read:** [33. Convolution](../../fundamentals-convolution/convolution/README.md), [convolution, stride and upsampling](../../fundamentals-convolution/convolution-stride-and-upsampling/README.md)
 - [ ] **A10. Do not ask an average to count.**

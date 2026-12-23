@@ -86,14 +86,80 @@ A radial basis network is a sum of bell-shaped bumps, one centred at each
 of some chosen places, all of one width.
 
 A bump of width `width` is the unit bump squeezed sideways by
-`1 / width` (`bump_is_the_unit_bump_squeezed`). So the chapter [The theorem for any function](../../the-squiggly-line-theorem/any-function/README.md) applies with `1 / width`
-as the squeeze factor. Narrow bumps are steep, with slope up to
-`1 / width`, and reach every label: once the bumps hardly overlap, they
-fit any labels exactly (`bumps_fit_when_narrower_than_the_gap`). Wide bumps of modest height
-are gentle and cannot follow labels that change quickly. They can still
+`1 / width` (`bump_is_the_unit_bump_squeezed`). So from its centre a narrower bump reaches each label
+sooner. It does **not** make one bump an instance of [the theorem for any function](../../the-squiggly-line-theorem/any-function/README.md): that theorem
+asks for every label within a fixed distance of **every** input, and one bump fails this ([Is one bump an instance?](#is-one-bump-an-instance-of-the-theorem-for-any-function)).
+Narrow bumps are steep, with slope up to `1 / width`. Once the bumps hardly overlap, a network with a bump
+at each data point fits any labels exactly (`bumps_fit_when_narrower_than_the_gap`). Wide bumps of modest
+height are gentle and cannot follow labels that change quickly. They can still
 fit them, but only with very large heights (**measured**, below).
 
 ![Bump networks fitting the same labels at three widths, and the slope limit they need](bump-width.png)
+
+## Is one bump an instance of the theorem for any function?
+
+Half of the way. One half is proved and the other is proved false.
+
+```lean
+/-- **One bump does not reach every label from far away.** The bump is 1 only
+at its centre. So for any reach, an input further than the reach from the
+centre has no input within the reach where the bump is 1: one bump does not
+meet the covering condition of the theorem for any function on the whole
+line. -/
+theorem one_bump_does_not_cover_the_whole_line
+    {width : ℝ}
+    (width_ne_zero : width ≠ 0)
+    (reach : ℝ)
+    {label_range : Set ℝ}
+    (one_is_a_label : (1 : ℝ) ∈ label_range) :
+    ¬ COVERS_WITHIN (GET_BUMP width) reach label_range := by
+```
+
+*Read aloud:* for any reach, one bump of a width that is not zero does **not** reach every label of a range
+that holds 1 within that distance of every input.
+
+**Why it is true.** The bump is 1 only at its centre. Take an input further from the centre than the reach:
+no input within the reach of it is the centre, so none has the value 1.
+
+```lean
+/-- **From its centre, a narrower bump reaches each label sooner.** If the unit
+bump takes the value `label` within `reach` of its centre, the bump of width
+`width` takes it within `width * reach` of its centre. -/
+theorem a_bump_reaches_each_label_from_its_centre_within_width_times_the_unit_reach
+    {width reach label : ℝ}
+    (width_pos : 0 < width)
+    (unit_bump_reaches :
+      ∃ unit_offset, |unit_offset| ≤ reach ∧ GET_BUMP 1 unit_offset = label) :
+    let squeezed_reach := width * reach  -- the squeeze is `1 / width`
+    ∃ offset, |offset| ≤ squeezed_reach ∧ GET_BUMP width offset = label := by
+```
+
+*Read aloud:* if the bump of width 1 takes the value `label` within `reach` of its centre, the bump of width
+`width` takes it within `width * reach` of its centre.
+
+**Why it is true.** Multiply the offset found for the unit bump by `width`.
+
+**Rests on** the definition of the bump (`GET_BUMP`) and, for the second statement of the failure, on
+`COVERS_WITHIN`, the first of the three conditions of [the theorem for any function](../../the-squiggly-line-theorem/any-function/README.md).
+
+**What to do about it.** Put a bump on or near every data point, which is what the fit theorem
+(`bumps_fit_when_narrower_than_the_gap`) assumes. A bump far from the data gives nothing, however narrow.
+
+**Key takeaway:** narrowness brings a bump closer only to the data near its centre.
+
+![Two panels against the width of the bumps, both on log scales. Left: for a data point at the centre the nearest distance falls in proportion to the width, along the line 1.18 width, while for data points 0.5 and 2 from the centre with label 1 it rises towards 0.5 and 1 as the bump narrows, and the vertical error rises to 1. Right: with a row of bumps 3 widths apart the largest distance stays under 1.5 width and falls with it, while with one bump it stays near 1.](bump-near-and-far.png)
+
+**Measured** (a section of [`the_lift.ipynb`](the_lift.ipynb), no random numbers; predictions in
+[`PREDICTIONS-the-lift-instances.md`](PREDICTIONS-the-lift-instances.md), all held):
+
+- The offset where the bump of width `width` takes a label was `width` times that of the unit bump.
+- A data point at the centre with label 0.5: the nearest distance was 1.177 times the width at small widths
+  (0.0059 at width 0.005).
+- A data point with label 1 at 0.5 from the centre: the distance **rose** to 0.499 as the bump narrowed, and
+  at 2 from the centre it was 1.000. The vertical error rose to 1 in both. The limit is the smaller of the
+  distance to the centre and 1.
+- With bumps of height 1 spaced 3 widths apart, the largest distance from label 1 over places 0 to 2 was at
+  most 1.5 widths (0.0063 at width 0.005). Control: one bump alone stayed near 1.
 
 ## The wave and the bump are one thing
 
@@ -142,10 +208,10 @@ does it show double descent, and what does each habit of training do to it. The 
 
 | Claim | Status | Why |
 |---|---|---|
-| Squeezed | argued | The slope side is proved: the slope is at most the size of the weights times the stretch of the lift (`lifted_model_slope_is_at_most_tilt_times_stretch`), and the Fourier lift stretches by at most `frequency` (`fourier_lift_stretches_at_most_by_its_frequency`). **Measured**: in 2000 random models the largest ratio of the slope to that bound was 1.000. For the reach the page gives a reason and no theorem: a bump of width `width` is the unit bump squeezed by `1 / width` (`bump_is_the_unit_bump_squeezed`), so the chapter [The theorem for any function](../../the-squiggly-line-theorem/any-function/README.md) applies with `1 / width` as the squeeze factor. The conditions of that theorem are not checked on this page. |
-| Vanishes | argued | The same reason: narrow bumps reach every label. What is proved is a fit, not an average: once the bumps hardly overlap, they fit any labels exactly (`bumps_fit_when_narrower_than_the_gap`). **Measured**: with 10 inputs 0.5 apart, bumps of widths 0.02, 0.05 and 0.1 fit random labels to `1e-17`. |
+| Squeezed | proved+proved-false | **Proved:** the slope is at most the size of the weights times the stretch of the lift (`lifted_model_slope_is_at_most_tilt_times_stretch`), the Fourier lift stretches by at most `frequency` (`fourier_lift_stretches_at_most_by_its_frequency`), and from its centre a bump of width `width` reaches each label at `width` times the unit reach, so the reach from the centre is divided by the squeeze `1 / width` (`a_bump_reaches_each_label_from_its_centre_within_width_times_the_unit_reach`). **Proved false:** that one bump reaches every label from every input within a fixed reach (`one_bump_does_not_cover_the_whole_line`). **Measured**: in 2000 random models the largest ratio of the slope to its bound was 1.000. See [Is one bump an instance?](#is-one-bump-an-instance-of-the-theorem-for-any-function). |
+| Vanishes | argued | Narrow bumps at the data reach every label. What is proved is a fit, not an average: once the bumps hardly overlap, they fit any labels exactly (`bumps_fit_when_narrower_than_the_gap`). **Measured**: with 10 inputs 0.5 apart, bumps of widths 0.02, 0.05 and 0.1 fit random labels to `1e-17`. The covering condition is proved false for one bump (`one_bump_does_not_cover_the_whole_line`), so the general theorem does not give this claim. |
 | Flat | open | The page says nothing about the loss at the start. With one frequency the Fourier lift is the sine of the chapter [The theorem for sines](../../the-squiggly-line-theorem/the-sine/README.md), where the claim is proved. For several frequencies and for bumps it is not asked here. |
-| Warp | open | No warp of the input is stated for a lifted model. With one frequency the model is the sine, and the warp of the chapter [The theorem for sines](../../the-squiggly-line-theorem/the-sine/README.md) is the one that applies. |
+| Warp | open | No warp of the input is stated for a lifted model. With one frequency the model is the sine, and the warp of the chapter [The theorem for sines](../../the-squiggly-line-theorem/the-sine/README.md) is the one that applies. The covering condition is proved false for one bump, so the general theorem gives no warp for it; what is proved for bumps is the exact fit (`bumps_fit_when_narrower_than_the_gap`). |
 | Learns faster | open | The weights are trained here only to check the kernel trick: 300 gradient steps on 8 data points and 40 weights, with a match to `2e-14`. No run compares the speed of training across frequencies or widths ([A model that learns](../../the-squiggly-line-theorem/a-model-that-learns/README.md) is the place). |
 | Double descent | open | No test error is computed here ([Double descent](../../connection-to-double-descent/double-descent/README.md) is the place). |
 | Robustness | argued | The price of nearness of the chapter [Slope](../../the-squiggly-line-theorem/slope/README.md) is paid in two ways: big weights, or a lift that stretches. Narrow bumps are steep, with slope up to `1 / width`. **Measured**: the steepest slope of one bump is `0.6065 / width`, and wide bumps fit the same labels only with total height 81.7 at width 0.5 and `4.7e5` at width 1.0, against 6.6 for the narrow ones. That a steeper model is less robust to a small change of the input is the argument of [the dimpled manifold](../../connection-to-generalisation-and-robustness/dimpled-manifold/README.md), not a theorem of this page. |
@@ -193,6 +259,9 @@ claims on a Fourier lift whose cosine and sine coefficients are the weights
   −0.50 (−0.52 and −0.51 for variances 0.5 and 9). Uniform frequencies of the
   same variance missed it by 0.12.
 
+The last section of the notebook, on one bump near and far from its centre, has its own predictions
+and is reported in [Is one bump an instance?](#is-one-bump-an-instance-of-the-theorem-for-any-function).
+
 One claim needed correcting. An earlier wording of this chapter said wide
 bumps cannot fit the labels. In exact arithmetic they can, because the bump
 matrix stays invertible. What the experiment shows is the price: the heights, and so the
@@ -210,6 +279,9 @@ jupyter nbconvert --to notebook --execute --inplace book/connection-to-the-shape
 A lift that is **learned**. In a deep network the earlier layers are the
 lift, and training changes them. Everything here holds for the lift as
 it stands at one moment.
+
+The average distance and the warp for bump networks. One bump does not meet the covering condition, and no
+theorem here says that a row of bumps does; the row in the figure above is **measured** only.
 
 ## Check yourself
 

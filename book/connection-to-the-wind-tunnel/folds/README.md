@@ -108,6 +108,12 @@ theorem tent_layers_are_the_tent_wave_at_a_scaled_input
 So depth is a squeeze: one more layer doubles the squeeze factor of the chapter
 [The theorem for any function](../../the-squiggly-line-theorem/any-function/README.md).
 
+![Four panels, L = 1, 2, 3 and 4 tent layers, on inputs from -0.5 to 1.5, with the unit interval shaded. In each panel the stack of L tent layers lies exactly on the tent wave read at 2 to the L minus 1 times the input inside the unit interval, and leaves it outside: the stack stays flat at 0 or falls below it while the wave keeps oscillating.](tent-wave-stack.png)
+
+**Measured** by the section "The tent wave" of [`folds.ipynb`](folds.ipynb): for 1 to 12 layers the largest gap on
+[0, 1] between the stack and the wave at `2^(L-1)` times the input is exactly 0. With the scale `2^L` it is 1, and
+outside [0, 1] it is 2 for one layer and 1 for more.
+
 Give the wave a random shift, as the sine of the chapter [The theorem for sines](../../the-squiggly-line-theorem/the-sine/README.md)
 has a random phase. This random tent wave meets the three conditions of the theorem for any function: every draw
 passes every label from 0 to 1 within half a period, every draw has slope at most 2, and the output has the same
@@ -120,6 +126,14 @@ Claim 3 is an average over the shift, so it is a statement about the random tent
 For claim 4 there is also a direct statement about the network, with no wave: every input of the unit interval can be
 moved by at most `1 / 2 ^ layer_count`, staying in the interval, to where the network gives the target's value
 (`tent_layers_fit_any_target_after_a_small_warp`).
+
+![Largest smallest warp against the number of tent layers L from 1 to 12, on a log scale, for four targets: constant 1, a sine, a ramp and a bump. From L = 2 on all four lie on the bound 1 over 2 to the L; at L = 1 the sine and the bump are below it. A dotted control line at half the bound is below every point except the bump at L = 1.](tent-wave-warp.png)
+
+**Measured** by the section "The tent wave" of [`folds.ipynb`](folds.ipynb), at 2001 inputs and `L` = 1 to 12: the
+network hits the target at the warped input (largest error `2.3e-13`), and the largest warp needed is never above
+`1 / 2^L`. It equals the bound at every `L` from 2 on for all four targets, so a smaller budget would not do. At
+`L` = 1 the sine needs 0.605 of the bound and the bump 0.445. The prediction that the sine, ramp and bump always need
+more than half the bound **failed**, on that one case (the bump at `L` = 1).
 
 ## Depth is the logarithm of frequency
 
@@ -202,6 +216,12 @@ numbers below are **measured**. An experiment is evidence, not a proof.
   from 3.0 at depth 1 to 27 at depth 16.
 
 ![Arc length of random networks against width and depth](random-arc-length.png)
+
+The section "The tent wave" checks the 13 theorems of [`TentWave.lean`](TentWave.lean), one by one, against
+predictions written before the run ([`PREDICTIONS-tent-wave.md`](PREDICTIONS-tent-wave.md)). **Measured** (seed 8):
+13 of 13 checks passed and all 13 controls failed as they should. Among them: the steepest slope of the wave is 2,
+the shifted wave needs a reach of 1/2 and no less, and with a shift uniform on only [0, 1/2) the output's
+distribution at two inputs differs by 0.5. The one extra hypothesis, stated above with the second figure, failed.
 
 To run it:
 

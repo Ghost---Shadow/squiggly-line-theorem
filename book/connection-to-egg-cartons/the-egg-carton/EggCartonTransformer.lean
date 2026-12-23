@@ -299,8 +299,8 @@ theorem the_sinusoidal_score_meets_the_conditions_of_the_theorem
     let score_amplitude := GET_SCORE_AMPLITUDE query_size key_size
     let random_score :=  -- the score with the angles of its weight pairs drawn uniformly
       MAKE_RANDOM_EGG_CARTON score_amplitude query_frequency key_frequency
-    let half_wave := GET_HALF_WAVE query_frequency key_frequency main
-    let slope_limit : SlopeLimit :=
+    let half_wave := GET_HALF_WAVE query_frequency key_frequency main  -- of the main channel: PI / its smaller frequency
+    let slope_limit : SlopeLimit :=  -- a channel climbs at most amplitude * (both frequencies)
       ∑ channel, ‖score_amplitude channel‖₊
         * (‖query_frequency channel‖₊ + ‖key_frequency channel‖₊)
     let dominant_band := GET_DOMINANT_BAND score_amplitude main

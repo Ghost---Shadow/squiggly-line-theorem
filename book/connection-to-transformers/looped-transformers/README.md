@@ -179,6 +179,79 @@ count to the precision.
 one fold. A loop of one fixed layer draws one curve for each `T`, not a family to fit data
 with. What the loop trades for its parameters is the freedom of the pieces (**argued**).
 
+### The loop as an instance of the theorem for any function
+
+`RUN_LOOP layer T` is `layer^[T]`, so a loop of the tent layer is the tent stack of the chapter
+[Folds](../../connection-to-the-wind-tunnel/folds/README.md), and the theorems of that chapter hold for it. On the unit interval, `T` loops are the
+tent wave squeezed by `2^(T−1)`. The tent wave with a random shift meets the three conditions of
+[the theorem for any function](../../the-squiggly-line-theorem/any-function/README.md)
+(`the_tent_wave_meets_the_conditions_of_the_theorem`), and the loop with its chosen weights is the draw with shift zero.
+
+```lean
+/-- **A small shift of the input lets the tent loop fit any target.** For any
+target with values in the unit interval, each input of the unit interval can be
+moved by at most `1 / 2 ^ loop_count`, staying in the unit interval, to a place
+where `loop_count` runs of the tent layer give the target's value. This is
+claim 4 for the loop itself: one more loop halves the shift. -/
+theorem the_tent_loop_fits_any_target_after_a_small_warp
+    (loop_count : ℕ)
+    (target : Model ℝ)
+    (target_stays_in_unit : ∀ input, target input ∈ Set.Icc (0 : ℝ) 1) :
+    let unit_interval := Set.Icc (0 : ℝ) 1
+    let max_shift : ℝ := 1 / 2 ^ loop_count  -- halves with every loop
+    ∃ warp : ℝ → ℝ, ∀ input ∈ unit_interval,
+      let stays_in_unit := warp input ∈ unit_interval
+      let moves_a_little := |input - warp input| ≤ max_shift
+      let hits_the_target := RUN_LOOP APPLY_TENT loop_count (warp input) = target input
+      stays_in_unit ∧ moves_a_little ∧ hits_the_target :=
+```
+
+*Read aloud:* for any target with values from 0 to 1, each input of the unit interval can be moved by at
+most `1 / 2^T`, staying in the interval, to a place where `T` loops give the target's value.
+
+```lean
+/-- **The tent loop is a draw of the squeezed tent wave.** On the unit
+interval, `loop_count + 1` runs of the tent layer are the random tent wave
+with shift zero, squeezed by `2 ^ loop_count`. -/
+theorem the_tent_loop_is_a_draw_of_the_squeezed_tent_wave
+    (loop_count : ℕ)
+    {input : ℝ}
+    (input_in_unit : input ∈ Set.Icc (0 : ℝ) 1) :
+    let loop_output := RUN_LOOP APPLY_TENT (loop_count + 1) input
+    let squeeze_factor : ℝ := 2 ^ loop_count  -- each loop doubles the frequency
+    let no_shift : AddCircle (1 : ℝ) := ((0 : ℝ) : AddCircle (1 : ℝ))
+    let squeezed_tent_wave :=
+      (MAKE_RANDOM_TENT_WAVE.compress squeeze_factor).eval no_shift
+    loop_output = squeezed_tent_wave input :=
+```
+
+*Read aloud:* on the unit interval, `loop_count + 1` runs of the tent layer are the random tent wave with
+shift zero, squeezed by `2 ^ loop_count`.
+
+**Why it is true.** Each pass folds the interval once more, which is one more squeeze by two of the same
+wave. A wave that passes every value within `1 / 2^T` of any input needs no larger warp to hit a target.
+
+**Rests on** `tent_layers_are_the_tent_wave_squeezed` and `tent_layers_fit_any_target_after_a_small_warp`
+of the chapter [Folds](../../connection-to-the-wind-tunnel/folds/README.md); for the distance,
+`nearest_distance_of_tent_layers_is_at_most_one_over_two_to_the_layers`.
+
+**Flat is a statement about the random tent wave.** The average loss is the same at every squeeze when the
+shift is drawn at random. It is not a statement about the one loop with shift zero, whose loss can move with `T`.
+
+**Key takeaway:** each loop halves the distance and the warp; the flat loss belongs to the random shift.
+
+![Three panels against the number of loops, 1 to 10. Left: the largest and average nearest distance halve with each loop under the bound 1 over 2 to the T, while the average vertical error stays near 0.33. Middle: the largest warp needed sits just under 1 over 2 to the T. Right: the average loss of the random tent wave is the same at every loop count, while the loss of the one loop with shift zero moves between 0.15 and 0.24.](looped-tent-as-an-instance.png)
+
+**Measured** (a section of [`looped_networks.ipynb`](looped_networks.ipynb), run by itself, seed 41;
+predictions in [`PREDICTIONS-looped-transformers-instances.md`](PREDICTIONS-looped-transformers-instances.md), all held):
+
+- The gap between `T` loops and the wave squeezed by `2^(T−1)` was 0 for `T` from 1 to 10. Control: squeezed
+  by `2^T`, one too many, the largest gap was 1.
+- With 500 data points the largest nearest distance stayed under `1 / 2^T` (0.00093 at 10 loops).
+- With 2000 random targets the largest warp was 0.97 to 0.99 of `1 / 2^T`, so half that bound is broken.
+- On inputs from 0 to 0.1, the loss averaged over 2000 shifts was 0.164 at every `T` (the expected value
+  over all data is 1/6). Control: the one loop with shift zero ran from 0.145 to 0.243.
+
 ### Keeping every loop's output
 
 So far the loop is read once, after its last pass. A readout can also keep the output of
@@ -744,10 +817,10 @@ thirteen questions the theorem does not ask, from learning faster to having the 
 
 | Claim | Status | Why |
 |---|---|---|
-| Squeezed | argued | The slope half is proved: the loop has slope limit at most `2^T` (`steps_multiply_the_slope_limit`), and every piece was measured at exactly `2^T` for `T` from 1 to 10 ([Section 8](#8-measured)). For the reach half, Theorem 3 (`tent_loop_zigzags_on_the_grid`) says the loop goes 0, 1, 0, 1 along a grid of step `1 / 2^T`, so it passes every value from 0 to 1 within `1 / 2^T` of any input. The bound on the nearest distance is proved for the stack of tent layers in the chapter [Folds](../../connection-to-the-wind-tunnel/folds/README.md), and by Theorem 1 the loop is that stack with tied weights. It is not restated for the loop. |
-| Vanishes | argued | The same reach `1 / 2^T` holds at every input, so the average nearest distance to labels between 0 and 1 goes to zero as the loops grow. Not a Lean theorem on this page. |
-| Flat | open | A loop of one fixed layer draws one curve for each `T`. The page has no random draw of the layer, so it does not say whether the average loss at the start changes with `T`. |
-| Warp | argued | A curve that passes every value from 0 to 1 within `1 / 2^T` of any input fits any target in that range after a warp of at most that size (`covering_model_fits_any_target_after_a_small_warp`). The chapter [Folds](../../connection-to-the-wind-tunnel/folds/README.md) argues it for the tent stack. Not written for the loop. |
+| Squeezed | proved | `T` loops are the tent stack of `T` layers, which passes within `1 / 2^T` of every point of the unit square (`nearest_distance_of_tent_layers_is_at_most_one_over_two_to_the_layers`, chapter [Folds](../../connection-to-the-wind-tunnel/folds/README.md)). The slope limit is at most `2^T` (`steps_multiply_the_slope_limit`), and every piece was measured at exactly `2^T` for `T` from 1 to 10 ([Section 8](#8-measured)); the lower bound is the slope sandwich of the chapter [Slope](../../the-squiggly-line-theorem/slope/README.md). See [the loop as an instance](#the-loop-as-an-instance-of-the-theorem-for-any-function). |
+| Vanishes | proved | The same bound `1 / 2^T` holds at every point of the unit square, so its average goes to zero as the loops grow. |
+| Flat | proved | For the tent wave with a random shift, which is the model the claim is about: it meets the three conditions of [the theorem for any function](../../the-squiggly-line-theorem/any-function/README.md) (`the_tent_wave_meets_the_conditions_of_the_theorem`), and the loop with its chosen weights is the draw with shift zero, squeezed by `2^(T−1)` (`the_tent_loop_is_a_draw_of_the_squeezed_tent_wave`). It is not a statement about the one loop: **measured**, on inputs from 0 to 0.1 its loss moved between 0.145 and 0.243. |
+| Warp | proved | For the loop itself: each input of the unit interval can be moved by at most `1 / 2^T`, staying in the interval, to where `T` loops give the target's value (`the_tent_loop_fits_any_target_after_a_small_warp`). |
 | Learns faster | refuted | Measured, one setting ([Section 8](#8-measured)): the layer itself trained by Adam from near the tent, one model per loop count. One loop was best (test error 0.0043). From 3 loops on the training error stayed at 0.04 to 0.07, worse than the fit one loop gives. So more loops did not learn faster. The page predicted this run, and argues the reason: the slope `2^T` makes a fold hard to train through a loop. |
 | Double descent | measured | Against the loop count, with 20 training points and the median of 300 draws ([Section 8](#8-measured)). The last output alone has no peak: from 2 loops on it predicts the mean (0.136). The retained outputs with a trained readout peak at `T + 2 = n`: 0.74 at 18 loops, against 0.019 at 10 loops and 0.110 at 100. The trained layer of 8 numbers has no peak (largest median test error 0.18). One target and one noise level. |
 | Robustness | measured | An input error of size `e` can become `2^T e`. The slope limit `2^T` is proved (`steps_multiply_the_slope_limit`), and the steepest slope was measured at exactly `2^T` for `T` from 1 to 10. The shrinking loop of Section 5 does not pay this: its answer's slope stays under `M / (1 − K)` however long it runs (`looped_answer_slope_is_at_most_input_slope_over_one_minus_shrink_factor`). [The dimpled manifold](../../connection-to-generalisation-and-robustness/dimpled-manifold/README.md) says it for networks. |

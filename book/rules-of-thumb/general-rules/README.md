@@ -39,7 +39,11 @@
   - **Model:** a point is on the squiggly line exactly when its lift is on a flat plane, so a
     flat model above does the work. The Fourier lift stretches distances by at most its
     frequency, and a bump network is no steeper than its heights over its width. So the top
-    frequency, or the narrowest bump, sets the slope you allow. **Proved.**
+    frequency, or the narrowest bump, sets the slope you allow. **Proved.** Put a bump on
+    or near every data point: one bump is 1 only at its centre, so from further away than
+    the reach it reaches nothing, however narrow (**proved**). **Measured**: a row of bumps
+    three widths apart stays within 1.5 widths of every point; one bump stays 0.5 to 1 away
+    from a point off its centre.
   - **Verdict:** sharpens.
   - **Read:** [11. The lift](../../connection-to-the-shape-of-a-network/the-lift/README.md), [the kernel trick](../../connection-to-the-shape-of-a-network/kernel-trick/README.md), [the Fourier lift](../../connection-to-the-shape-of-a-network/fourier-lift/README.md), [radial basis functions](../../connection-to-the-shape-of-a-network/radial-basis/README.md)
 - [ ] **D6. When a flat boundary fails, add one lifted feature or one fold.**

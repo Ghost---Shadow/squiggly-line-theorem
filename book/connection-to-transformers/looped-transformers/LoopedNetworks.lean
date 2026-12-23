@@ -34,6 +34,7 @@ Theorems:
 import Mathlib.Analysis.Normed.Module.Basic
 import «connection-to-the-wind-tunnel».folds.Bridge
 import «connection-to-the-wind-tunnel».folds.Depth
+import «connection-to-the-wind-tunnel».folds.TentWave
 import «fundamentals-attention».«attention-one-step-of-training».MarkovChains
 
 namespace SquigglyLine
@@ -146,6 +147,52 @@ theorem tent_loop_outgrows_any_squiggles_per_parameter
     (squiggles_per_parameter : ℕ) :
     ∃ loop_count, squiggles_per_parameter * parameter_count < 2 ^ loop_count :=
   ⟨squiggles_per_parameter * parameter_count, Nat.lt_two_pow_self⟩
+
+/-! ### The tent loop as an instance of the theorem for any function
+
+In plain English. The tent wave is the tent repeated along the whole line, and
+the random tent wave is the tent wave with a random shift. It meets the three
+conditions of the theorem for any function
+(`the_tent_wave_meets_the_conditions_of_the_theorem`), so the four claims hold
+for it. A loop is the same layer run again and again, so the tent loop is the
+tent stack, and on the unit interval the tent stack is the draw of the random
+tent wave with shift zero, squeezed by a power of two
+(`tent_layers_are_the_tent_wave_squeezed`). Each loop doubles the squeeze. So
+the looped tent is a draw of an instance, squeezed, and the number of loops is
+the dial of the theorem. -/
+
+/-- **The tent loop is a draw of the squeezed tent wave.** On the unit
+interval, `loop_count + 1` runs of the tent layer are the random tent wave
+with shift zero, squeezed by `2 ^ loop_count`. -/
+theorem the_tent_loop_is_a_draw_of_the_squeezed_tent_wave
+    (loop_count : ℕ)
+    {input : ℝ}
+    (input_in_unit : input ∈ Set.Icc (0 : ℝ) 1) :
+    let loop_output := RUN_LOOP APPLY_TENT (loop_count + 1) input
+    let squeeze_factor : ℝ := 2 ^ loop_count  -- each loop doubles the frequency
+    let no_shift : AddCircle (1 : ℝ) := ((0 : ℝ) : AddCircle (1 : ℝ))
+    let squeezed_tent_wave :=
+      (MAKE_RANDOM_TENT_WAVE.compress squeeze_factor).eval no_shift
+    loop_output = squeezed_tent_wave input :=
+  tent_layers_are_the_tent_wave_squeezed loop_count input_in_unit
+
+/-- **A small shift of the input lets the tent loop fit any target.** For any
+target with values in the unit interval, each input of the unit interval can be
+moved by at most `1 / 2 ^ loop_count`, staying in the unit interval, to a place
+where `loop_count` runs of the tent layer give the target's value. This is
+claim 4 for the loop itself: one more loop halves the shift. -/
+theorem the_tent_loop_fits_any_target_after_a_small_warp
+    (loop_count : ℕ)
+    (target : Model ℝ)
+    (target_stays_in_unit : ∀ input, target input ∈ Set.Icc (0 : ℝ) 1) :
+    let unit_interval := Set.Icc (0 : ℝ) 1
+    let max_shift : ℝ := 1 / 2 ^ loop_count  -- halves with every loop
+    ∃ warp : ℝ → ℝ, ∀ input ∈ unit_interval,
+      let stays_in_unit := warp input ∈ unit_interval
+      let moves_a_little := |input - warp input| ≤ max_shift
+      let hits_the_target := RUN_LOOP APPLY_TENT loop_count (warp input) = target input
+      stays_in_unit ∧ moves_a_little ∧ hits_the_target :=
+  tent_layers_fit_any_target_after_a_small_warp loop_count target target_stays_in_unit
 
 end FoldingLoop
 

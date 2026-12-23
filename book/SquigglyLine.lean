@@ -31,6 +31,7 @@ In `SquigglyLine/Theorem/`.
 | `SquigglyLineTheorem` | the four statements for sines, as one theorem                  |
 | `Compression`         | any function squeezed by `w`: closer, steeper, no better       |
 | `Instances`           | the three conditions as one structure; a model that meets them |
+| `SineInstance`        | the sine with a random phase meets the three conditions        |
 | `Vocabulary`          | readable second names for the above; proves nothing            |
 
 `SquigglyLine/Tests/` checks that each restyled statement says what its
@@ -184,6 +185,7 @@ import «the-squiggly-line-theorem».«the-sine».SquigglyLineTheorem
 import «the-squiggly-line-theorem».«a-model-that-learns».SineModel
 import «the-squiggly-line-theorem».«any-function».Compression
 import «the-squiggly-line-theorem».«any-function».Instances
+import «the-squiggly-line-theorem».«the-sine».SineInstance
 import «the-squiggly-line-theorem».«any-function».SqueezeRobustness
 import «the-squiggly-line-theorem».«any-function».SqueezeTraining
 import «connection-to-egg-cartons».«the-egg-carton».EggCarton

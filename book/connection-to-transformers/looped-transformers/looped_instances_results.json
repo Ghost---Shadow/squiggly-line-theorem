@@ -1,0 +1,133 @@
+{
+ "rows": [
+  {
+   "loops": 1,
+   "gap": 0.0,
+   "control_gap": 1.0,
+   "bound": 0.5,
+   "largest_distance": 0.4350195242786692,
+   "average_distance": 0.14308454808722473,
+   "average_vertical_error": 0.31994578017663605,
+   "largest_shift": 0.4935643649596553,
+   "random_shift_loss": 0.16407090144694658,
+   "loop_loss": 0.24339152425855595
+  },
+  {
+   "loops": 2,
+   "gap": 0.0,
+   "control_gap": 1.0,
+   "bound": 0.25,
+   "largest_distance": 0.23351894031540985,
+   "average_distance": 0.0824157716412337,
+   "average_vertical_error": 0.33980666514489294,
+   "largest_shift": 0.2483829997010637,
+   "random_shift_loss": 0.16407090140602915,
+   "loop_loss": 0.1851035133117854
+  },
+  {
+   "loops": 3,
+   "gap": 0.0,
+   "control_gap": 1.0,
+   "bound": 0.125,
+   "largest_distance": 0.11498402212808709,
+   "average_distance": 0.04190446170176072,
+   "average_vertical_error": 0.33783790051222,
+   "largest_shift": 0.12273904724478724,
+   "random_shift_loss": 0.16407090086527706,
+   "loop_loss": 0.14521910704830826
+  },
+  {
+   "loops": 4,
+   "gap": 0.0,
+   "control_gap": 1.0,
+   "bound": 0.0625,
+   "largest_distance": 0.057070870050042424,
+   "average_distance": 0.019283572531478114,
+   "average_vertical_error": 0.30908989983470064,
+   "largest_shift": 0.06067239364957633,
+   "random_shift_loss": 0.16407089606053443,
+   "loop_loss": 0.17440271989305647
+  },
+  {
+   "loops": 5,
+   "gap": 0.0,
+   "control_gap": 1.0,
+   "bound": 0.03125,
+   "largest_distance": 0.028631755099400625,
+   "average_distance": 0.010361908698775022,
+   "average_vertical_error": 0.33161436469902333,
+   "largest_shift": 0.030642324796367942,
+   "random_shift_loss": 0.1640709007413693,
+   "loop_loss": 0.17937395549335097
+  },
+  {
+   "loops": 6,
+   "gap": 0.0,
+   "control_gap": 1.0,
+   "bound": 0.015625,
+   "largest_distance": 0.014328258784840219,
+   "average_distance": 0.005019301656421386,
+   "average_vertical_error": 0.32089074978103455,
+   "largest_shift": 0.015270094598663242,
+   "random_shift_loss": 0.164070906003829,
+   "loop_loss": 0.1720781955511061
+  },
+  {
+   "loops": 7,
+   "gap": 0.0,
+   "control_gap": 1.0,
+   "bound": 0.0078125,
+   "largest_distance": 0.007594440253806023,
+   "average_distance": 0.0024712770253319315,
+   "average_vertical_error": 0.3150977409241685,
+   "largest_shift": 0.007633293759975013,
+   "random_shift_loss": 0.16407089990474952,
+   "loop_loss": 0.17098238701206184
+  },
+  {
+   "loops": 8,
+   "gap": 0.0,
+   "control_gap": 1.0,
+   "bound": 0.00390625,
+   "largest_distance": 0.00380237702783025,
+   "average_distance": 0.0013501305633106017,
+   "average_vertical_error": 0.3414096679262965,
+   "largest_shift": 0.003868832908420994,
+   "random_shift_loss": 0.1640709032530754,
+   "loop_loss": 0.17715939486096793
+  },
+  {
+   "loops": 9,
+   "gap": 0.0,
+   "control_gap": 1.0,
+   "bound": 0.001953125,
+   "largest_distance": 0.0018753756185479861,
+   "average_distance": 0.0006961419596938488,
+   "average_vertical_error": 0.3425855414542865,
+   "largest_shift": 0.0019174151419113494,
+   "random_shift_loss": 0.16407089859839194,
+   "loop_loss": 0.18156514076974098
+  },
+  {
+   "loops": 10,
+   "gap": 0.0,
+   "control_gap": 1.0,
+   "bound": 0.0009765625,
+   "largest_distance": 0.0009258510341591167,
+   "average_distance": 0.000351982037795606,
+   "average_vertical_error": 0.31732397714722044,
+   "largest_shift": 0.0009700961822980414,
+   "random_shift_loss": 0.16407089858271923,
+   "loop_loss": 0.1780345701049201
+  }
+ ],
+ "verdicts": {
+  "1 loop equals the squeezed wave": true,
+  "1 control (off by one squeeze)": true,
+  "2 largest distance under 1/2^T": true,
+  "3 largest shift over bound in [0.9, 1.0]": true,
+  "3 control (bound of one more loop broken)": true,
+  "4 loss with random shift within 0.01 of 1/6": true,
+  "4 control (shift 0: spread above 0.05)": true
+ }
+}

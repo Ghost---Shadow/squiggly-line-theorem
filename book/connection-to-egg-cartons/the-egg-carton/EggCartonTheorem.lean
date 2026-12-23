@@ -261,20 +261,24 @@ theorem the_egg_carton_meets_the_conditions_of_the_theorem
     -- Given: the term that is larger than all the others together.
     (main : Term) :
     let egg_carton := MAKE_RANDOM_EGG_CARTON amplitude frequency_x frequency_y
-    let half_wave := GET_HALF_WAVE frequency_x frequency_y main
+    let half_wave := GET_HALF_WAVE frequency_x frequency_y main  -- of the main term: PI / its smaller frequency
     let slope_limit : SlopeLimit :=  -- a term climbs at most amplitude * (both frequencies)
       ∑ term, ‖amplitude term‖₊ * (‖frequency_x term‖₊ + ‖frequency_y term‖₊)
     let dominant_band := GET_DOMINANT_BAND amplitude main
     MEETS_THE_CONDITIONS_OF_THE_THEOREM egg_carton half_wave slope_limit
       dominant_band := by
   unfold_named_pieces
+  -- One earlier theorem for each of the three conditions.
   exact {
+    -- The main term alone reaches every label of the band.
     every_draw_covers := fun phases =>
       dominant_term_egg_carton_covers_its_band_within_half_a_wave amplitude
         frequency_x frequency_y frequency_x_pos frequency_y_pos phases main
+    -- A sum of waves is no steeper than the sum of their slopes.
     every_slope_is_bounded := fun phases =>
       every_egg_carton_has_bounded_slope amplitude frequency_x frequency_y
         phases
+    -- A uniform phase stays uniform wherever the surface is read.
     marginals_are_homogeneous :=
       egg_carton_has_the_same_output_distribution_at_every_input amplitude
         frequency_x frequency_y }

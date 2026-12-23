@@ -2,7 +2,7 @@
 README.md	47335a641f11	the contents page of the book
 front-and-back-matter/preface/README.md	a6325fbc2c62	the preface: what the book is and how it was made
 front-and-back-matter/preliminaries/README.md	38e12410ca35	definitions and notation only; the rules that use them cite the chapters
-the-squiggly-line-theorem/the-sine/README.md	6506bc067232	
+the-squiggly-line-theorem/the-sine/README.md	8ea92777c756	
 the-squiggly-line-theorem/a-model-that-learns/README.md	4d48d8172a09	it restates the claims of the theorem for sines (and the width theorem of the blind loss) for a sum of sines that trains; the rule about scaling output weights by 1/width is already in the checklist
 the-squiggly-line-theorem/two-distances/README.md	210adc736664	
 the-squiggly-line-theorem/slope/README.md	8798d3ce308e	
@@ -13,7 +13,7 @@ connection-to-egg-cartons/the-egg-carton/README.md	fb64f7657fa7
 connection-to-egg-cartons/hyper-egg-carton-reach/README.md	cf4b60a59d35	
 connection-to-egg-cartons/the-egg-carton-transformer/README.md	b83bc2dd6fe8	
 connection-to-egg-cartons/double-descent-egg-carton/README.md	4df96d4d2b31	
-connection-to-the-wind-tunnel/folds/README.md	ee769e8e9b8f	
+connection-to-the-wind-tunnel/folds/README.md	77ccfebc78d8	
 connection-to-the-wind-tunnel/wind-tunnel-and-polarizers/README.md	0e490be38622	
 connection-to-the-wind-tunnel/fourier-and-relu-bridge/README.md	6711ea2666d6	
 connection-to-the-wind-tunnel/relu-tent-families/README.md	f29f4794f688	
@@ -49,7 +49,7 @@ fundamentals-adam-adamw-and-clipping/adam-and-clipping/README.md	6abf9db09014
 fundamentals-adam-adamw-and-clipping/step-rules/README.md	07457269fb1c	
 fundamentals-skips-and-normalisation/skips-and-normalisation/README.md	4542125c27b1	
 fundamentals-skips-and-normalisation/skip-and-norm/README.md	0e85362ac6b0	
-fundamentals-convolution/convolution/README.md	a12dfe7fcfa0	
+fundamentals-convolution/convolution/README.md	3d5ce3238830	
 fundamentals-convolution/convolution-stride-and-upsampling/README.md	65559d8cb6ad	
 fundamentals-attention/attention/README.md	f338e300e6a4	
 fundamentals-attention/attention-one-step-of-training/README.md	d763c05ffaad	
@@ -66,7 +66,7 @@ connection-to-transformers/the-prompt/README.md	0b69b4da0557
 connection-to-transformers/long-context-sources/README.md	ee6847a2c247	
 connection-to-transformers/position-score-transformer/README.md	dc2c36fa96bc	
 connection-to-transformers/thinned-keys/README.md	8a130cb3caab	
-connection-to-transformers/looped-transformers/README.md	b3db31bb42c8	
+connection-to-transformers/looped-transformers/README.md	73cedf7439c1	
 connection-to-transformers/test-time-compute/README.md	90571ff29750	
 connection-to-how-training-works/the-largest-step/README.md	311990539bcc	
 connection-to-how-training-works/edge-of-stability/README.md	4b23e89b9c2b	
@@ -85,7 +85,7 @@ connection-to-famous-problems/the-waves-of-the-primes/README.md	5674e4c889d1	num
 connection-to-famous-problems/riemann-hypothesis/README.md	d45c1f09f3ed	number theory; no statement about training
 connection-to-famous-problems/waves-fitted-to-the-primes/README.md	b811bd3f269b	a placeholder: it names a model and its open questions, and states no result
 connection-to-famous-problems/parity-is-a-zigzag/README.md	96e6b80042b2	
-connection-to-the-shape-of-a-network/the-lift/README.md	795737911b15	
+connection-to-the-shape-of-a-network/the-lift/README.md	044f75bd5eda	
 connection-to-the-shape-of-a-network/kernel-trick/README.md	100c5c46c453	
 connection-to-the-shape-of-a-network/fourier-lift/README.md	4b1a1956fc62	
 connection-to-the-shape-of-a-network/radial-basis/README.md	32561c7a6c29	

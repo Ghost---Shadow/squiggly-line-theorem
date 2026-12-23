@@ -3,7 +3,7 @@
 This page is written by `python scripts/find_theorem.py index --write`. Do not edit it by
 hand. `python scripts/find_theorem.py index --check` fails when it is out of date.
 
-It lists 1334 theorems and 372 definitions of the Lean library.
+It lists 1345 theorems and 372 definitions of the Lean library.
 
 ## How to look something up
 
@@ -1457,6 +1457,8 @@ write the name.
 - `bump_is_the_same_on_both_sides`: A bump is the same on both sides of its centre.
 - `bump_does_not_change_under_a_shift`: A bump sees only the distance between input and centre: shifting both changes nothing.
 - `bump_is_the_unit_bump_squeezed`: A bump of width `width` is the unit bump, squeezed by `1 / width`. (ch 8, 12)
+- `a_bump_reaches_each_label_from_its_centre_within_width_times_the_unit_reach`: From its centre, a narrower bump reaches each label sooner. (ch 12)
+- `one_bump_does_not_cover_the_whole_line`: One bump does not reach every label from far away. (ch 12)
 - `unit_bump_slope_is_at_most_one`: The unit bump never climbs faster than one.
 - `bump_slope_is_at_most_one_over_width`: A narrow bump is a steep one.
 - `bump_network_slope_is_at_most_heights_over_width`: The network is no steeper than its heights over its width.
@@ -1622,6 +1624,8 @@ write the name.
 - `a_stack_is_a_loop_with_a_step_counter`: A stack is a loop with a step counter.
 - `tent_loop_zigzags_on_the_grid`: The tent in a loop.
 - `tent_loop_outgrows_any_squiggles_per_parameter`: No fixed number of squiggles per parameter holds a loop.
+- `the_tent_loop_is_a_draw_of_the_squeezed_tent_wave`: The tent loop is a draw of the squeezed tent wave.
+- `the_tent_loop_fits_any_target_after_a_small_warp`: A small shift of the input lets the tent loop fit any target.
 - `parabola_is_a_quarter_of_the_tent_plus_a_quarter_of_the_parabola_of_the_tent`: The parabola is a quarter of the tent plus a quarter of the parabola of the tent.
 - `retained_tent_loops_with_weights_one_over_four_to_the_loop_leave_the_parabola_of_the_last_output`: The retained loops, with weights one over four to the loop, leave the parabola of the last output.
 - `retained_tent_loops_fit_the_parabola_within_one_over_four_to_the_loops_plus_one`: The retained tent loops fit the parabola within one over four to the loops plus one.
@@ -1901,6 +1905,11 @@ write the name.
 - `squeezing_twice_multiplies_the_factors`: Squeezing twice multiplies the factors. (ch 34)
 - `stride_after_upsampling_gives_the_signal_back`: A stride of two after an upsampling by two gives the signal back. (ch 34)
 - `stride_doubles_the_slope`: Each stride doubles the slope of what the later layers see. (ch 34, 56)
+- `striding_many_times_is_squeezing_by_two_to_the_number_of_strides`: Striding `stride_count` times is squeezing by `2 ^ stride_count`. (ch 34)
+- `a_strided_draw_is_a_draw_of_the_squeezed_random_signal`: A draw strided `stride_count` times is a draw of the random signal squeezed by `2 ^ stride_count`. (ch 34)
+- `a_strided_signal_is_squeezed_between_two_bounds`: Claim 1 for a strided signal. (ch 34)
+- `a_strided_signal_fits_any_target_after_a_warp_halved_by_each_stride`: Claim 4 for a strided signal. (ch 34)
+- `strides_bring_a_random_signal_closer_and_leave_its_loss_alone`: Claims 2 and 3 for a strided random signal. (ch 34)
 
 ### fundamentals-depth-against-width/depth-against-width
 
@@ -2269,6 +2278,11 @@ write the name.
 - `expected_nearest_distance_of_sine_is_at_most_half_a_wave`: The average distance for sines, with a rate.
 - `expected_nearest_distance_of_sine_goes_to_zero`: The average distance for sines, in the limit. (ch 1)
 - `closer_but_no_better`: Closer, but no better. (ch 1)
+
+#### [SineInstance.lean](../../book/the-squiggly-line-theorem/the-sine/SineInstance.lean): The sine with a random phase is an instance of the theorem for any function.
+
+- `the_random_phase_sine_meets_the_conditions_of_the_theorem`: The sine with a random phase meets the three conditions of the theorem for any function, with reach ... (ch 1)
+- `squeezing_a_random_phase_sine_multiplies_its_frequency`: Squeezing a sine multiplies its frequency. (ch 1)
 
 #### [SquigglyLineTheorem.lean](../../book/the-squiggly-line-theorem/the-sine/SquigglyLineTheorem.lean): The squiggly line theorem, for sines.
 

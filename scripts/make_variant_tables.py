@@ -40,7 +40,12 @@ FOLDS = "connection-to-the-wind-tunnel/folds/README.md"
 FEATURE_COLUMNS = [("Learnable", LEARNS, None), ("2 inputs", EGG, None),
                    ("More than 2 inputs", EGG, "more-than-two-inputs"), ("Multiple layers", FOLDS, "depth-is-the-logarithm-of-frequency"),
                    ("Uses ReLU", FOLDS, None),
-                   ("Whole-number inputs", "connection-to-egg-cartons/the-egg-carton-transformer/README.md", None)]
+                   ("Whole-number inputs", "connection-to-egg-cartons/the-egg-carton-transformer/README.md", None),
+                   ("Lean instance", "the-squiggly-line-theorem/any-function/README.md", None)]
+# The first columns say what the model has, and the rows are sorted by them. The last column says whether a Lean
+# theorem shows that the model meets the three conditions of the theorem for any function (or is a draw of a model
+# that does); it is not a feature of the model, so it does not count for the order of the rows.
+SORTING_FEATURES = 6
 CLAIM_COLUMNS = [("Squeezed", SINE, "claim-1-the-distance-is-squeezed-between-two-bounds"),
                  ("Vanishes", SINE, "claim-2-the-average-nearest-distance-goes-to-zero"),
                  ("Flat", SINE, "claim-3-the-average-loss-is-the-same-at-every-frequency"),
@@ -107,7 +112,7 @@ def read_rows():
                 problems.append(f"variants.tsv:{number}: {column[0]}: no heading '{anchor}' in {page}")
         rows.append((page, title, section, features, claims))
     # From the fewest yes to the most. The order of the file breaks ties.
-    rows.sort(key=lambda row: sum(cell == "yes" for cell, _ in row[3]))
+    rows.sort(key=lambda row: sum(cell == "yes" for cell, _ in row[3][:SORTING_FEATURES]))
     return rows, problems
 
 

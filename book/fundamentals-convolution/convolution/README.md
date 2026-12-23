@@ -155,6 +155,158 @@ over half the run. Upsampling is `model(input / 2)`, which is a squeeze
 by one half, and two squeezes multiply their factors
 (`squeezing_twice_multiplies_the_factors`), so `2 × 1/2 = 1` and the signal comes back.
 
+## Strides as an instance of the theorem for any function
+
+One stride squeezes by two, and two squeezes multiply their factors. So `k` strides are one squeeze
+by `2^k`, and [the theorem for any function](../../the-squiggly-line-theorem/any-function/README.md) can be read with the number of strides as its dial.
+
+The signal in these statements is a **function of a real position**. A strided layer on whole-number
+positions reads a sample of it. And two of the four claims (the average distance vanishes, the loss is
+flat) need a **random** signal that meets three conditions: every draw reaches every label within a fixed
+reach, no draw is steeper than a fixed slope, and the output has the same distribution at every position.
+These are conditions to be checked. A given signal does not have them for free.
+
+```lean
+/-- **Claims 2 and 3 for a strided random signal.** For a random signal that
+meets the three conditions of the theorem for any function: after
+`stride_count` strides the average nearest distance is at most
+`reach / 2 ^ stride_count`, and the average loss is the same after any two
+numbers of strides. The strided random signal is the squeezed one
+(`a_strided_draw_is_a_draw_of_the_squeezed_random_signal`). -/
+theorem strides_bring_a_random_signal_closer_and_leave_its_loss_alone
+    {random_signal : RandomFunction ℝ}
+    {reach : ℝ}
+    {slope_limit : SlopeLimit}
+    {label_range : Set ℝ}
+    (meets_the_conditions :
+      MEETS_THE_CONDITIONS_OF_THE_THEOREM random_signal reach slope_limit
+        label_range)
+    {loss_fn : RealFunction}
+    (loss_is_measurable : Measurable loss_fn)
+    (data_distribution : DataDistributionOver ℝ)
+    [MeasureTheory.IsProbabilityMeasure data_distribution]
+    (labels_in_range :
+      ∀ᵐ data_point ∂data_distribution,
+        GET_LABEL data_point ∈ label_range)
+    (stride_count other_count : ℕ) :
+    let strided_signal := random_signal.compress (2 ^ stride_count)
+    let other_strided_signal := random_signal.compress (2 ^ other_count)
+    let average_distance :=
+      strided_signal.expected GET_NEAREST_DISTANCE data_distribution
+    let average_loss :=
+      strided_signal.expected (GET_RESIDUAL_LOSS loss_fn) data_distribution
+    let other_average_loss :=
+      other_strided_signal.expected (GET_RESIDUAL_LOSS loss_fn) data_distribution
+    average_distance ≤ reach / 2 ^ stride_count
+      ∧ average_loss = other_average_loss := by
+```
+
+*Read aloud:* for a random signal that meets the three conditions, after `stride_count` strides the
+average nearest distance is at most `reach / 2^stride_count`, and the average loss is the same after any
+two numbers of strides.
+
+```lean
+/-- **A draw strided `stride_count` times is a draw of the random signal
+squeezed by `2 ^ stride_count`.** So the claims of the theorem for any
+function, which are about the squeezed random model at every squeeze factor,
+are claims about the strided draws. -/
+theorem a_strided_draw_is_a_draw_of_the_squeezed_random_signal
+    (random_signal : RandomFunction ℝ)
+    (parameters : random_signal.Param)
+    (stride_count : ℕ) :
+    let stride : RealFunction → RealFunction :=
+      fun a_model => fun input => a_model (2 * input)
+    let strided_draw := stride^[stride_count] (random_signal.eval parameters)
+    let draw_of_the_squeezed_signal :=
+      (random_signal.compress (2 ^ stride_count)).eval parameters
+    strided_draw = draw_of_the_squeezed_signal := by
+```
+
+```lean
+/-- **Claim 1 for a strided signal.** A signal that reaches every label within
+`reach` and is no steeper than `slope_limit`, strided `stride_count` times, has
+its nearest distance to a data point between two bounds: the vertical error
+over `√(1 + (2 ^ stride_count × slope_limit)²)` below, and
+`reach / 2 ^ stride_count` above. Each stride halves the upper bound. -/
+theorem a_strided_signal_is_squeezed_between_two_bounds
+    {reach : ℝ}
+    {label_range : Set ℝ}
+    {slope_limit : SlopeLimit}
+    (model_covers : COVERS_WITHIN model reach label_range)
+    (slope_is_bounded : LipschitzWith slope_limit model)
+    (stride_count : ℕ)
+    (data_point : DataPoint ℝ)
+    (label_in_range : GET_LABEL data_point ∈ label_range) :
+    let stride : RealFunction → RealFunction :=
+      fun a_model => fun input => a_model (2 * input)
+    let strided_model := stride^[stride_count] model
+    let squeeze_factor : ℝ := 2 ^ stride_count                           -- one factor of two per stride
+    let vertical_error   := GET_VERTICAL_ERROR strided_model data_point
+    let nearest_distance := GET_NEAREST_DISTANCE strided_model data_point
+    let slope_bound      := √(1 + (squeeze_factor * slope_limit) ^ 2)    -- Pythagoras: 1 across, the strided slope up
+    let lower_bound      := vertical_error / slope_bound
+    let upper_bound      := reach / squeeze_factor
+    lower_bound ≤ nearest_distance ∧ nearest_distance ≤ upper_bound := by
+```
+
+*Read aloud:* a signal that reaches every label within `reach` and is no steeper than `slope_limit`,
+strided `stride_count` times, has its nearest distance to a data point at least the vertical error over
+the Pythagoras factor of the new slope, and at most `reach / 2^stride_count`.
+
+```lean
+/-- **Claim 4 for a strided signal.** A signal that reaches every label within
+`reach`, strided `stride_count` times, fits any target with values in range
+after a warp that moves no position by more than `reach / 2 ^ stride_count`. -/
+theorem a_strided_signal_fits_any_target_after_a_warp_halved_by_each_stride
+    {reach : ℝ}
+    {label_range : Set ℝ}
+    (model_covers : COVERS_WITHIN model reach label_range)
+    (stride_count : ℕ)
+    (target : Model ℝ)
+    (target_in_range : ∀ input, target input ∈ label_range) :
+    let stride : RealFunction → RealFunction :=
+      fun a_model => fun input => a_model (2 * input)
+    let strided_model := stride^[stride_count] model
+    let max_shift : ℝ := reach / 2 ^ stride_count  -- halves with every stride
+    ∃ warp : WarpOver ℝ,
+      (∀ input, dist input (warp input) ≤ max_shift)
+        ∧ ∀ input, strided_model (warp input) = target input := by
+```
+
+```lean
+/-- **Striding `stride_count` times is squeezing by `2 ^ stride_count`.** -/
+theorem striding_many_times_is_squeezing_by_two_to_the_number_of_strides
+    (model : RealFunction)
+    (stride_count : ℕ) :
+    let stride : RealFunction → RealFunction :=
+      fun a_model => fun input => a_model (2 * input)  -- every second position
+    stride^[stride_count] model = COMPRESS (2 ^ stride_count) model := by
+```
+
+**Why it is true.** Induction on the number of strides: each stride is `COMPRESS 2`, and squeezes
+multiply. Everything else is then the theorem for any function, read at the squeeze factor `2^k`.
+
+**Rests on** `stride_is_squeezing`, `squeezing_twice_multiplies_the_factors`, and the theorems of the
+chapter [The theorem for any function](../../the-squiggly-line-theorem/any-function/README.md) for squeezed models.
+
+**Key takeaway:** each stride halves how far you must go along the input, and does nothing to the loss.
+
+![Four panels against the number of strides, 0 to 6. Top left: the average and largest nearest distance halve with each stride and stay between the lower and upper bounds, while the average vertical error stays near 0.75. Top right: the average loss with a random phase stays near 0.83, while the control with phase always 0 moves between 0.44 and 0.91. Bottom left: the largest warp needed sits just under reach over 2 to the k. Bottom right: on whole-number positions only, the distance follows the bound up to 3 strides and then rises again.](strides-as-squeezing.png)
+
+**Measured** (the last section of [`convolution.ipynb`](convolution.ipynb), seed 41, 100 phases, 200 data
+points; predictions in [`PREDICTIONS-convolution-instances.md`](PREDICTIONS-convolution-instances.md), all held),
+for the signal `sin(2πx + phase)`, which has reach 0.5 and slope limit `2π`:
+
+- The average nearest distance fell from 0.147 at no stride to 0.0024 at six. No point broke either
+  bound. Control: strides of three, judged with the factor two, broke the lower bound.
+- The average squared loss stayed between 0.81 and 0.85 (the expected value is 0.833). Control: without
+  the random phase it ran from 0.44 to 0.91.
+- The largest shift needed was 0.98 to 0.99 of `0.5 / 2^k`, so the bound for one more stride is broken.
+- **On whole-number positions only** (1024 samples to a period, strided by array slicing), which no
+  theorem here covers: the largest distance stayed under `0.5 / 2^k` for up to 3 strides and broke it from
+  4 on. The average at six strides was 0.053, which is 22 times the average on real positions. The samples
+  left are too far apart to keep following the squeeze.
+
 ## What it explains
 
 Why convolutional networks are cheap. The slope a layer can add is
@@ -196,10 +348,10 @@ thirteen questions the theorem does not ask, from learning faster to having the 
 
 | Claim | Status | Why |
 |---|---|---|
-| Squeezed | argued | A stride is the squeeze `COMPRESS 2` (`stride_is_squeezing`, proved), so the two bounds of the chapter [The theorem for any function](../../the-squiggly-line-theorem/any-function/README.md) are read for a factor of two. The slope half is proved here: `stride_doubles_the_slope`. The reach half, closer by the same factor, is not written as a Lean theorem for a strided signal. |
-| Vanishes | argued | Two squeezes multiply their factors (`squeezing_twice_multiplies_the_factors`), so `k` strides are a squeeze by `2^k`, and the general theorem then puts the average nearest distance under `reach / 2^k`. This is for real positions. The strided layer on whole-number positions was not run ([Run it yourself](#run-it-yourself)). |
-| Flat | argued | [How this meets the squiggly line](#how-this-meets-the-squiggly-line) says a stride is no better in loss, by the general theorem. That theorem needs the output to have the same distribution at every position, and the page does not state this for a signal. |
-| Warp | argued | [Why it is true](#why-it-is-true) says everything proved about squeezing applies to a stride, and the warp is part of it: a signal that reaches every label within a reach fits any target after a warp of at most half that reach, once strided. Not written as a Lean theorem for a strided signal. |
+| Squeezed | proved | For a signal that is a function of a real position, strided `k` times: the nearest distance is at least the vertical error over `√(1 + (2^k × slope_limit)²)` and at most `reach / 2^k` (`a_strided_signal_is_squeezed_between_two_bounds`), given that the signal reaches every label within `reach` and is no steeper than `slope_limit`. A strided layer on whole-number positions is a sample of such a signal: **measured**, the upper bound held up to 3 strides and broke from 4 on ([Strides as an instance](#strides-as-an-instance-of-the-theorem-for-any-function)). |
+| Vanishes | proved | For a random signal that meets the three conditions of the theorem for any function (covering, bounded slope, same distribution at every position): the average nearest distance after `k` strides is at most `reach / 2^k` (`strides_bring_a_random_signal_closer_and_leave_its_loss_alone`). The conditions have to be checked; a given signal does not have them for free. Real positions, not samples ([Strides as an instance](#strides-as-an-instance-of-the-theorem-for-any-function)). |
+| Flat | proved | For the same random signal and under the same three conditions: the average loss is the same after any two numbers of strides (`strides_bring_a_random_signal_closer_and_leave_its_loss_alone`). **Measured** for a sine with a random phase: 0.81 to 0.85 over 0 to 6 strides; without the random phase 0.44 to 0.91. |
+| Warp | proved | A signal that reaches every label within `reach`, strided `k` times, fits any target with values in that range after a warp of at most `reach / 2^k` (`a_strided_signal_fits_any_target_after_a_warp_halved_by_each_stride`). The positions are real numbers: a warp to a whole-number position is not covered. |
 | Learns faster | open | Nothing is trained on this page. Whether a network with more strides reaches a given loss in fewer steps is not studied ([A model that learns](../../the-squiggly-line-theorem/a-model-that-learns/README.md) asks it for sines). |
 | Double descent | open | No test error is computed here ([Double descent](../../connection-to-double-descent/double-descent/README.md)). |
 | Robustness | proved | `convolution_slope_is_at_most_summed_kernel`: when the input changes by at most `max_gap` at every position, the output of a layer changes by at most the summed kernel sizes times `max_gap`, at any length of signal. Measured: the ratio never passed 1, and a search reached 1.000 at every kernel width from 1 to 9. Each stride doubles the slope of what the later layers see (`stride_doubles_the_slope`), which is the cost of the squeeze ([the dimpled manifold](../../connection-to-generalisation-and-robustness/dimpled-manifold/README.md) says it for networks). |
@@ -260,6 +412,9 @@ experiment is evidence, not a proof.
   squeeze `COMPRESS 2`, and that a stride after an upsampling gives back the
   model, are identities of the definitions (difference 0.0e+00, by
   construction, cannot fail): they are not evidence.
+- **Strides as an instance.** The last section of the notebook has its own predictions and verdicts, not
+  counted in the 8 above; its numbers are in [Strides as an instance](#strides-as-an-instance-of-the-theorem-for-any-function).
+  It samples a sine and slices the array. It does not run a strided convolution layer with a kernel.
 
 Run it with
 `jupyter nbconvert --to notebook --execute --inplace book/fundamentals-convolution/convolution/convolution.ipynb`.
@@ -267,6 +422,8 @@ Run it with
 ## What is not shown
 
 - **Images.** The kernel here has one dimension.
+- **The four claims on whole-number positions.** The theorems are for real positions, and on samples the
+  distance stopped following the squeeze from 4 strides on in the run above.
 - **Pooling as the way to downsample.** Max pooling of two lines is in
   the note on vanishing gradients, not here.
 - **Padding and the edges of the signal.** The signal here goes on for

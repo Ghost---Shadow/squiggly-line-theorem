@@ -21,6 +21,7 @@ Theorems: `convolution_slope_is_at_most_summed_kernel`, `convolution_reads_only_
 `squeezing_twice_multiplies_the_factors`, `stride_after_upsampling_gives_the_signal_back`, `stride_doubles_the_slope`.
 -/
 import «the-squiggly-line-theorem».«any-function».Compression
+import «the-squiggly-line-theorem».«any-function».Instances
 
 namespace SquigglyLine
 
@@ -242,5 +243,183 @@ theorem stride_doubles_the_slope
   rw [as_compress]
   have compressed_bound := squeezing_multiplies_the_slope_limit slope_is_bounded 2
   simpa using compressed_bound
+
+/-! ### Strides as an instance of the theorem for any function
+
+In plain English. One stride is a squeeze by two (`stride_is_squeezing`) and
+two squeezes multiply their factors, so `stride_count` strides are one squeeze
+by `2 ^ stride_count`. For a random signal, that makes a draw strided
+`stride_count` times the same function as the draw of the squeezed random
+signal at the squeeze factor `2 ^ stride_count`. The four claims of the theorem
+for any function are statements about the squeezed random model at every squeeze
+factor (`OBEYS_THE_FOUR_CLAIMS`), so for a random signal that meets the three
+conditions they hold for its strided draws, with the number of strides as the
+dial. -/
+
+/-- **Striding `stride_count` times is squeezing by `2 ^ stride_count`.** -/
+theorem striding_many_times_is_squeezing_by_two_to_the_number_of_strides
+    (model : RealFunction)
+    (stride_count : ℕ) :
+    let stride : RealFunction → RealFunction :=
+      fun a_model => fun input => a_model (2 * input)  -- every second position
+    stride^[stride_count] model = COMPRESS (2 ^ stride_count) model := by
+  intro stride
+  induction stride_count generalizing model with
+  | zero =>
+    funext input
+    simp [COMPRESS]
+  | succ stride_count earlier_strides =>
+    rw [Function.iterate_succ_apply, earlier_strides (stride model)]
+    have one_stride : stride model = COMPRESS 2 model := stride_is_squeezing model
+    rw [one_stride]
+    have squeezed_twice :
+        COMPRESS (2 ^ stride_count) (COMPRESS 2 model)
+          = COMPRESS (2 * 2 ^ stride_count) model :=
+      squeezing_twice_multiplies_the_factors (2 ^ stride_count) 2 model
+    rw [squeezed_twice, pow_succ']
+
+/-- **A draw strided `stride_count` times is a draw of the random signal
+squeezed by `2 ^ stride_count`.** So the claims of the theorem for any
+function, which are about the squeezed random model at every squeeze factor,
+are claims about the strided draws. -/
+theorem a_strided_draw_is_a_draw_of_the_squeezed_random_signal
+    (random_signal : RandomFunction ℝ)
+    (parameters : random_signal.Param)
+    (stride_count : ℕ) :
+    let stride : RealFunction → RealFunction :=
+      fun a_model => fun input => a_model (2 * input)
+    let strided_draw := stride^[stride_count] (random_signal.eval parameters)
+    let draw_of_the_squeezed_signal :=
+      (random_signal.compress (2 ^ stride_count)).eval parameters
+    strided_draw = draw_of_the_squeezed_signal := by
+  intro stride strided_draw draw_of_the_squeezed_signal
+  have as_a_squeeze :=
+    striding_many_times_is_squeezing_by_two_to_the_number_of_strides
+      (random_signal.eval parameters) stride_count
+  simp only at as_a_squeeze
+  simp only [strided_draw, draw_of_the_squeezed_signal]
+  rw [as_a_squeeze]
+  rfl
+
+/-- **Claim 1 for a strided signal.** A signal that reaches every label within
+`reach` and is no steeper than `slope_limit`, strided `stride_count` times, has
+its nearest distance to a data point between two bounds: the vertical error
+over `√(1 + (2 ^ stride_count × slope_limit)²)` below, and
+`reach / 2 ^ stride_count` above. Each stride halves the upper bound. -/
+theorem a_strided_signal_is_squeezed_between_two_bounds
+    {reach : ℝ}
+    {label_range : Set ℝ}
+    {slope_limit : SlopeLimit}
+    (model_covers : COVERS_WITHIN model reach label_range)
+    (slope_is_bounded : LipschitzWith slope_limit model)
+    (stride_count : ℕ)
+    (data_point : DataPoint ℝ)
+    (label_in_range : GET_LABEL data_point ∈ label_range) :
+    let stride : RealFunction → RealFunction :=
+      fun a_model => fun input => a_model (2 * input)
+    let strided_model := stride^[stride_count] model
+    let squeeze_factor : ℝ := 2 ^ stride_count                           -- one factor of two per stride
+    let vertical_error   := GET_VERTICAL_ERROR strided_model data_point
+    let nearest_distance := GET_NEAREST_DISTANCE strided_model data_point
+    let slope_bound      := √(1 + (squeeze_factor * slope_limit) ^ 2)    -- Pythagoras: 1 across, the strided slope up
+    let lower_bound      := vertical_error / slope_bound
+    let upper_bound      := reach / squeeze_factor
+    lower_bound ≤ nearest_distance ∧ nearest_distance ≤ upper_bound := by
+  intro stride strided_model squeeze_factor vertical_error nearest_distance
+    slope_bound lower_bound upper_bound
+  have as_a_squeeze : strided_model = COMPRESS (2 ^ stride_count) model :=
+    striding_many_times_is_squeezing_by_two_to_the_number_of_strides model stride_count
+  have squeeze_pos : (0 : ℝ) < 2 ^ stride_count := by positivity
+  refine ⟨?_, ?_⟩
+  · have sandwich :=
+      vertical_error_is_at_most_stretch_times_nearest_distance
+        (squeezing_multiplies_the_slope_limit slope_is_bounded
+          ⟨2 ^ stride_count, squeeze_pos.le⟩)
+        data_point
+    change GET_VERTICAL_ERROR (COMPRESS (2 ^ stride_count) model) data_point
+        ≤ √(1 + ((2 : ℝ) ^ stride_count * (slope_limit : ℝ)) ^ 2)
+          * GET_NEAREST_DISTANCE (COMPRESS (2 ^ stride_count) model) data_point
+      at sandwich
+    simp only [lower_bound, vertical_error, nearest_distance, slope_bound,
+      squeeze_factor, as_a_squeeze]
+    rw [div_le_iff₀' (by positivity)]
+    exact sandwich
+  · simp only [nearest_distance, upper_bound, squeeze_factor, as_a_squeeze]
+    exact nearest_distance_is_at_most_reach
+      (model_covers.squeezing_divides_the_reach squeeze_pos)
+      data_point label_in_range
+
+/-- **Claim 4 for a strided signal.** A signal that reaches every label within
+`reach`, strided `stride_count` times, fits any target with values in range
+after a warp that moves no position by more than `reach / 2 ^ stride_count`. -/
+theorem a_strided_signal_fits_any_target_after_a_warp_halved_by_each_stride
+    {reach : ℝ}
+    {label_range : Set ℝ}
+    (model_covers : COVERS_WITHIN model reach label_range)
+    (stride_count : ℕ)
+    (target : Model ℝ)
+    (target_in_range : ∀ input, target input ∈ label_range) :
+    let stride : RealFunction → RealFunction :=
+      fun a_model => fun input => a_model (2 * input)
+    let strided_model := stride^[stride_count] model
+    let max_shift : ℝ := reach / 2 ^ stride_count  -- halves with every stride
+    ∃ warp : WarpOver ℝ,
+      (∀ input, dist input (warp input) ≤ max_shift)
+        ∧ ∀ input, strided_model (warp input) = target input := by
+  intro stride strided_model max_shift
+  have as_a_squeeze : strided_model = COMPRESS (2 ^ stride_count) model :=
+    striding_many_times_is_squeezing_by_two_to_the_number_of_strides model stride_count
+  have squeeze_pos : (0 : ℝ) < 2 ^ stride_count := by positivity
+  rw [as_a_squeeze]
+  exact covering_model_fits_any_target_after_a_small_warp
+    (model_covers.squeezing_divides_the_reach squeeze_pos) target target_in_range
+
+/-- **Claims 2 and 3 for a strided random signal.** For a random signal that
+meets the three conditions of the theorem for any function: after
+`stride_count` strides the average nearest distance is at most
+`reach / 2 ^ stride_count`, and the average loss is the same after any two
+numbers of strides. The strided random signal is the squeezed one
+(`a_strided_draw_is_a_draw_of_the_squeezed_random_signal`). -/
+theorem strides_bring_a_random_signal_closer_and_leave_its_loss_alone
+    {random_signal : RandomFunction ℝ}
+    {reach : ℝ}
+    {slope_limit : SlopeLimit}
+    {label_range : Set ℝ}
+    (meets_the_conditions :
+      MEETS_THE_CONDITIONS_OF_THE_THEOREM random_signal reach slope_limit
+        label_range)
+    {loss_fn : RealFunction}
+    (loss_is_measurable : Measurable loss_fn)
+    (data_distribution : DataDistributionOver ℝ)
+    [MeasureTheory.IsProbabilityMeasure data_distribution]
+    (labels_in_range :
+      ∀ᵐ data_point ∂data_distribution,
+        GET_LABEL data_point ∈ label_range)
+    (stride_count other_count : ℕ) :
+    let strided_signal := random_signal.compress (2 ^ stride_count)
+    let other_strided_signal := random_signal.compress (2 ^ other_count)
+    let average_distance :=
+      strided_signal.expected GET_NEAREST_DISTANCE data_distribution
+    let average_loss :=
+      strided_signal.expected (GET_RESIDUAL_LOSS loss_fn) data_distribution
+    let other_average_loss :=
+      other_strided_signal.expected (GET_RESIDUAL_LOSS loss_fn) data_distribution
+    average_distance ≤ reach / 2 ^ stride_count
+      ∧ average_loss = other_average_loss := by
+  intro strided_signal other_strided_signal average_distance average_loss
+    other_average_loss
+  have squeeze_pos : (0 : ℝ) < 2 ^ stride_count := by positivity
+  refine ⟨?_, ?_⟩
+  · exact expected_nearest_distance_is_at_most_reach
+      (random_signal.compress (2 ^ stride_count))
+      (fun parameters =>
+        (meets_the_conditions.every_draw_covers parameters).squeezing_divides_the_reach
+          squeeze_pos)
+      data_distribution labels_in_range
+  · exact equal_marginals_give_equal_expected_loss loss_is_measurable
+      (squeezing_does_not_change_the_marginals random_signal
+        meets_the_conditions.marginals_are_homogeneous
+        (2 ^ stride_count) (2 ^ other_count))
+      data_distribution
 
 end SquigglyLine

@@ -111,6 +111,70 @@ theorem bump_is_the_unit_bump_squeezed
   funext offset
   simp [GET_BUMP, COMPRESS, div_eq_inv_mul]
 
+/-! ### Is one bump an instance of the theorem for any function?
+
+In plain English. The theorem for any function asks that the model reach every
+label of the range from every input, within one fixed distance. One bump does
+this only near its centre. From its centre, a bump of width `width` reaches a
+label at `width` times the distance at which the unit bump reaches it, so the
+reach from the centre is divided by the squeeze `1 / width`: this is the reach
+half of claim 1, at the centre. Away from the centre it fails. The bump is 1
+only at its centre, so an input further than the reach from the centre has no
+input within the reach where the bump is 1. So one bump does not meet the first
+condition of the theorem on the whole line, for any reach, and the claims that
+need it (closer by the squeeze, the vanishing distance, the warp) are not
+given by that theorem for a bump placed far from the data. -/
+
+/-- **From its centre, a narrower bump reaches each label sooner.** If the unit
+bump takes the value `label` within `reach` of its centre, the bump of width
+`width` takes it within `width * reach` of its centre. -/
+theorem a_bump_reaches_each_label_from_its_centre_within_width_times_the_unit_reach
+    {width reach label : ℝ}
+    (width_pos : 0 < width)
+    (unit_bump_reaches :
+      ∃ unit_offset, |unit_offset| ≤ reach ∧ GET_BUMP 1 unit_offset = label) :
+    let squeezed_reach := width * reach  -- the squeeze is `1 / width`
+    ∃ offset, |offset| ≤ squeezed_reach ∧ GET_BUMP width offset = label := by
+  intro squeezed_reach
+  obtain ⟨unit_offset, unit_offset_is_near, unit_bump_hits⟩ := unit_bump_reaches
+  refine ⟨width * unit_offset, ?_, ?_⟩
+  · rw [abs_mul, abs_of_pos width_pos]
+    exact mul_le_mul_of_nonneg_left unit_offset_is_near width_pos.le
+  · rw [← unit_bump_hits]
+    simp only [GET_BUMP]
+    rw [mul_div_cancel_left₀ _ width_pos.ne', div_one]
+
+/-- **One bump does not reach every label from far away.** The bump is 1 only
+at its centre. So for any reach, an input further than the reach from the
+centre has no input within the reach where the bump is 1: one bump does not
+meet the covering condition of the theorem for any function on the whole
+line. -/
+theorem one_bump_does_not_cover_the_whole_line
+    {width : ℝ}
+    (width_ne_zero : width ≠ 0)
+    (reach : ℝ)
+    {label_range : Set ℝ}
+    (one_is_a_label : (1 : ℝ) ∈ label_range) :
+    ¬ COVERS_WITHIN (GET_BUMP width) reach label_range := by
+  intro bump_covers
+  -- An input further than the reach from the centre.
+  obtain ⟨other_input, is_near, hits_one⟩ :=
+    bump_covers (|reach| + 1) 1 one_is_a_label
+  -- The bump is 1 only at the centre.
+  have exponent_is_zero : -(other_input / width) ^ 2 / 2 = 0 :=
+    Real.exp_eq_one_iff _ |>.mp hits_one
+  have other_input_is_the_centre : other_input = 0 := by
+    have square_is_zero : (other_input / width) ^ 2 = 0 := by linarith
+    have ratio_is_zero : other_input / width = 0 := by
+      simpa using square_is_zero
+    rcases div_eq_zero_iff.mp ratio_is_zero with at_centre | no_width
+    · exact at_centre
+    · exact absurd no_width width_ne_zero
+  -- But the centre is further than the reach from that input.
+  rw [other_input_is_the_centre, Real.dist_eq, sub_zero,
+    abs_of_nonneg (by positivity)] at is_near
+  linarith [le_abs_self reach]
+
 /-- The unit bump never climbs faster than one. -/
 theorem unit_bump_slope_is_at_most_one :
     let unit_bump := GET_BUMP 1

@@ -52,8 +52,11 @@ noncomputable def GET_TENT_WAVE (input : ℝ) : ℝ :=
 
 /-- Adding a whole number to the input does not change the tent wave. -/
 theorem tent_wave_ignores_a_whole_number_shift
-    (input : ℝ) (whole_number : ℤ) :
-    GET_TENT_WAVE (input + whole_number) = GET_TENT_WAVE input := by
+    (input : ℝ)
+    (whole_number : ℤ) :
+    let shifted_input : ℝ := input + whole_number
+    GET_TENT_WAVE shifted_input = GET_TENT_WAVE input := by
+  unfold_named_pieces
   unfold GET_TENT_WAVE
   rw [round_add_intCast]
   push_cast
@@ -62,25 +65,33 @@ theorem tent_wave_ignores_a_whole_number_shift
 
 /-- The tent wave repeats every whole number. -/
 theorem tent_wave_repeats_every_whole_number :
-    Function.Periodic GET_TENT_WAVE 1 := by
+    let period : ℝ := 1  -- the gap between two whole numbers
+    Function.Periodic GET_TENT_WAVE period := by
+  unfold_named_pieces
   intro input
   simpa using tent_wave_ignores_a_whole_number_shift input 1
 
 /-- The tent wave is even: it has the same value at `-input` and `input`. -/
-theorem tent_wave_is_even (input : ℝ) :
-    GET_TENT_WAVE (-input) = GET_TENT_WAVE input := by
+theorem tent_wave_is_even
+    (input : ℝ) :
+    let mirrored_input := -input
+    GET_TENT_WAVE mirrored_input = GET_TENT_WAVE input := by
+  unfold_named_pieces
   unfold GET_TENT_WAVE
   congr 1
   -- The nearest whole number to `-input` is no further than `-round(input)`, and the other way round.
-  have minus_is_no_further : |-input - round (-input)| ≤ |input - round input| := by
+  have minus_is_no_further :
+      |-input - round (-input)| ≤ |input - round input| := by
     have nearest := round_le (-input) (-round input)
     push_cast at nearest
     rwa [show -input - -(round input : ℝ) = -(input - round input) by ring,
       abs_neg] at nearest
-  have plus_is_no_further : |input - round input| ≤ |-input - round (-input)| := by
+  have plus_is_no_further :
+      |input - round input| ≤ |-input - round (-input)| := by
     have nearest := round_le input (-round (-input))
     push_cast at nearest
-    rwa [show input - -(round (-input) : ℝ) = -(-input - round (-input)) by ring,
+    rwa [show input - -(round (-input) : ℝ)
+        = -(-input - round (-input)) by ring,
       abs_neg] at nearest
   exact le_antisymm minus_is_no_further plus_is_no_further
 
@@ -89,7 +100,9 @@ wave is twice the size of the input. -/
 theorem tent_wave_near_zero
     {input : ℝ}
     (input_is_small : |input| ≤ 1 / 2) :
-    GET_TENT_WAVE input = 2 * |input| := by
+    let twice_the_size := 2 * |input|  -- there and back to the nearest whole number, 0
+    GET_TENT_WAVE input = twice_the_size := by
+  unfold_named_pieces
   unfold GET_TENT_WAVE
   congr 1
   refine le_antisymm (by simpa using round_le input 0) ?_
@@ -109,18 +122,23 @@ theorem tent_wave_near_zero
 theorem tent_wave_is_the_tent_on_the_unit_interval
     {input : ℝ}
     (input_in_unit : input ∈ Set.Icc (0 : ℝ) 1) :
-    GET_TENT_WAVE input = APPLY_TENT input := by
+    let wave_value := GET_TENT_WAVE input
+    let tent_value := APPLY_TENT input
+    wave_value = tent_value := by
+  unfold_named_pieces
   rcases le_total input (1 / 2) with input_in_left_half | input_in_right_half
   · -- Left half: the nearest whole number is 0.
-    rw [tent_wave_near_zero (by rw [abs_of_nonneg input_in_unit.1]; exact input_in_left_half),
+    rw [tent_wave_near_zero
+        (by rw [abs_of_nonneg input_in_unit.1]; exact input_in_left_half),
       abs_of_nonneg input_in_unit.1,
       tent_rises_left_of_the_fold input_in_unit.1 input_in_left_half]
   · -- Right half: the nearest whole number is 1.
     have shifted : GET_TENT_WAVE input = GET_TENT_WAVE (input - 1) := by
-      have := tent_wave_ignores_a_whole_number_shift (input - 1) 1
-      simpa using this
+      have one_step_on := tent_wave_ignores_a_whole_number_shift (input - 1) 1
+      simpa using one_step_on
     rw [shifted,
-      tent_wave_near_zero (by rw [abs_of_nonpos (by linarith [input_in_unit.2])]; linarith),
+      tent_wave_near_zero
+        (by rw [abs_of_nonpos (by linarith [input_in_unit.2])]; linarith),
       abs_of_nonpos (by linarith [input_in_unit.2]),
       tent_falls_right_of_the_fold input_in_right_half]
     ring
@@ -139,12 +157,14 @@ theorem tent_layers_are_the_tent_wave_at_a_scaled_input
   induction layer_count generalizing input with
   | zero =>
     -- One layer is the tent itself.
-    rw [pow_zero, one_mul, tent_wave_is_the_tent_on_the_unit_interval input_in_unit]
+    rw [pow_zero, one_mul,
+      tent_wave_is_the_tent_on_the_unit_interval input_in_unit]
     rfl
   | succ layer_count fewer_layers =>
     -- Peel off the first layer, and use the shorter network on its output.
     rw [Function.iterate_succ_apply,
-      fewer_layers (tent_keeps_the_unit_interval input_in_unit.1 input_in_unit.2)]
+      fewer_layers
+        (tent_keeps_the_unit_interval input_in_unit.1 input_in_unit.2)]
     rcases le_total input (1 / 2) with input_in_left_half | input_in_right_half
     · -- Left half: the first layer doubles the input.
       rw [tent_rises_left_of_the_fold input_in_unit.1 input_in_left_half]
@@ -166,7 +186,9 @@ theorem tent_layers_are_the_tent_wave_at_a_scaled_input
 
 /-- **Steeper.** The tent wave has slope at most 2. -/
 theorem tent_wave_has_slope_at_most_two :
-    LipschitzWith 2 GET_TENT_WAVE := by
+    let steepest_slope : SlopeLimit := 2  -- the tent climbs 1 over half a period
+    LipschitzWith steepest_slope GET_TENT_WAVE := by
+  unfold_named_pieces
   -- The distance to the nearest whole number changes by at most the change of the input.
   have one_way : ∀ input other_input : ℝ,
       |input - round input| - |other_input - round other_input|
@@ -186,13 +208,15 @@ theorem tent_wave_has_slope_at_most_two :
       |(|input - round input| - |other_input - round other_input|)|
         ≤ |input - other_input| :=
     abs_le.mpr ⟨by linarith, by linarith⟩
-  simpa using mul_le_mul_of_nonneg_left change_is_small (by norm_num : (0 : ℝ) ≤ 2)
+  simpa using mul_le_mul_of_nonneg_left change_is_small
+    (by norm_num : (0 : ℝ) ≤ 2)
 
 /-- **Closer.** The tent wave, shifted by any amount, takes every value of
 the unit interval within half a period of every input. -/
 theorem shifted_tent_wave_covers_the_unit_interval_within_half_a_period
     (shift : ℝ) :
-    let shifted_tent_wave : Model ℝ := fun input => GET_TENT_WAVE (input + shift)
+    let shifted_tent_wave : Model ℝ :=
+      fun input => GET_TENT_WAVE (input + shift)
     let half_period : ℝ := 1 / 2
     let unit_interval := Set.Icc (0 : ℝ) 1
     COVERS_WITHIN shifted_tent_wave half_period unit_interval := by
@@ -241,7 +265,8 @@ theorem shifted_tent_wave_covers_the_unit_interval_within_half_a_period
 
 instance : Fact ((0 : ℝ) < 1) := ⟨one_pos⟩
 
-/-- One period of the tent wave, as a function on the circle of circumference 1. -/
+/-- One period of the tent wave, as a function on the circle of circumference 1.
+Python: `lambda phase: GET_TENT_WAVE(phase % 1)`. -/
 noncomputable def GET_TENT_WAVE_PROFILE : Profile 1 :=
   tent_wave_repeats_every_whole_number.lift
 
@@ -262,10 +287,14 @@ noncomputable def MAKE_RANDOM_TENT_WAVE : RandomFunction ℝ :=
 /-- A draw of the random tent wave is the tent wave shifted by a real number. -/
 theorem random_tent_wave_is_the_tent_wave_shifted
     (shift : ℝ) :
-    MAKE_RANDOM_TENT_WAVE.eval (shift : AddCircle (1 : ℝ))
-      = fun input => GET_TENT_WAVE (input + shift) := by
+    let drawn_phase : AddCircle (1 : ℝ) := (shift : AddCircle (1 : ℝ))
+    let drawn_wave := MAKE_RANDOM_TENT_WAVE.eval drawn_phase
+    let shifted_wave : Model ℝ := fun input => GET_TENT_WAVE (input + shift)
+    drawn_wave = shifted_wave := by
+  unfold_named_pieces
   funext input
-  show GET_TENT_WAVE_PROFILE (↑(1 * input) + ↑shift) = GET_TENT_WAVE (input + shift)
+  show GET_TENT_WAVE_PROFILE (↑(1 * input) + ↑shift)
+    = GET_TENT_WAVE (input + shift)
   rw [one_mul, ← AddCircle.coe_add]
   rfl
 
@@ -320,7 +349,8 @@ theorem tent_layers_are_the_tent_wave_squeezed
   show APPLY_TENT^[layer_count + 1] input
     = GET_TENT_WAVE (2 ^ layer_count * input + 0)
   rw [add_zero]
-  exact tent_layers_are_the_tent_wave_at_a_scaled_input layer_count input_in_unit
+  exact tent_layers_are_the_tent_wave_at_a_scaled_input layer_count
+    input_in_unit
 
 /-! ## The warp, for the network itself -/
 
