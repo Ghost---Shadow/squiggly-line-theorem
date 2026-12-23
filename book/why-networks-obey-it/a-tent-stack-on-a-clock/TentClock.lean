@@ -977,6 +977,68 @@ theorem the_expected_squared_error_of_a_readout_weight_is_least_at_the_decay_noi
     field_simp
     ring
 
+/-! ## A squeeze commutes with the whitening
+
+In plain English. The features are a table: one row for each place on the
+clock, one column for each wave. A squeeze by a factor that has an inverse on
+the clock sends each place to another place and misses none, so it only
+reorders the rows of the table. The table of inner products of the columns
+(the Gram matrix) adds over all the rows, so it does not change when the rows
+are reordered. The whitening is computed from that table alone, whatever rule
+is used (the inverse square root for the symmetric whitening). So the squeezed
+features are whitened by the same matrix, and whitening the squeezed features
+gives the whitened features, squeezed. -/
+
+section SqueezeAndWhitening
+
+variable {Place Wave : Type*} [Fintype Place] [Fintype Wave]
+
+omit [Fintype Wave] in
+/-- **Reordering the rows of the features does not change their Gram matrix.** -/
+theorem reordering_the_places_does_not_change_the_gram_matrix
+    (features : Matrix Place Wave ℝ)
+    (reorder : Equiv.Perm Place) :
+    let reordered_features := features.submatrix reorder id  -- row `place` is the old row `reorder place`
+    reordered_features.transpose * reordered_features
+      = features.transpose * features := by
+  intro reordered_features
+  ext wave other_wave
+  simp only [Matrix.mul_apply, Matrix.transpose_apply, reordered_features,
+    Matrix.submatrix_apply, id_eq]
+  exact Equiv.sum_comp reorder fun place => features place wave * features place other_wave
+
+/-- **A squeeze commutes with the whitening.** If a squeeze only reorders the
+places on the clock, then whitening the squeezed features gives the whitened
+features, squeezed. This holds for any rule that computes the whitening matrix
+from the Gram matrix; the symmetric whitening uses its inverse square root. -/
+theorem a_squeeze_commutes_with_the_whitening
+    (features : Matrix Place Wave ℝ)
+    (squeeze : Equiv.Perm Place)
+    (get_whitening_matrix : Matrix Wave Wave ℝ → Matrix Wave Wave ℝ) :
+    let whiten : Matrix Place Wave ℝ → Matrix Place Wave ℝ :=
+      fun some_features =>
+        some_features * get_whitening_matrix (some_features.transpose * some_features)
+    let squeezed_features := features.submatrix squeeze id
+    whiten squeezed_features = (whiten features).submatrix squeeze id := by
+  intro whiten squeezed_features
+  simp only [whiten, squeezed_features]
+  rw [reordering_the_places_does_not_change_the_gram_matrix features squeeze]
+  ext place wave
+  simp [Matrix.mul_apply]
+
+/-- **On a clock, multiplying by a factor that has an inverse reorders the
+places.** So the squeeze by such a factor is a reordering, and the two
+theorems above apply to it. -/
+theorem a_squeeze_by_a_factor_with_an_inverse_reorders_the_clock
+    {clock_size : ℕ}
+    (factor : (ZMod clock_size)ˣ) :
+    let squeeze : ZMod clock_size → ZMod clock_size := fun place => factor * place
+    Function.Bijective squeeze := by
+  intro squeeze
+  exact (Units.mulLeft factor).bijective
+
+end SqueezeAndWhitening
+
 end TentClock
 
 end SquigglyLine

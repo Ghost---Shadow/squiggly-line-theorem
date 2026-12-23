@@ -139,6 +139,37 @@ theorem a_bump_reaches_each_label_from_its_centre_within_width_times_the_unit_re
 
 **Why it is true.** Multiply the offset found for the unit bump by `width`.
 
+**The distance itself does not vanish.** The failure of the covering condition is a failure of the claim, not
+only of the route to it:
+
+```lean
+/-- **The distance to one bump does not vanish as the bump narrows.** Once the
+width is at most a quarter of the distance from the centre to the data point,
+the nearest distance is at least the smaller of half that distance and
+`1 - exp (-2)`, which is about 0.86, whatever the width. -/
+theorem the_distance_to_one_bump_does_not_vanish_as_the_bump_narrows
+    {width : ℝ}
+    (width_pos : 0 < width)
+    {place : ℝ}
+    (bump_is_narrow : 4 * width ≤ place) :
+    let data_point : DataPoint ℝ := (place, 1)
+    let nearest_distance := GET_NEAREST_DISTANCE (GET_BUMP width) data_point
+    min (place / 2) (1 - exp (-2)) ≤ nearest_distance := by
+```
+
+*Read aloud:* take a data point with label 1 at the place `place`, and a bump centred at 0 whose width is at
+most a quarter of `place`. The nearest distance from the point to the curve of the bump is at least the smaller
+of `place / 2` and `1 - exp (-2)`, about 0.86, whatever the width.
+
+**Why it is true.** A point of the curve is over an input within `place / 2` of the centre, and then it is at
+least `place / 2` to the side of the data point; or it is over an input further out, where the bump is at most
+its value half way to the point, and then it is at least 1 minus that value below the data point
+(`one_bump_stays_away_from_a_data_point_off_its_centre`, which holds for every width). For a narrow bump the
+value half way is at most `exp (-2)`.
+
+The bound is not the best one: **measured**, the distance tends to the smaller of `place` and 1 (0.499 at
+`place = 0.5`, 1.000 at `place = 2`), and the theorem gives 0.25 and 0.86.
+
 **Rests on** the definition of the bump (`GET_BUMP`) and, for the second statement of the failure, on
 `COVERS_WITHIN`, the first of the three conditions of [the theorem for any function](../../the-squiggly-line-theorem/any-function/README.md).
 
@@ -209,7 +240,7 @@ does it show double descent, and what does each habit of training do to it. The 
 | Claim | Status | Why |
 |---|---|---|
 | Squeezed | proved+proved-false | **Proved:** the slope is at most the size of the weights times the stretch of the lift (`lifted_model_slope_is_at_most_tilt_times_stretch`), the Fourier lift stretches by at most `frequency` (`fourier_lift_stretches_at_most_by_its_frequency`), and from its centre a bump of width `width` reaches each label at `width` times the unit reach, so the reach from the centre is divided by the squeeze `1 / width` (`a_bump_reaches_each_label_from_its_centre_within_width_times_the_unit_reach`). **Proved false:** that one bump reaches every label from every input within a fixed reach (`one_bump_does_not_cover_the_whole_line`). **Measured**: in 2000 random models the largest ratio of the slope to its bound was 1.000. See [Is one bump an instance?](#is-one-bump-an-instance-of-the-theorem-for-any-function). |
-| Vanishes | argued | Narrow bumps at the data reach every label. What is proved is a fit, not an average: once the bumps hardly overlap, they fit any labels exactly (`bumps_fit_when_narrower_than_the_gap`). **Measured**: with 10 inputs 0.5 apart, bumps of widths 0.02, 0.05 and 0.1 fit random labels to `1e-17`. The covering condition is proved false for one bump (`one_bump_does_not_cover_the_whole_line`), so the general theorem does not give this claim. |
+| Vanishes | argued+proved-false | **Proved false** for one bump away from the data: the nearest distance to a data point with label 1 off the centre stays above the smaller of half its distance to the centre and 0.86, however narrow the bump (`the_distance_to_one_bump_does_not_vanish_as_the_bump_narrows`). **Argued** for bumps at the data: narrow bumps at the data reach every label. What is proved is a fit, not an average: once the bumps hardly overlap, they fit any labels exactly (`bumps_fit_when_narrower_than_the_gap`). **Measured**: with 10 inputs 0.5 apart, bumps of widths 0.02, 0.05 and 0.1 fit random labels to `1e-17`. The covering condition is proved false for one bump (`one_bump_does_not_cover_the_whole_line`), so the general theorem does not give this claim. |
 | Flat | open | The page says nothing about the loss at the start. With one frequency the Fourier lift is the sine of the chapter [The theorem for sines](../../the-squiggly-line-theorem/the-sine/README.md), where the claim is proved. For several frequencies and for bumps it is not asked here. |
 | Warp | open | No warp of the input is stated for a lifted model. With one frequency the model is the sine, and the warp of the chapter [The theorem for sines](../../the-squiggly-line-theorem/the-sine/README.md) is the one that applies. The covering condition is proved false for one bump, so the general theorem gives no warp for it; what is proved for bumps is the exact fit (`bumps_fit_when_narrower_than_the_gap`). |
 | Learns faster | open | The weights are trained here only to check the kernel trick: 300 gradient steps on 8 data points and 40 weights, with a match to `2e-14`. No run compares the speed of training across frequencies or widths ([A model that learns](../../the-squiggly-line-theorem/a-model-that-learns/README.md) is the place). |
@@ -280,8 +311,9 @@ A lift that is **learned**. In a deep network the earlier layers are the
 lift, and training changes them. Everything here holds for the lift as
 it stands at one moment.
 
-The average distance and the warp for bump networks. One bump does not meet the covering condition, and no
-theorem here says that a row of bumps does; the row in the figure above is **measured** only.
+The average distance and the warp for bump networks. One bump does not meet the covering condition, and its
+distance to a data point off its centre is proved not to vanish. No theorem here says that a row of bumps meets
+the condition; the row in the figure above is **measured** only.
 
 ## Check yourself
 

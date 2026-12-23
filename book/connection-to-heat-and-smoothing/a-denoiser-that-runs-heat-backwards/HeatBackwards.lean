@@ -13,9 +13,10 @@ that heat run backwards?
 
 **It is not.** Two things are proved, and they pull apart.
 
-*Heat cannot be run backwards on a curve.* Heat multiplies a wave of frequency
-`k` by `exp(-k² * time)`, so undoing it multiplies by `exp(k² * time)`. Take a
-wave of amplitude `exp(k² * time)`. Heat turns it into a wave of amplitude one.
+*Heat cannot be run backwards on a curve.* Heat multiplies a wave by
+`exp(-frequency² * time)`, so undoing it multiplies by
+`exp(frequency² * time)`. Take a wave of amplitude `exp(frequency² * time)`.
+Heat turns it into a wave of amplitude one.
 So two curves that are within one of each other after heat can have been any
 distance apart before it: nothing with a slope limit undoes heat. The squeeze
 moves this cliff. Squeezing a curve by a factor and heating it is heating it
@@ -119,10 +120,11 @@ theorem heat_after_a_squeeze_is_a_squeeze_after_heat_for_the_squeeze_squared_tim
     (time : ℝ≥0)
     (curve : RealFunction)
     (squeeze_factor_ne_zero : squeeze_factor ≠ 0) :
-    let longer_time : ℝ≥0 :=
-      ⟨squeeze_factor ^ 2, sq_nonneg squeeze_factor⟩ * time  -- `squeeze_factor² * time`
+    let factor_squared : ℝ≥0 := ⟨squeeze_factor ^ 2, sq_nonneg squeeze_factor⟩
+    let longer_time := factor_squared * time                 -- `squeeze_factor² * time`
+    let heated_longer := APPLY_HEAT longer_time curve
     let squeezed_then_heated := APPLY_HEAT time (COMPRESS squeeze_factor curve)
-    let heated_then_squeezed := COMPRESS squeeze_factor (APPLY_HEAT longer_time curve)
+    let heated_then_squeezed := COMPRESS squeeze_factor heated_longer
     squeezed_then_heated = heated_then_squeezed := by
   unfold_named_pieces
   funext input
@@ -139,7 +141,8 @@ theorem heat_after_a_squeeze_is_a_squeeze_after_heat_for_the_squeeze_squared_tim
   have stretch_is_an_equivalence :
       (gaussianReal 0 (2 * time)).map (squeeze_factor * ·)
         = (gaussianReal 0 (2 * time)).map
-            (MeasurableEquiv.mulLeft₀ squeeze_factor squeeze_factor_ne_zero) := rfl
+            (MeasurableEquiv.mulLeft₀ squeeze_factor
+              squeeze_factor_ne_zero) := rfl
   rw [stretch_is_an_equivalence, integral_map_equiv]
   simp only [MeasurableEquiv.coe_mulLeft₀, mul_add]
 
@@ -174,7 +177,8 @@ theorem heat_turns_the_wave_grown_by_exp_frequency_squared_time_back_into_the_wa
       frequency phase time
   rw [heat_fades_the_grown_wave]
   funext input
-  rw [mul_assoc amplitude, ← Real.exp_add, add_neg_cancel, Real.exp_zero, mul_one]
+  rw [mul_assoc amplitude, ← Real.exp_add, add_neg_cancel, Real.exp_zero,
+    mul_one]
 
 /-- **Nothing with a slope limit undoes heat.** Fix a heat time greater than
 zero and any distance. There are two curves that are within one of each other
@@ -188,10 +192,15 @@ theorem two_curves_within_one_after_heat_can_be_any_distance_apart_before_it
     (time : ℝ≥0)
     (time_pos : 0 < time)
     (distance : ℝ) :
+    let heat := APPLY_HEAT time
+    let close_after_heat := fun curve other_curve : RealFunction =>
+      ∀ any_input, |heat curve any_input - heat other_curve any_input| ≤ 1
+    let far_apart_before := fun (curve other_curve : RealFunction) (input : ℝ) =>
+      distance < |curve input - other_curve input|
     ∃ curve other_curve : RealFunction, ∃ input : ℝ,
-      (∀ any_input,
-        |APPLY_HEAT time curve any_input - APPLY_HEAT time other_curve any_input| ≤ 1)
-      ∧ distance < |curve input - other_curve input| := by
+      close_after_heat curve other_curve
+        ∧ far_apart_before curve other_curve input := by
+  unfold_named_pieces
   have time_real_pos : (0 : ℝ) < time := by exact_mod_cast time_pos
   -- a frequency at least one, with `frequency * time` above the distance
   let frequency : ℝ := (|distance| + 1) / time + 1
@@ -203,28 +212,33 @@ theorem two_curves_within_one_after_heat_can_be_any_distance_apart_before_it
   have exponent_is_above_the_distance : distance < frequency ^ 2 * time := by
     have square_is_at_least_the_frequency : frequency ≤ frequency ^ 2 := by
       nlinarith
-    have : frequency * time ≤ frequency ^ 2 * time :=
-      mul_le_mul_of_nonneg_right square_is_at_least_the_frequency time_real_pos.le
-    have : distance ≤ |distance| := le_abs_self distance
+    have times_time_too : frequency * time ≤ frequency ^ 2 * time :=
+      mul_le_mul_of_nonneg_right square_is_at_least_the_frequency
+        time_real_pos.le
+    have distance_is_at_most_its_size : distance ≤ |distance| :=
+      le_abs_self distance
     linarith
+  -- the two curves: a grown wave that peaks at zero, and the flat curve
   refine ⟨fun input => 1 * Real.exp (frequency ^ 2 * time)
-            * Real.sin (frequency * input + Real.pi / 2),
+            * Real.sin (frequency * input + PI / 2),
           fun _ => 0, 0, ?_, ?_⟩
   · intro any_input
     have heated_is_the_wave :
         APPLY_HEAT time (fun input : ℝ => 1 * Real.exp (frequency ^ 2 * time)
-            * Real.sin (frequency * input + Real.pi / 2))
-          = fun input : ℝ => 1 * Real.sin (frequency * input + Real.pi / 2) :=
+            * Real.sin (frequency * input + PI / 2))
+          = fun input : ℝ => 1 * Real.sin (frequency * input + PI / 2) :=
       heat_turns_the_wave_grown_by_exp_frequency_squared_time_back_into_the_wave
-        1 frequency (Real.pi / 2) time
+        1 frequency (PI / 2) time
     have heated_flat_is_flat : APPLY_HEAT time (fun _ => 0) any_input = 0 := by
       simp [APPLY_HEAT]
     rw [heated_is_the_wave, heated_flat_is_flat]
     simp only [sub_zero, one_mul]
     exact Real.abs_sin_le_one _
-  · simp only [mul_zero, zero_add, Real.sin_pi_div_two, sub_zero, one_mul, mul_one]
+  · simp only [mul_zero, zero_add, Real.sin_pi_div_two, sub_zero, one_mul,
+      mul_one]
     rw [abs_of_pos (Real.exp_pos _)]
-    have : frequency ^ 2 * time + 1 ≤ Real.exp (frequency ^ 2 * time) :=
+    have exp_is_above_its_exponent :
+        frequency ^ 2 * time + 1 ≤ Real.exp (frequency ^ 2 * time) :=
       Real.add_one_le_exp _
     linarith
 
@@ -240,7 +254,8 @@ theorem noise_on_the_points_fades_every_wave_measured_on_them
     (frequency : ℝ)
     (phase : ℝ)
     (time : ℝ≥0) :
-    let wave := fun input : ℝ => amplitude * Real.sin (frequency * input + phase)
+    let angle := fun input : ℝ => frequency * input + phase
+    let wave := fun input : ℝ => amplitude * Real.sin (angle input)
     let fade := Real.exp (-(frequency ^ 2 * time))
     let clean_measure := ∑ i, wave (examples i)
     let noisy_measure :=
@@ -274,7 +289,8 @@ variable {Examples : Type*} [Fintype Examples]
 /-- The sum of one bell per example, each of width `noise_level`, at
 `noisy_input`. Divided by the number of examples and by
 `sqrt(2 * pi) * noise_level` it is the density of the noisy points.
-Python: `np.exp(-(noisy_input - examples) ** 2 / (2 * noise_level ** 2)).sum()`. -/
+Python:
+`np.exp(-(noisy_input - examples) ** 2 / (2 * noise_level ** 2)).sum()`. -/
 noncomputable def GET_BELL_SUM
     (noise_level : ℝ)
     (examples : Examples → ℝ)
@@ -298,19 +314,22 @@ lemma one_bell_has_the_slope_of_the_bell_times_the_offset_over_noise_squared
     (noise_level_ne_zero : noise_level ≠ 0) :
     let bell  := fun input : ℝ =>
       Real.exp (-(input - example_point) ^ 2 / (2 * noise_level ^ 2))
-    let slope := bell noisy_input * ((example_point - noisy_input) / noise_level ^ 2)
+    let offset := (example_point - noisy_input) / noise_level ^ 2
+    let slope := bell noisy_input * offset
     HasDerivAt bell slope noisy_input := by
   unfold_named_pieces
   have exponent_has_slope :
-      HasDerivAt (fun input : ℝ => -(input - example_point) ^ 2 / (2 * noise_level ^ 2))
+      HasDerivAt
+        (fun input : ℝ => -(input - example_point) ^ 2 / (2 * noise_level ^ 2))
         ((example_point - noisy_input) / noise_level ^ 2) noisy_input := by
     have square_has_slope :
         HasDerivAt (fun input : ℝ => (input - example_point) ^ 2)
           (2 * (noisy_input - example_point)) noisy_input := by
-      have := ((hasDerivAt_id' noisy_input).sub_const example_point).fun_pow 2
-      simpa using this
-    have := (square_has_slope.neg).div_const (2 * noise_level ^ 2)
-    convert this using 1
+      have power_rule :=
+        ((hasDerivAt_id' noisy_input).sub_const example_point).fun_pow 2
+      simpa using power_rule
+    have scaled := (square_has_slope.neg).div_const (2 * noise_level ^ 2)
+    convert scaled using 1
     field_simp
     ring
   exact exponent_has_slope.exp
@@ -321,10 +340,13 @@ theorem ideal_denoiser_on_the_line_is_a_ratio_of_two_sums
     (noise_level : ℝ)
     (examples : Examples → ℝ)
     (noisy_input : ℝ) :
-    let bell := fun i =>
-      Real.exp (-(noisy_input - examples i) ^ 2 / (2 * noise_level ^ 2))
+    let exponent := fun i =>
+      -(noisy_input - examples i) ^ 2 / (2 * noise_level ^ 2)
+    let bell := fun i => Real.exp (exponent i)
+    let weighted_sum := ∑ i, bell i * examples i
+    let bell_sum := GET_BELL_SUM noise_level examples noisy_input
     let denoised := DENOISE_IDEALLY noise_level examples noisy_input
-    let ratio    := (∑ i, bell i * examples i) / GET_BELL_SUM noise_level examples noisy_input
+    let ratio    := weighted_sum / bell_sum
     denoised = ratio := by
   unfold_named_pieces
   simp only [DENOISE_IDEALLY, ATTEND, APPLY_SOFTMAX, GET_BELL_SUM, smul_eq_mul,
@@ -351,7 +373,8 @@ theorem log_of_the_bell_sum_has_the_slope_of_the_pull_of_the_ideal_denoiser_over
     let pull_over_noise_squared := (denoised - noisy_input) / noise_level ^ 2
     HasDerivAt log_density pull_over_noise_squared noisy_input := by
   unfold_named_pieces
-  have bell_sum_pos := bell_sum_is_greater_than_zero noise_level examples noisy_input
+  have bell_sum_pos :=
+    bell_sum_is_greater_than_zero noise_level examples noisy_input
   have bell_sum_has_slope :
       HasDerivAt (fun input : ℝ => GET_BELL_SUM noise_level examples input)
         (∑ i, Real.exp (-(noisy_input - examples i) ^ 2 / (2 * noise_level ^ 2))
@@ -362,15 +385,18 @@ theorem log_of_the_bell_sum_has_the_slope_of_the_pull_of_the_ideal_denoiser_over
         noise_level (examples i) noisy_input noise_level_ne_zero
   have log_has_slope := bell_sum_has_slope.log bell_sum_pos.ne'
   convert log_has_slope using 1
-  rw [ideal_denoiser_on_the_line_is_a_ratio_of_two_sums noise_level examples noisy_input]
+  rw [ideal_denoiser_on_the_line_is_a_ratio_of_two_sums noise_level examples
+    noisy_input]
   have offsets_sum :
       ∑ i, Real.exp (-(noisy_input - examples i) ^ 2 / (2 * noise_level ^ 2))
           * ((examples i - noisy_input) / noise_level ^ 2)
-        = ((∑ i, Real.exp (-(noisy_input - examples i) ^ 2 / (2 * noise_level ^ 2))
+        = ((∑ i,
+              Real.exp (-(noisy_input - examples i) ^ 2 / (2 * noise_level ^ 2))
               * examples i)
             - noisy_input * GET_BELL_SUM noise_level examples noisy_input)
           / noise_level ^ 2 := by
-    simp only [GET_BELL_SUM, Finset.mul_sum, ← Finset.sum_sub_distrib, Finset.sum_div]
+    simp only [GET_BELL_SUM, Finset.mul_sum, ← Finset.sum_sub_distrib,
+      Finset.sum_div]
     exact Finset.sum_congr rfl fun i _ => by ring
   rw [offsets_sum]
   field_simp
@@ -390,7 +416,8 @@ theorem ideal_denoiser_is_the_input_plus_noise_squared_times_the_slope_of_the_lo
     denoised = noisy_input + noise_level ^ 2 * score := by
   unfold_named_pieces
   rw [(log_of_the_bell_sum_has_the_slope_of_the_pull_of_the_ideal_denoiser_over_noise_squared
-    noise_level examples noisy_input noise_level_ne_zero).deriv]
+    noise_level examples noisy_input
+    noise_level_ne_zero).deriv]
   field_simp
   ring
 
@@ -406,17 +433,18 @@ theorem ideal_denoiser_has_the_slope_of_the_spread_over_noise_squared
     (examples : Examples → ℝ)
     (noisy_input : ℝ)
     (noise_level_ne_zero : noise_level ≠ 0) :
-    let shares :=
-      APPLY_SOFTMAX fun j =>
-        -‖noisy_input - examples j‖ ^ 2 / (2 * noise_level ^ 2)  -- how likely each example is to be the clean one
+    let scores := fun j =>
+      -‖noisy_input - examples j‖ ^ 2 / (2 * noise_level ^ 2)
+    let shares := APPLY_SOFTMAX scores               -- how likely each example is to be the clean one
     let denoised := DENOISE_IDEALLY noise_level examples noisy_input
     let spread   := ∑ i, shares i * (examples i - denoised) ^ 2
-    HasDerivAt (DENOISE_IDEALLY noise_level examples) (spread / noise_level ^ 2)
-      noisy_input := by
+    let denoiser := DENOISE_IDEALLY noise_level examples
+    HasDerivAt denoiser (spread / noise_level ^ 2) noisy_input := by
   unfold_named_pieces
   -- the three sums the slope is made of
   set bell : Examples → ℝ := fun i =>
-    Real.exp (-(noisy_input - examples i) ^ 2 / (2 * noise_level ^ 2)) with bell_def
+    Real.exp (-(noisy_input - examples i) ^ 2 / (2 * noise_level ^ 2))
+    with bell_def
   set bell_sum : ℝ := ∑ i, bell i with bell_sum_def
   set first_sum : ℝ := ∑ i, bell i * examples i with first_sum_def
   set second_sum : ℝ := ∑ i, bell i * examples i ^ 2 with second_sum_def
@@ -425,17 +453,25 @@ theorem ideal_denoiser_has_the_slope_of_the_spread_over_noise_squared
   have denoiser_is_a_ratio :
       DENOISE_IDEALLY noise_level examples
         = fun input : ℝ =>
-          (∑ i, Real.exp (-(input - examples i) ^ 2 / (2 * noise_level ^ 2)) * examples i)
-            / ∑ i, Real.exp (-(input - examples i) ^ 2 / (2 * noise_level ^ 2)) := by
+          (∑ i,
+              Real.exp (-(input - examples i) ^ 2 / (2 * noise_level ^ 2))
+                * examples i)
+            / ∑ i,
+              Real.exp (-(input - examples i) ^ 2 / (2 * noise_level ^ 2)) := by
     funext input
-    exact ideal_denoiser_on_the_line_is_a_ratio_of_two_sums noise_level examples input
+    exact ideal_denoiser_on_the_line_is_a_ratio_of_two_sums noise_level
+      examples input
   have top_has_slope :
       HasDerivAt (fun input : ℝ =>
-          ∑ i, Real.exp (-(input - examples i) ^ 2 / (2 * noise_level ^ 2)) * examples i)
-        ((second_sum - noisy_input * first_sum) / noise_level ^ 2) noisy_input := by
-    have term_by_term := HasDerivAt.fun_sum (u := Finset.univ) fun i (_ : i ∈ Finset.univ) =>
-      (one_bell_has_the_slope_of_the_bell_times_the_offset_over_noise_squared
-        noise_level (examples i) noisy_input noise_level_ne_zero).mul_const (examples i)
+          ∑ i, Real.exp (-(input - examples i) ^ 2 / (2 * noise_level ^ 2))
+            * examples i)
+        ((second_sum - noisy_input * first_sum) / noise_level ^ 2)
+        noisy_input := by
+    have term_by_term :=
+      HasDerivAt.fun_sum (u := Finset.univ) fun i (_ : i ∈ Finset.univ) =>
+        (one_bell_has_the_slope_of_the_bell_times_the_offset_over_noise_squared
+          noise_level (examples i) noisy_input noise_level_ne_zero).mul_const
+          (examples i)
     convert term_by_term using 1
     simp only [second_sum_def, first_sum_def, bell_def, Finset.mul_sum,
       ← Finset.sum_sub_distrib, Finset.sum_div]
@@ -443,10 +479,12 @@ theorem ideal_denoiser_has_the_slope_of_the_spread_over_noise_squared
   have bottom_has_slope :
       HasDerivAt (fun input : ℝ =>
           ∑ i, Real.exp (-(input - examples i) ^ 2 / (2 * noise_level ^ 2)))
-        ((first_sum - noisy_input * bell_sum) / noise_level ^ 2) noisy_input := by
-    have term_by_term := HasDerivAt.fun_sum (u := Finset.univ) fun i (_ : i ∈ Finset.univ) =>
-      one_bell_has_the_slope_of_the_bell_times_the_offset_over_noise_squared
-        noise_level (examples i) noisy_input noise_level_ne_zero
+        ((first_sum - noisy_input * bell_sum) / noise_level ^ 2)
+        noisy_input := by
+    have term_by_term :=
+      HasDerivAt.fun_sum (u := Finset.univ) fun i (_ : i ∈ Finset.univ) =>
+        one_bell_has_the_slope_of_the_bell_times_the_offset_over_noise_squared
+          noise_level (examples i) noisy_input noise_level_ne_zero
     convert term_by_term using 1
     simp only [first_sum_def, bell_sum_def, bell_def, Finset.mul_sum,
       ← Finset.sum_sub_distrib, Finset.sum_div]
@@ -454,7 +492,8 @@ theorem ideal_denoiser_has_the_slope_of_the_spread_over_noise_squared
   have denoiser_has_the_slope_of_the_ratio :
       HasDerivAt (DENOISE_IDEALLY noise_level examples)
         (((second_sum - noisy_input * first_sum) / noise_level ^ 2 * bell_sum
-            - first_sum * ((first_sum - noisy_input * bell_sum) / noise_level ^ 2))
+            - first_sum
+              * ((first_sum - noisy_input * bell_sum) / noise_level ^ 2))
           / bell_sum ^ 2) noisy_input := by
     rw [denoiser_is_a_ratio]
     exact top_has_slope.fun_div bottom_has_slope bell_sum_pos.ne'
@@ -462,7 +501,8 @@ theorem ideal_denoiser_has_the_slope_of_the_spread_over_noise_squared
   -- the spread, written with the three sums
   have denoised_is_the_ratio :
       DENOISE_IDEALLY noise_level examples noisy_input = first_sum / bell_sum :=
-    ideal_denoiser_on_the_line_is_a_ratio_of_two_sums noise_level examples noisy_input
+    ideal_denoiser_on_the_line_is_a_ratio_of_two_sums noise_level examples
+      noisy_input
   have share_is_the_bell_over_the_bell_sum (i : Examples) :
       APPLY_SOFTMAX
           (fun j => -‖noisy_input - examples j‖ ^ 2 / (2 * noise_level ^ 2)) i
@@ -476,9 +516,11 @@ theorem ideal_denoiser_has_the_slope_of_the_spread_over_noise_squared
         = (second_sum - 2 * (first_sum / bell_sum) * first_sum
             + (first_sum / bell_sum) ^ 2 * bell_sum) / bell_sum :=
     calc ∑ i, APPLY_SOFTMAX
-              (fun j => -‖noisy_input - examples j‖ ^ 2 / (2 * noise_level ^ 2)) i
+              (fun j =>
+                -‖noisy_input - examples j‖ ^ 2 / (2 * noise_level ^ 2)) i
             * (examples i - first_sum / bell_sum) ^ 2
-        = ∑ i, (bell i * examples i ^ 2 - 2 * (first_sum / bell_sum) * (bell i * examples i)
+        = ∑ i, (bell i * examples i ^ 2
+            - 2 * (first_sum / bell_sum) * (bell i * examples i)
             + (first_sum / bell_sum) ^ 2 * bell i) / bell_sum :=
           Finset.sum_congr rfl fun i _ => by
             rw [share_is_the_bell_over_the_bell_sum i]
@@ -500,9 +542,9 @@ theorem error_no_denoiser_removes_is_noise_squared_times_the_slope_of_the_ideal_
     (examples : Examples → ℝ)
     (noisy_input : ℝ)
     (noise_level_ne_zero : noise_level ≠ 0) :
-    let shares :=
-      APPLY_SOFTMAX fun j =>
-        -‖noisy_input - examples j‖ ^ 2 / (2 * noise_level ^ 2)
+    let scores := fun j =>
+      -‖noisy_input - examples j‖ ^ 2 / (2 * noise_level ^ 2)
+    let shares := APPLY_SOFTMAX scores
     let denoised := DENOISE_IDEALLY noise_level examples noisy_input
     let least_error := ∑ i, shares i * (examples i - denoised) ^ 2
     let slope       := deriv (DENOISE_IDEALLY noise_level examples) noisy_input
@@ -523,10 +565,12 @@ theorem ideal_denoiser_on_the_line_keeps_the_order_of_its_inputs
   have has_slope (input : ℝ) :=
     ideal_denoiser_has_the_slope_of_the_spread_over_noise_squared
       noise_level examples input noise_level_ne_zero
-  refine monotone_of_deriv_nonneg (fun input => (has_slope input).differentiableAt) ?_
+  refine monotone_of_deriv_nonneg
+    (fun input => (has_slope input).differentiableAt) ?_
   intro input
   rw [(has_slope input).deriv]
-  refine div_nonneg (Finset.sum_nonneg fun i _ => mul_nonneg ?_ (sq_nonneg _)) (sq_nonneg _)
+  refine div_nonneg
+    (Finset.sum_nonneg fun i _ => mul_nonneg ?_ (sq_nonneg _)) (sq_nonneg _)
   exact (softmax_share_is_greater_than_zero _ i).le
 
 /-- **A ceiling on the slope.** If every example lies between `lowest` and
@@ -563,7 +607,8 @@ theorem ideal_denoiser_slope_is_at_most_half_the_width_over_the_noise_squared
   have mean_is_the_denoiser :
       GET_WEIGHTED_MEAN shares examples
         = DENOISE_IDEALLY noise_level examples noisy_input := rfl
-  simp only [mean_is_the_denoiser, Real.norm_eq_abs, sq_abs] at spread_about_middle
+  simp only [mean_is_the_denoiser, Real.norm_eq_abs, sq_abs]
+    at spread_about_middle
   have middle_is_within_half_the_width (i : Examples) :
       shares i * (examples i - (lowest + highest) / 2) ^ 2
         ≤ shares i * ((highest - lowest) / 2) ^ 2 := by
@@ -571,19 +616,27 @@ theorem ideal_denoiser_slope_is_at_most_half_the_width_over_the_noise_squared
     have ⟨above, below⟩ := examples_are_between i
     exact sq_le_sq' (by linarith) (by linarith)
   have spread_is_at_most_half_width_squared :
-      ∑ i, shares i * (examples i - DENOISE_IDEALLY noise_level examples noisy_input) ^ 2
+      ∑ i, shares i
+          * (examples i
+            - DENOISE_IDEALLY noise_level examples noisy_input) ^ 2
         ≤ ((highest - lowest) / 2) ^ 2 :=
-    calc ∑ i, shares i * (examples i - DENOISE_IDEALLY noise_level examples noisy_input) ^ 2
-        ≤ ∑ i, shares i * (examples i - (lowest + highest) / 2) ^ 2 := spread_about_middle
+    calc ∑ i, shares i
+          * (examples i
+            - DENOISE_IDEALLY noise_level examples noisy_input) ^ 2
+        ≤ ∑ i, shares i * (examples i - (lowest + highest) / 2) ^ 2 :=
+          spread_about_middle
       _ ≤ ∑ i, shares i * ((highest - lowest) / 2) ^ 2 :=
           Finset.sum_le_sum fun i _ => middle_is_within_half_the_width i
       _ = ((highest - lowest) / 2) ^ 2 := by
           rw [← Finset.sum_mul, shares_sum_to_one, one_mul]
   have noise_squared_pos : 0 < noise_level ^ 2 := by positivity
-  calc (∑ i, shares i * (examples i - DENOISE_IDEALLY noise_level examples noisy_input) ^ 2)
+  calc (∑ i, shares i
+          * (examples i
+            - DENOISE_IDEALLY noise_level examples noisy_input) ^ 2)
           / noise_level ^ 2
       ≤ ((highest - lowest) / 2) ^ 2 / noise_level ^ 2 :=
-        div_le_div_of_nonneg_right spread_is_at_most_half_width_squared noise_squared_pos.le
+        div_le_div_of_nonneg_right spread_is_at_most_half_width_squared
+          noise_squared_pos.le
     _ = ((highest - lowest) / (2 * noise_level)) ^ 2 := by
         field_simp
 
@@ -610,8 +663,8 @@ theorem two_examples_reach_that_slope_at_the_point_half_way
       rw [Real.norm_eq_abs, Real.norm_eq_abs, ← abs_neg]
       congr 1
       ring
-    have blend := ideal_denoiser_blends_two_equally_far_examples noise_level examples
-      equally_far
+    have blend := ideal_denoiser_blends_two_equally_far_examples noise_level
+      examples equally_far
     simp only [smul_eq_mul] at blend
     rw [blend]
     ring
@@ -635,11 +688,12 @@ theorem ideal_denoiser_of_two_examples_is_a_tanh
     (noise_level_ne_zero : noise_level ≠ 0) :
     let examples : Fin 2 → ℝ := ![-half_gap, half_gap]
     let denoised := DENOISE_IDEALLY noise_level examples noisy_input
-    denoised = half_gap * Real.tanh (half_gap * noisy_input / noise_level ^ 2) := by
+    let tilt := half_gap * noisy_input / noise_level ^ 2     -- how far the input leans to the right example
+    denoised = half_gap * Real.tanh tilt := by
   unfold_named_pieces
   rw [ideal_denoiser_on_the_line_is_a_ratio_of_two_sums]
-  simp only [GET_BELL_SUM, Fin.sum_univ_two, Matrix.cons_val_zero, Matrix.cons_val_one,
-    Real.tanh_eq]
+  simp only [GET_BELL_SUM, Fin.sum_univ_two, Matrix.cons_val_zero,
+    Matrix.cons_val_one, Real.tanh_eq]
   -- each bell is a common bell times a tilt towards its side
   have left_bell :
       Real.exp (-(noisy_input - -half_gap) ^ 2 / (2 * noise_level ^ 2))
@@ -659,11 +713,13 @@ theorem ideal_denoiser_of_two_examples_is_a_tanh
     ring
   rw [left_bell, right_bell]
   have common_bell_pos :
-      0 < Real.exp (-(noisy_input ^ 2 + half_gap ^ 2) / (2 * noise_level ^ 2)) :=
+      0 < Real.exp
+        (-(noisy_input ^ 2 + half_gap ^ 2) / (2 * noise_level ^ 2)) :=
     Real.exp_pos _
   have tilt_pos : 0 < Real.exp (half_gap * noisy_input / noise_level ^ 2) :=
     Real.exp_pos _
-  have other_tilt_pos : 0 < Real.exp (-(half_gap * noisy_input / noise_level ^ 2)) :=
+  have other_tilt_pos :
+      0 < Real.exp (-(half_gap * noisy_input / noise_level ^ 2)) :=
     Real.exp_pos _
   field_simp
   ring
@@ -685,18 +741,19 @@ theorem lowering_the_noise_squeezes_the_denoiser_of_two_examples_by_the_factor_s
     (noise_level_ne_zero : noise_level ≠ 0)
     (factor_ne_zero : factor ≠ 0) :
     let examples : Fin 2 → ℝ := ![-half_gap, half_gap]
-    let denoiser_at_lower_noise := DENOISE_IDEALLY (noise_level / factor) examples
-    let squeezed_denoiser :=
-      COMPRESS (factor ^ 2) (DENOISE_IDEALLY noise_level examples)
+    let lower_noise := noise_level / factor
+    let denoiser_at_lower_noise := DENOISE_IDEALLY lower_noise examples
+    let denoiser := DENOISE_IDEALLY noise_level examples
+    let squeezed_denoiser := COMPRESS (factor ^ 2) denoiser
     denoiser_at_lower_noise = squeezed_denoiser := by
   unfold_named_pieces
   funext input
   have at_lower_noise :=
-    ideal_denoiser_of_two_examples_is_a_tanh (noise_level / factor) half_gap input
-      (div_ne_zero noise_level_ne_zero factor_ne_zero)
+    ideal_denoiser_of_two_examples_is_a_tanh (noise_level / factor) half_gap
+      input (div_ne_zero noise_level_ne_zero factor_ne_zero)
   have at_the_stretched_input :=
-    ideal_denoiser_of_two_examples_is_a_tanh noise_level half_gap (factor ^ 2 * input)
-      noise_level_ne_zero
+    ideal_denoiser_of_two_examples_is_a_tanh noise_level half_gap
+      (factor ^ 2 * input) noise_level_ne_zero
   simp only at at_lower_noise at_the_stretched_input
   simp only [COMPRESS, smul_eq_mul]
   rw [at_lower_noise, at_the_stretched_input]
@@ -718,16 +775,18 @@ theorem lowering_the_noise_divides_the_smallest_move_of_the_denoiser_of_two_exam
     (answer : ℝ) :
     let examples : Fin 2 → ℝ := ![-half_gap, half_gap]
     let stretched_input := factor ^ 2 * noisy_input   -- the input the denoiser at the higher noise reads
+    let lower_noise := noise_level / factor
+    let denoiser_at_lower_noise := DENOISE_IDEALLY lower_noise examples
+    let denoiser := DENOISE_IDEALLY noise_level examples
     let move_at_lower_noise :=
-      GET_SMALLEST_MOVE_TO_LABEL (DENOISE_IDEALLY (noise_level / factor) examples)
-        noisy_input answer
+      GET_SMALLEST_MOVE_TO_LABEL denoiser_at_lower_noise noisy_input answer
     let move_at_the_noise :=
-      GET_SMALLEST_MOVE_TO_LABEL (DENOISE_IDEALLY noise_level examples)
-        stretched_input answer
+      GET_SMALLEST_MOVE_TO_LABEL denoiser stretched_input answer
     move_at_lower_noise = move_at_the_noise / factor ^ 2 := by
   unfold_named_pieces
   rw [lowering_the_noise_squeezes_the_denoiser_of_two_examples_by_the_factor_squared
-    noise_level half_gap factor noise_level_ne_zero factor_pos.ne']
+    noise_level half_gap factor noise_level_ne_zero
+    factor_pos.ne']
   exact squeezing_divides_the_smallest_move_to_a_label_by_the_factor
     (DENOISE_IDEALLY noise_level ![-half_gap, half_gap]) (pow_pos factor_pos 2)
     noisy_input answer
@@ -737,7 +796,8 @@ theorem lowering_the_noise_divides_the_smallest_move_of_the_denoiser_of_two_exam
 /-- The tanh written with one exponential: `1 - 2 / (exp(2 * input) + 1)`. -/
 lemma tanh_is_one_minus_two_over_exp_of_twice_plus_one (input : ℝ) :
     Real.tanh input = 1 - 2 / (Real.exp (2 * input) + 1) := by
-  have exp_of_twice : Real.exp (2 * input) = Real.exp input * Real.exp input := by
+  have exp_of_twice :
+      Real.exp (2 * input) = Real.exp input * Real.exp input := by
     rw [← Real.exp_add]
     ring_nf
   have exp_pos := Real.exp_pos input
@@ -770,9 +830,9 @@ theorem least_error_of_two_examples_is_half_gap_squared_minus_the_output_squared
     (half_gap : ℝ)
     (noisy_input : ℝ) :
     let examples : Fin 2 → ℝ := ![-half_gap, half_gap]
-    let shares :=
-      APPLY_SOFTMAX fun j =>
-        -‖noisy_input - examples j‖ ^ 2 / (2 * noise_level ^ 2)
+    let scores := fun j =>
+      -‖noisy_input - examples j‖ ^ 2 / (2 * noise_level ^ 2)
+    let shares := APPLY_SOFTMAX scores
     let denoised := DENOISE_IDEALLY noise_level examples noisy_input
     let least_error := ∑ i, shares i * (examples i - denoised) ^ 2
     least_error = half_gap ^ 2 - denoised ^ 2 := by
@@ -782,19 +842,25 @@ theorem least_error_of_two_examples_is_half_gap_squared_minus_the_output_squared
     -‖noisy_input - examples j‖ ^ 2 / (2 * noise_level ^ 2) with shares_def
   have shares_sum_to_one : ∑ i, shares i = 1 := softmax_shares_add_to_one _
   have denoised_is_the_mean :
-      DENOISE_IDEALLY noise_level examples noisy_input = ∑ i, shares i * examples i := rfl
+      DENOISE_IDEALLY noise_level examples noisy_input
+        = ∑ i, shares i * examples i := rfl
   have each_example_squared (i : Fin 2) : examples i ^ 2 = half_gap ^ 2 := by
     fin_cases i <;> simp [examples_def]
   have squares_sum : ∑ i, shares i * examples i ^ 2 = half_gap ^ 2 := by
-    simp only [each_example_squared, ← Finset.sum_mul, shares_sum_to_one, one_mul]
-  calc ∑ i, shares i * (examples i - DENOISE_IDEALLY noise_level examples noisy_input) ^ 2
+    simp only [each_example_squared, ← Finset.sum_mul, shares_sum_to_one,
+      one_mul]
+  calc ∑ i, shares i
+        * (examples i - DENOISE_IDEALLY noise_level examples noisy_input) ^ 2
       = ∑ i, (shares i * examples i ^ 2
-          - 2 * DENOISE_IDEALLY noise_level examples noisy_input * (shares i * examples i)
+          - 2 * DENOISE_IDEALLY noise_level examples noisy_input
+            * (shares i * examples i)
           + DENOISE_IDEALLY noise_level examples noisy_input ^ 2 * shares i) :=
         Finset.sum_congr rfl fun i _ => by ring
-    _ = half_gap ^ 2 - DENOISE_IDEALLY noise_level examples noisy_input ^ 2 := by
+    _ = half_gap ^ 2
+          - DENOISE_IDEALLY noise_level examples noisy_input ^ 2 := by
         rw [Finset.sum_add_distrib, Finset.sum_sub_distrib, ← Finset.mul_sum,
-          ← Finset.mul_sum, squares_sum, shares_sum_to_one, ← denoised_is_the_mean]
+          ← Finset.mul_sum, squares_sum, shares_sum_to_one,
+          ← denoised_is_the_mean]
         ring
 
 /-- **The error is not flat in the noise.** Two examples at `-half_gap` and
@@ -813,13 +879,16 @@ theorem less_noise_means_a_lower_least_error_for_two_examples_away_from_the_poin
     (lower_noise_level_pos : 0 < lower_noise_level)
     (noise_is_lower : lower_noise_level < noise_level) :
     let examples : Fin 2 → ℝ := ![-half_gap, half_gap]
+    let scores := fun (level : ℝ) j =>
+      -‖noisy_input - examples j‖ ^ 2 / (2 * level ^ 2)
+    let shares := fun level : ℝ => APPLY_SOFTMAX (scores level)
+    let denoised := fun level : ℝ => DENOISE_IDEALLY level examples noisy_input
     let least_error := fun level : ℝ =>
-      ∑ i, APPLY_SOFTMAX
-            (fun j => -‖noisy_input - examples j‖ ^ 2 / (2 * level ^ 2)) i
-          * (examples i - DENOISE_IDEALLY level examples noisy_input) ^ 2
+      ∑ i, shares level i * (examples i - denoised level) ^ 2
     least_error lower_noise_level < least_error noise_level := by
   unfold_named_pieces
-  have noise_level_pos : 0 < noise_level := lower_noise_level_pos.trans noise_is_lower
+  have noise_level_pos : 0 < noise_level :=
+    lower_noise_level_pos.trans noise_is_lower
   have error_at_the_lower_noise :=
     least_error_of_two_examples_is_half_gap_squared_minus_the_output_squared
       lower_noise_level half_gap noisy_input
@@ -827,8 +896,8 @@ theorem less_noise_means_a_lower_least_error_for_two_examples_away_from_the_poin
     least_error_of_two_examples_is_half_gap_squared_minus_the_output_squared
       noise_level half_gap noisy_input
   have output_at_the_lower_noise :=
-    ideal_denoiser_of_two_examples_is_a_tanh lower_noise_level half_gap noisy_input
-      lower_noise_level_pos.ne'
+    ideal_denoiser_of_two_examples_is_a_tanh lower_noise_level half_gap
+      noisy_input lower_noise_level_pos.ne'
   have output_at_the_noise :=
     ideal_denoiser_of_two_examples_is_a_tanh noise_level half_gap noisy_input
       noise_level_pos.ne'
@@ -838,7 +907,8 @@ theorem less_noise_means_a_lower_least_error_for_two_examples_away_from_the_poin
   rw [error_at_the_lower_noise, error_at_the_noise, output_at_the_lower_noise,
     output_at_the_noise]
   -- the argument of the tanh is larger at the lower noise
-  have argument_pos : 0 < half_gap * noisy_input / noise_level ^ 2 := by positivity
+  have argument_pos : 0 < half_gap * noisy_input / noise_level ^ 2 := by
+    positivity
   have argument_is_larger :
       half_gap * noisy_input / noise_level ^ 2
         < half_gap * noisy_input / lower_noise_level ^ 2 :=
@@ -846,12 +916,14 @@ theorem less_noise_means_a_lower_least_error_for_two_examples_away_from_the_poin
       (pow_lt_pow_left₀ noise_is_lower lower_noise_level_pos.le two_ne_zero)
   have tanh_at_zero_is_below :
       0 < Real.tanh (half_gap * noisy_input / noise_level ^ 2) := by
-    have := tanh_of_a_larger_input_is_larger argument_pos
-    rwa [Real.tanh_zero] at this
+    have above_the_tanh_of_zero :=
+      tanh_of_a_larger_input_is_larger argument_pos
+    rwa [Real.tanh_zero] at above_the_tanh_of_zero
   have tanh_is_larger := tanh_of_a_larger_input_is_larger argument_is_larger
   have output_is_larger :
       half_gap * Real.tanh (half_gap * noisy_input / noise_level ^ 2)
-        < half_gap * Real.tanh (half_gap * noisy_input / lower_noise_level ^ 2) :=
+        < half_gap
+          * Real.tanh (half_gap * noisy_input / lower_noise_level ^ 2) :=
     mul_lt_mul_of_pos_left tanh_is_larger half_gap_pos
   have output_pos :
       0 < half_gap * Real.tanh (half_gap * noisy_input / noise_level ^ 2) :=
@@ -876,8 +948,9 @@ theorem scaling_the_examples_the_input_and_the_noise_scales_the_ideal_denoiser
     (examples : Examples → Space)
     (noisy_input : Space)
     (scale_ne_zero : scale ≠ 0) :
+    let scaled_examples := fun i => scale • examples i
     let scaled_denoised :=
-      DENOISE_IDEALLY (scale * noise_level) (fun i => scale • examples i)
+      DENOISE_IDEALLY (scale * noise_level) scaled_examples
         (scale • noisy_input)
     let denoised := DENOISE_IDEALLY noise_level examples noisy_input
     scaled_denoised = scale • denoised := by
@@ -913,12 +986,14 @@ theorem ideal_denoiser_at_low_noise_returns_the_nearest_example
     {margin noise_level width : ℝ}
     (noise_level_ne_zero : noise_level ≠ 0)
     (nearest_leads : ∀ j, j ≠ nearest →
-      ‖noisy_input - examples nearest‖ ^ 2 + margin ≤ ‖noisy_input - examples j‖ ^ 2)
-    (examples_are_within_the_width : ∀ j, ‖examples j - examples nearest‖ ≤ width) :
+      ‖noisy_input - examples nearest‖ ^ 2 + margin
+        ≤ ‖noisy_input - examples j‖ ^ 2)
+    (examples_are_within_the_width :
+      ∀ j, ‖examples j - examples nearest‖ ≤ width) :
     let denoised := DENOISE_IDEALLY noise_level examples noisy_input
     let miss     := ‖denoised - examples nearest‖
-    let others_share_bound :=
-      (Fintype.card Examples - 1) * Real.exp (-margin / (2 * noise_level ^ 2))  -- at most this much weight is off the nearest example
+    let tail := Real.exp (-margin / (2 * noise_level ^ 2))
+    let others_share_bound := (Fintype.card Examples - 1) * tail  -- at most this much weight is off the nearest example
     miss ≤ width * others_share_bound := by
   unfold_named_pieces
   set shares := APPLY_SOFTMAX fun j =>
@@ -932,17 +1007,19 @@ theorem ideal_denoiser_at_low_noise_returns_the_nearest_example
   -- almost all the weight is on the nearest example
   have nearest_has_almost_all_the_weight :
       1 - shares nearest
-        ≤ (Fintype.card Examples - 1) * Real.exp (-margin / (2 * noise_level ^ 2)) :=
-    cold_softmax_picks_the_top_score (scores := fun j => -‖noisy_input - examples j‖ ^ 2)
+        ≤ (Fintype.card Examples - 1)
+          * Real.exp (-margin / (2 * noise_level ^ 2)) :=
+    cold_softmax_picks_the_top_score
+      (scores := fun j => -‖noisy_input - examples j‖ ^ 2)
       temperature_pos fun j j_is_other => by
-        have := nearest_leads j j_is_other
+        have lead := nearest_leads j j_is_other
         linarith
   -- the output minus the nearest example is the others' pull
   have miss_is_the_others_pull :
       DENOISE_IDEALLY noise_level examples noisy_input - examples nearest
         = ∑ i, shares i • (examples i - examples nearest) := by
-    simp only [smul_sub, Finset.sum_sub_distrib, ← Finset.sum_smul, shares_sum_to_one,
-      one_smul]
+    simp only [smul_sub, Finset.sum_sub_distrib, ← Finset.sum_smul,
+      shares_sum_to_one, one_smul]
     rfl
   have each_pull (i : Examples) :
       ‖shares i • (examples i - examples nearest)‖
@@ -950,10 +1027,12 @@ theorem ideal_denoiser_at_low_noise_returns_the_nearest_example
     rw [norm_smul, Real.norm_eq_abs, abs_of_nonneg (share_nonneg i)]
     split_ifs with i_is_nearest
     · rw [i_is_nearest, sub_self, norm_zero, mul_zero, zero_mul]
-    · exact mul_le_mul_of_nonneg_left (examples_are_within_the_width i) (share_nonneg i)
+    · exact mul_le_mul_of_nonneg_left (examples_are_within_the_width i)
+        (share_nonneg i)
   have others_share :
       ∑ i, (if i = nearest then 0 else shares i) = 1 - shares nearest := by
-    rw [← shares_sum_to_one, ← Finset.sum_erase_eq_sub (Finset.mem_univ nearest),
+    rw [← shares_sum_to_one,
+      ← Finset.sum_erase_eq_sub (Finset.mem_univ nearest),
       ← Finset.sum_erase (a := nearest) Finset.univ (by simp)]
     exact Finset.sum_congr rfl fun i i_is_other => by
       simp [Finset.ne_of_mem_erase i_is_other]
@@ -964,8 +1043,10 @@ theorem ideal_denoiser_at_low_noise_returns_the_nearest_example
     _ ≤ ∑ i, (if i = nearest then 0 else shares i) * width :=
         Finset.sum_le_sum fun i _ => each_pull i
     _ = (1 - shares nearest) * width := by rw [← Finset.sum_mul, others_share]
-    _ ≤ (Fintype.card Examples - 1) * Real.exp (-margin / (2 * noise_level ^ 2)) * width :=
-        mul_le_mul_of_nonneg_right nearest_has_almost_all_the_weight width_nonneg
+    _ ≤ (Fintype.card Examples - 1)
+          * Real.exp (-margin / (2 * noise_level ^ 2)) * width :=
+        mul_le_mul_of_nonneg_right nearest_has_almost_all_the_weight
+          width_nonneg
     _ = width * ((Fintype.card Examples - 1)
           * Real.exp (-margin / (2 * noise_level ^ 2))) := by ring
 
@@ -988,22 +1069,28 @@ theorem a_model_with_a_slope_limit_misses_a_steeper_target_by_half_the_shortfall
     (input other_input : ℝ) :
     let rise       := |target other_input - target input|
     let allowed    := slope_limit * |other_input - input|  -- the most the model can rise
-    let worst_miss :=
-      max |model input - target input| |model other_input - target other_input|
+    let miss       := |model input - target input|
+    let other_miss := |model other_input - target other_input|
+    let worst_miss := max miss other_miss
     (rise - allowed) / 2 ≤ worst_miss := by
   unfold_named_pieces
-  have model_rise : |model other_input - model input| ≤ slope_limit * |other_input - input| := by
-    have := slope_is_bounded.dist_le_mul other_input input
-    rwa [Real.dist_eq, Real.dist_eq] at this
+  have model_rise :
+      |model other_input - model input|
+        ≤ slope_limit * |other_input - input| := by
+    have bound := slope_is_bounded.dist_le_mul other_input input
+    rwa [Real.dist_eq, Real.dist_eq] at bound
   have rise_splits :
       |target other_input - target input|
-        ≤ |model other_input - target other_input| + |model other_input - model input|
+        ≤ |model other_input - target other_input|
+          + |model other_input - model input|
           + |model input - target input| := by
     have rise_in_three_parts : target other_input - target input
-        = -(model other_input - target other_input) + (model other_input - model input)
+        = -(model other_input - target other_input)
+          + (model other_input - model input)
           + (model input - target input) := by ring
     have outer := abs_add_le
-      (-(model other_input - target other_input) + (model other_input - model input))
+      (-(model other_input - target other_input)
+        + (model other_input - model input))
       (model input - target input)
     have inner := abs_add_le (-(model other_input - target other_input))
       (model other_input - model input)
@@ -1035,18 +1122,21 @@ theorem a_model_with_a_slope_limit_misses_the_ideal_denoiser_of_two_examples
     (reach_nonneg : 0 ≤ reach) :
     let examples : Fin 2 → ℝ := ![-half_gap, half_gap]
     let denoiser := DENOISE_IDEALLY noise_level examples
-    let worst_miss :=
-      max |model (-reach) - denoiser (-reach)| |model reach - denoiser reach|
-    let shortfall :=
-      half_gap * Real.tanh (half_gap * reach / noise_level ^ 2) - slope_limit * reach
+    let left_miss := |model (-reach) - denoiser (-reach)|
+    let right_miss := |model reach - denoiser reach|
+    let worst_miss := max left_miss right_miss
+    let height := Real.tanh (half_gap * reach / noise_level ^ 2)
+    let shortfall := half_gap * height - slope_limit * reach
     shortfall ≤ worst_miss := by
   unfold_named_pieces
   have half_shortfall :=
     a_model_with_a_slope_limit_misses_a_steeper_target_by_half_the_shortfall
-      slope_is_bounded (DENOISE_IDEALLY noise_level ![-half_gap, half_gap]) (-reach) reach
+      slope_is_bounded (DENOISE_IDEALLY noise_level ![-half_gap, half_gap])
+      (-reach) reach
   simp only at half_shortfall
   have at_reach :=
-    ideal_denoiser_of_two_examples_is_a_tanh noise_level half_gap reach noise_level_ne_zero
+    ideal_denoiser_of_two_examples_is_a_tanh noise_level half_gap reach
+      noise_level_ne_zero
   have at_minus_reach :=
     ideal_denoiser_of_two_examples_is_a_tanh noise_level half_gap (-reach)
       noise_level_ne_zero
@@ -1058,7 +1148,8 @@ theorem a_model_with_a_slope_limit_misses_the_ideal_denoiser_of_two_examples
     rw [mul_neg, neg_div, Real.tanh_neg]
   have tanh_nonneg : 0 ≤ Real.tanh (half_gap * reach / noise_level ^ 2) := by
     rw [Real.tanh_eq_sinh_div_cosh]
-    exact div_nonneg (Real.sinh_nonneg_iff.mpr (by positivity)) (Real.cosh_pos _).le
+    exact div_nonneg (Real.sinh_nonneg_iff.mpr (by positivity))
+      (Real.cosh_pos _).le
   rw [tanh_is_odd] at half_shortfall
   have rise_value :
       |half_gap * Real.tanh (half_gap * reach / noise_level ^ 2)
@@ -1093,12 +1184,17 @@ theorem a_shift_of_the_input_in_proportion_to_the_noise_squared_fits_any_target_
     (half_gap_pos : 0 < half_gap)
     (the_target_is_strictly_between_the_examples : |target| < half_gap) :
     let examples : Fin 2 → ℝ := ![-half_gap, half_gap]
-    let input_that_fits := noise_level ^ 2 / half_gap * Real.artanh (target / half_gap)
-    let input_that_fits_at_the_lower_noise :=
-      (noise_level / factor) ^ 2 / half_gap * Real.artanh (target / half_gap)
-    DENOISE_IDEALLY noise_level examples input_that_fits = target
-      ∧ DENOISE_IDEALLY (noise_level / factor) examples input_that_fits_at_the_lower_noise = target
-      ∧ input_that_fits_at_the_lower_noise = input_that_fits / factor ^ 2 := by
+    let stretched_target := Real.artanh (target / half_gap)  -- the number whose tanh is the target's share
+    let lower_noise := noise_level / factor
+    let input_that_fits := noise_level ^ 2 / half_gap * stretched_target
+    let lower_input := lower_noise ^ 2 / half_gap * stretched_target  -- the input that fits at the lower noise
+    let denoised := DENOISE_IDEALLY noise_level examples input_that_fits
+    let denoised_at_lower_noise :=
+      DENOISE_IDEALLY lower_noise examples lower_input
+    let fits_at_the_noise := denoised = target
+    let fits_at_the_lower_noise := denoised_at_lower_noise = target
+    let the_input_shrinks := lower_input = input_that_fits / factor ^ 2
+    fits_at_the_noise ∧ fits_at_the_lower_noise ∧ the_input_shrinks := by
   unfold_named_pieces
   have the_share_is_inside : target / half_gap ∈ Set.Ioo (-1 : ℝ) 1 := by
     have bounds := abs_lt.mp the_target_is_strictly_between_the_examples
@@ -1115,11 +1211,13 @@ theorem a_shift_of_the_input_in_proportion_to_the_noise_squared_fits_any_target_
         = target := by
     have as_a_tanh :=
       ideal_denoiser_of_two_examples_is_a_tanh any_noise half_gap
-        (any_noise ^ 2 / half_gap * Real.artanh (target / half_gap)) any_noise_ne_zero
+        (any_noise ^ 2 / half_gap * Real.artanh (target / half_gap))
+        any_noise_ne_zero
     simp only at as_a_tanh
     rw [as_a_tanh]
     have the_inside_of_the_tanh :
-        half_gap * (any_noise ^ 2 / half_gap * Real.artanh (target / half_gap)) / any_noise ^ 2
+        half_gap * (any_noise ^ 2 / half_gap * Real.artanh (target / half_gap))
+            / any_noise ^ 2
           = Real.artanh (target / half_gap) := by
       field_simp
     rw [the_inside_of_the_tanh, Real.tanh_artanh the_share_is_inside]

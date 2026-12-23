@@ -437,4 +437,92 @@ theorem bumps_fit_when_narrower_than_the_gap
           Finset.card_univ, nsmul_eq_mul]
     _ < 1 := bumps_are_narrow
 
+/-! ### One bump stays away from a data point off its centre
+
+In plain English. Take a data point with label 1 at the place `place`, away
+from the centre of the bump. A point of the bump's curve is either over an
+input within `place / 2` of the centre, and then it is at least `place / 2`
+to the side of the data point; or it is over an input further out, and there
+the bump is at most its value half way, `exp (-(place / 2 / width)² / 2)`, so
+the point is at least `1` minus that below the data point. Either way the
+curve is not near. As the width goes to zero the second number goes to 1, so
+the nearest distance does not go to zero: it stays above the smaller of
+`place / 2` and about 1. This is claim 2 (the distance vanishes) proved false
+for one bump placed away from the data. -/
+
+/-- **One bump stays away from a data point off its centre.** For a data point
+with label 1 at the place `place > 0`, the nearest distance to the curve of a
+bump centred at 0 is at least the smaller of `place / 2` and `1` minus the
+value of the bump half way to the point. -/
+theorem one_bump_stays_away_from_a_data_point_off_its_centre
+    {width : ℝ}
+    {place : ℝ}
+    (place_pos : 0 < place) :
+    let data_point : DataPoint ℝ := (place, 1)
+    let nearest_distance := GET_NEAREST_DISTANCE (GET_BUMP width) data_point
+    let value_half_way := exp (-(place / 2 / width) ^ 2 / 2)  -- the bump at distance `place / 2` from its centre
+    min (place / 2) (1 - value_half_way) ≤ nearest_distance := by
+  intro data_point nearest_distance value_half_way
+  have graph_is_nonempty : (GET_GRAPH (GET_BUMP width)).Nonempty :=
+    ⟨_, Set.mem_range_self (0 : ℝ)⟩
+  refine (Metric.le_infDist graph_is_nonempty).mpr ?_
+  rintro _ ⟨input, rfl⟩
+  rw [distance_between_data_points_is_by_pythagoras data_point (input, GET_BUMP width input)]
+  show min (place / 2) (1 - value_half_way)
+    ≤ √(dist place input ^ 2 + dist (1 : ℝ) (GET_BUMP width input) ^ 2)
+  by_cases input_is_near_the_centre : |input| ≤ place / 2
+  · -- Then the input is at least `place / 2` to the side of the data point.
+    have gap_in_input : place / 2 ≤ dist place input := by
+      rw [Real.dist_eq]
+      have := abs_sub_abs_le_abs_sub place input
+      rw [abs_of_pos place_pos] at this
+      linarith
+    calc min (place / 2) (1 - value_half_way)
+        ≤ place / 2 := min_le_left _ _
+      _ ≤ dist place input := gap_in_input
+      _ ≤ √(dist place input ^ 2 + dist (1 : ℝ) (GET_BUMP width input) ^ 2) :=
+          Real.le_sqrt_of_sq_le
+            (by nlinarith [sq_nonneg (dist (1 : ℝ) (GET_BUMP width input))])
+  · -- Otherwise the bump is small there, so the point is well below the label.
+    have bump_is_small : GET_BUMP width input ≤ value_half_way :=
+      bump_away_from_its_centre_is_small (by positivity)
+        (le_of_lt (not_le.mp input_is_near_the_centre))
+    have gap_in_label : 1 - value_half_way ≤ dist (1 : ℝ) (GET_BUMP width input) := by
+      rw [Real.dist_eq]
+      have := le_abs_self (1 - GET_BUMP width input)
+      linarith
+    calc min (place / 2) (1 - value_half_way)
+        ≤ 1 - value_half_way := min_le_right _ _
+      _ ≤ dist (1 : ℝ) (GET_BUMP width input) := gap_in_label
+      _ ≤ √(dist place input ^ 2 + dist (1 : ℝ) (GET_BUMP width input) ^ 2) :=
+          Real.le_sqrt_of_sq_le
+            (by nlinarith [sq_nonneg (dist place input)])
+
+/-- **The distance to one bump does not vanish as the bump narrows.** Once the
+width is at most a quarter of the distance from the centre to the data point,
+the nearest distance is at least the smaller of half that distance and
+`1 - exp (-2)`, which is about 0.86, whatever the width. -/
+theorem the_distance_to_one_bump_does_not_vanish_as_the_bump_narrows
+    {width : ℝ}
+    (width_pos : 0 < width)
+    {place : ℝ}
+    (bump_is_narrow : 4 * width ≤ place) :
+    let data_point : DataPoint ℝ := (place, 1)
+    let nearest_distance := GET_NEAREST_DISTANCE (GET_BUMP width) data_point
+    min (place / 2) (1 - exp (-2)) ≤ nearest_distance := by
+  intro data_point nearest_distance
+  have place_pos : 0 < place := by linarith
+  have general_bound :=
+    one_bump_stays_away_from_a_data_point_off_its_centre (width := width) place_pos
+  simp only at general_bound
+  -- Half way to the point is at least two widths out, where the bump is at most `exp (-2)`.
+  have two_widths_out : 2 ≤ place / 2 / width := by
+    rw [le_div_iff₀ width_pos]
+    linarith
+  have value_half_way_is_small :
+      exp (-(place / 2 / width) ^ 2 / 2) ≤ exp (-2) := by
+    refine exp_le_exp.mpr ?_
+    nlinarith [two_widths_out]
+  exact le_trans (min_le_min le_rfl (by linarith)) general_bound
+
 end SquigglyLine

@@ -1,8 +1,8 @@
 # A denoiser that runs heat backwards
 
-**Proofs:** [`HeatBackwards.lean`](HeatBackwards.lean) and, for Section 12, [`LinearDenoiser.lean`](LinearDenoiser.lean).
-**Experiments:** [`heat_backwards.ipynb`](heat_backwards.ipynb) and, for Section 12, [`linear_denoiser.ipynb`](linear_denoiser.ipynb), with the predictions written before each run in [`PREDICTIONS-heat-backwards.md`](PREDICTIONS-heat-backwards.md), [`PREDICTIONS-linear-denoiser.md`](PREDICTIONS-linear-denoiser.md) and [`PREDICTIONS-linear-denoiser-followup.md`](PREDICTIONS-linear-denoiser-followup.md).
-**In the repository:** the ideal denoiser is defined in [`Averaging.lean`](../../connection-to-transformers/test-time-compute/Averaging.lean), heat in [`HeatEquation.lean`](../heat/HeatEquation.lean), the squeeze in [`Compression.lean`](../../the-squiggly-line-theorem/any-function/Compression.lean).
+**Proofs:** [`HeatBackwards.lean`](HeatBackwards.lean) and, for Section 12, [`LinearDenoiser.lean`](LinearDenoiser.lean) and [`MatrixDenoiser.lean`](MatrixDenoiser.lean).
+**Experiments:** [`heat_backwards.ipynb`](heat_backwards.ipynb) and, for Section 12, [`linear_denoiser.ipynb`](linear_denoiser.ipynb) and [`matrix_denoiser.ipynb`](matrix_denoiser.ipynb) ([predictions](PREDICTIONS-heat-backwards-matrix.md)), with the predictions written before each run in [`PREDICTIONS-heat-backwards.md`](PREDICTIONS-heat-backwards.md), [`PREDICTIONS-linear-denoiser.md`](PREDICTIONS-linear-denoiser.md) and [`PREDICTIONS-linear-denoiser-followup.md`](PREDICTIONS-linear-denoiser-followup.md).
+**In the repository:** the ideal denoiser is defined in [`Averaging.lean`](../../connection-to-transformers/test-time-compute/Averaging.lean), heat in [`HeatEquation.lean`](../heat/HeatEquation.lean), the squeeze in [`Compression.lean`](../../the-squiggly-line-theorem/any-function/Compression.lean), the matrix denoiser in [`MatrixDenoiser.lean`](MatrixDenoiser.lean).
 
 > Add noise from a bell curve to the points of a data set. Whatever you then measure on the
 > points is heated: every wave in it fades by `exp(−frequency² × time)`. A denoiser takes a
@@ -186,10 +186,11 @@ theorem a_model_with_a_slope_limit_misses_the_ideal_denoiser_of_two_examples
     (reach_nonneg : 0 ≤ reach) :
     let examples : Fin 2 → ℝ := ![-half_gap, half_gap]
     let denoiser := DENOISE_IDEALLY noise_level examples
-    let worst_miss :=
-      max |model (-reach) - denoiser (-reach)| |model reach - denoiser reach|
-    let shortfall :=
-      half_gap * Real.tanh (half_gap * reach / noise_level ^ 2) - slope_limit * reach
+    let left_miss := |model (-reach) - denoiser (-reach)|
+    let right_miss := |model reach - denoiser reach|
+    let worst_miss := max left_miss right_miss
+    let height := Real.tanh (half_gap * reach / noise_level ^ 2)
+    let shortfall := half_gap * height - slope_limit * reach
     shortfall ≤ worst_miss := by
 ```
 
@@ -206,8 +207,9 @@ theorem a_model_with_a_slope_limit_misses_a_steeper_target_by_half_the_shortfall
     (input other_input : ℝ) :
     let rise       := |target other_input - target input|
     let allowed    := slope_limit * |other_input - input|  -- the most the model can rise
-    let worst_miss :=
-      max |model input - target input| |model other_input - target other_input|
+    let miss       := |model input - target input|
+    let other_miss := |model other_input - target other_input|
+    let worst_miss := max miss other_miss
     (rise - allowed) / 2 ≤ worst_miss := by
 ```
 
@@ -256,9 +258,10 @@ theorem lowering_the_noise_squeezes_the_denoiser_of_two_examples_by_the_factor_s
     (noise_level_ne_zero : noise_level ≠ 0)
     (factor_ne_zero : factor ≠ 0) :
     let examples : Fin 2 → ℝ := ![-half_gap, half_gap]
-    let denoiser_at_lower_noise := DENOISE_IDEALLY (noise_level / factor) examples
-    let squeezed_denoiser :=
-      COMPRESS (factor ^ 2) (DENOISE_IDEALLY noise_level examples)
+    let lower_noise := noise_level / factor
+    let denoiser_at_lower_noise := DENOISE_IDEALLY lower_noise examples
+    let denoiser := DENOISE_IDEALLY noise_level examples
+    let squeezed_denoiser := COMPRESS (factor ^ 2) denoiser
     denoiser_at_lower_noise = squeezed_denoiser := by
 ```
 
@@ -273,7 +276,8 @@ theorem ideal_denoiser_of_two_examples_is_a_tanh
     (noise_level_ne_zero : noise_level ≠ 0) :
     let examples : Fin 2 → ℝ := ![-half_gap, half_gap]
     let denoised := DENOISE_IDEALLY noise_level examples noisy_input
-    denoised = half_gap * Real.tanh (half_gap * noisy_input / noise_level ^ 2) := by
+    let tilt := half_gap * noisy_input / noise_level ^ 2     -- how far the input leans to the right example
+    denoised = half_gap * Real.tanh tilt := by
 ```
 
 *Read aloud:* with the two points at `−half_gap` and `half_gap`, the output is `half_gap`
@@ -290,12 +294,13 @@ theorem lowering_the_noise_divides_the_smallest_move_of_the_denoiser_of_two_exam
     (answer : ℝ) :
     let examples : Fin 2 → ℝ := ![-half_gap, half_gap]
     let stretched_input := factor ^ 2 * noisy_input   -- the input the denoiser at the higher noise reads
+    let lower_noise := noise_level / factor
+    let denoiser_at_lower_noise := DENOISE_IDEALLY lower_noise examples
+    let denoiser := DENOISE_IDEALLY noise_level examples
     let move_at_lower_noise :=
-      GET_SMALLEST_MOVE_TO_LABEL (DENOISE_IDEALLY (noise_level / factor) examples)
-        noisy_input answer
+      GET_SMALLEST_MOVE_TO_LABEL denoiser_at_lower_noise noisy_input answer
     let move_at_the_noise :=
-      GET_SMALLEST_MOVE_TO_LABEL (DENOISE_IDEALLY noise_level examples)
-        stretched_input answer
+      GET_SMALLEST_MOVE_TO_LABEL denoiser stretched_input answer
     move_at_lower_noise = move_at_the_noise / factor ^ 2 := by
 ```
 
@@ -339,12 +344,17 @@ theorem a_shift_of_the_input_in_proportion_to_the_noise_squared_fits_any_target_
     (half_gap_pos : 0 < half_gap)
     (the_target_is_strictly_between_the_examples : |target| < half_gap) :
     let examples : Fin 2 → ℝ := ![-half_gap, half_gap]
-    let input_that_fits := noise_level ^ 2 / half_gap * Real.artanh (target / half_gap)
-    let input_that_fits_at_the_lower_noise :=
-      (noise_level / factor) ^ 2 / half_gap * Real.artanh (target / half_gap)
-    DENOISE_IDEALLY noise_level examples input_that_fits = target
-      ∧ DENOISE_IDEALLY (noise_level / factor) examples input_that_fits_at_the_lower_noise = target
-      ∧ input_that_fits_at_the_lower_noise = input_that_fits / factor ^ 2 := by
+    let stretched_target := Real.artanh (target / half_gap)  -- the number whose tanh is the target's share
+    let lower_noise := noise_level / factor
+    let input_that_fits := noise_level ^ 2 / half_gap * stretched_target
+    let lower_input := lower_noise ^ 2 / half_gap * stretched_target  -- the input that fits at the lower noise
+    let denoised := DENOISE_IDEALLY noise_level examples input_that_fits
+    let denoised_at_lower_noise :=
+      DENOISE_IDEALLY lower_noise examples lower_input
+    let fits_at_the_noise := denoised = target
+    let fits_at_the_lower_noise := denoised_at_lower_noise = target
+    let the_input_shrinks := lower_input = input_that_fits / factor ^ 2
+    fits_at_the_noise ∧ fits_at_the_lower_noise ∧ the_input_shrinks := by
 ```
 
 *Read aloud:* at the input named `input_that_fits` the output is the target. At the lower
@@ -402,13 +412,13 @@ theorem ideal_denoiser_has_the_slope_of_the_spread_over_noise_squared
     (examples : Examples → ℝ)
     (noisy_input : ℝ)
     (noise_level_ne_zero : noise_level ≠ 0) :
-    let shares :=
-      APPLY_SOFTMAX fun j =>
-        -‖noisy_input - examples j‖ ^ 2 / (2 * noise_level ^ 2)  -- how likely each example is to be the clean one
+    let scores := fun j =>
+      -‖noisy_input - examples j‖ ^ 2 / (2 * noise_level ^ 2)
+    let shares := APPLY_SOFTMAX scores               -- how likely each example is to be the clean one
     let denoised := DENOISE_IDEALLY noise_level examples noisy_input
     let spread   := ∑ i, shares i * (examples i - denoised) ^ 2
-    HasDerivAt (DENOISE_IDEALLY noise_level examples) (spread / noise_level ^ 2)
-      noisy_input := by
+    let denoiser := DENOISE_IDEALLY noise_level examples
+    HasDerivAt denoiser (spread / noise_level ^ 2) noisy_input := by
 ```
 
 *Read aloud:* with the shares as weights, the ideal denoiser has the slope `spread /
@@ -421,9 +431,9 @@ theorem error_no_denoiser_removes_is_noise_squared_times_the_slope_of_the_ideal_
     (examples : Examples → ℝ)
     (noisy_input : ℝ)
     (noise_level_ne_zero : noise_level ≠ 0) :
-    let shares :=
-      APPLY_SOFTMAX fun j =>
-        -‖noisy_input - examples j‖ ^ 2 / (2 * noise_level ^ 2)
+    let scores := fun j =>
+      -‖noisy_input - examples j‖ ^ 2 / (2 * noise_level ^ 2)
+    let shares := APPLY_SOFTMAX scores
     let denoised := DENOISE_IDEALLY noise_level examples noisy_input
     let least_error := ∑ i, shares i * (examples i - denoised) ^ 2
     let slope       := deriv (DENOISE_IDEALLY noise_level examples) noisy_input
@@ -503,10 +513,12 @@ theorem less_noise_means_a_lower_least_error_for_two_examples_away_from_the_poin
     (lower_noise_level_pos : 0 < lower_noise_level)
     (noise_is_lower : lower_noise_level < noise_level) :
     let examples : Fin 2 → ℝ := ![-half_gap, half_gap]
+    let scores := fun (level : ℝ) j =>
+      -‖noisy_input - examples j‖ ^ 2 / (2 * level ^ 2)
+    let shares := fun level : ℝ => APPLY_SOFTMAX (scores level)
+    let denoised := fun level : ℝ => DENOISE_IDEALLY level examples noisy_input
     let least_error := fun level : ℝ =>
-      ∑ i, APPLY_SOFTMAX
-            (fun j => -‖noisy_input - examples j‖ ^ 2 / (2 * level ^ 2)) i
-          * (examples i - DENOISE_IDEALLY level examples noisy_input) ^ 2
+      ∑ i, shares level i * (examples i - denoised level) ^ 2
     least_error lower_noise_level < least_error noise_level := by
 ```
 
@@ -534,12 +546,14 @@ theorem ideal_denoiser_at_low_noise_returns_the_nearest_example
     {margin noise_level width : ℝ}
     (noise_level_ne_zero : noise_level ≠ 0)
     (nearest_leads : ∀ j, j ≠ nearest →
-      ‖noisy_input - examples nearest‖ ^ 2 + margin ≤ ‖noisy_input - examples j‖ ^ 2)
-    (examples_are_within_the_width : ∀ j, ‖examples j - examples nearest‖ ≤ width) :
+      ‖noisy_input - examples nearest‖ ^ 2 + margin
+        ≤ ‖noisy_input - examples j‖ ^ 2)
+    (examples_are_within_the_width :
+      ∀ j, ‖examples j - examples nearest‖ ≤ width) :
     let denoised := DENOISE_IDEALLY noise_level examples noisy_input
     let miss     := ‖denoised - examples nearest‖
-    let others_share_bound :=
-      (Fintype.card Examples - 1) * Real.exp (-margin / (2 * noise_level ^ 2))  -- at most this much weight is off the nearest example
+    let tail := Real.exp (-margin / (2 * noise_level ^ 2))
+    let others_share_bound := (Fintype.card Examples - 1) * tail  -- at most this much weight is off the nearest example
     miss ≤ width * others_share_bound := by
 ```
 
@@ -614,10 +628,14 @@ theorem two_curves_within_one_after_heat_can_be_any_distance_apart_before_it
     (time : ℝ≥0)
     (time_pos : 0 < time)
     (distance : ℝ) :
+    let heat := APPLY_HEAT time
+    let close_after_heat := fun curve other_curve : RealFunction =>
+      ∀ any_input, |heat curve any_input - heat other_curve any_input| ≤ 1
+    let far_apart_before := fun (curve other_curve : RealFunction) (input : ℝ) =>
+      distance < |curve input - other_curve input|
     ∃ curve other_curve : RealFunction, ∃ input : ℝ,
-      (∀ any_input,
-        |APPLY_HEAT time curve any_input - APPLY_HEAT time other_curve any_input| ≤ 1)
-      ∧ distance < |curve input - other_curve input| := by
+      close_after_heat curve other_curve
+        ∧ far_apart_before curve other_curve input := by
 ```
 
 *Read aloud:* there are two curves and an input such that the heated curves differ by at
@@ -649,7 +667,8 @@ theorem noise_on_the_points_fades_every_wave_measured_on_them
     (frequency : ℝ)
     (phase : ℝ)
     (time : ℝ≥0) :
-    let wave := fun input : ℝ => amplitude * Real.sin (frequency * input + phase)
+    let angle := fun input : ℝ => frequency * input + phase
+    let wave := fun input : ℝ => amplitude * Real.sin (angle input)
     let fade := Real.exp (-(frequency ^ 2 * time))
     let clean_measure := ∑ i, wave (examples i)
     let noisy_measure :=
@@ -694,10 +713,11 @@ theorem heat_after_a_squeeze_is_a_squeeze_after_heat_for_the_squeeze_squared_tim
     (time : ℝ≥0)
     (curve : RealFunction)
     (squeeze_factor_ne_zero : squeeze_factor ≠ 0) :
-    let longer_time : ℝ≥0 :=
-      ⟨squeeze_factor ^ 2, sq_nonneg squeeze_factor⟩ * time  -- `squeeze_factor² * time`
+    let factor_squared : ℝ≥0 := ⟨squeeze_factor ^ 2, sq_nonneg squeeze_factor⟩
+    let longer_time := factor_squared * time                 -- `squeeze_factor² * time`
+    let heated_longer := APPLY_HEAT longer_time curve
     let squeezed_then_heated := APPLY_HEAT time (COMPRESS squeeze_factor curve)
-    let heated_then_squeezed := COMPRESS squeeze_factor (APPLY_HEAT longer_time curve)
+    let heated_then_squeezed := COMPRESS squeeze_factor heated_longer
     squeezed_then_heated = heated_then_squeezed := by
 ```
 
@@ -711,8 +731,9 @@ theorem scaling_the_examples_the_input_and_the_noise_scales_the_ideal_denoiser
     (examples : Examples → Space)
     (noisy_input : Space)
     (scale_ne_zero : scale ≠ 0) :
+    let scaled_examples := fun i => scale • examples i
     let scaled_denoised :=
-      DENOISE_IDEALLY (scale * noise_level) (fun i => scale • examples i)
+      DENOISE_IDEALLY (scale * noise_level) scaled_examples
         (scale • noisy_input)
     let denoised := DENOISE_IDEALLY noise_level examples noisy_input
     scaled_denoised = scale • denoised := by
@@ -877,10 +898,117 @@ sharpness = 2 * (spreads + noise_level ** 2)                 # GET_SHARPNESS
 gains = gains - learning_rate * sharpness * (gains - best_gains)   # one step: TAKE_STEP
 ```
 
-The theorems are for one direction. For a denoiser that is a matrix and noise of the same
-size in every direction, the loss is the sum of the losses of the directions
-(**recollected**, the standard calculation for a linear model; not in Lean here), and the
-best matrix is `S (S + noise² I)⁻¹` with `S` the covariance of the clean points.
+Theorems 8 to 17 are for one direction. A denoiser that is a matrix is the sum of its
+directions under conditions that the next theorem states.
+
+### The loss of a matrix denoiser is the sum of the losses of its directions
+
+> Let the coordinates of the clean points be uncorrelated with each other (they are the
+> principal directions, or principal components, of the data), with mean squares
+> `spreads`. Let the noise have the same size `noise` (a standard deviation) in every
+> coordinate, uncorrelated between coordinates and with the clean points. Then the loss of
+> a matrix denoiser is a sum over its entries. A diagonal matrix costs the sum of the
+> losses of its directions, and an entry off the diagonal only adds loss (**proved**). So
+> the best matrix has one gain for each direction: the Wiener filter is diagonal in that
+> basis.
+
+```lean
+theorem the_loss_of_a_matrix_denoiser_is_a_sum_over_its_entries
+    (average : (Sample → ℝ) →ₗ[ℝ] ℝ)
+    (clean noise_part : Sample → Direction → ℝ)
+    (spreads : Direction → ℝ)
+    (noise : ℝ)
+    (clean_coordinates_are_uncorrelated :
+      ∀ j k, average (fun sample => clean sample j * clean sample k)
+        = if j = k then spreads j else 0)
+    (noise_coordinates_are_uncorrelated :
+      ∀ j k, average (fun sample => noise_part sample j * noise_part sample k)
+        = if j = k then noise ^ 2 else 0)
+    (clean_and_noise_are_uncorrelated :
+      ∀ j k, average (fun sample => clean sample j * noise_part sample k) = 0)
+    (matrix : Matrix Direction Direction ℝ) :
+    let squared_error : Sample → ℝ := fun sample =>
+      ∑ output,
+        (∑ input, matrix output input * (clean sample input + noise_part sample input)
+          - clean sample output) ^ 2
+    average squared_error = GET_MATRIX_DENOISING_LOSS spreads noise matrix := by
+```
+
+*Read aloud:* `average` is any linear rule that turns a number on each sample into one
+number, such as the mean over a sample. Under the three conditions, the average of the
+squared distance from `matrix × (clean + noise)` to the clean point is
+`GET_MATRIX_DENOISING_LOSS`:
+
+```lean
+def GET_MATRIX_DENOISING_LOSS
+    (spreads : Direction → ℝ)
+    (noise : ℝ)
+    (matrix : Matrix Direction Direction ℝ) : ℝ :=
+  ∑ output, ∑ input,
+    ((matrix output input - if output = input then 1 else 0) ^ 2 * spreads input
+      + matrix output input ^ 2 * noise ^ 2)
+```
+
+```lean
+theorem the_loss_of_a_diagonal_denoiser_is_the_sum_of_the_losses_of_its_directions
+    (spreads : Direction → ℝ)
+    (noise : ℝ)
+    (gains : Direction → ℝ) :
+    let diagonal_denoiser := Matrix.diagonal gains
+    let sum_of_direction_losses :=
+      ∑ direction, GET_DENOISING_LOSS (spreads direction) noise (gains direction)
+    GET_MATRIX_DENOISING_LOSS spreads noise diagonal_denoiser
+      = sum_of_direction_losses := by
+```
+
+*Read aloud:* the matrix with the gains on its diagonal costs the sum, over the
+directions, of `GET_DENOISING_LOSS` of that direction's spread and gain.
+
+```lean
+theorem entries_off_the_diagonal_only_add_loss
+    {spreads : Direction → ℝ}
+    (spreads_are_nonneg : ∀ direction, 0 ≤ spreads direction)
+    (noise : ℝ)
+    (matrix : Matrix Direction Direction ℝ) :
+    let diagonal_part := Matrix.diagonal fun direction => matrix direction direction
+    GET_MATRIX_DENOISING_LOSS spreads noise diagonal_part
+      ≤ GET_MATRIX_DENOISING_LOSS spreads noise matrix := by
+```
+
+*Read aloud:* with spreads that are not negative, deleting every entry off the diagonal
+never raises the loss.
+
+**Why it is true.** The error of one output is a sum over the inputs: the matrix minus the
+identity, times the clean coordinate, plus the matrix, times the noise coordinate. Square
+it and average. Every product of two different coordinates averages to zero, so only the
+squares are left. An entry off the diagonal adds `entry² × (spread + noise²)` and takes
+nothing away.
+
+![Two panels. Left: measured squared error against the formula on log axes for 200 random matrices. With uncorrelated coordinates the points lie on the diagonal line; with rotated data they scatter widely about it. Right: the loss of one matrix as its entries off the diagonal are scaled from 0 to 1, a curve that rises from 7.6 to 26.4, with measured points and error bars on it, and a dashed floor at the sum of the losses of its directions.](matrix-denoiser-loss.png)
+
+*Graph of the three theorems, **measured** by [`matrix_denoiser.ipynb`](matrix_denoiser.ipynb),
+the only notebook run for it. 6 directions with spreads from 4 down to 0.05, noise 0.5,
+4 000 samples, 200 random matrices, one seed. On samples made to meet the conditions
+exactly the formula holds to 4.4e-16. On random samples the measured error differs from it
+by 0.74% at the median and 3.1% at most, never more than 2.33 standard errors. One matrix
+rises from 7.57, the sum of the losses of its directions, to 26.38 with its entries off the
+diagonal. The least squares matrix on these samples has no entry off the diagonal above
+0.022, and its gains are within 0.0095 of `spread / (spread + noise²)`. Control: with the
+clean points rotated, so that the coordinates are correlated, the formula is wrong (median
+gap 12%, 8.2 standard errors), the best matrix has an entry of 0.175 off the diagonal, and
+deleting those entries raises its loss from 0.94 to 1.34. All five predicted checks
+passed.*
+
+**Key takeaway.** In the principal directions of the data, a matrix denoiser is one gain
+per direction, and nothing else.
+
+**What to do about it.** Before using one gain per coordinate, rotate the data to its
+principal components: in any other coordinates the best matrix mixes them, and the control
+shows the price of leaving the mixing out. The equal size of the noise in every direction
+is needed; with noise that is correlated between directions this does not apply.
+
+That the best matrix in any coordinates is `S (S + noise² I)⁻¹`, with `S` the mean of
+`clean × cleanᵀ` (the covariance when the mean is zero), is **recollected**.
 
 **An example by hand.** One direction with the spread 1.
 
@@ -934,7 +1062,9 @@ theorem the_gain_converges_exactly_when_the_step_times_the_sharpness_is_under_tw
     (learning_rate_pos : 0 < learning_rate) :
     let sharpness := GET_SHARPNESS spread noise
     let factor := 1 - learning_rate * sharpness
-    |factor| < 1 ↔ learning_rate * sharpness < 2 := by
+    let the_gap_shrinks := |factor| < 1
+    let the_step_is_under_the_edge := learning_rate * sharpness < 2  -- the edge of stability
+    the_gap_shrinks ↔ the_step_is_under_the_edge := by
 ```
 
 *Read aloud:* the factor is strictly between −1 and 1 exactly when the learning rate
@@ -946,7 +1076,8 @@ theorem a_step_of_gradient_descent_multiplies_the_gap_by_one_minus_the_step_time
     (there_is_something_to_fit : 0 < spread + noise ^ 2) :
     let best_gain := GET_BEST_GAIN spread noise
     let factor := 1 - learning_rate * GET_SHARPNESS spread noise   -- the same at every step
-    TAKE_STEP spread noise learning_rate gain - best_gain = factor * (gain - best_gain) := by
+    let gain_after := TAKE_STEP spread noise learning_rate gain
+    gain_after - best_gain = factor * (gain - best_gain) := by
 ```
 
 **Idea of the proof.** The slope of a parabola is its sharpness times the distance from
@@ -986,9 +1117,11 @@ theorem moving_the_gain_to_another_noise_level_costs_the_curvature_times_the_squ
     (there_is_something_to_fit : 0 < spread + old_noise ^ 2) :
     let old_best := GET_BEST_GAIN spread old_noise
     let new_best := GET_BEST_GAIN spread new_noise
-    let what_is_forgotten :=
-      GET_DENOISING_LOSS spread old_noise new_best - GET_DENOISING_LOSS spread old_noise old_best
-    what_is_forgotten = (spread + old_noise ^ 2) * (new_best - old_best) ^ 2 := by
+    let loss_after_the_move := GET_DENOISING_LOSS spread old_noise new_best
+    let loss_before_the_move := GET_DENOISING_LOSS spread old_noise old_best
+    let what_is_forgotten := loss_after_the_move - loss_before_the_move
+    let curvature := spread + old_noise ^ 2                  -- half the sharpness
+    what_is_forgotten = curvature * (new_best - old_best) ^ 2 := by
 ```
 
 *Read aloud:* the loss at the old noise, at the best gain of the new noise, minus its
@@ -998,10 +1131,11 @@ moved.
 ```lean
 theorem one_gain_for_two_noise_levels_is_trained_at_the_mean_squared_noise
     (spread first_noise second_noise gain : ℝ) :
-    let mean_of_the_two_losses :=
-      (GET_DENOISING_LOSS spread first_noise gain + GET_DENOISING_LOSS spread second_noise gain) / 2
-    let root_mean_square_noise := √((first_noise ^ 2 + second_noise ^ 2) / 2)
-    mean_of_the_two_losses = GET_DENOISING_LOSS spread root_mean_square_noise gain := by
+    let first_loss := GET_DENOISING_LOSS spread first_noise gain
+    let second_loss := GET_DENOISING_LOSS spread second_noise gain
+    let mean_of_the_two_losses := (first_loss + second_loss) / 2
+    let mean_noise := √((first_noise ^ 2 + second_noise ^ 2) / 2)  -- root mean square
+    mean_of_the_two_losses = GET_DENOISING_LOSS spread mean_noise gain := by
 ```
 
 **Idea of the proof.** By Theorem 12 the loss is its lowest value plus the curvature times
@@ -1042,14 +1176,19 @@ theorem a_gain_fitted_on_a_sample_costs_at_most_the_squared_error_of_its_spread_
     (the_sample_spread_is_not_negative : 0 ≤ sample_spread)
     (there_is_noise : noise ≠ 0) :
     let fitted_gain := GET_BEST_GAIN sample_spread noise
-    let extra_loss :=
-      GET_DENOISING_LOSS true_spread noise fitted_gain
-        - GET_DENOISING_LOSS true_spread noise (GET_BEST_GAIN true_spread noise)
+    let best_gain := GET_BEST_GAIN true_spread noise
+    let fitted_loss := GET_DENOISING_LOSS true_spread noise fitted_gain
+    let best_loss := GET_DENOISING_LOSS true_spread noise best_gain
+    let extra_loss := fitted_loss - best_loss
     let error_of_the_spread := sample_spread - true_spread
-    extra_loss
-        = noise ^ 4 * error_of_the_spread ^ 2
-          / ((sample_spread + noise ^ 2) ^ 2 * (true_spread + noise ^ 2))
-      ∧ extra_loss ≤ error_of_the_spread ^ 2 / (true_spread + noise ^ 2) := by
+    let sample_total := sample_spread + noise ^ 2
+    let curvature := true_spread + noise ^ 2
+    let exact_value :=
+      noise ^ 4 * error_of_the_spread ^ 2 / (sample_total ^ 2 * curvature)
+    let extra_loss_is_exactly := extra_loss = exact_value
+    let extra_loss_is_at_most :=
+      extra_loss ≤ error_of_the_spread ^ 2 / curvature
+    extra_loss_is_exactly ∧ extra_loss_is_at_most := by
 ```
 
 *Read aloud:* the loss on the true spread at the gain fitted to the sample, minus the
@@ -1101,10 +1240,17 @@ theorem with_a_skip_the_trip_is_the_noise_share
     (there_is_noise : noise ≠ 0) :
     let trip_without_a_skip := |GET_BEST_GAIN spread noise - 0|      -- the gain itself is trained
     let trip_with_a_skip := |(GET_BEST_GAIN spread noise - 1) - 0|   -- the gain is 1 + residual_gain
-    trip_without_a_skip = spread / (spread + noise ^ 2)
-      ∧ trip_with_a_skip = noise ^ 2 / (spread + noise ^ 2)
-      ∧ trip_without_a_skip + trip_with_a_skip = 1
-      ∧ (trip_with_a_skip < trip_without_a_skip ↔ noise ^ 2 < spread) := by
+    let signal_share := spread / (spread + noise ^ 2)
+    let noise_share := noise ^ 2 / (spread + noise ^ 2)
+    let without_is_the_signal_share := trip_without_a_skip = signal_share
+    let with_is_the_noise_share := trip_with_a_skip = noise_share
+    let the_trips_add_to_one := trip_without_a_skip + trip_with_a_skip = 1
+    let the_skip_is_shorter := trip_with_a_skip < trip_without_a_skip
+    let noise_is_below_the_spread := noise ^ 2 < spread
+    without_is_the_signal_share
+      ∧ with_is_the_noise_share
+      ∧ the_trips_add_to_one
+      ∧ (the_skip_is_shorter ↔ noise_is_below_the_spread) := by
 ```
 
 *Read aloud:* the distance from zero to the best gain is the share of the spread in
@@ -1155,8 +1301,9 @@ theorem the_loss_of_a_linear_denoiser_is_a_parabola_in_its_gain
     (the_kicks_are_not_correlated_with_the_points :
       (∑ example_, clean example_ * kick example_) / Fintype.card Example = 0) :
     let noisy := fun example_ => clean example_ + kick example_
+    let error := fun example_ => gain * noisy example_ - clean example_
     let mean_squared_error :=
-      (∑ example_, (gain * noisy example_ - clean example_) ^ 2) / Fintype.card Example
+      (∑ example_, error example_ ^ 2) / Fintype.card Example
     mean_squared_error = GET_DENOISING_LOSS spread noise gain := by
 ```
 
@@ -1171,7 +1318,8 @@ theorem the_loss_is_its_lowest_value_plus_the_curvature_times_the_squared_gap
     let best_gain := GET_BEST_GAIN spread noise
     let lowest_loss := spread * noise ^ 2 / (spread + noise ^ 2)   -- what no gain removes
     let curvature := spread + noise ^ 2                            -- half the sharpness
-    GET_DENOISING_LOSS spread noise gain = lowest_loss + curvature * (gain - best_gain) ^ 2 := by
+    let loss := GET_DENOISING_LOSS spread noise gain
+    loss = lowest_loss + curvature * (gain - best_gain) ^ 2 := by
 ```
 
 ```lean
@@ -1179,7 +1327,10 @@ theorem the_best_gain_is_at_least_zero_and_below_one
     (spread noise : ℝ)
     (the_spread_is_not_negative : 0 ≤ spread)
     (there_is_noise : noise ≠ 0) :
-    0 ≤ GET_BEST_GAIN spread noise ∧ GET_BEST_GAIN spread noise < 1 := by
+    let best_gain := GET_BEST_GAIN spread noise
+    let it_is_not_negative := 0 ≤ best_gain
+    let it_is_below_one := best_gain < 1
+    it_is_not_negative ∧ it_is_below_one := by
 ```
 
 ```lean
@@ -1190,13 +1341,19 @@ theorem before_training_the_loss_is_the_same_at_every_noise_level_and_after_it_r
     (there_is_more_noise : less_noise < more_noise) :
     let loss_at_the_start_with_less := GET_DENOISING_LOSS spread less_noise 0
     let loss_at_the_start_with_more := GET_DENOISING_LOSS spread more_noise 0
+    let fit_with_less := GET_BEST_GAIN spread less_noise
+    let fit_with_more := GET_BEST_GAIN spread more_noise
     let loss_at_the_fit_with_less :=
-      GET_DENOISING_LOSS spread less_noise (GET_BEST_GAIN spread less_noise)
+      GET_DENOISING_LOSS spread less_noise fit_with_less
     let loss_at_the_fit_with_more :=
-      GET_DENOISING_LOSS spread more_noise (GET_BEST_GAIN spread more_noise)
-    loss_at_the_start_with_less = spread
-      ∧ loss_at_the_start_with_more = spread
-      ∧ loss_at_the_fit_with_less < loss_at_the_fit_with_more := by
+      GET_DENOISING_LOSS spread more_noise fit_with_more
+    let less_noise_starts_at_the_spread := loss_at_the_start_with_less = spread
+    let more_noise_starts_at_the_spread := loss_at_the_start_with_more = spread
+    let more_noise_ends_higher :=
+      loss_at_the_fit_with_less < loss_at_the_fit_with_more
+    less_noise_starts_at_the_spread
+      ∧ more_noise_starts_at_the_spread
+      ∧ more_noise_ends_higher := by
 ```
 
 **Idea of the proof.** The error on one noisy point is
@@ -1237,8 +1394,10 @@ theorem more_noise_starts_nearer_and_shrinks_the_gap_faster
     let gap_at_the_start_with_more := GET_BEST_GAIN spread more_noise
     let factor_with_less := 1 - learning_rate * GET_SHARPNESS spread less_noise
     let factor_with_more := 1 - learning_rate * GET_SHARPNESS spread more_noise
-    gap_at_the_start_with_more < gap_at_the_start_with_less
-      ∧ factor_with_more < factor_with_less := by
+    let more_noise_starts_nearer :=
+      gap_at_the_start_with_more < gap_at_the_start_with_less
+    let more_noise_shrinks_faster := factor_with_more < factor_with_less
+    more_noise_starts_nearer ∧ more_noise_shrinks_faster := by
 ```
 
 ```lean
@@ -1246,8 +1405,10 @@ theorem the_direction_with_more_spread_is_learned_first
     (weak_spread strong_spread noise learning_rate : ℝ)
     (the_strong_direction_has_more_spread : weak_spread < strong_spread)
     (learning_rate_pos : 0 < learning_rate) :
-    let factor_of_the_strong := 1 - learning_rate * GET_SHARPNESS strong_spread noise
-    let factor_of_the_weak := 1 - learning_rate * GET_SHARPNESS weak_spread noise
+    let sharpness_of_the_strong := GET_SHARPNESS strong_spread noise
+    let sharpness_of_the_weak := GET_SHARPNESS weak_spread noise
+    let factor_of_the_strong := 1 - learning_rate * sharpness_of_the_strong
+    let factor_of_the_weak := 1 - learning_rate * sharpness_of_the_weak
     factor_of_the_strong < factor_of_the_weak := by
 ```
 
@@ -1257,7 +1418,9 @@ theorem noise_makes_the_clocks_of_two_directions_more_alike
     (the_weak_spread_is_positive : 0 < weak_spread)
     (the_strong_direction_has_more_spread : weak_spread < strong_spread)
     (there_is_noise : noise ≠ 0) :
-    let ratio_with_noise := GET_SHARPNESS strong_spread noise / GET_SHARPNESS weak_spread noise
+    let sharpness_of_the_strong := GET_SHARPNESS strong_spread noise
+    let sharpness_of_the_weak := GET_SHARPNESS weak_spread noise
+    let ratio_with_noise := sharpness_of_the_strong / sharpness_of_the_weak
     let ratio_without_noise := strong_spread / weak_spread
     ratio_with_noise < ratio_without_noise := by
 ```
@@ -1305,7 +1468,8 @@ and at the three larger noises it is the ideal loss to four digits.*
 theorem weight_decay_is_more_noise
     (spread noise decay gain : ℝ)
     (the_decay_is_not_negative : 0 ≤ decay) :
-    let loss_with_decay := GET_DENOISING_LOSS spread noise gain + decay * gain ^ 2
+    let penalty := decay * gain ^ 2
+    let loss_with_decay := GET_DENOISING_LOSS spread noise gain + penalty
     let larger_noise := √(noise ^ 2 + decay)
     loss_with_decay = GET_DENOISING_LOSS spread larger_noise gain := by
 ```
@@ -1346,9 +1510,12 @@ theorem pruning_a_direction_costs_its_best_gain_times_its_spread
     (the_spread_is_not_negative : 0 ≤ spread)
     (there_is_noise : noise ≠ 0) :
     let loss_when_pruned := GET_DENOISING_LOSS spread noise 0
-    let lowest_loss := GET_DENOISING_LOSS spread noise (GET_BEST_GAIN spread noise)
+    let best_gain := GET_BEST_GAIN spread noise
+    let lowest_loss := GET_DENOISING_LOSS spread noise best_gain
     let cost := loss_when_pruned - lowest_loss
-    cost = GET_BEST_GAIN spread noise * spread ∧ cost ≤ spread ^ 2 / noise ^ 2 := by
+    let cost_is_the_gain_times_the_spread := cost = best_gain * spread
+    let cost_is_small_when_noise_is_large := cost ≤ spread ^ 2 / noise ^ 2
+    cost_is_the_gain_times_the_spread ∧ cost_is_small_when_noise_is_large := by
 ```
 
 **Idea of the proof.** At a gain of zero the loss is the spread. The lowest loss is
@@ -1381,8 +1548,13 @@ theorem less_noise_is_flatter_and_farther
     (the_spread_is_positive : 0 < spread)
     (less_noise_is_not_negative : 0 ≤ less_noise)
     (there_is_more_noise : less_noise < more_noise) :
-    GET_SHARPNESS spread less_noise < GET_SHARPNESS spread more_noise
-      ∧ GET_BEST_GAIN spread more_noise < GET_BEST_GAIN spread less_noise := by
+    let sharpness_with_less := GET_SHARPNESS spread less_noise
+    let sharpness_with_more := GET_SHARPNESS spread more_noise
+    let gain_with_less := GET_BEST_GAIN spread less_noise
+    let gain_with_more := GET_BEST_GAIN spread more_noise
+    let less_noise_is_flatter := sharpness_with_less < sharpness_with_more
+    let less_noise_is_farther := gain_with_more < gain_with_less
+    less_noise_is_flatter ∧ less_noise_is_farther := by
 ```
 
 ```lean
@@ -1435,8 +1607,11 @@ theorem for_a_bell_the_ideal_denoiser_is_the_linear_denoiser_with_the_best_gain
       log_of_the_height - place ^ 2 / (2 * (spread + noise ^ 2))   -- the logarithm of a bell of variance spread + noise²
     let slope_of_the_log_density := -input / (spread + noise ^ 2)
     let tweedie := input + noise ^ 2 * slope_of_the_log_density
-    HasDerivAt log_density slope_of_the_log_density input
-      ∧ tweedie = GET_BEST_GAIN spread noise * input := by
+    let the_log_density_has_that_slope :=
+      HasDerivAt log_density slope_of_the_log_density input
+    let linear_denoised := GET_BEST_GAIN spread noise * input
+    let tweedie_is_the_linear_denoiser := tweedie = linear_denoised
+    the_log_density_has_that_slope ∧ tweedie_is_the_linear_denoiser := by
 ```
 
 *Read aloud:* the logarithm of a bell of variance `spread + noise²` has the slope
@@ -1449,13 +1624,18 @@ theorem a_bell_with_noise_added_is_a_wider_bell
     {chance : MeasureTheory.Measure Outcome}
     (spread noise_squared : NNReal)
     (clean kick : Outcome → ℝ)
-    (the_kicks_do_not_depend_on_the_points : ProbabilityTheory.IndepFun clean kick chance)
+    (the_kicks_do_not_depend_on_the_points :
+      ProbabilityTheory.IndepFun clean kick chance)
     (the_points_follow_a_bell :
-      ProbabilityTheory.HasLaw clean (ProbabilityTheory.gaussianReal 0 spread) chance)
+      ProbabilityTheory.HasLaw clean
+        (ProbabilityTheory.gaussianReal 0 spread) chance)
     (the_kicks_follow_a_bell :
-      ProbabilityTheory.HasLaw kick (ProbabilityTheory.gaussianReal 0 noise_squared) chance) :
+      ProbabilityTheory.HasLaw kick
+        (ProbabilityTheory.gaussianReal 0 noise_squared) chance) :
     let noisy := clean + kick
-    chance.map noisy = ProbabilityTheory.gaussianReal 0 (spread + noise_squared) := by
+    let wider_bell :=
+      ProbabilityTheory.gaussianReal 0 (spread + noise_squared)
+    chance.map noisy = wider_bell := by
 ```
 
 *Read aloud:* if the clean points and the kicks are independent and each follows a bell
@@ -1466,7 +1646,8 @@ two variances.
 theorem a_stack_of_linear_layers_is_one_gain
     (gains : List ℝ)
     (noisy_input : ℝ) :
-    let through_the_stack := gains.foldr (fun gain signal => gain * signal) noisy_input
+    let multiply_by := fun gain signal : ℝ => gain * signal  -- one linear layer
+    let through_the_stack := gains.foldr multiply_by noisy_input
     through_the_stack = gains.prod * noisy_input := by
 ```
 
@@ -1617,9 +1798,9 @@ measured.
 - Theorems 1, 2, 3 and 5 are for points on a line. Theorems 4 and 7 (the scale law) are
   for any number of dimensions. The slope of the ideal denoiser in several dimensions is a
   matrix, the spread of the training points in every direction over the noise squared, and
-  nothing about it is proved here. The linear denoiser of Section 12 is proved one
-  direction at a time; that the loss of a matrix denoiser is the sum over the directions
-  is **recollected**.
+  nothing about it is proved here. The matrix denoiser of Section 12 is proved for
+  coordinates that are uncorrelated and noise of the same size in every direction; the
+  formula `S (S + noise² I)⁻¹` in other coordinates is **recollected**.
 - Theorem 2 is for two training points. With more points, lowering the noise is not a
   squeeze of one curve: each pair of neighbours has its own gap.
 - Theorem 6 is about curves and their waves. That the density of the noisy points is the
@@ -1697,6 +1878,12 @@ that. It prints whether each of the hypotheses P1 to P4 held against
 [`PREDICTIONS-linear-denoiser.md`](PREDICTIONS-linear-denoiser.md) and
 [`PREDICTIONS-linear-denoiser-followup.md`](PREDICTIONS-linear-denoiser-followup.md).
 Its numbers are in [`linear_denoiser_results.json`](linear_denoiser_results.json).
+
+```bash
+jupyter nbconvert --to notebook --execute --inplace book/connection-to-heat-and-smoothing/a-denoiser-that-runs-heat-backwards/matrix_denoiser.ipynb
+```
+
+[`matrix_denoiser.ipynb`](matrix_denoiser.ipynb) checks the theorems about the matrix denoiser on the processor in a few seconds. Its numbers are in [`matrix_denoiser_results.json`](matrix_denoiser_results.json).
 
 ## Check yourself
 

@@ -3,7 +3,7 @@
 This page is written by `python scripts/find_theorem.py index --write`. Do not edit it by
 hand. `python scripts/find_theorem.py index --check` fails when it is out of date.
 
-It lists 1345 theorems and 372 definitions of the Lean library.
+It lists 1356 theorems and 373 definitions of the Lean library.
 
 ## How to look something up
 
@@ -278,6 +278,7 @@ its doc comment says first, and the file (under `book/`).
 - `LightOnLine`: Light along a line of points: one complex number at every point. `connection-to-exotic-hardware-light-and-rubber/polarizers/TravellingLight.lean`
 - `LinearDenoiser.GET_BEST_GAIN`: The gain with the lowest loss (the Wiener filter). `connection-to-heat-and-smoothing/a-denoiser-that-runs-heat-backwards/LinearDenoiser.lean`
 - `LinearDenoiser.GET_DENOISING_LOSS`: The expected squared error of the denoiser `gain × noisy_point` in ... `connection-to-heat-and-smoothing/a-denoiser-that-runs-heat-backwards/LinearDenoiser.lean`
+- `LinearDenoiser.GET_MATRIX_DENOISING_LOSS`: The loss of a matrix denoiser, entry by entry: what ... `connection-to-heat-and-smoothing/a-denoiser-that-runs-heat-backwards/MatrixDenoiser.lean`
 - `LinearDenoiser.GET_SHARPNESS`: The second derivative of the loss in the gain. `connection-to-heat-and-smoothing/a-denoiser-that-runs-heat-backwards/LinearDenoiser.lean`
 - `LinearDenoiser.TAKE_STEP`: One step of gradient descent on the loss. `connection-to-heat-and-smoothing/a-denoiser-that-runs-heat-backwards/LinearDenoiser.lean`
 - `LinearPredictor`: A model whose outputs on the data are linear in its weights: doubling ... `connection-to-the-wind-tunnel/wind-tunnel-and-polarizers/LinearModel.lean`
@@ -990,6 +991,12 @@ write the name.
 - `LinearDenoiser.a_bell_with_noise_added_is_a_wider_bell`: A bell with noise added is a wider bell.
 - `LinearDenoiser.for_a_bell_the_ideal_denoiser_is_the_linear_denoiser_with_the_best_gain`: For a bell the ideal denoiser is the linear denoiser with the best gain.
 
+#### [MatrixDenoiser.lean](../../book/connection-to-heat-and-smoothing/a-denoiser-that-runs-heat-backwards/MatrixDenoiser.lean): The loss of a matrix denoiser is the sum of the losses of its directions.
+
+- `LinearDenoiser.the_loss_of_a_matrix_denoiser_is_a_sum_over_its_entries`: The loss of a matrix denoiser is a sum over its entries.
+- `LinearDenoiser.the_loss_of_a_diagonal_denoiser_is_the_sum_of_the_losses_of_its_directions`: The loss of a diagonal denoiser is the sum of the losses of its directions.
+- `LinearDenoiser.entries_off_the_diagonal_only_add_loss`: Entries off the diagonal only add loss.
+
 ### connection-to-heat-and-smoothing/a-wave-in-two-valleys
 
 #### [FalseVacuum.lean](../../book/connection-to-heat-and-smoothing/a-wave-in-two-valleys/FalseVacuum.lean): The false vacuum picture: a wave in a landscape with two valleys.
@@ -1467,6 +1474,8 @@ write the name.
 - `bump_away_from_its_centre_is_small`: Away from its centre by at least `gap`, a bump is at most `exp (-(gap / width)² / 2)`.
 - `narrow_bumps_fit_anything`: Narrow bumps fit anything.
 - `bumps_fit_when_narrower_than_the_gap`: How narrow is narrow enough. (ch 12)
+- `one_bump_stays_away_from_a_data_point_off_its_centre`: One bump stays away from a data point off its centre. (ch 12)
+- `the_distance_to_one_bump_does_not_vanish_as_the_bump_narrows`: The distance to one bump does not vanish as the bump narrows. (ch 12)
 
 #### [RandomFourier.lean](../../book/connection-to-the-shape-of-a-network/the-lift/RandomFourier.lean): Random Fourier features: the Fourier lift, averaged, is the Gaussian bump.
 
@@ -2309,6 +2318,12 @@ write the name.
 
 ### why-networks-obey-it/a-tent-stack-on-a-clock
 
+#### [ShortestFit.lean](../../book/why-networks-obey-it/a-tent-stack-on-a-clock/ShortestFit.lean): Gradient descent from zero ends at the shortest weights that fit.
+
+- `TentClock.gradient_descent_from_zero_never_moves_along_a_direction_the_features_cannot_see`: Gradient descent from zero never moves along a direction the features cannot see.
+- `TentClock.weights_with_no_part_the_features_cannot_see_are_the_shortest_with_their_outputs`: Weights with no part the features cannot see are the shortest with their outputs.
+- `TentClock.gradient_descent_from_zero_ends_at_the_shortest_weights_that_fit`: Gradient descent from zero ends at the shortest weights that fit.
+
 #### [TentClock.lean](../../book/why-networks-obey-it/a-tent-stack-on-a-clock/TentClock.lean): A tent stack on a clock, with a trained last layer.
 
 - `TentClock.a_squeeze_that_shares_no_factor_with_the_clock_reorders_its_places`: A squeeze that shares no factor with the clock reorders its places.
@@ -2342,3 +2357,6 @@ write the name.
 - `TentClock.weights_that_fit_with_a_weak_spare_feature_for_each_training_point_are_as_long_as_the_ridge_loss_over_the_floor`: Weights that fit with a weak spare feature for each training point are as long as the ridge loss ...
 - `TentClock.the_spare_weight_of_a_training_point_is_what_the_waves_left_of_its_label_over_the_height`: With a spare feature for each training point, the spare weight is what the waves left of the label ...
 - `TentClock.the_expected_squared_error_of_a_readout_weight_is_least_at_the_decay_noise_squared_over_target_squared`: The expected squared error of a readout weight is least at the decay `noise² / target²`, whatever ...
+- `TentClock.reordering_the_places_does_not_change_the_gram_matrix`: Reordering the rows of the features does not change their Gram matrix.
+- `TentClock.a_squeeze_commutes_with_the_whitening`: A squeeze commutes with the whitening.
+- `TentClock.a_squeeze_by_a_factor_with_an_inverse_reorders_the_clock`: On a clock, multiplying by a factor that has an inverse reorders the places.

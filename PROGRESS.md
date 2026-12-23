@@ -43,7 +43,7 @@ chapter lacks any of the four is also an item.
 <!-- burndown:start -->
 ![Burn-down chart: items still to do against the date, with the straight line to zero](book/notes/burndown.svg)
 
-**ETA 2027-03-24.** 539.0 items are left. The pace so far is 41 items per working day (290 items ticked on 7 working days), and the project is worked on 1 day a week, so that is 13.0 more working days. That is a short history, and the items are not of equal size, so treat it as a guess, not a promise. 6 more items were ticked in overtime, outside the working day. They lower the items left and are not counted in the pace. As of 2026-12-23. The blue line is read from git (every commit that changed this list); the dashed line is the straight line to zero at that pace. When items are added to the list the blue line goes up; such a step is not counted in the pace.
+**ETA 2027-04-03.** 533.0 items are left. The pace so far is 37 items per working day (296 items ticked on 8 working days), and the project is worked on 1 day a week, so that is 14.4 more working days. That is a short history, and the items are not of equal size, so treat it as a guess, not a promise. 6 more items were ticked in overtime, outside the working day. They lower the items left and are not counted in the pace. As of 2026-12-23. The blue line is read from git (every commit that changed this list); the dashed line is the straight line to zero at that pace. When items are added to the list the blue line goes up; such a step is not counted in the pace.
 <!-- burndown:end -->
 
 ## First priority since 2 Dec 2026: the egg carton model
@@ -101,7 +101,7 @@ clearance.
 - [x] A notebook check of the tent wave instance (step 3): the tent stack against the tent wave at a scaled input, and the warp of at most `1 / 2^L` (23 Dec 2026: 13 checks and 13 controls as predicted; one extra guess failed and is reported)
 - [x] Lean instances of the theorem for any function for the three rows whose four claims are still only argued: the strided layer (Convolution), the looped tent (Looped transformers), the bump network (The lift) (23 Dec 2026: the strided signal and the looped tent proved; for the bump the answer is no: one bump does not cover the whole line, proved)
 - [ ] The strided layer on whole-number positions: past some number of strides the nearest distance grows again (measured, 23 Dec 2026); the bound in terms of the wavelength and the spacing of the samples, in Lean
-- [ ] One bump: the nearest distance to a data point away from the centre does not go to zero with the width, in Lean (the covering condition is proved false; the claim itself is only measured)
+- [x] One bump: the nearest distance to a data point away from the centre does not go to zero with the width, in Lean (23 Dec 2026: at least the smaller of half the distance and `1 - exp (-2)`; the measured limit, the smaller of the distance and 1, is not proved)
 - [ ] A row of bumps with a random shift as a Lean instance of the theorem for any function
 - [ ] A trained ReLU network as a row of the tables (the habit cells of Folds wait for it)
 - [x] A column of the first table: is the model a Lean instance of the theorem for any function (23 Dec 2026: the column Lean instance; the sine is one too, `SineInstance.lean`)
@@ -116,12 +116,12 @@ Placeholder rows (the author, 22 Dec 2026: "create placeholder models/pages for 
 - [ ] Placeholder: waves fitted to the primes (`book/connection-to-famous-problems/waves-fitted-to-the-primes/README.md`), for the training cells of the waves of the primes; check the source first
 - [x] Placeholder: a denoiser that runs heat backwards (`book/connection-to-heat-and-smoothing/a-denoiser-that-runs-heat-backwards/README.md`), for the training cells and the depth cells of heat (22 Dec 2026: `HeatBackwards.lean` with 25 theorems, the notebook `heat_backwards.ipynb` with the predictions written first, the page in the double descent format, rules G7 to G9; seven of its cells are settled and ten are open)
 - [x] The false vacuum picture (`book/connection-to-heat-and-smoothing/a-wave-in-two-valleys/README.md`) (22 Dec 2026: `FalseVacuum.lean` with 10 theorems, the notebook `false_vacuum.ipynb` with the predictions written first, ten figures, the page with the judgement call, rule O10 extended; three predictions held, four failed, one follow-up held; judged not dangerous and released to the public repository the same day)
-- [ ] False vacuum: `FalseVacuum.lean` in the style of `book/notes/lean/STYLE.md`, by a helper
+- [x] False vacuum: `FalseVacuum.lean` in the style of `book/notes/lean/STYLE.md`, by a helper (23 Dec 2026)
 - [ ] False vacuum: the frequency `√(2 × (energy − V))` for a smooth landscape, proved or bounded, and the count of zeros (Sturm) proved
 - [ ] False vacuum: the three predictions that failed through their wording (the count of zeros on a grid, what gets through the hump read past its far edge, the flat-pieces residual with the grid's own frequency), written again and run
 - [x] A denoiser that runs heat backwards: its open rows (22 Dec 2026: `LinearDenoiser.lean` with 21 theorems for a denoiser with one gain in each direction, a warp theorem for two points in `HeatBackwards.lean`, the notebook `linear_denoiser.ipynb` with two predictions files written first, twelve figures, Section 12 of the page, rules G10 to G12; no row of its table is open; two of four predictions about networks failed and three checks failed as written)
-- [ ] A denoiser that runs heat backwards: `HeatBackwards.lean` and `LinearDenoiser.lean` in the style of `book/notes/lean/STYLE.md`, by a helper
-- [ ] A denoiser that runs heat backwards: the loss of a matrix denoiser is the sum of the losses of its directions, in Lean (now recollected)
+- [x] A denoiser that runs heat backwards: `HeatBackwards.lean` and `LinearDenoiser.lean` in the style of `book/notes/lean/STYLE.md`, by a helper (23 Dec 2026)
+- [x] A denoiser that runs heat backwards: the loss of a matrix denoiser is the sum of the losses of its directions, in Lean (now recollected) (23 Dec 2026: `MatrixDenoiser.lean`, for uncorrelated coordinates; entries off the diagonal only add loss)
 - [ ] A denoiser that runs heat backwards: the three checks that failed as written (C3, C11, C13), written again with tolerances that fit and run
 - [ ] A denoiser that runs heat backwards: weight decay in a network against more noise (the failed prediction P3), with the decay on the last layer only and more seeds
 - [ ] A denoiser that runs heat backwards: depth for a denoiser of points in many dimensions (open), and normalisation (not studied)
@@ -134,11 +134,11 @@ Placeholder rows (the author, 22 Dec 2026: "create placeholder models/pages for 
 - [ ] A tent stack on a clock: the questions still marked "not yet" in Section 15 (batch size, delayed generalisation on the clock, Adam and cross-entropy, how the noise part falls with more training places)
 - [ ] A tent stack on a clock: the wrong-label finder on a hard case (errors near the size of the noise, a target the waves do not contain)
 - [ ] A tent stack on a clock: `TentClock.lean` in the style of `book/notes/lean/STYLE.md`, by a helper (step 4)
-- [ ] A tent stack on a clock: the loss of the whole trained layer is the sum of the losses of its directions, in Lean (recollected; the same gap as for the matrix denoiser)
-- [ ] A tent stack on a clock: gradient descent from zero ends at the shortest weights that fit, in Lean (recollected)
-- [ ] A tent stack on a clock: a squeeze commutes with the symmetric whitening over the clock, in Lean (measured to 8.9e-16)
+- [ ] A tent stack on a clock: the loss of the whole trained layer is the sum of the losses of its directions, in Lean (recollected; the matrix denoiser is proved, the layer written in its directions is not)
+- [x] A tent stack on a clock: gradient descent from zero ends at the shortest weights that fit, in Lean (recollected) (23 Dec 2026: `ShortestFit.lean`; convergence and a fit are assumed)
+- [x] A tent stack on a clock: a squeeze commutes with the symmetric whitening over the clock, in Lean (measured to 8.9e-16) (23 Dec 2026: for any whitening computed from the Gram matrix)
 - [ ] A tent stack on a clock: the test error past the threshold with amplitudes that are not equal (proved: at most the noise in the weights; measured: it falls) and the part that comes from the clean labels
-- [ ] A tent stack on a clock: a lower bound on the nearest distance on a clock, and why the measured distance is level past the squeeze `√(n / 2)` (the failed prediction P1)
+- [ ] A tent stack on a clock: the covering bound on the nearest distance on a clock, `2 / (3 × √(π × n))`, in Lean (23 Dec 2026: argued on the page, and measured at 1.12 times the bound on two new clock sizes, which is why the distance is level past the squeeze `√(n / 2)`)
 - [ ] A tent stack on a clock: the checks that failed as written (the control of C2, C18, C21a), written again with tolerances and controls that fit, and run
 - [ ] A tent stack on a clock: the same row for cross-entropy, and for a stack whose layers are trained too (the page [A deep network in its kernel regime](book/why-networks-obey-it/a-deep-network-in-its-kernel-regime/README.md) holds that case)
 - [ ] The position-score transformer as a row: its 17 cells are open; a run that varies the squeeze, the depth, and the skips

@@ -484,9 +484,14 @@
   - **Practice:** gradient descent has an implicit bias.
   - **Model:** if gradient descent arrives at a fit, no other fit is nearer to where it
     started, and the function it ends with stays as close as possible to the starting one.
-    **Proved** for a model linear in its weights.
-  - **Verdict:** sharpens. The bias is exact here: least travel from the start.
-  - **Read:** [17. The shortest trip](../../fundamentals-the-shortest-trip/the-shortest-trip/README.md), [the path of least action](../../fundamentals-the-shortest-trip/least-action/README.md)
+    **Proved** for a model linear in its weights. From a start at zero that fit is the
+    shortest weights that fit (the minimum-norm interpolant), and the part of any other
+    start that no feature sees is never changed by training (**proved**; **measured**: a
+    part of length 7.78 was still 7.78 after 172 steps, and the final weights were longer
+    by exactly that part).
+  - **Verdict:** sharpens. The bias is exact here: least travel from the start. For the
+    shortest fit start a linear readout at zero.
+  - **Read:** [17. The shortest trip](../../fundamentals-the-shortest-trip/the-shortest-trip/README.md), [the path of least action](../../fundamentals-the-shortest-trip/least-action/README.md), [a tent stack on a clock](../../why-networks-obey-it/a-tent-stack-on-a-clock/README.md)
 - [ ] **O12. When training inside a subspace, expect a longer trip.**
   - **Practice:** low-rank adapters train a small part of the weights.
   - **Model:** confining the weights to a subspace never shortens the distance to a fit.

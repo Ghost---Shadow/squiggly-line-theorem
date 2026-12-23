@@ -1,0 +1,21 @@
+{
+ "checks": {
+  "S1": {
+   "pass": true,
+   "detail": "largest unseen part 1.47e-15 of shortest; smallest change of length in a step 0.00e+00; largest length over shortest, minus 1: 1.33e-15; last weights off shortest by 3.06e-15, fit gap 4.08e-16"
+  },
+  "S2 control": {
+   "pass": true,
+   "detail": "unseen part 7.7814 (0.890 of shortest), moves by at most 2.22e-16; last length 11.7029 against 8.7412; fit gap 3.25e-16; Pythagoras gap 1.55e-15"
+  },
+  "S3": {
+   "pass": true,
+   "detail": "1000 other fits (fit gap at most 3.3e-15) have at least 1.284 times the length; control: 0.99 of shortest misses the labels by 1.00e-02 of their length"
+  }
+ },
+ "steps": 172,
+ "shortest_length": 8.74115276186074,
+ "last_random_length": 11.702877726903926,
+ "unseen_random": 7.781362058449546,
+ "seed": 0
+}

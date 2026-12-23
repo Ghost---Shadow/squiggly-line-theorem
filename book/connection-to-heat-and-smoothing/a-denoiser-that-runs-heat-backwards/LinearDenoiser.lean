@@ -114,15 +114,18 @@ namespace LinearDenoiser
 direction: the clean points have the mean square `spread`, the noise has the
 mean square `noise ^ 2`.
 
-    PyTorch: `((gain * (clean + noise * torch.randn_like(clean)) - clean) ** 2).mean()` -/
+    PyTorch: `noisy = clean + noise * torch.randn_like(clean)`, then
+    `((gain * noisy - clean) ** 2).mean()` -/
 def GET_DENOISING_LOSS (spread noise gain : ℝ) : ℝ :=
   (gain - 1) ^ 2 * spread + gain ^ 2 * noise ^ 2
 
-/-- The gain with the lowest loss (the Wiener filter). -/
+/-- The gain with the lowest loss (the Wiener filter).
+Python: `spread / (spread + noise ** 2)`. -/
 noncomputable def GET_BEST_GAIN (spread noise : ℝ) : ℝ :=
   spread / (spread + noise ^ 2)
 
-/-- The second derivative of the loss in the gain. -/
+/-- The second derivative of the loss in the gain.
+Python: `2 * (spread + noise ** 2)`. -/
 def GET_SHARPNESS (spread noise : ℝ) : ℝ :=
   2 * (spread + noise ^ 2)
 
@@ -145,8 +148,9 @@ theorem the_loss_of_a_linear_denoiser_is_a_parabola_in_its_gain
     (the_kicks_are_not_correlated_with_the_points :
       (∑ example_, clean example_ * kick example_) / Fintype.card Example = 0) :
     let noisy := fun example_ => clean example_ + kick example_
+    let error := fun example_ => gain * noisy example_ - clean example_
     let mean_squared_error :=
-      (∑ example_, (gain * noisy example_ - clean example_) ^ 2) / Fintype.card Example
+      (∑ example_, error example_ ^ 2) / Fintype.card Example
     mean_squared_error = GET_DENOISING_LOSS spread noise gain := by
   unfold_named_pieces
   unfold GET_DENOISING_LOSS
@@ -158,7 +162,8 @@ theorem the_loss_of_a_linear_denoiser_is_a_parabola_in_its_gain
             + 2 * gain * (gain - 1) * (clean example_ * kick example_) := by
     intro example_
     ring
-  simp only [one_example, Finset.sum_add_distrib, ← Finset.mul_sum, add_div, mul_div_assoc]
+  simp only [one_example, Finset.sum_add_distrib, ← Finset.mul_sum, add_div,
+    mul_div_assoc]
   rw [the_spread_is_the_mean_square_of_the_points,
     the_noise_squared_is_the_mean_square_of_the_kicks,
     the_kicks_are_not_correlated_with_the_points]
@@ -172,7 +177,8 @@ theorem the_loss_is_its_lowest_value_plus_the_curvature_times_the_squared_gap
     let best_gain := GET_BEST_GAIN spread noise
     let lowest_loss := spread * noise ^ 2 / (spread + noise ^ 2)   -- what no gain removes
     let curvature := spread + noise ^ 2                            -- half the sharpness
-    GET_DENOISING_LOSS spread noise gain = lowest_loss + curvature * (gain - best_gain) ^ 2 := by
+    let loss := GET_DENOISING_LOSS spread noise gain
+    loss = lowest_loss + curvature * (gain - best_gain) ^ 2 := by
   unfold_named_pieces
   unfold GET_DENOISING_LOSS GET_BEST_GAIN
   have not_zero : spread + noise ^ 2 ≠ 0 := there_is_something_to_fit.ne'
@@ -185,7 +191,11 @@ theorem the_best_gain_is_at_least_zero_and_below_one
     (spread noise : ℝ)
     (the_spread_is_not_negative : 0 ≤ spread)
     (there_is_noise : noise ≠ 0) :
-    0 ≤ GET_BEST_GAIN spread noise ∧ GET_BEST_GAIN spread noise < 1 := by
+    let best_gain := GET_BEST_GAIN spread noise
+    let it_is_not_negative := 0 ≤ best_gain
+    let it_is_below_one := best_gain < 1
+    it_is_not_negative ∧ it_is_below_one := by
+  unfold_named_pieces
   unfold GET_BEST_GAIN
   have noise_squared_pos : 0 < noise ^ 2 := by positivity
   have total_pos : 0 < spread + noise ^ 2 := by linarith
@@ -204,13 +214,19 @@ theorem before_training_the_loss_is_the_same_at_every_noise_level_and_after_it_r
     (there_is_more_noise : less_noise < more_noise) :
     let loss_at_the_start_with_less := GET_DENOISING_LOSS spread less_noise 0
     let loss_at_the_start_with_more := GET_DENOISING_LOSS spread more_noise 0
+    let fit_with_less := GET_BEST_GAIN spread less_noise
+    let fit_with_more := GET_BEST_GAIN spread more_noise
     let loss_at_the_fit_with_less :=
-      GET_DENOISING_LOSS spread less_noise (GET_BEST_GAIN spread less_noise)
+      GET_DENOISING_LOSS spread less_noise fit_with_less
     let loss_at_the_fit_with_more :=
-      GET_DENOISING_LOSS spread more_noise (GET_BEST_GAIN spread more_noise)
-    loss_at_the_start_with_less = spread
-      ∧ loss_at_the_start_with_more = spread
-      ∧ loss_at_the_fit_with_less < loss_at_the_fit_with_more := by
+      GET_DENOISING_LOSS spread more_noise fit_with_more
+    let less_noise_starts_at_the_spread := loss_at_the_start_with_less = spread
+    let more_noise_starts_at_the_spread := loss_at_the_start_with_more = spread
+    let more_noise_ends_higher :=
+      loss_at_the_fit_with_less < loss_at_the_fit_with_more
+    less_noise_starts_at_the_spread
+      ∧ more_noise_starts_at_the_spread
+      ∧ more_noise_ends_higher := by
   unfold_named_pieces
   have squares : less_noise ^ 2 < more_noise ^ 2 := by nlinarith
   have less_total_pos : 0 < spread + less_noise ^ 2 := by positivity
@@ -219,8 +235,8 @@ theorem before_training_the_loss_is_the_same_at_every_noise_level_and_after_it_r
       GET_DENOISING_LOSS spread noise (GET_BEST_GAIN spread noise)
         = spread * noise ^ 2 / (spread + noise ^ 2) := by
     have completed :=
-      the_loss_is_its_lowest_value_plus_the_curvature_times_the_squared_gap spread noise
-        (GET_BEST_GAIN spread noise) total_pos
+      the_loss_is_its_lowest_value_plus_the_curvature_times_the_squared_gap
+        spread noise (GET_BEST_GAIN spread noise) total_pos
     simpa using completed
   refine ⟨by simp [GET_DENOISING_LOSS], by simp [GET_DENOISING_LOSS], ?_⟩
   rw [the_fit less_noise less_total_pos, the_fit more_noise more_total_pos,
@@ -234,7 +250,8 @@ theorem a_step_of_gradient_descent_multiplies_the_gap_by_one_minus_the_step_time
     (there_is_something_to_fit : 0 < spread + noise ^ 2) :
     let best_gain := GET_BEST_GAIN spread noise
     let factor := 1 - learning_rate * GET_SHARPNESS spread noise   -- the same at every step
-    TAKE_STEP spread noise learning_rate gain - best_gain = factor * (gain - best_gain) := by
+    let gain_after := TAKE_STEP spread noise learning_rate gain
+    gain_after - best_gain = factor * (gain - best_gain) := by
   unfold_named_pieces
   unfold TAKE_STEP GET_BEST_GAIN GET_SHARPNESS
   have not_zero : spread + noise ^ 2 ≠ 0 := there_is_something_to_fit.ne'
@@ -256,7 +273,8 @@ theorem after_many_steps_the_gap_is_the_factor_to_the_power_of_the_steps
   | succ steps so_far =>
     rw [Function.iterate_succ_apply',
       a_step_of_gradient_descent_multiplies_the_gap_by_one_minus_the_step_times_the_sharpness
-        spread noise learning_rate _ there_is_something_to_fit,
+        spread noise learning_rate _
+        there_is_something_to_fit,
       so_far]
     ring
 
@@ -268,7 +286,9 @@ theorem the_gain_converges_exactly_when_the_step_times_the_sharpness_is_under_tw
     (learning_rate_pos : 0 < learning_rate) :
     let sharpness := GET_SHARPNESS spread noise
     let factor := 1 - learning_rate * sharpness
-    |factor| < 1 ↔ learning_rate * sharpness < 2 := by
+    let the_gap_shrinks := |factor| < 1
+    let the_step_is_under_the_edge := learning_rate * sharpness < 2  -- the edge of stability
+    the_gap_shrinks ↔ the_step_is_under_the_edge := by
   unfold_named_pieces
   have sharpness_pos : 0 < GET_SHARPNESS spread noise := by
     unfold GET_SHARPNESS
@@ -294,14 +314,17 @@ theorem more_noise_starts_nearer_and_shrinks_the_gap_faster
     let gap_at_the_start_with_more := GET_BEST_GAIN spread more_noise
     let factor_with_less := 1 - learning_rate * GET_SHARPNESS spread less_noise
     let factor_with_more := 1 - learning_rate * GET_SHARPNESS spread more_noise
-    gap_at_the_start_with_more < gap_at_the_start_with_less
-      ∧ factor_with_more < factor_with_less := by
+    let more_noise_starts_nearer :=
+      gap_at_the_start_with_more < gap_at_the_start_with_less
+    let more_noise_shrinks_faster := factor_with_more < factor_with_less
+    more_noise_starts_nearer ∧ more_noise_shrinks_faster := by
   unfold_named_pieces
   unfold GET_BEST_GAIN GET_SHARPNESS
   have squares : less_noise ^ 2 < more_noise ^ 2 := by nlinarith
   have less_total_pos : 0 < spread + less_noise ^ 2 := by positivity
   constructor
-  · exact div_lt_div_of_pos_left the_spread_is_positive less_total_pos (by linarith)
+  · exact div_lt_div_of_pos_left the_spread_is_positive less_total_pos
+      (by linarith)
   · nlinarith
 
 /-- **The direction with more spread is learned first.** Its factor is the
@@ -310,8 +333,10 @@ theorem the_direction_with_more_spread_is_learned_first
     (weak_spread strong_spread noise learning_rate : ℝ)
     (the_strong_direction_has_more_spread : weak_spread < strong_spread)
     (learning_rate_pos : 0 < learning_rate) :
-    let factor_of_the_strong := 1 - learning_rate * GET_SHARPNESS strong_spread noise
-    let factor_of_the_weak := 1 - learning_rate * GET_SHARPNESS weak_spread noise
+    let sharpness_of_the_strong := GET_SHARPNESS strong_spread noise
+    let sharpness_of_the_weak := GET_SHARPNESS weak_spread noise
+    let factor_of_the_strong := 1 - learning_rate * sharpness_of_the_strong
+    let factor_of_the_weak := 1 - learning_rate * sharpness_of_the_weak
     factor_of_the_strong < factor_of_the_weak := by
   unfold_named_pieces
   unfold GET_SHARPNESS
@@ -324,7 +349,9 @@ theorem noise_makes_the_clocks_of_two_directions_more_alike
     (the_weak_spread_is_positive : 0 < weak_spread)
     (the_strong_direction_has_more_spread : weak_spread < strong_spread)
     (there_is_noise : noise ≠ 0) :
-    let ratio_with_noise := GET_SHARPNESS strong_spread noise / GET_SHARPNESS weak_spread noise
+    let sharpness_of_the_strong := GET_SHARPNESS strong_spread noise
+    let sharpness_of_the_weak := GET_SHARPNESS weak_spread noise
+    let ratio_with_noise := sharpness_of_the_strong / sharpness_of_the_weak
     let ratio_without_noise := strong_spread / weak_spread
     ratio_with_noise < ratio_without_noise := by
   unfold_named_pieces
@@ -338,7 +365,8 @@ loss at the squared noise `noise² + decay`. -/
 theorem weight_decay_is_more_noise
     (spread noise decay gain : ℝ)
     (the_decay_is_not_negative : 0 ≤ decay) :
-    let loss_with_decay := GET_DENOISING_LOSS spread noise gain + decay * gain ^ 2
+    let penalty := decay * gain ^ 2
+    let loss_with_decay := GET_DENOISING_LOSS spread noise gain + penalty
     let larger_noise := √(noise ^ 2 + decay)
     loss_with_decay = GET_DENOISING_LOSS spread larger_noise gain := by
   unfold_named_pieces
@@ -353,9 +381,12 @@ theorem pruning_a_direction_costs_its_best_gain_times_its_spread
     (the_spread_is_not_negative : 0 ≤ spread)
     (there_is_noise : noise ≠ 0) :
     let loss_when_pruned := GET_DENOISING_LOSS spread noise 0
-    let lowest_loss := GET_DENOISING_LOSS spread noise (GET_BEST_GAIN spread noise)
+    let best_gain := GET_BEST_GAIN spread noise
+    let lowest_loss := GET_DENOISING_LOSS spread noise best_gain
     let cost := loss_when_pruned - lowest_loss
-    cost = GET_BEST_GAIN spread noise * spread ∧ cost ≤ spread ^ 2 / noise ^ 2 := by
+    let cost_is_the_gain_times_the_spread := cost = best_gain * spread
+    let cost_is_small_when_noise_is_large := cost ≤ spread ^ 2 / noise ^ 2
+    cost_is_the_gain_times_the_spread ∧ cost_is_small_when_noise_is_large := by
   unfold_named_pieces
   unfold GET_DENOISING_LOSS GET_BEST_GAIN
   have noise_squared_pos : 0 < noise ^ 2 := by positivity
@@ -369,15 +400,17 @@ theorem pruning_a_direction_costs_its_best_gain_times_its_spread
     ring
   refine ⟨the_cost, ?_⟩
   rw [the_cost, div_mul_eq_mul_div, ← sq]
-  exact div_le_div_of_nonneg_left (by positivity) noise_squared_pos (by linarith)
+  exact div_le_div_of_nonneg_left (by positivity) noise_squared_pos
+    (by linarith)
 
 /-- **One gain for two noise levels is trained at the mean squared noise.** -/
 theorem one_gain_for_two_noise_levels_is_trained_at_the_mean_squared_noise
     (spread first_noise second_noise gain : ℝ) :
-    let mean_of_the_two_losses :=
-      (GET_DENOISING_LOSS spread first_noise gain + GET_DENOISING_LOSS spread second_noise gain) / 2
-    let root_mean_square_noise := √((first_noise ^ 2 + second_noise ^ 2) / 2)
-    mean_of_the_two_losses = GET_DENOISING_LOSS spread root_mean_square_noise gain := by
+    let first_loss := GET_DENOISING_LOSS spread first_noise gain
+    let second_loss := GET_DENOISING_LOSS spread second_noise gain
+    let mean_of_the_two_losses := (first_loss + second_loss) / 2
+    let mean_noise := √((first_noise ^ 2 + second_noise ^ 2) / 2)  -- root mean square
+    mean_of_the_two_losses = GET_DENOISING_LOSS spread mean_noise gain := by
   unfold_named_pieces
   unfold GET_DENOISING_LOSS
   rw [Real.sq_sqrt (by positivity)]
@@ -391,14 +424,18 @@ theorem moving_the_gain_to_another_noise_level_costs_the_curvature_times_the_squ
     (there_is_something_to_fit : 0 < spread + old_noise ^ 2) :
     let old_best := GET_BEST_GAIN spread old_noise
     let new_best := GET_BEST_GAIN spread new_noise
-    let what_is_forgotten :=
-      GET_DENOISING_LOSS spread old_noise new_best - GET_DENOISING_LOSS spread old_noise old_best
-    what_is_forgotten = (spread + old_noise ^ 2) * (new_best - old_best) ^ 2 := by
+    let loss_after_the_move := GET_DENOISING_LOSS spread old_noise new_best
+    let loss_before_the_move := GET_DENOISING_LOSS spread old_noise old_best
+    let what_is_forgotten := loss_after_the_move - loss_before_the_move
+    let curvature := spread + old_noise ^ 2                  -- half the sharpness
+    what_is_forgotten = curvature * (new_best - old_best) ^ 2 := by
   unfold_named_pieces
-  rw [the_loss_is_its_lowest_value_plus_the_curvature_times_the_squared_gap spread old_noise
-      (GET_BEST_GAIN spread new_noise) there_is_something_to_fit,
-    the_loss_is_its_lowest_value_plus_the_curvature_times_the_squared_gap spread old_noise
-      (GET_BEST_GAIN spread old_noise) there_is_something_to_fit]
+  rw [the_loss_is_its_lowest_value_plus_the_curvature_times_the_squared_gap
+      spread old_noise (GET_BEST_GAIN spread new_noise)
+      there_is_something_to_fit,
+    the_loss_is_its_lowest_value_plus_the_curvature_times_the_squared_gap
+      spread old_noise (GET_BEST_GAIN spread old_noise)
+      there_is_something_to_fit]
   ring
 
 /-- **With a skip the trip is the noise share.** From a start at zero, the trip
@@ -411,10 +448,17 @@ theorem with_a_skip_the_trip_is_the_noise_share
     (there_is_noise : noise ≠ 0) :
     let trip_without_a_skip := |GET_BEST_GAIN spread noise - 0|      -- the gain itself is trained
     let trip_with_a_skip := |(GET_BEST_GAIN spread noise - 1) - 0|   -- the gain is 1 + residual_gain
-    trip_without_a_skip = spread / (spread + noise ^ 2)
-      ∧ trip_with_a_skip = noise ^ 2 / (spread + noise ^ 2)
-      ∧ trip_without_a_skip + trip_with_a_skip = 1
-      ∧ (trip_with_a_skip < trip_without_a_skip ↔ noise ^ 2 < spread) := by
+    let signal_share := spread / (spread + noise ^ 2)
+    let noise_share := noise ^ 2 / (spread + noise ^ 2)
+    let without_is_the_signal_share := trip_without_a_skip = signal_share
+    let with_is_the_noise_share := trip_with_a_skip = noise_share
+    let the_trips_add_to_one := trip_without_a_skip + trip_with_a_skip = 1
+    let the_skip_is_shorter := trip_with_a_skip < trip_without_a_skip
+    let noise_is_below_the_spread := noise ^ 2 < spread
+    without_is_the_signal_share
+      ∧ with_is_the_noise_share
+      ∧ the_trips_add_to_one
+      ∧ (the_skip_is_shorter ↔ noise_is_below_the_spread) := by
   unfold_named_pieces
   have noise_squared_pos : 0 < noise ^ 2 := by positivity
   have total_pos : 0 < spread + noise ^ 2 := by linarith
@@ -425,7 +469,8 @@ theorem with_a_skip_the_trip_is_the_noise_share
     rw [sub_zero, abs_of_nonneg in_range.1]
     rfl
   have with_a_skip :
-      |(GET_BEST_GAIN spread noise - 1) - 0| = noise ^ 2 / (spread + noise ^ 2) := by
+      |(GET_BEST_GAIN spread noise - 1) - 0|
+        = noise ^ 2 / (spread + noise ^ 2) := by
     rw [sub_zero, abs_of_neg (by linarith [in_range.2])]
     unfold GET_BEST_GAIN
     field_simp
@@ -441,14 +486,21 @@ theorem less_noise_is_flatter_and_farther
     (the_spread_is_positive : 0 < spread)
     (less_noise_is_not_negative : 0 ≤ less_noise)
     (there_is_more_noise : less_noise < more_noise) :
-    GET_SHARPNESS spread less_noise < GET_SHARPNESS spread more_noise
-      ∧ GET_BEST_GAIN spread more_noise < GET_BEST_GAIN spread less_noise := by
+    let sharpness_with_less := GET_SHARPNESS spread less_noise
+    let sharpness_with_more := GET_SHARPNESS spread more_noise
+    let gain_with_less := GET_BEST_GAIN spread less_noise
+    let gain_with_more := GET_BEST_GAIN spread more_noise
+    let less_noise_is_flatter := sharpness_with_less < sharpness_with_more
+    let less_noise_is_farther := gain_with_more < gain_with_less
+    less_noise_is_flatter ∧ less_noise_is_farther := by
+  unfold_named_pieces
   unfold GET_SHARPNESS GET_BEST_GAIN
   have squares : less_noise ^ 2 < more_noise ^ 2 := by nlinarith
   have less_total_pos : 0 < spread + less_noise ^ 2 := by positivity
   constructor
   · linarith
-  · exact div_lt_div_of_pos_left the_spread_is_positive less_total_pos (by linarith)
+  · exact div_lt_div_of_pos_left the_spread_is_positive less_total_pos
+      (by linarith)
 
 /-- **A rescaled weight with its step divided by the scale squared takes the
 same steps.** The gain is written as `scale * weight`, and gradient descent is
@@ -474,27 +526,33 @@ theorem a_gain_fitted_on_a_sample_costs_at_most_the_squared_error_of_its_spread_
     (the_sample_spread_is_not_negative : 0 ≤ sample_spread)
     (there_is_noise : noise ≠ 0) :
     let fitted_gain := GET_BEST_GAIN sample_spread noise
-    let extra_loss :=
-      GET_DENOISING_LOSS true_spread noise fitted_gain
-        - GET_DENOISING_LOSS true_spread noise (GET_BEST_GAIN true_spread noise)
+    let best_gain := GET_BEST_GAIN true_spread noise
+    let fitted_loss := GET_DENOISING_LOSS true_spread noise fitted_gain
+    let best_loss := GET_DENOISING_LOSS true_spread noise best_gain
+    let extra_loss := fitted_loss - best_loss
     let error_of_the_spread := sample_spread - true_spread
-    extra_loss
-        = noise ^ 4 * error_of_the_spread ^ 2
-          / ((sample_spread + noise ^ 2) ^ 2 * (true_spread + noise ^ 2))
-      ∧ extra_loss ≤ error_of_the_spread ^ 2 / (true_spread + noise ^ 2) := by
+    let sample_total := sample_spread + noise ^ 2
+    let curvature := true_spread + noise ^ 2
+    let exact_value :=
+      noise ^ 4 * error_of_the_spread ^ 2 / (sample_total ^ 2 * curvature)
+    let extra_loss_is_exactly := extra_loss = exact_value
+    let extra_loss_is_at_most :=
+      extra_loss ≤ error_of_the_spread ^ 2 / curvature
+    extra_loss_is_exactly ∧ extra_loss_is_at_most := by
   unfold_named_pieces
   have noise_squared_pos : 0 < noise ^ 2 := by positivity
   have true_total_pos : 0 < true_spread + noise ^ 2 := by linarith
   have sample_total_pos : 0 < sample_spread + noise ^ 2 := by linarith
   have the_extra_loss :
       GET_DENOISING_LOSS true_spread noise (GET_BEST_GAIN sample_spread noise)
-          - GET_DENOISING_LOSS true_spread noise (GET_BEST_GAIN true_spread noise)
+          - GET_DENOISING_LOSS true_spread noise
+            (GET_BEST_GAIN true_spread noise)
         = noise ^ 4 * (sample_spread - true_spread) ^ 2
           / ((sample_spread + noise ^ 2) ^ 2 * (true_spread + noise ^ 2)) := by
-    rw [the_loss_is_its_lowest_value_plus_the_curvature_times_the_squared_gap true_spread noise
-        (GET_BEST_GAIN sample_spread noise) true_total_pos,
-      the_loss_is_its_lowest_value_plus_the_curvature_times_the_squared_gap true_spread noise
-        (GET_BEST_GAIN true_spread noise) true_total_pos]
+    rw [the_loss_is_its_lowest_value_plus_the_curvature_times_the_squared_gap
+        true_spread noise (GET_BEST_GAIN sample_spread noise) true_total_pos,
+      the_loss_is_its_lowest_value_plus_the_curvature_times_the_squared_gap
+        true_spread noise (GET_BEST_GAIN true_spread noise) true_total_pos]
     unfold GET_BEST_GAIN
     field_simp
     ring
@@ -508,7 +566,8 @@ theorem a_gain_fitted_on_a_sample_costs_at_most_the_squared_error_of_its_spread_
       noise ^ 4 * (sample_spread - true_spread) ^ 2
           / ((sample_spread + noise ^ 2) ^ 2 * (true_spread + noise ^ 2))
         = noise ^ 4 / (sample_spread + noise ^ 2) ^ 2
-          * ((sample_spread - true_spread) ^ 2 / (true_spread + noise ^ 2)) := by
+          * ((sample_spread - true_spread) ^ 2
+            / (true_spread + noise ^ 2)) := by
     field_simp
   rw [as_a_product]
   exact mul_le_of_le_one_left (by positivity) the_noise_share_is_at_most_one
@@ -518,7 +577,8 @@ gain. Depth adds no function to a linear denoiser. -/
 theorem a_stack_of_linear_layers_is_one_gain
     (gains : List ℝ)
     (noisy_input : ℝ) :
-    let through_the_stack := gains.foldr (fun gain signal => gain * signal) noisy_input
+    let multiply_by := fun gain signal : ℝ => gain * signal  -- one linear layer
+    let through_the_stack := gains.foldr multiply_by noisy_input
     through_the_stack = gains.prod * noisy_input := by
   unfold_named_pieces
   induction gains with
@@ -535,17 +595,23 @@ theorem a_bell_with_noise_added_is_a_wider_bell
     {chance : MeasureTheory.Measure Outcome}
     (spread noise_squared : NNReal)
     (clean kick : Outcome → ℝ)
-    (the_kicks_do_not_depend_on_the_points : ProbabilityTheory.IndepFun clean kick chance)
+    (the_kicks_do_not_depend_on_the_points :
+      ProbabilityTheory.IndepFun clean kick chance)
     (the_points_follow_a_bell :
-      ProbabilityTheory.HasLaw clean (ProbabilityTheory.gaussianReal 0 spread) chance)
+      ProbabilityTheory.HasLaw clean
+        (ProbabilityTheory.gaussianReal 0 spread) chance)
     (the_kicks_follow_a_bell :
-      ProbabilityTheory.HasLaw kick (ProbabilityTheory.gaussianReal 0 noise_squared) chance) :
+      ProbabilityTheory.HasLaw kick
+        (ProbabilityTheory.gaussianReal 0 noise_squared) chance) :
     let noisy := clean + kick
-    chance.map noisy = ProbabilityTheory.gaussianReal 0 (spread + noise_squared) := by
+    let wider_bell :=
+      ProbabilityTheory.gaussianReal 0 (spread + noise_squared)
+    chance.map noisy = wider_bell := by
   unfold_named_pieces
   have sum_of_two_bells :=
     ProbabilityTheory.gaussianReal_add_gaussianReal_of_indepFun
-      the_kicks_do_not_depend_on_the_points the_points_follow_a_bell the_kicks_follow_a_bell
+      the_kicks_do_not_depend_on_the_points the_points_follow_a_bell
+      the_kicks_follow_a_bell
   simpa using sum_of_two_bells
 
 /-- **For a bell the ideal denoiser is the linear denoiser with the best gain.**
@@ -558,12 +624,16 @@ theorem for_a_bell_the_ideal_denoiser_is_the_linear_denoiser_with_the_best_gain
       log_of_the_height - place ^ 2 / (2 * (spread + noise ^ 2))   -- the logarithm of a bell of variance spread + noise²
     let slope_of_the_log_density := -input / (spread + noise ^ 2)
     let tweedie := input + noise ^ 2 * slope_of_the_log_density
-    HasDerivAt log_density slope_of_the_log_density input
-      ∧ tweedie = GET_BEST_GAIN spread noise * input := by
+    let the_log_density_has_that_slope :=
+      HasDerivAt log_density slope_of_the_log_density input
+    let linear_denoised := GET_BEST_GAIN spread noise * input
+    let tweedie_is_the_linear_denoiser := tweedie = linear_denoised
+    the_log_density_has_that_slope ∧ tweedie_is_the_linear_denoiser := by
   unfold_named_pieces
   have not_zero : spread + noise ^ 2 ≠ 0 := there_is_something_to_fit.ne'
   constructor
-  · have the_square : HasDerivAt (fun place : ℝ => place ^ 2) (2 * input) input := by
+  · have the_square :
+        HasDerivAt (fun place : ℝ => place ^ 2) (2 * input) input := by
       simpa using hasDerivAt_pow 2 input
     have the_square_scaled :
         HasDerivAt (fun place : ℝ => place ^ 2 / (2 * (spread + noise ^ 2)))
@@ -571,7 +641,8 @@ theorem for_a_bell_the_ideal_denoiser_is_the_linear_denoiser_with_the_best_gain
       the_square.div_const _
     have step :
         HasDerivAt
-          (fun place : ℝ => log_of_the_height - place ^ 2 / (2 * (spread + noise ^ 2)))
+          (fun place : ℝ =>
+            log_of_the_height - place ^ 2 / (2 * (spread + noise ^ 2)))
           (0 - 2 * input / (2 * (spread + noise ^ 2))) input :=
       (hasDerivAt_const input log_of_the_height).sub the_square_scaled
     convert step using 1

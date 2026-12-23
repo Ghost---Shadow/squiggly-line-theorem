@@ -1,0 +1,50 @@
+{
+ "checks": {
+  "L1": {
+   "pass": true,
+   "detail": "n=499: ratio 1.1160, n=4001: ratio 1.1257"
+  },
+  "L2": {
+   "pass": true,
+   "detail": "n=499: ratio 1.1160, n=4001: ratio 1.1257"
+  },
+  "L3": {
+   "pass": true,
+   "detail": "n=499: s = 27 against 15.8, n=4001: s = 40 against 44.7"
+  },
+  "W1": {
+   "pass": true,
+   "detail": "largest entry of the difference over 256 squeezes 9.85e-16"
+  },
+  "W1 control": {
+   "pass": true,
+   "detail": "clock of 255: s=3: 0.055, s=5: 0.064, s=15: 0.086, s=17: 0.073"
+  }
+ },
+ "level": {
+  "499": {
+   "bound": 0.016837729637065688,
+   "smallest": 0.018791090780895667,
+   "ratio": 1.1160109578865047,
+   "best_squeeze": 27,
+   "root_half_n": 15.795568998931314,
+   "vertical_at_best": 0.33077427476043136
+  },
+  "4001": {
+   "bound": 0.005946337141483172,
+   "smallest": 0.006693716007764709,
+   "ratio": 1.1256872673881255,
+   "best_squeeze": 40,
+   "root_half_n": 44.72694937059759,
+   "vertical_at_best": 0.333671964236145
+  }
+ },
+ "largest_gap": 9.853229343548264e-16,
+ "control_gaps": [
+  0.054750855522053984,
+  0.0642100750485549,
+  0.08613887350816582,
+  0.07293859155746837
+ ],
+ "seed": 0
+}

@@ -1,0 +1,25 @@
+{
+ "checks": {
+  "M1": {
+   "pass": true,
+   "detail": "largest relative gap over 200 matrices 4.44e-16"
+  },
+  "M2": {
+   "pass": true,
+   "detail": "largest z 2.33, median z 0.51, median relative gap 0.0074, largest 0.0309"
+  },
+  "M3": {
+   "pass": true,
+   "detail": "loss from 7.574 at t = 0 to 26.376 at t = 1; floor gap 0.0e+00; largest z 1.04; diagonal part not above the matrix for all 200: True"
+  },
+  "M4": {
+   "pass": true,
+   "detail": "largest entry off the diagonal 0.0220; largest gap of a gain from spread / (spread + noise\u00b2) 0.0095"
+  },
+  "M5 control": {
+   "pass": true,
+   "detail": "median z 8.19, median relative gap 0.1154, largest 0.5122; best matrix: largest entry off the diagonal 0.175, loss 0.9365, its diagonal part 1.3430"
+  }
+ },
+ "seed": 0
+}

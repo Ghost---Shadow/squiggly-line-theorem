@@ -158,12 +158,15 @@ theorem in_a_flat_valley_the_wave_is_a_sine
     (energy_is_above_the_floor : floor < energy)
     (position : ℝ) :
     let frequency := √(2 * (energy - floor))                 -- higher energy or a lower floor: more squiggles
-    let wave := fun place : ℝ => amplitude * Real.sin (frequency * place + phase)
-    let slope := fun place : ℝ => amplitude * frequency * Real.cos (frequency * place + phase)
+    let angle := fun place : ℝ => frequency * place + phase
+    let wave := fun place : ℝ => amplitude * Real.sin (angle place)
+    let slope := fun place : ℝ => amplitude * frequency * Real.cos (angle place)
     let bend := -(frequency ^ 2) * wave position             -- the second derivative of the wave
-    HasDerivAt wave (slope position) position
-      ∧ HasDerivAt slope bend position
-      ∧ -bend / 2 + floor * wave position = energy * wave position := by
+    let wave_has_the_slope := HasDerivAt wave (slope position) position
+    let slope_has_the_bend := HasDerivAt slope bend position
+    let left_side := -bend / 2 + floor * wave position       -- kinetic plus potential part
+    let the_equation_holds := left_side = energy * wave position
+    wave_has_the_slope ∧ slope_has_the_bend ∧ the_equation_holds := by
 ```
 
 *Read aloud:* take `amplitude × sin(frequency × x + phase)` with the frequency
@@ -201,7 +204,9 @@ theorem under_a_flat_hump_the_wave_crosses_zero_at_most_once
     (wave_is_zero_at_the_second :
       growing_part * Real.exp (decay_rate * second_zero)
         + decaying_part * Real.exp (-(decay_rate * second_zero)) = 0) :
-    growing_part = 0 ∧ decaying_part = 0 := by
+    let there_is_no_growing_part := growing_part = 0
+    let there_is_no_decaying_part := decaying_part = 0
+    there_is_no_growing_part ∧ there_is_no_decaying_part := by
 ```
 
 *Read aloud:* under a flat hump the wave is a growing exponential plus a decaying one. If
@@ -236,7 +241,7 @@ exponential takes different values there.
 ```lean
 theorem more_trial_waves_never_raise_the_lowest_energy
     {TrialWave : Type*}
-    (energy_of : TrialWave → ℝ)
+    (energy_of : Model TrialWave)
     (smaller_family larger_family : Set TrialWave)
     (the_smaller_is_inside_the_larger : smaller_family ⊆ larger_family)
     (the_smaller_is_not_empty : smaller_family.Nonempty)
@@ -267,18 +272,23 @@ higher loss. Double descent is about the test error.
 
 ```lean
 theorem the_resting_place_of_noisy_descent_is_a_wave_at_zero_energy
-    (loss slope_of_loss : ℝ → ℝ)
+    (loss slope_of_loss : RealFunction)
     (curvature temperature position : ℝ)
     (temperature_pos : 0 < temperature)
-    (the_loss_has_its_slope : ∀ place, HasDerivAt loss (slope_of_loss place) place)
-    (the_slope_has_its_curvature : HasDerivAt slope_of_loss curvature position) :
+    (the_loss_has_its_slope :
+      ∀ place, HasDerivAt loss (slope_of_loss place) place)
+    (the_slope_has_its_curvature :
+      HasDerivAt slope_of_loss curvature position) :
     let wave := fun place : ℝ => Real.exp (-loss place / (2 * temperature))
-    let slope_of_wave := fun place : ℝ => -slope_of_loss place / (2 * temperature) * wave place
-    let wave_potential :=
-      slope_of_loss position ^ 2 / (4 * temperature ^ 2)
-        - curvature / (2 * temperature)                      -- steep places and hilltops are high, valley floors are low
-    HasDerivAt wave (slope_of_wave position) position
-      ∧ HasDerivAt slope_of_wave (wave_potential * wave position) position := by
+    let factor := fun place : ℝ => -slope_of_loss place / (2 * temperature)  -- the slope of the exponent
+    let slope_of_wave := fun place : ℝ => factor place * wave place
+    let steep_term := slope_of_loss position ^ 2 / (4 * temperature ^ 2)     -- the factor squared
+    let curved_term := curvature / (2 * temperature)                         -- minus the slope of the factor
+    let wave_potential := steep_term - curved_term           -- steep places and hilltops are high, valley floors are low
+    let bend := wave_potential * wave position
+    let wave_has_the_slope := HasDerivAt wave (slope_of_wave position) position
+    let slope_has_the_bend := HasDerivAt slope_of_wave bend position
+    wave_has_the_slope ∧ slope_has_the_bend := by
 ```
 
 *Read aloud:* take any loss with a slope and a curvature, and a temperature. The function

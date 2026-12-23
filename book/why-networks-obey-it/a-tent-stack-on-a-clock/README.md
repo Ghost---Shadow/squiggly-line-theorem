@@ -1,8 +1,8 @@
 # A tent stack on a clock
 
-**Proofs:** [`TentClock.lean`](TentClock.lean), which reuses [`LinearDenoiser.lean`](../../connection-to-heat-and-smoothing/a-denoiser-that-runs-heat-backwards/LinearDenoiser.lean) and [`Depth.lean`](../../connection-to-the-wind-tunnel/folds/Depth.lean).
-**Experiments:** [`tent_clock.ipynb`](tent_clock.ipynb), with the predictions written before the first run in [`PREDICTIONS-tent-clock.md`](PREDICTIONS-tent-clock.md) and before the second in [`PREDICTIONS-tent-clock-followup.md`](PREDICTIONS-tent-clock-followup.md).
-**In the repository:** the table of [the variants](../../the-squiggly-line-theorem/the-sine/README.md#variants) has one row for each model of the book. This page is the row of this model.
+**Proofs:** [`TentClock.lean`](TentClock.lean) and, for gradient descent from zero in Section 11, [`ShortestFit.lean`](ShortestFit.lean). The first reuses [`LinearDenoiser.lean`](../../connection-to-heat-and-smoothing/a-denoiser-that-runs-heat-backwards/LinearDenoiser.lean) and [`Depth.lean`](../../connection-to-the-wind-tunnel/folds/Depth.lean).
+**Experiments:** [`tent_clock.ipynb`](tent_clock.ipynb), with the predictions written before the first run in [`PREDICTIONS-tent-clock.md`](PREDICTIONS-tent-clock.md) and before the second in [`PREDICTIONS-tent-clock-followup.md`](PREDICTIONS-tent-clock-followup.md). Gradient descent from zero is in [`shortest_fit.ipynb`](shortest_fit.ipynb) ([`PREDICTIONS-tent-clock-shortest-fit.md`](PREDICTIONS-tent-clock-shortest-fit.md)).
+**In the repository:** the table of [the variants](../../the-squiggly-line-theorem/the-sine/README.md#variants) has one row for each model of the book. This page is the row of this model. The theorems about where gradient descent from zero ends are in [`ShortestFit.lean`](ShortestFit.lean).
 
 > Every model of the book has a row in the table of the variants, and no row had every
 > cell proved. The page
@@ -143,9 +143,16 @@ loss = ((prediction - labels) ** 2).sum() + decay * (weights ** 2).sum()
 ```
 
 The theorems about the trained layer (Sections 6 to 9) are for one direction. For the
-whole layer the loss is the sum of the losses of its directions (**recollected**, the
-standard calculation for least squares in the eigen-directions; not in Lean here). The
-notebook checks every one of these theorems on the directions of the real model.
+whole layer the loss is the sum of the losses of its directions (**recollected** for the
+layer: the standard calculation for least squares in the eigen-directions). The same
+calculation is **proved** for a matrix denoiser, in
+`the_loss_of_a_matrix_denoiser_is_a_sum_over_its_entries` and
+`the_loss_of_a_diagonal_denoiser_is_the_sum_of_the_losses_of_its_directions`
+([`MatrixDenoiser.lean`](../../connection-to-heat-and-smoothing/a-denoiser-that-runs-heat-backwards/MatrixDenoiser.lean)),
+when the coordinates are uncorrelated (they are the principal directions of the data) and
+the noise has the same size in every direction and is uncorrelated with the data. Writing
+the trained layer in its own directions is not in Lean. The notebook checks every one of
+these theorems on the directions of the real model.
 
 ## 3. An example you can do by hand
 
@@ -419,6 +426,34 @@ fraction of the clock size, where the places line up on a few lines (**argued**)
 
 *One seed.*
 
+### Why the distance is level past the squeeze `√(n / 2)`
+
+**Argued**, not proved: a covering bound, by an area argument. The model on a clock of `n`
+places is `n` points of the plane. The part of the plane within `r` of them has area at
+most `n π r²`. So for a target drawn uniformly from the unit square, the chance of being
+further than `r` from all of them is at least `1 − n π r²`. The mean nearest distance is at
+least the integral of that from 0 to `1 / √(n π)`, which is `2 / (3 √(π n))`, about
+`0.376 / √n`. No squeeze can go below it: that is the level. The Lean proof of the bound is
+**open**.
+
+The three numbers above (0.0419, 0.0131 and 0.0042 at 101, 1 009 and 10 007 places) are
+about 1.11 times this bound. They were read against it after the run, so that is a reading
+and not a test. The test used two clock sizes not used before, with predictions written
+first ([`PREDICTIONS-tent-clock-level.md`](PREDICTIONS-tent-clock-level.md),
+[`level_and_whitening.ipynb`](level_and_whitening.ipynb)).
+
+![Two panels with log axes, clocks of 499 and 4 001 places: the mean nearest distance against the squeeze. Each falls until about the square root of half the clock size, marked by a dotted line, and is then level just above a horizontal green line, the bound, with some squeezes standing well above.](nearest-distance-level.png)
+
+*Graph, **measured**: 2 000 random targets, one seed. The smallest mean distance is 0.01879
+at the squeeze 27 for 499 places and 0.00669 at the squeeze 40 for 4 001, which is 1.116 and
+1.126 times `0.376 / √n`. All three predictions held: it is not below the bound, it is at
+most 1.25 times it, and its squeeze is within a factor 2 of `√(n / 2)` (15.8 and 44.7). The
+level part is nearly flat, so which squeeze is smallest there says little. The bound is for
+the average over targets, and these are 2 000 of them.*
+
+**Key takeaway.** `n` points can only be so near to everything: past `√(n / 2)` more
+squeeze buys no distance.
+
 ## 6. The trained last layer is a parabola
 
 ### Theorem 4 (the loss of a readout weight is the loss of a linear denoiser, and training multiplies the gap by the same factor at every step)
@@ -541,8 +576,8 @@ falls as the strength grows.
 
 **Where the squeeze multiplies the strength.** The wave of index `f` has the amplitude
 `1 / f`, so on the whole clock its strength is `1 / f²`. At the squeeze `s` the wave of
-index `f` is the wave of frequency `s × f` (**measured**: the whitened waves move with the
-squeeze, section C3). A target at the frequency 24 is the wave of index 24 without a
+index `f` is the wave of frequency `s × f` (**measured**, section C3, to 8.9e-16; that the
+whitening commutes with the squeeze is **proved**, below). A target at the frequency 24 is the wave of index 24 without a
 squeeze and the wave of index 3 at the squeeze 8. Its strength is `1 / 576` in the first
 model and `1 / 9` in the second, 64 times more. This is the theorem
 `with_amplitudes_one_over_the_frequency_the_squeeze_multiplies_the_strength_of_its_multiples_by_its_square`
@@ -560,6 +595,45 @@ ratio of 66. With every amplitude equal to 1 both take 2 steps. Right, trained o
 places, where the directions are no longer the waves and no theorem gives the count: 1 076
 steps against 12, a ratio of 89.7. The prediction, a ratio between 16 and 256, held. One
 draw of the places.*
+
+### A squeeze commutes with the whitening
+
+> Let a squeeze only reorder the places of the clock. Then whitening the squeezed features
+> gives the whitened features, squeezed, for any rule that computes the whitening matrix
+> from the Gram matrix (**proved**). The symmetric whitening is one such rule.
+
+```lean
+theorem a_squeeze_commutes_with_the_whitening
+    (features : Matrix Place Wave ℝ)
+    (squeeze : Equiv.Perm Place)
+    (get_whitening_matrix : Matrix Wave Wave ℝ → Matrix Wave Wave ℝ) :
+    let whiten : Matrix Place Wave ℝ → Matrix Place Wave ℝ :=
+      fun some_features =>
+        some_features * get_whitening_matrix (some_features.transpose * some_features)
+    let squeezed_features := features.submatrix squeeze id
+    whiten squeezed_features = (whiten features).submatrix squeeze id := by
+```
+
+*Read aloud:* reorder the rows of the table of features and then whiten, or whiten and then
+reorder the rows: the two tables are equal.
+
+**Why it is true.** The Gram matrix adds over all places, so reordering them does not change
+it (`reordering_the_places_does_not_change_the_gram_matrix`). The whitening matrix is then
+the same, and on a clock a factor with an inverse does reorder the places
+(`a_squeeze_by_a_factor_with_an_inverse_reorders_the_clock`).
+
+![The largest gap between whitening the squeezed features and squeezing the whitened features, against the squeeze, on a log axis. On a clock of 257 places all 256 squeezes are near 1e-15. On a clock of 255 places, four squeezes that share a factor with 255 are near 0.07.](squeeze-through-the-whitening.png)
+
+*Graph, **measured** by [`level_and_whitening.ipynb`](level_and_whitening.ipynb): the gap is
+at most 9.9e-16 over all 256 squeezes. Control: on 255 places the squeezes 3, 5, 15 and 17
+reorder nothing and the gap is 0.055 to 0.086.*
+
+**What this does not give.** That the squeezed whitened wave of index `f` is, up to a sign,
+the whitened wave of frequency `s × f` needs one more step: the squeeze also relabels the
+columns, and the symmetric whitening follows a relabelling of the columns (Gram-Schmidt
+does not). That step is not in Lean; it stays **measured** (section C3, 8.9e-16).
+
+**Key takeaway.** The norm does not care in which order the places come.
 
 ## 8. Weight decay, and the floor under the noise
 
@@ -897,8 +971,8 @@ divided by the floor. Add the squared length of the weights of the waves.
 **What it says about benign overfitting.** The fit goes through every noisy label, so the
 training error is zero. At a place that is not a training place the spare features are
 zero, so the answer there is the answer of ridge regression on the waves. Gradient
-descent from weights of zero ends at the shortest weights that fit (**recollected**: its
-steps stay in the span of the features). By Theorem 6 the noise that this fit lets into
+descent from weights of zero, when it converges to a fit, ends at the shortest weights
+that fit (**proved**, the theorem below). By Theorem 6 the noise that this fit lets into
 a direction is at most `1 / (2 × √floor)` times the noise. So the model fits the noise in
 its labels exactly and the harm is capped. That weight decay and spare parameters are one
 thing is in the chapter
@@ -918,6 +992,103 @@ floor differs by 18% to 99%. Right: medians of 200 draws, the test error on the 
 that are not training places. All three parts of the prediction held: the training error
 is zero at every floor, the best floor is 0.01, inside the range, and there the median
 error is 0.074 against 10.8 at the floor 1e-6.*
+
+### Gradient descent from zero ends at the shortest weights that fit
+
+> Train a model that is linear in its weights by gradient descent on half the squared
+> error, starting from weights of zero. If the weights converge, and the limit fits the
+> labels, no other weights that fit are shorter (**proved**). The standard name of the
+> limit is the minimum-norm interpolant, or the pseudoinverse solution, and this
+> preference for it is the implicit bias of gradient descent for least squares.
+
+```lean
+theorem gradient_descent_from_zero_ends_at_the_shortest_weights_that_fit
+    (predict : Weights →L[ℝ] Outputs)
+    (labels : Outputs)
+    (learning_rate : ℝ)
+    (weights : ℕ → Weights)
+    (starts_at_zero : weights 0 = 0)
+    (takes_gradient_steps :
+      ∀ step, weights (step + 1)
+        = weights step
+          - learning_rate • adjoint predict (predict (weights step) - labels))
+    {final_weights : Weights}
+    (converges : Tendsto weights atTop (𝓝 final_weights))
+    (final_weights_fit : predict final_weights = labels)
+    {other_weights : Weights}
+    (other_weights_fit : predict other_weights = labels) :
+    ‖final_weights‖ ≤ ‖other_weights‖ := by
+```
+
+*Read aloud:* `predict` takes weights to the outputs on the training places, and
+`adjoint predict` takes an error back to the weights. Start at zero and take the step of
+half the squared error any number of times. If the weights tend to `final_weights` and
+those fit the labels, they are no longer than any other weights that fit.
+
+```lean
+theorem gradient_descent_from_zero_never_moves_along_a_direction_the_features_cannot_see
+    (predict : Weights →L[ℝ] Outputs)
+    (labels : Outputs)
+    (learning_rate : ℝ)
+    (weights : ℕ → Weights)
+    (starts_at_zero : weights 0 = 0)
+    (takes_gradient_steps :
+      ∀ step, weights (step + 1)
+        = weights step
+          - learning_rate • adjoint predict (predict (weights step) - labels))
+    (step : ℕ)
+    {direction : Weights}
+    (features_cannot_see_it : predict direction = 0) :
+    inner ℝ (weights step) direction = 0 := by
+```
+
+*Read aloud:* take a `direction` that changes no output (the kernel, or null space, of
+`predict`). After any number of steps, from zero, the weights are at right angles to it.
+
+```lean
+theorem weights_with_no_part_the_features_cannot_see_are_the_shortest_with_their_outputs
+    (predict : Weights →L[ℝ] Outputs)
+    {weights other_weights : Weights}
+    (no_unseen_part :
+      ∀ direction, predict direction = 0 → inner ℝ weights direction = 0)
+    (same_outputs : predict other_weights = predict weights) :
+    ‖weights‖ ≤ ‖other_weights‖ := by
+```
+
+*Read aloud:* if weights are at right angles to every such direction (they lie in the row
+space), any other weights with the same outputs are at least as long.
+
+**Why it is true.** A step is the learning rate times the features weighted by their
+errors. Its inner product with a direction that no feature sees is zero. Zero is at right
+angles to everything, so the weights stay at right angles to every such direction, and so
+does their limit. Two sets of weights with the same outputs differ by such a direction, so
+by Pythagoras the other one is longer by the length of the difference.
+
+**Read the hypotheses.** The theorem does not say that gradient descent converges, or that
+the labels can be fitted: both are assumed. The learning rate is any number. The loss has
+no weight decay, and every step uses all the training places.
+
+![Two panels. Left: the length of the weights against the step of gradient descent from zero, a curve that rises from 5.3 and levels off at a dashed line, the length 8.74 of the pseudoinverse solution. Right: the length of the part of the weights that no feature sees, on a log axis: from a random start a flat line near 7.8, from zero a flat line near 1e-14.](shortest-fit-from-zero.png)
+
+*Graph of the three theorems, **measured** by [`shortest_fit.ipynb`](shortest_fit.ipynb),
+the only notebook run for it. The page's first 128 waves with every amplitude 1, 40
+training places, 172 steps at the rate one over the largest strength. From zero the length
+of the weights never falls, ends within 3.1e-15 (relative) of the pseudoinverse solution,
+8.74, and the part no feature sees is at most 1.5e-15 of it. Control: from a random start
+of the same length that part is 7.78 at the start and at every step after, the fit is as
+good, and the weights end at length 11.70: `11.70² = 8.74² + 7.78²` (Pythagoras). 1 000
+other weights that fit are all at least 1.28 times as long. All three predicted checks
+passed. One draw, one seed.*
+
+**Key takeaway.** From zero, gradient descent never picks up weight that the training
+data cannot see (**proved**); from anywhere else it keeps what it started with there
+(**argued**: the same steps, shifted; **measured** above).
+
+**What to do about it.** To get the shortest fit from a linear probe, start its weights at
+zero. A random start of the readout stays forever in the directions the training points
+do not reach (**measured**), and there it can change the answer on new inputs
+(**argued**). That a start at zero gives the shortest fit is **proved** for plain
+gradient descent on the squared error; nothing here covers Adam or cross-entropy.
 
 ## 12. The tent stack: depth, and why the skip
 
@@ -1047,8 +1218,9 @@ wording matters, and so does what the model leaves out.
 6. **"Depth separation" is about the fixed stack.** Nothing here says that training finds
    such a stack.
 7. **The theorems of Sections 6 to 9 are for one direction.** That the loss of the whole
-   layer is the sum over its directions is recollected, not in Lean, and the notebook
-   checks it on the real model.
+   layer is the sum over its directions is recollected for the layer. The calculation is
+   proved for a matrix denoiser (Section 2), and the notebook checks it on the real
+   model.
 8. **The loss is the squared error.** With the cross-entropy the loss is not a parabola.
 
 ## 14. What to do with it
@@ -1220,15 +1392,21 @@ reads the sum of what the earlier layers wrote, and that case is not this model.
 - **A network that learns its features.** Every theorem here is for a fixed stack.
 - **The test error itself past the threshold with unequal amplitudes.** Proved for equal
   amplitudes only (Theorem 9). With the amplitudes `1 / f` the fall of the noise part is measured (it never rose by more than 0.34% in a step).
-- **The loss of the whole layer as a sum over directions** is not in Lean. It is the same
-  open item as on the page of the denoiser.
+- **The loss of the whole layer as a sum over directions** is not in Lean for the layer.
+  For a matrix denoiser with uncorrelated coordinates it is proved
+  (`the_loss_of_a_matrix_denoiser_is_a_sum_over_its_entries`); the step that writes the
+  trained layer in its own directions is missing.
+- **That gradient descent converges to a fit.** The theorem of Section 11 about the
+  shortest weights assumes it.
 - **A lower bound on the distance on a clock.** Theorem 3 bounds the distance from above.
   The prediction that the measured distance is least near the squeeze where the bound is
   least failed: past that squeeze the distance is level, not rising.
 - **The cross-entropy loss**, and classification of the place, which is the usual form of
   the task on a clock.
-- **Symmetric whitening in Lean.** That the whitened waves move with the squeeze is
-  measured (section C3), not proved.
+- **That the whitened wave of index `f` becomes that of frequency `s × f`.** Proved: the
+  squeeze commutes with the whitening. Measured only (section C3): the relabelling of the
+  waves.
+- **The covering bound `0.376 / √n` in Lean.** It is argued (Section 5).
 - Every measured number is from one seed, and the medians are over 200 draws of the
   training places.
 
@@ -1273,6 +1451,9 @@ It uses numpy and scipy only, runs on the processor in about two minutes, and us
 
 ```bash
 cd book && lake build «why-networks-obey-it».«a-tent-stack-on-a-clock».TentClock
+cd book && lake build «why-networks-obey-it».«a-tent-stack-on-a-clock».ShortestFit
+jupyter nbconvert --to notebook --execute --inplace book/why-networks-obey-it/a-tent-stack-on-a-clock/level_and_whitening.ipynb
+jupyter nbconvert --to notebook --execute --inplace book/why-networks-obey-it/a-tent-stack-on-a-clock/shortest_fit.ipynb
 ```
 
 ## Check yourself
