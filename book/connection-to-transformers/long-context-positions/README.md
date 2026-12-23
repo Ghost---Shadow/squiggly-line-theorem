@@ -201,3 +201,14 @@ characteristic function of the standard bell curve (Mathlib: charFun_stdGaussian
   one code, one clock, one head.
 - The proofs use the cosine, the exponential and the standard bell curve; there is no bound on
   floating-point error.
+
+## Our contributions
+
+Nothing new: this note gives elementary facts about position interpolation and about the Gaussian
+kernel that sine and cosine random features average to.
+
+- **Known.** Position interpolation: rescaling positions slows every rotary frequency, and a
+  reader must then be steeper to tell neighbours apart (Chen and others 2023 for the method).
+- **Known.** Random Fourier features of the Gaussian kernel (Rahimi and Recht 2007), applied to
+  softmax attention with keys of one length. The Performer's authors (Choromanski and others
+  2021) analyse this form and use positive features instead.

@@ -856,6 +856,26 @@ changed the push.
 - **Losses.** Squared error picks the mean, absolute error a median.
 - **Random directions.** In many dimensions they hardly overlap, on average.
 
+## Our contributions
+
+No new results on this page: the theorems are known, and what it adds is proofs in Lean, two failed predictions and a small measurement.
+
+- **Negative result.** The prediction that guidance at strength 3 pushes samples of an ideal denoiser
+  out of the region of the examples **failed**: none of the samples left the convex hull. With a smoothed
+  denoiser the prediction of at least 10 points more outside than without guidance also **failed**:
+  28% at strength 0 against 24% at strength 3.
+- **Negative result.** The prediction that mixup lowers the steepest slope of a small random-feature
+  model **failed**: with a ridge penalty the largest gradient length rose from 2.2 to 11.5.
+- **New measurement.** After 16 and more smoothing layers on two-community graphs, a readout on the raw
+  features fell to 0.49 accuracy and rescaling each column brought it back to 0.99 (medians over 20
+  random graphs, one seed). **measured**.
+- **New proof in Lean.** The geometric contraction of node values over many layers and the fact that
+  fitting every mixup blend of a pair makes the model straight between them; the proofs checked by Lean
+  (`depth_blurs_the_nodes`, `mixup_asks_for_the_least_slope`) were written for this book. **proved**.
+- **Known.** Oversmoothing (**recollected** by the page), the forward process of diffusion (Ho and others
+  2020), classifier-free guidance, group averaging for invariance, mixup, policy-gradient baselines, and
+  mean against median as the best guess under squared and absolute error.
+
 ## Bibliography
 
 - [@ho2020denoising]

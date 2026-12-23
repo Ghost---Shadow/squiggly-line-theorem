@@ -71,3 +71,10 @@ The fractal regime is a whole range of (r, s) values, not a knife-edge.
 
 **Analogy.** This page is prose only: no Lean statement and no notebook. It is not counted as
 evidence. See [the audit](../../what-is-not-here/an-audit-of-the-connections/README.md).
+
+## Our contributions
+
+Nothing new: this page explains the Weierstrass function in plain words.
+
+- **Known.** The Weierstrass function (Weierstrass, 1872): a series with geometric amplitudes and frequencies whose product of ratios exceeds 1 has a fractal graph.
+- **Known.** The fractal dimension formula for such graphs, a classical subject of which the page proves and measures nothing.

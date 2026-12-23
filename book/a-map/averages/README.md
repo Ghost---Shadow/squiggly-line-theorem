@@ -209,4 +209,12 @@ jupyter nbconvert --to notebook --execute --inplace book/a-map/averages/averages
 (`equal_scores_give_the_point_half_way`). (3) An average is no steeper than its
 steepest member (the chapter [Three ways to combine slope](../combining-slope/README.md)), and a sharp step needs a large slope.
 
+## Our contributions
+
+Nothing new: this page restates known facts about weighted averages in the words of the book.
+
+- **Known.** Attention outputs a convex combination of its values, and stacked attention without skips pulls the tokens together.
+- **Known.** A linear attention head can compute one step of gradient descent on the examples in its prompt, the standard account of in-context learning as gradient descent.
+- **Known.** The ideal denoiser of a finite training set is a softmax weighted average of the training examples.
+
 Previous: [Three ways to combine slope](../combining-slope/README.md) · Next: [New inputs](../new-inputs/README.md)

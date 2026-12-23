@@ -144,3 +144,11 @@ that rank predicts where the test error peaks is item R2, not run.
 - The expected chain count as a closed formula in `P`. It depends on the gap widths; the
   notebook computes it by drawing.
 - More than one input dimension, where a bend is a line or a plane and not a point (item R2).
+
+## Our contributions
+
+No new result: this page counts the rank of a matrix of linear splines on one input, a subject of classical spline theory. What is added here is measured numbers.
+
+- **Known.** The values of one-input ReLU units at the training points form a linear spline collocation matrix; when such a matrix has full rank is the subject of the Schoenberg and Whitney theorem (1953). The chain count here is an elementary count for this matrix, argued in words and not claimed as new.
+- **Known.** Covering every gap by random bends is a coupon collector problem with unequal coupons.
+- **New measurement.** With 20 training points, the median rank of 20 ReLU units is 14 for bends spread over the data and 10 for the standard start; rank 20 is reached at 97 and 257 units. Medians of 300 data sets. **measured**.

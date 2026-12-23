@@ -146,4 +146,11 @@ The old errors change only through the kernel between the two tasks,
 and that is zero. (3) Not in general. It can fit arbitrary labels on at
 most 50 points.
 
+## Our contributions
+
+Nothing new: this page is a map of known results on generalisation, stated for fixed kernels and linear models.
+
+- **Known.** The bias and variance trade, benign overfitting and the limit on how many points a linear model can fit.
+- **Known.** Pruning, forgetting and equal predictions read through the kernel, the dimple account of adversarial examples and the no free lunch theorem.
+
 Previous: [Averages](../averages/README.md) · Next: [Travel](../../why-networks-obey-it/travel/README.md)

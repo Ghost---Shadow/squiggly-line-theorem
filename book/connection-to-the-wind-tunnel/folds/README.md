@@ -254,4 +254,14 @@ about random weights is proved here.
 hidden layer needs about 31, one per corner. (3) Seven, since `2 ^ 7` is
 128.
 
+## Our contributions
+
+One failed prediction and one set of measurements are original here; the theorems about folding are known.
+
+- **Negative result.** The prediction that the sine, ramp and bump targets always need more than half of the warp bound of 1 / 2^L failed in one case: the bump at one layer needs 0.445 of it. **failed**.
+- **New measurement.** The arc length of random ReLU networks of width 32 changed by -14%, -3% and -11% from depth 1 to 16 with He scaling (three bias scales), and grew from 3.0 to 27 with 1.5 times that variance. Averages over 60 networks. **measured**.
+- **New proof in Lean.** Covering by composed tent maps and depth separation; the proofs checked by Lean (`nearest_distance_of_tent_layers_is_at_most_one_over_two_to_the_layers`, `depth_separation`) were written for this book. **proved**.
+- **Known.** The composed tent map makes 2^L pieces, and a shallow network needs exponentially many units to follow it (Telgarsky, 2016).
+- **Known.** The tent map is conjugate to angle doubling through the squared sine, a classical fact about the tent and logistic maps.
+
 Previous: [The egg carton transformer](../../connection-to-egg-cartons/the-egg-carton-transformer/README.md) · Next: [Double descent](../../connection-to-double-descent/double-descent/README.md)

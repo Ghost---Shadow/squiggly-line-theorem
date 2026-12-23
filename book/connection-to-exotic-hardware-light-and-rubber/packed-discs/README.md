@@ -483,6 +483,18 @@ windows to do? Not run here, and no answer is given on this page.
 - Three square plates with gaps between them score 0.89 from 576 wall pushes (one seed),
   level with one printed plate. Three printed plates score 0.975.
 
+## Our contributions
+
+One model and two failed predictions on this page are new as far as a short search can tell; the mechanics and the optics are known.
+
+- **New model.** A trainable optical plate made of packed photoelastic discs, in which the only trained numbers are the pushes on the walls of the frame, simulated with one to three plates on the MNIST digits. **measured**. Looked for: "photoelastic discs optical neural network trainable squeezed discs diffractive classifier boundary forces" and "mechanically reconfigurable photoelastic waveplate array diffractive deep neural network stress-induced birefringence training MNIST"; the searches found photoelastic force sensing read by neural networks and other reconfigurable diffractive networks, and no plate trained through wall forces.
+- **Negative result.** The prediction that a honeycomb packing reads the digits better than a square packing. With one plate the honeycomb scored 0.147 and the square packing turned by an eighth of a turn scored 0.539. **failed**.
+- **Negative result.** The prediction that a stack of wall-pressed plates stays at least 0.05 below the printed plate. Three square plates scored 0.891 against 0.879 (one seed for the stack). **failed**.
+- **New measurement.** A square packing trained through 192 wall pushes read the digits at 0.539 (3 seeds), two plates at 0.806 (2 seeds) and three at 0.891 (one seed). **measured**.
+- **New proof in Lean.** In a square packing of smooth discs each disc is squeezed by its row push minus its column push, which follows from the statics of a straight row. The proof checked by Lean (`disc_in_a_square_packing_is_squeezed_by_row_push_minus_column_push`) was written for this book. **proved**.
+- **Known.** Force chains in packed discs, the average stress of a disc from its contact forces and the stress-optic law (Majmudar and Behringer 2005; Christoffersen, Mehrabadi and Nemat-Nasser 1981).
+- **Known.** Phase plates with gaps between them steer light, as in a Mach-Zehnder interferometer and multi-plane light converters.
+
 ## Bibliography
 
 - Steve Mould, video on photoelastic discs,

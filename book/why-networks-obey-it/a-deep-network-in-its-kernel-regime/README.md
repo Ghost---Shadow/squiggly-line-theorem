@@ -67,3 +67,9 @@ written before the run, then this page, with a diagram and a graph.
 - A notebook: the strengths of the tangent kernel of a small ReLU network against its depth, with and without skips.
 - How far a trained network of the book's sizes is from its linear model.
 
+## Our contributions
+
+Nothing new: this page is a placeholder and proves and measures nothing.
+
+- **Known.** The neural tangent kernel and the linear model of a wide network near its start (Jacot,
+  Gabriel and Hongler 2018; Lee et al. 2019).

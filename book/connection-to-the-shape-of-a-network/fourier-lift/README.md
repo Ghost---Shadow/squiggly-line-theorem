@@ -806,6 +806,21 @@ construction, and the fit of Theorem 12 is close to it.
 - **Theorem 13.** Halving a pattern's error takes between `1/(2·rate)` and `log 2 / rate` steps.
 - **Choosing frequencies.** Start near the top frequency of the detail you need, sweep by factors of 2, and score between the training points.
 
+## Our contributions
+
+No new results on this page: it restates Fourier features and spectral bias for linear models, with proofs in Lean and measurements.
+
+- **New measurement.** With 256 random frequencies and no label noise, the held-out error was `4.0e-8`
+  when the width of the frequency spread was half the top frequency of the target, against 0.12 at a
+  sixteenth of it and 0.49 at sixteen times it (medians of 5 draws, one target). **measured**.
+- **New proof in Lean.** For gradient descent on a Fourier series lift with evenly spaced inputs, each
+  frequency's error shrinks at its own rate, and halving it takes between `1/(2·rate)` and
+  `log 2 / rate` steps; the proofs checked by Lean (`fourier_spectral_bias`,
+  `log_two_over_the_rate_steps_halve_the_error`) were written for this book. **proved**.
+- **Known.** Fourier features and positional encoding (Tancik and others 2020; Mildenhall and others
+  2020), spectral bias (Rahaman and others 2018), random Fourier features, and sinusoidal and rotary
+  position signals (Vaswani and others 2017; Su and others 2021).
+
 ## Bibliography
 
 - [@tancik2020fourier]

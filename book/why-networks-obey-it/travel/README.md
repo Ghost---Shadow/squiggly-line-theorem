@@ -423,6 +423,16 @@ It needs NumPy, SciPy, Matplotlib and seaborn, runs on a CPU in about a minute, 
 - Steps went roughly as the square of the travel (**measured**).
 - Travel caps the slope only after you multiply by the slope of the features (**proved**).
 
+## Our contributions
+
+No new theorem is claimed here: the results are linear least squares, with a measured sweep and one failed prediction.
+
+- **Negative result.** The prediction that the slope of log travel against log size, over 129 to 1 025 weights, lies between −0.6 and −0.45. It was −0.6002. **failed**.
+- **New measurement.** In nested Fourier models on 20 points with random labels, the median travel fell from 1 290 at 21 weights to 0.198 at 1 025 (40 seeds). **measured**.
+- **New proof in Lean.** Two facts of linear least squares: features added with zero weights never move the nearest fit farther away, and the change of slope in training is at most the distance moved times the slope of the features. The proofs checked by Lean (`more_weights_never_move_the_fit_away`, `training_changes_the_slope_by_at_most_the_travel_times_the_slope_of_the_features`) were written for this book. **proved**.
+- **Known.** The minimum norm solution of linear regression, whose distance from the start the page calls travel.
+- **Known.** Lazy training: a very wide network fits close to where it starts (Jacot and others 2018; Du and others 2019; Chizat and others 2019).
+
 ## Bibliography
 
 - [@jacot2018ntk]

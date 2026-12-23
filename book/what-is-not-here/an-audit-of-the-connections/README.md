@@ -123,3 +123,8 @@ function. So the squiggly line connects to many things because **a slope limit i
 tool**, not because the theorem is behind each of them. The connections that use what is
 particular to the theorem, nearness bought by squeezing, are the six named above and the egg
 carton pages.
+
+## Our contributions
+
+Nothing new: this page sorts the connections claimed elsewhere in the book by how strong their
+evidence is, and adds no result to them.

@@ -105,3 +105,10 @@ missing, which is what happens when the features move. The same piece is
 behind most of the rows the wishlist marks as out of reach, among them how
 to scale the weights and step sizes with width so that the features do
 move (**recollected**: Yang and Hu 2021).
+
+## Our contributions
+
+Nothing new: this page is a reading of the proofs of the book, and it says itself that none of it is a new theorem.
+
+- **Known.** Repeating a one-step contraction by induction, and the three ways Lipschitz constants combine.
+- **Known.** For a model linear in its input and its weights, noise on the input is the same as weight decay.

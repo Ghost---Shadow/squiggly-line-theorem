@@ -1064,6 +1064,34 @@ at most 23.5 away (Theorem 22).
   substitute for data.
 - Rounding moves outputs by the feature size and slopes by the stretch of the lift.
 
+## Our contributions
+
+Nothing here is a new theorem: the rules are known, and this page adds its own Lean proofs, small
+measurements and one failed prediction.
+
+- **Negative result.** The prediction, written before the run, that training rank-4 factors with
+  16 training inputs in 32 dimensions would have at most a tenth of the test error of the nearest
+  full fit **failed**: the relative test error was 0.64 against 0.51 (median of 5 seeds).
+- **New measurement.** On a quadratic with strengths 100, 1 and 0.01, the steps to close a gap
+  grew 544 times from the strongest to the weakest direction under gradient descent and 1.0 times
+  under Adam. With the directions turned at random (10 rotations) Adam needed a median of 59
+  times as many steps for the weakest. **measured**.
+- **New measurement.** When 90 per cent of a signal of two slow waves was fitted, gradient descent
+  had fitted 2 per cent of the fast noise and Adam 63 per cent (medians over 20 noise draws, one
+  setting of the rates). **measured**.
+- **New measurement.** After one gradient 1,000 times as long as usual, real Adam made 0.02 of the
+  progress of a run without it over the next 100 steps, and 0.97 when gradients were clipped to
+  twice the usual length (median of 20 seeds, a toy problem). **measured**.
+- **New proof in Lean.** The travel caps of clipped gradient descent and of memoryless Adam
+  (each step is bounded, so the triangle inequality bounds the trip); the proofs checked by Lean
+  (`clipping_caps_the_travel`,
+  `adam_travel_is_at_most_steps_times_rate_times_root_of_the_weight_count`) were written for this
+  book. **proved**.
+- **Known.** Sign descent as memoryless Adam, decoupled weight decay (AdamW) and gradient clipping
+  (Kingma and Ba 2015; Loshchilov and Hutter 2019; Pascanu, Mikolov and Bengio 2013).
+- **Known.** Low-rank adaptation, training in a random subspace and weight quantisation (Hu and
+  others 2021; Li and others 2018; Courbariaux, Bengio and David 2015).
+
 ## Bibliography
 
 - [@hu2021lora]

@@ -152,4 +152,11 @@ the second it is 0.99: halving takes about 69 steps. (2) Above
 `2 / 50`, which is 0.04. (3) `1.01 ^ 100` is about 2.7. The players are
 further from rest than when they started, and it only gets worse.
 
+## Our contributions
+
+Nothing new: this page is a map that gathers known facts about one repeated factor.
+
+- **Known.** Gradient descent on a quadratic loss multiplies the error along each eigendirection by 1 − learning rate × eigenvalue, with what follows for early stopping, weight decay and the largest step.
+- **Known.** A repeated gain below or above one gives vanishing or exploding signals.
+
 Previous: [Layers as polarizers](../../connection-to-exotic-hardware-light-and-rubber/polarizers/README.md) · Next: [Three ways to combine slope](../combining-slope/README.md)

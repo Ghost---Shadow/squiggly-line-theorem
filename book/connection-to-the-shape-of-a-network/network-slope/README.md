@@ -966,6 +966,29 @@ is 14 and the length 10, so 1.4 (Theorem 21).
 - **Theorem 20.** Temperature changes no certificate.
 - **Theorem 21.** For a linear score the certificate is the exact distance.
 
+## Our contributions
+
+Three failed predictions on this page are original findings of its own runs; the theorems
+are known.
+
+- **Negative result.** The certificate of a plain digit network was predicted to be at least
+  3 times below what an attack finds. It was 2.04 times below (one seed). **failed**.
+- **Negative result.** Spectral normalisation was predicted to raise the median certified
+  radius at least 5 times. It raised it 2.3 times, with accuracy up by 2.2 points (one seed).
+  **failed**.
+- **Negative result.** Weight decay of 0.1 was predicted to double the certificate. It gave
+  0.99 times the plain one (one seed). **failed**.
+- **New proof in Lean.** The Lipschitz bound of a stack of layers and the exact distance to
+  the boundary of a linear classifier; the proofs checked by Lean
+  (`network_slope_is_at_most_product_of_layer_slopes`,
+  `a_zero_of_a_linear_score_is_exactly_score_over_length_away`) were written for this book.
+  **proved**.
+- **Known.** Lipschitz bounds from products of spectral norms, certified radius as margin over
+  slope, and adversarial examples (Szegedy and others 2013; Goodfellow, Shlens and Szegedy
+  2015; Bartlett, Foster and Telgarsky 2017).
+- **Known.** Temperature scaling for calibration (Guo and others 2017) and spectral
+  normalisation (Miyato and others 2018).
+
 ## Bibliography
 
 - [@bartlett2017spectrally]

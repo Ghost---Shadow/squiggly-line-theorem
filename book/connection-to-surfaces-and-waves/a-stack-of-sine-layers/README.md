@@ -65,3 +65,8 @@ written before the run, then this page, with a diagram and a graph.
 - Whether one layer of sines can follow two, and at what width.
 - A notebook: the stack trained on the targets of [a model that learns](../../the-squiggly-line-theorem/a-model-that-learns/README.md), with and without skips.
 
+## Our contributions
+
+Nothing new: this page is a placeholder that names a known model and the questions left open about it.
+
+- **Known.** The sinusoidal representation network, or SIREN (Sitzmann and others, 2020).

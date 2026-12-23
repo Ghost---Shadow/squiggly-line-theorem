@@ -170,3 +170,18 @@ cd book && lake build
 python scripts/print_axioms.py               # every theorem and its axioms
 python scripts/print_axioms.py --statements  # the floor: axioms of the statement against the proof's
 ```
+
+## Our contributions
+
+No mathematics here is new; what this page adds is a count of the axioms used by this book's own
+library.
+
+- **New measurement.** Of the 1005 theorems of the library on 18 Dec 2026, 981 have statements that
+  already name all three of Lean's standard axioms, because they are about real numbers, and 17
+  theorems use none. **measured**.
+- **New proof in Lean.** Parity changes when any one bit is flipped, and the small counting facts
+  restated with it; the proofs checked by Lean with no axiom
+  (`flipping_any_one_bit_flips_the_parity`, `each_fold_doubles_the_pieces`) were written for this
+  book. **proved**.
+- **Known.** The three axioms `propext`, `Quot.sound` and `Classical.choice` of Lean and Mathlib, and
+  that a proof needs at least the axioms its statement names.

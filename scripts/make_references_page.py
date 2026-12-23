@@ -147,7 +147,7 @@ def make_page():
     ]
     for entry_type, key, fields in entries:
         lines.extend(format_entry(entry_type, key, fields))
-    lines.append("Previous: [Glossary](../glossary/README.md) · Next: [How to cite this book](../how-to-cite/README.md)")
+    lines.append("Previous: [Our contributions](../original-contributions/README.md) · Next: [How to cite this book](../how-to-cite/README.md)")
     return "\n".join(lines) + "\n"
 
 

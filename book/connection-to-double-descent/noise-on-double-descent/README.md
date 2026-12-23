@@ -487,3 +487,12 @@ question, and the family of features decides it.
 cd book && lake build «connection-to-double-descent».«double-descent».DoubleDescentNoise
 jupyter nbconvert --to notebook --execute --inplace book/connection-to-double-descent/double-descent/noise_on_double_descent.ipynb
 ```
+
+## Our contributions
+
+One failed prediction and some measured numbers are original here; the split of the error is known.
+
+- **Negative result.** The prediction that the noise estimate from one data set is steady away from the threshold failed: at 10 features 622 of 2000 estimates were negative. **failed**.
+- **New measurement.** For one draw of 20 inputs, the noise amplification is 1.98 at 9 features, 102 million at 20 and 0.68 at 513, and the peak's height gives the noise variance from one data set only within a factor of about 30 (2000 noise draws). **measured**.
+- **New proof in Lean.** The bias and variance split of a linear smoother, with a floor and a ceiling for its variance; the proofs checked by Lean (`amplification_is_at_least_use_squared_over_strength`, `amplification_is_at_most_feature_length_squared_over_kernel_floor`) were written for this book. **proved**.
+- **Known.** Expected error of a linear smoother equals the error on clean labels plus the noise variance times the sum of squared weights, and a small eigenvalue blows the variance up at the interpolation threshold.

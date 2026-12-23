@@ -282,6 +282,19 @@ and 3. (2) The factor is `1 − exp(−2 × score_bound)`
 `1 − 0.135 = 0.865`. (3) By `one_gradient_step_is_a_linear_attention_head` it is
 `0.5 × (4 × 2) = 4`.
 
+## Our contributions
+
+No new result: this page restates an attention head as a weighted average and as one step of gradient
+descent. What is added here is a proof written in Lean.
+
+- **New proof in Lean.** With bounded scores, attention alone shrinks the spread of number-valued
+  tokens geometrically in depth; the proof checked by Lean
+  (`depth_merges_the_tokens_at_a_geometric_rate`) was written for this book. **proved**.
+- **Known.** The loss of rank of attention without skips or feed-forward layers, as depth grows
+  (Dong, Cordonnier and Loukas 2021).
+- **Known.** Linear attention as one step of gradient descent, the account of in-context learning
+  by von Oswald and others (2023).
+
 ## Bibliography
 
 - [@dong2021attention]

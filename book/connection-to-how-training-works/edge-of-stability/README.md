@@ -731,6 +731,29 @@ It runs on a processor; the last run took 50 minutes on a shared machine, the fi
   (**proved**): the catapult.
 - **Measured**, one seed: a small tanh network's sharpness rose from 12 to 122 with a small learning rate and stayed at 1.000 and 0.992 times `2 / lr` with two larger ones, while the loss still fell. Two predictions **failed**: a start at 1.5 times the edge landed at 0.22 times it, under the predicted range, and with momentum 0.9 the sharpness did not rest at `3.8 / lr`. A later prediction, that every fit over the edge ends with a different strength, **failed** because 30 of 60 runs diverged and had none.
 
+## Our contributions
+
+The mechanisms are known from the literature; the page adds Lean proofs for two weights and three failed predictions.
+
+- **Negative result.** The prediction that a product model started past the edge would end between 0.5
+  and 1.0 times the edge **failed**: the start at 1.5 times the edge ended at 0.22 times.
+- **Negative result.** The prediction that with momentum 0.9 the median sharpness of a tanh network would
+  stay within 20% of the momentum edge of 60.8 **failed**: it was 31.4 (one seed, 800 steps).
+- **Negative result.** The prediction that all 60 fits over the edge would end with a different strength
+  **failed** as written: 30 of them ran off to infinity and had no end strength.
+- **New measurement.** A tanh network's sharpness rose from 12.1 to 121.6 with a small learning rate, and
+  with two larger ones its median sat at 1.000 and 0.992 times `2 / learning rate` (one seed).
+  **measured**.
+- **New proof in Lean.** For two multiplied weights, the change of the imbalance in one step, and for
+  heavy ball momentum, the growth of a flipping error over the edge; the proofs checked by Lean
+  (`the_imbalance_after_a_step_is_scaled_by_one_minus_the_squared_step`,
+  `over_the_momentum_edge_a_flipping_error_grows_by_the_same_factor_at_every_step`) were written for this
+  book. **proved**.
+- **Known.** Progressive sharpening and the edge of stability (Cohen and others 2021), self-stabilisation
+  (Damian and others 2023) and product models of the edge (Zhu and others 2023).
+- **Known.** The catapult mechanism (Lewkowycz and others 2020) and the classical stability region of the
+  heavy ball method.
+
 ## Bibliography
 
 - [@cohen2021edge]

@@ -299,6 +299,20 @@ jupyter nbconvert --to notebook --execute --inplace book/connection-to-generalis
 which is `3 / √122`, about 0.27. The upper bound is `3 / 10 = 0.3`. That
 is `nearest_distance_of_dimpled_model_is_between_two_bounds`.
 
+## Our contributions
+
+The model and its picture are known; the chapter adds a tie to the nearest distance of this book and proofs in Lean.
+
+- **New link.** The adversarial step straight off the data sheet, read through the squiggly line: at
+  a data point the nearest distance to the curve lies between the vertical error over
+  `√(1 + (total slope limit)²)` and the vertical error over the slope across the sheet. **proved**.
+- **New proof in Lean.** The loss on the sheet does not depend on the slope across it, and a step of
+  length error over slope gives any label; the proofs checked by Lean
+  (`loss_on_the_manifold_does_not_see_the_dimple_slope`,
+  `any_label_is_one_step_off_the_manifold`) were written for this book. **proved**.
+- **Known.** Adversarial examples and the dimpled manifold model (Shamir, Melamed and BenShmuel
+  2021).
+
 ## Bibliography
 
 - [@shamir2021dimpled]

@@ -63,3 +63,6 @@ written before the run, then this page, with a diagram and a graph.
 - A notebook: the fitted frequencies against the first zeros, and the error on primes not used in the fit.
 - Whether the test error peaks where the number of waves meets the number of data points.
 
+## Our contributions
+
+Nothing new: this page is a placeholder that names a model and its open questions, and it states no result of its own.

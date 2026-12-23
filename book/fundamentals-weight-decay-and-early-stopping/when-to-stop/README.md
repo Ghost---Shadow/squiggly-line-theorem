@@ -478,6 +478,24 @@ cd book && lake build «fundamentals-weight-decay-and-early-stopping».«weight-
 jupyter nbconvert --to notebook --execute --inplace book/fundamentals-weight-decay-and-early-stopping/weight-decay-and-early-stopping/when_to_stop.ipynb
 ```
 
+## Our contributions
+
+No new results: the stopping rules are classical, and the page adds Lean proofs and one set of
+measurements.
+
+- **New measurement.** On a wave-feature model, the discrepancy principle stopped at a median
+  of 0.36 of the best step and paid 1.33 times the best in-sample error; never stopping paid
+  2.44 times (300 data sets, one run). **measured**.
+- **New proof in Lean.** The bound for one step count over many patterns, and the guarantee for
+  choosing the step on held-out data; the proofs checked by Lean
+  (`one_step_count_for_all_patterns_costs_at_most_unlearned_signal_plus_noise_let_in`,
+  `step_chosen_on_held_out_data_is_within_twice_the_estimate_error_of_the_best_step`) were
+  written for this book. **proved**.
+- **Known.** Morozov's discrepancy principle (1966) for Landweber iteration, and model
+  selection on held-out data.
+- **Known.** The split of each eigen-direction's error into unlearned signal and fitted noise,
+  the standard analysis of spectral filtering.
+
 ## Bibliography
 
 - [@nakkiran2019deep]

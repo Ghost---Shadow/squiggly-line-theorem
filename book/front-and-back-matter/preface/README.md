@@ -84,4 +84,8 @@ statement disagree, the Lean statement is right.
   chapters it needs.
 - **If you want everything.** Straight through.
 
+## Our contributions
+
+Nothing new: this page says who the book is for and how to read it. It states no result.
+
 Next: [Preliminaries: the words, with pictures](../preliminaries/README.md)

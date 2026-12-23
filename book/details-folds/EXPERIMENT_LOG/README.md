@@ -341,3 +341,13 @@ control: amplitude 0.707 (band |y| <= 1.000, covers the data), n = 100
 The prediction is rejected: the knee does not depend on `n`. Saturation comes
 from the band edge, not from point spacing. See `../RESOLUTION/README.md §6`.
 
+## Our contributions
+
+This page is a log of a re-run; what it adds is the record of old claims that the numbers did not
+support.
+
+- **Negative result.** Conclusions that older scripts printed as fixed text were contradicted by
+  their own runs: for example a claimed quantum advantage was 1.00 times at every qubit count, and a
+  claimed fall in distance through training was a rise from 0.752 to 0.790. **failed**.
+- **Known.** Sampling a steep curve on a fixed grid overstates the distance from a point to it: at
+  frequency 64 the 4000-point grid gave 0.0282 where dense sampling gave 0.0212.

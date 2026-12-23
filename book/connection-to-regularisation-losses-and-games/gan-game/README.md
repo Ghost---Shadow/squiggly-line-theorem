@@ -736,6 +736,15 @@ step (Theorem 13).
 - **Theorem 13.** Two rates still spiral outward.
 - **Measured, not proved.** Optimism converges; a penalty above the maker's rate converges; clipping only bounds.
 
+## Our contributions
+
+The behaviour of this game is well studied; the Lean proofs of the step rules were written for this book.
+
+- **New proof in Lean.** Taking turns on the game `x × y` keeps a tilted ellipse, and two different learning rates still spiral outward; the proofs checked by Lean (`alternating_steps_keep_a_tilted_ellipse`, `two_rates_still_spiral_outward`) were written for this book. **proved**.
+- **Known.** The best critic of a generative adversarial network (Goodfellow and others, 2014), and no best score where the data separates (Arjovsky and Bottou, 2017).
+- **Known.** Simultaneous, alternating and extragradient steps on a bilinear game (extragradient is due to Korpelevich, 1976), optimism, and a penalty on the critic's slope.
+- **Known.** A critic of slope one reports at most the distance between two points: the idea behind the Wasserstein critic.
+
 ## Bibliography
 
 - [@goodfellow2014generative]

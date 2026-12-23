@@ -732,6 +732,24 @@ penalty. (5) `31 × exp(-12.5)`, about 0.00012. (6) `1 / (1 - 0.5) = 2`. (7) `±
 - A bump speaks only near its centre (**proved**), so bumps need data near every query
   and suffer when the data fill many directions (**measured**).
 
+## Our contributions
+
+No new results on this page: the facts about Gaussian radial basis networks are known, and it adds proofs in Lean and two failed predictions.
+
+- **Negative result.** The prediction that k-means centres give at most 0.8 times the error of random
+  data points as centres **failed**: the ratio was 0.93 on a smooth target and 1.17 on a second target
+  in a follow-up run (30 data sets).
+- **Negative result.** The prediction that the median distance between inputs, used as the width, is
+  within 1.5 times the best error in every dimension tried **failed**: it was 5.2 times the best with one
+  coordinate.
+- **New proof in Lean.** Narrow enough Gaussian bumps fit any labels, and with little overlap the
+  heights are at most the largest label over one minus the overlap; the proofs checked by Lean
+  (`bumps_fit_when_narrower_than_the_gap`, `heights_are_bounded_when_the_bumps_barely_overlap`) were
+  written for this book. **proved**.
+- **Known.** Radial basis function networks as Gaussian kernel regression, the leave-one-out formula for
+  ridge fits, the median-distance rule for the width and the curse of dimensionality (Rasmussen and
+  Williams 2006).
+
 ## Bibliography
 
 - [@rasmussen2006gaussian]

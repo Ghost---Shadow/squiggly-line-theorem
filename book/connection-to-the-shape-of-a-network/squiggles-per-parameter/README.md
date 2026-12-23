@@ -184,6 +184,17 @@ with the matching shape wins.
 - **Fit to scattered features.** Squiggles count crossings, not where they are. A model with few numbers cannot place many
   crossings freely, whatever its units (argued by counting; not in Lean).
 
+## Our contributions
+
+The counting results are known ones or short consequences of them; what is original here are predictions of the notebook that failed.
+
+- **Negative result.** At 16 units and on data with no pattern, fitted sines were predicted to have an error below 1.0 outside the training range. It was 2.87, one seed. **failed**.
+- **Negative result.** On the same data, the exact best step functions were predicted to have a training error no more than 0.01 above the sines at every number of units. At 1 and 2 units they were more than 0.01 above (0.315 against 0.301 at 1 unit), one seed. **failed**.
+- **Negative result.** On a smooth wave, sines were predicted to fit below 0.05 and each of the other three models above 0.3. The sines did, but the exact best step functions reached 0.294, one seed. **failed**.
+- **Known.** Depth separation: a stack of small layers makes exponentially more oscillations than one layer of the same size (Telgarsky, 2016). The bounds here for ReLU and leaky ReLU are cases of this, proved in Lean.
+- **Known.** One sine with a free frequency can oscillate any number of times, and the price is paid in the precision of the frequency; a textbook example of a model with few parameters and unbounded capacity.
+- **Known.** A network whose first layer is step units changes its output at most once per unit, since everything later sees only those outputs.
+
 ## Bibliography
 
 - [@telgarsky2016benefits]

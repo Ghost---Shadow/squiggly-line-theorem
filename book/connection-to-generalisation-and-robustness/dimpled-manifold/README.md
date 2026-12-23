@@ -754,6 +754,31 @@ It runs on a processor. The first version took under a minute; with the follow-u
   direction leaves a best slope across of about `1 / (2 × radius)`, not zero.
 - One small network, **measured**, one seed: plain training made the slope across 17 times larger with the weights off the sheet unmoved; weight decay brought it to 0.68, an adversary to 2.5% and noise off the sheet to 1.3% of that, the last with no change in the loss on real data. Two predictions **failed**: the local slope gave the adversarial step within a factor 2 for 70% of the points, not 80%, and after training 30% of the squared slope was across the sheet, not more than half.
 
+## Our contributions
+
+The effects of weight decay, noise and adversarial training are known; the page adds four failed predictions, its own measurements and proofs in Lean.
+
+- **Negative result.** The prediction was that one half over the local slope across gives the
+  smallest step off the sheet within a factor 2 for at least 80% of the points. It did so for 70.0%
+  (one network, one seed). **failed**.
+- **Negative result.** The prediction was that after plain training more than half of the squared
+  gradient lies off the sheet. The median share was 0.30 (one seed). **failed**.
+- **Negative result.** With data off the sheet, the weight decay formula for the slope across was
+  predicted to be off by more than 10%. It was off by 5.4%. **failed**.
+- **Negative result.** On a circle, the worst step in any direction was predicted to beat the flat
+  formula by more than 0.1 for half of the points. Only 15% did. **failed**.
+- **New measurement.** On a circle of radius 2, noise in every direction left a best slope across
+  of 0.243 rather than zero, near `1 / (2 × radius)` (one seed). **measured**.
+- **New proof in Lean.** What weight decay and noise off the sheet do to the slope across, in a
+  model with a flat sheet; the proofs checked by Lean
+  (`weight_decay_lengthens_the_adversarial_step_by_the_inverse_factor`,
+  `with_noise_off_the_manifold_the_best_dimple_slope_is_zero`) were written for this book.
+  **proved**.
+- **Known.** Training with input noise acts as a penalty on the slope (Bishop 1995), and
+  adversarial training (Madry et al. 2018).
+- **Known.** The dimpled manifold hypothesis (Shamir, Melamed and BenShmuel 2021) and adversarial
+  examples (Szegedy et al. 2014; Goodfellow et al. 2015).
+
 ## Bibliography
 
 - [@shamir2021dimpled]

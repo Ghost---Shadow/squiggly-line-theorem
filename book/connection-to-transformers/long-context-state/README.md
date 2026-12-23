@@ -298,3 +298,16 @@ depends on.
 and none of them has a slope limit, a nearest distance, a squeeze or the travel in it. The page
 shares methods with the book and is not evidence for the squiggly line conjecture. See
 [the audit](../../what-is-not-here/an-audit-of-the-connections/README.md).
+
+## Our contributions
+
+No new result: this page proves known facts about merged tokens, summaries, forget gates and segment caches. What is added here is a proof written in Lean.
+
+- **New proof in Lean.** The smallest forget gate that keeps a given fraction of a difference, and the
+  reach of a cache carried between segments; the proofs checked by Lean
+  (`a_constant_gate_must_be_at_least_the_root_of_the_threshold`,
+  `carried_cache_reach_is_the_positions_at_most_layer_count_segments_back`) were written for this book.
+  **proved**.
+- **Known.** The forget gate of the LSTM (Gers and others 2000) and the decay of a memory through time,
+  segment recurrence with a reach of layers times segment length (Transformer-XL, Dai and others 2019),
+  Token Merging (Bolya and others 2023) and the pigeonhole principle.

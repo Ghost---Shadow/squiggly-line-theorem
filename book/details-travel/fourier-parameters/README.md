@@ -176,6 +176,21 @@ parameters and the measurement is 16.
   carries over to other links, such as the logistic one, is listed in
   `book/what-is-not-here/wishlist/README.md`, items 25 to 28.
 
+## Our contributions
+
+Nothing in the theory here is new: the page describes linear regression in sine and cosine features,
+with measured numbers for it.
+
+- **New measurement.** With 20 points and random labels, the travel from the random start to a fit
+  fell from 448 at 21 parameters to 0.23 at 513, and the gradient steps from 188,000,000 to 3, while
+  the loss at the start stayed about 2/3 (20 data sets with 20 starts each). **measured**.
+- **Known.** A generalised linear model, and lazy training: a large model sits close to a fit at its
+  start (Jacot et al. 2018; Du et al. 2019; Chizat and Bach 2019).
+- **Known.** The peak in travel where the number of parameters meets the number of points is double
+  descent.
+- **Known.** With orthogonal features of one length, the distance to a fit is the size of the error
+  divided by that length (least squares). **proved**.
+
 ## Bibliography
 
 - [@jacot2018ntk]

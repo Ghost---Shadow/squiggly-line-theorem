@@ -257,6 +257,14 @@ reached that way is at least as near as any other. (3) `cos 90° ×
 cos 0° = 0`, and `cos 45° × cos 45° = 0.5`. The even pair keeps more, as
 `two_turns_keep_at_most_two_equal_turns` says.
 
+## Our contributions
+
+No new result: this page restates the minimum-norm bias of gradient descent and an inequality for cosines in the words of the book.
+
+- **New proof in Lean.** That a fit reached by gradient descent on a linear model is the fit nearest the start, and that equal turns keep the most light; the proofs checked by Lean (`gradient_descent_fit_is_the_nearest_fit`, `equal_turns_keep_the_most`) were written for this book. **proved**.
+- **Known.** The implicit bias of gradient descent on linear least squares towards the solution nearest the start.
+- **Known.** The inequality of arithmetic and geometric means followed by Jensen's inequality for the cosine.
+
 ## Bibliography
 
 - [@hosseini2023straighten]

@@ -8,9 +8,9 @@ go from a rule to the pages it comes from. This page goes the other
 way: every page of the book, in reading order, with the rules collected from it. It answers two
 questions. Has every page been read for rules? And has a page changed since it was read?
 
-- **Pages of the book:** 161.
+- **Pages of the book:** 162.
 - **Pages a rule comes from:** 135.
-- **Pages with no rule, and the reason given:** 26.
+- **Pages with no rule, and the reason given:** 27.
 - **Rules:** 125.
 - **Pages changed since their rules were collected:** 0.
 - **Page hash:** twelve hex digits of the page's text, recorded in `pages-read.tsv` when its rules were
@@ -166,7 +166,7 @@ A page is here on purpose, with the reason. A page with neither a rule nor a rea
 
 | Page | Why no rule comes from it | Read | Page hash when read |
 |---|---|---|---|
-| [The Squiggly Line Theorem: A Guided Tour of the Proofs](../../README.md) | the contents page of the book | current | `e0a3c7e7687f` |
+| [The Squiggly Line Theorem: A Guided Tour of the Proofs](../../README.md) | the contents page of the book | current | `dcb1bdb65230` |
 | [Preface](../../front-and-back-matter/preface/README.md) | the preface: what the book is and how it was made | current | `a6325fbc2c62` |
 | [Preliminaries: the words, with pictures](../../front-and-back-matter/preliminaries/README.md) | definitions and notation only; the rules that use them cite the chapters | current | `38e12410ca35` |
 | [A model that learns](../../the-squiggly-line-theorem/a-model-that-learns/README.md) | it restates the claims of the theorem for sines (and the width theorem of the blind loss) for a sum of sines that trains; the rule about scaling output weights by 1/width is already in the checklist | current | `4d48d8172a09` |
@@ -188,6 +188,7 @@ A page is here on purpose, with the reason. A page with neither a rule nor a rea
 | [Repository layout](../../what-is-not-here/repository-layout/README.md) | where things are in the repository and how to build the proofs; no rule of thumb for a training run comes from it | current | `805944bcdf9d` |
 | [Glossary](../../front-and-back-matter/glossary/README.md) | the glossary | current | `3b368eb525df` |
 | [Theorem index](../../notes/theorem-index.md) | written by a script from the Lean sources | not followed | not followed |
+| [Our contributions](../../front-and-back-matter/original-contributions/README.md) | the list of contributions, made from the last section of every page | not followed | not followed |
 | [References](../../front-and-back-matter/references/README.md) | the list of references | not followed | not followed |
 | [How to cite this book](../../front-and-back-matter/how-to-cite/README.md) | how to cite the book | current | `e15b23ae6493` |
 | [License](../../front-and-back-matter/license/README.md) | the licence | current | `1e34d97fe7f5` |

@@ -192,6 +192,16 @@ architecture can draw.
   proved here.
 - **Training.** Nothing here says whether gradient descent finds the student.
 
+## Our contributions
+
+No new theorem: the bounds are standard, and what belongs to this book is a tie to depth separation and a small experiment with two failed predictions.
+
+- **New link.** Iterated distillation of a folding step is read here as a case of depth separation: after each round of amplifying, a student with one hidden layer needs exponentially more units to draw the tent. **proved**.
+- **Negative result.** The prediction that width is what runs out failed: at slope limit 2 a student of width 256 did no better than one of width 16 (error 0.227 against 0.250, three seeds), although 31 units are the proved floor for one round. **failed**.
+- **Negative result.** The prediction about the loop counted turns and expected fewer than 256; the count came out in the thousands, because the target had collapsed to a flat line and the turns were rounding noise. **failed**.
+- **New measurement.** Distilling 5 steps into a one-layer student of 64 units: error at most 1.8e-4 for slope limits 0.5 and 0.8, and 0.248 in the first round for slope limit 2 (three seeds). **measured**.
+- **Known.** Iterated amplification (Christiano, Shlegeris and Amodei, 2018), expert iteration (Anthony, Tian and Barber, 2017), the error bound of approximate value iteration, and depth separation for the tent map (Telgarsky, 2016).
+
 ## Bibliography
 
 - [@christiano2018amplification]

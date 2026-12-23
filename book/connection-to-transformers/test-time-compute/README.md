@@ -479,3 +479,23 @@ For someone who has a trained model and a budget of computation for each questio
 cd book && lake build «connection-to-transformers».«test-time-compute».TestTimeCompute
 jupyter nbconvert --to notebook --execute --inplace book/connection-to-transformers/test-time-compute/test_time_compute.ipynb
 ```
+
+## Our contributions
+
+The statements are textbook probability; the page adds one run with one failed prediction.
+
+- **Negative result.** The prediction that the share of questions failing all 16 tries would be at least
+  3 times the figure from the average success chance **failed**: it was 1.35 times (one data set, one
+  run).
+- **New measurement.** A checker whose noise is as large as the spread of the candidates kept 70% of an
+  exact checker's gain at 16 samples, against 71% from a bell-curve derivation (one data set, one run).
+  **measured**.
+- **New proof in Lean.** The error of an average of correlated samples and the failure chance of
+  independent tries; the proofs checked by Lean
+  (`averaging_correlated_samples_stalls_at_the_shared_part`,
+  `chance_that_every_try_fails_is_the_failure_chance_to_the_power_of_tries`) were written for this book.
+  **proved**.
+- **Known.** The bias and variance of an average of correlated predictors, the formula behind random
+  forests.
+- **Known.** Condorcet's jury theorem with Hoeffding's rate, best-of-k with a verifier, and Jensen's
+  inequality for questions of mixed difficulty.

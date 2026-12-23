@@ -627,6 +627,26 @@ The notebook writes its numbers to
 - What to do: size bottlenecks in bits, and count the places that hold two
   labels after you shrink a layer.
 
+## Our contributions
+
+One failed prediction on this page is an original finding of its own run; the theorems are
+known.
+
+- **Negative result.** ReLU networks were predicted not to compress, with every drop of the
+  binned entropy below 0.5 bit in each seed. The largest drops were 0.00, 0.85 and 0.46 bits
+  (3 seeds; the seed with no drop never learned). **failed**.
+- **New measurement.** The measured size of the compression depended on the estimator: the
+  drop was 2.26 bits with 4 bins and 9.59 bits with 1,000 bins. **measured**.
+- **New proof in Lean.** A right network keeps at least one output for each label and, with
+  exactly that many, merges inputs exactly when their labels agree; the proofs checked by Lean
+  (`full_compression_merges_exactly_equal_labels`,
+  `a_right_network_has_no_more_labels_than_its_layer_has_codes`) were written for this book.
+  **proved**.
+- **Known.** The information bottleneck view of deep networks (Tishby and Zaslavsky 2015) and
+  the dispute over whether training compresses (Saxe and others 2018).
+- **Known.** Invertible networks that classify without merging inputs (Jacobsen and others
+  2018).
+
 ## Bibliography
 
 - [@tishby2015deep]

@@ -532,4 +532,24 @@ distribution at any input is the one with only the amplitudes and the random
 phases left, by `egg_carton_output_is_the_base_at_uniform_phases`. A squeeze
 only changes the frequencies, which do not appear in it.
 
+## Our contributions
+
+No new theorem: the surface is a sum of products of sines with random phases, and what is added
+is its Lean proofs and two failed predictions.
+
+- **Negative result.** The prediction that a squeeze brings the score surface closer on
+  whole-number positions, as it does on real ones: a frequency `ω` and `ω + 2π` agree on whole
+  numbers, and the measured distance moved up and down. **failed**.
+- **Negative result.** The prediction that an attention head would travel less from a more
+  squeezed start: at squeeze 8 it did not learn the task in 2000 steps on any of 5 seeds, and
+  at squeezes 1, 2 and 4 the weights travelled 6.3, 5.6 and 9.5. **failed**.
+- **New proof in Lean.** The theorem for sines for a random-phase sum of products of sines with
+  one dominant term, for any finite number of inputs; the proofs checked by Lean
+  (`squiggly_line_theorem_for_the_egg_carton`,
+  `squiggly_line_theorem_for_the_hyper_egg_carton`) were written for this book. **proved**.
+- **Known.** Sinusoidal features with random phases keep the same one-point distribution at
+  every input.
+- **Known.** With sinusoidal or rotary positions an attention score is a trigonometric function
+  of the two positions; under rotary positions, a single sinusoid of their gap.
+
 Previous: [The theorem for any function](../../the-squiggly-line-theorem/any-function/README.md) · Next: [The egg carton transformer](../the-egg-carton-transformer/README.md)

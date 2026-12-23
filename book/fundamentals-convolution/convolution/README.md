@@ -447,4 +447,20 @@ Run it with
 by `stride_doubles_the_slope`. A second stride is applied to the strided
 model, which has slope at most 3, so it gives `2 × 3 = 6`.
 
+## Our contributions
+
+No new result: this page restates the gain, window and stride of a convolution layer in the words of
+this book. What is added here is a proof written in Lean.
+
+- **New proof in Lean.** A signal read with strides keeps the four claims of the squeeze theorem
+  for this book's model, with stated conditions; the proofs checked by Lean
+  (`a_strided_signal_is_squeezed_between_two_bounds`,
+  `strides_bring_a_random_signal_closer_and_leave_its_loss_alone`) were written for this book.
+  **proved**.
+- **Known.** The largest change of a convolution's output is at most the sum of the sizes of the
+  kernel weights times the largest change of its input (Young's inequality, the operator norm in
+  the largest-entry norm).
+- **Known.** Shift equivariance and the receptive field of stacked convolutions, and subsampling as
+  a rescaling of the input.
+
 Previous: [Skips and normalisation](../../fundamentals-skips-and-normalisation/skips-and-normalisation/README.md) · Next: [Attention](../../fundamentals-attention/attention/README.md)

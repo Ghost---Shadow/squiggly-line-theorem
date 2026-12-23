@@ -894,6 +894,17 @@ jupyter nbconvert --to notebook --execute --inplace book/connection-to-double-de
 jupyter nbconvert --to notebook --execute --inplace book/connection-to-double-descent/double-descent-sides/double_descent_sides_right.ipynb   # Section 8, about a minute
 ```
 
+## Our contributions
+
+The failed predictions and the measurements on this page are original; the theorems are consequences of known formulas.
+
+- **Negative result.** The prediction that with waves scaled by 1/k the large model wins in more than 60% of 300 draws failed: it wins in 55%. **failed**.
+- **Negative result.** For the egg carton with 40 points the best share of features was predicted to lie between 0.20 and 0.45, and it was 0.025: the best small model is the constant alone. **failed**.
+- **New measurement.** For waves at random inputs the best model below the peak uses 0.35, 0.33 and 0.31 of the points for 20, 40 and 80 points (clean labels, medians of 300 draws). **measured**.
+- **New proof in Lean.** When one more feature lowers the risk in the Gaussian-features formula; the proofs checked by Lean (for example `next_feature_helps_exactly_when_its_energy_is_above_the_noise_per_point_left`) were written for this book, with the formula itself taken as a definition. **proved**.
+- **Known.** The risk of least squares with Gaussian features on both sides of the peak (Belkin, Hsu and Xu [@belkin2020twomodels]), and the older question of how many variables to enter in a regression (Breiman and Freedman, 1983).
+- **Known.** The leverages of a least-squares fit add up to the number of features, so each feature lets in one share of the noise.
+
 ## Bibliography
 
 - [@belkin2020twomodels]

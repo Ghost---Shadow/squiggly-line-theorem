@@ -532,3 +532,14 @@ one kind of light is useless under the other.
   at every place. It does not have the gap of the simulation itself (the
   angular-spectrum rule), so the grating rule `sin φ = λ/Λ`, the shares in
   the two tables and the size of the gap are not proved.
+
+## Our contributions
+
+No new principle is claimed here: this is a simulated diffractive optical network with a plate of polarizer angles, with its accuracies and its failed predictions.
+
+- **New measurement.** In simulation, three trained polarizer plates read the MNIST digits at 0.975, against 0.916 for a plain linear classifier on the pixels; trained with four angle levels they read 0.966 to 0.967, and under an ordinary lamp 0.814 to 0.819 (3 seeds). **measured**.
+- **Negative result.** The prediction that rounding the three plates to four angles after training loses more than 0.10 of accuracy. It lost 0.015 to 0.037. **failed**.
+- **Negative result.** The prediction that the stack reads at least 0.92 with four angles, shifted plates and 5° of error all at once. It read 0.912 to 0.915. **failed**.
+- **Negative result.** The prediction that a plate trained with its angles rounded to 45° and 135° would learn. It stayed at chance, because the slope used in training is zero at both angles. **failed**.
+- **Known.** Diffractive optical networks (Lin and others 2018).
+- **Known.** The screen reads a sum of squares of linear readings of the input, so the device is a degree two feature model; with light that adds in brightness it is linear in the squared pixels.

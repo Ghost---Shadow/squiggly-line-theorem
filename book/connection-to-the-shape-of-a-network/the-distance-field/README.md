@@ -243,6 +243,16 @@ step shorter than that cannot reach the line. (2) By
 fell by exactly that, from 0.8 to 0.6. (3) No. By
 `slope_of_distance_cannot_be_less_than_one`, no slope limit below one holds.
 
+## Our contributions
+
+Nothing new: this page restates the properties of the distance function to a set in the
+words of the book, and the longer account is [Signed distance functions](../signed-distance/README.md).
+
+- **Known.** The distance to a set has Lipschitz constant one and falls at rate one towards a
+  nearest point; this is the basis of signed distance functions (Park and others 2019).
+- **Known.** Sphere tracing, with a step divided by a bound on the slope when only a height is
+  known (Hart 1996).
+
 ## Bibliography
 
 - [@park2019deepsdf]

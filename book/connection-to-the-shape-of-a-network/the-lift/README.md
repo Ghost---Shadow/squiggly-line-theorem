@@ -327,4 +327,18 @@ the condition; the row in the figure above is **measured** only.
 heights. They pay in slope: up to ten times steeper for the same
 heights. The wide ones can only with very large heights.
 
+## Our contributions
+
+No new results on this page: the facts about feature maps are known, and it adds proofs in Lean, including that one bump does not meet the book's covering condition.
+
+- **Negative result.** The claim that a single Gaussian bump is an instance of the theorem for any
+  function is proved false: it does not reach every label from far away, and the distance from a data
+  point off its centre does not vanish as the bump narrows (it stays at least the smaller of half the
+  offset and about 0.86). **proved**.
+- **New proof in Lean.** The kernel trick for a model linear in its weights and the Gaussian kernel as
+  the average of random Fourier features; the proofs checked by Lean (`kernel_trick`,
+  `random_fourier_kernel_is_the_bump_kernel`) were written for this book. **proved**.
+- **Known.** Feature maps and the kernel trick, random Fourier features (Rahimi and Recht 2007),
+  radial basis function networks and sinusoidal and rotary position signals.
+
 Previous: [Parity is a zigzag](../../connection-to-famous-problems/parity-is-a-zigzag/README.md) · Next: [The slope of a network](../the-slope-of-a-network/README.md)

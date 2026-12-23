@@ -902,3 +902,14 @@ cd book && lake build «connection-to-double-descent».«double-descent».LabelN
 jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=3600 book/connection-to-double-descent/double-descent/denoising_double_descent.ipynb
 jupyter nbconvert --to notebook --execute --inplace book/connection-to-double-descent/denoising-with-double-descent/harm_of_a_sample.ipynb   # the harm section, about a minute
 ```
+
+## Our contributions
+
+The failed predictions and the measurements on this page are original; finding wrong labels is well studied.
+
+- **Negative result.** The prediction that the large model counts a correct hard sample on a narrow bump as harmful in at least 80% of data sets failed: it was 32%. **failed**.
+- **Negative result.** The prediction that five held-out labels decide between a wrong label and a hard sample at least as well as one failed: five were worse by 6 and 7 points. **failed**.
+- **Negative result.** The prediction that a small student distilled from the large model would be worse than its teacher failed: its median test error was 0.066 against 0.069 (one seed). **failed**.
+- **New measurement.** With 2 labels of 20 wrong by 1.0, rechecking the 2 points that the small model misses most lowers the median test error of the large model from 0.113 to 0.074; 2 random points give 0.105 (1000 data sets). **measured**.
+- **New proof in Lean.** A wrong label and a correct label on a sharp curve give the same data; the proofs checked by Lean (`no_score_of_the_labels_alone_tells_a_wrong_label_from_a_sharp_curve`, `two_labels_too_far_apart_for_the_slope_limit_cannot_both_be_nearly_right`) were written for this book. **proved**.
+- **Known.** Leave-one-out residuals, Cook's distance, confident learning, influence of a sample on held-out loss, and distillation.

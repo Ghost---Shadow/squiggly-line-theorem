@@ -248,6 +248,20 @@ is made only on a landscape whose directions are the coordinates.
 (3) No. By `clipping_caps_the_travel` the weights move at most
 `100 × (0.2 × 5) = 100`, and 250 needs at least `250 / 1 = 250` steps.
 
+## Our contributions
+
+No new result: this page restates Adam with no memory, AdamW and gradient clipping, with proofs of
+their simplest cases. What is added here is a proof written in Lean.
+
+- **New proof in Lean.** A memoryless Adam step is the sign of the gradient, and a step against
+  the sign shrinks a gap by the learning rate (sign descent); the proofs checked by Lean
+  (`adam_step_is_the_sign_of_the_gradient`, `sign_step_closes_a_gap_by_the_learning_rate`) were
+  written for this book. **proved**.
+- **Known.** Adam read without memory as sign descent, and AdamW's decoupled weight decay against
+  an L2 penalty inside Adam (Kingma and Ba 2015; Loshchilov and Hutter 2019).
+- **Known.** Gradient norm clipping, which bounds the length of each step (Pascanu, Mikolov and
+  Bengio 2013).
+
 ## Bibliography
 
 - [@loshchilov2019decoupled]

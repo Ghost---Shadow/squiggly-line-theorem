@@ -481,4 +481,19 @@ measurement of the sine case. The theorem is the proof.
 far outside it, however fast it wiggles. In the experiment this shows up
 as a floor under the distance.
 
+## Our contributions
+
+No new theorem: the parts are known, and what this page adds is putting them together as one
+statement with a Lean proof.
+
+- **New link.** A high frequency brings a sine within half a wave of every height in its band,
+  and a uniform random phase keeps the distribution of its output at each input the same. Put
+  together: the curve gets nearer to the data and steeper, with no lower expected loss at the
+  start. **proved**.
+- **New proof in Lean.** The covering bound, the Lipschitz bound and the stationarity of a
+  random-phase sine; the proof checked by Lean (`squiggly_line_theorem`) that joins the four
+  claims was written for this book. **proved**.
+- **Known.** A sine with a uniform random phase has the same one-point distribution at every
+  input and every frequency, a textbook fact about stationary random processes.
+
 Previous: [Preliminaries: the words, with pictures](../../front-and-back-matter/preliminaries/README.md) · Next: [A model that learns](../a-model-that-learns/README.md)

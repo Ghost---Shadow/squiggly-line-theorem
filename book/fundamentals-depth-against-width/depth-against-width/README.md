@@ -776,6 +776,15 @@ of 0.115 (**measured**). (2) The error bound is
   (**proved**).
 - Training did not find the deep zigzag (**measured**, one seed).
 
+## Our contributions
+
+No new result: universal approximation and depth separation are known; the failed training predictions belong to this book.
+
+- **Negative result.** Deep ReLU networks were predicted to fit zigzags of 2 and 4 pieces below 0.05 and to beat shallow ones at 32 and 64 pieces. At 4 pieces the width 4 network scored 0.169, and at 32 and 64 pieces neither deep width had half the shallow error (0.289 against 0.265 at 32 for width 4; one seed). **failed**.
+- **New measurement.** At 16 pieces a constant scores 0.289: the deep network of width 4 scored 0.289 and the shallow one of the same size 0.133, although weights set by hand fit the target (Adam, 30 000 steps, best of three rates, one seed). **measured**.
+- **New proof in Lean.** Depth separation for stacked tent maps, with one unit for every inner grid point; the proofs checked by Lean (`depth_separation_one_unit_per_inner_grid_point`, `one_unit_per_crossing_less_one`) were written for this book. **proved**.
+- **Known.** The universal approximation theorem (Cybenko, 1989; Hornik, 1991; Leshno and others, 1993) and depth separation by counting turns (Telgarsky, 2016).
+
 ## Bibliography
 
 - [@telgarsky2016benefits]

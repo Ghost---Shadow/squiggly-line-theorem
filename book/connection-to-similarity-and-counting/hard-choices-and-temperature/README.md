@@ -267,6 +267,14 @@ has at least 0.86. (2) The miss is at most `exp(−4)`, about 0.018, so the
 top share is at least 0.98. (3) The value is 1, by `straight_through_forward_is_the_hard_step`,
 and the slope is 2, by `straight_through_backward_has_the_stand_in_slope`.
 
+## Our contributions
+
+The results are known ones; the Lean proofs of them were written for this book.
+
+- **New proof in Lean.** A cold softmax puts nearly all its share on the top score, and the average score of a sample never falls as the temperature falls; the proofs checked by Lean (`cold_softmax_picks_the_top_score`, `colder_sampler_picks_better_on_average`) were written for this book. **proved**.
+- **Known.** The softmax temperature and temperature scaling for calibration (Guo and others, 2017).
+- **Known.** The straight-through gradient estimator, and the update of a modern Hopfield network as a softmax average of the stored patterns.
+
 ## Bibliography
 
 - [@guo2017calibration]

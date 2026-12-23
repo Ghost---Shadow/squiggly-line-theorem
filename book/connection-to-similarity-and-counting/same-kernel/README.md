@@ -263,6 +263,14 @@ test row of B would be `1.2×5 = 6`, which is not the 3 of model A, so
 10 = 1.2` against 0.6. (3) They are equal, by `same_kernel_gives_same_final_answer`,
 because the number of weights does not appear in its assumptions.
 
+## Our contributions
+
+The result is the standard kernel view of gradient descent on a model linear in its weights; the Lean proof was written for this book.
+
+- **New proof in Lean.** For models linear in their weights, the predictions of gradient descent depend on the kernel, the test row and the start; the proof checked by Lean (`same_kernel_gives_same_predictions`) was written for this book. **proved**.
+- **Known.** Kernel gradient descent: a linear model trained on squared error is described by its kernel and not by its weights.
+- **Known.** The platonic representation hypothesis (Huh, Cheung, Wang and Isola, 2024), which the page states and does not prove.
+
 ## Bibliography
 
 - [@huh2024platonic]

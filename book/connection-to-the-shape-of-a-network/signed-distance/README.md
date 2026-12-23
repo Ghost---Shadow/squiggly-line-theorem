@@ -676,6 +676,29 @@ companion).
 - **In practice.** A learned field is not a field. Take a margin off each step, and measure the
   margin where the rays go.
 
+## Our contributions
+
+Three failed predictions on this page are original findings of its own runs; the theorems
+are known.
+
+- **Negative result.** A network fitting the signed distance was predicted to have at most 0.8
+  times the error of one fitting the height, for `sin(kx)` at `k` = 4 and 8. It had 2.1 times
+  and 0.86 times (one seed). **failed**.
+- **Negative result.** With distance labels, the eikonal term was predicted to halve the
+  error in the gradient length. It went from 0.077 to 0.051, and the field error rose four
+  times (one seed). **failed**.
+- **Negative result.** Tracing a learned field with the 99.9th percentile of its error as a
+  margin was predicted to pass through on at most 0.1 per cent of rays. With rays allowed to
+  leave the training box it was 6.0 per cent (one seed). **failed**.
+- **New proof in Lean.** The distance to a set falls at rate one towards a nearest point, and
+  a score with a Lipschitz constant gives a safe step; the proofs checked by Lean
+  (`distance_falls_at_rate_one_toward_the_nearest_point`,
+  `a_step_shorter_than_score_over_slope_misses_the_surface`) were written for this book.
+  **proved**.
+- **Known.** Signed distance functions and their learning by networks (Park and others 2019,
+  DeepSDF), with the eikonal loss [@sitzmann2020implicit].
+- **Known.** Sphere tracing and the Lipschitz bound on a safe step (Hart 1996).
+
 ## Bibliography
 
 - [@park2019deepsdf]

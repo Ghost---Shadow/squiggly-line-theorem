@@ -311,6 +311,10 @@ change of link or loss. Added 12 Nov 2026.
     small change, which is the "many small turns" regime where almost nothing
     is lost.
 
+## Our contributions
+
+Nothing new: this page lists what is still open or wanted and claims no result of its own.
+
 ## Bibliography
 
 - [@jacot2018ntk]

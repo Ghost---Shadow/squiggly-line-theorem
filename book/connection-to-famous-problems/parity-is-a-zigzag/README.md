@@ -473,6 +473,22 @@ proved; and that the repository's method is "natural" is the author's reading.
 and a search that finds nothing does not prove that nothing exists. The bound
 itself is proved in Lean and does not need the search.
 
+## Our contributions
+
+No new results on this page: the depth separation for parity is known, and what it adds is proofs in Lean and a search that failed.
+
+- **Negative result.** The prediction that gradient descent from 200 random starts finds a one-hidden-layer
+  parity network for 8 bits with 7 and with 8 units **failed**: no start succeeded, although such a
+  network exists.
+- **New proof in Lean.** Depth separation on the sawtooth: stacked tent layers compute parity from the
+  count of ones, and a one-hidden-layer ReLU network reading the count needs at least one unit fewer than
+  the number of bits; the proofs checked by Lean (`deep_narrow_network_computes_parity`,
+  `shallow_network_needs_one_unit_per_bit_less_one`) were written for this book. **proved**.
+- **Known.** Depth separation by oscillation counting (Telgarsky 2016), circuit lower bounds for parity
+  (Håstad 1986), low-degree concentration of shallow circuits (Linial, Mansour and Nisan 1993), the
+  natural proofs barrier (Razborov and Rudich 1997), and iterated amplification and distillation
+  (Christiano and others 2018).
+
 ## Bibliography
 
 - [@christiano2018amplification]

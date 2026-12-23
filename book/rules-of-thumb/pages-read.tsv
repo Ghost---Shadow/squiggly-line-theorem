@@ -1,5 +1,5 @@
 # page (from book/)	fingerprint when its rules were collected	why no rule comes from it (if none does)
-README.md	e0a3c7e7687f	the contents page of the book
+README.md	dcb1bdb65230	the contents page of the book
 front-and-back-matter/preface/README.md	a6325fbc2c62	the preface: what the book is and how it was made
 front-and-back-matter/preliminaries/README.md	38e12410ca35	definitions and notation only; the rules that use them cite the chapters
 the-squiggly-line-theorem/the-sine/README.md	0a96eb389b1e	
@@ -156,6 +156,7 @@ what-is-not-here/literature-survey/README.md	6fec8f1275cc
 what-is-not-here/an-audit-of-the-connections/README.md	c2ff07d2b46b	
 front-and-back-matter/glossary/README.md	3b368eb525df	the glossary
 notes/theorem-index.md	-	written by a script from the Lean sources
+front-and-back-matter/original-contributions/README.md	-	the list of contributions, made from the last section of every page
 front-and-back-matter/references/README.md	-	the list of references
 front-and-back-matter/how-to-cite/README.md	e15b23ae6493	how to cite the book
 front-and-back-matter/license/README.md	1e34d97fe7f5	the licence

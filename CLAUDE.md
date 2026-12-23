@@ -62,6 +62,18 @@ get no line in the Markdown; the site build adds one that also walks them.
 page, run `python book/tools/list_notes.py index --write` and commit the index with the page; `index --check`
 runs in CI ("Text matches Lean").
 
+## Our contributions
+
+Every page of the book ends with a section `## Our contributions` (set by the author, 23 Dec 2026): one
+sentence, then items that start with a kind in bold (`New result`, `New model`, `Negative result`,
+`New link`, `New measurement`, `New proof in Lean`, `Known`); `book/WRITING.md` says what each means.
+`python scripts/make_contributions_page.py --write` collects them into
+`book/front-and-back-matter/original-contributions/README.md`, grouped by kind and sorted by status;
+`--check` runs in CI and fails when a page has no section or the page is out of date. After changing
+such a section, or adding a page, run `--write` and commit the page with the change. When in doubt an
+item is `Known`: a known result called new is worse than a new one missed. The section does not count
+for the page hash of the rules of thumb.
+
 ## The rules of thumb
 
 `book/rules-of-thumb/the-checklist/README.md` is a checklist of best practices for a training run: what

@@ -299,3 +299,25 @@ start. G is true. P is false for width and weak for depth. L is false.
 *Experiments: `scripts/frequency_isolation.py` (≈10 s),
 `book/details-folds/RESOLUTION/saturation_scaling.ipynb` (≈4 min), `scripts/audit_legacy_metrics.py`.
 The first two share `scripts/curves.py` and need numpy + scipy.*
+
+## Our contributions
+
+No theorem here is claimed as new; what belongs to this page is the record of which parts of the
+original conjecture, and which prediction, failed.
+
+- **Negative result.** The learning claim of the conjecture, that a smaller nearest distance means a
+  smaller loss at the start, is false for random-phase sines: from frequency 0.25 to 64 the mean
+  distance fell about 30 times and the mean vertical residual stayed between 0.6649 and 0.6688.
+  **failed**.
+- **Negative result.** The prediction that the frequency where the distance stops falling grows in
+  proportion to the number of points (slope 1.0) was rejected: the slope was -0.000 by one criterion
+  and -0.003 by the other, for 10 to 1000 points. The distance is a mean over points, so it cannot
+  depend on their number. **failed**.
+- **New measurement.** With a sine band that covers the labels, the nearest distance times the
+  frequency was 0.2965 at frequency 256, against the calculated limit (2 - 8/π²)/4 = 0.2974.
+  **measured**.
+- **Known.** For any loss that reads one input at a time, the expected loss of a random function
+  depends only on the distribution of its value at each input, so random phase keeps it flat.
+  **proved**.
+- **Known.** Deep ReLU networks preserve the expected length of a curve at their start (Hanin, Jeong
+  and Rolnick 2022).

@@ -867,6 +867,16 @@ ten times: a hundredth and a tenth). (3) `ηλ = 0.00005`, so about `sqrt(0.0001
 - **Theorem 18.** With decay the imbalance is multiplied by `(1 - ηλ)² - η² error²`.
 - **Theorem 19.** Shuffled hidden units draw the same function.
 
+## Our contributions
+
+The symmetries and their effects are known; a prediction that failed, one set of measurements and the Lean proofs are what this page adds.
+
+- **Negative result.** Without weight decay, the angle turned per step by a normalised layer was predicted to at least halve over 6000 steps. It fell only from 0.31 to 0.26 degrees, one seed. **failed**.
+- **New measurement.** With plain gradient descent and weight decay, the angle per step at rest matched the formula in the product of learning rate and decay to a ratio of 0.995 to 1.001, in the rerun written down after a first run that failed. Six settings, one seed. **measured**.
+- **New proof in Lean.** The length at which weight decay and a step at right angles balance, and the factor by which decay multiplies the imbalance of two weights; the proofs checked by Lean (`length_where_decay_and_the_sideways_step_balance`, `decay_pulls_two_layers_into_balance`) were written for this book. **proved**.
+- **Known.** Scale invariance of normalised layers and the effective learning rate under weight decay (van Laarhoven, 2017; Hoffer and others, 2018).
+- **Known.** The balance laws of deep linear networks (Saxe and others, 2014; Arora and others, 2018), the permutation symmetry of hidden units, and pre-norm against post-norm (Xiong and others, 2020).
+
 ## Bibliography
 
 - [@ioffe2015batch]

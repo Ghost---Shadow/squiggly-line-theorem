@@ -1093,6 +1093,26 @@ prediction after two gradient steps from zero weights (Theorem 16). (8) `2 × ln
 - **Picking.** A lead of `ln((n − 1) / miss)` picks the top score (Theorems 17 and 18); Hopfield recall is denoising (Theorems 19 and 20); straight-through borrows a slope (Theorems 21 to 23).
 - **Steepness.** A head's slope in its query is its score size times a covariance, at most a quarter of the ranges times the score size (Theorems 24 and 25).
 
+## Our contributions
+
+Nothing here is a new result: this page restates known facts on attention, softmax and in-context
+learning, with Lean proofs written for this book.
+
+- **New proof in Lean.** A stack of linear attention heads that read the remaining errors is
+  gradient descent from zero weights, and the slope of a softmax head in a one-number query is the
+  score size times a covariance; the proofs checked by Lean
+  (`a_stack_of_linear_heads_is_gradient_descent_from_zero`,
+  `slope_of_a_head_is_the_score_size_times_a_covariance`) were written for this book. **proved**.
+- **New measurement.** One head with trained query and key matrices, trained on linear regression
+  prompts with 5 inputs and 20 examples, learned 0.0384 times the identity, against a best single
+  step of 0.0385 (one seed, a linear head). **measured**.
+- **Known.** Attention as a weighted average that merges tokens with depth, related to Markov chain
+  mixing (Vaswani and others 2017; Dong, Cordonnier and Loukas 2021).
+- **Known.** In-context learning as gradient descent, and softmax attention as kernel smoothing
+  (von Oswald and others 2023; Nadaraya 1964; Watson 1964).
+- **Known.** Modern Hopfield recall as a denoiser, the straight-through estimator, and the softmax
+  gradient as a covariance.
+
 ## Bibliography
 
 - [@vaswani2017attention]

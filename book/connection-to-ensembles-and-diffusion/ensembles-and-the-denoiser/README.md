@@ -255,4 +255,16 @@ same. (2) The two scores are equal, so the shares are one half each, and
 the output is 2 (`attention_with_equal_scores_is_the_plain_average`). (3) No, by
 `ideal_denoiser_stays_inside_the_examples`.
 
+## Our contributions
+
+The results are known; what the chapter adds is proofs in Lean written for the book.
+
+- **New proof in Lean.** The ambiguity decomposition of an ensemble's squared error and the
+  optimality of the posterior mean over the training examples; the proofs checked by Lean
+  (`error_of_the_average_equals_average_error_minus_spread`, `ideal_denoiser_is_the_best_guess`)
+  were written for this book. **proved**.
+- **Known.** The ambiguity decomposition (Krogh and Vedelsby 1995).
+- **Known.** The ideal denoiser for a finite training set is a softmax-weighted mean of the
+  examples (Bayes' rule with Gaussian noise), which has the form of an attention head.
+
 Previous: [The dimpled manifold](../../connection-to-generalisation-and-robustness/the-dimpled-manifold/README.md) · Next: [Mixing: graphs, noise schedules and guidance](../mixing/README.md)

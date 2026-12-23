@@ -765,6 +765,30 @@ built as you go. The prequential length is the number to report. (3) About
 - **Theorem 10.** Mixing in a uniform guess caps the cost of every label.
 - **The practice.** Measure compression by predicting each label before the model has seen it.
 
+## Our contributions
+
+Three failed predictions on this page are original findings of its own runs; the theorems
+are known.
+
+- **Negative result.** Random features of the same average size were predicted to miss the
+  formula for orthogonal features by more than 5 per cent at every strength. The smallest miss
+  was 3.1 per cent. **failed**.
+- **Negative result.** Structured labels were predicted to cost below 0.7 bits a label in the
+  prequential code. They cost 0.94 (one seed). **failed**.
+- **Negative result.** The training loss was predicted to have a rank correlation below 0.3
+  with the test log-loss across six weight decays. It was 0.60 (medians of 3 seeds).
+  **failed**.
+- **New measurement.** On random labels the training loss was 0.0003 bits a label and the
+  prequential code length 6.17 bits a label (one seed). **measured**.
+- **New proof in Lean.** Gradient descent on a model linear in its weights reaches the exact
+  fit with the shortest description under a squared-distance cost, and no code beats the
+  entropy; the proofs checked by Lean (`gradient_descent_finds_the_cheapest_fit_to_describe`,
+  `no_code_beats_the_entropy`) were written for this book. **proved**.
+- **Known.** Source coding and Gibbs' inequality (Shannon 1948; Kraft 1949), and minimum
+  description length (Rissanen 1978).
+- **Known.** Prequential coding (Dawid 1984), the description length of weights (Hinton and
+  van Camp 1993) and the Occam bound (Blumer and others 1987).
+
 ## Bibliography
 
 - [@zhang2017rethinking]

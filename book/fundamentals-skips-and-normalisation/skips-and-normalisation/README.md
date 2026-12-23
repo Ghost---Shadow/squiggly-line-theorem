@@ -302,6 +302,19 @@ plain product bound is `1.5 ^ 4`, about 5.06, which is smaller here:
 the theorem gives a bound that holds for every `layer_count`, not the best
 one for four.)
 
+## Our contributions
+
+No new result: this page restates residual connections and length normalisation in the picture of
+plates used by this book. What is added here is a proof written in Lean.
+
+- **New proof in Lean.** A stack of residual layers whose branches share a fixed slope budget has
+  a Lipschitz constant at most the exponential of the budget at any depth; the proof checked by
+  Lean (`depth_does_not_blow_up_the_slope`) was written for this book. **proved**.
+- **Known.** Residual connections, and normalisation of one example to a standard size (He and
+  others 2016; Ioffe and Szegedy 2015; Ba, Kiros and Hinton 2016).
+- **Known.** A residual layer whose branch has Lipschitz constant below one merges no two inputs,
+  the fact behind invertible residual networks (Behrmann and others 2019).
+
 ## Bibliography
 
 - [@ioffe2015batch]

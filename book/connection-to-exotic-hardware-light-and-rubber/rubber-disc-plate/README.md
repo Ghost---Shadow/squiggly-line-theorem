@@ -143,3 +143,10 @@ every network in the book. `disc_keeps_all_the_light` says the disc version of
 the classifier is a lossless plate, so its settings move the light around and do
 not throw it away. The trained settings are a squiggly line across the plate,
 and the fringes wrapping says that line is read modulo one wave.
+
+## Our contributions
+
+Nothing new: this page is the textbook account of one wave plate between polarizers, written for a squeezed disc.
+
+- **Known.** A squeezed transparent disc is a wave plate, by the stress-optic law of photoelasticity.
+- **Known.** The brightness of a wave plate between crossed polarizers is sin²(2 × axis angle) × sin²(delay / 2).

@@ -100,3 +100,13 @@ The three claims, restated:
   frequency and the spacing of the data is **open**.
 - **Networks.** That the early layers of a real network act as such a warp is
   a reading, not a result.
+
+## Our contributions
+
+Nothing new: this page reads elementary facts about sines and warped inputs in the words of the book.
+
+- **Known.** A continuous curve takes every value in its range (the intermediate value theorem), so a
+  sine reaches any label in its range after a shift of at most half a turn. A different small shift at
+  each input then fits every point. **proved**.
+- **Known.** A bounded slope ties the vertical error to the nearest distance (a Lipschitz bound), so
+  being very near costs a steep curve. **proved**.

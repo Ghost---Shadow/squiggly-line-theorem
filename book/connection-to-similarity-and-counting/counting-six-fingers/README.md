@@ -565,6 +565,17 @@ jupyter nbconvert --to notebook --execute --inplace book/connection-to-similarit
 - A local stack cannot count what lies outside its window (Theorem 8).
 - The exact ideal denoiser draws whole counts; a small network did not. Count your samples.
 
+## Our contributions
+
+The theorems are known facts about denoisers and continuous functions; the runs on a small network include predictions that failed.
+
+- **Negative result.** Predictions written before the run failed on a small trained network: the rare count six, 10% of the data, would be drawn less than 0.08 of the time (it was 0.22); told the count, the network would draw it 80% of the time (47% for six); with balanced data it would draw six at least 35% of the time (33%). One seed. **failed**.
+- **Negative result.** Two fixes predicted after the first run did not work: guidance at strength 4 was to reach 70% sixes (it gave 37%, and more blurry samples), and feeding in the sum of the noisy slots was to halve the counts no training picture has (28.9% against 28.5% without). **failed**.
+- **New measurement.** A network of three layers of 256 units gave a count that no training picture has in 28.5% of 4,000 samples, while the exact ideal denoiser gave only clean whole counts. One seed. **measured**.
+- **New proof in Lean.** That the ideal denoiser at low noise returns the nearest example, and that a stack of convolutions sees only its window; the proofs checked by Lean (`ideal_denoiser_at_low_noise_returns_the_nearest_example`, `convolution_stack_reads_only_its_window`) were written for this book. **proved**.
+- **Known.** The optimal denoiser under squared error is the conditional mean, and for a finite data set it copies its training points (memorisation, Gu and others).
+- **Known.** The receptive field of a convolution stack, and its use to explain what diffusion models draw (Kamb and Ganguli).
+
 ## Bibliography
 
 - [@gu2025memorization]

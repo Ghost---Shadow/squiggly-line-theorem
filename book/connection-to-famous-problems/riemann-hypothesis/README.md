@@ -407,3 +407,13 @@ To run it (about a minute and a half):
   [the proposal](../../proposals/proposal-20261124.md) (the waves under
   the count of primes, and the zeros as crossings of a real curve) are not
   checked and not started.
+
+## Our contributions
+
+No new results on this page: the theorems are known, and the one addition is a small measurement of how long the prime clocks take to reach a target.
+
+- **New measurement.** The median first height at which the clocks of the first 2, 3, 4 and 5 primes
+  all come within 0.3 of a random target was 16.8, 213, 7,037 and 69,775, a factor of about 10 to 33
+  for each added prime (40 targets, one seed). **measured**.
+- **Known.** Kronecker's theorem (1884), Voronin's universality theorem (1975) and Bagchi's equivalent
+  of the Riemann hypothesis (1981), the last two cited from a survey and not proved here.

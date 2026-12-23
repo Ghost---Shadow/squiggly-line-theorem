@@ -64,3 +64,8 @@ written before the run, then this page, with a diagram and a graph.
 - A notebook: the model trained at ratios 1.2, 2 and 3, the amplitude held fixed, with the steps to a given loss.
 - Whether the low frequencies are learned first.
 
+## Our contributions
+
+Nothing new: this page is a placeholder that names a known model and the questions left open about it.
+
+- **Known.** Sums of waves at frequencies in a fixed ratio, as in the position signal of the transformer (Vaswani and others, 2017) and Fourier features (Tancik and others, 2020).

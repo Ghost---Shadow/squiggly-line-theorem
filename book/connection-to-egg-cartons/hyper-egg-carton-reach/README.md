@@ -99,3 +99,9 @@ number of inputs: for this statement no term count is needed at all.
   nearest distance is a measurable function of the draw.
 - **The plan's third question,** whether a folding construction fills a `d`-cube, is still
   **open**.
+
+## Our contributions
+
+Nothing new: this page applies stationarity and rescaling of random-phase waves to the egg carton.
+
+- **Known.** A sum of waves with independent uniform phases has the same distribution at every point (stationarity), and multiplying every frequency by a factor divides every distance across by that factor. Both are textbook facts about random-phase fields, checked here in Lean. **proved**.

@@ -834,6 +834,16 @@ predictions.
 - **Open:** that real networks' kernels converge, and anything about networks
   trained in every layer.
 
+## Our contributions
+
+The theory is standard kernel regression and matrix perturbation; one prediction about trained networks failed.
+
+- **Negative result.** The prediction, written before the run, that the alignment of the last layers (CKA) of 14 small networks would rank how much their outputs differ, with a rank correlation of at least 0.5, failed: it was 0.33. One seed. **failed**.
+- **New measurement.** A model and a rotation of its features, which have one kernel, stayed together to 1.1e-15 under momentum, weight decay and minibatches and parted by up to 1.04 under Adam. One seed. **measured**.
+- **New proof in Lean.** A perturbation bound for two kernel fits, a term for the test rows plus a term for the kernels divided by both smallest eigenvalues; the proof checked by Lean (`nearly_same_kernel_gives_nearly_same_fitted_curve`) was written for this book. **proved**.
+- **Known.** Kernel regression and kernel gradient descent for models linear in their weights.
+- **Known.** The sensitivity of a linear solve to its matrix grows as the smallest eigenvalue falls, which near the interpolation threshold is the peak of double descent. That Adam depends on the choice of coordinates is also known.
+
 ## Bibliography
 
 - [@huh2024platonic]

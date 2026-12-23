@@ -607,6 +607,17 @@ It runs in about five minutes on a processor. The last cell of the notebook give
   (**measured**).
 - **Measured**, one seed: in a trained ReLU network scaling the layers by 10 changed no output and made the loss 56 times sharper, and the relative sharpness did not move; across twelve networks the sharpness followed the learning rate (rank correlation −0.97). The prediction that flatter networks have the smaller gap **failed** (rank correlation −0.73).
 
+## Our contributions
+
+The theorems are small cases of known facts; a prediction that failed and the measurements in small trained networks are original to this page.
+
+- **Negative result.** The sharpness of twelve trained networks was predicted to have a rank correlation of at least +0.3 with the gap between test and training loss. It was -0.73, one seed. **failed**.
+- **New measurement.** In a trained ReLU network, scaling one layer by 10 and the next by 1/10 changed no output and made the loss 56 times sharper, while the relative sharpness did not move. One seed. **measured**.
+- **New measurement.** Across the twelve networks the final sharpness had a rank correlation of -0.97 with the learning rate. One seed. **measured**.
+- **New proof in Lean.** The cost of shifting each of two layers by a share of itself does not change when the layers are rescaled, and a fit can be made as sharp as you like by rescaling; the proofs checked by Lean (`the_cost_of_shifting_each_layer_by_a_share_of_itself_does_not_change_under_scaling_the_layers`, `a_fit_can_be_made_as_sharp_as_you_like`) were written for this book. **proved**.
+- **Known.** Reparametrisation makes sharpness arbitrary (Dinh and others, 2017), and adaptive sharpness, which measures shifts relative to the weights (Kwon and others, 2021).
+- **Known.** Training at the edge of stability, where the sharpness settles near two over the learning rate, and flatter minima from large rates and small batches (Keskar and others, 2017).
+
 ## Bibliography
 
 - [@hochreiter1997flat]

@@ -1085,3 +1085,14 @@ The dip in the weakest strength is item 2, the cost of noise is item 3, and the 
 - **Theorem 12.** Stopping early refuses an expensive pattern at least as firmly as weight decay does, and at most by a half more of it, or a factor of two in what is learned.
 - **The weight-decay cap.** With decay `λ` no pattern costs more than `|r| / (2√λ)`.
 - **Theorem 13.** Past the threshold, adding features never moves the fit further away: this is the second descent of the travel.
+
+## Our contributions
+
+The failed predictions on this page are original; double descent and its theorems are known, and the page itself says that what it adds is the link to the travel.
+
+- **New link.** The peak of double descent is read as a peak of the travel to the nearest fit, which is largest where the weakest pattern is weakest. **argued**.
+- **Negative result.** The prediction that random ReLU features peak at 19 to 21 features, for 20 points, failed: the test error was largest at 129 and the travel at 65 (300 data sets). **failed**.
+- **Negative result.** The prediction that without noise the peak stays, at least 100 times the error at 9 parameters, failed: it is 5 times for waves of one height, and for waves scaled by 1/k the largest error is at 3 parameters. **failed**.
+- **New measurement.** More data can hurt: with 41 waves the median test error was 0.82 at 20 points, largest at 41 and 0.17 at 80 (300 data sets). **measured**.
+- **New proof in Lean.** The smallest eigenvalue falls up to the interpolation threshold and rises after it; the proof checked by Lean (`weakest_strength_falls_until_the_threshold_and_rises_after`) was written for this book. **proved**.
+- **Known.** Model-wise and sample-wise double descent (Belkin and others; Nakkiran and others), the eigenvalue interlacing behind the dip, and the ordering of gradient descent from strong patterns to weak ones.

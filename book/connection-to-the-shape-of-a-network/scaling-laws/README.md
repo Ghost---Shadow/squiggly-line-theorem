@@ -548,6 +548,16 @@ python -m jupyter nbconvert --to notebook --execute --inplace --ExecutePreproces
 3. Half as large: 0.5 × model term = 0.25 × data term, by
 `with_unequal_powers_no_split_of_the_same_budget_beats_the_one_in_the_ratio_of_the_powers`.
 
+## Our contributions
+
+The laws are known; this page gathers them, proves some in Lean and measures them, with one band of predictions that failed.
+
+- **Negative result.** For random inputs, the exponent of the largest nearest distance was predicted to lie in 0.25 to 0.35 in three dimensions and 0.19 to 0.26 in four. It was 0.356 and 0.265, mean of five seeds. **failed**.
+- **New measurement.** On MNIST the nearest training distance fits an intrinsic dimension of about 15, and the test error falls with exponent 0.33 for one nearest neighbour and 0.32 for ridge regression on random folds, far above `1 / 15`. One seed. **measured**.
+- **New proof in Lean.** The `1 / dimension` upper limit for a Lipschitz target on a grid, and the best split of a budget between two power law terms; the proofs checked by Lean (`a_model_that_fits_a_grid_is_within_the_two_slopes_over_twice_the_grid_size`, `with_unequal_powers_no_split_of_the_same_budget_beats_the_one_in_the_ratio_of_the_powers`) were written for this book. **proved**.
+- **Known.** The curse of dimensionality for Lipschitz interpolation: the error falls as the count of data to the power `-1 / dimension`.
+- **Known.** Fitted scaling laws of language models and the compute-optimal split of a budget (Kaplan and others, 2020; Hoffmann and others, 2022).
+
 ## Bibliography
 
 - [@hoffmann2022chinchilla]

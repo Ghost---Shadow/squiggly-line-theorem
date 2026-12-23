@@ -168,4 +168,17 @@ measurement. The Lean theorems cover any model that covers its labels.
 **Answers.** (1) `π / 20`, about 0.16. (2) At most `√5 × 0.01`, about
 0.022. (3) Only the range holding the single label 0.
 
+## Our contributions
+
+No new result: the reach is close to the covering radius, and the facts that follow from it are
+short.
+
+- **New proof in Lean.** The mean distance from a random point to a set equals the uncovered
+  mass added up over all radii; the proof checked by Lean
+  (`mean_distance_equals_uncovered_mass_over_all_radii`) was written for this book. **proved**.
+- **Known.** The idea of a covering radius or fill distance, applied to the inputs at which a
+  model gives a wanted label.
+- **Known.** The layer-cake formula for the mean of a non-negative quantity, which is what the
+  tube identity is.
+
 Previous: [Slope](../slope/README.md) · Next: [What the loss cannot see](../the-blind-loss/README.md)

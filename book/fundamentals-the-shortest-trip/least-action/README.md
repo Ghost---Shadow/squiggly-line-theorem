@@ -88,6 +88,13 @@ Both say the same thing in different spaces: no movement that was not needed.
 - **That a trained network's layers do turn evenly.** That is an observation
   from the literature, not something derived here. **open**
 
+## Our contributions
+
+Nothing new: these notes read the minimum-norm bias of gradient descent and an inequality for cosines as two cases of least action, a comparison that is not itself proved.
+
+- **Known.** The implicit bias of gradient descent on linear least squares towards the solution nearest the start.
+- **Known.** Equal turns keep the most, which is Jensen's inequality for the cosine; straighter paths through trained layers are reported by Hosseini and Fedorenko (2023).
+
 ## Bibliography
 
 - [@hosseini2023straighten]

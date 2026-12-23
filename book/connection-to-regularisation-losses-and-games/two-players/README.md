@@ -206,6 +206,14 @@ is `1.04 ^ 25`, about 2.7, from `players_spiral_outward`. (3) No. By
 `no_score_is_best_where_made_data_is_absent` a higher score always has a lower
 loss, so the loss keeps asking for a steeper critic.
 
+## Our contributions
+
+The results are classical; the Lean proofs of them were written for this book.
+
+- **New proof in Lean.** Simultaneous gradient steps on the game `x × y` spiral outward, and where no made data lands there is no best critic score; the proofs checked by Lean (`players_spiral_outward`, `no_score_is_best_where_made_data_is_absent`) were written for this book. **proved**.
+- **Known.** The generative adversarial network and its best critic (Goodfellow and others, 2014), and the trouble with a critic that separates the data (Arjovsky and Bottou, 2017).
+- **Known.** Divergence of simultaneous gradient descent and ascent on a bilinear game.
+
 ## Bibliography
 
 - [@goodfellow2014generative]

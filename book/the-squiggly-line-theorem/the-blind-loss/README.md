@@ -491,6 +491,31 @@ The second notebook is the two-layer width measurement, in numpy, about a minute
 - Equal squared error does not mean equal distribution of outputs (**measured**, and by hand).
 - The loss starts to tell structures apart at the first step of training, and which one is ahead depends on the data and on the horizon (**measured**).
 
+## Our contributions
+
+No new theorem: the book's own conjecture is proved false here by known facts, two predictions
+failed, and the start of training is measured.
+
+- **Negative result.** The Learning claim of the squiggly line conjecture, that a bigger,
+  squigglier model starts with a smaller loss, is proved false for random-phase sines and any
+  loss of `label − output`. **proved**.
+- **Negative result.** The prediction that absolute error at step zero would differ across eight
+  networks by more than 0.05: the spread was 0.040. **failed**.
+- **Negative result.** The prediction that ReLU networks of different shapes would still differ
+  by more than 0.1 at step 100 on the smooth target: all five were between 0.007 and 0.051.
+  **failed**.
+- **New measurement.** In the first gradient step a sine network of frequency 1 lowered its loss
+  by 0.0836 and one of frequency 12 by 0.0088, from the same loss at step zero (512 draws, one
+  seed). **measured**.
+- **New proof in Lean.** For one hidden layer with independent mean-zero output weights of
+  variance proportional to one over the width, the expected squared error does not depend on the
+  width; the proof checked by Lean (`expected_squared_error_at_start_has_no_width`) was written
+  for this book. **proved**.
+- **Known.** An expected loss that reads one input at a time depends only on the one-point
+  marginals of the random function, by linearity of expectation.
+- **Known.** Scaling the variance of the weights by one over the width keeps the size of the
+  signal level (Glorot and Bengio, 2010; He and others, 2015).
+
 ## Bibliography
 
 - [@glorot2010understanding]

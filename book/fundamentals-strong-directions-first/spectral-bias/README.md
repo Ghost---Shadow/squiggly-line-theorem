@@ -798,6 +798,34 @@ It takes a few minutes; the network of Section 11 is the only one trained. The l
   (**proved**), so strong directions are no longer finished first (**measured**).
 - **Measured**: a ReLU network reached 10% of the low-frequency error at step 44 and of the high-frequency error at step 1 633 (one seed); near the threshold the best stopping step had 9% of the error of training to the end, and it came sooner with more noise (50 draws). Two predictions **failed**: a three-group model did not end below its middle peak, and a late direction had 82% of its squared error left at step 100.
 
+## Our contributions
+
+No new results: the theory here is the standard analysis of gradient descent on a quadratic,
+and the page adds Lean proofs, small measurements and two failed predictions.
+
+- **Negative result.** A random-features model with three groups of strengths was predicted to
+  end at least 5% below its middle peak, as a down, up and down curve. It ended 26% above it
+  (mean of 50 draws). **failed**.
+- **Negative result.** In a model with one weak direction, the error at new inputs was
+  predicted to be above 90% of its start at step 100. The squared error was 81.9% (one run);
+  the page says the prediction was written for the error and not its square. **failed**.
+- **New measurement.** Spectral bias in a ReLU network: the error along the low frequency
+  reached 10% of its start at step 44 and along the high frequency at step 1 633 (one seed).
+  **measured**.
+- **New measurement.** With momentum 0.9, three directions with strengths a hundred times apart
+  got under 1% within 7 steps of each other, so the strong ones no longer finished first.
+  **measured**.
+- **New proof in Lean.** Early stopping as a regulariser and the frequency bias of a
+  Fourier-feature kernel; the proofs checked by Lean
+  (`stopping_early_keeps_the_signal_and_skips_the_noise`, `fourier_spectral_bias`) were written
+  for this book. **proved**.
+- **Known.** Spectral bias (Rahaman and others 2019), early stopping as regularisation (Yao and
+  others 2007), and epoch-wise double descent from several time scales (Nakkiran and others
+  2019; Heckel and Yilmaz 2021).
+- **Known.** The best constant learning rate and the factor (κ − 1) / (κ + 1) for gradient
+  descent on a quadratic, and the stability edge 2 (1 + β) of heavy ball momentum: classical
+  optimisation.
+
 ## Bibliography
 
 - [@rahaman2019spectral]

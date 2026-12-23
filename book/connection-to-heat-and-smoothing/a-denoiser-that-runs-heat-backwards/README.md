@@ -1971,6 +1971,19 @@ and the detail it adds comes from its training set.
   by the noisiest level, weight the skip by `spread / (spread + noise²)`, tell the
   denoiser the noise level, and draw fresh noise at every step.
 
+## Our contributions
+
+The theory of the ideal and the linear denoiser is known; what was made here is a reading in the words of the book, Lean proofs and small runs, some of whose predictions failed.
+
+- **New link.** Lowering the noise of the ideal denoiser of two training points is the squeeze of the book by the factor squared, so it gets nearer and steeper together. **proved**.
+- **Negative result.** The prediction that weight decay would make a trained tanh network act like the ideal denoiser of a higher noise failed: the matched noise went from 0.478 to 0.459 as the decay rose from 0 to 0.03. One seed. **failed**.
+- **Negative result.** Two further predictions written before a run failed: samples of a network trained on `sin(12x)` were to lie at least 3 times as far from their line as for `sin(3x)` (2.93), and with fresh noise the test loss at 40 points was to be under 1.5 times the loss at 200 (6.2 times). **failed**.
+- **New measurement.** A trained network of two training points had a slope of 3.8 half way between them at the noise 0.1, where the ideal denoiser has 100, at a mean squared gap from it of 0.00022 over noisy points. One seed. **measured**.
+- **New proof in Lean.** The slope of the ideal denoiser is the spread over the noise squared, and gradient descent on a linear denoiser converges exactly when the learning rate times the sharpness is under 2; the proofs checked by Lean (`ideal_denoiser_has_the_slope_of_the_spread_over_noise_squared`, `the_gain_converges_exactly_when_the_step_times_the_sharpness_is_under_two`) were written for this book. **proved**.
+- **Known.** The optimal denoiser is the posterior mean and obeys Tweedie's formula (Robbins, 1956; Efron, 2011), and it memorises a finite data set at low noise.
+- **Known.** The linear denoiser with one gain in each principal direction is the Wiener filter (Wiener, 1949), and the weighted skip follows Karras and others (2022).
+- **Known.** Heat cannot be run backwards in a stable way, an ill posed problem in the sense of Hadamard.
+
 ## Bibliography
 
 - [@sohldickstein2015deep]

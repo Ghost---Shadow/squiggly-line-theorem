@@ -481,3 +481,11 @@ best times come from the spectrum (4d). Section J of the proposal also says the 
   numerically for one wave.
 - **Discrete heat.** The links to message passing (`depth_blurs_the_nodes`) and attention
   (`depth_merges_the_tokens_at_a_geometric_rate`) in the proposal are readings, not shown here.
+
+## Our contributions
+
+The estimates here are textbook facts about the heat kernel; the page corrects a claim of the book's own proposal.
+
+- **Negative result.** The proposal's claim that the best smoothing time is where the slope term and the movement term balance does not hold for curves known only by a bound and a slope limit: the capped bound at any time is never below the better of no smoothing and full smoothing. **argued**.
+- **Known.** The slope and movement estimates for the heat kernel (Gaussian smoothing).
+- **Known.** Noise on the input as the loss of the smoothed model plus a variance term (Bishop, 1995), with Jensen's inequality for convex losses.

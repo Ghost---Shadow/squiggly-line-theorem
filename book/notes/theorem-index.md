@@ -2472,7 +2472,7 @@ write the name.
 #### [Coverage.lean](../../book/the-squiggly-line-theorem/nearness/Coverage.lean): The tube identity.
 
 - `point_is_uncovered_exactly_when_further_than_radius`: A point is uncovered at radius `radius` exactly when it is further than `radius` from the set.
-- `mean_distance_equals_uncovered_mass_over_all_radii`: Tube identity.
+- `mean_distance_equals_uncovered_mass_over_all_radii`: Tube identity. (ch 6)
 
 #### [Oscillation.lean](../../book/the-squiggly-line-theorem/nearness/Oscillation.lean): What "squiggly" has to mean for the conjecture to hold.
 

@@ -520,4 +520,15 @@ against the sources.
 - [Double descent](../../connection-to-double-descent/double-descent-as-the-travel-peak/README.md): all of the second half at work.
 - The [glossary](../glossary/README.md): every Lean name of the book, with the file it is defined in.
 
+## Our contributions
+
+Nothing new: this page gives the words of the book, most of which have standard names.
+
+- **Known.** Vertical and orthogonal distance, the Lipschitz constant, the design matrix, the
+  Gram matrix and its spectrum, and the minimum-norm interpolating solution, under the plain
+  names listed in "The standard names".
+- **Known.** The "drag" and "sway" of this page are implicit derivatives that hold one output
+  still. The nearest established idea to the drag is the influence of perturbing a training
+  input, from influence functions (Koh and Liang, 2017).
+
 Previous: [Preface](../preface/README.md) · Next: [The theorem for sines](../../the-squiggly-line-theorem/the-sine/README.md)

@@ -598,6 +598,29 @@ tolerance is 2. The labels differ by 3, which is more. So no (Section 8).
   data are steeper than the limit (**proved**, for one input number).
 - What a given training setting does to the slope has to be measured.
 
+## Our contributions
+
+No new theorem: the bounds are standard facts about Lipschitz functions; three written
+predictions failed and one trade is measured on small networks.
+
+- **Negative result.** For trained networks whose slopes barely differed, the predictions that
+  the nearest distance ranks with the slope (correlation −0.14, at most −0.8 predicted) and
+  that the smallest move against the slope under weight decay has a log-log slope between −1.25
+  and −0.75 (it was −0.59) did not hold (one seed). **failed**.
+- **Negative result.** The prediction that training reaches the error floor of a slope limit to
+  within 0.02 at every limit: at limit 0 the error was 1.0 against a floor of 0.5, because that
+  network could only answer 0. **failed**.
+- **New measurement.** In a second design, written down before it ran, the steepest slope of a
+  small network rose 18 times, its median smallest move fell 22 times and it came 13 times
+  nearer to random dots, while its error on the true curve grew (one seed). **measured**.
+- **New proof in Lean.** A function with Lipschitz constant `L` has vertical error at most
+  `√(1 + L²)` times the distance to its graph; the proof checked by Lean
+  (`vertical_error_is_at_most_stretch_times_nearest_distance`) was written for this book.
+  **proved**.
+- **Known.** A Lipschitz bound limits how much a small change of the input can change the
+  output, which is the standard way to speak about adversarial examples (Szegedy and others,
+  2014; Goodfellow and others, 2015).
+
 ## Bibliography
 
 - [@goodfellow2015explaining]

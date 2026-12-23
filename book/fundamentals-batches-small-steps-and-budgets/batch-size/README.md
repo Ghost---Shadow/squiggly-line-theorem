@@ -586,6 +586,23 @@ and none of them has a slope limit, a nearest distance, a squeeze or the travel 
 shares methods with the book and is not evidence for the squiggly line conjecture. See
 [the audit](../../what-is-not-here/an-audit-of-the-connections/README.md).
 
+## Our contributions
+
+No new results: the identity behind the linear scaling rule is elementary, and the page adds
+Lean proofs and small measurements.
+
+- **New measurement.** On MNIST with a small ReLU network, scaling the learning rate with the
+  batch held up to 256 examples, missed narrowly at 512 and collapsed at 1024, from a base rate
+  of 0.05 at batch 32 (one seed). **measured**.
+- **New measurement.** For cosine and sine features, the correction term between two far-apart
+  batches fell to 0.006 times its size as the top frequency rose from 1 to 64 (100 draws, one
+  seed). **measured**.
+- **New proof in Lean.** The difference between two gradient steps on two batches and one step
+  on both, for a model linear in its weights; the proof checked by Lean
+  (`two_small_steps_against_one_big_step`) was written for this book. **proved**.
+- **Known.** The linear scaling rule and its breakdown at large batch (Goyal and others 2017).
+- **Known.** Gradient noise set by learning rate over batch size (Smith and others 2018).
+
 ## Bibliography
 
 - [@goyal2017accurate]

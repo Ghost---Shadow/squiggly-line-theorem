@@ -442,6 +442,8 @@ A checklist for a training run, the formulas behind it, and an index from each p
   [the index from each page to its rules](rules-of-thumb/inverted-index/README.md)
 - [Glossary](front-and-back-matter/glossary/README.md): every name the book uses, with the chapter
   that introduces it.
+- [Our contributions](front-and-back-matter/original-contributions/README.md): what the book adds
+  to what was known, collected from the last section of every page, grouped by kind.
 - [References](front-and-back-matter/references/README.md): the papers cited, from the one
   bibliography file that the book and the paper share.
 - [How to cite this book](front-and-back-matter/how-to-cite/README.md)

@@ -1040,3 +1040,16 @@ checks of the Adam network; the first reads the stored numbers.
 python scripts/machine_lock.py gpu run -- python -m jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=300 book/connection-to-the-shape-of-a-network/a-network-with-a-slope-budget/stagewise_training.ipynb
 python scripts/machine_lock.py gpu run -- python -m jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=300 book/connection-to-the-shape-of-a-network/a-network-with-a-slope-budget/slope_budget.ipynb
 ```
+
+## Our contributions
+
+The ideas are established ones; what belongs to this page is a Lean chain from the block to the certificate, and the predictions that failed.
+
+- **Negative result.** At certified radius 0.5, 1.0 and 1.58 on MNIST, a budget above 0 was predicted to beat the linear model (budget 0) by 1 point. None did: at 1.58 the best certified 0.253 against 0.318, one seed. **failed**.
+- **Negative result.** The character model with slope limits, trained by Adam, was predicted to end within 0.15 nats of its twin with no limits. It ended 0.32 nats behind, one seed. **failed**.
+- **Negative result.** The character model trained by one solve per block was predicted to reach a validation loss below 2.337 nats. The mean of three seeds was 2.615. **failed**.
+- **Negative result.** The largest measured change of a log-probability was predicted to be below 1 percent of its proved limit for every budget. It was 23 percent at budget 1. **failed**.
+- **Negative result.** A plain stack of fold convolutions was predicted to stay below 70 percent on a look-up task meant to need attention. It reached 99.2 percent, one seed. **failed**.
+- **New measurement.** A window attention block built from pieces that each spend no slope measured 9.7 times its allowed scale, so its certificates are not valid. One seed. **measured**.
+- **New proof in Lean.** The certified radius of a Lipschitz network and the descent of stagewise ridge regression; the proofs checked by Lean (`a_stack_with_a_slope_budget_keeps_its_answer_within_margin_over_slope`, `a_block_fitted_by_ridge_regression_never_raises_the_squared_error`) were written for this book. **proved**.
+- **Known.** Lipschitz networks, invertible residual networks, the certified radius of Lipschitz-margin training, spectral normalisation, and stagewise additive modelling with random features and ridge regression.

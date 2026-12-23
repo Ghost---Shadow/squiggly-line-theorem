@@ -261,4 +261,16 @@ jupyter nbconvert --to notebook --execute --inplace book/connection-to-ensembles
 (`guidance_is_not_an_average`). (3) `0.5^3 = 0.125`
 (`signal_share_after_many_noising_steps`).
 
+## Our contributions
+
+No new results on this page: the facts are known, and their proofs in Lean were written for this book.
+
+- **New proof in Lean.** A row-stochastic layer with all weights above a floor contracts the spread of
+  the node values, and classifier-free guidance with positive weight is not a convex combination; the
+  proofs checked by Lean (`message_passing_layer_shrinks_the_spread`, `guidance_is_not_an_average`)
+  were written for this book. **proved**.
+- **Known.** Oversmoothing in graph networks as a contraction of averaging, the variance-preserving
+  forward process of diffusion, classifier-free guidance, the policy-gradient baseline and the median as
+  the least absolute error guess; these are textbook facts.
+
 Previous: [Ensembles and the ideal denoiser](../ensembles-and-the-denoiser/README.md) · Next: [The waves of the primes](../../connection-to-famous-problems/the-waves-of-the-primes/README.md)

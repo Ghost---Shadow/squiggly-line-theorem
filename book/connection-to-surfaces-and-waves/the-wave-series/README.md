@@ -380,4 +380,12 @@ the 20-wave and 30-wave sums there. The statement for partial sums,
 growth below 1, and the notebook's largest partial-sum slope, 1.1691, is under
 its limit 1.25. The statement for the series needs both.
 
+## Our contributions
+
+The bounds are elementary facts about sums of sines; the Lean proofs were written for this book.
+
+- **New proof in Lean.** The Lipschitz constant of a geometric sum of waves: finite when the growth is below 1, and at least the geometric sum for waves in zero phase; the proofs checked by Lean (`geometric_series_has_finite_slope`, `no_slope_limit_below_the_geometric_sum_holds_for_zero_phases`) were written for this book. **proved**.
+- **Known.** The slope of a Fourier sum is at most the sum of amplitude times frequency.
+- **Known.** Series of the Weierstrass type (Weierstrass, 1872), nowhere differentiable for suitable parameters.
+
 Previous: [Same kernel, same predictions](../../connection-to-similarity-and-counting/same-kernel/README.md) · Next: [Smoothing: what blurring a curve buys and what it costs](../../connection-to-heat-and-smoothing/heat/README.md)

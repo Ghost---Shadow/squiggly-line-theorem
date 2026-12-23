@@ -1083,6 +1083,28 @@ left, the pruned model `0.9² = 0.81`. (3) At most `3 × 0.5 = 1.5`
   (**proved**); how much any remedy saves in a network is **measured** once.
 - At equal new-task loss, a smaller rate forgot the same (**measured**, one seed).
 
+## Our contributions
+
+The bounds are elementary facts of linear models and most remedies are known; the page adds proofs in Lean, measurements on small networks and one failed prediction.
+
+- **Negative result.** The prediction was that the change of the old outputs in a small network
+  would stay under 0.5 of the ceiling (size of the old features times distance moved). It reached
+  0.579 (one seed). **failed**.
+- **New measurement.** In the same network, three learning rates run to the same loss on the new
+  task moved the same distance (1.61 to 1.62) and changed the old outputs by the same amount
+  (23.62 to 23.63), with plain full-batch gradient descent and one seed. **measured**.
+- **New measurement.** The change of an old output per unit of correction on one new image matched
+  the similarity ratio computed from the network's slopes, with correlation 0.996 over 300 pairs
+  (one seed). **measured**.
+- **New proof in Lean.** Facts about forgetting and its remedies in a model linear in its weights;
+  the proofs checked by Lean (`forgetting_is_at_most_predict_size_times_travel`,
+  `steps_projected_off_the_old_features_forget_nothing`) were written for this book. **proved**.
+- **Known.** Catastrophic forgetting (McCloskey and Cohen; French) and its remedies: replay,
+  elastic weight consolidation (Kirkpatrick et al. 2017) and orthogonal gradient descent
+  (Farajtabar et al. 2020).
+- **Known.** Forgetting in linear models (Evron et al. 2022) and the lottery ticket hypothesis
+  (Frankle and Carbin 2019).
+
 ## Bibliography
 
 - [@frankle2019lottery]

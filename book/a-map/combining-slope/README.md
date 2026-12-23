@@ -192,4 +192,11 @@ proved here.
 2.72. Without skips the slope is at most `0.01 ^ 100`: the signal is
 gone.
 
+## Our contributions
+
+Nothing new: this page restates how Lipschitz constants combine.
+
+- **Known.** The Lipschitz constant of a composition is at most the product of the constants, an average is at most as steep as its steepest member, and a residual layer whose branch has constant L has slope between 1 − L and 1 + L.
+- **Known.** A mixture with an input-dependent gate can be steeper than its experts.
+
 Previous: [One factor, again and again](../one-factor/README.md) · Next: [Averages](../averages/README.md)

@@ -661,4 +661,13 @@ connection carries something round layers 3 to 7. The chapter [Three ways to com
 (4) `sin(60°) / 2`, about 0.43, at the first, and `sin(300°) / 2`, about
 −0.43, at the second. Equal strength and opposite sign, so they cancel.
 
+## Our contributions
+
+No new optics is claimed here: the page reads a stack of polarizers as layers, and adds a simulated plate of rubber discs.
+
+- **New measurement.** In simulation, a plate of squeezed discs read the MNIST digits at 0.869 with a direction per disc, 0.890 with a force per disc and 0.923 with both, against 0.879 for a printed polarizer plate (means of 3 seeds). The page says that these plates cannot be built as trained. **measured**.
+- **New proof in Lean.** A quarter turn made in many equal steps keeps at least 1 − π²/(8N) of the light, and under a lamp one plate cannot steer the light of one point. The proofs checked by Lean (`quarter_turn_arrives`, `one_plate_cannot_steer_a_glowing_point`) were written for this book. **proved**.
+- **Known.** Malus's law, the three polarizer experiment and the quantum Zeno effect.
+- **Known.** Diffractive optical networks trained by gradient descent (Lin and others 2018).
+
 Previous: [Gated layers: SwiGLU, products and squiggles](../../connection-to-gated-layers/gated-layers/README.md) · Next: [One factor, again and again](../../a-map/one-factor/README.md)

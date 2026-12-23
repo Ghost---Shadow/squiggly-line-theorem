@@ -428,6 +428,13 @@ seen. The labels decide how much it hurts.
 - **A wrong label** can be pointed at from either side of the peak, never from the wall,
   and never told from a hard sample by the training labels alone.
 
+## Our contributions
+
+Nothing new: this page is a course that draws together five other pages, which list their own failed predictions and measurements.
+
+- **Known.** Double descent (Belkin and others [@belkin2019reconciling], Nakkiran and others [@nakkiran2020double]).
+- **Known.** The bias and variance split of a fit that is linear in the labels, and the risk of minimum-norm least squares with Gaussian features (Belkin, Hsu and Xu, 2020).
+
 ## Bibliography
 
 - [@belkin2019reconciling]

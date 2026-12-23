@@ -369,6 +369,16 @@ apply (the control of the notebook is of this kind). The weights are
 wrong. If the two copies have the same value, the merge is right with the
 weight 0.9744, by `merging_tokens_with_the_same_value_keeps_the_output`.
 
+## Our contributions
+
+No new result: this chapter states what a softmax does with repeated copies of one token. What is added here is a proof written in Lean.
+
+- **New proof in Lean.** The `log k` identity for repeated tokens and the merging of tokens with one
+  value; the proofs checked by Lean (`repeated_token_gets_the_share_of_one_copy_with_log_added`,
+  `merging_tokens_with_the_same_value_keeps_the_output`) were written for this book. **proved**.
+- **Known.** A softmax identity used as proportional attention in Token Merging (Bolya and others 2023).
+  It is not the explanation of prompt repetition given by Leviathan, Kalman and Matias (2025).
+
 ## Bibliography
 
 - [@leviathan2025repetition]

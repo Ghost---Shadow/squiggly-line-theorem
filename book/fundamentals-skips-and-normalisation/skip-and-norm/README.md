@@ -919,6 +919,26 @@ output is zero.
 - **Theorem 8.** RMSNorm restores the size for any branch.
 - **Theorem 9.** Among bare plates, even turns lose least.
 
+## Our contributions
+
+Nothing here is a new theorem: the statements are elementary facts on residual layers and
+normalisation, with Lean proofs and small measurements made for this page.
+
+- **New measurement.** At initialisation, activations of a 32-layer ReLU network with skips and no
+  normalisation grew 9.9 million times from layer 1 to layer 32, against 15 times with skips and
+  normalisation (3 seeds). **measured**.
+- **New measurement.** At depth 64 the test mean squared error was 0.082 for a plain network and
+  0.018 with skips and normalisation, but the plain mean is large because one seed of three did
+  not learn; at depth 4 the plain network was best (3 seeds, one small task). **measured**.
+- **New proof in Lean.** Bounds on how much of a gap survives a stack of residual layers, and the
+  fact that equal turns keep the most length; the proofs checked by Lean
+  (`a_stack_of_different_residual_layers_keeps_the_kept_share_to_the_depth`,
+  `equal_turns_keep_the_most`) were written for this book. **proved**.
+- **Known.** Residual connections, RMS normalisation and batch normalisation (He and others 2016;
+  Ioffe and Szegedy 2015; Ba, Kiros and Hinton 2016).
+- **Known.** The bi-Lipschitz bounds of a residual layer with a contracting branch, and the LSTM
+  memory cell as a skip through time.
+
 ## Bibliography
 
 - [@he2016deep]

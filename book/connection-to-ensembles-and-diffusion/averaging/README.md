@@ -758,6 +758,29 @@ gives 4 (Theorem 9).
 - Two crossed fits of `a × b` blend to above the target (proved).
 - The exact denoiser is an average of the training examples, and at low noise a copy of one.
 
+## Our contributions
+
+The results are known; the page adds three failed predictions, a measurement and proofs in Lean.
+
+- **Negative result.** The average of 20 fitted networks was predicted to be at most 0.9 times as
+  steep as a member on average. It was 0.95 times as steep. **failed**.
+- **Negative result.** A moving average with decay 0.99 was predicted to have at most 0.8 times the
+  test error of the last weights. It had 0.84 times (medians of 10 seeds). **failed**.
+- **Negative result.** A control for the denoiser, weights not divided by their sum, was predicted
+  to leave the interval of the examples in more than half of 3 000 cases. It left it in one third.
+  **failed**.
+- **New measurement.** Averaging the weights of two trained networks raised the test error from
+  0.066 to 0.343 with independent starts, and left it at 0.063 against 0.069 when the two shared
+  their first 500 steps (medians of 10 pairs). **measured**.
+- **New proof in Lean.** The floor of an average of correlated samples and the error along the line
+  between two fits of `a × b`; the proofs checked by Lean
+  (`averaging_correlated_samples_stalls_at_the_shared_part`, `two_layer_hill_exactly`) were
+  written for this book. **proved**.
+- **Known.** The ambiguity decomposition (Krogh and Vedelsby 1995), weight averaging (Izmailov et
+  al. 2018), model soups (Wortsman et al. 2022) and the bias correction of a moving average.
+- **Known.** The posterior-mean denoiser and its copying of training examples at low noise, and
+  linear mode connectivity between networks that share a start (Frankle et al. 2020).
+
 ## Bibliography
 
 - [@ainsworth2023git]

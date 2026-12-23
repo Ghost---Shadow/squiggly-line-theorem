@@ -1230,6 +1230,16 @@ wavelength or more of what the model has fitted, and close to worthless where it
 - **The two distances.** A lower slope brings the nearest distance and the vertical distance
   together, and the vertical one is where the price is paid.
 
+## Our contributions
+
+The facts about Gaussian smoothing are known; here they are tied to the theorem for sines, proved in Lean, and one clause of a prediction failed.
+
+- **New link.** Gaussian smoothing turns a sine with a random phase into the same sine with a smaller amplitude, so the claims of [the theorem for sines](../../the-squiggly-line-theorem/the-sine/README.md) hold in a narrower band when the smoothing shrinks with the wavelength and some fail when it is fixed. **proved**.
+- **Negative result.** The prediction, written before the run, that the curve with the steepest slope after smoothing found by a linear programme would be the ramp cut off at the bound failed on that clause: the programme returned the ramp shifted by up to 0.586 of the bound. **failed**.
+- **New proof in Lean.** The slope and movement bounds of a heated curve, and the exact worst error of one heated wave within a tolerance; the proofs checked by Lean (`toasted_sandwich`, `heated_wave_reaches_its_worst_error`) were written for this book. **proved**.
+- **Known.** Gaussian smoothing (the Weierstrass transform, the solution of the heat equation) and how it trades slope for approximation error.
+- **Known.** Randomized smoothing (Cohen, Rosenfeld and Kolter, 2019) and training with input noise as a penalty on slope (Bishop, 1995).
+
 ## Bibliography
 
 - [@bishop1995training]

@@ -252,6 +252,14 @@ positive, about 0.000045 here. Yes: by `no_finite_score_is_best_for_label_yes` a
 score always has a smaller loss. (3) The score whose sigmoid is 0.8,
 which is `ln 4`, about 1.39. It is finite, by `soft_label_has_a_finite_best_score`.
 
+## Our contributions
+
+No new result: this page restates softmax classification with cross-entropy in the words of the book.
+
+- **New proof in Lean.** The gradient of cross-entropy with respect to the scores is prediction minus label; the proof checked by Lean (`cross_entropy_slope_is_prediction_minus_label`) was written for this book. **proved**.
+- **Known.** Softmax and cross-entropy, label smoothing, and the policy gradient of REINFORCE (Williams, 1992).
+- **Known.** On separable data the weights grow and turn towards the widest margin (Soudry and others, 2018), and deep classifiers tend to be overconfident (Guo and others, 2017).
+
 ## Bibliography
 
 - [@guo2017calibration]

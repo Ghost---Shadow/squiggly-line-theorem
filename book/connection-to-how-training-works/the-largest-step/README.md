@@ -243,6 +243,18 @@ with `jupyter nbconvert --to notebook --execute --inplace book/connection-to-how
 factor is `1 − 0.2 × 2 = 0.6`, which is `(8 − 2) / (8 + 2)`, by
 `weakest_direction_shrinks_by_exactly_that_factor`.
 
+## Our contributions
+
+No new result: this chapter states the largest stable step of gradient descent on a linear model. What is added here is a proof written in Lean.
+
+- **New proof in Lean.** The stability limit `2 / strength` of gradient descent on a quadratic cost and
+  the convergence rate set by the condition number; the proofs checked by Lean
+  (`stable_exactly_below_two_over_strength`, `condition_number_sets_the_speed`) were written for this
+  book. **proved**.
+- **Known.** The step size limit of gradient descent on a quadratic, the best fixed step
+  `2 / (weakest + strongest)`, the momentum edge of the heavy ball method, and the edge of stability seen
+  in networks (Cohen and others 2021).
+
 ## Bibliography
 
 - [@cohen2021edge]

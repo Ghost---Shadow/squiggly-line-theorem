@@ -948,6 +948,24 @@ ridge regression?
 - Choose kernels by leave-one-out, not by training error.
 - A wide network with the right scaling stays near its tangent kernel; a narrow or differently scaled one does not.
 
+## Our contributions
+
+No new results on this page: it restates kernel ridge regression in the words of the book, with proofs in Lean and some failed predictions.
+
+- **Negative result.** The prediction that the width and ridge penalty picked by leave-one-out have a
+  median test error at most 1.5 times the best on the grid **failed**: the median was 1.55, and one draw
+  in ten was 4 times the best or worse.
+- **Negative result.** Three predicted thresholds for controls **failed**: the hand example did not miss
+  the label at 0, one gap had a median of 0.0041 against a predicted 0.01, and the smallest difference
+  for a mismatched ridge penalty was `2.9e-4` against a predicted `1e-3`.
+- **New proof in Lean.** The equality of ridge regression solved over features and over examples, and
+  the squared distance to the nearest fit as a function of the kernel alone; the proofs checked by Lean
+  (`ridge_on_features_equals_ridge_on_the_kernel`, `travel_depends_on_the_kernel_only`) were written for
+  this book. **proved**.
+- **Known.** The kernel trick and kernel ridge regression (Hoerl and Kennard 1970; Rasmussen and
+  Williams 2006), the neural tangent kernel (Jacot and others 2018) and the lazy regime (Chizat and
+  others 2019).
+
 ## Bibliography
 
 - [@chizat2019lazy]

@@ -1512,6 +1512,17 @@ jupyter nbconvert --to notebook --execute --inplace book/why-networks-obey-it/a-
 - The row is green because the trained part is linear. Section 13 says what that leaves
   out.
 
+## Our contributions
+
+One model and two failed predictions on this page are new as far as a short search can tell; the parts of the model and the theorems about them are known.
+
+- **New model.** Fixed tent layers on a clock of whole numbers, each wave in two phases, with a skip to the only trained layer, and chosen so that every cell of its row in the table of variants can be proved. **proved**. Looked for: "fixed tent map features on integers modulo n with trained linear readout, every training property proved, toy model double descent grokking Lean" and "solvable model modular addition fixed triangle wave features linear readout frequency multiplier residual skip double descent weight decay analysis"; the searches found solvable models of modular arithmetic and accounts of grokking with learned features, and not this construction.
+- **Negative result.** The prediction that the mean nearest distance on the clock is least within a factor 3 of the squeeze √(n / 2). The best squeezes were 27, 25 and 4 239 against 7.1, 22.5 and 70.7: the distance stays level past that point. **failed**.
+- **Negative result.** The first model had waves in one phase, and the test error was predicted to peak between 38 and 42 features. It peaked at 37, because the model could not tell a place from its mirror place. **failed**.
+- **New proof in Lean.** With one weak spare feature for each training place, the shortest fit is ridge regression, and gradient descent from zero ends at the shortest weights when it converges to a fit. The proofs checked by Lean (`weights_that_fit_with_a_weak_spare_feature_for_each_training_point_are_as_long_as_the_ridge_loss_over_the_floor`, `gradient_descent_from_zero_ends_at_the_shortest_weights_that_fit`) were written for this book. **proved**.
+- **Known.** The behaviour of a trained last layer: ridge regression, benign overfitting and the double descent peak of the variance (Hoerl and Kennard 1970; Belkin and others 2019; Bartlett and others 2020).
+- **Known.** Tent stacks as the example of what depth buys, and cosine and sine pairs as Fourier features (Telgarsky 2016; Yarotsky 2017; Tancik and others 2020).
+
 ## Bibliography
 
 - [@telgarsky2016benefits]

@@ -90,4 +90,8 @@ The notebook counts the five labels in each chapter two ways, per line and with 
 jupyter nbconvert --to notebook --execute --inplace book/what-is-not-here/what-is-not-here/what_is_not_here.ipynb
 ```
 
+## Our contributions
+
+Nothing new: this page is a map of where the proofs of the book stop.
+
 Previous: [How to read a proof here](../../reading-the-proofs/reading-a-proof/README.md) · Next: [Glossary](../../front-and-back-matter/glossary/README.md)

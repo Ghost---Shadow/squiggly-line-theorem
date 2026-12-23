@@ -470,6 +470,29 @@ from `with_one_hidden_unit_every_path_to_the_mirror_image_loses_the_target`.
   hidden unit every path between them loses the target (**proved**).
 - In a small trained network, lining the units up left 8% to 13% of the hill and two runs from the same start had none (**measured**, one seed); the lined-up hill did not halve from width 32 to 512 (the prediction **failed**).
 
+## Our contributions
+
+One failed prediction on this page is an original finding of its own run; the exact cases
+are elementary forms of known facts.
+
+- **Negative result.** After lining up the hidden units, the hill at width 512 was predicted
+  to be at most half of the hill at width 32. It was 0.027 against 0.053, a ratio of 0.51
+  (one seed). **failed**.
+- **New measurement.** On MNIST with one hidden layer, lining up the units left 8 to 13 per
+  cent of the loss barrier, and two runs from the same start had none (widths 32, 128 and
+  512, one seed). **measured**.
+- **New proof in Lean.** The barrier between two fits of a two-layer linear model is an inner
+  product of the differences of the layers, and with one hidden unit every path to the mirror
+  fit loses the target; the proofs checked by Lean
+  (`the_hill_between_two_wide_fits_is_an_inner_product`,
+  `with_one_hidden_unit_every_path_to_the_mirror_image_loses_the_target`) were written for
+  this book. **proved**.
+- **Known.** Mode connectivity (Garipov and others 2018; Draxler and others 2018; Freeman and
+  Bruna 2017).
+- **Known.** Linear mode connectivity and permutation alignment (Frankle and others 2020;
+  Entezari and others 2022; Ainsworth and others 2023), and weight averaging (Izmailov and
+  others 2018; Wortsman and others 2022).
+
 ## Bibliography
 
 - [@garipov2018loss]

@@ -767,6 +767,19 @@ About a quarter of an hour on one graphics card. It needs `torchvision`.
 4 sum to 10, so 21 inputs at most, by
 `a_stack_of_window_layers_reads_a_window_of_the_sum_of_the_radii`.
 
+## Our contributions
+
+The theorems are known results applied to common layers; what is original here are the predictions that failed and the Lean proofs.
+
+- **Negative result.** With the loss on the network's output, a LoRA adapter was predicted to come within 1.5 times the Eckart-Young floor in weight error. At ranks 1, 2 and 4 it was 6.0, 3.7 and 1.7 times the floor, one network and one seed. **failed**.
+- **Negative result.** A small sorting transformer was predicted to lose at least 5 points of token accuracy from 8 heads to 64 heads (head size 1). It lost 0.3 points, one seed. **failed**.
+- **Negative result.** Each of four repairs of a depth 64 stack was predicted to reach half the error of the linear model. Only Adam did, one seed. **failed**.
+- **Negative result.** At least 90 percent of the gradient of the centre output of a convolution stack was predicted to lie within half the window. It was 89.5 percent, one seed. **failed**.
+- **New measurement.** Forty-eight pre-norm layers copied from one layer by `nn.TransformerEncoder` ended with a mean token size of 163, against 20 for layers initialised one by one, at initialisation and with one seed. **measured**.
+- **New proof in Lean.** A residual stack whose branches share a slope budget has slope at most `e ^ budget`, and a stack of window layers reads at most the sum of its radii; the proofs checked by Lean (`a_residual_stack_with_a_slope_budget_is_no_steeper_than_e_to_the_budget`, `a_stack_of_window_layers_reads_a_window_of_the_sum_of_the_radii`) were written for this book. **proved**.
+- **Known.** The slope of a composition of residual layers, the receptive field of a convolution stack and its effective receptive field (Luo and others, 2016).
+- **Known.** The rank limit of a narrow layer: the softmax bottleneck, the rank of a LoRA change, and the Eckart-Young theorem.
+
 ## Bibliography
 
 - [@goyal2017accurate]

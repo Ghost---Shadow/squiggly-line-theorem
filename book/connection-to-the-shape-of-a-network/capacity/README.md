@@ -855,6 +855,24 @@ most 10, since `3^10` is at most `2^16` and `3^11` is not, by
 - Small networks here memorised 2 to 2.5 random labels per parameter, so run
   the shuffled-label control.
 
+## Our contributions
+
+One failed prediction on this page is an original finding of its own run; the theorems and
+the effects measured are known.
+
+- **Negative result.** A classical Hopfield network of 500 units was predicted to have an
+  overlap of at most 0.60 at 0.20 patterns per unit. It was 0.621 (one seed). **failed**.
+- **New measurement.** One-hidden-layer ReLU networks of 177 to 1,409 parameters fitted
+  coin-flip labels on 20 inputs at 2.0 to 2.5 points per parameter (one seed). **measured**.
+- **New proof in Lean.** The counting bound for weights of finite precision and the rank
+  bound of a narrow last layer (the softmax bottleneck); the proofs checked by Lean
+  (`memorising_needs_one_bit_per_stored_bit`, `softmax_bottleneck`) were written for this
+  book. **proved**.
+- **Known.** Capacity of a linear classifier, about two random labels per weight (Cover 1965;
+  Gardner 1988), and memorisation of random labels (Zhang and others 2017).
+- **Known.** A softmax memory (modern Hopfield network) as attention over stored patterns,
+  which equals the ideal denoiser when the patterns have one length.
+
 ## Bibliography
 
 - [@zhang2017rethinking]

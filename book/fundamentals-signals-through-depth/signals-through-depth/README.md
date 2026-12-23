@@ -819,6 +819,16 @@ grow the signal for a while (Section 5, the control). (5) No: it saturates. Its 
 - Away from gain one, 100-layer networks did not train in this test, except tanh slightly above it. At gain
   one tanh trained with enough steps and ReLU did not finish (**measured**, one seed).
 
+## Our contributions
+
+No new result: vanishing and exploding signals, their cures and the mean field rates are known; the failed predictions belong to this book.
+
+- **Negative result.** Gain one was predicted to train 100 layers within 1 500 steps; ReLU reached 0.23 and tanh 0.68, and ReLU reached only 0.49 with 6 000 steps. Tanh at gain 1.1 reached 0.88 where 0.9 was asked (one seed). **failed**.
+- **Negative result.** The size of the tanh output at layer 100 was predicted to be the square root of the mean field fixed point, within 10 per cent; it failed at gains 1.3 and 1.5. **failed**.
+- **New measurement.** At width 64 and 50 ReLU layers with He's variance the mean of the log of the signal size was -0.992, against an argued -0.977 (400 draws). **measured**.
+- **New proof in Lean.** That a sweep of value updates has slope at most the discount, and that taking the maximum of two functions adds no slope; the proofs checked by Lean (`sweep_slope_is_at_most_the_discount`, `pooling_never_steepens`) were written for this book. **proved**.
+- **Known.** Vanishing and exploding gradients (Pascanu and others, 2013), the initialisations of Glorot and Bengio (2010) and He and others (2015), mean field signal propagation (Poole and others, 2016) and the contraction of the Bellman update.
+
 ## Bibliography
 
 - [@glorot2010understanding]

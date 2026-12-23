@@ -603,6 +603,27 @@ floor.
 - **Theorem 7.** More floor, more bias.
 - **Theorem 8.** More floor, less variance.
 
+## Our contributions
+
+No new results: the theorems are textbook ridge regression, and the page adds two failed
+predictions and Lean proofs.
+
+- **Negative result.** With 1 000 random features the label noise was predicted to move the
+  answer by more than the noise level on less than a fifth of test inputs. It did so on 36%.
+  **failed**.
+- **Negative result.** In a tanh network the squared bias was predicted not to fall, and the
+  variance not to rise, as weight decay grew. The squared bias fell from no decay to decay
+  1e-4, and the variance rose from 0.012 to 0.016 at the largest decay (one seed for the
+  initial weights, 64 noise draws). **failed**.
+- **New proof in Lean.** The best ridge penalty for one weight, and the fact that a small
+  enough penalty beats none; the proofs checked by Lean
+  (`the_expected_squared_error_of_a_readout_weight_is_least_at_the_decay_noise_squared_over_target_squared`,
+  `a_small_enough_floor_beats_no_floor`) were written for this book. **proved**.
+- **Known.** The bias and variance decomposition (Geman, Bienenstock and Doursat 1992) and the
+  best ridge parameter and its advantage over least squares (Hoerl and Kennard 1970).
+- **Known.** The variance peak where the number of features is near the number of training
+  points, which is double descent (Belkin and others 2019; Nakkiran and others 2019).
+
 ## Bibliography
 
 - [@belkin2019reconciling]

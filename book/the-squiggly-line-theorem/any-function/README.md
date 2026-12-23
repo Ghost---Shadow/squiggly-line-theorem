@@ -877,6 +877,32 @@ and has a price in everything after it.
   Put the target's frequencies at small multiples of the squeeze, count the inputs the
   model can still tell apart, and count the robustness you pay.
 
+## Our contributions
+
+No new theorem: the five theorems are known facts about rescaling the input, and what is added
+is their Lean proofs, some measurements and one failed prediction.
+
+- **Negative result.** The prediction that, with 16 weights, the squeeze with the largest test
+  error is the one whose number of distinct inputs is nearest to 16, in at least 14 of 20
+  draws: it was so in 10. **failed**.
+- **Negative result.** "A squeezed model starts nearer, so it learns faster" is false in
+  general: a squeeze can make two inputs with different labels collide, and then the loss has a
+  floor that no weights get under. **proved**.
+- **New measurement.** On gridded inputs the test error of a squeezed Fourier series peaked
+  within 2 of the number of inputs the squeezed model can tell apart, not of the number of
+  points, in 79 of 80 runs (four squeezes, 20 draws of the inputs). **measured**.
+- **New proof in Lean.** The effect of an input rescaling on the covering radius, the Lipschitz
+  constant, the one-point marginals and what a Fourier series can learn; the proofs checked by
+  Lean (`squiggly_line_theorem_general`,
+  `squeezed_fourier_series_never_learns_a_frequency_that_the_squeeze_does_not_divide`) were
+  written for this book. **proved**.
+- **Known.** Rescaling the input of a model is the same as rescaling its data, and it is the
+  scale of random Fourier features, the `ω₀` of a sine layer and the inverse length scale of a
+  kernel.
+- **Known.** Aliasing, the per-direction convergence rates of gradient descent on a linear model
+  (spectral bias), and growth of complexity with depth in tanh networks with large random
+  weights (Poole and others, 2016; Raghu and others, 2017).
+
 ## Bibliography
 
 - [@tancik2020fourier]

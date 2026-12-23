@@ -228,6 +228,17 @@ jupyter nbconvert --to notebook --execute --inplace book/connection-to-the-shape
 least `−1`, so it is `−1 / 4`. (3) Zero, by `line_between_two_fits_is_all_fits`: the line between
 two fits is all fits.
 
+## Our contributions
+
+Nothing new: this page is the short account of two known reports and their small exact
+cases, told in full on [Mode connectivity](../mode-connectivity/README.md) and
+[Neural collapse](../neural-collapse/README.md).
+
+- **Known.** Mode connectivity and the loss barrier between two fits, with permutation
+  symmetry (Garipov and others 2018; Draxler and others 2018; Entezari and others 2022).
+- **Known.** Neural collapse to a simplex equiangular tight frame (Papyan, Han and Donoho
+  2020), and the bound of minus one over the number of other classes on the largest overlap.
+
 ## Bibliography
 
 - [@garipov2018loss]

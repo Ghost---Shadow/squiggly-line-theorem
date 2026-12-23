@@ -549,6 +549,27 @@ the first is nearer. 5. Nothing, if the centre was the mean of the class means:
 - The table of cosines between class means is cheap, and showed which pair was
   confused (**measured**, one setting).
 
+## Our contributions
+
+The failed predictions of this page's small networks are original findings of its own
+runs; the theorems are known.
+
+- **Negative result.** A network with 284 weights was predicted to collapse to a simplex after
+  reaching zero training error, with all cosines within 0.1 of -1/3. The worst gaps were 0.56,
+  0.56 and 0.53 (3 seeds), and the predictions on the spread within a class and on the
+  alignment of the classifier weights also failed. **failed**.
+- **Negative result.** Without weight decay the spread within a class was predicted to be at
+  least 3 times larger. The ratios were 7.1, 2.9 and 0.18 (3 seeds). **failed**.
+- **Negative result.** The cosine of the two close classes was predicted to fall to -1/3 while
+  that pair kept most test errors. It ended at 0.21, 0.23 and 0.20, with 89 to 93 per cent of
+  the errors (3 seeds). **failed**.
+- **New proof in Lean.** Unit class arrows cannot all overlap by less than `-1/(K-1)`, and
+  with equal-length class means the nearest mean is the one with the larger overlap; the
+  proofs checked by Lean (`simplex_is_as_far_apart_as_arrows_get`,
+  `nearer_mean_is_the_one_with_the_larger_overlap`) were written for this book. **proved**.
+- **Known.** Neural collapse and the simplex equiangular tight frame (Papyan, Han and Donoho
+  2020), including its reading as a nearest class mean classifier.
+
 ## Bibliography
 
 - [@papyan2020prevalence]

@@ -236,4 +236,12 @@ These are checks of small cases by measurement, not proofs. Run it with
 least 1, so the slope limit is at least `1 / 0.05 = 20`
 (`sharp_count_costs_slope`).
 
+## Our contributions
+
+The facts here are textbook ones; the Lean statements were written for this book.
+
+- **New proof in Lean.** The intermediate value theorem and the Lipschitz bound read for counts; the proofs checked by Lean (`between_two_counts_there_is_a_half`, `sharp_count_costs_slope`) were written for this book. **proved**.
+- **Known.** The intermediate value theorem, the definition of a Lipschitz constant, and the fact that the optimal denoiser of a finite data set is a softmax weighted average of its points.
+- **Known.** That image models miscount is a long observed fact, and the page does not claim to have found it.
+
 Previous: [Neighbours](../neighbours/README.md) · Next: [Same kernel, same predictions](../same-kernel/README.md)

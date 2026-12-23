@@ -495,6 +495,15 @@ It runs on the CPU in about two minutes and writes [the results file](perceptron
 8. **Theorem 12.** A sure label keeps the cross-entropy above zero.
 9. **Theorems 13 and 14.** With no assumption about the labels, nothing beats a coin, and flat is best.
 
+## Our contributions
+
+No new result: the theorems are classical; one failed prediction and the training counts on XOR belong to this book.
+
+- **Negative result.** The first control predicted that over the labellings a flat boundary can make, some fixed guess would agree with more than half; the largest share was exactly 0.5. **failed**.
+- **New measurement.** Full-batch gradient descent solved XOR from 31 per cent of 500 starts with two hidden ReLU units, 97 per cent with eight and 99 per cent with sixteen (one seed, squared error, step 0.1, 3 000 steps). **measured**.
+- **New proof in Lean.** The mistake bound, the margin as a distance to the boundary, and that two ReLU units split XOR where one cannot; the proofs checked by Lean (`perceptron_mistake_bound`, `margin_is_a_distance_to_the_boundary`) and the others on this page were written for this book. **proved**.
+- **Known.** The perceptron mistake bound (Rosenblatt, 1958; Novikoff, 1962), XOR (Minsky and Papert, 1969), no free lunch (Wolpert, 1996) and margins of linear classifiers.
+
 ## Bibliography
 
 The sources named above as recollected (Rosenblatt, Novikoff, Minsky and Papert, Wolpert, Vapnik) are not yet in `references.bib`, so none is cited.

@@ -826,6 +826,16 @@ answer is the average.
 - **The two distances.** A squiggly line can come near both labels. The loss measures the
   vertical distance, and that has a floor.
 
+## Our contributions
+
+No new result: the theorems are known facts about squared loss and cross-entropy; several failed predictions and some numbers measured here belong to this book.
+
+- **Negative result.** Predictions written before the runs said that the network's score at a doubled input would stay within 0.05 of zero (it was +1.14 at step 2 000), that the weight norm of the wave fit would grow 5 to 20 times for each tenfold shrink of the gap (it grew 1.34 times from 0.1 to 0.01), and that the network with weight decay would already give up at a gap of 0.01 (it fitted both labels there, with a slope of 94). **failed**.
+- **Negative result.** Three more predictions were wrong: near copies would show no second peak at 10 features (the error there was 4.6 to 11.4 times the error at 8), the slope rule would flag only the five planted pairs (it also flagged about 61 others a draw), and ridge of strength 0.001 would come within a factor of two of merging (it was 13 and 148 times worse). **failed**.
+- **New measurement.** With each of 10 inputs given twice, the test error of least squares on waves peaks at 10 features, the number of different inputs, in 30 of 30 draws of the inputs. With 60 features and copies 0.003 apart, keeping the pairs gave a median error of 13.9 and merging them 0.446 (30 draws of the inputs, 200 of the noise). **measured**.
+- **New proof in Lean.** The split of squared loss into the loss against the mean label and the spread within inputs, and the lower bound for two labels a gap apart; the proofs checked by Lean (`loss_on_repeated_inputs_is_the_loss_against_the_mean_labels_plus_the_spread`, `two_labels_a_gap_apart_cost_at_least_half_the_square_of_what_the_slope_cannot_cover`) were written for this book. **proved**.
+- **Known.** The conditional mean minimises squared loss and what is left is the pure error of regression textbooks; cross-entropy is least at the empirical frequency of each label, and label smoothing is from Szegedy and others (2016).
+
 ## Bibliography
 
 - [@soudry2018implicit]

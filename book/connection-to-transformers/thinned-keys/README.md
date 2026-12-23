@@ -334,6 +334,22 @@ cost).
 - **Theorem 3.** Moving keys by `spacing` costs at most `(exp(2 × L × spacing) - 1)` of the range.
 - **Corollary 4.** Frequencies divided by `m` and spacing multiplied by `m`: the same bound.
 
+## Our contributions
+
+The facts about softmax are known; the page ties their price to a slope limit, and one prediction failed.
+
+- **New link.** The change of a softmax average when its scores move, read as the price of thinning the
+  keys: moving every key by at most `spacing` costs at most `(exp(2 × L × spacing) - 1)` of the range of
+  the values, where `L` is the slope limit of the score. **proved**.
+- **Negative result.** The prediction that the bound would stay within 30% when frequencies are slowed
+  and keys thinned together **failed**: it doubled, from 0.16 to 0.31, because the farthest move in a run
+  is not proportional to the run length.
+- **New proof in Lean.** The merging of keys with one score and the stability of a softmax average under
+  a change of scores; the proofs checked by Lean (`keys_at_one_position_merge_into_one`,
+  `moving_the_keys_moves_the_output_by_at_most`) were written for this book. **proved**.
+- **Known.** Proportional attention of Token Merging (Bolya and others 2023), softmax perturbation
+  bounds, and attention over a continuous domain (Martins and others 2020).
+
 ## Bibliography
 
 - [@martins2020sparse]

@@ -265,4 +265,12 @@ which is higher, as `mean_is_the_best_centre_of_a_cluster` says. (3) The dot pro
 `1 − 2 / 2 = 0` and `1 − 0.5 / 2 = 0.75`, so they differ by 0.75
 (`overlap_of_unit_vectors_equals_one_minus_half_squared_distance`).
 
+## Our contributions
+
+The results are textbook ones; the Lean proofs of them were written for this book.
+
+- **New proof in Lean.** Copying the nearest label is wrong by at most slope times distance, and for unit vectors a softmax over cosine similarity is a softmax over squared distance; the proofs checked by Lean (`nearest_neighbour_error_is_at_most_slope_times_distance`, `softmax_of_cosine_equals_softmax_of_distance_for_unit_vectors`) were written for this book. **proved**.
+- **Known.** The nearest neighbour rule (Cover and Hart, 1967) and its error bound for a Lipschitz truth.
+- **Known.** The k-means method, whose cost never rises, and contrastive scoring by similarity.
+
 Previous: [Hard choices and temperature](../hard-choices-and-temperature/README.md) · Next: [Counting](../counting/README.md)

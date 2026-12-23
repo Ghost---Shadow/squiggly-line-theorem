@@ -289,6 +289,19 @@ times `30 / 3 = 10`, ten times the term itself, so the bound allows the
 signal to be lost completely. The junk has to be much weaker than the
 signal for this result to protect it.
 
+## Our contributions
+
+The theorem is known; this chapter adds a proof of its two-direction case in Lean and one failed prediction.
+
+- **Negative result.** The first prediction was that junk features would cut the mean error against
+  the trend by a factor of 100. The fall was 23 for the whole error and 33 for the noise part
+  alone, in one model on a line. **failed**.
+- **New proof in Lean.** Benign overfitting of the minimum-norm fit, for a fixed kernel with one
+  signal direction and one noise direction; the proofs checked by Lean (`benign_overfitting`,
+  `noise_damage_at_a_new_input_is_at_most_its_cap`) were written for this book. **proved**.
+- **Known.** Benign overfitting, where the spare features act like a ridge penalty
+  (Bartlett, Long, Lugosi and Tsigler 2020), after the observation of Zhang et al. 2017.
+
 ## Bibliography
 
 - [@zhang2017rethinking]

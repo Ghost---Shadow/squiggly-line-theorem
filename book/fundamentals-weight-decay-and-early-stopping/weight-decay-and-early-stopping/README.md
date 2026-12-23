@@ -989,6 +989,24 @@ says. (3) By `weight_decay_is_spare_parameters`, `6 / (2 + 1) = 2` and
 - For networks all of this is **open**; one small network is measured in
   Section 20.
 
+## Our contributions
+
+No new results: the link between early stopping, ridge regression and spare features is known,
+and the page adds Lean proofs and one small measurement.
+
+- **New measurement.** On a small tanh network, early stopping and the matched weight decay, at
+  the step chosen on held-out data, had test errors 1% apart (0.0225 against 0.0226, one seed).
+  **measured**.
+- **New proof in Lean.** Early stopping against ridge regression, direction by direction:
+  stopping leaves no more error than the matched penalty, and at most a half less; the proofs
+  checked by Lean (`early_stopping_leaves_at_most_what_weight_decay_leaves`,
+  `early_stopping_and_its_matching_weight_decay_differ_by_at_most_a_half`) were written for
+  this book. **proved**.
+- **Known.** Early stopping acts like ridge regression with penalty 1 / (learning rate × steps)
+  (Yao and others 2007; Hoerl and Kennard 1970).
+- **Known.** Spare features that act as a ridge penalty, as in benign overfitting (Bartlett and
+  others 2020), and the discrepancy principle (Morozov).
+
 ## Bibliography
 
 - [@bartlett2020benign]

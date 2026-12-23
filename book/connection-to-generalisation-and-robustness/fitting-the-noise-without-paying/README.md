@@ -579,6 +579,24 @@ inputs, not more than 80% as predicted.
   second moments).
 - **Measured**, 200 draws, one seed: the damage of 50 fitted noise labels is `n / (D − n − 1)` to 3.0% from 100 to 3 200 Gaussian junk features and peaks near `D = n` (12.90 at 45, 12.75 at 55); a strong signal keeps 99% of itself; uneven junk does twice the damage; ReLU features of a one-dimensional input leave a median damage of 37 however many there are, and there a ridge penalty or early stopping beats the exact fit.
 
+## Our contributions
+
+The results are known; the page adds proofs in Lean, its own measurements and one failed threshold.
+
+- **Negative result.** A control of the cap on the damage was predicted to break the cap for more
+  than 80% of new inputs. It broke it for 32.8%. **failed**.
+- **New measurement.** Spare features that move together do not protect: with 3 200 random ReLU
+  features of a one-dimensional input the median damage of fitted noise was 36.9 times the noise
+  variance, against 0.016 for independent Gaussian junk (200 draws, one seed). **measured**.
+- **New proof in Lean.** Benign overfitting and the bound on the variance of the fit by the smallest
+  eigenvalue of the kernel; the proofs checked by Lean (`benign_overfitting`,
+  `the_damage_of_fitted_noise_is_at_most_overlap_times_noise_over_the_floor`) were written for
+  this book. **proved**.
+- **Known.** Benign overfitting of ridgeless regression and the tail features acting as a ridge
+  (Bartlett, Long, Lugosi and Tsigler 2020).
+- **Known.** The variance `n / (D − n − 1)` of the minimum-norm fit with Gaussian features and its
+  peak at `D = n`, the double descent curve (Belkin, Hsu and Xu 2020; Belkin et al. 2019).
+
 ## Bibliography
 
 - [@zhang2017rethinking]

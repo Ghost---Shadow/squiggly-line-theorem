@@ -285,6 +285,18 @@ nothing yet: the steps are too few. With 100 steps it is `1 − 0.12 =
 `data_count`, which gives `data_count = 10` and `param_count = 40`. The loss is `0.2 + 0.2 = 0.4`, and its square
 0.16 is `4 × 16 / 400` as `balanced_split_loss_squared` says.
 
+## Our contributions
+
+No new results: this page restates known rules for batch size, many small steps and the compute
+budget for simple models.
+
+- **New proof in Lean.** The gap between two gradient steps and one, and the balanced split of
+  a two-term loss; the proofs checked by Lean (`two_small_steps_against_one_big_step`,
+  `balanced_is_optimal`) were written for this book. **proved**.
+- **Known.** The linear scaling rule (Goyal and others 2017), the quantum Zeno effect (Misra
+  and Sudarshan 1977) and the split of compute between model and data (Hoffmann and others
+  2022).
+
 ## Bibliography
 
 - [@goyal2017accurate]

@@ -635,6 +635,23 @@ which says nothing: too few steps. With 100 steps it is `1 − 0.12 = 0.88`.
 - That real training methods pay a square law is **open**; the warm-up
   prediction **failed**.
 
+## Our contributions
+
+No new results: the facts about cutting a step into pieces are elementary, and the page adds
+one failed prediction and Lean proofs.
+
+- **Negative result.** A linear warm-up over 100 steps was predicted to let a small tanh
+  network train at a learning rate at least 1.5 times larger. The median ratio over 5 seeds was
+  1.000. **failed**.
+- **New proof in Lean.** The bounds for many small steps under a square-law cost, and equal
+  steps being cheapest; the proofs checked by Lean (`small_steps_keep`,
+  `equal_steps_are_the_cheapest_way_to_cut_a_distance_under_a_square_law_cost`) were written
+  for this book. **proved**.
+- **Known.** Light turned through many polarisers (Malus's law) and the quantum Zeno effect
+  (Misra and Sudarshan 1977).
+- **Known.** Bernoulli's inequality and the convexity of a square cost, and the second-order
+  error of one Euler step.
+
 ## Bibliography
 
 - [@ho2020denoising]

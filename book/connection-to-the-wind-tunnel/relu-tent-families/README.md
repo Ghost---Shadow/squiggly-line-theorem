@@ -110,3 +110,12 @@ run.
 | plain hinges | 0.105 | 0.579 | at most 0.1: failed |
 
 The data set drawn is kinder than the median to the last two families, so its numbers are not typical.
+
+## Our contributions
+
+Two failed predictions on this page are original; the effect of feature scaling is known.
+
+- **Negative result.** The prediction that tent waves of height 1/k reach a test error of at most 0.05 held on the data set drawn (0.030) and failed on the median of 300 data sets (0.079). **failed**.
+- **Negative result.** The prediction that plain ReLU hinges reach a test error of at most 0.1 failed: 0.105 on the data set drawn and 0.579 in the median of 300. **failed**.
+- **New measurement.** With 513 parameters and 20 noisy points, the median test error over 300 data sets is 0.310 for tent waves of height 1, 0.079 for height 1/k and 0.579 for hinges. **measured**.
+- **Known.** The minimum-norm fit through the data depends on how the features are scaled: damping the high frequencies gives a gentler curve.

@@ -433,6 +433,24 @@ one, so by `slow_clock_misses_a_phase_inside_the_trained_range` some position of
 longer context shows a phase never seen. After the stretch it turns 1/800 per step and
 shows none, by `stretched_clock_shows_only_phases_seen_in_training`.
 
+## Our contributions
+
+Nothing here is a new method: the page proves small exact facts about three known habits for long
+contexts, and reports one failed prediction.
+
+- **Negative result.** The prediction, written before the run, that a head reading the fixed prefix
+  of a sequence would give a different output after a shift in at least 99 per cent of 3200 pairs
+  **failed**: it did in 98.3 per cent.
+- **New proof in Lean.** With a penalty per step of distance, all tokens beyond a limit get a share
+  that falls geometrically in the limit; and a clock that has not turned once in the trained
+  length shows a new phase in a long enough context. The proofs checked by Lean
+  (`far_tokens_get_a_share_that_falls_geometrically`,
+  `slow_clock_misses_a_phase_inside_the_trained_range`) were written for this book. **proved**.
+- **Known.** Relative and rotary position scores, which read only the gap (Raffel and others 2019;
+  Su and others 2021), and the distance penalty of ALiBi (Press, Smith and Lewis 2021).
+- **Known.** Position interpolation and YaRN, which rescale positions to the trained range (Chen
+  and others 2023; Peng and others 2023).
+
 ## Bibliography
 
 - [@su2021roformer]

@@ -122,3 +122,13 @@ So the whole of training is a chain whose every link is itself a chain.
    probability `cⁿ`, and absorbed is never left.
 5. The closed form for the outer chain with orthogonal features, and the
    one-step fit at `η = 1/c`.
+
+## Our contributions
+
+Nothing new: this page reads the layers of a network and the steps of training as Markov chains,
+using standard facts.
+
+- **Known.** A two-state Markov chain with one absorbing state, and the fact that a deterministic
+  layer cannot separate inputs that an earlier layer has merged. **proved**.
+- **Known.** Gradient descent on a linear model with squared loss multiplies the error by (I - ηK) at
+  each step; with orthogonal features of one length, one step of size 1/c reaches a fit. **proved**.

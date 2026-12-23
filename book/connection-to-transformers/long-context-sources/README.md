@@ -126,6 +126,10 @@ results and not on a full reading of the source, as said in each row. The papers
 arXiv page" may have been published; the venue was left blank when the page opened did not give it,
 except where a second source (a proceedings page or a search result) is named in the row.
 
+## Our contributions
+
+Nothing new: this page checks the names of methods and papers against their sources and states no result of its own.
+
 ## Bibliography
 
 - [@vandenoord2016wavenet]

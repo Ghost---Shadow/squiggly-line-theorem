@@ -73,9 +73,10 @@ def get_rule_text(text: str) -> str:
 
     Left out: the `Previous: ... Next: ...` line (made by make_navigation.py), the number in front of the title (`# 6. Title`), the counts between `reuse:begin` and
     `reuse:end` (made by sync_reuse_claims.py), the `## Bibliography`
-    section, the citation keys `[@key]` (made from references.bib) and the targets of links and the file paths in code spans, which
+    section, the `## Our contributions` section, the citation keys `[@key]` (made from references.bib) and the targets of links and the file paths in code spans, which
     change when a page moves. A change to these cannot change a rule; the words of a link still count."""
     text = re.sub(r"^## Bibliography\n.*?(?=^## |^Previous:|^Next:|\Z)", "", text, flags=re.S | re.M)
+    text = re.sub(r"^## Our contributions\n.*?(?=^## |^Previous:|^Next:|\Z)", "", text, flags=re.S | re.M)   # says what is new, not what to do (made into a page by make_contributions_page.py)
     text = re.sub(r"^(Previous|Next):.*$", "", text, flags=re.M)
     text = re.sub(r"\A# \d+\. ", "# ", text)   # the number of a title is the place in the reading order, not the text
     text = re.sub(r"<!-- reuse:begin \w+ -->.*?<!-- reuse:end -->", "", text, flags=re.S)

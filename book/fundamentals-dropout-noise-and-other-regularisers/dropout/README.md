@@ -684,6 +684,21 @@ it was. (5) `6 / (1 + 2) = 2` (Theorem 3). (6) `0.7 × 10 = 7` (Theorems 3 and 8
 - **In practice.** Standardise, choose the rate from noise and data, and do not carry the
   identity to cross-entropy or to trained hidden layers.
 
+## Our contributions
+
+No new results: the identity between dropout and weight decay is known, and the page adds Lean
+proofs and measurements.
+
+- **New measurement.** The drop rate with the lowest test error was within 0.014 of the rate
+  that standard ridge regression predicts, in six settings of noise and sample size (400 data
+  sets each). **measured**.
+- **New proof in Lean.** Dropout on a linear model as weight decay, and its loss unchanged when
+  a feature is rescaled; the proofs checked by Lean
+  (`dropout_is_weight_decay_for_equal_features`,
+  `dropout_loss_does_not_see_a_rescaling_of_a_feature`) were written for this book. **proved**.
+- **Known.** Dropout as ridge regression with a penalty of its own for each feature (Srivastava
+  and others 2014, section 9; Wager, Wang and Liang 2013).
+
 ## Bibliography
 
 - [@wager2013dropout]

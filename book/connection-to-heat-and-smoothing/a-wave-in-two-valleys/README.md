@@ -519,6 +519,18 @@ lowest energy cannot rise.
 - On the smooth picture the local frequency was within 1.1% of `√(2 × (energy − V))` for all 697 pairs of zeros, the wave was least squiggly at the hump in all 44 waves above it, and the noisy ball's mean time in the shallow valley was 56.5 against 50.2 from the wave problem (**measured**, one seed). Four predictions **failed**.
 - It is not dangerous (Section 12).
 
+## Our contributions
+
+No new physics or new theorem is claimed here; what belongs to this page is the reading of the false vacuum picture and the predictions that failed when it was tested.
+
+- **New link.** The wave on the flat floor of a valley is a sine, so the squiggly line theorem for sines applies to it as it stands, and a deeper valley gives a squigglier wave. **proved**.
+- **Negative result.** The prediction, written before the run, that the wave is squiggliest at the hump, as a reading of the picture as double descent would have it. Of the 44 waves above the hump it was squiggliest there in none and least squiggly there in all 44. **failed**.
+- **Negative result.** The prediction that the logarithm of what gets through the smooth hump, against minus the summed decay rate, has a slope between 0.7 and 1.3. The slope was 0.55; the page traces this to where the amplitude was read. **failed**.
+- **New measurement.** The mean time for noisy descent to leave the shallow valley was 56.5, against 50.2 from the wave problem and 52.9 from Kramers' formula (4 000 walkers, one seed). **measured**.
+- **New proof in Lean.** Two textbook facts: under a flat hump the wave crosses zero at most once, and adding trial waves never raises the lowest energy (the Rayleigh-Ritz method). The proofs checked by Lean (`under_a_flat_hump_the_wave_crosses_zero_at_most_once`, `more_trial_waves_never_raise_the_lowest_energy`) were written for this book. **proved**.
+- **Known.** The one-dimensional Schrödinger equation, tunnelling and the false vacuum (Coleman 1977; Griffiths and Schroeter 2018).
+- **Known.** Noisy gradient descent as a Fokker-Planck equation in Schrödinger form, and the escape time of Kramers (Risken 1989; Kramers 1940).
+
 ## Bibliography
 
 - [@coleman1977fate]

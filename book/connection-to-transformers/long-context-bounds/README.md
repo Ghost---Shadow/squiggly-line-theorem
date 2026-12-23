@@ -265,6 +265,18 @@ and none of them has a slope limit, a nearest distance, a squeeze or the travel 
 shares methods with the book and is not evidence for the squiggly line conjecture. See
 [the audit](../../what-is-not-here/an-audit-of-the-connections/README.md).
 
+## Our contributions
+
+No new result: this page proves five known facts about attention, softmax and reach in a small model. What is added here is a proof written in Lean.
+
+- **New proof in Lean.** The `log k` identity for repeated tokens (the proportional attention of token
+  merging) and the reach of layers with doubling gaps; the proofs checked by Lean
+  (`repeated_token_gets_the_share_of_one_copy_with_log_added`,
+  `doubling_gaps_reach_exactly_a_power_of_two`) were written for this book. **proved**.
+- **Known.** Proportional attention (Bolya and others 2023), a linear penalty on distance in the scores,
+  relative position scores, global tokens (Longformer, BigBird) and dilated connections with doubling
+  gaps (WaveNet, van den Oord and others 2016).
+
 ## Bibliography
 
 - [@liu2024lost]

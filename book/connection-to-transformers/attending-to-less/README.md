@@ -496,6 +496,25 @@ below it. For the weights, the bumps are `exp(-1 / 4)` = 0.7788 and `exp(-9 /
 They are the same as in the example, because only the gap of the exponents,
 `(9 - 1) / 4` = 2, matters.
 
+## Our contributions
+
+Nothing here is a new method: the page counts the reach of known sparse attention patterns, and
+reports one failed prediction.
+
+- **Negative result.** The prediction, written before the run, that every position inside the reach
+  would change the output by more than 1e-12 in at least 99 per cent of weight draws **failed**:
+  the smallest fraction was 0.9167, for a global token with 2 layers.
+- **New proof in Lean.** Doubling gaps reach exactly a power of two positions, and dropping tokens
+  moves an average by at most the dropped share times the range of the values; the proofs checked
+  by Lean (`doubling_gaps_reach_exactly_a_power_of_two`,
+  `dropping_tokens_moves_the_average_by_at_most_the_dropped_share`) were written for this book.
+  **proved**.
+- **Known.** Sliding window, dilated, global token and top-k attention, with their receptive
+  fields (Beltagy and others 2020; van den Oord and others 2016; Zaheer and others 2020; Zhao and
+  others 2019).
+- **Known.** Random feature attention (Choromanski and others 2021), whose positive features are
+  not what the page proves about.
+
 ## Bibliography
 
 - [@beltagy2020longformer]

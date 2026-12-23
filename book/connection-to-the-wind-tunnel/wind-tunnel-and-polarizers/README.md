@@ -172,3 +172,12 @@ polarizers is still one linear map. Two partial ways around it:
   brightness back into an angle, which takes high power (**recollected**).
 
 Polarization is a two-dimensional state, so one beam is a layer of width 2.
+
+## Our contributions
+
+One claim shown false and one analogy made exact are what this page adds; the facts about ReLU networks and light are known.
+
+- **Negative result.** The first conjecture of the project, that squiggliness helps the loss at a random start, is false there. **failed**.
+- **New link.** A ReLU layer turned a little at each step keeps the share cos(step)^N of a point's length over N steps, the rule for light through a row of polarizers. **proved**.
+- **Known.** Malus's law and the three polariser experiment; ReLU as the projection onto the positive orthant.
+- **Known.** Piece counting for ReLU networks and the small number of pieces in practice (Hanin and Rolnick), and travel to the nearest fit for models linear in their parameters.

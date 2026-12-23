@@ -37,7 +37,7 @@ INDEX = NOTES / "README.md"
 BOOK_README = BOOK / "README.md"
 
 THEOREM_INDEX = "theorem-index.md"   # back matter, web only
-BACK_MATTER = ["front-and-back-matter/glossary/README.md", "front-and-back-matter/references/README.md", "front-and-back-matter/how-to-cite/README.md", "front-and-back-matter/license/README.md"]
+BACK_MATTER = ["front-and-back-matter/glossary/README.md", "front-and-back-matter/original-contributions/README.md", "front-and-back-matter/references/README.md", "front-and-back-matter/how-to-cite/README.md", "front-and-back-matter/license/README.md"]
 HOUSEKEEPING = re.compile(r"^(handoff-.*|release-notes-v.*|review-.*)\.md$")
 # The answer keys to the exercises are kept out of the public repository (.gitignore), so they are
 # on the author's disk and not in CI. They are never pages of the book.

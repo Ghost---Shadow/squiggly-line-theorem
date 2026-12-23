@@ -1011,4 +1011,4 @@ Xingyu Zhu, Zixuan Wang, Xiang Wang, Mo Zhou and Rong Ge (2023). *Understanding 
 
 Authors, title and year checked against the publisher or arXiv on 2026-12-22. What this repository says about it is **recollected**, not yet read in the paper.
 
-Previous: [Glossary](../glossary/README.md) · Next: [How to cite this book](../how-to-cite/README.md)
+Previous: [Our contributions](../original-contributions/README.md) · Next: [How to cite this book](../how-to-cite/README.md)

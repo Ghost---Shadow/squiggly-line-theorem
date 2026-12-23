@@ -220,4 +220,12 @@ jupyter nbconvert --to notebook --execute --inplace book/connection-to-double-de
 grows by half each step and flips sign. (2) `3 / √0.0001`, which is 300.
 (3) No.
 
+## Our contributions
+
+No new result is claimed here: this page restates gradient descent on a linear model in terms of its kernel.
+
+- **New proof in Lean.** One gradient step changes the residual by the learning rate times the kernel times the residual. The proof checked by Lean (`gradient_step_changes_residual_by_the_kernel`) was written for this book. **proved**.
+- **Known.** Kernel gradient descent: each eigendirection of the kernel has its own rate, as in the neural tangent kernel account (Jacot and others 2018).
+- **Known.** Double descent of the minimum norm fit, with its peak where the model can only just fit the data (Belkin and others 2019).
+
 Previous: [Travel](../travel/README.md) · Next: [How to read a proof here](../../reading-the-proofs/reading-a-proof/README.md)

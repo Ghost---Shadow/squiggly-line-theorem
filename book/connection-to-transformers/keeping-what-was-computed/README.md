@@ -340,6 +340,16 @@ the positions 0, 1, 2 and 3, by `a_stack_of_causal_layers_is_causal`. The
 statement says nothing about position 4: the inputs may differ there, and the
 outputs may or may not.
 
+## Our contributions
+
+No new result: this chapter states the key-value cache and the merging of equal tokens for a small model. What is added here is a proof written in Lean.
+
+- **New proof in Lean.** Causality of a stack of causal attention layers and the merging of stored tokens
+  with one value; the proofs checked by Lean (`stored_outputs_stay_right_when_tokens_are_added`,
+  `merging_tokens_with_the_same_value_keeps_the_output`) were written for this book. **proved**.
+- **Known.** The key-value cache, standard practice in the software that runs these models, and the
+  `log` of the count added to a merged token in Token Merging (Bolya and others 2023).
+
 ## Bibliography
 
 - [@bolya2023tome]

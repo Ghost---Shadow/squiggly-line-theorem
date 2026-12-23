@@ -113,6 +113,14 @@
 
 13. **Shamir, A., Melamed, O., and BenShmuel, O.** "The dimpled manifold model of adversarial examples in machine learning." *arXiv preprint arXiv:2106.10151*, 2021.
 
+## Our contributions
+
+Nothing new: this page is a survey of related work.
+
+- **Known.** The papers it lists, among them the lottery ticket hypothesis (Frankle and Carbin 2019),
+  the neural tangent kernel (Jacot et al. 2018) and the preservation of curve length (Hanin, Jeong
+  and Rolnick 2022).
+
 ## Bibliography
 
 - [@nakkiran2019deep]

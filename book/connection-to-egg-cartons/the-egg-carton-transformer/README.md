@@ -676,6 +676,17 @@ smooth in the query's position but exist only at the keys.
 - **Theorem 8.** A head that reads the gap, softmax included, keeps each wave and only scales it.
 - **Propositions 4 to 6.** Squeezed, the score is steeper and (with a dominant channel, or rotary) closer, and at the start no better.
 
+## Our contributions
+
+Two failed predictions on this page are original; the theorems and the parts of the head are known.
+
+- **Negative result.** The prediction that the nearest distance falls with the squeeze failed on whole-number positions: 2.44, 2.52, 4.21, 6.54, 6.39 and 3.49 at squeezes 1 to 32. **failed**.
+- **Negative result.** The prediction that a trained head travels less from a more squeezed start failed: the travel was 6.3, 5.6 and 9.5 at squeezes 1, 2 and 4 (means of 5 seeds), and at squeeze 8 no seed learned the task in 2000 steps. **failed**.
+- **New measurement.** Keeping a 16 by 16 block of the lowest frequencies of two 256 by 256 matrices gives a relative product error of 1.5e-15 (median) for smooth pairs, 0.967 for two look-back matrices and 1.000 for two random ones. **measured**.
+- **New proof in Lean.** Orthogonality of sines and the convolution theorem, applied to an attention head; the proofs checked by Lean (`sinusoidal_score_is_an_egg_carton`, `head_that_reads_the_gap_keeps_each_wave`) were written for this book. **proved**.
+- **Known.** Position features stored as a frequency, an amplitude and a phase (Wang and others, [@wang2020encoding]), sinusoidal positions [@vaswani2017attention] and rotary positions [@su2021roformer].
+- **Known.** A score that reads only the gap is a Toeplitz matrix and can be multiplied with the fast Fourier transform (Luo and others [@luo2021stable], Qin and others [@qin2023toeplitz]). The page reports that a short search found no paper doing all three parts of its product on the waves together; this is not claimed as new here.
+
 ## Bibliography
 
 - [@vaswani2017attention]

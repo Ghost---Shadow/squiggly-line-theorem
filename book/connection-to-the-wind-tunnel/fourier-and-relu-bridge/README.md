@@ -139,3 +139,11 @@ frequency.
   as learners exactly when their kernels agree, and for raw hinges against
   Fourier features the kernels are very different.
 - That a full ReLU network, with every layer trained, is a linear model.
+
+## Our contributions
+
+Nothing new: this page restates kernel facts about linear models and a classical map identity for two feature families.
+
+- **Known.** A model trained in its last layer is determined by its kernel: gradient descent and the travel to a fit see nothing else. This is the kernel view of linear regression and of lazy training.
+- **Known.** One tent fold doubles a frequency through the squared sine (the conjugacy of the tent and logistic maps).
+- **Known.** ReLU hinge features are badly conditioned and learn sharp targets slowly (spectral bias). The page's figures are a ratio of largest to smallest stretch of 1.7 for Fourier features and about 300,000,000 for 513 random hinges on 20 points.

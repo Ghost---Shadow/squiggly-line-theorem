@@ -1017,6 +1017,27 @@ page except those of the follow-up, which [`lottery_ticket_followup.ipynb`](lott
   weight changes under a rescaling that changes no output (**proved**).
 - One run on MNIST, **measured**: a ticket matched the dense network down to 3.5% of the hidden weights, the same mask from new random weights was 0.8 points worse there and a random mask 2.7 points worse; with fixed random features the start made no difference and pruning cost accuracy from the start; a rescaling that changes no output made cutting by size cost 24 points more. A prediction that the cost order beats the size order at 50% deleted **failed**.
 
+## Our contributions
+
+The theory of the linear model is known; the page adds one failed prediction, a measurement on MNIST and proofs in Lean.
+
+- **Negative result.** The prediction was that deleting by lowest `strength × weight²` (with the
+  Fisher diagonal as the strength) leaves a lower loss than deleting by size when 50% of the
+  weights are cut at once. The size order was lower, 0.0184 against 0.0195 (one seed). **failed**.
+- **New measurement.** A rescaling of the units that changes no output took the accuracy left after
+  cutting the 80% smallest weights of a trained MNIST network from 95.52% to 71.02% (one seed).
+  **measured**.
+- **New proof in Lean.** When a ticket is free and what deleting weights costs in a model linear in
+  its weights; the proofs checked by Lean
+  (`a_ticket_is_free_exactly_when_each_deleted_weight_is_zero_or_has_no_strength`,
+  `deleting_weights_costs_half_the_strength_times_the_weight_squared`) were written for this book.
+  **proved**.
+- **Known.** The saliency of a weight, Optimal Brain Damage (LeCun et al. 1989), and Optimal Brain
+  Surgeon with retraining (Hassibi and Stork 1992).
+- **Known.** The lottery ticket hypothesis and rewinding (Frankle and Carbin 2019); pruning by
+  size (Han et al. 2015); rescaling that leaves a ReLU network's function unchanged
+  (Neyshabur et al. 2015).
+
 ## Bibliography
 
 - [@frankle2019lottery]

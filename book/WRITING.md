@@ -221,6 +221,25 @@ These rules matter more than anything above.
   source the chapter cites in its text and no others. Not every chapter has
   one yet; `python book/tools/check_book.py --strict` lists those that do
   not, as warnings.
+- **Our contributions.** Every page ends with a section `## Our contributions`
+  (the author's name for it, 23 Dec 2026; the rule against "we" holds inside it),
+  before its Bibliography and its navigation line. It says in one sentence
+  whether anything on the page is new, and then lists items, each starting
+  with its kind in bold: `New result`, `New model`, `Negative result`,
+  `New link`, `New measurement`, `New proof in Lean`, `Known`. A
+  `New result` or a `New model` says what was looked for (`Looked for:` the
+  search words and what came back), and every item carries the status the
+  page gives the claim. Most of the book restates known results, so the
+  usual section starts "Nothing new" and names what the page restates under
+  `Known`. Calling a known result new is the worst mistake this section can
+  make: when in doubt, the item is `Known`. Write "as far as a short search
+  can tell", never "for the first time".
+  A section that starts "Nothing new" has only `Known` items; with a Lean
+  proof or a measurement to list, start "No new result". A source named in a
+  `Known` item that the page does not cite is recollected.
+  `python scripts/make_contributions_page.py --write` collects the sections
+  into the page [Our contributions](front-and-back-matter/original-contributions/README.md),
+  and CI runs `--check`.
 - If the note and the Lean file disagree, follow the Lean file and say
   so in your report.
 

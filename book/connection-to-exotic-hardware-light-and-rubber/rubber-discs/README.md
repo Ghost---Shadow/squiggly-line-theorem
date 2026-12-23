@@ -42,3 +42,9 @@ What the video does not settle, and the plan must:
 
 The plan is in [the proposal of 1 Dec 2026](../../proposals/proposal-20261201.md),
 section "Priority: rubber discs".
+
+## Our contributions
+
+Nothing new: this page is a summary of a video and of textbook optics.
+
+- **Known.** Photoelasticity: stressed rubber or plastic between two polarizers shows fringes, and packed discs carry load along force chains (Steve Mould's video, which the page cites).

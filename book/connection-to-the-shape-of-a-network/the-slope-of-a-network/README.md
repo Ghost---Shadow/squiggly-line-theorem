@@ -231,6 +231,18 @@ which is 4. (2) By `flipping_a_classifier_needs_a_move_of_score_over_slope`, `2 
 weights: `0.01 × (100 × 0.02) = 0.01 × 2 = 0.02`. By `no_nudge_moves_the_score_by_more`
 no nudge of that size does more.
 
+## Our contributions
+
+Nothing new: this page is the short account of known bounds on the slope of a network, told
+in full on the page [How steep a network can be, and what that slope costs](../network-slope/README.md).
+
+- **Known.** The Lipschitz constant of a composition is at most the product of the Lipschitz
+  constants of its layers, so a ReLU network is bounded by the product of its spectral norms
+  (Szegedy and others 2013; Bartlett, Foster and Telgarsky 2017).
+- **Known.** The margin certificate (a classifier cannot be flipped by a move shorter than its
+  score over its Lipschitz constant) and the worst sign nudge of a linear model (Goodfellow,
+  Shlens and Szegedy 2015).
+
 ## Bibliography
 
 - [@bartlett2017spectrally]

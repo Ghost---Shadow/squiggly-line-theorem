@@ -215,6 +215,21 @@ failed). **n/a** means the question cannot be asked of this model; the cell then
 enters as a separate egg carton term in the score. It is a relative of position biases
 (**recollected**), not a frequency-domain model.
 
+## Our contributions
+
+No new result in the idea; the page adds a small comparison in which its model was the weaker one. What is added here is failed predictions and measured numbers.
+
+- **Negative result.** The prediction of no clear win and no clear loss against regular transformers
+  **failed**: the position-score model needed 7 times as many steps as the best regular one on task A and
+  16 times as many on task B (three seeds).
+- **Negative result.** The prediction that training would turn the bumps of the position score into the
+  ridge along the diagonal that task B needs **failed**: no head on any seed showed one (three seeds).
+- **New measurement.** Trained at length 48 and tested at length 96 on task B, accuracy was 0.997 with
+  rotary positions, 0.56 with sinusoidal, 0.50 with the position score and 0.49 with learned positions
+  (three seeds, two layers, one recipe). **measured**.
+- **Known.** A position term added to the attention score, as in relative position biases (Shaw and
+  others 2018), here a sum of waves in the two positions.
+
 ## Bibliography
 
 - [@shaw2018relative]

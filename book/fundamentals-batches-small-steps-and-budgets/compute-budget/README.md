@@ -716,6 +716,25 @@ Each term is 0.3 and the loss is 0.6; `4 × 3 × 12 / 400 = 0.36 = 0.6²`
 - The floor under all of it is the entropy of the data (**proved**, for
   finitely many outcomes).
 
+## Our contributions
+
+No new results: the best split of a two-term loss is elementary, and the page adds Lean proofs
+and a sweep where the predictions failed.
+
+- **Negative result.** The two-term loss, fitted on small budgets for ridge regression on
+  random ReLU features, was predicted to give the best split of larger budgets. The best
+  parameter count was off by 2.5 to 4 times on 4 of 4 held-out budgets, and the predicted split
+  lost 26% to 54% (5 seeds). **failed**.
+- **Negative result.** In the same sweep the best parameter count was predicted to grow with
+  the budget with slope within 0.15 of 0.205. The slope was 0.560. **failed**.
+- **New proof in Lean.** The best split of a fixed budget between model size and data for
+  unequal powers; the proof checked by Lean
+  (`with_unequal_powers_the_two_terms_of_the_best_split_are_in_the_ratio_of_the_powers`) was
+  written for this book. **proved**.
+- **Known.** The compute-optimal split of parameters and data (Hoffmann and others 2022), here
+  by the weighted inequality of arithmetic and geometric means.
+- **Known.** Gibbs' inequality: no model or code beats the entropy of the data.
+
 ## Bibliography
 
 - [@hoffmann2022chinchilla]

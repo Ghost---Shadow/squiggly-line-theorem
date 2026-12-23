@@ -726,6 +726,21 @@ it at its random start (Theorem 12). (4) Nothing (Theorem 1). (5) The row it sta
 - **Theorem 13.** One frequency repeats after its period.
 - **For the builder.** Put position in the score, and test it with a shift.
 
+## Our contributions
+
+No new results on this page: the properties of the position schemes are known, and it adds proofs in Lean and a toy measurement.
+
+- **New measurement.** On a task of copying the token 3 places back, trained at length 32 and tested on
+  positions 32 to 63, accuracy was 1.00 for rotary and relative bias, 0.39 for the sinusoidal signal and
+  0.13 for the learned table (one head, one seed). **measured**.
+- **New proof in Lean.** A rotary score with any number of frequencies depends only on the gap between
+  positions, and plain gradient descent never moves a table row that the loss does not read; the proofs
+  checked by Lean (`rotary_score_with_many_frequencies_depends_on_position_gap`,
+  `rows_never_read_stay_where_they_started`) were written for this book. **proved**.
+- **Known.** Sinusoidal and learned position embeddings (Vaswani and others 2017), relative position
+  biases (Shaw and others 2018; Raffel and others 2019) and rotary position embeddings (Su and others
+  2021).
+
 ## Bibliography
 
 - [@vaswani2017attention]

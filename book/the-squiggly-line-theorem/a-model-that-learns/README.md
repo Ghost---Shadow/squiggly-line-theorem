@@ -238,4 +238,25 @@ that failed: the 95th percentile was above `3 × π / n`.
 input, and the terms are independent with mean zero, so the mean square of the sum is `n/2`. With variance `1/n` the
 `n` cancels.
 
+## Our contributions
+
+No new theorem: the page checks the four claims on a trainable sum of sines, with one failed
+prediction and some measurements.
+
+- **Negative result.** The prediction, written before the run, that the 95th percentile of the
+  shift needed to hit a label stays below `3 × π / n` for sums of `n` sines: it lay between
+  `3.4 × π / n` and `4.3 × π / n` for 8 to 128 terms. **failed**.
+- **New measurement.** The mean nearest distance of random sine models to the data falls with
+  the number of terms with a log-log slope of −0.77, from 0.51 at one term to 0.025 at 128
+  (60 random models of each size). **measured**.
+- **New measurement.** The median number of gradient descent steps to a loss of 0.05 was 186
+  with one term and 19 with 64, and did not fall steadily in between (five runs of each size,
+  one learning rate). **measured**.
+- **New proof in Lean.** The Lipschitz bound of a sum of sines and the distance bound that
+  follows; the proof checked by Lean
+  (`nearest_distance_of_a_sine_model_is_at_least_the_slope_bound`) was written for this book.
+  **proved**.
+- **Known.** A trainable truncated Fourier series, which is a network with one hidden layer of
+  sine units. Output weights of variance one over the width keep the size of the output level.
+
 Previous: [The theorem for sines](../the-sine/README.md) · Next: [Two distances](../two-distances/README.md)

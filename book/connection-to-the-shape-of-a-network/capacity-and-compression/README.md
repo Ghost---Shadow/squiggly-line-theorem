@@ -270,6 +270,18 @@ by `memorising_needs_one_bit_per_stored_bit`. (3) At least 3 and at most 12, by
 `bottleneck`. The count could be anywhere in that range, and it can only
 fall as the layers go on.
 
+## Our contributions
+
+Nothing new: this page restates counting arguments for memorisation and compression, which
+the pages [Storage capacity](../capacity/README.md) and
+[The information bottleneck, by counting](../information-bottleneck/README.md) treat in full.
+
+- **Known.** A linear model needs one weight for each freely chosen real label, and weights
+  of a fixed number of bits can realise at most that many yes-or-no answers freely (linear
+  algebra and counting; Zhang and others 2017 for networks that fit random labels).
+- **Known.** A deterministic layer can merge inputs and never separate them, the counting
+  form of the data processing view of the information bottleneck (Tishby and Zaslavsky 2015).
+
 ## Bibliography
 
 - [@zhang2017rethinking]

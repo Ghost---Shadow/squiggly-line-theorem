@@ -134,4 +134,11 @@ Part I: `jupyter nbconvert --to notebook --execute --inplace book/utils/ch*.ipyn
 below. (2) No. Straight up or down is one way to reach the curve, so the
 nearest way is no longer. The chapter [Slope](../slope/README.md) proves it. (3) The vertical error.
 
+## Our contributions
+
+Nothing new: this page draws the two distances and states the conjecture that other pages test.
+
+- **Known.** The vertical residual of ordinary least squares against the orthogonal distance of
+  total least squares.
+
 Previous: [A model that learns](../a-model-that-learns/README.md) · Next: [Slope](../slope/README.md)

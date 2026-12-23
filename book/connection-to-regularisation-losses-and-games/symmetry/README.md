@@ -265,6 +265,14 @@ squared length grows by `0.2² × 10²`, which is 4. It was
 so the imbalance `8` is multiplied by `1 − 0.5² × 1² = 0.75`, giving 6,
 by `balance_after_step`.
 
+## Our contributions
+
+The results are known ones; the Lean proofs of them were written for this book.
+
+- **New proof in Lean.** Rescaling a linear model keeps its outputs, makes the loss flatter and the fit farther, and gradient descent keeps the balance of two layers up to a known factor; the proofs checked by Lean (`flatter_is_farther`, `balance_after_step`) were written for this book. **proved**.
+- **Known.** The reparametrisation objection to flat minima (Dinh, Pascanu, Bengio and Bengio, 2017).
+- **Known.** Scale invariance behind a normalisation, the growth of the weights, and the balance law of deep linear networks (van Laarhoven, 2017; Saxe, McClelland and Ganguli, 2014; Arora, Cohen and Hazan, 2018).
+
 ## Bibliography
 
 - [@keskar2017large]

@@ -259,6 +259,10 @@ from memory and have not been checked.
 | Classifier-free guidance (Ho and Salimans 2022) | Guidance is the one step of a diffusion sampler that is not an average: its weights are `1 + w` and `−w`. It moves `1 + w` times as far as the plain step, and can leave the region the examples span. | [`Mixing.lean`](../../connection-to-ensembles-and-diffusion/mixing/Mixing.lean) |
 | Squared error fits the mean, absolute error the median | The loss chooses which average the line goes through. | [`Averaging.lean`](../../connection-to-transformers/test-time-compute/Averaging.lean) for the mean, [`OnAverage.lean`](../../connection-to-ensembles-and-diffusion/mixing/OnAverage.lean) for the median |
 
+## Our contributions
+
+Nothing new: this page is an index of results proved on other pages, by topic and by paper.
+
 ## Bibliography
 
 - [@bartlett2017spectrally]

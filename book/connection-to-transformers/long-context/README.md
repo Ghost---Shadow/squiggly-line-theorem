@@ -176,3 +176,14 @@ right.
 and none of them has a slope limit, a nearest distance, a squeeze or the travel in it. The page
 shares methods with the book and is not evidence for the squiggly line conjecture. See
 [the audit](../../what-is-not-here/an-audit-of-the-connections/README.md).
+
+## Our contributions
+
+No new result: this page proves two standard facts, one about averages and one about causal masks. What is added here is a proof written in Lean.
+
+- **New proof in Lean.** The error of a renormalised top-k average and the correctness of the key-value
+  cache under a causal mask; the proofs checked by Lean
+  (`dropping_tokens_moves_the_average_by_at_most_the_dropped_share`,
+  `stored_outputs_stay_right_when_tokens_are_added`) were written for this book. **proved**.
+- **Known.** Sparse attention by top-k selection, retrieval, and the key-value cache of autoregressive
+  decoding, for which no first paper is named.

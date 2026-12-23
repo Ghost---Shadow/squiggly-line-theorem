@@ -846,3 +846,20 @@ cd book && lake build «connection-to-generalisation-and-robustness».«stubborn
 jupyter nbconvert --to notebook --execute --inplace book/connection-to-generalisation-and-robustness/stubborn-and-steadfast/steadfast_points.ipynb
 jupyter nbconvert --to notebook --execute --inplace book/connection-to-generalisation-and-robustness/stubborn-and-steadfast/steadfast_points_egg_carton.ipynb
 ```
+
+## Our contributions
+
+The orders are the eigenvalues and the diagonal of a kernel, which are known; the page adds a measurement about random features and proofs in Lean.
+
+- **New measurement.** With random waves, the share of seeds in which the 3 most steadfast of 12
+  points are the same set at 2 000 and 4 000 features was 0.158, against 0.153 from a Gaussian
+  model with no free number (400 seeds). **measured**.
+- **New proof in Lean.** Facts about the eigenvalues and the diagonal of the kernel of a model
+  linear in its weights; the proofs checked by Lean
+  (`more_stubborn_pattern_is_moved_less_by_every_weight_change_budget`,
+  `set_of_most_steadfast_points_settles_when_the_limits_separate_it`) were written for this book.
+  **proved**.
+- **Known.** The spectrum of the kernel (Gram) matrix and its diagonal `K[i, i]`, which bound how
+  far a weight change of length 1 can move a pattern or the output at a point.
+- **Known.** The eigenvalues and eigenvectors of a Kronecker product, which give both orders for
+  product features.

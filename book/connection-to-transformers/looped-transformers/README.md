@@ -879,6 +879,27 @@ jupyter nbconvert --to notebook --execute --inplace book/connection-to-transform
 jupyter nbconvert --to notebook --execute --inplace book/connection-to-transformers/looped-transformers/looped_retained_outputs.ipynb
 ```
 
+## Our contributions
+
+The theorems are known results about tied weights, tents and contractions; the page adds some measurements and two failed predictions.
+
+- **New measurement.** With every loop's output of the tent kept and a linear readout trained on 20
+  noisy points, the median test error over 300 draws peaks at "loops + 2 = training points" (0.74 at 18
+  loops), and past the peak scaling output `t` by `1/t` gives 0.017 at 100 loops against 0.110 with no
+  scale and 0.26 with `1/2^t`. **measured**.
+- **Negative result.** The prediction that a tent fold after each attention layer would keep the tokens
+  apart at sharpness 64 **failed**: they collapsed in 6 loops, and in 20 of 20 other token sets.
+- **Negative result.** The prediction of a fitted slope between 2.5 and 3.5 for the collapse of plain
+  attention **failed** by its own rule, because the fitting window left one pair of points.
+- **New proof in Lean.** The parabola drawn by retained tent outputs (Yarotsky 2017) and the stopping
+  rule of a contraction; the proofs checked by Lean
+  (`retained_tent_loops_fit_the_parabola_within_one_over_four_to_the_loops_plus_one`,
+  `last_step_bounds_the_distance_to_the_answer`) were written for this book. **proved**.
+- **Known.** Weight tying and program counters in looped transformers (Giannou and others 2023), tent
+  map composition (Telgarsky, Yarotsky), the Banach fixed point theorem, and the collapse of pure
+  attention (Dong, Cordonnier and Loukas 2021).
+- **Known.** One linear attention head as a step of gradient descent (von Oswald and others 2023).
+
 ## Bibliography
 
 - [@dehghani2018universal]

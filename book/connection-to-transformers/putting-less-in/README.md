@@ -368,6 +368,17 @@ is lost. For the first token, `a a b` and `b a a` both have two `a`s and
 different first tokens, so there is a confused pair with different answers, and
 no `read` exists.
 
+## Our contributions
+
+No new result: this chapter states a bound for top-k averaging and a counting argument for summaries. What is added here is a proof written in Lean.
+
+- **New proof in Lean.** The dropped-share bound and the pigeonhole bound on recovering contexts from
+  summaries; the proofs checked by Lean
+  (`dropping_tokens_moves_the_average_by_at_most_the_dropped_share`,
+  `at_most_one_context_per_summary_can_be_recovered`) were written for this book. **proved**.
+- **Known.** The error of truncating and renormalising a weighted average, as in top-k sparse attention
+  (Zhao and others 2019) and retrieval (Lewis and others 2020), and the pigeonhole principle.
+
 ## Bibliography
 
 - [@lewis2020rag]

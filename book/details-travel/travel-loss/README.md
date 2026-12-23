@@ -200,3 +200,22 @@ of features. All **measured**.
 - A proof that the kernel-norm of a sine rises with its frequency for a given kernel. It was
   measured for two sets of features, not proved.
 - Anything for a model that is not linear in its weights, beyond the start.
+
+## Our contributions
+
+The loss and its algebra are known; what this page adds is a measurement of it on squiggly starts and
+one prediction about a network that failed.
+
+- **Negative result.** The prediction that a wide ReLU network travels what its starting tangent
+  kernel predicts, within 10%, failed: at width 4096 the kernel moved 2%, but the weights travelled
+  about 7.1 against 2.49, and the gap did not shrink with width (3 seeds). **failed**.
+- **New measurement.** A squigglier sine start is nearer to the data and no nearer to a fit: from
+  frequency 1 to 16 the mean nearest distance fell about ten times, while the mean travel loss became
+  1.05 to 86 times larger (20 training points, 400 phases, two fixed sets of features).
+  **measured**.
+- **New proof in Lean.** The squared distance from the weights of a linear model to the nearest fit
+  is the residual measured with the inverse kernel; the proof checked by Lean
+  (`travel_loss_equals_travel_squared`) was written for this book. **proved**.
+- **Known.** The loss is the squared norm of the residual in the reproducing-kernel Hilbert space of
+  the kernel (a Mahalanobis distance). With the tangent kernel it is the complexity measure of Arora,
+  Du, Hu, Li and Wang (2019), as the page recollects it.

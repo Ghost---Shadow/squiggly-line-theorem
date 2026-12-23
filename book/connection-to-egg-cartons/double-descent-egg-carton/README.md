@@ -218,3 +218,12 @@ first run.
 the fit hardly changes, and it levels off near 0.095. The guess of 0.05 was carried over from one input and was
 wrong. That 121 points cover a square much more thinly than 20 cover a line is a likely reason, **not
 tested**.
+
+## Our contributions
+
+Two failed predictions on this page are original; double descent itself is known.
+
+- **Negative result.** With two inputs, the prediction that sine waves scaled by 1/j times 1/k end at a test error of 0.05 or less failed: it was 0.109, and a later run to a million parameters levelled off near 0.095. **failed**.
+- **Negative result.** The prediction that sine waves scaled by 1/(j+k) end worse than the product scaling and rise again failed in the first run (0.100, with a best of 0.099). A run to a million parameters, predicted before it ran, then showed the rise. **failed**.
+- **New measurement.** With 121 noisy points on the egg carton, test error and travel peak at 121 parameters for sine and tent waves, and the best model is below the peak (0.087 at 25 parameters). Medians of 50 data sets, one seed. **measured**.
+- **Known.** Double descent of least squares at the interpolation threshold (Belkin and others, 2019).

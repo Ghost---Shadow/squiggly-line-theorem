@@ -277,6 +277,19 @@ error is 0, so by `dropout_adds_a_penalty` the penalty is
 (3) Lasso gives 0, since `0.8 ≤ 1` (`lasso_sets_a_weak_direction_to_zero`). Weight decay
 gives `0.8 / (1 + 1) = 0.4`, by `weight_decay_only_shrinks`.
 
+## Our contributions
+
+No new results: each identity here is known, and the page adds Lean proofs.
+
+- **New proof in Lean.** Dropout as an added penalty and input noise as a penalty on slope; the
+  proofs checked by Lean (`dropout_adds_a_penalty`, `input_noise_is_a_charge_on_slope`) were
+  written for this book. **proved**.
+- **Known.** Dropout on a linear model with squared error is ridge regression (Srivastava and
+  others 2014; Wager, Wang and Liang 2013), and training with input noise is Tikhonov
+  regularisation (Bishop 1995).
+- **Known.** Lasso's soft threshold, the worst case of adversarial training for a linear score,
+  stochastic depth, mixup and distillation.
+
 ## Bibliography
 
 - [@wager2013dropout]

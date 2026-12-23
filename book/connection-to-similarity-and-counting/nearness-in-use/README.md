@@ -813,3 +813,13 @@ far ones.
 - **Theorem 10.** Copying the nearest label is wrong by at most slope times distance.
 - **Theorem 11.** In the limit, one neighbour's error is at most `2R(1 − R)`.
 - **Theorem 12.** Changing the unit of one coordinate can change the nearest neighbour.
+
+## Our contributions
+
+The methods and theorems here are textbook results; the Lean proofs were written for this book, and one prediction failed.
+
+- **Negative result.** The prediction, written before the run, that a noise spread of 100 would push the error of 15 nearest neighbours above 0.4 did not hold: the error was 0.187, one seed. **failed**.
+- **New proof in Lean.** The bound of Cover and Hart, that one nearest neighbour is at most twice as wrong as the best rule, in a limit form over finitely many regions and two labels; the proof checked by Lean (`nearest_neighbour_error_is_at_most_twice_the_best_error`) was written for this book. **proved**.
+- **Known.** k-means (Lloyd's method), with the cost that never rises and local minima it can stop in, and the k-means++ start of Arthur and Vassilvitskii.
+- **Known.** The InfoNCE contrastive loss (van den Oord and others, 2018), and its reading as alignment and uniformity (Wang and Isola, 2020).
+- **Known.** Nearest neighbour classification (Cover and Hart) and the curse of dimension.

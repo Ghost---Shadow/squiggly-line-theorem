@@ -391,4 +391,16 @@ least `exp(-1 / 200)` = 0.99501. By
 `the_shortfall_of_the_root_gate_is_between_two_log_bounds` the shortfall is
 between `1 / 201` = 0.004975 and `1 / 200` = 0.005. (It is 0.0049875.)
 
+## Our contributions
+
+No new result: this chapter states how near one a forget gate must be and how far a carried cache reaches. What is added here is a proof written in Lean.
+
+- **New proof in Lean.** The bound on the total shortfall of forget gates and the reach of a carried
+  cache; the proofs checked by Lean (`remembering_a_difference_bounds_the_total_gate_shortfall`,
+  `carried_cache_reach_is_the_positions_at_most_layer_count_segments_back`) were written for this book.
+  **proved**.
+- **Known.** Decay through a forget gate as a product of gates (the LSTM with a forget gate, Gers and
+  others 2000), chrono initialisation (Tallec and Ollivier 2018) and the segment recurrence of
+  Transformer-XL (Dai and others 2019).
+
 Previous: [Putting less in](../putting-less-in/README.md) · Next: [The prompt: saying it again, and working in steps](../the-prompt/README.md)

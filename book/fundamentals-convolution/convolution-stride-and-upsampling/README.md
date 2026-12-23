@@ -636,3 +636,25 @@ and `b = 4`. (4) At `|0.7 − 1| = 0.3` cycles per sample. (5) By 7 places
   repetition); down then up does not. Fast waves fold, and a shift by one changes the output
   (**measured**).
 - **Sharing weights saves examples** only when the rule is the same everywhere (**measured**).
+
+## Our contributions
+
+No new result as theory: this page restates standard facts on convolution, subsampling and aliasing,
+and adds small measurements of its own.
+
+- **New measurement.** In 200 random linear stacks of twenty layers of width 3, the middle 21 of
+  the 41 positions in the window held a median 99.9 per cent of the summed squared weights (the
+  lowest was 82 per cent). **measured**.
+- **New measurement.** For stacks of eight layers of width 3 with Gaussian weights, the true worst
+  case was a median 0.081 of the product of the layer bounds (200 stacks). **measured**.
+- **New measurement.** A shift of the input by one sample changed the output of a stride-2 layer by
+  a median relative 1.41, and by 0.86 with a small blur before the stride (white noise, 200 random
+  kernels). **measured**.
+- **New proof in Lean.** A small blur scales a wave by the squared cosine of its frequency, and a
+  stack of convolutions reads only its exact window; the proofs checked by Lean
+  (`small_blur_weakens_a_wave_by_the_squared_cosine_of_its_frequency`,
+  `convolution_stack_reads_only_its_exact_window`) were written for this book. **proved**.
+- **Known.** The effective receptive field (Luo and others 2016), and loss of shift invariance
+  under striding with blurring as the remedy (Zhang 2019).
+- **Known.** Aliasing under subsampling (the sampling theorem), checkerboard stripes from
+  transposed convolution, and weight sharing needing fewer examples.
