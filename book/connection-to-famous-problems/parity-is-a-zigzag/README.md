@@ -333,10 +333,10 @@ does it show double descent, and what does each habit of training do to it. The 
 
 | Claim | Status | Why |
 |---|---|---|
-| Squeezed | open | The page states no bound on the nearest distance. It proves an exact fit: `layer_count` tent layers give the parity at every count (`deep_narrow_network_computes_parity`). The two bounds for the tent stack on real inputs are in the chapter [Folds](../../connection-to-the-wind-tunnel/folds/README.md). |
-| Vanishes | open | No average over a random model is taken here. The network that is built is exact at every count, which is a fit and not this claim. |
-| Flat | open | No loss at the start is computed. The fourth statement, `half_of_all_functions_change_at_any_flip`, is an average over all functions of bits, not over the weights of a network. |
-| Warp | open | No warp of the input is stated here. |
+| Squeezed | proved | The model is the stack of tent layers, and for it both bounds hold on the unit square: the nearest distance is at least the vertical error over `√(1 + 4^layer_count)` and at most `1 / 2^layer_count` (`the_tent_stack_is_squeezed_between_two_bounds`, [`SqueezedColumn.lean`](../../the-squiggly-line-theorem/any-function/SqueezedColumn.lean)). The squeeze here is the number of layers. |
+| Vanishes | proved, proved false | on counts, no random model is needed. **Proved**: every count has both bits at most one count away, which is `1 / 2^layer_count` of the share (`every_count_has_each_bit_at_most_one_step_away`, [`ParityCounts.lean`](ParityCounts.lean)). **Proved false** for a label strictly between 0 and 1: no count gives it (`no_count_gives_a_value_strictly_between_zero_and_one`). |
+| Flat | proved | for the same tent stack read as a tent wave with a random shift, at any position, so at every count (`the_tent_wave_meets_the_conditions_of_the_theorem`, [Folds](../../connection-to-the-wind-tunnel/folds/README.md)). No loss of a ReLU network with random weights is computed. |
+| Warp | proved, proved false | **Proved**: any target of bits on the counts is fitted by moving each count by at most one (`any_bit_target_is_fitted_by_moving_each_count_at_most_one_step`, [`ParityCounts.lean`](ParityCounts.lean)). **Proved false** for a target value strictly between 0 and 1, which no count gives. |
 | Learns faster | open | Two measurements, and neither settles it. The search for the shallow network, 200 starts of 3,000 steps of gradient descent for each number of units, found no parity network at 7 or 8 units, where one exists. The page's verdict is "The search settled nothing". In the section on distilling, a student of one hidden layer fails on folding steps (error 0.248 at slope limit 2, where a constant scores about 0.25) and stays under `1.8e-4` on shrinking steps, and two predictions failed. Both are about a network that learns a squiggly target, not about a squigglier model that learns faster. |
 | Double descent | open | No test error is computed here ([Double descent](../../connection-to-double-descent/double-descent/README.md) is the place). |
 | Robustness | proved | Flip any one bit and the parity changes (`flipping_any_bit_flips_parity`). So a network that computes parity changes its answer at the smallest change of the bits, whatever its depth. This is a fact about parity, the target. On the side of slope, slope limits multiply over steps (`steps_multiply_the_slope_limit`), and the tent has slope limit 2. |
@@ -484,6 +484,8 @@ No new results on this page: the depth separation for parity is known, and what 
   count of ones, and a one-hidden-layer ReLU network reading the count needs at least one unit fewer than
   the number of bits; the proofs checked by Lean (`deep_narrow_network_computes_parity`,
   `shallow_network_needs_one_unit_per_bit_less_one`) were written for this book. **proved**.
+- **New proof in Lean.** On the counts, every count has both bits at most one count away
+  (`every_count_has_each_bit_at_most_one_step_away`), written for this book. **proved**.
 - **Known.** Depth separation by oscillation counting (Telgarsky 2016), circuit lower bounds for parity
   (Håstad 1986), low-degree concentration of shallow circuits (Linial, Mansour and Nisan 1993), the
   natural proofs barrier (Razborov and Rudich 1997), and iterated amplification and distillation

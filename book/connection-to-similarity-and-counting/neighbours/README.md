@@ -245,7 +245,7 @@ jupyter nbconvert --to notebook --execute --inplace book/connection-to-similarit
 - **What the contrastive loss does to the lift as it trains.** **open**
 - **Nearest neighbours with noisy labels,** where the classical result
   compares its error with the best possible (**recollected**: Cover and
-  Hart 1967).
+  Hart 1967 [@cover1967nearest]).
 - **Any model but the one the proofs use.** The truth has a known slope
   limit, the vectors have length one, and the cluster is fixed while its
   centre moves.
@@ -272,5 +272,9 @@ The results are textbook ones; the Lean proofs of them were written for this boo
 - **New proof in Lean.** Copying the nearest label is wrong by at most slope times distance, and for unit vectors a softmax over cosine similarity is a softmax over squared distance; the proofs checked by Lean (`nearest_neighbour_error_is_at_most_slope_times_distance`, `softmax_of_cosine_equals_softmax_of_distance_for_unit_vectors`) were written for this book. **proved**.
 - **Known.** The nearest neighbour rule (Cover and Hart, 1967) and its error bound for a Lipschitz truth.
 - **Known.** The k-means method, whose cost never rises, and contrastive scoring by similarity.
+
+## Bibliography
+
+- [@cover1967nearest]
 
 Previous: [Hard choices and temperature](../hard-choices-and-temperature/README.md) · Next: [Counting](../counting/README.md)

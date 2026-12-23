@@ -143,16 +143,37 @@ loss = ((prediction - labels) ** 2).sum() + decay * (weights ** 2).sum()
 ```
 
 The theorems about the trained layer (Sections 6 to 9) are for one direction. For the
-whole layer the loss is the sum of the losses of its directions (**recollected** for the
-layer: the standard calculation for least squares in the eigen-directions). The same
-calculation is **proved** for a matrix denoiser, in
-`the_loss_of_a_matrix_denoiser_is_a_sum_over_its_entries` and
-`the_loss_of_a_diagonal_denoiser_is_the_sum_of_the_losses_of_its_directions`
-([`MatrixDenoiser.lean`](../../connection-to-heat-and-smoothing/a-denoiser-that-runs-heat-backwards/MatrixDenoiser.lean)),
-when the coordinates are uncorrelated (they are the principal directions of the data) and
-the noise has the same size in every direction and is uncorrelated with the data. Writing
-the trained layer in its own directions is not in Lean. The notebook checks every one of
-these theorems on the directions of the real model.
+whole layer the loss is the sum of the losses of its directions, plus a number that no
+weight can change (**proved**, [`WholeLayer.lean`](WholeLayer.lean)). The directions are
+the eigenvectors of `featuresᵀ features`, which exist
+(`a_trained_layer_has_orthonormal_directions_that_it_only_stretches`), and a step of
+gradient descent on the whole layer is one step of each direction on its own
+(`a_step_of_the_whole_layer_is_a_step_of_each_direction_on_its_own`). The notebook checks
+every theorem on the directions of the real model.
+
+```lean
+theorem the_loss_of_the_whole_trained_layer_is_the_sum_of_the_losses_of_its_directions
+    (features : Weights →ₗ[ℝ] Outputs)
+    (labels : Outputs)
+    (decay : ℝ)
+    (the_decay_is_not_negative : 0 ≤ decay)
+    (directions : OrthonormalBasis Direction ℝ Weights)
+    (strength : Direction → ℝ)
+    (each_direction_is_only_stretched :
+      ∀ i, LinearMap.adjoint features (features (directions i)) = strength i • directions i)
+    (weights : Weights) :
+    let weight_in := fun i => inner ℝ (directions i) weights
+    let target := fun i => inner ℝ (directions i) (LinearMap.adjoint features labels) / strength i
+    let loss_of_the_layer := ‖labels - features weights‖ ^ 2 + decay * ‖weights‖ ^ 2
+    let what_no_weight_can_change := ‖labels‖ ^ 2 - ∑ i, strength i * target i ^ 2
+    loss_of_the_layer
+      = what_no_weight_can_change
+        + ∑ i, GET_READOUT_LOSS (strength i) decay (target i) (weight_in i) := by
+```
+
+*Read aloud:* measure the weights along directions that `featuresᵀ features` only stretches.
+The squared error with weight decay is then one readout loss for each direction, added up,
+plus `what_no_weight_can_change`. A direction of strength zero has the target zero.
 
 ## 3. An example you can do by hand
 
@@ -283,6 +304,12 @@ squeeze 1. For the model on 257 places it is the same at the squeezes 1, 2, 3, 8
 squeeze 3 it moved by 0.34%, where the follow-up predictions file asked for more than 1%:
 that control **did not fail as predicted**. The control of the first file, with a smooth
 model, had moved by 0.019%.*
+
+*The control, written again and predicted before its run
+([`PREDICTIONS-tent-clock-again.md`](PREDICTIONS-tent-clock-again.md),
+[`failed_checks_again.ipynb`](failed_checks_again.ipynb), seed 1): over 1 000 random tables on 255 places the median
+change at the squeeze 3 is 4.5% (predicted 2% to 8%), and at the squeeze 2, which shares no factor with 255, the
+largest is 4.3e-16. It **held**.*
 
 ## 5. What whole numbers cost
 
@@ -428,13 +455,28 @@ fraction of the clock size, where the places line up on a few lines (**argued**)
 
 ### Why the distance is level past the squeeze `√(n / 2)`
 
-**Argued**, not proved: a covering bound, by an area argument. The model on a clock of `n`
+**Proved**: a covering bound, by an area argument. The model on a clock of `n`
 places is `n` points of the plane. The part of the plane within `r` of them has area at
 most `n π r²`. So for a target drawn uniformly from the unit square, the chance of being
 further than `r` from all of them is at least `1 − n π r²`. The mean nearest distance is at
 least the integral of that from 0 to `1 / √(n π)`, which is `2 / (3 √(π n))`, about
-`0.376 / √n`. No squeeze can go below it: that is the level. The Lean proof of the bound is
-**open**.
+`0.376 / √n`. No squeeze can go below it: that is the level.
+[`CoveringBound.lean`](CoveringBound.lean) proves it for any `count` points and any bounded region of area one.
+
+```lean
+theorem the_mean_distance_to_the_nearest_of_the_points_is_at_least_two_over_three_root_pi_count
+    {count : ℕ} [NeZero count]
+    (points : Fin count → Plane)
+    (region : Set Plane)
+    (the_region_has_area_one : volume region = 1)
+    (the_region_is_bounded : Bornology.IsBounded region) :
+    let mean_distance := ∫ target in region, GET_DISTANCE_TO_THE_NEAREST_POINT points target
+    let bound := 2 / (3 * √(Real.pi * count))
+    bound ≤ mean_distance := by
+```
+
+*Read aloud:* take `count` points of the plane and a region of area one. The distance from a point of the region to
+the nearest of the points, averaged over the region, is at least `2 / (3 × √(PI × count))`.
 
 The three numbers above (0.0419, 0.0131 and 0.0042 at 101, 1 009 and 10 007 places) are
 about 1.11 times this bound. They were read against it after the run, so that is a reading
@@ -771,7 +813,10 @@ it was. Only `learning_rate × sharpness` is the same before and after.
 direction. One of the 64 directions missed the tolerance of the check, a relative gap of
 7.2e-8 where 1e-8 was asked, so this check **failed as it was written**: the cost of that
 direction is 6.5e-10 on a loss of 0.175, and the absolute error is 4.7e-17, the rounding
-of the subtraction (computed after the run). Every cost is under its cap. Top right: the
+of the subtraction (computed after the run). Written again with the tolerance on the absolute gap,
+`1e-12 × fitted loss`, and predicted before the run, the check **passed** on a new draw: 9.5e-15, against 0.17 for
+the control formula without the decay ([`failed_checks_again.ipynb`](failed_checks_again.ipynb), seed 1).
+Every cost is under its cap. Top right: the
 cost of moving one weight, to 5.9e-13. Bottom left: the sharpness is
 `2 × (largest strength + decay)` to 8.5e-12, and the fitted weights are longer at every
 smaller decay. Bottom right: features times 5, the learning rate divided by 25 and the
@@ -883,7 +928,9 @@ shortest weights that fit pure noise never grew past the threshold. Over 20 000 
 noise the variance of a weight was `1 / ‖what_is_left‖²` to within 1.3%. The identity for
 the weight itself **failed as it was written** in one comparison of 164 000: a relative
 gap of 1.95e-7 where 1e-8 was asked, on a weight of −4.6e-5 among weights of length 70
-(computed after the run). Right: one draw. In the first run, with waves in one phase,
+(computed after the run). Written again with the gap over the length of the weights, and predicted before the run,
+the identity **passed** on 200 new draws: at most 2.8e-9 where 1e-8 was asked, against 1.0 for the control that does
+not take the other features out ([`failed_checks_again.ipynb`](failed_checks_again.ipynb), seed 1). Right: one draw. In the first run, with waves in one phase,
 these checks failed outright, and Section 12 says why.*
 
 ### Theorem 9 (on waves that are orthonormal over the clock, the error is the squared length of the weights, read through the amplitudes)
@@ -918,6 +965,70 @@ weights. Before the threshold it still rises with every feature, because a least
 fit does not depend on the scale of its features. After the threshold its fall is
 **measured**, not proved. The part of the test error that comes from the clean labels is
 **measured** in both cases.
+
+**Two statements about the two parts**, past the threshold
+([`NoiseAndCleanParts.lean`](NoiseAndCleanParts.lean)). With every amplitude equal to one, the
+clean part of the error never falls with one more feature (**proved**): the shortest fit is the
+true weights with a part at right angles taken away, and it only gets shorter.
+
+```lean
+theorem past_the_threshold_one_more_feature_never_lowers_the_clean_part_of_the_error
+    {Outputs : Type*} [AddCommGroup Outputs] [Module ℝ Outputs]
+    {count : ℕ}
+    (features : Fin (count + 1) → Outputs)
+    (labels : Outputs)
+    (target : Fin count → ℝ)
+    (the_labels_are_clean : ∑ i, target i • features i.castSucc = labels)
+    (old : Fin count → ℝ)
+    (old_fits : ∑ i, old i • features i.castSucc = labels)
+    (old_is_the_shortest :
+      ∀ any : Fin count → ℝ, ∑ i, any i • features i.castSucc = labels →
+        ∑ i, old i ^ 2 ≤ ∑ i, any i ^ 2)
+    (new : Fin (count + 1) → ℝ)
+    (new_fits : ∑ i, new i • features i = labels)
+    (new_is_the_shortest :
+      ∀ any : Fin (count + 1) → ℝ, ∑ i, any i • features i = labels →
+        ∑ i, new i ^ 2 ≤ ∑ i, any i ^ 2) :
+    let target_with_a_zero : Fin (count + 1) → ℝ := Fin.snoc target 0
+    let clean_error_before := ∑ i, (target i - old i) ^ 2
+    let clean_error_after := ∑ i, (target_with_a_zero i - new i) ^ 2
+    clean_error_before ≤ clean_error_after := by
+```
+
+With the amplitudes `1, 1, 1/2, 1/2` the noise part **can rise** with one more feature, so its
+fall is **proved false** as a general statement about orthonormal waves with falling
+amplitudes. The example has four orthonormal waves on seven places and two training places;
+the noise part is 32 with three waves and 35.2 with four (**proved**). Its waves are not tent
+waves.
+
+```lean
+theorem past_the_threshold_with_falling_amplitudes_the_noise_part_of_the_error_can_rise :
+    let waves : Fin 4 → Fin 7 → ℝ :=
+      ![![0, -1/4, -2/4, -3/4, -1/4, -1/4, 0],
+        ![0, -1/4, -2/4, 1/4, 3/4, -1/4, 0],
+        ![-1/4, 1/4, 2/4, -2/4, 2/4, -1/4, -1/4],
+        ![-1/4, 3/4, -2/4, 0, 0, 1/4, -1/4]]
+    let amplitude : Fin 4 → ℝ := ![1, 1, 1/2, 1/2]
+    let three : Fin 2 → Fin 4 → ℝ := ![![-2, -2, -8, 0], ![-2, -2, 0, 0]]
+    let four : Fin 2 → Fin 4 → ℝ := ![![-16/5, -16/5, -28/5, -12/5], ![-8/5, -8/5, -4/5, 4/5]]
+    let training_place : Fin 2 → Fin 7 := ![0, 1]
+    let answer := fun (weights : Fin 4 → ℝ) (place : Fin 7) =>
+      ∑ k, weights k * (amplitude k * waves k place)
+    let fits_the_noise := fun (weights : Fin 4 → ℝ) (noisy : Fin 2) =>
+      ∀ i, answer weights (training_place i) = if i = noisy then 1 else 0
+    let noise_part := fun (weights : Fin 2 → Fin 4 → ℝ) =>
+      ∑ noisy, ∑ place, answer (weights noisy) place ^ 2
+    (∀ j k, ∑ place, waves j place * waves k place = if j = k then 1 else 0)
+      ∧ (∀ noisy, fits_the_noise (three noisy) noisy
+          ∧ ∀ other, other 3 = 0 → fits_the_noise other noisy →
+              ∑ k, three noisy k ^ 2 ≤ ∑ k, other k ^ 2)
+      ∧ (∀ noisy, fits_the_noise (four noisy) noisy
+          ∧ ∀ other, fits_the_noise other noisy →
+              ∑ k, four noisy k ^ 2 ≤ ∑ k, other k ^ 2)
+      ∧ noise_part three = 32 ∧ noise_part four = 176 / 5 := by
+```
+
+So the fall measured on the tent waves below depends on these waves and these draws.
 
 ![The median test error against the number of features on a log vertical axis, for 40 training places, in two settings: all amplitudes equal to one, and amplitudes of one over the index. Both curves peak at the vertical line at 40 features and fall after it. Thinner lines show the part of the error that comes from the noise, which carries the peak, and the part that comes from the clean labels.](test-error-against-features.png)
 
@@ -1217,10 +1328,8 @@ wording matters, and so does what the model leaves out.
    [Fitting the noise without paying](../../connection-to-generalisation-and-robustness/fitting-the-noise-without-paying/README.md).
 6. **"Depth separation" is about the fixed stack.** Nothing here says that training finds
    such a stack.
-7. **The theorems of Sections 6 to 9 are for one direction.** That the loss of the whole
-   layer is the sum over its directions is recollected for the layer. The calculation is
-   proved for a matrix denoiser (Section 2), and the notebook checks it on the real
-   model.
+7. **The theorems of Sections 6 to 9 are for one direction.** The loss of the whole layer
+   is the sum over its directions (**proved**, Section 2), with the squared error.
 8. **The loss is the squared error.** With the cross-entropy the loss is not a parabola.
 
 ## 14. What to do with it
@@ -1254,8 +1363,8 @@ wording matters, and so does what the model leaves out.
 
 People who train models ask the same questions again and again, and most have no formula
 for an answer. In this model each of them has a definition, and many have an answer. The
-table says which. "Not yet" means the question can be asked of this model and the answer
-is not worked out on this page; the last rows say what the model cannot be asked.
+table says which, and whether the answer is proved or measured; the last row says what the
+model cannot be asked.
 
 | The question | What it means in this model | The answer here | Status |
 |---|---|---|---|
@@ -1269,7 +1378,7 @@ is not worked out on this page; the last rows say what the model cannot be asked
 | Which frequencies for a whole-number input? | The squeezes the waves are read at. | Two phases of each, no factor shared with the period, none above `√(2 × period × reach / slope_limit)`. | **Proved** (Theorems 1, 3 and 11) |
 | How noisy are my labels? | The variance of a label around the clean table. | The noise in a weight is `noise² / ‖what_is_left‖²`, so the noise part of the error over the clock, divided by `Σ 1 / ‖what_is_left‖²`, is the noise variance (equal amplitudes). From the training error alone, under the threshold: `residual energy / (places − features)`. | **Proved** for the weights (Theorem 8). The estimate is the classical one, **recollected**, and **measured**: 0.2499 for a true 0.25, and 0.172 when divided by the places |
 | Which labels are wrong? | The training places whose label is far from the clean table. | With spare features, the weight of the spare feature of a place is what the waves left of its label, over `√floor`. The largest spare weights are the suspects. | **Proved** (the theorem below) that the spare weight is what the waves left; that the largest are the wrong labels is **measured** in one easy case |
-| How much data do I need? | The number of training places for a given error. | At least as many places with different rows as the target has waves. How the noise part falls with more places: not yet. | **Proved** for the rows (Theorem 11); the rest is not yet |
+| How much data do I need? | The number of training places for a given error. | At least as many places with different rows as the target has waves. Once the places determine the weights, another place never raises the noise part of the error, and far past the threshold it is about `noise² × features / places`. | **Proved** for the rows (Theorem 11) and that one more place then never raises the noise part (below); the rate is **measured** |
 | Does it work on inputs it has not seen? | The error over the whole clock. | It is `Σ (amplitude × weight_error)²`, so it is known exactly from the weights. | **Proved** (Theorem 9) |
 | Is fitting the noise harmful? | The noise that reaches a new place when the training error is zero. | Not with spare features: the noise in a weight is at most `noise / (2 × √floor)`. | **Proved** (Theorems 6 and 10) |
 | Does a bigger model beat a smaller one? | The error at 256 features against the error at 5. | Not here: 6 to 60 times worse. | **Measured** |
@@ -1277,9 +1386,9 @@ is not worked out on this page; the last rows say what the model cannot be asked
 | How much can I prune, or round the weights? | The loss added by setting a weight to zero, or by moving it. | Pruning a direction costs at most `strength × target²`. Moving a weight costs `(strength + decay) × move²`. | **Proved** (Theorem 7) |
 | Will later training make it forget? | The loss added on the old task by a move of the weights. | `(strength + decay) × move²` in each direction. | **Proved** (Theorem 7) |
 | What does it learn first? | The order in which the gaps close. | The direction with the most strength, which is the lowest frequency. | **Proved** (Theorem 5) |
-| What batch size? | The size of the sample a step is computed on. | Not yet: the page trains on all places at once. | Not yet |
-| Does it generalise long after it has fitted (grokking)? | The steps between a low training error and a low error over the clock. | Not yet. The task is the one where this was first reported [@power2022grokking]. | Not yet |
-| Which optimiser? Which loss? | Adam against gradient descent; cross-entropy against squared error. | Not yet. | Not yet |
+| What batch size? | The size of the sample a step is computed on. | With a fixed learning rate the loss stays above its lowest value by an amount close to proportional to `1 / batch`, and a small batch needs a smaller rate. | **Measured** (below) |
+| Does it generalise long after it has fitted (grokking)? | The steps between a low training error and a low error over the clock. | Some steps later, and not long after: 6 times the steps of the training error from a large start and 10 times from zero. No long delay was found here. The task is the one where this was first reported [@power2022grokking]. | **Measured** in one setting; both predictions **failed** |
+| Which optimiser? Which loss? | Adam against gradient descent; cross-entropy against squared error. | Adam takes the same number of steps for every wave, gradient descent more for a weaker wave. On a two-class version of the task the two losses reach nearly the same accuracy. | **Measured** (below) |
 | Which architecture learns the best features? | It cannot be asked: the features are fixed. | The page [A deep network in its kernel regime](../a-deep-network-in-its-kernel-regime/README.md) holds that case. | Not in this model |
 
 Three of the answers were worked out for this section, after the row of the table of
@@ -1356,6 +1465,71 @@ residuals; do not use a decay far above the strengths. To choose the decay, esti
 noise from the training error of a model under the threshold, and divide it by the square
 of the size of the weights you expect.
 
+**The questions that were "not yet".** The predictions were written first, in
+[`PREDICTIONS-tent-clock-rest.md`](PREDICTIONS-tent-clock-rest.md), and the run is
+[`tent_clock_rest.ipynb`](tent_clock_rest.ipynb) (one seed). The target is the one on the
+first five waves.
+
+*More training places.*
+
+```lean
+theorem one_more_training_place_never_raises_the_variance_of_a_prediction
+    {Weights : Type*} [Fintype Weights]
+    (gram : Matrix Weights Weights ℝ)
+    (gram_is_symmetric : gram.IsSymm)
+    (gram_is_positive_semidefinite : ∀ z, 0 ≤ z ⬝ᵥ (gram *ᵥ z))
+    (new_place new_input before after : Weights → ℝ)
+    (before_solves : gram *ᵥ before = new_input)
+    (after_solves :
+      gram *ᵥ after + (new_place ⬝ᵥ after) • new_place = new_input) :
+    let variance_before := new_input ⬝ᵥ before
+    let variance_after := new_input ⬝ᵥ after
+    variance_after ≤ variance_before := by
+```
+
+*Read aloud:* for a least squares fit, the variance of the prediction at any new place, per
+unit of noise variance, does not rise when one training place is added to places that already
+determine the weights
+([`MorePlaces.lean`](MorePlaces.lean), **proved**). The reason is that the old variance minus
+the new one is a square plus a positive semidefinite form. With 40 waves and noise of
+variance 1 the median noise part was 11.5 at 64 places, 0.52 at 128, 0.085 at 512 and 0.020
+at 2 048 (places drawn with repeats, 200 draws). Multiplied by `places / 40` that is 18.3,
+1.65, 1.08 and 1.02: from 512 places on the noise part is `40 / places` to within 9%
+(**measured**, the prediction held).
+
+*Batch size.* 40 waves, 128 places, noise 0.5, a rate a tenth of the largest full-batch rate,
+20 runs. The excess of the training loss over least squares was 0.092 at batch 1, 0.0088 at
+batch 8 and 0.0022 at batch 32. The prediction was a ratio of 6 to 10 from batch 1 to batch
+8 and it was 10.4, so it **failed** by a little; from 8 to 32 it was 4.1, inside the predicted
+3 to 5. The largest rate at which training still went down was a quarter of the full-batch
+one at batch 1 (**measured**, the prediction of at least a factor 2 held).
+
+*Delayed generalisation.* 80 waves, 40 places, no noise, a decay of 0.001, 100 draws. From
+weights drawn with standard deviation 20 the training error was under 1% after a median of 97
+steps and the error over the clock had settled after 605: a ratio of 6, where at least 20 was
+predicted. From zero the ratio was 10, where at most 5 was predicted. Both predictions
+**failed**. A large start did not give a long delay in this setting.
+
+*Optimiser.* Five waves on the whole clock, target weight 2 each. Gradient descent needed 1,
+17, 40, 72 and 113 steps to come within 1% for the frequencies 1 to 5. Adam needed 464 for
+every one of them (**measured**, both predictions held). The waves here are orthonormal before
+the amplitudes, so each weight is its own direction, which is the case Adam's scaling by
+coordinate fits exactly; no claim is made for waves that overlap.
+
+*Loss.* The sign of the target, 128 places, one label in ten flipped, 100 draws, the decay
+chosen for each loss: a mean accuracy of 0.978 with the squared error and 0.981 with
+cross-entropy (**measured**, the prediction of at most 0.03 apart held).
+
+*A hard case for the wrong-label finder.* Errors of ±0.3, three times the noise, gave a median
+precision of 0.62. With a part of the target that the 40 waves do not contain (root mean square
+0.3) it fell to 0.23. Errors of ±3 with the same missing part were still found, precision 1.00.
+All three predictions held (**measured**, 200 draws). Errors of ±0.2 gave 0.38 and of ±0.5
+gave 0.92, reported with no prediction.
+
+![Four panels. Top left: training error and error over the clock against steps for a large and a zero start; the second follows the first by about one power of ten. Top right: steps against the frequency of the wave, rising for gradient descent and level for Adam. Bottom left: the noise part against the number of places on log axes, falling onto the line 40 over n. Bottom right: the precision of the wrong-label finder against the size of the error for three missing parts.](tent-clock-rest.png)
+
+*Graph of the section, **measured** by [`tent_clock_rest.ipynb`](tent_clock_rest.ipynb).*
+
 ## How this meets the squiggly line
 
 The squiggly line theorem is about a curve that is squeezed: it comes closer to every
@@ -1387,26 +1561,70 @@ multiplying the place by a whole number before the stack, which is the squeeze. 
 here go from each layer to the last layer only. In a residual network each layer also
 reads the sum of what the earlier layers wrote, and that case is not this model.
 
+## For any loss, the cross-entropy included
+
+Two of the statements of this page use nothing about the squared loss (**proved**,
+[`AnyLoss.lean`](AnyLoss.lean)). The first is flatness: a squeeze that shares no factor with
+the clock only reorders the places, so the loss summed over all shifts is the same for the
+squeezed model as for the model.
+
+```lean
+theorem any_loss_summed_over_all_shifts_is_the_same_at_every_squeeze
+    {Output Label : Type*}
+    (clock_size squeeze : ℕ) [NeZero clock_size]
+    (no_common_factor : Nat.Coprime squeeze clock_size)
+    (model : ZMod clock_size → Output)
+    (labels : ZMod clock_size → Label)
+    (loss_at_a_place : Output → Label → ℝ) :
+    let loss_of_the_squeezed_model :=
+      ∑ shift, ∑ place,
+        loss_at_a_place (model ((squeeze : ZMod clock_size) * (place + shift))) (labels place)
+    let loss_of_the_model :=
+      ∑ shift, ∑ place, loss_at_a_place (model (place + shift)) (labels place)
+    loss_of_the_squeezed_model = loss_of_the_model := by
+```
+
+The second is the same kernel: a rescaled weight with its learning rate divided by the
+scale squared takes the same step, for any loss that has a slope.
+
+```lean
+theorem for_any_loss_a_rescaled_weight_with_its_step_divided_by_the_scale_squared_takes_the_same_step
+    (loss : ℝ → ℝ)
+    (slope_at_the_weight learning_rate scale inner_weight : ℝ)
+    (the_scale_is_not_zero : scale ≠ 0)
+    (the_loss_has_this_slope : HasDerivAt loss slope_at_the_weight (scale * inner_weight)) :
+    let loss_of_the_inner_weight := fun any_inner_weight => loss (scale * any_inner_weight)
+    let weight_after := scale * inner_weight - learning_rate * slope_at_the_weight
+    let inner_weight_after :=
+      inner_weight - learning_rate / scale ^ 2 * deriv loss_of_the_inner_weight inner_weight
+    scale * inner_weight_after = weight_after := by
+```
+
+The other statements of the page are about the squared loss and are not carried over here.
+A stack whose layers are trained is not covered: its features move as it trains
+([a deep network in its kernel regime](../a-deep-network-in-its-kernel-regime/README.md)).
+
 ## What is not shown
 
 - **A network that learns its features.** Every theorem here is for a fixed stack.
-- **The test error itself past the threshold with unequal amplitudes.** Proved for equal
-  amplitudes only (Theorem 9). With the amplitudes `1 / f` the fall of the noise part is measured (it never rose by more than 0.34% in a step).
-- **The loss of the whole layer as a sum over directions** is not in Lean for the layer.
-  For a matrix denoiser with uncorrelated coordinates it is proved
-  (`the_loss_of_a_matrix_denoiser_is_a_sum_over_its_entries`); the step that writes the
-  trained layer in its own directions is missing.
+- **The test error itself past the threshold with unequal amplitudes.** A fall of the noise part
+  cannot follow from orthonormal waves and falling amplitudes alone (Theorem 9, the example), so
+  a proof for the tent waves needs a property of those waves that the page does not have. With
+  the amplitudes `1 / f` it is measured (it never rose by more than 0.34% in a step). The clean
+  part is proved only for equal amplitudes: with unequal ones the shortest weights are no longer
+  the shortest error, and Pythagoras does not apply.
 - **That gradient descent converges to a fit.** The theorem of Section 11 about the
   shortest weights assumes it.
 - **A lower bound on the distance on a clock.** Theorem 3 bounds the distance from above.
   The prediction that the measured distance is least near the squeeze where the bound is
   least failed: past that squeeze the distance is level, not rising.
-- **The cross-entropy loss**, and classification of the place, which is the usual form of
-  the task on a clock.
+- **The cross-entropy loss** in Lean, and classification of the place, which is the usual form of
+  the task on a clock. A two-class version was measured (Section 15).
+- **A rate for the noise part with more places.** That it never rises is proved; that it falls
+  like `1 / places` is measured only. Batch size, delayed generalisation and Adam are measured only.
 - **That the whitened wave of index `f` becomes that of frequency `s × f`.** Proved: the
   squeeze commutes with the whitening. Measured only (section C3): the relabelling of the
   waves.
-- **The covering bound `0.376 / √n` in Lean.** It is argued (Section 5).
 - Every measured number is from one seed, and the medians are over 200 draws of the
   training places.
 
@@ -1452,8 +1670,13 @@ It uses numpy and scipy only, runs on the processor in about two minutes, and us
 ```bash
 cd book && lake build «why-networks-obey-it».«a-tent-stack-on-a-clock».TentClock
 cd book && lake build «why-networks-obey-it».«a-tent-stack-on-a-clock».ShortestFit
+cd book && lake build «why-networks-obey-it».«a-tent-stack-on-a-clock».CoveringBound
+jupyter nbconvert --to notebook --execute --inplace book/why-networks-obey-it/a-tent-stack-on-a-clock/failed_checks_again.ipynb
+cd book && lake build «why-networks-obey-it».«a-tent-stack-on-a-clock».NoiseAndCleanParts
+cd book && lake build «why-networks-obey-it».«a-tent-stack-on-a-clock».WholeLayer
 jupyter nbconvert --to notebook --execute --inplace book/why-networks-obey-it/a-tent-stack-on-a-clock/level_and_whitening.ipynb
 jupyter nbconvert --to notebook --execute --inplace book/why-networks-obey-it/a-tent-stack-on-a-clock/shortest_fit.ipynb
+jupyter nbconvert --to notebook --execute --inplace book/why-networks-obey-it/a-tent-stack-on-a-clock/tent_clock_rest.ipynb
 ```
 
 ## Check yourself
@@ -1520,6 +1743,10 @@ One model and two failed predictions on this page are new as far as a short sear
 - **Negative result.** The prediction that the mean nearest distance on the clock is least within a factor 3 of the squeeze √(n / 2). The best squeezes were 27, 25 and 4 239 against 7.1, 22.5 and 70.7: the distance stays level past that point. **failed**.
 - **Negative result.** The first model had waves in one phase, and the test error was predicted to peak between 38 and 42 features. It peaked at 37, because the model could not tell a place from its mirror place. **failed**.
 - **New proof in Lean.** With one weak spare feature for each training place, the shortest fit is ridge regression, and gradient descent from zero ends at the shortest weights when it converges to a fit. The proofs checked by Lean (`weights_that_fit_with_a_weak_spare_feature_for_each_training_point_are_as_long_as_the_ridge_loss_over_the_floor`, `gradient_descent_from_zero_ends_at_the_shortest_weights_that_fit`) were written for this book. **proved**.
+- **Negative result.** The prediction of a delay of at least 20 times between the training error and the error over the clock from a large start (6 times), and of at most 5 times from a zero start (10 times). **failed**.
+- **New proof in Lean.** The covering bound on the mean distance to the nearest of the points, the sum of the loss of the whole trained layer over its directions, and flatness and the rescaled step for any loss (`the_mean_distance_to_the_nearest_of_the_points_is_at_least_two_over_three_root_pi_count`, `the_loss_of_the_whole_trained_layer_is_the_sum_of_the_losses_of_its_directions`, `any_loss_summed_over_all_shifts_is_the_same_at_every_squeeze`). Each restates a known argument. **proved**.
+- **Negative result.** Past the threshold the noise part of the error of the shortest fit need not fall as features are added when their amplitudes fall, shown on 4 waves and 7 places (`past_the_threshold_with_falling_amplitudes_the_noise_part_of_the_error_can_rise`). **proved**.
+- **Known.** One more observation never raises the variance of a least squares prediction (`one_more_training_place_never_raises_the_variance_of_a_prediction`). **proved**.
 - **Known.** The behaviour of a trained last layer: ridge regression, benign overfitting and the double descent peak of the variance (Hoerl and Kennard 1970; Belkin and others 2019; Bartlett and others 2020).
 - **Known.** Tent stacks as the example of what depth buys, and cosine and sine pairs as Fourier features (Telgarsky 2016; Yarotsky 2017; Tancik and others 2020).
 

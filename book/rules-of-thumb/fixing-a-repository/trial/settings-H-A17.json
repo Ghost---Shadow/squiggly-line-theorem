@@ -1,0 +1,10 @@
+{
+ "conv_kernel_sizes": [
+  3,
+  3
+ ],
+ "object_size": 28,
+ "normalisation": "none",
+ "optimizer": "adadelta",
+ "learning_rate": 1.0
+}

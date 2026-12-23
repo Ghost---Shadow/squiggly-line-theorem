@@ -244,7 +244,7 @@ difference is at most `d`, so the sum is at most `d` times the summed sizes.
 1, and a change that follows the signs of the weights reached it (to within `5e-16`). The control,
 the plain sum of the weights instead of the sum of sizes, was broken by a factor of up to 6720.
 
-For a **stack**, multiplying the layer bounds gives a bound (**argued**, not in Lean), and it is
+For a **stack**, multiplying the layer bounds gives a bound (**proved**, below), and it is
 loose. For eight layers of width 3 with different Gaussian weights the true worst case was a
 median 0.081 of the product (200 stacks; the largest was 0.71). At twelve layers it was 0.011.
 
@@ -431,8 +431,8 @@ theorem strided_convolution_moves_half_as_far_for_an_even_shift
 *Why it is true.* Output `p` of the strided layer is output `2p` of the layer. Moving the input by
 `2k` turns it into output `2p + 2k = 2 (p + k)`, which is strided output `p + k`.
 
-The theorem says nothing about an input shift by an odd number. That no output shift matches one is
-**measured**, below, not proved.
+The theorem says nothing about an input shift by an odd number. That no output shift matches one,
+for a suitable signal, is **proved** in Section 10.
 
 ![Three panels. Without a stride, the output of an input moved by 4 lies on the output moved by 4. With a stride of 2, an input moved by 4 lies on the strided output moved by 2. With a stride of 2 and an input moved by 3, the crosses match neither the strided output moved by 1 nor by 2.](shifts-pass-through-a-convolution-and-only-even-ones-through-a-stride.png)
 

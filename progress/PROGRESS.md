@@ -44,7 +44,7 @@ chapter lacks any of the four is also an item.
 <!-- burndown:start -->
 ![Burn-down chart: items still to do against the date, with the straight line to zero](../book/notes/burndown.svg)
 
-**ETA 2027-04-12.** 578.0 items are left. The pace so far is 37 items per working day (296 items ticked on 8 working days), and the project is worked on 1 day a week, so that is 15.6 more working days. That is a short history, and the items are not of equal size, so treat it as a guess, not a promise. 6 more items were ticked in overtime, outside the working day. They lower the items left and are not counted in the pace. As of 2026-12-23. The blue line is read from git (every commit that changed this list); the dashed line is the straight line to zero at that pace. When items are added to the list the blue line goes up; such a step is not counted in the pace.
+**ETA 2027-03-09.** 501.0 items are left. The pace so far is 47 items per working day (373 items ticked on 8 working days), and the project is worked on 1 day a week, so that is 10.7 more working days. That is a short history, and the items are not of equal size, so treat it as a guess, not a promise. 6 more items were ticked in overtime, outside the working day. They lower the items left and are not counted in the pace. As of 2026-12-23. The blue line is read from git (every commit that changed this list); the dashed line is the straight line to zero at that pace. When items are added to the list the blue line goes up; such a step is not counted in the pace.
 <!-- burndown:end -->
 
 ## Done
@@ -57,7 +57,7 @@ still count for the progress bar and the burn-down chart.
 <!-- done:start -->
 | Week of | Items done |
 |---|---|
-| [22 Dec 2026](progress-20261222.md) | 85 |
+| [22 Dec 2026](progress-20261222.md) | 162 |
 | [15 Dec 2026](progress-20261215.md) | 83 |
 | [8 Dec 2026](progress-20261208.md) | 34 |
 | [1 Dec 2026](progress-20261201.md) | 130 |
@@ -73,26 +73,11 @@ still count for the progress bar and the burn-down chart.
 
 The author, 23 Dec 2026: "focus on the real architecture and the claude skill including the hyperparameter script. Thats the main sell." The page is `book/connection-to-the-shape-of-a-network/real-architectures/`; the skill is `book/rules-of-thumb/`. The items on fixing a repository under "First priority (18 Dec)" below belong here too.
 
-- [ ] Real architectures: a second batch of pieces (batch normalisation and its dependence on the batch, the causal mask and the key-value cache, the gates of a real `nn.LSTM`, weight tying of the embedding and the last layer)
-- [ ] Real architectures: why a residual stack with a slope budget did not learn under plain SGD, and what repairs it
-- [ ] Real architectures: whether a pre-norm stack whose layers are copies of one layer trains worse than one initialised layer by layer, and how nearly equal the pushes of the copies stay during training
-- [ ] Real architectures: strides and pooling in the window theorem
-- [ ] Real architectures: the first Adam step with `eps` above zero, and the steps after the first
-- [ ] Real architectures: more than one seed and real data for what was measured (the depth-64 runs, the rank a LoRA adapter uses, the heads)
-- [ ] Fixing a repository: a trial of the entries A16, A17 and F11 (a residual network with no normalisation, a convolutional repository, a LoRA fine-tune)
-- [ ] Fixing a repository: finish trial C on nanoGPT, halted by the author on 23 Dec 2026 (in `trial/`: predictions, settings, reports and three full runs; the head-size-one run was cut at step 750, the run with no final normalisation was not started; no notebook output and no write-up)
 - [ ] A model that removes guesswork (the author, 23 Dec 2026: "Building a model is easy ... We want a model which removes guesswork"): the network with a slope budget trained one block at a time by a closed-form solve, measured on a real task, with the table of practitioners' questions it answers
-- [ ] A network with a slope budget: the slope limit of the assembled window-attention block (min gate, sparsemax over the offsets, clipped values) in Lean; the pieces and the weighted-average step are proved, and the block as first built measured 9.7 times its scale, so it needs a scaling that the proof gives
 - [ ] A network with a slope budget: why the cap on the solved matrix keeps about one percent of each block's fit on characters (2.61 nats against 1.34 with Adam), and a rule for the budget or the depth that closes the gap with nothing to tune
-- [ ] A network with a slope budget: a look-up task that a plain convolution stack cannot solve, to test attention from key, query and value channel groups (the first task was solved by the plain stack at 99.2%)
-- [ ] A network with a slope budget: a readout trained with cross-entropy with nothing to tune (the loss is convex in the readout)
 - [ ] A network with a slope budget: the largest singular value of a convolution computed exactly, and the model on images larger than MNIST
-- [ ] A network with a slope budget: its row in the tables of the variants
-- [ ] A network with a slope budget: what the second reader left: a figure for the section on the pieces, the Lean statement quoted for every name the page calls proved, the notebook headings on the page's section numbers, two diagrams with overlapping labels, and theorems for the rounding of the readout, the certificate after rounding and the whole stack run backwards
 - [ ] A network with a slope budget: the width, the budget and the stopping depth by a rule (one width was run, digits force no least budget, and the stopping rule did not fire in 8 blocks)
 - [ ] A network with a slope budget: that the hypotheses of the theorems hold for the weights as stored (the norms are checked in floating point, outside Lean)
-- [ ] Scaling laws (the author, 23 Dec 2026: "dig into scaling laws and create a page on that"): the page, with the law for the data proved and measured
-- [ ] Scaling laws: the law for inputs drawn at random instead of on a grid, and the lower limit (no method beats one over the dimension for the worst target)
 - [ ] Scaling laws: an exponent for the width of a trained network
 - [ ] Scaling laws: the law for the data with slope limits on the cube only (the theorem asks for them on the whole space), and why the measured exponent on digits (about a third) is far above one over the measured dimension (about fifteen)
 
@@ -100,36 +85,12 @@ The author, 23 Dec 2026: "focus on the real architecture and the claude skill in
 
 Each rebuilt page sent back a list of claims that could have a Lean theorem. The ones proved on 23 Dec are on the pages. These are left, one item per page.
 
-- [ ] Attention: a one-layer head's output crosses a level at most `n - 1` times; the best rate `1 / (n + d + 1)` for a linear head on in-context regression
-- [ ] Adam and clipping: Adam with memory and `eps = 0` does not see a rescaling of the loss; decay inside the gradient is scaled by Adam and decoupled decay is not; rounding through a deep stack
-- [ ] Cross-entropy: many classes on a linear model; on separable data the infimum is zero and is not attained; weight decay gives one minimiser; squared error on a sigmoid has a slope that vanishes for a confident wrong answer
 - [ ] Dropout: the minimiser with many features `(AᵀA + v diag c) w = Aᵀ y`; the gradient is the plain gradient plus `2 v m w`; the keep mask as a probability measure with mean one and variance `(1 - p) / p`; the best drop rate; the length of the minimiser falls as the variance grows
-- [ ] Convolution: `L` layers move by at most `(Σ|k|)^L` times the change of the input, and the bound is reached; the window of a strided stack; a shift by one is not carried by a stride; `U(S s) ≠ s` for some signal; aliasing of a cosine under a stride
-- [ ] Graph networks and diffusion: a sparse graph mixes in blocks; a link to the input has a fixed point with a spread; a baseline changes the noise and not the average push; overlap of random directions by Chebyshev; an averaged model does not see the moves it was averaged over
-- [ ] Normalisation: batch norm, layer norm and weight norm are scale invariant in the sense of `IS_SCALE_INVARIANT`; a step from `c w` at rate `η` is `c` times a step from `w` at rate `η / c²`
-- [ ] Position embeddings: a 2 by 2 score matrix is shift invariant exactly when it is a rotation times a scale; a rotary attention layer does not change under a shift of every position; a strict bound on the sinusoidal overlap off the diagonal
-- [ ] Fourier features: the slope of a Fourier-series lift is `√Σ(a_k k)²`; aliasing of a sampled wave; the variance of random features is at most `1 / D`; the Gaussian kernel for vectors; a lower bound on the lift distance
-- [ ] The GAN game: the payoff `x y - p y² / 2` converges exactly when `m < p` and `c (2p - m) < 4`; optimistic gradient steps; running averages of the two players; the cross-entropy game on one point
 - [ ] Ensembles and diffusion: Jensen for the log loss of an average; a blend of differing predictions is strictly better than the average member; the ideal denoiser tends to the mean of the examples at high noise, and to the mean of the nearest ones at low noise; a sampler with the ideal denoiser ends at a training example
-- [ ] Nearest neighbours and k-means: k-means stops after finitely many rounds; the gradient of the contrastive loss in the query; with `n (2r)^d < 1` some point of the cube is farther than `r` from all `n` points
-- [ ] The slope of a network: a ReLU applied coordinate by coordinate has slope limit one; a certificate from the lead over every other class; scaling one layer of a positive-homogeneous network leaves lead over product alone; the entropy of a softmax does not rise as it is cooled; the distance to a set is a critic of slope one
-- [ ] The kernel trick: the two ridge matrices are invertible for a positive decay; the leave-one-out error `c_i / (G⁻¹)_ii`; after any number of gradient steps the model is the start plus a sum of kernels at the examples; a matrix with `cᵀ K c ≥ 0` is `A Aᵀ`
-- [ ] The information bottleneck: errors are at least the inputs that share a place with a commoner label; the entropy of a layer is at most `log₂` of its places and does not rise under a further layer; a one-to-one layer keeps every place apart
-- [ ] The perceptron: no free lunch as a count over labellings for a learner that does not see the label at `x`; the margin of a unit direction is the distance to the boundary; scaling every example leaves the mistakes alone; a sure label has cross-entropy below any `ε` at some finite scores
-- [ ] Code length: the Occam bound for prefix-free rule descriptions; the chances of a next-label predictor add to one over all strings; the length of Laplace's rule; exactly `2^L` inputs fold to a level strictly between 0 and 1 and `2^(L-1) + 1` fold to zero
-- [ ] Storage capacity: Cover's count of the labellings a line through the origin can make; independent feature rows fit any labels; at most `(units + 1) / 2` sharp turns; softmax recall within `(n - 1) exp(-gap / T)` of the stored key; a table of rank `d` is at least `√(n - d)` from the identity
-- [ ] Radial basis functions: the bump matrix of distinct points is positive definite; ridge heights are at most `‖y‖ / λ`; the leave-one-out error; the slope limit of the unit bump is exactly `exp(-1/2)`; the far-from-centres bound in a normed space
-- [ ] Signed distance functions: `sign(y - model x)` times the distance has slope limit one; where the distance to a closed set is differentiable its gradient has length one; a full step to a nearest point lands on the set; a sphere-tracing sequence never passes the first hit
-- [ ] Neural collapse: unit vectors with every pair at most `-1/(K-1)` add to zero and have every pair equal to it; such vectors exist in `K - 1` dimensions and not in fewer; some pair is at most `√(2K/(K-1))` apart; three unit vectors that add to zero have every pair at `-1/2`
-- [ ] Why image models miscount: with `m` copies of one count and `n < m` of the next, the ideal denoiser at the rare count is pulled below half way exactly when the noise is above `gap / √(2 ln(m/n))`; the low-noise bound with duplicates; at an input half way the output is `a + gap n / (m + n)`; the smoothed zero-noise step has the half-way point as its only fixed point; the tighter window of a stack
-- [ ] The sources these pages name without a key: add them to `references.bib` and cite them (the list is in each page's section "What is not shown here" or its last report)
 
 ### Top priority (21 Dec): Fable reviews the variants tables
 
-- [ ] The strided layer on whole-number positions: past some number of strides the nearest distance grows again (measured, 23 Dec 2026); the bound in terms of the wavelength and the spacing of the samples, in Lean
-- [ ] A row of bumps with a random shift as a Lean instance of the theorem for any function
 - [ ] A trained ReLU network as a row of the tables (the habit cells of Folds wait for it)
-- [ ] What the loss cannot see as a row (a network with one hidden layer, dial width): decide
 
 Placeholder rows (the author, 22 Dec 2026: "create placeholder models/pages for which the n/a becomes open and put that in todo"). Every n/a cell of the tables now names the row where its question is asked. Where the book had no such model, a placeholder page was made, with every cell open. Each is to be worked in the five steps, and its cells filled:
 
@@ -137,25 +98,10 @@ Placeholder rows (the author, 22 Dec 2026: "create placeholder models/pages for 
 - [ ] Placeholder: a trained wave series (`book/connection-to-surfaces-and-waves/a-trained-wave-series/README.md`), for the training cells of the wave series
 - [ ] Placeholder: a deep network in its kernel regime (`book/why-networks-obey-it/a-deep-network-in-its-kernel-regime/README.md`), for depth separation and skip and norm of travel, the kernel, double descent and double descent for the egg carton
 - [ ] Placeholder: waves fitted to the primes (`book/connection-to-famous-problems/waves-fitted-to-the-primes/README.md`), for the training cells of the waves of the primes; check the source first
-- [ ] False vacuum: the frequency `√(2 × (energy − V))` for a smooth landscape, proved or bounded, and the count of zeros (Sturm) proved
-- [ ] False vacuum: the three predictions that failed through their wording (the count of zeros on a grid, what gets through the hump read past its far edge, the flat-pieces residual with the grid's own frequency), written again and run
-- [ ] A denoiser that runs heat backwards: the three checks that failed as written (C3, C11, C13), written again with tolerances that fit and run
-- [ ] A denoiser that runs heat backwards: weight decay in a network against more noise (the failed prediction P3), with the decay on the last layer only and more seeds
-- [ ] A denoiser that runs heat backwards: depth for a denoiser of points in many dimensions (open), and normalisation (not studied)
-- [ ] A denoiser that runs heat backwards: the slope of the ideal denoiser in several dimensions (the weighted covariance over the noise squared), in Lean
-- [ ] A denoiser that runs heat backwards: the density of noisy points is the heated density of the training points, in Lean, so that Tweedie's formula is stated for heat (22 Dec 2026: done for a bell only, `a_bell_with_noise_added_is_a_wider_bell`)
-- [ ] A denoiser that runs heat backwards: the failed prediction about `sin(12x)` (ratio 2.93 against 3), with more training points and more seeds
 - [ ] A denoiser that runs heat backwards: a network trained until it copies its training set, and the order in which the gentle and the steep parts are learned (the rows Benign overfitting and Spectral bias, now one network and one seed)
-- [ ] A tent stack on a clock: the questions still marked "not yet" in Section 15 (batch size, delayed generalisation on the clock, Adam and cross-entropy, how the noise part falls with more training places)
-- [ ] A tent stack on a clock: the wrong-label finder on a hard case (errors near the size of the noise, a target the waves do not contain)
 - [ ] A tent stack on a clock: `TentClock.lean` in the style of `book/notes/lean/STYLE.md`, by a helper (step 4)
-- [ ] A tent stack on a clock: the loss of the whole trained layer is the sum of the losses of its directions, in Lean (recollected; the matrix denoiser is proved, the layer written in its directions is not)
-- [ ] A tent stack on a clock: the test error past the threshold with amplitudes that are not equal (proved: at most the noise in the weights; measured: it falls) and the part that comes from the clean labels
-- [ ] A tent stack on a clock: the covering bound on the nearest distance on a clock, `2 / (3 × √(π × n))`, in Lean (23 Dec 2026: argued on the page, and measured at 1.12 times the bound on two new clock sizes, which is why the distance is level past the squeeze `√(n / 2)`)
-- [ ] A tent stack on a clock: the checks that failed as written (the control of C2, C18, C21a), written again with tolerances and controls that fit, and run
 - [ ] A tent stack on a clock: the same row for cross-entropy, and for a stack whose layers are trained too (the page [A deep network in its kernel regime](../book/why-networks-obey-it/a-deep-network-in-its-kernel-regime/README.md) holds that case)
 - [ ] The position-score transformer as a row: its 17 cells are open; a run that varies the squeeze, the depth, and the skips
-- [ ] The sources of the five placeholders are recollected: check each against the paper
 
 The cells of the second table that are still open or only argued, one item per column (made from `scripts/variants.tsv` on 22 Dec 2026, with the placeholder rows; a cell is settled by a proof, a measurement with the prediction written first, or a reason why the question cannot be asked):
 
@@ -177,42 +123,16 @@ The cells of the second table that are still open or only argued, one item per c
 - [ ] Variants tables, column **Edge of stability**: open for A model that learns, The egg carton transformer, Folds, The hyper egg carton, Depth against width, Double descent, The dimpled manifold, Convolution, Looped transformers, The lift, Gated layers, Parity is a zigzag, A stack of sine layers, A trained wave series, A deep network in its kernel regime, Waves fitted to the primes, The position-score transformer; argued, to be proved or measured, for Double descent for the egg carton
 - [ ] Variants tables, column **Same kernel**: open for A model that learns, The egg carton transformer, Folds, The hyper egg carton, Depth against width, The dimpled manifold, Convolution, Looped transformers, Gated layers, Parity is a zigzag, A stack of sine layers, A trained wave series, A deep network in its kernel regime, Waves fitted to the primes, The position-score transformer; argued, to be proved or measured, for Double descent for the egg carton, Double descent
 
-### First priority (18 Dec): with the skill and a repository, Claude fixes the hyperparameters
-
-- [ ] Fixing a repository: which of the four changes on MNIST gives the gain (one change at a time, three seeds)
-- [ ] Fixing a repository: a second feed-forward repository, trained with plain gradient descent, where O1 or O2 changes the learning rate
-- [ ] Theory of training a recurrent model (the author, 22 Dec 2026: "We havent done much theory crafting with RNNs let alone LSTMs"): what the book can say about the learning rate of an RNN or an LSTM
-- [ ] Fixing a repository: when O1 lowers a rate, is half the ceiling the right place (a rate 22% above the ceiling is cut by 59%)
-- [ ] Fixing a repository: whether clipping is why the language model at rate 20, above the ceiling of O1, did not grow (41 of 100 gradients were clipped; the cause was not tested)
-- [ ] Fixing a repository: a threshold barely passed (the size at 1.9998 against 2, the dead share at 0.116 against 0.1) decides as firmly as one passed by far
-- [ ] Fixing a repository: recurrent models (no layer gains, dropout inside `nn.LSTM` not seen), and a repository that trains with Adam
-- [ ] Fixing a repository: the trial notebook reads its records from the folder of the clone; make it read `trial/` and run again with the tool of today
-
 ### Training on paradoxical data (asked 19 Dec 2026)
 
 The same `x` with two different `y`. In the five steps of `CLAUDE.md`. Done on 22 Dec 2026 as the page "Two labels, one input" (`book/connection-to-double-descent/contradicting-labels/`); the author agreed to the name "contradicting labels" in place of "paradoxical data".
 
-- [ ] Contradicting labels: why the score at the contradicted input swings under plain gradient descent with cross-entropy, and whether training reaches the floor
-- [ ] Contradicting labels: the readings given for the two failed predictions of Section 6 (when the weights start to grow, the gap at which weight decay gives up)
-- [ ] Contradicting labels: naming the wrong label by counting the flagged pairs it is in; how to choose the slope limit and the tolerance of the rule on real data
-- [ ] Contradicting labels: a stronger weight decay against merging, and early stopping
 - [ ] Contradicting labels: inputs of more than one dimension, and more than two classes
-- [ ] Contradicting labels: the Lean file was written in the house style in one pass; a second reader for the style (step 4)
 
 ### The pages of "If you train models", to the quality of the double descent page and with everything proved (asked 22 Dec 2026)
 
 The author, 22 Dec 2026: "bring all the pages mentioned under 'If you train models' in README.md upto quality and proving everything". Three helpers read the 20 pages against the double descent page (22 Dec 2026): about 230 claims are not proved, about 160 of them were judged within reach of Lean.
 
-- [ ] Small steps: `N × (1 − cos(distance / N)^N)` tends to `distance² / 2`; more plates never hurt for any number of plates within a right angle; the lag `speed / stiffness` of a moving quadratic well
-- [ ] Bias and variance: the split for many directions with uncorrelated noise; the best floor for two directions (the root of the stated equation, and that it is the only one); the theorem of the best decay as a statement about a real fit with random noise
-- [ ] Compute budget: the best parameter count in closed form, that it is the only minimiser, and the growth `budget ^ (b / (a + b))`
-- [ ] Same kernel: gradient descent tends to the fit formula below the edge; a bound for every step when the kernels nearly agree; rotated features give equal answers under momentum and weight decay; the bound on the inverse from the smallest eigenvalue (now assumed); one example where Adam gives different answers
-- [ ] Travel: with tight features and a kernel that grows, the bigger model's travel is strictly smaller; the number of gradient steps bounded above and below from the strengths; some move attains the slope bound
-- [ ] The compute budget: a model term derived from a bound, not chosen
-- [ ] Batch size: any number of batches, as one theorem
-- [ ] Flat minima: the same for a layer of many units
-- [ ] Skips and normalisation: a branch of slope one that merges two inputs; the angle after `n` plates with a bypass halves its tangent each time and never reaches zero; the length after `n` such plates grows without limit
-- [ ] Slope: the two-labels floor on any metric space, and that some model reaches it; the smallest move when a label is attained
 - [ ] What the loss cannot see: equal first two moments give equal expected squared error; a ReLU network of any depth has expected squared output `2 × |x|² / d_in`; an output bias adds its mean square
 - [ ] Pruning and forgetting: the weights never move farther than the travel when a fit exists (without "must be fitted"); one new input moves the weights by exactly `(error / |features|²) × features`
 - [ ] Signals through depth: weights of mean zero and variance `v` give a unit of mean square `v × |x|²`, and half of it after a ReLU; layers of norm at most `g` grow the output and the gradient by at most `g ^ depth`; a stack of sigmoid layers has slope at most `(|w| / 4) ^ depth`

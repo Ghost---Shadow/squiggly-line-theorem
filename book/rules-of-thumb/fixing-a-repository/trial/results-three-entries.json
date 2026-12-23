@@ -1,0 +1,102 @@
+{
+ "runs": {
+  "A16 as it is | 0": {
+   "error": 0.0423,
+   "finite": true
+  },
+  "A16 changed | 0": {
+   "error": 0.0742,
+   "finite": true
+  },
+  "A16 as it is | 1": {
+   "error": 0.046,
+   "finite": true
+  },
+  "A16 changed | 1": {
+   "error": 0.0753,
+   "finite": true
+  },
+  "A16 as it is | 2": {
+   "error": 0.0508,
+   "finite": true
+  },
+  "A16 changed | 2": {
+   "error": 0.0904,
+   "finite": true
+  },
+  "A17 as it is | 0": {
+   "error": 0.012,
+   "finite": true
+  },
+  "A17 changed | 0": {
+   "error": 0.8865,
+   "finite": true
+  },
+  "A17 as it is | 1": {
+   "error": 0.0125,
+   "finite": true
+  },
+  "A17 changed | 1": {
+   "error": 0.8865,
+   "finite": true
+  },
+  "A17 as it is | 2": {
+   "error": 0.0103,
+   "finite": true
+  },
+  "A17 changed | 2": {
+   "error": 0.8865,
+   "finite": true
+  },
+  "F11 needed rank | 0": 32,
+  "F11 needed rank | 1": 33,
+  "F11 needed rank | 2": 34,
+  "F11 as it is | 0": {
+   "error": 0.1872,
+   "used": 1
+  },
+  "F11 changed | 0": {
+   "error": 0.0546,
+   "used": 11
+  },
+  "F11 as it is | 1": {
+   "error": 0.1464,
+   "used": 1
+  },
+  "F11 changed | 1": {
+   "error": 0.0497,
+   "used": 10
+  },
+  "F11 as it is | 2": {
+   "error": 0.1777,
+   "used": 1
+  },
+  "F11 changed | 2": {
+   "error": 0.0741,
+   "used": 10
+  }
+ },
+ "reports": {
+  "A16": {
+   "slope": 4.450573444366455,
+   "new": 0.0140431
+  },
+  "A17": {
+   "more": 12,
+   "new": "12 more layer(s) like the last one, or a dilation"
+  },
+  "F11": {
+   "needed": 32,
+   "new": 32
+  },
+  "F11 again": {
+   "used": 11,
+   "new": "left as it was"
+  }
+ },
+ "verdicts": {
+  "H34": false,
+  "H35": true,
+  "H36": true
+ }
+}

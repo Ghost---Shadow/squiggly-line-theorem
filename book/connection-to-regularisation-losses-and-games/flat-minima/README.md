@@ -466,11 +466,94 @@ figure of its own for this theorem (its Theorem 9).
 
 **What it means.** This is the second kind of rescaling, and the answer to it is the same as
 for the first: measure the error as a share of each weight. For a whole layer of many units
-it is not in Lean. In the trained network of Section 7, giving every one of the 128 hidden
+it is proved below. In the trained network of Section 7, giving every one of the 128 hidden
 units its own scale between 0.1 and 10 changed no output (4.5e-16), multiplied the sharpness
 by 62 and left the relative sharpness at 1.4744 (**measured**, one seed of scales).
 
 > **Key takeaway.** Errors that are shares of the weights see the function and not how it is split between two layers.
+
+### A layer of many units
+
+The same holds for a whole layer with a ReLU, `outer @ relu(inner @ input)`,
+where every unit has its own scale.
+
+```lean
+theorem scaling_each_unit_by_its_own_positive_scale_keeps_the_output_of_the_layer
+    {scale : Units → ℝ}
+    (scales_are_positive : ∀ unit, 0 < scale unit)
+    (outer : Units → ℝ)
+    (inner : Units → Axes → ℝ)
+    (input : Axes → ℝ) :
+    let scaled_outer := fun unit => outer unit / scale unit
+    let scaled_inner := fun unit axis => scale unit * inner unit axis
+    GET_LAYER_OUTPUT scaled_outer scaled_inner input
+      = GET_LAYER_OUTPUT outer inner input := by
+```
+
+```lean
+theorem the_cost_of_shifting_each_weight_of_a_layer_by_a_share_ignores_the_scales_of_the_units
+    {Cost : Type*}
+    {scale : Units → ℝ}
+    (scales_are_positive : ∀ unit, 0 < scale unit)
+    (get_cost : ((Axes → ℝ) → ℝ) → Cost)
+    (outer outer_share : Units → ℝ)
+    (inner inner_share : Units → Axes → ℝ) :
+    let shifted_cost := fun (an_outer : Units → ℝ) (an_inner : Units → Axes → ℝ) =>
+      get_cost (GET_LAYER_OUTPUT
+        (fun unit => an_outer unit * (1 + outer_share unit))
+        (fun unit axis => an_inner unit axis * (1 + inner_share unit axis)))
+    shifted_cost (fun unit => outer unit / scale unit)
+        (fun unit axis => scale unit * inner unit axis)
+      = shifted_cost outer inner := by
+```
+
+*Read aloud:* give every unit its own positive scale: the outputs do not change,
+and neither does any cost of shifting every weight by a share of itself.
+
+```lean
+theorem a_layer_with_a_unit_that_is_on_can_be_written_as_sharp_as_you_like
+    (outer : Units → ℝ)
+    (inner : Units → Axes → ℝ)
+    (input : Axes → ℝ)
+    {the_unit : Units}
+    (the_unit_is_on : 0 < GET_UNIT_INPUT inner input the_unit)
+    (bound : ℝ) :
+    ∃ scale : Units → ℝ, (∀ unit, 0 < scale unit)
+      ∧ GET_LAYER_OUTPUT (fun unit => outer unit / scale unit)
+          (fun unit axis => scale unit * inner unit axis) input
+        = GET_LAYER_OUTPUT outer inner input
+      ∧ bound < GET_LAYER_STRENGTH (fun unit => outer unit / scale unit)
+          (fun unit axis => scale unit * inner unit axis) input := by
+```
+
+```lean
+theorem no_scaling_of_the_units_is_flatter_than_twice_the_input_length_times_the_output
+    {scale : Units → ℝ}
+    (scales_are_positive : ∀ unit, 0 < scale unit)
+    (outer : Units → ℝ)
+    (inner : Units → Axes → ℝ)
+    (input : Axes → ℝ) :
+    let input_length := Real.sqrt (∑ axis, input axis ^ 2)
+    let strength := GET_LAYER_STRENGTH (fun unit => outer unit / scale unit)
+      (fun unit axis => scale unit * inner unit axis) input
+    2 * input_length * |GET_LAYER_OUTPUT outer inner input| ≤ strength := by
+```
+
+*Read aloud:* if one unit is on at an input, some scales keep the output and make
+the strength there larger than any bound; and no scales make it smaller than
+twice the length of the input times the size of the output (**proved**).
+
+**Why it is true.** A ReLU passes a positive scale through, unit by unit.
+Shifting every weight by a share and then scaling is the same as scaling and
+then shifting, so the shifted outputs agree too. For a unit that is on, the
+squared output of its ReLU grows as the scale squared. For the floor, each
+unit's two parts have a product that the scale does not change.
+
+The **strength** here is the squared length of the gradient of the output at one
+input, for weights where no unit sits exactly at zero. It is the sharpness of a
+squared error at a fit on that one input. The theorems are for one input, one
+output and one hidden layer. The sharpness over a whole data set is not in
+them.
 
 ## 10. What trained networks do
 
@@ -553,10 +636,12 @@ is the part that is not: twice the size of the output, which the function fixes.
 
 ## What is not shown
 
-- **Deep networks, exactly.** Theorem 4 is one hidden unit and Theorems 3 and 6 are two
-  weights. For a layer of many units the invariance is **measured** (Sections 7 and 9) and
-  not in Lean. The floor for a chain of weights is **measured** and not in Lean. The floor of
-  the sharpness over all ways of writing a deep ReLU network is not derived here. **Open.**
+- **Deep networks, exactly.** One hidden layer of many units is **proved** (Section 9), for
+  the strength at one input. The sharpness over a data set is the largest eigenvalue of a sum
+  of such terms over the inputs, and no theorem here bounds that sum. The floor for a chain of
+  weights is **measured** and not in Lean. The floor of the sharpness over all ways of writing
+  a deep ReLU network is not derived here: with several layers the scales of neighbouring
+  layers are tied, and the minimum over them has no formula in this file. **Open.**
 - **Whether flat valleys generalise once the units are fixed.** Section 10 is one small
   test, twelve networks and one seed. It is not an answer. **Open.**
 - **Why a flat place should mean a small gap.** Theorem 5 says an error in the weights of a
@@ -615,6 +700,9 @@ The theorems are small cases of known facts; a prediction that failed and the me
 - **New measurement.** In a trained ReLU network, scaling one layer by 10 and the next by 1/10 changed no output and made the loss 56 times sharper, while the relative sharpness did not move. One seed. **measured**.
 - **New measurement.** Across the twelve networks the final sharpness had a rank correlation of -0.97 with the learning rate. One seed. **measured**.
 - **New proof in Lean.** The cost of shifting each of two layers by a share of itself does not change when the layers are rescaled, and a fit can be made as sharp as you like by rescaling; the proofs checked by Lean (`the_cost_of_shifting_each_layer_by_a_share_of_itself_does_not_change_under_scaling_the_layers`, `a_fit_can_be_made_as_sharp_as_you_like`) were written for this book. **proved**.
+- **New proof in Lean.** The same facts for a hidden layer of many units, each with its own
+  scale (`the_cost_of_shifting_each_weight_of_a_layer_by_a_share_ignores_the_scales_of_the_units`).
+  **proved**.
 - **Known.** Reparametrisation makes sharpness arbitrary (Dinh and others, 2017), and adaptive sharpness, which measures shifts relative to the weights (Kwon and others, 2021).
 - **Known.** Training at the edge of stability, where the sharpness settles near two over the learning rate, and flatter minima from large rates and small batches (Keskar and others, 2017).
 

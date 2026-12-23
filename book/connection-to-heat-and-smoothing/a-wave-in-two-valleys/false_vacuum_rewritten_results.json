@@ -1,0 +1,44 @@
+{
+ "device": "CPU",
+ "seed": 0,
+ "R1": {
+  "held": true,
+  "control_fails": true,
+  "wrong_by_ratios": {
+   "page": [],
+   "tilt 3": [],
+   "height 40": []
+  },
+  "wrong_raw": {
+   "page": [],
+   "tilt 3": [
+    0
+   ],
+   "height 40": [
+    0,
+    1
+   ]
+  }
+ },
+ "R2": {
+  "tilt 3": {
+   "states": 6,
+   "slope": 1.0020133983233679,
+   "old_slope": 0.5416481410514283,
+   "held": true
+  },
+  "height 40": {
+   "states": 7,
+   "slope": 1.0056814622169727,
+   "old_slope": 0.5459107313121825,
+   "held": true
+  }
+ },
+ "R3": {
+  "held": true,
+  "control_fails": true,
+  "fits": 114,
+  "worst_own": 7.26565048523463e-12,
+  "worst_plain": 0.0025214967889480243
+ }
+}

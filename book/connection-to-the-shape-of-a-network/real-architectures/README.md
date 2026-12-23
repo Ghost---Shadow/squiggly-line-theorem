@@ -1,11 +1,11 @@
-# Real architectures: six questions the proofs answer
+# Real architectures: questions the proofs answer
 
 **Proofs:** [`RealArchitectures.lean`](RealArchitectures.lean), built on [`Residual.lean`](../../fundamentals-skips-and-normalisation/skips-and-normalisation/Residual.lean) and [`Mixtures.lean`](../capacity-and-compression/Mixtures.lean).
-**Experiments:** [`real_architectures.ipynb`](real_architectures.ipynb), with its [predictions](PREDICTIONS.md), the [follow-up](PREDICTIONS-2.md) the [predictions for mixed layers](PREDICTIONS-3.md), for [a head of size one](PREDICTIONS-4.md) and for [the branch directions](PREDICTIONS-5.md).
+**Experiments:** [`real_architectures.ipynb`](real_architectures.ipynb), with its [predictions](PREDICTIONS.md), the [follow-up](PREDICTIONS-2.md) the [predictions for mixed layers](PREDICTIONS-3.md), for [a head of size one](PREDICTIONS-4.md) and for [the branch directions](PREDICTIONS-5.md). The second batch of pieces is in [`second_pieces.ipynb`](second_pieces.ipynb) ([predictions](PREDICTIONS-6.md)), strides and Adam after step one in [`strides_and_adam.ipynb`](strides_and_adam.ipynb) ([predictions](PREDICTIONS-9.md)).
 **In the repository:** the notebook, its [results](real_architectures_results.json) and the figures, in the folder of this page.
 
-> **Why it matters.** Six questions that come up when you build a real model,
-> from a deep residual stack to a LoRA adapter, each get an answer that can be
+> **Why it matters.** Questions that come up when you build a real model, from
+> a deep residual stack to a LoRA adapter, each get an answer that can be
 > checked, and each answer says where it stops.
 >
 > **Where it fits.** This page is an application of tools from the book to
@@ -15,18 +15,24 @@
 
 | question | short answer | what to do | status |
 |---|---|---|---|
-| Keep a deep residual network from blowing up? | Branches of slope `budget / depth` give a stack of slope at most `e ^ budget` | Scale each branch down with the depth, and check that the branches still learn | **proved** (slope), **measured** (training), **failed** (all four repairs) |
+| Keep a deep residual network from blowing up? | Branches of slope `budget / depth` give a stack of slope at most `e ^ budget` | Scale each branch down with the depth, and under plain SGD raise the branch rate by the depth | **proved** (slope, size of a step), **measured** (training) |
 | Why warm up Adam? | The first step moves every weight with a gradient by the learning rate | Warm up; never set `eps` to 0 | **proved** (step one), **measured** |
 | What rank does a LoRA adapter need? | At least the rank of the change the task needs | Look at the rank the trained adapter uses | **proved** (limit), **measured**, **failed** (rank control at 16, floor through the network) |
 | How many heads at a given width? | One head's score table has rank at most `width / heads`; at head size 1 it has one order of the tokens, or its reverse | Head size 1 lost 0.3 points on our toy task | **proved** (rank), **failed** (accuracy drop) |
 | How large does a pre-norm stream get? | At most the start plus one limit per block; equal branches add in full, branches at right angles in squares | Keep the final norm; initialise layers one by one | **proved** (bound and the two ideal cases), **measured**, **argued** (link between them) |
 | How deep to see a whole object? | The window is one side radius per layer, summed, on each side | Sum the radii, then leave a wide margin | **proved** (window), **failed** (half-window guess) |
+| Does batch normalisation mix the examples? | In training mode yes: in a batch of two only which value is larger is left | Use evaluation mode to judge one example | **proved**, **measured** |
+| Is a key-value cache right? | With a causal mask, added tokens change no earlier output | Reuse the keys and values | **proved**, **measured** |
+| What do the gates of an LSTM limit? | The memory grows by at most 1 at each step | Do not read the slope through time off the forget gates alone | **proved** (growth), **measured** |
+| What does weight tying do before training? | A stream that did not move predicts the token read | Do not expect it of an untrained model | **proved**, **failed** (at 90 percent) |
+| What do strides and pooling do to the window? | Each layer's reach counts times the product of the earlier strides | Add `(kernel - 1) × dilation × jump` | **proved**, **measured** |
+| Is an Adam step bounded after step one? | Yes, by a number set by the decays, which is above 1 | Do not count on one learning rate per step | **proved**, **measured** |
 
-**How to read this page.** Sections 1 to 9 hold thirteen theorems (sections 2
-and 3 have two each, section 7 has three), ordered so that the theorems resting on earlier results
-come first. Each section gives plain words, the Lean, the idea, an
-example by hand and a measured number. Section 10 says what to do. If you train
-models, read the table and section 10.
+**How to read this page.** Sections 1 to 15 hold the theorems, one question to
+a section. Sections 1 to 9 are the first batch of pieces and sections 10 to 15
+the second. Each section gives plain words, the Lean, the idea, an example by
+hand and a measured number. Section 16 says what to do. If you train models,
+read the table and section 16.
 
 **Prerequisites.** Matrices and their rank, the slope of a function (its
 **Lipschitz constant**: how many times farther apart two outputs can be than
@@ -37,7 +43,8 @@ their inputs), and [Preliminaries](../../front-and-back-matter/preliminaries/REA
 literature, not checked here), **failed** (a prediction that did not hold),
 **open**.
 
-**About the numbers.** One seed for every number. A measured slope is a
+**About the numbers.** One seed for every number, except where three seeds are
+named. A measured slope is a
 **lower** estimate (the largest ratio found), so it can sit below the true
 slope. Lines named C check a proved statement and have a control that should
 fail; lines named H are hypotheses that no theorem proves.
@@ -113,8 +120,104 @@ The follow-up asked each of four repairs to reach half the linear error,
 
 ![Test error against training step for depth 64. Scale 1/64 with SGD stays on the linear model; learned scales start to leave it after about 1500 steps; scale 1/64 with Adam falls to 0.005. The run with scale 1/8 diverged after its first point and draws no line.](depth-64-follow-up.png)
 
-> **Key takeaway.** A budget keeps the slope tame at any depth. It does not make
-> the branches learn: check that against a model without them.
+**Why it did not learn, and what repairs it.** A branch multiplied by `scale`
+has a gradient `scale` times as large, and its output is multiplied by `scale`
+again. One step of gradient descent therefore moves the stack by the square of
+the scale (**proved** for branches linear in their weights:
+`one_gradient_step_moves_a_stack_of_scaled_branches_by_the_scale_squared`).
+With the budget shared over the depth, the whole stack moves one over the depth
+as far as one unscaled branch, and a branch rate larger by the factor `depth`
+takes this out (**proved**:
+`a_stack_with_a_slope_budget_moves_one_over_the_depth_as_far_at_each_step`). For
+a ReLU branch this holds to first order only (**argued**).
+
+```lean
+theorem one_gradient_step_moves_a_stack_of_scaled_branches_by_the_scale_squared
+    {Space : Type*} [NormedAddCommGroup Space] [InnerProductSpace ℝ Space]
+    {depth : ℕ}
+    (weights features : Fin depth → Space)
+    (base scale rate loss_slope : ℝ) :
+    let output := fun branch_weights : Fin depth → Space =>
+      base + ∑ branch, scale * inner ℝ (branch_weights branch) (features branch)
+    let stepped_weights := fun branch =>
+      weights branch - (rate * (loss_slope * scale)) • features branch
+    output stepped_weights - output weights
+      = -(rate * loss_slope * (scale ^ 2 * ∑ branch, ‖features branch‖ ^ 2)) := by
+```
+
+*Read aloud:* one step changes the output by minus the rate, times the slope of
+the loss, times the scale squared, times the sum of the squared feature sizes.
+
+```lean
+theorem a_stack_with_a_slope_budget_moves_one_over_the_depth_as_far_at_each_step
+    {Space : Type*} [NormedAddCommGroup Space] [InnerProductSpace ℝ Space]
+    {depth : ℕ}
+    (depth_pos : 0 < depth)
+    (weights features : Fin depth → Space)
+    (feature_size : ℝ)
+    (features_have_one_size : ∀ branch, ‖features branch‖ = feature_size)
+    (base budget rate loss_slope : ℝ) :
+    let scale := budget / depth
+    let output := fun branch_weights : Fin depth → Space =>
+      base + ∑ branch, scale * inner ℝ (branch_weights branch) (features branch)
+    let stepped_with := fun step_rate : ℝ => fun branch =>
+      weights branch - (step_rate * (loss_slope * scale)) • features branch
+    let move_of_one_branch := -(rate * loss_slope * (budget ^ 2 * feature_size ^ 2))
+    output (stepped_with rate) - output weights = move_of_one_branch / depth
+      ∧ output (stepped_with (rate * depth)) - output weights = move_of_one_branch := by
+```
+
+*Read aloud:* with scale `budget / depth` the step is one over the depth of that
+of one branch, and with the rate times the depth it is the full step.
+
+**By hand.** Four branches, each scaled by 1/4: each one moves by 1/16 of what it
+would unscaled, and four of them together by 1/4.
+
+![Schematic: the gradient of a branch weight carries the scale once, and the output of the branch carries it again.](diagram-branch-scale-twice.png)
+
+**On the run of this page** ([`slope_budget_training.ipynb`](slope_budget_training.ipynb),
+[predictions](PREDICTIONS-7.md), one seed). Plain SGD at 0.05 for the linear
+layers, and `0.05 × depth` for the branch weights:
+
+| run | error after 2000 steps |
+|---|---|
+| linear model | 0.131 |
+| depth 64, one rate | 0.131 (0.129 after 8000 steps) |
+| depth 16, branch rate × 16 | 0.037 |
+| depth 64, branch rate × 64 | 0.044 |
+| depth 256, branch rate × 256 | 0.045 |
+
+The first step moved the output by about 0.06 at depths 16, 64 and 256 with the
+raised rate, and by 0.0042, 0.0009 and 0.0002 with one rate (C15). All three
+predictions held: below half the linear error at depth 64 (H20), also at 16 and
+256 (H21), and four times the steps do not help without the raised rate (H22)
+(**measured**). The learned scales of the table above did not do this.
+
+![Test error against step. With the branch rate times the depth the stacks of depth 16, 64 and 256 leave the linear model; with one rate depth 64 stays on it.](slope-budget-branch-rate.png)
+
+> **Key takeaway.** A budget keeps the slope tame at any depth. Under plain SGD
+> raise the rate of the branch weights by the depth, and check the branches
+> against a model without them.
+
+**Three seeds, and real data** ([`more_seeds_and_real_data.ipynb`](more_seeds_and_real_data.ipynb),
+[predictions](PREDICTIONS-10.md)). The depth 64 runs, 2000 steps, on the toy task
+and on MNIST, lowest and highest of three seeds:
+
+| run | toy task, squared error | MNIST, test error rate |
+|---|---|---|
+| linear model | 0.132 to 0.133 | 7.8 to 8.1 percent |
+| scale 1/64, plain SGD | 0.131 to 0.133 | 7.3 to 7.4 percent |
+| branch rate × 64 | not run | 3.7 to 3.8 percent |
+| learned scale from 1/64 | 0.084 to 0.143 | not run |
+| scale 1/64, Adam | 0.0046 to 0.0053 | 3.0 to 3.1 percent |
+
+All four predictions held on every seed: plain SGD stays at the linear model on
+the toy task while Adam does not (H26), the learned scale does not reach half the
+linear error (H27), on MNIST plain SGD gains less than one point on the linear
+model (H28), and the raised branch rate gains more than two (H29)
+(**measured**).
+
+![Left: MNIST test error of the depth 64 runs by seed. Middle: the rank a LoRA adapter uses against its rank. Right: test error against the number of heads.](more-seeds-and-real-data.png)
 
 ## 2. More heads at one width give score tables of lower rank
 
@@ -209,8 +312,20 @@ parts of the block may supply it (**argued**, not tested).
 
 ![Left: singular values of one head's score table fall to rounding level after the 32nd, 8th and 2nd value for 2, 8 and 32 heads. Right: accuracy of the sorting model is high and nearly flat from 1 to 64 heads.](heads-rank-and-accuracy.png)
 
+**Three seeds, and real data** (the notebook of section 1). Sorting again, and
+MNIST read as 28 rows of 28 pixels, test error rates over three seeds:
+
+| heads at width 64 | 1 | 4 | 8 | 16 | 64 |
+|---|---|---|---|---|---|
+| sorting, percent | 0.8 to 1.0 | 0.4 to 6.2 | 0.3 to 0.5 | 0.4 to 2.0 | 0.4 to 0.9 |
+| MNIST rows, percent | 4.1 to 4.3 | 2.8 to 3.4 | 2.5 to 3.1 | 2.4 to 3.0 | 2.0 to 2.9 |
+
+Head size one (64 heads) lost less than 5 points of sorting accuracy on every
+seed (H32) and was within 1 point of 8 heads on MNIST rows (H33)
+(**measured**). On the real data the worst choice was one head.
+
 > **Key takeaway.** A head of size one can rank the tokens in only one way, or
-> backwards. This task did not feel it.
+> backwards. Neither task here felt it.
 
 ## 3. The kept share of a stack with a slope budget
 
@@ -393,6 +508,18 @@ the needed rank.
 
 ![Left: the singular values of the change made by a rank 4 adapter, four large and the rest at rounding level. Right: error against adapter rank; with the loss at the layer it lies on the floor, with the loss at the network output it lies above.](adapter-rank-and-error.png)
 
+**Three seeds on real data** (the notebook of section 1). A 784-256-10 network
+trained on MNIST, then an adapter on its first layer for the same digits turned
+by a quarter turn:
+
+| adapter rank | 1 | 4 | 16 | 64 |
+|---|---|---|---|---|
+| rank used (nine tenths of the square) | 1 | 3 or 4 | 10 | 10 |
+| test error, percent | 34 to 38 | 9.4 to 10.0 | 4.8 to 6.2 | 5.7 to 7.1 |
+
+A rank 64 adapter used 10 directions (H30, held), and rank 16 did no worse than
+rank 64 (H31, held) (**measured**).
+
 > **Key takeaway.** The adapter's rank is a ceiling, and a trained adapter need
 > not reach it.
 
@@ -545,6 +672,21 @@ angles, so that these two theorems explain the powers 1.17 and 0.68 is
 reading is that the copies' outputs grow more alike with depth (**argued**, not
 measured).
 
+**Do the copies train worse?** ([`cloned_layers_training.ipynb`](cloned_layers_training.ipynb),
+[predictions](PREDICTIONS-8.md), three seeds.) Thirty-two layers of this kind read
+an MNIST image as 28 rows, trained for 1000 steps with AdamW. The stack of
+copies had test error rates of 3.8, 3.1 and 4.6 percent, the stack initialised
+one by one 3.2, 2.8 and 3.3 percent: higher on every seed, by 0.7 points in the
+mean, more than the spread of 0.5 points (H23, held, **measured**). The pushes
+of the copies stay alike but not equal. Their mean cosine was 0.79 to 0.91
+before the first step, 0.53 to 0.59 after 100 steps and 0.49 to 0.51 after 1000,
+against 0.23 to 0.26 for the other stack, which starts near 0 and rises (H24 and
+H25, held, **measured**).
+
+![Left: training loss of the batch for six runs, copies and one by one. Right: mean cosine of the pushes against the step, falling from about 0.85 to 0.5 for the copies and rising from 0 to 0.25 for the others.](cloned-layers-training.png)
+
+![Schematic: pushes that are nearly equal add up to a long arrow, pushes in different directions partly cancel.](diagram-pushes-add-or-cancel.png)
+
 A branch that sees only `stream / size` reacts less to a change of the same
 length when the stream is large; see
 `slope_of_a_scale_invariant_loss_is_divided_by_the_scale` for the matching
@@ -654,7 +796,355 @@ dilations the sum would be 8 (the graph of section 8).
 
 > **Key takeaway.** Add up `dilation × (kernel - 1) / 2` over the layers.
 
-## 10. What to do with it
+## 10. Batch normalisation reads the whole batch
+
+**Question.** Does the output for one example depend on the other examples?
+
+**In plain words.** In training mode, batch normalisation subtracts the mean of
+the batch and divides by its spread. The results add to zero over the batch
+(**proved**: `batch_normalised_values_of_a_batch_add_to_zero`), so one
+example's output fixes the total of all the others. In a batch of two, the
+larger value comes out as exactly 1 and the smaller as -1, whatever the two
+values are (**proved**:
+`in_a_batch_of_two_batch_norm_keeps_only_which_example_is_larger`).
+
+```lean
+theorem batch_normalised_values_of_a_batch_add_to_zero
+    {batch_size : ℕ}
+    (batch_size_pos : 0 < batch_size)
+    (values : Fin batch_size → ℝ) :
+    ∑ example_index, NORMALISE_OVER_THE_BATCH values example_index = 0 := by
+```
+
+*Read aloud:* for any batch of at least one example, the normalised values add
+to zero.
+
+```lean
+theorem in_a_batch_of_two_batch_norm_keeps_only_which_example_is_larger
+    {larger smaller : ℝ}
+    (smaller_lt_larger : smaller < larger) :
+    let batch : Fin 2 → ℝ := ![larger, smaller]
+    NORMALISE_OVER_THE_BATCH batch 0 = 1
+      ∧ NORMALISE_OVER_THE_BATCH batch 1 = -1 := by
+```
+
+*Read aloud:* of two different values, the larger is normalised to 1 and the
+smaller to -1.
+
+**Why it is true.** The differences from the mean add to zero, and dividing all
+of them by one number keeps that. With two values the mean is halfway between
+them, so both differences have the size of half the gap, and the spread is that
+same size.
+
+**By hand.** The value 0 next to -1: mean -0.5, spread 0.5, so 0 comes out as
+1. The value 0 next to 1: mean 0.5, spread 0.5, so it comes out as -1.
+
+![Schematic drawn from the example: the value 0 comes out as plus one next to minus one, and as minus one next to plus one.](diagram-batch-of-two.png)
+
+**On real models** ([`second_pieces.ipynb`](second_pieces.ipynb), one seed).
+`nn.BatchNorm1d` gave 1 and -1 on 1000 random pairs to within 6 × 10⁻¹⁴, with
+`eps=1e-30` since PyTorch refuses 0 in training mode (C12, **measured**). On an
+untrained ResNet-18, replacing the other 31 images of a batch changed the output
+for the first image by 19 to 23 percent of its size in training mode, and by
+exactly nothing in evaluation mode (H17, **measured**).
+
+![Left: the relative change of one ResNet-18 output, about 0.2 for each of four other sets of companions, in training mode. Right: the largest memory of an nn.LSTM stays below the number of steps.](batch-norm-and-lstm.png)
+
+> **Key takeaway.** In training mode a batch-normalised network is a function of
+> the batch. In evaluation mode it is a function of the example.
+
+## 11. A causal mask makes the key-value cache right
+
+**Question.** May the keys and values of earlier tokens be stored and used again?
+
+**In plain words.** With a causal mask no output reads a later token. So adding
+tokens changes no earlier output, at any depth, and what was computed for the
+earlier tokens can be kept. These are the theorems
+`causal_attention_layer_is_causal`, `a_stack_of_causal_layers_is_causal` and
+`stored_outputs_stay_right_when_tokens_are_added` of
+[Long context](../../connection-to-transformers/long-context/README.md)
+(**proved**, for layers that are attention only; a block with normalisation and
+a feed-forward part acting at each position is causal too, **argued** in the
+sense that no statement here covers it).
+
+```lean
+theorem stored_outputs_stay_right_when_tokens_are_added
+    (scores : List (Value → Value → ℝ))
+    (values : List (Value → Value))
+    (inputs : TokenSequence Value)
+    (longer_inputs : TokenSequence Value)
+    (last : ℕ)
+    (same_up_to_last :
+      ∀ position ≤ last, inputs position = longer_inputs position) :
+    let layers : List (SequenceLayer Value) :=  -- layer number k uses scores[k] and values[k]
+      List.zipWith APPLY_CAUSAL_ATTENTION scores values
+    let stack : SequenceLayer Value :=
+      layers.foldr (fun layer rest => rest ∘ layer) id
+    let outputs_are_unchanged : Prop :=
+      ∀ position ≤ last, stack inputs position = stack longer_inputs position
+    outputs_are_unchanged := by
+```
+
+*Read aloud:* if two sequences agree up to a position, a stack of causal
+attention layers gives the same outputs up to that position.
+
+**Why it is true.** Each layer reads only up to its own position, so what was
+equal before a layer is equal after it.
+
+**By hand.** Three tokens are in the cache and a fourth arrives. Its output
+needs its own query against four keys. The three earlier outputs do not read
+the fourth token and stay as they are.
+
+![Schematic: three stored keys and values and one new pair all feed the output of the fourth token.](diagram-key-value-cache.png)
+
+**On real models** (C13, **measured**). Three pre-norm
+`nn.TransformerEncoderLayer`s with a causal mask: changing the tokens after
+position 12 changed the first 12 outputs by exactly nothing, and a cache built
+on the layers' own weights gave the outputs of the full pass to within
+1.3 × 10⁻¹⁵. Without the mask the first 12 outputs moved by 0.55.
+
+> **Key takeaway.** The cache is exact, not an approximation. Batch
+> normalisation or any other operation across positions would break it
+> (**argued**).
+
+## 12. The gates of a real `nn.LSTM`
+
+**Question.** What do the gates limit in an LSTM whose gates depend on its state?
+
+**In plain words.** `nn.LSTM` computes its gates with a sigmoid and its
+candidate with `tanh`, from the input and the hidden state. Whatever they depend
+on, the forget gate and the input gate lie between 0 and 1 and the candidate
+between -1 and 1, so the memory grows by at most 1 at each step (**proved**:
+`the_memory_of_an_lstm_grows_by_at_most_one_at_each_step`).
+
+```lean
+theorem the_memory_of_an_lstm_grows_by_at_most_one_at_each_step
+    (forget_gates input_gates candidates : ℕ → ℝ)
+    (forget_gate_is_a_share : ∀ step, 0 ≤ forget_gates step ∧ forget_gates step ≤ 1)
+    (input_gate_is_a_share : ∀ step, 0 ≤ input_gates step ∧ input_gates step ≤ 1)
+    (candidate_is_at_most_one : ∀ step, |candidates step| ≤ 1)
+    (step_count : ℕ)
+    (cell : ℝ) :
+    |RUN_CELL forget_gates input_gates candidates step_count cell| ≤ |cell| + step_count := by
+```
+
+*Read aloud:* after `step_count` steps the memory is at most its starting size
+plus `step_count`.
+
+**Why it is true.** A step keeps a share of the memory, which is no larger than
+the memory, and adds a share of a number of size at most 1.
+
+**By hand.** Both gates open and the candidate 1: the memory goes 0, 1, 2, 3.
+The bound is reached.
+
+![Schematic: the memory passes from step to step through the forget gate, and reaches the next gates only through the hidden state.](diagram-lstm-two-roads.png)
+
+**On real models** (C14, **measured**). An `nn.LSTM` with weights three times
+the usual size reached 0.99 times `t` at most over 200 steps, and a cell with
+its gates set open by hand reached 200 after 200 steps.
+
+**The second road** (H18, held). The theorem
+`cell_slope_is_the_forget_gate` of
+[Skips and normalisation](../../fundamentals-skips-and-normalisation/skips-and-normalisation/README.md)
+holds the gates fixed. A real memory also changes the hidden state, which
+changes the later gates. At step 20 the derivative of the memory by the starting
+memory was 6.9 × 10⁻⁴, about 230 times the product of the forget gates of the
+same run (2.9 × 10⁻⁶) (**measured**, one network). So the product of the forget
+gates is not the slope of a real LSTM through time.
+
+> **Key takeaway.** The memory cannot blow up faster than one per step. How
+> sensitive it is to the past is not read off the forget gates alone.
+
+## 13. Tied weights, before any training
+
+**Question.** What does a model with tied weights predict before its blocks have
+learned anything?
+
+**In plain words.** **Weight tying** uses one matrix both to embed a token and
+to score it at the last layer (Press and Wolf 2017, **recollected**). The score of a token is then
+the inner product of the stream with that token's embedding. If all embeddings
+have one length and the stream is still the embedding of the token just read,
+that token scores highest (**proved**:
+`with_tied_weights_a_stream_that_did_not_move_predicts_the_token_it_read`).
+
+```lean
+theorem with_tied_weights_a_stream_that_did_not_move_predicts_the_token_it_read
+    {Token Stream : Type*} [NormedAddCommGroup Stream] [InnerProductSpace ℝ Stream]
+    (embedding : Token → Stream)
+    (length : ℝ)
+    (every_embedding_has_one_length : ∀ token, ‖embedding token‖ = length)
+    (token_read other_token : Token)
+    (embeddings_differ : embedding other_token ≠ embedding token_read) :
+    let score := fun token => inner ℝ (embedding token) (embedding token_read)
+    score other_token < score token_read := by
+```
+
+*Read aloud:* the embedding of the token read scores itself above every other
+embedding of the same length.
+
+**Why it is true.** The squared distance between two different embeddings of one
+length is twice the squared length minus twice their inner product, and it is
+positive.
+
+**By hand.** Embeddings (1, 0) and (0.6, 0.8), both of length 1. The stream
+(1, 0) scores them 1 and 0.6.
+
+![Schematic: a token is embedded as e, and the score of the same token, the squared length of e, is above the score of any other token.](diagram-tied-weights.png)
+
+**On a model of GPT-2's kind** (H19, **failed**). Two pre-norm blocks, width
+128, 1000 tokens, weights drawn with spread 0.02, untrained. The prediction was
+that the input token has the largest logit at 90 percent of the positions or
+more. It was 19 percent. With the blocks left out it was 100 percent, and so was
+the setting of the theorem (**measured**, one seed). The blocks of an untrained
+model already move the stream far enough to break the tie: the condition "the
+stream did not move" is not met by default.
+
+> **Key takeaway.** Tying starts a model with a pull towards repeating its
+> input. In the model measured here the untrained blocks mostly undid it.
+
+## 14. Strides and pooling widen the window by the product of the strides
+
+**Question.** What do strides and pooling do to the receptive field?
+
+**In plain words.** A layer with a **stride** reads around `stride × position`.
+A convolution with a stride and a pooling layer both do. In a stack each layer
+widens the window by its own reach times the **jump**, the product of the
+strides before it (**proved**:
+`a_stack_with_strides_and_pooling_reads_a_window_of_the_reaches_times_the_jumps`).
+
+```lean
+theorem a_stack_with_strides_and_pooling_reads_a_window_of_the_reaches_times_the_jumps
+    {Value : Type*}
+    {layers : ℕ → (ℤ → Value) → (ℤ → Value)}
+    {strides reaches_left reaches_right : ℕ → ℕ}
+    (each_layer_reads_its_window :
+      ∀ layer_index, READS_ONLY_A_STRIDED_WINDOW (strides layer_index)
+        (reaches_left layer_index) (reaches_right layer_index) (layers layer_index))
+    (layer_count : ℕ) :
+    let jump       := JUMP_AFTER strides layer_count
+    let left_edge  := ∑ layer_index ∈ Finset.range layer_count,
+      reaches_left layer_index * JUMP_AFTER strides layer_index
+    let right_edge := ∑ layer_index ∈ Finset.range layer_count,
+      reaches_right layer_index * JUMP_AFTER strides layer_index
+    READS_ONLY_A_STRIDED_WINDOW jump left_edge right_edge
+      (RUN_WINDOW_LAYERS layers layer_count) := by
+```
+
+*Read aloud:* the stack reads around `jump × position`, as far to each side as
+the layers' reaches times their jumps add up to.
+
+**Why it is true.** One step of the output of the first layers is `jump` steps
+of the input. A reach of 2 at that level is a reach of `2 × jump` on the input,
+and the reaches add as in section 9.
+
+**By hand.** A convolution of kernel 3, a pooling of kernel 2 and stride 2, a
+convolution of kernel 3. The jumps before the three layers are 1, 1 and 2, so
+the window has 1 + 2 × 1 + 1 × 1 + 2 × 2 = 8 positions. Without the pooling's
+stride it would have 6.
+
+**On a real model** (C16, **measured**, [`strides_and_adam.ipynb`](strides_and_adam.ipynb)).
+Five layers, two of them pooling and one with stride 3, have a jump of 12 and a window of
+42 positions by the theorem. A change outside it moved the output by exactly
+nothing, and a change at either end of it moved the output.
+
+![Change of one output of a stack with strides and pooling against the changed input position: non-zero exactly inside the proved window.](strided-window.png)
+
+> **Key takeaway.** Add up `(kernel - 1) × dilation × jump`, and add 1.
+
+## 15. Adam with an `eps`, and after the first step
+
+**Question.** Does Adam's step keep the size of the learning rate after step
+one, and with `eps` above zero?
+
+**In plain words.** With a gradient that does not change, yes, up to the share
+`|gradient| / (|gradient| + eps)` (**proved**:
+`with_a_gradient_that_does_not_change_every_adam_step_is_the_rate_times_the_share_above_eps`).
+With gradients that change, a later step can be **larger** than the learning
+rate. There is still a ceiling that only the two decays and the step count set
+(**proved**:
+`no_adam_step_is_larger_than_the_rate_times_a_number_set_by_the_two_decays`),
+and some gradients reach it (**proved**:
+`some_gradients_make_the_adam_step_reach_the_number_set_by_the_two_decays`).
+
+```lean
+theorem with_a_gradient_that_does_not_change_every_adam_step_is_the_rate_times_the_share_above_eps
+    {first_decay second_decay : ℝ}
+    (first_decay_nonneg : 0 ≤ first_decay) (first_decay_lt_one : first_decay < 1)
+    (second_decay_nonneg : 0 ≤ second_decay) (second_decay_lt_one : second_decay < 1)
+    (learning_rate eps gradient : ℝ)
+    {step_count : ℕ}
+    (at_least_one_step : step_count ≠ 0) :
+    ADAM_STEP_AFTER learning_rate first_decay second_decay eps (fun _ => gradient) step_count
+      = learning_rate * gradient / (|gradient| + eps) := by
+```
+
+*Read aloud:* after any number of steps with one gradient, the step is the
+learning rate times the gradient over its size plus `eps`.
+
+```lean
+theorem no_adam_step_is_larger_than_the_rate_times_a_number_set_by_the_two_decays
+    {first_decay second_decay eps : ℝ}
+    (second_decay_pos : 0 < second_decay) (second_decay_lt_one : second_decay < 1)
+    (eps_nonneg : 0 ≤ eps)
+    (learning_rate : ℝ)
+    (gradients : ℕ → ℝ)
+    {step_count : ℕ}
+    (at_least_one_step : step_count ≠ 0) :
+    let ceiling := ∑ earlier_step ∈ Finset.range step_count,
+      WEIGHT_IN_THE_AVERAGE first_decay step_count earlier_step ^ 2
+        / WEIGHT_IN_THE_AVERAGE second_decay step_count earlier_step
+    |ADAM_STEP_AFTER learning_rate first_decay second_decay eps gradients step_count|
+      ≤ |learning_rate| * Real.sqrt ceiling := by
+```
+
+*Read aloud:* for any gradients, the step is at most the learning rate times the
+square root of the sum, over the past steps, of the squared weight in the first
+average over the weight in the second.
+
+```lean
+theorem some_gradients_make_the_adam_step_reach_the_number_set_by_the_two_decays
+    {first_decay second_decay : ℝ}
+    (second_decay_pos : 0 < second_decay) (second_decay_lt_one : second_decay < 1)
+    (learning_rate : ℝ)
+    {step_count : ℕ}
+    (at_least_one_step : step_count ≠ 0) :
+    let ceiling := ∑ earlier_step ∈ Finset.range step_count,
+      WEIGHT_IN_THE_AVERAGE first_decay step_count earlier_step ^ 2
+        / WEIGHT_IN_THE_AVERAGE second_decay step_count earlier_step
+    let gradients := fun earlier_step =>
+      WEIGHT_IN_THE_AVERAGE first_decay step_count earlier_step
+        / WEIGHT_IN_THE_AVERAGE second_decay step_count earlier_step
+    ADAM_STEP_AFTER learning_rate first_decay second_decay 0 gradients step_count
+      = learning_rate * Real.sqrt ceiling := by
+```
+
+*Read aloud:* gradients in the ratio of the two weights make the step exactly
+that large.
+
+**Why it is true.** The corrected first average is a weighted sum of the past
+gradients and the corrected second a weighted sum of their squares. The
+Cauchy-Schwarz inequality bounds the first by the square root of the second
+times a number made of the weights, and `eps` only makes the denominator larger.
+It is an equality when each gradient is the ratio of its two weights.
+
+**By hand.** Two steps, decays 0.9 and 0.999. The weights of the older and the
+newer gradient are 0.474 and 0.526 in the first average, 0.4997 and 0.5003 in the
+second. The sum is 0.474² / 0.4997 + 0.526² / 0.5003 = 1.0027, and its square
+root 1.0014: step two can exceed the learning rate by 0.14 percent. The sum
+grows with the step count.
+
+**Measured** (C17, **measured**). `torch.optim.Adam` fed the gradients of the third theorem stepped 1.0014, 1.043
+and 5.78 learning rates at steps 2, 10 and 1000, equal to the ceiling to 2 in
+10¹⁴. No step of 200 random gradient histories of length 100 was above the
+ceiling, and a constant gradient gave steps of `g / (g + eps)` learning rates.
+
+![The ceiling of the step, in learning rates, against the step count, rising from 1 towards about 7.3, with the steps of torch.optim.Adam on the worst gradients on it and on a constant gradient at 1.](adam-ceiling.png)
+
+> **Key takeaway.** Adam's step is not bounded by the learning rate after step
+> one. With the default decays the ceiling is 7.1 learning rates at 3000 steps
+> (computed from the formula).
+
+## 16. What to do with it
 
 The practices named here are **recollected**.
 
@@ -663,7 +1153,9 @@ The practices named here are **recollected**.
   branch's slope, so weights of norm 1 or an estimate of it. Fixup, SkipInit,
   ReZero and LayerScale scale branches down in this spirit.
 - **Then check that the branches learn.** Compare with the model without them.
-  In one depth 64 run, a fixed 1/64 share with plain SGD learned nothing beyond
+  Under plain SGD give the branch weights a rate larger by the factor `depth`
+  (**proved** for the size of one step, **measured** to train at depths 16 to
+  256, one seed, one task). In one depth 64 run, a fixed 1/64 share with plain SGD learned nothing beyond
   the linear model, and Adam reached an error about 29 times lower
   (**measured**, one seed, one task). The prediction that each of four repairs
   would reach half the linear error **failed** (H13): only Adam did.
@@ -688,7 +1180,8 @@ The practices named here are **recollected**.
 - **In pre-norm transformers keep a final norm** (as GPT-2 does). The stream
   can grow with every block (ceiling **proved**, growth **measured**). If you
   build the stack with `nn.TransformerEncoder`, re-initialise each layer
-  (**measured** at initialisation only; whether training is hurt is **open**).
+  (**measured**: the copies trained to a higher test error on each of three
+  seeds, on one task).
 - **Do the receptive field arithmetic.** `1 + 2 × sum of the radii` must be at
   least as wide as the object (**proved** that otherwise no output sees all of
   it). Leave a margin, since the gradient gathers near the centre
@@ -700,9 +1193,10 @@ The practices named here are **recollected**.
 Sections 1 and 3 are about **slope**: how steep a deep network can be, and how
 much it can squash. Sections 2, 5 and 6 are about rank through a narrow layer.
 Sections 4 and 7 bound how far something travels in one step or in many blocks.
-Sections 8 and 9 are about which inputs can reach an output at all. None of the
-thirteen theorems has a nearest distance or a squeeze in it, so this page uses the
-book's tools and is not evidence for the squiggly line conjecture.
+Sections 8, 9, 11 and 14 are about which inputs can reach an output at all.
+Sections 12 and 15 bound how far something travels. None of the theorems has a
+nearest distance or a squeeze in it, so this page uses the book's tools and is
+not evidence for the squiggly line conjecture.
 
 ## What is not shown
 
@@ -712,23 +1206,23 @@ book's tools and is not evidence for the squiggly line conjecture.
 - **Which LoRA rank a task needs.** The theorem starts from the needed change.
 - **Anything about attention weights after the softmax**, or the joined output
   of all heads.
-- **Anything about Adam after step one**, or with `eps` above zero, as a
-  theorem.
+- **Anything about where Adam ends up.** Section 15 limits one step.
 - **A lower bound on the stream of a real network**, or that real pre-norm
   branches meet a limit (their limit here is computed in the notebook, not in
   Lean). The two ideal cases of section 7 are not real branches.
 - **What a model with heads of size one can learn.** The theorem is about one
   head's order, not about heads and layers together.
-- **Strides and pooling.** Neither window theorem covers them. Nor attention, or
-  a normalisation over positions.
-- **More than one seed, or real data.** Every number is one seed on random
-  inputs or toy tasks. Learned LoRA, sorting and depth 64 results may change
-  with the task.
+- **Attention, or a normalisation over positions, in the window theorems.** They
+  are not window layers.
+- **Much beyond MNIST.** Three seeds and MNIST were added for the depth 64 runs,
+  the LoRA rank and the heads. The other numbers are one seed, mostly on random
+  inputs or toy tasks.
 
 ## Key takeaways
 
 - Branches of slope `budget / depth` keep a stack below `e ^ budget`
-  (**proved**).
+  (**proved**). Under gradient descent they learn `depth` times more slowly
+  unless their rate is raised by the depth (**proved** for one step).
 - Adam's first step has the size of the learning rate (**proved**).
 - A LoRA adapter cannot make a change of higher rank than its own (**proved**).
 - One head's score table has rank at most the head size (**proved**).
@@ -736,9 +1230,14 @@ book's tools and is not evidence for the squiggly line conjecture.
 - Bounded branches make a stream grow at most linearly (**proved**). Equal
   pushes add in full, pushes at right angles in squares (**proved**).
 - A convolution stack reads at most the sum of its radii on each side
-  (**proved**).
-- Five predictions failed, and one that held showed nothing: the control of C4,
-  H7, H8, H12, the follow-up H13, and H2.
+  (**proved**), and with strides each reach counts times the jump (**proved**).
+- In training mode a batch-normalised output depends on the batch (**proved**).
+- With a causal mask the key-value cache is exact (**proved**).
+- The memory of an LSTM grows by at most 1 a step (**proved**).
+- An Adam step after the first can exceed the learning rate, up to a ceiling
+  set by the decays (**proved**).
+- Six predictions failed, and one that held showed nothing: the control of C4,
+  H7, H8, H12, the follow-up H13, H19, and H2.
 
 ## Run it yourself
 
@@ -749,6 +1248,9 @@ python scripts/machine_lock.py gpu run -- python -m jupyter nbconvert --to noteb
 ```
 
 About a quarter of an hour on one graphics card. It needs `torchvision`.
+
+The other notebooks of the page (`second_pieces`, `strides_and_adam`, `slope_budget_training`,
+`cloned_layers_training`, `more_seeds_and_real_data`) say how to run themselves in their last cell.
 
 ## Check yourself
 
@@ -776,8 +1278,13 @@ The theorems are known results applied to common layers; what is original here a
 - **Negative result.** Each of four repairs of a depth 64 stack was predicted to reach half the error of the linear model. Only Adam did, one seed. **failed**.
 - **Negative result.** At least 90 percent of the gradient of the centre output of a convolution stack was predicted to lie within half the window. It was 89.5 percent, one seed. **failed**.
 - **New measurement.** Forty-eight pre-norm layers copied from one layer by `nn.TransformerEncoder` ended with a mean token size of 163, against 20 for layers initialised one by one, at initialisation and with one seed. **measured**.
+- **Negative result.** An untrained tied-weight model of GPT-2's kind was predicted to give the input token the largest logit at 90 percent of positions or more. It was 19 percent, one seed. **failed**.
+- **New proof in Lean.** The step of Adam at any count is at most the learning rate times a number made of the two decays, and some gradients reach it (`no_adam_step_is_larger_than_the_rate_times_a_number_set_by_the_two_decays`, `some_gradients_make_the_adam_step_reach_the_number_set_by_the_two_decays`); the proofs checked by Lean were written for this book. **proved**.
+- **New measurement.** A stack of 32 copied pre-norm layers trained on MNIST rows had a higher test error than 32 layers initialised one by one, on each of three seeds (mean gap 0.7 points), and the mean cosine between the layers' pushes was still 0.5 after 1000 steps against 0.25. **measured**.
+- **New proof in Lean.** One step of gradient descent moves a stack whose branches share a slope budget by one over the depth of what one branch would move it (`a_stack_with_a_slope_budget_moves_one_over_the_depth_as_far_at_each_step`), and raising the branch rate by the depth repaired training at depths 16 to 256, one seed; the proofs checked by Lean were written for this book. **proved**, **measured**.
 - **New proof in Lean.** A residual stack whose branches share a slope budget has slope at most `e ^ budget`, and a stack of window layers reads at most the sum of its radii; the proofs checked by Lean (`a_residual_stack_with_a_slope_budget_is_no_steeper_than_e_to_the_budget`, `a_stack_of_window_layers_reads_a_window_of_the_sum_of_the_radii`) were written for this book. **proved**.
 - **Known.** The slope of a composition of residual layers, the receptive field of a convolution stack and its effective receptive field (Luo and others, 2016).
+- **Known.** Batch statistics couple the examples of a batch, the key-value cache of causal attention, weight tying (Press and Wolf 2017, recollected), and the Cauchy-Schwarz inequality behind the Adam ceiling.
 - **Known.** The rank limit of a narrow layer: the softmax bottleneck, the rank of a LoRA change, and the Eckart-Young theorem.
 
 ## Bibliography

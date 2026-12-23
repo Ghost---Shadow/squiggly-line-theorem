@@ -1,0 +1,9 @@
+{
+ "residual_blocks": 16,
+ "residual_branch_slope": 4.450573444366455,
+ "residual_branch_scale": 1,
+ "normalisation": "none",
+ "skips": true,
+ "optimizer": "adam",
+ "learning_rate": 0.001
+}

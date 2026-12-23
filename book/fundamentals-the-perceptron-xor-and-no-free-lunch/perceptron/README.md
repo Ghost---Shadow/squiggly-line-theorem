@@ -1,6 +1,6 @@
 # The perceptron, XOR and no free lunch: nearness to a boundary
 
-**Proofs:** [`Perceptron.lean`](../the-perceptron/Perceptron.lean), [`NetworkSlope.lean`](../the-perceptron/NetworkSlope.lean), [`CrossEntropy.lean`](CrossEntropy.lean), [`XorWithReLUs.lean`](XorWithReLUs.lean), [`Depth.lean`](../../connection-to-the-wind-tunnel/folds/Depth.lean).
+**Proofs:** [`Perceptron.lean`](../the-perceptron/Perceptron.lean), [`NetworkSlope.lean`](../the-perceptron/NetworkSlope.lean), [`CrossEntropy.lean`](CrossEntropy.lean), [`XorWithReLUs.lean`](XorWithReLUs.lean), [`Depth.lean`](../../connection-to-the-wind-tunnel/folds/Depth.lean), [`FreeLunchAndBoundary.lean`](FreeLunchAndBoundary.lean).
 **Experiments:** [`perceptron.ipynb`](perceptron.ipynb), with the [predictions](PREDICTIONS-perceptron.md) written before the first run and a [follow-up](PREDICTIONS-perceptron-followup.md) before the second, and the [predictions for the ReLU theorems](PREDICTIONS-perceptron-proved-theorems.md).
 **In the repository:** the shorter chapter [The perceptron, XOR and no free lunch](../the-perceptron/README.md), with its own notebook.
 
@@ -121,6 +121,49 @@ theorem margin_is_a_distance_to_the_boundary
 *Measured, 200 points, each against 2000 sampled boundary points: the smallest distance minus score is `5e-6`, and the exact distance equals `|score|` to `2e-16` (the foot of the perpendicular is computed from the score, so this one is true by construction and is not evidence). The control, a direction of length 2, broke the inequality for 189 of the 200 points.*
 
 > **Key takeaway.** "Every example scores at least `margin`" means "no example is nearer than `margin` to the boundary".
+
+**Exactly the score** (**proved**). For a direction of length one the distance to the flat boundary
+is not only at least `|score|` but equal to it.
+
+```lean
+theorem distance_to_a_flat_boundary_is_the_size_of_the_score
+    {Space : Type*} [NormedAddCommGroup Space] [InnerProductSpace ℝ Space]
+    (direction : Space)
+    (direction_has_length_one : ‖direction‖ = 1)
+    (point : Space) :
+    let score := inner ℝ direction point
+    let distance_to_boundary :=
+      Metric.infDist point (GET_FLAT_BOUNDARY direction)
+    distance_to_boundary = |score| := by
+```
+
+*Why it is true.* Step back from the point along the direction by the score: that lands on the
+boundary, `|score|` away.
+
+**Scaling the examples** (**proved**). Multiply every example by one positive number. A perceptron
+started at zero makes a mistake at exactly the same examples, and its weights are the old ones times
+that number.
+
+```lean
+theorem scaling_every_example_leaves_the_perceptron_mistakes_alone
+    {Space : Type*} [NormedAddCommGroup Space] [InnerProductSpace ℝ Space]
+    (examples : ℕ → Space)
+    (labels : ℕ → ℝ)
+    {scale : ℝ}
+    (scale_pos : 0 < scale)
+    (count : ℕ) :
+    let weights := RUN_THE_PERCEPTRON examples labels count
+    let scaled_weights :=
+      RUN_THE_PERCEPTRON (fun i => scale • examples i) labels count
+    let mistake :=
+      labels count * inner ℝ weights (examples count) ≤ 0
+    let mistake_after_scaling :=
+      labels count * inner ℝ scaled_weights (scale • examples count) ≤ 0
+    scaled_weights = scale • weights ∧ (mistake_after_scaling ↔ mistake) := by
+```
+
+*Why it is true.* By induction the weights scale, so every score is multiplied by the square of the
+number and keeps its sign.
 
 ## 6. Theorem 3: for a curved boundary, score over slope
 
@@ -364,6 +407,23 @@ So a training loss that ends small and not zero is not rounding error. It stops 
 
 > **Key takeaway.** Do not wait for the loss to reach zero. It will not.
 
+**But as near to zero as wished** (**proved**): for any `ε > 0` some finite scores give a sure label
+a cross-entropy below `ε`.
+
+```lean
+theorem a_sure_label_has_cross_entropy_below_any_tolerance
+    {Classes : Type*} [Fintype Classes] [DecidableEq Classes] [Nonempty Classes]
+    (sure_class : Classes)
+    {tolerance : ℝ}
+    (tolerance_pos : 0 < tolerance) :
+    ∃ scores : Classes → ℝ,
+      let sure_label : Classes → ℝ := Pi.single sure_class 1
+      GET_CROSS_ENTROPY sure_label scores < tolerance := by
+```
+
+*Why it is true.* A score of `m` for the sure class and zero for the other `K − 1` costs
+`log(1 + (K − 1) e^(−m))`, at most `(K − 1) e^(−m)`.
+
 ## 14. Theorem 13: no free lunch
 
 *In plain words:* fix an input the model has not seen and any guess at its label. Over all the ways of labelling the inputs, the guess is right exactly half the time.
@@ -385,7 +445,23 @@ theorem no_free_lunch
 
 *Why it is true.* Changing the label at that one input pairs each labelling that agrees with one that disagrees.
 
-**What the theorem does not say.** Its guess is fixed before the labelling is chosen. A real learner looks at the other labels first. The same pairing works for that case too, but it is not in Lean (**argued**, and **measured** below).
+**A learner that sees the training labels** (**proved**). The guess above is fixed before the labelling is chosen. A real learner looks at the other labels first. Let the learner be any rule that does not look at the label at the unseen input:
+
+```lean
+theorem no_free_lunch_for_a_learner_that_sees_the_other_labels
+    {Inputs : Type*} [Fintype Inputs] [DecidableEq Inputs]
+    (input : Inputs)
+    (learner : (Inputs → Bool) → Bool)
+    (does_not_see_the_label : ∀ labels other,
+      learner (Function.update labels input other) = learner labels) :
+    let right := Finset.univ.filter fun labels => learner labels = labels input
+    let wrong := Finset.univ.filter fun labels => learner labels ≠ labels input
+    right.card = wrong.card := by
+```
+
+*Read aloud:* over all labellings, such a learner is right at that input exactly as often as it is wrong.
+
+*Why it is true.* Flipping the one label it does not see leaves its answer the same and turns right into wrong. The measurement below shows it.
 
 ![Accuracy on the one unseen input of three learners, nearest neighbour, majority vote and perceptron. Over all 256 labellings each scores exactly 0.5, the coin line. Over only the 104 labellings a flat boundary can make they score between 0.62 and 0.69.](accuracy-on-an-unseen-input.png)
 
@@ -455,13 +531,9 @@ theorem flat_is_best_on_an_unseen_label
 - **That a small margin makes learning slow.** The bound is a ceiling only; the growth of mistakes is **measured**.
 - **That centring, width or rescaling help.** Items 2 and 4 of Section 16 are **measured** on small toys, not proved.
 - **That one ReLU unit with a skip connection splits XOR:** **argued**, not in Lean.
-- **That the distance to a flat boundary equals `|score|`** for a direction of length one: the theorem gives only "at most"; equality is **measured**.
-- **That scaling every example by the same positive number changes no perceptron mistake:** **argued** and **measured**.
-- **That some finite scores bring the cross-entropy of a sure label below any positive number:** **argued**; the theorem says only that it stays above zero.
-- **No free lunch for a learner that sees training labels:** **argued** and **measured**, not in Lean.
 - **That a problem with infinitely many inputs is flat in some lift.** Theorem 10 is for finitely many.
 - **How large the margin of real data is** after a network's lift: **open**.
-- **A bound on test error from the margin:** known (**recollected**: Vapnik), not in Lean.
+- **A bound on test error from the margin:** known (**recollected**: Vapnik [@vapnik1995nature]), not in Lean.
 
 ## Run it yourself
 
@@ -502,8 +574,18 @@ No new result: the theorems are classical; one failed prediction and the trainin
 - **Negative result.** The first control predicted that over the labellings a flat boundary can make, some fixed guess would agree with more than half; the largest share was exactly 0.5. **failed**.
 - **New measurement.** Full-batch gradient descent solved XOR from 31 per cent of 500 starts with two hidden ReLU units, 97 per cent with eight and 99 per cent with sixteen (one seed, squared error, step 0.1, 3 000 steps). **measured**.
 - **New proof in Lean.** The mistake bound, the margin as a distance to the boundary, and that two ReLU units split XOR where one cannot; the proofs checked by Lean (`perceptron_mistake_bound`, `margin_is_a_distance_to_the_boundary`) and the others on this page were written for this book. **proved**.
-- **Known.** The perceptron mistake bound (Rosenblatt, 1958; Novikoff, 1962), XOR (Minsky and Papert, 1969), no free lunch (Wolpert, 1996) and margins of linear classifiers.
+- **New proof in Lean.** No free lunch for a learner that sees the other labels, the exact distance
+  to a flat boundary, unchanged perceptron mistakes under scaling, and a sure label with a loss as
+  small as wished; the proofs checked by Lean
+  (`no_free_lunch_for_a_learner_that_sees_the_other_labels`,
+  `scaling_every_example_leaves_the_perceptron_mistakes_alone`) were written for this book.
+  **proved**.
+- **Known.** The perceptron mistake bound (Rosenblatt, 1958 [@rosenblatt1958perceptron]; Novikoff, 1962 [@novikoff1962convergence]), XOR (Minsky and Papert, 1969 [@minsky1969perceptrons]), no free lunch (Wolpert, 1996 [@wolpert1996distinctions]) and margins of linear classifiers.
 
 ## Bibliography
 
-The sources named above as recollected (Rosenblatt, Novikoff, Minsky and Papert, Wolpert, Vapnik) are not yet in `references.bib`, so none is cited.
+- [@rosenblatt1958perceptron]
+- [@novikoff1962convergence]
+- [@minsky1969perceptrons]
+- [@wolpert1996distinctions]
+- [@vapnik1995nature]

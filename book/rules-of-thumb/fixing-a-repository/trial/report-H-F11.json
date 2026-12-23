@@ -1,0 +1,42 @@
+[
+  {
+    "hyperparameter": "learning_rate",
+    "old": 0.01,
+    "new": "not decided by the rules",
+    "rule": "O6",
+    "label": "proved for Adam with no memory",
+    "formula": "O1 and O2 are for gradient descent; an Adam step with no memory has the size of the learning rate whatever the sharpness",
+    "measured": []
+  },
+  {
+    "hyperparameter": "warmup_steps",
+    "old": null,
+    "new": "not decided by the rules",
+    "rule": "O14",
+    "label": "proved: with no eps the first Adam step moves every weight by the learning rate, whatever its gradient; the length is recollected (Ma and Yarats 2021)",
+    "formula": "needs the warm-up of the run, 0 for none",
+    "measured": [],
+    "needs": "warmup_steps"
+  },
+  {
+    "hyperparameter": "optimizer",
+    "old": "adam",
+    "new": "not decided by the rules",
+    "rule": "O5",
+    "label": "proved for Adam with no memory",
+    "formula": "O5 depends on whether there is a weight decay",
+    "measured": [],
+    "needs": "weight_decay"
+  },
+  {
+    "hyperparameter": "lora_rank",
+    "old": 1,
+    "new": 32,
+    "rule": "F11",
+    "label": "proved: an adapter of rank r changes the weights by a matrix of rank at most r, so a change of higher rank is out of reach; the rank the task needs is measured (margin: the directions that hold 0.9 of the squared change of a short full fine-tune)",
+    "formula": "rank 1 < 32, the rank of the measured change: no setting of the adapter makes that change",
+    "measured": [
+      "lora_needed_rank"
+    ]
+  }
+]

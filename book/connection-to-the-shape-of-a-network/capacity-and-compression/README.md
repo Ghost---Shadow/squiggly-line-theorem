@@ -177,7 +177,7 @@ description length, is shortest for gradient descent
 (`gradient_descent_finds_the_cheapest_fit_to_describe`) and falls as the model grows
 (`bigger_model_fit_is_cheaper_to_describe`). That the description length goes as
 squared distance is a definition here, taken from (**recollected**: Hinton
-and van Camp 1993).
+and van Camp 1993 [@hinton1993keeping]).
 
 **Gates and bottlenecks.** `Mixtures.lean` adds two more results.
 Blending experts with a gate adds slope only through how far apart the
@@ -189,7 +189,7 @@ layer with `hidden_count` hidden numbers has rank at most that many
 label does not need is (**recollected**: Tishby and Zaslavsky 2015 [@tishby2015deep]). The
 counting version above is the part that is proved. Whether training moves
 a real network to the lower wall is disputed (**recollected**: Saxe et al.
-2018).
+2018 [@saxe2018information]).
 
 ## How this meets the squiggly line
 
@@ -284,8 +284,10 @@ the pages [Storage capacity](../capacity/README.md) and
 
 ## Bibliography
 
+- [@saxe2018information]
 - [@zhang2017rethinking]
 - [@tishby2015deep]
 - [@bartlett2019nearly]
+- [@hinton1993keeping]
 
 Previous: [The distance field](../the-distance-field/README.md) · Next: [The landscape: connected fits and collapsed classes](../the-landscape/README.md)

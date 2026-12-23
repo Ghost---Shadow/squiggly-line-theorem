@@ -1,6 +1,6 @@
 # Attention: a weighted average, and one step of training
 
-**Proofs:** [`Attention.lean`](../attention/Attention.lean), [`AttentionRate.lean`](../attention/AttentionRate.lean), [`HardChoices.lean`](HardChoices.lean), [`AttentionHeads.lean`](AttentionHeads.lean), [`CrossEntropy.lean`](../../fundamentals-the-perceptron-xor-and-no-free-lunch/perceptron/CrossEntropy.lean), and for single remarks [`MarkovChains.lean`](MarkovChains.lean), [`Depth.lean`](../../connection-to-the-wind-tunnel/folds/Depth.lean), [`SkipAndNorm.lean`](../../fundamentals-signals-through-depth/signals-through-depth/SkipAndNorm.lean).
+**Proofs:** [`Attention.lean`](../attention/Attention.lean), [`AttentionRate.lean`](../attention/AttentionRate.lean), [`HardChoices.lean`](HardChoices.lean), [`AttentionHeads.lean`](AttentionHeads.lean), [`Crossings.lean`](Crossings.lean), [`BestStep.lean`](BestStep.lean), [`CrossEntropy.lean`](../../fundamentals-the-perceptron-xor-and-no-free-lunch/perceptron/CrossEntropy.lean), and for single remarks [`MarkovChains.lean`](MarkovChains.lean), [`Depth.lean`](../../connection-to-the-wind-tunnel/folds/Depth.lean), [`SkipAndNorm.lean`](../../fundamentals-signals-through-depth/signals-through-depth/SkipAndNorm.lean).
 **Experiments:** [`attention_one_step.ipynb`](attention_one_step.ipynb), with the [predictions](PREDICTIONS-attention-one-step.md) written before the first run, and [those for `AttentionHeads.lean`](PREDICTIONS-attention-one-step-proved-theorems.md) written before the second.
 **In the repository:** the chapter [Attention](../attention/README.md) is the shorter telling of the first two thirds of this page.
 
@@ -603,6 +603,32 @@ fresh linear-regression prompts (5 input numbers, 20 examples), learned
 `1 / (20 + 5 + 1) = 0.0385`. The control, labels unrelated to the inputs, gave a product 0.0084
 times as long. This is one linear head on the easiest task there is, not a transformer.
 
+**The calculation is a theorem.** Let the `n` examples have `d` input numbers each, drawn
+independently with mean 0, variance 1 and fourth moment 3 (the standard bell curve), let the
+labels be a linear function of the inputs with no noise, and let the query and the weights of
+that function have independent entries with mean 0 and variance 1. Then no rate has a lower
+mean squared error than `1 / (n + d + 1)`:
+
+```lean
+theorem no_rate_of_a_linear_head_beats_one_over_examples_plus_width_plus_one
+    (standard : IS_STANDARD_DRAW law) (examples width : ℕ) (rate : ℝ) :
+    let best_rate : ℝ := 1 / (examples + width + 1)
+    GET_HEAD_ERROR law examples width best_rate
+        = width * (width + 1) / (examples + width + 1)
+      ∧ GET_HEAD_ERROR law examples width best_rate
+        ≤ GET_HEAD_ERROR law examples width rate := by
+```
+
+*Read aloud:* the mean squared error of the head at rate `1 / (n + d + 1)` is
+`d (d + 1) / (n + d + 1)`, and no other rate does better.
+
+**Why it is true.** The error of the head is `query · (rate × S − 1) weights`, where `S` adds up
+`input × input` over the examples. Averaged over everything it is
+`rate² × n d (n + d + 1) − 2 × rate × n d + d`, a parabola in the rate
+(`the_mean_error_of_a_linear_head_is_a_parabola_in_its_rate`), lowest at `1 / (n + d + 1)`.
+The theorem is about one rate, the same in every direction. It does not show that training
+finds it, nor that no other 5 by 5 matrix does better.
+
 ![Two 5 by 5 heat maps of key transposed times query. Trained on linear prompts: 0.038 or 0.039 on the diagonal and zero elsewhere. Control with unrelated labels: zero everywhere.](trained-head-finds-the-gradient-step.png)
 
 **With the softmax kept,** the head is a weighted average of the labels of the examples most
@@ -1002,9 +1028,31 @@ stayed among the values.
 ![Left: one head's output against its query for score sizes 1, 5 and 100; the largest size makes a near jump but never leaves the range of the values. Right: the median steepest slope grows in proportion to the score size on log scales.](a-head-can-be-steep.png)
 
 **It cannot squiggle without limit, though.** With one query number and `n` tokens, the output
-minus any level has the sign of a sum of `n` exponentials of the query, and such a sum has at
-most `n − 1` zeros (**argued**, from a **recollected** rule, Descartes' rule of signs for
-exponential sums). Over 2,000 random heads with 6 tokens no output crossed a level more than 4
+equals a level only where a sum of `n` exponentials of the query is zero, and such a sum has at
+most `n − 1` zeros (Descartes' rule of signs for exponential sums). So a head whose score is
+`steepness × query + offset` crosses a level at most `n − 1` times:
+
+```lean
+theorem a_one_head_layer_crosses_a_level_fewer_times_than_it_has_tokens
+    {Tokens : Type*} [Fintype Tokens] [Nonempty Tokens]
+    (steepness offset values : Tokens → ℝ)
+    (level : ℝ)
+    (the_output_is_not_the_level_everywhere :
+      ∃ query : ℝ, ATTEND (fun i => steepness i * query + offset i) values ≠ level)
+    (crossings : Finset ℝ)
+    (each_gives_the_level :
+      ∀ query ∈ crossings, ATTEND (fun i => steepness i * query + offset i) values = level) :
+    crossings.card < Fintype.card Tokens := by
+```
+
+*Read aloud:* unless the output equals the level for every query, fewer queries than there are
+tokens give the level.
+
+**Why it is true.** Divide the sum by one of its exponentials and take the derivative: one term
+is gone, and between two zeros of the sum there is a zero of the derivative. By induction the
+zeros are fewer than the terms (`a_sum_of_exponentials_has_fewer_zeros_than_terms`).
+
+Over 2,000 random heads with 6 tokens no output crossed a level more than 4
 times; scores that are waves of the query gave 22 (**measured**). So many squiggles need many
 tokens, or other layers, such as the ReLU folds of
 [`Depth.lean`](../../connection-to-the-wind-tunnel/folds/Depth.lean)
@@ -1032,9 +1080,11 @@ The page shares methods with the book and is not evidence for the squiggly line 
   is proved for number-valued tokens, for attention alone and with the halved skip.
 - **That a skip or a feed-forward layer keeps the tokens of a real transformer apart.**
   **Open** here.
-- **The bound on crossings** of Section 10 has no Lean theorem.
-- **That one trained head learns the step `1 / (examples + width + 1)`** of Section 6. It is a
-  calculation and a measurement, with no Lean theorem.
+- **That training finds the step `1 / (examples + width + 1)`.** It is proved to be the best
+  single rate (Section 6), and measured that a trained head comes within 0.0001 of it. That it
+  is the best of all 5 by 5 matrices `keyᵀ query`, and that gradient training reaches it, are not
+  proved: the first needs the mean of `S A S` for a general matrix `A`, the second an argument
+  about the descent on the two matrices together.
 - **The slope of a head with vector queries** and trained query and key matrices. Theorems 24
   and 25 are for one query number.
 - **A whole transformer.** Several heads and the feed-forward layers are not modelled together
@@ -1106,6 +1156,12 @@ learning, with Lean proofs written for this book.
 - **New measurement.** One head with trained query and key matrices, trained on linear regression
   prompts with 5 inputs and 20 examples, learned 0.0384 times the identity, against a best single
   step of 0.0385 (one seed, a linear head). **measured**.
+- **New proof in Lean.** A one-head layer with one query number crosses a level fewer times than it
+  has tokens, and no rate of a linear head beats `1 / (examples + width + 1)` on linear regression
+  prompts with standard inputs; the proofs checked by Lean
+  (`a_one_head_layer_crosses_a_level_fewer_times_than_it_has_tokens`,
+  `no_rate_of_a_linear_head_beats_one_over_examples_plus_width_plus_one`) were written for this
+  book. **proved**.
 - **Known.** Attention as a weighted average that merges tokens with depth, related to Markov chain
   mixing (Vaswani and others 2017; Dong, Cordonnier and Loukas 2021).
 - **Known.** In-context learning as gradient descent, and softmax attention as kernel smoothing

@@ -1,0 +1,173 @@
+[
+  {
+    "hyperparameter": "learning_rate",
+    "old": 0.01,
+    "new": 0.126014,
+    "rule": "O2",
+    "label": "proved for a model linear in its weights",
+    "formula": "ceiling (sharpness_at_start) = 2 * (1 + 0.5) / 3.59059 = 0.835517; ceiling (sharpness_after_start) = 2 * (1 + 0.5) / 11.9035 = 0.252027; half the smallest ceiling = 0.126014; a quarter = 0.0630068",
+    "measured": [
+      "sharpness_at_start",
+      "sharpness_after_start"
+    ],
+    "read_from": "mnist_hogwild/main.py:19"
+  },
+  {
+    "hyperparameter": "warmup_steps",
+    "old": 0,
+    "new": "left as it was",
+    "rule": "O3",
+    "label": "argued",
+    "formula": "ceiling at the start = 2 * (1 + 0.5) / 3.59059 = 0.835517; learning rate 0.126014 is not above it",
+    "measured": [
+      "sharpness_at_start"
+    ]
+  },
+  {
+    "hyperparameter": "steps",
+    "old": 9380,
+    "new": "set data aside and keep the weights of its lowest loss",
+    "rule": "T3",
+    "label": "proved (the step chosen is within twice the estimate's error of the best)",
+    "formula": "the kept weights are not chosen on held-out data; the share to set aside is not decided by the rules",
+    "measured": [],
+    "read_from": "mnist_hogwild/main.py:17"
+  },
+  {
+    "hyperparameter": "optimizer",
+    "old": "sgd",
+    "new": "not decided by the rules",
+    "rule": "O5",
+    "label": "no rule is about this optimiser",
+    "formula": "O5 speaks only of adam with a weight decay",
+    "measured": [],
+    "read_from": "mnist_hogwild/train.py:14"
+  },
+  {
+    "hyperparameter": "weight_decay",
+    "old": 0,
+    "new": "not decided by the rules",
+    "rule": "R1",
+    "label": "proved for a model linear in its weights",
+    "formula": "sum of the learning rates = 0.01 * 9380 = 93.8; floor = 1 / 93.8 = 0.010661; the weight decay 0 is below the floor, so it changes little; the value is not decided: choose it on held-out data",
+    "measured": []
+  },
+  {
+    "hyperparameter": "dropout",
+    "old": 0.5,
+    "new": "not decided by the rules",
+    "rule": "R3",
+    "label": "proved for squared error",
+    "formula": "weight decay added = 11.6671 * 0.5 / (1 - 0.5) = 11.6671, next to the weight decay 0",
+    "measured": [
+      "feature_size"
+    ]
+  },
+  {
+    "hyperparameter": "label_smoothing",
+    "old": 0,
+    "new": "left as it was",
+    "rule": "R4",
+    "label": "proved; that the four do the same job is argued",
+    "formula": "the loss has a floor: steps = 9380, dropout = 0.5",
+    "measured": []
+  },
+  {
+    "hyperparameter": "parameters",
+    "old": 21840,
+    "new": "left as it was",
+    "rule": "S1",
+    "label": "proved for a model linear in its weights",
+    "formula": "numbers to fit = 60000 * 10 = 600000; parameters / numbers = 21840 / 600000 = 0.0364: not between half and twice the threshold (S2; three parameters for each number is only a rule of thumb)",
+    "measured": [
+      "parameters"
+    ]
+  },
+  {
+    "hyperparameter": "initialisation",
+    "old": 0.0986425,
+    "new": "initialise for a gain of one per layer and measure again",
+    "rule": "A1",
+    "label": "the gain product is proved; that He initialisation is that choice is recollected",
+    "formula": "product of the 3 layer gains = 0.0986425, outside one half to two (He initialisation for ReLU layers, zero biases)",
+    "measured": [
+      "layer_gains"
+    ]
+  },
+  {
+    "hyperparameter": "activation",
+    "old": "relu",
+    "new": "left as it was",
+    "rule": "A5",
+    "label": "proved (a leaky ReLU merges no two inputs)",
+    "formula": "dead unit share = 0, not above one tenth",
+    "measured": [
+      "dead_unit_share"
+    ]
+  },
+  {
+    "hyperparameter": "batch_size",
+    "old": 64,
+    "new": "not decided by the rules",
+    "rule": "O4",
+    "label": "proved for a model linear in its weights",
+    "formula": "if you change it, change the learning rate by the same factor, up to the ceiling of O1",
+    "measured": [],
+    "read_from": "mnist_hogwild/main.py:13"
+  },
+  {
+    "hyperparameter": "momentum",
+    "old": 0.5,
+    "new": "not decided by the rules",
+    "rule": "none",
+    "label": "",
+    "formula": "no rule of the checklist gives a value",
+    "measured": [],
+    "read_from": "mnist_hogwild/main.py:21"
+  },
+  {
+    "hyperparameter": "schedule",
+    "old": "constant",
+    "new": "not decided by the rules",
+    "rule": "O3",
+    "label": "",
+    "formula": "no rule of the checklist gives a value",
+    "measured": []
+  },
+  {
+    "hyperparameter": "augmentation",
+    "old": false,
+    "new": "not decided by the rules",
+    "rule": "R5, R6",
+    "label": "",
+    "formula": "no rule of the checklist gives a value",
+    "measured": []
+  },
+  {
+    "hyperparameter": "depth",
+    "old": 4,
+    "new": "not decided by the rules",
+    "rule": "S9",
+    "label": "",
+    "formula": "no rule of the checklist gives a value",
+    "measured": []
+  },
+  {
+    "hyperparameter": "skips",
+    "old": false,
+    "new": "not decided by the rules",
+    "rule": "A3",
+    "label": "",
+    "formula": "no rule of the checklist gives a value",
+    "measured": []
+  },
+  {
+    "hyperparameter": "normalisation",
+    "old": "none",
+    "new": "not decided by the rules",
+    "rule": "A3, A4",
+    "label": "",
+    "formula": "no rule of the checklist gives a value",
+    "measured": []
+  }
+]

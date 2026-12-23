@@ -1,6 +1,6 @@
 # The Fourier lift: Fourier features, position signals and convolution
 
-**Proofs:** [`FourierLift.lean`](../the-lift/FourierLift.lean), [`RandomFourier.lean`](../the-lift/RandomFourier.lean), [`KernelSpectrum.lean`](../../fundamentals-strong-directions-first/strong-directions-first/KernelSpectrum.lean), [`HalvingTime.lean`](HalvingTime.lean).
+**Proofs:** [`FourierLift.lean`](../the-lift/FourierLift.lean), [`RandomFourier.lean`](../the-lift/RandomFourier.lean), [`KernelSpectrum.lean`](../../fundamentals-strong-directions-first/strong-directions-first/KernelSpectrum.lean), [`HalvingTime.lean`](HalvingTime.lean), [`FourierLimits.lean`](FourierLimits.lean).
 **Experiments:** [`fourier_lift.ipynb`](fourier_lift.ipynb), with the [predictions](PREDICTIONS-fourier-lift.md) and [those for the halving theorems](PREDICTIONS-fourier-lift-proved-theorems.md), each written before its run.
 **In the repository:** the pages [The lift](../the-lift/README.md) and [Position embeddings](../position-embeddings/README.md), and the chapter [Strong directions first](../../fundamentals-strong-directions-first/strong-directions-first/README.md).
 
@@ -221,6 +221,23 @@ inputs (**measured**).*
 
 > **Key takeaway.** Keep the top frequency below half the number of samples in one period, and each frequency has its own clean strength.
 
+### Aliasing
+
+```lean
+theorem sampled_wave_is_the_same_at_frequencies_a_multiple_of_the_count_apart
+    {input_count : ℕ}
+    (input_count_pos : 0 < input_count)
+    (frequency turns : ℤ)
+    (phase : ℝ)
+    (index : ℕ) :
+    let input := 2 * π * index / input_count
+    let wave := cos (frequency * input - phase)
+    cos ((frequency + turns * input_count : ℤ) * input - phase) = wave
+      ∧ cos ((turns * input_count - frequency : ℤ) * input + phase) = wave := by
+```
+
+*Why it is true.* At the inputs `2π i / count` the extra angle is a whole number of turns.
+
 ## 6. The slope that the frequencies buy
 
 ### Theorem 3 (a wave is no steeper than its size times its frequency)
@@ -288,11 +305,42 @@ most" is proved.*
 
 > **Key takeaway.** The frequency is the stretch. Near inputs are pulled apart by almost exactly that factor, and no pair by more.
 
-**With many frequencies** the stretch is at most the root of the sum of the
-squared (size × frequency) (**argued**: add the squared chords). No theorem
-states it. **Measured** for sizes 1 and frequencies 1 to `K`, `K` from 1 to 16:
-never above it, and at least 0.9999999 of it for near inputs. At `K = 16` it is
-38.7, well above the top frequency 16.
+**With many frequencies** the stretch is the root of the sum of the squared (size × frequency)
+(**proved**, both that the lift never moves faster and that no smaller number works). The file
+is [`FourierLimits.lean`](FourierLimits.lean).
+
+```lean
+theorem series_lift_stretches_at_most_by_the_root_of_the_summed_squares :
+    let slope_limit : ℝ≥0 := ⟨GET_SERIES_LIFT_SLOPE frequency_count amplitude, sqrt_nonneg _⟩
+    LipschitzWith slope_limit (LIFT_BY_FOURIER_SERIES frequency_count amplitude) := by
+```
+
+```lean
+theorem no_smaller_slope_limit_fits_the_series_lift
+    {slope_limit : ℝ≥0}
+    (slope_is_bounded :
+      LipschitzWith slope_limit (LIFT_BY_FOURIER_SERIES frequency_count amplitude)) :
+    GET_SERIES_LIFT_SLOPE frequency_count amplitude ≤ slope_limit := by
+```
+
+There is also a lower bound: while the fastest circle has turned by at most half a turn, the
+lifted points are at least `2 / π` times the slope times the gap apart.
+
+```lean
+theorem series_lift_moves_at_least_two_over_pi_of_its_slope_within_half_a_turn
+    {input other_input : ℝ}
+    (within_half_a_turn : frequency_count * |input - other_input| ≤ π) :
+    let lifted := LIFT_BY_FOURIER_SERIES frequency_count amplitude
+    let slope := GET_SERIES_LIFT_SLOPE frequency_count amplitude
+    2 / π * slope * dist input other_input ≤ dist (lifted input) (lifted other_input) := by
+```
+
+*Why it is true.* The squared distance is a sum of squared chords. A chord is at most its arc,
+and at least `2 / π` of it up to half a turn (Jordan's inequality).
+
+**Measured** for sizes 1 and frequencies 1 to `K`, `K` from 1 to 16: never above the bound,
+and at least 0.9999999 of it for near inputs. At `K = 16` it is 38.7, well above the top
+frequency 16.
 
 ![Largest measured stretch against the number of frequencies, on the curve of the root of the sum of squared frequencies, which rises far above the top frequency alone.](the-stretch-of-many-frequencies.png)
 
@@ -373,6 +421,47 @@ its real part.
 by 0.26 (**measured**).*
 
 > **Key takeaway.** The bump comes from the bell curve. Another spread of frequencies gives another kernel, some of them ringing.
+
+### How far a finite number of features can be out
+
+*In plain words:* with `D` independent random frequencies the variance of the average kernel is
+at most `1 / D`.
+
+```lean
+theorem variance_of_the_average_of_independent_random_cosines_is_at_most_one_over_the_count
+    {Outcomes : Type*} [MeasurableSpace Outcomes]
+    (probability : Measure Outcomes) [IsProbabilityMeasure probability]
+    {count : ℕ}
+    (count_pos : 0 < count)
+    (frequencies : Fin count → Outcomes → ℝ)
+    (frequencies_measurable : ∀ j, Measurable (frequencies j))
+    (independent : Pairwise fun j other => frequencies j ⟂ᵢ[probability] frequencies other)
+    (gap : ℝ) :
+    let average_kernel : Outcomes → ℝ := fun outcome =>
+      (∑ j, cos (frequencies j outcome * gap)) / count
+    variance average_kernel probability ≤ 1 / count := by
+```
+
+*Why it is true.* Each cosine is between -1 and 1, so its variance is at most one, and the
+variances of independent terms add. For 64 features the standard deviation is at most 0.125.
+
+### Inputs with several coordinates
+
+```lean
+theorem random_vector_frequencies_give_the_bump_of_the_length_of_the_gap
+    {Coordinates : Type*} [Fintype Coordinates]
+    (variance : ℝ≥0)
+    (gap : Coordinates → ℝ) :
+    let bell_curve := gaussianReal 0 variance
+    let frequency_law := Measure.pi fun _ : Coordinates => bell_curve
+    let average_kernel := ∫ frequencies, cos (∑ i, frequencies i * gap i) ∂frequency_law
+    let squared_length := ∑ i, gap i ^ 2
+    average_kernel = exp (-(variance * squared_length) / 2) := by
+```
+
+*Why it is true.* With one independent bell-curve frequency for each coordinate,
+`exp(i × Σ frequency × gap)` is a product of independent factors, and each averages to the bump
+of its own gap.
 
 ## 8. Position signals
 
@@ -734,10 +823,8 @@ Section 12).
 
 ## What is not shown
 
-- **The stretch with many frequencies** has no theorem. It is **argued** and
-  **measured** (Section 6). The kernel with several frequencies is **proved**.
-- **That the bound is reached.** Only "at most" is proved. It is **measured**
-  that near inputs reach it.
+- **That near inputs reach the bound for one wave.** Proved for the lift (Section 6), not for
+  the model with given weights.
 - **That sharp pictures need the lift**, and any statement about a network's
   training time. Theorem 1 is for a model linear in its weights. The network
   result of Section 1 is one seed on one target.
@@ -748,13 +835,12 @@ Section 12).
   One case is measured.
 - **The best width.** No theorem picks it. The `F/2` of Section 12 is one
   target, no noise, one ridge penalty.
-- **Inputs with several coordinates.** Every theorem here has one input number.
-  The kernel of random frequencies on several coordinates is **recollected**, not
-  proved.
+- **Inputs with several coordinates.** Only the average kernel of random frequencies is
+  proved. The other theorems have one input number.
 - **That the wave's steepest slope equals its weights' length times its
   frequency** is **measured** (Theorem 3), not proved.
-- **How far a finite number of random features is from the bump.** Theorem 5 is
-  the average over all frequencies. No theorem bounds the error of 64 of them.
+- **The chance of a large error of a finite number of features.** The variance is bounded;
+  no tail bound sharper than Chebyshev's is stated.
 - **A convolution layer itself** is not modelled, only the property it is built
   to have.
 - **An attention head** that scores by the Fourier kernel is not modelled.

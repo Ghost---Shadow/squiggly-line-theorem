@@ -1,6 +1,6 @@
 # The false vacuum: a wave in two valleys
 
-**Proofs:** [`FalseVacuum.lean`](FalseVacuum.lean), which reuses [`SineCloser.lean`](../../the-squiggly-line-theorem/the-sine/SineCloser.lean).
+**Proofs:** [`SturmCount.lean`](SturmCount.lean) and [`FalseVacuum.lean`](FalseVacuum.lean), the second of which reuses [`SineCloser.lean`](../../the-squiggly-line-theorem/the-sine/SineCloser.lean).
 **Experiments:** [`false_vacuum.ipynb`](false_vacuum.ipynb), with the predictions written before the run in [`PREDICTIONS-false-vacuum.md`](PREDICTIONS-false-vacuum.md) and, for one follow-up, in [`PREDICTIONS-false-vacuum-followup.md`](PREDICTIONS-false-vacuum-followup.md).
 **In the repository:** the chapter [Double descent](../../connection-to-double-descent/double-descent/README.md) has the curve this page is compared with, and the page [Mode connectivity](../../connection-to-the-shape-of-a-network/mode-connectivity/README.md) has a loss with two valleys.
 
@@ -351,6 +351,80 @@ landscape.
 
 ***Measured** by the sections P1 and P2 of [`false_vacuum.ipynb`](false_vacuum.ipynb), on the smooth landscape. Left: each point is one pair of neighbouring zeros of one wave. Green: the formula, with a band of 10%. Right: the zeros that each of the 12 lowest waves has under the hump; none has more than one.*
 
+### Proved for any continuous landscape: the count of zeros and their spacing
+
+The two measurements above have classical theorems behind them (Sturm), and these are **proved** in
+[`SturmCount.lean`](SturmCount.lean) for every continuous landscape, for the equation on the line (not for the grid).
+
+```lean
+theorem a_wave_between_two_walls_has_as_many_zeros_as_there_are_energies_below_it
+    (potential : ℝ → ℝ) (potential_is_continuous : Continuous potential)
+    (left_wall right_wall energy : ℝ) (the_walls_are_apart : left_wall < right_wall)
+    (wave slope : ℝ → ℝ)
+    (wave_solves : SOLVES_BETWEEN (fun x => 2 * (energy - potential x))
+      left_wall right_wall wave slope)
+    (zero_at_the_left_wall : wave left_wall = 0)
+    (zero_at_the_right_wall : wave right_wall = 0)
+    (the_wave_is_not_nothing : slope left_wall ≠ 0) :
+    let zeros := {x ∈ Ioo left_wall right_wall | wave x = 0}
+    let energies_below := {lower | lower < energy
+      ∧ IS_AN_ENERGY_OF potential left_wall right_wall lower}
+    zeros.Finite ∧ energies_below.Finite ∧ zeros.ncard = energies_below.ncard := by
+```
+
+*Read aloud:* take a wave that is zero at two walls and is not zero everywhere. The number of places between the walls
+where it is zero is the number of lower energies at which some wave fits between the same walls.
+
+So the lowest wave has no zero, the next has one, and the `n`-th, counted from 0, has `n`
+(`the_wave_number_n_between_two_walls_has_n_zeros`, **proved** for a list of all the energies in rising order). **Why it
+is true.** Follow the angle of the point (slope, wave) from the left wall. The wave is zero where the angle is a multiple
+of `π`, and the angle passes such a multiple only upwards. A higher energy turns the angle further at the right wall,
+continuously, so between the lowest energies and this one the angle arrives there at `π, 2π, ...` once each.
+
+```lean
+theorem neighbouring_zeros_are_half_a_wave_apart_in_a_smooth_landscape
+    (potential : ℝ → ℝ) (potential_is_continuous : Continuous potential)
+    (energy first_zero next_zero slowest fastest : ℝ) (they_are_apart : first_zero < next_zero)
+    (slowest_is_positive : 0 < slowest) (fastest_is_positive : 0 < fastest)
+    (wave slope : ℝ → ℝ)
+    (wave_solves : SOLVES_BETWEEN (fun x => 2 * (energy - potential x))
+      first_zero next_zero wave slope)
+    (zero_first : wave first_zero = 0) (zero_next : wave next_zero = 0)
+    (the_wave_is_not_nothing : slope first_zero ≠ 0)
+    (no_zero_between : ∀ x ∈ Ioo first_zero next_zero, wave x ≠ 0)
+    (frequency_is_between : ∀ x ∈ Icc first_zero next_zero,
+      slowest ^ 2 ≤ 2 * (energy - potential x) ∧ 2 * (energy - potential x) ≤ fastest ^ 2) :
+    let gap := next_zero - first_zero
+    let shortest_half_wave := π / fastest
+    let longest_half_wave := π / slowest
+    shortest_half_wave ≤ gap ∧ gap ≤ longest_half_wave := by
+```
+
+*Read aloud:* take two neighbouring zeros of a wave. If `√(2 × (energy − potential))` stays between a slowest and a
+fastest frequency on the stretch, the gap between the zeros is at least half the fastest wave and at most half the
+slowest (**proved**). On a short stretch the two are close, which is why the local frequency matches
+`√(2 × (energy − V))`. The theorem bounds the gap; it does not say the frequency is exactly that value at a point.
+
+### Three predictions written again
+
+Three predictions of the first run failed through their wording, and stand as failed. Each was written again, with the
+fault named, before a second run on landscapes and a grid not used before
+([`PREDICTIONS-false-vacuum-rewritten.md`](PREDICTIONS-false-vacuum-rewritten.md),
+[`false_vacuum_rewritten.ipynb`](false_vacuum_rewritten.ipynb), **measured**). All three held.
+
+- **The count of zeros.** With the state computed as ratios of neighbouring grid values from both walls, so that no value
+  is dropped for being small, the `n`-th state had `n` zeros for the lowest 40 states of three landscapes. The plain sign
+  changes of the computed vector were wrong for some states.
+- **What gets through the hump.** Read past the far edge of the hump, on two new landscapes, the slope was 1.002 (6
+  states) and 1.006 (7 states). The old reading gave 0.542 and 0.546.
+- **The flat pieces.** On a new set of flat pieces and 3 000 points, the sine with the grid's own frequency left a
+  residual of at most 7.3e-12 over 114 fits, against 2.5e-03 with the frequency of the equation.
+
+![Two panels, one for each new landscape: the logarithm of what gets through the hump against minus the summed decay rate. Read past the far edge, the points lie on a line of slope 1.00 and 1.01; read anywhere past the top, on a line of slope about 0.55.](through-the-hump-again.png)
+
+***Measured** by [`false_vacuum_rewritten.ipynb`](false_vacuum_rewritten.ipynb): the reading past the far edge (blue)
+and the old reading (grey) on the two new landscapes.*
+
 ## 10. Is the picture double descent?
 
 The reading can be tested, because it says where the squiggles should be.
@@ -465,13 +539,16 @@ frequency, no squiggle, and no bound of the squiggly line theorem.
 
 ## What is not shown
 
-- **A smooth landscape, proved.** The theorems are for flat pieces. For the smooth
-  picture the frequency `√(2 × (energy − V))` is the standard approximation and is
-  measured here. **open**
+- **The frequency of a smooth landscape at a point.** The gap between neighbouring
+  zeros is **proved** to lie between half waves of the slowest and the fastest
+  `√(2 × (energy − V))` on the stretch (Section 9). How close the wave is to a sine of
+  that frequency (the semiclassical, or WKB, approximation) is not proved: it needs an
+  error bound that involves how fast `V` changes. **open**
 - **A field.** The picture is about a field, with a bubble of true vacuum that grows.
   This page has one particle on a line. **open**
-- **The number of zeros.** That the `n`-th wave has `n` zeros is a classical theorem
-  (Sturm) that is measured here and not proved. **open**
+- **That there is a wave number `n` for every `n`.** The count of zeros is proved
+  (Section 9); that the energies between two walls form an unending rising list is
+  assumed in the second form of the theorem and not proved. **open**
 - **A model whose test error against its size is the picture.** None was found, and the
   page gives reasons why the two curves differ. That no such model exists is not shown.
   **open**
@@ -484,7 +561,8 @@ frequency, no squiggle, and no bound of the squiggly line theorem.
 jupyter nbconvert --to notebook --execute --inplace book/connection-to-heat-and-smoothing/a-wave-in-two-valleys/false_vacuum.ipynb
 ```
 
-It runs in under a minute on a processor. The predictions were written first: eight checks of formulas and seven hypotheses, on one seed. Seven checks hold; the check of the flat pieces failed in one of its three parts (Section 5). Seven of the eight controls fail as they should. The control of the check of Theorem 5 did not: with the sign of the curvature term flipped, the lowest energy was 0.0199 where more than 0.1 was written. Computed after the run: the flipped problem is the partner of the first one and has all of its energies above zero, so its lowest is the 0.0199 of Section 10, and the control could not do what was asked of it. Of the hypotheses, three held (no squiggle under the hump, the time in the false valley, two descents against time) and four failed (the count of zeros, the reading as a number, the first double descent run, what gets through the hump); three of the four failed through a fault in how they were written, and each is reported where it is used. A follow-up prediction, written after the first run and before its own, held (the second double descent run, Section 10).
+The second run, of the three rewritten predictions, is
+[`false_vacuum_rewritten.ipynb`](false_vacuum_rewritten.ipynb). The first runs in under a minute on a processor. The predictions were written first: eight checks of formulas and seven hypotheses, on one seed. Seven checks hold; the check of the flat pieces failed in one of its three parts (Section 5). Seven of the eight controls fail as they should. The control of the check of Theorem 5 did not: with the sign of the curvature term flipped, the lowest energy was 0.0199 where more than 0.1 was written. Computed after the run: the flipped problem is the partner of the first one and has all of its energies above zero, so its lowest is the 0.0199 of Section 10, and the control could not do what was asked of it. Of the hypotheses, three held (no squiggle under the hump, the time in the false valley, two descents against time) and four failed (the count of zeros, the reading as a number, the first double descent run, what gets through the hump); three of the four failed through a fault in how they were written, and each is reported where it is used. A follow-up prediction, written after the first run and before its own, held (the second double descent run, Section 10).
 
 ## Check yourself
 
@@ -527,6 +605,7 @@ No new physics or new theorem is claimed here; what belongs to this page is the 
 - **Negative result.** The prediction, written before the run, that the wave is squiggliest at the hump, as a reading of the picture as double descent would have it. Of the 44 waves above the hump it was squiggliest there in none and least squiggly there in all 44. **failed**.
 - **Negative result.** The prediction that the logarithm of what gets through the smooth hump, against minus the summed decay rate, has a slope between 0.7 and 1.3. The slope was 0.55; the page traces this to where the amplitude was read. **failed**.
 - **New measurement.** The mean time for noisy descent to leave the shallow valley was 56.5, against 50.2 from the wave problem and 52.9 from Kramers' formula (4 000 walkers, one seed). **measured**.
+- **New proof in Lean.** Two classical theorems of Sturm for any continuous landscape, the count of zeros and the spacing of neighbouring zeros (`a_wave_between_two_walls_has_as_many_zeros_as_there_are_energies_below_it`, `neighbouring_zeros_are_half_a_wave_apart_in_a_smooth_landscape`). **proved**.
 - **New proof in Lean.** Two textbook facts: under a flat hump the wave crosses zero at most once, and adding trial waves never raises the lowest energy (the Rayleigh-Ritz method). The proofs checked by Lean (`under_a_flat_hump_the_wave_crosses_zero_at_most_once`, `more_trial_waves_never_raise_the_lowest_energy`) were written for this book. **proved**.
 - **Known.** The one-dimensional Schrödinger equation, tunnelling and the false vacuum (Coleman 1977; Griffiths and Schroeter 2018).
 - **Known.** Noisy gradient descent as a Fokker-Planck equation in Schrödinger form, and the escape time of Kramers (Risken 1989; Kramers 1940).

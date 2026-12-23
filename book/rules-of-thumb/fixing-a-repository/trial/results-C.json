@@ -1,0 +1,96 @@
+{
+  "seeds": 1,
+  "lowest_validation_loss": {
+    "as-it-was": 0.8577,
+    "V1-no-warmup": 0.8863,
+    "V1-tool-warmup": 0.8395,
+    "V2-head-size-one": 0.9117,
+    "V3-no-final-norm": 0.9015
+  },
+  "validation_curves": {
+    "as-it-was": [
+      5.5414,
+      1.883,
+      1.2364,
+      1.082,
+      0.9827,
+      0.9366,
+      0.8939,
+      0.8798,
+      0.8577
+    ],
+    "V1-no-warmup": [
+      5.5414,
+      2.2422,
+      1.3523,
+      1.1213,
+      1.0131,
+      0.9634,
+      0.9197,
+      0.9061,
+      0.8863
+    ],
+    "V1-tool-warmup": [
+      5.5414,
+      2.0336,
+      1.2511,
+      1.0773,
+      0.9696,
+      0.9199,
+      0.8756,
+      0.8588,
+      0.8395
+    ],
+    "V2-head-size-one": [
+      5.5412,
+      2.0737,
+      1.3125,
+      1.1031,
+      1.0035,
+      0.968,
+      0.9635,
+      0.97,
+      0.9117
+    ],
+    "V3-no-final-norm": [
+      5.4315,
+      1.9213,
+      1.2764,
+      1.1339,
+      1.0272,
+      0.9807,
+      0.9316,
+      0.9149,
+      0.9015
+    ]
+  },
+  "step_one_share": 0.90633,
+  "step_one_small_gradient_share": 0.092818,
+  "hypotheses": {
+    "H1": {
+      "what": "no warm-up minus the tool's warm-up of 200",
+      "gap": 0.04679999999999995,
+      "needed": 0.01,
+      "verdict": "held"
+    },
+    "H2": {
+      "what": "384 heads minus 6 heads",
+      "gap": 0.05399999999999994,
+      "needed": 0.02,
+      "verdict": "held"
+    },
+    "H3": {
+      "what": "no final normalisation minus with it, or diverged",
+      "gap": 0.04379999999999995,
+      "needed": 0.02,
+      "diverged": false,
+      "verdict": "held"
+    },
+    "H4": {
+      "what": "share of weights moved by 0.99 to 1.01 learning rates",
+      "share": 0.90633,
+      "needed": 0.99,
+      "verdict": "FAILED"
+    }
+  }
+}

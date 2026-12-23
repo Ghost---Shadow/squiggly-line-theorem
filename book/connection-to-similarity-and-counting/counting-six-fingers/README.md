@@ -208,7 +208,7 @@ formula). The output reads as five (below 5.5) from noise level 0.48 when 10% of
 have six, from 0.33 at 1%, and from 0.27 at 0.1%. With half the data six it never does.
 With 10% six the output at the six is 6.000, 5.45 and 5.155 at noise levels 0.2, 0.5 and 1.
 The crossing is where the six's bell, times one, equals the fives' bell, times their number:
-`noise_level = gap / √(2 × ln(fives / sixes))` (**argued**). In 1,000 random cases the miss
+`noise_level = gap / √(2 × ln(fives / sixes))` (**proved**, below). In 1,000 random cases the miss
 was at most 0.16 of the bound; a margin claimed four times too large broke it in 651.
 
 > **Key takeaway.** A rare count can come out, but only from the low-noise steps, and the rarer it is the lower they must go.
@@ -480,7 +480,7 @@ counts were 28.9%, against 28.5% without (**measured**).
    (**measured**). A sharpness or realism score would have missed it.
 2. **Count your training data.** Make a histogram of the count you care about. In the ideal
    denoiser a rare count must be reached at a noise level below about
-   `gap / √(2 × ln(common / rare))` (**argued**, **measured** on the formula). Rare counts
+   `gap / √(2 × ln(common / rare))` (**proved**, **measured** on the formula). Rare counts
    depend on the low-noise steps, so do not cut them when you shorten a sampler.
 3. **Do not assume balancing or a count label is enough.** In our network a count label
    gave 47% and balanced data 33% (**measured**). Measure your own case.
@@ -495,6 +495,109 @@ counts were 28.9%, against 28.5% without (**measured**).
    **open**.
 7. **Judge a count read-out by its slope budget.** Two pictures a distance apart need slope
    at least `1 / distance` (**proved**, Theorem 7).
+
+## Where the rare count is lost
+
+These are in [`RareCounts.lean`](RareCounts.lean). All are **proved**. Here `m` training pictures show one count
+and `n < m` show the next one up, `gap` further along.
+
+**The ideal denoiser at the rare count returns less than half way exactly when the noise is above
+`gap / √(2 ln(m / n))`.**
+
+```lean
+theorem a_rare_count_is_pulled_below_half_way_exactly_when_the_noise_is_high
+    {common rare : ℕ}
+    (rare_is_present : 0 < rare)
+    (rare_is_rarer : rare < common)
+    {count gap noise_level : ℝ}
+    (gap_pos : 0 < gap)
+    (noise_pos : 0 < noise_level) :
+    let denoised :=
+      DENOISE_IDEALLY noise_level (GET_TWO_COUNTS common rare count gap) (count + gap)
+    let half_way := count + gap / 2
+    let crossing_noise := gap / √(2 * log (common / rare))
+    denoised < half_way ↔ crossing_noise < noise_level := by
+```
+
+It is true because the output is below half way when the common count has more weight, and its weight is
+`m exp(-gap² / (2 noise²))` against `n`.
+
+**With the input half way, the output is `a + gap n / (m + n)`**, the share of copies.
+
+```lean
+theorem half_way_between_two_counts_the_output_is_the_share_of_copies
+    {common rare : ℕ}
+    (some_copies : 0 < common + rare)
+    (count gap noise_level : ℝ) :
+    let half_way := count + gap / 2
+    let denoised :=
+      DENOISE_IDEALLY noise_level (GET_TWO_COUNTS common rare count gap) half_way
+    denoised = count + gap * rare / (common + rare) := by
+```
+
+It is true because the two distances are equal, so only the numbers of copies are left in the weights.
+
+**At low noise, a nearest example held several times is still returned.**
+
+```lean
+theorem at_low_noise_the_ideal_denoiser_returns_a_nearest_example_held_several_times
+    {Examples Space : Type*} [Fintype Examples] [Nonempty Examples]
+    [NormedAddCommGroup Space] [InnerProductSpace ℝ Space] [DecidableEq Space]
+    {examples : Examples → Space}
+    {noisy_input nearest : Space}
+    {margin noise_level width : ℝ}
+    (nearest_is_an_example : ∃ i, examples i = nearest)
+    (others_are_further : ∀ j, examples j ≠ nearest →
+      ‖noisy_input - nearest‖ ^ 2 + margin ≤ ‖noisy_input - examples j‖ ^ 2)
+    (examples_are_within_the_width : ∀ j, ‖examples j - nearest‖ ≤ width) :
+    let denoised := DENOISE_IDEALLY noise_level examples noisy_input
+    let copies : ℝ := (Finset.univ.filter fun i => examples i = nearest).card
+    let others : ℝ := (Finset.univ.filter fun i => examples i ≠ nearest).card
+    let tail := exp (-margin / (2 * noise_level ^ 2))
+    ‖denoised - nearest‖ ≤ width * (others / copies * tail) := by
+```
+
+It is true because every farther example loses its weight faster than any number of copies can make up.
+
+**The smoothed zero-noise step has the half-way point as its only fixed point when the smoothing is wide
+enough, and three when it is narrow.** The condition is needed: "the only fixed point" without it is false.
+
+```lean
+theorem the_smoothed_step_has_one_fixed_point_when_the_smoothing_is_wide
+    {count gap smoothing : ℝ}
+    (smoothing_pos : 0 < smoothing)
+    (gap_pos : 0 < gap)
+    (smoothing_is_wide : gap ≤ smoothing * √(2 * π))
+    (input : ℝ) :
+    let half_way := count + gap / 2
+    GET_SMOOTHED_STEP count gap smoothing input = input ↔ input = half_way := by
+```
+
+```lean
+theorem the_smoothed_step_has_three_fixed_points_when_the_smoothing_is_narrow
+    {count gap smoothing : ℝ}
+    (smoothing_pos : 0 < smoothing)
+    (smoothing_is_narrow : smoothing * √(2 * π) < gap) :
+    let half_way := count + gap / 2
+    let smoothed := GET_SMOOTHED_STEP count gap smoothing
+    ∃ low high, low < half_way ∧ half_way < high
+      ∧ smoothed low = low ∧ smoothed half_way = half_way ∧ smoothed high = high := by
+```
+
+It is true because the slope of the smoothed step is `gap` times the bell, at most `gap / (smoothing √(2π))`.
+At or below one, output minus input only falls; above one, it rises through the half-way point and has to
+come back on each side. For counts 1 apart the threshold is `1 / √(2π)`, about 0.399.
+
+**The tighter window of a stack**, `layers × (width - 1)` places beyond the first, is
+`convolution_stack_reads_only_its_exact_window` of the chapter
+[Convolution](../../fundamentals-convolution/convolution/README.md).
+
+![Left: the count the ideal denoiser returns at the six, with nine fives and one six, against the noise level. It is 6 at low noise and falls below the half-way line at noise 0.48. Right: output minus input of the smoothed step. At smoothing 1.0 it crosses zero once, at 0.3 and 0.2 three times.](where-the-rare-six-is-lost-and-the-fixed-points.png)
+
+**Measured** (the section on rare counts in [`counting_six_fingers.ipynb`](counting_six_fingers.ipynb)): no noise
+level of 2,000 was on the wrong side of 0.477, half way the output was 5.1, and the fixed points numbered 1, 1,
+3, 3 at smoothing 1.0, 0.45, 0.3, 0.2. Predictions in
+[`PREDICTIONS-counting-rare-counts.md`](PREDICTIONS-counting-rare-counts.md), all held.
 
 ## How this meets the squiggly line
 
@@ -515,8 +618,7 @@ slope can only round its corners (Theorems 6 and 7).
   design would remove them is **open**: one network size and one seed were tried.
 - **The rare count in a trained network.** Our prediction that it is under-drawn failed. The
   statements about rare counts are about the ideal denoiser.
-- **The crossing noise level**, the smoothing threshold of about 0.4, and the "about `1 / p`
-  tries" are **argued**, not in Lean.
+- **The "about `1 / p` tries"** is **argued**, not in Lean.
 - **Sampling.** No theorem here says what a whole sampler returns.
 - **That such a model cannot count at all.** It can, at a cost in slope (Theorem 7) and
   with layers that see the whole picture. Newer image models miscount less
@@ -573,7 +675,11 @@ The theorems are known facts about denoisers and continuous functions; the runs 
 - **Negative result.** Two fixes predicted after the first run did not work: guidance at strength 4 was to reach 70% sixes (it gave 37%, and more blurry samples), and feeding in the sum of the noisy slots was to halve the counts no training picture has (28.9% against 28.5% without). **failed**.
 - **New measurement.** A network of three layers of 256 units gave a count that no training picture has in 28.5% of 4,000 samples, while the exact ideal denoiser gave only clean whole counts. One seed. **measured**.
 - **New proof in Lean.** That the ideal denoiser at low noise returns the nearest example, and that a stack of convolutions sees only its window; the proofs checked by Lean (`ideal_denoiser_at_low_noise_returns_the_nearest_example`, `convolution_stack_reads_only_its_window`) were written for this book. **proved**.
-- **Known.** The optimal denoiser under squared error is the conditional mean, and for a finite data set it copies its training points (memorisation, Gu and others).
+- **New proof in Lean.** The noise level above which the ideal denoiser pulls a rare count below half way, and
+  the number of fixed points of the smoothed step; the proofs checked by Lean
+  (`a_rare_count_is_pulled_below_half_way_exactly_when_the_noise_is_high`,
+  `the_smoothed_step_has_one_fixed_point_when_the_smoothing_is_wide`) were written for this book. **proved**.
+- **Known.** The optimal denoiser under squared error is the conditional mean, and for a finite data set it copies its training points (memorisation, Gu and others [@gu2025memorization]).
 - **Known.** The receptive field of a convolution stack, and its use to explain what diffusion models draw (Kamb and Ganguli).
 
 ## Bibliography

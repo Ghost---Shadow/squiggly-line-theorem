@@ -1,0 +1,18 @@
+{
+ "seed": 1,
+ "C2": {
+  "median_change_at_squeeze_3": 0.04483613645409071,
+  "largest_gap_at_squeeze_2": 4.3466800493557815e-16,
+  "pass": true
+ },
+ "C18": {
+  "largest_gap_over_fitted_loss": 9.479989127923005e-15,
+  "control_without_decay": 0.17189340357033644,
+  "pass": true
+ },
+ "C21a": {
+  "largest_gap_over_length": 2.7660991627208276e-09,
+  "largest_control": 1.0027053558486,
+  "pass": true
+ }
+}

@@ -182,7 +182,7 @@ the sum of the changes.
 **Measured** (500 random networks, one seed): the largest ratio of slope to bound was
 0.6065, reached by networks of one bump, and 22% of the networks were above half the
 bound, so half the bound would be false. One bump's steepest slope times its width was
-0.60653, which is `1 / √e` (**measured**; only the bound 1 is proved).
+0.60653, which is `1 / √e` (**proved** to be the steepest, in the section on the bump table below).
 
 **Key takeaway:** the width is a dial for slope: halve it and the line may be twice as
 steep.
@@ -447,7 +447,7 @@ control, uniform frequencies of the same variance, missed by 0.26.
 So a wide spread of frequencies is a narrow bump: frequency and one over width are the
 same dial. In networks on random Fourier features the spread of the frequencies is set
 like a width [@tancik2020fourier] (**recollected**). How many random features bring one
-run close to the average is not proved here (**recollected**: Rahimi and Recht 2007).
+run close to the average is not proved here (**recollected**: Rahimi and Recht 2007 [@rahimi2007random]).
 
 **Key takeaway:** only distances matter, and a bump is an average of waves.
 
@@ -651,6 +651,120 @@ a bump of one width treats all 20 alike, and cannot know that 19 do not matter
 8. **Scale the columns first.** One width serves every coordinate, so a column in large
    units decides all the distances (**argued**).
 
+## The bump table at every width
+
+The theorems of this section are in [`BumpTable.lean`](BumpTable.lean). All are **proved**.
+
+**Distinct points give a positive definite table, at every width and in any number of coordinates.** So an
+exact fit always exists and is the only one. The sections above proved it only when the bumps barely overlap.
+
+```lean
+theorem the_bump_table_of_distinct_points_is_positive_definite
+    {width : ℝ}
+    (width_ne_zero : width ≠ 0)
+    (points : Examples → EuclideanSpace ℝ Coords)
+    (points_are_distinct : Function.Injective points)
+    (heights : Examples → ℝ)
+    (heights_are_not_all_zero : heights ≠ 0) :
+    let quadratic_form :=
+      ∑ i, ∑ j, heights i * heights j * GET_BUMP width ‖points i - points j‖
+    0 < quadratic_form := by
+```
+
+It is true because the bump of a distance splits into one factor for each point times `exp` of their scaled
+dot product. The series of `exp` then writes the quadratic form as a sum of squares of moments, and distinct
+points cannot make every moment vanish.
+
+**A ridge keeps the heights no larger than the labels over the ridge** (lengths of vectors), and the ridge
+equations have exactly one solution.
+
+```lean
+theorem ridge_heights_are_at_most_the_length_of_the_labels_over_the_ridge
+    {width ridge : ℝ}
+    (ridge_pos : 0 < ridge)
+    (points : Examples → EuclideanSpace ℝ Coords)
+    (heights labels : Examples → ℝ)
+    (heights_solve_the_ridge_equations :
+      ∀ i, ∑ j, GET_BUMP width ‖points i - points j‖ * heights j + ridge * heights i
+        = labels i) :
+    let length_of_heights := √(∑ i, heights i ^ 2)
+    let length_of_labels := √(∑ i, labels i ^ 2)
+    length_of_heights ≤ length_of_labels / ridge := by
+```
+
+```lean
+theorem a_ridge_fit_of_a_bump_table_has_exactly_one_solution
+    [DecidableEq Examples]
+    {width ridge : ℝ}
+    (ridge_pos : 0 < ridge)
+    (points : Examples → EuclideanSpace ℝ Coords)
+    (labels : Examples → ℝ) :
+    let ridge_table := GET_BUMP_TABLE width points + ridge • (1 : Matrix Examples Examples ℝ)
+    ∃! heights : Examples → ℝ, ridge_table *ᵥ heights = labels := by
+```
+
+It is true because the table adds nothing negative to the quadratic form, so the ridge alone bounds it from below.
+
+![Log-log plot of the length of the ridge heights against the ridge, for 20 inputs. The solid line, the length of the heights, stays below the dashed line, the length of the labels over the ridge, at every ridge, and the two meet as the ridge grows.](ridge-heights-under-the-labels-over-the-ridge.png)
+
+**The leave-one-out error needs one fit, not one per point.** The miss at a left-out point is its height over
+its entry on the diagonal of the inverse table, and that entry is above zero.
+
+```lean
+theorem the_miss_at_a_left_out_point_is_its_height_over_its_entry_of_the_inverse
+    [DecidableEq Examples]
+    (table : Matrix Examples Examples ℝ)
+    (table_is_invertible : table.det ≠ 0)
+    (labels others : Examples → ℝ)
+    (left_out : Examples)
+    (no_bump_at_the_left_out_point : others left_out = 0)
+    (others_fit_the_other_points :
+      ∀ k, k ≠ left_out → (table *ᵥ others) k = labels k)
+    (entry_ne_zero : table⁻¹ left_out left_out ≠ 0) :
+    let miss := labels left_out - (table *ᵥ others) left_out
+    let height := (table⁻¹ *ᵥ labels) left_out
+    let entry := table⁻¹ left_out left_out
+    miss = height / entry := by
+```
+
+It is true because the column of the inverse at that point, subtracted from the full heights in the right
+multiple, gives heights that solve the smaller problem.
+
+**The steepest slope of the unit bump is exactly `exp(-1/2)`**, which is `1 / √e`.
+
+```lean
+theorem the_unit_bump_slope_limit_is_exactly_the_exponential_of_minus_one_half :
+    let unit_bump := GET_BUMP 1
+    let steepest := exp (-(1 / 2))
+    LipschitzWith steepest.toNNReal unit_bump
+      ∧ ∀ slope_limit : ℝ≥0, LipschitzWith slope_limit unit_bump → steepest ≤ slope_limit := by
+```
+
+It is true because the size of the slope at `t` is `|t| exp(-t²/2)`, which is largest at `|t| = 1`.
+
+**Far from every centre the network is near zero in any normed space**, not only on the line.
+
+```lean
+theorem a_sum_of_bumps_far_from_every_centre_is_small_in_any_normed_space
+    {Centres Space : Type*} [Fintype Centres] [NormedAddCommGroup Space]
+    {width gap : ℝ}
+    (gap_nonneg : 0 ≤ gap)
+    (heights : Centres → ℝ)
+    (centres : Centres → Space)
+    (input : Space)
+    (input_is_far : ∀ i, gap ≤ ‖input - centres i‖) :
+    let model_value := ∑ i, heights i * GET_BUMP width ‖input - centres i‖
+    let bump_at_the_gap := exp (-(gap / width) ^ 2 / 2)
+    |model_value| ≤ (∑ i, |heights i|) * bump_at_the_gap := by
+```
+
+It is true because each bump is at most its value at the nearest allowed distance.
+
+**Measured** (the section on the bump table in [`radial_basis.ipynb`](radial_basis.ipynb), one seed): over 300
+ridge fits the length of the heights was at most 0.992 of the bound, the leave-one-out formula agreed with
+refitting to `8 × 10⁻¹³` relative, and the steepest slope on a fine grid was 0.6065307. Predictions in
+[`PREDICTIONS-radial-basis-bump-table.md`](PREDICTIONS-radial-basis-bump-table.md), all held.
+
 ## How this meets the squiggly line
 
 The theorem for sines says a squigglier line is closer to the data and steeper by the
@@ -666,18 +780,10 @@ bump does this only near its centre.
 - **Nothing about test error is proved.** The U-shape, the gain from a ridge, the choice
   by leave-one-out and the failure in high dimension are **measured**, on one target
   family each.
-- **The exact slope.** The unit bump's steepest slope `1 / √e` is **measured**; only 1 is
-  proved.
-- **Many input coordinates.** The Lean files are for real inputs: the fit theorem and the
-  smallness far from every centre are not proved for more coordinates, and the growth of
-  nearest distances with `d` is **argued** and **measured**.
-- **Exact fits with wide bumps.** Theorems 3 and 8 cover little overlap only. That the
-  bump table of distinct inputs is positive definite at every width, so that an exact fit
-  always exists, is **recollected**, not proved here.
+- **Nearest distances in many coordinates.** That they grow with the number of coordinates `d` is **argued**
+  and **measured**. The fit theorem of Theorem 3 is stated for real inputs; the positive definite table above
+  gives an exact fit for distinct points in any number of coordinates.
 - **The growth of the two-point heights without bound** as the width grows is **argued**.
-- **Ridge fits.** That `(K + λI) h = y` has one solution with `‖h‖ ≤ ‖y‖ / λ` is not
-  proved here.
-- **The leave-one-out formula** of Section 11 is **recollected**, not proved.
 - **The random-wave average with finitely many frequencies.** That its mean squared error
   is at most `1 / M` for `M` frequencies is not proved here.
 - **The kernel as a lift in its own right.** The Gaussian kernel is the overlap of two
@@ -746,6 +852,11 @@ No new results on this page: the facts about Gaussian radial basis networks are 
   heights are at most the largest label over one minus the overlap; the proofs checked by Lean
   (`bumps_fit_when_narrower_than_the_gap`, `heights_are_bounded_when_the_bumps_barely_overlap`) were
   written for this book. **proved**.
+- **New proof in Lean.** The table of Gaussian bumps at distinct points is positive definite at every width
+  and in any number of coordinates, and the leave-one-out formula for ridge fits; the proofs checked by Lean
+  (`the_bump_table_of_distinct_points_is_positive_definite`,
+  `the_miss_at_a_left_out_point_is_its_height_over_its_entry_of_the_inverse`) were written for this book.
+  **proved**.
 - **Known.** Radial basis function networks as Gaussian kernel regression, the leave-one-out formula for
   ridge fits, the median-distance rule for the width and the curse of dimensionality (Rasmussen and
   Williams 2006).
@@ -754,3 +865,4 @@ No new results on this page: the facts about Gaussian radial basis networks are 
 
 - [@rasmussen2006gaussian]
 - [@tancik2020fourier]
+- [@rahimi2007random]

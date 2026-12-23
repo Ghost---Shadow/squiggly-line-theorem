@@ -388,6 +388,54 @@ term was 0.053 times the size of the pair terms (median).
 **Key takeaway.** More batches add more pair terms and also higher powers of
 the rate.
 
+### Any number of batches, as one theorem
+
+Write the term of a list of batches as the push of the first batch times the
+rate, then, for each later batch in turn, minus the rate times that batch's view
+of what came before.
+
+```lean
+theorem steps_on_any_number_of_batches_are_the_start_plus_one_term_for_every_list_of_batches
+    (learning_rate : ℝ)
+    (weights : Weights)
+    (batch_count : ℕ) :
+    let after_the_steps :=
+      RUN_STEPS_ON_BATCHES predicts labels learning_rate weights batch_count
+    let all_lists := (List.range batch_count).sublists
+    let sum_of_terms :=
+      (all_lists.map (GET_TERM_OF_BATCHES predicts labels learning_rate weights)).sum
+    after_the_steps = weights + sum_of_terms := by
+```
+
+*Read aloud:* the weights after one step on each of `batch_count` batches are
+the start plus one term for every increasing list of batches.
+
+The lists of length one add up to the big step. The lists of length two are
+one term of order `rate²` for each pair, with a minus sign, and a list of
+length `k` is a term of order `rate^k` with the sign `(−1)^(k−1)`. With two and
+three batches this is Sections 7 and 8 (**proved**). The batches may have
+different sizes.
+
+**Why it is true.** By induction on the number of batches. One more step adds
+its own push, seen at the start, and minus the rate times its view of
+everything the earlier steps did. That view is a sum over the lists so far,
+and putting the new batch at the end of each gives the new lists.
+
+```lean
+theorem steps_on_any_number_of_separate_batches_equal_one_big_step
+    (separate : ∀ earlier later : ℕ, earlier < later → ∀ vector,
+      predicts later (adjoint (predicts earlier) vector) = 0)
+    (learning_rate : ℝ)
+    (weights : Weights)
+    (batch_count : ℕ) :
+    RUN_STEPS_ON_BATCHES predicts labels learning_rate weights batch_count
+      = weights + learning_rate • ∑ batch ∈ Finset.range batch_count,
+          GET_PUSH_OF_BATCH predicts labels weights batch := by
+```
+
+*Read aloud:* if no batch sees anything of an earlier one, any number of small
+steps are one big step (**proved**).
+
 ## 9. The ceiling on the rate
 
 **In plain words.** Take one direction of the loss with some `strength`
@@ -523,9 +571,11 @@ keeps the noise the same.
 
 ## What is not shown
 
-- **Any number of batches.** The theorems cover two and three batches. That
-  `k` batches give one term of order `rate²` for each pair, and terms up to
-  `rateᵏ`, is **argued**. No single theorem says it.
+- **The size of all the terms together.** The formula for any number of
+  batches (Section 8) is **proved**. A bound on the whole gap for more than two
+  batches is not: the number of lists doubles with each batch, so adding their
+  norms gives a bound that grows with that doubling, and a useful one needs a
+  condition on how large the rate times the sharpness is.
 - **The noise.** Nothing here models batches picked by chance. The theorems
   are about the push of given batches. Section 12 is a measurement.
 - **A bound for the error as a share of the step.** Section 3 bounds the gap,
@@ -600,6 +650,12 @@ Lean proofs and small measurements.
 - **New proof in Lean.** The difference between two gradient steps on two batches and one step
   on both, for a model linear in its weights; the proof checked by Lean
   (`two_small_steps_against_one_big_step`) was written for this book. **proved**.
+- **New proof in Lean.** The same for any number of batches, one term for every increasing
+  list of batches
+  (`steps_on_any_number_of_batches_are_the_start_plus_one_term_for_every_list_of_batches`).
+  **proved**.
+- **Known.** Unrolling the steps of gradient descent on a linear model into a product of
+  matrices.
 - **Known.** The linear scaling rule and its breakdown at large batch (Goyal and others 2017).
 - **Known.** Gradient noise set by learning rate over batch size (Smith and others 2018).
 

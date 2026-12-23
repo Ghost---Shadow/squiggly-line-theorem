@@ -190,7 +190,7 @@ left a gap of 10.
 On a real graph a node gives weight only to its neighbours, so most weights are zero and
 the theorems do not apply to one layer. After enough layers for every node to reach every
 other, the product of the tables has no zeros, and the theorems apply to blocks of layers
-(**argued**, not in Lean). On a ring of 20 nodes, each giving a third to itself and each
+(**proved**, below). On a ring of 20 nodes, each giving a third to itself and each
 neighbour (**measured**, one graph, both predictions held):
 
 - **A slow start.** With 10 on one half and 0 on the other, the spread was still 10.000
@@ -211,7 +211,7 @@ A common fix for oversmoothing adds a link that skips layers. Which link matters
 
 A link to the previous layer is still an average of the previous values, so it only slows
 the blur. A link to the input mixes the start back in at every layer, and the
-spread settles at a positive level (**measured**; no Lean theorem).
+spread settles at a positive level (**proved** below that it is positive; its size is **measured**).
 
 ![Two panels. Left: the spread on a ring of 20 nodes stays at 10 for the first few layers, then falls, far below a green dashed bound that hardly moves from 10. Right: on a log scale, the spread falls steadily for plain layers and for a link to the previous layer, and stays near 9 with a link to the input.](sparse-graph-and-links.png)
 

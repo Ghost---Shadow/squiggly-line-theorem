@@ -462,6 +462,16 @@ The squiggly line theorem says a squiggly curve passes near any data. This page 
 - **Widths do not share marginals.** A real network at two widths has different output shapes; only the mean and mean square agree (Section 3). The lemma of Section 8 does not apply across widths.
 - **Anything after step zero.** Section 11 is measurement only, on one small task, with one learning rate and one seed of the random generator. **Open**: a theorem for the change in expected loss at the first step.
 
+## Why this page has no row in the variants table
+
+The question was whether the network of this page, one hidden layer with the width as its dial, gets a row in
+[the variants table](../the-sine/README.md#variants). It does not. A row asks what the four claims of
+[the theorem for sines](../the-sine/README.md) say as the model's dial is turned, and the dial there is what makes
+the model squiggle faster. Width at a fixed weight scale is not such a dial: the mean square of the output has no
+width in it (Sections 4 and 5, **proved**), and a wide random network is close to one fixed Gaussian process
+(**recollected**). The one claim the page speaks to, a flat loss at the start, is already proved above, and the row
+would hold that one cell and leave the rest to questions the model does not pose.
+
 ## Run it yourself
 
 [`the_blind_loss.ipynb`](the_blind_loss.ipynb) draws the models of this page. Its newer checks were written first in [`PREDICTIONS-blind-loss.md`](PREDICTIONS-blind-loss.md): 29 predictions and controls, 27 passed, and H1b and H2e failed. All random numbers come from fixed seeds. It takes about three minutes with a graphics card.

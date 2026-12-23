@@ -1,6 +1,6 @@
 # Cross-entropy: classification in the same picture
 
-**Proofs:** [`CrossEntropy.lean`](../../fundamentals-the-perceptron-xor-and-no-free-lunch/perceptron/CrossEntropy.lean), [`PolicyGradient.lean`](../classification/PolicyGradient.lean), [`NetworkSlope.lean`](../../fundamentals-the-perceptron-xor-and-no-free-lunch/the-perceptron/NetworkSlope.lean), [`Neighbours.lean`](../../connection-to-similarity-and-counting/neighbours/Neighbours.lean), [`SoftLabels.lean`](SoftLabels.lean), [`EdgeOfStability.lean`](EdgeOfStability.lean), [`SpectralBias.lean`](../../connection-to-double-descent/double-descent-as-the-travel-peak/SpectralBias.lean).
+**Proofs:** [`CrossEntropy.lean`](../../fundamentals-the-perceptron-xor-and-no-free-lunch/perceptron/CrossEntropy.lean), [`PolicyGradient.lean`](../classification/PolicyGradient.lean), [`NetworkSlope.lean`](../../fundamentals-the-perceptron-xor-and-no-free-lunch/the-perceptron/NetworkSlope.lean), [`Neighbours.lean`](../../connection-to-similarity-and-counting/neighbours/Neighbours.lean), [`SoftLabels.lean`](SoftLabels.lean), [`ManyClasses.lean`](ManyClasses.lean), [`EdgeOfStability.lean`](EdgeOfStability.lean), [`SpectralBias.lean`](../../connection-to-double-descent/double-descent-as-the-travel-peak/SpectralBias.lean).
 **Experiments:** [`cross_entropy.ipynb`](cross_entropy.ipynb), with its [predictions](PREDICTIONS-cross-entropy.md), those for [`SoftLabels.lean`](PREDICTIONS-cross-entropy-proved-theorems.md) and one [follow-up](PREDICTIONS-cross-entropy-proved-theorems-followup.md).
 **In the repository:** the chapter [Classification](../classification/README.md) is the short version of this page.
 
@@ -11,9 +11,9 @@
 > sure label no finite score is best.
 
 **How to read this page.** Sections 1 and 2 show the idea and an example by hand.
-Section 3 fixes the notation. Sections 4 to 18 are one theorem (or a small group of
+Section 3 fixes the notation. Sections 4 to 22 are one theorem (or a small group of
 theorems) each: in plain words, the Lean statement, why it is true, and a graph of
-numbers. Sections 19 and 20 are measurements with no theorem behind them. If you train
+numbers. Sections 23 and 24 are measurements (Theorems 17 to 19 cover parts of them). If you train
 classifiers, you can go from Section 2 straight to
 [What to do with it](#what-to-do-with-it).
 
@@ -883,7 +883,176 @@ A second prediction, written before the rerun, used scores in [-3, 3]: the media
 
 > **Key takeaway.** Binary classification with a sigmoid is the two-class softmax with one score held at zero.
 
-## 19. Confidence, and weights that keep growing
+## 19. Theorem 16: many classes on a linear model
+
+**In plain words.** A linear model can give one score for each pair of an example and a
+class. The total loss is then convex in the weights, so there is no hill between two
+settings. Its slope is "share minus label" carried back through the model.
+
+**Rests on the theorems of Sections 5 and 10 to 12.** The file is
+[`ManyClasses.lean`](ManyClasses.lean).
+
+```lean
+theorem total_cross_entropy_slope_is_share_minus_label_carried_back
+    [CompleteSpace Weights]
+    (predict : Weights →L[ℝ] ClassScores Examples Classes)
+    (labels : LabelShares Examples Classes)
+    (weights direction : Weights) :
+    let error := TAKE_CLASS_ERROR labels (predict weights)
+    let rate := ⟪adjoint predict error, direction⟫_ℝ
+    HasDerivAt
+      (fun fraction : ℝ =>
+        GET_TOTAL_CROSS_ENTROPY predict labels (weights + fraction • direction))
+      rate 0 := by
+```
+
+```lean
+theorem total_cross_entropy_of_many_classes_is_convex_in_the_weights
+    (predict : Weights →L[ℝ] ClassScores Examples Classes)
+    (labels : LabelShares Examples Classes) :
+    ConvexOn ℝ Set.univ (GET_TOTAL_CROSS_ENTROPY predict labels) := by
+```
+
+*Read aloud:* along any direction the loss changes at the rate "pulled back error overlapped
+with the direction", and the loss is convex in the weights.
+
+**Why it is true.** The slope is Theorem 2 added over the examples. For convexity, take the
+shares at a point between two settings. Theorem 7 says each end loses at least the entropy of
+those shares, Theorem 8 says the point between loses exactly that, and the rest of the
+loss is linear in the scores.
+
+So a gradient step is one of the steps of Theorem 11 with the error `shares - labels`, and
+the statements about the same kernel and the least travel hold for any number of classes
+(**proved**: they are stated for any error and any space of outputs).
+
+**Takeaway:** nothing about one valley or one kernel depends on there being two classes.
+
+## 20. Theorem 17: on separable data the loss has no lowest point
+
+**In plain words.** Suppose some weights give the correct class of every example the largest
+score. Then scaling those weights up lowers the loss at every step, the loss tends to zero,
+and no weights give zero.
+
+```lean
+theorem on_separated_data_scaling_the_separating_weights_up_lowers_the_loss
+    [Nontrivial Classes] [Nonempty Examples]
+    {predict : Weights →L[ℝ] ClassScores Examples Classes}
+    {correct_class : Examples → Classes}
+    {weights : Weights}
+    (separated : IS_SEPARATED_BY predict correct_class weights) :
+    let loss_at_scale : ℝ → ℝ := fun scale =>
+      GET_TOTAL_CROSS_ENTROPY predict (MAKE_SURE_LABELS correct_class) (scale • weights)
+    StrictAnti loss_at_scale := by
+```
+
+```lean
+theorem on_separated_data_scaling_the_separating_weights_up_takes_the_loss_to_zero
+    {predict : Weights →L[ℝ] ClassScores Examples Classes}
+    {correct_class : Examples → Classes}
+    {weights : Weights}
+    (separated : IS_SEPARATED_BY predict correct_class weights) :
+    let loss_at_scale : ℝ → ℝ := fun scale =>
+      GET_TOTAL_CROSS_ENTROPY predict (MAKE_SURE_LABELS correct_class) (scale • weights)
+    Tendsto loss_at_scale atTop (𝓝 0) := by
+```
+
+```lean
+theorem on_separated_data_the_least_loss_is_zero_and_is_not_attained
+    [Nontrivial Classes] [Nonempty Examples]
+    {predict : Weights →L[ℝ] ClassScores Examples Classes}
+    {correct_class : Examples → Classes}
+    {weights : Weights}
+    (separated : IS_SEPARATED_BY predict correct_class weights) :
+    let all_losses := Set.range
+      (GET_TOTAL_CROSS_ENTROPY predict (MAKE_SURE_LABELS correct_class))
+    IsGLB all_losses 0 ∧ (0 : ℝ) ∉ all_losses := by
+```
+
+*Read aloud:* on separated data, with at least two classes and one example, the greatest
+lower bound of the loss over all weights is zero, and zero is not one of the losses.
+
+**Why it is true.** The loss of one example is the log of one plus the exponentials of the
+other classes' leads. Those leads are below zero, so each exponential falls towards zero as
+the weights are scaled up, and none ever reaches it.
+
+This is about the loss. That gradient descent itself drives the weights to infinity along the
+widest margin is a different statement (**recollected**, Section 23).
+
+**Takeaway:** on separable data there is no best set of weights to converge to. Something
+else (stopping, decay, soft labels) has to stop the growth.
+
+## 21. Theorem 18: weight decay gives one minimiser, of bounded length
+
+**In plain words.** Add `decay / 2 × length²` to the loss. Then exactly one setting of the
+weights is lowest, and `decay × length²` there is at most `2 × examples × ln K`.
+
+```lean
+theorem weight_decay_gives_exactly_one_minimiser_of_bounded_length
+    (predict : Weights →L[ℝ] ClassScores Examples Classes)
+    {labels : LabelShares Examples Classes}
+    (labels_nonneg : ∀ example_index i, 0 ≤ labels example_index i)
+    (labels_sum_to_one : ∀ example_index, ∑ i, labels example_index i = 1)
+    {decay : ℝ}
+    (decay_pos : 0 < decay) :
+    let penalised : Weights → ℝ := fun weights =>
+      GET_TOTAL_CROSS_ENTROPY predict labels weights + decay / 2 * ‖weights‖ ^ 2
+    let example_count : ℝ := Fintype.card Examples
+    let class_count : ℝ := Fintype.card Classes
+    ∃ best_weights,
+      (∀ weights, penalised best_weights ≤ penalised weights) ∧
+      (∀ other_weights, (∀ weights, penalised other_weights ≤ penalised weights) →
+        other_weights = best_weights) ∧
+      decay * ‖best_weights‖ ^ 2 ≤ 2 * (example_count * log class_count) := by
+```
+
+*Read aloud:* for labels that are shares and a positive decay, the penalised loss has one
+minimiser, and its penalty is at most the loss of the zero weights.
+
+**Why it is true.** The loss is never negative and the penalty grows without limit, so a
+lowest point exists. The loss is convex and the penalty is strictly convex, so there is only
+one. It is no higher than at zero weights, where the loss is `examples × ln K` (Theorem 14).
+
+**Takeaway:** any positive weight decay turns the endless growth of Theorem 17 into a finite
+answer. The bound on the length shrinks like `1 / √decay`.
+
+## 22. Theorem 19: squared error on a sigmoid stops pushing when confidently wrong
+
+**In plain words.** For a label between zero and one, the slope of `(sigmoid - label)² / 2`
+in the score is at most `exp(-|score|)`. For the label "yes" and a score far below zero it
+tends to zero, while the slope of the log loss tends to `-1`.
+
+```lean
+theorem squared_error_on_a_sigmoid_has_a_slope_of_at_most_the_exponential_of_minus_the_size_of_the_score
+    {label : ℝ}
+    (label_nonneg : 0 ≤ label)
+    (label_le_one : label ≤ 1)
+    (score : ℝ) :
+    let loss : ℝ → ℝ := fun input => (sigmoid input - label) ^ 2 / 2
+    let rate := (sigmoid score - label) * (sigmoid score * (1 - sigmoid score))
+    HasDerivAt loss rate score ∧ |rate| ≤ exp (-|score|) := by
+```
+
+```lean
+theorem squared_error_slope_vanishes_for_a_confident_wrong_answer_and_log_loss_slope_does_not :
+    let squared_loss : ℝ → ℝ := fun score => (sigmoid score - 1) ^ 2 / 2
+    let squared_slope : ℝ → ℝ := fun score =>
+      (sigmoid score - 1) * (sigmoid score * (1 - sigmoid score))
+    let log_slope : ℝ → ℝ := fun score => sigmoid score - 1
+    Tendsto squared_loss atBot (𝓝 (1 / 2))
+      ∧ Tendsto squared_slope atBot (𝓝 0)
+      ∧ Tendsto log_slope atBot (𝓝 (-1)) := by
+```
+
+*Read aloud:* at a confident wrong answer the squared error stays near one half and its slope
+goes to zero; the slope of the log loss stays near minus one.
+
+**Why it is true.** The slope is `(sigmoid - label) × sigmoid × (1 - sigmoid)`. The last two
+factors multiply to at most `exp(-|score|)`.
+
+**Takeaway:** use cross-entropy with a sigmoid or softmax output. With squared error a badly
+wrong, very sure answer is almost never corrected.
+
+## 23. Confidence, and weights that keep growing
 
 No theorem covers this section. It is **measured** on small linear models.
 
@@ -918,7 +1087,7 @@ This toy is linear and badly overfit on purpose, so the size of the repair is it
   2018 [@soudry2018implicit] (**recollected**). The run shows the approach and also how
   slow it is.
 
-## 20. Speed, and why not squared error
+## 24. Speed, and why not squared error
 
 Under squared error each direction of the kernel shrinks by a fixed factor at every step
 (**proved** in [`SpectralBias.lean`](../../connection-to-double-descent/double-descent-as-the-travel-peak/SpectralBias.lean);
@@ -937,7 +1106,7 @@ passed below `1e-8`). A rule for how the rate changes is **open**.
 **Why not squared error on the probability.** Start one score at -6 with the label 1.
 Cross-entropy passes a prediction of one half in 7 steps. Squared error on the sigmoid
 needs 426. Its gradient has an extra factor `sigmoid × (1 - sigmoid)`, which is nearly zero
-exactly when the model is confidently wrong (**argued** from the derivative).
+exactly when the model is confidently wrong (**proved**, Theorem 19).
 
 ## What to do with it
 
@@ -975,7 +1144,7 @@ exactly when the model is confidently wrong (**argued** from the derivative).
 The theorem of the book says that a line gets near the data by being steep. For a model
 linear in its weights, doubling the weights doubles every score and the slope of the
 function (**argued**). A classifier trained for long on labels it can separate keeps
-growing its weights (**measured**, logarithmically, Section 19), so it grows steeper
+growing its weights (**measured**, logarithmically, Section 23), so it grows steeper
 without limit (**argued**). Cross-entropy is a pressure toward a squigglier line, and
 smoothing, weight decay and stopping early hold it back.
 
@@ -986,21 +1155,14 @@ meaning. Travel to a given loss does (**argued**).
 
 ## What is not shown
 
-- That a classifier's weights grow without limit on separable data: **argued** and
-  **measured**, not in Lean.
 - The turn to the widest-margin direction: **recollected** (Soudry et al. 2018
   [@soudry2018implicit]), measured on one data set, not formalised.
 - The speed under cross-entropy. The rates change (**measured**); how is **open**.
-- Many classes on a model. The model statements (Sections 13 to 15) are for two classes.
-  The statements about one example are for any number.
 - That some score vector reaches the floor of Theorem 7: **argued** (`score = log label`).
   What it looks like when reached is proved (Sections 11 and 12).
-- Separable data: that the total log loss goes to zero, is never attained, and falls as
-  the weights are scaled up. **Argued**.
-- Weight decay: that the penalised loss has one minimiser, of bounded length. **Argued**;
-  the levelling off is **measured**.
-- That squared error on a sigmoid has a vanishing slope where it is confidently wrong:
-  **argued** from the derivative, **measured** on one score.
+- That gradient descent drives the weights to infinity on separable data: **argued** and
+  **measured**. Theorem 17 says the loss has no lowest point; it does not say what the steps
+  do.
 - That longer training makes deep networks overconfident, and that a temperature repairs
   them: **recollected**. Here it is **measured** on one linear toy, one seed.
 - Early stopping: **argued** to limit growth; no theorem here.
@@ -1080,10 +1242,14 @@ label between 0 and 1 (`push_on_a_score_is_at_most_one`). (11) `s` and 0
 - **Theorem 13.** The push on a score is at most one.
 - **Theorem 14.** Zero scores cost `ln K`.
 - **Theorem 15.** The sigmoid is the softmax of the two scores `(score, 0)`.
+- **Theorem 16.** With many classes the loss of a linear model is still one valley.
+- **Theorem 17.** On separable data the loss tends to zero and never reaches it.
+- **Theorem 18.** Weight decay gives one minimiser, of bounded length.
+- **Theorem 19.** Squared error on a sigmoid stops pushing when confidently wrong.
 
 ## Our contributions
 
-No new result: the fifteen theorems are standard facts about softmax, cross-entropy and linear classifiers.
+No new result: the nineteen theorems are standard facts about softmax, cross-entropy and linear classifiers.
 
 - **New measurement.** On a linear toy made to overfit, mean confidence rose from 0.863 at 100 steps to 0.988 at 100 000 and test loss from 0.81 to 8.80; one fitted temperature of 46 brought the test loss to 0.60 (one seed). **measured**.
 - **New proof in Lean.** That two models with the same kernel give the same outputs under any loss, and that the cross-entropy of a linear classifier has no hill between two settings; the proofs checked by Lean (`same_kernel_gives_same_outputs_for_any_loss`, `no_hill_between_two_settings`) were written for this book. **proved**.

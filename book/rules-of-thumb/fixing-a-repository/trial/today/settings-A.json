@@ -1,0 +1,64 @@
+{
+  "steps": 13132,
+  "warmup_steps": 0,
+  "schedule": "step",
+  "schedule_factor": 0.7,
+  "schedule_every": 938,
+  "stops_on_held_out_data": false,
+  "batch_size": 64,
+  "learning_rate": 1.0,
+  "optimizer": "adadelta",
+  "weight_decay": 0,
+  "dropout": 0.5,
+  "label_smoothing": 0,
+  "loss": "cross_entropy",
+  "parameters": 1199882,
+  "depth": 4,
+  "train_examples": 60000,
+  "outputs": 10,
+  "activation": "relu",
+  "normalisation": "none",
+  "skips": false,
+  "augmentation": false,
+  "read_from": {
+    "steps": "mnist/main.py:79",
+    "warmup_steps": "mnist/main.py:130",
+    "schedule": "mnist/main.py:130",
+    "schedule_factor": "mnist/main.py:83",
+    "schedule_every": "mnist/main.py:130",
+    "stops_on_held_out_data": "mnist/main.py:53",
+    "batch_size": "mnist/main.py:75",
+    "learning_rate": "mnist/main.py:81",
+    "optimizer": "mnist/main.py:128",
+    "weight_decay": "mnist/main.py:128",
+    "dropout": "mnist/main.py:16",
+    "label_smoothing": "mnist/main.py:42",
+    "loss": "mnist/main.py:42",
+    "parameters": "mnist/main.py:10",
+    "depth": "mnist/main.py:13",
+    "train_examples": "mnist/main.py:120",
+    "outputs": "mnist/main.py:18",
+    "activation": "mnist/main.py:22",
+    "normalisation": "mnist/main.py:10",
+    "skips": "mnist/main.py:20",
+    "augmentation": "mnist/main.py:116"
+  },
+  "sharpness_at_start": 15.147557455127425,
+  "sharpness_after_start": 1.913209000849098,
+  "layer_gains": [
+    [
+      "conv1",
+      0.46407595558857134
+    ],
+    [
+      "conv2",
+      0.5195665205660477
+    ],
+    [
+      "fc1",
+      0.37773970371699017
+    ]
+  ],
+  "dead_unit_share": 0.11607142857142858,
+  "feature_size": 3.5445575045766664
+}

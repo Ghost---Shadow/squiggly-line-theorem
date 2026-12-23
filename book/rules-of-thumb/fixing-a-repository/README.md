@@ -5,7 +5,7 @@
 > them. No number is made up.
 
 **Work in progress.** The book is still being written, and this page will change with it.
-This copy is of 22 Dec 2026.
+This copy is of 23 Dec 2026.
 
 **For whom.** A reader, or an agent such as Claude, with [the checklist](../the-checklist/README.md)
 and a repository that already trains a model. The checklist answers "is this run sound?".
@@ -15,8 +15,10 @@ This page answers "which of its settings should change, and to what?".
 `repository`, which reads a file of settings and prints the report.
 [`scripts/probe.py`](../scripts/probe.py) has the functions that measure what no file of a
 repository holds. Both need `torch`. The flow was tried on two public repositories in
-[`trial_on_a_repository.ipynb`](trial_on_a_repository.ipynb); the section
-[Tried on a repository](#tried-on-a-repository) says what happened.
+[`trial_on_a_repository.ipynb`](trial_on_a_repository.ipynb), and on nanoGPT in
+[`trial_on_nanogpt.ipynb`](trial_on_nanogpt.ipynb); the section
+[Tried on a repository](#tried-on-a-repository) says what happened. The later runs are in
+[`one_change.ipynb`](one_change.ipynb) and [`second_repositories.ipynb`](second_repositories.ipynb).
 
 The rules come from a small model: linear in its weights, trained from zero by gradient
 descent on squared error. A rule that is **proved** is proved for that model, or for the
@@ -89,6 +91,7 @@ repository already holds.
 | `lora_rank` | the rank of a low-rank adapter | the adapter (`r` in the `peft` library) |
 | `conv_kernel_sizes`, `conv_dilations`, `conv_strides` | one number for each convolution layer on the longest path, in order; dilations and strides may be left out when all are 1 | the model |
 | `object_size` | the size, in input positions, of what one output must see (an object, a phrase, a period of the signal) | the data; you say what the task needs |
+| `reads_all_positions` | true if a layer after the convolutions reads every position (a fully connected layer over the flattened features, attention) | the model |
 | `read_from` | for each key, the file and line its value was read from, such as `{"learning_rate": "main.py:105"}`; the report gives it back with the entry | you write it in step 1 |
 
 ## What has to be measured
@@ -110,6 +113,12 @@ Put the result in the settings file under the key of the first column.
 | `lora_used_rank` | after training: the fewest directions that hold nine tenths (margin) of the square of `up @ down` | `probe.get_rank_of_change(torch.zeros_like(up @ down), up @ down)`, the largest over the adapters | F11 |
 | `noise_variance` | the variance of the noise on a label; only for squared error, and only if it is known from how the labels were made | not measured here; leave it out if it is not known | T2 |
 
+A recurrent module (`nn.RNN`, `nn.LSTM`, `nn.GRU`) has layers that no hook sees.
+`probe.get_recurrent_sizes(model, batch)` runs them one at a time and gives the gain of each
+layer and the mean square of what enters the dropout between layers, which is the
+`feature_size` of that dropout. The gains are for reading only: A1 is not decided for a
+recurrent model.
+
 The size of a batch of numbers is the square root of its mean square. The sharpness of a
 network moves while it trains (the page [the edge of stability](../../connection-to-how-training-works/edge-of-stability/README.md)
 says what is open there), so it is measured at two moments. Each gives a ceiling for the
@@ -120,11 +129,18 @@ of the run under way. The ceiling of the first moment matters only for the first
 
 "Margin" marks a threshold that this page chose. A margin is not part of a theorem.
 
+A threshold that is barely passed decides like one that is passed by far, so the report says
+which it was. When the number that decides is within a factor of 1.25 (margin) of its
+threshold, the entry carries `near_threshold`: the size against one half and two, the product of
+the gains against the same, the share of dead units and of clipped steps against one tenth, and
+the learning rate against the ceiling of O1. The answer is not changed. Measure the number again
+with more batches, or run both settings.
+
 | Hyperparameter | Rule | The report says | Label |
 |---|---|---|---|
 | `learning_rate`, with `sgd` | O1 | Above the ceiling of `sharpness_after_start`: lower it to half that ceiling. With the start measured alone, the ceiling of the start is used, and the report says that a warm-up may be enough. The report also gives the factor by which the sum of the learning rates falls: a lower rate is not free (R1). **With `clip_norm`:** O1 is proved for steps that are not clipped. If more than one tenth of the steps are clipped (`clipped_share`, margin), or the share is not measured, the rate and the warm-up are not decided by the rules. | **proved** for a model linear in its weights |
-| `learning_rate`, with `sgd` | O2 | The best single step lies between half the ceiling and the ceiling. Below a quarter of the smallest measured ceiling (margin): raise it to half that ceiling. Otherwise: left as it was. | **proved** for a model linear in its weights |
-| `learning_rate` and `warmup_steps`, with a recurrent model | | Not decided by the rules. O1 to O3 come from a model that is linear in its weights, and the book has no result on the training of a recurrent model. The rules for [recurrent and state models](../recurrent-and-state-models/README.md) are about forget gates and summaries, not about the learning rate. | |
+| `learning_rate`, with `sgd` | O2 | The best single step lies between half the ceiling and the ceiling. Below a quarter of the smallest measured ceiling (margin): raise it to half that ceiling, and try a quarter as well: on one network half ended worse than the old rate ([measured](#on-a-second-repository-half-the-ceiling-was-too-much)). Otherwise: left as it was. | **proved** for a model linear in its weights |
+| `learning_rate` and `warmup_steps`, with a recurrent model | | Not decided by the rules. O1 to O3 come from a model that is linear in its weights, and the book has a result for one recurrent weight only, none for a network. The rules for [recurrent and state models](../recurrent-and-state-models/README.md) are about forget gates and summaries, not about the learning rate. | |
 | `learning_rate`, with an adaptive optimiser | O6 | Not decided by the rules. O1 and O2 are for gradient descent; an Adam step with no memory has the size of the learning rate whatever the sharpness. For another adaptive optimiser (Adadelta, RMSprop, Adagrad) the checklist has no rule at all, and the report says so. | **proved** for Adam with no memory |
 | `warmup_steps`, with `sgd` | O3 | If the learning rate (the new one, if O1 changed it) is above the ceiling of `sharpness_at_start` and there is no warm-up: add one that starts below half that ceiling. Its length is not decided by the rules. | **argued** |
 | `optimizer` | O5 | `adam` with a weight decay above zero: change to `adamw`. | **proved** for Adam with no memory |
@@ -135,16 +151,16 @@ of the run under way. The ceiling of the first moment matters only for the first
 | `steps` and when to stop | T3 | If the kept weights are not chosen on held-out data: set data aside and keep the weights of its lowest loss. The share to set aside is not decided by the rules. | **proved** (the step chosen is within twice the estimate's error of the best) |
 | `steps`, squared error with a known `noise_variance` | T2 | Stop when the mean squared training error reaches the noise variance. | **proved** for a model linear in its weights |
 | `parameters` | S1, S2 | The numbers to fit are `train_examples × outputs`. With `parameters` between half and twice that (margin): the size is near the threshold. The report gives the band to leave and no new value: which side to go to is not decided without the noise level (S4). With a loss that is not the squared error the count of the numbers to fit is loose, and the report says so. | **proved** for a model linear in its weights; "three parameters for each number" is a rule of thumb |
-| initialisation | A1 | With no normalisation: if the product of the `layer_gains` is outside one half to two (margin), initialise for a gain of one per layer (He initialisation for ReLU layers, zero biases) and measure again. With normalisation: left as it was, the layers are rescaled. | the gain product is **proved**; that He initialisation is that choice is **recollected** |
+| initialisation | A1 | With a recurrent model: not decided. With no normalisation: if the product of the `layer_gains` is outside one half to two (margin), initialise for a gain of one per layer (He initialisation for ReLU layers, zero biases) and measure again. With normalisation: left as it was, the layers are rescaled. | the gain product is **proved**; that He initialisation is that choice is **recollected** |
 | `activation` | A5 | With `relu` and a `dead_unit_share` above one tenth (margin): change to a leaky ReLU. | **proved** (a leaky ReLU merges no two inputs) |
 | `clip_norm`, with `sgd` | O7 | No change. The report gives the farthest the weights can travel, `sum of the learning rates × clip_norm / (1 − momentum)`: with momentum the step is a sum of earlier clipped gradients. Under an adaptive optimiser clipping does not bound the step, and no number is given. | **proved** without momentum; the momentum factor is the sum of a geometric series |
 | `batch_size` | O4 | Not decided by the rules on its own. If you change it, change the learning rate by the same factor, up to the ceiling of O1. | **proved** for a model linear in its weights |
 | `warmup_steps`, with `adam` or `adamw` | O14 | With no warm-up: add a linear one over `2 / (1 − adam_beta2)` steps (2000 for the default). The report gives how far step one moves the weights without it, `learning_rate × sqrt(parameters)`. With a warm-up: left as it was. | **proved**: with no `eps` the first Adam step moves every weight by the learning rate, whatever its gradient; the length is **recollected** (Ma and Yarats 2021) |
-| `residual_branch_scale` | A16 | With no normalisation: if `residual_blocks × residual_branch_slope` is above a budget of 1 (margin), multiply every branch by `1 / (blocks × slope)`. With a normalisation: left as it was. | **proved**: branches of slope `budget / blocks` keep the stack within `e ^ budget` of its input's slope at any depth, and it keeps at least `1 − budget` of every distance; the slope of a branch is a measured lower estimate |
+| `residual_branch_scale` | A16 | With no normalisation: if `residual_blocks × residual_branch_slope` is above a budget of 1 (margin), multiply every branch by `1 / (blocks × slope)`. With a normalisation: left as it was. With an adaptive optimiser: not decided, since in a trial under Adam the change made the run worse ([measured](#three-more-entries-a-residual-network-a-convolutional-network-a-lora-adapter)). | **proved**: branches of slope `budget / blocks` keep the stack within `e ^ budget` of its input's slope at any depth, and it keeps at least `1 − budget` of every distance; the slope of a branch is a measured lower estimate |
 | `final_norm` | X13 | A pre-norm stack with no normalisation after the last block: add one. | **proved**: the stream grows by at most one branch size per block; that the last layer needs the normalisation is **argued** |
 | `heads` | X12 | The head size is `embedding_size / heads`, and the report gives it as the largest rank of a head's table of scores. Left as it was: at a head size of one the report adds that the head can rank the tokens only one way. | **proved**: the rank limit, and that a head of size one ranks the tokens in one order or its reverse; that this costs accuracy **failed** on one toy task |
 | `lora_rank` | F11 | Below `lora_needed_rank`: raise it to that. With `lora_used_rank` in place of it (after training): below the rank, left as it was, since the rank is not what limits the adapter; equal to the rank, twice the rank. With neither measurement: not decided. | **proved**: an adapter of rank `r` cannot make a change of higher rank; the needed rank is measured, with a margin; doubling a rank that is used up is **argued** |
-| `conv_kernel_sizes` | A17 | The window is `1 + sum of (kernel − 1) × dilation × jump`, the jump of a layer being the product of the strides before it. Below `object_size`: add layers like the last one, or a dilation; the report says how many. | **proved** for stride one and odd kernels; with strides the arithmetic is **recollected** |
+| `conv_kernel_sizes` | A17 | The window is `1 + sum of (kernel − 1) × dilation × jump`, the jump of a layer being the product of the strides before it. Below `object_size`: add layers like the last one, or a dilation; the report says how many. With `reads_all_positions` true: left as it was. Below `object_size` with that key not given: not decided. | **proved** (`a_stack_with_strides_and_pooling_reads_a_window_of_the_reaches_times_the_jumps`, strides and pooling included): nothing outside the window changes an output |
 | `momentum`, `schedule`, augmentation, `depth`, `skips`, `normalisation` | | Not decided by the rules. The checklist has rules that say what each does (O3, R5, R6, A3, A4, S9) and none that gives a value. | |
 
 The sum of the learning rates over the run is `learning_rate × steps` for a constant
@@ -179,8 +195,9 @@ the honest answer, and it is part of the report:
 - **Values that need the signal and the noise of the labels:** the weight decay (R2), the
   best step to stop at (T4). Held-out data stands in for them (T3).
 - **The shape of the model:** depth, width, skips and normalisation.
-- **The learning rate of a recurrent model.** The book has little theory of recurrent networks, and none of
-  their training. The trial below shows what happens when O1 is applied to one all the same.
+- **The learning rate of a recurrent model.** The book has one result on it, for one weight and one
+  input ([how large a learning rate a recurrent weight allows](../../connection-to-transformers/a-state-instead-of-a-context/README.md#how-large-a-learning-rate-a-recurrent-weight-allows)),
+  and none on a whole network. The trial below shows what happens when O1 is applied to one all the same.
 
 ## Tried on a repository
 
@@ -197,7 +214,7 @@ The trial used the tool as it was that morning. It found faults, and the section
 [What the trial changed](#what-the-trial-changed) lists what was fixed afterwards. The tables
 here show what the tool said then.
 
-### MNIST: a small gain, on three seeds
+### MNIST: a small gain on a first set of three seeds
 
 The script trains for 14 epochs with Adadelta at learning rate 1.0 and keeps the last weights.
 
@@ -236,11 +253,38 @@ is lower on every seed, and the mean gap is larger than the spread of the runs a
 
 Both parts of the criterion hold: the changed script is lower on each of the three seeds, and
 the mean gap of 0.0021 is three times the standard deviation of the unchanged runs, 0.0007.
-So on this feed-forward network the changes gave a test loss about 8% lower. Three things
+So on these runs the changes gave a test loss about 8% lower. A second set of runs did not repeat
+it (the next section). Three things
 limit what this says. Four changes were made at once, so the runs say nothing about any one
 of them. One of the four, the wider layer, was the helper's choice and not the report's.
 And two rest on thin ground: the size was at 1.9998 parameters for each number to fit,
 against a threshold of 2, and the dead share of 0.116 against 0.1 was measured on 8 batches.
+
+### One change at a time: the gain did not come back
+
+The four changes were then made one at a time, and all four together, each with three seeds
+([`one_change.ipynb`](one_change.ipynb); predictions in
+[`trial/predictions-D-one-change.md`](trial/predictions-D-one-change.md)). The runs are one loop with
+the script's network, optimiser and schedule and the images held on the graphics card, because with
+the script's own loader a run did not finish in five minutes on a shared card. The criterion for a
+gain is the one above.
+
+| Change | Test loss, seeds 1, 2, 3 | Mean | Test accuracy, mean |
+|---|---|---|---|
+| none | 0.0238, 0.0275, 0.0231 | 0.0248 | 99.22% |
+| held-out data (T3) | 0.0291, 0.0280, 0.0269 | 0.0280 | 99.12% |
+| wider `fc1` (S1) | 0.0241, 0.0238, 0.0255 | 0.0244 | 99.25% |
+| He initialisation (A1) | 0.0286, 0.0261, 0.0277 | 0.0275 | 99.16% |
+| leaky ReLU (A5) | 0.0257, 0.0257, 0.0251 | 0.0255 | 99.16% |
+| all four | 0.0267, 0.0257, 0.0271 | 0.0265 | 99.16% |
+
+![Test loss of each of the three seeds for the MNIST script as it was, with each of the four changes alone and with all four. The bars of the means lie between 0.024 and 0.028; only the wider layer is as low as the unchanged script.](trial-one-change.png)
+
+**Measured.** No single change gives a gain, **and the four together do not either**: they are
+lower on one seed of three, 0.0017 higher in the mean. Predictions 1 and 6 failed; 2 to 5 held. So
+the gain of 8% above did not come back. The unchanged runs of this loop spread by 0.0024, against
+0.0007 for the three of 22 Dec, so three runs gave too small an idea of the spread, and the
+criterion was too easy to pass. **The trial shows no gain on MNIST.**
 
 ### The word language model: the change made the run slower
 
@@ -271,6 +315,144 @@ clips the gradient, and a clipped step has the length `learning rate × clip_nor
 the sharpness. On the weights after one epoch, 41 of 100 sampled gradients were longer than
 the limit. That clipping is the cause was not tested.
 
+### Was it the clip
+
+The language model was run again, the script as it was and at rate 8.18, with a clip so large
+that no step is clipped. Four epochs in place of six, so that a run stays under five minutes, one
+seed (1111). The predictions were written first
+([`trial/predictions-F-clipping.md`](trial/predictions-F-clipping.md)).
+
+| Validation loss after epoch | 1 | 2 | 3 | 4 |
+|---|---|---|---|---|
+| rate 20, clipped | 5.59 | 5.30 | 5.19 | 5.10 |
+| rate 20, no clip | 6.33 | 6.21 | 6.15 | 6.12 |
+| rate 8.18, clipped | 5.75 | 5.43 | 5.26 | 5.19 |
+| rate 8.18, no clip | 43.77 | 28.01 | 25.50 | 32.54 |
+
+![Validation loss by epoch on a log axis for the language model at rate 20 and at rate 8.18, with and without the clip. The two clipped runs fall from about 5.6 to 5.1. Rate 20 without the clip stays near 6.2. Rate 8.18 without the clip is far above, between 25 and 44.](trial-clipping.png)
+
+**Measured.** Without the clip the run at rate 20 is up to 1.02 worse, so the clip is what keeps
+rate 20 training well: prediction 1 held. The run at 8.18, **half** the ceiling, is far worse still
+without the clip: prediction 2 failed. So the ceiling of O1, computed from the sharpness of this
+network, does not describe the unclipped run at all. Why the lower rate breaks and the higher one
+only learns badly is **open**.
+
+### A second repository: half the ceiling was too much
+
+`mnist_hogwild` of the same examples trains a small convolutional network by gradient descent with
+momentum 0.5 at rate 0.01. It was run with one process in place of two, so that it is gradient
+descent, with the images shuffled in memory in place of the script's loader. The ceiling after one
+epoch is 0.252, and the report raised the rate to half of it, 0.126 (rule O2). The predictions were
+written first ([`trial/predictions-E.md`](trial/predictions-E.md)); three seeds, 10 epochs, notebook
+[`second_repositories.ipynb`](second_repositories.ipynb).
+
+| Rate, as a share of the ceiling | as it was (0.04) | 0.25 | 0.5 | 0.75 | 1 | 1.22 | 2 |
+|---|---|---|---|---|---|---|---|
+| Mean test loss after epoch 10 | 0.050 | 0.040 | 0.059 | 0.121 | 1.60 | 1.48 | 2.30 |
+
+![Two panels. Left: the mean test loss of the small network against the learning rate as a share of the ceiling; lowest at a quarter, above the unchanged run at a half, and broken from the ceiling on. Right: the test loss per image of the autoencoder by epoch with and without a warm-up; the warm-up starts far higher and ends slightly higher.](trial-second-repositories.png)
+
+**Measured.** The rate that O2 gave ended **worse** than the rate the script had, on each of the
+three seeds (0.059 against 0.050 in the mean), although it was lower after the first epoch. A
+quarter of the ceiling was best. From the ceiling on the runs broke (one seed of three survived at
+1, none at 2). Predictions 1, 4 and 5 failed; 2, 3 and 6 held. In the model that is linear in its
+weights the best single rate lies between half the ceiling and the ceiling
+(`no_learning_rate_shrinks_the_weakest_and_the_strongest_direction_faster_than_the_gap_over_the_sum`,
+**proved** for that model), so **for this network the answer to "is half the right place" is no,
+it is too high**. One network with one optimiser does not fix another number. The report now says
+to try a quarter as well.
+
+### A repository that trains with Adam
+
+`vae` of the same examples trains an autoencoder with Adam at 1e-3. The only entry of the report
+about Adam is O14: a warm-up of 2000 steps. Three seeds
+([`trial/predictions-G.md`](trial/predictions-G.md)).
+
+| Test loss per image | after epoch 1 | after epoch 10 |
+|---|---|---|
+| as it was | 127.2 | 105.56 |
+| with the warm-up | 189.0 | 106.51 |
+
+**Measured**, and all three predictions held: the warm-up cost 0.9% of loss at the end, on each of
+the three seeds. O14 is proved for the size of the first Adam step, not for a gain in loss, and this
+script did not need it. Its learning rate and its weight decay stay not decided.
+
+### Inside the LSTM
+
+`probe.get_recurrent_sizes` on the model of the language script before training: the gains of its
+two recurrent layers are 0.53 and 0.97, and the mean square of what enters the dropout between them
+is 0.00092 (**measured**, one batch). The report's `feature_size` of 0.057 was the average over the
+two dropout places it could hook.
+
+### nanoGPT: three broken copies, each found and each worse
+
+Trial C was run on 23 Dec 2026 on `config/train_shakespeare_char.py` of nanoGPT (commit
+`fccdeac`), trained for 2000 steps on the text of this book's pages at character level. The
+notebook is [`trial_on_nanogpt.ipynb`](trial_on_nanogpt.ipynb); the predictions, written before
+any training, are [`trial/predictions-C.md`](trial/predictions-C.md). One seed for each run.
+
+On the repository as it is the tool changed nothing. Three copies were then broken in one way
+each, and the tool named the broken setting in all three and no other (**measured**). Each
+break also cost validation loss by more than the margin written beforehand:
+
+| Run | Lowest validation loss | Tool says | Hypothesis |
+|---|---|---|---|
+| as it is | 0.8577 | nothing to change | |
+| warm-up of the repository set to 0 | 0.8863 | add a warm-up of 200 steps (O14) | |
+| the same with the tool's 200 steps | 0.8395 | | H1: gain of at least 0.01, **held** (0.047) |
+| 384 heads, each of size one | 0.9117 | halve the heads (X12) | H2: at least 0.02 worse, **held** (0.054) |
+| no final normalisation | 0.9015 | add one (X13) | H3: at least 0.02 worse, **held** (0.044) |
+
+![Validation loss against step for the five nanoGPT runs, the whole run and the second half. The run with the tool's warm-up is lowest, then the repository as it is, then no warm-up, no final normalisation and 384 heads.](trial-nanogpt.png)
+
+The fourth prediction **failed**. It said that the first AdamW step, with the code's `eps` of
+1e-8, moves at least 99 percent of the weights by between 0.99 and 1.01 learning rates. It was
+90.6 percent. A share of 9.3 percent of the weights had a gradient below 1e-6, where `eps` is
+not negligible: with a gradient `g` the step is `|g| / (|g| + eps)` learning rates, the
+theorem
+`with_a_gradient_that_does_not_change_every_adam_step_is_the_rate_times_the_share_above_eps`
+of [Real architectures](../../connection-to-the-shape-of-a-network/real-architectures/README.md).
+
+Two of the runs were not made in one piece. The run with 384 heads was cut by the author and
+resumed from its checkpoint at step 750 in chunks of at most five minutes, and the run with no
+final normalisation was resumed once at step 1750. A resumed run draws other batches than an
+unbroken one. The run with 384 heads also used a padded attention kernel, described in
+[`trial/predictions-C-note.md`](trial/predictions-C-note.md). The stored reports of the tool are
+those of the morning of 23 Dec; the tool has changed since.
+
+### Three more entries: a residual network, a convolutional network, a LoRA adapter
+
+The entries A16, A17 and F11 had not been tried. They were, on 23 Dec 2026, on three small
+MNIST scripts: the class `Net` of `mnist/main.py` for A17, and two scripts written for the trial
+for A16 and F11. The notebook is
+[`trial_three_entries.ipynb`](trial_three_entries.ipynb), the predictions written beforehand
+[`trial/predictions-H-three-entries.md`](trial/predictions-H-three-entries.md). Three seeds; a
+hypothesis is held only if it holds on every seed. Test error rates, lowest and highest seed:
+
+| Entry | What the tool said | As it is | Changed | Hypothesis |
+|---|---|---|---|---|
+| A16: 16 residual blocks, no normalisation, Adam | scale every branch by 0.014 (slope of a branch 4.45) | 4.2 to 5.1 percent | 7.4 to 9.0 percent | H34: no worse, **failed** |
+| A17: two 3 by 3 convolutions, object size 28 | add 12 layers like the last one | 1.0 to 1.3 percent | 88.7 percent (chance) | H35: no gain, **held** |
+| F11: LoRA of rank 1 on a turned task | raise the rank to 32 | 14.6 to 18.7 percent | 5.0 to 7.4 percent | H36: at least 5 points better, **held** |
+
+![Three panels of test error rates by seed, as it is and changed: A16 rises, A17 goes to chance, F11 falls.](trial-three-entries.png)
+
+- **A16 made this run worse.** The scaled stack is tame in slope, as the theorem says, and it
+  learned less in two epochs: unscaled, under Adam, it did not diverge and did not need the
+  cure. The entry's own text warns that the budget holds the slope only (**measured**).
+- **A17 should not have applied.** The network ends in a fully connected layer that reads every
+  position, so no output is blind to any part of the image. The entry counts convolutions only.
+  Following it built 14 convolutions without normalisation that did not train at all under
+  Adadelta at 1.0 (**measured**). The theorem behind the entry is about convolution and pooling
+  layers, and says nothing about a network with a layer that reads all positions.
+
+  ![Schematic: the convolutions see a window of 5, the fully connected layer after them reads every position.](trial-window-and-full-layer.png)
+
+- **F11 did what it said.** The rank of the change under a full fine-tune of 200 steps was 32
+  to 34. At that rank the trained adapter used 10 or 11 directions, and the report run again
+  left the rank alone. That the adapter of rank 32 then used a third of it says that the needed
+  rank of this measurement is generous (**argued**).
+
 ### What the trial changed
 
 - **A recurrent model.** The settings have a key `recurrent`. With it the rate and the warm-up are
@@ -289,6 +471,10 @@ the limit. That clipping is the cause was not tested.
 - **The flow** has a seventh step: run the report again on the changed settings. On MNIST,
   setting data aside alone moves the size from 2.00 to 2.40 parameters for each number to
   fit, outside the band that asked for the change of size.
+- **A16 and A17** (after the trial of three entries). The report no longer scales the branches
+  under an adaptive optimiser, and it does not ask for more convolution layers when a later
+  layer reads every position (`reads_all_positions`). The tables above show what the tool said
+  before.
 - **The measurements.** Dead units can be counted for a model that calls `F.relu`. The
   activation is no longer applied after the last layer when the gains are measured. The
   tables say what `train_examples` and `outputs` are for a language model, how many batches a
@@ -296,30 +482,34 @@ the limit. That clipping is the cause was not tested.
 
 ### What is still open
 
-- MNIST is the one repository where the changes made a run better, by a small amount, and
-  with four changes at once. Which of the four does the work is not known.
-- When O1 does lower a rate, it lowers it to half the ceiling. A rate 22% above the ceiling
-  is cut by 59%. Whether half is the right place is not tested.
-- A threshold that is barely passed (the size, the dead share) decides as firmly as one that
-  is passed by far.
-- For a recurrent model the initialisation cannot be checked, and dropout inside a recurrent
-  module is not seen.
+- No trial so far has shown a gain from a change of the report that came back on a second
+  set of runs, except the one of a quarter of the ceiling, which the report did not choose.
+- Half the ceiling was too high on the one network where it was tested. Which share of the
+  ceiling is right for a network is **open**: the obstacle is that the sharpness rises during
+  training, and the book has no result on how far.
+- A decision near its threshold is now named, but the margin of 1.25 is chosen, not measured.
+- For a recurrent model no rule decides the rate or the initialisation. The sizes inside it can
+  now be measured, and nothing is proved about what they should be.
 
 ### Run it yourself
 
     git clone --depth 1 https://github.com/pytorch/examples.git
     export EXAMPLES=$PWD/examples
-    cp book/rules-of-thumb/fixing-a-repository/trial/* .
-    patch -o examples/mnist/main_fixed.py examples/mnist/main.py mnist-main.diff
-    patch -o examples/word_language_model/main_fixed.py examples/word_language_model/main.py word-language-model-main.diff
-    python -m jupyter nbconvert --to notebook --execute --inplace book/rules-of-thumb/fixing-a-repository/trial_on_a_repository.ipynb
+    cd book/rules-of-thumb/fixing-a-repository
+    patch -o $EXAMPLES/mnist/main_fixed.py $EXAMPLES/mnist/main.py trial/mnist-main.diff
+    patch -o $EXAMPLES/word_language_model/main_fixed.py $EXAMPLES/word_language_model/main.py trial/word-language-model-main.diff
+    python -m jupyter nbconvert --to notebook --execute --inplace trial_on_a_repository.ipynb
 
-The notebook reads the predictions and the logs from the folder that holds the clone, which is
-why the files of `trial/` are copied there. With the logs in place it trains nothing; delete
-the four `log-*.txt` files to train again. It needs a Python with `torch` and `torchvision`
-and a graphics card. The notebook runs the tool of today, so its report for the language
-model will differ from the stored one, and the cells after it expect the old report: the
-stored outputs are the record of the trial.
+The notebook reads the predictions and the logs from [`trial/`](trial/), so with the logs in
+place it trains no network for more than one epoch. Delete the four logs of runs A and B to train
+again. It needs a Python with `torch` and `torchvision`, a graphics card and MNIST in
+`examples/data` already. The settings and reports it writes go to `trial/today/`: they are what
+the tool of today says (run again on 23 Dec 2026), and the files of 22 Dec stay as the record. With
+today's tool the report on the language model changes nothing, and the report on MNIST names both
+of its thin thresholds as near (1.9998 against 2, 0.116 against 0.1).
+
+The later runs are `one_change.ipynb` and `second_repositories.ipynb`, run the same way with
+`EXAMPLES` set. Their results are stored in `trial/`, and they train only what is missing.
 
 ## Bibliography
 

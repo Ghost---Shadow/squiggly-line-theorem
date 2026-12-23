@@ -1,6 +1,6 @@
 # Compression: folds, code length and travel
 
-**Proofs:** [`CodeLength.lean`](../../fundamentals-batches-small-steps-and-budgets/compute-budget/CodeLength.lean), which uses [`Depth.lean`](../../connection-to-the-wind-tunnel/folds/Depth.lean), and [`CodeLengthFacts.lean`](CodeLengthFacts.lean).
+**Proofs:** [`CodeLength.lean`](../../fundamentals-batches-small-steps-and-budgets/compute-budget/CodeLength.lean), which uses [`Depth.lean`](../../connection-to-the-wind-tunnel/folds/Depth.lean), and [`CodeLengthFacts.lean`](CodeLengthFacts.lean), [`CountingChances.lean`](CountingChances.lean).
 **Experiments:** [`code_length.ipynb`](code_length.ipynb), with the [predictions](PREDICTIONS-code-length.md) written before the run, and [a second file](PREDICTIONS-code-length-proved-theorems.md) for Theorems 7 and 10.
 **In the repository:** the chapter [Capacity and compression](../capacity-and-compression/README.md) is the shorter account of the same counting.
 
@@ -29,7 +29,7 @@ here) or **open**.
 ## 1. What compression means here
 
 There is an old view that learning is compression: to predict data well is to be able to
-write it down briefly (**recollected**: Shannon 1948; Rissanen 1978, the *minimum description
+write it down briefly (**recollected**: Shannon 1948 [@shannon1948communication]; Rissanen 1978 [@rissanen1978shortest], the *minimum description
 length* principle). The setting is a message. You and a friend both hold the training
 inputs. You hold the labels and the friend does not. How many bits must you send?
 
@@ -45,7 +45,7 @@ A model **compresses** the training set if the whole message is shorter than the
 they are. Three parts of this view are tied to the squiggly line: counting, loss and distance.
 
 Huffman coding is not among them. It builds the best code, one symbol at a time, when some
-outcomes are likelier than others (**recollected**: Huffman 1952). The floor it approaches is
+outcomes are likelier than others (**recollected**: Huffman 1952 [@huffman1952codes]). The floor it approaches is
 Theorem 6. The method is not formalised here.
 
 ## 2. Setting and notation
@@ -56,7 +56,7 @@ Theorem 6. The method is not formalised here.
   with the true probabilities. **Log-loss** (cross-entropy) of a model: the same sum with
   `-log(model_prob)`.
 - **Kraft's inequality.** A code in which no codeword starts another has
-  `sum over words of 2^(-length) ≤ 1` (**recollected**: Kraft 1949). The Lean takes it as an
+  `sum over words of 2^(-length) ≤ 1` (**recollected**: Kraft 1949 [@kraft1949device]). The Lean takes it as an
   assumption, in natural units: `sum of exp(-length) ≤ 1`.
 - **A tent** `APPLY_TENT` doubles its input up to `1/2` and comes back down after. A **fold**
   is one tent layer.
@@ -148,12 +148,43 @@ That makes "a layer is one digit, depth is code length" a fair picture for a sta
 (**argued**). It is not a statement about layers in general: the three-piece control throws away
 more than one bit each time.
 
+### The exact number of folded inputs
+
+The limit of Theorem 1 is reached exactly (**proved**). The set below is built backwards, each fold
+taking an input `y` to its two sources `y/2` and `1 − y/2`, and it is every input of the unit
+interval with that output (`the_set_built_backwards_is_every_input_with_that_output`).
+
+```lean
+theorem exactly_two_to_the_folds_inputs_reach_a_level_between_zero_and_one
+    {level : ℝ}
+    (level_pos : 0 < level)
+    (level_below_one : level < 1)
+    (fold_count : ℕ) :
+    let inputs := GET_INPUTS_THAT_FOLD_TO level fold_count
+    inputs.card = 2 ^ fold_count := by
+```
+
+*Read aloud:* exactly `2^L` inputs fold to a level strictly between 0 and 1.
+
+```lean
+theorem exactly_half_as_many_plus_one_inputs_fold_to_zero
+    (folds_after_the_first : ℕ) :
+    let inputs := GET_INPUTS_THAT_FOLD_TO 0 (folds_after_the_first + 1)
+    inputs.card = 2 ^ folds_after_the_first + 1 := by
+```
+
+*Read aloud:* for `L ≥ 1` folds, exactly `2^(L−1) + 1` inputs fold to zero.
+
+*Why it is true.* The two sources of `y` are one only when `y = 1`. A level between 0 and 1 never
+meets 1 on the way back; the level 0 meets it at every step after the first. The figure above
+shows both counts.
+
 ## 5. Describing a trained model: distance as bits
 
 To send someone a trained model you could send its weights. If they already have the starting
 weights, you need only the change. In the standard account the cost of that, at a precision
 `noise_scale`, goes as the squared distance over `2 × noise_scale²` (**recollected**: Hinton and
-van Camp 1993; it is the divergence between two Gaussians of the same width, and it is the
+van Camp 1993 [@hinton1993keeping]; it is the divergence between two Gaussians of the same width, and it is the
 quantity in PAC-Bayes bounds). Here the formula is a **definition**, not a theorem:
 
 ```lean
@@ -554,13 +585,13 @@ prequential cost fell from 6.17 to 2.17 bits a label.
 The theorem caps each label. It does not say that mixing lowers the total: a label the model gets
 right costs a little more, at most `-log2(1 - mix)` bits (**argued**).
 
-## 9. What has no theorem: predicting one label at a time, and test error
+## 9. Predicting one label at a time, and test error
 
 ### The prequential code
 
 Predict label 1 with no data. Send it. Train on it, predict label 2, send it. Continue. The
 friend runs the same training and reads each label off your bits, so no model has to be sent
-(**recollected**: Dawid's prequential principle, 1984). The total length is
+(**recollected**: Dawid's prequential principle, 1984 [@dawid1984prequential]). The total length is
 
 ```
 sum over n of  -log2 (probability the model trained on labels 1..n-1 gives to label n)
@@ -574,6 +605,37 @@ whole string, so the lengths satisfy Kraft with equality (**argued**). For 12 la
 probabilities) 1.000000000000 for Laplace's rule and for an average over
 threshold rules. A predictor that looks at the label it is about to code, the control, summed to
 5.00: it "compresses" by cheating (**measured**).
+
+Its chances add to one over all strings, and the length of Laplace's rule is exact (**proved**).
+
+```lean
+theorem chances_of_a_next_label_predictor_add_to_one_over_all_strings
+    {Labels : Type*} [Fintype Labels]
+    (predict : List Labels → Labels → ℝ)
+    (next_chances_add_to_one : ∀ seen, ∑ label, predict seen label = 1)
+    (length : ℕ)
+    (seen : List Labels) :
+    ∑ string : Fin length → Labels,
+      GET_CHANCE_OF_STRING predict seen (List.ofFn string) = 1 := by
+```
+
+*Read aloud:* if each next-label chance adds to one over the labels, the products add to one over all
+strings of any length.
+
+```lean
+theorem code_length_of_laplaces_rule
+    (string : List Bool) :
+    let chance := GET_CHANCE_OF_STRING PREDICT_BY_LAPLACE [] string
+    let length := string.length
+    let ones := string.count true
+    let bits := -logb 2 chance
+    bits = logb 2 (length + 1) + logb 2 (length.choose ones) := by
+```
+
+*Read aloud:* Laplace's rule costs `log₂(n + 1) + log₂ C(n, ones)` bits.
+
+*Why it is true.* The product of the one-step chances is `ones! × zeros! / (n + 1)!`
+(`laplaces_rule_gives_a_string_one_over_length_plus_one_times_choose`).
 
 ### Training loss against code length
 
@@ -620,10 +682,10 @@ training loss had 0.60, not below 0.3, because the largest decay is bad on both.
 
 ### A short description bounds the test error
 
-Suppose a rule is named with `description_bits` bits from a family fixed before seeing the data.
-Then with probability at least `1 - failure_chance` over the `example_count` examples, every such
-rule has (**recollected**: the Occam bound of Blumer and others, 1987; Hoeffding's inequality and
-a union over the rules)
+Suppose each rule of a finite family, fixed before seeing the data, has a yes-or-no description, and
+no description starts another. Then with probability at least `1 - failure_chance` over the
+`example_count` examples, every rule has, with `description_bits` the length of its own description
+(**proved** below; the Occam bound of Blumer and others, 1987 [@blumer1987occam])
 
 ```
 true error ≤ training error
@@ -631,8 +693,47 @@ true error ≤ training error
 ```
 
 This is why compression and generalisation go together. A rule that takes few bits was one of few
-candidates, so it could not have fitted the examples by luck. The counting step is Theorem 9. The
-probability step has no Lean theorem.
+candidates, so it could not have fitted the examples by luck.
+
+```lean
+theorem occam_bound_with_training_errors_for_prefix_free_descriptions
+    {Examples Rules : Type*} [Fintype Examples] [DecidableEq Examples]
+    [Fintype Rules]
+    (chance : Examples → ℝ)
+    (chance_nonneg : ∀ x, 0 ≤ chance x)
+    (chances_add_to_one : ∑ x, chance x = 1)
+    (is_wrong : Rules → Examples → Prop)
+    [∀ rule, DecidablePred (is_wrong rule)]
+    (description : Rules → List Bool)
+    (no_description_starts_another : ∀ rule other,
+      description rule <+: description other → rule = other)
+    {sample_size : ℕ}
+    (sample_size_pos : 0 < sample_size)
+    {failure : ℝ}
+    (failure_pos : 0 < failure)
+    (failure_le_one : failure ≤ 1) :
+    let true_error := fun rule =>
+      ∑ x ∈ Finset.univ.filter (is_wrong rule), chance x
+    let training_error := fun rule (sample : Fin sample_size → Examples) =>
+      ((Finset.univ.filter fun i => is_wrong rule (sample i)).card : ℝ)
+        / sample_size
+    let allowance := fun rule =>
+      √(((description rule).length * log 2 + log (1 / failure))
+        / (2 * sample_size))
+    let misleading_samples := Finset.univ.filter
+      fun sample : Fin sample_size → Examples =>
+        ∃ rule, training_error rule sample + allowance rule < true_error rule
+    ∑ sample ∈ misleading_samples, ∏ i, chance (sample i) ≤ failure := by
+```
+
+*Read aloud:* the total chance of the samples on which some rule's true error is above its training
+error plus the allowance is at most the failure chance.
+
+*Why it is true.* Hoeffding's lemma bounds the chance for one rule by the failure chance times
+`2^(−length)`, and by Kraft's inequality those powers add to at most one
+(`the_kraft_sum_of_prefix_free_descriptions_is_at_most_one`). For rules that get the whole sample
+right the bound is sharper, `(length ln 2 + ln(1/failure_chance)) / example_count`, without the
+square root (**proved**, `occam_bound_for_prefix_free_rule_descriptions`).
 
 **Measured** with rules that guess at random, so every rule's true error is one half (100
 examples, 2,000 draws): the best of 1,024 rules had a training error of 0.34. The bound with the
@@ -705,14 +806,12 @@ forget at most a bit each.
   into a message of that length is recollected.
 - **The Gaussian formula.** That description length goes as squared distance is a definition.
   Proving it needs Gaussian measures. It also does not count `noise_scale` or the starting weights.
-- **The bound on test error** (Occam, PAC-Bayes) from a short description: **open** here.
-  Theorem 2's length is not shown to bound any test error.
-- **The prequential code**: that its chances add to one is **argued** and **measured**, not in Lean. So
-  applying Theorem 7 to it rests on that argument.
-- **Laplace's rule** costing `log2(n + 1) + log2 C(n, ones)` bits: checked by hand at 8 labels, **open** in Lean.
+- **PAC-Bayes, and a bound from Theorem 2's length.** The Occam bound of Section 9 is for a finite
+  family with yes-or-no descriptions. The squared distance of Theorem 2 is not such a description:
+  it needs a prior over real weights and PAC-Bayes, which is not written. **open** here.
+- **The prequential code**: its chances add to one and Laplace's rule has the stated length
+  (**proved**, Section 9). The coding method that writes a message of that length is recollected.
 - **The best single probability for many classes** being the class shares: only two classes are **proved**.
-- **The exact number of folded inputs** (`2^folds`, and `2^(folds-1) + 1` at output 0): **measured**.
-  Theorem 1 gives only the upper limit.
 - **Gradient descent in the limit.** Theorem 2 needs an exact fit after finitely many steps.
 - **Theorem 7 compares with the uniform code only.** It says nothing about beating the label shares.
   Theorem 10 caps one label and says nothing about the average.
@@ -784,6 +883,10 @@ are known.
   fit with the shortest description under a squared-distance cost, and no code beats the
   entropy; the proofs checked by Lean (`gradient_descent_finds_the_cheapest_fit_to_describe`,
   `no_code_beats_the_entropy`) were written for this book. **proved**.
+- **New proof in Lean.** The Occam bound for prefix-free descriptions, the length of Laplace's rule,
+  and the exact number of inputs that fold to one level; the proofs checked by Lean
+  (`occam_bound_with_training_errors_for_prefix_free_descriptions`,
+  `exactly_half_as_many_plus_one_inputs_fold_to_zero`) were written for this book. **proved**.
 - **Known.** Source coding and Gibbs' inequality (Shannon 1948; Kraft 1949), and minimum
   description length (Rissanen 1978).
 - **Known.** Prequential coding (Dawid 1984), the description length of weights (Hinton and
@@ -792,3 +895,10 @@ are known.
 ## Bibliography
 
 - [@zhang2017rethinking]
+- [@shannon1948communication]
+- [@rissanen1978shortest]
+- [@huffman1952codes]
+- [@kraft1949device]
+- [@hinton1993keeping]
+- [@dawid1984prequential]
+- [@blumer1987occam]

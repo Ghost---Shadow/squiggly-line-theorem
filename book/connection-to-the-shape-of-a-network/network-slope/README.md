@@ -1,6 +1,6 @@
 # How steep a network can be, and what that slope costs
 
-**Proofs:** [`NetworkSlope.lean`](../../fundamentals-the-perceptron-xor-and-no-free-lunch/the-perceptron/NetworkSlope.lean), [`Temperature.lean`](Temperature.lean), [`TemperatureAndBoundary.lean`](TemperatureAndBoundary.lean), [`SignedDistance.lean`](SignedDistance.lean), [`HardChoices.lean`](../../fundamentals-attention/attention-one-step-of-training/HardChoices.lean), [`Activations.lean`](../../fundamentals-signals-through-depth/signals-through-depth/Activations.lean).
+**Proofs:** [`NetworkSlope.lean`](../../fundamentals-the-perceptron-xor-and-no-free-lunch/the-perceptron/NetworkSlope.lean), [`Temperature.lean`](Temperature.lean), [`TemperatureAndBoundary.lean`](TemperatureAndBoundary.lean), [`SignedDistance.lean`](SignedDistance.lean), [`HardChoices.lean`](../../fundamentals-attention/attention-one-step-of-training/HardChoices.lean), [`Activations.lean`](../../fundamentals-signals-through-depth/signals-through-depth/Activations.lean), [`WholeVectorsAndCooling.lean`](WholeVectorsAndCooling.lean).
 **Experiments:** [`network_slope.ipynb`](network_slope.ipynb), with the [predictions](PREDICTIONS-network-slope.md) written before the first run, and [those for Theorems 20 and 21](PREDICTIONS-network-slope-proved-theorems.md), added later.
 **In the repository:** the shorter chapter [The slope of a network](../the-slope-of-a-network/README.md) tells the first part of the same story.
 
@@ -195,6 +195,20 @@ squares, and is **argued** here, not in Lean.
 
 > **Key takeaway.** A fold costs no slope.
 
+**On a whole vector** (**proved**). A ReLU applied to every coordinate has slope limit one, and no
+smaller number works when there is a coordinate at all
+(`no_smaller_slope_limit_holds_for_relu_on_a_vector`).
+
+```lean
+theorem relu_on_a_whole_vector_has_slope_limit_one
+    {Index : Type*} [Fintype Index] :
+    LipschitzWith 1 (APPLY_RELU_TO_EVERY_COORDINATE (Index := Index)) := by
+```
+
+*Read aloud:* the coordinate-wise ReLU moves its output by at most as far as the input moved.
+
+*Why it is true.* Each coordinate moves by at most its input's move, so the sum of squares does too.
+
 ### Theorem 4. A layer is no steeper than the size of its weights
 
 ```lean
@@ -331,6 +345,30 @@ of images. The attack is projected gradient ascent with bisection: it finds an u
 limit on the flip distance, not the exact one.*
 
 > **Key takeaway.** Lead over slope is a guarantee: no attack of any kind gets inside it.
+
+**With many classes: the minimum over answers** (**proved**). Give each other class the gap
+between the answer's score and its score, with a slope limit for that gap. A move shorter than
+gap over limit, for every other class, leaves the answer on top.
+
+```lean
+theorem lead_over_every_other_class_certifies_the_answer
+    {Inputs Classes : Type*} [PseudoMetricSpace Inputs]
+    (scores : Inputs → Classes → ℝ)
+    (answer : Classes)
+    (slope_limits : Classes → SlopeLimit)
+    (gaps_have_slope_limits : ∀ other, other ≠ answer →
+      LipschitzWith (slope_limits other)
+        fun input => scores input answer - scores input other)
+    (input moved : Inputs)
+    (move_is_short : ∀ other, other ≠ answer →
+      slope_limits other * dist input moved
+        < scores input answer - scores input other) :
+    ∀ other, other ≠ answer → scores moved other < scores moved answer := by
+```
+
+*Read aloud:* if the move times each gap's slope limit is below that gap, no other class overtakes.
+
+*Why it is true.* No gap can fall faster than its limit allows.
 
 ### Theorem 8. The worst small nudge of a linear score
 
@@ -511,6 +549,20 @@ theorem colder_sampler_picks_better_on_average [Nonempty Answers]
 "Better" means by the score that is sampled from. Another measure of quality, such as
 whether the answer is correct, can fall (**measured** below).
 
+**The entropy does not rise as a softmax is cooled** (**proved**). Here `β` is one over the
+temperature.
+
+```lean
+theorem entropy_of_a_softmax_does_not_rise_as_it_is_cooled
+    {Answers : Type*} [Fintype Answers] [Nonempty Answers]
+    (scores : Answers → ℝ) :
+    AntitoneOn (GET_SOFTMAX_ENTROPY scores) (Set.Ici 0) := by
+```
+
+*Read aloud:* for `β` from zero upwards the entropy of the shares never goes up.
+
+*Why it is true.* Its slope in `β` is `−β` times the variance of the score.
+
 ### Theorem 14. A cold softmax puts nearly all its share on the top score
 
 **Uses this theorem of the repository:** `softmax_shares_add_to_one`.
@@ -586,7 +638,7 @@ exactly one.
 `‖W‖ / ‖W‖`.
 
 Doing this at every step of training is spectral normalisation (**recollected**: Miyato
-and others 2018). Then the product of Theorem 2 is one by construction, and the lead
+and others 2018 [@miyato2018spectral]). Then the product of Theorem 2 is one by construction, and the lead
 alone, over the readout difference, gives the certificate.
 
 ![The size of each of the three weight matrices after training, for the plain, weight decay and spectral norm networks. The plain sizes are about 4.9, 6.0 and 2.4, weight decay only slightly lower, and spectral norm exactly 1.](sizes-of-the-layers-after-training.png)
@@ -623,7 +675,7 @@ network is also close to the truth: the attack found flips only 1.23 times furth
 ### Theorem 16. A critic of slope one cannot report more than the distance
 
 One kind of generative model trains a **critic** to tell real samples from made ones
-and holds its slope at one (**recollected**: Arjovsky, Chintala and Bottou 2017).
+and holds its slope at one (**recollected**: Arjovsky, Chintala and Bottou 2017 [@arjovsky2017wasserstein]).
 
 ```lean
 theorem critic_of_slope_one_reports_at_most_the_distance
@@ -659,8 +711,28 @@ theorem distance_field_slope_is_at_most_one
 *Why it is true.* Moving a point by `d` changes its distance to any set by at most `d`.
 
 This theorem is about the distance to the graph of a model. The distance to a set of
-real data points is a slope-one critic for the same reason (**argued**). See the chapter
-[Signed distance functions](../signed-distance/README.md).
+real data points is a slope-one critic for the same reason, and with a minus sign it reports the
+whole distance of the made samples to that set (**proved**):
+
+```lean
+theorem distance_to_a_set_is_a_critic_of_slope_one
+    {Inputs Pairs : Type*} [PseudoMetricSpace Inputs]
+    (real_set : Set Inputs)
+    (pairs : Finset Pairs)
+    (real_samples made_samples : Pairs → Inputs)
+    (real_are_real : ∀ i ∈ pairs, real_samples i ∈ real_set) :
+    let critic := fun input => -Metric.infDist input real_set
+    let total_gap :=
+      ∑ i ∈ pairs, (critic (real_samples i) - critic (made_samples i))
+    let total_distance_to_the_set :=
+      ∑ i ∈ pairs, Metric.infDist (made_samples i) real_set
+    LipschitzWith 1 critic ∧ total_gap = total_distance_to_the_set := by
+```
+
+*Read aloud:* minus the distance to the real set has slope limit one, scores real samples zero, and
+its total gap is the total distance of the made samples from the set.
+
+See the chapter [Signed distance functions](../signed-distance/README.md).
 
 ![Left: histogram of total gap over total distance for slope-one critics, all below 1, and for a critic of slope two, often above 1. Right: histogram of the change of a field over the distance moved: the distance to a curve never passes 1, the signed height above the curve reaches 3.](slope-one-critic-and-distance-field.png)
 
@@ -838,6 +910,41 @@ the smallest over answers is **argued**.
 
 > **Key takeaway.** For a linear classifier the certificate is not a cautious estimate: it is the distance to the boundary.
 
+### Scaling a layer inside the network
+
+**Scaling an inner layer leaves lead over product alone** (**proved**), when everything after the
+layer passes a positive factor through, as ReLU layers without biases do.
+
+```lean
+theorem scaling_an_inner_layer_leaves_lead_over_product_alone
+    {Inputs Hidden Middle Classes : Type*}
+    [NormedAddCommGroup Hidden] [NormedSpace ℝ Hidden]
+    [NormedAddCommGroup Middle] [NormedSpace ℝ Middle]
+    (before : Inputs → Hidden)
+    (layer : Hidden →L[ℝ] Middle)
+    (after : Middle → Classes → ℝ)
+    (after_passes_factors : ∀ factor : ℝ, 0 < factor →
+      ∀ middle, after (factor • middle) = factor • after middle)
+    {factor : ℝ}
+    (factor_pos : 0 < factor)
+    (input : Inputs)
+    (answer other : Classes)
+    (rest_of_product : ℝ) :
+    let network := after (layer (before input))
+    let scaled_network := after ((factor • layer) (before input))
+    let lead := network answer - network other
+    let scaled_lead := scaled_network answer - scaled_network other
+    let product := rest_of_product * ‖layer‖
+    let scaled_product := rest_of_product * ‖factor • layer‖
+    scaled_lead / scaled_product = lead / product := by
+```
+
+*Read aloud:* multiply one inner layer by `c > 0`; the lead and the product of sizes both grow
+`c` times, so their ratio does not change.
+
+*Why it is true.* The factor comes out of every later layer, and the size of `c × W` is `c` times
+the size of `W`. A bias after the scaled layer breaks the first step.
+
 ## 11. What to do with it
 
 1. **Compute the certificate for your validation inputs.** It costs one largest
@@ -884,22 +991,15 @@ slope together, so it moves no crossing.
 
 ## What is not shown
 
-- **That a ReLU on a whole vector has slope at most one.** Theorem 3 is for one number.
-  **Argued.**
 - **That networks come near the product bound.** It is an upper limit. Random deep
   networks fell far below it (**measured**). How steep a trained network really is, and
   how to compute it exactly, is **open** on this page.
 - **Tightness of the certificate** for networks that are not linear. For one linear
   score it is exact (Theorem 21).
-- **That scaling a layer inside the network leaves the certificate unchanged.** It
-  needs that lead and slope bound scale together. **Argued**, by hand in Section 3.
-  For a temperature it is Theorem 20.
 - **That a temperature leaves the true flip distance unchanged.** **Argued** from
   Theorem 11.
-- **The minimum over answers** as a certificate for a classifier with many answers.
-  **Argued.**
-- **That diversity falls at every step of `β`.** Only the cold end is proved; the
-  entropy was **measured**.
+- **Diversity other than entropy**, for example the share of repeated samples, as `β` rises:
+  not proved. Only the entropy is shown not to rise.
 - **The hot end**, that shares become equal as the temperature grows. **Argued.**
 - **That the best slope-one critic gives a distance between distributions.** Only the
   easy direction is proved.
@@ -983,6 +1083,11 @@ are known.
   (`network_slope_is_at_most_product_of_layer_slopes`,
   `a_zero_of_a_linear_score_is_exactly_score_over_length_away`) were written for this book.
   **proved**.
+- **New proof in Lean.** The entropy of a softmax does not rise as it is cooled, scaling an inner
+  layer of a positive-homogeneous network leaves lead over product alone, and the coordinate-wise
+  ReLU has slope limit one; the proofs checked by Lean
+  (`entropy_of_a_softmax_does_not_rise_as_it_is_cooled`,
+  `scaling_an_inner_layer_leaves_lead_over_product_alone`) were written for this book. **proved**.
 - **Known.** Lipschitz bounds from products of spectral norms, certified radius as margin over
   slope, and adversarial examples (Szegedy and others 2013; Goodfellow, Shlens and Szegedy
   2015; Bartlett, Foster and Telgarsky 2017).
@@ -997,3 +1102,5 @@ are known.
 - [@guo2017calibration]
 - [@madry2018towards]
 - [@szegedy2014intriguing]
+- [@arjovsky2017wasserstein]
+- [@miyato2018spectral]

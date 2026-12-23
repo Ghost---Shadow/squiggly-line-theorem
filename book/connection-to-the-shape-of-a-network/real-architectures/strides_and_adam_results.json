@@ -1,0 +1,24 @@
+{
+ "torch": "2.6.0+cu124",
+ "seeds": [
+  0
+ ],
+ "C16": {
+  "held": true,
+  "window": 42,
+  "jump": 12,
+  "largest_change_outside": 0.0,
+  "change_at_first": 0.0205,
+  "change_at_last": 0.0142
+ },
+ "C17": {
+  "held": true,
+  "worst_over_ceiling_relative_error": 1.62e-14,
+  "largest_random_step_over_ceiling": 1.0,
+  "constant_gradient_relative_error": 1.64e-14,
+  "step_2": 1.0014,
+  "step_10": 1.043,
+  "step_1000": 5.781,
+  "ceiling_3000": 7.087
+ }
+}

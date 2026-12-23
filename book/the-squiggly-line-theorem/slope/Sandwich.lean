@@ -146,4 +146,146 @@ theorem for_a_straight_line_the_nearest_distance_is_the_vertical_error_over_the_
     rw [div_le_iff₀' stretch_pos]
     exact right_side
 
+/-! ### Two labels, on any metric space
+
+In plain English. A model with slope limit `slope_limit` changes by at most
+`slope_limit * distance` between two inputs. If the labels differ by more, the
+rest has to be shared between the two errors, so the larger error is at least
+half of it. A model that reaches that floor moves each end half of the rest
+towards the other. Between the two ends it rises with the distance from the
+first input and then stays level, which keeps the slope limit on the whole
+space. -/
+
+section TwoLabels
+
+variable {Points : Type*} [PseudoMetricSpace Points]
+
+/-- **The larger of the two errors is at least half of what the slope limit
+cannot span.** -/
+theorem the_larger_error_on_two_labels_is_at_least_half_of_what_the_slope_cannot_span
+    {model : Points → ℝ}
+    {slope_limit : SlopeLimit}
+    (slope_is_bounded : LipschitzWith slope_limit model)
+    (input other_input : Points)
+    (label other_label : ℝ) :
+    let span := slope_limit * dist input other_input
+    let floor := (|label - other_label| - span) / 2
+    floor ≤ max |label - model input| |other_label - model other_input| := by
+  intro span floor
+  have change := slope_is_bounded.dist_le_mul input other_input
+  rw [Real.dist_eq] at change
+  have three_hops : |label - other_label|
+      ≤ |label - model input| + |model input - model other_input|
+        + |other_label - model other_input| := by
+    have first := abs_sub_le label (model input) other_label
+    have second := abs_sub_le (model input) (model other_input) other_label
+    rw [abs_sub_comm (model other_input) other_label] at second
+    linarith
+  have first_is_under := le_max_left |label - model input| |other_label - model other_input|
+  have second_is_under := le_max_right |label - model input| |other_label - model other_input|
+  simp only [floor, span]
+  linarith
+
+/-- **Some model reaches the floor.** For any two inputs of a metric space, any
+two labels and any slope limit there is a model with that limit whose two errors
+are both at most the floor, or zero when the labels are within reach. -/
+theorem some_model_with_the_slope_limit_reaches_the_floor_on_two_labels
+    (slope_limit : SlopeLimit)
+    (input other_input : Points)
+    (label other_label : ℝ) :
+    let span := slope_limit * dist input other_input
+    let floor := max ((|label - other_label| - span) / 2) 0
+    ∃ model : Points → ℝ, LipschitzWith slope_limit model
+      ∧ |label - model input| ≤ floor ∧ |other_label - model other_input| ≤ floor := by
+  intro span floor
+  -- The two values: each label moved towards the other by the floor.
+  have span_nonneg : 0 ≤ span := mul_nonneg slope_limit.coe_nonneg dist_nonneg
+  obtain ⟨start_value, end_value, start_is_near, end_is_near, values_are_close⟩ :
+      ∃ start_value end_value : ℝ, |label - start_value| ≤ floor
+        ∧ |other_label - end_value| ≤ floor ∧ |end_value - start_value| ≤ span := by
+    have floor_nonneg : 0 ≤ floor := le_max_right _ _
+    have floor_is_enough : (|label - other_label| - span) / 2 ≤ floor := le_max_left _ _
+    rcases le_total label other_label with up | down
+    · rw [abs_sub_comm, abs_of_nonneg (sub_nonneg.mpr up)] at floor_is_enough
+      refine ⟨label + min floor (other_label - label),
+        max (label + min floor (other_label - label)) (other_label - floor), ?_, ?_, ?_⟩
+      · rw [abs_le]
+        constructor <;> linarith [min_le_left floor (other_label - label),
+          le_min floor_nonneg (sub_nonneg.mpr up)]
+      · rw [abs_le]
+        constructor
+        · have : max (label + min floor (other_label - label)) (other_label - floor)
+              ≤ other_label + floor :=
+            max_le (by linarith [min_le_right floor (other_label - label)])
+              (by linarith)
+          linarith
+        · linarith [le_max_right (label + min floor (other_label - label))
+            (other_label - floor)]
+      · rw [abs_of_nonneg (sub_nonneg.mpr (le_max_left _ _)), sub_le_iff_le_add']
+        refine max_le (by linarith) ?_
+        rcases le_total floor (other_label - label) with small | large
+        · rw [min_eq_left small]; linarith
+        · rw [min_eq_right large]; linarith
+    · rw [abs_of_nonneg (sub_nonneg.mpr down)] at floor_is_enough
+      refine ⟨label - min floor (label - other_label),
+        min (label - min floor (label - other_label)) (other_label + floor), ?_, ?_, ?_⟩
+      · rw [abs_le]
+        constructor <;> linarith [min_le_left floor (label - other_label),
+          le_min floor_nonneg (sub_nonneg.mpr down)]
+      · rw [abs_le]
+        constructor
+        · linarith [min_le_right (label - min floor (label - other_label))
+            (other_label + floor)]
+        · have : other_label - floor
+              ≤ min (label - min floor (label - other_label)) (other_label + floor) :=
+            le_min (by linarith [min_le_right floor (label - other_label)])
+              (by linarith)
+          linarith
+      · rw [abs_sub_comm, abs_of_nonneg (sub_nonneg.mpr (min_le_left _ _)), sub_le_comm]
+        refine le_min (by linarith) ?_
+        rcases le_total floor (label - other_label) with small | large
+        · rw [min_eq_left small]; linarith
+        · rw [min_eq_right large]; linarith
+  -- The model: rise from the first value with the distance, then stay level.
+  set rise := |end_value - start_value| with rise_def
+  set direction : ℝ := if start_value ≤ end_value then 1 else -1 with direction_def
+  set model : Points → ℝ := fun point =>
+    start_value + direction * min (slope_limit * dist input point) rise with model_def
+  have direction_is_a_sign : |direction| = 1 := by
+    rw [direction_def]
+    split <;> simp
+  refine ⟨model, ?_, ?_, ?_⟩
+  · refine LipschitzWith.of_dist_le_mul fun first second => ?_
+    have the_cut_distance :
+        |min (slope_limit * dist input first) rise
+            - min (slope_limit * dist input second) rise|
+          ≤ slope_limit * dist first second := by
+      refine (abs_min_sub_min_le_max _ _ _ _).trans (max_le ?_ ?_)
+      · rw [← mul_sub, abs_mul, abs_of_nonneg slope_limit.coe_nonneg,
+          dist_comm input first, dist_comm input second]
+        exact mul_le_mul_of_nonneg_left (abs_dist_sub_le _ _ _) slope_limit.coe_nonneg
+      · rw [sub_self, abs_zero]
+        exact mul_nonneg slope_limit.coe_nonneg dist_nonneg
+    rw [Real.dist_eq]
+    simp only [model]
+    rw [add_sub_add_left_eq_sub, ← mul_sub, abs_mul, direction_is_a_sign, one_mul]
+    exact the_cut_distance
+  · have at_start : model input = start_value := by
+      simp only [model, dist_self, mul_zero]
+      rw [min_eq_left (abs_nonneg _ : 0 ≤ rise), mul_zero, add_zero]
+    rw [at_start]
+    exact start_is_near
+  · have at_end : model other_input = end_value := by
+      simp only [model]
+      rw [min_eq_right (values_are_close : rise ≤ slope_limit * dist input other_input),
+        rise_def, direction_def]
+      split
+      · next up => rw [abs_of_nonneg (sub_nonneg.mpr up)]; ring
+      · next down =>
+          rw [abs_of_nonpos (by linarith [not_le.mp down])]; ring
+    rw [at_end]
+    exact end_is_near
+
+end TwoLabels
+
 end SquigglyLine

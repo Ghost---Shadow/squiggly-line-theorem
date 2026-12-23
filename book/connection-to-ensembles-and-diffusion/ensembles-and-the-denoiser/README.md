@@ -263,8 +263,12 @@ The results are known; what the chapter adds is proofs in Lean written for the b
   optimality of the posterior mean over the training examples; the proofs checked by Lean
   (`error_of_the_average_equals_average_error_minus_spread`, `ideal_denoiser_is_the_best_guess`)
   were written for this book. **proved**.
-- **Known.** The ambiguity decomposition (Krogh and Vedelsby 1995).
+- **Known.** The ambiguity decomposition (Krogh and Vedelsby 1995 [@krogh1995ensembles]).
 - **Known.** The ideal denoiser for a finite training set is a softmax-weighted mean of the
   examples (Bayes' rule with Gaussian noise), which has the form of an attention head.
+
+## Bibliography
+
+- [@krogh1995ensembles]
 
 Previous: [The dimpled manifold](../../connection-to-generalisation-and-robustness/the-dimpled-manifold/README.md) · Next: [Mixing: graphs, noise schedules and guidance](../mixing/README.md)

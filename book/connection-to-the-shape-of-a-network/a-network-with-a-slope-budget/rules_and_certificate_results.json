@@ -1,0 +1,122 @@
+{
+ "device": "cuda",
+ "W1": {
+  "held": true,
+  "held_out_and_test_error_by_width": {
+   "256": [
+    6.58,
+    7.26
+   ],
+   "512": [
+    5.0,
+    5.53
+   ],
+   "1024": [
+    3.89,
+    4.33
+   ],
+   "2048": [
+    3.02,
+    3.31
+   ],
+   "4096": [
+    2.28,
+    2.64
+   ]
+  },
+  "kept_width": 4096
+ },
+ "D1": {
+  "held": true,
+  "stopped_at": 24,
+  "budget_then": 3.0,
+  "held_out_error": 3.21,
+  "test_error": 3.52,
+  "held_out_curve": [
+   5.3,
+   4.45,
+   4.37,
+   4.18,
+   4.13,
+   4.11,
+   3.97,
+   3.89,
+   3.89,
+   3.81,
+   3.73,
+   3.74,
+   3.66,
+   3.63,
+   3.55,
+   3.48,
+   3.47,
+   3.41,
+   3.38,
+   3.25,
+   3.24,
+   3.24,
+   3.22,
+   3.21
+  ]
+ },
+ "B1": {
+  "held": true,
+  "best_budget": 8,
+  "kept_budget": 4,
+  "held_out_and_test_error_by_budget": {
+   "0.5": [
+    4.1,
+    4.39
+   ],
+   "1": [
+    3.89,
+    4.33
+   ],
+   "2": [
+    3.64,
+    4.06
+   ],
+   "4": [
+    2.93,
+    3.3
+   ],
+   "8": [
+    2.65,
+    2.85
+   ],
+   "16": [
+    2.78,
+    3.13
+   ]
+  }
+ },
+ "E1": {
+  "held": true,
+  "test_minus_held_out": {
+   "width": 0.36,
+   "depth": 0.31,
+   "budget": 0.37
+  },
+  "test_error": {
+   "width": 2.64,
+   "depth": 3.52,
+   "budget": 3.3
+  }
+ },
+ "S1": {
+  "held": true,
+  "matrices": 16,
+  "passing": 16,
+  "smallest_slack": 9.74e-06
+ },
+ "S2": {
+  "held": true,
+  "controls_passing": 0
+ },
+ "S3": {
+  "held": true,
+  "accuracy_before": 95.62,
+  "accuracy_stored": 95.62
+ },
+ "seconds": 218.3
+}

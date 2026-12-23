@@ -10,7 +10,7 @@ its authors, title and year are right. The second is that what this
 repository says the paper shows was read in the paper itself. Until the
 second is done, the claim is marked **recollected** where it is made.
 
-There are 166 entries. Chapters that cite a paper not yet listed here
+There are 199 entries. Chapters that cite a paper not yet listed here
 name it in the text, marked **recollected**.
 
 #### ainsworth2023git
@@ -25,6 +25,12 @@ Guillaume Alain and Yoshua Bengio (2016). *Understanding intermediate layers usi
 
 Authors, title and year checked against the publisher or arXiv on 2026-12-22. What this repository says about it is **recollected**, not yet read in the paper.
 
+#### alemi2017bottleneck
+
+Alexander A. Alemi, Ian Fischer, Joshua V. Dillon and Kevin Murphy (2016). *Deep Variational Information Bottleneck*. [arXiv:1612.00410](https://arxiv.org/abs/1612.00410).
+
+Authors, title and year checked against the publisher or arXiv on 2026-12-23. What this repository says about it is **recollected**, not yet read in the paper.
+
 #### anthony2017thinking
 
 Thomas Anthony, Zheng Tian and David Barber (2017). *Thinking Fast and Slow with Deep Learning and Tree Search*. Advances in Neural Information Processing Systems 30 (NIPS 2017). [arXiv:1705.08439](https://arxiv.org/abs/1705.08439).
@@ -37,11 +43,23 @@ Martin Arjovsky and Léon Bottou (2017). *Towards Principled Methods for Trainin
 
 Authors, title and year checked against the publisher or arXiv on 2026-12-18. What this repository says about it is **recollected**, not yet read in the paper.
 
+#### arjovsky2017wasserstein
+
+Martin Arjovsky, Soumith Chintala and Léon Bottou (2017). *Wasserstein GAN*. [arXiv:1701.07875](https://arxiv.org/abs/1701.07875).
+
+Authors, title and year checked against the publisher or arXiv on 2026-12-23. What this repository says about it is **recollected**, not yet read in the paper.
+
 #### arora2018optimization
 
 Sanjeev Arora, Nadav Cohen and Elad Hazan (2018). *On the Optimization of Deep Networks: Implicit Acceleration by Overparameterization*. [arXiv:1802.06509](https://arxiv.org/abs/1802.06509).
 
 Authors, title and year checked against the publisher or arXiv on 2026-12-18. What this repository says about it is **recollected**, not yet read in the paper.
+
+#### arthur2007kmeans
+
+David Arthur and Sergei Vassilvitskii (2007). *k-means++: The Advantages of Careful Seeding*. Proceedings of the 18th Annual ACM-SIAM Symposium on Discrete Algorithms.
+
+Authors, title and year checked against the publisher or arXiv on 2026-12-23. What this repository says about it is **recollected**, not yet read in the paper.
 
 #### ba2016layer
 
@@ -97,11 +115,23 @@ Christopher M. Bishop (1995). *Training with Noise is Equivalent to Tikhonov Reg
 
 Authors, title and year checked against the publisher or arXiv on 2026-12-22. What this repository says about it is **recollected**, not yet read in the paper.
 
+#### blumer1987occam
+
+Anselm Blumer, Andrzej Ehrenfeucht, David Haussler and Manfred K. Warmuth (1987). *Occam's Razor*. Information Processing Letters. [doi:10.1016/0020-0190(87)90114-1](https://doi.org/10.1016/0020-0190(87)90114-1).
+
+Authors, title and year checked against the publisher or arXiv on 2026-12-23. What this repository says about it is **recollected**, not yet read in the paper.
+
 #### bolya2023tome
 
 Daniel Bolya, Cheng-Yang Fu, Xiaoliang Dai, Peizhao Zhang, Christoph Feichtenhofer and Judy Hoffman (2023). *Token Merging: Your ViT But Faster*. [arXiv:2210.09461](https://arxiv.org/abs/2210.09461).
 
 Authors, title and year checked against the publisher or arXiv on 2026-12-02. What this repository says about it is **recollected**, not yet read in the paper.
+
+#### boser1992margin
+
+Bernhard E. Boser, Isabelle M. Guyon and Vladimir N. Vapnik (1992). *A training algorithm for optimal margin classifiers*. Proceedings of the Fifth Annual Workshop on Computational Learning Theory. [doi:10.1145/130385.130401](https://doi.org/10.1145/130385.130401).
+
+Authors, title and year checked against the publisher or arXiv on 2026-12-23. What this repository says about it is **recollected**, not yet read in the paper.
 
 #### bubeck2021universal
 
@@ -177,11 +207,29 @@ Sidney Coleman (1977). *Fate of the false vacuum: Semiclassical theory*.
 
 Authors, title and year checked against the publisher or arXiv on 2026-12-22. What this repository says about it is **recollected**, not yet read in the paper.
 
+#### cover1967nearest
+
+T. M. Cover and P. E. Hart (1967). *Nearest neighbor pattern classification*. IEEE Transactions on Information Theory. [doi:10.1109/TIT.1967.1053964](https://doi.org/10.1109/TIT.1967.1053964).
+
+Authors, title and year checked against the publisher or arXiv on 2026-12-23. What this repository says about it is **recollected**, not yet read in the paper.
+
+#### cover1965geometrical
+
+Thomas M. Cover (1965). *Geometrical and Statistical Properties of Systems of Linear Inequalities with Applications in Pattern Recognition*. IEEE Transactions on Electronic Computers. [doi:10.1109/PGEC.1965.264137](https://doi.org/10.1109/PGEC.1965.264137).
+
+Authors, title and year checked against the publisher or arXiv on 2026-12-23. What this repository says about it is **recollected**, not yet read in the paper.
+
 #### damian2023self
 
 Alex Damian, Eshaan Nichani and Jason D. Lee (2023). *Self-Stabilization: The Implicit Bias of Gradient Descent at the Edge of Stability*. [arXiv:2209.15594](https://arxiv.org/abs/2209.15594).
 
 Authors, title and year checked against the publisher or arXiv on 2026-12-22. What this repository says about it is **recollected**, not yet read in the paper.
+
+#### dawid1984prequential
+
+A. P. Dawid (1984). *Present Position and Potential Developments: Some Personal Views: Statistical Theory: The Prequential Approach*. Journal of the Royal Statistical Society. Series A (General). [doi:10.2307/2981683](https://doi.org/10.2307/2981683).
+
+Authors, title and year checked against the publisher or arXiv on 2026-12-23. What this repository says about it is **recollected**, not yet read in the paper.
 
 #### demoura2021lean4
 
@@ -291,6 +339,12 @@ Robert M. French (1999). *Catastrophic forgetting in connectionist networks*.
 
 Authors, title and year checked against the publisher or arXiv on 2026-12-22. What this repository says about it is **recollected**, not yet read in the paper.
 
+#### gardner1988space
+
+Elizabeth Gardner (1988). *The space of interactions in neural network models*. Journal of Physics A: Mathematical and General. [doi:10.1088/0305-4470/21/1/030](https://doi.org/10.1088/0305-4470/21/1/030).
+
+Authors, title and year checked against the publisher or arXiv on 2026-12-23. What this repository says about it is **recollected**, not yet read in the paper.
+
 #### garipov2018loss
 
 Timur Garipov, Pavel Izmailov, Dmitrii Podoprikhin, Dmitry Vetrov and Andrew Gordon Wilson (2018). *Loss Surfaces, Mode Connectivity, and Fast Ensembling of DNNs*. [arXiv:1802.10026](https://arxiv.org/abs/1802.10026).
@@ -320,6 +374,12 @@ Authors, title and year checked against the publisher or arXiv on 2026-12-02. Wh
 Xavier Glorot and Yoshua Bengio (2010). *Understanding the difficulty of training deep feedforward neural networks*. Proceedings of the Thirteenth International Conference on Artificial Intelligence and Statistics.
 
 Authors, title and year checked against the publisher or arXiv on 2026-11-11. What this repository says about it is **recollected**, not yet read in the paper.
+
+#### goldfeld2019information
+
+Ziv Goldfeld, Ewout van den Berg, Kristjan Greenewald, Igor Melnyk, Nam Nguyen, Brian Kingsbury and Yury Polyanskiy (2018). *Estimating Information Flow in Deep Neural Networks*. [arXiv:1810.05728](https://arxiv.org/abs/1810.05728).
+
+Authors, title and year checked against the publisher or arXiv on 2026-12-23. What this repository says about it is **recollected**, not yet read in the paper.
 
 #### goodfellow2014generative
 
@@ -381,6 +441,12 @@ Boris Hanin and David Rolnick (2019). *Deep ReLU Networks Have Surprisingly Few 
 
 Authors, title and year checked against the publisher or arXiv on 2026-11-11. What this repository says about it is **recollected**, not yet read in the paper.
 
+#### hart1996sphere
+
+John C. Hart (1996). *Sphere tracing: a geometric method for the antialiased ray tracing of implicit surfaces*. The Visual Computer. [doi:10.1007/s003710050084](https://doi.org/10.1007/s003710050084).
+
+Authors, title and year checked against the publisher or arXiv on 2026-12-23. What this repository says about it is **recollected**, not yet read in the paper.
+
 #### hassibi1992second
 
 Babak Hassibi and David G. Stork (1992). *Second Order Derivatives for Network Pruning: Optimal Brain Surgeon*. Advances in Neural Information Processing Systems 5 (NIPS 1992).
@@ -405,11 +471,19 @@ Reinhard Heckel and Fatih Furkan Yilmaz (2020). *Early Stopping in Deep Networks
 
 Authors, title and year checked against the publisher or arXiv on 2026-12-22. What this repository says about it is **recollected**, not yet read in the paper.
 
+#### hinton1993keeping
+
+Geoffrey E. Hinton and Drew van Camp (1993). *Keeping the neural networks simple by minimizing the description length of the weights*. Proceedings of the Sixth Annual Conference on Computational Learning Theory. [doi:10.1145/168304.168306](https://doi.org/10.1145/168304.168306).
+
+Authors, title and year checked against the publisher or arXiv on 2026-12-23. What this repository says about it is **recollected**, not yet read in the paper.
+
 #### ho2020denoising
 
 Jonathan Ho, Ajay Jain and Pieter Abbeel (2020). *Denoising Diffusion Probabilistic Models*. [arXiv:2006.11239](https://arxiv.org/abs/2006.11239).
 
-Authors, title and year checked against the publisher or arXiv on 2026-12-18. What this repository says about it is **recollected**, not yet read in the paper.
+Authors, title and year checked against the publisher or arXiv on 2026-12-18. What this repository says about it was read in the paper on 2026-12-23.
+
+Cited for: Diffusion models trained with a weighted bound connected to denoising score matching.
 
 #### hochreiter1997flat
 
@@ -447,6 +521,12 @@ Edward J. Hu, Yelong Shen, Phillip Wallis, Zeyuan Allen-Zhu, Yuanzhi Li, Shean W
 
 Authors, title and year checked against the publisher or arXiv on 2026-12-18. What this repository says about it is **recollected**, not yet read in the paper.
 
+#### huffman1952codes
+
+David A. Huffman (1952). *A Method for the Construction of Minimum-Redundancy Codes*. Proceedings of the IRE. [doi:10.1109/JRPROC.1952.273898](https://doi.org/10.1109/JRPROC.1952.273898).
+
+Authors, title and year checked against the publisher or arXiv on 2026-12-23. What this repository says about it is **recollected**, not yet read in the paper.
+
 #### huh2024platonic
 
 Minyoung Huh, Brian Cheung, Tongzhou Wang and Phillip Isola (2024). *The Platonic Representation Hypothesis*. [arXiv:2405.07987](https://arxiv.org/abs/2405.07987).
@@ -477,11 +557,19 @@ Pavel Izmailov, Dmitrii Podoprikhin, Timur Garipov, Dmitry Vetrov and Andrew Gor
 
 Authors, title and year checked against the publisher or arXiv on 2026-12-18. What this repository says about it is **recollected**, not yet read in the paper.
 
+#### jacobsen2018revnet
+
+Jörn-Henrik Jacobsen, Arnold Smeulders and Edouard Oyallon (2018). *i-RevNet: Deep Invertible Networks*. [arXiv:1802.07088](https://arxiv.org/abs/1802.07088).
+
+Authors, title and year checked against the publisher or arXiv on 2026-12-23. What this repository says about it is **recollected**, not yet read in the paper.
+
 #### jacot2018ntk
 
 Arthur Jacot, Franck Gabriel and Clément Hongler (2018). *Neural Tangent Kernel: Convergence and Generalization in Neural Networks*. Advances in Neural Information Processing Systems.
 
-Authors, title and year checked against the publisher or arXiv on 2026-11-11. What this repository says about it is **recollected**, not yet read in the paper.
+Authors, title and year checked against the publisher or arXiv on 2026-11-11. What this repository says about it was read in the paper on 2026-12-23.
+
+Cited for: Training a wide network follows the neural tangent kernel, which in the infinite-width limit stays fixed.
 
 #### jiang2020fantastic
 
@@ -525,17 +613,41 @@ Agnan Kessy, Alex Lewin and Korbinian Strimmer (2018). *Optimal Whitening and De
 
 Authors, title and year checked against the publisher or arXiv on 2026-12-22. What this repository says about it is **recollected**, not yet read in the paper.
 
+#### kingma2014variational
+
+Diederik P. Kingma and Max Welling (2013). *Auto-Encoding Variational Bayes*. [arXiv:1312.6114](https://arxiv.org/abs/1312.6114).
+
+Authors, title and year checked against the publisher or arXiv on 2026-12-23. What this repository says about it is **recollected**, not yet read in the paper.
+
 #### kirkpatrick2017overcoming
 
 James Kirkpatrick, Razvan Pascanu, Neil Rabinowitz, Joel Veness, Guillaume Desjardins, Andrei A. Rusu, Kieran Milan, John Quan, Tiago Ramalho, Agnieszka Grabska-Barwinska, Demis Hassabis, Claudia Clopath, Dharshan Kumaran and Raia Hadsell (2016). *Overcoming catastrophic forgetting in neural networks*. [arXiv:1612.00796](https://arxiv.org/abs/1612.00796).
 
 Authors, title and year checked against the publisher or arXiv on 2026-12-18. What this repository says about it is **recollected**, not yet read in the paper.
 
+#### korpelevich1976extragradient
+
+G. M. Korpelevich (1976). *The extragradient method for finding saddle points and other problems*. Ekonomika i Matematicheskie Metody.
+
+Authors, title and year checked against the publisher or arXiv on 2026-12-23. What this repository says about it is **recollected**, not yet read in the paper.
+
+#### kraft1949device
+
+Leon Gordon Kraft (1949). *A device for quantizing, grouping, and coding amplitude-modulated pulses*. Massachusetts Institute of Technology.
+
+Authors, title and year checked against the publisher or arXiv on 2026-12-23. What this repository says about it is **recollected**, not yet read in the paper.
+
 #### kramers1940brownian
 
 H. A. Kramers (1940). *Brownian motion in a field of force and the diffusion model of chemical reactions*.
 
 Authors, title and year checked against the publisher or arXiv on 2026-12-22. What this repository says about it is **recollected**, not yet read in the paper.
+
+#### krogh1995ensembles
+
+Anders Krogh and Jesper Vedelsby (1995). *Neural Network Ensembles, Cross Validation, and Active Learning*. Advances in Neural Information Processing Systems 7.
+
+Authors, title and year checked against the publisher or arXiv on 2026-12-23. What this repository says about it is **recollected**, not yet read in the paper.
 
 #### kwon2021asam
 
@@ -560,6 +672,14 @@ Authors, title and year checked against the publisher or arXiv on 2026-11-11. Wh
 Yann LeCun, John S. Denker and Sara A. Solla (1989). *Optimal Brain Damage*. Advances in Neural Information Processing Systems 2 (NIPS 1989).
 
 Authors, title and year checked against the publisher or arXiv on 2026-12-22. What this repository says about it is **recollected**, not yet read in the paper.
+
+#### lee2019wide
+
+Jaehoon Lee, Lechao Xiao, Samuel S. Schoenholz, Yasaman Bahri, Roman Novak, Jascha Sohl-Dickstein and Jeffrey Pennington (2019). *Wide Neural Networks of Any Depth Evolve as Linear Models Under Gradient Descent*. [arXiv:1902.06720](https://arxiv.org/abs/1902.06720).
+
+Authors, title and year checked against the publisher or arXiv on 2026-12-23. What this repository says about it was read in the paper on 2026-12-23.
+
+Cited for: In the limit of infinite width a network evolves as its first-order Taylor expansion around the initial weights.
 
 #### leethorp2021fnet
 
@@ -645,6 +765,14 @@ Alexander G. de G. Matthews, Mark Rowland, Jiri Hron, Richard E. Turner and Zoub
 
 Authors, title and year checked against the publisher or arXiv on 2026-11-11. What this repository says about it is **recollected**, not yet read in the paper.
 
+#### mazur2016prime
+
+Barry Mazur and William Stein (2016). *Prime Numbers and the Riemann Hypothesis*. Cambridge University Press.
+
+Authors, title and year checked against the publisher or arXiv on 2026-12-23. What this repository says about it was read in the paper on 2026-12-23.
+
+Cited for: The book calls the places of the spikes of the Fourier transform built from the prime powers the Riemann spectrum; if the Riemann hypothesis holds they are the imaginary parts of the nontrivial zeros of zeta (read in the LaTeX source of the book, github.com/williamstein/rh).
+
 #### mccloskey1989catastrophic
 
 Michael McCloskey and Neal J. Cohen (1989). *Catastrophic Interference in Connectionist Networks: The Sequential Learning Problem*.
@@ -655,13 +783,27 @@ Authors, title and year checked against the publisher or arXiv on 2026-12-22. Wh
 
 Ben Mildenhall, Pratul P. Srinivasan, Matthew Tancik, Jonathan T. Barron, Ravi Ramamoorthi and Ren Ng (2020). *NeRF: Representing Scenes as Neural Radiance Fields for View Synthesis*. [arXiv:2003.08934](https://arxiv.org/abs/2003.08934).
 
-Authors, title and year checked against the publisher or arXiv on 2026-12-18. What this repository says about it is **recollected**, not yet read in the paper.
+Authors, title and year checked against the publisher or arXiv on 2026-12-18. What this repository says about it was read in the paper on 2026-12-23.
+
+Cited for: The input features are sines and cosines of the coordinates at frequencies 2^0 pi to 2^(L-1) pi.
+
+#### minsky1969perceptrons
+
+Marvin Minsky and Seymour Papert (1969). *Perceptrons: An Introduction to Computational Geometry*. MIT Press.
+
+Authors, title and year checked against the publisher or arXiv on 2026-12-23. What this repository says about it is **recollected**, not yet read in the paper.
 
 #### mirzadeh2022wide
 
 Seyed Iman Mirzadeh, Arslan Chaudhry, Dong Yin, Huiyi Hu, Razvan Pascanu, Dilan Gorur and Mehrdad Farajtabar (2022). *Wide Neural Networks Forget Less Catastrophically*. [arXiv:2110.11526](https://arxiv.org/abs/2110.11526).
 
 Authors, title and year checked against the publisher or arXiv on 2026-12-22. What this repository says about it is **recollected**, not yet read in the paper.
+
+#### miyato2018spectral
+
+Takeru Miyato, Toshiki Kataoka, Masanori Koyama and Yuichi Yoshida (2018). *Spectral Normalization for Generative Adversarial Networks*. [arXiv:1802.05957](https://arxiv.org/abs/1802.05957).
+
+Authors, title and year checked against the publisher or arXiv on 2026-12-23. What this repository says about it is **recollected**, not yet read in the paper.
 
 #### mulayoff2020unique
 
@@ -692,6 +834,12 @@ Authors, title and year checked against the publisher or arXiv on 2026-12-22. Wh
 Behnam Neyshabur, Hanie Sedghi and Chiyuan Zhang (2020). *What is being transferred in transfer learning?*. [arXiv:2008.11687;](https://arxiv.org/abs/2008.11687;).
 
 Authors, title and year checked against the publisher or arXiv on 2026-12-18. What this repository says about it is **recollected**, not yet read in the paper.
+
+#### novikoff1962convergence
+
+A. B. J. Novikoff (1962). *On Convergence Proofs on Perceptrons*. Proceedings of the Symposium on the Mathematical Theory of Automata.
+
+Authors, title and year checked against the publisher or arXiv on 2026-12-23. What this repository says about it is **recollected**, not yet read in the paper.
 
 #### papyan2020prevalence
 
@@ -759,6 +907,12 @@ Nasim Rahaman, Aristide Baratin, Devansh Arpit, Felix Draxler, Min Lin, Fred A. 
 
 Authors, title and year checked against the publisher or arXiv on 2026-12-18. What this repository says about it is **recollected**, not yet read in the paper.
 
+#### rahimi2007random
+
+Ali Rahimi and Benjamin Recht (2007). *Random Features for Large-Scale Kernel Machines*. Advances in Neural Information Processing Systems 20.
+
+Authors, title and year checked against the publisher or arXiv on 2026-12-23. What this repository says about it is **recollected**, not yet read in the paper.
+
 #### ramachandran2017searching
 
 Prajit Ramachandran, Barret Zoph and Quoc V. Le (2017). *Searching for Activation Functions*. [arXiv:1710.05941](https://arxiv.org/abs/1710.05941).
@@ -783,6 +937,12 @@ Hannes Risken (1989). *The Fokker-Planck Equation: Methods of Solution and Appli
 
 Authors, title and year checked against the publisher or arXiv on 2026-12-22. What this repository says about it is **recollected**, not yet read in the paper.
 
+#### rissanen1978shortest
+
+Jorma Rissanen (1978). *Modeling by shortest data description*. Automatica. [doi:10.1016/0005-1098(78)90005-5](https://doi.org/10.1016/0005-1098(78)90005-5).
+
+Authors, title and year checked against the publisher or arXiv on 2026-12-23. What this repository says about it is **recollected**, not yet read in the paper.
+
 #### robbins1956empirical
 
 Herbert Robbins (1956). *An Empirical Bayes Approach to Statistics*. Proceedings of the Third Berkeley Symposium on Mathematical Statistics and Probability, Volume 1.
@@ -795,11 +955,23 @@ Anthony Robins (1995). *Catastrophic Forgetting, Rehearsal and Pseudorehearsal*.
 
 Authors, title and year checked against the publisher or arXiv on 2026-12-22. What this repository says about it is **recollected**, not yet read in the paper.
 
+#### rosenblatt1958perceptron
+
+F. Rosenblatt (1958). *The perceptron: A probabilistic model for information storage and organization in the brain*. Psychological Review. [doi:10.1037/h0042519](https://doi.org/10.1037/h0042519).
+
+Authors, title and year checked against the publisher or arXiv on 2026-12-23. What this repository says about it is **recollected**, not yet read in the paper.
+
 #### saunshi2025reasoning
 
 Nikunj Saunshi, Nishanth Dikkala, Zhiyuan Li, Sanjiv Kumar and Sashank J. Reddi (2025). *Reasoning with Latent Thoughts: On the Power of Looped Transformers*. [arXiv:2502.17416](https://arxiv.org/abs/2502.17416).
 
 Authors, title and year checked against the publisher or arXiv on 2026-12-18. What this repository says about it is **recollected**, not yet read in the paper.
+
+#### saxe2018information
+
+Andrew M. Saxe, Yamini Bansal, Joel Dapello, Madhu Advani, Artemy Kolchinsky, Brendan D. Tracey and David D. Cox (2018). *On the Information Bottleneck Theory of Deep Learning*. International Conference on Learning Representations (ICLR 2018).
+
+Authors, title and year checked against the publisher or arXiv on 2026-12-23. What this repository says about it is **recollected**, not yet read in the paper.
 
 #### saxe2014exact
 
@@ -819,6 +991,12 @@ Adi Shamir, Odelia Melamed and Oriel BenShmuel (2021). *The Dimpled Manifold Mod
 
 Authors, title and year checked against the publisher or arXiv on 2026-12-18. What this repository says about it is **recollected**, not yet read in the paper.
 
+#### shannon1948communication
+
+Claude E. Shannon (1948). *A Mathematical Theory of Communication*. Bell System Technical Journal. [doi:10.1002/j.1538-7305.1948.tb01338.x](https://doi.org/10.1002/j.1538-7305.1948.tb01338.x).
+
+Authors, title and year checked against the publisher or arXiv on 2026-12-23. What this repository says about it is **recollected**, not yet read in the paper.
+
 #### shaw2018relative
 
 Peter Shaw, Jakob Uszkoreit and Ashish Vaswani (2018). *Self-Attention with Relative Position Representations*. [arXiv:1803.02155](https://arxiv.org/abs/1803.02155).
@@ -831,6 +1009,12 @@ Noam Shazeer (2020). *GLU Variants Improve Transformer*. [arXiv:2002.05202](http
 
 Authors, title and year checked against the publisher or arXiv on 2026-12-18. What this repository says about it is **recollected**, not yet read in the paper.
 
+#### shwartzziv2017blackbox
+
+Ravid Shwartz-Ziv and Naftali Tishby (2017). *Opening the Black Box of Deep Neural Networks via Information*. [arXiv:1703.00810](https://arxiv.org/abs/1703.00810).
+
+Authors, title and year checked against the publisher or arXiv on 2026-12-23. What this repository says about it is **recollected**, not yet read in the paper.
+
 #### silver2017mastering
 
 David Silver and others (2017). *Mastering the game of Go without human knowledge*. Nature. [doi:10.1038/nature24270](https://doi.org/10.1038/nature24270).
@@ -841,7 +1025,9 @@ Authors, title and year checked against the publisher or arXiv on 2026-12-08. Wh
 
 Vincent Sitzmann, Julien N. P. Martel, Alexander W. Bergman, David B. Lindell and Gordon Wetzstein (2020). *Implicit Neural Representations with Periodic Activation Functions*. Advances in Neural Information Processing Systems 33 (NeurIPS 2020). [arXiv:2006.09661](https://arxiv.org/abs/2006.09661).
 
-Authors, title and year checked against the publisher or arXiv on 2026-12-22. What this repository says about it is **recollected**, not yet read in the paper.
+Authors, title and year checked against the publisher or arXiv on 2026-12-22. What this repository says about it was read in the paper on 2026-12-23.
+
+Cited for: A SIREN is a network whose layers apply sin(W x + b), with a linear layer at the end.
 
 #### smith2018dont
 
@@ -853,19 +1039,25 @@ Authors, title and year checked against the publisher or arXiv on 2026-12-18. Wh
 
 Jascha Sohl-Dickstein, Eric Weiss, Niru Maheswaranathan and Surya Ganguli (2015). *Deep Unsupervised Learning using Nonequilibrium Thermodynamics*. Proceedings of the 32nd International Conference on Machine Learning (ICML 2015), PMLR 37. [arXiv:1503.03585](https://arxiv.org/abs/1503.03585).
 
-Authors, title and year checked against the publisher or arXiv on 2026-12-22. What this repository says about it is **recollected**, not yet read in the paper.
+Authors, title and year checked against the publisher or arXiv on 2026-12-22. What this repository says about it was read in the paper on 2026-12-23.
+
+Cited for: Data is destroyed step by step by noise and a model learns the reverse steps.
 
 #### song2019generative
 
 Yang Song and Stefano Ermon (2019). *Generative Modeling by Estimating Gradients of the Data Distribution*. Advances in Neural Information Processing Systems 32 (NeurIPS 2019). [arXiv:1907.05600](https://arxiv.org/abs/1907.05600).
 
-Authors, title and year checked against the publisher or arXiv on 2026-12-22. What this repository says about it is **recollected**, not yet read in the paper.
+Authors, title and year checked against the publisher or arXiv on 2026-12-22. What this repository says about it was read in the paper on 2026-12-23.
+
+Cited for: One network learns the score at many noise levels; sampling goes from much noise to little.
 
 #### song2021score
 
 Yang Song, Jascha Sohl-Dickstein, Diederik P. Kingma, Abhishek Kumar, Stefano Ermon and Ben Poole (2021). *Score-Based Generative Modeling through Stochastic Differential Equations*. International Conference on Learning Representations (ICLR 2021). [arXiv:2011.13456](https://arxiv.org/abs/2011.13456).
 
-Authors, title and year checked against the publisher or arXiv on 2026-12-22. What this repository says about it is **recollected**, not yet read in the paper.
+Authors, title and year checked against the publisher or arXiv on 2026-12-22. What this repository says about it was read in the paper on 2026-12-23.
+
+Cited for: A noising process and its reversal, which needs the score of the noisy data, learned by a network.
 
 #### soudry2018implicit
 
@@ -889,7 +1081,9 @@ Authors, title and year checked against the publisher or arXiv on 2026-12-22. Wh
 
 Matthew Tancik, Pratul P. Srinivasan, Ben Mildenhall, Sara Fridovich-Keil, Nithin Raghavan, Utkarsh Singhal, Ravi Ramamoorthi, Jonathan T. Barron and Ren Ng (2020). *Fourier Features Let Networks Learn High Frequency Functions in Low Dimensional Domains*. [arXiv:2006.10739](https://arxiv.org/abs/2006.10739).
 
-Authors, title and year checked against the publisher or arXiv on 2026-12-18. What this repository says about it is **recollected**, not yet read in the paper.
+Authors, title and year checked against the publisher or arXiv on 2026-12-18. What this repository says about it was read in the paper on 2026-12-23.
+
+Cited for: Sine and cosine features of the input let a network learn high frequencies; the paper compares frequencies spaced by a fixed ratio with random Gaussian ones.
 
 #### telgarsky2016benefits
 
@@ -915,17 +1109,31 @@ Aaron van den Oord, Sander Dieleman, Heiga Zen, Karen Simonyan, Oriol Vinyals, A
 
 Authors, title and year checked against the publisher or arXiv on 2026-12-02. What this repository says about it is **recollected**, not yet read in the paper.
 
+#### oord2018representation
+
+Aaron van den Oord, Yazhe Li and Oriol Vinyals (2018). *Representation Learning with Contrastive Predictive Coding*. [arXiv:1807.03748](https://arxiv.org/abs/1807.03748).
+
+Authors, title and year checked against the publisher or arXiv on 2026-12-23. What this repository says about it is **recollected**, not yet read in the paper.
+
 #### vanlaarhoven2017l2
 
 Twan van Laarhoven (2017). *L2 Regularization versus Batch and Weight Normalization*. [arXiv:1706.05350](https://arxiv.org/abs/1706.05350).
 
 Authors, title and year checked against the publisher or arXiv on 2026-12-18. What this repository says about it is **recollected**, not yet read in the paper.
 
+#### vapnik1995nature
+
+Vladimir N. Vapnik (1995). *The Nature of Statistical Learning Theory*. Springer. [doi:10.1007/978-1-4757-2440-0](https://doi.org/10.1007/978-1-4757-2440-0).
+
+Authors, title and year checked against the publisher or arXiv on 2026-12-23. What this repository says about it is **recollected**, not yet read in the paper.
+
 #### vaswani2017attention
 
 Ashish Vaswani, Noam Shazeer, Niki Parmar, Jakob Uszkoreit, Llion Jones, Aidan N. Gomez, Lukasz Kaiser and Illia Polosukhin (2017). *Attention Is All You Need*. [arXiv:1706.03762](https://arxiv.org/abs/1706.03762).
 
-Authors, title and year checked against the publisher or arXiv on 2026-12-18. What this repository says about it is **recollected**, not yet read in the paper.
+Authors, title and year checked against the publisher or arXiv on 2026-12-18. What this repository says about it was read in the paper on 2026-12-23.
+
+Cited for: The position signal of the transformer is sines and cosines whose wavelengths form a geometric progression.
 
 #### vincent2011connection
 
@@ -951,11 +1159,23 @@ Benyou Wang, Donghao Zhao, Christina Lioma, Qiuchi Li, Peng Zhang and Jakob Grue
 
 Authors, title and year checked against the publisher or arXiv on 2026-12-08. What this repository says about it is **recollected**, not yet read in the paper.
 
+#### wang2020alignment
+
+Tongzhou Wang and Phillip Isola (2020). *Understanding Contrastive Representation Learning through Alignment and Uniformity on the Hypersphere*. [arXiv:2005.10242](https://arxiv.org/abs/2005.10242).
+
+Authors, title and year checked against the publisher or arXiv on 2026-12-23. What this repository says about it is **recollected**, not yet read in the paper.
+
 #### wiener1949extrapolation
 
 Norbert Wiener (1949). *Extrapolation, Interpolation, and Smoothing of Stationary Time Series: With Engineering Applications*.
 
 Authors, title and year checked against the publisher or arXiv on 2026-12-22. What this repository says about it is **recollected**, not yet read in the paper.
+
+#### wolpert1996distinctions
+
+David H. Wolpert (1996). *The Lack of A Priori Distinctions Between Learning Algorithms*. Neural Computation. [doi:10.1162/neco.1996.8.7.1341](https://doi.org/10.1162/neco.1996.8.7.1341).
+
+Authors, title and year checked against the publisher or arXiv on 2026-12-23. What this repository says about it is **recollected**, not yet read in the paper.
 
 #### wortsman2022soups
 

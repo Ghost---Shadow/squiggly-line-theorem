@@ -192,6 +192,37 @@ The bound is not the best one: **measured**, the distance tends to the smaller o
 - With bumps of height 1 spaced 3 widths apart, the largest distance from label 1 over places 0 to 2 was at
   most 1.5 widths (0.0063 at width 0.005). Control: one bump alone stayed near 1.
 
+## A row of bumps with a random shift
+
+One bump is not an instance of the theorem for any function. A row of them is. Put a bump of one width at every
+multiple of `2π`, add them all up, shift the row by a uniformly random amount and squeeze it by `frequency`, so
+the centres are `2π / frequency` apart. **This meets the three conditions of the theorem** (**proved**, in
+[`RowOfBumpsInstance.lean`](../../the-squiggly-line-theorem/the-sine/RowOfBumpsInstance.lean)), with reach half
+the spacing and the labels between the value half way and the value at a centre.
+
+```lean
+theorem the_random_row_of_bumps_meets_the_conditions_of_the_theorem
+    {width frequency : ℝ}
+    (width_pos : 0 < width)
+    (frequency_pos : 0 < frequency) :
+    ∃ slope_limit : SlopeLimit,
+      let random_row := MAKE_RANDOM_ROW_OF_BUMPS width_pos frequency
+      let half_spacing := π / frequency
+      let labels :=
+        Set.uIcc (GET_ROW_OF_BUMPS width π) (GET_ROW_OF_BUMPS width 0)
+      MEETS_THE_CONDITIONS_OF_THE_THEOREM random_row half_spacing slope_limit labels := by
+```
+
+It is true because the row repeats, so every label is taken within half a spacing of any input; the slopes of
+the bumps add up to one finite limit; and a uniformly random shift gives every input the same distribution of
+outputs. The slope limit is shown to exist, without a formula for its size.
+
+![Log-log plot of the largest and the average nearest distance to a random row of bumps against the squeeze. Both lie under the dashed line of half the spacing at every squeeze and fall as the squeeze grows, slowly at first.](a-random-row-of-bumps-gets-closer.png)
+
+**Measured** (the section on the random row in [`the_lift.ipynb`](the_lift.ipynb), one seed, bumps a third of the
+spacing wide): the largest nearest distance was 0.12 to 0.82 of half the spacing at squeezes 1 to 64.
+Predictions in [`PREDICTIONS-the-lift-random-row.md`](PREDICTIONS-the-lift-random-row.md), held.
+
 ## The wave and the bump are one thing
 
 Use many frequencies at once, drawn from a bell curve with variance
@@ -241,20 +272,20 @@ does it show double descent, and what does each habit of training do to it. The 
 |---|---|---|
 | Squeezed | proved+proved-false | **Proved:** the slope is at most the size of the weights times the stretch of the lift (`lifted_model_slope_is_at_most_tilt_times_stretch`), the Fourier lift stretches by at most `frequency` (`fourier_lift_stretches_at_most_by_its_frequency`), and from its centre a bump of width `width` reaches each label at `width` times the unit reach, so the reach from the centre is divided by the squeeze `1 / width` (`a_bump_reaches_each_label_from_its_centre_within_width_times_the_unit_reach`). **Proved false:** that one bump reaches every label from every input within a fixed reach (`one_bump_does_not_cover_the_whole_line`). **Measured**: in 2000 random models the largest ratio of the slope to its bound was 1.000. See [Is one bump an instance?](#is-one-bump-an-instance-of-the-theorem-for-any-function). |
 | Vanishes | argued+proved-false | **Proved false** for one bump away from the data: the nearest distance to a data point with label 1 off the centre stays above the smaller of half its distance to the centre and 0.86, however narrow the bump (`the_distance_to_one_bump_does_not_vanish_as_the_bump_narrows`). **Argued** for bumps at the data: narrow bumps at the data reach every label. What is proved is a fit, not an average: once the bumps hardly overlap, they fit any labels exactly (`bumps_fit_when_narrower_than_the_gap`). **Measured**: with 10 inputs 0.5 apart, bumps of widths 0.02, 0.05 and 0.1 fit random labels to `1e-17`. The covering condition is proved false for one bump (`one_bump_does_not_cover_the_whole_line`), so the general theorem does not give this claim. |
-| Flat | open | The page says nothing about the loss at the start. With one frequency the Fourier lift is the sine of the chapter [The theorem for sines](../../the-squiggly-line-theorem/the-sine/README.md), where the claim is proved. For several frequencies and for bumps it is not asked here. |
+| Flat | proved, proved false | **Proved** for the Fourier lift with random weights (mean zero, no correlation, one variance for the sine and the cosine of a frequency): the same average squared miss at every input (`average_squared_miss_of_random_sine_and_cosine_pairs_is_the_same_at_every_input`, [`VariantRows.lean`](../../the-squiggly-line-theorem/any-function/VariantRows.lean)). **Proved false** for one bump: with a random weight the average miss differs where the bump differs in height (`average_squared_miss_differs_where_the_feature_differs_in_size`, [`VariantRows.lean`](../../the-squiggly-line-theorem/any-function/VariantRows.lean)). |
 | Warp | open | No warp of the input is stated for a lifted model. With one frequency the model is the sine, and the warp of the chapter [The theorem for sines](../../the-squiggly-line-theorem/the-sine/README.md) is the one that applies. The covering condition is proved false for one bump, so the general theorem gives no warp for it; what is proved for bumps is the exact fit (`bumps_fit_when_narrower_than_the_gap`). |
 | Learns faster | open | The weights are trained here only to check the kernel trick: 300 gradient steps on 8 data points and 40 weights, with a match to `2e-14`. No run compares the speed of training across frequencies or widths ([A model that learns](../../the-squiggly-line-theorem/a-model-that-learns/README.md) is the place). |
 | Double descent | open | No test error is computed here ([Double descent](../../connection-to-double-descent/double-descent/README.md) is the place). |
-| Robustness | argued | The price of nearness of the chapter [Slope](../../the-squiggly-line-theorem/slope/README.md) is paid in two ways: big weights, or a lift that stretches. Narrow bumps are steep, with slope up to `1 / width`. **Measured**: the steepest slope of one bump is `0.6065 / width`, and wide bumps fit the same labels only with total height 81.7 at width 0.5 and `4.7e5` at width 1.0, against 6.6 for the narrow ones. That a steeper model is less robust to a small change of the input is the argument of [the dimpled manifold](../../connection-to-generalisation-and-robustness/dimpled-manifold/README.md), not a theorem of this page. |
+| Robustness | proved | a model linear in features with slope limits moves by at most the sum of weight size times feature slope, per unit of input (`a_model_linear_in_features_with_slope_limits_moves_at_most_the_weighted_slopes`, [`VariantRows.lean`](../../the-squiggly-line-theorem/any-function/VariantRows.lean)). Narrow bumps have large slopes, up to `1 / width`. **Measured**: the steepest slope of one bump is `0.6065 / width`, and wide bumps fit the same labels only with total height 81.7 at width 0.5 and `4.7e5` at width 1.0, against 6.6 for the narrow ones. |
 | Spectral bias | open | Which frequencies of a lift are learned first is not studied here ([Spectral bias: strong directions first](../../fundamentals-strong-directions-first/spectral-bias/README.md) is the place). |
 | Benign overfitting | open | The bumps fit the labels exactly, and no test error is computed for that fit ([Benign overfitting: fitting the noise without paying for it](../../connection-to-generalisation-and-robustness/fitting-the-noise-without-paying/README.md) is the place). |
 | Depth separation | n/a | The model is one fixed lift and one layer of weights, so there is no depth to set against width. A lift that is learned by earlier layers is in "What is not shown". The question is asked of [folds](../../connection-to-the-wind-tunnel/folds/README.md#the-four-claims-on-this-page), a stack of ReLU layers. |
 | Skip and norm | n/a | There is no stack of layers to skip or to normalise. The question is asked of [folds](../../connection-to-the-wind-tunnel/folds/README.md#the-four-claims-on-this-page), a stack of ReLU layers. |
-| Weight decay | open | Not studied on this page ([Weight decay and early stopping](../../fundamentals-weight-decay-and-early-stopping/weight-decay-and-early-stopping/README.md) is the place). |
-| Flat minima | open | Not studied on this page ([Flat minima: flatter is farther](../../connection-to-regularisation-losses-and-games/flat-minima/README.md) is the place). |
-| Pruning | open | Not studied on this page ([Lottery tickets: what pruning costs](../../connection-to-generalisation-and-robustness/lottery-ticket/README.md) is the place). |
-| Forgetting | open | Not studied on this page ([Pruning and forgetting](../../connection-to-generalisation-and-robustness/pruning-and-forgetting/README.md) is the place). |
-| Edge of stability | open | Not studied on this page ([The edge of stability](../../connection-to-how-training-works/edge-of-stability/README.md) is the place). |
+| Weight decay | proved | The model is linear in its weights over fixed features, so with a decay on the weights less decay gives a longer fit and a loss at least as flat (`less_decay_gives_a_longer_fit_in_a_flatter_loss`, [the habits of a linear model](../../why-networks-obey-it/the-kernel/README.md#the-habits-of-training-for-any-model-linear-in-its-weights)). No run with weight decay is measured here. |
+| Flat minima | proved | The model is linear in its weights, and the curvature of its loss along a move is `‖predict move‖² + decay × ‖move‖²`. Less decay is flatter and farther (`less_decay_gives_a_longer_fit_in_a_flatter_loss`, [the habits of a linear model](../../why-networks-obey-it/the-kernel/README.md#the-habits-of-training-for-any-model-linear-in-its-weights)). A rescaling of the weights changes the curvature and no output, so the units of the weights have to be fixed first (`flatter_is_farther`). |
+| Pruning | proved | At a fit, deleting one weight raises the training loss by its square times what one unit of it costs (`deleting_one_weight_of_a_fit_costs_its_square_times_the_cost_of_its_unit`, [the habits of a linear model](../../why-networks-obey-it/the-kernel/README.md#the-habits-of-training-for-any-model-linear-in-its-weights)). The cost on new inputs is not part of the statement. |
+| Forgetting | proved | At a fit, any move of the weights costs exactly the squared change of the outputs on the data plus the decay times the squared move (`the_loss_after_a_move_from_a_fit_is_the_fit_loss_plus_the_move_cost`, [the habits of a linear model](../../why-networks-obey-it/the-kernel/README.md#the-habits-of-training-for-any-model-linear-in-its-weights)). |
+| Edge of stability | proved | With weight decay above zero, gradient descent converges to the fit from every start exactly when the learning rate times the sharpness is under 2 along every eigendirection (`gradient_descent_reaches_the_fit_from_every_start_exactly_when_rate_times_sharpness_is_under_two`, [the habits of a linear model](../../why-networks-obey-it/the-kernel/README.md#the-habits-of-training-for-any-model-linear-in-its-weights)). The case without decay is not part of the statement. |
 | Same kernel | proved | After gradient descent the prediction is the starting prediction plus a sum over the data of a number times the kernel (`kernel_trick`), so the features never have to be written down. The Fourier kernel is `cos(frequency × gap)` (`fourier_kernel_is_cosine_of_the_gap`). Averaged over frequencies drawn from a bell curve it is the bump kernel (`random_fourier_kernel_is_the_bump_kernel`), so a wide layer of random waves and a radial basis network have the same kernel on average, and by the chapter [The kernel](../../why-networks-obey-it/the-kernel/README.md) they are then the same learner. **Measured**: the root mean squared error of the average fell from 0.139 with 10 frequencies to 0.0014 with 100 000. |
 
 ## Run it yourself
@@ -312,8 +343,8 @@ lift, and training changes them. Everything here holds for the lift as
 it stands at one moment.
 
 The average distance and the warp for bump networks. One bump does not meet the covering condition, and its
-distance to a data point off its centre is proved not to vanish. No theorem here says that a row of bumps meets
-the condition; the row in the figure above is **measured** only.
+distance to a data point off its centre is proved not to vanish. A row of bumps with a random shift does meet the
+conditions (**proved** above); the average distance and the warp for it are not stated separately here.
 
 ## Check yourself
 
@@ -338,6 +369,9 @@ No new results on this page: the facts about feature maps are known, and it adds
 - **New proof in Lean.** The kernel trick for a model linear in its weights and the Gaussian kernel as
   the average of random Fourier features; the proofs checked by Lean (`kernel_trick`,
   `random_fourier_kernel_is_the_bump_kernel`) were written for this book. **proved**.
+- **New proof in Lean.** A row of bumps with a random shift meets the three conditions of the theorem for any
+  function; the proof checked by Lean
+  (`the_random_row_of_bumps_meets_the_conditions_of_the_theorem`) was written for this book. **proved**.
 - **Known.** Feature maps and the kernel trick, random Fourier features (Rahimi and Recht 2007),
   radial basis function networks and sinusoidal and rotary position signals.
 

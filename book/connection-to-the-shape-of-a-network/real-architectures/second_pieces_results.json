@@ -1,0 +1,43 @@
+{
+ "torch": "2.14.0+cpu",
+ "seeds": [
+  0
+ ],
+ "C12": {
+  "held": true,
+  "pairs": 5.68e-14,
+  "control_three": 1.0
+ },
+ "H17": {
+  "held": true,
+  "training_mode": [
+   0.192,
+   0.209,
+   0.219,
+   0.232
+  ],
+  "evaluation_mode": 0.0
+ },
+ "C13": {
+  "held": true,
+  "later_tokens_changed": 0.0,
+  "cache_minus_full": 1.33e-15,
+  "control_no_mask": 0.553
+ },
+ "C14": {
+  "held": true,
+  "largest_memory_over_t": 0.992,
+  "memory_with_gates_open_after_200": 200.0
+ },
+ "H18": {
+  "held": true,
+  "derivative_of_c20_by_c0": 0.000687,
+  "product_of_forget_gates": 2.94e-06
+ },
+ "H19": {
+  "held": false,
+  "share_with_blocks": 0.194,
+  "share_blocks_left_out": 1.0,
+  "share_theorem_setting": 1.0
+ }
+}

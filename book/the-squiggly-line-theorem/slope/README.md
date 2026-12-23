@@ -360,6 +360,33 @@ in 96.4% of cases, a quarter of the reach in 48.7%.
 **Key takeaway.** A slope limit is a guarantee of safety: no change shorter
 than `gap / slope_limit` can move the answer by `gap`.
 
+### When the label is only known to be attained
+
+Covering every label is more than the lower bound needs. It is enough that the
+model gives this one label somewhere.
+
+```lean
+theorem the_smallest_move_to_an_attained_label_is_at_least_the_gap_over_the_slope
+    {slope_limit : SlopeLimit}
+    (slope_is_bounded : LipschitzWith slope_limit model)
+    (input : Inputs)
+    {label : ℝ}
+    {attaining_input : Inputs}
+    (the_label_is_attained : model attaining_input = label) :
+    let smallest_move := GET_SMALLEST_MOVE_TO_LABEL model input label
+    let output_gap    := |label - model input|
+    let lower_bound   := output_gap / slope_limit
+    lower_bound ≤ smallest_move ∧ smallest_move ≤ dist input attaining_input := by
+```
+
+*Read aloud:* if some input gives the label, the smallest change that reaches it
+is at least the change of answer over the slope limit, and at most the distance
+to that input (**proved**).
+
+**Why it is true.** Every input with the label is at least that far away, by the
+slope limit, and there is at least one of them. With none, the smallest move
+counts as 0 by the convention above, and the lower bound would be false.
+
 ## 8. Too little slope costs accuracy
 
 Why not keep the slope limit small, then? Because some data need slope.
@@ -402,7 +429,41 @@ allows.
 
 The Lean file calls the curve `true_curve`, because it uses the theorem
 about noisy labels. The condition on it is only the slope limit, so it
-holds for a model too. It is for one input number, not many.
+holds for a model too. It is for one input number. The next two theorems are for inputs
+from any metric space, and give the floor its exact value.
+
+```lean
+theorem the_larger_error_on_two_labels_is_at_least_half_of_what_the_slope_cannot_span
+    {model : Points → ℝ}
+    {slope_limit : SlopeLimit}
+    (slope_is_bounded : LipschitzWith slope_limit model)
+    (input other_input : Points)
+    (label other_label : ℝ) :
+    let span := slope_limit * dist input other_input
+    let floor := (|label - other_label| - span) / 2
+    floor ≤ max |label - model input| |other_label - model other_input| := by
+```
+
+```lean
+theorem some_model_with_the_slope_limit_reaches_the_floor_on_two_labels
+    (slope_limit : SlopeLimit)
+    (input other_input : Points)
+    (label other_label : ℝ) :
+    let span := slope_limit * dist input other_input
+    let floor := max ((|label - other_label| - span) / 2) 0
+    ∃ model : Points → ℝ, LipschitzWith slope_limit model
+      ∧ |label - model input| ≤ floor ∧ |other_label - model other_input| ≤ floor := by
+```
+
+*Read aloud:* one of the two errors is at least half of what the slope limit
+cannot span, and some model with that limit has both errors at most that, or
+zero when the labels are within reach (**proved**).
+
+**Why it is true.** Three hops again for the floor. For the model that reaches
+it, move each label towards the other by the floor. The two values are then close
+enough. Rise from the first value with the distance from the first input, and
+stop at the second value: that function keeps the slope limit on the whole
+space.
 
 ![The larger of the two vertical errors against the slope limit of a trained network. Orange dots at limits 1, 2, 4 and 8 sit on the green floor, one minus limit times 0.1, halved. At limit 0 the dot is at 1, above the floor. At limits 16 and 32 the error is 0, as it is for the network with no limit, the grey dashed line.](two-labels-error.png)
 
@@ -522,7 +583,7 @@ place allows.
 ## How this meets the squiggly line
 
 <!-- reuse:begin vertical_error_is_at_most_stretch_times_nearest_distance -->
-This is the most reused theorem in the repository. Sixteen other files call it, in 18 places, and the next most used theorem is called in 15.
+This is the most reused theorem in the repository. Seventeen other files call it, in 20 places, and the next most used theorem is called in 18.
 <!-- reuse:end -->
 
 Every time a later chapter says "that takes slope", this sandwich is the
@@ -538,7 +599,7 @@ steep. Sections 6 and 7 say what the steepness costs.
   limit is a ceiling over all inputs. The exact statement is only for
   squeezing one model.
 - "Robustness costs accuracy" is **proved** only in the form of Section 8:
-  error on two given points. Nothing here is about error on new data. In
+  error on two given points, on any metric space, with the floor reached. Nothing here is about error on new data. In
   Section 9 the flatter networks did better on new data (**measured**, one
   seed). The wider claim is **recollected** and **open** here.
 - Adversarial examples of real image classifiers: nothing here is about
@@ -617,6 +678,9 @@ predictions failed and one trade is measured on small networks.
   `√(1 + L²)` times the distance to its graph; the proof checked by Lean
   (`vertical_error_is_at_most_stretch_times_nearest_distance`) was written for this book.
   **proved**.
+- **Known.** The extension of a Lipschitz function from two points to the whole space
+  (McShane's extension), used to reach the floor on two labels
+  (`some_model_with_the_slope_limit_reaches_the_floor_on_two_labels`).
 - **Known.** A Lipschitz bound limits how much a small change of the input can change the
   output, which is the standard way to speak about adversarial examples (Szegedy and others,
   2014; Goodfellow and others, 2015).

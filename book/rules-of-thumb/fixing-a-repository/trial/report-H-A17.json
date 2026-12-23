@@ -1,0 +1,51 @@
+[
+  {
+    "hyperparameter": "learning_rate",
+    "old": 1.0,
+    "new": "not decided by the rules",
+    "rule": "O1",
+    "label": "no rule is about this optimiser",
+    "formula": "O1 and O2 are for gradient descent; an adaptive step is not the learning rate times the gradient, and the checklist has a rule for Adam only (O6)",
+    "measured": []
+  },
+  {
+    "hyperparameter": "optimizer",
+    "old": "adadelta",
+    "new": "not decided by the rules",
+    "rule": "O5",
+    "label": "no rule is about this optimiser",
+    "formula": "O5 speaks only of adam with a weight decay",
+    "measured": []
+  },
+  {
+    "hyperparameter": "initialisation",
+    "old": null,
+    "new": "not decided by the rules",
+    "rule": "A1",
+    "label": "the gain product is proved; that He initialisation is that choice is recollected",
+    "formula": "needs the product of the layer gains",
+    "measured": [],
+    "needs": "layer_gains (probe.get_layer_gains)"
+  },
+  {
+    "hyperparameter": "conv_kernel_sizes",
+    "old": [
+      3,
+      3
+    ],
+    "new": "12 more layer(s) like the last one, or a dilation",
+    "rule": "A17",
+    "label": "proved for stride one and odd kernels: nothing outside the sum of the radii can change an output; with strides the arithmetic is recollected",
+    "formula": "window = 1 + sum of (kernel - 1) * dilation * jump = 5 input positions < 28, the size of what one output must see: an output cannot depend on what is outside its window; a layer like the last one adds 2",
+    "measured": []
+  },
+  {
+    "hyperparameter": "normalisation",
+    "old": "none",
+    "new": "not decided by the rules",
+    "rule": "A3, A4",
+    "label": "",
+    "formula": "no rule of the checklist gives a value",
+    "measured": []
+  }
+]

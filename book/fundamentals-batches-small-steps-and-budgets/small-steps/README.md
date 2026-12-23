@@ -1,6 +1,6 @@
 # Many small steps
 
-**Proofs:** [`ThreePolarizers.lean`](ThreePolarizers.lean), [`SmallSteps.lean`](../batches-steps-and-budgets/SmallSteps.lean), [`LeastAction.lean`](../../fundamentals-the-shortest-trip/the-shortest-trip/LeastAction.lean).
+**Proofs:** [`ThreePolarizers.lean`](ThreePolarizers.lean), [`SmallSteps.lean`](../batches-steps-and-budgets/SmallSteps.lean), [`LeastAction.lean`](../../fundamentals-the-shortest-trip/the-shortest-trip/LeastAction.lean), [`StepLimits.lean`](StepLimits.lean).
 **Experiments:** [`small_steps.ipynb`](small_steps.ipynb), with the predictions written before the first run in [`PREDICTIONS-small-steps.md`](PREDICTIONS-small-steps.md).
 **In the repository:** the fuller chapter [Batches, small steps and budgets](../batches-steps-and-budgets/README.md) quotes some of the same theorems beside batch size and the compute budget.
 
@@ -202,6 +202,21 @@ loses everything. At 4096 plates, `4096 × (share lost)` is 1.2335
 plates lose about `1.23 / step_count` of what one plate loses, not
 `1 / step_count`. The exact `1 / step_count` belongs to the summed cost.
 
+The limit is a theorem, for any turn (**proved**):
+
+```lean
+theorem the_loss_of_many_small_square_law_turns_tends_to_half_the_distance_squared
+    (distance : ℝ) :
+    let kept := fun step_count : ℕ => cos (distance / step_count) ^ step_count
+    let scaled_loss := fun step_count : ℕ => step_count * (1 - kept step_count)
+    Tendsto scaled_loss atTop (𝓝 (distance ^ 2 / 2)) := by
+```
+
+It is squeezed from both sides. From above, Bernoulli gives the bound of Section 3. From below,
+`1 − kept` is at least `step_count × (1 − cos) × kept`, the cosine is at most
+`1 − turn²/2 + (5/96) turn⁴`, and the share kept tends to 1. For a quarter turn
+`distance²/2 = π²/8`.
+
 ## 6. A cost in proportion to the step
 
 **In plain words.** If a step costs `cost_rate × step_size`, then
@@ -300,8 +315,25 @@ loses.
 If that one plate's share is not negative, the inequality survives being
 raised to a power.
 
-This is about doubling. It does not say that `plate_count + 1` plates beat
-`plate_count` plates.
+**Any number of plates.** When the whole turn is within a right angle, more equal plates never
+keep less, one more plate included (**proved**):
+
+```lean
+theorem more_plates_never_hurt_for_any_number_of_plates_within_a_right_angle
+    {total_turn : ℝ}
+    (turn_within_a_right_angle : |total_turn| ≤ PI / 2)
+    {plate_count more_plates : ℕ}
+    (plate_count_pos : 0 < plate_count)
+    (there_are_more : plate_count ≤ more_plates) :
+    let kept_by_fewer := cos (total_turn / plate_count) ^ plate_count
+    let kept_by_more  := cos (total_turn / more_plates) ^ more_plates
+    kept_by_fewer ≤ kept_by_more := by
+```
+
+Add to the `plate_count` plates one plate that does not turn. That is `plate_count + 1` plates
+with the same total turn, so they keep at most what `plate_count + 1` equal turns keep
+(Section 10). Above a right angle in all, the first theorem of this section still covers
+doubling.
 
 ![Share of light lost against the number of plates for turns of 0.3, 0.8 and 1.4 radians, solid, and for twice as many plates of half the turn, dashed. Every dashed curve is below its solid one.](more-plates-never-hurt.png)
 
@@ -528,6 +560,25 @@ flat-bottomed well, gave a loss slope of 1.323.
 
 ![Two log-log panels against the speed of a well's centre. The lag grows in proportion to the speed and the loss with its square for a well with a curved bottom; both grow more slowly for a flat-bottomed well.](moving-well.png)
 
+For a well with a curved bottom that is exactly a parabola the lag is a theorem (**proved**).
+A particle that follows `dx/dt = −stiffness × (x − speed × time)`, from any start, ends up
+`speed / stiffness` behind, so the loss `stiffness × lag² / 2` goes as the square of the speed:
+
+```lean
+theorem the_lag_behind_a_moving_quadratic_well_tends_to_speed_over_stiffness
+    {stiffness speed : ℝ}
+    (the_stiffness_is_positive : 0 < stiffness)
+    (position : ℝ → ℝ)
+    (it_follows_the_slope :
+      ∀ time, HasDerivAt position (-(stiffness * (position time - speed * time))) time) :
+    let lag := fun time => speed * time - position time
+    Tendsto lag atTop (𝓝 (speed / stiffness)) := by
+```
+
+It is true because `(lag − speed / stiffness) × exp(stiffness × time)` has derivative zero, so
+the lag is `speed / stiffness` plus a part that dies. The measured well above adds a cubic term,
+which changes the lag only at higher order in the speed (**argued**).
+
 **A nearby task** (H3, **held**, one seed). A small tanh network fitted to
 `sin(3x + 0.7)` was scored on the same curve shifted, before any retraining.
 The change of loss grew with slope 1.999 in the shift. The network with one
@@ -583,6 +634,9 @@ is about a network).
   **Open.** Section 11 has small stand-ins only.
 - **Warm-up and "easy examples first".** No theorem on this page covers
   either. The warm-up measurement failed its prediction.
+- **A moving well that is not a parabola.** The lag theorem is for the parabola. For other
+  bottoms only the measurement stands; in the way: no closed form for the solution, so a proof
+  would need a comparison argument for the equation that is not written here.
 - **A training loss.** The proved costs are numbers charged per step, and the
   light lost in plates. Nothing is proved about gradient steps.
 - **What a step really costs to run.** Section 12 assumes the same fixed price
@@ -591,8 +645,10 @@ is about a network).
   equal steps need not be cheapest (the control of Section 11).
 - **That slow powers never help.** Section 13 gives a ceiling. It does not show
   that the true loss stays up when the power is 1 or below.
-- **Every count.** More plates are proved no worse only when the count is
-  doubled.
+- **Every count above a right angle.** More plates are proved no worse for every count only when
+  the whole turn is within a right angle. In the way for larger turns: the plate that does not
+  turn is then not enough, because a single plate may turn past a right angle and its cosine is
+  negative.
 
 ## Run it yourself
 
@@ -624,9 +680,8 @@ which says nothing: too few steps. With 100 steps it is `1 − 0.12 = 0.88`.
 
 - Square-law steps: the summed cost is one over the number of steps
   (**proved**).
-- Plates: the share lost is at most `angle² / (2 × plate_count)`
-  (**proved**); a quarter turn loses about `1.23 / plate_count`
-  (**measured**).
+- Plates: the share lost is at most `angle² / (2 × plate_count)`, and `plate_count` times the
+  share lost tends to `angle² / 2` (**proved**), 1.23 for a quarter turn.
 - Cost in proportion to size: cutting up gains nothing (**proved**).
 - Equal steps are best (**proved** for summed square costs, and for plates).
 - With a price per step, the best count makes price and cost equal
@@ -649,6 +704,8 @@ one failed prediction and Lean proofs.
   for this book. **proved**.
 - **Known.** Light turned through many polarisers (Malus's law) and the quantum Zeno effect
   (Misra and Sudarshan 1977).
+- **Known.** The limit of the loss of many small turns, and the lag of a particle behind a
+  moving parabola, are first-year calculus; the Lean proofs are new here. **proved**.
 - **Known.** Bernoulli's inequality and the convexity of a square cost, and the second-order
   error of one Euler step.
 

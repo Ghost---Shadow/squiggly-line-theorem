@@ -148,7 +148,7 @@ no more.
 
 The product explains several habits. Weight decay shrinks every factor of
 the product. Spectral normalisation holds every factor at one, which is
-Miyato et al. 2018 (**recollected**); the chapter [Signals through depth](../../fundamentals-signals-through-depth/signals-through-depth/README.md) says more about it. The
+Miyato et al. 2018 [@miyato2018spectral] (**recollected**); the chapter [Signals through depth](../../fundamentals-signals-through-depth/signals-through-depth/README.md) says more about it. The
 best-known test-error bounds for deep networks are written in this
 product (**recollected**: Bartlett, Foster and Telgarsky 2017 [@bartlett2017spectrally]). The proof
 here is the product itself, not those bounds.
@@ -238,7 +238,7 @@ in full on the page [How steep a network can be, and what that slope costs](../n
 
 - **Known.** The Lipschitz constant of a composition is at most the product of the Lipschitz
   constants of its layers, so a ReLU network is bounded by the product of its spectral norms
-  (Szegedy and others 2013; Bartlett, Foster and Telgarsky 2017).
+  (Szegedy and others 2013 [@szegedy2014intriguing]; Bartlett, Foster and Telgarsky 2017).
 - **Known.** The margin certificate (a classifier cannot be flipped by a move shorter than its
   score over its Lipschitz constant) and the worst sign nudge of a linear model (Goodfellow,
   Shlens and Szegedy 2015).
@@ -247,5 +247,7 @@ in full on the page [How steep a network can be, and what that slope costs](../n
 
 - [@bartlett2017spectrally]
 - [@goodfellow2015explaining]
+- [@miyato2018spectral]
+- [@szegedy2014intriguing]
 
 Previous: [The lift](../the-lift/README.md) · Next: [The distance field](../the-distance-field/README.md)

@@ -16,14 +16,91 @@ amplitudes `a_k` and phases `p_k` are trained by gradient descent. The dial is t
 [a model that learns](../../the-squiggly-line-theorem/a-model-that-learns/README.md), whose frequencies are the whole numbers 1 to `n`.
 
 Waves at frequencies that grow by a fixed ratio are the position signal of the transformer (Vaswani et al. 2017)
-and the input features of neural radiance fields (Mildenhall et al. 2020; Tancik et al. 2020, "Fourier features
-let networks learn high frequency functions in low dimensional domains"). All three are **recollected**.
+[@vaswani2017attention] and the input features of neural radiance fields, where the ratio is 2
+[@mildenhall2020nerf]. Tancik et al. 2020, "Fourier features let networks learn high frequency functions in low
+dimensional domains" [@tancik2020fourier], compare such features with frequencies drawn at random.
 
 ## Why it is in the table
 
 The sums of waves of [the wave series](../../connection-to-surfaces-and-waves/the-wave-series/README.md) have nothing to train. So every question about training
 (does it learn faster, double descent, spectral bias and the habits of training) cannot be asked there. Here
 it can. This row takes those cells of the wave series.
+
+## Weight decay, pruning and forgetting
+
+The model is not linear in its phases, but it draws the same curves as a model that is:
+`a × sin(f × x + p)` is `c × sin(f × x) + d × cos(f × x)` with `c = a × cos p`, `d = a × sin p` and
+`c² + d² = a²`. So the squared error with a decay on the amplitudes is the loss of a linear model in `c` and
+`d`, and its best amplitudes and phases are a fit of that model
+(`the_best_amplitudes_and_phases_are_a_fit_of_the_linear_model`). Three habits follow, **proved** in
+[`PhasedWaves.lean`](PhasedWaves.lean). They are statements about the best amplitudes and phases. The path
+of gradient descent on amplitudes and phases is another path than on `c` and `d`, and nothing is proved
+about it here.
+
+Moving the best waves anywhere else, as later training does, costs the squared change of the curve on the
+data plus the decay times the squared change of `c` and `d`.
+
+```lean
+theorem moving_the_best_waves_costs_the_move_cost_of_their_change
+    (frequencies : WaveIndex → ℝ)
+    (inputs labels : DataIndex → ℝ)
+    (decay : ℝ)
+    (amplitudes phases : WaveIndex → ℝ)
+    (is_best : ∀ other_amplitudes other_phases,
+      GET_PHASED_LOSS frequencies inputs labels decay amplitudes phases
+        ≤ GET_PHASED_LOSS frequencies inputs labels decay
+            other_amplitudes other_phases)
+    (new_amplitudes new_phases : WaveIndex → ℝ) :
+    let change := GET_WAVE_WEIGHTS new_amplitudes new_phases
+      - GET_WAVE_WEIGHTS amplitudes phases
+    GET_PHASED_LOSS frequencies inputs labels decay new_amplitudes new_phases
+      = GET_PHASED_LOSS frequencies inputs labels decay amplitudes phases
+        + GET_MOVE_COST (GET_WAVE_PREDICT frequencies inputs) decay change := by
+```
+
+Setting one amplitude to zero costs its square times what a wave of amplitude one at that phase costs.
+
+```lean
+theorem pruning_one_of_the_best_waves_costs_its_amplitude_squared_times_the_cost_of_the_unit_wave
+    (frequencies : WaveIndex → ℝ)
+    (inputs labels : DataIndex → ℝ)
+    (decay : ℝ)
+    (amplitudes phases : WaveIndex → ℝ)
+    (is_best : ∀ other_amplitudes other_phases,
+      GET_PHASED_LOSS frequencies inputs labels decay amplitudes phases
+        ≤ GET_PHASED_LOSS frequencies inputs labels decay
+            other_amplitudes other_phases)
+    (pruned_wave : WaveIndex) :
+    let pruned_amplitudes := Function.update amplitudes pruned_wave 0
+    let cost_of_the_unit_wave :=
+      (∑ point, Real.sin (frequencies pruned_wave * inputs point
+          + phases pruned_wave) ^ 2) + decay
+    GET_PHASED_LOSS frequencies inputs labels decay pruned_amplitudes phases
+      = GET_PHASED_LOSS frequencies inputs labels decay amplitudes phases
+        + amplitudes pruned_wave ^ 2 * cost_of_the_unit_wave := by
+```
+
+Less decay gives amplitudes that are at least as large.
+
+```lean
+theorem less_decay_on_the_amplitudes_gives_amplitudes_at_least_as_large
+    (frequencies : WaveIndex → ℝ)
+    (inputs labels : DataIndex → ℝ)
+    (small_decay large_decay : ℝ)
+    (less_decay : small_decay < large_decay)
+    (small_amplitudes small_phases large_amplitudes large_phases : WaveIndex → ℝ)
+    (small_is_best : ∀ amplitudes phases,
+      GET_PHASED_LOSS frequencies inputs labels small_decay
+          small_amplitudes small_phases
+        ≤ GET_PHASED_LOSS frequencies inputs labels small_decay
+            amplitudes phases)
+    (large_is_best : ∀ amplitudes phases,
+      GET_PHASED_LOSS frequencies inputs labels large_decay
+          large_amplitudes large_phases
+        ≤ GET_PHASED_LOSS frequencies inputs labels large_decay
+            amplitudes phases) :
+    ∑ wave, large_amplitudes wave ^ 2 ≤ ∑ wave, small_amplitudes wave ^ 2 := by
+```
 
 ## The four claims on this page
 
@@ -37,7 +114,7 @@ failed). **n/a** means the question cannot be asked of this model; the cell then
 
 | Claim | Status | Why |
 |---|---|---|
-| Squeezed | open | The lower bound of the wave series holds for any amplitudes and phases, so it holds after training (`geometric_series_pays_the_slope_tax`); it is not stated for this model. No reach is known. |
+| Squeezed | proved | With a whole-number ratio `r` the series repeats after `2 × PI` at any trained amplitudes and phases, so for a label it takes, the nearest distance is at least the vertical error over `√(1 + (squeeze × slope limit)²)` and at most the period over the squeeze (`a_curve_with_a_reach_and_a_slope_limit_is_squeezed_between_two_bounds` and `a_network_on_sines_at_whole_multiples_of_a_frequency_repeats`, [`SqueezedColumn.lean`](../../the-squiggly-line-theorem/any-function/SqueezedColumn.lean)). The squeeze multiplies the input. With a ratio that is not a whole number no reach is known. |
 | Vanishes | open | Not studied yet. |
 | Flat | open | Not studied yet. |
 | Warp | open | Not studied yet. |
@@ -48,10 +125,10 @@ failed). **n/a** means the question cannot be asked of this model; the cell then
 | Benign overfitting | open | Not studied yet. |
 | Depth separation | n/a | The model has one layer. The question is asked of [a stack of sine layers](../../connection-to-surfaces-and-waves/a-stack-of-sine-layers/README.md#the-four-claims-on-this-page), where it is open. |
 | Skip and norm | n/a | The model has one layer. The question is asked of [a stack of sine layers](../../connection-to-surfaces-and-waves/a-stack-of-sine-layers/README.md#the-four-claims-on-this-page), where it is open. |
-| Weight decay | open | Not studied yet. |
+| Weight decay | proved | The best amplitudes under less decay are at least as large, counted as the sum of squares (`less_decay_on_the_amplitudes_gives_amplitudes_at_least_as_large`, [above](#weight-decay-pruning-and-forgetting)). No run with decay. |
 | Flat minima | open | Not studied yet. |
-| Pruning | open | Not studied yet. |
-| Forgetting | open | Not studied yet. |
+| Pruning | proved | Setting one amplitude of the best model to zero raises the summed squared error with decay by its square times the cost of a unit wave at that phase (`pruning_one_of_the_best_waves_costs_its_amplitude_squared_times_the_cost_of_the_unit_wave`, [above](#weight-decay-pruning-and-forgetting)). |
+| Forgetting | proved | Moving the best amplitudes and phases costs exactly the squared change of the curve on the data plus the decay times the squared change of the sine and cosine weights (`moving_the_best_waves_costs_the_move_cost_of_their_change`, [above](#weight-decay-pruning-and-forgetting)). |
 | Edge of stability | open | Not studied yet. |
 | Same kernel | open | Not studied yet. |
 
@@ -66,6 +143,18 @@ written before the run, then this page, with a diagram and a graph.
 
 ## Our contributions
 
-Nothing new: this page is a placeholder that names a known model and the questions left open about it.
+No new result: this page names a known model and proves three facts about its best fit.
 
+- **New proof in Lean.** Forgetting, pruning and weight decay at the best amplitudes and phases, through
+  the linear model in sines and cosines. The proofs checked by Lean
+  (`moving_the_best_waves_costs_the_move_cost_of_their_change`,
+  `pruning_one_of_the_best_waves_costs_its_amplitude_squared_times_the_cost_of_the_unit_wave`) were written
+  for this book. **proved**.
+- **Known.** A sine with a phase is a sum of a sine and a cosine, and ridge regression on those.
 - **Known.** Sums of waves at frequencies in a fixed ratio, as in the position signal of the transformer (Vaswani and others, 2017) and Fourier features (Tancik and others, 2020).
+
+## Bibliography
+
+- [@vaswani2017attention]
+- [@mildenhall2020nerf]
+- [@tancik2020fourier]

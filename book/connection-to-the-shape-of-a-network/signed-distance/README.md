@@ -151,7 +151,7 @@ theorem safe_step_from_the_height_alone
 
 *Why it is true.* By Theorem 1 the height over the stretch is at most the field, and by
 Theorem 4 a step shorter than the field cannot reach the line. Dividing by a bound on the slope
-is the usual fix in sphere tracing (**recollected**: Hart 1996).
+is the usual fix in sphere tracing (**recollected**: Hart 1996 [@hart1996sphere]).
 
 ![Share of points from which one step can cross sin(kx), against k. A step as long as the height can cross from 96 to 98 per cent of the points; the height divided by the stretch from none.](one-step-crossing.png)
 
@@ -610,13 +610,135 @@ On 200 000 random points the share with field below 0.1 was 0.061, 0.082, 0.137,
 0.437 at `k` = 1, 2, 4, 8, 16. The share with height below 0.1 stayed at 0.050 to 0.051: a
 loss on the height does not see the squiggle.
 
+## The sign, the gradient and the whole trace
+
+The theorems of this section are in [`SignedField.lean`](SignedField.lean). All are **proved**.
+
+**The signed distance has slope limit one**, for a continuous model. The signed field is the distance with the
+sign of the height `y - model(x)`.
+
+```lean
+theorem the_signed_field_slope_is_at_most_one
+    {model : Model Inputs}
+    (model_is_continuous : Continuous model) :
+    let signed_field := GET_SIGNED_FIELD model
+    LipschitzWith 1 signed_field := by
+```
+
+It is true because two points on the same side differ as their distances do, and between two points on
+opposite sides the segment crosses the line, where both distances can be measured from the crossing. Toward a
+nearest point the rate is exactly one:
+
+```lean
+theorem the_signed_field_slope_is_exactly_one_toward_a_nearest_point
+    (model : Model Inputs)
+    (point nearest : Ambient Inputs)
+    (nearest_is_on_the_line : nearest ∈ GET_GRAPH model)
+    (nearest_is_nearest : GET_DISTANCE_FIELD model point = dist point nearest)
+    (point_is_off_the_line :
+      (WithLp.ofLp point).2 - model (WithLp.ofLp point).1 ≠ 0) :
+    let change := |GET_SIGNED_FIELD model point - GET_SIGNED_FIELD model nearest|
+    change = dist point nearest := by
+```
+
+**Where the distance to a closed set has a gradient off the set, the gradient has length one.** On the set the
+gradient, where it exists, is zero, so "length one everywhere it exists" would be false.
+
+```lean
+theorem the_gradient_of_a_distance_field_has_length_one_off_the_set
+    [ProperSpace Space]
+    {surface : Set Space}
+    (surface_is_closed : IsClosed surface)
+    (surface_is_not_empty : surface.Nonempty)
+    {point : Space}
+    (point_is_off_the_surface : point ∉ surface)
+    (field_is_differentiable :
+      DifferentiableAt ℝ (fun x => Metric.infDist x surface) point) :
+    let steepness := ‖∇ (fun x => Metric.infDist x surface) point‖
+    steepness = 1 := by
+```
+
+```lean
+theorem the_gradient_of_a_distance_field_is_zero_on_the_set
+    {surface : Set Space}
+    {point : Space}
+    (point_is_on_the_surface : point ∈ surface) :
+    let derivative := fderiv ℝ (fun x => Metric.infDist x surface) point
+    derivative = 0 := by
+```
+
+It is true because the field changes by at most the distance moved, and toward a nearest point by exactly that
+much; on the set the field is at its smallest.
+
+**A full step against the gradient lands on the nearest point.**
+
+```lean
+theorem a_full_step_against_the_gradient_lands_on_the_nearest_point
+    {surface : Set Space}
+    {point nearest : Space}
+    (nearest_is_on_the_surface : nearest ∈ surface)
+    (nearest_is_nearest : Metric.infDist point surface = dist point nearest)
+    (point_is_not_the_nearest : point ≠ nearest)
+    (field_is_differentiable :
+      DifferentiableAt ℝ (fun x => Metric.infDist x surface) point) :
+    let gradient_at_point := ∇ (fun x => Metric.infDist x surface) point
+    let landing_point := point - Metric.infDist point surface • gradient_at_point
+    landing_point = nearest := by
+```
+
+It is true because a unit gradient that loses distance at rate one along a direction must point exactly against it.
+
+**A traced ray never passes a hit, and if it converges it ends on the first one.**
+
+```lean
+theorem a_sphere_traced_ray_never_passes_a_hit
+    {surface : Set Points}
+    {ray : ℝ → Points}
+    (ray_has_unit_speed : LipschitzWith 1 ray)
+    {travelled : ℕ → ℝ}
+    (starts_at_zero : travelled 0 = 0)
+    (steps_by_the_field : ∀ n,
+      travelled (n + 1) = travelled n + Metric.infDist (ray (travelled n)) surface)
+    {hit : ℝ}
+    (hit_is_ahead : 0 ≤ hit)
+    (ray_hits : ray hit ∈ surface) :
+    ∀ n, travelled n ≤ hit := by
+```
+
+```lean
+theorem a_sphere_traced_ray_ends_on_the_first_hit
+    {surface : Set Points}
+    (surface_is_closed : IsClosed surface)
+    {ray : ℝ → Points}
+    (ray_has_unit_speed : LipschitzWith 1 ray)
+    {travelled : ℕ → ℝ}
+    (starts_at_zero : travelled 0 = 0)
+    (steps_by_the_field : ∀ n,
+      travelled (n + 1) = travelled n + Metric.infDist (ray (travelled n)) surface)
+    {some_hit : ℝ}
+    (hit_is_ahead : 0 ≤ some_hit)
+    (ray_hits : ray some_hit ∈ surface) :
+    ∃ first_hit,
+      Filter.Tendsto travelled Filter.atTop (nhds first_hit)
+        ∧ ray first_hit ∈ surface
+        ∧ ∀ hit, 0 ≤ hit → ray hit ∈ surface → first_hit ≤ hit := by
+```
+
+It is true because each step is at most the distance to the line, so it cannot jump over a point of the line,
+and a limit short of the line would still leave a step of positive size.
+
+![Log plot of the distance along the ray still to go to the first hit, against the step number, for four rays. Each curve falls, then levels off between a millionth and a hundred thousandth, the spacing of the search that located the hit, and none crosses zero.](a-trace-closes-on-the-first-hit.png)
+
+**Measured** (the section on the signed field in [`signed_distance.ipynb`](signed_distance.ipynb), one seed): over
+4,000 pairs the signed field changed by at most 0.999999 per unit moved, none of 40 traces passed its first hit,
+and after 200 steps each was within `1.0 × 10⁻⁵` of it. Predictions in
+[`PREDICTIONS-signed-distance-signed-field.md`](PREDICTIONS-signed-distance-signed-field.md), all held, after one
+change of procedure recorded there.
+
 ## What is not shown
 
-- **The eikonal equation as an equation.** The rate is exactly one along the straight path to a
-  nearest point (**proved**). That the field has a gradient of length one wherever it has a
-  gradient at all is not stated in Lean (**measured** above).
-- **The signed distance has slope limit one.** Only **measured**. The Lean slope theorem is for
-  the distance without the sign.
+- **Where the field has a gradient at all.** The length of the gradient is **proved** where it exists. How
+  large the set of points without one is, is not stated in Lean.
 - **Closed shapes.** The line here is the graph of a function. A closed surface needs another
   rule for the sign. The statements without a sign that are about any set (Theorem 5) do not
   care.
@@ -626,9 +748,8 @@ loss on the height does not see the squiggle.
   covered by Theorem 7.
 - **The slope limit of the height.** That `y - model(x)` has slope limit `√(1 + K²)` as a score
   in the plane is not stated in Lean. Theorem 2 gives the safe step for it directly.
-- **Whole traces.** Theorems 4, 7 and 8 are about one step. That a traced ray never passes the
-  first hit, and ends on the surface if it converges, is not stated in Lean (**measured** above).
-  Nor is it stated that no rule can safely step further than the field.
+- **No rule can safely step further than the field.** Not stated in Lean. That a traced ray converges at all is
+  an assumption of the trace theorem.
 - **That networks learn fields more easily.** The one test made here went against it for
   `k` ≤ 4.
 - **Three dimensions, and any real shape data.** Everything measured is a curve in the plane,
@@ -695,6 +816,11 @@ are known.
   (`distance_falls_at_rate_one_toward_the_nearest_point`,
   `a_step_shorter_than_score_over_slope_misses_the_surface`) were written for this book.
   **proved**.
+- **New proof in Lean.** The signed distance has slope limit one, the gradient of a distance field has length
+  one where it exists off the set and is zero on it, and a sphere-traced ray never passes the first hit; the
+  proofs checked by Lean (`the_signed_field_slope_is_at_most_one`,
+  `the_gradient_of_a_distance_field_has_length_one_off_the_set`, `a_sphere_traced_ray_never_passes_a_hit`) were
+  written for this book. **proved**.
 - **Known.** Signed distance functions and their learning by networks (Park and others 2019,
   DeepSDF), with the eikonal loss [@sitzmann2020implicit].
 - **Known.** Sphere tracing and the Lipschitz bound on a safe step (Hart 1996).
@@ -703,3 +829,4 @@ are known.
 
 - [@park2019deepsdf]
 - [@sitzmann2020implicit]
+- [@hart1996sphere]

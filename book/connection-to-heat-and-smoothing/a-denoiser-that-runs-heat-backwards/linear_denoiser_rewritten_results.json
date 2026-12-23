@@ -1,0 +1,21 @@
+{
+ "seed": 1,
+ "C3": {
+  "held": true,
+  "control_fails": false,
+  "largest_50_step_share": 3.5111166122358166e-13,
+  "control_share": 0.555
+ },
+ "C11": {
+  "held": true,
+  "control_fails": true,
+  "draws_rising": 1000,
+  "control_draws_rising": 734
+ },
+ "C13": {
+  "held": true,
+  "control_fails": true,
+  "largest_gap": 2.473056045579759e-16,
+  "control_share": 0.996
+ }
+}

@@ -38,6 +38,9 @@
     them; extragradient at a rate below one settles; two different rates alone still spiral
     (**proved** for `x × y`). A penalty on the critic's slope above the maker's rate settled it,
     and clipping alone did not (**argued**, **measured**).
+    Optimism (step with twice the new slope minus the old) settles when `3 × rate² < 1`, and
+    with a penalty on the critic the players converge exactly when the maker's rate is below
+    the penalty and `critic rate × (2 × penalty − maker rate) < 4` (**proved** for `x × y`).
   - **Verdict:** agrees.
   - **Read:** [27. Two players](../../connection-to-regularisation-losses-and-games/two-players/README.md), [the GAN game](../../connection-to-regularisation-losses-and-games/gan-game/README.md)
 - [ ] **G3. Check a diffusion model for copies of its training set.**
@@ -49,6 +52,10 @@
     shortfall (**proved**). One small network stayed far under that slope, and 40% of its
     samples were within 0.05 of a training point where all of the ideal denoiser's were
     (**measured**, one seed). A small data set closes the gap (**recollected**).
+    More training steps on 8 points did not reliably make a network copy: with three times
+    the steps one of three seeds reached 91% of samples within 0.05 of a training point
+    (**measured**, the prediction of copying **failed**). Do not use the step count alone to
+    judge the risk.
   - **Verdict:** agrees.
   - **Read:** [37. Ensembles and the ideal denoiser](../../connection-to-ensembles-and-diffusion/ensembles-and-the-denoiser/README.md), [15. Averages](../../a-map/averages/README.md), [averages](../../connection-to-ensembles-and-diffusion/averaging/README.md), [a denoiser that runs heat backwards](../../connection-to-heat-and-smoothing/a-denoiser-that-runs-heat-backwards/README.md)
 - [ ] **G4. Read the guidance scale as a multiplier, and measure where the samples go.**
@@ -138,6 +145,10 @@
     fresh noise there was no peak (**measured**). For the linear denoiser weight decay
     is exactly more noise (**proved**), but in a small tanh network it did not act like
     more noise (the prediction **failed**, one seed).
+    With the decay on the last layer only, five seeds, the matched noise moved by 3% and the
+    predicted 20% **failed**. In 16 dimensions three ReLU layers had half the excess loss of
+    one, and layer normalisation lowered it to between 0.50 and 0.88 of that (three seeds,
+    **measured**).
   - **Verdict:** agrees, and limits the trade of weight decay for noise.
   - **Read:** [a denoiser that runs heat backwards](../../connection-to-heat-and-smoothing/a-denoiser-that-runs-heat-backwards/README.md)
 

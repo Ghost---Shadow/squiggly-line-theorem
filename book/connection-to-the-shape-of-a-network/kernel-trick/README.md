@@ -1,6 +1,6 @@
 # Squiggly below, flat above: the kernel trick
 
-**Proofs:** [`Lift.lean`](../the-lift/Lift.lean), [`FourierLift.lean`](../the-lift/FourierLift.lean), [`PushThrough.lean`](PushThrough.lean), [`Capacity.lean`](Capacity.lean), [`Kernel.lean`](../../connection-to-the-wind-tunnel/fourier-and-relu-bridge/Kernel.lean), [`SameKernel.lean`](../../connection-to-similarity-and-counting/same-kernel/SameKernel.lean), [`WeightDecay.lean`](../../connection-to-double-descent/double-descent-as-the-travel-peak/WeightDecay.lean), [`LeastAction.lean`](../../fundamentals-the-shortest-trip/the-shortest-trip/LeastAction.lean), [`CrossEntropy.lean`](../../fundamentals-the-perceptron-xor-and-no-free-lunch/perceptron/CrossEntropy.lean).
+**Proofs:** [`Lift.lean`](../the-lift/Lift.lean), [`FourierLift.lean`](../the-lift/FourierLift.lean), [`PushThrough.lean`](PushThrough.lean), [`Capacity.lean`](Capacity.lean), [`Kernel.lean`](../../connection-to-the-wind-tunnel/fourier-and-relu-bridge/Kernel.lean), [`SameKernel.lean`](../../connection-to-similarity-and-counting/same-kernel/SameKernel.lean), [`WeightDecay.lean`](../../connection-to-double-descent/double-descent-as-the-travel-peak/WeightDecay.lean), [`LeastAction.lean`](../../fundamentals-the-shortest-trip/the-shortest-trip/LeastAction.lean), [`CrossEntropy.lean`](../../fundamentals-the-perceptron-xor-and-no-free-lunch/perceptron/CrossEntropy.lean), [`RidgeAndGram.lean`](RidgeAndGram.lean).
 **Experiments:** [`kernel_trick.ipynb`](kernel_trick.ipynb), with its [predictions](PREDICTIONS-kernel-trick.md), the [later predictions](PREDICTIONS-kernel-trick-proved-theorems.md) for Theorem 11 and [results](kernel_trick_results.json).
 **In the repository:** the chapters [The lift](../the-lift/README.md) and [Same kernel, same predictions](../../connection-to-similarity-and-counting/same-kernel/README.md).
 
@@ -339,7 +339,7 @@ plane through the origin.
 
 **Why it is true.** Each is the definition of the model read in a new way. The
 blend rule is the linearity of the inner product. The last one is the picture
-behind support vector machines (**recollected**: Boser, Guyon and Vapnik 1992).
+behind support vector machines (**recollected**: Boser, Guyon and Vapnik 1992 [@boser1992margin]).
 
 ![Two scatter plots of the value at a blend of two feature lists against the blend of the two values. Left, a flat plane upstairs: every dot on the diagonal. Right, the control, a bent surface: dots scattered far above and below it.](blend-upstairs-flat-and-bent.png)
 
@@ -454,6 +454,33 @@ each weight's step on its own leaves the span.
 
 > **Key takeaway.** Plain gradient descent gives a kernel model; Adam on the same features does not.
 
+**The join with the kernel trick** (**proved**). After any number of steps, with any loss, the
+model's output is the start's output plus a weighted sum of kernels at the training examples.
+
+```lean
+theorem after_any_number_of_gradient_steps_the_model_is_start_plus_kernels
+    {Examples Space : Type*} [Fintype Examples]
+    [NormedAddCommGroup Space] [InnerProductSpace ℝ Space]
+    (features : Examples → Space)
+    (weights : ℕ → Space)
+    (pushes : ℕ → Examples → ℝ)
+    (learning_rate : ℝ)
+    (gradient_steps : ∀ t, weights (t + 1)
+      = weights t - learning_rate • ∑ i, pushes t i • features i)
+    (step_count : ℕ) :
+    ∃ coefficients : Examples → ℝ, ∀ input_features : Space,
+      let output := inner ℝ (weights step_count) input_features
+      let start_output := inner ℝ (weights 0) input_features
+      let kernel_sum :=
+        ∑ i, coefficients i * inner ℝ (features i) input_features
+      output = start_output + kernel_sum := by
+```
+
+*Read aloud:* there are coefficients, one for each example, such that at every input the output is
+the start plus their sum against the kernels.
+
+*Why it is true.* Every step adds a combination of the features of the examples.
+
 ### Theorem 7. A kernel from a lift is symmetric and never negative
 
 **In plain words.** The kernel does not care which input comes first, and summed
@@ -517,6 +544,23 @@ largest is at worst `-2e-16` (rounding). The control, "1 if the inputs are
 closer than 1", reaches `-1.86`, so it is no lift's kernel.
 
 > **Key takeaway.** A negative eigenvalue means your similarity is not a kernel.
+
+**The converse for finitely many points** (**proved**). A symmetric table with `cᵀ K c ≥ 0` for
+every `c` is `A Aᵀ`: row `i` of `A` is a lift of example `i` with these inner products.
+
+```lean
+theorem a_symmetric_table_with_no_negative_strength_is_a_table_of_inner_products
+    {Examples : Type*} [Fintype Examples]
+    (table : Matrix Examples Examples ℝ)
+    (table_is_symmetric : tableᵀ = table)
+    (no_negative_strength : ∀ c : Examples → ℝ, 0 ≤ c ⬝ᵥ (table *ᵥ c)) :
+    ∃ lifts : Matrix Examples Examples ℝ, table = lifts * liftsᵀ := by
+```
+
+*Read aloud:* a symmetric table of no negative strength is a table of inner products.
+
+Symmetry cannot be dropped: the quarter turn of the plane has `cᵀ K c = 0` for every `c` and is no
+`A Aᵀ` (**proved**, `without_symmetry_no_negative_strength_is_not_enough`).
 
 ### Theorem 8. The travel sees only the kernel
 
@@ -731,6 +775,52 @@ for its control.
 
 > **Key takeaway.** Solve whichever side is smaller: features or examples.
 
+**Both matrices are invertible for a positive penalty** (**proved**), so the assumption of
+Theorem 11 always holds when `λ > 0`.
+
+```lean
+theorem both_ridge_matrices_are_invertible_for_a_positive_decay
+    {Examples Features : Type*} [Fintype Examples] [Fintype Features]
+    [DecidableEq Examples] [DecidableEq Features]
+    (feature_table : Matrix Examples Features ℝ)
+    {decay : ℝ}
+    (decay_pos : 0 < decay) :
+    let feature_side :=
+      feature_tableᵀ * feature_table + decay • (1 : Matrix Features Features ℝ)
+    let kernel_side :=
+      feature_table * feature_tableᵀ + decay • (1 : Matrix Examples Examples ℝ)
+    IsUnit feature_side.det ∧ IsUnit kernel_side.det := by
+```
+
+*Read aloud:* for `λ > 0`, `AᵀA + λ` and `AAᵀ + λ` both have an inverse.
+
+**Leave-one-out from one solve** (**proved**). Let `G = K + λ` and `c = G⁻¹ y`. Fit on all
+examples but number `i`. Its miss on example `i` is `c_i / (G⁻¹)_ii`.
+
+```lean
+theorem leave_one_out_error_is_coefficient_over_diagonal_of_the_inverse
+    (table : Matrix Examples Examples ℝ)
+    (table_is_definite : table.PosDef)
+    (labels : Examples → ℝ)
+    (left_out : Examples)
+    (coefficients : Examples → ℝ)
+    (zero_at_the_left_out : coefficients left_out = 0)
+    (solves_the_other_rows :
+      ∀ j, j ≠ left_out → (table *ᵥ coefficients) j = labels j) :
+    let error := labels left_out - (table *ᵥ coefficients) left_out
+    let full_coefficient := (table⁻¹ *ᵥ labels) left_out
+    let inverse_diagonal := table⁻¹ left_out left_out
+    error = full_coefficient / inverse_diagonal := by
+```
+
+*Read aloud:* for coefficients that are zero at the left-out example and solve every other row,
+label minus prediction there is the full coefficient over the diagonal entry of the inverse.
+
+*Why it is true.* Subtract from `c` the multiple `c_i / (G⁻¹)_ii` of column `i` of `G⁻¹`. The result
+is zero at `i` and solves the other rows. Such coefficients exist
+(`there_are_coefficients_that_leave_one_example_out`). The figure of the leave-one-out pick in the
+advice below is measured with this formula.
+
 ### Theorem 12. The catch: fix the lift first
 
 **In plain words.** Any function at all is flat in some lift: take the function
@@ -875,14 +965,13 @@ ever naming a feature.
 ## What is not shown
 
 - **A lift that moves.** Networks that learn features. **Open.**
-- **Ridge regression.** Theorem 11 proves that the two solves agree. That both
-  matrices are invertible for `λ > 0` is assumed there, and that the result is
-  the unique minimiser of the penalised squared error is **argued**.
+- **Ridge regression as a minimiser.** That the ridge solution is the unique minimiser of the
+  penalised squared error is **argued**; it needs the completion of the square, not written.
 - **The nearest fit with no penalty at a new input**, `f(z) = f₀(z) + k(z, X) K⁻¹ r`,
   and that gradient descent with a small enough rate tends to it: **argued**.
-- **Leave-one-out.** **Recollected** and **measured**, not in Lean.
-- **The join of Theorems 5 and 6** (`A.T c = Σ cᵢ φ(xᵢ)`): **argued**.
-- **The converse for kernels** (Mercer, Moore and Aronszajn): **recollected**.
+- **The converse for kernels on all inputs** (Mercer, Moore and Aronszajn): **recollected**. Proved
+  is the table of finitely many points; all inputs at once need a Hilbert space built from the
+  kernel.
 - **That wide networks follow their tangent kernel:** **recollected**, and
   **measured** on one small network only.
 - **How much stretch a given lift has.** For the Fourier lift of one frequency
@@ -962,6 +1051,11 @@ No new results on this page: it restates kernel ridge regression in the words of
   the squared distance to the nearest fit as a function of the kernel alone; the proofs checked by Lean
   (`ridge_on_features_equals_ridge_on_the_kernel`, `travel_depends_on_the_kernel_only`) were written for
   this book. **proved**.
+- **New proof in Lean.** The leave-one-out error from one solve, invertibility of both ridge
+  matrices and the gradient-descent model as a sum of kernels; the proofs checked by Lean
+  (`leave_one_out_error_is_coefficient_over_diagonal_of_the_inverse`,
+  `after_any_number_of_gradient_steps_the_model_is_start_plus_kernels`) were written for this book.
+  **proved**.
 - **Known.** The kernel trick and kernel ridge regression (Hoerl and Kennard 1970; Rasmussen and
   Williams 2006), the neural tangent kernel (Jacot and others 2018) and the lazy regime (Chizat and
   others 2019).
@@ -972,3 +1066,4 @@ No new results on this page: it restates kernel ridge regression in the words of
 - [@hoerl1970ridge]
 - [@jacot2018ntk]
 - [@rasmussen2006gaussian]
+- [@boser1992margin]

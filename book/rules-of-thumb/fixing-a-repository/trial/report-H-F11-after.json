@@ -1,0 +1,13 @@
+[
+  {
+    "hyperparameter": "lora_rank",
+    "old": 32,
+    "new": "left as it was",
+    "rule": "F11",
+    "label": "proved: an adapter of rank r changes the weights by a matrix of rank at most r, so a change of higher rank is out of reach; the rank the task needs is measured (margin: the directions that hold 0.9 of the squared change of a short full fine-tune)",
+    "formula": "the trained adapter uses rank 11 of 32: its rank is not what limits it",
+    "measured": [
+      "lora_used_rank"
+    ]
+  }
+]

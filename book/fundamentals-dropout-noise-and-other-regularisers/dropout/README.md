@@ -1,6 +1,6 @@
 # Dropout is weight decay
 
-**Proofs:** [`DropoutOneFeature.lean`](DropoutOneFeature.lean), [`Dropout.lean`](../dropout-and-noise/Dropout.lean), [`WeightDecay.lean`](../../connection-to-double-descent/double-descent-as-the-travel-peak/WeightDecay.lean), [`Lift.lean`](../../connection-to-the-shape-of-a-network/the-lift/Lift.lean).
+**Proofs:** [`DropoutOneFeature.lean`](DropoutOneFeature.lean), [`DropoutManyFeatures.lean`](DropoutManyFeatures.lean), [`Dropout.lean`](../dropout-and-noise/Dropout.lean), [`WeightDecay.lean`](../../connection-to-double-descent/double-descent-as-the-travel-peak/WeightDecay.lean), [`Lift.lean`](../../connection-to-the-shape-of-a-network/the-lift/Lift.lean).
 **Experiments:** [`dropout.ipynb`](dropout.ipynb), with its [predictions](PREDICTIONS-dropout.md) written before the run, and [those](PREDICTIONS-dropout-proved-theorems.md) for the theorems of Sections 6, 11 and 12.
 **In the repository:** the fuller chapter [Dropout, noise and other regularisers](../dropout-and-noise/README.md) has the same theorems beside input noise, lasso and mixup.
 
@@ -513,6 +513,125 @@ the loss with weight decay moved by up to 185%.*
 
 **Takeaway:** the units of a feature do not matter to dropout. They do to weight decay.
 
+### With many features: the minimiser, the gradient and the length
+
+*In plain words:* with any number of features the best weights under dropout solve
+`(AᵀA + v × diag(c)) w = Aᵀ y`, where `c` holds the total squared size of each feature.
+There is exactly one such setting when `v > 0` and no feature is zero everywhere. The file is
+[`DropoutManyFeatures.lean`](DropoutManyFeatures.lean).
+
+```lean
+theorem dropout_with_many_features_has_exactly_one_minimiser_and_it_solves_the_normal_equations
+    (labels : Examples → ℝ)
+    (feature_values : FeatureTable Examples Features)
+    {mask_variance : ℝ}
+    (mask_variance_pos : 0 < mask_variance)
+    (no_feature_is_zero : ∀ j, 0 < GET_FEATURE_SIZE feature_values j) :
+    let loss := GET_DROPOUT_LOSS labels feature_values mask_variance
+    ∃ solution,
+      SOLVES_DROPOUT_NORMAL_EQUATIONS labels feature_values mask_variance solution ∧
+      (∀ weights, loss solution ≤ loss weights) ∧
+      (∀ other, (∀ weights, loss other ≤ loss weights) → other = solution) := by
+```
+
+*Why it is true.* Around a solution of those equations the loss is its value there plus a sum
+of squares, and the matrix sends only the zero vector to zero.
+
+```lean
+theorem dropout_gradient_is_the_plain_gradient_plus_twice_variance_size_weight
+    (labels : Examples → ℝ)
+    (feature_values : FeatureTable Examples Features)
+    (mask_variance : ℝ)
+    (weights direction : Features → ℝ) :
+    let plain_gradient : Features → ℝ := fun j =>
+      -2 * ∑ i, feature_values i j
+        * (labels i - GET_LINEAR_ANSWERS feature_values weights i)
+    let dropout_gradient : Features → ℝ := fun j =>
+      plain_gradient j
+        + 2 * mask_variance * GET_FEATURE_SIZE feature_values j * weights j
+    HasDerivAt
+      (fun fraction : ℝ => GET_DROPOUT_LOSS labels feature_values mask_variance
+        (fun j => weights j + fraction * direction j))
+      (∑ j, direction j * dropout_gradient j) 0 := by
+```
+
+*Read aloud:* along any direction the loss changes by the plain gradient plus
+`2 × v × size × weight`, feature by feature.
+
+```lean
+theorem size_weighted_length_of_the_minimiser_falls_as_the_mask_variance_grows
+    {labels : Examples → ℝ}
+    {feature_values : FeatureTable Examples Features}
+    {small_variance large_variance : ℝ}
+    (variance_grows : small_variance < large_variance)
+    {small_minimiser large_minimiser : Features → ℝ}
+    (small_is_best : ∀ weights,
+      GET_DROPOUT_LOSS labels feature_values small_variance small_minimiser
+        ≤ GET_DROPOUT_LOSS labels feature_values small_variance weights)
+    (large_is_best : ∀ weights,
+      GET_DROPOUT_LOSS labels feature_values large_variance large_minimiser
+        ≤ GET_DROPOUT_LOSS labels feature_values large_variance weights) :
+    let weighted_length : (Features → ℝ) → ℝ := fun weights =>
+      ∑ j, GET_FEATURE_SIZE feature_values j * weights j ^ 2
+    weighted_length large_minimiser ≤ weighted_length small_minimiser := by
+```
+
+*Why it is true.* Each of two minimisers is at least as good as the other for its own loss.
+Adding the two inequalities leaves that the penalty cannot rise when `v` rises.
+
+With features of one size this is the length of the weights
+(`length_of_the_minimiser_falls_as_the_mask_variance_grows_for_features_of_one_size`). With
+unequal sizes the plain length can **grow** (**proved** false as a general statement): for
+the two features `(0, -1)` and `(2, 3)` with labels `(-2, -3)` it grows from 1 at no dropout
+to about 1.07 at `v = 1/4`
+(`with_features_of_unequal_size_the_length_of_the_minimiser_can_grow_with_the_mask_variance`).
+
+### The mask as a random variable, and the best keep share
+
+```lean
+theorem keep_mask_law_is_a_probability_with_mean_one_and_variance_drop_over_keep
+    {keep_share : ℝ}
+    (keep_share_pos : 0 < keep_share)
+    (keep_share_le_one : keep_share ≤ 1) :
+    let law := MAKE_KEEP_MASK_LAW keep_share
+    IsProbabilityMeasure law
+      ∧ ∫ mask, mask ∂law = 1
+      ∧ variance (fun mask => mask) law = (1 - keep_share) / keep_share := by
+```
+
+*In plain words:* suppose the least squares weight is the true weight plus noise of mean zero
+and variance `s²`, which is so for one feature, or for features at right angles and of one
+size. Then the keep share with the least expected squared miss is
+`signal / (signal + noise)`.
+
+```lean
+theorem expected_miss_is_least_at_the_keep_share_signal_over_signal_plus_noise
+    {Outcomes Features : Type*} [MeasurableSpace Outcomes] [Fintype Features]
+    (probability : Measure Outcomes) [IsProbabilityMeasure probability]
+    (true_weights : Features → ℝ)
+    (noise : Features → Outcomes → ℝ)
+    (noise_is_square_integrable : ∀ j, MemLp (noise j) 2 probability)
+    (noise_is_zero_on_average : ∀ j, ∫ outcome, noise j outcome ∂probability = 0)
+    {noise_variance : ℝ}
+    (noise_has_this_variance : ∀ j, variance (noise j) probability = noise_variance)
+    (total_is_not_zero :
+      ∑ j, true_weights j ^ 2 + Fintype.card Features * noise_variance ≠ 0)
+    (keep_share : ℝ) :
+    let expected_miss : ℝ → ℝ := fun share =>
+      ∑ j, ∫ outcome, (share * (true_weights j + noise j outcome) - true_weights j) ^ 2
+        ∂probability
+    let signal := ∑ j, true_weights j ^ 2
+    let total_noise := Fintype.card Features * noise_variance
+    let best_share := signal / (signal + total_noise)
+    expected_miss keep_share
+      = expected_miss best_share + (signal + total_noise) * (keep_share - best_share) ^ 2 := by
+```
+
+*Why it is true.* The expected miss is `(p - 1)² × signal + p² × noise`, a parabola in `p`.
+With `signal = features × τ²` and `noise = features × σ² / n` the best drop rate is
+`σ² / (n τ² + σ²)`, the `μ / (n + μ)` of Section 13. For correlated features it is an
+approximation (**measured** in Section 13).
+
 ## 13. What to do with it
 
 **Where the identity holds.** Dropout on the inputs of a linear layer, squared error,
@@ -599,21 +718,14 @@ Section 10).
 
 ## What is not shown
 
-- **The minimiser with many features** is not stated in Lean. That it is the weight decay fit
-  when the sizes are equal is read off the theorems. The shrinking by the keep share is
-  **proved** for one feature only (Sections 6 and 11).
-- **The gradient** of the loss under dropout, and with it the rule for `weight_decay`, is not
-  stated in Lean.
-- **The mask as a random variable.** `variance_of_the_keep_mask` is arithmetic over the two
-  outcomes; it is not stated as the mean and variance of a probability measure.
-- **That the weights get shorter** as the mask variance grows is not stated in Lean.
 - **Decay towards zero.** The dropout penalty pulls the weights towards zero.
   [`WeightDecay.lean`](../../connection-to-double-descent/double-descent-as-the-travel-peak/WeightDecay.lean)
   pulls them towards where they started. The two agree for a start at zero.
 - **Other losses.** The identity is exact for squared error. For cross-entropy it holds
   to second order only (**recollected** [@wager2013dropout], **measured** above).
 - **That dropout lowers the slope** of the fit is measured, not proved.
-- **The best rate** is standard ridge regression, not proved for dropout here.
+- **The best rate with correlated features.** The best keep share is **proved** for features
+  at right angles and of one size. In general it is **measured**.
 - **Dropout inside a deep network.** Masks on hidden units pass through later layers that
   are not linear. Nothing here covers that (**open**).
 - **Dropout as an average of many thinned networks.** A different account of the same

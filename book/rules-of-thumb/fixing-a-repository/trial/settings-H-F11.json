@@ -1,0 +1,6 @@
+{
+ "lora_rank": 1,
+ "lora_needed_rank": 32,
+ "optimizer": "adam",
+ "learning_rate": 0.01
+}

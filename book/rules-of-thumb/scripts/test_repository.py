@@ -311,7 +311,19 @@ def run_architecture_checks():
     run_check("X13 adds a final normalisation to a pre-norm stack", entry.get("new") is True, entry.get("new"))
     entry = get_one({"norm_placement": "post", "final_norm": False}, "final_norm")
     run_check("X13 leaves a post-norm stack", entry.get("new") == "left as it was", entry.get("new"))
+    entry = get_one({"conv_kernel_sizes": [3, 3, 3], "object_size": 15, "reads_all_positions": True},
+                    "conv_kernel_sizes")
+    run_check("A17 does not fire when a later layer reads every position",
+              entry.get("new") == "left as it was", entry.get("new"))
     entry = get_one({"conv_kernel_sizes": [3, 3, 3], "object_size": 15}, "conv_kernel_sizes")
+    run_check("A17 does not decide a short window without knowing what follows",
+              entry.get("new") == "not decided by the rules", entry.get("new"))
+    entry = get_one({"residual_blocks": 50, "residual_branch_slope": 0.1, "normalisation": "none",
+                     "optimizer": "adam"}, "residual_branch_scale")
+    run_check("A16 does not change a stack under Adam", entry.get("new") == "not decided by the rules",
+              entry.get("new"))
+    entry = get_one({"conv_kernel_sizes": [3, 3, 3], "object_size": 15, "reads_all_positions": False},
+                    "conv_kernel_sizes")
     run_check("A17: three kernels of 3 see 7 positions, 15 needs 4 more layers",
               "window = 1 + sum of (kernel - 1) * dilation * jump = 7 " in entry.get("formula", "")
               and str(entry.get("new", "")).startswith("4 more"), entry.get("new"))
@@ -349,8 +361,51 @@ def run_architecture_checks():
     run_check("a kernel of 3 and a dilated kernel of 3 see 1 + 2 + 4 = 7 positions", window == 7, window)
 
 
+def run_near_and_recurrent_checks():
+    # 1,199,882 parameters over 60,000 * 10 numbers is 1.9998 against a threshold of 2
+    entries = get_entries({"parameters": 1199882, "train_examples": 60000, "outputs": 10})
+    entry = get_one(entries, "parameters")
+    run_check("a size at 1.9998 against 2 is named as near the threshold", "near_threshold" in entry,
+              entry.get("near_threshold"))
+    entry = get_one(get_entries({"parameters": 10, "train_examples": 60000, "outputs": 10}), "parameters")
+    run_check("a size far below the threshold is not named", "near_threshold" not in entry, entry.get("new"))
+    entry = get_one(get_entries({"activation": "relu", "dead_unit_share": 0.116}), "activation")
+    run_check("a dead share of 0.116 against 0.1 is named as near", "near_threshold" in entry, entry.get("new"))
+    entry = get_one(get_entries({"activation": "relu", "dead_unit_share": 0.4}), "activation")
+    run_check("a dead share of 0.4 is not named", "near_threshold" not in entry, entry.get("new"))
+    entry = get_one(get_entries({"recurrent": True, "normalisation": "none", "layer_gains": [3.0, 3.0]}),
+                    "initialisation")
+    run_check("A1 is not decided for a recurrent model", entry.get("new") == "not decided by the rules",
+              entry.get("new"))
+
+    torch.manual_seed(0)
+    recurrent = nn.LSTM(4, 5, 3, dropout=0.5)
+    recurrent.eval()
+    inputs = torch.randn(7, 2, 4)
+    outputs = probe.get_recurrent_layer_outputs(recurrent, inputs)
+    with torch.no_grad():
+        whole = recurrent(inputs)[0]
+    run_check("the layers run one at a time give the output of the whole LSTM",
+              len(outputs) == 3 and torch.allclose(outputs[-1], whole, atol=1e-6), (outputs[-1] - whole).abs().max().item())
+
+    class Wrapped(nn.Module):
+        def __init__(self):
+            super().__init__()
+            self.rnn = recurrent
+
+        def forward(self, values):
+            return self.rnn(values)[0]
+
+    sizes = probe.get_recurrent_sizes(Wrapped(), inputs)
+    expected = (outputs[0].pow(2).mean().item() + outputs[1].pow(2).mean().item()) / 2
+    run_check("the features under the dropout inside an LSTM are those of all layers but the last",
+              is_close(sizes["rnn"]["inner_feature_size"], expected, 1e-5) and len(sizes["rnn"]["gains"]) == 3,
+              sizes["rnn"]["inner_feature_size"])
+
+
 run_sharpness_checks()
 run_other_probe_checks()
+run_near_and_recurrent_checks()
 run_learning_rate_checks()
 run_rest_checks()
 run_architecture_checks()

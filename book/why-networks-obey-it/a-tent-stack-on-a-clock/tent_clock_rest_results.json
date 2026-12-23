@@ -1,0 +1,217 @@
+{
+ "seed": 0,
+ "hypotheses": {
+  "B1": {
+   "held": false,
+   "detail": "excess(1)/excess(8) = 10.36, excess(8)/excess(32) = 4.09"
+  },
+  "B2": {
+   "held": true,
+   "detail": "largest stable rate over the full-batch edge: {'1': np.float64(0.25), '8': np.float64(0.8408964152537145), 'full': np.float64(1.0)}"
+  },
+  "G1": {
+   "held": false,
+   "detail": "median t_test / t_train = 6.2 from the large start"
+  },
+  "G2": {
+   "held": false,
+   "detail": "median t_test / t_train = 10.00 from the zero start"
+  },
+  "O1": {
+   "held": true,
+   "detail": "gradient descent: [1, 17, 40, 72, 113]"
+  },
+  "O2": {
+   "held": true,
+   "detail": "Adam: [464, 464, 464, 464, 464]"
+  },
+  "L1": {
+   "held": true,
+   "detail": "squared 0.9784, cross-entropy 0.9809"
+  },
+  "N1": {
+   "held": true,
+   "detail": "n=64: 18.335, n=128: 1.654, n=256: 1.201, n=512: 1.085, n=1024: 1.041, n=2048: 1.019"
+  },
+  "N2": {
+   "held": true,
+   "detail": "largest relative rise from one more place: -6.20e-04"
+  },
+  "W1": {
+   "held": true,
+   "detail": "median 0.615"
+  },
+  "W2": {
+   "held": true,
+   "detail": "median 0.231"
+  },
+  "W3": {
+   "held": true,
+   "detail": "median 1.000"
+  }
+ },
+ "numbers": {
+  "batch": {
+   "excess": {
+    "1": 0.09150057350482743,
+    "8": 0.00883305368374357,
+    "32": 0.0021595231136867787
+   },
+   "least": 0.21396869393930973,
+   "stable_factors": {
+    "1": 0.25,
+    "8": 0.8408964152537145,
+    "full": 1.0
+   }
+  },
+  "delay": {
+   "large": {
+    "t_train": 97.0,
+    "t_test": 605.0,
+    "ratio": 6.170068027210885,
+    "never_trained": 0
+   },
+   "zero": {
+    "t_train": 9.0,
+    "t_test": 86.0,
+    "ratio": 10.0,
+    "never_trained": 0
+   },
+   "final_test_error_one_draw": 0.0014672283768841167
+  },
+  "optimiser": {
+   "gradient_descent": [
+    1,
+    17,
+    40,
+    72,
+    113
+   ],
+   "adam": [
+    464,
+    464,
+    464,
+    464,
+    464
+   ]
+  },
+  "loss": {
+   "squared": 0.9784046692606995,
+   "cross_entropy": 0.9809338521400776,
+   "best_decay_squared": 0.01,
+   "best_decay_cross_entropy": 0.001
+  },
+  "more_places": {
+   "noise_part": {
+    "64": 11.459156167362671,
+    "128": 0.5168052416849114,
+    "256": 0.18763671796658357,
+    "512": 0.08474538479955514,
+    "1024": 0.04065265836487553,
+    "2048": 0.01991118064679788
+   },
+   "scaled": {
+    "64": 18.334649867780275,
+    "128": 1.6537767733917164,
+    "256": 1.2008749949861348,
+    "512": 1.0847409254343057,
+    "1024": 1.0407080541408136,
+    "2048": 1.0194524491160515
+   },
+   "largest_rise": -0.0006198704740369785
+  },
+  "wrong_labels": [
+   {
+    "error": 0.2,
+    "missing": 0.0,
+    "median": 0.38461538461538464,
+    "mean": 0.38923076923076927
+   },
+   {
+    "error": 0.2,
+    "missing": 0.1,
+    "median": 0.3076923076923077,
+    "mean": 0.28615384615384615
+   },
+   {
+    "error": 0.2,
+    "missing": 0.3,
+    "median": 0.15384615384615385,
+    "mean": 0.15423076923076923
+   },
+   {
+    "error": 0.3,
+    "missing": 0.0,
+    "median": 0.6153846153846154,
+    "mean": 0.6057692307692308
+   },
+   {
+    "error": 0.3,
+    "missing": 0.1,
+    "median": 0.46153846153846156,
+    "mean": 0.45
+   },
+   {
+    "error": 0.3,
+    "missing": 0.3,
+    "median": 0.23076923076923078,
+    "mean": 0.20961538461538465
+   },
+   {
+    "error": 0.5,
+    "missing": 0.0,
+    "median": 0.9230769230769231,
+    "mean": 0.8807692307692307
+   },
+   {
+    "error": 0.5,
+    "missing": 0.1,
+    "median": 0.7692307692307693,
+    "mean": 0.7442307692307694
+   },
+   {
+    "error": 0.5,
+    "missing": 0.3,
+    "median": 0.38461538461538464,
+    "mean": 0.35307692307692307
+   },
+   {
+    "error": 1.0,
+    "missing": 0.0,
+    "median": 1.0,
+    "mean": 0.9980769230769231
+   },
+   {
+    "error": 1.0,
+    "missing": 0.1,
+    "median": 1.0,
+    "mean": 0.990769230769231
+   },
+   {
+    "error": 1.0,
+    "missing": 0.3,
+    "median": 0.7692307692307693,
+    "mean": 0.74
+   },
+   {
+    "error": 3.0,
+    "missing": 0.0,
+    "median": 1.0,
+    "mean": 1.0
+   },
+   {
+    "error": 3.0,
+    "missing": 0.1,
+    "median": 1.0,
+    "mean": 1.0
+   },
+   {
+    "error": 3.0,
+    "missing": 0.3,
+    "median": 1.0,
+    "mean": 1.0
+   }
+  ]
+ },
+ "run_time_seconds": 69.1
+}

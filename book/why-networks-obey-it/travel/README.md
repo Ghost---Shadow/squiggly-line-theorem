@@ -1,6 +1,6 @@
 # Travel
 
-**Proofs:** [`LinearModel.lean`](../../connection-to-the-wind-tunnel/wind-tunnel-and-polarizers/LinearModel.lean), [`ExchangeRate.lean`](../../connection-to-the-wind-tunnel/wind-tunnel-and-polarizers/ExchangeRate.lean), [`Pruning.lean`](../../connection-to-generalisation-and-robustness/fitting-the-noise-without-paying/Pruning.lean), [`DoubleDescent.lean`](../../connection-to-double-descent/double-descent/DoubleDescent.lean).
+**Proofs:** [`LinearModel.lean`](../../connection-to-the-wind-tunnel/wind-tunnel-and-polarizers/LinearModel.lean), [`ExchangeRate.lean`](../../connection-to-the-wind-tunnel/wind-tunnel-and-polarizers/ExchangeRate.lean), [`Pruning.lean`](../../connection-to-generalisation-and-robustness/fitting-the-noise-without-paying/Pruning.lean), [`DoubleDescent.lean`](../../connection-to-double-descent/double-descent/DoubleDescent.lean), [`TravelSteps.lean`](TravelSteps.lean).
 **Experiments:** [`travel.ipynb`](travel.ipynb), with the predictions written before the run in [`PREDICTIONS-travel.md`](PREDICTIONS-travel.md) and [`PREDICTIONS-travel-followup.md`](PREDICTIONS-travel-followup.md).
 **In the repository:** the note [Fourier parameters](../../details-travel/fourier-parameters/README.md) tells the same story for a related sweep.
 **You need:** the chapters [Two distances](../../the-squiggly-line-theorem/two-distances/README.md) and [What the loss cannot see](../../the-squiggly-line-theorem/the-blind-loss/README.md).
@@ -98,6 +98,38 @@ theorem pruning_moves_the_fit_farther
 ![The ratio of the travel of the bigger model to that of the old one, against the added squared length divided by the old one. Dots for tight new features lie on the green curve, falling from 0.89 to 0.12. Crosses for features that are not tight miss it, mostly from above.](tight-weights-added.png)
 
 **Measured** (one random problem, 20 points, 30 old features, 40 new): the ratio equals `√(c / (c + d))`, with `c` and `d` the two squared lengths, within `1.1e-16` for added lengths from 0.25 to 64 times the old. The control, new features that are not tight, misses it by up to 69%.
+
+**The strict fall, stated on its own.**
+
+```lean
+theorem with_tight_features_a_stronger_kernel_gives_a_strictly_shorter_trip
+    {predict : Weights →L[ℝ] Outputs}
+    {larger_predict : OtherWeights →L[ℝ] Outputs}
+    {strength larger_strength : ℝ}
+    (strength_pos : 0 < strength)
+    (the_kernel_grows : strength < larger_strength)
+    (features_are_tight : HAS_TIGHT_FEATURES predict strength)
+    (larger_features_are_tight : HAS_TIGHT_FEATURES larger_predict larger_strength)
+    (labels : Outputs)
+    {weights : Weights}
+    {larger_weights : OtherWeights}
+    (same_start_residual :
+      GET_RESIDUAL (predict : Weights →ₗ[ℝ] Outputs) labels weights
+        = GET_RESIDUAL (larger_predict : OtherWeights →ₗ[ℝ] Outputs) labels
+            larger_weights)
+    (there_is_an_error :
+      GET_RESIDUAL (predict : Weights →ₗ[ℝ] Outputs) labels weights ≠ 0) :
+    let linear_predict : LinearPredictor Weights Outputs := predict
+    let larger_linear_predict : LinearPredictor OtherWeights Outputs :=
+      larger_predict
+    GET_TRAVEL larger_linear_predict labels larger_weights
+      < GET_TRAVEL linear_predict labels weights := by
+```
+
+*Read aloud:* two tight models with the same error, the second with the
+stronger kernel: unless the error is zero, the second model's travel is strictly
+smaller (**proved**). The travel is the error over the root of the strength, and
+a larger strength has a larger root.
 
 **Key takeaway.** With tight features, "bigger is nearer" is strict and has a number.
 
@@ -303,6 +335,62 @@ theorem training_changes_the_slope_by_at_most_the_travel_times_the_slope_of_the_
 - Control (b): the theorem bounds the change from the start. A model whose start already nearly fitted the labels was steeper than `travel × feature_slope` in 40 of 40 seeds.
 - A check that **failed**: a move along the derivative of the features should reach the bound within `1e-6`. It reached 0.999966. The slope was measured on a grid, which can only come out low (**argued**); the threshold is left as written.
 
+### Some move attains the bound
+
+The bound of this theorem cannot be improved without knowing more about the
+move: a move in the right direction reaches it.
+
+```lean
+theorem some_move_changes_the_answer_difference_by_the_travel_times_the_feature_gap
+    {Inputs FeatureSpace : Type*}
+    [NormedAddCommGroup FeatureSpace] [InnerProductSpace ℝ FeatureSpace]
+    (features : Inputs → FeatureSpace)
+    (start_weights : FeatureSpace)
+    (input other_input : Inputs)
+    (the_features_differ : features input ≠ features other_input)
+    {travel : ℝ}
+    (travel_nonneg : 0 ≤ travel) :
+    let get_answer := fun (weights : FeatureSpace) (an_input : Inputs) =>
+      inner ℝ weights (features an_input)
+    let feature_gap := features input - features other_input
+    let end_weights := start_weights + (travel / ‖feature_gap‖) • feature_gap
+    let change_after := get_answer end_weights input - get_answer end_weights other_input
+    let change_before :=
+      get_answer start_weights input - get_answer start_weights other_input
+    ‖end_weights - start_weights‖ = travel
+      ∧ change_after - change_before = travel * ‖feature_gap‖ := by
+```
+
+*Read aloud:* move the weights a given distance along the difference of two
+feature vectors, and the difference of the two answers changes by exactly the
+distance moved times the distance between the features (**proved**).
+
+```lean
+theorem some_move_changes_the_slope_by_the_travel_times_the_slope_of_the_features
+    {FeatureSpace : Type*}
+    [NormedAddCommGroup FeatureSpace] [InnerProductSpace ℝ FeatureSpace]
+    (features : ℝ → FeatureSpace)
+    (start_weights : FeatureSpace)
+    {input : ℝ}
+    {feature_derivative : FeatureSpace}
+    (the_features_have_a_derivative : HasDerivAt features feature_derivative input)
+    (the_derivative_is_not_zero : feature_derivative ≠ 0)
+    {travel : ℝ}
+    (travel_nonneg : 0 ≤ travel) :
+    let end_weights :=
+      start_weights + (travel / ‖feature_derivative‖) • feature_derivative
+    let change := fun an_input =>
+      inner ℝ end_weights (features an_input)
+        - inner ℝ start_weights (features an_input)
+    ‖end_weights - start_weights‖ = travel
+      ∧ HasDerivAt change (travel * ‖feature_derivative‖) input := by
+```
+
+*Read aloud:* move along the derivative of the features, and the slope of the
+answer at that input changes by exactly the travel times the slope of the
+features (**proved**, one input number). It is an equality of the slope at one
+input. The curve's slope at other inputs may be larger or smaller.
+
 **Key takeaway.** A short travel caps the slope, but a bigger model's features may be steeper. Here the slope of the fit falls up to 129 weights and rises after it, so "bigger is smoother" does **not** follow.
 
 ## 11. The experiment
@@ -328,7 +416,7 @@ The loss at the start is the same in every row because the new weights are zero.
 
 - **Travel approaches the formula** of Theorem 4: the median ratio of the two is 1.13 at 129, 1.003 at 513.
 - **The rate of the fall: prediction failed.** The slope of log travel against log size over 129 to 1 025 weights was predicted to be between -0.6 and -0.45. It was -0.6002, just outside. The travel at 129 is still above the formula, which steepens the line.
-- **Steps grow as the square of the travel**, roughly. The reason is **argued**: if one weak pattern dominates, travel is about one over the root of its strength and steps about one over the strength. Across the sizes with at least 30 steps the exponent was 2.04. Across 200 draws it was 1.90 at 21 weights (196 draws finished within `10¹⁸` steps) and 1.96 at 25. All three were predicted. With a handful of steps no power law was predicted, and no theorem links steps to travel.
+- **Steps grow as the square of the travel**, roughly. The reason is **argued**: if one weak pattern dominates, travel is about one over the root of its strength and steps about one over the strength. Across the sizes with at least 30 steps the exponent was 2.04. Across 200 draws it was 1.90 at 21 weights (196 draws finished within `10¹⁸` steps) and 1.96 at 25. All three were predicted. With a handful of steps no power law was predicted. No theorem gives this power of the travel; the theorem below bounds the steps by the strengths.
 
 ![Gradient-descent steps against travel on log axes. Draws at 21 and 25 weights and the medians by size follow a dashed line of slope 2 over many powers of ten; some draws lie well below it.](steps-against-travel.png)
 
@@ -351,6 +439,45 @@ Just enough weights to fit (21 for 20 points) is by far the worst. The chapter [
 
 That a very wide network also finds its fit close to where it starts is the known lazy-training picture (**recollected** [@jacot2018ntk; @du2019gradient; @chizat2019lazy]).
 
+### How many steps the strengths allow
+
+```lean
+theorem the_number_of_steps_to_a_tolerance_is_bounded_above_and_below_by_the_strengths
+    (predict : Weights →L[ℝ] Outputs)
+    (labels : Outputs)
+    {floor learning_rate tolerance : ℝ}
+    (learning_rate_nonneg : 0 ≤ learning_rate)
+    (below_half_the_edge : learning_rate * ‖predict‖ ^ 2 < 1)
+    (floor_is_under_the_edge : learning_rate * floor ≤ 1)
+    (kernel_above_floor : ∀ vector,
+      floor * ‖vector‖ ^ 2 ≤ ‖adjoint predict vector‖ ^ 2)
+    (tolerance_pos : 0 < tolerance)
+    (weights : Weights)
+    (there_is_an_error :
+      GET_RESIDUAL (predict : Weights →ₗ[ℝ] Outputs) labels weights ≠ 0)
+    (step_count : ℕ) :
+    let linear_predict : LinearPredictor Weights Outputs := predict
+    let start_error := GET_RESIDUAL linear_predict labels weights
+    let error := GET_RESIDUAL linear_predict labels
+      ((TAKE_GRADIENT_STEP predict labels learning_rate)^[step_count] weights)
+    let needed := Real.log (‖start_error‖ / tolerance)
+    (needed ≤ step_count * (learning_rate * floor) → ‖error‖ ≤ tolerance)
+      ∧ (‖error‖ ≤ tolerance →
+          needed ≤ step_count * -Real.log (1 - learning_rate * ‖predict‖ ^ 2)) := by
+```
+
+*Read aloud:* with a rate at most half the edge, `log(start error / tolerance)`
+divided by `rate × floor` steps are enough, and no run reaches the tolerance in
+fewer than that logarithm divided by `−log(1 − rate × ‖predict‖²)` steps
+(**proved**). The floor is the smallest strength and `‖predict‖²` the largest.
+
+**Why it is true.** Each step multiplies the error by at least
+`1 − rate × ‖predict‖²` and at most `1 − rate × floor`
+(`the_error_after_any_number_of_steps_lies_between_two_powers`). Take
+logarithms. When the two strengths are far apart, the two numbers are far apart
+too: the number of steps then depends on how much of the error lies along the
+weak patterns.
+
 ## 12. What to do with it
 
 - Do not expect a bigger model to start with a lower loss (**proved** for models with the same output distribution; **measured** here). Judge size by what happens after some training.
@@ -371,9 +498,9 @@ The four claims of [the theorem for sines](../../the-squiggly-line-theorem/the-s
 
 | Claim | Status | Why |
 |---|---|---|
-| Squeezed | open | The page measures a distance in the space of the weights. It gives no two bounds on the nearest distance from the curve to a data point. |
+| Squeezed | proved | For the Fourier model, at any weights: it repeats with period `2 × PI`, so for a data point whose label is one of its values, the nearest distance is at least the vertical error over `√(1 + (squeeze × slope limit)²)` and at most the period over the squeeze (`a_curve_with_a_reach_and_a_slope_limit_is_squeezed_between_two_bounds` and `a_curve_that_repeats_takes_each_of_its_values_within_one_period`, [`SqueezedColumn.lean`](../../the-squiggly-line-theorem/any-function/SqueezedColumn.lean)). The squeeze multiplies the input. Other fixed features need not repeat. |
 | Vanishes | open | Not measured on this page. The note [Fourier parameters](../../details-travel/fourier-parameters/README.md#what-happens-as-parameters-are-added) measures it for a related sweep. |
-| Flat | measured | Median start loss 0.89 to 1.02 from 9 to 513 weights with a new start at every size ([what the experiment shows](#what-the-experiment-shows)). |
+| Flat | proved | for a random weight on a sine and on a cosine at each frequency, with mean zero, no correlation and one variance for the two, the average squared miss is `label² + total variance` at every input (`average_squared_miss_of_random_sine_and_cosine_pairs_is_the_same_at_every_input`, [`VariantRows.lean`](../../the-squiggly-line-theorem/any-function/VariantRows.lean)). **Measured**: median start loss 0.89 to 1.02 from 9 to 513 weights with a new start at every size ([what the experiment shows](#what-the-experiment-shows)). |
 | Warp | open | The page moves the weights, not the input. |
 | Learns faster | measured | Median steps fall from 245 592 396 at 21 weights to 2 at 1 025. The travel side is proved: `more_weights_never_move_the_fit_away` (Section 8), `budget_of_travel_buys_its_share_of_the_loss` (Section 6). No theorem links steps to travel. |
 | Double descent | measured | The travel side only: 21 weights for 20 points is the worst. No error on new inputs is computed here. `weaker_direction_needs_at_least_as_much_travel` is on the page [double descent](../../connection-to-double-descent/double-descent/README.md). |
@@ -382,8 +509,8 @@ The four claims of [the theorem for sines](../../the-squiggly-line-theorem/the-s
 | Benign overfitting | open | The labels are random and the fit is exact. Error on new inputs is not measured. |
 | Depth separation | n/a | One layer of fixed features. Asked of [a deep network in its kernel regime](../a-deep-network-in-its-kernel-regime/README.md#the-four-claims-on-this-page). |
 | Skip and norm | n/a | No stack of layers. Asked of [the same page](../a-deep-network-in-its-kernel-regime/README.md#the-four-claims-on-this-page). |
-| Weight decay | argued | Early stopping leaves at most the share of error that weight decay leaves (`early_stopping_leaves_at_most_what_weight_decay_leaves`, [weight decay and early stopping](../../fundamentals-weight-decay-and-early-stopping/weight-decay-and-early-stopping/README.md)). Applying it to each pattern of this model is a step in words. |
-| Flat minima | argued | Not compared on this page. For a model linear in its weights, rescaling the weights by `c` keeps every output, divides the curvature of the loss by `c²` and multiplies the distance to the fit by the size of `c` (`flatter_is_farther`, [flat minima](../../connection-to-regularisation-losses-and-games/flat-minima/README.md)). So under a change of scale the flatter fit is the farther one, and flatness says nothing about this model until the units of its weights are fixed. |
+| Weight decay | proved | The model is linear in its weights over fixed features, so with a decay on the weights less decay gives a longer fit and a loss at least as flat (`less_decay_gives_a_longer_fit_in_a_flatter_loss`, [the habits of a linear model](../the-kernel/README.md#the-habits-of-training-for-any-model-linear-in-its-weights)). No run with weight decay is measured here. |
+| Flat minima | proved | The model is linear in its weights, and the curvature of its loss along a move is `‖predict move‖² + decay × ‖move‖²`. Less decay is flatter and farther (`less_decay_gives_a_longer_fit_in_a_flatter_loss`, [the habits of a linear model](../the-kernel/README.md#the-habits-of-training-for-any-model-linear-in-its-weights)). A rescaling of the weights changes the curvature and no output, so the units of the weights have to be fixed first (`flatter_is_farther`). |
 | Pruning | proved | Dropping weights that sit at zero never brings the fit nearer (Section 8, read backwards); with tight features it moves the fit farther by a known factor (Section 4). The cost on new inputs is not measured. |
 | Forgetting | proved | A gradient step on a second set of points changes the errors on the first only through the kernel between the two (`forgetting_goes_through_the_cross_kernel`, [pruning and forgetting](../../connection-to-generalisation-and-robustness/pruning-and-forgetting/README.md)). Not measured here. |
 | Edge of stability | proved | The threshold only, and not measured on this page. For the same model the error along a pattern shrinks exactly when the learning rate is below `2 / strength` (`stable_exactly_below_two_over_strength`; [The kernel](../the-kernel/README.md#one-direction-at-a-time)). Every run here uses one step size, one over the largest curvature, which is below it. |
@@ -391,9 +518,9 @@ The four claims of [the theorem for sines](../../the-squiggly-line-theorem/the-s
 
 ## 15. What is not shown
 
-- **A strict fall for real features.** Theorem 1 needs tight features. Theorem 5 gives only "never further". That the Fourier model comes close to tight is **measured**.
+- **A strict fall for real features.** Theorem 1 needs tight features. Theorem 5 gives only "never further", which cannot be made strict in general: new features at right angles to every error leave the travel as it was. A condition on the new features that is weaker than tightness is missing. That the Fourier model comes close to tight is **measured**.
 - **The rate of the fall.** No theorem gives it, and the predicted range for the exponent was missed.
-- **Steps.** No theorem links the number of steps to the travel.
+- **Steps.** The bounds are from the smallest and largest strength (Section 11), not from the travel, and they are far apart when the strengths are. No theorem gives the square of the travel: it holds only when one weak pattern carries the error, which is not stated as a hypothesis anywhere here.
 - **The cause of the large ratios.** That close inputs give a weak pattern is **argued** and measured at one size.
 - **Networks that learn their features.** Then the travel is not a straight line and none of this applies as stated (**open**).
 - **Losses other than squared error**, for the straight path and the step counts (**open** here).
@@ -430,6 +557,14 @@ No new theorem is claimed here: the results are linear least squares, with a mea
 - **Negative result.** The prediction that the slope of log travel against log size, over 129 to 1 025 weights, lies between −0.6 and −0.45. It was −0.6002. **failed**.
 - **New measurement.** In nested Fourier models on 20 points with random labels, the median travel fell from 1 290 at 21 weights to 0.198 at 1 025 (40 seeds). **measured**.
 - **New proof in Lean.** Two facts of linear least squares: features added with zero weights never move the nearest fit farther away, and the change of slope in training is at most the distance moved times the slope of the features. The proofs checked by Lean (`more_weights_never_move_the_fit_away`, `training_changes_the_slope_by_at_most_the_travel_times_the_slope_of_the_features`) were written for this book. **proved**.
+- **New proof in Lean.** A stronger tight kernel gives a strictly shorter trip, the number of
+  gradient steps lies between two numbers made from the smallest and largest strength, and
+  some move attains the bound on the change of slope
+  (`the_number_of_steps_to_a_tolerance_is_bounded_above_and_below_by_the_strengths`).
+  **proved**.
+- **Known.** Linear convergence of gradient descent on least squares at a rate set by the
+  smallest and largest eigenvalue of the kernel, and the equality case of the
+  Cauchy-Schwarz inequality.
 - **Known.** The minimum norm solution of linear regression, whose distance from the start the page calls travel.
 - **Known.** Lazy training: a very wide network fits close to where it starts (Jacot and others 2018; Du and others 2019; Chizat and others 2019).
 

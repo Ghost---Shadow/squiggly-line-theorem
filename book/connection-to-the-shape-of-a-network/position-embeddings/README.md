@@ -1,6 +1,6 @@
 # Position embeddings
 
-**Proofs:** [`RotaryPositions.lean`](RotaryPositions.lean), [`Positions.lean`](../the-lift/Positions.lean), and one theorem each about rotary and relative scores from [`EggCartonTransformer.lean`](../../connection-to-egg-cartons/the-egg-carton/EggCartonTransformer.lean) and [`LongContextBounds.lean`](../../connection-to-transformers/positions-that-carry-over/LongContextBounds.lean).
+**Proofs:** [`RotaryPositions.lean`](RotaryPositions.lean), [`PositionLimits.lean`](PositionLimits.lean), [`Positions.lean`](../the-lift/Positions.lean), and one theorem each about rotary and relative scores from [`EggCartonTransformer.lean`](../../connection-to-egg-cartons/the-egg-carton/EggCartonTransformer.lean) and [`LongContextBounds.lean`](../../connection-to-transformers/positions-that-carry-over/LongContextBounds.lean).
 **Experiments:** [`position_embeddings.ipynb`](position_embeddings.ipynb), with the predictions written before the first run in [`PREDICTIONS-position-embeddings.md`](PREDICTIONS-position-embeddings.md) and, for the theorems of `RotaryPositions.lean`, in [`PREDICTIONS-position-embeddings-proved-theorems.md`](PREDICTIONS-position-embeddings-proved-theorems.md).
 **In the repository:** the chapter [The lift](../the-lift/README.md) has the same Lean file. The page [The Fourier lift](../fourier-lift/README.md) has the case of one frequency.
 
@@ -326,6 +326,30 @@ theorem position_overlap_does_not_change_under_a_shift
 
 > **Key takeaway.** The sinusoidal signal carries the gap in its dot products. A head sees those dot products only if it does not put its own matrix between them.
 
+### Which matrices between two signals keep the gap rule
+
+*In plain words:* for one frequency, a score `signal(p) · (matrix × signal(q))` reads only the
+gap exactly when the matrix is a turn times a scale. The file is
+[`PositionLimits.lean`](PositionLimits.lean).
+
+```lean
+theorem matrix_score_of_one_frequency_reads_only_the_gap_exactly_when_the_matrix_is_a_turn_times_a_scale
+    (matrix : Fin 2 → Fin 2 → ℝ)
+    {frequency : ℝ}
+    (frequency_ne_zero : frequency ≠ 0) :
+    let reads_only_the_gap := ∀ position other_position shift : ℝ,
+      GET_MATRIX_SIGNAL_SCORE matrix frequency (position + shift) (other_position + shift)
+        = GET_MATRIX_SIGNAL_SCORE matrix frequency position other_position
+    let is_a_turn_times_a_scale := ∃ scale angle : ℝ,
+      matrix 0 0 = scale * cos angle ∧ matrix 0 1 = -(scale * sin angle)
+        ∧ matrix 1 0 = scale * sin angle ∧ matrix 1 1 = scale * cos angle
+    reads_only_the_gap ↔ is_a_turn_times_a_scale := by
+```
+
+*Why it is true.* Move both positions by a quarter turn and compare: the two diagonal entries
+must be equal and the other two opposite. The positions here are any real numbers. With whole
+positions and special frequencies (for one, `π`) more matrices would pass.
+
 ## 9. No two positions look more alike than one and itself
 
 ### Theorem 7. The overlap is at most the number of frequencies
@@ -383,6 +407,37 @@ theorem position_overlap_with_itself_equals_frequency_count
 **Measured**: largest difference from 16 was `1.8e-15`; with cosines only, 11.8.
 
 > **Key takeaway.** Every position gets a signal of the same size, and no other position overlaps it more.
+
+### No two whole positions tie
+
+```lean
+theorem position_overlap_is_less_than_the_frequency_count_unless_every_cosine_of_the_gap_is_one
+    (frequencies : Frequency → ℝ)
+    (position other_position : ℝ) :
+    let overlap := GET_POSITION_OVERLAP frequencies position other_position
+    let frequency_count : ℝ := Fintype.card Frequency
+    overlap < frequency_count
+      ↔ ∃ k, cos (frequencies k * (position - other_position)) ≠ 1 := by
+```
+
+```lean
+theorem distinct_whole_positions_overlap_by_less_than_the_frequency_count
+    (frequencies : Frequency → ℝ)
+    {first_frequency : Frequency}
+    {fraction : ℚ}
+    (is_that_fraction : frequencies first_frequency = fraction)
+    (fraction_ne_zero : fraction ≠ 0)
+    {position other_position : ℤ}
+    (positions_differ : position ≠ other_position) :
+    let overlap := GET_POSITION_OVERLAP frequencies position other_position
+    let frequency_count : ℝ := Fintype.card Frequency
+    overlap < frequency_count := by
+```
+
+*Why it is true.* The overlap reaches the count only if every cosine of the gap is one. A
+frequency that is a fraction, such as the first standard frequency 1, would need `π` to be a
+fraction. How far below the count the overlap stays is not bounded here: it comes as near as
+you like at large gaps.
 
 ## 10. Relative bias
 
@@ -451,6 +506,28 @@ reads them.
 **Measured** (200 draws): the window changed by exactly 0, the prefix by up to 2.6.
 
 > **Key takeaway.** Relative scores and a sliding window give a layer that treats every stretch of a sequence alike.
+
+### A rotary layer, whole
+
+```lean
+theorem rotary_attention_layer_does_not_change_under_a_shift
+    (frequencies : Pairs → ℝ)
+    (query_of key_of : Value → Pairs → PlanePoint)
+    (value : Value → Value)
+    (reads : ℤ → Finset ℤ)
+    (shift : ℤ)
+    (reads_move_with_the_shift : ∀ position,
+      reads (position + shift) = (reads position).image fun other => other + shift)
+    (inputs : PositionedSequence Value)
+    (position : ℤ) :
+    let layer := APPLY_ROTARY_ATTENTION frequencies query_of key_of value reads
+    let shifted_output := layer (SHIFT_TOKENS shift inputs) (position + shift)
+    let plain_output := layer inputs position
+    shifted_output = plain_output := by
+```
+
+*Why it is true.* The rotary score of two tokens is a score of the two tokens and the gap
+(Theorem 2), so Theorem 10 applies.
 
 ## 11. The learned table
 
@@ -659,14 +736,10 @@ line conjecture. See [the audit](../../what-is-not-here/an-audit-of-the-connecti
 - **A rotary score of many pairs as a formula.** Theorem 1 gives shift invariance.
   Writing the score as a sum of cosines of the gap is **argued**, not in Lean.
 - **When many pairs together repeat.** Theorem 13 is about one pair. **Open** here.
-- **A tie of sinusoidal signals.** That distinct positions never reach the frequency
-  count for suitable frequencies (for example one an irrational multiple of `π`) is not
-  in Lean.
-- **The layer with rotary scores.** Theorem 10 takes a score of the two tokens and the
-  gap. That a rotary score is one is Theorem 2 read in words; the two are not joined in
-  Lean.
-- **A signal with a matrix between.** That a matrix between two signals breaks the gap
-  rule is one hand example and one trained model. Which matrices keep it is not in Lean.
+- **How near two sinusoidal signals come.** Distinct whole positions never reach the frequency
+  count; no gap below it is proved.
+- **Score matrices for many frequencies.** Section 8 settles one frequency. Which larger
+  matrices keep the gap rule is not in Lean.
 - **A learned table with other optimisers.** Theorem 12 is for plain gradient descent.
   With weight decay unread rows do move (**measured**, Section 12). That a table fails
   past its length is **measured** in one toy task.

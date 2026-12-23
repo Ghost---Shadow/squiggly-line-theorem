@@ -131,7 +131,7 @@ WORDS = {
     "normalisation": ("none", "batch", "layer", "other"),
     "norm_placement": ("pre", "post", "none"),
 }
-FLAGS = ("stops_on_held_out_data", "skips", "augmentation", "recurrent", "final_norm")
+FLAGS = ("stops_on_held_out_data", "skips", "augmentation", "recurrent", "final_norm", "reads_all_positions")
 # one whole number of at least one for every convolution layer
 LISTS = ("conv_kernel_sizes", "conv_dilations", "conv_strides")
 # key -> (smallest, largest) allowed
@@ -332,6 +332,10 @@ def get_learning_rate_entry(settings, formulas):
     if len(measured) == 1:
         formula += f"; the sharpness was measured at one moment only ({measured[0]}) and may move in training"
     new = half if old < quarter * (1 - slack) else LEFT
+    if new == half:
+        formula += ("; try a quarter of the ceiling as well and keep the better: on one small MNIST network"
+                    " trained with momentum (measured, three seeds) half the ceiling ended worse than the old"
+                    " rate and a quarter ended better")
     return get_entry("learning_rate", old, new, "O2", LINEAR, formula, measured)
 
 
@@ -513,6 +517,9 @@ def get_initialisation_entry(settings):
         return get_entry("initialisation", product, new, "A1", label, formula, measured, missing)
 
     normalisation = settings.get("normalisation")
+    if settings.get("recurrent", False):
+        return get_initialisation(NOT_DECIDED, "A1 is about layers one after another, each used once; a recurrent"
+                                  " layer is used at every position and the checklist has no rule for it")
     if normalisation is None:
         return get_initialisation(NOT_DECIDED, "A1 depends on whether there is normalisation", ["normalisation"])
     if normalisation != "none":
@@ -580,6 +587,7 @@ def get_batch_entry(settings):
 
 # Architecture: the theorems of the page "Real architectures" (RealArchitectures.lean).
 
+NEAR = 1.25         # margin: a number within this factor of a threshold is near it
 BUDGET = 1.0        # margin: the slope budget of a residual stack that has no normalisation (A16)
 CHANGE_SHARE = 0.9  # margin: the share of the squared change that the needed rank of F11 must hold
 
@@ -644,13 +652,20 @@ def get_residual_entry(settings):
                             " bound is not what holds the stack", measured)
     if total > BUDGET * (1 + 1e-9):
         factor = BUDGET / total
+        if settings.get("optimizer") in ADAPTIVE:
+            return get_residual(NOT_DECIDED, formula + f" is above the budget of {get_text_of(BUDGET)}, but the"
+                                " optimiser is adaptive: in a trial under Adam, multiplying every branch by"
+                                " budget / (blocks * slope) made the test error worse on all three seeds (measured)."
+                                f" If the stack diverges, compare a run with the factor {get_text_of(factor)}",
+                                measured)
         return get_residual(float(old * factor), formula + f" is above the budget of {get_text_of(BUDGET)}, and"
                             f" there is no normalisation: multiply every branch by {get_text_of(factor)}; the"
                             f" stack is then at most e ^ {get_text_of(BUDGET)} = {get_text_of(math.exp(BUDGET))}"
                             " times as steep as its input, at any depth. The budget holds the slope only:"
                             " under plain SGD a depth-64 stack scaled this way learned no more than a linear"
                             " model, a trained scale did not repair it, and Adam did (measured, one seed, one"
-                            " task)", measured)
+                            " task). Under plain SGD also raise the rate of the branch weights by the number of"
+                            " blocks", measured)
     return get_residual(LEFT, formula + f" is within the budget of {get_text_of(BUDGET)}", measured)
 
 
@@ -733,8 +748,8 @@ def get_window_entry(settings):
     kernels = settings["conv_kernel_sizes"]
     dilations = settings.get("conv_dilations") or [1] * len(kernels)
     strides = settings.get("conv_strides") or [1] * len(kernels)
-    label = ("proved for stride one and odd kernels: nothing outside the sum of the radii can change an"
-             " output; with strides the arithmetic is recollected")
+    label = ("proved, strides and pooling included: nothing outside the window of the convolutions changes"
+             " their output; a later layer that reads every position is not covered")
 
     def get_conv(new, formula, missing=()):
         return get_entry("conv_kernel_sizes", kernels, new, "A17", label, formula, missing=missing)
@@ -748,8 +763,15 @@ def get_window_entry(settings):
         return get_conv(NOT_DECIDED, formula + "; needs the size, in input positions, of what one output must"
                         " see", ["object_size"])
     needed = settings["object_size"]
+    if settings.get("reads_all_positions"):
+        return get_conv(LEFT, formula + "; a later layer reads every position, so no output is blind to any input"
+                        " and A17 does not apply (in a trial, following it here left the model at chance)")
     if window >= needed:
         return get_conv(LEFT, formula + f" >= {get_text_of(needed)}, the size of what one output must see")
+    if "reads_all_positions" not in settings:
+        return get_conv(NOT_DECIDED, formula + f" < {get_text_of(needed)}; needs whether a later layer (fully"
+                        " connected, attention) reads every position: if one does, A17 does not apply",
+                        ["reads_all_positions"])
     per_layer = (kernels[-1] - 1) * dilations[-1] * jump
     if per_layer <= 0:
         return get_conv("a larger kernel or a dilation", formula + f" < {get_text_of(needed)}, and a layer like"
@@ -758,6 +780,41 @@ def get_window_entry(settings):
     return get_conv(f"{more} more layer(s) like the last one, or a dilation", formula
                     + f" < {get_text_of(needed)}, the size of what one output must see: an output cannot"
                     f" depend on what is outside its window; a layer like the last one adds {per_layer}")
+
+
+def get_near_threshold(value, threshold):
+    """The sentence for a number within a factor NEAR of its threshold, or None. A threshold that is
+    barely passed decides as firmly as one passed by far; this says which of the two it was."""
+    if value is None or not value or not 1 / NEAR <= value / threshold <= NEAR:
+        return None
+    return (f"{get_text_of(float(value))} is within a factor {get_text_of(NEAR)} of the threshold"
+            f" {get_text_of(float(threshold))}: another measurement could decide the other way. Measure it again"
+            " with more batches, or run both settings")
+
+
+def add_near_thresholds(entries, settings):
+    by_name = {entry["hyperparameter"]: entry for entry in entries}
+    checks = []
+    if "parameters" in by_name and "train_examples" in settings and "outputs" in settings:
+        ratio = settings["parameters"] / (settings["train_examples"] * settings["outputs"])
+        checks += [("parameters", ratio, 0.5), ("parameters", ratio, 2)]
+    product = by_name.get("initialisation", {}).get("old")
+    if settings.get("normalisation") == "none" and not settings.get("recurrent", False):
+        checks += [("initialisation", product, 0.5), ("initialisation", product, 2)]
+    if settings.get("activation") == "relu":
+        checks.append(("activation", settings.get("dead_unit_share"), 0.1))
+    if settings.get("clip_norm"):
+        checks.append(("learning_rate", settings.get("clipped_share"), 0.1))
+    ceiling = by_name.get("learning_rate", {})
+    if ceiling.get("rule") == "O1" and ceiling.get("new") != NOT_DECIDED:
+        ceilings = [2 * (1 + settings["momentum"]) / settings[key]
+                    for key in ("sharpness_after_start", "sharpness_at_start") if settings.get(key, 0) > 0]
+        if ceilings:
+            checks.append(("learning_rate", settings["learning_rate"], ceilings[0]))
+    for name, value, threshold in checks:
+        sentence = get_near_threshold(value, threshold)
+        if sentence and name in by_name:
+            by_name[name]["near_threshold"] = sentence
 
 
 def get_repository_report(settings, formulas):
@@ -772,9 +829,11 @@ def get_repository_report(settings, formulas):
         for key, rule in (("learning_rate", "O1"), ("warmup_steps", "O3")):
             if key in settings:
                 entries.append(get_entry(key, settings[key], NOT_DECIDED, rule, "no rule is about a recurrent model",
-                                         "O1 to O3 come from a model that is linear in its weights; the book has no"
-                                         " result on the training of a recurrent model, where the same weights act"
-                                         " at every position"))
+                                         "O1 to O3 come from a model that is linear in its weights, and here the same"
+                                         " weights act at every position. The book has one result on such a weight"
+                                         " (one weight, one input: its largest stable rate falls geometrically with"
+                                         " the number of steps when the weight is above 1) and none on a whole"
+                                         " recurrent network"))
     elif "learning_rate" in settings:
         entries.append(get_learning_rate_entry(settings, formulas))
         new_rate = entries[-1]["new"]
@@ -824,6 +883,7 @@ def get_repository_report(settings, formulas):
         if key in settings:
             entries.append(get_entry(key, settings[key], NOT_DECIDED, rule, "",
                                      "no rule of the checklist gives a value"))
+    add_near_thresholds(entries, settings)
     # where each old value was read, if the settings file says so
     places = settings.get("read_from", {})
     for entry in entries:
@@ -849,6 +909,8 @@ def get_table(entries):
         if entry["label"]:
             lines.append("    label: " + entry["label"])
         lines.append("    " + entry["formula"])
+        if "near_threshold" in entry:
+            lines.append("    near the threshold: " + entry["near_threshold"])
         if "read_from" in entry:
             lines.append("    read from: " + entry["read_from"])
         if entry["measured"]:

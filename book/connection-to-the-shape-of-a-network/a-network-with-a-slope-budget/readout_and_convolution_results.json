@@ -1,0 +1,36 @@
+{
+ "V1": {
+  "held": true,
+  "largest_relative_difference": 1.6941144655252494e-15
+ },
+ "V2": {
+  "held": true,
+  "largest_zero_padded_over_circular": 0.9709,
+  "tap_sum_over_exact": [
+   1.936,
+   2.117,
+   2.235,
+   2.111,
+   2.059
+  ]
+ },
+ "R1": {
+  "held": true,
+  "steps": 300,
+  "steps_that_raised_the_loss": 0,
+  "loss_first": 2.303,
+  "loss_last": 0.05788,
+  "seconds": 10.37
+ },
+ "R2": {
+  "held": true,
+  "cross_entropy_readout": 0.9672000000000001,
+  "model_prediction": 0.9562,
+  "after_100_steps": 0.9667
+ },
+ "R-control": {
+  "held": false,
+  "step_8_times_longer_raised_the_loss_this_often": 0
+ },
+ "seconds": 46
+}

@@ -175,7 +175,7 @@ failed). **n/a** means the question cannot be asked of this model, or is asked o
 | Warp | proved | for the network itself: each input of the unit interval can be moved by at most `1 / 2^L`, staying in the interval, to where `L` tent layers give the target's value (`tent_layers_fit_any_target_after_a_small_warp`). |
 | Learns faster | open | the weights of the tent are chosen, not trained. A first answer for tied weights is on the page [looped transformers](../../connection-to-transformers/looped-transformers/README.md): a looped tent layer trained by Adam from near the tent did not fit from three loops on. A stack with weights of its own in each layer, trained from random weights, is not run. |
 | Double descent | open | nothing is trained here. The page [looped transformers](../../connection-to-transformers/looped-transformers/README.md) measures a peak against the loop count when the output of every loop is kept and a read-out is trained; whether the test error of a trained ReLU network peaks where its number of pieces equals the number of points is not run. |
-| Robustness | argued | the slope tax: a squeezed model is nearer to a label only by being steeper, so a small change of the input can move its output by the slope limit times the change. Read this way the sandwich is the robustness cost of squeezing; [the dimpled manifold](../../connection-to-generalisation-and-robustness/the-dimpled-manifold/README.md) proves it for its own model. |
+| Robustness | proved | `L` tent layers move by at most `2^L` per unit of input (`a_stack_of_tent_layers_has_slope_limit_two_to_the_layers`, [`VariantRows.lean`](../../the-squiggly-line-theorem/any-function/VariantRows.lean)). The bound grows with the depth, as claim 1 says it must. |
 | Spectral bias | open | not studied on this page: whether the model learns its low frequencies before its high ones ([spectral bias](../../fundamentals-strong-directions-first/spectral-bias/README.md) does it for a fixed kernel). |
 | Benign overfitting | open | The weights of the tent are chosen, not trained, and a ReLU network is not linear in its weights, so the theorems for a fixed kernel do not cover it. A trained ReLU network is not a row of the table yet. The page of the habit is [fitting the noise without paying](../../connection-to-generalisation-and-robustness/fitting-the-noise-without-paying/README.md). |
 | Depth separation | proved | a network with one hidden layer needs `2^L` units to stay within one half of what `L + 1` tent layers draw (`depth_separation`; [width cannot keep up](#width-cannot-keep-up)). |
@@ -240,6 +240,12 @@ curve grows about ninefold. An older script in this repository, with a
 different setup, found a modest growth. So "depth makes a random network
 squigglier" is not a safe sentence without naming the scale. Nothing
 about random weights is proved here.
+
+A **trained** ReLU network is not a row of the tables. **open**. A row needs its own page with a claim and a
+measurement for each column, the habits included (learning speed, double descent, benign overfitting, weight
+decay, pruning, forgetting, the edge of stability, the shared kernel). The theorems for a fixed kernel do not
+cover it, because a ReLU network is not linear in its weights, so most of those cells can only come from
+training runs with predictions written first, which have not been made.
 
 ## Check yourself
 

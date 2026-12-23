@@ -1,6 +1,6 @@
 # A denoiser that runs heat backwards
 
-**Proofs:** [`HeatBackwards.lean`](HeatBackwards.lean) and, for Section 12, [`LinearDenoiser.lean`](LinearDenoiser.lean) and [`MatrixDenoiser.lean`](MatrixDenoiser.lean).
+**Proofs:** [`HeatBackwards.lean`](HeatBackwards.lean), for several dimensions and the density [`SeveralDimensions.lean`](SeveralDimensions.lean), and, for Section 12, [`LinearDenoiser.lean`](LinearDenoiser.lean) and [`MatrixDenoiser.lean`](MatrixDenoiser.lean).
 **Experiments:** [`heat_backwards.ipynb`](heat_backwards.ipynb) and, for Section 12, [`linear_denoiser.ipynb`](linear_denoiser.ipynb) and [`matrix_denoiser.ipynb`](matrix_denoiser.ipynb) ([predictions](PREDICTIONS-heat-backwards-matrix.md)), with the predictions written before each run in [`PREDICTIONS-heat-backwards.md`](PREDICTIONS-heat-backwards.md), [`PREDICTIONS-linear-denoiser.md`](PREDICTIONS-linear-denoiser.md) and [`PREDICTIONS-linear-denoiser-followup.md`](PREDICTIONS-linear-denoiser-followup.md).
 **In the repository:** the ideal denoiser is defined in [`Averaging.lean`](../../connection-to-transformers/test-time-compute/Averaging.lean), heat in [`HeatEquation.lean`](../heat/HeatEquation.lean), the squeeze in [`Compression.lean`](../../the-squiggly-line-theorem/any-function/Compression.lean), the matrix denoiser in [`MatrixDenoiser.lean`](MatrixDenoiser.lean).
 
@@ -127,7 +127,7 @@ squared distances over twice the noise squared, and the values are the training 
 [Ensembles and the ideal denoiser](../../connection-to-ensembles-and-diffusion/ensembles-and-the-denoiser/README.md)).
 A diffusion model trains a network on `denoising_loss` at many noise levels and makes new
 points by running `sampler_step` from much noise to none ([@sohldickstein2015deep],
-[@song2019generative], [@ho2020denoising], [@song2021score], **recollected**).
+[@song2019generative], [@ho2020denoising], [@song2021score]).
 
 Sections 4 to 8 are for points on a line (one input, one output), except where a statement
 says any number of dimensions. Section 9 is for curves of one input. The notebook also
@@ -472,6 +472,34 @@ theorem two_examples_reach_that_slope_at_the_point_half_way
 
 *Read aloud:* half way between two examples the slope is `(gap / (2 × noise_level))²`.
 
+### The slope in several dimensions
+
+> In any number of dimensions the slope of the ideal denoiser is a matrix: the spread of
+> the training points about the output in every pair of directions (the weighted
+> covariance), over the noise squared (**proved**).
+
+```lean
+theorem ideal_denoiser_in_any_number_of_dimensions_has_the_slope_of_the_weighted_covariance_over_noise_squared
+    (noise_level : ℝ)
+    (examples : Examples → Space)
+    (noisy_input : Space) :
+    let scores := fun j =>
+      -‖noisy_input - examples j‖ ^ 2 / (2 * noise_level ^ 2)
+    let shares := APPLY_SOFTMAX scores
+    let denoised := DENOISE_IDEALLY noise_level examples noisy_input
+    let offset := fun i => examples i - denoised   -- from the output to an example
+    let covariance :=
+      ∑ i, shares i • (innerSL ℝ (offset i)).smulRight (offset i)
+    let denoiser := DENOISE_IDEALLY noise_level examples
+    HasFDerivAt denoiser ((noise_level ^ 2)⁻¹ • covariance) noisy_input := by
+```
+
+*Read aloud:* with the shares as weights, a small step of the noisy input moves the output
+by the sum of each share times the part of the step along that example's offset from the
+output, times the offset, over the noise squared. The reason is that a step changes the
+score of an example by its offset from the input, and only the part above the average
+score change moves a share.
+
 **Idea of the proof.** The denoiser is a ratio: the training points summed with their
 bells, over the bell sum. The slope of one bell is the bell times the offset of its centre
 from the input, over the noise squared. Take the slope of the ratio and collect terms: what
@@ -613,6 +641,62 @@ The formula is from [@robbins1956empirical], who credits Tweedie, and the name i
 the log density, the score ([@vincent2011connection], **recollected**). It also says what
 a denoiser needs to know: not the clean curve, only which way the density of the noisy
 points rises. That density is smooth, because it has been heated.
+
+### The same for heat
+
+> Add noise of variance `2 × time` to a training point picked at random. The density of
+> what comes out is one bell per training point, averaged: the training points heated for
+> `time`. Heating it for longer gives the density at more noise, and Tweedie's formula
+> holds with `2 × time` in the place of the noise squared (**proved**).
+
+```lean
+theorem the_average_over_noisy_points_is_the_integral_against_the_heated_density
+    (time : ℝ≥0)
+    (time_pos : 0 < time)
+    (examples : Examples → ℝ)
+    (test : ℝ → ℝ)
+    (test_is_measurable : Measurable test)
+    (ceiling : ℝ)
+    (test_is_bounded : ∀ point, |test point| ≤ ceiling) :
+    let count := (Fintype.card Examples : ℝ)
+    let average_over_noisy_points :=
+      count⁻¹ * ∑ i, APPLY_HEAT time test (examples i)
+    let integral_against_the_density :=
+      ∫ point, test point * GET_HEATED_DENSITY time examples point
+    average_over_noisy_points = integral_against_the_density := by
+```
+
+```lean
+theorem heating_the_density_of_the_noisy_points_gives_the_density_at_more_noise
+    (time more_time : ℝ≥0)
+    (time_pos : 0 < time)
+    (more_time_pos : 0 < more_time)
+    (examples : Examples → ℝ) :
+    let density := GET_HEATED_DENSITY time examples
+    let density_at_more_noise := GET_HEATED_DENSITY (time + more_time) examples
+    APPLY_HEAT more_time density = density_at_more_noise := by
+```
+
+```lean
+theorem tweedies_formula_holds_for_the_heated_density_of_the_training_points
+    [Nonempty Examples]
+    (time : ℝ≥0)
+    (time_pos : 0 < time)
+    (examples : Examples → ℝ)
+    (noisy_input : ℝ) :
+    let noise_level := Real.sqrt (2 * time)
+    let log_density := fun input : ℝ =>
+      Real.log (GET_HEATED_DENSITY time examples input)
+    let score := deriv log_density noisy_input
+    let denoised := DENOISE_IDEALLY noise_level examples noisy_input
+    denoised = noisy_input + 2 * time * score := by
+```
+
+*Read aloud (the three):* for every bounded function, its average over the noisy points is
+its integral against `GET_HEATED_DENSITY`; heat for more time turns that density into the
+density for the two times added; and the ideal denoiser is the input plus `2 × time` times
+the slope of the logarithm of the density. The second holds because two bells multiply to
+a bell, by completing the square.
 
 ## 9. Heat cannot be undone
 
@@ -855,6 +939,48 @@ ideal denoiser can be written down from two properties of the network
 ([@kamb2025analytic]). This page adds only the slope the ideal denoiser needs (Theorem 3),
 the miss a slope limit forces (Theorem 1), and one measured network that stays under that
 slope where the loss has no points.
+
+### Follow-ups: more points, copying, and which slope is learned first
+
+The predictions were written first, in
+[`PREDICTIONS-heat-backwards-followups.md`](PREDICTIONS-heat-backwards-followups.md). All
+are **measured**, and most of them **failed**. The ensembles of
+[`heat_followups_points.ipynb`](heat_followups_points.ipynb) and
+[`heat_followups_copying.ipynb`](heat_followups_copying.ipynb) use a batch of 1 024 where
+the run above used 4 096, three seeds each.
+
+**More training points for `sin(12x)`.** The ratio of the median distance to the line,
+`sin(12x)` over `sin(3x)`, was 1.5, 2.1 and 3.1 at 64 points and 2.5, 2.8 and 2.6 at 1 024:
+the median at 64 points is under 3, so the prediction **failed** again. With 1 024 points the
+median vertical error of the `sin(12x)` samples was still 0.59 to 0.72, where under 0.1 was
+predicted. More points did not give the steep line to this network in 30 000 steps.
+
+![Median vertical error of the samples for the lines sin(3x) and sin(12x), with 64 and 1 024 training points, three seeds each; the error for sin(12x) stays near 0.6 with either.](more-points-for-sin12x.png)
+
+**When the network copies.** The median share of samples within 0.05 of a training point was
+0.66, 0.48, 0.40 and 0.33 with 8, 16, 32 and 64 points. It did not rise with more points
+(the prediction held), and at 8 points it stayed under the 0.9 that counts as copying (the
+prediction **failed**). With three times as many steps the shares at 8 points were 0.91,
+0.63 and 0.71: one network of three copies, the median does not
+([`heat_followups_copying_long.ipynb`](heat_followups_copying_long.ipynb), a second
+prediction written after the first failed, and also **failed**). Reported with no
+prediction: on fresh points of the line the denoising loss of the longer training was
+higher for every seed and noise level but one, by up to 17%. So fitting the 8 points harder
+did not help on new points of the line.
+
+![The share of samples within 0.05 of a training point against the number of training points, falling from about 0.66 at 8 points to 0.33 at 64.](copying-against-points.png)
+
+**Which slope is learned first.** For the two points of the first table, five seeds, the
+step from which the slope half way stays within 20% of its value at step 20 000 was a median
+of 19 600, 19 600, 19 400, 12 300 and 19 200 at the noises 2, 1, 0.5, 0.2 and 0.1. Both
+predictions (a later time at a lower noise, and at least three times later at 0.1 than at 2)
+**failed**. The measure was a poor one: at most levels the slope still wandered by more
+than 20% at the end, so the time is mostly the last wobble. Reported with no prediction, computed
+after the run: the first step at which the slope came within 20% of its final value was a
+median of 200, 200, 500, 5 200 and 1 800. The gentle slopes were reached first, and the
+steep ones some ten times later.
+
+![The slope half way between two training points over its final value against the training step, for five noise levels.](order-of-learning.png)
 
 ## 12. A denoiser you can train on paper
 
@@ -1499,6 +1625,14 @@ a network the decay is on the weights of every layer and not on a gain, and it d
 something else: it made the ends of the curve straighter. The theorem is for the linear
 model only.*
 
+**The decay on the last layer only.** The same setting, five seeds, decay on the weights and
+bias of the last layer: the median matched noise was 0.498, 0.498, 0.498 and 0.511 at the
+decays 0, 0.003, 0.01 and 0.03. It did not fall, but it rose by 3%, where a rise of 20% was
+predicted, so the prediction **failed**. With the decay on every layer the medians were
+0.498, 0.471, 0.465 and 0.465, the failure of P3 again, now on five seeds (**measured**,
+[`heat_followups_decay_depth.ipynb`](heat_followups_decay_depth.ipynb), graph in the part
+on depth below).
+
 ### Theorem 15 (pruning a direction costs its best gain times its spread)
 
 > Setting the gain of a direction to zero raises the loss by `best_gain × spread`, which
@@ -1655,7 +1789,7 @@ theorem a_stack_of_linear_layers_is_one_gain
 Mathlib's theorem on the sum of two independent Gaussian numbers. It is the statement
 "the density of the noisy points is the heated density of the clean points" for a bell:
 heat for the time `noise² / 2` widens a bell of variance `spread` to the variance
-`spread + noise²`. For other densities that statement is still not in Lean. The third is
+`spread + noise²`. For a finite training set the statement is in Section 8. The third is
 an induction on the number of layers.
 
 **What it says about depth.** For bell-shaped data no denoiser of any depth or shape
@@ -1664,8 +1798,36 @@ points the ideal denoiser is one tanh unit, exactly (Theorem 2). And on a line t
 denoiser of any training set keeps the order of its inputs (Theorem 3), so it has no
 turns, and turns are what a layer buys in the chapter
 [Depth against width](../../fundamentals-depth-against-width/depth-against-width/README.md).
-So in these cases depth buys nothing. Whether it buys something for a denoiser of points
-in many dimensions is **open** here.
+So in these cases depth buys nothing.
+
+**In many dimensions** the ideal denoiser is one linear layer, a softmax and one linear
+layer, so a model with softmax units needs no depth either:
+
+```lean
+theorem the_ideal_denoiser_in_any_number_of_dimensions_is_one_hidden_softmax_layer
+    (noise_level : ℝ)
+    (examples : Examples → Space)
+    (noisy_input : Space) :
+    let weights := fun i => (noise_level ^ 2)⁻¹ • examples i
+    let bias := fun i => -‖examples i‖ ^ 2 / (2 * noise_level ^ 2)
+    let hidden := APPLY_SOFTMAX fun i => ⟪weights i, noisy_input⟫ + bias i
+    let two_layers := ∑ i, hidden i • examples i
+    DENOISE_IDEALLY noise_level examples noisy_input = two_layers := by
+```
+
+*Read aloud:* score each example by a linear function of the noisy input, take the softmax,
+and return the examples with those weights. The squared length of the input is the same in
+every score, so the softmax does not see it (**proved**).
+
+With ReLU units depth did buy something (**measured**, three seeds): for 64 points in 16
+dimensions, one hidden layer of 512 units left 2.5, 2.2 and 2.0 times as much loss above the
+ideal denoiser as three layers with about as many parameters, at the noises 0.7, 1 and 1.5
+(both predictions held). Layer normalisation on the three layers changed that excess by a
+factor of 0.50, 0.70 and 0.88; the prediction of at most 1.5 either way **failed** at the
+noise 0.7, where it halved the excess
+([`heat_followups_decay_depth.ipynb`](heat_followups_decay_depth.ipynb)).
+
+![Left: the noise of the ideal denoiser nearest to a trained network against its weight decay, on the last layer only and on every layer, with the linear rule. Right: the loss above the ideal denoiser against the noise for one layer, three layers and three layers with layer normalisation.](decay-and-depth.png)
 
 ![Three panels. Left: the mean of the clean point in 40 bins of the noisy point for bell-shaped data, dots on the straight line best gain times input. Middle: the same for clean points that are minus one or one; the dots follow a tanh and not the best straight line. Right: the histogram of the noisy points on the bell of variance 2.14.](bell-denoiser-is-linear.png)
 
@@ -1694,7 +1856,7 @@ recipe.
   without noise in its loss has none of the three for nothing.
 
 What the recipe does not reach is on this page too. The linear denoiser cannot copy a
-training set or follow the tanh of two points, and the three rows that are still
+training set or follow the tanh of two points, and the rows that are still
 measured (benign overfitting, and the network halves of spectral bias and double
 descent) are about that part. Two of the four predictions about networks failed, and
 one of them (weight decay) is a statement that is proved for the linear model. So a
@@ -1795,19 +1957,14 @@ measured.
 
 ## What is not shown
 
-- Theorems 1, 2, 3 and 5 are for points on a line. Theorems 4 and 7 (the scale law) are
-  for any number of dimensions. The slope of the ideal denoiser in several dimensions is a
-  matrix, the spread of the training points in every direction over the noise squared, and
-  nothing about it is proved here. The matrix denoiser of Section 12 is proved for
+- Theorems 1, 2 and 5 are for points on a line. Theorem 3 and Theorems 4 and 7 (the scale
+  law) hold in any number of dimensions. The matrix denoiser of Section 12 is proved for
   coordinates that are uncorrelated and noise of the same size in every direction; the
   formula `S (S + noise² I)⁻¹` in other coordinates is **recollected**.
 - Theorem 2 is for two training points. With more points, lowering the noise is not a
   squeeze of one curve: each pair of neighbours has its own gap.
-- Theorem 6 is about curves and their waves. That the density of the noisy points is the
-  heated density of the clean points is proved here only in the form "every wave measured
-  on the points fades" (`noise_on_the_points_fades_every_wave_measured_on_them`). The
-  statement about densities themselves is in Lean only for a bell (Theorem 17: a bell
-  heated is a wider bell).
+- Theorem 6 is about curves and their waves. The density of the noisy points being the
+  heated density of the training points is proved on a line, not in several dimensions.
 - Nothing is proved about a trained network that is not linear. Section 11 and the
   network halves of Section 12 are **measured** on small networks, one seed each, and two
   of the four predictions about networks in Section 12 failed. Why a trained network
@@ -1819,10 +1976,10 @@ measured.
   C13). Each failed in a tolerance or in the wording of the check, and the captions under
   Theorem 8, the corollary of Theorem 2 and Theorem 10 say how. They are not counted as
   passed.
-- Two rows of the table below are not settled by a proof. Benign overfitting is
-  **measured** only. Depth is settled for the cases of Theorem 17 (bell-shaped data, two
-  points, points on a line) and is **open** for points in many dimensions. Normalisation
-  was not studied.
+- Two rows of the table below are not settled by a proof for a network that is trained.
+  Benign overfitting is **measured** only. Depth is settled for softmax units (one hidden
+  layer is the ideal denoiser) and only **measured** for ReLU units. Normalisation was
+  measured in one setting.
 
 ## The four claims on this page
 
@@ -1843,11 +2000,11 @@ failed). Where a claim is proved in both directions, ✅ marks what is proved to
 | Learns faster | proved | Theorem 13, for the linear denoiser: with more noise the fit is nearer to a start at zero and each step multiplies the gap by a smaller factor. Theorem 8: the number of steps is set by the factor. **Measured** for a network, one seed: 60 steps to within 10% of the ideal loss at the noise 0.25, and 20 at the noises 0.5, 1 and 2 (the prediction held; the loss was measured every 20 steps). |
 | Double descent | 🟨 measured, ❌ proved false | ❌ Theorem 10: a gain fitted with the loss averaged over the noise costs at most `(sample_spread − spread)² / (spread + noise²)` extra on new points, so no small spread can blow the fit up. **Measured** (a linear denoiser in 40 dimensions, medians of 20 repeats): fitted on all kicks the test loss has no peak, and fitted on one stored kick per point it peaks at 40 training points, at 225 times its value at 200. One part of the prediction failed (the caption under Theorem 10). |
 | Robustness | proved | Theorem 2: for two training points the smallest change of the input that changes the answer is divided by the square of the factor by which the noise falls. Theorem 3: the slope is at most half the width of the data over the noise, squared, and two points reach it. The fitted linear denoiser has a slope below 1 at every noise level (Theorem 12). |
-| Spectral bias | proved | Theorem 13, for the linear denoiser: the direction with more spread is learned first, and noise brings the clocks of two directions nearer (`(strong + noise²) / (weak + noise²)` against `strong / weak`). **Measured** for a network: Section 11, one network and one seed: after training, the network has the slope of the ideal denoiser where that is gentle (0.23 against 0.25 at the noise 2) and not where it is steep (3.8 against 100 at the noise 0.1, and 3.0 against 400 at 0.05). The order in which the two parts are learned during training was not measured. |
-| Benign overfitting | measured | Section 11, one network and one seed for each line. A perfect fit is not benign here: the ideal denoiser, which no model beats on the loss, copies its training set (Theorem 4, and all 2 000 samples within 0.05 of a training point). The trained network does not reach that fit, and 60% of its samples are new points within 0.05 of the line. A network trained until it copies was not measured. |
-| Depth separation | ❌ proved false | Theorem 17: a stack of linear layers is one gain, and for bell-shaped data one gain in each direction is the ideal denoiser. Theorem 2: for two training points the ideal denoiser is one tanh unit. Theorem 3: on a line the ideal denoiser keeps the order of its inputs, so it has no turns for depth to buy. For points in many dimensions the question is **open**. |
-| Skip and norm | proved | Theorem 11: from a start at zero the trip is `noise² / (spread + noise²)` with a skip and `spread / (spread + noise²)` without, so the skip is the shorter trip exactly when `noise² < spread`. **Measured** for a network, one seed: after 200 steps the skip had the lower loss at the noise 0.1 and the higher at the noise 3 (the prediction held). Normalisation was not studied. |
-| Weight decay | ✅ proved, 🟥 refuted | ✅ Theorem 14, for the linear denoiser: the penalty `decay × gain²` gives the loss at the squared noise `noise² + decay`. 🟥 For a tanh network the prediction that weight decay acts like more noise failed: the noise of the ideal denoiser nearest to the network went from 0.478 to 0.459 as the decay rose from 0 to 0.03, where a rise was predicted (one seed). |
+| Spectral bias | proved | Theorem 13, for the linear denoiser: the direction with more spread is learned first, and noise brings the clocks of two directions nearer (`(strong + noise²) / (weak + noise²)` against `strong / weak`). **Measured** for a network: Section 11: after training, the network has the slope of the ideal denoiser where that is gentle (0.23 against 0.25 at the noise 2) and not where it is steep (3.8 against 100 at the noise 0.1). The order in which the slopes are learned was measured on five seeds and both predictions **failed**; the measure wandered too much to show an order. |
+| Benign overfitting | measured | Section 11. A perfect fit is not benign here: the ideal denoiser copies its training set (Theorem 4, and all 2 000 samples within 0.05 of a training point). Trained networks did not reach that fit: with 8 points and three times the steps one of three did (91% of its samples within 0.05), and the loss on fresh points of the line was not lower for the longer training (**measured**, three seeds; the predictions of copying **failed**). |
+| Depth separation | ❌ proved false | Theorem 17: a stack of linear layers is one gain. Theorem 3: on a line the ideal denoiser keeps the order of its inputs, so it has no turns for depth to buy. In any number of dimensions the ideal denoiser is one hidden softmax layer (`the_ideal_denoiser_in_any_number_of_dimensions_is_one_hidden_softmax_layer`). With ReLU units three layers had half the excess loss of one in 16 dimensions (**measured**, three seeds), which is about training and width and not about what can be represented. |
+| Skip and norm | proved | Theorem 11: from a start at zero the trip is `noise² / (spread + noise²)` with a skip and `spread / (spread + noise²)` without, so the skip is the shorter trip exactly when `noise² < spread`. **Measured** for a network, one seed: after 200 steps the skip had the lower loss at the noise 0.1 and the higher at the noise 3 (the prediction held). Layer normalisation on a three-layer network in 16 dimensions lowered the excess loss to between 0.50 and 0.88 of it (**measured**, three seeds; the prediction of at most 1.5 either way **failed**). |
+| Weight decay | ✅ proved, 🟥 refuted | ✅ Theorem 14, for the linear denoiser: the penalty `decay × gain²` gives the loss at the squared noise `noise² + decay`. 🟥 For a tanh network the prediction that weight decay acts like more noise failed: the noise of the ideal denoiser nearest to the network went from 0.478 to 0.459 as the decay rose from 0 to 0.03, where a rise was predicted (one seed). With five seeds and the decay on the last layer only it rose from 0.498 to 0.511, under the predicted 20%: **failed** as well. |
 | Flat minima | proved | Theorem 16: with less noise the fit is flatter (the sharpness `2 × (spread + noise²)` is smaller) and farther from a start at zero. With the gain written as `scale × weight` the sharpness is multiplied by `scale²` and the steps are the same once the learning rate is divided by `scale²`, so only `learning_rate × sharpness` says something about the model. |
 | Pruning | proved | Theorem 15: setting the gain of a direction to zero costs `spread² / (spread + noise²)`, at most `spread² / noise²`. |
 | Forgetting | proved | Theorem 9: a gain moved from the best gain of one noise level to that of another costs the first level `(spread + noise²) × move²`, and one gain for two noise levels is the best gain at the root mean square of the two noises. |
@@ -1877,13 +2034,22 @@ eleven of which pass; C3, C11 and C13 fail as they were written, and the noteboo
 that. It prints whether each of the hypotheses P1 to P4 held against
 [`PREDICTIONS-linear-denoiser.md`](PREDICTIONS-linear-denoiser.md) and
 [`PREDICTIONS-linear-denoiser-followup.md`](PREDICTIONS-linear-denoiser-followup.md).
-Its numbers are in [`linear_denoiser_results.json`](linear_denoiser_results.json).
+Its numbers are in [`linear_denoiser_results.json`](linear_denoiser_results.json). The three
+failed checks, written again, are in
+[`linear_denoiser_rewritten.ipynb`](linear_denoiser_rewritten.ipynb) (a few seconds on a processor).
 
 ```bash
 jupyter nbconvert --to notebook --execute --inplace book/connection-to-heat-and-smoothing/a-denoiser-that-runs-heat-backwards/matrix_denoiser.ipynb
 ```
 
 [`matrix_denoiser.ipynb`](matrix_denoiser.ipynb) checks the theorems about the matrix denoiser on the processor in a few seconds. Its numbers are in [`matrix_denoiser_results.json`](matrix_denoiser_results.json).
+
+The follow-ups are in [`heat_followups_decay_depth.ipynb`](heat_followups_decay_depth.ipynb),
+[`heat_followups_points.ipynb`](heat_followups_points.ipynb),
+[`heat_followups_copying.ipynb`](heat_followups_copying.ipynb),
+[`heat_followups_copying_long.ipynb`](heat_followups_copying_long.ipynb) and
+[`heat_followups_order.ipynb`](heat_followups_order.ipynb), each under five minutes on a
+graphics card.
 
 ## Check yourself
 
@@ -1978,6 +2144,8 @@ The theory of the ideal and the linear denoiser is known; what was made here is 
 - **New link.** Lowering the noise of the ideal denoiser of two training points is the squeeze of the book by the factor squared, so it gets nearer and steeper together. **proved**.
 - **Negative result.** The prediction that weight decay would make a trained tanh network act like the ideal denoiser of a higher noise failed: the matched noise went from 0.478 to 0.459 as the decay rose from 0 to 0.03. One seed. **failed**.
 - **Negative result.** Two further predictions written before a run failed: samples of a network trained on `sin(12x)` were to lie at least 3 times as far from their line as for `sin(3x)` (2.93), and with fresh noise the test loss at 40 points was to be under 1.5 times the loss at 200 (6.2 times). **failed**.
+- **Negative result.** Follow-up predictions written before a run failed: decay on the last layer alone moved the matched noise by 3% and not 20%, 1 024 training points did not give a network the line `sin(12x)` (vertical error 0.59 to 0.72), and a network on 8 points did not copy them in the median of three seeds. **failed**.
+- **New proof in Lean.** The slope of the ideal denoiser in any number of dimensions is the weighted covariance over the noise squared, it is one hidden softmax layer, and the density of the noisy points is the heated density of the training points (`ideal_denoiser_in_any_number_of_dimensions_has_the_slope_of_the_weighted_covariance_over_noise_squared`, `heating_the_density_of_the_noisy_points_gives_the_density_at_more_noise`). The facts are known; the proofs were written for this book. **proved**.
 - **New measurement.** A trained network of two training points had a slope of 3.8 half way between them at the noise 0.1, where the ideal denoiser has 100, at a mean squared gap from it of 0.00022 over noisy points. One seed. **measured**.
 - **New proof in Lean.** The slope of the ideal denoiser is the spread over the noise squared, and gradient descent on a linear denoiser converges exactly when the learning rate times the sharpness is under 2; the proofs checked by Lean (`ideal_denoiser_has_the_slope_of_the_spread_over_noise_squared`, `the_gain_converges_exactly_when_the_step_times_the_sharpness_is_under_two`) were written for this book. **proved**.
 - **Known.** The optimal denoiser is the posterior mean and obeys Tweedie's formula (Robbins, 1956; Efron, 2011), and it memorises a finite data set at low noise.

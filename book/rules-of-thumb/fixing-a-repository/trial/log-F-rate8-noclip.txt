@@ -1,0 +1,76 @@
+machine_lock: the graphics card is ours after 0 s
+Using device: cuda
+| epoch   1 |   200/ 2983 batches | lr 8.18 | ms/batch 17.64 | loss 50.25 | ppl 6640981808698484588544.00
+| epoch   1 |   400/ 2983 batches | lr 8.18 | ms/batch 15.65 | loss 55.30 | ppl 1040683119169887799345152.00
+| epoch   1 |   600/ 2983 batches | lr 8.18 | ms/batch 16.45 | loss 54.39 | ppl 420125356673840399253504.00
+| epoch   1 |   800/ 2983 batches | lr 8.18 | ms/batch 16.82 | loss 52.85 | ppl 89246106478817837056000.00
+| epoch   1 |  1000/ 2983 batches | lr 8.18 | ms/batch 17.48 | loss 52.15 | ppl 44608644364885391572992.00
+| epoch   1 |  1200/ 2983 batches | lr 8.18 | ms/batch 17.02 | loss 52.36 | ppl 54699019972942078410752.00
+| epoch   1 |  1400/ 2983 batches | lr 8.18 | ms/batch 16.97 | loss 54.54 | ppl 486734962235038219894784.00
+| epoch   1 |  1600/ 2983 batches | lr 8.18 | ms/batch 18.31 | loss 54.71 | ppl 577054359150336336199680.00
+| epoch   1 |  1800/ 2983 batches | lr 8.18 | ms/batch 18.47 | loss 55.01 | ppl 779955847579638591127552.00
+| epoch   1 |  2000/ 2983 batches | lr 8.18 | ms/batch 19.08 | loss 53.72 | ppl 213749467186323720765440.00
+| epoch   1 |  2200/ 2983 batches | lr 8.18 | ms/batch 21.57 | loss 52.78 | ppl 83461930523949703102464.00
+| epoch   1 |  2400/ 2983 batches | lr 8.18 | ms/batch 22.15 | loss 54.72 | ppl 582726169811763643547648.00
+| epoch   1 |  2600/ 2983 batches | lr 8.18 | ms/batch 20.58 | loss 50.19 | ppl 6254022301598633426944.00
+| epoch   1 |  2800/ 2983 batches | lr 8.18 | ms/batch 18.99 | loss 55.41 | ppl 1162000239899462795788288.00
+-----------------------------------------------------------------------------------------
+| end of epoch   1 | time: 61.67s | valid loss 43.77 | valid ppl 10168738951983378432.00
+-----------------------------------------------------------------------------------------
+| epoch   2 |   200/ 2983 batches | lr 8.18 | ms/batch 17.97 | loss 33.08 | ppl 232803249575077.47
+| epoch   2 |   400/ 2983 batches | lr 8.18 | ms/batch 18.95 | loss 33.13 | ppl 244002390582094.72
+| epoch   2 |   600/ 2983 batches | lr 8.18 | ms/batch 18.10 | loss 34.94 | ppl 1488291113534968.50
+| epoch   2 |   800/ 2983 batches | lr 8.18 | ms/batch 20.10 | loss 35.00 | ppl 1585366111333398.25
+| epoch   2 |  1000/ 2983 batches | lr 8.18 | ms/batch 18.91 | loss 35.83 | ppl 3625549904892161.00
+| epoch   2 |  1200/ 2983 batches | lr 8.18 | ms/batch 19.49 | loss 32.28 | ppl 104901292917922.41
+| epoch   2 |  1400/ 2983 batches | lr 8.18 | ms/batch 18.44 | loss 34.56 | ppl 1022302329056515.75
+| epoch   2 |  1600/ 2983 batches | lr 8.18 | ms/batch 18.15 | loss 33.81 | ppl 483597246306086.50
+| epoch   2 |  1800/ 2983 batches | lr 8.18 | ms/batch 18.02 | loss 33.29 | ppl 286955167544863.38
+| epoch   2 |  2000/ 2983 batches | lr 8.18 | ms/batch 18.03 | loss 32.53 | ppl 134616883570632.59
+| epoch   2 |  2200/ 2983 batches | lr 8.18 | ms/batch 18.01 | loss 33.87 | ppl 510502686998177.56
+| epoch   2 |  2400/ 2983 batches | lr 8.18 | ms/batch 17.86 | loss 37.07 | ppl 12605467309386102.00
+| epoch   2 |  2600/ 2983 batches | lr 8.18 | ms/batch 18.17 | loss 34.04 | ppl 609996080747574.88
+| epoch   2 |  2800/ 2983 batches | lr 8.18 | ms/batch 18.18 | loss 35.70 | ppl 3199165481720813.50
+-----------------------------------------------------------------------------------------
+| end of epoch   2 | time: 58.08s | valid loss 28.01 | valid ppl 1456914221017.08
+-----------------------------------------------------------------------------------------
+| epoch   3 |   200/ 2983 batches | lr 8.18 | ms/batch 17.18 | loss 26.67 | ppl 383128789423.56
+| epoch   3 |   400/ 2983 batches | lr 8.18 | ms/batch 17.84 | loss 28.18 | ppl 1738516597183.19
+| epoch   3 |   600/ 2983 batches | lr 8.18 | ms/batch 18.22 | loss 26.69 | ppl 390115070213.79
+| epoch   3 |   800/ 2983 batches | lr 8.18 | ms/batch 17.43 | loss 27.89 | ppl 1292961929639.56
+| epoch   3 |  1000/ 2983 batches | lr 8.18 | ms/batch 18.91 | loss 29.44 | ppl 6116731304930.80
+| epoch   3 |  1200/ 2983 batches | lr 8.18 | ms/batch 17.92 | loss 27.93 | ppl 1354667955446.50
+| epoch   3 |  1400/ 2983 batches | lr 8.18 | ms/batch 18.12 | loss 28.43 | ppl 2216539247228.18
+| epoch   3 |  1600/ 2983 batches | lr 8.18 | ms/batch 18.63 | loss 27.44 | ppl 829723610066.87
+| epoch   3 |  1800/ 2983 batches | lr 8.18 | ms/batch 18.25 | loss 27.04 | ppl 551011023260.88
+| epoch   3 |  2000/ 2983 batches | lr 8.18 | ms/batch 19.28 | loss 26.45 | ppl 305811554085.65
+| epoch   3 |  2200/ 2983 batches | lr 8.18 | ms/batch 18.92 | loss 28.67 | ppl 2812766067553.89
+| epoch   3 |  2400/ 2983 batches | lr 8.18 | ms/batch 17.80 | loss 28.76 | ppl 3083659911457.11
+| epoch   3 |  2600/ 2983 batches | lr 8.18 | ms/batch 19.27 | loss 27.26 | ppl 689604152786.86
+| epoch   3 |  2800/ 2983 batches | lr 8.18 | ms/batch 18.89 | loss 29.63 | ppl 7379745157458.36
+-----------------------------------------------------------------------------------------
+| end of epoch   3 | time: 57.30s | valid loss 25.50 | valid ppl 118927430511.00
+-----------------------------------------------------------------------------------------
+| epoch   4 |   200/ 2983 batches | lr 8.18 | ms/batch 18.65 | loss 23.14 | ppl 11168410858.59
+| epoch   4 |   400/ 2983 batches | lr 8.18 | ms/batch 18.00 | loss 24.85 | ppl 61839934068.14
+| epoch   4 |   600/ 2983 batches | lr 8.18 | ms/batch 18.81 | loss 26.51 | ppl 325567370862.85
+| epoch   4 |   800/ 2983 batches | lr 8.18 | ms/batch 18.58 | loss 25.31 | ppl 97834933786.30
+| epoch   4 |  1000/ 2983 batches | lr 8.18 | ms/batch 17.86 | loss 23.90 | ppl 23940862017.23
+| epoch   4 |  1200/ 2983 batches | lr 8.18 | ms/batch 17.95 | loss 24.64 | ppl 50212828837.94
+| epoch   4 |  1400/ 2983 batches | lr 8.18 | ms/batch 18.22 | loss 26.86 | ppl 461774929560.27
+| epoch   4 |  1600/ 2983 batches | lr 8.18 | ms/batch 18.26 | loss 24.98 | ppl 70752298933.33
+| epoch   4 |  1800/ 2983 batches | lr 8.18 | ms/batch 18.37 | loss 26.35 | ppl 278588892866.00
+| epoch   4 |  2000/ 2983 batches | lr 8.18 | ms/batch 17.89 | loss 23.44 | ppl 15182474079.43
+| epoch   4 |  2200/ 2983 batches | lr 8.18 | ms/batch 18.33 | loss 25.64 | ppl 136012217910.02
+| epoch   4 |  2400/ 2983 batches | lr 8.18 | ms/batch 18.45 | loss 26.95 | ppl 503781319084.86
+| epoch   4 |  2600/ 2983 batches | lr 8.18 | ms/batch 18.58 | loss 24.04 | ppl 27697036266.32
+| epoch   4 |  2800/ 2983 batches | lr 8.18 | ms/batch 18.13 | loss 25.06 | ppl 76502307701.36
+-----------------------------------------------------------------------------------------
+| end of epoch   4 | time: 57.09s | valid loss 32.54 | valid ppl 135535853529039.16
+-----------------------------------------------------------------------------------------
+=========================================================================================
+| End of training | test loss 25.21 | test ppl 88708462107.78
+=========================================================================================
+
+wall_seconds 251 returncode 0
+returncode 0

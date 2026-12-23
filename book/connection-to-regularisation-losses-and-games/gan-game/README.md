@@ -1,6 +1,6 @@
 # The GAN game: the best critic, and why the players spiral
 
-**Proofs:** [`GanGame.lean`](../two-players/GanGame.lean), [`GanStepRules.lean`](GanStepRules.lean), [`CrossEntropy.lean`](../../fundamentals-the-perceptron-xor-and-no-free-lunch/perceptron/CrossEntropy.lean), [`NetworkSlope.lean`](../../fundamentals-the-perceptron-xor-and-no-free-lunch/the-perceptron/NetworkSlope.lean), [`SignedDistance.lean`](../../connection-to-the-shape-of-a-network/network-slope/SignedDistance.lean).
+**Proofs:** [`GanGame.lean`](../two-players/GanGame.lean), [`GanStepRules.lean`](GanStepRules.lean), [`GanLimits.lean`](GanLimits.lean), [`CrossEntropy.lean`](../../fundamentals-the-perceptron-xor-and-no-free-lunch/perceptron/CrossEntropy.lean), [`NetworkSlope.lean`](../../fundamentals-the-perceptron-xor-and-no-free-lunch/the-perceptron/NetworkSlope.lean), [`SignedDistance.lean`](../../connection-to-the-shape-of-a-network/network-slope/SignedDistance.lean).
 **Experiments:** [`gan_game.ipynb`](gan_game.ipynb), with its [predictions](PREDICTIONS-gan-game.md), written before the first run, a [follow-up](PREDICTIONS-gan-game-followup.md) for one failed control, and the [predictions for the later theorems](PREDICTIONS-gan-game-proved-theorems.md).
 **In the repository:** the longer chapter is [Two players](../two-players/README.md).
 
@@ -575,16 +575,15 @@ matched to `4e-16`. Control, the unweighted `x² + y²`, missed by a median of 0
 
 ## 11. What else changes the spiral
 
-Apart from the rows marked **proved**, nothing in this section or the next two is
-in Lean. Each such result is **measured** on `x × y` or a small game, with the
-algebra **argued**.
+Each row is marked. **proved** rows are Lean theorems, those for optimism, the penalty and the
+running averages in Sections 12 and 13; the rest is **measured** on `x × y` or a small game.
 
 | what the players do | squared distance | cost | marker |
 |---|---|---|---|
 | step together | grows, `1 + rate²` per step | 1 gradient | **proved** (Theorem 5) |
 | take turns | stays on a tilted ellipse | 1 gradient | **proved** (Theorem 12) |
 | extragradient | shrinks, `1 − rate² + rate⁴` per step | 2 gradients | **proved** (Theorem 11) |
-| optimism | shrinks | 1 gradient, stores the last one | **measured** |
+| optimism | shrinks, when `3 × rate² < 1` | 1 gradient, stores the last one | **proved** (Section 12) |
 | clip the critic to `[-1, 1]` | bounded, does not settle | 1 gradient | **measured** |
 
 **Optimism** steps with `2 × new slope − old slope`.
@@ -631,13 +630,70 @@ and penalty 0.05 it was `7e-7` after 5000 steps. The rule agreed with the larges
 eigenvalue at all 1599 grid points away from the boundary. On this grid the second
 condition holds everywhere, so the grid tests only `m < penalty`.
 
+**Now proved.** The rule is a theorem, both ways. The file is
+[`GanLimits.lean`](GanLimits.lean).
+
+```lean
+theorem penalised_game_converges_from_every_start_exactly_when_the_penalty_beats_both_rates
+    {maker_rate critic_rate : ℝ}
+    (maker_rate_pos : 0 < maker_rate)
+    (critic_rate_pos : 0 < critic_rate)
+    (penalty : ℝ) :
+    let step := TAKE_PENALISED_STEP maker_rate critic_rate penalty
+    let converges := ∀ start : PlayerNumbers,
+      Tendsto (fun step_count => step^[step_count] start) atTop (𝓝 0)
+    converges ↔ maker_rate < penalty ∧ critic_rate * (2 * penalty - maker_rate) < 4 := by
+```
+
+*Why it is true.* Each player obeys `next = (2 - c p) × current - (1 - c p + m c) × previous`.
+Such a sequence goes to zero when both roots of the matching quadratic are below one in size,
+and the three conditions of Jury's test say when they are. If a root is not, one complex start
+is multiplied by that root at every step.
+
+**Optimism, proved too.** It converges exactly when `3 × rate² < 1`:
+
+```lean
+theorem optimistic_steps_converge_from_every_start_exactly_when_three_rate_squared_is_below_one
+    {learning_rate : ℝ}
+    (rate_ne_zero : learning_rate ≠ 0) :
+    let step := TAKE_OPTIMISTIC_STEP learning_rate
+    let converges := ∀ start : PlayerNumbers × PlayerNumbers,
+      Tendsto (fun step_count => (step^[step_count] start).1) atTop (𝓝 0)
+    converges ↔ 3 * learning_rate ^ 2 < 1 := by
+```
+
+**Running averages, proved.** Taking turns they tend to rest; stepping together they leave it.
+
+```lean
+theorem when_the_players_take_turns_the_running_averages_tend_to_rest
+    {learning_rate : ℝ}
+    (rate_ne_zero : learning_rate ≠ 0)
+    (rate_below_two : |learning_rate| < 2)
+    (start : PlayerNumbers) :
+    let average := GET_RUNNING_AVERAGE (TAKE_ALTERNATING_STEP learning_rate) start
+    Tendsto average atTop (𝓝 0) := by
+```
+
+```lean
+theorem when_the_players_step_together_the_running_averages_leave_rest
+    {learning_rate : ℝ}
+    (rate_ne_zero : learning_rate ≠ 0)
+    {start : PlayerNumbers}
+    (start_is_not_rest : 0 < start.1 ^ 2 + start.2 ^ 2) :
+    let average := GET_RUNNING_AVERAGE (TAKE_GAME_STEP learning_rate) start
+    Tendsto (fun n => (average n).1 ^ 2 + (average n).2 ^ 2) atTop atTop := by
+```
+
+*Why it is true.* The sum of one player's numbers is the distance the other has moved, over the
+rate. Taking turns that distance stays bounded. Stepping together it grows geometrically.
+
 ## 13. The same turning with cross-entropy losses
 
 One made point sits at `x`, the real data sits at 0, the critic's score is
 `y × input`, and each player has its cross-entropy loss. Near rest the two
 slopes are `x / 2` and `−y / 2`, so the step is the one of Section 6 at half the
-strength: a factor `1 + rate² / 4` (**argued**). A penalty on `y` converges when
-it is above `rate / 4` (**argued**, the determinant again).
+strength: a factor `1 + rate² / 4` (**proved** below for the linear part). A penalty on `y` converges when
+it is above `rate / 4` (**proved** below for small rates, from starts near rest).
 
 ![Squared distance against steps from (0.01, 0), rate 0.1. With no penalty it grows along the formula and then levels near 0.2; with penalty 0.01 it grows more slowly; with penalty 0.2 it falls.](a-cross-entropy-game-spirals-too.png)
 
@@ -645,6 +701,38 @@ it is above `rate / 4` (**argued**, the determinant again).
 0.0025`. With penalty 0.2 the squared distance fell to `2e-31` of its start in 4000 steps;
 with penalty 0.01 it grew 300 times. Far from rest the unpenalised growth slows,
 since the sigmoid saturates.
+
+**At rest, now proved.** The step has there the derivative of the penalised game at half the
+rate, and with a penalty above `rate / 4` the real game, started near rest, goes to rest.
+
+```lean
+theorem the_cross_entropy_game_has_at_rest_the_derivative_of_the_penalised_game_at_half_the_rate
+    (learning_rate penalty : ℝ) :
+    ∃ derivative : PlayerNumbers →L[ℝ] PlayerNumbers,
+      HasFDerivAt (TAKE_CROSS_ENTROPY_GAME_STEP learning_rate penalty) derivative 0
+        ∧ ∀ change : PlayerNumbers,
+          derivative change
+            = (change.1 + learning_rate / 2 * change.2,
+              change.2 - learning_rate * (change.1 / 2 + penalty * change.2)) := by
+```
+
+```lean
+theorem a_cross_entropy_game_with_a_penalty_above_a_quarter_of_the_rate_comes_to_rest_from_nearby
+    {learning_rate penalty : ℝ}
+    (rate_pos : 0 < learning_rate)
+    (penalty_above : learning_rate / 4 < penalty)
+    (rate_small : learning_rate / 2 * (4 * penalty - learning_rate / 2) < 4) :
+    ∀ᶠ start in 𝓝 (0 : PlayerNumbers),
+      Tendsto (fun step_count =>
+        (TAKE_CROSS_ENTROPY_GAME_STEP learning_rate penalty)^[step_count] start)
+        atTop (𝓝 0) := by
+```
+
+*Why it is true.* The linear part converges by the theorem of Section 12, so some power of it
+shrinks every vector, and near rest the game is its linear part up to a smaller term. Without a
+penalty the linear part grows by `1 + rate² / 4`
+(`without_a_penalty_the_linearised_cross_entropy_game_moves_outward`). How near the start must
+be is not said.
 
 ## 14. What to do with it
 
@@ -655,8 +743,8 @@ about a network.
 - **Do not expect a smaller rate to stop oscillation.** It only slows it, when both step together (**proved** for `x × y`).
 - **Read growing oscillation in the losses as rotation first.** Check whether both players are updated from the old parameters (**argued**).
 - **Take turns instead of stepping together.** Cheap. Below rate 2 the players stay at a bounded distance, and they do not settle: the distance also stays above a fixed positive number (each bound **proved**, Section 9; the induction over turns **argued**).
-- **If you need it to settle, use extragradient** at a rate below one (**proved**, Section 8; two gradients a step). Optimism costs one gradient and the memory of the last (**measured**, Section 11).
-- **Penalise the critic's slope, and keep the penalty above the maker's rate** (**argued** and **measured**; for the cross-entropy toy the bound is `rate / 4`).
+- **If you need it to settle, use extragradient** at a rate below one (**proved**, Section 8; two gradients a step). Optimism costs one gradient and the memory of the last, and settles when `3 × rate² < 1` (**proved**, Section 12).
+- **Penalise the critic's slope, and keep the penalty above the maker's rate** (**proved** for one point against one point, Section 12; for the cross-entropy toy the bound is `rate / 4`, **proved** near rest, Section 13).
 - **Lower the maker's rate only together with a penalty.** Two rates alone still spiral in this game (**proved**, Section 10). That a penalty then helps is **argued** and **measured** (Section 12).
 - **Do not count on clipping alone.** A limit on the critic bounds the game and does not settle it (**measured**).
 - **Average the weights only when the raw path is bounded.** Averaging a growing spiral does not save it (**measured**).
@@ -679,12 +767,12 @@ away from it. A game is not a descent.
 - **The whole game.** The best critic is found one input at a time. That the maker's loss against the best critic is a distance between the two distributions (the Jensen–Shannon divergence) is **recollected** and not in Lean.
 - **That a network's slope grows.** The scores are shown to have no finite best value where the data separates. The growth of the slope is **measured** for a linear critic and **argued** for a network.
 - **Real GANs.** The spiral theorems are for the payoff `x × y`. Section 13 measures one point against one point. That turning is present near a resting point of a large game, mixed with other terms, is **recollected**.
-- **The fixes.** One step of extragradient, one pair of turns and one step with two rates are proved, for `x × y` only. These are still not in Lean:
-  - that the penalised game converges exactly when `m < penalty` and `c × (2 × penalty − m) < 4` (**argued**, **measured**);
-  - that optimism converges (**measured**);
-  - that the running average tends to rest when the players take turns, and not when they step together (**measured**);
+- **The fixes.** Extragradient, turns, two rates, the penalty, optimism, the running averages
+  and the cross-entropy game near rest are proved, for one point against one point only. These
+  are still not in Lean:
   - that the weight of a linear critic on separated data goes to infinity (**measured**);
-  - that the cross-entropy game near rest has factor `1 + rate² / 4`, and converges under a penalty above `rate / 4` (**argued**, **measured**);
+  - that the cross-entropy game without a penalty moves outward, beyond its linear part
+    (**argued**, **measured**);
   - clipping (**measured**).
 - **Noise.** All steps here use the exact slope. Minibatch noise, Adam and momentum were not studied (**open**).
 - **Which penalty.** The penalty here pulls a linear critic's slope to zero. The penalties that pull the slope to one, and spectral normalisation, were not measured (**open**).
@@ -734,18 +822,21 @@ step (Theorem 13).
 - **Theorem 11.** Extragradient multiplies the squared distance by a factor below one.
 - **Theorem 12.** Taking turns keeps a tilted ellipse.
 - **Theorem 13.** Two rates still spiral outward.
-- **Measured, not proved.** Optimism converges; a penalty above the maker's rate converges; clipping only bounds.
+- **Sections 12 and 13.** The penalised game converges exactly when `m < penalty` and `c (2 × penalty − m) < 4`; optimism when `3 × rate² < 1`; running averages reach rest only when the players take turns; the cross-entropy game settles near rest under a penalty above `rate / 4`.
+- **Measured, not proved.** Clipping only bounds; a linear critic on separated data keeps growing.
 
 ## Our contributions
 
 The behaviour of this game is well studied; the Lean proofs of the step rules were written for this book.
 
+- **New proof in Lean.** The penalised game converges exactly when the penalty is above the maker's rate and `c × (2 × penalty − m) < 4`, and optimism exactly when `3 × rate² < 1`; the proofs checked by Lean (`penalised_game_converges_from_every_start_exactly_when_the_penalty_beats_both_rates`, `optimistic_steps_converge_from_every_start_exactly_when_three_rate_squared_is_below_one`) were written for this book. **proved**.
 - **New proof in Lean.** Taking turns on the game `x × y` keeps a tilted ellipse, and two different learning rates still spiral outward; the proofs checked by Lean (`alternating_steps_keep_a_tilted_ellipse`, `two_rates_still_spiral_outward`) were written for this book. **proved**.
-- **Known.** The best critic of a generative adversarial network (Goodfellow and others, 2014), and no best score where the data separates (Arjovsky and Bottou, 2017).
-- **Known.** Simultaneous, alternating and extragradient steps on a bilinear game (extragradient is due to Korpelevich, 1976), optimism, and a penalty on the critic's slope.
+- **Known.** The best critic of a generative adversarial network (Goodfellow and others, 2014 [@goodfellow2014generative]), and no best score where the data separates (Arjovsky and Bottou, 2017 [@arjovsky2017principled]).
+- **Known.** Simultaneous, alternating and extragradient steps on a bilinear game (extragradient is due to Korpelevich, 1976 [@korpelevich1976extragradient]), optimism, and a penalty on the critic's slope.
 - **Known.** A critic of slope one reports at most the distance between two points: the idea behind the Wasserstein critic.
 
 ## Bibliography
 
 - [@goodfellow2014generative]
 - [@arjovsky2017principled]
+- [@korpelevich1976extragradient]

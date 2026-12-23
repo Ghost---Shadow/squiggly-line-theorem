@@ -1,6 +1,6 @@
 # Symmetries: changes to the weights that leave the line alone
 
-**Proofs:** [`NormalisedWeights.lean`](NormalisedWeights.lean), [`RmsNorm.lean`](../symmetry/RmsNorm.lean), [`Symmetry.lean`](../symmetry/Symmetry.lean), and one theorem of [`Reparam.lean`](../symmetry/Reparam.lean).
+**Proofs:** [`NormalisedWeights.lean`](NormalisedWeights.lean), [`NormLayers.lean`](NormLayers.lean), [`RmsNorm.lean`](../symmetry/RmsNorm.lean), [`Symmetry.lean`](../symmetry/Symmetry.lean), and one theorem of [`Reparam.lean`](../symmetry/Reparam.lean).
 **Experiments:** [`symmetries_of_the_weights.ipynb`](symmetries_of_the_weights.ipynb), with its [predictions](PREDICTIONS-symmetries.md) the [follow-up predictions](PREDICTIONS-symmetries-followup.md) and those for the [newly proved theorems](PREDICTIONS-symmetries-proved-theorems.md).
 **In the repository:** the fuller chapter [Symmetry: flat minima and normalisation](../symmetry/README.md) and the chapter [Flat minima](../flat-minima/README.md).
 
@@ -127,7 +127,7 @@ theorem gradient_is_at_right_angles_to_the_weights
 
 `IS_SCALE_INVARIANT loss` says `loss(scale * weights) == loss(weights)` for every positive
 `scale`. This is the theorem to use for batch norm, layer norm and weight normalisation: that
-their loss is scale invariant is not stated in Lean (**measured** below).
+their loss is scale invariant is **proved** below, without `eps`.
 
 ![A dot plot on a log scale of the absolute cosine between the gradient and the weights, 100 random settings for each of six layers. RMSNorm, layer norm, batch norm and weight normalisation are all near 1e-17, which is rounding. No normalisation and RMSNorm with epsilon 1 are near 0.02 to 0.05.](gradient-is-at-right-angles.png)
 
@@ -260,6 +260,60 @@ median gap from one was 0.12.
 ![The relative change of the loss against the factor the weights are multiplied by, for RMSNorm with epsilon 1e-5, on log scales. Above 1 the change stays below a millionth; below 1 it grows as the weights shrink, to about 0.25 at a factor of 1e-5.](epsilon-breaks-it-for-tiny-weights.png)
 
 > **Key takeaway.** A normalised layer's output does not say how large its weights are, unless they are so small that `eps` matters.
+
+### Batch norm, layer norm and weight norm are scale invariant
+
+*In plain words:* all three fit the hypothesis of the theorems above. This is for no `eps` in
+the divisor, and, for batch norm, for the statistics of the batch in hand. The file is
+[`NormLayers.lean`](NormLayers.lean).
+
+```lean
+theorem loss_through_layer_norm_is_scale_invariant
+    (layer : Weights →ₗ[ℝ] (Examples → Entries → ℝ))
+    (loss : (Examples → Entries → ℝ) → ℝ) :
+    let loss_of_weights : Weights → ℝ := fun weights =>
+      loss fun example_index => TAKE_STANDARD_SCORES (layer weights example_index)
+    IS_SCALE_INVARIANT loss_of_weights := by
+```
+
+```lean
+theorem loss_through_batch_norm_is_scale_invariant
+    (layer : Weights →ₗ[ℝ] (Examples → Entries → ℝ))
+    (loss : (Entries → Examples → ℝ) → ℝ) :
+    let loss_of_weights : Weights → ℝ := fun weights =>
+      loss fun entry => TAKE_STANDARD_SCORES fun example_index => layer weights example_index entry
+    IS_SCALE_INVARIANT loss_of_weights := by
+```
+
+```lean
+theorem loss_through_weight_norm_is_scale_invariant
+    (loss : Weights → ℝ) :
+    let loss_of_weights : Weights → ℝ := fun weights => loss (‖weights‖⁻¹ • weights)
+    IS_SCALE_INVARIANT loss_of_weights := by
+```
+
+*Why it is true.* A positive factor multiplies the mean and the standard deviation by the same
+factor, so the standard scores do not move. Dividing a vector by its length removes the factor.
+
+### A step from longer weights is a smaller step
+
+```lean
+theorem a_step_from_scaled_weights_is_the_scaled_step_with_the_rate_divided_by_the_scale_squared
+    {loss : Weights → ℝ}
+    (loss_is_scale_invariant : IS_SCALE_INVARIANT loss)
+    {weights gradient : Weights}
+    (loss_has_gradient : HasFDerivAt loss (innerSL ℝ gradient) weights)
+    {scale : ℝ}
+    (scale_pos : 0 < scale)
+    (rate : ℝ) :
+    let scaled_gradient := scale⁻¹ • gradient
+    HasFDerivAt loss (innerSL ℝ scaled_gradient) (scale • weights) ∧
+      scale • weights - rate • scaled_gradient
+        = scale • (weights - (rate / scale ^ 2) • gradient) := by
+```
+
+*Read aloud:* a step of size `rate` from `scale × weights` lands at `scale` times where a step
+of size `rate / scale²` from `weights` lands.
 
 ## 4. The weights only get longer
 
@@ -748,7 +802,7 @@ are matched up (**recollected**: Entezari and others; Ainsworth and others
 ## 10. What to do with it
 
 1. **Do not read the size of a normalised layer's weights as slope or complexity.** The output
-   does not change with it (**proved** for RMSNorm; **measured** for layer norm, batch norm and
+   does not change with it (**proved** for RMSNorm, and without `eps` for layer norm, batch norm and
    weight normalisation).
 2. **With plain SGD, tune learning rate times weight decay for those layers.** At rest it alone
    sets the angle per step, about `sqrt(2 × learning_rate × decay)` radians. The resting length
@@ -789,14 +843,9 @@ holds for these layers.
 
 ## What is not shown
 
-- **Normalisation over a batch, layer norm and weight normalisation** as theorems. The proofs
-  cover RMSNorm and any loss that is assumed scale invariant. That batch norm in training is such
-  a loss is **measured**, not proved. What batch statistics do beyond that is **open**
-  ([the wishlist](../../what-is-not-here/wishlist/README.md), item 21).
-- **The step from rescaled weights.** That a gradient step at rate `η` from `scale` times the
-  weights is `scale` times a step from the weights at rate `η / scale²` is **argued**: it follows
-  from Theorem 3 but is not stated in Lean for a normalised layer (Theorem 9 is for a linear
-  model).
+- **Normalisation with `eps` and running statistics.** The invariance of layer norm and batch
+  norm is proved without `eps`, for the batch in hand. What batch statistics do beyond that is
+  **open** ([the wishlist](../../what-is-not-here/wishlist/README.md), item 21).
 - **The angle per step and the `ηλ` rule.** The resting length is proved (Theorem 11). That
   training reaches it, and the angle formula, are **argued** and **measured**.
 - **Momentum, Adam, schedules and many layers at once** for the `ηλ` rule: **open**.

@@ -24,6 +24,8 @@
     stride of two passes every even shift exactly (**proved**) and not an odd one (**measured**),
     so test with odd shifts, and carry fine detail round a bottleneck with a skip
     (**measured**).
+    On sampled signals a stride helps the upper bound only until the sampling error
+    dominates (**proved** upper bound, **measured** turn).
   - **Verdict:** sharpens.
   - **Read:** [33. Convolution](../../fundamentals-convolution/convolution/README.md), [convolution, stride and upsampling](../../fundamentals-convolution/convolution-stride-and-upsampling/README.md)
 - [ ] **A10. Do not ask an average to count.**
@@ -35,20 +37,31 @@
     own errors (**measured**, **argued**). Count samples with a separate counter rather than by
     eye, and do not turn guidance up to fix a count: it raised blur, not accuracy (**measured**,
     one toy network, one seed).
+    In the ideal denoiser a rare count is pulled below half way exactly above the noise `gap
+    / √(2 ln(common / rare))` (**proved**): a rare count needs a low noise level.
   - **Verdict:** agrees, and says why.
   - **Read:** [41. Counting](../../connection-to-similarity-and-counting/counting/README.md), [the counting note](../../connection-to-similarity-and-counting/counting-six-fingers/README.md)
 - [ ] **A17. Count the window of a convolution stack before you train it.**
   - **Practice:** receptive-field arithmetic; dilated convolutions for long range.
   - **Model:** an output of a stack of convolutions, with any function applied position by
     position between them, depends only on the inputs within the sum of the radii of the
-    layers: nothing farther away can change it (**proved** for stride one and odd kernels; the
-    standard name of the window is the receptive field). A dilation multiplies the radius of
+    layers: nothing farther away can change it (**proved**; the standard name of the window is the receptive field). A dilation multiplies the radius of
     its layer. In positions, `window = 1 + sum of (kernel − 1) × dilation × jump`, the jump of a
-    layer being the product of the strides before it (the stride part is **recollected**). If
+    layer being the product of the strides before it (**proved**, strides and pooling included). If
     the window is smaller than what one output must see, no training can make up for it: add
     layers, a dilation or a stride. Leave a margin: the gradient of an output gathers near the
     centre of its window, 89.5 percent of it within half the window of a 10-layer stack
     (**measured**; the guess of at least 90 **failed** narrowly; the standard name is the
     effective receptive field, **recollected**).
+    **Do not apply the rule when a layer after the convolutions reads every position** (a
+    fully connected layer, attention): no output is then blind to any input. In a trial on
+    the MNIST `Net` of `pytorch/examples`, which ends in such a layer, adding the 12 layers
+    the rule asked for took the test error from 1.0 to 1.3 percent to 88.7 percent, chance
+    (three seeds, **measured**). A window that is wide enough is also not enough: on a
+    key-value look-up a plain stack of convolutions reached 15.8 percent, one with attention
+    from channel groups 47.4 at its last step, and a transformer 99.2 (one seed,
+    **measured**). More channels do not widen the window, and at a fixed kernel width no
+    single layer, with any number of channels, computes what two or more layers do
+    (**proved**).
   - **Verdict:** agrees.
-  - **Read:** [real architectures](../../connection-to-the-shape-of-a-network/real-architectures/README.md)
+  - **Read:** [real architectures](../../connection-to-the-shape-of-a-network/real-architectures/README.md), [the trials](../fixing-a-repository/README.md), [convolution](../../fundamentals-convolution/convolution/README.md), [a network with a slope budget](../../connection-to-the-shape-of-a-network/a-network-with-a-slope-budget/README.md)

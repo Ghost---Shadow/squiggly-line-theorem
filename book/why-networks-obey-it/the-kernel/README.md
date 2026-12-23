@@ -126,6 +126,96 @@ able is safe again. That is double descent. What the noise adds, which
 side of the peak is better and what the peak says about wrong labels are
 in the chapter [Double descent](../../connection-to-double-descent/double-descent/README.md).
 
+## The habits of training, for any model linear in its weights
+
+Take any fixed features, and train only the weights, with the loss
+`‖predict weights − labels‖² + decay × ‖weights‖²`. This loss is a parabola in every direction, and four
+habits of training can be read off it. All are **proved** in [`LinearHabits.lean`](LinearHabits.lean). The
+statements hold for every linear map `predict`, so they hold for the waves of this page, for a lift and for
+egg cartons. A fit (`IS_A_DECAYED_FIT`) is a weight vector at which the derivative of the loss is zero, and
+the best weights are one (`weights_with_the_least_decayed_loss_are_a_fit`).
+
+A move away from a fit costs the squared change of the outputs on the data plus the decay times the squared
+move, with nothing else, because the term linear in the move is zero at a fit. This is what later training
+forgets, and it is the curvature of the loss.
+
+```lean
+theorem the_loss_after_a_move_from_a_fit_is_the_fit_loss_plus_the_move_cost
+    (predict : Weights →ₗ[ℝ] Outputs)
+    (labels : Outputs)
+    (decay : ℝ)
+    (fit move : Weights)
+    (is_a_fit : IS_A_DECAYED_FIT predict labels decay fit) :
+    GET_DECAYED_LOSS predict labels decay (fit + move)
+      = GET_DECAYED_LOSS predict labels decay fit
+        + GET_MOVE_COST predict decay move := by
+```
+
+Deleting one weight is such a move, so pruning has an exact price.
+
+```lean
+theorem deleting_one_weight_of_a_fit_costs_its_square_times_the_cost_of_its_unit
+    {WeightIndex : Type*} [Fintype WeightIndex] [DecidableEq WeightIndex]
+    (predict : EuclideanSpace ℝ WeightIndex →ₗ[ℝ] Outputs)
+    (labels : Outputs)
+    (decay : ℝ)
+    (fit : EuclideanSpace ℝ WeightIndex)
+    (is_a_fit : IS_A_DECAYED_FIT predict labels decay fit)
+    (deleted : WeightIndex) :
+    let unit_of_the_weight := EuclideanSpace.single deleted (1 : ℝ)
+    let pruned := fit - fit deleted • unit_of_the_weight
+    GET_DECAYED_LOSS predict labels decay pruned
+      = GET_DECAYED_LOSS predict labels decay fit
+        + fit deleted ^ 2
+          * GET_MOVE_COST predict decay unit_of_the_weight := by
+```
+
+Less weight decay gives best weights that are at least as long, in a loss that is at least as flat: flatter
+is farther.
+
+```lean
+theorem less_decay_gives_a_longer_fit_in_a_flatter_loss
+    (predict : Weights →ₗ[ℝ] Outputs)
+    (labels : Outputs)
+    (small_decay large_decay : ℝ)
+    (less_decay : small_decay < large_decay)
+    (small_fit large_fit : Weights)
+    (small_is_best : ∀ weights,
+      GET_DECAYED_LOSS predict labels small_decay small_fit
+        ≤ GET_DECAYED_LOSS predict labels small_decay weights)
+    (large_is_best : ∀ weights,
+      GET_DECAYED_LOSS predict labels large_decay large_fit
+        ≤ GET_DECAYED_LOSS predict labels large_decay weights) :
+    ‖large_fit‖ ≤ ‖small_fit‖
+      ∧ ∀ direction,
+        GET_MOVE_COST predict small_decay direction
+          ≤ GET_MOVE_COST predict large_decay direction := by
+```
+
+Gradient descent with weight decay above zero converges from every start exactly when the learning rate
+times the sharpness is under 2 along every eigendirection. Along an eigendirection the gap is multiplied by
+`1 − learning_rate × sharpness` at every step, so a sharpness above `2 / learning_rate` makes that gap grow.
+
+```lean
+theorem gradient_descent_reaches_the_fit_from_every_start_exactly_when_rate_times_sharpness_is_under_two
+    (predict : Weights →ₗ[ℝ] Outputs)
+    (labels : Outputs)
+    (decay learning_rate : ℝ)
+    (decay_positive : 0 < decay)
+    (rate_positive : 0 < learning_rate)
+    (fit : Weights)
+    (is_a_fit : IS_A_DECAYED_FIT predict labels decay fit) :
+    (∀ start, Tendsto
+        (fun step_count =>
+          (TAKE_DECAYED_STEP predict labels decay learning_rate)^[step_count]
+            start)
+        atTop (𝓝 fit))
+      ↔ ∀ (eigenvalue : ℝ) (direction : Weights), direction ≠ 0 →
+          GET_HALF_CURVATURE predict decay direction
+            = eigenvalue • direction →
+          learning_rate * (2 * eigenvalue) < 2 := by
+```
+
 ## The four claims on this page
 
 The four claims of [the theorem for sines](../../the-squiggly-line-theorem/the-sine/README.md) are the distance is squeezed, the average nearest distance vanishes,
@@ -137,21 +227,21 @@ The strongest status is **proved** (in Lean), then **measured**, **argued** (a r
 
 | Claim | Status | Why |
 |---|---|---|
-| Squeezed | open | The page works with the errors at the data points. It never computes the nearest distance from the curve to a point. |
+| Squeezed | proved | For the fixed Fourier features of this page, at any weights: the model repeats with period `2 × PI`, so for a data point whose label is one of its values, the nearest distance is at least the vertical error over `√(1 + (squeeze × slope limit)²)` and at most the period over the squeeze (`a_curve_with_a_reach_and_a_slope_limit_is_squeezed_between_two_bounds` and `a_curve_that_repeats_takes_each_of_its_values_within_one_period`, [`SqueezedColumn.lean`](../../the-squiggly-line-theorem/any-function/SqueezedColumn.lean)). The squeeze multiplies the input. Other features need not repeat. |
 | Vanishes | open | For the same reason. The table of this page has the test error and the travel, not the nearest distance. |
-| Flat | open | The loss at the start is not compared across sizes on this page. The chapter [Travel](../travel/README.md#what-the-experiment-shows) measures it for the same model. |
+| Flat | proved | with fixed Fourier features and a random start (mean zero, no correlation, one variance for the sine and the cosine of a frequency), the average squared miss at the start is the same at every input (`average_squared_miss_of_random_sine_and_cosine_pairs_is_the_same_at_every_input`, [`VariantRows.lean`](../../the-squiggly-line-theorem/any-function/VariantRows.lean)). Other features need not be flat. |
 | Warp | open | The input is never moved on this page. |
 | Learns faster | argued | Each step multiplies the error along a pattern by `1 − learning_rate × strength`. Far past the point where the model can just fit, every pattern is strong, so the error goes in few steps, and with tight features one step is enough ([one direction at a time](#one-direction-at-a-time), [double descent](#double-descent)). The travel is measured: 385 at 21 weights and 0.17 at 513. The steps against the size are counted in the chapter [Travel](../travel/README.md#what-the-experiment-shows). |
 | Double descent | measured | The median over 200 data sets with 20 noisy training points: the test error is 0.097 at 5 weights, 80 800 at 21, 0.305 at 65 and 0.31 at 513, and the travel is 0.76, 385, 0.58 and 0.17 ([run it yourself](#run-it-yourself)). The travel along a pattern is proved: no fit at strength zero (`no_fit_along_a_direction_of_zero_strength`), and the size over `√strength` otherwise (`travel_along_a_direction_equals_residual_over_root_of_strength`). That the test error peaks where the travel does is measured, not proved. |
-| Robustness | open | `fit_near_the_start_is_tame_everywhere` bounds how far a fit is from the starting model at any input. It does not bound what a small change of the input does, and the page does not ask. |
+| Robustness | proved | a model linear in features with slope limits moves by at most the sum of weight size times feature slope, per unit of input (`a_model_linear_in_features_with_slope_limits_moves_at_most_the_weighted_slopes`, [`VariantRows.lean`](../../the-squiggly-line-theorem/any-function/VariantRows.lean)). A bound on one fit, not a comparison of sizes. |
 | Spectral bias | proved | Along a pattern of strength `strength`, one step multiplies the error by `1 − learning_rate × strength` (`one_step_shrinks_one_direction` in [`SpectralBias.lean`](../../connection-to-double-descent/double-descent-as-the-travel-peak/SpectralBias.lean), which is the statement of this page read along one pattern). So strong patterns are learned first ([one direction at a time](#one-direction-at-a-time)). Measured for every pattern of the kernel, to `5e-14`. In standard words the patterns are the eigenvectors of the kernel and the strengths are its eigenvalues. |
 | Benign overfitting | open | With 65 and 513 weights the model fits all 20 noisy points and its test error is 0.305 and 0.31. That is safe next to 80 800 at the peak, and about three times the 0.097 of the model with 5 weights, which cannot fit the noise. When fitting the noise costs nothing is not settled here ([fitting the noise without paying](../../connection-to-generalisation-and-robustness/fitting-the-noise-without-paying/README.md) is the place). |
 | Depth separation | n/a | The model is one layer of fixed features, so there is no depth to compare with width. The question is asked of [a deep network in its kernel regime](../../why-networks-obey-it/a-deep-network-in-its-kernel-regime/README.md#the-four-claims-on-this-page), where it is open. |
 | Skip and norm | n/a | The model has no stack of layers to skip or to normalise. The question is asked of [a deep network in its kernel regime](../../why-networks-obey-it/a-deep-network-in-its-kernel-regime/README.md#the-four-claims-on-this-page), where it is open. |
-| Weight decay | argued | No penalty on the weights is used on this page. The model is linear in its weights, and for such a model weight decay and early stopping both put a floor under the strength of every pattern: after `t` steps the share of the error left along a pattern is at most what weight decay of strength `1 / (learning_rate × t)` leaves (`early_stopping_leaves_at_most_what_weight_decay_leaves`, [weight decay and early stopping](../../fundamentals-weight-decay-and-early-stopping/weight-decay-and-early-stopping/README.md)). |
-| Flat minima | argued | Not compared on this page. For a model linear in its weights, rescaling the weights by `c` keeps every output, divides the curvature of the loss by `c²` and multiplies the distance to the fit by the size of `c` (`flatter_is_farther`, [flat minima](../../connection-to-regularisation-losses-and-games/flat-minima/README.md)). So flatness says nothing about this model until the units of its weights are fixed. |
-| Pruning | argued | Dropping weights is adding them, read backwards: more weights never move the nearest fit farther away (`more_weights_never_move_the_fit_away`), so fewer never bring it nearer ([lottery tickets](../../connection-to-generalisation-and-robustness/lottery-ticket/README.md)). How many weights can go, and at what cost on new inputs, is not measured. |
-| Forgetting | argued | One set of labels is fitted on this page. For a model linear in its weights, training on a second set of points moves the outputs on the first only through the kernel between the two sets (`forgetting_goes_through_the_cross_kernel`, [pruning and forgetting](../../connection-to-generalisation-and-robustness/pruning-and-forgetting/README.md)). Not measured here. |
+| Weight decay | proved | The model is linear in its weights over fixed features, so with a decay on the weights less decay gives a longer fit and a loss at least as flat (`less_decay_gives_a_longer_fit_in_a_flatter_loss`, [the habits of a linear model](#the-habits-of-training-for-any-model-linear-in-its-weights)). No run with weight decay is measured here. |
+| Flat minima | proved | The model is linear in its weights, and the curvature of its loss along a move is `‖predict move‖² + decay × ‖move‖²`. Less decay is flatter and farther (`less_decay_gives_a_longer_fit_in_a_flatter_loss`, [the habits of a linear model](#the-habits-of-training-for-any-model-linear-in-its-weights)). A rescaling of the weights changes the curvature and no output, so the units of the weights have to be fixed first (`flatter_is_farther`). |
+| Pruning | proved | At a fit, deleting one weight raises the training loss by its square times what one unit of it costs (`deleting_one_weight_of_a_fit_costs_its_square_times_the_cost_of_its_unit`, [the habits of a linear model](#the-habits-of-training-for-any-model-linear-in-its-weights)). The cost on new inputs is not part of the statement. |
+| Forgetting | proved | At a fit, any move of the weights costs exactly the squared change of the outputs on the data plus the decay times the squared move (`the_loss_after_a_move_from_a_fit_is_the_fit_loss_plus_the_move_cost`, [the habits of a linear model](#the-habits-of-training-for-any-model-linear-in-its-weights)). |
 | Edge of stability | proved | The threshold only. The factor `1 − learning_rate × strength` is below one in size exactly when the learning rate is below `2 / strength` (`stable_exactly_below_two_over_strength` in [`EdgeOfStability.lean`](../../fundamentals-classification/cross-entropy/EdgeOfStability.lean)), so above it the error grows ([one direction at a time](#one-direction-at-a-time)). Measured on the strongest pattern: at `learning_rate × strength` of 1.9 the error falls to 0.016 in 39 steps, and at 2.1 it grows from 1 to 41. The kernel is fixed here, so the page says nothing about why the sharpness of a real network rises to that edge. |
 | Same kernel | proved | Two models with the same kernel go through the same errors at every step (`same_kernel_gives_same_training_path`), and their nearest fits are equally far away (`same_kernel_gives_same_travel`), both in [`Kernel.lean`](../../connection-to-the-wind-tunnel/fourier-and-relu-bridge/Kernel.lean) ([same kernel, same learner](#same-kernel-same-learner)). Measured: 23 weights against 17 with one kernel, largest gap `2e-15` over 200 steps. |
 
@@ -225,6 +315,14 @@ grows by half each step and flips sign. (2) `3 / √0.0001`, which is 300.
 No new result is claimed here: this page restates gradient descent on a linear model in terms of its kernel.
 
 - **New proof in Lean.** One gradient step changes the residual by the learning rate times the kernel times the residual. The proof checked by Lean (`gradient_step_changes_residual_by_the_kernel`) was written for this book. **proved**.
+- **New proof in Lean.** For any model linear in its weights: a move away from a fit costs exactly its
+  move cost, and gradient descent with weight decay converges from every start exactly when the learning
+  rate times the sharpness is under 2 along every eigendirection. The proofs checked by Lean
+  (`the_loss_after_a_move_from_a_fit_is_the_fit_loss_plus_the_move_cost`,
+  `gradient_descent_reaches_the_fit_from_every_start_exactly_when_rate_times_sharpness_is_under_two`) were
+  written for this book. **proved**.
+- **Known.** Ridge regression, its shrinking with the decay and the stability limit of gradient descent on
+  a quadratic (Hoerl and Kennard 1970).
 - **Known.** Kernel gradient descent: each eigendirection of the kernel has its own rate, as in the neural tangent kernel account (Jacot and others 2018).
 - **Known.** Double descent of the minimum norm fit, with its peak where the model can only just fit the data (Belkin and others 2019).
 

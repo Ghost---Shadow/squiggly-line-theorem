@@ -1,6 +1,6 @@
 # Bias and variance, and what the dial is
 
-**Proofs:** [`BiasVariance.lean`](../../connection-to-double-descent/noise-on-double-descent/BiasVariance.lean), [`BenignOverfitting.lean`](BenignOverfitting.lean), [`TentClock.lean`](../../why-networks-obey-it/a-tent-stack-on-a-clock/TentClock.lean).
+**Proofs:** [`BiasVariance.lean`](../../connection-to-double-descent/noise-on-double-descent/BiasVariance.lean), [`BenignOverfitting.lean`](BenignOverfitting.lean), [`TentClock.lean`](../../why-networks-obey-it/a-tent-stack-on-a-clock/TentClock.lean), [`ManyDirections.lean`](ManyDirections.lean).
 **Experiments:** [`bias_variance.ipynb`](bias_variance.ipynb), with its [predictions, written before the run](PREDICTIONS-bias-variance.md).
 **In the repository:** the longer chapter beside this page is [Bias and variance](../bias-and-variance/README.md).
 
@@ -306,13 +306,94 @@ there is `(2 × 0.25 / 3.25)² = 0.0237` and the variance `3 / 3.25² = 0.2840`.
 least measured errors are 0.306, 0.799, 0.071 and 0.457 against 0.308, 0.800, 0.071 and
 0.455. In the control the noise has a mean, and the best decay moves to 1.07, as it should.*
 
+**The same as a statement about a fit.** One weight, rows of features, labels
+`target × feature + noise` with noises of mean zero and variance `noise²`, uncorrelated between
+rows. The strength is the sum of the squared features. Then the decay `noise² / target²` gives
+the least expected squared error of the fitted weight (**proved**):
+
+```lean
+theorem the_expected_squared_error_of_a_ridge_fit_of_one_weight_is_least_at_noise_over_target_squared
+    [IsProbabilityMeasure noise_distribution]
+    (feature : Directions → ℝ)
+    (label_noise : Directions → NoiseTerm Outcomes)
+    (target noise decay : ℝ)
+    (the_target_is_not_zero : target ≠ 0)
+    (some_feature_is_not_zero : ∃ row, feature row ≠ 0)
+    (the_decay_is_not_negative : 0 ≤ decay)
+    (noises_have_means : ∀ row, Integrable (label_noise row) noise_distribution)
+    (products_have_means : ∀ first second, Integrable
+      (fun outcome => label_noise first outcome * label_noise second outcome) noise_distribution)
+    (noises_have_mean_zero : ∀ row, ∫ outcome, label_noise row outcome ∂noise_distribution = 0)
+    (noises_have_the_variance : ∀ row,
+      ∫ outcome, label_noise row outcome ^ 2 ∂noise_distribution = noise ^ 2)
+    (noises_are_uncorrelated : ∀ first second, first ≠ second →
+      ∫ outcome, label_noise first outcome * label_noise second outcome
+        ∂noise_distribution = 0) :
+    let strength := ∑ row, feature row ^ 2
+    let fitted_weight := fun (a_decay : ℝ) (outcome : Outcomes) =>
+      (∑ row, feature row * (target * feature row + label_noise row outcome))
+        / (strength + a_decay)
+    let expected_error := fun (a_decay : ℝ) =>
+      ∫ outcome, (fitted_weight a_decay outcome - target) ^ 2 ∂noise_distribution
+    let best_decay := noise ^ 2 / target ^ 2
+    let least_error := noise ^ 2 * target ^ 2 / (target ^ 2 * strength + noise ^ 2)
+    let no_decay_does_better := least_error ≤ expected_error decay
+    let the_best_decay_reaches_it := expected_error best_decay = least_error
+    no_decay_does_better ∧ the_best_decay_reaches_it := by
+```
+
+The fitted weight is the target, less the share the decay takes, plus the noises weighted by the
+features over the raised strength. The mean square of that weighted sum is
+`noise² × strength / (strength + decay)²`, so the two expressions of the theorem above are the
+bias and variance of this fit, not only algebra.
+
 This is the case where signal and noise lie along the **same** direction. On the page's
 two directions the best floor is another number. A best floor satisfies
 `target² × signal strength × floor × (noise strength + floor)³ = noise² × (signal strength + floor)³`,
 with `target` the true signal term and `noise²` the mean square of the noise overlap
-(**argued**: set the derivative to zero). **Measured** (H1, held): for the example the root
-is 0.791 and the least measured error is at 0.794 (200 000 draws), with error 0.485
-against 0.664 at the floor 0.25. That some floor above 0 beats floor 0 is a theorem: the next section.
+(set the derivative to zero). When the noise strength is under four times the signal strength,
+that equation has one root and it is the best floor (**proved**):
+
+```lean
+theorem the_best_floor_with_two_directions_is_the_only_root_and_the_minimum
+    {signal_strength noise_strength noise_variance target : ℝ}
+    (the_signal_strength_is_positive : 0 < signal_strength)
+    (the_noise_strength_is_positive : 0 < noise_strength)
+    (the_noise_is_not_far_stronger : noise_strength < 4 * signal_strength)
+    (the_noise_variance_is_positive : 0 < noise_variance)
+    (the_target_is_not_zero : target ≠ 0) :
+    let get_error := fun floor : ℝ =>
+      (target * floor / (signal_strength + floor)) ^ 2
+        + noise_variance / (noise_strength + floor) ^ 2
+    let is_a_root := fun floor : ℝ =>
+      target ^ 2 * signal_strength * floor * (noise_strength + floor) ^ 3
+        = noise_variance * (signal_strength + floor) ^ 3
+    ∃ best_floor, 0 < best_floor ∧ is_a_root best_floor
+      ∧ (∀ floor, 0 ≤ floor → is_a_root floor → floor = best_floor)
+      ∧ (∀ floor, 0 ≤ floor → floor ≠ best_floor → get_error best_floor < get_error floor) := by
+```
+
+Divided by `(signal strength + floor)³`, the left side of the equation rises with the floor when
+the noise strength is under four times the signal strength, so it meets the noise variance once,
+and the derivative of the error changes sign there from minus to plus.
+
+**Without that condition the root need not be the only one** (**proved**):
+
+```lean
+theorem the_best_floor_equation_can_have_three_roots :
+    let gap := fun floor : ℝ =>
+      1 ^ 2 * 1 * floor * (100 + floor) ^ 3 - 10000 * (1 + floor) ^ 3
+    ∃ first second third : ℝ, 0 < first ∧ first < second ∧ second < third
+      ∧ gap first = 0 ∧ gap second = 0 ∧ gap third = 0 := by
+```
+
+With signal strength 1, noise strength 100, target 1 and noise variance 10 000 the signs of the
+two sides change three times. So with a noise direction much stronger than the signal direction
+the error can have two dips, and solving the equation once is not enough: compare the roots.
+
+**Measured** (H1, held): for the example the root is 0.791 and the least measured error is at
+0.794 (200 000 draws), with error 0.485 against 0.664 at the floor 0.25. That some floor above 0
+beats floor 0 is a theorem with no such condition: the next section.
 
 ![Expected squared error against the floor with the signal along strength 3 and the noise along strength 1. The measured curve is lowest at 0.791, the root of the equation, and not at 0.25.](best-floor-with-two-directions.png)
 
@@ -444,7 +525,43 @@ noise in different directions is independent:
 expected squared error  =  (sum of biases)²  +  sum of variances
 ```
 
-(**argued** from Theorem 2; the sum is not written in Lean).
+For noises that are uncorrelated in pairs, which independent noises of mean zero are, this is
+**proved**:
+
+```lean
+theorem expected_squared_error_splits_over_many_directions_with_uncorrelated_noise
+    [IsProbabilityMeasure noise_distribution]
+    (signal_overlap : Directions → ℝ)
+    (strength : Directions → ℝ)
+    (floor : ℝ)
+    (noise_overlap : Directions → NoiseTerm Outcomes)
+    (noises_have_means : ∀ direction, Integrable (noise_overlap direction) noise_distribution)
+    (products_have_means : ∀ first second, Integrable
+      (fun outcome => noise_overlap first outcome * noise_overlap second outcome)
+      noise_distribution)
+    (noises_have_mean_zero : ∀ direction,
+      ∫ outcome, noise_overlap direction outcome ∂noise_distribution = 0)
+    (noises_are_uncorrelated : ∀ first second, first ≠ second →
+      ∫ outcome, noise_overlap first outcome * noise_overlap second outcome
+        ∂noise_distribution = 0)
+    (strengths_are_not_zero : ∀ direction, strength direction ≠ 0)
+    (raised_strengths_are_not_zero : ∀ direction, strength direction + floor ≠ 0) :
+    let true_answer := ∑ direction, signal_overlap direction / strength direction
+    let fitted_answer := fun outcome => ∑ direction,
+      (signal_overlap direction + noise_overlap direction outcome) / (strength direction + floor)
+    let mean_squared_error :=
+      ∫ outcome, (fitted_answer outcome - true_answer) ^ 2 ∂noise_distribution
+    let summed_bias := ∑ direction,
+      signal_overlap direction / strength direction * GET_BIAS_FACTOR (strength direction) floor
+    let summed_variance := ∑ direction,
+      (∫ outcome, noise_overlap direction outcome ^ 2 ∂noise_distribution)
+        / (strength direction + floor) ^ 2
+    mean_squared_error = summed_bias ^ 2 + summed_variance := by
+```
+
+The errors add to one number that is a fixed bias plus a weighted sum of the noises, so
+Theorem 2 applies, and in the square of the weighted sum every product of two different noises
+averages to zero.
 
 ![Bars of expected squared error for ten directions at floors 0.1, 1 and 3. The measured bar matches the square of the summed biases plus the variances. The control, the sum of squared biases plus the variances, is too high.](ten-directions.png)
 
@@ -546,11 +663,16 @@ conjecture. See [the audit](../../what-is-not-here/an-audit-of-the-connections/R
 
 ## What is not shown
 
-- **Many directions.** Theorems 1 to 8 have one signal direction and one noise direction,
-  or one weight. The sum of section 12 is **argued** and **measured**, not proved.
-- **The best floor with two different directions.** Theorem 6 proves that some floor beats
-  none. It does not say which floor is best. The equation of section 8 for the best floor is
-  **argued**, and its range of floors is not the whole set of floors that beat none.
+- **Correlated noise over many directions.** Section 12 needs noises that are uncorrelated in
+  pairs. With correlation the cross terms stay, and the sum of the variances is no longer the
+  variance; no theorem here handles the covariance matrix.
+- **The best floor when the noise direction is strong.** With a noise strength of four times the
+  signal strength or more, the equation can have three roots, and which dip is lower depends on
+  the numbers: no closed form is known to this page. The range of floors of Theorem 6 is not the
+  whole set of floors that beat none; in the way: the two rough bounds in its proof.
+- **Many weights of a real fit.** The statement about a real fit is for one weight. For several,
+  the eigendirections of the data would be needed (the spectral theorem and a change of basis
+  for the noise), which is not written.
 - **Bias from the wrong model.** Bias here comes only from the floor. A model that cannot
   express the pattern at all has a further bias that this account leaves out.
 - **Model size.** That a sweep of size moves the strengths and the floor as section 13 says
@@ -598,7 +720,11 @@ floor.
 - **Theorem 2.** The squares add because the cross term averages to zero.
 - **Theorem 3.** A floor takes the share `floor / (strength + floor)` of the signal.
 - **Theorem 4.** At a new input the signal's move and the noise's move add.
-- **Theorem 5.** For one weight the best decay is `noise² / target²`.
+- **Theorem 5.** For one weight the best decay is `noise² / target²`, also for a real fit with
+  uncorrelated label noise.
+- **Two directions.** The best floor is the one root of its equation when the noise strength is
+  under four times the signal strength; past that there can be three roots.
+- **Many directions.** Summed biases squared plus summed variances, for uncorrelated noise.
 - **Theorem 6.** With noise on a second direction, a small enough floor beats none.
 - **Theorem 7.** More floor, more bias.
 - **Theorem 8.** More floor, less variance.
@@ -619,6 +745,8 @@ predictions and Lean proofs.
   enough penalty beats none; the proofs checked by Lean
   (`the_expected_squared_error_of_a_readout_weight_is_least_at_the_decay_noise_squared_over_target_squared`,
   `a_small_enough_floor_beats_no_floor`) were written for this book. **proved**.
+- **Known.** The split over uncorrelated noise directions and the ridge fit of one weight with
+  random noise (textbook ridge regression). **proved**.
 - **Known.** The bias and variance decomposition (Geman, Bienenstock and Doursat 1992) and the
   best ridge parameter and its advantage over least squares (Hoerl and Kennard 1970).
 - **Known.** The variance peak where the number of features is near the number of training

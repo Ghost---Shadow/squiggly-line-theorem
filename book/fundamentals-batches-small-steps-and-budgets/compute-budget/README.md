@@ -1,6 +1,6 @@
 # Chinchilla: how to split a compute budget
 
-**Proofs:** [`CodeLength.lean`](CodeLength.lean), [`ComputeBudget.lean`](../batches-steps-and-budgets/ComputeBudget.lean).
+**Proofs:** [`CodeLength.lean`](CodeLength.lean), [`DerivedModelTerm.lean`](DerivedModelTerm.lean), [`ComputeBudget.lean`](../batches-steps-and-budgets/ComputeBudget.lean).
 **Experiments:** [`compute_budget.ipynb`](compute_budget.ipynb), with the predictions written before the first run in [`PREDICTIONS-compute-budget.md`](PREDICTIONS-compute-budget.md) and, for the theorem added later, in [`PREDICTIONS-compute-budget-followup.md`](PREDICTIONS-compute-budget-followup.md).
 **In the repository:** the fuller chapter [Batches, small steps and budgets](../batches-steps-and-budgets/README.md) covers the budget beside batch size and small steps. Notes from 12 Nov 2026, extended on 22 Dec 2026.
 
@@ -430,8 +430,7 @@ budget, and this is one.
 
 **Read off the proved formula:** the parameter count goes as
 `budget ^ (b / (a + b))`, and the data count, which is the rest, as
-`budget ^ (a / (a + b))`. These growth laws are not stated as theorems of
-their own.
+`budget ^ (a / (a + b))`. These growth laws are **proved**, below.
 
 ![Best parameter count against the budget on log axes, for powers 1 and 1, 1 and 0.3, and 0.34 and 0.28. Lines from the formula run through the dots from a numerical search. A dashed grey line, the formula with the powers swapped in front, lies well below the dots it should match.](best-count-in-closed-form.png)
 
@@ -441,9 +440,109 @@ The two agreed to a relative `5.4e-8` over budgets from 100 to `1e10`, and on
 500 random draws the split used the budget and had `a u = b v` to `6e-15`.
 The control, the powers swapped in front, was off by at least 84%.
 
-The theorem does not say that no other split does equally well.
+The theorem above does not say that no other split does equally well. The
+next one does.
 
-**Key takeaway.** Given the four fitted numbers, you can compute the split.
+### It is the only best split, and how the two sizes grow
+
+```lean
+theorem no_other_split_of_the_same_budget_does_as_well_as_the_one_in_closed_form
+    {param_cost data_cost param_power data_power budget : ℝ}
+    {param_count data_count : ℝ}
+    (param_cost_pos : 0 < param_cost) (data_cost_pos : 0 < data_cost)
+    (param_power_pos : 0 < param_power) (data_power_pos : 0 < data_power)
+    (budget_pos : 0 < budget)
+    (param_count_pos : 0 < param_count)
+    (data_count_pos : 0 < data_count)
+    (same_budget : param_count * data_count = budget) :
+    let best_param_count :=
+      (param_power * param_cost * budget ^ data_power / (data_power * data_cost))
+        ^ (1 / (param_power + data_power))
+    let best_data_count := budget / best_param_count
+    let best_loss :=
+      param_cost / best_param_count ^ param_power
+        + data_cost / best_data_count ^ data_power
+    let loss :=
+      param_cost / param_count ^ param_power + data_cost / data_count ^ data_power
+    best_loss ≤ loss ∧ (loss ≤ best_loss → param_count = best_param_count) := by
+```
+
+*Read aloud:* no split of the same budget has a smaller loss, and one with a
+loss as small has the same parameter count.
+
+**Why it is true.** Move the parameter count by the factor `exp(shift)`. The
+model term is multiplied by `exp(-a × shift)` and the data term by
+`exp(b × shift)`. An exponential of a number that is not zero is more than one
+plus the number, and at the formula's split the two first-order parts cancel.
+So every other split is strictly worse (**proved**).
+
+```lean
+theorem the_best_param_and_data_counts_grow_as_powers_of_the_budget
+    {param_cost data_cost param_power data_power budget : ℝ}
+    (param_cost_pos : 0 < param_cost) (data_cost_pos : 0 < data_cost)
+    (param_power_pos : 0 < param_power) (data_power_pos : 0 < data_power)
+    (budget_pos : 0 < budget) :
+    let best_param_count :=
+      (param_power * param_cost * budget ^ data_power / (data_power * data_cost))
+        ^ (1 / (param_power + data_power))
+    let best_data_count := budget / best_param_count
+    let constant :=
+      (param_power * param_cost / (data_power * data_cost))
+        ^ (1 / (param_power + data_power))
+    best_param_count
+        = constant * budget ^ (data_power / (param_power + data_power))
+      ∧ best_data_count
+        = budget ^ (param_power / (param_power + data_power)) / constant := by
+```
+
+*Read aloud:* the parameter count is a constant times
+`budget ^ (b / (a + b))`, and the data count is `budget ^ (a / (a + b))`
+divided by the same constant.
+
+**Why it is true.** The budget enters the formula as `budget ^ b` inside a root
+of order `a + b`. The data count is the budget divided by the parameter count,
+and the two powers add to one.
+
+**Key takeaway.** Given the four fitted numbers, you can compute the split, and
+it is the only best one.
+
+### A model term that is derived, not chosen
+
+The form `A / parameters` of Section 3 is chosen. For a curve of one input a
+model term can be derived from a bound instead. A curve with slope at most
+`slope_limit` on the inputs from 0 to 1 is within `2 × slope_limit / units`
+of a ReLU network with `units` pieces
+([Depth against width](../../fundamentals-depth-against-width/depth-against-width/README.md)).
+
+```lean
+theorem a_relu_network_with_more_units_has_a_mean_squared_error_at_most_a_constant_over_units_squared
+    {Points : Type*} [Fintype Points]
+    {curve : RealFunction}
+    {slope_limit : ℝ}
+    (slope_is_bounded : ∀ input other_input,
+      |curve input - curve other_input| ≤ slope_limit * |input - other_input|)
+    {unit_count : ℕ}
+    (unit_count_pos : (0 : ℝ) < unit_count)
+    (inputs : Points → ℝ)
+    (inputs_nonneg : ∀ point, 0 ≤ inputs point)
+    (inputs_le_one : ∀ point, inputs point ≤ 1) :
+    let network := INTERPOLATE_WITH_RELU curve unit_count unit_count
+    let mean_squared_error :=
+      (∑ point, (network (inputs point) - curve (inputs point)) ^ 2)
+        / Fintype.card Points
+    let model_term := 4 * slope_limit ^ 2 / (unit_count : ℝ) ^ (2 : ℝ)
+    mean_squared_error ≤ model_term := by
+```
+
+*Read aloud:* the mean squared error of that network, on any list of inputs, is
+at most `4 × slope_limit² / units²`.
+
+So the derived model term has the power 2 and the constant `4 × slope_limit²`.
+It can be put into the formula of Section 11 with `a = 2`: the units then grow
+as `budget ^ (b / (2 + b))` (**proved** by the growth theorem, for the split of
+the bound). It is an **upper bound** and not the loss: the best network of that
+size may do better, the input is one number, and the data term is still not
+derived.
 
 ## 12. Unequal powers
 
@@ -645,7 +744,7 @@ the number of units (see
 That is a bound on the error, so the squared loss is at most a multiple of
 `(slope / units)²`: a power of 2 in the units, where the example of this page
 has the power 1. The form `A / parameters` is chosen for the algebra and is
-not derived from that bound. What carries over is the direction (**argued**):
+not derived from that bound. Section 11 puts the bound itself into the split. What carries over is the direction (**argued**):
 `A` grows with how squiggly the target is. A squigglier target has a larger
 `A`, and by the ratio `N / D = A / B` (equal powers) it wants more parameters
 for each piece of data.
@@ -666,10 +765,11 @@ conjecture. See
   enough to place the best split. **open**
 - **The powers.** About 0.34 and 0.28 are **recollected**. The sweep found
   0.92 and 0.24 for a different learner.
-- **That the best split is the only one.** Sections 10 and 11 give a best
-  split, not that no other is equally good. **argued**
-- **The growth laws** `b / (a + b)` and `a / (a + b)` as theorems of their
-  own. They are read off the proved formula.
+- **The derived model term as the loss.** Section 11 derives an upper bound
+  `4 × slope_limit² / units²` for one input. That the loss of the best network
+  falls as fast as this and no faster is not shown: a lower bound needs a
+  target that no network of that size can follow. For many inputs the power
+  depends on the number of inputs, and no such bound is here. **open**
 - **Compute as parameters times data.** That is a fair count for one pass
   over the data with a model of fixed shape. It is an assumption.
 - **A floor for squared error or for continuous outcomes.** `gibbs` is for
@@ -731,6 +831,10 @@ and a sweep where the predictions failed.
   unequal powers; the proof checked by Lean
   (`with_unequal_powers_the_two_terms_of_the_best_split_are_in_the_ratio_of_the_powers`) was
   written for this book. **proved**.
+- **New proof in Lean.** The formula's split is the only best one, the two sizes grow as the
+  stated powers of the budget, and a ReLU network of one input has a mean squared error at most
+  `4 × slope_limit² / units²`
+  (`no_other_split_of_the_same_budget_does_as_well_as_the_one_in_closed_form`). **proved**.
 - **Known.** The compute-optimal split of parameters and data (Hoffmann and others 2022), here
   by the weighted inequality of arithmetic and geometric means.
 - **Known.** Gibbs' inequality: no model or code beats the entropy of the data.

@@ -239,8 +239,11 @@ kernel**.
 - **Nearly the same kernel.** Real kernels would agree only roughly.
   That nearly equal kernels give nearly equal fitted curves is **proved**, with a
   bound, on the page [Same kernel, same predictions (early access)](../same-kernel-early-access/README.md)
-  (`nearly_same_kernel_gives_nearly_same_fitted_curve`). A bound for every
-  step of training, not only the fit, is **open**.
+  (`nearly_same_kernel_gives_nearly_same_fitted_curve`). The same bound holds
+  after every step of gradient descent, for a rate at most half of each model's
+  edge (**proved**, `nearly_same_kernel_gives_nearly_same_answer_at_every_step`,
+  on that page). Larger rates are **open**: there the errors change sign and the
+  factor used in the proof is no longer a bound.
 - **Kernels that move.** A deep network's kernel changes while it
   trains. The result is for kernels that stay fixed. **open**.
 

@@ -16,6 +16,13 @@ The plain English of every proof here is in
 
 Theorems:
 
+* `labels_minus_their_mean_add_up_to_zero_inside_an_input`: what a mean is, used
+  in the split.
+* `two_labels_a_distance_apart_cost_half_the_square_of_the_shortfall_in_any_dimension`:
+  the two copies moved apart, for inputs in any metric space and vector outputs.
+* `cross_entropy_of_many_classes_is_least_at_the_share_of_each_class`:
+  cross-entropy with any number of classes.
+
 * `loss_on_repeated_inputs_is_the_loss_against_the_mean_labels_plus_the_spread`,
   `no_model_has_a_loss_below_the_spread_inside_the_inputs`,
   `loss_equals_the_spread_exactly_when_the_model_gives_the_mean_label`,
@@ -52,6 +59,8 @@ import Mathlib.Algebra.BigOperators.Field
 import Mathlib.Algebra.Order.BigOperators.Ring.Finset
 import Mathlib.Tactic
 import «reading-the-proofs».«reading-a-proof».Style
+import «the-squiggly-line-theorem».«two-distances».Defs
+import «fundamentals-batches-small-steps-and-budgets».«compute-budget».CodeLength
 
 namespace SquigglyLine
 
@@ -64,27 +73,37 @@ section RepeatedInputs
 variable {Points Inputs : Type*} [Fintype Points] [DecidableEq Inputs]
 
 /-- The mean of the labels that the data set gives at one input. An input that
-no point has gets the mean 0. -/
-noncomputable def GET_MEAN_LABEL (input_of : Points → Inputs) (labels : Points → ℝ)
+no point has gets the mean 0. Python: `labels[input_of == input].mean()`. -/
+noncomputable def GET_MEAN_LABEL
+    (input_of : Points → Inputs)
+    (labels : Points → ℝ)
     (input : Inputs) : ℝ :=
   let points_here := Finset.univ.filter (fun point => input_of point = input)
   (∑ point ∈ points_here, labels point) / points_here.card
 
 /-- The squared loss of a model on the data set. The model gives one output for
-one input, whatever label came with it. -/
-def GET_SQUARED_LOSS (input_of : Points → Inputs) (labels : Points → ℝ)
-    (model : Inputs → ℝ) : ℝ :=
+one input, whatever label came with it.
+Python: `((model(inputs) - labels) ** 2).sum()`. -/
+def GET_SQUARED_LOSS
+    (input_of : Points → Inputs)
+    (labels : Points → ℝ)
+    (model : Model Inputs) : ℝ :=
   ∑ point, (model (input_of point) - labels point) ^ 2
 
 /-- The loss against the mean labels: every point counts, so an input that
-occurs twice counts twice. -/
-noncomputable def GET_LOSS_AGAINST_MEAN_LABELS (input_of : Points → Inputs)
-    (labels : Points → ℝ) (model : Inputs → ℝ) : ℝ :=
+occurs twice counts twice.
+Python: `((model(inputs) - mean_labels) ** 2).sum()`. -/
+noncomputable def GET_LOSS_AGAINST_MEAN_LABELS
+    (input_of : Points → Inputs)
+    (labels : Points → ℝ)
+    (model : Model Inputs) : ℝ :=
   ∑ point, (model (input_of point) - GET_MEAN_LABEL input_of labels (input_of point)) ^ 2
 
 /-- The spread of the labels inside the inputs: how far each label is from the
-mean label of its own input, squared and added up. -/
-noncomputable def GET_SPREAD_INSIDE_INPUTS (input_of : Points → Inputs)
+mean label of its own input, squared and added up.
+Python: `((labels - mean_labels) ** 2).sum()`. -/
+noncomputable def GET_SPREAD_INSIDE_INPUTS
+    (input_of : Points → Inputs)
     (labels : Points → ℝ) : ℝ :=
   ∑ point, (labels point - GET_MEAN_LABEL input_of labels (input_of point)) ^ 2
 
@@ -94,8 +113,11 @@ theorem labels_minus_their_mean_add_up_to_zero_inside_an_input
     (labels : Points → ℝ)
     (input : Inputs) :
     let points_here := Finset.univ.filter (fun point => input_of point = input)
-    ∑ point ∈ points_here, (GET_MEAN_LABEL input_of labels input - labels point) = 0 := by
-  intro points_here
+    let distances_added_up :=
+      ∑ point ∈ points_here, (GET_MEAN_LABEL input_of labels input - labels point)
+    distances_added_up = 0 := by
+  intro points_here distances_added_up
+  show ∑ point ∈ points_here, (GET_MEAN_LABEL input_of labels input - labels point) = 0
   rw [Finset.sum_sub_distrib, Finset.sum_const, nsmul_eq_mul]
   by_cases no_point_here : points_here.card = 0
   · have is_empty : points_here = ∅ := Finset.card_eq_zero.mp no_point_here
@@ -116,7 +138,7 @@ theorem loss_on_repeated_inputs_is_the_loss_against_the_mean_labels_plus_the_spr
     [Fintype Inputs]
     (input_of : Points → Inputs)
     (labels : Points → ℝ)
-    (model : Inputs → ℝ) :
+    (model : Model Inputs) :
     let loss              := GET_SQUARED_LOSS input_of labels model
     let loss_against_mean := GET_LOSS_AGAINST_MEAN_LABELS input_of labels model
     let spread            := GET_SPREAD_INSIDE_INPUTS input_of labels
@@ -159,8 +181,11 @@ theorem no_model_has_a_loss_below_the_spread_inside_the_inputs
     [Fintype Inputs]
     (input_of : Points → Inputs)
     (labels : Points → ℝ)
-    (model : Inputs → ℝ) :
-    GET_SPREAD_INSIDE_INPUTS input_of labels ≤ GET_SQUARED_LOSS input_of labels model := by
+    (model : Model Inputs) :
+    let spread := GET_SPREAD_INSIDE_INPUTS input_of labels
+    let loss   := GET_SQUARED_LOSS input_of labels model
+    spread ≤ loss := by
+  unfold_named_pieces
   have split :=
     loss_on_repeated_inputs_is_the_loss_against_the_mean_labels_plus_the_spread input_of labels model
   have loss_against_mean_is_not_negative :
@@ -175,9 +200,14 @@ theorem loss_equals_the_spread_exactly_when_the_model_gives_the_mean_label
     [Fintype Inputs]
     (input_of : Points → Inputs)
     (labels : Points → ℝ)
-    (model : Inputs → ℝ) :
-    GET_SQUARED_LOSS input_of labels model = GET_SPREAD_INSIDE_INPUTS input_of labels
-      ↔ ∀ point, model (input_of point) = GET_MEAN_LABEL input_of labels (input_of point) := by
+    (model : Model Inputs) :
+    let loss   := GET_SQUARED_LOSS input_of labels model
+    let spread := GET_SPREAD_INSIDE_INPUTS input_of labels
+    let loss_is_the_spread := loss = spread
+    let model_gives_the_mean_label :=
+      ∀ point, model (input_of point) = GET_MEAN_LABEL input_of labels (input_of point)
+    loss_is_the_spread ↔ model_gives_the_mean_label := by
+  unfold_named_pieces
   have split :=
     loss_on_repeated_inputs_is_the_loss_against_the_mean_labels_plus_the_spread input_of labels model
   simp only at split
@@ -208,10 +238,14 @@ theorem models_are_ordered_by_their_loss_against_the_mean_labels
     [Fintype Inputs]
     (input_of : Points → Inputs)
     (labels : Points → ℝ)
-    (model other_model : Inputs → ℝ) :
-    GET_SQUARED_LOSS input_of labels model - GET_SQUARED_LOSS input_of labels other_model
-      = GET_LOSS_AGAINST_MEAN_LABELS input_of labels model
-        - GET_LOSS_AGAINST_MEAN_LABELS input_of labels other_model := by
+    (model : Model Inputs)
+    (other_model : Model Inputs) :
+    let loss                    := GET_SQUARED_LOSS input_of labels model
+    let other_loss              := GET_SQUARED_LOSS input_of labels other_model
+    let loss_against_mean       := GET_LOSS_AGAINST_MEAN_LABELS input_of labels model
+    let other_loss_against_mean := GET_LOSS_AGAINST_MEAN_LABELS input_of labels other_model
+    loss - other_loss = loss_against_mean - other_loss_against_mean := by
+  unfold_named_pieces
   have split :=
     loss_on_repeated_inputs_is_the_loss_against_the_mean_labels_plus_the_spread input_of labels model
   have other_split :=
@@ -226,11 +260,13 @@ no model, of any size, fits every label. -/
 theorem no_model_fits_every_label_when_one_input_has_two_labels
     (input_of : Points → Inputs)
     (labels : Points → ℝ)
-    (model : Inputs → ℝ)
+    (model : Model Inputs)
     {point other_point : Points}
     (same_input : input_of point = input_of other_point)
     (different_labels : labels point ≠ labels other_point) :
-    0 < GET_SQUARED_LOSS input_of labels model := by
+    let loss := GET_SQUARED_LOSS input_of labels model
+    0 < loss := by
+  unfold_named_pieces
   unfold GET_SQUARED_LOSS
   by_contra loss_is_not_positive
   have loss_is_zero :
@@ -254,12 +290,15 @@ theorem swapping_the_labels_of_two_points_at_one_input_changes_no_models_loss
     [DecidableEq Points]
     (input_of : Points → Inputs)
     (labels : Points → ℝ)
-    (model : Inputs → ℝ)
+    (model : Model Inputs)
     {point other_point : Points}
     (same_input : input_of point = input_of other_point) :
     let swapped_labels := fun any_point => labels (Equiv.swap point other_point any_point)
-    GET_SQUARED_LOSS input_of swapped_labels model = GET_SQUARED_LOSS input_of labels model := by
-  intro swapped_labels
+    let loss_after_the_swap := GET_SQUARED_LOSS input_of swapped_labels model
+    let loss_before         := GET_SQUARED_LOSS input_of labels model
+    loss_after_the_swap = loss_before := by
+  intro swapped_labels loss_after_the_swap loss_before
+  show GET_SQUARED_LOSS input_of swapped_labels model = GET_SQUARED_LOSS input_of labels model
   unfold GET_SQUARED_LOSS
   apply Fintype.sum_equiv (Equiv.swap point other_point)
   intro any_point
@@ -292,9 +331,12 @@ theorem the_label_with_fewer_copies_is_farther_from_the_mean_label
     let mean_label := (copies * label + other_copies * other_label) / (copies + other_copies)
     let share       := copies / (copies + other_copies)
     let other_share := other_copies / (copies + other_copies)
-    |label - mean_label| = other_share * |label - other_label|
-      ∧ |other_label - mean_label| = share * |label - other_label| := by
-  intro mean_label share other_share
+    let label_is_as_far_as_the_other_share :=
+      |label - mean_label| = other_share * |label - other_label|
+    let other_label_is_as_far_as_its_other_share :=
+      |other_label - mean_label| = share * |label - other_label|
+    label_is_as_far_as_the_other_share ∧ other_label_is_as_far_as_its_other_share := by
+  intro mean_label share other_share first_distance second_distance
   have total_pos : 0 < copies + other_copies := by linarith
   have label_minus_mean : label - mean_label = other_share * (label - other_label) := by
     show label - (copies * label + other_copies * other_label) / (copies + other_copies)
@@ -307,8 +349,10 @@ theorem the_label_with_fewer_copies_is_farther_from_the_mean_label
     field_simp
     ring
   refine ⟨?_, ?_⟩
-  · rw [label_minus_mean, abs_mul, abs_of_pos (div_pos other_copies_pos total_pos)]
-  · rw [other_label_minus_mean, abs_mul, abs_of_pos (div_pos copies_pos total_pos),
+  · show |label - mean_label| = other_share * |label - other_label|
+    rw [label_minus_mean, abs_mul, abs_of_pos (div_pos other_copies_pos total_pos)]
+  · show |other_label - mean_label| = share * |label - other_label|
+    rw [other_label_minus_mean, abs_mul, abs_of_pos (div_pos copies_pos total_pos),
       abs_sub_comm]
 
 /-! ## One input with two labels -/
@@ -318,9 +362,11 @@ of their mean, plus half their squared gap. -/
 theorem two_labels_at_one_input_cost_twice_the_miss_of_the_mean_plus_half_their_squared_gap
     (output label other_label : ℝ) :
     let mean_label := (label + other_label) / 2
-    (output - label) ^ 2 + (output - other_label) ^ 2
-      = 2 * (output - mean_label) ^ 2 + (label - other_label) ^ 2 / 2 := by
-  intro mean_label
+    let loss       := (output - label) ^ 2 + (output - other_label) ^ 2
+    let split_loss :=                                  -- two samples, so twice the miss
+      2 * (output - mean_label) ^ 2 + (label - other_label) ^ 2 / 2
+    loss = split_loss := by
+  intro mean_label loss split_loss
   show (output - label) ^ 2 + (output - other_label) ^ 2
       = 2 * (output - (label + other_label) / 2) ^ 2 + (label - other_label) ^ 2 / 2
   ring
@@ -334,10 +380,13 @@ theorem at_the_mean_label_the_gradients_of_the_samples_cancel_and_do_not_vanish
     -- the derivative of `(output - label) ^ 2` by the output, at the mean label
     let gradient       := 2 * (mean_label - label)
     let other_gradient := 2 * (mean_label - other_label)
-    gradient + other_gradient = 0
-      ∧ |gradient| = |label - other_label|
-      ∧ |other_gradient| = |label - other_label| := by
-  intro mean_label gradient other_gradient
+    let they_cancel           := gradient + other_gradient = 0
+    let first_has_the_gap     := |gradient| = |label - other_label|
+    let second_has_the_gap    := |other_gradient| = |label - other_label|
+    they_cancel ∧ first_has_the_gap ∧ second_has_the_gap := by
+  intro mean_label gradient other_gradient cancel first_gap second_gap
+  show gradient + other_gradient = 0
+    ∧ |gradient| = |label - other_label| ∧ |other_gradient| = |label - other_label|
   have gradient_is_the_gap : gradient = other_label - label := by
     show 2 * ((label + other_label) / 2 - label) = other_label - label
     ring
@@ -351,8 +400,11 @@ theorem at_the_mean_label_the_gradients_of_the_samples_cancel_and_do_not_vanish
 /-! ## Cross-entropy -/
 
 /-- The cross-entropy of a probability of "yes" against `yes_count` labels that
-say yes and `no_count` labels that say no, all at one input. -/
-noncomputable def GET_CROSS_ENTROPY (yes_count no_count probability : ℝ) : ℝ :=
+say yes and `no_count` labels that say no, all at one input.
+Python: `-(yes_count * log(p)) - no_count * log(1 - p)`. -/
+noncomputable def GET_CROSS_ENTROPY
+    (yes_count no_count : ℝ)
+    (probability : ℝ) : ℝ :=
   -(yes_count * Real.log probability) - no_count * Real.log (1 - probability)
 
 /-- The cross-entropy of contradicting labels is least at the share of the
@@ -363,10 +415,13 @@ theorem cross_entropy_of_contradicting_labels_is_least_at_the_share_of_each_labe
     (some_say_no : 0 < no_count)
     (probability_pos : 0 < probability)
     (probability_below_one : probability < 1) :
-    let share := yes_count / (yes_count + no_count)
-    GET_CROSS_ENTROPY yes_count no_count share
-      ≤ GET_CROSS_ENTROPY yes_count no_count probability := by
-  intro share
+    let share               := yes_count / (yes_count + no_count)
+    let loss_at_the_share   := GET_CROSS_ENTROPY yes_count no_count share
+    let loss_of_the_model   := GET_CROSS_ENTROPY yes_count no_count probability
+    loss_at_the_share ≤ loss_of_the_model := by
+  intro share loss_at_the_share loss_of_the_model
+  show GET_CROSS_ENTROPY yes_count no_count share
+    ≤ GET_CROSS_ENTROPY yes_count no_count probability
   have total_pos : 0 < yes_count + no_count := by linarith
   have share_pos : 0 < share := div_pos some_say_yes total_pos
   have rest_is : 1 - share = no_count / (yes_count + no_count) := by
@@ -415,7 +470,10 @@ theorem one_yes_and_one_no_cost_at_least_two_log_two
     {probability : ℝ}
     (probability_pos : 0 < probability)
     (probability_below_one : probability < 1) :
-    2 * Real.log 2 ≤ GET_CROSS_ENTROPY 1 1 probability := by
+    let floor := 2 * Real.log 2                     -- each of the two labels costs log 2
+    let loss  := GET_CROSS_ENTROPY 1 1 probability
+    floor ≤ loss := by
+  unfold_named_pieces
   have least_at_the_share :=
     cross_entropy_of_contradicting_labels_is_least_at_the_share_of_each_label
       (yes_count := 1) (no_count := 1) one_pos one_pos probability_pos probability_below_one
@@ -437,9 +495,13 @@ theorem a_label_that_is_never_contradicted_has_no_best_probability
     (probability_pos : 0 < probability)
     (probability_below_one : probability < 1) :
     ∃ better_probability,
-      probability < better_probability ∧ better_probability < 1
-        ∧ -Real.log better_probability < -Real.log probability := by
-  refine ⟨(probability + 1) / 2, by linarith, by linarith, ?_⟩
+      let is_nearer_to_one := probability < better_probability ∧ better_probability < 1
+      let costs_less       := -Real.log better_probability < -Real.log probability
+      is_nearer_to_one ∧ costs_less := by
+  suffices plain : ∃ better_probability,
+      (probability < better_probability ∧ better_probability < 1)
+        ∧ -Real.log better_probability < -Real.log probability from plain
+  refine ⟨(probability + 1) / 2, ⟨by linarith, by linarith⟩, ?_⟩
   have log_is_larger : Real.log probability < Real.log ((probability + 1) / 2) :=
     Real.log_lt_log probability_pos (by linarith)
   linarith
@@ -453,8 +515,11 @@ theorem a_smoothed_label_has_a_best_probability_of_one_minus_the_smoothing
     (smoothing_below_one : smoothing < 1)
     (probability_pos : 0 < probability)
     (probability_below_one : probability < 1) :
-    GET_CROSS_ENTROPY (1 - smoothing) smoothing (1 - smoothing)
-      ≤ GET_CROSS_ENTROPY (1 - smoothing) smoothing probability := by
+    let yes_weight           := 1 - smoothing
+    let loss_at_the_smoothed := GET_CROSS_ENTROPY yes_weight smoothing yes_weight
+    let loss_of_the_model    := GET_CROSS_ENTROPY yes_weight smoothing probability
+    loss_at_the_smoothed ≤ loss_of_the_model := by
+  unfold_named_pieces
   have least_at_the_share :=
     cross_entropy_of_contradicting_labels_is_least_at_the_share_of_each_label
       (yes_count := 1 - smoothing) (no_count := smoothing)
@@ -471,7 +536,10 @@ theorem a_smoothed_label_has_a_best_probability_of_one_minus_the_smoothing
 whatever the model answers. -/
 theorem absolute_loss_of_two_labels_is_at_least_their_gap
     (output label other_label : ℝ) :
-    |label - other_label| ≤ |output - label| + |output - other_label| := by
+    let gap  := |label - other_label|
+    let loss := |output - label| + |output - other_label|
+    gap ≤ loss := by
+  unfold_named_pieces
   have path : label - other_label = -(output - label) + (output - other_label) := by ring
   calc |label - other_label|
       = |-(output - label) + (output - other_label)| := by rw [← path]
@@ -558,9 +626,13 @@ theorem splitting_the_shortfall_reaches_that_cost
     let shortfall    := |label - other_label| - slope_limit * gap
     let output       := label + shortfall / 2
     let other_output := other_label - shortfall / 2
-    |output - other_output| ≤ slope_limit * gap
-      ∧ (output - label) ^ 2 + (other_output - other_label) ^ 2 = shortfall ^ 2 / 2 := by
-  intro shortfall output other_output
+    let obeys_the_slope_limit := |output - other_output| ≤ slope_limit * gap
+    let cost := (output - label) ^ 2 + (other_output - other_label) ^ 2
+    let cost_is_the_floor := cost = shortfall ^ 2 / 2
+    obeys_the_slope_limit ∧ cost_is_the_floor := by
+  intro shortfall output other_output obeys cost cost_is_floor
+  show |output - other_output| ≤ slope_limit * gap
+    ∧ (output - label) ^ 2 + (other_output - other_label) ^ 2 = shortfall ^ 2 / 2
   have difference_of_labels : |label - other_label| = other_label - label := by
     rw [abs_sub_comm]
     exact abs_of_nonneg (by linarith)
@@ -584,7 +656,9 @@ theorem fitting_both_labels_needs_a_slope_of_their_difference_over_the_gap
     {label other_label slope_limit gap : ℝ}
     (gap_pos : 0 < gap)
     (outputs_obey_the_slope_limit : |label - other_label| ≤ slope_limit * gap) :
-    |label - other_label| / gap ≤ slope_limit := by
+    let needed_slope := |label - other_label| / gap
+    needed_slope ≤ slope_limit := by
+  unfold_named_pieces
   rw [div_le_iff₀ gap_pos]
   exact outputs_obey_the_slope_limit
 
@@ -598,9 +672,112 @@ theorem fitting_two_labels_needs_travel_of_their_difference_over_the_feature_dis
     {label other_label : ℝ}
     (fits_label : inner ℝ weights features = label)
     (fits_other_label : inner ℝ weights other_features = other_label) :
-    |label - other_label| ≤ ‖weights‖ * ‖features - other_features‖ := by
+    let label_gap        := |label - other_label|
+    let feature_distance := ‖features - other_features‖
+    label_gap ≤ ‖weights‖ * feature_distance := by
+  unfold_named_pieces
   rw [← fits_label, ← fits_other_label, ← inner_sub_right]
   exact abs_real_inner_le_norm weights (features - other_features)
+
+/-! ## More than one input dimension, and outputs that are vectors -/
+
+/-- The bound of the two copies moved apart, for inputs from any space with a
+distance and for outputs that are vectors, such as one score per class. The gap
+is the distance between the two inputs, in the distance in which the slope limit
+is measured. -/
+theorem two_labels_a_distance_apart_cost_half_the_square_of_the_shortfall_in_any_dimension
+    {Inputs Outputs : Type*}
+    [PseudoMetricSpace Inputs]
+    [SeminormedAddCommGroup Outputs]
+    (model : Inputs → Outputs)
+    (slope_limit : NNReal)
+    (slope_is_bounded : LipschitzWith slope_limit model)
+    (input other_input : Inputs)
+    (label other_label : Outputs) :
+    let shortfall  := ‖label - other_label‖ - slope_limit * dist input other_input
+    let miss       := ‖model input - label‖
+    let other_miss := ‖model other_input - other_label‖
+    let there_is_a_shortfall := 0 ≤ shortfall
+    let cost_is_at_least_half_its_square := shortfall ^ 2 / 2 ≤ miss ^ 2 + other_miss ^ 2
+    there_is_a_shortfall → cost_is_at_least_half_its_square := by
+  intro shortfall miss other_miss there_is_a_shortfall cost_bound shortfall_is_not_negative
+  show shortfall ^ 2 / 2 ≤ miss ^ 2 + other_miss ^ 2
+  have outputs_are_close :
+      ‖model input - model other_input‖ ≤ slope_limit * dist input other_input := by
+    rw [← dist_eq_norm]
+    exact slope_is_bounded.dist_le_mul input other_input
+  -- go from one label to the other through the two outputs
+  have path : label - other_label
+      = -(model input - label) + (model input - model other_input)
+        + (model other_input - other_label) := by abel
+  have labels_differ_by_at_most :
+      ‖label - other_label‖
+        ≤ miss + ‖model input - model other_input‖ + other_miss := by
+    rw [path]
+    refine (norm_add_le _ _).trans (add_le_add ((norm_add_le _ _).trans ?_) le_rfl)
+    rw [norm_neg]
+  have shortfall_is_at_most_the_two_misses : shortfall ≤ miss + other_miss := by
+    show ‖label - other_label‖ - slope_limit * dist input other_input ≤ miss + other_miss
+    linarith
+  nlinarith [sq_nonneg (miss - other_miss),
+    mul_self_le_mul_self shortfall_is_not_negative shortfall_is_at_most_the_two_misses]
+
+/-! ## More than two classes -/
+
+/-- The cross-entropy of one vector of probabilities against the labels that the
+data set gives at one input: `counts` says how often each class occurs there.
+Python: `-(counts * log(probabilities)).sum()`. -/
+noncomputable def GET_CLASS_CROSS_ENTROPY
+    {Classes : Type*}
+    [Fintype Classes]
+    (counts : Classes → ℝ)
+    (probabilities : Classes → ℝ) : ℝ :=
+  ∑ a_class, counts a_class * -Real.log (probabilities a_class)
+
+/-- With any number of classes, the cross-entropy at one input is least when each
+class gets the share of the labels that name it. -/
+theorem cross_entropy_of_many_classes_is_least_at_the_share_of_each_class
+    {Classes : Type*}
+    [Fintype Classes]
+    (counts : Classes → ℝ)
+    (probabilities : Classes → ℝ)
+    (counts_are_not_negative : ∀ a_class, 0 ≤ counts a_class)
+    (there_is_a_label : 0 < ∑ a_class, counts a_class)
+    (probabilities_are_positive : ∀ a_class, 0 < probabilities a_class)
+    (probabilities_add_up_to_one : ∑ a_class, probabilities a_class = 1) :
+    let total             := ∑ a_class, counts a_class
+    let share             := fun a_class => counts a_class / total
+    let loss_at_the_share := GET_CLASS_CROSS_ENTROPY counts share
+    let loss_of_the_model := GET_CLASS_CROSS_ENTROPY counts probabilities
+    loss_at_the_share ≤ loss_of_the_model := by
+  intro total share loss_at_the_share loss_of_the_model
+  have total_is_not_zero : total ≠ 0 := there_is_a_label.ne'
+  have shares_add_up_to_one : ∑ a_class, share a_class = 1 := by
+    show ∑ a_class, counts a_class / total = 1
+    rw [← Finset.sum_div]
+    exact div_self total_is_not_zero
+  -- Gibbs: no model beats the entropy of the shares
+  have no_model_beats_the_shares :=
+    gibbs share probabilities
+      (fun a_class => div_nonneg (counts_are_not_negative a_class) there_is_a_label.le)
+      probabilities_are_positive
+      (by rw [probabilities_add_up_to_one, shares_add_up_to_one])
+  simp only at no_model_beats_the_shares
+  -- a count is the total times the share
+  have loss_is_total_times_the_loss_by_shares :
+      ∀ model_probabilities : Classes → ℝ,
+        GET_CLASS_CROSS_ENTROPY counts model_probabilities
+          = total * ∑ a_class, share a_class * -Real.log (model_probabilities a_class) := by
+    intro model_probabilities
+    rw [GET_CLASS_CROSS_ENTROPY, Finset.mul_sum]
+    refine Finset.sum_congr rfl (fun a_class _ => ?_)
+    show counts a_class * -Real.log (model_probabilities a_class)
+      = total * (counts a_class / total * -Real.log (model_probabilities a_class))
+    rw [← mul_assoc, mul_div_cancel₀ _ total_is_not_zero]
+  show GET_CLASS_CROSS_ENTROPY counts share ≤ GET_CLASS_CROSS_ENTROPY counts probabilities
+  rw [loss_is_total_times_the_loss_by_shares share,
+    loss_is_total_times_the_loss_by_shares probabilities]
+  exact mul_le_mul_of_nonneg_left no_model_beats_the_shares there_is_a_label.le
 
 /-! ## Something from outside that tells the copies apart -/
 

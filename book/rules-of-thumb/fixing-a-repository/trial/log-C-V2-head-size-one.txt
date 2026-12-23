@@ -163,3 +163,540 @@ iter 960: loss 1.2542, time 784.16ms, mfu 3.09%
 iter 970: loss 1.1668, time 676.39ms, mfu 2.84%
 iter 980: loss 1.1441, time 652.33ms, mfu 2.61%
 iter 990: loss 1.1784, time 861.05ms, mfu 2.40%
+
+[the run was cut here by the author at about step 1000; it was resumed from the checkpoint of step 750 in chunks of at most five minutes]
+[chunk, resume=True]
+Overriding config with config/train_shakespeare_char.py:
+# train a miniature character-level shakespeare model
+# good for debugging and playing on macbooks and such
+
+out_dir = 'out-shakespeare-char'
+eval_interval = 250 # keep frequent because we'll overfit
+eval_iters = 200
+log_interval = 10 # don't print too too often
+
+# we expect to overfit on this small dataset, so only save when val improves
+always_save_checkpoint = False
+
+wandb_log = False # override via command line if you like
+wandb_project = 'shakespeare-char'
+wandb_run_name = 'mini-gpt'
+
+dataset = 'shakespeare_char'
+gradient_accumulation_steps = 1
+batch_size = 64
+block_size = 256 # context of up to 256 previous characters
+
+# baby GPT model :)
+n_layer = 6
+n_head = 6
+n_embd = 384
+dropout = 0.2
+
+learning_rate = 1e-3 # with baby networks can afford to go a bit higher
+max_iters = 5000
+lr_decay_iters = 5000 # make equal to max_iters usually
+min_lr = 1e-4 # learning_rate / 10 usually
+beta2 = 0.99 # make a bit bigger because number of tokens per iter is small
+
+warmup_iters = 100 # not super necessary potentially
+
+# on macbook also add
+# device = 'cpu'  # run on cpu only
+# compile = False # do not torch compile the model
+
+Overriding: dataset = book_char
+Overriding: max_iters = 2000
+Overriding: lr_decay_iters = 2000
+Overriding: eval_interval = 250
+Overriding: eval_iters = 100
+Overriding: compile = False
+Overriding: always_save_checkpoint = True
+Overriding: out_dir = out-V2-head-size-one
+Overriding: init_from = resume
+Overriding: n_head = 384
+tokens per iteration will be: 16,384
+found vocab_size = 227 (inside data\book_char\meta.pkl)
+Resuming training from out-V2-head-size-one
+number of parameters: 10.71M
+<local>/train.py:196: FutureWarning: `torch.cuda.amp.GradScaler(args...)` is deprecated. Please use `torch.amp.GradScaler('cuda', args...)` instead.
+  scaler = torch.cuda.amp.GradScaler(enabled=(dtype == 'float16'))
+num decayed parameter tensors: 26, with 10,802,304 parameters
+num non-decayed parameter tensors: 13, with 4,992 parameters
+using fused AdamW: True
+step 750: train loss 1.1543, val loss 1.1072
+saving checkpoint to out-V2-head-size-one
+iter 750: loss 1.2721, time 27977.64ms, mfu -100.00%
+iter 760: loss 1.1894, time 630.94ms, mfu 0.59%
+iter 770: loss 1.1918, time 656.05ms, mfu 0.59%
+iter 780: loss 1.2699, time 626.98ms, mfu 0.59%
+iter 790: loss 1.2124, time 660.72ms, mfu 0.59%
+iter 800: loss 1.2383, time 676.58ms, mfu 0.59%
+iter 810: loss 1.2203, time 640.11ms, mfu 0.59%
+iter 820: loss 1.2266, time 690.26ms, mfu 0.58%
+iter 830: loss 1.2402, time 784.08ms, mfu 0.57%
+iter 840: loss 1.2689, time 725.26ms, mfu 0.57%
+iter 850: loss 1.1913, time 644.93ms, mfu 0.57%
+iter 860: loss 1.1919, time 703.43ms, mfu 0.56%
+iter 870: loss 1.1925, time 765.90ms, mfu 0.56%
+iter 880: loss 1.1819, time 760.38ms, mfu 0.55%
+iter 890: loss 1.2077, time 649.12ms, mfu 0.55%
+iter 900: loss 1.1814, time 671.17ms, mfu 0.55%
+iter 910: loss 1.1559, time 672.27ms, mfu 0.55%
+iter 920: loss 1.2031, time 762.61ms, mfu 0.55%
+iter 930: loss 1.1068, time 716.67ms, mfu 0.54%
+iter 940: loss 1.2001, time 683.14ms, mfu 0.55%
+iter 950: loss 1.1083, time 825.85ms, mfu 0.54%
+iter 960: loss 1.1717, time 795.35ms, mfu 0.53%
+iter 970: loss 1.0715, time 778.35ms, mfu 0.52%
+iter 980: loss 1.1425, time 779.98ms, mfu 0.52%
+iter 990: loss 1.1160, time 816.35ms, mfu 0.51%
+step 1000: train loss 1.0533, val loss 1.0035
+saving checkpoint to out-V2-head-size-one
+iter 1000: loss 1.1261, time 41463.63ms, mfu 0.46%
+iter 1010: loss 1.1507, time 788.12ms, mfu 0.46%
+iter 1020: loss 1.1636, time 802.66ms, mfu 0.46%
+iter 1030: loss 1.1367, time 916.62ms, mfu 0.46%
+iter 1040: loss 1.0755, time 805.49ms, mfu 0.46%
+[chunk, resume=True]
+Overriding config with config/train_shakespeare_char.py:
+# train a miniature character-level shakespeare model
+# good for debugging and playing on macbooks and such
+
+out_dir = 'out-shakespeare-char'
+eval_interval = 250 # keep frequent because we'll overfit
+eval_iters = 200
+log_interval = 10 # don't print too too often
+
+# we expect to overfit on this small dataset, so only save when val improves
+always_save_checkpoint = False
+
+wandb_log = False # override via command line if you like
+wandb_project = 'shakespeare-char'
+wandb_run_name = 'mini-gpt'
+
+dataset = 'shakespeare_char'
+gradient_accumulation_steps = 1
+batch_size = 64
+block_size = 256 # context of up to 256 previous characters
+
+# baby GPT model :)
+n_layer = 6
+n_head = 6
+n_embd = 384
+dropout = 0.2
+
+learning_rate = 1e-3 # with baby networks can afford to go a bit higher
+max_iters = 5000
+lr_decay_iters = 5000 # make equal to max_iters usually
+min_lr = 1e-4 # learning_rate / 10 usually
+beta2 = 0.99 # make a bit bigger because number of tokens per iter is small
+
+warmup_iters = 100 # not super necessary potentially
+
+# on macbook also add
+# device = 'cpu'  # run on cpu only
+# compile = False # do not torch compile the model
+
+Overriding: dataset = book_char
+Overriding: max_iters = 2000
+Overriding: lr_decay_iters = 2000
+Overriding: eval_interval = 250
+Overriding: eval_iters = 100
+Overriding: compile = False
+Overriding: always_save_checkpoint = True
+Overriding: out_dir = out-V2-head-size-one
+Overriding: init_from = resume
+Overriding: n_head = 384
+tokens per iteration will be: 16,384
+found vocab_size = 227 (inside data\book_char\meta.pkl)
+Resuming training from out-V2-head-size-one
+number of parameters: 10.71M
+<local>/train.py:196: FutureWarning: `torch.cuda.amp.GradScaler(args...)` is deprecated. Please use `torch.amp.GradScaler('cuda', args...)` instead.
+  scaler = torch.cuda.amp.GradScaler(enabled=(dtype == 'float16'))
+num decayed parameter tensors: 26, with 10,802,304 parameters
+num non-decayed parameter tensors: 13, with 4,992 parameters
+using fused AdamW: True
+step 1000: train loss 1.0508, val loss 1.0122
+saving checkpoint to out-V2-head-size-one
+iter 1000: loss 1.1121, time 34054.67ms, mfu -100.00%
+iter 1010: loss 1.0306, time 741.18ms, mfu 0.51%
+iter 1020: loss 1.0351, time 737.07ms, mfu 0.51%
+iter 1030: loss 1.1067, time 796.76ms, mfu 0.50%
+iter 1040: loss 1.0509, time 690.92ms, mfu 0.51%
+iter 1050: loss 1.0788, time 751.42ms, mfu 0.51%
+iter 1060: loss 1.0669, time 769.30ms, mfu 0.50%
+iter 1070: loss 1.0751, time 1036.71ms, mfu 0.49%
+iter 1080: loss 1.0822, time 781.70ms, mfu 0.49%
+iter 1090: loss 1.1073, time 778.45ms, mfu 0.49%
+iter 1100: loss 1.0391, time 776.11ms, mfu 0.49%
+iter 1110: loss 1.0497, time 791.55ms, mfu 0.49%
+iter 1120: loss 1.0496, time 852.36ms, mfu 0.48%
+iter 1130: loss 1.0308, time 840.79ms, mfu 0.48%
+iter 1140: loss 1.0696, time 813.28ms, mfu 0.48%
+iter 1150: loss 1.0515, time 748.15ms, mfu 0.48%
+iter 1160: loss 1.0150, time 790.92ms, mfu 0.48%
+iter 1170: loss 1.0663, time 797.81ms, mfu 0.48%
+iter 1180: loss 0.9745, time 795.45ms, mfu 0.48%
+iter 1190: loss 1.0672, time 770.90ms, mfu 0.48%
+iter 1200: loss 0.9848, time 909.33ms, mfu 0.47%
+iter 1210: loss 1.0407, time 858.61ms, mfu 0.47%
+iter 1220: loss 0.9438, time 761.61ms, mfu 0.47%
+iter 1230: loss 1.0165, time 783.65ms, mfu 0.47%
+iter 1240: loss 0.9859, time 781.24ms, mfu 0.47%
+step 1250: train loss 1.0027, val loss 0.9680
+saving checkpoint to out-V2-head-size-one
+iter 1250: loss 1.0862, time 40847.87ms, mfu 0.43%
+[chunk, resume=True]
+Overriding config with config/train_shakespeare_char.py:
+# train a miniature character-level shakespeare model
+# good for debugging and playing on macbooks and such
+
+out_dir = 'out-shakespeare-char'
+eval_interval = 250 # keep frequent because we'll overfit
+eval_iters = 200
+log_interval = 10 # don't print too too often
+
+# we expect to overfit on this small dataset, so only save when val improves
+always_save_checkpoint = False
+
+wandb_log = False # override via command line if you like
+wandb_project = 'shakespeare-char'
+wandb_run_name = 'mini-gpt'
+
+dataset = 'shakespeare_char'
+gradient_accumulation_steps = 1
+batch_size = 64
+block_size = 256 # context of up to 256 previous characters
+
+# baby GPT model :)
+n_layer = 6
+n_head = 6
+n_embd = 384
+dropout = 0.2
+
+learning_rate = 1e-3 # with baby networks can afford to go a bit higher
+max_iters = 5000
+lr_decay_iters = 5000 # make equal to max_iters usually
+min_lr = 1e-4 # learning_rate / 10 usually
+beta2 = 0.99 # make a bit bigger because number of tokens per iter is small
+
+warmup_iters = 100 # not super necessary potentially
+
+# on macbook also add
+# device = 'cpu'  # run on cpu only
+# compile = False # do not torch compile the model
+
+Overriding: dataset = book_char
+Overriding: max_iters = 2000
+Overriding: lr_decay_iters = 2000
+Overriding: eval_interval = 250
+Overriding: eval_iters = 100
+Overriding: compile = False
+Overriding: always_save_checkpoint = True
+Overriding: out_dir = out-V2-head-size-one
+Overriding: init_from = resume
+Overriding: n_head = 384
+tokens per iteration will be: 16,384
+found vocab_size = 227 (inside data\book_char\meta.pkl)
+Resuming training from out-V2-head-size-one
+number of parameters: 10.71M
+<local>/train.py:196: FutureWarning: `torch.cuda.amp.GradScaler(args...)` is deprecated. Please use `torch.amp.GradScaler('cuda', args...)` instead.
+  scaler = torch.cuda.amp.GradScaler(enabled=(dtype == 'float16'))
+num decayed parameter tensors: 26, with 10,802,304 parameters
+num non-decayed parameter tensors: 13, with 4,992 parameters
+using fused AdamW: True
+step 1250: train loss 1.0001, val loss 0.9771
+saving checkpoint to out-V2-head-size-one
+iter 1250: loss 0.9977, time 32577.49ms, mfu -100.00%
+iter 1260: loss 0.9314, time 653.12ms, mfu 0.57%
+iter 1270: loss 0.9343, time 755.54ms, mfu 0.57%
+iter 1280: loss 0.9962, time 662.05ms, mfu 0.57%
+iter 1290: loss 0.9455, time 614.08ms, mfu 0.57%
+iter 1300: loss 0.9666, time 669.72ms, mfu 0.57%
+iter 1310: loss 0.9612, time 775.45ms, mfu 0.56%
+iter 1320: loss 0.9740, time 872.95ms, mfu 0.55%
+iter 1330: loss 0.9720, time 785.98ms, mfu 0.54%
+iter 1340: loss 0.9952, time 759.74ms, mfu 0.54%
+iter 1350: loss 0.9299, time 788.40ms, mfu 0.53%
+iter 1360: loss 0.9423, time 813.04ms, mfu 0.52%
+iter 1370: loss 0.9396, time 799.38ms, mfu 0.52%
+iter 1380: loss 0.9134, time 798.07ms, mfu 0.51%
+iter 1390: loss 0.9694, time 830.05ms, mfu 0.51%
+iter 1400: loss 0.9465, time 788.21ms, mfu 0.50%
+iter 1410: loss 0.9098, time 882.40ms, mfu 0.50%
+iter 1420: loss 0.9666, time 824.08ms, mfu 0.49%
+iter 1430: loss 0.8774, time 821.36ms, mfu 0.49%
+iter 1440: loss 0.9733, time 797.70ms, mfu 0.49%
+iter 1450: loss 0.8971, time 948.09ms, mfu 0.48%
+iter 1460: loss 0.9376, time 870.33ms, mfu 0.47%
+iter 1470: loss 0.8476, time 838.96ms, mfu 0.47%
+iter 1480: loss 0.9241, time 848.12ms, mfu 0.47%
+iter 1490: loss 0.8859, time 825.81ms, mfu 0.47%
+step 1500: train loss 0.9721, val loss 0.9635
+saving checkpoint to out-V2-head-size-one
+iter 1500: loss 1.0706, time 42911.09ms, mfu 0.42%
+[chunk, resume=True]
+Overriding config with config/train_shakespeare_char.py:
+# train a miniature character-level shakespeare model
+# good for debugging and playing on macbooks and such
+
+out_dir = 'out-shakespeare-char'
+eval_interval = 250 # keep frequent because we'll overfit
+eval_iters = 200
+log_interval = 10 # don't print too too often
+
+# we expect to overfit on this small dataset, so only save when val improves
+always_save_checkpoint = False
+
+wandb_log = False # override via command line if you like
+wandb_project = 'shakespeare-char'
+wandb_run_name = 'mini-gpt'
+
+dataset = 'shakespeare_char'
+gradient_accumulation_steps = 1
+batch_size = 64
+block_size = 256 # context of up to 256 previous characters
+
+# baby GPT model :)
+n_layer = 6
+n_head = 6
+n_embd = 384
+dropout = 0.2
+
+learning_rate = 1e-3 # with baby networks can afford to go a bit higher
+max_iters = 5000
+lr_decay_iters = 5000 # make equal to max_iters usually
+min_lr = 1e-4 # learning_rate / 10 usually
+beta2 = 0.99 # make a bit bigger because number of tokens per iter is small
+
+warmup_iters = 100 # not super necessary potentially
+
+# on macbook also add
+# device = 'cpu'  # run on cpu only
+# compile = False # do not torch compile the model
+
+Overriding: dataset = book_char
+Overriding: max_iters = 2000
+Overriding: lr_decay_iters = 2000
+Overriding: eval_interval = 250
+Overriding: eval_iters = 100
+Overriding: compile = False
+Overriding: always_save_checkpoint = True
+Overriding: out_dir = out-V2-head-size-one
+Overriding: init_from = resume
+Overriding: n_head = 384
+tokens per iteration will be: 16,384
+found vocab_size = 227 (inside data\book_char\meta.pkl)
+Resuming training from out-V2-head-size-one
+number of parameters: 10.71M
+<local>/train.py:196: FutureWarning: `torch.cuda.amp.GradScaler(args...)` is deprecated. Please use `torch.amp.GradScaler('cuda', args...)` instead.
+  scaler = torch.cuda.amp.GradScaler(enabled=(dtype == 'float16'))
+num decayed parameter tensors: 26, with 10,802,304 parameters
+num non-decayed parameter tensors: 13, with 4,992 parameters
+using fused AdamW: True
+step 1500: train loss 0.9696, val loss 0.9737
+saving checkpoint to out-V2-head-size-one
+iter 1500: loss 0.9047, time 35753.01ms, mfu -100.00%
+iter 1510: loss 0.8454, time 810.09ms, mfu 0.46%
+iter 1520: loss 0.8359, time 774.33ms, mfu 0.46%
+iter 1530: loss 0.9058, time 877.54ms, mfu 0.46%
+iter 1540: loss 0.8465, time 728.35ms, mfu 0.47%
+iter 1550: loss 0.8694, time 873.10ms, mfu 0.46%
+iter 1560: loss 0.8672, time 809.06ms, mfu 0.46%
+iter 1570: loss 0.8826, time 797.40ms, mfu 0.46%
+iter 1580: loss 0.8808, time 787.76ms, mfu 0.46%
+iter 1590: loss 0.8927, time 830.56ms, mfu 0.46%
+iter 1600: loss 0.8413, time 855.66ms, mfu 0.46%
+iter 1610: loss 0.8466, time 806.25ms, mfu 0.46%
+iter 1620: loss 0.8428, time 850.04ms, mfu 0.46%
+iter 1630: loss 0.8146, time 961.14ms, mfu 0.45%
+iter 1640: loss 0.8829, time 833.90ms, mfu 0.45%
+iter 1650: loss 0.8554, time 823.72ms, mfu 0.45%
+iter 1660: loss 0.8135, time 807.14ms, mfu 0.45%
+iter 1670: loss 0.8813, time 812.86ms, mfu 0.45%
+iter 1680: loss 0.7945, time 814.97ms, mfu 0.45%
+iter 1690: loss 0.8792, time 796.65ms, mfu 0.46%
+iter 1700: loss 0.8252, time 905.61ms, mfu 0.45%
+iter 1710: loss 0.8493, time 825.91ms, mfu 0.45%
+iter 1720: loss 0.7650, time 878.66ms, mfu 0.45%
+iter 1730: loss 0.8408, time 827.45ms, mfu 0.45%
+iter 1740: loss 0.8018, time 824.98ms, mfu 0.45%
+[chunk, resume=True]
+Overriding config with config/train_shakespeare_char.py:
+# train a miniature character-level shakespeare model
+# good for debugging and playing on macbooks and such
+
+out_dir = 'out-shakespeare-char'
+eval_interval = 250 # keep frequent because we'll overfit
+eval_iters = 200
+log_interval = 10 # don't print too too often
+
+# we expect to overfit on this small dataset, so only save when val improves
+always_save_checkpoint = False
+
+wandb_log = False # override via command line if you like
+wandb_project = 'shakespeare-char'
+wandb_run_name = 'mini-gpt'
+
+dataset = 'shakespeare_char'
+gradient_accumulation_steps = 1
+batch_size = 64
+block_size = 256 # context of up to 256 previous characters
+
+# baby GPT model :)
+n_layer = 6
+n_head = 6
+n_embd = 384
+dropout = 0.2
+
+learning_rate = 1e-3 # with baby networks can afford to go a bit higher
+max_iters = 5000
+lr_decay_iters = 5000 # make equal to max_iters usually
+min_lr = 1e-4 # learning_rate / 10 usually
+beta2 = 0.99 # make a bit bigger because number of tokens per iter is small
+
+warmup_iters = 100 # not super necessary potentially
+
+# on macbook also add
+# device = 'cpu'  # run on cpu only
+# compile = False # do not torch compile the model
+
+Overriding: dataset = book_char
+Overriding: max_iters = 2000
+Overriding: lr_decay_iters = 2000
+Overriding: eval_interval = 250
+Overriding: eval_iters = 100
+Overriding: compile = False
+Overriding: always_save_checkpoint = True
+Overriding: out_dir = out-V2-head-size-one
+Overriding: init_from = resume
+Overriding: n_head = 384
+tokens per iteration will be: 16,384
+found vocab_size = 227 (inside data\book_char\meta.pkl)
+Resuming training from out-V2-head-size-one
+number of parameters: 10.71M
+<local>/train.py:196: FutureWarning: `torch.cuda.amp.GradScaler(args...)` is deprecated. Please use `torch.amp.GradScaler('cuda', args...)` instead.
+  scaler = torch.cuda.amp.GradScaler(enabled=(dtype == 'float16'))
+num decayed parameter tensors: 26, with 10,802,304 parameters
+num non-decayed parameter tensors: 13, with 4,992 parameters
+using fused AdamW: True
+step 1500: train loss 0.9696, val loss 0.9737
+saving checkpoint to out-V2-head-size-one
+iter 1500: loss 0.9047, time 34631.42ms, mfu -100.00%
+iter 1510: loss 0.8454, time 839.60ms, mfu 0.45%
+iter 1520: loss 0.8359, time 800.66ms, mfu 0.45%
+iter 1530: loss 0.9058, time 791.64ms, mfu 0.45%
+iter 1540: loss 0.8465, time 690.50ms, mfu 0.46%
+iter 1550: loss 0.8694, time 790.14ms, mfu 0.46%
+iter 1560: loss 0.8672, time 750.04ms, mfu 0.47%
+iter 1570: loss 0.8826, time 808.98ms, mfu 0.46%
+iter 1580: loss 0.8808, time 890.18ms, mfu 0.46%
+iter 1590: loss 0.8927, time 736.31ms, mfu 0.47%
+iter 1600: loss 0.8413, time 746.56ms, mfu 0.47%
+iter 1610: loss 0.8466, time 767.21ms, mfu 0.47%
+iter 1620: loss 0.8428, time 774.18ms, mfu 0.47%
+iter 1630: loss 0.8146, time 796.34ms, mfu 0.47%
+iter 1640: loss 0.8829, time 870.93ms, mfu 0.47%
+iter 1650: loss 0.8554, time 806.38ms, mfu 0.47%
+iter 1660: loss 0.8135, time 702.19ms, mfu 0.47%
+iter 1670: loss 0.8813, time 765.40ms, mfu 0.48%
+iter 1680: loss 0.7945, time 763.99ms, mfu 0.48%
+iter 1690: loss 0.8792, time 730.61ms, mfu 0.48%
+iter 1700: loss 0.8252, time 795.03ms, mfu 0.48%
+iter 1710: loss 0.8493, time 827.76ms, mfu 0.48%
+iter 1720: loss 0.7650, time 731.88ms, mfu 0.48%
+iter 1730: loss 0.8408, time 771.86ms, mfu 0.48%
+iter 1740: loss 0.8018, time 696.20ms, mfu 0.49%
+step 1750: train loss 0.9553, val loss 0.9700
+saving checkpoint to out-V2-head-size-one
+iter 1750: loss 1.0676, time 34460.88ms, mfu 0.44%
+iter 1760: loss 1.0755, time 677.79ms, mfu 0.45%
+iter 1770: loss 1.0748, time 653.25ms, mfu 0.46%
+[chunk, resume=True]
+Overriding config with config/train_shakespeare_char.py:
+# train a miniature character-level shakespeare model
+# good for debugging and playing on macbooks and such
+
+out_dir = 'out-shakespeare-char'
+eval_interval = 250 # keep frequent because we'll overfit
+eval_iters = 200
+log_interval = 10 # don't print too too often
+
+# we expect to overfit on this small dataset, so only save when val improves
+always_save_checkpoint = False
+
+wandb_log = False # override via command line if you like
+wandb_project = 'shakespeare-char'
+wandb_run_name = 'mini-gpt'
+
+dataset = 'shakespeare_char'
+gradient_accumulation_steps = 1
+batch_size = 64
+block_size = 256 # context of up to 256 previous characters
+
+# baby GPT model :)
+n_layer = 6
+n_head = 6
+n_embd = 384
+dropout = 0.2
+
+learning_rate = 1e-3 # with baby networks can afford to go a bit higher
+max_iters = 5000
+lr_decay_iters = 5000 # make equal to max_iters usually
+min_lr = 1e-4 # learning_rate / 10 usually
+beta2 = 0.99 # make a bit bigger because number of tokens per iter is small
+
+warmup_iters = 100 # not super necessary potentially
+
+# on macbook also add
+# device = 'cpu'  # run on cpu only
+# compile = False # do not torch compile the model
+
+Overriding: dataset = book_char
+Overriding: max_iters = 2000
+Overriding: lr_decay_iters = 2000
+Overriding: eval_interval = 250
+Overriding: eval_iters = 100
+Overriding: compile = False
+Overriding: always_save_checkpoint = True
+Overriding: out_dir = out-V2-head-size-one
+Overriding: init_from = resume
+Overriding: n_head = 384
+tokens per iteration will be: 16,384
+found vocab_size = 227 (inside data\book_char\meta.pkl)
+Resuming training from out-V2-head-size-one
+number of parameters: 10.71M
+<local>/train.py:196: FutureWarning: `torch.cuda.amp.GradScaler(args...)` is deprecated. Please use `torch.amp.GradScaler('cuda', args...)` instead.
+  scaler = torch.cuda.amp.GradScaler(enabled=(dtype == 'float16'))
+num decayed parameter tensors: 26, with 10,802,304 parameters
+num non-decayed parameter tensors: 13, with 4,992 parameters
+using fused AdamW: True
+iter 1750: loss 0.8312, time 912.07ms, mfu -100.00%
+iter 1760: loss 1.0942, time 624.00ms, mfu 0.60%
+iter 1770: loss 1.0730, time 637.34ms, mfu 0.60%
+iter 1780: loss 1.0167, time 616.15ms, mfu 0.60%
+iter 1790: loss 0.9557, time 626.48ms, mfu 0.60%
+iter 1800: loss 1.0225, time 5303.26ms, mfu 0.55%
+iter 1810: loss 1.0487, time 658.14ms, mfu 0.55%
+iter 1820: loss 0.9939, time 800.44ms, mfu 0.54%
+iter 1830: loss 1.0306, time 643.28ms, mfu 0.55%
+iter 1840: loss 1.0619, time 641.69ms, mfu 0.55%
+iter 1850: loss 1.0022, time 647.40ms, mfu 0.55%
+iter 1860: loss 1.1038, time 668.82ms, mfu 0.55%
+iter 1870: loss 1.0139, time 663.32ms, mfu 0.55%
+iter 1880: loss 1.0139, time 654.85ms, mfu 0.56%
+iter 1890: loss 1.0011, time 653.67ms, mfu 0.56%
+iter 1900: loss 0.9853, time 5496.76ms, mfu 0.51%
+iter 1910: loss 1.0530, time 673.55ms, mfu 0.51%
+iter 1920: loss 0.9308, time 674.95ms, mfu 0.52%
+iter 1930: loss 1.0348, time 657.36ms, mfu 0.52%
+iter 1940: loss 1.0628, time 656.08ms, mfu 0.53%
+iter 1950: loss 1.0002, time 656.79ms, mfu 0.53%
+iter 1960: loss 0.9320, time 641.29ms, mfu 0.54%
+iter 1970: loss 0.9368, time 645.92ms, mfu 0.54%
+iter 1980: loss 1.0048, time 649.66ms, mfu 0.54%
+iter 1990: loss 0.9569, time 692.06ms, mfu 0.54%
+step 2000: train loss 0.8722, val loss 0.9117
+saving checkpoint to out-V2-head-size-one
+iter 2000: loss 0.9846, time 32908.13ms, mfu 0.49%

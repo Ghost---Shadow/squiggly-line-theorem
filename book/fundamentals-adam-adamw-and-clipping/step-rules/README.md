@@ -989,24 +989,26 @@ Adam they are no longer made to wait, when weights and directions line up.
 
 ## 11. What is not shown
 
-- **Adam with memory.** Real Adam averages over past steps and adds a small
-  constant to the divisor. Only the memoryless case is proved. The claims about
-  memory above are **measured** or **argued**.
+- **Adam with memory, for `eps` above zero.** For `eps = 0` it is proved that a
+  rescaled loss changes no weight, and that a decay inside the gradient is then
+  divided by the scale
+  (`adam_with_memory_and_no_eps_does_not_see_a_rescaling_of_the_loss`,
+  `with_the_decay_inside_the_gradient_scaling_the_loss_is_dividing_the_decay`,
+  in [Adam, AdamW and clipping](../adam-and-clipping/README.md)). The other
+  claims about memory above are **measured** or **argued**.
 - **Coordinates against directions.** Adam works on single weights, spectral bias
   on directions of the kernel. The comparison is exact only when the two line up.
 - **That Adam trains faster in general**, or that it fits noise sooner outside the
   tests above.
-- **Adam's cap on travel with memory**, and that scaling all past gradients leaves
-  a step with memory (and `eps = 0`) unchanged. Theorem 7 and Theorem 4 are for
-  no memory.
-- **Decay inside Adam with memory**: that scaling the loss is then still dividing
-  the decay.
+- **Adam's cap on travel with memory.** Theorem 7 is for no memory.
 - **That low-rank training finds the fit**, how far the subspace is from the full
   model's nearest fit, and anything about rank as such: the Lean theorems are
   about length-keeping linear maps.
-- **Rounding a deep network.** The bounds are for a model linear in its weights.
-  That a change in one layer of a deep network grows by at most the product of
-  the later slopes times that layer's input is **argued** and not in Lean.
+- **Rounding a deep network** by the theorems of this page: they are for a model
+  linear in its weights. A limit for a deep stack, each layer's error times the
+  later slopes, is proved in
+  [Adam, AdamW and clipping](../adam-and-clipping/README.md)
+  (`rounding_every_layer_of_a_deep_stack_moves_the_output_by_at_most_each_error_times_the_later_slopes`).
 - **The by-hand figures and measurements** are small linear and toy problems. No
   large model was trained (**open**).
 

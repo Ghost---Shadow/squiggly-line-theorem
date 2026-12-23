@@ -1,7 +1,9 @@
 # Two labels, one input
 
 **Proofs:** [`ContradictingLabels.lean`](ContradictingLabels.lean).
-**Experiments:** [`contradicting_labels.ipynb`](contradicting_labels.ipynb), with the predictions written before the runs in [`PREDICTIONS-contradicting-labels.md`](PREDICTIONS-contradicting-labels.md).
+**Experiments:** [`contradicting_labels.ipynb`](contradicting_labels.ipynb), with the predictions written before the runs in [`PREDICTIONS-contradicting-labels.md`](PREDICTIONS-contradicting-labels.md);
+the follow-up runs are in [`contradicting_labels_followup.ipynb`](contradicting_labels_followup.ipynb), with
+[their predictions](PREDICTIONS-contradicting-labels-followup.md).
 **In the repository:** the pages this one leans on are [Double descent](../double-descent/README.md), [noise on the curve](../noise-on-double-descent/README.md) and [finding wrong labels](../denoising-with-double-descent/README.md).
 
 > Give a model the same input twice with two different labels. It can give one answer, so
@@ -136,7 +138,7 @@ theorem loss_on_repeated_inputs_is_the_loss_against_the_mean_labels_plus_the_spr
     [Fintype Inputs]
     (input_of : Points → Inputs)
     (labels : Points → ℝ)
-    (model : Inputs → ℝ) :
+    (model : Model Inputs) :
     let loss              := GET_SQUARED_LOSS input_of labels model
     let loss_against_mean := GET_LOSS_AGAINST_MEAN_LABELS input_of labels model
     let spread            := GET_SPREAD_INSIDE_INPUTS input_of labels
@@ -233,9 +235,10 @@ theorem cross_entropy_of_contradicting_labels_is_least_at_the_share_of_each_labe
     (some_say_no : 0 < no_count)
     (probability_pos : 0 < probability)
     (probability_below_one : probability < 1) :
-    let share := yes_count / (yes_count + no_count)
-    GET_CROSS_ENTROPY yes_count no_count share
-      ≤ GET_CROSS_ENTROPY yes_count no_count probability := by
+    let share               := yes_count / (yes_count + no_count)
+    let loss_at_the_share   := GET_CROSS_ENTROPY yes_count no_count share
+    let loss_of_the_model   := GET_CROSS_ENTROPY yes_count no_count probability
+    loss_at_the_share ≤ loss_of_the_model := by
 ```
 
 *Read aloud:* with three yes and one no, the best the model can say is "yes, with
@@ -259,6 +262,34 @@ trained by gradient descent on each of those cross-entropies. Look at where each
 levels off: at its share, 0.7500 and 0.9000 after 2,000 steps (the run with one yes and one
 no starts at its share, so it shows nothing). The clean label is at 0.9990 after 2,000
 steps and still rising.*
+
+**Any number of classes.** The same holds when the model gives one probability to each of
+many classes: at one input the cross-entropy is least when each class gets the share of the
+labels that name it (**proved**). The standard name is Gibbs' inequality.
+
+```lean
+theorem cross_entropy_of_many_classes_is_least_at_the_share_of_each_class
+    {Classes : Type*}
+    [Fintype Classes]
+    (counts : Classes → ℝ)
+    (probabilities : Classes → ℝ)
+    (counts_are_not_negative : ∀ a_class, 0 ≤ counts a_class)
+    (there_is_a_label : 0 < ∑ a_class, counts a_class)
+    (probabilities_are_positive : ∀ a_class, 0 < probabilities a_class)
+    (probabilities_add_up_to_one : ∑ a_class, probabilities a_class = 1) :
+    let total             := ∑ a_class, counts a_class
+    let share             := fun a_class => counts a_class / total
+    let loss_at_the_share := GET_CLASS_CROSS_ENTROPY counts share
+    let loss_of_the_model := GET_CLASS_CROSS_ENTROPY counts probabilities
+    loss_at_the_share ≤ loss_of_the_model := by
+```
+
+It is true because no vector of probabilities has a smaller log-loss against the shares than
+the shares themselves (`gibbs`, on the page
+[Compute budget](../../fundamentals-batches-small-steps-and-budgets/compute-budget/README.md)),
+and the loss at this input is the number of labels times that log-loss. A softmax over three
+scores, trained on one input with 3, 2 and 1 labels of the three classes, gave 0.5000, 0.3333
+and 0.1667 (**measured**, the prediction **held**).
 
 With one yes and one no the floor is `2 log 2` = 1.386, whatever the model
 (`one_yes_and_one_no_cost_at_least_two_log_two`, **proved**).
@@ -286,8 +317,7 @@ What was **measured** (one seed, plain gradient descent, 20 000 steps):
 - **A prediction that failed.** It said that the network's score at the doubled input
   would stay within 0.05 of zero from step 2 000 on. It did not. The score was +1.14 at
   step 2 000, and over the last 2 000 steps it swung between −0.30 and +0.30. The loss ended
-  at 1.392, above the floor of 1.386 and not on it. Why the score swings is **open**: the
-  cause was not tested.
+  at 1.392, above the floor of 1.386 and not on it. The cause was tested afterwards, below.
 - **The contradiction did not stop the growth elsewhere** (no prediction was made). The
   table has the largest score over the other inputs and the size of all the weights.
 
@@ -304,6 +334,39 @@ bias and cannot bend. For it the pair makes the whole set impossible to separate
 weights level off (8.8 at step 10 000, 8.9 at step 20 000) where on the clean set they were
 still growing (14.8, then 19.0). So "a contradiction stops the weights from growing" is
 true of a model too small to work around it, and false of one that can (**measured**).
+
+### Why the score swings: the step is too large for the curvature
+
+The reading tested is the one called the edge of stability (**recollected**: Cohen and others,
+2021; the page [Edge of stability](../../connection-to-how-training-works/edge-of-stability/README.md)
+proves the one-direction case). Gradient descent on a bowl of curvature `sharpness` overshoots
+more each step once `rate × sharpness` passes 2. The run was repeated with the same network and
+seed, and the largest curvature of the loss was measured every 500 steps.
+
+| rate | swing of the score, last 2 000 steps | rate × sharpness, median of steps 10 000 to 20 000 | loss of the two contradicting points, last 2 000 steps |
+|---|---|---|---|
+| 0.01 | 0.59 | 1.97 | 1.3906 |
+| 0.005 | 0.007 | 1.07 | 1.38632 |
+| 0.0025 | 0.040 | 0.36 | 1.3876 |
+| 0.00125 | 0.105 | 0.10 | 1.645 |
+
+(**measured**, one seed; the floor of the two points is `2 log 2` = 1.38629.)
+
+![Left: the score at the doubled input against the step, for rates 0.01 and 0.00125. At 0.01 it falls to zero and then, from about step 7 000, swings between about −0.5 and +0.5; at 0.00125 it is still near 1. Right: rate times sharpness against the step: at 0.01 it rises to 2 and stays there, at 0.00125 it stays near 0.1.](two-labels-swing.png)
+
+- At rate 0.01 the curvature rose until `rate × sharpness` was 2 and then stayed there, and the
+  score swung from that time on (the prediction of a median between 1.4 and 2.6 **held**).
+- **Training reaches the floor, at half the rate.** At 0.005 the loss of the two points was
+  within 0.00003 of `2 log 2` and the swing was 0.007. At 0.01 it stayed 0.004 above the floor
+  on average (**held** as predicted).
+- At an eighth of the rate the run had not arrived after the same 20 000 steps: the score ended
+  at +0.98. So the predictions that this rate would swing less than a tenth as much (0.105
+  against 0.59) and end on the floor (0.23 above it) both **failed**. A smaller rate needs more
+  steps.
+
+So the swing is an effect of the step size, not of the contradiction alone (**measured** here;
+**argued** that it is the same edge as on clean data). No theorem on this page covers the
+network.
 
 ## 6. The two copies moved apart
 
@@ -339,6 +402,35 @@ The bound is reached by moving each output half the shortfall towards the other 
 the whole difference of the labels, and the bound is the floor of Section 4.
 
 ![The two labels a gap apart, for three gaps, with the line through them. Its slope is the difference of the labels over the gap: 1, 3 and 33.](two-labels-gap-and-slope.png)
+
+**Inputs in many dimensions, and outputs that are vectors.** Nothing in the argument needs one
+input dimension or one output. Read the gap as the distance between the two inputs, in the
+distance in which the slope limit of the model is measured, and the misses as lengths of vectors,
+such as one score per class (**proved**):
+
+```lean
+theorem two_labels_a_distance_apart_cost_half_the_square_of_the_shortfall_in_any_dimension
+    {Inputs Outputs : Type*}
+    [PseudoMetricSpace Inputs]
+    [SeminormedAddCommGroup Outputs]
+    (model : Inputs → Outputs)
+    (slope_limit : NNReal)
+    (slope_is_bounded : LipschitzWith slope_limit model)
+    (input other_input : Inputs)
+    (label other_label : Outputs) :
+    let shortfall  := ‖label - other_label‖ - slope_limit * dist input other_input
+    let miss       := ‖model input - label‖
+    let other_miss := ‖model other_input - other_label‖
+    let there_is_a_shortfall := 0 ≤ shortfall
+    let cost_is_at_least_half_its_square := shortfall ^ 2 / 2 ≤ miss ^ 2 + other_miss ^ 2
+    there_is_a_shortfall → cost_is_at_least_half_its_square := by
+```
+
+It is the same path from one label to the other through the two outputs, with lengths of vectors
+for absolute values. `LipschitzWith slope_limit model` says that the outputs at two inputs differ
+by at most `slope_limit` times their distance. Which distance that is (the straight-line one, the
+largest coordinate) is a choice about the model, and the theorem holds in each with its own slope
+limit.
 
 Read the other way, the theorem prices the fit. A model that fits both labels needs a
 slope of at least their difference over the gap
@@ -382,10 +474,28 @@ seed, 5 000 steps).
   down to a gap of 0.01, with a slope of 94. At 0.003 and 0.001 it answers near the mean and
   its two misses are equal and opposite, as `splitting_the_shortfall_reaches_that_cost`
   says the cheapest way is. The prediction that it would already give up at 0.01 **failed**.
+  A follow-up, below, found that at 0.003 the giving up came from the step budget.
 
 In the first run two of the larger gaps, 1 and 0.3, had a clean point within 0.01 of a
 copy, which made the slopes there about something else. Clean points within 0.1 of either
 copy are now dropped. Both failed verdicts are the same before and after that change.
+
+### The two readings of the failed predictions, tested
+
+**The weights of the waves** (**held**). The reading was that the weight norm starts to grow only
+once the slope the pair needs, one over the gap, passes the slope the rest of the curve already
+has. With the background labels `sin(x)`, `sin(3x)` and `sin(6x)`, the gap at which the pair
+first makes the norm 1.5 times that of the fit without the second copy gave `1 / gap` of 50, 74
+and 67. The largest slope of the fit without the second copy was 21, 26 and 26. The ratios, 2.35,
+2.80 and 2.60, are within the predicted factor of 3 (**measured**). The match is an order of
+magnitude, not an equality.
+
+**The gap at which weight decay gives up** (**failed**). The reading was that the network gives up
+when fitting costs more decay than it saves, so that a stronger decay gives up at a larger gap.
+With decays 0.0001, 0.001 and 0.01, the largest gap given up (outputs less than 0.5 apart) was
+0.006, 0.003 and 0.006: no order. And with 20 000 steps in place of 5 000, the network at decay
+0.001 and gap 0.003 fitted both labels (outputs 0.93 apart). So at that gap, giving up was the
+optimiser not arriving, not the price of the slope (**measured**, one seed each).
 
 ## 7. Which of the two labels is the wrong one
 
@@ -511,6 +621,13 @@ the noise is 0.09. Scored against clean labels, nothing is unavoidable: a contra
 the training set then costs only what the noise of the mean labels costs, and the mean of
 two labels has half the variance of one.
 
+**In five input dimensions** (**measured**, the prediction **held**). Random ReLU features of
+inputs in five dimensions, 20 inputs and 40 points, 30 draws, noise 0.3. With every input twice
+the median test error peaks at 20 features, the number of different inputs. With each second
+copy moved 0.001 away it peaks at 41 features, next to the number of points, at 1.7 million
+against 9.0. So the wall moves with the count of different inputs here too. Whether this holds
+for trained networks was not tried.
+
 ## 9. What to do about contradicting labels
 
 ### Where they come from
@@ -545,8 +662,19 @@ These are **recollected** from practice, and not measured here.
   about 61 other pairs a draw, each of them a wrong label against one of its right
   neighbours. A label that is wrong by 1 contradicts every right label within about 0.23 of
   it, not only its copy. So a flagged pair says that one of two labels is wrong, and a label
-  that is flagged against many others is the wrong one (**argued**: the count of flags per
-  label was not scored).
+  that is flagged against many others is the wrong one.
+- **Counting the flags names it** (**measured**, the prediction of at least 90% **held**).
+  Calling wrong the label of the planted pair that is in more flagged pairs named it in 992 of
+  1 000 pairs; a tie counted as not named.
+- **Choosing the slope limit and the tolerance without the truth.** The noise was estimated from
+  the labels of neighbouring inputs (the median absolute difference over `0.6745 × √2`, a
+  difference-based estimator), the tolerance was set to three times it, and the slope limit was
+  the largest slope of a wave fit whose size was chosen by five-fold cross-validation. The median
+  slope limit was 3.27 (truth 3, **held**). The median noise estimate was 0.112 (truth 0.05), so
+  the prediction of 0.035 to 0.1 **failed**: the differences also contain the slope of the curve
+  and the wrong labels. With these choices the count still named 966 of 1 000 (**held**;
+  **measured**, one dimension, one kind of error). An estimate that is too large flags fewer
+  pairs, 34.8 per draw.
 
 ### Decide which one is wrong
 
@@ -646,7 +774,15 @@ fit with a little **weight decay** (ridge, strength 0.001).
   never worse than dropping **held**, by that thin margin at 60 features.
 - **Do not count on a little weight decay.** It helped (5.82 against 13.9, and 66 against
   1 430) and was still 13 and 148 times worse than merging. The prediction that it would
-  come within a factor of two **failed**. One strength was tried; a stronger one was not.
+  come within a factor of two **failed**.
+- **A strong weight decay or an early stop can match merging** (**measured**, both predictions
+  **held**). In a later run on fresh draws, ridge of strength 10 gave 0.450 at both gaps and 10
+  steps of gradient descent from zero gave 0.452 and 0.451, against 0.453 for merging (and 54.9
+  and 4 911 for keeping). The strength and the step count were chosen with hindsight on the test
+  error, out of five each, so this says what is reachable, not how to find it. Ridge 0.1 gave 1.09
+  and 0.57, and 100 000 steps gave 7.8 and 94.
+
+![Left: difference of the two outputs of the network against the gap, for three strengths of weight decay: all fall to zero at small gaps, with no order between the strengths. Right: median test error on a log scale for keep, merge, best ridge and best early stop at two gaps: keep is large, the other three are equal near 0.45.](two-labels-follow-up.png)
 - **Do not delete both.** A pair of contradicting labels is the one place where the data
   shows its own noise. The spread divided by the number of points beyond the number of
   different inputs estimates the variance of the label noise (**recollected**: the "pure
@@ -660,7 +796,7 @@ fit with a little **weight decay** (ridge, strength 0.001).
   way to pay is to answer near the mean. The network with weight decay did that at gaps of
   0.003 and 0.001 (Section 6, **measured**, one setting). Early stopping limits the travel
   in the same way (the chapter
-  [Weight decay and early stopping](../../fundamentals-weight-decay-and-early-stopping/weight-decay-and-early-stopping/README.md); not measured here).
+  [Weight decay and early stopping](../../fundamentals-weight-decay-and-early-stopping/weight-decay-and-early-stopping/README.md); measured above for the sum of waves, not for a network).
 - **Use the absolute loss if a few labels are wrong and most are right.** With the squared
   loss, each wrong label pulls the answer by its share. With the absolute loss the label
   with more copies is a best answer, and the label with fewer copies does not pull at all
@@ -701,33 +837,33 @@ of zero the data asks for a vertical line, and a function is not allowed one.
 ## What is not shown
 
 - Sections 4, 5 and 7 are for any model. Theorem 3 needs a slope limit. The travel bound
-  of Section 6 and everything in Section 8 are for a model that is linear in its weights.
-- The theorems say where the floor is and who reaches it. They do not say that training
-  gets there. The network needed 20 000 steps where 5 000 were tried first, and with
-  cross-entropy and plain gradient descent it did not settle on the floor at all.
-- Why the score at the contradicted input swings under plain gradient descent is **open**.
-  Two predictions about the weights (how fast they grow as the gap closes, and the gap at
-  which weight decay gives up) **failed**, and the readings given for them are **argued**
-  after the fact, not tested.
+  of Section 6 and the theory of Section 8 are for a model that is linear in its weights.
+- **That training reaches the floor** is not proved for any model here. In the way: a
+  convergence proof for gradient descent on a network that is not convex in its weights, and
+  which this page does not have; for one free score it would need the step below the edge,
+  and the edge itself moves as a network trains.
+- **The swing** is explained by measurement only. In the way of a proof: no formula for the
+  curvature of a trained network, and why it rises to `2 / rate` and stays there is not known.
+- **The two readings.** The weight norm of the waves starts to grow where the needed slope is
+  2.4 to 2.8 times the slope of the other points; no theorem gives that factor, because the
+  slope of a smallest-weights fit at one place depends on all the points. The reading for
+  weight decay failed, and what sets the giving-up gap of the network is **open**: the
+  optimiser's budget was part of it.
 - Every trained network is one network, one seed, and one setting of the learning rate and
-  of weight decay. The double descent numbers are for one target, one noise level and 20
-  points, with 30 draws of the inputs only for the place of the peak.
-- The cross-entropy results are for two classes.
-- Two labels at exactly the same input are rare when the inputs are real numbers and common
-  when they are rounded, bucketed or text. Section 6 is the case that real-valued data
-  meets, and its results are for one input dimension. In many dimensions the gap is a
-  distance, and which distance the model's slope limit is measured in matters; that is not
-  treated.
+  of weight decay per cell. The double descent numbers are for one target, one noise level and
+  20 points, with 30 draws of the inputs only for the place of the peak and for five dimensions.
+- **Many dimensions and many classes** are proved for Sections 5 and 6 only. Theorem 1 holds
+  coordinate by coordinate for labels that are vectors (**argued**, not written in Lean).
+  Section 8 in five dimensions is measured with random features, not proved: the place of the
+  peak in any dimension would need the weakest strength of random feature matrices.
 - Adding an input that tells two copies apart (Section 9) is proved to make both labels
   fittable. It is not measured: no model here was trained with a source as an input, and
   how often the metadata of real data explains a contradiction is not known to this page.
 - Where contradicting labels come from in a real data set (a missing input, two annotators,
   a target that changed over time) is **recollected** in Section 9 and not measured.
-- Section 9 is measured on planted contradictions: a known slope limit, a known noise
-  level, wrong labels that are wrong by 1, and one input dimension. On real data the slope
-  limit and the tolerance of the rule have to be assumed, and how to choose them is not
-  treated. One strength of weight decay was tried. Counting the flags of each label, to
-  name the wrong one, is **argued** and was not scored.
+- Section 9 is measured on planted contradictions: wrong labels that are wrong by 1, one noise
+  level and one input dimension. The choice of the slope limit and tolerance was tried once, on
+  that data, and no theorem says it works: it needs a model of the noise and of the true curve.
 
 ## The four claims on this page
 
@@ -754,13 +890,14 @@ and about the other columns of the [table of variants](../../the-squiggly-line-t
 | Flat minima | open | not studied here. |
 | Pruning | open | not studied here. |
 | Forgetting | open | not studied here. |
-| Edge of stability | open | under plain gradient descent the score at the contradicted input swung between −0.30 and +0.30 and did not settle ([Section 5](#5-what-cross-entropy-does)). Whether that is the step size is not tested. |
+| Edge of stability | measured | under plain gradient descent at rate 0.01 the score at the contradicted input swung while rate × sharpness sat at 2, and at rate 0.005 it did not ([Section 5](#5-what-cross-entropy-does), one seed). |
 | Same kernel | open | not studied here. For a model that is linear in its weights, two equal inputs give two equal rows of the kernel, so its weakest strength is zero at any size. |
 
 ## Run it yourself
 
 ```bash
 jupyter nbconvert --to notebook --execute --inplace book/connection-to-double-descent/contradicting-labels/contradicting_labels.ipynb
+jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=300 book/connection-to-double-descent/contradicting-labels/contradicting_labels_followup.ipynb
 ```
 
 The notebook runs in about two minutes on a laptop processor, with no graphics
@@ -769,7 +906,8 @@ hypothesis it prints `prediction held` or `prediction failed` against the text i
 [`PREDICTIONS-contradicting-labels.md`](PREDICTIONS-contradicting-labels.md), which was written before the runs (two addenda
 are marked as written after the first run, and say why). Every number on this page is in
 its stored output and in [`contradicting_labels_results.json`](contradicting_labels_results.json). The notebook also says
-which of its checks cannot fail.
+which of its checks cannot fail. The follow-up notebook takes about four minutes; its numbers are in
+`contradicting_labels_followup_results.json`.
 
 ## Check yourself
 
@@ -834,6 +972,8 @@ No new result: the theorems are known facts about squared loss and cross-entropy
 - **Negative result.** Three more predictions were wrong: near copies would show no second peak at 10 features (the error there was 4.6 to 11.4 times the error at 8), the slope rule would flag only the five planted pairs (it also flagged about 61 others a draw), and ridge of strength 0.001 would come within a factor of two of merging (it was 13 and 148 times worse). **failed**.
 - **New measurement.** With each of 10 inputs given twice, the test error of least squares on waves peaks at 10 features, the number of different inputs, in 30 of 30 draws of the inputs. With 60 features and copies 0.003 apart, keeping the pairs gave a median error of 13.9 and merging them 0.446 (30 draws of the inputs, 200 of the noise). **measured**.
 - **New proof in Lean.** The split of squared loss into the loss against the mean label and the spread within inputs, and the lower bound for two labels a gap apart; the proofs checked by Lean (`loss_on_repeated_inputs_is_the_loss_against_the_mean_labels_plus_the_spread`, `two_labels_a_gap_apart_cost_at_least_half_the_square_of_what_the_slope_cannot_cover`) were written for this book. **proved**.
+- **Negative result.** Follow-up predictions that failed: an eighth of the rate would swing less than a tenth as much and reach the floor in 20 000 steps (it had not arrived), a stronger weight decay would give up at a larger gap (the largest gaps were 0.006, 0.003 and 0.006), 5 000 steps were enough for the giving up at 0.003 (with 20 000 the network fitted both labels), and the difference-based noise estimate would be 0.035 to 0.1 (it was 0.112). **failed**.
+- **New measurement.** At rate 0.01 the swing of the score at a contradicted input sits at rate × sharpness 1.97, and at half the rate the two points reach `2 log 2` to 0.00003. **measured**.
 - **Known.** The conditional mean minimises squared loss and what is left is the pure error of regression textbooks; cross-entropy is least at the empirical frequency of each label, and label smoothing is from Szegedy and others (2016).
 
 ## Bibliography

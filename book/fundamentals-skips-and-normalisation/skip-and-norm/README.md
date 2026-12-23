@@ -1,6 +1,6 @@
 # Skip connections and normalisation, as polarizers
 
-**Proofs:** [`Residual.lean`](../skips-and-normalisation/Residual.lean), [`SkipAndNorm.lean`](../../fundamentals-signals-through-depth/signals-through-depth/SkipAndNorm.lean), [`RmsNorm.lean`](../../connection-to-regularisation-losses-and-games/symmetry/RmsNorm.lean), [`LeastAction.lean`](../../fundamentals-the-shortest-trip/the-shortest-trip/LeastAction.lean).
+**Proofs:** [`BypassAngle.lean`](BypassAngle.lean), [`Residual.lean`](../skips-and-normalisation/Residual.lean), [`SkipAndNorm.lean`](../../fundamentals-signals-through-depth/signals-through-depth/SkipAndNorm.lean), [`RmsNorm.lean`](../../connection-to-regularisation-losses-and-games/symmetry/RmsNorm.lean), [`LeastAction.lean`](../../fundamentals-the-shortest-trip/the-shortest-trip/LeastAction.lean).
 **Experiments:** [`skip_and_norm.ipynb`](skip_and_norm.ipynb), with predictions written first in [`PREDICTIONS-skip-and-norm.md`](PREDICTIONS-skip-and-norm.md) and [`PREDICTIONS-skip-and-norm-followup.md`](PREDICTIONS-skip-and-norm-followup.md).
 **In the repository:** the longer chapter [Skips and normalisation](../skips-and-normalisation/README.md) tells the same story more gently.
 
@@ -100,7 +100,23 @@ So with a gentle branch a skip cannot block (nothing is merged, and if the
 branch sends zero to zero the length keeps at least the share
 `1 - slope_limit`), but it can
 dim: the branch `-0.5 × input` halves the length. With a branch of slope one it
-can block. A normalisation restores the **length**, not the information: two
+can block:
+
+```lean
+theorem a_branch_of_slope_one_can_merge_two_inputs
+    {Vectors : Type*} [NormedAddCommGroup Vectors]
+    (input other_input : Vectors)
+    (the_inputs_differ : input ≠ other_input) :
+    let branch : Vectors → Vectors := fun vector => -vector
+    let layer := ADD_SKIP branch
+    LipschitzWith 1 branch ∧ layer input = layer other_input
+      ∧ ¬ Function.Injective layer := by
+```
+
+*Read aloud:* the branch minus the input has slope one, and with the skip every
+input goes to zero, so any two different inputs are merged (**proved**).
+
+A normalisation restores the **length**, not the information: two
 different inputs can leave a normaliser as the same vector.
 
 ![Length after over length before, against the angle between light and axis, from 0 to 90 degrees. A plate with a bypass falls from 2 to 1 and never goes below the line at 1. A bare plate falls from 1 to 0. The branch minus half the input is a flat line at 0.5, and the branch minus the input a flat line at 0.](which-layers-dim.png)
@@ -353,8 +369,7 @@ relative error 0.20).*
 bypass doubles the part along the axis and leaves the rest. After many such
 plates with the same axis the rest is still there (**proved**). If the overlap
 is positive, the light leans towards the axis at every plate and never reaches
-it: the tangent of the angle left is halved each time (**argued** from the two
-theorems: tangent is the rest over the part along). Crossed light does not move
+it: the tangent of the angle left is halved each time (**proved**, below). Crossed light does not move
 at all, and light with a negative overlap leans towards minus the axis.
 
 ```lean
@@ -412,9 +427,42 @@ part is doubled once at each plate.
 the first is 1.71 times the third. Control: five different axes changed the
 off-axis part (by 1.99 times its own size).*
 
+```lean
+theorem the_angle_after_bypass_plates_halves_its_tangent_and_never_reaches_zero
+    (axis_has_length_one : ‖axis‖ = 1)
+    (light : Space)
+    (overlap_is_positive : 0 < inner ℝ axis light)
+    (the_light_is_off_the_axis : light - PASS_THROUGH_PLATE axis light ≠ 0)
+    (plate_count : ℕ) :
+    let light_after := (PASS_THROUGH_SKIP_PLATE axis)^[plate_count] light
+    Real.tan (angle axis light_after)
+        = Real.tan (angle axis light) / 2 ^ plate_count
+      ∧ 0 < angle axis light_after := by
+```
+
+*Read aloud:* for light with a positive overlap that is off the axis, the
+tangent of the angle left after `plate_count` plates is the tangent at the start
+divided by `2^plate_count`, and the angle is never zero.
+
+**Why it is true.** The tangent is the length off the axis over the length
+along it. The first never changes and the second doubles at each plate. A
+positive number halved any number of times is still positive.
+
 Without normalisation the bypassed light also grows without limit: the part
-along the axis is `2^count` times its start (**proved**, when the overlap is
-not zero).
+along the axis is `2^count` times its start, when the overlap is not zero.
+
+```lean
+theorem the_length_after_bypass_plates_grows_without_limit
+    (axis_has_length_one : ‖axis‖ = 1)
+    (light : Space)
+    (overlap_is_not_zero : inner ℝ axis light ≠ 0) :
+    let length_after := fun plate_count : ℕ =>
+      ‖(PASS_THROUGH_SKIP_PLATE axis)^[plate_count] light‖
+    Tendsto length_after atTop atTop := by
+```
+
+*Read aloud:* unless the light is crossed with the axis, its length after the
+plates grows past every bound (**proved**).
 
 > **Key takeaway.** A bypass plate never discards the part off its axis; it only adds along the axis.
 
@@ -868,6 +916,9 @@ bought in the branch, where the slope is above one.
 - **Real optics.** Joining two beams and amplifying light both have costs that
   the picture leaves out. It is a picture of the arithmetic, not a design
   (**open**).
+- **Plates on different axes.** The halving of the tangent and the growth of the
+  length are for one axis repeated. With a new axis at each plate the part off
+  one axis is not kept by the next, so there is no single tangent to follow.
 - **Training.** No theorem here is about gradient descent (**open**). Section 14
   is a measurement on one small task.
 - **Why designers use both.** A bypass alone lets the signal grow and an
@@ -934,6 +985,9 @@ normalisation, with Lean proofs and small measurements made for this page.
   fact that equal turns keep the most length; the proofs checked by Lean
   (`a_stack_of_different_residual_layers_keeps_the_kept_share_to_the_depth`,
   `equal_turns_keep_the_most`) were written for this book. **proved**.
+- **New proof in Lean.** A branch of slope one that merges two inputs, the halving of the
+  tangent after plates with a bypass, and the growth of the length
+  (`the_angle_after_bypass_plates_halves_its_tangent_and_never_reaches_zero`). **proved**.
 - **Known.** Residual connections, RMS normalisation and batch normalisation (He and others 2016;
   Ioffe and Szegedy 2015; Ba, Kiros and Hinton 2016).
 - **Known.** The bi-Lipschitz bounds of a residual layer with a contracting branch, and the LSTM

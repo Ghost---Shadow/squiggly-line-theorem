@@ -137,6 +137,42 @@ theorem smallest_move_to_a_label_is_between_the_gap_over_the_slope_and_the_reach
       exact output_moves_at_most
   · exact (Metric.infDist_le_dist_of_mem hit_has_label).trans hit_is_near
 
+omit [NormedSpace ℝ Inputs] in
+/-- **The smallest move to a label that is attained.** If the model gives the
+label somewhere, the smallest change of the input that reaches it is at least
+the change of the output over the slope limit, and at most the distance to any
+input that gives it. No covering is needed. -/
+theorem the_smallest_move_to_an_attained_label_is_at_least_the_gap_over_the_slope
+    {slope_limit : SlopeLimit}
+    (slope_is_bounded : LipschitzWith slope_limit model)
+    (input : Inputs)
+    {label : ℝ}
+    {attaining_input : Inputs}
+    (the_label_is_attained : model attaining_input = label) :
+    let smallest_move := GET_SMALLEST_MOVE_TO_LABEL model input label
+    let output_gap    := |label - model input|
+    let lower_bound   := output_gap / slope_limit
+    lower_bound ≤ smallest_move ∧ smallest_move ≤ dist input attaining_input := by
+  unfold_named_pieces
+  unfold GET_SMALLEST_MOVE_TO_LABEL
+  have level_set_is_not_empty :
+      ({other_input | model other_input = label} : Set Inputs).Nonempty :=
+    ⟨attaining_input, the_label_is_attained⟩
+  refine ⟨?_, Metric.infDist_le_dist_of_mem the_label_is_attained⟩
+  rw [Metric.le_infDist level_set_is_not_empty]
+  intro other_input other_has_label
+  have output_moves_at_most :
+      |label - model input| ≤ slope_limit * dist input other_input := by
+    have slope_bound := slope_is_bounded.dist_le_mul other_input input
+    rw [Real.dist_eq, show model other_input = label from other_has_label,
+      dist_comm other_input input] at slope_bound
+    exact slope_bound
+  rcases eq_or_lt_of_le (slope_limit.coe_nonneg) with slope_is_zero | slope_pos
+  · rw [← slope_is_zero, div_zero]
+    exact dist_nonneg
+  · rw [div_le_iff₀' slope_pos]
+    exact output_moves_at_most
+
 /-- **For the squeezed model both bounds are divided by the factor.** The
 smallest change of the input that changes the answer of the squeezed model to a
 label in range is between the output gap over `squeeze_factor * slope_limit`

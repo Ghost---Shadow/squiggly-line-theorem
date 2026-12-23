@@ -1,6 +1,6 @@
 # Nearness in use: neighbours, k-means, contrastive learning
 
-**Proofs:** [`Neighbours.lean`](../neighbours/Neighbours.lean), [`Averaging.lean`](../../connection-to-transformers/test-time-compute/Averaging.lean), [`CrossEntropy.lean`](../../fundamentals-the-perceptron-xor-and-no-free-lunch/perceptron/CrossEntropy.lean), [`HardChoices.lean`](../../fundamentals-attention/attention-one-step-of-training/HardChoices.lean), [`NearnessFacts.lean`](NearnessFacts.lean).
+**Proofs:** [`Neighbours.lean`](../neighbours/Neighbours.lean), [`Averaging.lean`](../../connection-to-transformers/test-time-compute/Averaging.lean), [`CrossEntropy.lean`](../../fundamentals-the-perceptron-xor-and-no-free-lunch/perceptron/CrossEntropy.lean), [`HardChoices.lean`](../../fundamentals-attention/attention-one-step-of-training/HardChoices.lean), [`NearnessFacts.lean`](NearnessFacts.lean), [`StopsAndGaps.lean`](StopsAndGaps.lean).
 **Experiments:** [`nearness_in_use.ipynb`](nearness_in_use.ipynb), with the predictions written before the first run in [`PREDICTIONS-nearness-in-use.md`](PREDICTIONS-nearness-in-use.md) and before the later runs in [`PREDICTIONS-nearness-in-use-followup.md`](PREDICTIONS-nearness-in-use-followup.md) and [`PREDICTIONS-nearness-in-use-followup-2.md`](PREDICTIONS-nearness-in-use-followup-2.md); for Theorems 3, 11 and 12, [`PREDICTIONS-nearness-in-use-proved-theorems.md`](PREDICTIONS-nearness-in-use-proved-theorems.md).
 **In the repository:** the fuller chapter beside this page is [Neighbours](../neighbours/README.md).
 
@@ -39,7 +39,7 @@ methods work with distance directly.
 - **Contrastive learning.** Each query has one true key (its partner) and many other
   keys. The loss is a softmax over the similarity of the query with each key, divided by
   a **temperature** `τ`, and then the cross-entropy against the true key. The usual name
-  of this loss is InfoNCE (**recollected**: van den Oord and others, 2018).
+  of this loss is InfoNCE (**recollected**: van den Oord and others, 2018 [@oord2018representation]).
 
 ## 2. Setting and notation
 
@@ -247,9 +247,32 @@ rectangle. Of 2000 random starts in the rectangle of width 4, 2.65 per cent ende
 
 > **Key takeaway.** A k-means run that has stopped need not have found the best grouping.
 
-**That it stops** (**argued**, not in Lean). There are only finitely many ways to group the
-points. If a point changes its centre only when the new one is strictly nearer, then every
-change of grouping lowers the cost strictly, so no grouping comes back, so it stops.
+**That it stops** (**proved**). Let `group t` say which group each point is in after `t` rounds.
+If every round moves a point only to a strictly nearer centre, ties keeping the old group, then
+only finitely many rounds move anything.
+
+```lean
+theorem k_means_moves_points_only_finitely_often
+    (points : Examples → Space)
+    (group : ℕ → Examples → Clusters)
+    (centre : ℕ → Clusters → Space)
+    (centres_are_means : ∀ t cluster,
+      (Finset.univ.filter fun i => group t i = cluster).Nonempty →
+      centre t cluster
+        = ((Finset.univ.filter fun i => group t i = cluster).card : ℝ)⁻¹
+          • ∑ i ∈ Finset.univ.filter (fun i => group t i = cluster), points i)
+    (moves_go_strictly_nearer : ∀ t i, group (t + 1) i ≠ group t i →
+      ‖points i - centre t (group (t + 1) i)‖
+        < ‖points i - centre t (group t i)‖) :
+    ∃ last_round, ∀ t, last_round ≤ t → group (t + 1) = group t := by
+```
+
+*Read aloud:* from some round on, no point changes group.
+
+*Why it is true.* The cost of a grouping, each point to the mean of its own group, depends only on
+the grouping. A round that moves a point lowers it strictly, so no grouping comes back, and there
+are finitely many.
+
 **Measured:** all 200 runs (60 points, 5 centres) stopped, in a median of 5 rounds and at
 most 18.
 
@@ -257,7 +280,7 @@ most 18.
 **measured**). Over 100 data sets of 5 blobs with 10 random starts each, the worst final cost was
 at least 1.2 times the best in 96 per cent of data sets, and the median of worst over best
 was 3.4. Starting with centres spread apart, known as k-means++ (**recollected**: Arthur
-and Vassilvitskii, 2007), lowered the median final cost from 105.8 to 96.9, and the share
+and Vassilvitskii, 2007 [@arthur2007kmeans]), lowered the median final cost from 105.8 to 96.9, and the share
 of runs within 1 per cent of the best found rose from 40 to 56 per cent. So it helps and
 does not settle the matter.
 
@@ -424,10 +447,8 @@ slope of the first part in score `j` is the share of `j`; the slope of the secon
 other key has label 0, so its slope is its share, above zero: its score is pushed **down**,
 and the keys that already score high are pushed hardest. The shares add to one
 (`softmax_shares_add_to_one`), so the total push equals the pull. When the true key already
-has nearly all the share, almost nothing moves. In the query's own coordinates the gradient
-is `(Σ share × key − true key) / τ`: towards the true key and away from the average of all
-keys (**argued**: Theorem 8 with the direction of each score taken as `key · move / τ`; not
-a theorem of its own, and not with the query normalised inside the model).
+has nearly all the share, almost nothing moves. The gradient in the query's own coordinates is
+the theorem below; it takes the query as it is, not normalised inside the model.
 
 ![Three bars for the by-hand example: the true key has slope minus 0.255, the near other key plus 0.224, the far other key plus 0.030; black dots of finite differences sit on top of each bar.](share-minus-label.png)
 
@@ -435,6 +456,27 @@ a theorem of its own, and not with the query normalised inside the model).
 `1e-10`; leaving out the label was wrong by up to 2.5 (**measured**).*
 
 > **Key takeaway.** A contrastive step pulls the true key with one minus its share and pushes each other key with its share.
+
+**The gradient in the query** (**proved**). The loss of a query is the log of the summed
+exponentials of its scores with all keys, minus its score with the true key, the score being
+`dot(key, query) / τ`. It is `−log` of the true key's share
+(`contrastive_loss_is_minus_the_log_of_the_share_of_the_right_key`), and its gradient in the query
+is `(Σ share × key − true key) / τ`.
+
+```lean
+theorem gradient_of_the_contrastive_loss_in_the_query
+    (keys : Keys → Space)
+    (right_key : Keys)
+    (temperature : ℝ)
+    (query : Space) :
+    let scores := fun j => inner ℝ (keys j) query / temperature
+    let share_weighted_keys := ∑ j, APPLY_SOFTMAX scores j • keys j
+    let gradient := temperature⁻¹ • (share_weighted_keys - keys right_key)
+    HasGradientAt (GET_CONTRASTIVE_LOSS keys right_key temperature) gradient query := by
+```
+
+*Read aloud:* the gradient is the share-weighted mean of the keys minus the true key, over the
+temperature.
 
 ### Theorem 9 (a cold softmax picks the top score)
 
@@ -506,7 +548,7 @@ squared distance of 0.04 to 2.03. The control, which only pulls partners togethe
 
 *The pull brings partners together; the push keeps everything else from landing in one
 place. That the two names for these are alignment and uniformity is **recollected** (Wang
-and Isola, 2020). Free vectors can reach a perfect pairing; a network with noisy views of
+and Isola, 2020 [@wang2020alignment]). Free vectors can reach a perfect pairing; a network with noisy views of
 each thing cannot, and nothing here says how good its vectors then are (**open**).*
 
 ## 7. Nearest neighbours: the error is slope times distance
@@ -559,7 +601,7 @@ help: in a second series of draws it stayed between 21.7 and 23.2 per cent from 
 20,000 points. 141 neighbours got 16.0 per cent (**measured**). Why one neighbour stays
 short of the best, and how short it can fall, is Theorem 11. That `k` neighbours reach the
 best possible error if `k` grows with the data but more slowly is **recollected** (Cover and
-Hart 1967, and later work; not in Lean).
+Hart 1967 [@cover1967nearest], and later work; not in Lean).
 
 ![Left: test error against number of training points; one neighbour stays near 0.22 to 0.23, the square root of n neighbours falls towards the best possible 0.159. Right: with 20000 points, error against k falls from 0.21 at one neighbour to the best rule's level near k 11 and stays there.](neighbours-against-the-best-possible.png)
 
@@ -696,6 +738,28 @@ on raw pixels (**argued**; not measured here).
 *Ratios of distances. Right: lower is better, since the bound of Theorem 10 is proportional
 to the nearest distance. One seed; 200 queries per point.*
 
+**A lower bound on the nearest distance** (**proved**). Take `n` points and a radius `r` with
+`n × (2r)^d < 1`. Then some point of the unit cube is farther than `r` from all of them.
+
+```lean
+theorem some_point_of_the_cube_is_far_from_all_of_a_few_points
+    {point_count dimension : ℕ}
+    (points : Fin point_count → EuclideanSpace ℝ (Fin dimension))
+    {reach : ℝ}
+    (reach_nonneg : 0 ≤ reach)
+    (too_little_volume : (point_count : ℝ) * (2 * reach) ^ dimension < 1) :
+    ∃ spot : EuclideanSpace ℝ (Fin dimension),
+      (∀ axis, spot axis ∈ Set.Icc (0 : ℝ) 1)
+        ∧ ∀ i, reach < ‖spot - points i‖ := by
+```
+
+*Read aloud:* if the `n` boxes of side `2r` have less than the cube's volume, some spot of the cube
+is more than `r` from every point.
+
+*Why it is true.* A point within `r` in straight line is within `r` in every coordinate, so inside
+the box of side `2r`. The boxes do not fill the cube. This says that a far spot exists, not how
+far a typical query is; the figure above is that measurement.
+
 ## 10. What to do with it
 
 **Nearest neighbours**
@@ -741,18 +805,18 @@ in [the page on radial basis functions](../../connection-to-the-shape-of-a-netwo
 
 ## What is not shown
 
-- **That k-means stops.** Only that its cost never rises is **proved**. Stopping is **argued**
-  and **measured**.
 - **How far from the best k-means can stop.** That it can stop short is **proved** (Theorem 3).
 - **That the contrastive loss pulls pairs together over a whole training run.** Theorem 8
   is one step's slope in the scores. The training runs are **measured**, on free vectors.
 - **What the contrastive loss does to the lift as it trains.** **open**.
-- **The query gradient** in coordinates, and anything about a normalising layer inside the
-  model: **argued**.
+- **A normalising layer inside the model**, in the gradient of the contrastive loss: not in Lean.
+  The obstacle is only the chain rule through the division by the length, which was not written.
 - **That the nearest neighbour's label comes to be drawn like the query's** as the data grow:
   **recollected**. Theorem 11 starts from it, and covers finitely many regions and two labels.
 - **That `k` neighbours reach the best possible error:** **recollected** and **measured**.
-- **The curse of dimension**, including a lower bound on the nearest distance: **measured** on uniform points and **argued**; no theorem.
+- **The curse of dimension** for a typical query: **measured** on uniform points and **argued**. Proved
+  is only that some spot of the cube is far from all the points. A typical query needs the volume of
+  round balls in the cube and an average over queries.
 - **Real data or trained networks.** None were used here.
 
 ## Run it yourself
@@ -820,6 +884,17 @@ The methods and theorems here are textbook results; the Lean proofs were written
 
 - **Negative result.** The prediction, written before the run, that a noise spread of 100 would push the error of 15 nearest neighbours above 0.4 did not hold: the error was 0.187, one seed. **failed**.
 - **New proof in Lean.** The bound of Cover and Hart, that one nearest neighbour is at most twice as wrong as the best rule, in a limit form over finitely many regions and two labels; the proof checked by Lean (`nearest_neighbour_error_is_at_most_twice_the_best_error`) was written for this book. **proved**.
+- **New proof in Lean.** That k-means with ties kept moves points only finitely often, the gradient
+  of the contrastive loss in the query, and a spot of the cube far from all of a few points; the
+  proofs checked by Lean (`k_means_moves_points_only_finitely_often`,
+  `gradient_of_the_contrastive_loss_in_the_query`) were written for this book. **proved**.
 - **Known.** k-means (Lloyd's method), with the cost that never rises and local minima it can stop in, and the k-means++ start of Arthur and Vassilvitskii.
 - **Known.** The InfoNCE contrastive loss (van den Oord and others, 2018), and its reading as alignment and uniformity (Wang and Isola, 2020).
 - **Known.** Nearest neighbour classification (Cover and Hart) and the curse of dimension.
+
+## Bibliography
+
+- [@oord2018representation]
+- [@arthur2007kmeans]
+- [@wang2020alignment]
+- [@cover1967nearest]

@@ -1,6 +1,6 @@
 # Storage capacity: what a network can memorise
 
-**Proofs:** [`Capacity.lean`](../kernel-trick/Capacity.lean), [`DepthSeparation.lean`](../../connection-to-the-wind-tunnel/folds/DepthSeparation.lean), [`Depth.lean`](../../connection-to-the-wind-tunnel/folds/Depth.lean), [`TentCloser.lean`](../../connection-to-the-wind-tunnel/folds/TentCloser.lean), [`Mixtures.lean`](../capacity-and-compression/Mixtures.lean), [`Perceptron.lean`](../../fundamentals-the-perceptron-xor-and-no-free-lunch/the-perceptron/Perceptron.lean), [`HardChoices.lean`](../../fundamentals-attention/attention-one-step-of-training/HardChoices.lean), [`StoringManyClasses.lean`](StoringManyClasses.lean).
+**Proofs:** [`Capacity.lean`](../kernel-trick/Capacity.lean), [`DepthSeparation.lean`](../../connection-to-the-wind-tunnel/folds/DepthSeparation.lean), [`Depth.lean`](../../connection-to-the-wind-tunnel/folds/Depth.lean), [`TentCloser.lean`](../../connection-to-the-wind-tunnel/folds/TentCloser.lean), [`Mixtures.lean`](../capacity-and-compression/Mixtures.lean), [`Perceptron.lean`](../../fundamentals-the-perceptron-xor-and-no-free-lunch/the-perceptron/Perceptron.lean), [`HardChoices.lean`](../../fundamentals-attention/attention-one-step-of-training/HardChoices.lean), [`StoringManyClasses.lean`](StoringManyClasses.lean), [`CoverAndRecall.lean`](CoverAndRecall.lean).
 **Experiments:** [`capacity.ipynb`](capacity.ipynb), with the predictions written before the first run in [`PREDICTIONS-capacity.md`](PREDICTIONS-capacity.md), before the second in [`PREDICTIONS-capacity-followup.md`](PREDICTIONS-capacity-followup.md), and for the theorems proved after them in [`PREDICTIONS-capacity-proved-theorems.md`](PREDICTIONS-capacity-proved-theorems.md).
 **In the repository:** the fuller chapter on the same counts is [Capacity and compression](../capacity-and-compression/README.md).
 
@@ -33,7 +33,7 @@ updated once they were done.
 
 How much can a network store? The question is old. A single neuron with
 `input_count` inputs can store about `2 × input_count` random yes-or-no answers (**recollected**: Cover
-1965; Gardner 1988). Big modern networks can memorise their whole training
+1965 [@cover1965geometrical]; Gardner 1988 [@gardner1988space]). Big modern networks can memorise their whole training
 set, even with random labels (**recollected**: Zhang et al. 2017
 [@zhang2017rethinking]). The rough rule is that capacity goes with the number
 of parameters (**recollected** as a rule of thumb; measured in Section 14).
@@ -167,11 +167,55 @@ kink, the up-and-downs do not overlap, and each unit has one kink.
 (**measured**). Hand-built networks reached 0, 1, 2, 2, 3, 3, 4, 4 turns for 1
 to 8 units, which is `floor((units + 1) / 2)` for every count but one, and no
 random network passed that. So the proved ceiling is loose by about a factor of
-two. That the sharp count is `floor((units + 1) / 2)` is **argued** (each
-up-and-down needs a kink and so does each dip between two), not in Lean. The
+two. The sharp count is `floor((units + 1) / 2)` for two units or more (**proved** below). The
 control, a deep tent stack of 6 layers (12 units), made 32 turns.*
 
 > **Key takeaway.** A wide shallow network pays at least one unit for each turn it follows.
+
+**The sharp count** (**proved**). Each up-and-down needs a unit with a negative output weight, and
+each dip between two needs a positive one.
+
+```lean
+theorem twice_the_turns_is_at_most_the_units_plus_one
+    (units : Finset Index)
+    (unit_gain unit_slope unit_bias : Index → ℝ)
+    {checkpoints : ℕ → ℝ}
+    (checkpoints_increase : StrictMono checkpoints)
+    {turn_count : ℕ}
+    (zigzags_at_checkpoints : ∀ i < turn_count,
+      EVALUATE_SHALLOW_NETWORK units unit_gain unit_slope unit_bias
+          (checkpoints (2 * i))
+        < EVALUATE_SHALLOW_NETWORK units unit_gain unit_slope unit_bias
+          (checkpoints (2 * i + 1))
+      ∧ EVALUATE_SHALLOW_NETWORK units unit_gain unit_slope unit_bias
+          (checkpoints (2 * i + 2))
+        < EVALUATE_SHALLOW_NETWORK units unit_gain unit_slope unit_bias
+          (checkpoints (2 * i + 1))) :
+    2 * turn_count ≤ units.card + 1 := by
+```
+
+*Read aloud:* twice the number of turns is at most the number of units plus one.
+
+*Why it is true.* Without a kink of a negative unit between them, the network is convex there and
+cannot rise and then fall.
+
+And for two turns or more, `2 × turns − 1` units suffice (**proved**):
+
+```lean
+theorem a_triangle_wave_with_one_unit_fewer_than_twice_the_turns
+    (turn_count : ℕ)
+    (two_or_more : 2 ≤ turn_count) :
+    ∃ unit_gain unit_slope unit_bias : ℕ → ℝ,
+      let units := Finset.range (2 * turn_count - 1)
+      let network :=
+        EVALUATE_SHALLOW_NETWORK units unit_gain unit_slope unit_bias
+      ∀ i < turn_count,
+        network ((2 * i : ℕ) : ℝ) < network ((2 * i + 1 : ℕ) : ℝ)
+          ∧ network ((2 * i + 2 : ℕ) : ℝ) < network ((2 * i + 1 : ℕ) : ℝ) := by
+```
+
+*Read aloud:* for every `turn_count ≥ 2` some network of `2 turn_count − 1` units is lower, higher,
+lower at the checkpoints 0, 1, 2, ... that many times. One unit is monotone, so it makes no turn.
 
 ## 5. Depth doubles the turns
 
@@ -337,6 +381,29 @@ after one update, so it is a stricter test than on the left.*
 
 > **Key takeaway.** A softmax memory's capacity depends on how far the right pattern leads and how cold the softmax is, not on the number of units alone.
 
+**The output, not only the weights** (**proved**). With `width` the largest distance from the
+leading key to another key, the output is within `width × (count − 1) × exp(−gap / temperature)` of
+the leading key. The width cannot be left out (**argued**): far keys pull further with the same share.
+
+```lean
+theorem softmax_recall_is_close_to_the_leading_key
+    {Choices Space : Type*} [Fintype Choices] [DecidableEq Choices]
+    [Nonempty Choices] [NormedAddCommGroup Space] [NormedSpace ℝ Space]
+    (keys : Choices → Space)
+    {scores : Choices → ℝ}
+    {top : Choices}
+    {gap temperature width : ℝ}
+    (temperature_pos : 0 < temperature)
+    (top_leads : ∀ j, j ≠ top → scores j + gap ≤ scores top)
+    (keys_are_within_the_width : ∀ j, ‖keys j - keys top‖ ≤ width) :
+    let shares := APPLY_SOFTMAX fun j => scores j / temperature
+    let output := ∑ j, shares j • keys j
+    let bound := width * ((Fintype.card Choices - 1) * exp (-gap / temperature))
+    ‖output - keys top‖ ≤ bound := by
+```
+
+*Read aloud:* the output is that close to the key with the top score.
+
 ## 8. One weight for each stored number
 
 **In plain words:** a model linear in its weights that can fit every set of
@@ -414,7 +481,8 @@ A real weight is not a few bits.*
 
 **A line, yes or no.** For yes-or-no labels and a flat score, the count is
 sharper. With `weights` weights, points in general position and `points`
-points, the share of labellings realised is (**recollected**: Cover 1965)
+points, the share of labellings realised by a boundary through the origin is (**proved** below:
+Cover 1965)
 
 ```
 2 × ( C(points-1, 0) + ... + C(points-1, weights-1) ) / 2^points
@@ -429,10 +497,42 @@ It is exactly one half at `points = 2 × weights`. By hand, with 2 weights and
 *400 random labellings for each point count, 20 weights (**measured**): 1.000
 at 20 points, 0.515 at 40, 0.003 at 60, never more than 0.036 from the formula.
 Points kept in 10 dimensions reached one half already at 20 points, so the
-count is of the directions the inputs span, not of the weights written down.
-The formula is not proved here.*
+count is of the directions the inputs span, not of the weights written down.*
 
 > **Key takeaway.** Count about two random yes-or-no labels for each direction a linear classifier can use.
+
+**Cover's count** (**proved**). `n ≥ 1` points in general position in `d` dimensions, meaning any
+`d` or fewer of them are linearly independent, have exactly
+`2 × (C(n−1, 0) + ... + C(n−1, d−1))` labellings made by a flat boundary through the origin. In the
+plane, `d = 2`, that is `2n`.
+
+```lean
+theorem covers_count_of_the_labellings_a_boundary_through_the_origin_can_make
+    (more_points : ℕ)
+    {Space : Type*} [AddCommGroup Space] [Module ℝ Space]
+    [FiniteDimensional ℝ Space]
+    (points : Fin (more_points + 1) → Space)
+    (general : ARE_IN_GENERAL_POSITION points) :
+    (GET_LABELLINGS_MADE_THROUGH_THE_ORIGIN points).ncard
+      = 2 * ∑ k ∈ Finset.range (finrank ℝ Space), more_points.choose k := by
+```
+
+*Read aloud:* here the number of points is `more_points + 1`.
+
+*Why it is true.* A new point splits exactly those old labellings whose boundary can be drawn through
+it, and those are labellings in one dimension less: Pascal's rule.
+
+**Independent features fit any labels** (**proved**). If the feature rows at the points are linearly
+independent, a linear model fits any real labels there.
+
+```lean
+theorem independent_feature_rows_fit_any_labels
+    {Points Features : Type*} [Fintype Points] [Fintype Features]
+    (feature_table : Matrix Points Features ℝ)
+    (rows_are_independent : LinearIndependent ℝ feature_table.row)
+    (labels : Points → ℝ) :
+    ∃ weights : Features → ℝ, feature_table.mulVec weights = labels := by
+```
 
 ## 10. Many classes: each label costs log2 of the classes
 
@@ -594,6 +694,24 @@ word.*
 
 > **Key takeaway.** A narrow layer cannot produce every table of scores, yet it can still name the right word.
 
+**How far from the identity** (**proved**). A table of rank `d` differs from the `n` by `n` identity
+by at least `√(n − d)`, the root of the summed squared differences.
+
+```lean
+theorem a_table_of_low_rank_is_far_from_the_identity
+    {size hidden_size : ℕ}
+    (table : Matrix (Fin size) (Fin size) ℝ)
+    (rank_is_low : table.rank ≤ hidden_size) :
+    let distance := √(∑ i, ∑ j, ((1 : Matrix (Fin size) (Fin size) ℝ) i j
+      - table i j) ^ 2)
+    √((size : ℝ) - hidden_size) ≤ distance := by
+```
+
+*Read aloud:* rank at most `hidden_size` forces a distance of at least `√(size − hidden_size)`.
+
+*Why it is true.* The table sends `n − d` orthogonal directions of length one to zero, and the
+identity moves each by its length. The right panel above measures this distance.
+
 ## 13. Gates and codes
 
 Two more counts of what a part of a network can carry.
@@ -646,7 +764,7 @@ on the input is a gate of this kind (**argued**).
 **The penalty of a variational autoencoder.** The encoder gives each input a
 code drawn from a bell curve with a centre and a width. The penalty on that
 code has the closed form `(centre² + width² - 1 - log(width²)) / 2`
-(**recollected**: Kingma and Welling 2014; here it is taken as the definition).
+(**recollected**: Kingma and Welling 2014 [@kingma2014variational]; here it is taken as the definition).
 
 **In plain words:** the penalty is at least half the squared distance of the
 centre from the origin, never negative, and zero only for the code that ignores
@@ -786,8 +904,9 @@ for the squiggly line conjecture. See [the audit](../../what-is-not-here/an-audi
   Section 8 is for models linear in their weights, Section 9 for weights of
   finite precision. Nothing here bounds a ReLU network with real weights
   (**open** here).
-- **Cover's count**, about two labels for each weight of one neuron, is
-  **recollected** and **measured**, not proved.
+- **Cover's count with a free offset.** Proved is the count for boundaries through the origin. A
+  boundary with an offset is the same count with one dimension more, after adding a coordinate that
+  is always one; that step is **argued**, not written.
 - **How many patterns a memory holds.** The theorems give one update and the
   softmax limit. No capacity is proved, for the classical or the modern
   Hopfield network.
@@ -795,17 +914,6 @@ for the squiggly line conjecture. See [the audit](../../what-is-not-here/an-audi
   14 is a measurement on random inputs. Images and text differ (**open**).
 - **Random labels are the worst case.** Capacity for labels with structure is a
   different and harder question (**open**).
-- **The sharp count of turns**, `floor((units + 1) / 2)`, is **argued**.
-- **The sufficient side for any features.** That linearly independent feature
-  rows at the points let a linear model fit any real labels is **argued** here;
-  Section 11 proves it only for one feature per input.
-- **How close a softmax memory's output is to the leading pattern.** The theorem
-  of Section 7 bounds the weight on the other patterns. The bound on the output,
-  that weight times the largest distance between a key and the leading one, is
-  **argued**.
-- **The distance from the identity table**, at least
-  `√(context_count - hidden_size)`, is linear algebra, **measured** here and not
-  proved in Lean.
 - **That the penalty is the coding distance** between two bell curves, and the
   bottleneck for log probabilities, where the rank can be one higher
   (**measured**), are not proved.
@@ -868,6 +976,10 @@ the effects measured are known.
   bound of a narrow last layer (the softmax bottleneck); the proofs checked by Lean
   (`memorising_needs_one_bit_per_stored_bit`, `softmax_bottleneck`) were written for this
   book. **proved**.
+- **New proof in Lean.** Cover's count for boundaries through the origin, the sharp count of turns of
+  a one-hidden-layer network and the distance of a narrow table from the identity; the proofs
+  checked by Lean (`covers_count_of_the_labellings_a_boundary_through_the_origin_can_make`,
+  `twice_the_turns_is_at_most_the_units_plus_one`) were written for this book. **proved**.
 - **Known.** Capacity of a linear classifier, about two random labels per weight (Cover 1965;
   Gardner 1988), and memorisation of random labels (Zhang and others 2017).
 - **Known.** A softmax memory (modern Hopfield network) as attention over stored patterns,
@@ -877,3 +989,6 @@ the effects measured are known.
 
 - [@zhang2017rethinking]
 - [@bartlett2019nearly]
+- [@cover1965geometrical]
+- [@gardner1988space]
+- [@kingma2014variational]

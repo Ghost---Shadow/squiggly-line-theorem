@@ -100,10 +100,16 @@ or fixed, read `fixing-a-repository/README.md` and follow its flow. In short:
    rules", with the rule, its label and the formula with its numbers. Most hyperparameters of a real
    repository are not decided by the rules. Say so. Never make a number up.
 
-The page ends with a trial on two public repositories (22 Dec 2026, one seed): on one the changes
-to a feed-forward network gave a test loss about 8% lower on three seeds, and on the other, an LSTM,
-the lower learning rate that O1 asked for made the run slower. The book has no theory of training
-recurrent models: set `recurrent` for one, and say so to a user who expects the rules to help there.
+The page ends with trials on public repositories (22 and 23 Dec 2026). On a feed-forward MNIST
+script four changes gave a test loss about 8% lower in a first set of three seeds, and no gain in a
+second set, one change at a time or all four: claim no gain. On an LSTM the lower learning rate that
+O1 asked for made the run slower. The book has a result for one
+recurrent weight only and none for a recurrent network: set `recurrent` for one, and say so to a user
+who expects the rules to help there. A raise by O2 to half the ceiling is a hint to test: on one small
+network it ended worse than the old rate, and a quarter of the ceiling ended best (three seeds). An
+entry with `near_threshold` was decided by a number close to its threshold: say so. Two more trials failed a
+rule: A16 under Adam made a 16-block network worse, and A17 followed on a network that ends in a fully
+connected layer left it at chance (three seeds each). The tool now decides neither in those cases.
 
 ## The groups
 

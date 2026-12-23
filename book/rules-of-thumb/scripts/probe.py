@@ -262,6 +262,65 @@ def get_feature_size(model, batch):
     return sum(sizes) / len(sizes)
 
 
+def get_recurrent_layer_outputs(recurrent, inputs, state=None):
+    """The output of every layer of an `nn.RNN`, `nn.LSTM` or `nn.GRU`, first layer first, with the dropout
+    between layers off. The module gives only the last; this runs the layers one at a time with its weights.
+    `state` is the state the module would get (`h`, or `(h, c)` for an LSTM). No `proj_size`.
+    """
+    if getattr(recurrent, "proj_size", 0):
+        raise ValueError("an LSTM with proj_size is not handled")
+    directions = 2 if recurrent.bidirectional else 1
+    extra = {"nonlinearity": recurrent.nonlinearity} if isinstance(recurrent, nn.RNN) else {}
+    weight = next(recurrent.parameters())
+    outputs = []
+    stream = inputs
+    with torch.no_grad():
+        for layer in range(recurrent.num_layers):
+            single = type(recurrent)(stream.size(-1), recurrent.hidden_size, 1, bias=recurrent.bias,
+                                     batch_first=recurrent.batch_first, bidirectional=recurrent.bidirectional,
+                                     **extra).to(weight.device, weight.dtype)
+            for name, parameter in single.named_parameters():
+                parameter.copy_(getattr(recurrent, name.replace("_l0", f"_l{layer}")))
+            here = None
+            if state is not None:
+                pick = slice(layer * directions, (layer + 1) * directions)
+                here = tuple(part[pick] for part in state) if isinstance(state, tuple) else state[pick]
+            stream = single(stream, here)[0]
+            outputs.append(stream)
+    return outputs
+
+
+def get_recurrent_sizes(model, batch):
+    """For every recurrent module of the model: the gain of each of its layers (size out over size in) and
+    `inner_feature_size`, the mean square of what enters the dropout between its layers (`None` if it has
+    none). This is what the hooks of `get_layer_gains` and `get_feature_size` do not see. The gains are not
+    used by rule A1, which is about layers that are each used once.
+    Returns `{name: {"gains": [...], "inner_feature_size": ...}}`.
+    """
+    found = {}
+
+    def get_hook(name):
+        def run_hook(module, inputs):
+            outputs = get_recurrent_layer_outputs(module, inputs[0], inputs[1] if len(inputs) > 1 else None)
+            sizes = [get_size(inputs[0])] + [get_size(output) for output in outputs]
+            inner = None
+            if module.dropout > 0 and len(outputs) > 1:
+                inner = sum(size ** 2 for size in sizes[1:-1]) / (len(sizes) - 2)
+            found[name] = {"gains": [after / before for before, after in zip(sizes, sizes[1:])],
+                           "inner_feature_size": inner}
+        return run_hook
+
+    handles = [module.register_forward_pre_hook(get_hook(name)) for name, module in model.named_modules()
+               if isinstance(module, nn.RNNBase)]
+    try:
+        with run_in_eval_mode(model), torch.no_grad():
+            model(get_inputs(batch))
+    finally:
+        for handle in handles:
+            handle.remove()
+    return found
+
+
 def get_slope_estimate(function, inputs, iteration_count=20):
     """A lower estimate of the slope (Lipschitz constant) of `function`: the largest stretch of its
     derivative at `inputs`, by power iteration with Jacobian-vector products.

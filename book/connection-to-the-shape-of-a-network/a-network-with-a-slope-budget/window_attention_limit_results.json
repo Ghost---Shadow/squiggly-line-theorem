@@ -1,0 +1,13 @@
+{
+ "W1": {
+  "held": true,
+  "number": 26.63,
+  "largest_slope_found": 0.1256,
+  "proved_limit": 1.0
+ },
+ "W2": {
+  "held": true,
+  "largest_slope_found_without_dividing": 3.351
+ },
+ "seconds": 123
+}

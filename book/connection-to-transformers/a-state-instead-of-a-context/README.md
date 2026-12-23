@@ -2,6 +2,8 @@
 
 **In the repository:**
 [`LongContextState.lean`](../keeping-what-was-computed/LongContextState.lean),
+[`RecurrentRate.lean`](RecurrentRate.lean),
+notebook [`recurrent_rate.ipynb`](recurrent_rate.ipynb),
 note [`long-context-state.md`](../long-context-state/README.md),
 notebook [`long_context.ipynb`](../positions-that-carry-over/long_context.ipynb).
 **You need:** the chapters [Slope](../../the-squiggly-line-theorem/slope/README.md), [The slope of a network](../../connection-to-the-shape-of-a-network/the-slope-of-a-network/README.md) and [Skips and normalisation](../../fundamentals-skips-and-normalisation/skips-and-normalisation/README.md) (slope, and the memory cell), the chapter [Positions that carry over](../positions-that-carry-over/README.md)
@@ -254,6 +256,89 @@ minus one. The two bounds follow with whole-number division: the query is less
 than one segment past the start of its own, and the other position is not
 before the start of its own.
 
+## How large a learning rate a recurrent weight allows
+
+The sections above say what a gate must be. This one asks how large a step of
+gradient descent may be when the weight that carries the state is trained. The
+model is the smallest one that has the difficulty: **one weight**, used at
+every step, `state = weight × state + input`, with the input 1 at the start and
+nothing after. After `step_count` multiplications the state is
+`weight ^ step_count`, and the loss is half the squared error to
+`target_weight ^ step_count`.
+
+By hand: take a target weight of 2 and 3 steps. The output is 8 (no unit). Its
+slope in the weight is `3 × 2^2` = 12 output per unit of weight, the square of
+that is 144, and the largest stable rate is `2 / 144` = 1/72. With 10 steps the
+slope is `10 × 2^9` = 5120 and the rate falls to about 7.6e-8.
+
+For a weight near the target, gradient descent closes in when the rate times
+the squared slope is below 2 and moves away when it is above 2.
+
+```lean
+theorem a_recurrent_weight_is_stable_below_two_over_the_squared_slope_of_its_power_and_unstable_above
+    (step_count : ℕ) (target_weight rate : ℝ)
+    (rate_is_positive : 0 < rate)
+    (slope_of_the_power_is_not_zero : (step_count : ℝ) * target_weight ^ (step_count - 1) ≠ 0) :
+    let curvature := ((step_count : ℝ) * target_weight ^ (step_count - 1)) ^ 2
+    let step := fun weight : ℝ =>
+      weight - rate * (((step_count : ℝ) * weight ^ (step_count - 1))
+        * (weight ^ step_count - target_weight ^ step_count))
+    (2 < rate * curvature →
+      ∀ᶠ weight in 𝓝[≠] target_weight, |weight - target_weight| < |step weight - target_weight|) ∧
+    (rate * curvature < 2 →
+      ∀ᶠ weight in 𝓝[≠] target_weight, |step weight - target_weight| < |weight - target_weight|) := by
+```
+
+*Read aloud:* the largest rate of one recurrent weight is 2 over the square of
+`step_count × target_weight ^ (step_count - 1)`. (**Proved**, for weights near
+the target.) Why it is true: at the target the error is zero, so the slope of
+one step of gradient descent is 1 minus the rate times the squared slope of the
+output, and a step with a slope above 1 in size pushes nearby weights away. For
+a target weight above 1 the ceiling falls geometrically with the number of
+steps, which is the "exploding gradient" of recurrent networks (**recollected**:
+Bengio and others 1994, Pascanu and others 2013). For a target weight of 1 it
+falls as 2 over `step_count` squared.
+
+An LSTM does not train the gate itself. It trains a **bias**, and the gate is
+`sigmoid(bias)`, between 0 and 1. For a cell whose gate depends on its bias
+alone, every rate below 2 is stable, at every number of steps.
+
+```lean
+theorem the_bias_of_a_forget_gate_is_stable_at_every_rate_below_two_whatever_the_number_of_steps
+    (step_count : ℕ) (step_count_is_positive : 0 < step_count)
+    (target_bias rate : ℝ) (rate_is_positive : 0 < rate) (rate_is_below_two : rate < 2) :
+    let gate := fun bias : ℝ => Real.sigmoid bias
+    let output := fun bias : ℝ => gate bias ^ step_count
+    let output_slope := fun bias : ℝ =>
+      (step_count : ℝ) * gate bias ^ (step_count - 1) * (gate bias * (1 - gate bias))
+    let step := fun bias : ℝ => bias - rate * (output_slope bias * (output bias - output target_bias))
+    ∀ᶠ bias in 𝓝[≠] target_bias, |step bias - target_bias| < |bias - target_bias| := by
+```
+
+*Read aloud:* at any rate between 0 and 2, gradient descent on the forget bias
+closes in on a target bias from nearby, however many steps the output is after.
+(**Proved**.) Why it is true: the slope of `gate ^ step_count` in the bias is
+`step_count × gate ^ step_count × (1 - gate)`, and that is at most 1
+(`step_count_times_gate_power_times_one_minus_gate_is_at_most_one`).
+
+**Measured** ([`recurrent_rate.ipynb`](recurrent_rate.ipynb), no randomness, the
+predictions in [`PREDICTIONS-recurrent-rate.md`](PREDICTIONS-recurrent-rate.md),
+all three held): with a target weight of 1.2 and 5, 10, 20 and 40 steps, 200
+steps of gradient descent at 0.9 of the ceiling end at under 1e-9 of the
+starting distance, and at 1.1 of it at more than 3000 times that distance. At
+rate 1.9 the forget bias never ends further than it started, for gates 0.5, 0.9
+and 0.99; for the gate 0.5 at 20 and 40 steps it hardly moves, because the
+slope there is nearly zero (the "vanishing gradient").
+
+![Two panels. Left: the largest stable rate of a recurrent weight on a log axis against the number of steps, falling steeply for target weight 1.2, slowly for 1.0 and rising for 0.9. Right: the distance to the target weight over 200 steps of gradient descent at 0.9 and 1.1 of the ceiling; the first falls and the second jumps up and stays up.](recurrent-rate.png)
+
+What this does not say: nothing about a whole LSTM or RNN, where many weights
+act together, the gates read the input and the inputs go on. The rate of such a
+network is **open** here. If the recurrent weights are frozen and only the
+read-out is trained, the model is linear in the trained weights and the ceiling
+of the chapter on [the largest step](../../connection-to-how-training-works/the-largest-step/README.md)
+is for that case (**argued**).
+
 ## What it explains
 
 Models with a state of fixed size forget by a gate, and the question of how
@@ -344,7 +429,12 @@ Run it with `jupyter nbconvert --to notebook --execute --allow-errors
   note says so for Mamba and S4 and no theorem here is about either model).
   A model with many state numbers gets one bound for each.
 - **Chrono initialisation.** The agreement of scale is **argued**. The Lean has
-  nothing about initialisation or about training.
+  nothing about initialisation, and about training only the one weight and the
+  one bias of "How large a learning rate a recurrent weight allows".
+- **The rate of a whole recurrent network.** Open. The obstacle: with many
+  weights the curvature at a fit is a matrix built from products of the state
+  matrix at every position, and with gates that read the input those products
+  depend on the data. No bound for it is proved here.
 - **The cache is the pattern.** The Lean stack has scores and values that are
   functions of the token values, with no position in them, and the same
   pattern in every layer. A real cache stores the states of the segment
@@ -393,12 +483,17 @@ between `1 / 201` = 0.004975 and `1 / 200` = 0.005. (It is 0.0049875.)
 
 ## Our contributions
 
-No new result: this chapter states how near one a forget gate must be and how far a carried cache reaches. What is added here is a proof written in Lean.
+No new result: this chapter states how near one a forget gate must be, how far a carried cache reaches, and how large a learning rate one recurrent weight allows. What is added here are proofs written in Lean.
 
 - **New proof in Lean.** The bound on the total shortfall of forget gates and the reach of a carried
   cache; the proofs checked by Lean (`remembering_a_difference_bounds_the_total_gate_shortfall`,
   `carried_cache_reach_is_the_positions_at_most_layer_count_segments_back`) were written for this book.
   **proved**.
+- **New proof in Lean.** The largest stable rate of one recurrent weight, and that the bias of a
+  forget gate is stable at every rate below 2
+  (`a_recurrent_weight_is_stable_below_two_over_the_squared_slope_of_its_power_and_unstable_above`,
+  `the_bias_of_a_forget_gate_is_stable_at_every_rate_below_two_whatever_the_number_of_steps`).
+  **proved**. That gradients through time grow or vanish geometrically is known.
 - **Known.** Decay through a forget gate as a product of gates (the LSTM with a forget gate, Gers and
   others 2000), chrono initialisation (Tallec and Ollivier 2018) and the segment recurrence of
   Transformer-XL (Dai and others 2019).

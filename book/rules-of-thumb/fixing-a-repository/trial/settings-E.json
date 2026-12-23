@@ -1,0 +1,47 @@
+{
+  "steps": 9380,
+  "warmup_steps": 0,
+  "schedule": "constant",
+  "stops_on_held_out_data": false,
+  "batch_size": 64,
+  "learning_rate": 0.01,
+  "optimizer": "sgd",
+  "momentum": 0.5,
+  "weight_decay": 0,
+  "dropout": 0.5,
+  "label_smoothing": 0,
+  "loss": "cross_entropy",
+  "parameters": 21840,
+  "depth": 4,
+  "train_examples": 60000,
+  "outputs": 10,
+  "activation": "relu",
+  "normalisation": "none",
+  "skips": false,
+  "augmentation": false,
+  "sharpness_at_start": 3.590589281772913,
+  "sharpness_after_start": 11.903486438796339,
+  "layer_gains": [
+    [
+      "conv1",
+      0.5040041143035343
+    ],
+    [
+      "conv2",
+      0.4560703154220492
+    ],
+    [
+      "fc1",
+      0.42913902313894003
+    ]
+  ],
+  "dead_unit_share": 0.0,
+  "feature_size": 11.667113492416787,
+  "read_from": {
+    "learning_rate": "mnist_hogwild/main.py:19",
+    "momentum": "mnist_hogwild/main.py:21",
+    "batch_size": "mnist_hogwild/main.py:13",
+    "steps": "mnist_hogwild/main.py:17",
+    "optimizer": "mnist_hogwild/train.py:14"
+  }
+}

@@ -39,6 +39,8 @@
     outputs add no slope; averaged weights can (**proved** for a product of two weights). In a
     graph network with a weight floor the nodes merge by a fixed factor per layer
     (**proved**); a link to the input kept them apart (**measured**).
+    With sparse graphs in which each node keeps a share of itself the blur goes in blocks of
+    layers, and a link to the input keeps a positive spread (**proved**).
   - **Verdict:** sharpens.
   - **Read:** [14. Three ways to combine slope](../../a-map/combining-slope/README.md), [15. Averages](../../a-map/averages/README.md), [38. Mixing](../../connection-to-ensembles-and-diffusion/mixing/README.md), [a chain of Markov chains](../../details-the-kernel/chain-of-markov-chains/README.md), [insights](../../a-map/insights/README.md), [attention: a weighted average](../../fundamentals-attention/attention-one-step-of-training/README.md), [averages](../../connection-to-ensembles-and-diffusion/averaging/README.md), [the mixing note](../../connection-to-ensembles-and-diffusion/mixing-graphs-diffusion-augmentation/README.md)
 
@@ -64,6 +66,9 @@
     gradient descent never moves a row it does not read (**proved**); it fell to chance past its
     length (**measured**, one toy). Test the code by adding 1000 to every position id: with
     rotary or a relative bias the scores must agree (**proved**).
+    If a head puts its own matrix between two sinusoidal signals, the score still reads only
+    the gap exactly when the matrix is, for each frequency alone, a turn times a scale
+    (**proved** for one frequency).
   - **Verdict:** agrees.
   - **Read:** [54. Positions that carry over](../../connection-to-transformers/positions-that-carry-over/README.md), [position embeddings](../../connection-to-the-shape-of-a-network/position-embeddings/README.md), [60. The egg carton transformer](../../connection-to-egg-cartons/the-egg-carton-transformer/README.md), [the position-score transformer](../../connection-to-transformers/position-score-transformer/README.md), [five more bounds](../../connection-to-transformers/long-context-bounds/README.md)
 - [ ] **X3. To go past the trained length, stretch only the slow position clocks.**
@@ -127,8 +132,12 @@
     sorting task a head size of one lost 0.3 points against a head size of eight, and the
     predicted loss of 5 points **failed** (one seed). The best head size is not decided by the
     model.
+    On nanoGPT at character level, 384 heads of size one gave a validation loss of 0.9117
+    against 0.8577 (one seed, **measured**; that run was resumed from a checkpoint). On
+    MNIST read as rows the worst choice was one head, and 64 heads of size one were within 1
+    point of 8 heads (three seeds).
   - **Verdict:** limits what a head can do; does not give a number.
-  - **Read:** [real architectures](../../connection-to-the-shape-of-a-network/real-architectures/README.md)
+  - **Read:** [real architectures](../../connection-to-the-shape-of-a-network/real-architectures/README.md), [the trials](../fixing-a-repository/README.md)
 - [ ] **X13. End a pre-norm stack with a normalisation.**
   - **Practice:** the final layer norm of GPT-2 and of other pre-norm transformers.
   - **Model:** in a pre-norm stack nothing normalises the stream itself. Each block adds a branch
@@ -138,10 +147,14 @@
     moves the output less (**argued**). That the last layer needs the normalisation is
     **argued**. On 48 `nn.TransformerEncoderLayer`s the mean size of a token went from 8 to 20,
     and to 163 when `nn.TransformerEncoder` had copied one layer 48 times, so that every block
-    started from the same weights (**measured** at initialisation, one seed; whether training is
-    hurt is **open**). Equal pushes add up to `n` times one push, and pushes at right angles
+    started from the same weights (**measured** at initialisation, one seed). Equal pushes add up to `n` times one push, and pushes at right angles
     only to the square root of `n` times (**proved**); the pushes of the copies had a mean
     cosine of 0.87 and those of independent layers of 0 (**measured**), so the copies are near
     the first case (**argued**). Initialise the copies one by one.
+    In training, a stack of 32 copied pre-norm layers on MNIST rows had a test error of 3.8,
+    3.1 and 4.6 percent against 3.2, 2.8 and 3.3 for layers initialised one by one (three
+    seeds, **measured**): the copies were worse on every seed. Removing the final
+    normalisation from nanoGPT raised the validation loss from 0.8577 to 0.9015 (one seed,
+    **measured**).
   - **Verdict:** agrees.
-  - **Read:** [real architectures](../../connection-to-the-shape-of-a-network/real-architectures/README.md), [symmetries](../../connection-to-regularisation-losses-and-games/symmetries-of-the-weights/README.md)
+  - **Read:** [real architectures](../../connection-to-the-shape-of-a-network/real-architectures/README.md), [symmetries](../../connection-to-regularisation-losses-and-games/symmetries-of-the-weights/README.md), [the trials](../fixing-a-repository/README.md)

@@ -1,5 +1,5 @@
 /-
-# Real architectures: six questions, thirteen theorems
+# Real architectures: questions the proofs answer
 
 Each theorem is about a piece of a model that people train every day, and each
 answers a question that the piece raises in practice.
@@ -75,6 +75,54 @@ With a radius of its own for every layer (kernels of different sizes, or a
 dilation, which multiplies the radius of its layer) the same argument gives
 the sum of the radii
 (`a_stack_of_window_layers_reads_a_window_of_the_sum_of_the_radii`).
+
+## A second batch of pieces
+
+**7. What does batch normalisation do with the rest of the batch?** The
+normalised values of a batch add to zero
+(`batch_normalised_values_of_a_batch_add_to_zero`), so they are not a function
+of each example alone. In a batch of two the larger value always comes out as
+exactly one, whatever the two values are
+(`in_a_batch_of_two_batch_norm_keeps_only_which_example_is_larger`).
+
+**8. How large can the memory of an LSTM get?** The two gates lie between zero
+and one and the candidate between minus one and one, so the memory grows by at
+most one at each step
+(`the_memory_of_an_lstm_grows_by_at_most_one_at_each_step`).
+
+**9. What does weight tying do before the blocks have learned anything?** The
+last layer scores a token by the inner product with its embedding. If all
+embeddings have one length, a stream that is still the embedding of the token
+read scores that token above every other
+(`with_tied_weights_a_stream_that_did_not_move_predicts_the_token_it_read`).
+
+The causal mask and the key-value cache of the same batch are proved in
+`LongContext.lean` (`causal_attention_layer_is_causal`,
+`stored_outputs_stay_right_when_tokens_are_added`).
+
+**10. What do strides and pooling do to the window?** A layer with a stride
+reads around `stride * position`. In a stack every layer widens the window by
+its reach times the product of the strides before it
+(`a_stack_with_strides_and_pooling_reads_a_window_of_the_reaches_times_the_jumps`).
+
+**11. What about Adam with an `eps`, and after the first step?** With a
+gradient that does not change, every step is the learning rate times
+`gradient / (|gradient| + eps)`
+(`with_a_gradient_that_does_not_change_every_adam_step_is_the_rate_times_the_share_above_eps`).
+With gradients of any kind, no step is larger than the learning rate times a
+number that only the two decays and the step count set
+(`no_adam_step_is_larger_than_the_rate_times_a_number_set_by_the_two_decays`),
+and some gradients reach it
+(`some_gradients_make_the_adam_step_reach_the_number_set_by_the_two_decays`).
+
+**12. Why does a stack with a slope budget learn slowly under plain gradient
+descent?** A branch scaled by `scale` has a gradient `scale` times as large,
+and its output is scaled by `scale` again, so one step moves the stack by the
+scale squared
+(`one_gradient_step_moves_a_stack_of_scaled_branches_by_the_scale_squared`).
+With the budget shared over the depth the whole stack moves one over the depth
+as far, and the rate of the branch weights times the depth takes this out
+(`a_stack_with_a_slope_budget_moves_one_over_the_depth_as_far_at_each_step`).
 -/
 import Mathlib.Analysis.InnerProductSpace.Basic
 import Mathlib.Analysis.SpecialFunctions.Exp
@@ -511,5 +559,546 @@ theorem a_stack_of_window_layers_reads_a_window_of_the_sum_of_the_radii
     have agree_there :=
       inputs_agree (first_offset + second_offset) total_offset_is_small
     rwa [← add_assoc] at agree_there
+
+/-! ## 7. Batch normalisation -/
+
+/-- One value of a batch after batch normalisation in training mode, with no
+`eps` and no learned scale or shift: the value minus the mean of the batch,
+over the square root of the mean square of that difference.
+Python: `nn.BatchNorm1d(1, eps=0, affine=False)(values)[example]`. -/
+noncomputable def NORMALISE_OVER_THE_BATCH
+    {batch_size : ℕ}
+    (values : Fin batch_size → ℝ)
+    (example_index : Fin batch_size) : ℝ :=
+  let batch_mean := (∑ other, values other) / batch_size
+  let batch_variance := (∑ other, (values other - batch_mean) ^ 2) / batch_size
+  (values example_index - batch_mean) / Real.sqrt batch_variance
+
+/-- **The normalised values of a batch add to zero.** Whatever one example
+comes out as, the others come out as minus that in total. So the output for an
+example is not a function of the example alone. -/
+theorem batch_normalised_values_of_a_batch_add_to_zero
+    {batch_size : ℕ}
+    (batch_size_pos : 0 < batch_size)
+    (values : Fin batch_size → ℝ) :
+    ∑ example_index, NORMALISE_OVER_THE_BATCH values example_index = 0 := by
+  unfold NORMALISE_OVER_THE_BATCH
+  have batch_size_ne_zero : (batch_size : ℝ) ≠ 0 := by
+    exact_mod_cast batch_size_pos.ne'
+  have differences_from_the_mean_add_to_zero :
+      ∑ example_index, (values example_index - (∑ other, values other) / batch_size) = 0 := by
+    rw [Finset.sum_sub_distrib, Finset.sum_const, Finset.card_univ, Fintype.card_fin,
+      nsmul_eq_mul, mul_div_cancel₀ _ batch_size_ne_zero, sub_self]
+  rw [← Finset.sum_div, differences_from_the_mean_add_to_zero, zero_div]
+
+/-- **In a batch of two, batch normalisation keeps only which example is
+larger.** The larger of the two comes out as exactly one and the smaller as
+minus one, whatever the two values are. The same value `0` comes out as `1`
+next to `-1` and as `-1` next to `1`. -/
+theorem in_a_batch_of_two_batch_norm_keeps_only_which_example_is_larger
+    {larger smaller : ℝ}
+    (smaller_lt_larger : smaller < larger) :
+    let batch : Fin 2 → ℝ := ![larger, smaller]
+    NORMALISE_OVER_THE_BATCH batch 0 = 1
+      ∧ NORMALISE_OVER_THE_BATCH batch 1 = -1 := by
+  intro batch
+  have half_gap_pos : 0 < (larger - smaller) / 2 := by linarith
+  have variance_is_half_gap_squared :
+      (∑ other, (batch other - (∑ each, batch each) / ((2 : ℕ) : ℝ)) ^ 2) / ((2 : ℕ) : ℝ)
+        = ((larger - smaller) / 2) ^ 2 := by
+    simp [batch, Fin.sum_univ_two]
+    ring
+  have spread_is_half_gap :
+      Real.sqrt ((∑ other, (batch other - (∑ each, batch each) / ((2 : ℕ) : ℝ)) ^ 2)
+          / ((2 : ℕ) : ℝ))
+        = (larger - smaller) / 2 := by
+    rw [variance_is_half_gap_squared, Real.sqrt_sq half_gap_pos.le]
+  constructor
+  · unfold NORMALISE_OVER_THE_BATCH
+    simp only []
+    rw [spread_is_half_gap, div_eq_one_iff_eq half_gap_pos.ne']
+    simp [batch, Fin.sum_univ_two]
+    ring
+  · unfold NORMALISE_OVER_THE_BATCH
+    simp only []
+    rw [spread_is_half_gap, div_eq_iff half_gap_pos.ne']
+    simp [batch, Fin.sum_univ_two]
+    ring
+
+/-! ## 8. The memory of an LSTM -/
+
+/-- **The memory of an LSTM grows by at most one at each step.** The forget
+gate and the input gate lie between zero and one, and the candidate between
+minus one and one, as the sigmoid and `tanh` of `torch.nn.LSTM` give them. The
+gates may depend on the inputs and the hidden state in any way. -/
+theorem the_memory_of_an_lstm_grows_by_at_most_one_at_each_step
+    (forget_gates input_gates candidates : ℕ → ℝ)
+    (forget_gate_is_a_share : ∀ step, 0 ≤ forget_gates step ∧ forget_gates step ≤ 1)
+    (input_gate_is_a_share : ∀ step, 0 ≤ input_gates step ∧ input_gates step ≤ 1)
+    (candidate_is_at_most_one : ∀ step, |candidates step| ≤ 1)
+    (step_count : ℕ)
+    (cell : ℝ) :
+    |RUN_CELL forget_gates input_gates candidates step_count cell| ≤ |cell| + step_count := by
+  induction step_count with
+  | zero => simp [RUN_CELL]
+  | succ step_count earlier_steps =>
+    have kept_part_is_no_larger :
+        |forget_gates step_count
+            * RUN_CELL forget_gates input_gates candidates step_count cell|
+          ≤ |cell| + step_count := by
+      rw [abs_mul, abs_of_nonneg (forget_gate_is_a_share step_count).1]
+      exact le_trans
+        (mul_le_of_le_one_left (abs_nonneg _) (forget_gate_is_a_share step_count).2)
+        earlier_steps
+    have added_part_is_at_most_one :
+        |input_gates step_count * candidates step_count| ≤ 1 := by
+      rw [abs_mul, abs_of_nonneg (input_gate_is_a_share step_count).1]
+      exact le_trans
+        (mul_le_of_le_one_left (abs_nonneg _) (input_gate_is_a_share step_count).2)
+        (candidate_is_at_most_one step_count)
+    rw [RUN_CELL, UPDATE_CELL]
+    push_cast
+    calc |forget_gates step_count
+              * RUN_CELL forget_gates input_gates candidates step_count cell
+            + input_gates step_count * candidates step_count|
+        ≤ |forget_gates step_count
+              * RUN_CELL forget_gates input_gates candidates step_count cell|
+            + |input_gates step_count * candidates step_count| := abs_add_le _ _
+      _ ≤ |cell| + (step_count + 1) := by linarith
+
+/-! ## 9. Weight tying -/
+
+/-- **With tied weights, a stream that did not move predicts the token it
+read.** The last layer scores a token by the inner product of the stream with
+the embedding of that token. If all embeddings have one length and the stream
+is still the embedding of `token_read`, that token scores above every token
+with another embedding.
+Python: `logits = embedding.weight @ embedding(token_read)`. -/
+theorem with_tied_weights_a_stream_that_did_not_move_predicts_the_token_it_read
+    {Token Stream : Type*} [NormedAddCommGroup Stream] [InnerProductSpace ℝ Stream]
+    (embedding : Token → Stream)
+    (length : ℝ)
+    (every_embedding_has_one_length : ∀ token, ‖embedding token‖ = length)
+    (token_read other_token : Token)
+    (embeddings_differ : embedding other_token ≠ embedding token_read) :
+    let score := fun token => inner ℝ (embedding token) (embedding token_read)
+    score other_token < score token_read := by
+  intro score
+  show inner ℝ (embedding other_token) (embedding token_read)
+    < inner ℝ (embedding token_read) (embedding token_read)
+  have squared_gap_is_positive :
+      0 < ‖embedding other_token - embedding token_read‖ ^ 2 :=
+    pow_pos (norm_pos_iff.mpr (sub_ne_zero.mpr embeddings_differ)) 2
+  rw [norm_sub_sq_real, every_embedding_has_one_length, every_embedding_has_one_length]
+    at squared_gap_is_positive
+  rw [real_inner_self_eq_norm_sq, every_embedding_has_one_length]
+  linarith
+
+/-! ## 10. Strides and pooling -/
+
+/-- A layer with a stride: its output at `position` depends only on the inputs
+from `stride * position - reach_left` to `stride * position + reach_right`. A
+convolution or a pooling layer with a kernel of `k` taps and stride `s` is one,
+with `reach_left = 0` and `reach_right = k - 1`, or with the two shifted by the
+padding.
+Python: `nn.MaxPool1d(kernel_size=k, stride=s)`. -/
+def READS_ONLY_A_STRIDED_WINDOW
+    {Value : Type*}
+    (stride reach_left reach_right : ℕ)
+    (layer : (ℤ → Value) → (ℤ → Value)) : Prop :=
+  ∀ (signal other_signal : ℤ → Value) (position : ℤ),
+    (∀ offset : ℤ, -(reach_left : ℤ) ≤ offset → offset ≤ (reach_right : ℤ) →
+      signal (stride * position + offset) = other_signal (stride * position + offset)) →
+    layer signal position = layer other_signal position
+
+/-- How many input positions one step of the output of the first `layer_count`
+layers stands for: the product of their strides.
+Python: `jump = math.prod(strides[:layer_count])`. -/
+def JUMP_AFTER
+    (strides : ℕ → ℕ)
+    (layer_count : ℕ) : ℕ :=
+  ∏ layer_index ∈ Finset.range layer_count, strides layer_index
+
+/-- **A stack with strides and pooling reads a window of the reaches times the
+jumps.** The output at `position` depends only on the inputs around
+`jump * position`, and every layer widens the window by its own reach times the
+product of the strides before it. So the window has
+`1 + sum of (reach_left + reach_right) * jump` positions.
+Python: `window = 1 + sum((k - 1) * d * prod(strides[:i]) for i, (k, d) in enumerate(layers))`. -/
+theorem a_stack_with_strides_and_pooling_reads_a_window_of_the_reaches_times_the_jumps
+    {Value : Type*}
+    {layers : ℕ → (ℤ → Value) → (ℤ → Value)}
+    {strides reaches_left reaches_right : ℕ → ℕ}
+    (each_layer_reads_its_window :
+      ∀ layer_index, READS_ONLY_A_STRIDED_WINDOW (strides layer_index)
+        (reaches_left layer_index) (reaches_right layer_index) (layers layer_index))
+    (layer_count : ℕ) :
+    let jump       := JUMP_AFTER strides layer_count
+    let left_edge  := ∑ layer_index ∈ Finset.range layer_count,
+      reaches_left layer_index * JUMP_AFTER strides layer_index
+    let right_edge := ∑ layer_index ∈ Finset.range layer_count,
+      reaches_right layer_index * JUMP_AFTER strides layer_index
+    READS_ONLY_A_STRIDED_WINDOW jump left_edge right_edge
+      (RUN_WINDOW_LAYERS layers layer_count) := by
+  intro jump left_edge right_edge
+  simp only [jump, left_edge, right_edge]
+  clear jump left_edge right_edge
+  unfold READS_ONLY_A_STRIDED_WINDOW at each_layer_reads_its_window ⊢
+  induction layer_count with
+  | zero =>
+    intro signal other_signal position inputs_agree
+    have at_the_position := inputs_agree 0 (by simp) (by simp)
+    simpa [RUN_WINDOW_LAYERS, JUMP_AFTER] using at_the_position
+  | succ layer_count earlier_layers =>
+    intro signal other_signal position inputs_agree
+    show layers layer_count (RUN_WINDOW_LAYERS layers layer_count signal) position
+      = layers layer_count
+          (RUN_WINDOW_LAYERS layers layer_count other_signal) position
+    apply each_layer_reads_its_window layer_count
+    intro first_offset first_at_least first_at_most
+    apply earlier_layers
+    intro second_offset second_at_least second_at_most
+    have jump_step :
+        JUMP_AFTER strides (layer_count + 1)
+          = JUMP_AFTER strides layer_count * strides layer_count :=
+      Finset.prod_range_succ _ _
+    have jump_nonneg : (0 : ℤ) ≤ (JUMP_AFTER strides layer_count : ℤ) := Int.natCast_nonneg _
+    have first_part_at_least :
+        -((reaches_left layer_count : ℤ) * JUMP_AFTER strides layer_count)
+          ≤ JUMP_AFTER strides layer_count * first_offset := by
+      nlinarith
+    have first_part_at_most :
+        (JUMP_AFTER strides layer_count : ℤ) * first_offset
+          ≤ (reaches_right layer_count : ℤ) * JUMP_AFTER strides layer_count := by
+      nlinarith
+    have agree_there := inputs_agree
+      (JUMP_AFTER strides layer_count * first_offset + second_offset)
+      (by rw [Finset.sum_range_succ]; push_cast at second_at_least ⊢; linarith)
+      (by rw [Finset.sum_range_succ]; push_cast at second_at_most ⊢; linarith)
+    have same_input_position :
+        (JUMP_AFTER strides layer_count : ℤ)
+              * ((strides layer_count : ℤ) * position + first_offset) + second_offset
+          = (JUMP_AFTER strides (layer_count + 1) : ℤ) * position
+              + (JUMP_AFTER strides layer_count * first_offset + second_offset) := by
+      rw [jump_step]
+      push_cast
+      ring
+    rw [same_input_position]
+    exact agree_there
+
+/-! ## 11. Adam with an `eps`, and after the first step -/
+
+/-- The running average that Adam keeps, after `step_count` steps: it starts at
+zero, and each step keeps the share `decay` of it and adds the share
+`1 - decay` of the new value.
+Python: `average = decay * average + (1 - decay) * value`. -/
+def RUNNING_AVERAGE
+    (decay : ℝ)
+    (values : ℕ → ℝ) : ℕ → ℝ
+  | 0 => 0
+  | step + 1 => decay * RUNNING_AVERAGE decay values step + (1 - decay) * values step
+
+/-- The weight of the gradient of step `earlier_step` in the average after
+`step_count` steps, after the bias correction. -/
+noncomputable def WEIGHT_IN_THE_AVERAGE
+    (decay : ℝ)
+    (step_count earlier_step : ℕ) : ℝ :=
+  (1 - decay) * decay ^ (step_count - 1 - earlier_step) / (1 - decay ^ step_count)
+
+/-- The running average is the sum of the values, each with the share
+`1 - decay` and one factor `decay` for every step since. -/
+theorem the_running_average_is_the_sum_of_the_values_each_decayed_for_its_age
+    (decay : ℝ)
+    (values : ℕ → ℝ)
+    (step_count : ℕ) :
+    RUNNING_AVERAGE decay values step_count
+      = ∑ earlier_step ∈ Finset.range step_count,
+          (1 - decay) * decay ^ (step_count - 1 - earlier_step) * values earlier_step := by
+  induction step_count with
+  | zero => simp [RUNNING_AVERAGE]
+  | succ step_count earlier_steps =>
+    rw [RUNNING_AVERAGE, earlier_steps, Finset.sum_range_succ, Finset.mul_sum]
+    have newest : step_count + 1 - 1 - step_count = 0 := by omega
+    rw [newest, pow_zero, mul_one]
+    congr 1
+    refine Finset.sum_congr rfl fun earlier_step is_earlier => ?_
+    have is_before := Finset.mem_range.mp is_earlier
+    have one_step_older :
+        step_count + 1 - 1 - earlier_step = (step_count - 1 - earlier_step) + 1 := by omega
+    rw [one_step_older, pow_succ]
+    ring
+
+/-- The size of the step of Adam after `step_count` steps, with the bias
+correction and an `eps`.
+Python: `lr * corrected_first / (sqrt(corrected_second) + eps)`. -/
+noncomputable def ADAM_STEP_AFTER
+    (learning_rate first_decay second_decay eps : ℝ)
+    (gradients : ℕ → ℝ)
+    (step_count : ℕ) : ℝ :=
+  let corrected_first :=
+    RUNNING_AVERAGE first_decay gradients step_count / (1 - first_decay ^ step_count)
+  let corrected_second :=
+    RUNNING_AVERAGE second_decay (fun step => gradients step ^ 2) step_count
+      / (1 - second_decay ^ step_count)
+  learning_rate * corrected_first / (Real.sqrt corrected_second + eps)
+
+/-- **With a gradient that does not change, every Adam step has the size of the
+first.** With an `eps`, each step is the learning rate times
+`gradient / (|gradient| + eps)`: the whole learning rate when `eps` is zero, a
+share `|gradient| / (|gradient| + eps)` of it when it is not. A gradient of
+`99 * eps` or more keeps `99` percent. -/
+theorem with_a_gradient_that_does_not_change_every_adam_step_is_the_rate_times_the_share_above_eps
+    {first_decay second_decay : ℝ}
+    (first_decay_nonneg : 0 ≤ first_decay) (first_decay_lt_one : first_decay < 1)
+    (second_decay_nonneg : 0 ≤ second_decay) (second_decay_lt_one : second_decay < 1)
+    (learning_rate eps gradient : ℝ)
+    {step_count : ℕ}
+    (at_least_one_step : step_count ≠ 0) :
+    ADAM_STEP_AFTER learning_rate first_decay second_decay eps (fun _ => gradient) step_count
+      = learning_rate * gradient / (|gradient| + eps) := by
+  have average_of_one_value :
+      ∀ (decay value : ℝ) (count : ℕ),
+        RUNNING_AVERAGE decay (fun _ => value) count = (1 - decay ^ count) * value := by
+    intro decay value count
+    induction count with
+    | zero => simp [RUNNING_AVERAGE]
+    | succ count earlier =>
+      rw [RUNNING_AVERAGE, earlier, pow_succ]
+      ring
+  have first_correction_ne_zero : 1 - first_decay ^ step_count ≠ 0 := by
+    have := pow_lt_one₀ first_decay_nonneg first_decay_lt_one at_least_one_step
+    linarith
+  have second_correction_ne_zero : 1 - second_decay ^ step_count ≠ 0 := by
+    have := pow_lt_one₀ second_decay_nonneg second_decay_lt_one at_least_one_step
+    linarith
+  unfold ADAM_STEP_AFTER
+  simp only [average_of_one_value]
+  rw [mul_div_cancel_left₀ _ first_correction_ne_zero,
+    mul_div_cancel_left₀ _ second_correction_ne_zero, Real.sqrt_sq_eq_abs]
+
+/-- **No Adam step is larger than the learning rate times a number set by the
+two decays.** Whatever the gradients of all the steps so far, and whatever
+`eps` is at least zero, the step is at most the learning rate times the square
+root of the sum, over the steps, of the squared weight of the step in the first
+average over its weight in the second. -/
+theorem no_adam_step_is_larger_than_the_rate_times_a_number_set_by_the_two_decays
+    {first_decay second_decay eps : ℝ}
+    (second_decay_pos : 0 < second_decay) (second_decay_lt_one : second_decay < 1)
+    (eps_nonneg : 0 ≤ eps)
+    (learning_rate : ℝ)
+    (gradients : ℕ → ℝ)
+    {step_count : ℕ}
+    (at_least_one_step : step_count ≠ 0) :
+    let ceiling := ∑ earlier_step ∈ Finset.range step_count,
+      WEIGHT_IN_THE_AVERAGE first_decay step_count earlier_step ^ 2
+        / WEIGHT_IN_THE_AVERAGE second_decay step_count earlier_step
+    |ADAM_STEP_AFTER learning_rate first_decay second_decay eps gradients step_count|
+      ≤ |learning_rate| * Real.sqrt ceiling := by
+  intro ceiling
+  set first_weight := WEIGHT_IN_THE_AVERAGE first_decay step_count with first_weight_def
+  set second_weight := WEIGHT_IN_THE_AVERAGE second_decay step_count with second_weight_def
+  have corrected_is_a_sum :
+      ∀ (decay : ℝ) (values : ℕ → ℝ),
+        RUNNING_AVERAGE decay values step_count / (1 - decay ^ step_count)
+          = ∑ earlier_step ∈ Finset.range step_count,
+              WEIGHT_IN_THE_AVERAGE decay step_count earlier_step * values earlier_step := by
+    intro decay values
+    rw [the_running_average_is_the_sum_of_the_values_each_decayed_for_its_age,
+      Finset.sum_div]
+    refine Finset.sum_congr rfl fun earlier_step _ => ?_
+    unfold WEIGHT_IN_THE_AVERAGE
+    ring
+  have second_weight_pos : ∀ earlier_step, 0 < second_weight earlier_step := by
+    intro earlier_step
+    have correction_pos : 0 < 1 - second_decay ^ step_count := by
+      have := pow_lt_one₀ second_decay_pos.le second_decay_lt_one at_least_one_step
+      linarith
+    have share_pos : 0 < 1 - second_decay := by linarith
+    exact div_pos (mul_pos share_pos (pow_pos second_decay_pos _)) correction_pos
+  set first_average := ∑ earlier_step ∈ Finset.range step_count,
+    first_weight earlier_step * gradients earlier_step with first_average_def
+  set second_average := ∑ earlier_step ∈ Finset.range step_count,
+    second_weight earlier_step * gradients earlier_step ^ 2 with second_average_def
+  have step_in_sums :
+      ADAM_STEP_AFTER learning_rate first_decay second_decay eps gradients step_count
+        = learning_rate * first_average / (Real.sqrt second_average + eps) := by
+    unfold ADAM_STEP_AFTER
+    simp only [corrected_is_a_sum]
+    rfl
+  have ceiling_nonneg : 0 ≤ ceiling :=
+    Finset.sum_nonneg fun earlier_step _ =>
+      div_nonneg (sq_nonneg _) (second_weight_pos earlier_step).le
+  have second_average_nonneg : 0 ≤ second_average :=
+    Finset.sum_nonneg fun earlier_step _ =>
+      mul_nonneg (second_weight_pos earlier_step).le (sq_nonneg _)
+  have cauchy_schwarz : first_average ^ 2 ≤ ceiling * second_average := by
+    refine Finset.sum_sq_le_sum_mul_sum_of_sq_le_mul (Finset.range step_count)
+      (fun earlier_step _ => div_nonneg (sq_nonneg _) (second_weight_pos earlier_step).le)
+      (fun earlier_step _ => mul_nonneg (second_weight_pos earlier_step).le (sq_nonneg _))
+      (fun earlier_step _ => le_of_eq ?_)
+    rw [div_mul_eq_mul_div, eq_div_iff (second_weight_pos earlier_step).ne']
+    ring
+  have average_is_under_the_root :
+      |first_average| ≤ Real.sqrt ceiling * Real.sqrt second_average := by
+    rw [← Real.sqrt_mul ceiling_nonneg, ← Real.sqrt_sq_eq_abs]
+    exact Real.sqrt_le_sqrt cauchy_schwarz
+  rw [step_in_sums, abs_div, abs_mul,
+    abs_of_nonneg (add_nonneg (Real.sqrt_nonneg _) eps_nonneg)]
+  rcases eq_or_lt_of_le (add_nonneg (Real.sqrt_nonneg second_average) eps_nonneg) with
+    zero_below | positive_below
+  · rw [← zero_below, div_zero]
+    exact mul_nonneg (abs_nonneg _) (Real.sqrt_nonneg _)
+  · rw [div_le_iff₀ positive_below]
+    have average_is_small :
+        |first_average| ≤ Real.sqrt ceiling * (Real.sqrt second_average + eps) :=
+      le_trans average_is_under_the_root
+        (mul_le_mul_of_nonneg_left (le_add_of_nonneg_right eps_nonneg) (Real.sqrt_nonneg _))
+    calc |learning_rate| * |first_average|
+        ≤ |learning_rate| * (Real.sqrt ceiling * (Real.sqrt second_average + eps)) :=
+          mul_le_mul_of_nonneg_left average_is_small (abs_nonneg _)
+      _ = |learning_rate| * Real.sqrt ceiling * (Real.sqrt second_average + eps) := by ring
+
+/-- **Some gradients make the Adam step reach that number.** Feed each step the
+ratio of its weight in the first average to its weight in the second. With no
+`eps` the step is then exactly the learning rate times the square root of the
+sum, so the ceiling of
+`no_adam_step_is_larger_than_the_rate_times_a_number_set_by_the_two_decays`
+cannot be lowered. -/
+theorem some_gradients_make_the_adam_step_reach_the_number_set_by_the_two_decays
+    {first_decay second_decay : ℝ}
+    (second_decay_pos : 0 < second_decay) (second_decay_lt_one : second_decay < 1)
+    (learning_rate : ℝ)
+    {step_count : ℕ}
+    (at_least_one_step : step_count ≠ 0) :
+    let ceiling := ∑ earlier_step ∈ Finset.range step_count,
+      WEIGHT_IN_THE_AVERAGE first_decay step_count earlier_step ^ 2
+        / WEIGHT_IN_THE_AVERAGE second_decay step_count earlier_step
+    let gradients := fun earlier_step =>
+      WEIGHT_IN_THE_AVERAGE first_decay step_count earlier_step
+        / WEIGHT_IN_THE_AVERAGE second_decay step_count earlier_step
+    ADAM_STEP_AFTER learning_rate first_decay second_decay 0 gradients step_count
+      = learning_rate * Real.sqrt ceiling := by
+  intro ceiling gradients
+  have corrected_is_a_sum :
+      ∀ (decay : ℝ) (values : ℕ → ℝ),
+        RUNNING_AVERAGE decay values step_count / (1 - decay ^ step_count)
+          = ∑ earlier_step ∈ Finset.range step_count,
+              WEIGHT_IN_THE_AVERAGE decay step_count earlier_step * values earlier_step := by
+    intro decay values
+    rw [the_running_average_is_the_sum_of_the_values_each_decayed_for_its_age,
+      Finset.sum_div]
+    refine Finset.sum_congr rfl fun earlier_step _ => ?_
+    unfold WEIGHT_IN_THE_AVERAGE
+    ring
+  have second_weight_pos :
+      ∀ earlier_step, 0 < WEIGHT_IN_THE_AVERAGE second_decay step_count earlier_step := by
+    intro earlier_step
+    have correction_pos : 0 < 1 - second_decay ^ step_count := by
+      have := pow_lt_one₀ second_decay_pos.le second_decay_lt_one at_least_one_step
+      linarith
+    have share_pos : 0 < 1 - second_decay := by linarith
+    exact div_pos (mul_pos share_pos (pow_pos second_decay_pos _)) correction_pos
+  have first_is_the_ceiling :
+      ∑ earlier_step ∈ Finset.range step_count,
+          WEIGHT_IN_THE_AVERAGE first_decay step_count earlier_step * gradients earlier_step
+        = ceiling := by
+    refine Finset.sum_congr rfl fun earlier_step _ => ?_
+    simp only [gradients]
+    ring
+  have second_is_the_ceiling :
+      ∑ earlier_step ∈ Finset.range step_count,
+          WEIGHT_IN_THE_AVERAGE second_decay step_count earlier_step
+            * gradients earlier_step ^ 2
+        = ceiling := by
+    refine Finset.sum_congr rfl fun earlier_step _ => ?_
+    have := (second_weight_pos earlier_step).ne'
+    simp only [gradients]
+    field_simp
+  have ceiling_nonneg : 0 ≤ ceiling :=
+    Finset.sum_nonneg fun earlier_step _ =>
+      div_nonneg (sq_nonneg _) (second_weight_pos earlier_step).le
+  unfold ADAM_STEP_AFTER
+  simp only [corrected_is_a_sum]
+  rw [first_is_the_ceiling, second_is_the_ceiling, add_zero, mul_div_assoc,
+    Real.div_sqrt]
+
+/-! ## 12. A scaled branch learns slowly under gradient descent -/
+
+/-- **One gradient step moves a stack of scaled branches by the scale squared.**
+Let the output of the stack be a number to which every branch adds `scale`
+times the inner product of its weights with its features, and take one step of
+gradient descent on the weights, `loss_slope` being the derivative of the loss
+by the output. The output moves by `rate * loss_slope` times the scale squared
+times the sum of the squared feature sizes: the scale enters once through the
+gradient and once through the branch.
+Python: `output = base + scale * sum(w[k] @ phi[k] for k in range(depth))`. -/
+theorem one_gradient_step_moves_a_stack_of_scaled_branches_by_the_scale_squared
+    {Space : Type*} [NormedAddCommGroup Space] [InnerProductSpace ℝ Space]
+    {depth : ℕ}
+    (weights features : Fin depth → Space)
+    (base scale rate loss_slope : ℝ) :
+    let output := fun branch_weights : Fin depth → Space =>
+      base + ∑ branch, scale * inner ℝ (branch_weights branch) (features branch)
+    let stepped_weights := fun branch =>
+      weights branch - (rate * (loss_slope * scale)) • features branch
+    output stepped_weights - output weights
+      = -(rate * loss_slope * (scale ^ 2 * ∑ branch, ‖features branch‖ ^ 2)) := by
+  intro output stepped_weights
+  show (base + ∑ branch, scale * inner ℝ
+          (weights branch - (rate * (loss_slope * scale)) • features branch) (features branch))
+      - (base + ∑ branch, scale * inner ℝ (weights branch) (features branch))
+    = -(rate * loss_slope * (scale ^ 2 * ∑ branch, ‖features branch‖ ^ 2))
+  have one_branch :
+      ∀ branch, scale * inner ℝ
+          (weights branch - (rate * (loss_slope * scale)) • features branch) (features branch)
+        = scale * inner ℝ (weights branch) (features branch)
+          - rate * loss_slope * scale ^ 2 * ‖features branch‖ ^ 2 := by
+    intro branch
+    rw [inner_sub_left, real_inner_smul_left, real_inner_self_eq_norm_sq]
+    ring
+  simp only [one_branch]
+  rw [Finset.sum_sub_distrib]
+  simp only [← Finset.mul_sum]
+  ring
+
+/-- **With a slope budget the whole stack moves one over the depth as far.**
+Give every branch the scale `budget / depth` and let all features have one size.
+One gradient step then moves the output by one over the depth times what one
+branch of scale `budget` would move it. Raising the rate of the branch weights
+by the factor `depth` takes the depth out. -/
+theorem a_stack_with_a_slope_budget_moves_one_over_the_depth_as_far_at_each_step
+    {Space : Type*} [NormedAddCommGroup Space] [InnerProductSpace ℝ Space]
+    {depth : ℕ}
+    (depth_pos : 0 < depth)
+    (weights features : Fin depth → Space)
+    (feature_size : ℝ)
+    (features_have_one_size : ∀ branch, ‖features branch‖ = feature_size)
+    (base budget rate loss_slope : ℝ) :
+    let scale := budget / depth
+    let output := fun branch_weights : Fin depth → Space =>
+      base + ∑ branch, scale * inner ℝ (branch_weights branch) (features branch)
+    let stepped_with := fun step_rate : ℝ => fun branch =>
+      weights branch - (step_rate * (loss_slope * scale)) • features branch
+    let move_of_one_branch := -(rate * loss_slope * (budget ^ 2 * feature_size ^ 2))
+    output (stepped_with rate) - output weights = move_of_one_branch / depth
+      ∧ output (stepped_with (rate * depth)) - output weights = move_of_one_branch := by
+  intro scale output stepped_with move_of_one_branch
+  have depth_ne_zero : (depth : ℝ) ≠ 0 := by exact_mod_cast depth_pos.ne'
+  have move_at :
+      ∀ step_rate : ℝ, output (stepped_with step_rate) - output weights
+        = -(step_rate * loss_slope * (scale ^ 2 * ((depth : ℝ) * feature_size ^ 2))) := by
+    intro step_rate
+    have move := one_gradient_step_moves_a_stack_of_scaled_branches_by_the_scale_squared
+      weights features base scale step_rate loss_slope
+    simp only [features_have_one_size, Finset.sum_const, Finset.card_univ,
+      Fintype.card_fin, nsmul_eq_mul] at move
+    exact move
+  constructor
+  · rw [move_at]
+    simp only [scale, move_of_one_branch]
+    field_simp
+  · rw [move_at]
+    simp only [scale, move_of_one_branch]
+    field_simp
 
 end SquigglyLine

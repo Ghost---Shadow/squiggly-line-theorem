@@ -131,7 +131,7 @@ cannot change.
 **Exactly what is assumed.** Each model is linear in its weights, and the two
 weight spaces may differ. The training is full-batch gradient descent on half
 the squared error, with one learning rate for both and nothing else: no
-momentum, no Adam, no weight decay, no minibatches (Section 13 measures
+momentum, no Adam, no weight decay, no minibatches (Section 13 is about
 those). The learning rate may be any number: if the training diverges, both
 diverge together. A start at all zero weights gives both "same start"
 hypotheses at once.
@@ -312,8 +312,44 @@ has A's test rows but a kernel that differs from A's by 1.5 (operator norm).
 Given A's inverse it answers as A does, to `1.6e-15`, and its "fit" misses the
 labels by up to 0.59: the warning above is real. Gradient descent from zero
 came within `4.3e-15` of the formula after 1712 steps at a learning rate of one
-over the largest strength (**measured**; that it always does, for a small
-enough rate and an invertible kernel, is **recollected**).
+over the largest strength (**measured**). That it always does is the next
+theorem.
+
+### Gradient descent gets there, below the edge
+
+The **edge** is the rate at which `rate × ‖predict‖²` reaches 2. The floor is
+a number with `floor × ‖v‖² ≤ ‖adjoint predict v‖²`: the smallest eigenvalue
+of the kernel, or anything below it.
+
+```lean
+theorem gradient_descent_tends_to_the_fit_formula_below_the_edge
+    (predict : Weights →L[ℝ] Outputs)
+    (labels : Outputs)
+    (kernel_inverse : Outputs → Outputs)
+    (kernel_inverse_works : ∀ vector,
+      predict (adjoint predict (kernel_inverse vector)) = vector)
+    {floor learning_rate : ℝ}
+    (floor_pos : 0 < floor)
+    (learning_rate_pos : 0 < learning_rate)
+    (below_the_edge : learning_rate * ‖predict‖ ^ 2 < 2)
+    (kernel_above_floor : ∀ vector,
+      floor * ‖vector‖ ^ 2 ≤ ‖adjoint predict vector‖ ^ 2)
+    (weights : Weights) :
+    let linear_predict : LinearPredictor Weights Outputs := predict
+    let trained_weights := fun step_count : ℕ =>
+      (TAKE_GRADIENT_STEP predict labels learning_rate)^[step_count] weights
+    let fit := weights + adjoint predict
+      (kernel_inverse (GET_RESIDUAL linear_predict labels weights))
+    Tendsto trained_weights atTop (𝓝 fit) := by
+```
+
+*Read aloud:* with a positive floor and a rate below the edge, the weights tend
+to the start plus the pulled back inverse kernel applied to the start error.
+
+**Why it is true.** One step takes away at least a fixed share of the squared
+error (`below_the_edge_a_step_shrinks_the_squared_error_by_a_fixed_share`). The
+weights never leave the directions that the data can pull them in, and there the
+distance to the fit is at most the error over `√floor`.
 
 **Key takeaway.** At the end too, only the test row and the errors matter.
 
@@ -575,6 +611,95 @@ kernel must be invertible.
 
 **Key takeaway.** A small kernel gap is only small compared with the floor.
 
+### The bound on the inverse, from the smallest eigenvalue
+
+The theorem above assumes `‖K⁻¹ v‖ ≤ ‖v‖ / s`. It follows from the floor.
+
+```lean
+theorem an_inverse_of_a_kernel_with_a_floor_stretches_by_at_most_one_over_the_floor
+    (kernel kernel_inverse : Outputs → Outputs)
+    {floor : ℝ}
+    (floor_pos : 0 < floor)
+    (kernel_above_floor : ∀ vector,
+      floor * ‖vector‖ ^ 2 ≤ inner ℝ (kernel vector) vector)
+    (kernel_inverse_works : ∀ vector, kernel (kernel_inverse vector) = vector)
+    (vector : Outputs) :
+    ‖kernel_inverse vector‖ ≤ ‖vector‖ / floor := by
+```
+
+```lean
+theorem a_symmetric_kernel_with_every_eigenvalue_at_least_the_floor_has_that_floor
+    {Vectors : Type*} [NormedAddCommGroup Vectors] [InnerProductSpace ℝ Vectors]
+    [FiniteDimensional ℝ Vectors]
+    (kernel : Vectors →ₗ[ℝ] Vectors)
+    (kernel_is_symmetric : kernel.IsSymmetric)
+    (floor : ℝ)
+    (every_eigenvalue_is_at_least_the_floor :
+      ∀ index, floor ≤ kernel_is_symmetric.eigenvalues rfl index)
+    (vector : Vectors) :
+    floor * ‖vector‖ ^ 2 ≤ inner ℝ (kernel vector) vector := by
+```
+
+*Read aloud:* a symmetric kernel whose eigenvalues are all at least the floor
+stretches `⟪K v, v⟫` by at least the floor, and its inverse is then at most one
+over the floor.
+
+**Why it is true.** Put `u = K⁻¹ v`. Then `floor × ‖u‖²` is at most `⟪v, u⟫`,
+which is at most `‖v‖ × ‖u‖`.
+
+### At every step, not only at the fit
+
+```lean
+theorem nearly_same_kernel_gives_nearly_same_answer_at_every_step
+    (predict : Weights →L[ℝ] Outputs)
+    (other_predict : OtherWeights →L[ℝ] Outputs)
+    (labels : Outputs)
+    {floor other_floor gap learning_rate : ℝ}
+    (floor_pos : 0 < floor)
+    (other_floor_pos : 0 < other_floor)
+    (gap_nonneg : 0 ≤ gap)
+    (learning_rate_pos : 0 < learning_rate)
+    (at_most_half_the_edge : learning_rate * ‖predict‖ ^ 2 ≤ 1)
+    (other_at_most_half_the_edge : learning_rate * ‖other_predict‖ ^ 2 ≤ 1)
+    (kernel_above_floor : ∀ vector,
+      floor * ‖vector‖ ^ 2 ≤ ‖adjoint predict vector‖ ^ 2)
+    (other_kernel_above_floor : ∀ vector,
+      other_floor * ‖vector‖ ^ 2 ≤ ‖adjoint other_predict vector‖ ^ 2)
+    (kernels_are_near : ∀ vector,
+      ‖predict (adjoint predict vector)
+          - other_predict (adjoint other_predict vector)‖ ≤ gap * ‖vector‖)
+    {weights : Weights}
+    {other_weights : OtherWeights}
+    (same_start_residual :
+      GET_RESIDUAL (predict : Weights →ₗ[ℝ] Outputs) labels weights
+        = GET_RESIDUAL (other_predict : OtherWeights →ₗ[ℝ] Outputs) labels
+            other_weights)
+    (features : Weights)
+    (other_features : OtherWeights)
+    (same_start_answer :
+      inner ℝ features weights = inner ℝ other_features other_weights)
+    (step_count : ℕ) :
+    let residual :=
+      GET_RESIDUAL (predict : Weights →ₗ[ℝ] Outputs) labels weights
+    let test_row := predict features
+    let other_test_row := other_predict other_features
+    let answer := inner ℝ features
+      ((TAKE_GRADIENT_STEP predict labels learning_rate)^[step_count] weights)
+    let other_answer := inner ℝ other_features
+      ((TAKE_GRADIENT_STEP other_predict labels learning_rate)^[step_count]
+        other_weights)
+    |answer - other_answer|
+      ≤ ‖test_row - other_test_row‖ * ‖residual‖ / floor
+        + ‖other_test_row‖ * gap * ‖residual‖ / (floor * other_floor) := by
+```
+
+*Read aloud:* with a rate at most half of each model's edge, after any number of
+steps the two test answers differ by at most the same two terms as the two fits.
+
+**Why it is true.** Each answer is a sum over the steps of the test row matched
+against the error. Both errors shrink by at least `1 − rate × floor` at each
+step, so the sums are at most their values for ever, which give the two terms.
+
 ## 11. The correction
 
 **In plain words.** The same bound, for the correction alone, with the test
@@ -699,10 +824,53 @@ together to `1.1e-15`.
 
 ![Largest gap between a model and its rotation against steps for four training rules. Adam is near 1; momentum, weight decay and minibatches stay near 1e-15.](optimiser-matters.png)
 
-The reason (**argued**): the other three rules only add up gradients and
-weights, and a rotation of the features rotates those sums. Adam rescales each
-weight by itself, so it depends on which directions are called "weights", and
-the kernel forgets that. No theorem here covers any of the four.
+The reason: the other three rules only add up gradients and weights, and a
+rotation of the features rotates those sums. Adam rescales each weight by
+itself, so it depends on which directions are called "weights", and the kernel
+forgets that. Both halves are theorems.
+
+```lean
+theorem rotated_features_give_equal_answers_under_momentum_and_weight_decay
+    (rotation : Weights ≃ₗᵢ[ℝ] OtherWeights)
+    (predicts : ℕ → Weights →L[ℝ] Outputs)
+    (labels : ℕ → Outputs)
+    (learning_rate momentum decay : ℝ)
+    (weights velocity features : Weights)
+    (step_count : ℕ) :
+    let other_predicts := fun step => (predicts step).comp
+      (rotation.symm.toContinuousLinearEquiv : OtherWeights →L[ℝ] Weights)
+    let trained := RUN_HEAVY_STEPS predicts labels learning_rate momentum decay
+      (weights, velocity) step_count
+    let other_trained := RUN_HEAVY_STEPS other_predicts labels learning_rate
+      momentum decay (rotation weights, rotation velocity) step_count
+    inner ℝ (rotation features) other_trained.1 = inner ℝ features trained.1 := by
+```
+
+*Read aloud:* rotate the features, the start weights and the start velocity, and
+every answer after every step is the same under momentum and weight decay, even
+when every step sees its own data.
+
+```lean
+theorem one_step_of_adam_on_rotated_features_gives_a_different_answer
+    {learning_rate first_decay second_decay tolerance : ℝ}
+    (learning_rate_pos : 0 < learning_rate)
+    (first_decay_lt_one : first_decay < 1)
+    (second_decay_lt_one : second_decay < 1)
+    (tolerance_nonneg : 0 ≤ tolerance) :
+    let step := TAKE_FIRST_ADAM_STEP learning_rate first_decay second_decay tolerance
+    let answer := 1 * step 1 + 0 * step 0               -- features (1, 0): the pulled back error is (1, 0)
+    let rotated_answer :=
+      3 / 5 * step (3 / 5) + 4 / 5 * step (4 / 5)       -- features (3/5, 4/5): the same, rotated
+    (1 : ℝ) ^ 2 + 0 ^ 2 = (3 / 5) ^ 2 + (4 / 5) ^ 2 ∧ answer < rotated_answer := by
+```
+
+*Read aloud:* one training point, label 1, start at zero: after one step of Adam
+the features `(1, 0)` and the rotated features `(3/5, 4/5)` give different
+answers, although their kernels are equal.
+
+The first theorem is about any rotation (**proved**). The second is one example
+and one step (**proved**): with tolerance 0 the two answers are the rate and
+1.4 times the rate. It does not say by how much two Adam runs differ later.
 
 ## 14. Networks trained in every layer
 
@@ -777,15 +945,21 @@ Whether real pairs of networks do so for this reason is **open**.
 - **Networks trained in every layer.** Their kernels move. **Open** here.
 - **The converse.** That models with the same predictions for all labels have
   the same kernel is not proved.
-- **Other training rules.** Momentum, weight decay and minibatches held in the
-  notebook and Adam did not; none of this is in Lean.
+- **Other training rules.** Momentum, weight decay and minibatches are
+  **proved** for rotated features (Section 13), and Adam differs in one example
+  after one step (**proved**). Models with one kernel that are not rotations of
+  each other are not covered for these rules, and neither is how far Adam runs
+  drift apart over many steps: the sign-like step is not a linear function of
+  the error, so the kernel argument does not apply.
 - **Proportionality.** The difference was in proportion to a small gap
   (**measured**); only an upper bound is proved.
 - **Sharpness.** The bound is met in chosen cases (**measured**); no theorem
   says so.
-- **The steps on the way with nearly equal kernels.** The bound is about the
-  two fits.
-- **That gradient descent reaches the fit.** Not proved on this page.
+- **The steps on the way near the edge.** The bound at every step (Section 10)
+  and the limit (Section 6) need a floor above zero, and the bound at every step
+  needs a rate at most half the edge. Between half the edge and the edge the
+  errors change sign from step to step, and the factor `1 − rate × floor` used
+  in the proof is no longer a bound.
 
 ## Run it yourself
 
@@ -813,9 +987,9 @@ The results are saved in `same_kernel_results.json`. All runs use one seed.
 `0.02 × 3 × 1.25 = 0.075`, and both answer 1.125. (2) No. B's test row is now
 `1.2 × 5 = 6`, not 3, and the first step gives 1.2 against 0.6. (3)
 `0.5 × 2 / 0.01 = 100` and `0.5 × 2 / 0.02 = 50`, so 50 apart. The bound is
-`0 + 0.5 × 0.01 × 2 / (0.01 × 0.02) = 50`: met. (4) The theorems do not say:
-they are about plain gradient descent. In the notebook, Adam gave different
-predictions.
+`0 + 0.5 × 0.01 × 2 / (0.01 × 0.02) = 50`: met. (4) Not in general:
+one step of Adam already differs in the example of Section 13 (**proved**), and
+in the notebook the predictions differed.
 
 ## Key takeaways
 
@@ -826,7 +1000,9 @@ predictions.
   curves are the same function, with the same slope limits and nearest
   distances.
 - **Proved:** with nearly the same kernel, the fits differ by at most a row term
-  plus a kernel term divided by both floors.
+  plus a kernel term divided by both floors, and so do the answers at every step.
+- **Proved:** gradient descent reaches the fit formula below the edge; rotated
+  features give equal answers under momentum and weight decay; Adam does not.
 - **Measured:** the difference is in proportion to a small gap, is much larger
   near the threshold, and Adam breaks the equality.
 - **Failed:** alignment of last layers did not predict agreement of 14 small
@@ -841,6 +1017,10 @@ The theory is standard kernel regression and matrix perturbation; one prediction
 - **Negative result.** The prediction, written before the run, that the alignment of the last layers (CKA) of 14 small networks would rank how much their outputs differ, with a rank correlation of at least 0.5, failed: it was 0.33. One seed. **failed**.
 - **New measurement.** A model and a rotation of its features, which have one kernel, stayed together to 1.1e-15 under momentum, weight decay and minibatches and parted by up to 1.04 under Adam. One seed. **measured**.
 - **New proof in Lean.** A perturbation bound for two kernel fits, a term for the test rows plus a term for the kernels divided by both smallest eigenvalues; the proof checked by Lean (`nearly_same_kernel_gives_nearly_same_fitted_curve`) was written for this book. **proved**.
+- **New proof in Lean.** The limit of gradient descent below the edge, the bound at every step
+  for nearly equal kernels, equal answers of rotated features under momentum and weight decay,
+  and one step of Adam that differs
+  (`nearly_same_kernel_gives_nearly_same_answer_at_every_step`). **proved**.
 - **Known.** Kernel regression and kernel gradient descent for models linear in their weights.
 - **Known.** The sensitivity of a linear solve to its matrix grows as the smallest eigenvalue falls, which near the interpolation threshold is the peak of double descent. That Adam depends on the choice of coordinates is also known.
 

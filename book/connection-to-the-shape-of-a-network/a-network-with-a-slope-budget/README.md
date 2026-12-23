@@ -1,7 +1,8 @@
 # A network with a slope budget
 
-**Proofs:** [`SlopeBudget.lean`](SlopeBudget.lean) and [`StagewiseTraining.lean`](StagewiseTraining.lean), built on [`RealArchitectures.lean`](../real-architectures/RealArchitectures.lean) and [`Residual.lean`](../../fundamentals-skips-and-normalisation/skips-and-normalisation/Residual.lean).
-**Experiments:** [`stagewise_training.ipynb`](stagewise_training.ipynb) (the model of the page) and [`slope_budget.ipynb`](slope_budget.ipynb) (the network trained by Adam), with the predictions [first](PREDICTIONS.md), [second](PREDICTIONS-2.md) and [third](PREDICTIONS-3.md).
+**Proofs:** [`SlopeBudget.lean`](SlopeBudget.lean), [`StagewiseTraining.lean`](StagewiseTraining.lean) and [`NormCertificate.lean`](NormCertificate.lean), built on [`RealArchitectures.lean`](../real-architectures/RealArchitectures.lean) and [`Residual.lean`](../../fundamentals-skips-and-normalisation/skips-and-normalisation/Residual.lean).
+**Experiments:** [`stagewise_training.ipynb`](stagewise_training.ipynb) (the model of the page) and [`slope_budget.ipynb`](slope_budget.ipynb) (the network trained by Adam), with the predictions [first](PREDICTIONS.md), [second](PREDICTIONS-2.md) and [third](PREDICTIONS-3.md), and [`rules_and_certificate.ipynb`](rules_and_certificate.ipynb) (sections 10 and 11) with its [predictions](PREDICTIONS-rules.md).
+**Added on 23 Dec 2026:** the proofs [`WindowAttention.lean`](WindowAttention.lean), [`ReadoutByCrossEntropy.lean`](ReadoutByCrossEntropy.lean), [`ConvolutionNorm.lean`](ConvolutionNorm.lean) and [`RoundingAndBackwards.lean`](RoundingAndBackwards.lean); the notebooks [`window_attention_limit.ipynb`](window_attention_limit.ipynb), [`readout_and_convolution.ipynb`](readout_and_convolution.ipynb), [`lookup_by_key.ipynb`](lookup_by_key.ipynb) and [`cap_on_characters.ipynb`](cap_on_characters.ipynb), with their [predictions](PREDICTIONS-4.md).
 **In the repository:** the two notebooks, [`slope_budget_tools.py`](slope_budget_tools.py), the results ([stagewise](stagewise_training_results.json), [stored long run](slope_budget_results.json), [checks](slope_budget_checks_results.json)) and the figures, in the folder of this page.
 
 > **Why it matters.** Anyone can make a model. This one is built to remove some
@@ -60,16 +61,16 @@ estimate.
 | What learning rate? Which optimiser? What schedule or warm-up? | None. Each block is one linear solve, and the solved weights are the best ones for that block, before they are divided by their norm. | **proved** (`weights_that_solve_the_normal_equations_are_the_best_weights`), **measured** (T1) |
 | Will training diverge? | No: a block added with any shrinkage between zero and two never raises the **training** squared error. That says nothing about test error. | **proved** (`a_block_fitted_by_ridge_regression_never_raises_the_squared_error`) |
 | How should the block scale or the initialisation be set? | `budget / depth`; every scale the budget allows is safe up to two, and the fixed matrices are scaled to a norm of one. | **proved** (`the_shrinkage_of_a_capped_block_is_between_zero_and_its_scale`, `a_matrix_divided_by_its_norm_when_above_one_does_not_stretch`) |
-| How many epochs? When do I stop? | One pass over the data per block. The error after each block is known; stop where the held-out error stops falling, read from one run. In our 8 blocks it had not stopped. | **proved** that one run gives every smaller depth; the stopping depth is **measured** |
+| How many epochs? When do I stop? | One pass over the data per block. The error after each block is known; stop where the held-out error stops falling, read from one run. In our 8 blocks it had not stopped. | **proved** that one run gives every smaller depth; the rule stopped at 24 blocks in a later run (section 10), **measured** |
 | What batch size? | It does not matter beyond rounding: the solve uses sums over the examples. | **argued**, **measured** (T3: relative difference 5.5 × 10⁻⁷) |
 | How deep? | With the budget split over the blocks, any depth keeps the slope limit; one run gives the model of every smaller depth at the same scale per block. | **proved** (`the_first_layers_of_a_stack_do_not_depend_on_the_later_ones`) |
-| How wide? | Not answered by a theorem. Wider fits more per block and the solve costs the cube of the width. | **open** here: one width was run |
+| How wide? | Not answered by a theorem. Wider fits more per block and the solve costs the cube of the width. Up to 4096 every doubling still helped, so take the widest you can afford. | **measured** (section 10) |
 | What weight decay? | The decay of the solve, by one fixed rule, not shown to be the best. The best decay for a readout is the noise squared over the target squared on the page [A tent stack on a clock](../../why-networks-obey-it/a-tent-stack-on-a-clock/README.md). | **proved** there, not for this stack |
-| How steep may the model be (the budget)? | At least what the data forces, read before training. On MNIST that asks nothing, so the budget is still a choice. At a fixed gap, every unit of budget divides the certified radius by `e`. | **proved** as a necessary condition; the choice is **open** |
+| How steep may the model be (the budget)? | At least what the data forces, read before training. On MNIST that asks nothing, so the budget is still a choice. At a fixed gap, every unit of budget divides the certified radius by `e`. A rule on held-out error is in section 10. | **proved** as a necessary condition; the rule is **measured** |
 | Is my data contradictory? | The same pass over pairs shows the pairs no model of that slope can fit. See [Two labels, one input](../../connection-to-double-descent/contradicting-labels/README.md). | **proved** |
 | How much data do I need? | On a grid of inputs the error limit falls like one over the count to the power one over the dimension, so halving it takes `2 ^ dimension` times the data (`a_model_that_fits_a_grid_is_within_the_two_slopes_over_twice_the_grid_size`, [Scaling laws](../scaling-laws/README.md)). | **proved** for a grid of inputs |
 | How far can an input move before the answer changes? | Not within `gap / (sqrt(2) × e^budget)`. For the model of the page this radius is small: median 0.06, and **no** test input is certified at 0.5 or above. | **proved**, **measured** (nearly useless for this model) |
-| Will float16 or 8-bit weights change the answer? | The stream moves by at most `depth × e^budget × rounding error`; an answer can still change or lose its certificate. In 8 bits, the share certified even at radius 0 after the rounding margin fell from 0.94 to 0.79 (2000 inputs). | **proved** for the blocks (readout not covered); **measured** |
+| Will float16 or 8-bit weights change the answer? | The stream moves by at most `depth × e^budget × rounding error`; an answer can still change or lose its certificate. In 8 bits, the share certified even at radius 0 after the rounding margin fell from 0.94 to 0.79 (2000 inputs). | **proved** for the blocks and the readout (the input not covered); **measured** |
 | Do gradients explode or vanish with depth? | Training uses none. For fine-tuning by backpropagation the gradient stays within `[1 - budget, e^budget]`, for a budget of at most one. At budget 1, that of the model of the page, the lower end is 0 and says nothing. | **proved** |
 | Can the features be traced back to the input? (Not the class.) | Yes: every block with scale below 1 runs backwards by repeated subtraction. | **proved** for a block, **measured** for the stack |
 | How much can one token of the context change a prediction? Which tokens can matter at all? | At most twice the slope times the distance of the two embeddings; only the tokens in the window. The number is loose, and for the model trained by solves it says nothing (3.1 million nats). Not for the attention block of section 9. | **proved** for the convolution blocks (section 9), **measured** |
@@ -77,7 +78,7 @@ estimate.
 | Does a bigger model beat a smaller one? | More blocks at the same scale: never worse on the training squared error. | **proved** on training error; new data **measured** (the character loss rose after 2 or 3 blocks); width not run |
 | Is the answer right? What will the model say? | Not answered. The promises bound how far an answer can move, not what it is. | not answered |
 | Which features are best? | Not answered: the features are fixed draws, not learned. This is the price of the recipe. | **measured** (G1) |
-| Cross-entropy or squared error? | The recipe uses squared error. | not answered |
+| Cross-entropy or squared error? | The blocks use squared error. A readout can be trained with cross-entropy afterwards with no step size (section 2). | **proved** (descent), **measured** (0.967 against 0.956) |
 
 ## The promises
 
@@ -299,6 +300,54 @@ error fell from 60,000 to 31,535.
 > **Key takeaway.** A block cannot make the training squared error worse, so
 > there is nothing to tune for stability.
 
+### A readout by cross-entropy with no step size
+
+**In plain words.** The blocks are frozen, so the readout is a linear map of fixed features and the
+cross-entropy is convex in it. It can still be trained with no learning rate. For one example, changing the
+scores by `h` raises the cross-entropy by at most its slope along `h` plus a quarter of `‖h‖²` (Hoeffding's
+lemma for the class the softmax draws). That is a quadratic in the change of the weights, and its minimum is
+one linear solve with the same matrix `X'X / 2` at every step. The standard names are the quadratic upper
+bound of Böhning and a majorise-minimise step; neither is new.
+
+```lean
+theorem a_readout_step_that_solves_the_quadratic_bound_never_raises_the_cross_entropy
+    {Weights Example Class : Type*} [NormedAddCommGroup Weights] [InnerProductSpace ℝ Weights]
+    [Fintype Example] [Fintype Class] [DecidableEq Class] [Nonempty Class]
+    (features : Weights →ₗ[ℝ] (Example → Class → ℝ))
+    (answers : Example → Class)
+    (weights step : Weights)
+    {damping : ℝ}
+    (damping_nonneg : 0 ≤ damping)
+    (step_solves_the_normal_equations : ∀ direction : Weights,
+      (∑ sample, ∑ label,
+        (features step sample label / 2
+          + (GET_PROBABILITY (features weights sample) label
+              - if label = answers sample then 1 else 0))
+          * features direction sample label)
+        + damping * inner ℝ step direction = 0) :
+    let loss := fun any_weights : Weights =>
+      ∑ sample, -GET_LOG_PROBABILITY (features any_weights sample) (answers sample)
+    loss (weights + step)
+      ≤ loss weights - (∑ sample, ∑ label, features step sample label ^ 2) / 4 := by
+```
+
+*Read aloud:* a step that solves the normal equations of the bound, with a damping that is not negative,
+lowers the summed cross-entropy by at least a quarter of the summed squares of the score changes.
+
+**Why it is true.** The bound holds for each example
+(`the_cross_entropy_rises_by_at_most_its_slope_plus_a_quarter_of_the_squared_change`), and at the solved step
+the slope is minus half the summed squares, less the damping.
+
+**Measured** (one seed; [`readout_and_convolution.ipynb`](readout_and_convolution.ipynb), predictions in
+[PREDICTIONS-4.md](PREDICTIONS-4.md)). The readout was fitted on a constant, the input and the prediction of a
+rebuilt model of the page. R1, held: the training loss fell at all 300 steps (from 2.303 to 0.058 nats per
+image, 10 s). R2, held: test accuracy 0.9672 against 0.9562 for the model's own squared-error prediction. The
+control did not break: steps 8 times longer raised the loss 0 times, so the monotone fall alone says little
+about how tight the bound is. 300 steps and the damping are fixed choices made before the run, and the steeper
+readout changes the certificate, which was not measured for it.
+
+![Left: training cross-entropy against the step, for the step of the theorem and for one 8 times longer. Right: test accuracy of the cross-entropy readout against the step, above the squared-error prediction of the model.](readout-by-cross-entropy.png)
+
 ## 3. One run gives every depth
 
 ```lean
@@ -439,9 +488,56 @@ at most `1 + share` and adds one rounding error.
 **How it is checked.** The error of a computed block, the addition included, is
 measured at the points of the computed stream. The theorem asks for it at every
 point; for one input, define the rounded block to equal the ideal one everywhere
-else (**argued**). To keep a certificate, subtract `2 × ‖row difference‖ ×
-limit` from the gap (**argued**, not a theorem). Rounding in the readout and of
-the input is not covered.
+else (**argued**). The readout and the certificate after rounding follow.
+
+**The readout and the certificate** (**proved**, [`RoundingAndBackwards.lean`](RoundingAndBackwards.lean)). A
+computed score is off by at most the readout slope times the error of the stream, plus the rounding of the
+readout itself. And if every computed gap is within `gap_error` of the ideal one, the computed network keeps
+its answer while `slope × distance` is below the computed gap minus twice `gap_error`. Rounding of the input is
+still not covered.
+
+```lean
+theorem a_rounded_stack_with_a_rounded_readout_moves_a_score_by_at_most_slope_times_the_stream_error_plus_the_readout_error
+    {Space : Type*} [NormedAddCommGroup Space]
+    {branches rounded_branches : ℕ → Space → Space}
+    {budget : ℝ≥0}
+    (layer_count : ℕ)
+    (layer_count_pos : 0 < layer_count)
+    (each_branch_has_its_share :
+      ∀ layer_index, LipschitzWith (budget / layer_count) (branches layer_index))
+    {rounding_error : ℝ}
+    (each_branch_is_rounded_by_at_most :
+      ∀ layer_index point,
+        dist (branches layer_index point) (rounded_branches layer_index point)
+          ≤ rounding_error)
+    (score rounded_score : Space → ℝ)
+    {score_slope : ℝ≥0}
+    (score_is_no_steeper : LipschitzWith score_slope score)
+    {readout_error : ℝ}
+    (the_readout_is_rounded_by_at_most :
+      ∀ features, |rounded_score features - score features| ≤ readout_error)
+    (input : Space) :
+    |rounded_score (RUN_RESIDUAL_LAYERS rounded_branches layer_count input)
+        - score (RUN_RESIDUAL_LAYERS branches layer_count input)|
+      ≤ score_slope * (layer_count * Real.exp budget * rounding_error) + readout_error := by
+```
+
+```lean
+theorem a_rounded_model_keeps_its_answer_within_the_computed_gap_minus_twice_the_error_over_slope
+    {Space : Type*} [PseudoMetricSpace Space]
+    {gap rounded_gap : Space → ℝ}
+    {gap_slope : ℝ≥0}
+    (gap_is_no_steeper : LipschitzWith gap_slope gap)
+    {gap_error : ℝ}
+    (rounded_gap_is_close : ∀ point, |rounded_gap point - gap point| ≤ gap_error)
+    (input nudged_input : Space)
+    (nudge_is_within_the_radius :
+      gap_slope * dist input nudged_input < rounded_gap input - 2 * gap_error) :
+    0 < rounded_gap nudged_input := by
+```
+
+*Read aloud:* the score error is the slope times the stream error plus the readout error, and an answer is kept
+within the computed gap minus twice the error, over the slope.
 
 **Measured** (C3, held; 2000 inputs). No input was above the limit, in either
 model. Largest difference over limit: 0.10 to 0.14.
@@ -492,8 +588,51 @@ Round 1 gives 1.75, round 2 gives 2.125, round 3 gives 1.9375. The errors are
 
 ![Schematic drawn from the numbers of the example: the guesses 2.5, 1.75, 2.125, 1.9375 approaching the input 2.](diagram-running-backwards.png)
 
-The theorem is about one block. Inverting the stack block by block, from the
-last, is **argued** and measured.
+The theorem above is about one block. The whole stack is covered too
+([`RoundingAndBackwards.lean`](RoundingAndBackwards.lean)):
+
+```lean
+theorem a_stack_of_branches_of_slope_below_one_has_exactly_one_input_for_every_output
+    {Space : Type*} [NormedAddCommGroup Space] [CompleteSpace Space]
+    {branches : ℕ → Space → Space}
+    {slope_limit : ℝ≥0}
+    (slope_is_below_one : slope_limit < 1)
+    (branches_are_no_steeper :
+      ∀ layer_index, LipschitzWith slope_limit (branches layer_index))
+    (layer_count : ℕ) :
+    Function.Bijective (RUN_RESIDUAL_LAYERS branches layer_count) := by
+```
+
+```lean
+theorem the_error_of_running_a_stack_backwards_is_at_most_the_leftovers_each_enlarged_by_the_blocks_before
+    {Space : Type*} [NormedAddCommGroup Space]
+    {branches : ℕ → Space → Space}
+    {slope_limit : ℝ≥0}
+    (slope_is_below_one : slope_limit < 1)
+    (branches_are_no_steeper :
+      ∀ layer_index, LipschitzWith slope_limit (branches layer_index))
+    (layer_count : ℕ)
+    (input : Space)
+    (recovered : ℕ → Space)
+    {leftover : ℝ}
+    (each_block_is_undone_up_to_the_leftover :
+      ∀ layer_index, layer_index < layer_count →
+        dist (recovered layer_index + branches layer_index (recovered layer_index))
+          (recovered (layer_index + 1)) ≤ leftover)
+    (starts_at_the_output :
+      recovered layer_count = RUN_RESIDUAL_LAYERS branches layer_count input) :
+    dist (recovered 0) input
+      ≤ leftover * ∑ index ∈ Finset.range layer_count,
+          (1 / (1 - (slope_limit : ℝ))) ^ (index + 1) := by
+```
+
+*Read aloud:* with every branch of slope below one, each output of the stack comes from exactly one input; and
+if each block is undone up to a leftover, the error at the input is at most the leftover times the sum of the
+powers of `1 / (1 - slope)`.
+
+**Why it is true.** One block keeps at least `1 - slope` of every distance and reaches every output, so the
+stack is one-to-one and onto; going down from the output, each earlier block can enlarge the error so far by at
+most `1 / (1 - slope)`.
 
 **Measured** (C4, held). Adam network, budget 1: each block is within the limit,
 and the stack is inverted to below 10⁻⁵ pixels in 5 rounds per block (500
@@ -617,6 +756,55 @@ average is handled by
 `a_weighted_average_of_bounded_values_moves_by_at_most_the_values_plus_the_weights`.
 Section 9 measures the block built from the gate, the convex set and the average.
 Sorting a pair was not run.
+
+![Left: the difference of two folds lies on twice the smaller of a query and a value. Middle: sorting a pair reflects it across the diagonal. Right: two match vectors and their nearest points among the weights that add to one, which are no further apart.](diagram-pieces.png)
+
+### The largest singular value of a convolution, exactly
+
+A convolution with wrap-around (positions form a finite group, such as the pixels of an image on a torus) has
+the largest singular value `max` over frequencies of the largest singular value of its **symbol**, the taps
+turned by the frequency and added: the discrete Fourier transform (Sedghi, Gupta and Long use this for
+convolutional layers, **recollected**). **proved** ([`ConvolutionNorm.lean`](ConvolutionNorm.lean)): it is an
+upper limit,
+
+```lean
+theorem a_circular_convolution_is_no_steeper_than_its_largest_symbol
+    {Input Output : Type*} [NormedAddCommGroup Input] [InnerProductSpace ℂ Input]
+    [NormedAddCommGroup Output] [InnerProductSpace ℂ Output]
+    (taps : Position → Input →L[ℂ] Output)
+    (steepness : ℝ)
+    (every_symbol_is_below : ∀ frequency : AddChar Position ℂ,
+      ‖GET_CONVOLUTION_SYMBOL taps frequency‖ ≤ steepness)
+    (signal : Position → Input) :
+    ∑ position, ‖CONVOLVE_CIRCULARLY taps signal position‖ ^ 2
+      ≤ steepness ^ 2 * ∑ position, ‖signal position‖ ^ 2 := by
+```
+
+and it is reached, because a single frequency comes out multiplied by the symbol:
+
+```lean
+theorem a_single_frequency_comes_out_multiplied_by_the_symbol
+    {Input Output : Type*} [NormedAddCommGroup Input] [NormedSpace ℂ Input]
+    [NormedAddCommGroup Output] [NormedSpace ℂ Output]
+    (taps : Position → Input →L[ℂ] Output)
+    (frequency : AddChar Position ℂ)
+    (channels : Input) :
+    CONVOLVE_CIRCULARLY taps (fun position => frequency position • channels)
+      = fun position => frequency position • GET_CONVOLUTION_SYMBOL taps frequency channels := by
+```
+
+*Read aloud:* if every symbol stretches by at most `steepness`, so does the convolution; and the input
+`frequency × u` comes out as `frequency × symbol(u)`.
+
+**Why it is true.** Parseval turns sizes of signals into sizes of Fourier coefficients, and a coefficient of
+the output is the symbol applied to the coefficient of the input.
+
+**Measured** (V1 and V2, held; 5 random cases on an 8 by 8 grid,
+[`readout_and_convolution.ipynb`](readout_and_convolution.ipynb)). The symbols give the largest singular value
+of the full matrix to a relative 1.7 × 10⁻¹⁵. The sum over taps used in section 9 is 1.9 to 2.2 times that
+exact value. The zero-padded convolution was never above the circular one on a padded grid (at most 0.97 of
+it), which is a measurement, not a theorem here. **Not done:** the model of the page was not rebuilt with
+convolutions, and not run on images larger than MNIST.
 
 ## 9. The same blocks as a language model
 
@@ -850,6 +1038,24 @@ features do not fit together. The loss is also not the squared error: it was
 best with 2 or 3 blocks (2.41) and rose after that while the squared error kept
 falling.
 
+**The cap taken away** (**measured**, one seed,
+[`cap_on_characters.ipynb`](cap_on_characters.ipynb), predictions in [PREDICTIONS-4.md](PREDICTIONS-4.md);
+2048 features and a quarter of the training windows, so these two runs are compared only with each other).
+
+| solved matrix | best validation loss (nats) | at blocks | share of the squared error a block takes off |
+|---|---|---|---|
+| divided by its norm, scale 1 | 2.614 | 2 | 0.2 to 0.9 percent |
+| used as solved, shrinkage 1 | 2.386 | 5 | 33 percent at block 1, then 0.6 to 4.9 percent |
+
+C1, C2 and C3 held: every capped shrinkage was below 0.018 (the norms are 57 to 168); removing the cap gained
+0.23 nats; the result stayed 1.05 above Adam with the limits (1.337). The uncapped stack spends a slope budget
+equal to the sum of the norms, about 157, so its limit `e^157` says nothing. So the cap is one cause and not the
+main one: even the budget the solve itself asks for does not close the gap. A rule for the budget or the
+depth that closes it was **not found**. That the fixed random features are what holds the model back is
+**argued**, not measured.
+
+![Left: share of the squared error each block takes off, with and without the cap. Right: validation loss against the number of blocks, both above the line of the Adam model with limits.](cap-on-characters.png)
+
 > **Key takeaway.** The recipe removes the tuning and keeps every promise, and it
 > is repeatable to 0.007 nats. It does not give a good language model: at 2.6
 > nats it is nearer to counting characters than to the model trained by Adam.
@@ -881,9 +1087,94 @@ the nearest point of the simplex
 (`the_nearest_point_of_a_convex_set_moves_no_more_than_the_point`); the average
 of bounded values is
 `a_weighted_average_of_bounded_values_moves_by_at_most_the_values_plus_the_weights`
-(all **proved**). The slope limit of the assembled block is **not proved**.
+(all **proved**). The slope limit of the assembled block is proved below; the block of this run was not divided
+by it.
 
 ![Schematic: one position weighs the keys and values of the positions before it; the weights add to one.](language-model-attention-diagram.png)
+
+**The slope limit of the assembled block** (**proved**, [`WindowAttention.lean`](WindowAttention.lean)). The
+match is divided by the root of the channel count. Then, between two sequences of queries, keys and values, the
+outputs are apart by at most `sqrt(window)` times the move of the values plus `size limit × window` times the
+move of the queries and keys, for every setting of the offsets:
+
+```lean
+theorem a_window_attention_block_stretches_by_at_most_root_window_on_values_plus_window_times_size_on_queries_and_keys
+    {Position Stored Value : Type*} [Fintype Position] [Fintype Stored]
+    [NormedAddCommGroup Value] [NormedSpace ℝ Value]
+    {window channels : ℕ}
+    (read_at : Position → Fin window → Stored)
+    (each_offset_reads_each_place_once :
+      ∀ offset, Function.Injective (fun position => read_at position offset))
+    (queries other_queries : Position → EuclideanSpace ℝ (Fin channels))
+    (keys other_keys : Stored → EuclideanSpace ℝ (Fin channels))
+    (values other_values : Stored → Value)
+    (offsets : Position → Fin window → ℝ)
+    (value_size_limit : ℝ)
+    (value_size_limit_nonneg : 0 ≤ value_size_limit)
+    (other_values_are_clipped : ∀ place, ‖other_values place‖ ≤ value_size_limit)
+    (weights other_weights : Position → EuclideanSpace ℝ (Fin window))
+    (weights_are_allowed :
+      ∀ position, weights position ∈ WEIGHTS_THAT_ARE_NOT_NEGATIVE_AND_SUM_TO_ONE window)
+    (other_weights_are_allowed :
+      ∀ position, other_weights position ∈ WEIGHTS_THAT_ARE_NOT_NEGATIVE_AND_SUM_TO_ONE window)
+    (weights_are_sparsemax : ∀ position,
+      ‖GET_WINDOW_MATCH (queries position) (fun offset => keys (read_at position offset))
+            (offsets position) - weights position‖
+        = ⨅ candidate : WEIGHTS_THAT_ARE_NOT_NEGATIVE_AND_SUM_TO_ONE window,
+            ‖GET_WINDOW_MATCH (queries position) (fun offset => keys (read_at position offset))
+              (offsets position) - candidate‖)
+    (other_weights_are_sparsemax : ∀ position,
+      ‖GET_WINDOW_MATCH (other_queries position)
+            (fun offset => other_keys (read_at position offset))
+            (offsets position) - other_weights position‖
+        = ⨅ candidate : WEIGHTS_THAT_ARE_NOT_NEGATIVE_AND_SUM_TO_ONE window,
+            ‖GET_WINDOW_MATCH (other_queries position)
+              (fun offset => other_keys (read_at position offset))
+              (offsets position) - candidate‖) :
+    let output       := fun position =>
+      ∑ offset, weights position offset • values (read_at position offset)
+    let other_output := fun position =>
+      ∑ offset, other_weights position offset • other_values (read_at position offset)
+    let values_move  := Real.sqrt (∑ place, ‖values place - other_values place‖ ^ 2)
+    let queries_and_keys_move := Real.sqrt
+      (∑ position, ‖queries position - other_queries position‖ ^ 2
+        + ∑ place, ‖keys place - other_keys place‖ ^ 2)
+    Real.sqrt (∑ position, ‖output position - other_output position‖ ^ 2)
+      ≤ Real.sqrt window * values_move
+        + value_size_limit * window * queries_and_keys_move := by
+```
+
+*Read aloud:* sparsemax weights, gate matches and clipped values give a block whose outputs move by at most
+`sqrt(window) × values' move + size × window × queries' and keys' move`.
+
+**Why it is true.** A gate match moves no further than its query and key; the sparsemax weights move no further
+than the matches; each value and key is read by at most `window` positions; the two parts add by Minkowski.
+
+So if `q`, `k` and `v` each move no further than the stream, dividing the block by
+`sqrt(window) + size × window × sqrt(2)` makes it spend no slope:
+
+```lean
+theorem a_window_block_divided_by_root_window_plus_window_times_size_times_root_two_does_not_stretch
+    (window value_size_limit values_move queries_move keys_move stream_move output_move : ℝ)
+    (window_pos : 0 < window)
+    (value_size_limit_nonneg : 0 ≤ value_size_limit)
+    (stream_move_nonneg : 0 ≤ stream_move)
+    (values_move_little : values_move ≤ stream_move)
+    (queries_move_little : queries_move ^ 2 ≤ stream_move ^ 2)
+    (keys_move_little : keys_move ^ 2 ≤ stream_move ^ 2)
+    (block_bound : output_move ≤ Real.sqrt window * values_move
+      + value_size_limit * window * Real.sqrt (queries_move ^ 2 + keys_move ^ 2)) :
+    let steepness := Real.sqrt window + value_size_limit * window * Real.sqrt 2
+    output_move / steepness ≤ stream_move := by
+```
+
+For a window of 16 and values of length 1 the number is 26.6. It explains the 9.7 measured below: the block as
+first built was divided by nothing. **Measured** (W1 and W2, held; one frozen block with random matrices,
+[`window_attention_limit.ipynb`](window_attention_limit.ipynb)): a search by gradient ascent found a largest
+slope of 3.35 for the block not divided and 0.126 for the divided one, about 8 times below the limit of 1. So
+the number is safe and loose.
+
+![The largest slope found against the step of the search, for the block divided by the number of the theorem and not divided, with the limit of 1.](window-attention-limit.png)
 
 **The task.** 32 random symbols out of 4. The target is the symbol that followed
 the most recent earlier occurrence of the current symbol; chance is 25 percent.
@@ -914,14 +1205,110 @@ seed (**measured**).
   accuracy is 65.2, above chance and far below the trained block. The training
   error fell at every block by at least the guarantee.
 
-**What this answers.** Little. A plain stack of convolutions solves this look-up
+**What this answers, for the first task.** Little. A plain stack of convolutions solves this look-up
 (99.2 percent, **measured**), so the task does not separate attention from
 convolution, and nothing follows from it about attention or about whether the
 plain stack forms keys, queries and values inside: nothing here looked inside it.
 The channel-group construction without softmax was not run.
 
+**A task the plain stack cannot solve** (**measured**, one seed, [`lookup_by_key.ipynb`](lookup_by_key.ipynb),
+predictions in [PREDICTIONS-4.md](PREDICTIONS-4.md)). 16 pairs "key value" with different keys out of 64, then
+8 queries; the value after a queried key is scored (chance 6 percent). Five blocks, width 64, about 93,000
+weights, 2500 steps, each model at most 60 seconds.
+
+| model | accuracy | steps |
+|---|---|---|
+| causal transformer, 2 layers | 99.2 % | 2500 |
+| plain fold convolutions, no limit | 15.8 % | 2500 |
+| convolutions and window attention from key, query and value channel groups, softmax, no limit | 47.4 % | 2500 |
+| frozen stack of the proved attention block | 6.7 % | 500 |
+
+- **L2, held.** The plain stack stayed between 10 and 17 percent at every one of 25 evaluations.
+- **L1, held, only just in time.** The transformer read 19 percent at step 2400 and 99 at step 2500: it learned
+  the look-up in the last hundred steps of this run.
+- **L3, held**, on the last step: 47.4 against 15.8. The attention stack read at least 99 percent at every
+  evaluation up to step 2400 and fell in the last hundred steps; no learning rate was tuned. So the task
+  separates a stack with attention from the plain one, and the final numbers depend on where training stops.
+- **L4, held.** The block divided by the number of the theorem (74.8 for a window of 48) is at chance after 500
+  steps, which is all it got in the 60 seconds. A certified attention block that learns this task is **open**.
+
+![Accuracy of the looked-up value against training step for the four models, with chance.](lookup-by-key.png)
+
 *In the notebook:* [`slope_budget_language_model_attention.ipynb`](slope_budget_language_model_attention.ipynb),
 with its [predictions](PREDICTIONS-language-model-3.md).
+
+## 10. Rules for the width, the budget and the depth
+
+The first 50,000 training images fit the model, the last 10,000 are held out,
+and each rule reads only the held-out share of wrong digits. The rules and the
+predictions were written [before the run](PREDICTIONS-rules.md). One seed.
+
+| what | rule | what it chose | test digits wrong |
+|---|---|---|---|
+| width, at 8 blocks and budget 1 | double from 256 while a doubling gains 0.1 points | 4096, the largest tried: the rule **never stopped** | 2.64 % |
+| depth and budget, width 1024, scale 1/8 a block | stop when the last 4 blocks gained less than 0.1 points | stopped at 24 blocks, budget 3 | 3.52 % |
+| budget, width 1024, 8 blocks | the smallest budget within 0.5 points of the best held-out error | budget 4 (the best was 8) | 3.30 % |
+
+- **W1, held.** The held-out error fell at every doubling: 6.58, 5.00, 3.89,
+  3.02, 2.28 percent. In this range the width is limited by memory and time, not
+  by a rule.
+- **D1, held.** The stopping rule fired at 24 blocks.
+- **B1, held.** Over budgets 0.5 to 16 the held-out error was lowest at 8, and
+  a budget of 16 was worse than 8.
+- **E1, held.** The test error was 0.31 to 0.37 points above the held-out error
+  for the three kept models.
+
+The rules fix the choices; they do not say the choices are best, and the two
+rules that touch the budget disagree (3 and 4), since one adds depth and the
+other does not. A larger budget costs certified radius as `e ^ budget`
+(section 1), which a rule on the error does not see.
+
+![Held-out share of wrong digits against width, falling at every doubling; against the number of blocks, with the stop at 24; and against the budget at 8 blocks, lowest at 8 with the kept budget 4.](rules-for-width-depth-budget.png)
+
+## 11. The stored weights, checked in whole numbers
+
+The theorems ask that no matrix stretches. A norm computed in floating point
+does not show that. Store each matrix as whole numbers over `2 ^ 30`, find a
+helper matrix from a rounded Cholesky factor, and form what is left over,
+`4 ^ 30 × I − Pᵀ P − Qᵀ Q`, in exact whole-number arithmetic. If each diagonal
+entry is at least the sum of the sizes of the rest of its row, the matrix does
+not stretch:
+
+```lean
+theorem whole_number_weights_that_pass_the_check_do_not_stretch
+    {Rows Columns Others : Type*} [Fintype Rows] [Fintype Columns] [Fintype Others]
+    [DecidableEq Columns]
+    (whole_weights : Matrix Rows Columns ℤ) (whole_helper : Matrix Others Columns ℤ)
+    (scale : ℤ) (scale_pos : 0 < scale)
+    (the_check_passes :
+      let leftover : Matrix Columns Columns ℤ :=
+        scale ^ 2 • (1 : Matrix Columns Columns ℤ)
+          - whole_weightsᵀ * whole_weights - whole_helperᵀ * whole_helper
+      ∀ i, ∑ j ∈ Finset.univ.erase i, |leftover i j| ≤ leftover i i)
+    (x : Columns → ℝ) :
+    let weights : Matrix Rows Columns ℝ := Matrix.of fun r c => (whole_weights r c : ℝ) / scale
+    ∑ r, (weights *ᵥ x) r ^ 2 ≤ ∑ c, x c ^ 2 := by
+```
+
+*Read aloud:* weights `P / scale` that pass the check in whole numbers lengthen
+no vector.
+
+**Why it is true.** A symmetric matrix whose diagonal outweighs each row has no
+negative direction
+(`a_symmetric_matrix_whose_diagonal_outweighs_each_row_has_no_negative_direction`),
+so `‖x‖²` is at least `‖A x‖² + ‖Q x‖²`. Where `Q` came from does not matter: a
+bad helper makes the check fail. The norm is then at most one
+(`a_matrix_that_does_not_stretch_has_norm_at_most_one`).
+
+**Measured** (model of the page, one seed). S1, held: all 16 matrices pass.
+S2, held: the same matrices times 1.001 pass in none. S3, held: the accuracy
+with the stored weights is 95.62 %, as before.
+
+**What this does not cover.** The whole numbers are checked by the notebook, not
+by Lean's kernel, so the check is as trustworthy as that code (its product is
+compared with Python's unbounded integers on a small matrix). The Adam networks
+of the other sections were not checked. Rounding in the forward pass is section
+5.
 
 ## What the promises cost
 
@@ -969,16 +1356,298 @@ solves 2.61, Adam with the limits 1.337, Adam without 1.020, nanoGPT 0.858.
 - `e^budget` is an upper limit; the true slope is lower, so radii are
   pessimistic.
 - The proofs are about real numbers. Section 5 says what rounding costs, for the
-  blocks only.
+  blocks and the readout (not the input), and section 11 checks the norm limits of the stored weights
+  exactly, outside Lean.
 - Never raising the **training** squared error says nothing about test error or
   accuracy.
 - The best solved weights are best for one block's objective, not for the whole
   network, and they are then divided by their norm.
 - Dot-product attention is not covered, because a product has no slope limit on
   unbounded inputs (**recollected**). A windowed attention whose match is a `min`
-  gate and whose weights are a sparsemax is built from proved pieces, but the
-  assembled block has **no** proved slope limit and measured 9.7 times its scale
-  (section 9): its certificates are invalid as built.
+  gate and whose weights are a sparsemax has a **proved** slope limit (section 9)
+  once divided by 26.6 for a window of 16. The run that measured 9.7 times its
+  scale was not divided, so its certificates are invalid as built, and the divided
+  block did not learn the look-up in the time given (**measured**).
+
+## The other statements named on this page
+
+Each name the page calls proved and does not quote above, as the source has it, grouped by file.
+
+```lean
+theorem a_matrix_that_does_not_stretch_has_norm_at_most_one
+    {rows columns : ℕ}
+    (map : EuclideanSpace ℝ (Fin columns) →L[ℝ] EuclideanSpace ℝ (Fin rows))
+    (weights : Matrix (Fin rows) (Fin columns) ℝ)
+    (map_is_the_matrix : ∀ x r, map x r = (weights *ᵥ (⇑x)) r)
+    (does_not_stretch : ∀ x : Fin columns → ℝ, ∑ r, (weights *ᵥ x) r ^ 2 ≤ ∑ c, x c ^ 2) :
+    ‖map‖ ≤ 1 := by
+```
+
+```lean
+theorem a_symmetric_matrix_whose_diagonal_outweighs_each_row_has_no_negative_direction
+    {Index : Type*} [Fintype Index] [DecidableEq Index]
+    (leftover : Matrix Index Index ℝ)
+    (symmetric : ∀ i j, leftover i j = leftover j i)
+    (diagonal_outweighs : ∀ i, ∑ j ∈ Finset.univ.erase i, |leftover i j| ≤ leftover i i)
+    (x : Index → ℝ) :
+    0 ≤ ∑ i, ∑ j, x i * (leftover i j * x j) := by
+```
+
+```lean
+theorem the_cross_entropy_rises_by_at_most_its_slope_plus_a_quarter_of_the_squared_change
+    {Class : Type*} [Fintype Class] [DecidableEq Class] [Nonempty Class]
+    (scores change : Class → ℝ)
+    (answer : Class) :
+    -GET_LOG_PROBABILITY (fun label => scores label + change label) answer
+      ≤ -GET_LOG_PROBABILITY scores answer
+        + ∑ label, (GET_PROBABILITY scores label - if label = answer then 1 else 0)
+            * change label
+        + (∑ label, change label ^ 2) / 4 := by
+```
+
+```lean
+theorem a_residual_stack_with_a_slope_budget_is_no_steeper_than_e_to_the_budget
+    {Space : Type*} [NormedAddCommGroup Space]
+    {branches : ℕ → Space → Space}
+    {budget : ℝ≥0}
+    (layer_count : ℕ)
+    (layer_count_pos : 0 < layer_count)
+    (each_branch_has_its_share :
+      ∀ layer_index, LipschitzWith (budget / layer_count) (branches layer_index)) :
+    let stack             := RUN_RESIDUAL_LAYERS branches layer_count
+    let stack_slope_limit := Real.toNNReal (Real.exp budget)
+    LipschitzWith stack_slope_limit stack := by
+```
+
+```lean
+theorem a_residual_stack_with_a_slope_budget_keeps_one_minus_the_budget_of_every_distance
+    {Space : Type*} [NormedAddCommGroup Space]
+    {branches : ℕ → Space → Space}
+    {budget : ℝ≥0}
+    (layer_count : ℕ)
+    (layer_count_pos : 0 < layer_count)
+    (budget_le_one : budget ≤ 1)
+    (each_branch_has_its_share :
+      ∀ layer_index, LipschitzWith (budget / layer_count) (branches layer_index))
+    (input other_input : Space) :
+    (1 - (budget : ℝ)) * dist input other_input
+      ≤ dist (RUN_RESIDUAL_LAYERS branches layer_count input)
+          (RUN_RESIDUAL_LAYERS branches layer_count other_input) := by
+```
+
+```lean
+theorem a_stack_of_window_layers_reads_a_window_of_the_sum_of_the_radii
+    {Value : Type*}
+    {layers : ℕ → (ℤ → Value) → (ℤ → Value)}
+    {radii : ℕ → ℕ}
+    (each_layer_reads_its_window :
+      ∀ layer_index, READS_ONLY_A_WINDOW (radii layer_index) (layers layer_index))
+    (layer_count : ℕ) :
+    READS_ONLY_A_WINDOW (∑ layer_index ∈ Finset.range layer_count, radii layer_index)
+      (RUN_WINDOW_LAYERS layers layer_count) := by
+```
+
+```lean
+theorem residual_stack_slope_is_at_most_compound_growth
+    {branches : ℕ → Space → Space}
+    (slopes_are_bounded :
+      ∀ layer_index, LipschitzWith slope_limit (branches layer_index))
+    (layer_count : ℕ) :
+    let stack_slope_limit := (1 + slope_limit) ^ layer_count  -- every layer can add `1 + slope_limit`
+    let stack             := RUN_RESIDUAL_LAYERS branches layer_count
+    LipschitzWith stack_slope_limit stack := by
+```
+
+```lean
+theorem a_model_that_fits_a_grid_is_within_the_two_slopes_over_twice_the_grid_size
+    {dimension : ℕ}
+    (grid_size : ℕ)
+    (grid_size_pos : 0 < grid_size)
+    {model target : (Fin dimension → ℝ) → ℝ}
+    {model_slope target_slope : ℝ≥0}
+    (model_is_no_steeper : LipschitzWith model_slope model)
+    (target_is_no_steeper : LipschitzWith target_slope target)
+    (the_model_fits_the_grid :
+      ∀ indices : Fin dimension → Fin grid_size,
+        model (GET_GRID_POINT grid_size indices) = target (GET_GRID_POINT grid_size indices))
+    (new_input : Fin dimension → ℝ)
+    (new_input_is_in_the_cube :
+      ∀ coordinate, 0 ≤ new_input coordinate ∧ new_input coordinate ≤ 1) :
+    |model new_input - target new_input|
+      ≤ (model_slope + target_slope) / (2 * grid_size) := by
+```
+
+```lean
+theorem a_log_probability_moves_by_at_most_the_spread_of_the_nudges
+    {Class : Type*} [Fintype Class] [Nonempty Class]
+    (scores nudged_scores : Class → ℝ)
+    (lowest_nudge highest_nudge : ℝ)
+    (every_nudge_is_at_least :
+      ∀ label, lowest_nudge ≤ nudged_scores label - scores label)
+    (every_nudge_is_at_most :
+      ∀ label, nudged_scores label - scores label ≤ highest_nudge)
+    (chosen : Class) :
+    |GET_LOG_PROBABILITY nudged_scores chosen - GET_LOG_PROBABILITY scores chosen|
+      ≤ highest_nudge - lowest_nudge := by
+```
+
+```lean
+theorem a_nudge_within_the_certified_radius_does_not_change_the_winner
+    {Space : Type*} [PseudoMetricSpace Space]
+    {gap : Space → ℝ}
+    {gap_slope : ℝ≥0}
+    (gap_is_no_steeper : LipschitzWith gap_slope gap)
+    (input nudged_input : Space)
+    (nudge_is_within_the_radius : gap_slope * dist input nudged_input < gap input) :
+    0 < gap nudged_input := by
+```
+
+```lean
+theorem a_score_is_no_steeper_than_its_readout_row
+    {Space : Type*} [NormedAddCommGroup Space] [InnerProductSpace ℝ Space]
+    (readout_row : Space)
+    (offset : ℝ) :
+    LipschitzWith ‖readout_row‖₊ (fun features => inner ℝ readout_row features + offset) := by
+```
+
+```lean
+theorem a_stack_of_linear_branches_sends_zero_to_zero
+    {Space : Type*} [NormedAddCommGroup Space] [NormedSpace ℝ Space]
+    (branch_matrices : ℕ → Space →L[ℝ] Space)
+    (layer_count : ℕ) :
+    RUN_RESIDUAL_LAYERS (fun layer_index => ⇑(branch_matrices layer_index)) layer_count 0
+      = 0 := by
+```
+
+```lean
+theorem a_stack_with_rounded_branches_stays_within_depth_times_the_rounding_error
+    {Space : Type*} [NormedAddCommGroup Space]
+    {branches rounded_branches : ℕ → Space → Space}
+    {slope_limit : ℝ≥0}
+    (slopes_are_bounded :
+      ∀ layer_index, LipschitzWith slope_limit (branches layer_index))
+    {rounding_error : ℝ}
+    (each_branch_is_rounded_by_at_most :
+      ∀ layer_index point,
+        dist (branches layer_index point) (rounded_branches layer_index point)
+          ≤ rounding_error)
+    (layer_count : ℕ)
+    (input : Space) :
+    dist (RUN_RESIDUAL_LAYERS branches layer_count input)
+        (RUN_RESIDUAL_LAYERS rounded_branches layer_count input)
+      ≤ layer_count * (1 + (slope_limit : ℝ)) ^ layer_count * rounding_error := by
+```
+
+```lean
+theorem a_step_of_plain_gradient_descent_moves_a_scaled_branch_by_the_square_of_its_scale
+    (scale feature weight target learning_rate : ℝ) :
+    let output   := fun any_weight : ℝ => scale * any_weight * feature
+    let error    := output weight - target
+    let gradient := scale * feature * error  -- of `(output - target) ^ 2 / 2` in the weight
+    let stepped  := weight - learning_rate * gradient
+    output stepped - output weight
+      = -(learning_rate * scale ^ 2 * feature ^ 2 * error) := by
+```
+
+```lean
+theorem a_sum_of_taps_is_no_steeper_than_the_sum_of_their_slopes
+    {Space Output : Type*} [PseudoMetricSpace Space] [SeminormedAddCommGroup Output]
+    {tap_count : ℕ}
+    (taps : Fin tap_count → Space → Output)
+    (tap_slopes : Fin tap_count → ℝ≥0)
+    (each_tap_is_no_steeper : ∀ tap, LipschitzWith (tap_slopes tap) (taps tap)) :
+    LipschitzWith (∑ tap, tap_slopes tap) (fun sequence => ∑ tap, taps tap sequence) := by
+```
+
+```lean
+theorem a_weighted_average_of_bounded_values_moves_by_at_most_the_values_plus_the_weights
+    {Space : Type*} [NormedAddCommGroup Space] [NormedSpace ℝ Space]
+    {position_count : ℕ}
+    (weights other_weights : Fin position_count → ℝ)
+    (values other_values : Fin position_count → Space)
+    (value_size_limit value_move : ℝ)
+    (weights_nonneg : ∀ position, 0 ≤ weights position)
+    (weights_sum_to_one : ∑ position, weights position = 1)
+    (other_values_are_bounded : ∀ position, ‖other_values position‖ ≤ value_size_limit)
+    (values_move_by_at_most :
+      ∀ position, ‖values position - other_values position‖ ≤ value_move) :
+    ‖∑ position, weights position • values position
+        - ∑ position, other_weights position • other_values position‖
+      ≤ value_move
+        + value_size_limit * ∑ position, |weights position - other_weights position| := by
+```
+
+```lean
+theorem sorting_a_pair_keeps_its_length
+    (first second : ℝ) :
+    let larger  := (first + second) / 2 + |first - second| / 2
+    let smaller := (first + second) / 2 - |first - second| / 2
+    larger = max first second ∧ smaller = min first second
+      ∧ larger ^ 2 + smaller ^ 2 = first ^ 2 + second ^ 2 := by
+```
+
+```lean
+theorem the_first_adam_step_moves_a_scaled_branch_by_its_scale
+    (scale feature weight stepped learning_rate : ℝ)
+    (the_step_has_the_size_of_the_learning_rate : |stepped - weight| = |learning_rate|) :
+    let output := fun any_weight : ℝ => scale * any_weight * feature
+    |output stepped - output weight| = |learning_rate| * |scale| * |feature| := by
+```
+
+```lean
+theorem the_gradient_of_half_the_squared_error_of_a_scaled_branch
+    (scale feature weight target : ℝ) :
+    HasDerivAt
+      (fun any_weight : ℝ => (scale * any_weight * feature - target) ^ 2 / 2)
+      (scale * feature * (scale * weight * feature - target)) weight := by
+```
+
+```lean
+theorem the_nearest_point_of_a_convex_set_moves_no_more_than_the_point
+    {Space : Type*} [NormedAddCommGroup Space] [InnerProductSpace ℝ Space]
+    {allowed : Set Space}
+    (allowed_is_convex : Convex ℝ allowed)
+    {point other_point nearest other_nearest : Space}
+    (nearest_is_allowed : nearest ∈ allowed)
+    (other_nearest_is_allowed : other_nearest ∈ allowed)
+    (nearest_is_nearest :
+      ‖point - nearest‖ = ⨅ candidate : allowed, ‖point - candidate‖)
+    (other_nearest_is_nearest :
+      ‖other_point - other_nearest‖ = ⨅ candidate : allowed, ‖other_point - candidate‖) :
+    dist nearest other_nearest ≤ dist point other_point := by
+```
+
+```lean
+theorem a_matrix_divided_by_its_norm_when_above_one_does_not_stretch
+    {Matrices : Type*} [NormedAddCommGroup Matrices] [NormedSpace ℝ Matrices]
+    (solved : Matrices) :
+    ‖(1 / max 1 ‖solved‖) • solved‖ ≤ 1 := by
+```
+
+```lean
+theorem the_shrinkage_of_a_capped_block_is_between_zero_and_its_scale
+    (scale solved_norm : ℝ)
+    (scale_nonneg : 0 ≤ scale) :
+    let shrinkage := scale / max 1 solved_norm
+    0 ≤ shrinkage ∧ shrinkage ≤ scale := by
+```
+
+```lean
+theorem what_ridge_regression_fits_lies_inside_the_residual
+    {Weights Data : Type*}
+    [NormedAddCommGroup Weights] [InnerProductSpace ℝ Weights]
+    [NormedAddCommGroup Data] [InnerProductSpace ℝ Data]
+    (features : Weights →ₗ[ℝ] Data)
+    (residual : Data)
+    {decay : ℝ}
+    (decay_nonneg : 0 ≤ decay)
+    (solved : Weights)
+    (normal_equations :
+      ∀ direction,
+        inner ℝ (residual - features solved) (features direction)
+          = decay * inner ℝ solved direction) :
+    ‖features solved‖ ^ 2 ≤ inner ℝ residual (features solved) := by
+```
 
 ## How it scales
 
@@ -1004,7 +1673,7 @@ solve per block stays useful at that size is **open**.
 - Read a certified radius as gap over `readout slope × e^budget`, and print the
   gap (**proved**).
 - Keep float32 for a certificate; recompute the limit before using float16 or
-  8 bits (**proved** for the blocks, **measured**).
+  8 bits (**proved** for the blocks and the readout, **measured**).
 - If the certificate is the goal, train for the radius, and compare with the
   linear model first: on MNIST at radius 1.58 and 1.0 it certified more than any
   budget tried (**measured**, one seed).
@@ -1050,6 +1719,12 @@ The ideas are established ones; what belongs to this page is a Lean chain from t
 - **Negative result.** The character model trained by one solve per block was predicted to reach a validation loss below 2.337 nats. The mean of three seeds was 2.615. **failed**.
 - **Negative result.** The largest measured change of a log-probability was predicted to be below 1 percent of its proved limit for every budget. It was 23 percent at budget 1. **failed**.
 - **Negative result.** A plain stack of fold convolutions was predicted to stay below 70 percent on a look-up task meant to need attention. It reached 99.2 percent, one seed. **failed**.
+- **New proof in Lean.** The slope limit of the assembled window-attention block (`a_window_attention_block_stretches_by_at_most_root_window_on_values_plus_window_times_size_on_queries_and_keys`). **proved**.
+- **New proof in Lean.** A readout step with no step size that never raises the cross-entropy, from Böhning's bound and Hoeffding's lemma (`a_readout_step_that_solves_the_quadratic_bound_never_raises_the_cross_entropy`); the method is known. **proved**.
+- **New proof in Lean.** The largest singular value of a circular convolution is the largest of its symbols (`a_circular_convolution_is_no_steeper_than_its_largest_symbol`); known from Sedghi, Gupta and Long. **proved**.
+- **Negative result.** Removing the cap on the solved matrix was predicted to leave the character model above 1.837 nats. It reached 2.386, one seed. **measured**.
 - **New measurement.** A window attention block built from pieces that each spend no slope measured 9.7 times its allowed scale, so its certificates are not valid. One seed. **measured**.
+- **New proof in Lean.** A check in whole numbers that a stored matrix does not stretch; the proof checked by Lean (`whole_number_weights_that_pass_the_check_do_not_stretch`) was written for this book. **proved**.
+- **New measurement.** Rules on held-out error fixed the depth (stop at 24 blocks) and the budget (4 at 8 blocks); a width rule did not stop up to 4096. One seed. **measured**.
 - **New proof in Lean.** The certified radius of a Lipschitz network and the descent of stagewise ridge regression; the proofs checked by Lean (`a_stack_with_a_slope_budget_keeps_its_answer_within_margin_over_slope`, `a_block_fitted_by_ridge_regression_never_raises_the_squared_error`) were written for this book. **proved**.
 - **Known.** Lipschitz networks, invertible residual networks, the certified radius of Lipschitz-margin training, spectral normalisation, and stagewise additive modelling with random features and ridge regression.

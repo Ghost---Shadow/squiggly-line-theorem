@@ -203,6 +203,8 @@
 }
 
 @inproceedings{jacot2018ntk,
+  x-claim-checked = {2026-12-23},
+  x-claim = {Training a wide network follows the neural tangent kernel, which in the infinite-width limit stays fixed.},
   x-metadata-checked = {2026-11-11},
   title     = {Neural Tangent Kernel: Convergence and Generalization in Neural Networks},
   author    = {Jacot, Arthur and Gabriel, Franck and Hongler, Cl{\'e}ment},
@@ -534,6 +536,8 @@
 }
 
 @misc{vaswani2017attention,
+  x-claim-checked = {2026-12-23},
+  x-claim = {The position signal of the transformer is sines and cosines whose wavelengths form a geometric progression.},
   x-metadata-checked = {2026-12-18},
   title  = {Attention Is All You Need},
   author = {Vaswani, Ashish and Shazeer, Noam and Parmar, Niki and Uszkoreit, Jakob and Jones, Llion and Gomez, Aidan N. and Kaiser, Lukasz and Polosukhin, Illia},
@@ -862,6 +866,8 @@
 }
 
 @misc{tancik2020fourier,
+  x-claim-checked = {2026-12-23},
+  x-claim = {Sine and cosine features of the input let a network learn high frequencies; the paper compares frequencies spaced by a fixed ratio with random Gaussian ones.},
   x-metadata-checked = {2026-12-18},
   title  = {Fourier Features Let Networks Learn High Frequency Functions in Low Dimensional Domains},
   author = {Tancik, Matthew and Srinivasan, Pratul P. and Mildenhall, Ben and Fridovich-Keil, Sara and Raghavan, Nithin and Singhal, Utkarsh and Ramamoorthi, Ravi and Barron, Jonathan T. and Ng, Ren},
@@ -870,6 +876,8 @@
 }
 
 @misc{mildenhall2020nerf,
+  x-claim-checked = {2026-12-23},
+  x-claim = {The input features are sines and cosines of the coordinates at frequencies 2^0 pi to 2^(L-1) pi.},
   x-metadata-checked = {2026-12-18},
   title  = {{NeRF:} Representing Scenes as Neural Radiance Fields for View Synthesis},
   author = {Mildenhall, Ben and Srinivasan, Pratul P. and Tancik, Matthew and Barron, Jonathan T. and Ramamoorthi, Ravi and Ng, Ren},
@@ -934,6 +942,8 @@
 }
 
 @misc{ho2020denoising,
+  x-claim-checked = {2026-12-23},
+  x-claim = {Diffusion models trained with a weighted bound connected to denoising score matching.},
   x-metadata-checked = {2026-12-18},
   title  = {Denoising Diffusion Probabilistic Models},
   author = {Ho, Jonathan and Jain, Ajay and Abbeel, Pieter},
@@ -1012,6 +1022,8 @@
 }
 
 @inproceedings{sitzmann2020implicit,
+  x-claim-checked = {2026-12-23},
+  x-claim = {A SIREN is a network whose layers apply sin(W x + b), with a linear layer at the end.},
   x-metadata-checked = {2026-12-22},
   title     = {Implicit Neural Representations with Periodic Activation Functions},
   author    = {Sitzmann, Vincent and Martel, Julien N. P. and Bergman, Alexander W. and Lindell, David B. and Wetzstein, Gordon},
@@ -1277,6 +1289,8 @@
 }
 
 @inproceedings{sohldickstein2015deep,
+  x-claim-checked = {2026-12-23},
+  x-claim = {Data is destroyed step by step by noise and a model learns the reverse steps.},
   x-metadata-checked = {2026-12-22},
   title     = {Deep Unsupervised Learning using Nonequilibrium Thermodynamics},
   author    = {Sohl-Dickstein, Jascha and Weiss, Eric and Maheswaranathan, Niru and Ganguli, Surya},
@@ -1287,6 +1301,8 @@
 }
 
 @inproceedings{song2019generative,
+  x-claim-checked = {2026-12-23},
+  x-claim = {One network learns the score at many noise levels; sampling goes from much noise to little.},
   x-metadata-checked = {2026-12-22},
   title     = {Generative Modeling by Estimating Gradients of the Data Distribution},
   author    = {Song, Yang and Ermon, Stefano},
@@ -1296,6 +1312,8 @@
 }
 
 @inproceedings{song2021score,
+  x-claim-checked = {2026-12-23},
+  x-claim = {A noising process and its reversal, which needs the score of the noisy data, learned by a network.},
   x-metadata-checked = {2026-12-22},
   title     = {Score-Based Generative Modeling through Stochastic Differential Equations},
   author    = {Song, Yang and Sohl-Dickstein, Jascha and Kingma, Diederik P. and Kumar, Abhishek and Ermon, Stefano and Poole, Ben},
@@ -1462,4 +1480,328 @@
   pages   = {309--314},
   year    = {2018},
   note    = {arXiv:1512.00809}
+}
+
+@misc{lee2019wide,
+  x-claim-checked = {2026-12-23},
+  x-claim = {In the limit of infinite width a network evolves as its first-order Taylor expansion around the initial weights.},
+  x-metadata-checked = {2026-12-23},
+  title  = {Wide Neural Networks of Any Depth Evolve as Linear Models Under Gradient Descent},
+  author = {Lee, Jaehoon and Xiao, Lechao and Schoenholz, Samuel S. and Bahri, Yasaman and Novak, Roman and Sohl-Dickstein, Jascha and Pennington, Jeffrey},
+  year   = {2019},
+  note   = {arXiv:1902.06720}
+}
+
+@book{mazur2016prime,
+  x-claim-checked = {2026-12-23},
+  x-claim = {The book calls the places of the spikes of the Fourier transform built from the prime powers the Riemann spectrum; if the Riemann hypothesis holds they are the imaginary parts of the nontrivial zeros of zeta (read in the LaTeX source of the book, github.com/williamstein/rh).},
+  x-metadata-checked = {2026-12-23},
+  title     = {Prime Numbers and the Riemann Hypothesis},
+  author    = {Mazur, Barry and Stein, William},
+  publisher = {Cambridge University Press},
+  year      = {2016}
+}
+
+@article{korpelevich1976extragradient,
+  x-metadata-checked = {2026-12-23},
+  title  = {The extragradient method for finding saddle points and other problems},
+  author = {Korpelevich, G. M.},
+  journal = {Ekonomika i Matematicheskie Metody},
+  volume = {12},
+  number = {4},
+  pages = {747--756},
+  year   = {1976}
+}
+
+@inproceedings{krogh1995ensembles,
+  x-metadata-checked = {2026-12-23},
+  title  = {Neural Network Ensembles, Cross Validation, and Active Learning},
+  author = {Krogh, Anders and Vedelsby, Jesper},
+  booktitle = {Advances in Neural Information Processing Systems 7},
+  pages = {231--238},
+  year   = {1995}
+}
+
+@article{cover1967nearest,
+  x-metadata-checked = {2026-12-23},
+  title  = {Nearest neighbor pattern classification},
+  author = {Cover, T. M. and Hart, P. E.},
+  journal = {IEEE Transactions on Information Theory},
+  volume = {13},
+  number = {1},
+  pages = {21--27},
+  doi = {10.1109/TIT.1967.1053964},
+  year   = {1967}
+}
+
+@inproceedings{arthur2007kmeans,
+  x-metadata-checked = {2026-12-23},
+  title  = {k-means++: The Advantages of Careful Seeding},
+  author = {Arthur, David and Vassilvitskii, Sergei},
+  booktitle = {Proceedings of the 18th Annual {ACM-SIAM} Symposium on Discrete Algorithms},
+  pages = {1027--1035},
+  year   = {2007}
+}
+
+@misc{oord2018representation,
+  x-metadata-checked = {2026-12-23},
+  title  = {Representation Learning with Contrastive Predictive Coding},
+  author = {van den Oord, Aaron and Li, Yazhe and Vinyals, Oriol},
+  note = {arXiv:1807.03748},
+  year   = {2018}
+}
+
+@misc{wang2020alignment,
+  x-metadata-checked = {2026-12-23},
+  title  = {Understanding Contrastive Representation Learning through Alignment and Uniformity on the Hypersphere},
+  author = {Wang, Tongzhou and Isola, Phillip},
+  note = {arXiv:2005.10242},
+  year   = {2020}
+}
+
+@misc{miyato2018spectral,
+  x-metadata-checked = {2026-12-23},
+  title  = {Spectral Normalization for Generative Adversarial Networks},
+  author = {Miyato, Takeru and Kataoka, Toshiki and Koyama, Masanori and Yoshida, Yuichi},
+  note = {arXiv:1802.05957},
+  year   = {2018}
+}
+
+@inproceedings{boser1992margin,
+  x-metadata-checked = {2026-12-23},
+  title  = {A training algorithm for optimal margin classifiers},
+  author = {Boser, Bernhard E. and Guyon, Isabelle M. and Vapnik, Vladimir N.},
+  booktitle = {Proceedings of the Fifth Annual Workshop on Computational Learning Theory},
+  pages = {144--152},
+  doi = {10.1145/130385.130401},
+  year   = {1992}
+}
+
+@misc{alemi2017bottleneck,
+  x-metadata-checked = {2026-12-23},
+  title  = {Deep Variational Information Bottleneck},
+  author = {Alemi, Alexander A. and Fischer, Ian and Dillon, Joshua V. and Murphy, Kevin},
+  note = {arXiv:1612.00410},
+  year   = {2016}
+}
+
+@misc{goldfeld2019information,
+  x-metadata-checked = {2026-12-23},
+  title  = {Estimating Information Flow in Deep Neural Networks},
+  author = {Goldfeld, Ziv and van den Berg, Ewout and Greenewald, Kristjan and Melnyk, Igor and Nguyen, Nam and Kingsbury, Brian and Polyanskiy, Yury},
+  note = {arXiv:1810.05728},
+  year   = {2018}
+}
+
+@misc{jacobsen2018revnet,
+  x-metadata-checked = {2026-12-23},
+  title  = {{i-RevNet:} Deep Invertible Networks},
+  author = {Jacobsen, J{\"o}rn-Henrik and Smeulders, Arnold and Oyallon, Edouard},
+  note = {arXiv:1802.07088},
+  year   = {2018}
+}
+
+@inproceedings{saxe2018information,
+  x-metadata-checked = {2026-12-23},
+  title  = {On the Information Bottleneck Theory of Deep Learning},
+  author = {Saxe, Andrew M. and Bansal, Yamini and Dapello, Joel and Advani, Madhu and Kolchinsky, Artemy and Tracey, Brendan D. and Cox, David D.},
+  booktitle = {International Conference on Learning Representations ({ICLR} 2018)},
+  year   = {2018}
+}
+
+@misc{shwartzziv2017blackbox,
+  x-metadata-checked = {2026-12-23},
+  title  = {Opening the Black Box of Deep Neural Networks via Information},
+  author = {Shwartz-Ziv, Ravid and Tishby, Naftali},
+  note = {arXiv:1703.00810},
+  year   = {2017}
+}
+
+@article{blumer1987occam,
+  x-metadata-checked = {2026-12-23},
+  title  = {Occam's Razor},
+  author = {Blumer, Anselm and Ehrenfeucht, Andrzej and Haussler, David and Warmuth, Manfred K.},
+  journal = {Information Processing Letters},
+  volume = {24},
+  number = {6},
+  pages = {377--380},
+  doi = {10.1016/0020-0190(87)90114-1},
+  year   = {1987}
+}
+
+@inproceedings{hinton1993keeping,
+  x-metadata-checked = {2026-12-23},
+  title  = {Keeping the neural networks simple by minimizing the description length of the weights},
+  author = {Hinton, Geoffrey E. and van Camp, Drew},
+  booktitle = {Proceedings of the Sixth Annual Conference on Computational Learning Theory},
+  pages = {5--13},
+  doi = {10.1145/168304.168306},
+  year   = {1993}
+}
+
+@article{dawid1984prequential,
+  x-metadata-checked = {2026-12-23},
+  title  = {Present Position and Potential Developments: Some Personal Views: Statistical Theory: The Prequential Approach},
+  author = {Dawid, A. P.},
+  journal = {Journal of the Royal Statistical Society. Series A (General)},
+  volume = {147},
+  number = {2},
+  pages = {278},
+  doi = {10.2307/2981683},
+  year   = {1984}
+}
+
+@article{huffman1952codes,
+  x-metadata-checked = {2026-12-23},
+  title  = {A Method for the Construction of Minimum-Redundancy Codes},
+  author = {Huffman, David A.},
+  journal = {Proceedings of the {IRE}},
+  volume = {40},
+  number = {9},
+  pages = {1098--1101},
+  doi = {10.1109/JRPROC.1952.273898},
+  year   = {1952}
+}
+
+@mastersthesis{kraft1949device,
+  x-metadata-checked = {2026-12-23},
+  title  = {A device for quantizing, grouping, and coding amplitude-modulated pulses},
+  author = {Kraft, Leon Gordon},
+  school = {Massachusetts Institute of Technology},
+  year   = {1949}
+}
+
+@article{rissanen1978shortest,
+  x-metadata-checked = {2026-12-23},
+  title  = {Modeling by shortest data description},
+  author = {Rissanen, Jorma},
+  journal = {Automatica},
+  volume = {14},
+  number = {5},
+  pages = {465--471},
+  doi = {10.1016/0005-1098(78)90005-5},
+  year   = {1978}
+}
+
+@article{shannon1948communication,
+  x-metadata-checked = {2026-12-23},
+  title  = {A Mathematical Theory of Communication},
+  author = {Shannon, Claude E.},
+  journal = {Bell System Technical Journal},
+  volume = {27},
+  pages = {379--423, 623--656},
+  doi = {10.1002/j.1538-7305.1948.tb01338.x},
+  year   = {1948}
+}
+
+@article{cover1965geometrical,
+  x-metadata-checked = {2026-12-23},
+  title  = {Geometrical and Statistical Properties of Systems of Linear Inequalities with Applications in Pattern Recognition},
+  author = {Cover, Thomas M.},
+  journal = {IEEE Transactions on Electronic Computers},
+  volume = {EC-14},
+  number = {3},
+  pages = {326--334},
+  doi = {10.1109/PGEC.1965.264137},
+  year   = {1965}
+}
+
+@article{gardner1988space,
+  x-metadata-checked = {2026-12-23},
+  title  = {The space of interactions in neural network models},
+  author = {Gardner, Elizabeth},
+  journal = {Journal of Physics A: Mathematical and General},
+  volume = {21},
+  number = {1},
+  pages = {257--270},
+  doi = {10.1088/0305-4470/21/1/030},
+  year   = {1988}
+}
+
+@misc{kingma2014variational,
+  x-metadata-checked = {2026-12-23},
+  title  = {Auto-Encoding Variational Bayes},
+  author = {Kingma, Diederik P. and Welling, Max},
+  note = {arXiv:1312.6114},
+  year   = {2013}
+}
+
+@inproceedings{rahimi2007random,
+  x-metadata-checked = {2026-12-23},
+  title  = {Random Features for Large-Scale Kernel Machines},
+  author = {Rahimi, Ali and Recht, Benjamin},
+  booktitle = {Advances in Neural Information Processing Systems 20},
+  pages = {1177--1184},
+  year   = {2007}
+}
+
+@article{hart1996sphere,
+  x-metadata-checked = {2026-12-23},
+  title  = {Sphere tracing: a geometric method for the antialiased ray tracing of implicit surfaces},
+  author = {Hart, John C.},
+  journal = {The Visual Computer},
+  volume = {12},
+  number = {10},
+  pages = {527--545},
+  doi = {10.1007/s003710050084},
+  year   = {1996}
+}
+
+@article{rosenblatt1958perceptron,
+  x-metadata-checked = {2026-12-23},
+  title  = {The perceptron: A probabilistic model for information storage and organization in the brain},
+  author = {Rosenblatt, F.},
+  journal = {Psychological Review},
+  volume = {65},
+  number = {6},
+  pages = {386--408},
+  doi = {10.1037/h0042519},
+  year   = {1958}
+}
+
+@inproceedings{novikoff1962convergence,
+  x-metadata-checked = {2026-12-23},
+  title  = {On Convergence Proofs on Perceptrons},
+  author = {Novikoff, A. B. J.},
+  booktitle = {Proceedings of the Symposium on the Mathematical Theory of Automata},
+  volume = {12},
+  pages = {615--622},
+  year   = {1962}
+}
+
+@book{minsky1969perceptrons,
+  x-metadata-checked = {2026-12-23},
+  title  = {Perceptrons: An Introduction to Computational Geometry},
+  author = {Minsky, Marvin and Papert, Seymour},
+  publisher = {MIT Press},
+  year   = {1969}
+}
+
+@article{wolpert1996distinctions,
+  x-metadata-checked = {2026-12-23},
+  title  = {The Lack of A Priori Distinctions Between Learning Algorithms},
+  author = {Wolpert, David H.},
+  journal = {Neural Computation},
+  volume = {8},
+  number = {7},
+  pages = {1341--1390},
+  doi = {10.1162/neco.1996.8.7.1341},
+  year   = {1996}
+}
+
+@misc{arjovsky2017wasserstein,
+  x-metadata-checked = {2026-12-23},
+  title  = {Wasserstein {GAN}},
+  author = {Arjovsky, Martin and Chintala, Soumith and Bottou, L{\'e}on},
+  year   = {2017},
+  note   = {arXiv:1701.07875}
+}
+
+@book{vapnik1995nature,
+  x-metadata-checked = {2026-12-23},
+  title  = {The Nature of Statistical Learning Theory},
+  author = {Vapnik, Vladimir N.},
+  year   = {1995},
+  publisher = {Springer},
+  doi    = {10.1007/978-1-4757-2440-0}
 }

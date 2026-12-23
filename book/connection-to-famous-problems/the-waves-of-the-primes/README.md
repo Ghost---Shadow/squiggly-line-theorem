@@ -360,6 +360,30 @@ formula. The theorem for a single wave says more: its reach is
 not proved for the prime wave. In particular, nothing here proves that a
 larger prime brings the wave closer to data.
 
+## The reach does not shrink as the primes grow
+
+The chapter has a reach for every pair of primes, from compactness, with no number. A natural hope is
+that larger primes, with their faster waves, have smaller reaches. They do not. Write `gap` for
+`log second_prime - log first_prime`. The sum of the two cosines is a fast wave under the slow envelope
+`2 cos(height × gap / 2)`. Around `height = π / gap` the envelope is near zero, so the sum stays below 1
+and never takes the label `3 / 2` for a stretch about `1 / gap` long. There are pairs of primes as large
+as asked with `gap` as small as asked, because the sum of one over the primes diverges. **Proved**, for
+both amplitudes 1, in [`ClosePrimes.lean`](ClosePrimes.lean):
+
+```lean
+theorem some_large_prime_pair_has_no_three_halves_within_any_given_reach
+    (at_least : ℕ)
+    (reach : ℝ) :
+    ∃ first_prime second_prime : ℕ, first_prime.Prime ∧ second_prime.Prime ∧
+      at_least < first_prime ∧ first_prime < second_prime ∧
+      ∃ input : ℝ, ∀ position, |position - input| ≤ reach →
+        MAKE_TWO_PRIME_WAVE first_prime second_prime 1 1 position ≠ 3 / 2 := by
+```
+
+So for this label the nearest distance does not go to zero as the primes grow, and no small warp fits
+the wave to the constant target `3 / 2`. It says nothing about every pair of primes: a pair far apart
+in ratio is not covered either way.
+
 ## The four claims on this page
 
 The four claims of [the theorem for sines](../../the-squiggly-line-theorem/the-sine/README.md) are the distance is squeezed, the average nearest distance vanishes,
@@ -374,12 +398,12 @@ does it show double descent, and what does each habit of training do to it. The 
 | Claim | Status | Why |
 |---|---|---|
 | Squeezed | proved | Both bounds, for one fixed reach. For labels in the narrower band the wave passes within the reach of every data point, and the vertical error is at most `√(1 + slope_limit²)` times the nearest distance (`two_prime_wave_is_near_the_data_and_pays_the_slope_tax`, with the slope limit of `two_prime_wave_slope_is_at_most_amplitudes_times_frequencies`). The reach has no formula, and it is not proved to fall as the primes grow. The control: for the frequencies 1 and 2, which have a common period, the sum misses part of its band (`commensurate_wave_misses_part_of_its_band`). |
-| Vanishes | open | The page says that "nothing here proves that a larger prime brings the wave closer to data". For one wave the reach is `π / frequency`. For the prime wave the proof gets the reach from compactness and gives no number. |
+| Vanishes | proved false | for both amplitudes 1 and the label `3 / 2`: however large the primes are asked to be and whatever reach is named, some pair of them has an input with no `3 / 2` within that reach (`some_large_prime_pair_has_no_three_halves_within_any_given_reach`, [`ClosePrimes.lean`](ClosePrimes.lean)). Close primes make a slow envelope, and the stretch without the label is as long as one over the difference of the logarithms (`two_close_prime_waves_stay_away_from_three_halves_for_a_long_stretch`). |
 | Flat | open | No statement about the loss is made for the prime wave. |
-| Warp | proved | `two_prime_wave_fits_any_target_after_a_bounded_warp`: the sum fits any target in the narrower band after a warp that moves each input by at most the reach. The warp is bounded, with no number for the bound, so it is not shown to be small or to shrink as the primes grow. |
+| Warp | proved, proved false | **Proved**: the sum fits any target in the narrower band after a warp that moves each input by at most the reach (`two_prime_wave_fits_any_target_after_a_bounded_warp`). **Proved false** that the warp is small for large primes: the constant target `3 / 2` needs a move larger than any named number for some pairs as large as asked (`some_large_prime_pair_has_no_three_halves_within_any_given_reach`, [`ClosePrimes.lean`](ClosePrimes.lean)). |
 | Learns faster | n/a | Nothing is trained: the frequencies come from the primes and the amplitudes are given. The question is asked of [waves fitted to the primes](../../connection-to-famous-problems/waves-fitted-to-the-primes/README.md#the-four-claims-on-this-page), where it is open. |
 | Double descent | n/a | Nothing is fitted to data, so there is no test error. The question is asked of [waves fitted to the primes](../../connection-to-famous-problems/waves-fitted-to-the-primes/README.md#the-four-claims-on-this-page), where it is open. |
-| Robustness | argued | The slope is at most the sum of the size of each amplitude times its `log prime` (`two_prime_wave_slope_is_at_most_amplitudes_times_frequencies`). "A larger prime has a larger frequency, so its wave may be steeper." That a steeper wave is less robust to a small change of the input is the argument of [the dimpled manifold](../../connection-to-generalisation-and-robustness/dimpled-manifold/README.md), not a theorem of this page. |
+| Robustness | proved | the slope is at most the sum of the size of each amplitude times its `log prime` (`two_prime_wave_slope_is_at_most_amplitudes_times_frequencies`), so a change of the input moves the output by at most that times the change. A larger prime has a larger limit. |
 | Spectral bias | n/a | Nothing is trained, so no wave is learned before another. The question is asked of [waves fitted to the primes](../../connection-to-famous-problems/waves-fitted-to-the-primes/README.md#the-four-claims-on-this-page), where it is open. |
 | Benign overfitting | n/a | Nothing is fitted to noisy labels. The question is asked of [waves fitted to the primes](../../connection-to-famous-problems/waves-fitted-to-the-primes/README.md#the-four-claims-on-this-page), where it is open. |
 | Depth separation | n/a | The model is a sum of two waves and has no layers. The question is asked of [a stack of sine layers](../../connection-to-surfaces-and-waves/a-stack-of-sine-layers/README.md#the-four-claims-on-this-page), where it is open. |
@@ -561,6 +585,10 @@ The number theory on this page is known; what it adds is a tie to the book's cov
   exists, and that the two-wave sum takes every value of a narrower band within a bounded distance; the
   proofs checked by Lean (`two_prime_clocks_reach_every_pair_of_phases`,
   `two_prime_wave_covers_a_narrower_band`) were written for this book. **proved**.
+- **New proof in Lean.** For both amplitudes 1, some pairs of primes as large as asked have a stretch
+  longer than any named reach without the label `3 / 2`; the proof checked by Lean
+  (`some_large_prime_pair_has_no_three_halves_within_any_given_reach`) was written for this book.
+  **proved**.
 - **Known.** Kronecker's theorem (1884), Voronin's universality theorem (1975) and Bagchi's
   restatement of the Riemann hypothesis (1981), the last two cited and not proved here.
 

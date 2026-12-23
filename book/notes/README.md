@@ -127,7 +127,7 @@ lists them in that order.
 - [Compression: folds, code length and travel](../connection-to-the-shape-of-a-network/code-length/README.md)
 - [Mode connectivity: when two fits are joined by a straight line](../connection-to-the-shape-of-a-network/mode-connectivity/README.md)
 - [Neural collapse: why the classes end up on a simplex](../connection-to-the-shape-of-a-network/neural-collapse/README.md)
-- [Real architectures: six questions the proofs answer](../connection-to-the-shape-of-a-network/real-architectures/README.md)
+- [Real architectures: questions the proofs answer](../connection-to-the-shape-of-a-network/real-architectures/README.md)
 - [A network with a slope budget](../connection-to-the-shape-of-a-network/a-network-with-a-slope-budget/README.md)
 - [Scaling laws: which exponents are known before a run](../connection-to-the-shape-of-a-network/scaling-laws/README.md)
 - [Squiggles per parameter: steps, ramps, leaky ramps, folds and waves](../connection-to-the-shape-of-a-network/squiggles-per-parameter/README.md)

@@ -1,6 +1,6 @@
 # Averages: ensembles, weight averaging and the ideal denoiser
 
-**Proofs:** [`Averaging.lean`](../../connection-to-transformers/test-time-compute/Averaging.lean), [`ModeConnectivity.lean`](ModeConnectivity.lean), [`MovingAverage.lean`](MovingAverage.lean), [`TestTimeCompute.lean`](../../connection-to-transformers/test-time-compute/TestTimeCompute.lean), [`HeatBackwards.lean`](../../connection-to-heat-and-smoothing/a-denoiser-that-runs-heat-backwards/HeatBackwards.lean), [`CrossEntropy.lean`](../../fundamentals-the-perceptron-xor-and-no-free-lunch/perceptron/CrossEntropy.lean).
+**Proofs:** [`Averaging.lean`](../../connection-to-transformers/test-time-compute/Averaging.lean), [`ModeConnectivity.lean`](ModeConnectivity.lean), [`MovingAverage.lean`](MovingAverage.lean), [`TestTimeCompute.lean`](../../connection-to-transformers/test-time-compute/TestTimeCompute.lean), [`HeatBackwards.lean`](../../connection-to-heat-and-smoothing/a-denoiser-that-runs-heat-backwards/HeatBackwards.lean), [`CrossEntropy.lean`](../../fundamentals-the-perceptron-xor-and-no-free-lunch/perceptron/CrossEntropy.lean), [`JensenAndDenoiserLimits.lean`](JensenAndDenoiserLimits.lean).
 **Experiments:** [`averaging.ipynb`](averaging.ipynb), with its [predictions](PREDICTIONS-averaging.md) and [those for the later theorems](PREDICTIONS-averaging-proved-theorems.md).
 **In the repository:** the fuller chapter is [Ensembles and the ideal denoiser](../ensembles-and-the-denoiser/README.md).
 
@@ -121,7 +121,7 @@ denoiser at three times the noise level lost 0.66 on average.*
 
 **In plain words.** Average the answers of several models. The squared error of the average is the
 average squared error of the members, minus how far the members are spread round their average.
-(This split is **recollected** as Krogh and Vedelsby 1995.)
+(This split is **recollected** as Krogh and Vedelsby 1995 [@krogh1995ensembles].)
 
 **Rests on 1 theorem of the repository:** `weighted_squared_distance_to_a_centre_expanded`.
 
@@ -157,8 +157,8 @@ identity (largest gap `1.7e-16`); with shares adding to 1.5 the two sides differ
 ### Theorem 3: the ensemble is never worse than its average member
 
 **In plain words.** The spread is a sum of squares, so it is never negative. With shares that are
-not negative, the blend is at least as good as the members are on average. It is strictly better
-where they disagree (**argued** from Theorem 2: the spread is then greater than zero).
+not negative, the blend is at least as good as the members are on average. With every share
+positive it is strictly better as soon as two members differ (**proved**, below).
 
 **Rests on 2 theorems of the repository:** `error_of_the_average_equals_average_error_minus_spread`, `weighted_squared_distance_to_a_centre_expanded`.
 
@@ -186,6 +186,26 @@ It says "average member", not "best member". One good member can beat the ensemb
 shares 2 and −1, which the theorem excludes, rise above it by up to 0.67.*
 
 > **Key takeaway.** An equal-share ensemble cannot lose to its average member.
+
+**Strictly better.** If every share is positive and two members predict differently, the blend's
+error is below the average error.
+
+```lean
+theorem ensemble_of_differing_members_is_strictly_better_than_the_average_member
+    (shares predictions : Members → ℝ)
+    (shares_pos : ∀ i, 0 < shares i)
+    (shares_sum_to_one : ∑ i, shares i = 1)
+    (two_members_differ : ∃ i j, predictions i ≠ predictions j)
+    (label : ℝ) :
+    let blend_error := (BLEND Finset.univ shares predictions - label) ^ 2
+    let average_error := ∑ i, shares i * (predictions i - label) ^ 2
+    blend_error < average_error := by
+```
+
+*Read aloud:* positive shares and two differing predictions give a strict inequality.
+
+**Why it is true.** One of the two differing members is away from the blend, so the spread of
+Theorem 2 is above zero.
 
 ### Theorem 4: an average is no steeper than its steepest member
 
@@ -286,9 +306,38 @@ theorem log_loss_is_convex
 
 **Why it is true.** Its second derivative is the variance of a yes or no answer, never negative
 (**argued** here; the Lean proof is in `CrossEntropy.lean`). The step from convexity to "average of
-the losses" is Jensen's inequality (**argued**, not written out in Lean). This is about averaging
-*scores*. That averaging *probabilities* also cannot lose, because `−log` is convex, is **argued**;
-this theorem does not cover it.
+the losses" is Jensen's inequality:
+
+```lean
+theorem log_loss_of_the_average_score_is_at_most_the_average_loss
+    (shares scores : Members → ℝ)
+    (shares_nonneg : ∀ i, 0 ≤ shares i)
+    (shares_sum_to_one : ∑ i, shares i = 1)
+    (label : ℝ) :
+    let average_score := ∑ i, shares i * scores i
+    let loss_of_average := GET_LOG_LOSS label average_score
+    let average_of_losses := ∑ i, shares i * GET_LOG_LOSS label (scores i)
+    loss_of_average ≤ average_of_losses := by
+```
+
+*Read aloud:* with non-negative shares adding to one, the loss of the average score is at most the
+average of the losses.
+
+Averaging *probabilities* cannot lose either, because `−log` is convex:
+
+```lean
+theorem log_loss_of_the_average_probability_is_at_most_the_average_loss
+    (shares probabilities : Members → ℝ)
+    (shares_nonneg : ∀ i, 0 ≤ shares i)
+    (shares_sum_to_one : ∑ i, shares i = 1)
+    (probabilities_pos : ∀ i, 0 < probabilities i) :
+    let average_probability := ∑ i, shares i * probabilities i
+    let loss_of_average := -log average_probability
+    let average_of_losses := ∑ i, shares i * -log (probabilities i)
+    loss_of_average ≤ average_of_losses := by
+```
+
+*Read aloud:* `−log` of the average probability is at most the average of the `−log`s.
 
 ![Loss of the average score of 20 members against their average loss, 2,000 points: all below the diagonal.](log-loss-of-the-average-score.png)
 
@@ -616,8 +665,46 @@ their distance from both at every noise level.*
 
 ### The other end: high noise
 
-With a lot of noise every example gets about the same share, and the output is the plain average of
-the training set (**argued**). **Measured** with 8 examples in the plane: the distance to the plain
+With a lot of noise every example gets about the same share, and the output tends to the plain
+average of the training set (**proved**):
+
+```lean
+theorem ideal_denoiser_at_high_noise_tends_to_the_plain_average
+    (examples : Examples → Space)
+    (noisy_input : Space) :
+    let plain_average := ∑ i, (Fintype.card Examples : ℝ)⁻¹ • examples i
+    Tendsto (fun noise_level => DENOISE_IDEALLY noise_level examples noisy_input)
+      atTop (𝓝 plain_average) := by
+```
+
+*Read aloud:* as the noise level grows without limit, the output tends to the mean of the examples.
+
+At the other end, with several examples equally nearest, the output tends to *their* average; with
+one nearest example that is a copy of it (**proved**):
+
+```lean
+theorem ideal_denoiser_at_low_noise_tends_to_the_average_of_the_nearest
+    (examples : Examples → Space)
+    (noisy_input : Space)
+    (nearest_ones : Finset Examples)
+    (least_square : ℝ)
+    (nearest_ones_nonempty : nearest_ones.Nonempty)
+    (nearest_are_at_the_least :
+      ∀ i ∈ nearest_ones, ‖noisy_input - examples i‖ ^ 2 = least_square)
+    (others_are_further :
+      ∀ i ∉ nearest_ones, least_square < ‖noisy_input - examples i‖ ^ 2) :
+    let nearest_average := ∑ i ∈ nearest_ones, (nearest_ones.card : ℝ)⁻¹ • examples i
+    Tendsto (fun noise_level => DENOISE_IDEALLY noise_level examples noisy_input)
+      (𝓝[>] 0) (𝓝 nearest_average) := by
+```
+
+*Read aloud:* if the examples of one set are all at the least squared distance and every other is
+further, then as the noise goes to zero the output tends to the mean of that set.
+
+**Why it is true.** Divide every weight by the weight of a nearest example. Much noise sends every
+weight to one; little noise keeps the nearest at one and sends the rest to zero.
+
+**Measured** with 8 examples in the plane: the distance to the plain
 average fell 100.0 times when the noise went from 10 to 100 widths of the data, as `1 / noise²`
 would.
 
@@ -657,12 +744,85 @@ model (Gu et al. 2025 [@gu2025memorization]), and the limited view and weight sh
 convolutions let them stitch new images from local pieces (Kamb and Ganguli 2025
 [@kamb2025analytic]).
 
+### Where the sampler can end
+
+Write one step of the sampler as `x' = D + (s'/s) × (x − D)`, where `D` is the denoiser's output
+at noise level `s` and `s'` is the next level. "With the ideal denoiser the sampler ends at a
+training example" is **false** for every start: between two examples, a start exactly half way
+never moves (**proved**).
+
+```lean
+theorem sampler_started_half_way_between_two_examples_stays_there
+    (half_gap : ℝ)
+    (noise_levels points : ℕ → ℝ)
+    (run : IS_A_SAMPLER_RUN
+      (fun noise_level input =>
+        DENOISE_IDEALLY noise_level (TWO_EXAMPLES half_gap) input)
+      noise_levels points)
+    (starts_half_way : points 0 = 0) :
+    ∀ k, points k = 0 := by
+```
+
+*Read aloud:* a run that starts half way between two examples is half way at every step.
+
+What is true: if a run converges and its limit has one nearest example, the limit **is** that
+example, for any number of examples in any dimension (**proved**). So a run cannot settle
+anywhere between examples except at a tie.
+
+```lean
+theorem sampler_limit_with_one_nearest_example_is_that_example
+    {Examples Space : Type*} [Fintype Examples] [Nonempty Examples]
+    [NormedAddCommGroup Space] [InnerProductSpace ℝ Space]
+    (examples : Examples → Space)
+    (noise_levels : ℕ → ℝ)
+    (points : ℕ → Space)
+    (limit : Space)
+    (nearest : Examples)
+    (levels_pos : ∀ k, 0 < noise_levels k)
+    (levels_fall : ∀ k, noise_levels (k + 1) ≤ noise_levels k)
+    (levels_vanish : Tendsto noise_levels atTop (𝓝 0))
+    (run : IS_A_SAMPLER_RUN
+      (fun noise_level input => DENOISE_IDEALLY noise_level examples input)
+      noise_levels points)
+    (points_converge : Tendsto points atTop (𝓝 limit))
+    (one_nearest :
+      ∀ j, j ≠ nearest → ‖limit - examples nearest‖ < ‖limit - examples j‖) :
+    limit = examples nearest := by
+```
+
+*Read aloud:* for positive noise levels falling to zero, a convergent run whose limit is strictly
+nearest to one example converges to that example.
+
+That a run converges at all is proved for two examples on a line, from every start but the middle
+(here the right-hand side; the left is the mirror image):
+
+```lean
+theorem sampler_with_two_examples_on_a_line_ends_at_the_one_on_its_side
+    (half_gap : ℝ)
+    (noise_levels points : ℕ → ℝ)
+    (half_gap_pos : 0 < half_gap)
+    (levels_pos : ∀ k, 0 < noise_levels k)
+    (levels_fall : ∀ k, noise_levels (k + 1) ≤ noise_levels k)
+    (levels_vanish : Tendsto noise_levels atTop (𝓝 0))
+    (run : IS_A_SAMPLER_RUN
+      (fun noise_level input =>
+        DENOISE_IDEALLY noise_level (TWO_EXAMPLES half_gap) input)
+      noise_levels points)
+    (starts_on_the_right : 0 < points 0) :
+    Tendsto points atTop (𝓝 half_gap) := by
+```
+
+*Read aloud:* with examples at `−a` and `a`, every run started above zero ends at `a`.
+
+**Why it is true.** The offsets from a target shrink by `s'/s` at each step, and these factors
+multiply to zero, so the point goes where the denoiser's outputs go. With more than two examples,
+convergence from a typical start is **open** here; the figure under "Do real models copy?" is its measurement.
+
 ## 7. What to do with it
 
 - **Use an ensemble if you can pay for it** (Lakshminarayanan et al. also use it for
   uncertainty, **recollected** [@lakshminarayanan2017ensembles]). Under squared error it cannot be
-  worse than the average member (**proved**). Average logits under log loss (**proved** convex;
-  Jensen **argued**).
+  worse than the average member (**proved**). Average logits under log loss (**proved**).
 - **Measure the spread on validation data before buying more members.** The gain equals the spread
   (**proved**). Members that differ only in their starting weights cut the test error by 4% here
   (0.0760 to 0.0733); linear models fitted to different resamples cut it by 34% (0.073 to 0.048)
@@ -699,18 +859,15 @@ And it is very steep between examples at low noise, which a model with a slope l
 ## 9. What is not shown
 
 - **The shares.** That the Bayes weights are the softmax is recollected (a simulation agrees).
-- **High noise** gives the plain average: argued and measured. Low noise is proved, but only when
-  one example is strictly nearest.
-- **Sampling.** That the sampler with the ideal denoiser returns training points is measured, not
-  proved.
+- **Sampling.** That a run of the sampler converges from a typical start with more than two
+  examples is measured, not proved. The obstacle: the outputs depend on where the run is, and no
+  bound here keeps a run away from the ties between examples.
 - **Why real diffusion models make new images.** Open.
 - **Weight averaging for networks.** Only the linear case and the two-weight model `a × b` are proved. The
   trained-network results are one small task.
 - **The moving average.** The sum and the total of its shares are proved for one weight and a start
   at zero (Theorem 7). A start at the initial weights, the window of `1 / (1 − decay)` steps and the
   joining with Theorem 6 are not in Lean.
-- **A strictly better ensemble.** That disagreeing members give a strictly smaller error is argued.
-- **Probability averaging** and Jensen's step for log loss are not in Lean.
 - **Ensembles give back slope.** Argued; the measured prediction failed.
 
 ## 10. Run it yourself
@@ -776,6 +933,11 @@ The results are known; the page adds three failed predictions, a measurement and
   between two fits of `a × b`; the proofs checked by Lean
   (`averaging_correlated_samples_stalls_at_the_shared_part`, `two_layer_hill_exactly`) were
   written for this book. **proved**.
+- **New proof in Lean.** Jensen's step for an averaged log loss, the two noise limits of the ideal
+  denoiser, and that a convergent run of the sampler with the ideal denoiser can end only at a
+  training example or a tie; the proofs checked by Lean
+  (`sampler_limit_with_one_nearest_example_is_that_example`,
+  `ideal_denoiser_at_high_noise_tends_to_the_plain_average`) were written for this book. **proved**.
 - **Known.** The ambiguity decomposition (Krogh and Vedelsby 1995), weight averaging (Izmailov et
   al. 2018), model soups (Wortsman et al. 2022) and the bias correction of a moving average.
 - **Known.** The posterior-mean denoiser and its copying of training examples at low noise, and
@@ -793,3 +955,4 @@ The results are known; the page adds three failed predictions, a measurement and
 - [@lakshminarayanan2017ensembles]
 - [@neyshabur2020transferred]
 - [@wortsman2022soups]
+- [@krogh1995ensembles]

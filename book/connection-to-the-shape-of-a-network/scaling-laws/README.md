@@ -1,7 +1,7 @@
 # Scaling laws: which exponents are known before a run
 
-**Proofs:** [`ScalingLaws.lean`](ScalingLaws.lean); the other laws are quoted from [`ComputeBudget.lean`](../../fundamentals-batches-small-steps-and-budgets/batches-steps-and-budgets/ComputeBudget.lean), [`TentCloser.lean`](../../connection-to-the-wind-tunnel/folds/TentCloser.lean), [`StagewiseTraining.lean`](../a-network-with-a-slope-budget/StagewiseTraining.lean), [`LinearDenoiser.lean`](../../connection-to-heat-and-smoothing/a-denoiser-that-runs-heat-backwards/LinearDenoiser.lean) and [`SlopeBudget.lean`](../a-network-with-a-slope-budget/SlopeBudget.lean).
-**Experiments:** [`scaling_laws.ipynb`](scaling_laws.ipynb), with its [predictions](PREDICTIONS.md) and the [follow-up for section 5](PREDICTIONS-2.md).
+**Proofs:** [`ScalingLaws.lean`](ScalingLaws.lean), [`ScalingLimits.lean`](ScalingLimits.lean) and [`WidthLaw.lean`](WidthLaw.lean); the other laws are quoted from [`ComputeBudget.lean`](../../fundamentals-batches-small-steps-and-budgets/batches-steps-and-budgets/ComputeBudget.lean), [`TentCloser.lean`](../../connection-to-the-wind-tunnel/folds/TentCloser.lean), [`StagewiseTraining.lean`](../a-network-with-a-slope-budget/StagewiseTraining.lean), [`LinearDenoiser.lean`](../../connection-to-heat-and-smoothing/a-denoiser-that-runs-heat-backwards/LinearDenoiser.lean) and [`SlopeBudget.lean`](../a-network-with-a-slope-budget/SlopeBudget.lean).
+**Experiments:** [`scaling_laws.ipynb`](scaling_laws.ipynb), with its [predictions](PREDICTIONS.md) and the [follow-up for section 5](PREDICTIONS-2.md), and [`scaling_limits.ipynb`](scaling_limits.ipynb) with its [predictions](PREDICTIONS-3.md).
 **In the repository:** the notebook, its [results](scaling_laws_results.json) and the figures, in the folder of this page.
 
 > **Why it matters.** People who train models fit scaling laws after many
@@ -21,11 +21,14 @@ A **scaling law** says how the error falls as something grows:
 | what grows | form of the law | exponent | what fixes it | status | known before a run? |
 |---|---|---|---|---|---|
 | data, on a grid, worst target of a given slope | `(model_slope + target_slope) / 2 × count ^ (-1 / dimension)` | `1 / dimension` | the dimension of the inputs | **proved** (upper limit) | **yes**, given both slopes and the dimension |
+| data, no method, worst target of a given slope | at least `slope / 2 × grid_size ^ -1` with fewer than `grid_size ^ dimension` inputs | `1 / dimension` | the dimension | **proved** (lower limit) | **yes** |
+| data, random inputs, the worst point | chance of a miss beyond `1 / grid_size` is at most `cells × (1 - 1 / cells) ^ count` | `1 / dimension`, up to a logarithm | the dimension | **proved** (upper limit) | **yes** |
 | data, random inputs (largest distance to an input) | a power law | near `1 / dimension` | the dimension | **measured**; the predicted band **failed** in 3 and 4 dimensions (0.356, 0.265) | no, not proved |
 | data, smooth target | falls faster | near `2 / dimension` | the smoothness of the target | **measured** | no, unless you know the smoothness |
 | data, real digits | power law | 0.32 to 0.33 | not known | **measured** | no |
 | width, one input, weights set by hand | `2 × slope_limit / units` | 1 | one input coordinate | **proved** | **yes** |
-| width, random features, trained | power law | 0.39 | not known | **measured** | no |
+| width, random features, solved readout, target an average of them | squared training error at most `bound ^ 2 / width` | at least 1/2 for the error | averaging | **proved** (upper limit) | **yes**, given the bound |
+| width, random folds, test digits wrong | power law | 0.39 | not known | **measured** | no |
 | depth, the tent network | `1 / 2 ^ layers` (nearest distance) | exponential in depth | each fold doubles | **proved** | **yes**, for that network |
 | steps of gradient descent, one parabola | gap × `factor ^ steps` | exponential in steps | step size × sharpness | **proved** | **yes**, given the sharpness |
 | blocks of training, shrinkage from 0 to 2 | the squared error never rises | no rate | what each block fits | **proved** | only that it does not rise |
@@ -33,8 +36,9 @@ A **scaling law** says how the error falls as something grows:
 
 **How to read this page.** Section 1 is the law for the data. It rests on
 sections 2 and 3, so read them if you want the reasons. Sections 4 and 5 are
-the other laws of the book. Sections 6 and 7 are measurements. Section 8 says
-what to do. If you train models, read the table and section 8.
+the other laws of the book. Sections 6 to 8 are random inputs, the width and
+real data. Section 9 says what to do. If you train models, read the table and
+section 9.
 
 **Prerequisites.** The slope of a function (its **Lipschitz constant**: how
 many times farther apart two outputs can be than their inputs), and
@@ -133,6 +137,59 @@ lines for the same reason.
 > **Key takeaway.** On a grid, the proved limit for the worst target falls at
 > the power `1 / dimension`; the slopes change only the constant. It is a limit,
 > not a forecast of your learning curve.
+
+### 1.1 Slope limits on the cube are enough
+
+```lean
+theorem a_model_that_fits_a_grid_with_slopes_on_the_cube_is_within_the_two_slopes_over_twice_the_grid_size
+    {dimension : ℕ}
+    (grid_size : ℕ)
+    (grid_size_pos : 0 < grid_size)
+    {model target : (Fin dimension → ℝ) → ℝ}
+    {model_slope target_slope : ℝ≥0}
+    (model_is_no_steeper_on_the_cube : LipschitzOnWith model_slope model (UNIT_CUBE dimension))
+    (target_is_no_steeper_on_the_cube : LipschitzOnWith target_slope target (UNIT_CUBE dimension))
+    (the_model_fits_the_grid :
+      ∀ indices : Fin dimension → Fin grid_size,
+        model (GET_GRID_POINT grid_size indices) = target (GET_GRID_POINT grid_size indices))
+    (new_input : Fin dimension → ℝ)
+    (new_input_is_in_the_cube : new_input ∈ UNIT_CUBE dimension) :
+    |model new_input - target new_input|
+      ≤ (model_slope + target_slope) / (2 * grid_size) := by
+```
+
+*Read aloud:* the same limit holds when the model and the target have their
+slope limits only on the unit cube.
+
+**Why it is true.** The proof compares a point of the cube with a grid point,
+which is also in the cube.
+
+### 1.2 No method does better on the worst target
+
+```lean
+theorem no_method_beats_the_slope_over_twice_the_grid_size_on_the_worst_target
+    {dimension count : ℕ} (grid_size : ℕ) (grid_size_pos : 0 < grid_size)
+    (fewer_inputs_than_cells : count < grid_size ^ dimension)
+    (inputs : Fin count → Fin dimension → ℝ)
+    (slope : ℝ≥0)
+    (method : (Fin count → ℝ) → (Fin dimension → ℝ) → ℝ) :
+    ∃ target : (Fin dimension → ℝ) → ℝ, LipschitzWith slope target ∧
+      ∃ new_input ∈ UNIT_CUBE dimension,
+        (slope : ℝ) / (2 * grid_size)
+          ≤ |method (fun sample => target (inputs sample)) new_input - target new_input| := by
+```
+
+*Read aloud:* take any training inputs, fewer than `grid_size ^ dimension`, and
+any rule that turns their labels into a model; some target of the given slope
+makes the model miss by at least `slope / (2 × grid_size)` somewhere in the cube.
+
+**Why it is true.** With more small cubes than inputs, the middle of one small
+cube is at least half a step from every input
+(`with_more_grid_points_than_inputs_one_grid_point_is_half_a_step_from_every_input`).
+A cone on that middle and its mirror image are zero at every input, so the rule
+sees the same labels and answers the same, and it is wrong by the height of the
+cone for one of the two. The exponent `1 / dimension` cannot be beaten by any
+method, for the worst target. It says nothing about a particular target.
 
 ## 2. A new input is no worse than its nearest fitted example allows
 
@@ -379,7 +436,39 @@ known before training
 
 ## 6. Random inputs, and a smooth target
 
-**Random inputs** (H1, **failed** in 3 and 4 dimensions). Real training inputs
+**Random inputs.** Draw the inputs independently and uniformly in the cube.
+A small cube stays empty with a chance that can be written down, and when none
+is empty every point is within one step of an input:
+
+```lean
+theorem random_inputs_leave_a_point_far_from_all_of_them_with_share_at_most_cells_times_missing
+    {dimension count : ℕ} (grid_size : ℕ) (grid_size_pos : 0 < grid_size) :
+    let draws := Measure.pi fun _ : Fin count => UNIFORM_ON_CUBE dimension
+    let cells := grid_size ^ dimension
+    let miss  := 1 - ENNReal.ofReal (1 / grid_size) ^ dimension
+    draws {inputs | ∃ point ∈ UNIT_CUBE dimension,
+        ∀ sample, 1 / (grid_size : ℝ) < dist point (inputs sample)}
+      ≤ cells * miss ^ count := by
+```
+
+*Read aloud:* the chance that some point of the cube is farther than
+`1 / grid_size` from all of `count` random inputs is at most the number of small
+cubes times the chance that one of them is missed by all draws.
+
+**Why it is true.** One draw lands in a given small cube with chance
+`1 / cells`; the draws are independent; there are `cells` small cubes to miss.
+The limit is small once `count` is a few times `cells × log(cells)`, so the rate
+is the grid's rate with a logarithm. When every point has an input within
+`1 / grid_size`, a model that fits is within the two slopes over `grid_size`
+(`a_model_that_fits_inputs_within_a_step_of_every_point_is_within_the_two_slopes_over_the_grid_size`).
+This is about the largest miss over the cube, not the mean miss.
+
+**Checked** (C5, held; **measured**). In 36 cases (dimensions 1 to 3, 2000 drawn
+training sets each) the share of sets with an empty small cube was at most the
+limit plus three standard errors. The control, the limit with twice the count,
+was broken in 18.
+
+**The measured exponent** (H1, **failed** in 3 and 4 dimensions). Real training inputs
 are not on a grid. The largest distance from 200,000 test points to the
 nearest of 100 to 30,000 random inputs (in one dimension it was computed
 exactly), mean of five seeds:
@@ -409,7 +498,54 @@ only as `1 / grid_size` (**argued**).
 > knowing more about the target. For the smooth target measured here the
 > exponent was about twice that.
 
-## 7. Real data: MNIST
+## 7. The width, when the readout is solved
+
+Fix random features and solve for the readout. This is a trained network: each
+block of [the model with a slope budget](../a-network-with-a-slope-budget/README.md)
+is one. Suppose the target on the training inputs is an average of features,
+`target = E[coefficient × feature]`, with `‖coefficient × feature‖ ≤ bound`.
+
+```lean
+theorem a_solved_readout_over_width_random_features_has_mean_squared_error_at_most_bound_squared_over_width
+    {Draw : Type*} [MeasurableSpace Draw] (law : Measure Draw) [IsProbabilityMeasure law]
+    {points : ℕ} (feature : Draw → EuclideanSpace ℝ (Fin points)) (coefficient : Draw → ℝ)
+    (feature_measurable : Measurable feature) (coefficient_measurable : Measurable coefficient)
+    {bound : ℝ} (their_product_is_bounded : ∀ draw, ‖coefficient draw • feature draw‖ ≤ bound)
+    (target : EuclideanSpace ℝ (Fin points))
+    (target_is_the_average :
+      ∀ point, target point = ∫ draw, coefficient draw * feature draw point ∂law)
+    (width : ℕ) (width_pos : 0 < width)
+    (solved : (Fin width → Draw) → Fin width → ℝ)
+    (the_solved_weights_are_the_best :
+      ∀ (chosen : Fin width → Draw) (weights : Fin width → ℝ),
+      ‖∑ j, solved chosen j • feature (chosen j) - target‖ ^ 2
+        ≤ ‖∑ j, weights j • feature (chosen j) - target‖ ^ 2) :
+    ∫ chosen, ‖∑ j, solved chosen j • feature (chosen j) - target‖ ^ 2
+        ∂(Measure.pi fun _ : Fin width => law)
+      ≤ bound ^ 2 / width := by
+```
+
+*Read aloud:* averaged over the draw of the features, the squared training error
+of the best readout is at most `bound ^ 2 / width`.
+
+**Why it is true.** Giving feature `j` the weight `coefficient / width` makes the
+model a mean of independent draws whose average is the target, and such a mean
+misses by at most `bound ^ 2 / width` in mean square. The solved weights are no
+worse. So the squared error has exponent at least 1 and the error itself at
+least 1/2, in any dimension. This is the Monte Carlo rate of Maurey and Barron
+and of random features (**recollected** as names). It is an upper limit, for the
+training inputs, for targets that are such averages. It is not about test error
+and not about a network whose features are trained.
+
+**Checked** (C6, **measured**). Random cosine features, 500 inputs in 20
+dimensions, 200 draws: the mean squared error was under the limit at every width
+from 10 to 640. The control, `bound ^ 2 / (1000 × width)`, **did not break** at
+every width, so the check does not show the limit is close: it is 45 to 400
+times above the error at widths 10 to 320. The fitted exponent (H6) was 10.8,
+but the last width, 640, has more features than there are inputs and fits them
+exactly; from 10 to 320 the exponent is about 1.7 (read off the two ends).
+
+## 8. Real data: MNIST
 
 **The dimension the digits fill** (H3, held). If the inputs filled all 784
 pixel dimensions, the distance to the nearest neighbour would barely fall with
@@ -450,11 +586,25 @@ exponent 0.39.
 
 ![Test error against number of random fold features on log axes, falling steadily with exponent 0.39.](width-curve.png)
 
+**Why the digits fall faster than one over fifteen** (H7 and H8, held; one seed).
+The law bounds the height of the miss of a target with a slope limit. The share
+of wrong digits is a different quantity. On the same 2000 test digits and the
+same nearest training digit, the mean miss of two targets of slope at most one
+in pixel distance (a random projection; the distance to a fixed image; 20 of
+each) fell with exponents 0.064 and 0.094, near `1 / 15`, while the share of
+wrong labels fell with exponent 0.32 (**measured**). So the digits do not
+contradict the dimension: a label is wrong only when a digit of another class is
+nearer than every digit of its own, and that happens in a share of cases that
+the law says nothing about. Why that share has the exponent it has, and not
+another, is **open**.
+
+![Left: squared training error of a solved readout against its width, under the limit bound squared over width. Right: the share of wrong digits falls much faster than the miss of two targets with a slope limit on the same digits.](width-and-digits-exponents.png)
+
 > **Key takeaway.** Real data has a much smaller dimension than its pixel
 > count, and its error can fall much faster than the worst case. Both are
 > measured, not known before the run.
 
-## 8. What to do with it
+## 9. What to do with it
 
 - Estimate the dimension your data fills before you plan data: fit the fall of
   the nearest-neighbour distance against the count (**measured** on MNIST, rough).
@@ -468,7 +618,7 @@ exponent 0.39.
   the exponent of the test error is not given by the dimension.
 - Where the data is high-dimensional and the target can be steep, do not count
   on more data helping fast: the guarantee improves slowly (**proved**, for a
-  grid). That no method does better for the worst target is **recollected**.
+  grid), and no method does better for the worst target (**proved**).
 - Do not count pixels. Count the dimension the data fills (**measured**).
 - Split a budget between model and data only after you have measured both
   exponents: give each term times its power the same value (**proved** for the
@@ -489,13 +639,12 @@ points, which is `count ^ (-1 / dimension)`.
 
 ## What is not shown
 
-- The law is an **upper** limit for the **worst** target of a given slope, on a
-  grid, in the supremum distance, with a model that fits exactly. Noisy labels
-  are not covered.
-- It does not predict a learning curve. On MNIST the measured exponents were
-  0.33 and 0.32, far from one over the measured dimension (0.067).
-- That no method can beat `1 / dimension` for the worst target is
-  **recollected**, not proved here.
+- The upper and lower limits are for the **worst** target of a given slope, in
+  the supremum distance, with a model that fits exactly. Noisy labels are not
+  covered.
+- The law does not predict a learning curve. On MNIST the measured exponents
+  were 0.33 and 0.32 for wrong digits, far from one over the measured dimension
+  (0.067). The measured account in section 8 does not derive 0.33.
 - It is not the law of language models. Those report power laws of the loss in
   the number of parameters, the data and the compute (**recollected**: Kaplan
   and others [@kaplan2020scaling]), and a best split between model size and data
@@ -503,8 +652,10 @@ points, which is `count ^ (-1 / dimension)`.
   exponents are fitted to runs, not derived.
 - The link between the data exponent of a network and the dimension of the data
   manifold is **recollected** from the literature, not proved here.
-- Nothing here derives an exponent for the width of a trained network, or for
-  compute.
+- The exponent for the width is proved for solved readouts on training inputs
+  only. Nothing here derives one for test error, for a network with all layers
+  trained, or for compute. What stands in the way: the features then move with
+  the training, so they are no longer independent draws.
 - MNIST results are one data set, one seed, two simple recipes.
 
 ## Key takeaways
@@ -532,6 +683,13 @@ repository root:
 python -m jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=3600 book/connection-to-the-shape-of-a-network/scaling-laws/scaling_laws.ipynb
 ```
 
+The checks of random inputs, of the solved readout and of the two exponents on
+the digits (C5, C6, H6 to H8) are in the second notebook:
+
+```bash
+python -m jupyter nbconvert --to notebook --execute --inplace book/connection-to-the-shape-of-a-network/scaling-laws/scaling_limits.ipynb
+```
+
 ## Check yourself
 
 1. Data fills 5 dimensions, both slopes are 2, and you have 100,000 inputs on a
@@ -554,6 +712,7 @@ The laws are known; this page gathers them, proves some in Lean and measures the
 
 - **Negative result.** For random inputs, the exponent of the largest nearest distance was predicted to lie in 0.25 to 0.35 in three dimensions and 0.19 to 0.26 in four. It was 0.356 and 0.265, mean of five seeds. **failed**.
 - **New measurement.** On MNIST the nearest training distance fits an intrinsic dimension of about 15, and the test error falls with exponent 0.33 for one nearest neighbour and 0.32 for ridge regression on random folds, far above `1 / 15`. One seed. **measured**.
+- **New proof in Lean.** No method beats the `1 / dimension` rate on the worst target, random inputs cover the cube at that rate up to a logarithm, and a solved readout over random features has squared training error at most `bound ^ 2 / width`; the proofs checked by Lean (`no_method_beats_the_slope_over_twice_the_grid_size_on_the_worst_target`, `a_solved_readout_over_width_random_features_has_mean_squared_error_at_most_bound_squared_over_width`) were written for this book. **proved**.
 - **New proof in Lean.** The `1 / dimension` upper limit for a Lipschitz target on a grid, and the best split of a budget between two power law terms; the proofs checked by Lean (`a_model_that_fits_a_grid_is_within_the_two_slopes_over_twice_the_grid_size`, `with_unequal_powers_no_split_of_the_same_budget_beats_the_one_in_the_ratio_of_the_powers`) were written for this book. **proved**.
 - **Known.** The curse of dimensionality for Lipschitz interpolation: the error falls as the count of data to the power `-1 / dimension`.
 - **Known.** Fitted scaling laws of language models and the compute-optimal split of a budget (Kaplan and others, 2020; Hoffmann and others, 2022).

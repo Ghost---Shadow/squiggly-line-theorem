@@ -1,6 +1,6 @@
 # The information bottleneck, by counting
 
-**Proofs:** [`Bottleneck.lean`](../capacity-and-compression/Bottleneck.lean), [`MarkovChains.lean`](../../fundamentals-attention/attention-one-step-of-training/MarkovChains.lean) and, for skips, [`Residual.lean`](../../fundamentals-skips-and-normalisation/skips-and-normalisation/Residual.lean); for bits, [`BitsOfALayer.lean`](BitsOfALayer.lean).
+**Proofs:** [`Bottleneck.lean`](../capacity-and-compression/Bottleneck.lean), [`MarkovChains.lean`](../../fundamentals-attention/attention-one-step-of-training/MarkovChains.lean) and, for skips, [`Residual.lean`](../../fundamentals-skips-and-normalisation/skips-and-normalisation/Residual.lean); for bits, [`BitsOfALayer.lean`](BitsOfALayer.lean); for errors and entropy, [`PlacesAndEntropy.lean`](PlacesAndEntropy.lean).
 **Experiments:** [`information_bottleneck.ipynb`](information_bottleneck.ipynb), with the predictions written before the first run in [`PREDICTIONS-information-bottleneck.md`](PREDICTIONS-information-bottleneck.md), before the second in [`PREDICTIONS-information-bottleneck-followup.md`](PREDICTIONS-information-bottleneck-followup.md) and before the check of Section 10 in [`PREDICTIONS-information-bottleneck-proved-theorems.md`](PREDICTIONS-information-bottleneck-proved-theorems.md).
 **In the repository:** the short version of the counts is in the chapter [Compression: folds, code length and travel](../capacity-and-compression/README.md). What a code costs is on the page [code length](../code-length/README.md).
 
@@ -31,7 +31,7 @@ passes through its layers. It throws away what the input says that the label
 does not need, and it keeps what the label does need
 (**recollected**: Tishby and Zaslavsky 2015 [@tishby2015deep]). Whether real
 networks do compress in this way during training is disputed
-(**recollected**: Saxe and others 2018).
+(**recollected**: Saxe and others 2018 [@saxe2018information]).
 
 The usual statement is in terms of **mutual information**, which is hard to
 measure in a network. There is a plainer version that needs only counting.
@@ -67,7 +67,8 @@ layer 2  2 places, holding 2 and 4 inputs   H = (1/3) log2 3 + (2/3) log2 1.5 = 
 
 The label alone is 0.92 bits, and layer 2 is down to exactly that. So `H(T)` is
 the mutual information between input and layer, and it falls as the bottleneck
-view says (**argued**: the step from counts to bits is not in Lean).
+view says (that `H(T)` is at most the log of the count and does not rise under a further layer
+is **proved** in Section 7).
 
 **A layer that loses too much.** Replace the two layers by one that asks only
 whether `t = |x|` is 3. It also has two places, and also 0.92 bits. But one
@@ -272,8 +273,26 @@ answer. If their labels differed, one answer would be wrong.
 **Measured.** Right networks had 0 places holding two labels. In networks that
 were not right, 177 layers had such a place. Turning this round gives a floor on
 the errors: in each place, at least the inputs that do not carry the commonest
-label there are answered wrongly. That sum is not a Lean theorem (**argued**). It
-was never above the errors (280 layers compared, as it must be). For the last
+label there are answered wrongly. That sum is a floor on the errors (**proved**):
+
+```lean
+theorem errors_are_at_least_the_inputs_that_share_a_place_with_a_commoner_label
+    [DecidableEq Labels] [Fintype Labels] [Fintype Places]
+    (layer : Inputs → Places)
+    (label : Inputs → Labels)
+    (decoder : Places → Labels) :
+    let errors := (Finset.univ.filter fun x => decoder (layer x) ≠ label x).card
+    let floor := ∑ place, COUNT_OUTVOTED_AT_PLACE layer label place
+    floor ≤ errors := by
+```
+
+*Read aloud:* whatever reads the layer, it errs on at least the sum over places of the inputs there
+less the count of the commonest label there.
+
+Answering the commonest label at every place errs on exactly that many
+(`answering_the_commonest_label_at_each_place_reaches_the_floor`), so the floor cannot be raised.
+
+In the measurement it was never above the errors (280 layers compared, as it must be). For the last
 hidden layer it reached at least half the errors in 35 of the 38 wrong networks,
 and equalled them in 16.
 
@@ -321,6 +340,45 @@ This seed shows no rise; 9 rises happen elsewhere in the set (**measured**).*
 
 **Key takeaway.** Depth can only remove distinctions, if the thing you count is
 really what is passed on.
+
+**The same in bits** (**proved**). `H(T)`, the entropy of the place of an input drawn evenly from
+the flock, is at most `log₂` of the number of places used, and a further layer cannot raise it.
+
+```lean
+theorem entropy_of_a_layer_is_at_most_the_log_of_its_places [Nonempty Inputs]
+    (layer : Inputs → Places) :
+    let place_count := (Finset.univ.image layer).card
+    GET_ENTROPY_OF_PLACES layer ≤ logb 2 place_count := by
+```
+
+*Read aloud:* the entropy of the places is at most the log of their number.
+
+```lean
+theorem entropy_does_not_rise_under_a_further_layer
+    {Further : Type*} [DecidableEq Further] [Nonempty Inputs]
+    (layer : Inputs → Places)
+    (further : Places → Further) :
+    GET_ENTROPY_OF_PLACES (further ∘ layer) ≤ GET_ENTROPY_OF_PLACES layer := by
+```
+
+*Read aloud:* running one more function on the places does not raise the entropy.
+
+*Why it is true.* The log bends down, which gives the first. A further layer only adds shares
+together, and `−s log s` of a sum is at most the sum of `−t log t`.
+
+A layer that is one to one on the places keeps the count and the entropy (**proved**):
+
+```lean
+theorem a_one_to_one_layer_keeps_every_place_apart
+    {Further : Type*} [DecidableEq Further]
+    (layer : Inputs → Places)
+    (further : Places → Further)
+    (one_to_one : Function.Injective further) :
+    let places_after := (Finset.univ.image (further ∘ layer)).card
+    let places_before := (Finset.univ.image layer).card
+    places_after = places_before
+      ∧ GET_ENTROPY_OF_PLACES (further ∘ layer) = GET_ENTROPY_OF_PLACES layer := by
+```
 
 ## 8. Merged stays merged
 
@@ -383,7 +441,7 @@ So a stack of such layers keeps the count at the upper wall for ever. It can
 still be right, because a read-out only has to separate the labels. Compression
 in the sense of merging is therefore not needed to fit (**argued** from the
 theorem). The literature reports invertible networks that classify well
-(**recollected**: Jacobsen and others 2018).
+(**recollected**: Jacobsen and others 2018 [@jacobsen2018revnet]).
 
 **Measured.** Twelve residual layers with random branches of slope 0.5 and 0.9
 (3 seeds each) kept 4096 places after every layer. With `branch = -relu(x)`,
@@ -445,7 +503,7 @@ bound is not a promise: with 16 labels, which it allows, the same layer still go
 The theorems say what a *finished* network's layers may do. They say nothing
 about training. Here is the dispute, all **recollected** and not checked here:
 
-- Shwartz-Ziv and Tishby (2017) reported that training has two phases: the
+- Shwartz-Ziv and Tishby (2017 [@shwartzziv2017blackbox]) reported that training has two phases: the
   network first fits, then **compresses**, lowering `I(X; T)`. The networks used
   `tanh`, and `I` was estimated by binning the activations.
 - Saxe and others (2018) reported that ReLU networks need not compress, that the
@@ -454,7 +512,7 @@ about training. Here is the dispute, all **recollected** and not checked here:
   without it.
 - Later work argued that a deterministic network's mutual information is either
   constant or infinite, so what binning measures is a kind of clustering, and
-  studied networks with noise added (Goldfeld and others 2019). The argument is
+  studied networks with noise added (Goldfeld and others 2019 [@goldfeld2019information]). The argument is
   not settled, as far as this page knows (**open**).
 
 **Measured.** 3 seeds each of `tanh` and ReLU (widths 10, 7, 5, 4, 3; 6000 Adam
@@ -539,7 +597,7 @@ the entropy rises without anything new being kept (**argued**, not tested).
   distance of the code's centre from zero (**proved**:
   `code_penalty_charges_for_travel`).
   The variational information bottleneck uses it for this (**recollected**:
-  Alemi and others 2017). Whether that helps your task is **open**.
+  Alemi and others 2017 [@alemi2017bottleneck]). Whether that helps your task is **open**.
 
 ## How this meets the squiggly line
 
@@ -562,8 +620,7 @@ reviewed again.
 ## What is not shown
 
 - **Counting is not Shannon information.** The count ignores how many birds sit
-  at each place. The step `H(T) ≤ log2(places)` and the fact that a function
-  cannot raise entropy are standard (**recollected**) and not in Lean here.
+  at each place; the entropy of Section 7 does not.
 - **Noise.** Layers here are exact functions. With noise, two nearby places may
   be as good as merged, which the count does not see (**open**).
 - **That training compresses.** Nothing here says gradient descent moves a
@@ -573,12 +630,12 @@ reviewed again.
 - **Scale.** Networks of five narrow layers on 12-bit inputs, 1 to 3 seeds.
   Nothing about large networks or real data.
 - **The lower wall at 8 labels** was not measured: no network fitted.
-- **The error floor** of Sections 6 and 12 is argued, not proved.
 - **With every label right,** the further facts `H(labels) ≤ H(T)`, and equality
   when the places are as many as the labels, are not in Lean (**argued**).
-- **A layer that merges nothing on the flock,** such as a stack of the residual
-  layers of Section 9, keeps as many places as there are inputs. Section 9 proves
-  that nothing merges. The count itself is not stated in Lean (**argued**).
+- **A layer that merges nothing,** such as a stack of the residual layers of Section 9: a one-to-one
+  layer keeps the count (**proved**, Section 7), and Section 9 proves that such a stack merges
+  nothing. The two are not joined in one Lean statement: Section 9 is about a box of inputs and the
+  count about a finite flock, and the joining was not written.
 - **The claims of the literature** in Section 11 are recollected. None of them
   was checked against its paper.
 
@@ -642,6 +699,11 @@ known.
   (`full_compression_merges_exactly_equal_labels`,
   `a_right_network_has_no_more_labels_than_its_layer_has_codes`) were written for this book.
   **proved**.
+- **New proof in Lean.** The floor on the errors of a layer that mixes labels, and that the entropy
+  of its places is at most the log of their number and does not rise under further layers; the
+  proofs checked by Lean
+  (`errors_are_at_least_the_inputs_that_share_a_place_with_a_commoner_label`,
+  `entropy_does_not_rise_under_a_further_layer`) were written for this book. **proved**.
 - **Known.** The information bottleneck view of deep networks (Tishby and Zaslavsky 2015) and
   the dispute over whether training compresses (Saxe and others 2018).
 - **Known.** Invertible networks that classify without merging inputs (Jacobsen and others
@@ -651,3 +713,8 @@ known.
 
 - [@tishby2015deep]
 - [@alain2016understanding]
+- [@saxe2018information]
+- [@jacobsen2018revnet]
+- [@shwartzziv2017blackbox]
+- [@goldfeld2019information]
+- [@alemi2017bottleneck]

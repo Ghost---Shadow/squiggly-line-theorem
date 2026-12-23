@@ -307,6 +307,71 @@ for the signal `sin(2πx + phase)`, which has reach 0.5 and slope limit `2π`:
   4 on. The average at six strides was 0.053, which is 22 times the average on real positions. The samples
   left are too far apart to keep following the squeeze.
 
+### Strides on whole-number positions
+
+On whole-number positions the signal is only sampled. Measure inputs so that the samples are `spacing` apart,
+and write `K = 2^k` for the squeeze after `k` strides. Two statements are **proved**, in
+[`StridedSamples.lean`](StridedSamples.lean).
+
+**The distance to the samples is at most `reach / K + (spacing / 2) √(1 + (L K)²)`**, where `L` is the slope
+limit. The first term falls with the strides and the second grows with them.
+
+```lean
+theorem the_distance_to_the_samples_of_a_strided_signal_is_at_most_reach_plus_the_sampling_error
+    {model : RealFunction}
+    {reach : ℝ}
+    {label_range : Set ℝ}
+    {slope_limit : SlopeLimit}
+    (model_covers : COVERS_WITHIN model reach label_range)
+    (slope_is_bounded : LipschitzWith slope_limit model)
+    {spacing : ℝ}
+    (spacing_pos : 0 < spacing)
+    (stride_count : ℕ)
+    (data_point : DataPoint ℝ)
+    (label_in_range : GET_LABEL data_point ∈ label_range) :
+    let squeeze_factor : ℝ := 2 ^ stride_count                -- one factor of two per stride
+    let strided_model := fun input => model (squeeze_factor * input)
+    let samples := GET_SAMPLED_GRAPH strided_model spacing
+    let distance := Metric.infDist (EMBED_DATA_POINT data_point) samples
+    let squeezed_reach := reach / squeeze_factor
+    let sampling_error := spacing / 2 * √(1 + (squeeze_factor * slope_limit) ^ 2)
+    distance ≤ squeezed_reach + sampling_error := by
+```
+
+It is true because the squeezed curve takes the label within `reach / K`, the next sample is at most half a
+spacing away, and over that the curve changes by at most `L K spacing / 2`. The wavelength is divided by `K`,
+so the second term grows like the spacing over the wavelength.
+
+**When `K × spacing` is a whole period, every sample reads the same value**, and no data point is nearer to the
+samples than its label is to that value.
+
+```lean
+theorem a_stride_of_a_whole_period_leaves_only_a_flat_line_of_samples
+    {model : RealFunction}
+    {period spacing : ℝ}
+    (model_repeats : Function.Periodic model period)
+    (stride_count : ℕ)
+    (stride_is_a_period : 2 ^ stride_count * spacing = period)
+    (data_point : DataPoint ℝ) :
+    let strided_model := fun input => model (2 ^ stride_count * input)
+    let samples := GET_SAMPLED_GRAPH strided_model spacing
+    let distance := Metric.infDist (EMBED_DATA_POINT data_point) samples
+    let gap_to_the_flat_line := |GET_LABEL data_point - model 0|
+    gap_to_the_flat_line ≤ distance := by
+```
+
+It is true because every sample then falls at the same place in the period.
+
+Between these two, at which stride the distance turns upward is **measured** only: no lower bound that grows
+with `k` is proved for strides short of a whole period.
+
+![Log plot of the largest nearest distance against the number of strides from 0 to 10, on 1,024 samples to a period. It follows reach over 2 to the k for a few strides, then rises again, and stays below the proved bound at every stride.](strides-on-samples-fall-then-rise.png)
+
+**Measured** (the section on sampled strides in [`convolution.ipynb`](convolution.ipynb), one seed, 200 points for
+each stride): the largest distance was between 0.58 and 0.88 of the bound for strides 0 to 10, and at 10 strides,
+a whole period per stride, none was below the gap to the flat line. Predictions in
+[`PREDICTIONS-convolution-sampled-strides.md`](PREDICTIONS-convolution-sampled-strides.md), both held.
+
 ## What it explains
 
 Why convolutional networks are cheap. The slope a layer can add is
@@ -338,6 +403,30 @@ squeeze in the exact sense of the chapter [The theorem for any function](../../t
 factor, and no better in loss. This is the first of the three answers of
 the chapter [Three ways to combine slope](../../a-map/combining-slope/README.md): stacking multiplies slope.
 
+## What depth does that channels cannot
+
+A layer of kernel width `kernel_width` reads `kernel_width` inputs for one output, whatever its number of
+channels. So no single layer of that width computes what a stack of two or more such layers can
+(**proved**, [`ConvolutionDepth.lean`](ConvolutionDepth.lean)): the stack reaches an input that the single
+layer never reads. The statement is at a fixed width. One layer with a kernel of width
+`layer_count × (kernel_width − 1) + 1` reaches as far, with no more weights per channel.
+
+```lean
+theorem no_single_layer_of_the_same_width_computes_what_a_deeper_stack_computes
+    (kernel_width : ℕ)
+    (width_at_least_two : 2 ≤ kernel_width)
+    (layer_count : ℕ)
+    (depth_at_least_two : 2 ≤ layer_count)
+    (one_layer : Signal → ℝ)
+    (reads_only_its_window : ∀ signal other_signal : Signal,
+      (∀ index, index < kernel_width → signal index = other_signal index) →
+        one_layer signal = one_layer other_signal) :
+    ∃ signal : Signal,
+      one_layer signal
+        ≠ (APPLY_CONVOLUTION kernel_width
+            (GET_LAST_TAP_KERNEL kernel_width))^[layer_count] signal 0 := by
+```
+
 ## The four claims on this page
 
 The four claims of [the theorem for sines](../../the-squiggly-line-theorem/the-sine/README.md) are the distance is squeezed, the average nearest distance vanishes,
@@ -357,7 +446,7 @@ thirteen questions the theorem does not ask, from learning faster to having the 
 | Robustness | proved | `convolution_slope_is_at_most_summed_kernel`: when the input changes by at most `max_gap` at every position, the output of a layer changes by at most the summed kernel sizes times `max_gap`, at any length of signal. Measured: the ratio never passed 1, and a search reached 1.000 at every kernel width from 1 to 9. Each stride doubles the slope of what the later layers see (`stride_doubles_the_slope`), which is the cost of the squeeze ([the dimpled manifold](../../connection-to-generalisation-and-robustness/dimpled-manifold/README.md) says it for networks). |
 | Spectral bias | open | Not studied here: whether a convolution learns its low frequencies before its high ones ([Spectral bias: strong directions first](../../fundamentals-strong-directions-first/spectral-bias/README.md) does it for a fixed kernel). |
 | Benign overfitting | open | No noisy labels are fitted here ([Benign overfitting: fitting the noise without paying for it](../../connection-to-generalisation-and-robustness/fitting-the-noise-without-paying/README.md)). |
-| Depth separation | open | `convolution_stack_reads_only_its_exact_window` says what depth adds here: `layer_count × (kernel_width − 1)` more positions in the window. The page does not compare a deep stack with one wide layer ([Depth against width](../../fundamentals-depth-against-width/depth-against-width/README.md)). |
+| Depth separation | proved | At a fixed kernel width: no single layer of that width, with any number of channels, computes what a stack of two or more layers computes (`no_single_layer_of_the_same_width_computes_what_a_deeper_stack_computes`, [above](#what-depth-does-that-channels-cannot)). One layer with a wider kernel reaches as far with no more weights, so the separation is in reach at a fixed width, not in the number of weights. |
 | Skip and norm | open | The layers of this page have no skip and no normalisation ([Skip connections and normalisation, as polarizers](../../fundamentals-skips-and-normalisation/skip-and-norm/README.md)). |
 | Weight decay | open | Nothing is trained here. The proved slope bound is the summed sizes of the kernel weights, so smaller weights give a gentler layer, but weight decay itself is not studied ([Weight decay and early stopping](../../fundamentals-weight-decay-and-early-stopping/weight-decay-and-early-stopping/README.md)). |
 | Flat minima | open | No loss is minimised here ([Flat minima: flatter is farther](../../connection-to-regularisation-losses-and-games/flat-minima/README.md)). |
@@ -422,8 +511,9 @@ Run it with
 ## What is not shown
 
 - **Images.** The kernel here has one dimension.
-- **The four claims on whole-number positions.** The theorems are for real positions, and on samples the
-  distance stopped following the squeeze from 4 strides on in the run above.
+- **The four claims on whole-number positions.** The claims are for real positions. On samples only an upper
+  bound on the distance and the flat line at a whole period are proved; where the distance turns upward is
+  **measured**.
 - **Pooling as the way to downsample.** Max pooling of two lines is in
   the note on vanishing gradients, not here.
 - **Padding and the edges of the signal.** The signal here goes on for
@@ -457,10 +547,18 @@ this book. What is added here is a proof written in Lean.
   (`a_strided_signal_is_squeezed_between_two_bounds`,
   `strides_bring_a_random_signal_closer_and_leave_its_loss_alone`) were written for this book.
   **proved**.
+- **New proof in Lean.** No single layer of a given kernel width computes what a stack of two or more
+  such layers computes. The proof checked by Lean
+  (`no_single_layer_of_the_same_width_computes_what_a_deeper_stack_computes`) was written for this book.
+  **proved**.
 - **Known.** The largest change of a convolution's output is at most the sum of the sizes of the
   kernel weights times the largest change of its input (Young's inequality, the operator norm in
   the largest-entry norm).
+- **New proof in Lean.** On samples, the distance after `k` strides is at most the squeezed reach plus a
+  sampling error that grows with the strides; the proof checked by Lean
+  (`the_distance_to_the_samples_of_a_strided_signal_is_at_most_reach_plus_the_sampling_error`) was written for
+  this book. **proved**.
 - **Known.** Shift equivariance and the receptive field of stacked convolutions, and subsampling as
-  a rescaling of the input.
+  a rescaling of the input, with aliasing when the samples are too far apart.
 
 Previous: [Skips and normalisation](../../fundamentals-skips-and-normalisation/skips-and-normalisation/README.md) · Next: [Attention](../../fundamentals-attention/attention/README.md)

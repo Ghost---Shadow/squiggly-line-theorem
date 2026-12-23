@@ -3,6 +3,7 @@
 **In the repository:**
 [`StepRules.lean`](StepRules.lean),
 [`AdamW.lean`](AdamW.lean),
+[`AdamMemory.lean`](AdamMemory.lean),
 note [`step-rules.md`](../step-rules/README.md).
 **You need:** the chapters [Travel](../../why-networks-obey-it/travel/README.md), [The kernel](../../why-networks-obey-it/the-kernel/README.md), [Strong directions first](../../fundamentals-strong-directions-first/strong-directions-first/README.md) and [Weight decay and early stopping](../../fundamentals-weight-decay-and-early-stopping/weight-decay-and-early-stopping/README.md).
 
@@ -220,18 +221,108 @@ clip), and that a cap of 100 is below 250. These are checks, not proofs. They do
 not test Adam with memory, and the comparison of coordinates with directions
 is made only on a landscape whose directions are the coordinates.
 
+## Adam with its memory
+
+Real Adam keeps a running average of the gradients and one of their squares, and
+divides the first by the square root of the second. With the small constant
+`eps` set to zero, the loss can still be rescaled without changing anything:
+
+```lean
+theorem adam_with_memory_and_no_eps_does_not_see_a_rescaling_of_the_loss
+    (first_memory second_memory rate : ℝ)
+    (gradient : ℕ → (Coordinates → ℝ) → (Coordinates → ℝ))
+    (start : Coordinates → ℝ)
+    {scale : ℝ} (scale_pos : 0 < scale)
+    (step_count : ℕ) :
+    let scaled_gradient := fun step weight i => scale * gradient step weight i
+    (RUN_ADAM first_memory second_memory rate 0 0 scaled_gradient start step_count).weight
+      = (RUN_ADAM first_memory second_memory rate 0 0 gradient start step_count).weight := by
+```
+
+*Read aloud:* multiply every gradient by a positive number, and Adam with its
+memory visits the same weights.
+
+**Why it is true.** The first average is multiplied by the number and the second
+by its square, so the number cancels in the division.
+
+The same cancellation rescales a decay that sits inside the gradient:
+
+```lean
+theorem with_the_decay_inside_the_gradient_scaling_the_loss_is_dividing_the_decay
+    (first_memory second_memory rate decay : ℝ)
+    (gradient : ℕ → (Coordinates → ℝ) → (Coordinates → ℝ))
+    (start : Coordinates → ℝ)
+    {scale : ℝ} (scale_pos : 0 < scale)
+    (step_count : ℕ) :
+    let scaled_gradient := fun step weight i => scale * gradient step weight i
+    (RUN_ADAM first_memory second_memory rate decay 0 scaled_gradient start step_count).weight
+      = (RUN_ADAM first_memory second_memory rate (decay / scale) 0 gradient start
+          step_count).weight := by
+```
+
+*Read aloud:* with the decay added to the gradient, a loss `scale` times larger
+is the same run as a decay `scale` times weaker.
+
+A decoupled decay is left alone:
+
+```lean
+theorem decoupled_decay_with_memory_does_not_see_a_rescaling_of_the_loss
+    (first_memory second_memory rate decay : ℝ)
+    (gradient : ℕ → (Coordinates → ℝ) → (Coordinates → ℝ))
+    (start : Coordinates → ℝ)
+    {scale : ℝ} (scale_pos : 0 < scale)
+    (step_count : ℕ) :
+    let scaled_gradient := fun step weight i => scale * gradient step weight i
+    (RUN_ADAM first_memory second_memory rate 0 decay scaled_gradient start step_count).weight
+      = (RUN_ADAM first_memory second_memory rate 0 decay gradient start step_count).weight := by
+```
+
+*Read aloud:* with the decay outside the division, rescaling the loss changes no
+weight, and the decay keeps its strength.
+
+With the decay inside, two loss scales can even step in opposite directions
+(`with_the_decay_inside_two_loss_scales_can_step_in_opposite_directions`, one
+weight at 1, gradient -1, decay 2: the first step goes to 0 at scale 1 and to 2
+at scale 4).
+
+## Rounding a deep stack
+
+```lean
+theorem rounding_every_layer_of_a_deep_stack_moves_the_output_by_at_most_each_error_times_the_later_slopes
+    (layers rounded_layers : ∀ layer, Stream layer → Stream (layer + 1))
+    (slope : ℕ → ℝ≥0)
+    (error : ℕ → ℝ)
+    (each_rounded_layer_is_no_steeper :
+      ∀ layer, LipschitzWith (slope layer) (rounded_layers layer))
+    (input : Stream 0)
+    (rounding_changes_each_layer_by_at_most :
+      ∀ layer, dist (layers layer (RUN_DEEP layers input layer))
+        (rounded_layers layer (RUN_DEEP layers input layer)) ≤ error layer)
+    (depth : ℕ) :
+    dist (RUN_DEEP layers input depth) (RUN_DEEP rounded_layers input depth)
+      ≤ ∑ layer ∈ Finset.range depth,
+          error layer * ∏ later ∈ Finset.Ico (layer + 1) depth, (slope later : ℝ) := by
+```
+
+*Read aloud:* the output moves by at most the sum, over the layers, of what
+rounding that layer changes times the slopes of all the layers after it.
+
+**Why it is true.** One more layer multiplies the distance so far by at most its
+slope and adds its own rounding error. For a matrix followed by a fold, that
+error is at most the change of the matrix times the size of the layer's input
+(`rounding_a_matrix_before_a_fold_changes_the_layer_by_at_most_the_change_times_the_input`).
+The limit is a product of slopes, so it can be very loose.
+
 ## What is not shown
 
-- **Adam with memory.** Real Adam averages over past steps and adds a
-  small constant to the divisor. Only the memoryless case, one coordinate,
-  is proved.
+- **Adam with `eps` above zero.** A rescaling of the loss then changes the step.
+  The statements above are for `eps = 0`, in exact arithmetic; where a gradient
+  has been zero at every step, the Lean division gives 0.
 - **Coordinates against directions.** Adam works on single weights.
   the chapter [Strong directions first](../../fundamentals-strong-directions-first/strong-directions-first/README.md) is about directions of the kernel. The comparison is exact
   only when the two line up.
 - **That low-rank training finds the fit**, and how far a subspace is from
   the full model's nearest fit.
-- **Rounding a deep network.** The bound is for a model linear in its
-  weights.
 
 ## Check yourself
 
@@ -259,6 +350,12 @@ their simplest cases. What is added here is a proof written in Lean.
   written for this book. **proved**.
 - **Known.** Adam read without memory as sign descent, and AdamW's decoupled weight decay against
   an L2 penalty inside Adam (Kingma and Ba 2015; Loshchilov and Hutter 2019).
+- **New proof in Lean.** Adam with its averages and `eps = 0` visits the same weights when the loss
+  is rescaled, decoupled decay included, and rounding moves a deep stack by at most each layer's
+  error times the later slopes; the proofs checked by Lean
+  (`adam_with_memory_and_no_eps_does_not_see_a_rescaling_of_the_loss`,
+  `rounding_every_layer_of_a_deep_stack_moves_the_output_by_at_most_each_error_times_the_later_slopes`)
+  were written for this book. **proved**.
 - **Known.** Gradient norm clipping, which bounds the length of each step (Pascanu, Mikolov and
   Bengio 2013).
 

@@ -115,8 +115,8 @@ of overlaps (Theorem 4). Each arrow overlaps itself by 1 and each of the other
 cannot be negative.
 
 **What it does not say.** It says no arrangement goes below the limit. It does
-not say the limit is reached. That needs room: `K - 1` dimensions or more (**measured**
-below; **argued** in general, not in Lean). Three arrows at 120 degrees need a
+not say the limit is reached. That needs room: `K - 1` dimensions or more (**proved**,
+Theorems 9 and 10 below). Three arrows at 120 degrees need a
 plane; four need ordinary space.
 
 ![The largest overlap of a pair against the number of classes. The searched unit arrows lie on the limit -1/(K-1) for 2 to 10 classes. With two dimensions fewer than classes the best found is 0, far above the limit. Arrows of length 1.5 lie below the limit.](lowest-largest-overlap.png)
@@ -162,7 +162,7 @@ zero is the same as sitting at the limit.
 They do not, for four classes or more. The four arrows (1, 0), (0, 1), (-1, 0),
 (0, -1) add to zero, and two of their pairs have overlap 0, well above -1/3. The
 theorem needs every overlap equal. For three classes the shortcut does work
-(**argued**: three unit arrows adding to zero are at 120 degrees). Note also that
+(**proved**, Theorem 12 below: three unit arrows adding to zero are at 120 degrees). Note also that
 class means measured from the mean of the class means add to zero **by
 construction** (**proved**, Section 9), so their zero sum is not evidence of
 anything.
@@ -465,6 +465,101 @@ agree   = (((test_h[:, None] - means) ** 2).sum(2).argmin(1) == test_answer).mea
 - **Do not count on weight decay to do it.** In two seeds it made the spread
   smaller than without it, in the third larger (**measured**: H6 failed).
 
+## Theorems 8 to 12: the simplex exists, and nothing else reaches the limit
+
+These are in [`Simplex.lean`](Simplex.lean). All are **proved**.
+
+**Theorem 8. Only the simplex reaches the limit.** Unit arrows whose every pair overlaps by at most
+`-1/(K-1)` add to zero, and every pair then overlaps by exactly that.
+
+```lean
+theorem arrows_at_the_limit_add_to_zero_and_every_pair_is_at_the_limit
+    {arrows : ClassArrows Classes Space}
+    (at_least_two_classes : 2 ≤ Fintype.card Classes)
+    (arrows_have_length_one : ∀ this_class, ‖arrows this_class‖ = 1)
+    (overlaps_at_most_limit :
+      ∀ this_class other_class, this_class ≠ other_class →
+        inner ℝ (arrows this_class) (arrows other_class)
+          ≤ -1 / ((Fintype.card Classes : ℝ) - 1)) :
+    let limit : ℝ := -1 / ((Fintype.card Classes : ℝ) - 1)
+    ∑ i, arrows i = 0
+      ∧ ∀ this_class other_class, this_class ≠ other_class →
+          inner ℝ (arrows this_class) (arrows other_class) = limit := by
+```
+
+It is true because the squared length of the sum is then at most zero, and a row of overlaps with a zero sum
+leaves no room for any one of them to be lower than the limit.
+
+**Theorem 9. The simplex exists in `K - 1` dimensions.**
+
+```lean
+theorem a_simplex_exists_in_one_fewer_directions_than_classes
+    (class_count : ℕ)
+    (at_least_two_classes : 2 ≤ class_count) :
+    ∃ arrows : ClassArrows (Fin class_count) (EuclideanSpace ℝ (Fin (class_count - 1))),
+      (∀ this_class, ‖arrows this_class‖ = 1)
+        ∧ ∀ this_class other_class, this_class ≠ other_class →
+            inner ℝ (arrows this_class) (arrows other_class)
+              = -1 / ((class_count : ℝ) - 1) := by
+```
+
+**Theorem 10. It does not fit in fewer.**
+
+```lean
+theorem a_simplex_needs_at_least_one_fewer_directions_than_classes
+    [FiniteDimensional ℝ Space]
+    {arrows : ClassArrows Classes Space}
+    (at_least_two_classes : 2 ≤ Fintype.card Classes)
+    (arrows_have_length_one : ∀ this_class, ‖arrows this_class‖ = 1)
+    (overlaps_at_the_limit :
+      ∀ this_class other_class, this_class ≠ other_class →
+        inner ℝ (arrows this_class) (arrows other_class)
+          = -1 / ((Fintype.card Classes : ℝ) - 1)) :
+    let directions := Module.finrank ℝ Space
+    Fintype.card Classes - 1 ≤ directions := by
+```
+
+The first is true because the `K` corners of the standard frame, centred, lie in a flat space of `K - 1`
+dimensions. The second because `K - 1` of the arrows are linearly independent.
+
+**Theorem 11. Some pair of unit class means is always within squared distance `2K/(K-1)`**, the margin.
+
+```lean
+theorem some_pair_of_unit_arrows_is_close
+    {arrows : ClassArrows Classes Space}
+    (at_least_two_classes : 2 ≤ Fintype.card Classes)
+    (arrows_have_length_one : ∀ this_class, ‖arrows this_class‖ = 1) :
+    let class_count : ℝ := Fintype.card Classes
+    let margin := √(2 * class_count / (class_count - 1))
+    ∃ this_class other_class, this_class ≠ other_class
+      ∧ ‖arrows this_class - arrows other_class‖ ≤ margin := by
+```
+
+It is true because by Theorem 1 some pair overlaps by at least `-1/(K-1)`.
+
+**Theorem 12. Three unit arrows that add to zero all overlap by -1/2.**
+
+```lean
+theorem three_unit_arrows_that_add_to_zero_all_overlap_by_minus_one_half
+    {first second third : Space}
+    (first_has_length_one : ‖first‖ = 1)
+    (second_has_length_one : ‖second‖ = 1)
+    (third_has_length_one : ‖third‖ = 1)
+    (they_add_to_zero : first + second + third = 0) :
+    inner ℝ first second = -(1 / 2 : ℝ)
+      ∧ inner ℝ second third = -(1 / 2 : ℝ)
+      ∧ inner ℝ third first = -(1 / 2 : ℝ) := by
+```
+
+It is true because each arrow is minus the sum of the other two, and its squared length is one.
+
+![Line plot of the distance of the closest pair against the number of classes. The largest value over 2,000 random sets of unit arrows lies on or below the dashed bound of the simplex, meets it at two classes and falls further below it as the classes grow.](closest-pair-is-at-most-the-simplex-margin.png)
+
+**Measured** (the section on the simplex in [`neural_collapse.ipynb`](neural_collapse.ipynb), one seed): the built
+simplex had every overlap right to `2 × 10⁻¹⁶` and rank `K - 1` for `K` from 2 to 12, and no random set of unit
+arrows beat the margin. Predictions in
+[`PREDICTIONS-neural-collapse-simplex.md`](PREDICTIONS-neural-collapse-simplex.md), both held.
+
 ## How this meets the squiggly line
 
 In the wind tunnel the last layers are pigeon coops: one for each colour of
@@ -475,8 +570,7 @@ It also joins [the dimpled manifold](../../connection-to-generalisation-and-robu
 How far a feature must be pushed to change its label depends on how far apart
 the class points are. For unit class points the squared distance of two is
 `2 - 2 × overlap`, so Theorem 1 says the simplex makes the closest pair as far
-apart as any arrangement can (**argued**, one line from the theorem; not in
-Lean). That is a distance between features, not the nearest distance of an input
+apart as any arrangement can (**proved**, Theorem 11 below). That is a distance between features, not the nearest distance of an input
 to the decision boundary, and nothing here carries it back to the input.
 
 **Audit of the connection (8 Dec 2026).** **Tools only.** The Lean statements of
@@ -491,16 +585,6 @@ methods with the book and is not evidence for the squiggly line conjecture. See
   simplified models where the last-layer features are free to move
   (**recollected**, not checked here). For real networks it is an observation, and
   our small networks did not show it. **open**
-- **That the simplex exists and reaches the limit** in `K - 1` dimensions.
-  Standard geometry (**argued**), found by search (**measured**), not in Lean.
-- **That only the simplex reaches the limit** when the overlaps are not assumed
-  equal. Not stated in Lean.
-- **That fewer than `K - 1` dimensions cannot reach the limit.** Found by search
-  (**measured**), not in Lean.
-- **That some pair of unit class means is always within squared distance
-  `2K/(K-1)`** (the margin). One line from Theorem 1 (**argued**), not in Lean.
-- **That three unit arrows adding to zero all overlap by -1/2** (**argued**), not
-  in Lean.
 - **Why each class collapses to one point.** The counting result says what full
   compression looks like, not that training reaches it. **open**
 - **The classifier's weights.** The reports say the last layer's weights line up
@@ -567,6 +651,10 @@ runs; the theorems are known.
   with equal-length class means the nearest mean is the one with the larger overlap; the
   proofs checked by Lean (`simplex_is_as_far_apart_as_arrows_get`,
   `nearer_mean_is_the_one_with_the_larger_overlap`) were written for this book. **proved**.
+- **New proof in Lean.** A simplex of `K` unit arrows exists in `K - 1` dimensions and not in fewer, and only
+  arrows that add to zero reach the limit; the proofs checked by Lean
+  (`a_simplex_exists_in_one_fewer_directions_than_classes`,
+  `arrows_at_the_limit_add_to_zero_and_every_pair_is_at_the_limit`) were written for this book. **proved**.
 - **Known.** Neural collapse and the simplex equiangular tight frame (Papyan, Han and Donoho
   2020), including its reading as a nearest class mean classifier.
 

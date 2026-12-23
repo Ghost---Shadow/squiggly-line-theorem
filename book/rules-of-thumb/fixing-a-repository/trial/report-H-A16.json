@@ -1,0 +1,70 @@
+[
+  {
+    "hyperparameter": "learning_rate",
+    "old": 0.001,
+    "new": "not decided by the rules",
+    "rule": "O6",
+    "label": "proved for Adam with no memory",
+    "formula": "O1 and O2 are for gradient descent; an Adam step with no memory has the size of the learning rate whatever the sharpness",
+    "measured": []
+  },
+  {
+    "hyperparameter": "warmup_steps",
+    "old": null,
+    "new": "not decided by the rules",
+    "rule": "O14",
+    "label": "proved: with no eps the first Adam step moves every weight by the learning rate, whatever its gradient; the length is recollected (Ma and Yarats 2021)",
+    "formula": "needs the warm-up of the run, 0 for none",
+    "measured": [],
+    "needs": "warmup_steps"
+  },
+  {
+    "hyperparameter": "optimizer",
+    "old": "adam",
+    "new": "not decided by the rules",
+    "rule": "O5",
+    "label": "proved for Adam with no memory",
+    "formula": "O5 depends on whether there is a weight decay",
+    "measured": [],
+    "needs": "weight_decay"
+  },
+  {
+    "hyperparameter": "initialisation",
+    "old": null,
+    "new": "not decided by the rules",
+    "rule": "A1",
+    "label": "the gain product is proved; that He initialisation is that choice is recollected",
+    "formula": "needs the product of the layer gains",
+    "measured": [],
+    "needs": "layer_gains (probe.get_layer_gains)"
+  },
+  {
+    "hyperparameter": "residual_branch_scale",
+    "old": 1,
+    "new": 0.0140431,
+    "rule": "A16",
+    "label": "proved: branches of slope budget / blocks keep the stack within e ^ budget of its input's slope; the budget of 1 is a margin and the branch slope a measured lower estimate",
+    "formula": "(1 + branch slope) ^ blocks = (1 + 4.45057) ^ 16 = 6.06841e+11; blocks * branch slope = 71.2092 is above the budget of 1, and there is no normalisation: multiply every branch by 0.0140431; the stack is then at most e ^ 1 = 2.71828 times as steep as its input, at any depth. The budget holds the slope only: under plain SGD a depth-64 stack scaled this way learned no more than a linear model, a trained scale did not repair it, and Adam did (measured, one seed, one task)",
+    "measured": [
+      "residual_branch_slope"
+    ]
+  },
+  {
+    "hyperparameter": "skips",
+    "old": true,
+    "new": "not decided by the rules",
+    "rule": "A3",
+    "label": "",
+    "formula": "no rule of the checklist gives a value",
+    "measured": []
+  },
+  {
+    "hyperparameter": "normalisation",
+    "old": "none",
+    "new": "not decided by the rules",
+    "rule": "A3, A4",
+    "label": "",
+    "formula": "no rule of the checklist gives a value",
+    "measured": []
+  }
+]

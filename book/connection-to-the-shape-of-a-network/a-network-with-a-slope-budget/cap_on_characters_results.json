@@ -1,0 +1,154 @@
+{
+ "runs": {
+  "capped": {
+   "blocks": [
+    {
+     "norm": 69.32,
+     "shrinkage": 0.01443,
+     "squared_error_before": 1230000.0,
+     "share_taken_off": 0.009324
+    },
+    {
+     "norm": 57.32,
+     "shrinkage": 0.01745,
+     "squared_error_before": 1219000.0,
+     "share_taken_off": 0.008249
+    },
+    {
+     "norm": 59.81,
+     "shrinkage": 0.01672,
+     "squared_error_before": 1209000.0,
+     "share_taken_off": 0.005699
+    },
+    {
+     "norm": 62.72,
+     "shrinkage": 0.01594,
+     "squared_error_before": 1202000.0,
+     "share_taken_off": 0.004701
+    },
+    {
+     "norm": 64.57,
+     "shrinkage": 0.01549,
+     "squared_error_before": 1196000.0,
+     "share_taken_off": 0.004356
+    },
+    {
+     "norm": 71.26,
+     "shrinkage": 0.01403,
+     "squared_error_before": 1191000.0,
+     "share_taken_off": 0.003866
+    },
+    {
+     "norm": 79.49,
+     "shrinkage": 0.01258,
+     "squared_error_before": 1186000.0,
+     "share_taken_off": 0.003491
+    },
+    {
+     "norm": 168.1,
+     "shrinkage": 0.005949,
+     "squared_error_before": 1182000.0,
+     "share_taken_off": 0.002139
+    }
+   ],
+   "val_by_depth": [
+    2.648,
+    2.614,
+    2.656,
+    2.725,
+    2.803,
+    2.871,
+    2.926,
+    2.937
+   ]
+  },
+  "not capped": {
+   "blocks": [
+    {
+     "norm": 69.32,
+     "shrinkage": 1.0,
+     "squared_error_before": 1230000.0,
+     "share_taken_off": 0.3294
+    },
+    {
+     "norm": 23.17,
+     "shrinkage": 1.0,
+     "squared_error_before": 825100.0,
+     "share_taken_off": 0.04858
+    },
+    {
+     "norm": 13.31,
+     "shrinkage": 1.0,
+     "squared_error_before": 785000.0,
+     "share_taken_off": 0.0209
+    },
+    {
+     "norm": 9.571,
+     "shrinkage": 1.0,
+     "squared_error_before": 768600.0,
+     "share_taken_off": 0.01115
+    },
+    {
+     "norm": 7.301,
+     "shrinkage": 1.0,
+     "squared_error_before": 760100.0,
+     "share_taken_off": 0.007118
+    },
+    {
+     "norm": 6.603,
+     "shrinkage": 1.0,
+     "squared_error_before": 754600.0,
+     "share_taken_off": 0.00563
+    },
+    {
+     "norm": 7.735,
+     "shrinkage": 1.0,
+     "squared_error_before": 750400.0,
+     "share_taken_off": 0.00562
+    },
+    {
+     "norm": 19.87,
+     "shrinkage": 1.0,
+     "squared_error_before": 746200.0,
+     "share_taken_off": 0.01158
+    }
+   ],
+   "val_by_depth": [
+    2.648,
+    2.463,
+    2.409,
+    2.39,
+    2.386,
+    2.392,
+    2.401,
+    2.415
+   ]
+  }
+ },
+ "C1": {
+  "held": true,
+  "largest_shrinkage": 0.01745,
+  "norms": [
+   69.32,
+   57.32,
+   59.81,
+   62.72,
+   64.57,
+   71.26,
+   79.49,
+   168.1
+  ]
+ },
+ "C2": {
+  "held": true,
+  "best_capped": 2.614,
+  "best_not_capped": 2.386
+ },
+ "C3": {
+  "held": true,
+  "best_not_capped": 2.386,
+  "threshold": 1.837,
+  "budget_the_uncapped_stack_used": 156.9
+ },
+ "seconds": 141
+}

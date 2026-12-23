@@ -1,0 +1,91 @@
+{
+ "device": "NVIDIA GeForce RTX 4070 Laptop GPU",
+ "torch": "2.6.0+cu124",
+ "hypotheses": {
+  "G1": {
+   "held": false,
+   "detail": "median share within 0.05 of a training point at 8 points: 0.655"
+  },
+  "G2": {
+   "held": true,
+   "detail": "median shares {8: 0.655, 16: 0.482, 32: 0.395, 64: 0.333}"
+  }
+ },
+ "numbers": {
+  "G": {
+   "3-8-0": {
+    "median_to_training": 0.081490039555484,
+    "median_to_line": 0.06931591968890011,
+    "median_vertical": 0.15339863098017492,
+    "share_near_training": 0.2215
+   },
+   "3-8-1": {
+    "median_to_training": 0.04020819517269462,
+    "median_to_line": 0.029247432729278662,
+    "median_vertical": 0.06255794656468378,
+    "share_near_training": 0.655
+   },
+   "3-8-2": {
+    "median_to_training": 0.02731305070707438,
+    "median_to_line": 0.017363115913936515,
+    "median_vertical": 0.035897950817922686,
+    "share_near_training": 0.886
+   },
+   "3-16-0": {
+    "median_to_training": 0.05193474401798951,
+    "median_to_line": 0.032765070568234494,
+    "median_vertical": 0.07442129097059796,
+    "share_near_training": 0.482
+   },
+   "3-16-1": {
+    "median_to_training": 0.03851815952957602,
+    "median_to_line": 0.021437922228953535,
+    "median_vertical": 0.04299979866954267,
+    "share_near_training": 0.642
+   },
+   "3-16-2": {
+    "median_to_training": 0.06398556846061615,
+    "median_to_line": 0.05095750748582701,
+    "median_vertical": 0.09740454208073662,
+    "share_near_training": 0.331
+   },
+   "3-32-0": {
+    "median_to_training": 0.08159034232234953,
+    "median_to_line": 0.0334348005999381,
+    "median_vertical": 0.0726093633993588,
+    "share_near_training": 0.2725
+   },
+   "3-32-1": {
+    "median_to_training": 0.064172732956668,
+    "median_to_line": 0.0225932051613823,
+    "median_vertical": 0.048003481452817104,
+    "share_near_training": 0.395
+   },
+   "3-32-2": {
+    "median_to_training": 0.06100790478218521,
+    "median_to_line": 0.023393101517673723,
+    "median_vertical": 0.05215753485412847,
+    "share_near_training": 0.4105
+   },
+   "3-64-0": {
+    "median_to_training": 0.06768821213038251,
+    "median_to_line": 0.02984175016532646,
+    "median_vertical": 0.06146509523883109,
+    "share_near_training": 0.333
+   },
+   "3-64-1": {
+    "median_to_training": 0.0759544659898825,
+    "median_to_line": 0.042385113055573534,
+    "median_vertical": 0.09174261071358222,
+    "share_near_training": 0.254
+   },
+   "3-64-2": {
+    "median_to_training": 0.0657392395487573,
+    "median_to_line": 0.029167314347943618,
+    "median_vertical": 0.060646760752800566,
+    "share_near_training": 0.3365
+   }
+  }
+ },
+ "run_seconds": 111.5
+}
