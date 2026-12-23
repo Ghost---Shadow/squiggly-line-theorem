@@ -8,7 +8,7 @@ The reading order lives only in `book/tools/chapters.py`. A reference by number 
 (it did on 19 and 20 Dec 2026), so prose names a chapter by its title and links to its page:
 "the chapter [Slope](../slope/README.md)". The converter handles "chapter 5", "Chapter 5", "chapters 3, 4 and 5" and
 "chapters 3 to 8" (the range becomes "the chapters [A](..) to [B](..)"), also inside an existing link
-("[chapter 6](../nearness/README.md)"). It leaves fenced blocks, inline code, PROGRESS.md, release notes, hand-off
+("[chapter 6](../nearness/README.md)"). It leaves fenced blocks, inline code, the folder progress/, release notes, hand-off
 notes and dated proposals alone: they record what was true on their day. In notebooks it rewrites Markdown cells only
 (the checks in code cells print their own text). In Lean files it rewrites comments, with the title in quotes and no link.
 Standard library only.
@@ -24,7 +24,8 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "book" / "tools"))
 from chapters import CHAPTERS  # noqa: E402
 
-SKIP_PARTS = ("PROGRESS", "release-notes", "handoff", "proposals/", "answer-keys", "/build/", ".lake")
+# "progress/" holds the checklist and its weekly files (progress-YYYYMMDD.md): dated records, like PROGRESS.md
+SKIP_PARTS = ("PROGRESS", "progress/", "release-notes", "handoff", "proposals/", "answer-keys", "/build/", ".lake")
 ALLOWED_PLAIN = {"scripts/link_chapter_references.py"}
 SEP = r"(?:,\s*and|,|\band\b|\bor\b|\bto\b|–|-)"
 REF = re.compile(r"(?i)\b(chapters?)(\s+)(\d+(?:\s*" + SEP + r"\s*\d+)*)(?![\d.]*\d)")
