@@ -4,6 +4,12 @@
 **Experiments:** [`nearness_in_use.ipynb`](nearness_in_use.ipynb), with the predictions written before the first run in [`PREDICTIONS-nearness-in-use.md`](PREDICTIONS-nearness-in-use.md) and before the later runs in [`PREDICTIONS-nearness-in-use-followup.md`](PREDICTIONS-nearness-in-use-followup.md) and [`PREDICTIONS-nearness-in-use-followup-2.md`](PREDICTIONS-nearness-in-use-followup-2.md); for Theorems 3, 11 and 12, [`PREDICTIONS-nearness-in-use-proved-theorems.md`](PREDICTIONS-nearness-in-use-proved-theorems.md).
 **In the repository:** the fuller chapter beside this page is [Neighbours](../neighbours/README.md).
 
+> **Why it matters.** The distance you choose decides which neighbour is near, and so what the method
+> answers.
+>
+> **Where it fits.** The full page behind [Neighbours](../neighbours/README.md).
+> [Counting](../counting/README.md) follows.
+
 > Three common methods use nothing but the distance between points: copy the
 > label of the nearest example (nearest neighbours), group points round their
 > nearest centre (k-means), and score pairs by how near they are (contrastive

@@ -1,5 +1,12 @@
 # Long context: the dropped share and the key-value cache
 
+> **Why it matters.** What a dropped token costs and what a cache may keep are two facts about averages
+> and layers that need no new model.
+>
+> **Where it fits.** A companion page to [Keeping what was
+> computed](../keeping-what-was-computed/README.md). [Putting less in](../putting-less-in/README.md)
+> follows.
+
 Written on 2 Dec 2026. Every proof below is in
 [`book/connection-to-transformers/attending-to-less/LongContext.lean`](../attending-to-less/LongContext.lean).
 The items are B4, C1 and D1 of [the proposal of 1 Dec 2026](../../proposals/proposal-20261201.md).

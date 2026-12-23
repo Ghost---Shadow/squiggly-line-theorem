@@ -2,6 +2,12 @@
 
 **Proofs:** [`Oscillation.lean`](../../the-squiggly-line-theorem/nearness/Oscillation.lean), [`SineCloser.lean`](../../the-squiggly-line-theorem/the-sine/SineCloser.lean).
 
+> **Why it matters.** It was once said that training cannot use the nearness that squiggles buy. That
+> was too strong, and this page says why.
+>
+> **Where it fits.** A detail of the Learning claim for sines, after [What the loss cannot
+> see](../../the-squiggly-line-theorem/the-blind-loss/README.md).
+
 Notes from 11 Nov 2026. This corrects a slogan used earlier in this project:
 "a squigglier curve is closer to the data, in a direction training cannot
 use". That was too strong. Each statement below is marked **proved** (in

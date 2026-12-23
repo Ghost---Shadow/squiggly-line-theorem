@@ -4,6 +4,14 @@
 **Experiments:** [`bias_variance.ipynb`](bias_variance.ipynb), with its [predictions, written before the run](PREDICTIONS-bias-variance.md).
 **In the repository:** the longer chapter beside this page is [Bias and variance](../bias-and-variance/README.md).
 
+> **Why it matters.** The trade-off between underfitting and overfitting is real, but the dial that
+> moves it need not be the size of the model.
+>
+> **Where it fits.** The full page behind [Bias and variance](../bias-and-variance/README.md). [Weight
+> decay and early
+> stopping](../../fundamentals-weight-decay-and-early-stopping/weight-decay-and-early-stopping/README.md)
+> looks at the dials people use.
+
 > Regularise more and you underfit, less and you overfit. The expected
 > squared error of a fit is its bias squared plus its variance. A floor
 > added under every strength raises the first and lowers the second. So the
@@ -70,8 +78,8 @@ moves away from 2 (bias), and the two answers move together (variance).*
 A floor is a number added to every strength. Three things in training do it.
 
 - **Weight decay.** The fit that weight decay rests at divides by the strength plus the
-  decay (**proved**: `weight_decay_is_spare_parameters`, when the residual lies along one
-  direction).
+  decay (**proved**: `decay_step_rests_at_the_weight_decay_fit`, when the residual lies along one direction,
+and `weight_decay_is_spare_parameters` for the answer at a new input).
 - **Spare parameters.** Extra features of the same strength in every direction add that
   strength to each (**proved**: `strengths_add` and `benign_overfitting`).
 - **Stopping early.** Close to a floor, and not the same. After `n` steps, gradient
@@ -248,8 +256,8 @@ product, and `GET_SPLIT_FIT` is the weight vector
 
 **Why it is true.** The dot product with `Aᵀ` of a vector is the dot product of `A` times
 the input with that vector. The two terms then separate. This theorem has no hypotheses: it
-is about that weight vector. That the vector fits the labels needs `signal` and `noise` to
-be eigenvectors of the kernel with those strengths (**proved**:
+is about that weight vector. That the vector fits the labels needs `signal` and `noise` to be eigenvectors of the kernel with those strengths, neither
+zero, and the starting error to be signal plus noise (**proved**:
 `split_fit_fits_signal_and_noise`), and no other fit is nearer to the start (**proved**:
 `split_fit_is_the_nearest_fit`). Add spare features and both strengths rise by their
 strength: that is the floor of Theorem 1 (**proved**: `benign_overfitting`).
@@ -352,7 +360,7 @@ two directions the best floor is another number. A best floor satisfies
 `target² × signal strength × floor × (noise strength + floor)³ = noise² × (signal strength + floor)³`,
 with `target` the true signal term and `noise²` the mean square of the noise overlap
 (set the derivative to zero). When the noise strength is under four times the signal strength,
-that equation has one root and it is the best floor (**proved**):
+that equation has one root among floors of 0 or more, and it is the best floor (**proved**):
 
 ```lean
 theorem the_best_floor_with_two_directions_is_the_only_root_and_the_minimum
@@ -405,7 +413,7 @@ give if the two set-ups were confused.*
 ## 9. Theorem 6: a small enough floor beats no floor
 
 **In plain words.** Put the signal and the noise along two directions. Then some floor
-always beats none, and the theorem says which floors are small enough: at most the noise
+always beats none, and the theorem says which floors above 0 are small enough: at most the noise
 strength, with `2 × target² × noise strength³ × floor` under
 `noise variance × signal strength²`. Here `target` is the true signal term and the noise
 variance is the mean square of the noise overlap.
@@ -517,7 +525,7 @@ from 0.99 to 3.95, as it should.*
 
 ## 12. Many directions
 
-With many directions each has its own bias and its own variance. At a new input the answer
+**In plain words.** With many directions each has its own bias and its own variance. At a new input the answer
 is one number, so **the biases add before they are squared**, and the variances add if the
 noise in different directions is independent:
 
@@ -559,7 +567,7 @@ theorem expected_squared_error_splits_over_many_directions_with_uncorrelated_noi
     mean_squared_error = summed_bias ^ 2 + summed_variance := by
 ```
 
-The errors add to one number that is a fixed bias plus a weighted sum of the noises, so
+**Why it is true.** The errors add to one number that is a fixed bias plus a weighted sum of the noises, so
 Theorem 2 applies, and in the square of the weighted sum every product of two different noises
 averages to zero.
 
@@ -599,9 +607,8 @@ the floor. Double descent also moves the strengths.
 
 Variance is paid for in travel (**argued**). Fitting noise along a weak direction means
 moving far in weight space. A far move *can* disturb the function widely. The theorem
-points one way only: a short trip keeps the change small at every input (**proved**:
-`fit_near_the_start_is_tame_everywhere`, at most the length of the feature vector times the
-travel). Nothing says that a long trip must disturb the function everywhere. One narrow
+points one way only: when the kernel has an inverse, some fit changes the answer at every input
+by at most the length of the feature vector times the travel (**proved**: `fit_near_the_start_is_tame_everywhere`). Nothing says that a long trip must disturb the function everywhere. One narrow
 feature of tiny height needs a huge weight to fit one noisy label, and it changes the
 function only near that point (**argued**).
 
@@ -646,7 +653,7 @@ variance" did not.
 - **Do not train with no decay at all on noisy labels.** (**proved**: Theorem 6, for the
   two-direction model; **measured** on one small network; **argued** beyond them.)
 - **Read a failed fit both ways.** Too high a floor loses weak patterns. Too low a floor
-  lets noise in along weak directions. (**proved**: Theorems 6 and 7.)
+  lets noise in along weak directions. (**proved**: Theorems 7 and 8.)
 - **In a deep network, sweep the decay.** Do not assume that less decay means less bias.
   (**measured**, one network, one seed.)
 
@@ -666,8 +673,8 @@ conjecture. See [the audit](../../what-is-not-here/an-audit-of-the-connections/R
 - **Correlated noise over many directions.** Section 12 needs noises that are uncorrelated in
   pairs. With correlation the cross terms stay, and the sum of the variances is no longer the
   variance; no theorem here handles the covariance matrix.
-- **The best floor when the noise direction is strong.** With a noise strength of four times the
-  signal strength or more, the equation can have three roots, and which dip is lower depends on
+- **The best floor when the noise direction is strong.** With a noise strength above four times the
+signal strength, the equation can have three roots, and which dip is lower depends on
   the numbers: no closed form is known to this page. The range of floors of Theorem 6 is not the
   whole set of floors that beat none; in the way: the two rough bounds in its proof.
 - **Many weights of a real fit.** The statement about a real fit is for one weight. For several,
@@ -712,8 +719,8 @@ jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.kernel
 ## Key takeaways
 
 **The big picture.** A floor under every strength trades one error for another. It takes a
-share of the signal (bias) and divides the noise (variance). The two add exactly when the
-noise has mean zero. Model size matters through what it does to the strengths and the
+share of the signal (bias) and divides the noise (variance). The two add, with nothing left
+over, when the noise has mean zero. Model size matters through what it does to the strengths and the
 floor.
 
 - **Theorem 1.** Signal and noise along two directions: error = bias² + variance.

@@ -1,5 +1,10 @@
 # Literature Survey: Squiggly Line Conjecture
 
+> **Why it matters.** Older work on the same ideas deserves to be named, and early claims of this
+> project need their corrections beside them.
+>
+> **Where it fits.** An aside: a record of related work from the time the conjecture was open.
+
 > **Note.** This survey was written while the conjecture was still open, as
 > related work for a paper draft that has since been removed. Several of the
 > empirical claims it originally related to this literature (the α ≈ 0.42 power
@@ -38,13 +43,13 @@
 ## 3. Overparameterization Theory
 
 - **Allen-Zhu et al. (2019) - "Learning and generalization in overparameterized neural networks, going beyond two layers" (NeurIPS 2019)**
-- **Subquadratic Overparameterization for Shallow Neural Networks (NeurIPS 2021)** - Discusses width scaling quadratically with the number of training data under standard initialization
+- **Song, Ramezani-Kebrya, Pethick, Eftekhari & Cevher (2021) - "Subquadratic Overparameterization for Shallow Neural Networks" (NeurIPS 2021)** - Discusses width scaling quadratically with the number of training data under standard initialization
 
 ## 4. Double Descent & Benign Overfitting
 
 - **Nakkiran et al. (2019) [@nakkiran2019deep] - "Deep Double Descent: Where Bigger Models and More Data Hurt" (ICLR 2020)** - A variety of modern deep learning tasks exhibit a "double-descent" phenomenon in model size
-- **Benign overfitting in deep neural networks under lazy training (ICML 2023)**
-- **NeurIPS 2023 Tutorial: Reconsidering Overfitting in the Age of Overparameterized Models**
+- **Zhu, Liu, Chrysos, Locatello & Cevher (2023) - "Benign Overfitting in Deep Neural Networks under Lazy Training" (ICML 2023)**
+- **Frei, Muthukumar & Yang (2023) - "Reconsidering Overfitting in the Age of Overparameterized Models" (NeurIPS 2023 tutorial)**
 
 ## 5. Scaling Laws
 
@@ -57,7 +62,7 @@
 
 - **Pennington & Worah (2017) - "Nonlinear random matrix theory for deep learning" (NIPS 2017)** - Incorporates pointwise nonlinearities into the moments method of random matrix theory
 - **Louart et al. (2017) - "A Random Matrix Approach to Neural Networks"** - Studies the Gram random matrix model for analyzing neural networks
-- **ICML 2021 tutorial on Random Matrix Theory and Machine Learning**
+- **Pedregosa, Paquette, Trogdon & Pennington (2021) - "Random Matrix Theory and Machine Learning" (ICML 2021 tutorial)**
 
 ## 7. Activation Patterns & Network Expressivity
 
@@ -66,8 +71,8 @@
 
 ## 8. Neural Networks and Quantum States
 
-- **Infinite Neural Network Quantum States (2023)** - Uses neural networks to represent quantum wavefunctions
-- **Ab initio quantum chemistry with neural-network wavefunctions (Nature Reviews Chemistry)**
+- **Luo & Halverson (2023) - "Infinite Neural Network Quantum States: Entanglement and Training Dynamics" (Machine Learning: Science and Technology)** - Uses neural networks to represent quantum wavefunctions
+- **Hermann, Spencer, Choo and others (2023) - "Ab initio quantum chemistry with neural-network wavefunctions" (Nature Reviews Chemistry)**
 - **Carleo & Troyer (2017) - Neural Quantum States** - Neural networks for quantum many-body problems
 
 **Relation to this project:** The quantum extension (coverage ∝ √E) is circular and contradicted by its own script; it should not be revived ([`../../details-folds/RESOLUTION/README.md §6`](../../details-folds/RESOLUTION/README.md)).
@@ -82,8 +87,8 @@
 
 ## 10. Geometric Deep Learning
 
-- **Geometric Intelligence Lab publications** - Geometric signatures in neural networks
-- **NeurIPS 2022 Workshop: Symmetry and Geometry in Neural Representations**
+- **Geometric Intelligence Lab (Nina Miolane, UC Santa Barbara), list of publications** - Geometric signatures in neural networks (a lab's list and not one paper, so it has no year)
+- **Sanborn, Shewmake, Azeglio, Di Bernardo & Miolane (2022) - "Symmetry and Geometry in Neural Representations" (NeurIPS 2022 workshop)**
 
 ## References
 

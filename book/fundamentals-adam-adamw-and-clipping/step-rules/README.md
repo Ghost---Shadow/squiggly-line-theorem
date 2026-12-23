@@ -4,6 +4,13 @@
 **Experiments:** [`step_rules.ipynb`](step_rules.ipynb), with its [predictions](PREDICTIONS-step-rules.md) and [follow-up predictions](PREDICTIONS-step-rules-followup.md); [predictions for Theorems 7, 16, 19 and 22](PREDICTIONS-step-rules-proved-theorems.md).
 **In the repository:** the chapter [Adam, AdamW and clipping](../adam-and-clipping/README.md) tells the same proofs more gently.
 
+> **Why it matters.** The settings of an optimiser change how far the weights travel and where they can
+> end up. This page states what each rule does, one at a time.
+>
+> **Where it fits.** The full page behind [Adam, AdamW and clipping](../adam-and-clipping/README.md).
+> [Skips and
+> normalisation](../../fundamentals-skips-and-normalisation/skips-and-normalisation/README.md) follows.
+
 > Most networks are not trained with plain gradient descent. Adam rescales
 > each weight's gradient, so only its sign is left. AdamW keeps weight decay
 > outside that rescaling. Clipping puts a cap on how far a step can go.

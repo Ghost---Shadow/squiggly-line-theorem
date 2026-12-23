@@ -7,6 +7,29 @@ notes [`../../fundamentals-attention/attention/README.md`](../../fundamentals-at
 [`network-slope.md`](../../connection-to-the-shape-of-a-network/network-slope/README.md).
 **You need:** the chapters [Slope](../../the-squiggly-line-theorem/slope/README.md), [Averages](../../a-map/averages/README.md) and [Attention](../../fundamentals-attention/attention/README.md).
 
+> **Why it matters.** The temperature dial changes a model's answers a great deal. This page says what
+> it does to the shares and to the slope.
+>
+> **Where it fits.** A tool about softmax, after
+> [Attention](../../fundamentals-attention/attention/README.md). [Neighbours](../neighbours/README.md)
+> follows.
+
+## The main claim
+
+> As the temperature falls, the average score of a sample never falls,
+> and the top score takes nearly all the share.
+
+**The picture** is in [An example you can do by hand](#an-example-you-can-do-by-hand), and **the Lean statement** is in [The statement](#the-statement).
+
+The pages after this one are details, and optional:
+
+- [Neighbours](../neighbours/README.md)
+- [Nearness in use: neighbours, k-means, contrastive learning](../nearness-in-use/README.md)
+- [Counting](../counting/README.md)
+- [Counting: why a model can draw six fingers](../counting-six-fingers/README.md)
+- [Same kernel, same predictions](../same-kernel/README.md)
+- [Same kernel, same predictions (early access)](../same-kernel-early-access/README.md)
+
 ## The idea
 
 Anyone who has sampled text from a language model has met the

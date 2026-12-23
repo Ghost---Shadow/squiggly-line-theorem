@@ -1138,7 +1138,7 @@ and 5.78 learning rates at steps 2, 10 and 1000, equal to the ceiling to 2 in
 10¹⁴. No step of 200 random gradient histories of length 100 was above the
 ceiling, and a constant gradient gave steps of `g / (g + eps)` learning rates.
 
-![The ceiling of the step, in learning rates, against the step count, rising from 1 towards about 7.3, with the steps of torch.optim.Adam on the worst gradients on it and on a constant gradient at 1.](adam-ceiling.png)
+![The ceiling of the step, in learning rates, against the step count, rising from 1 towards about 7.1, with the steps of torch.optim.Adam on the worst gradients on it and on a constant gradient at 1.](adam-ceiling.png)
 
 > **Key takeaway.** Adam's step is not bounded by the learning rate after step
 > one. With the default decays the ceiling is 7.1 learning rates at 3000 steps

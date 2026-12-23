@@ -78,8 +78,10 @@ theorem loop_with_a_step_counter_runs_the_later_layers
     (earlier_layers later_layers : LayerStack State)
     (state : State) :
     let all_layers := earlier_layers ++ later_layers
-    RUN_LOOP (ADD_STEP_COUNTER all_layers) later_layers.length (earlier_layers.length, state)
-      = (earlier_layers.length + later_layers.length, RUN_LAYERS later_layers state) := by
+    RUN_LOOP (ADD_STEP_COUNTER all_layers) later_layers.length
+        (earlier_layers.length, state)
+      = (earlier_layers.length + later_layers.length,
+          RUN_LAYERS later_layers state) := by
   unfold_named_pieces
   -- Induction on the later layers: one loop runs the next layer and moves the
   -- counter on by one, and what is left is the same claim for the rest.
@@ -190,7 +192,8 @@ theorem the_tent_loop_fits_any_target_after_a_small_warp
     ∃ warp : ℝ → ℝ, ∀ input ∈ unit_interval,
       let stays_in_unit := warp input ∈ unit_interval
       let moves_a_little := |input - warp input| ≤ max_shift
-      let hits_the_target := RUN_LOOP APPLY_TENT loop_count (warp input) = target input
+      let hits_the_target := RUN_LOOP APPLY_TENT loop_count (warp input)
+          = target input
       stays_in_unit ∧ moves_a_little ∧ hits_the_target :=
   tent_layers_fit_any_target_after_a_small_warp loop_count target target_stays_in_unit
 
@@ -247,7 +250,8 @@ theorem retained_tent_loops_with_weights_one_over_four_to_the_loop_leave_the_par
     let weights : ℕ → ℝ := fun loop => 1 / 4 ^ (loop + 1)  -- one over the square of the frequency 2 ^ (loop + 1)
     let readout := READ_RETAINED_TENT_LOOPS weights loop_count input
     let last_output := RUN_LOOP APPLY_TENT loop_count input
-    input * (1 - input) = readout + last_output * (1 - last_output) / 4 ^ loop_count := by
+    input * (1 - input)
+        = readout + last_output * (1 - last_output) / 4 ^ loop_count := by
   unfold_named_pieces
   unfold READ_RETAINED_TENT_LOOPS RUN_LOOP
   -- Each extra loop folds the leftover parabola once more, and the fold splits
@@ -430,7 +434,8 @@ theorem scaling_the_retained_outputs_does_not_change_what_a_readout_can_reach
     (input : ℝ) :
     let rescaled_weights : ℕ → ℝ := fun loop => weights loop / scales loop
     ∑ loop ∈ Finset.range loop_count,
-        rescaled_weights loop * (scales loop * RUN_LOOP APPLY_TENT (loop + 1) input)
+        rescaled_weights loop
+            * (scales loop * RUN_LOOP APPLY_TENT (loop + 1) input)
       = READ_RETAINED_TENT_LOOPS weights loop_count input := by
   unfold_named_pieces
   unfold READ_RETAINED_TENT_LOOPS
@@ -457,12 +462,14 @@ theorem each_loop_multiplies_the_distance_to_the_answer_by_the_shrink_factor
     {answer : State}
     (shrink_factor_is_not_negative : 0 ≤ shrink_factor)
     (layer_shrinks :
-      ∀ state other, dist (layer state) (layer other) ≤ shrink_factor * dist state other)
+      ∀ state other, dist (layer state) (layer other)
+          ≤ shrink_factor * dist state other)
     (layer_keeps_the_answer : layer answer = answer)
     (start : State)
     (loop_count : ℕ) :
     let state_after_loops := RUN_LOOP layer loop_count start
-    dist state_after_loops answer ≤ shrink_factor ^ loop_count * dist start answer := by
+    dist state_after_loops answer
+        ≤ shrink_factor ^ loop_count * dist start answer := by
   unfold_named_pieces
   -- One more loop applies the layer once to the earlier state. The layer
   -- leaves the answer alone, so that step shrinks the distance by the factor.
@@ -492,7 +499,8 @@ theorem last_step_bounds_the_distance_to_the_answer
     {answer : State}
     (shrink_factor_is_below_one : shrink_factor < 1)
     (layer_shrinks :
-      ∀ state other, dist (layer state) (layer other) ≤ shrink_factor * dist state other)
+      ∀ state other, dist (layer state) (layer other)
+          ≤ shrink_factor * dist state other)
     (layer_keeps_the_answer : layer answer = answer)
     (state : State) :
     let last_step   := dist state (layer state)
@@ -532,14 +540,18 @@ theorem looped_answer_slope_is_at_most_input_slope_over_one_minus_shrink_factor
     (shrink_factor_is_below_one : shrink_factor < 1)
     (layer_shrinks :
       ∀ input state other,
-        dist (layer input state) (layer input other) ≤ shrink_factor * dist state other)
+        dist (layer input state) (layer input other)
+            ≤ shrink_factor * dist state other)
     (layer_follows_the_input :
       ∀ input other_input state,
-        dist (layer input state) (layer other_input state) ≤ input_slope * dist input other_input)
-    (layer_keeps_the_answer : ∀ input, layer input (answer input) = answer input)
+        dist (layer input state) (layer other_input state)
+            ≤ input_slope * dist input other_input)
+    (layer_keeps_the_answer : ∀ input, layer input (answer input)
+        = answer input)
     (input other_input : Input) :
     let answer_slope := input_slope / (1 - shrink_factor)
-    dist (answer input) (answer other_input) ≤ answer_slope * dist input other_input := by
+    dist (answer input) (answer other_input)
+        ≤ answer_slope * dist input other_input := by
   unfold_named_pieces
   -- Go from one answer to the other in two legs: change the input with the
   -- state held, then change the state with the input held.
@@ -571,10 +583,12 @@ theorem mixing_the_input_back_in_makes_a_shrinking_loop
     {average : Space → Space}
     {mix : ℝ}
     (mix_is_not_negative : 0 ≤ mix)
-    (average_never_spreads : ∀ state other, dist (average state) (average other) ≤ dist state other)
+    (average_never_spreads : ∀ state other, dist (average state) (average other)
+        ≤ dist state other)
     (input : Space)
     (state other : Space) :
-    let layer : Layer Space := fun tokens => (1 - mix) • input + mix • average tokens
+    let layer : Layer Space :=
+        fun tokens => (1 - mix) • input + mix • average tokens
     dist (layer state) (layer other) ≤ mix * dist state other := by
   unfold_named_pieces
   -- The input part is the same for both states and drops out; what is left is

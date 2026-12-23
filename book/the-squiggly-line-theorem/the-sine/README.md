@@ -10,9 +10,9 @@
 
 > **Why it matters.** This is the main result of the book, for the simplest curves there are. Turn the squiggliness of a sine up and the curve gets closer to its data, steeper by the same factor, and no better in loss at the start. That settles two of the three claims of the squiggly line conjecture, and it shows why the third one fails.
 >
-> **Where it fits.** The first chapter, and the only one you must read. Everything else in Part I is a detail of this page: the chapter [A model that learns](../a-model-that-learns/README.md) trains a model with parameters and checks the four claims for it, the chapter [Two distances](../two-distances/README.md) draws the two distances and states the conjecture, the chapter [Slope](../slope/README.md) proves the slope bound, the chapter [Nearness](../nearness/README.md) the reach, the chapter [What the loss cannot see](../the-blind-loss/README.md) the blind loss, and the chapter [The theorem for any function](../any-function/README.md) shows that sines are not special. Take our word for the claims, and follow a link when you want to see why.
+> **Where it fits.** The first chapter, and the only one you must read. Everything else in this part is a detail of this page: the chapter [A model that learns](../a-model-that-learns/README.md) trains a model with parameters and checks the four claims for it, the chapter [Two distances](../two-distances/README.md) draws the two distances and states the conjecture, the chapter [Slope](../slope/README.md) proves the slope bound, the chapter [Nearness](../nearness/README.md) the reach, the chapter [What the loss cannot see](../the-blind-loss/README.md) the blind loss, and the chapter [The theorem for any function](../any-function/README.md) shows that sines are not special. Take our word for the claims, and follow a link when you want to see why.
 
-## The idea
+## The statement
 
 Take one family of curves:
 
@@ -30,8 +30,9 @@ measures. The **nearest distance** is the distance to the nearest point of
 the curve in any direction, and it is what the eye sees
 (the chapter [Two distances](../two-distances/README.md) draws both).
 
-Turn the dial up and four things are true. The chapter that proves each one is in
-brackets, and none of them is needed to follow this page.
+The theorem is one statement with four claims. Turn the dial up and all four
+are true. The chapter that proves each one is in brackets, and none of them
+is needed to follow this page.
 
 1. **The distance is squeezed between two bounds.** A sine passes every
    height of its band within half a wave, so the nearest distance is at
@@ -48,22 +49,19 @@ brackets, and none of them is needed to follow this page.
    (the chapter [Nearness](../nearness/README.md)).
 
 That is the squiggly line theorem for sines. Closer, steeper, no better
-at the start, and the closeness is a distance to move.
+at the start, and the closeness is a distance to move. It asks nothing of
+training.
 
-## The statement
+These four are the claims of the theorem, not the three claims of the
+conjecture in the chapter [Two distances](../two-distances/README.md)
+(Geometry, Parameters, Learning). The table says which is which.
 
-The theorem is one statement with four claims. They are the claims of the
-theorem, not the three claims of the conjecture in the chapter [Two distances](../two-distances/README.md) (Geometry,
-Parameters, Learning). The table says which is which.
-
-| Claim of the theorem | What it says | Claim of the conjecture |
-|---|---|---|
-| 1, the distance is squeezed | the nearest distance is between two bounds that both depend on the frequency | Geometry |
-| 2, the nearest distance vanishes | on average over the data and the random phase, the nearest distance (not the vertical error) goes to zero as the frequency grows | Geometry |
-| 3, the loss is flat | the average loss is the same at every frequency | Learning: this is why it fails |
-| 4, the warp fits any target | a shift of each input by at most `PI / frequency` makes the sine equal any target in its band | none: it is what the nearness does buy, the chapter [Nearness](../nearness/README.md) |
-
-The theorem asks nothing of training.
+| Claim of the theorem | Claim of the conjecture |
+|---|---|
+| 1, the distance is squeezed | Geometry |
+| 2, the nearest distance vanishes | Geometry |
+| 3, the loss is flat | Learning: this is why it fails |
+| 4, a small shift fits any target | none: it is what the nearness does buy, the chapter [Nearness](../nearness/README.md) |
 
 ### Questions the theorem does not ask
 
@@ -497,4 +495,4 @@ statement with a Lean proof.
 - **Known.** A sine with a uniform random phase has the same one-point distribution at every
   input and every frequency, a textbook fact about stationary random processes.
 
-Previous: [Preliminaries: the words, with pictures](../../front-and-back-matter/preliminaries/README.md) · Next: [A model that learns](../a-model-that-learns/README.md)
+Previous: [Preliminaries: the words, with pictures](../../front-and-back-matter/preliminaries/README.md) · Next: [Two distances](../two-distances/README.md)

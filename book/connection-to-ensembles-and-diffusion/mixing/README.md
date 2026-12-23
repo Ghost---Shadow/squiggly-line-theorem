@@ -6,6 +6,13 @@
 note [`README.md`](../mixing-graphs-diffusion-augmentation/README.md).
 **You need:** the chapters [Averages](../../a-map/averages/README.md), [Attention](../../fundamentals-attention/attention/README.md) and [Ensembles and the ideal denoiser](../ensembles-and-the-denoiser/README.md).
 
+> **Why it matters.** Graph layers, noise schedules, data mixing and guidance look like separate tricks.
+> Most are averages, and that fixes what they can do to slope.
+>
+> **Where it fits.** An application of [Averages](../../a-map/averages/README.md). [Mixing: graph
+> networks, diffusion schedules, augmentation,
+> guidance](../mixing-graphs-diffusion-augmentation/README.md) has the statements in full.
+
 ## The idea
 
 The chapter [Attention](../../fundamentals-attention/attention/README.md) showed that tokens under attention are pulled together, and

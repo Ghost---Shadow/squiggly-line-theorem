@@ -111,11 +111,10 @@
    "median_gap": 2.7564711128192667
   },
   "C4 with only the inner weights shuffled": {
-   "check_fails_as_predicted": false,
-   "detail": "98.4% of the 1 000 networks differ by more than 1e-6; among the 984 whose shuffle moved a unit, 100.0%",
-   "share_differ": 0.984,
-   "shuffles_that_moved_no_unit": 16,
-   "share_differ_among_moving_shuffles": 1.0
+   "check_fails_as_predicted": true,
+   "detail": "100.0% of the 1 000 networks differ by more than 1e-6",
+   "share_differ": 1.0,
+   "orders_drawn_again_because_they_moved_no_unit": 34
   },
   "C5 for a pair that is not balanced": {
    "check_fails_as_predicted": true,
@@ -740,5 +739,5 @@
    }
   }
  },
- "run_time_seconds": 13.9
+ "run_time_seconds": 39.1
 }

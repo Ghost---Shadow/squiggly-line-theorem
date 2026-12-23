@@ -5,6 +5,13 @@
 picture with ReLUs". The page with the sine waves is [`../../connection-to-double-descent/double-descent-as-the-travel-peak/README.md`](../../connection-to-double-descent/double-descent-as-the-travel-peak/README.md). There is no
 Lean for this page.
 
+> **Why it matters.** The comparison of waves by their height and frequency has a counterpart made of
+> bent lines. Seeing it shows that the story does not depend on sines.
+>
+> **Where it fits.** The Geometry and Parameters claims for ReLU features with frozen first layers. It
+> follows the bridge page and leads into [How many different features a ReLU layer has at the training
+> points](../relu-rank/README.md).
+
 The sine-wave picture compares waves of height 1 with waves of height `1/k`. This page asks what the same
 picture looks like with ReLUs.
 

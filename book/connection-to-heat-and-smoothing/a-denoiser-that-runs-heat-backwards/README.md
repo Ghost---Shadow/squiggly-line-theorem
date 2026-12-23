@@ -4,6 +4,12 @@
 **Experiments:** [`heat_backwards.ipynb`](heat_backwards.ipynb) and, for Section 12, [`linear_denoiser.ipynb`](linear_denoiser.ipynb) and [`matrix_denoiser.ipynb`](matrix_denoiser.ipynb) ([predictions](PREDICTIONS-heat-backwards-matrix.md)), with the predictions written before each run in [`PREDICTIONS-heat-backwards.md`](PREDICTIONS-heat-backwards.md), [`PREDICTIONS-linear-denoiser.md`](PREDICTIONS-linear-denoiser.md) and [`PREDICTIONS-linear-denoiser-followup.md`](PREDICTIONS-linear-denoiser-followup.md).
 **In the repository:** the ideal denoiser is defined in [`Averaging.lean`](../../connection-to-transformers/test-time-compute/Averaging.lean), heat in [`HeatEquation.lean`](../heat/HeatEquation.lean), the squeeze in [`Compression.lean`](../../the-squiggly-line-theorem/any-function/Compression.lean), the matrix denoiser in [`MatrixDenoiser.lean`](MatrixDenoiser.lean).
 
+> **Why it matters.** A diffusion model removes noise step by step. This page reads that as heat run
+> backwards and says what the steepness costs.
+>
+> **Where it fits.** A use of the heat pages on diffusion, linked to [Ensembles and the ideal
+> denoiser](../../connection-to-ensembles-and-diffusion/ensembles-and-the-denoiser/README.md).
+
 > Add noise from a bell curve to the points of a data set. Whatever you then measure on the
 > points is heated: every wave in it fades by `exp(−frequency² × time)`. A denoiser takes a
 > noisy point back towards where it came from. That sounds like heat run backwards, and it
@@ -961,7 +967,9 @@ predicted. More points did not give the steep line to this network in 30 000 ste
 0.66, 0.48, 0.40 and 0.33 with 8, 16, 32 and 64 points. It did not rise with more points
 (the prediction held), and at 8 points it stayed under the 0.9 that counts as copying (the
 prediction **failed**). With three times as many steps the shares at 8 points were 0.91,
-0.63 and 0.71: one network of three copies, the median does not
+0.63 and 0.71: one network of three copies, the median does not (the 30 000-step run, repeated in that second
+notebook, gave 0.25, 0.51 and 0.83 where the first gave 0.22, 0.66 and 0.89, so the share moves this much between
+two runs of one setting)
 ([`heat_followups_copying_long.ipynb`](heat_followups_copying_long.ipynb), a second
 prediction written after the first failed, and also **failed**). Reported with no
 prediction: on fresh points of the line the denoising loss of the longer training was
@@ -2036,7 +2044,9 @@ that. It prints whether each of the hypotheses P1 to P4 held against
 [`PREDICTIONS-linear-denoiser-followup.md`](PREDICTIONS-linear-denoiser-followup.md).
 Its numbers are in [`linear_denoiser_results.json`](linear_denoiser_results.json). The three
 failed checks, written again, are in
-[`linear_denoiser_rewritten.ipynb`](linear_denoiser_rewritten.ipynb) (a few seconds on a processor).
+[`linear_denoiser_rewritten.ipynb`](linear_denoiser_rewritten.ipynb) (a few seconds on a processor). All three held on new draws (seed 1). The control of the rewritten C3 did
+**not** fail (the wrong formula was off in 55.5% of the draws, where at least 90% was written), so C3 has no
+working control.
 
 ```bash
 jupyter nbconvert --to notebook --execute --inplace book/connection-to-heat-and-smoothing/a-denoiser-that-runs-heat-backwards/matrix_denoiser.ipynb

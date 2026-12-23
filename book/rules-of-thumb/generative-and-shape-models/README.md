@@ -1,5 +1,10 @@
 # Rules of thumb for generative and shape models
 
+> **Why it matters.** Models that make samples or learn shapes fail in their own ways.
+>
+> **Where it fits.** Rules for one kind of model, read after [Rules of thumb for any
+> network](../general-rules/README.md).
+
 > Rules for GANs, diffusion models, sampling, and models that learn a shape as a distance field. Read [the general checklist](../the-checklist/README.md) first: its rules hold for every
 > network, and it says how to read a rule (Practice, Model, Verdict, Read) and what the labels
 > proved, measured, argued and recollected mean. The rules of the other kinds of model are listed on
@@ -16,7 +21,7 @@
     crossings. Subtract an error margin and keep rays where it was measured (safe where the bound
     holds, **proved**; then none passed through, **measured**, one seed).
   - **Verdict:** agrees, with the factor.
-  - **Read:** [29. The distance field](../../connection-to-the-shape-of-a-network/the-distance-field/README.md), [signed distance functions](../../connection-to-the-shape-of-a-network/signed-distance/README.md), [4. Nearness](../../the-squiggly-line-theorem/nearness/README.md)
+  - **Read:** [The distance field](../../connection-to-the-shape-of-a-network/the-distance-field/README.md), [signed distance functions](../../connection-to-the-shape-of-a-network/signed-distance/README.md), [Nearness](../../the-squiggly-line-theorem/nearness/README.md)
 
 ## Generative models and sampling
 
@@ -28,7 +33,7 @@
     Where the data separates, the critic's scores have no best value (**proved**), so do not
     train it to convergence.
   - **Verdict:** agrees.
-  - **Read:** [27. Two players](../../connection-to-regularisation-losses-and-games/two-players/README.md), [the GAN game](../../connection-to-regularisation-losses-and-games/gan-game/README.md)
+  - **Read:** [Two players](../../connection-to-regularisation-losses-and-games/two-players/README.md), [the GAN game](../../connection-to-regularisation-losses-and-games/gan-game/README.md)
 - [ ] **G2. Expect two players that step together to spiral.**
   - **Practice:** GAN training oscillates.
   - **Model:** in the simplest game, two players stepping together move away from rest by
@@ -42,7 +47,7 @@
     with a penalty on the critic the players converge exactly when the maker's rate is below
     the penalty and `critic rate × (2 × penalty − maker rate) < 4` (**proved** for `x × y`).
   - **Verdict:** agrees.
-  - **Read:** [27. Two players](../../connection-to-regularisation-losses-and-games/two-players/README.md), [the GAN game](../../connection-to-regularisation-losses-and-games/gan-game/README.md)
+  - **Read:** [Two players](../../connection-to-regularisation-losses-and-games/two-players/README.md), [the GAN game](../../connection-to-regularisation-losses-and-games/gan-game/README.md)
 - [ ] **G3. Check a diffusion model for copies of its training set.**
   - **Practice:** memorisation in diffusion models.
   - **Model:** the ideal denoiser is a weighted average of the training examples, and at low
@@ -57,7 +62,7 @@
     (**measured**, the prediction of copying **failed**). Do not use the step count alone to
     judge the risk.
   - **Verdict:** agrees.
-  - **Read:** [37. Ensembles and the ideal denoiser](../../connection-to-ensembles-and-diffusion/ensembles-and-the-denoiser/README.md), [15. Averages](../../a-map/averages/README.md), [averages](../../connection-to-ensembles-and-diffusion/averaging/README.md), [a denoiser that runs heat backwards](../../connection-to-heat-and-smoothing/a-denoiser-that-runs-heat-backwards/README.md)
+  - **Read:** [Ensembles and the ideal denoiser](../../connection-to-ensembles-and-diffusion/ensembles-and-the-denoiser/README.md), [Averages](../../a-map/averages/README.md), [averages](../../connection-to-ensembles-and-diffusion/averaging/README.md), [a denoiser that runs heat backwards](../../connection-to-heat-and-smoothing/a-denoiser-that-runs-heat-backwards/README.md)
 - [ ] **G4. Read the guidance scale as a multiplier, and measure where the samples go.**
   - **Practice:** classifier-free guidance with a scale above one.
   - **Model:** one guided prediction moves `1 + w` times as far as the prompt does and, for
@@ -66,20 +71,20 @@
     they would **failed**, and it depended on the denoiser (**measured**). Measure what you care
     about, such as the distance to the other class, at several `w`.
   - **Verdict:** limits.
-  - **Read:** [38. Mixing](../../connection-to-ensembles-and-diffusion/mixing/README.md), [the mixing note](../../connection-to-ensembles-and-diffusion/mixing-graphs-diffusion-augmentation/README.md)
+  - **Read:** [Mixing](../../connection-to-ensembles-and-diffusion/mixing/README.md), [the mixing note](../../connection-to-ensembles-and-diffusion/mixing-graphs-diffusion-augmentation/README.md)
 - [ ] **G5. Use temperature as the one dial between quality and variety.**
   - **Practice:** lower the temperature for safer samples.
   - **Model:** the colder the sampler, the steeper its scores and the closer to a hard
     choice; the order of the choices never changes. **Proved.**
   - **Verdict:** agrees.
-  - **Read:** [39. Hard choices and temperature](../../connection-to-similarity-and-counting/hard-choices-and-temperature/README.md)
+  - **Read:** [Hard choices and temperature](../../connection-to-similarity-and-counting/hard-choices-and-temperature/README.md)
 - [ ] **G6. Do not trust a straight-through gradient to point the right way.**
   - **Practice:** straight-through estimators and Gumbel-softmax for discrete choices.
   - **Model:** the trick keeps the value of a step and borrows the slope of a line. The
     proofs say that and no more. A cold softmax is within a stated bound of the hard choice.
     **Proved.**
   - **Verdict:** limits.
-  - **Read:** [39. Hard choices and temperature](../../connection-to-similarity-and-counting/hard-choices-and-temperature/README.md)
+  - **Read:** [Hard choices and temperature](../../connection-to-similarity-and-counting/hard-choices-and-temperature/README.md)
 - [ ] **G7. Compare a denoising loss with its floor, one noise level at a time.**
   - **Practice:** the loss of a diffusion model is reported as one number, and it stops falling early.
   - **Model:** at each noise level the least possible error is the average spread of the

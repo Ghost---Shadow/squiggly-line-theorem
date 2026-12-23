@@ -4,6 +4,13 @@
 **Experiments:** [`averaging.ipynb`](averaging.ipynb), with its [predictions](PREDICTIONS-averaging.md) and [those for the later theorems](PREDICTIONS-averaging-proved-theorems.md).
 **In the repository:** the fuller chapter is [Ensembles and the ideal denoiser](../ensembles-and-the-denoiser/README.md).
 
+> **Why it matters.** One fact about squared error stands behind ensembles, weight averaging and
+> diffusion models.
+>
+> **Where it fits.** The full page behind [Ensembles and the ideal
+> denoiser](../ensembles-and-the-denoiser/README.md). [Mixing: graphs, noise schedules and
+> guidance](../mixing/README.md) finds more averages in disguise.
+
 > Under squared error, the best single guess is a weighted average. So an
 > ensemble is never worse than its average member, and a diffusion model's
 > ideal answer is an average of its training examples. At low noise that
@@ -258,16 +265,20 @@ theorem averaging_correlated_samples_stalls_at_the_shared_part
     (truth bias : ℝ)
     {noise_variance shared_share : ℝ}
     (noise_has_mean :
-      ∀ sample, Integrable (fun outcome => noise outcome sample) sampling_distribution)
+      ∀ sample, Integrable (fun outcome => noise outcome sample)
+          sampling_distribution)
     (noise_mean_zero :
       ∀ sample, ∫ outcome, noise outcome sample ∂sampling_distribution = 0)
     (products_have_mean :
-      ∀ sample other, Integrable (fun outcome => noise outcome sample * noise outcome other)
+      ∀ sample other, Integrable
+          (fun outcome => noise outcome sample * noise outcome other)
         sampling_distribution)
     (noise_is_correlated :
       ∀ sample other,
-        ∫ outcome, noise outcome sample * noise outcome other ∂sampling_distribution
-          = if sample = other then noise_variance else shared_share * noise_variance) :
+        ∫ outcome, noise outcome sample * noise outcome other
+            ∂sampling_distribution
+          = if sample = other then noise_variance
+              else shared_share * noise_variance) :
     let sample_count : ℝ := Fintype.card Samples
     let average_of_samples : Outcomes → ℝ :=
       fun outcome => (∑ sample, (truth + bias + noise outcome sample)) / sample_count
@@ -347,6 +358,38 @@ Shares 2 and −1 rose above it by up to 7.9. Random scores disagree far more th
 so the size of the gain says nothing about real ensembles.*
 
 > **Key takeaway.** Averaging logits cannot lose on log loss against the average member.
+
+### Samples of one model, at test time
+
+The members of an ensemble can also be samples of one trained model, drawn when it is used:
+dropout left on, or answers sampled at a temperature. The average keeps the bias of the model and
+divides only the noise by the count. If the samples are used as tries for a checker, or vote, the
+arithmetic changes: for a vote of `k` independent samples that are each right with chance
+`p ≥ 1/2`, the majority is not right with chance at most `exp(−2k (p − 1/2)²)` (**proved**):
+
+```lean
+theorem majority_of_any_number_of_samples_is_wrong_with_chance_at_most_hoeffding
+    {Outcomes : Type*} [MeasurableSpace Outcomes]
+    (chance : Measure Outcomes) [IsProbabilityMeasure chance]
+    (right : ℕ → Outcomes → ℝ)
+    (right_chance : ℝ) (beats_a_coin : 1 / 2 ≤ right_chance)
+    (answers_are_measurable : ∀ k, AEMeasurable (right k) chance)
+    (answers_are_yes_or_no : ∀ k, ∀ᵐ outcome ∂chance, right k outcome ∈ Set.Icc (0 : ℝ) 1)
+    (each_is_right_with_the_chance : ∀ k, ∫ outcome, right k outcome ∂chance = right_chance)
+    (answers_are_apart : iIndepFun right chance)
+    (vote_count : ℕ) :
+    let majority_is_not_right :=
+      {outcome | ∑ k ∈ Finset.range vote_count, right k outcome ≤ vote_count / 2}
+    chance.real majority_is_not_right
+      ≤ Real.exp (-(2 * vote_count * (right_chance - 1 / 2) ^ 2)) := by
+```
+
+A small dropout network, one data set, 3 seeds, **measured**: the error of the average of `k`
+samples followed `bias² + v / k`, and an exact checker picking the best of 64 had less than a
+sixth of the error of their average. The page
+[Test-time compute](../../connection-to-transformers/test-time-compute/README.md) takes up votes, checkers, loops and one budget.
+
+![Left, the truth, the average of 200 dropout samples of a small network and its output with dropout off. Right, the mean squared error of the average of k samples against k, on the line bias squared plus v over k.](../../connection-to-transformers/test-time-compute/ttc-network-samples.png)
 
 ## 5. Weight averaging and the moving average
 

@@ -1,8 +1,15 @@
 # Mode connectivity: when two fits are joined by a straight line
 
 **Proofs:** [`ShuffledUnits.lean`](ShuffledUnits.lean), [`ModeConnectivity.lean`](../../connection-to-ensembles-and-diffusion/averaging/ModeConnectivity.lean).
-**Experiments:** [`mode_connectivity.ipynb`](mode_connectivity.ipynb), with the predictions written before the run in [`PREDICTIONS-mode-connectivity.md`](PREDICTIONS-mode-connectivity.md).
+**Experiments:** [`mode_connectivity.ipynb`](mode_connectivity.ipynb), with the predictions written before the run in [`PREDICTIONS-mode-connectivity.md`](PREDICTIONS-mode-connectivity.md), and [`hill_with_activation.ipynb`](hill_with_activation.ipynb), with [its own predictions](PREDICTIONS-mode-connectivity-followup.md).
 **In the repository:** the chapter [The landscape](../the-landscape/README.md) has the short account; this page has the hill between two wide fits, what shuffling the hidden units does, and a curved path with no hill.
+
+> **Why it matters.** Whether two fits are joined depends on how the hidden units are matched. This page
+> shows the hill and the ways round it.
+>
+> **Where it fits.** The full page behind [The landscape: connected fits and collapsed
+> classes](../the-landscape/README.md). [Neural collapse: why the classes end up on a
+> simplex](../neural-collapse/README.md) is next.
 
 > Train the same network twice from different starts. Both sets of weights fit. Walk in a
 > straight line from one to the other, and the loss usually rises on the way: there is a
@@ -14,20 +21,25 @@
 > is an inner product of how much the two fits differ in each layer. A network and the
 > same network with its hidden units shuffled are one function, and the hill between them
 > is a quarter of the squared distance between the two ways of writing it; line the units
-> up and nothing is left. With two hidden units a fit and its mirror image are joined by
-> an arc on which every point fits, and with one hidden unit no such path exists.
+> up and nothing is left. With two hidden units or more any two fits are joined by a path
+> on which every point fits, and with one hidden unit a fit and its mirror image are not.
+> With an activation the hill has a second part, how far the activation bends, and both
+> parts are bounded by how far the inner weights of the two networks differ.
 > >
 > In a trained network (MNIST, one hidden layer, one seed) the hill between two separate
 > runs was 0.29 to 0.40 in training loss. Lining the units up left 8% to 13% of it, and
 > two runs from the same start had none. One prediction **failed**: the lined-up hill
-> did not halve between the widths 32 and 512.
+> did not halve between the widths 32 and 512. With five pairs of runs the median did
+> halve there, and the hill rose again beyond: at width 2 048 it was back at its height
+> for width 32.
 
 **How to read this page.** Section 1 is the idea in one picture. Section 2 fixes the
 notation, with the standard names beside the book's words, and the models as pseudocode.
-Section 3 is an example you can do by hand. Sections 4 to 8 are five theorems, the one
-with the most in it first: the hill between two wide fits, shuffled units, a curved path
-with no hill, no hill for a model linear in its weights, and the smallest hill. Section 9
-is what trained networks do, and Section 10 is what to do with it.
+Section 3 is an example you can do by hand. Sections 4 to 9 are the theorems, the one
+with the most in it first: the hill between two wide fits, shuffled units, curved paths
+with no hill, no hill for a model linear in its weights, the smallest hill, and the hill of
+a network with an activation. Section 10 is what trained networks do, and Section 11 is
+what to do with it.
 
 **Prerequisites.** **You need:** the chapter [The landscape](../the-landscape/README.md), and for
 Section 7 the chapter [The kernel](../../why-networks-obey-it/the-kernel/README.md).
@@ -36,10 +48,6 @@ Section 7 the chapter [The kernel](../../why-networks-obey-it/the-kernel/README.
 **Measured**: a number from the notebook. **Recollected**: from the literature, not checked
 here. **Argued**: a reason in words. **Open**: not known. A prediction that was written
 before a run and did not hold is reported as **failed**.
-
-> **Where it fits.** The chapter [The landscape](../the-landscape/README.md) says what the
-> set of fits of a network looks like. This page is about one question on it: when can
-> two fits be averaged, weight by weight, without losing the fit.
 
 ## 1. The idea in one picture
 
@@ -210,9 +218,9 @@ another order. For the hill, complete the square unit by unit.
 
 ![The output of a network with 8 hidden tanh units against the input from -3 to 3, a falling curve. Markers for the same network with both layers shuffled lie on the curve. A dashed grey curve for the control, with only the inner weights shuffled, is a different function.](shuffled-units.png)
 
-***Measured** by the section C4 of [`mode_connectivity.ipynb`](mode_connectivity.ipynb). Purple: one network with 8 hidden units. Blue markers: the same network with its units shuffled, which agrees to 1.5e-14 of the largest output over 1 000 networks with tanh or ReLU. Grey: the control, with the inner weights shuffled and the outer ones left in place, which is another function. The control was written to fail in 99% of the networks and failed in 98.4%: 16 of the 1 000 random shuffles moved no unit, and all 984 that moved one changed the output.*
+***Measured** by the section C4 of [`mode_connectivity.ipynb`](mode_connectivity.ipynb). Purple: one network with 8 hidden units. Blue markers: the same network with its units shuffled, which agrees to 1.5e-14 of the largest output over 1 000 networks with tanh or ReLU. Grey: the control, with the inner weights shuffled and the outer ones left in place, which is another function. The control was written to fail in 99% of the networks and fails in all 1 000. In the first run it failed in 98.4%, because 16 of the 1 000 random orders moved no unit; an order that moves no unit is now drawn again, with the threshold unchanged.*
 
-## 6. Theorem 3: with two hidden units there is a way round, and with one there is none
+## 6. Theorem 3: with two hidden units or more there is a way round, and with one there is none
 
 ```lean
 theorem turning_both_layers_keeps_the_output
@@ -234,6 +242,35 @@ pair of inner weights by the same angle. The output does not change.
 of where it started (**proved**). So a fit and its mirror image are joined by an arc on
 which every point fits. The straight line between the same two points passes through the
 point where everything is lost.
+
+The arc turns two units, and it joins a fit to its turned copies only. With any number of
+hidden units from two, every pair of fits of the same target is joined:
+
+```lean
+theorem any_two_fits_with_two_or_more_hidden_units_are_joined_by_a_path_of_fits
+    {Weights : Type*} [NormedAddCommGroup Weights] [InnerProductSpace ℝ Weights]
+    (two_or_more_units : 1 < Module.rank ℝ Weights)
+    (target : ℝ)
+    {first second : Weights × Weights}
+    (first_fits : first ∈ GET_FITS target)
+    (second_fits : second ∈ GET_FITS target) :
+    JoinedIn (GET_FITS target) first second := by
+```
+
+*Read aloud:* two hidden units or more, no activation. Take any two settings of the weights
+that give the target. There is a continuous path from one to the other on which every point
+gives the target. `GET_FITS target` is the set of all such settings, and `JoinedIn` says
+that a path inside the set joins the two points.
+
+**Why it is true.** Write `sum = (outer + inner) / 2` and `gap = (outer − inner) / 2`. A fit
+is `|sum|² − |gap|² = target`. For a positive target, shrink `gap` to nothing and stretch
+`sum` so that the equation keeps holding. What is left is `outer = inner` on a sphere of
+radius `√target`, and in two or more dimensions any two points of a sphere are joined on it.
+A negative target is the same with the sign of `inner` turned, and for the target zero both
+layers are shrunk to nothing.
+
+> **Key takeaway.** Without an activation, two hidden units are enough for the fits to be
+> one connected piece.
 
 ```lean
 theorem with_one_hidden_unit_every_path_to_the_mirror_image_loses_the_target
@@ -288,7 +325,7 @@ every point between two fits is a fit (both **proved**).
 **What it says.** For such a model the fits form one flat sheet, and there is one valley.
 A network that stays close to where it started behaves like a model that is linear in its
 weights (the chapter [The kernel](../../why-networks-obey-it/the-kernel/README.md)), which is a reason to expect
-two runs from the same start to have no hill between them (**argued**; Section 9
+two runs from the same start to have no hill between them (**argued**; Section 10
 measures it).
 
 **Why it is true.** The outputs of a linear model blend the way the weights do, so the
@@ -326,7 +363,94 @@ halfway between them the output is zero whatever the target was (both **proved**
 hill came entirely from writing one function in two ways. This is Theorem 1 with one
 hidden unit, and the picture of Section 1.
 
-## 9. What trained networks do
+## 9. Theorem 6: the hill of a network with an activation
+
+Put an activation back. The output is no longer an inner product, and the hill of
+Section 4 gets a second part.
+
+```lean
+theorem the_hill_of_a_network_with_an_activation_is_a_product_term_minus_a_bending_term
+    {Units : Type*} [Fintype Units]
+    (activation : ℝ → ℝ)
+    (first_outer first_inner second_outer second_inner : Units → ℝ)
+    (input fraction : ℝ) :
+    let blend := fun (first second : ℝ) => (1 - fraction) * first + fraction * second
+    let blended_outer := fun unit => blend (first_outer unit) (second_outer unit)
+    let blended_inner := fun unit => blend (first_inner unit) (second_inner unit)
+    let output := GET_NETWORK_OUTPUT activation blended_outer blended_inner input
+    let blend_of_the_two_outputs :=
+      blend (GET_NETWORK_OUTPUT activation first_outer first_inner input)
+        (GET_NETWORK_OUTPUT activation second_outer second_inner input)
+    let product_term :=
+      fraction * (1 - fraction)
+        * ∑ unit, (first_outer unit - second_outer unit)
+            * (activation (first_inner unit * input) - activation (second_inner unit * input))
+    let bending_term :=
+      ∑ unit, blended_outer unit
+        * (activation (blended_inner unit * input)
+            - blend (activation (first_inner unit * input))
+                (activation (second_inner unit * input)))   -- zero when the activation is a straight line
+    output = blend_of_the_two_outputs - product_term + bending_term := by
+```
+
+*Read aloud:* on the straight line between two settings, the output of a network with one
+hidden layer is the blend of the two outputs, less the **product term** (the difference of
+the outer weights times the difference of the activations), plus the **bending term** (how
+far the activation of a blended input is from the blend of the two activations, weighted by
+the blended outer weight). When both networks fit, the blend of the two outputs is the
+target.
+
+```lean
+theorem the_hill_of_a_network_is_at_most_the_slope_limit_times_the_inner_differences
+    {Units : Type*} [Fintype Units]
+    {activation : ℝ → ℝ} {slope_limit : NNReal}
+    (activation_has_the_slope_limit : LipschitzWith slope_limit activation)
+    (first_outer first_inner second_outer second_inner : Units → ℝ)
+    (input : ℝ) {fraction : ℝ}
+    (fraction_nonneg : 0 ≤ fraction)
+    (fraction_le_one : fraction ≤ 1) :
+    let blend := fun (first second : ℝ) => (1 - fraction) * first + fraction * second
+    let blended_outer := fun unit => blend (first_outer unit) (second_outer unit)
+    let blended_inner := fun unit => blend (first_inner unit) (second_inner unit)
+    let output := GET_NETWORK_OUTPUT activation blended_outer blended_inner input
+    let blend_of_the_two_outputs :=
+      blend (GET_NETWORK_OUTPUT activation first_outer first_inner input)
+        (GET_NETWORK_OUTPUT activation second_outer second_inner input)
+    let limit_of_the_hill :=
+      fraction * (1 - fraction) * slope_limit * |input|
+        * ∑ unit, (|first_outer unit - second_outer unit| + 2 * |blended_outer unit|)
+            * |first_inner unit - second_inner unit|
+    |output - blend_of_the_two_outputs| ≤ limit_of_the_hill := by
+```
+
+*Read aloud:* for an activation that is nowhere steeper than `slope_limit`, the hill is at
+most `fraction × (1 − fraction) × slope_limit × |input|` times a sum over the units of how
+far the two inner weights are apart, each weighted by the outer weights.
+
+**What it says.** For an activation with a slope limit (tanh, ReLU and sine have the limit
+1), the hill is zero when the two inner layers are the same, and small when they are close.
+For any activation at all, two networks with the same inner layer have no hill
+(`two_networks_with_the_same_inner_layer_have_no_hill`, **proved**). So lining the units up
+helps to the extent that it brings the inner weights together. With the identity as the
+activation the bending term is zero and the product term is the inner product of Section 4
+(**argued**, from the formula).
+
+**Why it is true.** The outer layer enters the output in a straight line and the inner layer
+goes through the activation. The blended outer weight times the blend of the two
+activations gives the blend of the two unit outputs less the product term. What the network
+does instead is apply the activation to the blended inner weight, and the gap between the
+two is the bending term. For the bound, the activation moves by at most `slope_limit` times
+the move of its input, so it bends from its chord by at most
+`2 × fraction × (1 − fraction)` of the move between the two ends.
+
+![Three panels. Left and middle: for two networks with 8 hidden units, tanh and ReLU, that both give the output 1, the output minus the target along the straight line, its two parts, and the bound above and below; the curve stays far inside the bound and is zero at both ends. Right: for two fits with 10 hidden units and no activation, the straight line falls to about minus 0.7 halfway, while the path of the proof stays on the target 1.](hill-with-activation.png)
+
+***Measured** by [`hill_with_activation.ipynb`](hill_with_activation.ipynb), one seed. Left and middle: the hill is the sum of the two parts to 7e-15 of the size of the terms over 10 000 draws; with the bending term left out the formula is off by more than 0.001 in 93% of them. The bound was never passed, and it is loose by a factor of about three in the two examples drawn. Right: the path of Section 6 with 10 hidden units; over 1 000 pairs of fits at each of 2, 3, 10 and 100 units it stayed on the target to 4e-15.*
+
+> **Key takeaway.** With an activation the hill is a product term plus a bending term, and
+> both vanish when the inner layers agree.
+
+## 10. What trained networks do
 
 A ReLU network with one hidden layer was trained on 10 000 images of MNIST at the widths
 32, 128 and 512, three times per width: `N0` and `N1` from different starts, and `N2`
@@ -364,6 +488,28 @@ Three predictions were written before the run.
   lined-up hill is small at every width; that it shrinks with the width beyond 128 is
   not shown here.
 
+### Five pairs of runs, seven widths
+
+The failed prediction was run again (23 Dec 2026) with five pairs of networks and the widths
+32 to 2 048, the predictions written first in
+[`PREDICTIONS-mode-connectivity-seeds.md`](PREDICTIONS-mode-connectivity-seeds.md).
+
+| width | 32 | 64 | 128 | 256 | 512 | 1 024 | 2 048 |
+|---|---|---|---|---|---|---|---|
+| barrier, as trained | 0.403 | 0.397 | 0.298 | 0.304 | 0.292 | 0.286 | 0.297 |
+| barrier, lined up | 0.054 | 0.039 | 0.027 | 0.022 | 0.023 | 0.033 | 0.053 |
+
+The medians of five pairs (**measured**). At width 512 the lined-up hill was 0.43 of that at
+width 32, so the old prediction **held** on the median; pair by pair the share was 0.35 to
+0.51, and the first pair repeats the 0.51 of the first run. Two further predictions
+**failed**: at width 2 048 the share was 0.98, not at most a half, and the hill did not fall
+at every step. It falls to width 256 and then rises. Why it rises is **open**; the learning
+rate and the number of passes were the same at every width.
+
+![The height of the hill against width on log axes, median and range of five pairs. As trained it falls from 0.40 to 0.29 and stays. Lined up it falls from 0.054 at width 32 to 0.022 at 256 and rises to 0.053 at 2 048.](barrier-against-width-five-pairs.png)
+
+***Measured** by [`mode_connectivity_seeds.ipynb`](mode_connectivity_seeds.ipynb), five pairs of networks per width. Circles: as trained. Squares: after lining up. The band is the range over the pairs.*
+
 With no prediction: averaging the outputs of the two separate runs gave a loss a little
 under both ends (0.315, 0.304 and 0.298), where averaging their weights gave 0.72, 0.61
 and 0.59. For the two runs from the same start the two kinds of average agree to 0.0004.
@@ -376,7 +522,7 @@ and 0.59. For the two runs from the same start the two kinds of average agree to
 
 ***Measured** by the section P3 of [`mode_connectivity.ipynb`](mode_connectivity.ipynb), one seed. The barrier of each of the three lines against the width. The lined-up barrier (blue) falls from the width 32 to 128 and does not fall again at 512, which is why the third prediction failed.*
 
-## 10. What to do with it
+## 11. What to do with it
 
 - **Do not average the weights of two networks that were trained separately.** Halfway
   between a network and a shuffled copy of itself the output has fallen by a quarter of
@@ -393,7 +539,7 @@ and 0.59. For the two runs from the same start the two kinds of average agree to
 - **Do not read a hill as two different solutions.** A network and its shuffled copy are
   the same function with a hill between them (**proved**). A hill says that the two sets
   of weights are written differently; it does not say that the functions differ.
-- **Prefer the wider network when you plan to merge.** The hill as trained fell from 0.40 to 0.29 between the widths 32 and 512, and the lined-up hill from 0.053 to 0.027 (**measured**, one seed). The prediction that the lined-up hill halves **failed** narrowly, so treat the gain from width as modest.
+- **Do not count on width to remove the hill.** The lined-up hill fell from 0.054 at width 32 to 0.022 at width 256 and rose back to 0.053 at width 2 048 (**measured**, five pairs, one task).
 
 ## How this meets the squiggly line
 
@@ -404,16 +550,23 @@ splits its fits into separate valleys, and width is what joins them again.
 
 ## What is not shown
 
-- **Real networks.** The no-hill result is for models linear in their weights. The hill
-  is exact for the model without an activation. For a network with an activation only
-  the statement that a shuffle keeps the function is proved. **open**
+- **Real networks.** The no-hill result is for models linear in their weights. With an
+  activation the formula and the bound of Section 9 are for one hidden layer, one input and
+  one output. They bound the output, not the training loss over a data set. A bound for the
+  loss needs the same bound at every input and the slope of the loss, and was not written.
+  Deeper networks blend more than two layers at once, and the split into two terms does
+  not carry over as it stands. **open**
 - **That lining the units up always removes the hill.** Proved for a shuffled copy. For
   two networks trained separately it is the conjecture, measured here on one small
-  network and one seed. **open**
-- **Curved paths in a real network.** The arc is for two hidden units and no activation.
-  That the fits of a deep network with an activation are joined by a low-loss path is
-  reported and not derived here. **open**
-- **How wide is wide enough.** Not derived. **open**
+  network and one seed. The obstacle to a proof is that no property of two trained
+  networks is known that says their units have matching partners. **open**
+- **Curved paths in a real network.** The paths of Section 6 are for no activation. With an
+  activation the inner weights cannot be rotated or stretched without changing the unit
+  outputs, so the sphere argument fails. That the fits of a deep network with an activation
+  are joined by a low-loss path is reported and not derived here. **open**
+- **How wide is wide enough.** Without an activation and for one output, two units are
+  enough (Section 6). For several data points and for an activation it is not derived; the
+  count would have to grow with the number of data points. **open**
 
 ## Audit of the connection (8 Dec 2026)
 
@@ -428,11 +581,13 @@ shares methods with the book and is not evidence for the squiggly line conjectur
 jupyter nbconvert --to notebook --execute --inplace book/connection-to-the-shape-of-a-network/mode-connectivity/mode_connectivity.ipynb
 ```
 
-It runs in under a minute on a graphics card. The predictions were written first, in
+The second notebook, [`hill_with_activation.ipynb`](hill_with_activation.ipynb), runs in seconds on the CPU. The first runs in under a minute on a graphics card. The predictions were written first, in
 [`PREDICTIONS-mode-connectivity.md`](PREDICTIONS-mode-connectivity.md): eight checks of formulas and three hypotheses.
-The eight checks hold. Seven of the eight controls fail as they should; the control of
-the shuffle check failed in 98.4% of its draws where 99% was written, because 16 of the
-1 000 random shuffles moved no unit. Two hypotheses held and one failed (Section 9). In
+The eight checks hold, and the eight controls fail as they should. In the first run the
+control of the shuffle check failed in 98.4% of its draws where 99% was written, because
+16 of the 1 000 random orders moved no unit; the draw was corrected on 23 Dec 2026
+([note](PREDICTIONS-mode-connectivity-followup.md)) and no other number changed.
+Two hypotheses held and one failed (Section 10). In
 the checks of the two hill formulas the gap is divided by the size of the target plus
 the size of the hill, because the output on the line can be close to zero; divided by
 the output alone, the largest gap of the one-unit formula is 2.5e-7.
@@ -466,9 +621,12 @@ from `with_one_hidden_unit_every_path_to_the_mirror_image_loses_the_target`.
 - A network with its hidden units shuffled is the same function, and halfway to a
   shuffled copy the output falls by a quarter of the squared distance; lined up, nothing
   is left (**proved**).
-- With two hidden units a fit and its mirror image are joined by an arc of fits; with one
-  hidden unit every path between them loses the target (**proved**).
-- In a small trained network, lining the units up left 8% to 13% of the hill and two runs from the same start had none (**measured**, one seed); the lined-up hill did not halve from width 32 to 512 (the prediction **failed**).
+- With two hidden units or more any two fits are joined by a path of fits; with one
+  hidden unit every path to the mirror image loses the target (**proved**, no activation).
+- With an activation the hill is a product term plus a bending term, at most the slope
+  limit times the differences of the inner weights (**proved**, one hidden layer, one
+  input).
+- In a small trained network, lining the units up left 8% to 13% of the hill and two runs from the same start had none (**measured**, one seed); the lined-up hill did not halve from width 32 to 512 in that run, halved there on the median of five pairs, and rose again by width 2 048 (**measured**).
 
 ## Our contributions
 
@@ -477,7 +635,10 @@ are elementary forms of known facts.
 
 - **Negative result.** After lining up the hidden units, the hill at width 512 was predicted
   to be at most half of the hill at width 32. It was 0.027 against 0.053, a ratio of 0.51
-  (one seed). **failed**.
+  (one seed). **failed**. With five pairs the median share was 0.43.
+- **Negative result.** The lined-up hill was predicted to be at most half at width 2 048 of
+  what it is at width 32, and to fall at every width. The share was 0.98 and the hill rose
+  beyond width 256 (five pairs). **failed**.
 - **New measurement.** On MNIST with one hidden layer, lining up the units left 8 to 13 per
   cent of the loss barrier, and two runs from the same start had none (widths 32, 128 and
   512, one seed). **measured**.
@@ -487,6 +648,12 @@ are elementary forms of known facts.
   (`the_hill_between_two_wide_fits_is_an_inner_product`,
   `with_one_hidden_unit_every_path_to_the_mirror_image_loses_the_target`) were written for
   this book. **proved**.
+- **New proof in Lean.** Any two fits of a two-layer linear model with two hidden units or
+  more are joined by a path of fits, and the hill of a network with an activation is a
+  product term plus a bending term, bounded by the differences of the inner weights
+  (`any_two_fits_with_two_or_more_hidden_units_are_joined_by_a_path_of_fits`,
+  `the_hill_of_a_network_is_at_most_the_slope_limit_times_the_inner_differences`).
+  **proved**.
 - **Known.** Mode connectivity (Garipov and others 2018; Draxler and others 2018; Freeman and
   Bruna 2017).
 - **Known.** Linear mode connectivity and permutation alignment (Frankle and others 2020;

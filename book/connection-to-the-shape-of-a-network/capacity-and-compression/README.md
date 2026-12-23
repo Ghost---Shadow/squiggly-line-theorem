@@ -10,6 +10,12 @@ notes [`capacity.md`](../capacity/README.md),
 [`code-length.md`](../code-length/README.md).
 **You need:** the chapters [Folds](../../connection-to-the-wind-tunnel/folds/README.md), [Travel](../../why-networks-obey-it/travel/README.md) and [Three ways to combine slope](../../a-map/combining-slope/README.md).
 
+> **Why it matters.** A large network can memorise random labels. Counting says how much any model can
+> store and how much it must throw away.
+>
+> **Where it fits.** A fundamental about limits on models, after the pages on slope. [Storage capacity:
+> what a network can memorise](../capacity/README.md) and the two pages after it go further.
+
 ## The idea
 
 People who train models know that a big enough network can memorise its
@@ -47,7 +53,7 @@ birds occupy some number of places. That number can never go up, it starts
 at no more than 6, and it can never fall below 2. If it did, two colours
 would share a place and one of them would be wrong.
 
-![Diagram of the two counts of the example, a schematic drawn by a script from the chapter's numbers. Left: bars of 512, 1024 and 2048 labellings of 9, 10 and 11 inputs against the 1024 settings of 10-bit weights. Right: 6 birds, three orange and three blue, in 6, 4, 3 and 2 places over four layers, never going up and never below the 2 colours; the layers are illustrative round numbers.](../../fundamentals-convolution/convolution/diagram-counting-bits-and-places.png)
+![Diagram of the two counts of the example, a schematic drawn by a script from the chapter's numbers. Left: bars of 512, 1024 and 2048 labellings of 9, 10 and 11 inputs against the 1024 settings of 10-bit weights. Right: 6 birds, three orange and three blue, in 6, 4, 3 and 2 places over four layers, never going up and never below the 2 colours; the layers are illustrative round numbers.](diagram-counting-bits-and-places.png)
 
 *Diagram of the counts above, drawn from their numbers by `book/fundamentals-convolution/convolution/diagrams.ipynb`; it is a schematic, not a measurement. Look at the dashed line on the left: 11 inputs need 2048 settings and 10 bits give 1024. On the right, birds of different colours never share a place, and once two birds share a place they stay together, so the count of places only falls. The text gives the walls (at most 6, at least 2); the layers drawn between them are an illustration.*
 

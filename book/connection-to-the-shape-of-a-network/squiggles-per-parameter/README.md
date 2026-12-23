@@ -10,6 +10,12 @@ statements (Parts 1, 4 and 6). The others are already in
 [predictions](PREDICTIONS-sine-against-relu-and-steps.md).
 Written on 9 Dec 2026, steps 1 and 2 of the order of work (plain English, then Lean). No chapter yet.
 
+> **Why it matters.** Different kinds of unit buy different numbers of squiggles per parameter. This
+> page counts them side by side.
+>
+> **Where it fits.** The Parameters claim compared across activations. It follows [Scaling laws: which
+> exponents are known before a run](../scaling-laws/README.md).
+
 Each statement is marked:
 
 - **proved**: checked by Lean, no `sorry`, only the three standard axioms;

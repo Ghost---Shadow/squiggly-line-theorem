@@ -3,6 +3,12 @@
 **Proofs:** [`PackedDiscs.lean`](PackedDiscs.lean), on top of [`RubberDisc.lean`](../polarizers/RubberDisc.lean).
 **Experiments:** [`packed_discs.ipynb`](packed_discs.ipynb) (predictions in [`PREDICTIONS-packed-discs.md`](PREDICTIONS-packed-discs.md)).
 
+> **Why it matters.** Discs in a frame cannot be squeezed one at a time, which changes what there is to
+> train.
+>
+> **Where it fits.** The end of the hardware aside, after [A plate of squeezed rubber discs: how one
+> disc works](../rubber-disc-plate/README.md).
+
 > You cannot squeeze one disc in the middle of a plate. You can only push the
 > walls. The push travels through the contacts between the discs, and each
 > disc's squeeze is whatever the packing makes of it. So the trainable numbers
@@ -361,7 +367,7 @@ One plate of discs is used, a single layer, as in the printed plate of the chapt
 | One clamp per disc | 18432 | 0.923 | |
 | Square packing, rows along the polarizer | 192 | 0.104 (chance is 0.10) | 9e-34 |
 | Square packing, turned an eighth of a turn | 192 | 0.539 | 0.046 |
-| Honeycomb | 150 | 0.147 | 0.001 |
+| Honeycomb, not turned | 150 | 0.147 | 0.001 |
 
 - **Along the polarizers nothing happens**, as Theorem 6 says: no light, no gradient, chance.
 - **Turned an eighth of a turn, 192 wall pushes read the digits at 0.54.** It is far below the plates that set every disc (0.34 below
@@ -369,8 +375,8 @@ One plate of discs is used, a single layer, as in the printed plate of the chapt
 - **The honeycomb is worse, not better.** I predicted the opposite. Its trained plate is
   below: the delay and the axis change slowly across the plate, and most axes lie along
   a polarizer, where a disc is dark. A reading, not tested: the push spreads as it
-  travels, so the walls can only set smooth patterns in the middle of the plate. The
-  honeycomb was not tried turned an eighth of a turn. Its trained pushes also need 11% to
+  travels, so the walls can only set smooth patterns in the middle of the plate. Turned an
+  eighth of a turn the honeycomb scores 0.179, hardly better (next subsection). Its trained pushes also need 11% to
   12% of the contacts to pull, which a real packing cannot do without an even push first.
 
 ![Trained wall pushes, delays and axes of the two plates](packed-discs-trained-plates.png)
@@ -479,7 +485,8 @@ windows to do? Not run here, and no answer is given on this page.
   are all the larger ones.)
 - Even pressure on a honeycomb shows nothing. Only uneven pushes are seen.
 - Trained on the digits through 192 wall pushes, the turned square packing scores 0.54
-  against 0.88 for the printed plate; aligned it is dark; the honeycomb scores 0.15.
+  against 0.88 for the printed plate; aligned it is dark; the honeycomb scores 0.15
+  (0.147) not turned and 0.18 (0.179) turned an eighth of a turn.
 - Three square plates with gaps between them score 0.89 from 576 wall pushes (one seed),
   level with one printed plate. Three printed plates score 0.975.
 
@@ -488,7 +495,7 @@ windows to do? Not run here, and no answer is given on this page.
 One model and two failed predictions on this page are new as far as a short search can tell; the mechanics and the optics are known.
 
 - **New model.** A trainable optical plate made of packed photoelastic discs, in which the only trained numbers are the pushes on the walls of the frame, simulated with one to three plates on the MNIST digits. **measured**. Looked for: "photoelastic discs optical neural network trainable squeezed discs diffractive classifier boundary forces" and "mechanically reconfigurable photoelastic waveplate array diffractive deep neural network stress-induced birefringence training MNIST"; the searches found photoelastic force sensing read by neural networks and other reconfigurable diffractive networks, and no plate trained through wall forces.
-- **Negative result.** The prediction that a honeycomb packing reads the digits better than a square packing. With one plate the honeycomb scored 0.147 and the square packing turned by an eighth of a turn scored 0.539. **failed**.
+- **Negative result.** The prediction that a honeycomb packing reads the digits better than a square packing. With one plate, not turned, the honeycomb scored 0.147 (0.179 when turned an eighth of a turn) and the square packing turned by an eighth of a turn scored 0.539. **failed**.
 - **Negative result.** The prediction that a stack of wall-pressed plates stays at least 0.05 below the printed plate. Three square plates scored 0.891 against 0.879 (one seed for the stack). **failed**.
 - **New measurement.** A square packing trained through 192 wall pushes read the digits at 0.539 (3 seeds), two plates at 0.806 (2 seeds) and three at 0.891 (one seed). **measured**.
 - **New proof in Lean.** In a square packing of smooth discs each disc is squeezed by its row push minus its column push, which follows from the statics of a straight row. The proof checked by Lean (`disc_in_a_square_packing_is_squeezed_by_row_push_minus_column_push`) was written for this book. **proved**.

@@ -5,6 +5,23 @@
 note [`least-action.md`](../least-action/README.md).
 **You need:** the chapters [Travel](../../why-networks-obey-it/travel/README.md), [The kernel](../../why-networks-obey-it/the-kernel/README.md) and [Layers as polarizers](../../connection-to-exotic-hardware-light-and-rubber/polarizers/README.md).
 
+> **Why it matters.** A model can arrive at many fits. This page says which one gradient descent picks
+> and in what sense it is the cheapest.
+>
+> **Where it fits.** The Learning claim, building on the travel of the weights. [The trained path as a
+> path of least action](../least-action/README.md) has the statements in full.
+
+## The main claim
+
+> If gradient descent arrives at a fit, no other fit is nearer to where
+> it started.
+
+**The picture** is in [An example you can do by hand](#an-example-you-can-do-by-hand), and **the Lean statement** is in [The statement](#the-statement).
+
+The pages after this one are details, and optional:
+
+- [The trained path as a path of least action](../least-action/README.md)
+
 ## The idea
 
 Physics has an old rule, the principle of least action: a ball rolls

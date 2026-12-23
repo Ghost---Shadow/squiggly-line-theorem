@@ -1,12 +1,18 @@
 # Double descent for the egg carton
 
 **The model on this page** is the egg carton: see
-[the chapter “The egg carton”, the egg carton](../the-egg-carton/README.md) and its page,
+the chapter [The egg carton](../the-egg-carton/README.md) and its page,
 [the squiggly line theorem for a surface](../the-egg-carton/README.md). The one-input version of this experiment is
 [`connection-to-double-descent/double-descent/README.md`](../../connection-to-double-descent/double-descent-as-the-travel-peak/README.md).
 
 **In the repository:** the pictures and numbers come from
 [`double_descent_egg_carton.ipynb`](double_descent_egg_carton.ipynb).
+
+> **Why it matters.** A second input could have changed the shape of the double descent peak. This page
+> checks whether it does, on runs that can be repeated.
+>
+> **Where it fits.** The Learning side of the story for surfaces. The one input experiment is on [Double
+> descent](../../connection-to-double-descent/double-descent/README.md).
 
 > With two inputs the peak is still where the model has as many parameters as training points. In these runs
 > the best model is a small one, below the peak. Sine waves and tent waves behave alike.
@@ -17,15 +23,17 @@ A feature is a wave across times a wave up, `wave_j(x) × wave_k(y)`, where `wav
 other waves are either **sines** (`cos(jπx)` and `sin(jπx)`) or **tents**, triangle waves with the same zeros,
 peaks and troughs, which are sums of ReLUs. With `j` and `k` up to `K` there are `(2K+1)²` features. For sine
 waves the four cos and sin products of one pair `(j, k)` can make an egg-carton term at any two phases, so
-training their weights trains the phases. The output is linear in the weights.
+training their weights trains the phases (and can also make sums that no single term gives,
+[below](#what-is-proved-and-what-is-only-measured)). The output is linear in the weights.
 
 The target is the egg carton `0.8 sin(1.5πx) sin(1.5πy)`. There are 121 training points with noise 0.2.
 
 **What the Lean covers.** The theorems of
 [`DoubleDescentShape.lean`](DoubleDescentShape.lean) are stated for any
 features, so the shape of the weakest strength (**proved**: it falls until the model has as many features as
-points and rises after) holds for sines and tents alike. Nothing new was written in Lean, and no theorem
-there is about test error.
+points and rises after) holds for sines and tents alike. No theorem there is about test error. What else
+can be proved about these features is in
+[What is proved, and what is only measured](#what-is-proved-and-what-is-only-measured).
 
 ## Test error and travel
 
@@ -46,7 +54,8 @@ Test error (**measured**, medians of 50 data sets, one seed). Predicting zero ev
 | 441 | 0.17 | 0.15 | 0.28 | 0.18 | 0.16 | 0.30 |
 | 4225 | 0.16 | 0.10 | 0.11 | 0.16 | 0.11 | 0.12 |
 
-Below the peak the three scalings agree, because scaling a feature does not change a least-squares fit.
+Below the peak the three scalings agree, because scaling a feature does not change a least-squares fit
+(**proved**, when only one fit is best).
 
 **Is it worth going past the peak? Not here.** The 25-parameter model has error 0.087, and no model past the
 peak gets below 0.099. A later run with up to a million parameters (below) did not get below
@@ -151,6 +160,129 @@ def hidden(x, y):
 
 Both draw taller bumps and dips than that, and a rougher surface, with ridges along the two axes.
 
+## What is proved, and what is only measured
+
+Most of this page is numbers. These are the parts that can be stated without data, each checked in Lean in
+[`EggCartonFeatures.lean`](EggCartonFeatures.lean), and what is left.
+
+| statement of this page | status |
+|---|---|
+| fitting the four cos and sin weights of a pair reaches any two phases | **proved**, and it reaches more than one term |
+| scaling a feature does not change a least-squares fit | **proved**, when only one fit is best |
+| the travel does not rise past the threshold | **proved**, for the shortest exact fit |
+| the travel rises up to the threshold | false as a general rule (**proved** by a counterexample); measured here |
+| `1/(j+k)` gives every term about the same slope | **proved**: between `π/2` and `π` |
+| the squared heights of `1/(j+k)` have no finite sum, those of `1/j × 1/k` do | **proved** |
+| the shape of the weakest strength | **proved** in `DoubleDescentShape.lean` |
+| where the test error peaks, its size, and which model is best | **measured** only |
+
+**The four weights.** One term, `height × sin(a + φ) × sin(b + ψ)`, is a weighted sum of `sin a sin b`,
+`sin a cos b`, `cos a sin b` and `cos a cos b` (`one_egg_carton_term_is_a_weighted_sum_of_four_products_of_waves`,
+the addition formula twice). Four weights are one such term only under a condition:
+
+```lean
+theorem four_weights_make_one_egg_carton_term_exactly_when_the_cross_products_agree
+    (weight_sin_sin weight_sin_cos weight_cos_sin weight_cos_cos : ℝ) :
+    let is_one_term :=
+      ∃ height phase_across phase_up : ℝ,
+        weight_sin_sin = height * cos phase_across * cos phase_up ∧
+        weight_sin_cos = height * cos phase_across * sin phase_up ∧
+        weight_cos_sin = height * sin phase_across * cos phase_up ∧
+        weight_cos_cos = height * sin phase_across * sin phase_up
+    let cross_products_agree :=
+      weight_sin_sin * weight_cos_cos = weight_sin_cos * weight_cos_sin
+    is_one_term ↔ cross_products_agree := by
+```
+
+*Read aloud:* four weights are one term at some height and phases exactly when the two cross products are
+equal. Weights that fail this are a sum of two terms.
+
+**Scaling.** A fit with scaled features and weights `v` is a fit with the plain features and weights
+`scale × v` (`fitting_scaled_features_is_fitting_plain_features_with_scaled_weights`). So when only one set
+of weights fits best, the two surfaces are the same, which is why the three columns of the table above agree
+below the peak:
+
+```lean
+theorem scaling_the_features_does_not_change_a_fit_that_is_the_only_best_one
+    (features : Input → Feature → ℝ)
+    (scale : Feature → ℝ)
+    (scale_ne_zero : ∀ j, scale j ≠ 0)
+    (inputs : Point → Input)
+    (targets : Point → ℝ)
+    (independent : ∀ weights : Feature → ℝ,
+      (∀ point, ∑ j, weights j * features (inputs point) j = 0) →
+      weights = 0)
+    (plain_fit scaled_fit : Feature → ℝ) :
+    let scaled_features := fun input j => scale j * features input j
+    IS_LEAST_SQUARES_FIT features inputs targets plain_fit →
+    IS_LEAST_SQUARES_FIT scaled_features inputs targets scaled_fit →
+    ∀ input, ∑ j, scaled_fit j * scaled_features input j
+      = ∑ j, plain_fit j * features input j := by
+```
+
+*Read aloud:* if the features are independent on the training points, the best fit with the scaled features
+and the best fit with the plain ones give the same output at every input. Past the threshold many weights
+fit exactly, the shortest of them depends on the scaling, and the theorem says nothing.
+
+**Travel past the threshold.**
+
+```lean
+theorem the_shortest_fit_never_gets_longer_as_features_are_added
+    (columns : ℕ → Outputs)
+    (targets : Outputs)
+    (parameter_count later_count : ℕ)
+    (count_grows : parameter_count ≤ later_count)
+    (can_fit : ∃ weights,
+      MAKE_FEATURE_PREDICT columns parameter_count weights = targets) :
+    let shortest := GET_SHORTEST_FIT columns targets
+    shortest later_count ≤ shortest parameter_count := by
+```
+
+*Read aloud:* once the training outputs can be matched exactly, adding features never makes the shortest
+matching weights longer, because the old weights with zeros for the new features still match. It holds for
+any features added in order, so for all three scalings, data set by data set. Below the threshold there is
+no rule of this kind: in `below_the_threshold_a_new_feature_can_shorten_the_least_squares_fit`, three points
+and a second feature take the length of the best fit from 10 to at most 1.
+
+**The slope of one term.** A product of two sines is half of `cos(a − b) − cos(a + b)`, so it changes by at
+most the larger of the two angle changes
+(`a_product_of_two_sines_changes_by_at_most_the_larger_angle_change`). That gives the exact slope of a term,
+in the distance that takes the larger of the two coordinate differences:
+
+```lean
+theorem the_steepest_slope_of_an_egg_term_is_its_height_times_the_larger_frequency
+    (height : ℝ)
+    (across up : ℕ) :
+    let steepest : NNReal := ‖height‖₊ * Real.toNNReal π * (max across up : ℕ)
+    (∀ phase_across phase_up,
+        LipschitzWith steepest
+          (GET_EGG_TERM height across up phase_across phase_up))
+      ∧ (up ≤ across → 1 ≤ up → ∀ limit : NNReal,
+          LipschitzWith limit (GET_EGG_TERM height across up 0 0) →
+          steepest ≤ limit) := by
+```
+
+*Read aloud:* a term with frequencies `j` and `k` has slope at most `|height| × π × max(j,k)` at every pair
+of phases, and at zero phases, when `j` is at least `k`, nothing smaller is a limit. So with height
+`1/(j+k)` the slope is `π × max(j,k)/(j+k)`, between `π/2` and `π`
+(`with_heights_one_over_j_plus_k_every_term_has_nearly_the_same_slope`); with height 1 it grows with the
+frequency.
+
+![Three heatmaps over the two frequencies of a term, from 1 to 8, of the steepest slope of the term. Height 1: the slope rises from 3 to 25 with the larger frequency. Height one over j plus k: every square lies between 1.6 and 2.8. Height one over j times k: the slope is pi over the smaller frequency, largest along the first row and column.](double-descent-egg-carton-term-slopes.png)
+
+The picture is computed **from the formula**, by the `## Diagrams` part of the notebook, which also checks it
+against slopes sampled on a fine grid.
+
+**The squared heights.** Over all pairs of frequencies the squares of `1/(j k)` add to a finite number
+(`squared_heights_one_over_j_times_k_have_a_finite_sum`) and the squares of `1/(j+k)` do not
+(`squared_heights_one_over_j_plus_k_have_no_finite_sum`): the pairs with one frequency fixed at `n` already
+add at least `1/(4n)`. This is the fact behind the two sine predictions below. It is a statement about the
+heights, not about the test error.
+
+**Left open.** Nothing here bounds the test error: not the height of the peak, not that the small model is
+best, not the level of the curve far past the peak. Those need the noise and the positions of the training
+points, and no theorem of this page uses them.
+
 ## The four claims on this page
 
 The four claims of [the theorem for sines](../../the-squiggly-line-theorem/the-sine/README.md) are the distance is squeezed, the average nearest distance vanishes,
@@ -226,4 +358,5 @@ Two failed predictions on this page are original; double descent itself is known
 - **Negative result.** With two inputs, the prediction that sine waves scaled by 1/j times 1/k end at a test error of 0.05 or less failed: it was 0.109, and a later run to a million parameters levelled off near 0.095. **failed**.
 - **Negative result.** The prediction that sine waves scaled by 1/(j+k) end worse than the product scaling and rise again failed in the first run (0.100, with a best of 0.099). A run to a million parameters, predicted before it ran, then showed the rise. **failed**.
 - **New measurement.** With 121 noisy points on the egg carton, test error and travel peak at 121 parameters for sine and tent waves, and the best model is below the peak (0.087 at 25 parameters). Medians of 50 data sets, one seed. **measured**.
+- **Known.** Facts about these features, checked here in Lean: rescaling a feature does not change a unique least-squares fit, the shortest exact fit never lengthens as features are added, a term of frequencies j and k with height one has slope exactly π max(j,k), and the squared heights 1/(jk) have a finite sum where 1/(j+k) do not. **proved**.
 - **Known.** Double descent of least squares at the interpolation threshold (Belkin and others, 2019).

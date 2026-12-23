@@ -6,6 +6,25 @@
 note [`skip-and-norm.md`](../skip-and-norm/README.md).
 **You need:** the chapters [Slope](../../the-squiggly-line-theorem/slope/README.md), [Layers as polarizers](../../connection-to-exotic-hardware-light-and-rubber/polarizers/README.md) and [Three ways to combine slope](../../a-map/combining-slope/README.md).
 
+> **Why it matters.** Very deep networks could hardly be trained without these two tricks. This page
+> says what each does to the slope of the line.
+>
+> **Where it fits.** A fundamental that joins the slope story to network design. [Skip connections and
+> normalisation, as polarizers](../skip-and-norm/README.md) tells it in the polarizer picture.
+
+## The main claim
+
+> A plate with a bypass never dims the light, and a plate with an
+> amplifier never loses it, unless the plate is crossed. A residual layer
+> is no steeper than one plus its branch, and a stack of gentle ones
+> stays gentle however deep.
+
+**The picture** is in [An example you can do by hand](#an-example-you-can-do-by-hand), and **the Lean statement** is in [The statement](#the-statement).
+
+The pages after this one are details, and optional:
+
+- [Skip connections and normalisation, as polarizers](../skip-and-norm/README.md)
+
 ## The idea
 
 Two tricks made very deep networks trainable: **skip connections**, where

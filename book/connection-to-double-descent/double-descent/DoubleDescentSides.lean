@@ -61,7 +61,8 @@ times its amplification. If the right model amplifies more, the left one has
 the smaller expected error exactly when the noise variance is above
 `(left_clean - right_clean) / (right_amplification - left_amplification)`. -/
 theorem left_model_is_better_exactly_when_the_noise_is_above_the_crossing_level
-    {left_clean left_amplification right_clean right_amplification noise_variance : ℝ}
+    {left_clean left_amplification right_clean right_amplification
+        noise_variance : ℝ}
     (right_amplifies_more : left_amplification < right_amplification) :
     let left_error     := left_clean + noise_variance * left_amplification
     let right_error    := right_clean + noise_variance * right_amplification
@@ -81,7 +82,8 @@ theorem left_model_is_better_exactly_when_the_noise_is_above_the_crossing_level
 the right model has the smaller clean error and no larger amplification, it has
 the smaller expected error at every noise level. -/
 theorem with_no_more_amplification_on_the_right_the_noise_never_makes_the_left_better
-    {left_clean left_amplification right_clean right_amplification noise_variance : ℝ}
+    {left_clean left_amplification right_clean right_amplification
+        noise_variance : ℝ}
     (right_is_cleaner : right_clean < left_clean)
     (right_amplifies_no_more : right_amplification ≤ left_amplification)
     (noise_variance_is_not_negative : 0 ≤ noise_variance) :
@@ -109,12 +111,16 @@ theorem best_model_on_the_left_balances_clean_gain_against_noise_let_in
     (noise_variance : ℝ)
     (best_count : ℕ)
     (no_worse_than_one_fewer :
-      clean_error (best_count + 1) + noise_variance * amplification (best_count + 1)
+      clean_error (best_count + 1) + noise_variance * amplification
+          (best_count + 1)
         ≤ clean_error best_count + noise_variance * amplification best_count)
     (no_worse_than_one_more :
-      clean_error (best_count + 1) + noise_variance * amplification (best_count + 1)
-        ≤ clean_error (best_count + 2) + noise_variance * amplification (best_count + 2)) :
-    let last_clean_gain    := clean_error best_count - clean_error (best_count + 1)
+      clean_error (best_count + 1) + noise_variance * amplification
+          (best_count + 1)
+        ≤ clean_error (best_count + 2) + noise_variance * amplification
+            (best_count + 2)) :
+    let last_clean_gain    :=
+        clean_error best_count - clean_error (best_count + 1)
     let last_noise_let_in  :=
       noise_variance * (amplification (best_count + 1) - amplification best_count)
     let next_clean_gain    := clean_error (best_count + 1) - clean_error (best_count + 2)
@@ -139,7 +145,8 @@ variable {Points Features : Type*} [Fintype Points] [Fintype Features]
 /-- The matrix that turns the labels into the fitted labels of least squares.
 Entry `(i, j)` is the influence of label `j` on the fit at training input `i`.
 Python: `A @ np.linalg.inv(A.T @ A) @ A.T`. -/
-noncomputable def GET_FITTED_LABEL_MATRIX (feature_matrix : Matrix Points Features ℝ) :
+noncomputable def GET_FITTED_LABEL_MATRIX (feature_matrix :
+    Matrix Points Features ℝ) :
     Matrix Points Points ℝ :=
   feature_matrix * (feature_matrixᵀ * feature_matrix)⁻¹ * feature_matrixᵀ
 
@@ -160,7 +167,8 @@ theorem fitted_labels_of_least_squares_add_up_to_one_share_per_feature
 /-- The fitted-label matrix is its own transpose. -/
 theorem fitted_label_matrix_is_symmetric
     (feature_matrix : Matrix Points Features ℝ) :
-    (GET_FITTED_LABEL_MATRIX feature_matrix)ᵀ = GET_FITTED_LABEL_MATRIX feature_matrix := by
+    (GET_FITTED_LABEL_MATRIX feature_matrix)ᵀ
+        = GET_FITTED_LABEL_MATRIX feature_matrix := by
   unfold GET_FITTED_LABEL_MATRIX
   -- Idea: transposing reverses the product, and `AᵀA` is its own transpose.
   rw [Matrix.transpose_mul, Matrix.transpose_mul, Matrix.transpose_transpose,
@@ -171,7 +179,8 @@ theorem fitted_label_matrix_is_symmetric
 theorem fitting_twice_is_fitting_once
     (feature_matrix : Matrix Points Features ℝ)
     (features_are_independent : IsUnit (feature_matrixᵀ * feature_matrix).det) :
-    GET_FITTED_LABEL_MATRIX feature_matrix * GET_FITTED_LABEL_MATRIX feature_matrix
+    GET_FITTED_LABEL_MATRIX feature_matrix
+        * GET_FITTED_LABEL_MATRIX feature_matrix
       = GET_FITTED_LABEL_MATRIX feature_matrix := by
   unfold GET_FITTED_LABEL_MATRIX
   -- Idea: the middle `AᵀA (AᵀA)⁻¹` is the identity, so fitting twice is
@@ -376,10 +385,13 @@ theorem label_noise_never_moves_the_best_model_to_the_right
     (more_than_one_point : 1 < point_count)
     (noise_variance_is_not_negative : 0 ≤ noise_variance)
     (helps_with_noise :
-      GET_GAUSSIAN_FEATURES_RISK (unexplained - next_energy) noise_variance point_count
+      GET_GAUSSIAN_FEATURES_RISK (unexplained - next_energy) noise_variance
+          point_count
           (feature_count + 1)
-        < GET_GAUSSIAN_FEATURES_RISK unexplained noise_variance point_count feature_count) :
-    GET_GAUSSIAN_FEATURES_RISK (unexplained - next_energy) 0 point_count (feature_count + 1)
+        < GET_GAUSSIAN_FEATURES_RISK unexplained noise_variance point_count
+            feature_count) :
+    GET_GAUSSIAN_FEATURES_RISK (unexplained - next_energy) 0 point_count
+        (feature_count + 1)
       < GET_GAUSSIAN_FEATURES_RISK unexplained 0 point_count feature_count := by
   have points_left_is_positive :
       0 < point_count - feature_count - 1 := by linarith
@@ -577,9 +589,11 @@ theorem power_tail_with_exponent_at_most_one_falls_slowly
     (feature_count_is_not_negative : 0 ≤ feature_count)
     (falling_power_is_not_negative : 0 ≤ falling_power)
     (falling_power_is_at_most_one : falling_power ≤ 1) :
-    let unexplained_after : ℝ → ℝ := fun count => signal_scale / (count + 1) ^ falling_power
+    let unexplained_after : ℝ → ℝ :=
+        fun count => signal_scale / (count + 1) ^ falling_power
     unexplained_after feature_count
-      ≤ unexplained_after (feature_count + 1) * (1 + falling_power / (feature_count + 1)) := by
+      ≤ unexplained_after (feature_count + 1)
+          * (1 + falling_power / (feature_count + 1)) := by
   unfold_named_pieces
   show signal_scale / (feature_count + 1) ^ falling_power
     ≤ signal_scale / (feature_count + 1 + 1) ^ falling_power
@@ -760,8 +774,10 @@ theorem past_the_peak_the_risk_is_above_kept_signal_plus_the_rest_over_the_kept_
     (point_count_is_positive : 0 < point_count)
     (past_the_peak : point_count + 1 < feature_count) :
     explained * (1 - point_count / feature_count)
-        + (unexplained + noise_variance) * (feature_count / (feature_count - point_count))
-      < GET_GAUSSIAN_FEATURES_RISK_PAST_THE_PEAK explained unexplained noise_variance
+        + (unexplained + noise_variance) * (feature_count /
+            (feature_count - point_count))
+      < GET_GAUSSIAN_FEATURES_RISK_PAST_THE_PEAK explained unexplained
+          noise_variance
           point_count feature_count := by
   unfold GET_GAUSSIAN_FEATURES_RISK_PAST_THE_PEAK
   have spare_features_are_positive :
@@ -790,7 +806,8 @@ theorem past_the_peak_the_risk_is_above_twice_the_geometric_mean_of_signal_and_t
     (point_count_is_positive : 0 < point_count)
     (past_the_peak : point_count + 1 < feature_count) :
     2 * Real.sqrt (explained * (unexplained + noise_variance))
-      < GET_GAUSSIAN_FEATURES_RISK_PAST_THE_PEAK explained unexplained noise_variance
+      < GET_GAUSSIAN_FEATURES_RISK_PAST_THE_PEAK explained unexplained
+          noise_variance
           point_count feature_count := by
   have feature_count_is_positive : 0 < feature_count := by linarith
   have features_beyond_points_are_positive :
@@ -953,10 +970,12 @@ theorem with_equally_weak_features_no_model_on_the_left_beats_predicting_zero
     (noise_variance_is_not_negative : 0 ≤ noise_variance)
     (feature_count_is_not_negative : 0 ≤ feature_count)
     (before_the_peak : feature_count + 1 < point_count)
-    (at_least_as_many_features_as_points : point_count - 1 ≤ all_feature_count) :
+    (at_least_as_many_features_as_points : point_count - 1
+        ≤ all_feature_count) :
     let unexplained := signal * (1 - feature_count / all_feature_count)
     signal + noise_variance
-      ≤ GET_GAUSSIAN_FEATURES_RISK unexplained noise_variance point_count feature_count := by
+      ≤ GET_GAUSSIAN_FEATURES_RISK unexplained noise_variance point_count
+          feature_count := by
   unfold_named_pieces
   unfold GET_GAUSSIAN_FEATURES_RISK
   have points_left_are_positive :
@@ -993,16 +1012,18 @@ theorem with_equally_weak_features_every_feature_added_past_the_peak_helps
     (past_the_peak : point_count + 1 < feature_count)
     (not_the_last_feature : feature_count + 1 ≤ all_feature_count) :
     let risk_with : ℝ → ℝ := fun count =>
-      GET_GAUSSIAN_FEATURES_RISK_PAST_THE_PEAK (signal * (count / all_feature_count))
-        (signal * (1 - count / all_feature_count)) noise_variance point_count count
+      GET_GAUSSIAN_FEATURES_RISK_PAST_THE_PEAK
+          (signal * (count / all_feature_count))
+        (signal * (1 - count / all_feature_count))
+            noise_variance point_count count
     risk_with (feature_count + 1) < risk_with feature_count := by
   unfold_named_pieces
   have all_feature_count_is_positive : 0 < all_feature_count := by linarith
   have closed_form : ∀ count : ℝ, point_count + 1 < count →
       GET_GAUSSIAN_FEATURES_RISK_PAST_THE_PEAK
           (signal * (count / all_feature_count))
-          (signal * (1 - count / all_feature_count)) noise_variance point_count
-          count
+          (signal * (1 - count / all_feature_count))
+          noise_variance point_count count
         = signal * (1 - point_count / all_feature_count) + noise_variance
           + point_count
             * (signal * (1 - count / all_feature_count) + noise_variance)

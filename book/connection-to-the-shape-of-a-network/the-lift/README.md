@@ -9,9 +9,45 @@
 note [`kernel-trick.md`](../kernel-trick/README.md).
 **You need:** the chapters [Slope](../../the-squiggly-line-theorem/slope/README.md), [The theorem for any function](../../the-squiggly-line-theorem/any-function/README.md) and [The kernel](../../why-networks-obey-it/the-kernel/README.md).
 
+> **Why it matters.** A model that is linear in its weights can still draw a squiggly line, by first
+> making more features of the input.
+>
+> **Where it fits.** A tool of the map that joins the slope of the line to the travel of the weights.
+> [Squiggly below, flat above: the kernel trick](../kernel-trick/README.md) has it in full.
+
+## The main claim
+
+> A model that is linear in its weights lifts the input to a longer list of features and takes a
+> dot product with the weights. The line it draws can be squiggly in the input while it is flat in
+> the features.
+
+**The picture** is in [The Fourier lift](#the-fourier-lift), and **the Lean statement** is Theorem 1 on [Squiggly below, flat above: the kernel trick](../kernel-trick/README.md#4-the-theorems).
+
+The pages after this one are details, and optional:
+
+- [Squiggly below, flat above: the kernel trick](../kernel-trick/README.md)
+- [The Fourier lift: Fourier features, position signals and convolution](../fourier-lift/README.md)
+- [Radial basis functions: the width of a bump is its slope](../radial-basis/README.md)
+- [Position embeddings](../position-embeddings/README.md)
+- [The slope of a network](../the-slope-of-a-network/README.md)
+- [How steep a network can be, and what that slope costs](../network-slope/README.md)
+- [The distance field](../the-distance-field/README.md)
+- [Signed distance functions](../signed-distance/README.md)
+- [Capacity and compression](../capacity-and-compression/README.md)
+- [Storage capacity: what a network can memorise](../capacity/README.md)
+- [The information bottleneck, by counting](../information-bottleneck/README.md)
+- [Compression: folds, code length and travel](../code-length/README.md)
+- [The landscape: connected fits and collapsed classes](../the-landscape/README.md)
+- [Mode connectivity: when two fits are joined by a straight line](../mode-connectivity/README.md)
+- [Neural collapse: why the classes end up on a simplex](../neural-collapse/README.md)
+- [Real architectures: questions the proofs answer](../real-architectures/README.md)
+- [A network with a slope budget](../a-network-with-a-slope-budget/README.md)
+- [Scaling laws: which exponents are known before a run](../scaling-laws/README.md)
+- [Squiggles per parameter: steps, ramps, leaky ramps, folds and waves](../squiggles-per-parameter/README.md)
+
 ## The idea
 
-Part I was about how squiggly the line is. The chapters [Travel](../../why-networks-obey-it/travel/README.md) and [The kernel](../../why-networks-obey-it/the-kernel/README.md) were about
+The first pages of the book, from [The theorem for sines](../../the-squiggly-line-theorem/the-sine/README.md), were about how squiggly the line is. The chapters [Travel](../../why-networks-obey-it/travel/README.md) and [The kernel](../../why-networks-obey-it/the-kernel/README.md) were about
 how far the weights move. This chapter is the bridge between the two.
 
 A model that is linear in its weights works in two steps. First it

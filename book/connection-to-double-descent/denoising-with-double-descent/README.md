@@ -1,7 +1,13 @@
 # Denoising a dataset with double descent
 
 **Proofs:** [`LabelNoiseScores.lean`](../double-descent/LabelNoiseScores.lean), with [`DoubleDescentNoise.lean`](../double-descent/DoubleDescentNoise.lean) and [`DoubleDescentSides.lean`](../double-descent/DoubleDescentSides.lean).
-**Experiments:** [`denoising_double_descent.ipynb`](../double-descent/denoising_double_descent.ipynb), with the predictions of its later sections committed first in [`PREDICTIONS-denoising-follow-ups.md`](PREDICTIONS-denoising-follow-ups.md).
+**Experiments:** [`denoising_double_descent.ipynb`](../double-descent/denoising_double_descent.ipynb), with the predictions of its later sections committed first in [`PREDICTIONS-denoising-follow-ups.md`](PREDICTIONS-denoising-follow-ups.md); [`harm_at_the_tip.ipynb`](harm_at_the_tip.ipynb), with [its predictions](PREDICTIONS-harm-at-the-tip.md).
+
+> **Why it matters.** A wrong label is invisible in the training error of a large model. The double
+> descent curve can point at the suspects, and this page says how far that goes.
+>
+> **Where it fits.** An application of the previous pages on the peak to data cleaning. [Two labels, one
+> input](../contradicting-labels/README.md) takes the simplest wrong label of all.
 
 > The peak of the double descent curve says that there is noise in the labels and, when the
 > amplification is known, roughly how much. It does not say which labels are wrong. The
@@ -130,7 +136,8 @@ theorem shifting_one_label_moves_each_linear_score_by_the_shift_times_its_weight
     (shift : ℝ)
     (point : Points) :
     (score_matrix *ᵥ SHIFT_ONE_LABEL labels wrong_point shift) point
-      = (score_matrix *ᵥ labels) point + shift * score_matrix point wrong_point := by
+      = (score_matrix *ᵥ labels) point
+          + shift * score_matrix point wrong_point := by
 ```
 
 #### Theorem 2 (when the wrong label has the largest score)
@@ -176,7 +183,8 @@ theorem leverage_is_between_zero_and_one
     (fitting_twice_is_fitting_once_here :
       fitted_label_matrix * fitted_label_matrix = fitted_label_matrix)
     (point : Points) :
-    0 ≤ fitted_label_matrix point point ∧ fitted_label_matrix point point ≤ 1 := by
+    0 ≤ fitted_label_matrix point point
+        ∧ fitted_label_matrix point point ≤ 1 := by
 ```
 
 ```lean
@@ -188,7 +196,8 @@ theorem influence_on_another_fit_is_at_most_root_of_leverage_times_one_minus_lev
     {wrong_point other_point : Points}
     (points_differ : other_point ≠ wrong_point) :
     let leverage := fitted_label_matrix wrong_point wrong_point
-    fitted_label_matrix other_point wrong_point ^ 2 ≤ leverage * (1 - leverage) := by
+    fitted_label_matrix other_point wrong_point ^ 2
+        ≤ leverage * (1 - leverage) := by
 ```
 
 ```lean
@@ -320,10 +329,13 @@ theorem a_wrong_label_and_a_sharp_curve_give_the_same_labels
     (wrong_point : Points)
     (shift : ℝ) :
     ∃ sharp_curve : Inputs → ℝ,
-      sharp_curve (input_of wrong_point) = true_curve (input_of wrong_point) + shift
-        ∧ (∀ input, input ≠ input_of wrong_point → sharp_curve input = true_curve input)
+      sharp_curve (input_of wrong_point)
+          = true_curve (input_of wrong_point) + shift
+        ∧ (∀ input, input ≠ input_of wrong_point
+            → sharp_curve input = true_curve input)
         ∧ (fun point => sharp_curve (input_of point))
-            = SHIFT_ONE_LABEL (fun point => true_curve (input_of point)) wrong_point shift := by
+            = SHIFT_ONE_LABEL (fun point => true_curve
+                (input_of point)) wrong_point shift := by
 ```
 
 ```lean
@@ -336,7 +348,8 @@ theorem no_score_of_the_labels_alone_tells_a_wrong_label_from_a_sharp_curve
     (shift : ℝ)
     (score : (Points → ℝ) → Result) :
     ∃ sharp_curve : Inputs → ℝ,
-      (∀ input, input ≠ input_of wrong_point → sharp_curve input = true_curve input)
+      (∀ input, input ≠ input_of wrong_point
+          → sharp_curve input = true_curve input)
         ∧ score (fun point => sharp_curve (input_of point))
             = score (SHIFT_ONE_LABEL (fun point => true_curve (input_of point))
                 wrong_point shift) := by
@@ -376,10 +389,12 @@ theorem two_labels_too_far_apart_for_the_slope_limit_cannot_both_be_nearly_right
     {slope_limit : ℝ}
     (curve_is_gentle :
       ∀ input other_input,
-        |true_curve input - true_curve other_input| ≤ slope_limit * |input - other_input|)
+        |true_curve input - true_curve other_input|
+            ≤ slope_limit * |input - other_input|)
     (input other_input label other_label tolerance : ℝ)
     (labels_are_too_far_apart :
-      slope_limit * |input - other_input| + 2 * tolerance < |label - other_label|) :
+      slope_limit * |input - other_input| + 2 * tolerance
+          < |label - other_label|) :
     tolerance < |label - true_curve input|
       ∨ tolerance < |other_label - true_curve other_input| := by
 ```
@@ -478,7 +493,8 @@ theorem sample_helps_exactly_when_its_surprise_is_between_zero_and_twice_the_bes
     let asked := ∑ point, weight point * missing point
     let best_surprise := asked / reach
     let move : HeldOut → ℝ := fun point => surprise * weight point
-    GET_HARM missing move < 0 ↔ |surprise - best_surprise| < |best_surprise| := by
+    GET_HARM missing move < 0
+        ↔ |surprise - best_surprise| < |best_surprise| := by
 ```
 
 *Read aloud:* the held-out points ask for one particular surprise. A sample that delivers
@@ -531,7 +547,8 @@ theorem sample_helps_exactly_when_more_than_half_its_move_lands_on_what_was_miss
     let overlap := ∑ point, move point * missing point
     let helps := GET_HARM missing move < 0
     let harms := 0 < GET_HARM missing move
-    (helps ↔ squared_move / 2 < overlap) ∧ (harms ↔ overlap < squared_move / 2) := by
+    (helps ↔ squared_move / 2 < overlap) ∧ (harms
+        ↔ overlap < squared_move / 2) := by
 ```
 
 **Idea of the proof.** `(missing − move)² − missing² = move² − 2 × move × missing`, at
@@ -604,7 +621,19 @@ but it never passes one half. One reason is in the setting and was not thought o
 the run: the hard sample lies up to 0.02 from the centre of the bump, which is two widths
 of the narrowest bump, so its label often carries little of the bump. Its median surprise
 at width 0.01 was 0.31, against a median best surprise of 0.24, and that is inside the
-window. A sample placed exactly at the tip was not measured.
+window. That sample was then placed exactly at the tip.
+
+**At the tip.** With the same seeds and data sets, and only sample 0 moved to the centre of the bump
+([`harm_at_the_tip.ipynb`](harm_at_the_tip.ipynb), [predictions](PREDICTIONS-harm-at-the-tip.md) written
+first), the right model counted the correct hard sample as harmful in 76%, 61%, 30%, 19% and 8% of
+the data sets for widths 0.01 to 0.16 (**measured**, 300 data sets for each width, one seed). So the
+placement was most of the reason: at width 0.01 the share more than doubles. The prediction of at
+least 80% at width 0.01 still **failed**, at 76%. The other two, at most 20% at widths 0.08 and 0.16,
+and no narrow width below its share with the jittered position, **held**.
+
+![Share of data sets in which the correct hard sample counts as harmful against the width of the bump, for a sample at the tip of the bump and for a sample up to 0.02 from it. At width 0.01 the share is 0.76 at the tip and 0.32 off it; the two lines meet at width 0.08.](harm-hard-sample-at-the-tip.png)
+
+*The hard sample at the tip and off it, right model. Measured, 300 data sets for each point, one seed.*
 
 A second read with other random draws gave the same picture: 34% at width 0.01, and at
 width 0.08 the hard sample counted as harmful in 15% (right model) and 59% (left model),
@@ -664,9 +693,11 @@ theorem models_that_disagree_by_more_than_twice_the_tolerance_cannot_both_be_rig
 
 ```lean
 theorem at_risk_test_sample_is_never_where_left_and_right_disagree
-    {left_prediction middle_prediction right_prediction test_label tolerance : ℝ}
+    {left_prediction middle_prediction right_prediction test_label tolerance :
+        ℝ}
     (sample_is_at_risk :
-      IS_AT_RISK left_prediction middle_prediction right_prediction test_label tolerance) :
+      IS_AT_RISK left_prediction middle_prediction right_prediction test_label
+          tolerance) :
     |left_prediction - right_prediction| ≤ 2 * tolerance
       ∧ 0 < |middle_prediction - left_prediction|
       ∧ 0 < |middle_prediction - right_prediction| := by
@@ -688,10 +719,13 @@ curve with a bump. The three models are the same in both.
 
 ```lean
 theorem at_risk_status_is_the_same_in_both_stories_away_from_the_bump
-    (left_prediction middle_prediction right_prediction truth bump tolerance : ℝ)
+    (left_prediction middle_prediction right_prediction truth bump tolerance :
+        ℝ)
     (test_input_is_outside_the_bump : bump = 0) :
-    IS_AT_RISK left_prediction middle_prediction right_prediction truth tolerance
-      ↔ IS_AT_RISK left_prediction middle_prediction right_prediction (truth + bump)
+    IS_AT_RISK left_prediction middle_prediction right_prediction truth
+        tolerance
+      ↔ IS_AT_RISK left_prediction middle_prediction right_prediction
+          (truth + bump)
           tolerance := by
 ```
 
@@ -699,7 +733,8 @@ theorem at_risk_status_is_the_same_in_both_stories_away_from_the_bump
 theorem no_model_is_right_in_both_stories_inside_the_bump
     (prediction truth bump tolerance : ℝ)
     (bump_is_tall : 2 * tolerance < |bump|) :
-    ¬ (|prediction - truth| ≤ tolerance ∧ |prediction - (truth + bump)| ≤ tolerance) := by
+    ¬ (|prediction - truth| ≤ tolerance
+        ∧ |prediction - (truth + bump)| ≤ tolerance) := by
 ```
 
 So at-risk samples away from the point cannot separate the two stories: they are the same
@@ -767,7 +802,8 @@ theorem student_of_a_teacher_that_fits_every_label_is_trained_on_the_noisy_label
     (teacher : Inputs → ℝ)
     (input_of : Points → Inputs)
     (noisy_labels : Points → ℝ)
-    (teacher_fits_every_label : ∀ point, teacher (input_of point) = noisy_labels point)
+    (teacher_fits_every_label : ∀ point, teacher (input_of point)
+        = noisy_labels point)
     (train : (Points → ℝ) → Model) :
     train (fun point => teacher (input_of point)) = train noisy_labels := by
 ```
@@ -784,9 +820,11 @@ or inputs the teacher was not trained on.
 ```lean
 theorem student_with_the_teachers_features_copies_the_teacher_at_the_training_inputs
     (teacher_matrix student_matrix : Matrix Points Points ℝ)
-    (student_can_fit_what_the_teacher_fits : student_matrix * teacher_matrix = teacher_matrix)
+    (student_can_fit_what_the_teacher_fits : student_matrix * teacher_matrix
+        = teacher_matrix)
     (labels : Points → ℝ) :
-    student_matrix *ᵥ (teacher_matrix *ᵥ labels) = teacher_matrix *ᵥ labels := by
+    student_matrix *ᵥ (teacher_matrix *ᵥ labels)
+        = teacher_matrix *ᵥ labels := by
 ```
 
 So with the left model as the teacher, a student at least as large is the left model
@@ -802,9 +840,11 @@ again. Whatever denoising there is was done by the teacher being small.
 theorem student_fit_never_holds_more_than_it_was_handed
     (student_matrix : Matrix Points Points ℝ)
     (matrix_is_symmetric : student_matrixᵀ = student_matrix)
-    (fitting_twice_is_fitting_once_here : student_matrix * student_matrix = student_matrix)
+    (fitting_twice_is_fitting_once_here : student_matrix * student_matrix
+        = student_matrix)
     (handed : Points → ℝ) :
-    ∑ point, (student_matrix *ᵥ handed) point ^ 2 ≤ ∑ point, handed point ^ 2 := by
+    ∑ point, (student_matrix *ᵥ handed) point ^ 2
+        ≤ ∑ point, handed point ^ 2 := by
 ```
 
 At fresh inputs the teacher's answer is its clean answer plus its response to the noise
@@ -901,6 +941,7 @@ check is simulated by putting the true value back):
 cd book && lake build «connection-to-double-descent».«double-descent».LabelNoiseScores
 jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=3600 book/connection-to-double-descent/double-descent/denoising_double_descent.ipynb
 jupyter nbconvert --to notebook --execute --inplace book/connection-to-double-descent/denoising-with-double-descent/harm_of_a_sample.ipynb   # the harm section, about a minute
+jupyter nbconvert --to notebook --execute --inplace book/connection-to-double-descent/denoising-with-double-descent/harm_at_the_tip.ipynb    # the hard sample at the tip, about two minutes
 ```
 
 ## Our contributions
@@ -908,6 +949,7 @@ jupyter nbconvert --to notebook --execute --inplace book/connection-to-double-de
 The failed predictions and the measurements on this page are original; finding wrong labels is well studied.
 
 - **Negative result.** The prediction that the large model counts a correct hard sample on a narrow bump as harmful in at least 80% of data sets failed: it was 32%. **failed**.
+- **Negative result.** With the correct sample exactly at the tip of a bump of width 0.01, the large model counted it as harmful in 76% of 300 data sets (one seed), still short of the 80% predicted. **failed**.
 - **Negative result.** The prediction that five held-out labels decide between a wrong label and a hard sample at least as well as one failed: five were worse by 6 and 7 points. **failed**.
 - **Negative result.** The prediction that a small student distilled from the large model would be worse than its teacher failed: its median test error was 0.066 against 0.069 (one seed). **failed**.
 - **New measurement.** With 2 labels of 20 wrong by 1.0, rechecking the 2 points that the small model misses most lowers the median test error of the large model from 0.113 to 0.074; 2 random points give 0.105 (1000 data sets). **measured**.

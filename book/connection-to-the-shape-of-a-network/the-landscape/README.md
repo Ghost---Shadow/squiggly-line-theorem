@@ -7,13 +7,19 @@ notes [`mode-connectivity.md`](../mode-connectivity/README.md) and
 [`neural-collapse.md`](../neural-collapse/README.md).
 **You need:** the chapters [Travel](../../why-networks-obey-it/travel/README.md), [The kernel](../../why-networks-obey-it/the-kernel/README.md) and [Three ways to combine slope](../../a-map/combining-slope/README.md).
 
+> **Why it matters.** Two training runs give two different fits. This page asks whether one can be
+> walked to the other without the loss rising.
+>
+> **Where it fits.** A look at the weight space behind the line. [Mode connectivity: when two fits are
+> joined by a straight line](../mode-connectivity/README.md) has the statements in full.
+
 ## The idea
 
 Train the same network twice from different starts. You get two sets of
 weights that both fit. Walk in a straight line from one to the other. Often
 the loss rises on the way: there is a hill between them. People have
 reported that the two fits can still be joined by a curved path with no
-hill (**recollected**: Garipov et al. 2018 [@garipov2018loss]; Draxler et al. 2018 [@garipov2018loss; @draxler2018essentially]), and that
+hill (**recollected**: Garipov et al. 2018 [@garipov2018loss]; Draxler et al. 2018 [@draxler2018essentially]), and that
 after relabelling the neurons, even the straight line has no hill
 (**recollected**: Entezari et al. 2022 [@entezari2022role]; Ainsworth et al. 2023 [@entezari2022role; @ainsworth2023git]). The last claim
 is a conjecture.
@@ -47,7 +53,7 @@ Halfway, the weights are `(0, 0)` and the output is 0, whatever the target.
 a plane, overlap by `−0.5` each. They add up to zero. You cannot do better:
 the limit for three classes is `−1 / 2`.
 
-![Diagram of the two examples of the chapter, a schematic drawn by a script from the chapter's numbers. Left: the weight plane of the model first times second, with the curve first times second equals 6, the fits (2, 3), (3, 2) and the mirror (−2, −3), the halfway point (2.5, 2.5) with output 6.25, and the halfway point (0, 0) to the mirror with output 0. Right: three unit arrows at 120 degrees, each pair overlapping by −0.5 and adding up to zero.](../../fundamentals-convolution/convolution/diagram-hill-and-arrows.png)
+![Diagram of the two examples of the chapter, a schematic drawn by a script from the chapter's numbers. Left: the weight plane of the model first times second, with the curve first times second equals 6, the fits (2, 3), (3, 2) and the mirror (−2, −3), the halfway point (2.5, 2.5) with output 6.25, and the halfway point (0, 0) to the mirror with output 0. Right: three unit arrows at 120 degrees, each pair overlapping by −0.5 and adding up to zero.](diagram-hill-and-arrows.png)
 
 *Diagram of the example above, drawn from its numbers by `book/fundamentals-convolution/convolution/diagrams.ipynb`; it is a schematic, not a measurement. On the left, look at the grey curve (every fit) and the straight lines that leave it: the blue one by a little, the dashed red one to the origin. On the right, three arrows at 120 degrees overlap by −0.5 and cancel.*
 

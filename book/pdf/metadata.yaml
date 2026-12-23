@@ -24,3 +24,4 @@ header-includes:
   - \newfontfamily\fallbackfont{DejaVu Sans}
   - \newunicodechar{∎}{{\fallbackfont\char"220E}}
   - \newunicodechar{ℓ}{{\fallbackfont\char"2113}}
+  - \newunicodechar{₣}{{\fallbackfont\char"20A3}}

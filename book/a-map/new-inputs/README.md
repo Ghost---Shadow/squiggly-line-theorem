@@ -2,7 +2,13 @@
 
 **In the repository:** the proofs and the notes of the parts that this page maps sit in the folders of the parts named in the contents.
 **You need:** the chapters [Travel](../../why-networks-obey-it/travel/README.md) and [The kernel](../../why-networks-obey-it/the-kernel/README.md).
-**The proofs, one by one:** part VII, the chapters [Same kernel, same predictions](../../connection-to-similarity-and-counting/same-kernel/README.md) to [The dimpled manifold](../../connection-to-generalisation-and-robustness/the-dimpled-manifold/README.md).
+**The proofs, one by one:** the chapters [Same kernel, same predictions](../../connection-to-similarity-and-counting/same-kernel/README.md) to [The dimpled manifold](../../connection-to-generalisation-and-robustness/the-dimpled-manifold/README.md).
+
+> **Why it matters.** The question that matters in practice is what a fitted model does at an input it
+> has never seen.
+>
+> **Where it fits.** The last map page, about test behaviour. [Insights: what the proofs have in
+> common](../insights/README.md) draws the threads together.
 
 ## The idea
 
@@ -10,7 +16,7 @@ So far the book has asked how a model comes to fit its training data.
 The question that matters in practice is what the fitted model does at
 an input it has never seen.
 
-For a model with a fixed kernel, the tools of Part II answer a good deal
+For a model with a fixed kernel, the tools built for networks answer a good deal
 of it. Three ideas do the work.
 
 - Gradient descent reaches the **nearest** fit (the chapter [One factor, again and again](../one-factor/README.md)).

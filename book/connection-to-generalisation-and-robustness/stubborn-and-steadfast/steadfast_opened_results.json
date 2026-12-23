@@ -1,0 +1,97 @@
+{
+ "verdicts": {
+  "T1": {
+   "held": true,
+   "detail": "1.000"
+  },
+  "T2": {
+   "held": true,
+   "detail": "width 10: 0.769, width 1000: 1.000"
+  },
+  "U1": {
+   "held": true,
+   "detail": "largest change over ceiling 0.635"
+  },
+  "U2": {
+   "held": false,
+   "detail": "{0.1: 0.126, 0.5: 0.122}"
+  },
+  "V1": {
+   "held": true,
+   "detail": "largest gap 0.0011"
+  }
+ },
+ "training": {
+  "10": {
+   "median_rank_correlation": 0.7692307692307694,
+   "share_same_three": 0.2,
+   "median_loss_ratio": 0.020781228391398565
+  },
+  "100": {
+   "median_rank_correlation": 0.965034965034965,
+   "share_same_three": 0.7,
+   "median_loss_ratio": 0.009999018118467276
+  },
+  "1000": {
+   "median_rank_correlation": 1.0,
+   "share_same_three": 0.95,
+   "median_loss_ratio": 0.009995760697757046
+  }
+ },
+ "pruning": {
+  "0.1": {
+   "median": 0.1258741258741259,
+   "p25": 0.0979020979020979,
+   "p75": 0.2517482517482518
+  },
+  "0.5": {
+   "median": 0.1223776223776224,
+   "p25": -0.14510489510489513,
+   "p75": 0.33741258741258745
+  }
+ },
+ "set_stays": [
+  {
+   "N": 3,
+   "n": 12,
+   "growth": 2,
+   "formula": 0.1284241584845885,
+   "simulation": 0.12889
+  },
+  {
+   "N": 6,
+   "n": 12,
+   "growth": 2,
+   "formula": 0.07043835596434714,
+   "simulation": 0.071275
+  },
+  {
+   "N": 3,
+   "n": 24,
+   "growth": 2,
+   "formula": 0.06064290351929979,
+   "simulation": 0.059495
+  },
+  {
+   "N": 5,
+   "n": 50,
+   "growth": 2,
+   "formula": 0.004711050848645431,
+   "simulation": 0.004425
+  },
+  {
+   "N": 3,
+   "n": 12,
+   "growth": 4,
+   "formula": 0.050806176545271274,
+   "simulation": 0.05158
+  }
+ ],
+ "growth_curve": [
+  0.503176360540806,
+  0.3351227171129068,
+  0.1284241584845885,
+  0.050806176545271274,
+  0.016301229454261965
+ ]
+}

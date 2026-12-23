@@ -6,6 +6,12 @@
 note [`signed-distance.md`](../signed-distance/README.md).
 **You need:** the chapters [Two distances](../../the-squiggly-line-theorem/two-distances/README.md), [Slope](../../the-squiggly-line-theorem/slope/README.md) and [Three ways to combine slope](../../a-map/combining-slope/README.md).
 
+> **Why it matters.** A shape can be stored as a distance instead of a height, and the distance never
+> changes faster than you move.
+>
+> **Where it fits.** A use of slope limits on shapes. [Signed distance
+> functions](../signed-distance/README.md) has the statements in full.
+
 ## The idea
 
 There are two ways to store a curve. You can store its **height**: for
@@ -14,7 +20,7 @@ learns. Or you can store a **field**: for each point of the plane, the
 distance to the nearest point of the curve. This is a **signed distance
 function** once you add a plus sign above the curve and a minus sign
 below. Networks that learn shapes this way are in wide use in graphics
-and 3D vision (**recollected**: Park et al. 2019 [@park2019deepsdf], DeepSDF [@park2019deepsdf]).
+and 3D vision (**recollected**: Park et al. 2019, DeepSDF [@park2019deepsdf]).
 
 You have been using the field since the chapter [Two distances](../../the-squiggly-line-theorem/two-distances/README.md). The nearest distance of the
 theorem is the field, read at the data points. So this project has been

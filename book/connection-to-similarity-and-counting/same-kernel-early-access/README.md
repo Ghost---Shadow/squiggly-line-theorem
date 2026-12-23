@@ -1,8 +1,14 @@
 # Same kernel, same predictions (early access)
 
-**Proofs:** [`Kernel.lean`](../../connection-to-the-wind-tunnel/fourier-and-relu-bridge/Kernel.lean), [`SameKernel.lean`](../same-kernel/SameKernel.lean), [`SameKernelSameCurve.lean`](SameKernelSameCurve.lean), [`NearlySameKernel.lean`](NearlySameKernel.lean).
-**Experiments:** [`same_kernel.ipynb`](same_kernel.ipynb), with the predictions written before the first run in [`PREDICTIONS-same-kernel.md`](PREDICTIONS-same-kernel.md).
+**Proofs:** [`Kernel.lean`](../../connection-to-the-wind-tunnel/fourier-and-relu-bridge/Kernel.lean), [`SameKernel.lean`](../same-kernel/SameKernel.lean), [`SameKernelSameCurve.lean`](SameKernelSameCurve.lean), [`NearlySameKernel.lean`](NearlySameKernel.lean), [`EveryStep.lean`](EveryStep.lean), [`TrainingRules.lean`](TrainingRules.lean).
+**Experiments:** [`same_kernel.ipynb`](same_kernel.ipynb), with the predictions written before the first run in [`PREDICTIONS-same-kernel.md`](PREDICTIONS-same-kernel.md); two more pictures in [`every_step_pictures.ipynb`](every_step_pictures.ipynb), with [their predictions](PREDICTIONS-same-kernel-every-step.md).
 **In the repository:** the chapter [Same kernel, same predictions](../same-kernel/README.md) tells the first part of this story more gently.
+
+> **Why it matters.** Agreement of kernels on the training points is not the whole story at a new input.
+> This page says what else is needed.
+>
+> **Where it fits.** The fuller page behind [Same kernel, same predictions](../same-kernel/README.md),
+> marked early access.
 
 > Take two models that are linear in their weights. Give them the same
 > labels, the same learning rate, the same kernel on the training points,
@@ -350,6 +356,11 @@ to the start plus the pulled back inverse kernel applied to the start error.
 error (`below_the_edge_a_step_shrinks_the_squared_error_by_a_fixed_share`). The
 weights never leave the directions that the data can pull them in, and there the
 distance to the fit is at most the error over `√floor`.
+
+![Distance of the weights to the fit formula against gradient steps, on log scales, for one linear model. At a rate times squared size of the features of 1.5, below the edge, the distance falls from 4.4 to rounding level. At 2.1, above the edge, it grows without limit.](limit-below-the-edge.png)
+
+A graph drawn by [`every_step_pictures.ipynb`](every_step_pictures.ipynb) (**measured**, one seed, 8 training points,
+20 weights): from 4.4 the distance falls to 2e-14 below the edge and grows to 9e7 above it.
 
 **Key takeaway.** At the end too, only the test row and the errors matter.
 
@@ -700,6 +711,14 @@ steps the two test answers differ by at most the same two terms as the two fits.
 against the error. Both errors shrink by at least `1 − rate × floor` at each
 step, so the sums are at most their values for ever, which give the two terms.
 
+![Difference of the two test answers against gradient steps, on log scales, for one pair of models with nearly the same features. The curve starts at zero, rises and levels off below a dashed horizontal line, the bound.](bound-at-every-step.png)
+
+A graph drawn by [`every_step_pictures.ipynb`](every_step_pictures.ipynb) (**measured**, one seed): over 200 pairs and
+2000 steps the difference was never above the bound. With equal test rows the bound without its second term was passed
+in all 200 pairs, so the kernel term is needed.
+
+**Key takeaway.** The bound on the end also holds on the way there, for small enough rates.
+
 ## 11. The correction
 
 **In plain words.** The same bound, for the correction alone, with the test
@@ -871,6 +890,8 @@ answers, although their kernels are equal.
 The first theorem is about any rotation (**proved**). The second is one example
 and one step (**proved**): with tolerance 0 the two answers are the rate and
 1.4 times the rate. It does not say by how much two Adam runs differ later.
+
+**Key takeaway.** Momentum and weight decay do not see which directions are called weights. Adam does.
 
 ## 14. Networks trained in every layer
 

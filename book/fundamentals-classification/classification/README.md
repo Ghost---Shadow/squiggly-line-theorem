@@ -6,6 +6,24 @@
 note [`cross-entropy.md`](../cross-entropy/README.md).
 **You need:** the chapters [The kernel](../../why-networks-obey-it/the-kernel/README.md), [The shortest trip](../../fundamentals-the-shortest-trip/the-shortest-trip/README.md) and [The largest step](../../connection-to-how-training-works/the-largest-step/README.md).
 
+> **Why it matters.** Almost every classifier trains on a loss other than squared error. Without this
+> page the book's picture would not be known to apply to them.
+>
+> **Where it fits.** The Learning side for cross-entropy. [Cross-entropy: classification in the same
+> picture](../cross-entropy/README.md) has the statements in full.
+
+## The main claim
+
+> The push on each score is its predicted share minus its label. So a
+> classifier moves through the same kernel. What changes is that for a
+> sure label no finite score is best.
+
+**The picture** is in [An example you can do by hand](#an-example-you-can-do-by-hand), and **the Lean statement** is in [The statement](#the-statement).
+
+The pages after this one are details, and optional:
+
+- [Cross-entropy: classification in the same picture](../cross-entropy/README.md)
+
 ## The idea
 
 Every chapter so far trained on squared error. Almost every classifier

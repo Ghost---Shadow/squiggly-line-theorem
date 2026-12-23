@@ -2,9 +2,16 @@
 
 **In the repository:**
 [`FourierSeries.lean`](FourierSeries.lean),
-note [`README.md`](README.md),
 notebook [`fourier_series.ipynb`](fourier_series.ipynb).
 **You need:** the chapters [The theorem for sines](../../the-squiggly-line-theorem/the-sine/README.md), [Slope](../../the-squiggly-line-theorem/slope/README.md) and [The waves of the primes](../../connection-to-famous-problems/the-waves-of-the-primes/README.md).
+
+> **Why it matters.** A sum of waves can be made as steep as you like. This page says how steep, and how
+> little is known about the limit.
+>
+> **Where it fits.** The Geometry claim for many waves, after [The theorem for
+> sines](../../the-squiggly-line-theorem/the-sine/README.md) and [The waves of the
+> primes](../../connection-to-famous-problems/the-waves-of-the-primes/README.md). [Is a Fourier series a
+> fractal?](../fourier-fractal/README.md) asks about the limit.
 
 The chapter [The theorem for sines](../../the-squiggly-line-theorem/the-sine/README.md) gave one sine a random phase. The chapter [The waves of the primes](../../connection-to-famous-problems/the-waves-of-the-primes/README.md) added two waves. This
 chapter adds as many as you like, and asks how steep the sum can be. The
@@ -15,6 +22,21 @@ shown. The section "What is not shown" is part of the result.
 Each statement is marked. **Proved**: checked by Lean in the file named
 above. **Measured**: the notebook's output only, read off curves on a grid.
 **Open**: neither proved nor refuted here.
+
+## The main claim
+
+> The slope of a sum of waves is at most the sum of amplitude times
+> frequency over the waves. With growth below 1 that sum has a limit, so the
+> slope stays bounded however many waves you add. With growth above 1 the
+> bound grows, and for waves that start together the slope really does.
+
+**The picture** is in [An example you can do by hand](#an-example-you-can-do-by-hand), and **the Lean statement** is in [The statement](#the-statement).
+
+The pages after this one are details, and optional:
+
+- [Is a Fourier series a fractal?](../fourier-fractal/README.md)
+- [A stack of sine layers](../a-stack-of-sine-layers/README.md)
+- [A trained wave series](../a-trained-wave-series/README.md)
 
 ## The idea
 

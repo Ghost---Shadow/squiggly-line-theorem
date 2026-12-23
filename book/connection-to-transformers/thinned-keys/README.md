@@ -3,6 +3,13 @@
 **Proofs:** [`ThinnedKeys.lean`](ThinnedKeys.lean), [`EggCartonTransformer.lean`](../../connection-to-egg-cartons/the-egg-carton/EggCartonTransformer.lean), [`LongContextBounds.lean`](../positions-that-carry-over/LongContextBounds.lean).
 **Experiments:** [`thinned_keys.ipynb`](thinned_keys.ipynb), with the predictions written before it existed in [`PREDICTIONS-thinned-keys.md`](PREDICTIONS-thinned-keys.md).
 
+> **Why it matters.** If the keys of attention are smooth in the position, they can be moved and merged,
+> at a cost that can be bounded.
+>
+> **Where it fits.** A use of slope on long context, after [The position-score
+> transformer](../position-score-transformer/README.md). [Looped transformers, as the wind tunnel in a
+> loop](../looped-transformers/README.md) is next.
+
 > With sinusoidal positions, `Q` and `K` are continuous functions of the position, so the
 > score `Q @ K.T` can be read at any positions, not only at the whole numbers. The keys can
 > then be thinned: moved to fewer kept positions and merged there. Merging is exact. Moving

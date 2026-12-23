@@ -4,6 +4,12 @@
 **Experiments:** [`convolution_stride.ipynb`](convolution_stride.ipynb), with the predictions written before the first run in [`PREDICTIONS-convolution-stride.md`](PREDICTIONS-convolution-stride.md) and one more check, written before the second, in [`PREDICTIONS-convolution-stride-followup.md`](PREDICTIONS-convolution-stride-followup.md). The checks of the theorems of `ConvolutionShift.lean` have their own [predictions](PREDICTIONS-convolution-stride-proved-theorems.md).
 **In the repository:** the chapter [Convolution](../convolution/README.md) is the fuller account, with strides read against the four claims.
 
+> **Why it matters.** Strides and upsampling change what a network can notice and where. This page
+> states the limits.
+>
+> **Where it fits.** The full page behind [Convolution](../convolution/README.md).
+> [Attention](../../fundamentals-attention/attention/README.md) is next.
+
 > A convolution layer slides one short list of weights along a signal. The same few
 > weights are used everywhere, so the layer cannot be steeper than the sum of their sizes
 > and cannot see farther than the list is long. A stride keeps every second position,

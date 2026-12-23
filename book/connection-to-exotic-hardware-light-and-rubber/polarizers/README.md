@@ -5,11 +5,31 @@
 [`ThreePolarizers.lean`](../../fundamentals-batches-small-steps-and-budgets/small-steps/ThreePolarizers.lean),
 [`MarkovChains.lean`](../../fundamentals-attention/attention-one-step-of-training/MarkovChains.lean),
 [`RubberDisc.lean`](RubberDisc.lean),
-notes [`README.md`](README.md) and
+notes
 [`wind-tunnel-and-polarizers.md`](../../connection-to-the-wind-tunnel/wind-tunnel-and-polarizers/README.md) and
 [`rubber-disc-plate.md`](../rubber-disc-plate/README.md).
-**You need:** the chapter [Folds](../../connection-to-the-wind-tunnel/folds/README.md). This chapter is a picture, and nothing in Part
-III depends on its proofs.
+**You need:** the chapter [Folds](../../connection-to-the-wind-tunnel/folds/README.md). This chapter is a picture, and nothing later in the
+book depends on its proofs.
+
+> **Why it matters.** A layer turns its input and keeps a part of it, as a polarizer does with light.
+> The picture shows why depth can be gentle.
+>
+> **Where it fits.** A tool of the map and an aside into hardware. [A trained plate between two
+> polarizers](../polarizer-classifier/README.md) builds a classifier from it.
+
+## The main claim
+
+> A layer of a network turns its input and keeps a part of it, as a polarizer does with light. A
+> deep stack of layers that each turn the signal a little loses very little.
+
+**The picture** is in [Three polarizers](#three-polarizers), and **the Lean statement** is in [Three polarizers](#three-polarizers).
+
+The pages after this one are details, and optional:
+
+- [A trained plate between two polarizers](../polarizer-classifier/README.md)
+- [Squeezed rubber discs as plates you can set by hand](../rubber-discs/README.md)
+- [A plate of squeezed rubber discs: how one disc works](../rubber-disc-plate/README.md)
+- [Rubber discs packed in a frame: the pressure comes from the walls](../packed-discs/README.md)
 
 ## The idea
 
@@ -59,7 +79,7 @@ arrives pointing up, and it keeps at least `1 − PI² / (8 × plate_count)`
 of its strength.* With 10 plates that is at least 87%. With 100, at
 least 98.7%.
 
-![Diagram of light through plates, a schematic drawn by a script from the chapter's numbers: one plate at 90 degrees passes nothing, two turns of 45 degrees keep 0.5, and ten turns of 9 degrees keep 0.883, above the bound 0.877.](../../connection-to-the-shape-of-a-network/the-lift/diagram-plates-turning-light.png)
+![Diagram of light through plates, a schematic drawn by a script from the chapter's numbers: one plate at 90 degrees passes nothing, two turns of 45 degrees keep 0.5, and ten turns of 9 degrees keep 0.883, above the bound 0.877.](diagram-plates-turning-light.png)
 
 *Diagram of the quarter turn, drawn from the chapter's numbers by
 `book/connection-to-the-shape-of-a-network/the-lift/diagrams.ipynb`; it is a schematic, not a measurement. Look at the orange path of the

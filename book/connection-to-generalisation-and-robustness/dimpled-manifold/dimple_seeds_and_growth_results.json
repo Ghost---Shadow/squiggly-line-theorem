@@ -1,0 +1,280 @@
+{
+ "seeds": [
+  {
+   "seed": 0,
+   "kind": "regression",
+   "loss": 1.393431206472044e-05,
+   "within_factor_2": 0.778,
+   "median_step_over_guess": 1.0539265117920738,
+   "never": 108,
+   "share_off_sheet": 0.30548923650261617,
+   "slope_across": 1.4371451859937636,
+   "slope_along": 2.2417221244083496
+  },
+  {
+   "seed": 0,
+   "kind": "classifier",
+   "loss": 0.0017394325873720691,
+   "within_factor_2": 0.875,
+   "median_step_over_guess": 1.081064725830105,
+   "never": 0,
+   "share_off_sheet": 0.06466621497888711,
+   "slope_across": 35.13714531607475,
+   "slope_along": 129.74741280892906
+  },
+  {
+   "seed": 1,
+   "kind": "regression",
+   "loss": 1.3494207253230711e-05,
+   "within_factor_2": 0.863,
+   "median_step_over_guess": 1.0614653943247918,
+   "never": 21,
+   "share_off_sheet": 0.30904233230333955,
+   "slope_across": 1.5597331100784848,
+   "slope_along": 2.2228780423479173
+  },
+  {
+   "seed": 1,
+   "kind": "classifier",
+   "loss": 0.0018265509976602779,
+   "within_factor_2": 1.0,
+   "median_step_over_guess": 0.9634310494260029,
+   "never": 0,
+   "share_off_sheet": 0.07582172053672026,
+   "slope_across": 48.30490891074516,
+   "slope_along": 162.03520705342956
+  },
+  {
+   "seed": 2,
+   "kind": "regression",
+   "loss": 1.59659231927777e-05,
+   "within_factor_2": 0.909,
+   "median_step_over_guess": 1.026199148133001,
+   "never": 0,
+   "share_off_sheet": 0.40209577962708093,
+   "slope_across": 1.683167230488451,
+   "slope_along": 2.2797806039399826
+  },
+  {
+   "seed": 2,
+   "kind": "classifier",
+   "loss": 0.0018524637688860114,
+   "within_factor_2": 0.935,
+   "median_step_over_guess": 1.0007999110811474,
+   "never": 0,
+   "share_off_sheet": 0.05494083647975925,
+   "slope_across": 53.14484758859195,
+   "slope_along": 187.66632339650062
+  },
+  {
+   "seed": 3,
+   "kind": "regression",
+   "loss": 7.31792370247286e-06,
+   "within_factor_2": 0.682,
+   "median_step_over_guess": 1.0437323406792447,
+   "never": 303,
+   "share_off_sheet": 0.3012713258306213,
+   "slope_across": 1.4009609645511902,
+   "slope_along": 2.3925039079965016
+  },
+  {
+   "seed": 3,
+   "kind": "classifier",
+   "loss": 0.0016947568533155803,
+   "within_factor_2": 0.854,
+   "median_step_over_guess": 1.0000000000000018,
+   "never": 42,
+   "share_off_sheet": 0.04947808292326492,
+   "slope_across": 34.0509855797125,
+   "slope_along": 118.8189655469906
+  },
+  {
+   "seed": 4,
+   "kind": "regression",
+   "loss": 1.668125525845112e-05,
+   "within_factor_2": 0.883,
+   "median_step_over_guess": 1.0771603490723116,
+   "never": 0,
+   "share_off_sheet": 0.3088095570909878,
+   "slope_across": 1.4624941023404057,
+   "slope_along": 2.262996114818508
+  },
+  {
+   "seed": 4,
+   "kind": "classifier",
+   "loss": 0.0010080396397959127,
+   "within_factor_2": 0.937,
+   "median_step_over_guess": 1.0326057603860443,
+   "never": 0,
+   "share_off_sheet": 0.05791966363520462,
+   "slope_across": 51.06122782585667,
+   "slope_along": 156.74858848276062
+  }
+ ],
+ "growth": [
+  {
+   "seed": 0,
+   "start_later": 2.80018981368708,
+   "start_first_sheet": 1.4169597085733652,
+   "sgd": {
+    "loss": 0.005771931426077143,
+    "imbalance_change_over_growth": 5.500420148832813e-05,
+    "per_unit": 0.0003053397016638763
+   },
+   "adam": {
+    "loss": 1.393431206472044e-05,
+    "imbalance_change_over_growth": 0.049611801959526754,
+    "per_unit": 1.8626273069479595
+   },
+   "labels x 0.25": {
+    "later": 5.36601344534265,
+    "first_sheet": 1.7569247212082149,
+    "slope_across": 0.538382012012006,
+    "slope_along": 0.5754766279295892,
+    "loss_over_label_size": 1.1503599907282668e-05
+   },
+   "labels x 1": {
+    "later": 11.341799430003139,
+    "first_sheet": 2.193545014965561,
+    "slope_across": 1.4371451859937636,
+    "slope_along": 2.2417221244083496,
+    "loss_over_label_size": 1.393431206472044e-05
+   },
+   "labels x 4": {
+    "later": 26.89821575938112,
+    "first_sheet": 2.929226725679336,
+    "slope_across": 4.648312472529976,
+    "slope_along": 8.877607359854068,
+    "loss_over_label_size": 1.7126904439511045e-05
+   },
+   "sheet inputs x 4": {
+    "later": 7.732985509437446,
+    "first_sheet": 1.578951907406834,
+    "slope_across": 0.8724020440408762,
+    "slope_along": 0.5890105900761454,
+    "loss_over_label_size": 8.417784468347624e-06
+   }
+  },
+  {
+   "seed": 1,
+   "start_later": 2.483380444537999,
+   "start_first_sheet": 1.5047954127453844,
+   "sgd": {
+    "loss": 0.008118764520794564,
+    "imbalance_change_over_growth": 4.976678381598447e-05,
+    "per_unit": 0.00037062177218261886
+   },
+   "adam": {
+    "loss": 1.3494207253230711e-05,
+    "imbalance_change_over_growth": 0.06980292848732411,
+    "per_unit": 1.8365050230444526
+   },
+   "labels x 0.25": {
+    "later": 5.410049192150523,
+    "first_sheet": 1.872742941298833,
+    "slope_across": 0.5156535211658944,
+    "slope_along": 0.5701323392355264,
+    "loss_over_label_size": 7.175266155223307e-05
+   },
+   "labels x 1": {
+    "later": 11.916767620246468,
+    "first_sheet": 2.3267753127721593,
+    "slope_across": 1.5597331100784848,
+    "slope_along": 2.2228780423479173,
+    "loss_over_label_size": 1.3494207253230711e-05
+   },
+   "labels x 4": {
+    "later": 31.59375777050489,
+    "first_sheet": 3.160017827362499,
+    "slope_across": 4.54997896008123,
+    "slope_along": 8.954481592823827,
+    "loss_over_label_size": 1.4467467333579787e-05
+   },
+   "sheet inputs x 4": {
+    "later": 7.921455669361983,
+    "first_sheet": 1.7040649040460225,
+    "slope_across": 0.8503807064517297,
+    "slope_along": 0.5721616771755176,
+    "loss_over_label_size": 0.00010278132721269276
+   }
+  },
+  {
+   "seed": 2,
+   "start_later": 2.524353422054885,
+   "start_first_sheet": 1.3863172358959492,
+   "sgd": {
+    "loss": 0.006867587631615126,
+    "imbalance_change_over_growth": 2.2010729109028714e-05,
+    "per_unit": 0.0002883054091202979
+   },
+   "adam": {
+    "loss": 1.59659231927777e-05,
+    "imbalance_change_over_growth": 0.04242347672347344,
+    "per_unit": 1.8688272395307641
+   },
+   "labels x 0.25": {
+    "later": 5.5065036790293345,
+    "first_sheet": 1.69558561662992,
+    "slope_across": 0.5682857903009108,
+    "slope_along": 0.5667640938227017,
+    "loss_over_label_size": 1.4281194869119796e-05
+   },
+   "labels x 1": {
+    "later": 12.99534806483946,
+    "first_sheet": 2.10655335565408,
+    "slope_across": 1.683167230488451,
+    "slope_along": 2.2797806039399826,
+    "loss_over_label_size": 1.59659231927777e-05
+   },
+   "labels x 4": {
+    "later": 28.711160354805536,
+    "first_sheet": 2.7655476638698215,
+    "slope_across": 4.05110128528118,
+    "slope_along": 9.260955458274733,
+    "loss_over_label_size": 1.7211400252445555e-05
+   },
+   "sheet inputs x 4": {
+    "later": 8.25440707026398,
+    "first_sheet": 1.5596689368459042,
+    "slope_across": 0.6356198805499355,
+    "slope_along": 0.5689487339734873,
+    "loss_over_label_size": 8.187688651740624e-06
+   }
+  }
+ ],
+ "verdicts": {
+  "P2r": {
+   "held": false,
+   "detail": "regression: share within a factor 2: [0.778, 0.863, 0.909, 0.682, 0.883]"
+  },
+  "P3r": {
+   "held": false,
+   "detail": "regression: share of the squared gradient off the sheet: [0.305, 0.309, 0.402, 0.301, 0.309]"
+  },
+  "P2c": {
+   "held": true,
+   "detail": "classifier: share within a factor 2: [0.875, 1.0, 0.935, 0.854, 0.937]"
+  },
+  "P3c": {
+   "held": false,
+   "detail": "classifier: share of the squared gradient off the sheet: [0.065, 0.076, 0.055, 0.049, 0.058]"
+  },
+  "W1": {
+   "held": true,
+   "detail": "plain gradient descent [0.0, 0.0, 0.0]; Adam [0.05, 0.07, 0.042]"
+  },
+  "W2": {
+   "held": true,
+   "detail": "later for labels x 0.25, 1, 4: [[5.366, 11.342, 26.898], [5.41, 11.917, 31.594], [5.507, 12.995, 28.711]]"
+  },
+  "W3": {
+   "held": true,
+   "detail": "slope_across for labels x 0.25, 1, 4: [[0.538, 1.437, 4.648], [0.516, 1.56, 4.55], [0.568, 1.683, 4.051]]"
+  },
+  "W4": {
+   "held": true,
+   "detail": "slope across, inputs x 4 against x 1: [(0.872, 1.437), (0.85, 1.56), (0.636, 1.683)]"
+  }
+ },
+ "seconds": 668.5501954555511
+}

@@ -57,7 +57,8 @@ variable {Points : Type*} [DecidableEq Points]
 
 /-- The labels with one of them shifted: the label of `wrong_point` gets
 `shift` added. Python: `labels[wrong_point] += shift`. -/
-def SHIFT_ONE_LABEL (labels : Points → ℝ) (wrong_point : Points) (shift : ℝ) : Points → ℝ :=
+def SHIFT_ONE_LABEL (labels : Points → ℝ)
+    (wrong_point : Points) (shift : ℝ) : Points → ℝ :=
   fun point => labels point + if point = wrong_point then shift else 0
 
 variable [Fintype Points]
@@ -72,7 +73,8 @@ theorem shifting_one_label_moves_each_linear_score_by_the_shift_times_its_weight
     (shift : ℝ)
     (point : Points) :
     (score_matrix *ᵥ SHIFT_ONE_LABEL labels wrong_point shift) point
-      = (score_matrix *ᵥ labels) point + shift * score_matrix point wrong_point := by
+      = (score_matrix *ᵥ labels) point
+          + shift * score_matrix point wrong_point := by
   unfold SHIFT_ONE_LABEL
   simp only [Matrix.mulVec, dotProduct, mul_add, Finset.sum_add_distrib, mul_ite, mul_zero,
     Finset.sum_ite_eq', Finset.mem_univ, ite_true]
@@ -160,7 +162,8 @@ theorem leverage_is_the_sum_of_the_squares_of_its_row
     (fitting_twice_is_fitting_once_here :
       fitted_label_matrix * fitted_label_matrix = fitted_label_matrix)
     (point : Points) :
-    fitted_label_matrix point point = ∑ other, fitted_label_matrix point other ^ 2 := by
+    fitted_label_matrix point point
+        = ∑ other, fitted_label_matrix point other ^ 2 := by
   have entry_of_the_square :
       (fitted_label_matrix * fitted_label_matrix) point point
         = ∑ other, fitted_label_matrix point other * fitted_label_matrix other point := by
@@ -183,7 +186,8 @@ theorem leverage_is_between_zero_and_one
     (fitting_twice_is_fitting_once_here :
       fitted_label_matrix * fitted_label_matrix = fitted_label_matrix)
     (point : Points) :
-    0 ≤ fitted_label_matrix point point ∧ fitted_label_matrix point point ≤ 1 := by
+    0 ≤ fitted_label_matrix point point
+        ∧ fitted_label_matrix point point ≤ 1 := by
   have leverage_is_a_sum_of_squares :=
     leverage_is_the_sum_of_the_squares_of_its_row fitted_label_matrix matrix_is_symmetric
       fitting_twice_is_fitting_once_here point
@@ -210,7 +214,8 @@ theorem influence_on_another_fit_is_at_most_root_of_leverage_times_one_minus_lev
     {wrong_point other_point : Points}
     (points_differ : other_point ≠ wrong_point) :
     let leverage := fitted_label_matrix wrong_point wrong_point
-    fitted_label_matrix other_point wrong_point ^ 2 ≤ leverage * (1 - leverage) := by
+    fitted_label_matrix other_point wrong_point ^ 2
+        ≤ leverage * (1 - leverage) := by
   unfold_named_pieces
   have leverage_is_a_sum_of_squares :=
     leverage_is_the_sum_of_the_squares_of_its_row fitted_label_matrix matrix_is_symmetric
@@ -278,10 +283,13 @@ theorem a_wrong_label_and_a_sharp_curve_give_the_same_labels
     (wrong_point : Points)
     (shift : ℝ) :
     ∃ sharp_curve : Inputs → ℝ,
-      sharp_curve (input_of wrong_point) = true_curve (input_of wrong_point) + shift
-        ∧ (∀ input, input ≠ input_of wrong_point → sharp_curve input = true_curve input)
+      sharp_curve (input_of wrong_point)
+          = true_curve (input_of wrong_point) + shift
+        ∧ (∀ input, input ≠ input_of wrong_point
+            → sharp_curve input = true_curve input)
         ∧ (fun point => sharp_curve (input_of point))
-            = SHIFT_ONE_LABEL (fun point => true_curve (input_of point)) wrong_point shift := by
+            = SHIFT_ONE_LABEL (fun point => true_curve
+                (input_of point)) wrong_point shift := by
   refine ⟨fun input => true_curve input + if input = input_of wrong_point then shift else 0,
     by simp, ?_, ?_⟩
   · intro input input_is_elsewhere
@@ -307,7 +315,8 @@ theorem no_score_of_the_labels_alone_tells_a_wrong_label_from_a_sharp_curve
     (shift : ℝ)
     (score : (Points → ℝ) → Result) :
     ∃ sharp_curve : Inputs → ℝ,
-      (∀ input, input ≠ input_of wrong_point → sharp_curve input = true_curve input)
+      (∀ input, input ≠ input_of wrong_point
+          → sharp_curve input = true_curve input)
         ∧ score (fun point => sharp_curve (input_of point))
             = score (SHIFT_ONE_LABEL (fun point => true_curve (input_of point))
                 wrong_point shift) := by
@@ -326,10 +335,12 @@ theorem two_labels_too_far_apart_for_the_slope_limit_cannot_both_be_nearly_right
     {slope_limit : ℝ}
     (curve_is_gentle :
       ∀ input other_input,
-        |true_curve input - true_curve other_input| ≤ slope_limit * |input - other_input|)
+        |true_curve input - true_curve other_input|
+            ≤ slope_limit * |input - other_input|)
     (input other_input label other_label tolerance : ℝ)
     (labels_are_too_far_apart :
-      slope_limit * |input - other_input| + 2 * tolerance < |label - other_label|) :
+      slope_limit * |input - other_input| + 2 * tolerance
+          < |label - other_label|) :
     tolerance < |label - true_curve input|
       ∨ tolerance < |other_label - true_curve other_input| := by
   by_contra both_are_nearly_right
@@ -389,7 +400,8 @@ theorem models_that_disagree_by_more_than_twice_the_tolerance_cannot_both_be_rig
 /-- A test sample is *at risk* when the left and the right model are right on
 it (within the tolerance) and the middle model is not.
 Python: `left_ok & right_ok & ~middle_ok`. -/
-def IS_AT_RISK (left_prediction middle_prediction right_prediction test_label tolerance : ℝ) :
+def IS_AT_RISK (left_prediction middle_prediction right_prediction test_label
+    tolerance : ℝ) :
     Prop :=
   |left_prediction - test_label| ≤ tolerance
     ∧ |right_prediction - test_label| ≤ tolerance
@@ -399,9 +411,11 @@ def IS_AT_RISK (left_prediction middle_prediction right_prediction test_label to
 at-risk sample the left and the right model are within twice the tolerance of
 each other, and the middle model is away from both. -/
 theorem at_risk_test_sample_is_never_where_left_and_right_disagree
-    {left_prediction middle_prediction right_prediction test_label tolerance : ℝ}
+    {left_prediction middle_prediction right_prediction test_label tolerance :
+        ℝ}
     (sample_is_at_risk :
-      IS_AT_RISK left_prediction middle_prediction right_prediction test_label tolerance) :
+      IS_AT_RISK left_prediction middle_prediction right_prediction test_label
+          tolerance) :
     |left_prediction - right_prediction| ≤ 2 * tolerance
       ∧ 0 < |middle_prediction - left_prediction|
       ∧ 0 < |middle_prediction - right_prediction| := by
@@ -426,10 +440,13 @@ neither.** The wrong-label story and the sharp-curve story give the same three
 models. Where the sharp curve equals the first curve, the test label is the
 same too, so the sample's status is the same. -/
 theorem at_risk_status_is_the_same_in_both_stories_away_from_the_bump
-    (left_prediction middle_prediction right_prediction truth bump tolerance : ℝ)
+    (left_prediction middle_prediction right_prediction truth bump tolerance :
+        ℝ)
     (test_input_is_outside_the_bump : bump = 0) :
-    IS_AT_RISK left_prediction middle_prediction right_prediction truth tolerance
-      ↔ IS_AT_RISK left_prediction middle_prediction right_prediction (truth + bump)
+    IS_AT_RISK left_prediction middle_prediction right_prediction truth
+        tolerance
+      ↔ IS_AT_RISK left_prediction middle_prediction right_prediction
+          (truth + bump)
           tolerance := by
   rw [test_input_is_outside_the_bump, add_zero]
 
@@ -440,7 +457,8 @@ the other. So a test label there decides between the stories. -/
 theorem no_model_is_right_in_both_stories_inside_the_bump
     (prediction truth bump tolerance : ℝ)
     (bump_is_tall : 2 * tolerance < |bump|) :
-    ¬ (|prediction - truth| ≤ tolerance ∧ |prediction - (truth + bump)| ≤ tolerance) := by
+    ¬ (|prediction - truth| ≤ tolerance
+        ∧ |prediction - (truth + bump)| ≤ tolerance) := by
   rintro ⟨right_without_the_bump, right_with_the_bump⟩
   have triangle : |bump| ≤ |prediction - truth| + |prediction - (truth + bump)| := by
     calc |bump| = |(prediction - truth) - (prediction - (truth + bump))| := by
@@ -464,7 +482,8 @@ theorem student_of_a_teacher_that_fits_every_label_is_trained_on_the_noisy_label
     (teacher : Inputs → ℝ)
     (input_of : Points → Inputs)
     (noisy_labels : Points → ℝ)
-    (teacher_fits_every_label : ∀ point, teacher (input_of point) = noisy_labels point)
+    (teacher_fits_every_label : ∀ point, teacher (input_of point)
+        = noisy_labels point)
     (train : (Points → ℝ) → Model) :
     train (fun point => teacher (input_of point)) = train noisy_labels := by
   have same_labels : (fun point => teacher (input_of point)) = noisy_labels :=
@@ -479,9 +498,11 @@ training inputs, a student that can fit whatever the teacher fits
 fitted labels unchanged, the fitted noise included. -/
 theorem student_with_the_teachers_features_copies_the_teacher_at_the_training_inputs
     (teacher_matrix student_matrix : Matrix Points Points ℝ)
-    (student_can_fit_what_the_teacher_fits : student_matrix * teacher_matrix = teacher_matrix)
+    (student_can_fit_what_the_teacher_fits : student_matrix * teacher_matrix
+        = teacher_matrix)
     (labels : Points → ℝ) :
-    student_matrix *ᵥ (teacher_matrix *ᵥ labels) = teacher_matrix *ᵥ labels := by
+    student_matrix *ᵥ (teacher_matrix *ᵥ labels)
+        = teacher_matrix *ᵥ labels := by
   rw [Matrix.mulVec_mulVec, student_can_fit_what_the_teacher_fits]
 
 /-- **The student's fit never holds more than it was handed.** A least squares
@@ -492,9 +513,11 @@ noise at the inputs the student was trained on. -/
 theorem student_fit_never_holds_more_than_it_was_handed
     (student_matrix : Matrix Points Points ℝ)
     (matrix_is_symmetric : student_matrixᵀ = student_matrix)
-    (fitting_twice_is_fitting_once_here : student_matrix * student_matrix = student_matrix)
+    (fitting_twice_is_fitting_once_here : student_matrix * student_matrix
+        = student_matrix)
     (handed : Points → ℝ) :
-    ∑ point, (student_matrix *ᵥ handed) point ^ 2 ≤ ∑ point, handed point ^ 2 := by
+    ∑ point, (student_matrix *ᵥ handed) point ^ 2
+        ≤ ∑ point, handed point ^ 2 := by
   -- The fit and what is left over are at right angles.
   have fit_against_fit_is_fit_against_handed :
       (student_matrix *ᵥ handed) ⬝ᵥ (student_matrix *ᵥ handed)
@@ -564,7 +587,8 @@ theorem sample_helps_exactly_when_more_than_half_its_move_lands_on_what_was_miss
     let overlap := ∑ point, move point * missing point
     let helps := GET_HARM missing move < 0
     let harms := 0 < GET_HARM missing move
-    (helps ↔ squared_move / 2 < overlap) ∧ (harms ↔ overlap < squared_move / 2) := by
+    (helps ↔ squared_move / 2 < overlap) ∧ (harms
+        ↔ overlap < squared_move / 2) := by
   unfold_named_pieces
   -- Harm is the squared move minus twice the overlap, so its sign is the
   -- comparison of the overlap with half the squared move.
@@ -622,7 +646,8 @@ theorem sample_helps_exactly_when_its_surprise_is_between_zero_and_twice_the_bes
     let asked := ∑ point, weight point * missing point
     let best_surprise := asked / reach
     let move : HeldOut → ℝ := fun point => surprise * weight point
-    GET_HARM missing move < 0 ↔ |surprise - best_surprise| < |best_surprise| := by
+    GET_HARM missing move < 0
+        ↔ |surprise - best_surprise| < |best_surprise| := by
   unfold_named_pieces
   -- The harm is a parabola in the surprise; complete the square to see that
   -- it is below zero exactly inside the window around its best value.

@@ -4,6 +4,13 @@
 **Experiments:** [`compute_budget.ipynb`](compute_budget.ipynb), with the predictions written before the first run in [`PREDICTIONS-compute-budget.md`](PREDICTIONS-compute-budget.md) and, for the theorem added later, in [`PREDICTIONS-compute-budget-followup.md`](PREDICTIONS-compute-budget-followup.md).
 **In the repository:** the fuller chapter [Batches, small steps and budgets](../batches-steps-and-budgets/README.md) covers the budget beside batch size and small steps. Notes from 12 Nov 2026, extended on 22 Dec 2026.
 
+> **Why it matters.** With a fixed budget, a bigger model means less data. This page shows how the best
+> split comes out of two falling error terms.
+>
+> **Where it fits.** The full page on budgets behind [Batches, small steps and
+> budgets](../batches-steps-and-budgets/README.md). [Adam, AdamW and
+> clipping](../../fundamentals-adam-adamw-and-clipping/adam-and-clipping/README.md) follows.
+
 > You have a fixed compute budget and data to spare. Should you grow the
 > model or the data? If the loss above its floor is
 > `A / parameters + B / data` and the budget fixes `parameters × data`,
@@ -19,7 +26,7 @@
 > 54 per cent.
 
 **How to read this page.** Sections 1 and 2 give the idea and an example by
-hand. Sections 3 to 14 are one theorem each: plain words, the Lean
+hand. Sections 3 to 14 are one theorem, or a small group of theorems, each: plain words, the Lean
 statement, why it is true, and a picture. Section 15 is the measured sweep,
 where the predictions failed. Section 17 says what to do. Read a theorem's
 plain words first and its Lean statement only if you want the exact
@@ -537,6 +544,17 @@ theorem a_relu_network_with_more_units_has_a_mean_squared_error_at_most_a_consta
 *Read aloud:* the mean squared error of that network, on any list of inputs, is
 at most `4 × slope_limit² / units²`.
 
+![Mean squared error of the interpolating ReLU network of a sine against the number of units, log axes. The measured error falls with slope about minus 4 and lies far below the dashed bound, which falls with slope minus 2.](derived-model-term.png)
+
+*The curve `sin(2 π x)`, slope limit `2 π`, 4 to 256 units (**measured**). The measured error is
+at most 0.0023 of the bound and falls with slope -3.98 on log axes: for a smooth curve the
+derived term is safe and very loose.*
+
+**Why it is true.** The interpolating network is within `2 × slope_limit / units` of the curve at
+each input from 0 to 1. Square that, then average.
+
+**Key takeaway.** For one input, doubling the units quarters this bound.
+
 So the derived model term has the power 2 and the constant `4 × slope_limit²`.
 It can be put into the formula of Section 11 with `a = 2`: the units then grow
 as `budget ^ (b / (2 + b))` (**proved** by the growth theorem, for the split of
@@ -568,8 +586,8 @@ theorem with_unequal_powers_the_two_terms_of_the_best_split_are_in_the_ratio_of_
           least_sum = param_term + data_term) := by
 ```
 
-*Read aloud:* at the best split the two terms stand in the ratio of the
-powers, the other way round.
+*Read aloud:* the sum of the two terms is never under
+`least_sum`, and equals it when `param_power × u = data_power × v`.
 
 **Why it is true.** It is the weighted inequality of the means: a weighted
 average of two numbers is at least their weighted geometric mean. Choose the
@@ -630,8 +648,8 @@ fixes.
 
 ## 14. The floor
 
-**In plain words.** The average log-loss of any model is at least the entropy
-of the data. This is for finitely many outcomes.
+**In plain words.** If a model gives every outcome a positive probability, and its probabilities total no
+more than the data's, its average log-loss is at least the entropy of the data. This is for finitely many outcomes.
 
 ```lean
 theorem gibbs
@@ -746,12 +764,11 @@ That is a bound on the error, so the squared loss is at most a multiple of
 has the power 1. The form `A / parameters` is chosen for the algebra and is
 not derived from that bound. Section 11 puts the bound itself into the split. What carries over is the direction (**argued**):
 `A` grows with how squiggly the target is. A squigglier target has a larger
-`A`, and by the ratio `N / D = A / B` (equal powers) it wants more parameters
+`A`, and by the ratio `N / D = A / B` (both powers one) it wants more parameters
 for each piece of data.
 
-**Audit of the connection (8 Dec 2026). Tools only.** The Lean statements of
-this page are about the other idea in a simplified model, and none of them
-has a slope limit, a nearest distance, a squeeze or the travel in it. The page
+**Audit of the connection (8 Dec 2026). Tools only.** Apart from the ReLU bound of Section 11, which has a slope limit, the Lean
+statements of this page have no slope limit, nearest distance, squeeze or travel in them. The page
 shares methods with the book and is not evidence for the squiggly line
 conjecture. See
 [the audit](../../what-is-not-here/an-audit-of-the-connections/README.md).
@@ -829,10 +846,10 @@ and a sweep where the predictions failed.
   the budget with slope within 0.15 of 0.205. The slope was 0.560. **failed**.
 - **New proof in Lean.** The best split of a fixed budget between model size and data for
   unequal powers; the proof checked by Lean
-  (`with_unequal_powers_the_two_terms_of_the_best_split_are_in_the_ratio_of_the_powers`) was
+  (`with_unequal_powers_no_split_of_the_same_budget_beats_the_one_in_the_ratio_of_the_powers`) was
   written for this book. **proved**.
 - **New proof in Lean.** The formula's split is the only best one, the two sizes grow as the
-  stated powers of the budget, and a ReLU network of one input has a mean squared error at most
+  stated powers of the budget, and for a curve of one input on 0 to 1 with slope at most `slope_limit`, the interpolating ReLU network has a mean squared error at most
   `4 × slope_limit² / units²`
   (`no_other_split_of_the_same_budget_does_as_well_as_the_one_in_closed_form`). **proved**.
 - **Known.** The compute-optimal split of parameters and data (Hoffmann and others 2022), here

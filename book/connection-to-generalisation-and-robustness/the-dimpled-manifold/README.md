@@ -5,6 +5,12 @@
 note [`dimpled-manifold.md`](../dimpled-manifold/README.md).
 **You need:** the chapters [Two distances](../../the-squiggly-line-theorem/two-distances/README.md), [Slope](../../the-squiggly-line-theorem/slope/README.md) and [What the loss cannot see](../../the-squiggly-line-theorem/the-blind-loss/README.md).
 
+> **Why it matters.** A tiny change to a picture can change a model's answer. This page gives one
+> geometric reason why.
+>
+> **Where it fits.** Nearness to a boundary applied to adversarial examples. [The dimpled manifold: what
+> training does to the slope off the data](../dimpled-manifold/README.md) asks what training does.
+
 ## The idea
 
 A well-known puzzle: take a photo that a model labels correctly, change

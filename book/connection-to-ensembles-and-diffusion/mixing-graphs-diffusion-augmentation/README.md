@@ -4,6 +4,12 @@
 **Experiments:** [`mixing_graphs_diffusion.ipynb`](mixing_graphs_diffusion.ipynb), with the predictions written before the first run in [`PREDICTIONS-mixing.md`](PREDICTIONS-mixing.md) and before the second in [`PREDICTIONS-mixing-followup.md`](PREDICTIONS-mixing-followup.md).
 **In the repository:** the fuller chapter [Mixing: graphs, noise schedules and guidance](../mixing/README.md), and the chapter on [averages of models](../averaging/README.md), which shows that an average is never squigglier than what it averages.
 
+> **Why it matters.** Knowing which operations are averages and which are not tells you what can make a
+> line steeper.
+>
+> **Where it fits.** The full page behind [Mixing: graphs, noise schedules and
+> guidance](../mixing/README.md). It closes the pages on ensembles and diffusion.
+
 > Many parts of modern models are averages under another name: a layer of a graph
 > network, a step of a diffusion noising schedule, a model averaged over shifts of its
 > input. An average pulls its inputs together and cannot add squiggle. Classifier-free

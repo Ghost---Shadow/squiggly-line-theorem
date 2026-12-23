@@ -1,7 +1,13 @@
 # Stubbornness and steadfastness: two orders, one ellipse
 
-**Proofs:** [`Steadfastness.lean`](Steadfastness.lean).
-**Experiments:** [`steadfast_points.ipynb`](steadfast_points.ipynb), [`steadfast_points_egg_carton.ipynb`](steadfast_points_egg_carton.ipynb).
+**Proofs:** [`Steadfastness.lean`](Steadfastness.lean) and [`SteadfastOpened.lean`](SteadfastOpened.lean).
+**Experiments:** [`steadfast_points.ipynb`](steadfast_points.ipynb), [`steadfast_points_egg_carton.ipynb`](steadfast_points_egg_carton.ipynb), [`steadfast_opened.ipynb`](steadfast_opened.ipynb).
+
+> **Why it matters.** A change of weights of a given size moves some outputs far and others hardly at
+> all. Knowing which is which says what a model holds on to.
+>
+> **Where it fits.** A geometric page on the travel of the weights, after [Pruning and
+> forgetting](../pruning-and-forgetting/README.md).
 
 > A weight change of length 1 can move the outputs anywhere inside one ellipse. The
 > patterns are ordered by the ellipse's axes: that is the stubbornness order, and for
@@ -17,7 +23,7 @@ and 3 turn the two orders of the
 [preliminaries](../../front-and-back-matter/preliminaries/README.md#stubbornness-order-and-steadfastness-order) into
 definitions and theorems. Section 4 answers the question about growth. Section 5 is about
 the "19%". Section 6 has the measured numbers. Section 7 does it all again for two inputs,
-the egg carton, where both orders multiply. Section 8 lists what opens up next.
+the egg carton, where both orders multiply. Section 8 takes up five questions the two orders leave.
 
 **Prerequisites.** *Pattern*, *strength* and *kernel* each have a picture in the
 [preliminaries](../../front-and-back-matter/preliminaries/README.md). Standard names are given beside the book's
@@ -130,7 +136,8 @@ theorem strength_of_an_eigen_pattern_is_its_eigenvalue
     (predict : Weights →L[ℝ] Outputs)
     (pattern : Outputs)
     (eigenvalue : ℝ)
-    (is_an_eigen_pattern : predict (adjoint predict pattern) = eigenvalue • pattern) :
+    (is_an_eigen_pattern : predict (adjoint predict pattern)
+        = eigenvalue • pattern) :
     GET_PATTERN_STRENGTH predict pattern = eigenvalue * ‖pattern‖ ^ 2 := by
 ```
 
@@ -146,7 +153,8 @@ kernel from the smallest: the spectrum.
 theorem more_stubborn_pattern_is_moved_less_by_every_weight_change_budget
     (predict : Weights →L[ℝ] Outputs)
     (first second : Outputs)
-    (first_is_at_least_as_stubborn : IS_AT_LEAST_AS_STUBBORN predict first second)
+    (first_is_at_least_as_stubborn :
+        IS_AT_LEAST_AS_STUBBORN predict first second)
     (weight_change_budget : ℝ)
     (budget_is_not_negative : 0 ≤ weight_change_budget) :
     let largest_move_of_first :=
@@ -191,10 +199,12 @@ theorem output_at_a_point_moves_at_most_root_steadfastness_times_distance
     (feature_matrix : Matrix Points Features ℝ)
     (point : Points)
     (weight_change : Features → ℝ) :
-    let output_change := ∑ feature, feature_matrix point feature * weight_change feature
+    let output_change :=
+        ∑ feature, feature_matrix point feature * weight_change feature
     let squared_distance_moved := ∑ feature, weight_change feature ^ 2
     output_change ^ 2
-      ≤ GET_POINT_STEADFASTNESS feature_matrix point * squared_distance_moved := by
+      ≤ GET_POINT_STEADFASTNESS feature_matrix point
+          * squared_distance_moved := by
 ```
 
 ### Theorem 6 (a point is a pattern)
@@ -209,7 +219,8 @@ theorem point_steadfastness_is_the_strength_of_the_points_own_pattern
     (point : Points) :
     let own_pattern : Points → ℝ := Pi.single point 1
     let pulled_back : Features → ℝ := Matrix.vecMul own_pattern feature_matrix
-    ∑ feature, pulled_back feature ^ 2 = GET_POINT_STEADFASTNESS feature_matrix point := by
+    ∑ feature, pulled_back feature ^ 2
+        = GET_POINT_STEADFASTNESS feature_matrix point := by
 ```
 
 **This is where the two orders agree, and where they do not.** A point is one particular
@@ -285,7 +296,8 @@ theorem points_with_different_limits_keep_their_order_from_some_size_on
     (mean_square_feature : ℕ → Points → ℝ)
     (limit : Points → ℝ)
     (has_a_limit : ∀ point,
-      Tendsto (fun size => mean_square_feature size point) atTop (𝓝 (limit point))) :
+      Tendsto (fun size => mean_square_feature size point)
+          atTop (𝓝 (limit point))) :
     ∀ᶠ size in atTop, ∀ steadier other,
       limit steadier < limit other →
         mean_square_feature size steadier < mean_square_feature size other := by
@@ -302,10 +314,12 @@ theorem set_of_most_steadfast_points_settles_when_the_limits_separate_it
     (mean_square_feature : ℕ → Points → ℝ)
     (limit : Points → ℝ)
     (has_a_limit : ∀ point,
-      Tendsto (fun size => mean_square_feature size point) atTop (𝓝 (limit point)))
+      Tendsto (fun size => mean_square_feature size point)
+          atTop (𝓝 (limit point)))
     (most_steadfast : Set Points)
     (limits_separate_the_set :
-      ∀ inside ∈ most_steadfast, ∀ outside ∉ most_steadfast, limit inside < limit outside) :
+      ∀ inside ∈ most_steadfast, ∀ outside ∉ most_steadfast, limit inside
+          < limit outside) :
     ∀ᶠ size in atTop, ∀ inside ∈ most_steadfast, ∀ outside ∉ most_steadfast,
       mean_square_feature size inside < mean_square_feature size outside := by
 ```
@@ -561,7 +575,8 @@ theorem kernel_of_the_egg_carton_is_the_product_of_the_two_kernels
     (up : Matrix PointsUp FeaturesUp ℝ)
     (first second : PointsAcross × PointsUp) :
     GET_KERNEL_ENTRY (MAKE_EGG_CARTON_FEATURES across up) first second
-      = GET_KERNEL_ENTRY across first.1 second.1 * GET_KERNEL_ENTRY up first.2 second.2 := by
+      = GET_KERNEL_ENTRY across first.1 second.1
+          * GET_KERNEL_ENTRY up first.2 second.2 := by
 ```
 
 **Idea of the proof.** A sum over pairs of features of a product of two terms, one that
@@ -582,7 +597,8 @@ theorem steadfastness_of_an_egg_carton_point_is_the_product_of_its_two_coordinat
     (up : Matrix PointsUp FeaturesUp ℝ)
     (point : PointsAcross × PointsUp) :
     GET_POINT_STEADFASTNESS (MAKE_EGG_CARTON_FEATURES across up) point
-      = GET_POINT_STEADFASTNESS across point.1 * GET_POINT_STEADFASTNESS up point.2 := by
+      = GET_POINT_STEADFASTNESS across point.1
+          * GET_POINT_STEADFASTNESS up point.2 := by
 ```
 
 ```lean
@@ -591,11 +607,14 @@ theorem egg_carton_point_steadier_in_both_coordinates_is_steadier
     (up : Matrix PointsUp FeaturesUp ℝ)
     (first second : PointsAcross × PointsUp)
     (steadier_across :
-      GET_POINT_STEADFASTNESS across first.1 ≤ GET_POINT_STEADFASTNESS across second.1)
+      GET_POINT_STEADFASTNESS across first.1
+          ≤ GET_POINT_STEADFASTNESS across second.1)
     (steadier_up :
-      GET_POINT_STEADFASTNESS up first.2 ≤ GET_POINT_STEADFASTNESS up second.2) :
+      GET_POINT_STEADFASTNESS up first.2
+          ≤ GET_POINT_STEADFASTNESS up second.2) :
     GET_POINT_STEADFASTNESS (MAKE_EGG_CARTON_FEATURES across up) first
-      ≤ GET_POINT_STEADFASTNESS (MAKE_EGG_CARTON_FEATURES across up) second := by
+      ≤ GET_POINT_STEADFASTNESS
+          (MAKE_EGG_CARTON_FEATURES across up) second := by
 ```
 
 **What it says about the order.** Inside one row, the order of the points is the order of
@@ -785,25 +804,167 @@ frequencies; **measured**).
   together, and the independent-points model is not far off. With one input and 50 points
   it was off by a factor of 20.
 
-## 8. What opens up
+## 8. Five questions the two orders leave
 
-With the two orders in Lean, these can now be stated. Each is an item, not a result.
+### Do the points learned last also resist longest?
 
-1. **Do the points learned last also resist longest?** For patterns, yes (Theorem 4). For a
-   single point the learning speed depends on its whole row of the kernel, not only on
-   `K[i, i]`. State when the two orders of points agree.
-2. **The order under training.** Everything here is for fixed features. In a trained network
-   the features move, and `K[i, i]` with them.
-3. **Pruning by steadfastness.** The chapter [Pruning and forgetting](../pruning-and-forgetting/README.md) prunes
-   weights. The points that a pruned model still gets right should be the steadfast ones;
-   Theorem 5 gives the bound to test.
-4. **Steadfast points and noisy labels.** A point's own label has an influence on the fit at
-   that point (the diagonal of the fitted-label matrix of
-   [the two sides of the peak](../../connection-to-double-descent/double-descent-sides/README.md), Section 4). That
-   number and `K[i, i]` are different diagonals of related matrices; the relation is not
-   worked out.
-5. **The chance that the set stays**, as a formula in `N`, `n` and the growth factor, for
-   independent points.
+Gradient descent takes `learning rate × K r` off the error `r` at each step, so the error at a
+point uses the point's whole **row** of the kernel. If the row is zero away from the point, the
+point is on its own clock (**proved**):
+
+```lean
+theorem error_at_a_point_unlike_all_others_is_multiplied_by_one_minus_rate_times_steadfastness
+    {Points : Type*} [Fintype Points] [DecidableEq Points]
+    (kernel : Points → Points → ℝ)
+    (learning_rate : ℝ)
+    (start : Points → ℝ)
+    (point : Points)
+    (unlike_all_others : ∀ other, other ≠ point → kernel point other = 0)
+    (steps : ℕ) :
+    let factor := 1 - learning_rate * kernel point point
+    GET_RESIDUAL_AFTER_KERNEL_STEPS kernel learning_rate start steps point
+      = factor ^ steps * start point := by
+```
+
+Among such points the two orders agree: the steadier point is learned no sooner (**proved**):
+
+```lean
+theorem among_points_unlike_all_others_the_steadier_point_is_learned_no_sooner
+    {Points : Type*} [Fintype Points] [DecidableEq Points]
+    (kernel : Points → Points → ℝ)
+    (learning_rate : ℝ)
+    (start : Points → ℝ)
+    (steadier other_point : Points)
+    (steadier_is_unlike_all : ∀ other, other ≠ steadier → kernel steadier other = 0)
+    (other_is_unlike_all : ∀ other, other ≠ other_point → kernel other_point other = 0)
+    (is_steadier : kernel steadier steadier ≤ kernel other_point other_point)
+    (rate_is_not_negative : 0 ≤ learning_rate)
+    (step_is_small : learning_rate * kernel other_point other_point ≤ 1)
+    (both_start_at_one : start steadier = 1 ∧ start other_point = 1)
+    (steps : ℕ) :
+    let left_at := GET_RESIDUAL_AFTER_KERNEL_STEPS kernel learning_rate start steps
+    left_at other_point ≤ left_at steadier := by
+```
+
+In general they do not. Take two copies of one point and a lone point with a longer row,
+`A = [[1, 0], [1, 0], [0, 1.2]]`, and errors of 1 everywhere. The copies have `K[i, i] = 1`
+and the lone point 1.44. Each copy is pushed by both, so its error after one step is
+`1 − 2η`, against `1 − 1.44η`: the steadier point is learned **faster** (**proved**):
+
+```lean
+theorem a_steadier_point_with_a_twin_is_learned_faster_than_a_lone_point
+    (learning_rate : ℝ)
+    (rate_is_positive : 0 < learning_rate)
+    (step_is_small : learning_rate < 1 / 2) :
+    let kernel := GET_KERNEL_ENTRY TWINS_AND_A_LONE_POINT
+    let left_after_one_step :=
+      GET_RESIDUAL_AFTER_KERNEL_STEPS kernel learning_rate (fun _ => 1) 1
+    GET_POINT_STEADFASTNESS TWINS_AND_A_LONE_POINT 0
+        < GET_POINT_STEADFASTNESS TWINS_AND_A_LONE_POINT 2
+      ∧ left_after_one_step 0 < left_after_one_step 2 := by
+```
+
+So a point is learned quickly when it has many alike points, and resists change when its own
+row is short. Those are two different numbers.
+
+### The order under training
+
+A network `(1/√m) Σ a max(w x + b, 0)` trained on 12 noisy points until the loss fell a
+hundredfold, with `K[i, i]` the squared length of the gradient of the output at point `i`, before
+and after (20 seeds; [predictions](PREDICTIONS-steadfast-opened.md) written before the run;
+**measured**):
+
+| width `m` | median rank correlation, before against after | share of seeds with the same 3 steadiest points |
+|---|---|---|
+| 10 | 0.77 | 0.20 |
+| 100 | 0.97 | 0.70 |
+| 1000 | 1.00 | 0.95 |
+
+![Left, the rank correlation of K[i,i] before and after training and the share of seeds with the same three steadiest points, against the width of the network: both rise to near one. Right, the chance that the set of the three steadiest of twelve independent points stays, against how many times the model grows: it falls from 0.5 to 0.016.](steadfast-opened.png)
+
+In a wide network the order is set at the start and training keeps it (T1, **held**). In a narrow
+one it does not (T2, **held**). This is one network shape and one target.
+
+### Pruning
+
+Set the smallest tenth or half of the weights of a shortest fit on 200 random ReLU features to
+zero. The output at a point moves by at most `√K[i, i]` times the length of the removed weights
+(**proved**, Theorem 5 with those weights as the change; a check on 400 cases found the change at
+most 0.64 of the ceiling). Does the ceiling also order the damage? Barely: the median rank
+correlation across the 12 points between `√K[i, i]` and the size of the change was 0.13 and 0.12
+(200 seeds, **measured**). The prediction of more than 0.3 **failed**. The ceiling is the worst
+direction of the removed weights, and pruning by size does not pick that direction.
+
+### A point's own label
+
+With a ridge penalty the fit is `K (K + μ)⁻¹ y`, and the number on its diagonal says how far the
+fit at point `i` moves per unit of the point's own label. The steadier the point, the lower its
+ceiling (**proved**):
+
+```lean
+theorem influence_of_a_points_own_label_is_at_most_steadfastness_over_itself_plus_penalty
+    {Outputs : Type*} [NormedAddCommGroup Outputs] [InnerProductSpace ℝ Outputs]
+    (kernel : Outputs →ₗ[ℝ] Outputs)
+    (kernel_is_symmetric : ∀ u v, inner ℝ (kernel u) v = inner ℝ u (kernel v))
+    (kernel_is_never_negative : ∀ u, 0 ≤ inner ℝ u (kernel u))
+    (own solved : Outputs)
+    (own_has_length_one : ‖own‖ = 1)
+    {penalty : ℝ}
+    (penalty_is_positive : 0 < penalty)
+    (solves : kernel solved + penalty • solved = own) :
+    let steadfastness := inner ℝ own (kernel own)
+    let influence     := inner ℝ own (kernel solved)
+    influence ≤ steadfastness / (steadfastness + penalty) := by
+```
+
+So a wrong label at a point with a small `K[i, i]` can move the fit there by little. It is a
+ceiling and not an order: a point with a large `K[i, i]` and many alike points can also have a
+small influence. Without a penalty, past the point where the model can fit everything, every
+influence is 1 and `K[i, i]` says nothing about it (**argued**).
+
+### The limits, in Lean
+
+Both limits of Section 4 are now theorems. The average square of a random ReLU feature is
+`(x² + 1/3) / 2`, and by the strong law of large numbers that is where `K[i, i] / p` goes
+(**proved**):
+
+```lean
+theorem average_squared_relu_feature_tends_to_input_squared_plus_a_third_over_two
+    {Outcomes : Type*} [MeasurableSpace Outcomes] (chance : Measure Outcomes)
+    (draw : ℕ → Outcomes → ℝ × ℝ)
+    (draws_are_measurable : ∀ k, Measurable (draw k))
+    (each_draw_has_the_law : ∀ k, MeasurePreserving (draw k) chance RELU_FEATURE_LAW)
+    (draws_are_apart : Pairwise fun j k => IndepFun (draw j) (draw k) chance)
+    (input : ℝ) :
+    let relu_feature := fun feature : ℝ × ℝ => max (feature.1 * input + feature.2) 0
+    let average_square := fun outcome (size : ℕ) =>
+      (∑ k ∈ Finset.range size, relu_feature (draw k outcome) ^ 2) / size
+    ∀ᵐ outcome ∂chance,
+      Tendsto (average_square outcome) atTop (𝓝 ((input ^ 2 + 1 / 3) / 2)) := by
+```
+
+The average square of a wave with a uniform phase is one half at every point (**proved**; the
+step to the limit of the average is the same law of large numbers and is not restated):
+
+```lean
+theorem average_square_of_a_wave_with_a_uniform_phase_is_one_half (argument : ℝ) :
+    ∫ phase, Real.cos (argument + Real.pi * phase) ^ 2 ∂UNIFORM_FROM_MINUS_ONE_TO_ONE
+      = 1 / 2 := by
+```
+
+### The chance that the set stays, for independent points
+
+For `n` points whose leftovers are independent, and a model grown `g` times, each point has a
+pair of standard bell-curve numbers with correlation `1/√g`. With `F(a, b)` the chance that a
+pair is below `(a, b)` in both entries and `G(a, b)` that it is above in both, the chance that
+the `N` smallest are the same set is
+
+    C(n, N) × ∫∫ ∂²/∂a∂b [F(a, b)^N] × G(a, b)^(n − N) da db
+
+(**argued**: one set of `N` is chosen, `(a, b)` are the largest first and second entries inside
+it, and every other pair lies above both). It agrees with 200 000 simulated draws within 0.0011
+for five settings of `N`, `n` and `g` (**measured**; V1, **held**). For 3 of 12 points it is
+0.50 for a model grown 1.1 times, 0.13 for a doubling and 0.016 for sixteen times.
 
 ## Key takeaways
 
@@ -824,8 +985,6 @@ With the two orders in Lean, these can now be stated. Each is an item, not a res
 
 ## What is not shown
 
-- The limits `(x² + 1/3) / 2` and `1/2` are **argued** and checked by simulation. They are
-  not in Lean, and neither is the law of large numbers that gives them.
 - The Gaussian model of Section 5 is **argued**. Only the correlation `1/√2` is in Lean.
 - For the egg carton, that the products of eigen-patterns are *all* the eigen-patterns is
   **recollected**, and the three limits of Section 7 (ReLU products, tent waves, the covariance
@@ -835,7 +994,13 @@ With the two orders in Lean, these can now be stated. Each is an item, not a res
   17 still hold point by point, Theorem 13 does not apply.
 - That the triangle waves of the notebook have heights that add to one is a hypothesis of
   Theorem 17, checked with numbers, not proved.
-- Everything is for features that do not move during training.
+- Except for the measurement of Section 8 on a small network, everything is for features that do
+  not move during training. A theorem on how `K[i, i]` moves needs a bound on the motion of the
+  features through training, which the repository has only for the kernel regime.
+- That the chance for independent points is the integral of Section 8 is **argued**; a proof needs
+  order statistics of pairs, which are not set up here.
+- When the two orders of points agree for a general kernel is not settled: Section 8 has a
+  sufficient condition (a diagonal row) and a counterexample.
 - The steadfastness of a point bounds how far it *can* be moved. How far a given new task
   *does* move it is the cross kernel of [Catastrophic forgetting](../pruning-and-forgetting/README.md).
 
@@ -845,6 +1010,7 @@ With the two orders in Lean, these can now be stated. Each is an item, not a res
 cd book && lake build «connection-to-generalisation-and-robustness».«stubborn-and-steadfast».Steadfastness
 jupyter nbconvert --to notebook --execute --inplace book/connection-to-generalisation-and-robustness/stubborn-and-steadfast/steadfast_points.ipynb
 jupyter nbconvert --to notebook --execute --inplace book/connection-to-generalisation-and-robustness/stubborn-and-steadfast/steadfast_points_egg_carton.ipynb
+jupyter nbconvert --to notebook --execute --inplace book/connection-to-generalisation-and-robustness/stubborn-and-steadfast/steadfast_opened.ipynb
 ```
 
 ## Our contributions
@@ -854,6 +1020,8 @@ The orders are the eigenvalues and the diagonal of a kernel, which are known; th
 - **New measurement.** With random waves, the share of seeds in which the 3 most steadfast of 12
   points are the same set at 2 000 and 4 000 features was 0.158, against 0.153 from a Gaussian
   model with no free number (400 seeds). **measured**.
+- **New proof in Lean.** A steadier point with a twin is learned faster than a lone point; the influence of a point's own label on a ridge fit is at most `K[i, i] / (K[i, i] + penalty)`; the proofs checked by Lean (`a_steadier_point_with_a_twin_is_learned_faster_than_a_lone_point`, `influence_of_a_points_own_label_is_at_most_steadfastness_over_itself_plus_penalty`) were written for this book. **proved**.
+- **Negative result.** The prediction that `√K[i, i]` orders the damage of magnitude pruning across points (rank correlation above 0.3) failed: 0.13 and 0.12 (200 seeds). **failed**.
 - **New proof in Lean.** Facts about the eigenvalues and the diagonal of the kernel of a model
   linear in its weights; the proofs checked by Lean
   (`more_stubborn_pattern_is_moved_less_by_every_weight_change_budget`,

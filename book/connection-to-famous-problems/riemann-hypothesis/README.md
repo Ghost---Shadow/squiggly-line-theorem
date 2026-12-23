@@ -2,6 +2,12 @@
 
 **Proofs:** [`PrimeWaves.lean`](../the-waves-of-the-primes/PrimeWaves.lean).
 
+> **Why it matters.** A link between two famous squiggly lines is easy to overstate. This note writes
+> down what is and is not being said.
+>
+> **Where it fits.** The note behind [The waves of the primes](../the-waves-of-the-primes/README.md), an
+> aside.
+
 Written 24 Nov 2026. This note looks for a connection between the squiggly
 line theorem and the Riemann hypothesis. It does not say the two are
 equivalent, and nothing here is a step towards the hypothesis. The section

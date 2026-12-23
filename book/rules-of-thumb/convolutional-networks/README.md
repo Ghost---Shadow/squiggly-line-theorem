@@ -1,5 +1,11 @@
 # Rules of thumb for convolutional networks
 
+> **Why it matters.** A convolution has its own limits, and the advice for it differs from the general
+> one.
+>
+> **Where it fits.** Rules for one kind of model, read after [Rules of thumb for any
+> network](../general-rules/README.md).
+
 > Rules for a network built from convolutions: local patterns, strides, upsampling, and what a local layer cannot do. Read [the general checklist](../the-checklist/README.md) first: its rules hold for every
 > network, and it says how to read a rule (Practice, Model, Verdict, Read) and what the labels
 > proved, measured, argued and recollected mean. The rules of the other kinds of model are listed on
@@ -27,7 +33,7 @@
     On sampled signals a stride helps the upper bound only until the sampling error
     dominates (**proved** upper bound, **measured** turn).
   - **Verdict:** sharpens.
-  - **Read:** [33. Convolution](../../fundamentals-convolution/convolution/README.md), [convolution, stride and upsampling](../../fundamentals-convolution/convolution-stride-and-upsampling/README.md)
+  - **Read:** [Convolution](../../fundamentals-convolution/convolution/README.md), [convolution, stride and upsampling](../../fundamentals-convolution/convolution-stride-and-upsampling/README.md)
 - [ ] **A10. Do not ask an average to count.**
   - **Practice:** image models draw six fingers.
   - **Model:** between two counts an average gives a value that is neither; telling two close
@@ -40,7 +46,7 @@
     In the ideal denoiser a rare count is pulled below half way exactly above the noise `gap
     / √(2 ln(common / rare))` (**proved**): a rare count needs a low noise level.
   - **Verdict:** agrees, and says why.
-  - **Read:** [41. Counting](../../connection-to-similarity-and-counting/counting/README.md), [the counting note](../../connection-to-similarity-and-counting/counting-six-fingers/README.md)
+  - **Read:** [Counting](../../connection-to-similarity-and-counting/counting/README.md), [the counting note](../../connection-to-similarity-and-counting/counting-six-fingers/README.md)
 - [ ] **A17. Count the window of a convolution stack before you train it.**
   - **Practice:** receptive-field arithmetic; dilated convolutions for long range.
   - **Model:** an output of a stack of convolutions, with any function applied position by
@@ -59,8 +65,8 @@
     the rule asked for took the test error from 1.0 to 1.3 percent to 88.7 percent, chance
     (three seeds, **measured**). A window that is wide enough is also not enough: on a
     key-value look-up a plain stack of convolutions reached 15.8 percent, one with attention
-    from channel groups 47.4 at its last step, and a transformer 99.2 (one seed,
-    **measured**). More channels do not widen the window, and at a fixed kernel width no
+    from channel groups 47.4 at its last step, and a transformer 99.2 (one seed, **measured**; the jumps to 47.4 and 99.2 both came at the last of 25
+    evaluations, so the two numbers and the size of the gap are unsettled). More channels do not widen the window, and at a fixed kernel width no
     single layer, with any number of channels, computes what two or more layers do
     (**proved**).
   - **Verdict:** agrees.

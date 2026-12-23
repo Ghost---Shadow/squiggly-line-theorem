@@ -1,5 +1,10 @@
 # Formulas: from the settings you have to the settings you need
 
+> **Why it matters.** A rule that names a number needs the formula behind it.
+>
+> **Where it fits.** The calculations behind the rules, read with [Rules of thumb: a checklist for a
+> training run](../the-checklist/README.md).
+
 > Most formulas in the checklist are one formula: something is multiplied by a factor at
 > every repeat. The rest are a trade between slope and distance, or a balance between a term
 > that falls and one that rises.
@@ -54,7 +59,7 @@ For training, the "something" is the error along one pattern, the repeat is a st
 
 $$\rho_k \;=\; 1-\eta\,(s_k+\mu)$$
 
-This is the chapter [One factor, again and again](../../a-map/one-factor/README.md), [One factor, again and again](../../a-map/one-factor/README.md). Each rule below
+This is the chapter [One factor, again and again](../../a-map/one-factor/README.md). Each rule below
 is this formula solved for a different unknown.
 
 | Solve for | Step | Result | Rule |
@@ -214,7 +219,7 @@ def get_training_report(strength, signal, noise_variance, learning_rate, step_co
     }
 ```
 
-**Read:** [13. One factor, again and again](../../a-map/one-factor/README.md), [weight decay, early stopping and spare parameters](../../fundamentals-weight-decay-and-early-stopping/weight-decay-and-early-stopping/README.md), [when to stop training](../../fundamentals-weight-decay-and-early-stopping/when-to-stop/README.md), [61. Double descent](../../connection-to-double-descent/double-descent/README.md)
+**Read:** [One factor, again and again](../../a-map/one-factor/README.md), [weight decay, early stopping and spare parameters](../../fundamentals-weight-decay-and-early-stopping/weight-decay-and-early-stopping/README.md), [when to stop training](../../fundamentals-weight-decay-and-early-stopping/when-to-stop/README.md), [Double descent](../../connection-to-double-descent/double-descent/README.md)
 
 ### From one setting to another
 

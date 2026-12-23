@@ -3,6 +3,13 @@
 **Proofs:** [`DoubleDescent.lean`](../double-descent/DoubleDescent.lean), [`DoubleDescentShape.lean`](../../connection-to-egg-cartons/double-descent-egg-carton/DoubleDescentShape.lean), [`LinearModel.lean`](../../connection-to-the-wind-tunnel/wind-tunnel-and-polarizers/LinearModel.lean).
 **Experiments:** [`double_descent.ipynb`](../../connection-to-the-wind-tunnel/relu-tent-families/double_descent.ipynb), and the checks of single claims in [`double_descent_travel_peak.ipynb`](double_descent_travel_peak.ipynb), with its [predictions](PREDICTIONS-double-descent-followup.md).
 
+> **Why it matters.** The peak of the curve stops being a mystery once it is read as the cost of moving
+> the weights a long way.
+>
+> **Where it fits.** The Learning claim, through the travel of the weights. It follows [Double
+> descent](../double-descent/README.md) and is followed by [Noise on the double descent curve: three
+> readings](../noise-on-double-descent/README.md).
+
 > When a model has exactly as many parameters as training points, some
 > pattern in the labels becomes possible to fit but very expensive. The fit
 > pays for it with huge weights, and the curve goes wild between the points.
@@ -69,7 +76,7 @@ The travel, drawn for a model with two weights and one training point: every
 weight vector on the blue line fits, and the travel is the distance from the
 start to the nearest of them. Gradient descent walks that green arrow.
 
-![Test error and travel against the number of parameters. Both peak where the model has as many parameters as training points.](../../connection-to-the-wind-tunnel/relu-tent-families/double_descent.png)
+![Test error and travel against the number of parameters. Both peak where the model has as many parameters as training points.](../../connection-to-double-descent/double-descent/double_descent.png)
 
 ### Which waves are cheap
 
@@ -176,7 +183,18 @@ test error was largest at 129 features and their travel at 65 (of the sizes trie
 already at 3). The reason seen is that these features are not independent: with 20 of
 them the matrix has median rank 10, and only a third of the draws reach rank 20 with 129.
 The number of features is then not the number of directions the model can move in.
-Where their peak sits against the rank was not tested (**open**).
+Where their peak sits against the rank was tested afterwards, with up to 4097 features so that
+every one of the 300 draws reaches rank 20 (**measured**,
+[`double_descent_peak_and_rank.ipynb`](double_descent_peak_and_rank.ipynb), with its
+[predictions](PREDICTIONS-double-descent-followup-3.md), one seed). Sorted by rank instead of by the
+number of features, the median test error was largest at rank 19 (1.04, against 0.64 at rank 20 and
+0.07 at rank 8): the prediction of rank 19 or 20 held. The second prediction, that in each draw the
+peak lies within a factor of 2 of the first size with rank 20, **failed**: it did in 42 per cent of
+the draws, and the median peak was at 0.51 of that size (68 features against 160). So the error is
+largest just before the model can move in all 20 directions, and counting features does not say when
+that is.
+
+![Left: median test error against the rank of the feature matrix, for random ReLU features a low level up to rank 12 and a hump with its top at rank 19, for Legendre polynomials a climb of ten orders of magnitude to rank 19. Right: the median rank of random ReLU features against their number, which reaches 20 only beyond a hundred features.](relu-peak-against-rank.png)
 
 ![Test error and travel against the number of features. Legendre polynomials have a tall sharp peak at 20; random ReLU features stay low and level with no peak there.](other-features-peak-too.png)
 
@@ -429,6 +447,33 @@ direction.
 
 > **Key takeaway.** At the threshold the two views of the weakest strength meet, so the fall and the rise join into one dip.
 
+### A new training row never raises the weakest strength
+
+> Add a training point. The least strength over all patterns cannot go up (**proved**, for any
+> features and any number of rows).
+
+[`TravelSum.lean`](TravelSum.lean)
+
+```lean
+theorem a_new_training_row_never_raises_the_weakest_strength_of_the_patterns
+    (rows : ℕ → Weights)
+    (point_count : ℕ)
+    (later_count : ℕ)
+    (some_point : 1 ≤ point_count)
+    (rows_are_added : point_count ≤ later_count) :
+    let predict        := adjoint (MAKE_FEATURE_PREDICT rows point_count)
+    let bigger_predict := adjoint (MAKE_FEATURE_PREDICT rows later_count)
+    GET_WEAKEST_STRENGTH (adjoint bigger_predict)
+      ≤ GET_WEAKEST_STRENGTH (adjoint predict) := by
+```
+
+*Why it is true:* every old pattern is still a pattern, with weight zero on the new row, and is
+stretched as much as before, so the minimum is over a larger set. In Lean it is Lemma 2 with the
+feature matrix transposed. This is the interlacing of eigenvalues (Cauchy), for the smallest one.
+With more rows than features the least strength over all patterns is zero, so the statement says
+something while the rows are no more than the features. It is about the strength alone: whether the
+test error falls or rises with more data also depends on the labels (Section 10).
+
 ## 5. The price of a pattern
 
 ### Theorem 5 (the price of a pattern)
@@ -488,6 +533,72 @@ At `ε = 0.01` the computed strengths and travels agree with these to 0.003 per 
 
 > **Key takeaway.** A pattern costs its amount divided by the square root of its strength. Strong patterns are cheap, weak ones expensive.
 
+### Theorem 5 for any residual: one price per pattern
+
+> Let the patterns be at right angles, one per training point, each with a positive strength. The
+> squared travel is the sum over the patterns of the squared residual along the pattern divided by
+> its strength. With label noise of mean zero and variance `σ²` along every pattern, the mean squared
+> travel is the sum of `(clean² + σ²) / strength` (both **proved**).
+
+[`TravelSum.lean`](TravelSum.lean)
+
+```lean
+theorem the_squared_travel_is_the_sum_over_patterns_of_squared_residual_over_strength
+    {Patterns : Type*} [Fintype Patterns]
+    (predict : Weights →L[ℝ] Outputs)
+    (patterns : OrthonormalBasis Patterns ℝ Outputs)
+    (strength : Patterns → ℝ)
+    (strengths_are_positive : ∀ k, 0 < strength k)
+    (each_is_a_pattern : ∀ k, IS_STRETCHED_BY predict (strength k) (patterns k))
+    (labels : Outputs)
+    (start_weights : Weights) :
+    let linear_predict : LinearPredictor Weights Outputs := predict
+    let travel   := GET_TRAVEL linear_predict labels start_weights
+    let residual := GET_RESIDUAL linear_predict labels start_weights
+    let along    := fun k => inner ℝ (patterns k) residual  -- the residual along pattern k
+    travel ^ 2 = ∑ k, along k ^ 2 / strength k := by
+```
+
+```lean
+theorem under_label_noise_the_mean_squared_travel_adds_noise_variance_over_strength_for_every_pattern
+    {Patterns : Type*} [Fintype Patterns]
+    {Outcomes : Type*} [MeasurableSpace Outcomes]
+    (noise_distribution : Measure Outcomes)
+    [IsProbabilityMeasure noise_distribution]
+    (predict : Weights →L[ℝ] Outputs)
+    (patterns : OrthonormalBasis Patterns ℝ Outputs)
+    (strength : Patterns → ℝ)
+    (strengths_are_positive : ∀ k, 0 < strength k)
+    (each_is_a_pattern : ∀ k, IS_STRETCHED_BY predict (strength k) (patterns k))
+    (clean_labels : Outputs)
+    (noise : Outcomes → Outputs)
+    (start_weights : Weights)
+    {noise_variance : ℝ}
+    (noise_is_integrable : ∀ k,
+      Integrable (fun outcome => inner ℝ (patterns k) (noise outcome)) noise_distribution)
+    (noise_square_is_integrable : ∀ k,
+      Integrable (fun outcome => inner ℝ (patterns k) (noise outcome) ^ 2)
+        noise_distribution)
+    (noise_has_mean_zero : ∀ k,
+      ∫ outcome, inner ℝ (patterns k) (noise outcome) ∂noise_distribution = 0)
+    (noise_has_the_variance : ∀ k,
+      ∫ outcome, inner ℝ (patterns k) (noise outcome) ^ 2 ∂noise_distribution
+        = noise_variance) :
+    let linear_predict : LinearPredictor Weights Outputs := predict
+    let squared_travel := fun outcome =>
+      GET_TRAVEL linear_predict (clean_labels + noise outcome) start_weights ^ 2
+    let clean_along := fun k =>
+      inner ℝ (patterns k) (GET_RESIDUAL linear_predict clean_labels start_weights)
+    ∫ outcome, squared_travel outcome ∂noise_distribution
+      = ∑ k, (clean_along k ^ 2 + noise_variance) / strength k := by
+```
+
+*Why it is true:* divide each part of the residual by its strength and add the pieces; the kernel
+gives the residual back, so this is the nearest fit, and its squared length adds pattern by pattern.
+With noise the cross term averages to zero. Independent noise of one variance on every label has
+that variance along every direction of length one
+(`uncorrelated_label_noise_has_the_same_variance_along_every_direction`).
+
 ### Remark: hard and easy samples
 
 This is an interpretation, not part of the Lean statements.
@@ -502,7 +613,7 @@ noise hurts at the threshold: noise is spread over all patterns, and its part
 along the weakest one is the part that needs the long trip.
 
 In symbols, the squared travel is `r1²/s1 + r2²/s2 + …`, and noise of size `σ`
-adds on average `σ²/s` for every pattern (**argued**, not in Lean). **Measured**
+adds on average `σ²/s` for every pattern (**proved**, the two theorems above). **Measured**
 with the inputs fixed and 4,000 draws of the noise, `σ = 0.2`: mean squared travel
 3.10 against 3.10 from the formula with 9 parameters, and 2.87 million against
 2.99 million with 33. Using the average strength instead of the sum of `1/s`
@@ -1049,8 +1160,10 @@ the way from 20 to 41.
   dividing by `s` it is wrong by a median of 185 per cent).
 - That any features peak where their number equals the number of points. It
   **failed** for random ReLU features (Section 2).
-- The sum formula for the squared travel, the noise average and the sample-wise
-  peak: **argued** or **measured**, not in Lean.
+- The sample-wise peak: **measured**, not in Lean. The theorem that a new training row never raises
+  the weakest strength is about one half of it. What stands in the way of the rest: the test error
+  also depends on how much of the labels lies along the weak pattern, which no statement about the
+  features alone fixes.
 - The weight-decay cap is **proved** for one pattern only. The cap on the whole
   travel is **argued**, and nothing here says how high the test error then is.
 - Networks trained in every layer. Their features change during training, and
@@ -1094,5 +1207,7 @@ The failed predictions on this page are original; double descent and its theorem
 - **Negative result.** The prediction that random ReLU features peak at 19 to 21 features, for 20 points, failed: the test error was largest at 129 and the travel at 65 (300 data sets). **failed**.
 - **Negative result.** The prediction that without noise the peak stays, at least 100 times the error at 9 parameters, failed: it is 5 times for waves of one height, and for waves scaled by 1/k the largest error is at 3 parameters. **failed**.
 - **New measurement.** More data can hurt: with 41 waves the median test error was 0.82 at 20 points, largest at 41 and 0.17 at 80 (300 data sets). **measured**.
+- **Known.** The squared travel as a sum of squared residual over strength, its mean under label noise, and that a new training row cannot raise the smallest eigenvalue of the kernel; all three checked by Lean in `TravelSum.lean`. **proved**.
+- **New measurement.** For random ReLU features and 20 points, the median test error sorted by rank was largest at rank 19 (300 data sets, one seed); the prediction that the peak of a draw lies within a factor of 2 of the first size of full rank failed (42 per cent). **measured**.
 - **New proof in Lean.** The smallest eigenvalue falls up to the interpolation threshold and rises after it; the proof checked by Lean (`weakest_strength_falls_until_the_threshold_and_rises_after`) was written for this book. **proved**.
 - **Known.** Model-wise and sample-wise double descent (Belkin and others; Nakkiran and others), the eigenvalue interlacing behind the dip, and the ordering of gradient descent from strong patterns to weak ones.

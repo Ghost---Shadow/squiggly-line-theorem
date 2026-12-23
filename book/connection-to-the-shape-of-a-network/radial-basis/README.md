@@ -4,6 +4,12 @@
 **Experiments:** [`radial_basis.ipynb`](radial_basis.ipynb), with its [predictions](PREDICTIONS-radial-basis.md) and a [follow-up](PREDICTIONS-radial-basis-followup.md), and the [predictions for `BumpSums.lean`](PREDICTIONS-radial-basis-proved-theorems.md).
 **In the repository:** the chapter [The lift](../the-lift/README.md), which treats bumps next to the Fourier lift.
 
+> **Why it matters.** The width of a bump sets its slope, so the familiar choice of width is a choice
+> about squiggliness.
+>
+> **Where it fits.** The Geometry and Parameters claims for another family of features, after [The
+> Fourier lift: Fourier features, position signals and convolution](../fourier-lift/README.md).
+
 > Put a bell-shaped bump on every data point, all of one width, and choose the
 > heights. Narrow bumps fit any labels, but the line drops to nothing between
 > them. Wide bumps draw smooth lines, but noisy labels then need enormous
@@ -763,7 +769,8 @@ It is true because each bump is at most its value at the nearest allowed distanc
 **Measured** (the section on the bump table in [`radial_basis.ipynb`](radial_basis.ipynb), one seed): over 300
 ridge fits the length of the heights was at most 0.992 of the bound, the leave-one-out formula agreed with
 refitting to `8 × 10⁻¹³` relative, and the steepest slope on a fine grid was 0.6065307. Predictions in
-[`PREDICTIONS-radial-basis-bump-table.md`](PREDICTIONS-radial-basis-bump-table.md), all held.
+[`PREDICTIONS-radial-basis-bump-table.md`](PREDICTIONS-radial-basis-bump-table.md), all held. They are checks that
+the code matches the theorems, not evidence for them.
 
 ## How this meets the squiggly line
 

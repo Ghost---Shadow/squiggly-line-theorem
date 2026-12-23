@@ -4,6 +4,13 @@
 **Experiments:** [`batch_size.ipynb`](batch_size.ipynb), with the predictions written before the first run in [`PREDICTIONS-batch-size.md`](PREDICTIONS-batch-size.md) and, for two theorems added later, in [`PREDICTIONS-batch-size-followup.md`](PREDICTIONS-batch-size-followup.md).
 **In the repository:** the fuller chapter [Batches, small steps and budgets](../batches-steps-and-budgets/README.md) quotes some of the same theorems beside small steps and the compute budget.
 
+> **Why it matters.** People scale the learning rate with the batch. This page shows when that is exact
+> enough and what the leftover term is.
+>
+> **Where it fits.** The full page on batches behind [Batches, small steps and
+> budgets](../batches-steps-and-budgets/README.md). [Many small steps](../small-steps/README.md) is
+> next.
+
 > Make the batch twice as big and the learning rate twice as big. For a
 > model that is linear in its weights, two small steps then equal one big
 > step, up to one term of order `learning_rate²`. With three batches there
@@ -119,8 +126,8 @@ along the strongest direction of the second, the ratio was 1 to within
 `8.7e-13` (200 problems). The control puts the first batch's norm in place of
 the second's and was broken on 609 of the 2000 problems, by up to 13.7 times.
 
-**Key takeaway.** The error of the rule has a ceiling, and the second batch
-sets it.
+**Key takeaway.** The error of the rule has a ceiling, set by
+the size of the second batch and the first push.
 
 ## 4. The linear scaling rule
 
@@ -413,7 +420,7 @@ the start plus one term for every increasing list of batches.
 The lists of length one add up to the big step. The lists of length two are
 one term of order `rate²` for each pair, with a minus sign, and a list of
 length `k` is a term of order `rate^k` with the sign `(−1)^(k−1)`. With two and
-three batches this is Sections 7 and 8 (**proved**). The batches may have
+three batches this is Sections 7 and 8 (**argued**: write out the lists). The batches may have
 different sizes.
 
 **Why it is true.** By induction on the number of batches. One more step adds
@@ -433,6 +440,17 @@ theorem steps_on_any_number_of_separate_batches_equal_one_big_step
           GET_PUSH_OF_BATCH predicts labels weights batch := by
 ```
 
+![Length of the sum of the terms of lists of one to five batches against the learning rate, log axes: five straight lines with slopes one to five.](terms-by-list-length.png)
+
+*A linear model with 6 weights and five batches of 4 examples, one seed (**measured**). The
+start plus all 31 terms matches the five steps to `3e-17` at rate 0.1, and the terms of lists of
+length `k` have slope `k` on log axes, to three decimals.*
+
+**Why it is true.** No batch sees what the earlier steps did, so each push equals its push at
+the start.
+
+**Key takeaway.** Batches that share nothing can be taken in turn or all at once.
+
 *Read aloud:* if no batch sees anything of an earlier one, any number of small
 steps are one big step (**proved**).
 
@@ -451,7 +469,7 @@ theorem step_too_large_grows_the_error
     1 < factor_size := by
 ```
 
-*Read aloud:* past two over the strength, the error grows at every step.
+*Read aloud:* past two over the strength, the factor on the error is larger than 1 in size.
 
 **Why it is true.** One step multiplies the error by
 `1 − learning_rate × strength`. Past 2 that factor is below −1: the error
@@ -623,7 +641,7 @@ network.
 - Double the batch and the rate: the first-order difference is gone
   (**proved**).
 - Three batches add a term of order `rate³` (**proved**).
-- Batches that share nothing do not interfere (**proved** for two and three).
+- Batches that share nothing do not interfere (**proved** for any number).
 - The gap between two steps and one is at most `rate² × ‖A₂‖² × ‖p₁‖`
   (**proved**).
 - On a small network the rule held to `B = 256`, missed narrowly at 512 and

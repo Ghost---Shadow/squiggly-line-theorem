@@ -1,19 +1,23 @@
 # Heat and the squiggly line
 
-**Note, 8 Dec 2026:** this page says below that none of it is in Lean. That is out of date:
-[`HeatEquation.lean`](../heat/HeatEquation.lean) and
-[`HeatSandwich.lean`](../heat/HeatSandwich.lean) exist
-(`toasted_sandwich`, which is the sandwich after heat, and `heat_keeps_a_slope_limit`). The lines "Lean: not yet" under each
-statement have not been checked one by one against those files.
+> **Why it matters.** Blur is the oldest way to lower slope. This note sets out, in plain English, what
+> it does to a squiggly line.
+>
+> **Where it fits.** The note behind [Smoothing: what blurring a curve buys and what it
+> costs](../heat/README.md), a tool page.
+
+**Note, 23 Dec 2026:** the statements of this page were written before the Lean. They are now
+checked in [`HeatEquation.lean`](../heat/HeatEquation.lean) and
+[`HeatSandwich.lean`](../heat/HeatSandwich.lean), and each statement ends with a line "**Lean:**"
+that names its theorems and says what they leave out. The page [Heat](../heat/README.md) goes
+further, with [`HeatExact.lean`](../heat/HeatExact.lean).
 
 Written on 2 Dec 2026, as step 1 ("Plain English") of section J of
 [the proposal of 1 Dec 2026](../../proposals/proposal-20261201.md). The items are under
 "The heat equation (section J)" in [PROGRESS.md](../../../progress/PROGRESS.md).
 
-**Status of every statement below: argued.** The proof is written out in plain English and
-every constant was checked with numbers (script and numbers under "The numbers"). None of it is in
-Lean yet. Each statement ends with a line "**Lean:** not yet" and a plan of the Mathlib facts it
-would use.
+**Status.** The five statements below are **proved** in Lean, except for the parts that a
+"**Lean:**" line names. Every constant was also checked with numbers (under "The numbers").
 
 ## The setting
 
@@ -56,7 +60,7 @@ the equation itself. It needs only its solution formula, which here is the defin
   `∫ ∫_0^h |p_t'(z + s)| ds dz = ∫_0^h ∫ |p_t'(z + s)| dz ds = h · ∫ |p_t'| = h / √(π t)`, by K4
   and the invariance of the integral under a shift.
 
-**Mathlib for K1 to K5.** `ProbabilityTheory.gaussianReal`, `gaussianPDFReal`,
+**Mathlib for K1 to K5** (the plan). `ProbabilityTheory.gaussianReal`, `gaussianPDFReal`,
 gaussianPDFReal_def, gaussianPDFReal_pos, integral_gaussianPDFReal_eq_one,
 integral_gaussianReal_eq_integral_smul (turns an average under `gaussianReal` into an integral
 against the density), variance_id_gaussianReal (all in `Probability/Distributions/Gaussian/Real.lean`);
@@ -84,7 +88,7 @@ and this curve has slope at most `|A| · |k| e^{-k² t}`, which is at most
     |A| / √(2 e t)        whatever `k` is.
 
 The bound is reached: at `k = 1 / √(2t)` the number `|k| e^{-k² t}` equals `1 / √(2 e t)`.
-*Status: argued. The proposal's constant is right and sharp.*
+*Status: proved (the remark on infinite sums only as the Lean line says). The proposal's constant is right and sharp.*
 
 **Why.**
 
@@ -108,14 +112,19 @@ which beats any growth in `k`: after any time `t > 0`, the stretch of every wave
 swap because the sum of sizes is finite), and the slope is at most `(Σ |A_j|) / √(2 e t)`. This
 covers the fractal series of section I when its amplitudes are summable (`r < 1`).
 
-**Mathlib needed.** `average_cosine_under_a_bell_curve_is_a_bump` (in this repository,
-`SquigglyLine/Networks/RandomFourier.lean`; itself from `charFun_gaussianReal` /
+**Mathlib needed** (the plan, written before the Lean). `average_cosine_under_a_bell_curve_is_a_bump` (in this repository,
+[`RandomFourier.lean`](../../connection-to-the-shape-of-a-network/the-lift/RandomFourier.lean); itself from `charFun_gaussianReal` /
 `integral_cexp_quadratic`); oddness of `sin(k y) p_t(y)` (`integral_comp_neg`-type lemmas or
 MeasureTheory.integral_neg_eq_self; for a Gaussian measure also gaussianReal_map_neg);
 `Real.abs_sin_sub_sin_le`; `Real.add_one_le_exp`; `LipschitzWith.of_dist_le_mul`. For the sum:
 MeasureTheory.integral_tsum or hasSum_integral_of_summable_norm. No derivative is needed.
 
-**Lean:** not yet.
+**Lean:** proved: `heat_keeps_a_wave_a_wave`, `heated_wave_has_slope_fading_with_frequency`,
+`heated_wave_has_slope_at_most_one_over_root_two_e_time` and, for the sharpness,
+`fading_slope_reaches_one_over_root_two_e_time`. For a sum of infinitely many waves,
+`heat_keeps_a_summable_series_of_waves_a_series_of_faded_waves` is the wave by wave step, and
+`heated_series_of_waves_has_a_slope_limit` gives the slope `(Σ |A_j|) / √(π t)`. The smaller
+`(Σ |A_j|) / √(2 e t)` of the paragraph above is **argued**.
 
 ---
 
@@ -123,7 +132,7 @@ MeasureTheory.integral_tsum or hasSum_integral_of_summable_norm. No derivative i
 
 **Statement.** Let `f : ℝ → ℝ` be measurable with `|f| ≤ M`. For every `t > 0`, `heat_t f` is
 `M / √(π t)`-Lipschitz (and is bounded by `M`). The constant is sharp: it cannot be replaced by a
-smaller one, even for a single `t`. *Status: argued. The proposal's constant is right.*
+smaller one, even for a single `t`. *Status: proved, except the sharpness, which is argued. The proposal's constant is right.*
 
 **Why.**
 
@@ -149,7 +158,7 @@ version does not give.
 **What it says in book terms.** A bounded curve, however squiggly, is pushed by heat into one the
 sandwich applies to (the chapter [The slope of a network](../../connection-to-the-shape-of-a-network/the-slope-of-a-network/README.md)), with stretch `√(1 + (M / √(π t))²)`. It falls like `1 / √t`.
 
-**Mathlib needed.** The five kernel facts. For the shift of variable: `integral_sub_right_eq_self`,
+**Mathlib needed** (the plan, written before the Lean). The five kernel facts. For the shift of variable: `integral_sub_right_eq_self`,
 `integral_sub_left_eq_self` or MeasureTheory.Measure.integral_comp_sub_right-style lemmas. For
 step 2: MeasureTheory.norm_integral_le_of_norm_le (needs the integrable bound `M · |p_t(·+h) - p_t|`)
 and `integral_mono`. For K5 via the fundamental theorem: intervalIntegral.integral_eq_sub_of_hasDerivAt
@@ -157,7 +166,9 @@ and `integral_integral_swap`. For the Lipschitz conclusion: `LipschitzWith.of_di
 For the derivative remark only: hasDerivAt_integral_of_dominated_loc_of_deriv_le
 (`Analysis/Calculus/ParametricIntegral.lean`), which one can avoid.
 
-**Lean:** not yet.
+**Lean:** proved: `heated_curve_is_bounded_by_the_same_bound` and
+`heated_bounded_curve_has_slope_at_most_bound_over_root_pi_time`. The sharpness (step 4) and the
+derivative version are not in Lean.
 
 ---
 
@@ -168,7 +179,7 @@ For the derivative remark only: hasDerivAt_integral_of_dominated_loc_of_deriv_le
     |heat_t f (x) - f(x)| ≤ L · √(4 t / π).
 
 Sharp: `f(x) = L |x|` at `x = 0` gives equality. Moreover `heat_t f` is itself `L`-Lipschitz.
-*Status: argued. The proposal's constant is right.*
+*Status: proved. The proposal's constant is right.*
 
 **Why.**
 
@@ -182,12 +193,13 @@ Sharp: `f(x) = L |x|` at `x = 0` gives equality. Moreover `heat_t f` is itself `
 **Reading.** The distance moved grows like `√t`, the slope bound of statement 2 falls like `1/√t`.
 Their product is `(L √(4t/π)) · (M / √(π t)) = 2 M L / π`, free of `t` (statement 4).
 
-**Mathlib needed.** K1 and K3 (see above); `MeasureTheory.integral_sub`, `integral_const`
+**Mathlib needed** (the plan, written before the Lean). K1 and K3 (see above); `MeasureTheory.integral_sub`, `integral_const`
 (`∫ f(x) p_t = f(x) · 1`, via integral_gaussianPDFReal_eq_one); `norm_integral_le_of_norm_le`
 with the bound `L |y| p_t(y)`; `Integrable` of `|y| p_t(y)` from `integrable_rpow_mul_exp_neg_mul_sq`
 (with `s = 1`; the absolute value is `integral_comp_abs`'s situation); `LipschitzWith.dist_le_mul`.
 
-**Lean:** not yet.
+**Lean:** proved: `heat_moves_a_slope_limit_curve_by_at_most_slope_limit_times_root`,
+`heat_keeps_a_slope_limit` and, for the sharpness, `heat_moves_the_cone_by_exactly_that_much`.
 
 ---
 
@@ -204,7 +216,7 @@ curve. The model is `u_t = heat_t f`. Put
     S(t) = min(L, M / √(π t))        the slope bound of statements 2 and 3
     E(t) = min(L √(4t / π), 2M)      the vertical error bound: statement 3, and `|u_t - f| ≤ 2M` trivially
 
-### 4a. The sandwich at time `t` (argued)
+### 4a. The sandwich at time `t` (proved)
 
 **Statement.** For every `t > 0`: the model `u_t` is `S(t)`-Lipschitz, its vertical error at the data
 point is `e(t) = |u_t(x₀) - f(x₀)| ≤ E(t)`, and its distance `d_t` to the data point in the plane
@@ -214,13 +226,13 @@ point is `e(t) = |u_t(x₀) - f(x₀)| ≤ E(t)`, and its distance `d_t` to the 
 
 **Why.** Statements 2 and 3 give the slope and the error. The two outer inequalities are the
 library's sandwich for a model of slope limit `S(t)`:
-`vertical_error_is_at_most_stretch_times_nearest_distance` (`Theorem/Sandwich.lean`) and
+`vertical_error_is_at_most_stretch_times_nearest_distance` ([`Sandwich.lean`](../../the-squiggly-line-theorem/slope/Sandwich.lean)) and
 `nearest_distance_is_at_most_vertical_distance`. Nothing new is proved here: the point is that the
 sandwich's two numbers, the slope limit `S(t)` and the vertical error, are both explicit in `t`.
 
-**Lean:** not yet. It is statements 2 and 3 composed with two existing theorems.
+**Lean:** proved: `toasted_sandwich`.
 
-### 4b. The product is constant (argued)
+### 4b. The product is constant (proved)
 
 **Statement.** For `t₀ ≤ t ≤ t₁`, with `t₀ = M² / (π L²)` and `t₁ = π M² / L²`,
 
@@ -235,9 +247,10 @@ exactly like `√t`.
 their second argument: `M/√(πt) ≤ L` iff `t ≥ M²/(π L²) = t₀`, and `L √(4t/π) ≤ 2M` iff
 `t ≤ π M² / L² = t₁`. (`t₁ / t₀ = π²`.)
 
-**Lean:** not yet. It is algebra after statements 2 and 3.
+**Lean:** proved: `slope_times_error_after_heat_is_at_most_two_bound_slope_limit_over_pi` and
+`slope_times_error_after_heat_is_the_ceiling_exactly_between_two_times`.
 
-### 4c. The best `t` for one wave is all or nothing (argued, exact)
+### 4c. The best `t` for one wave is all or nothing (proved)
 
 The proposal asks for "the best `t`". It needs an objective. The one used here has a meaning:
 let the input be allowed to be wrong by up to `κ` (the horizontal tolerance, in units of `x`, so
@@ -264,7 +277,7 @@ add and factor. The sign of `1 - κ|k|` does not depend on `t`.
 worth its slope. If it is longer, the wave is within reach of the tolerance anyway: flatten it. It is
 the book's "squeezed sine is covered within half a wave" read backwards.
 
-### 4d. For a sum of waves the best `t` is in the middle (argued, exact formula)
+### 4d. For a sum of waves the best `t` is in the middle (proved)
 
 **Statement.** For `f = Σ_j A_j sin(k_j x + φ_j)` (finitely many waves), the robust bound is the
 sum of the per-wave bounds, `g(t) = Σ_j g_j(t)`, with
@@ -286,9 +299,16 @@ argument is the intermediate value theorem on the continuous `g'`.
 The measured robust error of the heated sum (random phases) is `2.32` at `t = 0`, `1.48` at
 `t = 0.27`, `1.63` at `t = 3`, each at most the bound `5.5, 1.54, 1.76`.
 
-**Lean:** not yet (4c is a derivative sign; 4d is a sum and the intermediate value theorem).
+**Lean:** proved as bounds: `heated_wave_is_within_the_two_part_bound`,
+`wave_bound_rises_when_the_tolerance_is_short`, `wave_bound_falls_when_the_tolerance_is_long`,
+`wave_bound_is_flat_when_the_tolerance_is_the_wavelength_over_two_pi` (4c), and
+`heated_sum_of_waves_is_within_the_sum_of_the_bounds`,
+`wave_sum_has_a_best_time_in_the_middle_when_it_falls_first` and
+`two_waves_of_the_example_have_a_best_time_in_the_middle` (4d). What is best for the bound need not
+be best for the true worst error: see `heated_wave_reaches_its_worst_error` and the page
+[Heat](../heat/README.md).
 
-### 4e. For the class "bounded by `M`, slope `L`", the proposal's balance is not a best `t` (argued, a correction)
+### 4e. For the class "bounded by `M`, slope `L`", the proposal's balance is not a best `t` (proved, a correction)
 
 **Statement.** With only `M` and `L` known, the robust bound is
 
@@ -328,9 +348,11 @@ that actually holds is never smaller there than `min(κ L, 2M)`. The gain from h
 curve comes from its spectrum (4d), not from the class "bounded by `M`, slope `L`". The honest
 statement of the product law is 4b.
 
-**Lean:** not yet. (i) is AM-GM, which here is `(a - b)² ≥ 0` (`sq_nonneg`, `nlinarith`) with
-`a b` computed from `Real.sqrt` lemmas (Real.sqrt_mul_self, `Real.sq_sqrt`). (ii) is a case split
-on `t ≤ t₀`, `t ≥ t₁`, or between, with `min_le_iff`, `le_min_iff` and `min_def`.
+**Lean:** proved: `uncapped_class_bound_is_at_least_its_floor`,
+`uncapped_class_bound_reaches_its_floor_at_the_balance_time`,
+`class_bound_is_never_below_the_better_end` and, for the two ends,
+`class_bound_tends_to_do_nothing_as_time_goes_to_zero` and
+`class_bound_tends_to_flatten_as_time_goes_to_infinity`.
 
 ---
 
@@ -353,7 +375,7 @@ loss is the loss of the **heated** curve plus a non-negative charge. If `f` is `
 For a line `f(x) = a x + b`, `heat_t f = f` and `V = a² σ²`, so the identity is the library's
 `input_noise_is_a_charge_on_slope` (`noise_charge = noise_spread² · slope²`). Beyond lines the
 heated curve differs from `f` (statement 3) and the charge is a variance, at most the line value
-with the slope replaced by the Lipschitz constant. *Status: argued.*
+with the slope replaced by the Lipschitz constant. *Status: proved.*
 
 **Statement (any convex loss).** For every loss `ℓ(·, y)` that is convex in the prediction, and
 for which `f(x + ξ)` and `ℓ(f(x + ξ), y)` are integrable under the noise (Jensen's inequality needs
@@ -390,18 +412,21 @@ from statement 1; the variance is `0.3412` against the closed form `0.3415` and 
 `x = 0, 0.2, 1, 3` against the bound `σ² = 0.16`, the bound being reached far from the kink (where
 `f` is a line).
 
-**Mathlib needed.** `gaussianReal`, integral_gaussianReal_eq_integral_smul, gaussianReal_map_neg
+**Mathlib needed** (the plan, written before the Lean). `gaussianReal`, integral_gaussianReal_eq_integral_smul, gaussianReal_map_neg
 (the sign); `ProbabilityTheory.variance_eq_sub`, `variance_sub_const`/`variance_add_const`;
 IndepFun.variance_add or ProbabilityTheory.variance_def' (for `Var X = ½ E(X - X')²`, probably
 a small lemma of its own over the product measure `gaussianReal.prod gaussianReal`, using
 MeasureTheory.integral_prod); ConvexOn.map_integral_le
 (`Analysis/Convex/Integral.lean`); variance_id_gaussianReal for `E(ξ - ξ')² = 2σ²`
 (or gaussianReal_conv_gaussianReal, `Gaussian/Real.lean` line 640, for the law of the sum).
-There is a bias-variance file in the repository, `Supporting/NewInputs/BiasVariance.lean`
+There is a bias-variance file in the repository, [`BiasVariance.lean`](../../connection-to-double-descent/noise-on-double-descent/BiasVariance.lean)
 (`bias_variance`), which may give the identity of step 2 over a finite set of outcomes; the
 integral version is a different statement.
 
-**Lean:** not yet.
+**Lean:** proved: `input_noise_is_heat_plus_a_variance_charge`,
+`noise_charge_is_at_most_slope_limit_squared_times_spread_squared`,
+`noisy_loss_is_at_least_the_loss_of_the_heated_curve` and, for a line,
+`input_noise_on_a_line_costs_slope_squared_times_spread_squared`.
 
 ---
 
@@ -461,8 +486,9 @@ best times come from the spectrum (4d). Section J of the proposal also says the 
 
 ## What is not shown
 
-- **None of it is in Lean.** Every statement is **argued**, not proved. The numbers are checks of the
-  formulas, not proofs.
+- **What is not in Lean:** the sharpness of `M / √(π t)`, the derivative version under statement 2,
+  the sharper slope `(Σ |A_j|) / √(2 e t)` for infinitely many waves, and the five facts K1 to K5 as
+  statements of their own. Each is **argued**. The numbers are checks of the formulas, not proofs.
 - **No claim about networks.** Nothing here says that a trained network follows the heat equation.
   Statement 5 is about the average of the loss under input noise, which is a different object from
   gradient descent.
@@ -486,6 +512,6 @@ best times come from the spectrum (4d). Section J of the proposal also says the 
 
 The estimates here are textbook facts about the heat kernel; the page corrects a claim of the book's own proposal.
 
-- **Negative result.** The proposal's claim that the best smoothing time is where the slope term and the movement term balance does not hold for curves known only by a bound and a slope limit: the capped bound at any time is never below the better of no smoothing and full smoothing. **argued**.
+- **Negative result.** The proposal's claim that the best smoothing time is where the slope term and the movement term balance does not hold for curves known only by a bound and a slope limit: the capped bound at any time is never below the better of no smoothing and full smoothing. **proved**.
 - **Known.** The slope and movement estimates for the heat kernel (Gaussian smoothing).
 - **Known.** Noise on the input as the loss of the smoothed model plus a variance term (Bishop, 1995), with Jensen's inequality for convex losses.

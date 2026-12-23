@@ -9,6 +9,12 @@ notebook [`long_context.ipynb`](../positions-that-carry-over/long_context.ipynb)
 **You need:** the chapters [Slope](../../the-squiggly-line-theorem/slope/README.md), [The slope of a network](../../connection-to-the-shape-of-a-network/the-slope-of-a-network/README.md) and [Skips and normalisation](../../fundamentals-skips-and-normalisation/skips-and-normalisation/README.md) (slope, and the memory cell), the chapter [Positions that carry over](../positions-that-carry-over/README.md)
 for relative positions, and the chapters [Attending to less: long context, part 2](../attending-to-less/README.md) and [Keeping what was computed](../keeping-what-was-computed/README.md) for the reach and the cache.
 
+> **Why it matters.** A fixed-size state forgets. This page says how a gate must be set to remember, in
+> a simplified model.
+>
+> **Where it fits.** The fifth of the long context chapters. [The prompt: saying it again, and working
+> in steps](../the-prompt/README.md) closes them.
+
 This is the fifth chapter on long context. The chapters before it keep the
 whole context and read less of it, or store it better. This one asks how a
 model can carry the past forward instead of reading it again. There are two
@@ -330,7 +336,7 @@ rate 1.9 the forget bias never ends further than it started, for gates 0.5, 0.9
 and 0.99; for the gate 0.5 at 20 and 40 steps it hardly moves, because the
 slope there is nearly zero (the "vanishing gradient").
 
-![Two panels. Left: the largest stable rate of a recurrent weight on a log axis against the number of steps, falling steeply for target weight 1.2, slowly for 1.0 and rising for 0.9. Right: the distance to the target weight over 200 steps of gradient descent at 0.9 and 1.1 of the ceiling; the first falls and the second jumps up and stays up.](recurrent-rate.png)
+![Two panels. Left: the largest stable rate of a recurrent weight on a log axis against the number of steps, falling steeply for target weight 1.2, slowly for 1.0, and for 0.9 first falling and then rising. Right: the distance to the target weight over 200 steps of gradient descent at 0.9 and 1.1 of the ceiling; the first falls and the second jumps up and stays up.](recurrent-rate.png)
 
 What this does not say: nothing about a whole LSTM or RNN, where many weights
 act together, the gates read the input and the inputs go on. The rate of such a
@@ -411,7 +417,7 @@ without the cache.
 
 ![Three panels. Left: the fraction of the difference between two memories kept by a constant forget gate of 0.9, 0.99 and 0.999 against the number of steps on a log axis, with the threshold 0.1 as a grey line. Middle: the shortfall of the smallest workable gate times steps over bound for the threshold 0.1 against the number of steps, with the Lean sandwich as a shaded band. Right: the farthest position reached by a carried cache against the number of layers for segment lengths 4 and 8, with the control that stays at 3.](../positions-that-carry-over/long-context-gates.png)
 
-Run it with `jupyter nbconvert --to notebook --execute --allow-errors
+Run it with `jupyter nbconvert --to notebook --execute
 --inplace book/connection-to-transformers/positions-that-carry-over/long_context.ipynb`.
 
 ## What is not shown

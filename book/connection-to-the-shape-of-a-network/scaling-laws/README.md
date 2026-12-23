@@ -539,8 +539,9 @@ and not about a network whose features are trained.
 
 **Checked** (C6, **measured**). Random cosine features, 500 inputs in 20
 dimensions, 200 draws: the mean squared error was under the limit at every width
-from 10 to 640. The control, `bound ^ 2 / (1000 × width)`, **did not break** at
-every width, so the check does not show the limit is close: it is 45 to 400
+from 10 to 640. The control, `bound ^ 2 / (1000 × width)`, was predicted to be
+broken at every width and **failed**: it was broken at widths 10 to 320 and not
+at 640. The check also does not show that the limit is close: it is 45 to 430
 times above the error at widths 10 to 320. The fitted exponent (H6) was 10.8,
 but the last width, 640, has more features than there are inputs and fits them
 exactly; from 10 to 320 the exponent is about 1.7 (read off the two ends).
@@ -668,7 +669,8 @@ points, which is `count ^ (-1 / dimension)`.
 - The test error on MNIST fell with exponent about 0.33, not 0.067 (measured,
   one seed), so the exponent you will see is not known in advance.
 - One prediction failed: random inputs in 3 and 4 dimensions gave exponents
-  0.356 and 0.265, just above the predicted bands.
+  0.356 and 0.265, just above the predicted bands. One control of the second
+  notebook also failed (C6, the width of a solved readout, section 7).
 
 ## Run it yourself
 

@@ -1,5 +1,12 @@
 # Long context: five more bounds
 
+> **Why it matters.** Some shortcuts for long context have limits that no training can remove. This page
+> states five of them.
+>
+> **Where it fits.** A companion to the long context chapters, after [Attending to less: long context,
+> part 2](../attending-to-less/README.md). [Keeping what was
+> computed](../keeping-what-was-computed/README.md) is next.
+
 Written on 2 Dec 2026, in the order of work of `CLAUDE.md`: this page is step 1 (plain English),
 [`book/connection-to-transformers/positions-that-carry-over/LongContextBounds.lean`](../positions-that-carry-over/LongContextBounds.lean)
 is step 2. The items are F1, A2, A1, B3 and B2 of

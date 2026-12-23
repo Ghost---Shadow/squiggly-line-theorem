@@ -70,7 +70,8 @@ theorem squeezing_divides_the_smallest_move_to_a_label_by_the_factor
     let squeezed_model  := COMPRESS squeeze_factor model
     let stretched_input := squeeze_factor • input        -- the input the model reads
     let move_after      := GET_SMALLEST_MOVE_TO_LABEL squeezed_model input label
-    let move_before     := GET_SMALLEST_MOVE_TO_LABEL model stretched_input label
+    let move_before     :=
+      GET_SMALLEST_MOVE_TO_LABEL model stretched_input label
     move_after = move_before / squeeze_factor := by
   unfold_named_pieces
   unfold GET_SMALLEST_MOVE_TO_LABEL
@@ -95,7 +96,7 @@ theorem squeezing_divides_the_smallest_move_to_a_label_by_the_factor
   rw [infDist_smul₀ (inv_ne_zero squeeze_pos.ne'),
     Real.norm_of_nonneg (inv_nonneg.mpr squeeze_pos.le), div_eq_inv_mul]
 
-variable {model : Model Inputs} {reach : ℝ} {label_range : Set ℝ}
+variable {model : Model Inputs} {reach : ℝ} {label_range : Set ℝ}  -- a model, its covering radius and the labels it covers
 
 omit [NormedSpace ℝ Inputs] in
 /-- **The smallest move is between two bounds.** For a model with slope at most
@@ -116,7 +117,8 @@ theorem smallest_move_to_a_label_is_between_the_gap_over_the_slope_and_the_reach
     lower_bound ≤ smallest_move ∧ smallest_move ≤ upper_bound := by
   unfold_named_pieces
   unfold GET_SMALLEST_MOVE_TO_LABEL
-  obtain ⟨hit, hit_is_near, hit_has_label⟩ := model_covers input label label_in_range
+  obtain ⟨hit, hit_is_near, hit_has_label⟩ :=
+    model_covers input label label_in_range
   have level_set_is_not_empty :
       ({other_input | model other_input = label} : Set Inputs).Nonempty :=
     ⟨hit, hit_has_label⟩
@@ -152,7 +154,8 @@ theorem the_smallest_move_to_an_attained_label_is_at_least_the_gap_over_the_slop
     let smallest_move := GET_SMALLEST_MOVE_TO_LABEL model input label
     let output_gap    := |label - model input|
     let lower_bound   := output_gap / slope_limit
-    lower_bound ≤ smallest_move ∧ smallest_move ≤ dist input attaining_input := by
+    let upper_bound   := dist input attaining_input
+    lower_bound ≤ smallest_move ∧ smallest_move ≤ upper_bound := by
   unfold_named_pieces
   unfold GET_SMALLEST_MOVE_TO_LABEL
   have level_set_is_not_empty :
@@ -221,6 +224,7 @@ theorem a_move_of_the_squeezed_reach_changes_the_answer_to_any_label_in_range
     let tolerance      := reach / squeeze_factor
     ∃ other_input,
       dist input other_input ≤ tolerance ∧ squeezed_model other_input = label :=
-  model_covers.squeezing_divides_the_reach squeeze_pos input label label_in_range
+  model_covers.squeezing_divides_the_reach squeeze_pos input label
+    label_in_range
 
 end SquigglyLine

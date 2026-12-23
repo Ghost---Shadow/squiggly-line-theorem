@@ -3,6 +3,12 @@
 **In the repository:** the notebook [`fitted_waves.ipynb`](fitted_waves.ipynb), with the predictions written first in
 [`PREDICTIONS.md`](PREDICTIONS.md) and [`PREDICTIONS-followup.md`](PREDICTIONS-followup.md). No Lean file.
 
+> **Why it matters.** The waves of the primes are given, not learned. Fitting waves to the primes lets
+> the book's questions about training be asked of them.
+>
+> **Where it fits.** An early page and an aside, next to [The waves of the
+> primes](../the-waves-of-the-primes/README.md). Little on it is established.
+
 > **Early page.** One notebook has been run; nothing here is proved and most questions of the table below are
 > open. The page is here so that a question which cannot be asked of another model of the book
 > has a row in [the variants table](../../the-squiggly-line-theorem/the-sine/README.md#variants) where it can be asked.

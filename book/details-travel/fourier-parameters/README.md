@@ -2,6 +2,11 @@
 
 **Proofs:** [`Marginal.lean`](../../the-squiggly-line-theorem/the-blind-loss/Marginal.lean), [`ExchangeRate.lean`](../../connection-to-the-wind-tunnel/wind-tunnel-and-polarizers/ExchangeRate.lean), [`LinearModel.lean`](../../connection-to-the-wind-tunnel/wind-tunnel-and-polarizers/LinearModel.lean).
 
+> **Why it matters.** When the only thing that changes is the number of waves, the effect of adding
+> parameters can be followed in plain words.
+>
+> **Where it fits.** A detail of the Parameters claim for Fourier series.
+
 Notes from 11 Nov 2026. This is the Fourier-series version of the conjecture:
 the one family here where the number of parameters is the only dial.
 

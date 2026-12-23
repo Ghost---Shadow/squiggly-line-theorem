@@ -1,8 +1,14 @@
 # Smoothing: what blurring a curve buys and what it costs
 
-**Proofs:** [`HeatSandwich.lean`](HeatSandwich.lean), [`HeatExact.lean`](HeatExact.lean), [`HeatFourClaims.lean`](HeatFourClaims.lean), [`HeatEquation.lean`](HeatEquation.lean).
-**Experiments:** [`heat_equation.ipynb`](heat_equation.ipynb), [`heat_exact.ipynb`](heat_exact.ipynb) and [`heat_four_claims.ipynb`](heat_four_claims.ipynb), with the predictions of the last two written before the runs in [`PREDICTIONS-heat-exact.md`](PREDICTIONS-heat-exact.md) and [`PREDICTIONS-heat-four-claims.md`](PREDICTIONS-heat-four-claims.md).
+**Proofs:** [`HeatSandwich.lean`](HeatSandwich.lean), [`HeatExact.lean`](HeatExact.lean), [`HeatFourClaims.lean`](HeatFourClaims.lean), [`HeatEquation.lean`](HeatEquation.lean), [`HeatRamp.lean`](HeatRamp.lean), [`HeatWaveSum.lean`](HeatWaveSum.lean), [`HeatSeveralInputs.lean`](HeatSeveralInputs.lean).
+**Experiments:** [`heat_equation.ipynb`](heat_equation.ipynb), [`heat_exact.ipynb`](heat_exact.ipynb) and [`heat_four_claims.ipynb`](heat_four_claims.ipynb), with the predictions of the last two written before the runs in [`PREDICTIONS-heat-exact.md`](PREDICTIONS-heat-exact.md) and [`PREDICTIONS-heat-four-claims.md`](PREDICTIONS-heat-four-claims.md). Two more: [`heat_wave_sum.ipynb`](heat_wave_sum.ipynb) ([predictions](PREDICTIONS-heat-wave-sum.md)) and [`heat_noise_seeds.ipynb`](heat_noise_seeds.ipynb) ([predictions](PREDICTIONS-heat-noise-seeds.md)).
 **In the repository:** the plain English of the first proofs is the note [`heat-equation`](../heat-equation/README.md). The page leans on [Slope](../../the-squiggly-line-theorem/slope/README.md) and [Nearness](../../the-squiggly-line-theorem/nearness/README.md).
+
+> **Why it matters.** Smoothing makes a curve gentler and moves it away from its data. This page states
+> the price of each.
+>
+> **Where it fits.** A tool that runs the book's trade between slope and distance backwards. [Heat and
+> the squiggly line](../heat-equation/README.md) holds the early note.
 
 > Smooth a curve: replace each value by a weighted average of the values around it. A curve
 > that was only bounded gets a slope limit, which falls like 1 over the root of the amount of
@@ -34,6 +40,21 @@ statement only if you want the exact hypotheses.
 **Measured**: a number from a notebook. **Recollected**: from the literature, not checked
 here. **Argued**: a reason in words. **Open**: not known. A prediction that was written
 before a run and did not hold is reported as **failed**.
+
+## The main claim
+
+> Smooth a curve by replacing each value with a weighted average of the values around it. A curve
+> that was only bounded gets a slope limit, and a curve that had a slope limit keeps it and is
+> moved, by at most that limit times the root of the amount of smoothing. So slope is bought with
+> distance.
+
+**The picture** is in [1. A curve that is too steep](#1-a-curve-that-is-too-steep), and **the Lean statement** is in [4. What smoothing buys and what it costs](#4-what-smoothing-buys-and-what-it-costs).
+
+The pages after this one are details, and optional:
+
+- [Heat and the squiggly line](../heat-equation/README.md)
+- [A denoiser that runs heat backwards](../a-denoiser-that-runs-heat-backwards/README.md)
+- [The false vacuum: a wave in two valleys](../a-wave-in-two-valleys/README.md)
 
 ## 1. A curve that is too steep
 
@@ -277,7 +298,8 @@ theorem heat_moves_a_bounded_curve_with_a_slope_limit_by_at_most_the_average_cap
     let heated_curve := APPLY_HEAT time curve
     let movement     := |heated_curve input - curve input|
     let ceiling      :=
-      ∫ shift, min ((slope_limit : ℝ) * |shift|) (2 * bound) ∂(gaussianReal 0 (2 * time))
+      ∫ shift, min ((slope_limit : ℝ) * |shift|) (2 * bound) ∂(gaussianReal 0
+          (2 * time))
     movement ≤ ceiling := by
 ```
 
@@ -290,8 +312,32 @@ proof that it is bounded by `bound` and has the slope limit.
 `average_capped_distance_is_at_most_the_old_error_bound` is the comparison with Theorem 1.
 In closed form, with `σ² = 2 × time` and `c = 2 × bound / slope_limit`, the average is
 `slope_limit × σ × √(2 / π) × (1 − exp(−c² / (2 × σ²))) + 2 × bound × erfc(c / (σ × √2))`
-(**argued**: a textbook integral, checked against quadrature in `heat_exact.ipynb`, not in
-Lean).
+(**proved**, for a positive time and slope limit; `GET_ERF` is the error function
+`2/√π × ∫ exp(−u²)` and `erfc = 1 − erf`):
+
+```lean
+theorem average_capped_distance_has_a_closed_form
+    (bound : ℝ≥0)
+    (slope_limit : ℝ≥0)
+    (time : ℝ≥0)
+    (time_pos : 0 < time)
+    (slope_limit_pos : 0 < slope_limit) :
+    let average     :=
+      ∫ shift, min ((slope_limit : ℝ) * |shift|) (2 * bound)
+        ∂(gaussianReal 0 (2 * time))
+    let spread      := √(2 * (time : ℝ))
+    let cut         := 2 * (bound : ℝ) / slope_limit
+    let near_part   := slope_limit * spread * √(2 / PI)
+      * (1 - Real.exp (-cut ^ 2 / (2 * spread ^ 2)))
+    let far_part    := 2 * bound * (1 - GET_ERF (cut / (spread * √2)))
+    average = near_part + far_part := by
+```
+
+*Read aloud:* the average of the capped distance is a part from the shifts short of the cut,
+plus `2 × bound` times the weight of the bell beyond it.
+
+The proof splits the average at the cut, where the bell times the shift has the antiderivative
+`−σ²` times the bell.
 
 **Idea of the proof.** At a shift the curve changes by at most `slope_limit × |shift|`
 because of the slope limit, and by at most `2 × bound` because both values are at most
@@ -316,16 +362,17 @@ closer, and does one reach it? Three things are known.
   Theorem 1, the
   product of the two proved bounds is at most 0.9951 of the ceiling, at every time (from the
   formula: the bounds are **proved**, their product is computed).
-- **The steepest heated curve is the ramp cut off at the bound** (**argued**, and
-  **measured** with a linear programme). Its heated slope is
-  `slope_limit × erf(bound / (slope_limit × √(4 × time)))`: the slope limit times the weight
-  of the bell on the ramp. A linear programme over curves on a grid, for three pairs of bound and
-  slope limit and six times, finds a largest heated slope between 0.999999 and 1.000005 of
-  that number. The prediction written before the run **failed** on its second clause, that
-  the programme's best curve is the ramp: where the bell is too narrow to reach the bound,
-  a constant can be added to the ramp without changing its slope, and the programme returned
-  a ramp shifted by up to 0.586 of the bound. With the constant removed the two curves agree
-  to 0.0021 of the bound (measured after the first run).
+- **The steepest heated curve is the ramp cut off at the bound** (**proved**). Its heated slope
+  limit is `slope_limit × erf(bound / (slope_limit × √(4 × time)))`: the slope limit times the
+  weight of the bell on the ramp. Every curve with that bound and slope limit has it after heat
+  (`heated_curve_has_slope_at_most_slope_limit_times_erf`), and the ramp has no smaller one
+  (`no_smaller_slope_limit_holds_for_the_heated_ramp`). A linear programme over curves on a
+  grid, for three pairs of bound and slope limit and six times, had already found a largest
+  heated slope between 0.999999 and 1.000005 of that number (**measured**). The prediction
+  written before that run **failed** on its second clause, that the programme's best curve is
+  the ramp: where the bell is too narrow to reach the bound, a constant can be added to the
+  ramp without changing its slope, and the programme returned a ramp shifted by up to 0.586 of
+  the bound.
 - **One curve has both extremes.** Put a ramp from `−bound` to `bound` at one place and,
   far from it, a dip from `bound` down to `−bound` and back. The ramp gives the largest
   slope and the dip the largest movement. **Measured**: its largest heated slope times its largest
@@ -334,6 +381,54 @@ closer, and does one reach it? Three things are known.
   time is `0.75 × (bound / slope_limit)²` on a grid of 60 times, and 0.72 from the formula. A
   triangle wave reaches 0.612 and the cut-off cone alone 0.708. The two pairs of bound and
   slope limit tried are the same curve rescaled, so this is one piece of evidence.
+
+The two statements of the steepest curve, in Lean:
+
+```lean
+theorem heated_curve_has_slope_at_most_slope_limit_times_erf
+    (curve : RealFunction)
+    (bound : ℝ≥0)
+    (slope_limit : ℝ≥0)
+    (time : ℝ≥0)
+    (time_pos : 0 < time)
+    (slope_limit_pos : 0 < slope_limit)
+    (curve_is_bounded : ∀ input, |curve input| ≤ bound)
+    (slope_is_bounded : LipschitzWith slope_limit curve) :
+    let heated_curve  := APPLY_HEAT time curve
+    let reach         := (bound : ℝ) / (slope_limit * √(4 * time))
+    let heated_limit  := (slope_limit : ℝ) * GET_ERF reach
+    let has_that_slope : Prop :=
+      LipschitzWith (Real.toNNReal heated_limit) heated_curve
+    has_that_slope := by
+```
+
+```lean
+theorem no_smaller_slope_limit_holds_for_the_heated_ramp
+    (bound : ℝ≥0)
+    (slope_limit : ℝ≥0)
+    (time : ℝ≥0)
+    (time_pos : 0 < time)
+    (bound_pos : 0 < bound)
+    (slope_limit_pos : 0 < slope_limit) :
+    let ramp          := GET_RAMP bound slope_limit
+    let heated_ramp   := APPLY_HEAT time ramp
+    let reach         := (bound : ℝ) / (slope_limit * √(4 * time))
+    let heated_limit  := (slope_limit : ℝ) * GET_ERF reach
+    let is_bounded       : Prop := ∀ input, |ramp input| ≤ bound
+    let has_the_slope    : Prop := LipschitzWith slope_limit ramp
+    let nothing_smaller  : Prop :=
+      ∀ other_limit : ℝ≥0, LipschitzWith other_limit heated_ramp →
+        heated_limit ≤ other_limit
+    is_bounded ∧ has_the_slope ∧ nothing_smaller := by
+```
+
+*Read aloud:* after heat, every curve of the class has slope at most `slope_limit × erf(reach)`,
+and the ramp has no slope limit below that.
+
+The proof writes the heated slope as an average of the slope under the bell, pairs each shift
+`r` with `−r`, and integrates by parts: what is averaged is then the rise from `−r` to `r`,
+against a positive weight. The rise is at most `2 × slope_limit × r` and at most `2 × bound`,
+and the ramp has exactly the smaller of the two.
 
 ![The ramp-and-dip curve before heat and after heat at its best time. The steepest slope of the heated curve is in the middle of the ramp and the largest movement is at the bottom of the dip. A schematic drawn from the curve of the experiment.](heat-ramp-and-dip.png)
 
@@ -406,10 +501,14 @@ theorem wave_worst_error_is_smallest_where_the_fade_is_the_cosine_of_the_turn
     (tolerance : ℝ)
     (frequency_ne_zero : frequency ≠ 0)
     (turn_is_under_a_quarter : 0 < Real.cos (frequency * tolerance)) :
-    let best_time := -Real.log (Real.cos (frequency * tolerance)) / frequency ^ 2
+    let best_time := -Real.log (Real.cos (frequency * tolerance)) / frequency ^
+        2
     let floor     := |amplitude| * |Real.sin (frequency * tolerance)|
-    0 ≤ best_time
-      ∧ GET_WAVE_WORST_ERROR amplitude frequency tolerance best_time = floor := by
+    let worst_at_best := GET_WAVE_WORST_ERROR amplitude frequency tolerance
+        best_time
+    let time_is_not_negative : Prop := 0 ≤ best_time
+    let floor_is_reached     : Prop := worst_at_best = floor
+    time_is_not_negative ∧ floor_is_reached := by
 ```
 
 *Read aloud:* if the cosine of the turn is positive, the time
@@ -485,9 +584,12 @@ theorem two_wave_bound_is_smallest_at_a_time_with_a_formula
     let bound     := fun time : ℝ =>
       GET_WAVE_ROBUST_BOUND low_amplitude low_frequency tolerance time
         + GET_WAVE_ROBUST_BOUND high_amplitude high_frequency tolerance time
-    let low_pull  := |low_amplitude| * (1 - tolerance * |low_frequency|) * low_frequency ^ 2
-    let high_pull := |high_amplitude| * (tolerance * |high_frequency| - 1) * high_frequency ^ 2
-    let best_time := Real.log (high_pull / low_pull) / (high_frequency ^ 2 - low_frequency ^ 2)
+    let low_pull  := |low_amplitude| * (1 - tolerance * |low_frequency|)
+        * low_frequency ^ 2
+    let high_pull := |high_amplitude| * (tolerance * |high_frequency| - 1)
+        * high_frequency ^ 2
+    let best_time := Real.log (high_pull / low_pull) / (high_frequency ^ 2
+        - low_frequency ^ 2)
     ∀ time, bound best_time ≤ bound time := by
 ```
 
@@ -500,8 +602,46 @@ pulls are 0.125 and 100 and the time is `log(800) / 24.75` = 0.2701
 (`two_waves_of_the_example_are_best_at_log_800_over_24_75`). The **measured** worst error
 of the same two waves is smallest earlier, at 0.093 (5 seeded draws of the phases): 2.32
 with no heat, 1.47 at 0.093, 1.99 at time 30, against the bound's 1.90 at 0.093. The bound
-adds the worst cases of the two waves, which need two different wrong inputs. No formula for
-the true worst error of a sum is given here.
+adds the worst cases of the two waves, which need two different wrong inputs.
+
+**The worst error of a sum, over all phases** (**proved**). Give both waves the same shift of
+the input, take each wave's worst error at that shift, and add. The largest such sum over one
+shift within the tolerance is the worst error over all phases and all data inputs.
+
+```lean
+theorem the_worst_error_of_a_sum_of_waves_over_all_phases_is_the_largest_worst_sum
+    {wave_count : ℕ}
+    (amplitudes frequencies : Fin wave_count → ℝ)
+    (time : ℝ≥0)
+    {tolerance : ℝ}
+    (tolerance_is_not_negative : 0 ≤ tolerance) :
+    ∃ worst_shift : ℝ, |worst_shift| ≤ tolerance
+      ∧ (∀ phases : Fin wave_count → ℝ, ∀ data_input input : ℝ,
+          |input - data_input| ≤ tolerance →
+          |APPLY_HEAT time (GET_SUM_OF_WAVES amplitudes frequencies phases) input
+              - GET_SUM_OF_WAVES amplitudes frequencies phases data_input|
+            ≤ GET_WORST_SUM amplitudes frequencies time worst_shift)
+      ∧ ∀ data_input : ℝ, ∃ phases : Fin wave_count → ℝ,
+          |APPLY_HEAT time (GET_SUM_OF_WAVES amplitudes frequencies phases)
+                (data_input + worst_shift)
+              - GET_SUM_OF_WAVES amplitudes frequencies phases data_input|
+            = GET_WORST_SUM amplitudes frequencies time worst_shift := by
+```
+
+*Read aloud:* one shift within the tolerance has a worst sum that no phases exceed, and at
+every data input some phases reach it.
+
+`GET_WORST_SUM` adds `GET_WAVE_WORST_ERROR` of each wave with the shift in the place of the
+tolerance. The upper side is the triangle inequality at one shift, and it is reached because
+each phase can be chosen on its own. So a sum of waves has a formula with one maximum over one
+number. For the two waves of the page it is smallest at time 0.0937, where it is 1.4667
+(from the formula, `heat_wave_sum.ipynb`; the prediction of a time in `[0.085, 0.105]` **held**,
+and one value of the formula had been worked out by hand before the run). That is the measured
+0.093 and 1.466. No random draw of phases, data input and shift came above the formula
+(200,000 at each of 5 times). For one FIXED choice of phases the worst error can be smaller,
+because not every pair of angles then occurs; no formula is given for that.
+
+![Worst vertical error within the tolerance against heat time on a log axis for the two waves: the two-part bound above, falling to 1.54 at time 0.27, and the worst error over all phases below it, smallest at time 0.094.](heat-worst-sum.png)
 
 ![Worst vertical error within the tolerance against heat time on a log axis, for two waves of frequencies 0.5 and 5 and tolerance 1: the two-part bound falls from 5 to 1.54 at time 0.27 and rises to 2; the measured error falls from 2.2 to 1.47 at time 0.095, is nearly level up to time 1 and rises to 2.](heat-two-waves-best-time.png)
 
@@ -644,6 +784,28 @@ of the three and differs from the heated plain fit by more than 10%, held on the
 inputs. It would have **failed** on the evenly spaced ones, which were added after the first
 run, so it is not a general rule.
 
+**More seeds, and a trained network** (**measured**, `heat_noise_seeds.ipynb`, the same target
+and noise; CPU). Twenty seeds for the least-squares fit of waves, and ten for a network of two tanh layers
+of 64 units, the case the first run did not have. Median error on the noisy test inputs, with
+the median vertical residual on the 30 training points in brackets:
+
+| Model and training inputs | Plain | Plain, then heat | Noisy inputs |
+|---|---|---|---|
+| waves, evenly spaced | 0.1879 (0.000) | 0.1579 (0.163) | 0.1586 (0.166) |
+| waves, at random | 1.9 × 10⁷ (0.000) | 7.8 × 10⁶ (1241) | 0.2095 (0.173) |
+| network, evenly spaced | 0.1905 (0.007) | 0.1609 (0.164) | 0.1578 (0.171) |
+| network, at random | 0.2254 (0.036) | 0.1750 (0.155) | 0.2086 (0.167) |
+
+For the waves the earlier picture repeats: at random inputs, training with noise wins in all
+20 seeds, and evenly spaced the last two are within 0.3 per cent in the median. Both
+predictions **held**. The network is different at random inputs: smoothing after training
+beat training with noise in 9 of 10 seeds. The prediction, that noise would win in at least 8,
+**failed**, 1 of 10. Evenly spaced, noise won in 9 of 10, as predicted. Smoothing after training
+beat the plain network in all 20 runs (**held**). So the rule that only training with noise helps
+belongs to the fit that is wild, and a network trained by Adam here was not wild.
+
+![Four panels of noisy test error for the plain fit, the plain fit after heat and the fit to noisy inputs, one dot per seed: for waves at random inputs only the noisy fit stays small; for the network at random inputs smoothing after training is lowest.](heat-noise-seeds.png)
+
 ![For the 30 inputs drawn at random: the plain fit, the plain fit after heat and the fit to noisy copies of the inputs. Left, their average squared error on clean and on noisy test inputs, on a log axis. Right, the three fitted curves over the training points: the first two leave the picture, the third stays near the points. One seed.](heat-noise-training.png)
 
 *The graph is **measured**, for the inputs drawn at random only. Look at the left panel: the
@@ -742,7 +904,8 @@ theorem heat_keeps_a_random_phase_sine_a_random_phase_sine_of_a_faded_amplitude
     (phase : AddCircle (2 * PI)) :
     let fade        := GET_FADE frequency time
     let sine        := (MAKE_RANDOM_PHASE_SINE amplitude frequency).eval phase
-    let faded_sine  := (MAKE_RANDOM_PHASE_SINE (amplitude * fade) frequency).eval phase
+    let faded_sine  := (MAKE_RANDOM_PHASE_SINE (amplitude * fade)
+        frequency).eval phase
     let heated_sine := APPLY_HEAT time sine
     heated_sine = faded_sine := by
 ```
@@ -792,7 +955,8 @@ theorem nearest_distance_to_a_heated_sine_is_within_the_faded_amplitude_of_the_l
     (phase : AddCircle (2 * PI))
     (data_point : DataPoint ℝ) :
     let fade             := GET_FADE frequency time
-    let sine             := (MAKE_RANDOM_PHASE_SINE amplitude frequency).eval phase
+    let sine             := (MAKE_RANDOM_PHASE_SINE amplitude frequency).eval
+        phase
     let heated_sine      := APPLY_HEAT time sine
     let nearest_distance := GET_NEAREST_DISTANCE heated_sine data_point
     let label_size       := |GET_LABEL data_point|
@@ -806,8 +970,35 @@ So at a fixed heat time the distance does not vanish. As the frequency grows the
 to zero, the curve goes to the flat line at zero, and the distance goes to the size of the
 label
 (`at_a_fixed_heat_time_the_nearest_distance_to_a_heated_sine_goes_to_the_label_size`,
-**proved** at every data point and whatever the phases; the same for the average follows by
-averaging and is not in Lean). The lower half holds for any bounded curve: it is at least
+**proved** at every data point and whatever the phases). The average over the data and the
+phase goes to the average size of the labels, when that size is finite (**proved**):
+
+```lean
+theorem at_a_fixed_heat_time_the_average_nearest_distance_to_a_heated_sine_goes_to_the_average_label_size
+    (amplitude : ℝ)
+    {time : ℝ≥0}
+    (time_pos : 0 < time)
+    (data_distribution : DataDistribution)
+    [IsProbabilityMeasure data_distribution]
+    (labels_have_a_finite_average :
+      Integrable (fun data_point => GET_LABEL data_point) data_distribution) :
+    let average_distance := fun frequency : ℝ =>
+      ∫ phase, ∫ data_point,
+        GET_NEAREST_DISTANCE
+          (APPLY_HEAT time
+            ((MAKE_RANDOM_PHASE_SINE amplitude frequency).eval phase))
+          data_point
+        ∂data_distribution ∂(AddCircle.haarAddCircle : Measure (AddCircle (2 * PI)))
+    let average_label_size :=
+      ∫ data_point, abs (GET_LABEL data_point) ∂data_distribution
+    Tendsto average_distance atTop (𝓝 average_label_size) := by
+```
+
+*Read aloud:* at a fixed heat time, the average nearest distance goes to the average size of the
+labels as the frequency grows. It is true because at every point the two differ by at most the
+faded amplitude, and so do their averages.
+
+The lower half holds for any bounded curve: it is at least
 `|label| − bound` away
 (`nearest_distance_to_a_bounded_curve_is_at_least_the_label_size_minus_the_bound`).
 
@@ -850,7 +1041,8 @@ theorem average_loss_of_a_heated_sine_is_the_same_wherever_the_fade_is_the_same
       (MAKE_HEATED_RANDOM_PHASE_SINE amplitude frequency time).expected
         (GET_RESIDUAL_LOSS loss_fn) data_distribution
     let loss_there :=
-      (MAKE_HEATED_RANDOM_PHASE_SINE amplitude other_frequency other_time).expected
+      (MAKE_HEATED_RANDOM_PHASE_SINE amplitude other_frequency
+          other_time).expected
         (GET_RESIDUAL_LOSS loss_fn) data_distribution
     loss_here = loss_there := by
 ```
@@ -919,8 +1111,10 @@ theorem heat_in_proportion_to_the_wavelength_squared_turns_every_sine_into_the_s
     (time_is_in_proportion : frequency ^ 2 * time = exponent)
     (phase : AddCircle (2 * PI)) :
     let smaller_amplitude := amplitude * Real.exp (-exponent)
-    let sine              := (MAKE_RANDOM_PHASE_SINE amplitude frequency).eval phase
-    let smaller_sine      := (MAKE_RANDOM_PHASE_SINE smaller_amplitude frequency).eval phase
+    let sine              := (MAKE_RANDOM_PHASE_SINE amplitude frequency).eval
+        phase
+    let smaller_sine      := (MAKE_RANDOM_PHASE_SINE smaller_amplitude
+        frequency).eval phase
     let heated_sine       := APPLY_HEAT time sine
     heated_sine = smaller_sine := by
 ```
@@ -940,6 +1134,73 @@ distance from a label to the smaller band, 0.0335. The prediction allowed 0.03. 
 the end of the predictions file still says 0.02, from before the prediction was loosened
 ahead of the run; against 0.02 it would have failed.
 
+**Sums of waves** (**proved**, `HeatWaveSum.lean`, for any finite sum and any frequencies).
+Heat fades each wave by its own fade (`heat_fades_a_sum_of_waves_wave_by_wave`), so the band is
+not one number.
+
+- **At a fixed heat time** the heated sum is within the sum of the faded sizes of zero, so as
+  every frequency grows the distance goes to the size of the label
+  (`at_a_fixed_heat_time_the_nearest_distance_to_a_heated_sum_of_waves_goes_to_the_label_size`)
+  and no warp fits a target outside that sum
+  (`no_warp_fits_a_heated_sum_of_waves_to_a_target_outside_the_sum_of_the_faded_sizes`).
+- **With heat in proportion** (`count² × time` fixed, frequencies `count` times the base ones)
+  the heated sum is one faded curve squeezed by `count`
+  (`heat_in_proportion_turns_a_sum_of_waves_into_one_faded_curve_squeezed`). The band is the
+  range of that curve. It vanishes and it warps there, even when the frequencies are not
+  multiples of one frequency:
+
+```lean
+theorem the_squeezed_sum_of_waves_comes_near_every_label_in_the_closure_of_its_range
+    {wave_count : ℕ}
+    (amplitudes frequencies phases : Fin wave_count → ℝ)
+    (data_point : DataPoint ℝ)
+    (label_is_in_the_range :
+      GET_LABEL data_point
+        ∈ closure (Set.range (GET_SUM_OF_WAVES amplitudes frequencies phases))) :
+    let squeezed := fun count : ℝ => fun input : ℝ =>
+      GET_SUM_OF_WAVES amplitudes frequencies phases (count * input)
+    let nearest_distance := fun count : ℝ =>
+      GET_NEAREST_DISTANCE (squeezed count) data_point
+    Tendsto nearest_distance atTop (𝓝 0) := by
+```
+
+```lean
+theorem a_small_warp_fits_the_squeezed_sum_of_waves_to_any_target_inside_its_range
+    {wave_count : ℕ}
+    (amplitudes frequencies phases : Fin wave_count → ℝ)
+    (low_input high_input : ℝ)
+    {margin : ℝ}
+    (margin_pos : 0 < margin) :
+    let curve := GET_SUM_OF_WAVES amplitudes frequencies phases
+    ∃ window : ℝ, ∀ count : ℝ, 0 < count → ∀ target : RealFunction,
+      (∀ input, curve low_input + margin ≤ target input
+        ∧ target input ≤ curve high_input - margin) →
+      ∃ warp : RealFunction,
+        (∀ input, |warp input - input| ≤ window / count)
+          ∧ ∀ input, curve (count * warp input) = target input := by
+```
+
+*Read aloud:* the squeezed curve comes near every label that its range comes near, and a shift
+of at most `window / count` fits it exactly to every target that stays a margin inside two of
+its values.
+
+  The reason is that a sum of waves almost repeats itself
+  (`a_sum_of_waves_comes_back_near_any_of_its_values_within_every_window`): the angles of the
+  waves are a point on a product of circles, which is compact, so finitely many inputs cover all
+  the positions the angles take, and every value comes back within a fixed window. Squeezing by
+  `count` shrinks the window to `window / count`. The window is not given by a formula.
+- **Flat.** With a uniform phase for each wave, the average loss at a data point does not
+  depend on the frequencies, only on the faded amplitudes
+  (`average_loss_of_a_sum_of_waves_with_uniform_phases_ignores_the_frequencies`). At a fixed
+  heat time it is not flat, as the single sine above shows.
+
+**Measured** (one seed, frequencies `count` and `count × √2`): with heat in proportion the
+average nearest distance falls from 0.618 to 0.036 at `count` 64, and at the fixed time 0.05 it
+is 0.6530 at `count` 64, the average size of the labels. The prediction for the fixed time
+**held**; the prediction that the first would be under 0.03 at 64 **failed**, at 0.0357.
+
+![Average nearest distance against count on a log axis for two waves of frequencies count and count times root two: with heat time 0.3 over count squared it falls towards zero, with heat time 0.05 it rises to the average label size.](heat-wave-sum-distance.png)
+
 **Idea of the proof.** A phase on the circle is a real angle wrapped round, and for a real
 phase the statement is Theorem 5. For the distance from below: every point of a curve that
 stays within `bound` is at a height of at most `bound`, so it is at least `|label| − bound`
@@ -953,6 +1214,59 @@ the two add up to one. The rest is the theorem for sines with the smaller amplit
 takes away its slope." That is true while the smoothing is short against the wavelength. A
 noise spread of half a wavelength leaves a fade of `exp(-π² / 2)` = 0.0072: the wave is
 gone, and with it everything the wave was near.
+
+### Inputs of more than one dimension
+
+Now the input is a point of a space of `d` dimensions, and heat averages over a ball of noise,
+`√(2 × time)` times a standard normal vector (`APPLY_HEAT_IN`, all **proved** in
+`HeatSeveralInputs.lean`). One fact carries most of it: a standard normal vector is a normal
+number along any one direction plus, independently, the part across of another normal vector
+(`a_standard_normal_vector_is_a_number_along_a_direction_plus_the_rest_across`). So heat in
+`d` dimensions is heat along a line, averaged over the rest.
+
+| On one input | On `d` inputs |
+|---|---|
+| slope after heat at most `bound / √(π × time)` | the same, with no `d`, in every direction |
+| moved by at most `slope_limit × √(4 × time / π)` | at most `slope_limit × √(2 × time × d)` (the exact cost is the average capped length of the noise) |
+| product of the two at most `2 × bound × slope_limit / π` | at most `bound × slope_limit × √(2 × d / π)` |
+| a wave is faded by `exp(−frequency² × time)` | by `exp(−‖waves‖² × time)` |
+| worst error of a wave within a tolerance | the same formula with `‖waves‖` as the frequency, reached |
+| charge of noise at most `slope_limit² × spread²` | at most `slope_limit² × spread² × d` |
+
+```lean
+theorem heated_bounded_curve_of_many_inputs_has_slope_at_most_bound_over_root_pi_time
+    (curve : Space → ℝ)
+    (bound : ℝ≥0)
+    (time : ℝ≥0)
+    (time_pos : 0 < time)
+    (curve_is_measurable : Measurable curve)
+    (curve_is_bounded : ∀ input, |curve input| ≤ bound) :
+    let slope_limit  : ℝ≥0 := Real.toNNReal (bound / Real.sqrt (PI * time))
+    let heated_curve := APPLY_HEAT_IN time curve
+    LipschitzWith slope_limit heated_curve := by
+```
+
+```lean
+theorem heat_moves_a_slope_limit_curve_of_many_inputs_by_at_most_slope_limit_times_root
+    (curve : Space → ℝ)
+    (slope_limit : ℝ≥0)
+    (time : ℝ≥0)
+    (slope_is_bounded : LipschitzWith slope_limit curve)
+    (input : Space) :
+    let dimension := (Module.finrank ℝ Space : ℝ)
+    let movement  := |APPLY_HEAT_IN time curve input - curve input|
+    movement ≤ slope_limit * √(2 * time * dimension) := by
+```
+
+*Read aloud:* a bounded curve of many inputs gets the same slope limit as a curve of one, and
+a curve with a slope limit is moved by at most that limit times the root of `2 × time × d`.
+
+So the slope that smoothing buys does not depend on the dimension, and the price does, like
+`√d`. At `d = 1` the price bound `√(2 × time)` is above the sharp `√(4 × time / π)` of
+Theorem 1. A plane wave `amplitude × sin(⟨waves, input⟩ + phase)` can also be warped to any
+value in its faded band by a shift of at most `π / ‖waves‖`
+(`a_short_shift_fits_a_heated_plane_wave_to_any_value_in_its_faded_band`). The other claims of
+Section 9 are not stated for many inputs.
 
 ## 10. What to do with it
 
@@ -1010,7 +1324,9 @@ Compare the tolerance with the wavelengths in the model.
   is one forward pass. Which is
   better depends on the plain fit (**measured**, Section 7): if it is sound, smoothing
   afterwards does as well; if it is wild, as near the peak of double descent, only training
-  with the noise helps.
+  with the noise helps. A small network trained by Adam was not wild on 30 inputs drawn at
+  random, and smoothing it afterwards beat training with noise in 9 of 10 seeds (**measured**),
+  so try both.
 - **Check it.** Measure the worst error within the tolerance directly, with the
   `worst_error_within` of Section 2, before and after. The two-part bound overstates the
   error and gives the wrong sign of the trend for a long wave (Section 6).
@@ -1035,34 +1351,34 @@ labels and lower in loss.
 
 ## What is not shown
 
-- **The steepest heated curve of the class is argued, not proved.** That the ramp cut off at
-  the bound has the largest heated slope, `slope_limit × erf(bound / (slope_limit × √(4 × time)))`,
-  is a rearrangement argument checked with a linear programme. The Lean has the upper bound
-  `min(slope_limit, bound / √(π × time))` of Theorem 1 only. So 0.85 of the ceiling is
-  **measured** as reached and **argued** as the most, and 0.9951 is what is proved.
-- **No formula for the worst error of a sum of waves.** Theorem 3 is for one wave. For two
-  waves the best time of the bound (0.2701, **proved**) and of the measured error (0.093)
-  differ, and the second has no formula here.
+- **The worst error of a sum of waves at fixed phases has no formula.** The worst over all
+  phases is proved. At one choice of phases only the pairs of angles that the data inputs
+  produce occur. When the frequencies are not multiples of one frequency every pair comes near
+  (Kronecker's theorem, **recollected**, textbook), and then the two worst errors should agree;
+  that theorem is not used here, and for commensurate frequencies they differ.
 - **The worst error is not the book's loss.** `tolerance` has a meaning, but it is a choice
   of objective. For an average over wrong inputs instead of a worst case, the answer is
   Theorem 4, not Theorem 3.
-- **The sharpness of `bound / √(π × time)` is argued**: the heated step is textbook and
-  measured, and the Lean states the upper bound.
-- **The closed form of the average capped distance is argued**, and checked against
-  quadrature.
-- **The four claims are answered for the sine only.** Section 9 is about a sine with a
-  random phase. For a general curve after heat only the first claim is proved (Theorem 1).
-  That the average nearest distance of a heated sine goes to the average label size is
-  proved at each data point and not for the average.
-- **One input.** Every statement is for a curve of one input. In more dimensions the bell is
-  a ball of noise and the slope limit is over all directions; nothing here is proved for it.
-- **Training.** Training with noisy inputs was compared with heat of the plain fit on two
-  designs with one seed each, and the order of the two changed with the design. Nothing here says that a trained network follows heat:
-  noise on the input averages the loss, which is not gradient descent, and the experiment of
-  Section 7 is a least-squares fit of one model on one seed.
-- **Nothing here is fitted with layers.** The model is a curve of one input or a model that
-  is linear in the weights of its waves. The questions that need a trained network are on
-  the page [a denoiser that runs heat backwards](../a-denoiser-that-runs-heat-backwards/README.md), where they are open.
+- **The sharpness of `bound / √(π × time)` is argued, not in Lean.** A bounded curve with no
+  slope limit at all is the worst case. The ramp theorem gives it in the limit:
+  `slope_limit × erf(bound / (slope_limit × √(4 × time)))` goes to `bound / √(π × time)` as the
+  slope limit grows. That limit was not written in Lean.
+- **The claims are answered for waves.** Section 9 is about one sine and finite sums of sines.
+  For a general curve after heat only the first claim is proved (Theorem 1). The window of a
+  sum of waves has no formula: compactness gives that it exists, and a size would need the
+  Diophantine properties of the frequencies.
+- **A series without end** is not in the statements about sums: the compactness step is used on
+  finitely many circles. An infinite product of circles is compact too, but the step from closeness
+  there to closeness of the sum needs the tail bounded first, and it was not written.
+- **Many inputs.** The bounds, one wave and the noise charge are proved. The best time of a
+  bound for a sum of waves, the capped-distance closed form and the sharpness of the price
+  `√(2 × time × d)` are not stated there. The exact cost is the average capped length of the
+  noise, whose law is the chi distribution; no closed form of it is used.
+- **Training.** Noise on the input averages the loss, which is not gradient descent, and no
+  theorem says a trained network follows heat. The measurements of Section 7 are on one target,
+  one noise size and small models.
+- **Nothing here is fitted with layers in a theorem.** The questions that need a trained
+  network are on the page [a denoiser that runs heat backwards](../a-denoiser-that-runs-heat-backwards/README.md), where they are open.
 
 ## The four claims on this page
 
@@ -1144,12 +1460,18 @@ held at the tolerance 0.03 as written; see Section 9). Two parts of these could 
 failed, because they follow from the proved bounds: the return to the label size at
 frequency 32, and the distance staying above the distance to the smaller band.
 
+Two more notebooks came after these: `heat_wave_sum.ipynb` (sums of waves; one seed, its
+prediction W3 **failed** at 0.0357 against 0.03) and `heat_noise_seeds.ipynb` (noise while
+training on 20 and 10 seeds).
+
 Run them with
 
 ```bash
 jupyter nbconvert --to notebook --execute --inplace book/connection-to-heat-and-smoothing/heat/heat_equation.ipynb
 jupyter nbconvert --to notebook --execute --inplace book/connection-to-heat-and-smoothing/heat/heat_exact.ipynb
 jupyter nbconvert --to notebook --execute --inplace book/connection-to-heat-and-smoothing/heat/heat_four_claims.ipynb
+jupyter nbconvert --to notebook --execute --inplace book/connection-to-heat-and-smoothing/heat/heat_wave_sum.ipynb
+jupyter nbconvert --to notebook --execute --inplace book/connection-to-heat-and-smoothing/heat/heat_noise_seeds.ipynb
 ```
 
 ## Check yourself
@@ -1237,6 +1559,7 @@ The facts about Gaussian smoothing are known; here they are tied to the theorem 
 - **New link.** Gaussian smoothing turns a sine with a random phase into the same sine with a smaller amplitude, so the claims of [the theorem for sines](../../the-squiggly-line-theorem/the-sine/README.md) hold in a narrower band when the smoothing shrinks with the wavelength and some fail when it is fixed. **proved**.
 - **Negative result.** The prediction, written before the run, that the curve with the steepest slope after smoothing found by a linear programme would be the ramp cut off at the bound failed on that clause: the programme returned the ramp shifted by up to 0.586 of the bound. **failed**.
 - **New proof in Lean.** The slope and movement bounds of a heated curve, and the exact worst error of one heated wave within a tolerance; the proofs checked by Lean (`toasted_sandwich`, `heated_wave_reaches_its_worst_error`) were written for this book. **proved**.
+- **New proof in Lean.** The worst error of a sum of waves over all phases, the two claims of nearness and warp for a squeezed sum of waves with any frequencies, and the slope and cost bounds on inputs of many dimensions, checked by Lean (`the_worst_error_of_a_sum_of_waves_over_all_phases_is_the_largest_worst_sum`, `heated_curve_has_slope_at_most_slope_limit_times_erf`). **proved**.
 - **Known.** Gaussian smoothing (the Weierstrass transform, the solution of the heat equation) and how it trades slope for approximation error.
 - **Known.** Randomized smoothing (Cohen, Rosenfeld and Kolter, 2019) and training with input noise as a penalty on slope (Bishop, 1995).
 

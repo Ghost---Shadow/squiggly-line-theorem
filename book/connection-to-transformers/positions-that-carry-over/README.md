@@ -8,6 +8,14 @@ notes [`long-context-bounds.md`](../long-context-bounds/README.md) and
 notebook [`long_context.ipynb`](long_context.ipynb).
 **You need:** the chapters [Slope](../../the-squiggly-line-theorem/slope/README.md), [The theorem for any function](../../the-squiggly-line-theorem/any-function/README.md), [The lift](../../connection-to-the-shape-of-a-network/the-lift/README.md) and [Attention](../../fundamentals-attention/attention/README.md).
 
+> **Why it matters.** A model trained on short contexts meets new positions on long ones. This page says
+> what can and cannot be promised there.
+>
+> **Where it fits.** The start of the long context pages, using the chapter on
+> [Nearness](../../the-squiggly-line-theorem/nearness/README.md). [Long context: stretched positions,
+> slow clocks, and attention as random waves](../long-context-positions/README.md) holds the plain
+> English behind it.
+
 A model is trained on contexts up to some length and then used on longer ones.
 The tokens are the same kind of thing, but the positions and the gaps between
 them are new inputs, and the chapter [Nearness](../../the-squiggly-line-theorem/nearness/README.md) says what a model does on a new input: only
@@ -19,6 +27,35 @@ Each statement is marked. **Proved**: checked by Lean in the files named above.
 **Argued**: written out in plain English in a note, not in Lean. **Measured**:
 the notebook's output only. **Open**: neither proved nor refuted here.
 **Recollected**: the name of a method, not proved here.
+
+## The main claim
+
+> A head that reads only the gap gives the same output when every token is
+> moved along, if the positions it reads move too. With a penalty per step the
+> shares of all tokens beyond a distance limit add up to at most a geometric
+> tail. Stretching every position by `trained_length / new_length` puts every
+> gap of the longer context inside the trained range, and makes the code of
+> position less steep, so a reader needs more slope to tell neighbours apart.
+> A clock that turned once within the trained length has shown every phase.
+
+**The picture** is in [An example you can do by hand](#an-example-you-can-do-by-hand), and **the Lean statement** is in [The statement](#the-statement).
+
+The pages after this one are details, and optional:
+
+- [Long context: stretched positions, slow clocks, and attention as random waves](../long-context-positions/README.md)
+- [Attending to less: long context, part 2](../attending-to-less/README.md)
+- [Long context: five more bounds](../long-context-bounds/README.md)
+- [Keeping what was computed](../keeping-what-was-computed/README.md)
+- [Long context: the dropped share and the key-value cache](../long-context/README.md)
+- [Putting less in](../putting-less-in/README.md)
+- [Long context: putting less in, and carrying a state](../long-context-state/README.md)
+- [A state instead of a context](../a-state-instead-of-a-context/README.md)
+- [The prompt: saying it again, and working in steps](../the-prompt/README.md)
+- [Long context: the recollected names checked against their sources](../long-context-sources/README.md)
+- [The position-score transformer](../position-score-transformer/README.md)
+- [A continuous Q, K and V: thinning the keys](../thinned-keys/README.md)
+- [Looped transformers, as the wind tunnel in a loop](../looped-transformers/README.md)
+- [Test-time compute: three ways to spend more on one question](../test-time-compute/README.md)
 
 ## The idea
 
@@ -330,8 +367,8 @@ better in expected loss.
 The notebook `book/connection-to-transformers/positions-that-carry-over/long_context.ipynb` builds the scores and
 shares of one head from random numbers (seeded), and compares them with the Lean
 formulas. It trains nothing. Its predictions and stop rules are in its cells, written
-before each run. It has 57 `[PASS]` lines and 1 `[MISS]`, and its stored output ends
-in an assertion error, described below. The `[MISS]` and most of the `[PASS]` lines
+before each run. It has 57 `[PASS]` lines and 2 `[MISS]` lines. One `[MISS]` is this page's,
+described below. The other and most of the `[PASS]` lines
 belong to other chapters (the reach of Experiment 6 is the chapter [Attending to less: long context, part 2](../attending-to-less/README.md)). This is evidence
 and not a proof: the Lean proves, the notebook measures. No experiment was run for the
 stretch or the clocks (A3): the diagram of this chapter is a schematic.
@@ -349,20 +386,21 @@ the limit is: the ratio is `1 - exp(-penalty)` (and lower with a larger bound),
 so for a small penalty the limit is far above the measured share. At penalty 0.01 it
 is about a hundred times above, `1 / 0.00995` = 100.5.
 
-**The miss.** One prediction failed, and the notebook stopped at it.
+**The miss.** One prediction failed.
 
 - *The prefix pattern.* The prediction, written before the run, was that a head
   reading the positions `0 .. query` (the start of the sequence, which does not move
   with the shift) would give a different output after the shift in at least 99 % of
-  the 3200 pairs. **Measured**: 98.3 % (0.9831), median difference 0.12. The stored
-  output is an assertion error with that sentence, kept as stored and not loosened.
+  the 3200 pairs. **Measured**: 98.3 % (0.9831), median difference 0.12. The notebook
+  prints it as a `[MISS]` line, with the threshold left at 99 %. (The stop rule of the
+  first run halted the notebook here; since 23 Dec 2026 the cell records the miss and
+  goes on, so that the whole notebook runs.)
   The Lean says nothing about this case, so the miss does not touch a theorem. It
   says that for this head, in 1.7 % of the pairs, the shift did not change the
   output by more than 1e-6.
 
-Run it with `jupyter nbconvert --to notebook --execute --allow-errors --inplace
-book/connection-to-transformers/positions-that-carry-over/long_context.ipynb`. Without `--allow-errors` the run stops
-at the miss.
+Run it with `jupyter nbconvert --to notebook --execute --inplace
+book/connection-to-transformers/positions-that-carry-over/long_context.ipynb`.
 
 ## What is not shown
 
@@ -376,7 +414,7 @@ at the miss.
 - **A1 and absolute positions.** If a code of absolute position is added to the tokens
   before the layer, the theorem does not apply (the notebook's control).
   A stack of such layers is not stated: it is **argued** to follow when each layer has
-  the property. Rotary scores are covered only through the the chapter [The lift](../../connection-to-the-shape-of-a-network/the-lift/README.md) statement
+  the property. Rotary scores are covered only through the chapter [The lift](../../connection-to-the-shape-of-a-network/the-lift/README.md) statement
   `rotary_score_depends_on_position_gap`, read as a score of the gap (**argued**), and
   no Lean here mentions rotary. Gaps longer than any seen in training are new inputs, **open**.
 - **A2 is loose for a small penalty.** The bound is above 1 when

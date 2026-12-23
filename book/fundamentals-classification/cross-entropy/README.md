@@ -4,6 +4,13 @@
 **Experiments:** [`cross_entropy.ipynb`](cross_entropy.ipynb), with its [predictions](PREDICTIONS-cross-entropy.md), those for [`SoftLabels.lean`](PREDICTIONS-cross-entropy-proved-theorems.md) and one [follow-up](PREDICTIONS-cross-entropy-proved-theorems-followup.md).
 **In the repository:** the chapter [Classification](../classification/README.md) is the short version of this page.
 
+> **Why it matters.** Turning scores into shares changes what a large loss and a confident answer mean.
+> This page says which parts of the distance picture survive the change.
+>
+> **Where it fits.** The full page behind [Classification](../classification/README.md), on the Learning
+> side. [Depth against width](../../fundamentals-depth-against-width/depth-against-width/README.md)
+> follows.
+
 > A classifier turns its scores into shares with a **softmax** and pays the
 > **cross-entropy** of those shares against the label. The push on each
 > score is its share minus its label. So a classifier that is linear in its
@@ -12,8 +19,8 @@
 
 **How to read this page.** Sections 1 and 2 show the idea and an example by hand.
 Section 3 fixes the notation. Sections 4 to 22 are one theorem (or a small group of
-theorems) each: in plain words, the Lean statement, why it is true, and a graph of
-numbers. Sections 23 and 24 are measurements (Theorems 17 to 19 cover parts of them). If you train
+theorems) each: in plain words, the Lean statement, why it is
+true, and a graph. Sections 23 and 24 are measurements (Theorems 17 to 19 cover parts of them). If you train
 classifiers, you can go from Section 2 straight to
 [What to do with it](#what-to-do-with-it).
 
@@ -91,8 +98,8 @@ pushes the outputs by `error_of outputs`.
 
 ## 4. Theorem 1: the policy gradient is the same push, weighted by the reward
 
-This comes first because it rests on the most theorems of the page. It is also the
-whole idea of the page at once: softmax, cross-entropy and "label minus share".
+This comes first because
+it is the whole idea of the page at once: softmax, cross-entropy and "label minus share".
 
 **In plain words.** A policy picks an action with the softmax of its scores. Move the
 scores a little. The expected reward changes at the rate: share of each action, times
@@ -322,8 +329,8 @@ More on temperature: [Hard choices and temperature](../../connection-to-similari
 ## 8. Theorem 5: the loss of a sure label is never zero
 
 **In plain words.** With at least two classes no share reaches one. So if the label says
-"this class, for certain", the loss is positive for every choice of scores. With two
-classes a larger score always has a smaller loss, so no finite score is best.
+"this class, for certain", the loss is positive for every choice of scores. With two classes and the label "yes",
+a larger score always has a smaller loss, so no finite score is best.
 
 **Rests on 4 theorems of the repository:** `sum_of_exponentials_is_greater_than_zero`,
 `softmax_share_is_greater_than_zero`, `cross_entropy_equals_minus_weighted_log_of_shares`,
@@ -889,7 +896,7 @@ A second prediction, written before the rerun, used scores in [-3, 3]: the media
 class. The total loss is then convex in the weights, so there is no hill between two
 settings. Its slope is "share minus label" carried back through the model.
 
-**Rests on the theorems of Sections 5 and 10 to 12.** The file is
+**Rests on the theorems of Sections 5, 6, 10 and 11.** The file is
 [`ManyClasses.lean`](ManyClasses.lean).
 
 ```lean
@@ -924,6 +931,11 @@ loss is linear in the scores.
 So a gradient step is one of the steps of Theorem 11 with the error `shares - labels`, and
 the statements about the same kernel and the least travel hold for any number of classes
 (**proved**: they are stated for any error and any space of outputs).
+
+![Left: total loss of a linear model with three classes along a random line of weights, one valley. Right: its slope along the line, by finite differences and by carrying the error back, the two curves on top of each other.](many-classes-one-valley.png)
+
+*12 examples, 3 classes, one random line, one seed (**measured**). The two slopes differ by at
+most `1.0e-8`, and every second difference is positive.*
 
 **Takeaway:** nothing about one valley or one kernel depends on there being two classes.
 
@@ -978,12 +990,17 @@ the weights are scaled up, and none ever reaches it.
 This is about the loss. That gradient descent itself drives the weights to infinity along the
 widest margin is a different statement (**recollected**, Section 23).
 
+![Total loss on a log scale against the scale of weights that separate the data: it falls at every step, by a straight line on the log scale once large.](separable-loss-has-no-lowest-point.png)
+
+*The same 12 examples, labelled so that some weights separate them (**measured**): the loss
+falls at every one of 400 steps of the scale and is `2.1e-5` at scale 40.*
+
 **Takeaway:** on separable data there is no best set of weights to converge to. Something
 else (stopping, decay, soft labels) has to stop the growth.
 
 ## 21. Theorem 18: weight decay gives one minimiser, of bounded length
 
-**In plain words.** Add `decay / 2 × length²` to the loss. Then exactly one setting of the
+**In plain words.** Let each example's labels be shares, and add `decay / 2 × length²` to the loss, with `decay` positive. Then exactly one setting of the
 weights is lowest, and `decay × length²` there is at most `2 × examples × ln K`.
 
 ```lean
@@ -1011,6 +1028,11 @@ minimiser, and its penalty is at most the loss of the zero weights.
 **Why it is true.** The loss is never negative and the penalty grows without limit, so a
 lowest point exists. The loss is convex and the penalty is strictly convex, so there is only
 one. It is no higher than at zero weights, where the loss is `examples × ln K` (Theorem 14).
+
+![Length of the minimiser against weight decay on log axes, for decays from 0.0001 to 10: it grows as the decay falls and stays well below the bound, the square root of twice 12 times ln 3 over the decay.](weight-decay-bounds-the-weights.png)
+
+*16 decays, the minimiser found by BFGS (**measured**). `decay × length²` is at most 0.16 of
+`2 × 12 × ln 3`, so the bound holds with room to spare on this data.*
 
 **Takeaway:** any positive weight decay turns the endless growth of Theorem 17 into a finite
 answer. The bound on the length shrinks like `1 / √decay`.
@@ -1043,6 +1065,11 @@ theorem squared_error_slope_vanishes_for_a_confident_wrong_answer_and_log_loss_s
       ∧ Tendsto log_slope atBot (𝓝 (-1)) := by
 ```
 
+![Size of the slope in the score against the score, for the label yes. The log loss slope goes to one for very negative scores; the squared error slope goes to zero on both sides and stays under exp of minus the size of the score.](squared-error-stops-pushing.png)
+
+*801 scores from -20 to 20 (**measured**). At score -20 the squared error slope is `2.1e-9` and
+the log loss slope is -1.000; the bound is never exceeded.*
+
 *Read aloud:* at a confident wrong answer the squared error stays near one half and its slope
 goes to zero; the slope of the log loss stays near minus one.
 
@@ -1054,7 +1081,7 @@ wrong, very sure answer is almost never corrected.
 
 ## 23. Confidence, and weights that keep growing
 
-No theorem covers this section. It is **measured** on small linear models.
+Theorems 4, 17 and 18 cover only parts of this section. It is **measured** on small linear models.
 
 **Longer training, more confident.** 100 training examples, 50 inputs, labels drawn from
 a noisy true model. 5000 held-out examples fit a temperature. 20 000 test examples.
@@ -1089,7 +1116,7 @@ This toy is linear and badly overfit on purpose, so the size of the repair is it
 
 ## 24. Speed, and why not squared error
 
-Under squared error each direction of the kernel shrinks by a fixed factor at every step
+Under squared error the error of a linear model along each direction of the kernel is multiplied by a fixed factor at every step
 (**proved** in [`SpectralBias.lean`](../../connection-to-double-descent/double-descent-as-the-travel-peak/SpectralBias.lean);
 the largest stable step is in [`EdgeOfStability.lean`](EdgeOfStability.lean); see also
 [The largest step](../../connection-to-how-training-works/the-largest-step/README.md)).
@@ -1105,8 +1132,8 @@ passed below `1e-8`). A rule for how the rate changes is **open**.
 
 **Why not squared error on the probability.** Start one score at -6 with the label 1.
 Cross-entropy passes a prediction of one half in 7 steps. Squared error on the sigmoid
-needs 426. Its gradient has an extra factor `sigmoid × (1 - sigmoid)`, which is nearly zero
-exactly when the model is confidently wrong (**proved**, Theorem 19).
+needs 426. Its gradient has an extra factor `sigmoid × (1 - sigmoid)`, which is nearly zero when the model
+is confident, even when it is wrong (**proved**, Theorem 19).
 
 ## What to do with it
 
@@ -1231,8 +1258,8 @@ label between 0 and 1 (`push_on_a_score_is_at_most_one`). (11) `s` and 0
 - **Theorem 2.** The push on each score is its share minus its label.
 - **Theorem 3.** Shares are positive, add to one, and ignore a shift of all scores.
 - **Theorem 4.** A temperature never changes the ranking.
-- **Theorem 5.** With a sure label the loss is never zero and no finite score is best.
-- **Theorem 6.** With a soft label there is a finite best score.
+- **Theorem 5.** With at least two classes a sure label's loss is never zero; for the two-class "yes" no finite score is best.
+- **Theorem 6.** With two classes and a soft label there is a finite best score.
 - **Theorem 7.** The loss is at least the entropy of the labels (Gibbs' inequality).
 - **Theorem 8.** It equals the entropy exactly where the shares are the labels.
 - **Theorem 9.** There the lead of one score over another is the log of their label ratio.

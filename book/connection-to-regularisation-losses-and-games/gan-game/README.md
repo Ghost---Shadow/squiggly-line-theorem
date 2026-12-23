@@ -4,6 +4,14 @@
 **Experiments:** [`gan_game.ipynb`](gan_game.ipynb), with its [predictions](PREDICTIONS-gan-game.md), written before the first run, a [follow-up](PREDICTIONS-gan-game-followup.md) for one failed control, and the [predictions for the later theorems](PREDICTIONS-gan-game-proved-theorems.md).
 **In the repository:** the longer chapter is [Two players](../two-players/README.md).
 
+> **Why it matters.** The best critic and the circling of the two players can both be worked out for a
+> simple game.
+>
+> **Where it fits.** The full page behind [Two players: the GAN game](../two-players/README.md). [Hard
+> choices and
+> temperature](../../connection-to-similarity-and-counting/hard-choices-and-temperature/README.md) opens
+> the next part.
+
 > A GAN is two players: a maker that makes samples and a critic that scores them.
 > At one input the best critic predicts the share of what lands there that is real,
 > and where no made data lands there is no best score. When the two players take

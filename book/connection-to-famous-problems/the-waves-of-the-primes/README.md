@@ -6,6 +6,12 @@ note [`riemann-hypothesis.md`](../riemann-hypothesis/README.md),
 notebook [`prime_clocks.ipynb`](prime_clocks.ipynb).
 **You need:** the chapters [The theorem for sines](../../the-squiggly-line-theorem/the-sine/README.md), [Slope](../../the-squiggly-line-theorem/slope/README.md) and [Nearness](../../the-squiggly-line-theorem/nearness/README.md).
 
+> **Why it matters.** The line of the primes is squiggly too. This chapter looks for an honest link and
+> says exactly where the link stops.
+>
+> **Where it fits.** An aside, not a step towards any claim of the book. [The squiggly line and the
+> Riemann zeta function](../riemann-hypothesis/README.md) holds the note behind it.
+
 This chapter looks for a connection between the squiggly line and the
 Riemann zeta function, a famous function from number theory. Nothing in it
 is a step towards the Riemann hypothesis, the famous open question about
@@ -19,6 +25,22 @@ survey and Wikipedia about the two theorems cited below. The original
 papers were not read. Every cited statement is marked **cited**, and every
 statement from memory is marked **recollected**, which means not checked
 against a source.
+
+## The main claim
+
+> The waves of two different primes have no common period. So their two
+> clocks reach every pair of positions, so the sum of the two waves covers
+> a band within a reach, and so the warp theorem and both bounds of the
+> squiggly line theorem apply to it. For two frequencies with a common
+> period this fails.
+
+**The picture** is in [An example you can do by hand](#an-example-you-can-do-by-hand), and **the Lean statement** is in [The statement](#the-statement).
+
+The pages after this one are details, and optional:
+
+- [The squiggly line and the Riemann zeta function](../riemann-hypothesis/README.md)
+- [Waves fitted to the primes](../waves-fitted-to-the-primes/README.md)
+- [Parity is a zigzag](../parity-is-a-zigzag/README.md)
 
 ## The idea
 

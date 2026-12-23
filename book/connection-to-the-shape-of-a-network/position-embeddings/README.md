@@ -4,6 +4,12 @@
 **Experiments:** [`position_embeddings.ipynb`](position_embeddings.ipynb), with the predictions written before the first run in [`PREDICTIONS-position-embeddings.md`](PREDICTIONS-position-embeddings.md) and, for the theorems of `RotaryPositions.lean`, in [`PREDICTIONS-position-embeddings-proved-theorems.md`](PREDICTIONS-position-embeddings-proved-theorems.md).
 **In the repository:** the chapter [The lift](../the-lift/README.md) has the same Lean file. The page [The Fourier lift](../fourier-lift/README.md) has the case of one frequency.
 
+> **Why it matters.** A model has to be told where its tokens are. This page asks what each way of
+> telling it allows.
+>
+> **Where it fits.** An application of the lift and of slope to positions. [The slope of a
+> network](../the-slope-of-a-network/README.md) follows.
+
 > Attention is an average, and an average does not know the order of what it
 > averages. A transformer has to be told where each token is. Rotary and
 > relative schemes make the attention score read only the **gap** between two

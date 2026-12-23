@@ -9,9 +9,8 @@ Every page of the reading order (`book/README.md`) should open, after the `**You
     >
     > **Where it fits.** ...
 
-`book/WRITING.md` says what the two lines hold. The box is being added part by part (19 Dec 2026, Part I
-first), so the default exit status is 0 and CI does not run this yet; `--strict` is for the day every page
-has one. Only the standard library is needed.
+`book/WRITING.md` says what the two lines hold. Every page of the reading order has the box since 23 Dec
+2026, and CI runs this with `--strict`. Only the standard library is needed.
 """
 
 import argparse
@@ -21,7 +20,7 @@ import sys
 from pathlib import Path
 
 REPOSITORY = Path(__file__).resolve().parent.parent
-BOX = re.compile(r"^> \*\*Why it matters\.\*\*.*\n>\n> \*\*Where it fits\.\*\*", re.MULTILINE)
+BOX = re.compile(r"^> \*\*Why it matters\.\*\*.*\n(?:>.*\n)*?> \*\*Where it fits\.\*\*", re.MULTILINE)   # parts may wrap, one quote block
 EXEMPT_PREFIXES = ("front-and-back-matter/",)   # the preface, the license and so on are not chapters
 
 

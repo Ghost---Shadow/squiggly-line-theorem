@@ -7,6 +7,24 @@
 note [`step-rules.md`](../step-rules/README.md).
 **You need:** the chapters [Travel](../../why-networks-obey-it/travel/README.md), [The kernel](../../why-networks-obey-it/the-kernel/README.md), [Strong directions first](../../fundamentals-strong-directions-first/strong-directions-first/README.md) and [Weight decay and early stopping](../../fundamentals-weight-decay-and-early-stopping/weight-decay-and-early-stopping/README.md).
 
+> **Why it matters.** Most networks are not trained with plain gradient descent. This page asks what
+> changes when only the sign of the gradient is kept or the step is cut.
+>
+> **Where it fits.** A fundamental about the step rule, on the Learning side. [Rules for the step: Adam,
+> clipping, low-rank training and rounding](../step-rules/README.md) has the statements in full.
+
+## The main claim
+
+> With no memory, an Adam step is the sign of the gradient. So a gap
+> closes by `learning_rate` per step whatever the strength, and decay
+> put inside the rescaling is divided away with everything else.
+
+**The picture** is in [An example you can do by hand](#an-example-you-can-do-by-hand), and **the Lean statement** is in [The statement](#the-statement).
+
+The pages after this one are details, and optional:
+
+- [Rules for the step: Adam, clipping, low-rank training and rounding](../step-rules/README.md)
+
 ## The idea
 
 Every chapter so far trained with plain gradient descent: the step is in
@@ -46,7 +64,7 @@ gradient from the loss.
 - AdamW: every weight is multiplied by `1 − 0.1 × 0.5 = 0.95` a step.
   After 10 steps each is 0.95 to the power 10, about 0.60, of what it was.
 
-![Diagram of the example of this chapter, a schematic drawn by a script from the chapter's numbers. Left: the length of one step in a strong direction (strength 100) and a weak one (strength 0.01) for plain descent, 150 and 0.015, and for the sign rule, 0.5 in both. Middle: the gap of 3 closing by 0.5 a step to zero in 6 steps under the sign rule, against 2.91 left after 6 steps under plain descent with strength 0.01. Right: a weight of 4 and a weight of 0.1 after one step with decay put inside Adam (3.9 and 0) and with AdamW (3.8 and 0.095).](../../fundamentals-the-shortest-trip/the-shortest-trip/diagram-adam-scaling.png)
+![Diagram of the example of this chapter, a schematic drawn by a script from the chapter's numbers. Left: the length of one step in a strong direction (strength 100) and a weak one (strength 0.01) for plain descent, 150 and 0.015, and for the sign rule, 0.5 in both. Middle: the gap of 3 closing by 0.5 a step to zero in 6 steps under the sign rule, against 2.91 left after 6 steps under plain descent with strength 0.01. Right: a weight of 4 and a weight of 0.1 after one step with decay put inside Adam (3.9 and 0) and with AdamW (3.8 and 0.095).](diagram-adam-scaling.png)
 
 *Diagram of the example above, drawn from its numbers by `book/fundamentals-the-shortest-trip/the-shortest-trip/diagrams.ipynb`; it is a schematic, not a measurement, and it does not draw the clipping paragraph. On the left, look at the two orange bars: whatever the strength, the sign rule takes the same step. On the right, look at the small weight: inside Adam it is gone, under AdamW it keeps its proportion.*
 

@@ -5,6 +5,24 @@
 note [`bias-variance.md`](../bias-variance/README.md).
 **You need:** the chapters [The kernel](../../why-networks-obey-it/the-kernel/README.md), [New inputs](../../a-map/new-inputs/README.md) and [Same kernel, same predictions](../../connection-to-similarity-and-counting/same-kernel/README.md). The chapter [Benign overfitting](../../connection-to-generalisation-and-robustness/benign-overfitting/README.md) follows on from this one.
 
+> **Why it matters.** Bigger is not the whole story of bias and variance. What matters is the dial that
+> sets how strongly weak patterns are pulled down.
+>
+> **Where it fits.** A fundamental read in the kernel picture. [Bias and variance, and what the dial
+> is](../bias-variance/README.md) has the statements in full.
+
+## The main claim
+
+> The expected squared error at a new input is exactly the bias squared
+> plus the variance. Raising the floor raises the bias and lowers the
+> variance.
+
+**The picture** is in [An example you can do by hand](#an-example-you-can-do-by-hand), and **the Lean statement** is in [The statement](#the-statement).
+
+The pages after this one are details, and optional:
+
+- [Bias and variance, and what the dial is](../bias-variance/README.md)
+
 ## The idea
 
 The oldest rule about model size is the **bias and variance trade-off**

@@ -2,11 +2,16 @@
 
 **In the repository:** the proofs and the notes of the parts that this page maps sit in the folders of the parts named in the contents.
 **You need:** the chapter [The kernel](../../why-networks-obey-it/the-kernel/README.md).
-**The proofs, one by one:** part IV, the chapters [The shortest trip](../../fundamentals-the-shortest-trip/the-shortest-trip/README.md) to [Two players: the GAN game](../../connection-to-regularisation-losses-and-games/two-players/README.md).
+**The proofs, one by one:** the chapters [The shortest trip](../../fundamentals-the-shortest-trip/the-shortest-trip/README.md) to [Two players: the GAN game](../../connection-to-regularisation-losses-and-games/two-players/README.md).
 
-Part III takes the tools of the first two parts and points them at
+> **Why it matters.** Many results of deep learning come down to one number multiplied again and again.
+>
+> **Where it fits.** A map page: it opens the four short chapters of the map. [Three ways to combine
+> slope](../combining-slope/README.md) is next.
+
+This map takes the tools built for curves and for networks and points them at
 well-known results of deep learning. It is a map: four short chapters.
-Parts IV to VII then go over the same ground one proof at a time. Nothing here is needed for the
+The pages linked at the top of each map page go over the same ground one proof at a time. Nothing here is needed for the
 theorem. Every statement is for a simplified model, most often one with a
 fixed kernel, and each linked note says what it does not show.
 
@@ -45,7 +50,7 @@ grow, and 50 layers turn that into 1.4 × 10⁻⁵, 1 and 9100.*
 | Adam ignores the scale of the gradient. | With no memory, Adam steps by the sign of the gradient, so a gap closes by `learning_rate` per step whatever the strength. | [`StepRules`](../../fundamentals-adam-adamw-and-clipping/adam-and-clipping/StepRules.lean) |
 | Flat minima are good, but sharpness is slippery. | Rescaling the weights by `c` keeps every output, makes the loss flatter by `c²` and the fit farther by `c`. | [`Reparam`](../../connection-to-regularisation-losses-and-games/symmetry/Reparam.lean) |
 
-Two more results make the rest of Part III possible.
+Two more results make the rest of this map possible.
 
 - **Gradient descent takes the shortest trip.** It moves the weights
   only along the features. So any fit it reaches is the nearest one to

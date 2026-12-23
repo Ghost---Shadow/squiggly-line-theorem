@@ -4,6 +4,13 @@
 **Experiments:** [`perceptron.ipynb`](perceptron.ipynb), with the [predictions](PREDICTIONS-perceptron.md) written before the first run and a [follow-up](PREDICTIONS-perceptron-followup.md) before the second, and the [predictions for the ReLU theorems](PREDICTIONS-perceptron-proved-theorems.md).
 **In the repository:** the shorter chapter [The perceptron, XOR and no free lunch](../the-perceptron/README.md), with its own notebook.
 
+> **Why it matters.** The mistake bound of the oldest learning rule, the puzzle of XOR and the lack of a
+> best learner are one story about nearness to a boundary.
+>
+> **Where it fits.** The full page behind [The perceptron, XOR and no free
+> lunch](../the-perceptron/README.md), a tool of the map.
+> [Classification](../../fundamentals-classification/classification/README.md) comes after it.
+
 > A perceptron that learns a set of examples makes at most
 > `(radius / margin)²` mistakes. No flat boundary splits XOR, but one
 > added feature does, and so do two ReLU units, never one. And with no assumption about the labels, a guess at

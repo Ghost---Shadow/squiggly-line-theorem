@@ -7,6 +7,12 @@ below are a summary in my own words. The transcript is kept locally in
 Every physical statement here is **recollected** from the video or from textbook
 optics and is not checked against a paper.
 
+> **Why it matters.** A plate that can be set by hand would make the optical classifier trainable after
+> it is built. Squeezed rubber might serve.
+>
+> **Where it fits.** Background notes for an aside into hardware. [A plate of squeezed rubber discs: how
+> one disc works](../rubber-disc-plate/README.md) does the mathematics of one disc.
+
 ## What the video shows
 
 - A disc of clear rubber, put between two polarizers, looks the same at every

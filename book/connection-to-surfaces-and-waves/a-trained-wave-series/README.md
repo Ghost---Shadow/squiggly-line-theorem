@@ -2,6 +2,12 @@
 
 **In the repository:** nothing yet. This page is a placeholder.
 
+> **Why it matters.** The sum of waves in this book is drawn and not trained. This page names what
+> training it would have to answer.
+>
+> **Where it fits.** A placeholder page next to [Sums of waves and fractal
+> curves](../the-wave-series/README.md): nothing on it is established yet.
+
 > **Placeholder.** This page names a model and the questions that are open about it. Nothing on it is
 > proved or measured. It is here so that a question which cannot be asked of another model of the book
 > has a row in [the variants table](../../the-squiggly-line-theorem/the-sine/README.md#variants) where it can be asked.

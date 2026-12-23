@@ -6,15 +6,19 @@
 [`book/what-is-not-here/supporting-proofs/README.md`](../supporting-proofs/README.md).
 **You need:** nothing, but it will mean more after the rest.
 
+> **Why it matters.** A book of proofs should say where the proofs stop.
+>
+> **Where it fits.** The page that closes the argument by listing what it does not cover.
+
 A book of proofs should end by saying where the proofs stop.
 
 This map is **counted from the text**: for each the chapter [The theorem for sines](../../the-squiggly-line-theorem/the-sine/README.md) to [The dimpled manifold](../../connection-to-generalisation-and-robustness/the-dimpled-manifold/README.md) it counts how often the labels **proved**, **measured**, **argued**, **open** and **recollected** appear. The counts are of labels in the text, not of theorems, and nothing was run or measured to get them.
 
-![Stacked bars, one per the chapter “The theorem for sines” to “The dimpled manifold”, of how many times each of the five labels appears in that chapter's text, with the seven parts shaded in alternating bands; counts of labels, not of theorems](labels-by-chapter.png)
+![Stacked bars, one per chapter from “The theorem for sines” to “The dimpled manifold”, of how many times each of the five labels appears in that chapter's text, with the seven parts shaded in alternating bands; counts of labels, not of theorems](labels-by-chapter.png)
 
 ## The one missing piece
 
-Nearly every proof in parts II and III rests on the same assumption: a
+Nearly every proof about networks and training rests on the same assumption: a
 model that is linear in its weights, which is the same as a fixed
 kernel. The features do not change while the model trains.
 

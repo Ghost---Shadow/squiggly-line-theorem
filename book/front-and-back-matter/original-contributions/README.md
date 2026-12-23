@@ -16,12 +16,12 @@ citation is **recollected**: it was not read again for this page.
 |---|---|---|
 | [New results](#new-results) | A statement, proved or measured, that a search did not find stated elsewhere. | 0 |
 | [New models](#new-models) | A model or a construction made for this book. | 2 |
-| [Negative results](#negative-results) | A prediction written before a run that failed, or a claim proved false. | 132 |
+| [Negative results](#negative-results) | A prediction written before a run that failed, or a claim proved false. | 140 |
 | [New links](#new-links) | Two known things tied together here: a known result read as a case of the squiggly line. | 10 |
-| [New measurements](#new-measurements) | A known effect measured here, with the number. | 79 |
-| [New proofs in Lean](#new-proofs-in-lean) | A known result whose proof is checked by Lean here. | 147 |
+| [New measurements](#new-measurements) | A known effect measured here, with the number. | 94 |
+| [New proofs in Lean](#new-proofs-in-lean) | A known result whose proof is checked by Lean here. | 169 |
 
-153 pages were read. 123 have at least one item, and 30 have none.
+153 pages were read. 124 have at least one item, and 29 have none.
 
 No page claims a new result: no statement in the book was judged to be both more than a known
 theorem in other words and absent from a search. What the book adds is of the other kinds.
@@ -58,18 +58,15 @@ A prediction written before a run that failed, or a claim proved false.
   - "A squeezed model starts nearer, so it learns faster" is false in general: a squeeze can make two inputs with different labels collide, and then the loss has a floor that no weights get under. **proved**.
 - [The lift](../../connection-to-the-shape-of-a-network/the-lift/README.md)
   - The claim that a single Gaussian bump is an instance of the theorem for any function is proved false: it does not reach every label from far away, and the distance from a data point off its centre does not vanish as the bump narrows (it stays at least the smaller of half the offset and about 0.86). **proved**.
+- [Heat and the squiggly line](../../connection-to-heat-and-smoothing/heat-equation/README.md)
+  - The proposal's claim that the best smoothing time is where the slope term and the movement term balance does not hold for curves known only by a bound and a slope limit: the capped bound at any time is never below the better of no smoothing and full smoothing. **proved**.
 - [A tent stack on a clock](../../why-networks-obey-it/a-tent-stack-on-a-clock/README.md)
   - Past the threshold the noise part of the error of the shortest fit need not fall as features are added when their amplitudes fall, shown on 4 waves and 7 places (`past_the_threshold_with_falling_amplitudes_the_noise_part_of_the_error_can_rise`). **proved**.
 
 ### Negative results: measured
 
 - [A network with a slope budget](../../connection-to-the-shape-of-a-network/a-network-with-a-slope-budget/README.md)
-  - Removing the cap on the solved matrix was predicted to leave the character model above 1.837 nats. It reached 2.386, one seed. **measured**.
-
-### Negative results: argued
-
-- [Heat and the squiggly line](../../connection-to-heat-and-smoothing/heat-equation/README.md)
-  - The proposal's claim that the best smoothing time is where the slope term and the movement term balance does not hold for curves known only by a bound and a slope limit: the capped bound at any time is never below the better of no smoothing and full smoothing. **argued**.
+  - Removing the cap on the solved matrix was predicted to leave the character model above 1.837 nats, and it did: it reached 2.386, one seed. **measured**.
 
 ### Negative results: failed
 
@@ -83,9 +80,6 @@ A prediction written before a run that failed, or a claim proved false.
   - The prediction that ReLU networks of different shapes would still differ by more than 0.1 at step 100 on the smooth target: all five were between 0.007 and 0.051. **failed**.
 - [The theorem for any function](../../the-squiggly-line-theorem/any-function/README.md)
   - The prediction that, with 16 weights, the squeeze with the largest test error is the one whose number of distinct inputs is nearest to 16, in at least 14 of 20 draws: it was so in 10. **failed**.
-- [The egg carton](../../connection-to-egg-cartons/the-egg-carton/README.md)
-  - The prediction that a squeeze brings the score surface closer on whole-number positions, as it does on real ones: a frequency `ω` and `ω + 2π` agree on whole numbers, and the measured distance moved up and down. **failed**.
-  - The prediction that an attention head would travel less from a more squeezed start: at squeeze 8 it did not learn the task in 2000 steps on any of 5 seeds, and at squeezes 1, 2 and 4 the weights travelled 6.3, 5.6 and 9.5. **failed**.
 - [The egg carton transformer](../../connection-to-egg-cartons/the-egg-carton-transformer/README.md)
   - The prediction that the nearest distance falls with the squeeze failed on whole-number positions: 2.44, 2.52, 4.21, 6.54, 6.39 and 3.49 at squeezes 1 to 32. **failed**.
   - The prediction that a trained head travels less from a more squeezed start failed: the travel was 6.3, 5.6 and 9.5 at squeezes 1, 2 and 4 (means of 5 seeds), and at squeeze 8 no seed learned the task in 2000 steps. **failed**.
@@ -104,11 +98,14 @@ A prediction written before a run that failed, or a claim proved false.
   - The prediction that without noise the peak stays, at least 100 times the error at 9 parameters, failed: it is 5 times for waves of one height, and for waves scaled by 1/k the largest error is at 3 parameters. **failed**.
 - [Noise on the double descent curve: three readings](../../connection-to-double-descent/noise-on-double-descent/README.md)
   - The prediction that the noise estimate from one data set is steady away from the threshold failed: at 10 features 622 of 2000 estimates were negative. **failed**.
+  - The residual estimate of the noise on the page's 20 inputs was predicted to have bias under half the noise variance; with 10 features it has 2.3 times the noise variance. **failed**.
 - [The two sides of the double descent peak](../../connection-to-double-descent/double-descent-sides/README.md)
   - The prediction that with waves scaled by 1/k the large model wins in more than 60% of 300 draws failed: it wins in 55%. **failed**.
   - For the egg carton with 40 points the best share of features was predicted to lie between 0.20 and 0.45, and it was 0.025: the best small model is the constant alone. **failed**.
+  - Three predictions on the reason for the third failed, among them that the longest hole of a draw ranks its error with correlation above 0.6 (0.56 and 0.54). **failed**.
 - [Denoising a dataset with double descent](../../connection-to-double-descent/denoising-with-double-descent/README.md)
   - The prediction that the large model counts a correct hard sample on a narrow bump as harmful in at least 80% of data sets failed: it was 32%. **failed**.
+  - With the correct sample exactly at the tip of a bump of width 0.01, the large model counted it as harmful in 76% of 300 data sets (one seed), still short of the 80% predicted. **failed**.
   - The prediction that five held-out labels decide between a wrong label and a hard sample at least as well as one failed: five were worse by 6 and 7 points. **failed**.
   - The prediction that a small student distilled from the large model would be worse than its teacher failed: its median test error was 0.066 against 0.069 (one seed). **failed**.
 - [Two labels, one input](../../connection-to-double-descent/contradicting-labels/README.md)
@@ -148,6 +145,7 @@ A prediction written before a run that failed, or a claim proved false.
 - [A continuous Q, K and V: thinning the keys](../../connection-to-transformers/thinned-keys/README.md)
   - The prediction that the bound would stay within 30% when frequencies are slowed and keys thinned together **failed**: it doubled, from 0.16 to 0.31, because the farthest move in a run is not proportional to the run length.
 - [Looped transformers, as the wind tunnel in a loop](../../connection-to-transformers/looped-transformers/README.md)
+  - The prediction that a looped transformer trained on at most 4 hops of pointer chasing would fall below 0.5 accuracy at 8 hops **failed**: 0.94 and 1.00.
   - The prediction that a tent fold after each attention layer would keep the tokens apart at sharpness 64 **failed**: they collapsed in 6 loops, and in 20 of 20 other token sets.
   - The prediction of a fitted slope between 2.5 and 3.5 for the collapse of plain attention **failed** by its own rule, because the fitting window left one pair of points.
 - [Test-time compute: three ways to spend more on one question](../../connection-to-transformers/test-time-compute/README.md)
@@ -156,19 +154,25 @@ A prediction written before a run that failed, or a claim proved false.
   - The prediction that a product model started past the edge would end between 0.5 and 1.0 times the edge **failed**: the start at 1.5 times the edge ended at 0.22 times.
   - The prediction that with momentum 0.9 the median sharpness of a tanh network would stay within 20% of the momentum edge of 60.8 **failed**: it was 31.4 (one seed, 800 steps).
   - The prediction that all 60 fits over the edge would end with a different strength **failed** as written: 30 of them ran off to infinity and had no end strength.
+  - With momentum over 16 000 steps the three seeds rested or drifted at 1.00, 0.93 and 0.53 of `3.8 / lr`; the predictions that none would pass 0.8 and that all would rest near `2 / lr` **failed**.
 - [Benign overfitting](../../connection-to-generalisation-and-robustness/benign-overfitting/README.md)
   - The first prediction was that junk features would cut the mean error against the trend by a factor of 100. The fall was 23 for the whole error and 33 for the noise part alone, in one model on a line. **failed**.
 - [Benign overfitting: fitting the noise without paying for it](../../connection-to-generalisation-and-robustness/fitting-the-noise-without-paying/README.md)
   - A control of the cap on the damage was predicted to break the cap for more than 80% of new inputs. It broke it for 32.8%. **failed**.
+  - Its first layer was predicted to move at least ten times its start and moved 7.8 to 9.3 times; in two dimensions the control could not fit the flipped labels. **failed**.
 - [Pruning and forgetting](../../connection-to-generalisation-and-robustness/pruning-and-forgetting/README.md)
   - The prediction was that the change of the old outputs in a small network would stay under 0.5 of the ceiling (size of the old features times distance moved). It reached 0.579 (one seed). **failed**.
+- [Stubbornness and steadfastness: two orders, one ellipse](../../connection-to-generalisation-and-robustness/stubborn-and-steadfast/README.md)
+  - The prediction that `√K[i, i]` orders the damage of magnitude pruning across points (rank correlation above 0.3) failed: 0.13 and 0.12 (200 seeds). **failed**.
 - [Lottery tickets: what pruning costs](../../connection-to-generalisation-and-robustness/lottery-ticket/README.md)
   - The prediction was that deleting by lowest `strength × weight²` (with the Fisher diagonal as the strength) leaves a lower loss than deleting by size when 50% of the weights are cut at once. The size order was lower, 0.0184 against 0.0195 (one seed). **failed**.
+  - With the exact diagonal of the Hessian and five seeds, the cost order was predicted to be lower at 50% and at 80% deleted in at least four seeds. It was lower in two and in one. **failed**.
 - [The dimpled manifold: what training does to the slope off the data](../../connection-to-generalisation-and-robustness/dimpled-manifold/README.md)
   - The prediction was that one half over the local slope across gives the smallest step off the sheet within a factor 2 for at least 80% of the points. It did so for 70.0% (one network, one seed). **failed**.
   - The prediction was that after plain training more than half of the squared gradient lies off the sheet. The median share was 0.30 (one seed). **failed**.
   - With data off the sheet, the weight decay formula for the slope across was predicted to be off by more than 10%. It was off by 5.4%. **failed**.
   - On a circle, the worst step in any direction was predicted to beat the flat formula by more than 0.1 for half of the points. Only 15% did. **failed**.
+  - For a classifier, more than half of the squared gradient was predicted to lie off the sheet. The median share was 0.05 to 0.08 (five seeds). **failed**.
 - [Averages: ensembles, weight averaging and the ideal denoiser](../../connection-to-ensembles-and-diffusion/averaging/README.md)
   - The average of 20 fitted networks was predicted to be at most 0.9 times as steep as a member on average. It was 0.95 times as steep. **failed**.
   - A moving average with decay 0.99 was predicted to have at most 0.8 times the test error of the last weights. It had 0.84 times (medians of 10 seeds). **failed**.
@@ -203,7 +207,8 @@ A prediction written before a run that failed, or a claim proved false.
   - Structured labels were predicted to cost below 0.7 bits a label in the prequential code. They cost 0.94 (one seed). **failed**.
   - The training loss was predicted to have a rank correlation below 0.3 with the test log-loss across six weight decays. It was 0.60 (medians of 3 seeds). **failed**.
 - [Mode connectivity: when two fits are joined by a straight line](../../connection-to-the-shape-of-a-network/mode-connectivity/README.md)
-  - After lining up the hidden units, the hill at width 512 was predicted to be at most half of the hill at width 32. It was 0.027 against 0.053, a ratio of 0.51 (one seed). **failed**.
+  - After lining up the hidden units, the hill at width 512 was predicted to be at most half of the hill at width 32. It was 0.027 against 0.053, a ratio of 0.51 (one seed). **failed**. With five pairs the median share was 0.43.
+  - The lined-up hill was predicted to be at most half at width 2 048 of what it is at width 32, and to fall at every width. The share was 0.98 and the hill rose beyond width 256 (five pairs). **failed**.
 - [Neural collapse: why the classes end up on a simplex](../../connection-to-the-shape-of-a-network/neural-collapse/README.md)
   - A network with 284 weights was predicted to collapse to a simplex after reaching zero training error, with all cosines within 0.1 of -1/3. The worst gaps were 0.56, 0.56 and 0.53 (3 seeds), and the predictions on the spread within a class and on the alignment of the classifier weights also failed. **failed**.
   - Without weight decay the spread within a class was predicted to be at least 3 times larger. The ratios were 7.1, 2.9 and 0.18 (3 seeds). **failed**.
@@ -253,7 +258,7 @@ A prediction written before a run that failed, or a claim proved false.
   - The prediction that the stack reads at least 0.92 with four angles, shifted plates and 5° of error all at once. It read 0.912 to 0.915. **failed**.
   - The prediction that a plate trained with its angles rounded to 45° and 135° would learn. It stayed at chance, because the slope used in training is zero at both angles. **failed**.
 - [Rubber discs packed in a frame: the pressure comes from the walls](../../connection-to-exotic-hardware-light-and-rubber/packed-discs/README.md)
-  - The prediction that a honeycomb packing reads the digits better than a square packing. With one plate the honeycomb scored 0.147 and the square packing turned by an eighth of a turn scored 0.539. **failed**.
+  - The prediction that a honeycomb packing reads the digits better than a square packing. With one plate, not turned, the honeycomb scored 0.147 (0.179 when turned an eighth of a turn) and the square packing turned by an eighth of a turn scored 0.539. **failed**.
   - The prediction that a stack of wall-pressed plates stays at least 0.05 below the printed plate. Three square plates scored 0.891 against 0.879 (one seed for the stack). **failed**.
 - [Travel](../../why-networks-obey-it/travel/README.md)
   - The prediction that the slope of log travel against log size, over 129 to 1 025 weights, lies between −0.6 and −0.45. It was −0.6002. **failed**.
@@ -313,6 +318,8 @@ A known effect measured here, with the number.
 - [What the loss cannot see](../../the-squiggly-line-theorem/the-blind-loss/README.md)
   - In the first gradient step a sine network of frequency 1 lowered its loss by 0.0836 and one of frequency 12 by 0.0088, from the same loss at step zero (512 draws, one seed). **measured**.
 - [The theorem for any function](../../the-squiggly-line-theorem/any-function/README.md)
+  - The peak of double descent on 16 points was 743 on a grid of 240 and 0.39 on a grid of 20 (20 draws); the prediction that the number of points alone moves it by less than tenfold failed (about 500 times). **measured**.
+  - After training, the median smallest class-changing move at squeeze 16 was 0.84 to 1.10 of that at squeeze 1 over 18 cells (two data sets, three networks, three seeds). **measured**.
   - On gridded inputs the test error of a squeezed Fourier series peaked within 2 of the number of inputs the squeezed model can tell apart, not of the number of points, in 79 of 80 runs (four squeezes, 20 draws of the inputs). **measured**.
 - [The egg carton transformer](../../connection-to-egg-cartons/the-egg-carton-transformer/README.md)
   - Keeping a 16 by 16 block of the lowest frequencies of two 256 by 256 matrices gives a relative product error of 1.5e-15 (median) for smooth pairs, 0.967 for two look-back matrices and 1.000 for two random ones. **measured**.
@@ -326,15 +333,18 @@ A known effect measured here, with the number.
   - With 20 training points, the median rank of 20 ReLU units is 14 for bends spread over the data and 10 for the standard start; rank 20 is reached at 97 and 257 units. Medians of 300 data sets. **measured**.
 - [Double descent, as the travel peak](../../connection-to-double-descent/double-descent-as-the-travel-peak/README.md)
   - More data can hurt: with 41 waves the median test error was 0.82 at 20 points, largest at 41 and 0.17 at 80 (300 data sets). **measured**.
+  - For random ReLU features and 20 points, the median test error sorted by rank was largest at rank 19 (300 data sets, one seed); the prediction that the peak of a draw lies within a factor of 2 of the first size of full rank failed (42 per cent). **measured**.
 - [Noise on the double descent curve: three readings](../../connection-to-double-descent/noise-on-double-descent/README.md)
   - For one draw of 20 inputs, the noise amplification is 1.98 at 9 features, 102 million at 20 and 0.68 at 513, and the peak's height gives the noise variance from one data set only within a factor of about 30 (2000 noise draws). **measured**.
 - [The two sides of the double descent peak](../../connection-to-double-descent/double-descent-sides/README.md)
   - For waves at random inputs the best model below the peak uses 0.35, 0.33 and 0.31 of the points for 20, 40 and 80 points (clean labels, medians of 300 draws). **measured**.
+  - Gaussian features with the waves' energies put the best model near half way (0.46 to 0.55 of the points), and waves with one random input per cell at 0.63 and 0.69, so the third of the way comes from the holes of uniform random inputs (300 draws). **measured**.
 - [Denoising a dataset with double descent](../../connection-to-double-descent/denoising-with-double-descent/README.md)
   - With 2 labels of 20 wrong by 1.0, rechecking the 2 points that the small model misses most lowers the median test error of the large model from 0.113 to 0.074; 2 random points give 0.105 (1000 data sets). **measured**.
 - [Two labels, one input](../../connection-to-double-descent/contradicting-labels/README.md)
   - With each of 10 inputs given twice, the test error of least squares on waves peaks at 10 features, the number of different inputs, in 30 of 30 draws of the inputs. With 60 features and copies 0.003 apart, keeping the pairs gave a median error of 13.9 and merging them 0.446 (30 draws of the inputs, 200 of the noise). **measured**.
   - At rate 0.01 the swing of the score at a contradicted input sits at rate × sharpness 1.97, and at half the rate the two points reach `2 log 2` to 0.00003. **measured**.
+  - A network told the source of each answer, on 20 planted contradictions among 40 inputs: error 0.0016 against 0.115 when the second source follows another rule, 0.0095 against 0.127 when it makes random errors, and no gain from a tag decided by a coin (0.170; median of 10 draws). **measured**.
 - [Amplification and distillation](../../connection-to-double-descent/amplification/README.md)
   - Distilling 5 steps into a one-layer student of 64 units: error at most 1.8e-4 for slope limits 0.5 and 0.8, and 0.248 in the first round for slope limit 2 (three seeds). **measured**.
 - [The perceptron, XOR and no free lunch: nearness to a boundary](../../fundamentals-the-perceptron-xor-and-no-free-lunch/perceptron/README.md)
@@ -348,6 +358,7 @@ A known effect measured here, with the number.
 - [Spectral bias: strong directions first](../../fundamentals-strong-directions-first/spectral-bias/README.md)
   - Spectral bias in a ReLU network: the error along the low frequency reached 10% of its start at step 44 and along the high frequency at step 1 633 (one seed). **measured**.
   - With momentum 0.9, three directions with strengths a hundred times apart got under 1% within 7 steps of each other, so the strong ones no longer finished first. **measured**.
+  - On addition modulo 97 the network linearised at its start reached 0% test accuracy and the trained one 100% (one seed). **measured**.
 - [Weight decay and early stopping](../../fundamentals-weight-decay-and-early-stopping/weight-decay-and-early-stopping/README.md)
   - On a small tanh network, early stopping and the matched weight decay, at the step chosen on held-out data, had test errors 1% apart (0.0225 against 0.0226, one seed). **measured**.
 - [When to stop training: what can be said formally](../../fundamentals-weight-decay-and-early-stopping/when-to-stop/README.md)
@@ -374,20 +385,28 @@ A known effect measured here, with the number.
   - Trained at length 48 and tested at length 96 on task B, accuracy was 0.997 with rotary positions, 0.56 with sinusoidal, 0.50 with the position score and 0.49 with learned positions (three seeds, two layers, one recipe). **measured**.
 - [Looped transformers, as the wind tunnel in a loop](../../connection-to-transformers/looped-transformers/README.md)
   - With every loop's output of the tent kept and a linear readout trained on 20 noisy points, the median test error over 300 draws peaks at "loops + 2 = training points" (0.74 at 18 loops), and past the peak scaling output `t` by `1/t` gives 0.017 at 100 loops against 0.110 with no scale and 0.26 with `1/2^t`. **measured**.
+  - Four small trained looped transformers: one pass stretched some direction of the state by a factor 2.1 to 3.4, pointer chasing with the input fed in kept 0.99 accuracy at 10 hops after training on at most 4, and a regression model trained at 4 loops was 100 times worse at 8 loops (one seed). **measured**.
 - [Test-time compute: three ways to spend more on one question](../../connection-to-transformers/test-time-compute/README.md)
   - A checker whose noise is as large as the spread of the candidates kept 70% of an exact checker's gain at 16 samples, against 71% from a bell-curve derivation (one data set, one run). **measured**.
 - [The edge of stability](../../connection-to-how-training-works/edge-of-stability/README.md)
   - A tanh network's sharpness rose from 12.1 to 121.6 with a small learning rate, and with two larger ones its median sat at 1.000 and 0.992 times `2 / learning rate` (one seed). **measured**.
 - [Benign overfitting: fitting the noise without paying for it](../../connection-to-generalisation-and-robustness/fitting-the-noise-without-paying/README.md)
   - Spare features that move together do not protect: with 3 200 random ReLU features of a one-dimensional input the median damage of fitted noise was 36.9 times the noise variance, against 0.016 for independent Gaussian junk (200 draws, one seed). **measured**.
+  - A part of the junk that every input shares raised the damage of fitted noise from 0.016 to 0.036 at 3 200 features, near `1 / n + n / (D − n − 1)` (200 draws, one seed). **measured**.
+  - A two-layer network fitted 4 to 10 flipped labels of 50 in 2 000 dimensions and made no error on 10 000 clean test points (five seeds). **measured**.
 - [Pruning and forgetting](../../connection-to-generalisation-and-robustness/pruning-and-forgetting/README.md)
   - In the same network, three learning rates run to the same loss on the new task moved the same distance (1.61 to 1.62) and changed the old outputs by the same amount (23.62 to 23.63), with plain full-batch gradient descent and one seed. **measured**.
   - The change of an old output per unit of correction on one new image matched the similarity ratio computed from the network's slopes, with correlation 0.996 over 300 pairs (one seed). **measured**.
+  - On MNIST with a harder second task, replay, the diagonal penalty and projection left 9, 10 and 16 per cent of the plain forgetting (five seeds). **measured**.
+  - A linearised network forgets less when wider, while the features of the first task move as much at every width (five seeds). **measured**.
+  - Along the move of plain training the full curvature was 9.9 times the diagonal one, and 0.99 times with random signs (five seeds). **measured**.
 - [Stubbornness and steadfastness: two orders, one ellipse](../../connection-to-generalisation-and-robustness/stubborn-and-steadfast/README.md)
   - With random waves, the share of seeds in which the 3 most steadfast of 12 points are the same set at 2 000 and 4 000 features was 0.158, against 0.153 from a Gaussian model with no free number (400 seeds). **measured**.
 - [Lottery tickets: what pruning costs](../../connection-to-generalisation-and-robustness/lottery-ticket/README.md)
+  - At 3.5% of the hidden weights of an MNIST ticket left, the signs of the start with new sizes won back 90% of the gap to new random weights, and the sizes with new signs none (three seeds). **measured**.
   - A rescaling of the units that changes no output took the accuracy left after cutting the 80% smallest weights of a trained MNIST network from 95.52% to 71.02% (one seed). **measured**.
 - [The dimpled manifold: what training does to the slope off the data](../../connection-to-generalisation-and-robustness/dimpled-manifold/README.md)
+  - Multiplying the labels by 0.25, 1 and 4 moved the median slope across of the trained network from about 0.5 to 1.5 to 4.5, with the later layers growing with it (three seeds). **measured**.
   - On a circle of radius 2, noise in every direction left a best slope across of 0.243 rather than zero, near `1 / (2 × radius)` (one seed). **measured**.
 - [Averages: ensembles, weight averaging and the ideal denoiser](../../connection-to-ensembles-and-diffusion/averaging/README.md)
   - Averaging the weights of two trained networks raised the test error from 0.066 to 0.343 with independent starts, and left it at 0.063 against 0.069 when the two shared their first 500 steps (medians of 10 pairs). **measured**.
@@ -419,6 +438,7 @@ A known effect measured here, with the number.
 - [Scaling laws: which exponents are known before a run](../../connection-to-the-shape-of-a-network/scaling-laws/README.md)
   - On MNIST the nearest training distance fits an intrinsic dimension of about 15, and the test error falls with exponent 0.33 for one nearest neighbour and 0.32 for ridge regression on random folds, far above `1 / 15`. One seed. **measured**.
 - [Flat minima: flatter is farther](../../connection-to-regularisation-losses-and-games/flat-minima/README.md)
+  - In a repeat with five seeds, training to a loss under 5e-5 and starts of four sizes, the sharpness had a median rank correlation of 0.96 with the gap over 24 networks per seed; the size of the start drives much of it. **measured**.
   - In a trained ReLU network, scaling one layer by 10 and the next by 1/10 changed no output and made the loss 56 times sharper, while the relative sharpness did not move. One seed. **measured**.
   - Across the twelve networks the final sharpness had a rank correlation of -0.97 with the learning rate. One seed. **measured**.
 - [Symmetries: changes to the weights that leave the line alone](../../connection-to-regularisation-losses-and-games/symmetries-of-the-weights/README.md)
@@ -466,10 +486,14 @@ A known result whose proof is checked by Lean here.
   - The mean distance from a random point to a set equals the uncovered mass added up over all radii; the proof checked by Lean (`mean_distance_equals_uncovered_mass_over_all_radii`) was written for this book. **proved**.
 - [What the loss cannot see](../../the-squiggly-line-theorem/the-blind-loss/README.md)
   - For one hidden layer with independent mean-zero output weights of variance proportional to one over the width, the expected squared error does not depend on the width; the proof checked by Lean (`expected_squared_error_at_start_has_no_width`) was written for this book. **proved**.
+  - Equal first two moments give equal expected squared error; a ReLU network of any depth has expected squared output `2 |x|² / d_in` (He et al. 2015); a mean-zero independent output bias adds its mean square. **proved**.
 - [The theorem for any function](../../the-squiggly-line-theorem/any-function/README.md)
+  - On inputs drawn uniformly on the circle, a squeezed model trains in law as the model trains on the target without the squeeze (`on_random_inputs_a_squeeze_changes_the_target_and_not_the_law_of_training`); the fact behind it, that a whole multiple of a uniform angle is uniform, is classical. **proved**.
   - The effect of an input rescaling on the covering radius, the Lipschitz constant, the one-point marginals and what a Fourier series can learn; the proofs checked by Lean (`squiggly_line_theorem_general`, `squeezed_fourier_series_never_learns_a_frequency_that_the_squeeze_does_not_divide`) were written for this book. **proved**.
 - [The egg carton](../../connection-to-egg-cartons/the-egg-carton/README.md)
-  - The theorem for sines for a random-phase sum of products of sines with one dominant term, for any finite number of inputs; the proofs checked by Lean (`squiggly_line_theorem_for_the_egg_carton`, `squiggly_line_theorem_for_the_hyper_egg_carton`) were written for this book. **proved**.
+  - The theorem for sines for a random-phase sum of products of two sines with one dominant term; the proof checked by Lean (`squiggly_line_theorem_for_the_egg_carton`) was written for this book. **proved**.
+- [The egg carton with no dominant term: closer, in distribution](../../connection-to-egg-cartons/hyper-egg-carton-reach/README.md)
+  - The theorem for sines for a random-phase sum of products of sines with one dominant term, for any finite number of inputs; the proof checked by Lean (`squiggly_line_theorem_for_the_hyper_egg_carton`) was written for this book. **proved**.
 - [The egg carton transformer](../../connection-to-egg-cartons/the-egg-carton-transformer/README.md)
   - Orthogonality of sines and the convolution theorem, applied to an attention head; the proofs checked by Lean (`sinusoidal_score_is_an_egg_carton`, `head_that_reads_the_gap_keeps_each_wave`) were written for this book. **proved**.
 - [Folds](../../connection-to-the-wind-tunnel/folds/README.md)
@@ -478,6 +502,7 @@ A known result whose proof is checked by Lean here.
   - The smallest eigenvalue falls up to the interpolation threshold and rises after it; the proof checked by Lean (`weakest_strength_falls_until_the_threshold_and_rises_after`) was written for this book. **proved**.
 - [Noise on the double descent curve: three readings](../../connection-to-double-descent/noise-on-double-descent/README.md)
   - The bias and variance split of a linear smoother, with a floor and a ceiling for its variance; the proofs checked by Lean (`amplification_is_at_least_use_squared_over_strength`, `amplification_is_at_most_feature_length_squared_over_kernel_floor`) were written for this book. **proved**.
+  - The amplification as the sum of use squared over strength over all patterns; the proof checked by Lean (`amplification_past_the_threshold_is_the_sum_of_use_squared_over_strength`) was written for this book. **proved**.
 - [The two sides of the double descent peak](../../connection-to-double-descent/double-descent-sides/README.md)
   - When one more feature lowers the risk in the Gaussian-features formula; the proofs checked by Lean (for example `next_feature_helps_exactly_when_its_energy_is_above_the_noise_per_point_left`) were written for this book, with the formula itself taken as a definition. **proved**.
 - [Denoising a dataset with double descent](../../connection-to-double-descent/denoising-with-double-descent/README.md)
@@ -497,18 +522,22 @@ A known result whose proof is checked by Lean here.
   - Depth separation for stacked tent maps, with one unit for every inner grid point; the proofs checked by Lean (`depth_separation_one_unit_per_inner_grid_point`, `one_unit_per_crossing_less_one`) were written for this book. **proved**.
 - [Signals through depth](../../fundamentals-signals-through-depth/signals-through-depth/README.md)
   - That a sweep of value updates has slope at most the discount, and that taking the maximum of two functions adds no slope; the proofs checked by Lean (`sweep_slope_is_at_most_the_discount`, `pooling_never_steepens`) were written for this book. **proved**.
+  - The mean square of one unit, before and after a ReLU; the bound `g ^ depth` on output and gradient for layers of norm at most `g`; and the bound `(w / 4) ^ depth` for weighted sigmoid stacks. All are textbook facts. **proved**.
 - [The shortest trip](../../fundamentals-the-shortest-trip/the-shortest-trip/README.md)
   - That a fit reached by gradient descent on a linear model is the fit nearest the start, and that equal turns keep the most light; the proofs checked by Lean (`gradient_descent_fit_is_the_nearest_fit`, `equal_turns_keep_the_most`) were written for this book. **proved**.
 - [Strong directions first](../../fundamentals-strong-directions-first/strong-directions-first/README.md)
   - The error along each eigendirection of the kernel, and that sampled waves are eigendirections on evenly spaced inputs; the proofs checked by Lean (`spectral_bias`, `fourier_direction_is_stretched`) were written for this book. **proved**.
 - [Spectral bias: strong directions first](../../fundamentals-strong-directions-first/spectral-bias/README.md)
   - Early stopping as a regulariser and the frequency bias of a Fourier-feature kernel; the proofs checked by Lean (`stopping_early_keeps_the_signal_and_skips_the_noise`, `fourier_spectral_bias`) were written for this book. **proved**.
+  - A sufficient condition for the error at new inputs to turn twice (`the_error_turns_twice_when_the_clocks_are_far_apart`), and the closed form and wave strengths of the ReLU kernel on a circle (`an_even_wave_is_stretched_by_the_relu_kernel_by_four_over_square`). **proved**.
 - [Bias and variance, and what the dial is](../../fundamentals-bias-and-variance/bias-variance/README.md)
   - The best ridge penalty for one weight, and the fact that a small enough penalty beats none; the proofs checked by Lean (`the_expected_squared_error_of_a_readout_weight_is_least_at_the_decay_noise_squared_over_target_squared`, `a_small_enough_floor_beats_no_floor`) were written for this book. **proved**.
 - [Weight decay and early stopping](../../fundamentals-weight-decay-and-early-stopping/weight-decay-and-early-stopping/README.md)
   - Early stopping against ridge regression, direction by direction: stopping leaves no more error than the matched penalty, and at most a half less; the proofs checked by Lean (`early_stopping_leaves_at_most_what_weight_decay_leaves`, `early_stopping_and_its_matching_weight_decay_differ_by_at_most_a_half`) were written for this book. **proved**.
+  - Descent with decay tends to the ridge fit, tight spare features answer as ridge for any labels, and the kept share is within a factor of two of `min(strength / decay, 1)`. All are textbook facts. **proved**.
 - [When to stop training: what can be said formally](../../fundamentals-weight-decay-and-early-stopping/when-to-stop/README.md)
   - The bound for one step count over many patterns, and the guarantee for choosing the step on held-out data; the proofs checked by Lean (`one_step_count_for_all_patterns_costs_at_most_unlearned_signal_plus_noise_let_in`, `step_chosen_on_held_out_data_is_within_twice_the_estimate_error_of_the_best_step`) were written for this book. **proved**.
+  - With one threshold for the whole residual, no earlier step is better by more than a factor of two and a later one can be better by any factor; the proofs checked by Lean (`no_earlier_step_beats_the_noise_level_stop_by_more_than_two`, `with_one_threshold_a_later_step_can_be_better_by_any_factor`) were written for this book. **proved**.
 - [Dropout, noise and other regularisers](../../fundamentals-dropout-noise-and-other-regularisers/dropout-and-noise/README.md)
   - Dropout as an added penalty and input noise as a penalty on slope; the proofs checked by Lean (`dropout_adds_a_penalty`, `input_noise_is_a_charge_on_slope`) were written for this book. **proved**.
 - [Dropout is weight decay](../../fundamentals-dropout-noise-and-other-regularisers/dropout/README.md)
@@ -521,8 +550,8 @@ A known result whose proof is checked by Lean here.
 - [Many small steps](../../fundamentals-batches-small-steps-and-budgets/small-steps/README.md)
   - The bounds for many small steps under a square-law cost, and equal steps being cheapest; the proofs checked by Lean (`small_steps_keep`, `equal_steps_are_the_cheapest_way_to_cut_a_distance_under_a_square_law_cost`) were written for this book. **proved**.
 - [Chinchilla: how to split a compute budget](../../fundamentals-batches-small-steps-and-budgets/compute-budget/README.md)
-  - The best split of a fixed budget between model size and data for unequal powers; the proof checked by Lean (`with_unequal_powers_the_two_terms_of_the_best_split_are_in_the_ratio_of_the_powers`) was written for this book. **proved**.
-  - The formula's split is the only best one, the two sizes grow as the stated powers of the budget, and a ReLU network of one input has a mean squared error at most `4 × slope_limit² / units²` (`no_other_split_of_the_same_budget_does_as_well_as_the_one_in_closed_form`). **proved**.
+  - The best split of a fixed budget between model size and data for unequal powers; the proof checked by Lean (`with_unequal_powers_no_split_of_the_same_budget_beats_the_one_in_the_ratio_of_the_powers`) was written for this book. **proved**.
+  - The formula's split is the only best one, the two sizes grow as the stated powers of the budget, and for a curve of one input on 0 to 1 with slope at most `slope_limit`, the interpolating ReLU network has a mean squared error at most `4 × slope_limit² / units²` (`no_other_split_of_the_same_budget_does_as_well_as_the_one_in_closed_form`). **proved**.
 - [Adam, AdamW and clipping](../../fundamentals-adam-adamw-and-clipping/adam-and-clipping/README.md)
   - A memoryless Adam step is the sign of the gradient, and a step against the sign shrinks a gap by the learning rate (sign descent); the proofs checked by Lean (`adam_step_is_the_sign_of_the_gradient`, `sign_step_closes_a_gap_by_the_learning_rate`) were written for this book. **proved**.
   - Adam with its averages and `eps = 0` visits the same weights when the loss is rescaled, decoupled decay included, and rounding moves a deep stack by at most each layer's error times the later slopes; the proofs checked by Lean (`adam_with_memory_and_no_eps_does_not_see_a_rescaling_of_the_loss`, `rounding_every_layer_of_a_deep_stack_moves_the_output_by_at_most_each_error_times_the_later_slopes`) were written for this book. **proved**.
@@ -566,26 +595,36 @@ A known result whose proof is checked by Lean here.
 - [A continuous Q, K and V: thinning the keys](../../connection-to-transformers/thinned-keys/README.md)
   - The merging of keys with one score and the stability of a softmax average under a change of scores; the proofs checked by Lean (`keys_at_one_position_merge_into_one`, `moving_the_keys_moves_the_output_by_at_most`) were written for this book. **proved**.
 - [Looped transformers, as the wind tunnel in a loop](../../connection-to-transformers/looped-transformers/README.md)
+  - Looped attention with token-dependent scores and the input mixed back in shrinks while `mix × (1 + 2βR²) < 1`, and can spread two states past that; the proofs checked by Lean (`mixed_attention_with_token_scores_moves_states_at_most_the_factor_times_apart`, `mixed_attention_with_token_scores_can_spread_two_states`) were written for this book. **proved**.
   - The parabola drawn by retained tent outputs (Yarotsky 2017) and the stopping rule of a contraction; the proofs checked by Lean (`retained_tent_loops_fit_the_parabola_within_one_over_four_to_the_loops_plus_one`, `last_step_bounds_the_distance_to_the_answer`) were written for this book. **proved**.
 - [Test-time compute: three ways to spend more on one question](../../connection-to-transformers/test-time-compute/README.md)
   - The error of an average of correlated samples and the failure chance of independent tries; the proofs checked by Lean (`averaging_correlated_samples_stalls_at_the_shared_part`, `chance_that_every_try_fails_is_the_failure_chance_to_the_power_of_tries`) were written for this book. **proved**.
+  - The pick of a noisy checker among bell-curve candidates is worth the pick of an exact one over `√(1 + τ²)`; the proof checked by Lean (`best_of_a_noisy_checker_averages_to_the_exact_best_over_root_of_one_plus_noise_squared`) was written for this book. **proved**.
 - [The largest step](../../connection-to-how-training-works/the-largest-step/README.md)
   - The stability limit `2 / strength` of gradient descent on a quadratic cost and the convergence rate set by the condition number; the proofs checked by Lean (`stable_exactly_below_two_over_strength`, `condition_number_sets_the_speed`) were written for this book. **proved**.
 - [The edge of stability](../../connection-to-how-training-works/edge-of-stability/README.md)
   - For two multiplied weights, the change of the imbalance in one step, and for heavy ball momentum, the growth of a flipping error over the edge; the proofs checked by Lean (`the_imbalance_after_a_step_is_scaled_by_one_minus_the_squared_step`, `over_the_momentum_edge_a_flipping_error_grows_by_the_same_factor_at_every_step`) were written for this book. **proved**.
+  - A converging run of the product model ends at a strength of at most `2 / lr` (`a_run_that_settles_lands_under_the_edge`), and in two linear layers of any width one step scales the excess over the flattest fit by `(1 − (lr × miss)²)²` (`in_two_linear_layers_a_step_scales_the_excess_by_a_square`). **proved**.
+  - Under the momentum edge every state tends to zero (a textbook fact of heavy ball), and over the edge the balanced product model swaps two points. **proved**.
 - [Benign overfitting](../../connection-to-generalisation-and-robustness/benign-overfitting/README.md)
   - Benign overfitting of the minimum-norm fit, for a fixed kernel with one signal direction and one noise direction; the proofs checked by Lean (`benign_overfitting`, `noise_damage_at_a_new_input_is_at_most_its_cap`) were written for this book. **proved**.
 - [Benign overfitting: fitting the noise without paying for it](../../connection-to-generalisation-and-robustness/fitting-the-noise-without-paying/README.md)
+  - The exact damage of fitted noise with Gaussian features, `noise_size² × n / (D − n − 1)`, a textbook value (`the_damage_of_fitting_noise_with_gaussian_features_is_n_over_d_minus_n_minus_one`). **proved**.
+  - Repeated features give the same shortest fit, and an orthogonal projection of rank `D` keeps the share `D / n` of even noise. Both are textbook facts. **proved**.
   - Benign overfitting and the bound on the variance of the fit by the smallest eigenvalue of the kernel; the proofs checked by Lean (`benign_overfitting`, `the_damage_of_fitted_noise_is_at_most_overlap_times_noise_over_the_floor`) were written for this book. **proved**.
 - [Pruning and forgetting](../../connection-to-generalisation-and-robustness/pruning-and-forgetting/README.md)
   - Facts about forgetting and its remedies in a model linear in its weights; the proofs checked by Lean (`forgetting_is_at_most_predict_size_times_travel`, `steps_projected_off_the_old_features_forget_nothing`) were written for this book. **proved**.
+  - Gradient descent on a linear model is never farther from the start than the travel, and on one input it moves the weights by `(error / |features|²) × features`. Both are textbook facts. **proved**.
 - [Stubbornness and steadfastness: two orders, one ellipse](../../connection-to-generalisation-and-robustness/stubborn-and-steadfast/README.md)
+  - A steadier point with a twin is learned faster than a lone point; the influence of a point's own label on a ridge fit is at most `K[i, i] / (K[i, i] + penalty)`; the proofs checked by Lean (`a_steadier_point_with_a_twin_is_learned_faster_than_a_lone_point`, `influence_of_a_points_own_label_is_at_most_steadfastness_over_itself_plus_penalty`) were written for this book. **proved**.
   - Facts about the eigenvalues and the diagonal of the kernel of a model linear in its weights; the proofs checked by Lean (`more_stubborn_pattern_is_moved_less_by_every_weight_change_budget`, `set_of_most_steadfast_points_settles_when_the_limits_separate_it`) were written for this book. **proved**.
 - [Lottery tickets: what pruning costs](../../connection-to-generalisation-and-robustness/lottery-ticket/README.md)
   - When a ticket is free and what deleting weights costs in a model linear in its weights; the proofs checked by Lean (`a_ticket_is_free_exactly_when_each_deleted_weight_is_zero_or_has_no_strength`, `deleting_weights_costs_half_the_strength_times_the_weight_squared`) were written for this book. **proved**.
+  - `H_qq (H⁻¹)_qq ≥ 1`, and equal strengths keep the order of the weights through training from zero. Both are elementary. **proved**.
 - [The dimpled manifold](../../connection-to-generalisation-and-robustness/the-dimpled-manifold/README.md)
   - The loss on the sheet does not depend on the slope across it, and a step of length error over slope gives any label; the proofs checked by Lean (`loss_on_the_manifold_does_not_see_the_dimple_slope`, `any_label_is_one_step_off_the_manifold`) were written for this book. **proved**.
 - [The dimpled manifold: what training does to the slope off the data](../../connection-to-generalisation-and-robustness/dimpled-manifold/README.md)
+  - Weight decay, noise across, the worst step across and two layers on a curved sheet, and that noise along the tangent of a sphere makes zero the wrong slope across (`on_a_sphere_noise_along_the_tangent_makes_zero_slope_across_not_the_best`), proofs written for this book. **proved**.
   - What weight decay and noise off the sheet do to the slope across, in a model with a flat sheet; the proofs checked by Lean (`weight_decay_lengthens_the_adversarial_step_by_the_inverse_factor`, `with_noise_off_the_manifold_the_best_dimple_slope_is_zero`) were written for this book. **proved**.
 - [Ensembles and the ideal denoiser](../../connection-to-ensembles-and-diffusion/ensembles-and-the-denoiser/README.md)
   - The ambiguity decomposition of an ensemble's squared error and the optimality of the posterior mean over the training examples; the proofs checked by Lean (`error_of_the_average_equals_average_error_minus_spread`, `ideal_denoiser_is_the_best_guess`) were written for this book. **proved**.
@@ -628,10 +667,11 @@ A known result whose proof is checked by Lean here.
   - A right network keeps at least one output for each label and, with exactly that many, merges inputs exactly when their labels agree; the proofs checked by Lean (`full_compression_merges_exactly_equal_labels`, `a_right_network_has_no_more_labels_than_its_layer_has_codes`) were written for this book. **proved**.
   - The floor on the errors of a layer that mixes labels, and that the entropy of its places is at most the log of their number and does not rise under further layers; the proofs checked by Lean (`errors_are_at_least_the_inputs_that_share_a_place_with_a_commoner_label`, `entropy_does_not_rise_under_a_further_layer`) were written for this book. **proved**.
 - [Compression: folds, code length and travel](../../connection-to-the-shape-of-a-network/code-length/README.md)
-  - Gradient descent on a model linear in its weights reaches the exact fit with the shortest description under a squared-distance cost, and no code beats the entropy; the proofs checked by Lean (`gradient_descent_finds_the_cheapest_fit_to_describe`, `no_code_beats_the_entropy`) were written for this book. **proved**.
+  - Gradient descent on a model linear in its weights gives, when it fits exactly, the fit with the shortest description under a squared-distance cost, and no code beats the entropy; the proofs checked by Lean (`gradient_descent_finds_the_cheapest_fit_to_describe`, `no_code_beats_the_entropy`) were written for this book. **proved**.
   - The Occam bound for prefix-free descriptions, the length of Laplace's rule, and the exact number of inputs that fold to one level; the proofs checked by Lean (`occam_bound_with_training_errors_for_prefix_free_descriptions`, `exactly_half_as_many_plus_one_inputs_fold_to_zero`) were written for this book. **proved**.
 - [Mode connectivity: when two fits are joined by a straight line](../../connection-to-the-shape-of-a-network/mode-connectivity/README.md)
   - The barrier between two fits of a two-layer linear model is an inner product of the differences of the layers, and with one hidden unit every path to the mirror fit loses the target; the proofs checked by Lean (`the_hill_between_two_wide_fits_is_an_inner_product`, `with_one_hidden_unit_every_path_to_the_mirror_image_loses_the_target`) were written for this book. **proved**.
+  - Any two fits of a two-layer linear model with two hidden units or more are joined by a path of fits, and the hill of a network with an activation is a product term plus a bending term, bounded by the differences of the inner weights (`any_two_fits_with_two_or_more_hidden_units_are_joined_by_a_path_of_fits`, `the_hill_of_a_network_is_at_most_the_slope_limit_times_the_inner_differences`). **proved**.
 - [Neural collapse: why the classes end up on a simplex](../../connection-to-the-shape-of-a-network/neural-collapse/README.md)
   - Unit class arrows cannot all overlap by less than `-1/(K-1)`, and with equal-length class means the nearest mean is the one with the larger overlap; the proofs checked by Lean (`simplex_is_as_far_apart_as_arrows_get`, `nearer_mean_is_the_one_with_the_larger_overlap`) were written for this book. **proved**.
   - A simplex of `K` unit arrows exists in `K - 1` dimensions and not in fewer, and only arrows that add to zero reach the limit; the proofs checked by Lean (`a_simplex_exists_in_one_fewer_directions_than_classes`, `arrows_at_the_limit_add_to_zero_and_every_pair_is_at_the_limit`) were written for this book. **proved**.
@@ -653,6 +693,8 @@ A known result whose proof is checked by Lean here.
 - [Flat minima: flatter is farther](../../connection-to-regularisation-losses-and-games/flat-minima/README.md)
   - The cost of shifting each of two layers by a share of itself does not change when the layers are rescaled, and a fit can be made as sharp as you like by rescaling; the proofs checked by Lean (`the_cost_of_shifting_each_layer_by_a_share_of_itself_does_not_change_under_scaling_the_layers`, `a_fit_can_be_made_as_sharp_as_you_like`) were written for this book. **proved**.
   - The same facts for a hidden layer of many units, each with its own scale (`the_cost_of_shifting_each_weight_of_a_layer_by_a_share_ignores_the_scales_of_the_units`). **proved**.
+  - Rescaling keeps `w_i w_j H_ij`, and the least sharpness of a fit of a chain of `L` weights is reached by weights of equal size. Both are elementary. **proved**.
+  - The floor of the strength over all scalings of the layers of a deep ReLU network, for one input and, over a data set, as the largest floor of a mixture of directions (`the_flattest_scaling_reaches_the_floor_of_some_mixture_of_directions`). **proved**.
 - [Symmetries: changes to the weights that leave the line alone](../../connection-to-regularisation-losses-and-games/symmetries-of-the-weights/README.md)
   - The length at which weight decay and a step at right angles balance, and the factor by which decay multiplies the imbalance of two weights; the proofs checked by Lean (`length_where_decay_and_the_sideways_step_balance`, `decay_pulls_two_layers_into_balance`) were written for this book. **proved**.
 - [Two players: the GAN game](../../connection-to-regularisation-losses-and-games/two-players/README.md)
@@ -686,6 +728,7 @@ A known result whose proof is checked by Lean here.
   - Forgetting, pruning and weight decay at the best amplitudes and phases, through the linear model in sines and cosines. The proofs checked by Lean (`moving_the_best_waves_costs_the_move_cost_of_their_change`, `pruning_one_of_the_best_waves_costs_its_amplitude_squared_times_the_cost_of_the_unit_wave`) were written for this book. **proved**.
 - [Smoothing: what blurring a curve buys and what it costs](../../connection-to-heat-and-smoothing/heat/README.md)
   - The slope and movement bounds of a heated curve, and the exact worst error of one heated wave within a tolerance; the proofs checked by Lean (`toasted_sandwich`, `heated_wave_reaches_its_worst_error`) were written for this book. **proved**.
+  - The worst error of a sum of waves over all phases, the two claims of nearness and warp for a squeezed sum of waves with any frequencies, and the slope and cost bounds on inputs of many dimensions, checked by Lean (`the_worst_error_of_a_sum_of_waves_over_all_phases_is_the_largest_worst_sum`, `heated_curve_has_slope_at_most_slope_limit_times_erf`). **proved**.
 - [A denoiser that runs heat backwards](../../connection-to-heat-and-smoothing/a-denoiser-that-runs-heat-backwards/README.md)
   - The slope of the ideal denoiser in any number of dimensions is the weighted covariance over the noise squared, it is one hidden softmax layer, and the density of the noisy points is the heated density of the training points (`ideal_denoiser_in_any_number_of_dimensions_has_the_slope_of_the_weighted_covariance_over_noise_squared`, `heating_the_density_of_the_noisy_points_gives_the_density_at_more_noise`). The facts are known; the proofs were written for this book. **proved**.
   - The slope of the ideal denoiser is the spread over the noise squared, and gradient descent on a linear denoiser converges exactly when the learning rate times the sharpness is under 2; the proofs checked by Lean (`ideal_denoiser_has_the_slope_of_the_spread_over_noise_squared`, `the_gain_converges_exactly_when_the_step_times_the_sharpness_is_under_two`) were written for this book. **proved**.
@@ -719,7 +762,6 @@ These pages restate known results or organise the book.
 - [Preface](../../front-and-back-matter/preface/README.md)
 - [Preliminaries: the words, with pictures](../../front-and-back-matter/preliminaries/README.md)
 - [Two distances](../../the-squiggly-line-theorem/two-distances/README.md)
-- [The egg carton with no dominant term: closer, in distribution](../../connection-to-egg-cartons/hyper-egg-carton-reach/README.md)
 - [The bridge between the Fourier model and the ReLU wind tunnel](../../connection-to-the-wind-tunnel/fourier-and-relu-bridge/README.md)
 - [Double descent](../../connection-to-double-descent/double-descent/README.md)
 - [The trained path as a path of least action](../../fundamentals-the-shortest-trip/least-action/README.md)

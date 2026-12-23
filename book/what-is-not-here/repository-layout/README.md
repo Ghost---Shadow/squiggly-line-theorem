@@ -3,6 +3,10 @@
 **In the repository:** [`lakefile.lean`](../../lakefile.lean), [`SquigglyLine.lean`](../../SquigglyLine.lean).
 **You need:** nothing.
 
+> **Why it matters.** To check a claim you need to find its file and build it.
+>
+> **Where it fits.** A reference page: where things are and how to build the proofs.
+
 Where things are in this repository, and how to build the Lean proofs. The page is early access: a list, not a chapter.
 
 ## Where things are

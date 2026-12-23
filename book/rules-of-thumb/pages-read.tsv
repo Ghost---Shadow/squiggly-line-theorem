@@ -1,160 +1,160 @@
 # page (from book/)	fingerprint when its rules were collected	why no rule comes from it (if none does)
-README.md	dcb1bdb65230	the contents page of the book
-front-and-back-matter/preface/README.md	a6325fbc2c62	the preface: what the book is and how it was made
-front-and-back-matter/preliminaries/README.md	38e12410ca35	definitions and notation only; the rules that use them cite the chapters
-the-squiggly-line-theorem/the-sine/README.md	592df824bf8a	
-the-squiggly-line-theorem/a-model-that-learns/README.md	20b22f197a56	it restates the claims of the theorem for sines (and the width theorem of the blind loss) for a sum of sines that trains; the rule about scaling output weights by 1/width is already in the checklist
-the-squiggly-line-theorem/two-distances/README.md	210adc736664	
-the-squiggly-line-theorem/slope/README.md	b5ba8f7d654a	
+README.md	d9bceb2da9e7	the contents page of the book
+front-and-back-matter/preface/README.md	db9e5e5e08f5	the preface: what the book is and how it was made
+front-and-back-matter/preliminaries/README.md	3a10b4f2cd34	definitions and notation only; the rules that use them cite the chapters
+the-squiggly-line-theorem/the-sine/README.md	9517a9085238	
+the-squiggly-line-theorem/a-model-that-learns/README.md	88fdf822eb66	it restates the claims of the theorem for sines (and the width theorem of the blind loss) for a sum of sines that trains; the rule about scaling output weights by 1/width is already in the checklist
+the-squiggly-line-theorem/two-distances/README.md	c963dda25162	
+the-squiggly-line-theorem/slope/README.md	c264412f35a8	
 the-squiggly-line-theorem/nearness/README.md	889d3e0ce34a	
-the-squiggly-line-theorem/the-blind-loss/README.md	9d6ff0640515	
-the-squiggly-line-theorem/any-function/README.md	086fdb1f06ed	
-connection-to-egg-cartons/the-egg-carton/README.md	8f079fcc1675	
-connection-to-egg-cartons/hyper-egg-carton-reach/README.md	cf4b60a59d35	
-connection-to-egg-cartons/the-egg-carton-transformer/README.md	b83bc2dd6fe8	
-connection-to-egg-cartons/double-descent-egg-carton/README.md	28d005e397fe	
-connection-to-the-wind-tunnel/folds/README.md	a887e5beebfb	
-connection-to-the-wind-tunnel/wind-tunnel-and-polarizers/README.md	0e490be38622	
-connection-to-the-wind-tunnel/fourier-and-relu-bridge/README.md	6711ea2666d6	
-connection-to-the-wind-tunnel/relu-tent-families/README.md	f29f4794f688	
-connection-to-the-wind-tunnel/relu-rank/README.md	2602d42d15da	
-connection-to-double-descent/double-descent/README.md	92e8cf8305c5	
-connection-to-double-descent/double-descent-as-the-travel-peak/README.md	4cf1e0a7bc6f	
-connection-to-double-descent/noise-on-double-descent/README.md	03e6ccddbe5d	
-connection-to-double-descent/double-descent-sides/README.md	c1be5b35d647	
-connection-to-double-descent/denoising-with-double-descent/README.md	397f3e569ae2	
-connection-to-double-descent/contradicting-labels/README.md	896b2995141a	
-connection-to-double-descent/amplification/README.md	e41c4b7023f8	
-fundamentals-the-perceptron-xor-and-no-free-lunch/the-perceptron/README.md	793675c5ca30	
-fundamentals-the-perceptron-xor-and-no-free-lunch/perceptron/README.md	4e863b3e523f	
-fundamentals-classification/classification/README.md	497d32fc0ed4	
-fundamentals-classification/cross-entropy/README.md	a81776edaead	
-fundamentals-depth-against-width/depth-against-width/README.md	38a38ff4dc51	
-fundamentals-signals-through-depth/signals-through-depth/README.md	e2d1829814f3	
-fundamentals-the-shortest-trip/the-shortest-trip/README.md	6be07a2b7e0a	
-fundamentals-the-shortest-trip/least-action/README.md	4122db476453	
-fundamentals-strong-directions-first/strong-directions-first/README.md	5fa32e0d2cc8	
-fundamentals-strong-directions-first/spectral-bias/README.md	5ab76070b5cc	
-fundamentals-bias-and-variance/bias-and-variance/README.md	7e00e7418b20	
-fundamentals-bias-and-variance/bias-variance/README.md	4e4a374a0850	
-fundamentals-weight-decay-and-early-stopping/weight-decay-and-early-stopping/README.md	a41a294e1ece	
-fundamentals-weight-decay-and-early-stopping/when-to-stop/README.md	3a07189a1d02	
-fundamentals-dropout-noise-and-other-regularisers/dropout-and-noise/README.md	81810605715c	
-fundamentals-dropout-noise-and-other-regularisers/dropout/README.md	6447fb2b4789	
-fundamentals-batches-small-steps-and-budgets/batches-steps-and-budgets/README.md	b4b53ed491fe	
-fundamentals-batches-small-steps-and-budgets/batch-size/README.md	136fcfcab6b8	
-fundamentals-batches-small-steps-and-budgets/small-steps/README.md	bdebc57e9271	
-fundamentals-batches-small-steps-and-budgets/compute-budget/README.md	38ab5403f2b3	
-fundamentals-adam-adamw-and-clipping/adam-and-clipping/README.md	e0d581f27d52	
-fundamentals-adam-adamw-and-clipping/step-rules/README.md	fde91fde78cf	
-fundamentals-skips-and-normalisation/skips-and-normalisation/README.md	4542125c27b1	
-fundamentals-skips-and-normalisation/skip-and-norm/README.md	3e87518ee0fb	
-fundamentals-convolution/convolution/README.md	71142c36b962	
-fundamentals-convolution/convolution-stride-and-upsampling/README.md	28861f8880c2	
-fundamentals-attention/attention/README.md	eb14da91090d	
-fundamentals-attention/attention-one-step-of-training/README.md	cd881d300c64	
-connection-to-transformers/positions-that-carry-over/README.md	37695db217d5	
-connection-to-transformers/long-context-positions/README.md	ce032df13026	
-connection-to-transformers/attending-to-less/README.md	94618057498f	
-connection-to-transformers/long-context-bounds/README.md	07ec05649121	
-connection-to-transformers/keeping-what-was-computed/README.md	c2b7b8233f63	
-connection-to-transformers/long-context/README.md	10918dc32a81	
-connection-to-transformers/putting-less-in/README.md	e90201ff67ce	
-connection-to-transformers/long-context-state/README.md	b6719b5f48e6	
-connection-to-transformers/a-state-instead-of-a-context/README.md	7b367da819d6	
-connection-to-transformers/the-prompt/README.md	0b69b4da0557	
-connection-to-transformers/long-context-sources/README.md	ee6847a2c247	
-connection-to-transformers/position-score-transformer/README.md	dc2c36fa96bc	
-connection-to-transformers/thinned-keys/README.md	8a130cb3caab	
-connection-to-transformers/looped-transformers/README.md	ebaadfcbbbaf	
-connection-to-transformers/test-time-compute/README.md	9100e1a17042	
-connection-to-how-training-works/the-largest-step/README.md	311990539bcc	
-connection-to-how-training-works/edge-of-stability/README.md	4b23e89b9c2b	
-connection-to-generalisation-and-robustness/benign-overfitting/README.md	44bbc872b4ee	
-connection-to-generalisation-and-robustness/fitting-the-noise-without-paying/README.md	b6856cbb6b50	
-connection-to-generalisation-and-robustness/pruning-and-forgetting/README.md	a0ec9b60679d	
-connection-to-generalisation-and-robustness/stubborn-and-steadfast/README.md	5cbdd6c6ee0b	
-connection-to-generalisation-and-robustness/lottery-ticket/README.md	88b276d55e4b	
-connection-to-generalisation-and-robustness/the-dimpled-manifold/README.md	8554fd1958d6	
-connection-to-generalisation-and-robustness/dimpled-manifold/README.md	f69d5e1fc37d	
-connection-to-ensembles-and-diffusion/ensembles-and-the-denoiser/README.md	3dc905f919d3	
-connection-to-ensembles-and-diffusion/averaging/README.md	b11e505508ce	
-connection-to-ensembles-and-diffusion/mixing/README.md	6d7cc4a181f3	
-connection-to-ensembles-and-diffusion/mixing-graphs-diffusion-augmentation/README.md	945dbde8359f	
-connection-to-famous-problems/the-waves-of-the-primes/README.md	62eaf05c4521	number theory; no statement about training
-connection-to-famous-problems/riemann-hypothesis/README.md	d45c1f09f3ed	number theory; no statement about training
-connection-to-famous-problems/waves-fitted-to-the-primes/README.md	f5b63216d3a9	a placeholder: it names a model and its open questions, and states no result
-connection-to-famous-problems/parity-is-a-zigzag/README.md	406cea356083	
-connection-to-the-shape-of-a-network/the-lift/README.md	5559e86f3107	
-connection-to-the-shape-of-a-network/kernel-trick/README.md	ea62e37939d0	
-connection-to-the-shape-of-a-network/fourier-lift/README.md	66a61a36c1d3	
-connection-to-the-shape-of-a-network/radial-basis/README.md	f590f093797a	
-connection-to-the-shape-of-a-network/position-embeddings/README.md	3b02d7af088b	
-connection-to-the-shape-of-a-network/the-slope-of-a-network/README.md	80c00533d943	
-connection-to-the-shape-of-a-network/network-slope/README.md	6096fc6167b3	
-connection-to-the-shape-of-a-network/the-distance-field/README.md	4d65db22b9fe	
-connection-to-the-shape-of-a-network/signed-distance/README.md	e8ff22d5316f	
-connection-to-the-shape-of-a-network/capacity-and-compression/README.md	384b02b92172	
-connection-to-the-shape-of-a-network/capacity/README.md	aa2b482b8ce6	
-connection-to-the-shape-of-a-network/information-bottleneck/README.md	05f70eea6750	
-connection-to-the-shape-of-a-network/code-length/README.md	7cdacc61bc5a	
-connection-to-the-shape-of-a-network/the-landscape/README.md	c0946be2e40b	
-connection-to-the-shape-of-a-network/mode-connectivity/README.md	7bc82be447e4	
-connection-to-the-shape-of-a-network/neural-collapse/README.md	243eb2bda199	
-connection-to-the-shape-of-a-network/real-architectures/README.md	0b28bceed855	
-connection-to-the-shape-of-a-network/a-network-with-a-slope-budget/README.md	8545237adcf0	
-connection-to-the-shape-of-a-network/scaling-laws/README.md	8c46761ecc50	
-connection-to-the-shape-of-a-network/squiggles-per-parameter/README.md	fffef3fe31e8	
-connection-to-regularisation-losses-and-games/symmetry/README.md	88883fa6ba46	
-connection-to-regularisation-losses-and-games/flat-minima/README.md	501b5b64c2c3	
-connection-to-regularisation-losses-and-games/symmetries-of-the-weights/README.md	bf429f2f830b	
-connection-to-regularisation-losses-and-games/two-players/README.md	35a89416c0e3	
-connection-to-regularisation-losses-and-games/gan-game/README.md	bb36bad95bde	
-connection-to-similarity-and-counting/hard-choices-and-temperature/README.md	020f4bfb2fb6	
-connection-to-similarity-and-counting/neighbours/README.md	44c332d363af	
-connection-to-similarity-and-counting/nearness-in-use/README.md	a80815ca7946	
-connection-to-similarity-and-counting/counting/README.md	82e978272256	
-connection-to-similarity-and-counting/counting-six-fingers/README.md	7128970eab18	
-connection-to-similarity-and-counting/same-kernel/README.md	2dedcf6aaa5d	
-connection-to-similarity-and-counting/same-kernel-early-access/README.md	b2ec07baf4d6	
-connection-to-surfaces-and-waves/the-wave-series/README.md	c2da114e1de7	
-connection-to-surfaces-and-waves/fourier-fractal/README.md	175aa9eadba9	
-connection-to-surfaces-and-waves/a-stack-of-sine-layers/README.md	258c0ec63bff	a placeholder: it names a model and its open questions, and states no result
-connection-to-surfaces-and-waves/a-trained-wave-series/README.md	035e1b990736	a placeholder: it names a model and its open questions, and states no result
-connection-to-heat-and-smoothing/heat/README.md	f7c7b920428a	
-connection-to-heat-and-smoothing/heat-equation/README.md	7fb3fa8fd7ce	
-connection-to-heat-and-smoothing/a-denoiser-that-runs-heat-backwards/README.md	c701466462b0	
-connection-to-heat-and-smoothing/a-wave-in-two-valleys/README.md	93a7fb848011	
-connection-to-gated-layers/gated-layers/README.md	d8d1c8acb895	
-connection-to-exotic-hardware-light-and-rubber/polarizers/README.md	7fe0bcef30b3	
-connection-to-exotic-hardware-light-and-rubber/polarizer-classifier/README.md	c4fecc60f7fa	an optical device, not a training run; its predictions and failures are reported on the page
-connection-to-exotic-hardware-light-and-rubber/rubber-discs/README.md	6b0c8b5f646e	notes on a video about photoelastic discs; every statement is recollected
-connection-to-exotic-hardware-light-and-rubber/rubber-disc-plate/README.md	d3f0e73972e1	the optics of one rubber disc
-connection-to-exotic-hardware-light-and-rubber/packed-discs/README.md	d335f0990ea2	optical hardware: which settings a plate of packed discs has
-a-map/one-factor/README.md	8a647b2eb351	
-a-map/combining-slope/README.md	e9fe8218ebb5	
-a-map/averages/README.md	39feedbdaf3f	
-a-map/new-inputs/README.md	441e42a7bb41	
-a-map/insights/README.md	41e3ce10e81f	
+the-squiggly-line-theorem/the-blind-loss/README.md	dba8f4bfa7a1	
+the-squiggly-line-theorem/any-function/README.md	681253f81838	
+connection-to-egg-cartons/the-egg-carton/README.md	bd2ca54bfb27	
+connection-to-egg-cartons/hyper-egg-carton-reach/README.md	282370ded1e5	
+connection-to-egg-cartons/the-egg-carton-transformer/README.md	7ec84c64708d	
+connection-to-egg-cartons/double-descent-egg-carton/README.md	a116972d472a	
+connection-to-the-wind-tunnel/folds/README.md	d3b04f0ed69c	
+connection-to-the-wind-tunnel/wind-tunnel-and-polarizers/README.md	6471f57089cb	
+connection-to-the-wind-tunnel/fourier-and-relu-bridge/README.md	aa38e01594cc	
+connection-to-the-wind-tunnel/relu-tent-families/README.md	6b7fe16cbb45	
+connection-to-the-wind-tunnel/relu-rank/README.md	699d6b6b0390	
+connection-to-double-descent/double-descent/README.md	6a6603555033	
+connection-to-double-descent/double-descent-as-the-travel-peak/README.md	aab2baf4722b	
+connection-to-double-descent/noise-on-double-descent/README.md	8120504e5db5	
+connection-to-double-descent/double-descent-sides/README.md	b1814aa92ea9	
+connection-to-double-descent/denoising-with-double-descent/README.md	eff47fb2e383	
+connection-to-double-descent/contradicting-labels/README.md	7f823f2f5aef	
+connection-to-double-descent/amplification/README.md	cd15ba67f148	
+fundamentals-the-perceptron-xor-and-no-free-lunch/the-perceptron/README.md	cc0d43889f27	
+fundamentals-the-perceptron-xor-and-no-free-lunch/perceptron/README.md	94142d2e6dbe	
+fundamentals-classification/classification/README.md	a82f6ed09caf	
+fundamentals-classification/cross-entropy/README.md	fd653ab8bb48	
+fundamentals-depth-against-width/depth-against-width/README.md	e61cd7edf293	
+fundamentals-signals-through-depth/signals-through-depth/README.md	77cdb72070ce	
+fundamentals-the-shortest-trip/the-shortest-trip/README.md	6f40c7d42de3	
+fundamentals-the-shortest-trip/least-action/README.md	536cdc140b6e	
+fundamentals-strong-directions-first/strong-directions-first/README.md	b6ea9bfdd4ff	
+fundamentals-strong-directions-first/spectral-bias/README.md	1be14029a316	
+fundamentals-bias-and-variance/bias-and-variance/README.md	7ccf68595f99	
+fundamentals-bias-and-variance/bias-variance/README.md	8d134d43944f	
+fundamentals-weight-decay-and-early-stopping/weight-decay-and-early-stopping/README.md	c16eb2d41584	
+fundamentals-weight-decay-and-early-stopping/when-to-stop/README.md	18e672af8ab6	
+fundamentals-dropout-noise-and-other-regularisers/dropout-and-noise/README.md	8874fda992db	
+fundamentals-dropout-noise-and-other-regularisers/dropout/README.md	93ca37b5769e	
+fundamentals-batches-small-steps-and-budgets/batches-steps-and-budgets/README.md	e9010ade41da	
+fundamentals-batches-small-steps-and-budgets/batch-size/README.md	6886f0125bd9	
+fundamentals-batches-small-steps-and-budgets/small-steps/README.md	b4dc3a2ac986	
+fundamentals-batches-small-steps-and-budgets/compute-budget/README.md	3ef96b3f4aa3	
+fundamentals-adam-adamw-and-clipping/adam-and-clipping/README.md	02cc5034cec6	
+fundamentals-adam-adamw-and-clipping/step-rules/README.md	60b0fdc7628c	
+fundamentals-skips-and-normalisation/skips-and-normalisation/README.md	10176f278aab	
+fundamentals-skips-and-normalisation/skip-and-norm/README.md	aafccdf2c507	
+fundamentals-convolution/convolution/README.md	38e4f266de68	
+fundamentals-convolution/convolution-stride-and-upsampling/README.md	217362b72d79	
+fundamentals-attention/attention/README.md	6f8d9898f082	
+fundamentals-attention/attention-one-step-of-training/README.md	a670a088ec9c	
+connection-to-transformers/positions-that-carry-over/README.md	a126b03a9c33	
+connection-to-transformers/long-context-positions/README.md	476e60c2347a	
+connection-to-transformers/attending-to-less/README.md	85d627ad9bec	
+connection-to-transformers/long-context-bounds/README.md	8f62ed3a8935	
+connection-to-transformers/keeping-what-was-computed/README.md	83dba3a99a64	
+connection-to-transformers/long-context/README.md	74aa1eaa827a	
+connection-to-transformers/putting-less-in/README.md	8fc1c226bb74	
+connection-to-transformers/long-context-state/README.md	dd597bfab0f3	
+connection-to-transformers/a-state-instead-of-a-context/README.md	057a583cec98	
+connection-to-transformers/the-prompt/README.md	36a2b3496795	
+connection-to-transformers/long-context-sources/README.md	48c02f2f6bbd	
+connection-to-transformers/position-score-transformer/README.md	a47a5fa620bf	
+connection-to-transformers/thinned-keys/README.md	674fea615aaf	
+connection-to-transformers/looped-transformers/README.md	1c02bbf39dd4	
+connection-to-transformers/test-time-compute/README.md	f4c289895b42	
+connection-to-how-training-works/the-largest-step/README.md	882b8cd4d581	
+connection-to-how-training-works/edge-of-stability/README.md	737490a83e57	
+connection-to-generalisation-and-robustness/benign-overfitting/README.md	f794586f46a6	
+connection-to-generalisation-and-robustness/fitting-the-noise-without-paying/README.md	feb1f1f7d22c	
+connection-to-generalisation-and-robustness/pruning-and-forgetting/README.md	1cc390a6815e	
+connection-to-generalisation-and-robustness/stubborn-and-steadfast/README.md	54bc10f10c32	
+connection-to-generalisation-and-robustness/lottery-ticket/README.md	b9a639f9348b	
+connection-to-generalisation-and-robustness/the-dimpled-manifold/README.md	4a54b4ae59e7	
+connection-to-generalisation-and-robustness/dimpled-manifold/README.md	31b24e96768b	
+connection-to-ensembles-and-diffusion/ensembles-and-the-denoiser/README.md	0ef1ac391d2a	
+connection-to-ensembles-and-diffusion/averaging/README.md	54f871cfdb46	
+connection-to-ensembles-and-diffusion/mixing/README.md	35e3539baa3f	
+connection-to-ensembles-and-diffusion/mixing-graphs-diffusion-augmentation/README.md	86c7862cdcf0	
+connection-to-famous-problems/the-waves-of-the-primes/README.md	3de0a4bb021e	number theory; no statement about training
+connection-to-famous-problems/riemann-hypothesis/README.md	e88864246c2d	number theory; no statement about training
+connection-to-famous-problems/waves-fitted-to-the-primes/README.md	4c6e59414dd6	a placeholder: it names a model and its open questions, and states no result
+connection-to-famous-problems/parity-is-a-zigzag/README.md	c1c04a79b405	
+connection-to-the-shape-of-a-network/the-lift/README.md	acb88eeb01c4	
+connection-to-the-shape-of-a-network/kernel-trick/README.md	763aeee0cb3a	
+connection-to-the-shape-of-a-network/fourier-lift/README.md	97e6745d6303	
+connection-to-the-shape-of-a-network/radial-basis/README.md	bd77940a7c4d	
+connection-to-the-shape-of-a-network/position-embeddings/README.md	e2eb2d961a99	
+connection-to-the-shape-of-a-network/the-slope-of-a-network/README.md	4c372d2573ae	
+connection-to-the-shape-of-a-network/network-slope/README.md	65a8f8c12a4c	
+connection-to-the-shape-of-a-network/the-distance-field/README.md	3753a1cd9c4a	
+connection-to-the-shape-of-a-network/signed-distance/README.md	fa062f59fa02	
+connection-to-the-shape-of-a-network/capacity-and-compression/README.md	915b4ac1a9fa	
+connection-to-the-shape-of-a-network/capacity/README.md	491d8796131c	
+connection-to-the-shape-of-a-network/information-bottleneck/README.md	b7131af60b89	
+connection-to-the-shape-of-a-network/code-length/README.md	78bd6d28e529	
+connection-to-the-shape-of-a-network/the-landscape/README.md	97c9d102a9aa	
+connection-to-the-shape-of-a-network/mode-connectivity/README.md	7f2432664c6c	
+connection-to-the-shape-of-a-network/neural-collapse/README.md	b677fe1dd369	
+connection-to-the-shape-of-a-network/real-architectures/README.md	9570af1701a4	
+connection-to-the-shape-of-a-network/a-network-with-a-slope-budget/README.md	f7d6412b5942	
+connection-to-the-shape-of-a-network/scaling-laws/README.md	9fb3eb6f5c47	
+connection-to-the-shape-of-a-network/squiggles-per-parameter/README.md	49bbfa9551e2	
+connection-to-regularisation-losses-and-games/symmetry/README.md	2427bad283bf	
+connection-to-regularisation-losses-and-games/flat-minima/README.md	bbaf037c364f	
+connection-to-regularisation-losses-and-games/symmetries-of-the-weights/README.md	4f93f721465d	
+connection-to-regularisation-losses-and-games/two-players/README.md	c1c694d204f2	
+connection-to-regularisation-losses-and-games/gan-game/README.md	4c62f4e5e0c6	
+connection-to-similarity-and-counting/hard-choices-and-temperature/README.md	b291d5017bab	
+connection-to-similarity-and-counting/neighbours/README.md	db4f1aa6bd2f	
+connection-to-similarity-and-counting/nearness-in-use/README.md	bfe6b3cfe4d1	
+connection-to-similarity-and-counting/counting/README.md	a46a4dbd1f93	
+connection-to-similarity-and-counting/counting-six-fingers/README.md	7b38b87e0463	
+connection-to-similarity-and-counting/same-kernel/README.md	0fa622cd348f	
+connection-to-similarity-and-counting/same-kernel-early-access/README.md	7b697a84e95f	
+connection-to-surfaces-and-waves/the-wave-series/README.md	3432efab48d0	
+connection-to-surfaces-and-waves/fourier-fractal/README.md	da38741eb278	
+connection-to-surfaces-and-waves/a-stack-of-sine-layers/README.md	765a009974d0	a placeholder: it names a model and its open questions, and states no result
+connection-to-surfaces-and-waves/a-trained-wave-series/README.md	7afb23f70afb	a placeholder: it names a model and its open questions, and states no result
+connection-to-heat-and-smoothing/heat/README.md	015979306914	
+connection-to-heat-and-smoothing/heat-equation/README.md	f1d819cba851	
+connection-to-heat-and-smoothing/a-denoiser-that-runs-heat-backwards/README.md	ff00cabbd874	
+connection-to-heat-and-smoothing/a-wave-in-two-valleys/README.md	a0ee674b7e1e	
+connection-to-gated-layers/gated-layers/README.md	629f50aa8053	
+connection-to-exotic-hardware-light-and-rubber/polarizers/README.md	097fb6079f7d	
+connection-to-exotic-hardware-light-and-rubber/polarizer-classifier/README.md	92c3c5ff03d0	an optical device, not a training run; its predictions and failures are reported on the page
+connection-to-exotic-hardware-light-and-rubber/rubber-discs/README.md	1cb1fe7f79cd	notes on a video about photoelastic discs; every statement is recollected
+connection-to-exotic-hardware-light-and-rubber/rubber-disc-plate/README.md	7133a5430261	the optics of one rubber disc
+connection-to-exotic-hardware-light-and-rubber/packed-discs/README.md	994398c40101	optical hardware: which settings a plate of packed discs has
+a-map/one-factor/README.md	aa6ecc32c46d	
+a-map/combining-slope/README.md	f6e8ba438abf	
+a-map/averages/README.md	047103a216ce	
+a-map/new-inputs/README.md	b11cfa01b75a	
+a-map/insights/README.md	a68261b81e2e	
 why-networks-obey-it/travel/README.md	45ad255cccc3	
-why-networks-obey-it/the-kernel/README.md	b2f0ef80da7a	
-why-networks-obey-it/a-tent-stack-on-a-clock/README.md	21910ff6cb35	
-why-networks-obey-it/a-deep-network-in-its-kernel-regime/README.md	a6e83352efd5	a placeholder: it names a model and its open questions, and states no result
-details-the-theorem/phase-matching/README.md	df16d53bcd8b	
-details-folds/RESOLUTION/README.md	1d5a2fd97b68	
-details-folds/EXPERIMENT_LOG/README.md	1ecfda4f45ad	
-details-travel/fourier-parameters/README.md	e8174466c7ca	
-details-travel/travel-loss/README.md	2d6333ab65bf	
-details-the-kernel/chain-of-markov-chains/README.md	caac7916d82e	
+why-networks-obey-it/the-kernel/README.md	39b8b7b09b07	
+why-networks-obey-it/a-tent-stack-on-a-clock/README.md	470b56d25cc7	
+why-networks-obey-it/a-deep-network-in-its-kernel-regime/README.md	1be802350f2e	a placeholder: it names a model and its open questions, and states no result
+details-the-theorem/phase-matching/README.md	1c908bf700a5	
+details-folds/RESOLUTION/README.md	586179e388be	
+details-folds/EXPERIMENT_LOG/README.md	a681139a3d2a	
+details-travel/fourier-parameters/README.md	b25b6d72d4da	
+details-travel/travel-loss/README.md	d7faee55c941	
+details-the-kernel/chain-of-markov-chains/README.md	4ffc5906056a	
 reading-the-proofs/reading-a-proof/README.md	1dbf8ddebcb1	how to read a Lean proof; nothing about training
-reading-the-proofs/lean-axioms/README.md	e9bbeb763330	a count of the axioms the proofs use
-what-is-not-here/what-is-not-here/README.md	3ccd11f93a93	a list of what the book does not cover
-what-is-not-here/supporting-proofs/README.md	c302101a78a7	a list of the proofs by topic and by paper
-what-is-not-here/wishlist/README.md	01ba37cb4952	a list of what is not proved yet
-what-is-not-here/repository-layout/README.md	805944bcdf9d	where things are in the repository and how to build the proofs; no rule of thumb for a training run comes from it
-what-is-not-here/literature-survey/README.md	6fec8f1275cc	
-what-is-not-here/an-audit-of-the-connections/README.md	c2ff07d2b46b	
-front-and-back-matter/glossary/README.md	3b368eb525df	the glossary
+reading-the-proofs/lean-axioms/README.md	b79b0c9f1e04	a count of the axioms the proofs use
+what-is-not-here/what-is-not-here/README.md	49f080098bc4	a list of what the book does not cover
+what-is-not-here/supporting-proofs/README.md	cca87e7120ef	a list of the proofs by topic and by paper
+what-is-not-here/wishlist/README.md	5c2ebc3aac82	a list of what is not proved yet
+what-is-not-here/repository-layout/README.md	fdf0fecded7e	where things are in the repository and how to build the proofs; no rule of thumb for a training run comes from it
+what-is-not-here/literature-survey/README.md	3ca8a61bf35f	
+what-is-not-here/an-audit-of-the-connections/README.md	7eb1d487654e	
+front-and-back-matter/glossary/README.md	d40b5c6ffcb4	the glossary
 notes/theorem-index.md	-	written by a script from the Lean sources
 front-and-back-matter/original-contributions/README.md	-	the list of contributions, made from the last section of every page
 front-and-back-matter/references/README.md	-	the list of references

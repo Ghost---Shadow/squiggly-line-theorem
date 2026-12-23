@@ -59,7 +59,6 @@ hand. `python3 book/tools/list_notes.py index --check` fails when it is out of d
 
 PART_HEADING = re.compile(r"^### Part [IVXLC]+\.\s*(.*)$")
 ROW_LINK = re.compile(r"^\|\s*\[[^\]]*\]\(([^)#\s]+/README\.md)\)")
-NOT_IN_THE_PDF = ("rules-of-thumb/",)
 
 
 def title_of(path):
@@ -170,8 +169,6 @@ def pdf_files(markers):
     files = []
     count = 0
     for path, _, early in reading_order() + back_matter(with_theorem_index=False):
-        if path.startswith(NOT_IN_THE_PDF):
-            continue
         if early and markers is not None:
             count += 1
             marker = markers / f"note-{count:03d}.md"

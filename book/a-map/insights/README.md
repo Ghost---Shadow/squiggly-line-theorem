@@ -2,8 +2,15 @@
 
 **Proofs:** [`Compression.lean`](../../the-squiggly-line-theorem/any-function/Compression.lean), [`Lift.lean`](../../connection-to-the-shape-of-a-network/the-lift/Lift.lean), [`RadialBasis.lean`](../../connection-to-the-shape-of-a-network/the-lift/RadialBasis.lean), [`RandomFourier.lean`](../../connection-to-the-shape-of-a-network/the-lift/RandomFourier.lean), [`Activations.lean`](../../fundamentals-signals-through-depth/signals-through-depth/Activations.lean), [`Attention.lean`](../../fundamentals-attention/attention/Attention.lean), [`AttentionRate.lean`](../../fundamentals-attention/attention/AttentionRate.lean), [`Convolution.lean`](../../fundamentals-convolution/convolution/Convolution.lean), [`Gain.lean`](../../fundamentals-signals-through-depth/signals-through-depth/Gain.lean), [`Mixtures.lean`](../../connection-to-the-shape-of-a-network/capacity-and-compression/Mixtures.lean), [`NetworkSlope.lean`](../../fundamentals-the-perceptron-xor-and-no-free-lunch/the-perceptron/NetworkSlope.lean), [`Residual.lean`](../../fundamentals-skips-and-normalisation/skips-and-normalisation/Residual.lean), [`Averaging.lean`](../../connection-to-transformers/test-time-compute/Averaging.lean), [`Mixing.lean`](../../connection-to-ensembles-and-diffusion/mixing/Mixing.lean), [`AdamW.lean`](../../fundamentals-adam-adamw-and-clipping/adam-and-clipping/AdamW.lean), [`CrossEntropy.lean`](../../fundamentals-the-perceptron-xor-and-no-free-lunch/perceptron/CrossEntropy.lean), [`GanGame.lean`](../../connection-to-regularisation-losses-and-games/two-players/GanGame.lean), [`Optimisers.lean`](../../fundamentals-strong-directions-first/spectral-bias/Optimisers.lean), [`Regularisers.lean`](../../fundamentals-dropout-noise-and-other-regularisers/dropout-and-noise/Regularisers.lean), [`SpectralBias.lean`](../../connection-to-double-descent/double-descent-as-the-travel-peak/SpectralBias.lean), [`WeightDecay.lean`](../../connection-to-double-descent/double-descent-as-the-travel-peak/WeightDecay.lean).
 
-Notes from 14 Nov 2026, written after going through all 81 Lean files and
-counting how they use each other. These are readings of the proofs. None is
+> **Why it matters.** After many separate proofs it helps to see which ideas do the work again and
+> again.
+>
+> **Where it fits.** An aside that looks back over the proofs. It is not a new step of the argument.
+
+Notes from 14 Nov 2026, written after going through all 81 Lean files of
+that date and counting how they use each other. The library has grown since
+(229 Lean files on 23 Dec 2026), and every count on this page is the one of
+14 Nov, not taken again. These are readings of the proofs. None is
 a new theorem. Each says which files it is read from.
 
 ## 1. One factor, applied again and again

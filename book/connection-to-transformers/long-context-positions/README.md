@@ -1,5 +1,12 @@
 # Long context: stretched positions, slow clocks, and attention as random waves
 
+> **Why it matters.** Stretching positions, slowing clocks and random waves are three habits for long
+> context. This page writes down what each does in plain words.
+>
+> **Where it fits.** The notes behind [Positions that carry
+> over](../positions-that-carry-over/README.md), a tool page. [Attending to less: long context, part
+> 2](../attending-to-less/README.md) is next.
+
 Written on 2 Dec 2026, in the order of work of `CLAUDE.md`: this page is step 1 (plain English),
 [`book/connection-to-transformers/positions-that-carry-over/LongContextPositions.lean`](../positions-that-carry-over/LongContextPositions.lean)
 is step 2. The items are A3 (two statements) and B5 of

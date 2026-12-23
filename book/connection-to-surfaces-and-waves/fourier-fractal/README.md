@@ -1,5 +1,10 @@
 # Is a Fourier series a fractal?
 
+> **Why it matters.** A curve with endless detail is easy to mistake for a fractal. The amplitudes
+> decide whether it is one.
+>
+> **Where it fits.** A short aside to [Sums of waves and fractal curves](../the-wave-series/README.md).
+
 ## Short answer
 
 Not automatically. A series of the form

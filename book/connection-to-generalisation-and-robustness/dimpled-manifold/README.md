@@ -1,8 +1,16 @@
 # The dimpled manifold: what training does to the slope off the data
 
-**Proofs:** [`DimpleTraining.lean`](DimpleTraining.lean), [`Dimple.lean`](../the-dimpled-manifold/Dimple.lean).
+**Proofs:** [`DimpleTraining.lean`](DimpleTraining.lean), [`DimpleLayer.lean`](DimpleLayer.lean), [`Dimple.lean`](../the-dimpled-manifold/Dimple.lean).
 **Experiments:** [`dimple_training.ipynb`](dimple_training.ipynb), with the predictions written before the run in [`PREDICTIONS-dimple-training.md`](PREDICTIONS-dimple-training.md) and, for the controls and the curved sheet, in [`PREDICTIONS-dimpled-manifold-followup.md`](PREDICTIONS-dimpled-manifold-followup.md).
 **In the repository:** the chapter [The dimpled manifold](../the-dimpled-manifold/README.md) has the model and the first three theorems; this page is about training.
+
+> **Why it matters.** Whether training itself makes the dimples is a separate question from whether they
+> exist.
+>
+> **Where it fits.** The full page behind [The dimpled manifold](../the-dimpled-manifold/README.md).
+> [Ensembles and the ideal
+> denoiser](../../connection-to-ensembles-and-diffusion/ensembles-and-the-denoiser/README.md) opens the
+> next part.
 
 > Real data lies on a thin sheet inside the space of all inputs. The dimpled manifold
 > hypothesis says a trained classifier puts its boundary right next to that sheet, so an
@@ -19,9 +27,9 @@
 > step adds the slope times the budget to the miss. With two layers the slope across is the outer
 > weight times an inner weight that does not train, so it grows exactly as much as the
 > outer weight grows. The blindness of the loss and the statement for one step are also
-> **proved** on a sphere; the statements about weight decay, noise, the worst step and two
-> layers are proved for a flat sheet only; on a circle they are **measured** in Section 8,
-> where two of them change. In one small network (**measured**, one
+> **proved** on a sphere, and so are weight decay, noise and the worst step across the sheet
+> and two layers. Noise along the tangent makes zero the wrong slope across (**proved**);
+> on a circle noise or a step in every direction is **measured** in Section 8. In one small network (**measured**, one
 > seed) plain training made the slope across 17 times larger while the weights that read
 > the directions off the sheet did not move at all; noise off the sheet brought it down to
 > 1.3% of that with the same loss on real data. Two predictions failed: the local slope
@@ -294,12 +302,41 @@ multiplies the whole unit, so it multiplies the slope across too.
 random start gives every unit some weight across the sheet, because the start does not
 know where the sheet is. Training then fits the data by making the later layers larger,
 and every bit of that growth is passed on to the directions off the sheet. Nothing has to
-want a dimple. That later layers grow in training is **measured** in Section 9, not
-proved.
+want a dimple. That later layers grow in training is **measured** in Section 9, and why
+they grow is taken up after the figure.
 
 ![Two panels against the gradient step. Left: the outer weight and the inner weight along the sheet rise together from 0.5 to 1.41, and the inner weight across the sheet stays at 0.8. Right: the slope across rises from 0.4 to 1.13 on the formula line.](two-layers-dimple.png)
 
 *The model with two layers trained on real data by gradient descent without weight decay, **measured** by the section C6 of [`dimple_training.ipynb`](dimple_training.ipynb). Left: the three weights. The inner weight across the sheet (grey) moves by exactly zero. The outer weight grows 2.83 times. Right: the slope across, `outer × inner_across`, measured (blue), on the formula `outer / outer at the start × slope across at the start` (green), to 4e-16. No data asked for a slope across, and it grew 2.83 times.*
+
+### Why the later layers grow
+
+The labels need a steeper function than the start (slopes up to 3 against about 0.04), so the
+layers have to grow, and gradient descent does not put the growth into one layer. For two
+weights in a row one step changes the difference of their squares only at second order
+([Symmetry](../../connection-to-regularisation-losses-and-games/symmetry/README.md),
+`balance_after_step`, **proved** for two weights). In a ReLU network the same holds unit by
+unit for small steps: the squared outgoing weights of a unit grow as much as its squared
+incoming weights and bias. The first layer's weights that read the sheet must grow to fit,
+so the later layers grow with them, and they multiply the slope across as much as the slope
+along. Measured over three seeds
+([`dimple_seeds_and_growth.ipynb`](dimple_seeds_and_growth.ipynb), predictions written first
+in [`PREDICTIONS-dimple-seeds-and-growth.md`](PREDICTIONS-dimple-seeds-and-growth.md);
+**measured**):
+
+- With plain gradient descent the change of `outgoing² − (incoming² + bias²)`, summed over
+  the hidden units, is under 0.01% of the growth of `outgoing²` (predicted at most 10%:
+  **held**). With Adam the sum changes by 4 to 7% of the growth and single units are far from
+  balanced, so under Adam the sharing is only rough.
+- With the labels multiplied by 0.25, 1 and 4, the later layers end at lengths 5.4, 11 to 13
+  and 27 to 32, and the median slope across at 0.52 to 0.57, 1.4 to 1.7 and 4.1 to 4.6
+  (predicted to increase in every seed: **held**, both).
+- With the two sheet coordinates multiplied by 4, so that the labels need a quarter of the
+  slope, the slope across ends lower, 0.64 to 0.87 against 1.4 to 1.7 (**held**).
+
+So the slope across is large because the fit is steep: it is the growth that the data asked
+for along the sheet, passed to directions the data says nothing about (**argued** from the
+balance and these interventions; not a theorem about the whole network).
 
 The control is the right panel of the figure of controls in Section 4. With a weight decay of 0.1 the inner weight across shrinks by `(1 − learning_rate × decay)` per step, so the slope across no longer follows the outer weight: the formula is off by 87% after 400 steps (**measured**).
 
@@ -450,7 +487,39 @@ real input and differ without limit in how long the step off the sheet is (**arg
 the theorem: change `K`). In a network
 the same thing holds for every weight that reads only a coordinate off the sheet: its
 gradient is the sum over the data of something times that coordinate, and the coordinate
-is zero (**measured** below for a whole first layer; **proved** for one unit).
+is zero (**proved** for a whole first layer with any later layers, below, and
+**measured** for a layer of 64).
+
+The proofs are in [`DimpleLayer.lean`](DimpleLayer.lean). Everything after the sums of the
+first layer (biases, activations, later layers, loss) is any function at all, with its
+parameters moved by any rule.
+
+```lean
+theorem a_first_layer_weight_that_reads_a_zero_coordinate_only_decays
+    (after_the_first_sums : Examples → Later → (Units → ℝ) → ℝ)
+    (data : Examples → Inputs → ℝ)
+    (dead : Inputs)
+    (dead_is_zero_on_all_data : ∀ n, data n dead = 0)
+    (learning_rate decay : ℝ)
+    (move_the_later : (Units → Inputs → ℝ) × Later → Later)
+    (start : (Units → Inputs → ℝ) × Later)
+    (step_count : ℕ)
+    (unit : Units) :
+    let trained :=
+      (TAKE_STEP_BEHIND_A_FIRST_LAYER after_the_first_sums data learning_rate decay
+        move_the_later)^[step_count] start
+    let factor_of_one_step := 1 - learning_rate * decay
+    trained.1 unit dead = factor_of_one_step ^ step_count * start.1 unit dead := by
+```
+
+*Read aloud:* if a coordinate is zero on every training input, then after any number of
+steps of gradient descent with weight decay, the weight of any unit that reads it is its
+start times `(1 − learning_rate × decay)` to the number of steps.
+
+**Why it is true.** The weight is multiplied by zero in every sum on every example, so the
+loss does not change when it changes, its slope is zero, and only the decay moves it. The
+statement is about plain gradient descent; that Adam leaves such a weight in place is
+**measured**.
 
 ![Two panels of the length of the columns of the first weight matrix against the training step. With Adam and no decay the 18 columns off the sheet stay flat while the 2 columns of the sheet grow. With AdamW the 18 columns fall on the formula line.](off-sheet-weights-in-a-network.png)
 
@@ -467,7 +536,7 @@ The control is in Section 4: when the data leaves the sheet the gradient in `K` 
 to **place** an input at a given height over a given point. If these fit together, then the
 loss on the sheet does not see the slope across, and any label is one step off the sheet, of
 length the error over the slope. Those two statements are **proved**. The statements of
-Sections 4 to 6 about training are not proved here; they are measured below.
+Sections 4 to 6 about training are stated for a curved sheet at the end of this section.
 
 ```lean
 theorem on_a_curved_sheet_any_label_is_one_step_off_the_sheet
@@ -567,9 +636,193 @@ beyond the bend, `error / K` overstates the distance to the adversarial input.
 
 **Key takeaway.** On a curved sheet with a foot, a height and a placing map, the loss is still blind and the step is still `error / K` (**proved**); bends limit how far that reaches.
 
-### Training on a circle: what changes
+### Training on a curved sheet
 
-The four statements about training are **proved** for a flat sheet only. Here they are **measured** on a circle of radius 2, with the model `profile(foot) + K × (length − 2)`.
+Weight decay, noise across the sheet, the worst step across it and two layers carry over to a
+curved sheet (**proved**, [`CurvedSheetTraining.lean`](CurvedSheetTraining.lean)). The sheet is
+given by `foot`, `height` and `place` as above, but their facts are asked only for offsets smaller
+than `reach` and only over the point in question, so a circle or a sphere qualifies with `reach`
+equal to its radius.
+
+```lean
+theorem on_a_curved_sheet_weight_decay_lengthens_the_step_off_the_sheet
+    {Input Position : Type*} [PseudoMetricSpace Input]
+    (loss_fn : RealFunction)
+    (profile : Position → ℝ)
+    (foot : Input → Position)
+    (height : Input → ℝ)
+    (place : Position → ℝ → Input)
+    {reach : ℝ}
+    (reach_pos : 0 < reach)
+    (position : Position)
+    (foot_of_a_placed_input : ∀ offset, |offset| < reach → foot (place position offset) = position)
+    (height_of_a_placed_input : ∀ offset, |offset| < reach → height (place position offset) = offset)
+    (a_step_is_as_long_as_its_height :
+      ∀ offset, |offset| < reach → dist (place position offset) (place position 0) = |offset|)
+    (label : ℝ)
+    (learning_rate decay start : ℝ)
+    (step_count : ℕ) :
+    let trained := (TAKE_STEP_ON_THE_DIMPLE_SLOPE learning_rate decay 0)^[step_count] start
+    let share_left := (1 - learning_rate * decay) ^ step_count
+    let error := label - profile position
+    let loss_on_the_sheet := fun slope =>
+      loss_fn (label - EVALUATE_MODEL_ON_A_CURVED_SHEET profile slope foot height
+        (place position 0))
+    (∀ slope, HasDerivAt loss_on_the_sheet 0 slope)
+      ∧ trained = share_left * start
+      ∧ (trained ≠ 0 → |error / trained| < reach → |error / start| < reach →
+          EVALUATE_MODEL_ON_A_CURVED_SHEET profile trained foot height
+              (place position (error / trained)) = label
+            ∧ dist (place position (error / trained)) (place position 0)
+                = dist (place position (error / start)) (place position 0) / |share_left|) := by
+```
+
+*Why it is true:* at a point of the sheet the height is zero, so the loss does not contain the
+slope across, the training step is the flat one, and the step off the sheet is the error over a
+slope that has been multiplied by the decay factor at every step.
+
+```lean
+theorem on_a_curved_sheet_noise_across_charges_the_slope_across_squared
+    {Input Position : Type*}
+    (profile : Position → ℝ)
+    (slope : ℝ)
+    (foot : Input → Position)
+    (height : Input → ℝ)
+    (place : Position → ℝ → Input)
+    {reach : ℝ}
+    (position : Position)
+    (foot_of_a_placed_input : ∀ offset, |offset| < reach → foot (place position offset) = position)
+    (height_of_a_placed_input : ∀ offset, |offset| < reach → height (place position offset) = offset)
+    (label : ℝ)
+    {noise : ℝ}
+    (noise_is_within_reach : |noise| < reach) :
+    let model := EVALUATE_MODEL_ON_A_CURVED_SHEET profile slope foot height
+    let average_loss :=
+      ((label - model (place position noise)) ^ 2
+        + (label - model (place position (-noise))) ^ 2) / 2
+    let miss_on_the_sheet := label - profile position
+    average_loss = miss_on_the_sheet ^ 2 + slope ^ 2 * noise ^ 2 := by
+```
+
+```lean
+theorem on_a_curved_sheet_the_worst_step_across_adds_the_slope_times_the_budget
+    {Input Position : Type*}
+    (profile : Position → ℝ)
+    (slope : ℝ)
+    (foot : Input → Position)
+    (height : Input → ℝ)
+    (place : Position → ℝ → Input)
+    {reach : ℝ}
+    (position : Position)
+    (foot_of_a_placed_input : ∀ offset, |offset| < reach → foot (place position offset) = position)
+    (height_of_a_placed_input : ∀ offset, |offset| < reach → height (place position offset) = offset)
+    (label : ℝ)
+    {budget : ℝ}
+    (budget_nonneg : 0 ≤ budget)
+    (budget_is_within_reach : budget < reach) :
+    let model := EVALUATE_MODEL_ON_A_CURVED_SHEET profile slope foot height
+    let worst_miss := |label - profile position| + |slope| * budget
+    (∀ offset, |offset| ≤ budget → |label - model (place position offset)| ≤ worst_miss)
+      ∧ ∃ offset, |offset| ≤ budget
+          ∧ |label - model (place position offset)| = worst_miss := by
+```
+
+```lean
+theorem on_a_curved_sheet_the_slope_across_of_two_layers_follows_the_outer_weight
+    {Input Position : Type*}
+    (loss_fn : RealFunction)
+    (features : Position → ℝ)
+    (foot : Input → Position)
+    (height : Input → ℝ)
+    (place : Position → ℝ → Input)
+    {reach : ℝ}
+    (reach_pos : 0 < reach)
+    (position : Position)
+    (foot_of_a_placed_input : ∀ offset, |offset| < reach → foot (place position offset) = position)
+    (height_of_a_placed_input : ∀ offset, |offset| < reach → height (place position offset) = offset)
+    (label : ℝ)
+    (outer inner_across : ℝ)
+    {offset : ℝ}
+    (offset_is_within_reach : |offset| < reach) :
+    let output := fun weight_across =>
+      GET_TWO_LAYER_CURVED_OUTPUT outer features weight_across foot height
+    let loss_on_the_sheet := fun weight_across =>
+      loss_fn (label - output weight_across (place position 0))
+    let slope_across := outer * inner_across
+    HasDerivAt loss_on_the_sheet 0 inner_across
+      ∧ output inner_across (place position offset)
+          = output inner_across (place position 0) + slope_across * offset := by
+```
+
+*Why the three are true:* the inputs across the sheet keep the same foot and only change height,
+so the algebra is the flat one; the weight that reads the height has no gradient on the sheet.
+
+**What does not carry over** is noise or a step that is not across the sheet. On a sphere a tangent
+step ends outside the sphere whichever way it goes, so noise along the tangent does not cancel, and
+a step in any direction moves the foot as well as the height.
+
+```lean
+theorem on_a_sphere_noise_along_the_tangent_makes_zero_slope_across_not_the_best
+    {radius : ℝ}
+    (radius_pos : 0 < radius)
+    {point step : Space}
+    (point_is_on_the_sphere : ‖point‖ = radius)
+    (step_is_tangent : inner ℝ point step = (0 : ℝ))
+    (step_ne_zero : step ≠ 0)
+    (value label : ℝ)
+    (there_is_a_miss : label ≠ value) :
+    let height := fun input : Space => ‖input‖ - radius
+    let average_loss := fun slope : ℝ =>
+      ((label - (value + slope * height (point + step))) ^ 2
+        + (label - (value + slope * height (point - step))) ^ 2) / 2
+    let rise := √(radius ^ 2 + ‖step‖ ^ 2) - radius
+    let best_slope := (label - value) / rise
+    0 < rise ∧ average_loss best_slope = 0 ∧ 0 < average_loss 0 := by
+```
+
+```lean
+theorem on_a_sphere_with_a_constant_profile_the_worst_step_in_any_direction_is_the_flat_one
+    {radius : ℝ}
+    (radius_pos : 0 < radius)
+    {point : Space}
+    (point_is_on_the_sphere : ‖point‖ = radius)
+    (slope miss : ℝ)
+    {budget : ℝ}
+    (budget_nonneg : 0 ≤ budget)
+    (budget_is_at_most_radius : budget ≤ radius) :
+    let height := fun input : Space => ‖input‖ - radius
+    let miss_after := fun step : Space => |miss - slope * height (point + step)|
+    let worst_miss := |miss| + |slope| * budget
+    (∀ step, ‖step‖ ≤ budget → miss_after step ≤ worst_miss)
+      ∧ ∃ step, ‖step‖ ≤ budget ∧ miss_after step = worst_miss := by
+```
+
+```lean
+theorem on_a_sphere_some_profile_makes_a_step_in_any_direction_worse_than_the_flat_formula
+    {radius : ℝ}
+    (radius_pos : 0 < radius)
+    {point step : Space}
+    (point_is_on_the_sphere : ‖point‖ = radius)
+    (step_is_tangent : inner ℝ point step = (0 : ℝ))
+    (step_ne_zero : step ≠ 0)
+    (slope miss : ℝ) :
+    ∃ profile : Space → ℝ,
+      let foot := fun input : Space => (radius / ‖input‖) • input
+      let height := fun input : Space => ‖input‖ - radius
+      let model := EVALUATE_MODEL_ON_A_CURVED_SHEET profile slope foot height
+      let flat_worst_miss := |miss| + |slope| * ‖step‖
+      profile point = 0 ∧ flat_worst_miss < |miss - model (point + step)| := by
+```
+
+So for tangent noise of one length and a constant profile the loss is zero at a slope of
+`miss / rise`, where `rise` is how far above the sphere the noisy input lies, and it is not zero
+at slope zero (**proved**). For noise drawn in every direction, the best slope is **measured**
+below and not proved. For the worst step, the flat formula holds in every direction when the
+profile is constant, and for any tangent step there is a profile for which the miss is larger
+(both **proved**). How often a given profile beats the formula is **measured**.
+
+The same statements, **measured** on a circle of radius 2, with the model
+`profile(foot) + K × (length − 2)`.
 
 ![Four panels for a circle. Weight decay: the slope across follows the decay formula and stays at 10 without decay. Noise in every direction: the loss is lowest at a slope across of 0.24 on the circle and at zero on a straight sheet. Worst step in any direction: with a constant profile the worst miss equals the flat formula, with a wavy profile it is up to 0.12 above. Two layers: the slope across follows the outer weight.](curved-sheet-training.png)
 
@@ -652,6 +905,25 @@ that direction at all. So the local slope gives the adversarial step when the st
 short, and a lower bound in practice when it is not (**measured**, one seed; the formula
 is **proved** only for a slope that is the same at every height).
 
+### The two failed predictions again, with five seeds and a classifier
+
+The same network over five seeds (start and training points), and a classifier of the same
+shape with the labels `sign(sin(3 × p₁) + p₂)` and the logistic loss, whose smallest step is
+the one that flips the class and whose guess is `|output| / slope across`
+([`dimple_seeds_and_growth.ipynb`](dimple_seeds_and_growth.ipynb), **measured**).
+
+| | regression, five seeds | classifier, five seeds |
+|---|---|---|
+| share of points with the step within a factor 2 of the guess (predicted at least 0.8 in every seed) | 0.78, 0.86, 0.91, 0.68, 0.88: **failed** | 0.88, 1.00, 0.94, 0.85, 0.94: **held** |
+| median share of the squared gradient off the sheet (predicted above 0.5 in every seed) | 0.30 to 0.40: **failed** | 0.05 to 0.08: **failed** |
+
+![Three panels. Left: bars and dots of the share of points whose step is within a factor two of the guess, above the predicted level of 0.8 for the classifier in all five seeds and below it for regression in two. Middle: the share of the squared gradient off the sheet, about 0.3 for regression and 0.06 for the classifier, both far below 0.5. Right: on log axes, the slope across and the size of the later layers both rise with the factor on the labels.](dimple-seeds-and-growth.png)
+
+The local slope gives the step in three seeds of five for regression and in all five for the
+classifier, so the first run's failure is a matter of the seed as much as of the method. Most
+of the gradient lies along the sheet in every run, and more so for the classifier, whose
+slope at the class boundary is far steeper along the sheet than across it.
+
 ## 10. What to do with it
 
 - **Do not read robustness from the loss.** A low loss on real data, training or test, is
@@ -669,7 +941,8 @@ is **proved** only for a slope that is the same at every height).
   weight decay it changes by the factor by which the outer weight changes (**proved**), so it
   grows if that weight grows. With decay it can fall (**measured**). In one run plain training made it 17 times larger than at the start while fitting the data (**measured**, one seed). A model whose later layers grew is not safer for it.
 - **Remove what the data does not use, when you can.** A weight that reads only a
-  coordinate that is zero on all real data is never trained (**proved** for one unit). If
+  coordinate that is zero on all real data is never trained (**proved** for gradient descent
+  on a whole first layer with any later layers). If
   the coordinates off the sheet are known, drop them or project the input onto the sheet
   before the model (**argued**).
 
@@ -688,23 +961,26 @@ steeper one at a smaller height). The vertical error on real data is left alone 
 
 ## What is not shown
 
-- **Why the later layers grow.** Theorem 2 says the slope across grows by the growth of
-  the outer weight. That the outer weights grow is measured here once and not proved.
-  **Open.**
-- **Training on a curved sheet, in Lean.** Weight decay, noise, the worst step and two
-  layers are **measured** on a circle (Section 8) and proved for a flat sheet only. Noise in
-  every direction and a worst step in any direction do not give the flat formulas there.
+- **Why the later layers grow, as a theorem.** Section 5 gives the reason as balance between
+  layers and measures it. That a network of several units trained on these labels must end
+  with later layers of a given size is not proved. **Open.**
+- **Noise in every direction on a curved sheet.** Noise across the sheet and noise along the
+  tangent of a sphere are **proved** (Section 8). The best slope for noise drawn in all
+  directions at once is **measured** only. What stands in the way: it is an average over a
+  Gaussian of the length of a moved point, `E ‖point + noise‖` and `E ‖point + noise‖²`, and the
+  first of these has no closed form; the sign of `E ‖point + noise‖ − radius` would be a short
+  proof, the value near `1 / (2 × radius)` is an expansion for small noise.
 - **That the step straight off the sheet is the nearest adversarial input.** The theorems give
   an input with the label at distance `error / K`. A step that also moves along the sheet may
   be shorter. **Argued** only for large `K`, from the two bounds.
 - **The size of the slope across at the start.** It depends on how the weights are drawn.
   The page takes it as given. **Open** here; it is a question about initialisation.
-- **Networks with more than one unit, in Lean.** That a first-layer weight which reads a
-  zero coordinate does not train is **proved** for one unit and **measured** for a layer
-  of 64. The general statement is the same argument and is not written in Lean.
+- **Other optimisers, in Lean.** That a first-layer weight which reads a zero coordinate
+  only decays is **proved** for gradient descent. For Adam and AdamW it is **measured**.
 - **Sheets with sharp bends.** Theorem 5 asks for a foot, a height and a placing map at
   every offset. A sphere has them only for offsets above minus its radius, and a general
-  curved manifold only near the sheet. The version with bounded offsets is not in Lean.
+  curved manifold only near the sheet. The training statements of Section 8 ask for them only
+  up to `reach`; the first two theorems there still ask for every offset.
 - **Classifiers.** The model has a real output and a squared or any other loss of the
   miss. The hypothesis is about decision boundaries. For a boundary `output = 0` the
   height to the boundary is `|output| / K`: the theorem about one step off the sheet with
@@ -749,10 +1025,11 @@ It runs on a processor. The first version took under a minute; with the follow-u
 - With two layers the slope across is the outer weight times an inner weight that does not
   train, so it grows as the outer weight grows (**proved**).
 - On a sphere the loss is blind in the same way and the adversarial step is along the
-  radius (**proved**). The statements about weight decay, noise, the worst step and two
-  layers are proved for a flat sheet only. On a circle (**measured**) noise in every
+  radius (**proved**). Weight decay, noise across the sheet, the worst step across it and two
+  layers act as on a flat sheet (**proved**). Noise along the tangent makes zero the wrong
+  slope across (**proved**), and on a circle (**measured**) noise in every
   direction leaves a best slope across of about `1 / (2 × radius)`, not zero.
-- One small network, **measured**, one seed: plain training made the slope across 17 times larger with the weights off the sheet unmoved; weight decay brought it to 0.68, an adversary to 2.5% and noise off the sheet to 1.3% of that, the last with no change in the loss on real data. Two predictions **failed**: the local slope gave the adversarial step within a factor 2 for 70% of the points, not 80%, and after training 30% of the squared slope was across the sheet, not more than half.
+- One small network, **measured**, one seed: plain training made the slope across 17 times larger with the weights off the sheet unmoved; weight decay brought it to 0.68, an adversary to 2.5% and noise off the sheet to 1.3% of that, the last with no change in the loss on real data. Two predictions **failed**: the local slope gave the adversarial step within a factor 2 for 70% of the points, not 80%, and after training 30% of the squared slope was across the sheet, not more than half. Over five seeds the first failed for regression in two and held for a classifier in all, and the second failed in every run.
 
 ## Our contributions
 
@@ -767,8 +1044,17 @@ The effects of weight decay, noise and adversarial training are known; the page 
   predicted to be off by more than 10%. It was off by 5.4%. **failed**.
 - **Negative result.** On a circle, the worst step in any direction was predicted to beat the flat
   formula by more than 0.1 for half of the points. Only 15% did. **failed**.
+- **New measurement.** Multiplying the labels by 0.25, 1 and 4 moved the median slope across of
+  the trained network from about 0.5 to 1.5 to 4.5, with the later layers growing with it (three
+  seeds). **measured**.
+- **Negative result.** For a classifier, more than half of the squared gradient was predicted to
+  lie off the sheet. The median share was 0.05 to 0.08 (five seeds). **failed**.
 - **New measurement.** On a circle of radius 2, noise in every direction left a best slope across
   of 0.243 rather than zero, near `1 / (2 × radius)` (one seed). **measured**.
+- **New proof in Lean.** Weight decay, noise across, the worst step across and two layers on a
+  curved sheet, and that noise along the tangent of a sphere makes zero the wrong slope across
+  (`on_a_sphere_noise_along_the_tangent_makes_zero_slope_across_not_the_best`), proofs written
+  for this book. **proved**.
 - **New proof in Lean.** What weight decay and noise off the sheet do to the slope across, in a
   model with a flat sheet; the proofs checked by Lean
   (`weight_decay_lengthens_the_adversarial_step_by_the_inverse_factor`,

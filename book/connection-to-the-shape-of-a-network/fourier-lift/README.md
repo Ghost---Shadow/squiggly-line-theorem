@@ -4,6 +4,13 @@
 **Experiments:** [`fourier_lift.ipynb`](fourier_lift.ipynb), with the [predictions](PREDICTIONS-fourier-lift.md) and [those for the halving theorems](PREDICTIONS-fourier-lift-proved-theorems.md), each written before its run.
 **In the repository:** the pages [The lift](../the-lift/README.md) and [Position embeddings](../position-embeddings/README.md), and the chapter [Strong directions first](../../fundamentals-strong-directions-first/strong-directions-first/README.md).
 
+> **Why it matters.** The frequencies given to a model decide how steep it can be and what it learns
+> first.
+>
+> **Where it fits.** A use of the lift of [The lift](../the-lift/README.md) on position signals and
+> convolution. [Radial basis functions: the width of a bump is its slope](../radial-basis/README.md) is
+> next.
+
 > Feed a model sines and cosines of its input, not the input itself. The
 > frequencies you pick set three things: how steep the model can be, how
 > far apart two inputs must be before it treats them as different, and in

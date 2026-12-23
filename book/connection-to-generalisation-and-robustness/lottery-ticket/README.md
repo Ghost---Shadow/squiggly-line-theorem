@@ -1,8 +1,15 @@
 # Lottery tickets: what pruning costs
 
-**Proofs:** [`LotteryTicket.lean`](LotteryTicket.lean), [`Pruning.lean`](../fitting-the-noise-without-paying/Pruning.lean).
-**Experiments:** [`lottery_ticket.ipynb`](lottery_ticket.ipynb), with the predictions written before the run in [`PREDICTIONS-lottery-ticket.md`](PREDICTIONS-lottery-ticket.md); the controls are in [`lottery_ticket_followup.ipynb`](lottery_ticket_followup.ipynb), with [`PREDICTIONS-lottery-ticket-followup.md`](PREDICTIONS-lottery-ticket-followup.md).
+**Proofs:** [`LotteryTicket.lean`](LotteryTicket.lean), [`LotteryRetraining.lean`](LotteryRetraining.lean), [`Pruning.lean`](../fitting-the-noise-without-paying/Pruning.lean).
+**Experiments:** [`lottery_ticket.ipynb`](lottery_ticket.ipynb), with the predictions written before the run in [`PREDICTIONS-lottery-ticket.md`](PREDICTIONS-lottery-ticket.md); the controls are in [`lottery_ticket_followup.ipynb`](lottery_ticket_followup.ipynb), with [`PREDICTIONS-lottery-ticket-followup.md`](PREDICTIONS-lottery-ticket-followup.md); more seeds, the exact diagonal and the parts of the start are in [`lottery_ticket_exact_diagonal.ipynb`](lottery_ticket_exact_diagonal.ipynb), [`lottery_ticket_why_the_start.ipynb`](lottery_ticket_why_the_start.ipynb) and [`lottery_ticket_fixed_features.ipynb`](lottery_ticket_fixed_features.ipynb), with [`PREDICTIONS-lottery-ticket-followup-3.md`](PREDICTIONS-lottery-ticket-followup-3.md).
 **In the repository:** the model that is linear in its weights is in [`LinearModel.lean`](../../connection-to-the-wind-tunnel/wind-tunnel-and-polarizers/LinearModel.lean); the chapter [Pruning and forgetting](../pruning-and-forgetting/README.md) is the short version of this page.
+
+> **Why it matters.** The hope that a small network hides inside a big one has a price. This page states
+> what pruning costs.
+>
+> **Where it fits.** A fuller look at pruning after [Pruning and
+> forgetting](../pruning-and-forgetting/README.md). [The dimpled
+> manifold](../the-dimpled-manifold/README.md) turns to robustness.
 
 > The lottery ticket hypothesis says that a big network holds a small one that could have
 > been trained alone, from the same starting weights, to do as well. The squiggly line says
@@ -21,8 +28,10 @@
 > found by cutting the smallest weights and rewinding matched the dense network down to 3.5%
 > of the hidden weights, the same mask from new random weights was 0.8 points worse there,
 > and a rescaling that changes no output made cutting by size cost 24 points more
-> (**measured**, one seed). One prediction failed: ranking by cost did not beat ranking by
-> size at every level of pruning.
+> (**measured**, one seed). Over three seeds the start mattered through the signs of the
+> starting weights (**measured**). One prediction failed, and failed again with the exact
+> diagonal of the Hessian and five seeds: ranking single weights by cost did not beat ranking
+> by size.
 
 **How to read this page.** Section 1 is the puzzle in three numbers. Section 2 fixes the
 notation, with the standard names beside the book's words, and the model as PyTorch
@@ -474,10 +483,38 @@ weight was nearly free, because the other weight could take over its job.
 *Graph of Theorem 4, **measured** by the sections C5, C7 and C8 of
 [`lottery_ticket.ipynb`](lottery_ticket.ipynb). Left: two weights that share a job. Orange: the loss after deleting one, `(1 + d) / 8`. Blue: the lowest loss over the other weight, found on a grid of 200 001 values. Green: the formula `d / (2 (1 + d))`; the grid agrees to 2e-11. Right: 20 random positive definite Hessians of 20 weights. Blue: the lowest loss with one weight held at zero, by a constrained solve, against the formula `best² / (2 [H⁻¹]_qq)` (green line; relative gap 2e-14 over 400 weights). Grey: the cost of the same weight before retraining, `0.5 × H_qq × best²`, which is above the retrained cost for every weight, by a median factor of 10. With orthogonal features (not drawn) gradient descent on the kept weights for 2 000 steps ended at the cost of the ticket to 6e-14 and never went under it.*
 
-The general formula for the loss after the best retraining, for any Hessian, is the
-weight squared over twice its entry in the inverse Hessian (Optimal Brain Surgeon,
-[@hassibi1992second], **recollected**; **measured** here on 20 random Hessians, not proved
-in Lean). For the two weights it gives the same number as the theorem.
+### Theorem 4b (for any Hessian, the price after retraining is the weight squared over twice its entry in the inverse Hessian)
+
+> Take a quadratic loss with a positive definite Hessian, at its minimum. Delete one weight
+> and move all the others to the lowest loss. The loss is the weight squared over twice the
+> diagonal entry of the inverse Hessian at that weight (**proved**). This is Optimal Brain
+> Surgeon ([@hassibi1992second]).
+
+```lean
+theorem the_loss_after_the_best_retraining_is_the_weight_squared_over_twice_its_inverse_hessian_entry
+    (hessian : Matrix Weights Weights ℝ)
+    (hessian_is_positive_definite : hessian.PosDef)
+    (best_weights : Weights → ℝ)
+    (deleted : Weights) :
+    let retrained := GET_RETRAINED_WEIGHTS hessian best_weights deleted
+    let inverse_entry := hessian⁻¹ deleted deleted
+    let cost_after_retraining := best_weights deleted ^ 2 / (2 * inverse_entry)
+    retrained deleted = 0
+      ∧ GET_QUADRATIC_LOSS_ABOVE_THE_BEST hessian best_weights retrained = cost_after_retraining
+      ∧ ∀ weights : Weights → ℝ, weights deleted = 0 →
+          cost_after_retraining
+            ≤ GET_QUADRATIC_LOSS_ABOVE_THE_BEST hessian best_weights weights := by
+```
+
+*Read aloud:* the retrained weights are zero at the deleted place, their loss is the weight
+squared over twice the inverse entry, and no weights with that place at zero do better.
+
+**Why it is true.** Move the other weights along the column of the inverse Hessian that
+belongs to the deleted weight. Every other way of meeting the constraint adds a part that is
+zero at the deleted weight, and that part only adds loss. The measurement above checked the
+formula on 20 random Hessians before it was proved. It is for one deleted weight; several at
+once need the block of the inverse Hessian, which is not proved here. For the two weights it
+gives the same number as the theorem above.
 
 > **Key takeaway.** Retraining wins back what other weights can take over: nothing with orthogonal features, nearly everything for two weights that share a job.
 
@@ -591,8 +628,9 @@ of Section 3).
 well from any start. The lottery ticket paper found that a ticket trained from new random
 weights does worse ([@frankle2019lottery], **recollected**), and Section 11 measures both.
 The difference is what this model lacks: features that move during training. With fixed
-features the mask is all there is to a ticket. With features that move, the starting
-weights decide which features the kept weights grow into (**argued**).
+features the mask is all there is to a ticket (**measured** on random features, three
+seeds). With features that move, the start matters through the signs of the starting
+weights (**measured**, three seeds, Section 11); why the signs matter is **open**.
 
 **What the theorem needs.** Three controls, each taking one condition away.
 
@@ -846,11 +884,49 @@ The dense network has a test accuracy of 98.01%.
   0.3: **held**). And pruning costs this model from the start: 96.96 dense, 95.81 at 10.7%
   left, 93.03 at 3.5%. The network whose features move lost nothing down to 3.5%. So in
   this run both halves of the lottery ticket, the free ticket and the need for the start,
-  appear only where the features move (**measured**, one seed; the reason is **open**).
+  appear only where the features move (**measured**, one seed; three seeds below).
 
 ![Two panels of test accuracy against the share of weights left. Left, the network: the ticket stays at the dense accuracy down to a few percent, the same mask from new random weights falls below it, and a random mask falls far below. Right, the random-features model: the accuracy falls steadily as weights are cut, and the mask from new random weights lies on the ticket.](tickets-on-mnist.png)
 
 *Tickets on MNIST, **measured** by the sections P1 to P4 of [`lottery_ticket.ipynb`](lottery_ticket.ipynb). Purple: the ticket after each round, rewound to its starting weights. Blue: the same mask trained from new random weights. Grey markers: a random mask trained from the same start. The grey line is the dense network and the band is 0.3 points under it. Left: the network of 784, 300, 100 and 10 units; the random mask at 1.2% left (87.12) is below the axis and drawn as a triangle. Right: the random-features model, where only the last layer is trained and pruned. One seed for every point.*
+
+### Which part of the start matters
+
+The same network and pruning over three seeds, with the mask at 10.7% and at 3.5% of the
+hidden weights trained from four other starts
+([`lottery_ticket_why_the_start.ipynb`](lottery_ticket_why_the_start.ipynb), predictions
+written first). Test accuracy minus that of the dense network, mean of three seeds, in
+points (**measured**):
+
+| start of the kept weights | 10.7% left | 3.5% left |
+|---|---|---|
+| its own (the ticket) | +0.30 | +0.26 |
+| new random weights | −0.04 | −0.44 |
+| the signs of its own, new sizes | +0.29 | +0.19 |
+| the sizes of its own, new signs | +0.08 | −0.63 |
+| its own, hidden layers frozen (only the last layer trains) | −12.1 | −22.0 |
+
+![Two panels of bars, test accuracy minus the dense network for five starts of the same mask. At 3.5 percent left the ticket and the signs with new sizes are level with the dense network, new random weights and the sizes with new signs are about half a point lower or more, and with the hidden layers frozen the loss is 22 points.](why-the-start-matters.png)
+
+- The ticket stayed within 0.3 points of the dense network at 10.7% left (it was above it)
+  and beat new random weights at 3.5% left by 0.6 to 0.8 points in every seed (both
+  predicted: **held**).
+- **The signs carry the start.** New sizes with the old signs won back 90% of the gap
+  between new random weights and the ticket; the old sizes with new signs won back none
+  (predicted at least half and under half: **held**). The role of the signs was reported by
+  Zhou and others, 2019 (**recollected**).
+- **The kept weights have to move.** With the two hidden layers frozen at the start the
+  same mask and start lose 22 points (predicted at least 2: **held**). A sparse frozen
+  layer is a poor set of features, and the ticket is good only because training moves it.
+- **Fixed random features, three seeds**
+  ([`lottery_ticket_fixed_features.ipynb`](lottery_ticket_fixed_features.ipynb)): at 3.5%
+  left the mask from new random weights is within 0.04 points of the ticket, and the ticket
+  is 3.7 to 4.2 points below the dense last layer (both predicted: **held**).
+
+So the two halves of the lottery ticket go with features that move: the kept weights can
+take over the work of the deleted ones only by changing what they compute (**argued** from
+the frozen control and the random features), and which way they can change depends on their
+signs (**measured**). Why a sign is hard to change in training is **open** here.
 
 ### The cost order against the size order
 
@@ -883,6 +959,31 @@ are exactly zero).
 
 *The cost order against the size order on the trained network, **measured** by the section P5 of [`lottery_ticket.ipynb`](lottery_ticket.ipynb). Blue: smallest size first. Green: smallest `strength × weight²` first, with the Fisher diagonal as the strength. One global ranking over the three weight matrices, no retraining, one network and one seed.*
 
+**Again, with the exact diagonal and five seeds.** For one weight the network is piecewise
+linear, so the diagonal of the Hessian of the training loss can be computed exactly over all
+60 000 images (checked against automatic second derivatives to 2e-16;
+[`lottery_ticket_exact_diagonal.ipynb`](lottery_ticket_exact_diagonal.ipynb)). Mean training
+loss over five seeds (**measured**):
+
+| share deleted | by smallest size | by smallest `strength × weight²` | seeds in which the cost order is lower |
+|---|---|---|---|
+| 20% | 0.0145 | 0.0146 | 2 of 5 |
+| 40% | 0.0141 | 0.0149 | 1 of 5 |
+| 50% | 0.0154 | 0.0160 | 2 of 5 |
+| 60% | 0.0209 | 0.0215 | 3 of 5 |
+| 70% | 0.0313 | 0.0432 | 0 of 5 |
+| 80% | 0.0660 | 0.0900 | 1 of 5 |
+| 90% | 0.270 | 0.207 | 5 of 5 |
+
+![Training loss against the share of weights deleted, five seeds. The size order is level with or below the cost order up to 80 percent; only at 90 percent is the cost order lower.](cost-order-exact-diagonal.png)
+
+The prediction was that the cost order is lower in at least four of the five seeds at 50%
+and at 80%. Both **failed**. So the failure at 50% was not the fault of the estimate, and the
+win at 80% in the first run does not repeat: the cost order is the better one only at 90%.
+The price of one weight does not add up to the price of many, because the Hessian of a
+network is not diagonal and a large deletion leaves the region where the loss is quadratic
+(**argued**).
+
 ### The same function with other sizes
 
 The graph of Section 10 is this measurement. The trained dense network and its rescaled
@@ -897,7 +998,7 @@ that ranks all weights by size is a rule about how the network happens to be wri
 - **Rank weights by cost, not by size, unless the features are normalised.** The cost of a
   weight is `0.5 × strength × weight²` (Theorem 3, **proved**). With equal strengths the
   smallest weights are the cheapest, and with unequal strengths they need not be
-  (Theorem 1, **proved**). On one trained network the cost order, with the Fisher diagonal as the strength, left a lower loss than the size order when 60% or more was cut at once, and a slightly higher one at 50% or less (**measured**, one seed, a failed prediction), so for light pruning this page gives no reason to leave the size order.
+  (Theorem 1, **proved**). On trained networks the cost order, with the exact diagonal of the Hessian as the strength, left a lower loss than the size order only when 90% of the weights were cut at once; up to 80% the size order was level or better (**measured**, five seeds, two failed predictions). So for a network this page gives no reason to leave the size order unless almost everything is cut.
 - **Do not rank by size across units or layers of different scale.** The size of a weight
   changes under a rescaling that changes no output (Theorem 7, **proved**). Ranking within
   a layer does not cure it: a rescaling of single units reorders the weights of one layer
@@ -913,7 +1014,7 @@ that ranks all weights by size is a rule about how the network happens to be wri
   at the weights of that step does not help: the cost of a slow weight is small too until
   it is trained, and the cost that counts is the one at the trained weight.
 - **Keep the starting weights if you mean to retrain a ticket.** In the model that is
-  linear in its weights the start does not matter (Theorem 5, **proved**). In a trained network it did: at 3.5% of the weights left, the same mask from new random weights was 0.8 points worse, and at 1.2% it was 2.7 points worse (**measured**, one seed; [@frankle2019lottery], **recollected**).
+  linear in its weights the start does not matter (Theorem 5, **proved**). In a trained network it did: at 3.5% of the weights left, the same mask from new random weights was 0.8 points worse, and at 1.2% it was 2.7 points worse (**measured**, one seed; [@frankle2019lottery], **recollected**). Keeping the signs of the start and drawing new sizes did about as well as the ticket (**measured**, three seeds).
 - **Expect a pruned network to learn more slowly and to sit farther from a fit**, by the
   root of the ratio of the strengths when the features are tight (Theorem 6, **proved**;
   the learning rate at most one over the whole strength), unless what was cut carried
@@ -922,6 +1023,52 @@ that ranks all weights by size is a rule about how the network happens to be wri
 - **Do not cut a whole path.** Deleting the one inner weight of a unit takes the feature of
   its outer weight (Theorem 7, **proved**). Check that no unit is left with no way in or
   no way out.
+
+## Also proved: retraining never costs more, and equal strengths keep the order
+
+In [`Overlap.lean`](Overlap.lean) (**proved**).
+
+**The cost of deleting one weight with the others retrained is `w² / (2 × (H⁻¹)_qq)`**, stated here as the least rise of the loss over every move that takes weight `q` to zero (Theorem 4b says the same of the retrained weights).
+
+```lean
+theorem deleting_one_weight_and_retraining_costs_its_square_over_twice_the_inverse_entry
+    (hessian : Matrix Weights Weights ℝ) (hessian_is_positive : hessian.PosDef)
+    (weights : Weights → ℝ) (q : Weights) :
+    let inverse_entry := hessian⁻¹ q q
+    let cost := weights q ^ 2 / (2 * inverse_entry)
+    let get_rise := fun move : Weights → ℝ => move ⬝ᵥ (hessian *ᵥ move) / 2
+    IsLeast (get_rise '' {move | move q = -weights q}) cost := by
+```
+
+**`H_qq × (H⁻¹)_qq ≥ 1`.** So the cost with the others left alone, `H_qq w² / 2`, is never below the cost after retraining.
+
+```lean
+theorem a_diagonal_entry_times_the_same_entry_of_the_inverse_is_at_least_one
+    (hessian : Matrix Weights Weights ℝ) (hessian_is_positive : hessian.PosDef)
+    (q : Weights) :
+    1 ≤ hessian q q * hessian⁻¹ q q := by
+```
+
+It is true because leaving the others alone is one of the moves that retraining may choose.
+
+![Histogram of the log of the product of the diagonal entry of the Hessian and of its inverse, over 1000 random Hessians of size 12. Every value is to the right of zero.](overlap-cost.png)
+
+**With equal strengths the order of the weights is kept through training from zero.**
+
+```lean
+theorem with_equal_strengths_training_from_zero_keeps_the_order_of_the_weights
+    (strengths best_weights : Weights → ℝ) (learning_rate : ℝ)
+    (first second : Weights) (equal_strengths : strengths first = strengths second)
+    (order_of_best : |best_weights first| ≤ |best_weights second|)
+    (step_count : ℕ) :
+    let trained :=
+      (TAKE_STEP strengths best_weights learning_rate)^[step_count] (fun _ => 0)
+    |trained first| ≤ |trained second| := by
+```
+
+It is true because each weight is its best value times a share that depends only on its strength.
+
+**Measured** ([`overlap_cost.ipynb`](overlap_cost.ipynb), one seed, [prediction](PREDICTIONS-overlap-cost.md) held): the smallest product was 1.02; with equal strengths no step broke the order, and with unequal strengths every one of 200 steps did.
 
 ## How this meets the squiggly line
 
@@ -941,14 +1088,17 @@ same way that it cannot see the distance it does not measure
   not say that a trained network has one. That is the hypothesis, and Section 11 has one
   measurement of it. **open**
 - **Why the starting weights matter in a real network.** The model that is linear in its
-  weights says they do not. The reason given in Section 8 is **argued**. The literature
+  weights says they do not. Section 11 finds that the signs of the start carry it and that
+  the kept weights have to move (**measured**); why a sign is not learned away is not
+  explained. The literature
   ties it to whether two runs from the same start end in the same valley
   ([@frankle2020linear], **recollected**; the page
   [Mode connectivity](../../connection-to-the-shape-of-a-network/mode-connectivity/README.md)).
   **open**
 - **The cost of a weight in a deep network.** Theorem 3 is for a Hessian with nothing off
-  its diagonal, at a minimum. Theorem 4 is one example off the diagonal, and the general
-  formula of Optimal Brain Surgeon is measured, not proved here. **open**
+  its diagonal, at a minimum, and Theorem 4b for one deleted weight of a quadratic loss. A
+  deep network's loss is not quadratic, and the price of many weights deleted at once is not
+  given here. **open**
 - **Tickets that are never trained.** A large enough random network holds a good
   subnetwork without any training ([@ramanujan2020hidden], **recollected**). Nothing on
   this page is about that.
@@ -965,7 +1115,12 @@ same way that it cannot see the distance it does not measure
 ```bash
 python -m nbconvert --to notebook --execute --inplace book/connection-to-generalisation-and-robustness/lottery-ticket/lottery_ticket.ipynb
 python -m nbconvert --to notebook --execute --inplace book/connection-to-generalisation-and-robustness/lottery-ticket/lottery_ticket_followup.ipynb
+for name in exact_diagonal why_the_start fixed_features; do
+  python scripts/machine_lock.py gpu run -- python -m nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=300 --ExecutePreprocessor.kernel_name=conda-base book/connection-to-generalisation-and-robustness/lottery-ticket/lottery_ticket_$name.ipynb
+done
 ```
+
+The last two save their work and stop before five minutes; run one again if it says so.
 
 [`lottery_ticket.ipynb`](lottery_ticket.ipynb) runs in about 3 minutes on a graphics card (it trains about 50 small networks on MNIST). On a machine with more than one Python, add `--ExecutePreprocessor.kernel_name=` with the kernel that has CUDA PyTorch; the last cell of the notebook gives the command used here. It writes its numbers to
 [`lottery_ticket_results.json`](lottery_ticket_results.json) and draws every figure of this
@@ -1016,6 +1171,7 @@ page except those of the follow-up, which [`lottery_ticket_followup.ipynb`](lott
 - With two layers, deleting a weight can take the feature of another, and the size of a
   weight changes under a rescaling that changes no output (**proved**).
 - One run on MNIST, **measured**: a ticket matched the dense network down to 3.5% of the hidden weights, the same mask from new random weights was 0.8 points worse there and a random mask 2.7 points worse; with fixed random features the start made no difference and pruning cost accuracy from the start; a rescaling that changes no output made cutting by size cost 24 points more. A prediction that the cost order beats the size order at 50% deleted **failed**.
+- Three seeds, **measured**: at 3.5% left the signs of the start with new sizes did about as well as the ticket, and new signs did no better than new weights; with the hidden layers frozen the ticket lost 22 points. Five seeds with the exact diagonal of the Hessian: the cost order beat the size order only at 90% deleted.
 
 ## Our contributions
 
@@ -1024,6 +1180,12 @@ The theory of the linear model is known; the page adds one failed prediction, a 
 - **Negative result.** The prediction was that deleting by lowest `strength × weight²` (with the
   Fisher diagonal as the strength) leaves a lower loss than deleting by size when 50% of the
   weights are cut at once. The size order was lower, 0.0184 against 0.0195 (one seed). **failed**.
+- **Negative result.** With the exact diagonal of the Hessian and five seeds, the cost order was
+  predicted to be lower at 50% and at 80% deleted in at least four seeds. It was lower in two and in
+  one. **failed**.
+- **New measurement.** At 3.5% of the hidden weights of an MNIST ticket left, the signs of the start
+  with new sizes won back 90% of the gap to new random weights, and the sizes with new signs none
+  (three seeds). **measured**.
 - **New measurement.** A rescaling of the units that changes no output took the accuracy left after
   cutting the 80% smallest weights of a trained MNIST network from 95.52% to 71.02% (one seed).
   **measured**.
@@ -1032,8 +1194,11 @@ The theory of the linear model is known; the page adds one failed prediction, a 
   (`a_ticket_is_free_exactly_when_each_deleted_weight_is_zero_or_has_no_strength`,
   `deleting_weights_costs_half_the_strength_times_the_weight_squared`) were written for this book.
   **proved**.
+- **New proof in Lean.** `H_qq (H⁻¹)_qq ≥ 1`, and equal strengths keep the order of the weights
+  through training from zero. Both are elementary. **proved**.
 - **Known.** The saliency of a weight, Optimal Brain Damage (LeCun et al. 1989), and Optimal Brain
-  Surgeon with retraining (Hassibi and Stork 1992).
+  Surgeon with retraining (Hassibi and Stork 1992), whose one-weight formula is proved in Lean here
+  (`the_loss_after_the_best_retraining_is_the_weight_squared_over_twice_its_inverse_hessian_entry`).
 - **Known.** The lottery ticket hypothesis and rewinding (Frankle and Carbin 2019); pruning by
   size (Han et al. 2015); rescaling that leaves a ReLU network's function unchanged
   (Neyshabur et al. 2015).

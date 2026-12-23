@@ -2,13 +2,18 @@
 
 **In the repository:**
 [`ParityZigzag.lean`](ParityZigzag.lean),
-note [`README.md`](README.md),
 notebook [`parity_zigzag.ipynb`](parity_zigzag.ipynb).
 For the section on distilling:
 [`Amplification.lean`](../../connection-to-double-descent/amplification/Amplification.lean),
 note [`amplification.md`](../../connection-to-double-descent/amplification/README.md),
 notebook [`amplification.ipynb`](../../connection-to-double-descent/amplification/amplification.ipynb).
 **You need:** the chapters [Slope](../../the-squiggly-line-theorem/slope/README.md), [Folds](../../connection-to-the-wind-tunnel/folds/README.md) and [Depth against width](../../fundamentals-depth-against-width/depth-against-width/README.md).
+
+> **Why it matters.** A connection to a famous open question about computers is worth stating only with
+> its limits.
+>
+> **Where it fits.** An aside on what a method like this one is not expected to settle. It is not a step
+> of the argument.
 
 This chapter looks for a connection between the squiggly line and P versus NP, a
 famous open question about computers. Nothing in it is progress on that question.
@@ -59,7 +64,7 @@ of bits that are on: 0, 1/4, 1/2, 3/4, 1.
 - After the first layer: 0, 1/2, 1, 1/2, 0.
 - After the second layer: 0, 1, 0, 1, 0. That is the parity, from four neurons.
 
-![Diagram of the example, a schematic drawn by a notebook from the chapter's numbers: the tent layer sending the shares 0, 1/4, 1/2, 3/4, 1 of four bits to 0, 1/2, 1, 1/2, 0, the same tent sending 0, 1/2, 1 to 0, 1, 0, and the two layers together giving the zigzag 0, 1, 0, 1, 0, which is the parity of the count.](../../fundamentals-bias-and-variance/bias-and-variance/diagram-tent-layers.png)
+![Diagram of the example, a schematic drawn by a notebook from the chapter's numbers: the tent layer sending the shares 0, 1/4, 1/2, 3/4, 1 of four bits to 0, 1/2, 1, 1/2, 0, the same tent sending 0, 1/2, 1 to 0, 1, 0, and the two layers together giving the zigzag 0, 1, 0, 1, 0, which is the parity of the count.](diagram-tent-layers.png)
 
 *Diagram of the example above, drawn from its numbers by the notebook [`diagrams.ipynb`](../../fundamentals-bias-and-variance/bias-and-variance/diagrams.ipynb); it is a schematic, not a measurement. Look at the right panel: the output crosses one half at every step, so the zigzag has one tooth for each pair of counts.*
 

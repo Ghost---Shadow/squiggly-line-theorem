@@ -4,6 +4,13 @@
 **Experiments:** [`kernel_trick.ipynb`](kernel_trick.ipynb), with its [predictions](PREDICTIONS-kernel-trick.md), the [later predictions](PREDICTIONS-kernel-trick-proved-theorems.md) for Theorem 11 and [results](kernel_trick_results.json).
 **In the repository:** the chapters [The lift](../the-lift/README.md) and [Same kernel, same predictions](../../connection-to-similarity-and-counting/same-kernel/README.md).
 
+> **Why it matters.** A line that looks squiggly in the input is flat in a larger space. That is why
+> linear methods can fit curves.
+>
+> **Where it fits.** The full page behind [The lift](../the-lift/README.md). [The Fourier lift: Fourier
+> features, position signals and convolution](../fourier-lift/README.md) chooses sines and cosines as
+> the features.
+
 > A model that is linear in its weights draws a squiggly line in the input,
 > and that line is a flat plane in a longer list of features, the lift. To fit
 > it you never need the list: you need only the kernel, the overlap of two

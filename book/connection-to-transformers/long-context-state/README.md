@@ -1,5 +1,11 @@
 # Long context: putting less in, and carrying a state
 
+> **Why it matters.** Carrying a state forward avoids reading the past again, at a price. These notes
+> set out what is and is not exact.
+>
+> **Where it fits.** The notes behind [Putting less in](../putting-less-in/README.md) and [A state
+> instead of a context](../a-state-instead-of-a-context/README.md), a tool page.
+
 Written on 2 Dec 2026, in the order of work of `CLAUDE.md`: this page is step 1 (plain English),
 [`book/connection-to-transformers/keeping-what-was-computed/LongContextState.lean`](../keeping-what-was-computed/LongContextState.lean)
 is step 2. The items are D3, D2 (twice), E1 and E2 of

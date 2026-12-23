@@ -4,6 +4,13 @@
 **Experiments:** [`egg_carton_transformer.ipynb`](../the-egg-carton/egg_carton_transformer.ipynb), diagrams in [`diagrams_egg_carton_transformer.ipynb`](diagrams_egg_carton_transformer.ipynb).
 **In the repository:** what follows from it, [`thinned-keys.md`](../../connection-to-transformers/thinned-keys/README.md); the other model, [`position-score-transformer.md`](../../connection-to-transformers/position-score-transformer/README.md).
 
+> **Why it matters.** The egg carton looks like a toy. It turns up inside attention, as the way a head
+> can store where its tokens are.
+>
+> **Where it fits.** A tool that applies the egg carton to a model people use. It follows the surface
+> pages, and [A continuous Q, K and V: thinning the
+> keys](../../connection-to-transformers/thinned-keys/README.md) takes it further.
+
 > The **egg carton transformer** stores the position part of a head as waves: for each
 > channel a frequency, an amplitude and a phase for `Q` and for `K`. Its score `Q @ K.T`
 > is then an egg carton over the position of the query and the position of the key, and
@@ -19,8 +26,9 @@ the theorems about the score, one at a time: the statement in plain words and in
 Lean, the idea of the proof, and a picture. Section 9 is what was measured, and Section 10 what is not shown. Read a theorem's plain words first and its Lean statement only if you
 want the exact hypotheses.
 
-**Prerequisites.** **You need:** the chapters [The theorem for sines](../../the-squiggly-line-theorem/the-sine/README.md) (the sine), 36 (the softmax), 50 (the egg
-carton) and 54 (rotary positions).
+**Prerequisites.** **You need:** the chapters [The theorem for sines](../../the-squiggly-line-theorem/the-sine/README.md) (the sine),
+[Attention](../../fundamentals-attention/attention/README.md) (the softmax), [The egg carton](../../connection-to-egg-cartons/the-egg-carton/README.md) and
+[Positions that carry over](../../connection-to-transformers/positions-that-carry-over/README.md) (rotary positions).
 
 **Markers.** Each statement is marked. **Proved**: checked by Lean in the file above.
 **Measured**: a number from the notebook. **Recollected**: from memory or from the
@@ -544,6 +552,22 @@ the chapter [The theorem for sines](../../the-squiggly-line-theorem/the-sine/REA
 within a quarter of a wave, half the distance an egg carton term needs, because moving
 the query forward and the key back changes the gap twice as fast.
 
+In Lean, the rotary score is the function `amplitude × cos(frequency × (i - j) + phase)`:
+
+```lean
+theorem rotary_score_covers_its_band_within_a_quarter_wave
+    (amplitude phase : ℝ)
+    {frequency : ℝ}
+    (frequency_pos : 0 < frequency) :
+    let rotary_score : Model SurfaceInput := fun positions =>
+      amplitude * cos (frequency * (positions.1 - positions.2) + phase)
+    let quarter_wave := π / (2 * frequency)
+    COVERS_WITHIN rotary_score quarter_wave (GET_SINE_BAND amplitude) := by
+```
+
+*In words:* the rotary score takes every value of its band within a quarter wave of any pair of
+positions. A sine needs half a wave of the gap, and the query and the key each walk half of it.
+
 ### How this meets the squiggly line
 
 Slope and nearness (the chapters [Slope](../../the-squiggly-line-theorem/slope/README.md) and [Nearness](../../the-squiggly-line-theorem/nearness/README.md)), for a surface (the chapter [The egg carton](../the-egg-carton/README.md)). The head is the egg
@@ -573,6 +597,10 @@ The predictions were written before the notebook existed
 the loss at the start was the same at every squeeze (within 1.3 standard errors).
 
 ![Graph of measured numbers in three panels against the squeeze factor: the largest slope of the score surface with its bound, the mean nearest distance with the reach bound, and the loss at the start with error bars.](../the-egg-carton/egg-carton-transformer-three-parts.png)
+
+With eight equal channels and no dominant one, the mean nearest distance times the squeeze was still
+constant, to 1.0% (**measured**), as the statement about the share of the draws says
+([closer, in distribution](../hyper-egg-carton-reach/README.md)).
 
 **Two predictions failed.** On whole-number positions the nearest distance did not fall
 with the squeeze: 2.44, 2.52, 4.21, 6.54, 6.39, 3.49 at squeezes 1 to 32. And one trained
@@ -696,4 +724,4 @@ Two failed predictions on this page are original; the theorems and the parts of 
 - [@leethorp2021fnet]
 - [@su2021roformer]
 
-Previous: [The egg carton](../the-egg-carton/README.md) · Next: [Folds](../../connection-to-the-wind-tunnel/folds/README.md)
+Previous: [The theorem for any function](../../the-squiggly-line-theorem/any-function/README.md) · Next: [Folds](../../connection-to-the-wind-tunnel/folds/README.md)

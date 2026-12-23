@@ -8,6 +8,12 @@ notes [`long-context.md`](../long-context/README.md) and
 notebook [`long_context.ipynb`](../positions-that-carry-over/long_context.ipynb).
 **You need:** the chapters [Averages](../../a-map/averages/README.md) and [Attention](../../fundamentals-attention/attention/README.md), and the chapter [Positions that carry over](../positions-that-carry-over/README.md) for positions.
 
+> **Why it matters.** A model writing one token at a time can avoid repeating its work. This page says
+> when the shortcut is exact and where it stops being so.
+>
+> **Where it fits.** The third of the long context chapters. [Long context: the dropped share and the
+> key-value cache](../long-context/README.md) has two of the proofs in plain words.
+
 A language model that writes one token at a time looks at all the earlier
 tokens again for every new one. This chapter is about two ways to avoid doing
 that work twice. The first is to keep what was computed for the earlier
@@ -232,8 +238,8 @@ the chapter [The prompt: saying it again, and working in steps](../the-prompt/RE
 
 This chapter has no slope and no distance, and it is not a squiggly line
 statement. Both results are exact: the cache returns the same numbers as
-recomputing, and the merge returns the same output. That is the average of
-part VI (the chapters [Averages](../../a-map/averages/README.md) and [Attention](../../fundamentals-attention/attention/README.md)) used as an identity, not a bound. Where a cache
+recomputing, and the merge returns the same output. That is the average
+(the chapters [Averages](../../a-map/averages/README.md) and [Attention](../../fundamentals-attention/attention/README.md)) used as an identity, not a bound. Where a cache
 is made coarser by moving values and not by merging equal ones, the price is a
 slope times a distance, as in `snapping_moves_output_at_most_slope_times_distance`
 (the chapter [Hard choices and temperature](../../connection-to-similarity-and-counting/hard-choices-and-temperature/README.md)). That is a different statement, and it is not proved here for a

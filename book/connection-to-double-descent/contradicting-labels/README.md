@@ -6,6 +6,12 @@ the follow-up runs are in [`contradicting_labels_followup.ipynb`](contradicting_
 [their predictions](PREDICTIONS-contradicting-labels-followup.md).
 **In the repository:** the pages this one leans on are [Double descent](../double-descent/README.md), [noise on the curve](../noise-on-double-descent/README.md) and [finding wrong labels](../denoising-with-double-descent/README.md).
 
+> **Why it matters.** Data sets do contain the same input with two answers. This page shows what any
+> model must then pay, and what it does instead.
+>
+> **Where it fits.** A limit on fitting, on the side of the Learning claim. It follows [Denoising a
+> dataset with double descent](../denoising-with-double-descent/README.md).
+
 > Give a model the same input twice with two different labels. It can give one answer, so
 > it cannot fit both. With a squared loss it goes to the mean of the two labels, and the
 > loss stops at a floor that no model of any size gets under. With cross-entropy it goes
@@ -728,8 +734,30 @@ between the extra inputs.
 
 So for the researcher who holds two answers to one question: before merging or dropping,
 look for what differed when the answers were written down, and put it in the input. The
-metadata of the page is the cheapest such thing. That advice is **argued** from the three
-proved statements; it was not measured here. Two limits come from the same theorems.
+metadata of the page is the cheapest such thing.
+
+**Measured** on planted contradictions
+([`contradicting_labels_source.ipynb`](contradicting_labels_source.ipynb), with its
+[predictions](PREDICTIONS-contradicting-labels-source.md), all four of which held). Forty inputs are
+labelled by source 0 with `sin(3x)` plus noise 0.05, and 20 of them a second time by source 1. A
+network reads the input, and either nothing else or the source as a second input, and is asked at
+source 0. The error is the mean squared vertical error against `sin(3x)`, median of 10 draws of the
+data:
+
+| how source 1 answers | without the source | with the source |
+|---|---|---|
+| by another rule, `sin(3x) + 1` | 0.115 | 0.0016 |
+| wrong by `± 1`, a random sign at each input | 0.127 | 0.0095 |
+| the same errors, the source tag decided by a coin (control) | 0.127 | 0.170 |
+
+In the first case the same network, asked at source 1, was also right about the other rule (error
+0.0021). The control shows that the gain is from what the input says: a tag that says nothing made
+the model worse, not better. So the advice holds in this setting (one dimension, one network of two
+layers of 64, one seed per draw). It was not tried on a source that is only partly the reason.
+
+![Three panels with data points, the true curve and two fits. Where source 1 follows another rule or makes random errors, the fit with the source tag follows the true curve and the fit without it runs halfway to the second labels. Where the tag is decided by a coin, the tagged fit is as far from the curve as the other.](two-labels-source-as-input.png)
+
+Two limits come from the same theorems.
 
 - **The extra input must set the two points well apart.** The slope the model needs is the
   difference of the labels over the gap (Theorem 3). A source written as 0 or 1 gives a gap
@@ -780,7 +808,9 @@ fit with a little **weight decay** (ridge, strength 0.001).
   steps of gradient descent from zero gave 0.452 and 0.451, against 0.453 for merging (and 54.9
   and 4 911 for keeping). The strength and the step count were chosen with hindsight on the test
   error, out of five each, so this says what is reachable, not how to find it. Ridge 0.1 gave 1.09
-  and 0.57, and 100 000 steps gave 7.8 and 94.
+  and 0.57, and 100 000 steps gave 7.8 and 94. A model that answers 0 at every input would score about 0.52 on
+  this target (computed from the curve, not run), so merging, the best ridge and the best early stop all do only a
+  little better than no fit: the run shows that they avoid the blow-up, not that they fit the curve.
 
 ![Left: difference of the two outputs of the network against the gap, for three strengths of weight decay: all fall to zero at small gaps, with no order between the strengths. Right: median test error on a log scale for keep, merge, best ridge and best early stop at two gaps: keep is large, the other three are equal near 0.45.](two-labels-follow-up.png)
 - **Do not delete both.** A pair of contradicting labels is the one place where the data
@@ -974,6 +1004,7 @@ No new result: the theorems are known facts about squared loss and cross-entropy
 - **New proof in Lean.** The split of squared loss into the loss against the mean label and the spread within inputs, and the lower bound for two labels a gap apart; the proofs checked by Lean (`loss_on_repeated_inputs_is_the_loss_against_the_mean_labels_plus_the_spread`, `two_labels_a_gap_apart_cost_at_least_half_the_square_of_what_the_slope_cannot_cover`) were written for this book. **proved**.
 - **Negative result.** Follow-up predictions that failed: an eighth of the rate would swing less than a tenth as much and reach the floor in 20 000 steps (it had not arrived), a stronger weight decay would give up at a larger gap (the largest gaps were 0.006, 0.003 and 0.006), 5 000 steps were enough for the giving up at 0.003 (with 20 000 the network fitted both labels), and the difference-based noise estimate would be 0.035 to 0.1 (it was 0.112). **failed**.
 - **New measurement.** At rate 0.01 the swing of the score at a contradicted input sits at rate × sharpness 1.97, and at half the rate the two points reach `2 log 2` to 0.00003. **measured**.
+- **New measurement.** A network told the source of each answer, on 20 planted contradictions among 40 inputs: error 0.0016 against 0.115 when the second source follows another rule, 0.0095 against 0.127 when it makes random errors, and no gain from a tag decided by a coin (0.170; median of 10 draws). **measured**.
 - **Known.** The conditional mean minimises squared loss and what is left is the pure error of regression textbooks; cross-entropy is least at the empirical frequency of each label, and label smoothing is from Szegedy and others (2016).
 
 ## Bibliography

@@ -5,6 +5,33 @@
 note [`README.md`](../fitting-the-noise-without-paying/README.md).
 **You need:** the chapters [Travel](../../why-networks-obey-it/travel/README.md), [The kernel](../../why-networks-obey-it/the-kernel/README.md), [New inputs](../../a-map/new-inputs/README.md) and [Bias and variance](../../fundamentals-bias-and-variance/bias-and-variance/README.md).
 
+> **Why it matters.** A model can fit wrong labels exactly and still predict well. This page shows the
+> split that makes it possible.
+>
+> **Where it fits.** The Learning claim on new data, after [Bias and
+> variance](../../fundamentals-bias-and-variance/bias-and-variance/README.md). [Benign overfitting:
+> fitting the noise without paying for it](../fitting-the-noise-without-paying/README.md) has it in
+> full.
+
+## The main claim
+
+> With junk features of strength `junk_strength`, the damage that fitting
+> the noise does at a new input is at most the size of the overlap
+> divided by `junk_strength`, however weak the noise direction was. The
+> signal term loses at most the fraction `junk_strength / signal_strength`
+> of itself.
+
+**The picture** is in [An example you can do by hand](#an-example-you-can-do-by-hand), and **the Lean statement** is in [The statement](#the-statement).
+
+The pages after this one are details, and optional:
+
+- [Benign overfitting: fitting the noise without paying for it](../fitting-the-noise-without-paying/README.md)
+- [Pruning and forgetting](../pruning-and-forgetting/README.md)
+- [Stubbornness and steadfastness: two orders, one ellipse](../stubborn-and-steadfast/README.md)
+- [Lottery tickets: what pruning costs](../lottery-ticket/README.md)
+- [The dimpled manifold](../the-dimpled-manifold/README.md)
+- [The dimpled manifold: what training does to the slope off the data](../dimpled-manifold/README.md)
+
 ## The idea
 
 Big networks fit their training labels exactly, mistakes and all, and

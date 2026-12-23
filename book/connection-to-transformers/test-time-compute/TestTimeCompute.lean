@@ -56,16 +56,20 @@ theorem averaging_correlated_samples_stalls_at_the_shared_part
     (truth bias : ℝ)
     {noise_variance shared_share : ℝ}
     (noise_has_mean :
-      ∀ sample, Integrable (fun outcome => noise outcome sample) sampling_distribution)
+      ∀ sample, Integrable (fun outcome => noise outcome sample)
+          sampling_distribution)
     (noise_mean_zero :
       ∀ sample, ∫ outcome, noise outcome sample ∂sampling_distribution = 0)
     (products_have_mean :
-      ∀ sample other, Integrable (fun outcome => noise outcome sample * noise outcome other)
+      ∀ sample other, Integrable
+          (fun outcome => noise outcome sample * noise outcome other)
         sampling_distribution)
     (noise_is_correlated :
       ∀ sample other,
-        ∫ outcome, noise outcome sample * noise outcome other ∂sampling_distribution
-          = if sample = other then noise_variance else shared_share * noise_variance) :
+        ∫ outcome, noise outcome sample * noise outcome other
+            ∂sampling_distribution
+          = if sample = other then noise_variance
+              else shared_share * noise_variance) :
     let sample_count : ℝ := Fintype.card Samples
     let average_of_samples : Outcomes → ℝ :=
       fun outcome => (∑ sample, (truth + bias + noise outcome sample)) / sample_count
@@ -198,15 +202,18 @@ theorem average_of_samples_keeps_the_bias_and_divides_the_noise_by_the_count
     (truth bias : ℝ)
     {noise_variance : ℝ}
     (noise_has_mean :
-      ∀ sample, Integrable (fun outcome => noise outcome sample) sampling_distribution)
+      ∀ sample, Integrable (fun outcome => noise outcome sample)
+          sampling_distribution)
     (noise_mean_zero :
       ∀ sample, ∫ outcome, noise outcome sample ∂sampling_distribution = 0)
     (products_have_mean :
-      ∀ sample other, Integrable (fun outcome => noise outcome sample * noise outcome other)
+      ∀ sample other, Integrable
+          (fun outcome => noise outcome sample * noise outcome other)
         sampling_distribution)
     (noise_is_uncorrelated :
       ∀ sample other,
-        ∫ outcome, noise outcome sample * noise outcome other ∂sampling_distribution
+        ∫ outcome, noise outcome sample * noise outcome other
+            ∂sampling_distribution
           = if sample = other then noise_variance else 0) :
     let sample_count : ℝ := Fintype.card Samples
     let average_of_samples : Outcomes → ℝ :=
@@ -254,7 +261,8 @@ theorem doubling_the_samples_halves_the_noise_part
     (noise_variance : ℝ)
     {sample_count : ℝ}
     (sample_count_is_positive : 0 < sample_count) :
-    noise_variance / (2 * sample_count) = (noise_variance / sample_count) / 2 := by
+    noise_variance / (2 * sample_count)
+        = (noise_variance / sample_count) / 2 := by
   field_simp
 
 /-- **How many samples a target needs.** The noise part is at most `target`
@@ -263,7 +271,8 @@ theorem sample_count_for_a_target_noise_part
     {noise_variance sample_count target : ℝ}
     (sample_count_is_positive : 0 < sample_count)
     (target_is_positive : 0 < target) :
-    noise_variance / sample_count ≤ target ↔ noise_variance / target ≤ sample_count := by
+    noise_variance / sample_count ≤ target
+        ↔ noise_variance / target ≤ sample_count := by
   -- Multiplying out, both sides say `noise_variance ≤ target * sample_count`.
   rw [div_le_iff₀ sample_count_is_positive, div_le_iff₀ target_is_positive,
     mul_comm]
@@ -278,7 +287,8 @@ set of wrong answers is the chance for one try, to the power of the number of
 tries. -/
 theorem chance_that_every_try_fails_is_the_failure_chance_to_the_power_of_tries
     {Answers : Type*} [MeasurableSpace Answers]
-    (answer_distribution : Measure Answers) [IsProbabilityMeasure answer_distribution]
+    (answer_distribution : Measure Answers) [IsProbabilityMeasure
+        answer_distribution]
     (wrong_answers : Set Answers)
     (try_count : ℕ) :
     let independent_tries : Measure (Fin try_count → Answers) :=
@@ -297,7 +307,8 @@ theorem chance_that_every_try_fails_falls_geometrically
     {success_chance : ℝ}
     (success_chance_is_at_most_one : success_chance ≤ 1)
     (try_count : ℕ) :
-    (1 - success_chance) ^ try_count ≤ Real.exp (-(try_count * success_chance)) := by
+    (1 - success_chance) ^ try_count
+        ≤ Real.exp (-(try_count * success_chance)) := by
   -- Idea: `1 - x ≤ exp (-x)` (the tangent line of `exp` at 0), raised to the
   -- power `try_count`.
   have one_try : 1 - success_chance ≤ Real.exp (-success_chance) := by
@@ -321,7 +332,8 @@ theorem enough_tries_make_failure_as_rare_as_wanted
     (success_chance_is_at_most_one : success_chance ≤ 1)
     (allowed_failure_is_positive : 0 < allowed_failure)
     (try_count : ℕ)
-    (enough_tries : Real.log (1 / allowed_failure) / success_chance ≤ try_count) :
+    (enough_tries : Real.log (1 / allowed_failure) / success_chance
+        ≤ try_count) :
     (1 - success_chance) ^ try_count ≤ allowed_failure := by
   -- Idea: the chance is at most `exp (-(try_count × success_chance))`, and the
   -- assumed count makes that at most `exp (-log (1 / allowed_failure))`, which

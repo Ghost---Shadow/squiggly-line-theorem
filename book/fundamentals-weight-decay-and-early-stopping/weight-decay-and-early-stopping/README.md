@@ -4,16 +4,22 @@
 **Experiments:** [`weight_decay_and_early_stopping.ipynb`](weight_decay_and_early_stopping.ipynb), with the predictions written before its new runs in [`PREDICTIONS-weight-decay.md`](PREDICTIONS-weight-decay.md); [`when_to_stop.ipynb`](when_to_stop.ipynb).
 **In the repository:** the page [When to stop training](../when-to-stop/README.md) has the stopping rules in full.
 
+> **Why it matters.** Three habits that fight overfitting turn out to act in the same way on a simple
+> model, so choosing between them is less mysterious.
+>
+> **Where it fits.** A fundamental on the Learning side. [When to stop training: what can be said
+> formally](../when-to-stop/README.md) takes up stopping by itself.
+
 > Weight decay, early stopping and a bigger model all fight overfitting.
 > In a model linear in its weights, each adds a floor to the strength of
 > every pattern, so that weak patterns are left mostly alone. For weight
 > decay this is an equality: the share `decay / (strength + decay)` of the
-> error is left. For early stopping it is an inequality: stopping after
+> error is left. For early stopping, with learning rate times strength at most one, it is an inequality: stopping after
 > `t` steps leaves no more than weight decay `1 / (learning_rate × t)`
 > leaves, and at most 1/2 less. For a bigger model it holds at new inputs,
 > when the extra features are equally strong in every direction.
 >
-> All of that is **proved** in Lean. None of it is proved for a neural
+> All of that is **proved** in Lean, pattern by pattern (the bigger model for a signal pattern plus a noise pattern). None of it is proved for a neural
 > network that trains all its layers. On one small tanh network the two
 > habits, matched, gave test errors 1 percent apart at the step
 > chosen on held-out data (**measured**, one seed).
@@ -30,6 +36,17 @@ only if you want the exact hypotheses.
 **Markers.** Each claim is marked **proved** (a Lean theorem, named),
 **measured** (from a notebook), **argued** (a reason in words),
 **recollected** (from the literature, not checked here) or **open**.
+
+## The main claim
+
+> In a model linear in its weights, weight decay, early stopping and a bigger model each add a
+> floor to the strength of every pattern, so that weak patterns are left mostly alone.
+
+**The picture** is in [1. The idea](#1-the-idea), and **the Lean statement** is in [7. What weight decay leaves](#7-what-weight-decay-leaves).
+
+The pages after this one are details, and optional:
+
+- [When to stop training: what can be said formally](../when-to-stop/README.md)
 
 ## 1. The idea
 
@@ -128,7 +145,7 @@ chapter [Dropout, noise and other regularisers](../../fundamentals-dropout-noise
 ## 4. A bigger model adds a floor
 
 **In plain words.** Give a model extra "junk" features, equally strong in
-every direction of the outputs. It then fits the labels exactly, and at a new
+every direction of the outputs. If the error at the start is a signal pattern plus a noise pattern, the model fits the labels exactly, and at a new
 input it answers as if every strength had been raised by the junk strength.
 The noise can move the answer by at most a cap that shrinks as the junk grows.
 
@@ -175,8 +192,8 @@ the noise part is capped by the junk strength alone.
 
 **Why it is true.** Strengths of features set side by side add
 (`strengths_add`). So each pattern of the real features has strength
-`strength + junk_strength` in the whole model. The nearest fit divides by
-that total (`split_fit_fits_signal_and_noise`), and its answer at a new input
+`strength + junk_strength` in the whole model. The split fit divides each pattern
+by its total and fits the labels (`split_fit_fits_signal_and_noise`), and its answer at a new input
 is read off (`answer_of_split_fit_at_a_new_input`). The cap is Cauchy-Schwarz
 (`noise_damage_at_a_new_input_is_at_most_its_cap`). This is benign
 overfitting [@bartlett2020benign] in a clean case.
@@ -225,7 +242,8 @@ weights.
 applied to the error at the start is `kernel_strength` times that error.
 
 **Why it is true.** The two pulls balance there (Section 6), so the step is
-zero. The theorem does not say that descent gets there from the start.
+zero. The theorem does not say that descent gets there from the start; that is
+**proved** [below](#also-proved-where-descent-with-decay-goes-spare-features-and-the-kept-share).
 
 ![Distance of the weights from the formula fit against steps of gradient descent with decay, on log axes. For a residual along one direction the distance falls to about 1e-15. For a mixed residual, the control, it levels off well above zero.](decay-steps-come-to-rest.png)
 
@@ -234,8 +252,8 @@ from the start ended 4.2e-16 away. With the residual mixed from two
 directions (control) one step moved 0.469 and descent ended
 0.957 away. The formula is not the fit then.
 
-> **Key takeaway.** The formula is where training with weight decay stops, for
-> one pattern.
+> **Key takeaway.** For one pattern, a training step with
+> weight decay does not move the formula fit.
 
 ## 6. The resting point
 
@@ -368,7 +386,7 @@ residual (control) the true weight-decay fit differed by up to 4.01.
 
 ## 9. Early stopping cuts at least as hard
 
-**In plain words.** After `step_count` steps at rate `rate` per step, the
+**In plain words.** After `step_count` steps at a rate `rate` per step between 0 and 1, the
 share of the error left is at most `1 / (1 + step_count × rate)`.
 
 ```lean
@@ -404,7 +422,7 @@ matched share minus stopped share was 0. At rate 1.9, which breaks
 ## 10. The two differ by at most a half
 
 **In plain words.** The share the matched weight decay leaves is above the
-share early stopping leaves by at most 1/2. With Section 9: `0 ≤ gap ≤ 1/2`.
+share early stopping leaves by at most 1/2. With Section 9: `0 ≤ gap ≤ 1/2`, for a rate per step between 0 and 1.
 
 ```lean
 theorem early_stopping_and_its_matching_weight_decay_differ_by_at_most_a_half
@@ -536,8 +554,8 @@ Sections 4 to 11 say what the habits do. They do not say **when to stop**, or
 how big a decay to use. The next eight theorems are about stopping. The page
 [When to stop training](../when-to-stop/README.md) has them in more detail.
 
-**In plain words.** Along one pattern the label is a signal `a` plus noise of
-variance `σ²`. A fit that has learned a share `f` of the label, signal and
+**In plain words.** Along one pattern the label is a signal `a` plus noise of mean
+zero and variance `σ²`. A fit that has learned a share `f` of the label, signal and
 noise alike, has expected squared error `(1 − f)² a² + f² σ²`.
 
 ```lean
@@ -584,7 +602,7 @@ theorem best_share_to_learn_is_signal_over_signal_plus_noise
           best_error ≤ GET_PATTERN_ERROR signal noise_variance learned_share := by
 ```
 
-*Read aloud:* learn signal over signal plus noise of the label.
+*Read aloud:* learn the share squared signal over squared signal plus noise variance.
 
 By hand, with `a = 0.4` and `σ² = 0.04`:
 
@@ -695,8 +713,8 @@ theorem stopping_when_the_residual_reaches_the_noise_level_costs_at_most_twice_t
 
 This is Morozov's discrepancy principle, pattern by pattern (**recollected**).
 
-**Why it is true.** The best error equals the signal times the share still to
-learn squared. The noise let in adds at most that much again.
+**Why it is true.** The best error equals the squared signal times the
+square of the share left at the noise-level stop. The noise let in adds at most that much again.
 
 ![Error over best error against signal divided by noise, for the noise-level rule it stays below 2; the control that stops at a quarter of the noise variance goes far above 2 for small signals.](stopping-at-noise-level-at-most-twice.png)
 
@@ -746,8 +764,8 @@ theorem one_step_count_for_all_patterns_costs_at_most_unlearned_signal_plus_nois
       ≤ unlearned_signal + noise_of_the_strong_patterns + noise_let_in_by_the_weak_patterns := by
 ```
 
-*Read aloud:* a window of step counts serves all patterns when signal and noise
-separate by strength.
+*Read aloud:* at any step count the total error is at most the
+unlearned signal plus the noise let in by strong and weak patterns.
 
 **Why it is true.** Bound each strong pattern by the slowest strong one
 (`signal_pattern_error_is_at_most_slowest_shrink_squared_signal_plus_noise`)
@@ -761,8 +779,8 @@ and each weak one by the fastest weak one
 more than 4 standard errors. With signal in the weak patterns too (control) it
 exceeded the bound by up to 2.66.
 
-> **Key takeaway.** Stopping works best when the signal is strong and the noise
-> is spread over weak patterns.
+> **Key takeaway.** The bound is small when the strong patterns are
+> learned before the weak ones let in much noise.
 
 ## 18. Held-out data
 
@@ -798,13 +816,13 @@ broke the bound. The bound is loose: the median estimate error was 0.120
 against a median best error of 0.0115. Claiming a tenth of the estimate
 error (control) was broken by 27 data sets.
 
-> **Key takeaway.** Held-out data is safe, and in practice much better than its
+> **Key takeaway.** An accurate held-out estimate is safe, and in this run did much better than its
 > guarantee.
 
 ## 19. A small gradient
 
-**In plain words.** If the kernel keeps at least `floor` of every length, the
-weights are within `gradient / floor` of the fully trained ones.
+**In plain words.** If `A.T @ A`, which acts on changes of the weights, keeps at least `floor` of every
+length, the weights are within `gradient length / floor` of any weights where the gradient is zero.
 
 ```lean
 theorem small_gradient_means_close_to_the_fully_trained_weights
@@ -840,7 +858,7 @@ ceiling. With a floor claimed ten times too large (control) it did.
 | Stop when the training residual falls to the noise level (discrepancy principle) | the noise level | pattern by pattern: half the best number of steps, at most twice the best error (**proved**, Sections 15 and 16) |
 | Stop at the step with the smallest error on held-out data | data set aside | within twice the estimate's error of the best step (**proved**, Section 18) |
 | One step count in a window | that the strong patterns carry the signal | Section 17's bound (**proved**) |
-| Stop when the gradient is small | a floor on the kernel | near the fully trained weights (**proved**, Section 19) |
+| Stop when the gradient is small | a floor on `A.T @ A` in weight space | near the fully trained weights (**proved**, Section 19) |
 
 **Measured** ([`when_to_stop.ipynb`](when_to_stop.ipynb): 40 points, 200 wave
 features, noise 0.2, 300 data sets, one run, predictions written first). The
@@ -898,12 +916,76 @@ Over all 12 step counts the two functions differed by 0.010 to 0.062 (root mean 
 - A small gradient tells you training has finished, not that you should have
   finished (**proved**).
 
+## Also proved: where descent with decay goes, spare features, and the kept share
+
+In [`DecayAndSpare.lean`](DecayAndSpare.lean) (**proved**).
+
+**Descent with decay tends to the ridge fit**, from any start, along every direction, including those of strength zero, for `learning_rate × (|predict|² + decay) < 2`. The ridge fit is the point where the two pulls balance.
+
+```lean
+theorem descent_with_decay_tends_to_the_ridge_fit_along_every_direction
+    [FiniteDimensional ℝ Weights]
+    (predict : Weights →L[ℝ] Outputs) (labels : Outputs)
+    (learning_rate decay : ℝ) (learning_rate_is_positive : 0 < learning_rate)
+    (decay_is_positive : 0 < decay)
+    (step_is_under_the_edge : learning_rate * (‖predict‖ ^ 2 + decay) < 2)
+    (start_weights ridge_fit any_weights : Weights)
+    (pulls_balance : (adjoint predict) (labels - predict ridge_fit)
+      = decay • (ridge_fit - start_weights)) :
+    Tendsto (fun step_count =>
+        (TAKE_DECAY_STEP predict labels learning_rate decay start_weights)^[step_count]
+          any_weights)
+      atTop (𝓝 ridge_fit) := by
+```
+
+It is true because along each eigenvector of the model the distance to the fit is multiplied by `1 − learning_rate × (strength + decay)`, of size under one.
+
+**Tight spare features of strength `decay` answer as ridge does, for any labels.** Section 4 asks for one pattern; this does not. The last line says that any other fit is longer by the squared length of its difference, so this fit is the one shortest fit.
+
+```lean
+theorem tight_spare_features_of_strength_decay_answer_as_ridge_does_for_any_labels
+    (predict : Weights →L[ℝ] Outputs) (spare : SpareWeights →L[ℝ] Outputs)
+    (decay : ℝ) (decay_is_positive : 0 < decay)
+    (spare_is_tight : ∀ pattern, spare ((adjoint spare) pattern) = decay • pattern)
+    (labels : Outputs) (ridge_weights : Weights)
+    (pulls_balance : (adjoint predict) (labels - predict ridge_weights)
+      = decay • ridge_weights) :
+    let alpha := decay⁻¹ • (labels - predict ridge_weights)
+    let spare_weights := (adjoint spare) alpha
+    predict ridge_weights + spare spare_weights = labels
+      ∧ ∀ (weights : Weights) (other_spare : SpareWeights),
+          predict weights + spare other_spare = labels →
+            ‖weights‖ ^ 2 + ‖other_spare‖ ^ 2
+              = ‖ridge_weights‖ ^ 2 + ‖spare_weights‖ ^ 2
+                + (‖weights - ridge_weights‖ ^ 2
+                  + ‖other_spare - spare_weights‖ ^ 2) := by
+```
+
+It is true because the ridge weights and the spare weights are both made from one vector of errors, so any move that changes no answer is at right angles to them.
+
+**The kept share is `ratio / (1 + ratio)`**, with `ratio = strength / decay`, and it lies between half of and all of `min(ratio, 1)`.
+
+```lean
+theorem the_kept_share_is_between_half_of_and_all_of_the_smaller_of_ratio_and_one
+    (strength decay : ℝ) (strength_is_not_negative : 0 ≤ strength)
+    (decay_is_positive : 0 < decay) :
+    let ratio := strength / decay
+    let kept := GET_KEPT_SHARE strength decay
+    kept = ratio / (1 + ratio)
+      ∧ min ratio 1 / 2 ≤ kept
+      ∧ kept ≤ min ratio 1 := by
+```
+
+![Left: the distance to the ridge fit against steps for 20 problems with more weights than equations, falling to 1e-10. Right: the kept share against strength over decay, between min of ratio and 1 and half of it.](decay-tends-to-ridge.png)
+
+**Measured** ([`decay_and_spare.ipynb`](decay_and_spare.ipynb), one seed, [prediction](PREDICTIONS-decay-tends-to-ridge.md) held): all 20 runs came within 1e-10 of their starting distance.
+
 ## How this meets the squiggly line
 
 This uses the kernel and the one factor per step of the chapters [The kernel](../../why-networks-obey-it/the-kernel/README.md) and [One factor, again and again](../../a-map/one-factor/README.md).
 It also uses travel (the chapter [Travel](../../why-networks-obey-it/travel/README.md)). A weak pattern is a long trip in weight space.
-A short trip can only change the function a little: the change at any input is
-at most the length of its features times the travel (**proved**,
+A short trip can only change the function a little: some weights that fit the labels change
+the answer at any input by at most the length of its features times the travel (**proved**,
 `fit_near_the_start_is_tame_everywhere`, when the kernel reaches every
 pattern). A long trip is allowed to change it much (**argued**; that is an
 upper bound, not a law). Each habit refuses the long trips and takes the short
@@ -976,7 +1058,7 @@ says. (3) By `weight_decay_is_spare_parameters`, `6 / (2 + 1) = 2` and
 
 - Weight decay leaves `decay / (strength + decay)` of a pattern's error
   (**proved**).
-- Stopping after `t` steps leaves at most what decay `1 / (learning rate × t)`
+- With learning rate times strength at most one, stopping after `t` steps leaves at most what decay `1 / (learning rate × t)`
   leaves, and at most 1/2 less (**proved**). For small steps the gap is about a
   fifth at most (**measured**).
 - Counted as the share learned, stopping learns between one and two times what
@@ -1002,6 +1084,9 @@ and the page adds Lean proofs and one small measurement.
   checked by Lean (`early_stopping_leaves_at_most_what_weight_decay_leaves`,
   `early_stopping_and_its_matching_weight_decay_differ_by_at_most_a_half`) were written for
   this book. **proved**.
+- **New proof in Lean.** Descent with decay tends to the ridge fit, tight spare features answer as
+  ridge for any labels, and the kept share is within a factor of two of `min(strength / decay, 1)`.
+  All are textbook facts. **proved**.
 - **Known.** Early stopping acts like ridge regression with penalty 1 / (learning rate × steps)
   (Yao and others 2007; Hoerl and Kennard 1970).
 - **Known.** Spare features that act as a ridge penalty, as in benign overfitting (Bartlett and

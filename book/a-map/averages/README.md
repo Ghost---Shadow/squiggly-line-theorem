@@ -8,7 +8,13 @@
 [`Temperature.lean`](../../connection-to-the-shape-of-a-network/network-slope/Temperature.lean),
 [`Neighbours.lean`](../../connection-to-similarity-and-counting/neighbours/Neighbours.lean).
 **You need:** the chapters [The kernel](../../why-networks-obey-it/the-kernel/README.md), [The lift](../../connection-to-the-shape-of-a-network/the-lift/README.md) and [Three ways to combine slope](../combining-slope/README.md).
-**The proofs, one by one:** part VI, the chapters [Attention](../../fundamentals-attention/attention/README.md) to [Counting](../../connection-to-similarity-and-counting/counting/README.md).
+**The proofs, one by one:** the chapters [Attention](../../fundamentals-attention/attention/README.md) to [Counting](../../connection-to-similarity-and-counting/counting/README.md).
+
+> **Why it matters.** An average never leaves the region its inputs span, and much of modern deep
+> learning is averages.
+>
+> **Where it fits.** A map page, after [Three ways to combine slope](../combining-slope/README.md). [New
+> inputs](../new-inputs/README.md) is next.
 
 ## The idea
 

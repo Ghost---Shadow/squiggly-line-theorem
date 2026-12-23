@@ -5,6 +5,26 @@
 note [`perceptron.md`](../perceptron/README.md).
 **You need:** the chapters [Slope](../../the-squiggly-line-theorem/slope/README.md), [Nearness](../../the-squiggly-line-theorem/nearness/README.md), [Folds](../../connection-to-the-wind-tunnel/folds/README.md) and [The lift](../../connection-to-the-shape-of-a-network/the-lift/README.md).
 
+> **Why it matters.** A classifier also has a line, its boundary, and the distance from the data to it
+> decides how safe an answer is. Three old results are about that distance.
+>
+> **Where it fits.** The squiggly line carried over to classification. It opens the fundamentals, and
+> [The perceptron, XOR and no free lunch: nearness to a boundary](../perceptron/README.md) gives the
+> results in full.
+
+## The main claim
+
+> A perceptron makes at most `(radius / margin)²` mistakes. A flat
+> boundary cannot split XOR, but one lifted feature or one fold can.
+> And over all possible labellings, every guess at an unseen input is
+> right exactly half the time.
+
+**The picture** is in [An example you can do by hand](#an-example-you-can-do-by-hand), and **the Lean statement** is in [The statement](#the-statement).
+
+The pages after this one are details, and optional:
+
+- [The perceptron, XOR and no free lunch: nearness to a boundary](../perceptron/README.md)
+
 ## The idea
 
 The theorem is about the distance from the data to a line. A classifier
@@ -158,7 +178,8 @@ is the lift. One class per corner names the nearest corner
 **Why results about new inputs need an assumption.** With no assumption
 about the labels, a squigglier line is no better than a flat one. It
 helps only when nearby inputs have nearby labels, that is, when the
-truth has bounded slope. Part VII builds on that.
+truth has bounded slope. The pages on new inputs, mapped in
+[New inputs](../../a-map/new-inputs/README.md), build on that.
 
 ## How this meets the squiggly line
 

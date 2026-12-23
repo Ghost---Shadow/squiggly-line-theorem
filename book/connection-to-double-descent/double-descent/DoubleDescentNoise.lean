@@ -77,7 +77,8 @@ theorem uncorrelated_label_noise_has_the_same_variance_along_every_direction
     (direction : Points → ℝ)
     {noise_variance : ℝ}
     (products_have_mean :
-      ∀ point other, Integrable (fun outcome => noise outcome point * noise outcome other)
+      ∀ point other, Integrable
+          (fun outcome => noise outcome point * noise outcome other)
         noise_distribution)
     (noise_is_uncorrelated :
       ∀ point other,
@@ -133,9 +134,11 @@ theorem expected_test_error_is_the_clean_error_plus_noise_variance_times_amplifi
     {noise : Outcomes → Outputs}
     {noise_variance : ℝ}
     (recorded_noise_has_mean :
-      Integrable (fun outcome => inner ℝ influence (noise outcome)) noise_distribution)
+      Integrable (fun outcome => inner ℝ influence
+          (noise outcome)) noise_distribution)
     (recorded_noise_sq_has_mean :
-      Integrable (fun outcome => inner ℝ influence (noise outcome) ^ 2) noise_distribution)
+      Integrable (fun outcome => inner ℝ influence
+          (noise outcome) ^ 2) noise_distribution)
     (recorded_noise_mean_zero :
       ∫ outcome, inner ℝ influence (noise outcome) ∂noise_distribution = 0)
     (recorded_noise_mean_square :
@@ -175,7 +178,8 @@ section Readings
 label noise would gain is the noise variance times the amplification. -/
 theorem gap_to_the_noise_free_curve_is_noise_variance_times_amplification
     {expected_error clean_error noise_variance amplification : ℝ}
-    (error_splits : expected_error = clean_error + noise_variance * amplification) :
+    (error_splits : expected_error
+        = clean_error + noise_variance * amplification) :
     let gap := expected_error - clean_error
     gap = noise_variance * amplification := by
   unfold_named_pieces
@@ -187,7 +191,8 @@ height of the curve above the noise-free curve, divided by the amplification.
 The height alone does not give it: the amplification has to be known. -/
 theorem noise_variance_is_the_gap_over_the_amplification
     {expected_error clean_error noise_variance amplification : ℝ}
-    (error_splits : expected_error = clean_error + noise_variance * amplification)
+    (error_splits : expected_error
+        = clean_error + noise_variance * amplification)
     (amplification_is_positive : 0 < amplification) :
     let gap := expected_error - clean_error
     noise_variance = gap / amplification := by

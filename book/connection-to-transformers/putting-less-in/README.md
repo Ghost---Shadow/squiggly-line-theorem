@@ -10,6 +10,13 @@ notebook [`long_context.ipynb`](../positions-that-carry-over/long_context.ipynb)
 **You need:** the chapters [Averages](../../a-map/averages/README.md), [Capacity and compression](../../connection-to-the-shape-of-a-network/capacity-and-compression/README.md) and [Attention](../../fundamentals-attention/attention/README.md), and the chapter [Ensembles and the ideal denoiser](../../connection-to-ensembles-and-diffusion/ensembles-and-the-denoiser/README.md) for the last remark of
 "What it explains".
 
+> **Why it matters.** Retrieval and summaries shorten what a model reads. Each has a cost, and this page
+> states what can be proved about it.
+>
+> **Where it fits.** The fourth of the long context chapters, after [Keeping what was
+> computed](../keeping-what-was-computed/README.md). [Long context: putting less in, and carrying a
+> state](../long-context-state/README.md) holds the plain English.
+
 A long context is expensive to read, so people read less of it. They fetch a
 few passages instead of the whole library, or they replace the whole history
 by a short summary. This chapter asks what each costs. Two results are proved,
@@ -299,9 +306,8 @@ bound, the worst-case values reach it. On the right, look at where each curve
 meets the 0 on the vertical axis: only at as many summaries as contexts, 4, 8
 and 9. Before that every curve is at 1 or more, as the third statement says.
 
-Run it with `jupyter nbconvert --to notebook --execute --allow-errors --inplace
-book/connection-to-transformers/positions-that-carry-over/long_context.ipynb`. The flag lets every cell run, as
-the last section of the notebook explains.
+Run it with `jupyter nbconvert --to notebook --execute --inplace
+book/connection-to-transformers/positions-that-carry-over/long_context.ipynb`.
 
 ## What is not shown
 

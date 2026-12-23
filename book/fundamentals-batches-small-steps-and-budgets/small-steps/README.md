@@ -4,6 +4,12 @@
 **Experiments:** [`small_steps.ipynb`](small_steps.ipynb), with the predictions written before the first run in [`PREDICTIONS-small-steps.md`](PREDICTIONS-small-steps.md).
 **In the repository:** the fuller chapter [Batches, small steps and budgets](../batches-steps-and-budgets/README.md) quotes some of the same theorems beside batch size and the compute budget.
 
+> **Why it matters.** Many methods prefer a chain of small jumps to one big one. This page proves when
+> that pays and when it does not.
+>
+> **Where it fits.** A tool of the map, used again by the pages on diffusion and annealing. It follows
+> [Batch size and learning rate](../batch-size/README.md).
+
 > Many methods replace one big jump with many small ones. This page
 > proves when that pays. If a step of size `step_size` costs
 > `cost_rate × step_size²`, then `step_count` equal steps over one

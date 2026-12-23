@@ -4,6 +4,13 @@
 **Experiments:** [`symmetries_of_the_weights.ipynb`](symmetries_of_the_weights.ipynb), with its [predictions](PREDICTIONS-symmetries.md) the [follow-up predictions](PREDICTIONS-symmetries-followup.md) and those for the [newly proved theorems](PREDICTIONS-symmetries-proved-theorems.md).
 **In the repository:** the fuller chapter [Symmetry: flat minima and normalisation](../symmetry/README.md) and the chapter [Flat minima](../flat-minima/README.md).
 
+> **Why it matters.** Many settings of the weights draw the same line. Knowing which changes are
+> invisible keeps a measure of the weights from being mistaken for a fact about the model.
+>
+> **Where it fits.** A companion to [Symmetry: flat minima and normalisation](../symmetry/README.md) and
+> [Flat minima: flatter is farther](../flat-minima/README.md). [Two players: the GAN
+> game](../two-players/README.md) follows.
+
 > Many settings of the weights draw the same line. For a layer followed by a normalisation
 > (batch norm, layer norm, RMSNorm, weight normalisation), the size of the weights is one such
 > free setting. So the gradient never points along the weights, plain gradient descent only makes

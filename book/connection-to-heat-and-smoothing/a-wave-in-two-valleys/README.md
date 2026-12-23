@@ -4,6 +4,12 @@
 **Experiments:** [`false_vacuum.ipynb`](false_vacuum.ipynb), with the predictions written before the run in [`PREDICTIONS-false-vacuum.md`](PREDICTIONS-false-vacuum.md) and, for one follow-up, in [`PREDICTIONS-false-vacuum-followup.md`](PREDICTIONS-false-vacuum-followup.md).
 **In the repository:** the chapter [Double descent](../../connection-to-double-descent/double-descent/README.md) has the curve this page is compared with, and the page [Mode connectivity](../../connection-to-the-shape-of-a-network/mode-connectivity/README.md) has a loss with two valleys.
 
+> **Why it matters.** A ball resting in a shallow valley beside a deeper one is a squiggly energy curve.
+> This page asks what a wave does there.
+>
+> **Where it fits.** An aside from physics that reuses the sine results. It is not a step of the
+> argument.
+
 > The picture shows a curve of energy. A ball rests in a shallow valley, called the false
 > vacuum. To its right is a hump, and beyond the hump a deeper valley, the true vacuum.
 > The author's reading (19 Dec 2026): "the picture is of double descent and if we unpack
@@ -410,7 +416,9 @@ slowest (**proved**). On a short stretch the two are close, which is why the loc
 Three predictions of the first run failed through their wording, and stand as failed. Each was written again, with the
 fault named, before a second run on landscapes and a grid not used before
 ([`PREDICTIONS-false-vacuum-rewritten.md`](PREDICTIONS-false-vacuum-rewritten.md),
-[`false_vacuum_rewritten.ipynb`](false_vacuum_rewritten.ipynb), **measured**). All three held.
+[`false_vacuum_rewritten.ipynb`](false_vacuum_rewritten.ipynb), **measured**). All three held. The count of zeros
+was also run on the first run's own landscape, beside the two new ones. The first and third are exact properties
+of the grid equation, so they test the code and not the physics.
 
 - **The count of zeros.** With the state computed as ratios of neighbouring grid values from both walls, so that no value
   is dropped for being small, the `n`-th state had `n` zeros for the lowest 40 states of three landscapes. The plain sign

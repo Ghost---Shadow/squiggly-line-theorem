@@ -7,6 +7,13 @@ travel is the chapter [Travel](../../why-networks-obey-it/travel/README.md) and 
 the chapter [The kernel](../../why-networks-obey-it/the-kernel/README.md). The Lean file for this page is
 [`TravelLoss.lean`](TravelLoss.lean).
 
+> **Why it matters.** The ordinary loss cannot see the vertical and horizontal gap apart. A loss that
+> measures travel can see more.
+>
+> **Where it fits.** A detail of the Learning claim, after [What the loss cannot
+> see](../../the-squiggly-line-theorem/the-blind-loss/README.md) and
+> [Travel](../../why-networks-obey-it/travel/README.md).
+
 Written on 8 Dec 2026, as the plain English that comes before the Lean (step 1 of the order of
 work). Each claim is marked **proved** (in the Lean file above, or the one named), **recollected**
 (from the literature, not checked here) or **open**.

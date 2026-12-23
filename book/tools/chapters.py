@@ -3,12 +3,14 @@
 The file names carry no number (renamed on 18 Dec 2026). The number is the place of the chapter in this list, and this list is the order that the PDF and the web
 version follow. The title carries no number (removed 19 Dec 2026, so that the order can be changed here alone). A new chapter
 is added here.
+
+A page that goes back to early access leaves this list, and its number stays unused, so that the numbers of the
+other chapters, which dated records hold, do not move: 2 and 51 since 23 Dec 2026.
 """
 
 CHAPTERS = [
     (0, "front-and-back-matter/preface/README.md"),
     (1, "the-squiggly-line-theorem/the-sine/README.md"),
-    (2, "the-squiggly-line-theorem/a-model-that-learns/README.md"),
     (3, "the-squiggly-line-theorem/two-distances/README.md"),
     (4, "reading-the-proofs/reading-a-proof/README.md"),
     (5, "the-squiggly-line-theorem/slope/README.md"),
@@ -57,7 +59,6 @@ CHAPTERS = [
     (48, "what-is-not-here/what-is-not-here/README.md"),
     (49, "connection-to-famous-problems/the-waves-of-the-primes/README.md"),
     (50, "connection-to-famous-problems/parity-is-a-zigzag/README.md"),
-    (51, "connection-to-egg-cartons/the-egg-carton/README.md"),
     (52, "connection-to-surfaces-and-waves/the-wave-series/README.md"),
     (53, "connection-to-heat-and-smoothing/heat/README.md"),
     (54, "connection-to-gated-layers/gated-layers/README.md"),

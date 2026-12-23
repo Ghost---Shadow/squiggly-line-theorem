@@ -9,6 +9,27 @@ notes [`batch-size.md`](../batch-size/README.md),
 [`compute-budget.md`](../compute-budget/README.md).
 **You need:** the chapters [The kernel](../../why-networks-obey-it/the-kernel/README.md), [Layers as polarizers](../../connection-to-exotic-hardware-light-and-rubber/polarizers/README.md) and [One factor, again and again](../../a-map/one-factor/README.md).
 
+> **Why it matters.** Batch size, step size and compute are chosen before any run. This page shows what
+> a simple model says about each choice.
+>
+> **Where it fits.** The Learning side, about how training is spent. The three pages after it take one
+> rule each.
+
+## The main claim
+
+> Two small steps on two batches equal one big step on both, minus a term
+> of size `learning_rate²`. Many steps cost less when each step's cost
+> grows as the square of its size. Under a fixed budget, the loss is
+> smallest when the two terms of the loss are equal.
+
+**The picture** is in [An example you can do by hand](#an-example-you-can-do-by-hand), and **the Lean statement** is in [The statement](#the-statement).
+
+The pages after this one are details, and optional:
+
+- [Batch size and learning rate](../batch-size/README.md)
+- [Many small steps](../small-steps/README.md)
+- [Chinchilla: how to split a compute budget](../compute-budget/README.md)
+
 ## The idea
 
 Three rules of practice are about how to spend training. Make the batch
@@ -42,7 +63,7 @@ of `param_count × data_count`. At 20 parameters and 5 data the terms are
 10 and 10 the loss is `0.8 + 0.2 = 1.0`, and at 40 and 2.5 it is
 `0.2 + 0.8 = 1.0`. Both are worse.
 
-![Diagram of the three examples of this chapter, a schematic drawn by a script from the chapter's numbers. Left: two small steps on two batches end at weight 0.39 and one big step ends at 0.4, a gap of 0.01. Middle: the cost of covering distance 1 is 1 in one step, 0.1 in ten steps when the cost is the square of the step, and 1 in ten steps when the cost is the step. Right: the two terms of the loss at 10 and 10, 20 and 5, and 40 and 2.5, summing to 1, 0.8 and 1.](../../fundamentals-the-shortest-trip/the-shortest-trip/diagram-batches-steps-budget.png)
+![Diagram of the three examples of this chapter, a schematic drawn by a script from the chapter's numbers. Left: two small steps on two batches end at weight 0.39 and one big step ends at 0.4, a gap of 0.01. Middle: the cost of covering distance 1 is 1 in one step, 0.1 in ten steps when the cost is the square of the step, and 1 in ten steps when the cost is the step. Right: the two terms of the loss at 10 and 10, 20 and 5, and 40 and 2.5, summing to 1, 0.8 and 1.](diagram-batches-steps-budget.png)
 
 *Diagram of the examples above, drawn from their numbers by `book/fundamentals-the-shortest-trip/the-shortest-trip/diagrams.ipynb`; it is a schematic, not a measurement. In each panel look at the comparison the example makes: the 0.01 gap between the arrows, the short green bar of ten small steps, and the lowest stack, where the two terms are equal.*
 

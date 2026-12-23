@@ -6,6 +6,25 @@
 note [`spectral-bias.md`](../spectral-bias/README.md).
 **You need:** the chapters [The kernel](../../why-networks-obey-it/the-kernel/README.md) and [One factor, again and again](../../a-map/one-factor/README.md).
 
+> **Why it matters.** Training gets the broad shape early and the fine detail late. Knowing why tells
+> you what stopping early will leave out.
+>
+> **Where it fits.** The Learning claim, one direction at a time. [Spectral bias: strong directions
+> first](../spectral-bias/README.md) has the full account.
+
+## The main claim
+
+> Each direction of the error has its own clock, of about
+> `1 / (learning_rate × strength)` steps. A strong direction is learned
+> first, no direction can be hurried, and every direction with some
+> strength is learned in the end.
+
+**The picture** is in [An example you can do by hand](#an-example-you-can-do-by-hand), and **the Lean statement** is in [The statement](#the-statement).
+
+The pages after this one are details, and optional:
+
+- [Spectral bias: strong directions first](../spectral-bias/README.md)
+
 ## The idea
 
 People who train networks see a pattern. Early in training the model has

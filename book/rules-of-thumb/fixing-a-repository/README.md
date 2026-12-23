@@ -1,5 +1,9 @@
 # Fixing the hyperparameters of a repository
 
+> **Why it matters.** Rules are only tested when they are applied to code that runs.
+>
+> **Where it fits.** A working procedure that applies the rules of the pages before it.
+
 > Given a training repository that runs, find every hyperparameter it sets, check each against
 > the rules, change the ones a rule decides, and say of the rest that the rules do not decide
 > them. No number is made up.
@@ -139,7 +143,7 @@ with more batches, or run both settings.
 | Hyperparameter | Rule | The report says | Label |
 |---|---|---|---|
 | `learning_rate`, with `sgd` | O1 | Above the ceiling of `sharpness_after_start`: lower it to half that ceiling. With the start measured alone, the ceiling of the start is used, and the report says that a warm-up may be enough. The report also gives the factor by which the sum of the learning rates falls: a lower rate is not free (R1). **With `clip_norm`:** O1 is proved for steps that are not clipped. If more than one tenth of the steps are clipped (`clipped_share`, margin), or the share is not measured, the rate and the warm-up are not decided by the rules. | **proved** for a model linear in its weights |
-| `learning_rate`, with `sgd` | O2 | The best single step lies between half the ceiling and the ceiling. Below a quarter of the smallest measured ceiling (margin): raise it to half that ceiling, and try a quarter as well: on one network half ended worse than the old rate ([measured](#on-a-second-repository-half-the-ceiling-was-too-much)). Otherwise: left as it was. | **proved** for a model linear in its weights |
+| `learning_rate`, with `sgd` | O2 | The best single step lies between half the ceiling and the ceiling. Below a quarter of the smallest measured ceiling (margin): raise it to half that ceiling, as a hint to test: on one network half ended worse than the old rate ([measured](#a-second-repository-half-the-ceiling-was-too-much)). Otherwise: left as it was. | **proved** for a model linear in its weights |
 | `learning_rate` and `warmup_steps`, with a recurrent model | | Not decided by the rules. O1 to O3 come from a model that is linear in its weights, and the book has a result for one recurrent weight only, none for a network. The rules for [recurrent and state models](../recurrent-and-state-models/README.md) are about forget gates and summaries, not about the learning rate. | |
 | `learning_rate`, with an adaptive optimiser | O6 | Not decided by the rules. O1 and O2 are for gradient descent; an Adam step with no memory has the size of the learning rate whatever the sharpness. For another adaptive optimiser (Adadelta, RMSprop, Adagrad) the checklist has no rule at all, and the report says so. | **proved** for Adam with no memory |
 | `warmup_steps`, with `sgd` | O3 | If the learning rate (the new one, if O1 changed it) is above the ceiling of `sharpness_at_start` and there is no warm-up: add one that starts below half that ceiling. Its length is not decided by the rules. | **argued** |
@@ -355,12 +359,13 @@ written first ([`trial/predictions-E.md`](trial/predictions-E.md)); three seeds,
 **Measured.** The rate that O2 gave ended **worse** than the rate the script had, on each of the
 three seeds (0.059 against 0.050 in the mean), although it was lower after the first epoch. A
 quarter of the ceiling was best. From the ceiling on the runs broke (one seed of three survived at
-1, none at 2). Predictions 1, 4 and 5 failed; 2, 3 and 6 held. In the model that is linear in its
+1 and at 1.22, none at 2; one run at 1.22 gave no finite loss, so the mean of 1.48 there is of two
+seeds). Predictions 1, 4 and 5 failed; 2, 3 and 6 held. In the model that is linear in its
 weights the best single rate lies between half the ceiling and the ceiling
 (`no_learning_rate_shrinks_the_weakest_and_the_strongest_direction_faster_than_the_gap_over_the_sum`,
 **proved** for that model), so **for this network the answer to "is half the right place" is no,
-it is too high**. One network with one optimiser does not fix another number. The report now says
-to try a quarter as well.
+it is too high**. One network with one optimiser does not fix another number. The report now says what
+that one sweep found at a quarter, as an observation of one trial and not as advice.
 
 ### A repository that trains with Adam
 
@@ -371,10 +376,10 @@ about Adam is O14: a warm-up of 2000 steps. Three seeds
 | Test loss per image | after epoch 1 | after epoch 10 |
 |---|---|---|
 | as it was | 127.2 | 105.56 |
-| with the warm-up | 189.0 | 106.51 |
+| with the warm-up | 188.9 | 106.51 |
 
-**Measured**, and all three predictions held: the warm-up cost 0.9% of loss at the end, on each of
-the three seeds. O14 is proved for the size of the first Adam step, not for a gain in loss, and this
+**Measured**, and all three predictions held: the warm-up cost 0.9% of loss at the end in the mean,
+and between 0.6% and 1.3% on each of the three seeds (prediction 2 allowed 1% for the mean). O14 is proved for the size of the first Adam step, not for a gain in loss, and this
 script did not need it. Its learning rate and its weight decay stay not decided.
 
 ### Inside the LSTM
@@ -392,7 +397,9 @@ notebook is [`trial_on_nanogpt.ipynb`](trial_on_nanogpt.ipynb); the predictions,
 any training, are [`trial/predictions-C.md`](trial/predictions-C.md). One seed for each run.
 
 On the repository as it is the tool changed nothing. Three copies were then broken in one way
-each, and the tool named the broken setting in all three and no other (**measured**). Each
+each, and the tool named the broken setting in all three and no other. That the tool names them is
+no test of the rules: the breaks and the expected answers were written after reading the tool's
+code. The test is in the training runs. Each
 break also cost validation loss by more than the margin written beforehand:
 
 | Run | Lowest validation loss | Tool says | Hypothesis |
@@ -483,7 +490,8 @@ hypothesis is held only if it holds on every seed. Test error rates, lowest and 
 ### What is still open
 
 - No trial so far has shown a gain from a change of the report that came back on a second
-  set of runs, except the one of a quarter of the ceiling, which the report did not choose.
+  set of runs. A quarter of the ceiling gained in one sweep of three seeds: the report did not
+  choose it, it was picked after the runs, and it was not run a second time.
 - Half the ceiling was too high on the one network where it was tested. Which share of the
   ceiling is right for a network is **open**: the obstacle is that the sharpness rises during
   training, and the book has no result on how far.

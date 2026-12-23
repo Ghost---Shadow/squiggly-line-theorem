@@ -1,8 +1,16 @@
 # Spectral bias: strong directions first
 
-**Proofs:** [`StoppingTime.lean`](StoppingTime.lean), [`Optimisers.lean`](Optimisers.lean), [`SpectralBias.lean`](../../connection-to-double-descent/double-descent-as-the-travel-peak/SpectralBias.lean), [`KernelSpectrum.lean`](../strong-directions-first/KernelSpectrum.lean).
-**Experiments:** [`spectral_bias.ipynb`](spectral_bias.ipynb), with the predictions written before each run in [`PREDICTIONS-spectral-bias.md`](PREDICTIONS-spectral-bias.md) and four follow-up files ([1](PREDICTIONS-spectral-bias-followup.md), [2](PREDICTIONS-spectral-bias-followup2.md), [3](PREDICTIONS-spectral-bias-followup3.md), [4](PREDICTIONS-spectral-bias-followup-4.md)).
+**Proofs:** [`StoppingTime.lean`](StoppingTime.lean), [`TurningTwice.lean`](TurningTwice.lean), [`ReluStrengths.lean`](ReluStrengths.lean), [`Optimisers.lean`](Optimisers.lean), [`SpectralBias.lean`](../../connection-to-double-descent/double-descent-as-the-travel-peak/SpectralBias.lean), [`KernelSpectrum.lean`](../strong-directions-first/KernelSpectrum.lean).
+**Experiments:** [`spectral_bias.ipynb`](spectral_bias.ipynb), with the predictions written before each run in [`PREDICTIONS-spectral-bias.md`](PREDICTIONS-spectral-bias.md) and four follow-up files ([1](PREDICTIONS-spectral-bias-followup.md), [2](PREDICTIONS-spectral-bias-followup2.md), [3](PREDICTIONS-spectral-bias-followup3.md), [4](PREDICTIONS-spectral-bias-followup-4.md)); [`turning_and_smoothness.ipynb`](turning_and_smoothness.ipynb) ([predictions](PREDICTIONS-spectral-bias-turning.md)) and [`grokking.ipynb`](grokking.ipynb) ([predictions](PREDICTIONS-spectral-bias-grokking.md)).
 **In the repository:** the chapter [Strong directions first](../strong-directions-first/README.md) has the plain-English proof of the clock; this page is what follows from it.
+
+> **Why it matters.** The speed of learning differs from pattern to pattern, and the squigglier patterns
+> are not automatically the slow ones.
+>
+> **Where it fits.** The full page behind [Strong directions
+> first](../strong-directions-first/README.md). [Bias and
+> variance](../../fundamentals-bias-and-variance/bias-and-variance/README.md) then asks what the slow
+> patterns cost on new data.
 
 > A model does not learn everything at the same speed. For a model that is linear in its
 > weights, gradient descent multiplies the error along each direction of the labels by
@@ -13,13 +21,16 @@
 > early keeps a signal on a fast clock and skips noise on a slow one, with a bound on the
 > error at new inputs. A weak direction shows nothing for about its clock and is then
 > learned, which is the shape of grokking. And with three clocks the error at new inputs
-> can go down, up and down again. The same factor also reads off a schedule, the condition
+> can go down, up and down again, and must when the three clocks are far enough apart and the
+> late signal outweighs the noise. The same factor also reads off a schedule, the condition
 > number, momentum and steps on part of the data. **Measured**: a small
 > network reached 10% of the error of a low frequency 37 times sooner than of a high one
 > (one seed), and in a least-squares model near the threshold the best stopping step had
 > 9% of the error of training to the end (50 draws). Two predictions failed: a
 > random-features model built with three groups of strengths did not end below its middle
 > peak, and a late direction had 82% of its squared error left at step 100, not over 90%.
+> A real grokking run on addition modulo 97 was not a long clock: the network frozen at its
+> start reached 0% test accuracy and the trained one 100% (one seed).
 > With momentum 0.9 the strong directions are no longer finished first: three strengths a
 > hundred times apart got under 1% within 7 steps of each other.
 
@@ -28,7 +39,9 @@ notation, with the standard names beside the book's words, and the model as pseu
 Section 3 is an example you can do by hand. Sections 4 to 10 are nine theorems, the one with
 the most other theorems under it first: early stopping, down-up-down, the late direction,
 the two bounds on a clock, four changes to the step, three more about momentum, and the
-Fourier case. Section 11 is what a network does, and Section 12 is what to do with it.
+Fourier case. Two further results sit beside Theorems 2 and 9: when the error must turn
+twice, and why the smooth waves are strong in a layer of ReLU units. Section 11 is what
+a network does, a real grokking run among it, and Section 12 is what to do with it.
 
 **Prerequisites.** **You need:** the chapters [The kernel](../../why-networks-obey-it/the-kernel/README.md)
 and [Strong directions first](../strong-directions-first/README.md). Section 8 meets the
@@ -188,6 +201,68 @@ so it shows the shape can happen. It does not say when it must.
 **Rests on** no other theorem of the repository: it is arithmetic on four steps.
 
 > **Key takeaway.** Three clocks of different lengths are enough for the error to turn twice.
+
+### When the error must turn twice
+
+**In plain words.** Theorem 2 is one set of numbers. Here is a condition. Take two small
+numbers, `leftover` (the share of a direction not yet learned) and `started` (how far a slow
+clock has run). Suppose each clock is so much slower than the one before it that
+`rate of the next × (log (1 / leftover) + 1) ≤ started × rate of the one before`. Then there
+are a first moment at which the signal is learned and the noise has hardly started, and a
+second at which the noise is fitted and the late signal has hardly started. If the three
+amounts satisfy three inequalities, the error at new inputs falls to the first moment, rises to
+the second and falls again (**proved**). For small `leftover` and `started` the inequalities
+say: the squared noise is well above `signal² × leftover²` and `late² × 2 × started`, and the
+squared late signal is well above `noise² × 2 × leftover`.
+
+```lean
+theorem the_error_turns_twice_when_the_clocks_are_far_apart
+    {signal noise late signal_rate noise_rate late_rate leftover started : ℝ}
+    (signal_rate_pos : 0 < signal_rate) (signal_rate_le_one : signal_rate ≤ 1)
+    (noise_rate_pos : 0 < noise_rate) (noise_rate_le_one : noise_rate ≤ 1)
+    (late_rate_pos : 0 < late_rate) (late_rate_le_one : late_rate ≤ 1)
+    (leftover_pos : 0 < leftover) (leftover_le_one : leftover ≤ 1)
+    (started_nonneg : 0 ≤ started) (started_le_one : started ≤ 1)
+    (noise_clock_is_much_slower :
+      noise_rate * (Real.log (1 / leftover) + 1) ≤ started * signal_rate)
+    (late_clock_is_much_slower :
+      late_rate * (Real.log (1 / leftover) + 1) ≤ started * noise_rate)
+    (the_first_fall : noise ^ 2 * started ^ 2 < signal ^ 2 * (1 - leftover ^ 2))
+    (the_rise : signal ^ 2 * leftover ^ 2 + noise ^ 2 * started ^ 2 + late ^ 2
+      < noise ^ 2 * (1 - leftover) ^ 2 + late ^ 2 * (1 - started) ^ 2)
+    (the_second_fall :
+      noise ^ 2 < noise ^ 2 * (1 - leftover) ^ 2 + late ^ 2 * (1 - started) ^ 2) :
+    let test_error :=
+      GET_ERROR_OF_THREE_DIRECTIONS signal noise late signal_rate noise_rate late_rate
+    ∃ first_step second_step third_step : ℕ,
+      first_step < second_step ∧ second_step < third_step
+        ∧ test_error first_step < test_error 0
+        ∧ test_error first_step < test_error second_step
+        ∧ test_error third_step < test_error second_step := by
+```
+
+*Read aloud:* "if the clocks are far apart and the three inequalities hold, there are three
+steps in order at which the error at new inputs has fallen, risen and fallen again."
+
+**Why it is true.** At the first moment at most `leftover` of the signal is left and at most
+`started` of the noise is fitted, so the error is at most
+`signal² leftover² + noise² started² + late²`. At the second it is at least
+`noise² (1 − leftover)² + late² (1 − started)²`. After very many steps it is the squared
+noise. Three inequalities between these bounds give the three turns. The checkpoints are
+`log (1 / leftover)` divided by the rate, rounded up
+(`the_error_turns_twice_when_the_checkpoints_see_the_three_clocks`).
+
+![The error at new inputs against the training step on a log axis for the rates 1, 1/50 and 1/2000 and three amounts of one. It starts at 2, falls to near 1, rises to near 2 and falls towards the dashed line at 1, the squared noise, with the start and the two checkpoints marked.](turns-twice.png)
+
+*Drawn from the formula by [`turning_and_smoothness.ipynb`](turning_and_smoothness.ipynb):
+rates 1, 1/50 and 1/2000, all amounts 1, `leftover = started = 0.1`.*
+
+The condition is sufficient and not necessary. Of 20 000 random settings, 177 satisfied it and
+every one of them turned twice; of 3 971 settings that did not satisfy it, 2 252 turned twice as
+well (**measured**). The rates 1, 1/2 and 1/10 of Theorem 2 are closer together than it asks.
+
+> **Key takeaway.** Clocks far apart and a late signal that outweighs the noise fitted beside it
+> make the error turn twice.
 
 ## 6. Theorem 3: a weak direction is learned late
 
@@ -539,6 +614,8 @@ this theorem says nothing; Theorem 8 is for that case.
 
 **Rests on** no other theorem of the repository, only on Mathlib.
 
+That every state along such a direction tends to zero is **proved** (`under_the_momentum_edge_every_state_tends_to_zero`, on the page [The edge of stability](../../connection-to-how-training-works/edge-of-stability/README.md#also-proved-under-the-momentum-edge-every-state-dies-and-the-two-swapped-points)).
+
 > **Key takeaway.** Under the edge every direction dies, and with momentum many of them die at the same speed.
 
 ### Theorem 8: a step multiplies an energy by the momentum
@@ -643,12 +720,68 @@ the directions is `loss_after_many_steps_is_a_sum_over_directions` (both **prove
 ***Measured** by the sections H6 and H10 of [`spectral_bias.ipynb`](spectral_bias.ipynb). Left: a ReLU network of the size used in Section 11, at its starting weights (one seed): the strength falls at every `k` and is 69 times larger at `k = 1` than at `k = 8` (held). Right: the Fourier model with `a_k = 1 / k` and white noise labels, 20 draws: the slope limit grows at every step, and at step 4 it is at most 1.8% of its final value (predicted under 25%: held).*
 
 **What it means.** Which directions are strong depends on the model. That the sizes fall
-with frequency is a choice of model here. For common networks the strong directions are
-reported to be the smooth ones (**recollected**); Section 11 measures it for one.
+with frequency is a choice of model here. For a layer of ReLU units on a circle they do fall
+(**proved**, below). For deep networks and for inputs on a line it is reported
+([@rahaman2019spectral], **recollected**); Section 11 measures it for one.
 
 **Rests on** `fourier_direction_is_stretched` and `each_direction_runs_on_its_own_clock`.
 
 > **Key takeaway.** In this model the sizes allowed to the frequencies decide which are learned first.
+
+### Why the smooth waves are strong in a layer of ReLU units
+
+**In plain words.** Theorem 9 takes the sizes of the frequencies as a choice. In a layer of
+ReLU units they are not chosen. Put the inputs on a circle, each given by its angle, and take
+one unit `relu(cos(angle − φ))` for every direction `φ`, with no bias. The kernel depends only
+on the gap between two angles, and it is `(sin gap + (π − gap) cos gap) / 2` for a gap up to
+half a turn. It has a kink at gap zero. The wave of even frequency `m` is a direction that this
+kernel only stretches, by `4 / (m² − 1)²`: 4 for the constant, 4/9 at frequency 2, 4/225 at
+frequency 4 (**proved**). So the smooth waves are the strong ones, like `1 / m⁴`.
+
+```lean
+theorem the_relu_kernel_at_a_gap_up_to_half_a_turn
+    {gap : ℝ} (gap_nonneg : 0 ≤ gap) (gap_le_pi : gap ≤ π) :
+    let closed_form := (sin gap + (π - gap) * cos gap) / 2
+    GET_RELU_KERNEL gap = closed_form := by
+```
+
+```lean
+theorem an_even_wave_is_stretched_by_the_relu_kernel_by_four_over_square
+    (m : ℕ) (m_is_even : Even m) (x : ℝ) :
+    let strength := 4 / ((m : ℝ) ^ 2 - 1) ^ 2
+    ∫ y in -π..π, GET_RELU_KERNEL (x - y) * cos (m * y) = strength * cos (m * x) := by
+```
+
+*Read aloud:* "integrating the kernel against the wave of even frequency `m` gives the same
+wave times `4 / (m² − 1)²`."
+
+**Why it is true.** Two units are both on for the directions from `gap − π/2` to `π/2`, and
+integrating the product of the two cosines there gives the closed form. A kernel that depends
+only on the gap, is even and repeats, only stretches a wave
+(`a_wave_is_only_stretched_by_an_even_periodic_kernel`). The number it stretches by is an
+integral of `(sin θ + (π − θ) cos θ) cos(mθ)`, which has an antiderivative in closed form
+(`the_wave_integrals_of_the_relu_kernel`, `the_higher_of_two_even_frequencies_is_weaker`).
+
+The kernel of training the input weights as well adds `(π − θ) cos θ`, whose integrals
+against the even waves are `1 / (m − 1)² + 1 / (m + 1)²`
+(`the_wave_integrals_of_the_first_layer_part`, **proved**). They fall too, only like `1 / m²`.
+They are the eigenvalues that Basri, Jacobs, Kasten and Kritchman derive for that kernel
+([@basri2019convergence], read on 23 Dec 2026; their normalisation differs by `π²`). The odd
+frequencies from 3 on have strength zero without a bias, which the same paper reports.
+
+![Strength against frequency on a log axis: the proved values 4 over (m squared minus 1) squared as a line, the eigenvalues of the kernel matrix on 4 096 inputs lying on it at the even frequencies 0 to 8, and the medians of 20 networks of 4 096 random units falling with them.](relu-circle-strengths.png)
+
+***Measured** by [`turning_and_smoothness.ipynb`](turning_and_smoothness.ipynb). The
+eigenvalues on 4 096 inputs agree with the formula to 3e-11 at frequencies 0, 2, 4, 6 and 8,
+and those at 3, 5 and 7 are under 1e-16. With 4 096 random units, unit weights replaced by
+Gaussian ones and 512 inputs, the strength fell from frequency 0 to 1, 2, 4, 6 and 8 in 20 of
+20 seeds.*
+
+**What it does not cover.** A network on a line, with biases and a finite number of units, and
+features that move in training.
+
+> **Key takeaway.** The kink of the ReLU kernel makes its strengths fall like a power of the
+> frequency.
 
 ## 11. What a network does
 
@@ -665,8 +798,9 @@ The low frequency reached 10% 37 times sooner (predicted at least 5 times: **hel
 seed). The first run of the notebook gave step 1 575 for the high frequency and a ratio of 36;
 the rerun with the same seed gave these. Until about step 500 the high-frequency part had not moved: its curve is flat at 1
 while the low one is at 2%. That is the picture of Section 1 in a model whose kernel is
-not fixed (**measured**; why the smooth directions of a ReLU network are the strong ones
-is **recollected**, [@rahaman2019spectral]).
+not fixed (**measured**). Why the low frequency is strong at the start has a proof for a
+layer of ReLU units on a circle (Section 10); this network, on a line and with biases, is not
+covered by it.
 
 ![Two panels on log axes. Left: the low-frequency and the high-frequency part of the error of a network against the training step. The low part falls below 10 percent at step 44 while the high part stays at one until about step 500 and falls below 10 percent at step 1 633. Right: the measured strength of each Fourier direction against its frequency, on the line N over two times the coefficient size squared, falling from 32 at frequency 1 to 0.08 at frequency 20.](network-low-frequency-first.png)
 
@@ -690,6 +824,32 @@ is there when the squared signal is 20 or 40 and absent at 1, 3, 10 and 12 (**me
 not predicted). That suggests the second descent needs the late signal to outweigh the noise
 that is fitted along with it (**argued**), and Theorem 2 is an example, not a rule.
 
+**A real grokking run was not a long clock.** The task is addition modulo 97 on one-hot
+inputs, with 40% of the 9 409 pairs for training, one hidden layer of 512 ReLU units and AdamW
+with weight decay 1. The predictions were written first and all held (**measured**, one seed).
+
+| | test accuracy |
+|---|---|
+| the trained network, step 4 500 | 95% (training reached 99% at step 300) |
+| the trained network, step 20 000 | 100% |
+| the network linearised at its start, trained 20 000 steps | 0% (training 99%) |
+| ridge regression on the features of the start, five penalties | at most 0.07% |
+| ridge regression on the features at step 300, when training was fitted | at most 0.21% |
+| ridge regression on the features at step 20 000 | 100% |
+
+The test that separates the two explanations is the fit that gradient descent ends at. On
+fixed features it is a least-squares solution, so it says what any number of steps would
+reach. On the features of the start it does not generalise, and neither does the network
+linearised there. So no clock of the starting kernel explains the second rise: the features
+changed, by 6.6 times their size at the start. Theorem 3 gives the shape of grokking in a fixed
+kernel; it is not what happened in this run.
+
+![Training and test accuracy against the step on a log axis. The full network reaches full training accuracy by step 300 and full test accuracy after step 4 500. The network linearised at its start reaches full training accuracy and its test accuracy stays at zero.](grokking-fixed-against-moving.png)
+
+***Measured** by [`grokking.ipynb`](grokking.ipynb), one seed, 140 seconds on a graphics
+card. Purple: test accuracy of the trained network. Grey: its training accuracy. Blue dotted
+and orange: training and test accuracy of the network linearised at its start.*
+
 ## 12. What to do with it
 
 - **Read a plateau as a gap between clocks.** A direction of rate `r` has learned less
@@ -698,6 +858,10 @@ that is fitted along with it (**argued**), and Theorem 2 is an example, not a ru
   fitted by step `t` is at most `t × noise rate` (**proved**). With 40 labels and 60 features, the best stopping step left 9% of the error of training to the end, and the best step fell from 23 to 3 as the noise variance rose from 0.01 to 1 (**measured**, 50 draws). More noise means stop sooner.
 - **Do not expect one best stopping step when the signal has a slow part.** With three
   clocks the error at new inputs turns twice (**proved** for one example). It did so in a random-features model only when the late signal outweighed the noise fitted with it (**measured**; a prediction that it would at one size **failed**). If the validation error rises, look once more after ten times as many steps before taking the first minimum.
+- **Do not expect waiting to do what only new features can.** On addition modulo 97 the fit
+  on the starting features, which is where any number of steps ends, had 0.07% test accuracy
+  and the trained network 100% (**measured**, one seed). Look at whether the features move
+  before counting on a longer run.
 - **If the late part matters, shorten its clock instead of waiting.** The clock is
   `1 / (η λ)`: raise the strength of the weak direction by rescaling or lifting the input,
   or use an optimiser that evens out the rates (**argued**). In the least-squares model, ten times the weak strength cut the steps to 10% of its squared error from 1 151 to 115 (**measured**, H9 held). A direction of rate 0.001 needed 1 151 steps to get under 10% of its squared error, while the training loss was under 10% after one step (**measured**, one run).
@@ -729,20 +893,22 @@ after `t` steps is not proved).
 - **Deep networks.** The kernel of a deep network changes while it trains. The statements
   here are for a fixed kernel. The order of frequencies in one small network is
   **measured** in Section 11. **Open** in general.
-- **That smooth means strong.** For the Fourier model on evenly spaced inputs the
-  strengths follow from the sizes of the coefficients. For common networks the strong
-  directions are reported to be the smooth ones; that is not derived here. **Open.**
-- **Real grokking runs.** Theorem 3 gives the shape with a fixed kernel. Whether a real
-  run is a slow clock or a change of the features is **open**.
-- **When the error at new inputs must turn twice.** Theorem 2 is one example. A condition
-  on the strengths and the amounts is not proved.
+- **That smooth means strong in general.** Proved for one layer of ReLU units on a circle
+  with no bias and a unit for every direction (Section 10). On a line, with biases, a finite
+  width and several layers it is **open** here: the kernel then depends on more than the gap,
+  and its eigenvectors are not waves.
+- **Grokking in general.** One run, one task, one seed showed a change of the features.
+  Whether every grokking run does is **open**; a fixed kernel can show the same curve
+  (Theorem 3).
+- **When the error at new inputs must turn twice.** A sufficient condition is proved
+  (Section 5). A necessary one is not: 2 252 of 3 971 settings outside it turned twice too.
 - **The closing window and the slope limit during training.** Measured only.
 - **Schedules against the condition number.** The best rate is proved for one constant rate,
   not for a rate that changes, and the speed of momentum at its best setting is only
   measured.
 - **Step size.** The bounds need a rate of at most one for the direction in question.
 - **Every state under the momentum edge.** Theorem 7 covers real factors and Theorem 8 the
-  energy; that every state shrinks is not stated as one theorem.
+  energy; that every state dies under the edge is **proved** on the page [The edge of stability](../../connection-to-how-training-works/edge-of-stability/README.md#also-proved-under-the-momentum-edge-every-state-dies-and-the-two-swapped-points).
 - **The noise of a random example around its mean, and federated averaging after more than
   one local step.** Not shown.
 
@@ -760,7 +926,7 @@ cd book/fundamentals-strong-directions-first/spectral-bias
 python -m jupyter nbconvert --to notebook --execute --inplace spectral_bias.ipynb
 ```
 
-It takes a few minutes; the network of Section 11 is the only one trained. The last cell of the notebook gives the command used here. The predictions were written first, in [`PREDICTIONS-spectral-bias.md`](PREDICTIONS-spectral-bias.md): twelve checks of formulas, which all hold and each of which has a control that fails as it should, and five hypotheses, of which three held and two failed. The follow-up files add the momentum checks and ten hypotheses, H1 to H10, which all held. A fourth file adds the check of the best constant rate (R1) with H11 and H12, which held. One control (M1) and one check (M3) failed as first written; both are reported above and their corrected forms, predicted before the rerun, passed.
+It takes a few minutes; the network of Section 11 is the only one trained in this notebook. The last cell of the notebook gives the command used here. The predictions were written first, in [`PREDICTIONS-spectral-bias.md`](PREDICTIONS-spectral-bias.md): twelve checks of formulas, which all hold and each of which has a control that fails as it should, and five hypotheses, of which three held and two failed. The follow-up files add the momentum checks and ten hypotheses, H1 to H10, which all held. A fourth file adds the check of the best constant rate (R1) with H11 and H12, which held. One control (M1) and one check (M3) failed as first written; both are reported above and their corrected forms, predicted before the rerun, passed. The two newer notebooks: `turning_and_smoothness.ipynb` runs on a processor in under a minute (T1, T2, R1 to R3 held); `grokking.ipynb` needs a graphics card, `python ../../../scripts/machine_lock.py gpu run -- python -m jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=300 --ExecutePreprocessor.kernel_name=conda-base grokking.ipynb` (G1 to G5 held).
 
 ## Check yourself
 
@@ -788,8 +954,12 @@ It takes a few minutes; the network of Section 11 is the only one trained. The l
   of the noise, and bounds the error at new inputs (**proved**).
 - Half of a direction takes between `1 / (2 × rate)` and `ln 2 / rate` steps, and a weak
   direction has hardly moved while a strong one is learned (**proved**).
-- With three clocks the error at new inputs can go down, up and down again (**proved** for
-  one example).
+- With three clocks the error at new inputs can go down, up and down again, and must when the
+  clocks are far enough apart and the amounts satisfy three inequalities (**proved**).
+- In a layer of ReLU units on a circle the wave of even frequency `m` has the strength
+  `4 / (m² − 1)²` (**proved**).
+- A grokking run on addition modulo 97 was a change of the features and not a long clock of
+  the starting kernel (**measured**, one seed).
 - A schedule multiplies its factors, the condition number sets the speed, momentum moves
   the edge to `2 (1 + β)`, and the average of steps is a step on the average (**proved**).
 - No constant learning rate shrinks both the weakest and the strongest direction faster than
@@ -800,8 +970,9 @@ It takes a few minutes; the network of Section 11 is the only one trained. The l
 
 ## Our contributions
 
-No new results: the theory here is the standard analysis of gradient descent on a quadratic,
-and the page adds Lean proofs, small measurements and two failed predictions.
+No new results: the theory here is the standard analysis of gradient descent on a quadratic
+and known facts about ReLU kernels, and the page adds Lean proofs, small measurements and two
+failed predictions.
 
 - **Negative result.** A random-features model with three groups of strengths was predicted to
   end at least 5% below its middle peak, as a down, up and down curve. It ended 26% above it
@@ -819,6 +990,15 @@ and the page adds Lean proofs, small measurements and two failed predictions.
   Fourier-feature kernel; the proofs checked by Lean
   (`stopping_early_keeps_the_signal_and_skips_the_noise`, `fourier_spectral_bias`) were written
   for this book. **proved**.
+- **New proof in Lean.** A sufficient condition for the error at new inputs to turn twice
+  (`the_error_turns_twice_when_the_clocks_are_far_apart`), and the closed form and wave
+  strengths of the ReLU kernel on a circle
+  (`an_even_wave_is_stretched_by_the_relu_kernel_by_four_over_square`). **proved**.
+- **New measurement.** On addition modulo 97 the network linearised at its start reached 0%
+  test accuracy and the trained one 100% (one seed). **measured**.
+- **Known.** The arc-cosine kernel of ReLU features and its eigenvalues on the circle (Cho and
+  Saul 2009, recollected; Basri and others [@basri2019convergence]), and that grokking goes
+  with a change of the features (recollected).
 - **Known.** Spectral bias (Rahaman and others 2019), early stopping as regularisation (Yao and
   others 2007), and epoch-wise double descent from several time scales (Nakkiran and others
   2019; Heckel and Yilmaz 2021).
@@ -833,3 +1013,4 @@ and the page adds Lean proofs, small measurements and two failed predictions.
 - [@nakkiran2019deep]
 - [@heckel2021early]
 - [@power2022grokking]
+- [@basri2019convergence]

@@ -5,6 +5,13 @@
 note [`README.md`](../nearness-in-use/README.md).
 **You need:** the chapters [Slope](../../the-squiggly-line-theorem/slope/README.md), [Nearness](../../the-squiggly-line-theorem/nearness/README.md), [Averages](../../a-map/averages/README.md) and [Ensembles and the ideal denoiser](../../connection-to-ensembles-and-diffusion/ensembles-and-the-denoiser/README.md).
 
+> **Why it matters.** Copying the nearest label, grouping points and contrastive learning all rest on
+> distance, the book's own measure.
+>
+> **Where it fits.** A fundamental on nearness, using the chapter on
+> [Nearness](../../the-squiggly-line-theorem/nearness/README.md). [Nearness in use: neighbours, k-means,
+> contrastive learning](../nearness-in-use/README.md) has it in full.
+
 ## The idea
 
 Three common methods use nothing but the distance between points.

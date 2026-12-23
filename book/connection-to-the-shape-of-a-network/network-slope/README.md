@@ -4,6 +4,12 @@
 **Experiments:** [`network_slope.ipynb`](network_slope.ipynb), with the [predictions](PREDICTIONS-network-slope.md) written before the first run, and [those for Theorems 20 and 21](PREDICTIONS-network-slope-proved-theorems.md), added later.
 **In the repository:** the shorter chapter [The slope of a network](../the-slope-of-a-network/README.md) tells the first part of the same story.
 
+> **Why it matters.** Knowing the steepest a network can be bounds how much its answer can change when
+> its input does.
+>
+> **Where it fits.** The full page behind [The slope of a network](../the-slope-of-a-network/README.md).
+> [The distance field](../the-distance-field/README.md) turns to shapes.
+
 > A network is no steeper than the product of the sizes of its layers. A
 > classifier with a slope limit cannot change its answer unless the input
 > moves by at least its lead divided by that slope. That number can be

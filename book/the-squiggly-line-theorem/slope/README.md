@@ -91,7 +91,8 @@ grey 0.1 plus the green 0.9.*
 than its vertical error. Then the stretch is at least 100, so the slope
 limit is at least `√9999`, about 99.995 (**argued** from the theorem of
 Section 3; this backwards form is not stated as its own Lean theorem). A
-curve buys nearness with slope. There is no other way to pay.
+curve can be much nearer to a dot than its vertical error only if it is
+steep somewhere.
 
 ## 3. The left side: how much closer a slope lets you be
 
@@ -276,7 +277,8 @@ theorem squeezing_divides_the_smallest_move_to_a_label_by_the_factor
     let squeezed_model  := COMPRESS squeeze_factor model
     let stretched_input := squeeze_factor • input        -- the input the model reads
     let move_after      := GET_SMALLEST_MOVE_TO_LABEL squeezed_model input label
-    let move_before     := GET_SMALLEST_MOVE_TO_LABEL model stretched_input label
+    let move_before     :=
+      GET_SMALLEST_MOVE_TO_LABEL model stretched_input label
     move_after = move_before / squeeze_factor := by
 ```
 
@@ -376,7 +378,8 @@ theorem the_smallest_move_to_an_attained_label_is_at_least_the_gap_over_the_slop
     let smallest_move := GET_SMALLEST_MOVE_TO_LABEL model input label
     let output_gap    := |label - model input|
     let lower_bound   := output_gap / slope_limit
-    lower_bound ≤ smallest_move ∧ smallest_move ≤ dist input attaining_input := by
+    let upper_bound   := dist input attaining_input
+    lower_bound ≤ smallest_move ∧ smallest_move ≤ upper_bound := by
 ```
 
 *Read aloud:* if some input gives the label, the smallest change that reaches it
@@ -411,10 +414,12 @@ theorem two_labels_too_far_apart_for_the_slope_limit_cannot_both_be_nearly_right
     {slope_limit : ℝ}
     (curve_is_gentle :
       ∀ input other_input,
-        |true_curve input - true_curve other_input| ≤ slope_limit * |input - other_input|)
+        |true_curve input - true_curve other_input|
+            ≤ slope_limit * |input - other_input|)
     (input other_input label other_label tolerance : ℝ)
     (labels_are_too_far_apart :
-      slope_limit * |input - other_input| + 2 * tolerance < |label - other_label|) :
+      slope_limit * |input - other_input| + 2 * tolerance
+          < |label - other_label|) :
     tolerance < |label - true_curve input|
       ∨ tolerance < |other_label - true_curve other_input| := by
 ```
@@ -650,7 +655,8 @@ tolerance is 2. The labels differ by 3, which is more. So no (Section 8).
 - The vertical error is at most `√(1 + slope_limit²)` times the nearest
   distance, and the nearest distance is at most the vertical error
   (**proved**).
-- Nearness is bought with slope.
+- To be much nearer to a label than its vertical error, a curve has to be
+  steep.
 - For a straight line the nearest distance is exactly the vertical error over
   `√(1 + slope²)`, so the constant cannot be improved (**proved**).
 - Squeezing a model divides the smallest change that reaches a label by the

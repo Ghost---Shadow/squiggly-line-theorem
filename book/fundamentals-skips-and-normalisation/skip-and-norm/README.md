@@ -4,10 +4,17 @@
 **Experiments:** [`skip_and_norm.ipynb`](skip_and_norm.ipynb), with predictions written first in [`PREDICTIONS-skip-and-norm.md`](PREDICTIONS-skip-and-norm.md) and [`PREDICTIONS-skip-and-norm-followup.md`](PREDICTIONS-skip-and-norm-followup.md).
 **In the repository:** the longer chapter [Skips and normalisation](../skips-and-normalisation/README.md) tells the same story more gently.
 
+> **Why it matters.** A skip and a normalisation have a simple geometric reading, which makes it easier
+> to say what they can and cannot do.
+>
+> **Where it fits.** The full page behind [Skips and
+> normalisation](../skips-and-normalisation/README.md).
+> [Convolution](../../fundamentals-convolution/convolution/README.md) is next.
+
 > A skip connection adds a layer's input to its output. A normalisation
 > rescales a layer's output to a standard size. For a layer that is a
-> projection (a "plate"), the first never shortens the signal and the second
-> gives it back its full length. For other layers, each promise needs its own
+> projection (a "plate"), the first never shortens the signal and the second gives whatever gets through
+> the plate a length of one. For other layers, each promise needs its own
 > hypothesis: a branch that sends zero to zero and has slope limit below one can
 > change the length of the signal by at most that share, but a branch of slope
 > one can cancel it.
@@ -179,8 +186,8 @@ steep; a stack of them is at most the product; and the product of
 `layer_count` factors `1 + exponent / layer_count` never passes `e` to the
 power `exponent`.
 
-**Why it is true.** The layer's output gap is the input gap plus the branch
-gap, so it is at most `1 + slope_limit` times the input gap. Stacking
+**Why it is true.** The layer's output gap is at most the
+input gap plus the branch gap, so it is at most `1 + slope_limit` times the input gap. Stacking
 multiplies these factors. Then `1 + share <= exp(share)`, raised to the power
 `layer_count`, gives the exponential.
 
@@ -204,7 +211,7 @@ layers that differ it is **argued**: compose the bounds.
 
 **Rests on 2 theorems of the repository:** `plate_and_amplifier_turn_without_loss`, `plate_keeps_length_of_the_overlap`.
 
-**In plain words.** Send full-strength light through any number of plates, each
+**In plain words.** Send full-strength light that starts along the first axis through any number of plates, each
 turned less than a right angle from the last, with an amplifier after each. It
 comes out along the last axis at full strength (**proved**). Without
 amplifiers the length left is the product of the cosines.
@@ -352,7 +359,11 @@ part across it once. So the squared length is the across part plus four times
 the along part, which is the old squared length plus three times the along
 part.
 
-The graph in Section 4 shows it: the purple line never goes below 1.
+![Squared length after a plate over squared length before, against the share of the light along the axis, for 2,000 random lights. The plate with a bypass lies on the line one plus three times the share, never below one; the bare plate lies on the share itself, always below one.](a-bypass-never-dims.png)
+
+*2,000 random lights and axes in 8 dimensions, one seed. The largest miss from the line is
+`9e-16`: true by construction, since the graph computes what the theorem states. The control,
+the bare plate, always loses length. The graph in Section 4 shows the same over many layers.*
 
 *Measured, 5000 random lights in 2 to 16 dimensions: the identity holds to a
 relative error of `5.4e-16`, no draw got shorter, and crossed light changed by
@@ -367,10 +378,10 @@ relative error 0.20).*
 
 **In plain words.** A bare plate snaps the light onto its axis. A plate with a
 bypass doubles the part along the axis and leaves the rest. After many such
-plates with the same axis the rest is still there (**proved**). If the overlap
-is positive, the light leans towards the axis at every plate and never reaches
+plates with the same axis the rest is still there (**proved**). If the overlap is positive and the light
+is off the axis, it leans towards the axis at every plate and never reaches
 it: the tangent of the angle left is halved each time (**proved**, below). Crossed light does not move
-at all, and light with a negative overlap leans towards minus the axis.
+at all, and light with a negative overlap leans towards minus the axis (**argued**).
 
 ```lean
 theorem bypass_plates_get_closer_and_never_arrive
@@ -600,7 +611,7 @@ limit; a residual stack shrinks it at most at the rate of the kept share.
 
 **Why it is true.** Each plain layer multiplies the gap by at most
 `slope_limit`. Each residual layer multiplies it by at least
-`1 - slope_limit`, the previous theorem's lower bound on gaps. Do it `depth`
+`1 - slope_limit`, the lower bound on gaps of `skip_keeps_points_apart`. Do it `depth`
 times.
 
 ![Output gap over input gap against the number of layers, log axis. The dashed line is 0.5 to the power depth. The largest ratio of the plain stack lies on or below it and the smallest ratio of the residual stack on or above it. The controls cross the line: a plain stack of slope 1.5 lies above it and a residual stack with branch slope 0.9 falls below it.](gap-against-depth.png)
@@ -655,7 +666,9 @@ The two rates are both `0.5 ^ depth` at slope 0.5, one a ceiling and one a
 floor. A floor that shrinks with depth is not a promise that a deep signal
 stays large (**argued**: it only says it is not zero).
 
-> **Key takeaway.** Without a skip `slope_limit ^ depth` is the most a gap can keep; with it, `(1 - slope_limit) ^ depth` is the least, even when the layers differ.
+> **Key takeaway.** Without a skip, `slope_limit ^ depth` is the most a gap can keep for copies
+> of one layer. With a skip and a branch slope of at most one, `(1 - slope_limit) ^ depth` is the
+> least, even when the layers differ.
 
 ## 11. Theorem 7: the memory cell is a skip through time
 
@@ -741,8 +754,8 @@ theorem is about the cell only, not the whole recurrent network).
 
 **In plain words.** RMSNorm divides a vector by its root mean square. Its
 output does not change when the input is multiplied by a positive number, and
-it always has root mean square one. A block that normalises the sum
-(**post-norm**) therefore always has output of size one. A block that
+for a non-zero input it has root mean square one. A block that normalises the sum
+(**post-norm**) therefore has output of size one when that sum is not zero. A block that
 normalises inside the branch (**pre-norm**) leaves the skip path alone: what
 the branch adds does not depend on the size of the stream (**proved**, for any
 branch).
@@ -781,8 +794,8 @@ theorem pre_norm_leaves_the_skip_path_alone
     scaled_block = carried_scale := by
 ```
 
-*Read aloud:* a post-norm block's output has root mean square one; RMSNorm
-forgets a positive scale; its output has root mean square one; and scaling the
+*Read aloud:* when the sum is not zero, a post-norm block's output has root mean square one;
+RMSNorm forgets a positive scale; a non-zero vector leaves it with root mean square one; and scaling the
 stream of a pre-norm block scales only the carried part.
 
 **Why it is true.** The root mean square scales with the vector, so the scale
@@ -836,7 +849,7 @@ little at each layer, which this theorem would favour (**argued**, and weakly:
 the theorem is about bare plates, and the bypass plates of Theorem 5 turn by
 unequal amounts and lose no length at all).
 
-> **Key takeaway.** Among bare plates, many equal small turns lose least. It says nothing directly about residual networks.
+> **Key takeaway.** For a fixed number of bare plates and a fixed total turn, equal turns lose least. It says nothing directly about residual networks.
 
 ## 14. What the theorems do not reach: three measurements
 
@@ -897,8 +910,8 @@ RMSNorm it moved by 0 (**measured**, one draw).
 
 Through **slope** (the chapter [Slope](../../the-squiggly-line-theorem/slope/README.md)). A skip adds one to the slope limit of its branch (the chapter [Three ways to combine slope](../../a-map/combining-slope/README.md)),
 and a stack of gentle ones stays inside `e ^ exponent`. A fold merges points
-(the chapter [Folds](../../connection-to-the-wind-tunnel/folds/README.md)); a skip with a gentle branch cannot. So squiggle has to be
-bought in the branch, where the slope is above one.
+(the chapter [Folds](../../connection-to-the-wind-tunnel/folds/README.md)); a skip with a gentle branch cannot. So with one input a turn has to be bought
+in the branch, where its slope is below minus one (**argued**).
 
 ## What is not shown
 
@@ -944,8 +957,8 @@ one, almost all of it training.
 
 1. Light `(1, 2)` meets a plate with axis `(1, 0)` and a bypass. What comes
    out, and what is its squared length?
-2. A residual branch has slope limit 0.5 and two inputs are 4 apart. Between
-   what values must the outputs be?
+2. A residual branch has slope limit 0.5 and two inputs are 4 apart. Between what values must the
+gap between the outputs be?
 3. A layer computes `input + branch(input)` with branch `-input`. Which theorem
    of this page applies?
 
@@ -953,8 +966,8 @@ one, almost all of it training.
 `(2, 2)`, of squared length `8 = 5 + 3 × 1²`
 (`squared_length_after_a_plate_with_bypass`). (2) Between `0.5 × 4 = 2` and
 `1.5 × 4 = 6` (`skip_keeps_points_apart`,
-`residual_layer_slope_is_at_most_one_plus_branch`). (3) None that protects the
-signal: the branch is not a plate and its slope limit is 1, not below 1. The
+`residual_layer_slope_is_at_most_one_plus_branch`). (3) `a_branch_of_slope_one_can_merge_two_inputs`, and
+nothing protects the signal: the branch is not a plate and its slope limit is 1, not below 1. The
 output is zero.
 
 ## Key takeaways
@@ -963,11 +976,11 @@ output is zero.
 - **Theorem 2.** With an amplifier after each plate, turns under a right angle lose nothing.
 - **Theorem 3.** An amplifier restores any non-zero signal and cannot revive a zero one.
 - **Theorem 4.** A plate with a bypass never shortens the signal.
-- **Theorem 5.** It doubles the part along the axis, so it turns part of the way and never arrives.
+- **Theorem 5.** It doubles the part along the axis, so light with a positive overlap that starts off the axis turns part of the way and never arrives.
 - **Theorem 6.** A branch with slope limit below one merges nothing and, with one input, never turns.
   If it also sends zero to zero, the length changes by at most that share, and `depth` copies keep at least `(1 - slope_limit) ^ depth` of a gap (residual layers that differ do too), while a plain stack of copies keeps at most `slope_limit ^ depth`.
 - **Theorem 7.** A memory cell's gap is multiplied by each forget gate.
-- **Theorem 8.** RMSNorm restores the size for any branch.
+- **Theorem 8.** Normalising the sum by RMSNorm restores the size for any branch, when the sum is not zero.
 - **Theorem 9.** Among bare plates, even turns lose least.
 
 ## Our contributions

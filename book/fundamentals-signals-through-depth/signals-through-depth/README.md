@@ -38,6 +38,16 @@ theorem's plain words first and its Lean statement only if you want the exact hy
 **Markers.** Each claim is marked **proved** (a Lean theorem, named), **measured** (from the notebook),
 **argued** (a reason in words), **recollected** (from the literature, not checked here) or **open**.
 
+## The main claim
+
+> If every layer multiplies the size of a signal by the same gain, `n` layers multiply it by `gain
+> ^ n`: below one it dies exponentially, and above one it grows without limit. So the starting
+> weights should keep the size from layer to layer.
+
+**The picture** is in [2. An example you can do by hand](#2-an-example-you-can-do-by-hand), and **the Lean statement** is in [5. A gain below one dies](#5-a-gain-below-one-dies).
+
+The rest of this page is the detail.
+
 ## 1. The idea
 
 For a long time deep networks were hard to train. The signal died on its way through the layers, or it
@@ -160,7 +170,7 @@ is `1/4`. A stack multiplies the slopes, as in
 [The slope of a network](../../connection-to-the-shape-of-a-network/the-slope-of-a-network/README.md).
 
 **The hypothesis to watch.** The proved stack has **no weights**. With a weight `w` in front of every
-sigmoid the same product gives at most `(|w|/4) ^ n` (**argued**, not in Lean). It is only an upper bound:
+sigmoid the same product gives at most `(|w|/4) ^ n` (**proved**, [below](#also-proved-one-unit-layers-of-norm-g-and-weighted-sigmoid-stacks)). It is only an upper bound:
 a large weight also pushes the next sigmoid into its flat part.
 
 ![Three panels. Left: the slope of one sigmoid peaks at exactly one quarter. Middle: the output gap over input gap of 100000 random pairs never passes 0.25. Right: on a log axis, the largest slope of 1 to 10 stacked sigmoids lies under the one quarter to the n line, and a stack with weight 8 lies above it for three layers and far below it from four layers on.](sigmoid-stack-slope.png)
@@ -265,7 +275,8 @@ overlap is a lower bound for the length (Cauchy–Schwarz).
 
 ## 7. A bypass and an amplifier: nothing is lost
 
-**In plain words.** Put an amplifier after each plate that brings the light back to length one. If each axis
+**In plain words.** Put an amplifier after each plate that brings the light back to length one, and start the
+light along the first axis. If each axis
 is less than a right angle from the last, the light comes out along the last axis at full length, however
 many plates there are.
 
@@ -358,7 +369,8 @@ round. Under the symmetry assumption the two average to the same number.
 
 **Read the hypotheses.** `he_gain` is arithmetic: `input_count × (2 / input_count) × (1/2) = 1`. It does not
 use the fold theorem, and it takes two facts on trust: that the variances of the inputs add (independent
-weights of mean zero) and that the fold keeps half. Neither is derived from a random network in Lean.
+weights of mean zero) and that the fold keeps half. The first is **proved** for one unit and the second
+for symmetric weights ([below](#also-proved-one-unit-layers-of-norm-g-and-weighted-sigmoid-stacks)).
 **Variance** is the mean squared size of a random weight about its mean. This is He initialisation
 (**recollected** [@he2015delving]; [@glorot2010understanding] is the version without a fold).
 
@@ -756,6 +768,74 @@ layers; it shows that the other gains tried did worse.
   trained tanh and did not finish training ReLU even at gain one (**measured**, one seed). Skips and
   normalisation were not tried here.
 
+## Also proved: one unit, layers of norm g, and weighted sigmoid stacks
+
+In [`Depth.lean`](Depth.lean) (**proved**).
+
+**A unit with uncorrelated weights of mean square `v` has mean square `v × |x|²`.** Independent weights of mean zero and variance `v` are uncorrelated. It is true because the terms with two different weights average to zero. This is the step "the variances add" of Section 8.
+
+```lean
+theorem a_unit_with_uncorrelated_weights_has_mean_square_variance_times_squared_input_length
+    (weights_are_uncorrelated : HAS_UNCORRELATED_WEIGHTS law weight variance)
+    (input : Index → ℝ) :
+    let unit := fun draw => ∑ i, weight i draw * input i
+    let squared_input_length := ∑ i, input i ^ 2
+    ∫ draw, unit draw ^ 2 ∂law = variance * squared_input_length := by
+```
+
+**After a ReLU it is half of that**, if the law of the weights does not change under a change of sign. The unit is then as often `t` as `−t`, and `max(t, 0)² + max(−t, 0)² = t²`.
+
+```lean
+theorem a_relu_unit_with_symmetric_uncorrelated_weights_has_half_that_mean_square
+    (weight_is_measurable : ∀ i, Measurable (weight i))
+    (weights_are_uncorrelated : HAS_UNCORRELATED_WEIGHTS law weight variance)
+    (weights_are_symmetric :
+      law.map (fun draw i => -weight i draw) = law.map (fun draw i => weight i draw))
+    (input : Index → ℝ) :
+    let unit := fun draw => ∑ i, weight i draw * input i
+    let folded_unit := fun draw => max (unit draw) 0
+    let squared_input_length := ∑ i, input i ^ 2
+    ∫ draw, folded_unit draw ^ 2 ∂law = variance * squared_input_length / 2 := by
+```
+
+**Layers of norm at most `g` grow the output and the gradient by at most `g ^ depth`.** A layer of norm at most `g` here is one that moves two inputs apart at most `g` times. For the output itself each layer must send zero to zero.
+
+```lean
+theorem the_output_of_the_stack_is_at_most_gain_to_the_depth_times_the_input
+    (layer : ∀ k, Space k → Space (k + 1)) (gain : ℝ≥0)
+    (each_layer_stretches_at_most_gain : ∀ k, LipschitzWith gain (layer k))
+    (each_layer_keeps_zero : ∀ k, layer k 0 = 0)
+    (depth : ℕ) (input : Space 0) :
+    ‖RUN_STACK layer depth input‖ ≤ (gain : ℝ) ^ depth * ‖input‖ := by
+```
+
+```lean
+theorem the_gradient_through_the_stack_is_at_most_gain_to_the_depth_times_the_gradient_at_the_top
+    (layer : ∀ k, Space k → Space (k + 1)) (gain : ℝ≥0)
+    (each_layer_stretches_at_most_gain : ∀ k, LipschitzWith gain (layer k))
+    (depth : ℕ) (input : Space 0) (at_the_output : Space depth) :
+    let derivative := fderiv ℝ (RUN_STACK layer depth) input
+    let at_the_input := derivative.adjoint at_the_output
+    ‖at_the_input‖ ≤ (gain : ℝ) ^ depth * ‖at_the_output‖ := by
+```
+
+It is true because slopes multiply, and the gradient comes back through the transpose of the derivative, which has the same norm. At a kink, where there is no derivative, Lean takes it to be zero.
+
+![Gradient at the input over gradient at the top against depth, on a log axis. Random matrices of norm 1.2 with ReLU gates stay far under the line 1.2 to the depth, rotations of norm 1.2 lie on it, and rotations of norm 1.5 pass it.](layers-of-norm-g.png)
+
+**Measured** ([`layers_of_norm_g.ipynb`](layers_of_norm_g.ipynb), depths 1 to 20, one seed, [prediction](PREDICTIONS-layers-of-norm-g.md) held).
+
+**A stack of sigmoid layers with weights of size at most `w` has slope at most `(w / 4) ^ depth`.**
+
+```lean
+theorem a_stack_of_sigmoid_layers_has_slope_at_most_quarter_weight_bound_to_the_depth
+    (weight bias : ℕ → ℝ) (weight_bound : ℝ≥0)
+    (each_weight_is_bounded : ∀ k, ‖weight k‖₊ ≤ weight_bound)
+    (depth : ℕ) :
+    let stack_slope_limit : SlopeLimit := (weight_bound / 4) ^ depth
+    LipschitzWith stack_slope_limit (RUN_SIGMOID_STACK weight bias depth) := by
+```
+
 ## How this meets the squiggly line
 
 A squiggly function needs a model that can bend often. Depth is one way to get bends, and width is another
@@ -769,13 +849,15 @@ as one gain per layer, and the **fold** of
 ## What is not shown
 
 - **That a network layer has one gain.** The gain theorems are about a number raised to a power. That a
-  random layer multiplies the size by such a number is not proved; the variances adding is not proved.
+  random layer multiplies the size by such a number is not proved here; the variances adding is
+  **proved** for one unit, and the mean square through ReLU layers on the page
+  [What the loss cannot see](../../the-squiggly-line-theorem/the-blind-loss/README.md#also-proved-two-moments-any-depth-and-the-output-bias).
 - **The gradient for ReLU or tanh.** Only the backward pass through plates is proved. The ReLU switches, the
   size of any gradient, and the rate at which it shrinks are measured, not proved.
 - **The symmetry of the signal** is assumed by `fold_keeps_half_of_a_symmetric_signal`.
 - **The finite width drift** (`−5L / (4 width)`) is argued and measured.
 - **The mean field rates for tanh** are recollected and measured.
-- **Weighted sigmoid stacks** (`(|w|/4) ^ n`), and pooling over more than two lines, are argued.
+- **Pooling over more than two lines** is argued.
 - **Recurrent networks.** The same count applies to steps in time. It is written out for the memory cell of
   an LSTM in [`Residual.lean`](../../fundamentals-skips-and-normalisation/skips-and-normalisation/Residual.lean)
   and not for a plain recurrent network.
@@ -827,6 +909,9 @@ No new result: vanishing and exploding signals, their cures and the mean field r
 - **Negative result.** The size of the tanh output at layer 100 was predicted to be the square root of the mean field fixed point, within 10 per cent; it failed at gains 1.3 and 1.5. **failed**.
 - **New measurement.** At width 64 and 50 ReLU layers with He's variance the mean of the log of the signal size was -0.992, against an argued -0.977 (400 draws). **measured**.
 - **New proof in Lean.** That a sweep of value updates has slope at most the discount, and that taking the maximum of two functions adds no slope; the proofs checked by Lean (`sweep_slope_is_at_most_the_discount`, `pooling_never_steepens`) were written for this book. **proved**.
+- **New proof in Lean.** The mean square of one unit, before and after a ReLU; the bound
+  `g ^ depth` on output and gradient for layers of norm at most `g`; and the bound `(w / 4) ^ depth`
+  for weighted sigmoid stacks. All are textbook facts. **proved**.
 - **Known.** Vanishing and exploding gradients (Pascanu and others, 2013), the initialisations of Glorot and Bengio (2010) and He and others (2015), mean field signal propagation (Poole and others, 2016) and the contraction of the Bellman update.
 
 ## Bibliography

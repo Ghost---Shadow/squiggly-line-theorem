@@ -1,8 +1,15 @@
 # Flat minima: flatter is farther
 
-**Proofs:** [`Reparam.lean`](../symmetry/Reparam.lean), [`LayerRescaling.lean`](LayerRescaling.lean), [`ProductModel.lean`](../../connection-to-how-training-works/edge-of-stability/ProductModel.lean).
+**Proofs:** [`Reparam.lean`](../symmetry/Reparam.lean), [`LayerRescaling.lean`](LayerRescaling.lean), [`DeepFloor.lean`](DeepFloor.lean), [`PacBayes.lean`](PacBayes.lean), [`ProductModel.lean`](../../connection-to-how-training-works/edge-of-stability/ProductModel.lean).
 **Experiments:** [`flat_minima.ipynb`](flat_minima.ipynb), with the predictions written before the run in [`PREDICTIONS-flat-minima.md`](PREDICTIONS-flat-minima.md) and, for the later checks, in [`PREDICTIONS-flat-minima-followup.md`](PREDICTIONS-flat-minima-followup.md).
 **In the repository:** the chapter [Symmetry: flat minima and normalisation](../symmetry/README.md) has the rescaling of a whole model; this page adds the rescaling of one layer against the next, and what a flat place is good for.
+
+> **Why it matters.** If flatness can be changed without changing the line, it cannot by itself explain
+> how the line behaves.
+>
+> **Where it fits.** The full page behind [Symmetry: flat minima and
+> normalisation](../symmetry/README.md). [Symmetries: changes to the weights that leave the line
+> alone](../symmetries-of-the-weights/README.md) lists more such changes.
 
 > There is an old belief that a network generalises well when training ends in a flat
 > place, a wide valley of the loss. There is also a known objection: the same network can
@@ -20,7 +27,9 @@
 > shifts measured as a share of each weight did not move. Across twelve trained networks
 > the sharpness followed the learning rate (rank correlation −0.97). One prediction
 > **failed**: the flatter networks did not have the smaller gap. The rank correlation of
-> sharpness with the gap was −0.73, in the other direction (one seed).
+> sharpness with the gap was −0.73, in the other direction (one seed). In a repeat with five
+> seeds, training to a loss near zero and starts of four sizes, it was +0.96 (**measured**),
+> with the size of the start driving much of it.
 
 **How to read this page.** Section 1 is the idea in one picture. Section 2 fixes the
 notation, with the standard names beside the book's words, and the models as pseudocode.
@@ -398,6 +407,74 @@ weights in a row, Section 9).
 
 > **Key takeaway.** A flat place makes an error of a fixed size cheap; only the cost of an error that is a share of the weight is the same in all units tried here.
 
+### Why a flat place can mean a small gap
+
+**In plain words.** Fix the units first, then draw the weights at random around the trained
+ones. A flat place keeps the training loss of these shifted weights low, and a fit near the
+start keeps their law close to the law chosen before the data. The standard PAC-Bayes bound
+(McAllester, in the form of Catoni and Alquier; **recollected** names, **proved** here in
+[`PacBayes.lean`](PacBayes.lean)) turns the two into a bound on the test loss. With
+probability at least `1 − failure` over `count` examples, for every law of the weights
+chosen after seeing them, the mean gap is at most
+`(divergence + log(1 / failure)) / rate + rate / (8 × count)`. The divergence
+(Kullback-Leibler) is from the law chosen before the data, and the loss is between 0 and 1.
+
+```lean
+theorem for_every_posterior_at_once_the_mean_gap_is_bounded_by_the_divergence
+    (sample_law : Measure Sample) [IsProbabilityMeasure sample_law]
+    (prior : Measure Weights) [IsProbabilityMeasure prior]
+    (gap : Sample → Weights → ℝ)
+    (gap_is_measurable : Measurable (Function.uncurry gap))
+    (gap_is_at_most_one : ∀ sample weights, |gap sample weights| ≤ 1)
+    {count rate failure : ℝ}
+    (rate_pos : 0 < rate)
+    (failure_pos : 0 < failure)
+    (each_gap_is_sub_gaussian : ∀ weights,
+      ∫ sample, exp (rate * gap sample weights) ∂sample_law ≤ exp (rate ^ 2 / (8 * count))) :
+    let the_bound_holds_for := fun (sample : Sample) =>
+      ∀ posterior : Measure Weights, IsProbabilityMeasure posterior → posterior ≪ prior →
+        Integrable (llr posterior prior) posterior →
+        ∫ weights, gap sample weights ∂posterior
+          ≤ ((klDiv posterior prior).toReal + log (1 / failure)) / rate + rate / (8 * count)
+    sample_law.real {sample | ¬ the_bound_holds_for sample} ≤ failure := by
+```
+
+Its hypothesis on each single setting of the weights holds for independent examples:
+
+```lean
+theorem the_gap_of_an_average_of_independent_bounded_losses_is_sub_gaussian
+    (data_law : Measure Example) [IsProbabilityMeasure data_law]
+    (loss : Example → ℝ)
+    (loss_is_measurable : Measurable loss)
+    (loss_is_between_zero_and_one : ∀ an_example, loss an_example ∈ Set.Icc (0 : ℝ) 1)
+    {count : ℕ}
+    (count_pos : 0 < count) :
+    let sample_law := Measure.pi fun _ : Fin count => data_law
+    let test_loss := ∫ an_example, loss an_example ∂data_law
+    let gap := fun sample : Fin count → Example =>
+      test_loss - (∑ index, loss (sample index)) / count
+    ∀ rate : ℝ, Integrable (fun sample => exp (rate * gap sample)) sample_law
+      ∧ ∫ sample, exp (rate * gap sample) ∂sample_law ≤ exp (rate ^ 2 / (8 * count)) := by
+```
+
+**Why it is true.** Markov's inequality over the data bounds the mean, under the first law,
+of the exponential of `rate × gap`, and the change of measure from the first law to any
+other costs the divergence.
+
+**What it means.** For Gaussian shifts of standard deviation `σ` around weights `w`, with
+the first law centred at the start `w₀`, the divergence is `‖w − w₀‖² / (2 σ²)`
+(**recollected**, not proved here), and by Theorem 5 the training loss of the shifted weights
+exceeds the loss at `w` by about `σ² / 2` times the trace of the Hessian (**argued**, to
+second order). So a small gap bound needs both a flat place and a short distance, in the
+same units. Rescaling all weights by `c` divides the trace by `c²`, multiplies the squared
+distance by `c²`, and leaves the bound unchanged when `σ` is scaled with the weights. The
+bound is for the randomly shifted model, not for `w` itself, and `σ` and `rate` have to be
+chosen before the data. It is an upper bound: it does not say that a sharp place has a
+large gap, and the failed prediction of Section 10 does not contradict it.
+
+**Key takeaway.** Flat and near together bound the gap of the shifted model; flat alone
+does not.
+
 ## 9. Theorem 6: the cost of a share of each layer ignores the scaling of the layers
 
 **In plain words.** Two weights in a row, with the output `outer × inner`. Make `outer`
@@ -555,6 +632,110 @@ squared error at a fit on that one input. The theorems are for one input, one
 output and one hidden layer. The sharpness over a whole data set is not in
 them.
 
+### Any number of layers
+
+**In plain words.** A bias-free ReLU network scales by `c` when one layer is scaled by
+`c > 0`. So layers scaled by positive numbers whose product is one give the same function,
+and the gradient in each layer is divided by that layer's number (all **proved**, in
+[`DeepFloor.lean`](DeepFloor.lean)).
+
+```lean
+theorem a_deep_relu_network_is_homogeneous_in_each_layer
+    {scale : ℝ}
+    (scale_nonneg : 0 ≤ scale)
+    (before after : List (Units → Units → ℝ))
+    (weight : Units → Units → ℝ)
+    (readout input : Units → ℝ) :
+    let output := GET_NETWORK_OUTPUT (before ++ weight :: after) readout input
+    let inner_layer_scales :=
+      GET_NETWORK_OUTPUT (before ++ (scale • weight) :: after) readout input = scale * output
+    let readout_scales :=
+      GET_NETWORK_OUTPUT (before ++ weight :: after) (scale • readout) input = scale * output
+    inner_layer_scales ∧ readout_scales := by
+```
+
+```lean
+theorem scaling_the_layers_keeps_the_function_and_divides_each_layers_slope
+    (output : (∀ layer, Weights layer) → ℝ)
+    (homogeneous_in_each_layer : ∀ (weights : ∀ layer, Weights layer) (layer : Layer) (c : ℝ),
+      0 < c → output (Function.update weights layer (c • weights layer)) = c * output weights)
+    {scale : Layer → ℝ}
+    (scales_are_positive : ∀ layer, 0 < scale layer)
+    (scales_multiply_to_one : ∏ layer, scale layer = 1)
+    (weights : ∀ layer, Weights layer)
+    (the_layer : Layer)
+    (slope : Weights the_layer →L[ℝ] ℝ)
+    (the_output_has_that_slope : HasFDerivAt
+      (fun moved => output (Function.update weights the_layer moved)) slope
+      (weights the_layer)) :
+    let scaled := fun layer => scale layer • weights layer
+    let same_function := output scaled = output weights
+    let slope_is_divided := HasFDerivAt
+      (fun moved => output (Function.update scaled the_layer moved))
+      ((scale the_layer)⁻¹ • slope) (scaled the_layer)
+    same_function ∧ slope_is_divided := by
+```
+
+So let `part l` be the squared length of the gradient in layer `l`. After scaling, the
+strength is the sum of `part l / scale l²`, and it has a floor: the number of layers times
+the geometric mean of the parts. The floor is reached.
+
+```lean
+theorem the_floor_of_the_strength_over_all_scalings_is_the_layer_count_times_the_geometric_mean
+    (part : Layer → ℝ)
+    (parts_are_positive : ∀ layer, 0 < part layer) :
+    let get_strength := fun scale : Layer → ℝ => ∑ layer, part layer / scale layer ^ 2
+    let is_a_scaling := fun scale : Layer → ℝ =>
+      (∀ layer, 0 < scale layer) ∧ ∏ layer, scale layer = 1
+    let no_scaling_is_flatter := ∀ scale, is_a_scaling scale → GET_FLOOR part ≤ get_strength scale
+    let one_scaling_reaches_it :=
+      ∃ scale, is_a_scaling scale ∧ get_strength scale = GET_FLOOR part
+    no_scaling_is_flatter ∧ one_scaling_reaches_it := by
+```
+
+**Over a data set** the sharpness of a fit is the largest of such sums over the unit
+directions `v` in the space of outputs, since the output along `v` is again homogeneous in
+each layer. A **mixture** is an average of the parts of several directions. Every mixture is a
+floor, and the flattest scaling reaches the floor of one of them. So the floor over all
+scalings is the largest, over mixtures, of the layer count times the geometric mean (**proved**;
+that a flattest scaling exists is assumed in the second statement).
+
+```lean
+theorem every_mixture_of_directions_is_a_floor_for_the_sharpness
+    {parts : Set (Layer → ℝ)}
+    (parts_are_compact : IsCompact parts)
+    (parts_are_nonneg : ∀ part ∈ parts, ∀ layer, 0 ≤ part layer)
+    {mixture : Layer → ℝ}
+    (is_a_mixture : mixture ∈ closure (convexHull ℝ parts))
+    (log_scale : Layer → ℝ)
+    (scales_multiply_to_one : ∑ layer, log_scale layer = 0) :
+    GET_FLOOR mixture ≤ GET_SHARPNESS parts log_scale := by
+```
+
+```lean
+theorem the_flattest_scaling_reaches_the_floor_of_some_mixture_of_directions
+    {parts : Set (Layer → ℝ)}
+    (parts_are_compact : IsCompact parts)
+    (there_is_a_direction : parts.Nonempty)
+    (parts_are_nonneg : ∀ part ∈ parts, ∀ layer, 0 ≤ part layer)
+    (flattest : Layer → ℝ)
+    (its_scales_multiply_to_one : ∑ layer, flattest layer = 0)
+    (none_is_flatter : ∀ log_scale : Layer → ℝ, ∑ layer, log_scale layer = 0 →
+      GET_SHARPNESS parts flattest ≤ GET_SHARPNESS parts log_scale) :
+    ∃ mixture ∈ closure (convexHull ℝ parts),
+      GET_SHARPNESS parts flattest = GET_FLOOR mixture := by
+```
+
+**Why it is true.** The floor for one direction is the inequality of the arithmetic and
+geometric means. For several directions, suppose no mixture gave every layer an equal share
+at the flattest scaling. A hyperplane then separates the shares of the top directions from
+the equal share, and a small change of the scales along its normal lowers every direction,
+which is impossible at the flattest scaling.
+
+The sharpness here is the largest eigenvalue of the Gauss-Newton matrix, which is the whole
+Hessian at an exact fit where no unit sits at zero (**argued**). The parameters scaled are
+the layers as a whole, not each unit.
+
 ## 10. What trained networks do
 
 Large studies report that measures built on sharpness are among the better predictors of
@@ -585,6 +766,37 @@ the belief (**measured**).
 ![Three panels with one marker per network, the gap up and a log axis across. Left: the gap against the sharpness, falling, rank correlation minus 0.73. Middle: the gap against the sharpness after a random scaling of the layers, scattered, rank correlation minus 0.30. Right: the gap against the relative sharpness, falling, rank correlation minus 0.67. Marker shapes give the batch sizes 16, 64 and 512.](sharpness-and-the-gap.png)
 
 ***Measured** by the section P2 of [`flat_minima.ipynb`](flat_minima.ipynb), twelve networks, one seed. The gap is the loss on 2 000 new inputs minus the training loss. Left: against the sharpness. Middle: against the sharpness after each network's first layer is multiplied by its own `c` between 0.1 and 10 and its second divided by it; the functions and the gaps are the same, the horizontal positions are not. Right: against the relative sharpness, which that scaling does not change. The predicted sign was positive in the left and right panels, and both came out negative.*
+
+### The same question with five seeds
+
+The test was repeated with the run made to answer it (23 Dec 2026): five seeds, training to
+a loss under 5e-5 on labels with no noise, and a start written at 0.5 to 2 times its usual
+size, so that the gaps differ more. Twenty-four networks per seed, 128 training inputs, all
+120 reached the target. The predictions were written first, in
+[`PREDICTIONS-flat-minima-gap.md`](PREDICTIONS-flat-minima-gap.md), with the bar of the
+first test.
+
+| over the five seeds, median | predicted | measured |
+|---|---|---|
+| largest gap over smallest gap | at least 3 | 13.3 |
+| rank correlation of the sharpness with the gap | at least +0.3 | +0.96 (0.87 to 0.98) |
+| rank correlation of the relative sharpness with the gap | at least +0.3 | +0.93 (0.92 to 0.98) |
+
+All three **held** (**measured**). In this task the flatter networks had the smaller gap, in
+every seed. The sharpness here is the largest eigenvalue of the Gauss-Newton matrix, which
+is the whole Hessian at a loss of zero.
+
+Much of this is the size of the start, which moves both the sharpness and the gap: the
+median gap was 0.006, 0.017, 0.036 and 0.067 at the sizes 0.5, 1, 1.5 and 2. Looked at
+after the run, with no prediction: among the networks of one seed and one size the median
+rank correlation of the sharpness with the gap was 0.09, 0.83, 0.94 and 0.89. So the link
+is there at three sizes and not at the smallest. The first test and this one differ in the
+task, the target loss, the label noise and the spread of the starts, and which of these
+turned the sign around is **open**.
+
+![Gap against sharpness and against relative sharpness on log axes, one colour per seed: the points rise together from a gap near 0.005 at low sharpness to about 0.1 at high sharpness.](sharpness-and-the-gap-five-seeds.png)
+
+***Measured** by [`flat_minima_gap.ipynb`](flat_minima_gap.ipynb), five seeds, 120 networks. Each dot is one trained network. Left: the gap against the sharpness. Right: against the relative sharpness.*
 
 What set the sharpness in that run was the learning rate. Over the twelve networks the
 rank correlation of the learning rate with the final sharpness is −0.97 (predicted at
@@ -625,6 +837,64 @@ seed). The page [The edge of stability](../../connection-to-how-training-works/e
   step (**proved**). Balancing two layers is the other way round: the balanced writing is
   the flattest and its weights are the smallest (**proved** for the product model).
 
+## Also proved: the Hessian under rescaling, and a chain of L weights
+
+In [`HessianScale.lean`](HessianScale.lean) (**proved**).
+
+**A positive rescaling of each weight keeps the Hessian scaled by the weights.** If multiplying each weight by its own positive number never changes the loss, then `w_i × w_j × H_ij` is the same before and after.
+
+```lean
+theorem a_positive_rescaling_of_each_weight_keeps_the_hessian_scaled_by_the_weights
+    {Index : Type*} [Fintype Index] [DecidableEq Index]
+    (loss : (Index → ℝ) → ℝ) (scale : Index → ℝ)
+    (scale_is_positive : ∀ i, 0 < scale i)
+    (the_loss_does_not_see_the_scale : ∀ w, loss (fun i => scale i * w i) = loss w)
+    (weights : Index → ℝ) (i j : Index) :
+    let rescaled := fun k => scale k * weights k
+    let get_hessian_entry := fun (at_weights : Index → ℝ) =>
+      iteratedFDeriv ℝ 2 loss at_weights ![Pi.single i 1, Pi.single j 1]
+    rescaled i * rescaled j * get_hessian_entry rescaled
+      = weights i * weights j * get_hessian_entry weights := by
+```
+
+It is true because the loss is unchanged as a function, so its second derivatives agree, and each direction is stretched by its own number.
+
+**For `L` weights in a row the sharpness of a fit is `Σ g_i²`**, where `g_i` is the input times the product of the other weights: it is the largest second derivative of the loss over directions of length one.
+
+```lean
+theorem the_sharpness_of_a_fit_of_a_chain_is_the_sum_of_the_squared_slopes
+    (input target : ℝ) (weights : Fin L → ℝ)
+    (the_chain_fits : (∏ i, weights i) * input = target)
+    (some_slope : ∑ i, GET_CHAIN_SLOPE input weights i ^ 2 ≠ 0) :
+    let sharpness := ∑ i, GET_CHAIN_SLOPE input weights i ^ 2
+    let get_curvature := fun direction : Fin L → ℝ =>
+      deriv (deriv fun t : ℝ =>
+        ((∏ i, (weights i + t * direction i)) * input - target) ^ 2 / 2) 0
+    IsGreatest (get_curvature '' {direction | ∑ i, direction i ^ 2 = 1}) sharpness := by
+```
+
+**The least sharpness of a fit is `L × (target^(2(L−1)) × input²)^(1/L)`, reached when the weights are equal in size.**
+
+```lean
+theorem the_least_sharpness_of_a_fit_of_weights_in_a_row_is_reached_when_they_are_equal_in_size
+    (L_is_positive : 0 < L) (input target : ℝ) (input_ne_zero : input ≠ 0)
+    (target_ne_zero : target ≠ 0) :
+    let get_sharpness := fun weights : Fin L → ℝ =>
+      ∑ i, GET_CHAIN_SLOPE input weights i ^ 2
+    let fits := fun weights : Fin L → ℝ => (∏ i, weights i) * input = target
+    let least := L * (target ^ (2 * (L - 1)) * input ^ 2) ^ ((L : ℝ)⁻¹)
+    (∀ weights, fits weights → least ≤ get_sharpness weights)
+      ∧ (∀ weights, fits weights → (∀ i j, |weights i| = |weights j|) →
+          get_sharpness weights = least)
+      ∧ ∃ weights, fits weights ∧ ∀ i j, |weights i| = |weights j| := by
+```
+
+It is true because the product of the `g_i²` is the same at every fit, so their sum is smallest when they are equal (the inequality of the arithmetic and geometric means).
+
+![Box plots of sharpness over the bound for 10 000 random fits at each length of chain from 2 to 6, on a log axis. No box goes under the line at 1, and longer chains sit higher.](chain-sharpness.png)
+
+**Measured** ([`chain_sharpness.ipynb`](chain_sharpness.ipynb), one seed, [prediction](PREDICTIONS-chain-sharpness.md) held): the lowest ratio was 1.0000000001 and fits of equal size were at 1 to 1e-15.
+
 ## How this meets the squiggly line
 
 The squiggly line theorem measures steepness in data space: how fast the output changes
@@ -636,18 +906,17 @@ is the part that is not: twice the size of the output, which the function fixes.
 
 ## What is not shown
 
-- **Deep networks, exactly.** One hidden layer of many units is **proved** (Section 9), for
-  the strength at one input. The sharpness over a data set is the largest eigenvalue of a sum
-  of such terms over the inputs, and no theorem here bounds that sum. The floor for a chain of
-  weights is **measured** and not in Lean. The floor of the sharpness over all ways of writing
-  a deep ReLU network is not derived here: with several layers the scales of neighbouring
-  layers are tied, and the minimum over them has no formula in this file. **Open.**
-- **Whether flat valleys generalise once the units are fixed.** Section 10 is one small
-  test, twelve networks and one seed. It is not an answer. **Open.**
-- **Why a flat place should mean a small gap.** Theorem 5 says an error in the weights of a
-  given size is cheap there. It does not follow that new data cost less: in the least-squares
-  model a change of the labels cost the same at every flatness (**measured**, Section 8).
-  What would link flatness to the gap is **open**.
+- **Deep networks.** The floor over all scalings of whole layers is **proved** (end of
+  Section 9), for a bias-free ReLU network. It has a formula for one input and is a largest
+  value over mixtures for a data set. Not covered: biases, a separate scale for every unit of
+  every layer, and the whole Hessian away from a fit. **Open.**
+- **Whether flat valleys generalise once the units are fixed.** Section 10 has two small
+  tests with opposite signs: twelve networks and one seed, then 120 networks and five seeds
+  where the size of the start drives much of the link. **Open.**
+- **Why a flat place should mean a small gap.** The PAC-Bayes bound of Section 8 is the link,
+  for the model with randomly shifted weights and a fit near the start (**proved**). For the
+  trained weights themselves there is no bound here, and how tight the bound is for the
+  networks of Section 10 was not measured. **Open.**
 - **Other symmetries.** Permuting the hidden units, and the scale freedom of weights that
   feed a normalisation, are in the chapter [Symmetry: flat minima and normalisation](../symmetry/README.md).
 
@@ -658,7 +927,7 @@ cd book/connection-to-regularisation-losses-and-games/flat-minima
 python -m jupyter nbconvert --to notebook --execute --inplace flat_minima.ipynb
 ```
 
-It runs in about five minutes on a processor. The last cell of the notebook gives the command used here. The predictions were written first, in [`PREDICTIONS-flat-minima.md`](PREDICTIONS-flat-minima.md): seven checks of formulas, which all hold and each of which has a control that fails as it should, and three hypotheses, of which two held and one failed. The later file has two more checks of formulas, with their controls, and six hypotheses (on layer scaling in the network, activations, noise, a change of the labels and the floor of a chain), all of which held.
+The five-seed repeat is [`flat_minima_gap.ipynb`](flat_minima_gap.ipynb), which trains on the graphics card in two runs of under five minutes. The first notebook runs in about five minutes on a processor. The last cell of the notebook gives the command used here. The predictions were written first, in [`PREDICTIONS-flat-minima.md`](PREDICTIONS-flat-minima.md): seven checks of formulas, which all hold and each of which has a control that fails as it should, and three hypotheses, of which two held and one failed. The later file has two more checks of formulas, with their controls, and six hypotheses (on layer scaling in the network, activations, noise, a change of the labels and the floor of a chain), all of which held.
 
 ## Check yourself
 
@@ -690,12 +959,13 @@ It runs in about five minutes on a processor. The last cell of the notebook give
   (**proved**). A shift that is a share of each weight has a cost that rescaling and the
   scaling of two layers do not change (**proved**); a shift of a fixed size does not
   (**measured**).
-- **Measured**, one seed: in a trained ReLU network scaling the layers by 10 changed no output and made the loss 56 times sharper, and the relative sharpness did not move; across twelve networks the sharpness followed the learning rate (rank correlation −0.97). The prediction that flatter networks have the smaller gap **failed** (rank correlation −0.73).
+- **Measured**, one seed: in a trained ReLU network scaling the layers by 10 changed no output and made the loss 56 times sharper, and the relative sharpness did not move; across twelve networks the sharpness followed the learning rate (rank correlation −0.97). The prediction that flatter networks have the smaller gap **failed** (rank correlation −0.73), and held in a five-seed repeat where the size of the start varied too (+0.96).
 
 ## Our contributions
 
 The theorems are small cases of known facts; a prediction that failed and the measurements in small trained networks are original to this page.
 
+- **New measurement.** In a repeat with five seeds, training to a loss under 5e-5 and starts of four sizes, the sharpness had a median rank correlation of 0.96 with the gap over 24 networks per seed; the size of the start drives much of it. **measured**.
 - **Negative result.** The sharpness of twelve trained networks was predicted to have a rank correlation of at least +0.3 with the gap between test and training loss. It was -0.73, one seed. **failed**.
 - **New measurement.** In a trained ReLU network, scaling one layer by 10 and the next by 1/10 changed no output and made the loss 56 times sharper, while the relative sharpness did not move. One seed. **measured**.
 - **New measurement.** Across the twelve networks the final sharpness had a rank correlation of -0.97 with the learning rate. One seed. **measured**.
@@ -703,6 +973,10 @@ The theorems are small cases of known facts; a prediction that failed and the me
 - **New proof in Lean.** The same facts for a hidden layer of many units, each with its own
   scale (`the_cost_of_shifting_each_weight_of_a_layer_by_a_share_ignores_the_scales_of_the_units`).
   **proved**.
+- **New proof in Lean.** Rescaling keeps `w_i w_j H_ij`, and the least sharpness of a fit of a
+  chain of `L` weights is reached by weights of equal size. Both are elementary. **proved**.
+- **New proof in Lean.** The floor of the strength over all scalings of the layers of a deep ReLU network, for one input and, over a data set, as the largest floor of a mixture of directions (`the_flattest_scaling_reaches_the_floor_of_some_mixture_of_directions`). **proved**.
+- **Known.** The PAC-Bayes bound on the gap of a model with randomly shifted weights (McAllester; Catoni; Alquier), checked here by Lean.
 - **Known.** Reparametrisation makes sharpness arbitrary (Dinh and others, 2017), and adaptive sharpness, which measures shifts relative to the weights (Kwon and others, 2021).
 - **Known.** Training at the edge of stability, where the sharpness settles near two over the learning rate, and flatter minima from large rates and small batches (Keskar and others, 2017).
 

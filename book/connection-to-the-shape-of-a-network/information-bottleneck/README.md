@@ -4,6 +4,11 @@
 **Experiments:** [`information_bottleneck.ipynb`](information_bottleneck.ipynb), with the predictions written before the first run in [`PREDICTIONS-information-bottleneck.md`](PREDICTIONS-information-bottleneck.md), before the second in [`PREDICTIONS-information-bottleneck-followup.md`](PREDICTIONS-information-bottleneck-followup.md) and before the check of Section 10 in [`PREDICTIONS-information-bottleneck-proved-theorems.md`](PREDICTIONS-information-bottleneck-proved-theorems.md).
 **In the repository:** the short version of the counts is in the chapter [Compression: folds, code length and travel](../capacity-and-compression/README.md). What a code costs is on the page [code length](../code-length/README.md).
 
+> **Why it matters.** What a layer throws away cannot be recovered later. Counting makes this exact.
+>
+> **Where it fits.** A companion to [Capacity and compression](../capacity-and-compression/README.md),
+> on the side of what must be forgotten.
+
 > A layer is a function, so it can put two inputs on the same place but can never
 > separate them again. So the number of different places can only fall with
 > depth, and a network that gets every label right cannot fall below the number
@@ -80,7 +85,7 @@ does not say *which* bits.
 ![A schematic of the by-hand example, drawn by the notebook from its own numbers. Three columns of dots: six inputs on six places holding 2.58 bits, then three places of two dots each holding 1.58 bits after taking the size, then two places holding two white dots and four black dots, 0.92 bits, after capping at 2. A separate panel on the right shows two dots inside one bin of width 0.5 in layer k and in two different bins after the next layer multiplies them by 10.](diagram-counting-places-by-hand.png)
 
 *Left: the count falls 6, 3, 2 and colours never share a place. Right: the
-reason for Section 9. Two numbers in one bin can be in two bins one layer later.*
+reason for the warning of Section 8. Two numbers in one bin can be in two bins one layer later.*
 
 ## 3. Full compression
 
@@ -561,8 +566,9 @@ the entropy rises without anything new being kept (**argued**, not tested).
 - **After you quantise, prune or narrow a layer, count its collisions.** Run a
   labelled set, group the inputs by the layer's output, and count the groups
   holding two labels. Each forces at least one error (**proved** for any two
-  inputs). The sum below is a floor on the errors (**argued**, **measured** in
-  Section 6).
+  inputs). The sum below is a floor on the errors (**proved**:
+  `errors_are_at_least_the_inputs_that_share_a_place_with_a_commoner_label`;
+  **measured** in Section 6).
 
   ```python
   _, place = np.unique(layer_output, axis=0, return_inverse=True)
@@ -633,9 +639,10 @@ reviewed again.
 - **With every label right,** the further facts `H(labels) ≤ H(T)`, and equality
   when the places are as many as the labels, are not in Lean (**argued**).
 - **A layer that merges nothing,** such as a stack of the residual layers of Section 9: a one-to-one
-  layer keeps the count (**proved**, Section 7), and Section 9 proves that such a stack merges
-  nothing. The two are not joined in one Lean statement: Section 9 is about a box of inputs and the
-  count about a finite flock, and the joining was not written.
+  layer keeps the count (**proved**, Section 7), and Section 9 proves that one residual layer with
+  a small branch is one to one; a stack of them is then one to one too (**argued**). The two are not
+  joined in one Lean statement: Section 9 is about a whole space of inputs and the count about a
+  finite flock, and the joining was not written.
 - **The claims of the literature** in Section 11 are recollected. None of them
   was checked against its paper.
 

@@ -1,0 +1,570 @@
+{
+ "summary": {
+  "Q1_cells": 18,
+  "Q2_cells": 18,
+  "Q3_min_accuracy": 0.99,
+  "ratio_16": [
+   0.8445945945945946,
+   0.9776108547351525,
+   1.0952380952380953
+  ],
+  "ratio_4": [
+   0.9798657718120806,
+   1.0146932646932647,
+   1.051792828685259
+  ],
+  "Q1": true,
+  "Q2": true,
+  "Q3": true
+ },
+ "table": [
+  {
+   "data": "moons",
+   "network": "tanh 2x64",
+   "move 1": 0.504,
+   "min accuracy 1": 0.9975,
+   "move 4": 0.528,
+   "min accuracy 4": 1.0,
+   "move 16": 0.551,
+   "min accuracy 16": 1.0
+  },
+  {
+   "data": "moons",
+   "network": "ReLU 2x64",
+   "move 1": 0.522,
+   "min accuracy 1": 1.0,
+   "move 4": 0.529,
+   "min accuracy 4": 1.0,
+   "move 16": 0.522,
+   "min accuracy 16": 1.0
+  },
+  {
+   "data": "moons",
+   "network": "tanh 3x64",
+   "move 1": 0.513,
+   "min accuracy 1": 1.0,
+   "move 4": 0.527,
+   "min accuracy 4": 1.0,
+   "move 16": 0.539,
+   "min accuracy 16": 1.0
+  },
+  {
+   "data": "circles",
+   "network": "tanh 2x64",
+   "move 1": 0.444,
+   "min accuracy 1": 1.0,
+   "move 4": 0.443,
+   "min accuracy 4": 1.0,
+   "move 16": 0.376,
+   "min accuracy 16": 0.99
+  },
+  {
+   "data": "circles",
+   "network": "ReLU 2x64",
+   "move 1": 0.447,
+   "min accuracy 1": 1.0,
+   "move 4": 0.44,
+   "min accuracy 4": 1.0,
+   "move 16": 0.436,
+   "min accuracy 16": 1.0
+  },
+  {
+   "data": "circles",
+   "network": "tanh 3x64",
+   "move 1": 0.439,
+   "min accuracy 1": 1.0,
+   "move 4": 0.448,
+   "min accuracy 4": 1.0,
+   "move 16": 0.40900000000000003,
+   "min accuracy 16": 1.0
+  }
+ ],
+ "rows": [
+  {
+   "data": "moons",
+   "network": "tanh 2x64",
+   "seed": 0,
+   "squeeze": 1,
+   "accuracy": 0.9975,
+   "median_move": 0.504,
+   "points": 200
+  },
+  {
+   "data": "moons",
+   "network": "tanh 2x64",
+   "seed": 0,
+   "squeeze": 4,
+   "accuracy": 1.0,
+   "median_move": 0.519,
+   "points": 200
+  },
+  {
+   "data": "moons",
+   "network": "tanh 2x64",
+   "seed": 0,
+   "squeeze": 16,
+   "accuracy": 1.0,
+   "median_move": 0.552,
+   "points": 200
+  },
+  {
+   "data": "moons",
+   "network": "tanh 2x64",
+   "seed": 1,
+   "squeeze": 1,
+   "accuracy": 0.9975,
+   "median_move": 0.505,
+   "points": 200
+  },
+  {
+   "data": "moons",
+   "network": "tanh 2x64",
+   "seed": 1,
+   "squeeze": 4,
+   "accuracy": 1.0,
+   "median_move": 0.529,
+   "points": 200
+  },
+  {
+   "data": "moons",
+   "network": "tanh 2x64",
+   "seed": 1,
+   "squeeze": 16,
+   "accuracy": 1.0,
+   "median_move": 0.551,
+   "points": 200
+  },
+  {
+   "data": "moons",
+   "network": "tanh 2x64",
+   "seed": 2,
+   "squeeze": 1,
+   "accuracy": 0.9975,
+   "median_move": 0.502,
+   "points": 200
+  },
+  {
+   "data": "moons",
+   "network": "tanh 2x64",
+   "seed": 2,
+   "squeeze": 4,
+   "accuracy": 1.0,
+   "median_move": 0.528,
+   "points": 200
+  },
+  {
+   "data": "moons",
+   "network": "tanh 2x64",
+   "seed": 2,
+   "squeeze": 16,
+   "accuracy": 1.0,
+   "median_move": 0.546,
+   "points": 200
+  },
+  {
+   "data": "moons",
+   "network": "ReLU 2x64",
+   "seed": 0,
+   "squeeze": 1,
+   "accuracy": 1.0,
+   "median_move": 0.522,
+   "points": 200
+  },
+  {
+   "data": "moons",
+   "network": "ReLU 2x64",
+   "seed": 0,
+   "squeeze": 4,
+   "accuracy": 1.0,
+   "median_move": 0.529,
+   "points": 200
+  },
+  {
+   "data": "moons",
+   "network": "ReLU 2x64",
+   "seed": 0,
+   "squeeze": 16,
+   "accuracy": 1.0,
+   "median_move": 0.509,
+   "points": 200
+  },
+  {
+   "data": "moons",
+   "network": "ReLU 2x64",
+   "seed": 1,
+   "squeeze": 1,
+   "accuracy": 1.0,
+   "median_move": 0.524,
+   "points": 200
+  },
+  {
+   "data": "moons",
+   "network": "ReLU 2x64",
+   "seed": 1,
+   "squeeze": 4,
+   "accuracy": 1.0,
+   "median_move": 0.536,
+   "points": 200
+  },
+  {
+   "data": "moons",
+   "network": "ReLU 2x64",
+   "seed": 1,
+   "squeeze": 16,
+   "accuracy": 1.0,
+   "median_move": 0.524,
+   "points": 200
+  },
+  {
+   "data": "moons",
+   "network": "ReLU 2x64",
+   "seed": 2,
+   "squeeze": 1,
+   "accuracy": 1.0,
+   "median_move": 0.518,
+   "points": 200
+  },
+  {
+   "data": "moons",
+   "network": "ReLU 2x64",
+   "seed": 2,
+   "squeeze": 4,
+   "accuracy": 1.0,
+   "median_move": 0.525,
+   "points": 200
+  },
+  {
+   "data": "moons",
+   "network": "ReLU 2x64",
+   "seed": 2,
+   "squeeze": 16,
+   "accuracy": 1.0,
+   "median_move": 0.522,
+   "points": 200
+  },
+  {
+   "data": "moons",
+   "network": "tanh 3x64",
+   "seed": 0,
+   "squeeze": 1,
+   "accuracy": 1.0,
+   "median_move": 0.513,
+   "points": 200
+  },
+  {
+   "data": "moons",
+   "network": "tanh 3x64",
+   "seed": 0,
+   "squeeze": 4,
+   "accuracy": 1.0,
+   "median_move": 0.51,
+   "points": 200
+  },
+  {
+   "data": "moons",
+   "network": "tanh 3x64",
+   "seed": 0,
+   "squeeze": 16,
+   "accuracy": 1.0,
+   "median_move": 0.552,
+   "points": 200
+  },
+  {
+   "data": "moons",
+   "network": "tanh 3x64",
+   "seed": 1,
+   "squeeze": 1,
+   "accuracy": 1.0,
+   "median_move": 0.516,
+   "points": 200
+  },
+  {
+   "data": "moons",
+   "network": "tanh 3x64",
+   "seed": 1,
+   "squeeze": 4,
+   "accuracy": 1.0,
+   "median_move": 0.527,
+   "points": 200
+  },
+  {
+   "data": "moons",
+   "network": "tanh 3x64",
+   "seed": 1,
+   "squeeze": 16,
+   "accuracy": 1.0,
+   "median_move": 0.53,
+   "points": 200
+  },
+  {
+   "data": "moons",
+   "network": "tanh 3x64",
+   "seed": 2,
+   "squeeze": 1,
+   "accuracy": 1.0,
+   "median_move": 0.508,
+   "points": 200
+  },
+  {
+   "data": "moons",
+   "network": "tanh 3x64",
+   "seed": 2,
+   "squeeze": 4,
+   "accuracy": 1.0,
+   "median_move": 0.53,
+   "points": 200
+  },
+  {
+   "data": "moons",
+   "network": "tanh 3x64",
+   "seed": 2,
+   "squeeze": 16,
+   "accuracy": 1.0,
+   "median_move": 0.539,
+   "points": 200
+  },
+  {
+   "data": "circles",
+   "network": "tanh 2x64",
+   "seed": 0,
+   "squeeze": 1,
+   "accuracy": 1.0,
+   "median_move": 0.445,
+   "points": 200
+  },
+  {
+   "data": "circles",
+   "network": "tanh 2x64",
+   "seed": 0,
+   "squeeze": 4,
+   "accuracy": 1.0,
+   "median_move": 0.443,
+   "points": 200
+  },
+  {
+   "data": "circles",
+   "network": "tanh 2x64",
+   "seed": 0,
+   "squeeze": 16,
+   "accuracy": 0.99,
+   "median_move": 0.376,
+   "points": 200
+  },
+  {
+   "data": "circles",
+   "network": "tanh 2x64",
+   "seed": 1,
+   "squeeze": 1,
+   "accuracy": 1.0,
+   "median_move": 0.442,
+   "points": 200
+  },
+  {
+   "data": "circles",
+   "network": "tanh 2x64",
+   "seed": 1,
+   "squeeze": 4,
+   "accuracy": 1.0,
+   "median_move": 0.44,
+   "points": 200
+  },
+  {
+   "data": "circles",
+   "network": "tanh 2x64",
+   "seed": 1,
+   "squeeze": 16,
+   "accuracy": 1.0,
+   "median_move": 0.418,
+   "points": 200
+  },
+  {
+   "data": "circles",
+   "network": "tanh 2x64",
+   "seed": 2,
+   "squeeze": 1,
+   "accuracy": 1.0,
+   "median_move": 0.444,
+   "points": 200
+  },
+  {
+   "data": "circles",
+   "network": "tanh 2x64",
+   "seed": 2,
+   "squeeze": 4,
+   "accuracy": 1.0,
+   "median_move": 0.443,
+   "points": 200
+  },
+  {
+   "data": "circles",
+   "network": "tanh 2x64",
+   "seed": 2,
+   "squeeze": 16,
+   "accuracy": 0.99,
+   "median_move": 0.375,
+   "points": 200
+  },
+  {
+   "data": "circles",
+   "network": "ReLU 2x64",
+   "seed": 0,
+   "squeeze": 1,
+   "accuracy": 1.0,
+   "median_move": 0.448,
+   "points": 200
+  },
+  {
+   "data": "circles",
+   "network": "ReLU 2x64",
+   "seed": 0,
+   "squeeze": 4,
+   "accuracy": 1.0,
+   "median_move": 0.44,
+   "points": 200
+  },
+  {
+   "data": "circles",
+   "network": "ReLU 2x64",
+   "seed": 0,
+   "squeeze": 16,
+   "accuracy": 1.0,
+   "median_move": 0.437,
+   "points": 200
+  },
+  {
+   "data": "circles",
+   "network": "ReLU 2x64",
+   "seed": 1,
+   "squeeze": 1,
+   "accuracy": 1.0,
+   "median_move": 0.447,
+   "points": 200
+  },
+  {
+   "data": "circles",
+   "network": "ReLU 2x64",
+   "seed": 1,
+   "squeeze": 4,
+   "accuracy": 1.0,
+   "median_move": 0.438,
+   "points": 200
+  },
+  {
+   "data": "circles",
+   "network": "ReLU 2x64",
+   "seed": 1,
+   "squeeze": 16,
+   "accuracy": 1.0,
+   "median_move": 0.435,
+   "points": 200
+  },
+  {
+   "data": "circles",
+   "network": "ReLU 2x64",
+   "seed": 2,
+   "squeeze": 1,
+   "accuracy": 1.0,
+   "median_move": 0.445,
+   "points": 200
+  },
+  {
+   "data": "circles",
+   "network": "ReLU 2x64",
+   "seed": 2,
+   "squeeze": 4,
+   "accuracy": 1.0,
+   "median_move": 0.444,
+   "points": 200
+  },
+  {
+   "data": "circles",
+   "network": "ReLU 2x64",
+   "seed": 2,
+   "squeeze": 16,
+   "accuracy": 1.0,
+   "median_move": 0.436,
+   "points": 200
+  },
+  {
+   "data": "circles",
+   "network": "tanh 3x64",
+   "seed": 0,
+   "squeeze": 1,
+   "accuracy": 1.0,
+   "median_move": 0.439,
+   "points": 200
+  },
+  {
+   "data": "circles",
+   "network": "tanh 3x64",
+   "seed": 0,
+   "squeeze": 4,
+   "accuracy": 1.0,
+   "median_move": 0.448,
+   "points": 200
+  },
+  {
+   "data": "circles",
+   "network": "tanh 3x64",
+   "seed": 0,
+   "squeeze": 16,
+   "accuracy": 1.0,
+   "median_move": 0.41000000000000003,
+   "points": 200
+  },
+  {
+   "data": "circles",
+   "network": "tanh 3x64",
+   "seed": 1,
+   "squeeze": 1,
+   "accuracy": 1.0,
+   "median_move": 0.441,
+   "points": 200
+  },
+  {
+   "data": "circles",
+   "network": "tanh 3x64",
+   "seed": 1,
+   "squeeze": 4,
+   "accuracy": 1.0,
+   "median_move": 0.448,
+   "points": 200
+  },
+  {
+   "data": "circles",
+   "network": "tanh 3x64",
+   "seed": 1,
+   "squeeze": 16,
+   "accuracy": 1.0,
+   "median_move": 0.40900000000000003,
+   "points": 200
+  },
+  {
+   "data": "circles",
+   "network": "tanh 3x64",
+   "seed": 2,
+   "squeeze": 1,
+   "accuracy": 1.0,
+   "median_move": 0.438,
+   "points": 200
+  },
+  {
+   "data": "circles",
+   "network": "tanh 3x64",
+   "seed": 2,
+   "squeeze": 4,
+   "accuracy": 1.0,
+   "median_move": 0.448,
+   "points": 200
+  },
+  {
+   "data": "circles",
+   "network": "tanh 3x64",
+   "seed": 2,
+   "squeeze": 16,
+   "accuracy": 1.0,
+   "median_move": 0.402,
+   "points": 200
+  }
+ ]
+}

@@ -80,7 +80,8 @@ theorem heat_keeps_a_random_phase_sine_a_random_phase_sine_of_a_faded_amplitude
     (phase : AddCircle (2 * PI)) :
     let fade        := GET_FADE frequency time
     let sine        := (MAKE_RANDOM_PHASE_SINE amplitude frequency).eval phase
-    let faded_sine  := (MAKE_RANDOM_PHASE_SINE (amplitude * fade) frequency).eval phase
+    let faded_sine  := (MAKE_RANDOM_PHASE_SINE (amplitude * fade)
+        frequency).eval phase
     let heated_sine := APPLY_HEAT time sine
     heated_sine = faded_sine := by
   unfold_named_pieces
@@ -110,14 +111,16 @@ theorem draws_of_the_heated_random_phase_sine_are_the_heated_draws
     let heated_family := MAKE_HEATED_RANDOM_PHASE_SINE amplitude frequency time
     let sine          := (MAKE_RANDOM_PHASE_SINE amplitude frequency).eval phase
     heated_family.eval phase = APPLY_HEAT time sine :=
-  (heat_keeps_a_random_phase_sine_a_random_phase_sine_of_a_faded_amplitude amplitude frequency time phase).symm
+  (heat_keeps_a_random_phase_sine_a_random_phase_sine_of_a_faded_amplitude
+      amplitude frequency time phase).symm
 
 /-- A random-phase sine never leaves its band. -/
 private lemma random_phase_sine_stays_in_its_band
     (amplitude frequency : ℝ)
     (phase : AddCircle (2 * PI))
     (input : ℝ) :
-    |(MAKE_RANDOM_PHASE_SINE amplitude frequency).eval phase input| ≤ |amplitude| := by
+    |(MAKE_RANDOM_PHASE_SINE amplitude frequency).eval phase input|
+        ≤ |amplitude| := by
   obtain ⟨real_phase, rfl⟩ :
       ∃ real_phase : ℝ, (real_phase : AddCircle (2 * Real.pi)) = phase :=
     QuotientAddGroup.mk_surjective phase
@@ -128,7 +131,8 @@ private lemma random_phase_sine_stays_in_its_band
 private lemma size_of_the_faded_amplitude
     (amplitude frequency : ℝ)
     (time : ℝ≥0) :
-    |amplitude * GET_FADE frequency time| = |amplitude| * GET_FADE frequency time := by
+    |amplitude * GET_FADE frequency time| = |amplitude| * GET_FADE frequency
+        time := by
   rw [abs_mul, abs_of_pos (Real.exp_pos _)]
 
 /-! ## Claim 2, vanishes: only inside the faded band -/
@@ -143,15 +147,18 @@ theorem heated_sine_is_within_half_a_wave_of_a_label_in_its_faded_band
     (phase : AddCircle (2 * PI))
     (data_point : DataPoint ℝ)
     (label_in_faded_band :
-      IS_IN_SINE_BAND (amplitude * GET_FADE frequency time) (GET_LABEL data_point)) :
-    let sine             := (MAKE_RANDOM_PHASE_SINE amplitude frequency).eval phase
+      IS_IN_SINE_BAND (amplitude * GET_FADE frequency time)
+          (GET_LABEL data_point)) :
+    let sine             := (MAKE_RANDOM_PHASE_SINE amplitude frequency).eval
+        phase
     let heated_sine      := APPLY_HEAT time sine
     let nearest_distance := GET_NEAREST_DISTANCE heated_sine data_point
     let half_wave        := PI / frequency
     nearest_distance ≤ half_wave := by
   unfold_named_pieces
   rw [heat_keeps_a_random_phase_sine_a_random_phase_sine_of_a_faded_amplitude]
-  exact (nearest_distance_of_sine_is_between_two_bounds (amplitude * GET_FADE frequency time)
+  exact (nearest_distance_of_sine_is_between_two_bounds (amplitude * GET_FADE
+      frequency time)
     frequency_pos phase data_point label_in_faded_band).2
 
 /-- **A curve that stays within a bound is far from a label outside it.** The
@@ -181,8 +188,10 @@ theorem nearest_distance_to_a_bounded_curve_is_at_least_the_label_size_minus_the
           + dist (GET_LABEL data_point) (model input) ^ 2) :=
         Real.le_sqrt_of_sq_le
           (by nlinarith [sq_nonneg (dist (GET_INPUT data_point) input)])
-    _ = dist (EMBED_DATA_POINT data_point) (EMBED_DATA_POINT (input, model input)) :=
-        (distance_between_data_points_is_by_pythagoras data_point (input, model input)).symm
+    _ = dist (EMBED_DATA_POINT data_point) (EMBED_DATA_POINT (input,
+        model input)) :=
+        (distance_between_data_points_is_by_pythagoras data_point (input,
+            model input)).symm
 
 /-- **The nearest distance to a heated sine is the size of the label, give or
 take the faded amplitude.** At every data point and every phase. -/
@@ -192,7 +201,8 @@ theorem nearest_distance_to_a_heated_sine_is_within_the_faded_amplitude_of_the_l
     (phase : AddCircle (2 * PI))
     (data_point : DataPoint ℝ) :
     let fade             := GET_FADE frequency time
-    let sine             := (MAKE_RANDOM_PHASE_SINE amplitude frequency).eval phase
+    let sine             := (MAKE_RANDOM_PHASE_SINE amplitude frequency).eval
+        phase
     let heated_sine      := APPLY_HEAT time sine
     let nearest_distance := GET_NEAREST_DISTANCE heated_sine data_point
     let label_size       := |GET_LABEL data_point|
@@ -200,7 +210,8 @@ theorem nearest_distance_to_a_heated_sine_is_within_the_faded_amplitude_of_the_l
   unfold_named_pieces
   rw [heat_keeps_a_random_phase_sine_a_random_phase_sine_of_a_faded_amplitude]
   set faded_sine :=
-    (MAKE_RANDOM_PHASE_SINE (amplitude * GET_FADE frequency time) frequency).eval phase
+    (MAKE_RANDOM_PHASE_SINE (amplitude * GET_FADE frequency time)
+        frequency).eval phase
     with faded_sine_def
   have faded_sine_is_bounded :
       ∀ input, |faded_sine input| ≤ |amplitude| * GET_FADE frequency time := by
@@ -219,7 +230,8 @@ theorem nearest_distance_to_a_heated_sine_is_within_the_faded_amplitude_of_the_l
         ≤ |GET_LABEL data_point| + |amplitude| * GET_FADE frequency time := by
     show |GET_LABEL data_point - faded_sine (GET_INPUT data_point)| ≤ _
     calc |GET_LABEL data_point - faded_sine (GET_INPUT data_point)|
-        ≤ |GET_LABEL data_point| + |faded_sine (GET_INPUT data_point)| := abs_sub _ _
+        ≤ |GET_LABEL data_point| + |faded_sine (GET_INPUT data_point)|
+            := abs_sub _ _
       _ ≤ |GET_LABEL data_point| + |amplitude| * GET_FADE frequency time := by
           linarith [faded_sine_is_bounded (GET_INPUT data_point)]
   simp only at at_least at_most_vertical
@@ -237,20 +249,26 @@ theorem at_a_fixed_heat_time_the_nearest_distance_to_a_heated_sine_goes_to_the_l
     (phases : ℝ → AddCircle (2 * PI))
     (data_point : DataPoint ℝ) :
     let nearest_distance := fun frequency : ℝ =>
-      let sine := (MAKE_RANDOM_PHASE_SINE amplitude frequency).eval (phases frequency)
+      let sine := (MAKE_RANDOM_PHASE_SINE amplitude frequency).eval
+          (phases frequency)
       GET_NEAREST_DISTANCE (APPLY_HEAT time sine) data_point
     let label_size := |GET_LABEL data_point|
     Tendsto nearest_distance atTop (𝓝 label_size) := by
   unfold_named_pieces
   have fade_goes_to_zero :
-      Tendsto (fun frequency : ℝ => |amplitude| * GET_FADE frequency time) atTop (𝓝 0) := by
+      Tendsto (fun frequency : ℝ => |amplitude| * GET_FADE frequency time)
+          atTop (𝓝 0) := by
     have exponent_falls :
-        Tendsto (fun frequency : ℝ => -(frequency ^ 2 * (time : ℝ))) atTop atBot :=
+        Tendsto (fun frequency : ℝ => -(frequency ^ 2 * (time : ℝ))) atTop
+            atBot :=
       tendsto_neg_atTop_atBot.comp
-        ((tendsto_pow_atTop two_ne_zero).atTop_mul_const (by exact_mod_cast time_pos))
-    simpa using (Real.tendsto_exp_atBot.comp exponent_falls).const_mul |amplitude|
+        ((tendsto_pow_atTop two_ne_zero).atTop_mul_const (by exact_mod_cast
+            time_pos))
+    simpa using (Real.tendsto_exp_atBot.comp exponent_falls).const_mul
+        |amplitude|
   rw [tendsto_iff_norm_sub_tendsto_zero]
-  refine squeeze_zero (fun _ => norm_nonneg _) (fun frequency => ?_) fade_goes_to_zero
+  refine squeeze_zero (fun _ => norm_nonneg _) (fun frequency => ?_)
+      fade_goes_to_zero
   rw [Real.norm_eq_abs]
   exact nearest_distance_to_a_heated_sine_is_within_the_faded_amplitude_of_the_label_size
     amplitude frequency time (phases frequency) data_point
@@ -272,16 +290,19 @@ theorem average_loss_of_a_heated_sine_is_the_same_wherever_the_fade_is_the_same
       (MAKE_HEATED_RANDOM_PHASE_SINE amplitude frequency time).expected
         (GET_RESIDUAL_LOSS loss_fn) data_distribution
     let loss_there :=
-      (MAKE_HEATED_RANDOM_PHASE_SINE amplitude other_frequency other_time).expected
+      (MAKE_HEATED_RANDOM_PHASE_SINE amplitude other_frequency
+          other_time).expected
         (GET_RESIDUAL_LOSS loss_fn) data_distribution
     loss_here = loss_there := by
   unfold_named_pieces
-  have fades_agree : GET_FADE frequency time = GET_FADE other_frequency other_time := by
+  have fades_agree : GET_FADE frequency time = GET_FADE other_frequency
+      other_time := by
     show Real.exp _ = Real.exp _
     rw [same_fade]
   unfold MAKE_HEATED_RANDOM_PHASE_SINE
   rw [fades_agree]
-  exact the_average_loss_of_a_sine_does_not_change_with_frequency _ loss_is_measurable
+  exact the_average_loss_of_a_sine_does_not_change_with_frequency _
+      loss_is_measurable
     data_distribution frequency other_frequency
 
 /-- The sine as a function on the circle of circumference `2 * PI`. -/
@@ -292,39 +313,48 @@ private noncomputable def CIRCLE_SINE (angle : AddCircle (2 * PI)) : ℝ :=
 private noncomputable def CIRCLE_COSINE (angle : AddCircle (2 * PI)) : ℝ :=
   Real.Angle.cos angle
 
+/-- The sine on the circle is continuous. -/
 private lemma circle_sine_is_continuous : Continuous CIRCLE_SINE :=
   Real.Angle.continuous_sin
 
+/-- The cosine on the circle is continuous. -/
 private lemma circle_cosine_is_continuous : Continuous CIRCLE_COSINE :=
   Real.Angle.continuous_cos
 
 /-- Half a turn on, the sine is its own negative. -/
 private lemma circle_sine_half_a_turn_on (angle : AddCircle (2 * PI)) :
-    CIRCLE_SINE (((Real.pi : ℝ) : AddCircle (2 * PI)) + angle) = -CIRCLE_SINE angle := by
+    CIRCLE_SINE (((Real.pi : ℝ) : AddCircle (2 * PI)) + angle) = -CIRCLE_SINE
+        angle := by
   rw [add_comm]
   exact Real.Angle.sin_add_pi angle
 
 /-- A quarter turn on, the sine is the cosine. -/
 private lemma circle_sine_a_quarter_turn_on (angle : AddCircle (2 * PI)) :
-    CIRCLE_SINE (((Real.pi / 2 : ℝ) : AddCircle (2 * PI)) + angle) = CIRCLE_COSINE angle := by
+    CIRCLE_SINE (((Real.pi / 2 : ℝ) : AddCircle (2 * PI)) + angle)
+        = CIRCLE_COSINE angle := by
   rw [add_comm]
   exact Real.Angle.sin_add_pi_div_two angle
 
+/-- Pythagoras on the circle. -/
 private lemma circle_cosine_squared_plus_sine_squared_is_one (angle : AddCircle (2 * PI)) :
     CIRCLE_COSINE angle ^ 2 + CIRCLE_SINE angle ^ 2 = 1 :=
   Real.Angle.cos_sq_add_sin_sq angle
 
+/-- The sine has an average over the circle. -/
 private lemma circle_sine_is_integrable :
-    Integrable CIRCLE_SINE (AddCircle.haarAddCircle : Measure (AddCircle (2 * PI))) :=
+    Integrable CIRCLE_SINE (AddCircle.haarAddCircle : Measure
+        (AddCircle (2 * PI))) :=
   circle_sine_is_continuous.integrable_of_hasCompactSupport
     (HasCompactSupport.of_compactSpace _)
 
+/-- The squared sine has an average over the circle. -/
 private lemma circle_sine_squared_is_integrable :
     Integrable (fun angle => CIRCLE_SINE angle ^ 2)
       (AddCircle.haarAddCircle : Measure (AddCircle (2 * PI))) :=
   (circle_sine_is_continuous.pow 2).integrable_of_hasCompactSupport
     (HasCompactSupport.of_compactSpace _)
 
+/-- The squared cosine has an average over the circle. -/
 private lemma circle_cosine_squared_is_integrable :
     Integrable (fun angle => CIRCLE_COSINE angle ^ 2)
       (AddCircle.haarAddCircle : Measure (AddCircle (2 * PI))) :=
@@ -357,13 +387,15 @@ private lemma average_squared_sine_round_the_circle_is_a_half :
     ∫ angle, CIRCLE_SINE angle ^ 2
       ∂(AddCircle.haarAddCircle : Measure (AddCircle (2 * PI))) = 1 / 2 := by
   have quarter_turn_on :
-      ∫ angle, CIRCLE_SINE (((Real.pi / 2 : ℝ) : AddCircle (2 * PI)) + angle) ^ 2
+      ∫ angle, CIRCLE_SINE (((Real.pi / 2 : ℝ) : AddCircle (2 * PI)) + angle) ^
+          2
           ∂(AddCircle.haarAddCircle : Measure (AddCircle (2 * PI)))
         = ∫ angle, CIRCLE_SINE angle ^ 2
           ∂(AddCircle.haarAddCircle : Measure (AddCircle (2 * PI))) :=
     integral_add_left_eq_self (fun angle => CIRCLE_SINE angle ^ 2) _
   have turned :
-      ∫ angle, CIRCLE_SINE (((Real.pi / 2 : ℝ) : AddCircle (2 * PI)) + angle) ^ 2
+      ∫ angle, CIRCLE_SINE (((Real.pi / 2 : ℝ) : AddCircle (2 * PI)) + angle) ^
+          2
           ∂(AddCircle.haarAddCircle : Measure (AddCircle (2 * PI)))
         = ∫ angle, CIRCLE_COSINE angle ^ 2
           ∂(AddCircle.haarAddCircle : Measure (AddCircle (2 * PI))) :=
@@ -374,7 +406,8 @@ private lemma average_squared_sine_round_the_circle_is_a_half :
           ∂(AddCircle.haarAddCircle : Measure (AddCircle (2 * PI)))
         + ∫ angle, CIRCLE_SINE angle ^ 2
           ∂(AddCircle.haarAddCircle : Measure (AddCircle (2 * PI))) = 1 := by
-    rw [← integral_add circle_cosine_squared_is_integrable circle_sine_squared_is_integrable]
+    rw [← integral_add circle_cosine_squared_is_integrable
+        circle_sine_squared_is_integrable]
     simp [circle_cosine_squared_plus_sine_squared_is_one]
   linarith
 
@@ -386,19 +419,23 @@ theorem average_squared_miss_of_a_random_phase_sine_is_the_label_squared_plus_ha
     (data_point : DataPoint ℝ) :
     let sine         := MAKE_RANDOM_PHASE_SINE amplitude frequency
     let squared_miss := fun phase : AddCircle (2 * PI) =>
-      GET_RESIDUAL_LOSS (fun residual => residual ^ 2) (sine.eval phase) data_point
+      GET_RESIDUAL_LOSS (fun residual => residual ^ 2) (sine.eval phase)
+          data_point
     let label        := GET_LABEL data_point
-    ∫ phase, squared_miss phase ∂sine.prior = label ^ 2 + amplitude ^ 2 / 2 := by
+    ∫ phase, squared_miss phase ∂sine.prior = label ^ 2 + amplitude ^ 2 / 2
+        := by
   unfold_named_pieces
   set label := GET_LABEL data_point with label_def
   -- A uniform phase plus a fixed angle is a uniform phase.
   have fixed_angle_does_not_matter :
       ∫ phase, (label - amplitude * CIRCLE_SINE
-            (((frequency * GET_INPUT data_point : ℝ) : AddCircle (2 * PI)) + phase)) ^ 2
+            (((frequency * GET_INPUT data_point : ℝ) : AddCircle (2 * PI))
+                + phase)) ^ 2
           ∂(AddCircle.haarAddCircle : Measure (AddCircle (2 * PI)))
         = ∫ angle, (label - amplitude * CIRCLE_SINE angle) ^ 2
           ∂(AddCircle.haarAddCircle : Measure (AddCircle (2 * PI))) :=
-    integral_add_left_eq_self (fun angle => (label - amplitude * CIRCLE_SINE angle) ^ 2) _
+    integral_add_left_eq_self (fun angle => (label - amplitude * CIRCLE_SINE
+        angle) ^ 2) _
   refine Eq.trans fixed_angle_does_not_matter ?_
   -- Multiply the square out: a constant, a multiple of the sine, a multiple
   -- of the squared sine.
@@ -411,7 +448,8 @@ theorem average_squared_miss_of_a_random_phase_sine_is_the_label_squared_plus_ha
         (AddCircle.haarAddCircle : Measure (AddCircle (2 * PI))) :=
     circle_sine_is_integrable.const_mul _
   have first_two_are_integrable :
-      Integrable (fun angle => label ^ 2 - 2 * label * amplitude * CIRCLE_SINE angle)
+      Integrable (fun angle => label ^ 2 - 2 * label * amplitude * CIRCLE_SINE
+          angle)
         (AddCircle.haarAddCircle : Measure (AddCircle (2 * PI))) :=
     (integrable_const _).sub cross_is_integrable
   have last_is_integrable :
@@ -423,7 +461,8 @@ theorem average_squared_miss_of_a_random_phase_sine_is_the_label_squared_plus_ha
     integral_sub (integrable_const _) cross_is_integrable,
     integral_const_mul (amplitude ^ 2) (fun angle => CIRCLE_SINE angle ^ 2),
     integral_const_mul (2 * label * amplitude) CIRCLE_SINE,
-    average_sine_round_the_circle_is_zero, average_squared_sine_round_the_circle_is_a_half]
+    average_sine_round_the_circle_is_zero,
+        average_squared_sine_round_the_circle_is_a_half]
   simp
   ring
 
@@ -435,7 +474,8 @@ theorem average_squared_miss_of_a_heated_sine_is_the_label_squared_plus_half_the
     (data_point : DataPoint ℝ) :
     let heated_sine  := MAKE_HEATED_RANDOM_PHASE_SINE amplitude frequency time
     let squared_miss := fun phase : AddCircle (2 * PI) =>
-      GET_RESIDUAL_LOSS (fun residual => residual ^ 2) (heated_sine.eval phase) data_point
+      GET_RESIDUAL_LOSS (fun residual => residual ^ 2) (heated_sine.eval phase)
+          data_point
     let label        := GET_LABEL data_point
     let fade         := GET_FADE frequency time
     ∫ phase, squared_miss phase ∂heated_sine.prior
@@ -454,9 +494,11 @@ theorem more_heat_lowers_the_average_squared_miss_of_a_random_phase_sine
     (time_is_earlier : time < later_time)
     (data_point : DataPoint ℝ) :
     let average_squared_miss := fun heat_time : ℝ≥0 =>
-      let heated_sine := MAKE_HEATED_RANDOM_PHASE_SINE amplitude frequency heat_time
+      let heated_sine := MAKE_HEATED_RANDOM_PHASE_SINE amplitude frequency
+          heat_time
       ∫ phase : AddCircle (2 * PI),
-        GET_RESIDUAL_LOSS (fun residual => residual ^ 2) (heated_sine.eval phase) data_point
+        GET_RESIDUAL_LOSS (fun residual => residual ^ 2) (heated_sine.eval
+            phase) data_point
         ∂heated_sine.prior
     average_squared_miss later_time < average_squared_miss time := by
   unfold_named_pieces
@@ -466,11 +508,14 @@ theorem more_heat_lowers_the_average_squared_miss_of_a_random_phase_sine
   refine lt_of_lt_of_eq ?_
     (average_squared_miss_of_a_heated_sine_is_the_label_squared_plus_half_the_faded_amplitude_squared
       amplitude frequency time data_point).symm
-  show GET_LABEL data_point ^ 2 + (amplitude * GET_FADE frequency later_time) ^ 2 / 2
+  show GET_LABEL data_point ^ 2 + (amplitude * GET_FADE frequency later_time) ^
+      2 / 2
     < GET_LABEL data_point ^ 2 + (amplitude * GET_FADE frequency time) ^ 2 / 2
   have frequency_squared_pos : 0 < frequency ^ 2 := by positivity
-  have real_time_is_earlier : (time : ℝ) < later_time := by exact_mod_cast time_is_earlier
-  have fade_is_smaller : GET_FADE frequency later_time < GET_FADE frequency time :=
+  have real_time_is_earlier : (time : ℝ) < later_time := by exact_mod_cast
+      time_is_earlier
+  have fade_is_smaller : GET_FADE frequency later_time < GET_FADE frequency
+      time :=
     Real.exp_lt_exp.mpr (by nlinarith)
   have later_fade_pos : 0 < GET_FADE frequency later_time := Real.exp_pos _
   have amplitude_squared_pos : 0 < amplitude ^ 2 := by positivity
@@ -491,7 +536,8 @@ theorem a_small_warp_fits_a_heated_sine_to_any_target_in_its_faded_band
     (phase : AddCircle (2 * PI))
     (target : RealFunction)
     (target_stays_in_faded_band :
-      ∀ input, IS_IN_SINE_BAND (amplitude * GET_FADE frequency time) (target input)) :
+      ∀ input, IS_IN_SINE_BAND (amplitude * GET_FADE frequency time)
+          (target input)) :
     let sine        := (MAKE_RANDOM_PHASE_SINE amplitude frequency).eval phase
     let heated_sine := APPLY_HEAT time sine
     let max_shift   := PI / frequency  -- half a wave
@@ -504,7 +550,8 @@ theorem a_small_warp_fits_a_heated_sine_to_any_target_in_its_faded_band
   unfold_named_pieces
   rw [heat_keeps_a_random_phase_sine_a_random_phase_sine_of_a_faded_amplitude]
   exact sine_fits_any_target_in_its_band_after_a_small_warp
-    (amplitude * GET_FADE frequency time) frequency_pos phase target target_stays_in_faded_band
+    (amplitude * GET_FADE frequency time) frequency_pos phase target
+        target_stays_in_faded_band
 
 /-- **No warp fits a heated sine to a target that leaves its faded band.** A
 warp only chooses where to read the curve, and the curve is nowhere that high. -/
@@ -523,7 +570,8 @@ theorem no_warp_fits_a_heated_sine_to_a_target_that_leaves_its_faded_band
   rw [heat_keeps_a_random_phase_sine_a_random_phase_sine_of_a_faded_amplitude]
   rintro ⟨warp, hits_the_target⟩
   have curve_is_low :=
-    random_phase_sine_stays_in_its_band (amplitude * GET_FADE frequency time) frequency phase
+    random_phase_sine_stays_in_its_band (amplitude * GET_FADE frequency time)
+        frequency phase
       (warp input)
   rw [hits_the_target input, size_of_the_faded_amplitude] at curve_is_low
   linarith
@@ -540,13 +588,16 @@ theorem heat_in_proportion_to_the_wavelength_squared_turns_every_sine_into_the_s
     (time_is_in_proportion : frequency ^ 2 * time = exponent)
     (phase : AddCircle (2 * PI)) :
     let smaller_amplitude := amplitude * Real.exp (-exponent)
-    let sine              := (MAKE_RANDOM_PHASE_SINE amplitude frequency).eval phase
-    let smaller_sine      := (MAKE_RANDOM_PHASE_SINE smaller_amplitude frequency).eval phase
+    let sine              := (MAKE_RANDOM_PHASE_SINE amplitude frequency).eval
+        phase
+    let smaller_sine      := (MAKE_RANDOM_PHASE_SINE smaller_amplitude
+        frequency).eval phase
     let heated_sine       := APPLY_HEAT time sine
     heated_sine = smaller_sine := by
   unfold_named_pieces
   rw [heat_keeps_a_random_phase_sine_a_random_phase_sine_of_a_faded_amplitude]
-  show (MAKE_RANDOM_PHASE_SINE (amplitude * Real.exp (-(frequency ^ 2 * time))) frequency).eval phase
+  show (MAKE_RANDOM_PHASE_SINE (amplitude * Real.exp (-(frequency ^ 2 * time)))
+      frequency).eval phase
     = _
   rw [time_is_in_proportion]
 
@@ -561,12 +612,14 @@ theorem squiggly_line_theorem_after_heat_in_proportion_to_the_wavelength_squared
     {data_distribution : DataDistribution}
     [IsProbabilityMeasure data_distribution]
     (labels_in_smaller_band :
-      ARE_LABELS_ALMOST_SURELY_IN_BAND (amplitude * Real.exp (-exponent)) data_distribution) :
+      ARE_LABELS_ALMOST_SURELY_IN_BAND (amplitude * Real.exp (-exponent))
+          data_distribution) :
     let smaller_amplitude := amplitude * Real.exp (-exponent)
     DISTANCE_IS_SQUEEZED smaller_amplitude ∧
     DISTANCE_VANISHES smaller_amplitude data_distribution ∧
     LOSS_IS_FLAT smaller_amplitude loss_fn data_distribution ∧
     WARP_FITS_ANY_TARGET smaller_amplitude :=
-  squiggly_line_theorem (amplitude * Real.exp (-exponent)) loss_is_measurable labels_in_smaller_band
+  squiggly_line_theorem (amplitude * Real.exp (-exponent)) loss_is_measurable
+      labels_in_smaller_band
 
 end SquigglyLine

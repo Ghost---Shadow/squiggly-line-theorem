@@ -6,6 +6,12 @@ tent map are in [`Depth.lean`](../../connection-to-the-wind-tunnel/folds/Depth.l
 [`fundamentals-depth-against-width/depth-against-width/README.md`](../../fundamentals-depth-against-width/depth-against-width/README.md). The Lean file for this
 page is [`Amplification.lean`](Amplification.lean).
 
+> **Why it matters.** People shrink many steps of a model into one. This page asks what makes the short
+> model harder to learn than it looks.
+>
+> **Where it fits.** A tool of the map that reads distillation as a change of slope. It closes the pages
+> on double descent.
+
 Written on 8 Dec 2026, from the author's definition: "If an RL policy gets the answer right in 5
 steps, we distill it down to 1 step." This page is the plain English that comes before the Lean
 (step 1 of the order of work). Each claim is marked **proved** (in the Lean file above),
@@ -29,8 +35,7 @@ Amodei, "Supervising strong learners by amplifying weak experts", 2018
 [@christiano2018amplification], the paper the author asked to be cited (8 Dec 2026). Its
 abstract, read for this page, describes building a training signal for a hard problem by
 combining solutions to easier subproblems, and calls the scheme closely related to expert
-iteration, without an external reward. Expert iteration is from Anthony, Tian and Barber, 2017 [@anthony2017thinking]
-[@anthony2017thinking]: tree search plans new policies and a deep network generalises the plans.
+iteration, without an external reward. Expert iteration is from Anthony, Tian and Barber, 2017 [@anthony2017thinking]: tree search plans new policies and a deep network generalises the plans.
 AlphaGo Zero (Silver and others, 2017 [@silver2017mastering]) trains a network to predict the
 move choices of its own search and the winner of its own games. For these two the title, authors
 and venue were checked on 8 Dec 2026 and the abstracts were read in summary only, so what is said
@@ -62,7 +67,7 @@ were (the book's word for a Lipschitz constant).
 If `step` has slope limit `L`, then `step^k` has slope limit `L^k`.
 
 *Why.* Each application multiplies the distance between two states by at most `L`. Do it `k`
-times.
+times. In Lean this is `steps_multiply_the_slope_limit`.
 
 ## Statement 2: the error of a distilled step, used many times (**proved**)
 
@@ -76,12 +81,20 @@ of the step used `k` times, at every state.
 *Why.* By induction on `k`. After `k + 1` uses, compare `student(a)` with `step(b)`, where `a`
 and `b` are the two results after `k` uses. Go through `step(a)`: the student is within `ε` of
 it, and `step(a)` is within `L × dist(a, b)` of `step(b)`. So the new error is at most `ε + L ×`
-the old one.
+the old one. In Lean this is `distilled_step_used_many_times_stays_within_the_error_sum`.
 
 This is a standard recursion (**recollected**: it is the error bound of approximate value
 iteration, where the step is the Bellman backup, whose slope limit in the largest-difference
 distance is the discount `γ`, giving the familiar `ε / (1 − γ)`; Bertsekas and Tsitsiklis,
 "Neuro-Dynamic Programming", 1996).
+
+## Statement 3: with shrinking steps the error stays bounded (**proved**)
+
+If moreover `L < 1`, then the student used `k` times is within `ε / (1 − L)` of the step used
+`k` times, for every `k`.
+
+*Why.* The error sum of Statement 2 is a geometric series, and with `L < 1` all its partial sums
+are at most `1 / (1 − L)`. In Lean this is `shrinking_steps_keep_the_error_bounded`.
 
 ## The two regimes
 
@@ -106,7 +119,7 @@ and one turn. Applied `k` times it has slope `2^k` and goes up and down `2^(k−
 
 One round of amplifying `k` steps turns `step` into `step^k`. A second round turns that into
 `(step^k)^k = step^(k × k)`. After `t` rounds the curve to distil is `step^(k^t)`: 5 steps, then
-25, then 125.
+25, then 125. In Lean this is `rounds_of_amplifying_raise_the_steps_to_a_power`.
 
 ## Statement 5: what a one-layer student of the tent needs (**proved**, from depth separation)
 
@@ -114,7 +127,9 @@ A student with one hidden layer of ReLU units is a straight line between its kin
 at most one kink per unit. A curve that crosses a level many times needs a kink between
 crossings (`two_crossings_hold_a_kink_between_them`). So a one-layer student that stays within
 one half of `k` steps of the tent, at the `2^k + 1` grid points where the tent turns, has at
-least `2^k − 1` units (`depth_separation_one_unit_per_inner_grid_point`). With Statement 4:
+least `2^k − 1` units (`one_layer_student_of_tent_steps_needs_a_unit_per_inner_grid_point`,
+which calls `depth_separation_one_unit_per_inner_grid_point`). With Statement 4
+(`one_layer_student_of_amplified_tent_needs_a_unit_per_inner_grid_point`):
 after `t` rounds of 5 steps the student needs at least `2^(5^t) − 1` units. One round: 31. Two
 rounds: more than 33 million.
 
@@ -187,7 +202,7 @@ architecture can draw.
 - **The slope limit of a real step is not measured.** Nothing here says which regime Go, or
   any task, is in. For value functions the Bellman backup shrinks (**recollected**), which
   suggests the shrinking regime for value targets; for policies no such statement is made.
-- **Approximation, not exact copying.** Statement 4 is about copying the tent on its grid. How
+- **Approximation, not exact copying.** Statement 5 is about copying the tent on its grid. How
   large the error of a too-small student must be is **recollected** (Telgarsky, 2016 [@telgarsky2016benefits]) and not
   proved here.
 - **Training.** Nothing here says whether gradient descent finds the student.

@@ -7,7 +7,7 @@
 
 > **Why it matters.** Training only ever sees the vertical error, so a model can look close to its data and still be far in the sense that the loss measures. Every result in the book is about the gap between the two distances.
 >
-> **Where it fits.** A detail of the chapter [The theorem for sines](../the-sine/README.md), which states the result. This page draws the picture behind it and states the squiggly line conjecture as three claims in a chain: Geometry (a squigglier curve is closer to its data), Parameters (more parameters give a squigglier curve) and Learning (closer means a smaller loss at the start). The chapter [The theorem for sines](../the-sine/README.md) settles Geometry and Learning for sines, the chapters [Slope](../slope/README.md) to [What the loss cannot see](../the-blind-loss/README.md) prove its pieces, and Part II takes up Parameters.
+> **Where it fits.** A detail of the chapter [The theorem for sines](../the-sine/README.md), which states the result. This page draws the picture behind it and states the squiggly line conjecture as three claims in a chain: Geometry (a squigglier curve is closer to its data), Parameters (more parameters give a squigglier curve) and Learning (closer means a smaller loss at the start). The chapter [The theorem for sines](../the-sine/README.md) settles Geometry and Learning for sines, the chapters [Slope](../slope/README.md) to [What the loss cannot see](../the-blind-loss/README.md) prove its pieces, and [Folds](../../connection-to-the-wind-tunnel/folds/README.md) takes up Parameters.
 
 ## The picture
 
@@ -120,8 +120,7 @@ and `1 / √10` is 0.31623), the flat-line answer, and, on 1200 random points
 and sine models, that the nearest distance was never larger than the
 vertical error. The measurement does not use the point straight above or
 below the data point as a sample, so it could have failed. This is a
-check by measurement, not a proof. The chapter [Slope](../slope/README.md) proves it. To run all of
-Part I: `jupyter nbconvert --to notebook --execute --inplace book/utils/ch*.ipynb`.
+check by measurement, not a proof. The chapter [Slope](../slope/README.md) proves it.
 
 ## Check yourself
 
@@ -141,4 +140,4 @@ Nothing new: this page draws the two distances and states the conjecture that ot
 - **Known.** The vertical residual of ordinary least squares against the orthogonal distance of
   total least squares.
 
-Previous: [A model that learns](../a-model-that-learns/README.md) · Next: [Slope](../slope/README.md)
+Previous: [The theorem for sines](../the-sine/README.md) · Next: [Slope](../slope/README.md)

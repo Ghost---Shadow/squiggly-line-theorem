@@ -572,7 +572,12 @@ const ROWS = [
   { key: "weight decay that matches this step count", name: "Weight decay that matches this step count", rules: ["R1"] },
   { key: "patterns below the floor", name: "Patterns below the floor", rules: ["R1", "R2"], kind: "integer" },
 ];
-const ruleLinks = (rules) => rules.map((rule) => `<a href="../the-checklist/README.md" title="Rule ${rule} in the checklist">${rule}</a>`).join("");
+// The rules are on the page of their kind of model, not all on one page.
+const OTHER_RULE_PAGES = {
+  A13: "../looped-models-and-test-time-compute/README.md",
+  X9: "../recurrent-and-state-models/README.md",
+};
+const ruleLinks = (rules) => rules.map((rule) => `<a href="${OTHER_RULE_PAGES[rule] || "../general-rules/README.md"}" title="Rule ${rule}">${rule}</a>`).join("");
 
 let reportTimer = null;
 function scheduleReport(immediate) {

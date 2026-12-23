@@ -1,7 +1,14 @@
 # Noise on the double descent curve: three readings
 
-**Proofs:** [`DoubleDescentNoise.lean`](../double-descent/DoubleDescentNoise.lean), with [`DoubleDescentShape.lean`](../../connection-to-egg-cartons/double-descent-egg-carton/DoubleDescentShape.lean) and [`BiasVariance.lean`](BiasVariance.lean).
-**Experiments:** [`noise_on_double_descent.ipynb`](../double-descent/noise_on_double_descent.ipynb).
+**Proofs:** [`DoubleDescentNoise.lean`](../double-descent/DoubleDescentNoise.lean), with [`DoubleDescentShape.lean`](../../connection-to-egg-cartons/double-descent-egg-carton/DoubleDescentShape.lean) [`BiasVariance.lean`](BiasVariance.lean) and [`AmplificationByPattern.lean`](AmplificationByPattern.lean).
+**Experiments:** [`noise_on_double_descent.ipynb`](../double-descent/noise_on_double_descent.ipynb) and [`noise_over_input_draws.ipynb`](noise_over_input_draws.ipynb).
+
+> **Why it matters.** Real labels are noisy. This page separates the error that noise causes from the
+> error that would be there anyway, so the peak can be blamed on the right thing.
+>
+> **Where it fits.** A closer look at the peak of [Double descent](../double-descent/README.md), on the
+> Learning side. [The two sides of the double descent peak](../double-descent-sides/README.md) then
+> compares its two sides.
 
 > For a fit that is linear in the labels, the expected test error is the error
 > without noise, plus the noise variance times one number that the inputs fix:
@@ -120,7 +127,8 @@ theorem uncorrelated_label_noise_has_the_same_variance_along_every_direction
     (direction : Points → ℝ)
     {noise_variance : ℝ}
     (products_have_mean :
-      ∀ point other, Integrable (fun outcome => noise outcome point * noise outcome other)
+      ∀ point other, Integrable
+          (fun outcome => noise outcome point * noise outcome other)
         noise_distribution)
     (noise_is_uncorrelated :
       ∀ point other,
@@ -148,9 +156,11 @@ theorem expected_test_error_is_the_clean_error_plus_noise_variance_times_amplifi
     {noise : Outcomes → Outputs}
     {noise_variance : ℝ}
     (recorded_noise_has_mean :
-      Integrable (fun outcome => inner ℝ influence (noise outcome)) noise_distribution)
+      Integrable (fun outcome => inner ℝ influence
+          (noise outcome)) noise_distribution)
     (recorded_noise_sq_has_mean :
-      Integrable (fun outcome => inner ℝ influence (noise outcome) ^ 2) noise_distribution)
+      Integrable (fun outcome => inner ℝ influence
+          (noise outcome) ^ 2) noise_distribution)
     (recorded_noise_mean_zero :
       ∫ outcome, inner ℝ influence (noise outcome) ∂noise_distribution = 0)
     (recorded_noise_mean_square :
@@ -177,7 +187,8 @@ recorded noise is zero on average, so the cross term averages to zero
 ```lean
 theorem gap_to_the_noise_free_curve_is_noise_variance_times_amplification
     {expected_error clean_error noise_variance amplification : ℝ}
-    (error_splits : expected_error = clean_error + noise_variance * amplification) :
+    (error_splits : expected_error
+        = clean_error + noise_variance * amplification) :
     let gap := expected_error - clean_error
     gap = noise_variance * amplification := by
 ```
@@ -202,7 +213,8 @@ input is `10 f`, so the clean error is zero and the whole expected error is the 
 ```lean
 theorem noise_variance_is_the_gap_over_the_amplification
     {expected_error clean_error noise_variance amplification : ℝ}
-    (error_splits : expected_error = clean_error + noise_variance * amplification)
+    (error_splits : expected_error
+        = clean_error + noise_variance * amplification)
     (amplification_is_positive : 0 < amplification) :
     let gap := expected_error - clean_error
     noise_variance = gap / amplification := by
@@ -260,6 +272,37 @@ every new input that uses the weakest direction.
 
 **Example (by hand).** The example of Section 2 is this theorem with one direction:
 strength `0.1² = 0.01`, use 1, amplification at least `1 / 0.01 = 100`. It is exactly 100.
+
+### All the patterns at once
+
+> Split the training set into patterns that the fit treats one by one. The amplification is
+> the sum over the patterns of `use² / strength` (**proved**, past the threshold, for a
+> basis of patterns in which the kernel is diagonal with every strength positive).
+
+```lean
+theorem amplification_past_the_threshold_is_the_sum_of_use_squared_over_strength
+    (predict : Weights →L[ℝ] Outputs)
+    (influence : Outputs)
+    (features : Weights)
+    (pattern : OrthonormalBasis Patterns ℝ Outputs)
+    (strength : Patterns → ℝ)
+    (strength_is_positive : ∀ k, 0 < strength k)
+    (patterns_do_not_mix : ∀ k,
+      predict (adjoint predict (pattern k)) = strength k • pattern k)
+    (influence_solves_the_kernel_equation :
+      predict (adjoint predict influence) = predict features) :
+    let weight_direction := fun k => (Real.sqrt (strength k))⁻¹ • adjoint predict (pattern k)
+    let use              := fun k => inner ℝ features (weight_direction k)
+    let amplification    := ‖influence‖ ^ 2
+    amplification = ∑ k, use k ^ 2 / strength k := by
+```
+
+**Idea of the proof.** The influence solves `K c = A a`. Along a pattern the kernel only
+multiplies by the strength, so the share of `c` along it is `⟪a, A.T u⟫ / s`. The pattern's
+weight direction is `A.T u / √s`, which gives `use / √s`, and Pythagoras adds the squares.
+At or below the threshold the same sum holds over the weight directions
+(`amplification_below_the_threshold_is_the_sum_of_use_squared_over_strength`, same file).
+Theorem 5 is one term of this sum.
 
 ## 7. The second descent, and reading 3
 
@@ -450,6 +493,59 @@ destroying the pattern (Theorem 1), and can keep the recorded noise small at new
 (Theorem 7). Whether it has also *found* the pattern is the clean part, a separate
 question, and the family of features decides it.
 
+### Over many draws of the inputs
+
+The numbers above are for one draw of the 20 inputs. Over 200 other draws
+([`noise_over_input_draws.ipynb`](noise_over_input_draws.ipynb),
+[predictions](PREDICTIONS-noise-draws-of-inputs.md) written before the run; all **measured**):
+
+| features (`1/k` waves) | amplification, 5th percentile | median | 95th percentile |
+|---|---|---|---|
+| 9 | 0.57 | 0.97 | 8.6 |
+| 10 | 0.68 | 1.4 | 39 |
+| 20 | 18 thousand | 304 million | `2 × 10¹⁶` |
+| 513 | 0.68 | 0.69 | 7.7 |
+
+The shape survives: modest below the threshold, enormous at it, about 0.7 far past it. In all
+200 draws the amplification at 20 features is more than 100 times that at 513. The size of
+the peak does not survive: it spreads over twelve powers of ten from draw to draw, so the
+102 million of the one draw above says little about the next one.
+
+![Left, histograms over 200 draws of the inputs of the log of the amplification at 9, 10, 20 and 513 features: the 20-feature histogram is far to the right and very wide. Right, a histogram of the residual estimate of the noise variance over the truth, for the page's inputs and 10 features, centred near 3.3 rather than 1.](noise-over-input-draws.png)
+
+### An estimate with no test error in it
+
+The estimate of Reading 1 takes a test error, which holds a cross term between the clean miss
+and the recorded noise. The classical **residual variance** estimate reads none: fit `p < n`
+features and divide the squared length of the training residual by `n − p`. Its own cross
+term, between the clean labels and the noise, is zero when the features can express the
+clean labels, because the residual then holds noise only (**proved**):
+
+```lean
+theorem residual_of_noisy_labels_is_the_residual_of_the_noise_when_features_express_the_clean_labels
+    (predict : Weights →L[ℝ] Outputs)
+    (fit : Outputs →L[ℝ] Outputs)
+    (fit_keeps_the_models_own_labels : ∀ weights, fit (predict weights) = predict weights)
+    (clean_labels noise : Outputs)
+    (clean_labels_are_a_label_set_of_the_model : ∃ weights, predict weights = clean_labels) :
+    let noisy_labels    := clean_labels + noise
+    let residual        := noisy_labels - fit noisy_labels
+    let noise_residual  := noise - fit noise
+    residual = noise_residual := by
+```
+
+On the page's inputs with 10 features (2000 noise draws, **measured**):
+
+- **It is much steadier:** the 95th percentile is 2.9 times the 5th, against a failure of
+  the test error estimate at the same size (prediction R1, **held**: under 30).
+- **It is biased upward, and the prediction failed** (R2: bias under half of `σ²`). The mean
+  is `3.3 σ²`. Ten waves cannot express the clean labels at these inputs, and what they miss
+  is counted as noise: `2.3 σ²` of bias. Over 200 draws of the inputs the median bias is
+  `0.27 σ²` and the 95th percentile `2.6 σ²` (R3, **held** for the median).
+
+So the cross term goes away only together with the clean miss. An estimate that removes it
+for features that cannot express the clean labels is **open**.
+
 ## Key takeaways
 
 - **One formula carries all three readings:** expected test error = clean error + noise
@@ -473,13 +569,14 @@ question, and the family of features decides it.
 - Theorems 5 and 6 are a floor on one side of the threshold and a ceiling on the other. That
   the amplification itself falls with every feature past the threshold is not proved, and
   need not be true.
-- The amplification written out pattern by pattern (the sum of `use² / strength` over all
-  the patterns) is not in Lean; Theorem 5 is one term of it.
 - Estimating the noise-free height from data, which reading 1 needs, is **open**.
 - A trained network is not linear in its labels.
-- The measurements are for one draw of the 20 inputs and one noise level.
-- A better estimate of the noise from one data set (one that removes the cross term, or
-  uses several model sizes at once) is not attempted.
+- Most measurements are for one draw of the 20 inputs; only the amplification and the residual
+  estimate were repeated over draws. One noise level.
+- A noise estimate from one data set with no bias and no cross term, when the features cannot
+  express the clean labels. What stands in the way: the data hold only the sum of the clean
+  labels and the noise, so the part the features miss cannot be told from noise without an
+  assumption on the target. Using several model sizes at once is not attempted.
 
 ## Run it yourself
 
@@ -495,4 +592,7 @@ One failed prediction and some measured numbers are original here; the split of 
 - **Negative result.** The prediction that the noise estimate from one data set is steady away from the threshold failed: at 10 features 622 of 2000 estimates were negative. **failed**.
 - **New measurement.** For one draw of 20 inputs, the noise amplification is 1.98 at 9 features, 102 million at 20 and 0.68 at 513, and the peak's height gives the noise variance from one data set only within a factor of about 30 (2000 noise draws). **measured**.
 - **New proof in Lean.** The bias and variance split of a linear smoother, with a floor and a ceiling for its variance; the proofs checked by Lean (`amplification_is_at_least_use_squared_over_strength`, `amplification_is_at_most_feature_length_squared_over_kernel_floor`) were written for this book. **proved**.
+- **New proof in Lean.** The amplification as the sum of use squared over strength over all patterns; the proof checked by Lean (`amplification_past_the_threshold_is_the_sum_of_use_squared_over_strength`) was written for this book. **proved**.
+- **Negative result.** The residual estimate of the noise on the page's 20 inputs was predicted to have bias under half the noise variance; with 10 features it has 2.3 times the noise variance. **failed**.
+- **Known.** The residual variance estimate of least squares, and the pattern expansion of the variance of a linear fit.
 - **Known.** Expected error of a linear smoother equals the error on clean labels plus the noise variance times the sum of squared weights, and a small eigenvalue blows the variance up at the interpolation threshold.

@@ -2,12 +2,16 @@
 
 **Proofs:** [`MarkovChains.lean`](../../fundamentals-attention/attention-one-step-of-training/MarkovChains.lean), [`Bottleneck.lean`](../../connection-to-the-shape-of-a-network/capacity-and-compression/Bottleneck.lean), [`Perceptron.lean`](../../fundamentals-the-perceptron-xor-and-no-free-lunch/the-perceptron/Perceptron.lean), [`Amplification.lean`](../../connection-to-double-descent/amplification/Amplification.lean), [`CountingWithoutAxioms.lean`](CountingWithoutAxioms.lean). **The list of every theorem's axioms:** [`axioms.txt`](../../notes/axioms.txt).
 
+> **Why it matters.** Knowing which assumptions a proof uses says how much has to be taken on trust.
+>
+> **Where it fits.** An aside about the proofs themselves, next to the chapter on reading a proof.
+
 Written on 18 Dec 2026, for the author's ask in the [proposal of 15 Dec 2026](../../proposals/proposal-20261215.md):
 "See which ones compile without the 3 fundamental lean axioms." Each statement below is marked
 **measured** (Lean was asked and printed it), **proved** (in Lean), **recollected** (a known fact, not checked here)
 or **argued** (a reason in words).
 
-> Of 1005 theorems, 17 use no axiom at all. The other 988 are not careless: 981 of them cannot do
+> Of the 1005 theorems of 18 Dec 2026, 17 use no axiom at all. The other 988 are not careless: 981 of them cannot do
 > without the three, because their statement is about real numbers, and the real numbers of Mathlib are
 > built with all three.
 
@@ -34,6 +38,11 @@ That `funext` needs `Quot.sound` and nothing else is **measured** (`#print axiom
 | none | 17 |
 | `Quot.sound` only | 1 |
 | `propext` only | 2 |
+
+The library has grown since. [`axioms.txt`](../../notes/axioms.txt), as of 23 Dec 2026, lists 1846
+theorems: 1822 use all three, 17 use none, 1 uses `Quot.sound` only, 3 `propext` only and 3 both of
+those two (**measured**, read from the file). The counts of statements below are those of 18 Dec 2026
+and were not taken again.
 
 Before this page the count of "none" was 4. Five proofs were rewritten, which freed six theorems of one
 or more axioms, and two small theorems were added (see "What was changed"). That gave 10. Later the same

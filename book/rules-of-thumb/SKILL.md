@@ -1,13 +1,13 @@
 ---
 name: training-rules-of-thumb
-description: A checklist of 105 rules of thumb, sharded by kind of model (any network, attention and transformers, convolutional networks, recurrent and state models, generative and shape models, looped models), for training neural networks, each labelled proved, measured, argued or recollected, plus formulas that compute a setting instead of guessing it. Use it whenever the user is planning, reviewing or debugging a training run, or asks how to choose the learning rate, weight decay, batch size, warm-up, model size or width, depth, initialisation, dropout, when to stop training, how to deal with noisy or wrong labels, why test error rises (double descent), how to fine-tune, prune, distil or quantise, how to compare or ensemble models, long-context, attention, prompt-repetition or sampling-temperature settings, or how many samples or retries to spend on one question, or gives a repository that trains a model and asks to check, tune or fix its hyperparameters. Use it even if the user does not ask for "rules of thumb" and only says that a run diverged, overfits, plateaus or got worse with a bigger model.
+description: A checklist of 126 rules of thumb, sharded by kind of model (any network, attention and transformers, convolutional networks, recurrent and state models, generative and shape models, looped models), for training neural networks, each labelled proved, measured, argued or recollected, plus formulas that compute a setting instead of guessing it. Use it whenever the user is planning, reviewing or debugging a training run, or asks how to choose the learning rate, weight decay, batch size, warm-up, model size or width, depth, initialisation, dropout, when to stop training, how to deal with noisy or wrong labels, why test error rises (double descent), how to fine-tune, prune, distil or quantise, how to compare or ensemble models, long-context, attention, prompt-repetition or sampling-temperature settings, or how many samples or retries to spend on one question, or gives a repository that trains a model and asks to check, tune or fix its hyperparameters. Use it even if the user does not ask for "rules of thumb" and only says that a run diverged, overfits, plateaus or got worse with a bigger model.
 metadata:
   version: "0.9.0"
 ---
 
 # Rules of thumb for a training run
 
-A checklist of 105 rules, sharded by the kind of model. One page holds the **general** rules, for any
+A checklist of 126 rules, sharded by the kind of model. One page holds the **general** rules, for any
 network. One page for each kind of model (attention, convolution, ...) holds the rules for that kind.
 Each rule gives the **Practice** (what people say), the **Model** (what a small, exactly solvable model
 says, with a label), a **Verdict** (agrees, sharpens, limits, disagrees, new) and a page of the book to
@@ -15,7 +15,7 @@ read. A formulas page lets a setting be computed from other settings. The model 
 linear in its weights, trained from zero by gradient descent on squared error. That is why the rules are
 checkable, and also why they are hints for a real network and not guarantees.
 
-This folder is both a page of the book (Part XXXIX) and this skill. There is no other copy. To use it
+This folder is both a part of the book and this skill. There is no other copy. To use it
 elsewhere, copy the folder `book/rules-of-thumb/` into `.claude/skills/training-rules-of-thumb/`. The
 links in the pages are relative to the book, so outside the repository they point at nothing: use the
 page names, or the same path on GitHub.
@@ -37,7 +37,7 @@ apply. A rule starts with `- [ ] **O1. ...**`, so `grep -n "O1\." <page>` finds 
 | `convolutional-networks/README.md` | convolutions, strides, upsampling | A7, A10, A17 |
 | `recurrent-and-state-models/README.md` | a recurrent or state-space model, a summary kept as a state | X9, X10 |
 | `generative-and-shape-models/README.md` | a GAN, a diffusion model, sampling, a distance field | A12, G1 to G12 |
-| `looped-models-and-test-time-compute/README.md` | a looped or weight-tied layer, voting, retrying | A13, Q1 to Q3 |
+| `looped-models-and-test-time-compute/README.md` | a looped or weight-tied layer, voting, retrying | A13, Q1 to Q4 |
 | `formulas/README.md` | a number to compute | the formulas, with their Python |
 | `fixing-a-repository/README.md` | a repository that trains a model, whose hyperparameters are to be checked or fixed | none of its own: the flow, what to measure and how, what each rule decides |
 | `inverted-index/README.md` | a page of the book to look up | from each page to its rules |
@@ -106,7 +106,8 @@ second set, one change at a time or all four: claim no gain. On an LSTM the lowe
 O1 asked for made the run slower. The book has a result for one
 recurrent weight only and none for a recurrent network: set `recurrent` for one, and say so to a user
 who expects the rules to help there. A raise by O2 to half the ceiling is a hint to test: on one small
-network it ended worse than the old rate, and a quarter of the ceiling ended best (three seeds). An
+network it ended worse than the old rate (three seeds; a quarter of the ceiling ended best in that one
+sweep, picked after the runs: an observation, not advice). An
 entry with `near_threshold` was decided by a number close to its threshold: say so. Two more trials failed a
 rule: A16 under Adam made a 16-block network worse, and A17 followed on a network that ends in a fully
 connected layer left it at chance (three seeds each). The tool now decides neither in those cases.
@@ -128,7 +129,7 @@ The labels run across the pages: a letter says what a rule is about, not which p
 - **X, transformers, long context and prompts** (X1 to X13): attention, position, caches, repeated
   instructions, picking (attention page), state and summaries (recurrent page).
 - **G, generative models and sampling** (G1 to G12): GANs, diffusion, guidance, temperature, the floor of a denoising loss, undoing a blur, the learning rate, the skip and the noise of a denoiser.
-- **Q, spending more compute on one question** (Q1 to Q3): voting, retrying with a checker, loops.
+- **Q, spending more compute on one question** (Q1 to Q4): voting, retrying with a checker, loops.
 - **H, running the experiment honestly** (H1 to H6): prediction first, metrics, grids, sources.
 
 ## What to give the user

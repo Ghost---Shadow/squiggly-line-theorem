@@ -1,5 +1,10 @@
 # Rules of thumb for recurrent and state models
 
+> **Why it matters.** A model that carries a state has a memory to set, which the other models do not.
+>
+> **Where it fits.** Rules for one kind of model, read after [Rules of thumb for any
+> network](../general-rules/README.md).
+
 > Rules for a model that carries a state forward instead of looking back at every input: forget gates and summaries. Read [the general checklist](../the-checklist/README.md) first: its rules hold for every
 > network, and it says how to read a rule (Practice, Model, Verdict, Read) and what the labels
 > proved, measured, argued and recollected mean. The rules of the other kinds of model are listed on
@@ -18,12 +23,12 @@
     falls geometrically with the number of steps, and a forget-gate bias is stable at every
     rate below 2 (**proved** for a one-cell model; nothing about a whole network).
   - **Verdict:** agrees.
-  - **Read:** [58. A state instead of a context](../../connection-to-transformers/a-state-instead-of-a-context/README.md), [putting less in, and carrying a state](../../connection-to-transformers/long-context-state/README.md), [real architectures](../../connection-to-the-shape-of-a-network/real-architectures/README.md)
+  - **Read:** [A state instead of a context](../../connection-to-transformers/a-state-instead-of-a-context/README.md), [putting less in, and carrying a state](../../connection-to-transformers/long-context-state/README.md), [real architectures](../../connection-to-the-shape-of-a-network/real-architectures/README.md)
 - [ ] **X10. A summary is safe only for the questions it keeps the answer to.**
   - **Practice:** summarise or compact a long context.
   - **Model:** nothing is lost for questions that depend only on what the summary keeps.
     For the others the loss is a count of contexts that can no longer be told apart, not a
     small error (**proved**, by counting).
   - **Verdict:** limits.
-  - **Read:** [57. Putting less in](../../connection-to-transformers/putting-less-in/README.md), [putting less in, and carrying a state](../../connection-to-transformers/long-context-state/README.md)
+  - **Read:** [Putting less in](../../connection-to-transformers/putting-less-in/README.md), [putting less in, and carrying a state](../../connection-to-transformers/long-context-state/README.md)
 

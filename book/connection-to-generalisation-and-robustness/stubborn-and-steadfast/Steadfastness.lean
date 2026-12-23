@@ -109,7 +109,8 @@ theorem strength_of_an_eigen_pattern_is_its_eigenvalue
     (predict : Weights →L[ℝ] Outputs)
     (pattern : Outputs)
     (eigenvalue : ℝ)
-    (is_an_eigen_pattern : predict (adjoint predict pattern) = eigenvalue • pattern) :
+    (is_an_eigen_pattern : predict (adjoint predict pattern)
+        = eigenvalue • pattern) :
     GET_PATTERN_STRENGTH predict pattern = eigenvalue * ‖pattern‖ ^ 2 := by
   unfold GET_PATTERN_STRENGTH
   rw [← real_inner_self_eq_norm_sq, adjoint_inner_left, is_an_eigen_pattern,
@@ -121,7 +122,8 @@ larger, for every budget of weight change. -/
 theorem more_stubborn_pattern_is_moved_less_by_every_weight_change_budget
     (predict : Weights →L[ℝ] Outputs)
     (first second : Outputs)
-    (first_is_at_least_as_stubborn : IS_AT_LEAST_AS_STUBBORN predict first second)
+    (first_is_at_least_as_stubborn :
+        IS_AT_LEAST_AS_STUBBORN predict first second)
     (weight_change_budget : ℝ)
     (budget_is_not_negative : 0 ≤ weight_change_budget) :
     let largest_move_of_first :=
@@ -154,10 +156,12 @@ theorem output_at_a_point_moves_at_most_root_steadfastness_times_distance
     (feature_matrix : Matrix Points Features ℝ)
     (point : Points)
     (weight_change : Features → ℝ) :
-    let output_change := ∑ feature, feature_matrix point feature * weight_change feature
+    let output_change :=
+        ∑ feature, feature_matrix point feature * weight_change feature
     let squared_distance_moved := ∑ feature, weight_change feature ^ 2
     output_change ^ 2
-      ≤ GET_POINT_STEADFASTNESS feature_matrix point * squared_distance_moved := by
+      ≤ GET_POINT_STEADFASTNESS feature_matrix point
+          * squared_distance_moved := by
   unfold_named_pieces
   exact Finset.sum_mul_sq_le_sq_mul_sq _ _ _
 
@@ -171,7 +175,8 @@ theorem point_steadfastness_is_the_strength_of_the_points_own_pattern
     (point : Points) :
     let own_pattern : Points → ℝ := Pi.single point 1
     let pulled_back : Features → ℝ := Matrix.vecMul own_pattern feature_matrix
-    ∑ feature, pulled_back feature ^ 2 = GET_POINT_STEADFASTNESS feature_matrix point := by
+    ∑ feature, pulled_back feature ^ 2
+        = GET_POINT_STEADFASTNESS feature_matrix point := by
   unfold_named_pieces
   unfold GET_POINT_STEADFASTNESS
   simp [Matrix.vecMul, dotProduct, Pi.single_apply]
@@ -246,7 +251,8 @@ theorem points_with_different_limits_keep_their_order_from_some_size_on
     (mean_square_feature : ℕ → Points → ℝ)
     (limit : Points → ℝ)
     (has_a_limit : ∀ point,
-      Tendsto (fun size => mean_square_feature size point) atTop (𝓝 (limit point))) :
+      Tendsto (fun size => mean_square_feature size point)
+          atTop (𝓝 (limit point))) :
     ∀ᶠ size in atTop, ∀ steadier other,
       limit steadier < limit other →
         mean_square_feature size steadier < mean_square_feature size other := by
@@ -268,10 +274,12 @@ theorem set_of_most_steadfast_points_settles_when_the_limits_separate_it
     (mean_square_feature : ℕ → Points → ℝ)
     (limit : Points → ℝ)
     (has_a_limit : ∀ point,
-      Tendsto (fun size => mean_square_feature size point) atTop (𝓝 (limit point)))
+      Tendsto (fun size => mean_square_feature size point)
+          atTop (𝓝 (limit point)))
     (most_steadfast : Set Points)
     (limits_separate_the_set :
-      ∀ inside ∈ most_steadfast, ∀ outside ∉ most_steadfast, limit inside < limit outside) :
+      ∀ inside ∈ most_steadfast, ∀ outside ∉ most_steadfast, limit inside
+          < limit outside) :
     ∀ᶠ size in atTop, ∀ inside ∈ most_steadfast, ∀ outside ∉ most_steadfast,
       mean_square_feature size inside < mean_square_feature size outside := by
   filter_upwards [points_with_different_limits_keep_their_order_from_some_size_on
@@ -365,7 +373,8 @@ theorem kernel_of_the_egg_carton_is_the_product_of_the_two_kernels
     (up : Matrix PointsUp FeaturesUp ℝ)
     (first second : PointsAcross × PointsUp) :
     GET_KERNEL_ENTRY (MAKE_EGG_CARTON_FEATURES across up) first second
-      = GET_KERNEL_ENTRY across first.1 second.1 * GET_KERNEL_ENTRY up first.2 second.2 := by
+      = GET_KERNEL_ENTRY across first.1 second.1
+          * GET_KERNEL_ENTRY up first.2 second.2 := by
   unfold GET_KERNEL_ENTRY MAKE_EGG_CARTON_FEATURES
   -- A sum over pairs of features is a sum across of a sum up, and the product
   -- of two sums is the sum of the products.
@@ -383,7 +392,8 @@ theorem steadfastness_of_an_egg_carton_point_is_the_product_of_its_two_coordinat
     (up : Matrix PointsUp FeaturesUp ℝ)
     (point : PointsAcross × PointsUp) :
     GET_POINT_STEADFASTNESS (MAKE_EGG_CARTON_FEATURES across up) point
-      = GET_POINT_STEADFASTNESS across point.1 * GET_POINT_STEADFASTNESS up point.2 := by
+      = GET_POINT_STEADFASTNESS across point.1
+          * GET_POINT_STEADFASTNESS up point.2 := by
   unfold GET_POINT_STEADFASTNESS MAKE_EGG_CARTON_FEATURES
   -- The same split of the sum over pairs of features, on the diagonal.
   rw [Fintype.sum_prod_type, Finset.sum_mul_sum]
@@ -400,11 +410,14 @@ theorem egg_carton_point_steadier_in_both_coordinates_is_steadier
     (up : Matrix PointsUp FeaturesUp ℝ)
     (first second : PointsAcross × PointsUp)
     (steadier_across :
-      GET_POINT_STEADFASTNESS across first.1 ≤ GET_POINT_STEADFASTNESS across second.1)
+      GET_POINT_STEADFASTNESS across first.1
+          ≤ GET_POINT_STEADFASTNESS across second.1)
     (steadier_up :
-      GET_POINT_STEADFASTNESS up first.2 ≤ GET_POINT_STEADFASTNESS up second.2) :
+      GET_POINT_STEADFASTNESS up first.2
+          ≤ GET_POINT_STEADFASTNESS up second.2) :
     GET_POINT_STEADFASTNESS (MAKE_EGG_CARTON_FEATURES across up) first
-      ≤ GET_POINT_STEADFASTNESS (MAKE_EGG_CARTON_FEATURES across up) second := by
+      ≤ GET_POINT_STEADFASTNESS
+          (MAKE_EGG_CARTON_FEATURES across up) second := by
   -- Both numbers are products, and a product of larger non-negative numbers
   -- is larger.
   rw [steadfastness_of_an_egg_carton_point_is_the_product_of_its_two_coordinates,
@@ -475,7 +488,8 @@ theorem strength_of_a_product_pattern_on_the_egg_carton_is_the_product_of_the_tw
     (up : Matrix PointsUp FeaturesUp ℝ)
     (pattern_across : PointsAcross → ℝ)
     (pattern_up : PointsUp → ℝ) :
-    let strength_across := ∑ feature, Matrix.vecMul pattern_across across feature ^ 2
+    let strength_across :=
+        ∑ feature, Matrix.vecMul pattern_across across feature ^ 2
     let strength_up := ∑ feature, Matrix.vecMul pattern_up up feature ^ 2
     let product_pattern : PointsAcross × PointsUp → ℝ :=
       fun point => pattern_across point.1 * pattern_up point.2

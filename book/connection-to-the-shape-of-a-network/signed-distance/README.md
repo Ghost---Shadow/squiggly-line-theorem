@@ -4,6 +4,12 @@
 **Experiments:** [`signed_distance.ipynb`](signed_distance.ipynb), with its [predictions](PREDICTIONS-signed-distance.md) and [follow-up predictions](PREDICTIONS-signed-distance-followup.md), and the [predictions for Theorems 7 and 8](PREDICTIONS-signed-distance-proved-theorems.md).
 **In the repository:** the longer chapter [The distance field](../the-distance-field/README.md).
 
+> **Why it matters.** A field with a known slope limit lets a ray step forward without passing through
+> the surface.
+>
+> **Where it fits.** The full page behind [The distance field](../the-distance-field/README.md).
+> [Capacity and compression](../capacity-and-compression/README.md) is next.
+
 > A shape can be stored as a field: at every point of space, how far away the
 > shape is, with a sign for the side. However squiggly the shape, this field
 > never changes faster than you move. So a ray can safely step forward by the
@@ -733,7 +739,7 @@ and a limit short of the line would still leave a step of positive size.
 4,000 pairs the signed field changed by at most 0.999999 per unit moved, none of 40 traces passed its first hit,
 and after 200 steps each was within `1.0 × 10⁻⁵` of it. Predictions in
 [`PREDICTIONS-signed-distance-signed-field.md`](PREDICTIONS-signed-distance-signed-field.md), all held, after one
-change of procedure recorded there.
+change of procedure recorded there. They are checks that the code matches the theorems, not evidence for them.
 
 ## What is not shown
 

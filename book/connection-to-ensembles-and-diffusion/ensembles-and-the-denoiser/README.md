@@ -5,6 +5,27 @@
 note [`averaging.md`](../averaging/README.md).
 **You need:** the chapters [The lift](../../connection-to-the-shape-of-a-network/the-lift/README.md), [Three ways to combine slope](../../a-map/combining-slope/README.md), [Averages](../../a-map/averages/README.md) and [Attention](../../fundamentals-attention/attention/README.md).
 
+> **Why it matters.** Averaging the answers of models helps, and the same fact says what the best
+> denoiser must be.
+>
+> **Where it fits.** A fundamental about averages, using the chapter on
+> [Averages](../../a-map/averages/README.md). [Averages: ensembles, weight averaging and the ideal
+> denoiser](../averaging/README.md) has the statements in full.
+
+## The main claim
+
+> The squared error of an average is the average squared error minus the
+> spread. And the ideal denoiser is an attention head over the training
+> set.
+
+**The picture** is in [An example you can do by hand](#an-example-you-can-do-by-hand), and **the Lean statement** is in [The statement](#the-statement).
+
+The pages after this one are details, and optional:
+
+- [Averages: ensembles, weight averaging and the ideal denoiser](../averaging/README.md)
+- [Mixing: graphs, noise schedules and guidance](../mixing/README.md)
+- [Mixing: graph networks, diffusion schedules, augmentation, guidance](../mixing-graphs-diffusion-augmentation/README.md)
+
 ## The idea
 
 People who enter prediction contests average the answers of several

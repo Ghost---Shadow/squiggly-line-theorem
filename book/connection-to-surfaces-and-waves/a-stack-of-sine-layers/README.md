@@ -2,6 +2,12 @@
 
 **In the repository:** nothing yet. This page is a placeholder.
 
+> **Why it matters.** A question that cannot be asked of one sine needs a model with several sine
+> layers.
+>
+> **Where it fits.** A placeholder page: nothing on it is established yet. It is listed with the other
+> variants.
+
 > **Placeholder.** This page names a model and the questions that are open about it. Nothing on it is
 > proved or measured. It is here so that a question which cannot be asked of another model of the book
 > has a row in [the variants table](../../the-squiggly-line-theorem/the-sine/README.md#variants) where it can be asked.

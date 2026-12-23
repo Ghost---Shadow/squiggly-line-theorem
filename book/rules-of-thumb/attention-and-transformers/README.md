@@ -1,5 +1,11 @@
 # Rules of thumb for attention and transformers
 
+> **Why it matters.** Most large models use attention, so its rules are the ones many readers need
+> first.
+>
+> **Where it fits.** Rules for one kind of model, read after [Rules of thumb for any
+> network](../general-rules/README.md).
+
 > Rules for a network with attention: the blocks around it, positions, long context, the key-value cache, sparse attention and prompts. Read [the general checklist](../the-checklist/README.md) first: its rules hold for every
 > network, and it says how to read a rule (Practice, Model, Verdict, Read) and what the labels
 > proved, measured, argued and recollected mean. The rules of the other kinds of model are listed on
@@ -15,7 +21,7 @@
     reported advantage of SwiGLU at equal parameters is **recollected** and is not explained
     here.
   - **Verdict:** agrees, and adds the price.
-  - **Read:** [53. Gated layers](../../connection-to-gated-layers/gated-layers/README.md)
+  - **Read:** [Gated layers](../../connection-to-gated-layers/gated-layers/README.md)
 - [ ] **A8. Do not make the layer before the scores narrower than the table you want.**
   - **Practice:** the softmax bottleneck.
   - **Model:** the table of scores of a last layer with `hidden_count` hidden numbers has
@@ -29,7 +35,7 @@
     places that hold two labels: each forces an error. For classes as far apart as possible give
     the features a width of at least `classes − 1` (the floor is **proved**).
   - **Verdict:** agrees.
-  - **Read:** [34. Capacity and compression](../../connection-to-the-shape-of-a-network/capacity-and-compression/README.md), [the information bottleneck by counting](../../connection-to-the-shape-of-a-network/information-bottleneck/README.md), [storage capacity](../../connection-to-the-shape-of-a-network/capacity/README.md), [neural collapse](../../connection-to-the-shape-of-a-network/neural-collapse/README.md)
+  - **Read:** [Capacity and compression](../../connection-to-the-shape-of-a-network/capacity-and-compression/README.md), [the information bottleneck by counting](../../connection-to-the-shape-of-a-network/information-bottleneck/README.md), [storage capacity](../../connection-to-the-shape-of-a-network/capacity/README.md), [neural collapse](../../connection-to-the-shape-of-a-network/neural-collapse/README.md)
 - [ ] **A9. Do not expect an averaging layer to add detail.**
   - **Practice:** attention-only and deep graph networks over-smooth.
   - **Model:** stacking multiplies slope, an average with fixed shares never raises it, a skip
@@ -42,7 +48,7 @@
     With sparse graphs in which each node keeps a share of itself the blur goes in blocks of
     layers, and a link to the input keeps a positive spread (**proved**).
   - **Verdict:** sharpens.
-  - **Read:** [14. Three ways to combine slope](../../a-map/combining-slope/README.md), [15. Averages](../../a-map/averages/README.md), [38. Mixing](../../connection-to-ensembles-and-diffusion/mixing/README.md), [a chain of Markov chains](../../details-the-kernel/chain-of-markov-chains/README.md), [insights](../../a-map/insights/README.md), [attention: a weighted average](../../fundamentals-attention/attention-one-step-of-training/README.md), [averages](../../connection-to-ensembles-and-diffusion/averaging/README.md), [the mixing note](../../connection-to-ensembles-and-diffusion/mixing-graphs-diffusion-augmentation/README.md)
+  - **Read:** [Three ways to combine slope](../../a-map/combining-slope/README.md), [Averages](../../a-map/averages/README.md), [Mixing](../../connection-to-ensembles-and-diffusion/mixing/README.md), [a chain of Markov chains](../../details-the-kernel/chain-of-markov-chains/README.md), [insights](../../a-map/insights/README.md), [attention: a weighted average](../../fundamentals-attention/attention-one-step-of-training/README.md), [averages](../../connection-to-ensembles-and-diffusion/averaging/README.md), [the mixing note](../../connection-to-ensembles-and-diffusion/mixing-graphs-diffusion-augmentation/README.md)
 
 ## Transformers, long context and prompts
 
@@ -55,7 +61,7 @@
     (**proved** for number-valued tokens). Log the spread of the token vectors by layer and the
     largest logit of each head.
   - **Verdict:** agrees, with a rate.
-  - **Read:** [36. Attention](../../fundamentals-attention/attention/README.md), [attention: a weighted average](../../fundamentals-attention/attention-one-step-of-training/README.md), [15. Averages](../../a-map/averages/README.md)
+  - **Read:** [Attention](../../fundamentals-attention/attention/README.md), [attention: a weighted average](../../fundamentals-attention/attention-one-step-of-training/README.md), [Averages](../../a-map/averages/README.md)
 - [ ] **X2. For a pattern that should hold at any place, score the gap between positions.**
   - **Practice:** relative and rotary position encodings carry over better than absolute
     ones.
@@ -70,7 +76,7 @@
     the gap exactly when the matrix is, for each frequency alone, a turn times a scale
     (**proved** for one frequency).
   - **Verdict:** agrees.
-  - **Read:** [54. Positions that carry over](../../connection-to-transformers/positions-that-carry-over/README.md), [position embeddings](../../connection-to-the-shape-of-a-network/position-embeddings/README.md), [60. The egg carton transformer](../../connection-to-egg-cartons/the-egg-carton-transformer/README.md), [the position-score transformer](../../connection-to-transformers/position-score-transformer/README.md), [five more bounds](../../connection-to-transformers/long-context-bounds/README.md)
+  - **Read:** [Positions that carry over](../../connection-to-transformers/positions-that-carry-over/README.md), [position embeddings](../../connection-to-the-shape-of-a-network/position-embeddings/README.md), [The egg carton transformer](../../connection-to-egg-cartons/the-egg-carton-transformer/README.md), [the position-score transformer](../../connection-to-transformers/position-score-transformer/README.md), [five more bounds](../../connection-to-transformers/long-context-bounds/README.md)
 - [ ] **X3. To go past the trained length, stretch only the slow position clocks.**
   - **Practice:** position interpolation and YaRN.
   - **Model:** stretching the positions puts every gap back inside the trained range. A
@@ -78,7 +84,7 @@
     it, so only the slow clocks need the squeeze (**proved**). That leaving the fast ones
     alone works in a trained model is **argued**.
   - **Verdict:** agrees.
-  - **Read:** [54. Positions that carry over](../../connection-to-transformers/positions-that-carry-over/README.md), [stretched positions and slow clocks](../../connection-to-transformers/long-context-positions/README.md)
+  - **Read:** [Positions that carry over](../../connection-to-transformers/positions-that-carry-over/README.md), [stretched positions and slow clocks](../../connection-to-transformers/long-context-positions/README.md)
 - [ ] **X4. Before using sparse attention, count its reach in layers.**
   - **Practice:** windows, dilation and global tokens for long inputs.
   - **Model:** a stack of plain windows reads a fixed number of positions further back per
@@ -86,7 +92,7 @@
     positions two layers apart (**proved**). Say which window convention you mean, as the
     numbers differ by one.
   - **Verdict:** sharpens.
-  - **Read:** [55. Attending to less](../../connection-to-transformers/attending-to-less/README.md), [five more bounds](../../connection-to-transformers/long-context-bounds/README.md)
+  - **Read:** [Attending to less](../../connection-to-transformers/attending-to-less/README.md), [five more bounds](../../connection-to-transformers/long-context-bounds/README.md)
 - [ ] **X5. Before dropping tokens or passages, read off what it costs.**
   - **Practice:** top-k attention, retrieval, reading only the best passages.
   - **Model:** the answer of an average changes by at most the weight of what was left out
@@ -94,13 +100,13 @@
     `exp(−2 × bound) / token_count` of the weight, so with many tokens the dropped share is
     not small unless the scores are spread out. **Proved.**
   - **Verdict:** sharpens.
-  - **Read:** [57. Putting less in](../../connection-to-transformers/putting-less-in/README.md), [the dropped share and the cache](../../connection-to-transformers/long-context/README.md), [55. Attending to less](../../connection-to-transformers/attending-to-less/README.md)
+  - **Read:** [Putting less in](../../connection-to-transformers/putting-less-in/README.md), [the dropped share and the cache](../../connection-to-transformers/long-context/README.md), [Attending to less](../../connection-to-transformers/attending-to-less/README.md)
 - [ ] **X6. Use the key-value cache freely; its price is memory.**
   - **Practice:** caching keys and values during generation.
   - **Model:** a token is never read by the tokens before it, so the cache is exact
     (**proved** in the model). It holds one key and one value per token per layer.
   - **Verdict:** agrees.
-  - **Read:** [56. Keeping what was computed](../../connection-to-transformers/keeping-what-was-computed/README.md), [the dropped share and the cache](../../connection-to-transformers/long-context/README.md)
+  - **Read:** [Keeping what was computed](../../connection-to-transformers/keeping-what-was-computed/README.md), [the dropped share and the cache](../../connection-to-transformers/long-context/README.md)
 - [ ] **X7. Merge stored tokens that have the same value, and add the log of the count.**
   - **Practice:** token merging.
   - **Model:** keys with one score are one key with `log(count)` added to the score and the
@@ -108,13 +114,13 @@
     most a known amount that is small only for the slow position waves (**proved**; the
     measured change was far below the bound).
   - **Verdict:** sharpens.
-  - **Read:** [putting less in, and carrying a state](../../connection-to-transformers/long-context-state/README.md), [thinning the keys](../../connection-to-transformers/thinned-keys/README.md), [56. Keeping what was computed](../../connection-to-transformers/keeping-what-was-computed/README.md)
+  - **Read:** [putting less in, and carrying a state](../../connection-to-transformers/long-context-state/README.md), [thinning the keys](../../connection-to-transformers/thinned-keys/README.md), [Keeping what was computed](../../connection-to-transformers/keeping-what-was-computed/README.md)
 - [ ] **X8. Repeat an instruction once or twice, not ten times.**
   - **Practice:** say the important thing again in the prompt.
   - **Model:** a token written `k` times with the same score acts as one token with `log k`
     added to its score, so each further copy adds less. **Proved** in a simplified model.
   - **Verdict:** limits.
-  - **Read:** [59. The prompt](../../connection-to-transformers/the-prompt/README.md), [five more bounds](../../connection-to-transformers/long-context-bounds/README.md)
+  - **Read:** [The prompt](../../connection-to-transformers/the-prompt/README.md), [five more bounds](../../connection-to-transformers/long-context-bounds/README.md)
 - [ ] **X11. If a head must pick one of many tokens, give its logits room.**
   - **Practice:** clip the logits, or normalise queries and keys, to keep training stable.
   - **Model:** a lead of `temperature × ln((n − 1) / miss)` over the other `n − 1` scores

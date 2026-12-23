@@ -4,6 +4,11 @@
 **Experiments:** [`tent_clock.ipynb`](tent_clock.ipynb), with the predictions written before the first run in [`PREDICTIONS-tent-clock.md`](PREDICTIONS-tent-clock.md) and before the second in [`PREDICTIONS-tent-clock-followup.md`](PREDICTIONS-tent-clock-followup.md). Gradient descent from zero is in [`shortest_fit.ipynb`](shortest_fit.ipynb) ([`PREDICTIONS-tent-clock-shortest-fit.md`](PREDICTIONS-tent-clock-shortest-fit.md)).
 **In the repository:** the table of [the variants](../../the-squiggly-line-theorem/the-sine/README.md#variants) has one row for each model of the book. This page is the row of this model. The theorems about where gradient descent from zero ends are in [`ShortestFit.lean`](ShortestFit.lean).
 
+> **Why it matters.** A stack of folds can be followed as a clock, which makes the training of a deep
+> but simple model exact.
+>
+> **Where it fits.** A model page in the kernel picture, after [The kernel](../the-kernel/README.md).
+
 > Every model of the book has a row in the table of the variants, and no row had every
 > cell proved. The page
 > [A denoiser that runs heat backwards](../../connection-to-heat-and-smoothing/a-denoiser-that-runs-heat-backwards/README.md)
@@ -1514,7 +1519,8 @@ predicted. From zero the ratio was 10, where at most 5 was predicted. Both predi
 17, 40, 72 and 113 steps to come within 1% for the frequencies 1 to 5. Adam needed 464 for
 every one of them (**measured**, both predictions held). The waves here are orthonormal before
 the amplitudes, so each weight is its own direction, which is the case Adam's scaling by
-coordinate fits exactly; no claim is made for waves that overlap.
+coordinate fits exactly, so that Adam's equal step counts (O2) follow from the setup and test nothing; no
+claim is made for waves that overlap.
 
 *Loss.* The sign of the target, 128 places, one label in ten flipped, 100 draws, the decay
 chosen for each loss: a mean accuracy of 0.978 with the squared error and 0.981 with

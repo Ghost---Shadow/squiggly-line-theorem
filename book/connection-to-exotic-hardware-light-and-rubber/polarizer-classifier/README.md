@@ -5,7 +5,14 @@
 [`TravellingLight.lean`](../polarizers/TravellingLight.lean).
 **Builds on:**
 [three polarizers](../polarizers/README.md) and
-[the chapter “Layers as polarizers” of the book](../polarizers/README.md).
+the chapter [Layers as polarizers](../polarizers/README.md).
+
+> **Why it matters.** If layers are polarizers, a small classifier could be built from light. This page
+> works out what would be trained.
+>
+> **Where it fits.** An aside into hardware, after [Layers as polarizers](../polarizers/README.md).
+> [Squeezed rubber discs as plates you can set by hand](../rubber-discs/README.md) looks for plates that
+> can be reset.
 
 Notes from 18 Nov 2026. Each statement is marked **proved** (in Lean),
 **derived** (worked out here, a few lines), **checked** (the simulation
@@ -205,7 +212,7 @@ descent through the model above, done in torch.
 
 The numbers used in the runs, the encoding of the digit and of the answer,
 a loss worked by hand and the slope at one plate pixel are in
-[the chapter “Layers as polarizers” of the book](../polarizers/README.md#how-the-plate-is-trained).
+the chapter [Layers as polarizers](../polarizers/README.md#how-the-plate-is-trained).
 
 ## Predictions, written before the run (18 Nov 2026)
 

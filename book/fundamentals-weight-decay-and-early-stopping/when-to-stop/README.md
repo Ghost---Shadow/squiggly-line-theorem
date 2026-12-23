@@ -1,7 +1,15 @@
 # When to stop training: what can be said formally
 
-**Proofs:** [`WhenToStop.lean`](../weight-decay-and-early-stopping/WhenToStop.lean), with [`SpectralBias.lean`](../../connection-to-double-descent/double-descent-as-the-travel-peak/SpectralBias.lean) and [`WeightDecay.lean`](../../connection-to-double-descent/double-descent-as-the-travel-peak/WeightDecay.lean).
-**Experiments:** [`when_to_stop.ipynb`](../weight-decay-and-early-stopping/when_to_stop.ipynb).
+**Proofs:** [`WhenToStop.lean`](../weight-decay-and-early-stopping/WhenToStop.lean) and [`StoppingOpen.lean`](../weight-decay-and-early-stopping/StoppingOpen.lean), with [`SpectralBias.lean`](../../connection-to-double-descent/double-descent-as-the-travel-peak/SpectralBias.lean) and [`WeightDecay.lean`](../../connection-to-double-descent/double-descent-as-the-travel-peak/WeightDecay.lean).
+**Experiments:** [`when_to_stop.ipynb`](../weight-decay-and-early-stopping/when_to_stop.ipynb), [`stop_open.ipynb`](stop_open.ipynb) (pictures).
+
+> **Why it matters.** Stopping is usually done by eye on a validation curve. This page says what each
+> formal rule needs and what it promises.
+>
+> **Where it fits.** The full page on stopping behind [Weight decay and early
+> stopping](../weight-decay-and-early-stopping/README.md). [Dropout, noise and other
+> regularisers](../../fundamentals-dropout-noise-and-other-regularisers/dropout-and-noise/README.md)
+> continues with other regularisers.
 
 > Along each pattern, training removes the signal that is still missing and lets in the
 > noise, both at the pattern's own speed. The first falls and the second rises, so each
@@ -211,7 +219,71 @@ steps, half of 15.3.
 
 So the discrepancy principle is cautious: it stops early, and it pays at most a factor of
 two for it, pattern by pattern. **The rule as it is used has one threshold for the whole
-residual, not one per pattern.** What that does is measured in Section 7.
+residual, not one per pattern.** Its guarantee is one sided.
+
+### One threshold for the whole residual
+
+Suppose the summed expected residual is exactly `number of patterns × σ²`. Then the summed
+expected error is twice the noise times the summed share learned (**proved**):
+
+```lean
+theorem error_where_the_summed_residual_is_at_the_noise_level_is_twice_noise_times_learned
+    (signal left : Patterns → ℝ) (noise_variance : ℝ)
+    (residual_is_at_the_noise_level :
+      GET_SUMMED_RESIDUAL signal left noise_variance
+        = Fintype.card Patterns * noise_variance) :
+    let summed_share_learned := ∑ pattern, (1 - left pattern)
+    GET_SUMMED_ERROR signal left noise_variance
+      = 2 * noise_variance * summed_share_learned := by
+```
+
+From this, **no earlier step is better by more than a factor of two** (**proved**):
+
+```lean
+theorem no_earlier_step_beats_the_noise_level_stop_by_more_than_two
+    (signal left earlier_left : Patterns → ℝ)
+    {noise_variance : ℝ}
+    (noise_variance_is_not_negative : 0 ≤ noise_variance)
+    (left_is_a_share : ∀ pattern, 0 ≤ left pattern ∧ left pattern ≤ 1)
+    (earlier_has_more_left : ∀ pattern, left pattern ≤ earlier_left pattern)
+    (residual_is_at_the_noise_level :
+      GET_SUMMED_RESIDUAL signal left noise_variance
+        = Fintype.card Patterns * noise_variance) :
+    GET_SUMMED_ERROR signal left noise_variance
+      ≤ 2 * GET_SUMMED_ERROR signal earlier_left noise_variance := by
+```
+
+**A later step can be better by any factor** (**proved**). Take one pattern with signal
+`2M` and `M²` patterns of pure noise, all learned slowly. The rule picks step 1, where the
+error is at least `M`; at step 2 it is at most 6. The noise patterns fill up the residual's
+allowance while the signal is still mostly unlearned:
+
+```lean
+theorem with_one_threshold_a_later_step_can_be_better_by_any_factor
+    (size : ℕ) (size_is_at_least_two : 2 ≤ size)
+    (signal_left : ℝ)
+    (signal_left_is_not_negative : 0 ≤ signal_left)
+    (signal_left_squared :
+      signal_left ^ 2 = 2 * size / (4 * (size : ℝ) ^ 2 + 1)) :
+    let weak_left    : ℝ := 1 - 1 / size
+    let signal       : Option (Fin (size ^ 2)) → ℝ := fun pattern =>
+      pattern.elim (2 * size) fun _ => 0
+    let left_at_one  : Option (Fin (size ^ 2)) → ℝ := fun pattern =>
+      pattern.elim signal_left fun _ => weak_left
+    let left_at_two  : Option (Fin (size ^ 2)) → ℝ := fun pattern =>
+      left_at_one pattern ^ 2
+    GET_SUMMED_RESIDUAL signal left_at_one 1 = Fintype.card (Option (Fin (size ^ 2)))
+      ∧ (Fintype.card (Option (Fin (size ^ 2))) : ℝ)
+          < GET_SUMMED_RESIDUAL signal (fun _ => 1) 1
+      ∧ GET_SUMMED_ERROR signal left_at_two 1 ≤ 6
+      ∧ (size : ℝ) ≤ GET_SUMMED_ERROR signal left_at_one 1 := by
+```
+
+So the rule is safe against stopping too late and not against stopping too early. Both
+statements are about the expected residual and error, not about one draw of the noise. What
+the rule does on the wave-feature model is measured in Section 7.
+
+![Left, the expected summed error against the number of steps for ten fast patterns with a small signal, one slow pattern with a large one, and their sum, which falls, rises, falls again and rises again. Right, the expected error at the step the one-threshold rule picks grows in proportion to the size M, and at the next step it stays below 6.](stop-two-dips-and-one-threshold.png)
 
 ## 4. One step count for all patterns
 
@@ -334,11 +406,90 @@ theorem step_chosen_on_held_out_data_is_within_twice_the_estimate_error_of_the_b
 **Idea of the proof.** The chosen step looks no worse than the best step on held-out data,
 and each of the two looks can be wrong by `ε`.
 
-How large `ε` is: with `m` held-out points and `T` candidate steps, and losses that are
-bounded, it is of the order of `√(log T / m)` (**recollected**: Hoeffding's inequality and a
-union bound; not in Lean). This is the one rule in the table that needs nothing to be
-known about the noise or the patterns, and the only one that carries over unchanged to a
-network whose features move.
+How large `ε` is: with `m` held-out points, losses between 0 and `B`, and `T` candidate steps,
+the chance that some estimate is off by `ε` or more is at most `2T exp(−2mε²/B²)`
+(**proved**; Hoeffding's inequality and a union bound). So `ε` is of the order of
+`B √(log T / m)`.
+
+```lean
+theorem chance_that_some_held_out_estimate_is_off_is_at_most_hoeffding_times_candidates
+    {Outcomes Steps : Type*} [MeasurableSpace Outcomes]
+    (chance : Measure Outcomes) [IsProbabilityMeasure chance]
+    (candidate_steps : Finset Steps)
+    (loss : Steps → ℕ → Outcomes → ℝ)
+    (true_error : Steps → ℝ)
+    (point_count : ℕ) (point_count_is_positive : 0 < point_count)
+    {loss_bound gap : ℝ} (loss_bound_is_positive : 0 < loss_bound)
+    (gap_is_not_negative : 0 ≤ gap)
+    (losses_are_measurable : ∀ step k, AEMeasurable (loss step k) chance)
+    (losses_are_bounded : ∀ step k, ∀ᵐ outcome ∂chance,
+      loss step k outcome ∈ Set.Icc 0 loss_bound)
+    (losses_have_the_true_error_as_mean : ∀ step k,
+      ∫ outcome, loss step k outcome ∂chance = true_error step)
+    (points_are_apart : ∀ step, iIndepFun (loss step) chance) :
+    let estimate := fun step outcome =>
+      (∑ k ∈ Finset.range point_count, loss step k outcome) / point_count
+    let some_step_is_off :=
+      {outcome | ∃ step ∈ candidate_steps, gap ≤ |estimate step outcome - true_error step|}
+    chance.real some_step_is_off
+      ≤ candidate_steps.card
+          * (2 * Real.exp (-(2 * point_count * gap ^ 2 / loss_bound ^ 2))) := by
+```
+
+This is the one rule in the table that needs nothing to be known about the noise or the
+patterns, and the only one that carries over unchanged to a network whose features move.
+
+### The error at new inputs
+
+At new inputs each pattern of the fit has an image, and the images of two patterns need not be
+at right angles. The noise still splits pattern by pattern, because the noise on two patterns is
+uncorrelated. The unlearned signal does not: it is the squared length of the **sum** of the
+misses (**proved**).
+
+```lean
+theorem error_at_new_inputs_is_the_square_of_the_summed_miss_plus_the_noise_pattern_by_pattern
+    {Outcomes Patterns NewOutputs : Type*} [MeasurableSpace Outcomes] [Fintype Patterns]
+    [DecidableEq Patterns] [NormedAddCommGroup NewOutputs] [InnerProductSpace ℝ NewOutputs]
+    [CompleteSpace NewOutputs]
+    (chance : Measure Outcomes) [IsProbabilityMeasure chance]
+    (image : Patterns → NewOutputs)
+    (signal learned : Patterns → ℝ)
+    (rest : NewOutputs)
+    (noise : Patterns → Outcomes → ℝ)
+    {noise_variance : ℝ}
+    (noise_has_mean : ∀ j, Integrable (noise j) chance)
+    (noise_mean_zero : ∀ j, ∫ outcome, noise j outcome ∂chance = 0)
+    (products_have_mean : ∀ j k, Integrable (fun outcome => noise j outcome * noise k outcome) chance)
+    (noise_is_uncorrelated : ∀ j k, ∫ outcome, noise j outcome * noise k outcome ∂chance
+      = if j = k then noise_variance else 0) :
+    let fit          := fun outcome =>
+      ∑ j, (learned j * (signal j + noise j outcome)) • image j
+    let truth        := (∑ j, signal j • image j) - rest
+    let summed_miss  := rest - ∑ j, ((1 - learned j) * signal j) • image j
+    let noise_part   := noise_variance * ∑ j, learned j ^ 2 * ‖image j‖ ^ 2
+    ∫ outcome, ‖fit outcome - truth‖ ^ 2 ∂chance = ‖summed_miss‖ ^ 2 + noise_part := by
+```
+
+So the per-pattern clocks of this page do not by themselves give the best step at new inputs.
+
+### A curve that dips twice
+
+Ten patterns with signal 1, learned at rate 1/2, and one with signal 2, learned at rate 1/20,
+noise variance 1. The summed error is lower at step 1 than at steps 0 and 8, and lower at step
+32 than at steps 8 and 100 (**proved**): it falls, rises, falls and rises.
+
+```lean
+theorem summed_error_of_two_kinds_of_pattern_dips_twice :
+    let error_after := fun steps : ℕ =>
+      10 * GET_PATTERN_ERROR 1 1 (1 - (1 / 2) ^ steps)
+        + GET_PATTERN_ERROR 2 1 (1 - (19 / 20) ^ steps)
+    error_after 1 < error_after 0 ∧ error_after 1 < error_after 8
+      ∧ error_after 32 < error_after 8 ∧ error_after 32 < error_after 100 := by
+```
+
+This is one way to get epoch-wise double descent (**recollected**: Nakkiran and others 2019)
+[@nakkiran2019deep] in a linear model: two groups of patterns on different clocks. Whether it is
+what happens in deep networks is not shown here.
 
 ## 6. Has training finished?
 
@@ -457,15 +608,10 @@ noise.
 
 - Everything is for a model linear in its weights, trained from zero by plain gradient
   descent on the squared error. For a deep network the patterns move during training.
-- The error is measured at the training inputs against the clean targets, where it splits
-  along the patterns exactly. The error at new inputs does not split that way; the notebook
-  measures it.
-- Theorems 5 and 6 are about the expected residual along one pattern. The rule in use has
-  one threshold for the whole residual.
-- The size of the held-out estimate's error is **recollected**, not proved here.
-- Curves that dip twice as training goes on (**recollected**: epoch-wise double descent,
-  Nakkiran and others 2019) [@nakkiran2019deep] are not covered. A sum of patterns that each fall and rise at
-  their own time need not have one dip (**argued**).
+- The errors of Theorems 1 to 10 are at the training inputs against the clean targets. At new
+  inputs Section 5 gives the split, and no rule here is proved to be near the best there.
+- The one-threshold theorems are about the expected residual, at a step where it is exactly at
+  the noise level. The residual of one data set, and a step that overshoots, are not covered.
 - The noise level, which the discrepancy principle needs, has to come from somewhere. One
   way is the height of the double descent peak
   ([Noise on the double descent curve](../../connection-to-double-descent/noise-on-double-descent/README.md)), which
@@ -476,6 +622,7 @@ noise.
 ```bash
 cd book && lake build «fundamentals-weight-decay-and-early-stopping».«weight-decay-and-early-stopping».WhenToStop
 jupyter nbconvert --to notebook --execute --inplace book/fundamentals-weight-decay-and-early-stopping/weight-decay-and-early-stopping/when_to_stop.ipynb
+jupyter nbconvert --to notebook --execute --inplace book/fundamentals-weight-decay-and-early-stopping/when-to-stop/stop_open.ipynb
 ```
 
 ## Our contributions
@@ -491,6 +638,11 @@ measurements.
   (`one_step_count_for_all_patterns_costs_at_most_unlearned_signal_plus_noise_let_in`,
   `step_chosen_on_held_out_data_is_within_twice_the_estimate_error_of_the_best_step`) were
   written for this book. **proved**.
+- **New proof in Lean.** With one threshold for the whole residual, no earlier step is better by
+  more than a factor of two and a later one can be better by any factor; the proofs checked by
+  Lean (`no_earlier_step_beats_the_noise_level_stop_by_more_than_two`,
+  `with_one_threshold_a_later_step_can_be_better_by_any_factor`) were written for this book.
+  **proved**.
 - **Known.** Morozov's discrepancy principle (1966) for Landweber iteration, and model
   selection on held-out data.
 - **Known.** The split of each eigen-direction's error into unlearned signal and fitted noise,

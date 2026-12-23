@@ -4,6 +4,12 @@
 **Experiments:** [`counting_six_fingers.ipynb`](counting_six_fingers.ipynb), with the predictions written before the first run in [`PREDICTIONS-counting.md`](PREDICTIONS-counting.md) and before the second in [`PREDICTIONS-counting-followup.md`](PREDICTIONS-counting-followup.md).
 **In the repository:** the chapter [Counting](../counting/README.md) is the short version of the facts about counts.
 
+> **Why it matters.** A count jumps, and a model of averages and limited slope cannot jump. That is a
+> reason to expect miscounts.
+>
+> **Where it fits.** The full page behind [Counting](../counting/README.md). [Same kernel, same
+> predictions](../same-kernel/README.md) follows.
+
 > Image models miscount: a hand with six fingers, a horse with five legs. A count is a whole
 > number that jumps. A model that averages training examples, or that is smooth, has trouble
 > with a jump. An averaging step has most trouble when the count asked for is rare.
@@ -597,7 +603,8 @@ come back on each side. For counts 1 apart the threshold is `1 / √(2π)`, abou
 **Measured** (the section on rare counts in [`counting_six_fingers.ipynb`](counting_six_fingers.ipynb)): no noise
 level of 2,000 was on the wrong side of 0.477, half way the output was 5.1, and the fixed points numbered 1, 1,
 3, 3 at smoothing 1.0, 0.45, 0.3, 0.2. Predictions in
-[`PREDICTIONS-counting-rare-counts.md`](PREDICTIONS-counting-rare-counts.md), all held.
+[`PREDICTIONS-counting-rare-counts.md`](PREDICTIONS-counting-rare-counts.md), all held (checks that the
+code matches the theorems, not evidence for them).
 
 ## How this meets the squiggly line
 

@@ -2,6 +2,12 @@
 
 **Proofs:** [`Kernel.lean`](../../connection-to-the-wind-tunnel/fourier-and-relu-bridge/Kernel.lean), [`MarkovChains.lean`](../../fundamentals-attention/attention-one-step-of-training/MarkovChains.lean).
 
+> **Why it matters.** Gradient descent can be read as a chain whose states are chains, which makes its
+> long run behaviour plain.
+>
+> **Where it fits.** A detail of the chapter on [The
+> kernel](../../why-networks-obey-it/the-kernel/README.md), an aside.
+
 Notes from 11 Nov 2026. Written before the proofs, then updated once they were
 done. Each statement is marked **proved** (in [`book/fundamentals-attention/attention-one-step-of-training/MarkovChains.lean`](../../fundamentals-attention/attention-one-step-of-training/MarkovChains.lean) unless
 another file is named) or **recollected** (not derived here).

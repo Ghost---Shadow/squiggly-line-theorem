@@ -4,6 +4,13 @@
 **Experiments:** [`capacity.ipynb`](capacity.ipynb), with the predictions written before the first run in [`PREDICTIONS-capacity.md`](PREDICTIONS-capacity.md), before the second in [`PREDICTIONS-capacity-followup.md`](PREDICTIONS-capacity-followup.md), and for the theorems proved after them in [`PREDICTIONS-capacity-proved-theorems.md`](PREDICTIONS-capacity-proved-theorems.md).
 **In the repository:** the fuller chapter on the same counts is [Capacity and compression](../capacity-and-compression/README.md).
 
+> **Why it matters.** The amount a network can memorise is often guessed from its parameter count. This
+> page states what is actually known for small cases.
+>
+> **Where it fits.** The full page on storing, behind [Capacity and
+> compression](../capacity-and-compression/README.md). [The information bottleneck, by
+> counting](../information-bottleneck/README.md) is next.
+
 > How much can a model store? For labels with no pattern, the answer is a
 > count: one weight for each real number stored, one bit of weights for each
 > yes or no, and `log2` of the number of classes in bits for each label. A
@@ -167,7 +174,7 @@ kink, the up-and-downs do not overlap, and each unit has one kink.
 (**measured**). Hand-built networks reached 0, 1, 2, 2, 3, 3, 4, 4 turns for 1
 to 8 units, which is `floor((units + 1) / 2)` for every count but one, and no
 random network passed that. So the proved ceiling is loose by about a factor of
-two. The sharp count is `floor((units + 1) / 2)` for two units or more (**proved** below). The
+two. The sharp count is `floor((units + 1) / 2)` for three units or more (**proved** below; the case of two units is **argued**). The
 control, a deep tent stack of 6 layers (12 units), made 32 turns.*
 
 > **Key takeaway.** A wide shallow network pays at least one unit for each turn it follows.
@@ -216,6 +223,9 @@ theorem a_triangle_wave_with_one_unit_fewer_than_twice_the_turns
 
 *Read aloud:* for every `turn_count ≥ 2` some network of `2 turn_count − 1` units is lower, higher,
 lower at the checkpoints 0, 1, 2, ... that many times. One unit is monotone, so it makes no turn.
+
+*Why it is true.* One unit facing left gives the first rise, and units with kinks at 1, 2, ...
+turn the slope down and up again in turn.
 
 ## 5. Depth doubles the turns
 
@@ -404,6 +414,12 @@ theorem softmax_recall_is_close_to_the_leading_key
 
 *Read aloud:* the output is that close to the key with the top score.
 
+*Why it is true.* The miss is the share-weighted sum of the offsets of the other keys from the
+top key.
+
+> **Key takeaway.** Little stray weight means an output near the right key, if the keys are not
+> far apart.
+
 ## 8. One weight for each stored number
 
 **In plain words:** a model linear in its weights that can fit every set of
@@ -534,6 +550,11 @@ theorem independent_feature_rows_fit_any_labels
     ∃ weights : Features → ℝ, feature_table.mulVec weights = labels := by
 ```
 
+*Why it is true.* Independent rows mean that no point's features are a mix of the others', so the
+feature table reaches every list of labels.
+
+> **Key takeaway.** Features that tell the points apart well enough can be fitted to any labels.
+
 ## 10. Many classes: each label costs log2 of the classes
 
 **In plain words:** to store every way of giving one of `class_count` classes to
@@ -623,8 +644,8 @@ when the features tell the points apart.
 The last layer of a language model scores each word by the overlap of the
 context's `hidden_size` numbers with the word's `hidden_size` numbers.
 
-**In plain words:** the table of scores has rank at most `hidden_size`, so
-with more contexts than that some table cannot be made.
+**In plain words:** the table of scores has rank at most `hidden_size`, so with as many words as contexts, and
+more contexts than that, some table cannot be made.
 
 ```lean
 theorem softmax_bottleneck
@@ -659,8 +680,8 @@ most the rank of its narrower side. The identity table has full rank.
 each size. The rank of the scores and the distance of each fitted table are
 true by construction (a product of that width, fitted by least squares). The log
 probabilities had rank exactly one higher in all 28 sizes,
-so the theorem is about scores, not log probabilities. The distance
-`√(50 - hidden_size)` is linear algebra, not stated in Lean.*
+so the theorem is about scores, not log probabilities. That no table of that rank is
+nearer than `√(50 - hidden_size)` is **proved** below.*
 
 **A common misunderstanding.** "A model with 2 hidden numbers can only tell a
 few words apart." Not for the top word. The theorem forbids exact scores, not
@@ -854,8 +875,8 @@ weights and contrived settings approach, not what training reached here.
    (**recollected**: [@zhang2017rethinking]).
 3. **Hold a linear probe to the two counts.** A probe on features with `rank`
    independent directions can fit any real targets on `rank` examples whose
-   feature rows are independent (**argued**; that free choice of targets needs
-   at least as many weights as examples is **proved**),
+   feature rows are independent (**proved**,
+Section 9),
    and random yes-or-no labels on about `2 × rank` of them (**measured**, not
    proved). Use many more examples than that, and report the same probe on
    shuffled labels.
@@ -873,7 +894,7 @@ weights and contrived settings approach, not what training reached here.
    cost only `temperature × log 10` of extra gap for the same limit
    (**argued** from the formula).
 7. **For a narrow last layer, ask what you need.** Exact scores for every
-   context and word are out of reach when contexts outnumber hidden numbers
+   context and word are out of reach when there are as many words as contexts and more contexts than hidden numbers
    (**proved**). The right top word is not ruled out (**proved** for a score
    with a bias per word).
 
@@ -945,7 +966,7 @@ prediction of Section 7.
 **Answers.** (1) At most 50, by
 `fitting_everything_needs_one_parameter_per_number`. (2) At most 20, by
 `memorising_needs_one_bit_per_stored_bit`. (3) No. 100 is below `2 × 80`, so
-almost every labelling is realised (Cover's formula, recollected here). (4) At
+almost every labelling is realised (Cover's count, proved in Section 9 for points in general position). (4) At
 most 10, since `3^10` is at most `2^16` and `3^11` is not, by
 `storing_every_labelling_in_bits_needs_enough_bits`.
 

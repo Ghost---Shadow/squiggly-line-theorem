@@ -1,8 +1,14 @@
 # Pruning and forgetting
 
-**Proofs:** [`Pruning.lean`](../fitting-the-noise-without-paying/Pruning.lean), [`Forgetting.lean`](Forgetting.lean), [`ForgettingRemedies.lean`](ForgettingRemedies.lean), [`LeastAction.lean`](../../fundamentals-the-shortest-trip/the-shortest-trip/LeastAction.lean), [`DoubleDescent.lean`](../../connection-to-double-descent/double-descent/DoubleDescent.lean).
-**Experiments:** [`pruning_and_forgetting.ipynb`](pruning_and_forgetting.ipynb), with predictions written first in [`PREDICTIONS-pruning-and-forgetting.md`](PREDICTIONS-pruning-and-forgetting.md) and [`PREDICTIONS-pruning-and-forgetting-followup.md`](PREDICTIONS-pruning-and-forgetting-followup.md); [`forgetting_remedies.ipynb`](forgetting_remedies.ipynb), with [`PREDICTIONS-forgetting-remedies.md`](PREDICTIONS-forgetting-remedies.md).
+**Proofs:** [`Pruning.lean`](../fitting-the-noise-without-paying/Pruning.lean), [`Forgetting.lean`](Forgetting.lean), [`ForgettingRemedies.lean`](ForgettingRemedies.lean), [`DiagonalPenalty.lean`](DiagonalPenalty.lean), [`LeastAction.lean`](../../fundamentals-the-shortest-trip/the-shortest-trip/LeastAction.lean), [`DoubleDescent.lean`](../../connection-to-double-descent/double-descent/DoubleDescent.lean).
+**Experiments:** [`pruning_and_forgetting.ipynb`](pruning_and_forgetting.ipynb), with predictions written first in [`PREDICTIONS-pruning-and-forgetting.md`](PREDICTIONS-pruning-and-forgetting.md) and [`PREDICTIONS-pruning-and-forgetting-followup.md`](PREDICTIONS-pruning-and-forgetting-followup.md); [`forgetting_remedies.ipynb`](forgetting_remedies.ipynb), with [`PREDICTIONS-forgetting-remedies.md`](PREDICTIONS-forgetting-remedies.md); [`forgetting_harder.ipynb`](forgetting_harder.ipynb), with [`PREDICTIONS-forgetting-harder.md`](PREDICTIONS-forgetting-harder.md).
 **In the repository:** the page [Lottery tickets](../lottery-ticket/README.md) is the fuller treatment of pruning.
+
+> **Why it matters.** Cutting weights and learning a second task both change a fit that already works.
+> This page says what each costs.
+>
+> **Where it fits.** An application of travel and the kernel to two practical problems. [Stubbornness
+> and steadfastness: two orders, one ellipse](../stubborn-and-steadfast/README.md) follows.
 
 > Cutting weights out of a model, and training it on a second task, are both a
 > change to a model that already fits something. A fixed kernel says what each
@@ -547,8 +553,10 @@ theorem output_moves_at_most_length_times_distance
 **Measured** (2 000 draws): never above the ceiling; the control, the mean feature
 length, was broken in 504.
 
-Along a whole pattern of strength `s` the matching ceiling is `√s × d`. It is
-**argued** by the same inequality and not stated in that form in Lean. The book
+Along a whole pattern of strength `s` the matching ceiling is `√s × d`, and it is
+reached (**proved**, `outputs_along_a_pattern_move_at_most_root_strength_times_distance`
+and `some_weight_change_moves_a_pattern_by_root_strength_times_its_length`, in
+[`Steadfastness.lean`](../stubborn-and-steadfast/Steadfastness.lean)). The book
 calls the list from smallest to largest ceiling the **steadfastness order**
 ([preliminaries](../../front-and-back-matter/preliminaries/README.md#stubbornness-order-and-steadfastness-order)).
 
@@ -779,7 +787,7 @@ inner products with them.
 0.999 of pairs.
 
 The correction is the ratio times the new error, and both depend on the model
-(**proved**). Gradient descent on the one new input makes this move (**argued** from
+(**proved**). Gradient descent on the one new input makes this move (**proved**, [below](#also-proved-how-far-the-weights-move); first read from
 `gradient_descent_fit_is_the_nearest_fit` and Section 20).
 
 **Key takeaway.** For one input, more parameters help when they lower the ratio or the new error.
@@ -932,6 +940,84 @@ so it needs `rate × strength × largest importance` under 2; here the product w
 
 ![Accuracy on A and B after task B, and forgetting of A, for the four runs: 3.38, 1.40, 1.21 and 0.77 points.](network-remedies.png)
 
+### A harder pair of tasks, five seeds
+
+The plain run above forgot under 5 points, so the prediction could not be tested. It was run
+again (23 Dec 2026) with a harder task B: the same pixels permuted, and every label moved up
+by one, on the same ten outputs. Everything else is as above, with five seeds; the numbers
+are medians.
+
+| run | forgetting, points | share of plain | accuracy on B |
+|---|---|---|---|
+| no remedy | 12.82 | 1 | 91.52 |
+| replay, 1 000 stored images | 1.21 | 0.09 | 91.24 |
+| penalty, diagonal, strength 100 | 1.33 | 0.10 | 89.91 |
+| projection, 200 stored slopes | 2.06 | 0.16 | 91.85 |
+
+The prediction, that each remedy leaves at most half the plain forgetting with at most 5
+points of accuracy on B given up, **held** for all three (**measured**). The penalty
+strengths 1 000 and 10 000 diverged in the first seed, as in the run above.
+
+### How much of the curvature the diagonal keeps
+
+**In plain words.** A move changes the old outputs by a sum, one part for each weight:
+`move_i × feature_i`. The old loss rises by half the squared length of the sum. The diagonal
+penalty keeps only the sum of the squared lengths of the parts, and drops every product of
+two different parts. Three statements say what that costs (all **proved**, in
+[`DiagonalPenalty.lean`](DiagonalPenalty.lean)). Averaged over the signs of the parts, the
+full curvature is the diagonal one.
+
+```lean
+theorem the_mean_of_the_full_curvature_over_all_signs_is_the_diagonal_curvature
+    {count : ℕ}
+    (part : Fin count → Outputs) :
+    let with_signs := fun signs : Fin count → Bool => fun index => FLIP (signs index) (part index)
+    let sum_over_signs := ∑ signs : Fin count → Bool, GET_FULL_CURVATURE (with_signs signs)
+    sum_over_signs = 2 ^ count * GET_DIAGONAL_CURVATURE part := by
+```
+
+It is at most the number of parts times the diagonal one.
+
+```lean
+theorem the_full_curvature_is_at_most_the_count_times_the_diagonal_curvature
+    {count : ℕ}
+    (part : Fin count → Outputs) :
+    GET_FULL_CURVATURE part ≤ count * GET_DIAGONAL_CURVATURE part := by
+```
+
+And if every two parts are at a cosine of at most `coherence`, the two differ by at most
+`coherence × (count − 1)` times the diagonal one.
+
+```lean
+theorem with_nearly_orthogonal_features_the_diagonal_curvature_is_nearly_the_full_one
+    {count : ℕ}
+    (part : Fin count → Outputs)
+    {coherence : ℝ}
+    (coherence_nonneg : 0 ≤ coherence)
+    (every_two_are_nearly_orthogonal : ∀ first second, first ≠ second →
+      |⟪part first, part second⟫| ≤ coherence * ‖part first‖ * ‖part second‖) :
+    let full := GET_FULL_CURVATURE part
+    let diagonal := GET_DIAGONAL_CURVATURE part
+    |full - diagonal| ≤ coherence * (count - 1) * diagonal := by
+```
+
+**When that is enough.** The diagonal is the whole curvature when the features of different
+weights are at right angles, and it is close when `coherence × (count − 1)` is small. A move
+whose signs have nothing to do with the features gets the right curvature on average. A move
+that training makes is not such a move. In the network of width 256, with the Fisher matrix
+of 1 000 images of A, the full curvature along the move of the plain run was 9.9 times the
+diagonal one on the original pair and 17.7 times on the harder pair (predicted at least 3 on
+the original pair: **held**). With the signs of the same move drawn at random it was 0.99
+times (**measured**, five seeds, medians). So the diagonal penalty sees about a tenth of the
+cost of the move training wants to make. It still cut the forgetting to a tenth on the harder
+pair, at a strength of 100: a penalty strength can make up a factor that is about the same in
+every direction (**argued**; whether the factor is the same in the directions that matter is
+**open**).
+
+![Bars of full curvature over diagonal curvature: 9.9 for the plain move on the original pair, 17.7 on the harder pair, and 0.99 for the same move with random signs.](diagonal-curvature.png)
+
+***Measured** by [`forgetting_harder.ipynb`](forgetting_harder.ipynb), width 256, five seeds. The dashed line is 1, where the diagonal is the whole curvature.*
+
 ## 24. Do more parameters help?
 
 The ceiling of Section 3 does not settle it, since more parameters can also enlarge
@@ -966,6 +1052,36 @@ that wide networks forget less (**recollected** [@mirzadeh2022wide]). Why is
 
 ![Accuracy and forgetting against the width of the two hidden layers: forgetting 4.0, 4.1, 2.2 and 1.7 points at widths 32, 128, 512 and 2048.](network-width.png)
 
+### Where the gain from width comes from
+
+The same widths with five seeds, and the harder pair of Section 23 (23 Dec 2026). The
+**linearised** network is the network after task A with its output replaced by its first-order
+expansion in the weights, then trained on B with the same batches. It has the starting kernel
+and no change of features. Medians of five seeds.
+
+| width | forgetting, original pair | linearised | forgetting, harder pair | linearised | change of A's features, original pair |
+|---|---|---|---|---|---|
+| 32 | 4.01 | 20.6 | 16.2 | 30.2 | 0.30 |
+| 128 | 2.70 | 12.1 | 11.5 | 20.3 | 0.29 |
+| 512 | 2.57 | 11.3 | 13.7 | 18.8 | 0.29 |
+| 2 048 | 1.68 | 7.0 | 12.8 | 15.6 | 0.30 |
+
+Two predictions were written first. That the linearised network's forgetting at width 2 048
+is at most 0.75 of that at 32 **held** (0.34). That the features of A, the last hidden layer
+on A's test images, move at most half as much at width 2 048 **failed**: the relative change
+was 1.01 times that at 32. So on the original pair the gain from width is not that wider
+networks change their features less. It is already in the kernel the network has when task B
+starts (**measured**). This kernel is that of all the weights after training on A, not that of
+one random layer of Section 19, whose ratio does not move with width. Why it changes with
+width is **open**. The trained network forgot less than its linearisation at every width, so
+changing the features helped here. On the harder pair width helped less: the share at 2 048
+was 0.79, so the prediction that the forgetting there is at least half of that at 32
+**held**.
+
+![Forgetting against width on two panels, the original and the harder pair, median and range of five seeds. The linearised network lies above the trained one and falls with width on both pairs; the trained one falls on the original pair and hardly on the harder.](width-and-the-linearised-network.png)
+
+***Measured** by [`forgetting_harder.ipynb`](forgetting_harder.ipynb), five seeds. Circles: the trained network. Squares: the linearised network. The band is the range over seeds.*
+
 ## 25. What to do with it
 
 - **Watch how far the weights move.** For a model linear in its weights the old
@@ -983,7 +1099,8 @@ that wide networks forget less (**recollected** [@mirzadeh2022wide]). Why is
 - **If you cannot keep the data, keep the curvature.** The whole matrix is replay
   (**proved** for a linear model). The diagonal is what fits in memory: it kept
   little in the dense linear setting and left 0.36 of the forgetting in the network
-  (**measured**).
+  (**measured**), and 0.10 on a harder pair (five seeds). It is the whole curvature only
+  when the features are at right angles (**proved**), so tune its strength.
 - **Keep `rate × penalty strength × largest importance` under 2** (**proved** for a
   linear model, on the penalty alone, in the chapter on the largest step; two of
   three strengths here diverged, **measured**).
@@ -998,9 +1115,67 @@ that wide networks forget less (**recollected** [@mirzadeh2022wide]). Why is
   labels use.** If not, the cost along them is zero (**proved**). How to find such
   weights in a real network is **open** here.
 
+## Also proved: how far the weights move
+
+Two statements about gradient descent itself, in [`Moves.lean`](Moves.lean) (**proved**).
+
+**When a fit exists, the weights never move farther than the travel**, at any step, arrived or not, if `learning_rate × |predict|² ≤ 1`. Section 3 asks that descent has arrived at a fit; this does not.
+
+```lean
+theorem gradient_descent_never_moves_farther_than_the_travel_when_a_fit_exists
+    (predict : Weights →L[ℝ] Outputs) (labels : Outputs)
+    (learning_rate : ℝ) (learning_rate_is_not_negative : 0 ≤ learning_rate)
+    (step_is_small : learning_rate * ‖predict‖ ^ 2 ≤ 1)
+    (start_weights : Weights) (a_fit_exists : ∃ fit, predict fit = labels)
+    (step_count : ℕ) :
+    let linear_predict : LinearPredictor Weights Outputs := predict
+    let trained :=
+      (TAKE_GRADIENT_STEP predict labels learning_rate)^[step_count] start_weights
+    let travel := GET_TRAVEL linear_predict labels start_weights
+    ‖trained - start_weights‖ ≤ travel := by
+```
+
+It is true because along each eigenvector of the model the weights cover a share between zero and one of the way to any fit, after any number of steps.
+
+![Distance moved over travel against gradient steps, largest over 200 random linear problems. At rate times squared size 1 the curve rises to 1 and stays there; at 1.9 it passes 1.7.](weight-moves.png)
+
+**Measured** ([`weight_moves.ipynb`](weight_moves.ipynb), 200 problems, one seed, [prediction](PREDICTIONS-weight-moves.md) held): the largest ratio was 1.000000000000004; above the step size condition it reached 1.74.
+
+**One new input moves the weights by exactly `(error / |features|²) × features`**, in the limit of gradient descent on it, for `0 < learning_rate × |features|² < 2`.
+
+```lean
+theorem training_on_one_new_input_moves_the_weights_by_error_over_squared_length_times_features
+    (features : Weights) (features_ne_zero : features ≠ 0)
+    (target learning_rate : ℝ) (start_weights : Weights)
+    (step_is_positive : 0 < learning_rate * ‖features‖ ^ 2)
+    (step_is_under_the_edge : learning_rate * ‖features‖ ^ 2 < 2) :
+    let error := target - inner ℝ features start_weights
+    let move := (error / ‖features‖ ^ 2) • features
+    Tendsto (fun step_count =>
+        (TAKE_STEP_ON_ONE_INPUT features target learning_rate)^[step_count]
+          start_weights)
+      atTop (𝓝 (start_weights + move)) := by
+```
+
+It is true because every step is along the features, and the error is multiplied by `1 − learning_rate × |features|²` each time.
+
 ## How this meets the squiggly line
 
-Travel (the chapter [Travel](../../why-networks-obey-it/travel/README.md)) is the main idea. In pruning with tight features on both sides, cutting weights raises the travel by the root of the strength ratio (Section 4). In forgetting, the travel of the new task is the ceiling on what the old task can lose (Section 3). Both use the kernel and strength of the chapter [The kernel](../../why-networks-obey-it/the-kernel/README.md), and pruning uses one factor per step (chapter [One factor, again and again](../../a-map/one-factor/README.md)).
+The main idea is travel, from the chapter [Travel](../../why-networks-obey-it/travel/README.md). In pruning with tight features on both sides, cutting weights raises the travel by the root of the strength ratio (Section 4). In forgetting, the travel of the new task is the ceiling on what the old task can lose (Section 3). Both use the kernel and strength of the chapter [The kernel](../../why-networks-obey-it/the-kernel/README.md), and pruning uses one factor per step (chapter [One factor, again and again](../../a-map/one-factor/README.md)).
+
+## Which points stay put: steadfastness
+
+Pruning and a new task both move the weights. How far the output at point `i` can move for a
+weight change of a given length is set by one number, the sum of the point's squared features,
+`K[i, i]`: the squared change is at most `K[i, i]` times the squared length of the change
+(**proved**, `output_at_a_point_moves_at_most_root_steadfastness_times_distance`). The book calls
+a point with a small number **steadfast**. Deleting weights is such a change, so the ceiling holds
+for pruning too.
+
+It is a ceiling and not a forecast. On 200 random ReLU features, the rank correlation across 12
+points between `√K[i, i]` and the damage of pruning the smallest weights was 0.13 (**measured**,
+200 seeds), and the prediction of more than 0.3 **failed**. The account is
+[Stubbornness and steadfastness](../stubborn-and-steadfast/README.md).
 
 ## What is not shown
 
@@ -1012,17 +1187,19 @@ Travel (the chapter [Travel](../../why-networks-obey-it/travel/README.md)) is th
   do not simply add when weights are removed, and its cross kernel changes as it
   trains. The network measurements of Section 22 are one seed, one small network,
   one pair of tasks each. **Open**.
-- **The ceiling along one pattern** (`√s × d`) is **argued**, not in Lean.
 - **Whole trajectories.** That replay and the full penalty give the same run is
   **argued** and measured, not stated in Lean.
 - **Projection in a network.** Section 15 assumes the projection hides each step
   from the whole old model. Stored slopes of a sample in a network do not: **open**.
   Nor is it proved how much of a new task a projected run must leave unlearned
   (**measured** in one setting).
-- **The Fisher information** and the diagonal penalty: how much the diagonal keeps,
-  and when that is enough, is **open**.
+- **The diagonal penalty.** How far the diagonal can be from the whole curvature is bounded
+  (**proved**, linear model) and measured in one network. Why the penalty worked there while
+  seeing a tenth of the cost is **argued**.
 - **That replay returns the old loss to zero.** **Measured** in one setting; no theorem.
-- **Why a trained wide network forgets less.** **Open**.
+- **Why a trained wide network forgets less.** It is in the kernel at the start of task B and
+  not in a smaller change of features (**measured**). Why that kernel changes with width is
+  **open**.
 - **The limits of infinite width** (`1/π`, 0.9095) and the mean ratio
   `√(2/(π × dimension))` are **recollected** or **argued**, and measured.
 - **A small learning rate at matched loss** (H4) is **measured** only, with plain
@@ -1043,11 +1220,14 @@ card is used; a few minutes):
 ```bash
 jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.kernel_name=conda-base pruning_and_forgetting.ipynb
 jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.kernel_name=conda-base forgetting_remedies.ipynb
+jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.kernel_name=conda-base forgetting_harder.ipynb
 ```
 
 The second has the remedies and width runs of Sections 16, 17, 23 and 24: eight
 checks of formulas, which all hold and whose controls fail as they should, and three
-hypotheses, of which one held and two were not testable.
+hypotheses, of which one held and two were not testable. The third notebook repeats the two
+untestable ones on a harder pair and adds the width and curvature runs, five seeds; it runs on
+the graphics card, one seed per execution.
 
 ## Check yourself
 
@@ -1099,6 +1279,12 @@ The bounds are elementary facts of linear models and most remedies are known; th
 - **New proof in Lean.** Facts about forgetting and its remedies in a model linear in its weights;
   the proofs checked by Lean (`forgetting_is_at_most_predict_size_times_travel`,
   `steps_projected_off_the_old_features_forget_nothing`) were written for this book. **proved**.
+- **New proof in Lean.** Gradient descent on a linear model is never farther from the start than
+  the travel, and on one input it moves the weights by `(error / |features|²) × features`. Both
+  are textbook facts. **proved**.
+- **New measurement.** On MNIST with a harder second task, replay, the diagonal penalty and projection left 9, 10 and 16 per cent of the plain forgetting (five seeds). **measured**.
+- **New measurement.** A linearised network forgets less when wider, while the features of the first task move as much at every width (five seeds). **measured**.
+- **New measurement.** Along the move of plain training the full curvature was 9.9 times the diagonal one, and 0.99 times with random signs (five seeds). **measured**.
 - **Known.** Catastrophic forgetting (McCloskey and Cohen; French) and its remedies: replay,
   elastic weight consolidation (Kirkpatrick et al. 2017) and orthogonal gradient descent
   (Farajtabar et al. 2020).

@@ -1,5 +1,10 @@
 # Supporting proofs
 
+> **Why it matters.** A result proved here but not told in a chapter is easy to lose. This page lists
+> them.
+>
+> **Where it fits.** A reference page and not a step of the argument.
+
 This page lists everything in the repository that is proved beyond the
 theorem itself. It has two parts: the results topic by topic, and the same
 results paper by paper. The theorem and its proofs are in the

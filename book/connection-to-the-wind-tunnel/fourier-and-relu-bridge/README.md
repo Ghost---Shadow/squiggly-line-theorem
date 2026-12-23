@@ -2,6 +2,13 @@
 
 **Proofs:** [`Bridge.lean`](../folds/Bridge.lean), [`Depth.lean`](../folds/Depth.lean), [`Kernel.lean`](Kernel.lean), [`LinearModel.lean`](../wind-tunnel-and-polarizers/LinearModel.lean).
 
+> **Why it matters.** Results about waves would say little about networks without a way across. This
+> page builds that way, between the Fourier model and ReLU layers.
+>
+> **Where it fits.** A tool that carries the Parameters claim from waves to networks, between [The wind
+> tunnel, in plain words](../wind-tunnel-and-polarizers/README.md) and [Tent waves and hinges: the two
+> wave families with ReLUs](../relu-tent-families/README.md).
+
 Notes from 11 Nov 2026. Written before the proofs, then updated once they were
 done. Each statement is marked **proved** (in the Lean files of the page), **checked** (by a
 calculation here), or **recollected** (from the literature).

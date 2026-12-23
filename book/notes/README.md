@@ -10,8 +10,13 @@ names of theorems in them are checked against the Lean sources by CI. Each note 
 the reading order of the book, on the web and in the PDF, after the chapter it follows; this page
 lists them in that order.
 
+## The squiggly line theorem
+
+- [A model that learns](../the-squiggly-line-theorem/a-model-that-learns/README.md)
+
 ## Connection to egg cartons
 
+- [The egg carton](../connection-to-egg-cartons/the-egg-carton/README.md)
 - [The egg carton with no dominant term: closer, in distribution](../connection-to-egg-cartons/hyper-egg-carton-reach/README.md)
 - [Double descent for the egg carton](../connection-to-egg-cartons/double-descent-egg-carton/README.md)
 

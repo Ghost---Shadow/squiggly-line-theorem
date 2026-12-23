@@ -4,6 +4,12 @@
 **Experiments:** [`code_length.ipynb`](code_length.ipynb), with the [predictions](PREDICTIONS-code-length.md) written before the run, and [a second file](PREDICTIONS-code-length-proved-theorems.md) for Theorems 7 and 10.
 **In the repository:** the chapter [Capacity and compression](../capacity-and-compression/README.md) is the shorter account of the same counting.
 
+> **Why it matters.** A model that has found a pattern lets the labels be written in fewer bits, and the
+> loss counts those bits.
+>
+> **Where it fits.** The last of the counting pages, linking folds, travel and compression. [The
+> landscape: connected fits and collapsed classes](../the-landscape/README.md) follows.
+
 > A model that has found a pattern lets you write the training labels down in
 > fewer bits than the labels take as they are. The log-loss counts those bits,
 > but only if the model pays for what it learned: a network can drive its
@@ -107,8 +113,8 @@ eats almost all of the saving the share seemed to give.*
 
 ## 4. Theorem 1: each fold throws away at most one bit
 
-*In plain words:* after `fold_count` folds, at most `2 ^ fold_count` inputs can end on the same
-output. To know which input you started from, `fold_count` bits are enough.
+*In plain words:* after `fold_count` folds, at most `2 ^ fold_count` inputs between 0
+and 1 can end on the same output. To know which input you started from, `fold_count` bits are enough.
 
 **Rests on 4 theorems of the repository:** `fold_merges_nothing_else`, `tent_keeps_the_unit_interval`, `tent_rises_left_of_the_fold`, `tent_falls_right_of_the_fold`.
 
@@ -178,6 +184,8 @@ theorem exactly_half_as_many_plus_one_inputs_fold_to_zero
 *Why it is true.* The two sources of `y` are one only when `y = 1`. A level between 0 and 1 never
 meets 1 on the way back; the level 0 meets it at every step after the first. The figure above
 shows both counts.
+
+> **Key takeaway.** The one-bit limit is met exactly.
 
 ## 5. Describing a trained model: distance as bits
 
@@ -275,8 +283,8 @@ theorem bigger_model_fit_is_cheaper_to_describe
 *Read aloud:* travel squared over twice the precision squared equals error squared over twice
 the precision squared times the strength.
 
-*Why it is true.* With orthogonal features, `predict(adjoint(v)) = strength × v`, so every unit
-of weight change moves the outputs by `√strength`. The travel is the residual over `√strength`.
+*Why it is true.* With orthogonal features, `predict(adjoint(v)) = strength × v`, so a unit of weight change moves the outputs by
+at most `√strength`, and by exactly that along the features. The travel is the residual over `√strength`.
 
 The theorem's Lean name speaks of a bigger model, but its statement has only the strength. That
 strength grows with the number of features when each has a fixed size is an extra step
@@ -293,7 +301,7 @@ near it by chance.
 Crosses: the control, each drawn at the line times its own ratio of cost to formula, so its
 height shows the miss and not its own length in nats.*
 
-> **Key takeaway.** For a linear model the nearest fit is cheaper to describe when its features are stronger.
+> **Key takeaway.** For a linear model the nearest fit is cheaper to describe when its features are orthogonal, equally strong, and stronger.
 
 This is the squiggly line theorem's "distance to move", counted in bits. In the description
 length view it is why a bigger model can generalise better: it needs less weight change, so it
@@ -496,7 +504,7 @@ probabilities that add to 1.5, went below the entropy in 15,979 (**measured**).
 
 *Left of the dashed line only the control appears.*
 
-> **Key takeaway.** A log-loss below the entropy means something is wrong: probabilities that do not add to one, or labels that leaked.
+> **Key takeaway.** An expected log-loss below the entropy means something is wrong: probabilities that do not add to one, or labels that leaked.
 
 The leak is Section 9's subject. The entropy here is that of the true label given what the model
 is told. The training set's own share of labels is not it.
@@ -539,8 +547,8 @@ not evidence. What can fail is the idea that "one weight" means "few bits". The 
 
 > **Key takeaway.** Parameters are not bits; only weights of fixed precision can be counted.
 
-The same counting says a network of `bit_count` bits can memorise every labelling of at most
-`bit_count` inputs (**proved**, `memorising_needs_one_bit_per_stored_bit`, in the chapter
+The same counting says a network of `bit_count` bits cannot memorise every labelling
+of more than `bit_count` inputs (**proved**, `memorising_needs_one_bit_per_stored_bit`, in the chapter
 [Capacity and compression](../capacity-and-compression/README.md)). Networks with room do memorise random
 labels (**recollected**: Zhang et al. 2017 [@zhang2017rethinking]).
 
@@ -622,6 +630,9 @@ theorem chances_of_a_next_label_predictor_add_to_one_over_all_strings
 *Read aloud:* if each next-label chance adds to one over the labels, the products add to one over all
 strings of any length.
 
+*Why it is true.* Sum over the last label first: its chances add to one, which leaves the same sum
+for strings one label shorter.
+
 ```lean
 theorem code_length_of_laplaces_rule
     (string : List Bool) :
@@ -636,6 +647,8 @@ theorem code_length_of_laplaces_rule
 
 *Why it is true.* The product of the one-step chances is `ones! × zeros! / (n + 1)!`
 (`laplaces_rule_gives_a_string_one_over_length_plus_one_times_choose`).
+
+> **Key takeaway.** Predicting in turn gives an honest code: no model has to be sent.
 
 ### Training loss against code length
 
@@ -683,8 +696,8 @@ training loss had 0.60, not below 0.3, because the largest decay is bad on both.
 ### A short description bounds the test error
 
 Suppose each rule of a finite family, fixed before seeing the data, has a yes-or-no description, and
-no description starts another. Then with probability at least `1 - failure_chance` over the
-`example_count` examples, every rule has, with `description_bits` the length of its own description
+no description starts another. Then with probability at least `1 - failure_chance` over `example_count` examples drawn independently from
+the distribution that defines the true error, every rule has, with `description_bits` the length of its own description
 (**proved** below; the Occam bound of Blumer and others, 1987 [@blumer1987occam])
 
 ```
@@ -744,6 +757,8 @@ without the count, fell below 0.5 in 99.75%, and already in 8.8% for 16 rules.
 
 *The training error falls only because more rules were tried. The paid-for bound is not fooled.*
 
+> **Key takeaway.** Pay for the name of the rule you pick.
+
 ## 10. What to do with it
 
 - **Read your loss in bits, against a baseline.** Sum the log-loss over the items and divide by
@@ -778,7 +793,7 @@ bits_per_label = bits / ends[-1]
   see the labels you score (**argued**).
 - **Pay for every choice made on the same data.** If you pick the best of 1,000 settings on a
   validation set of 10,000 items, the optimism can reach about
-  `sqrt((ln 1000 + ln 20) / 20000) = 0.022` in error (**recollected** bound; the effect
+  `sqrt((ln 1000 + ln 20) / 20000) = 0.022` in error (**proved**, Section 9, with 10-bit names; the effect
   **measured** on random rules).
 - **Count the model too.** A two-part code that leaves out the model is not a saving (Section 3:
   6.49 bits looked like a gain, 9.66 was the true cost).
@@ -847,14 +862,14 @@ jupyter nbconvert --to notebook --execute --inplace book/connection-to-the-shape
 **Answers.** (1) No. At most `2^5 = 32`, by `folds_throw_away_at_most_one_bit_each`. (2) Not shown.
 Three nats is `3 / ln 2 = 4.3` bits for the labels given the model, but the model has to be sent or
 built as you go. The prequential length is the number to report. (3) About
-`sqrt((ln 64 + ln 20) / 1000) = sqrt(7.15 / 1000) = 0.085`, by the recollected bound of Section 9.
+`sqrt((ln 64 + ln 20) / 1000) = sqrt(7.15 / 1000) = 0.085`, by the proved bound of Section 9.
 (4) At most `2^-10`, under one in a thousand, by `a_code_shortens_only_a_small_share_of_the_strings`.
 (5) `log2(10 / 0.01) = 9.97` bits, by `mixing_in_a_uniform_guess_caps_the_cost_of_a_label`.
 
 ## Key takeaways
 
 - **Theorem 1.** A fold layer forgets at most one bit.
-- **Theorem 2.** Plain gradient descent reaches the fit that is cheapest to describe.
+- **Theorem 2.** If plain gradient descent reaches an exact fit, that fit is the cheapest to describe.
 - **Theorem 3.** Stronger orthogonal features make that description shorter.
 - **Theorems 4 and 5.** A fold forgets the mirror and nothing else.
 - **Theorem 6.** No decodable code beats the entropy.
@@ -879,8 +894,8 @@ are known.
   **failed**.
 - **New measurement.** On random labels the training loss was 0.0003 bits a label and the
   prequential code length 6.17 bits a label (one seed). **measured**.
-- **New proof in Lean.** Gradient descent on a model linear in its weights reaches the exact
-  fit with the shortest description under a squared-distance cost, and no code beats the
+- **New proof in Lean.** Gradient descent on a model linear in its weights gives, when it fits exactly,
+the fit with the shortest description under a squared-distance cost, and no code beats the
   entropy; the proofs checked by Lean (`gradient_descent_finds_the_cheapest_fit_to_describe`,
   `no_code_beats_the_entropy`) were written for this book. **proved**.
 - **New proof in Lean.** The Occam bound for prefix-free descriptions, the length of Laplace's rule,

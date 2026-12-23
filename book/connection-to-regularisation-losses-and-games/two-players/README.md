@@ -5,6 +5,12 @@
 note [`gan-game.md`](../gan-game/README.md).
 **You need:** the chapters [Slope](../../the-squiggly-line-theorem/slope/README.md), [Nearness](../../the-squiggly-line-theorem/nearness/README.md) and [One factor, again and again](../../a-map/one-factor/README.md).
 
+> **Why it matters.** Everything so far was one model going downhill. A GAN has two players, and their
+> game behaves differently.
+>
+> **Where it fits.** The Learning side with two players. [The GAN game: the best critic, and why the
+> players spiral](../gan-game/README.md) has the statements in full.
+
 ## The idea
 
 A **generative adversarial network** is two players (**recollected**:
@@ -12,7 +18,7 @@ Goodfellow et al. 2014 [@goodfellow2014generative]). The **maker** turns noise i
 **critic** scores each sample: high for real, low for made. The critic is
 trained to tell them apart. The maker is trained to fool it.
 
-Everything so far in Part IV was one player going downhill. Here there
+Everything so far about training was one player going downhill. Here there
 are two, and each one's gain is the other's loss. Two facts about this
 game are classical, and both come out of things already in this book.
 
@@ -46,7 +52,7 @@ The squared distance from rest, `x² + y²`, goes `1`, then `1.01`, then
 every step, though both players are walking downhill by their own
 measure.
 
-![Diagram of the example, a schematic drawn by a script from the chapter's numbers: the loop of maker, made sample, real sample, critic and score; the critic's best prediction at one input (3 real and 1 made gives 0.75, 2 and 2 give 0.5, no made data gives 1 that no score reaches); and the two steps of the spiral from (1, 0) to (1, 0.1) to (0.99, 0.2) with squared distance 1, 1.01 and 1.0201.](../../fundamentals-the-perceptron-xor-and-no-free-lunch/the-perceptron/diagram-two-player-loop.png)
+![Diagram of the example, a schematic drawn by a script from the chapter's numbers: the loop of maker, made sample, real sample, critic and score; the critic's best prediction at one input (3 real and 1 made gives 0.75, 2 and 2 give 0.5, no made data gives 1 that no score reaches); and the two steps of the spiral from (1, 0) to (1, 0.1) to (0.99, 0.2) with squared distance 1, 1.01 and 1.0201.](diagram-two-player-loop.png)
 
 *Diagram of the example above, drawn from its numbers by
 `book/fundamentals-the-perceptron-xor-and-no-free-lunch/the-perceptron/diagrams.ipynb`; it is a schematic, not a measurement. Look at the right panel: both players walk downhill by their own measure, yet the squared distance from rest goes 1, 1.01, 1.0201, a factor of 1.01 each step.*
@@ -156,7 +162,7 @@ separate, has a loss that never stops asking for slope, because there is
 no finite best score. The Wasserstein critic is the same critic with its
 slope capped at one.
 
-In every other chapter of Part IV, training travels to a fit and the
+In every other chapter about training, training travels to a fit and the
 travel is finite (the chapter [Travel](../../why-networks-obey-it/travel/README.md)). Here the steps carry the players away from
 the resting point, by the factor in the last row of the second table of
 the chapter [One factor, again and again](../../a-map/one-factor/README.md). A game is not a descent.

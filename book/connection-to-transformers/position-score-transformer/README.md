@@ -3,6 +3,13 @@
 **Proofs:** [`EggCartonTransformer.lean`](../../connection-to-egg-cartons/the-egg-carton/EggCartonTransformer.lean) (the position part of its score).
 **Experiments:** [`egg_carton_vs_regular.ipynb`](egg_carton_vs_regular.ipynb), predictions in [`PREDICTIONS-egg-carton-vs-regular.md`](PREDICTIONS-egg-carton-vs-regular.md).
 
+> **Why it matters.** A small change to where positions enter a transformer can be compared with the
+> usual design on equal terms.
+>
+> **Where it fits.** A model page, next to [The egg carton
+> transformer](../../connection-to-egg-cartons/the-egg-carton-transformer/README.md). [A continuous Q, K
+> and V: thinning the keys](../thinned-keys/README.md) asks what waves in the positions allow.
+
 > A normal transformer with one change: nothing is added to the token embedding, and every
 > head's score is the usual content score plus an egg carton over the two positions. It
 > keeps the tables and the `n × n` scores of a normal transformer. It is not the egg
@@ -11,7 +18,7 @@
 
 **How to read this page.** Section 1 says what the model is and why it has its own name.
 Section 2 sets it beside the three usual ways of handling position, in a table, a diagram
-and code. Section 3 is where the measurements will go.
+and code. Section 3 has the measurements.
 
 **Prerequisites.** The chapter [The egg carton transformer](../../connection-to-egg-cartons/the-egg-carton-transformer/README.md), Sections 1 to 5.
 
@@ -122,7 +129,7 @@ class PositionScoreHead(nn.Module):
     def position_score(self, i, j):                   # i, j: any real numbers
         Q_waves = self.size_Q * torch.sin(i[:, None] * self.frequency_Q + self.angle_Q)
         K_waves = self.size_K * torch.sin(j[:, None] * self.frequency_K + self.angle_K)
-        return Q_waves @ K_waves.T                    # the egg carton of chapter 61, Theorem 2
+        return Q_waves @ K_waves.T                    # the egg carton transformer, Theorem 2
 
     def forward(self, tokens, positions=None):
         if positions is None:

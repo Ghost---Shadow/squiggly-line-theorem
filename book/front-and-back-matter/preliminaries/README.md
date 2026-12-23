@@ -476,7 +476,7 @@ Two pairs mirror each other:
   price asked in the other space. The step direction is the slope (the
   gradient in the input), and the reach is how far the input may have to walk.
   A small reach is why an adversarial example can be close to the original:
-  see [the chapter “The slope of a network”, the slope of a network](../../connection-to-the-shape-of-a-network/the-slope-of-a-network/README.md). The
+  see the chapter [The slope of a network](../../connection-to-the-shape-of-a-network/the-slope-of-a-network/README.md). The
   **sway** says how much such a found input has to move when the model is
   retrained.
 
@@ -515,8 +515,8 @@ against the sources.
 
 ## Where to go next
 
-- [the chapter “Nearness”, nearness](../../the-squiggly-line-theorem/nearness/README.md): nearest distance and reach, with the proofs.
-- The chapter [Travel](../../why-networks-obey-it/travel/README.md) and [the chapter “The kernel”, the kernel](../../why-networks-obey-it/the-kernel/README.md): travel and the kernel.
+- The chapter [Nearness](../../the-squiggly-line-theorem/nearness/README.md): nearest distance and reach, with the proofs.
+- The chapters [Travel](../../why-networks-obey-it/travel/README.md) and [The kernel](../../why-networks-obey-it/the-kernel/README.md): travel and the kernel.
 - [Double descent](../../connection-to-double-descent/double-descent-as-the-travel-peak/README.md): all of the second half at work.
 - The [glossary](../glossary/README.md): every Lean name of the book, with the file it is defined in.
 

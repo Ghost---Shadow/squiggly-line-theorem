@@ -2,6 +2,13 @@
 
 **Proofs:** [`DoubleDescent.lean`](../../connection-to-double-descent/double-descent/DoubleDescent.lean), [`LeastAction.lean`](../the-shortest-trip/LeastAction.lean).
 
+> **Why it matters.** The old principle of least action has an exact counterpart in training, for a
+> model that is linear in its weights.
+>
+> **Where it fits.** The full page behind [The shortest trip](../the-shortest-trip/README.md). [Strong
+> directions first](../../fundamentals-strong-directions-first/strong-directions-first/README.md) asks
+> which part of the fit is learned first.
+
 Notes from 12 Nov 2026. Written before the proofs, then updated once they were
 done. Each statement is marked **proved** (in
 [`book/fundamentals-the-shortest-trip/the-shortest-trip/LeastAction.lean`](../the-shortest-trip/LeastAction.lean)), **recollected**, or **open**.

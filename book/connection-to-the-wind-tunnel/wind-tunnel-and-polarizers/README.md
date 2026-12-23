@@ -2,6 +2,13 @@
 
 **Proofs:** [`Marginal.lean`](../../the-squiggly-line-theorem/the-blind-loss/Marginal.lean), [`Verdict.lean`](../../the-squiggly-line-theorem/the-sine/Verdict.lean), [`Depth.lean`](../folds/Depth.lean), [`ExchangeRate.lean`](ExchangeRate.lean), [`LinearModel.lean`](LinearModel.lean), [`NarrowChain.lean`](../folds/NarrowChain.lean), [`Polarizer.lean`](Polarizer.lean).
 
+> **Why it matters.** Proofs are easier to follow with a picture to hold on to. This page gives the wind
+> tunnel picture that the ReLU results were later built around.
+>
+> **Where it fits.** A tool of the map, written before the proofs. It follows
+> [Folds](../folds/README.md), and [The bridge between the Fourier model and the ReLU wind
+> tunnel](../fourier-and-relu-bridge/README.md) connects it to the wave models.
+
 Notes from 11 Nov 2026. This is the picture behind the ReLU part of the
 conjecture, written down before any of it was proved.
 

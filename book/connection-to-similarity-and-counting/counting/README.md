@@ -5,6 +5,12 @@
 note [`README.md`](../counting-six-fingers/README.md).
 **You need:** the chapters [Slope](../../the-squiggly-line-theorem/slope/README.md), [Averages](../../a-map/averages/README.md), [Attention](../../fundamentals-attention/attention/README.md) and [Ensembles and the ideal denoiser](../../connection-to-ensembles-and-diffusion/ensembles-and-the-denoiser/README.md).
 
+> **Why it matters.** Six fingers and five legs are mistakes of number. This page asks why counting is
+> hard for models built from averages.
+>
+> **Where it fits.** An application of averages and slope limits. [Counting: why a model can draw six
+> fingers](../counting-six-fingers/README.md) has it in full.
+
 ## The idea
 
 Image models make a recognisable kind of mistake. A hand has six

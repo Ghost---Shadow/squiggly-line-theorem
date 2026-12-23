@@ -1,9 +1,15 @@
 # Benign overfitting: fitting the noise without paying for it
 
-**Proofs:** [`JunkFeatures.lean`](JunkFeatures.lean), [`BenignOverfitting.lean`](../../fundamentals-bias-and-variance/bias-variance/BenignOverfitting.lean), [`Pruning.lean`](Pruning.lean).
+**Proofs:** [`JunkFeatures.lean`](JunkFeatures.lean), [`GaussianJunk.lean`](GaussianJunk.lean), [`BenignOverfitting.lean`](../../fundamentals-bias-and-variance/bias-variance/BenignOverfitting.lean), [`Pruning.lean`](Pruning.lean).
 **Experiments:** [`junk_features.ipynb`](junk_features.ipynb), with the predictions written before the run in [`PREDICTIONS-junk-features.md`](PREDICTIONS-junk-features.md) and, for a second run,
-[`PREDICTIONS-fitting-the-noise-followup.md`](PREDICTIONS-fitting-the-noise-followup.md).
+[`PREDICTIONS-fitting-the-noise-followup.md`](PREDICTIONS-fitting-the-noise-followup.md); [`related_junk.ipynb`](related_junk.ipynb) ([predictions](PREDICTIONS-fitting-the-noise-shared.md)) and [`moving_features.ipynb`](moving_features.ipynb) ([predictions](PREDICTIONS-fitting-the-noise-network.md)).
 **In the repository:** the chapter [Benign overfitting](../benign-overfitting/README.md) is the short version of Theorem 1.
+
+> **Why it matters.** Noise that goes into many weak directions does little harm at new inputs. That
+> changes what exact fitting means.
+>
+> **Where it fits.** The full page behind [Benign overfitting](../benign-overfitting/README.md).
+> [Pruning and forgetting](../pruning-and-forgetting/README.md) is next.
 
 > A model can fit every training label exactly, wrong labels included, and still answer
 > well at new inputs. The fit at a new input is a sum over directions, and in each
@@ -121,7 +127,7 @@ Fifty training points, three strong directions, and noise of variance 1 in the l
   is itself small: its mean square over the squared junk strength is `1 / 800`
   (Theorem 3). Summed over the 50 training points the damage is about `50 / 800 = 0.06`
   (**argued** from Theorem 3; the textbook value for Gaussian junk is
-  `n / (D − n − 1) = 50 / 749 = 0.067`, [@belkin2020twomodels], **recollected**).
+  `n / (D − n − 1) = 50 / 749 = 0.067`, [@belkin2020twomodels], **proved** in Section 6).
 - **The signal.** A direction of strength 100 becomes 101. The signal term changes by 1%.
 
 ## 4. Theorem 1: overfitting is harmless when the junk strength sits between the two strengths
@@ -369,6 +375,41 @@ average over draws is near it is **measured**.
 > **Key takeaway.** Junk that is unrelated between inputs overlaps less the more of it
 > there is; junk that is related does not.
 
+### The exact damage for Gaussian features
+
+Theorem 3 gives the rate for one overlap. When every entry of the features is an
+independent standard Gaussian, the whole damage has a closed form: with `n` training
+inputs, `D ≥ n + 2` features and pure noise labels of size `noise_size`, the mean over
+training inputs, noise and a new input of the squared output of the nearest fit is
+`noise_size² × n / (D − n − 1)` (**proved**; the formula is in
+[@belkin2020twomodels]). Scaling all features by one number does not change it.
+
+```lean
+theorem the_damage_of_fitting_noise_with_gaussian_features_is_n_over_d_minus_n_minus_one
+    (n : ℕ)
+    (two_spare_features : n + 2 ≤ Module.finrank ℝ E)
+    (noise_size : ℝ) :
+    let random_inputs := Measure.pi fun _ : Fin n => stdGaussian E
+    let random_noise := stdGaussian (EuclideanSpace ℝ (Fin n))
+    let new_input := stdGaussian E
+    let damage :=
+      ∫⁻ x, ∫⁻ noise, ∫⁻ z, ENNReal.ofReal
+          (⟪GET_NEAREST_FIT_WEIGHTS x (noise_size • noise), z⟫ ^ 2)
+          ∂new_input ∂random_noise ∂random_inputs
+    let feature_count := (Module.finrank ℝ E : ℝ)
+    damage = ENNReal.ofReal (noise_size ^ 2 * (n / (feature_count - n - 1))) := by
+```
+
+*Read aloud:* draw the training inputs, the noise and a new input; the mean squared output
+of the nearest fit of the noise at the new input is the noise size squared times `n` over
+`D − n − 1`.
+
+**Why it is true.** A new Gaussian input turns the output into the squared length of the
+fitted weights, and the noise turns that into the sum of the diagonal of the inverse Gram
+matrix. One diagonal entry is one over the squared distance of one training input from the
+span of the others. That distance is the length of a Gaussian vector with `D − n + 1`
+coordinates, and the mean of one over its square is `1 / (D − n − 1)`.
+
 ## 7. Theorem 4: evenly spread noise puts the share k / n in k directions
 
 **In plain words.** The note assumed that the noise lies in weak directions. Noise does
@@ -443,7 +484,7 @@ seed).
 
 ![The damage at new inputs against the number of junk features on log axes. It rises from 0.26 at 10 features to about 13 on both sides of 50, the number of training points, and then falls along the formula curve to 0.016 at 3 200.](damage-against-junk-count.png)
 
-***Measured** by the sections P1 and P2 of [`junk_features.ipynb`](junk_features.ipynb). Blue: the damage of fitted noise, the mean of 200 draws. Green: the textbook value `n / (D − n − 1)` for Gaussian features ([@belkin2020twomodels], **recollected**). Dotted: `D = n = 50`. `D = 50` itself is not run.*
+***Measured** by the sections P1 and P2 of [`junk_features.ipynb`](junk_features.ipynb). Blue: the damage of fitted noise, the mean of 200 draws. Green: the textbook value `n / (D − n − 1)` for Gaussian features ([@belkin2020twomodels], **proved** in Section 6). Dotted: `D = n = 50`. `D = 50` itself is not run.*
 
 **The signal is kept when it is strong.** Add one signal feature of squared length 100
 over the training set, make the labels that feature plus noise, and give the junk a total
@@ -472,8 +513,39 @@ to 3 200 features.
 For inputs in 20 dimensions the same ReLU features sit in between: the damage is 2.07 at
 100 features and levels off near 0.71 at 3 200. It does not explode and it does not go to
 zero. So "many spare features" is not enough by itself. They have to be unrelated between
-inputs, and that is easier in many dimensions than in one (**measured**; the literature
-calls the middle case tempered overfitting, **recollected**).
+inputs, and that is easier in many dimensions than in one (**measured**).
+
+### When related junk is harmless
+
+**What is proved already.** Theorem 2 never asks the junk to be unrelated between inputs. It
+asks the whole kernel to keep a floor, a least strength in every direction. Related junk is
+harmless when the floor stays large against the overlap of a new input times the noise, and
+the question is what the relation does to the floor (**proved**, as a cap).
+
+**A shared part is harmless.** Let every input, new ones included, share a part of its junk:
+each feature is `√(1 − ρ) × own + √ρ × shared`. Two inputs are then related with correlation
+`ρ`. The relation lies along one direction, the constant one: with exactly even parts the
+junk kernel is `c (1 − ρ)` in every direction plus `c ρ n` in that one, so the floor is
+`c (1 − ρ)`, and what the new input takes along the constant direction is close to the mean of
+the noise, whose mean square is `1 / n` (**argued**). So the damage should be near
+`1 / n + n / (D − n − 1)`. **Measured**, 200 draws, one seed, `n = 50`, predicted first and
+held: at 3 200 junk features the damage was 0.0358 for `ρ = 0.5` and 0.0364 for `ρ = 0.9`
+against 0.0359 from the formula, and 0.0163 without a shared part.
+
+![The damage of fitted noise against the number of junk features on log axes for shared parts 0, 0.5 and 0.9. Without a shared part it falls to 0.016; with one it follows the dashed line 1/n plus n over (D minus n minus 1) to 0.036.](shared-junk-damage.png)
+
+***Measured** by [`related_junk.ipynb`](related_junk.ipynb).*
+
+**Junk related by nearness is another matter.** When nearby inputs have nearly the same junk,
+the relation lies along very many directions, and the floor falls towards zero as training
+points crowd. The literature sorts this by how fast the kernel's eigenvalues fall, for ridgeless
+kernel regression with many training points: a fall like a power of the index leaves a
+damage that stays a fixed multiple of the noise (**tempered**: the Laplace kernel, the ReLU
+tangent kernel on a sphere), a much faster fall lets it grow without limit (catastrophic: the
+Gaussian kernel), and a fall only just fast enough to be summable is benign
+([@mallinar2022tempered], read on 23 Dec 2026). That result rests on an approximation that its
+authors say is not rigorous, so it is **argued** there and not proved here. The one-dimensional
+ReLU features above have a damage far above the noise and are not a test of it.
 
 **There, do not fit exactly.** Take the same 3 200 ReLU features of a one-dimensional
 input, labels `sin(πx)` plus noise of variance 0.25, and measure the squared vertical error
@@ -486,11 +558,39 @@ P10; all predicted: **held**). One penalty and one step count were tried.
 
 ***Measured** by the section P10 of [`junk_features.ipynb`](junk_features.ipynb), 200 draws, one seed, 3 200 features.*
 
+### A network whose features move
+
+Every theorem above is for a fixed kernel. Frei, Chatterji and Bartlett prove that a two-layer
+network with a smooth leaky activation, trained by gradient descent, fits noisy labels and still
+classifies new points near the noise level, when the dimension is far above the squared number
+of training points and the other conditions of their theorem hold ([@frei2022benign], read on
+23 Dec 2026). No theorem of this repository covers a network.
+
+**Measured**, five seeds, predictions written first: 50 points in `d` dimensions, two Gaussian
+clusters, a tenth of the training labels flipped, 512 leaky ReLU units with the output weights
+fixed, gradient descent from a tiny start.
+
+| | all noisy labels fitted | error against the clean labels | first layer moved, times its start |
+|---|---|---|---|
+| `d = 2000` | 5 of 5 seeds | 0.000 | 7.8 to 9.3 |
+| `d = 2` | 0 of 5 seeds | 0.003 to 0.010 | 570 to 1 100 |
+
+The first prediction, that the high-dimensional runs fit every noisy label and err at most 2% on
+clean ones, **held**. The second, that the first layer moves at least ten times its start,
+**failed**: it moved 7.8 to 9.3 times. The control **failed** as written: in two dimensions the
+network never fitted the flipped labels within 20 000 steps, so it could not show harmful
+overfitting. It did not overfit at all.
+
+![The error against clean labels against the dimension of the input on a log axis, five seeds each. Crosses, where not every label was fitted, at dimensions 2, 10 and 50, with errors up to 0.08; circles at 200, 1 000 and 2 000 near zero. The dashed line at 0.1 is the share of flipped labels.](moving-features-benign.png)
+
+***Measured** by [`moving_features.ipynb`](moving_features.ipynb). The sweep over dimensions 10
+to 1 000 had no prediction. Crosses: not every noisy label was fitted.*
+
 ## 9. What to do with it
 
 - **If you fit noisy labels exactly, be far past the threshold.** For unrelated spare
-  features the damage is about the number of training points over their number (**argued**, and
-  **recollected** for Gaussian features). With 50 noisy labels the damage was 1.0 times the noise variance at 100 spare features, 0.33 at 200, and 0.016 at 3 200 (**measured**).
+  features the damage is about the number of training points over their number (**argued**; for
+  Gaussian features it is `n / (D − n − 1)` exactly, **proved**). With 50 noisy labels the damage was 1.0 times the noise variance at 100 spare features, 0.33 at 200, and 0.016 at 3 200 (**measured**).
 - **Stay away from "as many parameters as training points".** At 55 features for 50 labels the damage was 12.75 times the noise variance, 39 times the value at 200 features (**measured**).
 - **Look at the weakest direction, not the average one.** The cap is the noise over the
   smallest eigenvalue of the kernel (**proved**). Spare features with unequal variances and the same total did 2.07 times the damage of equal ones (**measured**).
@@ -504,6 +604,51 @@ P10; all predicted: **held**). One penalty and one step count were tried.
   barely touches it (**proved**); junk strong enough to remove it would take the signal too
   (**argued**). Cleaner labels help.
 
+## Also proved: repeated features, and the share a projection keeps
+
+In [`Shares.lean`](Shares.lean) (**proved**).
+
+**Repeated features give the same shortest fit.** Copy every feature `copies` times. The shortest fit spreads each weight evenly over its copies, and it answers every input as before. This is why many copies of one junk feature are one feature.
+
+```lean
+theorem repeated_features_give_the_same_shortest_fit
+    (features : Data → Feature → ℝ) (labels : Data → ℝ)
+    (copies : ℕ) (at_least_one_copy : 0 < copies)
+    (weights : Feature → ℝ)
+    (weights_are_shortest : IS_A_SHORTEST_FIT features labels weights) :
+    let repeated := fun (x : Data) (p : Feature × Fin copies) => features x p.1
+    let spread := fun p : Feature × Fin copies => weights p.1 / copies
+    IS_A_SHORTEST_FIT repeated labels spread
+      ∧ ∀ other, IS_A_SHORTEST_FIT repeated labels other →
+          ∀ new_input : Feature → ℝ,
+            ∑ p : Feature × Fin copies, new_input p.1 * other p
+              = ∑ i, new_input i * weights i := by
+```
+
+It is true because adding the copies of a weight turns a fit of the big model into a fit of the small one that is not too long, and the shortest fit is the only one of its length.
+
+**A projection of rank `D` keeps the share `D / n` of even noise.** Theorem 4 counts directions of one basis; this takes any subspace.
+
+```lean
+theorem an_orthogonal_projection_of_rank_D_keeps_the_share_D_over_n_of_even_noise
+    {Draws : Type*} [MeasurableSpace Draws] {law : Measure Draws}
+    {n : ℕ} (basis : OrthonormalBasis (Fin n) ℝ Noise) (noise : Draws → Noise)
+    (variance : ℝ) (variance_is_positive : 0 < variance)
+    (noise_is_even : HAS_UNCORRELATED_WEIGHTS law
+      (fun i draw => inner ℝ (basis i) (noise draw)) variance)
+    (space : Submodule ℝ Noise) :
+    let D := Module.finrank ℝ space
+    let kept := ∫ draw, ‖space.orthogonalProjectionOnto (noise draw)‖ ^ 2 ∂law
+    let whole := ∫ draw, ‖noise draw‖ ^ 2 ∂law
+    kept = D * variance ∧ whole = n * variance ∧ kept / whole = D / n := by
+```
+
+It is true because even noise has mean square `variance` along every unit direction, and the projection is made of `D` of them.
+
+![Share of the noise kept against the rank of the projection from 1 to 50. Even noise lies on the line D over n. Noise with one loud coordinate starts near two thirds.](projection-share.png)
+
+**Measured** ([`projection_share.ipynb`](projection_share.ipynb), 20 000 draws, one seed, [prediction](PREDICTIONS-projection-share.md) held): the largest miss from `D / n` was 0.0008.
+
 ## How this meets the squiggly line
 
 More parameters put a fit nearer: that was the result of the chapter
@@ -516,10 +661,12 @@ away and the trip gets longer.
 
 ## What is not shown
 
-- **Deep networks.** The kernel is fixed here. In a network the features move in
-  training. **Open.**
+- **Deep networks.** The kernel is fixed in every theorem here. A network with moving
+  features is **measured** in one setting, two layers, five seeds, and proved in the
+  literature for high dimensions (Section 8). A theorem for it here would need the dynamics of
+  the activation pattern under gradient descent, which Mathlib and this repository lack.
 - **The exact damage for junk that is not Gaussian.** The value `n / (D − n − 1)` is
-  **recollected** for Gaussian features and **measured** here. Theorem 3 gives the rate
+  **proved** for Gaussian features (Section 6). For other junk Theorem 3 gives the rate
   `1 / D` for one overlap, not the constant, and no theorem here bounds the damage summed
   over the training points.
 - **That independent draws have the assumed second moments.** Theorem 3 takes the table of
@@ -527,9 +674,9 @@ away and the trip gets longer.
 - **That the pattern lies along strong directions.** This is the one assumption left of
   "the signal is simple and the noise is not". It is a statement about the data and the
   features together. **Open** in general.
-- **Junk that is related between inputs.** Measured in Section 8 for one kind of feature.
-  When such junk is harmless and when it is not is **recollected** from the literature on
-  tempered overfitting and not proved here.
+- **Junk that is related between inputs.** A shared part is **argued** and **measured** to
+  cost `1 / n`. For junk related by nearness the sorting into benign, tempered and catastrophic
+  is from the literature and rests on an approximation; no theorem here gives the damage.
 
 ## Run it yourself
 
@@ -546,6 +693,9 @@ hypotheses P1 to P5) and in
 (checks C5 and C6, hypotheses P6 to P10). All checks of formulas passed and all ten
 hypotheses held. One threshold failed: a control of C5 broke the cap for 32.8% of new
 inputs, not more than 80% as predicted.
+
+The two newer notebooks run on a processor: `related_junk.ipynb` (S1 and S2 held) and
+`moving_features.ipynb`, about twelve minutes (B1 held, B2 and B3 failed).
 
 ## Check yourself
 
@@ -588,6 +738,22 @@ The results are known; the page adds proofs in Lean, its own measurements and on
 - **New measurement.** Spare features that move together do not protect: with 3 200 random ReLU
   features of a one-dimensional input the median damage of fitted noise was 36.9 times the noise
   variance, against 0.016 for independent Gaussian junk (200 draws, one seed). **measured**.
+- **New measurement.** A part of the junk that every input shares raised the damage of fitted
+  noise from 0.016 to 0.036 at 3 200 features, near `1 / n + n / (D − n − 1)` (200 draws, one
+  seed). **measured**.
+- **New measurement.** A two-layer network fitted 4 to 10 flipped labels of 50 in 2 000
+  dimensions and made no error on 10 000 clean test points (five seeds). **measured**.
+- **Negative result.** Its first layer was predicted to move at least ten times its start and
+  moved 7.8 to 9.3 times; in two dimensions the control could not fit the flipped labels.
+  **failed**.
+- **New proof in Lean.** The exact damage of fitted noise with Gaussian features,
+  `noise_size² × n / (D − n − 1)`, a textbook value
+  (`the_damage_of_fitting_noise_with_gaussian_features_is_n_over_d_minus_n_minus_one`). **proved**.
+- **New proof in Lean.** Repeated features give the same shortest fit, and an orthogonal
+  projection of rank `D` keeps the share `D / n` of even noise. Both are textbook facts. **proved**.
+- **Known.** The sorting of overfitting into benign, tempered and catastrophic (Mallinar and
+  others [@mallinar2022tempered]) and benign overfitting of two-layer networks in high dimensions
+  (Frei and others [@frei2022benign]).
 - **New proof in Lean.** Benign overfitting and the bound on the variance of the fit by the smallest
   eigenvalue of the kernel; the proofs checked by Lean (`benign_overfitting`,
   `the_damage_of_fitted_noise_is_at_most_overlap_times_noise_over_the_floor`) were written for
@@ -603,3 +769,5 @@ The results are known; the page adds proofs in Lean, its own measurements and on
 - [@bartlett2020benign]
 - [@belkin2019reconciling]
 - [@belkin2020twomodels]
+- [@mallinar2022tempered]
+- [@frei2022benign]

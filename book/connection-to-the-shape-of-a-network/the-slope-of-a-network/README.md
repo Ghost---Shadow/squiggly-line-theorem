@@ -5,6 +5,12 @@
 note [`network-slope.md`](../network-slope/README.md).
 **You need:** the chapters [Slope](../../the-squiggly-line-theorem/slope/README.md) and [Three ways to combine slope](../../a-map/combining-slope/README.md).
 
+> **Why it matters.** Nearness is bought with slope, so the first thing to ask of a network is how steep
+> it can be.
+>
+> **Where it fits.** The Parameters claim for whole networks. [How steep a network can be, and what that
+> slope costs](../network-slope/README.md) adds what the slope costs.
+
 ## The idea
 
 The chapter [Slope](../../the-squiggly-line-theorem/slope/README.md) said a curve is near its data only by being steep. So the
@@ -103,7 +109,7 @@ Dividing both sides by `slope_limit` gives the move of at least
 The rest of the file is named here. `relu_slope_is_at_most_one` says a ReLU has
 slope at most one. `layer_slope_is_at_most_weight_size` says a layer made of
 weights followed by such an activation is no steeper than the size of its
-weights. `vertical_error_of_network_is_at_most_stretch_times_nearest_distance` is the the chapter [Slope](../../the-squiggly-line-theorem/slope/README.md) sandwich with the
+weights. `vertical_error_of_network_is_at_most_stretch_times_nearest_distance` is the chapter [Slope](../../the-squiggly-line-theorem/slope/README.md) sandwich with the
 product of slopes in place of the slope limit. `backpropagation_runs_the_layers_in_reverse`
 says the transpose of a two-step map is the two transposes in reverse
 order. `gradient_coming_back_is_at_most_the_same_product` says its size is at most the product of

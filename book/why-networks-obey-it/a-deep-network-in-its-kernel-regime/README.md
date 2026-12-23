@@ -3,6 +3,11 @@
 **In the repository:** the notebook [`tangent_kernel.ipynb`](tangent_kernel.ipynb), with the predictions written first in
 [`PREDICTIONS.md`](PREDICTIONS.md). No Lean file.
 
+> **Why it matters.** The kernel results are about models linear in their weights. This page asks how
+> far a deep network trained gently behaves like one.
+>
+> **Where it fits.** An early page and an aside: little on it is established.
+
 > **Early page.** One notebook has been run; nothing here is proved and most questions of the table below are
 > open. The page is here so that a question which cannot be asked of another model of the book
 > has a row in [the variants table](../../the-squiggly-line-theorem/the-sine/README.md#variants) where it can be asked.

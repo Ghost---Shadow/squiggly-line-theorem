@@ -33,9 +33,9 @@ Only the meat: the theorem first, then the picture, the three claims and the pro
 | Chapter | What you learn |
 |---|---|
 | [The theorem for sines](the-squiggly-line-theorem/the-sine/README.md) | The main result, stated and drawn for one family of curves. The chapters after it hold the proofs, and you can skip them. |
-| [A model that learns](the-squiggly-line-theorem/a-model-that-learns/README.md) | The theorem for a sum of sines that trains: all four claims checked as the number of terms grows, and how fast it learns. |
+| [A model that learns](the-squiggly-line-theorem/a-model-that-learns/README.md) | Early access. The theorem for a sum of sines that trains: all four claims checked as the number of terms grows, and how fast it learns. |
 | [Two distances](the-squiggly-line-theorem/two-distances/README.md) | The picture, the conjecture as three claims, and the two meanings of "close". |
-| [Slope](the-squiggly-line-theorem/slope/README.md) | The slope sandwich: a curve buys nearness with slope and nothing else. |
+| [Slope](the-squiggly-line-theorem/slope/README.md) | The slope sandwich: how steep a curve has to be to pass nearer than its vertical error. |
 | [Nearness](the-squiggly-line-theorem/nearness/README.md) | What "squiggly" means as a number, and the small shift that fits anything. |
 | [What the loss cannot see](the-squiggly-line-theorem/the-blind-loss/README.md) | The loss at the start reads one input at a time, so it is blind to squiggle. |
 | [The theorem for any function](the-squiggly-line-theorem/any-function/README.md) | Nothing was special about the sine: squeeze any function. |
@@ -46,7 +46,7 @@ The squiggly line theorem for a surface with two inputs, and where it shows up: 
 
 | Chapter | What you learn |
 |---|---|
-| [The egg carton](connection-to-egg-cartons/the-egg-carton/README.md) | The squiggly line theorem for a surface with two inputs: steeper and no better in full, closer for one term and under a squeeze. |
+| [The egg carton](connection-to-egg-cartons/the-egg-carton/README.md) | Early access. The squiggly line theorem for a surface with two inputs: steeper and no better in full, closer for one term and under a squeeze. |
 | [The egg carton with no dominant term: closer, in distribution](connection-to-egg-cartons/hyper-egg-carton-reach/README.md) | Early access. |
 | [The egg carton transformer](connection-to-egg-cartons/the-egg-carton-transformer/README.md) | The score of an attention head as a surface over the query and key positions: an egg carton, and with rotary positions one squiggly line in the gap; what failed on whole-number positions. |
 | [Double descent for the egg carton](connection-to-egg-cartons/double-descent-egg-carton/README.md) | Early access. |

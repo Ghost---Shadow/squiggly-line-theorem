@@ -7,6 +7,24 @@ notes [`edge-of-stability.md`](../edge-of-stability/README.md)
 and [`spectral-bias.md`](../../fundamentals-strong-directions-first/spectral-bias/README.md).
 **You need:** the chapters [The kernel](../../why-networks-obey-it/the-kernel/README.md), [One factor, again and again](../../a-map/one-factor/README.md) and [Strong directions first](../../fundamentals-strong-directions-first/strong-directions-first/README.md).
 
+> **Why it matters.** A learning rate that is too large makes training blow up. The limit can be read
+> off the sharpest direction.
+>
+> **Where it fits.** The Learning side, after [Strong directions
+> first](../../fundamentals-strong-directions-first/strong-directions-first/README.md). [The edge of
+> stability](../edge-of-stability/README.md) asks what happens near the limit.
+
+## The main claim
+
+> A direction is stable exactly when the learning rate is below
+> `2 / strength`. The sharpest direction sets the largest step.
+
+**The picture** is in [The idea](#the-idea), and **the Lean statement** is in [The statement](#the-statement).
+
+The pages after this one are details, and optional:
+
+- [The edge of stability](../edge-of-stability/README.md)
+
 ## The idea
 
 Every practitioner has met a learning rate that is too big. The loss

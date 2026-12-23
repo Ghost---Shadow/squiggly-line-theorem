@@ -5,8 +5,30 @@
 [`Symmetry.lean`](Symmetry.lean),
 [`RmsNorm.lean`](RmsNorm.lean),
 notes [`flat-minima.md`](../flat-minima/README.md) and
-[`README.md`](../symmetries-of-the-weights/README.md).
+[Symmetries: changes to the weights that leave the line alone](../symmetries-of-the-weights/README.md).
 **You need:** the chapters [Travel](../../why-networks-obey-it/travel/README.md), [The kernel](../../why-networks-obey-it/the-kernel/README.md) and [One factor, again and again](../../a-map/one-factor/README.md).
+
+> **Why it matters.** A wide valley of the loss is said to generalise better, yet the same network can
+> be rewritten with a narrow one.
+>
+> **Where it fits.** A fundamental about the difference between the weights and the line they draw.
+> [Flat minima: flatter is farther](../flat-minima/README.md) has it in full.
+
+## The main claim
+
+> Rescaling a model by `scale` keeps every output, makes the loss
+> flatter by `scale²` and the nearest fit farther by `|scale|`. For
+> a loss that ignores the scale of the weights, the gradient is at
+> right angles to the weights, so training only makes them longer.
+
+**The picture** is in [An example you can do by hand](#an-example-you-can-do-by-hand), and **the Lean statement** is in [The statement](#the-statement).
+
+The pages after this one are details, and optional:
+
+- [Flat minima: flatter is farther](../flat-minima/README.md)
+- [Symmetries: changes to the weights that leave the line alone](../symmetries-of-the-weights/README.md)
+- [Two players: the GAN game](../two-players/README.md)
+- [The GAN game: the best critic, and why the players spiral](../gan-game/README.md)
 
 ## The idea
 
@@ -44,7 +66,7 @@ along it: the weights become `(2.6, 4.3)`, with squared length
 `6.76 + 18.49 = 25.25`. That is `25 + 0.1² × 25`, the old squared length
 plus the squared step.
 
-![Diagram of the examples of this chapter, a schematic drawn by a script from the chapter's numbers. Left: the error squared against the weight for the model 2 times weight, with its fit at 2, and for the rescaled model 0.2 times weight, with a wider valley and its fit at 20, both starting at 16. Middle: the weights (3, 4) on a circle of length 5 and a step at right angles to them. Right: a zoom showing the length squared rising from 25 to 25.25.](../../fundamentals-the-shortest-trip/the-shortest-trip/diagram-symmetry.png)
+![Diagram of the examples of this chapter, a schematic drawn by a script from the chapter's numbers. Left: the error squared against the weight for the model 2 times weight, with its fit at 2, and for the rescaled model 0.2 times weight, with a wider valley and its fit at 20, both starting at 16. Middle: the weights (3, 4) on a circle of length 5 and a step at right angles to them. Right: a zoom showing the length squared rising from 25 to 25.25.](diagram-symmetry.png)
 
 *Diagram of the first two examples above, drawn from their numbers by `book/fundamentals-the-shortest-trip/the-shortest-trip/diagrams.ipynb`; it is a schematic, not a measurement, and the step in the middle panel is drawn four times as long. On the left, look at the two valleys: the same outputs, a hundredth of the curvature and ten times the travel. On the right, look at the dashed circle: a step at a right angle always lands outside the circle it left.*
 
@@ -182,7 +204,7 @@ angles result, giving `gradient_through_rms_norm_is_at_right_angles_to_weights`.
   (**recollected**: Ioffe and Szegedy 2015; Ba, Kiros and Hinton 2016 [@ioffe2015batch; @ba2016layer]), a
   step never shortens them. The size of those weights then stops meaning
   slope. That weight decay on them sets the step size is **argued**
-  (**recollected**: van Laarhoven 2017 [@vanlaarhoven2017l2]; Hoffer et al. 2018 [@vanlaarhoven2017l2; @hoffer2018norm]).
+  (**recollected**: van Laarhoven 2017 [@vanlaarhoven2017l2]; Hoffer et al. 2018 [@hoffer2018norm]).
 - **Pre-norm against post-norm.** `pre_norm_leaves_the_skip_path_alone` and
   `pre_norm_branch_ignores_the_stream_size` say a pre-norm branch adds what it always
   added, and the skip path carries the scale through.

@@ -5,6 +5,12 @@
 note [`README.md`](../same-kernel-early-access/README.md).
 **You need:** the chapters [Travel](../../why-networks-obey-it/travel/README.md), [The kernel](../../why-networks-obey-it/the-kernel/README.md) and [New inputs](../../a-map/new-inputs/README.md).
 
+> **Why it matters.** Two models that look nothing alike can answer alike. The kernel says when.
+>
+> **Where it fits.** A use of the chapter on [The
+> kernel](../../why-networks-obey-it/the-kernel/README.md) to compare models. [Same kernel, same
+> predictions (early access)](../same-kernel-early-access/README.md) has more.
+
 ## The idea
 
 People who compare neural networks often compare their **kernels**: for

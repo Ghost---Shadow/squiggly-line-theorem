@@ -5,6 +5,25 @@
 note [`README.md`](../convolution-stride-and-upsampling/README.md).
 **You need:** the chapters [Slope](../../the-squiggly-line-theorem/slope/README.md), [The theorem for any function](../../the-squiggly-line-theorem/any-function/README.md) and [Three ways to combine slope](../../a-map/combining-slope/README.md).
 
+> **Why it matters.** A small kernel reused everywhere is the basic layer of image and audio models.
+> This page asks what it does to slope and how far it can see.
+>
+> **Where it fits.** A fundamental about one layer type, using [Three ways to combine
+> slope](../../a-map/combining-slope/README.md). [Convolution, stride and
+> upsampling](../convolution-stride-and-upsampling/README.md) goes further.
+
+## The main claim
+
+> A convolution layer is no steeper than the summed sizes of its kernel
+> weights, whatever the length of the signal. A stride of two doubles
+> the slope.
+
+**The picture** is in [An example you can do by hand](#an-example-you-can-do-by-hand), and **the Lean statement** is in [The statement](#the-statement).
+
+The pages after this one are details, and optional:
+
+- [Convolution, stride and upsampling](../convolution-stride-and-upsampling/README.md)
+
 ## The idea
 
 A convolution layer slides one small kernel along a signal. At every
@@ -370,7 +389,8 @@ with `k` is proved for strides short of a whole period.
 **Measured** (the section on sampled strides in [`convolution.ipynb`](convolution.ipynb), one seed, 200 points for
 each stride): the largest distance was between 0.58 and 0.88 of the bound for strides 0 to 10, and at 10 strides,
 a whole period per stride, none was below the gap to the flat line. Predictions in
-[`PREDICTIONS-convolution-sampled-strides.md`](PREDICTIONS-convolution-sampled-strides.md), both held.
+[`PREDICTIONS-convolution-sampled-strides.md`](PREDICTIONS-convolution-sampled-strides.md), both held. They are checks
+that the code matches the theorems, not evidence for them.
 
 ## What it explains
 

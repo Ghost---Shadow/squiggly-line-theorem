@@ -4,6 +4,12 @@
 **Experiments:** [`squeeze.ipynb`](squeeze.ipynb) and [`squeeze_training.ipynb`](squeeze_training.ipynb), with the predictions written before the runs in [`PREDICTIONS-squeeze-training.md`](PREDICTIONS-squeeze-training.md).
 **In the repository:** [`TentCloser.lean`](../../connection-to-the-wind-tunnel/folds/TentCloser.lean) uses the theorem for a stack of tent layers.
 
+> **Why it matters.** Without it, the gain from squeezing would look like a property of sine waves only.
+> Here any model that is squeezed gets closer to every label and pays for it in slope.
+>
+> **Where it fits.** The Geometry claim, taken from sines to any function. It follows [The theorem for
+> sines](../the-sine/README.md), and the pages on particular models after it can borrow it.
+
 > Take any model and squeeze it sideways: `squeezed_model(input) = model(squeeze × input)`.
 > It is closer to every label by the squeeze, steeper by the squeeze, and no better in
 > expected loss. That is the theorem for sines with nothing about sines left in it.
@@ -34,8 +40,8 @@ and [Two labels, one input](../../connection-to-double-descent/contradicting-lab
 here. **Argued**: a reason in words. **Open**: not known. A prediction that was written
 before a run and did not hold is reported as **failed**.
 
-> **Where it fits.** The end of Part I. Part II asks what squeezing means for neural
-> networks: folds, depth, and the distance the weights travel.
+> **Where it fits.** The end of the pages about curves. The pages on networks, beginning with
+> [Folds](../../connection-to-the-wind-tunnel/folds/README.md), ask what squeezing means for them: folds, depth, and the distance the weights travel.
 
 ## 1. One squeeze, three numbers
 
@@ -242,17 +248,20 @@ two sections give both halves.
 
 ```lean
 theorem squeezed_fourier_series_learns_the_multiplied_frequency_on_the_clock_of_the_frequency
-    (input_count frequency_count squeeze : ℕ)
+    (input_count : ℕ)
+    (frequency_count : ℕ)
+    (squeeze : ℕ)
     (amplitude : ℕ → ℝ)
     (base_frequency : ℕ)
     (phase : ℝ)
     (squeeze_pos : 1 ≤ squeeze)
-    (frequencies_below_half_count : 2 * (squeeze * frequency_count) < input_count)
+    (frequencies_below_half_count :
+      2 * (squeeze * frequency_count) < input_count)
     (base_pos : 1 ≤ base_frequency)
     (base_le_count : base_frequency ≤ frequency_count)
     (labels : EuclideanSpace ℝ (Fin input_count))
     (learning_rate : ℝ)
-    (start_weights : EuclideanSpace ℝ (↥(Icc 1 frequency_count) × Fin 2))
+    (start_weights : FourierSeriesWeights frequency_count)
     (step_count : ℕ) :
     let input_at := fun index : ℕ => 2 * PI * index / input_count
     let features := LIFT_BY_FOURIER_SERIES frequency_count amplitude
@@ -260,15 +269,18 @@ theorem squeezed_fourier_series_learns_the_multiplied_frequency_on_the_clock_of_
       features (squeeze * input_at index)
     let predict := PREDICT_ON_EXAMPLES lifted_inputs
     let linear_predict :
-        LinearPredictor (EuclideanSpace ℝ (↥(Icc 1 frequency_count) × Fin 2))
+        LinearPredictor (FourierSeriesWeights frequency_count)
           (EuclideanSpace ℝ (Fin input_count)) := predict
     let multiplied_frequency : ℕ := squeeze * base_frequency
     let wave : EuclideanSpace ℝ (Fin input_count) :=
-      WithLp.toLp 2 fun i => cos (multiplied_frequency * input_at (i : ℕ) - phase)
-    let trained_weights :=
-      (TAKE_GRADIENT_STEP predict labels learning_rate)^[step_count] start_weights
-    let start_error   := inner ℝ wave (GET_RESIDUAL linear_predict labels start_weights)
-    let trained_error := inner ℝ wave (GET_RESIDUAL linear_predict labels trained_weights)
+      WithLp.toLp 2 fun i =>
+        cos (multiplied_frequency * input_at (i : ℕ) - phase)
+    let gradient_step := TAKE_GRADIENT_STEP predict labels learning_rate
+    let trained_weights := gradient_step^[step_count] start_weights
+    let start_residual   := GET_RESIDUAL linear_predict labels start_weights
+    let trained_residual := GET_RESIDUAL linear_predict labels trained_weights
+    let start_error   := inner ℝ wave start_residual
+    let trained_error := inner ℝ wave trained_residual
     let share_left    :=
       (1 - learning_rate * (input_count / 2 * amplitude base_frequency ^ 2))
         ^ step_count  -- the clock of `base_frequency`, not of `squeeze * base_frequency`
@@ -337,6 +349,59 @@ What was **measured** (one seed):
   the series, the loss after 200 000 steps was 95.6%, 96.3% and 94.9% of its start, which
   is the least squares floor of each. The prediction that none reaches 1% **held**.
 
+### On random inputs the clock holds in law
+
+On random inputs the sampled waves are not directions of the kernel, so no factor per step is
+exact. What is exact is a statement about the draw (**proved**,
+[`RandomInputClock.lean`](RandomInputClock.lean)). Draw the inputs uniformly on the circle,
+independently. The squeezed series trained on a target read at `squeeze × input` ends with weights
+of the same law as the series itself trained on the target:
+
+```lean
+theorem on_random_inputs_a_squeezed_fourier_series_has_the_clock_of_the_series_in_law
+    {Examples : Type*}
+    [Fintype Examples]
+    (frequency_count : ℕ)
+    (amplitude : ℕ → ℝ)
+    (target : Model (AddCircle (2 * π)))
+    (target_is_continuous : Continuous target)
+    (squeeze : ℕ)
+    (squeeze_pos : 1 ≤ squeeze)
+    (learning_rate : ℝ)
+    (start_weights : FourierSeriesWeights frequency_count)
+    (step_count : ℕ) :
+    let features := LIFT_THE_CIRCLE_BY_FOURIER_SERIES frequency_count amplitude
+    let train := fun (lift : FeatureMap (AddCircle (2 * π))
+          (FourierSeriesWeights frequency_count))
+        (goal : Model (AddCircle (2 * π)))
+        (inputs : Examples → AddCircle (2 * π)) =>
+      (TAKE_GRADIENT_STEP
+        (PREDICT_ON_EXAMPLES fun index => lift (inputs index))
+        (WithLp.toLp 2 fun index => goal (inputs index))
+        learning_rate)^[step_count] start_weights
+    let squeezed_features := fun input => features (squeeze • input)
+    let multiplied_target := fun input => target (squeeze • input)
+    let uniform_inputs :=
+      Measure.pi fun _ : Examples => (volume : Measure (AddCircle (2 * π)))
+    let law_of_the_squeezed_training :=
+      uniform_inputs.map (train squeezed_features multiplied_target)
+    let law_of_the_plain_training := uniform_inputs.map (train features target)
+    law_of_the_squeezed_training = law_of_the_plain_training := by
+```
+
+*Why it is true:* training the squeezed series on the inputs is, weight for weight, training the
+series on `squeeze × inputs` (Theorem 5), and `squeeze × input` of a uniform point of the circle
+is again a uniform point, independently for each.
+
+With a target of frequency `k` this says: the squeezed series learns the frequency `squeeze × k`
+from random inputs exactly as fast, in law, as the series learns `k`. Every count made on a
+training (the steps to a loss, the error along a wave) has the same distribution on both sides. The
+same holds for any model and any training rule that reads the model through its outputs
+(`on_random_inputs_a_squeeze_changes_the_target_and_not_the_law_of_training`). It does not say
+that the error along a wave is multiplied by a fixed factor at each step, and it says nothing
+about a frequency the squeeze does not divide, whose target is not a function of
+`squeeze × input`.
+
 **A common misunderstanding.** "The squeezed model starts closer to every label, so it
 needs fewer steps." Closer is a statement about the nearest point of the curve, sideways.
 Training moves the curve up and down at the inputs of the data, and how fast it moves is
@@ -355,14 +420,18 @@ for the multiples of the squeeze and removes every other frequency from the mode
 ```lean
 theorem a_squeeze_that_makes_two_inputs_collide_costs_at_least_half_the_squared_gap_of_their_labels
     (model_repeats : Function.Periodic model period)
-    {input other_input : ℝ}
+    {input : ℝ}
+    {other_input : ℝ}
     {period_count : ℤ}
     (stretched_gap_is_whole_periods :
       squeeze_factor * (input - other_input) = period_count * period)
-    (label other_label : ℝ) :
+    (label : ℝ)
+    (other_label : ℝ) :
     let squeezed_model := COMPRESS squeeze_factor model
-    let loss_on_the_two_points :=
-      (squeezed_model input - label) ^ 2 + (squeezed_model other_input - other_label) ^ 2
+    let loss_at_the_input := (squeezed_model input - label) ^ 2
+    let loss_at_the_other :=
+      (squeezed_model other_input - other_label) ^ 2
+    let loss_on_the_two_points := loss_at_the_input + loss_at_the_other
     let floor := (label - other_label) ^ 2 / 2      -- what one answer for two labels costs at least
     floor ≤ loss_on_the_two_points := by
 ```
@@ -436,7 +505,8 @@ theorem squeezing_divides_the_smallest_move_to_a_label_by_the_factor
     let squeezed_model  := COMPRESS squeeze_factor model
     let stretched_input := squeeze_factor • input        -- the input the model reads
     let move_after      := GET_SMALLEST_MOVE_TO_LABEL squeezed_model input label
-    let move_before     := GET_SMALLEST_MOVE_TO_LABEL model stretched_input label
+    let move_before     :=
+      GET_SMALLEST_MOVE_TO_LABEL model stretched_input label
     move_after = move_before / squeeze_factor := by
 ```
 
@@ -505,7 +575,30 @@ question for a trained model was put as a prediction (**measured**, one seed):
 So here training gave back all that the squeeze took. Theorem 5 says how that can be: the
 squeezed network is the network on data 16 times as wide, with the two classes 16 times as
 far apart, and nothing stops it from putting the boundary in the middle again (**argued**).
-That it does so is a fact about this run, not a theorem.
+That it does so is a measurement, not a theorem.
+
+**More networks, data sets and seeds** (**measured**,
+[`squeeze_robustness_seeds.ipynb`](squeeze_robustness_seeds.ipynb),
+[predictions](PREDICTIONS-squeeze-robustness-seeds.md)). The same procedure on two moons and two
+circles, three networks (tanh and ReLU with two hidden layers of 64, tanh with three) and three
+seeds each, 18 cells. The median smallest moves over the three seeds, at the squeezes 1, 4 and 16:
+
+| data | network | squeeze 1 | squeeze 4 | squeeze 16 |
+|---|---|---|---|---|
+| two moons | tanh, 2 × 64 | 0.504 | 0.528 | 0.551 |
+| two moons | ReLU, 2 × 64 | 0.522 | 0.529 | 0.522 |
+| two moons | tanh, 3 × 64 | 0.513 | 0.527 | 0.539 |
+| two circles | tanh, 2 × 64 | 0.444 | 0.443 | 0.376 |
+| two circles | ReLU, 2 × 64 | 0.447 | 0.440 | 0.436 |
+| two circles | tanh, 3 × 64 | 0.439 | 0.448 | 0.409 |
+
+The predictions that the ratio to squeeze 1 is at least 0.75 in at least 14 of the 18 cells, at
+squeeze 16 and at squeeze 4, **held** in 18 of 18 both times. The lowest ratio at squeeze 16 was
+0.84 (on the circles, a loss of up to about 15%), the highest 1.10, and every network had a test
+accuracy of at least 0.99. So on these small problems a squeeze of 16 costs little or nothing after
+training. All of them are two-dimensional problems with two classes.
+
+![The median smallest move at squeeze 4 and at squeeze 16 over that at squeeze 1, for 18 cells of data set, network and seed, on a log axis. All points lie between 0.84 and 1.1, far above the dotted line at one sixteenth, which is the factor at fixed weights.](squeeze-robustness-seeds.png)
 
 **A common misunderstanding.** "A model that is close to every label is a good fit, so it
 should be a robust one." Close sideways and robust are the same number seen from two
@@ -527,19 +620,22 @@ theorem a_training_rule_that_reads_only_the_outputs_on_the_data_takes_the_same_p
     (family : Weights → Model Inputs)
     (squeeze_factor : ℝ)
     (data_inputs : InputPerExample Examples Inputs)
-    (training_step : (Weights → NumberPerExample Examples) → Weights → Weights)
+    (training_step : TrainingRule Weights Examples)
     (start_weights : Weights)
     (step_count : ℕ)
     (new_input : Inputs) :
-    let squeezed_family  := fun weights => COMPRESS squeeze_factor (family weights)
+    let squeezed_family :=
+      fun weights => COMPRESS squeeze_factor (family weights)
     let stretched_inputs : InputPerExample Examples Inputs :=
       fun example_index => squeeze_factor • data_inputs example_index
+    let outputs_of_the_squeezed_family :=
+      GET_OUTPUTS_ON_DATA squeezed_family data_inputs
+    let outputs_on_the_stretched_data :=
+      GET_OUTPUTS_ON_DATA family stretched_inputs
     let trained_squeezed :=
-      (training_step (GET_OUTPUTS_ON_DATA squeezed_family data_inputs))^[step_count]
-        start_weights
+      (training_step outputs_of_the_squeezed_family)^[step_count] start_weights
     let trained_on_stretched :=
-      (training_step (GET_OUTPUTS_ON_DATA family stretched_inputs))^[step_count]
-        start_weights
+      (training_step outputs_on_the_stretched_data)^[step_count] start_weights
     let same_weights := trained_squeezed = trained_on_stretched
     let same_answer  :=
       squeezed_family trained_squeezed new_input
@@ -608,13 +704,35 @@ prediction before the run (**measured**):
 - **The height of the peak.** This was not predicted: the median height of the peak fell
   from 1.8 × 10⁵ at the squeeze 1 to 1 600, 7.3 and 2.1 at the squeezes 4, 8 and 12. A
   reason in words: the more the squeeze folds the grid onto itself, the fewer places the
-  stretched inputs can take and the more evenly they sit (**argued**, not tested).
+  stretched inputs can take and the more evenly they sit (tested below; not proved).
 - **A second prediction failed.** With 16 weights fixed, the squeeze with the largest test
   error was predicted to be the one whose `D` is nearest to 16, in at least 14 of the 20
   draws. It was so in 10. Being near the wall does not say how high the wall is.
 - **What the squeeze cost here.** At every squeeze above 1 the test error was never under
   0.5, the mean square of the target, at any number of weights. The target `sin(x)` has the
   frequency 1, which no squeeze above 1 divides (Theorem 2).
+
+**Testing the reason** (**measured**, [`squeeze_peak_height.ipynb`](squeeze_peak_height.ipynb),
+[predictions](PREDICTIONS-squeeze-peak-height.md), 20 draws of the points). By Theorem 5 the squeezed
+model is the model on the stretched inputs, so the test draws the stretched inputs directly from a
+grid of `M = 240 / gcd(squeeze, 240)` points and uses no squeeze.
+
+- **Evenness lowers the peak.** With 16 distinct points, the median peak height was 743, 319, 16 and
+  0.39 on grids of 240, 60, 30 and 20 points. The prediction, a fall at every step and at least a
+  hundredfold in all, **held**.
+- **The number of points moves it too.** On the grid of 240, the median peak was 372, 743, 840,
+  197 000 and 184 000 for 14, 16, 19, 22 and 24 points. The prediction that the number alone moves it
+  by less than a factor of 10 **failed** (about 500). So a squeeze lowers the peak in two ways: it
+  leaves fewer distinct points and it puts them on a coarser grid.
+- **The second failed prediction, explained.** With 16 weights, the squeeze with the largest test
+  error was the one whose 24 × 16 feature matrix had the smallest nonzero singular value in 15 of 20
+  draws (predicted at least 14, **held**). The singular value depends on where the stretched inputs
+  fall, which the number `D` does not say.
+
+No theorem says why: it would need a lower bound on the smallest singular value of waves sampled at
+points of a grid that are not all of it, which this project has not proved.
+
+![Left: the median peak test error for 16 points against the size of the grid they lie on, falling from 743 on 240 points to 0.39 on 20 points, on log axes. Right: the median peak on the grid of 240 against the number of points, rising from 372 at 14 to about 190 000 at 22 and 24.](squeeze-peak-height.png)
 
 ![Left: median test error against the number of weights on a log scale for the squeezes 1, 4, 8 and 12 on the first draw of inputs, each with a dashed line at its D: 24, 22, 19 and 14; each curve peaks at or next to its line. Right: the number of weights at the peak against D for all 80 runs; all but one lie in the green band of D plus or minus 2.](squeeze-double-descent.png)
 
@@ -716,7 +834,7 @@ written down: dividing the inputs by their standard deviation is a squeeze.
 - **To learn a detail fast, put its frequency at a small multiple of the squeeze.** A
   series whose amplitudes fall like `1/k` learns the frequency `squeeze × k` on the clock
   of `k`, and the strength of that frequency grows by the square of the squeeze (Theorem 2,
-  **proved** on evenly spaced inputs). On random inputs the same law was **measured**: 384 steps at the squeeze 3 against 23 at the squeeze 12 for a target of frequency 12, and 3 861 steps for a series long enough to hold that frequency without a squeeze.
+  **proved** on evenly spaced inputs). On random inputs the clock holds in law (**proved**, Section 5), and was **measured**: 384 steps at the squeeze 3 against 23 at the squeeze 12 for a target of frequency 12, and 3 861 steps for a series long enough to hold that frequency without a squeeze.
 - **Before you raise the squeeze, count the inputs the model can still tell apart.** For a
   model with a period, reduce `squeeze × input` by the period and count the different
   values. If the count is under the number of points, group the points that collide: the
@@ -725,7 +843,7 @@ written down: dividing the inputs by their standard deviation is a squeeze.
   not at the number of points (**measured**: within 2 of the count in 79 of 80 runs).
 - **Count the price in robustness.** At fixed weights the smallest change of the input
   that changes the answer is divided by the squeeze, exactly (Theorem 4, **proved**).
-  After training, one network on one data set had the same robustness at the squeezes 1, 4 and 16 (median smallest moves 0.504, 0.519 and 0.552; **measured**, one seed). Training can give the robustness back, so measure it after training and do not assume either answer.
+  After training, three small networks on two data sets kept at least 0.84 of their robustness at the squeeze 16 (18 of 18 cells; **measured**, three seeds). Training can give the robustness back, so measure it after training and do not assume either answer.
 - **A frequency the squeeze does not divide is not slow. It is absent.** No number of steps
   learns it (**proved**). If the target has detail at frequencies that are not multiples of
   one squeeze, use several squeezes, which is what a set of Fourier features with several
@@ -752,18 +870,26 @@ and stretching the data are one act (Theorem 5).
 - Theorem 2 is for a Fourier series, a model linear in its weights, trained by plain
   gradient descent with the squared error on evenly spaced inputs over one period, with a
   whole-number squeeze and the highest frequency under half the number of inputs. For
-  random inputs it was **measured**, not proved. Nothing is proved about how a network that
+  random inputs what is **proved** is equality in law with the series without the squeeze (Section 5):
+  there is no exact factor per step there, because the sampled waves are not directions of the
+  kernel. For a frequency the squeeze does not divide, on random inputs, nothing is proved: the
+  target is not a function of `squeeze × input`, so the argument has nothing to move. Nothing is proved about how a network that
   is not linear in its weights spreads its strength over frequencies after a squeeze.
 - Theorem 3 is for exact collisions of a model of one input with a period. A model without
   a period (a ReLU network, a polynomial) has no exact collisions from a squeeze. Near
   collisions are priced by the page
   [Two labels, one input](../../connection-to-double-descent/contradicting-labels/README.md)
   and were not measured here.
+- Why the peak gets lower as the squeeze grows: **measured** (evenness and the number of distinct
+  points), not proved. What stands in the way: a lower bound on the smallest singular value of a
+  Fourier feature matrix at points that fill only part of a grid. A full grid makes the waves
+  orthogonal, but removing points keeps no useful bound by interlacing, because the full grid already
+  has directions of strength zero at the sizes where the peak sits.
 - The place of the wall of double descent is **measured**, on one target, one noise level
   and gridded inputs. What is proved is the reduction to stretched data (Theorem 5) and the
   floor (Theorem 3).
-- Robustness after training is **measured** on one small network, one data set and one
-  seed. The theorem is for fixed weights.
+- Robustness after training is **measured** on three small networks, two data sets of two
+  dimensions and three seeds, not on a larger problem. The theorem is for fixed weights.
 - How squiggly a network with random weights is, which is the `reach` of such a network as
   it grows, is **measured** for three settings and not proved. It is the open half of claim
   2 of the chapter [Two distances](../two-distances/README.md). See the chapter
@@ -787,8 +913,8 @@ failed). Where a claim is proved in both directions, ✅ marks what is proved to
 | Warp | proved | the same theorem: a warp of size at most `reach / squeeze` fits any target in the range. |
 | Learns faster | ✅ proved, ❌ proved false | Theorem 2: a Fourier series squeezed by a whole number learns the frequency `squeeze × k` on the clock of `k`, and with amplitudes `1/k` the strength of that frequency is multiplied by the square of the squeeze. Theorems 2 and 3: a frequency the squeeze does not divide is never learned, and a squeeze that makes two inputs with different labels collide leaves a loss of at least half their squared gap, where the model before the squeeze fits both. **Measured** on random inputs: 876, 384, 220, 100 and 23 steps at the squeezes 2, 3, 4, 6 and 12 for a target of frequency 12, and never at the squeezes 1, 5 and 7. |
 | Double descent | measured | with 24 inputs on a grid, the test error of the squeezed series peaked within 2 of the number of inputs the squeezed model tells apart, in 79 of 80 runs (the squeezes 1, 4, 8 and 12, 20 draws of the inputs). What is proved is the reduction (Theorem 5: every theorem of the double descent pages applies with the stretched data) and the floor at a collision (Theorem 3). A second prediction, about which squeeze is worst at a fixed number of weights, failed (10 of 20 draws, 14 needed). |
-| Robustness | proved | Theorem 4: the smallest change of the input that changes the answer to a label is divided by the squeeze, exactly, and lies between the output gap over `squeeze × slope limit` and `reach / squeeze`. After training, one network had the same robustness at the squeezes 1, 4 and 16 (**measured**, one seed). |
-| Spectral bias | proved | Theorem 2: the squeezed series still learns its strong directions first. The squeeze moves the strength of the frequency `k` to the frequency `squeeze × k` and leaves none at the other frequencies. Proved for a Fourier series on evenly spaced inputs. |
+| Robustness | proved | Theorem 4: the smallest change of the input that changes the answer to a label is divided by the squeeze, exactly, and lies between the output gap over `squeeze × slope limit` and `reach / squeeze`. After training, three networks on two data sets kept at least 0.84 of it at the squeeze 16 (**measured**, three seeds). |
+| Spectral bias | proved | Theorem 2: the squeezed series still learns its strong directions first. The squeeze moves the strength of the frequency `k` to the frequency `squeeze × k` and leaves none at the other frequencies. Proved for a Fourier series on evenly spaced inputs, and in law on random inputs. |
 | Benign overfitting | n/a | by Theorem 5 a squeezed model in training is the model on stretched data, so the squeeze asks nothing new of a habit of training. Each row of [the variants table](../../the-squiggly-line-theorem/the-sine/README.md#variants) asks the question of its own model. |
 | Depth separation | n/a | the theorem is about one function, however it is built. [Folds](../../connection-to-the-wind-tunnel/folds/README.md) answers the question for ReLU networks. |
 | Skip and norm | n/a | the theorem has no layers. [Folds](../../connection-to-the-wind-tunnel/folds/README.md) is the row with a stack. |
@@ -885,6 +1011,9 @@ is their Lean proofs, some measurements and one failed prediction.
 - **Negative result.** The prediction that, with 16 weights, the squeeze with the largest test
   error is the one whose number of distinct inputs is nearest to 16, in at least 14 of 20
   draws: it was so in 10. **failed**.
+- **New proof in Lean.** On inputs drawn uniformly on the circle, a squeezed model trains in law as the model trains on the target without the squeeze (`on_random_inputs_a_squeeze_changes_the_target_and_not_the_law_of_training`); the fact behind it, that a whole multiple of a uniform angle is uniform, is classical. **proved**.
+- **New measurement.** The peak of double descent on 16 points was 743 on a grid of 240 and 0.39 on a grid of 20 (20 draws); the prediction that the number of points alone moves it by less than tenfold failed (about 500 times). **measured**.
+- **New measurement.** After training, the median smallest class-changing move at squeeze 16 was 0.84 to 1.10 of that at squeeze 1 over 18 cells (two data sets, three networks, three seeds). **measured**.
 - **Negative result.** "A squeezed model starts nearer, so it learns faster" is false in
   general: a squeeze can make two inputs with different labels collide, and then the loss has a
   floor that no weights get under. **proved**.
@@ -912,4 +1041,4 @@ is their Lean proofs, some measurements and one failed prediction.
 - [@raghu2017expressive]
 - [@hanin2019few]
 
-Previous: [What the loss cannot see](../the-blind-loss/README.md) · Next: [The egg carton](../../connection-to-egg-cartons/the-egg-carton/README.md)
+Previous: [What the loss cannot see](../the-blind-loss/README.md) · Next: [The egg carton transformer](../../connection-to-egg-cartons/the-egg-carton-transformer/README.md)

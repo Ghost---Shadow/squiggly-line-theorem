@@ -11,6 +11,13 @@ with the source check [`long-context-sources.md`](../long-context-sources/README
 notebook [`long_context.ipynb`](../positions-that-carry-over/long_context.ipynb).
 **You need:** the chapters [The kernel](../../why-networks-obey-it/the-kernel/README.md), [The lift](../../connection-to-the-shape-of-a-network/the-lift/README.md), [Averages](../../a-map/averages/README.md), [Attention](../../fundamentals-attention/attention/README.md) and [Hard choices and temperature](../../connection-to-similarity-and-counting/hard-choices-and-temperature/README.md).
 
+> **Why it matters.** Reading every earlier token is too costly, so models read fewer. This page asks
+> which tokens can still matter and what an average loses.
+>
+> **Where it fits.** The second of the long context pages, an application of
+> [Attention](../../fundamentals-attention/attention/README.md). [Long context: five more
+> bounds](../long-context-bounds/README.md) adds more limits.
+
 A head of attention compares a position with every position it may read. For
 a context of a million tokens that is a lot of comparisons, so models read
 fewer: a window, a window with gaps, a few special tokens, only the best
@@ -386,7 +393,7 @@ weights, and runs small masked stacks with random weights, all in NumPy with a
 seeded generator. Every number below is printed by the notebook. It tests
 mathematics and no published system. No pilot was run: the predictions were
 written before the first run. Its summary cell prints `checks passed 47;
-predictions missed 1; run time 14.8 s` for all its experiments, which also
+predictions missed 2; run time 32.7 s` for all its experiments, which also
 cover other chapters. There is no experiment for the random waves: the
 notebook leaves B5 out. This is evidence and not a proof: the Lean proves, the
 notebook measures.
@@ -425,10 +432,8 @@ of 1e-12, and not a structural zero. The stored output prints only the fraction
 and the smallest change, so that explanation is not in it and is not
 re-checked here.
 
-Run it with `jupyter nbconvert --to notebook --execute --allow-errors
---inplace book/connection-to-transformers/positions-that-carry-over/long_context.ipynb`. The flag is needed
-because the stored output of Experiment 5, which belongs to the chapter [Positions that carry over](../positions-that-carry-over/README.md), ends in
-an assertion error that the notebook keeps as it is.
+Run it with `jupyter nbconvert --to notebook --execute
+--inplace book/connection-to-transformers/positions-that-carry-over/long_context.ipynb`.
 
 ## What is not shown
 

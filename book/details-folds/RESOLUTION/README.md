@@ -2,6 +2,11 @@
 
 **Proofs:** [`Conjecture.lean`](../../the-squiggly-line-theorem/two-distances/Conjecture.lean), [`Coverage.lean`](../../the-squiggly-line-theorem/nearness/Coverage.lean), [`Marginal.lean`](../../the-squiggly-line-theorem/the-blind-loss/Marginal.lean), [`Oscillation.lean`](../../the-squiggly-line-theorem/nearness/Oscillation.lean), [`Sandwich.lean`](../../the-squiggly-line-theorem/slope/Sandwich.lean), [`SineCloser.lean`](../../the-squiggly-line-theorem/the-sine/SineCloser.lean), [`SquigglyLineTheorem.lean`](../../the-squiggly-line-theorem/the-sine/SquigglyLineTheorem.lean), [`Verdict.lean`](../../the-squiggly-line-theorem/the-sine/Verdict.lean).
 
+> **Why it matters.** A conjecture should end with a verdict. This page gives it for each of the three
+> claims.
+>
+> **Where it fits.** The record of how the Geometry, Parameters and Learning claims were settled.
+
 **Status: settled. The geometry is true, the parameter claim is false for width, and the learning claim is false.**
 
 *Revised 11 Nov 2026.* The first status line read "the conjecture is true, and

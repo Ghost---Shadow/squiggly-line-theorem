@@ -6,9 +6,9 @@
 notebook [`a_model_that_learns.ipynb`](a_model_that_learns.ipynb).
 **You need:** the chapter [The theorem for sines](../the-sine/README.md). The details are in the chapters after it, and you can skip them.
 
-> **Why it matters.** The chapter [The theorem for sines](../the-sine/README.md) proves the theorem for one sine with a random phase, which has no parameters to learn. This chapter gives the sine parameters and lets it train, and asks the four claims again for a model that has them. The answer is the same: more terms give a curve that starts closer to the data and steeper, and no lower in loss. The one new thing is how fast it trains, and that is measured, not proved.
+> **Why it matters.** The chapter [The theorem for sines](../the-sine/README.md) proves the theorem for one sine with a random phase, which has no parameters to learn. This page gives the sine parameters and lets it train, and asks the four claims again for a model that has them. The answer is the same: more terms give a curve that starts closer to the data and steeper, and no lower in loss. The one new thing is how fast it trains, and that is measured, not proved.
 >
-> **Where it fits.** The second chapter, and the first that is about a model with parameters. It is a detail of the chapter [The theorem for sines](../the-sine/README.md): take our word for the four claims there and come here for the checks. The depth of a network is not tested here; the chapter [Folds](../../connection-to-the-wind-tunnel/folds/README.md) does that for ReLU networks.
+> **Where it fits.** An early access page, and the first that is about a model with parameters. It is a detail of the chapter [The theorem for sines](../the-sine/README.md): take our word for the four claims there and come here for the checks. The depth of a network is not tested here; the chapter [Folds](../../connection-to-the-wind-tunnel/folds/README.md) does that for ReLU networks.
 
 ## The idea
 
@@ -24,7 +24,7 @@ Here `n` is `num_terms`. The model has `2n` parameters and trains by plain gradi
   wider sine model is squigglier by construction.
 - **Depth** is one hidden layer: each term turns the input into a sine of its own phase, and the amplitudes add
   the terms up. Depth is not varied here. The chapter [Folds](../../connection-to-the-wind-tunnel/folds/README.md) shows that for ReLU networks it is depth, not width, that
-  buys the squiggle, so the result of this chapter says nothing about depth.
+  buys the squiggle, so the result of this page says nothing about depth.
 
 ![Diagram in three panels, drawn by a script from the model's own numbers. Left: three of six terms, each a sine of its own frequency, amplitude and phase. Middle: the sum of the first one, two, up to six terms; each higher term adds finer wiggles. Right: the model, the sum of all six, with its steepest slope.](diagram-sine-model.png)
 
@@ -33,39 +33,52 @@ Look at the left panel: the term of frequency 6 wiggles six times as fast as the
 middle panel: the high terms are what makes the sum squiggly. The slope limit of the model, 9.4 here, is the sum over
 the terms of `k × |a_k|`.*
 
+**Is this a Fourier series or a DFT?** It is a **truncated Fourier series** (a trigonometric polynomial)
+with no constant term. By the addition formula, term `k` is
+`(a_k × cos φ_k) × sin(k x) + (a_k × sin φ_k) × cos(k x)`, so an amplitude and a phase are another way to
+write a sine coefficient and a cosine coefficient. The textbook series computes its coefficients from a
+target function by integrals. Here gradient descent learns them from 40 data points at random inputs. It is
+not a **DFT** (discrete Fourier transform), which is a transform of a list of equally spaced samples. The
+two meet at equally spaced inputs: the model read at `N` equally spaced inputs of one period is an inverse
+DFT of its coefficients, and with `N` larger than `2n` those readings give the coefficients back
+(**recollected**: textbook facts, not proved here). The chapter
+[Sums of waves and fractal curves](../../connection-to-surfaces-and-waves/the-wave-series/README.md) goes on to sums of infinitely
+many waves.
+
+**Why are the frequencies not learned?** It is a choice. With the frequencies fixed at 1 to `n`, the sum is
+linear in the two coefficients of each term, and the slope limit is a plain sum, `Σ k × abs(a_k)`, in which
+only the amplitudes can change. With a learned frequency `w_k` in place of `k`, a term's share of the slope
+limit would be `abs(w_k × a_k)`, a product of two trained numbers (**argued**). Nothing on this page measures
+or proves what training does to it. It is a variant still to be added. The notebook trains the amplitudes and
+the phases, not the two coefficients, so its training is not a linear least squares fit.
+
 The start is random, as in the chapter [The theorem for sines](../the-sine/README.md): the amplitudes are drawn from `N(0, 1/n)` and the phases are uniform on the
 circle. The `1/n` is the usual scaling of the output weights of a layer, so that the output does not grow with the
 width.
 
-## What carries over
+## An example you can do by hand
 
-Here are the four claims of the theorem of the chapter [The theorem for sines](../the-sine/README.md), with what each becomes for the sine model, and how sure
-each is. The label is **proved** (Lean), **measured** (the notebook's output) or **argued** (a reason in
-words).
+Take two terms, with amplitudes 1 and 0.5 and both phases 0: `f(x) = sin(x) + 0.5 × sin(2x)`. Take the data
+point with input 0 and label 1.
 
-| Claim of the chapter [The theorem for sines](../the-sine/README.md) | For the sine model | Status |
-|---|---|---|
-| 1, lower bound | `nearest_distance ≥ vertical_error / √(1 + slope_limit²)`, with `slope_limit = Σ k × abs(a_k)` | **proved**, `SineModel.lean`, for every parameter value |
-| 1, upper bound | `nearest_distance ≤ shift`, where `shift` is how far the model must be read to reach the label | **proved** for the inequality (the chapter [Nearness](../nearness/README.md)); how big the shift is, **measured** |
-| 2, the average nearest distance goes to zero | it falls with the number of terms, roughly like `1/n` | **measured** |
-| 3, the loss at the start is flat | the same at every `n` when the amplitudes have variance `1/n`; growing like `n` when they do not | **proved** for the scaled start (the chapter [What the loss cannot see](../the-blind-loss/README.md), `Initialisation.lean`), **measured** |
-| 4, a small shift fits any target | a shift of about `0.6 × π / n` fits the median label; the worst 5% need up to `4 × π / n` | **measured**; the bound of the chapter [The theorem for sines](../the-sine/README.md) does not carry |
+- **Slope limit.** `1 × 1 + 2 × 0.5 = 2`.
+- **Vertical error.** `f(0) = 0`, so the error is 1.
+- **Lower bound.** `1 / √(1 + 2²) = 1 / √5`, about 0.447. No point of the curve is closer than this.
+- **A point that is near.** `f(0.5)` is about 0.479 + 0.421 = 0.900. From the data point that is 0.5 across
+  and 0.1 down, a distance of about 0.51. So the nearest distance is between 0.447 and 0.51, well under the
+  vertical error of 1.
+- **A shift that hits.** `f(π/2) = 1 + 0.5 × sin(π) = 1`, so moving the input by `π/2` fits the label. The
+  notebook finds a smaller move, 0.575.
 
-Then the question of the chapter [Two distances](../two-distances/README.md) that is about learning: does the model that starts closer train faster? That is
-**measured** in the last section, and the answer depends on the size.
+![Diagram of the example above, drawn from its numbers: the curve sin(x) + 0.5 sin(2x), the data point (0, 1), the vertical error of length 1, the nearest distance 0.473, the shift of 0.575 to the label, and a dotted circle of radius 0.447, the lower bound, which the curve does not enter.](by-hand-two-terms.png)
 
-![Four panels, one for each claim, for sine models of 1 to 128 terms. Claim 1: the lower bound, the nearest distance and the shift against the number of terms, on log scales; the nearest distance stays between the other two. Claim 2: the mean nearest distance falls with a log-log slope of minus 0.77, close to pi over n for large n. Claim 3: the average loss at the start is flat for variance 1 over n and grows for variance 1. Claim 4: the median and the 95th percentile of the shift against pi over n.](four-claims-for-the-model.png)
+*Diagram drawn by the section "Diagrams: the example done by hand" of
+[`a_model_that_learns.ipynb`](a_model_that_learns.ipynb). Look at the circle: the curve stays outside it, and
+the nearest distance, 0.473, is just above its radius.*
 
-*Graph of the four claims for 60 random sine models of each size (8 sizes, 40 data points each: 19200 pairs of a model
-and a point), drawn by `a_model_that_learns.ipynb`. Look at the top left: the nearest distance stays between the
-lower bound and the shift at every size. Look at the bottom left: only the variance of the amplitudes differs
-between the two lines.*
+## The statement
 
-## Claim 1: the distance is squeezed
-
-The slope of a sum is at most the sum of the slopes. Term `k` climbs at most `k × abs(a_k)` per unit of input, by
-the chapter [The theorem for sines](../the-sine/README.md). So the model climbs at most `slope_limit = Σ k × abs(a_k)`, and the slope sandwich of the chapter [Slope](../slope/README.md) turns that
-into a lower bound on the nearest distance.
+The one part of the four claims that is checked by Lean for this model is the lower bound.
 
 ```lean
 noncomputable abbrev GET_SINE_MODEL_SLOPE_LIMIT
@@ -91,27 +104,61 @@ theorem nearest_distance_of_a_sine_model_is_at_least_the_slope_bound
   exact (div_le_iff₀' slope_bound_pos).2 sandwich
 ```
 
+*Read aloud:* a sum of sines is never nearer to a data point than its vertical error divided by
+`√(1 + slope_limit²)`, where the slope limit adds up frequency times amplitude over the terms.
+
+## What carries over
+
+Here are the four claims of the theorem of the chapter [The theorem for sines](../the-sine/README.md), with what each becomes for the sine model, and how sure
+each is. The label is **proved** (Lean), **measured** (the notebook's output) or **argued** (a reason in
+words).
+
+| Claim of the chapter [The theorem for sines](../the-sine/README.md) | For the sine model | Status |
+|---|---|---|
+| 1, lower bound | `nearest_distance ≥ vertical_error / √(1 + slope_limit²)`, with `slope_limit = Σ k × abs(a_k)` | **proved**, `SineModel.lean`, for every parameter value |
+| 1, upper bound | `nearest_distance ≤ shift`, where `shift` is how far the model must be read to reach the label | **proved** for the inequality (the chapter [Nearness](../nearness/README.md)); how big the shift is, **measured** |
+| 2, the average nearest distance goes to zero | it falls with the number of terms, roughly like `1/n` | **measured** |
+| 3, the loss at the start is flat | the same at every `n` when the amplitudes have variance `1/n`; growing like `n` when they do not | **proved** for the scaled start (the chapter [What the loss cannot see](../the-blind-loss/README.md), `Initialisation.lean`), **measured** |
+| 4, a small shift fits any target | the median shift falls like `1/n`; the worst 5% of labels need several times more than predicted | **measured**; the bound of the chapter [The theorem for sines](../the-sine/README.md) does not carry |
+
+Then the question of the chapter [Two distances](../two-distances/README.md) that is about learning: does the model that starts closer train faster? That is
+**measured** in the section [Does it learn faster?](#does-it-learn-faster), and the answer depends on the size.
+
+![Four panels, one for each claim, for sine models of 1 to 128 terms. Claim 1: the lower bound, the nearest distance and the shift against the number of terms, on log scales; the nearest distance stays between the other two. Claim 2: the mean nearest distance falls with a log-log slope of minus 0.77, close to pi over n for large n. Claim 3: the average loss at the start is flat for variance 1 over n and grows for variance 1. Claim 4: the median and the 95th percentile of the shift against pi over n.](four-claims-for-the-model.png)
+
+*Graph of the four claims for 60 random sine models of each size (8 sizes, 40 data points each: 19200 pairs of a model
+and a point), drawn by `a_model_that_learns.ipynb`. Look at the top left: the nearest distance stays between the
+lower bound and the shift at every size. Look at the bottom left: only the variance of the amplitudes differs
+between the two lines.*
+
+## Why it is true
+
+The four claims one at a time. The first is proved; the others are measured, and each says so.
+
+### Claim 1: the distance is squeezed
+
+The slope of a sum is at most the sum of the slopes. Term `k` climbs at most `k × abs(a_k)` per unit of input, by
+the chapter [The theorem for sines](../the-sine/README.md). So the model climbs at most `slope_limit = Σ k × abs(a_k)`, and the slope sandwich of the chapter [Slope](../slope/README.md) turns that
+into a lower bound on the nearest distance. The statement is the one above.
+
 It holds at every value of the parameters, so it also holds after every step of training. The notebook checks it at
-the start, at step 2000 and at step 4000 of every run, with the slope limit worked out again each time, and the
-smallest slacks were `1e-7` and `-9e-9`, which is rounding.
+the start, at step 2000 and at step 4000 of every run, with the slope limit worked out again each time.
 
 The upper bound of the chapter [The theorem for sines](../the-sine/README.md) was `PI / frequency`: half a wave of the one sine. A sum of sines has no one wave. The
 bound that carries over is the model's own **reach**: the smallest shift of the input that lands on the label, which is
-at least the nearest distance because a shift is one way to the label (the chapter [Nearness](../nearness/README.md)). In the notebook the reach at the
-median point is about `0.6 × π / n`, at every size from 8 to 128 terms. At 128 terms the mean nearest distance is
-0.025 and the mean shift is 0.028: the upper bound is tight where the lower bound is not. The lower bound is
-0.001 there, because the slope limit grows faster than `n`: it is 586 at 128 terms.
+at least the nearest distance because a shift is one way to the label (the chapter [Nearness](../nearness/README.md)). At large sizes the reach is close to the
+nearest distance, and the lower bound falls far below both, because the slope limit grows faster than `n` (top left
+panel of the graph above).
 
-## Claim 2: the average nearest distance goes to zero
+### Claim 2: the average nearest distance goes to zero
 
 *Prediction, written before the run:* the mean nearest distance falls with the number of terms like `1/n`, with a
 log-log slope of the mean between −1.3 and −0.7.
 
-*Result:* **measured**, the slope is −0.77. The mean nearest distance is 0.51 with one term, 0.34 with four, 0.085 with 32
-and 0.025 with 128, and it falls at every step up in size. It is a little slower than `1/n` at small `n`: the
-one-term model is a single sine, and the fall only starts to look like `π / n` from 16 terms on (top right panel).
+*Result:* **measured**, the slope is −0.77, inside the range. The fall is slower than `1/n` at small `n`, where the
+model is one or a few waves, and it follows `π / n` closely only for the larger models (top right panel).
 
-## Claim 3: the average loss at the start is flat
+### Claim 3: the average loss at the start is flat
 
 This claim has two parts, and the second one is the one that is easy to forget.
 
@@ -120,32 +167,30 @@ square of one term is `(1/n) × (1/2)`, and there are `n` terms. Squared error r
 average loss at the start is `mean(y²) + 1/2` at every size. The Lean theorem
 [`expected_squared_error_at_start_has_no_width`](../the-blind-loss/Initialisation.lean) (the chapter [What the loss cannot see](../the-blind-loss/README.md)) proves it for any
 one-hidden-layer model whose output weights have mean square `outer_scale / width`; the step that each term has mean
-square `1/2` is **argued** here, because the average of `sin²` over a uniform phase is `1/2`. Measured: with 300 draws
-at each size, the means are 0.710, 0.700, 0.679, 0.714, 0.695, 0.693, 0.688 and 0.702 for 1, 2, 4, ..., 128 terms,
-against the exact `0.705`, every one within four standard errors.
+square `1/2` is **argued** here, because the average of `sin²` over a uniform phase is `1/2`. **Measured**, with 300
+draws at each size: the mean loss is within four standard errors of the exact value at every size (bottom left panel).
 
 The second part is what happens without the `1/n`. With the amplitudes drawn from `N(0, 1)` the mean square of the
-output is `n/2`, so the loss at the start grows with `n`: 0.71 at one term and 64 at 128 terms. The claim is
+output is `n/2`, so the loss at the start grows with `n` (the grey line of the same panel). The claim is
 about a model whose output weights are scaled the standard way. A model that is not scaled does start with a higher
 loss as it grows, and then "closer but no better" is false: closer and worse.
 
-## Claim 4: a small shift fits any target
+### Claim 4: a small shift fits any target
 
 *Prediction, written before the run:* the share of labels the model cannot reach at all is under 10% for `n ≥ 8`, and
 for the reachable labels the 95th percentile of the shift stays below `3 × π / n`.
 
 *Result:* the first part held and the second did not, and that is a finding. A random sum of sines does not reach every
-label: at one term, 33% of the labels are outside its range, at two 8%, at four 6%, at eight 1%, and from 32 terms on
-none. For the labels it can reach, the median shift is `0.6 × π / n`, but the tail is longer: the 95th percentile is
-between `3.4 × π / n` and `4.3 × π / n` for sizes 8 to 128. The reason is the top and bottom of the model's range: the
-extreme heights of a sum of sines are reached at few places, so a label near an extreme can be a long way from the
-nearest input that hits it. The `π / frequency` of the chapter [The theorem for sines](../the-sine/README.md) holds because a single sine passes every height in its band
-twice a wave. A sum has no such guarantee. The shift still falls like `1/n`, so the nearness is real, but the constant is
-about four times that of the single sine in the worst 5% of points.
+label: with few terms many labels are outside its range, and with many terms none is (bottom right panel). For the
+labels it can reach, the median shift falls like `1/n`, but the 95th percentile is above `3 × π / n` from 8 terms on.
+The reason is the top and bottom of the model's range: the extreme heights of a sum of sines are reached at few places,
+so a label near an extreme can be a long way from the nearest input that hits it. The `π / frequency` of the chapter
+[The theorem for sines](../the-sine/README.md) holds because a single sine passes every height in its band twice a wave.
+A sum has no such guarantee.
 
 ## Does it learn faster?
 
-This is the question of the chapter [Two distances](../two-distances/README.md) about learning, and the only part of the chapter that is neither a bound nor a
+This is the question of the chapter [Two distances](../two-distances/README.md) about learning, and the only part of the page that is neither a bound nor a
 statement about the start: does a model that starts nearer reach a low loss in fewer steps? The test is plain
 full-batch gradient descent on squared error at one learning rate (0.05), five runs of each size, 4000 steps, 40 data
 points from `0.6 sin(x) + 0.3 sin(3x + 1)` plus noise. A run counts as done at a loss of 0.05.
@@ -156,24 +201,34 @@ points from `0.6 sin(x) + 0.3 sin(3x + 1)` plus noise. A run counts as done at a
 standard errors) and five training runs of each size. A run that did not reach the loss is plotted at 4000.*
 
 The left side is the theorem at work: a bigger model starts nearer to the data and no lower in loss. The right side is
-**measured**, not proved. The median number of steps was 186 with one term, 133 with two, 111 with four, 155 with eight,
-133 with sixteen, 57 with thirty-two and 19 with sixty-four. The target has a third frequency that the one-term and the
-two-term model cannot fit, so their best loss is about 0.045, close to the 0.05 threshold: they measure that floor, and
-not the speed of a small model (one two-term run did not reach 0.05 in 4000 steps). From four terms on, the steps do
-not fall steadily: the model with 8 terms is slower than the one with 4. The fall comes only from 32 terms, where the
-number of steps drops from over a hundred to under sixty. So the answer is: yes for a large model, and not in a steady
-way for a small one.
+**measured**, not proved. The models of 32 and 64 terms need fewer steps than any smaller one. Below that size the
+count does not fall steadily. The target has a third frequency that the one-term and the two-term model cannot fit, so
+their best loss is close to the threshold: they measure that floor, and not the speed of a small model. So the answer
+is: yes for a large model, and not in a steady way for a small one.
 
 ![Bars of the nearest distance and the average loss before training and after 4000 steps, for models of 1 to 64 terms. Log scales.](before-and-after-training.png)
 
 *Graph drawn by `a_model_that_learns.ipynb`: mean of five runs for the values after training, 300 draws for the
 loss before it.*
 
-After 4000 steps the mean loss is 0.044 with one term, 0.002 with four and 0.0001 with 64. Training also changes
-the slope limit: from 2 to 16 terms it falls (28.5 to 3.3 at 16 terms), and at 32 and 64 terms it stays high (73 to
-59 and 217 to 169). So the steepness the model starts with is not always the steepness it ends with. This is
-five runs of full-batch gradient descent at one learning rate on one kind of data. It shows the shape of the effect. It
-does not say how fast any real network trains.
+Training brings the loss far down at every size from four terms on. It also changes the slope limit: from 2 to 16
+terms it falls a lot, and at 32 and 64 terms it stays high (the lines printed by the training cell of the notebook).
+So the steepness the model starts with is not always the steepness it ends with. This is five runs of full-batch
+gradient descent at one learning rate on one kind of data. It shows the shape of the effect. It does not say how fast
+any real network trains.
+
+## What it explains
+
+Adding parameters to this model makes it start closer to the data without starting lower in loss, which is the
+first two claims of the conjecture coming apart for a model that can be trained. The part that rests on a proof is what
+nearness needs: a sum of sines can be near a label it gets wrong only if its slope limit is large. The rest is
+measurement on one kind of data.
+
+## How this meets the squiggly line
+
+It uses slope (the chapter [Slope](../slope/README.md)), nearness and the shift (the chapter
+[Nearness](../nearness/README.md)) and averages over a random start (the chapter
+[What the loss cannot see](../the-blind-loss/README.md)).
 
 ## Robustness, spectral bias and double descent
 
@@ -182,17 +237,6 @@ does not say how fast any real network trains.
 **Double descent**
 
 Double descent is **open** for the sine model. The notebook trains models of 1 to 64 terms on 40 points and reports the loss on the training points only, so it shows no test error. A model of 20 terms has 40 parameters, as many as there are points, and that is where a peak would be. The test is to fit noisy points with sizes around 20 terms and score fresh ones, as the chapter [Double descent](../../connection-to-double-descent/double-descent/README.md) does for its models. With the phases held fixed and only the sine and cosine weights trained, the same family is linear in its weights, and for that model the peak is measured in the chapter [The kernel](../../why-networks-obey-it/the-kernel/README.md#double-descent).
-
-## What is not shown
-
-- **The squiggle is built in.** The sine model is squigglier with more terms because we gave the extra terms higher
-  frequencies. That is no evidence about networks with random weights, where whether more parameters give a
-  squigglier curve is the open half of the Parameters claim of the chapter [Two distances](../two-distances/README.md).
-- **Width, not depth.** Nothing here varies the number of layers. The chapter [Folds](../../connection-to-the-wind-tunnel/folds/README.md) does, for ReLU networks.
-- **One start, one data set, one learning rate.** The amplitudes are Gaussian and the data are one smooth target
-  with a little noise.
-- **A loss that reads one input at a time.** Squared error does; claim 3 does not cover a loss that reads two inputs
-  at once.
 
 ## Habits of training
 
@@ -215,6 +259,17 @@ questions have answers. **n/a** means the question cannot be asked of this model
 | Edge of stability | open | Every run uses one learning rate, 0.05. The largest stable one is not looked for ([the edge of stability](../../connection-to-how-training-works/edge-of-stability/README.md)). |
 | Same kernel | open | The kernel of this model moves as the phases train, so "the same kernel" is a statement about the start only, and it is not tested ([same kernel](../../connection-to-similarity-and-counting/same-kernel-early-access/README.md)). |
 
+## What is not shown
+
+- **The squiggle is built in.** The sine model is squigglier with more terms because we gave the extra terms higher
+  frequencies. That is no evidence about networks with random weights, where whether more parameters give a
+  squigglier curve is the open half of the Parameters claim of the chapter [Two distances](../two-distances/README.md).
+- **Width, not depth.** Nothing here varies the number of layers. The chapter [Folds](../../connection-to-the-wind-tunnel/folds/README.md) does, for ReLU networks.
+- **One start, one data set, one learning rate.** The amplitudes are Gaussian and the data are one smooth target
+  with a little noise.
+- **A loss that reads one input at a time.** Squared error does; claim 3 does not cover a loss that reads two inputs
+  at once.
+
 ## Run it yourself
 
 [`a_model_that_learns.ipynb`](a_model_that_learns.ipynb) runs every check above, from the folder of this page:
@@ -225,16 +280,16 @@ PYTHONPATH=../../utils jupyter nbconvert --to notebook --execute --inplace a_mod
 
 It takes a few minutes on a CPU. Claim 1 held at all 19200 pairs of a model and a data point, with a smallest slack of
 `5.7e-12` for the lower bound and `2.2e-10` for the shift. The slope sandwich held at the start, at step 2000 and the end
-of all 35 training runs, up to rounding. Claim 3 held within four standard errors at every size. The predictions for claim 4 are the one
+of all 35 training runs, up to rounding. Claim 3 held within four standard errors at every size. The prediction for claim 4 is the one
 that failed: the 95th percentile was above `3 × π / n`.
 
 ## Check yourself
 
-1. A sine model has two terms, with amplitudes 1 and 0.5. What is its slope limit?
+1. A sine model has two terms, with amplitudes 0.5 and 2. What is its slope limit?
 2. A data point has vertical error 2 to this model. What is the lower bound on its nearest distance?
 3. Why does the loss at the start grow with the number of terms when the amplitudes are drawn from `N(0, 1)`?
 
-**Answers.** (1) `1 × 1 + 2 × 0.5 = 2`. (2) `2 / √(1 + 2²)`, about 0.89. (3) Each term has mean square `1/2` at any
+**Answers.** (1) `1 × 0.5 + 2 × 2 = 4.5`. (2) `2 / √(1 + 4.5²)`, about 0.43. (3) Each term has mean square `1/2` at any
 input, and the terms are independent with mean zero, so the mean square of the sum is `n/2`. With variance `1/n` the
 `n` cancels.
 
@@ -258,5 +313,3 @@ prediction and some measurements.
   **proved**.
 - **Known.** A trainable truncated Fourier series, which is a network with one hidden layer of
   sine units. Output weights of variance one over the width keep the size of the output level.
-
-Previous: [The theorem for sines](../the-sine/README.md) · Next: [Two distances](../two-distances/README.md)

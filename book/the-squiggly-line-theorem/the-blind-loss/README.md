@@ -403,14 +403,14 @@ Sections 3 to 5 are about one hidden layer. A practitioner wants to know about d
 
 ![Two sets of horizontal bars for eight networks. Squared error at step 0 lies close to the dotted line at 1.5 for every network. Absolute error runs from 0.945 to 0.986: lowest for the narrow and deep ReLU networks.](start-across-structures.png)
 
-- Squared error is the same: every network is within 0.025 of 1.5, on both targets (prediction H1a, passed). That a deeper ReLU network with this scaling keeps a mean square of 1 is **recollected** [@he2015delving] and measured here, not proved here.
+- Squared error is the same: every network is within 0.025 of 1.5, on both targets (prediction H1a, passed). That a deeper ReLU network with this scaling keeps its mean square at every depth [@he2015delving] is **proved** [below](#also-proved-two-moments-any-depth-and-the-output-bias).
 - The sine networks of frequency 1 and 12 have a mean slope 11.8 times apart and absolute errors 0.0017 apart (H1c, passed). Their phases are uniform, so their marginals agree by the argument of Section 6 (**argued** for a sum of sines; the Lean theorem is about one sine).
 - The control, weights drawn with no scaling, gives an error about 10⁸ times larger at 4 layers of 256 than at 1 layer of 4.
 - The prediction that absolute error would differ across networks by more than 0.05 **failed** (H1b): the spread was 0.040. The narrow and deep networks do sit lower, by more than their standard errors, which is a reading made after the run. It fits the picture of Section 3: matched mean square does not mean matched shape.
 
 An earlier measurement agrees: two hidden layers, He initialisation, 200 networks of each width from 4 to 1024, mean errors 1.02 to 1.10 against a predicted 1.03 ([`initial_mse.ipynb`](initial_mse.ipynb), **measured**).
 
-**What a bias on the output does.** PyTorch's default initialisation has a bias on the last layer. It is outside the theorems. With one input and one hidden layer, the mean error is 0.50 at width 4 and 0.41 at width 1024 (**measured**, 300 networks each). The last bias is uniform within `1 / √width`, independent of the rest, with mean zero, so it adds its variance `1 / (3 × width)` to the squared error (**argued**). Without it, the theorem of Section 4 gives `1/3 + 2/27 = 0.407` at every width: the mean square of the labels, plus `outer_scale = 1/3` times a hidden mean square of `2/9` (**argued**: this arithmetic is not in Lean). Both were measured with 4,000 networks of each width:
+**What a bias on the output does.** PyTorch's default initialisation has a bias on the last layer. It is outside the theorems. With one input and one hidden layer, the mean error is 0.50 at width 4 and 0.41 at width 1024 (**measured**, 300 networks each). The last bias is uniform within `1 / √width`, independent of the rest, with mean zero, so it adds its variance `1 / (3 × width)` to the squared error (that a bias of mean zero adds its mean square is **proved**, [below](#also-proved-two-moments-any-depth-and-the-output-bias); the number `1 / (3 × width)` is **argued**). Without it, the theorem of Section 4 gives `1/3 + 2/27 = 0.407` at every width: the mean square of the labels, plus `outer_scale = 1/3` times a hidden mean square of `2/9` (**argued**: this arithmetic is not in Lean). Both were measured with 4,000 networks of each width:
 
 | width | 4 | 16 | 64 | 256 | 1024 |
 |---|---|---|---|---|---|
@@ -442,11 +442,82 @@ Why the first step can see what step zero cannot (**argued**): one step of gradi
 
 ## 12. What to do with it
 
-- Use the loss at step zero as a sanity check of the weight scale. Compare it with `mean(label²) + mean(output²)`. With mean-zero output weights and squared error that is what it should be (**proved** for one hidden layer, Section 4; **measured** for deeper ReLU networks).
+- Use the loss at step zero as a sanity check of the weight scale. Compare it with `mean(label²) + mean(output²)`. With mean-zero output weights and squared error that is what it should be (**proved** for one hidden layer, Section 4, and for ReLU layers of any depth without biases, [below](#also-proved-two-moments-any-depth-and-the-output-bias)).
 - Do not choose between architectures or widths by their loss at step zero. It cannot rank them (**proved** for shared marginals, Section 7; **measured** in Section 10).
 - A step-zero error far above that value points to the weight scale, or to a bias on the output (**measured**: the unscaled control and the PyTorch bias).
 - With another loss, such as absolute error, equal mean square is not enough for equal loss (**measured**, Section 3).
 - To compare how two starts will learn, run a few steps, and look at more than one horizon. In the rough-target run, the order at step 100 was the reverse of the order at step 1000 (**measured**).
+
+## Also proved: two moments, any depth, and the output bias
+
+Three statements that were argued or measured above are now in [`DeepStart.lean`](DeepStart.lean) (**proved**).
+
+**Equal mean and mean square give equal expected squared error**, for any two random outputs, whatever made them.
+
+```lean
+theorem outputs_with_equal_first_two_moments_have_equal_expected_squared_error
+    {Draws OtherDraws : Type*} [MeasurableSpace Draws] [MeasurableSpace OtherDraws]
+    {law : Measure Draws} {other_law : Measure OtherDraws}
+    [IsProbabilityMeasure law] [IsProbabilityMeasure other_law]
+    {output : Draws → ℝ} {other_output : OtherDraws → ℝ}
+    (output_is_square_integrable : MemLp output 2 law)
+    (other_is_square_integrable : MemLp other_output 2 other_law)
+    (equal_means : ∫ draw, output draw ∂law = ∫ draw, other_output draw ∂other_law)
+    (equal_mean_squares :
+      ∫ draw, output draw ^ 2 ∂law = ∫ draw, other_output draw ^ 2 ∂other_law)
+    (label : ℝ) :
+    ∫ draw, (label - output draw) ^ 2 ∂law
+      = ∫ draw, (label - other_output draw) ^ 2 ∂other_law := by
+```
+
+It is true because the squared error is `label² − 2 label × output + output²`, and its average reads two numbers.
+
+**A ReLU network of any depth has expected squared output `2 × |x|² / d_in`.** `d_in` is the width of the input. The weights of each layer have mean square `2 / width below`, are uncorrelated within a unit, keep their law under a change of sign, and are independent of the other layers. There are no biases. He Gaussian weights are of this kind.
+
+```lean
+theorem a_relu_network_of_any_depth_has_expected_squared_output_twice_the_squared_input_over_width
+    {Draws : Type*} [MeasurableSpace Draws] {law : Measure Draws}
+    [IsProbabilityMeasure law]
+    (weights : ∀ k, Draws → Fin (width (k + 1)) → Fin (width k) → ℝ)
+    (weights_are_measurable : ∀ k, Measurable (weights k))
+    (layers_are_independent : iIndepFun weights law)
+    (depth : ℕ)
+    (widths_are_positive : ∀ k ≤ depth, 0 < width k)
+    (weights_are_uncorrelated : ∀ k ≤ depth, ∀ unit,
+      HAS_UNCORRELATED_WEIGHTS law (fun i draw => weights k draw unit i)
+        (2 / width k))
+    (weights_are_symmetric : ∀ k ≤ depth, ∀ unit,
+      law.map (fun draw i => -weights k draw unit i)
+        = law.map (fun draw i => weights k draw unit i))
+    (input : Fin (width 0) → ℝ) (output_unit : Fin (width (depth + 1))) :
+    let hidden := fun draw =>
+      RUN_RELU_LAYERS width input (fun k => weights k draw) depth
+    let output := fun draw => ∑ i, weights depth draw output_unit i * hidden draw i
+    let squared_input_length := ∑ i, input i ^ 2
+    ∫ draw, output draw ^ 2 ∂law = 2 * squared_input_length / width 0 := by
+```
+
+It is true because each layer, averaged with the layers below held fixed, keeps the mean of `|h|² / width`, and independence lets the layers below be averaged afterwards. The widths cancel at every layer.
+
+![Mean squared output times input width over squared input length, against the number of hidden layers from 0 to 6, on a log axis. With variance two over width the points lie on the line at 2. With variance one over width they halve at every layer.](deep-start.png)
+
+**Measured** ([`deep_start.ipynb`](deep_start.ipynb), 100 000 draws per depth, one seed, [prediction](PREDICTIONS-deep-start.md) held): every ratio within 1.1% of 2; the control with variance `1 / width` was 0.063 at depth 4.
+
+**An output bias adds its mean square.** If the bias has mean zero and is independent of the rest of the output, the cross term averages to zero.
+
+```lean
+theorem an_output_bias_of_mean_zero_adds_its_mean_square_to_the_squared_error
+    {Draws : Type*} [MeasurableSpace Draws] {law : Measure Draws}
+    [IsProbabilityMeasure law] {output bias : Draws → ℝ}
+    (output_is_square_integrable : MemLp output 2 law)
+    (bias_is_square_integrable : MemLp bias 2 law)
+    (bias_is_independent : IndepFun output bias law)
+    (bias_has_mean_zero : ∫ draw, bias draw ∂law = 0) (label : ℝ) :
+    let error_without_bias := ∫ draw, (label - output draw) ^ 2 ∂law
+    let error_with_bias := ∫ draw, (label - (output draw + bias draw)) ^ 2 ∂law
+    let mean_square_of_bias := ∫ draw, bias draw ^ 2 ∂law
+    error_with_bias = error_without_bias + mean_square_of_bias := by
+```
 
 ## How this meets the squiggly line
 
@@ -456,7 +527,7 @@ The squiggly line theorem says a squiggly curve passes near any data. This page 
 
 - **Losses that are not of `label − output`.** Cross-entropy is covered by no theorem here (**argued**, and measured on two models).
 - **That the nearest distances differ under equal marginals.** Section 6 measures it for sines. No Lean theorem on this page compares two nearest distances.
-- **Depth.** The width theorems are for one hidden layer. That deeper networks keep the mean square is **recollected** and **measured**, not proved here.
+- **Depth.** The mean square of the output is **proved** at every depth for ReLU layers without biases. The theorems about labels and sines are for one hidden layer.
 - **Biases on the output, and initialisation fitted to data.** Both are outside the statements. The `1 / (3 × width)` excess and the value 0.407 are **argued** and measured.
 - **Sums of random-phase sines.** The Lean theorems are about one sine or one wave with one random phase.
 - **Widths do not share marginals.** A real network at two widths has different output shapes; only the mean and mean square agree (Section 3). The lemma of Section 8 does not apply across widths.
@@ -521,6 +592,9 @@ failed, and the start of training is measured.
   variance proportional to one over the width, the expected squared error does not depend on the
   width; the proof checked by Lean (`expected_squared_error_at_start_has_no_width`) was written
   for this book. **proved**.
+- **New proof in Lean.** Equal first two moments give equal expected squared error; a ReLU
+  network of any depth has expected squared output `2 |x|² / d_in` (He et al. 2015); a mean-zero
+  independent output bias adds its mean square. **proved**.
 - **Known.** An expected loss that reads one input at a time depends only on the one-point
   marginals of the random function, by linearity of expectation.
 - **Known.** Scaling the variance of the weights by one over the width keeps the size of the

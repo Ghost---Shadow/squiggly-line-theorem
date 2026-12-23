@@ -22,6 +22,9 @@ In `SquigglyLine/Theorem/`.
 | `RandomFunction`      | a randomly initialised model, its marginals, its expected cost |
 | `Conjecture`          | the original conjecture and the learning claim, as statements  |
 | `Sandwich`            | `vertical / √(1 + K²) ≤ nearest ≤ vertical`                    |
+| `QuantisedSandwich`   | the sandwich on whole numbers, with no axiom of choice         |
+| `FloatNotation`       | the sign for `Float`, a label only                             |
+| `WeightSpaceEditing`  | what moves in the function when a weight moves                 |
 | `Coverage`            | mean distance = uncovered mass integrated over tube radii      |
 | `Marginal`            | a regression loss sees only one-point marginals                |
 | `Oscillation`         | `nearest ≤ ρ` when `f` covers the labels within `ρ`; the warp  |
@@ -66,7 +69,9 @@ In `SquigglyLine/Networks/`.
 | `SineDepth` | bounded weights: one sine layer needs units exponential in the depth of a stack |
 | `DoubleDescent`   | a near fit is tame; travel is large only where the kernel is weak     |
 | `DoubleDescentShape` | the weakest strength dips where parameters equal training points |
+| `EggCartonFeatures` | travel never rises past the threshold, and the slope of each egg-carton feature |
 | `DoubleDescentNoise` | expected test error = clean error + noise variance × amplification; the peak and the second descent of the amplification |
+| `AmplificationByPattern` | the amplification of label noise is the sum over the patterns of use squared over strength |
 | `DoubleDescentSides` | which side of the peak is better: two lines in the noise variance; the best model on the left; one share of the noise per feature at the training inputs |
 | `LabelNoiseScores` | finding wrong labels: a linear score moves by the shift times one weight; a wrong label and a sharp curve give the same labels; test samples where left and right disagree decide; what a distilled student can drop of the noise |
 | `ContradictingLabels` | the same input with two labels: the loss is the loss against the mean labels plus the spread; cross-entropy is least at the share of each label; two copies a gap apart need a slope of the difference over the gap |
@@ -94,7 +99,9 @@ In `SquigglyLine/Supporting/Training/`.
 | `Reparam`         | rescaling: same function, flatter by `c²`, farther by `|c|`      |
 | `SmallSteps`      | a square-law loss over `N` steps is at most `c D² / N`           |
 | `WeightDecay`     | weight decay leaves `mu / (lam + mu)`; early stopping matches it |
+| `TravelSum`       | travel squared is the sum of residual squared over strength, and its mean under label noise; a new training row never raises the weakest strength |
 | `WhenToStop` | the best stop for one pattern (signal over signal plus noise), the discrepancy principle within a factor two, one step count for all patterns, stopping on held-out data |
+| `StoppingOpen` | the discrepancy principle with one threshold, the size of the held-out error, the error at new inputs, and a curve that dips twice |
 | `BatchSize`       | two small steps = one big step minus an `η²` cross-kernel term   |
 | `ComputeBudget`   | `A / N + B / D` with `N D` fixed is least when the terms balance |
 | `CrossEntropy`    | softmax loss pushes by prediction minus label; same kernel       |
@@ -106,6 +113,13 @@ In `SquigglyLine/Supporting/Training/`.
 | `StepRules`       | Adam's step is a sign; clipping caps travel; subspaces; rounding    |
 | `AdamW`           | decay inside Adam is rescaled away; outside it shrinks by `1 − η μ` |
 | `Optimisers`      | schedules multiply; condition number; momentum's edge; SGD on average |
+| `DiagonalPenalty` | how much of the curvature the diagonal penalty keeps           |
+| `PacBayes`        | the test loss of randomly shifted weights against their divergence |
+| `DeepFloor`       | the flattest scaling of the layers of a deep ReLU network       |
+| `Climb`           | when the sharpness rises: two layers yes, a saturating unit no |
+| `ComingBack`      | a run that settles lands under the edge; two linear layers of any width come back |
+| `TurningTwice`    | a condition under which the error at new inputs turns twice |
+| `ReluStrengths`   | a ReLU layer on the circle: the smooth waves are the strong ones |
 | `Regularisers`    | lasso zeroes; input noise and adversarial training charge slope; mixup |
 
 ### What a fit does to new inputs
@@ -120,8 +134,13 @@ In `SquigglyLine/Supporting/NewInputs/`.
 | `ManyDirections` | bias and variance over many directions; the best floor for two; the best decay of a ridge fit |
 | `Forgetting`        | a new task changes old errors through the cross kernel only      |
 | `Steadfastness` | the stubbornness order of patterns and the steadfastness order of points as definitions; when the set of the most steadfast points settles as the model grows |
+| `SteadfastOpened` | when points learned last resist longest, the influence of a point's own label, and the limits of `K[i, i]` |
 | `Pruning`           | pruning subtracts a kernel: slower, farther; when a ticket wins  |
 | `Dimple`            | gentle on the data manifold, steep off it: loss blind, fragile   |
+| `GaussianJunk`      | fitted noise with Gaussian features costs exactly `n / (D − n − 1)` |
+| `DimpleLayer`       | a first-layer weight that reads a zero coordinate does not train |
+| `CurvedSheetTraining` | on a curved sheet weight decay, noise and the worst step across act as on a flat one; on a sphere noise or a step along the tangent does not |
+| `LotteryRetraining` | the loss after the best retraining is weight² over twice its inverse-Hessian entry |
 | `Averaging`         | ensemble error = mean error − spread; the ideal denoiser averages |
 | `Neighbours`        | nearest-neighbour error ≤ slope × distance; k-means; contrastive   |
 | `Mixing`            | graph nets blur; noising schedule; augmentation; baseline; guidance |
@@ -135,6 +154,7 @@ In `SquigglyLine/Supporting/NetworkShape/`.
 | File                     | Contents                                                            |
 |--------------------------|---------------------------------------------------------------------|
 | `DepthSeparation`        | one hidden layer needs `2^(L+1) - 1` units to follow `L + 1` tent layers, and no fewer will do |
+| `SlopeOverError`  | for every slope some function costs one hidden layer at least slope over twice the error, less one, units |
 | `WaveAgainstRamps`       | one hidden layer needs a unit per half wave to follow a sine that is set by two numbers |
 | `UniversalApproximation` | `2n` ReLU units in one layer are within `2K / n` of `f`             |
 | `Capacity`               | storing arbitrary labels costs a parameter, or a bit, for each      |
@@ -209,6 +229,9 @@ In `SquigglyLine/Supporting/NetworkShape/`.
 | `Crossings` | a one-head layer crosses a level fewer times than it has tokens |
 | `BestStep` | no rate of a linear head on linear regression prompts beats `1 / (examples + width + 1)` |
 | `JensenAndDenoiserLimits` | Jensen for an averaged log loss; differing members make a blend strictly better; the two noise limits of the ideal denoiser; where its sampler can end |
+| `HeatRamp` | after heat the ramp cut off at the bound is the steepest curve of its class; the average capped distance in closed form |
+| `HeatWaveSum` | sums of waves after heat: the average distance, what vanishes and warps, the worst error over all phases |
+| `HeatSeveralInputs` | heat on inputs of any dimension: slope, cost, one wave, the noise charge |
 | `StopsAndGaps` | k-means moves points only finitely often; the gradient of the contrastive loss in the query; a spot of the cube far from a few points |
 | `WholeVectorsAndCooling` | ReLU on a vector has slope limit one; a certificate over every class; scaling an inner layer; softmax entropy does not rise as it is cooled; the distance to a set as a critic |
 | `RidgeAndGram` | both ridge matrices invert; leave-one-out from one solve; gradient descent gives the start plus kernels; a table of no negative strength is inner products |
@@ -231,6 +254,7 @@ one. The notes are in `book/notes/connections/`.
 | `ParityCounts` | the four claims of the parity network on the counts: both bits one count away |
 | `ClosePrimes`  | two close primes keep their wave from a label for a stretch longer than any reach |
 | `VariantRows`  | flat, vanishing, warp and slope limits that many models of the variants tables share |
+| `RandomInputClock` | on random inputs a squeezed model trains, in law, as the model trains on the target without the squeeze |
 | `SquigglesPerParameter` | squiggles per number: steps pay a unit each at any depth; one wave pays in the size of its frequency; a leaky ReLU layer is a ReLU layer plus a line |
 | `TestTimeCompute` | more samples at test time: averaging keeps the bias and divides the noise by the count; tries with an exact checker fail geometrically; a vote of three helps above one half |
 
@@ -251,6 +275,16 @@ one. The notes are in `book/notes/connections/`.
 | `RareCounts` | when a rare count is pulled below half way; fixed points of the smoothed step |
 | `StridedSamples` | strides on samples: the distance bound with sampling error; aliasing |
 | `RowOfBumpsInstance` | a row of bumps with a random shift meets the three conditions |
+| `Depth`               | a unit, layers of norm `g` and sigmoid stacks through depth    |
+| `DeepStart`           | the squared output of a ReLU network of any depth at the start |
+| `Moves`               | gradient descent is never farther than the travel; one input   |
+| `DecayAndSpare`       | descent with decay, spare features and the kept share          |
+| `UnderAndOver`        | under the momentum edge; the two swapped points                |
+| `HessianScale`        | the Hessian under rescaling; the sharpness of a chain          |
+| `Shares`              | repeated features; the share of noise a projection keeps       |
+| `Overlap`             | deleting one weight when features overlap                      |
+| `TestTimeOpen` | a vote of any number, the noisy checker on bell-curve numbers, and when one more loop beats more samples |
+| `LoopedAttention` | looped attention with token-dependent scores shrinks, with the input mixed in, while the share kept is small for the sharpness; past that it can spread two states |
 -/
 -- 0. How statements are written
 import «reading-the-proofs».«reading-a-proof».Style
@@ -259,6 +293,9 @@ import «the-squiggly-line-theorem».«two-distances».Defs
 import «the-squiggly-line-theorem».«the-blind-loss».RandomFunction
 import «the-squiggly-line-theorem».«two-distances».Conjecture
 import «the-squiggly-line-theorem».slope.Sandwich
+import «the-squiggly-line-theorem».slope.QuantisedSandwich
+import «the-squiggly-line-theorem».slope.FloatNotation
+import «connection-to-the-shape-of-a-network».«network-slope».WeightSpaceEditing
 import «the-squiggly-line-theorem».nearness.Coverage
 import «the-squiggly-line-theorem».«the-blind-loss».Marginal
 import «the-squiggly-line-theorem».nearness.Oscillation
@@ -272,6 +309,7 @@ import «the-squiggly-line-theorem».«any-function».Instances
 import «the-squiggly-line-theorem».«the-sine».SineInstance
 import «the-squiggly-line-theorem».«any-function».SqueezeRobustness
 import «the-squiggly-line-theorem».«any-function».SqueezeTraining
+import «the-squiggly-line-theorem».«any-function».RandomInputClock
 import «connection-to-egg-cartons».«the-egg-carton».EggCarton
 import «connection-to-egg-cartons».«the-egg-carton».EggCartonTheorem
 import «connection-to-egg-cartons».«the-egg-carton».HyperEggCarton
@@ -303,6 +341,7 @@ import «connection-to-surfaces-and-waves».«a-stack-of-sine-layers».SineDepth
 import «details-travel».«travel-loss».TravelLoss
 import «connection-to-double-descent».«double-descent».DoubleDescent
 import «connection-to-egg-cartons».«double-descent-egg-carton».DoubleDescentShape
+import «connection-to-egg-cartons».«double-descent-egg-carton».EggCartonFeatures
 import «connection-to-double-descent».«double-descent».DoubleDescentNoise
 import «connection-to-double-descent».«double-descent».DoubleDescentSides
 import «connection-to-double-descent».«double-descent».LabelNoiseScores
@@ -323,7 +362,9 @@ import «fundamentals-classification».«cross-entropy».EdgeOfStability
 import «connection-to-regularisation-losses-and-games».symmetry.Reparam
 import «fundamentals-batches-small-steps-and-budgets».«batches-steps-and-budgets».SmallSteps
 import «connection-to-double-descent».«double-descent-as-the-travel-peak».WeightDecay
+import «connection-to-double-descent».«double-descent-as-the-travel-peak».TravelSum
 import «fundamentals-weight-decay-and-early-stopping».«weight-decay-and-early-stopping».WhenToStop
+import «fundamentals-weight-decay-and-early-stopping».«weight-decay-and-early-stopping».StoppingOpen
 import «fundamentals-batches-small-steps-and-budgets».«batches-steps-and-budgets».BatchSize
 import «fundamentals-batches-small-steps-and-budgets».«batches-steps-and-budgets».ComputeBudget
 import «fundamentals-the-perceptron-xor-and-no-free-lunch».perceptron.CrossEntropy
@@ -338,9 +379,16 @@ import «fundamentals-adam-adamw-and-clipping».«adam-and-clipping».StepRules
 import «fundamentals-adam-adamw-and-clipping».«adam-and-clipping».AdamW
 import «fundamentals-strong-directions-first».«spectral-bias».Optimisers
 import «fundamentals-strong-directions-first».«spectral-bias».StoppingTime
+import «fundamentals-strong-directions-first».«spectral-bias».TurningTwice
+import «fundamentals-strong-directions-first».«spectral-bias».ReluStrengths
 import «connection-to-how-training-works».«edge-of-stability».ProductModel
+import «connection-to-how-training-works».«edge-of-stability».ComingBack
+import «connection-to-how-training-works».«edge-of-stability».Climb
 import «connection-to-regularisation-losses-and-games».«flat-minima».LayerRescaling
+import «connection-to-regularisation-losses-and-games».«flat-minima».PacBayes
+import «connection-to-regularisation-losses-and-games».«flat-minima».DeepFloor
 import «connection-to-generalisation-and-robustness».«pruning-and-forgetting».ForgettingRemedies
+import «connection-to-generalisation-and-robustness».«pruning-and-forgetting».DiagonalPenalty
 import «connection-to-the-shape-of-a-network».«mode-connectivity».ShuffledUnits
 import «fundamentals-dropout-noise-and-other-regularisers».«dropout-and-noise».Regularisers
 import «connection-to-regularisation-losses-and-games».symmetry.RmsNorm
@@ -363,18 +411,25 @@ import «fundamentals-skips-and-normalisation».«skip-and-norm».BypassAngle
 import «fundamentals-bias-and-variance».«bias-variance».BenignOverfitting
 import «fundamentals-bias-and-variance».«bias-variance».ManyDirections
 import «connection-to-double-descent».«noise-on-double-descent».BiasVariance
+import «connection-to-double-descent».«noise-on-double-descent».AmplificationByPattern
 import «connection-to-generalisation-and-robustness».«pruning-and-forgetting».Forgetting
 import «connection-to-generalisation-and-robustness».«stubborn-and-steadfast».Steadfastness
+import «connection-to-generalisation-and-robustness».«stubborn-and-steadfast».SteadfastOpened
 import «connection-to-generalisation-and-robustness».«fitting-the-noise-without-paying».Pruning
 import «connection-to-generalisation-and-robustness».«lottery-ticket».LotteryTicket
+import «connection-to-generalisation-and-robustness».«lottery-ticket».LotteryRetraining
 import «connection-to-generalisation-and-robustness».«the-dimpled-manifold».Dimple
 import «connection-to-generalisation-and-robustness».«dimpled-manifold».DimpleTraining
+import «connection-to-generalisation-and-robustness».«dimpled-manifold».CurvedSheetTraining
+import «connection-to-generalisation-and-robustness».«dimpled-manifold».DimpleLayer
 import «connection-to-generalisation-and-robustness».«fitting-the-noise-without-paying».JunkFeatures
+import «connection-to-generalisation-and-robustness».«fitting-the-noise-without-paying».GaussianJunk
 import «connection-to-transformers».«test-time-compute».Averaging
 import «connection-to-similarity-and-counting».neighbours.Neighbours
 import «connection-to-ensembles-and-diffusion».mixing.Mixing
 -- 3. Supporting material: the shape of a network
 import «connection-to-the-wind-tunnel».folds.DepthSeparation
+import «fundamentals-depth-against-width».«depth-against-width».SlopeOverError
 import «connection-to-the-shape-of-a-network».«squiggles-per-parameter».WaveAgainstRamps
 import «connection-to-the-wind-tunnel».folds.UniversalApproximation
 import «connection-to-the-shape-of-a-network».«kernel-trick».Capacity
@@ -399,9 +454,11 @@ import «connection-to-transformers».«positions-that-carry-over».LongContextB
 import «connection-to-transformers».«keeping-what-was-computed».LongContextState
 import «connection-to-transformers».«a-state-instead-of-a-context».RecurrentRate
 import «connection-to-transformers».«looped-transformers».LoopedNetworks
+import «connection-to-transformers».«looped-transformers».LoopedAttention
 import «connection-to-transformers».«positions-that-carry-over».LongContextPositions
 import «connection-to-double-descent».amplification.Amplification
 import «connection-to-transformers».«test-time-compute».TestTimeCompute
+import «connection-to-transformers».«test-time-compute».TestTimeOpen
 import «connection-to-transformers».«thinned-keys».ThinnedKeys
 import «connection-to-surfaces-and-waves».«the-wave-series».FourierSeries
 import «connection-to-gated-layers».«gated-layers».SwiGLU
@@ -411,6 +468,9 @@ import «connection-to-heat-and-smoothing».heat.HeatEquation
 import «connection-to-heat-and-smoothing».heat.HeatSandwich
 import «connection-to-heat-and-smoothing».heat.HeatExact
 import «connection-to-heat-and-smoothing».heat.HeatFourClaims
+import «connection-to-heat-and-smoothing».heat.HeatRamp
+import «connection-to-heat-and-smoothing».heat.HeatWaveSum
+import «connection-to-heat-and-smoothing».heat.HeatSeveralInputs
 import «connection-to-heat-and-smoothing».«a-denoiser-that-runs-heat-backwards».HeatBackwards
 import «connection-to-heat-and-smoothing».«a-denoiser-that-runs-heat-backwards».LinearDenoiser
 import «connection-to-heat-and-smoothing».«a-denoiser-that-runs-heat-backwards».MatrixDenoiser
@@ -488,3 +548,12 @@ import «connection-to-the-shape-of-a-network».«neural-collapse».Simplex
 import «connection-to-similarity-and-counting».«counting-six-fingers».RareCounts
 import «fundamentals-convolution».convolution.StridedSamples
 import «the-squiggly-line-theorem».«the-sine».RowOfBumpsInstance
+-- "If you train models": the pages proved (23 Dec 2026)
+import «fundamentals-signals-through-depth».«signals-through-depth».Depth
+import «the-squiggly-line-theorem».«the-blind-loss».DeepStart
+import «connection-to-generalisation-and-robustness».«pruning-and-forgetting».Moves
+import «fundamentals-weight-decay-and-early-stopping».«weight-decay-and-early-stopping».DecayAndSpare
+import «connection-to-how-training-works».«edge-of-stability».UnderAndOver
+import «connection-to-regularisation-losses-and-games».«flat-minima».HessianScale
+import «connection-to-generalisation-and-robustness».«fitting-the-noise-without-paying».Shares
+import «connection-to-generalisation-and-robustness».«lottery-ticket».Overlap

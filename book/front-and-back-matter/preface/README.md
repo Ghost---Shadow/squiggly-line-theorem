@@ -47,41 +47,38 @@ statement disagree, the Lean statement is right.
 
 ## The parts
 
-- **Part I, the theorem (the chapters [The theorem for sines](../../the-squiggly-line-theorem/the-sine/README.md) to [The theorem for any function](../../the-squiggly-line-theorem/any-function/README.md)).** The chapter [The theorem for sines](../../the-squiggly-line-theorem/the-sine/README.md) states the theorem and
-  is the one to read: a squigglier curve is closer to the data, steeper by the
-  same factor, and no better at the start of training. The other chapters of
-  Part I are its details, in the order they are needed (the two distances, the
-  proofs of its three pieces, and the general case), and you can skip them.
-- **Part II, networks (the chapters [Folds](../../connection-to-the-wind-tunnel/folds/README.md) to [Layers as polarizers](../../connection-to-exotic-hardware-light-and-rubber/polarizers/README.md)).** What the theorem means for
-  neural networks: depth and folds, the distance the weights travel, the
-  kernel, the lift, and layers seen as polarizers.
-- **Part III, a map (the chapters [One factor, again and again](../../a-map/one-factor/README.md) to [New inputs](../../a-map/new-inputs/README.md)).** The handful of tools from
-  parts I and II, pointed at well-known results of deep learning. Four
-  short chapters, each the map of one of the parts that follow.
-- **Parts IV to VII, proof by proof (the chapters [The shortest trip](../../fundamentals-the-shortest-trip/the-shortest-trip/README.md) to [The dimpled manifold](../../connection-to-generalisation-and-robustness/the-dimpled-manifold/README.md)).** The same
-  ground again, slowly, one topic per chapter: training, architecture,
-  averages, and what a fitted model does on new inputs. This is where
-  the book meets the rest of deep-learning research.
-- **The chapter [What is not here](../../what-is-not-here/what-is-not-here/README.md)** says where the proofs stop.
-- **Part VIII, connections (the chapters [The waves of the primes](../../connection-to-famous-problems/the-waves-of-the-primes/README.md) to [The egg carton transformer](../../connection-to-egg-cartons/the-egg-carton-transformer/README.md)).** The same tools beside
-  other subjects: the Riemann zeta function and P versus NP (neither
-  chapter is a step towards solving its problem), the egg carton, sums of
-  waves, heat, gated layers, long context and the egg carton transformer.
-  They can be read after part II.
-- **Early access pages.** Between the chapters are the working notes
-  behind them, each at its place in the reading order and marked "Early
-  access" under its title. They are longer and less edited than the
-  chapters, and they will be rewritten as full pages. Skip them on a first
-  reading.
+The [contents](../../README.md) list every page in reading order. The groups, in that order:
+
+- **The theorem.** The pages from [The theorem for sines](../../the-squiggly-line-theorem/the-sine/README.md) to
+  [The theorem for any function](../../the-squiggly-line-theorem/any-function/README.md). The first states the theorem and is the one
+  to read: a squigglier curve is closer to the data, steeper by the same factor, and no better
+  at the start of training. The other pages of this group are its details, and you can skip them.
+- **Three connections.** Surfaces with two inputs, beginning with [The egg carton](../../connection-to-egg-cartons/the-egg-carton/README.md);
+  the wind tunnel, the picture of a ReLU network, beginning with [Folds](../../connection-to-the-wind-tunnel/folds/README.md);
+  and double descent, beginning with
+  [Double descent, as the travel peak](../../connection-to-double-descent/double-descent-as-the-travel-peak/README.md).
+- **The fundamentals.** One part for each topic of training and architecture, from the
+  perceptron to attention: where the book meets the rest of deep-learning research.
+- **More connections.** Transformers, how training works, generalisation, famous problems such
+  as the Riemann zeta function (the page is not a step towards solving it), surfaces and waves,
+  heat, gates, light and rubber.
+- **A map**, four short pages from [One factor, again and again](../../a-map/one-factor/README.md) to
+  [New inputs](../../a-map/new-inputs/README.md), then [Travel](../../why-networks-obey-it/travel/README.md).
+- **The back.** The details of the theorem, the folds, the travel and the kernel; how to read a
+  proof; [What is not here](../../what-is-not-here/what-is-not-here/README.md), which says where the proofs stop; and the
+  rules of thumb for a training run.
+- **Early access pages.** Some pages are working notes, marked "Early access" in the contents.
+  They are longer and less edited than the others. Skip them on a first reading.
 
 ## Four ways through
 
-- **The short way.** The chapters [The theorem for sines](../../the-squiggly-line-theorem/the-sine/README.md) to [The theorem for any function](../../the-squiggly-line-theorem/any-function/README.md). This is the theorem, start to finish.
-- **If you train models.** The chapters [Two distances](../../the-squiggly-line-theorem/two-distances/README.md), [Slope](../../the-squiggly-line-theorem/slope/README.md), [Travel](../../why-networks-obey-it/travel/README.md), [The kernel](../../why-networks-obey-it/the-kernel/README.md) and [One factor, again and again](../../a-map/one-factor/README.md), then pick from
-  part IV. Slope, travel and the one factor behind most training rules.
-- **If you came for one topic.** Read the chapters [The theorem for sines](../../the-squiggly-line-theorem/the-sine/README.md) to [Layers as polarizers](../../connection-to-exotic-hardware-light-and-rubber/polarizers/README.md) once. After that,
-  every chapter from 17 on stands on its own and says which earlier
-  chapters it needs.
+- **The short way.** The pages from [The theorem for sines](../../the-squiggly-line-theorem/the-sine/README.md) to
+  [The theorem for any function](../../the-squiggly-line-theorem/any-function/README.md). This is the theorem, start to finish.
+- **If you train models.** [Two distances](../../the-squiggly-line-theorem/two-distances/README.md), [Slope](../../the-squiggly-line-theorem/slope/README.md),
+  [Travel](../../why-networks-obey-it/travel/README.md), [The kernel](../../why-networks-obey-it/the-kernel/README.md) and [One factor, again and again](../../a-map/one-factor/README.md),
+  then pick from the fundamentals. Slope, travel and the one factor behind most training rules.
+- **If you came for one topic.** Read the pages of the theorem once. After that, go to the topic:
+  each page says which earlier pages it needs.
 - **If you want everything.** Straight through.
 
 ## Our contributions

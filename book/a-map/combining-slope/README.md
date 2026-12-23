@@ -2,7 +2,13 @@
 
 **In the repository:** the proofs and the notes of the parts that this page maps sit in the folders of the parts named in the contents.
 **You need:** the chapters [Slope](../../the-squiggly-line-theorem/slope/README.md) and [The theorem for any function](../../the-squiggly-line-theorem/any-function/README.md).
-**The proofs, one by one:** part V, the chapters [The slope of a network](../../connection-to-the-shape-of-a-network/the-slope-of-a-network/README.md) to [The landscape: connected fits and collapsed classes](../../connection-to-the-shape-of-a-network/the-landscape/README.md).
+**The proofs, one by one:** the chapters [The slope of a network](../../connection-to-the-shape-of-a-network/the-slope-of-a-network/README.md) to [The landscape: connected fits and collapsed classes](../../connection-to-the-shape-of-a-network/the-landscape/README.md).
+
+> **Why it matters.** Every network design has to answer what it does to slope, and there are only a few
+> answers.
+>
+> **Where it fits.** A map page about slope, after [One factor, again and
+> again](../one-factor/README.md). [Averages](../averages/README.md) takes one of the answers.
 
 ## The idea
 

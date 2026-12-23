@@ -5,8 +5,9 @@ curved path with no hill.
 `ModeConnectivity.lean` (in the folder of the chapter on averages) proves that
 a model linear in its weights has no hill between two fits, and that the model
 `outer × inner` has one between a fit and its mirror image. This file answers
-two of the open items of the page: what shuffling the hidden units does, and
-whether two fits can be joined by a curved path.
+the open items of the page: what shuffling the hidden units does, what the
+straight line does in a network with an activation, and whether two fits can be
+joined by a curved path.
 
 The plain English of the proofs.
 
@@ -47,11 +48,37 @@ The plain English of the proofs.
   any continuous path from a positive outer weight to a negative one the outer
   weight is zero somewhere, by the intermediate value theorem, and there the
   output is zero. Width is what opened the way round.
+* **The hill of a network with an activation**
+  (`the_hill_of_a_network_with_an_activation_is_a_product_term_minus_a_bending_term`).
+  The blended outer weight times the blend of the two activations is the blend
+  of the two unit outputs, less `fraction × (1 − fraction)` times the
+  difference of the outer weights times the difference of the activations (the
+  product term). But the network does not blend the activations: it applies the
+  activation to the blended inner weight. The rest is how far the activation
+  bends away from its chord, times the blended outer weight (the bending term).
+  Add over units. Without an activation the bending term is zero and the product
+  term is the inner product of the hill between two wide fits.
+* **A slope limit of the activation bounds the hill**
+  (`the_hill_of_a_network_is_at_most_the_slope_limit_times_the_inner_differences`).
+  Both terms are at most the slope limit times the difference of the inner
+  weights: the activation moves by at most that much between two settings, and
+  it bends away from its chord by at most `2 × fraction × (1 − fraction)` of it.
+  Two networks with the same inner layer have no hill
+  (`two_networks_with_the_same_inner_layer_have_no_hill`, any activation).
+* **A curved path for any number of hidden units from two**
+  (`any_two_fits_with_two_or_more_hidden_units_are_joined_by_a_path_of_fits`).
+  Write `sum = (outer + inner) / 2` and `gap = (outer − inner) / 2`. A fit is
+  `‖sum‖² − ‖gap‖² = target`. For a positive target, shrink `gap` to zero and
+  stretch `sum` to keep the equation. What is left is `outer = inner` on a
+  sphere of radius `√target`, and a sphere in two or more dimensions is path
+  connected. For a negative target, turn the sign of `inner`. For the target
+  zero, shrink both layers to nothing.
 -/
 import Mathlib.Tactic
 import Mathlib.Analysis.InnerProductSpace.Basic
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 import Mathlib.Topology.Order.IntermediateValue
+import Mathlib.Analysis.Normed.Module.Connected
 import «reading-the-proofs».«reading-a-proof».Style
 
 namespace SquigglyLine
@@ -190,6 +217,347 @@ theorem with_one_hidden_unit_every_path_to_the_mirror_image_loses_the_target
       ⟨ends_negative.le, starts_positive.le⟩
   obtain ⟨fraction, fraction_in_range, outer_is_zero⟩ := the_outer_weight_passes_zero
   exact ⟨fraction, fraction_in_range, by rw [outer_is_zero, zero_mul]⟩
+
+/-- **The hill of a network with an activation.** One hidden layer, any
+activation, any two settings of the weights, one input. The output on the
+straight line is the blend of the two outputs, less a product of two
+differences, plus how far the activation bends away from its chord.
+
+When both networks fit the target, the blend of the two outputs is the
+target. -/
+theorem the_hill_of_a_network_with_an_activation_is_a_product_term_minus_a_bending_term
+    {Units : Type*} [Fintype Units]
+    (activation : ℝ → ℝ)
+    (first_outer first_inner second_outer second_inner : Units → ℝ)
+    (input fraction : ℝ) :
+    let blend := fun (first second : ℝ) => (1 - fraction) * first + fraction * second
+    let blended_outer := fun unit => blend (first_outer unit) (second_outer unit)
+    let blended_inner := fun unit => blend (first_inner unit) (second_inner unit)
+    let output := GET_NETWORK_OUTPUT activation blended_outer blended_inner input
+    let blend_of_the_two_outputs :=
+      blend (GET_NETWORK_OUTPUT activation first_outer first_inner input)
+        (GET_NETWORK_OUTPUT activation second_outer second_inner input)
+    let product_term :=
+      fraction * (1 - fraction)
+        * ∑ unit, (first_outer unit - second_outer unit)
+            * (activation (first_inner unit * input) - activation (second_inner unit * input))
+    let bending_term :=
+      ∑ unit, blended_outer unit
+        * (activation (blended_inner unit * input)
+            - blend (activation (first_inner unit * input))
+                (activation (second_inner unit * input)))   -- zero when the activation is a straight line
+    output = blend_of_the_two_outputs - product_term + bending_term := by
+  unfold_named_pieces
+  unfold GET_NETWORK_OUTPUT
+  simp only [Finset.mul_sum, ← Finset.sum_add_distrib, ← Finset.sum_sub_distrib]
+  refine Finset.sum_congr rfl (fun unit _ => ?_)
+  ring
+
+/-- **Two networks with the same inner layer have no hill**, whatever the
+activation: the output on the line is the blend of the two outputs. -/
+theorem two_networks_with_the_same_inner_layer_have_no_hill
+    {Units : Type*} [Fintype Units]
+    (activation : ℝ → ℝ)
+    (first_outer second_outer shared_inner : Units → ℝ)
+    (input fraction : ℝ) :
+    let blend := fun (first second : ℝ) => (1 - fraction) * first + fraction * second
+    let blended_outer := fun unit => blend (first_outer unit) (second_outer unit)
+    let output := GET_NETWORK_OUTPUT activation blended_outer shared_inner input
+    let blend_of_the_two_outputs :=
+      blend (GET_NETWORK_OUTPUT activation first_outer shared_inner input)
+        (GET_NETWORK_OUTPUT activation second_outer shared_inner input)
+    output = blend_of_the_two_outputs := by
+  unfold_named_pieces
+  unfold GET_NETWORK_OUTPUT
+  simp only [Finset.mul_sum, ← Finset.sum_add_distrib]
+  refine Finset.sum_congr rfl (fun unit _ => ?_)
+  ring
+
+/-- **The hill of a network is at most the slope limit of the activation times
+the differences of the inner layers.** -/
+theorem the_hill_of_a_network_is_at_most_the_slope_limit_times_the_inner_differences
+    {Units : Type*} [Fintype Units]
+    {activation : ℝ → ℝ} {slope_limit : NNReal}
+    (activation_has_the_slope_limit : LipschitzWith slope_limit activation)
+    (first_outer first_inner second_outer second_inner : Units → ℝ)
+    (input : ℝ) {fraction : ℝ}
+    (fraction_nonneg : 0 ≤ fraction)
+    (fraction_le_one : fraction ≤ 1) :
+    let blend := fun (first second : ℝ) => (1 - fraction) * first + fraction * second
+    let blended_outer := fun unit => blend (first_outer unit) (second_outer unit)
+    let blended_inner := fun unit => blend (first_inner unit) (second_inner unit)
+    let output := GET_NETWORK_OUTPUT activation blended_outer blended_inner input
+    let blend_of_the_two_outputs :=
+      blend (GET_NETWORK_OUTPUT activation first_outer first_inner input)
+        (GET_NETWORK_OUTPUT activation second_outer second_inner input)
+    let limit_of_the_hill :=
+      fraction * (1 - fraction) * slope_limit * |input|
+        * ∑ unit, (|first_outer unit - second_outer unit| + 2 * |blended_outer unit|)
+            * |first_inner unit - second_inner unit|
+    |output - blend_of_the_two_outputs| ≤ limit_of_the_hill := by
+  unfold_named_pieces
+  have the_other_fraction_nonneg : 0 ≤ 1 - fraction := by linarith
+  have the_activation_moves_at_most :
+      ∀ first second : ℝ, |activation first - activation second|
+        ≤ slope_limit * |first - second| := by
+    intro first second
+    have moved := activation_has_the_slope_limit.dist_le_mul first second
+    rwa [Real.dist_eq, Real.dist_eq] at moved
+  have one_unit :
+      ∀ unit,
+        |((1 - fraction) * first_outer unit + fraction * second_outer unit)
+              * (activation
+                    (((1 - fraction) * first_inner unit + fraction * second_inner unit) * input)
+                  - ((1 - fraction) * activation (first_inner unit * input)
+                      + fraction * activation (second_inner unit * input)))
+            - fraction * (1 - fraction)
+              * ((first_outer unit - second_outer unit)
+                  * (activation (first_inner unit * input)
+                      - activation (second_inner unit * input)))|
+          ≤ fraction * (1 - fraction) * slope_limit * |input|
+              * ((|first_outer unit - second_outer unit|
+                    + 2 * |(1 - fraction) * first_outer unit + fraction * second_outer unit|)
+                  * |first_inner unit - second_inner unit|) := by
+    intro unit
+    set first_point := first_inner unit * input with first_point_is
+    set second_point := second_inner unit * input with second_point_is
+    set blended_point :=
+      ((1 - fraction) * first_inner unit + fraction * second_inner unit) * input
+      with blended_point_is
+    set inner_move := (slope_limit : ℝ) * (|first_inner unit - second_inner unit| * |input|)
+      with inner_move_is
+    have to_first : |activation blended_point - activation first_point|
+        ≤ fraction * inner_move := by
+      refine (the_activation_moves_at_most _ _).trans (le_of_eq ?_)
+      rw [show blended_point - first_point
+          = fraction * ((second_inner unit - first_inner unit) * input) by
+            rw [blended_point_is, first_point_is]; ring,
+        abs_mul, abs_mul, abs_of_nonneg fraction_nonneg, abs_sub_comm, inner_move_is]
+      ring
+    have to_second : |activation blended_point - activation second_point|
+        ≤ (1 - fraction) * inner_move := by
+      refine (the_activation_moves_at_most _ _).trans (le_of_eq ?_)
+      rw [show blended_point - second_point
+          = (1 - fraction) * ((first_inner unit - second_inner unit) * input) by
+            rw [blended_point_is, second_point_is]; ring,
+        abs_mul, abs_mul, abs_of_nonneg the_other_fraction_nonneg, inner_move_is]
+      ring
+    set bend := activation blended_point
+        - ((1 - fraction) * activation first_point + fraction * activation second_point)
+      with bend_is
+    have the_bend_is_small : |bend| ≤ 2 * (fraction * (1 - fraction)) * inner_move := by
+      have split : bend
+          = (1 - fraction) * (activation blended_point - activation first_point)
+            + fraction * (activation blended_point - activation second_point) := by
+        rw [bend_is]; ring
+      rw [split]
+      refine (abs_add_le _ _).trans ?_
+      rw [abs_mul, abs_mul, abs_of_nonneg fraction_nonneg,
+        abs_of_nonneg the_other_fraction_nonneg]
+      have first_part := mul_le_mul_of_nonneg_left to_first the_other_fraction_nonneg
+      have second_part := mul_le_mul_of_nonneg_left to_second fraction_nonneg
+      linarith
+    have the_activations_differ_little :
+        |activation first_point - activation second_point| ≤ inner_move := by
+      refine (the_activation_moves_at_most _ _).trans (le_of_eq ?_)
+      rw [show first_point - second_point = (first_inner unit - second_inner unit) * input by
+        rw [first_point_is, second_point_is]; ring, abs_mul]
+    set blended_outer_here :=
+      (1 - fraction) * first_outer unit + fraction * second_outer unit
+    set outer_difference := first_outer unit - second_outer unit
+    refine (abs_sub _ _).trans ?_
+    rw [abs_mul blended_outer_here, abs_mul (fraction * (1 - fraction)),
+      abs_mul fraction, abs_mul outer_difference,
+      abs_of_nonneg fraction_nonneg, abs_of_nonneg the_other_fraction_nonneg]
+    have bending_part :=
+      mul_le_mul_of_nonneg_left the_bend_is_small (abs_nonneg blended_outer_here)
+    have product_part :=
+      mul_le_mul_of_nonneg_left
+        (mul_le_mul_of_nonneg_left the_activations_differ_little (abs_nonneg outer_difference))
+        (mul_nonneg fraction_nonneg the_other_fraction_nonneg)
+    refine (add_le_add bending_part product_part).trans (le_of_eq ?_)
+    rw [inner_move_is]
+    ring
+  have the_hill_is_a_sum :
+      GET_NETWORK_OUTPUT activation
+          (fun unit => (1 - fraction) * first_outer unit + fraction * second_outer unit)
+          (fun unit => (1 - fraction) * first_inner unit + fraction * second_inner unit) input
+        - ((1 - fraction) * GET_NETWORK_OUTPUT activation first_outer first_inner input
+            + fraction * GET_NETWORK_OUTPUT activation second_outer second_inner input)
+        = ∑ unit,
+            (((1 - fraction) * first_outer unit + fraction * second_outer unit)
+              * (activation
+                    (((1 - fraction) * first_inner unit + fraction * second_inner unit) * input)
+                  - ((1 - fraction) * activation (first_inner unit * input)
+                      + fraction * activation (second_inner unit * input)))
+            - fraction * (1 - fraction)
+              * ((first_outer unit - second_outer unit)
+                  * (activation (first_inner unit * input)
+                      - activation (second_inner unit * input)))) := by
+    unfold GET_NETWORK_OUTPUT
+    simp only [Finset.mul_sum, ← Finset.sum_add_distrib, ← Finset.sum_sub_distrib]
+    refine Finset.sum_congr rfl (fun unit _ => ?_)
+    ring
+  rw [the_hill_is_a_sum, Finset.mul_sum]
+  exact (Finset.abs_sum_le_sum_abs _ _).trans (Finset.sum_le_sum (fun unit _ => one_unit unit))
+
+/-- The fits of a wide product model: the settings of the two layers whose inner
+product is the target.
+
+    PyTorch: `(outer * inner).sum() == target` -/
+def GET_FITS {Weights : Type*} [NormedAddCommGroup Weights] [InnerProductSpace ℝ Weights]
+    (target : ℝ) : Set (Weights × Weights) :=
+  {pair | inner ℝ pair.1 pair.2 = target}
+
+/-- The case of a positive target, which the other two cases lean on. -/
+theorem two_fits_of_a_positive_target_are_joined_by_a_path_of_fits
+    {Weights : Type*} [NormedAddCommGroup Weights] [InnerProductSpace ℝ Weights]
+    (two_or_more_units : 1 < Module.rank ℝ Weights)
+    {target : ℝ} (target_pos : 0 < target)
+    {first second : Weights × Weights}
+    (first_fits : first ∈ GET_FITS target)
+    (second_fits : second ∈ GET_FITS target) :
+    JoinedIn (GET_FITS target) first second := by
+  let balanced := fun weights : Weights => (weights, weights)
+  let sphere := Metric.sphere (0 : Weights) (Real.sqrt target)
+  have the_sphere_is_balanced_fits : Set.MapsTo balanced sphere (GET_FITS target) := by
+    intro weights on_sphere
+    have length : ‖weights‖ = Real.sqrt target := by
+      simpa [sphere] using on_sphere
+    show inner ℝ weights weights = target
+    rw [real_inner_self_eq_norm_sq, length, Real.sq_sqrt target_pos.le]
+  have every_fit_reaches_the_sphere :
+      ∀ pair ∈ GET_FITS (Weights := Weights) target,
+        ∃ weights ∈ sphere, JoinedIn (GET_FITS target) pair (balanced weights) := by
+    intro pair pair_fits
+    set sum := (1 / 2 : ℝ) • (pair.1 + pair.2) with sum_is
+    set gap := (1 / 2 : ℝ) • (pair.1 - pair.2) with gap_is
+    have the_fit_in_sum_and_gap : ‖sum‖ ^ 2 - ‖gap‖ ^ 2 = target := by
+      have fits : inner ℝ pair.1 pair.2 = target := pair_fits
+      rw [sum_is, gap_is, ← real_inner_self_eq_norm_sq, ← real_inner_self_eq_norm_sq]
+      simp only [real_inner_smul_left, real_inner_smul_right, inner_add_left, inner_add_right,
+        inner_sub_left, inner_sub_right]
+      rw [real_inner_comm pair.1 pair.2, ← fits]
+      ring
+    have sum_length_pos : 0 < ‖sum‖ := by
+      rcases (norm_nonneg sum).eq_or_lt with zero | positive
+      · rw [← zero] at the_fit_in_sum_and_gap
+        nlinarith [sq_nonneg ‖gap‖]
+      · exact positive
+    let stretch := fun step : ℝ =>
+      Real.sqrt (target + (1 - step) ^ 2 * ‖gap‖ ^ 2) / ‖sum‖
+    let path := fun step : ℝ =>
+      (stretch step • sum + (1 - step) • gap, stretch step • sum - (1 - step) • gap)
+    have the_path_is_continuous : Continuous path := by
+      simp only [path, stretch]
+      fun_prop
+    have the_stretched_length :
+        ∀ step, ‖stretch step • sum‖ = Real.sqrt (target + (1 - step) ^ 2 * ‖gap‖ ^ 2) := by
+      intro step
+      rw [norm_smul, Real.norm_eq_abs, abs_of_nonneg (div_nonneg (Real.sqrt_nonneg _)
+        (norm_nonneg _)), div_mul_cancel₀ _ sum_length_pos.ne']
+    have the_path_stays_on_the_fits : ∀ step, path step ∈ GET_FITS (Weights := Weights) target := by
+      intro step
+      show inner ℝ (stretch step • sum + (1 - step) • gap)
+          (stretch step • sum - (1 - step) • gap) = target
+      have inside : 0 ≤ target + (1 - step) ^ 2 * ‖gap‖ ^ 2 := by
+        have := mul_nonneg (sq_nonneg (1 - step)) (sq_nonneg ‖gap‖)
+        linarith
+      have the_difference_of_squares :
+          inner ℝ (stretch step • sum + (1 - step) • gap)
+              (stretch step • sum - (1 - step) • gap)
+            = ‖stretch step • sum‖ ^ 2 - ‖(1 - step) • gap‖ ^ 2 := by
+        rw [← real_inner_self_eq_norm_sq, ← real_inner_self_eq_norm_sq,
+          inner_add_left, inner_sub_right, inner_sub_right,
+          real_inner_comm (stretch step • sum) ((1 - step) • gap)]
+        ring
+      have shrunk_gap : ‖(1 - step) • gap‖ ^ 2 = (1 - step) ^ 2 * ‖gap‖ ^ 2 := by
+        rw [norm_smul (1 - step) gap, mul_pow, Real.norm_eq_abs, sq_abs]
+      rw [the_difference_of_squares, the_stretched_length, Real.sq_sqrt inside, shrunk_gap]
+      ring
+    have it_starts_at_the_pair : path 0 = pair := by
+      have at_the_start : stretch 0 = 1 := by
+        have under_the_root : target + (1 - (0 : ℝ)) ^ 2 * ‖gap‖ ^ 2 = ‖sum‖ ^ 2 := by
+          rw [← the_fit_in_sum_and_gap]; ring
+        simp only [stretch, under_the_root, Real.sqrt_sq (norm_nonneg _),
+          div_self sum_length_pos.ne']
+      simp only [path, at_the_start, sub_zero, one_smul]
+      refine Prod.ext ?_ ?_
+      · show sum + gap = pair.1
+        rw [sum_is, gap_is]; module
+      · show sum - gap = pair.2
+        rw [sum_is, gap_is]; module
+    refine ⟨stretch 1 • sum, ?_, ?_⟩
+    · have length := the_stretched_length 1
+      simp only [sub_self, ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true, zero_pow, zero_mul,
+        add_zero] at length
+      simpa [sphere] using length
+    · have it_ends_balanced : path 1 = balanced (stretch 1 • sum) := by
+        simp [path, balanced]
+      refine JoinedIn.ofLine the_path_is_continuous.continuousOn it_starts_at_the_pair
+        it_ends_balanced ?_
+      rintro _ ⟨step, _, rfl⟩
+      exact the_path_stays_on_the_fits step
+  obtain ⟨first_end, first_end_on_sphere, first_reaches⟩ :=
+    every_fit_reaches_the_sphere first first_fits
+  obtain ⟨second_end, second_end_on_sphere, second_reaches⟩ :=
+    every_fit_reaches_the_sphere second second_fits
+  have across_the_sphere : JoinedIn sphere first_end second_end :=
+    (isPathConnected_sphere two_or_more_units 0 (Real.sqrt_nonneg target)).joinedIn
+      first_end first_end_on_sphere second_end second_end_on_sphere
+  have across_the_balanced_fits :
+      JoinedIn (GET_FITS target) (balanced first_end) (balanced second_end) :=
+    (across_the_sphere.map (by fun_prop : Continuous balanced).continuousOn).mono
+      the_sphere_is_balanced_fits.image_subset
+  exact first_reaches.trans (across_the_balanced_fits.trans second_reaches.symm)
+
+/-- **With two hidden units or more, any two fits are joined by a path of
+fits.** No activation. Every number of hidden units from two, every target. -/
+theorem any_two_fits_with_two_or_more_hidden_units_are_joined_by_a_path_of_fits
+    {Weights : Type*} [NormedAddCommGroup Weights] [InnerProductSpace ℝ Weights]
+    (two_or_more_units : 1 < Module.rank ℝ Weights)
+    (target : ℝ)
+    {first second : Weights × Weights}
+    (first_fits : first ∈ GET_FITS target)
+    (second_fits : second ∈ GET_FITS target) :
+    JoinedIn (GET_FITS target) first second := by
+  rcases lt_trichotomy target 0 with negative | zero | positive
+  · let turn_the_inner := fun pair : Weights × Weights => (pair.1, -pair.2)
+    have turned_fits :
+        ∀ (goal : ℝ) (pair : Weights × Weights),
+          pair ∈ GET_FITS goal → turn_the_inner pair ∈ GET_FITS (-goal) := by
+      intro goal pair pair_fits
+      show inner ℝ pair.1 (-pair.2) = -goal
+      rw [inner_neg_right]
+      exact congrArg Neg.neg pair_fits
+    have turned_path :
+        JoinedIn (GET_FITS (-target)) (turn_the_inner first) (turn_the_inner second) :=
+      two_fits_of_a_positive_target_are_joined_by_a_path_of_fits two_or_more_units
+        (neg_pos.mpr negative) (turned_fits target first first_fits)
+        (turned_fits target second second_fits)
+    have turned_back := turned_path.map (by fun_prop : Continuous turn_the_inner).continuousOn
+    have twice_is_nothing : ∀ pair, turn_the_inner (turn_the_inner pair) = pair := by
+      intro pair
+      simp [turn_the_inner]
+    rw [twice_is_nothing, twice_is_nothing] at turned_back
+    refine turned_back.mono ?_
+    rintro _ ⟨pair, pair_fits, rfl⟩
+    have back := turned_fits (-target) pair pair_fits
+    rwa [neg_neg] at back
+  · have every_fit_reaches_nothing :
+        ∀ pair ∈ GET_FITS (Weights := Weights) target, JoinedIn (GET_FITS target) pair 0 := by
+      intro pair pair_fits
+      let path := fun step : ℝ => (1 - step) • pair
+      refine JoinedIn.ofLine (f := path) (by fun_prop : Continuous path).continuousOn
+        (by simp [path]) (by simp [path]) ?_
+      rintro _ ⟨step, _, rfl⟩
+      show inner ℝ ((1 - step) • pair.1) ((1 - step) • pair.2) = target
+      have fits : inner ℝ pair.1 pair.2 = target := pair_fits
+      rw [real_inner_smul_left, real_inner_smul_right, fits, zero, mul_zero, mul_zero]
+    exact (every_fit_reaches_nothing first first_fits).trans
+      (every_fit_reaches_nothing second second_fits).symm
+  · exact two_fits_of_a_positive_target_are_joined_by_a_path_of_fits two_or_more_units
+      positive first_fits second_fits
 
 end ShuffledUnits
 

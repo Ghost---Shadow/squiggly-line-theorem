@@ -1,7 +1,13 @@
 # Looped transformers, as the wind tunnel in a loop
 
-**Proofs:** [`LoopedNetworks.lean`](LoopedNetworks.lean), with [`Depth.lean`](../../connection-to-the-wind-tunnel/folds/Depth.lean), [`Amplification.lean`](../../connection-to-double-descent/amplification/Amplification.lean), [`Attention.lean`](../../fundamentals-attention/attention/Attention.lean) and [`AttentionRate.lean`](../../fundamentals-attention/attention/AttentionRate.lean).
-**Experiments:** [`looped_networks.ipynb`](looped_networks.ipynb), [`looped_retained_outputs.ipynb`](looped_retained_outputs.ipynb).
+**Proofs:** [`LoopedNetworks.lean`](LoopedNetworks.lean) and [`LoopedAttention.lean`](LoopedAttention.lean), with [`Depth.lean`](../../connection-to-the-wind-tunnel/folds/Depth.lean), [`Amplification.lean`](../../connection-to-double-descent/amplification/Amplification.lean), [`Attention.lean`](../../fundamentals-attention/attention/Attention.lean) and [`AttentionRate.lean`](../../fundamentals-attention/attention/AttentionRate.lean).
+**Experiments:** [`looped_networks.ipynb`](looped_networks.ipynb), [`looped_retained_outputs.ipynb`](looped_retained_outputs.ipynb), [`looped_trained_model.ipynb`](looped_trained_model.ipynb).
+
+> **Why it matters.** A layer used again and again spends time instead of parameters. This page asks
+> what squiggliness that buys and what it costs in slope.
+>
+> **Where it fits.** The Parameters claim with the number of loops as the dial. [Test-time compute:
+> three ways to spend more on one question](../test-time-compute/README.md) continues it.
 
 > A looped network is one layer used again and again. The number of loops can
 > be chosen when the model is used, and the parameter count does not change
@@ -202,7 +208,8 @@ theorem the_tent_loop_fits_any_target_after_a_small_warp
     ∃ warp : ℝ → ℝ, ∀ input ∈ unit_interval,
       let stays_in_unit := warp input ∈ unit_interval
       let moves_a_little := |input - warp input| ≤ max_shift
-      let hits_the_target := RUN_LOOP APPLY_TENT loop_count (warp input) = target input
+      let hits_the_target := RUN_LOOP APPLY_TENT loop_count (warp input)
+          = target input
       stays_in_unit ∧ moves_a_little ∧ hits_the_target :=
 ```
 
@@ -372,7 +379,8 @@ theorem scaling_the_retained_outputs_does_not_change_what_a_readout_can_reach
     (input : ℝ) :
     let rescaled_weights : ℕ → ℝ := fun loop => weights loop / scales loop
     ∑ loop ∈ Finset.range loop_count,
-        rescaled_weights loop * (scales loop * RUN_LOOP APPLY_TENT (loop + 1) input)
+        rescaled_weights loop
+            * (scales loop * RUN_LOOP APPLY_TENT (loop + 1) input)
       = READ_RETAINED_TENT_LOOPS weights loop_count input := by
 ```
 
@@ -425,12 +433,14 @@ theorem each_loop_multiplies_the_distance_to_the_answer_by_the_shrink_factor
     {answer : State}
     (shrink_factor_is_not_negative : 0 ≤ shrink_factor)
     (layer_shrinks :
-      ∀ state other, dist (layer state) (layer other) ≤ shrink_factor * dist state other)
+      ∀ state other, dist (layer state) (layer other)
+          ≤ shrink_factor * dist state other)
     (layer_keeps_the_answer : layer answer = answer)
     (start : State)
     (loop_count : ℕ) :
     let state_after_loops := RUN_LOOP layer loop_count start
-    dist state_after_loops answer ≤ shrink_factor ^ loop_count * dist start answer := by
+    dist state_after_loops answer
+        ≤ shrink_factor ^ loop_count * dist start answer := by
 ```
 
 **Example (by hand).** `layer(x, z) = z / 2 + x`, so `K = 1/2`, and the answer is `2x`.
@@ -458,7 +468,8 @@ theorem last_step_bounds_the_distance_to_the_answer
     {answer : State}
     (shrink_factor_is_below_one : shrink_factor < 1)
     (layer_shrinks :
-      ∀ state other, dist (layer state) (layer other) ≤ shrink_factor * dist state other)
+      ∀ state other, dist (layer state) (layer other)
+          ≤ shrink_factor * dist state other)
     (layer_keeps_the_answer : layer answer = answer)
     (state : State) :
     let last_step   := dist state (layer state)
@@ -489,14 +500,18 @@ theorem looped_answer_slope_is_at_most_input_slope_over_one_minus_shrink_factor
     (shrink_factor_is_below_one : shrink_factor < 1)
     (layer_shrinks :
       ∀ input state other,
-        dist (layer input state) (layer input other) ≤ shrink_factor * dist state other)
+        dist (layer input state) (layer input other)
+            ≤ shrink_factor * dist state other)
     (layer_follows_the_input :
       ∀ input other_input state,
-        dist (layer input state) (layer other_input state) ≤ input_slope * dist input other_input)
-    (layer_keeps_the_answer : ∀ input, layer input (answer input) = answer input)
+        dist (layer input state) (layer other_input state)
+            ≤ input_slope * dist input other_input)
+    (layer_keeps_the_answer : ∀ input, layer input (answer input)
+        = answer input)
     (input other_input : Input) :
     let answer_slope := input_slope / (1 - shrink_factor)
-    dist (answer input) (answer other_input) ≤ answer_slope * dist input other_input := by
+    dist (answer input) (answer other_input)
+        ≤ answer_slope * dist input other_input := by
 ```
 
 **Example (by hand).** For `layer(x, z) = z / 2 + x`: `M = 1`, `K = 1/2`, so the answer has
@@ -555,10 +570,12 @@ theorem mixing_the_input_back_in_makes_a_shrinking_loop
     {average : Space → Space}
     {mix : ℝ}
     (mix_is_not_negative : 0 ≤ mix)
-    (average_never_spreads : ∀ state other, dist (average state) (average other) ≤ dist state other)
+    (average_never_spreads : ∀ state other, dist (average state) (average other)
+        ≤ dist state other)
     (input : Space)
     (state other : Space) :
-    let layer : Layer Space := fun tokens => (1 - mix) • input + mix • average tokens
+    let layer : Layer Space :=
+        fun tokens => (1 - mix) • input + mix • average tokens
     dist (layer state) (layer other) ≤ mix * dist state other := by
 ```
 
@@ -572,8 +589,56 @@ The gap is half of what it was, and it stays.
 **What this does not cover.** An average with *fixed* weights never moves two states apart
 (**argued**: a weighted average of differences is at most the largest difference). Attention
 whose scores depend on the tokens is not such a step in general, so Theorem 8 covers
-attention with a fixed pattern only. This is the same simplification as the fixed kernel
-elsewhere in the book.
+attention with a fixed pattern only. Theorem 9 is for scores that depend on the tokens.
+
+### Theorem 9 (scores that depend on the tokens)
+
+Tokens are numbers no larger than `R` in size, and token `i` scores token `j` by `β × tᵢ × tⱼ`.
+
+> With a share `mix` of the attention kept and `1 − mix` of the input added, two states move at
+> most `mix × (1 + 2βR²)` times as far apart, measured by the largest token difference
+> (**proved**). So the layer shrinks while `mix × (1 + 2βR²) < 1`.
+
+```lean
+theorem mixed_attention_with_token_scores_moves_states_at_most_the_factor_times_apart
+    {sharpness size mix gap : ℝ}
+    (sharpness_is_not_negative : 0 ≤ sharpness)
+    (mix_is_not_negative : 0 ≤ mix)
+    (input tokens other : Tokens → ℝ)
+    (tokens_are_small : ∀ j, |tokens j| ≤ size)
+    (others_are_small : ∀ j, |other j| ≤ size)
+    (tokens_are_close : ∀ j, |tokens j - other j| ≤ gap)
+    (i : Tokens) :
+    let layer := fun (state : Tokens → ℝ) (i : Tokens) =>
+      (1 - mix) * input i + mix * ATTEND_BY_THE_TOKENS sharpness state i
+    let factor := mix * (1 + 2 * sharpness * size ^ 2)
+    |layer tokens i - layer other i| ≤ factor * gap := by
+```
+
+**Idea of the proof.** A new token changes for two reasons. The old weights applied to the
+changed tokens move it by at most the largest token change `g`. The changed weights applied to
+the new tokens move it by at most `R` times the summed change of the weights, and a softmax
+changes, summed, by at most the largest change of a score
+(`softmax_weights_change_by_at_most_the_largest_change_of_a_score`), here `2βRg`.
+
+**Example (by hand).** Tokens between −1 and 1 and `β = 1/2`: the factor is `2 mix`, so any
+share below one half gives a shrinking loop.
+
+**Some bound is needed** (**proved**). Two tokens `(−1, 1)` and `(−2, 2)` differ by 1 at each
+place. With `β = log 2` and three quarters of the attention kept, the outputs differ by more
+than 1:
+
+```lean
+theorem mixed_attention_with_token_scores_can_spread_two_states
+    (input : Fin 2 → ℝ) :
+    let tokens : Fin 2 → ℝ := ![-1, 1]
+    let other  : Fin 2 → ℝ := ![-2, 2]
+    let layer  := fun (state : Fin 2 → ℝ) (i : Fin 2) =>
+      (1 - 3 / 4) * input i + 3 / 4 * ATTEND_BY_THE_TOKENS (Real.log 2) state i
+    (∀ j, |tokens j - other j| = 1) ∧ 1 < |layer tokens 1 - layer other 1| := by
+```
+
+The bound of Theorem 9 is sufficient; how close it is to the sharpest one is not settled.
 
 **Does the fold save looped attention?** A transformer block is attention, then an MLP. In
 the tunnel: the flock pulls together, then the fan pushes. The tent fold doubles small
@@ -631,7 +696,7 @@ are not evidence of anything except that the code matches the theorems.
 | the steepest slope is exactly `2^T` | it is, for `T` from 1 to 10 | held |
 | squiggles per parameter pass 100 at `T = 10`; one hidden ReLU layer stays near 1/3 | 170.7 for the loop; 0.50 at width 1, 0.337 at width 64, 0.334 at width 512 for one layer | held for the loop and for widths from 64 up; "whatever its width" was too strong at width 1 |
 
-### Keeping every loop's output
+### Keeping every loop's output, measured
 
 From [`looped_retained_outputs.ipynb`](looped_retained_outputs.ipynb).
 The predictions were written and committed on 18 Dec 2026 before the notebook existed
@@ -769,6 +834,37 @@ The stopping rule said "within `1e-6`" at loop 75, where the true error was `9.7
 this layer the rule is nearly exact, because after a few loops the error lies along the
 weakest direction, where the step is exactly `1 − K` times the error (**argued**).
 
+### A trained looped transformer
+
+One block (self-attention and an MLP, width 64) used again and again and trained by AdamW,
+with and without the input fed in at every loop, on two tasks: pointer chasing over 8 nodes
+(trained with `k` hops and `k` loops for `k` from 1 to 4) and in-context linear regression
+(16 examples of 4 inputs, always 4 loops). The predictions were written first, in
+[`PREDICTIONS-looped-trained-model.md`](PREDICTIONS-looped-trained-model.md) (**measured**,
+one seed).
+
+![Three panels. Left: pointer chasing accuracy against the number of hops; with the input fed in it stays near 1 up to 10 hops, without it falls to 0.71 at 10. Middle: regression test error against the loop count on a log scale; it has a sharp minimum at 4 loops, the trained count, and grows again beyond it. Right: the length of each step against the loop; for pointer chasing it falls slowly, for regression it grows.](looped-trained-model.png)
+
+| Question | Plain | Input fed in |
+|---|---|---|
+| pointer chasing: accuracy at 4, 8 and 10 hops | 1.00, 0.94, 0.71 | 1.00, 1.00, 0.99 |
+| regression: test error at 4, 8 and 32 loops | 0.0011, 0.158, 0.66 | 0.0015, 0.136, 1.47 |
+| largest stretch of one pass, median over 32 inputs (pointer, regression) | 3.0, 3.4 | 2.1, 2.4 |
+| step at loop 8 over step at loop 4 (pointer, regression) | 0.63, 1.85 | 0.94, 2.11 |
+
+- **The trained layer does not shrink.** In all four models one pass stretches some direction
+  of the state by a factor above 2 (predicted above 1: **held**), and the steps at loop 8 are
+  more than half the steps at loop 4 (**held**). So the theorems for a shrinking layer
+  (Theorems 5 to 7) do not apply to these models. A stretch above 1 says that the layer can
+  magnify a difference; it was not tested whether it folds in the sense of Section 4.
+- **More loops than trained helped where the loop is the step of the task.** Pointer chasing
+  was predicted to fail beyond the trained depth (accuracy below 0.5 at 8 hops). That
+  **failed** in both models: they carried on to 8 hops, and with the input fed in to 10 hops.
+- **With a fixed loop count, more loops hurt.** The regression model trained at 4 loops has
+  its lowest error at exactly 4, and 100 times that error at 8 (predicted not to improve:
+  **held**). It learned a computation of 4 passes, not an approach to an answer
+  (**argued**).
+
 ## 9. What to do with it
 
 For someone who trains or runs a model whose layer is applied more than once: a looped or
@@ -785,8 +881,8 @@ weight-tied transformer, a deep equilibrium model, a recurrent network, or a mod
   after a fixed count.
 - **Know which kind of layer you have before adding loops.** Measure the slope of one
   pass on your inputs: the ratio of the distance between two outputs to the distance
-  between the two inputs (**argued** as the test; whether a trained layer shrinks or folds
-  is not measured here). Below 1 the layer shrinks: more loops are safe, and each takes a
+  between the two inputs (**argued** as the test; the four trained transformers of
+  Section 8 all stretched some direction by more than 2, **measured**, one seed). Below 1 the layer shrinks: more loops are safe, and each takes a
   factor `K` off the distance. Above 1 it can fold: each loop buys up to twice the
   squiggles and doubles the effect of an input error (**proved**: Theorems 3 and 4).
 - **Do not expect loops to replace parameters in general.** A loop saves parameters only
@@ -801,9 +897,10 @@ weight-tied transformer, a deep equilibrium model, a recurrent network, or a mod
 - **More loops at test time help only while there is an answer to walk to or a fold worth
   making** (the table of Section 7). For the other two ways to spend computation, samples
   and tries, see [Test-time compute](../test-time-compute/README.md).
-- **Training a looped transformer is not covered.** The one trained looped layer here has
-  8 numbers and Adam did not fit it from 3 loops on (**measured**). Treat the advice above
-  as advice for running one, not for training one.
+- **Train with the loop count varied if you mean to vary it at test time.** The pointer
+  model trained with 1 to 4 loops carried on to 8 hops; the regression model trained at 4
+  loops only was at its best at 4 and far worse at 8 (**measured**, one seed; the two
+  differ in the task as well as in the training, so the reading is **argued**).
 
 ## Key takeaways
 
@@ -822,11 +919,15 @@ weight-tied transformer, a deep equilibrium model, a recurrent network, or a mod
   loop runs.
 - **Averaging:** attention alone in a loop merges the tokens. Mixing the input back in keeps
   them apart.
+- **Trained transformers, one seed:** the layer stretched some direction by more than 2, so
+  it did not shrink. More loops than trained helped on pointer chasing and hurt a regression
+  model trained at one loop count (**measured**).
 
 ## What is not shown
 
-- Nothing here is about *training* a looped transformer. Whether its layer shrinks or folds
-  is not measured. The one trained looped layer of Section 8 has 8 numbers, and Adam did not
+- Little here is about *training* a looped transformer: four small models, two tasks, one
+  seed. Whether the regression model would settle if it were trained with a varied loop count
+  was not run. The smallest trained looped layer of Section 8 has 8 numbers, and Adam did not
   fit it from 3 loops on.
 - The double descent against the loop count is one target (a wave of frequency 1), 20
   points and one noise level. For a target that needs the late loops the best loop count
@@ -835,8 +936,9 @@ weight-tied transformer, a deep equilibrium model, a recurrent network, or a mod
   Lean.
 - Theorems 5 to 7 take the answer as given. Its existence is the Banach fixed point theorem,
   which is in Mathlib and is not restated here.
-- Theorem 8 is for a step that never spreads two states. Attention with scores that depend
-  on the tokens is not covered.
+- Theorem 9 is for tokens that are single numbers, one head and scores `β × tᵢ × tⱼ`. Vector
+  tokens, learned query and key maps and several heads are not covered, and the bound
+  `mix × (1 + 2βR²) < 1` is not shown to be the sharpest.
 - No fold was found that keeps looped attention from merging the tokens: the tent did not, at
   two sharpness values. Whether another one does is open.
 - The per-position stopping rule of the Universal Transformer is learned. The rule of
@@ -863,7 +965,7 @@ thirteen questions the theorem does not ask, from learning faster to having the 
 | Spectral bias | open | Not studied here. Theorem 10 says the retained outputs hold one wave per octave and one phase. That is what a readout can reach, not which part is learned first ([Spectral bias: strong directions first](../../fundamentals-strong-directions-first/spectral-bias/README.md)). |
 | Benign overfitting | measured | Past the wall, fitting the noisy labels costs ([Section 8](#8-measured)): at 100 loops the test error is 0.110 with height 1, 0.017 with height `1/t` and 0.26 with height `1/2^t`, against 0.0035 for one loop. So the harm depends on the scale of the retained outputs, and going past the wall was not worth it here. One target, 20 points, one noise level ([Benign overfitting: fitting the noise without paying for it](../../connection-to-generalisation-and-robustness/fitting-the-noise-without-paying/README.md)). |
 | Depth separation | proved | Theorem 4 (`tent_loop_outgrows_any_squiggles_per_parameter`): `T` loops make `2^T` squiggles from six numbers, more than any fixed number of squiggles per parameter. One ReLU layer of `K` units makes at most `K + 1` (proved in [Squiggles per parameter](../../connection-to-the-shape-of-a-network/squiggles-per-parameter/README.md)). Measured: 170.7 squiggles per parameter at 10 loops, against about 1/3 for one layer of width 64 or more ([Depth against width](../../fundamentals-depth-against-width/depth-against-width/README.md)). |
-| Skip and norm | proved | For a loop that averages, not for the folding loop. Without the input, such a loop forgets: the tokens merge at a geometric rate (`depth_merges_the_tokens_at_a_geometric_rate`). With a share of the input mixed back in at every loop, which is a skip from the input, it settles on an answer that still depends on the input (Theorem 8, `mixing_the_input_back_in_makes_a_shrinking_loop`). Measured: the range of 16 tokens settled at 0.507 of the first. Theorem 8 covers attention with a fixed pattern only, and no normalisation is on this page ([Skip connections and normalisation, as polarizers](../../fundamentals-skips-and-normalisation/skip-and-norm/README.md)). |
+| Skip and norm | proved | For a loop that averages, not for the folding loop. Without the input, such a loop forgets: the tokens merge at a geometric rate (`depth_merges_the_tokens_at_a_geometric_rate`). With a share of the input mixed back in at every loop, which is a skip from the input, it settles on an answer that still depends on the input (Theorem 8, `mixing_the_input_back_in_makes_a_shrinking_loop`). Measured: the range of 16 tokens settled at 0.507 of the first. Theorem 9 covers token-dependent scores on number tokens while `mix × (1 + 2βR²) < 1` (`mixed_attention_with_token_scores_moves_states_at_most_the_factor_times_apart`); no normalisation is on this page ([Skip connections and normalisation, as polarizers](../../fundamentals-skips-and-normalisation/skip-and-norm/README.md)). |
 | Weight decay | open | Not studied here. The scale of the retained outputs changes the fit past the wall ([Section 8](#8-measured)), but no penalty on the weights was run ([Weight decay and early stopping](../../fundamentals-weight-decay-and-early-stopping/weight-decay-and-early-stopping/README.md)). |
 | Flat minima | open | Not studied here ([Flat minima: flatter is farther](../../connection-to-regularisation-losses-and-games/flat-minima/README.md)). |
 | Pruning | open | Not studied here ([Lottery tickets: what pruning costs](../../connection-to-generalisation-and-robustness/lottery-ticket/README.md)). |
@@ -877,16 +979,28 @@ thirteen questions the theorem does not ask, from learning faster to having the 
 cd book && lake build «connection-to-transformers».«looped-transformers».LoopedNetworks
 jupyter nbconvert --to notebook --execute --inplace book/connection-to-transformers/looped-transformers/looped_networks.ipynb
 jupyter nbconvert --to notebook --execute --inplace book/connection-to-transformers/looped-transformers/looped_retained_outputs.ipynb
+python scripts/machine_lock.py gpu run -- python -m nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=300 --ExecutePreprocessor.kernel_name=conda-base book/connection-to-transformers/looped-transformers/looped_trained_model.ipynb
 ```
 
 ## Our contributions
 
 The theorems are known results about tied weights, tents and contractions; the page adds some measurements and two failed predictions.
 
+- **New proof in Lean.** Looped attention with token-dependent scores and the input mixed back
+  in shrinks while `mix × (1 + 2βR²) < 1`, and can spread two states past that; the proofs
+  checked by Lean (`mixed_attention_with_token_scores_moves_states_at_most_the_factor_times_apart`,
+  `mixed_attention_with_token_scores_can_spread_two_states`) were written for this book.
+  **proved**.
 - **New measurement.** With every loop's output of the tent kept and a linear readout trained on 20
   noisy points, the median test error over 300 draws peaks at "loops + 2 = training points" (0.74 at 18
   loops), and past the peak scaling output `t` by `1/t` gives 0.017 at 100 loops against 0.110 with no
   scale and 0.26 with `1/2^t`. **measured**.
+- **New measurement.** Four small trained looped transformers: one pass stretched some direction of
+  the state by a factor 2.1 to 3.4, pointer chasing with the input fed in kept 0.99 accuracy at 10
+  hops after training on at most 4, and a regression model trained at 4 loops was 100 times worse at
+  8 loops (one seed). **measured**.
+- **Negative result.** The prediction that a looped transformer trained on at most 4 hops of pointer
+  chasing would fall below 0.5 accuracy at 8 hops **failed**: 0.94 and 1.00.
 - **Negative result.** The prediction that a tent fold after each attention layer would keep the tokens
   apart at sharpness 64 **failed**: they collapsed in 6 loops, and in 20 of 20 other token sets.
 - **Negative result.** The prediction of a fitted slope between 2.5 and 3.5 for the collapse of plain

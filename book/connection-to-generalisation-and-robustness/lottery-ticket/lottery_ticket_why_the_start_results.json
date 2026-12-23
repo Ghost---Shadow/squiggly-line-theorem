@@ -1,0 +1,94 @@
+{
+ "rows": [
+  {
+   "seed": 0,
+   "dense": 97.85999298095703,
+   "left_10.7": {
+    "ticket": 98.15999603271484,
+    "new_random": 97.87999725341797,
+    "signs_new_sizes": 98.29999542236328,
+    "sizes_new_signs": 97.82999420166016,
+    "hidden_frozen": 86.64999389648438
+   },
+   "left_3.5": {
+    "ticket": 98.04999542236328,
+    "new_random": 97.45999908447266,
+    "signs_new_sizes": 98.02999877929688,
+    "sizes_new_signs": 96.97000122070312,
+    "hidden_frozen": 76.93000030517578
+   }
+  },
+  {
+   "seed": 1,
+   "dense": 97.57999420166016,
+   "left_10.7": {
+    "ticket": 98.05999755859375,
+    "new_random": 97.72999572753906,
+    "signs_new_sizes": 97.99999237060547,
+    "sizes_new_signs": 97.87999725341797,
+    "hidden_frozen": 84.51000213623047
+   },
+   "left_3.5": {
+    "ticket": 98.12999725341797,
+    "new_random": 97.43999481201172,
+    "signs_new_sizes": 97.93999481201172,
+    "sizes_new_signs": 97.30999755859375,
+    "hidden_frozen": 75.3499984741211
+   }
+  },
+  {
+   "seed": 2,
+   "dense": 98.08999633789062,
+   "left_10.7": {
+    "ticket": 98.20999145507812,
+    "new_random": 97.78999328613281,
+    "signs_new_sizes": 98.08999633789062,
+    "sizes_new_signs": 98.04999542236328,
+    "hidden_frozen": 85.94999694824219
+   },
+   "left_3.5": {
+    "ticket": 98.1199951171875,
+    "new_random": 97.30999755859375,
+    "signs_new_sizes": 98.12999725341797,
+    "sizes_new_signs": 97.36000061035156,
+    "hidden_frozen": 75.36000061035156
+   }
+  }
+ ],
+ "means": {
+  "left_10.7": {
+   "ticket": 98.14332834879558,
+   "new_random": 97.79999542236328,
+   "signs_new_sizes": 98.12999471028645,
+   "sizes_new_signs": 97.9199956258138,
+   "hidden_frozen": 85.70333099365234
+  },
+  "left_3.5": {
+   "ticket": 98.09999593098958,
+   "new_random": 97.40333048502605,
+   "signs_new_sizes": 98.03333028157552,
+   "sizes_new_signs": 97.21333312988281,
+   "hidden_frozen": 75.87999979654948
+  }
+ },
+ "dense": 97.84332784016927,
+ "verdicts": {
+  "S1": {
+   "held": true,
+   "detail": "ticket minus dense at 10.7% left: [0.3, 0.48, 0.12]"
+  },
+  "S2": {
+   "held": true,
+   "detail": "ticket minus new random at 3.5%: [0.59, 0.69, 0.81]"
+  },
+  "S3": {
+   "held": true,
+   "detail": "share of the gap won back: signs 0.90, sizes -0.27; gap 0.70"
+  },
+  "S4": {
+   "held": true,
+   "detail": "ticket minus frozen hidden layers at 3.5%: [21.12, 22.78, 22.76]"
+  }
+ },
+ "seconds": 196.84466695785522
+}

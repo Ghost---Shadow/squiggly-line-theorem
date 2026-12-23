@@ -3,6 +3,13 @@
 **Proofs:** [`DoubleDescentSides.lean`](../double-descent/DoubleDescentSides.lean), on top of [`DoubleDescentNoise.lean`](../double-descent/DoubleDescentNoise.lean).
 **Experiments:** [`double_descent_sides.ipynb`](../double-descent/double_descent_sides.ipynb), and for Section 8 [`double_descent_sides_right.ipynb`](double_descent_sides_right.ipynb).
 
+> **Why it matters.** A small model and a large one can both be good, on opposite sides of the peak.
+> This page says which to pick and what decides it.
+>
+> **Where it fits.** The Learning side again, after [Noise on the double descent curve: three
+> readings](../noise-on-double-descent/README.md). [Denoising a dataset with double
+> descent](../denoising-with-double-descent/README.md) puts the two sides to work.
+
 > Each side's expected test error is a straight line in the noise variance. The model with
 > the smaller clean error wins when the noise is small, the model that amplifies less wins
 > when the noise is large, and the two lines cross at one noise level. On the left, the
@@ -52,7 +59,8 @@ amplification.
 
 ```lean
 theorem left_model_is_better_exactly_when_the_noise_is_above_the_crossing_level
-    {left_clean left_amplification right_clean right_amplification noise_variance : ℝ}
+    {left_clean left_amplification right_clean right_amplification
+        noise_variance : ℝ}
     (right_amplifies_more : left_amplification < right_amplification) :
     let left_error     := left_clean + noise_variance * left_amplification
     let right_error    := right_clean + noise_variance * right_amplification
@@ -74,7 +82,8 @@ model that amplifies less wins above it.**
 
 ```lean
 theorem with_no_more_amplification_on_the_right_the_noise_never_makes_the_left_better
-    {left_clean left_amplification right_clean right_amplification noise_variance : ℝ}
+    {left_clean left_amplification right_clean right_amplification
+        noise_variance : ℝ}
     (right_is_cleaner : right_clean < left_clean)
     (right_amplifies_no_more : right_amplification ≤ left_amplification)
     (noise_variance_is_not_negative : 0 ≤ noise_variance) :
@@ -131,12 +140,16 @@ theorem best_model_on_the_left_balances_clean_gain_against_noise_let_in
     (noise_variance : ℝ)
     (best_count : ℕ)
     (no_worse_than_one_fewer :
-      clean_error (best_count + 1) + noise_variance * amplification (best_count + 1)
+      clean_error (best_count + 1) + noise_variance * amplification
+          (best_count + 1)
         ≤ clean_error best_count + noise_variance * amplification best_count)
     (no_worse_than_one_more :
-      clean_error (best_count + 1) + noise_variance * amplification (best_count + 1)
-        ≤ clean_error (best_count + 2) + noise_variance * amplification (best_count + 2)) :
-    let last_clean_gain    := clean_error best_count - clean_error (best_count + 1)
+      clean_error (best_count + 1) + noise_variance * amplification
+          (best_count + 1)
+        ≤ clean_error (best_count + 2) + noise_variance * amplification
+            (best_count + 2)) :
+    let last_clean_gain    :=
+        clean_error best_count - clean_error (best_count + 1)
     let last_noise_let_in  :=
       noise_variance * (amplification (best_count + 1) - amplification best_count)
     let next_clean_gain    := clean_error (best_count + 1) - clean_error (best_count + 2)
@@ -311,10 +324,13 @@ theorem label_noise_never_moves_the_best_model_to_the_right
     (more_than_one_point : 1 < point_count)
     (noise_variance_is_not_negative : 0 ≤ noise_variance)
     (helps_with_noise :
-      GET_GAUSSIAN_FEATURES_RISK (unexplained - next_energy) noise_variance point_count
+      GET_GAUSSIAN_FEATURES_RISK (unexplained - next_energy) noise_variance
+          point_count
           (feature_count + 1)
-        < GET_GAUSSIAN_FEATURES_RISK unexplained noise_variance point_count feature_count) :
-    GET_GAUSSIAN_FEATURES_RISK (unexplained - next_energy) 0 point_count (feature_count + 1)
+        < GET_GAUSSIAN_FEATURES_RISK unexplained noise_variance point_count
+            feature_count) :
+    GET_GAUSSIAN_FEATURES_RISK (unexplained - next_energy) 0 point_count
+        (feature_count + 1)
       < GET_GAUSSIAN_FEATURES_RISK unexplained 0 point_count feature_count := by
 ```
 
@@ -413,9 +429,40 @@ slope −1.1 against `p + 1` on log-log axes (S3a, **held**: between −1.3 and 
 model of Theorem 7 has slope −1. So the energy is as the theorem assumes, and by the
 argument of Section 5 the Gaussian model would put the best model at about 0.52 of the way.
 The waves put it at about a third. **The model's rule does not carry over to waves at
-random inputs in numbers.** Why is **open**; what differs is known: the waves are not
-independent of each other at random inputs, and their error rises much faster past half way
-than the model's (compare the two figures above).
+random inputs in numbers.** The next section looks for the reason.
+
+### Why a third and not half
+
+A second notebook takes the two differences apart
+([`why_a_third.ipynb`](why_a_third.ipynb), [predictions](PREDICTIONS-why-a-third.md) written
+before each run; 300 draws per number of points, clean labels, medians; all **measured**).
+
+| features | n = 20 | n = 40 | n = 80 |
+|---|---|---|---|
+| waves at random inputs | 0.45 | 0.33 | 0.34 |
+| Gaussian features with the waves' energies | 0.55 | 0.48 | 0.46 |
+| waves at evenly spaced inputs | 0.65 | 0.58 | 0.56 |
+| waves, one random input in each of n cells | | 0.63 | 0.69 |
+
+(The best count as a share of the points.)
+
+![Three panels for 20, 40 and 80 points: median test error against features as a share of the points, for waves at random inputs, Gaussian features with the same energies, and waves at evenly spaced inputs. The waves at random inputs turn up first.](sides-why-a-third.png)
+
+- **The energies are not the reason.** Gaussian features that leave out exactly the energy the
+  waves leave out put the best model near half way (W2, **held**).
+- **The random inputs are.** The same waves put it past half way when the inputs are spread
+  evenly, and also when they are random but one to a cell, so that no hole is longer than two
+  cells (W6, **held**). So the waves stop early because uniform random inputs leave long holes,
+  where a fast wave is not held down (**argued** from these interventions). That least squares
+  on waves at random points needs about a logarithm times more points than waves is a known
+  result (**recollected**: Cohen, Davenport and Leviatan, 2013).
+- **Three predictions failed.** At 20 points the share of the waves at random inputs was 0.45,
+  outside 0.25 to 0.40 (W1): the minimum is flat and moves with the seed. Evenly spaced inputs
+  were predicted to reach above 0.6 and reached 0.56 at 80 points (W3). At half way the waves
+  amplify the left-out energy 2.9 and 3.9 times at 40 and 80 points against 1.9 and 2.0 for
+  Gaussian features, not the predicted three times the Gaussian factor (W4). The longest hole
+  of a draw explains only part of its error (rank correlation 0.56 and 0.54, predicted above
+  0.6, W5).
 
 ### Left against right, over 300 draws
 
@@ -543,9 +590,11 @@ theorem power_tail_with_exponent_at_most_one_falls_slowly
     (feature_count_is_not_negative : 0 ≤ feature_count)
     (falling_power_is_not_negative : 0 ≤ falling_power)
     (falling_power_is_at_most_one : falling_power ≤ 1) :
-    let unexplained_after : ℝ → ℝ := fun count => signal_scale / (count + 1) ^ falling_power
+    let unexplained_after : ℝ → ℝ :=
+        fun count => signal_scale / (count + 1) ^ falling_power
     unexplained_after feature_count
-      ≤ unexplained_after (feature_count + 1) * (1 + falling_power / (feature_count + 1)) := by
+      ≤ unexplained_after (feature_count + 1)
+          * (1 + falling_power / (feature_count + 1)) := by
 ```
 
 **Example (by hand).** `n = 80` points.
@@ -699,8 +748,10 @@ theorem with_equally_weak_features_every_feature_added_past_the_peak_helps
     (past_the_peak : point_count + 1 < feature_count)
     (not_the_last_feature : feature_count + 1 ≤ all_feature_count) :
     let risk_with : ℝ → ℝ := fun count =>
-      GET_GAUSSIAN_FEATURES_RISK_PAST_THE_PEAK (signal * (count / all_feature_count))
-        (signal * (1 - count / all_feature_count)) noise_variance point_count count
+      GET_GAUSSIAN_FEATURES_RISK_PAST_THE_PEAK
+          (signal * (count / all_feature_count))
+        (signal * (1 - count / all_feature_count))
+            noise_variance point_count count
     risk_with (feature_count + 1) < risk_with feature_count := by
 ```
 
@@ -711,10 +762,12 @@ theorem with_equally_weak_features_no_model_on_the_left_beats_predicting_zero
     (noise_variance_is_not_negative : 0 ≤ noise_variance)
     (feature_count_is_not_negative : 0 ≤ feature_count)
     (before_the_peak : feature_count + 1 < point_count)
-    (at_least_as_many_features_as_points : point_count - 1 ≤ all_feature_count) :
+    (at_least_as_many_features_as_points : point_count - 1
+        ≤ all_feature_count) :
     let unexplained := signal * (1 - feature_count / all_feature_count)
     signal + noise_variance
-      ≤ GET_GAUSSIAN_FEATURES_RISK unexplained noise_variance point_count feature_count := by
+      ≤ GET_GAUSSIAN_FEATURES_RISK unexplained noise_variance point_count
+          feature_count := by
 ```
 
 **Idea of the proof.** On the left, a model with `p` of the `D` features explains the share
@@ -783,7 +836,8 @@ theorem past_the_peak_the_risk_is_above_twice_the_geometric_mean_of_signal_and_t
     (point_count_is_positive : 0 < point_count)
     (past_the_peak : point_count + 1 < feature_count) :
     2 * Real.sqrt (explained * (unexplained + noise_variance))
-      < GET_GAUSSIAN_FEATURES_RISK_PAST_THE_PEAK explained unexplained noise_variance
+      < GET_GAUSSIAN_FEATURES_RISK_PAST_THE_PEAK explained unexplained
+          noise_variance
           point_count feature_count := by
 ```
 
@@ -874,8 +928,10 @@ points, for example 1.044 ± 0.001 against the formula's 1.043, and 0.335 ± 0.0
 
 - The Gaussian formula is **recollected** and taken as a definition in Lean. Its proof (the
   mean of an inverse Wishart matrix) is not in the repository.
-- Waves at random inputs are not independent Gaussian features. The measurement gives a
-  third of the way, not half, and why is **open**.
+- Waves at random inputs are not independent Gaussian features. The measured reason for a
+  third rather than half is the holes that random inputs leave; no theorem gives the third.
+  What stands in the way: the risk needs the law of the smallest eigenvalues of a random
+  trigonometric design matrix, and the repository has no random matrix theory.
 - The medians are over 300 draws of the inputs for one target and one noise level.
 - The fraction `1 − 1/a` for other rates of decay is **proved** only as two one-sided
   statements (Theorems 10 and 11), each under a hypothesis on how the tail falls over one
@@ -902,6 +958,8 @@ The failed predictions and the measurements on this page are original; the theor
 - **Negative result.** For the egg carton with 40 points the best share of features was predicted to lie between 0.20 and 0.45, and it was 0.025: the best small model is the constant alone. **failed**.
 - **New measurement.** For waves at random inputs the best model below the peak uses 0.35, 0.33 and 0.31 of the points for 20, 40 and 80 points (clean labels, medians of 300 draws). **measured**.
 - **New proof in Lean.** When one more feature lowers the risk in the Gaussian-features formula; the proofs checked by Lean (for example `next_feature_helps_exactly_when_its_energy_is_above_the_noise_per_point_left`) were written for this book, with the formula itself taken as a definition. **proved**.
+- **New measurement.** Gaussian features with the waves' energies put the best model near half way (0.46 to 0.55 of the points), and waves with one random input per cell at 0.63 and 0.69, so the third of the way comes from the holes of uniform random inputs (300 draws). **measured**.
+- **Negative result.** Three predictions on the reason for the third failed, among them that the longest hole of a draw ranks its error with correlation above 0.6 (0.56 and 0.54). **failed**.
 - **Known.** The risk of least squares with Gaussian features on both sides of the peak (Belkin, Hsu and Xu [@belkin2020twomodels]), and the older question of how many variables to enter in a regression (Breiman and Freedman, 1983).
 - **Known.** The leverages of a least-squares fit add up to the number of features, so each feature lets in one share of the noise.
 

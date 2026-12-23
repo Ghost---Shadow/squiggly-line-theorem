@@ -3,10 +3,14 @@
 **In the repository:**
 [`SwiGLU.lean`](SwiGLU.lean),
 [`SwiGLUTrade.lean`](../../connection-to-the-shape-of-a-network/squiggles-per-parameter/SwiGLUTrade.lean),
-notes [`README.md`](README.md) and
-[`README.md`](README.md),
 notebook [`swiglu_trade.ipynb`](swiglu_trade.ipynb).
 **You need:** the chapters [Slope](../../the-squiggly-line-theorem/slope/README.md), [The slope of a network](../../connection-to-the-shape-of-a-network/the-slope-of-a-network/README.md), [Depth against width](../../fundamentals-depth-against-width/depth-against-width/README.md) and [Parity is a zigzag](../../connection-to-famous-problems/parity-is-a-zigzag/README.md).
+
+> **Why it matters.** A layer that multiplies two readouts of its input buys products cheaply and can be
+> steeper. This page weighs the two.
+>
+> **Where it fits.** The Parameters claim for gated layers, after
+> [Folds](../../connection-to-the-wind-tunnel/folds/README.md).
 
 The usual layer of a network reads its input once per unit and bends the
 result. A **gated layer** reads the input twice per unit and multiplies the two
@@ -19,6 +23,19 @@ Each statement is marked. **Proved**: checked by Lean in the files named
 above. **Argued**: written out in plain English in a note, not in Lean.
 **Measured**: the notebook's output only. **Open**: neither proved nor
 refuted here. **Recollected**: from memory, not checked against a source.
+
+## The main claim
+
+> One gated unit with the plain gate multiplies two inputs exactly, and so
+> gives the parity of two bits. A product is steeper where its factors are
+> large. A ReLU layer with one hidden layer needs more and more units to come
+> close to a product, and a gated layer does not. But along a line a bilinear
+> layer makes at most two squiggles however many units it has, and a SwiGLU
+> layer makes at least the squiggles of a ReLU layer with the same units.
+
+**The picture** is in [An example you can do by hand](#an-example-you-can-do-by-hand), and **the Lean statement** is in [The statement](#the-statement).
+
+The rest of this page is the detail.
 
 ## The idea
 

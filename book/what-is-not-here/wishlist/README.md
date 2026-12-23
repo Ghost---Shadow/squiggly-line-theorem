@@ -2,6 +2,10 @@
 
 **Proofs:** [`Coverage.lean`](../../the-squiggly-line-theorem/nearness/Coverage.lean), [`Oscillation.lean`](../../the-squiggly-line-theorem/nearness/Oscillation.lean), [`Depth.lean`](../../connection-to-the-wind-tunnel/folds/Depth.lean), [`ExchangeRate.lean`](../../connection-to-the-wind-tunnel/wind-tunnel-and-polarizers/ExchangeRate.lean), [`Kernel.lean`](../../connection-to-the-wind-tunnel/fourier-and-relu-bridge/Kernel.lean), [`Lift.lean`](../../connection-to-the-shape-of-a-network/the-lift/Lift.lean), [`LinearModel.lean`](../../connection-to-the-wind-tunnel/wind-tunnel-and-polarizers/LinearModel.lean), [`Polarizer.lean`](../../connection-to-the-wind-tunnel/wind-tunnel-and-polarizers/Polarizer.lean), [`Attention.lean`](../../fundamentals-attention/attention/Attention.lean), [`Capacity.lean`](../../connection-to-the-shape-of-a-network/kernel-trick/Capacity.lean), [`DepthSeparation.lean`](../../connection-to-the-wind-tunnel/folds/DepthSeparation.lean), [`Mixtures.lean`](../../connection-to-the-shape-of-a-network/capacity-and-compression/Mixtures.lean), [`ModeConnectivity.lean`](../../connection-to-ensembles-and-diffusion/averaging/ModeConnectivity.lean), [`SkipAndNorm.lean`](../../fundamentals-signals-through-depth/signals-through-depth/SkipAndNorm.lean), [`Averaging.lean`](../../connection-to-transformers/test-time-compute/Averaging.lean), [`CrossEntropy.lean`](../../fundamentals-the-perceptron-xor-and-no-free-lunch/perceptron/CrossEntropy.lean), [`LeastAction.lean`](../../fundamentals-the-shortest-trip/the-shortest-trip/LeastAction.lean), [`Perceptron.lean`](../../fundamentals-the-perceptron-xor-and-no-free-lunch/the-perceptron/Perceptron.lean), [`Reparam.lean`](../../connection-to-regularisation-losses-and-games/symmetry/Reparam.lean).
 
+> **Why it matters.** Open problems are stated so that someone can work on them.
+>
+> **Where it fits.** A reference page, after [Supporting proofs](../supporting-proofs/README.md).
+
 Written 12 Nov 2026, last revised 14 Nov 2026. The aim is to say all of deep
 learning in the terms of the squiggly line, with every step machine-checked.
 This file lists what is still wanted.
@@ -103,7 +107,9 @@ Each problem has a status:
   exercise. What is missing is a machine-checked proof that fits this project.
 - **measured**: an experiment here supports it. No proof.
 
-Larger aims that are out of reach for now are in `book/what-is-not-here/wishlist/README.md`.
+Larger aims that are out of reach for now are above, under
+[the mathematics is known](#out-of-reach-the-mathematics-is-known) and
+[nobody knows yet](#out-of-reach-nobody-knows-yet).
 
 Definitions and proved results are in `book/`, in one folder
 for each group of the README. Plain-language background is in the other

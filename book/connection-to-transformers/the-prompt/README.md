@@ -9,6 +9,12 @@ source check [`long-context-sources.md`](../long-context-sources/README.md),
 notebook [`long_context.ipynb`](../positions-that-carry-over/long_context.ipynb).
 **You need:** the chapters [Attention](../../fundamentals-attention/attention/README.md) and [Parity is a zigzag](../../connection-to-famous-problems/parity-is-a-zigzag/README.md), and the chapter [Keeping what was computed](../keeping-what-was-computed/README.md) for the last statement.
 
+> **Why it matters.** Habits of prompt writing are easy to believe and hard to prove. This page keeps
+> apart the one with an exact result from the ones with none.
+>
+> **Where it fits.** The last of the long context chapters, after [A state instead of a
+> context](../a-state-instead-of-a-context/README.md).
+
 People who write prompts for language models have habits: say the important
 thing twice, put the question after the long text, ask the model to work in
 steps. This chapter, the last of the long-context part, asks what is proved
@@ -248,7 +254,7 @@ the Lean.
 
 ## How this meets the squiggly line
 
-It is an average, the idea of part VI (the chapters [Attention](../../fundamentals-attention/attention/README.md) and [Ensembles and the ideal denoiser](../../connection-to-ensembles-and-diffusion/ensembles-and-the-denoiser/README.md)): the head returns an
+It is an average (the chapters [Attention](../../fundamentals-attention/attention/README.md) and [Ensembles and the ideal denoiser](../../connection-to-ensembles-and-diffusion/ensembles-and-the-denoiser/README.md)): the head returns an
 average of values, and the shares are the weights. A repeated token moves a
 weight and so moves the average inside the range of the values. The chapters
 of the squiggly line about slope and distance (the chapters [Slope](../../the-squiggly-line-theorem/slope/README.md) and [Nearness](../../the-squiggly-line-theorem/nearness/README.md)) do not enter.
@@ -281,10 +287,8 @@ copies take nearly everything. The graph is the mathematics of repetition only:
 it says what a softmax does with copies of one token, and it does not test
 whether repeating a prompt helps or hurts a real model.
 
-Run it with `jupyter nbconvert --to notebook --execute --allow-errors --inplace
-book/connection-to-transformers/positions-that-carry-over/long_context.ipynb`. The stored output of Experiment 5
-of that notebook, which belongs to another chapter, ends in an assertion error
-that is kept as stored, and `--allow-errors` lets the later cells run.
+Run it with `jupyter nbconvert --to notebook --execute --inplace
+book/connection-to-transformers/positions-that-carry-over/long_context.ipynb`.
 
 ## What is not shown
 

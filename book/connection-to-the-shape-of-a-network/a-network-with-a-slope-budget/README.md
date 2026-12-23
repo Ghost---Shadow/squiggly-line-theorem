@@ -1229,8 +1229,12 @@ weights, 2500 steps, each model at most 60 seconds.
 - **L3, held**, on the last step: 47.4 against 15.8. The attention stack read at least 99 percent at every
   evaluation up to step 2400 and fell in the last hundred steps; no learning rate was tuned. So the task
   separates a stack with attention from the plain one, and the final numbers depend on where training stops.
+  That both the transformer and the attention stack change in exactly the last of the 25 intervals is
+  **unexplained**, and the run was not repeated: do not rest anything on L1 or on the size of the gap in L3.
 - **L4, held.** The block divided by the number of the theorem (74.8 for a window of 48) is at chance after 500
-  steps, which is all it got in the 60 seconds. A certified attention block that learns this task is **open**.
+  steps, which is all it got in the 60 seconds. The predictions gave every convolutional model the same number
+  of steps and this one got a fifth of them, so L4 is not a fair comparison. A certified attention block that
+  learns this task is **open**.
 
 ![Accuracy of the looked-up value against training step for the four models, with chance.](lookup-by-key.png)
 
@@ -1722,7 +1726,7 @@ The ideas are established ones; what belongs to this page is a Lean chain from t
 - **New proof in Lean.** The slope limit of the assembled window-attention block (`a_window_attention_block_stretches_by_at_most_root_window_on_values_plus_window_times_size_on_queries_and_keys`). **proved**.
 - **New proof in Lean.** A readout step with no step size that never raises the cross-entropy, from Böhning's bound and Hoeffding's lemma (`a_readout_step_that_solves_the_quadratic_bound_never_raises_the_cross_entropy`); the method is known. **proved**.
 - **New proof in Lean.** The largest singular value of a circular convolution is the largest of its symbols (`a_circular_convolution_is_no_steeper_than_its_largest_symbol`); known from Sedghi, Gupta and Long. **proved**.
-- **Negative result.** Removing the cap on the solved matrix was predicted to leave the character model above 1.837 nats. It reached 2.386, one seed. **measured**.
+- **Negative result.** Removing the cap on the solved matrix was predicted to leave the character model above 1.837 nats, and it did: it reached 2.386, one seed. **measured**.
 - **New measurement.** A window attention block built from pieces that each spend no slope measured 9.7 times its allowed scale, so its certificates are not valid. One seed. **measured**.
 - **New proof in Lean.** A check in whole numbers that a stored matrix does not stretch; the proof checked by Lean (`whole_number_weights_that_pass_the_check_do_not_stretch`) was written for this book. **proved**.
 - **New measurement.** Rules on held-out error fixed the depth (stop at 24 blocks) and the budget (4 at 8 blocks); a width rule did not stop up to 4096. One seed. **measured**.

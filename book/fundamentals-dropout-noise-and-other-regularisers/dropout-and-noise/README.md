@@ -7,6 +7,24 @@ notes [`dropout.md`](../dropout/README.md) and
 [`../../fundamentals-weight-decay-and-early-stopping/weight-decay-and-early-stopping/README.md`](../../fundamentals-weight-decay-and-early-stopping/weight-decay-and-early-stopping/README.md).
 **You need:** the chapters [The kernel](../../why-networks-obey-it/the-kernel/README.md), [One factor, again and again](../../a-map/one-factor/README.md) and [Weight decay and early stopping](../../fundamentals-weight-decay-and-early-stopping/weight-decay-and-early-stopping/README.md).
 
+> **Why it matters.** Dropout, input noise and weight penalties look unrelated. In the simple model they
+> are close relatives, so you can tell what each one adds.
+>
+> **Where it fits.** A fundamental on the Learning side. [Dropout is weight decay](../dropout/README.md)
+> proves the closest of these relations in full.
+
+## The main claim
+
+> Under dropout, the expected squared error is the plain squared error
+> plus a penalty: the variance of the mask times the sum of the squared
+> shares of the features.
+
+**The picture** is in [An example you can do by hand](#an-example-you-can-do-by-hand), and **the Lean statement** is in [The statement](#the-statement).
+
+The pages after this one are details, and optional:
+
+- [Dropout is weight decay](../dropout/README.md)
+
 ## The idea
 
 **Dropout** switches off a random part of the model at every training
@@ -46,7 +64,7 @@ The mean squared error is `(16 + 4 + 4 + 16) / 4 = 10`. The formula says
 `0 + 1 × (3² + 1²) = 10`. It matches. With keep probability `9 / 10` the
 variance is `(1/10) / (9/10) = 1/9`, and the penalty is `10 / 9`.
 
-![Diagram of the example of this chapter, a schematic drawn by a script from the chapter's numbers. Five stacked bars for the answer made of the share 3 of feature 1 and the share 1 of feature 2, each times its mask: no dropout gives 4, and the four mask outcomes 0 and 0, 0 and 2, 2 and 0, 2 and 2 give answers 0, 2, 6 and 8 with squared errors 16, 4, 4 and 16, which average to 10.](../../fundamentals-the-shortest-trip/the-shortest-trip/diagram-dropout-masks.png)
+![Diagram of the example of this chapter, a schematic drawn by a script from the chapter's numbers. Five stacked bars for the answer made of the share 3 of feature 1 and the share 1 of feature 2, each times its mask: no dropout gives 4, and the four mask outcomes 0 and 0, 0 and 2, 2 and 0, 2 and 2 give answers 0, 2, 6 and 8 with squared errors 16, 4, 4 and 16, which average to 10.](diagram-dropout-masks.png)
 
 *Diagram of the example above, drawn from its numbers by `book/fundamentals-the-shortest-trip/the-shortest-trip/diagrams.ipynb`; it is a schematic, not a measurement. Look at the dashed line at the label 4: the plain answer sits on it, and the four random masks land off it by 4, 2, 2 and 4, whose squares average to the penalty 10.*
 
@@ -130,7 +148,7 @@ the average squared error.
 ![Average squared error against mask variance (left) and input-noise spread (right): the exact averages (points), the plain loss (grey), and the plain loss plus the penalty from the formula (green); the points lie on the green line](penalty-on-average.png)
 
 The slope of the line `slope × input` is `slope`, so this is a charge on
-slope, the currency of the chapter [Slope](../../the-squiggly-line-theorem/slope/README.md).
+slope, the quantity of the chapter [Slope](../../the-squiggly-line-theorem/slope/README.md).
 
 ```lean
 /-- **Lasso sets a weak direction to exactly zero.** If the target is no larger
@@ -196,8 +214,8 @@ are not learned. The note also reads other habits as charges.
 ## How this meets the squiggly line
 
 Every item above is a limit on slope or on travel. Noise and adversarial
-nudges charge slope directly: the chapter [Slope](../../the-squiggly-line-theorem/slope/README.md) says a model buys nearness with
-slope, and these charges make slope cost something. Dropout keeps the
+nudges charge slope directly: the chapter [Slope](../../the-squiggly-line-theorem/slope/README.md) says a model that is much nearer to a
+label than its error is steep, and these charges make slope cost something. Dropout keeps the
 weights small, and a model linear in its weights is no steeper than the
 size of its weights times the stretch of its lift (the chapter [The lift](../../connection-to-the-shape-of-a-network/the-lift/README.md)). That
 last step is **argued** in the note, not proved here.

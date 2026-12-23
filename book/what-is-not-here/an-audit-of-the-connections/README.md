@@ -1,7 +1,13 @@
 # An audit of the connections
 
+> **Why it matters.** A connection that only sounds alike is weaker than one with a proof. This page
+> sorts the links by their kind.
+>
+> **Where it fits.** An aside that checks the pages on connections. It is not a step of the argument.
+
 Written on 8 Dec 2026, as item K5 of
-[the proposal of 8 Dec 2026](../../proposals/proposal-20261208.md). The README lists about forty
+[the proposal of 8 Dec 2026](../../proposals/proposal-20261208.md). Every count on this page is
+the one of that date: pages added since are not sorted. The README lists about forty
 ideas that the squiggly line "connects to", and this folder holds sixteen more pages. The author
 asked why the squiggly line seems to connect to everything. Part of the answer is that not every
 connection is of the same kind. This page sorts them.
@@ -111,8 +117,8 @@ Each of these pages now ends with a note that says so.
 - **No supporting page links its notebook.** The chapter notebooks `ch17` to `ch46` hold the
   predictions; the pages under `supporting/` do not point to them. Not fixed here.
 - **[`../../connection-to-heat-and-smoothing/heat-equation/README.md`](../../connection-to-heat-and-smoothing/heat-equation/README.md) was out of date.** It said that none of it was in
-  Lean; `HeatEquation.lean` and `HeatSandwich.lean` exist. A note at its top now says so. The
-  lines "Lean: not yet" under each statement are still to be checked one by one.
+  Lean; `HeatEquation.lean` and `HeatSandwich.lean` exist. Its lines "Lean:" under each
+  statement were checked one by one on 23 Dec 2026 and now name the theorems.
 
 ## The answer to "why does it connect to everything"
 

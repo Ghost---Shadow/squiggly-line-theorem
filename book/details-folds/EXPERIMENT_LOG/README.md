@@ -1,5 +1,11 @@
 # Experiment Log — full re-run, 19 September 2026
 
+> **Why it matters.** Old claims should be rerun before anyone relies on them. This page records what
+> the old scripts did.
+>
+> **Where it fits.** An aside: a record of one full rerun, read next to [Resolution of the Squiggly Line
+> Conjecture](../RESOLUTION/README.md).
+
 Every script in `scripts/` executed end to end on a clean environment
 (numpy 2.4.4, torch 2.14.0+cpu, matplotlib/seaborn/pandas current). Raw stdout
 recorded below. Read alongside [`../RESOLUTION/README.md`](../RESOLUTION/README.md).

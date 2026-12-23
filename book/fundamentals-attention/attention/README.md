@@ -6,6 +6,24 @@
 note [`README.md`](../attention-one-step-of-training/README.md).
 **You need:** the chapters [The kernel](../../why-networks-obey-it/the-kernel/README.md), [The lift](../../connection-to-the-shape-of-a-network/the-lift/README.md) and [Averages](../../a-map/averages/README.md).
 
+> **Why it matters.** Attention is a weighted average, and an average cannot leave the range of what it
+> averages. Seeing this explains much of what one head can do.
+>
+> **Where it fits.** A fundamental about one layer type. [Attention: a weighted average, and one step of
+> training](../attention-one-step-of-training/README.md) adds a step of training.
+
+## The main claim
+
+> Attention never leaves the region its values span. Stacked alone, it
+> pulls the tokens together at a rate set by the size of the scores. And
+> without its softmax, one head is one step of gradient descent.
+
+**The picture** is in [An example you can do by hand](#an-example-you-can-do-by-hand), and **the Lean statement** is in [The statement](#the-statement).
+
+The pages after this one are details, and optional:
+
+- [Attention: a weighted average, and one step of training](../attention-one-step-of-training/README.md)
+
 ## The idea
 
 If you have read how a transformer works, you have met the attention

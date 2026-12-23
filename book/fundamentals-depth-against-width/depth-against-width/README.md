@@ -4,6 +4,14 @@
 **Experiments:** [`depth_against_width.ipynb`](depth_against_width.ipynb), with the predictions written before the run in [`PREDICTIONS-depth-against-width.md`](PREDICTIONS-depth-against-width.md) and, for the second training design, [`PREDICTIONS-depth-against-width-followup.md`](PREDICTIONS-depth-against-width-followup.md).
 **In the repository:** the chapter [Folds](../../connection-to-the-wind-tunnel/folds/README.md) has the tent layer; [Squiggles per parameter](../../connection-to-the-shape-of-a-network/squiggles-per-parameter/README.md) counts the same turns for other layers.
 
+> **Why it matters.** Parameters can be spent on a wider layer or on another layer, and the two do not
+> buy the same number of squiggles.
+>
+> **Where it fits.** The Parameters claim, after
+> [Folds](../../connection-to-the-wind-tunnel/folds/README.md). [Signals through
+> depth](../../fundamentals-signals-through-depth/signals-through-depth/README.md) then asks whether a
+> deep network can be trained at all.
+
 > Go deeper, not only wider. A tent layer of two neurons can double the
 > turns of a curve. A neuron in one hidden layer adds at most one. So a
 > stack of `L` tent layers draws `2^L` straight pieces with `2 L` neurons,
@@ -32,6 +40,16 @@ exact hypotheses.
 **measured** (from the notebook), **argued** (a reason in words),
 **recollected** (from the literature, not checked here) or **open**.
 
+## The main claim
+
+> A tent layer of two neurons can double the turns of a curve, and a neuron in one hidden layer
+> adds at most one. So a stack of `L` tent layers draws `2^L` straight pieces with `2 L` neurons,
+> and one hidden layer needs at least `2^L − 1` units to follow it.
+
+**The picture** is in [2. An example you can do by hand](#2-an-example-you-can-do-by-hand), and **the Lean statement** is in [3. One unit for every inner grid point](#3-one-unit-for-every-inner-grid-point).
+
+The rest of this page is the detail.
+
 ## 1. The idea
 
 "A network with one hidden layer can approximate any continuous function."
@@ -56,9 +74,8 @@ This page puts a price on it, from two sides. The words used:
 That depth buys exponentially many turns is a known result (**recollected**:
 Telgarsky 2016 [@telgarsky2016benefits]).
 
-The lower side of "one hidden layer pays slope over error" is **not** a
-theorem here. Only the upper side is. Section 5 gives the argument for the
-lower side and measures it.
+Both sides of "one hidden layer pays slope over error" are theorems: the upper side for every
+function of bounded slope, the lower side for one zigzag of each slope (Section 5).
 
 ## 2. An example you can do by hand
 
@@ -216,15 +233,34 @@ every step. Between two such places it leaves the level and returns, so some
 unit has its kink there (`two_crossings_hold_a_kink_between_them`). The
 stretches do not overlap and a unit has one kink.
 
-**What it says about slope over error (argued, not in Lean).** Take a zigzag
-with slope `s`, height a little more than `2 × error`, and `n` straight
-pieces, `n = floor(s / height)`. A network within `error` of it is below half
-the height at the low points and above it at the high ones. By the theorem it
-has at least `n − 1` units. So the worst function of slope `s` costs about
-`s / (2 × error)` units, and `relu_network_close` pays at most about
-`4 s / error`. The two differ by a factor of about 8.
+**What it says about slope over error (proved).** Take any number of steps `n` with
+`2 × error × n` below the slope `s`. The zigzag with slope `s` and `n` straight pieces on `[0, 1]`
+is then higher than `2 × error`, so a network within `error` of it at every input is below half
+the height at the low points and above it at the high ones, and by the theorem above it has at
+least `n − 1` units.
 
-![Units against one over the tolerance on log axes, for zigzags of slope 8. The proved ceiling is highest, the unit count of the ramp recipe lies in the middle, and the argued floor n minus 1 lies about a factor of two below it. All three rise as straight lines of the same slope. The control, a zigzag of height 1.5 times the tolerance, stays at one unit.](units-for-a-slope.png)
+[`SlopeOverError.lean`](SlopeOverError.lean)
+
+```lean
+theorem for_every_slope_some_function_needs_slope_over_twice_the_error_units
+    (slope : ℝ≥0)
+    (tolerance : ℝ)
+    (step_count : ℕ)
+    (the_error_is_small : 2 * tolerance * step_count < slope) :
+    ∃ target : ℝ → ℝ, LipschitzWith slope target ∧
+      ∀ {Index : Type*} (units : Finset Index)
+        (unit_gain unit_slope unit_bias : Index → ℝ) (offset : ℝ),
+        (∀ input ∈ Set.Icc (0 : ℝ) 1,
+          |EVALUATE_SHALLOW_NETWORK units unit_gain unit_slope unit_bias input + offset
+              - target input| ≤ tolerance) →
+        step_count - 1 ≤ units.card := by
+```
+
+So the worst function of slope `s` costs about `s / (2 × error)` units, and `relu_network_close`
+pays at most about `4 × s / error`: the two agree up to a factor of about 8. It is a statement
+about the worst function of that slope, not about every function.
+
+![Units against one over the tolerance on log axes, for zigzags of slope 8. The proved ceiling is highest, the unit count of the ramp recipe lies in the middle, and the floor n minus 1, proved, lies about a factor of two below it. All three rise as straight lines of the same slope. The control, a zigzag of height 1.5 times the tolerance, stays at one unit.](units-for-a-slope.png)
 
 **Measured** (tolerances 0.2, 0.1, 0.05, 0.02): the floor was 18, 37, 75 and
 189 units, and the recipe needed 38, 76, 152 and 380. A search with 17 kinks
@@ -233,7 +269,7 @@ prove it). The control, a zigzag of height `1.5 × tolerance`, is followed by
 a constant.
 
 **Key takeaway.** For the worst function, slope over error is the price from
-both sides; only the upper side is a theorem here.
+both sides (**proved**).
 
 ## 6. A neuron in one hidden layer adds one squiggle
 
@@ -712,8 +748,10 @@ model. The theorems train nothing; the only training is in Section 15.
 
 ## What is not shown
 
-- **A lower bound of slope over error.** Only the upper side is a theorem.
-  The lower side is **argued** in Section 5.
+- **The constant between the two sides.** The lower side asks `s / (2 × error)` units and the
+  recipe pays `4 × s / error`. What stands in the way of closing the factor of 8: the recipe
+  switches on two units for each piece and covers the error with a margin, and the lower bound
+  counts only one bend per crossing.
 - **That `2^L − 1` units are enough** for every `L`. Built for 3, 4 and 5
   layers (**measured**); **open** in general.
 - **Two hidden layers against three.** The depth result compares one hidden
@@ -726,7 +764,7 @@ model. The theorems train nothing; the only training is in Section 15.
 - **More than one input.** The approximation recipe is for one input. In many
   dimensions the count of pieces grows very fast (**recollected**).
 - **Training.** Nothing is proved about what gradient descent finds. Section
-  16 is one seed, one kind of target and small networks. Other
+  15 is one seed, one kind of target and small networks. Other
   initialisations, widths, optimisers or longer runs may do better
   (**open**).
 - **Other activations.** The counting uses the fact that a ReLU unit has one
@@ -783,6 +821,7 @@ No new result: universal approximation and depth separation are known; the faile
 - **Negative result.** Deep ReLU networks were predicted to fit zigzags of 2 and 4 pieces below 0.05 and to beat shallow ones at 32 and 64 pieces. At 4 pieces the width 4 network scored 0.169, and at 32 and 64 pieces neither deep width had half the shallow error (0.289 against 0.265 at 32 for width 4; one seed). **failed**.
 - **New measurement.** At 16 pieces a constant scores 0.289: the deep network of width 4 scored 0.289 and the shallow one of the same size 0.133, although weights set by hand fit the target (Adam, 30 000 steps, best of three rates, one seed). **measured**.
 - **New proof in Lean.** Depth separation for stacked tent maps, with one unit for every inner grid point; the proofs checked by Lean (`depth_separation_one_unit_per_inner_grid_point`, `one_unit_per_crossing_less_one`) were written for this book. **proved**.
+- **Known.** That one hidden layer needs a number of units of the order of slope over error for some function of each slope, checked by Lean for this page (`for_every_slope_some_function_needs_slope_over_twice_the_error_units`). **proved**.
 - **Known.** The universal approximation theorem (Cybenko, 1989; Hornik, 1991; Leshno and others, 1993) and depth separation by counting turns (Telgarsky, 2016).
 
 ## Bibliography

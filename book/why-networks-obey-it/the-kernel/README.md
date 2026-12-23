@@ -7,6 +7,12 @@ notes [`../../connection-to-double-descent/double-descent/README.md`](../../conn
 [`fourier-and-relu-bridge.md`](../../connection-to-the-wind-tunnel/fourier-and-relu-bridge/README.md).
 **You need:** the chapter [Travel](../travel/README.md).
 
+> **Why it matters.** The weights need not be watched at all: a table of how alike the data points are
+> decides how the training errors fall.
+>
+> **Where it fits.** A tool that the Learning claim rests on, after [Travel](../travel/README.md). Many
+> later pages use it.
+
 ## The idea
 
 The chapter [Travel](../travel/README.md) measured how far the weights have to go. This chapter watches
@@ -114,17 +120,67 @@ has no such leash.
 
 | parameters | test error | travel to the fit |
 |---|---|---|
-| 5 | 0.094 | 0.75 |
-| 21 | 83 800 | 409 |
-| 65 | 0.31 | 0.56 |
+| 5 | 0.097 | 0.76 |
+| 21 | 80 800 | 385 |
+| 65 | 0.305 | 0.58 |
 | 513 | 0.31 | 0.17 |
 
-![Test error and travel against the number of parameters. Both peak where the model has as many parameters as training points.](../../connection-to-the-wind-tunnel/relu-tent-families/double_descent.png)
+The table is **measured** by the notebook of this page (medians over 200 data sets,
+[run it yourself](#run-it-yourself)). The graph below is from the notebook of the page
+[Double descent](../../connection-to-double-descent/double-descent/README.md), which draws its
+own data sets, so its values differ a little.
+
+![Test error and travel against the number of parameters. Both peak where the model has as many parameters as training points.](../../connection-to-double-descent/double-descent/double_descent.png)
 
 Unable to fit the noise is safe. Barely able is the worst case. Easily
 able is safe again. That is double descent. What the noise adds, which
 side of the peak is better and what the peak says about wrong labels are
 in the chapter [Double descent](../../connection-to-double-descent/double-descent/README.md).
+
+## Label noise, read off the kernel
+
+Put noise of variance `σ²` on every label. For a fit that is linear in the labels the
+expected test error is the error without noise plus `σ²` times one number, the
+**amplification**, which the inputs fix (**proved**,
+`expected_test_error_is_the_clean_error_plus_noise_variance_times_amplification`). The
+kernel's patterns give that number directly: it is the sum over the patterns of
+`use² / strength`, where the use is how much the new input leans on the pattern's weight
+direction (**proved** past the threshold):
+
+```lean
+theorem amplification_past_the_threshold_is_the_sum_of_use_squared_over_strength
+    (predict : Weights →L[ℝ] Outputs)
+    (influence : Outputs)
+    (features : Weights)
+    (pattern : OrthonormalBasis Patterns ℝ Outputs)
+    (strength : Patterns → ℝ)
+    (strength_is_positive : ∀ k, 0 < strength k)
+    (patterns_do_not_mix : ∀ k,
+      predict (adjoint predict (pattern k)) = strength k • pattern k)
+    (influence_solves_the_kernel_equation :
+      predict (adjoint predict influence) = predict features) :
+    let weight_direction := fun k => (Real.sqrt (strength k))⁻¹ • adjoint predict (pattern k)
+    let use              := fun k => inner ℝ features (weight_direction k)
+    let amplification    := ‖influence‖ ^ 2
+    amplification = ∑ k, use k ^ 2 / strength k := by
+```
+
+It is the same division by the strength as in the travel: a weak pattern that the new input
+uses passes its noise on enlarged. For waves over 200 draws of 20 inputs the median
+amplification is 0.97 at 9 features, 304 million at 20 and 0.69 at 513 (**measured**). The
+whole account is [Noise on the double descent curve](../../connection-to-double-descent/noise-on-double-descent/README.md).
+
+## Which side of the peak
+
+Each model's expected error is a straight line in `σ²`: it starts at its clean error and
+rises with its amplification. So the model with the smaller clean error wins at little noise
+and the one that amplifies less at much noise (**proved**,
+`left_model_is_better_exactly_when_the_noise_is_above_the_crossing_level`, for the case that
+the larger model amplifies more). Below the peak the best model is where one more feature
+removes as much clean error as the noise it lets in. In a model with Gaussian features that
+is half way to the peak for a suitable target; for waves at random inputs it is measured at
+about a third, because random inputs leave holes. The account is
+[The two sides of the double descent peak](../../connection-to-double-descent/double-descent-sides/README.md).
 
 ## The habits of training, for any model linear in its weights
 
@@ -269,8 +325,8 @@ weights: fixed Fourier features, with the kernel `features @ features.T`. Each e
   over 200 data sets. Both the test error and the travel peak at 21 weights,
   one more than the 20 training points, where the model has just enough terms
   to fit. The measured test error is 0.097 at 5 weights, 80 800 at 21, 0.305 at
-  65 and 0.31 at 513. The travel is 0.76, 385, 0.58 and 0.17. That is the
-  chapter's table to within the spread of different data sets. The test-error
+  65 and 0.31 at 513. The travel is 0.76, 385, 0.58 and 0.17. These are the
+  numbers of the table in the section [Double descent](#double-descent). The test-error
   peak is measured here, not proved.
 
 ![The error along a pattern is multiplied by one factor each step.](../../connection-to-double-descent/double-descent/factor-per-step.png)

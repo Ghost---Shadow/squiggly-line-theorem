@@ -44,7 +44,7 @@ chapter lacks any of the four is also an item.
 <!-- burndown:start -->
 ![Burn-down chart: items still to do against the date, with the straight line to zero](../book/notes/burndown.svg)
 
-**ETA 2027-03-09.** 501.0 items are left. The pace so far is 47 items per working day (373 items ticked on 8 working days), and the project is worked on 1 day a week, so that is 10.7 more working days. That is a short history, and the items are not of equal size, so treat it as a guess, not a promise. 6 more items were ticked in overtime, outside the working day. They lower the items left and are not counted in the pace. As of 2026-12-23. The blue line is read from git (every commit that changed this list); the dashed line is the straight line to zero at that pace. When items are added to the list the blue line goes up; such a step is not counted in the pace.
+**ETA 2027-02-12.** 413.0 items are left. The pace so far is 58 items per working day (461 items ticked on 8 working days), and the project is worked on 1 day a week, so that is 7.2 more working days. That is a short history, and the items are not of equal size, so treat it as a guess, not a promise. 6 more items were ticked in overtime, outside the working day. They lower the items left and are not counted in the pace. As of 2026-12-23. The blue line is read from git (every commit that changed this list); the dashed line is the straight line to zero at that pace. When items are added to the list the blue line goes up; such a step is not counted in the pace.
 <!-- burndown:end -->
 
 ## Done
@@ -57,7 +57,7 @@ still count for the progress bar and the burn-down chart.
 <!-- done:start -->
 | Week of | Items done |
 |---|---|
-| [22 Dec 2026](progress-20261222.md) | 162 |
+| [22 Dec 2026](progress-20261222.md) | 250 |
 | [15 Dec 2026](progress-20261215.md) | 83 |
 | [8 Dec 2026](progress-20261208.md) | 34 |
 | [1 Dec 2026](progress-20261201.md) | 130 |
@@ -129,107 +129,40 @@ The same `x` with two different `y`. In the five steps of `CLAUDE.md`. Done on 2
 
 - [ ] Contradicting labels: inputs of more than one dimension, and more than two classes
 
-### The pages of "If you train models", to the quality of the double descent page and with everything proved (asked 22 Dec 2026)
-
-The author, 22 Dec 2026: "bring all the pages mentioned under 'If you train models' in README.md upto quality and proving everything". Three helpers read the 20 pages against the double descent page (22 Dec 2026): about 230 claims are not proved, about 160 of them were judged within reach of Lean.
-
-- [ ] What the loss cannot see: equal first two moments give equal expected squared error; a ReLU network of any depth has expected squared output `2 × |x|² / d_in`; an output bias adds its mean square
-- [ ] Pruning and forgetting: the weights never move farther than the travel when a fit exists (without "must be fitted"); one new input moves the weights by exactly `(error / |features|²) × features`
-- [ ] Signals through depth: weights of mean zero and variance `v` give a unit of mean square `v × |x|²`, and half of it after a ReLU; layers of norm at most `g` grow the output and the gradient by at most `g ^ depth`; a stack of sigmoid layers has slope at most `(|w| / 4) ^ depth`
-- [ ] Edge of stability and spectral bias: under the momentum edge every state tends to zero; the balanced step swaps two points over the edge
-- [ ] Flat minima: a positive rescaling of each weight keeps the Hessian scaled by the weights; for `L` weights in a row the least sharpness of a fit, reached when the weights are equal in size
-- [ ] Fitting the noise without paying: repeated features give the same shortest fit; the share of noise an orthogonal projection of rank `D` keeps is `D / n`
-- [ ] Weight decay and early stopping: descent with decay tends to the ridge fit along every direction; tight spare features of strength `decay` answer as ridge does for any labels; the kept share against `strength / decay` on both sides
-- [ ] Lottery tickets: the cost of deleting one weight when features overlap, `w² / (2 × (H⁻¹)_qq)`, and `H_qq × (H⁻¹)_qq ≥ 1`; with equal strengths the order of the weights is kept through training from zero
-- [ ] Double descent as the travel peak: travel squared as the sum of `residual² / strength` over the patterns, and its mean under noise; adding a training row never raises the weakest strength while rows are fewer than features; where the peak sits against the rank for features that are not independent (random ReLU features peaked at 129, not at 20)
-- [ ] The dimpled manifold: weight decay, noise, the worst step and two layers on a curved sheet (proved for a flat sheet only)
-- [ ] Depth against width: one hidden layer needs slope over error units, as a lower bound (the upper bound is proved)
-
 ### The open problems of the page on smoothing (asked 22 Dec 2026)
 
 The author, 22 Dec 2026: "try to do the open problems in 'Heat: smoothing as a way to be less steep', then match the format similar to the double descent page", and "think of a more clearer name than 'Heat' it sounds like the physics term". The page is now "Smoothing: what blurring a curve buys and what it costs" (same folder, `book/connection-to-heat-and-smoothing/heat/`; the Lean names keep the word heat).
 
-- [ ] Two labels, one input: measure a model that is given the source of each answer as an input, on planted contradictions (the advice of rule N8 is argued, not measured)
-- [ ] The theorem for any function: the Lean of 22 Dec restyled by a helper (step 4): `SqueezeRobustness.lean`, `SqueezeTraining.lean`
-- [ ] The theorem for any function: the clock of a squeezed Fourier series on random inputs (measured on 256 random inputs; proved only for evenly spaced inputs)
 - [ ] The theorem for any function: why the peak of double descent gets lower as the squeeze folds a grid onto itself (measured, argued; and the failed prediction P2b about which squeeze is worst at a fixed number of weights)
-- [ ] The theorem for any function: robustness after training against the squeeze on more than one network, data set and seed (one run: no loss at the squeezes 4 and 16)
-- [ ] Smoothing: the average nearest distance of a heated sine goes to the average label size, in Lean (proved at each data point; the average needs the labels to have a finite average size and the distance to be measurable in the phase)
 - [ ] Smoothing: the claims "vanishes", "flat" and "warp" for a curve after heat that is not a sine (a sum of waves fades wave by wave, so the band is not one number)
-- [ ] Smoothing: prove in Lean that the ramp cut off at the bound has the largest heated slope of its class, `slope_limit × erf(bound / (slope_limit × √(4 × time)))` (argued; a linear programme agrees to 5 parts in a million)
-- [ ] Smoothing: the closed form of the average capped distance, in Lean
 - [ ] Smoothing: the true worst error of a sum of waves within a tolerance (measured best time 0.093 for the two waves of the page, against 0.2701 for the bound)
-- [ ] Smoothing: training with noisy inputs against smoothing after training, on more seeds and on a trained network (one seed, two designs, and the order changed with the design)
 - [ ] Smoothing: inputs of more than one dimension
-- [ ] Smoothing: `HeatExact.lean` and `HeatFourClaims.lean` were written in the house style in one pass; a second reader for the style (step 4)
 
 ### A Sonnet pass over this file, then a Fable check (planned 18 Dec 2026)
 
 - [ ] A Sonnet model at high effort goes through every item of this file: it does the item, or skips it and leaves a line that says why
-- [ ] How the list of theorems not yet checked by Fable is made, and where the mark "not yet checked by Fable" of a theorem is kept
 - [ ] Fable checks every new theorem of the Sonnet pass: that the Lean statement says what the plain-English claim says, that the proof is not a trick, and that the page and the glossary use it as it is; a rejected theorem goes back to unticked with the reason
 
 ### Polish, added on 19 Dec 2026
 
-- [ ] The box "Why it matters / Where it fits" on every page of the reading order after Part I, part by part (`python scripts/check_big_picture.py` lists the pages without one); then `--strict` in CI
 - [ ] The book written top down for the parts after Part I: the first page of each part is the main claim in full, with its diagram and its Lean statement, and points forward to the details
-
-### Carried over from 15 Dec, and not an item yet
-
-- [ ] Wrong label or hard sample: measure a hard sample placed exactly at the tip of the bump (the prediction about harm failed on 18 Dec for a narrow bump)
 
 ### Rules of thumb
 
 - [ ] The directory `book/rules-of-thumb/` in the web site and the PDF (its pages use MathJax, which the site and the PDF do not load)
 - [ ] The widget tried with a real mouse and in a wide window
 
-### Experimental backing for the Fourier series sine model (asked 19 Dec 2026)
-
-- [ ] An audit, as a table: every theorem about the Fourier series sine model, its page, and the notebook cell that tests it with numbers, or "no experiment"
-- [ ] An item here for every theorem of that table with no experiment
-
 ### Ideas, not priority (the author, 19 and 20 Dec 2026)
 
-- [ ] Weight-space editing: what changes in the function when a weight, a row or a direction of a trained network is moved, and what the book's results say about it
-- [ ] Finite precision against the axiom of choice: selected theorems again with floating-point numbers and quantised weights, so that the proof needs no choice
 - [ ] Cycloidal looped transformers: the inner layers looped more often than the layers near the input and the output
-- [ ] Token-space test-time compute for egg carton models, beside the looped (latent-space) form
 - [ ] A `Float` version and a quantised version of `book/the-squiggly-line-theorem/slope/Sandwich.lean`
-- [ ] The notation `₣` for `Float`: the file that holds it, how the glyph looks on the site and in the PDF, and a sentence that it is a label only
-- [ ] The price of slope, in four cases: what is forgone when a curve buys nearness with slope, on the page Slope, or drop the word "currency"
-
-### The author's review of the site, 20 and 21 Dec 2026
-
-- [ ] The sine page: "The idea" and "The statement" merged into one, keeping the table of the claims against the conjecture
-- [ ] A model that learns: say whether its sum of sines is a Fourier series or a DFT, and link the wave series chapter
-- [ ] A model that learns: into early access, and a second pass (why the frequencies are not learned; numbers shown in a graph and not read off one in a sentence; the format of `book/WRITING.md`)
-- [ ] The egg carton page: back into early access (diagrams and other parts of the format are missing)
-- [ ] The egg carton page: a link on "What is not shown" in the line "(**Proved**, with the limits in "What is not shown".)"
-- [ ] The egg carton page: `egg_carton.marginal` explained where it first appears, before the code
-- [ ] The egg carton page: why the statement has `amplitude frequency_x frequency_y` and no phases and no separate amplitudes, said before the code, or the statement changed to the form the reader expects
-- [ ] The egg carton page: what belongs to the hyper egg carton and to the egg carton transformer moved to their own chapters; the page grouped by kind (the proofs together, the Python and the graphs together)
-- [ ] Double descent for the egg carton: another pass in Lean (list what can be proved, and prove it)
-- [ ] Folds, first paragraph: "Part I was about curves. Part II is about networks." removed, with a link to the Parameters claim of the chapter Two distances
-
-### Housekeeping from 2 Dec, and not an item yet
-
-- [ ] The long-context notebook (positions that carry over): one stored assertion error and one missed prediction
-- [ ] Lean files ported on 18 Dec: statement lines longer than 80 columns, which book pages quote
 
 ### Found while reading every page (22 Dec 2026), not fixed
 
-- [ ] Chapter numbers and part numbers left in prose: the prerequisites of Double descent ("10 (the kernel), 20, 43, 44"), the glossary, the preface ("every chapter from 17 on"), Heat ("part VI"), The perceptron ("Part VII"), Two players ("Part IV"), The lift ("Part I was about"), What is not here, and 110 link labels of the rules of thumb
-- [ ] "In the repository" lines that link the page to itself as its note: gated layers, parity is a zigzag, layers as polarizers, depth against width, signals through depth, weight decay and early stopping, pruning and forgetting, the wave series, symmetry
-- [ ] One citation key twice in a sentence, or the wrong key: the distance field and signed distance (`park2019deepsdf`), the landscape and mode connectivity (`garipov2018loss`), amplification (`anthony2017thinking`), symmetry (`vanlaarhoven2017l2`), depth against width (`telgarsky2016benefits`), batch size (`goyal2017accurate`), attention as one step of training (Zhang, Frei and Bartlett under the key of von Oswald)
-- [ ] Figures stored in the folder of another page: depth against width, Adam, batches, dropout, symmetry, two players, capacity and compression, the landscape, parity is a zigzag, layers as polarizers, the first graph of Double descent
-- [ ] Pages that say something is not in Lean when it is: the heat equation note (`HeatEquation.lean`, `HeatSandwich.lean`, and old paths), same kernel ("nearly the same kernel is open"), pruning and forgetting (the bound along a pattern), amplification (names none of the theorems of `Amplification.lean`; "Statement 3" has no heading; "Statement 4" should be 5)
 - [ ] Depth against width: the by-hand example, the diagram and the answer to "Check yourself" use the weaker bound of `depth_separation` where the page's own `depth_separation_one_unit_per_inner_grid_point` gives more; rule S9 of the rules of thumb says `2^L` units, which is not what is proved
 - [ ] The kernel: the table of "Double descent" and "Run it yourself" give different numbers for the same run; Travel: "the four claims" means two things on one page
-- [ ] The position-score transformer: the introduction says the measurements "will go" in Section 3, which has them; Looped transformers: two headings "Keeping every loop's output"
-- [ ] Packed discs: the trained honeycomb accuracy is 0.147, 0.179 and "0.15" in three places; the rubber disc plate page is older than packed discs
 - [ ] An audit of the connections, a map of insights, the Lean axioms page: counts from older dates; the wishlist points at itself; the literature survey has entries with no authors or year
 - [ ] Two folders `dimpled-manifold/` (the note) and `the-dimpled-manifold/` (the chapter) under one part: the names are easy to confuse
-- [ ] Doubled words and clumsy link texts left by the conversion of chapter numbers ("the the chapter", "[the chapter “Nearness”, nearness]"): preliminaries, the slope of a network, positions that carry over, pruning and forgetting, the formulas of the rules of thumb
 
 ## The proposal of 15 Dec 2026
 
@@ -240,10 +173,6 @@ claim turns out false in general ends as a conditional statement with a countere
 ### Noise and the double descent curve
 
 - [ ] Noise, still open: the amplification written pattern by pattern in Lean (the sum of use squared over strength); an estimate of the noise from one data set that removes the cross term; the same numbers over many draws of the inputs; a section in chapter 10 (step 5). The Lean was restyled on 18 Dec 2026 (step 4)
-
-### Is it worth going beyond the double descent wall?
-
-- [ ] The two sides, still open: why the waves put the best left model at a third when the Gaussian model says half (the target's energy does fall as one over the square); a section in chapter 10 (step 5). The Lean was restyled on 18 Dec 2026 (step 4)
 
 ### Stubbornness and steadfastness
 
@@ -256,9 +185,6 @@ claim turns out false in general ends as a conditional statement with a countere
 ### Looped transformers and test-time compute
 
 - [ ] Test-time compute, still open: the vote of more than three and its rate in Lean (recalled so far); the noisy checker in Lean (argued for bell-curve numbers and measured); how to split one budget between loops, steps and samples; samples from a model that is not a linear fit with dropout; a section in a chapter (step 5). The Lean was restyled on 18 Dec 2026 (step 4)
-- [ ] Looped networks: a section in a chapter (step 5)
-- [ ] Looped attention with scores that depend on the tokens: is the mixed-in layer still a shrinking layer, and under what bound on the scores
-- [ ] A trained looped model: does the trained layer shrink or fold, and do more loops than it was trained with help
 
 ## Polish the pages the README links (asked 18 Dec 2026)
 
@@ -273,52 +199,18 @@ takeaway, then "Key takeaways" and "What is not shown"), its claims are still ch
 `scripts/check_docs_lean.py`, and a second reader has compared it with the Lean sources.
 
 - [ ] Lottery tickets: `LotteryTicket.lean` in the style of `book/notes/lean/STYLE.md`, by a helper
-- [ ] Lottery tickets: the loss after the best retraining for any Hessian (the weight squared over twice its entry in the inverse Hessian), in Lean; it is measured only
-- [ ] Lottery tickets: the failed prediction (the cost order against the size order at 50% deleted), with the exact diagonal of the Hessian and more seeds
 - [ ] Lottery tickets: why the start matters where the features move, and why the ticket is free there and not with fixed random features (one seed so far)
 - [ ] Dimpled manifold: `DimpleTraining.lean` in the style of `book/notes/lean/STYLE.md`, by a helper
-- [ ] Dimpled manifold: a first-layer weight that reads a coordinate that is zero on all data does not train, for a whole layer and any later layers, in Lean (proved for one unit, measured for 64)
-- [ ] Dimpled manifold: the two failed predictions (the local slope and the smallest step; the share of the slope off the sheet), with more seeds and a classifier
-- [ ] Dimpled manifold: why the later layers grow in training, which is what makes the slope across large
 - [ ] Benign overfitting: `JunkFeatures.lean` in the style of `book/notes/lean/STYLE.md`, by a helper
-- [ ] Benign overfitting: the damage `n / (D − n − 1)` for Gaussian junk, in Lean (recollected and measured; Theorem 3 gives the rate for one overlap only)
-- [ ] Benign overfitting: junk that is related between inputs (tempered overfitting): when it is harmless, with a verified reference
 - [ ] Benign overfitting in a network whose features move (the kernel is fixed on the page)
 - [ ] Spectral bias: `StoppingTime.lean` in the style of `book/notes/lean/STYLE.md`, by a helper
-- [ ] Spectral bias: a condition on the strengths and the amounts under which the error at new inputs must turn twice (Theorem 2 is one example; the prediction P4 failed at one signal size and the shape appeared at larger ones)
-- [ ] Spectral bias: a real grokking run, to tell a weak direction's long clock from a change of the features
-- [ ] Spectral bias: why the smooth directions of a ReLU network are the strong ones (recollected; measured for one network, one seed)
 - [ ] Edge of stability: `ProductModel.lean` in the style of `book/notes/lean/STYLE.md`, by a helper
-- [ ] Edge of stability: the failed prediction P1 (a start at 1.5 times the edge landed at 0.22 times it): a formula or a bound for where the product model lands as a function of the start
-- [ ] Edge of stability: the failed prediction P5 (with momentum 0.9 the sharpness did not rest at `3.8 / lr`): a longer run, more seeds, and what level it rests at
 - [ ] Edge of stability: the way back from past the edge for a network (proved only for a product of two weights; argued for the measured network)
 - [ ] Edge of stability: why the sharpness of a network rises before it meets the edge (proved only that the strength of the product model grows while the output is short of the label)
 - [ ] Flat minima: `LayerRescaling.lean` in the style of `book/notes/lean/STYLE.md`, by a helper
-- [ ] Flat minima: the failed prediction P2 (flatter networks had the larger gap, rank correlation −0.73, twelve networks, one seed): repeat with more seeds, training to a loss of zero and a task with a wider range of gaps
-- [ ] Flat minima: the floor of the sharpness over all scalings of the layers of a deep ReLU network (proved only for two weights)
-- [ ] Flat minima: why a flat place should mean a small gap (argued), with the units fixed
 - [ ] Forgetting remedies: `ForgettingRemedies.lean` in the style of `book/notes/lean/STYLE.md`, by a helper
-- [ ] Forgetting remedies: the two predictions that were not testable (the network forgot under 5 points): a harder pair of tasks, more seeds, and the same predictions again
 - [ ] Forgetting remedies: why a trained wide network forgets less when a wider random layer leaves the similarity ratio where it is (forgetting at width 2 048 was 0.42 of that at width 32, one seed)
-- [ ] Forgetting remedies: how much of the curvature the diagonal penalty keeps, and when that is enough
 - [ ] Mode connectivity: `ShuffledUnits.lean` in the style of `book/notes/lean/STYLE.md`, by a helper
-- [ ] Mode connectivity: the failed prediction (the lined-up hill at width 512 was 0.51 of that at width 32, at most 0.5 predicted; one seed): more seeds and more widths
-- [ ] Mode connectivity: the hill for a network with an activation (only the shuffle is proved for one), and a curved path for more than two hidden units
-- [ ] Mode connectivity: the control of the shuffle check counted shuffles that moved no unit (98.4% where 99% was written); draw only shuffles that move a unit
-- [ ] `book/connection-to-the-shape-of-a-network/neural-collapse/README.md` (neural collapse)
-- [ ] `book/connection-to-the-shape-of-a-network/information-bottleneck/README.md` (the information bottleneck)
-- [ ] `book/connection-to-similarity-and-counting/same-kernel-early-access/README.md` (the platonic representation hypothesis)
-- [ ] `book/fundamentals-depth-against-width/depth-against-width/README.md` (depth separation)
-- [ ] `book/fundamentals-depth-against-width/depth-against-width/README.md` (universal approximation)
-- [ ] `book/fundamentals-signals-through-depth/signals-through-depth/README.md` (vanishing and exploding gradients)
-- [ ] `book/fundamentals-skips-and-normalisation/skip-and-norm/README.md` (skip connections and normalisation)
-- [ ] `book/fundamentals-weight-decay-and-early-stopping/weight-decay-and-early-stopping/README.md` (weight decay)
-- [ ] `book/fundamentals-bias-and-variance/bias-variance/README.md` (bias and variance)
-- [ ] `book/fundamentals-batches-small-steps-and-budgets/batch-size/README.md` (the linear scaling rule for batch size)
-- [ ] `book/connection-to-the-shape-of-a-network/capacity/README.md` (storage capacity)
-- [ ] `book/connection-to-the-shape-of-a-network/code-length/README.md` (compression and code length)
-- [ ] `book/fundamentals-batches-small-steps-and-budgets/compute-budget/README.md` (the Chinchilla scaling rule)
-- [ ] `book/fundamentals-classification/cross-entropy/README.md` (softmax and cross-entropy)
 - [ ] `book/connection-to-regularisation-losses-and-games/gan-game/README.md` (the GAN game)
 - [ ] `book/fundamentals-dropout-noise-and-other-regularisers/dropout/README.md` (dropout)
 - [ ] `book/fundamentals-attention/attention-one-step-of-training/README.md` (attention and in-context learning)

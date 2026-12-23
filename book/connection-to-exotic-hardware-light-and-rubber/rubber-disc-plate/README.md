@@ -1,5 +1,12 @@
 # A plate of squeezed rubber discs: how one disc works
 
+> **Why it matters.** Before a plate of discs can be trained, one disc has to be understood: what a
+> squeeze does to the light.
+>
+> **Where it fits.** An aside into hardware, after [Squeezed rubber discs as plates you can set by
+> hand](../rubber-discs/README.md). [Rubber discs packed in a frame: the pressure comes from the
+> walls](../packed-discs/README.md) puts many discs together.
+
 Written on 2 Dec 2026. The idea comes from [Steve Mould's video on photoelastic discs](https://www.youtube.com/watch?v=FaxbxdI64UM);
 what the video shows, and what it does not settle, is in [../rubber-discs/README.md](../rubber-discs/README.md). The plan is in
 [the proposal of 1 Dec 2026](../../proposals/proposal-20261201.md), under
@@ -121,14 +128,18 @@ delay, and squeezing across is how to get a negative delay.
 
 - **Nothing about touching discs.** Every statement is about one disc on its own.
   In a packing, the force on one disc depends on its neighbours (the force
-  chains of the video). Then the settings are not free, and none of the above
-  says what such an array can compute.
+  chains of the video). Then the settings are not free. The page
+  [Rubber discs packed in a frame](../packed-discs/README.md) takes that up: it proves
+  some facts about the contacts and measures, in a simulation, what such an array can
+  compute.
 - **The trained plates cannot be built.** The plates trained on the digits
   (`book/connection-to-exotic-hardware-light-and-rubber/polarizers/rubber_discs.ipynb`, the chapter [Layers as polarizers](../polarizers/README.md)) set every disc's squeeze
   on its own, as if each disc had its own clamp. A disc in the middle of a plate
   cannot be squeezed alone: the pressure comes from the walls (the author's
   correction, 3 Dec 2026). Their numbers are a ceiling for a plate pressed from
-  its walls, which can set only a handful of wall pressures.
+  its walls. The page [Rubber discs packed in a frame](../packed-discs/README.md) trains
+  such a plate through its wall pushes: a square packing turned an eighth of a turn, 192
+  pushes, scored 0.539 on the digits (**measured**, 3 seeds, simulation).
 - **Nothing about a real rubber.** The size of the delay for a given force, and
   how far a disc can be squeezed before it wraps more than a reader can follow,
   are not known here.

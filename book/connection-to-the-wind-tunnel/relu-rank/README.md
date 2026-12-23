@@ -7,6 +7,12 @@ the chapter [The kernel](../../why-networks-obey-it/the-kernel/README.md). The d
 that note on 6 Dec 2026 to be redone; their text is in the git history (`f0453c4^`). There is no
 Lean for this page.
 
+> **Why it matters.** Adding ReLU units does not always add new ways of fitting the data. This page
+> counts how many different features the units give at the training points.
+>
+> **Where it fits.** The Parameters claim, checked for one layer on one input. It closes the pages on
+> folds, before [Double descent](../../connection-to-double-descent/double-descent/README.md).
+
 Written on 8 Dec 2026, as the plain English that comes before the notebook. Each claim is marked
 **argued** (a proof in words on this page, not checked by Lean), **measured** or **open**.
 

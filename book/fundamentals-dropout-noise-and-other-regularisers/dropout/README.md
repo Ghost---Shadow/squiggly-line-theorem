@@ -4,6 +4,14 @@
 **Experiments:** [`dropout.ipynb`](dropout.ipynb), with its [predictions](PREDICTIONS-dropout.md) written before the run, and [those](PREDICTIONS-dropout-proved-theorems.md) for the theorems of Sections 6, 11 and 12.
 **In the repository:** the fuller chapter [Dropout, noise and other regularisers](../dropout-and-noise/README.md) has the same theorems beside input noise, lasso and mixup.
 
+> **Why it matters.** A random switch during training turns out to be a penalty on the weights, one that
+> can be written down.
+>
+> **Where it fits.** The full page behind [Dropout, noise and other
+> regularisers](../dropout-and-noise/README.md), a tool of the map. [Batches, small steps and
+> budgets](../../fundamentals-batches-small-steps-and-budgets/batches-steps-and-budgets/README.md)
+> follows.
+
 > Dropout switches features off at random while a model trains. For a model that is
 > linear in its weights, with squared error, that is the same as adding a penalty on
 > the weights. With features of one size it is exactly weight decay, and the dropout

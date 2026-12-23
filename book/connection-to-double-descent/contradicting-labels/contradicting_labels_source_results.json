@@ -1,0 +1,284 @@
+{
+ "medians": {
+  "rule": {
+   "without": 0.11467114282381605,
+   "with": 0.001599641619500729,
+   "without training loss": 0.20185802093756228,
+   "with training loss": 0.0011306615664850588,
+   "ratio with / without": 0.013949818412104457,
+   "with, tag 1": 0.0020775795191945046
+  },
+  "errors": {
+   "without": 0.12703802528413788,
+   "with": 0.009463081067207495,
+   "without training loss": 0.22687741195123526,
+   "with training loss": 0.07587088505516383,
+   "ratio with / without": 0.07449014612783868
+  },
+  "tag is noise": {
+   "without": 0.12703802528413788,
+   "with": 0.17024134296449434,
+   "without training loss": 0.22687741195123526,
+   "with training loss": 0.0935248526639643,
+   "ratio with / without": 1.3400817793233668
+  }
+ },
+ "verdicts": {
+  "S1": true,
+  "S2": true,
+  "S3": true,
+  "S4": true
+ },
+ "rows": [
+  {
+   "case": "rule",
+   "seed": 0,
+   "without": 0.10980838070581049,
+   "without training loss": 0.20118655169848854,
+   "with": 0.0008690260719691946,
+   "with training loss": 0.0011042678101906556,
+   "with, tag 1": 0.0014112246742562016
+  },
+  {
+   "case": "rule",
+   "seed": 1,
+   "without": 0.11554953767792568,
+   "without training loss": 0.21895088265641152,
+   "with": 0.001366883794822952,
+   "with training loss": 0.0019157693044713144,
+   "with, tag 1": 0.0030962150800077767
+  },
+  {
+   "case": "rule",
+   "seed": 2,
+   "without": 0.1298198605827609,
+   "without training loss": 0.18416871664576734,
+   "with": 0.001627513367074048,
+   "with training loss": 0.0009361729768931908,
+   "with, tag 1": 0.002270843521846908
+  },
+  {
+   "case": "rule",
+   "seed": 3,
+   "without": 0.1511000834052899,
+   "without training loss": 0.2062077941880774,
+   "with": 0.00157176987192741,
+   "with training loss": 0.0009406689488704492,
+   "with, tag 1": 0.0014928669896602223
+  },
+  {
+   "case": "rule",
+   "seed": 4,
+   "without": 0.16230877431580495,
+   "without training loss": 0.19373513126119313,
+   "with": 0.001759584700626841,
+   "with training loss": 0.0009815410732022336,
+   "with, tag 1": 0.001752617384289807
+  },
+  {
+   "case": "rule",
+   "seed": 5,
+   "without": 0.11379274796970641,
+   "without training loss": 0.2149770826193369,
+   "with": 0.0010393439497821365,
+   "with training loss": 0.001157055322779462,
+   "with, tag 1": 0.0012866383306617487
+  },
+  {
+   "case": "rule",
+   "seed": 6,
+   "without": 0.10804642536748196,
+   "without training loss": 0.18011472482175986,
+   "with": 0.0020151872700133787,
+   "with training loss": 0.001296149383320857,
+   "with, tag 1": 0.016109339555499792
+  },
+  {
+   "case": "rule",
+   "seed": 7,
+   "without": 0.09796462923055564,
+   "without training loss": 0.2140802877306551,
+   "with": 0.0018816108895696967,
+   "with training loss": 0.0018915413225431864,
+   "with, tag 1": 0.0029258747973717318
+  },
+  {
+   "case": "rule",
+   "seed": 8,
+   "without": 0.10760933388763311,
+   "without training loss": 0.20252949017663605,
+   "with": 0.002126311913326272,
+   "with training loss": 0.0010372763148300819,
+   "with, tag 1": 0.018585360563881173
+  },
+  {
+   "case": "rule",
+   "seed": 9,
+   "without": 0.15033072731605795,
+   "without training loss": 0.19284348232566811,
+   "with": 0.0011932335928107047,
+   "with training loss": 0.001661584073523839,
+   "with, tag 1": 0.0018843155165421009
+  },
+  {
+   "case": "errors",
+   "seed": 0,
+   "without": 0.05069230564382275,
+   "without training loss": 0.3024593070295006,
+   "with": 0.026105593436607507,
+   "with training loss": 0.0752634922829772
+  },
+  {
+   "case": "errors",
+   "seed": 1,
+   "without": 0.44355094357486574,
+   "without training loss": 0.215110272929631,
+   "with": 0.10351741417729775,
+   "with training loss": 0.15643547367682054
+  },
+  {
+   "case": "errors",
+   "seed": 2,
+   "without": 0.06956177701598172,
+   "without training loss": 0.25823301694583106,
+   "with": 0.009954366743140935,
+   "with training loss": 0.07647827782735046
+  },
+  {
+   "case": "errors",
+   "seed": 3,
+   "without": 0.1404002456499915,
+   "without training loss": 0.23864455097283951,
+   "with": 0.003471268440619509,
+   "with training loss": 0.11806584359242693
+  },
+  {
+   "case": "errors",
+   "seed": 4,
+   "without": 0.17537704944904434,
+   "without training loss": 0.2050436840970408,
+   "with": 0.008971795391274053,
+   "with training loss": 0.03306521460256174
+  },
+  {
+   "case": "errors",
+   "seed": 5,
+   "without": 0.10481713986462556,
+   "without training loss": 0.2086519015457159,
+   "with": 0.0021772562017177127,
+   "with training loss": 0.047856400534014604
+  },
+  {
+   "case": "errors",
+   "seed": 6,
+   "without": 0.12152092315803881,
+   "without training loss": 0.2123894364958972,
+   "with": 0.32065025493578153,
+   "with training loss": 0.03186877066415354
+  },
+  {
+   "case": "errors",
+   "seed": 7,
+   "without": 0.13255512741023692,
+   "without training loss": 0.25292363542232205,
+   "with": 0.002400918981102993,
+   "with training loss": 0.16722473080461245
+  },
+  {
+   "case": "errors",
+   "seed": 8,
+   "without": 0.037272175236899185,
+   "without training loss": 0.24493622749057056,
+   "with": 0.08972291979711712,
+   "with training loss": 0.11313440692020599
+  },
+  {
+   "case": "errors",
+   "seed": 9,
+   "without": 0.2706431492363795,
+   "without training loss": 0.20186572876039255,
+   "with": 0.0033430143599031195,
+   "with training loss": 0.05631790284900011
+  },
+  {
+   "case": "tag is noise",
+   "seed": 0,
+   "without": 0.05069230564382275,
+   "without training loss": 0.3024593070295006,
+   "with": 0.10852708329912861,
+   "with training loss": 0.08930327039535148
+  },
+  {
+   "case": "tag is noise",
+   "seed": 1,
+   "without": 0.44355094357486574,
+   "without training loss": 0.215110272929631,
+   "with": 1.3999234731621302,
+   "with training loss": 0.1238704450667457
+  },
+  {
+   "case": "tag is noise",
+   "seed": 2,
+   "without": 0.06956177701598172,
+   "without training loss": 0.25823301694583106,
+   "with": 0.11837813176142084,
+   "with training loss": 0.09870515676465576
+  },
+  {
+   "case": "tag is noise",
+   "seed": 3,
+   "without": 0.1404002456499915,
+   "without training loss": 0.23864455097283951,
+   "with": 0.08282377717614345,
+   "with training loss": 0.09022314452249963
+  },
+  {
+   "case": "tag is noise",
+   "seed": 4,
+   "without": 0.17537704944904434,
+   "without training loss": 0.2050436840970408,
+   "with": 0.1858851631603747,
+   "with training loss": 0.060618155453544965
+  },
+  {
+   "case": "tag is noise",
+   "seed": 5,
+   "without": 0.10481713986462556,
+   "without training loss": 0.2086519015457159,
+   "with": 0.17095254278305372,
+   "with training loss": 0.13309900193576857
+  },
+  {
+   "case": "tag is noise",
+   "seed": 6,
+   "without": 0.12152092315803881,
+   "without training loss": 0.2123894364958972,
+   "with": 0.3288907754117802,
+   "with training loss": 0.09682656080542898
+  },
+  {
+   "case": "tag is noise",
+   "seed": 7,
+   "without": 0.13255512741023692,
+   "without training loss": 0.25292363542232205,
+   "with": 0.1006175512673905,
+   "with training loss": 0.12801595565055898
+  },
+  {
+   "case": "tag is noise",
+   "seed": 8,
+   "without": 0.037272175236899185,
+   "without training loss": 0.24493622749057056,
+   "with": 0.16953014314593498,
+   "with training loss": 0.08942658459105511
+  },
+  {
+   "case": "tag is noise",
+   "seed": 9,
+   "without": 0.2706431492363795,
+   "without training loss": 0.20186572876039255,
+   "with": 0.44300780578634974,
+   "with training loss": 0.07617932170154035
+  }
+ ]
+}

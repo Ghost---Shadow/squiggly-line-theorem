@@ -10,7 +10,7 @@ its authors, title and year are right. The second is that what this
 repository says the paper shows was read in the paper itself. Until the
 second is done, the claim is marked **recollected** where it is made.
 
-There are 199 entries. Chapters that cite a paper not yet listed here
+There are 203 entries. Chapters that cite a paper not yet listed here
 name it in the text, marked **recollected**.
 
 #### ainsworth2023git
@@ -90,6 +90,14 @@ Authors, title and year checked against the publisher or arXiv on 2026-12-18. Wh
 Peter L. Bartlett, Philip M. Long, Gábor Lugosi and Alexander Tsigler (2019). *Benign Overfitting in Linear Regression*. [arXiv:1906.11300](https://arxiv.org/abs/1906.11300).
 
 Authors, title and year checked against the publisher or arXiv on 2026-12-18. What this repository says about it is **recollected**, not yet read in the paper.
+
+#### basri2019convergence
+
+Ronen Basri, David Jacobs, Yoni Kasten and Shira Kritchman (2019). *The Convergence Rate of Neural Networks for Learned Functions of Different Frequencies*. [arXiv:1906.00425](https://arxiv.org/abs/1906.00425).
+
+Authors, title and year checked against the publisher or arXiv on 2026-12-23. What this repository says about it was read in the paper on 2026-12-23.
+
+Cited for: On the circle without a bias, the tangent kernel of the first layer of a two-layer ReLU network has eigenvalues 2(k^2+1)/(pi^2 (k^2-1)^2) at even frequencies k of at least 2 and zero at odd k of at least 3
 
 #### belkin2019reconciling
 
@@ -332,6 +340,14 @@ Authors, title and year checked against the publisher or arXiv on 2026-12-22. Wh
 C. Daniel Freeman and Joan Bruna (2017). *Topology and Geometry of Half-Rectified Network Optimization*. [arXiv:1611.01540](https://arxiv.org/abs/1611.01540).
 
 Authors, title and year checked against the publisher or arXiv on 2026-12-22. What this repository says about it is **recollected**, not yet read in the paper.
+
+#### frei2022benign
+
+Spencer Frei, Niladri S. Chatterji and Peter L. Bartlett (2022). *Benign Overfitting without Linearity: Neural Network Classifiers Trained by Gradient Descent for Noisy Linear Data*. [arXiv:2202.05928](https://arxiv.org/abs/2202.05928).
+
+Authors, title and year checked against the publisher or arXiv on 2026-12-23. What this repository says about it was read in the paper on 2026-12-23.
+
+Cited for: Two-layer networks with a smooth leaky activation, trained by gradient descent on the logistic loss, fit noisy labels exactly and still classify new points near the noise level, when the dimension is at least a constant times the squared sample count and the other assumptions of Theorem 3.1 hold
 
 #### french1999catastrophic
 
@@ -746,6 +762,14 @@ Authors, title and year checked against the publisher or arXiv on 2026-12-22. Wh
 T. S. Majmudar and R. P. Behringer (2005). *Contact force measurements and stress-induced anisotropy in granular materials*. Nature. [doi:10.1038/nature03805](https://doi.org/10.1038/nature03805).
 
 Authors, title and year checked against the publisher or arXiv on 2026-12-08. What this repository says about it is **recollected**, not yet read in the paper.
+
+#### mallinar2022tempered
+
+Neil Mallinar, James B. Simon, Amirhesam Abedsoltan, Parthe Pandit, Mikhail Belkin and Preetum Nakkiran (2022). *Benign, Tempered, or Catastrophic: A Taxonomy of Overfitting*. [arXiv:2207.06569](https://arxiv.org/abs/2207.06569).
+
+Authors, title and year checked against the publisher or arXiv on 2026-12-23. What this repository says about it was read in the paper on 2026-12-23.
+
+Cited for: By an approximation that is not rigorous, ridgeless kernel regression overfits benignly, temperedly or catastrophically according to how fast the eigenvalues decay: power-law decay (Laplace kernel, ReLU tangent kernel on the sphere) is tempered, much faster decay (Gaussian kernel) catastrophic
 
 #### martinelli2026escape
 
@@ -1218,6 +1242,12 @@ Authors, title and year checked against the publisher or arXiv on 2026-12-02. Wh
 Chiyuan Zhang, Samy Bengio, Moritz Hardt, Benjamin Recht and Oriol Vinyals (2016). *Understanding deep learning requires rethinking generalization*. [arXiv:1611.03530](https://arxiv.org/abs/1611.03530).
 
 Authors, title and year checked against the publisher or arXiv on 2026-12-18. What this repository says about it is **recollected**, not yet read in the paper.
+
+#### zhang2023trained
+
+Ruiqi Zhang, Spencer Frei and Peter L. Bartlett (2023). *Trained Transformers Learn Linear Models In-Context*. [arXiv:2306.09927](https://arxiv.org/abs/2306.09927).
+
+Authors, title and year checked against the publisher or arXiv on 2026-12-23. What this repository says about it is **recollected**, not yet read in the paper.
 
 #### zhao2019explicit
 

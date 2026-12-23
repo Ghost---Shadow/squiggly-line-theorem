@@ -9,9 +9,30 @@
 [`DepthSeparation.lean`](DepthSeparation.lean).
 **You need:** the chapters [Nearness](../../the-squiggly-line-theorem/nearness/README.md) and [The theorem for any function](../../the-squiggly-line-theorem/any-function/README.md).
 
-Part I was about curves. Part II is about networks. The first question is
-the "parameters" claim of the chapter [Two distances](../../the-squiggly-line-theorem/two-distances/README.md): can a network buy squiggliness, and
-with what?
+> **Why it matters.** Claim two, that parameters buy squiggliness, has to be true for networks before it
+> means anything for them. This page shows the fold, the mechanism by which a network buys corners.
+>
+> **Where it fits.** The Parameters claim. It opens the part on networks, and [The wind tunnel, in plain
+> words](../wind-tunnel-and-polarizers/README.md) gives the picture behind what follows.
+
+The first question about networks is the
+[Parameters claim](../../the-squiggly-line-theorem/two-distances/README.md#the-conjecture-as-three-claims) of the chapter Two distances: can a network buy
+squiggliness, and with what?
+
+## The main claim
+
+> A stack of tent layers, each of two ReLU neurons, draws a zigzag whose turns double with every
+> layer. So depth buys squiggle with few neurons, and the curve of `L` layers passes within `1 /
+> 2^L` of every point of the unit square.
+
+**The picture** is in [The idea](#the-idea), and **the Lean statement** is in [Folding is squeezing](#folding-is-squeezing).
+
+The pages after this one are details, and optional:
+
+- [The wind tunnel, in plain words](../wind-tunnel-and-polarizers/README.md)
+- [The bridge between the Fourier model and the ReLU wind tunnel](../fourier-and-relu-bridge/README.md)
+- [Tent waves and hinges: the two wave families with ReLUs](../relu-tent-families/README.md)
+- [How many different features a ReLU layer has at the training points](../relu-rank/README.md)
 
 ## The idea
 
@@ -156,6 +177,67 @@ with `2n` neurons comes within `2 × slope / n` of any function on the
 unit interval with that slope
 ([`UniversalApproximation.lean`](UniversalApproximation.lean)).
 The cost in neurons goes as slope over error. Slope again.
+
+## The same layer, used again
+
+A stack need not have new weights at every level. Run one layer `T` times and the result is a
+stack of `T` copies of it (**proved**):
+
+```lean
+theorem loop_is_a_stack_of_copies_of_one_layer
+    (layer : Layer State)
+    (loop_count : ℕ) :
+    let stack_of_copies : LayerStack State := List.replicate loop_count layer
+    RUN_LAYERS stack_of_copies = RUN_LOOP layer loop_count := by
+```
+
+The tent is the sharpest case, because every layer of the stack on this page is the same two
+neurons. Looped, those six numbers draw `2^T` straight pieces (**proved**):
+
+```lean
+theorem tent_loop_zigzags_on_the_grid
+    (loop_count : ℕ)
+    (grid_index : ℕ)
+    (index_is_on_grid : grid_index ≤ 2 ^ loop_count) :
+    let grid_point : ℝ := (grid_index : ℝ) / 2 ^ loop_count       -- the grid cuts [0, 1] into 2 ^ loop_count equal steps
+    let loop_output := RUN_LOOP APPLY_TENT loop_count grid_point  -- the same tent layer, run loop_count times
+    let zigzag_value : ℝ := if Even grid_index then 0 else 1      -- 0, 1, 0, 1, ... along the grid
+    loop_output = zigzag_value :=
+```
+
+![The tent layer looped 1, 2, 3 and 4 times: 2, 4, 8 and 16 straight pieces, each panel from the same 6 parameters.](../../connection-to-transformers/looped-transformers/looped-tent-folds.png)
+
+So the count of parameters says nothing about how squiggly a loop is: the loop count does.
+
+A loop need not fold. If each pass shrinks the distance between two states by a factor `K < 1`
+and the input is fed in at every pass, the loop walks to an answer that depends on the input,
+and each pass takes the same fraction off the distance to it (**proved**):
+
+```lean
+theorem each_loop_multiplies_the_distance_to_the_answer_by_the_shrink_factor
+    {layer : Layer State}
+    {shrink_factor : ℝ}
+    {answer : State}
+    (shrink_factor_is_not_negative : 0 ≤ shrink_factor)
+    (layer_shrinks :
+      ∀ state other, dist (layer state) (layer other)
+          ≤ shrink_factor * dist state other)
+    (layer_keeps_the_answer : layer answer = answer)
+    (start : State)
+    (loop_count : ℕ) :
+    let state_after_loops := RUN_LOOP layer loop_count start
+    dist state_after_loops answer
+        ≤ shrink_factor ^ loop_count * dist start answer := by
+```
+
+Which of the two a trained layer does decides what one more loop buys: more squiggles, or a
+smaller distance to the same answer. **Measured**: a tanh layer built with `K = 0.5` and
+`K = 0.9` closed in faster than `K^T`.
+
+![The distance to the answer against loops on a log scale for K = 0.5 and K = 0.9, with the proved bound K^T dashed far above and the stopping-rule estimate dotted just above the measured line.](../../connection-to-transformers/looped-transformers/looped-shrinking-distance.png)
+
+Attention in a loop, training a looped layer, and keeping the output of every loop are on
+[Looped transformers](../../connection-to-transformers/looped-transformers/README.md), with the notebooks and the failed predictions.
 
 ## The four claims on this page
 

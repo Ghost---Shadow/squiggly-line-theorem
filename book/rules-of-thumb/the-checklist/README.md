@@ -1,5 +1,10 @@
 # Rules of thumb: a checklist for a training run
 
+> **Why it matters.** A result is of use in a training run only if it says what to do. This page turns
+> the book into checks.
+>
+> **Where it fits.** The practical end of the book: how to read a rule and where the rules are.
+
 > Each rule has three parts: what practitioners say, what the model of this book says about
 > it, and the page to read. Tick a rule when your run follows it, or when you have a reason
 > not to.
@@ -32,7 +37,7 @@ This page holds no rules. It says how to read one, and sends you to the page of 
 | **Attention and transformers** | [Rules of thumb for attention and transformers](../attention-and-transformers/README.md) | A6, A8, A9, X1, X2, X3, X4, X5, X6, X7, X8, X11, X12, X13 |
 | **Recurrent and state models** | [Rules of thumb for recurrent and state models](../recurrent-and-state-models/README.md) | X9, X10 |
 | **Generative and shape models** | [Rules of thumb for generative and shape models](../generative-and-shape-models/README.md) | A12, G1 to G12 |
-| **Looped models and test-time compute** | [Rules of thumb for looped models and test-time compute](../looped-models-and-test-time-compute/README.md) | A13, Q1, Q2, Q3 |
+| **Looped models and test-time compute** | [Rules of thumb for looped models and test-time compute](../looped-models-and-test-time-compute/README.md) | A13, Q1, Q2, Q3, Q4 |
 
 ## How to read a rule
 

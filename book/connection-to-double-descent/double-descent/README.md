@@ -4,6 +4,13 @@
 **Experiments:** [`double_descent.ipynb`](../../connection-to-the-wind-tunnel/relu-tent-families/double_descent.ipynb), [`noise_on_double_descent.ipynb`](noise_on_double_descent.ipynb), [`double_descent_sides.ipynb`](double_descent_sides.ipynb), [`double_descent_sides_egg_carton.ipynb`](double_descent_sides_egg_carton.ipynb), [`denoising_double_descent.ipynb`](denoising_double_descent.ipynb).
 **In the repository:** every proof in full is in five pages: [the travel peak](../double-descent-as-the-travel-peak/README.md), [noise on the curve](../noise-on-double-descent/README.md), [the two sides of the peak](../double-descent-sides/README.md), [the egg carton](../../connection-to-egg-cartons/double-descent-egg-carton/README.md) and [finding wrong labels](../denoising-with-double-descent/README.md).
 
+> **Why it matters.** A bigger model can get worse and then better again, against the old advice. This
+> page shows what that curve looks like in this book's terms and where its pieces are proved.
+>
+> **Where it fits.** The Learning claim, looked at on test data. It is the doorway to the pages that
+> follow, starting with [Double descent, as the travel
+> peak](../double-descent-as-the-travel-peak/README.md).
+
 > Grow a model past the size at which it can just fit its training data. The test error
 > falls, rises to a peak at that size, and falls again. The peak is where the hardest
 > pattern in the labels becomes possible to fit but very expensive, and label noise comes
@@ -18,13 +25,33 @@ side wins. Section 7 is what the peak says about wrong labels. Section 8 is what
 it. Read a theorem's plain words first and its Lean statement only if you want the exact
 hypotheses.
 
-**Prerequisites.** **You need:** the chapters [Travel](../../why-networks-obey-it/travel/README.md) (travel), 10 (the kernel), 20 (weight decay and
-early stopping), 43 (bias and variance) and 44 (benign overfitting). Section 6 also uses
+**Prerequisites.** **You need:** the chapters [Travel](../../why-networks-obey-it/travel/README.md) (travel), [The kernel](../../why-networks-obey-it/the-kernel/README.md) (the kernel),
+[Weight decay and early stopping](../../fundamentals-weight-decay-and-early-stopping/weight-decay-and-early-stopping/README.md),
+[Bias and variance](../../fundamentals-bias-and-variance/bias-and-variance/README.md) and
+[Benign overfitting](../../connection-to-generalisation-and-robustness/benign-overfitting/README.md). Section 6 also uses
 the chapter [The egg carton](../../connection-to-egg-cartons/the-egg-carton/README.md) (the egg carton).
 
 **Markers.** Each statement is marked. **Proved**: checked by Lean in the files above.
 **Measured**: a number from a notebook. **Recollected**: from the literature, not checked
 here. **Argued**: a reason in words. **Open**: not known.
+
+## The main claim
+
+> Grow a model past the size at which it can just fit its training data. The test error falls,
+> rises to a peak at that size, and falls again. The peak is where the hardest pattern in the
+> labels becomes possible to fit but very expensive, and label noise comes through multiplied by
+> one over its strength.
+
+**The picture** is in [1. The curve](#1-the-curve), and **the Lean statement** is in [4. Why there is a peak](#4-why-there-is-a-peak).
+
+The pages after this one are details, and optional:
+
+- [Double descent, as the travel peak](../double-descent-as-the-travel-peak/README.md)
+- [Noise on the double descent curve: three readings](../noise-on-double-descent/README.md)
+- [The two sides of the double descent peak](../double-descent-sides/README.md)
+- [Denoising a dataset with double descent](../denoising-with-double-descent/README.md)
+- [Two labels, one input](../contradicting-labels/README.md)
+- [Amplification and distillation](../amplification/README.md)
 
 ## 1. The curve
 
@@ -41,7 +68,7 @@ and its parameters say how much of each wave to use.
 
 (**measured**, medians of 300 data sets.)
 
-![Test error and travel against the number of parameters. Both peak where the model has as many parameters as training points.](../../connection-to-the-wind-tunnel/relu-tent-families/double_descent.png)
+![Test error and travel against the number of parameters. Both peak where the model has as many parameters as training points.](double_descent.png)
 
 The error falls, rises to a peak where the model has as many parameters as points, and
 falls again. That is **double descent** (**recollected**: Belkin and others, 2019; Nakkiran
@@ -70,7 +97,7 @@ The model is linear in its weights, so the fit is one line:
 def fit(features, labels):                 # features: [n, p], labels: [n]
     return torch.linalg.pinv(features) @ labels
     # p <= n: least squares.  p > n: the smallest weights that fit every label,
-    # which is where gradient descent from zero ends up (chapter 18).
+    # which is where gradient descent from zero ends up (the chapter The shortest trip).
 
 def predict(new_features, weights):        # new_features: [m, p]
     return new_features @ weights
@@ -180,9 +207,11 @@ theorem expected_test_error_is_the_clean_error_plus_noise_variance_times_amplifi
     {noise : Outcomes → Outputs}
     {noise_variance : ℝ}
     (recorded_noise_has_mean :
-      Integrable (fun outcome => inner ℝ influence (noise outcome)) noise_distribution)
+      Integrable (fun outcome => inner ℝ influence
+          (noise outcome)) noise_distribution)
     (recorded_noise_sq_has_mean :
-      Integrable (fun outcome => inner ℝ influence (noise outcome) ^ 2) noise_distribution)
+      Integrable (fun outcome => inner ℝ influence
+          (noise outcome) ^ 2) noise_distribution)
     (recorded_noise_mean_zero :
       ∫ outcome, inner ℝ influence (noise outcome) ∂noise_distribution = 0)
     (recorded_noise_mean_square :
@@ -234,7 +263,8 @@ curve follow.
 
 ```lean
 theorem left_model_is_better_exactly_when_the_noise_is_above_the_crossing_level
-    {left_clean left_amplification right_clean right_amplification noise_variance : ℝ}
+    {left_clean left_amplification right_clean right_amplification
+        noise_variance : ℝ}
     (right_amplifies_more : left_amplification < right_amplification) :
     let left_error     := left_clean + noise_variance * left_amplification
     let right_error    := right_clean + noise_variance * right_amplification

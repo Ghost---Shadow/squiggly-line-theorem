@@ -333,9 +333,9 @@ def get_learning_rate_entry(settings, formulas):
         formula += f"; the sharpness was measured at one moment only ({measured[0]}) and may move in training"
     new = half if old < quarter * (1 - slack) else LEFT
     if new == half:
-        formula += ("; try a quarter of the ceiling as well and keep the better: on one small MNIST network"
-                    " trained with momentum (measured, three seeds) half the ceiling ended worse than the old"
-                    " rate and a quarter ended better")
+        formula += ("; a hint to test, not a setting: on one small MNIST network trained with momentum"
+                    " (measured, three seeds) half the ceiling ended worse than the old rate. A quarter ended"
+                    " best in that one sweep, picked after the runs: an observation, not advice")
     return get_entry("learning_rate", old, new, "O2", LINEAR, formula, measured)
 
 

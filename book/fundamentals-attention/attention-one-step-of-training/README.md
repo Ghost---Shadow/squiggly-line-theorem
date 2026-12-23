@@ -4,6 +4,13 @@
 **Experiments:** [`attention_one_step.ipynb`](attention_one_step.ipynb), with the [predictions](PREDICTIONS-attention-one-step.md) written before the first run, and [those for `AttentionHeads.lean`](PREDICTIONS-attention-one-step-proved-theorems.md) written before the second.
 **In the repository:** the chapter [Attention](../attention/README.md) is the shorter telling of the first two thirds of this page.
 
+> **Why it matters.** A step of training on an attention head can be followed by hand, which shows where
+> the gradient pushes the scores.
+>
+> **Where it fits.** The full page behind [Attention](../attention/README.md). It opens the way to the
+> long context pages, starting with [Positions that carry
+> over](../../connection-to-transformers/positions-that-carry-over/README.md).
+
 > One attention head gives every token a score, turns the scores into shares that add to one,
 > and returns the values averaged with those shares. Two things follow. An average stays among
 > the values it averages, so layers of attention alone pull the tokens together. And without the
@@ -1073,7 +1080,7 @@ The page shares methods with the book and is not evidence for the squiggly line 
 
 - **That trained transformers do this.** The proofs show a head *can* be one gradient step.
   That training finds such heads is reported for linear attention (**recollected**: von Oswald
-  and others 2023 [@vonoswald2023transformers]; Zhang, Frei and Bartlett 2024). The one-head
+  and others 2023 [@vonoswald2023transformers]; Zhang, Frei and Bartlett 2023 [@zhang2023trained]). The one-head
   run of Section 6 is the simplest case only.
 - **In-context learning with the softmax kept.** **Open** here.
 - **How fast the tokens merge, for vector tokens, with value matrices and with skips.** The rate
@@ -1174,3 +1181,4 @@ learning, with Lean proofs written for this book.
 - [@vaswani2017attention]
 - [@dong2021attention]
 - [@vonoswald2023transformers]
+- [@zhang2023trained]
