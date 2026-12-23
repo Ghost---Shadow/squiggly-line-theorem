@@ -1,0 +1,89 @@
+machine_lock: waiting for the graphics card, held by C:/ProgramData/miniconda3/python.exe -m jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.kernel_name=conda-base --ExecutePreprocessor.timeout=3600 book/connection-to-the-shape-of-a-network/real-architectures/real_architectures.ipynb (since 2026-12-23 12:20:04, wrapper pid 11500)
+machine_lock: waiting for the graphics card, held by C:/ProgramData/miniconda3/python.exe -m jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.kernel_name=conda-base --ExecutePreprocessor.timeout=3600 book/connection-to-the-shape-of-a-network/real-architectures/real_architectures.ipynb (since 2026-12-23 12:20:04, wrapper pid 11500)
+machine_lock: waiting for the graphics card, held by C:/ProgramData/miniconda3/python.exe -m jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.kernel_name=conda-base --ExecutePreprocessor.timeout=3600 book/connection-to-the-shape-of-a-network/real-architectures/real_architectures.ipynb (since 2026-12-23 12:20:04, wrapper pid 11500)
+machine_lock: waiting for the graphics card, held by C:/ProgramData/miniconda3/python.exe -m jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.kernel_name=conda-base --ExecutePreprocessor.timeout=3600 book/connection-to-the-shape-of-a-network/real-architectures/real_architectures.ipynb (since 2026-12-23 12:20:04, wrapper pid 11500)
+machine_lock: waiting for the graphics card, held by C:/ProgramData/miniconda3/python.exe -m jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.kernel_name=conda-base --ExecutePreprocessor.timeout=3600 book/connection-to-the-shape-of-a-network/real-architectures/real_architectures.ipynb (since 2026-12-23 12:20:04, wrapper pid 11500)
+machine_lock: waiting for the graphics card, held by C:/ProgramData/miniconda3/python.exe -m jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.kernel_name=conda-base --ExecutePreprocessor.timeout=3600 book/connection-to-the-shape-of-a-network/real-architectures/real_architectures.ipynb (since 2026-12-23 12:20:04, wrapper pid 11500)
+machine_lock: waiting for the graphics card, held by C:/ProgramData/miniconda3/python.exe -m jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.kernel_name=conda-base --ExecutePreprocessor.timeout=3600 book/connection-to-the-shape-of-a-network/real-architectures/real_architectures.ipynb (since 2026-12-23 12:20:04, wrapper pid 11500)
+machine_lock: waiting for the graphics card, held by C:/ProgramData/miniconda3/python.exe -m jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.kernel_name=conda-base --ExecutePreprocessor.timeout=3600 book/connection-to-the-shape-of-a-network/real-architectures/real_architectures.ipynb (since 2026-12-23 12:20:04, wrapper pid 11500)
+machine_lock: waiting for the graphics card, held by C:/ProgramData/miniconda3/python.exe -m jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.kernel_name=conda-base --ExecutePreprocessor.timeout=3600 book/connection-to-the-shape-of-a-network/real-architectures/real_architectures.ipynb (since 2026-12-23 12:20:04, wrapper pid 11500)
+machine_lock: waiting for the graphics card, held by C:/ProgramData/miniconda3/python.exe -m jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.kernel_name=conda-base --ExecutePreprocessor.timeout=3600 book/connection-to-the-shape-of-a-network/real-architectures/real_architectures.ipynb (since 2026-12-23 12:20:04, wrapper pid 11500)
+machine_lock: waiting for the graphics card, held by C:/ProgramData/miniconda3/python.exe -m jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.kernel_name=conda-base --ExecutePreprocessor.timeout=3600 book/connection-to-the-shape-of-a-network/real-architectures/real_architectures.ipynb (since 2026-12-23 12:20:04, wrapper pid 11500)
+machine_lock: waiting for the graphics card, held by C:/ProgramData/miniconda3/python.exe -m jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.kernel_name=conda-base --ExecutePreprocessor.timeout=3600 book/connection-to-the-shape-of-a-network/real-architectures/real_architectures.ipynb (since 2026-12-23 12:20:04, wrapper pid 11500)
+machine_lock: waiting for the graphics card, held by C:/ProgramData/miniconda3/python.exe -m jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.kernel_name=conda-base --ExecutePreprocessor.timeout=3600 book/connection-to-the-shape-of-a-network/real-architectures/real_architectures.ipynb (since 2026-12-23 12:20:04, wrapper pid 11500)
+machine_lock: waiting for the graphics card, held by C:/ProgramData/miniconda3/python.exe -m jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.kernel_name=conda-base --ExecutePreprocessor.timeout=3600 book/connection-to-the-shape-of-a-network/real-architectures/real_architectures.ipynb (since 2026-12-23 12:20:04, wrapper pid 11500)
+machine_lock: waiting for the graphics card, held by C:/ProgramData/miniconda3/python.exe -m jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.kernel_name=conda-base --ExecutePreprocessor.timeout=3600 book/connection-to-the-shape-of-a-network/real-architectures/real_architectures.ipynb (since 2026-12-23 12:20:04, wrapper pid 11500)
+machine_lock: waiting for the graphics card, held by C:/ProgramData/miniconda3/python.exe -m jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.kernel_name=conda-base --ExecutePreprocessor.timeout=3600 book/connection-to-the-shape-of-a-network/real-architectures/real_architectures.ipynb (since 2026-12-23 12:20:04, wrapper pid 11500)
+machine_lock: the graphics card is ours after 940 s
+Overriding config with config/train_shakespeare_char.py:
+# train a miniature character-level shakespeare model
+# good for debugging and playing on macbooks and such
+
+out_dir = 'out-shakespeare-char'
+eval_interval = 250 # keep frequent because we'll overfit
+eval_iters = 200
+log_interval = 10 # don't print too too often
+
+# we expect to overfit on this small dataset, so only save when val improves
+always_save_checkpoint = False
+
+wandb_log = False # override via command line if you like
+wandb_project = 'shakespeare-char'
+wandb_run_name = 'mini-gpt'
+
+dataset = 'shakespeare_char'
+gradient_accumulation_steps = 1
+batch_size = 64
+block_size = 256 # context of up to 256 previous characters
+
+# baby GPT model :)
+n_layer = 6
+n_head = 6
+n_embd = 384
+dropout = 0.2
+
+learning_rate = 1e-3 # with baby networks can afford to go a bit higher
+max_iters = 5000
+lr_decay_iters = 5000 # make equal to max_iters usually
+min_lr = 1e-4 # learning_rate / 10 usually
+beta2 = 0.99 # make a bit bigger because number of tokens per iter is small
+
+warmup_iters = 100 # not super necessary potentially
+
+# on macbook also add
+# device = 'cpu'  # run on cpu only
+# compile = False # do not torch compile the model
+
+Overriding: dataset = book_char
+Overriding: max_iters = 2000
+Overriding: lr_decay_iters = 2000
+Overriding: eval_interval = 250
+Overriding: eval_iters = 100
+Overriding: compile = False
+Overriding: always_save_checkpoint = False
+Overriding: out_dir = out-V2-head-size-one
+Overriding: n_head = 384
+tokens per iteration will be: 16,384
+found vocab_size = 227 (inside data\book_char\meta.pkl)
+Initializing a new model from scratch
+number of parameters: 10.71M
+<scratch>\trial-nanogpt\train.py:196: FutureWarning: `torch.cuda.amp.GradScaler(args...)` is deprecated. Please use `torch.amp.GradScaler('cuda', args...)` instead.
+  scaler = torch.cuda.amp.GradScaler(enabled=(dtype == 'float16'))
+num decayed parameter tensors: 26, with 10,802,304 parameters
+num non-decayed parameter tensors: 13, with 4,992 parameters
+using fused AdamW: True
+Traceback (most recent call last):
+  File "<scratch>\trial-nanogpt\train.py", line 264, in <module>
+    losses = estimate_loss()
+             ^^^^^^^^^^^^^^^
+  File "<python>\Python311\site-packages\torch\utils\_contextlib.py", line 116, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "<scratch>\trial-nanogpt\train.py", line 225, in estimate_loss
+    losses[k] = loss.item()
+                ^^^^^^^^^^^
+RuntimeError: CUDA error: out of memory
+CUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.
+For debugging consider passing CUDA_LAUNCH_BLOCKING=1
+Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+

@@ -117,3 +117,31 @@
     differ by at most `2B`, so check the cap against the context length (**argued**).
   - **Verdict:** new.
   - **Read:** [attention: a weighted average](../../fundamentals-attention/attention-one-step-of-training/README.md)
+- [ ] **X12. At a fixed width, do not add heads until a head has one number.**
+  - **Practice:** a head size of 64 in BERT and GPT-2; more heads at one width.
+  - **Model:** a head of a layer of width `d` with `h` heads scores every pair of tokens through
+    `d / h` numbers, so its table of scores has rank at most `d / h` (**proved**: the limit of
+    A8, inside a head). At a head size of one, every query of one sign ranks the tokens in the
+    same order (**proved**; on `nn.MultiheadAttention` all 64 heads of size one did, and all 32
+    heads of size two did not, **measured**). That this costs accuracy is not shown: on a toy
+    sorting task a head size of one lost 0.3 points against a head size of eight, and the
+    predicted loss of 5 points **failed** (one seed). The best head size is not decided by the
+    model.
+  - **Verdict:** limits what a head can do; does not give a number.
+  - **Read:** [real architectures](../../connection-to-the-shape-of-a-network/real-architectures/README.md)
+- [ ] **X13. End a pre-norm stack with a normalisation.**
+  - **Practice:** the final layer norm of GPT-2 and of other pre-norm transformers.
+  - **Model:** in a pre-norm stack nothing normalises the stream itself. Each block adds a branch
+    of bounded size, so after `n` blocks the stream is at most its start plus `n` branch sizes
+    (**proved**), and it can grow. The slope of the loss through a normalisation is divided by
+    the size of what it normalises (**proved**, A4), so a later block sees a larger stream and
+    moves the output less (**argued**). That the last layer needs the normalisation is
+    **argued**. On 48 `nn.TransformerEncoderLayer`s the mean size of a token went from 8 to 20,
+    and to 163 when `nn.TransformerEncoder` had copied one layer 48 times, so that every block
+    started from the same weights (**measured** at initialisation, one seed; whether training is
+    hurt is **open**). Equal pushes add up to `n` times one push, and pushes at right angles
+    only to the square root of `n` times (**proved**); the pushes of the copies had a mean
+    cosine of 0.87 and those of independent layers of 0 (**measured**), so the copies are near
+    the first case (**argued**). Initialise the copies one by one.
+  - **Verdict:** agrees.
+  - **Read:** [real architectures](../../connection-to-the-shape-of-a-network/real-architectures/README.md), [symmetries](../../connection-to-regularisation-losses-and-games/symmetries-of-the-weights/README.md)

@@ -44,7 +44,7 @@ chapter lacks any of the four is also an item.
 <!-- burndown:start -->
 ![Burn-down chart: items still to do against the date, with the straight line to zero](../book/notes/burndown.svg)
 
-**ETA 2027-04-07.** 556.0 items are left. The pace so far is 37 items per working day (296 items ticked on 8 working days), and the project is worked on 1 day a week, so that is 15.0 more working days. That is a short history, and the items are not of equal size, so treat it as a guess, not a promise. 6 more items were ticked in overtime, outside the working day. They lower the items left and are not counted in the pace. As of 2026-12-23. The blue line is read from git (every commit that changed this list); the dashed line is the straight line to zero at that pace. When items are added to the list the blue line goes up; such a step is not counted in the pace.
+**ETA 2027-04-12.** 578.0 items are left. The pace so far is 37 items per working day (296 items ticked on 8 working days), and the project is worked on 1 day a week, so that is 15.6 more working days. That is a short history, and the items are not of equal size, so treat it as a guess, not a promise. 6 more items were ticked in overtime, outside the working day. They lower the items left and are not counted in the pace. As of 2026-12-23. The blue line is read from git (every commit that changed this list); the dashed line is the straight line to zero at that pace. When items are added to the list the blue line goes up; such a step is not counted in the pace.
 <!-- burndown:end -->
 
 ## Done
@@ -68,6 +68,33 @@ still count for the progress bar and the burn-down chart.
 ## The proposal of 22 Dec 2026
 
 `book/proposals/proposal-20261222.md` was collected on 18 Dec 2026 from the hand-offs of 2 Dec and 18 Dec, and the author added to it until 21 Dec. On 22 Dec 2026 the author said: "Do 1 and 2 right now, put the rest to progress.md then I will review". 1 and 2 are the first two sections below. The rest of the proposal is the sections after them: an item there states the ask only. An ask of the proposal that was an item of this file already (the open questions carried over from 15 Dec, most of the housekeeping of 2 Dec) is not repeated.
+
+### Real architectures and the skill (the author, 23 Dec 2026: "Thats the main sell")
+
+The author, 23 Dec 2026: "focus on the real architecture and the claude skill including the hyperparameter script. Thats the main sell." The page is `book/connection-to-the-shape-of-a-network/real-architectures/`; the skill is `book/rules-of-thumb/`. The items on fixing a repository under "First priority (18 Dec)" below belong here too.
+
+- [ ] Real architectures: a second batch of pieces (batch normalisation and its dependence on the batch, the causal mask and the key-value cache, the gates of a real `nn.LSTM`, weight tying of the embedding and the last layer)
+- [ ] Real architectures: why a residual stack with a slope budget did not learn under plain SGD, and what repairs it
+- [ ] Real architectures: whether a pre-norm stack whose layers are copies of one layer trains worse than one initialised layer by layer, and how nearly equal the pushes of the copies stay during training
+- [ ] Real architectures: strides and pooling in the window theorem
+- [ ] Real architectures: the first Adam step with `eps` above zero, and the steps after the first
+- [ ] Real architectures: more than one seed and real data for what was measured (the depth-64 runs, the rank a LoRA adapter uses, the heads)
+- [ ] Fixing a repository: a trial of the entries A16, A17 and F11 (a residual network with no normalisation, a convolutional repository, a LoRA fine-tune)
+- [ ] Fixing a repository: finish trial C on nanoGPT, halted by the author on 23 Dec 2026 (in `trial/`: predictions, settings, reports and three full runs; the head-size-one run was cut at step 750, the run with no final normalisation was not started; no notebook output and no write-up)
+- [ ] A model that removes guesswork (the author, 23 Dec 2026: "Building a model is easy ... We want a model which removes guesswork"): the network with a slope budget trained one block at a time by a closed-form solve, measured on a real task, with the table of practitioners' questions it answers
+- [ ] A network with a slope budget: the slope limit of the assembled window-attention block (min gate, sparsemax over the offsets, clipped values) in Lean; the pieces and the weighted-average step are proved, and the block as first built measured 9.7 times its scale, so it needs a scaling that the proof gives
+- [ ] A network with a slope budget: why the cap on the solved matrix keeps about one percent of each block's fit on characters (2.61 nats against 1.34 with Adam), and a rule for the budget or the depth that closes the gap with nothing to tune
+- [ ] A network with a slope budget: a look-up task that a plain convolution stack cannot solve, to test attention from key, query and value channel groups (the first task was solved by the plain stack at 99.2%)
+- [ ] A network with a slope budget: a readout trained with cross-entropy with nothing to tune (the loss is convex in the readout)
+- [ ] A network with a slope budget: the largest singular value of a convolution computed exactly, and the model on images larger than MNIST
+- [ ] A network with a slope budget: its row in the tables of the variants
+- [ ] A network with a slope budget: what the second reader left: a figure for the section on the pieces, the Lean statement quoted for every name the page calls proved, the notebook headings on the page's section numbers, two diagrams with overlapping labels, and theorems for the rounding of the readout, the certificate after rounding and the whole stack run backwards
+- [ ] A network with a slope budget: the width, the budget and the stopping depth by a rule (one width was run, digits force no least budget, and the stopping rule did not fire in 8 blocks)
+- [ ] A network with a slope budget: that the hypotheses of the theorems hold for the weights as stored (the norms are checked in floating point, outside Lean)
+- [ ] Scaling laws (the author, 23 Dec 2026: "dig into scaling laws and create a page on that"): the page, with the law for the data proved and measured
+- [ ] Scaling laws: the law for inputs drawn at random instead of on a grid, and the lower limit (no method beats one over the dimension for the worst target)
+- [ ] Scaling laws: an exponent for the width of a trained network
+- [ ] Scaling laws: the law for the data with slope limits on the cube only (the theorem asks for them on the whole space), and why the measured exponent on digits (about a third) is far above one over the measured dimension (about fifteen)
 
 ### Proofs the pages of "What it connects to" leave open (found 23 Dec 2026)
 

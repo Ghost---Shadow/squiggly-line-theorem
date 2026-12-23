@@ -1,13 +1,13 @@
 ---
 name: training-rules-of-thumb
-description: A checklist of 96 rules of thumb, sharded by kind of model (any network, attention and transformers, convolutional networks, recurrent and state models, generative and shape models, looped models), for training neural networks, each labelled proved, measured, argued or recollected, plus formulas that compute a setting instead of guessing it. Use it whenever the user is planning, reviewing or debugging a training run, or asks how to choose the learning rate, weight decay, batch size, warm-up, model size or width, depth, initialisation, dropout, when to stop training, how to deal with noisy or wrong labels, why test error rises (double descent), how to fine-tune, prune, distil or quantise, how to compare or ensemble models, long-context, attention, prompt-repetition or sampling-temperature settings, or how many samples or retries to spend on one question, or gives a repository that trains a model and asks to check, tune or fix its hyperparameters. Use it even if the user does not ask for "rules of thumb" and only says that a run diverged, overfits, plateaus or got worse with a bigger model.
+description: A checklist of 105 rules of thumb, sharded by kind of model (any network, attention and transformers, convolutional networks, recurrent and state models, generative and shape models, looped models), for training neural networks, each labelled proved, measured, argued or recollected, plus formulas that compute a setting instead of guessing it. Use it whenever the user is planning, reviewing or debugging a training run, or asks how to choose the learning rate, weight decay, batch size, warm-up, model size or width, depth, initialisation, dropout, when to stop training, how to deal with noisy or wrong labels, why test error rises (double descent), how to fine-tune, prune, distil or quantise, how to compare or ensemble models, long-context, attention, prompt-repetition or sampling-temperature settings, or how many samples or retries to spend on one question, or gives a repository that trains a model and asks to check, tune or fix its hyperparameters. Use it even if the user does not ask for "rules of thumb" and only says that a run diverged, overfits, plateaus or got worse with a bigger model.
 metadata:
   version: "0.9.0"
 ---
 
 # Rules of thumb for a training run
 
-A checklist of 96 rules, sharded by the kind of model. One page holds the **general** rules, for any
+A checklist of 105 rules, sharded by the kind of model. One page holds the **general** rules, for any
 network. One page for each kind of model (attention, convolution, ...) holds the rules for that kind.
 Each rule gives the **Practice** (what people say), the **Model** (what a small, exactly solvable model
 says, with a label), a **Verdict** (agrees, sharpens, limits, disagrees, new) and a page of the book to
@@ -32,9 +32,9 @@ apply. A rule starts with `- [ ] **O1. ...**`, so `grep -n "O1\." <page>` finds 
 | Page | Read it when the run has | Rules |
 |---|---|---|
 | `the-checklist/README.md` | how to read a rule and the two formulas; no rules of its own | none |
-| `general-rules/README.md` | any network: always | D, S, O, R, T, N, E, F, H, A1 to A5, A11, A14, A15 |
-| `attention-and-transformers/README.md` | attention, a transformer, long context, prompts | A6, A8, A9, X1 to X8, X11 |
-| `convolutional-networks/README.md` | convolutions, strides, upsampling | A7, A10 |
+| `general-rules/README.md` | any network: always | D, S, O, R, T, N, E, F, H, A1 to A5, A11, A14, A15, A16, A18 |
+| `attention-and-transformers/README.md` | attention, a transformer, long context, prompts | A6, A8, A9, X1 to X8, X11 to X13 |
+| `convolutional-networks/README.md` | convolutions, strides, upsampling | A7, A10, A17 |
 | `recurrent-and-state-models/README.md` | a recurrent or state-space model, a summary kept as a state | X9, X10 |
 | `generative-and-shape-models/README.md` | a GAN, a diffusion model, sampling, a distance field | A12, G1 to G12 |
 | `looped-models-and-test-time-compute/README.md` | a looped or weight-tied layer, voting, retrying | A13, Q1 to Q3 |
@@ -79,10 +79,18 @@ or fixed, read `fixing-a-repository/README.md` and follow its flow. In short:
 
 1. Find every hyperparameter the repository sets, each with its file and line. Write them into a
    settings file with the keys of that page. Do not guess a value the repository does not have.
+   Read the architecture too, not only the optimiser: the number of residual blocks and whether a
+   normalisation sits before the branch or after the sum, whether one follows the last block, the
+   width and the heads of an attention layer, the rank of a LoRA adapter, the kernel sizes, dilations
+   and strides of a convolution stack. The report decides these from theorems about those very
+   pieces (rules A16, A17, F11, O14, X12, X13).
 2. Measure what the rules need and no file holds, with `scripts/probe.py` and the repository's own
    model, loss and data. Leave out what you cannot measure. If the repository clips the gradient,
    measure the share of clipped steps (`clipped_share`): the ceiling of O1 is for steps that are not
-   clipped.
+   clipped. For a residual stack with no normalisation, measure the slope of a branch
+   (`probe.get_residual_branch_slopes`); before choosing a LoRA rank, measure the rank of the change
+   of a short full fine-tune (`probe.get_rank_of_change`); for a convolution stack, say how large the
+   thing is that one output must see (`object_size`).
 3. Run `python scripts/calculate.py repository settings.json --text`.
 4. Change only what the report changes. Before the changed run, write down what it should do and
    what would count as a failure. Then run the repository as it was and as changed, with the same
@@ -101,17 +109,17 @@ recurrent models: set `recurrent` for one, and say so to a user who expects the 
 
 The labels run across the pages: a letter says what a rule is about, not which page it is on.
 
-- **D, data and labels** (D1 to D9): how much data a steep target needs, outlier labels, lifting the input.
+- **D, data and labels** (D1 to D10): how much data a steep target needs, outlier labels, lifting the input.
 - **S, how big a model** (S1 to S10): double descent, the peak at parameters = points, width against noise.
-- **A, architecture and initialisation** (A1 to A15): gain per layer, skips and norms, activations, strides;
+- **A, architecture and initialisation** (A1 to A18): gain per layer, skips and norms, activations, strides;
   general ones on the general page, the rest on the page of their kind of model.
-- **O, learning rate, batch and optimiser** (O1 to O13): stability limit, warm-up, batch scaling, Adam, clipping.
+- **O, learning rate, batch and optimiser** (O1 to O15): stability limit, warm-up, batch scaling, Adam, clipping.
 - **R, regularisation** (R1 to R7): weight decay, dropout, label floors, input noise and how much of it, mixup.
 - **T, when to stop** (T1 to T5): early stopping, noise-level stopping, validation, noisy labels.
 - **N, noisy labels and cleaning a data set** (N1 to N9): reading the peak as noise, flagging wrong labels, contradicting labels (the same input with two labels).
 - **E, reading results and comparing models** (E1 to E6): kernels, ensembles, weight averaging, calibration.
 - **F, fine-tuning, pruning and distillation** (F1 to F10): gentle fine-tuning, keeping an old task, pruning, quantising.
-- **X, transformers, long context and prompts** (X1 to X11): attention, position, caches, repeated
+- **X, transformers, long context and prompts** (X1 to X13): attention, position, caches, repeated
   instructions, picking (attention page), state and summaries (recurrent page).
 - **G, generative models and sampling** (G1 to G12): GANs, diffusion, guidance, temperature, the floor of a denoising loss, undoing a blur, the learning rate, the skip and the noise of a denoiser.
 - **Q, spending more compute on one question** (Q1 to Q3): voting, retrying with a checker, loops.

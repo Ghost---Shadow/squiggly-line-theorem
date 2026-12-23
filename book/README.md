@@ -264,6 +264,9 @@ More pages will be added to this part as the subject grows. Lifts, slope through
 | [The landscape](connection-to-the-shape-of-a-network/the-landscape/README.md) | Mode connectivity and neural collapse. |
 | [Mode connectivity: when two fits are joined by a straight line](connection-to-the-shape-of-a-network/mode-connectivity/README.md) | Early access. The hill between two fits is an inner product of how they differ in each layer; a shuffled copy is the same function, a quarter of the squared distance away; with two hidden units there is a way round. Measured: lining the units up left about a tenth of the hill. |
 | [Neural collapse: why the classes end up on a simplex](connection-to-the-shape-of-a-network/neural-collapse/README.md) | Early access. |
+| [Real architectures: six questions the proofs answer](connection-to-the-shape-of-a-network/real-architectures/README.md) | Early access. |
+| [A network with a slope budget](connection-to-the-shape-of-a-network/a-network-with-a-slope-budget/README.md) | Early access. |
+| [Scaling laws: which exponents are known before a run](connection-to-the-shape-of-a-network/scaling-laws/README.md) | Early access. |
 | [Squiggles per parameter: steps, ramps, leaky ramps, folds and waves](connection-to-the-shape-of-a-network/squiggles-per-parameter/README.md) | Early access. |
 
 ### Part XXV. Connection to regularisation, losses and games

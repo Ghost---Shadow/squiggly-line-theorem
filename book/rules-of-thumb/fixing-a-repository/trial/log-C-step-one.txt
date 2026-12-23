@@ -1,0 +1,46 @@
+machine_lock: the graphics card is ours after 0 s
+number of parameters: 10.71M
+num decayed parameter tensors: 26, with 10,802,304 parameters
+num non-decayed parameter tensors: 13, with 4,992 parameters
+using fused AdamW: True
+eps 1e-08 lr 0.001 loss 5.520983695983887 gradient norm before clipping 11.691824913024902
+transformer.wte.weight                       87168 share inside 0.9952
+transformer.wpe.weight                       98304 share inside 0.9859
+transformer.h.0.ln_1.weight                    384 share inside 0.9844
+transformer.h.0.attn.c_attn.weight          442368 share inside 0.8332
+transformer.h.0.attn.c_proj.weight          147456 share inside 0.9978
+transformer.h.0.ln_2.weight                    384 share inside 0.9870
+transformer.h.0.mlp.c_fc.weight             589824 share inside 0.9890
+transformer.h.0.mlp.c_proj.weight           589824 share inside 0.9974
+transformer.h.1.ln_1.weight                    384 share inside 0.9896
+transformer.h.1.attn.c_attn.weight          442368 share inside 0.7239
+transformer.h.1.attn.c_proj.weight          147456 share inside 0.9966
+transformer.h.1.ln_2.weight                    384 share inside 0.9870
+transformer.h.1.mlp.c_fc.weight             589824 share inside 0.9853
+transformer.h.1.mlp.c_proj.weight           589824 share inside 0.9961
+transformer.h.2.ln_1.weight                    384 share inside 0.9792
+transformer.h.2.attn.c_attn.weight          442368 share inside 0.6412
+transformer.h.2.attn.c_proj.weight          147456 share inside 0.9968
+transformer.h.2.ln_2.weight                    384 share inside 0.9844
+transformer.h.2.mlp.c_fc.weight             589824 share inside 0.9815
+transformer.h.2.mlp.c_proj.weight           589824 share inside 0.9953
+transformer.h.3.ln_1.weight                    384 share inside 0.9635
+transformer.h.3.attn.c_attn.weight          442368 share inside 0.6022
+transformer.h.3.attn.c_proj.weight          147456 share inside 0.9958
+transformer.h.3.ln_2.weight                    384 share inside 0.9818
+transformer.h.3.mlp.c_fc.weight             589824 share inside 0.9798
+transformer.h.3.mlp.c_proj.weight           589824 share inside 0.9949
+transformer.h.4.ln_1.weight                    384 share inside 0.9714
+transformer.h.4.attn.c_attn.weight          442368 share inside 0.5728
+transformer.h.4.attn.c_proj.weight          147456 share inside 0.9959
+transformer.h.4.ln_2.weight                    384 share inside 0.9766
+transformer.h.4.mlp.c_fc.weight             589824 share inside 0.9775
+transformer.h.4.mlp.c_proj.weight           589824 share inside 0.9941
+transformer.h.5.ln_1.weight                    384 share inside 0.9609
+transformer.h.5.attn.c_attn.weight          442368 share inside 0.5383
+transformer.h.5.attn.c_proj.weight          147456 share inside 0.9941
+transformer.h.5.ln_2.weight                    384 share inside 0.9661
+transformer.h.5.mlp.c_fc.weight             589824 share inside 0.9750
+transformer.h.5.mlp.c_proj.weight           589824 share inside 0.9930
+transformer.ln_f.weight                        384 share inside 0.9922
+TOTAL weights 10807296 inside 9794979 share 0.906330 with |gradient| below 1e-6: 0.092818

@@ -267,9 +267,92 @@ def run_rest_checks():
               and "0.025" in done.stdout, done.stdout.splitlines()[:1] or done.stderr)
 
 
+def run_architecture_checks():
+    """The entries that come from the page "Real architectures"; every number worked out by hand."""
+    def get_one(settings, key):
+        return next((entry for entry in get_entries(settings) if entry["hyperparameter"] == key), {})
+
+    entry = get_one({"optimizer": "adamw", "warmup_steps": 0, "learning_rate": 0.001, "parameters": 1000000},
+                    "warmup_steps")
+    run_check("O14 adds a warm-up of 2 / (1 - 0.999) = 2000 steps to AdamW", entry.get("new") == 2000
+              and entry.get("rule") == "O14", entry.get("new"))
+    entry = get_one({"optimizer": "adam", "warmup_steps": 500, "adam_beta2": 0.98}, "warmup_steps")
+    run_check("O14 leaves a run that has a warm-up", entry.get("new") == "left as it was", entry.get("new"))
+    entry = get_one({"residual_blocks": 50, "residual_branch_slope": 0.1, "normalisation": "none"},
+                    "residual_branch_scale")
+    run_check("A16: 50 blocks of slope 0.1 are 5 over a budget of 1, so the scale is 0.2",
+              isinstance(entry.get("new"), float) and abs(entry["new"] - 0.2) < 1e-12, entry.get("new"))
+    entry = get_one({"residual_blocks": 50, "residual_branch_slope": 0.1, "normalisation": "batch"},
+                    "residual_branch_scale")
+    run_check("A16 leaves a stack with a normalisation", entry.get("new") == "left as it was", entry.get("new"))
+    entry = get_one({"residual_blocks": 8, "residual_branch_slope": 0.1, "normalisation": "none"},
+                    "residual_branch_scale")
+    run_check("A16 leaves a stack within its budget (8 * 0.1 = 0.8)", entry.get("new") == "left as it was",
+              entry.get("new"))
+    entry = get_one({"lora_rank": 4, "lora_needed_rank": 8}, "lora_rank")
+    run_check("F11 raises a rank of 4 to the measured 8", entry.get("new") == 8, entry.get("new"))
+    entry = get_one({"lora_rank": 16, "lora_needed_rank": 8}, "lora_rank")
+    run_check("F11 leaves a rank of 16 against a measured 8", entry.get("new") == "left as it was", entry.get("new"))
+    entry = get_one({"lora_rank": 16, "lora_used_rank": 8}, "lora_rank")
+    run_check("F11 leaves a rank of 16 of which the trained adapter uses 8", entry.get("new") == "left as it was",
+              entry.get("new"))
+    entry = get_one({"lora_rank": 8, "lora_used_rank": 8}, "lora_rank")
+    run_check("F11 doubles a rank of 8 that the trained adapter uses up", entry.get("new") == 16, entry.get("new"))
+    entry = get_one({"heads": 64, "embedding_size": 64}, "heads")
+    run_check("X12 leaves 64 heads at width 64 and says a head of size one ranks one way",
+              entry.get("new") == "left as it was" and "one order" in entry.get("formula", ""), entry.get("new"))
+    entry = get_one({"heads": 8, "embedding_size": 64}, "heads")
+    run_check("X12 leaves 8 heads at width 64 and names the rank 8", entry.get("new") == "left as it was"
+              and "at most 8" in entry.get("formula", ""), entry.get("new"))
+    entry = get_one({"heads": 7, "embedding_size": 64}, "heads")
+    run_check("X12 does not decide 7 heads at width 64", entry.get("new") == "not decided by the rules",
+              entry.get("new"))
+    entry = get_one({"norm_placement": "pre", "final_norm": False, "residual_blocks": 12}, "final_norm")
+    run_check("X13 adds a final normalisation to a pre-norm stack", entry.get("new") is True, entry.get("new"))
+    entry = get_one({"norm_placement": "post", "final_norm": False}, "final_norm")
+    run_check("X13 leaves a post-norm stack", entry.get("new") == "left as it was", entry.get("new"))
+    entry = get_one({"conv_kernel_sizes": [3, 3, 3], "object_size": 15}, "conv_kernel_sizes")
+    run_check("A17: three kernels of 3 see 7 positions, 15 needs 4 more layers",
+              "window = 1 + sum of (kernel - 1) * dilation * jump = 7 " in entry.get("formula", "")
+              and str(entry.get("new", "")).startswith("4 more"), entry.get("new"))
+    entry = get_one({"conv_kernel_sizes": [3, 3, 3], "conv_dilations": [1, 2, 4], "object_size": 15},
+                    "conv_kernel_sizes")
+    run_check("A17: dilations 1, 2, 4 give 1 + 2 + 4 + 8 = 15", entry.get("new") == "left as it was"
+              and "= 15 " in entry.get("formula", ""), entry.get("new"))
+    entry = get_one({"conv_kernel_sizes": [3, 3, 3], "conv_strides": [2, 2, 1], "object_size": 15},
+                    "conv_kernel_sizes")
+    run_check("A17: strides 2, 2, 1 give 1 + 2 + 4 + 8 = 15", entry.get("new") == "left as it was"
+              and "= 15 " in entry.get("formula", ""), entry.get("new"))
+    done = run_tool({"conv_kernel_sizes": [3, 0]})
+    run_check("a kernel size of zero is refused", done.returncode != 0, done.stderr.strip()[:60])
+
+    torch.manual_seed(0)
+    stretch = torch.diag(torch.tensor([3.0, 1.0, 0.5]))
+    slope = probe.get_slope_estimate(lambda x: x @ stretch, torch.randn(4, 3), iteration_count=60)
+    run_check("the slope estimate of a map that stretches by 3, 1 and 0.5 is 3", abs(slope - 3) < 1e-3, slope)
+
+    class HalfBlock(nn.Module):
+        def forward(self, stream):
+            return stream + 0.5 * torch.tanh(stream)
+
+    slopes = probe.get_residual_branch_slopes([HalfBlock(), HalfBlock()], torch.zeros(2, 3))
+    run_check("the branch 0.5 * tanh has slope 0.5 at zero", abs(slopes[0] - 0.5) < 1e-6, slopes)
+    left, right = torch.randn(6, 2), torch.randn(2, 5)
+    old_weight = torch.randn(6, 5)
+    rank = probe.get_rank_of_change(old_weight, old_weight + left @ right, share=0.999999)
+    run_check("a change made of two columns has rank 2", rank == 2, rank)
+    run_check("no change has rank 0", probe.get_rank_of_change(old_weight, old_weight) == 0, 0)
+    stack = nn.Sequential(nn.Conv1d(1, 1, 3, padding=1), nn.Conv1d(1, 1, 3, padding=2, dilation=2))
+    for layer in stack:
+        nn.init.constant_(layer.weight, 1.0)
+    window = probe.get_measured_window(stack, torch.randn(1, 1, 31))
+    run_check("a kernel of 3 and a dilated kernel of 3 see 1 + 2 + 4 = 7 positions", window == 7, window)
+
+
 run_sharpness_checks()
 run_other_probe_checks()
 run_learning_rate_checks()
 run_rest_checks()
+run_architecture_checks()
 print(f"problems: {len(problems)}")
 sys.exit(1 if problems else 0)

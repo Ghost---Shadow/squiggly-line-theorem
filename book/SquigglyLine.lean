@@ -174,6 +174,10 @@ In `SquigglyLine/Supporting/NetworkShape/`.
 | `StoringManyClasses` | storing every labelling of `c` classes needs `c ^ n` settings |
 | `SafeSteps` | a step shorter than `|score| / slope` misses the surface; a learned field is traced with its error as a margin |
 | `NearestMean` | for class means of equal length the nearest mean is the one with the largest overlap; centred class means add to zero |
+| `RealArchitectures` | a residual stack with a slope budget is at most `e ^ budget` steep at any depth; the first Adam step has the size of the learning rate; a LoRA adapter changes the weights by at most its rank; more heads at one width give score tables of lower rank; a pre-norm stream grows at most linearly; a stack of window layers reads a window of depth times radius |
+| `SlopeBudget` | a network built from fold blocks with a slope budget: no input within margin over slope changes its answer; rounding moves it by at most depth times `e ^ budget` times the rounding error; every block can be run backwards; the gradient neither explodes nor vanishes; a nudge of the scores moves a log-probability by at most twice the nudge |
+| `StagewiseTraining` | training the network with a slope budget one block at a time: the weights that solve the normal equations are the best ones; a block added with any shrinkage up to two never raises the squared error; dividing by the norm keeps the slope promise; the budget the data needs is read from the data |
+| `ScalingLaws` | the scaling law for the data: a model with a slope limit that fits a grid of `grid_size ^ dimension` inputs is within the two slopes over twice the grid size of the target, so the exponent of the data is one over the dimension |
 
 ## 4. Connections to other problems
 
@@ -363,3 +367,8 @@ import «connection-to-the-shape-of-a-network».«information-bottleneck».BitsO
 import «connection-to-the-shape-of-a-network».capacity.StoringManyClasses
 import «connection-to-the-shape-of-a-network».«signed-distance».SafeSteps
 import «connection-to-the-shape-of-a-network».«neural-collapse».NearestMean
+-- Real architectures (23 Dec 2026)
+import «connection-to-the-shape-of-a-network».«real-architectures».RealArchitectures
+import «connection-to-the-shape-of-a-network».«a-network-with-a-slope-budget».SlopeBudget
+import «connection-to-the-shape-of-a-network».«a-network-with-a-slope-budget».StagewiseTraining
+import «connection-to-the-shape-of-a-network».«scaling-laws».ScalingLaws

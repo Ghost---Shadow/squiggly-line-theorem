@@ -183,6 +183,9 @@ written by the script; do not edit them by hand.
   a run stops, and the clearance ends, when the author says to hold or that it is busy.
 - Do not overdo a first run: one seed is enough to see whether an idea works (the author,
   8 Dec 2026: "1 seed is fine for now. Dont overdo it"). Say how many seeds a number has.
+- **A run on the graphics card takes five minutes at most** (the author, 23 Dec 2026: "Make each run
+  take 5m no more. We are not going to invest that much GPU on this"). Size the experiment to fit, pass
+  `--ExecutePreprocessor.timeout=300` to `nbconvert`, and say on the page what the cap cut.
 
 ### Hooks: hooking and unhooking
 

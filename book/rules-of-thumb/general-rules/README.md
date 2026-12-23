@@ -112,6 +112,24 @@
   - **Verdict:** agrees.
   - **Read:** [nearness in use](../../connection-to-similarity-and-counting/nearness-in-use/README.md)
 
+- [ ] **D10. Before you buy more data, measure the dimension your data fills.**
+  - **Practice:** fit a learning curve on subsets and extrapolate it (the neural scaling laws
+    are fitted this way, **recollected**).
+  - **Model:** a model with a slope limit that fits a grid of `count` inputs is within the two
+    slopes over `2 × count ^ (1 / dimension)` of the target, so halving that limit takes
+    `2 ^ dimension` times the data (**proved**, for a grid and the worst target of its slope).
+    The dimension that counts is the one the data fills (intrinsic dimension): digits of 784
+    pixels filled about 15, read from how the distance to the nearest neighbour falls with the
+    count (**measured**, one seed). The limit is a guarantee, not a forecast: on those digits
+    the test error of two recipes with nothing to tune fell like the count to the power 0.33,
+    far faster than `1 / 15` (**measured**). So measure the dimension to see whether more data
+    can help at all, and fit your own curve to see how much. That the exponent stays
+    `1 / dimension` for inputs drawn at random **failed** in dimensions 3 and 4 (0.356 and
+    0.265 against a third and a quarter, five seeds).
+  - **Verdict:** sharpens: gives the worst case and what fixes its exponent; does not replace
+    the fitted curve.
+  - **Read:** [scaling laws](../../connection-to-the-shape-of-a-network/scaling-laws/README.md)
+
 ## How big a model
 
 - [ ] **S1. Keep away from "as many parameters as training points".**
@@ -316,6 +334,22 @@
     reason for the easier training is **recollected**.
   - **Verdict:** agrees.
   - **Read:** [24. Symmetry](../../connection-to-regularisation-losses-and-games/symmetry/README.md), [symmetries](../../connection-to-regularisation-losses-and-games/symmetries-of-the-weights/README.md)
+- [ ] **A16. In a deep residual stack with no normalisation, give the branches a slope budget.**
+  - **Practice:** Fixup, SkipInit, ReZero and LayerScale scale every branch down, more for a
+    deeper network; GPT-2 divides the last layer of each branch by the root of the branch count.
+  - **Model:** a stack of `n` blocks `x + branch(x)` whose branches have slope (Lipschitz
+    constant) `L` is at most `(1 + L) ^ n` times as steep as its input. With `L = budget / n` it
+    is at most `e ^ budget` at any depth, and it keeps at least `1 − budget` of every distance
+    (**proved**). Measure the slope of a branch and multiply every branch by
+    `budget / (n × L)`. A normalisation holds the size by other means: there the rule changes
+    nothing. Without the budget, the slope of a stack of ResNet blocks grew by 1.47 to 2.14 per
+    block; with it, it stayed at 1.16 against the bound 2.72 (**measured**). The budget holds
+    the slope and says nothing about learning: at depth 64 under plain SGD a branch scale of
+    `1 / 64` learned no more than a linear model (error 0.131), a trained scale little more
+    (0.096), and Adam with the same scale reached 0.0046 (**measured**, one seed, one task; the
+    prediction that each SGD repair would halve the linear error **failed**).
+  - **Verdict:** agrees, and gives the number. With plain SGD the scale alone is not enough.
+  - **Read:** [real architectures](../../connection-to-the-shape-of-a-network/real-architectures/README.md)
 - [ ] **A5. Where units die, use a leaky ReLU.**
   - **Practice:** leaky ReLU against the dying-ReLU problem.
   - **Model:** a layer has no memory: two inputs merged by a layer stay merged, and a dead
@@ -376,6 +410,24 @@
     stride and a lower temperature are all that squeeze. **Proved.**
   - **Verdict:** new.
   - **Read:** [7. The theorem for any function](../../the-squiggly-line-theorem/any-function/README.md), [insights](../../a-map/insights/README.md), [radial basis functions](../../connection-to-the-shape-of-a-network/radial-basis/README.md)
+
+- [ ] **A18. A certified radius is a gap over a slope: print the gap, and try the linear model first.**
+  - **Practice:** limit the largest singular value of every layer (spectral normalisation,
+    Lipschitz networks) and report certified accuracy at a radius.
+  - **Model:** in a stack of blocks `x + (budget / depth) × second(|first(x) + bias|)` with both
+    matrices of largest singular value at most one, an input can move by
+    `gap / (readout slope × e^budget)` before the answer changes, for every weight
+    (**proved**). The promise says nothing about the gap. On digits a network trained by Adam
+    for the radius certified 74%, 49% and 17% at radii 0.5, 1.0 and 1.58 with 90.2% clean
+    accuracy, and the same blocks trained with cross-entropy reached 98.3% clean and certified
+    15% and 0% (**measured**, one seed). That a budget above zero would beat the linear model
+    on certified accuracy **failed** at all three radii: the linear model certified 77%, 58%
+    and 32%. float32 kept the certificate; float16 and 8-bit weights cost some of it, by at
+    most `depth × e^budget × rounding error` in the stream (**proved** for the blocks,
+    **measured**).
+  - **Verdict:** sharpens: the slope limit is cheap to guarantee; the margin has to be trained
+    for and costs accuracy.
+  - **Read:** [a network with a slope budget](../../connection-to-the-shape-of-a-network/a-network-with-a-slope-budget/README.md)
 
 ## Learning rate, batch and optimiser
 
@@ -561,6 +613,37 @@
     (**measured**, one seed).
   - **Verdict:** sharpens. The decay is the half that is forgotten.
   - **Read:** [a tent stack on a clock](../../why-networks-obey-it/a-tent-stack-on-a-clock/README.md)
+
+- [ ] **O14. Warm up Adam: its first step moves every weight by the learning rate.**
+  - **Practice:** a linear warm-up for Adam and AdamW; RAdam.
+  - **Model:** with the bias correction and no `eps`, the first Adam step is the learning rate
+    times the sign of the gradient: a weight whose gradient is `1e-8` moves as far as one whose
+    gradient is `1e8` (**proved**). Step one therefore moves the weights by
+    `learning_rate × sqrt(parameters)`, whatever the loss looks like. A warm-up makes that move
+    small while the two running averages fill. Its usual length is `2 / (1 − beta2)` steps
+    (**recollected**: Ma and Yarats 2021). With the default `eps`, Adam moved 99.7 percent of
+    the weights of a ResNet-18 by one learning rate at step one and plain SGD none; a linear
+    warm-up over 100 steps cut the distance travelled in the first 10 steps to 0.049 of what it
+    was (**measured**, one seed). Keep `eps` above zero: with 0, the weights that have no
+    gradient stop being numbers (**measured**).
+  - **Verdict:** agrees, and says what the warm-up protects against.
+  - **Read:** [real architectures](../../connection-to-the-shape-of-a-network/real-architectures/README.md), [step rules](../../fundamentals-adam-adamw-and-clipping/step-rules/README.md)
+
+- [ ] **O15. What can be solved in closed form needs no learning rate, and you can measure what that costs.**
+  - **Practice:** fit a readout or a probe by ridge regression; train a stack one block at a
+    time on what is still wrong (gradient boosting with shrinkage, random features).
+  - **Model:** the weights that solve the normal equations are the best ones for that block,
+    and a block added with any shrinkage between zero and two never raises the training
+    squared error (**proved**); one run gives the model of every smaller depth (**proved**).
+    Nothing is said about new data. On digits, 8 blocks of fixed random features solved this
+    way reached 95.6% in 4.7 seconds with a spread of 0.09 points over three draws, against
+    98.3% for the same blocks trained by Adam (**measured**). On characters the same recipe
+    reached 2.61 nats against 1.34 for Adam, and was no faster: the prediction that it would
+    get below 2.34 **failed**. The cap that keeps the slope promise kept about 1% of each
+    block's fit there.
+  - **Verdict:** sharpens: a solve removes the tuning and is repeatable; on a hard task the
+    features it cannot learn cost more than the tuning saved.
+  - **Read:** [a network with a slope budget](../../connection-to-the-shape-of-a-network/a-network-with-a-slope-budget/README.md)
 
 ## Regularisation
 
@@ -1026,6 +1109,22 @@
     features (equal strengths) removes the slow directions. Keep the number of features
     away from the number of training points, or use a decay.
   - **Read:** [a tent stack on a clock](../../why-networks-obey-it/a-tent-stack-on-a-clock/README.md)
+
+- [ ] **F11. Choose the rank of a LoRA adapter from the rank of the change the task needs.**
+  - **Practice:** a rank of 8 or 16 by habit, raised when the adapter underfits.
+  - **Model:** an adapter `up @ down` of rank `r` changes a weight matrix by a matrix of rank at
+    most `r`, so a change of higher rank is out of reach whatever the training (**proved**).
+    Fine-tune fully for a short while, count the directions that hold most of the squared change
+    of each adapted matrix, and take a rank of at least that. What a lower rank leaves is the
+    part of the change beyond it (**recollected**: the best approximation of a given rank).
+    After training, look at the rank the adapter uses: one of rank 16 on a change of rank 8
+    used 8, so its rank was not what limited it (**measured**); one that uses all of its rank
+    may need more (**argued**). Do not judge a rank by how close the weights come: through a
+    nonlinearity a trained adapter was up to 6 times farther in the weights than the best change
+    of its rank, and still better on the outputs (**measured**, one network; the prediction
+    that it would stay within 1.5 times that floor **failed**).
+  - **Verdict:** sharpens.
+  - **Read:** [real architectures](../../connection-to-the-shape-of-a-network/real-architectures/README.md)
 
 ## Running the experiment honestly
 

@@ -37,3 +37,18 @@
     one toy network, one seed).
   - **Verdict:** agrees, and says why.
   - **Read:** [41. Counting](../../connection-to-similarity-and-counting/counting/README.md), [the counting note](../../connection-to-similarity-and-counting/counting-six-fingers/README.md)
+- [ ] **A17. Count the window of a convolution stack before you train it.**
+  - **Practice:** receptive-field arithmetic; dilated convolutions for long range.
+  - **Model:** an output of a stack of convolutions, with any function applied position by
+    position between them, depends only on the inputs within the sum of the radii of the
+    layers: nothing farther away can change it (**proved** for stride one and odd kernels; the
+    standard name of the window is the receptive field). A dilation multiplies the radius of
+    its layer. In positions, `window = 1 + sum of (kernel − 1) × dilation × jump`, the jump of a
+    layer being the product of the strides before it (the stride part is **recollected**). If
+    the window is smaller than what one output must see, no training can make up for it: add
+    layers, a dilation or a stride. Leave a margin: the gradient of an output gathers near the
+    centre of its window, 89.5 percent of it within half the window of a 10-layer stack
+    (**measured**; the guess of at least 90 **failed** narrowly; the standard name is the
+    effective receptive field, **recollected**).
+  - **Verdict:** agrees.
+  - **Read:** [real architectures](../../connection-to-the-shape-of-a-network/real-architectures/README.md)

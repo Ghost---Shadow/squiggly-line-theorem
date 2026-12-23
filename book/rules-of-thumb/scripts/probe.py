@@ -260,3 +260,69 @@ def get_feature_size(model, batch):
         warnings.warn("the last Dropout module was not run: feature size not measured")
         return None
     return sum(sizes) / len(sizes)
+
+
+def get_slope_estimate(function, inputs, iteration_count=20):
+    """A lower estimate of the slope (Lipschitz constant) of `function`: the largest stretch of its
+    derivative at `inputs`, by power iteration with Jacobian-vector products.
+
+    The slope is the largest stretch over every input, so the number at one input can only be below it.
+    Put the model in `eval()` mode first if `function` runs one.
+    """
+    inputs = inputs.detach()
+    direction = torch.randn_like(inputs)
+    direction = direction / direction.norm()
+    slope = 0.0
+    for _ in range(iteration_count):
+        _, pushed = torch.autograd.functional.jvp(function, inputs, direction)
+        slope = pushed.norm().item()
+        if slope == 0:
+            break
+        _, pulled = torch.autograd.functional.vjp(function, inputs, pushed)
+        if pulled.norm().item() == 0:
+            break
+        direction = pulled / pulled.norm()
+    return slope
+
+
+def get_residual_branch_slopes(blocks, inputs, iteration_count=20):
+    """For blocks that each give `stream + branch(stream)`: a lower estimate of the slope of every branch,
+    measured where the stream is when it reaches the block. The key `residual_branch_slope` is the largest.
+    """
+    stream = get_inputs(inputs).detach()
+    slopes = []
+    for block in blocks:
+        with run_in_eval_mode(block):
+            slopes.append(get_slope_estimate(lambda x, block=block: block(x) - x, stream, iteration_count))
+            with torch.no_grad():
+                stream = block(stream)
+    return slopes
+
+
+def get_rank_of_change(old_weight, new_weight, share=0.9):
+    """The fewest directions (singular values) that hold `share` of the squared change of a weight matrix.
+
+    Measure it between the weights before and after a short full fine-tune: an adapter of a lower rank
+    cannot make that change.
+    """
+    change = (new_weight - old_weight).detach().double().flatten(1)
+    squares = torch.linalg.svdvals(change) ** 2
+    total = squares.sum().item()
+    if total == 0:
+        return 0
+    held = torch.cumsum(squares, 0) / total
+    return int((held < share - 1e-12).sum().item()) + 1
+
+
+def get_measured_window(model, inputs):
+    """Input positions along the last axis that move the middle output of a convolution stack: the span of
+    the non-zero gradient. A lower estimate of the window: a unit that is off hides the positions behind it.
+    """
+    inputs = get_inputs(inputs)[:1].detach().clone().requires_grad_(True)
+    with run_in_eval_mode(model):
+        output = model(inputs)
+    middle = output[(0, 0) + tuple(size // 2 for size in output.shape[2:])]
+    (gradient,) = torch.autograd.grad(middle, inputs)
+    touched = gradient.abs().sum(dim=tuple(range(gradient.dim() - 1))) > 0
+    places = touched.nonzero().flatten()
+    return 0 if len(places) == 0 else int(places[-1] - places[0]) + 1

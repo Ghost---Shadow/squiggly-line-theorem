@@ -79,6 +79,16 @@ repository already holds.
 | `skips` | true if the model has skip connections | the model |
 | `augmentation` | true if the training inputs are changed at random | the data pipeline |
 | `recurrent` | true if the model is recurrent (an RNN, an LSTM, a GRU): the same weights act at every position | the model |
+| `adam_beta2` | for `adam` and `adamw`: the second of the two `betas` (0.999 if the code gives none) | the optimiser |
+| `residual_blocks` | blocks of the form `x + branch(x)`, one after another | the model |
+| `residual_branch_scale` | the number each branch is multiplied by at the start, 1 for none | the model, its initialisation |
+| `norm_placement` | `pre` (the normalisation is inside the branch, before its layers), `post` (after the sum) or `none` | the block; `norm_first` of `nn.TransformerEncoderLayer` |
+| `final_norm` | true if a normalisation follows the last block, before the last layer | the model (`ln_f` in GPT-2) |
+| `embedding_size`, `heads` | the width of an attention layer, and its number of heads | `nn.MultiheadAttention(embed_dim, num_heads)` |
+| `context_length` | the largest number of tokens a head scores at once | the data pipeline, the position table |
+| `lora_rank` | the rank of a low-rank adapter | the adapter (`r` in the `peft` library) |
+| `conv_kernel_sizes`, `conv_dilations`, `conv_strides` | one number for each convolution layer on the longest path, in order; dilations and strides may be left out when all are 1 | the model |
+| `object_size` | the size, in input positions, of what one output must see (an object, a phrase, a period of the signal) | the data; you say what the task needs |
 | `read_from` | for each key, the file and line its value was read from, such as `{"learning_rate": "main.py:105"}`; the report gives it back with the entry | you write it in step 1 |
 
 ## What has to be measured
@@ -95,6 +105,9 @@ Put the result in the settings file under the key of the first column.
 | `dead_unit_share` | the share of ReLU units that give zero for every input of the batches, after the first epoch | `probe.get_dead_unit_share(model, batches)`, on at least 50 batches: with few batches a unit that is rarely alive counts as dead. If the model calls `F.relu` after every layer but the last, pass `relu_after_every_layer=True` | A5 |
 | `clipped_share` | with `clip_norm`: the share of the batches whose gradient is longer than the limit, on the weights after the first epoch | `probe.get_clipped_share(model, loss_fn, batches, clip_norm)`, on at least 50 batches | O1, O3 |
 | `feature_size` | the mean square of the numbers that enter the dropout layer | `probe.get_feature_size(model, batch)` | R3 |
+| `residual_branch_slope` | the largest slope (Lipschitz constant) of a branch of a residual block, as a lower estimate | `max(probe.get_residual_branch_slopes(blocks, batch))`: power iteration on the derivative of `block(x) - x`, at the place where the stream reaches the block | A16 |
+| `lora_needed_rank` | the fewest directions that hold nine tenths (margin) of the squared change of the adapted weight matrix under a short full fine-tune | `probe.get_rank_of_change(weight_before, weight_after)`, the largest over the adapted matrices | F11 |
+| `lora_used_rank` | after training: the fewest directions that hold nine tenths (margin) of the square of `up @ down` | `probe.get_rank_of_change(torch.zeros_like(up @ down), up @ down)`, the largest over the adapters | F11 |
 | `noise_variance` | the variance of the noise on a label; only for squared error, and only if it is known from how the labels were made | not measured here; leave it out if it is not known | T2 |
 
 The size of a batch of numbers is the square root of its mean square. The sharpness of a
@@ -126,6 +139,12 @@ of the run under way. The ceiling of the first moment matters only for the first
 | `activation` | A5 | With `relu` and a `dead_unit_share` above one tenth (margin): change to a leaky ReLU. | **proved** (a leaky ReLU merges no two inputs) |
 | `clip_norm`, with `sgd` | O7 | No change. The report gives the farthest the weights can travel, `sum of the learning rates × clip_norm / (1 − momentum)`: with momentum the step is a sum of earlier clipped gradients. Under an adaptive optimiser clipping does not bound the step, and no number is given. | **proved** without momentum; the momentum factor is the sum of a geometric series |
 | `batch_size` | O4 | Not decided by the rules on its own. If you change it, change the learning rate by the same factor, up to the ceiling of O1. | **proved** for a model linear in its weights |
+| `warmup_steps`, with `adam` or `adamw` | O14 | With no warm-up: add a linear one over `2 / (1 − adam_beta2)` steps (2000 for the default). The report gives how far step one moves the weights without it, `learning_rate × sqrt(parameters)`. With a warm-up: left as it was. | **proved**: with no `eps` the first Adam step moves every weight by the learning rate, whatever its gradient; the length is **recollected** (Ma and Yarats 2021) |
+| `residual_branch_scale` | A16 | With no normalisation: if `residual_blocks × residual_branch_slope` is above a budget of 1 (margin), multiply every branch by `1 / (blocks × slope)`. With a normalisation: left as it was. | **proved**: branches of slope `budget / blocks` keep the stack within `e ^ budget` of its input's slope at any depth, and it keeps at least `1 − budget` of every distance; the slope of a branch is a measured lower estimate |
+| `final_norm` | X13 | A pre-norm stack with no normalisation after the last block: add one. | **proved**: the stream grows by at most one branch size per block; that the last layer needs the normalisation is **argued** |
+| `heads` | X12 | The head size is `embedding_size / heads`, and the report gives it as the largest rank of a head's table of scores. Left as it was: at a head size of one the report adds that the head can rank the tokens only one way. | **proved**: the rank limit, and that a head of size one ranks the tokens in one order or its reverse; that this costs accuracy **failed** on one toy task |
+| `lora_rank` | F11 | Below `lora_needed_rank`: raise it to that. With `lora_used_rank` in place of it (after training): below the rank, left as it was, since the rank is not what limits the adapter; equal to the rank, twice the rank. With neither measurement: not decided. | **proved**: an adapter of rank `r` cannot make a change of higher rank; the needed rank is measured, with a margin; doubling a rank that is used up is **argued** |
+| `conv_kernel_sizes` | A17 | The window is `1 + sum of (kernel − 1) × dilation × jump`, the jump of a layer being the product of the strides before it. Below `object_size`: add layers like the last one, or a dilation; the report says how many. | **proved** for stride one and odd kernels; with strides the arithmetic is **recollected** |
 | `momentum`, `schedule`, augmentation, `depth`, `skips`, `normalisation` | | Not decided by the rules. The checklist has rules that say what each does (O3, R5, R6, A3, A4, S9) and none that gives a value. | |
 
 The sum of the learning rates over the run is `learning_rate × steps` for a constant

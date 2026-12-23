@@ -8,10 +8,10 @@ go from a rule to the pages it comes from. This page goes the other
 way: every page of the book, in reading order, with the rules collected from it. It answers two
 questions. Has every page been read for rules? And has a page changed since it was read?
 
-- **Pages of the book:** 158.
-- **Pages a rule comes from:** 132.
+- **Pages of the book:** 161.
+- **Pages a rule comes from:** 135.
 - **Pages with no rule, and the reason given:** 26.
-- **Rules:** 116.
+- **Rules:** 125.
 - **Pages changed since their rules were collected:** 0.
 - **Page hash:** twelve hex digits of the page's text, recorded in `pages-read.tsv` when its rules were
   collected. A page whose text no longer has that hash is marked "changed since read"; its rules may need to change.
@@ -67,7 +67,7 @@ None.
 | [Many small steps](../../fundamentals-batches-small-steps-and-budgets/small-steps/README.md) | **O3** Warm up, and change things in small steps | current | `e36c0ce891c1` |
 | [Chinchilla: how to split a compute budget](../../fundamentals-batches-small-steps-and-budgets/compute-budget/README.md) | **S2** With fixed data, go well past the threshold or stay well under it; **S3** With data to spare, grow the model and the data together | current | `bd4c39047f6a` |
 | [Adam, AdamW and clipping](../../fundamentals-adam-adamw-and-clipping/adam-and-clipping/README.md) | **O5** With Adam, use AdamW, not an L2 penalty in the loss; **O6** Expect Adam to fit the weak directions, and the noise in them, sooner; **O7** Clip the gradient where one bad step is costly, and count the cost in steps; **O12** When training inside a subspace, expect a longer trip; **F6** Bound the effect of rounding the weights before you quantise | current | `6abf9db09014` |
-| [Rules for the step: Adam, clipping, low-rank training and rounding](../../fundamentals-adam-adamw-and-clipping/step-rules/README.md) | **O5** With Adam, use AdamW, not an L2 penalty in the loss; **O6** Expect Adam to fit the weak directions, and the noise in them, sooner; **O7** Clip the gradient where one bad step is costly, and count the cost in steps; **O12** When training inside a subspace, expect a longer trip; **F6** Bound the effect of rounding the weights before you quantise | current | `a06b5ec10c03` |
+| [Rules for the step: Adam, clipping, low-rank training and rounding](../../fundamentals-adam-adamw-and-clipping/step-rules/README.md) | **O5** With Adam, use AdamW, not an L2 penalty in the loss; **O6** Expect Adam to fit the weak directions, and the noise in them, sooner; **O7** Clip the gradient where one bad step is costly, and count the cost in steps; **O12** When training inside a subspace, expect a longer trip; **O14** Warm up Adam: its first step moves every weight by the learning rate; **F6** Bound the effect of rounding the weights before you quantise | current | `a06b5ec10c03` |
 | [Skips and normalisation](../../fundamentals-skips-and-normalisation/skips-and-normalisation/README.md) | **A3** For depth, use skip connections and normalisation together | current | `4542125c27b1` |
 | [Skip connections and normalisation, as polarizers](../../fundamentals-skips-and-normalisation/skip-and-norm/README.md) | **A3** For depth, use skip connections and normalisation together | current | `0e85362ac6b0` |
 | [Convolution](../../fundamentals-convolution/convolution/README.md) | **A7** Use convolution for local patterns, and count what each stride costs | current | `3d5ce3238830` |
@@ -119,10 +119,13 @@ None.
 | [The landscape: connected fits and collapsed classes](../../connection-to-the-shape-of-a-network/the-landscape/README.md) | **E3** Line the units up before averaging the weights of two networks | current | `c0946be2e40b` |
 | [Mode connectivity: when two fits are joined by a straight line](../../connection-to-the-shape-of-a-network/mode-connectivity/README.md) | **E3** Line the units up before averaging the weights of two networks | current | `7bc82be447e4` |
 | [Neural collapse: why the classes end up on a simplex](../../connection-to-the-shape-of-a-network/neural-collapse/README.md) | **A8** Do not make the layer before the scores narrower than the table you want | current | `a0aa66ff684e` |
+| [Real architectures: six questions the proofs answer](../../connection-to-the-shape-of-a-network/real-architectures/README.md) | **X12** At a fixed width, do not add heads until a head has one number; **X13** End a pre-norm stack with a normalisation; **A17** Count the window of a convolution stack before you train it; **A16** In a deep residual stack with no normalisation, give the branches a slope budget; **O14** Warm up Adam: its first step moves every weight by the learning rate; **F11** Choose the rank of a LoRA adapter from the rank of the change the task needs | current | `531b5f165538` |
+| [A network with a slope budget](../../connection-to-the-shape-of-a-network/a-network-with-a-slope-budget/README.md) | **A18** A certified radius is a gap over a slope: print the gap, and try the linear model first; **O15** What can be solved in closed form needs no learning rate, and you can measure what that costs | current | `0c791bc6cb51` |
+| [Scaling laws: which exponents are known before a run](../../connection-to-the-shape-of-a-network/scaling-laws/README.md) | **D10** Before you buy more data, measure the dimension your data fills | current | `75b9cc0fed19` |
 | [Squiggles per parameter: steps, ramps, leaky ramps, folds and waves](../../connection-to-the-shape-of-a-network/squiggles-per-parameter/README.md) | **S9** Count the squiggles the target needs before choosing depth or width | current | `fffef3fe31e8` |
 | [Symmetry: flat minima and normalisation](../../connection-to-regularisation-losses-and-games/symmetry/README.md) | **A4** At depth, prefer pre-norm; **O8** Do not compare models by sharpness alone; **O9** On weights that feed a normalisation, read weight decay as a step-size control | current | `88883fa6ba46` |
 | [Flat minima: flatter is farther](../../connection-to-regularisation-losses-and-games/flat-minima/README.md) | **O8** Do not compare models by sharpness alone | current | `2c525eca2533` |
-| [Symmetries: changes to the weights that leave the line alone](../../connection-to-regularisation-losses-and-games/symmetries-of-the-weights/README.md) | **A4** At depth, prefer pre-norm; **O9** On weights that feed a normalisation, read weight decay as a step-size control; **E3** Line the units up before averaging the weights of two networks | current | `c302bca37928` |
+| [Symmetries: changes to the weights that leave the line alone](../../connection-to-regularisation-losses-and-games/symmetries-of-the-weights/README.md) | **X13** End a pre-norm stack with a normalisation; **A4** At depth, prefer pre-norm; **O9** On weights that feed a normalisation, read weight decay as a step-size control; **E3** Line the units up before averaging the weights of two networks | current | `c302bca37928` |
 | [Two players: the GAN game](../../connection-to-regularisation-losses-and-games/two-players/README.md) | **G1** In a GAN, hold the critic to slope one; **G2** Expect two players that step together to spiral | current | `35a89416c0e3` |
 | [The GAN game: the best critic, and why the players spiral](../../connection-to-regularisation-losses-and-games/gan-game/README.md) | **G1** In a GAN, hold the critic to slope one; **G2** Expect two players that step together to spiral | current | `b7d69234ce5e` |
 | [Hard choices and temperature](../../connection-to-similarity-and-counting/hard-choices-and-temperature/README.md) | **E5** Calibrate with a temperature after training; **G5** Use temperature as the one dial between quality and variety; **G6** Do not trust a straight-through gradient to point the right way | current | `020f4bfb2fb6` |
@@ -163,7 +166,7 @@ A page is here on purpose, with the reason. A page with neither a rule nor a rea
 
 | Page | Why no rule comes from it | Read | Page hash when read |
 |---|---|---|---|
-| [The Squiggly Line Theorem: A Guided Tour of the Proofs](../../README.md) | the contents page of the book | current | `47335a641f11` |
+| [The Squiggly Line Theorem: A Guided Tour of the Proofs](../../README.md) | the contents page of the book | current | `e0a3c7e7687f` |
 | [Preface](../../front-and-back-matter/preface/README.md) | the preface: what the book is and how it was made | current | `a6325fbc2c62` |
 | [Preliminaries: the words, with pictures](../../front-and-back-matter/preliminaries/README.md) | definitions and notation only; the rules that use them cite the chapters | current | `38e12410ca35` |
 | [A model that learns](../../the-squiggly-line-theorem/a-model-that-learns/README.md) | it restates the claims of the theorem for sines (and the width theorem of the blind loss) for a sum of sines that trains; the rule about scaling output weights by 1/width is already in the checklist | current | `4d48d8172a09` |

@@ -1,0 +1,275 @@
+machine_lock: the graphics card is ours after 0 s
+Overriding config with config/train_shakespeare_char.py:
+# train a miniature character-level shakespeare model
+# good for debugging and playing on macbooks and such
+
+out_dir = 'out-shakespeare-char'
+eval_interval = 250 # keep frequent because we'll overfit
+eval_iters = 200
+log_interval = 10 # don't print too too often
+
+# we expect to overfit on this small dataset, so only save when val improves
+always_save_checkpoint = False
+
+wandb_log = False # override via command line if you like
+wandb_project = 'shakespeare-char'
+wandb_run_name = 'mini-gpt'
+
+dataset = 'shakespeare_char'
+gradient_accumulation_steps = 1
+batch_size = 64
+block_size = 256 # context of up to 256 previous characters
+
+# baby GPT model :)
+n_layer = 6
+n_head = 6
+n_embd = 384
+dropout = 0.2
+
+learning_rate = 1e-3 # with baby networks can afford to go a bit higher
+max_iters = 5000
+lr_decay_iters = 5000 # make equal to max_iters usually
+min_lr = 1e-4 # learning_rate / 10 usually
+beta2 = 0.99 # make a bit bigger because number of tokens per iter is small
+
+warmup_iters = 100 # not super necessary potentially
+
+# on macbook also add
+# device = 'cpu'  # run on cpu only
+# compile = False # do not torch compile the model
+
+Overriding: dataset = book_char
+Overriding: max_iters = 2000
+Overriding: lr_decay_iters = 2000
+Overriding: eval_interval = 250
+Overriding: eval_iters = 100
+Overriding: compile = False
+Overriding: always_save_checkpoint = False
+Overriding: out_dir = out-as-it-was
+tokens per iteration will be: 16,384
+found vocab_size = 227 (inside data\book_char\meta.pkl)
+Initializing a new model from scratch
+number of parameters: 10.71M
+<scratch>\trial-nanogpt\train.py:196: FutureWarning: `torch.cuda.amp.GradScaler(args...)` is deprecated. Please use `torch.amp.GradScaler('cuda', args...)` instead.
+  scaler = torch.cuda.amp.GradScaler(enabled=(dtype == 'float16'))
+num decayed parameter tensors: 26, with 10,802,304 parameters
+num non-decayed parameter tensors: 13, with 4,992 parameters
+using fused AdamW: True
+step 0: train loss 5.5411, val loss 5.5414
+iter 0: loss 5.5210, time 6322.83ms, mfu -100.00%
+iter 10: loss 3.8774, time 18.51ms, mfu 20.24%
+iter 20: loss 3.3697, time 16.99ms, mfu 20.42%
+iter 30: loss 2.9844, time 20.97ms, mfu 20.16%
+iter 40: loss 2.8143, time 15.58ms, mfu 20.55%
+iter 50: loss 2.7458, time 16.93ms, mfu 20.71%
+iter 60: loss 2.7150, time 13.28ms, mfu 21.46%
+iter 70: loss 2.5989, time 17.06ms, mfu 21.51%
+iter 80: loss 2.6506, time 18.93ms, mfu 21.34%
+iter 90: loss 2.6391, time 19.86ms, mfu 21.09%
+iter 100: loss 2.6033, time 19.74ms, mfu 20.88%
+iter 110: loss 2.5902, time 15.24ms, mfu 21.25%
+iter 120: loss 2.5359, time 14.86ms, mfu 21.64%
+iter 130: loss 2.5598, time 14.68ms, mfu 22.03%
+iter 140: loss 2.4885, time 16.61ms, mfu 22.08%
+iter 150: loss 2.4739, time 17.87ms, mfu 21.97%
+iter 160: loss 2.4455, time 21.74ms, mfu 21.50%
+iter 170: loss 2.4048, time 15.76ms, mfu 21.72%
+iter 180: loss 2.3353, time 17.07ms, mfu 21.75%
+iter 190: loss 2.3534, time 21.00ms, mfu 21.36%
+iter 200: loss 2.2745, time 15.81ms, mfu 21.59%
+iter 210: loss 2.2754, time 15.58ms, mfu 21.83%
+iter 220: loss 2.1841, time 16.29ms, mfu 21.95%
+iter 230: loss 2.1516, time 14.75ms, mfu 22.30%
+iter 240: loss 2.0803, time 19.85ms, mfu 21.95%
+step 250: train loss 1.9127, val loss 1.8830
+saving checkpoint to out-as-it-was
+iter 250: loss 2.0589, time 7670.22ms, mfu 19.76%
+iter 260: loss 2.0280, time 15.24ms, mfu 20.24%
+iter 270: loss 1.9639, time 18.63ms, mfu 20.23%
+iter 280: loss 1.9260, time 18.53ms, mfu 20.23%
+iter 290: loss 1.8074, time 13.07ms, mfu 21.07%
+iter 300: loss 1.8208, time 16.88ms, mfu 21.18%
+iter 310: loss 1.7960, time 17.34ms, mfu 21.23%
+iter 320: loss 1.7839, time 15.06ms, mfu 21.59%
+iter 330: loss 1.7213, time 19.65ms, mfu 21.34%
+iter 340: loss 1.7142, time 19.73ms, mfu 21.10%
+iter 350: loss 1.6969, time 20.77ms, mfu 20.80%
+iter 360: loss 1.6241, time 11.56ms, mfu 21.96%
+iter 370: loss 1.6167, time 18.74ms, mfu 21.76%
+iter 380: loss 1.5747, time 18.23ms, mfu 21.64%
+iter 390: loss 1.5577, time 22.43ms, mfu 21.14%
+iter 400: loss 1.5727, time 17.71ms, mfu 21.15%
+iter 410: loss 1.4853, time 17.61ms, mfu 21.16%
+iter 420: loss 1.5781, time 14.09ms, mfu 21.70%
+iter 430: loss 1.4856, time 18.83ms, mfu 21.52%
+iter 440: loss 1.5215, time 16.61ms, mfu 21.62%
+iter 450: loss 1.5139, time 20.59ms, mfu 21.28%
+iter 460: loss 1.4716, time 18.48ms, mfu 21.18%
+iter 470: loss 1.4853, time 22.26ms, mfu 20.74%
+iter 480: loss 1.4511, time 13.44ms, mfu 21.46%
+iter 490: loss 1.4395, time 21.07ms, mfu 21.09%
+step 500: train loss 1.3055, val loss 1.2364
+saving checkpoint to out-as-it-was
+iter 500: loss 1.3845, time 7909.53ms, mfu 18.98%
+iter 510: loss 1.4054, time 19.64ms, mfu 18.99%
+iter 520: loss 1.3602, time 16.24ms, mfu 19.40%
+iter 530: loss 1.3601, time 15.28ms, mfu 19.91%
+iter 540: loss 1.3361, time 19.02ms, mfu 19.89%
+iter 550: loss 1.3323, time 19.94ms, mfu 19.78%
+iter 560: loss 1.3553, time 19.24ms, mfu 19.75%
+iter 570: loss 1.3300, time 16.39ms, mfu 20.06%
+iter 580: loss 1.3823, time 19.32ms, mfu 19.99%
+iter 590: loss 1.3488, time 19.03ms, mfu 19.96%
+iter 600: loss 1.2842, time 13.61ms, mfu 20.72%
+iter 610: loss 1.3501, time 13.09ms, mfu 21.51%
+iter 620: loss 1.2815, time 14.58ms, mfu 21.93%
+iter 630: loss 1.3024, time 18.34ms, mfu 21.78%
+iter 640: loss 1.2450, time 13.65ms, mfu 22.34%
+iter 650: loss 1.2664, time 20.17ms, mfu 21.97%
+iter 660: loss 1.2823, time 25.21ms, mfu 21.26%
+iter 670: loss 1.2934, time 22.61ms, mfu 20.79%
+iter 680: loss 1.1812, time 20.57ms, mfu 20.53%
+iter 690: loss 1.3094, time 16.60ms, mfu 20.73%
+iter 700: loss 1.2681, time 15.00ms, mfu 21.16%
+iter 710: loss 1.2831, time 15.23ms, mfu 21.50%
+iter 720: loss 1.2736, time 13.98ms, mfu 22.03%
+iter 730: loss 1.2087, time 13.40ms, mfu 22.62%
+iter 740: loss 1.2288, time 19.07ms, mfu 22.32%
+step 750: train loss 1.1319, val loss 1.0820
+saving checkpoint to out-as-it-was
+iter 750: loss 1.2073, time 8613.98ms, mfu 20.10%
+iter 760: loss 1.2363, time 16.26ms, mfu 20.39%
+iter 770: loss 1.2535, time 13.31ms, mfu 21.17%
+iter 780: loss 1.2118, time 11.61ms, mfu 22.27%
+iter 790: loss 1.2643, time 13.45ms, mfu 22.83%
+iter 800: loss 1.2061, time 13.82ms, mfu 23.26%
+iter 810: loss 1.1859, time 19.01ms, mfu 22.90%
+iter 820: loss 1.1841, time 14.27ms, mfu 23.24%
+iter 830: loss 1.2147, time 12.84ms, mfu 23.83%
+iter 840: loss 1.1898, time 19.21ms, mfu 23.40%
+iter 850: loss 1.2200, time 14.37ms, mfu 23.67%
+iter 860: loss 1.1752, time 18.14ms, mfu 23.36%
+iter 870: loss 1.1893, time 16.25ms, mfu 23.33%
+iter 880: loss 1.1599, time 16.89ms, mfu 23.22%
+iter 890: loss 1.1770, time 22.05ms, mfu 22.59%
+iter 900: loss 1.1850, time 12.66ms, mfu 23.30%
+iter 910: loss 1.1573, time 18.81ms, mfu 22.96%
+iter 920: loss 1.1693, time 14.15ms, mfu 23.31%
+iter 930: loss 1.1224, time 12.65ms, mfu 23.94%
+iter 940: loss 1.1302, time 17.55ms, mfu 23.68%
+iter 950: loss 1.1549, time 16.15ms, mfu 23.63%
+iter 960: loss 1.2457, time 16.30ms, mfu 23.57%
+iter 970: loss 1.1537, time 15.34ms, mfu 23.65%
+iter 980: loss 1.1302, time 18.61ms, mfu 23.30%
+iter 990: loss 1.1645, time 16.42ms, mfu 23.25%
+step 1000: train loss 1.0366, val loss 0.9827
+saving checkpoint to out-as-it-was
+iter 1000: loss 1.1201, time 8815.65ms, mfu 20.93%
+iter 1010: loss 1.1237, time 12.21ms, mfu 21.90%
+iter 1020: loss 1.1494, time 14.36ms, mfu 22.32%
+iter 1030: loss 1.1277, time 16.52ms, mfu 22.36%
+iter 1040: loss 1.0976, time 15.40ms, mfu 22.55%
+iter 1050: loss 1.1757, time 10.85ms, mfu 23.75%
+iter 1060: loss 1.0957, time 11.34ms, mfu 24.68%
+iter 1070: loss 1.0533, time 14.26ms, mfu 24.84%
+iter 1080: loss 1.0852, time 18.10ms, mfu 24.42%
+iter 1090: loss 1.0627, time 14.87ms, mfu 24.50%
+iter 1100: loss 1.1213, time 13.47ms, mfu 24.83%
+iter 1110: loss 1.0980, time 14.52ms, mfu 24.93%
+iter 1120: loss 1.0650, time 12.09ms, mfu 25.53%
+iter 1130: loss 1.0847, time 12.00ms, mfu 26.10%
+iter 1140: loss 1.0483, time 13.52ms, mfu 26.26%
+iter 1150: loss 1.0753, time 19.92ms, mfu 25.52%
+iter 1160: loss 1.0718, time 13.88ms, mfu 25.66%
+iter 1170: loss 1.0424, time 22.36ms, mfu 24.77%
+iter 1180: loss 1.0769, time 18.50ms, mfu 24.32%
+iter 1190: loss 1.0501, time 18.25ms, mfu 23.94%
+iter 1200: loss 1.0499, time 13.35ms, mfu 24.35%
+iter 1210: loss 1.0185, time 20.70ms, mfu 23.73%
+iter 1220: loss 1.0528, time 16.99ms, mfu 23.56%
+iter 1230: loss 1.1160, time 14.68ms, mfu 23.75%
+iter 1240: loss 1.0457, time 14.53ms, mfu 23.96%
+step 1250: train loss 0.9695, val loss 0.9366
+saving checkpoint to out-as-it-was
+iter 1250: loss 1.0641, time 9037.25ms, mfu 21.57%
+iter 1260: loss 1.0680, time 14.03ms, mfu 22.08%
+iter 1270: loss 1.0649, time 11.37ms, mfu 23.16%
+iter 1280: loss 1.0407, time 12.73ms, mfu 23.79%
+iter 1290: loss 1.0326, time 16.37ms, mfu 23.70%
+iter 1300: loss 1.0245, time 15.94ms, mfu 23.68%
+iter 1310: loss 1.0537, time 13.23ms, mfu 24.14%
+iter 1320: loss 1.0717, time 11.72ms, mfu 24.92%
+iter 1330: loss 1.0704, time 16.66ms, mfu 24.68%
+iter 1340: loss 1.0759, time 23.67ms, mfu 23.79%
+iter 1350: loss 1.0035, time 16.64ms, mfu 23.67%
+iter 1360: loss 1.0467, time 15.39ms, mfu 23.73%
+iter 1370: loss 1.0284, time 16.50ms, mfu 23.63%
+iter 1380: loss 1.0050, time 21.65ms, mfu 23.00%
+iter 1390: loss 1.0231, time 14.22ms, mfu 23.33%
+iter 1400: loss 0.9455, time 15.56ms, mfu 23.41%
+iter 1410: loss 0.9759, time 18.53ms, mfu 23.09%
+iter 1420: loss 1.0078, time 16.43ms, mfu 23.06%
+iter 1430: loss 0.9713, time 15.56ms, mfu 23.16%
+iter 1440: loss 0.9807, time 18.93ms, mfu 22.82%
+iter 1450: loss 1.0026, time 14.79ms, mfu 23.07%
+iter 1460: loss 1.0268, time 15.02ms, mfu 23.26%
+iter 1470: loss 0.9865, time 13.19ms, mfu 23.77%
+iter 1480: loss 1.0649, time 22.27ms, mfu 23.08%
+iter 1490: loss 1.0203, time 14.17ms, mfu 23.41%
+step 1500: train loss 0.9222, val loss 0.8939
+saving checkpoint to out-as-it-was
+iter 1500: loss 1.0047, time 9565.95ms, mfu 21.08%
+iter 1510: loss 0.9906, time 13.23ms, mfu 21.80%
+iter 1520: loss 0.9952, time 19.21ms, mfu 21.57%
+iter 1530: loss 1.0305, time 18.13ms, mfu 21.48%
+iter 1540: loss 0.9793, time 17.55ms, mfu 21.46%
+iter 1550: loss 0.9691, time 19.93ms, mfu 21.20%
+iter 1560: loss 0.9685, time 8.63ms, mfu 23.42%
+iter 1570: loss 1.0180, time 23.77ms, mfu 22.65%
+iter 1580: loss 0.9829, time 13.30ms, mfu 23.20%
+iter 1590: loss 0.9857, time 22.16ms, mfu 22.57%
+iter 1600: loss 1.0043, time 16.42ms, mfu 22.60%
+iter 1610: loss 1.0463, time 23.49ms, mfu 21.93%
+iter 1620: loss 1.0324, time 28.02ms, mfu 21.08%
+iter 1630: loss 0.9454, time 23.67ms, mfu 20.55%
+iter 1640: loss 0.9851, time 19.61ms, mfu 20.41%
+iter 1650: loss 1.0013, time 17.54ms, mfu 20.50%
+iter 1660: loss 0.9806, time 16.05ms, mfu 20.79%
+iter 1670: loss 1.0232, time 20.14ms, mfu 20.57%
+iter 1680: loss 1.0534, time 21.72ms, mfu 20.23%
+iter 1690: loss 0.9898, time 21.73ms, mfu 19.93%
+iter 1700: loss 0.9485, time 15.67ms, mfu 20.33%
+iter 1710: loss 0.9626, time 22.76ms, mfu 19.94%
+iter 1720: loss 1.0272, time 16.62ms, mfu 20.20%
+iter 1730: loss 0.9543, time 12.51ms, mfu 21.18%
+iter 1740: loss 0.9962, time 16.56ms, mfu 21.32%
+step 1750: train loss 0.8965, val loss 0.8798
+saving checkpoint to out-as-it-was
+iter 1750: loss 0.9631, time 8321.33ms, mfu 19.19%
+iter 1760: loss 0.9382, time 9.51ms, mfu 21.21%
+iter 1770: loss 0.9613, time 10.00ms, mfu 22.84%
+iter 1780: loss 0.9984, time 10.00ms, mfu 24.30%
+iter 1790: loss 0.9922, time 9.00ms, mfu 26.03%
+iter 1800: loss 1.0160, time 9.00ms, mfu 27.59%
+iter 1810: loss 0.9729, time 12.81ms, mfu 27.75%
+iter 1820: loss 0.9641, time 9.51ms, mfu 28.92%
+iter 1830: loss 1.0041, time 14.16ms, mfu 28.67%
+iter 1840: loss 0.9463, time 19.35ms, mfu 27.74%
+iter 1850: loss 0.9648, time 20.07ms, mfu 26.83%
+iter 1860: loss 0.9185, time 13.07ms, mfu 27.01%
+iter 1870: loss 0.9463, time 13.71ms, mfu 27.04%
+iter 1880: loss 0.9900, time 13.08ms, mfu 27.20%
+iter 1890: loss 0.9525, time 13.84ms, mfu 27.19%
+iter 1900: loss 0.8963, time 15.29ms, mfu 26.92%
+iter 1910: loss 0.9292, time 12.52ms, mfu 27.22%
+iter 1920: loss 0.9512, time 10.63ms, mfu 28.02%
+iter 1930: loss 0.9350, time 12.34ms, mfu 28.26%
+iter 1940: loss 0.9707, time 13.20ms, mfu 28.27%
+iter 1950: loss 0.9152, time 13.59ms, mfu 28.20%
+iter 1960: loss 1.0081, time 12.10ms, mfu 28.48%
+iter 1970: loss 0.9430, time 18.65ms, mfu 27.64%
+iter 1980: loss 0.9660, time 12.09ms, mfu 27.97%
+iter 1990: loss 0.9125, time 22.18ms, mfu 26.86%
+step 2000: train loss 0.8765, val loss 0.8577
+saving checkpoint to out-as-it-was
+iter 2000: loss 0.9808, time 9484.96ms, mfu 24.18%

@@ -3,7 +3,7 @@
 This page is written by `python scripts/find_theorem.py index --write`. Do not edit it by
 hand. `python scripts/find_theorem.py index --check` fails when it is out of date.
 
-It lists 1429 theorems and 383 definitions of the Lean library.
+It lists 1479 theorems and 389 definitions of the Lean library.
 
 ## How to look something up
 
@@ -118,6 +118,8 @@ its doc comment says first, and the file (under `book/`).
 - `FeatureTable`: The data, as a table: `feature_values example feature` is the value ... `fundamentals-dropout-noise-and-other-regularisers/dropout-and-noise/Dropout.lean`
 - `FixedContext`: Contexts of exactly `context_length` tokens: one token for each of ... `connection-to-transformers/keeping-what-was-computed/LongContextState.lean`
 - `FLIP_LABEL_AT`: Change a labelling at the one input `input`. `fundamentals-the-perceptron-xor-and-no-free-lunch/the-perceptron/Perceptron.lean`
+- `FOLD`: The fold: the size of every coordinate. `connection-to-the-shape-of-a-network/a-network-with-a-slope-budget/SlopeBudget.lean`
+- `FOLD_BRANCH`: One branch of the model: a weight matrix and a bias, the fold, a ... `connection-to-the-shape-of-a-network/a-network-with-a-slope-budget/SlopeBudget.lean`
 - `GET_ANCHOR_SCORE`: A flat score for the anchor point `anchor`, read at the input `input`. `fundamentals-the-perceptron-xor-and-no-free-lunch/the-perceptron/Perceptron.lean`
 - `GET_AVERAGE`: The average of a random quantity. `fundamentals-dropout-noise-and-other-regularisers/dropout-and-noise/Dropout.lean`
 - `GET_AVERAGE_DISTANCE`: The nearest distance, averaged over the data and the random phase. `the-squiggly-line-theorem/the-sine/SquigglyLineTheorem.lean`
@@ -157,6 +159,7 @@ its doc comment says first, and the file (under `book/`).
 - `GET_GEOMETRIC_WAVE_SUM`: The Weierstrass-type sum of the first `wave_count` waves: the ... `connection-to-surfaces-and-waves/the-wave-series/FourierSeries.lean`
 - `GET_GRAPH`: The squiggly line: the graph of the model. `the-squiggly-line-theorem/two-distances/Defs.lean`
 - `GET_GRATING_STEP`: The step of the wave made by a plate whose axis turns half a turn ... `connection-to-exotic-hardware-light-and-rubber/polarizers/TravellingLight.lean`
+- `GET_GRID_POINT`: The grid point with the given index in every coordinate: the middle ... `connection-to-the-shape-of-a-network/scaling-laws/ScalingLaws.lean`
 - `GET_GROWTH`: How much steeper each wave is than the one before: the product of the ... `connection-to-surfaces-and-waves/the-wave-series/FourierSeries.lean`
 - `GET_HALF_WAVE`: Half a wave across or up of the main term, whichever is longer. `connection-to-egg-cartons/the-egg-carton/EggCartonTheorem.lean`
 - `GET_HARM`: The harm of a sample to the held-out points: the squared error on ... `connection-to-double-descent/double-descent/LabelNoiseScores.lean`
@@ -171,6 +174,7 @@ its doc comment says first, and the file (under `book/`).
 - `GET_LIGHT_IN_WINDOW`: The brightness on the screen, added up over one window. `connection-to-exotic-hardware-light-and-rubber/polarizers/TravellingLight.lean`
 - `GET_LINEAR_SCORE`: The score of a linear model with the given weights at the given input. `fundamentals-the-perceptron-xor-and-no-free-lunch/the-perceptron/NetworkSlope.lean`
 - `GET_LOG_LOSS`: The cross-entropy loss of one score `score` against a label `label` ... `fundamentals-the-perceptron-xor-and-no-free-lunch/perceptron/CrossEntropy.lean`
+- `GET_LOG_PROBABILITY`: The log-probability the softmax gives to a class. `connection-to-the-shape-of-a-network/a-network-with-a-slope-budget/SlopeBudget.lean`
 - `GET_LOSS_ABOVE_FLOOR`: The loss above the floor for one split of the budget. `fundamentals-batches-small-steps-and-budgets/batches-steps-and-budgets/ComputeBudget.lean`
 - `GET_MERGED_SCORE`: The score of the one token that stands for a group of tokens: the ... `connection-to-transformers/keeping-what-was-computed/LongContextState.lean`
 - `GET_MOVING_AVERAGE`: The moving average of the weights after `step_count` steps, started ... `connection-to-ensembles-and-diffusion/averaging/MovingAverage.lean`
@@ -359,6 +363,7 @@ its doc comment says first, and the file (under `book/`).
 - `RandomSignal`: A signal whose size depends on a random outcome. `fundamentals-signals-through-depth/signals-through-depth/Gain.lean`
 - `RandomVector`: A random vector: for each outcome, one number per coordinate. `connection-to-ensembles-and-diffusion/mixing/OnAverage.lean`
 - `READ_RETAINED_TENT_LOOPS`: The readout of a tent loop that keeps every loop's output: a weighted ... `connection-to-transformers/looped-transformers/LoopedNetworks.lean`
+- `READS_ONLY_A_WINDOW`: A layer whose output at a position depends only on the inputs within ... `connection-to-the-shape-of-a-network/real-architectures/RealArchitectures.lean`
 - `RealFunction`: A function from real numbers to real numbers. `reading-the-proofs/reading-a-proof/Style.lean`
 - `REMEMBERS_A_FRACTION`: The gap after `step_count` steps is at least `threshold` times the ... `connection-to-transformers/keeping-what-was-computed/LongContextState.lean`
 - `RENORMALIZE`: An amplifier that brings the light back to full strength. `fundamentals-signals-through-depth/signals-through-depth/SkipAndNorm.lean`
@@ -373,6 +378,7 @@ its doc comment says first, and the file (under `book/`).
 - `RUN_NARROW_CHAIN`: A network with one neuron per layer. `connection-to-the-wind-tunnel/folds/NarrowChain.lean`
 - `RUN_RESIDUAL_LAYERS`: A stack of residual layers: layer `layer_index` adds ... `fundamentals-skips-and-normalisation/skips-and-normalisation/Residual.lean`
 - `RUN_SCHEDULE`: What is left of the error in a direction of strength `strength` after ... `fundamentals-strong-directions-first/spectral-bias/Optimisers.lean`
+- `RUN_WINDOW_LAYERS`: A stack of layers on a signal, the first layer applied first. `connection-to-the-shape-of-a-network/real-architectures/RealArchitectures.lean`
 - `ScoreFunction`: A score for each point `(first, second)` of the plane. `fundamentals-the-perceptron-xor-and-no-free-lunch/the-perceptron/Perceptron.lean`
 - `SEPARATES_XOR`: A score splits XOR when it is negative at `(0, 0)` and `(1, 1)` and ... `fundamentals-the-perceptron-xor-and-no-free-lunch/the-perceptron/Perceptron.lean`
 - `SequenceLayer`: A layer of a model: it takes a sequence and gives a sequence. `connection-to-transformers/attending-to-less/LongContext.lean`
@@ -1309,6 +1315,45 @@ write the name.
 - `geometric_series_has_finite_slope`: The series has finite slope when `growth < 1`. (ch 52)
 - `geometric_series_pays_the_slope_tax`: The series pays the slope tax. (ch 52)
 
+### connection-to-the-shape-of-a-network/a-network-with-a-slope-budget
+
+#### [SlopeBudget.lean](../../book/connection-to-the-shape-of-a-network/a-network-with-a-slope-budget/SlopeBudget.lean): # A network with a slope budget: a model whose promises hold for every weight
+
+- `the_fold_is_no_steeper_than_one`: The fold is no steeper than one.
+- `a_fold_branch_with_unit_weights_has_the_slope_of_its_scale`: A branch has the slope of its scale.
+- `two_folds_make_a_gate`: Two folds make a gate.
+- `sorting_a_pair_keeps_its_length`: The gate is no steeper than a fold.
+- `the_nearest_point_of_a_convex_set_moves_no_more_than_the_point`: The nearest point of a convex set moves no more than the point does.
+- `a_nudge_within_the_certified_radius_does_not_change_the_winner`: A nudge within the certified radius does not change the winner.
+- `a_stack_with_a_slope_budget_keeps_its_answer_within_margin_over_slope`: The certificate of the model.
+- `a_stack_with_rounded_branches_stays_within_depth_times_the_rounding_error`: A stack with rounded branches.
+- `a_stack_with_a_slope_budget_and_rounded_branches_stays_within_depth_times_e_to_the_budget_times_the_rounding_error`: Rounding under a slope budget.
+- `the_input_of_a_residual_layer_is_found_by_repeated_subtraction`: The input of a residual layer is found by repeated subtraction.
+- `a_stack_of_linear_branches_sends_zero_to_zero`: A stack whose branches are linear sends zero to zero.
+- `the_gradient_through_a_stack_with_a_slope_budget_neither_explodes_nor_vanishes`: The gradient neither explodes nor vanishes.
+- `the_log_of_the_summed_exponentials_rises_by_at_most_the_nudge`: If no score rises by more than `nudge`, the logarithm of the summed exponentials rises by at most ...
+- `a_nudge_of_the_scores_moves_every_log_probability_by_at_most_twice_the_nudge`: A nudge of the scores moves every log-probability by at most twice the nudge.
+- `a_log_probability_moves_by_at_most_the_spread_of_the_nudges`: A log-probability moves by at most the spread of the nudges.
+- `changing_the_input_moves_every_log_probability_by_at_most_twice_slope_times_distance`: Changing the input moves every log-probability by at most twice the slope times the distance.
+- `a_sum_of_taps_is_no_steeper_than_the_sum_of_their_slopes`: A sum of taps is no steeper than the sum of their slopes.
+- `a_score_is_no_steeper_than_its_readout_row`: A score is no steeper than its readout row.
+- `a_weighted_average_of_bounded_values_moves_by_at_most_the_values_plus_the_weights`: A weighted average of bounded values.
+- `the_first_layers_of_a_stack_do_not_depend_on_the_later_ones`: The first layers of a stack do not depend on the later ones.
+- `fitting_two_examples_needs_a_slope_of_their_rise_over_their_distance`: Fitting two examples needs a slope of their rise over their distance.
+- `a_step_of_plain_gradient_descent_moves_a_scaled_branch_by_the_square_of_its_scale`: A step of plain gradient descent moves a scaled branch by the square of its scale.
+- `the_gradient_of_half_the_squared_error_of_a_scaled_branch`: The gradient used above is the derivative of half the squared error in the weight.
+- `the_first_adam_step_moves_a_scaled_branch_by_its_scale`: The first Adam step moves a scaled branch by its scale.
+
+#### [StagewiseTraining.lean](../../book/connection-to-the-shape-of-a-network/a-network-with-a-slope-budget/StagewiseTraining.lean): # Training without guesswork: one closed-form solve per block
+
+- `weights_that_solve_the_normal_equations_are_the_best_weights`: Weights that solve the normal equations are the best weights.
+- `what_ridge_regression_fits_lies_inside_the_residual`: What ridge regression fits lies inside the residual.
+- `a_stage_takes_shrinkage_times_two_minus_shrinkage_of_its_size_off_the_squared_error`: What a stage takes off the squared error.
+- `a_block_fitted_by_ridge_regression_never_raises_the_squared_error`: A block fitted by ridge regression never raises the squared error.
+- `a_matrix_divided_by_its_norm_when_above_one_does_not_stretch`: A matrix divided by its norm when above one does not stretch.
+- `the_shrinkage_of_a_capped_block_is_between_zero_and_its_scale`: The shrinkage of a capped block is between zero and its scale.
+- `a_stack_with_a_slope_budget_fits_two_examples_only_if_e_to_the_budget_covers_their_rise_over_their_distance`: The budget the data needs.
+
 ### connection-to-the-shape-of-a-network/capacity
 
 #### [StoringManyClasses.lean](../../book/connection-to-the-shape-of-a-network/capacity/StoringManyClasses.lean): Storing every labelling with more than two classes.
@@ -1435,6 +1480,35 @@ write the name.
 - `sum_of_bumps_far_from_every_centre_is_small`: Far from every centre, a sum of bumps is small.
 - `heights_are_bounded_when_the_bumps_barely_overlap`: Heights are bounded when the bumps barely overlap.
 - `two_close_points_with_opposite_labels_need_heights_of_label_over_one_minus_overlap`: Two close points with opposite labels.
+
+### connection-to-the-shape-of-a-network/real-architectures
+
+#### [RealArchitectures.lean](../../book/connection-to-the-shape-of-a-network/real-architectures/RealArchitectures.lean): # Real architectures: six questions, thirteen theorems
+
+- `a_residual_stack_with_a_slope_budget_is_no_steeper_than_e_to_the_budget`: A residual stack with a slope budget.
+- `kept_share_of_a_stack_with_a_slope_budget_is_at_least_one_minus_the_budget`: The kept share of a stack with a slope budget.
+- `a_residual_stack_with_a_slope_budget_keeps_one_minus_the_budget_of_every_distance`: A residual stack with a slope budget keeps its inputs apart.
+- `first_adam_step_has_the_size_of_the_learning_rate`: The first step of Adam has the size of the learning rate.
+- `low_rank_adapter_changes_the_weights_by_a_matrix_of_at_most_its_rank`: A low-rank adapter changes the weights by a matrix of at most its rank.
+- `a_change_of_higher_rank_is_out_of_reach_of_the_adapter`: A change of higher rank is out of reach.
+- `more_heads_at_one_width_give_score_tables_of_lower_rank`: More heads at one width give score tables of lower rank.
+- `a_head_of_size_one_ranks_the_tokens_in_one_order_or_its_reverse`: A head of size one ranks the tokens in one order or its reverse.
+- `a_stream_fed_by_bounded_branches_grows_at_most_linearly`: A stream fed by bounded branches grows at most linearly.
+- `equal_branches_add_up_to_the_count_times_one_branch`: Equal branches add up to the count times one branch.
+- `branches_at_right_angles_add_in_squares`: Branches at right angles add in squares.
+- `a_stack_of_window_layers_reads_a_window_of_depth_times_radius`: A stack of window layers reads a window of depth times radius.
+- `a_stack_of_window_layers_reads_a_window_of_the_sum_of_the_radii`: Layers of different radii: the window is the sum of the radii.
+
+### connection-to-the-shape-of-a-network/scaling-laws
+
+#### [ScalingLaws.lean](../../book/connection-to-the-shape-of-a-network/scaling-laws/ScalingLaws.lean): # Scaling laws: how the error must fall with the data
+
+- `error_on_a_new_input_is_at_most_the_two_slopes_times_the_distance_to_a_fitted_example`: A new input is no worse than its nearest fitted example allows.
+- `every_point_of_the_unit_interval_is_within_half_a_step_of_a_grid_point`: Every point of the unit interval is within half a step of a grid point.
+- `every_point_of_the_unit_cube_is_within_half_a_step_of_a_grid_point`: Every point of the unit cube is within half a step of a grid point, in every coordinate at once ...
+- `the_grid_has_grid_size_to_the_dimension_points`: The grid has `grid_size ^ dimension` points.
+- `a_model_that_fits_a_grid_is_within_the_two_slopes_over_twice_the_grid_size`: The scaling law for the data.
+- `halving_the_error_limit_needs_two_to_the_dimension_times_the_data`: Halving the error limit needs `2 ^ dimension` times the data.
 
 ### connection-to-the-shape-of-a-network/signed-distance
 

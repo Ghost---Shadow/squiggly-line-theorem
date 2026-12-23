@@ -1,5 +1,5 @@
 # page (from book/)	fingerprint when its rules were collected	why no rule comes from it (if none does)
-README.md	47335a641f11	the contents page of the book
+README.md	e0a3c7e7687f	the contents page of the book
 front-and-back-matter/preface/README.md	a6325fbc2c62	the preface: what the book is and how it was made
 front-and-back-matter/preliminaries/README.md	38e12410ca35	definitions and notation only; the rules that use them cite the chapters
 the-squiggly-line-theorem/the-sine/README.md	0a96eb389b1e	
@@ -101,6 +101,9 @@ connection-to-the-shape-of-a-network/code-length/README.md	0407b3c5f8ae
 connection-to-the-shape-of-a-network/the-landscape/README.md	c0946be2e40b	
 connection-to-the-shape-of-a-network/mode-connectivity/README.md	7bc82be447e4	
 connection-to-the-shape-of-a-network/neural-collapse/README.md	a0aa66ff684e	
+connection-to-the-shape-of-a-network/real-architectures/README.md	531b5f165538	
+connection-to-the-shape-of-a-network/a-network-with-a-slope-budget/README.md	0c791bc6cb51	
+connection-to-the-shape-of-a-network/scaling-laws/README.md	75b9cc0fed19	
 connection-to-the-shape-of-a-network/squiggles-per-parameter/README.md	fffef3fe31e8	
 connection-to-regularisation-losses-and-games/symmetry/README.md	88883fa6ba46	
 connection-to-regularisation-losses-and-games/flat-minima/README.md	2c525eca2533	

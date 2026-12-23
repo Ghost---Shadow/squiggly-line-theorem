@@ -1,0 +1,1443 @@
+{
+ "torch": "2.6.0+cu124",
+ "device": "cpu",
+ "C1": {
+  "held": true,
+  "cases": 72,
+  "largest_error_over_limit": 1.0,
+  "smallest_error_over_limit": 0.3333
+ },
+ "C1_control_breaks": {
+  "held": true,
+  "cases_broken": 70,
+  "cases": 72,
+  "broken_with_triangle_waves": 34
+ },
+ "C2": {
+  "held": true,
+  "exponents": {
+   "1": 1.0,
+   "2": 0.5,
+   "3": 0.3334,
+   "4": 0.25
+  }
+ },
+ "C3_cannot_fail": {
+  "held": true,
+  "farthest_distance_over_half_step": 1.0,
+  "counts_match": true
+ },
+ "C4": {
+  "held": true,
+  "largest_gap_in_steps": 0.3113
+ },
+ "C4_control_breaks": {
+  "held": true,
+  "extra_loss_of_equal_terms": {
+   "0.5/0.25": 0.05827,
+   "0.8/0.3": 0.1132,
+   "0.25/0.75": 0.1398
+  }
+ },
+ "H1": {
+  "held": false,
+  "seeds": 5,
+  "exponents": {
+   "1": 0.8985,
+   "2": 0.4601,
+   "3": 0.356,
+   "4": 0.2649
+  },
+  "bands": {
+   "1": [
+    0.75,
+    1.05
+   ],
+   "2": [
+    0.375,
+    0.525
+   ],
+   "3": [
+    0.25,
+    0.35
+   ],
+   "4": [
+    0.1875,
+    0.2625
+   ]
+  }
+ },
+ "H2": {
+  "held": true,
+  "exponents": {
+   "1": 2.077,
+   "2": 1.054,
+   "3": 0.7247
+  }
+ },
+ "H3": {
+  "held": true,
+  "dimension": 14.98,
+  "exponent_of_distance": 0.06677,
+  "mean_distance_at_1000": 5.608,
+  "mean_distance_at_60000": 4.26,
+  "pixels": 784
+ },
+ "H4": {
+  "held": true,
+  "seeds": 1,
+  "exponents": {
+   "nearest neighbour": 0.3347,
+   "ridge on 2000 random folds": 0.3151
+  },
+  "one_over_dimension_of_H3": 0.06677,
+  "one_over_pixels": 0.001276,
+  "closer_to_the_dimension_of_the_data": true,
+  "errors_at_500": {
+   "nearest neighbour": 0.1501,
+   "ridge on 2000 random folds": 0.1791
+  },
+  "errors_at_60000": {
+   "nearest neighbour": 0.0309,
+   "ridge on 2000 random folds": 0.0525
+  }
+ },
+ "H5": {
+  "held": true,
+  "seeds": 1,
+  "exponent": 0.3917,
+  "falls_every_doubling": true,
+  "errors": [
+   0.15,
+   0.1174,
+   0.0951,
+   0.0695,
+   0.0525,
+   0.0387
+  ]
+ },
+ "D1": {
+  "held": true,
+  "smallest_reach_over_limit": 1.0,
+  "largest_reach_over_limit": 1.0
+ },
+ "D1_control_breaks": {
+  "held": true,
+  "depths": 14
+ },
+ "D2": {
+  "held": true,
+  "within_limits": true,
+  "exponent_worst_target": 1.0,
+  "exponent_sine": 1.957,
+  "worst_error_over_limit": 0.25
+ },
+ "D2_control_breaks": {
+  "held": true,
+  "sizes": 14
+ },
+ "D3": {
+  "held": true,
+  "factors": {
+   "0.1": 0.75,
+   "0.6": -0.5,
+   "0.9": -1.25
+  },
+  "largest_relative_gap": {
+   "0.1": 7.325e-10,
+   "0.6": 3.725e-09
+  }
+ },
+ "D3_control_breaks": {
+  "held": true,
+  "growth": 652500.0
+ },
+ "D4": {
+  "held": true,
+  "blocks": 12,
+  "smallest_drop_over_limit": 1.0,
+  "largest_drop_over_limit": 1.001,
+  "squared_error_first_and_last": [
+   163.9,
+   3.827
+  ]
+ },
+ "D4_control_breaks": {
+  "held": true,
+  "blocks_that_rose": 12,
+  "blocks": 12
+ },
+ "section_5": {
+  "layers": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14
+  ],
+  "reaches": [
+   0.5,
+   0.25,
+   0.125,
+   0.0625,
+   0.03125,
+   0.015625,
+   0.0078125,
+   0.00390625,
+   0.001953125,
+   0.0009765625,
+   0.00048828125,
+   0.000244140625,
+   0.0001220703125,
+   6.103515625e-05
+  ],
+  "worst_ramp": [
+   0.5,
+   0.25,
+   0.16666666666666666,
+   0.125,
+   0.1,
+   0.08333333333333333,
+   0.07142857142857142,
+   0.0625,
+   0.05555555555555555,
+   0.05,
+   0.045454545454545456,
+   0.041666666666666664,
+   0.038461538461538464,
+   0.03571428571428571
+  ],
+  "sine_ramp": [
+   1.3197026631031537,
+   0.6527616262733204,
+   0.28195024143021175,
+   0.18054866036071837,
+   0.1221150273912146,
+   0.08485230135306032,
+   0.0629491054653718,
+   0.04843039422346407,
+   0.03833096620067644,
+   0.031065669079114788,
+   0.025710283761135266,
+   0.02155526032325128,
+   0.01835072658978898,
+   0.015891070871991375
+  ],
+  "descents": {
+   "0.1": [
+    0.8,
+    0.4500000000000001,
+    0.2531249999999999,
+    0.14238281249999996,
+    0.08009033203124999,
+    0.045050811767578136,
+    0.025341081619262684,
+    0.01425435841083525,
+    0.008018076606094826,
+    0.004510168090928357,
+    0.0025369695511471835,
+    0.001427045372520308,
+    0.0008027130220426559,
+    0.00045152607489898355,
+    0.0002539834171306765,
+    0.00014286567213600554,
+    8.036194057647883e-05,
+    4.520359157428322e-05,
+    2.542702026053778e-05,
+    1.4302698896545563e-05,
+    8.045268129308614e-06,
+    4.525463322718748e-06,
+    2.5455731190171527e-06,
+    1.431884879443679e-06,
+    8.054352446940083e-07,
+    4.530573251282366e-07,
+    2.5484474538983726e-07,
+    1.4335016929045707e-07,
+    8.063447021200432e-08,
+    4.535688946649685e-08,
+    2.551325034572116e-08
+   ],
+   "0.6": [
+    0.8,
+    0.19999999999999996,
+    0.04999999999999993,
+    0.012499999999999956,
+    0.003124999999999989,
+    0.0007812499999999833,
+    0.0001953124999999889,
+    4.882812499998335e-05,
+    1.2207031249988898e-05,
+    3.0517578124833467e-06,
+    7.629394531138978e-07,
+    1.9073486326459665e-07,
+    4.768371580921027e-08,
+    1.192092893842478e-08,
+    2.980232227667301e-09,
+    7.450580707946131e-10,
+    1.8626450382086546e-10,
+    4.656613983300417e-11,
+    1.1641521080463235e-11,
+    2.910366392328001e-12,
+    7.275846591880963e-13,
+    1.8188228700921627e-13,
+    4.546363285840016e-14,
+    1.1352030426792226e-14,
+    2.831068712794149e-15,
+    6.938893903907228e-16,
+    1.6653345369377348e-16,
+    2.7755575615628914e-17,
+    0.0,
+    0.0,
+    -2.7755575615628914e-17
+   ],
+   "0.9": [
+    0.8,
+    1.2500000000000002,
+    1.9531250000000002,
+    3.051757812499999,
+    4.768371582031249,
+    7.450580596923824,
+    11.641532182693473,
+    18.189894035458554,
+    28.42170943040398,
+    44.40892098500622,
+    69.38893903907224,
+    108.42021724855034,
+    169.40658945085988,
+    264.6977960169687,
+    413.59030627651333,
+    646.2348535570522,
+    1009.7419586828942,
+    1577.7218104420228,
+    2465.19032881566,
+    3851.8598887744683,
+    6018.53107621011,
+    9403.954806578296,
+    14693.679385278583,
+    22958.874039497787,
+    35873.24068671529,
+    56051.93857299263,
+    87581.15402030096,
+    136845.5531567202,
+    213821.17680737528,
+    334095.5887615239,
+    522024.357439881
+   ]
+  },
+  "block_errors": [
+   163.92219442779196,
+   51.530117159632276,
+   24.3997476645462,
+   15.979483968118538,
+   12.631815817570283,
+   8.92538292441511,
+   7.531801706196956,
+   5.925691714041466,
+   5.382497659891741,
+   5.180000694358565,
+   4.404123008099189,
+   4.096267015884296,
+   3.8266760621477043
+  ],
+  "block_limits": [
+   112.28987556352025,
+   27.129127205112862,
+   8.419472223430134,
+   3.3465207040993983,
+   3.7028696534638543,
+   1.3923767104206217,
+   1.604555699111217,
+   0.542799036563739,
+   0.20244785345789687,
+   0.7751121586972519,
+   0.3074935938175314,
+   0.26947793516680163
+  ],
+  "too_far": [
+   163.92219442779196,
+   350.56097851046195,
+   747.1959513891225,
+   1606.1787790708104,
+   3470.2281605739536,
+   7633.692927664282,
+   16843.70615671978,
+   37300.001240803285,
+   83283.50037441347,
+   185751.7475002938,
+   416133.62277070235,
+   933897.7375705793,
+   2099003.6682485286
+  ]
+ },
+ "minutes": 1.092,
+ "details": {
+  "C1_rows": [
+   {
+    "dimension": 1,
+    "grid_size": 4,
+    "target": "triangle waves",
+    "model": "nearest label",
+    "error": 0.375,
+    "limit": 0.375,
+    "share": 1.0,
+    "wrong_limit": 0.1875
+   },
+   {
+    "dimension": 1,
+    "grid_size": 4,
+    "target": "triangle waves",
+    "model": "lowest of slope",
+    "error": 1.125,
+    "limit": 1.125,
+    "share": 1.0,
+    "wrong_limit": 0.5625
+   },
+   {
+    "dimension": 1,
+    "grid_size": 4,
+    "target": "distance to the grid",
+    "model": "nearest label",
+    "error": 0.125,
+    "limit": 0.125,
+    "share": 1.0,
+    "wrong_limit": 0.0625
+   },
+   {
+    "dimension": 1,
+    "grid_size": 4,
+    "target": "distance to the grid",
+    "model": "lowest of slope",
+    "error": 0.375,
+    "limit": 0.375,
+    "share": 1.0,
+    "wrong_limit": 0.1875
+   },
+   {
+    "dimension": 1,
+    "grid_size": 8,
+    "target": "triangle waves",
+    "model": "nearest label",
+    "error": 0.1875,
+    "limit": 0.1875,
+    "share": 1.0,
+    "wrong_limit": 0.09375
+   },
+   {
+    "dimension": 1,
+    "grid_size": 8,
+    "target": "triangle waves",
+    "model": "lowest of slope",
+    "error": 0.5625,
+    "limit": 0.5625,
+    "share": 1.0,
+    "wrong_limit": 0.28125
+   },
+   {
+    "dimension": 1,
+    "grid_size": 8,
+    "target": "distance to the grid",
+    "model": "nearest label",
+    "error": 0.0625,
+    "limit": 0.0625,
+    "share": 1.0,
+    "wrong_limit": 0.03125
+   },
+   {
+    "dimension": 1,
+    "grid_size": 8,
+    "target": "distance to the grid",
+    "model": "lowest of slope",
+    "error": 0.1875,
+    "limit": 0.1875,
+    "share": 1.0,
+    "wrong_limit": 0.09375
+   },
+   {
+    "dimension": 1,
+    "grid_size": 16,
+    "target": "triangle waves",
+    "model": "nearest label",
+    "error": 0.09375,
+    "limit": 0.09375,
+    "share": 1.0,
+    "wrong_limit": 0.046875
+   },
+   {
+    "dimension": 1,
+    "grid_size": 16,
+    "target": "triangle waves",
+    "model": "lowest of slope",
+    "error": 0.28125,
+    "limit": 0.28125,
+    "share": 1.0,
+    "wrong_limit": 0.140625
+   },
+   {
+    "dimension": 1,
+    "grid_size": 16,
+    "target": "distance to the grid",
+    "model": "nearest label",
+    "error": 0.03125,
+    "limit": 0.03125,
+    "share": 1.0,
+    "wrong_limit": 0.015625
+   },
+   {
+    "dimension": 1,
+    "grid_size": 16,
+    "target": "distance to the grid",
+    "model": "lowest of slope",
+    "error": 0.09375,
+    "limit": 0.09375,
+    "share": 1.0,
+    "wrong_limit": 0.046875
+   },
+   {
+    "dimension": 1,
+    "grid_size": 32,
+    "target": "triangle waves",
+    "model": "nearest label",
+    "error": 0.046875,
+    "limit": 0.046875,
+    "share": 1.0,
+    "wrong_limit": 0.0234375
+   },
+   {
+    "dimension": 1,
+    "grid_size": 32,
+    "target": "triangle waves",
+    "model": "lowest of slope",
+    "error": 0.140625,
+    "limit": 0.140625,
+    "share": 1.0,
+    "wrong_limit": 0.0703125
+   },
+   {
+    "dimension": 1,
+    "grid_size": 32,
+    "target": "distance to the grid",
+    "model": "nearest label",
+    "error": 0.015625,
+    "limit": 0.015625,
+    "share": 1.0,
+    "wrong_limit": 0.0078125
+   },
+   {
+    "dimension": 1,
+    "grid_size": 32,
+    "target": "distance to the grid",
+    "model": "lowest of slope",
+    "error": 0.046875,
+    "limit": 0.046875,
+    "share": 1.0,
+    "wrong_limit": 0.0234375
+   },
+   {
+    "dimension": 1,
+    "grid_size": 64,
+    "target": "triangle waves",
+    "model": "nearest label",
+    "error": 0.0234375,
+    "limit": 0.0234375,
+    "share": 1.0,
+    "wrong_limit": 0.01171875
+   },
+   {
+    "dimension": 1,
+    "grid_size": 64,
+    "target": "triangle waves",
+    "model": "lowest of slope",
+    "error": 0.0703125,
+    "limit": 0.0703125,
+    "share": 1.0,
+    "wrong_limit": 0.03515625
+   },
+   {
+    "dimension": 1,
+    "grid_size": 64,
+    "target": "distance to the grid",
+    "model": "nearest label",
+    "error": 0.0078125,
+    "limit": 0.0078125,
+    "share": 1.0,
+    "wrong_limit": 0.00390625
+   },
+   {
+    "dimension": 1,
+    "grid_size": 64,
+    "target": "distance to the grid",
+    "model": "lowest of slope",
+    "error": 0.0234375,
+    "limit": 0.0234375,
+    "share": 1.0,
+    "wrong_limit": 0.01171875
+   },
+   {
+    "dimension": 2,
+    "grid_size": 4,
+    "target": "triangle waves",
+    "model": "nearest label",
+    "error": 0.375,
+    "limit": 0.375,
+    "share": 1.0,
+    "wrong_limit": 0.1875
+   },
+   {
+    "dimension": 2,
+    "grid_size": 4,
+    "target": "triangle waves",
+    "model": "lowest of slope",
+    "error": 1.125,
+    "limit": 1.125,
+    "share": 1.0,
+    "wrong_limit": 0.5625
+   },
+   {
+    "dimension": 2,
+    "grid_size": 4,
+    "target": "distance to the grid",
+    "model": "nearest label",
+    "error": 0.125,
+    "limit": 0.125,
+    "share": 1.0,
+    "wrong_limit": 0.0625
+   },
+   {
+    "dimension": 2,
+    "grid_size": 4,
+    "target": "distance to the grid",
+    "model": "lowest of slope",
+    "error": 0.375,
+    "limit": 0.375,
+    "share": 1.0,
+    "wrong_limit": 0.1875
+   },
+   {
+    "dimension": 2,
+    "grid_size": 8,
+    "target": "triangle waves",
+    "model": "nearest label",
+    "error": 0.1875,
+    "limit": 0.1875,
+    "share": 1.0,
+    "wrong_limit": 0.09375
+   },
+   {
+    "dimension": 2,
+    "grid_size": 8,
+    "target": "triangle waves",
+    "model": "lowest of slope",
+    "error": 0.5625,
+    "limit": 0.5625,
+    "share": 1.0,
+    "wrong_limit": 0.28125
+   },
+   {
+    "dimension": 2,
+    "grid_size": 8,
+    "target": "distance to the grid",
+    "model": "nearest label",
+    "error": 0.0625,
+    "limit": 0.0625,
+    "share": 1.0,
+    "wrong_limit": 0.03125
+   },
+   {
+    "dimension": 2,
+    "grid_size": 8,
+    "target": "distance to the grid",
+    "model": "lowest of slope",
+    "error": 0.1875,
+    "limit": 0.1875,
+    "share": 1.0,
+    "wrong_limit": 0.09375
+   },
+   {
+    "dimension": 2,
+    "grid_size": 16,
+    "target": "triangle waves",
+    "model": "nearest label",
+    "error": 0.09375,
+    "limit": 0.09375,
+    "share": 1.0,
+    "wrong_limit": 0.046875
+   },
+   {
+    "dimension": 2,
+    "grid_size": 16,
+    "target": "triangle waves",
+    "model": "lowest of slope",
+    "error": 0.28125,
+    "limit": 0.28125,
+    "share": 1.0,
+    "wrong_limit": 0.140625
+   },
+   {
+    "dimension": 2,
+    "grid_size": 16,
+    "target": "distance to the grid",
+    "model": "nearest label",
+    "error": 0.03125,
+    "limit": 0.03125,
+    "share": 1.0,
+    "wrong_limit": 0.015625
+   },
+   {
+    "dimension": 2,
+    "grid_size": 16,
+    "target": "distance to the grid",
+    "model": "lowest of slope",
+    "error": 0.09375,
+    "limit": 0.09375,
+    "share": 1.0,
+    "wrong_limit": 0.046875
+   },
+   {
+    "dimension": 2,
+    "grid_size": 32,
+    "target": "triangle waves",
+    "model": "nearest label",
+    "error": 0.046875,
+    "limit": 0.046875,
+    "share": 1.0,
+    "wrong_limit": 0.0234375
+   },
+   {
+    "dimension": 2,
+    "grid_size": 32,
+    "target": "triangle waves",
+    "model": "lowest of slope",
+    "error": 0.12146945663316844,
+    "limit": 0.140625,
+    "share": 0.8637828027247534,
+    "wrong_limit": 0.0703125
+   },
+   {
+    "dimension": 2,
+    "grid_size": 32,
+    "target": "distance to the grid",
+    "model": "nearest label",
+    "error": 0.015625,
+    "limit": 0.015625,
+    "share": 1.0,
+    "wrong_limit": 0.0078125
+   },
+   {
+    "dimension": 2,
+    "grid_size": 32,
+    "target": "distance to the grid",
+    "model": "lowest of slope",
+    "error": 0.046875,
+    "limit": 0.046875,
+    "share": 1.0,
+    "wrong_limit": 0.0234375
+   },
+   {
+    "dimension": 2,
+    "grid_size": 64,
+    "target": "triangle waves",
+    "model": "nearest label",
+    "error": 0.0234375,
+    "limit": 0.0234375,
+    "share": 1.0,
+    "wrong_limit": 0.01171875
+   },
+   {
+    "dimension": 2,
+    "grid_size": 64,
+    "target": "triangle waves",
+    "model": "lowest of slope",
+    "error": 0.05824944048131531,
+    "limit": 0.0703125,
+    "share": 0.8284364868453733,
+    "wrong_limit": 0.03515625
+   },
+   {
+    "dimension": 2,
+    "grid_size": 64,
+    "target": "distance to the grid",
+    "model": "nearest label",
+    "error": 0.0078125,
+    "limit": 0.0078125,
+    "share": 1.0,
+    "wrong_limit": 0.00390625
+   },
+   {
+    "dimension": 2,
+    "grid_size": 64,
+    "target": "distance to the grid",
+    "model": "lowest of slope",
+    "error": 0.0234375,
+    "limit": 0.0234375,
+    "share": 1.0,
+    "wrong_limit": 0.01171875
+   },
+   {
+    "dimension": 3,
+    "grid_size": 2,
+    "target": "triangle waves",
+    "model": "nearest label",
+    "error": 0.25,
+    "limit": 0.75,
+    "share": 0.3333333333333333,
+    "wrong_limit": 0.375
+   },
+   {
+    "dimension": 3,
+    "grid_size": 2,
+    "target": "triangle waves",
+    "model": "lowest of slope",
+    "error": 1.75,
+    "limit": 2.25,
+    "share": 0.7777777777777778,
+    "wrong_limit": 1.125
+   },
+   {
+    "dimension": 3,
+    "grid_size": 2,
+    "target": "distance to the grid",
+    "model": "nearest label",
+    "error": 0.25,
+    "limit": 0.25,
+    "share": 1.0,
+    "wrong_limit": 0.125
+   },
+   {
+    "dimension": 3,
+    "grid_size": 2,
+    "target": "distance to the grid",
+    "model": "lowest of slope",
+    "error": 0.75,
+    "limit": 0.75,
+    "share": 1.0,
+    "wrong_limit": 0.375
+   },
+   {
+    "dimension": 3,
+    "grid_size": 4,
+    "target": "triangle waves",
+    "model": "nearest label",
+    "error": 0.375,
+    "limit": 0.375,
+    "share": 1.0,
+    "wrong_limit": 0.1875
+   },
+   {
+    "dimension": 3,
+    "grid_size": 4,
+    "target": "triangle waves",
+    "model": "lowest of slope",
+    "error": 1.125,
+    "limit": 1.125,
+    "share": 1.0,
+    "wrong_limit": 0.5625
+   },
+   {
+    "dimension": 3,
+    "grid_size": 4,
+    "target": "distance to the grid",
+    "model": "nearest label",
+    "error": 0.125,
+    "limit": 0.125,
+    "share": 1.0,
+    "wrong_limit": 0.0625
+   },
+   {
+    "dimension": 3,
+    "grid_size": 4,
+    "target": "distance to the grid",
+    "model": "lowest of slope",
+    "error": 0.375,
+    "limit": 0.375,
+    "share": 1.0,
+    "wrong_limit": 0.1875
+   },
+   {
+    "dimension": 3,
+    "grid_size": 8,
+    "target": "triangle waves",
+    "model": "nearest label",
+    "error": 0.18750000000000003,
+    "limit": 0.1875,
+    "share": 1.0000000000000002,
+    "wrong_limit": 0.09375
+   },
+   {
+    "dimension": 3,
+    "grid_size": 8,
+    "target": "triangle waves",
+    "model": "lowest of slope",
+    "error": 0.48079947410586227,
+    "limit": 0.5625,
+    "share": 0.8547546206326441,
+    "wrong_limit": 0.28125
+   },
+   {
+    "dimension": 3,
+    "grid_size": 8,
+    "target": "distance to the grid",
+    "model": "nearest label",
+    "error": 0.0625,
+    "limit": 0.0625,
+    "share": 1.0,
+    "wrong_limit": 0.03125
+   },
+   {
+    "dimension": 3,
+    "grid_size": 8,
+    "target": "distance to the grid",
+    "model": "lowest of slope",
+    "error": 0.1875,
+    "limit": 0.1875,
+    "share": 1.0,
+    "wrong_limit": 0.09375
+   },
+   {
+    "dimension": 3,
+    "grid_size": 16,
+    "target": "triangle waves",
+    "model": "nearest label",
+    "error": 0.09375000000000003,
+    "limit": 0.09375,
+    "share": 1.0000000000000002,
+    "wrong_limit": 0.046875
+   },
+   {
+    "dimension": 3,
+    "grid_size": 16,
+    "target": "triangle waves",
+    "model": "lowest of slope",
+    "error": 0.24693721553222225,
+    "limit": 0.28125,
+    "share": 0.8779989885590125,
+    "wrong_limit": 0.140625
+   },
+   {
+    "dimension": 3,
+    "grid_size": 16,
+    "target": "distance to the grid",
+    "model": "nearest label",
+    "error": 0.03125,
+    "limit": 0.03125,
+    "share": 1.0,
+    "wrong_limit": 0.015625
+   },
+   {
+    "dimension": 3,
+    "grid_size": 16,
+    "target": "distance to the grid",
+    "model": "lowest of slope",
+    "error": 0.09375,
+    "limit": 0.09375,
+    "share": 1.0,
+    "wrong_limit": 0.046875
+   },
+   {
+    "dimension": 4,
+    "grid_size": 2,
+    "target": "triangle waves",
+    "model": "nearest label",
+    "error": 0.25,
+    "limit": 0.75,
+    "share": 0.3333333333333333,
+    "wrong_limit": 0.375
+   },
+   {
+    "dimension": 4,
+    "grid_size": 2,
+    "target": "triangle waves",
+    "model": "lowest of slope",
+    "error": 1.75,
+    "limit": 2.25,
+    "share": 0.7777777777777778,
+    "wrong_limit": 1.125
+   },
+   {
+    "dimension": 4,
+    "grid_size": 2,
+    "target": "distance to the grid",
+    "model": "nearest label",
+    "error": 0.25,
+    "limit": 0.25,
+    "share": 1.0,
+    "wrong_limit": 0.125
+   },
+   {
+    "dimension": 4,
+    "grid_size": 2,
+    "target": "distance to the grid",
+    "model": "lowest of slope",
+    "error": 0.75,
+    "limit": 0.75,
+    "share": 1.0,
+    "wrong_limit": 0.375
+   },
+   {
+    "dimension": 4,
+    "grid_size": 4,
+    "target": "triangle waves",
+    "model": "nearest label",
+    "error": 0.375,
+    "limit": 0.375,
+    "share": 1.0,
+    "wrong_limit": 0.1875
+   },
+   {
+    "dimension": 4,
+    "grid_size": 4,
+    "target": "triangle waves",
+    "model": "lowest of slope",
+    "error": 1.0,
+    "limit": 1.125,
+    "share": 0.8888888888888888,
+    "wrong_limit": 0.5625
+   },
+   {
+    "dimension": 4,
+    "grid_size": 4,
+    "target": "distance to the grid",
+    "model": "nearest label",
+    "error": 0.125,
+    "limit": 0.125,
+    "share": 1.0,
+    "wrong_limit": 0.0625
+   },
+   {
+    "dimension": 4,
+    "grid_size": 4,
+    "target": "distance to the grid",
+    "model": "lowest of slope",
+    "error": 0.375,
+    "limit": 0.375,
+    "share": 1.0,
+    "wrong_limit": 0.1875
+   },
+   {
+    "dimension": 4,
+    "grid_size": 8,
+    "target": "triangle waves",
+    "model": "nearest label",
+    "error": 0.1875,
+    "limit": 0.1875,
+    "share": 1.0,
+    "wrong_limit": 0.09375
+   },
+   {
+    "dimension": 4,
+    "grid_size": 8,
+    "target": "triangle waves",
+    "model": "lowest of slope",
+    "error": 0.46875,
+    "limit": 0.5625,
+    "share": 0.8333333333333334,
+    "wrong_limit": 0.28125
+   },
+   {
+    "dimension": 4,
+    "grid_size": 8,
+    "target": "distance to the grid",
+    "model": "nearest label",
+    "error": 0.0625,
+    "limit": 0.0625,
+    "share": 1.0,
+    "wrong_limit": 0.03125
+   },
+   {
+    "dimension": 4,
+    "grid_size": 8,
+    "target": "distance to the grid",
+    "model": "lowest of slope",
+    "error": 0.1875,
+    "limit": 0.1875,
+    "share": 1.0,
+    "wrong_limit": 0.09375
+   },
+   {
+    "dimension": 4,
+    "grid_size": 12,
+    "target": "triangle waves",
+    "model": "nearest label",
+    "error": 0.125,
+    "limit": 0.125,
+    "share": 1.0,
+    "wrong_limit": 0.0625
+   },
+   {
+    "dimension": 4,
+    "grid_size": 12,
+    "target": "triangle waves",
+    "model": "lowest of slope",
+    "error": 0.37499999999999994,
+    "limit": 0.375,
+    "share": 0.9999999999999999,
+    "wrong_limit": 0.1875
+   },
+   {
+    "dimension": 4,
+    "grid_size": 12,
+    "target": "distance to the grid",
+    "model": "nearest label",
+    "error": 0.041666666666666664,
+    "limit": 0.041666666666666664,
+    "share": 1.0,
+    "wrong_limit": 0.020833333333333332
+   },
+   {
+    "dimension": 4,
+    "grid_size": 12,
+    "target": "distance to the grid",
+    "model": "lowest of slope",
+    "error": 0.125,
+    "limit": 0.125,
+    "share": 1.0,
+    "wrong_limit": 0.0625
+   }
+  ],
+  "C2": {
+   "1": {
+    "counts": [
+     4,
+     8,
+     16,
+     32,
+     64
+    ],
+    "errors": [
+     0.3747621964255775,
+     0.18732538048866976,
+     0.09372759728089619,
+     0.04685354445949341,
+     0.023416044459493413
+    ],
+    "exponent": 1.000012855606918,
+    "limits": [
+     0.375,
+     0.1875,
+     0.09375,
+     0.046875,
+     0.0234375
+    ]
+   },
+   "2": {
+    "counts": [
+     16,
+     64,
+     256,
+     1024,
+     4096
+    ],
+    "errors": [
+     0.3749203094426856,
+     0.18742030944268562,
+     0.09372759728089619,
+     0.04686310270437799,
+     0.02342560270437799
+    ],
+    "exponent": 0.5000302364875577,
+    "limits": [
+     0.375,
+     0.1875,
+     0.09375,
+     0.046875,
+     0.0234375
+    ]
+   },
+   "3": {
+    "counts": [
+     8,
+     64,
+     512,
+     4096
+    ],
+    "errors": [
+     0.7499203094426856,
+     0.3749435855616382,
+     0.1874435855616382,
+     0.09372994769342613
+    ],
+    "exponent": 0.3333561007796589,
+    "limits": [
+     0.75,
+     0.375,
+     0.1875,
+     0.09375
+    ]
+   },
+   "4": {
+    "counts": [
+     16,
+     256,
+     4096,
+     20736
+    ],
+    "errors": [
+     0.7499369120366353,
+     0.37498961294590416,
+     0.18748961294590416,
+     0.12498961294590405
+    ],
+    "exponent": 0.250000353047774,
+    "limits": [
+     0.75,
+     0.375,
+     0.1875,
+     0.125
+    ]
+   }
+  },
+  "C4": [
+   {
+    "model_cost": 1.0,
+    "data_cost": 1.0,
+    "model_power": 0.5,
+    "data_power": 0.25,
+    "searched": 5.529381790614041,
+    "theorem": 5.529366426734685,
+    "equal_terms": 4.605170185988091,
+    "gap_in_steps": 0.22241493415609476,
+    "equal_terms_extra": 0.05826736796318688
+   },
+   {
+    "model_cost": 3.0,
+    "data_cost": 1.0,
+    "model_power": 0.5,
+    "data_power": 0.5,
+    "searched": 8.006364678551456,
+    "theorem": 8.006367567650246,
+    "equal_terms": 8.006367567650246,
+    "gap_in_steps": 0.041823988732324284,
+    "equal_terms_extra": -1.0433875985427221e-12
+   },
+   {
+    "model_cost": 1.0,
+    "data_cost": 5.0,
+    "model_power": 0.8,
+    "data_power": 0.3,
+    "searched": 3.196425600243404,
+    "theorem": 3.196404098151734,
+    "equal_terms": 2.3047411408683467,
+    "gap_in_steps": 0.3112746587197181,
+    "equal_terms_extra": 0.1131508104834722
+   },
+   {
+    "model_cost": 2.0,
+    "data_cost": 1.0,
+    "model_power": 0.25,
+    "data_power": 0.75,
+    "searched": 9.956147683596953,
+    "theorem": 9.956167810365042,
+    "equal_terms": 11.05478009903315,
+    "gap_in_steps": 0.29136481064754244,
+    "equal_terms_extra": 0.1397535284341047
+   }
+  ],
+  "H1": {
+   "1": {
+    "radii": [
+     0.02995638502306087,
+     0.011445852805956802,
+     0.003622131035096998,
+     0.0014390891722364629,
+     0.0005174157301076288,
+     0.00017017672320103206
+    ],
+    "exponent": 0.8985262108596942,
+    "per_seed": [
+     0.950070809911649,
+     0.8893920679494578,
+     0.8935700641233265,
+     0.8602075031924787,
+     0.887643100586422
+    ]
+   },
+   "2": {
+    "radii": [
+     0.170941412683183,
+     0.09783834732893508,
+     0.054047003231233036,
+     0.03231125178909751,
+     0.019754652186848666,
+     0.012309417960665892
+    ],
+    "exponent": 0.46011370731388673,
+    "per_seed": [
+     0.4879342998203882,
+     0.4457739348116045,
+     0.5014610219713641,
+     0.4352125859475993,
+     0.4314894302371146
+    ]
+   },
+   "3": {
+    "radii": [
+     0.34489295239163575,
+     0.20884847607662177,
+     0.1511331334141685,
+     0.09763180378873,
+     0.06444306855959374,
+     0.04369099840195963
+    ],
+    "exponent": 0.3559753244693186,
+    "per_seed": [
+     0.3637417594756384,
+     0.3665964154455884,
+     0.3288527304639514,
+     0.3638365792027926,
+     0.35155494967417517
+    ]
+   },
+   "4": {
+    "radii": [
+     0.4378273609097567,
+     0.30384011366180624,
+     0.2350073862321284,
+     0.18586942249860816,
+     0.12528715412744595,
+     0.09310682427897535
+    ],
+    "exponent": 0.26488025789215297,
+    "per_seed": [
+     0.25496036862383065,
+     0.2618733341992162,
+     0.2813195059217322,
+     0.2562629523473808,
+     0.2702653676870618
+    ]
+   }
+  },
+  "H2": {
+   "1": {
+    "counts": [
+     8,
+     16,
+     32,
+     64,
+     128,
+     256
+    ],
+    "errors": [
+     0.11208538229199197,
+     0.019214719540793346,
+     0.004815273271826848,
+     0.0012045437388513713,
+     0.0003011812478196374,
+     7.529810487916233e-05
+    ],
+    "exponent": 2.0766835485512734
+   },
+   "2": {
+    "counts": [
+     64,
+     256,
+     1024,
+     4096,
+     16384
+    ],
+    "errors": [
+     0.11208538229199191,
+     0.01921225969211493,
+     0.004812813423148432,
+     0.0012020838901729558,
+     0.00030018833041722814
+    ],
+    "exponent": 1.0543723394519176
+   },
+   "3": {
+    "counts": [
+     512,
+     4096,
+     32768,
+     262144
+    ],
+    "errors": [
+     0.1120853822919916,
+     0.019061361317466607,
+     0.00474538410201264,
+     0.0011729376330500418
+    ],
+    "exponent": 0.7247012819806652
+   }
+  },
+  "H3": {
+   "counts": [
+    1000,
+    2000,
+    4000,
+    8000,
+    16000,
+    32000,
+    60000
+   ],
+   "mean_nearest": [
+    5.607587814331055,
+    5.315158843994141,
+    5.058756351470947,
+    4.842041015625,
+    4.612977504730225,
+    4.427163600921631,
+    4.259753227233887
+   ]
+  },
+  "H4": {
+   "counts": [
+    500,
+    1000,
+    2000,
+    4000,
+    8000,
+    16000,
+    32000,
+    60000
+   ],
+   "errors": {
+    "nearest neighbour": [
+     0.1500999927520752,
+     0.11659999936819077,
+     0.08910000324249268,
+     0.06809999793767929,
+     0.05559999868273735,
+     0.04230000078678131,
+     0.036400001496076584,
+     0.030899999663233757
+    ],
+    "ridge on 2000 random folds": [
+     0.1791,
+     0.1981,
+     0.1565,
+     0.0952,
+     0.0682,
+     0.0597,
+     0.0555,
+     0.0525
+    ]
+   }
+  },
+  "H5": {
+   "widths": [
+    125,
+    250,
+    500,
+    1000,
+    2000,
+    4000
+   ],
+   "errors": [
+    0.15,
+    0.1174,
+    0.0951,
+    0.0695,
+    0.0525,
+    0.0387
+   ]
+  }
+ }
+}

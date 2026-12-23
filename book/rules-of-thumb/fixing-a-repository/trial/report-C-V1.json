@@ -1,0 +1,207 @@
+[
+  {
+    "hyperparameter": "learning_rate",
+    "old": 0.001,
+    "new": "not decided by the rules",
+    "rule": "O6",
+    "label": "proved for Adam with no memory",
+    "formula": "O1 and O2 are for gradient descent; an Adam step with no memory has the size of the learning rate whatever the sharpness",
+    "measured": [],
+    "read_from": "config/train_shakespeare_char.py:27"
+  },
+  {
+    "hyperparameter": "warmup_steps",
+    "old": 0,
+    "new": 200,
+    "rule": "O14",
+    "label": "proved: with no eps the first Adam step moves every weight by the learning rate, whatever its gradient; the length is recollected (Ma and Yarats 2021)",
+    "formula": "a linear warm-up over 2 / (1 - beta2) = 2 / (1 - 0.99) = 200 steps; with none, step one moves the weights by learning rate * sqrt(parameters) = 0.001 * sqrt(10807296) = 3.28745",
+    "measured": [],
+    "read_from": "config/train_shakespeare_char.py:33"
+  },
+  {
+    "hyperparameter": "steps",
+    "old": 2000,
+    "new": "left as it was",
+    "rule": "T3",
+    "label": "proved (the step chosen is within twice the estimate's error of the best)",
+    "formula": "the kept weights are chosen on held-out data",
+    "measured": [],
+    "read_from": "config/train_shakespeare_char.py:28 (max_iters; set to 2000 on the command line)"
+  },
+  {
+    "hyperparameter": "optimizer",
+    "old": "adamw",
+    "new": "left as it was",
+    "rule": "O5",
+    "label": "proved for Adam with no memory",
+    "formula": "the decay is already applied outside Adam's rescaling",
+    "measured": [],
+    "read_from": "model.py:284"
+  },
+  {
+    "hyperparameter": "weight_decay",
+    "old": 0.1,
+    "new": "not decided by the rules",
+    "rule": "R1",
+    "label": "",
+    "formula": "the floor of R1 is in the units of gradient descent",
+    "measured": [],
+    "read_from": "train.py:60"
+  },
+  {
+    "hyperparameter": "dropout",
+    "old": 0.2,
+    "new": "not decided by the rules",
+    "rule": "R3",
+    "label": "proved for squared error",
+    "formula": "weight decay added = 0.00249161 * 0.2 / (1 - 0.2) = 0.000622903, next to the weight decay 0.1",
+    "measured": [
+      "feature_size"
+    ],
+    "read_from": "config/train_shakespeare_char.py:25"
+  },
+  {
+    "hyperparameter": "label_smoothing",
+    "old": 0,
+    "new": "left as it was",
+    "rule": "R4",
+    "label": "proved; that the four do the same job is argued",
+    "formula": "the loss has a floor: steps = 2000, weight_decay = 0.1, dropout = 0.2",
+    "measured": [],
+    "read_from": "model.py:187"
+  },
+  {
+    "hyperparameter": "parameters",
+    "old": 10807296,
+    "new": "left as it was",
+    "rule": "S1",
+    "label": "proved for a model linear in its weights",
+    "formula": "numbers to fit = 4238530 * 227 = 962146310; parameters / numbers = 10807296 / 962146310 = 0.0112325: not between half and twice the threshold (S2; three parameters for each number is only a rule of thumb)",
+    "measured": [
+      "parameters"
+    ],
+    "read_from": "model.py:125 (probe.count_parameters)"
+  },
+  {
+    "hyperparameter": "initialisation",
+    "old": null,
+    "new": "left as it was",
+    "rule": "A1",
+    "label": "the gain product is proved; that He initialisation is that choice is recollected",
+    "formula": "with normalisation the layers are rescaled",
+    "measured": []
+  },
+  {
+    "hyperparameter": "activation",
+    "old": "gelu",
+    "new": "not decided by the rules",
+    "rule": "A5",
+    "label": "proved (a leaky ReLU merges no two inputs)",
+    "formula": "A5 speaks only of relu",
+    "measured": [],
+    "read_from": "model.py:83"
+  },
+  {
+    "hyperparameter": "clip_norm",
+    "old": 1.0,
+    "new": "left as it was",
+    "rule": "O7",
+    "label": "proved",
+    "formula": "the travel bound is for gradient descent; no number for optimiser 'adamw'",
+    "measured": [],
+    "read_from": "train.py:63"
+  },
+  {
+    "hyperparameter": "batch_size",
+    "old": 64,
+    "new": "not decided by the rules",
+    "rule": "O4",
+    "label": "proved for a model linear in its weights",
+    "formula": "if you change it, change the learning rate by the same factor, up to the ceiling of O1",
+    "measured": [],
+    "read_from": "config/train_shakespeare_char.py:18"
+  },
+  {
+    "hyperparameter": "residual_branch_scale",
+    "old": 0.288675,
+    "new": "left as it was",
+    "rule": "A16",
+    "label": "proved: branches of slope budget / blocks keep the stack within e ^ budget of its input's slope; the budget of 1 is a margin and the branch slope a measured lower estimate",
+    "formula": "(1 + branch slope) ^ blocks = (1 + 6.9333) ^ 12 = 6.21508e+10; blocks * branch slope = 83.1996; a normalisation sets the size again at every block, so this bound is not what holds the stack",
+    "measured": [
+      "residual_branch_slope"
+    ],
+    "read_from": "model.py:145 (c_proj std over the std of the other weights)"
+  },
+  {
+    "hyperparameter": "final_norm",
+    "old": true,
+    "new": "left as it was",
+    "rule": "X13",
+    "label": "proved: a stream fed by bounded branches grows by at most one branch size per block; that the last layer then needs a normalisation is argued, and GPT-2 has one (recollected)",
+    "formula": "a normalisation follows the last block",
+    "measured": [],
+    "read_from": "model.py:131"
+  },
+  {
+    "hyperparameter": "heads",
+    "old": 6,
+    "new": "left as it was",
+    "rule": "X12",
+    "label": "proved: the table of scores of a head has rank at most embedding_size / heads, and with a head size of one all queries of one sign rank the tokens in the same order",
+    "formula": "head size = 384 / 6 = 64: the table of scores of a head has rank at most 64, for 256 tokens; above a head size of one no rule gives the best number",
+    "measured": [],
+    "read_from": "config/train_shakespeare_char.py:23"
+  },
+  {
+    "hyperparameter": "schedule",
+    "old": "cosine",
+    "new": "not decided by the rules",
+    "rule": "O3",
+    "label": "",
+    "formula": "no rule of the checklist gives a value",
+    "measured": [],
+    "read_from": "train.py:239-242"
+  },
+  {
+    "hyperparameter": "augmentation",
+    "old": false,
+    "new": "not decided by the rules",
+    "rule": "R5, R6",
+    "label": "",
+    "formula": "no rule of the checklist gives a value",
+    "measured": [],
+    "read_from": "train.py:116"
+  },
+  {
+    "hyperparameter": "depth",
+    "old": 26,
+    "new": "not decided by the rules",
+    "rule": "S9",
+    "label": "",
+    "formula": "no rule of the checklist gives a value",
+    "measured": [],
+    "read_from": "model.py:126 (embedding, 4 layers in each of 6 blocks, last layer)"
+  },
+  {
+    "hyperparameter": "skips",
+    "old": true,
+    "new": "not decided by the rules",
+    "rule": "A3",
+    "label": "",
+    "formula": "no rule of the checklist gives a value",
+    "measured": [],
+    "read_from": "model.py:104"
+  },
+  {
+    "hyperparameter": "normalisation",
+    "old": "layer",
+    "new": "not decided by the rules",
+    "rule": "A3, A4",
+    "label": "",
+    "formula": "no rule of the checklist gives a value",
+    "measured": [],
+    "read_from": "model.py:98"
+  }
+]

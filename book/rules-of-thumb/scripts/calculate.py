@@ -129,8 +129,11 @@ WORDS = {
     "loss": ("cross_entropy", "squared_error", "other"),
     "activation": ("relu", "leaky_relu", "gelu", "tanh", "other"),
     "normalisation": ("none", "batch", "layer", "other"),
+    "norm_placement": ("pre", "post", "none"),
 }
-FLAGS = ("stops_on_held_out_data", "skips", "augmentation", "recurrent")
+FLAGS = ("stops_on_held_out_data", "skips", "augmentation", "recurrent", "final_norm")
+# one whole number of at least one for every convolution layer
+LISTS = ("conv_kernel_sizes", "conv_dilations", "conv_strides")
 # key -> (smallest, largest) allowed
 NUMBERS = {
     "steps": (1, None), "warmup_steps": (0, None), "schedule_factor": (0, None), "schedule_every": (1, None),
@@ -140,13 +143,22 @@ NUMBERS = {
     "sharpness_at_start": (None, None), "sharpness_after_start": (None, None),
     "dead_unit_share": (0, 1), "feature_size": (0, None), "noise_variance": (0, None),
     "clipped_share": (0, 1),
+    "adam_beta2": (0, 1), "residual_blocks": (1, None), "residual_branch_scale": (0, None),
+    "residual_branch_slope": (0, None), "embedding_size": (1, None), "heads": (1, None),
+    "context_length": (1, None), "lora_rank": (1, None), "lora_needed_rank": (0, None),
+    "lora_used_rank": (0, None),
+    "object_size": (1, None),
 }
-COUNTS = ("steps", "warmup_steps", "schedule_every")
+COUNTS = ("steps", "warmup_steps", "schedule_every", "residual_blocks", "embedding_size", "heads",
+          "context_length", "lora_rank", "lora_needed_rank", "lora_used_rank")
 PROBES = {
     "sharpness_at_start": "probe.get_sharpness", "sharpness_after_start": "probe.get_sharpness",
     "layer_gains": "probe.get_layer_gains", "dead_unit_share": "probe.get_dead_unit_share",
     "feature_size": "probe.get_feature_size", "parameters": "probe.count_parameters",
     "clipped_share": "probe.get_clipped_share",
+    "residual_branch_slope": "probe.get_residual_branch_slopes",
+    "lora_needed_rank": "probe.get_rank_of_change",
+    "lora_used_rank": "probe.get_rank_of_change",
 }
 
 
@@ -166,6 +178,10 @@ def get_checked_settings(settings):
             if not (isinstance(value, list) and value and all(
                     is_number(item[-1] if isinstance(item, list) and item else item) for item in value)):
                 sys.exit("layer_gains must be a list of numbers or of [name, gain] pairs")
+        elif key in LISTS:
+            if not (isinstance(value, list) and value and all(
+                    is_number(item) and item >= 1 and item == int(item) for item in value)):
+                sys.exit(f"{key} must be a list of whole numbers of at least one, one per layer")
         elif key in WORDS:
             if value not in WORDS[key]:
                 sys.exit(f"{key} must be one of {', '.join(WORDS[key])}; got {value!r}")
@@ -562,6 +578,188 @@ def get_batch_entry(settings):
                      "if you change it, change the learning rate by the same factor, up to the ceiling of O1")
 
 
+# Architecture: the theorems of the page "Real architectures" (RealArchitectures.lean).
+
+BUDGET = 1.0        # margin: the slope budget of a residual stack that has no normalisation (A16)
+CHANGE_SHARE = 0.9  # margin: the share of the squared change that the needed rank of F11 must hold
+
+
+def get_window(kernel_sizes, dilations=None, strides=None):
+    """Input positions that can change one output of a convolution stack: 1 + sum of (k - 1) * d * jump,
+    where the jump of a layer is the product of the strides before it."""
+    dilations = dilations or [1] * len(kernel_sizes)
+    strides = strides or [1] * len(kernel_sizes)
+    window, jump = 1, 1
+    for kernel, dilation, stride in zip(kernel_sizes, dilations, strides):
+        window += (kernel - 1) * dilation * jump
+        jump *= stride
+    return window, jump
+
+
+def get_adam_warmup_entry(settings):
+    old = settings.get("warmup_steps")
+    label = ("proved: with no eps the first Adam step moves every weight by the learning rate, whatever its"
+             " gradient; the length is recollected (Ma and Yarats 2021)")
+
+    def get_warmup(new, formula, missing=()):
+        return get_entry("warmup_steps", old, new, "O14", label, formula, missing=missing)
+
+    if old is None:
+        return get_warmup(NOT_DECIDED, "needs the warm-up of the run, 0 for none", ["warmup_steps"])
+    beta2 = settings.get("adam_beta2", 0.999)
+    if beta2 >= 1:
+        return get_warmup(NOT_DECIDED, "adam_beta2 must be below 1")
+    length = math.ceil(2 / (1 - beta2) - 1e-9)
+    text = f"2 / (1 - beta2) = 2 / (1 - {get_text_of(beta2)}) = {length} steps"
+    if "learning_rate" in settings and "parameters" in settings:
+        rate, count = settings["learning_rate"], settings["parameters"]
+        text += ("; with none, step one moves the weights by learning rate * sqrt(parameters) = "
+                 f"{get_text_of(rate)} * sqrt({count}) = {get_text_of(float(rate * math.sqrt(count)))}")
+    if old > 0:
+        return get_warmup(LEFT, f"there is a warm-up of {old} steps; the recollected length is {text}")
+    return get_warmup(length, "a linear warm-up over " + text)
+
+
+def get_residual_entry(settings):
+    old = settings.get("residual_branch_scale", 1)
+    label = ("proved: branches of slope budget / blocks keep the stack within e ^ budget of its input's slope;"
+             f" the budget of {get_text_of(BUDGET)} is a margin and the branch slope a measured lower estimate")
+
+    def get_residual(new, formula, measured=(), missing=()):
+        return get_entry("residual_branch_scale", old, new, "A16", label, formula, measured, missing)
+
+    missing = [key for key in ("residual_blocks", "residual_branch_slope", "normalisation") if key not in settings]
+    if missing:
+        return get_residual(NOT_DECIDED, "needs the number of residual blocks, the slope of a branch and the"
+                            " normalisation", missing=missing)
+    blocks, slope = settings["residual_blocks"], settings["residual_branch_slope"]
+    total = blocks * slope
+    log_of_bound = blocks * math.log1p(slope)
+    bound = get_text_of(math.exp(log_of_bound)) if log_of_bound < 700 else f"e ^ {get_text_of(log_of_bound)}"
+    formula = (f"(1 + branch slope) ^ blocks = (1 + {get_text_of(slope)}) ^ {blocks} = {bound};"
+               f" blocks * branch slope = {get_text_of(float(total))}")
+    measured = ["residual_branch_slope"]
+    if settings["normalisation"] != "none":
+        return get_residual(LEFT, formula + "; a normalisation sets the size again at every block, so this"
+                            " bound is not what holds the stack", measured)
+    if total > BUDGET * (1 + 1e-9):
+        factor = BUDGET / total
+        return get_residual(float(old * factor), formula + f" is above the budget of {get_text_of(BUDGET)}, and"
+                            f" there is no normalisation: multiply every branch by {get_text_of(factor)}; the"
+                            f" stack is then at most e ^ {get_text_of(BUDGET)} = {get_text_of(math.exp(BUDGET))}"
+                            " times as steep as its input, at any depth. The budget holds the slope only:"
+                            " under plain SGD a depth-64 stack scaled this way learned no more than a linear"
+                            " model, a trained scale did not repair it, and Adam did (measured, one seed, one"
+                            " task)", measured)
+    return get_residual(LEFT, formula + f" is within the budget of {get_text_of(BUDGET)}", measured)
+
+
+def get_lora_entry(settings):
+    old = settings["lora_rank"]
+    label = ("proved: an adapter of rank r changes the weights by a matrix of rank at most r, so a change of"
+             " higher rank is out of reach; the rank the task needs is measured (margin: the directions that"
+             f" hold {get_text_of(CHANGE_SHARE)} of the squared change of a short full fine-tune)")
+
+    def get_lora(new, formula, measured=(), missing=()):
+        return get_entry("lora_rank", old, new, "F11", label, formula, measured, missing)
+
+    if "lora_needed_rank" not in settings and "lora_used_rank" in settings:
+        # after training: does the adapter use the rank it has?
+        used = settings["lora_used_rank"]
+        if used < old:
+            return get_lora(LEFT, f"the trained adapter uses rank {used} of {old}: its rank is not what limits it",
+                            ["lora_used_rank"])
+        return get_lora(2 * int(old), f"the trained adapter uses all of its rank {old}: try twice the rank, and"
+                        " measure again (argued from one experiment)", ["lora_used_rank"])
+    if "lora_needed_rank" not in settings:
+        return get_lora(NOT_DECIDED, "needs the rank of the change of the weights under a short full fine-tune,"
+                        " or the rank that the trained adapter uses", missing=["lora_needed_rank"])
+    needed = settings["lora_needed_rank"]
+    if old < needed:
+        return get_lora(needed, f"rank {old} < {needed}, the rank of the measured change: no setting of the"
+                        " adapter makes that change", ["lora_needed_rank"])
+    return get_lora(LEFT, f"rank {old} >= {needed}, the rank of the measured change", ["lora_needed_rank"])
+
+
+def get_heads_entry(settings):
+    old = settings["heads"]
+    label = ("proved: the table of scores of a head has rank at most embedding_size / heads, and with a head"
+             " size of one all queries of one sign rank the tokens in the same order")
+
+    def get_heads(new, formula, missing=()):
+        return get_entry("heads", old, new, "X12", label, formula, missing=missing)
+
+    if "embedding_size" not in settings:
+        return get_heads(NOT_DECIDED, "needs the embedding size", ["embedding_size"])
+    embedding = settings["embedding_size"]
+    size, rest = divmod(int(embedding), int(old))
+    if rest:
+        return get_heads(NOT_DECIDED, f"{embedding} is not a multiple of {old}: a head needs a whole number of"
+                         " numbers")
+    formula = f"head size = {embedding} / {old} = {size}: the table of scores of a head has rank at most {size}"
+    if "context_length" in settings:
+        formula += f", for {settings['context_length']} tokens"
+    if size == 1 and old > 1:
+        return get_heads(LEFT, formula + "; with rank one a head can only rank the tokens in one order or its"
+                         " reverse (proved). Whether that costs accuracy is not decided: on a toy sorting task"
+                         " it cost 0.3 points, and the predicted loss of 5 points failed (measured, one seed)")
+    return get_heads(LEFT, formula + "; no rule gives the best number")
+
+
+def get_final_norm_entry(settings):
+    old = settings.get("final_norm")
+    label = ("proved: a stream fed by bounded branches grows by at most one branch size per block; that the"
+             " last layer then needs a normalisation is argued, and GPT-2 has one (recollected)")
+
+    def get_final_norm(new, formula, missing=()):
+        return get_entry("final_norm", old, new, "X13", label, formula, missing=missing)
+
+    placement = settings.get("norm_placement")
+    if placement is None:
+        return get_final_norm(NOT_DECIDED, "needs where the normalisation sits", ["norm_placement"])
+    if placement != "pre":
+        return get_final_norm(LEFT, "X13 is about a pre-norm stack, where nothing normalises the stream itself")
+    if old is None:
+        return get_final_norm(NOT_DECIDED, "needs whether a normalisation follows the last block", ["final_norm"])
+    if old:
+        return get_final_norm(LEFT, "a normalisation follows the last block")
+    blocks = settings.get("residual_blocks")
+    growth = f"after {blocks} blocks, up to {blocks} branch sizes" if blocks else "one branch size per block"
+    return get_final_norm(True, "the stream of a pre-norm stack is never normalised and can grow, " + growth
+                          + ": put a normalisation after the last block")
+
+
+def get_window_entry(settings):
+    kernels = settings["conv_kernel_sizes"]
+    dilations = settings.get("conv_dilations") or [1] * len(kernels)
+    strides = settings.get("conv_strides") or [1] * len(kernels)
+    label = ("proved for stride one and odd kernels: nothing outside the sum of the radii can change an"
+             " output; with strides the arithmetic is recollected")
+
+    def get_conv(new, formula, missing=()):
+        return get_entry("conv_kernel_sizes", kernels, new, "A17", label, formula, missing=missing)
+
+    if not (len(dilations) == len(strides) == len(kernels)):
+        return get_conv(NOT_DECIDED, "conv_kernel_sizes, conv_dilations and conv_strides must have one number"
+                        " per layer")
+    window, jump = get_window(kernels, dilations, strides)
+    formula = f"window = 1 + sum of (kernel - 1) * dilation * jump = {window} input positions"
+    if "object_size" not in settings:
+        return get_conv(NOT_DECIDED, formula + "; needs the size, in input positions, of what one output must"
+                        " see", ["object_size"])
+    needed = settings["object_size"]
+    if window >= needed:
+        return get_conv(LEFT, formula + f" >= {get_text_of(needed)}, the size of what one output must see")
+    per_layer = (kernels[-1] - 1) * dilations[-1] * jump
+    if per_layer <= 0:
+        return get_conv("a larger kernel or a dilation", formula + f" < {get_text_of(needed)}, and a layer like"
+                        " the last one (kernel 1) adds nothing")
+    more = math.ceil((needed - window) / per_layer)
+    return get_conv(f"{more} more layer(s) like the last one, or a dilation", formula
+                    + f" < {get_text_of(needed)}, the size of what one output must see: an output cannot"
+                    f" depend on what is outside its window; a layer like the last one adds {per_layer}")
+
+
 def get_repository_report(settings, formulas):
     """One entry per hyperparameter: O1 and O3 first, then T3 and T2, then the rest in the page's order."""
     entries = []
@@ -584,6 +782,8 @@ def get_repository_report(settings, formulas):
         pass
     elif optimizer == "sgd" and ("learning_rate" in settings or "warmup_steps" in settings):
         entries.append(get_warmup_entry(settings, formulas, new_rate))
+    elif optimizer in ("adam", "adamw"):
+        entries.append(get_adam_warmup_entry(settings))
     elif "warmup_steps" in settings:
         entries.append(get_entry("warmup_steps", settings["warmup_steps"], NOT_DECIDED, "O3", "argued",
                                  "O3 is applied only to sgd"))
@@ -609,6 +809,16 @@ def get_repository_report(settings, formulas):
         entries.append(get_clip_entry(settings))
     if "batch_size" in settings:
         entries.append(get_batch_entry(settings))
+    if "residual_blocks" in settings or "residual_branch_slope" in settings:
+        entries.append(get_residual_entry(settings))
+    if "norm_placement" in settings or "final_norm" in settings:
+        entries.append(get_final_norm_entry(settings))
+    if "heads" in settings:
+        entries.append(get_heads_entry(settings))
+    if "lora_rank" in settings:
+        entries.append(get_lora_entry(settings))
+    if "conv_kernel_sizes" in settings:
+        entries.append(get_window_entry(settings))
     for key, rule in (("momentum", "none"), ("schedule", "O3"), ("augmentation", "R5, R6"), ("depth", "S9"),
                       ("skips", "A3"), ("normalisation", "A3, A4")):
         if key in settings:
