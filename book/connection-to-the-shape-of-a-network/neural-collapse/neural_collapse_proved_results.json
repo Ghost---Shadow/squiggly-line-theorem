@@ -1,0 +1,20 @@
+{
+ "P1 nearer is larger overlap, equal lengths": {
+  "passed": true,
+  "draws": 100000,
+  "disagreements": 0
+ },
+ "P1 control: unequal lengths": {
+  "passed": true,
+  "share_disagreeing": 0.09297
+ },
+ "P2 centred class means add to zero": {
+  "passed": true,
+  "largest_length": 8.766e-15
+ },
+ "P2 control: centre over unbalanced samples": {
+  "passed": true,
+  "share_above_0_01": 0.999,
+  "median_length": 7.837
+ }
+}

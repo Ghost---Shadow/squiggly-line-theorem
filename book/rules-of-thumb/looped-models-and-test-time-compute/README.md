@@ -16,6 +16,10 @@
     and the slope with each pass. A loop that shrinks takes a fixed factor off the distance
     to its answer with each pass. A loop of attention alone merges the tokens, and mixing the
     input back in keeps them apart. **Proved**, with numbers **measured**.
+    Feed the input back in at every loop, and stop on the size of the last step, which bounds
+    the distance still to go (**proved**). Measure the slope of one pass before adding loops:
+    below 1 more loops are safe, above 1 each can double the effect of an input error
+    (**proved**; that one measured pass tells which you have is **argued**).
   - **Verdict:** sharpens.
   - **Read:** [looped transformers](../../connection-to-transformers/looped-transformers/README.md)
 
@@ -24,13 +28,15 @@
 - [ ] **Q1. Vote only when one sample is right more than half the time.**
   - **Practice:** self-consistency; majority vote over samples.
   - **Model:** voting helps exactly when one sample beats a coin. Below that it makes the
-    answer worse. **Proved.**
+    answer worse. **Proved** for three samples, **recollected** for more.
   - **Verdict:** limits.
   - **Read:** [test-time compute](../../connection-to-transformers/test-time-compute/README.md)
 - [ ] **Q2. With an exact checker, retry.**
   - **Practice:** generate and verify.
   - **Model:** the chance that all `k` tries fail is `(1 − p)^k`. Questions of mixed
     difficulty fall more slowly than the average chance says. **Proved.**
+    At 16 tries the failures were 1.35 times the pooled formula, and a noisy checker kept
+    70% of the gain (**measured**, one seed).
   - **Verdict:** sharpens.
   - **Read:** [test-time compute](../../connection-to-transformers/test-time-compute/README.md)
 - [ ] **Q3. For a harder question, add loops or steps, not samples.**
@@ -39,6 +45,8 @@
   - **Model:** samples that are averaged lose noise and keep bias. Loops and steps are the
     only forms that can add squiggles, and a folding loop pays for them in slope, so input
     errors double too. **Proved**; the comparison is **argued**.
+    An average is no steeper than its steepest member (**proved**), so samples cannot
+    supply a squiggle that one pass lacks.
   - **Verdict:** sharpens.
   - **Read:** [test-time compute](../../connection-to-transformers/test-time-compute/README.md), [looped transformers](../../connection-to-transformers/looped-transformers/README.md)
 

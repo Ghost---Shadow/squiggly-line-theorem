@@ -415,6 +415,43 @@ derivation held within 0.3% in nine settings.
 A second read with other random draws gave the same numbers (0.229 for the average of 16,
 1.34 for P4a, 0.900 for the vote, 0.70 for P4b).
 
+## 8. What to do with it
+
+For someone who has a trained model and a budget of computation for each question.
+
+- **Find out which kind of error the model makes before spending anything.** Draw a handful
+  of samples for questions with known answers. If the samples scatter around the right
+  answer, the error is noise. If they agree with each other and are wrong, the error is
+  bias, and no number of samples removes it (**proved**:
+  `averaging_samples_never_gets_below_the_bias`).
+- **Noise: average, and stop early.** Doubling the samples halves the noise part
+  (**proved**: `doubling_the_samples_halves_the_noise_part`), so the first few samples buy
+  most of what there is to buy. `sample_count_for_a_target_noise_part` gives the count for
+  a target (**proved**).
+- **Make the samples differ.** Noise that the samples share is not divided by anything
+  (**proved**: `averaging_correlated_samples_stalls_at_the_shared_part`). Samples from one
+  model with one prompt share more than samples from several prompts or several models
+  (**argued**; not measured here).
+- **Vote only when one sample beats a coin.** Below one half the vote is worse than one
+  sample (**proved** for three:
+  `majority_of_three_beats_one_sample_exactly_when_one_sample_beats_a_coin`; **recollected**
+  for more). Measure the accuracy of one sample first.
+- **If a checker exists, use tries, not a vote.** The chance that every try fails falls
+  geometrically (**proved**: `chance_that_every_try_fails_falls_geometrically`), and
+  `enough_tries_make_failure_as_rare_as_wanted` gives the count (**proved**). Expect less
+  than the average success chance promises when the questions differ in difficulty
+  (**proved**: `questions_of_mixed_difficulty_fail_more_often_than_the_average_chance_says`;
+  **measured**: 1.35 times the pooled formula at 16 tries, one seed, and the prediction of
+  3 times failed).
+- **A noisy checker still pays.** In the run it kept 70% of the gain (**measured**, one
+  seed, bell-curve numbers; **argued**, not in Lean).
+- **If the question needs more squiggles than one pass has, samples will not help.** An
+  average is no steeper than its steepest member (**measured**: 200 of 200). Spend the
+  budget on loops or steps: the page [Looped transformers](../looped-transformers/README.md)
+  says which loops pay.
+- **How to split a budget between samples, tries and loops is open.** Nothing here answers
+  it.
+
 ## Key takeaways
 
 - **Averaging** divides the noise by the number of samples and leaves the bias. Shared

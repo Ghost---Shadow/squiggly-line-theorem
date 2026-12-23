@@ -27,11 +27,11 @@ This page holds no rules. It says how to read one, and sends you to the page of 
 
 | Kind of model | Page | Rules |
 |---|---|---|
-| **Any network** | [Rules of thumb for any network](../general-rules/README.md) | D, S, O, R, T, N, E, F, H, and A1 to A5, A11, A14 |
+| **Any network** | [Rules of thumb for any network](../general-rules/README.md) | D, S, O, R, T, N, E, F, H, and A1 to A5, A11, A14, A15 |
 | **Convolutional networks** | [Rules of thumb for convolutional networks](../convolutional-networks/README.md) | A7, A10 |
-| **Attention and transformers** | [Rules of thumb for attention and transformers](../attention-and-transformers/README.md) | A6, A8, A9, X1, X2, X3, X4, X5, X6, X7, X8 |
+| **Attention and transformers** | [Rules of thumb for attention and transformers](../attention-and-transformers/README.md) | A6, A8, A9, X1, X2, X3, X4, X5, X6, X7, X8, X11 |
 | **Recurrent and state models** | [Rules of thumb for recurrent and state models](../recurrent-and-state-models/README.md) | X9, X10 |
-| **Generative and shape models** | [Rules of thumb for generative and shape models](../generative-and-shape-models/README.md) | A12, G1, G2, G3, G4, G5, G6 |
+| **Generative and shape models** | [Rules of thumb for generative and shape models](../generative-and-shape-models/README.md) | A12, G1 to G12 |
 | **Looped models and test-time compute** | [Rules of thumb for looped models and test-time compute](../looped-models-and-test-time-compute/README.md) | A13, Q1, Q2, Q3 |
 
 ## How to read a rule

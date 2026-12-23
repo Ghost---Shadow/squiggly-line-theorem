@@ -239,7 +239,7 @@ warning about a name is fine only if the name is a made-up local name
 in a formula, not a theorem.
 
 It also runs `book/tools/check_chapter_standard.py`, which holds every chapter
-to the four points of `PROGRESS.md` ("What every chapter has"): a Lean
+to the four points of `progress/PROGRESS.md` ("What every chapter has"): a Lean
 reference (a ```` ```lean ```` block or a link or path to an existing
 a `.lean` file in the folder of the page), an experiment reference (a link to a
 notebook or script that exists, normally a `.ipynb` in the folder of the page), a graph (an image that is not a

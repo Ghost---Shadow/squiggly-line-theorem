@@ -21,15 +21,26 @@
   - **Model:** the table of scores of a last layer with `hidden_count` hidden numbers has
     rank at most `hidden_count`. A layer squeezed to `k` places keeps at most `k` things
     apart. **Proved.**
+    A network that is right keeps at least one place for each label (**proved**). At low precision size a bottleneck in bits:
+    a right network needs `width × bits ≥ log2(labels)` at every layer (**proved**, a floor far
+    below what training needs). Exact scores
+    are out of reach when contexts outnumber hidden numbers, but the right top word is not ruled
+    out (**proved**, with a bias per word). After quantising or narrowing a layer, count the
+    places that hold two labels: each forces an error. For classes as far apart as possible give
+    the features a width of at least `classes − 1` (the floor is **proved**).
   - **Verdict:** agrees.
-  - **Read:** [34. Capacity and compression](../../connection-to-the-shape-of-a-network/capacity-and-compression/README.md), [the information bottleneck by counting](../../connection-to-the-shape-of-a-network/information-bottleneck/README.md)
+  - **Read:** [34. Capacity and compression](../../connection-to-the-shape-of-a-network/capacity-and-compression/README.md), [the information bottleneck by counting](../../connection-to-the-shape-of-a-network/information-bottleneck/README.md), [storage capacity](../../connection-to-the-shape-of-a-network/capacity/README.md), [neural collapse](../../connection-to-the-shape-of-a-network/neural-collapse/README.md)
 - [ ] **A9. Do not expect an averaging layer to add detail.**
   - **Practice:** attention-only and deep graph networks over-smooth.
-  - **Model:** stacking multiplies slope, averaging never raises it, and a skip adds one. An
-    average never leaves the region its inputs span. Squiggle comes only from pieces that are
-    steep or that fold. **Proved.**
+  - **Model:** stacking multiplies slope, an average with fixed shares never raises it, a skip
+    adds one, and an average never leaves the region its inputs span (**proved**). The shares
+    of attention move with the query: a head's slope in its query is at most
+    `score_size × key_range × value_range / 4` (**proved**, one query number). Averaged
+    outputs add no slope; averaged weights can (**proved** for a product of two weights). In a
+    graph network with a weight floor the nodes merge by a fixed factor per layer
+    (**proved**); a link to the input kept them apart (**measured**).
   - **Verdict:** sharpens.
-  - **Read:** [14. Three ways to combine slope](../../a-map/combining-slope/README.md), [15. Averages](../../a-map/averages/README.md), [38. Mixing](../../connection-to-ensembles-and-diffusion/mixing/README.md), [a chain of Markov chains](../../details-the-kernel/chain-of-markov-chains/README.md), [insights](../../a-map/insights/README.md)
+  - **Read:** [14. Three ways to combine slope](../../a-map/combining-slope/README.md), [15. Averages](../../a-map/averages/README.md), [38. Mixing](../../connection-to-ensembles-and-diffusion/mixing/README.md), [a chain of Markov chains](../../details-the-kernel/chain-of-markov-chains/README.md), [insights](../../a-map/insights/README.md), [attention: a weighted average](../../fundamentals-attention/attention-one-step-of-training/README.md), [averages](../../connection-to-ensembles-and-diffusion/averaging/README.md), [the mixing note](../../connection-to-ensembles-and-diffusion/mixing-graphs-diffusion-augmentation/README.md)
 
 ## Transformers, long context and prompts
 
@@ -37,7 +48,10 @@
   - **Practice:** attention alone collapses to rank one.
   - **Model:** attention is a weighted average, so its output lies among its values, and a
     stack of attention alone merges the tokens at a geometric rate that depends only on how
-    large the scores may be. **Proved** for a simple case.
+    large the scores may be. **Proved** for number-valued tokens.
+    A halved skip, `(token + attention) / 2`, only slows the merging, which stays geometric
+    (**proved** for number-valued tokens). Log the spread of the token vectors by layer and the
+    largest logit of each head.
   - **Verdict:** agrees, with a rate.
   - **Read:** [36. Attention](../../fundamentals-attention/attention/README.md), [attention: a weighted average](../../fundamentals-attention/attention-one-step-of-training/README.md), [15. Averages](../../a-map/averages/README.md)
 - [ ] **X2. For a pattern that should hold at any place, score the gap between positions.**
@@ -46,6 +60,10 @@
   - **Model:** a score that reads only the gap is unchanged by a shift of the whole context
     (**proved**). With sinusoidal positions the score is an egg carton over the two
     positions; with rotary positions it is one wave in the gap (**proved**).
+    A table of positions learned for one length carries nothing to new rows, and plain
+    gradient descent never moves a row it does not read (**proved**); it fell to chance past its
+    length (**measured**, one toy). Test the code by adding 1000 to every position id: with
+    rotary or a relative bias the scores must agree (**proved**).
   - **Verdict:** agrees.
   - **Read:** [54. Positions that carry over](../../connection-to-transformers/positions-that-carry-over/README.md), [position embeddings](../../connection-to-the-shape-of-a-network/position-embeddings/README.md), [60. The egg carton transformer](../../connection-to-egg-cartons/the-egg-carton-transformer/README.md), [the position-score transformer](../../connection-to-transformers/position-score-transformer/README.md), [five more bounds](../../connection-to-transformers/long-context-bounds/README.md)
 - [ ] **X3. To go past the trained length, stretch only the slow position clocks.**
@@ -92,3 +110,10 @@
     added to its score, so each further copy adds less. **Proved** in a simplified model.
   - **Verdict:** limits.
   - **Read:** [59. The prompt](../../connection-to-transformers/the-prompt/README.md), [five more bounds](../../connection-to-transformers/long-context-bounds/README.md)
+- [ ] **X11. If a head must pick one of many tokens, give its logits room.**
+  - **Practice:** clip the logits, or normalise queries and keys, to keep training stable.
+  - **Model:** a lead of `temperature × ln((n − 1) / miss)` over the other `n − 1` scores
+    gives the top token all but `miss` of the share (**proved**). Two logits within `±B`
+    differ by at most `2B`, so check the cap against the context length (**argued**).
+  - **Verdict:** new.
+  - **Read:** [attention: a weighted average](../../fundamentals-attention/attention-one-step-of-training/README.md)

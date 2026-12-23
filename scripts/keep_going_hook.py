@@ -110,7 +110,7 @@ def main() -> int:
                 "to finish if it is close or to drop its work and stop if it is not, integrate what finished, write "
                 "the pick-up list in PROGRESS.md, push everything and release a tag.")}))
         return 0
-    progress = ROOT / "PROGRESS.md"
+    progress = ROOT / "progress" / "PROGRESS.md"
     if not progress.exists():
         return 0
     open_items = [line[6:].strip() for line in progress.read_text().splitlines() if line.startswith("- [ ] ")]

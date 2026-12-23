@@ -18,6 +18,12 @@
     after a stride are twice as far apart: **measured** with 1024 samples to a period, the
     bound held up to 3 strides and broke from 4 on, with 64 samples to a period left (one
     signal, one seed). So the nearness a stride buys ends well before the samples run out.
+    `L` layers of width `n` see `L × (n − 1) + 1` inputs (**proved** for one linear kernel
+    repeated); if the label needs inputs farther apart, no weights can use them. The blur `[1, 2,
+    1] / 4` before a stride keeps `cos²(π f)` of a wave of `f` cycles per sample (**proved**). A
+    stride of two passes every even shift exactly (**proved**) and not an odd one (**measured**),
+    so test with odd shifts, and carry fine detail round a bottleneck with a skip
+    (**measured**).
   - **Verdict:** sharpens.
   - **Read:** [33. Convolution](../../fundamentals-convolution/convolution/README.md), [convolution, stride and upsampling](../../fundamentals-convolution/convolution-stride-and-upsampling/README.md)
 - [ ] **A10. Do not ask an average to count.**
@@ -25,5 +31,9 @@
   - **Model:** between two counts an average gives a value that is neither; telling two close
     images apart sharply takes a large slope; a local layer does not see the whole picture.
     Three separate reasons. **Proved** for the model.
+    An exact ideal denoiser drew only whole counts, so a small network's miscounts were its
+    own errors (**measured**, **argued**). Count samples with a separate counter rather than by
+    eye, and do not turn guidance up to fix a count: it raised blur, not accuracy (**measured**,
+    one toy network, one seed).
   - **Verdict:** agrees, and says why.
   - **Read:** [41. Counting](../../connection-to-similarity-and-counting/counting/README.md), [the counting note](../../connection-to-similarity-and-counting/counting-six-fingers/README.md)

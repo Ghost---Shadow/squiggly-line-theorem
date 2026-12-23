@@ -19,14 +19,19 @@
   - **Practice:** there is no free lunch.
   - **Model:** over all possible labellings, every guess at an unseen input is right half the
     time. A squigglier model helps only when nearby inputs have nearby labels. **Proved.**
+    A cheap check of the assumption: a nearest-neighbour rule on 200 points scored 0.97 on new
+    points when the labels followed a smooth curve and 0.50 when they were coin tosses
+    (**measured**, 20 draws). At chance on held-out points, change the features first.
   - **Verdict:** agrees, and names the assumption: the truth has a bounded slope.
   - **Read:** [26. The perceptron, XOR and no free lunch](../../fundamentals-the-perceptron-xor-and-no-free-lunch/the-perceptron/README.md), [the perceptron note](../../fundamentals-the-perceptron-xor-and-no-free-lunch/perceptron/README.md)
 - [ ] **D3. Expect the examples near the boundary to be the slow ones.**
   - **Practice:** hard examples take longest.
   - **Model:** a perceptron makes at most `(radius / margin)²` mistakes. The number of
     parameters does not appear. **Proved.**
+    Centre the features: shifting both by 10 raised the median mistakes from 6 to 60 362, and
+    a margin from 0.5 to 0.02 raised them from 2 to 113 (**measured**, 30 draws).
   - **Verdict:** sharpens.
-  - **Read:** [26. The perceptron, XOR and no free lunch](../../fundamentals-the-perceptron-xor-and-no-free-lunch/the-perceptron/README.md)
+  - **Read:** [26. The perceptron, XOR and no free lunch](../../fundamentals-the-perceptron-xor-and-no-free-lunch/the-perceptron/README.md), [the perceptron note](../../fundamentals-the-perceptron-xor-and-no-free-lunch/perceptron/README.md)
 - [ ] **D4. With a few wild labels, use absolute error.**
   - **Practice:** robust losses for outliers.
   - **Model:** squared error is least at the mean of the labels, absolute error at their
@@ -44,12 +49,21 @@
     the reach it reaches nothing, however narrow (**proved**). **Measured**: a row of bumps
     three widths apart stays within 1.5 widths of every point; one bump stays 0.5 to 1 away
     from a point off its centre.
+    For random Fourier features sweep the width in factors of 2 around the target's top
+    frequency, and if in doubt go higher (**measured**, one smooth target without noise). For a
+    kernel fit or a row of bumps, choose width and ridge together by leave-one-out, never by the
+    training error, which picked a test error 4 500 times the best (**measured**, median of 50
+    draws). The median distance between inputs is only a start for the width: it was up to 5.2
+    times worse than the best (**measured**, a failed prediction).
   - **Verdict:** sharpens.
   - **Read:** [11. The lift](../../connection-to-the-shape-of-a-network/the-lift/README.md), [the kernel trick](../../connection-to-the-shape-of-a-network/kernel-trick/README.md), [the Fourier lift](../../connection-to-the-shape-of-a-network/fourier-lift/README.md), [radial basis functions](../../connection-to-the-shape-of-a-network/radial-basis/README.md)
 - [ ] **D6. When a flat boundary fails, add one lifted feature or one fold.**
   - **Practice:** XOR needs a hidden layer.
   - **Model:** no flat boundary splits XOR. One product feature or one fold does. An encoding
     that seems to avoid the hidden layer hides a lift. **Proved.**
+    Two ReLU units split XOR and one without a skip cannot (**proved**). Do not build that
+    smallest network: gradient descent solved it from 31% of 500 starts with 2 units and from
+    97% with 8 (**measured**, one seed).
   - **Verdict:** agrees.
   - **Read:** [26. The perceptron, XOR and no free lunch](../../fundamentals-the-perceptron-xor-and-no-free-lunch/the-perceptron/README.md), [the perceptron note](../../fundamentals-the-perceptron-xor-and-no-free-lunch/perceptron/README.md)
 - [ ] **D7. Treat the scale of the input as one dial with three prices, and count the inputs the model can still tell apart.**
@@ -88,6 +102,15 @@
   - **Verdict:** agrees with the sine and cosine pair and says why it is needed. Adds the
     condition on the factors and a place to stop.
   - **Read:** [a tent stack on a clock](../../why-networks-obey-it/a-tent-stack-on-a-clock/README.md)
+- [ ] **D9. Scale the features before you measure distance, and restart k-means.**
+  - **Practice:** standardise before nearest neighbours; run k-means several times.
+  - **Model:** a change of units can change which point is nearest (**proved**), and dividing
+    by the spread took a nearest-neighbour error from 0.50 to 0.165 at the loudest noise
+    (**measured**). A k-means run can stop short of the best grouping (**proved**): the worst
+    run cost at least 1.2 times the best in 96% of data sets, and the lowest cost falls with
+    every added group, so it does not choose their number (**measured**).
+  - **Verdict:** agrees.
+  - **Read:** [nearness in use](../../connection-to-similarity-and-counting/nearness-in-use/README.md)
 
 ## How big a model
 
@@ -189,12 +212,18 @@
     check of the output scale and of nothing else, and compare models from step one on.
     Training changes the slope of a model linear in its weights by at most the travel
     times the slope of its features (**proved**).
+    With all scores zero the cross-entropy is `ln` of the number of classes (**proved**): a
+    starting loss far from it points to a bug or a large initial scale (**argued**).
   - **Verdict:** disagrees with "starts closer in loss"; agrees with "trains more easily".
-  - **Read:** [1. Two distances](../../the-squiggly-line-theorem/two-distances/README.md), [5. What the loss cannot see](../../the-squiggly-line-theorem/the-blind-loss/README.md), [6. The theorem for sines](../../the-squiggly-line-theorem/the-sine/README.md), [7. The theorem for any function](../../the-squiggly-line-theorem/any-function/README.md), [9. Travel](../../why-networks-obey-it/travel/README.md), [what adding parameters changes](../../details-travel/fourier-parameters/README.md), [once the phase matches](../../details-the-theorem/phase-matching/README.md), [a loss that measures travel](../../details-travel/travel-loss/README.md), [50. The egg carton](../../connection-to-egg-cartons/the-egg-carton/README.md), [the egg carton with no dominant term](../../connection-to-egg-cartons/hyper-egg-carton-reach/README.md), [the resolution](../../details-folds/RESOLUTION/README.md)
+  - **Read:** [1. Two distances](../../the-squiggly-line-theorem/two-distances/README.md), [5. What the loss cannot see](../../the-squiggly-line-theorem/the-blind-loss/README.md), [6. The theorem for sines](../../the-squiggly-line-theorem/the-sine/README.md), [7. The theorem for any function](../../the-squiggly-line-theorem/any-function/README.md), [9. Travel](../../why-networks-obey-it/travel/README.md), [what adding parameters changes](../../details-travel/fourier-parameters/README.md), [once the phase matches](../../details-the-theorem/phase-matching/README.md), [a loss that measures travel](../../details-travel/travel-loss/README.md), [50. The egg carton](../../connection-to-egg-cartons/the-egg-carton/README.md), [the egg carton with no dominant term](../../connection-to-egg-cartons/hyper-egg-carton-reach/README.md), [the resolution](../../details-folds/RESOLUTION/README.md), [cross-entropy](../../fundamentals-classification/cross-entropy/README.md)
 - [ ] **S8. Count one parameter for each arbitrary label you must store.**
   - **Practice:** a model with `m` weights memorises about `m` things.
   - **Model:** a model linear in `m` weights fits arbitrary labels on at most `m` points.
     Depth buys pattern, not storage. **Proved.**
+    Run the shuffled-label control: if the same model and settings also fit shuffled labels,
+    only held-out data shows learning (**recollected**). Small networks fitted coin-flip labels
+    on 2 to 2.5 points per parameter, and repeated features added no capacity (**measured**, one
+    seed).
   - **Verdict:** agrees.
   - **Read:** [34. Capacity and compression](../../connection-to-the-shape-of-a-network/capacity-and-compression/README.md), [storage capacity](../../connection-to-the-shape-of-a-network/capacity/README.md)
 - [ ] **S9. Count the squiggles the target needs before choosing depth or width.**
@@ -310,6 +339,11 @@
     limit (**proved**), so look for them before capping the slope. For a straight line
     the nearest distance is exactly the vertical error over `√(1 + slope²)`, so the
     constant of the sandwich cannot be improved (**proved**).
+    A product of layer sizes above one only permits exploding gradients. The certificate
+    (lead over the slope bound) is a radius inside which no move flips the answer (**proved** for
+    each pair of answers). Dividing each weight matrix by its spectral norm in training raised
+    the median certificate 2.3 times, weight decay not at all, and three predictions written
+    before the run **failed** in size or outright (**measured**, digits, one seed).
   - **Verdict:** sharpens. The loss cannot see fragility; measure it apart.
   - **Read:** [28. The slope of a network](../../connection-to-the-shape-of-a-network/the-slope-of-a-network/README.md), [how steep a network can be](../../connection-to-the-shape-of-a-network/network-slope/README.md), [46. The dimpled manifold](../../connection-to-generalisation-and-robustness/the-dimpled-manifold/README.md), [the dimpled manifold note](../../connection-to-generalisation-and-robustness/dimpled-manifold/README.md), [a tent stack on a clock](../../why-networks-obey-it/a-tent-stack-on-a-clock/README.md)
 - [ ] **A15. For robustness, train off the data: the loss on real data will not do it for you.**
@@ -407,6 +441,9 @@
   - **Practice:** AdamW replaced Adam with L2.
   - **Model:** a decay put inside Adam's rescaling is divided away with everything else. Only
     decay applied outside keeps a fixed strength. **Proved** for Adam with no memory.
+    With decay inside memoryless Adam every weight loses the same amount, and rescaling the
+    loss changes the strength of the decay; under AdamW it does not (**proved**; **measured**
+    with real Adam).
   - **Verdict:** agrees.
   - **Read:** [23. Adam, AdamW and clipping](../../fundamentals-adam-adamw-and-clipping/adam-and-clipping/README.md), [rules for the step](../../fundamentals-adam-adamw-and-clipping/step-rules/README.md)
 - [ ] **O6. Expect Adam to fit the weak directions, and the noise in them, sooner.**
@@ -415,12 +452,18 @@
     `learning_rate` per step whatever the strength (**proved**). Gradient descent makes weak
     directions wait. That Adam removes the wait, and so the protection of early stopping, is
     **argued**.
+    On noisy labels Adam fitted the fast noise far sooner than gradient descent and reached a
+    worse best error (**measured**, one setting): hold data out and stop early.
   - **Verdict:** agrees.
-  - **Read:** [23. Adam, AdamW and clipping](../../fundamentals-adam-adamw-and-clipping/adam-and-clipping/README.md)
+  - **Read:** [23. Adam, AdamW and clipping](../../fundamentals-adam-adamw-and-clipping/adam-and-clipping/README.md), [rules for the step](../../fundamentals-adam-adamw-and-clipping/step-rules/README.md)
 - [ ] **O7. Clip the gradient where one bad step is costly, and count the cost in steps.**
   - **Practice:** gradient clipping for recurrent and unstable models.
   - **Model:** with clipping, a fit at distance `gap` cannot be reached in fewer than
     `gap / (learning_rate × limit)` steps. **Proved.**
+    Adam has a cap too: without memory it moves at most
+    `steps × learning_rate × √(number of weights)`, and clipping before it changes nothing
+    (**proved**). With memory, clip: one huge gradient poisons the memory for many steps
+    (**measured**, a toy problem).
   - **Verdict:** agrees, with the cost.
   - **Read:** [23. Adam, AdamW and clipping](../../fundamentals-adam-adamw-and-clipping/adam-and-clipping/README.md), [rules for the step](../../fundamentals-adam-adamw-and-clipping/step-rules/README.md)
 - [ ] **O8. Do not compare models by sharpness alone.**
@@ -447,7 +490,11 @@
   - **Practice:** weight decay on normalised layers still matters.
   - **Model:** for a loss that ignores the scale of the weights, the gradient is at right
     angles to the weights, so a step only makes them longer (**proved**). Their size is then
-    not slope. That decay there sets the effective step is **argued**.
+    not slope.
+    With plain SGD the learning rate times the decay then sets the resting length of the
+    weights (**proved**) and so the angle turned per step, about `√(2 × rate × decay)` radians
+    (**argued**, **measured** on one layer). Under Adam the turn goes as one over the length and
+    this rule does not carry over (**measured**).
   - **Verdict:** sharpens.
   - **Read:** [24. Symmetry](../../connection-to-regularisation-losses-and-games/symmetry/README.md), [symmetries](../../connection-to-regularisation-losses-and-games/symmetries-of-the-weights/README.md)
 - [ ] **O10. Expect the coarse pattern first, and do not read a plateau as the end.**
@@ -496,6 +543,9 @@
   - **Practice:** low-rank adapters train a small part of the weights.
   - **Model:** confining the weights to a subspace never shortens the distance to a fit.
     **Proved.**
+    This holds for any restriction of a model linear in its weights (frozen layers, masks,
+    low rank): compare distances on the product, not on the factors (**proved**). Low rank does
+    not replace data: try a few ranks on held-out data (**measured**, linear model).
   - **Verdict:** agrees, with the direction of the cost.
   - **Read:** [23. Adam, AdamW and clipping](../../fundamentals-adam-adamw-and-clipping/adam-and-clipping/README.md), [rules for the step](../../fundamentals-adam-adamw-and-clipping/step-rules/README.md)
 - [ ] **O13. When the scale of the features changes, move the learning rate and the weight decay with it.**
@@ -554,10 +604,14 @@
   - **Read:** [43. Bias and variance](../../fundamentals-bias-and-variance/bias-and-variance/README.md), [bias and variance, and what the dial is](../../fundamentals-bias-and-variance/bias-variance/README.md), [20. Weight decay and early stopping](../../fundamentals-weight-decay-and-early-stopping/weight-decay-and-early-stopping/README.md), [a tent stack on a clock](../../why-networks-obey-it/a-tent-stack-on-a-clock/README.md)
 - [ ] **R3. Count dropout as weight decay.**
   - **Practice:** dropout is its own regulariser.
-  - **Model:** under dropout the expected squared error is the plain squared error plus the
-    variance of the mask times the sum of the squared shares of the features. That is a
-    weight decay whose rate is set by the dropout rate and the size of the features.
-    **Proved** for squared error.
+  - **Model:** under dropout the expected squared error is the plain one plus
+    `v = r / (1 − r)` times the sum of the squared shares of the features, `r` the drop rate
+    (**proved**). It is one weight decay only when the features have one size, so standardise
+    the inputs of the layer (**proved**). With mean squared error and SGD,
+    `weight_decay = 2 × r / (1 − r) × mean square of the inputs` (**argued**, **measured**).
+    A rate of 0.5 is not a safe default: the best rate was near `μ / (n + μ)` for `n` examples,
+    `μ` the noise variance over the weight variance (**recollected**, **measured**). For
+    cross-entropy and for trained hidden layers the identity does not carry over.
   - **Verdict:** sharpens. Tune the two together, not as two unrelated settings.
   - **Read:** [21. Dropout, noise and other regularisers](../../fundamentals-dropout-noise-and-other-regularisers/dropout-and-noise/README.md), [dropout is weight decay](../../fundamentals-dropout-noise-and-other-regularisers/dropout/README.md)
 - [ ] **R4. With hard labels, give the loss a floor.**
@@ -565,6 +619,10 @@
   - **Model:** for a sure label no finite score is best, so the loss asks for more slope for
     ever. For a label strictly between zero and one a finite best score exists (**proved**).
     That early stopping and weight decay do the same job here is **argued**.
+    With smoothing the loss is least where the shares are the smoothed labels: the lead of
+    one score over another is the log of the ratio of their labels (**proved**), so smoothing
+    sets the lead. Give the loss raw scores, not probabilities (**measured**: the textbook
+    formula overflows in float32 from a top score of 89).
   - **Verdict:** agrees.
   - **Read:** [25. Classification](../../fundamentals-classification/classification/README.md), [cross-entropy](../../fundamentals-classification/cross-entropy/README.md), [insights](../../a-map/insights/README.md)
 - [ ] **R5. Read input noise as smoothing, and know its charge.**
@@ -580,8 +638,11 @@
     worst nudge of size `ε` on each input lowers a linear score by exactly `ε` times the
     summed sizes of the weights. A residual branch kept with chance `q` is, on average, the
     input plus `q` times the branch. **Proved.**
+    Averaging the answer over a whole group of moves at test time gives exact invariance, at
+    no extra slope when the moves keep distances (**proved**); augmentation in training got only
+    part of the way, and mixup did not lower the slope (**measured**, a failed prediction).
   - **Verdict:** sharpens.
-  - **Read:** [21. Dropout, noise and other regularisers](../../fundamentals-dropout-noise-and-other-regularisers/dropout-and-noise/README.md)
+  - **Read:** [21. Dropout, noise and other regularisers](../../fundamentals-dropout-noise-and-other-regularisers/dropout-and-noise/README.md), [the mixing note](../../connection-to-ensembles-and-diffusion/mixing-graphs-diffusion-augmentation/README.md)
 - [ ] **R7. Set the spread of input noise to the input error you want to survive, and expect little from it for patterns much wider than that error.**
   - **Practice:** the noise level of an augmentation is tuned by hand, and noise is expected
     to make a model robust.
@@ -775,6 +836,10 @@
   - **Model:** the gain of an average over its members is exactly their disagreement
     (**proved**). Averaging `k` samples divides the noise by `k` and leaves the bias and any
     noise the samples share.
+    Measure the spread on validation data before buying members: the gain equals it
+    (**proved**). Starting weights alone cut the test error 4%, resamples of a linear model 34%
+    (**measured**, different model classes). If the members agree and are wrong, the error is
+    bias and no number of them removes it (**proved**).
   - **Verdict:** sharpens.
   - **Read:** [37. Ensembles and the ideal denoiser](../../connection-to-ensembles-and-diffusion/ensembles-and-the-denoiser/README.md), [averages](../../connection-to-ensembles-and-diffusion/averaging/README.md), [test-time compute](../../connection-to-transformers/test-time-compute/README.md)
 - [ ] **E3. Line the units up before averaging the weights of two networks.**
@@ -790,20 +855,38 @@
     runs beat averaging their weights (**measured**, one seed). The prediction that the
     lined-up hill halves between the widths 32 and 512 **failed** (ratio 0.51). That aligned
     wide networks are always joined is open.
+    Averaging outputs is never steeper than the steepest member, but averaging weights can
+    be: two crossed fits of `a × b` blend to above the target (**proved**). Separately trained
+    networks averaged in weights were 3 to 5 times worse (**measured**).
   - **Verdict:** agrees. Average weights only among runs that share a start, or after lining
     the units up; otherwise average the outputs.
-  - **Read:** [35. The landscape](../../connection-to-the-shape-of-a-network/the-landscape/README.md), [mode connectivity](../../connection-to-the-shape-of-a-network/mode-connectivity/README.md)
+  - **Read:** [35. The landscape](../../connection-to-the-shape-of-a-network/the-landscape/README.md), [mode connectivity](../../connection-to-the-shape-of-a-network/mode-connectivity/README.md), [averages](../../connection-to-ensembles-and-diffusion/averaging/README.md), [symmetries](../../connection-to-regularisation-losses-and-games/symmetries-of-the-weights/README.md)
 - [ ] **E4. Treat a log-loss below the entropy of the data as a bug.**
   - **Practice:** a result that is too good is a leak.
   - **Model:** no model has an average log-loss below the entropy of the data. **Proved.**
+    Count the model's bits as well as the labels'. A code length from blocks that double,
+    each scored by a model trained on the blocks before, needs no held-out set and chose the
+    best weight decay (**measured**, six settings, three seeds).
   - **Verdict:** agrees.
   - **Read:** [34. Capacity and compression](../../connection-to-the-shape-of-a-network/capacity-and-compression/README.md), [code length](../../connection-to-the-shape-of-a-network/code-length/README.md)
 - [ ] **E5. Calibrate with a temperature after training.**
   - **Practice:** temperature scaling.
   - **Model:** dividing the scores by a temperature changes their slope by that factor and
     never changes their order (**proved**). Its use for calibration is **recollected**.
+    On a linear toy one temperature fitted on held-out data took the test loss from 8.8 to
+    0.60, and on digits it cut it by 36% (**measured**). It changes no certificate of
+    robustness (**proved**), so it is no defence against attacks.
   - **Verdict:** agrees.
-  - **Read:** [39. Hard choices and temperature](../../connection-to-similarity-and-counting/hard-choices-and-temperature/README.md), [how steep a network can be](../../connection-to-the-shape-of-a-network/network-slope/README.md)
+  - **Read:** [39. Hard choices and temperature](../../connection-to-similarity-and-counting/hard-choices-and-temperature/README.md), [how steep a network can be](../../connection-to-the-shape-of-a-network/network-slope/README.md), [cross-entropy](../../fundamentals-classification/cross-entropy/README.md)
+- [ ] **E6. Divide a moving average of the weights by the share it holds.**
+  - **Practice:** an exponential moving average of the weights, evaluated beside the last ones.
+  - **Model:** started at zero, the shares of the past weights add to `1 − decay ^ steps`,
+    not to one (**proved**), so divide by that. Started at the initial weights it still holds
+    `decay ^ steps` of them (**argued**): 13 times worse with decay 0.9999 over 3 000 steps,
+    and a sound window was 16% better than the last weights (**measured**, one task; the
+    prediction of at least 20% **failed**).
+  - **Verdict:** agrees.
+  - **Read:** [averages](../../connection-to-ensembles-and-diffusion/averaging/README.md)
 
 ## Fine-tuning, pruning and distillation
 
@@ -916,6 +999,9 @@
     For a readout, moving one weight by `move` costs `(strength + decay) × move²`
     (**proved**), so rounding to a grid of step `q` costs at most
     `(strength + decay) × q² / 4` for each weight.
+    Outputs move with the size of the features, but the slope, so the behaviour between data
+    points, also moves with the stretch of the lift (**proved** bounds, **measured** contrast):
+    check both.
   - **Verdict:** sharpens.
   - **Read:** [23. Adam, AdamW and clipping](../../fundamentals-adam-adamw-and-clipping/adam-and-clipping/README.md), [rules for the step](../../fundamentals-adam-adamw-and-clipping/step-rules/README.md), [a tent stack on a clock](../../why-networks-obey-it/a-tent-stack-on-a-clock/README.md)
 - [ ] **F10. For a linear probe on frozen features, read the learning rate and the decay off the strengths of the features.**

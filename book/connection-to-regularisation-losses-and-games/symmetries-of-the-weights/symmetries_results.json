@@ -1,0 +1,215 @@
+{
+ "C1": {
+  "passed": true,
+  "control_failed_as_it_should": true,
+  "max |cos| RMSNorm": 7.291372382795471e-17,
+  "max |cos| layer norm": 5.865980933924345e-17,
+  "max |cos| batch norm": 7.299647764968953e-17,
+  "max |cos| weight norm": 6.345332625018666e-17,
+  "median |cos| no norm": 0.04540113558538879,
+  "median |cos| RMSNorm, eps 1": 0.019465069531285774
+ },
+ "C2": {
+  "passed": true,
+  "control_failed_as_it_should": true,
+  "max change RMSNorm": 3.3306690738754696e-16,
+  "max change layer norm": 3.3306690738754696e-16,
+  "max change batch norm": 3.552713678800501e-15,
+  "max change weight norm": 4.440892098500626e-16,
+  "max change no norm": 0.7067679663655981,
+  "output change under scale -1": 6.512305802919073
+ },
+ "C3": {
+  "passed": true,
+  "control_failed_as_it_should": true,
+  "gap from 1 after": 2.220446049250313e-16,
+  "written-out gap": 2.220446049250313e-16,
+  "median gap before": 0.1180555621838727,
+  "mean |x| minus rms": 0.18116396695783465
+ },
+ "C4": {
+  "passed": true,
+  "control_failed_as_it_should": true,
+  "largest relative gap": 2.601663673581953e-07,
+  "gap without norm": 220.16731708182988,
+  "squared length start": 1751.1091179884263,
+  "squared length end": 1751.1101325544755
+ },
+ "C5": {
+  "passed": false,
+  "control_failed_as_it_should": true,
+  "smallest change, rate 0.01": 1.5469568737103145e-08,
+  "smallest change, rate 0.1": 1.434753656326393e-06,
+  "smallest change, rate 1.0": 0.006706910919254128,
+  "smallest change, rate 10.0": NaN,
+  "smallest change without norm": -0.0007011921262076726
+ },
+ "C6": {
+  "passed": true,
+  "control_failed_as_it_should": true,
+  "largest gap": 7.766824610075477e-16,
+  "median gap of the wrong rate": 0.0770206975528068
+ },
+ "C7": {
+  "passed": true,
+  "control_failed_as_it_should": true,
+  "gap, skip path": 1.4210854715202004e-14,
+  "gap, what is added": 2.4868995751603507e-14,
+  "median change of what post-norm adds": 3.761513779089051,
+  "passed_at_the_written_tolerance_1e-12": true
+ },
+ "C8": {
+  "passed": true,
+  "control_failed_as_it_should": true,
+  "post-norm gap from 1": 2.220446049250313e-16,
+  "pre-norm median gap from 1": 0.4480419083981657
+ },
+ "C9": {
+  "passed": true,
+  "control_failed_as_it_should": true,
+  "largest gap": 1.5133261930194142e-15,
+  "median gap with decay 0.1": 0.03131444646981401
+ },
+ "C10": {
+  "passed": true,
+  "control_failed_as_it_should": true,
+  "largest gap, equal start": 0.0,
+  "smallest gap from 3 and 1": 2.0,
+  "gap after 200 steps from 3 and 1": 2.207425072704789
+ },
+ "H6": {
+  "passed": true,
+  "control_failed_as_it_should": null,
+  "largest gap": 2.4594407956969596e-15
+ },
+ "C11": {
+  "passed": true,
+  "control_failed_as_it_should": true,
+  "largest change": 2.6645352591003757e-15,
+  "median change, incoming only": 9.930437670749555
+ },
+ "H7": {
+  "passed": true,
+  "control_failed_as_it_should": true,
+  "error of the network": 0.00014350920570412,
+  "error of the average with the shuffled copy": 3.809781139806119,
+  "weight distance to the copy": 17.52206610791165,
+  "error of the copy": 0.00014350920570412032
+ },
+ "H1": {
+  "passed": false,
+  "control_failed_as_it_should": null,
+  "ratio (0.05, 0.02)": 1.0056783796597986,
+  "ratio (0.1, 0.01)": 1.0060658916687388,
+  "ratio (0.2, 0.005)": 0.321397977072403,
+  "ratio (0.1, 0.04)": 1.0012506164591815,
+  "ratio (0.2, 0.02)": 0.8195835551094316,
+  "ratio (0.4, 0.01)": 0.2585114527271476
+ },
+ "H2": {
+  "passed": false,
+  "control_failed_as_it_should": true,
+  "spread, product 0.001": 3.1302807218419337,
+  "spread, product 0.004": 3.8731383306099656,
+  "mean angle ratio of the groups": 1.7828882952170197
+ },
+ "H3": {
+  "passed": false,
+  "control_failed_as_it_should": null,
+  "angle, first 500": 0.9750368674887396,
+  "angle, last 500": 0.0,
+  "length start": 8.586916015183927,
+  "length end": Infinity
+ },
+ "C5b": {
+  "passed": true,
+  "control_failed_as_it_should": true,
+  "smallest change, rate 0.01": 3.6614274456781004e-07,
+  "smallest change, rate 0.1": 8.82559152870499e-07,
+  "smallest change, rate 1.0": 1.0757806045091911e-05,
+  "smallest change, rate 10.0": 1.9647879003770186e-05
+ },
+ "H1b": {
+  "passed": true,
+  "control_failed_as_it_should": null,
+  "ratio (0.05, 0.02)": 0.994722317440207,
+  "ratio (0.1, 0.01)": 0.9985725127230977,
+  "ratio (0.2, 0.005)": 0.9994091136476629,
+  "ratio (0.1, 0.04)": 0.9982183047641049,
+  "ratio (0.2, 0.02)": 0.999495674982921,
+  "ratio (0.4, 0.01)": 1.0005994800158193,
+  "degrees (0.05, 0.02)": 2.549034361588889,
+  "degrees (0.1, 0.01)": 2.55890071313529,
+  "degrees (0.2, 0.005)": 2.5610445521406735,
+  "degrees (0.1, 0.04)": 5.117266399344413,
+  "degrees (0.2, 0.02)": 5.12381471013883,
+  "degrees (0.4, 0.01)": 5.129473256349934,
+  "length (0.05, 0.02)": 1.2968703198202283,
+  "length (0.1, 0.01)": 1.847221072987033,
+  "length (0.2, 0.005)": 2.6237762027750824,
+  "length (0.1, 0.04)": 1.4088763547792535,
+  "length (0.2, 0.02)": 1.962664232639969,
+  "length (0.4, 0.01)": 2.7704512577914255
+ },
+ "H2b": {
+  "passed": true,
+  "control_failed_as_it_should": true,
+  "spread, product 0.001": 1.004711662868404,
+  "spread, product 0.004": 1.002385425352701,
+  "mean angle ratio of the groups": 2.0042502541002047
+ },
+ "H3b": {
+  "passed": false,
+  "control_failed_as_it_should": null,
+  "degrees, first 500": 0.3143761653188159,
+  "degrees, last 500": 0.25616655351358436,
+  "length start": 8.586916015183927,
+  "length end": 9.177805660897171
+ },
+ "H4": {
+  "passed": true,
+  "control_failed_as_it_should": null,
+  "Adam ratio at x10": 0.10026915993799401,
+  "gradient descent ratio at x10": 0.010000000427499395
+ },
+ "H5": {
+  "passed": true,
+  "control_failed_as_it_should": null,
+  "steps on which the length fell": 229,
+  "length start": 41.846255722446976,
+  "length end": 41.544964012583954
+ },
+ "H8": {
+  "passed": true,
+  "control_failed_as_it_should": null,
+  "largest change at x10": 7.214180313130925e-07,
+  "largest change at x0.001": 0.2506511080355611,
+  "median change at x0.001": 0.1184195508764192
+ },
+ "P1": {
+  "passed": true,
+  "control_failed_as_it_should": true,
+  "largest gap": 7.034067006773257e-16,
+  "median gap, scale squared": 5.5,
+  "median gap, no norm": 1.1480681838431719
+ },
+ "P2": {
+  "passed": true,
+  "control_failed_as_it_should": true,
+  "largest gap": 4.4148884583236704e-16,
+  "median gap, not at right angles": 0.1491349750338577
+ },
+ "P3": {
+  "passed": true,
+  "control_failed_as_it_should": true,
+  "largest gap, bisection": 3.9968028886505635e-15,
+  "largest gap, vector steps": 2.6645352591003757e-15,
+  "median gap of the approximation": 1.062856628238318
+ },
+ "P4": {
+  "passed": true,
+  "control_failed_as_it_should": true,
+  "largest gap": 3.135865501711168e-15,
+  "median gap without decay in the factor": 0.22562511256365486
+ }
+}

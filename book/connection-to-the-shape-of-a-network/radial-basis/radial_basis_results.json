@@ -1,0 +1,341 @@
+{
+ "C1": {
+  "passed": true,
+  "largest_ratio": 1.0,
+  "control_largest_vertical_over_nearest": 6.17,
+  "control_share_of_cases_broken": 0.807
+ },
+ "C2": {
+  "passed": true,
+  "largest_ratio": 0.6065,
+  "control_share_above_half_the_bound": 0.218,
+  "one_bump_slope_times_width": 0.60653,
+  "one_over_root_e": 0.60653
+ },
+ "C3": {
+  "passed": true,
+  "largest_miss": 2.2e-16,
+  "heights_over_labels": {
+   "5": 1.024,
+   "20": 1.026,
+   "80": 1.0
+  },
+  "control_miss_with_two_equal_inputs": 0.5
+ },
+ "C4": {
+  "passed": true,
+  "largest_ratio": 0.0258,
+  "control_largest_ratio": 1.3e+20,
+  "output_five_widths_out": 2.9e-06,
+  "sum_of_heights": 30.74
+ },
+ "C5": {
+  "passed": true,
+  "largest_change": 1.1e-12,
+  "control_smallest_change": 0.143
+ },
+ "C6": {
+  "passed": true,
+  "largest_gap": 5.2e-15,
+  "control_miss_without_start": 1.507,
+  "final_training_error": 2e-05
+ },
+ "C7": {
+  "passed": true,
+  "largest_gap": 0.0036,
+  "error_slope": -0.515,
+  "control_uniform_gap": 0.257
+ },
+ "C8": {
+  "passed": true,
+  "all_hold": true,
+  "control_shifted_bump_is_symmetric": false
+ },
+ "H1": {
+  "passed": true,
+  "error_at_narrowest": 0.348,
+  "smallest_error": 0.0579,
+  "error_at_widest": 5670.0,
+  "heights_at_widest": 190000000000000.0,
+  "heights_at_best": 20.8
+ },
+ "H2": {
+  "passed": true,
+  "best_width_in_spacings": 0.63
+ },
+ "H3": {
+  "passed": true,
+  "best_ridge_error": 0.0097,
+  "ratio": 0.168,
+  "width_in_spacings": 3.0,
+  "ridge": 0.3
+ },
+ "H4": {
+  "passed": true,
+  "median_ratio": 1.107,
+  "ninth_decile_ratio": 2.96,
+  "median_error_chosen": 0.0122
+ },
+ "H5": {
+  "passed": true,
+  "best_width_in_spacings": 3.0,
+  "error_there": 2.2e-10,
+  "error_at_one_spacing": 4.5e-05
+ },
+ "setting_a_table": {
+  "0.10": [
+   0.3476,
+   0.3404,
+   19.2
+  ],
+  "0.12": [
+   0.3261,
+   0.3173,
+   19.2
+  ],
+  "0.13": [
+   0.302,
+   0.2921,
+   19.2
+  ],
+  "0.15": [
+   0.2753,
+   0.2633,
+   19.1
+  ],
+  "0.18": [
+   0.2457,
+   0.2326,
+   18.9
+  ],
+  "0.20": [
+   0.2143,
+   0.1987,
+   18.7
+  ],
+  "0.23": [
+   0.1829,
+   0.1638,
+   18.5
+  ],
+  "0.27": [
+   0.151,
+   0.1303,
+   18.3
+  ],
+  "0.31": [
+   0.1219,
+   0.09888,
+   17.9
+  ],
+  "0.36": [
+   0.09867,
+   0.07013,
+   17.4
+  ],
+  "0.41": [
+   0.08059,
+   0.04561,
+   17.4
+  ],
+  "0.48": [
+   0.06798,
+   0.02661,
+   17.5
+  ],
+  "0.55": [
+   0.05949,
+   0.01397,
+   18.3
+  ],
+  "0.63": [
+   0.05794,
+   0.005537,
+   20.8
+  ],
+  "0.73": [
+   0.06148,
+   0.001606,
+   26.7
+  ],
+  "0.84": [
+   0.06721,
+   0.0003203,
+   44.9
+  ],
+  "0.97": [
+   0.07492,
+   5.255e-05,
+   98.9
+  ],
+  "1.11": [
+   0.08462,
+   2.035e-05,
+   317.0
+  ],
+  "1.28": [
+   0.09567,
+   1.195e-05,
+   1560.0
+  ],
+  "1.48": [
+   0.1177,
+   5.958e-06,
+   12500.0
+  ],
+  "1.70": [
+   0.1912,
+   2.142e-06,
+   243000.0
+  ],
+  "1.96": [
+   0.8318,
+   5.19e-07,
+   10700000.0
+  ],
+  "2.26": [
+   10.87,
+   7.399e-08,
+   1200000000.0
+  ],
+  "2.60": [
+   250.4,
+   5.121e-09,
+   346000000000.0
+  ],
+  "3.00": [
+   5670.0,
+   2.213e-10,
+   186000000000000.0
+  ]
+ },
+ "H6a": {
+  "passed": true,
+  "at_d1": 0.0025,
+  "at_d20": 0.604
+ },
+ "H6b": {
+  "passed": true,
+  "relative_error": {
+   "1": 7.68e-13,
+   "2": 2.67e-10,
+   "5": 0.00083,
+   "10": 0.0274,
+   "20": 0.415
+  }
+ },
+ "H6c": {
+  "passed": true,
+  "curve_in_20_coordinates": 7.03e-13
+ },
+ "H7": {
+  "passed": false,
+  "median_rule_over_best": {
+   "1": 5.19,
+   "2": 3.72,
+   "5": 1.0,
+   "10": 4.06,
+   "20": 1.0
+  },
+  "best_width_multiple": {
+   "1": 0.7,
+   "2": 0.5,
+   "5": 1.0,
+   "10": 5.0,
+   "20": 1.0
+  }
+ },
+ "H8": {
+  "passed": false,
+  "median_error": {
+   "k-means": 0.000676,
+   "random data points": 0.000731,
+   "uniform over the square": 0.000745
+  },
+  "kmeans_over_random": 0.925,
+  "uniform_over_kmeans": 1.1
+ },
+ "H9": {
+  "passed": false,
+  "median_error": {
+   "k-means": 0.219,
+   "random data points": 0.187,
+   "uniform over the square": 0.258
+  },
+  "kmeans_over_random": 1.172,
+  "uniform_over_kmeans": 1.18
+ },
+ "C9": {
+  "passed": true,
+  "largest_ratio": 1.0,
+  "one_place_largest_distance_from_1": 4.4e-16,
+  "control_largest_ratio": 17.78,
+  "control_share_broken": 0.237
+ },
+ "C10": {
+  "passed": true,
+  "largest_ratio": 1.0,
+  "control_largest_height_over_label": 5.036,
+  "control_share_broken": 0.83
+ },
+ "C11": {
+  "passed": true,
+  "largest_relative_gap": 3e-13,
+  "control_largest_relative_error": 1.0,
+  "height_at_width_100": 20000.5
+ },
+ "limit of C11": {
+  "passed": true,
+  "height_over_twice_width_squared": 1.000025
+ },
+ "by_hand": {
+  "width 0.4, labels [1.0, 1.0]": {
+   "heights": [
+    1.0,
+    1.0
+   ],
+   "output in the middle": 0.088,
+   "overlap": 3.727e-06
+  },
+  "width 0.4, labels [1.0, -1.0]": {
+   "heights": [
+    1.0,
+    -1.0
+   ],
+   "output in the middle": -0.0,
+   "overlap": 3.727e-06
+  },
+  "width 1, labels [1.0, 1.0]": {
+   "heights": [
+    0.881,
+    0.881
+   ],
+   "output in the middle": 1.068,
+   "overlap": 0.1353
+  },
+  "width 1, labels [1.0, -1.0]": {
+   "heights": [
+    1.157,
+    -1.157
+   ],
+   "output in the middle": 0.0,
+   "overlap": 0.1353
+  },
+  "width 10, labels [1.0, 1.0]": {
+   "heights": [
+    0.505,
+    0.505
+   ],
+   "output in the middle": 1.005,
+   "overlap": 0.9802
+  },
+  "width 10, labels [1.0, -1.0]": {
+   "heights": [
+    50.502,
+    -50.502
+   ],
+   "output in the middle": -0.0,
+   "overlap": 0.9802
+  }
+ }
+}

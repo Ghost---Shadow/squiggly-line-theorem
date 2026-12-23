@@ -522,7 +522,7 @@ place allows.
 ## How this meets the squiggly line
 
 <!-- reuse:begin vertical_error_is_at_most_stretch_times_nearest_distance -->
-This is the most reused theorem in the repository. Sixteen other files call it, in 18 places, and the next most used theorem is called in 11.
+This is the most reused theorem in the repository. Sixteen other files call it, in 18 places, and the next most used theorem is called in 15.
 <!-- reuse:end -->
 
 Every time a later chapter says "that takes slope", this sandwich is the

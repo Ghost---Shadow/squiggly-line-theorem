@@ -1,0 +1,462 @@
+{
+  "c1_control_labellings": 256,
+  "c2_gap": 1.1102230246251565e-16,
+  "c2_control_gap": 0.33333333333333326,
+  "c3_other_groups_one_fold": 0,
+  "c3_other_groups_two_folds": 1024,
+  "c4_largest": [
+    2,
+    4,
+    8,
+    16,
+    32,
+    64,
+    128,
+    256
+  ],
+  "c4_at_zero": [
+    2,
+    3,
+    5,
+    9,
+    17,
+    33,
+    65,
+    129
+  ],
+  "c4_control": [
+    3,
+    9,
+    27,
+    81,
+    243,
+    729
+  ],
+  "c5_trained": 453.07982886376516,
+  "c5_smallest_other_ratio": 1.0000011546728647,
+  "c5_tilted": 738.616569446378,
+  "c5_tilted_ratio": 1.630212872858813,
+  "c5_steps": 326,
+  "c5_vertical_error": 9.411543766546515e-11,
+  "c5_tilted_vertical_error": 9.863437844259693e-11,
+  "c6_strengths": [
+    0.1,
+    0.3,
+    1,
+    3,
+    10,
+    30,
+    60,
+    100
+  ],
+  "c6_measured": [
+    7142.559637503806,
+    2819.1023756907853,
+    1166.637375925296,
+    621.8634885515851,
+    387.15634365427314,
+    297.1260486656459,
+    266.8140103002645,
+    251.6899496065335
+  ],
+  "c6_formula": [
+    7142.559637503809,
+    2819.102375690786,
+    1166.6373759252956,
+    621.863488551585,
+    387.1563436542733,
+    297.1260486656461,
+    266.81401030026456,
+    251.68994960653336
+  ],
+  "c6_worst_relative": 7.771561172376096e-16,
+  "c6_control_gaps": [
+    0.03085756721664923,
+    2.5893429678988142,
+    0.2822702751824615,
+    0.23728304040943704,
+    0.15469008791112526,
+    0.5624973519867447,
+    0.21493504211344217,
+    0.1496445192137219
+  ],
+  "c7_kraft_max": 1.0,
+  "c7_spare_min": 0.0014161375386410047,
+  "c7_spare_max": 0.9985747913428354,
+  "c7_control_below": 2000,
+  "c8_spare_min": 8.106180504618976e-09,
+  "c8_control_below": 15979,
+  "example_two_part": 7.977279923499916,
+  "example_laplace": 7.977279923499915,
+  "example_rule": 4.169925001442312,
+  "example_share_bits_without_telling_the_share": 6.490224995673063,
+  "example_fitting_rules": [
+    [
+      2,
+      0
+    ]
+  ],
+  "h1_laplace": 1.0000000000000417,
+  "h1_threshold": 1.0000000000000102,
+  "h1_peek": 5.000000000000219,
+  "h2": {
+    "structured": {
+      "prequential_per_label": 0.9376280435737931,
+      "blocks": [
+        8.0,
+        10.376445284715317,
+        40.49152927780173,
+        70.74026718024908,
+        39.15160281390114,
+        71.27293459822377
+      ],
+      "training_bits_per_label": 6.283813481652879e-05,
+      "fresh_accuracy": 0.9133999943733215,
+      "fresh_error": 0.08660000562667847
+    },
+    "random": {
+      "prequential_per_label": 6.171414388215379,
+      "blocks": [
+        8.0,
+        19.917768958203766,
+        90.5555138406205,
+        208.28744549489582,
+        456.69777751926074,
+        796.4235775701563
+      ],
+      "training_bits_per_label": 0.0002528744975515521,
+      "fresh_accuracy": 0.5022000074386597,
+      "fresh_error": 0.49779999256134033
+    }
+  },
+  "h3_rows": [
+    {
+      "decay": 0.0,
+      "prequential": 0.8829995710939718,
+      "training": 6.208273482291516e-05,
+      "test_loss": 0.4382718039608367,
+      "test_error": 0.08660000562667847
+    },
+    {
+      "decay": 0.001,
+      "prequential": 0.44951509069209045,
+      "training": 0.007389341411670133,
+      "test_loss": 0.2095675159425068,
+      "test_error": 0.06499999761581421
+    },
+    {
+      "decay": 0.01,
+      "prequential": 0.40329696486211164,
+      "training": 0.07279558033190657,
+      "test_loss": 0.19175882636697092,
+      "test_error": 0.05519998073577881
+    },
+    {
+      "decay": 0.03,
+      "prequential": 0.4109079845208644,
+      "training": 0.18448013565088772,
+      "test_loss": 0.2491355407617005,
+      "test_error": 0.053600013256073
+    },
+    {
+      "decay": 0.1,
+      "prequential": 0.5578059687934032,
+      "training": 0.42120640785509816,
+      "test_loss": 0.46538806031701396,
+      "test_error": 0.06279999017715454
+    },
+    {
+      "decay": 0.3,
+      "prequential": 0.9776295904526727,
+      "training": 0.9992268547408816,
+      "test_loss": 1.0006580001148693,
+      "test_error": 0.5083999931812286
+    }
+  ],
+  "h3_rank_prequential": 0.8857142857142858,
+  "h3_rank_training": 0.6,
+  "h4_rows": [
+    {
+      "bits": 0,
+      "best": 0.49858500000000006,
+      "bound": 0.6209723415340409,
+      "bound_without": 0.6209723415340409,
+      "broken": 0.0055,
+      "broken_without": 0.0055
+    },
+    {
+      "bits": 1,
+      "best": 0.472965,
+      "bound": 0.6087751515740619,
+      "bound_without": 0.5953523415340407,
+      "broken": 0.0045,
+      "broken_without": 0.008
+    },
+    {
+      "bits": 2,
+      "best": 0.448805,
+      "bound": 0.5968257187300798,
+      "bound_without": 0.5711923415340407,
+      "broken": 0.007,
+      "broken_without": 0.0205
+    },
+    {
+      "bits": 3,
+      "best": 0.42935500000000004,
+      "bound": 0.5886530510746102,
+      "bound_without": 0.5517423415340409,
+      "broken": 0.0075,
+      "broken_without": 0.0345
+    },
+    {
+      "bits": 4,
+      "best": 0.41233000000000003,
+      "bound": 0.5821581630913109,
+      "bound_without": 0.5347173415340408,
+      "broken": 0.0075,
+      "broken_without": 0.0875
+    },
+    {
+      "bits": 5,
+      "best": 0.39613,
+      "bound": 0.575872429275251,
+      "bound_without": 0.5185173415340408,
+      "broken": 0.0065,
+      "broken_without": 0.188
+    },
+    {
+      "bits": 6,
+      "best": 0.38327,
+      "bound": 0.5724077190952888,
+      "bound_without": 0.5056573415340408,
+      "broken": 0.007,
+      "broken_without": 0.3255
+    },
+    {
+      "bits": 7,
+      "best": 0.369895,
+      "bound": 0.567982891319404,
+      "bound_without": 0.4922823415340408,
+      "broken": 0.0065,
+      "broken_without": 0.5485
+    },
+    {
+      "bits": 8,
+      "best": 0.35983000000000004,
+      "bound": 0.5664807889899475,
+      "bound_without": 0.4822173415340408,
+      "broken": 0.003,
+      "broken_without": 0.799
+    },
+    {
+      "bits": 9,
+      "best": 0.34867000000000004,
+      "bound": 0.5635427169581274,
+      "bound_without": 0.4710573415340409,
+      "broken": 0.0025,
+      "broken_without": 0.957
+    },
+    {
+      "bits": 10,
+      "best": 0.33909,
+      "bound": 0.5618814280123166,
+      "bound_without": 0.46147734153404074,
+      "broken": 0.003,
+      "broken_without": 0.9975
+    }
+  ],
+  "p1_counts": {
+    "Laplace's rule": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      2,
+      2,
+      2,
+      2,
+      34,
+      34,
+      274,
+      274,
+      274,
+      1394,
+      5034,
+      5034,
+      13770,
+      65536,
+      65536,
+      65536
+    ],
+    "average of threshold rules": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      2,
+      32,
+      32,
+      36,
+      88,
+      448,
+      448,
+      454,
+      960,
+      2880,
+      2880,
+      2972,
+      5320,
+      11200,
+      11200
+    ],
+    "control: rule picked afterwards, unpaid": [
+      32,
+      32,
+      32,
+      32,
+      32,
+      32,
+      32,
+      32,
+      32,
+      32,
+      32,
+      32,
+      32,
+      32,
+      32,
+      32,
+      32,
+      32,
+      32,
+      32,
+      32
+    ]
+  },
+  "p2_shares": {
+    "Laplace's rule": [
+      0.076812744140625,
+      0.076812744140625,
+      0.021270751953125,
+      0.004180908203125,
+      0.004180908203125,
+      0.004180908203125,
+      0.000518798828125,
+      0.000518798828125,
+      3.0517578125e-05,
+      3.0517578125e-05,
+      3.0517578125e-05,
+      3.0517578125e-05,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "average of threshold rules": [
+      0.0439453125,
+      0.0439453125,
+      0.0146484375,
+      0.006927490234375,
+      0.0068359375,
+      0.0068359375,
+      0.0013427734375,
+      0.00054931640625,
+      0.00048828125,
+      0.00048828125,
+      3.0517578125e-05,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "control: rule picked afterwards, unpaid": [
+      0.00048828125,
+      0.00048828125,
+      0.00048828125,
+      0.00048828125,
+      0.00048828125,
+      0.00048828125,
+      0.00048828125,
+      0.00048828125,
+      0.00048828125,
+      0.00048828125,
+      0.00048828125,
+      0.00048828125,
+      0.00048828125,
+      0.00048828125,
+      0.00048828125,
+      0.00048828125,
+      0.00048828125
+    ]
+  },
+  "p1_totals": {
+    "Laplace's rule": 1.0,
+    "average of threshold rules": 0.9999999999999991,
+    "control: rule picked afterwards, unpaid": 32.0
+  },
+  "p2_control_broken_at": [
+    12,
+    13,
+    14,
+    15,
+    16
+  ],
+  "p3_max_excess": 0.0,
+  "p3_max_gap_at_zero": 0.0,
+  "p3_control_excess": 9.965784284662089,
+  "p3_cap_two_classes": 7.643856189774724,
+  "p4_cap": 4.321928094887363,
+  "p4_plain_per_label": 6.17141419809999,
+  "p4_mixed_per_label": 2.1669456155735594,
+  "p4_plain_max": 39.657806917423954,
+  "p4_mixed_max": 4.321928094857422,
+  "p4_plain_above_cap": 110,
+  "verdicts": {
+    "C1 control: one real weight gives more than 16 labellings of 8 inputs": true,
+    "C2 mirror gap at most 1e-12": true,
+    "C2 control: fold at 0.4 has a gap above 0.1": true,
+    "C3 one fold: every shared output is a mirror pair": true,
+    "C3 control: two folds merge more than mirror pairs": true,
+    "C4 largest group is exactly 2^folds": true,
+    "C4 at output 0 the group is 2^(folds-1)+1": true,
+    "C4 control: three pieces exceed 64 after 6 folds": true,
+    "C5 no other exact fit is cheaper": true,
+    "C5 control: unequal rates reach a fit more than 1.05 times dearer": true,
+    "C6 cost equals the formula to 1e-9": true,
+    "C6 control: non-orthogonal features miss by more than 5 per cent": false,
+    "C7 Kraft's sum at most 1": true,
+    "C7 average length at least the entropy, all 2000": true,
+    "C7 below entropy plus one digit, all 2000": true,
+    "C7 control: rounding down goes below entropy in at least half": true,
+    "C8 log-loss never below the entropy": true,
+    "C8 control: probabilities adding to 1.5 go below in over 1000": true,
+    "H1 Laplace's rule: sum is 1": true,
+    "H1 threshold average: sum is 1": true,
+    "H1 control: peeking predictor sums to more than 1.5": true,
+    "H2 random labels: training loss below 0.1 bits a label": true,
+    "H2 random labels: prequential at least 1.0 bits a label": true,
+    "H2 structured labels: prequential below 0.7 bits a label": false,
+    "H2 structured: fresh accuracy above 0.85": true,
+    "H2 random: fresh accuracy below 0.6": true,
+    "H3 rank correlation of prequential length with test loss at least 0.7": true,
+    "H3 rank correlation of training loss with test loss below 0.3": false,
+    "H4 with the rule count the bound breaks in at most 5 per cent": true,
+    "H4 control: without it the bound breaks in over 50 per cent": true,
+    "P1 at most 1/threshold lists, both predictors, every threshold": true,
+    "P1 control: unpaid rule breaks the bound at threshold 1": true,
+    "P2 share shorter by k bits at most 2^-k, both predictors, every k": true,
+    "P2 control: unpaid rule breaks 2^-k for some k": true,
+    "P3 no cost above the cap": true,
+    "P3 cost equals the cap at model chance 0": true,
+    "P3 control: cap without the class count is exceeded": true,
+    "P4 no mixed label costs more than the cap": true,
+    "P4 control: unmixed labels exceed the cap": true,
+    "P4 mixed prequential length below the cap": true
+  }
+}

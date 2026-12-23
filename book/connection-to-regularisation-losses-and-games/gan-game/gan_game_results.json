@@ -1,0 +1,223 @@
+{
+  "C1 soft label (by construction)": {
+    "passed": true,
+    "largest_gap": 2.3652705265415638e-15
+  },
+  "C1 control misses": {
+    "passed": true,
+    "median_gap": 0.48775641681844495
+  },
+  "C2 best prediction is the share": {
+    "passed": true,
+    "largest_gap": 1.0002927652852378e-08,
+    "largest_grid_advantage": -6.707034927444511e-11
+  },
+  "C2 control misses": {
+    "passed": true,
+    "median_gap": 0.3490655678771666
+  },
+  "C3 training reaches a finite score at the share": {
+    "passed": true,
+    "largest_gap": 2.220446049250313e-16
+  },
+  "C3 control keeps rising": {
+    "passed": true,
+    "score_at_300": 6.397889778911633,
+    "score_at_3000": 8.699610718759443
+  },
+  "C4 score zero is best when weights are equal": {
+    "passed": true,
+    "largest_advantage": 0.0
+  },
+  "C4 control: unequal weights beat score zero": {
+    "passed": true,
+    "advantage": 0.5232474217780578
+  },
+  "C5 loss falls at every step": {
+    "passed": true,
+    "loss_at_30": 9.237055564881302e-14
+  },
+  "C5 control rises somewhere": {
+    "passed": true,
+    "best_score": 4.6000000000000005
+  },
+  "H1 slope keeps growing on separated data": {
+    "passed": true,
+    "slope_at_100": 2.9080244457414657,
+    "slope_at_100000": 9.903088474658,
+    "ratio": 3.4054350846878756
+  },
+  "H1 control levels off": {
+    "passed": false,
+    "ratio": 1.0957129726913528,
+    "slope": 2.1972245773362076
+  },
+  "H1b follow-up: separated still grows, overlap level": {
+    "passed": true,
+    "ratio_separated": 1.875924757603989,
+    "ratio_overlap": 1.0000000064317998
+  },
+  "C6 one step grows by 1 + rate^2": {
+    "passed": true,
+    "largest_gap": 4.440892098500626e-16
+  },
+  "C6 control misses": {
+    "passed": true,
+    "median_gap": 0.11663589177637534
+  },
+  "C7 rate 0.05": {
+    "together": 2.115019557660225,
+    "in_turn": 0.9758306579254834
+  },
+  "C7 rate 0.1": {
+    "together": 19.788466261924373,
+    "in_turn": 0.988425336132027
+  },
+  "C7 rate 0.3": {
+    "together": 169024391915.49387,
+    "in_turn": 0.8704963552071988
+  },
+  "C7 matches (1 + rate^2)^n": {
+    "passed": true,
+    "largest_gap": 2.353672812205332e-14
+  },
+  "C7 control below half": {
+    "passed": true,
+    "largest_ratio": 0.46138138741611073
+  },
+  "C8 every step raises the distance": {
+    "passed": true,
+    "smallest_increase": 4.519854455370398e-05
+  },
+  "C8 control: rate 0 raises nothing": {
+    "passed": true,
+    "largest_increase": 0.0
+  },
+  "C9 gap at most distance": {
+    "passed": true,
+    "largest_ratio": 0.9742121087073151
+  },
+  "C9 control exceeds": {
+    "passed": true,
+    "sets_exceeding": 197.0,
+    "largest_ratio": 2.9226363261219452
+  },
+  "C10 distance field slope at most one": {
+    "passed": true,
+    "largest_ratio": 0.9999997239556943
+  },
+  "C10 control: vertical residual breaks it": {
+    "passed": true,
+    "largest_ratio": 3.148873143704788,
+    "share_breaking": 0.572
+  },
+  "H2 extragradient spirals inward": {
+    "passed": true,
+    "factor_gap": 6.661338147750939e-16,
+    "squared_after_300": 0.05054965006455119
+  },
+  "H3 optimism converges": {
+    "passed": true,
+    "squared_after_300": 0.048532971745902806
+  },
+  "H4 in turn: kept quantity, bounded circle": {
+    "passed": true,
+    "largest_drift": 8.215650382226158e-15,
+    "smallest_squared": 0.8695652184963518,
+    "largest_squared": 1.1764705874434513
+  },
+  "H8 slope limit alone: bounded, never settles": {
+    "passed": true,
+    "smallest": 1.000000202781836,
+    "largest": 1.2985047550250357
+  },
+  "H5 average: settles only when bounded": {
+    "passed": true,
+    "in_turn": 0.004798091984338295,
+    "together": 1.4484291742151274
+  },
+  "H6 two time scales still spiral": {
+    "passed": true,
+    "factor_gap": 2.220446049250313e-16,
+    "smallest_after_300": 1.0304529883759252
+  },
+  "H7 penalty above the maker's rate converges": {
+    "passed": true,
+    "strong": 1.6943496675945437e-09,
+    "weak": 21223.463612941432,
+    "slow_maker": 7.141621464634024e-07
+  },
+  "H7 the rule agrees on the grid": {
+    "passed": true,
+    "disagreeing_points": 0.0,
+    "points": 1599.0
+  },
+  "H9 growth near rest is rate^2 / 4": {
+    "passed": true,
+    "per_step_excess": 0.0024986558495327937,
+    "relative_gap": 0.0005376601868827269
+  },
+  "H9 strong penalty converges, weak grows": {
+    "passed": true,
+    "strong_ratio": 2.019324471451761e-31,
+    "weak_ratio": 299.4946176123942
+  },
+  "P1 extragradient factor": {
+    "passed": true,
+    "largest_gap": 5.551115123125783e-16,
+    "largest_factor": 0.9999998996528082
+  },
+  "P1 control: factor without rate^4 misses": {
+    "passed": true,
+    "median_gap": 0.06889812932902706
+  },
+  "P1 control: rates above one move outward": {
+    "passed": true,
+    "smallest_factor": 1.1139127381983314
+  },
+  "P2 tilted ellipse kept": {
+    "passed": true,
+    "largest_drift": 1.7319479184152442e-14
+  },
+  "P2 bound holds": {
+    "passed": true,
+    "smallest_slack": 1.5840436162761762e-07
+  },
+  "P2 control: untilted distance changes": {
+    "passed": true,
+    "smallest_change": 0.02564102546730407,
+    "largest_change": 2.9999997734462776
+  },
+  "P2 control: stronger bound broken": {
+    "passed": true,
+    "states_breaking": 374.0
+  },
+  "P2 control: rate 2.2 escapes": {
+    "passed": true,
+    "squared_after_200": 2.172202609398981e+154
+  },
+  "P3 two rates weighted factor": {
+    "passed": true,
+    "largest_gap": 4.440892098500626e-16,
+    "smallest_factor": 1.000010057418642
+  },
+  "P3 control: unweighted distance misses": {
+    "passed": true,
+    "median_gap": 0.18261778718908928
+  },
+  "figure factor together": {
+    "proved": 1.09,
+    "measured": 1.09,
+    "spread": 4.440892098500626e-16
+  },
+  "figure factor taking turns": {
+    "proved": 1.0,
+    "measured": 1.0,
+    "spread": 7.771561172376096e-16
+  },
+  "figure factor extragradient": {
+    "proved": 0.9181,
+    "measured": 0.9181,
+    "spread": 5.551115123125783e-16
+  }
+}

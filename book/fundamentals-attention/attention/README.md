@@ -209,9 +209,15 @@ its own weights (**recollected**: von Oswald et al. 2023 [@vonoswald2023transfor
 
 ## How this meets the squiggly line
 
-Through **averages** (the chapter [Averages](../../a-map/averages/README.md)). An average is no steeper than what it
-averages, so attention cannot supply the slope a line needs to pass near
-its data. The squiggle has to come from other layers.
+Through **averages** (the chapter [Averages](../../a-map/averages/README.md)). An average with fixed shares is no steeper
+than what it averages, and the output of a head always lies between the
+smallest and the largest of its values. The shares of a head are not fixed,
+though: they move with the query. The slope of a head in its query is the size
+of its scores times a covariance of scores and values, which is at most the
+score size times a quarter of the two ranges (**proved**, on the page
+[Attention: a weighted average, and one step of training](../attention-one-step-of-training/README.md)). So a head adds slope only through large scores,
+and never takes its output outside its values. The rest of the squiggle has to
+come from other layers.
 
 The second half uses the **kernel** (the chapter [The kernel](../../why-networks-obey-it/the-kernel/README.md)): a token's score is the
 overlap of its features with the query's. It also ties depth to **travel**

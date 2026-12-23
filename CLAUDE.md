@@ -37,7 +37,7 @@ text between the markers is not edited by hand and does not count for the page h
 
 Prose names a chapter by its title and links to it ("the chapter [Slope](../slope/README.md)"), never by number,
 so that a change of the reading order breaks nothing. `python scripts/link_chapter_references.py --write` converts
-a `chapter 5` typed by habit, and `--check` runs in CI. Dated records (`PROGRESS.md`, release notes, hand-off notes,
+a `chapter 5` typed by habit, and `--check` runs in CI. Dated records (`progress/PROGRESS.md`, release notes, hand-off notes,
 dated proposals) keep their numbers.
 
 ## The tables of the variants
@@ -105,7 +105,7 @@ what a practitioner should do gets a rule in the checklist in the same commit as
 
 ## How a new result is made
 
-The author's order of work (2 Dec 2026), for every item of `PROGRESS.md`:
+The author's order of work (2 Dec 2026), for every item of `progress/PROGRESS.md`:
 
 1. **Plain English.** Write the proof in plain English first, in a page under `book/notes/` or in the
    chapter's notes.
@@ -125,14 +125,22 @@ The author's order of work (2 Dec 2026), for every item of `PROGRESS.md`:
    prose, not afterwards.
    Every chapter must have at least: (1) a Lean proof, (2) an experimental verification with
    Python code, (3) a diagram that explains the concept, (4) experimental results and graphs
-   (`PROGRESS.md`, "What every chapter has"; the chapter [How to read a proof here](book/reading-the-proofs/reading-a-proof/README.md) needs only 1 and 3).
+   (`progress/PROGRESS.md`, "What every chapter has"; the chapter [How to read a proof here](book/reading-the-proofs/reading-a-proof/README.md) needs only 1 and 3).
 
-Tick the item in `PROGRESS.md` when its step is done. Only the "FABLE 5.2: main" session edits
+Tick the item in `progress/PROGRESS.md` when its step is done. Only the "FABLE 5.2: main" session edits
 that file.
+
+`progress/PROGRESS.md` lists only what is left to do (set by the author on 23 Dec 2026). After ticking, run
+`python scripts/shard_progress.py --write`: it moves every ticked item to the file of its week,
+`progress/progress-YYYYMMDD.md` (a week starts on a Tuesday, the day of the proposals), under the heading
+it had, and a section with no open item left goes with it. Then `python scripts/readme_progress.py`,
+which counts `progress/PROGRESS.md` and the weekly files together for the bar and the burn-down chart.
+`shard_progress.py --check` fails while `progress/PROGRESS.md` holds a ticked item. The weekly files are
+written by the script; do not edit them by hand.
 
 ### Working through an item
 
-1. Take the first unticked item under the highest priority in `PROGRESS.md` (the egg carton
+1. Take the first unticked item under the highest priority in `progress/PROGRESS.md` (the egg carton
    is first since 2 Dec 2026). The author has asked agents to work on their own and make
    reasonable decisions; the author checks afterwards. Do not ask the author questions: make
    the call, and write down any decision that is not obvious in the commit message and in the
@@ -142,8 +150,8 @@ that file.
    file must be imported by `book/SquigglyLine.lean` or CI and the axiom check will not see it.
    Then `lake build` for the whole library, and `python scripts/print_axioms.py --write`
    and `--check`.
-3. Regenerate the pages: `python scripts/find_theorem.py index --write`, and
-   `python scripts/readme_progress.py` after ticking an item.
+3. Regenerate the pages: `python scripts/find_theorem.py index --write`, and after ticking an
+   item `python scripts/shard_progress.py --write` and then `python scripts/readme_progress.py`.
 4. **Do not commit unless the author asks** (19 Dec 2026: "stop auto-commiting with every change"):
    leave the work in the working tree, verified, and say what changed. This replaces the rule to commit
    after each step; when a Stop hook asks for a commit, answer that the author asked for none.
@@ -161,6 +169,15 @@ that file.
   once, and each helper gets only its own part. Near the usage limit run one helper at a time
   and commit its work before the next starts.
 - A helper's notebook needs a second reader: early ones had checks that could not fail.
+- **No cap on the number of helpers; two locks instead** (the author, 23 Dec 2026: "remove the agent cap.
+  GPU lock is enough. Also have a CPU lock for lake build"). Every command that puts work on the graphics
+  card runs as `python scripts/machine_lock.py gpu run -- <command>`, and every `lake` command (`lake build`,
+  `lake env lean <file>`) as `python ../scripts/machine_lock.py lake run -- lake ...` from `book/`. The
+  wrapper waits until the lock is free, runs the command and passes on its exit code;
+  `python scripts/machine_lock.py status` says who holds what. This holds for the manager session too.
+- **No worktrees** (the author, 23 Dec 2026): a helper works in this checkout, in its own subfolder, and
+  makes no git worktree, clone or copy of the repository, or the disk fills up. Do not start a helper with
+  worktree isolation.
 - Prefer the CUDA graphics card for PyTorch training. The machine is shared. Since 18 Dec 2026
   the graphics card is cleared for runs without asking ("GPU is clear unless I say otherwise");
   a run stops, and the clearance ends, when the author says to hold or that it is busy.
@@ -173,7 +190,7 @@ Two hooks act on a session in this repository. Only the first is kept here.
 
 | Hook | Where it comes from | What it does |
 |---|---|---|
-| **Keep-going** (a Stop hook) | `.claude/settings.json` runs `scripts/keep_going_hook.py` | Blocks a stop while `PROGRESS.md` has unticked items, and names the next three. |
+| **Keep-going** (a Stop hook) | `.claude/settings.json` runs `scripts/keep_going_hook.py` | Blocks a stop while `progress/PROGRESS.md` has unticked items, and names the next three. |
 | **Usage status line** | `.claude/settings.json` runs `scripts/usage_statusline.py` | Saves the weekly usage figure to `/tmp/claude_weekly_usage.json` for the keep-going hook. |
 | **Commit and push** (a Stop hook, shown as "command hook 2") | The author's environment, **not this repository** | Asks for uncommitted or untracked files to be committed and pushed. Answer it with a commit (labelled WIP if the work is unfinished). Push only if the author has said to push (rule of 6 Dec 2026). It cannot be changed from here. |
 
@@ -187,7 +204,7 @@ Two hooks act on a session in this repository. Only the first is kept here.
    then says when 95% is reached and the wrap-up is started by hand.
 3. Any agent is alive (background tasks in the hook input, or an agent or task output file changed in
    the last 7 minutes): allow the stop. Waiting for an agent's notification is working.
-4. No unticked item in `PROGRESS.md`: allow.
+4. No unticked item in `progress/PROGRESS.md`: allow.
 5. Without a usage figure, after 200 blocks in one session: allow (a safety stop).
 6. Otherwise: block, and say to take the next item (or, if it needs the author, to say so in one line
    and take the next one).
@@ -240,7 +257,7 @@ reached, the manager session does this, in order:
    version or remove the unfinished file in a normal follow-up commit (no force-push, no history rewrite).
 5. **Write the pick-up list** in `book/notes/handoff-<date>.md` (the first one is `book/notes/handoff-2026-12-02.md`):
    one line per agent that was stopped (what it was doing, which items it had not finished), the items
-   to tick, and what is still open. `PROGRESS.md` is edited only by the "FABLE 5.2: main" session, so the
+   to tick, and what is still open. `progress/PROGRESS.md` is edited only by the "FABLE 5.2: main" session, so the
    list says what it should tick; the unticked items stay unticked.
 6. **Push everything and release a tag, when the author says so** (pushes and tags wait for
    the author's word since 6 Dec 2026; until then leave the commits local and say so in the

@@ -3,7 +3,7 @@
 This page is written by `python scripts/find_theorem.py index --write`. Do not edit it by
 hand. `python scripts/find_theorem.py index --check` fails when it is out of date.
 
-It lists 1356 theorems and 373 definitions of the Lean library.
+It lists 1429 theorems and 383 definitions of the Lean library.
 
 ## How to look something up
 
@@ -43,6 +43,7 @@ its doc comment says first, and the file (under `book/`).
 - `Ambient`: The Euclidean space in which the line and the data live: the plane ... `the-squiggly-line-theorem/two-distances/Defs.lean`
 - `APPLY_ATTENTION_BY_GAP`: A layer of such heads: the query at `position` reads the positions in ... `connection-to-transformers/positions-that-carry-over/LongContextBounds.lean`
 - `APPLY_ATTENTION_LAYER`: A layer of attention: every token is a query. `fundamentals-attention/attention/Attention.lean`
+- `APPLY_ATTENTION_LAYER_WITH_A_HALVED_SKIP`: A layer of attention with a skip, halved: each token becomes the ... `fundamentals-attention/attention-one-step-of-training/AttentionHeads.lean`
 - `APPLY_BELLMAN_SWEEP`: One sweep of value updates: the new value of a state is its reward ... `fundamentals-signals-through-depth/signals-through-depth/Gain.lean`
 - `APPLY_CAUSAL_ATTENTION`: A layer of causal attention: every position is a query that reads the ... `connection-to-transformers/attending-to-less/LongContext.lean`
 - `APPLY_CONVOLUTION`: One convolution layer on a signal: each output is the kernel times ... `fundamentals-convolution/convolution/Convolution.lean`
@@ -172,6 +173,7 @@ its doc comment says first, and the file (under `book/`).
 - `GET_LOG_LOSS`: The cross-entropy loss of one score `score` against a label `label` ... `fundamentals-the-perceptron-xor-and-no-free-lunch/perceptron/CrossEntropy.lean`
 - `GET_LOSS_ABOVE_FLOOR`: The loss above the floor for one split of the budget. `fundamentals-batches-small-steps-and-budgets/batches-steps-and-budgets/ComputeBudget.lean`
 - `GET_MERGED_SCORE`: The score of the one token that stands for a group of tokens: the ... `connection-to-transformers/keeping-what-was-computed/LongContextState.lean`
+- `GET_MOVING_AVERAGE`: The moving average of the weights after `step_count` steps, started ... `connection-to-ensembles-and-diffusion/averaging/MovingAverage.lean`
 - `GET_NEAREST_DISTANCE`: The Euclidean distance from a data point to the nearest point of the ... `the-squiggly-line-theorem/two-distances/Defs.lean`
 - `GET_OUTPUT_CHANGE`: How far the output on `features` has moved from its value at the ... `connection-to-double-descent/double-descent/DoubleDescent.lean`
 - `GET_OUTPUTS_ON_DATA`: The outputs of a family of models at the training inputs, as a ... `the-squiggly-line-theorem/any-function/SqueezeTraining.lean`
@@ -213,6 +215,7 @@ its doc comment says first, and the file (under `book/`).
 - `GET_SMALLEST_MOVE_TO_LABEL`: The distance from an input to the nearest input where the model gives ... `the-squiggly-line-theorem/any-function/SqueezeRobustness.lean`
 - `GET_SPLIT_FIT`: The fit that gradient descent heads for when the residual is a signal ... `fundamentals-bias-and-variance/bias-variance/BenignOverfitting.lean`
 - `GET_SQUARE_BOX`: The points of the plane whose two entries are both within `box_size` ... `connection-to-gated-layers/gated-layers/SwiGLU.lean`
+- `GET_SQUARED_PLANE_DISTANCE`: The squared distance between two points of the plane. `connection-to-similarity-and-counting/nearness-in-use/NearnessFacts.lean`
 - `GET_SQUEEZED_AMPLITUDE`: The amplitude that a Fourier series with frequencies `1` to ... `the-squiggly-line-theorem/any-function/SqueezeTraining.lean`
 - `GET_STEP_NETWORK`: A network whose first layer is `unit_count` step units on one input ... `connection-to-the-shape-of-a-network/squiggles-per-parameter/SquigglesPerParameter.lean`
 - `GET_STRETCHED_POSITION`: A position, stretched: multiplied by `trained_length / new_length`. `connection-to-transformers/positions-that-carry-over/LongContextPositions.lean`
@@ -236,6 +239,7 @@ its doc comment says first, and the file (under `book/`).
 - `GET_WEAKEST_STRENGTH`: The weakest strength of a linear map: the least squared length it ... `connection-to-egg-cartons/double-descent-egg-carton/DoubleDescentShape.lean`
 - `GET_WEAKEST_STRENGTH_AT`: The weakest strength of the model with `parameter_count` features, on ... `connection-to-egg-cartons/double-descent-egg-carton/DoubleDescentShape.lean`
 - `GET_WEIGHT_SIZE`: The size of a weight vector: the sum of the sizes of its entries. `connection-to-the-shape-of-a-network/squiggles-per-parameter/SwiGLUTrade.lean`
+- `GET_WEIGHTED_COVARIANCE`: The covariance of two lists of numbers under the shares `shares`: the ... `fundamentals-attention/attention-one-step-of-training/AttentionHeads.lean`
 - `GET_WEIGHTED_MEAN`: The mean of the points `points` with shares `shares`. `connection-to-transformers/test-time-compute/Averaging.lean`
 - `GET_WINDOW`: The positions of a window: the position and the `width` before it. `connection-to-transformers/positions-that-carry-over/LongContextBounds.lean`
 - `GLOBAL_PATTERN`: A pattern with a global token at position `global_position`, for a ... `connection-to-transformers/positions-that-carry-over/LongContextBounds.lean`
@@ -260,6 +264,7 @@ its doc comment says first, and the file (under `book/`).
 - `IS_SAME_AT_EVERY_PLACE`: A gap is the same at every place: moving the light sideways before ... `connection-to-exotic-hardware-light-and-rubber/polarizers/TravellingLight.lean`
 - `IS_SCALE_INVARIANT`: A loss that does not change when all the weights are multiplied by a ... `connection-to-regularisation-losses-and-games/symmetry/Symmetry.lean`
 - `IS_STRETCHED_BY`: The kernel of `predict` stretches `vector` by `strength`: the vector ... `connection-to-double-descent/double-descent/DoubleDescent.lean`
+- `KEEP_EVERY_SECOND`: Keep every second sample of a signal (a stride of two). `fundamentals-convolution/convolution-stride-and-upsampling/ConvolutionShift.lean`
 - `Kernel`: The weights of a convolution: one number for each offset under the ... `fundamentals-convolution/convolution/Convolution.lean`
 - `Labelling`: A yes-or-no label for every input. `fundamentals-the-perceptron-xor-and-no-free-lunch/the-perceptron/Perceptron.lean`
 - `Layer`: One layer: it sends each state to the next state. `fundamentals-attention/attention-one-step-of-training/MarkovChains.lean`
@@ -357,6 +362,7 @@ its doc comment says first, and the file (under `book/`).
 - `RealFunction`: A function from real numbers to real numbers. `reading-the-proofs/reading-a-proof/Style.lean`
 - `REMEMBERS_A_FRACTION`: The gap after `step_count` steps is at least `threshold` times the ... `connection-to-transformers/keeping-what-was-computed/LongContextState.lean`
 - `RENORMALIZE`: An amplifier that brings the light back to full strength. `fundamentals-signals-through-depth/signals-through-depth/SkipAndNorm.lean`
+- `REPEAT_EVERY_SAMPLE`: Repeat every sample twice (upsampling by repetition). `fundamentals-convolution/convolution-stride-and-upsampling/ConvolutionShift.lean`
 - `RESCALE`: The model `predict` with its parameters measured in units `scale` ... `connection-to-regularisation-losses-and-games/symmetry/Reparam.lean`
 - `RIGHT_CIRCULAR_LIGHT`: Circular light of the opposite handedness. `connection-to-exotic-hardware-light-and-rubber/polarizer-classifier/TrainedPlate.lean`
 - `ROTATE`: Rotation of the plane about the origin, anticlockwise, by an angle. `connection-to-the-wind-tunnel/wind-tunnel-and-polarizers/Polarizer.lean`
@@ -372,6 +378,7 @@ its doc comment says first, and the file (under `book/`).
 - `SequenceLayer`: A layer of a model: it takes a sequence and gives a sequence. `connection-to-transformers/attending-to-less/LongContext.lean`
 - `SHIFT_BY_ONE_POINT`: The same light, moved one point sideways. `connection-to-exotic-hardware-light-and-rubber/polarizers/TravellingLight.lean`
 - `SHIFT_ONE_LABEL`: The labels with one of them shifted: the label of `wrong_point` gets ... `connection-to-double-descent/double-descent/LabelNoiseScores.lean`
+- `SHIFT_SIGNAL`: The signal moved by `shift` places. `fundamentals-convolution/convolution-stride-and-upsampling/ConvolutionShift.lean`
 - `SHIFT_TOKENS`: Move every token `shift` places along: the token that was at ... `connection-to-transformers/positions-that-carry-over/LongContextBounds.lean`
 - `Shuffle`: A reordering of the hidden units: each unit is sent to another, and ... `connection-to-regularisation-losses-and-games/symmetry/Symmetry.lean`
 - `ShuffledUnits.GET_NETWORK_OUTPUT`: The output of a network with one hidden layer: one term per hidden ... `connection-to-the-shape-of-a-network/mode-connectivity/ShuffledUnits.lean`
@@ -388,9 +395,12 @@ its doc comment says first, and the file (under `book/`).
 - `TAKE_ADAM_STEP`: One coordinate of an Adam step with no memory of earlier steps: the ... `fundamentals-adam-adamw-and-clipping/adam-and-clipping/StepRules.lean`
 - `TAKE_ADAM_STEP_WITH_L2`: Adam with the decay inside the loss: the pull `decay * weight` toward ... `fundamentals-adam-adamw-and-clipping/adam-and-clipping/AdamW.lean`
 - `TAKE_ADAMW_STEP`: AdamW: Adam's step on the gradient alone, then the decay, not ... `fundamentals-adam-adamw-and-clipping/adam-and-clipping/AdamW.lean`
+- `TAKE_ALTERNATING_STEP`: One pair of alternating steps: the maker steps, then the critic steps ... `connection-to-regularisation-losses-and-games/gan-game/GanStepRules.lean`
 - `TAKE_DECAY_STEP`: One step of gradient descent with weight decay `decay_strength` ... `connection-to-double-descent/double-descent-as-the-travel-peak/WeightDecay.lean`
 - `TAKE_ERROR_STEP`: One training step, when the loss pushes the outputs `outputs` by ... `fundamentals-the-perceptron-xor-and-no-free-lunch/perceptron/CrossEntropy.lean`
+- `TAKE_EXTRAGRADIENT_STEP`: One extragradient step of the game with payoff `x * y`: a trial step ... `connection-to-regularisation-losses-and-games/gan-game/GanStepRules.lean`
 - `TAKE_GAME_STEP`: One simultaneous gradient step of the game with payoff `x * y`: the ... `connection-to-regularisation-losses-and-games/two-players/GanGame.lean`
+- `TAKE_GAME_STEP_WITH_TWO_RATES`: One simultaneous step with a rate of its own for each player. `connection-to-regularisation-losses-and-games/gan-game/GanStepRules.lean`
 - `TAKE_GRADIENT_STEP`: One step of gradient descent on the squared error ... `connection-to-the-wind-tunnel/fourier-and-relu-bridge/Kernel.lean`
 - `TAKE_MOMENTUM_STEP`: One step of gradient descent with momentum `momentum`, in a direction ... `fundamentals-strong-directions-first/spectral-bias/Optimisers.lean`
 - `TAKE_NOISING_STEP`: One noising step, on the pair (share of signal, share of noise) of ... `connection-to-ensembles-and-diffusion/mixing/Mixing.lean`
@@ -677,6 +687,13 @@ write the name.
 - `two_layer_hill_exactly`: The hill, exactly. (ch 36)
 - `mirror_image_is_the_same_function`: A mirror image is the same function. (ch 36)
 - `halfway_to_the_mirror_image_everything_is_lost`: Halfway to the mirror image, everything is lost. (ch 36, 38)
+
+#### [MovingAverage.lean](../../book/connection-to-ensembles-and-diffusion/averaging/MovingAverage.lean): A moving average of the weights, and a weight average that overshoots both
+
+- `moving_average_is_a_weighted_sum_of_the_past_weights`: A moving average is a weighted sum of the past weights.
+- `moving_average_shares_add_to_one_minus_decay_to_the_steps`: The shares add to `1 - decay ^ step_count`.
+- `blend_of_two_fits_of_a_product_misses_by_the_product_of_the_gaps`: A blend of two fits of a product misses by the product of the gaps.
+- `blend_of_two_crossed_fits_is_above_the_target`: A blend of two crossed fits is above the target.
 
 ### connection-to-ensembles-and-diffusion/mixing
 
@@ -1154,6 +1171,27 @@ write the name.
 - `LayerRescaling.the_cost_of_shifting_each_layer_by_a_share_of_itself_does_not_change_under_scaling_the_layers`: The cost of shifting each layer by a share of itself does not change when one layer is scaled up ...
 - `LayerRescaling.the_sharpness_of_a_fit_of_two_weights_in_a_row_is_the_sum_of_their_squares`: The sharpness of a fit of two weights in a row is the sum of their squares.
 
+### connection-to-regularisation-losses-and-games/gan-game
+
+#### [GanStepRules.lean](../../book/connection-to-regularisation-losses-and-games/gan-game/GanStepRules.lean): Three other ways to take the steps of the game `x * y`, for the page on the
+
+- `extragradient_step_multiplies_the_distance_by_a_factor`: Extragradient multiplies the distance by a fixed factor.
+- `extragradient_factor_is_below_one_for_a_small_rate`: For a rate between zero and one in size, extragradient moves inward.
+- `alternating_steps_keep_a_tilted_ellipse`: Alternating steps keep a tilted ellipse.
+- `tilted_ellipse_bounds_the_distance`: The tilted ellipse bounds the distance.
+- `tilted_ellipse_is_bounded_by_the_distance`: The tilted ellipse is bounded by the distance.
+- `two_rates_still_spiral_outward`: Two rates still spiral outward.
+
+### connection-to-regularisation-losses-and-games/symmetries-of-the-weights
+
+#### [NormalisedWeights.lean](../../book/connection-to-regularisation-losses-and-games/symmetries-of-the-weights/NormalisedWeights.lean): Weights that feed a normalisation layer: the gradient at rescaled weights, a
+
+- `slope_of_a_scale_invariant_loss_is_divided_by_the_scale`: Longer weights, smaller gradient.
+- `decay_step_at_right_angles_has_this_length`: A step with weight decay, for a gradient at right angles.
+- `length_where_decay_and_the_sideways_step_balance`: Where the length settles.
+- `decay_pulls_two_layers_into_balance`: Decay pulls two layers into balance.
+- `imbalance_factor_is_below_one_in_size_for_small_steps`: For small steps the factor is below one in size.
+
 ### connection-to-regularisation-losses-and-games/symmetry
 
 #### [Reparam.lean](../../book/connection-to-regularisation-losses-and-games/symmetry/Reparam.lean): Flat minima: flatter is farther.
@@ -1213,6 +1251,15 @@ write the name.
 - `ideal_denoiser_blends_two_equally_far_examples`: The ideal denoiser blends counts. (ch 16, 42)
 - `sharp_count_costs_slope`: Being sharp about a count costs slope. (ch 4, 16, 42)
 
+### connection-to-similarity-and-counting/nearness-in-use
+
+#### [NearnessFacts.lean](../../book/connection-to-similarity-and-counting/nearness-in-use/NearnessFacts.lean): Three facts about nearness in use: the error of the nearest neighbour against
+
+- `average_of_squares_is_at_least_the_square_of_the_average`: An average of squares is at least the square of the average, for shares that are at least zero and ...
+- `nearest_neighbour_error_is_at_most_twice_the_best_error`: The nearest neighbour is at most twice as wrong as the best possible rule.
+- `k_means_can_stop_short_of_the_best`: k-means can stop short of the best.
+- `a_change_of_units_changes_the_nearest_neighbour`: Units decide who is nearest.
+
 ### connection-to-similarity-and-counting/neighbours
 
 #### [Neighbours.lean](../../book/connection-to-similarity-and-counting/neighbours/Neighbours.lean): Nearest neighbours, k-means and contrastive learning: three uses of nearness.
@@ -1262,6 +1309,13 @@ write the name.
 - `geometric_series_has_finite_slope`: The series has finite slope when `growth < 1`. (ch 52)
 - `geometric_series_pays_the_slope_tax`: The series pays the slope tax. (ch 52)
 
+### connection-to-the-shape-of-a-network/capacity
+
+#### [StoringManyClasses.lean](../../book/connection-to-the-shape-of-a-network/capacity/StoringManyClasses.lean): Storing every labelling with more than two classes.
+
+- `storing_every_labelling_needs_classes_to_the_inputs_settings`: Storing every labelling needs `class_count ^ input_count` settings.
+- `storing_every_labelling_in_bits_needs_enough_bits`: In bits.
+
 ### connection-to-the-shape-of-a-network/capacity-and-compression
 
 #### [Bottleneck.lean](../../book/connection-to-the-shape-of-a-network/capacity-and-compression/Bottleneck.lean): The information bottleneck, by counting.
@@ -1281,6 +1335,27 @@ write the name.
 - `softmax_bottleneck`: The softmax bottleneck. (ch 35)
 - `some_score_table_cannot_be_matched`: So with more contexts than hidden numbers, some table cannot be made: for one, the table that ...
 
+### connection-to-the-shape-of-a-network/code-length
+
+#### [CodeLengthFacts.lean](../../book/connection-to-the-shape-of-a-network/code-length/CodeLengthFacts.lean): No code shortens many strings, and what a floor under every prediction costs.
+
+- `few_strings_get_a_short_code`: Few strings get a short code.
+- `a_code_shortens_only_a_small_share_of_the_strings`: A code shortens only a small share of the strings.
+- `mixing_in_a_uniform_guess_caps_the_cost_of_a_label`: Mixing in a uniform guess caps the cost of a label.
+
+### connection-to-the-shape-of-a-network/fourier-lift
+
+#### [HalvingTime.lean](../../book/connection-to-the-shape-of-a-network/fourier-lift/HalvingTime.lean): How many steps it takes to halve the error of one wave.
+
+- `halving_the_error_takes_at_least_one_over_twice_the_rate`: Halving takes at least `1 / (2 * rate)` steps.
+- `log_two_over_the_rate_steps_halve_the_error`: `log 2 / rate` steps are enough.
+
+### connection-to-the-shape-of-a-network/information-bottleneck
+
+#### [BitsOfALayer.lean](../../book/connection-to-the-shape-of-a-network/information-bottleneck/BitsOfALayer.lean): A layer of a few numbers of a few bits each cannot carry more labels than it
+
+- `a_right_network_has_no_more_labels_than_its_layer_has_codes`: A right network has no more labels than its layer has codes.
+
 ### connection-to-the-shape-of-a-network/kernel-trick
 
 #### [Capacity.lean](../../book/connection-to-the-shape-of-a-network/kernel-trick/Capacity.lean): Storage capacity: what a network can memorise.
@@ -1289,6 +1364,10 @@ write the name.
 - `too_few_weights_cannot_fit_something`: Too few weights: something cannot be fitted. (ch 35)
 - `memorising_needs_two_to_the_inputs_settings`: Memorising `input_count` answers takes `2 ^ input_count` settings.
 - `memorising_needs_one_bit_per_stored_bit`: One bit for each stored bit. (ch 35)
+
+#### [PushThrough.lean](../../book/connection-to-the-shape-of-a-network/kernel-trick/PushThrough.lean): Ridge regression on the features and ridge regression on the kernel give the
+
+- `ridge_on_features_equals_ridge_on_the_kernel`: Ridge on the features equals ridge on the kernel.
 
 ### connection-to-the-shape-of-a-network/mode-connectivity
 
@@ -1326,6 +1405,44 @@ write the name.
 - `colder_sampler_picks_better_on_average`: A colder sampler picks better answers on average. (ch 16, 40)
 - `snapping_moves_output_at_most_slope_times_distance`: Snapping moves the output by at most slope times distance. (ch 40, 57)
 - `nearest_entry_is_the_gentlest_snap`: The nearest entry is the gentlest snap. (ch 40)
+
+#### [TemperatureAndBoundary.lean](../../book/connection-to-the-shape-of-a-network/network-slope/TemperatureAndBoundary.lean): Temperature does not change a certificate, and the exact distance from a
+
+- `dividing_by_a_temperature_divides_the_slope`: Dividing by a temperature divides the slope.
+- `certificate_does_not_change_with_the_temperature`: A certificate does not change with the temperature.
+- `no_zero_of_a_linear_score_is_nearer_than_score_over_length`: No zero of a linear score is nearer than score over length.
+- `a_zero_of_a_linear_score_is_exactly_score_over_length_away`: A zero of a linear score is exactly score over length away.
+
+### connection-to-the-shape-of-a-network/neural-collapse
+
+#### [NearestMean.lean](../../book/connection-to-the-shape-of-a-network/neural-collapse/NearestMean.lean): The nearest class mean is the class mean with the largest overlap.
+
+- `nearer_mean_is_the_one_with_the_larger_overlap`: The nearer mean is the one with the larger overlap, for two class means of equal length.
+- `class_means_measured_from_their_centre_add_to_zero`: Class means measured from their centre add to zero.
+
+### connection-to-the-shape-of-a-network/position-embeddings
+
+#### [RotaryPositions.lean](../../book/connection-to-the-shape-of-a-network/position-embeddings/RotaryPositions.lean): Rotary positions with many frequencies, the gap one frequency cannot tell
+
+- `rotary_score_with_many_frequencies_depends_on_position_gap`: Rotary positions with many frequencies see only the gap.
+- `one_rotary_frequency_repeats_after_its_period`: One frequency repeats after its period.
+- `rows_never_read_stay_where_they_started`: Rows that are never read stay where they started.
+
+### connection-to-the-shape-of-a-network/radial-basis
+
+#### [BumpSums.lean](../../book/connection-to-the-shape-of-a-network/radial-basis/BumpSums.lean): A sum of bumps: small far from every centre, and with bounded heights when
+
+- `sum_of_bumps_far_from_every_centre_is_small`: Far from every centre, a sum of bumps is small.
+- `heights_are_bounded_when_the_bumps_barely_overlap`: Heights are bounded when the bumps barely overlap.
+- `two_close_points_with_opposite_labels_need_heights_of_label_over_one_minus_overlap`: Two close points with opposite labels.
+
+### connection-to-the-shape-of-a-network/signed-distance
+
+#### [SafeSteps.lean](../../book/connection-to-the-shape-of-a-network/signed-distance/SafeSteps.lean): How far a ray may step without passing through a surface.
+
+- `surface_is_at_least_score_over_slope_away`: The surface is at least `|score| / slope` away.
+- `a_step_shorter_than_score_over_slope_misses_the_surface`: A step shorter than `|score| / slope` misses the surface.
+- `a_step_shorter_than_the_learned_distance_less_its_error_misses_the_surface`: A learned field with a known error.
 
 ### connection-to-the-shape-of-a-network/squiggles-per-parameter
 
@@ -1759,6 +1876,16 @@ write the name.
 - `rounding_moves_each_output_a_little`: Rounding moves each output by at most the rounding error times the size of the features. (ch 24)
 - `rounding_changes_the_slope_a_little`: Rounding changes the slope by at most the rounding error times the stretch of the lift. (ch 24)
 
+### fundamentals-adam-adamw-and-clipping/step-rules
+
+#### [StepRulesTravel.lean](../../book/fundamentals-adam-adamw-and-clipping/step-rules/StepRulesTravel.lean): How far the step rules can move the weights: four statements for the page
+
+- `adam_with_no_memory_ignores_clipping`: Adam with no memory ignores clipping.
+- `adam_step_is_at_most_one_in_size`: One coordinate of a memoryless Adam step is at most one in size.
+- `adam_travel_is_at_most_steps_times_rate_times_root_of_the_weight_count`: Adam's travel.
+- `clipped_steps_needed_for_a_distance`: Clipped steps needed for a distance.
+- `every_fit_is_at_least_the_travel_away`: Every fit is at least the travel away.
+
 ### fundamentals-attention/attention
 
 #### [Attention.lean](../../book/fundamentals-attention/attention/Attention.lean): Attention: a weighted average, and one step of training.
@@ -1782,6 +1909,16 @@ write the name.
 - `depth_merges_the_tokens_at_a_geometric_rate`: Depth merges the tokens at a geometric rate. (ch 16, 37)
 
 ### fundamentals-attention/attention-one-step-of-training
+
+#### [AttentionHeads.lean](../../book/fundamentals-attention/attention-one-step-of-training/AttentionHeads.lean): What one attention head can and cannot do: four statements for the page
+
+- `attention_with_a_halved_skip_still_merges_the_tokens`: A halved skip slows the merging and does not stop it.
+- `a_lead_of_temperature_times_a_log_gives_the_top_score_all_but_the_miss`: The lead that a pick needs.
+- `a_stack_of_linear_heads_is_gradient_descent_from_zero`: A stack of linear heads is gradient descent.
+- `the_smaller_of_two_crossed_products_is_at_most_a_quarter`: The smaller of two crossed products is at most a quarter.
+- `covariance_of_two_bounded_lists_is_at_most_a_quarter_of_the_ranges`: A covariance is at most a quarter of the product of the ranges.
+- `slope_of_a_head_is_the_score_size_times_a_covariance`: The slope of a head is a covariance.
+- `slope_of_a_head_is_at_most_score_size_times_a_quarter_of_the_ranges`: How steep a head can be.
 
 #### [HardChoices.lean](../../book/fundamentals-attention/attention-one-step-of-training/HardChoices.lean): Hard choices: the straight-through trick, a cold softmax, and Hopfield recall.
 
@@ -1901,6 +2038,17 @@ write the name.
 - `holds_at_edge`: On the edge the error keeps its size. (ch 20)
 - `grows_past_edge`: Past the edge the error grows without limit. (ch 20)
 
+#### [SoftLabels.lean](../../book/fundamentals-classification/cross-entropy/SoftLabels.lean): Cross-entropy against labels that are shares: where it is least, and four
+
+- `cross_entropy_of_zero_scores_is_the_log_of_the_class_count`: Zero scores cost `log class_count`.
+- `one_term_is_at_least_label_minus_share`: What is left of a term of the loss after its share of the entropy is taken off, and why it is at ...
+- `cross_entropy_is_at_least_the_entropy_of_the_labels`: The loss is at least the entropy of the labels (Gibbs' inequality).
+- `cross_entropy_equals_the_entropy_where_the_shares_are_the_labels`: Where the shares are the labels, the loss is the entropy.
+- `cross_entropy_equals_the_entropy_only_where_the_shares_are_the_labels`: The loss is the entropy only where the shares are the labels.
+- `where_the_shares_are_the_labels_the_lead_is_the_log_of_the_label_ratio`: What the labels ask of the scores.
+- `push_on_a_score_is_at_most_one`: The push on a score is at most one.
+- `sigmoid_is_the_softmax_of_two_classes`: The sigmoid is a softmax of two classes.
+
 ### fundamentals-convolution/convolution
 
 #### [Convolution.lean](../../book/fundamentals-convolution/convolution/Convolution.lean): Convolution, stride and upsampling.
@@ -1920,12 +2068,30 @@ write the name.
 - `a_strided_signal_fits_any_target_after_a_warp_halved_by_each_stride`: Claim 4 for a strided signal. (ch 34)
 - `strides_bring_a_random_signal_closer_and_leave_its_loss_alone`: Claims 2 and 3 for a strided random signal. (ch 34)
 
+### fundamentals-convolution/convolution-stride-and-upsampling
+
+#### [ConvolutionShift.lean](../../book/fundamentals-convolution/convolution-stride-and-upsampling/ConvolutionShift.lean): A convolution moves with its input, a stride halves the move, and a small
+
+- `convolution_moves_with_its_input`: A convolution moves with its input.
+- `strided_convolution_moves_half_as_far_for_an_even_shift`: After a stride, an even shift moves the output half as far.
+- `keeping_every_second_after_repeating_gives_the_signal_back`: Stride after upsampling by repetition gives the signal back.
+- `small_blur_weakens_a_wave_by_the_squared_cosine_of_its_frequency`: The small blur weakens a wave by `cos² (π * frequency)`.
+
 ### fundamentals-depth-against-width/depth-against-width
 
 #### [KolmogorovArnold.lean](../../book/fundamentals-depth-against-width/depth-against-width/KolmogorovArnold.lean): Kolmogorov–Arnold networks: a learnable curve on an edge is a few folds.
 
 - `edge_curve_is_a_few_folds`: An edge curve is a few folds. (ch 33)
 - `folds_needed_go_as_slope_over_error`: Folds needed go as total slope over error. (ch 33)
+
+### fundamentals-dropout-noise-and-other-regularisers/dropout
+
+#### [DropoutOneFeature.lean](../../book/fundamentals-dropout-noise-and-other-regularisers/dropout/DropoutOneFeature.lean): Dropout with one feature, and what dropout does not see.
+
+- `loss_plus_dropout_penalty_is_a_parabola_around_the_shrunk_weight`: The loss under dropout is a parabola around the shrunk weight.
+- `dropout_with_one_feature_is_least_at_the_shrunk_weight`: Dropout with one feature is least at the shrunk weight.
+- `usual_mask_shrinks_the_least_squares_weight_by_the_keep_share`: The usual mask shrinks by the keep share.
+- `dropout_loss_does_not_see_a_rescaling_of_a_feature`: Dropout does not see a rescaling of a feature.
 
 ### fundamentals-dropout-noise-and-other-regularisers/dropout-and-noise
 
@@ -2097,6 +2263,11 @@ write the name.
 - `total_log_loss_on_a_line_is_at_most_the_blend`: One valley.
 - `no_hill_between_two_settings`: No hill between two settings. (ch 26)
 - `budget_of_movement_buys_its_share_of_log_loss`: A budget of movement buys at least its share.
+
+#### [XorWithReLUs.lean](../../book/fundamentals-the-perceptron-xor-and-no-free-lunch/perceptron/XorWithReLUs.lean): XOR with ReLUs: two are enough, one is not.
+
+- `two_relus_split_xor`: Two ReLUs split XOR.
+- `one_relu_does_not_split_xor`: One ReLU does not split XOR, whatever its two weights, its bias, the weight on its output and the ...
 
 ### fundamentals-the-perceptron-xor-and-no-free-lunch/the-perceptron
 

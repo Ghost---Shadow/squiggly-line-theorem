@@ -1,4 +1,4 @@
-"""Check that every chapter has what PROGRESS.md "What every chapter has" asks for.
+"""Check that every chapter has what progress/PROGRESS.md "What every chapter has" asks for.
 
     python book/tools/check_chapter_standard.py                      # every chapter
     python book/tools/check_chapter_standard.py 17 50                # only these numbers

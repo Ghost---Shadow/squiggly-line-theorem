@@ -1,0 +1,192 @@
+{
+ "C1": {
+  "passed": true,
+  "largest_gap": 7.031236923039598e-16
+ },
+ "C1_control_fails": {
+  "passed": true,
+  "largest_gap": 0.5308813526001747
+ },
+ "C2": {
+  "passed": true,
+  "largest_gap": 7.204755565097299e-16
+ },
+ "C2_control_fails": {
+  "passed": true,
+  "largest_gap": 0.48357273800286266
+ },
+ "C3": {
+  "passed": true,
+  "largest_gap": 8.682915481923089e-16
+ },
+ "C3_control_fails": {
+  "passed": true,
+  "largest_gap": 0.9692297321438518
+ },
+ "C4": {
+  "passed": true,
+  "largest_relative_error": 0.0015774277083335651
+ },
+ "C4_control_fails": {
+  "passed": true,
+  "smallest_relative_error": 0.2365153428497944
+ },
+ "C5": {
+  "passed": true,
+  "largest_gap": 7.429929193603419e-16
+ },
+ "C5_control_fails": {
+  "passed": true,
+  "smallest_gap": 0.10573752478426064
+ },
+ "C6": {
+  "passed": true,
+  "largest_slope_over_bound": 0.7506111931310947
+ },
+ "C6_control_fails": {
+  "passed": true,
+  "fits_that_break_the_wrong_bound": 180,
+  "fits": 180,
+  "median_slope_at_rate_0": 249.97049624497188,
+  "median_slope_at_rate_half": 3.8173246982002746
+ },
+ "H1_rate_0.2": {
+  "passed": true,
+  "weight_decay": 0.5,
+  "distance": 0.0007252504155250004
+ },
+ "H1_control_fails_rate_0.2": {
+  "passed": true,
+  "distance": 0.14821296330186637
+ },
+ "H1_rate_0.5": {
+  "passed": true,
+  "weight_decay": 2.0,
+  "distance": 0.0021546485088381278
+ },
+ "H1_control_fails_rate_0.5": {
+  "passed": true,
+  "distance": 0.3679734879642646
+ },
+ "H2_one_decay_is_not_enough": {
+  "passed": true,
+  "best_distance": 0.37908066961192255,
+  "best_decay": 58.21032177708716
+ },
+ "H2_standardised": {
+  "passed": true,
+  "distance": 2.989383298317697e-16
+ },
+ "H3": {
+  "passed": true,
+  "largest_miss": 0.01333333333333342,
+  "falls_with_n": true,
+  "table": {
+   "noise 0.5, n 40": {
+    "predicted": 0.111,
+    "best": 0.12,
+    "error_at_best": 0.43,
+    "error_at_0": 0.509,
+    "error_at_0.5": 0.618
+   },
+   "noise 0.5, n 160": {
+    "predicted": 0.03,
+    "best": 0.035,
+    "error_at_best": 0.285,
+    "error_at_0": 0.286,
+    "error_at_0.5": 0.527
+   },
+   "noise 0.5, n 640": {
+    "predicted": 0.008,
+    "best": 0.005,
+    "error_at_best": 0.258,
+    "error_at_0": 0.258,
+    "error_at_0.5": 0.508
+   },
+   "noise 2.0, n 40": {
+    "predicted": 0.667,
+    "best": 0.68,
+    "error_at_best": 4.7,
+    "error_at_0": 8.116,
+    "error_at_0.5": 4.784
+   },
+   "noise 2.0, n 160": {
+    "predicted": 0.333,
+    "best": 0.345,
+    "error_at_best": 4.346,
+    "error_at_0": 4.587,
+    "error_at_0.5": 4.383
+   },
+   "noise 2.0, n 640": {
+    "predicted": 0.111,
+    "best": 0.115,
+    "error_at_best": 4.113,
+    "error_at_0": 4.129,
+    "error_at_0.5": 4.285
+   }
+  }
+ },
+ "H4_small_shares": {
+  "passed": true,
+  "median_relative_error": 0.002163927236598553,
+  "all_scales": {
+   "0.03": 0.0001962864587883109,
+   "0.1": 0.002163927236598553,
+   "0.3": 0.021877598149854023,
+   "1.0": 0.23684919921481185,
+   "3.0": 0.9344391542059127
+  }
+ },
+ "H4_large_shares": {
+  "passed": true,
+  "median_relative_error": 0.9344391542059127
+ },
+ "H4_confidence_factor": {
+  "0.03": 0.9989964650081807,
+  "0.1": 0.9898183730289627,
+  "0.3": 0.8942315938525374,
+  "1.0": 0.38634585826454615,
+  "3.0": 0.010287321595308895
+ },
+ "H5_dropout_unchanged": {
+  "passed": true,
+  "gap": 1.9633808739981928e-16
+ },
+ "H5_control_length_changes": {
+  "passed": true,
+  "before": 50.90877504458952,
+  "after": 399.2372541064057
+ },
+ "H6": {
+  "passed": true,
+  "ratio_at_15": 2.0028923019290286,
+  "ratio_at_200": 1.2010761827898013,
+  "ratio_at_1000": 1.0844232426656264
+ },
+ "P1": {
+  "passed": true,
+  "largest_gap": 7.629969803207515e-07,
+  "lowest_margin": 1.8028067927389202e-10
+ },
+ "P1_control_fails": {
+  "passed": true,
+  "largest_gap": 0.7540401153308613
+ },
+ "P2": {
+  "passed": true,
+  "largest_gap": 2.6329991381635054e-08
+ },
+ "P2_control_fails": {
+  "passed": true,
+  "largest_gap": 19.00000019923096
+ },
+ "P3": {
+  "passed": true,
+  "largest_gap": 4.3759816625105435e-16
+ },
+ "P3_control_fails": {
+  "passed": true,
+  "weight_decay": 1.8492220029439335,
+  "not_divided": 18.130822680633948
+ }
+}

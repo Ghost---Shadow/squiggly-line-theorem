@@ -1,17 +1,18 @@
 """Redraw the progress bar under the title of README.md, and the burn-down
-chart in PROGRESS.md.
+chart in progress/PROGRESS.md.
 
-The bar is counted from the checklist in PROGRESS.md. Each item counts the
-same:
+The bar is counted from the checklist: the open items in progress/PROGRESS.md and the
+items that are done, which `scripts/shard_progress.py` moves to weekly files
+in `progress/`. Each item counts the same:
 
     - [x] an item that is done               counts 1
     - [ ] an item that is not done           counts 0
     - [ ] an item that is part done (3 of 8) counts 3 / 8
 
 The burn-down chart plots the items still to do against the date. Its points
-come from git: the checklist as it stood in each commit that changed it, and
-one more point for today when the file has changes that are not committed
-yet. The project is worked on one day a week (WORKING_DAYS_PER_WEEK), so the
+come from git: the checklist (PROGRESS.md and the weekly files together) as
+it stood in each commit that changed it, and one more point for today when
+the files have changes that are not committed yet. The project is worked on one day a week (WORKING_DAYS_PER_WEEK), so the
 pace is the number of items ticked per working day: a working day is a date
 on which at least one item was ticked. It counts only commits
 that left the number of items as it was, because a commit that adds or
@@ -38,7 +39,9 @@ from pathlib import Path
 
 REPOSITORY = Path(__file__).resolve().parent.parent
 README = REPOSITORY / "README.md"
-CHECKLIST = REPOSITORY / "PROGRESS.md"
+DONE_FOLDER = REPOSITORY / "progress"  # the checklist, and the weekly files of the items that are done
+CHECKLIST = DONE_FOLDER / "PROGRESS.md"
+CHECKLIST_PATH = "progress/PROGRESS.md"  # as git and the README name it
 CHART = REPOSITORY / "book" / "notes" / "burndown.svg"
 BAR_CELLS = 20
 WORKING_DAYS_PER_WEEK = 1  # the project is worked on one day a week
@@ -96,16 +99,35 @@ def run_git(*arguments: str) -> str:
     return done.stdout if done.returncode == 0 else ""
 
 
+def read_whole_checklist_at(commit: str) -> str:
+    """PROGRESS.md and the weekly files of done items, as they stood in a commit."""
+    text = run_git("show", f"{commit}:{CHECKLIST_PATH}")
+    if not text:  # before the checklist moved into the folder `progress/`
+        text = run_git("show", f"{commit}:{CHECKLIST.name}")
+    if not text:  # before the checklist moved out of the README
+        text = run_git("show", f"{commit}:{README.name}")
+    for name in run_git("ls-tree", "--name-only", commit, f"{DONE_FOLDER.name}/").split():
+        if name != CHECKLIST_PATH:
+            text += "\n" + run_git("show", f"{commit}:{name}")
+    return text
+
+
+def read_whole_checklist_now() -> str:
+    """PROGRESS.md and the weekly files of done items, as they stand on disk."""
+    text = CHECKLIST.read_text(encoding="utf-8")
+    for path in sorted(DONE_FOLDER.glob("progress-*.md")):
+        text += "\n" + path.read_text(encoding="utf-8")
+    return text
+
+
 def read_history(todays_text: str) -> list[Point]:
     """One point per commit that changed the checklist, oldest first."""
     log = run_git("log", "--reverse", "--format=%H %aI", "--",
-                  CHECKLIST.name, README.name)
+                  CHECKLIST.name, README.name, DONE_FOLDER.name)  # the old place, the bar, the folder
     points: list[Point] = []
     for line in log.splitlines():
         commit, moment_text = line.split()
-        text = run_git("show", f"{commit}:{CHECKLIST.name}")
-        if not text:  # before the checklist moved out of the README
-            text = run_git("show", f"{commit}:{README.name}")
+        text = read_whole_checklist_at(commit)
         point = point_from(datetime.fromisoformat(moment_text), text)
         if point is None:
             continue
@@ -114,7 +136,7 @@ def read_history(todays_text: str) -> list[Point]:
         ):
             continue  # nothing about the checklist changed in this commit
         points.append(point)
-    committed = run_git("show", f"HEAD:{CHECKLIST.name}")
+    committed = read_whole_checklist_at("HEAD")
     if committed != todays_text:
         now_point = point_from(datetime.now().astimezone(), todays_text)
         if now_point is not None and (now_point.items_left, now_point.item_count) != (
@@ -199,8 +221,8 @@ def draw_bar_line(scores: list[float], points: list[Point]) -> str:
     eta_text = f"**ETA {eta:%Y-%m-%d}**" if eta else "ETA unknown"
     return (
         f"`{bar}` **{round(100 * share_done)}% done** · {eta_text} "
-        f"([what this counts]({CHECKLIST.name}), "
-        f"[burn-down]({CHECKLIST.name}#burn-down))\n"
+        f"([what this counts]({CHECKLIST_PATH}), "
+        f"[burn-down]({CHECKLIST_PATH}#burn-down))\n"
     )
 
 
@@ -302,7 +324,7 @@ def draw_chart_block(points: list[Point]) -> str:
             )
     return (
         "![Burn-down chart: items still to do against the date, with the "
-        "straight line to zero](book/notes/burndown.svg)\n\n"
+        "straight line to zero](../book/notes/burndown.svg)\n\n"
         f"{verdict} As of {as_of:%Y-%m-%d}. The blue line is read from git "
         f"(every commit that changed this list); the dashed line is the "
         f"straight line to zero at that pace. When items are added to the "
@@ -321,10 +343,11 @@ def main() -> None:
     sys.stdout.reconfigure(encoding="utf-8")  # the Windows console is not UTF-8
     readme_text = README.read_text(encoding="utf-8")
     checklist_text = CHECKLIST.read_text(encoding="utf-8")
-    scores = read_scores(checklist_text)
+    whole_checklist_text = read_whole_checklist_now()
+    scores = read_scores(whole_checklist_text)
     if not scores:
         sys.exit(f"{CHECKLIST.name} has no checklist items")
-    points = read_history(checklist_text)
+    points = read_history(whole_checklist_text)
     bar_line = draw_bar_line(scores, points)
     new_readme = replace_block(readme_text, BAR_BLOCK, bar_line, "progress-bar")
     new_checklist = replace_block(checklist_text, CHART_BLOCK,

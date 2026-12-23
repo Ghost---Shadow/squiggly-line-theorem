@@ -1,0 +1,511 @@
+{
+ "rounding_changes_the_slope_a_little": {
+  "passed": true,
+  "largest_ratio": 0.8917166981194733,
+  "aligned_ratio": 1.0,
+  "stretch_L": 14.2828568570857
+ },
+ "control: slope bound without the stretch is broken": {
+  "passed": true,
+  "largest_ratio": 12.73626195631354
+ },
+ "rounding_moves_each_output_a_little": {
+  "passed": true,
+  "largest_ratio": 0.8862909552402486,
+  "aligned_ratio": 0.9999999999999998,
+  "feature_size": 2.8284271247461903
+ },
+ "control: output bound without the feature size is broken": {
+  "passed": true,
+  "largest_ratio": 2.82842712474619
+ },
+ "adam_step_is_the_sign_of_the_gradient": {
+  "passed": true,
+  "largest_error": 2.220446049250313e-16
+ },
+ "control: with eps=1e-8 and gradient 1e-10 the step is not the sign": {
+  "passed": true,
+  "error": 0.9900990099009901
+ },
+ "adam_step_ignores_the_loss_scale": {
+  "passed": true,
+  "largest_change": 3.3306690738754696e-16
+ },
+ "control: plain descent step changes with the loss scale": {
+  "passed": true,
+  "change_at_1000": 3171.6057534467827
+ },
+ "adam_moves_every_coordinate_the_same_distance": {
+  "passed": true,
+  "largest_error": 2.220446049250313e-16
+ },
+ "control: a coordinate with zero gradient moves 0": {
+  "passed": true,
+  "move": 0.0
+ },
+ "sign_step_closes_a_gap_by_the_learning_rate": {
+  "passed": true,
+  "largest_error": 0.0
+ },
+ "control: rate above the gap breaks the identity": {
+  "passed": true,
+  "largest_error": 38.08593969169882
+ },
+ "sign_step_runs": {
+  "0.01": [
+   3.0,
+   2.5,
+   2.0,
+   1.5,
+   1.0,
+   0.5,
+   0.0
+  ],
+  "1.0": [
+   3.0,
+   2.5,
+   2.0,
+   1.5,
+   1.0,
+   0.5,
+   0.0
+  ],
+  "100.0": [
+   3.0,
+   2.5,
+   2.0,
+   1.5,
+   1.0,
+   0.5,
+   0.0
+  ]
+ },
+ "adamw_with_no_gradient_after_many_steps": {
+  "passed": true,
+  "relative_error": 5.551115123125783e-16,
+  "share_left_after_10": 0.5987369392383786
+ },
+ "control: decay inside Adam does not follow the formula": {
+  "passed": true,
+  "smallest_relative_error": 1.000000000000102
+ },
+ "adamw_with_no_gradient_shrinks_every_weight": {
+  "passed": true,
+  "spread": 2.220446049250313e-16,
+  "ratio": 0.95
+ },
+ "control: decay inside Adam has no common ratio": {
+  "passed": true,
+  "spread": 99.9999
+ },
+ "adamw_shrinks_then_steps": {
+  "passed": true,
+  "largest_error": 5.551115123125783e-17
+ },
+ "control: decay inside Adam differs": {
+  "passed": true,
+  "largest_difference": 0.5449314880950382
+ },
+ "adamw_decay_does_not_depend_on_loss_scale": {
+  "passed": true,
+  "change_at_1000": 5.551115123125783e-17
+ },
+ "control: decay inside Adam changes with the loss scale": {
+  "passed": true,
+  "change_at_1000": 0.20000000000000018
+ },
+ "decay_inside_adam_is_rescaled_away": {
+  "passed": true,
+  "largest_error": 3.552713678800501e-15
+ },
+ "control: the AdamW move varies with the decay": {
+  "passed": true,
+  "spread_over_rate": 212.70052346175012
+ },
+ "decay_inside_adam_moves_every_weight_alike": {
+  "passed": true,
+  "move_of_4": 0.10000000000000009,
+  "move_of_01": 0.10000000000000002
+ },
+ "control: plain descent with a penalty moves them in ratio 40": {
+  "passed": true,
+  "ratio": 40.0
+ },
+ "scaling_the_loss_inside_adam_is_scaling_the_decay": {
+  "passed": true,
+  "largest_error": 5.551115123125783e-17
+ },
+ "control: the decay left unchanged gives a different step": {
+  "passed": true,
+  "largest_difference": 0.20000000000000018
+ },
+ "clipping_caps_the_travel": {
+  "passed": true,
+  "largest_random_ratio": 1.0000000000000004,
+  "aligned_ratio": 0.999999999999998
+ },
+ "control: unclipped travel goes above the cap": {
+  "passed": true,
+  "ratio": 25.0
+ },
+ "clipped_gradient_is_at_most_the_limit": {
+  "passed": true,
+  "largest_ratio": 1.0000000000000002,
+  "largest_gap_to_torch": 4.988936787020394e-07
+ },
+ "control: unclipped lengths go above the limit": {
+  "passed": true,
+  "ratio": 21067.124039002658
+ },
+ "gradient_within_the_limit_is_left_alone": {
+  "passed": true,
+  "largest_change": 0.0
+ },
+ "control: a longer gradient is changed": {
+  "passed": true,
+  "smallest_change": 1.0200000000000002
+ },
+ "confining_the_weights_never_shortens_the_trip": {
+  "passed": true,
+  "smallest_ratio": 1.0000693981165172,
+  "median_ratio": 1.322611492827053
+ },
+ "control: an embedding that does not keep lengths breaks it": {
+  "passed": true,
+  "share_below_one": 1.0
+ },
+ "more_weights_never_move_the_fit_away": {
+  "passed": true,
+  "largest_ratio": 0.999995641426595
+ },
+ "control: new weights starting away from zero can lengthen the trip": {
+  "passed": true,
+  "largest_ratio": 4.689701007123178
+ },
+ "H1: descent waits for the weak direction, Adam does not": {
+  "passed": true,
+  "gd_steps": [
+   29,
+   157,
+   15766
+  ],
+  "adam_steps": [
+   163,
+   163,
+   163
+  ],
+  "gd_weak_over_strong": 543.6551724137931,
+  "adam_weak_over_strong": 1.0
+ },
+ "H2: the speed-up needs coordinates and directions to line up": {
+  "passed": true,
+  "rotated_median_steps": 9606.5,
+  "aligned_steps": 163,
+  "ratio": 58.93558282208589,
+  "rotated_min": 1432,
+  "rotated_max": 10013
+ },
+ "H3 as first written (clean signal): defined in every draw, and Adam at least 3 times more": {
+  "passed": false,
+  "draws_defined": 16,
+  "share_gd": 0.025032334593598216,
+  "share_adam": 0.6395101810608117
+ },
+ "H3b: Adam has fitted at least 3 times more of the high-direction noise": {
+  "passed": true,
+  "draws_defined": 20,
+  "share_gd": 0.02225842103830411,
+  "share_adam": 0.6321688488763617,
+  "step_gd": 6.0,
+  "step_adam": 139.5,
+  "best_error_gd": 0.007789025861808999,
+  "best_error_adam": 0.06421233864094672
+ },
+ "H3b_final_error": {
+  "gd": 0.0797429842920127,
+  "adam": 0.09315852263687491
+ },
+ "H4: inside and outside differ with real Adam": {
+  "passed": true,
+  "lost_ratio_inside": 1.0816535470698343,
+  "lost_ratio_adamw": 39.99999999999991,
+  "relative_change_adamw": 1.2484769085126626e-09,
+  "relative_change_inside": 0.11095297642430026
+ },
+ "H5a: clipping changes no memoryless Adam step": {
+  "passed": true,
+  "largest_change": 3.3306690738754696e-16
+ },
+ "H5b: one bad step halves Adam's progress unless clipped": {
+  "passed": true,
+  "unclipped": 0.024193973231898168,
+  "clipped": 0.9748069068869979
+ },
+ "H6: rank-4 training generalises when the update has rank 4 and cannot fit when it has not": {
+  "passed": false,
+  "test_full_rank4": 0.5131766088656065,
+  "test_low_rank4": 0.6434309131838236,
+  "train_low_rank4": 3.2287573191763213e-16,
+  "train_low_rank32": 0.5228719271639858,
+  "test_low_rank32": 0.7371649222449042,
+  "test_full_rank32": 0.48010148179543427,
+  "length_low_rank4": 23.513176003334408,
+  "length_full_rank4": 21.97864539271106
+ },
+ "H6_rows": [
+  {
+   "true_rank": 4,
+   "seed": 0,
+   "test_full": 0.6586023371384594,
+   "test_low": 0.6943975770032385,
+   "train_low": 3.2416516003736625e-16,
+   "length_low": 21.813592988594447,
+   "length_full": 20.394398025507908
+  },
+  {
+   "true_rank": 4,
+   "seed": 1,
+   "test_full": 0.5040637589096594,
+   "test_low": 0.5850906588805855,
+   "train_low": 2.6987951240916986e-16,
+   "length_low": 20.566970385591954,
+   "length_full": 19.33127345937385
+  },
+  {
+   "true_rank": 4,
+   "seed": 2,
+   "test_full": 0.5300636878754038,
+   "test_low": 0.6434309131838236,
+   "train_low": 3.2287573191763213e-16,
+   "length_low": 26.12410865168742,
+   "length_full": 23.870778982385424
+  },
+  {
+   "true_rank": 4,
+   "seed": 3,
+   "test_full": 0.5131766088656065,
+   "test_low": 0.6453687251697464,
+   "train_low": 3.124840929495886e-16,
+   "length_low": 23.513176003334408,
+   "length_full": 21.97864539271106
+  },
+  {
+   "true_rank": 4,
+   "seed": 4,
+   "test_full": 0.5085697378591804,
+   "test_low": 0.493870925508401,
+   "train_low": 3.233180817522826e-16,
+   "length_low": 25.587292003694596,
+   "length_full": 23.578924846591025
+  },
+  {
+   "true_rank": 32,
+   "seed": 0,
+   "test_full": 0.48539497618655203,
+   "test_low": 0.7359983017095194,
+   "train_low": 0.51821790784694,
+   "length_low": 18.570400336796506,
+   "length_full": 22.80966351058586
+  },
+  {
+   "true_rank": 32,
+   "seed": 1,
+   "test_full": 0.48010148179543427,
+   "test_low": 0.7571326934253184,
+   "train_low": 0.5386950646393329,
+   "length_low": 19.689079642130295,
+   "length_full": 24.113002563141478
+  },
+  {
+   "true_rank": 32,
+   "seed": 2,
+   "test_full": 0.5029578292120536,
+   "test_low": 0.7526531525740511,
+   "train_low": 0.5228719271639858,
+   "length_low": 18.19648791945381,
+   "length_full": 22.653840871198078
+  },
+  {
+   "true_rank": 32,
+   "seed": 3,
+   "test_full": 0.4793939454964611,
+   "test_low": 0.7371649222449042,
+   "train_low": 0.5764680340815137,
+   "length_low": 18.466879642910577,
+   "length_full": 23.594767573670406
+  },
+  {
+   "true_rank": 32,
+   "seed": 4,
+   "test_full": 0.44865736660446837,
+   "test_low": 0.6624815744877194,
+   "train_low": 0.4895391809185165,
+   "length_low": 21.85856193126906,
+   "length_full": 25.489030220721506
+  }
+ ],
+ "H6b: with enough noisy inputs, rank 4 halves the test error when the update has rank 4": {
+  "passed": true,
+  "test_full_rank4": 0.0073009590140147695,
+  "test_low_rank4": 0.001321901551874101,
+  "test_full_rank32": 0.007625151600976598,
+  "test_low_rank32": 0.5150921695768218
+ },
+ "H6b_rows": [
+  {
+   "true_rank": 4,
+   "seed": 0,
+   "test_full": 0.0073009590140147695,
+   "test_low": 0.001321901551874101
+  },
+  {
+   "true_rank": 4,
+   "seed": 1,
+   "test_full": 0.00814575895063011,
+   "test_low": 0.0014157306860008941
+  },
+  {
+   "true_rank": 4,
+   "seed": 2,
+   "test_full": 0.0054237114744641775,
+   "test_low": 0.0009924233943385827
+  },
+  {
+   "true_rank": 4,
+   "seed": 3,
+   "test_full": 0.008038555801164965,
+   "test_low": 0.0016520689447518159
+  },
+  {
+   "true_rank": 4,
+   "seed": 4,
+   "test_full": 0.005614472859401147,
+   "test_low": 0.0012788649994331226
+  },
+  {
+   "true_rank": 32,
+   "seed": 0,
+   "test_full": 0.00811297131939676,
+   "test_low": 0.49566250256715166
+  },
+  {
+   "true_rank": 32,
+   "seed": 1,
+   "test_full": 0.0085484041245068,
+   "test_low": 0.4923554093069712
+  },
+  {
+   "true_rank": 32,
+   "seed": 2,
+   "test_full": 0.0073563900283818255,
+   "test_low": 0.5693928999708253
+  },
+  {
+   "true_rank": 32,
+   "seed": 3,
+   "test_full": 0.007625151600976598,
+   "test_low": 0.5446400776751132
+  },
+  {
+   "true_rank": 32,
+   "seed": 4,
+   "test_full": 0.007280087177090627,
+   "test_low": 0.5150921695768218
+  }
+ ],
+ "H7: a stretched lift damages the slope, not the outputs": {
+  "passed": true,
+  "output_damage_ratio": 0.8143209533276955,
+  "slope_damage_ratio": 10.01516560456724,
+  "output_k2": 0.042489590732531765,
+  "output_k32": 0.034600164031818884,
+  "slope_k2": 0.06492127015581481,
+  "slope_k32": 0.6501972718693342
+ },
+ "H8: the error is multiplied by at most the later slopes": {
+  "passed": true,
+  "largest_ratio": 0.08280630977573593,
+  "median_ratio": 0.023346934051476708,
+  "later_product": 26.999999999999986
+ },
+ "control: without the product of later slopes the bound is broken": {
+  "passed": true,
+  "largest_ratio": 2.23577036394487
+ },
+ "adam_step_is_at_most_one_in_size": {
+  "passed": true,
+  "largest": 1.0000000000000002
+ },
+ "control: 'at most 0.5' is false": {
+  "passed": true,
+  "largest": 1.0000000000000002
+ },
+ "adam_travel_is_at_most_steps_times_rate_times_root_of_the_weight_count": {
+  "passed": true,
+  "largest_ratio": 1.0000000000000042,
+  "smallest_aligned_ratio": 1.0
+ },
+ "control: the cap without the root of the weight count is broken": {
+  "passed": true,
+  "ratio_n10": 3.1622776601683817,
+  "ratio_n1000": 31.622776601683796
+ },
+ "clipped_steps_needed_for_a_distance": {
+  "passed": true,
+  "smallest_ratio": 1.04,
+  "aligned_steps": [
+   3,
+   5,
+   10,
+   25,
+   50,
+   100
+  ],
+  "bound_rounded_up": [
+   3.0,
+   5.0,
+   10.0,
+   25.0,
+   50.0,
+   100.0
+  ],
+  "cases": 1193
+ },
+ "control: unclipped runs get there in fewer steps": {
+  "passed": true,
+  "unclipped_steps": [
+   1,
+   1,
+   1,
+   1,
+   2,
+   4
+  ]
+ },
+ "adam_with_no_memory_ignores_clipping": {
+  "passed": true,
+  "largest_change": 3.3306690738754696e-16
+ },
+ "control (a): a negative limit changes the steps by 2": {
+  "passed": true,
+  "largest_change": 2.0000000000000004
+ },
+ "control (b): with memory, clipping changes the weights": {
+  "passed": true,
+  "relative_difference": 0.6596913222733566,
+  "without_memory": 0.0
+ },
+ "every_fit_is_at_least_the_travel_away": {
+  "passed": true,
+  "smallest_ratio": 1.0109065073739973,
+  "smallest_null": 1.0109065073739973,
+  "smallest_mask": 1.3568666322643257,
+  "smallest_rank4": 1.0639221688532323,
+  "median_mask": 2.585872352354286,
+  "median_rank4": 1.0698191623371045
+ },
+ "control: weights that do not fit can be nearer": {
+  "passed": true,
+  "largest_ratio": 0.9000000000000004
+ }
+}

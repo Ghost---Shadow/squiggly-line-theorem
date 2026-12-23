@@ -8,7 +8,7 @@ statement have not been checked one by one against those files.
 
 Written on 2 Dec 2026, as step 1 ("Plain English") of section J of
 [the proposal of 1 Dec 2026](../../proposals/proposal-20261201.md). The items are under
-"The heat equation (section J)" in [PROGRESS.md](../../../PROGRESS.md).
+"The heat equation (section J)" in [PROGRESS.md](../../../progress/PROGRESS.md).
 
 **Status of every statement below: argued.** The proof is written out in plain English and
 every constant was checked with numbers (script and numbers under "The numbers"). None of it is in

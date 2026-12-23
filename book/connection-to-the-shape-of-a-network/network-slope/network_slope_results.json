@@ -1,0 +1,416 @@
+{
+ "hand": {
+  "score": 1.8000000000000003,
+  "slope": 3.0,
+  "certified": 0.6000000000000001,
+  "true_distance": 0.7276068751117144,
+  "first_layer_divided": 0.6000000000000001,
+  "temperature_2": 0.6000000000000001,
+  "share_T1": 0.8581489350995123,
+  "share_T4": 0.610639233949222
+ },
+ "sandwich": {
+  "points": 600,
+  "worst_violation": -0.0004546194457062222,
+  "control_worst_violation": 1.1564125669448706,
+  "median_nearest_over_vertical": 0.950223451323392
+ },
+ "product": {
+  "max_ratio": 0.9022022442016937,
+  "medians_by_depth": [
+   0.8367415386007498,
+   0.3349069645806174,
+   0.13675896216467748,
+   0.05455505553493624,
+   0.023609733250453735,
+   0.008161748176901972
+  ],
+  "control_ratio": 4.0
+ },
+ "relu": {
+  "max_ratio": 1.0,
+  "control": 2.0
+ },
+ "layer": {
+  "max_ratio": 0.9999999998300745,
+  "control_max": 2.9999999994902233
+ },
+ "back": {
+  "reverse_max": 0.0,
+  "reverse_control": 3.3756969253134272,
+  "grad_max": 1.0000000000000007,
+  "grad_median": 0.9999469074228432,
+  "grad_control_max": 3.024924688186814
+ },
+ "flip": {
+  "plain": {
+   "accuracy": 0.9577464788732394,
+   "hidden_product": 29.229171722084047,
+   "images": 476,
+   "median_certified": 0.1969540784509057,
+   "median_attack": 0.405029296875,
+   "median_ratio": 2.0400619216951026,
+   "smallest_gap": 0.0031649939573311,
+   "largest_certified": 0.383277711321993,
+   "share_certified_at_0p5": 0.0,
+   "median_image_length": 3.8608613028701253
+  },
+  "weight decay": {
+   "accuracy": 0.9557344064386318,
+   "hidden_product": 25.074591409174733,
+   "images": 475,
+   "median_certified": 0.1948171251389132,
+   "median_attack": 0.39501953125,
+   "median_ratio": 2.0344565057853856,
+   "smallest_gap": 0.0029703986091850695,
+   "largest_certified": 0.35905225928591883,
+   "share_certified_at_0p5": 0.0,
+   "median_image_length": 3.8608613028701253
+  },
+  "spectral norm": {
+   "accuracy": 0.9798792756539235,
+   "hidden_product": 0.9999999999999994,
+   "images": 487,
+   "median_certified": 0.4546190234736244,
+   "median_attack": 0.5654296875,
+   "median_ratio": 1.232684190118563,
+   "smallest_gap": 0.0026352559007010775,
+   "largest_certified": 0.898738654092694,
+   "share_certified_at_0p5": 0.3942505133470226,
+   "median_image_length": 3.8608613028701253
+  }
+ },
+ "linear": {
+  "median_exact": 0.40369034251283414,
+  "median_attack": 0.40380859375,
+  "median_ratio": 1.0006744874497362,
+  "control_share": 1.0
+ },
+ "nudge": {
+  "dims": [
+   1,
+   4,
+   16,
+   64,
+   256,
+   1024,
+   4096
+  ],
+  "worst": [
+   7.429907392089767e-05,
+   0.0025052830252486865,
+   0.011460254651506397,
+   0.04820942604017604,
+   0.1926068344801156,
+   0.8521706183944626,
+   3.256972879453063
+  ],
+  "random": [
+   7.429907392089767e-05,
+   0.0025052830252486865,
+   0.010607858705590296,
+   0.025842282312213215,
+   0.059987496758738906,
+   0.12222506768237096,
+   0.2586842000146051
+  ],
+  "max_error": 7.673491706512847e-16,
+  "control_max_error": 1.662942461770435,
+  "corner_ratio": 1.0,
+  "over_ratio": 1.05
+ },
+ "share_order": {
+  "disagreements": 0,
+  "control": 10000
+ },
+ "ranking": {
+  "changed": 0,
+  "control_changed": 21,
+  "images": 497
+ },
+ "calibration": {
+  "T": 2.160085100103086,
+  "nll_before": 0.21878877348447856,
+  "nll_after": 0.14018157784244112,
+  "ece_before": 0.03916259957568184,
+  "ece_after": 0.012315115880188812,
+  "radius_change": 9.834488264915398e-16,
+  "predictions_changed": 0,
+  "mean_confidence_before": 0.98852439452495,
+  "mean_confidence_after": 0.9614517403301809,
+  "accuracy": 0.9577464788732394
+ },
+ "cross": {
+  "worst": -1.0882003570818213e-08,
+  "control_worst": 710.8474994936632
+ },
+ "colder": {
+  "worst_fall": 0.0,
+  "control_worst_fall": 0.09580485199802835,
+  "worst_entropy_rise": -3.2115376153907416e-09
+ },
+ "cold": {
+  "worst": -1.3008442863305769e-11,
+  "control_worst": 0.4178932182003628
+ },
+ "spectral": {
+  "max_error": 6.661338147750939e-16,
+  "zero_size": 0.0,
+  "trained_sizes": [
+   0.9999999999999999,
+   0.9999999999999996,
+   1.0000000000000002
+  ],
+  "plain_sizes": [
+   4.908398693869405,
+   5.954930221660949,
+   2.438845445015719
+  ],
+  "decay_sizes": [
+   4.447136673966733,
+   5.638367616619445,
+   2.2514707304791277
+  ]
+ },
+ "critic": {
+  "max_ratio": 0.9038928927607586,
+  "control_max": 1.818428791623988
+ },
+ "field": {
+  "max_ratio": 0.9999999999633314,
+  "control_max": 3.15793293981372
+ },
+ "codebook": {
+  "max_ratio": 0.9381329441870434,
+  "control_half": 2.0000000000000004,
+  "nearest_max": 0.8174439643403658,
+  "farthest_max": 20.038900508971768
+ },
+ "cooling": {
+  "slope_ratio": 0.20097108763432162,
+  "wrong_slope_ratio": 4.0,
+  "radius_difference": 1.1063799298029824e-15,
+  "lead_only_difference": 0.75
+ },
+ "linear_exact": {
+  "smallest_ratio": 0.9999999999998531,
+  "control_scores_violated": 500,
+  "largest_zero_score": 4.973799150320701e-14,
+  "largest_distance_error": 1.467714838554457e-13,
+  "control_largest_score": 6955.028407317778
+ },
+ "verdicts": {
+  "by-hand example": {
+   "passed": true,
+   "detail": "certified 0.6000, true 0.7276"
+  },
+  "1 network sandwich": {
+   "passed": true,
+   "detail": "largest violation -4.55e-04 over 600 points"
+  },
+  "1 control (slope 0 claimed) fails as predicted": {
+   "passed": true,
+   "detail": "largest violation 1.156"
+  },
+  "2 product of slopes": {
+   "passed": true,
+   "detail": "largest ratio 0.902"
+  },
+  "2 control (2 ReLU) fails as predicted": {
+   "passed": true,
+   "detail": "ratio 4.00"
+  },
+  "H6 random network far below product at depth 6": {
+   "passed": true,
+   "detail": "median ratio 0.0082"
+  },
+  "3 relu slope at most one": {
+   "passed": true,
+   "detail": "largest ratio 1.000000"
+  },
+  "3 control (2 ReLU) fails as predicted": {
+   "passed": true,
+   "detail": "2.000"
+  },
+  "4 layer slope at most weight size": {
+   "passed": true,
+   "detail": "largest ratio 1.000000"
+  },
+  "4 control (3 tanh) fails as predicted": {
+   "passed": true,
+   "detail": "3.000"
+  },
+  "5 layers in reverse": {
+   "passed": true,
+   "detail": "largest entry 0.0e+00"
+  },
+  "5 control (wrong order) fails as predicted": {
+   "passed": true,
+   "detail": "smallest largest entry 3.38"
+  },
+  "6 gradient bounded by product": {
+   "passed": true,
+   "detail": "largest ratio 1.000000"
+  },
+  "6 control (rms size) fails as predicted": {
+   "passed": true,
+   "detail": "largest ratio 3.02"
+  },
+  "7 flip needs score over slope": {
+   "passed": true,
+   "detail": "smallest attack minus certificate 0.0026"
+  },
+  "7 control (half the slope claimed) fails as predicted": {
+   "passed": true,
+   "detail": "certificate above the attack on 100.0% of images"
+  },
+  "H1 attack at least 3 times certificate (plain)": {
+   "passed": false,
+   "detail": "median ratio 2.04"
+  },
+  "H2 spectral norm 5x certificate, accuracy within 5 points": {
+   "passed": false,
+   "detail": "gain 2.31x, accuracy drop -2.2 points"
+  },
+  "H3 weight decay 2x certificate": {
+   "passed": false,
+   "detail": "gain 0.99x"
+  },
+  "8 worst nudge formula": {
+   "passed": true,
+   "detail": "largest relative error 7.7e-16"
+  },
+  "8 control (all-plus nudge) fails as predicted": {
+   "passed": true,
+   "detail": "largest error 1.66"
+  },
+  "9 no nudge does more": {
+   "passed": true,
+   "detail": "largest ratio over 4096 corners 1.000000"
+  },
+  "9 control (nudge 5% too large) fails as predicted": {
+   "passed": true,
+   "detail": "1.0500"
+  },
+  "10 larger score, larger share": {
+   "passed": true,
+   "detail": "0 disagreements in 10,000"
+  },
+  "10 control (negative temperature) fails as predicted": {
+   "passed": true,
+   "detail": "10000 disagreements"
+  },
+  "11 temperature never changes the ranking": {
+   "passed": true,
+   "detail": "0 top answers changed"
+  },
+  "11 control (one temperature per answer) fails as predicted": {
+   "passed": true,
+   "detail": "21 top answers changed"
+  },
+  "H4 fitted temperature > 1, test loss down 20%, radii unchanged": {
+   "passed": true,
+   "detail": "T 2.16, loss fall 36%, radius change 9.8e-16"
+  },
+  "12 cross-multiplied form": {
+   "passed": true,
+   "detail": "largest violation -1.1e-08"
+  },
+  "12 control (swapped) fails as predicted": {
+   "passed": true,
+   "detail": "largest violation 710.85"
+  },
+  "13 colder picks better on average": {
+   "passed": true,
+   "detail": "largest fall 0.0e+00"
+  },
+  "13 control (another quality) fails as predicted": {
+   "passed": true,
+   "detail": "largest fall 0.096"
+  },
+  "H5 entropy never rises": {
+   "passed": true,
+   "detail": "largest rise -3.2e-09"
+  },
+  "14 cold softmax bound": {
+   "passed": true,
+   "detail": "largest violation -1.3e-11"
+  },
+  "14 control (no factor n-1) fails as predicted": {
+   "passed": true,
+   "detail": "largest violation 0.418"
+  },
+  "15 size one after normalisation": {
+   "passed": true,
+   "detail": "largest error 6.7e-16"
+  },
+  "15 control (zero matrix) fails as predicted": {
+   "passed": true,
+   "detail": "size 0.0"
+  },
+  "16 slope-one critic at most the distance": {
+   "passed": true,
+   "detail": "largest ratio 0.904"
+  },
+  "16 control (slope two) fails as predicted": {
+   "passed": true,
+   "detail": "1.82"
+  },
+  "17 distance field slope at most one": {
+   "passed": true,
+   "detail": "largest ratio 1.00000"
+  },
+  "17 control (signed height) fails as predicted": {
+   "passed": true,
+   "detail": "3.16"
+  },
+  "18 snapping bound": {
+   "passed": true,
+   "detail": "largest ratio 0.938"
+  },
+  "18 control (half the slope) fails as predicted": {
+   "passed": true,
+   "detail": "ratio 2.00"
+  },
+  "19 nearest entry is the gentlest bound": {
+   "passed": true,
+   "detail": "largest ratio 0.817"
+  },
+  "19 control (farthest entry) fails as predicted": {
+   "passed": true,
+   "detail": "largest ratio 20.04"
+  },
+  "20 dividing divides the slope": {
+   "passed": true,
+   "detail": "largest ratio 0.201"
+  },
+  "20 control (slope over T squared) fails as predicted": {
+   "passed": true,
+   "detail": "ratio 4.000"
+  },
+  "20 certificate unchanged by temperature": {
+   "passed": true,
+   "detail": "largest relative difference 1.1e-15"
+  },
+  "20 control (lead divided, slope not) fails as predicted": {
+   "passed": true,
+   "detail": "relative difference 0.750"
+  },
+  "21 no zero nearer than score over length": {
+   "passed": true,
+   "detail": "smallest ratio 1.000000"
+  },
+  "21 control (largest weight in place of length) fails as predicted": {
+   "passed": true,
+   "detail": "500 of 500 scores have a nearer zero"
+  },
+  "21 a zero exactly that far": {
+   "passed": true,
+   "detail": "score 5.0e-14, distance error 1.5e-13"
+  },
+  "21 control (wrong step) fails as predicted": {
+   "passed": true,
+   "detail": "largest score 6955.03"
+  }
+ }
+}

@@ -71,7 +71,7 @@ EXTENSIONS = {".md", ".ipynb", ".lean", ".py", ".sh", ".yml", ".tsv", ".txt", ".
 
 
 def is_left_alone(name: str) -> bool:
-    return (name == "PROGRESS.md" or (name.startswith("book/proposals/") and "20261222" not in name)
+    return (name in ("PROGRESS.md", "progress/PROGRESS.md") or name.startswith("progress/progress-") or (name.startswith("book/proposals/") and "20261222" not in name)
             or name.startswith("book/notes/handoff-") or name in ("book/notes/theorem-index.md", "book/notes/axioms.txt"))
 
 

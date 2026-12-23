@@ -1,7 +1,7 @@
 # Long context: the recollected names checked against their sources
 
 Written on 2 Dec 2026 for the item "Long context: every recollected name of a method or paper checked
-against its source" of [PROGRESS.md](../../../PROGRESS.md). It checks sections A to F of
+against its source" of [PROGRESS.md](../../../progress/PROGRESS.md). It checks sections A to F of
 [proposal-20261201.md](../../proposals/proposal-20261201.md). The proposal is not changed.
 A few names from the sections "Left out" and G are included because the proposal says to check them
 too; they are marked.

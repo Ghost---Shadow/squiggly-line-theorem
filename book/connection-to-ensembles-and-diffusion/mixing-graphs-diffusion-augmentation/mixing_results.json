@@ -1,0 +1,268 @@
+{
+ "C1 depth": {
+  "held": true,
+  "worst_spread_over_bound": 0.8982807621257717
+ },
+ "C1 control": {
+  "held": true,
+  "spread_after_8": 10.0,
+  "bound_after_8": 0.0390625
+ },
+ "C2 one layer": {
+  "held": true,
+  "worst_case_over_bound": 1.0,
+  "random_over_bound": 0.884760795172879
+ },
+ "C2 control": {
+  "held": true,
+  "gap_with_zeros": 10.0
+ },
+ "C3 total": {
+  "held": true,
+  "worst_error": 1.1102230246251565e-16
+ },
+ "C3 control": {
+  "held": true,
+  "total_from_half": 0.55
+ },
+ "C4 share": {
+  "held": true,
+  "formula_gap": 1.1102230246251565e-16,
+  "sample_gap": 0.0010345911023553755,
+  "share_after_10": 0.3477711308175394
+ },
+ "C4 control": {
+  "held": true,
+  "alternating_after_10": 0.33511945447085123,
+  "constant_after_10": 0.3486784401000001
+ },
+ "C5 ignores": {
+  "held": true,
+  "spread": 1.3322676295501878e-15,
+  "plain_spread": 17.09974979952914
+ },
+ "C5 control": {
+  "held": true,
+  "spread_over_half_group": 9.05898890512162
+ },
+ "C6 no steeper": {
+  "held": true,
+  "steepest_averaged": 0.8538813619745774,
+  "steepest_plain": 2.996847746537385
+ },
+ "C6 control": {
+  "held": false,
+  "averaged_slope_with_stretching_move": 0.0,
+  "model_slope": 1.0
+ },
+ "F-C6 control": {
+  "held": true,
+  "averaged_slope_with_stretching_move": 1.8027756372908508,
+  "model_slope": 1.0
+ },
+ "C7 zero push": {
+  "held": true,
+  "worst": 1.4742366566458942e-16
+ },
+ "C7 control": {
+  "held": true,
+  "worst_with_short_shares": 0.07228810936270152
+ },
+ "C8 same push": {
+  "held": true,
+  "worst": 1.5543122344752192e-15
+ },
+ "C8 control": {
+  "held": true,
+  "worst_with_action_baseline": 0.8492279801102252
+ },
+ "C9 moves": {
+  "held": true,
+  "worst_gap": 7.105427357601002e-15
+ },
+ "C9 control": {
+  "held": true,
+  "gap_with_factor_w": 6.314448365315709
+ },
+ "C10 length": {
+  "held": true,
+  "worst_relative_gap": 5.221161852443028e-14
+ },
+ "C10 control": {
+  "held": true,
+  "smallest_gap_in_step_lengths": 3.9999999999999982
+ },
+ "C11 off the stretch": {
+  "held": true,
+  "nearest": 0.09188775507509252
+ },
+ "C11 control": {
+  "held": true,
+  "farthest_for_negative_w": 1.0175362097255202e-15
+ },
+ "C12 mixup identity": {
+  "held": true,
+  "worst_gap": 7.105427357601002e-15
+ },
+ "C12 control": {
+  "held": true,
+  "gap_fitting_only_ends": 2.63757602607885
+ },
+ "C13 median": {
+  "held": true,
+  "smallest_on_grid": 144.62060197756938,
+  "at_median": 144.62060197756938
+ },
+ "C13 control": {
+  "held": true,
+  "at_mean": 235.12039103564803
+ },
+ "C14 mean": {
+  "held": true,
+  "targets_better_than_mean": 0
+ },
+ "C14 control": {
+  "held": true,
+  "at_weighted_sum": 7.197294243301234,
+  "at_true_mean": 6.264953040157553
+ },
+ "C15 right angles": {
+  "held": true,
+  "mean_square": 0.8995919297167786,
+  "predicted": 0.8995919297167785
+ },
+ "C15 control": {
+  "held": true,
+  "mean_square_with_tied": 0.4000000000000001,
+  "formula": 0.2
+ },
+ "H10 high chance": {
+  "held": true,
+  "share_above_0_3": 0.00218
+ },
+ "H1 sparse": {
+  "held": true,
+  "spread_at_4": 10.0,
+  "composed_floor": 3.3870175616860565e-05,
+  "bound_at_30": 9.979691657787,
+  "measured_at_30": 4.667515516222589
+ },
+ "H2 links": {
+  "held": true,
+  "plain_at_200": 0.01659324160066511,
+  "previous_link_at_400": 8.384966506103098e-05,
+  "input_link_at_200": 8.844782505350885
+ },
+ "H3 readout": {
+  "held": true,
+  "raw_at_2": 0.99375,
+  "raw_at_64": 0.4875,
+  "rescaled_at_64": 0.99375,
+  "spread_left_at_64": 1.5523190478063129e-09
+ },
+ "H3 table": {
+  "depth": [
+   0,
+   1,
+   2,
+   4,
+   8,
+   16,
+   32,
+   64
+  ],
+  "raw": [
+   0.6968749999999999,
+   0.9375,
+   0.99375,
+   0.99375,
+   0.971875,
+   0.4875,
+   0.4875,
+   0.4875
+  ],
+  "rescaled": [
+   0.6968749999999999,
+   0.925,
+   0.9906250000000001,
+   0.99375,
+   0.99375,
+   0.99375,
+   0.99375,
+   0.99375
+  ],
+  "spread_left": [
+   1.0,
+   0.3276415564514717,
+   0.14744286105734622,
+   0.05483723026986343,
+   0.014572378566673927,
+   0.0014689260714824937,
+   1.618292873637115e-05,
+   1.5523190478063129e-09
+  ]
+ },
+ "H4 schedule": {
+  "held": true,
+  "share_with_1000_steps": 4.035829765375676e-05,
+  "share_with_100_steps": 0.3635632480554922
+ },
+ "H5 guided sampler": {
+  "held": false,
+  "outside_w0": 0.0,
+  "outside_w1": 0.0,
+  "outside_w3": 0.0,
+  "distance_w0": 1.8786932660119822,
+  "distance_w1": 2.2070577876493354,
+  "distance_w3": 2.5298360338171935
+ },
+ "F-H5 guided sampler": {
+  "held": false,
+  "outside_w0": 0.28,
+  "outside_w1": 0.18,
+  "outside_w3": 0.24,
+  "distance_w0": 1.8718842282850379,
+  "distance_w1": 2.2474582235228104,
+  "distance_w3": 2.6045365312380118
+ },
+ "H6 augmentation": {
+  "held": true,
+  "spread_plain": 0.09905515512177426,
+  "spread_augmented": 0.0263479018684147,
+  "spread_averaged": 1.0267798511251107e-17,
+  "error_plain": 0.032272143676130155,
+  "error_augmented": 0.020294457942263887,
+  "error_averaged": 0.021478987181859564,
+  "augmented_to_averaged": 0.07829297839907184,
+  "plain_to_averaged": 0.1078839077851392
+ },
+ "H7 mixup": {
+  "held": false,
+  "gap_plain": 0.19631774468982172,
+  "gap_mixup": 0.5654258656812761,
+  "steepest_plain": 2.177143253319225,
+  "steepest_mixup": 596.3760370799585,
+  "error_at_examples_plain": 2.1649348980190553e-15,
+  "error_at_examples_mixup": 8.99784708963125e-08
+ },
+ "F-H7 mixup": {
+  "held": false,
+  "gap_plain": 0.1963167065950982,
+  "gap_mixup": 0.03209228084341638,
+  "steepest_plain": 2.1771221264443223,
+  "steepest_mixup": 11.54901297843396,
+  "error_at_examples_plain": 1.7249805560226594e-05,
+  "error_at_examples_mixup": 0.01216659787303076
+ },
+ "H8 noise": {
+  "held": true,
+  "variance_no_baseline": 136.40000000000003,
+  "variance_mean_reward": 1.2000000000000002,
+  "variance_minus_mean": 542.0000000000001
+ },
+ "H9 wild labels": {
+  "held": true,
+  "mean_moves": 10.004030534885555,
+  "median_moves": 0.13495819822464783
+ }
+}

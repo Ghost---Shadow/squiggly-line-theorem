@@ -1,0 +1,173 @@
+{
+  "by_hand": {
+    "chord": 1.3632775200466682,
+    "kernel": 0.0707372016677029,
+    "steps_to_half": [
+      1,
+      4
+    ]
+  },
+  "check_01_spectral_bias": {
+    "passed": true,
+    "largest_gap": 4.6629367034256575e-15,
+    "control_gap": 0.19665579914858322,
+    "steps_to_half_frequency_1": 1.0,
+    "steps_to_half_frequency_4": 12.0,
+    "steps_to_half_frequency_15": 173.0,
+    "control_failed_as_it_should": true
+  },
+  "check_02_stretched_waves": {
+    "passed": true,
+    "relative_gap": 1.9788060936106751e-13,
+    "control_gap": 2.7777777777778434,
+    "control_failed_as_it_should": true
+  },
+  "check_09_wave_slope": {
+    "passed": true,
+    "largest_ratio": 0.9999999629902826,
+    "smallest_ratio": 0.999999950653132,
+    "control_ratio": 1.4141277364343592,
+    "control_failed_as_it_should": true
+  },
+  "check_08_stretch": {
+    "passed": true,
+    "largest_ratio": 0.999999999588514,
+    "control_ratio": 1.999999999177028,
+    "control_failed_as_it_should": true
+  },
+  "hypothesis_2_bound_reached": {
+    "passed": true,
+    "smallest_ratio": 0.9995833854135447
+  },
+  "check_12_random_features_kernel": {
+    "passed": true,
+    "largest_gap": 0.000921841411105262,
+    "control_gap": 0.47561353134475176,
+    "control_failed_as_it_should": true,
+    "largest_gap_with_64_frequencies": 0.1835249145877461
+  },
+  "check_11_average_cosine": {
+    "passed": true,
+    "largest_gap": 7.20783018521558e-16,
+    "control_gap": 0.26052980692092254,
+    "control_failed_as_it_should": true
+  },
+  "check_03_series_kernel": {
+    "passed": true,
+    "largest_gap": 8.881784197001252e-16,
+    "control_gap": 1.201845152727516,
+    "control_failed_as_it_should": true
+  },
+  "check_10_shifted_data": {
+    "passed": true,
+    "largest_change": 2.6645352591003757e-15,
+    "control_change": 5.760115214585479,
+    "control_failed_as_it_should": true
+  },
+  "check_07_chord": {
+    "passed": true,
+    "largest_gap": 1.4210854715202004e-14,
+    "control_gap": 2461.387726077593,
+    "control_failed_as_it_should": true
+  },
+  "check_04_cosine_of_gap": {
+    "passed": true,
+    "largest_gap": 7.105427357601002e-15,
+    "control_gap": 1.5617705105616548,
+    "control_failed_as_it_should": true
+  },
+  "check_05_kernel_under_shift": {
+    "passed": true,
+    "largest_change": 5.88418203051333e-15,
+    "control_change": 0.99591986308659,
+    "control_failed_as_it_should": true
+  },
+  "check_06_plane_is_wave": {
+    "passed": true,
+    "largest_vertical_error": 2.220446049250313e-15,
+    "control_vertical_error": 1.7214773708147708,
+    "control_failed_as_it_should": true
+  },
+  "hypothesis_1_many_frequencies": {
+    "passed": true,
+    "largest_ratio": 0.999999999830789,
+    "smallest_near_ratio": 0.999999932082464
+  },
+  "hypothesis_3_slow_first": {
+    "passed": true,
+    "slow_missing_at_500": 0.0037483467569134343,
+    "fast_missing_at_500": 0.9753631559222529,
+    "fast_missing_at_2000": 0.9673565693658458
+  },
+  "hypothesis_4_features_help": {
+    "passed": true,
+    "raw_held_out_error": 0.4767171483974976,
+    "feature_held_out_error": 1.5465725086141843e-05
+  },
+  "hypothesis_5_width": {
+    "passed": true,
+    "best_width": 18.84955592153876,
+    "best_width_over_top": 0.5,
+    "best_error": 4.0431079130613905e-08,
+    "narrow_ratio": 3070959.6192887607,
+    "wide_ratio": 12236738.652447272,
+    "widths_over_top": [
+      0.03125,
+      0.0625,
+      0.125,
+      0.25,
+      0.5,
+      1.0,
+      2.0,
+      4.0,
+      8.0,
+      16.0,
+      32.0
+    ],
+    "median_held_out": [
+      0.1278151462948774,
+      0.12416221137438384,
+      0.13658824013270157,
+      0.09544124732828502,
+      4.0431079130613905e-08,
+      7.056840248488715e-05,
+      0.011743750957598113,
+      0.08668118378078622,
+      0.34026237718028474,
+      0.49474454875773743,
+      0.5543574599186362
+    ],
+    "median_training": [
+      0.11478744261359826,
+      0.10713361644817698,
+      0.09742011729930157,
+      0.013687878681466509,
+      1.5726463929014487e-09,
+      8.590566382759106e-10,
+      1.0226831784879988e-09,
+      4.8127490851116626e-11,
+      1.6749886861628262e-12,
+      1.0343506019754437e-12,
+      8.096108110718426e-13
+    ]
+  },
+  "hypothesis_6_above_half": {
+    "passed": true,
+    "held_out_7": 3.9067568972160213e-31,
+    "held_out_15": 0.2500000000000001,
+    "training_15": 5.707711971106783e-31
+  },
+  "check_13_halving_at_least": {
+    "passed": true,
+    "smallest_steps_times_rate": 0.5231099308056264,
+    "control_failed_as_it_should": true
+  },
+  "check_14_halving_at_most": {
+    "passed": true,
+    "largest_steps_over_ceiling": 1.0,
+    "steps_times_rate_below_001": 0.6936399037759361,
+    "control_failed_as_it_should": true,
+    "tenth_rate_ratio_smallest": 9.444444444444445,
+    "tenth_rate_ratio_largest": 10.571428571428571
+  }
+}

@@ -1,0 +1,257 @@
+{
+ "C1 mistakes within the bound": {
+  "passed": true,
+  "largest_ratio": 0.7211199334065057,
+  "median_ratio": 0.10737153856440734,
+  "facts_broken": 0,
+  "total_mistakes": 5118
+ },
+ "C1 control: flipped labels pass the clean bound": {
+  "passed": true,
+  "over": 100,
+  "of": 100
+ },
+ "H1 smaller margin, more mistakes": {
+  "passed": true,
+  "margins": [
+   0.02,
+   0.05,
+   0.1,
+   0.2,
+   0.5
+  ],
+  "medians": [
+   113.0,
+   37.5,
+   19.5,
+   8.0,
+   2.0
+  ]
+ },
+ "H2 dimension does not set the mistakes": {
+  "passed": true,
+  "dimensions": [
+   2,
+   10,
+   100,
+   1000
+  ],
+  "medians": [
+   6.0,
+   27.5,
+   42.0,
+   24.0
+  ],
+  "factor": 0.8727272727272727
+ },
+ "H3 shifted features are slow": {
+  "passed": true,
+  "shifts": [
+   0,
+   1,
+   3,
+   10
+  ],
+  "medians": [
+   6.0,
+   29.5,
+   609.5,
+   60361.5
+  ],
+  "factor": 10060.25
+ },
+ "H3 control: scaling everything changes nothing": {
+  "passed": true
+ },
+ "C2 score at most distance": {
+  "passed": true,
+  "smallest_gap": 5.200875812017003e-06,
+  "largest_exact_difference": 2.220446049250313e-16
+ },
+ "C2 control: a direction of length 2 breaks it": {
+  "passed": true,
+  "broken": 189,
+  "of": 200
+ },
+ "C3 flips need score over slope": {
+  "passed": true,
+  "largest_share_of_limit": 0.9988805476616762,
+  "models": 19,
+  "fold_share": 0.9988805476616762
+ },
+ "C3 control: claimed slope 1 for the fold is broken": {
+  "passed": true,
+  "broken": 1128,
+  "of": 8328
+ },
+ "C4 no flat score gets 4": {
+  "passed": true,
+  "best": 3,
+  "share_with_best": 0.12643
+ },
+ "C4 control: the fold feature does": {
+  "passed": true,
+  "share_with_4": 0.125135
+ },
+ "C5 no pair of flat scores gets 4": {
+  "passed": true,
+  "best": 3
+ },
+ "C5 control: with the product some pair does": {
+  "passed": true,
+  "share_with_4": 0.00376
+ },
+ "C6 lift: converges within the bound": {
+  "passed": true,
+  "mistakes": 25,
+  "bound": 100.0,
+  "margin": 0.2
+ },
+ "C6 fold: converges within the bound": {
+  "passed": true,
+  "mistakes": 5,
+  "bound": 10.000000000000002,
+  "margin": 0.4472135954999579
+ },
+ "C6 control: raw corners never clean": {
+  "passed": true,
+  "mistakes": 3999,
+  "passes": 1000
+ },
+ "C7 one feature per input fits": {
+  "passed": true,
+  "largest_error": 0.0,
+  "draws": 100
+ },
+ "C7 control: one input without a feature": {
+  "passed": true,
+  "median_error": 0.6853771299135591
+ },
+ "C8 highest score is nearest anchor": {
+  "passed": true,
+  "agreement": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "own_anchor_wins": true
+ },
+ "C8 control: without the size term": {
+  "passed": true,
+  "agreement": [
+   0.3237,
+   0.5219,
+   0.4549
+  ],
+  "dimensions": [
+   2,
+   5,
+   20
+  ]
+ },
+ "C9 loss above zero and falling": {
+  "passed": true,
+  "first": 0.7436683806286791,
+  "last": 7.500240737855123e-06,
+  "steps": 100000
+ },
+ "C9 control: one class gives zero": {
+  "passed": true,
+  "largest": 0.0
+ },
+ "C10 every guess agrees with half": {
+  "passed": true,
+  "smallest": 128,
+  "largest": 128
+ },
+ "C10 control: flat labellings only (first predictions)": {
+  "passed": false,
+  "largest_fixed_guess_share": 0.5,
+  "flat_labellings": 104,
+  "learner_accuracy": {
+   "nearest neighbour": 0.6923076923076923,
+   "majority": 0.6153846153846154,
+   "perceptron": 0.6923076923076923
+  }
+ },
+ "C10 control: at most two yes (follow-up)": {
+  "passed": true,
+  "labellings": 37,
+  "agree_with_no": [
+   29,
+   29,
+   29,
+   29,
+   29,
+   29,
+   29,
+   29
+  ]
+ },
+ "H6 learners that look at the other labels": {
+  "passed": true,
+  "accuracy": {
+   "nearest neighbour": 0.5,
+   "majority": 0.5,
+   "perceptron": 0.5
+  }
+ },
+ "C11 cost is prediction squared plus one": {
+  "passed": true,
+  "largest_gap": 0.017160000000000508,
+  "best_prediction": 0.0
+ },
+ "C11 control: unfair labels": {
+  "passed": true,
+  "best_prediction": 0.6000000000000001
+ },
+ "H4 width 2 often fails, width 8 does not": {
+  "passed": true,
+  "widths": [
+   1,
+   2,
+   3,
+   4,
+   8,
+   16
+  ],
+  "solved": [
+   0.0,
+   0.31,
+   0.57,
+   0.724,
+   0.974,
+   0.99
+  ],
+  "starts": 500
+ },
+ "H5 smooth labels help, coin labels do not": {
+  "passed": true,
+  "smooth": 0.9672000000000001,
+  "coin": 0.5009749999999998
+ },
+ "P1 two ReLU units split XOR": {
+  "passed": true,
+  "scores": [
+   -0.5,
+   -0.5,
+   0.5,
+   0.5
+  ]
+ },
+ "P1 control: one of the two units removed": {
+  "passed": true,
+  "corners_right": 3
+ },
+ "P2 one ReLU unit never gets 4": {
+  "passed": true,
+  "draws": 1000000,
+  "with_3": 52941,
+  "with_4": 0
+ },
+ "P2 control: with a skip connection some do": {
+  "passed": true,
+  "draws": 1000000,
+  "with_4": 647
+ }
+}

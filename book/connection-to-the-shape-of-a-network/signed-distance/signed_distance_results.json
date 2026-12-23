@@ -1,0 +1,689 @@
+{
+ "C1": [
+  {
+   "k": 1,
+   "stretch": 1.4142135623730951,
+   "largest": 1.4141913224856897,
+   "median": 1.2729641440188004,
+   "below": -6.087248205499662e-10,
+   "above": -3.3629103628543544e-07,
+   "control_broken": 15819
+  },
+  {
+   "k": 2,
+   "stretch": 2.23606797749979,
+   "largest": 2.236042621672175,
+   "median": 1.8583399121432285,
+   "below": -2.704062251890349e-09,
+   "above": -4.375916670305239e-09,
+   "control_broken": 16151
+  },
+  {
+   "k": 4,
+   "stretch": 4.123105625617661,
+   "largest": 4.123053603625983,
+   "median": 2.978095462390561,
+   "below": -3.689788849459141e-08,
+   "above": -1.2762565353673094e-07,
+   "control_broken": 14730
+  },
+  {
+   "k": 8,
+   "stretch": 8.06225774829855,
+   "largest": 8.06206791044711,
+   "median": 4.993062171800208,
+   "below": -9.17557724244844e-09,
+   "above": -4.323888258658988e-08,
+   "control_broken": 11622
+  }
+ ],
+ "C2": [
+  {
+   "k": 1,
+   "stretch": 0.0,
+   "height": 0.9793333333333333
+  },
+  {
+   "k": 2,
+   "stretch": 0.0,
+   "height": 0.983
+  },
+  {
+   "k": 4,
+   "stretch": 0.0,
+   "height": 0.9836666666666667
+  },
+  {
+   "k": 8,
+   "stretch": 0.0,
+   "height": 0.96
+  }
+ ],
+ "C3": [
+  {
+   "k": 1,
+   "field": 0.9999999945059094,
+   "height": 1.4138779153276029,
+   "signed": 1.0000000000000757,
+   "signed_control": 100.99961583107905
+  },
+  {
+   "k": 2,
+   "field": 0.9999999939221221,
+   "height": 2.235537694706338,
+   "signed": 1.0000000000000655,
+   "signed_control": 100.87821792174519
+  },
+  {
+   "k": 4,
+   "field": 0.9999999973876527,
+   "height": 4.122716923630945,
+   "signed": 1.0000000000000688,
+   "signed_control": 100.99245342481754
+  },
+  {
+   "k": 8,
+   "field": 0.9999999930365544,
+   "height": 8.06161879464177,
+   "signed": 1.0000000000000968,
+   "signed_control": 100.98317710809503
+  }
+ ],
+ "C4": [
+  {
+   "k": 1,
+   "crossing_rays": 709,
+   "field": 0.0,
+   "field_steps": 10.4950634696756,
+   "field_unfinished": 0,
+   "height": 0.5007052186177715,
+   "height_steps": 12.488011283497885,
+   "height_unfinished": 0,
+   "stretch": 0.0,
+   "stretch_steps": 13.464033850493653,
+   "stretch_unfinished": 0
+  },
+  {
+   "k": 2,
+   "crossing_rays": 1122,
+   "field": 0.0,
+   "field_steps": 9.042780748663102,
+   "field_unfinished": 0,
+   "height": 0.8110516934046346,
+   "height_steps": 9.394830659536542,
+   "height_unfinished": 0,
+   "stretch": 0.0,
+   "stretch_steps": 12.857397504456328,
+   "stretch_unfinished": 0
+  },
+  {
+   "k": 4,
+   "crossing_rays": 1203,
+   "field": 0.0008312551953449709,
+   "field_steps": 10.329177057356608,
+   "field_unfinished": 0,
+   "height": 0.9210307564422278,
+   "height_steps": 7.6151288445552785,
+   "height_unfinished": 0,
+   "stretch": 0.0,
+   "stretch_steps": 16.423940149625935,
+   "stretch_unfinished": 0
+  },
+  {
+   "k": 8,
+   "crossing_rays": 1259,
+   "field": 0.0015885623510722795,
+   "field_steps": 11.482922954725973,
+   "field_unfinished": 0,
+   "height": 0.9682287529785544,
+   "height_steps": 6.751389992057188,
+   "height_unfinished": 0,
+   "stretch": 0.0,
+   "stretch_steps": 20.793486894360605,
+   "stretch_unfinished": 0
+  }
+ ],
+ "C6": [
+  {
+   "k": 1,
+   "error": 4.440892098500626e-16,
+   "control_share": 0.6976666666666667
+  },
+  {
+   "k": 2,
+   "error": 4.440892098500626e-16,
+   "control_share": 0.8136666666666666
+  },
+  {
+   "k": 4,
+   "error": 4.440892098500626e-16,
+   "control_share": 0.817
+  },
+  {
+   "k": 8,
+   "error": 4.440892098500626e-16,
+   "control_share": 0.784
+  }
+ ],
+ "C8": [
+  {
+   "k": 1,
+   "on": 1.9999982325858608e-10,
+   "moved": 0.007071072076427739
+  },
+  {
+   "k": 2,
+   "on": 7.99503527273793e-10,
+   "moved": 0.004472146622920729
+  },
+  {
+   "k": 4,
+   "on": 3.1986591792597667e-09,
+   "moved": 0.0024253646829903016
+  },
+  {
+   "k": 8,
+   "on": 1.2786167194411392e-08,
+   "moved": 0.001240352688286055
+  }
+ ],
+ "C9": {
+  "field": 0.31622776601683794,
+  "steps": 19,
+  "factor": 0.683772233983162,
+  "overshoot": [
+   0.9486832980505138,
+   0.6837722339831622
+  ]
+ },
+ "H1": [
+  {
+   "k": 1,
+   "field_share": 1.0,
+   "height_share": 0.09205
+  },
+  {
+   "k": 2,
+   "field_share": 1.0,
+   "height_share": 0.0486
+  },
+  {
+   "k": 4,
+   "field_share": 0.99995,
+   "height_share": 0.02245
+  },
+  {
+   "k": 8,
+   "field_share": 0.9999,
+   "height_share": 0.01115
+  }
+ ],
+ "H3": [
+  {
+   "k": 1,
+   "target": "height",
+   "relative_error": 0.0014768820237906256,
+   "rmse": 0.001998114037235809,
+   "eikonal_residual": 0.20508798942567688,
+   "vertical_error": 0.0015232416524079545,
+   "nearest_error": 0.0012799454218636376,
+   "columns_with_a_zero": 1.0
+  },
+  {
+   "k": 1,
+   "target": "field",
+   "relative_error": 0.0027546670039476254,
+   "rmse": 0.002937574624973907,
+   "eikonal_residual": 0.01577931262922566,
+   "vertical_error": 0.0016979090512233414,
+   "nearest_error": 0.001421779018827946,
+   "columns_with_a_zero": 1.0
+  },
+  {
+   "k": 2,
+   "target": "height",
+   "relative_error": 0.002609410010399313,
+   "rmse": 0.0035614713782738117,
+   "eikonal_residual": 0.6531383675662793,
+   "vertical_error": 0.0029153382279287245,
+   "nearest_error": 0.0020317039760545034,
+   "columns_with_a_zero": 1.0
+  },
+  {
+   "k": 2,
+   "target": "field",
+   "relative_error": 0.006024309230128669,
+   "rmse": 0.004553229018195898,
+   "eikonal_residual": 0.03689715377857823,
+   "vertical_error": 0.003385576033051332,
+   "nearest_error": 0.0023220558072240467,
+   "columns_with_a_zero": 1.0
+  },
+  {
+   "k": 4,
+   "target": "height",
+   "relative_error": 0.005818389763872144,
+   "rmse": 0.00799236931589466,
+   "eikonal_residual": 1.7351085481361057,
+   "vertical_error": 0.006157862466232913,
+   "nearest_error": 0.002869170575582596,
+   "columns_with_a_zero": 1.0
+  },
+  {
+   "k": 4,
+   "target": "field",
+   "relative_error": 0.012130821370288659,
+   "rmse": 0.006615130736742982,
+   "eikonal_residual": 0.07667646124282414,
+   "vertical_error": 0.010485881905489748,
+   "nearest_error": 0.004698935042780513,
+   "columns_with_a_zero": 1.0
+  },
+  {
+   "k": 8,
+   "target": "height",
+   "relative_error": 0.029776566512448355,
+   "rmse": 0.040545608632171354,
+   "eikonal_residual": 4.393392294723818,
+   "vertical_error": 0.02467938260304102,
+   "nearest_error": 0.00805826619499151,
+   "columns_with_a_zero": 1.0
+  },
+  {
+   "k": 8,
+   "target": "field",
+   "relative_error": 0.02569828846117945,
+   "rmse": 0.011535498328637886,
+   "eikonal_residual": 0.15345194461824654,
+   "vertical_error": 0.036337073790505506,
+   "nearest_error": 0.008727533316804297,
+   "columns_with_a_zero": 1.0
+  }
+ ],
+ "H4": [
+  {
+   "run": "distances",
+   "relative_error": 0.012130821370288659,
+   "rmse": 0.006615130736742982,
+   "eikonal_residual": 0.07667646124282414,
+   "vertical_error": 0.010485881905489748,
+   "nearest_error": 0.004698935042780513,
+   "columns_with_a_zero": 1.0
+  },
+  {
+   "run": "distances + eikonal",
+   "relative_error": 0.051602657602265525,
+   "rmse": 0.02813975377120303,
+   "eikonal_residual": 0.05073061154905729,
+   "vertical_error": 0.024506031669217082,
+   "nearest_error": 0.0096956333337031,
+   "columns_with_a_zero": 1.0
+  },
+  {
+   "run": "surface+eikonal",
+   "relative_error": 0.12086735297492333,
+   "rmse": 0.06591089896777146,
+   "eikonal_residual": 0.09811009548829258,
+   "vertical_error": 0.00012492603969605263,
+   "nearest_error": 5.019093216294477e-05,
+   "columns_with_a_zero": 1.0
+  },
+  {
+   "run": "surface only",
+   "relative_error": 0.5822557354148048,
+   "rmse": 0.31751335663231445,
+   "eikonal_residual": 0.540443899100797,
+   "vertical_error": 0.0001256818295941907,
+   "nearest_error": 4.784842727850022e-05,
+   "columns_with_a_zero": 1.0
+  }
+ ],
+ "H5": {
+  "margin": 0.034864942354158726,
+  "median_error": 0.0035101627335536734,
+  "largest_error": 0.04482923493412838,
+  "crossing_rays": 1203,
+  "rows": [
+   {
+    "rule": "full step",
+    "passed_through": 0.4713216957605985,
+    "mean_steps": 8.749792186201164,
+    "median_true_field_where_stopped": 0.0037758234035652647,
+    "unfinished": 0
+   },
+   {
+    "rule": "step minus margin",
+    "passed_through": 0.059850374064837904,
+    "mean_steps": 7.628428927680798,
+    "median_true_field_where_stopped": 0.03487370684455039,
+    "unfinished": 0
+   }
+  ]
+ },
+ "H6": [
+  {
+   "k": 1,
+   "field_share": 0.060595,
+   "height_share": 0.05004,
+   "mean_field": 0.8969734821320383,
+   "mean_height": 1.1298641231651638
+  },
+  {
+   "k": 2,
+   "field_share": 0.082435,
+   "height_share": 0.05004,
+   "mean_field": 0.6387441775504439,
+   "mean_height": 1.1297084421309171
+  },
+  {
+   "k": 4,
+   "field_share": 0.137295,
+   "height_share": 0.049905,
+   "mean_field": 0.44418809751350125,
+   "mean_height": 1.131461121342128
+  },
+  {
+   "k": 8,
+   "field_share": 0.254265,
+   "height_share": 0.049895,
+   "mean_field": 0.33773446163697796,
+   "mean_height": 1.1258595465770531
+  },
+  {
+   "k": 16,
+   "field_share": 0.43735,
+   "height_share": 0.05077,
+   "mean_field": 0.28884731130229097,
+   "mean_height": 1.12308381878451
+  }
+ ],
+ "C4b": [
+  {
+   "k": 1,
+   "crossing_rays": 709,
+   "field": 0.0,
+   "field_steps": 10.4950634696756,
+   "field_unfinished": 0,
+   "height": 0.5007052186177715,
+   "height_steps": 12.488011283497885,
+   "height_unfinished": 0,
+   "stretch": 0.0,
+   "stretch_steps": 13.464033850493653,
+   "stretch_unfinished": 0
+  },
+  {
+   "k": 2,
+   "crossing_rays": 1122,
+   "field": 0.0,
+   "field_steps": 9.042780748663102,
+   "field_unfinished": 0,
+   "height": 0.8110516934046346,
+   "height_steps": 9.394830659536542,
+   "height_unfinished": 0,
+   "stretch": 0.0,
+   "stretch_steps": 12.857397504456328,
+   "stretch_unfinished": 0
+  },
+  {
+   "k": 4,
+   "crossing_rays": 1203,
+   "field": 0.0,
+   "field_steps": 10.330008312551954,
+   "field_unfinished": 0,
+   "height": 0.9210307564422278,
+   "height_steps": 7.6151288445552785,
+   "height_unfinished": 0,
+   "stretch": 0.0,
+   "stretch_steps": 16.423940149625935,
+   "stretch_unfinished": 0
+  },
+  {
+   "k": 8,
+   "crossing_rays": 1259,
+   "field": 0.0,
+   "field_steps": 11.478157267672756,
+   "field_unfinished": 0,
+   "height": 0.9682287529785544,
+   "height_steps": 6.751389992057188,
+   "height_unfinished": 0,
+   "stretch": 0.0,
+   "stretch_steps": 20.793486894360605,
+   "stretch_unfinished": 0
+  }
+ ],
+ "H5b": {
+  "margin": 0.034864942354158726,
+  "crossing_rays": 1015,
+  "rows": [
+   {
+    "rule": "full step",
+    "passed_through": 0.40492610837438425,
+    "mean_steps": 8.798029556650246,
+    "median_true_field_where_stopped": 0.003611642136084032
+   },
+   {
+    "rule": "step minus margin",
+    "passed_through": 0.0,
+    "mean_steps": 7.588177339901478,
+    "median_true_field_where_stopped": 0.035176538273082834
+   }
+  ]
+ },
+ "P1": [
+  {
+   "score": "ellipse",
+   "slope": 3.0,
+   "shortfall": -2.844149133074381e-06,
+   "crossing": {
+    "0.25": 0.9193333333333333,
+    "0.5": 0.42133333333333334,
+    "0.75": 0.15766666666666668,
+    "1.0": 0.0,
+    "1.25": 0.0,
+    "1.5": 0.0
+   }
+  },
+  {
+   "score": "height",
+   "slope": 4.123105625617661,
+   "shortfall": -3.7219297975912835e-07,
+   "crossing": {
+    "0.25": 0.9663333333333334,
+    "0.5": 0.7633333333333333,
+    "0.75": 0.43266666666666664,
+    "1.0": 0.0,
+    "1.25": 0.0,
+    "1.5": 0.0
+   }
+  }
+ ],
+ "P2": {
+  "error_bound": 0.045524109673372504,
+  "median_error": 0.003540564709795097,
+  "margins": {
+   "0": 0.0,
+   "median error": 0.003540564709795097,
+   "e/4": 0.011381027418343126,
+   "e/2": 0.022762054836686252,
+   "3e/4": 0.03414308225502938,
+   "e": 0.045524109673372504
+  },
+  "crossing": {
+   "0": 0.4673333333333333,
+   "median error": 0.20233333333333334,
+   "e/4": 0.006,
+   "e/2": 0.0,
+   "3e/4": 0.0,
+   "e": 0.0
+  },
+  "points_above_bound": 0,
+  "rays": 1015,
+  "rays_passed": 0.0
+ },
+ "verdicts": {
+  "C1 sandwich": {
+   "passed": true,
+   "detail": "worst excess -6.1e-10"
+  },
+  "C1 tight": {
+   "passed": true,
+   "detail": "k=1: 1.414 of 1.414, k=2: 2.236 of 2.236, k=4: 4.123 of 4.123, k=8: 8.062 of 8.062"
+  },
+  "C1 control k/2 breaks": {
+   "passed": true,
+   "detail": "points breaking it: [15819, 16151, 14730, 11622] of 20000"
+  },
+  "C2 safe step": {
+   "passed": true,
+   "detail": "share crossing [0.0, 0.0, 0.0, 0.0]"
+  },
+  "C2 control height step": {
+   "passed": true,
+   "detail": "share of points that can cross [0.979, 0.983, 0.984, 0.96]"
+  },
+  "C3 slope at most one": {
+   "passed": true,
+   "detail": "largest [0.99999999, 0.99999999, 1.0, 0.99999999]"
+  },
+  "C3 control height": {
+   "passed": true,
+   "detail": "[1.414, 2.236, 4.123, 8.062]"
+  },
+  "C7 the bound is reached": {
+   "passed": true,
+   "detail": "[1.0, 1.0, 1.0, 1.0]"
+  },
+  "H2 signed distance slope at most one": {
+   "passed": true,
+   "detail": "[1.0, 1.0, 1.0, 1.0]"
+  },
+  "H2 control": {
+   "passed": true,
+   "detail": "[101.0, 100.9, 101.0, 101.0]"
+  },
+  "C4 field steps never pass through": {
+   "passed": false,
+   "detail": "[0.0, 0.0, 0.0008312551953449709, 0.0015885623510722795]"
+  },
+  "C5 height/stretch steps never pass through": {
+   "passed": true,
+   "detail": "[0.0, 0.0, 0.0, 0.0]"
+  },
+  "C4 control height steps": {
+   "passed": true,
+   "detail": "share of crossing rays [0.501, 0.811, 0.921, 0.968]"
+  },
+  "C6 rate one": {
+   "passed": true,
+   "detail": "largest error 4.4e-16"
+  },
+  "C6 control straight up or down": {
+   "passed": true,
+   "detail": "share off the rule [0.698, 0.814, 0.817, 0.784]"
+  },
+  "C8 zero on the line": {
+   "passed": true,
+   "detail": "largest 1.3e-08"
+  },
+  "C8 control moved points": {
+   "passed": true,
+   "detail": "smallest [0.00707, 0.00447, 0.00243, 0.00124]"
+  },
+  "C9 by hand": {
+   "passed": true,
+   "detail": "field 0.3162, 19 steps"
+  },
+  "C9 control height step": {
+   "passed": true,
+   "detail": "ends at [0.949 0.684]"
+  },
+  "H1 eikonal": {
+   "passed": true,
+   "detail": "[1.0, 1.0, 1.0, 0.9999]"
+  },
+  "H1 control height": {
+   "passed": true,
+   "detail": "[0.092, 0.049, 0.022, 0.011]"
+  },
+  "H3 field easier than height": {
+   "passed": false,
+   "detail": "k=1: field 0.0028, height 0.0015, k=2: field 0.0060, height 0.0026, k=4: field 0.0121, height 0.0058, k=8: field 0.0257, height 0.0298"
+  },
+  "H4 eikonal term halves the residual": {
+   "passed": false,
+   "detail": "0.0767 without, 0.0507 with"
+  },
+  "H4 surface only needs the term": {
+   "passed": true,
+   "detail": "0.5404 without, 0.0981 with"
+  },
+  "H5 full step passes through": {
+   "passed": true,
+   "detail": "0.4713"
+  },
+  "H5 step minus margin": {
+   "passed": false,
+   "detail": "0.0599, margin 0.0349"
+  },
+  "H6 share rises": {
+   "passed": true,
+   "detail": "[0.0606, 0.0824, 0.1373, 0.2543, 0.4374]"
+  },
+  "H6 control height share level": {
+   "passed": true,
+   "detail": "[0.05, 0.05, 0.0499, 0.0499, 0.0508]"
+  },
+  "C4b field steps never pass through": {
+   "passed": true,
+   "detail": "[0.0, 0.0, 0.0, 0.0]"
+  },
+  "C4b height/stretch steps never pass through": {
+   "passed": true,
+   "detail": "[0.0, 0.0, 0.0, 0.0]"
+  },
+  "C4b control height steps": {
+   "passed": true,
+   "detail": "[0.501, 0.811, 0.921, 0.968]"
+  },
+  "H5b full step passes through": {
+   "passed": true,
+   "detail": "0.4049"
+  },
+  "H5b step minus margin": {
+   "passed": true,
+   "detail": "0.0000 of 1015 rays"
+  },
+  "P1 the surface is at least score over slope away": {
+   "passed": true,
+   "detail": "largest score/L - distance -2.84e-06, -3.72e-07"
+  },
+  "P1 no short step crosses": {
+   "passed": true,
+   "detail": "[0.0, 0.0]"
+  },
+  "P1 control slope L/2": {
+   "passed": true,
+   "detail": "[0.4213, 0.7633]"
+  },
+  "P2 no fresh error above e": {
+   "passed": true,
+   "detail": "0 of 3000, e = 0.0455"
+  },
+  "P2 no step of learned - e crosses": {
+   "passed": true,
+   "detail": "0.0"
+  },
+  "P2 rays with margin e": {
+   "passed": true,
+   "detail": "0.0 of 1015 rays"
+  },
+  "P2 control full step": {
+   "passed": true,
+   "detail": "0.4673"
+  },
+  "P2 control margin = median error": {
+   "passed": true,
+   "detail": "0.2023"
+  }
+ }
+}

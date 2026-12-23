@@ -154,6 +154,26 @@ In `SquigglyLine/Supporting/NetworkShape/`.
 | `Mixtures`               | gates add slope via expert spread; VAE penalty; softmax bottleneck   |
 | `HardChoices`            | straight-through trick; a cold softmax picks; Hopfield recall       |
 | `Temperature`            | colder samples score higher on average; a codebook snaps to nearest |
+| `AttentionHeads` | a halved skip still merges the tokens; the lead a head needs; a stack of linear heads is gradient descent; the slope of a head is a covariance |
+| `StepRulesTravel` | Adam without memory ignores clipping; Adam's travel is at most steps × rate × √weights; clipped steps needed for a distance; every fit is at least the travel away |
+| `SoftLabels` | cross-entropy is at least the entropy of the labels, with equality only at the labels; zero scores cost the log of the class count; sigmoid is a two-class softmax |
+| `GanStepRules` | extragradient multiplies the distance by `1 − r² + r⁴`; alternating steps keep a tilted ellipse; two rates still spiral outward |
+| `NormalisedWeights` | a scale invariant loss has its slope divided by the scale; a decay step at right angles; the length where decay and the step balance; decay pulls two layers into balance |
+| `RotaryPositions` | rotary with many frequencies sees only the gap; one frequency repeats after its period; table rows never read stay where they started |
+| `DropoutOneFeature` | one feature: dropout is least at the least-squares weight times the keep share; dropout does not see a rescaling of a feature |
+| `HalvingTime` | halving the error of a pattern takes between `1 / (2 rate)` and `log 2 / rate` steps |
+| `ConvolutionShift` | a convolution moves with its input; after a stride an even shift moves half as far; the blur `[1,2,1]/4` weakens a wave by `cos²(π f)` |
+| `NearnessFacts` | nearest-neighbour error ≤ twice the best error; k-means can stop short of the best; units decide who is nearest |
+| `MovingAverage` | a moving average is a weighted sum of the past weights, shares adding to `1 − decay ^ steps`; a blend of two crossed fits of a product is above the target |
+| `TemperatureAndBoundary` | temperature divides the slope and leaves a certificate alone; a linear score is zero exactly `|score| / ‖weights‖` away |
+| `XorWithReLUs` | two ReLUs split XOR; one ReLU does not |
+| `BumpSums` | a sum of bumps is small far from every centre; heights are bounded when the bumps barely overlap |
+| `PushThrough` | ridge on the features equals ridge on the kernel |
+| `CodeLengthFacts` | a code shortens only a small share of the strings; mixing in a uniform guess caps the cost of a label |
+| `BitsOfALayer` | a right network has no more labels than its layer has codes |
+| `StoringManyClasses` | storing every labelling of `c` classes needs `c ^ n` settings |
+| `SafeSteps` | a step shorter than `|score| / slope` misses the surface; a learned field is traced with its error as a margin |
+| `NearestMean` | for class means of equal length the nearest mean is the one with the largest overlap; centred class means add to zero |
 
 ## 4. Connections to other problems
 
@@ -322,3 +342,24 @@ import «connection-to-heat-and-smoothing».«a-wave-in-two-valleys».FalseVacuu
 import «why-networks-obey-it».«a-tent-stack-on-a-clock».TentClock
 import «why-networks-obey-it».«a-tent-stack-on-a-clock».ShortestFit
 import «connection-to-famous-problems».«parity-is-a-zigzag».ParityZigzag
+-- The pages of "What it connects to" (23 Dec 2026)
+import «fundamentals-attention».«attention-one-step-of-training».AttentionHeads
+import «fundamentals-adam-adamw-and-clipping».«step-rules».StepRulesTravel
+import «fundamentals-classification».«cross-entropy».SoftLabels
+import «connection-to-regularisation-losses-and-games».«gan-game».GanStepRules
+import «connection-to-regularisation-losses-and-games».«symmetries-of-the-weights».NormalisedWeights
+import «connection-to-the-shape-of-a-network».«position-embeddings».RotaryPositions
+import «fundamentals-dropout-noise-and-other-regularisers».dropout.DropoutOneFeature
+import «connection-to-the-shape-of-a-network».«fourier-lift».HalvingTime
+import «fundamentals-convolution».«convolution-stride-and-upsampling».ConvolutionShift
+import «connection-to-similarity-and-counting».«nearness-in-use».NearnessFacts
+import «connection-to-ensembles-and-diffusion».averaging.MovingAverage
+import «connection-to-the-shape-of-a-network».«network-slope».TemperatureAndBoundary
+import «fundamentals-the-perceptron-xor-and-no-free-lunch».perceptron.XorWithReLUs
+import «connection-to-the-shape-of-a-network».«radial-basis».BumpSums
+import «connection-to-the-shape-of-a-network».«kernel-trick».PushThrough
+import «connection-to-the-shape-of-a-network».«code-length».CodeLengthFacts
+import «connection-to-the-shape-of-a-network».«information-bottleneck».BitsOfALayer
+import «connection-to-the-shape-of-a-network».capacity.StoringManyClasses
+import «connection-to-the-shape-of-a-network».«signed-distance».SafeSteps
+import «connection-to-the-shape-of-a-network».«neural-collapse».NearestMean

@@ -1,0 +1,613 @@
+{
+ "C1_at_most_one_per_unit": {
+  "passed": true,
+  "networks": 20000,
+  "above_units": 0
+ },
+ "C1_sharp_count": {
+  "passed": true,
+  "built": [
+   0,
+   1,
+   2,
+   2,
+   3,
+   3,
+   4,
+   4
+  ],
+  "random_max": [
+   0,
+   1,
+   2,
+   2,
+   2,
+   3,
+   3,
+   3
+  ]
+ },
+ "C1_control_tent_stack_breaks_it": {
+  "passed": true,
+  "turns_at_6_layers": 32,
+  "units": 12
+ },
+ "C2_grid_values_alternate": {
+  "passed": true,
+  "layers_up_to": 20,
+  "largest_difference": 0.0
+ },
+ "C2_control_other_grid": {
+  "passed": true,
+  "smallest_of_largest_differences": 1.0
+ },
+ "C3_within_one_over_two_to_layers": {
+  "passed": true,
+  "points": 2000,
+  "layers_up_to": 12,
+  "largest_gap_times_2_to_layers": 0.999
+ },
+ "C3_control_label_outside": {
+  "passed": true,
+  "label": 1.5
+ },
+ "C4_recall_equals_denoiser": {
+  "passed": true,
+  "draws": 2000,
+  "largest_difference": 2.6e-14
+ },
+ "C4_control_unequal_lengths": {
+  "passed": true,
+  "median_difference": 0.211
+ },
+ "C14_cold_softmax_within_limit": {
+  "passed": true,
+  "cases": 20000,
+  "largest_ratio": 1.0
+ },
+ "C14_control_without_count": {
+  "passed": true,
+  "cases_over": 17857
+ },
+ "H2_classical_capacity": {
+  "passed": false,
+  "overlap_at_0_10": 0.998,
+  "overlap_at_0_20": 0.621
+ },
+ "H3_softmax_memory": {
+  "passed": true,
+  "patterns": 1000,
+  "units": 64,
+  "exact_share": 1.0
+ },
+ "H3_control_flat_softmax": {
+  "passed": true,
+  "exact_share": 0.0
+ },
+ "C5_exact_up_to_weight_count": {
+  "passed": true,
+  "weights": 20,
+  "label_sets": 40
+ },
+ "C5_control_signs_go_further": {
+  "passed": true,
+  "share_at_30_points": 1.0
+ },
+ "C6_at_most_bits_forced_by_counting": {
+  "passed": true,
+  "networks": 9
+ },
+ "C6_control_one_real_weight": {
+  "passed": true,
+  "labellings_memorised": 256,
+  "out_of": 256,
+  "weights": 1
+ },
+ "C7_lookup_fits_forced": {
+  "passed": true,
+  "features": 100,
+  "largest_miss": 0.0
+ },
+ "C7_control_one_feature_short": {
+  "passed": true,
+  "features": 99,
+  "largest_miss": 1.0
+ },
+ "C8_three_weights_14_of_16": {
+  "passed": true,
+  "labellings": 14
+ },
+ "C8_product_feature_16_of_16": {
+  "passed": true,
+  "labellings": 16
+ },
+ "C9_score_rank_at_most_hidden": {
+  "passed": true,
+  "sizes": 28
+ },
+ "C9_control_log_probabilities_one_higher": {
+  "passed": true,
+  "ranks_equal_hidden_plus_one": 28,
+  "of": 28
+ },
+ "C10_identity_not_matched_below_count": {
+  "passed": true,
+  "tables_per_size": 500
+ },
+ "C10_control_full_width": {
+  "passed": true,
+  "error_at_50": 2.8e-14
+ },
+ "C11_each_point_named": {
+  "passed": true,
+  "circle": 200,
+  "uneven_lengths": 200,
+  "hidden_numbers": 2
+ },
+ "C11_control_without_length_term": {
+  "passed": true,
+  "named": 12,
+  "of": 200
+ },
+ "C12_blend_within_limit": {
+  "passed": true,
+  "cases": 20000,
+  "largest_ratio": 0.829
+ },
+ "C12_control_without_gate_term": {
+  "passed": true,
+  "cases_over": 12562
+ },
+ "C13_penalty_at_least_half_squared_centre": {
+  "passed": true,
+  "smallest_gap": -8.9e-16,
+  "grid": 160400
+ },
+ "C13_zero_only_at_the_ignoring_code": {
+  "passed": true,
+  "zeros": 1
+ },
+ "C13_control_width_zero": {
+  "passed": true,
+  "penalty_at_width_zero": -0.5
+ },
+ "H1_cover_count": {
+  "passed": true,
+  "at_20": 1.0,
+  "at_40": 0.515,
+  "at_60": 0.0025,
+  "largest_gap_to_formula": 0.036,
+  "draws": 400
+ },
+ "H1_control_subspace_of_10": {
+  "passed": true,
+  "share_at_20_points": 0.5125
+ },
+ "H4_capacity_goes_with_parameters": {
+  "passed": true,
+  "slope": 1.129,
+  "per_parameter": [
+   2.0,
+   2.0,
+   2.5,
+   2.5
+  ],
+  "n_star": [
+   354,
+   706,
+   1762,
+   3522
+  ],
+  "parameters": [
+   177,
+   353,
+   705,
+   1409
+  ]
+ },
+ "H4_control_structured_labels": {
+  "passed": true,
+  "accuracy_at_5_points_per_parameter": 0.999
+ },
+ "H5_depth_does_not_help": {
+  "passed": true,
+  "one_layer": 1762,
+  "three_layers": 1458,
+  "ratio": 0.83,
+  "parameters": [
+   705,
+   729
+  ]
+ },
+ "C15_never_more_labellings_than_settings": {
+  "passed": true,
+  "cases": 144
+ },
+ "C15_control_class_times_inputs_settings": {
+  "passed": true,
+  "cases_contradicted": 118
+ },
+ "C16_exactly_the_bit_limit": {
+  "passed": true,
+  "cases_exact": 144,
+  "of": 144
+ },
+ "C16_control_one_bit_per_label": {
+  "passed": true,
+  "bit_counts_where_it_fails": {
+   "2": 0,
+   "3": 16,
+   "4": 16,
+   "5": 16,
+   "6": 16,
+   "7": 16,
+   "8": 16,
+   "9": 16,
+   "10": 16
+  }
+ },
+ "_overlap_by_load": {
+  "0.02": 1.0,
+  "0.06": 1.0,
+  "0.1": 0.9977,
+  "0.12": 0.9911999999999999,
+  "0.14": 0.9544,
+  "0.16": 0.8484,
+  "0.18": 0.7076,
+  "0.2": 0.6212,
+  "0.24": 0.38730000000000003
+ },
+ "_softmax_recall": {
+  "counts": [
+   4,
+   8,
+   16,
+   32,
+   64,
+   128,
+   256,
+   1000,
+   4000
+  ],
+  "sharp": [
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "flat": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "hebb": [
+   1.0,
+   0.5,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ "_cover": {
+  "points": [
+   20,
+   25,
+   30,
+   35,
+   40,
+   45,
+   50,
+   60
+  ],
+  "measured": [
+   1.0,
+   1.0,
+   0.975,
+   0.815,
+   0.515,
+   0.19,
+   0.065,
+   0.0025
+  ],
+  "formula": [
+   1.0,
+   0.9992280602455139,
+   0.9692858271300793,
+   0.804235847434029,
+   0.5,
+   0.22569041619806285,
+   0.07620388598073902,
+   0.004320749841640867
+  ]
+ },
+ "_bits": [
+  [
+   1,
+   2,
+   2
+  ],
+  [
+   1,
+   4,
+   2
+  ],
+  [
+   1,
+   6,
+   2
+  ],
+  [
+   2,
+   3,
+   3
+  ],
+  [
+   2,
+   6,
+   3
+  ],
+  [
+   2,
+   9,
+   3
+  ],
+  [
+   3,
+   4,
+   3
+  ],
+  [
+   3,
+   8,
+   4
+  ],
+  [
+   3,
+   12,
+   4
+  ]
+ ],
+ "_memorise": {
+  "8": {
+   "parameters": 177,
+   "largest": 354,
+   "curve": [
+    [
+     0.25,
+     1.0
+    ],
+    [
+     0.5,
+     0.9886363636363636
+    ],
+    [
+     0.75,
+     1.0
+    ],
+    [
+     1.0,
+     0.9943502824858758
+    ],
+    [
+     1.25,
+     0.995475113122172
+    ],
+    [
+     1.5,
+     1.0
+    ],
+    [
+     2.0,
+     1.0
+    ],
+    [
+     2.5,
+     0.9592760180995475
+    ],
+    [
+     3.0,
+     0.8757062146892656
+    ]
+   ]
+  },
+  "16": {
+   "parameters": 353,
+   "largest": 706,
+   "curve": [
+    [
+     0.25,
+     1.0
+    ],
+    [
+     0.5,
+     1.0
+    ],
+    [
+     0.75,
+     1.0
+    ],
+    [
+     1.0,
+     1.0
+    ],
+    [
+     1.25,
+     1.0
+    ],
+    [
+     1.5,
+     1.0
+    ],
+    [
+     2.0,
+     1.0
+    ],
+    [
+     2.5,
+     0.9727891156462585
+    ],
+    [
+     3.0,
+     0.8555240793201133
+    ]
+   ]
+  },
+  "32": {
+   "parameters": 705,
+   "largest": 1762,
+   "curve": [
+    [
+     0.25,
+     1.0
+    ],
+    [
+     0.5,
+     1.0
+    ],
+    [
+     0.75,
+     1.0
+    ],
+    [
+     1.0,
+     1.0
+    ],
+    [
+     1.25,
+     1.0
+    ],
+    [
+     1.5,
+     0.999054820415879
+    ],
+    [
+     2.0,
+     0.999290780141844
+    ],
+    [
+     2.5,
+     0.9926220204313281
+    ],
+    [
+     3.0,
+     0.8765957446808511
+    ],
+    [
+     3.5,
+     0.8282009724473258
+    ]
+   ]
+  },
+  "64": {
+   "parameters": 1409,
+   "largest": 3522,
+   "curve": [
+    [
+     0.25,
+     1.0
+    ],
+    [
+     0.5,
+     1.0
+    ],
+    [
+     0.75,
+     0.9990539262062441
+    ],
+    [
+     1.0,
+     0.9992902767920511
+    ],
+    [
+     1.25,
+     0.9994321408290744
+    ],
+    [
+     1.5,
+     0.9990539262062441
+    ],
+    [
+     2.0,
+     0.9992902767920511
+    ],
+    [
+     2.5,
+     0.9974446337308348
+    ],
+    [
+     3.0,
+     0.8949609652235628
+    ],
+    [
+     3.5,
+     0.8574614760746148
+    ]
+   ]
+  }
+ },
+ "_tent_gaps": {
+  "1": [
+   0.49393805621513365,
+   0.14849421355042258
+  ],
+  "2": [
+   0.24647612407511865,
+   0.0719568023631085
+  ],
+  "3": [
+   0.12490209314987571,
+   0.03648472253963916
+  ],
+  "4": [
+   0.061918537965380716,
+   0.01810359420859442
+  ],
+  "5": [
+   0.03047514624424086,
+   0.00904349120351737
+  ],
+  "6": [
+   0.015281531123525649,
+   0.004598376379206001
+  ],
+  "7": [
+   0.007558117149127644,
+   0.002423133032437512
+  ],
+  "8": [
+   0.0037997794483695113,
+   0.001147054984001472
+  ],
+  "9": [
+   0.0019086500490438918,
+   0.0005565616145205843
+  ],
+  "10": [
+   0.0009589272782721814,
+   0.00028148106145786667
+  ],
+  "11": [
+   0.0004848103178646118,
+   0.00014778851371766155
+  ],
+  "12": [
+   0.00024260699405770358,
+   7.402277062504292e-05
+  ]
+ }
+}

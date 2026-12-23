@@ -769,6 +769,42 @@ The stopping rule said "within `1e-6`" at loop 75, where the true error was `9.7
 this layer the rule is nearly exact, because after a few loops the error lies along the
 weakest direction, where the step is exactly `1 − K` times the error (**argued**).
 
+## 9. What to do with it
+
+For someone who trains or runs a model whose layer is applied more than once: a looped or
+weight-tied transformer, a deep equilibrium model, a recurrent network, or a model asked to
+"think longer" at test time.
+
+- **Feed the input back in at every loop.** A shrinking loop without the input forgets a
+  factor `K` of it each time (**proved**: `steps_multiply_the_slope_limit`), and attention
+  alone merges the tokens (**proved**:
+  `depth_merges_the_tokens_at_a_geometric_rate`). With the input fed in, the loop walks to
+  an answer that depends on the input (**proved**: Theorems 5 and 7).
+- **Use the size of the last step as the stopping rule.** It bounds the distance still to
+  go (**proved**: Theorem 6). Stop when the step is below the error you can accept, not
+  after a fixed count.
+- **Know which kind of layer you have before adding loops.** Measure the slope of one
+  pass on your inputs: the ratio of the distance between two outputs to the distance
+  between the two inputs (**argued** as the test; whether a trained layer shrinks or folds
+  is not measured here). Below 1 the layer shrinks: more loops are safe, and each takes a
+  factor `K` off the distance. Above 1 it can fold: each loop buys up to twice the
+  squiggles and doubles the effect of an input error (**proved**: Theorems 3 and 4).
+- **Do not expect loops to replace parameters in general.** A loop saves parameters only
+  when the work is one step repeated. A loop is a stack with tied weights, and a stack is
+  a loop with a step counter (**proved**: Theorems 1 and 2); that the saving needs a
+  repeated step is **argued** from the two.
+- **If you keep every loop's output and train a readout, treat the loop count as a
+  parameter count.** The test error peaked at "loops + 2 = training points" (**measured**:
+  one target, 20 points, one noise level). Stay well below or well past that count, and
+  past it scale the outputs by one over the loop number, not one over the frequency
+  (**measured**, the same run).
+- **More loops at test time help only while there is an answer to walk to or a fold worth
+  making** (the table of Section 7). For the other two ways to spend computation, samples
+  and tries, see [Test-time compute](../test-time-compute/README.md).
+- **Training a looped transformer is not covered.** The one trained looped layer here has
+  8 numbers and Adam did not fit it from 3 loops on (**measured**). Treat the advice above
+  as advice for running one, not for training one.
+
 ## Key takeaways
 
 - A loop is a stack with tied weights, and any stack is a loop with a step counter. The loop
