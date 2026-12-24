@@ -12,6 +12,17 @@ note [`README.md`](../convolution-stride-and-upsampling/README.md).
 > slope](../../a-map/combining-slope/README.md). [Convolution, stride and
 > upsampling](../convolution-stride-and-upsampling/README.md) goes further.
 
+## Preliminaries
+
+You need these words first:
+
+- a signal, one number at each position along a line;
+- [slope](../../front-and-back-matter/preliminaries/README.md#slope), how far the output moves for each step of the input;
+- [nearest distance](../../front-and-back-matter/preliminaries/README.md#nearest-distance-and-vertical-error) and [reach](../../front-and-back-matter/preliminaries/README.md#reach), of the chapter
+  [The theorem for any function](../../the-squiggly-line-theorem/any-function/README.md);
+- the kernel of this page, the few weights a layer slides along the signal. It is not
+  [the kernel of training](../../front-and-back-matter/preliminaries/README.md#kernel-and-the-weakest-strength).
+
 ## The main claim
 
 > A convolution layer is no steeper than the summed sizes of its kernel
@@ -48,9 +59,11 @@ upsampling do to squiggle? The signal has one dimension.
 
 ## An example you can do by hand
 
-Take a kernel of width 3 with weights `1, −2, 1`. The summed sizes are
-`1 + 2 + 1 = 4`. Two signals that differ by at most 0.1 at every position
-have outputs that differ by at most `4 × 0.1 = 0.4`.
+Take a kernel of width 3 with weights `1, −2, 1`. A width counts positions.
+The weights and their summed sizes, `1 + 2 + 1 = 4`, are multipliers with no
+unit. The signal values and outputs are heights. Two signals whose values
+differ by at most 0.1 at every position have outputs that differ by at most
+`4 × 0.1 = 0.4`.
 
 Check one position. Let the signal be `5, 5, 5` under the kernel and the
 other signal be `5.1, 4.9, 5.1`. The output is `1×5 − 2×5 + 1×5 = 0` for
@@ -66,7 +79,8 @@ under the kernel. Stack two such layers: the second output reads three
 outputs of the first, and those read inputs a little further on. The
 theorem below allows a window of `2 × 3 = 6` positions.
 
-**Stride.** Let `model` have slope at most 3. Reading it at every second
+**Stride.** Let `model` have slope at most 3, which is 3 of output per unit of
+input. Reading it at every second
 position gives `model(2 × input)`. Moving the input by 0.1 moves the
 argument by 0.2, so the output moves by at most `3 × 0.2 = 0.6`: slope at
 most 6.

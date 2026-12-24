@@ -6,6 +6,9 @@
 note [`least-action.md`](../least-action/README.md).
 **You need:** the chapters [Travel](../../why-networks-obey-it/travel/README.md), [The kernel](../../why-networks-obey-it/the-kernel/README.md) and [Layers as polarizers](../../connection-to-exotic-hardware-light-and-rubber/polarizers/README.md).
 
+The words feature matrix, residual, fit and travel are drawn one diagram each in
+[Preliminaries: the words, with pictures](../../front-and-back-matter/preliminaries/README.md).
+
 > **Why it matters.** A model can arrive at many fits. This page says which one gradient descent picks
 > and in what sense it is the cheapest.
 >
@@ -49,6 +52,12 @@ One data point and two weights. The model is `output = weight_1 +
 weight_2`, so its features are `(1, 1)`. The label is 4 and the start is
 `(1, 0)`, so the output is 1 and the error is 3.
 
+The label 4, the output 1 and the error 3 are heights on the output axis.
+The weights `(1, 0)` and every travel are in units of weight, and the
+features `(1, 1)` are output per unit of weight. The learning rate 0.5 is
+weight² per output², so the learning rate times the strength of the
+features, `0.5 × (1² + 1²) = 1`, has no unit.
+
 Every fit lies on the line `weight_1 + weight_2 = 4`. With learning rate
 0.5, one gradient step adds `0.5 × 3 × (1, 1)`, which is `(1.5, 1.5)`.
 The weights land on `(2.5, 1.5)`, and 2.5 + 1.5 = 4. The travel is
@@ -64,7 +73,8 @@ at right angles to that.
 
 ![The line of fits weight 1 plus weight 2 equals 4, with the start, the gradient descent landing point at travel 2.12, and two other fits at travel 3.00 and 4.12](line-of-fits.png)
 
-For the polarizers, take turns of 60° and 0°. The pair keeps
+For the polarizers, take turns of 60° and 0°, angles in degrees. Each
+plate keeps a share of the light's amplitude, a number with no unit. The pair keeps
 `cos 60° × cos 0° = 0.5 × 1 = 0.5`. Two turns of the average, 30°, keep
 `cos 30° × cos 30° = 0.75`. The even pair keeps more.
 
@@ -181,10 +191,15 @@ model. It prefers the fit nearest the start, and the function it ends with
 stays as close as possible to the starting function. That is why
 `fit_near_the_start_is_tame_everywhere` of the chapter [The kernel](../../why-networks-obey-it/the-kernel/README.md) has a leash on the fit.
 
-For the layers, the note says a trained network with skip connections is
-reported to take straighter paths as it trains (**recollected**: Hosseini
-and Fedorenko [@hosseini2023straighten]). The plate inequality gives the reason such a path would
-lose least. It does not show that trained layers do turn evenly.
+For the layers there is a related report about trained language models.
+Give each word of a sentence one point, its activations after a given layer.
+The path through those points turns less after the middle layers than at
+the input, and a model with untrained weights does not show this (Hosseini
+and Fedorenko [@hosseini2023straighten]). That is a turn from one word to
+the next, not the turn one layer makes, and the report says nothing about
+skip connections or about equal turns. So the plate inequality does not
+explain it. It says only that, for plates with a given total turn, equal
+turns keep the most light.
 
 **A common misunderstanding.** "Equal steps lose least" says which path
 is best. It does not say which path training takes. Nothing here gets
@@ -243,7 +258,7 @@ N-plate result is **proved** by `equal_turns_keep_the_most`. Trained turns are i
 
 ## Do trained layers turn evenly?
 
-That trained layers turn evenly is an observation about trained networks, and as it stands it is
+Whether trained layers turn evenly is a question about trained networks, and as it stands it is
 not a statement that can be proved. Two statements about turning layers can. Both are **proved**,
 and they point opposite ways.
 
@@ -294,14 +309,33 @@ beginning near the identity, and training neither makes it nor breaks it.
 **Measured**, one seed, CPU, predictions written first in
 [`PREDICTIONS-even-turns.md`](PREDICTIONS-even-turns.md): for eight plates the spread of the turns
 went from 0.503 radians to 8e-15 in 5000 steps; for eight turning layers the spread stayed 0.932
-while the loss fell to 2e-32. Neither run is a trained network.
+while the loss fell to 2e-32. Neither run is a trained network, and the second is the theorem above computed with
+numbers, so its unchanged differences could only have failed through a bug.
+
+**Two small trained stacks.** Predictions written first in
+[`PREDICTIONS-turns-in-trained-stacks.md`](PREDICTIONS-turns-in-trained-stacks.md), run in
+[`turns_in_trained_stacks.ipynb`](turns_in_trained_stacks.ipynb), CPU. Four linear layers of size 4 by 4 that
+started alike ended with the same top singular value (spread 0, **measured**), and the control that started
+at four different scales ended with a spread of 0.34, so in this run alike layers stayed alike and unlike
+layers did not become alike. Eight residual layers with a tanh, trained to turn a circle by a quarter turn,
+shared the turn unevenly: standard deviation over mean of the eight turns had median 0.275 over five seeds
+(0.22 to 0.39). The prediction was below 0.25, so it **failed**. In that run the layers added up to the 90
+degrees but did not take 11.25 degrees each (turns from 5.8 to 20.0 degrees).
+
+![Left: the top singular value of each of four linear layers against gradient steps, one curve for the balanced start and four separate curves for the unbalanced start. Right: the turn of each of eight residual layers for five seeds, scattered between 6 and 20 degrees around the even share of 11.25](turns-in-trained-stacks.png)
 
 ## What is not shown
 
 - **Deep networks.** The first result is for models that are linear in
   their weights. For a real network, gradient descent is known to favour
   some solutions, but "the nearest fit" is exact only in the linear case.
-  This is **open**.
+  A deep ReLU network is not linear in its weights, so the theorem does not
+  apply to it. The chapter [Folds](../../connection-to-the-wind-tunnel/folds/README.md)
+  shows how many straight pieces its function can have (`2 ^ layer_count`
+  for the tent weights), which says nothing about how far training travels
+  to reach a fit. The obstacle is that the proof needs the outputs to change
+  along a straight line when the weights do, and they do not. This is
+  **open**.
 - **Reaching the fit.** Gradient descent usually approaches a fit
   without landing on it. The statement covers the case where it lands.
 - **Turns of more than a quarter turn.** `equal_turns_keep_the_most`

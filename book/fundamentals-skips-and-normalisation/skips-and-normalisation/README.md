@@ -6,8 +6,10 @@
 [`BothPieces.lean`](BothPieces.lean),
 note [`skip-and-norm.md`](../skip-and-norm/README.md).
 **You need:** the chapters [Slope](../../the-squiggly-line-theorem/slope/README.md), [Layers as polarizers](../../connection-to-exotic-hardware-light-and-rubber/polarizers/README.md) and [Three ways to combine slope](../../a-map/combining-slope/README.md).
+The words *slope* and *strength* also have pictures in
+[Preliminaries: the words, with pictures](../../front-and-back-matter/preliminaries/README.md).
 
-> **Why it matters.** Very deep networks could hardly be trained without these two tricks. This page
+> **Why it matters.** Both tricks are used to make deep networks easier to train. This page
 > says what each does to the slope of the line.
 >
 > **Where it fits.** A fundamental that joins the slope story to network design. [Skip connections and
@@ -28,11 +30,14 @@ The pages after this one are details, and optional:
 
 ## The idea
 
-Two tricks made very deep networks trainable: **skip connections**, where
-a layer's input is added to its output, and **normalisation**, where a
-layer's output is rescaled to a standard size (**recollected**: He et al.
-2016; Ioffe and Szegedy 2015; Ba, Kiros and Hinton 2016 [@ioffe2015batch; @ba2016layer; @he2016deep]). Nearly every
-large network uses both. The chapter [Three ways to combine slope](../../a-map/combining-slope/README.md) said what a skip does to slope. This
+Two tricks are used to train deep networks. With **skip connections** a
+layer's input is added to its output; He and others showed that this eases
+the training of much deeper networks, up to 152 layers on ImageNet
+([@he2016deep], read in the paper). With **normalisation** numbers inside
+the network are rescaled to a standard mean and size: across a batch, which
+speeds up training (Ioffe and Szegedy 2015 [@ioffe2015batch], read in the
+paper), or across one layer for one example (Ba, Kiros and Hinton 2016
+[@ba2016layer], read in the paper). The chapter [Three ways to combine slope](../../a-map/combining-slope/README.md) said what a skip does to slope. This
 chapter shows it twice: first in the polarizer picture of the chapter [Layers as polarizers](../../connection-to-exotic-hardware-light-and-rubber/polarizers/README.md),
 then as a statement about slope.
 
@@ -48,6 +53,14 @@ back to full brightness.
 > stays gentle however deep.
 
 ## An example you can do by hand
+
+**Units.** The two coordinates of the light are amplitudes in one unit of
+brightness. An axis of length one has no unit, so an overlap and a length are
+amplitudes and a squared length is an amplitude squared. The amplifier divides
+by the length, so what it gives out has no unit: "length 1" is the standard
+brightness. A slope limit of a layer whose output has the unit of its input
+has no unit. The same holds in Check yourself, where the gaps between inputs
+and outputs are in one unit.
 
 Take light in two dimensions, written `(across, up)`. Let the plate have
 axis `(1, 0)`, and let the light be `(3, 4)`.
@@ -148,7 +161,10 @@ theorem residual_layer_slope_is_at_most_one_plus_branch
 matching lower bound is `skip_keeps_points_apart`: two outputs are at least
 `1 − slope_limit` times as far apart as their inputs. When `slope_limit`
 is below one, `residual_layer_merges_no_two_inputs` says no two inputs give the same
-output, and `residual_layer_never_turns` says a one-input layer never turns.
+output, and `residual_layer_never_turns` says a one-input layer never turns. That a branch
+of slope below one makes the layer invertible is the idea of invertible
+residual networks (Behrmann and others 2019 [@behrmann2019invertible], read in
+the paper).
 
 The fourth statement is depth.
 
@@ -389,6 +405,7 @@ plates used by this book. What is added here is a proof written in Lean.
 
 ## Bibliography
 
+- [@behrmann2019invertible]
 - [@ioffe2015batch]
 - [@ba2016layer]
 - [@he2016deep]

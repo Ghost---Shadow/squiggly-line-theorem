@@ -13,21 +13,33 @@ notes [`mode-connectivity.md`](../mode-connectivity/README.md) and
 > **Where it fits.** A look at the weight space behind the line. [Mode connectivity: when two fits are
 > joined by a straight line](../mode-connectivity/README.md) has the statements in full.
 
+## Preliminaries
+
+You need these words first:
+
+- weights, the numbers a model sets, and a fit, a setting of the weights with no error at the data;
+- [residual](../../front-and-back-matter/preliminaries/README.md#residual), the error left at a data point, and the loss, its square added up;
+- a model linear in its weights, of the chapter [The kernel](../../why-networks-obey-it/the-kernel/README.md);
+- an arrow, a list of numbers read as a direction, here one for each class.
+
 ## The idea
 
 Train the same network twice from different starts. You get two sets of
 weights that both fit. Walk in a straight line from one to the other. Often
 the loss rises on the way: there is a hill between them. People have
-reported that the two fits can still be joined by a curved path with no
-hill (**recollected**: Garipov et al. 2018 [@garipov2018loss]; Draxler et al. 2018 [@draxler2018essentially]), and that
-after relabelling the neurons, even the straight line has no hill
-(**recollected**: Entezari et al. 2022 [@entezari2022role]; Ainsworth et al. 2023 [@entezari2022role; @ainsworth2023git]). The last claim
-is a conjecture.
+reported that the two fits can still be joined by a curved path with almost no
+hill (Garipov et al. 2018 [@garipov2018loss]; Draxler et al. 2018
+[@draxler2018essentially]; read in the papers), and that after relabelling the
+neurons, even the straight line has almost no hill (Entezari et al. 2022
+[@entezari2022role]; Ainsworth et al. 2023 [@ainsworth2023git]; read in the
+papers). The last claim is a conjecture: Entezari and others state it as one,
+and Ainsworth and others support it with experiments and also give a
+counterexample.
 
 Keep training a classifier long after it gets every training label right,
 and its last layer is reported to settle into a tidy shape: one point for
-each class, the points as far apart as they can be (**recollected**: Papyan,
-Han and Donoho 2020 [@papyan2020prevalence]). This is **neural collapse**.
+each class, the points as far apart as they can be (Papyan,
+Han and Donoho 2020 [@papyan2020prevalence], read in the paper). This is **neural collapse**.
 
 The repository does not prove either report. It proves the small exact
 statements that sit under them.
@@ -39,6 +51,10 @@ statements that sit under them.
 > classes.
 
 ## An example you can do by hand
+
+The weights here are numbers with no unit. An output, a target and a hill are
+heights on the output axis. A squared error is a height squared. An overlap of
+two arrows of length one is a number from −1 to 1 with no unit.
 
 **The hill.** The model is one weight times another, `first × second`. Both
 `(2, 3)` and `(3, 2)` give 6, so both fit the target 6. Halfway along the

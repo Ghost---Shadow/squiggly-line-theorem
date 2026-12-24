@@ -12,6 +12,17 @@ note [`perceptron.md`](../perceptron/README.md).
 > [The perceptron, XOR and no free lunch: nearness to a boundary](../perceptron/README.md) gives the
 > results in full.
 
+## Preliminaries
+
+You need these words first:
+
+- [nearest distance](../../front-and-back-matter/preliminaries/README.md#nearest-distance-and-vertical-error), of [Nearness](../../the-squiggly-line-theorem/nearness/README.md);
+- [slope](../../front-and-back-matter/preliminaries/README.md#slope), of [Slope](../../the-squiggly-line-theorem/slope/README.md);
+- a fold, of [Folds](../../connection-to-the-wind-tunnel/folds/README.md): a turn of the line, such as `|x|`;
+- the lift, of [The lift](../../connection-to-the-shape-of-a-network/the-lift/README.md): adding features so
+  that a flat boundary works;
+- the dot product of two lists of numbers: multiply place by place and add.
+
 ## The main claim
 
 > A perceptron makes at most `(radius / margin)²` mistakes. A flat
@@ -33,9 +44,11 @@ side are "yes" and points on the other are "no". The distance from the
 data to that boundary is called the **margin**.
 
 Three old results are statements about this distance. The
-**perceptron**, the oldest learning rule, adds each example it gets
-wrong to its weights, with the sign of its label (**recollected**:
-Rosenblatt 1958). **XOR** is the puzzle that no flat boundary splits
+**perceptron** (Rosenblatt 1958 [@rosenblatt1958perceptron]) is an early
+learning machine. In the form used here it adds each example it gets wrong
+to its weights, with the sign of its label (the form and the attribution of
+Mohri and Rostamizadeh [@mohri2013perceptron]; the 1958 paper describes
+reinforcement rules and does not state this one). **XOR** is the puzzle that no flat boundary splits
 four points. **No free lunch** says that with no assumption about the
 labels, no learner beats a coin on unseen inputs.
 
@@ -45,6 +58,9 @@ labels, no learner beats a coin on unseen inputs.
 > right exactly half the time.
 
 ## An example you can do by hand
+
+`radius` and `margin` are distances among the inputs, in whatever unit the
+inputs are measured; their ratio and a count of mistakes have no unit.
 
 **Mistakes.** Suppose every example lies within `radius = 10` of the
 origin, and some flat boundary keeps each one at least `margin = 2` away
@@ -60,7 +76,8 @@ second + bias` with weights 1, 1 and bias `−1`. At the corners
 wants the first two negative and the last two positive. For any weights,
 the first two scores add up to the same number as the last two, so one
 sum cannot be negative while the other is positive. The fold
-`|first − second| − 1/2` gives `−1/2`, `−1/2`, `1/2`, `1/2`: right.
+`|first − second| − 1/2` gives `−1/2`, `−1/2`, `1/2`, `1/2`: right. The inputs,
+weights and scores are numbers without a unit.
 
 ![Diagram of the perceptron and XOR examples, a schematic drawn by a script from the chapter's numbers: examples inside a circle of radius 10 and outside a band of margin 2 give at most 25 mistakes; one mistake adds label times example to the weights and turns the line (illustrative weights and example); and the XOR corners with scores minus 1, 1, 0 and 0, whose diagonals share a midpoint so the two sums are equal.](diagram-perceptron-and-xor.png)
 
@@ -238,8 +255,14 @@ jupyter nbconvert --to notebook --execute --inplace book/fundamentals-the-percep
   `NetworkSlope.lean`.
 - **How large the margin of real data is** after a network's lift. This
   is **open**.
-- **A bound on test error from the margin.** Known (**recollected**:
-  Vapnik), not in Lean. The mistake bound is Novikoff 1962 (**recollected**).
+- **A bound on test error from the margin.** Known, not in Lean: for the
+  widest-margin boundary through the origin, the expected share of test
+  examples it gets wrong is at most `E[D² / M²]` over the number of training
+  examples, where `D` is the width of the smallest ball holding the inputs
+  and `M` the full width of the gap between the classes (Vapnik's theorem,
+  as Burges quotes it without proof [@burges1998tutorial]). The mistake
+  bound is Novikoff 1962 (**recollected**; Mohri and Rostamizadeh restate it
+  [@mohri2013perceptron]).
 
 ## Check yourself
 
@@ -251,13 +274,13 @@ jupyter nbconvert --to notebook --execute --inplace book/fundamentals-the-percep
 3. There are four inputs. How many labellings agree with the guess "yes"
    at one chosen input?
 
-**Answers.** (1) `(6 / 1.5)² = 16`, from `perceptron_mistake_bound`.
-(2) Both are `2 − 3 = −1`. The sums are `−3 + 1 = −2` and
+**Answers.** (1) `(6 / 1.5)² = 16` mistakes, a count, from `perceptron_mistake_bound`.
+(2) Both scores are `2 − 3 = −1`, without a unit. The sums are `−3 + 1 = −2` and
 `−1 + −1 = −2`, equal. XOR needs the last two positive, and they are
 not, as `no_flat_boundary_splits_xor` says. (3) There are `2⁴ = 16`
-labellings, and by `no_free_lunch` half agree: 8.
+labellings, and by `no_free_lunch` half agree: 8 labellings.
 
-**Where it comes from** (recollected): the perceptron [@rosenblatt1958perceptron], its mistake bound [@novikoff1962convergence], the XOR problem [@minsky1969perceptrons] and no free lunch [@wolpert1996distinctions].
+**Where it comes from:** the perceptron [@rosenblatt1958perceptron]; and, **recollected** because the sources were not read, the mistake bound [@novikoff1962convergence], the XOR problem [@minsky1969perceptrons] and no free lunch [@wolpert1996distinctions].
 
 ## Our contributions
 
@@ -270,6 +293,8 @@ No new result: this page restates the perceptron mistake bound, the XOR problem 
 ## Bibliography
 
 - [@rosenblatt1958perceptron]
+- [@mohri2013perceptron]
+- [@burges1998tutorial]
 - [@novikoff1962convergence]
 - [@minsky1969perceptrons]
 - [@wolpert1996distinctions]

@@ -103,6 +103,10 @@ the sum $1+\rho+\rho^2+\cdots$. It is the clock $1/(\eta s)$ of a pattern, the n
 a gate of $1-1/n$ remembers, the $1/r$ tries a checker needs on average, and the
 $1/(1-L)$ in the error of a distilled step (rule F5).
 
+The clock of a pattern holds for a model linear in its weights trained on the full batch. With
+mini-batches or a tanh network the share left mostly fell outside the two bounds behind it
+(**measured**, rule O10).
+
 ```python
 import math
 

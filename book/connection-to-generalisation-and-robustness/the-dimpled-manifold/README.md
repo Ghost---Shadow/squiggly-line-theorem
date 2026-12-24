@@ -11,6 +11,17 @@ note [`dimpled-manifold.md`](../dimpled-manifold/README.md).
 > **Where it fits.** Nearness to a boundary applied to adversarial examples. [The dimpled manifold: what
 > training does to the slope off the data](../dimpled-manifold/README.md) asks what training does.
 
+## Preliminaries
+
+You need these words first:
+
+- [nearest distance and vertical error](../../front-and-back-matter/preliminaries/README.md#nearest-distance-and-vertical-error): the
+  straight-line distance from a data point to the curve, and the gap between them straight up or down;
+- [slope](../../front-and-back-matter/preliminaries/README.md#slope): how much the output changes for each unit the input moves. A slope limit is a
+  number no slope passes, a Lipschitz constant in standard words;
+- loss: the number training makes small, computed from the vertical errors, as in
+  [What the loss cannot see](../../the-squiggly-line-theorem/the-blind-loss/README.md).
+
 ## The idea
 
 A well-known puzzle: take a photo that a model labels correctly, change
@@ -19,12 +30,12 @@ label. These are **adversarial examples**.
 
 Here is a picture of why. Real photos do not fill the space of all pixel
 grids. They lie on a thin sheet inside it, called the **data manifold**.
-The hypothesis of Shamir, Melamed and BenShmuel (2021) is that a trained
+In the dimpled manifold model of Shamir, Melamed and BenShmuel (2021), a trained
 classifier draws its boundary along the sheet, and dips a little to one
 side or the other, in shallow **dimples**, to put each training example on
 the right side. An adversarial example is then a small step straight off
-the sheet, across a dimple (**recollected**: Shamir, Melamed and BenShmuel
-2021 [@shamir2021dimpled]).
+the sheet, across a dimple (Shamir, Melamed and BenShmuel 2021
+[@shamir2021dimpled], read in the paper).
 
 This chapter proves the part of that picture which fits the squiggly
 line. Split an input into a `position` on the sheet and a `height` off it.
@@ -41,20 +52,22 @@ distance is something else, and here the loss cannot see it at all.
 ## An example you can do by hand
 
 Let the function along the sheet have the value 2 at a data point, so
-`profile position = 2`. Let the slope across the sheet be 10. The function
-is
+`profile position = 2`. Let the slope across the sheet be 10. The values of
+the function and the labels are heights on the output axis, the height off
+the sheet is a distance on the input axis, and a slope is output units per
+input unit. The function is
 
 ```
 profile position + slope × height  =  2 + 10 × height
 ```
 
 At height 0 it gives 2, whatever the slope is. Suppose the label at that
-point is 5, so the vertical error is 3.
+point is 5, so the vertical error is 3 output units.
 
-- Step off the sheet by `(5 − 2) / 10 = 0.3`. The function gives
+- Step off the sheet by `(5 − 2) / 10 = 0.3` input units. The function gives
   `2 + 10 × 0.3 = 5`. You hit the label exactly.
-- With slope 100 the step is `3 / 100 = 0.03`.
-- With slope 1 the step is 3.
+- With slope 100 the step is `3 / 100 = 0.03` input units.
+- With slope 1 the step is 3 input units.
 
 The step is along the height only. It does not move along the sheet. And
 the loss at the data point is the same for all three slopes, because the
@@ -275,7 +288,7 @@ jupyter nbconvert --to notebook --execute --inplace book/connection-to-generalis
 
 ## What is not shown
 
-- **That training produces dimples.** The hypothesis says training first
+- **That training produces dimples.** The model says training first
   pulls the boundary onto the sheet and then dimples it. The page
   [The dimpled manifold: what training does to the slope off the data](../dimpled-manifold/README.md)
   proves what training does to the slope across the sheet: plain training
@@ -301,10 +314,11 @@ jupyter nbconvert --to notebook --execute --inplace book/connection-to-generalis
    the vertical error is 3. Between what two numbers is the nearest
    distance?
 
-**Answers.** (1) `(10 − 4) / 3 = 2`, from `any_label_is_one_step_off_the_manifold` and
+**Answers.** (1) `(10 − 4) / 3 = 2` units of height off the sheet, on the input axis, from `any_label_is_one_step_off_the_manifold` and
 `length_of_dimple_step_equals_error_over_slope`. (2) No, from `loss_on_the_manifold_does_not_see_the_dimple_slope`.
 (3) The total slope limit is 11, so the lower bound is `3 / √(1 + 11²)`,
-which is `3 / √122`, about 0.27. The upper bound is `3 / 10 = 0.3`. That
+which is `3 / √122`, about 0.27. The upper bound is `3 / 10 = 0.3`. Both are
+distances in the plane of inputs and labels. That
 is `nearest_distance_of_dimpled_model_is_between_two_bounds`.
 
 ## Our contributions

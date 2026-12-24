@@ -38,7 +38,9 @@ The pages after this one are details, and optional:
 
 A ReLU neuron computes `max(value, 0)`. Its graph is flat and then
 straight, with one corner. To draw a squiggly curve, a network has to
-make many corners.
+make many corners. In the examples below the inputs and the outputs are plain numbers, with no physical
+unit: an input is a place on the input axis, an output a height, a slope a height per unit of input,
+and layers, neurons and pieces are counts.
 
 **One neuron per layer makes none that count.** A chain of single neurons,
 
@@ -78,6 +80,32 @@ line down: one tent sends 1/4 and 3/4 to the same place, 1/2, and the second
 tent sends that place to 1, so the five inputs end at 0, 1, 0, 1, 0.*
 
 ![Tent layers drawing 2, 4, 8 and 16 pieces](tent-zigzag.png)
+
+### The zigzag is the side view of a spring
+
+A zigzag drawn on paper can be read as a spring seen from the side. Add a second, hidden coordinate: the
+same zigzag a quarter of a period later. The point then goes round as the input moves along, and seen along
+the input axis it traces a **diamond**, the points with `|output| + |hidden| = 1` (the zigzag here is
+recentred to run between −1 and 1). Squeezing winds the spring tighter: more turns in the same length of
+axis, and the same diamond seen from the front, which is why the heights and the vertical error do not
+change. This is a picture, not a claim about the network's inner workings. A sine gives a round spring in the
+same way, with its cosine as the hidden coordinate, which is the winding of
+[the lift](../../connection-to-the-shape-of-a-network/the-lift/README.md) and the turning of light on
+[Polarizers](../../connection-to-exotic-hardware-light-and-rubber/polarizers/README.md).
+
+![Three panels of one spring. Left: in three dimensions, a winding along the input axis with the output up and a hidden coordinate in depth. Middle: the side view, a zigzag between -1 and 1 over two periods. Right: the front view along the input axis, a diamond, with one point marked and an arrow along the way it goes round.](spring-views.png)
+
+*Diagram drawn by the section "The side view of a spring" of [`folds.ipynb`](folds.ipynb). Read the three
+panels as one object. That the front view is a diamond, that a squeeze by 2, 4 and 8 leaves it and
+multiplies the turns, and that a stack of `L` tent layers has `2^L` straight pieces where one layer of `n`
+units has `n + 1`, are **measured** there, against predictions written first
+([`PREDICTIONS-spring.md`](PREDICTIONS-spring.md)).*
+
+With the tent weights, depth sets how tightly the spring is wound, doubling the turns with every layer
+(**proved**, the next section). Width adds turns too, one corner for each unit (**argued**: each ReLU unit
+has one corner). Neither sets how long the spring is, which is the range of the inputs, nor how wide it is,
+which is the range of the outputs. For random weights none of this is claimed
+(see [what is not shown](#what-is-not-shown)).
 
 ## Folding is squeezing
 
@@ -338,9 +366,9 @@ training runs with predictions written first, which have not been made.
 3. How many tent layers bring the curve within 0.01 of every point of
    the unit square?
 
-**Answers.** (1) 0.6, and then 0.8. (2) 32 pieces with 10 neurons. One
-hidden layer needs about 31, one per corner. (3) Seven, since `2 ^ 7` is
-128.
+**Answers.** (1) The output 0.6, and then 0.8, heights with no unit. (2) 32 pieces with 10 neurons, all
+counts. One hidden layer needs about 31, one per corner. (3) Seven layers, since `2 ^ 7` is
+128, and `1/128` is below the distance 0.01.
 
 **Where it comes from** (recollected): that depth can make exponentially more pieces than width is [@telgarsky2016benefits].
 

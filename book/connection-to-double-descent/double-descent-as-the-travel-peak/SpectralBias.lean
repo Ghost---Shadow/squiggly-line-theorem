@@ -44,7 +44,9 @@ theorem larger_rate_leaves_a_smaller_share
   exact pow_le_pow_left₀ (by linarith) (by linarith) step_count
 
 /-- **It cannot be hurried.** After `step_count` steps at rate `rate`, at
-least `1 - step_count * rate` is left. -/
+least `1 - step_count * rate` is left. Why: each step removes the share
+`rate` of what is left, and what is left shrinks, so no step removes more
+than `rate` of the start. -/
 theorem learning_cannot_be_hurried
     {rate : ℝ}
     (rate_le_one : rate ≤ 1)
@@ -61,7 +63,8 @@ theorem learning_cannot_be_hurried
     _ = (1 - rate) ^ step_count := by rw [← sub_eq_add_neg]
 
 /-- **It does run out.** After `step_count` steps at rate `rate`, at most
-`exp (-(step_count * rate))` is left. -/
+`exp (-(step_count * rate))` is left. Why: the curve `exp (-x)` lies above
+its tangent line `1 - x`, so one step keeps at most `exp (-rate)`. -/
 theorem learning_does_run_out
     {rate : ℝ}
     (rate_le_one : rate ≤ 1)

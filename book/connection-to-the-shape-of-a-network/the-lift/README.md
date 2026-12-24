@@ -15,6 +15,17 @@ note [`kernel-trick.md`](../kernel-trick/README.md).
 > **Where it fits.** A tool of the map that joins the slope of the line to the travel of the weights.
 > [Squiggly below, flat above: the kernel trick](../kernel-trick/README.md) has it in full.
 
+## Preliminaries
+
+You need these words first:
+
+- [slope](../../front-and-back-matter/preliminaries/README.md#slope), a height per unit of input, and [nearest distance and vertical error](../../front-and-back-matter/preliminaries/README.md#nearest-distance-and-vertical-error),
+  from the chapter [Slope](../../the-squiggly-line-theorem/slope/README.md);
+- the covering condition and the squeeze, from
+  [The theorem for any function](../../the-squiggly-line-theorem/any-function/README.md);
+- [the feature matrix](../../front-and-back-matter/preliminaries/README.md#the-feature-matrix-a), [travel](../../front-and-back-matter/preliminaries/README.md#travel) and
+  [the kernel](../../front-and-back-matter/preliminaries/README.md#kernel-and-the-weakest-strength), from [The kernel](../../why-networks-obey-it/the-kernel/README.md).
+
 ## The main claim
 
 > A model that is linear in its weights lifts the input to a longer list of features and takes a
@@ -100,7 +111,8 @@ the chapter [The theorem for sines](../../the-squiggly-line-theorem/the-sine/REA
 ![Diagram of the Fourier lift, a schematic drawn by a script from the chapter's formulas: on the left a wave downstairs with two inputs marked, on the right the same two inputs wound onto a circle upstairs, the weights as a direction, the output as the shadow of each lifted point on it, and the overlap of the two lifts equal to cosine of frequency times gap.](diagram-lift-and-kernel.png)
 
 *Diagram of the Fourier lift, drawn by `book/connection-to-the-shape-of-a-network/the-lift/diagrams.ipynb`
-with frequency 2 and weights 0.6 and 0.8 (chosen for the picture); it is a
+with frequency 2 (radians per unit of input) and weights 0.6 and 0.8 (in units of the output), chosen
+for the picture; it is a
 schematic, not a measurement. Look at the two coloured points: each has the
 same colour on the wave and on the circle, the height on the wave is the
 shadow on the weights' direction, and the angle between the two lifts is
@@ -121,6 +133,7 @@ frequency × gap, which sets the kernel.*
 A radial basis network is a sum of bell-shaped bumps, one centred at each
 of some chosen places, all of one width.
 
+A width is a distance on the input axis, and the height of a bump is a height on the output axis.
 A bump of width `width` is the unit bump squeezed sideways by
 `1 / width` (`bump_is_the_unit_bump_squeezed`). So from its centre a narrower bump reaches each label
 sooner. It does **not** make one bump an instance of [the theorem for any function](../../the-squiggly-line-theorem/any-function/README.md): that theorem
@@ -387,15 +400,18 @@ conditions (**proved** above); the average distance and the warp for it are not 
 
 ## Check yourself
 
-1. A Fourier lift has frequency 10. Two inputs are 0.01 apart. At most
-   how far apart are their lifts?
-2. Its weights have size 3. What is the most its slope can be?
-3. Bumps of width 0.1 against bumps of width 1: which can fit labels
-   that change quickly, and what do they pay?
+1. A Fourier lift has frequency 10 (radians per unit of input). Two
+   inputs are 0.01 apart on the input axis. At most how far apart are their
+   lifts?
+2. Its weights have size 3 (in units of the output). What is the most its
+   slope can be?
+3. Bumps of width 0.1 against bumps of width 1 (widths are distances on the
+   input axis): which can fit labels that change quickly, and what do they pay?
 
-**Answers.** (1) 0.1. (2) 30. (3) The narrow ones can, at modest
-heights. They pay in slope: up to ten times steeper for the same
-heights. The wide ones can only with very large heights.
+**Answers.** (1) 0.1, a distance between two points on circles of radius 1,
+so it has no unit. (2) 30, output per unit of input. (3) The narrow ones can,
+at modest heights (output units). They pay in slope: up to ten times steeper
+for the same heights. The wide ones can only with very large heights.
 
 **Where it comes from** (recollected): random Fourier features are [@rahimi2007random].
 

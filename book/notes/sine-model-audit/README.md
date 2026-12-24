@@ -7,11 +7,12 @@ theorem added later is not in it.
 
 **Result (measured).** 155 theorems. 50 are named by a cell of an earlier notebook. The other
 105 had no cell that names them, and each got a check in
-[`sine_model_audit.ipynb`](sine_model_audit.ipynb), on the CPU, one seed per check. All 105
-passed (with the exceptions under "How far a check goes"), under the rules written before the run in
-[`PREDICTIONS-sine-model-audit.md`](PREDICTIONS-sine-model-audit.md). Three false statements were given
-to the same checking functions as controls, and all three were rejected. No theorem of the list is left
-with no experiment.
+[`sine_model_audit.ipynb`](sine_model_audit.ipynb), on the CPU, one seed per check. A second reading
+found that not all of them could fail. After the repair of 24 December 2026, **99 checks are counted and
+all 99 pass**; the other six theorems have no counted experiment (marked "not counted" in the table). The
+rules were written before the first run in [`PREDICTIONS-sine-model-audit.md`](PREDICTIONS-sine-model-audit.md)
+and before the rerun in [`PREDICTIONS-sine-model-audit-rerun.md`](PREDICTIONS-sine-model-audit-rerun.md).
+Five false statements are given to the checking functions as controls, and all five are rejected.
 
 ## How to read this page
 
@@ -36,27 +37,36 @@ limit is read as a trend at large values, and a statement that something exists 
 for it. A cell of an earlier notebook is listed when its text names the theorem; those cells were not
 rerun or read again for this page. Cell numbers count from 0.
 
-**What a "pass" is worth** (second reading of the notebook, 23 December 2026). The 105 passes are
-not 105 pieces of evidence.
+**What a "pass" is worth.** The first version of this page reported 105 passes. Of those 105, **four
+could not fail** and two more added no evidence; these six are no longer counted.
 
-- Three checks compare a thing with itself and cannot fail: the two on `squeezed_amplitude` (the
-  notebook defines it by the statement it then checks) and
-  `squeezing_a_random_phase_sine_multiplies_its_frequency`.
-- `one_sine_layer_needs_a_number_of_units_that_grows_exponentially_with_the_depth_of_the_stack` could
-  not fail as run: a reproduction of its numbers gives a right side over a million times the left, and a
-  negative left side at depth 6.
-- `squiggly_line_theorem`, `the_distance_of_a_sine_is_squeezed_between_two_bounds` and
-  `wave_sum_has_a_best_time_in_the_middle_when_it_falls_first` only rerun or collect other checks of the
-  notebook.
-- The check of `layer_of_ramps_following_a_wave_needs_a_unit_per_half_wave` is weak: it tries random
-  networks with least-squares weights, not the best ones.
-- The three heat-time limits are read where the heated curve is already zero in floating point.
-- Several checks allow more than the `1e-7` of the predictions file (search misses up to `1e-3`,
-  sampling and quantile slack up to `3e-2`). That departs from the rule written before the run, and
-  those passes hold only to the looser number.
+- Three compared a thing with itself: the two on `squeezed_amplitude` (the notebook defines it by the
+  statement it then checked) and `squeezing_a_random_phase_sine_multiplies_its_frequency`.
+- `one_sine_layer_needs_a_number_of_units_that_grows_exponentially_with_the_depth_of_the_stack` was
+  vacuous: with the fitted layer the right side of the bound is above 6 million and the left side at most 1
+  (negative at depth 6). The largest vertical errors of the fits are 0.61, 0.96 and 1.1.
+- `squiggly_line_theorem` and `the_distance_of_a_sine_is_squeezed_between_two_bounds` only reran or
+  collected other checks.
 
-The three controls show that the comparison functions can reject a false statement. They do not show
-that each of the 105 checks could.
+Two checks were replaced by stronger ones, and a control shows that each can fail.
+
+- `layer_of_ramps_following_a_wave_needs_a_unit_per_half_wave` tried random networks only. It now takes
+  every choice of kinks from a grid and solves for the least largest vertical error at the checkpoints: at
+  3, 4, 5 and 6 waves, two units fewer than waves never come below the amplitude 1.3. At 5 waves, 4 units
+  reach 0.342, so the claim that 5 units are needed is rejected. The grid is not every kink position, and
+  the nearest distance is not part of this theorem.
+- `wave_sum_has_a_best_time_in_the_middle_when_it_falls_first` reran another check. It now draws 50 random
+  sums that meet the hypotheses.
+
+What is still weak:
+
+- The three heat-time limits are read where the heated curve is zero in floating point.
+- Identities and search misses are held to `1e-7`. Two sampled quantities cannot be: equal marginals of
+  sorted samples (`1e-4`) and a Monte Carlo mean (five standard errors). Statements about a limit or about
+  something that exists still pass at the threshold written in the check, such as 0.05 for a sum of waves
+  coming back near a value.
+- The controls show that five false statements are rejected. They do not show that each of the 99 checks
+  could reject one.
 
 ## The table
 
@@ -83,11 +93,11 @@ Page: [The theorem for sines](../../the-squiggly-line-theorem/the-sine/README.md
 
 | Theorem | Notebook | Cell |
 |---|---|---|
-| `the_distance_of_a_sine_is_squeezed_between_two_bounds` | [`sine_model_audit.ipynb`](sine_model_audit.ipynb) | 3 |
+| `the_distance_of_a_sine_is_squeezed_between_two_bounds` | [`sine_model_audit.ipynb`](sine_model_audit.ipynb) | 3 (not counted) |
 | `the_average_distance_of_a_sine_goes_to_zero` | [`sine_model_audit.ipynb`](sine_model_audit.ipynb) | 3 |
 | `the_average_loss_of_a_sine_does_not_change_with_frequency` | [`sine_model_audit.ipynb`](sine_model_audit.ipynb) | 3 |
 | `a_small_warp_fits_any_target_in_the_band` | [`sine_model_audit.ipynb`](sine_model_audit.ipynb) | 3 |
-| `squiggly_line_theorem` | [`sine_model_audit.ipynb`](sine_model_audit.ipynb) | 3 |
+| `squiggly_line_theorem` | [`sine_model_audit.ipynb`](sine_model_audit.ipynb) | 3 (not counted) |
 
 ### [`SineInstance.lean`](../../the-squiggly-line-theorem/the-sine/SineInstance.lean)
 
@@ -96,7 +106,7 @@ Page: [The theorem for sines](../../the-squiggly-line-theorem/the-sine/README.md
 | Theorem | Notebook | Cell |
 |---|---|---|
 | `the_random_phase_sine_meets_the_conditions_of_the_theorem` | [`sine_model_audit.ipynb`](sine_model_audit.ipynb) | 3 |
-| `squeezing_a_random_phase_sine_multiplies_its_frequency` | [`sine_model_audit.ipynb`](sine_model_audit.ipynb) | 3 |
+| `squeezing_a_random_phase_sine_multiplies_its_frequency` | [`sine_model_audit.ipynb`](sine_model_audit.ipynb) | 3 (not counted) |
 
 ### [`RandomPhase.lean`](../../the-squiggly-line-theorem/the-sine/RandomPhase.lean)
 
@@ -237,8 +247,8 @@ Page: [The theorem for any function](../../the-squiggly-line-theorem/any-functio
 | Theorem | Notebook | Cell |
 |---|---|---|
 | `a_squeezed_wave_cannot_fit_two_points_that_the_wave_fits` | [`squeeze_training.ipynb`](../../the-squiggly-line-theorem/any-function/squeeze_training.ipynb) | 8 |
-| `squeezed_amplitude_at_a_multiple_of_the_squeeze` | [`sine_model_audit.ipynb`](sine_model_audit.ipynb) | 11 |
-| `squeezed_amplitude_is_zero_where_the_squeeze_does_not_divide` | [`sine_model_audit.ipynb`](sine_model_audit.ipynb) | 11 |
+| `squeezed_amplitude_at_a_multiple_of_the_squeeze` | [`sine_model_audit.ipynb`](sine_model_audit.ipynb) | 11 (not counted) |
+| `squeezed_amplitude_is_zero_where_the_squeeze_does_not_divide` | [`sine_model_audit.ipynb`](sine_model_audit.ipynb) | 11 (not counted) |
 | `squeezed_fourier_series_kernel_is_a_sum_of_cosines_at_the_multiplied_frequencies` | [`sine_model_audit.ipynb`](sine_model_audit.ipynb) | 11 |
 | `squeezed_fourier_series_stretches_each_sampled_wave_by_its_squeezed_amplitude` | [`sine_model_audit.ipynb`](sine_model_audit.ipynb) | 11 |
 | `squeezed_fourier_series_learns_the_multiplied_frequency_on_the_clock_of_the_frequency` | [`squeeze_training.ipynb`](../../the-squiggly-line-theorem/any-function/squeeze_training.ipynb) | 14 |
@@ -264,7 +274,7 @@ Page: [A stack of sine layers](../../connection-to-surfaces-and-waves/a-stack-of
 | Theorem | Notebook | Cell |
 |---|---|---|
 | `one_sine_layer_with_bounded_weights_is_no_steeper_than_its_width_allows` | [`sine_model_audit.ipynb`](sine_model_audit.ipynb) | 13 |
-| `one_sine_layer_needs_a_number_of_units_that_grows_exponentially_with_the_depth_of_the_stack` | [`sine_model_audit.ipynb`](sine_model_audit.ipynb) | 13 |
+| `one_sine_layer_needs_a_number_of_units_that_grows_exponentially_with_the_depth_of_the_stack` | [`sine_model_audit.ipynb`](sine_model_audit.ipynb) | 13 (not counted) |
 
 ### [`HeatEquation.lean`](../../connection-to-heat-and-smoothing/heat/HeatEquation.lean)
 
@@ -399,6 +409,6 @@ Page: [Folds](../../connection-to-the-wind-tunnel/folds/README.md)
 
 ## Key takeaways
 
-1. Every theorem of the list about the sine model now has an experiment that names it.
+1. Six theorems of the list have no experiment that counts; every other one has an experiment that names it.
 2. A passed check is evidence at random instances, never a proof.
-3. Some checks cannot fail or are weak; read "How far a check goes" before counting them.
+3. Some checks are weak; read "How far a check goes" before counting them.

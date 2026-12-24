@@ -420,8 +420,11 @@
 - [ ] **A4. At depth, prefer pre-norm.**
   - **Practice:** pre-norm transformers train more easily.
   - **Model:** a pre-norm branch adds what it always added and the skip path carries the
-    scale through; post-norm resets the size at every block (**proved**). That this is the
-    reason for the easier training is **recollected**.
+    scale through; post-norm resets the size at every block (**proved**). This size fact is
+    not the published reason for the easier training: Xiong and others (2020) give large
+    expected gradients near the output layer at initialisation in post-norm, and well-behaved
+    ones in pre-norm (**recollected**: their mean field analysis, which these theorems do not
+    cover).
   - **Verdict:** agrees.
   - **Read:** [Symmetry](../../connection-to-regularisation-losses-and-games/symmetry/README.md), [symmetries](../../connection-to-regularisation-losses-and-games/symmetries-of-the-weights/README.md)
 - [ ] **A16. In a deep residual stack with no normalisation, give the branches a slope budget.**
@@ -472,7 +475,10 @@
     task, decay from 0 to 3 and input factors from 1 to 32 barely moved the measured
     slope, and factors from 64 to 512 raised it a lot (**measured**, one seed). Two close
     inputs with far-apart labels set a floor on the error of any model with a slope
-    limit (**proved**), so look for them before capping the slope. For a straight line
+    limit (**proved**), so look for them before capping the slope. A cap also limits how near
+    the model can come: to pass within a distance `d` of a data point whose vertical error is
+    `v > d`, it needs a slope limit of at least `√((v/d)² − 1)` (**proved**). This is about
+    the nearest distance, not the loss. For a straight line
     the nearest distance is exactly the vertical error over `√(1 + slope²)`, so the
     constant of the sandwich cannot be improved (**proved**).
     A product of layer sizes above one only permits exploding gradients. The certificate
@@ -541,8 +547,9 @@
     (**proved**); divided so, it did not learn a look-up in the time given, which was 500 steps against 2500 for
     the models it was set beside, so this does not compare them (**measured**, one seed). The
     look-up verdicts for those other models are not settled either (A17): over three seeds
-    cut by the five-minute cap the gap held at steps 300 to 600, and the jump at the last
-    step was not tested.
+    cut by the five-minute cap the gap held at steps 300 to 600, the prediction that the
+    transformer would reach 90 percent within the run on two seeds **failed** (none did), and
+    whether the fall at the last step repeats was not tested.
   - **Verdict:** sharpens: the slope limit is cheap to guarantee; the margin has to be trained
     for and costs accuracy.
   - **Read:** [a network with a slope budget](../../connection-to-the-shape-of-a-network/a-network-with-a-slope-budget/README.md)
@@ -586,7 +593,11 @@
     that did not diverge was 1.9 to 11.5 times the guess for dense ReLU networks and 2.04 to
     2.28 times it for small transformers under plain descent (safe, but low), and 0.22 to
     0.78 times it under Adam (not safe) (**measured**). Measure the sharpness again after
-    some training.
+    some training. The kernel moves too: in a two-layer ReLU network the three strongest
+    directions of the starting kernel stopped being only stretched. The median share of their
+    image off their own line reached 0.86 at width 16, 0.32 at width 256 and 0.15 at width
+    4096; that it stays below 0.1 at width 4096 **failed** (**measured**, three seeds, 500
+    steps).
   - **Verdict:** sharpens. A loss that spikes and recovers while its trend falls is training
     at the edge; lower the rate when the trend stops falling.
   - **Read:** [The largest step](../../connection-to-how-training-works/the-largest-step/README.md), [the edge of stability](../../connection-to-how-training-works/edge-of-stability/README.md), [One factor, again and again](../../a-map/one-factor/README.md), [the trials](../fixing-a-repository/README.md)
@@ -730,7 +741,14 @@
     (grokking).
   - **Model:** each direction of the error has its own clock, about
     `1 / (learning_rate × strength)` steps. A strong direction is learned first, none can be
-    hurried, and every direction with some strength is learned in the end (**proved**). Half
+    hurried, and every direction with some strength is learned in the end (**proved**, for a
+    model linear in its weights trained on the full batch).
+    **Do not use these clocks or bounds for mini-batch training or for a network.** The share
+    of error left stayed between `1 − steps × rate` and `exp(−steps × rate)` at every
+    measured point in the full-batch linear control, at only 26.6% of points with batches
+    of 4 and 19.9% with batches of 1, and at 11.1% to 28.9% of points for a tanh network;
+    both bounds broke, the upper one more often (**measured**, 16 points, 200 steps, five
+    seeds where there is randomness). Half
     of a direction takes between `1 / (2 × rate)` and `ln 2 / rate` steps, and while a
     strong direction is learned a weak one has hardly moved (**proved**); a real grokking run on addition modulo 97 was not such a clock: the fit on the
     features of the start had 0.07% test accuracy at most and the trained network 100%, so

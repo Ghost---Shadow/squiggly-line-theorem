@@ -10,6 +10,9 @@
 **You need:** the chapters [The kernel](../../why-networks-obey-it/the-kernel/README.md), [The lift](../../connection-to-the-shape-of-a-network/the-lift/README.md) and [Three ways to combine slope](../combining-slope/README.md).
 **The proofs, one by one:** the chapters [Attention](../../fundamentals-attention/attention/README.md) to [Counting](../../connection-to-similarity-and-counting/counting/README.md).
 
+The words slope and kernel are drawn one diagram each in
+[Preliminaries: the words, with pictures](../../front-and-back-matter/preliminaries/README.md).
+
 > **Why it matters.** An average never leaves the region its inputs span, and much of modern deep
 > learning is averages.
 >
@@ -25,7 +28,8 @@ has one plain property.
 > An average never leaves the region its inputs span.
 
 The average of 2, 4 and 9 lies between 2 and 9, whatever the weights.
-This chapter is that one property, used five times.
+(The values 2, 4 and 9 are bare numbers with no unit, and the weights are
+shares with no unit.) This chapter is that one property, used five times.
 
 ![Diagram of an average as weights on values, a schematic drawn by a script from the chapter's numbers: the values 2, 4 and 9 on a number line with three choices of shares, each average inside the region from 2 to 9, and on the right an input half way between a five-finger and a six-finger example, answering 5.5.](../../connection-to-the-shape-of-a-network/the-lift/diagram-average-as-weights.png)
 
@@ -211,7 +215,8 @@ jupyter nbconvert --to notebook --execute --inplace book/a-map/averages/averages
    5 and 6. What does it return?
 3. Why can an average of gentle models not draw a sharp step?
 
-**Answers.** (1) No. A weighted average stays between 2 and 9. (2) 5.5
+**Answers.** (1) No. A weighted average stays between 2 and 9. (2) 5.5,
+half way between the two values, which have no unit
 (`equal_scores_give_the_point_half_way`). (3) An average is no steeper than its
 steepest member (the chapter [Three ways to combine slope](../combining-slope/README.md)), and a sharp step needs a large slope.
 

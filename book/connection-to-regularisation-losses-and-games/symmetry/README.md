@@ -15,6 +15,18 @@ notes [`flat-minima.md`](../flat-minima/README.md) and
 > **Where it fits.** A fundamental about the difference between the weights and the line they draw.
 > [Flat minima: flatter is farther](../flat-minima/README.md) has it in full.
 
+## Preliminaries
+
+You need these words first:
+
+- [travel](../../front-and-back-matter/preliminaries/README.md#travel), how far the weights move;
+- [the kernel and its strengths](../../front-and-back-matter/preliminaries/README.md#kernel-and-the-weakest-strength), of [The kernel](../../why-networks-obey-it/the-kernel/README.md);
+- the gradient, the rate of change of the loss with each weight, and the learning rate, the size of one
+  step against it;
+- [sharpness](../../connection-to-how-training-works/the-largest-step/README.md), how strongly the loss
+  bends: a flat valley has a small one;
+- [slope](../../front-and-back-matter/preliminaries/README.md#slope), of the line the network draws.
+
 ## The main claim
 
 > Rescaling a model by `scale` keeps every output, makes the loss
@@ -34,11 +46,12 @@ The pages after this one are details, and optional:
 ## The idea
 
 People who train models like flat minima: a wide valley of the loss is
-said to generalise better than a narrow one (**recollected**: Hochreiter and
-Schmidhuber 1997; Keskar et al. 2017 [@keskar2017large]). There is a known objection. You can
-rewrite the same network with rescaled parameters, and make any valley as
-wide or narrow as you like, without changing one output (**recollected**:
-Dinh, Pascanu, Bengio and Bengio 2017 [@dinh2017sharp]).
+said to generalise better than a narrow one (Hochreiter and
+Schmidhuber 1997 [@hochreiter1997flat]; Keskar et al. 2017 [@keskar2017large]).
+There is a known objection. For a network with rectifier units you can
+rewrite the same function with rescaled parameters and make a minimum
+arbitrarily sharp, without changing one output (Dinh, Pascanu, Bengio and
+Bengio 2017 [@dinh2017sharp]).
 
 Behind both is one fact. The line lives in function space and the weights
 live in weight space, and many settings of the weights draw the same
@@ -53,15 +66,20 @@ that way.
 
 ## An example you can do by hand
 
+The numbers have no physical unit. An output, a label and an error are
+heights on the output axis; a weight, a travel and a length of weights are
+distances in weight space.
+
 **Rescaling.** A model has output `2 × weight`. The label is 4 and the
 start is 0. The fit is weight 2, so the travel is 2. Rescale by 10: the
 model is now `0.2 × weight`, the fit is weight 20 and the travel is 20,
-ten times farther. The kernel was `2 × 2 = 4` and is now
+ten times farther. The kernel, in output² per weight², was `2 × 2 = 4` and is now
 `0.2 × 0.2 = 0.04`, a hundred times weaker. Strength times travel
 squared is `4 × 2² = 16` before and `0.04 × 20² = 16` after, and the
-error squared is `4² = 16`.
+error squared is `4² = 16`, all in output².
 
-**Right angles.** Weights `(3, 4)` have length 5. The vector `(4, −3)`
+**Right angles.** Weights `(3, 4)` have length 5, a distance in weight
+space. The vector `(4, −3)`
 has dot product `12 − 12 = 0` with them. Step with `learning_rate = 0.1`
 along it: the weights become `(2.6, 4.3)`, with squared length
 `6.76 + 18.49 = 25.25`. That is `25 + 0.1² × 25`, the old squared length
@@ -72,8 +90,9 @@ plus the squared step.
 *Diagram of the first two examples above, drawn from their numbers by `book/fundamentals-the-shortest-trip/the-shortest-trip/diagrams.ipynb`; it is a schematic, not a measurement, and the step in the middle panel is drawn four times as long. On the left, look at the two valleys: the same outputs, a hundredth of the curvature and ten times the travel. On the right, look at the dashed circle: a step at a right angle always lands outside the circle it left.*
 
 **Balance.** The model is `first_weight × second_weight`, the label is 0,
-`first_weight = 3`, `second_weight = 1` and `learning_rate = 0.1`. The
-error is 3. The weights become `3 − 0.1 × 3 × 1 = 2.7` and
+`first_weight = 3`, `second_weight = 1` and `learning_rate = 0.1`, three
+numbers without a unit, like the two weights' squares below. The error is 3,
+a height on the output axis. The weights become `3 − 0.1 × 3 × 1 = 2.7` and
 `1 − 0.1 × 3 × 3 = 0.1`. The imbalance `first² − second²` goes from
 `9 − 1 = 8` to `7.29 − 0.01 = 7.28`, which is 8 times
 `1 − 0.1² × 3² = 0.91`.
@@ -201,22 +220,28 @@ angles result, giving `gradient_through_rms_norm_is_at_right_angles_to_weights`.
   fit that is `√10` times as far, when rescaling by `√10`. So flatness on
   its own says nothing about the function. Flat means far, sharp means
   near, until you fix how the parameters are measured.
-- **Normalised layers grow.** For weights that feed a normalisation
-  (**recollected**: Ioffe and Szegedy 2015; Ba, Kiros and Hinton 2016 [@ioffe2015batch; @ba2016layer]), a
-  step never shortens them. The size of those weights then stops meaning
+- **Normalised layers grow.** For weights that feed a normalisation, which
+  removes their scale (Ioffe and Szegedy 2015; Ba, Kiros and Hinton 2016
+  [@ioffe2015batch; @ba2016layer]; for layer normalisation the scale of the
+  whole weight matrix), a step never shortens them (**proved**, for plain
+  gradient descent). The size of those weights then stops meaning
   slope. That weight decay on them sets the step size
-  (**recollected**: van Laarhoven 2017 [@vanlaarhoven2017l2]; Hoffer et al. 2018 [@hoffer2018norm])
+  (van Laarhoven 2017 [@vanlaarhoven2017l2]; Hoffer et al. 2018 [@hoffer2018norm])
   is **proved** for plain gradient descent at the resting length
   ([below](#the-angle-that-weight-decay-sets)).
 - **Pre-norm against post-norm.** `pre_norm_leaves_the_skip_path_alone` and
   `pre_norm_branch_ignores_the_stream_size` say a pre-norm branch adds what it always
   added, and the skip path carries the scale through.
   `post_norm_resets_the_size` says post-norm resets the size at every
-  block. That is the usual reason given for why pre-norm trains more
-  easily at depth (**recollected**: Xiong et al. 2020 [@xiong2020layer]).
-- **Layers stay in balance.** The law behind deep linear networks
-  (**recollected**: Saxe, McClelland and Ganguli 2014; Arora, Cohen and
-  Hazan 2018 [@saxe2014exact; @arora2018optimization]).
+  block. Neither theorem says why pre-norm trains more easily. Xiong et al.
+  2020 [@xiong2020layer] give a reason these theorems do not cover: at
+  initialisation the expected gradients of the parameters near the output
+  layer are large in a post-norm Transformer and well behaved in a pre-norm
+  one (their mean field analysis).
+- **Layers stay in balance.** The law behind deep linear networks, stated
+  there for gradient flow, that is for steps of vanishing size (Saxe,
+  McClelland and Ganguli 2014; Arora, Cohen and Hazan 2018
+  [@saxe2014exact; @arora2018optimization]).
 
 ## The angle that weight decay sets
 
@@ -298,16 +323,25 @@ proofs.
 
 - **Deep networks.** The rescaling rule covers the whole model. Scaling
   one layer up and the next down is the balance case, proved only for two
-  numbers. That flat valleys generalise once units are fixed is **open**.
+  numbers. For matrices the balance law is exact only for gradient flow; a
+  step of finite size adds a term in `learning_rate²`, and a matrix form of
+  `balance_after_step` has not been written. That flat valleys generalise
+  once units are fixed is **open**: it is a statement about unseen data,
+  which no theorem here models, and the two small tests on
+  [Flat minima](../flat-minima/README.md) point in opposite directions.
 - **Normalisation over a batch.** The proofs use only that the loss does
   not change under rescaling. What batch statistics do beyond that is
-  **open**.
+  **open**: a batch ties the examples together and depends on which ones
+  were drawn, and no precise claim about either has been stated to prove.
 - **The effective step size.** The angle at the resting length is proved for plain gradient
   descent. That the length comes to rest, and what Adam or momentum do, is not proved: the
   obstacle is that the size of the gradient changes along the path, so the length follows a
   recursion with a moving term.
 - **No hill after matching units.** That two trained networks have no hill
-  between them once their units are matched is **open**.
+  between them once their units are matched is **open**. It is proved for a
+  shuffled copy ([Mode connectivity](../../connection-to-the-shape-of-a-network/mode-connectivity/README.md)).
+  For two networks trained separately, no property of them is known that
+  says their units have matching partners.
 
 ## Check yourself
 
@@ -318,11 +352,11 @@ proofs.
 3. In the balance example the layers are `3` and `1`, the label is 2 and
    `learning_rate = 0.5`. What is the imbalance after one step?
 
-**Answers.** (1) By `rescaled_model_is_flatter_by_scale_squared` the curvature is divided by
+**Answers.** (1) Both factors have no unit. By `rescaled_model_is_flatter_by_scale_squared` the curvature is divided by
 `2² = 4`, and by `rescaled_model_travels_farther_by_scale` the travel is multiplied by 2. (2) The
 squared length grows by `0.2² × 10²`, which is 4. It was
-`6² + 8² = 100`, so it is 104 and the length is about 10.2, by
-`step_at_right_angles_lengthens_the_weights`. (3) The error is `3 × 1 − 2 = 1`,
+`6² + 8² = 100`, so it is 104 (weight²) and the length, a distance in weight space, is about 10.2, by
+`step_at_right_angles_lengthens_the_weights`. (3) The error, a height on the output axis, is `3 × 1 − 2 = 1`,
 so the imbalance `8` is multiplied by `1 − 0.5² × 1² = 0.75`, giving 6,
 by `balance_after_step`.
 
@@ -340,6 +374,7 @@ The results are known ones; the Lean proofs of them were written for this book.
 
 ## Bibliography
 
+- [@hochreiter1997flat]
 - [@keskar2017large]
 - [@dinh2017sharp]
 - [@ioffe2015batch]

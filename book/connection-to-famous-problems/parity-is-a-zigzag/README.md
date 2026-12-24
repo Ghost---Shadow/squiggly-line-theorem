@@ -22,9 +22,20 @@ why a method like this repository's is **not expected** to settle it. The sectio
 "What is not shown" is part of the result.
 
 Each statement is marked. **Proved**: checked by Lean in the files named above.
-**Cited**: a published theorem; the author read summaries of the sources, not the
-papers, for every cited item below. **Recollected**: from memory, not checked. **The
+**Cited**: a published theorem, not proved here. On 24 Dec 2026 each was read in its
+paper (for Blum and Rivest, the abstract only). **Recollected**: from memory, not checked. **The
 author's reading**: not a theorem. **Found by search**: the notebook's search only.
+
+## Preliminaries
+
+You need these words first:
+
+- bit: a value that is off or on, 0 or 1;
+- ReLU unit, `relu(input) = max(input, 0)`, and its kink, the one input where it turns, from
+  [Folds](../../connection-to-the-wind-tunnel/folds/README.md);
+- one hidden layer and depth, from
+  [Depth against width](../../fundamentals-depth-against-width/depth-against-width/README.md);
+- [slope](../../front-and-back-matter/preliminaries/README.md#slope): how much the output changes for each unit the input moves.
 
 ## The idea
 
@@ -192,8 +203,11 @@ at the flip is paired with one that did not, and back, so the groups are equal.
 |---|---|---|
 | The squiggly function | a zigzag with `2^L` teeth | parity of `n` bits |
 | The weak model | one hidden layer | AND, OR, NOT gates in a fixed number of layers |
-| The lower bound | one unit per turn (`one_unit_per_turn`) | a size exponential in a root of the number of bits (Håstad 1986, **cited**) |
+| The lower bound | one unit per turn (`one_unit_per_turn`) | a size exponential in a root of the number of bits (Håstad 1986 [@hastad1986switching], **cited**) |
 | The strong model | `L` tent layers | circuits with more layers |
+
+In Håstad's theorem a gate may take any number of bits, not only one or two
+as above, and it is the number of layers that is fixed.
 
 Håstad's proof is not a count of turns. It uses a tool called the switching lemma:
 fix most of the input bits at random, and a small circuit with few layers becomes a
@@ -201,18 +215,18 @@ very simple function, while parity stays parity on the bits left. The author put
 the two side by side because they have the same shape, not because they are the
 same proof (**the author's reading**).
 
-Linial, Mansour and Nisan (1993, **cited**) built on Håstad's tool and showed that
+Linial, Mansour and Nisan (1993 [@linial1993constant], **cited**) built on Håstad's tool and showed that
 a function computed by a small circuit with few layers is close to a polynomial of
 low degree. A function of bits is a sum of simple waves, one for each set of bits,
 with the size of the set as its frequency. Such a circuit is made almost entirely
 of low frequencies, and parity of all the bits is the single wave of the highest.
 
-For networks the matching result is Telgarsky's (2016, **cited**): a few layers
+For networks the matching result is Telgarsky's (2016 [@telgarsky2016benefits], **cited**): a few layers
 make many oscillations, units added at a fixed depth make few.
 `DepthSeparation.lean` proves the case of one hidden layer; his theorem, for any
 fixed depth, is not proved here.
 
-**The barrier.** The natural proofs barrier (Razborov and Rudich 1997, **cited**)
+**The barrier.** The natural proofs barrier (Razborov and Rudich 1997 [@razborov1997natural], **cited**)
 says why a count of this kind is not expected to settle P versus NP. A property of
 functions is **natural** if it can be decided quickly from the table of all the
 values of the function and a large enough share of all functions have it. It is
@@ -225,9 +239,14 @@ not proved.
 
 Take "is squiggly" in the plainest sense: changes at many flips of one bit. It can
 be read off the table quickly, by counting the flips that change the value, and by
-the fourth statement a random function changes at half of all flips on average. So
-it is natural. That is the author's reading: the barrier is stated for exact
-definitions of "quickly" and "large enough", and the author has not checked them.
+the fourth statement a random function changes at half of all flips on average. In
+the paper, "quickly" means in time that grows like a fixed power of the length of
+the table, `2^n` for `n` bits, and "large enough" means a share of all functions of
+at least one over a fixed power of that length. Take the property "changes at a
+quarter of all flips or more". Counting the flips is quick in that sense. The
+share of flips that change a function is at most 1 and is one half on average, so
+at least a third of all functions have the property. So it is natural
+(**argued**, not in Lean).
 
 For this plain sense no barrier is needed. Parity is as squiggly as a function can
 be and has small circuits, so "is squiggly" is not useful against circuits of
@@ -241,7 +260,7 @@ NP.** That is the connection. It is negative and conditional, and the step from
 "this repository's method" to "a natural property" is the author's reading, not a
 theorem.
 
-**A second, weaker link.** Blum and Rivest (1988 and 1992, **cited**) showed that
+**A second, weaker link.** Blum and Rivest (1988 and 1992 [@blum1992training], **cited**) showed that
 for a network of three threshold units, deciding whether any setting of the
 weights fits a given set of examples is NP-complete. This is a link in subject
 only: it is about the worst case, and says nothing about the large networks that
@@ -499,5 +518,10 @@ No new results on this page: the depth separation for parity is known, and what 
 ## Bibliography
 
 - [@christiano2018amplification]
+- [@hastad1986switching]
+- [@linial1993constant]
+- [@telgarsky2016benefits]
+- [@razborov1997natural]
+- [@blum1992training]
 
 Previous: [The waves of the primes](../the-waves-of-the-primes/README.md) · Next: [The lift](../../connection-to-the-shape-of-a-network/the-lift/README.md)

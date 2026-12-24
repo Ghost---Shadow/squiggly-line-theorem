@@ -26,6 +26,16 @@ The pages after this one are details, and optional:
 - [Mixing: graphs, noise schedules and guidance](../mixing/README.md)
 - [Mixing: graph networks, diffusion schedules, augmentation, guidance](../mixing-graphs-diffusion-augmentation/README.md)
 
+## Preliminaries
+
+You need these words first:
+
+- label and prediction: the true number, and a model's guess for it;
+- share: a weight that is not negative, where all the weights add to one. The shares of a softmax
+  are made in the chapter [Attention](../../fundamentals-attention/attention/README.md);
+- weighted average: see the chapter [Averages](../../a-map/averages/README.md);
+- [slope](../../front-and-back-matter/preliminaries/README.md#slope): how much the output changes for each unit the input moves.
+
 ## The idea
 
 People who enter prediction contests average the answers of several
@@ -45,7 +55,9 @@ disagree.
 
 ## An example you can do by hand
 
-Two models predict 8 and 14 for a label of 10. Each gets share 0.5.
+Two models predict 8 and 14 for a label of 10. These three are heights on the output axis. Each
+model gets share 0.5, a share, which has no unit. The errors and the spread below are squared
+heights.
 
 ```
 average prediction  =  0.5 × 8 + 0.5 × 14  =  11
@@ -58,14 +70,15 @@ And `10 − 9 = 1`. The two models are each off, by 2 and by 4, and they
 are off on opposite sides. The average keeps what they agree on and loses
 what they disagree on.
 
-For the denoiser, take two training examples, 0 and 4, on a line. A noisy
-input arrives at 1. With `noise_level` 1 the scores are
+For the denoiser, take two training examples, at positions 0 and 4 on a line. A noisy
+input arrives at position 1, and `noise_level` is a distance on the same line. The scores and
+the shares have no unit, and the output is a position on the line. With `noise_level` 1 the scores are
 `−(1 − 0)² / 2 = −0.5` and `−(1 − 4)² / 2 = −4.5`. The shares are
 `1 / (1 + exp(−4))`, about 0.982, and 0.018. The output is
-`0.982 × 0 + 0.018 × 4`, about 0.07. Nearly the nearest example. With
+`0.982 × 0 + 0.018 × 4`, about position 0.07. Nearly the nearest example. With
 `noise_level` 10 the scores are `−0.005` and `−0.045`, the shares are
-about 0.51 and 0.49, and the output is about 1.96, close to the plain
-average, 2.
+about 0.51 and 0.49, and the output is at about 1.96, close to the plain
+average, position 2.
 
 ![Diagram of the two examples, a schematic drawn by a script from the chapter's numbers. Top left: models predicting 8 and 14 for the label 10, average 11. Bottom left: the average error 10 split into the error of the average 1 and the spread 9. Right: the denoiser with examples 0 and 4 and a noisy input 1, at noise_level 1 with shares 0.982 and 0.018 and output 0.07, and at noise_level 10 with shares 0.51 and 0.49 and output 1.96.](../../fundamentals-convolution/convolution/diagram-ensemble-and-denoiser.png)
 
@@ -182,8 +195,9 @@ sides, the gain is large. The spread is the variance term of the chapter [Bias a
 
 **What a diffusion model aims at.** With Gaussian noise, the weight of an
 example falls with its squared distance from the noisy input, as the score
-above says. That this is the right weight is Bayes' rule (**recollected**, not
-proved here). Given it, the proof says the best possible denoiser is an
+above says. That this is the right weight is Bayes' rule: Karras and others write the
+ideal denoiser of a finite training set as this Gaussian-weighted mean
+([@karras2022elucidating, equation 57], read in the paper). It is not proved in Lean here. Given it, the proof says the best possible denoiser is an
 attention head over the training set.
 
 **From the formula** (not a fit). The output of the ideal denoiser for five training examples on a line, against the noisy input, at three noise levels. At noise level 0.3 it steps from one example to the next. At 3 it is a smooth curve that stays between the extreme examples.
@@ -235,7 +249,7 @@ from opposite starts is also forced: the second run is the exact negation of the
   steeper of the two members. The control was changed after a first look (shares summing to 2 were tried first and were a
   poorer control), and "over half" was not stated beforehand, so this is a number, not a pass.
 - **The best guess.** A numerical minimiser started away from the weighted mean ends within `3.6e-08` of it.
-- **Bayes' rule (recollected in the chapter).** In a simulation of 4 million draws, the mean clean example at five noisy values
+- **Bayes' rule (not proved in Lean).** In a simulation of 4 million draws, the mean clean example at five noisy values
   agrees with the ideal denoiser to within 1.51 standard errors. The denoiser at three times the noise level is off by up to
   487.2.
 
@@ -252,13 +266,23 @@ Run it with `jupyter nbconvert --to notebook --execute --inplace book/connection
 ## What is not shown
 
 - **That the shares are the softmax above.** That is Bayes' rule with
-  Gaussian noise, recollected, not proved.
-- **The two limits** of high and low noise are argued, not proved.
-- **Why real diffusion models make new images.** Open.
+  Gaussian noise, read in [@karras2022elucidating] and not proved in Lean. In the way: the Lean
+  file defines the denoiser directly by these shares, and has no random clean example and no
+  random noise for Bayes' rule to act on.
+- **The two limits** of high and low noise are argued, not proved. No missing piece of
+  mathematics is known to be in the way; the limits were not written. The low noise limit needs
+  a condition the argument passes over: one nearest example. With a tie the tied examples are
+  averaged.
+- **Why real diffusion models make new images.** Open. In the way: it is a question about what a
+  trained network computes, and nothing here models the training of the denoiser.
 - **Weight averaging for networks.** Only the linear case is proved. For
   two weights multiplied, the midpoint between a fit and its mirror image
   outputs zero (`halfway_to_the_mirror_image_everything_is_lost`, the chapter [The landscape: connected fits and collapsed classes](../../connection-to-the-shape-of-a-network/the-landscape/README.md)).
-- **Ensembles under other losses.** The split is for squared error.
+  In the way: that example makes the bound false for networks in general, so a statement needs a
+  condition on the two networks, and none is stated here.
+- **Ensembles under other losses.** The split is for squared error. In the way: the proof expands
+  the square. For a convex loss the blend is still no worse than the average member (Jensen's
+  inequality, not stated in Lean here), but the gap is no longer this spread.
 
 ## Check yourself
 
@@ -284,12 +308,14 @@ The results are known; what the chapter adds is proofs in Lean written for the b
   optimality of the posterior mean over the training examples; the proofs checked by Lean
   (`error_of_the_average_equals_average_error_minus_spread`, `ideal_denoiser_is_the_best_guess`)
   were written for this book. **proved**.
-- **Known.** The ambiguity decomposition (Krogh and Vedelsby 1995 [@krogh1995ensembles]).
+- **Known.** The ambiguity decomposition (Krogh and Vedelsby 1995 [@krogh1995ensembles], read in the paper).
 - **Known.** The ideal denoiser for a finite training set is a softmax-weighted mean of the
-  examples (Bayes' rule with Gaussian noise), which has the form of an attention head.
+  examples (Bayes' rule with Gaussian noise; Karras and others 2022 [@karras2022elucidating], read in the
+  paper), which has the form of an attention head.
 
 ## Bibliography
 
 - [@krogh1995ensembles]
+- [@karras2022elucidating]
 
 Previous: [The dimpled manifold](../../connection-to-generalisation-and-robustness/the-dimpled-manifold/README.md) · Next: [Mixing: graphs, noise schedules and guidance](../mixing/README.md)

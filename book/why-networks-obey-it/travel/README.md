@@ -32,7 +32,7 @@ How much of this is proved: for a model that grows by adding weights at zero, th
 
 ## 2. An example you can do by hand
 
-One data point. Every feature of the model equals 1 at that point, so the prediction is the sum of the weights. The label is 1 and the weights start at zero, so the error is 1.
+One data point. Every feature of the model equals 1 at that point, so the prediction is the sum of the weights. The label is 1 and the weights start at zero, so the error is 1. None of these numbers has a physical unit: the label and the error are heights on the output axis, a number of features is a count, and the travel is a length in the space of the weights.
 
 The cheapest fix adds the same amount, one over the number of features, to every weight. The length of that move is one over the square root of the number of features.
 
@@ -522,11 +522,11 @@ The four claims of [the theorem for sines](../../the-squiggly-line-theorem/the-s
 ## 15. What is not shown
 
 - **A strict fall for real features.** Theorem 1 needs tight features. Theorem 5 gives only "never further", which cannot be made strict in general: new features at right angles to every error leave the travel as it was. A condition on the new features that is weaker than tightness is missing. That the Fourier model comes close to tight is **measured**.
-- **The rate of the fall.** No theorem gives it, and the predicted range for the exponent was missed.
+- **The rate of the fall.** No theorem gives it, and the predicted range for the exponent was missed. What stands in the way: at random inputs a rate needs bounds on the strengths of a random Fourier matrix as weights are added, and the book has no concentration bound of that kind (**argued**).
 - **Steps.** The bounds are from the smallest and largest strength (Section 11), not from the travel, and they are far apart when the strengths are. No theorem gives the square of the travel: it holds only when one weak pattern carries the error, which is not stated as a hypothesis anywhere here.
-- **The cause of the large ratios.** That close inputs give a weak pattern is **argued** and measured at one size.
-- **Networks that learn their features.** Then the travel is not a straight line and none of this applies as stated (**open**).
-- **Losses other than squared error**, for the straight path and the step counts (**open** here).
+- **The cause of the large ratios.** That close inputs give a weak pattern is **argued** and measured at one size. What stands in the way of a theorem for the ratio: two close inputs with different labels force a long travel, but the ratios are over random labels, and a statement about them needs the chance that the labels have a large share along the weak pattern. That step has not been written.
+- **Networks that learn their features.** Then the travel is not a straight line and none of this applies as stated (**open**). What stands in the way: the weights that fit are then no longer a flat set, so there is no formula for the nearest one, and the features move on the way there.
+- **Losses other than squared error**, for the straight path and the step counts (**open** here). What stands in the way: the step counts use that one gradient step multiplies the error by a fixed matrix, which is special to the squared loss. On the straight path the outputs still move in step with the weights, so what is missing there is only the statement of how far each loss falls.
 
 ## Run it yourself
 
@@ -543,7 +543,7 @@ It needs NumPy, SciPy, Matplotlib and seaborn, runs on a CPU in about a minute, 
 3. You add tight features of squared length 75 to that model, with their weights at zero. What is the travel now?
 4. A colleague says: "The bigger model trains faster because it starts with a lower loss." What do you answer?
 
-**Answers.** (1) 70%. (2) `2 / √25 = 0.4`. (3) The squared lengths add to 100, so `2 / √100 = 0.2`. (4) It does not start lower. A fit is nearer in weight space.
+**Answers.** (1) 70%, a share of the error at the start. (2) `2 / √25 = 0.4`, a distance in the space of the weights (the 2 is the size of the error, in output units, and 25 is a squared feature length). (3) The squared lengths add to 100, so the travel is `2 / √100 = 0.2`. (4) It does not start lower. A fit is nearer in weight space.
 
 ## Key takeaways
 

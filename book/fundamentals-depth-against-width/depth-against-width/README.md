@@ -53,8 +53,13 @@ The rest of this page is the detail.
 ## 1. The idea
 
 "A network with one hidden layer can approximate any continuous function."
-This is the universal approximation theorem (**recollected**: Cybenko 1989;
-Hornik 1991; Leshno et al. 1993). It is often quoted as "a network can learn
+This is the universal approximation theorem (Cybenko 1989 [@cybenko1989approximation];
+Hornik 1991 [@hornik1991approximation]; Leshno et al. 1993
+[@leshno1993multilayer], read in the papers). Each speaks of a closed and
+bounded set of inputs and puts a condition on the activation: continuous and
+sigmoidal (Cybenko), bounded and not constant, and continuous for the largest
+vertical error (Hornik), or not a polynomial (Leshno and others, the one of
+the three that covers ReLU). It is often quoted as "a network can learn
 anything". It says less. It says a good network exists. It does not say how
 big it is, or that training finds it.
 
@@ -71,13 +76,17 @@ This page puts a price on it, from two sides. The words used:
 | One hidden layer **cannot** | make more than `units + 1` squiggles, for any weights | `relu_layer_makes_at_most_unit_count_plus_one_squiggles` |
 | One hidden layer **can** | follow a function of slope at most `s` to within `2 s / N` with `2 N` units | `relu_network_close` |
 
-That depth buys exponentially many turns is a known result (**recollected**:
-Telgarsky 2016 [@telgarsky2016benefits]).
+That depth buys exponentially many turns is a known result
+(Telgarsky 2016 [@telgarsky2016benefits], read in the paper).
 
 Both sides of "one hidden layer pays slope over error" are theorems: the upper side for every
 function of bounded slope, the lower side for one zigzag of each slope (Section 5).
 
 ## 2. An example you can do by hand
+
+In this example an input is a position on the input axis, from 0 to 1, and
+an output is a height on the output axis. Neurons, units, pieces and turns
+are counts. A slope is output per unit of input, and a tolerance is a height.
 
 **The tent layer** is `2 × relu(input) − 4 × relu(input − 1/2)`: two
 neurons. It sends `input` to `2 × input` up to one half and to
@@ -96,10 +105,10 @@ For ten tent layers it needs at least `2^10 − 1 = 1023`.
 
 *Diagram drawn by the section "Diagrams" of [`depth_against_width.ipynb`](depth_against_width.ipynb). Look at the crosses: each new layer doubles them.*
 
-**The price of a slope.** Let `model` have slope at most 2. Cut the interval
+**The price of a slope.** Let `model` have slope at most 2, which is 2 of output per unit of input. Cut the interval
 from 0 to 1 into `piece_count` pieces. The ramp network of Section 13 has
 `2 × piece_count` units and is within `4 / piece_count` of `model`. For a
-tolerance of 0.1 you need 40 pieces, so 80 units.
+tolerance of 0.1 in height you need 40 pieces, so 80 units.
 
 ## 3. One unit for every inner grid point
 
@@ -753,11 +762,20 @@ model. The theorems train nothing; the only training is in Section 15.
   switches on two units for each piece and covers the error with a margin, and the lower bound
   counts only one bend per crossing.
 - **That `2^L − 1` units are enough** for every `L`. Built for 3, 4 and 5
-  layers (**measured**); **open** in general.
+  layers (**measured**); **open** in general. What stands in the way of a
+  proof: the networks were found one size at a time, with no rule for which
+  units face left or what their gains are, and the natural rule, one kink at
+  each inner grid point, did not work at 2 layers (**measured**).
 - **Two hidden layers against three.** The depth result compares one hidden
-  layer with many (**open**).
+  layer with many (**open**). What stands in the way (**argued**): the proof
+  counts one kink for each unit, which holds in the first hidden layer only,
+  and with one input the piece count of a network of fixed depth grows like a
+  power of its width, so counting pieces gives no exponential gap between two
+  fixed depths.
 - **Functions that matter.** The stacked tent is a made-up target. Whether
-  real data needs this many turns is not addressed (**open**).
+  real data needs this many turns is not addressed (**open**). What stands in
+  the way is that there is no statement to prove until a class of functions is
+  named that real data is assumed to come from.
 - **Functions that are only continuous.** The approximation proof is for
   bounded slope. A continuous function on a closed interval can be handled
   with a little more care (**recollected**), and that is not done here.
@@ -766,7 +784,8 @@ model. The theorems train nothing; the only training is in Section 15.
 - **Training.** Nothing is proved about what gradient descent finds. Section
   15 is one seed, one kind of target and small networks. Other
   initialisations, widths, optimisers or longer runs may do better
-  (**open**).
+  (**open**). What stands in the way: the training theorems of this book are
+  for models linear in their weights, and a deep ReLU network is not one.
 - **Other activations.** The counting uses the fact that a ReLU unit has one
   kink.
 
@@ -826,6 +845,9 @@ No new result: universal approximation and depth separation are known; the faile
 
 ## Bibliography
 
+- [@cybenko1989approximation]
+- [@hornik1991approximation]
+- [@leshno1993multilayer]
 - [@telgarsky2016benefits]
 
 Previous: [Classification](../../fundamentals-classification/classification/README.md) · Next: [Signals through depth](../../fundamentals-signals-through-depth/signals-through-depth/README.md)

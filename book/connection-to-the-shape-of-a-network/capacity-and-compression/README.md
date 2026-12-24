@@ -16,6 +16,16 @@ notes [`capacity.md`](../capacity/README.md),
 > **Where it fits.** A fundamental about limits on models, after the pages on slope. [Storage capacity:
 > what a network can memorise](../capacity/README.md) and the two pages after it go further.
 
+## Preliminaries
+
+You need these words first:
+
+- a weight, one number a model can set, and a label, the answer asked of one data point;
+- [travel](../../front-and-back-matter/preliminaries/README.md#travel), how far the weights have to move, used in "What it explains";
+- [the kernel](../../why-networks-obey-it/the-kernel/README.md), where one weight for each data point was the threshold;
+- a fold, of the chapter [Folds](../../connection-to-the-wind-tunnel/folds/README.md);
+- a bit, one yes or no. `n` bits spell out `2 ^ n` different settings.
+
 ## The idea
 
 People who train models know that a big enough network can memorise its
@@ -34,6 +44,10 @@ pattern with structure can be far cheaper.
 > each data point, and a network needs one bit of weights for each answer.
 
 ## An example you can do by hand
+
+Every number in this example is a count: of data points, weights, labels,
+bits, settings, birds, colours, places or layers. None is a distance or a
+height.
 
 Take 20 data points and a model that is linear in its weights, with 19
 weights. Some set of 20 labels cannot be fitted, whatever the weights.
@@ -167,8 +181,8 @@ inputs share a place exactly when they share a label (`full_compression_merges_e
 
 ## What it explains
 
-**Memorisation.** Networks that fit random labels (**recollected**: Zhang et
-al. 2017 [@zhang2017rethinking]) do so because they have the room. The first count gives the
+**Memorisation.** Networks that fit random labels (Zhang et
+al. 2017 [@zhang2017rethinking], read in the paper) do so because they have the room. The first count gives the
 threshold for a model that is linear in its weights, and it is where the
 peak of double descent sits in the chapter [The kernel](../../why-networks-obey-it/the-kernel/README.md).
 
@@ -182,8 +196,9 @@ entropy of the data (`gibbs`). And the travel of the chapter [Travel](../../why-
 description length, is shortest for gradient descent
 (`gradient_descent_finds_the_cheapest_fit_to_describe`) and falls as the model grows
 (`bigger_model_fit_is_cheaper_to_describe`). That the description length goes as
-squared distance is a definition here, taken from (**recollected**: Hinton
-and van Camp 1993 [@hinton1993keeping]).
+squared distance is a definition here, taken from Hinton
+and van Camp 1993 [@hinton1993keeping] (read in the paper), where it holds
+for weights coded with a Gaussian of fixed width.
 
 **Gates and bottlenecks.** `Mixtures.lean` adds two more results.
 Blending experts with a gate adds slope only through how far apart the
@@ -192,10 +207,11 @@ layer with `hidden_count` hidden numbers has rank at most that many
 (`softmax_bottleneck`), so it cannot be every table.
 
 **The information bottleneck.** The view that a network discards what the
-label does not need is (**recollected**: Tishby and Zaslavsky 2015 [@tishby2015deep]). The
+label does not need is that of Tishby and Zaslavsky 2015 [@tishby2015deep] (read in the paper). The
 counting version above is the part that is proved. Whether training moves
-a real network to the lower wall is disputed (**recollected**: Saxe et al.
-2018 [@saxe2018information]).
+a real network to the lower wall is disputed: Saxe et al.
+2018 [@saxe2018information] (read in the paper) found compression with
+activations that level off on both sides, such as tanh, and not with ReLU.
 
 ## How this meets the squiggly line
 
@@ -250,8 +266,10 @@ jupyter nbconvert --to notebook --execute --inplace book/connection-to-the-shape
 - **Networks that are not linear in their weights, with exact real
   weights.** The first count is for models linear in their weights. The
   second needs weights of finite precision. For ReLU networks with real
-  weights the known bounds are of another kind (**recollected**: Bartlett et
-  al. 2019 [@bartlett2019nearly]). **open** here.
+  weights the known bounds are of another kind: the VC dimension, the most
+  inputs that can be given every labelling, is at most of the order of
+  `weights × layers × log(weights)` (Bartlett et al. 2019
+  [@bartlett2019nearly], read in the paper). **open** here.
 - **Random labels are the worst case.** Capacity for labels with structure
   is a different and harder question. **open**
 - **Counting is not Shannon information.** The count of places ignores how

@@ -47,7 +47,7 @@ A lot of methods that work share one move. They replace one big jump with
 many small ones (**argued**: this is a way of grouping them).
 
 - A diffusion model does not turn noise into a picture in one go. It removes
-  a little noise, many times (**recollected** [@sohldickstein2015deep; @ho2020denoising]).
+  a little noise, many times ([@sohldickstein2015deep; @ho2020denoising], read in the papers).
 - A curriculum does not start with the hard task. It moves there by easy
   stages.
 - Annealing does not drop the temperature at once. It lowers it slowly.

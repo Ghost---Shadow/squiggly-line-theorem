@@ -35,6 +35,8 @@ In `SquigglyLine/Theorem/`.
 | `Compression`         | any function squeezed by `w`: closer, steeper, no better       |
 | `Instances`           | the three conditions as one structure; a model that meets them |
 | `SineInstance`        | the sine with a random phase meets the three conditions        |
+| `CostOfCloseness`     | coming within `ε` of a point needs a slope of about `v / ε`    |
+| `SqueezeWaveSum`      | a squeeze multiplies every frequency of a sum of sines         |
 | `Vocabulary`          | readable second names for the above; proves nothing            |
 
 `SquigglyLine/Tests/` checks that each restyled statement says what its
@@ -321,6 +323,8 @@ import «the-squiggly-line-theorem».«a-model-that-learns».SineModel
 import «the-squiggly-line-theorem».«any-function».Compression
 import «the-squiggly-line-theorem».«any-function».Instances
 import «the-squiggly-line-theorem».«the-sine».SineInstance
+import «the-squiggly-line-theorem».«the-sine».CostOfCloseness
+import «the-squiggly-line-theorem».«any-function».SqueezeWaveSum
 import «the-squiggly-line-theorem».«any-function».SqueezeRobustness
 import «the-squiggly-line-theorem».«any-function».SqueezeTraining
 import «the-squiggly-line-theorem».«any-function».RandomInputClock

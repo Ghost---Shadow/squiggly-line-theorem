@@ -37,13 +37,15 @@ not in Lean. **Recollected**: from the literature, not checked here. **Open**: n
 
 Dropout switches off a random part of the model at every training step. In the usual
 form each feature is kept with probability `p` and, if kept, is scaled up by `1 / p`, so
-that nothing changes on average (**recollected**: Srivastava et al. 2014). The **drop
+that nothing changes on average. Srivastava et al. 2014 [@srivastava2014dropout] instead
+multiply the weights by `p` at test time, and note the `1 / p` form as another way to the
+same effect (section 10, read in the paper). The **drop
 rate** is `r = 1 − p`. In PyTorch, `nn.Dropout(r)` takes the drop rate.
 
 That sounds unlike any other habit in training. For a model that is linear in its
 weights, with squared error, it is weight decay under another name. The result is known
-(**recollected**: Srivastava et al. 2014, section 9; Wager, Wang and Liang 2013 for
-generalised linear models [@wager2013dropout]). Here it is proved and tied to the rest of
+(Srivastava et al. 2014 [@srivastava2014dropout, section 9]; Wager, Wang and Liang 2013 for
+generalised linear models [@wager2013dropout]; both read in the papers). Here it is proved and tied to the rest of
 the book.
 
 ## 2. Setting and notation
@@ -68,7 +70,9 @@ a linear layer. It does not cover training the layers that make the features.
 
 **Two features, one example.** The label is 4. The two shares are 3 and 1, so with no
 dropout the answer is 4 and the error is 0. Keep each feature with chance `1 / 2`. Each
-mask is then 0 or 2, and `v = 1`. The four outcomes are equally likely:
+mask is then 0 or 2, and `v = 1`. The four outcomes are equally likely. The label,
+the shares and the answers are heights on the output axis, an error is a squared
+height, and the masks and `v` have no unit:
 
 | masks | answer | squared error |
 |---|---|---|
@@ -84,7 +88,9 @@ The mean is `(16 + 4 + 4 + 16) / 4 = 10`. The formula of Theorem 4 says
 dropout the weight 2 fits both. The feature size is `c = 1² + 2² = 5`. The loss is
 `5 (w − 2)²`. With `Dropout(0.5)` it becomes `5 (w − 2)² + 1 × 5 w²`, which is least at
 `w = 1`. **The weight is halved:** it is the keep probability times the weight without
-dropout (**proved** for any one feature: Sections 6 and 11).
+dropout (**proved** for any one feature: Sections 6 and 11). The labels are heights
+on the output axis, the feature is output per weight unit, `w` is a number of weight
+units, and the loss is a squared height.
 
 ![Diagram of the two examples of this section, a schematic drawn by the notebook from their numbers. Left: stacked bars of the answer, made of the share 3 and the share 1, each times its mask, for no dropout and for the four masks, with a dashed line at the label 4 and the squared errors 0, 16, 4, 4 and 16 above the bars. Right: the loss against the one weight, without dropout (grey), least at w = 2, and with dropout one half (purple), least at w = 1.](diagram-dropout-by-hand.png)
 
@@ -701,7 +707,7 @@ plentiful.*
   (**measured**).
 - **Cross-entropy: not plain weight decay.** To second order the added loss is
   `v / 2 × p̂ (1 − p̂) × Σ shares²`, where `p̂` is the model's probability
-  (**recollected**: Wager, Wang and Liang [@wager2013dropout]). Confident examples pay
+  (Wager, Wang and Liang [@wager2013dropout], read in the paper). Confident examples pay
   little: the factor `4 p̂ (1 − p̂)` had median 0.99 at share size 0.1 and 0.01 at
   share size 3. The formula itself was off by 0.2% at share size 0.1, by 24% at size 1
   and by 93% at size 3 (**measured**, median of 200 cases, `r = 0.2`). Do not convert a
@@ -728,16 +734,31 @@ Section 10).
 
 - **Decay towards zero.** The dropout penalty pulls the weights towards zero.
   [`WeightDecay.lean`](../../connection-to-double-descent/double-descent-as-the-travel-peak/WeightDecay.lean)
-  pulls them towards where they started. The two agree for a start at zero.
+  pulls them towards where they started. The two agree for a start at zero. This
+  is a difference between the two penalties, not a missing proof.
 - **Other losses.** The identity is exact for squared error. For cross-entropy it holds
-  to second order only (**recollected** [@wager2013dropout], **measured** above).
-- **That dropout lowers the slope** of the fit is measured, not proved.
+  to second order only ([@wager2013dropout], read in the paper; **measured** above).
+  In the way of an exact statement: the average of the log-loss over the masks has
+  no closed form. A bound on the remainder of the second-order formula is not in
+  Lean here.
+- **That dropout lowers the slope** of the fit is measured, not proved. Theorem 7
+  bounds the slope limit by the length of the weights, and shorter weights lower
+  that bound, not the slope itself: features can cancel each other, so a
+  statement for every data set may well be false (**argued**, no counterexample
+  is proved here).
 - **The best rate with correlated features.** The best keep share is **proved** for features
-  at right angles and of one size. In general it is **measured**.
+  at right angles and of one size. In general it is **measured**. In the way: the
+  dropout penalty is diagonal in the features, while the error splits into
+  directions of the kernel, and the two splits agree only in that special case.
 - **Dropout inside a deep network.** Masks on hidden units pass through later layers that
-  are not linear. Nothing here covers that (**open**).
+  are not linear. Nothing here covers that (**open**): the average of a nonlinear
+  layer over its masks is not the layer at the average mask.
 - **Dropout as an average of many thinned networks.** A different account of the same
-  habit (**recollected**: Srivastava et al. 2014). Not treated.
+  habit (Srivastava et al. 2014 [@srivastava2014dropout], read in the paper). Not
+  treated. For a linear model the average over the masks of the prediction is the
+  prediction at the average mask, so there is little to say; for a deep network
+  the scaled weights only approximate the average, and no bound on the error of
+  that approximation is here.
 
 ## Audit of the connection (8 Dec 2026)
 
@@ -787,7 +808,10 @@ in [`dropout_results.json`](dropout_results.json); the predictions for Sections 
 `w = 2 / 1.25 = 1.6`, which is `0.8 × 2`. (3) `2 × 0.1 / 0.9 = 0.22`. (4) The share is
 unchanged, so the dropout loss is unchanged. The weight's decay term is a quarter of what
 it was. (5) `6 / (1 + 2) = 2` (Theorem 3). (6) `0.7 × 10 = 7` (Theorems 3 and 8).
-(7) Nothing: it is unchanged (Theorem 9).
+(7) Nothing: it is unchanged (Theorem 9). In these answers `v`, the keep
+probability and the factor 4 have no unit, labels and shares are heights on the
+output axis, errors and losses are squared heights, and weights are numbers of
+weight units.
 
 ## Key takeaways
 
@@ -821,4 +845,5 @@ proofs and measurements.
 
 ## Bibliography
 
+- [@srivastava2014dropout]
 - [@wager2013dropout]

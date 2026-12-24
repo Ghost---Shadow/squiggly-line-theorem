@@ -23,10 +23,21 @@ The pages after this one are details, and optional:
 
 - [Bias and variance, and what the dial is](../bias-variance/README.md)
 
+## Preliminaries
+
+You need these words first:
+
+- [strength](../../front-and-back-matter/preliminaries/README.md#strength) of a direction, the number the kernel stretches it by, from the chapter
+  [The kernel](../../why-networks-obey-it/the-kernel/README.md);
+- the overlap of two lists of numbers: multiply them entry by entry and add;
+- floor: a number added to every strength, which the section "The idea" explains;
+- noise: a random part of the training labels, zero on average;
+- variance: for a number that is zero on average, the average of its square.
+
 ## The idea
 
-The oldest rule about model size is the **bias and variance trade-off**
-(**recollected**: Geman, Bienenstock and Doursat 1992). A model that is too
+An old rule about model size is the **bias and variance trade-off**
+(Geman, Bienenstock and Doursat 1992 [@geman1992bias], read in the paper). A model that is too
 stiff misses the pattern. That miss is the **bias**. A model that is too
 loose follows the noise in its training labels. That is the **variance**.
 The best model sits in between.
@@ -53,6 +64,12 @@ Take a signal that has overlap 6 with the new input, along a direction of
 strength 3. The right answer is `6 / 3 = 2`. Take noise along a direction
 of strength 1, whose overlap with the new input is `+1` or `−1` with
 equal chance, so it is zero on average.
+
+The units: the overlaps (6 and `±1`), the signal term, the noise term,
+the right answer, the answers, the errors and the bias are heights on the
+output axis. The strengths, the floor and the bias factor are numbers
+with no unit. The squared errors and the variance are in squared output
+units.
 
 With a floor of 1, the fit divides by the raised strengths. The signal
 term is `6 / (3 + 1) = 1.5`. It is 0.5 below the right answer. The bias
@@ -235,12 +252,22 @@ Run it with
 The proofs are for a **fixed kernel**, with **one signal direction and
 one noise direction**.
 
-- **Many directions.** With many, each direction has its own two terms.
-  This is not written out.
+- **Many directions.** With many, each direction has its own two terms,
+  and for noises that are uncorrelated in pairs the expected squared error
+  is the square of the summed biases plus the sum of the variances
+  (**proved**, `expected_squared_error_splits_over_many_directions_with_uncorrelated_noise`,
+  on the page [Bias and variance, and what the dial is](../bias-variance/README.md)).
+  Correlated noise is **open**. In the way: the cross terms between
+  directions stay, so the variance is no longer a sum over directions, and
+  no theorem here handles the covariance matrix.
 - **Bias from the wrong model.** Bias here comes only from the floor. A
   model that cannot express the pattern at all has a further bias that
-  this account leaves out.
-- **Deep networks.** The kernel is fixed. **open**
+  this account leaves out. In the way: the theorems take the right answer
+  to be the signal overlap over its strength, so every pattern in them can
+  be expressed.
+- **Deep networks.** The kernel is fixed. **open**. In the way: in a deep
+  network the strengths and directions change during training, and the
+  split above divides by fixed strengths.
 
 ## Check yourself
 
@@ -263,7 +290,7 @@ error is `(1 + 1) ^ 2 = 4`, and `bias ^ 2 + variance = 1 + 1 = 2`. The
 theorem needs `noise_part_mean_zero`, and here the mean is 1, so the
 cross term does not vanish.
 
-**Where it comes from** (recollected): the bias and variance decomposition as used for networks [@geman1992bias], and ridge regression [@hoerl1970ridge].
+**Where it comes from** (read in the papers): the bias and variance decomposition as used for networks [@geman1992bias], and ridge regression [@hoerl1970ridge].
 
 ## Our contributions
 

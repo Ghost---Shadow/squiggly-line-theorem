@@ -44,7 +44,7 @@ chapter lacks any of the four is also an item.
 <!-- burndown:start -->
 ![Burn-down chart: items still to do against the date, with the straight line to zero](../book/notes/burndown.svg)
 
-**ETA 2027-01-29.** 321.0 items are left. The pace so far is 61 items per working day (553 items ticked on 9 working days), and the project is worked on 1 day a week, so that is 5.2 more working days. That is a short history, and the items are not of equal size, so treat it as a guess, not a promise. 6 more items were ticked in overtime, outside the working day. They lower the items left and are not counted in the pace. As of 2026-12-24. The blue line is read from git (every commit that changed this list); the dashed line is the straight line to zero at that pace. When items are added to the list the blue line goes up; such a step is not counted in the pace.
+**ETA 2027-01-08.** 167.0 items are left. The pace so far is 79 items per working day (707 items ticked on 9 working days), and the project is worked on 1 day a week, so that is 2.1 more working days. That is a short history, and the items are not of equal size, so treat it as a guess, not a promise. 6 more items were ticked in overtime, outside the working day. They lower the items left and are not counted in the pace. As of 2026-12-24. The blue line is read from git (every commit that changed this list); the dashed line is the straight line to zero at that pace. When items are added to the list the blue line goes up; such a step is not counted in the pace.
 <!-- burndown:end -->
 
 ## Done
@@ -57,7 +57,7 @@ still count for the progress bar and the burn-down chart.
 <!-- done:start -->
 | Week of | Items done |
 |---|---|
-| [22 Dec 2026](progress-20261222.md) | 342 |
+| [22 Dec 2026](progress-20261222.md) | 496 |
 | [15 Dec 2026](progress-20261215.md) | 83 |
 | [8 Dec 2026](progress-20261208.md) | 34 |
 | [1 Dec 2026](progress-20261201.md) | 130 |
@@ -337,161 +337,7 @@ the book, at its place in the reading order, marked "Early access". The order is
 
 ## Book
 
-- [ ] Chapter 17: every "recalled" claim checked against its paper
-- [ ] Chapter 18: every "recalled" claim checked against its paper
-- [ ] Chapter 19: every "recalled" claim checked against its paper
-- [ ] Chapter 20: every "recalled" claim checked against its paper
-- [ ] Chapter 21: every "recalled" claim checked against its paper
-- [ ] Chapter 22: every "recalled" claim checked against its paper
-- [ ] Chapter 23: every "recalled" claim checked against its paper
-- [ ] Chapter 24: every "recalled" claim checked against its paper
-- [ ] Chapter 25: every "recalled" claim checked against its paper
 - [ ] Chapter 26: every "recalled" claim checked against its paper
-- [ ] Chapter 27: every "recalled" claim checked against its paper
-- [ ] Chapter 28: every "recalled" claim checked against its paper
-- [ ] Chapter 29: every "recalled" claim checked against its paper
-- [ ] Chapter 30: every "recalled" claim checked against its paper
-- [ ] Chapter 31: every "recalled" claim checked against its paper
-- [ ] Chapter 32: every "recalled" claim checked against its paper
-- [ ] Chapter 34: every "recalled" claim checked against its paper
-- [ ] Chapter 35: every "recalled" claim checked against its paper
-- [ ] Chapter 36: every "recalled" claim checked against its paper
-- [ ] Chapter 37: every "recalled" claim checked against its paper
-- [ ] Chapter 39: every "recalled" claim checked against its paper
-- [ ] Chapter 40: every "recalled" claim checked against its paper
-- [ ] Chapter 41: every "recalled" claim checked against its paper
-- [ ] Chapter 42: every "recalled" claim checked against its paper
-- [ ] Chapter 43: every "recalled" claim checked against its paper
-- [ ] Chapter 44: every "recalled" claim checked against its paper
 - [ ] Chapter 45: every "recalled" claim checked against its paper
-- [ ] Chapter 46: every "recalled" claim checked against its paper
-- [ ] Chapter 47: every "recalled" claim checked against its paper
 - [ ] Chapter 48: every "recalled" and "cited" claim checked against its paper
-- [ ] Chapter 49: every "recalled" and "cited" claim checked against its paper
-- [ ] Chapter 0: a "Preliminaries" section at the start
-- [ ] Chapter 1: a "Preliminaries" section at the start
-- [ ] Chapter 2: a "Preliminaries" section at the start
-- [ ] Chapter 3: a "Preliminaries" section at the start
-- [ ] Chapter 4: a "Preliminaries" section at the start
-- [ ] Chapter 5: a "Preliminaries" section at the start
-- [ ] Chapter 6: a "Preliminaries" section at the start
-- [ ] Chapter 7: a "Preliminaries" section at the start
-- [ ] Chapter 8: a "Preliminaries" section at the start
-- [ ] Chapter 9: a "Preliminaries" section at the start
-- [ ] Chapter 10: a "Preliminaries" section at the start
-- [ ] Chapter 11: a "Preliminaries" section at the start
-- [ ] Chapter 12: a "Preliminaries" section at the start
-- [ ] Chapter 13: a "Preliminaries" section at the start
-- [ ] Chapter 14: a "Preliminaries" section at the start
-- [ ] Chapter 15: a "Preliminaries" section at the start
-- [ ] Chapter 16: a "Preliminaries" section at the start
-- [ ] Chapter 17: a "Preliminaries" section at the start
-- [ ] Chapter 18: a "Preliminaries" section at the start
-- [ ] Chapter 19: a "Preliminaries" section at the start
-- [ ] Chapter 20: a "Preliminaries" section at the start
-- [ ] Chapter 21: a "Preliminaries" section at the start
-- [ ] Chapter 22: a "Preliminaries" section at the start
-- [ ] Chapter 23: a "Preliminaries" section at the start
-- [ ] Chapter 24: a "Preliminaries" section at the start
-- [ ] Chapter 25: a "Preliminaries" section at the start
-- [ ] Chapter 26: a "Preliminaries" section at the start
-- [ ] Chapter 27: a "Preliminaries" section at the start
-- [ ] Chapter 28: a "Preliminaries" section at the start
-- [ ] Chapter 29: a "Preliminaries" section at the start
-- [ ] Chapter 30: a "Preliminaries" section at the start
-- [ ] Chapter 31: a "Preliminaries" section at the start
-- [ ] Chapter 32: a "Preliminaries" section at the start
-- [ ] Chapter 33: a "Preliminaries" section at the start
-- [ ] Chapter 34: a "Preliminaries" section at the start
-- [ ] Chapter 35: a "Preliminaries" section at the start
-- [ ] Chapter 36: a "Preliminaries" section at the start
-- [ ] Chapter 37: a "Preliminaries" section at the start
-- [ ] Chapter 38: a "Preliminaries" section at the start
-- [ ] Chapter 39: a "Preliminaries" section at the start
-- [ ] Chapter 40: a "Preliminaries" section at the start
-- [ ] Chapter 41: a "Preliminaries" section at the start
-- [ ] Chapter 42: a "Preliminaries" section at the start
-- [ ] Chapter 43: a "Preliminaries" section at the start
-- [ ] Chapter 44: a "Preliminaries" section at the start
-- [ ] Chapter 45: a "Preliminaries" section at the start
-- [ ] Chapter 46: a "Preliminaries" section at the start
-- [ ] Chapter 47: a "Preliminaries" section at the start
-- [ ] Chapter 48: a "Preliminaries" section at the start
-- [ ] Chapter 49: a "Preliminaries" section at the start
-- [ ] Chapter 1: units for the numbers in the worked examples
-- [ ] Chapter 2: units for the numbers in the worked examples
-- [ ] Chapter 3: units for the numbers in the worked examples
-- [ ] Chapter 4: units for the numbers in the worked examples
-- [ ] Chapter 5: units for the numbers in the worked examples
-- [ ] Chapter 6: units for the numbers in the worked examples
-- [ ] Chapter 7: units for the numbers in the worked examples
-- [ ] Chapter 8: units for the numbers in the worked examples
-- [ ] Chapter 9: units for the numbers in the worked examples
-- [ ] Chapter 10: units for the numbers in the worked examples
-- [ ] Chapter 11: units for the numbers in the worked examples
-- [ ] Chapter 12: units for the numbers in the worked examples
-- [ ] Chapter 13: units for the numbers in the worked examples
-- [ ] Chapter 14: units for the numbers in the worked examples
-- [ ] Chapter 15: units for the numbers in the worked examples
-- [ ] Chapter 16: units for the numbers in the worked examples
-- [ ] Chapter 17: units for the numbers in the worked examples
-- [ ] Chapter 18: units for the numbers in the worked examples
-- [ ] Chapter 19: units for the numbers in the worked examples
-- [ ] Chapter 20: units for the numbers in the worked examples
-- [ ] Chapter 21: units for the numbers in the worked examples
-- [ ] Chapter 22: units for the numbers in the worked examples
-- [ ] Chapter 23: units for the numbers in the worked examples
-- [ ] Chapter 24: units for the numbers in the worked examples
-- [ ] Chapter 25: units for the numbers in the worked examples
-- [ ] Chapter 26: units for the numbers in the worked examples
-- [ ] Chapter 27: units for the numbers in the worked examples
-- [ ] Chapter 28: units for the numbers in the worked examples
-- [ ] Chapter 29: units for the numbers in the worked examples
-- [ ] Chapter 30: units for the numbers in the worked examples
-- [ ] Chapter 31: units for the numbers in the worked examples
-- [ ] Chapter 32: units for the numbers in the worked examples
-- [ ] Chapter 33: units for the numbers in the worked examples
-- [ ] Chapter 34: units for the numbers in the worked examples
-- [ ] Chapter 35: units for the numbers in the worked examples
-- [ ] Chapter 36: units for the numbers in the worked examples
-- [ ] Chapter 37: units for the numbers in the worked examples
-- [ ] Chapter 38: units for the numbers in the worked examples
-- [ ] Chapter 39: units for the numbers in the worked examples
-- [ ] Chapter 40: units for the numbers in the worked examples
-- [ ] Chapter 41: units for the numbers in the worked examples
-- [ ] Chapter 42: units for the numbers in the worked examples
-- [ ] Chapter 43: units for the numbers in the worked examples
-- [ ] Chapter 44: units for the numbers in the worked examples
-- [ ] Chapter 45: units for the numbers in the worked examples
-- [ ] Chapter 46: units for the numbers in the worked examples
-- [ ] Chapter 47: units for the numbers in the worked examples
-- [ ] Chapter 2: under each open item, what stood in the way of a proof
-- [ ] Chapter 4: under each open item, what stood in the way of a proof
-- [ ] Chapter 5: under each open item, what stood in the way of a proof
-- [ ] Chapter 6: under each open item, what stood in the way of a proof
-- [ ] Chapter 9: under each open item, what stood in the way of a proof
-- [ ] Chapter 10: under each open item, what stood in the way of a proof
-- [ ] Chapter 12: under each open item, what stood in the way of a proof
-- [ ] Chapter 14: under each open item, what stood in the way of a proof
-- [ ] Chapter 19: under each open item, what stood in the way of a proof
-- [ ] Chapter 21: under each open item, what stood in the way of a proof
-- [ ] Chapter 22: under each open item, what stood in the way of a proof
-- [ ] Chapter 24: under each open item, what stood in the way of a proof
-- [ ] Chapter 27: under each open item, what stood in the way of a proof
-- [ ] Chapter 28: under each open item, what stood in the way of a proof
-- [ ] Chapter 29: under each open item, what stood in the way of a proof
-- [ ] Chapter 32: under each open item, what stood in the way of a proof
-- [ ] Chapter 36: under each open item, what stood in the way of a proof
-- [ ] Chapter 37: under each open item, what stood in the way of a proof
-- [ ] Chapter 42: under each open item, what stood in the way of a proof
-- [ ] Chapter 43: under each open item, what stood in the way of a proof
-- [ ] Chapter 44: under each open item, what stood in the way of a proof
-- [ ] Chapter 47: under each open item, what stood in the way of a proof
 - [ ] BibTeX: every citation of the book gathered in one shared file
-- [ ] Chapter 6: the planned edits
-- [ ] Chapter 7: the planned edits
-- [ ] Chapter 8: the planned edits
-- [ ] Chapter 17: the planned edits
-- [ ] Chapter 18: the planned edits
-- [ ] Chapter 19: the planned edits
-- [ ] Chapter 10: a section on the double-descent shape theorem (statement, the dip graph from the notebook, a diagram of the weakest pattern), linking the note and the notebook

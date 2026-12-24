@@ -437,6 +437,7 @@ SquigglyLine.a_shrinking_recurrence_with_a_shrinking_push_goes_to_zero: Classica
 SquigglyLine.a_simplex_exists_in_one_fewer_directions_than_classes: Classical.choice, Quot.sound, propext
 SquigglyLine.a_simplex_needs_at_least_one_fewer_directions_than_classes: Classical.choice, Quot.sound, propext
 SquigglyLine.a_sine_layer_has_slope_at_most_the_size_of_its_weights: Classical.choice, Quot.sound, propext
+SquigglyLine.a_sine_of_frequency_pi_over_the_target_distance_comes_within_it_at_a_slope_of_amplitude_times_pi_over_it: Classical.choice, Quot.sound, propext
 SquigglyLine.a_single_frequency_comes_out_multiplied_by_the_symbol: Classical.choice, Quot.sound, propext
 SquigglyLine.a_skip_alone_and_an_amplifier_alone_each_fail_and_together_keep_the_size: Classical.choice, Quot.sound, propext
 SquigglyLine.a_skip_keeps_the_size_of_the_signal_within_the_slope_of_the_branch: Classical.choice, Quot.sound, propext
@@ -715,6 +716,7 @@ SquigglyLine.code_penalty_is_at_least_zero: Classical.choice, Quot.sound, propex
 SquigglyLine.code_penalty_is_zero_exactly_for_the_code_that_ignores_its_input: Classical.choice, Quot.sound, propext
 SquigglyLine.cold_softmax_picks_the_top_score: Classical.choice, Quot.sound, propext
 SquigglyLine.colder_sampler_picks_better_on_average: Classical.choice, Quot.sound, propext
+SquigglyLine.coming_within_a_target_distance_needs_a_slope_of_at_least_the_root_of_the_squared_error_ratio_minus_one: Classical.choice, Quot.sound, propext
 SquigglyLine.commensurate_wave_misses_part_of_its_band: Classical.choice, Quot.sound, propext
 SquigglyLine.compound_growth_is_at_most_the_exponential: Classical.choice, Quot.sound, propext
 SquigglyLine.condition_number_sets_the_speed: Classical.choice, Quot.sound, propext
@@ -1710,6 +1712,7 @@ SquigglyLine.squeezed_sinusoidal_score_with_a_dominant_channel_covers_its_band: 
 SquigglyLine.squeezing_a_hyper_egg_carton_changes_no_one_point_distribution: Classical.choice, Quot.sound, propext
 SquigglyLine.squeezing_a_hyper_egg_carton_scales_its_frequencies: Classical.choice, Quot.sound, propext
 SquigglyLine.squeezing_a_random_phase_sine_multiplies_its_frequency: Classical.choice, Quot.sound, propext
+SquigglyLine.squeezing_a_sum_of_sines_multiplies_every_frequency_by_the_squeeze_factor: Classical.choice, Quot.sound, propext
 SquigglyLine.squeezing_an_egg_carton_changes_no_one_point_distribution: Classical.choice, Quot.sound, propext
 SquigglyLine.squeezing_an_egg_carton_scales_its_frequencies: Classical.choice, Quot.sound, propext
 SquigglyLine.squeezing_divides_the_period: Classical.choice, Quot.sound, propext

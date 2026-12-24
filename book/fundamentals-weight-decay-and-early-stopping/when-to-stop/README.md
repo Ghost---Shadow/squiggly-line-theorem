@@ -487,8 +487,8 @@ theorem summed_error_of_two_kinds_of_pattern_dips_twice :
       ∧ error_after 32 < error_after 8 ∧ error_after 32 < error_after 100 := by
 ```
 
-This is one way to get epoch-wise double descent (**recollected**: Nakkiran and others 2019)
-[@nakkiran2019deep] in a linear model: two groups of patterns on different clocks. Whether it is
+This is one way to get epoch-wise double descent (Nakkiran and others 2019
+[@nakkiran2019deep], who report it for deep networks; read in the paper) in a linear model: two groups of patterns on different clocks. Whether it is
 what happens in deep networks is not shown here.
 
 ## 6. Has training finished?

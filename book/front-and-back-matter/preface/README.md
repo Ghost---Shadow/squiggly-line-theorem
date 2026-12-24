@@ -13,6 +13,10 @@ Pythagoras, averages. That is enough. You do not need to know Lean, the
 language the proofs are written in. The chapter [How to read a proof here](../../reading-the-proofs/reading-a-proof/README.md) teaches as much of it as you
 need, and that is not much, because the proofs here are written to be read.
 
+The words the book uses over and over (nearest distance, reach, slope,
+residual, travel, strength and the kernel) are each drawn once in
+[Preliminaries: the words, with pictures](../preliminaries/README.md).
+
 ## How each chapter works
 
 1. **The idea in plain words**, with a small example you can check by hand.

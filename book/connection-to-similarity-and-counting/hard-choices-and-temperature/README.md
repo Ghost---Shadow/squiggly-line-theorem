@@ -30,6 +30,16 @@ The pages after this one are details, and optional:
 - [Same kernel, same predictions](../same-kernel/README.md)
 - [Same kernel, same predictions (early access)](../same-kernel-early-access/README.md)
 
+## Preliminaries
+
+You need these words first:
+
+- score: a number a model gives each possible answer; higher is better;
+- share and softmax: the softmax turns scores into shares that add to one. See the chapter
+  [Attention](../../fundamentals-attention/attention/README.md);
+- [slope](../../front-and-back-matter/preliminaries/README.md#slope): how much the output changes for each unit the input moves;
+- weighted average: see the chapter [Averages](../../a-map/averages/README.md).
+
 ## The idea
 
 Anyone who has sampled text from a language model has met the
@@ -53,12 +63,13 @@ gradient through a hard choice.
 
 ## An example you can do by hand
 
-Three answers have scores 3, 1 and 0. The exponentials are about 20.09,
-2.72 and 1, and they add up to about 23.81.
+Three answers have scores 3, 1 and 0. A score has no unit of its own, and the temperature is
+measured in the same points as the scores. The exponentials are about 20.09,
+2.72 and 1, with no unit, and they add up to about 23.81.
 
 At temperature 1 the shares are the exponentials divided by that total:
-0.844, 0.114 and 0.042. The average score of a sample is
-`3 × 0.844 + 1 × 0.114 + 0 × 0.042`, about 2.65. The top score misses
+0.844, 0.114 and 0.042, parts of one. The average score of a sample is
+`3 × 0.844 + 1 × 0.114 + 0 × 0.042`, about 2.65 points. The top score misses
 `1 − 0.844 = 0.156` of the share.
 
 At temperature 0.5 the scores become 6, 2 and 0. The exponentials are
@@ -66,7 +77,7 @@ about 403.4, 7.39 and 1, adding up to about 411.8. The shares are
 0.980, 0.018 and 0.002. The average score is about 2.96, which is
 higher. The top score misses only 0.020.
 
-The top score leads the others by at least 2. That number, 2, is the
+The top score leads the others by at least 2 points. That number, 2, is the
 `gap` in the statement below. There are three answers, so the statement
 promises a miss of at most `2 × exp(−2 / temperature)`. At temperature 1
 that is `2 × 0.135 = 0.27`, and the true miss, 0.156, is under it. At
@@ -75,7 +86,8 @@ under that.
 
 **The straight-through trick.** A hard step has slope zero away from its
 jump, so gradient descent cannot see through it. Take a hard step with
-value 1 at the point 0.3, and a gentle stand-in `2 × input` with slope 2.
+value 1, an output, at the point 0.3 on the input axis, and a gentle stand-in `2 × input` with
+slope 2, two units of output per unit of input.
 Define `through(input) = hard(0.3) − soft(0.3) + soft(input)`. At the
 point 0.3 it is `1 − 0.6 + 0.6 = 1`: the value of the hard step. Its slope
 is 2: the slope of the stand-in.
@@ -193,8 +205,9 @@ only the slope of `soft` is left.
 
 **Temperature as a dial for the slope.** Dividing the scores by a
 temperature changes their slope by that factor, and never changes their
-order. The note says the same dial is used to repair an overconfident
-classifier after training (**recollected**: Guo et al. 2017 [@guo2017calibration]). The two proofs
+order. The same dial is used to repair an overconfident
+classifier after training, under the name temperature scaling: one temperature is fitted on held-out
+data, and no predicted class changes (Guo et al. 2017 [@guo2017calibration], read in the paper). The two proofs
 here give the sampling side. One dial moves quality up and variety down,
 and the dial is the slope of the scores: the colder the sampler, the
 steeper, the closer to a hard choice.
@@ -295,7 +308,8 @@ and the slope is 2, by `straight_through_backward_has_the_stand_in_slope`.
 The results are known ones; the Lean proofs of them were written for this book.
 
 - **New proof in Lean.** A cold softmax puts nearly all its share on the top score, and the average score of a sample never falls as the temperature falls; the proofs checked by Lean (`cold_softmax_picks_the_top_score`, `colder_sampler_picks_better_on_average`) were written for this book. **proved**.
-- **Known.** The softmax temperature and temperature scaling for calibration (Guo and others, 2017).
+- **Known.** The softmax temperature and temperature scaling for calibration (Guo and others, 2017
+  [@guo2017calibration], read in the paper).
 - **Known.** The straight-through gradient estimator, and the update of a modern Hopfield network as a softmax average of the stored patterns.
 
 ## Bibliography

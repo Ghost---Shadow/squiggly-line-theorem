@@ -12,6 +12,17 @@ note [`README.md`](../nearness-in-use/README.md).
 > [Nearness](../../the-squiggly-line-theorem/nearness/README.md). [Nearness in use: neighbours, k-means,
 > contrastive learning](../nearness-in-use/README.md) has it in full.
 
+## Preliminaries
+
+You need these words first:
+
+- label: the true value attached to a training input;
+- distance to the [nearest](../../front-and-back-matter/preliminaries/README.md#nearest-distance-and-vertical-error) training input;
+- [slope](../../front-and-back-matter/preliminaries/README.md#slope) and slope limit: how much the output changes for each unit the input moves,
+  and a number that change never passes. See the chapter [Nearness](../../the-squiggly-line-theorem/nearness/README.md) for the bound it gives;
+- softmax: scores turned into shares that add to one. See the chapter
+  [Attention](../../fundamentals-attention/attention/README.md).
+
 ## The idea
 
 Three common methods use nothing but the distance between points.
@@ -33,13 +44,15 @@ where the squiggly line meets everyday machine learning most plainly.
 
 ## An example you can do by hand
 
-**Nearest neighbours.** The truth is `model(x) = 2x`, which has slope 2.
-The training inputs are 1, 4 and 6, and the query is 3. The nearest
-training input is 4, at distance 1. Copying its label says
-`model(4) = 8`, but the truth at 3 is 6. The error is 2, and the bound is
-`slope × distance = 2 × 1 = 2`. A line meets the bound exactly.
+**Nearest neighbours.** The truth is `model(x) = 2x`, which has slope 2, two units of output per
+unit of input. The training inputs are 1, 4 and 6, and the query is 3, all positions on the input
+axis. The nearest
+training input is 4, at distance 1 on that axis. Copying its label says
+`model(4) = 8`, but the truth at 3 is 6, both heights on the output axis. The error is a height of 2,
+and the bound is `slope × distance = 2 × 1 = 2`. A line meets the bound exactly.
 
-**k-means.** The points are 0, 2, 7 and 9, with two centres at 0 and 10.
+**k-means.** The points are at 0, 2, 7 and 9 on a line, with two centres at 0 and 10. A cost is a sum
+of squared distances on that line.
 Suppose the points 7 and 9 were both given the centre 0. The cost, the
 sum of squared distances, is `0 + 4 + 49 + 81 = 134`. Give every point its
 nearest centre: 7 and 9 move to the centre 10. The cost is
@@ -52,7 +65,8 @@ is `1 + 1 + 1 + 1 = 4`. The cost went 134, 14, 4. It did not rise.
 *Diagram of the examples above, drawn from their numbers by `book/fundamentals-convolution/convolution/diagrams.ipynb`; it is a schematic, not a measurement. At the top, the red ring (the copied label) is 2 above the orange dot (the truth), exactly slope times distance. Below, the arcs join each point to its centre and shorten at each step: the cost does not rise.*
 
 **Contrastive scores.** Take two vectors of length one in the plane: the
-query `(1, 0)` and the keys `(1, 0)` and `(0, 1)`. The dot products are
+query `(1, 0)` and the keys `(1, 0)` and `(0, 1)`. The coordinates, the dot products, the
+temperature and the shares have no unit. The dot products are
 1 and 0. The squared distances are 0 and 2. Check the rule
 `dot product = 1 − squared distance / 2`: `1 − 0 = 1`, and `1 − 1 = 0`.
 At temperature 1, the softmax over dot products gives the first key
@@ -253,8 +267,9 @@ jupyter nbconvert --to notebook --execute --inplace book/connection-to-similarit
   settles on a final grouping is not shown.
 - **What the contrastive loss does to the lift as it trains.** **open**
 - **Nearest neighbours with noisy labels,** where the classical result
-  compares its error with the best possible (**recollected**: Cover and
-  Hart 1967 [@cover1967nearest]).
+  compares its error with the best possible: with ever more training points it is at most twice
+  the best possible error of a classifier (Cover and Hart 1967 [@cover1967nearest], read in the
+  paper; not proved here).
 - **Any model but the one the proofs use.** The truth has a known slope
   limit, the vectors have length one, and the cluster is fixed while its
   centre moves.
@@ -279,7 +294,10 @@ which is higher, as `mean_is_the_best_centre_of_a_cluster` says. (3) The dot pro
 The results are textbook ones; the Lean proofs of them were written for this book.
 
 - **New proof in Lean.** Copying the nearest label is wrong by at most slope times distance, and for unit vectors a softmax over cosine similarity is a softmax over squared distance; the proofs checked by Lean (`nearest_neighbour_error_is_at_most_slope_times_distance`, `softmax_of_cosine_equals_softmax_of_distance_for_unit_vectors`) were written for this book. **proved**.
-- **Known.** The nearest neighbour rule (Cover and Hart, 1967) and its error bound for a Lipschitz truth.
+- **Known.** The nearest neighbour rule and its comparison with the best possible error (Cover and Hart,
+  1967 [@cover1967nearest], read in the paper).
+- **Known.** The error bound of the nearest neighbour rule for a Lipschitz truth, which follows in one
+  line from the definition of the slope limit.
 - **Known.** The k-means method, whose cost never rises, and contrastive scoring by similarity.
 
 ## Bibliography

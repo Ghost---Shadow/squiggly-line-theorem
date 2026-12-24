@@ -15,6 +15,18 @@ The pages linked at the top of each map page go over the same ground one proof a
 theorem. Every statement is for a simplified model, most often one with a
 fixed kernel, and each linked note says what it does not show.
 
+## Preliminaries
+
+You need these words first:
+
+- [residual](../../front-and-back-matter/preliminaries/README.md#residual), the error left at the data points;
+- [the kernel and its strengths](../../front-and-back-matter/preliminaries/README.md#kernel-and-the-weakest-strength), one [strength](../../front-and-back-matter/preliminaries/README.md#strength) for
+  each [pattern](../../front-and-back-matter/preliminaries/README.md#pattern);
+- the learning rate, the size of one step of gradient descent, and the rule of
+  [The kernel](../../why-networks-obey-it/the-kernel/README.md): one step multiplies the error along a
+  pattern by `1 − learning_rate × strength`;
+- [travel](../../front-and-back-matter/preliminaries/README.md#travel), how far the weights move.
+
 ## The idea
 
 The chapter [The kernel](../../why-networks-obey-it/the-kernel/README.md) found that one step of gradient descent multiplies the error
@@ -144,17 +156,22 @@ result, what survives.
 
 ## Check yourself
 
+A strength is a squared output change per squared weight change, and a
+learning rate is its inverse. Their product, and each factor below, is a
+plain number with no unit, and a step is a count.
+
 1. The learning rate is 0.01. One direction has strength 100, another
-   has strength 1. What happens to each?
+   has strength 1. What happens to the error along each?
 2. The strongest direction has strength 50. Which learning rates make
    training blow up?
 3. In the two-player game the squared distance from the resting point is
    multiplied by `1 + learning_rate²` each step. With learning rate 0.1,
    what has happened after 100 steps?
 
-**Answers.** (1) The factor for the first is 0: learned in one step. For
-the second it is 0.99: halving takes about 69 steps. (2) Above
-`2 / 50`, which is 0.04. (3) `1.01 ^ 100` is about 2.7. The players are
+**Answers.** (1) The factor for the first is 0 (no unit): learned in one step. For
+the second it is 0.99: halving takes about 69 steps (a count). (2) Above
+`2 / 50`, which is 0.04, in units of one over a strength. (3) `1.01 ^ 100` is about 2.7,
+a ratio of squared distances. The players are
 further from rest than when they started, and it only gets worse.
 
 **Where it comes from** (recollected): signals and gradients that shrink or grow through repeated factors are studied in [@glorot2010understanding; @pascanu2013difficulty].

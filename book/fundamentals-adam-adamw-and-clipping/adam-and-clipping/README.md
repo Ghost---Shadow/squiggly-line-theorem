@@ -7,6 +7,8 @@
 [`AdamWeakDirections.lean`](AdamWeakDirections.lean),
 note [`step-rules.md`](../step-rules/README.md).
 **You need:** the chapters [Travel](../../why-networks-obey-it/travel/README.md), [The kernel](../../why-networks-obey-it/the-kernel/README.md), [Strong directions first](../../fundamentals-strong-directions-first/strong-directions-first/README.md) and [Weight decay and early stopping](../../fundamentals-weight-decay-and-early-stopping/weight-decay-and-early-stopping/README.md).
+The words *travel*, *strength* and *kernel* have pictures in
+[Preliminaries: the words, with pictures](../../front-and-back-matter/preliminaries/README.md).
 
 > **Why it matters.** Most networks are not trained with plain gradient descent. This page asks what
 > changes when only the sign of the gradient is kept or the step is cut.
@@ -47,7 +49,11 @@ down to a limit, and says what it does to travel.
 
 ## An example you can do by hand
 
-A weight is off by a gap of 3, and the learning rate is 0.5.
+A weight is off by a gap of 3, and the learning rate is 0.5. The gap, and every
+weight and step below, is a distance in weight units. Under the sign rule the
+learning rate is such a distance per step. Under plain descent the product of
+learning rate and strength, and so the factor, has no unit. Step numbers are
+counts.
 
 - Under plain gradient descent (the chapter [Strong directions first](../../fundamentals-strong-directions-first/strong-directions-first/README.md)) a direction of strength 100
   has factor `1 − 0.5 × 100`, far below minus one, so it blows up. A
@@ -63,7 +69,8 @@ gradient from the loss.
   step. The small one is gone in one step. The pull is not in proportion
   to the weight.
 - AdamW: every weight is multiplied by `1 − 0.1 × 0.5 = 0.95` a step.
-  After 10 steps each is 0.95 to the power 10, about 0.60, of what it was.
+  After 10 steps each is 0.95 to the power 10, about 0.60, of what it was. The
+  factor 0.95 and the share 0.60 have no unit.
 
 ![Diagram of the example of this chapter, a schematic drawn by a script from the chapter's numbers. Left: the length of one step in a strong direction (strength 100) and a weak one (strength 0.01) for plain descent, 150 and 0.015, and for the sign rule, 0.5 in both. Middle: the gap of 3 closing by 0.5 a step to zero in 6 steps under the sign rule, against 2.91 left after 6 steps under plain descent with strength 0.01. Right: a weight of 4 and a weight of 0.1 after one step with decay put inside Adam (3.9 and 0) and with AdamW (3.8 and 0.095).](diagram-adam-scaling.png)
 
@@ -71,7 +78,9 @@ gradient from the loss.
 
 Clipping: with `limit = 2` and `learning_rate = 0.1`, a gradient of
 length 100 is cut to length 2. After 50 steps the weights have moved at
-most `50 × 0.1 × 2 = 10`, whatever the gradients were.
+most `50 × 0.1 × 2 = 10`, whatever the gradients were. The limit 2 and the
+length 100 are lengths of a gradient (loss per weight unit), 50 is a count of
+steps and 10 is a distance in weight units.
 
 ## The statement
 
@@ -178,12 +187,15 @@ so the length is at most `limit`. Each step is then at most
   `|gap| / learning_rate` steps. That Adam removes the wait for weak
   directions is **proved** when the weak direction is one of the weights and
   **failed** when it is not ([below](#adam-and-the-weak-directions)).
-- **Why AdamW replaced Adam with an L2 penalty** (**recollected**: Loshchilov
-  and Hutter 2019 [@loshchilov2019decoupled]). The chapter [Weight decay and early stopping](../../fundamentals-weight-decay-and-early-stopping/weight-decay-and-early-stopping/README.md) read weight decay as a floor on travel.
+- **Why AdamW replaced Adam with an L2 penalty.** The reason given by Loshchilov
+  and Hutter 2019 [@loshchilov2019decoupled] (read in the paper) is that inside
+  Adam a weight with large gradients is regularised less than weight decay would
+  regularise it. A second reason is this page's own. The chapter [Weight decay and early stopping](../../fundamentals-weight-decay-and-early-stopping/weight-decay-and-early-stopping/README.md) read weight decay as a floor on travel.
   Inside Adam that floor has no fixed height, because the loss can be
   rescaled to move it. Only the outside form keeps it.
-- **Why clipping is used where one bad step is costly** (**recollected**:
-  Pascanu, Mikolov and Bengio 2013 [@pascanu2013difficulty]). It is a cap on travel: a fit at
+- **Why clipping is used where one bad step is costly.** Pascanu, Mikolov and
+  Bengio 2013 [@pascanu2013difficulty] (read in the paper) rescale a gradient
+  longer than a threshold, against exploding gradients. It is a cap on travel: a fit at
   distance `gap` cannot be reached in fewer than
   `gap / (learning_rate × limit)` steps.
 
@@ -242,6 +254,9 @@ was a weight (the strong one too: 584) and after 10 048 steps when the two weigh
 45 degrees, 17 times later. Gradient descent took 3 466 steps either way. No randomness, so one run.
 All three predictions held
 ([`PREDICTIONS-weak-directions.md`](PREDICTIONS-weak-directions.md)).
+Only the turned run could have gone either way: Adam divides each weight's step by the size of that weight's own
+slopes, so two aligned directions keep the same time (up to its small constant), and gradient descent does not
+depend on a turn at all.
 
 ![Size of the weak coordinate against the step on a log axis: Adam with the weak direction along a weight falls first at about 600 steps, gradient descent at about 3 500, Adam with turned weights only at about 10 000](adam-weak-directions.png)
 
@@ -412,7 +427,9 @@ The limit is a product of slopes, so it can be very loose.
 `learning_rate = 0.5` from the gap, and the strength does not appear.
 (2) By `adamw_with_no_gradient_after_many_steps` it is `0.95 ^ 20`, about 0.36.
 (3) No. By `clipping_caps_the_travel` the weights move at most
-`100 × (0.2 × 5) = 100`, and 250 needs at least `250 / 1 = 250` steps.
+`100 × (0.2 × 5) = 100`, and 250 needs at least `250 / 1 = 250` steps. In (1) to
+(3) a gap and a distance are in weight units, steps are counts, and the fraction
+in (2) has no unit.
 
 ## Our contributions
 

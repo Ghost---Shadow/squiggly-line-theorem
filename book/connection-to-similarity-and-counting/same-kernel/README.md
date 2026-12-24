@@ -11,6 +11,18 @@ note [`README.md`](../same-kernel-early-access/README.md).
 > kernel](../../why-networks-obey-it/the-kernel/README.md) to compare models. [Same kernel, same
 > predictions (early access)](../same-kernel-early-access/README.md) has more.
 
+## Preliminaries
+
+You need these words first:
+
+- [residual](../../front-and-back-matter/preliminaries/README.md#residual), the errors at the training points;
+- [features](../../front-and-back-matter/preliminaries/README.md#the-feature-matrix-a), the fixed numbers a model linear in its weights multiplies by the weights;
+- [the kernel](../../front-and-back-matter/preliminaries/README.md#kernel-and-the-weakest-strength), how alike the model finds two inputs, from the chapter
+  [The kernel](../../why-networks-obey-it/the-kernel/README.md);
+- the learning rate, the size of one step of gradient descent;
+- [travel](../../front-and-back-matter/preliminaries/README.md#travel), how far the weights move to the nearest fit, from the chapter
+  [Travel](../../why-networks-obey-it/travel/README.md).
+
 ## The idea
 
 People who compare neural networks often compare their **kernels**: for
@@ -38,6 +50,11 @@ row the kernel would have if the test point were added to the table.
 
 There is one training point, with label 10, and both models start with
 all weights at zero. The learning rate is 0.02.
+
+The units: the label, the errors and the answers of the models are
+heights on the output axis. The features are numbers with no unit, so
+the weights are counted in the same unit as the output. The learning
+rate, the kernel and the test row are numbers with no unit.
 
 - **Model A** has two weights. The training point has features `(3, 4)`.
   The test point has features `(1, 0)`. A model's answer is the features
@@ -172,8 +189,8 @@ errors.
 The **platonic representation hypothesis** says that different networks,
 trained in different ways and even on different kinds of data, drift
 towards the same way of representing the world, and that "the same way"
-can be measured with kernels (**recollected**: Huh, Cheung, Wang and Isola
-2024 [@huh2024platonic]). The hypothesis is a claim about real networks. It is not proved
+can be measured with kernels (Huh, Cheung, Wang and Isola
+2024 [@huh2024platonic], read in the paper). The hypothesis is a claim about real networks. It is not proved
 here.
 
 What this chapter adds is what the hypothesis would buy. Once two models
@@ -344,7 +361,9 @@ The proofs are for models **linear in their weights**, with a **fixed
 kernel**.
 
 - **That kernels converge.** This is the hypothesis itself. It is
-  **open**.
+  **open**. In the way: it is a claim about trained deep networks, and
+  every model here has a kernel fixed by construction, so the theorems of
+  this page cannot even state it.
 - **Nearly the same kernel.** Real kernels would agree only roughly.
   That nearly equal kernels give nearly equal fitted curves is **proved**, with a
   bound, on the page [Same kernel, same predictions (early access)](../same-kernel-early-access/README.md)
@@ -352,9 +371,14 @@ kernel**.
   after every step of gradient descent, for a rate at most half of each model's
   edge (**proved**, `nearly_same_kernel_gives_nearly_same_answer_at_every_step`,
   on that page). Larger rates are **open**: there the errors change sign and the
-  factor used in the proof is no longer a bound.
+  factor used in the proof is no longer a bound. In the way: a bound on
+  the difference of the two runs that does not use that factor being
+  positive.
 - **Kernels that move.** A deep network's kernel changes while it
-  trains. The result is for kernels that stay fixed. **open**.
+  trains. The result is for kernels that stay fixed. **open**. In the
+  way: the induction above uses one kernel at every step, so a moving
+  kernel needs a second bound, on how far the kernel moves in training,
+  which this repository does not have for a deep network.
 
 ## Check yourself
 

@@ -188,9 +188,18 @@ written by the script; do not edit them by hand.
   `lake env lean <file>`) as `python ../scripts/machine_lock.py lake run -- lake ...` from `book/`, and every
   experiment on the processor (a notebook run with `nbconvert`, a training or a sweep in Python) as
   `python scripts/machine_lock.py cpu run -- <command>`. The wrapper waits until the lock is free, runs the
-  command with a cap on its threads (half the cores for Lean, a quarter for Python's number libraries) and
+  command with a cap on its threads (a quarter of the cores for Python's number libraries) and
   passes on its exit code; `python scripts/machine_lock.py status` says who holds what. This holds for the
-  manager session too. The hook that rewrites the theorem index skips when another copy runs or the page is
+  manager session too.
+- **One Lean process at a time** (the author, 24 Dec 2026: "Last night it crashed because 3 leans got started
+  at the same time"). One `lake build` starts as many Lean processes as it has worker threads, and each loads
+  its own copy of Mathlib, so the lock on `lake` alone did not keep them apart. The `lake` lock now sets
+  `LEAN_NUM_THREADS=1` (also over a value already set), waits until 3 GB of memory are free (exit code 75
+  after 20 minutes: wait and try again, do not go round it), and prints the largest number of Lean processes
+  it saw at once. `scripts/print_axioms.py` starts Lean too, and takes the lock in its own code (a command
+  already under the lock may take it again). Never start `lean` or `lake` outside the lock, and do not set `LEAN_NUM_THREADS` or
+  `MACHINE_LOCK_THREADS` by hand on this machine. A build of the whole library is slower for it: `lake` takes
+  about nine minutes to check its 18,700 steps before the first file compiles, then one file after another. The hook that rewrites the theorem index skips when another copy runs or the page is
   under two minutes old; `python scripts/find_theorem.py index --write` before a commit makes it current.
 - **No worktrees** (the author, 23 Dec 2026): a helper works in this checkout, in its own subfolder, and
   makes no git worktree, clone or copy of the repository, or the disk fills up. Do not start a helper with

@@ -65,9 +65,11 @@ the same size. In the space where the vibration lives that is the path of
 constant turning, the arc of a circle, which is the straightest path there is
 on a circle.
 
-So the least-loss route through the layers is the evenest one. This matches
-what is reported for trained networks with skip connections: their paths get
-straighter with training (**recollected**: Hosseini and Fedorenko [@hosseini2023straighten]).
+So the least-loss route through plates is the evenest one. A related report,
+which this does not explain: in trained language models the path through the
+activations of the successive words of a sentence turns less after the middle
+layers than at the input (Hosseini and Fedorenko [@hosseini2023straighten]).
+That is a turn from word to word, not the turn of one layer.
 
 ## What this gives the wind tunnel picture
 
@@ -92,15 +94,15 @@ Both say the same thing in different spaces: no movement that was not needed.
   most (`equal_turns_keep_the_most`: the mean inequality, then Jensen's
   inequality for the cosine). Past a quarter turn a plate flips the sign of
   the light and the equal split need not be best.
-- **That a trained network's layers do turn evenly.** That is an observation
-  from the literature, not something derived here. **open**
+- **That a trained network's layers do turn evenly.** Nothing here derives it,
+  and no report of it is relied on. **open**
 
 ## Our contributions
 
 Nothing new: these notes read the minimum-norm bias of gradient descent and an inequality for cosines as two cases of least action, a comparison that is not itself proved.
 
 - **Known.** The implicit bias of gradient descent on linear least squares towards the solution nearest the start.
-- **Known.** Equal turns keep the most, which is Jensen's inequality for the cosine; straighter paths through trained layers are reported by Hosseini and Fedorenko (2023).
+- **Known.** Equal turns keep the most, which is Jensen's inequality for the cosine; straighter sentence trajectories in trained language models are reported by Hosseini and Fedorenko (2023).
 
 ## Bibliography
 

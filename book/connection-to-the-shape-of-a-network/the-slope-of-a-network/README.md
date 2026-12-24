@@ -4,6 +4,8 @@
 [`NetworkSlope.lean`](../../fundamentals-the-perceptron-xor-and-no-free-lunch/the-perceptron/NetworkSlope.lean),
 note [`network-slope.md`](../network-slope/README.md).
 **You need:** the chapters [Slope](../../the-squiggly-line-theorem/slope/README.md) and [Three ways to combine slope](../../a-map/combining-slope/README.md).
+The words *slope*, *nearest distance* and *vertical error* also have pictures in
+[Preliminaries: the words, with pictures](../../front-and-back-matter/preliminaries/README.md).
 
 > **Why it matters.** Nearness is bought with slope, so the first thing to ask of a network is how steep
 > it can be.
@@ -27,6 +29,16 @@ on the last copy. The stretches multiply.
 > layers. The gradient coming back is held down by the same product.
 
 ## An example you can do by hand
+
+**Units.** A slope limit is units of output for each unit of input, so the
+slope of a layer that keeps the unit (the photocopier: centimetres in,
+centimetres out) has no unit. The vertical error is in units of output. The
+formula `1 / √(1 + 3²)` measures across and up together, so it takes the
+input and the output in the same unit. A score is in score units, so score
+over slope is a move in input units. A weight of the linear model is score
+units for each input unit, and the nudge is in input units. The same holds in
+Check yourself: the answers are a slope limit, a move in input units and a
+change of score.
 
 A network has three layers with slopes at most 2, 0.5 and 3, and a
 readout of slope at most 1. The product is `2 × 0.5 × 3 × 1 = 3`.
@@ -154,18 +166,19 @@ no more.
 
 The product explains several habits. Weight decay shrinks every factor of
 the product. Spectral normalisation holds every factor at one, which is
-Miyato et al. 2018 [@miyato2018spectral] (**recollected**); the chapter [Signals through depth](../../fundamentals-signals-through-depth/signals-through-depth/README.md) says more about it. The
-best-known test-error bounds for deep networks are written in this
-product (**recollected**: Bartlett, Foster and Telgarsky 2017 [@bartlett2017spectrally]). The proof
-here is the product itself, not those bounds.
+what Miyato et al. 2018 do to the discriminator of a GAN ([@miyato2018spectral], read in the paper); the chapter [Signals through depth](../../fundamentals-signals-through-depth/signals-through-depth/README.md) says more about it. A
+well-known test-error bound for deep networks is written in this product
+times a correction factor (Bartlett, Foster and Telgarsky 2017
+[@bartlett2017spectrally], read in the paper). The proof here is the
+product itself, not that bound.
 
 The flip result is the usual account of adversarial examples: a steep
 classifier can be flipped by a small move. For a linear model the nudge
 result makes it exact. With a thousand inputs and every weight of size
 0.01, the sum of sizes is 10, so a nudge of 0.01 per input moves the score
 by 0.1. Each input moved a little, and the total is large. That is the
-account of why images can be changed invisibly (**recollected**: Goodfellow,
-Shlens and Szegedy 2015 [@goodfellow2015explaining]).
+account that Goodfellow, Shlens and Szegedy 2015 give of why images can be
+changed invisibly ([@goodfellow2015explaining], read in the paper).
 
 The gradient result says slope and gradient share one fate. A product well
 below one is a flat network and a vanishing gradient. A product well above
@@ -211,15 +224,31 @@ it. These are measurements of random networks, not a proof; the proofs are in
 ## What is not shown
 
 - **That networks reach the bound.** The product of the sizes of the
-  layers is an upper limit. A trained network is usually far less steep
-  than it (**recollected**). How steep a random network is remains the main
-  open problem.
+  layers is an upper limit. On small trained ReLU networks Jordan and
+  Dimakis 2020 computed the exact Lipschitz constant and found the product
+  bound several times too large or more ([@jordan2020exactly], read in the
+  paper; their bound also carries a factor for a change of norm). *In the
+  way:* "every network reaches the bound" is false. A first layer that keeps
+  only the first coordinate and a second that keeps only the second have
+  slope one each, and together they give zero (**argued**). What is left is
+  how steep a random or a trained network is. That needs a statement about
+  products of random matrices with ReLU switches between them, and no such
+  statement is proved here (**open**).
 - **Tightness of the adversarial bound** for networks that are not
   linear. For a linear model the nudge result is exact. For a stack of
-  layers only the flip bound is proved.
+  layers only the flip bound is proved. *In the way:* the product is not the
+  true steepest slope, as the two layers above show, so tightness cannot hold
+  for every stack. A true version needs a condition that makes the stretched
+  directions of the layers line up, and that condition has not been stated.
 - **That the best slope-one critic gives a distance between
-  distributions.** Only the easy direction is proved.
-- **Test-error bounds.** Recollected, not proved.
+  distributions.** Only the easy direction is proved. *In the way:* the other
+  direction is the Kantorovich and Rubinstein duality theorem, and a search of
+  the Mathlib copy used here for the name Kantorovich found nothing.
+- **Test-error bounds.** Not proved here. *In the way:* the bound of
+  Bartlett and others is a statement about random samples, proved through a
+  count of how many networks of bounded spectral norms are really different
+  (covering numbers). Neither that count nor the step from it to the test
+  error is written in this repository.
 
 ## Check yourself
 
@@ -244,7 +273,7 @@ in full on the page [How steep a network can be, and what that slope costs](../n
 
 - **Known.** The Lipschitz constant of a composition is at most the product of the Lipschitz
   constants of its layers, so a ReLU network is bounded by the product of its spectral norms
-  (Szegedy and others 2013 [@szegedy2014intriguing]; Bartlett, Foster and Telgarsky 2017).
+  (Szegedy and others 2013 [@szegedy2014intriguing], read in the paper; Bartlett, Foster and Telgarsky 2017).
 - **Known.** The margin certificate (a classifier cannot be flipped by a move shorter than its
   score over its Lipschitz constant) and the worst sign nudge of a linear model (Goodfellow,
   Shlens and Szegedy 2015).
@@ -253,6 +282,7 @@ in full on the page [How steep a network can be, and what that slope costs](../n
 
 - [@bartlett2017spectrally]
 - [@goodfellow2015explaining]
+- [@jordan2020exactly]
 - [@miyato2018spectral]
 - [@szegedy2014intriguing]
 

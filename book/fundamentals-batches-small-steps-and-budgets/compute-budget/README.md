@@ -46,8 +46,8 @@ You have a fixed amount of compute. You can spend it on a bigger model or on
 more training data. Which?
 
 A study of large language models fitted their loss to a simple form and read
-the answer off it (**recollected**: Hoffmann et al. 2022
-[@hoffmann2022chinchilla], known as the Chinchilla paper):
+the answer off it (Hoffmann et al. 2022
+[@hoffmann2022chinchilla], known as the Chinchilla paper; read in the paper):
 
 ```
 loss  =  floor  +  A / (parameters ^ a)  +  B / (data ^ b)
@@ -55,12 +55,12 @@ loss  =  floor  +  A / (parameters ^ a)  +  B / (data ^ b)
 
 The floor is what no model can beat. The second term, the **model term**,
 falls as the model grows. The third, the **data term**, falls as the data
-grows. The fitted powers came out near 0.34 and 0.28 (**recollected**).
+grows. The fitted powers came out near 0.34 and 0.28 (read in the paper).
 They are close, and they are not equal. Compute is taken to be parameters
 times data (an assumption; for one pass over the data with a model of fixed
 shape it is a fair count). The paper's conclusion was that the two should
 grow together, and that earlier models had been too big for the data they
-saw (**recollected**).
+saw (read in the paper).
 
 Two parts of this are reachable here: where the floor comes from
 (Section 14), and what the best split is, given the form (Sections 3 to 13).
@@ -570,7 +570,7 @@ two terms. Then `u + v` is never under a certain number built from `u` and
 `v`, and equals it when `param_power × u = data_power × v`.
 
 This is the case that matters for the published fits, whose powers are
-unequal (**recollected**: 0.34 and 0.28 [@hoffmann2022chinchilla]).
+unequal (0.34 and 0.28 [@hoffmann2022chinchilla], read in the paper).
 
 ```lean
 theorem with_unequal_powers_the_two_terms_of_the_best_split_are_in_the_ratio_of_the_powers
@@ -728,7 +728,8 @@ This rule and the rule of thumb for double descent look as if they disagree.
 - **Fixed compute, data to spare.** You can always get more data, and each
   example is seen about once. Then balance: grow the model and the data
   together. For language models the measured balance was about twenty tokens
-  for each parameter (**recollected**), which is far fewer parameters than
+  for each parameter (its model of 70 billion parameters was trained on 1.4
+  trillion tokens, read in the paper), which is far fewer parameters than
   data.
 
 They do not disagree (**argued**). Both stay away from the peak, one from
@@ -780,7 +781,8 @@ conjecture. See
   all. **open**
 - **That the form holds.** In the sweep of Section 15 it did not hold well
   enough to place the best split. **open**
-- **The powers.** About 0.34 and 0.28 are **recollected**. The sweep found
+- **The powers.** About 0.34 and 0.28 are the paper's fit for language
+  models. The sweep found
   0.92 and 0.24 for a different learner.
 - **The derived model term as the loss.** Section 11 derives an upper bound
   `4 × slope_limit² / units²` for one input. That the loss of the best network
@@ -792,7 +794,7 @@ conjecture. See
 - **A floor for squared error or for continuous outcomes.** `gibbs` is for
   log-loss on finitely many outcomes.
 - **Three parameters per number, twenty tokens per parameter.** The first is
-  a rule of thumb, the second **recollected**. Neither is checked here.
+  a rule of thumb, the second is the paper's model. Neither is tested here.
 
 ## Run it yourself
 

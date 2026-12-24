@@ -29,6 +29,8 @@ if you want the exact conditions.
 **Prerequisites.** Pythagoras' theorem, and the chapters
 [Two distances](../two-distances/README.md) and
 [How to read a proof here](../../reading-the-proofs/reading-a-proof/README.md).
+The words nearest distance, vertical error, slope and reach are drawn in
+[Preliminaries: the words, with pictures](../../front-and-back-matter/preliminaries/README.md).
 
 **Markers.** Each claim is marked **proved** (a Lean theorem, named),
 **measured** (from the notebook), **argued** (a reason in words),
@@ -68,14 +70,18 @@ the **stretch** here: it is the length of a step that goes 1 across and
 
 ## 2. An example you can do by hand
 
-Take the line `answer = 3 × input`. Its slope is 3. Take the dot with
-input 0 and label 1.
+Take the line `answer = 3 × input`. Its slope is 3: the answer rises 3 for
+every 1 of input. Take the dot with input 0 and label 1. Input and answer are
+plain numbers here, with no physical unit. A length across is on the input
+axis, a height up or down is on the output axis, and a slanted distance mixes
+the two, counting 1 of input as long as 1 of answer.
 
-- At input 0 the line says 0. The vertical error is 1.
+- At input 0 the line says 0. The vertical error is 1, a height.
 - The closest point of the line has input 0.3 and answer 0.9. From the dot
-  that is 0.3 across and 0.1 down. By Pythagoras the distance is
-  `√(0.09 + 0.01) = √0.1`, about 0.316.
-- The stretch is `√(1 + 9) = √10`, about 3.162. And `1 / 3.162 = 0.316`.
+  that is 0.3 across (input) and 0.1 down (answer). By Pythagoras the slanted
+  distance is `√(0.09 + 0.01) = √0.1`, about 0.316.
+- The stretch is `√(1 + 9) = √10`, about 3.162, a ratio of two lengths with
+  no unit. And `1 / 3.162 = 0.316`.
 
 So the left side of the sandwich is met exactly. For a straight line it
 always is (**proved**, Section 5:
@@ -259,9 +265,10 @@ change to a model the trade is exact. **Squeeze** the model: give it
 model give a chosen label is the smallest such change for the old model,
 taken at the stretched input, divided by the squeeze factor.
 
-**By hand.** Take `answer = input`, at input 0. To make the answer 0.5 you
-must move by 0.5. Squeezed by 10, the model is `answer = 10 × input`, and a
-move of 0.05 does it.
+**By hand.** Take `answer = input`, at input 0. To make the answer 0.5 (a
+height) you must move the input by 0.5 (a distance on the input axis).
+Squeezed by 10 (a factor, no unit), the model is `answer = 10 × input`, and a
+move of the input by 0.05 does it.
 
 ```lean
 /-- **Squeezing divides the smallest move by the factor, exactly.** The
@@ -399,9 +406,11 @@ labels. If the labels differ by more than the slope limit times the
 distance between the inputs, plus twice a tolerance, the model must miss at
 least one of them by more than the tolerance.
 
-**By hand.** Inputs 0 and 0.1, labels 0 and 1, tolerance 0.1. A model with
-slope limit 4 can change by at most 0.4 between the two inputs. It has 0.6
-of the gap left over, so one of its errors is at least 0.3.
+**By hand.** Inputs 0 and 0.1 (places on the input axis), labels 0 and 1 and
+tolerance 0.1 (heights on the output axis). A model with slope limit 4
+(answer per unit of input) can change its answer by at most 0.4 between the
+two inputs. It has 0.6 of the gap of 1 left over, so one of its errors, a
+height, is at least 0.3.
 
 ```lean
 /-- **With a slope limit, two labels too far apart cannot both be nearly
@@ -588,7 +597,7 @@ place allows.
 ## How this meets the squiggly line
 
 <!-- reuse:begin vertical_error_is_at_most_stretch_times_nearest_distance -->
-This is the most reused theorem in the repository. Seventeen other files call it, in 20 places, and the next most used theorem is called in 18.
+This is the most reused theorem in the repository. Eighteen other files call it, in 21 places, and the next most used theorem is called in 18.
 <!-- reuse:end -->
 
 Every time a later chapter says "that takes slope", this sandwich is the
@@ -642,6 +651,10 @@ The numbers are saved to [`slope_sandwich_results.json`](slope_sandwich_results.
    small to change its answer by 1?
 5. Inputs 0 and 0.5 have labels 0 and 3. The slope limit is 2. Can both
    errors be below 0.5?
+
+The slopes below are in answer per unit of input, the errors and labels are
+heights on the output axis, and moves and gaps between inputs are lengths on
+the input axis.
 
 **Answers.** (1) `√(1 + 0) = 1`, so the two distances are equal. A flat
 line is nearest straight up or down. (2) No closer than `1 / √2`, about

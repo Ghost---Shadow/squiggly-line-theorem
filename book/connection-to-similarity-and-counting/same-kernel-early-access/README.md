@@ -747,7 +747,8 @@ Three things limit what this says.
 - The score is as high far below the threshold, where the curves are close. It does not move with the
   curve distance at all.
 - The peak of the distance is mostly the wave model's own double descent: its curve swings far out at 21
-  features. The two-term bound holds in every draw and is loose by a factor of ten million or more,
+  features. The two-term bound held in every draw it was checked on (those whose smaller floor is above
+  `10^-8`, which near the threshold leaves many out) and is loose by a factor of ten million or more,
   because the floor of the ReLU kernel is about `10^-9`; it does not explain the size of the difference.
 
 ## 11. The correction

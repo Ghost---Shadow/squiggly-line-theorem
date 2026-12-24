@@ -6,6 +6,8 @@
 notes [`dropout.md`](../dropout/README.md) and
 [`../../fundamentals-weight-decay-and-early-stopping/weight-decay-and-early-stopping/README.md`](../../fundamentals-weight-decay-and-early-stopping/weight-decay-and-early-stopping/README.md).
 **You need:** the chapters [The kernel](../../why-networks-obey-it/the-kernel/README.md), [One factor, again and again](../../a-map/one-factor/README.md) and [Weight decay and early stopping](../../fundamentals-weight-decay-and-early-stopping/weight-decay-and-early-stopping/README.md).
+The words *strength*, *pattern* and *slope* have pictures in
+[Preliminaries: the words, with pictures](../../front-and-back-matter/preliminaries/README.md).
 
 > **Why it matters.** Dropout, input noise and weight penalties look unrelated. In the simple model they
 > are close relatives, so you can tell what each one adds.
@@ -30,11 +32,14 @@ The pages after this one are details, and optional:
 **Dropout** switches off a random part of the model at every training
 step. In the usual form each feature is kept with probability
 `keep_probability`, and if kept it is scaled up by `1 / keep_probability`,
-so that nothing changes on average (**recollected**: Srivastava et al.
-2014). That sounds unlike weight decay. For a model that is linear in its
+so that nothing changes on average. Srivastava et al. 2014
+[@srivastava2014dropout] instead multiply the weights by the keep
+probability at test time, and note this form as another way to the same
+effect (section 10, read in the paper). That sounds unlike weight decay. For a model that is linear in its
 weights, with squared error, it is weight decay under another name. This
-is known (**recollected**: Srivastava et al. 2014, section 9; Wager, Wang
-and Liang 2013 [@wager2013dropout]). Here it is proved.
+is known (Srivastava et al. 2014 [@srivastava2014dropout, section 9];
+Wager, Wang and Liang 2013 [@wager2013dropout]; both read in the papers).
+Here it is proved.
 
 The same idea works for other habits that add noise or a nudge. Each one
 turns out to be a charge on slope, or a floor on travel, as in the chapter [Weight decay and early stopping](../../fundamentals-weight-decay-and-early-stopping/weight-decay-and-early-stopping/README.md).
@@ -47,7 +52,9 @@ turns out to be a charge on slope, or a floor on travel, as in the chapter [Weig
 
 One example with label 4. Two features, and the model's answer is the
 sum of two **shares** (a feature times its weight). The shares are 3 and
-1, so with no dropout the answer is 4 and the plain error is 0.
+1, so with no dropout the answer is 4 and the plain error is 0. The label,
+the shares and the answers are heights on the output axis, an error is a
+squared height, and a mask, its probability and its variance have no unit.
 
 Keep each feature with probability `1 / 2`. Each mask is then 0 or 2 with
 equal chance. Its mean is 1, and its variance is
@@ -71,7 +78,9 @@ variance is `(1/10) / (9/10) = 1/9`, and the penalty is `10 / 9`.
 Noise on the input works the same way. Take the line `2 × input` at
 input 1 with label 2, and add noise of `+0.5` or `−0.5` with equal
 chance. The spread is 0.5. The answers are 3 and 1, both off by 1, so
-the mean squared error is 1. The formula says `0 + 0.5² × 2² = 1`.
+the mean squared error is 1. The formula says `0 + 0.5² × 2² = 1`. Here the
+input, the noise and its spread are distances on the input axis, 2 is a slope
+(output per input), and the answers and the label are heights.
 
 ## The statement
 
@@ -270,15 +279,31 @@ distillation are not tested. Command:
 ## What is not shown
 
 - These are statements for a model linear in its weights, with squared
-  error and a fixed kernel.
+  error and a fixed kernel. What stands in the way of more: the proof expands
+  the square of a sum that is linear in the masks. After a nonlinearity there
+  is no such sum, and for a network that trains its features the kernel moves.
 - The dropout penalty pulls the weights towards zero. The chapter [Weight decay and early stopping](../../fundamentals-weight-decay-and-early-stopping/weight-decay-and-early-stopping/README.md)'s decay
   pulls them towards where they started. The two agree for a start at
-  zero.
+  zero. This is a difference between the two penalties, not a missing proof.
 - For cross-entropy the dropout identity holds to second order only
-  (**recollected**: Wager, Wang and Liang 2013 [@wager2013dropout]). Dropout inside a deep
-  network is **open**. Lasso is shown for one weight, not many.
+  (Wager, Wang and Liang 2013 [@wager2013dropout], read in the paper). An exact
+  identity is not to be had this way: the average of the log-loss over the
+  masks has no closed form, and the second-order formula is measurably off for
+  large shares (the page [Dropout is weight decay](../dropout/README.md)).
+  Neither the formula nor a bound on its remainder is in Lean here.
+- Dropout inside a deep network is **open**. The average of a nonlinear layer
+  over its masks is not the layer at the average mask, so there is no identity
+  of this kind to state.
+- Lasso is shown for one weight, not many. With many weights whose features
+  overlap, the minimiser has no formula to state, and the case of features at
+  right angles, which splits into single weights, is not written out.
 - That Fourier features have nearly equal total size on scattered points,
-  which makes dropout close to plain weight decay there, is **argued**.
+  which makes dropout close to plain weight decay there, is **argued**. A cosine
+  and a sine of one frequency have squares that add to exactly 1. One feature
+  on its own does not have a fixed size: on random points it is near half the
+  number of points only with high probability, so a proof needs a
+  concentration bound and a probability model of the points, and neither is set
+  up here.
 
 ## Check yourself
 
@@ -293,7 +318,10 @@ distillation are not tested. Command:
 error is 0, so by `dropout_adds_a_penalty` the penalty is
 `3 × (2² + 2²) = 24`. (2) `0.1² × 5² = 0.25`, by `input_noise_is_a_charge_on_slope`.
 (3) Lasso gives 0, since `0.8 ≤ 1` (`lasso_sets_a_weak_direction_to_zero`). Weight decay
-gives `0.8 / (1 + 1) = 0.4`, by `weight_decay_only_shrinks`.
+gives `0.8 / (1 + 1) = 0.4`, by `weight_decay_only_shrinks`. In (1) the shares
+and the label are heights and the penalty is a squared height. In (2) the spread
+is a distance on the input axis, the slope is output per input and the charge is
+a squared height. In (3) the numbers have no unit.
 
 ## Our contributions
 
@@ -310,6 +338,7 @@ No new results: each identity here is known, and the page adds Lean proofs.
 
 ## Bibliography
 
+- [@srivastava2014dropout]
 - [@wager2013dropout]
 
 Previous: [Weight decay and early stopping](../../fundamentals-weight-decay-and-early-stopping/weight-decay-and-early-stopping/README.md) · Next: [Batches, small steps and budgets](../../fundamentals-batches-small-steps-and-budgets/batches-steps-and-budgets/README.md)

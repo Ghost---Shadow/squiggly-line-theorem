@@ -16,6 +16,17 @@ This map is **counted from the text**: for each chapter from [The theorem for si
 
 ![Stacked bars, one per chapter from “The theorem for sines” to “The dimpled manifold”, of how many times each of the five labels appears in that chapter's text; counts of labels, not of theorems](labels-by-chapter.png)
 
+## Preliminaries
+
+You need these words first:
+
+- **proved**, **measured**, **argued**, **recollected** and **open**, the five labels, from
+  [How to read a proof here](../../reading-the-proofs/reading-a-proof/README.md);
+- [the kernel](../../front-and-back-matter/preliminaries/README.md#kernel-and-the-weakest-strength) and the features it is made from;
+- [nearest distance](../../front-and-back-matter/preliminaries/README.md#nearest-distance-and-vertical-error) and [travel](../../front-and-back-matter/preliminaries/README.md#travel);
+- double descent, the second fall of the test error as a model grows, from
+  [Double descent, as the travel peak](../../connection-to-double-descent/double-descent-as-the-travel-peak/README.md).
+
 ## The one missing piece
 
 Nearly every proof about networks and training rests on the same assumption: a
@@ -28,6 +39,10 @@ bookkeeping is worth having. It says which effects need nothing more
 than a fixed kernel to appear, and that list turned out to be long. But
 it does not explain what a network gains by learning its features.
 
+What stands in the way: there is no general theory of feature learning to
+formalise, only theories of special cases
+([the wishlist](../wishlist/README.md)).
+
 ![Diagram of the map of the book, a schematic drawn by a notebook from the chapter's own lists, with illustrative box sizes and no counts: the seven parts covering the chapters “The theorem for sines” to “The dimpled manifold” above a dashed box for the one missing piece, features that change during training, and below it the three open questions and the four items measured, not proved.](../../fundamentals-bias-and-variance/bias-and-variance/diagram-map-of-what-is-not-here.png)
 
 *Diagram of what the book covers and what it does not, drawn by the notebook [`diagrams.ipynb`](../../fundamentals-bias-and-variance/bias-and-variance/diagrams.ipynb) from the lists of this chapter; it is a schematic, and the sizes of the boxes are illustrative, not counts. The green boxes are what the book proves, the dashed red box is the piece that is missing, and the two lists below it are what the chapter names as open or only measured.*
@@ -39,20 +54,42 @@ it does not explain what a network gains by learning its features.
    weights, how the reach depends on width, depth and the scale of the
    weights is not known here. This is all that is left of the
    "parameters" claim of the chapter [Two distances](../../the-squiggly-line-theorem/two-distances/README.md).
+   What stands in the way: no formula is known for how often a random
+   network turns. A statement has to name a law for the weights and speak of
+   the chance of each set of kinks, and no theorem here does that for a deep
+   network.
 2. **Does training find the shift?** The chapter [Nearness](../../the-squiggly-line-theorem/nearness/README.md) proved that a small move
    of each input makes the fit exact. Whether gradient descent finds
-   that move is open.
+   that move is open. What stands in the way: the theorem moves inputs, and
+   gradient descent moves weights. Until a family of moves with parameters is
+   chosen there is nothing to descend on, and the chapter [Nearness](../../the-squiggly-line-theorem/nearness/README.md) gives a
+   reason that a family continuous in the input cannot always be exact
+   (**argued** there).
 3. **What survives a moving kernel?** Each note in the repository says,
    for its own result, what is expected to carry over. None of that is
-   proved.
+   proved. What stands in the way: the fixed-kernel proofs use the same
+   features at every step, so with moving features their statements are not
+   even the right ones. Each needs a new statement and a bound on how far the
+   kernel moves, and there is no general theory of that.
 
 ## Measured, not proved
 
 - The constant in "nearest distance is about `0.2974 / frequency`" for
-  sines.
-- The rate at which travel falls as parameters are added.
-- That the test error peaks where the travel peaks.
-- Every number about networks with random weights.
+  sines. What stands in the way: it was worked out by hand as a limit at high
+  frequency
+  ([the derivation](../../details-folds/RESOLUTION/README.md)). The Lean
+  theorems for sines give upper and lower bounds, not this limit of an
+  average.
+- The rate at which travel falls as parameters are added. What stands in the
+  way: it needs a concentration bound for random matrices (the random features
+  have to be shown to be nearly at right angles), which the proofs here do not
+  have.
+- That the test error peaks where the travel peaks. What stands in the way: the
+  height of the peak needs the spectrum of a large random matrix. Only the
+  travel is proved.
+- Every number about networks with random weights. What stands in the way:
+  limits of wide random layers, and for the number of turns no formula to
+  prove.
 
 ## How to keep reading
 

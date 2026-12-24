@@ -8,6 +8,9 @@ notes [`edge-of-stability.md`](../edge-of-stability/README.md)
 and [`spectral-bias.md`](../../fundamentals-strong-directions-first/spectral-bias/README.md).
 **You need:** the chapters [The kernel](../../why-networks-obey-it/the-kernel/README.md), [One factor, again and again](../../a-map/one-factor/README.md) and [Strong directions first](../../fundamentals-strong-directions-first/strong-directions-first/README.md).
 
+The words residual, strength and kernel are drawn one diagram each in
+[Preliminaries: the words, with pictures](../../front-and-back-matter/preliminaries/README.md).
+
 > **Why it matters.** A learning rate that is too large makes training blow up. The limit can be read
 > off the sharpest direction.
 >
@@ -46,18 +49,46 @@ factor is below one in size.
 ![The factor against learning rate times strength: a straight line from 1 down to minus 2, the measured dots on it, and the band from 0 to 2 where its size is below one](factor-line.png)
 
 This is the **edge of stability**. People also report that when a
-network is trained with plain gradient descent, the sharpness of the loss
-climbs until it sits at about `2 / learning_rate` and hovers there
-(**recollected**: Cohen et al. 2021 [@cohen2021edge]). For a model that is linear in its
-weights, the number 2 is exact.
+network is trained with full-batch gradient descent, the sharpness of the
+loss typically climbs until it reaches `2 / learning_rate` and then hovers
+just above it (Cohen et al. 2021 [@cohen2021edge]). For a model that is
+linear in its weights, the number 2 is exact.
 
 > A direction is stable exactly when the learning rate is below
 > `2 / strength`. The sharpest direction sets the largest step.
 
+## The words, seen
+
+- **Kernel:** a table of how alike the model finds each pair of data points.
+- **Strength of a direction:** how much the kernel stretches the error along it.
+- **Factor:** what is left of that error after one step, `1 − learning_rate × strength`.
+- **Edge:** the learning rate `2 / strength`, where the factor reaches size one.
+
+![A schematic chain of boxes: data and model, the kernel, stretched directions with strengths 1 and 9, a factor for each, an edge 2 / strength for each, and the largest step of the whole model, 2 / strongest = 0.222](chain-of-ideas.png)
+
+*A schematic of the page, not a measurement, with the strengths 1 and 9 of the examples below.*
+
+A direction is **stretched** when the kernel applied to it is the same
+direction, scaled: `kernel(direction) = strength × direction` (its standard
+name is an eigenvector, and the strength its eigenvalue). Most directions are
+turned as well. The statements below are about stretched ones.
+
+![Left: the kernel of five data points as a table of numbers, largest on the diagonal. Right: arrows of length one and their images under the kernel with rows 2, 1 and 1, 2: the arrows along (1, 1) and (1, −1) stay on their lines and are stretched by 3 and 1, the others are turned](kernel-and-stretch.png)
+
+**Measured** ([`guides_to_the_largest_step.ipynb`](guides_to_the_largest_step.ipynb)):
+with the kernel on the right, the error along each stretched direction followed
+`(1 − learning_rate × strength) ^ step` to `1.7e-16`, a straight line on a log
+scale. Along the first axis, which the kernel turns, the log of the error bent
+away from a straight line by 0.32: there is no single factor there.
+
+![Size of the error against steps on a log scale: two straight lines along the stretched directions and a bent curve along the first axis](one-factor-each.png)
+
 ## An example you can do by hand
 
 A direction has strength 10 and the error starts at 8. Try three
-learning rates.
+learning rates. The error is a height on the output axis. The strength is
+output² per weight² and a learning rate is weight² per output², so
+`learning_rate × strength` and the factor have no unit.
 
 | learning rate | `learning_rate × strength` | factor | errors |
 |---|---|---|---|
@@ -205,9 +236,17 @@ theorem condition_number_sets_the_speed
 shrinks by at least `(strongest − weakest) / (strongest + weakest)` per
 step. By `weakest_direction_shrinks_by_exactly_that_factor` the weakest direction shrinks by
 exactly that, so no direction can be promised more. With strengths from 1
-to 9 the best step is `2 / 10 = 0.2`. The factors are 0.8 for strength 1
+to 9 (output² per weight²) the best step is `2 / 10 = 0.2` (weight² per
+output²). The factors are 0.8 for strength 1
 and −0.8 for strength 9, and the bound is `8 / 10 = 0.8`. The more uneven
 the strengths, the closer that speed is to 1.
+
+**Seen as a bowl**, with strengths 1 and 9: a small step creeps along the weak
+direction, the best step 0.2 zig-zags across the strong one and gets furthest,
+and a step past the edge `2 / 9` swings out along the strong one (**measured**,
+12 steps: distance left 4.3, 0.55 and 2.3, from 8.1).
+
+![Left: the edge 2 / strength as a falling curve, with strength 10 at 0.2 and strength 50 at 0.04, stable below. Right: paths of 12 gradient steps in an elongated bowl at learning rates 0.05, 0.2 and 0.23](edge-and-bowl.png)
 
 **Measured**, with strengths 1, 2, 4 and 9: the size of each direction's
 factor after one step, at a small step, at the best step and at a step past the
@@ -218,7 +257,10 @@ edge.
 **Momentum.** With momentum `momentum`, the oscillation that never dies
 sits at `learning_rate × strength = 2 × (1 + momentum)` instead of 2
 (`momentum_moves_the_edge_of_stability`, `flipping_error_at_the_momentum_edge_keeps_its_size`). With no
-momentum this is the plain edge (`momentum_step_with_no_momentum_is_the_plain_step`).
+momentum this is the plain edge (`momentum_step_with_no_momentum_is_the_plain_step`). Below that edge, for
+momentum between −1 and 1, every state tends to zero
+(`under_the_momentum_edge_every_state_tends_to_zero`, **proved** on
+[the edge of stability](../edge-of-stability/README.md)).
 
 **Steps on part of the data.** An average of steps, each on one client's
 gradient, is one step on the averaged gradient (`average_of_steps_is_a_step_on_the_average`).
@@ -272,6 +314,16 @@ and has no explanation here (**open**). "Does not diverge" is weaker than "train
 finite counts, and the notebook does not separate the two. The guess is therefore not a rule for a network, and it is on
 [the wishlist](../../what-is-not-here/wishlist/README.md).
 
+## Try it
+
+<div id="step-calculator"><p><em>On the website this is a calculator: type the strongest and weakest strength and a
+learning rate, and read the edge, the best step, each factor and clock, and the steps to reach a share of the
+error. The worked examples on this page hold the same numbers.</em></p></div>
+<script src="step-calculator.js"></script>
+
+The formulas are checked against the worked examples by `node step-calculator.test.cjs`. The fuller page, with
+more settings, is [the sliders for the rules of thumb](../../rules-of-thumb/widget/index.html).
+
 ## Run it yourself
 
 [`the_largest_step.ipynb`](the_largest_step.ipynb)
@@ -304,15 +356,37 @@ with `jupyter nbconvert --to notebook --execute --inplace book/connection-to-how
 
 ## What is not shown
 
-- **Why sharpness rises during training.** **open**
-- **Why training survives at the edge.** **open**
-- **Mini-batches and momentum.** Only plain gradient descent has the edge
-  at 2. The momentum edge is proved for its alternating error only. That
-  directions below it are stable is not shown. Nor is the noise of a
-  random example around its mean, nor federated averaging after more than
-  one local step.
-- **Real networks.** All of it is for a fixed kernel. The guess from the starting strength failed its test on small
-  networks (the section above).
+- **Why sharpness rises during training.** For a trained network with an
+  activation this is **open**. The obstacle: in the linear model the strengths
+  never change, so it has nothing to prove here. [The edge of
+  stability](../edge-of-stability/README.md) proves a rise for two weights in a
+  row and for a linear network with one hidden layer, and proves that a
+  saturating unit loses strength, so no statement for every network is true.
+  For a trained network the sign of `⟨gradient, H gradient⟩` would have to be
+  found along the path of training.
+- **Why training survives at the edge.** **open** A linear model cannot
+  survive past the edge (`grows_past_edge`), so the reason needs a strength that
+  falls while the error swings. For two weights that fall is proved; that the
+  run then converges is **measured**, and the missing piece is a lower bound on
+  how much the imbalance of the two weights falls at each swing.
+- **Mini-batches.** Only the mean of a random step is proved
+  (`step_on_a_random_example_is_the_full_step_on_average`). Whether random
+  steps diverge is decided by the second moment of a product of random
+  factors, and nothing here states it. **open**
+- **Federated averaging after more than one local step.** The equality of one
+  local step is false as written for two: two local steps before averaging
+  differ from two steps on the mean gradient (**measured**, gap 0.148).
+- **Real networks.** All of it is for a fixed kernel. A network's kernel
+  moves: in a two-layer ReLU network the three strongest directions of the
+  starting kernel stopped being only stretched. The share of their image off
+  their own line reached a median of 0.86 at width 16, 0.32 at width 256 and
+  0.15 at width 4096 (**measured**, three seeds, 500 steps, step `1 /` the
+  largest strength at the start). The prediction that it stays below 0.1 at
+  width 4096 **failed**
+  ([predictions](PREDICTIONS-kernel-moves.md)). The guess of the rate from the
+  starting strength also failed its test on small networks (the section above).
+
+![Turn of the worst of three starting directions against gradient steps for widths 16, 256 and 4096: all rise from zero, and the narrower the network the higher](kernel-moves.png)
 
 ## Check yourself
 

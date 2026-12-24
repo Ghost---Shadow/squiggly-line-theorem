@@ -10,7 +10,7 @@ its authors, title and year are right. The second is that what this
 repository says the paper shows was read in the paper itself. Until the
 second is done, the claim is marked **recollected** where it is made.
 
-There are 276 entries. Chapters that cite a paper not yet listed here
+There are 286 entries. Chapters that cite a paper not yet listed here
 name it in the text, marked **recollected**.
 
 #### ackley1985boltzmann
@@ -23,7 +23,9 @@ Authors, title and year checked against the publisher or arXiv on 2026-12-24. Wh
 
 Samuel K. Ainsworth, Jonathan Hayase and Siddhartha Srinivasa (2022). *Git Re-Basin: Merging Models modulo Permutation Symmetries*. [arXiv:2209.04836](https://arxiv.org/abs/2209.04836).
 
-Authors, title and year checked against the publisher or arXiv on 2026-12-18. What this repository says about it is **recollected**, not yet read in the paper.
+Authors, title and year checked against the publisher or arXiv on 2026-12-18. What this repository says about it was read in the paper on 2026-12-24.
+
+Cited for: Permuting hidden units gives near zero-barrier linear connectivity in experiments, including ResNets on CIFAR-10, with a counterexample to the single-basin theory (abstract).
 
 #### alain2016understanding
 
@@ -71,7 +73,9 @@ Authors, title and year checked against the publisher or arXiv on 2026-12-24. Wh
 
 Martin Arjovsky and Léon Bottou (2017). *Towards Principled Methods for Training Generative Adversarial Networks*. [arXiv:1701.04862](https://arxiv.org/abs/1701.04862).
 
-Authors, title and year checked against the publisher or arXiv on 2026-12-18. What this repository says about it is **recollected**, not yet read in the paper.
+Authors, title and year checked against the publisher or arXiv on 2026-12-18. What this repository says about it was read in the paper on 2026-12-24.
+
+Cited for: As the critic gets close to optimal, the gradient of the maker's original cost vanishes.
 
 #### arjovsky2017wasserstein
 
@@ -83,7 +87,9 @@ Authors, title and year checked against the publisher or arXiv on 2026-12-23. Wh
 
 Sanjeev Arora, Nadav Cohen and Elad Hazan (2018). *On the Optimization of Deep Networks: Implicit Acceleration by Overparameterization*. [arXiv:1802.06509](https://arxiv.org/abs/1802.06509).
 
-Authors, title and year checked against the publisher or arXiv on 2026-12-18. What this repository says about it is **recollected**, not yet read in the paper.
+Authors, title and year checked against the publisher or arXiv on 2026-12-18. What this repository says about it was read in the paper on 2026-12-24.
+
+Cited for: Under continuous gradient descent, balanced consecutive weight matrices of a linear network stay balanced.
 
 #### arthur2007kmeans
 
@@ -95,13 +101,17 @@ Authors, title and year checked against the publisher or arXiv on 2026-12-23. Wh
 
 Jimmy Lei Ba, Jamie Ryan Kiros and Geoffrey E. Hinton (2016). *Layer Normalization*. [arXiv:1607.06450](https://arxiv.org/abs/1607.06450).
 
-Authors, title and year checked against the publisher or arXiv on 2026-12-18. What this repository says about it is **recollected**, not yet read in the paper.
+Authors, title and year checked against the publisher or arXiv on 2026-12-18. What this repository says about it was read in the paper on 2026-12-24.
+
+Cited for: Layer normalisation is invariant to scaling the whole weight matrix, not to scaling single weight vectors.
 
 #### bagchi1981universality
 
 Bhaskar Bagchi (1981). *The statistical behaviour and universality properties of the Riemann zeta-function and other allied Dirichlet series*. Indian Statistical Institute.
 
-Authors, title and year checked against the publisher or arXiv on 2026-12-24. What this repository says about it is **recollected**, not yet read in the paper.
+Authors, title and year checked against the publisher or arXiv on 2026-12-24. What this repository says about it was read in the paper on 2026-12-24.
+
+Cited for: The Riemann hypothesis holds if and only if the zeta function is strongly recurrent on the strip (section 0.2, pages 16 and 17).
 
 #### bai2019deep
 
@@ -125,19 +135,25 @@ Authors, title and year checked against the publisher or arXiv on 2026-12-24. Wh
 
 Peter Bartlett, Dylan J. Foster and Matus Telgarsky (2017). *Spectrally-normalized margin bounds for neural networks*. [arXiv:1706.08498](https://arxiv.org/abs/1706.08498).
 
-Authors, title and year checked against the publisher or arXiv on 2026-12-18. What this repository says about it is **recollected**, not yet read in the paper.
+Authors, title and year checked against the publisher or arXiv on 2026-12-18. What this repository says about it was read in the paper on 2026-12-24.
+
+Cited for: A margin-based generalization bound that scales with the product of the spectral norms of the weight matrices times a correction factor.
 
 #### bartlett2019nearly
 
 Peter L. Bartlett, Nick Harvey, Chris Liaw and Abbas Mehrabian (2017). *Nearly-tight VC-dimension and pseudodimension bounds for piecewise linear neural networks*. [arXiv:1703.02930;](https://arxiv.org/abs/1703.02930;).
 
-Authors, title and year checked against the publisher or arXiv on 2026-12-18. What this repository says about it is **recollected**, not yet read in the paper.
+Authors, title and year checked against the publisher or arXiv on 2026-12-18. What this repository says about it was read in the paper on 2026-12-24.
+
+Cited for: The VC dimension of ReLU networks with W weights and L layers is O(WL log W) (abstract).
 
 #### bartlett2020benign
 
 Peter L. Bartlett, Philip M. Long, Gábor Lugosi and Alexander Tsigler (2019). *Benign Overfitting in Linear Regression*. [arXiv:1906.11300](https://arxiv.org/abs/1906.11300).
 
-Authors, title and year checked against the publisher or arXiv on 2026-12-18. What this repository says about it is **recollected**, not yet read in the paper.
+Authors, title and year checked against the publisher or arXiv on 2026-12-18. What this repository says about it was read in the paper on 2026-12-24.
+
+Cited for: For linear regression, a minimum norm fit through noisy data can have near-optimal prediction accuracy (abstract).
 
 #### basri2019convergence
 
@@ -159,6 +175,14 @@ Mikhail Belkin, Daniel Hsu and Ji Xu (2019). *Two models of double descent for w
 
 Authors, title and year checked against the publisher or arXiv on 2026-12-18. What this repository says about it is **recollected**, not yet read in the paper.
 
+#### bellemare2017distributional
+
+Marc G. Bellemare, Will Dabney and Rémi Munos (2017). *A Distributional Perspective on Reinforcement Learning*. [arXiv:1707.06887](https://arxiv.org/abs/1707.06887).
+
+Authors, title and year checked against the publisher or arXiv on 2026-12-24. What this repository says about it was read in the paper on 2026-12-24.
+
+Cited for: The Bellman operator and the Bellman optimality operator are contractions whose repeated application converges to one value function.
+
 #### beltagy2020longformer
 
 Iz Beltagy, Matthew E. Peters and Arman Cohan (2020). *Longformer: The Long-Document Transformer*. [arXiv:2004.05150](https://arxiv.org/abs/2004.05150).
@@ -176,6 +200,14 @@ Authors, title and year checked against the publisher or arXiv on 2026-12-24. Wh
 Christopher M. Bishop (1995). *Training with Noise is Equivalent to Tikhonov Regularization*. Neural Computation. [doi:10.1162/neco.1995.7.1.108](https://doi.org/10.1162/neco.1995.7.1.108).
 
 Authors, title and year checked against the publisher or arXiv on 2026-12-22. What this repository says about it is **recollected**, not yet read in the paper.
+
+#### blum1992training
+
+Avrim L. Blum and Ronald L. Rivest (1992). *Training a 3-node neural network is NP-complete*. Neural Networks. [doi:10.1016/S0893-6080(05)80010-3](https://doi.org/10.1016/S0893-6080(05)80010-3).
+
+Authors, title and year checked against the publisher or arXiv on 2026-12-24. What this repository says about it was read in the paper on 2026-12-24.
+
+Cited for: Deciding whether weights and thresholds exist for a 3-node threshold network to fit given examples is NP-complete (abstract).
 
 #### blumer1987occam
 
@@ -206,6 +238,14 @@ Authors, title and year checked against the publisher or arXiv on 2026-12-24. Wh
 Sébastien Bubeck and Mark Sellke (2021). *A Universal Law of Robustness via Isoperimetry*. Advances in Neural Information Processing Systems. [arXiv:2105.12806](https://arxiv.org/abs/2105.12806).
 
 Authors, title and year checked against the publisher or arXiv on 2026-11-11. What this repository says about it is **recollected**, not yet read in the paper.
+
+#### burges1998tutorial
+
+Christopher J. C. Burges (1998). *A Tutorial on Support Vector Machines for Pattern Recognition*. Data Mining and Knowledge Discovery.
+
+Authors, title and year checked against the publisher or arXiv on 2026-12-24. What this repository says about it was read in the paper on 2026-12-24.
+
+Cited for: Theorem 7, quoted from Vapnik (1998) without proof: for widest-margin hyperplanes through the origin, the expected test error is at most E[D^2/M^2] over the number of training examples.
 
 #### chen2023positional
 
@@ -241,7 +281,9 @@ Authors, title and year checked against the publisher or arXiv on 2026-12-24. Wh
 
 Youngmin Cho and Lawrence K. Saul (2009). *Kernel Methods for Deep Learning*.
 
-Authors, title and year checked against the publisher or arXiv on 2026-12-22. What this repository says about it is **recollected**, not yet read in the paper.
+Authors, title and year checked against the publisher or arXiv on 2026-12-22. What this repository says about it was read in the paper on 2026-12-24.
+
+Cited for: The first-order arc-cosine kernel is the limit of an infinitely wide layer of ramp units (sections 2.1 and 2.2).
 
 #### choromanski2021performers
 
@@ -285,7 +327,9 @@ Authors, title and year checked against the publisher or arXiv on 2026-12-22. Wh
 
 Jeremy M. Cohen, Simran Kaur, Yuanzhi Li, J. Zico Kolter and Ameet Talwalkar (2021). *Gradient Descent on Neural Networks Typically Occurs at the Edge of Stability*. [arXiv:2103.00065](https://arxiv.org/abs/2103.00065).
 
-Authors, title and year checked against the publisher or arXiv on 2026-12-18. What this repository says about it is **recollected**, not yet read in the paper.
+Authors, title and year checked against the publisher or arXiv on 2026-12-18. What this repository says about it was read in the paper on 2026-12-23.
+
+Cited for: Under full-batch gradient descent the sharpness typically rises until it reaches 2 divided by the step size and then hovers just above it.
 
 #### coleman1977fate
 
@@ -297,7 +341,9 @@ Authors, title and year checked against the publisher or arXiv on 2026-12-22. Wh
 
 T. M. Cover and P. E. Hart (1967). *Nearest neighbor pattern classification*. IEEE Transactions on Information Theory. [doi:10.1109/TIT.1967.1053964](https://doi.org/10.1109/TIT.1967.1053964).
 
-Authors, title and year checked against the publisher or arXiv on 2026-12-23. What this repository says about it is **recollected**, not yet read in the paper.
+Authors, title and year checked against the publisher or arXiv on 2026-12-23. What this repository says about it was read in the paper on 2026-12-23.
+
+Cited for: In the large sample limit the nearest neighbour rule has at most twice the Bayes probability of error.
 
 #### cover1965geometrical
 
@@ -309,7 +355,9 @@ Authors, title and year checked against the publisher or arXiv on 2026-12-23. Wh
 
 G. Cybenko (1989). *Approximation by superpositions of a sigmoidal function*. Mathematics of Control, Signals, and Systems. [doi:10.1007/bf02551274](https://doi.org/10.1007/bf02551274).
 
-Authors, title and year checked against the publisher or arXiv on 2026-12-24. What this repository says about it is **recollected**, not yet read in the paper.
+Authors, title and year checked against the publisher or arXiv on 2026-12-24. What this repository says about it was read in the paper on 2026-12-24.
+
+Cited for: Finite sums of a continuous sigmoidal function of affine maps (one hidden layer) uniformly approximate any continuous function on the unit cube (abstract).
 
 #### dai2019transformerxl
 
@@ -357,19 +405,25 @@ Authors, title and year checked against the publisher or arXiv on 2026-11-11. Wh
 
 Laurent Dinh, Razvan Pascanu, Samy Bengio and Yoshua Bengio (2017). *Sharp Minima Can Generalize For Deep Nets*. [arXiv:1703.04933](https://arxiv.org/abs/1703.04933).
 
-Authors, title and year checked against the publisher or arXiv on 2026-12-18. What this repository says about it is **recollected**, not yet read in the paper.
+Authors, title and year checked against the publisher or arXiv on 2026-12-18. What this repository says about it was read in the paper on 2026-12-24.
+
+Cited for: For networks with rectifier units, symmetries give equivalent models with arbitrarily sharper minima, so flatness alone does not explain generalisation.
 
 #### dong2021attention
 
 Yihe Dong, Jean-Baptiste Cordonnier and Andreas Loukas (2021). *Attention is Not All You Need: Pure Attention Loses Rank Doubly Exponentially with Depth*. [arXiv:2103.03404](https://arxiv.org/abs/2103.03404).
 
-Authors, title and year checked against the publisher or arXiv on 2026-12-18. What this repository says about it is **recollected**, not yet read in the paper.
+Authors, title and year checked against the publisher or arXiv on 2026-12-18. What this repository says about it was read in the paper on 2026-12-24.
+
+Cited for: Without skip connections and MLPs, the output of self-attention converges doubly exponentially in depth to a rank-one matrix (abstract).
 
 #### draxler2018essentially
 
 Felix Draxler, Kambis Veschgini, Manfred Salmhofer and Fred A. Hamprecht (2018). *Essentially No Barriers in Neural Network Energy Landscape*. [arXiv:1803.00885;](https://arxiv.org/abs/1803.00885;).
 
-Authors, title and year checked against the publisher or arXiv on 2026-12-18. What this repository says about it is **recollected**, not yet read in the paper.
+Authors, title and year checked against the publisher or arXiv on 2026-12-18. What this repository says about it was read in the paper on 2026-12-24.
+
+Cited for: Continuous paths between minima of CIFAR networks can be built that are essentially flat in training and test loss (abstract).
 
 #### du2019gradient
 
@@ -399,7 +453,9 @@ Authors, title and year checked against the publisher or arXiv on 2026-12-24. Wh
 
 Rahim Entezari, Hanie Sedghi, Olga Saukh and Behnam Neyshabur (2021). *The Role of Permutation Invariance in Linear Mode Connectivity of Neural Networks*. [arXiv:2110.06296](https://arxiv.org/abs/2110.06296).
 
-Authors, title and year checked against the publisher or arXiv on 2026-12-18. What this repository says about it is **recollected**, not yet read in the paper.
+Authors, title and year checked against the publisher or arXiv on 2026-12-18. What this repository says about it was read in the paper on 2026-12-24.
+
+Cited for: Conjecture: once permutations of neurons are taken into account, SGD solutions have no barrier on the straight line between them (abstract).
 
 #### malach2020lottery
 
@@ -417,7 +473,9 @@ Authors, title and year checked against the publisher or arXiv on 2026-12-24. Wh
 
 Itay Evron, Edward Moroshko, Rachel Ward, Nathan Srebro and Daniel Soudry (2022). *How catastrophic can catastrophic forgetting be in linear regression?*. [arXiv:2205.09588](https://arxiv.org/abs/2205.09588).
 
-Authors, title and year checked against the publisher or arXiv on 2026-12-22. What this repository says about it is **recollected**, not yet read in the paper.
+Authors, title and year checked against the publisher or arXiv on 2026-12-22. What this repository says about it was read in the paper on 2026-12-24.
+
+Cited for: Studies forgetting of an overparameterised linear model fitted to a sequence of tasks (abstract).
 
 #### fan1991optimal
 
@@ -435,7 +493,9 @@ Authors, title and year checked against the publisher or arXiv on 2026-12-18. Wh
 
 Mehrdad Farajtabar, Navid Azizan, Alex Mott and Ang Li (2020). *Orthogonal Gradient Descent for Continual Learning*. [arXiv:1910.07104](https://arxiv.org/abs/1910.07104).
 
-Authors, title and year checked against the publisher or arXiv on 2026-12-22. What this repository says about it is **recollected**, not yet read in the paper.
+Authors, title and year checked against the publisher or arXiv on 2026-12-22. What this repository says about it was read in the paper on 2026-12-24.
+
+Cited for: Orthogonal gradient descent projects new-task gradients off the stored gradients of the old outputs (abstract and section 3).
 
 #### federer1959curvature
 
@@ -453,7 +513,9 @@ Authors, title and year checked against the publisher or arXiv on 2026-12-22. Wh
 
 Jonathan Frankle and Michael Carbin (2019). *The Lottery Ticket Hypothesis: Finding Sparse, Trainable Neural Networks*. International Conference on Learning Representations. [arXiv:1803.03635](https://arxiv.org/abs/1803.03635).
 
-Authors, title and year checked against the publisher or arXiv on 2026-11-11. What this repository says about it is **recollected**, not yet read in the paper.
+Authors, title and year checked against the publisher or arXiv on 2026-11-11. What this repository says about it was read in the paper on 2026-12-24.
+
+Cited for: Dense networks contain subnetworks that reach comparable accuracy when trained alone (abstract).
 
 #### frankle2020linear
 
@@ -479,7 +541,9 @@ Cited for: Two-layer networks with a smooth leaky activation, trained by gradien
 
 Robert M. French (1999). *Catastrophic forgetting in connectionist networks*.
 
-Authors, title and year checked against the publisher or arXiv on 2026-12-22. What this repository says about it is **recollected**, not yet read in the paper.
+Authors, title and year checked against the publisher or arXiv on 2026-12-22. What this repository says about it was read in the paper on 2026-12-24.
+
+Cited for: Learning new patterns can erase what a network had learned; the observation is credited to McCloskey and Cohen and to Ratcliff (opening).
 
 #### gardner1988space
 
@@ -491,7 +555,9 @@ Authors, title and year checked against the publisher or arXiv on 2026-12-23. Wh
 
 Timur Garipov, Pavel Izmailov, Dmitrii Podoprikhin, Dmitry Vetrov and Andrew Gordon Wilson (2018). *Loss Surfaces, Mode Connectivity, and Fast Ensembling of DNNs*. [arXiv:1802.10026](https://arxiv.org/abs/1802.10026).
 
-Authors, title and year checked against the publisher or arXiv on 2026-12-18. What this repository says about it is **recollected**, not yet read in the paper.
+Authors, title and year checked against the publisher or arXiv on 2026-12-18. What this repository says about it was read in the paper on 2026-12-24.
+
+Cited for: Optima of deep networks are connected by simple curves along which training and test accuracy are nearly constant (abstract).
 
 #### geiping2025scaling
 
@@ -503,7 +569,9 @@ Authors, title and year checked against the publisher or arXiv on 2026-12-18. Wh
 
 Stuart Geman, Elie Bienenstock and René Doursat (1992). *Neural Networks and the Bias/Variance Dilemma*. Neural Computation. [doi:10.1162/neco.1992.4.1.1](https://doi.org/10.1162/neco.1992.4.1.1).
 
-Authors, title and year checked against the publisher or arXiv on 2026-12-24. What this repository says about it is **recollected**, not yet read in the paper.
+Authors, title and year checked against the publisher or arXiv on 2026-12-24. What this repository says about it was read in the paper on 2026-12-24.
+
+Cited for: Estimation error splits into bias and variance; rigid models are biased, flexible ones have high variance, and smoothing trades one for the other (sections 1 and 3).
 
 #### gers2000forget
 
@@ -527,7 +595,9 @@ Authors, title and year checked against the publisher or arXiv on 2026-12-02. Wh
 
 Xavier Glorot and Yoshua Bengio (2010). *Understanding the difficulty of training deep feedforward neural networks*. Proceedings of the Thirteenth International Conference on Artificial Intelligence and Statistics.
 
-Authors, title and year checked against the publisher or arXiv on 2026-11-11. What this repository says about it is **recollected**, not yet read in the paper.
+Authors, title and year checked against the publisher or arXiv on 2026-11-11. What this repository says about it was read in the paper on 2026-12-24.
+
+Cited for: Initialisation that keeps the variance of activations and gradients across layers, derived in the linear regime.
 
 #### goldfeld2019information
 
@@ -545,19 +615,25 @@ Authors, title and year checked against the publisher or arXiv on 2026-12-24. Wh
 
 Ian J. Goodfellow, Jean Pouget-Abadie, Mehdi Mirza, Bing Xu, David Warde-Farley, Sherjil Ozair, Aaron Courville and Yoshua Bengio (2014). *Generative Adversarial Networks*. [arXiv:1406.2661](https://arxiv.org/abs/1406.2661).
 
-Authors, title and year checked against the publisher or arXiv on 2026-12-18. What this repository says about it is **recollected**, not yet read in the paper.
+Authors, title and year checked against the publisher or arXiv on 2026-12-18. What this repository says about it was read in the paper on 2026-12-24.
+
+Cited for: For a fixed maker the best critic is p_data/(p_data+p_g), and the maker's loss against it is -log 4 plus twice the Jensen-Shannon divergence.
 
 #### goodfellow2015explaining
 
 Ian J. Goodfellow, Jonathon Shlens and Christian Szegedy (2014). *Explaining and Harnessing Adversarial Examples*. [arXiv:1412.6572](https://arxiv.org/abs/1412.6572).
 
-Authors, title and year checked against the publisher or arXiv on 2026-12-18. What this repository says about it is **recollected**, not yet read in the paper.
+Authors, title and year checked against the publisher or arXiv on 2026-12-18. What this repository says about it was read in the paper on 2026-12-24.
+
+Cited for: A max-norm sign perturbation moves a linear activation by epsilon times the sum of weight sizes, so many tiny changes add up in high dimension; offered as the explanation of adversarial examples.
 
 #### goyal2017accurate
 
 Priya Goyal, Piotr Dollár, Ross Girshick, Pieter Noordhuis, Lukasz Wesolowski, Aapo Kyrola, Andrew Tulloch, Yangqing Jia and Kaiming He (2017). *Accurate, Large Minibatch SGD: Training ImageNet in 1 Hour*. [arXiv:1706.02677](https://arxiv.org/abs/1706.02677).
 
-Authors, title and year checked against the publisher or arXiv on 2026-12-18. What this repository says about it is **recollected**, not yet read in the paper.
+Authors, title and year checked against the publisher or arXiv on 2026-12-18. What this repository says about it was read in the paper on 2026-12-24.
+
+Cited for: Multiply the learning rate by k when the batch is multiplied by k; the rule breaks down for large batches early in training and needs warmup.
 
 #### griffiths2018introduction
 
@@ -581,7 +657,9 @@ Authors, title and year checked against the publisher or arXiv on 2026-12-24. Wh
 
 Chuan Guo, Geoff Pleiss, Yu Sun and Kilian Q. Weinberger (2017). *On Calibration of Modern Neural Networks*. [arXiv:1706.04599](https://arxiv.org/abs/1706.04599).
 
-Authors, title and year checked against the publisher or arXiv on 2026-12-18. What this repository says about it is **recollected**, not yet read in the paper.
+Authors, title and year checked against the publisher or arXiv on 2026-12-18. What this repository says about it was read in the paper on 2026-12-24.
+
+Cited for: Modern neural networks are overconfident; after training samples are classified, the log loss can still fall by raising confidence. Also: Temperature scaling divides the logits by one temperature fitted on a validation set and does not change the predicted class (section 4.2).
 
 #### mcmahan2017federated
 
@@ -617,7 +695,9 @@ Authors, title and year checked against the publisher or arXiv on 2026-11-11. Wh
 
 John C. Hart (1996). *Sphere tracing: a geometric method for the antialiased ray tracing of implicit surfaces*. The Visual Computer. [doi:10.1007/s003710050084](https://doi.org/10.1007/s003710050084).
 
-Authors, title and year checked against the publisher or arXiv on 2026-12-23. What this repository says about it is **recollected**, not yet read in the paper.
+Authors, title and year checked against the publisher or arXiv on 2026-12-23. What this repository says about it was read in the paper on 2026-12-24.
+
+Cited for: Sphere tracing steps by a distance bound; a function divided by a bound on its Lipschitz constant is a signed distance bound (Theorem 1; read in the manuscript of July 1994).
 
 #### hassibi1992second
 
@@ -629,7 +709,9 @@ Authors, title and year checked against the publisher or arXiv on 2026-12-22. Wh
 
 J Hastad (1986). *Almost optimal lower bounds for small depth circuits*. Proceedings of the eighteenth annual ACM symposium on Theory of computing - STOC '86. [doi:10.1145/12130.12132](https://doi.org/10.1145/12130.12132).
 
-Authors, title and year checked against the publisher or arXiv on 2026-12-24. What this repository says about it is **recollected**, not yet read in the paper.
+Authors, title and year checked against the publisher or arXiv on 2026-12-24. What this repository says about it was read in the paper on 2026-12-24.
+
+Cited for: Parity needs exponential size in circuits of fixed depth with gates of unbounded fan-in, proved with random restrictions (abstract, introduction and the parity theorem, author version).
 
 #### hastie2022surprises
 
@@ -641,13 +723,17 @@ Authors, title and year checked against the publisher or arXiv on 2026-12-24. Wh
 
 Kaiming He, Xiangyu Zhang, Shaoqing Ren and Jian Sun (2015). *Delving Deep into Rectifiers: Surpassing Human-Level Performance on ImageNet Classification*. Proceedings of the IEEE International Conference on Computer Vision (ICCV).
 
-Authors, title and year checked against the publisher or arXiv on 2026-11-11. What this repository says about it is **recollected**, not yet read in the paper.
+Authors, title and year checked against the publisher or arXiv on 2026-11-11. What this repository says about it was read in the paper on 2026-12-24.
+
+Cited for: With ReLU and symmetric weights the variance condition is n Var[w] / 2 = 1.
 
 #### he2016deep
 
 Kaiming He, Xiangyu Zhang, Shaoqing Ren and Jian Sun (2015). *Deep Residual Learning for Image Recognition*. [arXiv:1512.03385](https://arxiv.org/abs/1512.03385).
 
-Authors, title and year checked against the publisher or arXiv on 2026-12-18. What this repository says about it is **recollected**, not yet read in the paper.
+Authors, title and year checked against the publisher or arXiv on 2026-12-18. What this repository says about it was read in the paper on 2026-12-24.
+
+Cited for: Residual learning eases the training of much deeper networks, evaluated up to 152 layers on ImageNet.
 
 #### heckel2021early
 
@@ -659,7 +745,9 @@ Authors, title and year checked against the publisher or arXiv on 2026-12-22. Wh
 
 Geoffrey E. Hinton and Drew van Camp (1993). *Keeping the neural networks simple by minimizing the description length of the weights*. Proceedings of the Sixth Annual Conference on Computational Learning Theory. [doi:10.1145/168304.168306](https://doi.org/10.1145/168304.168306).
 
-Authors, title and year checked against the publisher or arXiv on 2026-12-23. What this repository says about it is **recollected**, not yet read in the paper.
+Authors, title and year checked against the publisher or arXiv on 2026-12-23. What this repository says about it was read in the paper on 2026-12-24.
+
+Cited for: With weights coded by a zero-mean Gaussian of fixed standard deviation, the description length of the weights is proportional to the sum of their squares (section 4).
 
 #### ho2020denoising
 
@@ -667,37 +755,47 @@ Jonathan Ho, Ajay Jain and Pieter Abbeel (2020). *Denoising Diffusion Probabilis
 
 Authors, title and year checked against the publisher or arXiv on 2026-12-18. What this repository says about it was read in the paper on 2026-12-23.
 
-Cited for: Diffusion models trained with a weighted bound connected to denoising score matching.
+Cited for: Diffusion models trained with a weighted bound connected to denoising score matching. Also: The forward process multiplies the signal by the root of one minus the variance schedule and adds Gaussian noise (equations 2 and 4).
 
 #### ho2022guidance
 
 Jonathan Ho and Tim Salimans (2022). *Classifier-Free Diffusion Guidance*. [arXiv:2207.12598](https://arxiv.org/abs/2207.12598).
 
-Authors, title and year checked against the publisher or arXiv on 2026-12-24. What this repository says about it is **recollected**, not yet read in the paper.
+Authors, title and year checked against the publisher or arXiv on 2026-12-24. What this repository says about it was read in the paper on 2026-12-23.
+
+Cited for: Classifier-free guidance samples with one plus w times the conditional estimate minus w times the unconditional one (equation 6).
 
 #### hochreiter1997flat
 
 Sepp Hochreiter and Jürgen Schmidhuber (1997). *Flat Minima*. Neural Computation.
 
-Authors, title and year checked against the publisher or arXiv on 2026-12-22. What this repository says about it is **recollected**, not yet read in the paper.
+Authors, title and year checked against the publisher or arXiv on 2026-12-22. What this repository says about it was read in the paper on 2026-12-24.
+
+Cited for: A flat minimum is a large connected region of weight space with nearly constant error; an argument from description length links it to low overfitting. Read in the abstract, on the author's page.
 
 #### hoerl1970ridge
 
 Arthur E. Hoerl and Robert W. Kennard (1970). *Ridge Regression: Biased Estimation for Nonorthogonal Problems*. Technometrics.
 
-Authors, title and year checked against the publisher or arXiv on 2026-12-22. What this repository says about it is **recollected**, not yet read in the paper.
+Authors, title and year checked against the publisher or arXiv on 2026-12-22. What this repository says about it was read in the paper on 2026-12-24.
+
+Cited for: The estimate with k added to the diagonal of X'X is ridge regression.
 
 #### hoffer2018norm
 
 Elad Hoffer, Ron Banner, Itay Golan and Daniel Soudry (2018). *Norm matters: efficient and accurate normalization schemes in deep networks*. [arXiv:1803.01814;](https://arxiv.org/abs/1803.01814;).
 
-Authors, title and year checked against the publisher or arXiv on 2026-12-18. What this repository says about it is **recollected**, not yet read in the paper.
+Authors, title and year checked against the publisher or arXiv on 2026-12-18. What this repository says about it was read in the paper on 2026-12-24.
+
+Cited for: With batch normalisation, weight decay fixes the weight norm and so the effective step size of the weight direction.
 
 #### hoffmann2022chinchilla
 
 Jordan Hoffmann, Sebastian Borgeaud, Arthur Mensch, Elena Buchatskaya, Trevor Cai, Eliza Rutherford, Diego de Las Casas, Lisa Anne Hendricks, Johannes Welbl, Aidan Clark, Tom Hennigan, Eric Noland, Katie Millican, George van den Driessche, Bogdan Damoc, Aurelia Guy, Simon Osindero, Karen Simonyan, Erich Elsen, Jack W. Rae, Oriol Vinyals and Laurent Sifre (2022). *Training Compute-Optimal Large Language Models*. [arXiv:2203.15556](https://arxiv.org/abs/2203.15556).
 
-Authors, title and year checked against the publisher or arXiv on 2026-12-18. What this repository says about it is **recollected**, not yet read in the paper.
+Authors, title and year checked against the publisher or arXiv on 2026-12-18. What this repository says about it was read in the paper on 2026-12-24.
+
+Cited for: Loss fitted as E + A/N^0.34 + B/D^0.28 with compute about 6ND; parameters and tokens should grow in equal proportion; large models were under-trained.
 
 #### hopfield1982networks
 
@@ -709,19 +807,25 @@ Authors, title and year checked against the publisher or arXiv on 2026-12-24. Wh
 
 Kurt Hornik (1991). *Approximation capabilities of multilayer feedforward networks*. Neural Networks. [doi:10.1016/0893-6080(91)90009-t](https://doi.org/10.1016/0893-6080(91)90009-t).
 
-Authors, title and year checked against the publisher or arXiv on 2026-12-24. What this repository says about it is **recollected**, not yet read in the paper.
+Authors, title and year checked against the publisher or arXiv on 2026-12-24. What this repository says about it was read in the paper on 2026-12-24.
+
+Cited for: One hidden layer with a continuous, bounded, nonconstant activation approximates continuous functions uniformly on compact sets given enough units (abstract, theorem 2).
 
 #### hosseini2023straighten
 
 Eghbal A. Hosseini and Evelina Fedorenko (2023). *Large language models implicitly learn to straighten neural sentence trajectories to construct a predictive representation of natural language*. Advances in Neural Information Processing Systems. [arXiv:2311.04930](https://arxiv.org/abs/2311.04930).
 
-Authors, title and year checked against the publisher or arXiv on 2026-11-11. What this repository says about it is **recollected**, not yet read in the paper.
+Authors, title and year checked against the publisher or arXiv on 2026-11-11. What this repository says about it was read in the paper on 2026-12-23.
+
+Cited for: In trained autoregressive language models the trajectory of the representations of the words of a sentence becomes straighter across the early and middle layers, and does not in untrained models.
 
 #### hu2021lora
 
 Edward J. Hu, Yelong Shen, Phillip Wallis, Zeyuan Allen-Zhu, Yuanzhi Li, Shean Wang, Lu Wang and Weizhu Chen (2021). *LoRA: Low-Rank Adaptation of Large Language Models*. [arXiv:2106.09685](https://arxiv.org/abs/2106.09685).
 
-Authors, title and year checked against the publisher or arXiv on 2026-12-18. What this repository says about it is **recollected**, not yet read in the paper.
+Authors, title and year checked against the publisher or arXiv on 2026-12-18. What this repository says about it was read in the paper on 2026-12-24.
+
+Cited for: LoRA freezes the pretrained weights and trains a low-rank update.
 
 #### huang2016stochastic
 
@@ -745,7 +849,9 @@ Authors, title and year checked against the publisher or arXiv on 2026-12-23. Wh
 
 Minyoung Huh, Brian Cheung, Tongzhou Wang and Phillip Isola (2024). *The Platonic Representation Hypothesis*. [arXiv:2405.07987](https://arxiv.org/abs/2405.07987).
 
-Authors, title and year checked against the publisher or arXiv on 2026-12-18. What this repository says about it is **recollected**, not yet read in the paper.
+Authors, title and year checked against the publisher or arXiv on 2026-12-18. What this repository says about it was read in the paper on 2026-12-24.
+
+Cited for: Representations of different networks, across objectives and data modalities, are hypothesised to converge; they are compared as kernels (sections 1 and 2).
 
 #### humayun2024grok
 
@@ -763,7 +869,9 @@ Authors, title and year checked against the publisher or arXiv on 2026-12-22. Wh
 
 Sergey Ioffe and Christian Szegedy (2015). *Batch Normalization: Accelerating Deep Network Training by Reducing Internal Covariate Shift*. [arXiv:1502.03167](https://arxiv.org/abs/1502.03167).
 
-Authors, title and year checked against the publisher or arXiv on 2026-12-18. What this repository says about it is **recollected**, not yet read in the paper.
+Authors, title and year checked against the publisher or arXiv on 2026-12-18. What this repository says about it was read in the paper on 2026-12-24.
+
+Cited for: A batch-normalised layer does not change when its weights are multiplied by a scalar, and the scale does not affect the layer Jacobian.
 
 #### izmailov2018averaging
 
@@ -813,13 +921,23 @@ Authors, title and year checked against the publisher or arXiv on 2026-12-24. Wh
 
 Jens Behrmann, Will Grathwohl, Ricky T. Q. Chen, David Duvenaud and Jörn-Henrik Jacobsen (2018). *Invertible Residual Networks*. [arXiv:1811.00995](https://arxiv.org/abs/1811.00995).
 
-Authors, title and year checked against the publisher or arXiv on 2026-12-24. What this repository says about it is **recollected**, not yet read in the paper.
+Authors, title and year checked against the publisher or arXiv on 2026-12-24. What this repository says about it was read in the paper on 2026-12-24.
+
+Cited for: A residual network is invertible if each branch has Lipschitz constant below one.
 
 #### jiang2020fantastic
 
 Yiding Jiang, Behnam Neyshabur, Hossein Mobahi, Dilip Krishnan and Samy Bengio (2020). *Fantastic Generalization Measures and Where to Find Them*. [arXiv:1912.02178](https://arxiv.org/abs/1912.02178).
 
 Authors, title and year checked against the publisher or arXiv on 2026-12-22. What this repository says about it is **recollected**, not yet read in the paper.
+
+#### jordan2020exactly
+
+Matt Jordan and Alexandros G. Dimakis (2020). *Exactly Computing the Local Lipschitz Constant of ReLU Networks*. Advances in Neural Information Processing Systems 33 (NeurIPS 2020). [arXiv:2003.01219](https://arxiv.org/abs/2003.01219).
+
+Authors, title and year checked against the publisher or arXiv on 2026-12-24. What this repository says about it was read in the paper on 2026-12-24.
+
+Cited for: On small ReLU networks the product of the layer norms (with a norm-change factor) overestimates the exact Lipschitz constant many times over.
 
 #### kadkhodaie2024generalization
 
@@ -843,7 +961,9 @@ Authors, title and year checked against the publisher or arXiv on 2026-12-18. Wh
 
 Tero Karras, Miika Aittala, Timo Aila and Samuli Laine (2022). *Elucidating the Design Space of Diffusion-Based Generative Models*. Advances in Neural Information Processing Systems 35 (NeurIPS 2022). [arXiv:2206.00364](https://arxiv.org/abs/2206.00364).
 
-Authors, title and year checked against the publisher or arXiv on 2026-12-22. What this repository says about it is **recollected**, not yet read in the paper.
+Authors, title and year checked against the publisher or arXiv on 2026-12-22. What this repository says about it was read in the paper on 2026-12-23.
+
+Cited for: The ideal denoiser of a finite data set is the mean of its points weighted by Gaussian densities centred on them (equation 57).
 
 #### nakanishi2025scalable
 
@@ -855,7 +975,9 @@ Authors, title and year checked against the publisher or arXiv on 2026-12-24. Wh
 
 Nitish Shirish Keskar, Dheevatsa Mudigere, Jorge Nocedal, Mikhail Smelyanskiy and Ping Tak Peter Tang (2016). *On Large-Batch Training for Deep Learning: Generalization Gap and Sharp Minima*. [arXiv:1609.04836](https://arxiv.org/abs/1609.04836).
 
-Authors, title and year checked against the publisher or arXiv on 2026-12-18. What this repository says about it is **recollected**, not yet read in the paper.
+Authors, title and year checked against the publisher or arXiv on 2026-12-18. What this repository says about it was read in the paper on 2026-12-24.
+
+Cited for: Large-batch training tends to converge to sharp minimisers, which generalise worse than the flat ones that small-batch training finds.
 
 #### kessy2018optimal
 
@@ -873,7 +995,9 @@ Authors, title and year checked against the publisher or arXiv on 2026-12-23. Wh
 
 James Kirkpatrick, Razvan Pascanu, Neil Rabinowitz, Joel Veness, Guillaume Desjardins, Andrei A. Rusu, Kieran Milan, John Quan, Tiago Ramalho, Agnieszka Grabska-Barwinska, Demis Hassabis, Claudia Clopath, Dharshan Kumaran and Raia Hadsell (2016). *Overcoming catastrophic forgetting in neural networks*. [arXiv:1612.00796](https://arxiv.org/abs/1612.00796).
 
-Authors, title and year checked against the publisher or arXiv on 2026-12-18. What this repository says about it is **recollected**, not yet read in the paper.
+Authors, title and year checked against the publisher or arXiv on 2026-12-18. What this repository says about it was read in the paper on 2026-12-24.
+
+Cited for: Elastic weight consolidation slows learning on weights important for old tasks, using a penalty by the diagonal of the Fisher information (abstract and section 2).
 
 #### korpelevich1976extragradient
 
@@ -897,13 +1021,17 @@ Authors, title and year checked against the publisher or arXiv on 2026-12-22. Wh
 
 Anders Krogh and Jesper Vedelsby (1995). *Neural Network Ensembles, Cross Validation, and Active Learning*. Advances in Neural Information Processing Systems 7.
 
-Authors, title and year checked against the publisher or arXiv on 2026-12-23. What this repository says about it is **recollected**, not yet read in the paper.
+Authors, title and year checked against the publisher or arXiv on 2026-12-23. What this repository says about it was read in the paper on 2026-12-23.
+
+Cited for: With weights summing to one, the squared error of the ensemble is the weighted average error of the members minus the weighted average ambiguity.
 
 #### kronecker1884approximation
 
 Leopold Kronecker (1884). *Näherungsweise ganzzahlige Auflösung linearer Gleichungen*. Monatsberichte der Königlich Preussischen Akademie der Wissenschaften zu Berlin.
 
-Authors, title and year checked against the publisher or arXiv on 2026-12-24. What this repository says about it is **recollected**, not yet read in the paper.
+Authors, title and year checked against the publisher or arXiv on 2026-12-24. What this repository says about it was read in the paper on 2026-12-24.
+
+Cited for: For two numbers with an irrational ratio, sums of whole multiples of them come as near as asked to any number (section 1, reprint in Werke III).
 
 #### kwon2021asam
 
@@ -947,7 +1075,9 @@ Authors, title and year checked against the publisher or arXiv on 2026-12-08. Wh
 
 Moshe Leshno, Vladimir Ya. Lin, Allan Pinkus and Shimon Schocken (1993). *Multilayer feedforward networks with a nonpolynomial activation function can approximate any function*. Neural Networks. [doi:10.1016/s0893-6080(05)80131-5](https://doi.org/10.1016/s0893-6080(05)80131-5).
 
-Authors, title and year checked against the publisher or arXiv on 2026-12-24. What this repository says about it is **recollected**, not yet read in the paper.
+Authors, title and year checked against the publisher or arXiv on 2026-12-24. What this repository says about it was read in the paper on 2026-12-24.
+
+Cited for: A one-hidden-layer network with a locally bounded piecewise continuous activation approximates any continuous function if and only if the activation is not a polynomial (abstract).
 
 #### leviathan2025repetition
 
@@ -983,7 +1113,9 @@ Authors, title and year checked against the publisher or arXiv on 2026-12-24. Wh
 
 Nathan Linial, Yishay Mansour and Noam Nisan (1993). *Constant depth circuits, Fourier transform, and learnability*. Journal of the ACM. [doi:10.1145/174130.174138](https://doi.org/10.1145/174130.174138).
 
-Authors, title and year checked against the publisher or arXiv on 2026-12-24. What this repository says about it is **recollected**, not yet read in the paper.
+Authors, title and year checked against the publisher or arXiv on 2026-12-24. What this repository says about it was read in the paper on 2026-12-24.
+
+Cited for: A function computed by a small constant-depth circuit has almost all of its Fourier power on low-order coefficients, using the switching lemma (abstract and Main Lemma).
 
 #### liu2024lost
 
@@ -1001,7 +1133,9 @@ Authors, title and year checked against the publisher or arXiv on 2026-12-24. Wh
 
 Ilya Loshchilov and Frank Hutter (2017). *Decoupled Weight Decay Regularization*. [arXiv:1711.05101](https://arxiv.org/abs/1711.05101).
 
-Authors, title and year checked against the publisher or arXiv on 2026-12-18. What this repository says about it is **recollected**, not yet read in the paper.
+Authors, title and year checked against the publisher or arXiv on 2026-12-18. What this repository says about it was read in the paper on 2026-12-24.
+
+Cited for: An L2 penalty inside Adam is not weight decay: weights with large gradients are regularised less; decoupled decay (AdamW) fixes this.
 
 #### louart2018random
 
@@ -1085,6 +1219,14 @@ Michael McCloskey and Neal J. Cohen (1989). *Catastrophic Interference in Connec
 
 Authors, title and year checked against the publisher or arXiv on 2026-12-22. What this repository says about it is **recollected**, not yet read in the paper.
 
+#### mescheder2017numerics
+
+Lars Mescheder, Sebastian Nowozin and Andreas Geiger (2017). *The Numerics of GANs*. [arXiv:1705.10461](https://arxiv.org/abs/1705.10461).
+
+Authors, title and year checked against the publisher or arXiv on 2026-12-24. What this repository says about it was read in the paper on 2026-12-24.
+
+Cited for: Simultaneous gradient ascent converges badly near equilibria of GAN games because the Jacobian has eigenvalues with zero real part or large imaginary part.
+
 #### mildenhall2020nerf
 
 Ben Mildenhall, Pratul P. Srinivasan, Matthew Tancik, Jonathan T. Barron, Ravi Ramamoorthi and Ren Ng (2020). *NeRF: Representing Scenes as Neural Radiance Fields for View Synthesis*. [arXiv:2003.08934](https://arxiv.org/abs/2003.08934).
@@ -1103,7 +1245,9 @@ Authors, title and year checked against the publisher or arXiv on 2026-12-23. Wh
 
 Seyed Iman Mirzadeh, Arslan Chaudhry, Dong Yin, Huiyi Hu, Razvan Pascanu, Dilan Gorur and Mehrdad Farajtabar (2022). *Wide Neural Networks Forget Less Catastrophically*. [arXiv:2110.11526](https://arxiv.org/abs/2110.11526).
 
-Authors, title and year checked against the publisher or arXiv on 2026-12-22. What this repository says about it is **recollected**, not yet read in the paper.
+Authors, title and year checked against the publisher or arXiv on 2026-12-22. What this repository says about it was read in the paper on 2026-12-24.
+
+Cited for: The width of a network has a large effect on forgetting; wider ones forget less (title and abstract).
 
 #### misra1977zeno
 
@@ -1115,13 +1259,23 @@ Authors, title and year checked against the publisher or arXiv on 2026-12-24. Wh
 
 Takeru Miyato, Toshiki Kataoka, Masanori Koyama and Yuichi Yoshida (2018). *Spectral Normalization for Generative Adversarial Networks*. [arXiv:1802.05957](https://arxiv.org/abs/1802.05957).
 
-Authors, title and year checked against the publisher or arXiv on 2026-12-23. What this repository says about it is **recollected**, not yet read in the paper.
+Authors, title and year checked against the publisher or arXiv on 2026-12-23. What this repository says about it was read in the paper on 2026-12-24.
+
+Cited for: Dividing each weight matrix by its spectral norm holds each layer at Lipschitz constant one and bounds the discriminator of a GAN by the product.
 
 #### mnih2015human
 
 Volodymyr Mnih, Koray Kavukcuoglu, David Silver, Andrei A. Rusu, Joel Veness, Marc G. Bellemare, Alex Graves, Martin Riedmiller, Andreas K. Fidjeland, Georg Ostrovski, Stig Petersen, Charles Beattie, Amir Sadik, Ioannis Antonoglou, Helen King, Dharshan Kumaran, Daan Wierstra, Shane Legg and Demis Hassabis (2015). *Human-level control through deep reinforcement learning*. Nature. [doi:10.1038/nature14236](https://doi.org/10.1038/nature14236).
 
 Authors, title and year checked against the publisher or arXiv on 2026-12-24. What this repository says about it is **recollected**, not yet read in the paper.
+
+#### mohri2013perceptron
+
+Mehryar Mohri and Afshin Rostamizadeh (2013). *Perceptron Mistake Bounds*. [arXiv:1305.0208](https://arxiv.org/abs/1305.0208).
+
+Authors, title and year checked against the publisher or arXiv on 2026-12-24. What this repository says about it was read in the paper on 2026-12-24.
+
+Cited for: The perceptron updates the weights by label times example on each mistake; the paper attributes the algorithm to Rosenblatt and the margin mistake bound r^2/rho^2 to Novikoff.
 
 #### mulayoff2020unique
 
@@ -1139,7 +1293,9 @@ Authors, title and year checked against the publisher or arXiv on 2026-12-24. Wh
 
 Preetum Nakkiran, Gal Kaplun, Yamini Bansal, Tristan Yang, Boaz Barak and Ilya Sutskever (2019). *Deep Double Descent: Where Bigger Models and More Data Hurt*. [arXiv:1912.02292](https://arxiv.org/abs/1912.02292).
 
-Authors, title and year checked against the publisher or arXiv on 2026-12-18. What this repository says about it is **recollected**, not yet read in the paper.
+Authors, title and year checked against the publisher or arXiv on 2026-12-18. What this repository says about it was read in the paper on 2026-12-24.
+
+Cited for: Epoch-wise double descent: test error of a fixed large network falls, rises and falls again with training time, most strongly with label noise.
 
 #### nakkiran2020double
 
@@ -1181,7 +1337,9 @@ Authors, title and year checked against the publisher or arXiv on 2026-12-23. Wh
 
 Kenta Oono and Taiji Suzuki (2020). *Graph Neural Networks Exponentially Lose Expressive Power for Node Classification*. International Conference on Learning Representations. [arXiv:1905.10947](https://arxiv.org/abs/1905.10947).
 
-Authors, title and year checked against the publisher or arXiv on 2026-12-24. What this repository says about it is **recollected**, not yet read in the paper.
+Authors, title and year checked against the publisher or arXiv on 2026-12-24. What this repository says about it was read in the paper on 2026-12-23.
+
+Cited for: For graph convolutional networks whose weights satisfy a spectral condition, the output approaches an information-poor subspace exponentially in the number of layers (Theorem 2).
 
 #### koh2017influence
 
@@ -1193,19 +1351,25 @@ Authors, title and year checked against the publisher or arXiv on 2026-12-24. Wh
 
 Vardan Papyan, X. Y. Han and David L. Donoho (2020). *Prevalence of Neural Collapse during the terminal phase of deep learning training*. [arXiv:2008.08186](https://arxiv.org/abs/2008.08186).
 
-Authors, title and year checked against the publisher or arXiv on 2026-12-18. What this repository says about it is **recollected**, not yet read in the paper.
+Authors, title and year checked against the publisher or arXiv on 2026-12-18. What this repository says about it was read in the paper on 2026-12-24.
+
+Cited for: Past zero training error, last-layer features collapse to their class means, which form a simplex equiangular tight frame (abstract).
 
 #### park2019deepsdf
 
 Jeong Joon Park, Peter Florence, Julian Straub, Richard Newcombe and Steven Lovegrove (2019). *DeepSDF: Learning Continuous Signed Distance Functions for Shape Representation*. [arXiv:1901.05103](https://arxiv.org/abs/1901.05103).
 
-Authors, title and year checked against the publisher or arXiv on 2026-12-18. What this repository says about it is **recollected**, not yet read in the paper.
+Authors, title and year checked against the publisher or arXiv on 2026-12-18. What this repository says about it was read in the paper on 2026-12-24.
+
+Cited for: A signed distance function gives the distance to the surface, negative inside; a network is trained to regress it for 3D shapes.
 
 #### pascanu2013difficulty
 
 Razvan Pascanu, Tomas Mikolov and Yoshua Bengio (2012). *On the difficulty of training Recurrent Neural Networks*. [arXiv:1211.5063](https://arxiv.org/abs/1211.5063).
 
-Authors, title and year checked against the publisher or arXiv on 2026-12-18. What this repository says about it is **recollected**, not yet read in the paper.
+Authors, title and year checked against the publisher or arXiv on 2026-12-18. What this repository says about it was read in the paper on 2026-12-24.
+
+Cited for: Rescale the gradient to a threshold length when it is longer, against exploding gradients.
 
 #### peng2023yarn
 
@@ -1229,7 +1393,9 @@ Authors, title and year checked against the publisher or arXiv on 2026-12-24. Wh
 
 Ben Poole, Subhaneil Lahiri, Maithra Raghu, Jascha Sohl-Dickstein and Surya Ganguli (2016). *Exponential expressivity in deep neural networks through transient chaos*. Advances in Neural Information Processing Systems 29 (NIPS 2016). [arXiv:1606.05340](https://arxiv.org/abs/1606.05340).
 
-Authors, title and year checked against the publisher or arXiv on 2026-12-22. What this repository says about it is **recollected**, not yet read in the paper.
+Authors, title and year checked against the publisher or arXiv on 2026-12-22. What this repository says about it was read in the paper on 2026-12-24.
+
+Cited for: The length of a layer converges to a fixed point q* and chi_1 is the growth of a small perturbation per layer.
 
 #### power2022grokking
 
@@ -1271,7 +1437,9 @@ Authors, title and year checked against the publisher or arXiv on 2026-11-11. Wh
 
 Nasim Rahaman, Aristide Baratin, Devansh Arpit, Felix Draxler, Min Lin, Fred A. Hamprecht, Yoshua Bengio and Aaron Courville (2018). *On the Spectral Bias of Neural Networks*. [arXiv:1806.08734;](https://arxiv.org/abs/1806.08734;).
 
-Authors, title and year checked against the publisher or arXiv on 2026-12-18. What this repository says about it is **recollected**, not yet read in the paper.
+Authors, title and year checked against the publisher or arXiv on 2026-12-18. What this repository says about it was read in the paper on 2026-12-23.
+
+Cited for: Deep ReLU networks learn the low-frequency components of a target first, seen in experiments on sums of sine waves.
 
 #### rahimi2007random
 
@@ -1301,7 +1469,9 @@ Authors, title and year checked against the publisher or arXiv on 2026-11-11. Wh
 
 Alexander A Razborov and Steven Rudich (1997). *Natural Proofs*. Journal of Computer and System Sciences. [doi:10.1006/jcss.1997.1494](https://doi.org/10.1006/jcss.1997.1494).
 
-Authors, title and year checked against the publisher or arXiv on 2026-12-24. What this repository says about it is **recollected**, not yet read in the paper.
+Authors, title and year checked against the publisher or arXiv on 2026-12-24. What this repository says about it was read in the paper on 2026-12-24.
+
+Cited for: No natural property is useful against polynomial-size circuits if hard enough pseudorandom generators exist; natural means a constructive and large subproperty (abstract, section 2.1, Theorem 4.1).
 
 #### risken1989fokker
 
@@ -1343,13 +1513,23 @@ Authors, title and year checked against the publisher or arXiv on 2026-12-24. Wh
 
 F. Rosenblatt (1958). *The perceptron: A probabilistic model for information storage and organization in the brain*. Psychological Review. [doi:10.1037/h0042519](https://doi.org/10.1037/h0042519).
 
-Authors, title and year checked against the publisher or arXiv on 2026-12-23. What this repository says about it is **recollected**, not yet read in the paper.
+Authors, title and year checked against the publisher or arXiv on 2026-12-23. What this repository says about it was read in the paper on 2026-12-24.
+
+Cited for: The perceptron is a model whose connection values change under reinforcement; the paper does not state the add-each-mistake rule.
 
 #### rumelhart1986backprop
 
 David E. Rumelhart, Geoffrey E. Hinton and Ronald J. Williams (1986). *Learning representations by back-propagating errors*. Nature. [doi:10.1038/323533a0](https://doi.org/10.1038/323533a0).
 
 Authors, title and year checked against the publisher or arXiv on 2026-12-24. What this repository says about it is **recollected**, not yet read in the paper.
+
+#### saha2021gradient
+
+Gobinda Saha, Isha Garg and Kaushik Roy (2021). *Gradient Projection Memory for Continual Learning*. International Conference on Learning Representations. [arXiv:2103.09762](https://arxiv.org/abs/2103.09762).
+
+Authors, title and year checked against the publisher or arXiv on 2026-12-24. What this repository says about it was read in the paper on 2026-12-24.
+
+Cited for: Gradient projection memory learns a new task with gradient steps orthogonal to subspaces important for past tasks (abstract).
 
 #### saunshi2025reasoning
 
@@ -1361,13 +1541,17 @@ Authors, title and year checked against the publisher or arXiv on 2026-12-18. Wh
 
 Andrew M. Saxe, Yamini Bansal, Joel Dapello, Madhu Advani, Artemy Kolchinsky, Brendan D. Tracey and David D. Cox (2018). *On the Information Bottleneck Theory of Deep Learning*. International Conference on Learning Representations (ICLR 2018).
 
-Authors, title and year checked against the publisher or arXiv on 2026-12-23. What this repository says about it is **recollected**, not yet read in the paper.
+Authors, title and year checked against the publisher or arXiv on 2026-12-23. What this repository says about it was read in the paper on 2026-12-24.
+
+Cited for: The compression phase claimed by the information bottleneck theory does not hold in general: tanh networks compress, ReLU and linear ones do not (abstract).
 
 #### saxe2014exact
 
 Andrew M. Saxe, James L. McClelland and Surya Ganguli (2013). *Exact solutions to the nonlinear dynamics of learning in deep linear neural networks*. [arXiv:1312.6120](https://arxiv.org/abs/1312.6120).
 
-Authors, title and year checked against the publisher or arXiv on 2026-12-18. What this repository says about it is **recollected**, not yet read in the paper.
+Authors, title and year checked against the publisher or arXiv on 2026-12-18. What this repository says about it was read in the paper on 2026-12-24.
+
+Cited for: In deep linear networks under gradient flow, the difference of the squares of the weights of two layers is conserved.
 
 #### scarvelis2023closed
 
@@ -1375,11 +1559,21 @@ Christopher Scarvelis, Haitz Sáez de Ocáriz Borde and Justin Solomon (2023). *
 
 Authors, title and year checked against the publisher or arXiv on 2026-12-22. What this repository says about it is **recollected**, not yet read in the paper.
 
+#### schoenholz2017deep
+
+Samuel S. Schoenholz, Justin Gilmer, Surya Ganguli and Jascha Sohl-Dickstein (2017). *Deep Information Propagation*. International Conference on Learning Representations (ICLR 2017). [arXiv:1611.01232](https://arxiv.org/abs/1611.01232).
+
+Authors, title and year checked against the publisher or arXiv on 2026-12-24. What this repository says about it was read in the paper on 2026-12-24.
+
+Cited for: In mean field theory the squared gradient changes by the factor chi_1 per layer going back (for equal widths).
+
 #### shamir2021dimpled
 
 Adi Shamir, Odelia Melamed and Oriel BenShmuel (2021). *The Dimpled Manifold Model of Adversarial Examples in Machine Learning*. [arXiv:2106.10151](https://arxiv.org/abs/2106.10151).
 
-Authors, title and year checked against the publisher or arXiv on 2026-12-18. What this repository says about it is **recollected**, not yet read in the paper.
+Authors, title and year checked against the publisher or arXiv on 2026-12-18. What this repository says about it was read in the paper on 2026-12-24.
+
+Cited for: Training first brings the decision boundary close to the data manifold, then adds shallow dimples, and adversarial perturbations are mostly orthogonal to the manifold (ar5iv text, introduction).
 
 #### shannon1948communication
 
@@ -1423,7 +1617,9 @@ Cited for: A SIREN is a network whose layers apply sin(W x + b), with a linear l
 
 Samuel L. Smith, Pieter-Jan Kindermans, Chris Ying and Quoc V. Le (2017). *Don't Decay the Learning Rate, Increase the Batch Size*. [arXiv:1711.00489](https://arxiv.org/abs/1711.00489).
 
-Authors, title and year checked against the publisher or arXiv on 2026-12-18. What this repository says about it is **recollected**, not yet read in the paper.
+Authors, title and year checked against the publisher or arXiv on 2026-12-18. What this repository says about it was read in the paper on 2026-12-24.
+
+Cited for: The noise scale of SGD is about learning rate times training set size over batch size.
 
 #### sohldickstein2015deep
 
@@ -1453,7 +1649,17 @@ Cited for: A noising process and its reversal, which needs the score of the nois
 
 Daniel Soudry, Elad Hoffer, Mor Shpigel Nacson, Suriya Gunasekar and Nathan Srebro (2017). *The Implicit Bias of Gradient Descent on Separable Data*. [arXiv:1710.10345](https://arxiv.org/abs/1710.10345).
 
-Authors, title and year checked against the publisher or arXiv on 2026-12-18. What this repository says about it is **recollected**, not yet read in the paper.
+Authors, title and year checked against the publisher or arXiv on 2026-12-18. What this repository says about it was read in the paper on 2026-12-24.
+
+Cited for: Gradient descent on separable data with logistic loss converges in direction to the maximum-margin separator, slowly.
+
+#### srivastava2014dropout
+
+Nitish Srivastava, Geoffrey Hinton, Alex Krizhevsky, Ilya Sutskever and Ruslan Salakhutdinov (2014). *Dropout: A Simple Way to Prevent Neural Networks from Overfitting*. Journal of Machine Learning Research.
+
+Authors, title and year checked against the publisher or arXiv on 2026-12-24. What this repository says about it was read in the paper on 2026-12-24.
+
+Cited for: Dropout keeps each unit with probability p and scales weights by p at test time (or activations by 1/p in training); for linear regression it is ridge regression with a penalty per feature; it trains a collection of thinned networks.
 
 #### su2021roformer
 
@@ -1465,7 +1671,9 @@ Authors, title and year checked against the publisher or arXiv on 2026-12-02. Wh
 
 Christian Szegedy, Wojciech Zaremba, Ilya Sutskever, Joan Bruna, Dumitru Erhan, Ian Goodfellow and Rob Fergus (2013). *Intriguing properties of neural networks*. [arXiv:1312.6199](https://arxiv.org/abs/1312.6199).
 
-Authors, title and year checked against the publisher or arXiv on 2026-12-22. What this repository says about it is **recollected**, not yet read in the paper.
+Authors, title and year checked against the publisher or arXiv on 2026-12-22. What this repository says about it was read in the paper on 2026-12-24.
+
+Cited for: The network Lipschitz constant is at most the product of the layer constants; ReLU is non-expansive.
 
 #### tallec2018warp
 
@@ -1485,7 +1693,9 @@ Cited for: Sine and cosine features of the input let a network learn high freque
 
 Matus Telgarsky (2016). *Benefits of depth in neural networks*. [arXiv:1602.04485](https://arxiv.org/abs/1602.04485).
 
-Authors, title and year checked against the publisher or arXiv on 2026-12-18. What this repository says about it is **recollected**, not yet read in the paper.
+Authors, title and year checked against the publisher or arXiv on 2026-12-18. What this repository says about it was read in the paper on 2026-12-24.
+
+Cited for: Networks of many layers and constant width draw functions with many oscillations that networks of few layers can approximate only with exponentially many nodes (abstract, sections 1 and 3).
 
 #### mathlib2020
 
@@ -1509,7 +1719,9 @@ Authors, title and year checked against the publisher or arXiv on 2026-12-24. Wh
 
 Naftali Tishby and Noga Zaslavsky (2015). *Deep Learning and the Information Bottleneck Principle*. [arXiv:1503.02406](https://arxiv.org/abs/1503.02406).
 
-Authors, title and year checked against the publisher or arXiv on 2026-12-18. What this repository says about it is **recollected**, not yet read in the paper.
+Authors, title and year checked against the publisher or arXiv on 2026-12-18. What this repository says about it was read in the paper on 2026-12-24.
+
+Cited for: Each layer of a network can only lose information about the label, and the goal is to compress the input while keeping what predicts the label (sections I to III).
 
 #### valiant1984learnable
 
@@ -1529,11 +1741,21 @@ Aaron van den Oord, Yazhe Li and Oriol Vinyals (2018). *Representation Learning 
 
 Authors, title and year checked against the publisher or arXiv on 2026-12-23. What this repository says about it is **recollected**, not yet read in the paper.
 
+#### vanhasselt2018deadly
+
+Hado van Hasselt, Yotam Doron, Florian Strub, Matteo Hessel, Nicolas Sonnerat and Joseph Modayil (2018). *Deep Reinforcement Learning and the Deadly Triad*. [arXiv:1812.02648](https://arxiv.org/abs/1812.02648).
+
+Authors, title and year checked against the publisher or arXiv on 2026-12-24. What this repository says about it was read in the paper on 2026-12-24.
+
+Cited for: Function approximation, bootstrapping and off-policy learning together (the deadly triad of Sutton and Barto) can make value learning diverge.
+
 #### vanlaarhoven2017l2
 
 Twan van Laarhoven (2017). *L2 Regularization versus Batch and Weight Normalization*. [arXiv:1706.05350](https://arxiv.org/abs/1706.05350).
 
-Authors, title and year checked against the publisher or arXiv on 2026-12-18. What this repository says about it is **recollected**, not yet read in the paper.
+Authors, title and year checked against the publisher or arXiv on 2026-12-18. What this repository says about it was read in the paper on 2026-12-24.
+
+Cited for: With normalisation, weight decay has no regularising effect; it changes the scale of the weights and so the effective learning rate.
 
 #### vapnik1995nature
 
@@ -1559,19 +1781,25 @@ Authors, title and year checked against the publisher or arXiv on 2026-12-22. Wh
 
 Johannes von Oswald, Eyvind Niklasson, Ettore Randazzo, João Sacramento, Alexander Mordvintsev, Andrey Zhmoginov and Max Vladymyrov (2022). *Transformers learn in-context by gradient descent*. [arXiv:2212.07677](https://arxiv.org/abs/2212.07677).
 
-Authors, title and year checked against the publisher or arXiv on 2026-12-18. What this repository says about it is **recollected**, not yet read in the paper.
+Authors, title and year checked against the publisher or arXiv on 2026-12-18. What this repository says about it was read in the paper on 2026-12-24.
+
+Cited for: A linear self-attention layer with constructed weights performs one step of gradient descent, and K layers perform K steps (proposition 1, section 3).
 
 #### voronin1975universality
 
 S. M. Voronin (1975). *Theorem on the ``universality'' of the Riemann zeta-function*. Izvestiya Akademii Nauk SSSR, Seriya Matematicheskaya.
 
-Authors, title and year checked against the publisher or arXiv on 2026-12-24. What this repository says about it is **recollected**, not yet read in the paper.
+Authors, title and year checked against the publisher or arXiv on 2026-12-24. What this repository says about it was read in the paper on 2026-12-24.
+
+Cited for: A function analytic and without zeros on a disc of radius below 1/4 is approximated there by some vertical shift of the zeta function around 3/4 (the theorem, section I, English translation).
 
 #### wager2013dropout
 
 Stefan Wager, Sida Wang and Percy Liang (2013). *Dropout Training as Adaptive Regularization*. [arXiv:1307.1493](https://arxiv.org/abs/1307.1493).
 
-Authors, title and year checked against the publisher or arXiv on 2026-12-18. What this repository says about it is **recollected**, not yet read in the paper.
+Authors, title and year checked against the publisher or arXiv on 2026-12-18. What this repository says about it was read in the paper on 2026-12-24.
+
+Cited for: For generalised linear models dropout acts as an adaptive L2 penalty to second order; for linear regression it is exactly ridge regression; for logistic regression the penalty carries the factor p (1 - p).
 
 #### wang2020encoding
 
@@ -1613,7 +1841,9 @@ Authors, title and year checked against the publisher or arXiv on 2026-12-24. Wh
 
 Ronald J. Williams (1992). *Simple statistical gradient-following algorithms for connectionist reinforcement learning*. Machine Learning. [doi:10.1007/BF00992696](https://doi.org/10.1007/BF00992696).
 
-Authors, title and year checked against the publisher or arXiv on 2026-12-24. What this repository says about it is **recollected**, not yet read in the paper.
+Authors, title and year checked against the publisher or arXiv on 2026-12-24. What this repository says about it was read in the paper on 2026-12-24.
+
+Cited for: REINFORCE weight changes lie along the gradient of the expected reward; for a logistic unit they are rate times reward times (action minus probability) times input. Also: A reinforcement baseline independent of the output given weights and input leaves the average update along the gradient of the expected reward (Theorem 1).
 
 #### wolpert1996distinctions
 
@@ -1637,7 +1867,9 @@ Authors, title and year checked against the publisher or arXiv on 2026-12-18. Wh
 
 Ruibin Xiong, Yunchang Yang,  Di He, Kai Zheng, Shuxin Zheng, Chen Xing, Huishuai Zhang, Yanyan Lan, Liwei Wang and Tie-Yan Liu (2020). *On Layer Normalization in the Transformer Architecture*. [arXiv:2002.04745;](https://arxiv.org/abs/2002.04745;).
 
-Authors, title and year checked against the publisher or arXiv on 2026-12-18. What this repository says about it is **recollected**, not yet read in the paper.
+Authors, title and year checked against the publisher or arXiv on 2026-12-18. What this repository says about it was read in the paper on 2026-12-24.
+
+Cited for: At initialisation the expected gradients near the output layer are large in a post-LN Transformer and well behaved in a pre-LN one.
 
 #### yang2024looped
 
@@ -1649,7 +1881,9 @@ Authors, title and year checked against the publisher or arXiv on 2026-12-18. Wh
 
 Yuan Yao, Lorenzo Rosasco and Andrea Caponnetto (2007). *On Early Stopping in Gradient Descent Learning*. Constructive Approximation. [doi:10.1007/s00365-006-0663-2](https://doi.org/10.1007/s00365-006-0663-2).
 
-Authors, title and year checked against the publisher or arXiv on 2026-12-22. What this repository says about it is **recollected**, not yet read in the paper.
+Authors, title and year checked against the publisher or arXiv on 2026-12-22. What this repository says about it was read in the paper on 2026-12-24.
+
+Cited for: Early stopping of gradient descent for least squares acts as a regulariser, close to Tikhonov (ridge) regularisation.
 
 #### yarotsky2017error
 
@@ -1667,7 +1901,9 @@ Authors, title and year checked against the publisher or arXiv on 2026-12-02. Wh
 
 Chiyuan Zhang, Samy Bengio, Moritz Hardt, Benjamin Recht and Oriol Vinyals (2016). *Understanding deep learning requires rethinking generalization*. [arXiv:1611.03530](https://arxiv.org/abs/1611.03530).
 
-Authors, title and year checked against the publisher or arXiv on 2026-12-18. What this repository says about it is **recollected**, not yet read in the paper.
+Authors, title and year checked against the publisher or arXiv on 2026-12-18. What this repository says about it was read in the paper on 2026-12-24.
+
+Cited for: Standard image classifiers trained with stochastic gradient methods fit random labels; the capacity is enough to memorise the data set (abstract, section 1).
 
 #### zhang2023trained
 

@@ -221,9 +221,9 @@ renders the committed `flock_*` and `embedding_squiggle_*` figures.
 move through the layers of a *trained* network, and the only quantity it
 computes is the distance between class centroids per layer. It measures
 nothing about coverage or distance to data at initialization, so it neither
-tests nor bears on the conjecture. Kept. Its closing "Observed flock behaviors"
-lines are hardcoded like the other `KEY FINDINGS` blocks, but they make no
-claim about the conjecture.
+tests nor bears on the conjecture. Kept. The script's closing "Observed flock behaviors"
+lines were hardcoded like the other `KEY FINDINGS` blocks (they made no claim about
+the conjecture); the notebook leaves them out.
 
 ## 9. `book/details-folds/EXPERIMENT_LOG/rnn_snake.ipynb`, `book/details-folds/EXPERIMENT_LOG/transformer_snake.ipynb`
 

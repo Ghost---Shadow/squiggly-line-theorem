@@ -15,6 +15,7 @@ introduced.
 | slope limit | a number the model's slope never goes above | [Slope](../../the-squiggly-line-theorem/slope/README.md) |
 | slope sandwich | `vertical / √(1 + slope²) ≤ nearest ≤ vertical` | [Slope](../../the-squiggly-line-theorem/slope/README.md) |
 | reach | how far you must walk sideways before the curve has passed every label | [Nearness](../../the-squiggly-line-theorem/nearness/README.md) |
+| Fourier transform | the amplitudes and phases of the sine waves a curve is a sum of, listed by frequency | [The theorem for any function](../../the-squiggly-line-theorem/any-function/README.md#a-reminder-the-fourier-transform) |
 | covers within | the model hits every label of a range within `reach` of every input | [Nearness](../../the-squiggly-line-theorem/nearness/README.md) |
 | oscillation scale | the smallest reach that works | [Nearness](../../the-squiggly-line-theorem/nearness/README.md) |
 | warp | a way to move each input a little, so that the model read at the moved input equals the target | [Two distances](../../the-squiggly-line-theorem/two-distances/README.md), [Nearness](../../the-squiggly-line-theorem/nearness/README.md) |

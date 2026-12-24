@@ -10,6 +10,17 @@
 > **Where it fits.** A map page about slope, after [One factor, again and
 > again](../one-factor/README.md). [Averages](../averages/README.md) takes one of the answers.
 
+## Preliminaries
+
+You need these words first:
+
+- [slope](../../front-and-back-matter/preliminaries/README.md#slope): how much the output changes for each unit the input moves. A slope limit is a
+  number no slope passes. In standard words it is a Lipschitz constant. See the chapter
+  [Slope](../../the-squiggly-line-theorem/slope/README.md);
+- the squeeze of an input, from
+  [The theorem for any function](../../the-squiggly-line-theorem/any-function/README.md);
+- a layer, a stack of layers, and a skip: a layer that adds its input to its branch.
+
 ## The idea
 
 The chapter [Slope](../../the-squiggly-line-theorem/slope/README.md) said nearness is bought with slope. So the question to ask of
@@ -182,20 +193,30 @@ jupyter nbconvert --to notebook --execute --inplace book/a-map/combining-slope/c
 
 These are upper limits on slope. A real network is usually far gentler
 than the product of its layers allows, and how much gentler is not
-proved here.
+proved here. What stands in the way: no smaller limit holds for every choice
+of weights, since weights lined up layer by layer reach the product (the
+notebook builds such stacks, **measured**). A smaller limit has to use facts
+about the weights of a particular network: a law for random weights, with how
+products of random matrices concentrate, or a theorem about where training
+leaves them. Neither is in the repository.
 
 ## Check yourself
 
+A slope is output per unit of input. A score has no unit, and a move of
+the input is a distance on the input axis.
+
 1. A network has five layers, each with slope at most 2. How steep can
    it be?
-2. A classifier has slope at most 10, and gives a score of 0.5 to its
-   answer. What is the smallest move of the input that could flip it?
+2. A classifier has slope at most 10 (score per unit of input), and gives a
+   score of 0.5 to its answer. What is the smallest move of the input that
+   could flip it?
 3. A hundred residual layers each have a branch of slope 0.01. How steep
    can the stack be? What if the same branches were stacked without
    skips?
 
-**Answers.** (1) At most 32. (2) At least 0.05. (3) At most `e`, about
-2.72. Without skips the slope is at most `0.01 ^ 100`: the signal is
+**Answers.** (1) At most 32, output per unit of input. (2) At least 0.05, a distance
+on the input axis. (3) At most `e`, about
+2.72 output per unit of input. Without skips the slope is at most `0.01 ^ 100`: the signal is
 gone.
 
 **Where it comes from** (recollected): the product of layer constants as a bound for a network is used in [@bartlett2017spectrally], and the residual layer is [@he2016deep].

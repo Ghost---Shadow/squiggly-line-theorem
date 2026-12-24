@@ -434,7 +434,7 @@ settle from a straight ramp, with the predictions written first
 chain is within 0.00074 radians of the formula at every bead and costs 7.9989; halving the spacing
 from 0.2 to 0.1 divided the difference by 4.02. The fourth prediction **failed**: at spacing 2 the
 largest difference was 0.023 radians, not at least 0.1. The straight ramp keeps one bead on the
-ridge by symmetry, so that run shows a still chain, not necessarily the cheapest one.In a run added after that failure, which therefore decides
+ridge by symmetry, so that run shows a still chain, not necessarily the cheapest one. In a run added after that failure, which therefore decides
 nothing about it, the middle bead was nudged 0.01 radians off the ridge first: at spacing 2 the chain
 settled 0.39 radians from the formula and cost 6.84. So the bound of 8 is a fact about the continuous
 chain and not about separate beads.

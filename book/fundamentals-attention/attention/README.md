@@ -12,6 +12,17 @@ note [`README.md`](../attention-one-step-of-training/README.md).
 > **Where it fits.** A fundamental about one layer type. [Attention: a weighted average, and one step of
 > training](../attention-one-step-of-training/README.md) adds a step of training.
 
+## Preliminaries
+
+You need these words first:
+
+- a token, one item of the input, and a value, the number or list of numbers it offers;
+- a score and a share: the softmax turns scores into positive shares that add to one;
+- [the kernel](../../front-and-back-matter/preliminaries/README.md#kernel-and-the-weakest-strength) and one step of gradient descent, of the chapter
+  [The kernel](../../why-networks-obey-it/the-kernel/README.md);
+- a model linear in its weights, and [the feature matrix](../../front-and-back-matter/preliminaries/README.md#the-feature-matrix-a);
+- the spread of the tokens, the largest of their numbers less the smallest.
+
 ## The main claim
 
 > Attention never leaves the region its values span. Stacked alone, it
@@ -44,7 +55,9 @@ Python it is `sum(softmax(score)[i] * value[i] for i in tokens)`.
 
 ## An example you can do by hand
 
-Three tokens carry the values 2, 4 and 9. Suppose the shares are 0.5,
+Three tokens carry the values 2, 4 and 9. The values are plain numbers with no
+unit, and an output is in the same terms. A share is a fraction of one, a score
+and a factor have no unit, and tokens and layers are counts. Suppose the shares are 0.5,
 0.25 and 0.25. The output is
 
 ```
@@ -68,7 +81,8 @@ After ten layers they differ by at most `0.632^10 × 7`, about
 `1 − exp(−6) = 0.9975`, and after 100 layers it is only about 0.78. Sharp
 attention merges slowly.
 
-Now the learning view. A model linear in its weights has two examples
+Now the learning view. Overlaps and the learning rate are multipliers, and the
+prediction is in the same terms as the labels. A model linear in its weights has two examples
 with overlaps 1 and 2 with a new input, labels 3 and 1, and learning rate
 0.1. One gradient step from zero weights predicts `0.1 × (1 × 3 + 2 × 1)`,
 which is 0.5. Read the overlaps as scores and the labels as values: that
@@ -217,13 +231,16 @@ sum over examples, it is `ATTEND_LINEARLY`.
 
 **Why transformers need more than attention.** A transformer made of
 attention alone is known to lose the differences between its tokens fast
-(**recollected**: Dong, Cordonnier and Loukas 2021 [@dong2021attention]). The proof gives the rate
-for a simple case: it depends only on how large the scores may be. The cure
+(Dong, Cordonnier and Loukas 2021 [@dong2021attention], read in the paper). Their rate is
+faster than the one proved here, doubly exponential in depth against geometric.
+The proof here gives an upper limit for a simple case, with number-valued
+tokens: it depends only on how large the scores may be. The cure
 sits in skip connections and feed-forward layers (the chapter [Skips and normalisation](../../fundamentals-skips-and-normalisation/skips-and-normalisation/README.md)).
 
 **In-context learning.** A stack of linear-attention heads can run one
 gradient step per layer on the examples in its prompt, without changing
-its own weights (**recollected**: von Oswald et al. 2023 [@vonoswald2023transformers]).
+its own weights (von Oswald et al. 2023 [@vonoswald2023transformers], read in the paper,
+where the weights are built by hand and the head has no softmax).
 
 ## How this meets the squiggly line
 
@@ -277,13 +294,25 @@ jupyter nbconvert --to notebook --execute --inplace book/fundamentals-attention/
 
 - **That trained transformers do this.** The proofs show a head can be one
   gradient step, for a model linear in its weights and starting from zero.
-- **In-context learning with the softmax kept.** **Open** here.
+  What stands in the way: it is a statement about where training ends up, and
+  no theorem in this book follows the training of a head.
+- **In-context learning with the softmax kept.** **Open** here. What stands in
+  the way (**argued**): with the labels as values the statement is false. A
+  head with a softmax stays between the labels
+  (`attention_output_lies_among_the_values`), so the learning rate 0.1 times
+  its output is at most 0.3, and the gradient step of the example predicts 0.5.
+  A proof needs another choice of values or heads, and none is chosen here.
 - **How fast tokens merge, for vector tokens and with skips.** The rate is
   proved for number-valued tokens and attention alone. A skip connection or
   a feed-forward layer can put the differences back, and that is not
-  modelled.
+  modelled. What stands in the way: the scorer of the theorem reads number
+  tokens, so a statement for vector tokens has not been written. With a skip
+  added to the average, the same argument gives a factor above one, which
+  bounds no merging (**argued**).
 - **A whole transformer.** Several heads and feed-forward layers are not
-  modelled together with attention.
+  modelled together with attention. What stands in the way (**argued**): a
+  feed-forward layer with large weights can stretch the spread by any factor,
+  so a rate needs a limit on those weights, and no such statement is written.
 
 ## Check yourself
 

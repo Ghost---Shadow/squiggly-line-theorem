@@ -6,6 +6,9 @@
 note [`spectral-bias.md`](../spectral-bias/README.md).
 **You need:** the chapters [The kernel](../../why-networks-obey-it/the-kernel/README.md) and [One factor, again and again](../../a-map/one-factor/README.md).
 
+The words residual, pattern, strength and kernel are drawn one diagram each in
+[Preliminaries: the words, with pictures](../../front-and-back-matter/preliminaries/README.md).
+
 > **Why it matters.** Training gets the broad shape early and the fine detail late. Knowing why tells
 > you what stopping early will leave out.
 >
@@ -29,9 +32,15 @@ The pages after this one are details, and optional:
 
 People who train networks see a pattern. Early in training the model has
 the broad shape of the data and misses the fine detail. The detail comes
-later. This is called **spectral bias**: the model is reported to learn
-the smooth, slow-changing part of a function first and the fine wiggles
-last (**recollected**: Rahaman et al. 2019 [@rahaman2019spectral]).
+later. This is called **spectral bias**: in experiments that fit sums of
+sine waves, deep ReLU networks learn the low frequencies, the smooth,
+slow-changing part, first and the fine wiggles later (Rahaman et al. 2019
+[@rahaman2019spectral]).
+
+The model of this page is a model linear in its weights, so its kernel is
+fixed, trained by full-batch gradient descent. The geometric decay below is
+what this model gives. It is an assumption about real training, not
+something observed there.
 
 For a model that is linear in its weights, this is one line of algebra
 from the chapter [The kernel](../../why-networks-obey-it/the-kernel/README.md). Along a pattern of strength `strength`, one gradient
@@ -58,9 +67,11 @@ failure for uneven inputs is **measured** in the notebook.
 
 Take learning rate 0.1 and two directions, as in the chapter [The kernel](../../why-networks-obey-it/the-kernel/README.md). One has
 strength 5, so `rate = learning_rate × strength = 0.5`. The other has
-strength 0.05, so its rate is 0.005.
+strength 0.05, so its rate is 0.005. A strength is output² per weight² and
+the learning rate is weight² per output², so a rate has no unit.
 
-The clocks are `1 / 0.5 = 2` steps and `1 / 0.005 = 200` steps.
+The clocks are `1 / 0.5 = 2` steps and `1 / 0.005 = 200` steps, counts of
+gradient steps. A share of error left has no unit.
 
 After 10 steps the share of error left is:
 
@@ -150,13 +161,25 @@ error. So the error is multiplied by `1 − learning_rate × kernel_strength`
 `step_count` steps multiply by its power. The directions do not talk to
 each other.
 
-**The two bounds.** The share left is `(1 − rate) ^ step_count`. The lower
-bound is Bernoulli's inequality, `learning_cannot_be_hurried`: raising a
-number just below 1 to a power cannot take away more than the power times
-the gap. The upper bound uses the fact that `1 − x` is at most `exp(−x)`,
-raised to the same power (`learning_does_run_out`). The comparison of two
-directions is `larger_rate_leaves_a_smaller_share`: a larger rate, up to 1, leaves a smaller
-share.
+**The two bounds.** The share left is `(1 − rate) ^ step_count`, with `rate`
+between 0 and 1.
+
+**The lower bound** is `1 − step_count × rate`, Bernoulli's inequality
+(`learning_cannot_be_hurried`). Each step removes the share `rate` of what is
+left. What is left shrinks, so each step removes less than `rate` of the
+start error. After `step_count` steps no more than `step_count × rate` of the
+start has gone. It says something only while `step_count × rate` is below 1,
+that is, before one clock has run: no direction can be hurried.
+
+**The upper bound** is `exp(−step_count × rate)` (`learning_does_run_out`).
+The curve `exp(−x)` lies above its tangent line `1 − x`, so one step keeps at
+most `exp(−rate)`, and `step_count` steps keep at most that to the power
+`step_count`. Stepping by a share each time never decays more slowly than the
+smooth decay at the same rate: every direction with a rate above zero is
+learned in the end.
+
+The comparison of two directions is `larger_rate_leaves_a_smaller_share`: a
+larger rate, up to 1, leaves a smaller share.
 
 ## All the directions at once
 
@@ -281,10 +304,11 @@ error along the wave by
 `fourier_series_direction_is_stretched` is the same statement for the
 Fourier series itself, with nothing assumed about the kernel.
 
-**An example.** Take 8 inputs, amplitude 1 at frequency 1 and amplitude
-0.1 at frequency 3. The strengths are `8 / 2 × 1 = 4` and
-`8 / 2 × 0.01 = 0.04`. With learning rate 0.1 the clocks are
-`1 / 0.4 = 2.5` steps and `1 / 0.004 = 250` steps. The smooth wave is
+**An example.** Take 8 inputs (a count), amplitude 1 at frequency 1 and
+amplitude 0.1 at frequency 3 (output per unit of weight). The strengths are
+`8 / 2 × 1 = 4` and `8 / 2 × 0.01 = 0.04`, in output² per weight². With
+learning rate 0.1 (weight² per output²) the clocks are `1 / 0.4 = 2.5` steps
+and `1 / 0.004 = 250` steps. The smooth wave is
 learned a hundred times sooner, because its coefficient is allowed to be
 ten times larger.
 
@@ -312,6 +336,9 @@ ten times larger.
    once for each frequency. Only the wave's own frequency is left.
 
 ## What it explains
+
+All three readings below hold in the model. For a network they are
+**argued** or **open**.
 
 **The order of learning.** The directions of the chapter [The kernel](../../why-networks-obey-it/the-kernel/README.md) are learned in
 order of strength. The proof does not say which directions are strong in a
@@ -423,10 +450,36 @@ To run it:
 jupyter nbconvert --to notebook --execute --inplace book/fundamentals-strong-directions-first/strong-directions-first/strong_directions_first.ipynb
 ```
 
-It makes 18 checks and prints the same lines every time.
+It makes 18 checks and prints the same lines every time. The runs outside the model are in
+[`outside_the_model.ipynb`](outside_the_model.ipynb).
+
+## Outside the model
+
+Predictions written first in [`PREDICTIONS-outside-the-model.md`](PREDICTIONS-outside-the-model.md), run in
+[`outside_the_model.ipynb`](outside_the_model.ipynb): the same two bounds along the three strongest
+directions of the starting kernel that carry start error, 200 steps, the strongest rate 0.2, CPU, five seeds
+where there is randomness. All **measured**, on 16 points.
+
+| Setting | Points inside the band | Above the upper bound | Below the lower bound |
+|---|---|---|---|
+| full batch, linear model (control) | 100% | 0% | 0% |
+| batches of 4 | 26.6% | 70.9% | 2.6% |
+| batches of 1 | 19.9% | 76.9% | 3.2% |
+| tanh network, weight scale 0.3 | 11.1% | 66.5% | 22.3% |
+| tanh network, weight scale 1 | 28.9% | 61.2% | 9.8% |
+| tanh network, weight scale 3 | 22.3% | 74.7% | 3.0% |
+
+Both bounds break when either assumption is dropped, the upper one more often. The lower bound breaks too:
+a share sometimes fell faster than `1 − step_count × rate` allows. The first run failed its own control
+because it measured directions that held no start error; the predictions file says so.
+
+![Four panels of the share of error left against gradient steps with the band between the bounds: inside it for the full batch linear model, a noisy floor above it for batches of one point, and curves that leave it for a tanh network at two weight scales](outside-the-model.png)
 
 ## What is not shown
 
+- **That real training decays exponentially.** It does in this model. With
+  mini-batches or a kernel that moves, the share left a band that holds in the
+  model (the table above). **open**
 - **Deep networks.** The kernel of a deep network changes while it
   trains. The statement here is for a fixed kernel. **open**
 - **That smooth means strong.** For the Fourier model on evenly spaced

@@ -13,6 +13,17 @@ note [`cross-entropy.md`](../cross-entropy/README.md).
 > **Where it fits.** The Learning side for cross-entropy. [Cross-entropy: classification in the same
 > picture](../cross-entropy/README.md) has the statements in full.
 
+## Preliminaries
+
+You need these words first:
+
+- [the kernel and its strengths](../../front-and-back-matter/preliminaries/README.md#kernel-and-the-weakest-strength), of [The kernel](../../why-networks-obey-it/the-kernel/README.md);
+- [travel](../../front-and-back-matter/preliminaries/README.md#travel), and the fit that needs least of it, of [The shortest trip](../../fundamentals-the-shortest-trip/the-shortest-trip/README.md);
+- the learning rate, the size of one step of gradient descent, of
+  [The largest step](../../connection-to-how-training-works/the-largest-step/README.md);
+- a score, the number a model gives a class before it is turned into a share;
+- [slope](../../front-and-back-matter/preliminaries/README.md#slope), of the line the model draws.
+
 ## The main claim
 
 > The push on each score is its predicted share minus its label. So a
@@ -43,6 +54,9 @@ minus label". The form is the same.
 > sure label no finite score is best.
 
 ## An example you can do by hand
+
+A score, a share, a label and a loss are numbers without a physical unit (the loss,
+a natural logarithm, is counted in nats). A share is a part of one.
 
 Three classes with scores `(2, 0, 0)`. The exponentials are `e²` about
 7.39, then 1 and 1, total about 9.39. The shares are about 0.787, 0.107
@@ -174,14 +188,14 @@ exponential of its log.
 - **Training longer means more confidence.** On data it can separate, a
   classifier's loss only falls as its scores grow, so there is no fit at
   a finite distance. The drift toward overconfidence is known
-  (**recollected**: Guo et al. 2017 [@guo2017calibration]). That it follows from the proved facts is
+  (Guo et al. 2017 [@guo2017calibration]). That it follows from the proved facts is
   **argued**.
 - **Label smoothing gives the loss a floor.** This one is proved: for a
   label strictly between zero and one, a finite best score exists. Early
   stopping and weight decay keep the score finite too, but not at the same
   floor ([below](#three-floors-compared)).
 - **Policy gradient is a cross-entropy step weighted by the reward**
-  (**recollected**: Williams 1992).
+  (Williams 1992 [@williams1992reinforce]).
 
 ## Three floors compared
 
@@ -301,7 +315,7 @@ jupyter nbconvert --to notebook --execute --inplace book/fundamentals-classifica
   rate. Under cross-entropy the error is not a linear function of the
   outputs, so those rates change as training goes. **Open** here.
 - **Where the weights go.** On separable data the direction tends to the
-  widest-margin one (**recollected**: Soudry et al. 2018 [@soudry2018implicit]). Not formalised.
+  widest-margin one (Soudry et al. 2018 [@soudry2018implicit]). Not formalised.
 - **Many classes on a model.** The statements about a model are for two
   classes. The one-example statements are for any number.
 - **Policy gradient** is proved for one step only, not for a reward that
@@ -316,11 +330,11 @@ jupyter nbconvert --to notebook --execute --inplace book/fundamentals-classifica
    Could a higher score do better?
 3. The label is 0.8. Which score is best, and is it finite?
 
-**Answers.** (1) Both shares are 0.5, so it is `(−0.5, 0.5)`, by
+**Answers.** (1) Both shares are 0.5, so it is `(−0.5, 0.5)`, two numbers without a unit, by
 `cross_entropy_slope_is_prediction_minus_label`. (2) No. By `log_loss_of_label_yes_is_greater_than_zero` the loss is
-positive, about 0.000045 here. Yes: by `no_finite_score_is_best_for_label_yes` a higher
+positive, about 0.000045 nats here. Yes: by `no_finite_score_is_best_for_label_yes` a higher
 score always has a smaller loss. (3) The score whose sigmoid is 0.8,
-which is `ln 4`, about 1.39. It is finite, by `soft_label_has_a_finite_best_score`.
+which is `ln 4`, about 1.39, a score without a unit. It is finite, by `soft_label_has_a_finite_best_score`.
 
 ## Our contributions
 
@@ -339,6 +353,7 @@ No new result: this page restates softmax classification with cross-entropy in t
 ## Bibliography
 
 - [@guo2017calibration]
+- [@williams1992reinforce]
 - [@soudry2018implicit]
 
 Previous: [The perceptron, XOR and no free lunch](../../fundamentals-the-perceptron-xor-and-no-free-lunch/the-perceptron/README.md) · Next: [Depth against width](../../fundamentals-depth-against-width/depth-against-width/README.md)

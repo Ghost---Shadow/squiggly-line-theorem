@@ -5,8 +5,11 @@
 [`RandomPhase.lean`](RandomPhase.lean),
 [`SineCloser.lean`](SineCloser.lean),
 [`Verdict.lean`](Verdict.lean),
-[`SineInstance.lean`](SineInstance.lean).
-**You need:** nothing. The details are in the chapters after this one, and you can skip them.
+[`SineInstance.lean`](SineInstance.lean),
+[`CostOfCloseness.lean`](CostOfCloseness.lean).
+**You need:** nothing. The details are in the chapters after this one, and you can skip them. The words
+nearest distance, slope and residual (the vertical error with its sign) are drawn one diagram each in
+[Preliminaries: the words, with pictures](../../front-and-back-matter/preliminaries/README.md).
 
 > **Why it matters.** This is the main result of the book, for the simplest curves there are. Turn the squiggliness of a sine up and the curve gets closer to its data, steeper by the same factor, and no better in loss at the start. That settles two of the three claims of the squiggly line conjecture, and it shows why the third one fails.
 >
@@ -67,7 +70,10 @@ conjecture in the chapter [Two distances](../two-distances/README.md)
 error, any sum of one term per point). A loss that couples the points, the travel loss, is not covered by it;
 see [A loss that can see the squiggle](../the-blind-loss/README.md#a-loss-that-can-see-the-squiggle) in the
 chapter [What the loss cannot see](../the-blind-loss/README.md). There, too, a squigglier start did not have a
-smaller loss (**measured**).
+smaller loss (**measured**). What stands in the way of a proof for such losses: the random phase fixes the
+distribution of the output at one input, and the joint distribution of the outputs at two inputs still changes
+with the frequency, because their phases differ by frequency times the gap. So the step behind claim 3 is not
+true of a loss that reads two inputs, and each such loss needs an argument of its own (**argued**).
 
 ### Questions the theorem does not ask
 
@@ -80,11 +86,14 @@ trained sine model instead:
 - **Double descent**: **open** on
   [A model that learns](../a-model-that-learns/README.md#robustness-spectral-bias-and-double-descent). The chapter
   [Double descent](../../connection-to-double-descent/double-descent/README.md) measures it for a sum of waves fitted
-  by least squares.
+  by least squares. What stands in the way for the trained sine model: its notebook reports the loss on the
+  training points only, so there is no test error yet, and because its phases train it is not linear in its
+  weights, so the theorems for a fixed set of features do not apply (**argued**).
 - **Spectral bias**: **open** on
   [A model that learns](../a-model-that-learns/README.md#robustness-spectral-bias-and-double-descent).
   [Spectral bias](../../fundamentals-strong-directions-first/spectral-bias/README.md) proves that strong directions
-  come first for a fixed kernel.
+  come first for a fixed kernel. What stands in the way: training the phases moves the kernel, so that theorem
+  does not cover the model, and which frequencies it fits first has not been measured.
 
 Robustness is **proved** as a slope limit: a small change of the input moves the output of the sine by at most
 `amplitude × frequency` times the change (`a_sum_of_waves_moves_at_most_amplitude_times_frequency_per_unit`, [`VariantRows.lean`](../../the-squiggly-line-theorem/any-function/VariantRows.lean)). The limit grows with the frequency, and claim 1
@@ -280,6 +289,77 @@ theorem squiggly_line_theorem
     a_small_warp_fits_any_target_in_the_band amplitude⟩
 ```
 
+## What being closer costs
+
+Turn claim 1 round. Instead of asking how near a curve of a given slope can come, ask what slope it takes
+to come within a target distance of a data point.
+
+**It takes a steep curve.** Whatever the curve, if it passes within `target_distance` of a data point whose
+vertical error is larger than that, its slope limit is at least
+`√((vertical_error / target_distance)² − 1)` (**proved**). The reason is the slope bound of claim 1, solved
+for the slope.
+
+```lean
+/-- **To pass near, a curve has to be steep.** A model with a slope limit whose
+nearest distance to a data point is at most `target_distance` has a slope limit
+of at least `√((vertical_error / target_distance)² − 1)`. -/
+theorem coming_within_a_target_distance_needs_a_slope_of_at_least_the_root_of_the_squared_error_ratio_minus_one
+    {Inputs : Type*} [SeminormedAddCommGroup Inputs] {model : Model Inputs}
+    {slope_limit : SlopeLimit}
+    (slope_is_bounded : LipschitzWith slope_limit model)
+    (data_point : DataPoint Inputs)
+    {target_distance : ℝ}
+    (target_pos : 0 < target_distance)
+    (nearest_is_within_target :
+      GET_NEAREST_DISTANCE model data_point ≤ target_distance) :
+    let vertical_error := GET_VERTICAL_ERROR model data_point
+    let error_in_targets := vertical_error / target_distance  -- how many targets tall the miss is
+    √(error_in_targets ^ 2 - 1) ≤ (slope_limit : ℝ) := by
+```
+
+*Read aloud:* for a small target, the slope has to be about the number of targets that fit into the miss.
+
+**For the sine that is also enough, up to a factor.** At the frequency `π / target_distance` half a wave is
+the target distance, so every draw of the sine passes within it of every data point whose label is in the
+band, with a slope of at most `|amplitude| × π / target_distance` (**proved**).
+
+```lean
+/-- **For the sine, a slope of `|amplitude| × π / target_distance` is enough.**
+At the frequency `π / target_distance` every draw of the random-phase sine
+passes within the target distance of every data point whose label is in its
+band. -/
+theorem a_sine_of_frequency_pi_over_the_target_distance_comes_within_it_at_a_slope_of_amplitude_times_pi_over_it
+    (amplitude : ℝ)
+    {target_distance : ℝ}
+    (target_pos : 0 < target_distance)
+    (phase : SinePhase amplitude (π / target_distance))
+    (data_point : DataPoint ℝ)
+    (label_in_band : IS_IN_SINE_BAND amplitude (GET_LABEL data_point)) :
+    let frequency := π / target_distance  -- half a wave is then the target distance
+    let sine := (MAKE_RANDOM_PHASE_SINE amplitude frequency).eval phase
+    let nearest_distance := GET_NEAREST_DISTANCE sine data_point
+    let slope_limit : SlopeLimit := ‖amplitude‖₊ * ‖frequency‖₊
+    nearest_distance ≤ target_distance ∧ LipschitzWith slope_limit sine := by
+```
+
+*Read aloud:* to halve the distance, double the slope.
+
+An example by hand. A data point misses the curve by a height of 2 and the target distance is 0.1. Any
+curve that comes that near has a slope of at least `√(20² − 1)`, about 19.97 output per unit of input. The
+sine of amplitude 1 does it at the frequency `10π`, with a slope of about 31.4.
+
+![Slope against target distance on log axes. The green line, pi over the target, is what is enough for the sine. The grey line, the slope needed by a vertical error of 2, runs parallel below it, and the dashed grey line for a vertical error of 0.5 lies lower and falls to zero at a target of 0.5. Blue dots, the largest slope asked for by 200 sampled data points, sit on the grey line for the error of 2.](cost-of-closeness.png)
+
+*Graph of the two bounds, drawn by the section "What being closer costs" of
+[`sine_theorem.ipynb`](sine_theorem.ipynb). The lines are the two formulas. The dots are **measured**: at five
+targets, 200 data points each with its own random phase (one seed) all lay within 0.90 of the target or nearer.
+Compare the slopes of the lines: both ends grow like one over the target.*
+
+The two ends are not the same number. The lower one depends on how far the point is missed and is for one
+point; the upper one is for every phase and every label in the band. Neither statement says which curve
+does the second job with the least slope. Closeness bought this way does not lower the loss at the start,
+which claim 3 keeps fixed.
+
 ## Why it is true
 
 This section is for the reader who wants to drill down; skip it otherwise. The file's proof is four
@@ -310,9 +390,13 @@ covered.
 
 ## What the experiment shows
 
-Sines of one amplitude with a random phase. Only the frequency changes.
+Sines of one amplitude with a random phase. Only the frequency changes. Inputs and labels are uniform in
+`[−1, 1]`, plain numbers with no physical unit. The `frequency` in the table and on the graphs counts
+multiples of π: the curve is `amplitude × sin(frequency × π × input + phase)`. The nearest distance is a
+length in the plane of input and output, and the vertical error is a height on the output axis, both
+averaged over the data and the phase.
 
-| frequency | nearest distance | vertical error |
+| frequency (multiples of π) | nearest distance | vertical error |
 |---|---|---|
 | 0.25 | 0.6129 | 0.6672 |
 | 1 | 0.3095 | 0.6649 |
@@ -476,13 +560,13 @@ measurement of the sine case. The theorem is the proof.
 
 ## Check yourself
 
-1. At frequency 10, what is the upper bound on the nearest distance?
-2. The amplitude is 1 and the frequency is 100. A data point has
-   vertical error 0.5. What is the lower bound on its nearest distance?
+1. At frequency 10 (radians per unit of input), what is the upper bound on the nearest distance?
+2. The amplitude is 1 (a height on the output axis) and the frequency is 100. A data point has
+   vertical error 0.5 (a height). What is the lower bound on its nearest distance?
 3. Why does the theorem ask for the labels to be in the band?
 
-**Answers.** (1) `PI / 10`, about 0.31. (2) `0.5 / √(1 + 100²)`, about
-0.005. (3) A sine never leaves its band, so it cannot come near a label
+**Answers.** (1) `PI / 10`, about 0.31, a distance on the input axis. (2) `0.5 / √(1 + 100²)`, about
+0.005, a distance: the 100 is the steepest slope, in output per unit of input. (3) A sine never leaves its band, so it cannot come near a label
 far outside it, however fast it wiggles. In the experiment this shows up
 as a floor under the distance.
 
@@ -502,6 +586,9 @@ statement with a Lean proof.
   claims was written for this book. **proved**.
 - **Known.** A sine with a uniform random phase has the same one-point distribution at every
   input and every frequency, a textbook fact about stationary random processes.
+- **Known.** A function that comes within a distance of a value it misses needs a Lipschitz constant
+  of about the miss over that distance, and a sine of frequency π over the distance has one of that
+  order. **proved**.
 
 ## Bibliography
 

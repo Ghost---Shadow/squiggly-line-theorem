@@ -4,6 +4,9 @@
 **You need:** the chapters [Travel](../../why-networks-obey-it/travel/README.md) and [The kernel](../../why-networks-obey-it/the-kernel/README.md).
 **The proofs, one by one:** the chapters [Same kernel, same predictions](../../connection-to-similarity-and-counting/same-kernel/README.md) to [The dimpled manifold](../../connection-to-generalisation-and-robustness/the-dimpled-manifold/README.md).
 
+The words fit, travel and kernel are drawn one diagram each in
+[Preliminaries: the words, with pictures](../../front-and-back-matter/preliminaries/README.md).
+
 > **Why it matters.** The question that matters in practice is what a fitted model does at an input it
 > has never seen.
 >

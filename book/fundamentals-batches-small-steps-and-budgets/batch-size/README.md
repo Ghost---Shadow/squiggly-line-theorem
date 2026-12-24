@@ -46,7 +46,7 @@ model finds two inputs.
 There is a rule of thumb for training with large batches: if you make the
 batch `k` times bigger, make the learning rate `k` times bigger too. It is
 called the linear scaling rule. It works up to a point and then stops
-working (**recollected** [@goyal2017accurate]).
+working ([@goyal2017accurate], read in the paper).
 
 For a model that is linear in its weights the rule comes out of one
 identity. Take two batches of data and compare two ways of using them.
@@ -546,8 +546,8 @@ interfere less, so one by one and all at once agree more.
 ## 12. The noise of small batches
 
 Batches picked by chance make the path of training jitter. The size of the
-jitter is reported to go as learning rate over batch size (**recollected**
-[@smith2018dont]). The theorems above are about given batches, not about
+jitter is reported to go as learning rate over batch size
+([@smith2018dont], read in the paper). The theorems above are about given batches, not about
 chance.
 
 We measured it for linear regression: 4 weights, 1000 noisy examples,
@@ -601,7 +601,7 @@ keeps the noise the same.
   No bound is proved for three or more.
 - **Where the rule breaks.** **Open.** Section 10 is one network, one data set,
   one seed. No warm-up, momentum or normalisation was tried, and large-batch
-  recipes use them (**recollected** [@goyal2017accurate]).
+  recipes use them ([@goyal2017accurate], read in the paper).
 - **The sharpness of an averaged loss.** Section 9 is about one direction.
   How the sharpness changes with the batch is **open** here.
 - **Deep networks.** In the theorems the features are fixed, so the kernel

@@ -49,15 +49,15 @@ second task, and watch it lose the first.
 
 Both are a change to the kernel of the chapter [The kernel](../../why-networks-obey-it/the-kernel/README.md).
 
-Pruning takes weights away. More weights put the fit nearer (the chapter [Travel](../../why-networks-obey-it/travel/README.md)), so fewer should put it farther. Yet the **lottery ticket** hypothesis says a small network inside a big one can do as well (**recollected** [@frankle2019lottery]).
+Pruning takes weights away. More weights put the fit nearer (the chapter [Travel](../../why-networks-obey-it/travel/README.md)), so fewer should put it farther. Yet the **lottery ticket** hypothesis says a small network inside a big one can do as well ([@frankle2019lottery], read in the paper).
 
-Forgetting is the loss of an old task after training on a new one (**recollected**: McCloskey and Cohen [@mccloskey1989catastrophic]; French [@french1999catastrophic]). The usual remedies protect what the old task relied on (**recollected** [@kirkpatrick2017overcoming]).
+Forgetting is the loss of an old task after training on a new one (French's review [@french1999catastrophic], read in the paper). French credits the first observation to McCloskey and Cohen (**recollected** [@mccloskey1989catastrophic]: their chapter was not read). The usual remedies protect what the old task relied on ([@kirkpatrick2017overcoming], read in the paper).
 
 A few words are used all over the page.
 
 - A model **linear in its weights** has outputs `features × weights`, with fixed
   features. Its matrix of features is `predict`. This is also the setting of
-  Evron and others for forgetting (**recollected** [@evron2022catastrophic]).
+  Evron and others for forgetting ([@evron2022catastrophic], read in the paper).
 - The **kernel** is `predict (adjoint predict ...)`. A direction of the labels has
   a **strength** (eigenvalue) if the kernel only stretches it by that number.
 - The **residual**, or old error, is `labels − outputs`: the vertical error.
@@ -68,14 +68,16 @@ A few words are used all over the page.
 
 ## 2. Examples you can do by hand
 
-**Pruning.** Take learning rate 0.1. Along one direction of the labels the kept
+**Pruning.** The learning rate, the strengths and the shares of error in
+this example are numbers with no unit. Take learning rate 0.1. Along one direction of the labels the kept
 weights have strength 2 and the dropped weights strength 3. The whole model has
 strength 5. The whole model multiplies its error by `1 − 0.1 × 5 = 0.5` per step,
 the pruned one by `1 − 0.1 × 2 = 0.8`. After 3 steps they have `0.125` and `0.512`
 of their error left. If the dropped weights had strength 0, both would multiply by
 0.8 and nothing would be lost.
 
-**Forgetting.** Take learning rate 0.2. At one old input the old error is 1, the
+**Forgetting.** The old and new errors are heights on the output axis; the
+learning rate and the cross kernel have no unit. Take learning rate 0.2. At one old input the old error is 1, the
 cross kernel with the one new input is 0.5 and the new error is −4. One step on
 the new task gives
 
@@ -91,7 +93,8 @@ The step fixed the new input and made the old error larger. With a cross kernel 
 *Diagram drawn by the section "Diagrams" of [`pruning_and_forgetting.ipynb`](pruning_and_forgetting.ipynb) from the numbers above; a schematic, not a measurement. Look at the right panel: the only bar that moves is the one with a cross kernel.*
 
 **Three remedies, two weights.** The old task has one input with features `(1, 0)`
-and label 1, so its fits are the line `w1 = 1`. The new task has features `(1, 1)`
+and label 1 (a height on the output axis; the features have no unit, so the weights
+and the trips between them are counted in output units), so its fits are the line `w1 = 1`. The new task has features `(1, 1)`
 and label 3, so its fits are `w1 + w2 = 3`. Start at `(1, 0)`, which fits the old
 task; the new error is 2.
 
@@ -587,7 +590,7 @@ theorem a_move_the_old_features_cannot_see_forgets_nothing
 
 **Why it is true.** The model adds the effect of a move to its outputs, and here
 the effect is zero. Orthogonal gradient descent removes from each step its parts
-along stored slopes of the old outputs (**recollected** [@farajtabar2020orthogonal]).
+along stored slopes of the old outputs ([@farajtabar2020orthogonal], read in the paper).
 When every step is passed through such a map, a whole run forgets nothing (Section 15).
 
 ![Change of the old errors against the length of the move on a log axis: moves the old features cannot see are near 1e-15, other moves near 0.5.](unseen-move.png)
@@ -602,8 +605,8 @@ When every step is passed through such a map, a whole run forgets nothing (Secti
 **In plain words.** Pass every step on the new task through a map that drops all
 the old features can see. Then no old output ever changes, whatever the new task,
 the learning rate and the number of steps. This is the idea of **orthogonal
-gradient descent** (**recollected** [@farajtabar2020orthogonal]) and of **gradient
-projection memory** (**recollected**).
+gradient descent** ([@farajtabar2020orthogonal], read in the paper) and of **gradient
+projection memory** ([@saha2021gradient], read in the paper).
 
 ```lean
 theorem steps_projected_off_the_old_features_forget_nothing
@@ -720,7 +723,7 @@ control, best weights moved by 0.1, is off at every point.
 
 The matrix is the curvature (Hessian) of the old loss. For this squared loss it is
 also the Fisher information used by elastic weight consolidation, which keeps only
-its diagonal (**recollected** [@kirkpatrick2017overcoming]; not in Lean).
+its diagonal ([@kirkpatrick2017overcoming], read in the paper; not in Lean).
 
 **Key takeaway.** For a model linear in its weights, curvature replaces the data.
 
@@ -1034,8 +1037,8 @@ the old features. Section 19 does, for one input. Two ways of adding parameters 
 - **A wider random layer does not lower the ratio.** For random ReLU features of two
   inputs at a right angle the mean ratio is 0.384, 0.322, 0.316, 0.320 and 0.319 at
   widths 16 to 4 096; for cosine 0.9 it is 0.925, 0.919, 0.909, 0.910 and 0.910.
-  The infinite-width limits are `1/π = 0.318` and 0.9095 (**recollected**
-  [@cho2009kernel]). Width only makes the ratio less random.
+  The infinite-width limits are `1/π = 0.318` and 0.9095 (from the arc-cosine
+  kernel of [@cho2009kernel], read in the paper). Width only makes the ratio less random.
 - **More independent directions in the inputs do.** For independent random inputs
   the mean size of the ratio is `0.80 / √dimension`: 0.20 in 16 dimensions, 0.012 in
   4 096.
@@ -1054,7 +1057,7 @@ the old features. Section 19 does, for one input. Two ways of adding parameters 
 The prediction that width does not cure forgetting was **not testable** by its own
 rule (4.01 points, under 5). For the record the forgetting at width 2 048 was 0.42
 of that at 32, so with a verdict it would have failed. That agrees with the report
-that wide networks forget less (**recollected** [@mirzadeh2022wide]). Why is
+that wide networks forget less ([@mirzadeh2022wide], read in the paper). Why is
 **open** here.
 
 ![Accuracy and forgetting against the width of the two hidden layers: forgetting 4.0, 4.1, 2.2 and 1.7 points at widths 32, 128, 512 and 2048.](network-width.png)
@@ -1187,7 +1190,8 @@ points between `√K[i, i]` and the damage of pruning the smallest weights was 0
 ## What is not shown
 
 - **That real networks contain tickets**, and that cutting the smallest weights
-  finds the unused directions. **Open** (**recollected** for the reports).
+  finds the unused directions. **Open**. Frankle and Carbin report such subnetworks in
+  small networks ([@frankle2019lottery], read in the paper).
 - **The starting function.** The two models are compared from the same starting
   error. Dropping weights also changes what a model computes before training.
 - **Deep networks.** All theorems are for fixed features. Kernels of a deep network
@@ -1208,7 +1212,8 @@ points between `√K[i, i]` and the damage of pruning the smallest weights was 0
   not in a smaller change of features (**measured**). Why that kernel changes with width is
   **open**.
 - **The limits of infinite width** (`1/π`, 0.9095) and the mean ratio
-  `√(2/(π × dimension))` are **recollected** or **argued**, and measured.
+  `√(2/(π × dimension))` are from the literature ([@cho2009kernel], read in the paper) and
+  **argued**, and both are measured.
 - **A small learning rate at matched loss** (H4) is **measured** only, with plain
   full-batch gradient descent; momentum, Adam and weight decay were not tried.
 
@@ -1310,5 +1315,6 @@ The bounds are elementary facts of linear models and most remedies are known; th
 - [@evron2022catastrophic]
 - [@cho2009kernel]
 - [@mirzadeh2022wide]
+- [@saha2021gradient]
 
 Previous: [Benign overfitting](../benign-overfitting/README.md) · Next: [The dimpled manifold](../the-dimpled-manifold/README.md)

@@ -26,7 +26,8 @@ further than `reach` away is sent exactly to that label.
 and 1 once on the way up and once on the way down, and it repeats every
 `2π`. Stand anywhere. The inputs within `π` of you make up one full
 wave, so every height in the band is hit. So `sin(x)` covers the band
-from −1 to 1 within `π`.
+from −1 to 1 within `π`. Here −1 and 1 are heights on the output axis, and
+`π` and `2π` are distances on the input axis.
 
 Now take `sin(8x)`. Its waves are eight times narrower, so it covers the
 same band within `π / 8`, about 0.39. A squigglier curve has a smaller
@@ -130,9 +131,19 @@ small reach whose vertical error is not small has to be steep.
 ## What is not shown
 
 - **That the warp is nice.** The theorem gives some way to move the
-  inputs. It does not say the moved inputs vary smoothly.
+  inputs. It does not say the moved inputs vary smoothly. What stands in
+  the way: the proof picks, at each input on its own, one input that hits
+  the label, and nothing ties the picks together. The stronger statement is
+  also false in general. For the model `sin(x)` and the target that is 0.5
+  everywhere, the inputs that hit are separate points, so a warp that varies
+  continuously stays at one of them, and it then moves far inputs further
+  than any fixed reach (**argued**).
 - **That training finds it.** Whether gradient descent discovers this
-  shift is an open question.
+  shift is an open question. What stands in the way: no theorem on this
+  page speaks of gradient descent, and the warp is one move for each input,
+  not a set of weights. There is nothing to train until a family of warps
+  with parameters is chosen, and by the example above a family that is
+  continuous in the input cannot always be exact (**open**).
 
 ## A side road: the tube identity
 
@@ -168,8 +179,11 @@ measurement. The Lean theorems cover any model that covers its labels.
    large can its vertical error be at a data point with a label in range?
 3. The model is the constant 0. Which label ranges does it cover?
 
-**Answers.** (1) `π / 20`, about 0.16. (2) At most `√5 × 0.01`, about
-0.022. (3) Only the range holding the single label 0.
+**Answers.** (1) `π / 20`, about 0.16, a distance on the input axis. (2) The
+reach 0.01 is a distance on the input axis and the slope 2 is output per unit
+of input, taken here as plain numbers: the error, a height on the output
+axis, is at most `√5 × 0.01`, about 0.022. (3) Only the range holding the
+single label 0.
 
 **Where it comes from** (recollected): the mean of a non-negative quantity as the mass above each level, added over all levels, is the layer cake representation [@lieb2001analysis].
 

@@ -1239,7 +1239,9 @@ weights, 2500 steps, each model at most 60 seconds.
   attention stack was above 95 percent at step 100, on all three seeds; at the steps all three models of a seed
   reached (500, 300, 600) the gap was 83, 85 and 83 points, so L3 (at least 20) holds there. **Not tested:** L1,
   and whether the fall at step 2500 repeats. Only one attention run got to step 2500 (seed 1, 99.6 percent, no
-  fall), and no transformer run did; up to where they stopped, all three transformers were below 19 percent. The
+  fall), and no transformer run did; up to where they stopped, all three transformers were below 19 percent.
+  **Failed as written:** the transformer was predicted to reach 90 percent within the run on at least two seeds, and
+  none did (the notebook prints this one as not tested, a rule that the predictions file does not have). The
   new predictions call a gap of 32 points an artefact if two seeds show more than 60 at the last step reached.
   That is met, but those steps come long before the fall, where the first run also showed 83, so it says nothing
   about step 2500.

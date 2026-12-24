@@ -159,8 +159,11 @@ def run_lean(program: str = LEAN_PROGRAM) -> list[str]:
     with tempfile.TemporaryDirectory() as folder:
         scratch = Path(folder) / "PrintAxioms.lean"
         scratch.write_text(program, encoding="utf-8", newline="\n")
+        # Through the lock of the Lean build: one Lean process at a time on a shared machine. The lock prints
+        # its own lines, which the search for START and END below skips.
         result = subprocess.run(
-            ["lake", "env", "lean", str(scratch)],
+            [sys.executable, str(ROOT / "scripts" / "machine_lock.py"), "lake", "run", "--",
+             "lake", "env", "lean", str(scratch)],
             cwd=LEAN_DIR,
             capture_output=True,
             text=True,

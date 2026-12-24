@@ -12,7 +12,7 @@
 
 **How to read this page.** Sections 1 and 2 give the idea and an example by hand. Sections 3 to 9 are the theorems: plain words, the Lean statement, why it is true, a measured picture. The theorem that rests on the most others comes first, so you read from the top down and Section 9 is the bottom step. Sections 10 and 11 measure what is not proved. Section 12 says what to do with it. Read a theorem's plain words first and its Lean statement only if you want the exact hypotheses.
 
-**Prerequisites.** The idea of an average (a mean) over random draws. The chapters [Two distances](../two-distances/README.md) and [How to read a proof here](../../reading-the-proofs/reading-a-proof/README.md).
+**Prerequisites.** The idea of an average (a mean) over random draws. The chapters [Two distances](../two-distances/README.md) and [How to read a proof here](../../reading-the-proofs/reading-a-proof/README.md). The words vertical error, nearest distance and residual are drawn in [Preliminaries: the words, with pictures](../../front-and-back-matter/preliminaries/README.md).
 
 **Markers.** Each claim is marked **proved** (a Lean theorem, named), **measured** (from a notebook), **argued** (a reason in words, or arithmetic not in Lean), **recollected** (from the literature, not checked here) or **open**.
 
@@ -38,6 +38,10 @@ The distribution of the output at one single input is called the one-point **mar
 The two are not alike draw by draw. On 100 data points the flat model's loss has a spread of 0.30 from draw to draw and the jagged one's 0.07, around the same average (**measured**, 50,000 draws).
 
 ## 2. An example you can do by hand
+
+Outputs and labels are heights on the output axis, plain numbers with no
+physical unit. A squared error is in output units squared, a width is a count
+of hidden units, and a chance is a share of the draws.
 
 **Two coins.** A flat model flips one coin, +1 or −1, and outputs it everywhere. A jagged model flips a fresh coin at every input. Take a data point with label 0.5. In both models the output there is +1 or −1 with equal chance. The squared error is
 
@@ -404,7 +408,7 @@ Sections 3 to 5 are about one hidden layer. A practitioner wants to know about d
 ![Two sets of horizontal bars for eight networks. Squared error at step 0 lies close to the dotted line at 1.5 for every network. Absolute error runs from 0.945 to 0.986: lowest for the narrow and deep ReLU networks.](start-across-structures.png)
 
 - Squared error is the same: every network is within 0.025 of 1.5, on both targets (prediction H1a, passed). That a deeper ReLU network with this scaling keeps its mean square at every depth [@he2015delving] is **proved** [below](#also-proved-two-moments-any-depth-and-the-output-bias).
-- The sine networks of frequency 1 and 12 have a mean slope 11.8 times apart and absolute errors 0.0017 apart (H1c, passed). Their phases are uniform, so their marginals agree by the argument of Section 6 (**argued** for a sum of sines; the Lean theorem is about one sine).
+- The sine networks of frequency 1 and 12 have a mean slope 11.8 times apart and absolute errors 0.0017 apart (H1c, passed). Their phases are uniform, so their marginals agree by the argument of Section 6 (for a sum of sines with independent uniform phases see [What is not shown](#what-is-not-shown)).
 - The control, weights drawn with no scaling, gives an error about 10⁸ times larger at 4 layers of 256 than at 1 layer of 4.
 - The prediction that absolute error would differ across networks by more than 0.05 **failed** (H1b): the spread was 0.040. The narrow and deep networks do sit lower, by more than their standard errors, which is a reading made after the run. It fits the picture of Section 3: matched mean square does not mean matched shape.
 
@@ -555,13 +559,15 @@ The squiggly line theorem says a squiggly curve passes near any data. This page 
 
 ## What is not shown
 
-- **Losses that are not of `label − output`.** Cross-entropy is covered by no theorem here (**argued**, and measured on two models).
-- **That the nearest distances differ under equal marginals.** Section 6 measures it for sines. No Lean theorem on this page compares two nearest distances.
-- **Depth.** The mean square of the output is **proved** at every depth for ReLU layers without biases. The theorems about labels and sines are for one hidden layer.
-- **Biases on the output, and initialisation fitted to data.** Both are outside the statements. The `1 / (3 × width)` excess and the value 0.407 are **argued** and measured.
-- **Sums of random-phase sines.** The Lean theorems are about one sine or one wave with one random phase.
-- **Widths do not share marginals.** A real network at two widths has different output shapes; only the mean and mean square agree (Section 3). The lemma of Section 8 does not apply across widths.
-- **Anything after step zero.** Section 11 is measurement only, on one small task, with one learning rate and one seed of the random generator. **Open**: a theorem for the change in expected loss at the first step.
+Each item says what stood in the way.
+
+- **Losses that are not of `label − output`.** Cross-entropy is covered by no theorem of Sections 7 to 9 (**argued**, and measured on two models). Nothing mathematical stands in the way: the step of Section 9 should work for any measurable function of the label and the output (**argued**). The statements were written for losses of the residual, the repository's type for a regression loss.
+- **That the nearest distances differ under equal marginals.** Section 6 measures it for sines, and no Lean theorem on this page compares two nearest distances. For equal marginals in general the claim is false as written: two copies of one model have equal distances. For sines, [The theorem for sines](../the-sine/README.md) proves that the expected nearest distance goes to zero as the frequency grows (**proved**, `expected_nearest_distance_of_sine_goes_to_zero`). A strict comparison of two named frequencies also needs a positive lower bound on the expected distance at the lower one; the floor of the chapter [Slope](../slope/README.md) gives one at each phase, and its average over the phase is not written in Lean.
+- **Depth.** The mean square of the output is **proved** at every depth for ReLU layers without biases. The squared error against a label also needs a mean output of zero, which should follow from the sign symmetry of the last weights (**argued**) and is not stated as a theorem. Other losses need equal marginals, and networks of different depths need not have them (Section 10).
+- **Biases on the output, and initialisation fitted to data.** That an independent bias of mean zero adds its mean square is **proved** (above). The `1 / (3 × width)` excess and the value 0.407 are **argued** and measured: they are the mean square of a uniform draw and a hidden mean square of one input law, and neither integral is written in Lean. For an initialisation fitted to the data, the statements average over a draw made without seeing the data, so a claim would first have to name the fit.
+- **Sums of random-phase sines.** The theorems of this page are about one sine or one wave. For a sum whose phases are independent and uniform, the average of anything computed from the phased waves is the same at every input and for all frequencies (**proved**, `average_over_uniform_random_phases_is_the_same_at_every_input` in [`VariantRows.lean`](../any-function/VariantRows.lean)). What is not proved is that the nearest distance of such a sum falls: the reach of a single sine comes from its period, and waves whose frequencies have no common period have none to use.
+- **Widths do not share marginals.** This one is not a missing proof: the claim of equal marginals across widths is false (Section 2 has widths 1 and 4 with absolute errors 1 and 0.75). A real network at two widths has different output shapes, only the mean and mean square agree (Section 3), and the lemma of Section 8 does not apply across widths.
+- **Anything after step zero.** Section 11 is measurement only, on one small task, with one learning rate and one seed of the random generator. **Open**: a theorem for the change in expected loss at the first step. What stands in the way: the change depends on the errors at all inputs together and on the kernel between them, both random, so one-point marginals no longer settle it, and no theorem here describes a gradient step of this network. Which structure is ahead also depends on the data (Section 11), so no ordering can be proved for all data.
 
 ## Why this page has no row in the variants table
 

@@ -13,6 +13,15 @@ note [`README.md`](../mixing-graphs-diffusion-augmentation/README.md).
 > networks, diffusion schedules, augmentation,
 > guidance](../mixing-graphs-diffusion-augmentation/README.md) has the statements in full.
 
+## Preliminaries
+
+You need these words first:
+
+- weighted average, or blend: see the chapter [Averages](../../a-map/averages/README.md);
+- token, share and merging: see the chapter [Attention](../../fundamentals-attention/attention/README.md);
+- model, label and prediction: a rule from inputs to outputs, the true number, and the model's guess;
+- [slope](../../front-and-back-matter/preliminaries/README.md#slope): how much the output changes for each unit the input moves.
+
 ## The idea
 
 The chapter [Attention](../../fundamentals-attention/attention/README.md) showed that tokens under attention are pulled together, and
@@ -34,27 +43,28 @@ two facts about averages themselves.
 
 ## An example you can do by hand
 
-**Graph.** Three nodes. Every weight is at least `weight_floor` = 0.2, and
-each row of weights adds to one, for instance 0.5, 0.3, 0.2. The values
-range from 0 to 10. One layer leaves two nodes at most
-`1 − 3 × 0.2 = 0.4` times the range apart, so 4. After three layers,
-`0.4^3 = 0.064` times 10, so 0.64.
+**Graph.** Three nodes. Every weight is a share, with no unit, at least `weight_floor` = 0.2, and
+each row of weights adds to one, for instance 0.5, 0.3, 0.2. Each node holds a value, a number on
+one scale, and the values range from 0 to 10. One layer leaves two nodes at most
+`1 − 3 × 0.2 = 0.4` times the range apart, so 4 on the scale of the values. After three layers,
+`0.4^3 = 0.064` times 10, so 0.64 on that scale.
 
-**Noising.** Each step keeps `1 − noise_rate` of the signal and adds
-`noise_rate` of fresh noise. With `noise_rate` = 0.1, after ten steps the
+**Noising.** The signal's share and the noise's share are parts of the variance, with no unit.
+Each step keeps `1 − noise_rate` of the signal and adds
+`noise_rate` of fresh noise. With `noise_rate` = 0.1, a share per step, after ten steps the
 signal's share is `0.9^10`, about 0.35, and the noise's share is 0.65.
 
 ![Diagram of mixing, a schematic drawn by a script from the chapter's numbers. Left: a 3 by 3 table of weights whose rows add to 1 with every weight at least 0.2. Middle: the values of three nodes over three layers inside grey bars of 10, 4, 1.6 and 0.64, the bound 10 times 0.4 per layer. Right: the signal's share 0.9 to the power of the steps against the noise's share, 0.35 and 0.65 after ten steps. The node values and rows other than 0.5, 0.3, 0.2 are illustrative.](../../fundamentals-convolution/convolution/diagram-mixing-graph-and-noise.png)
 
 *Diagram of the graph and noising examples above, drawn from their numbers by `book/fundamentals-convolution/convolution/diagrams.ipynb`; it is a schematic, not a measurement. The first row of the table, the weight floor, the range and the noise_rate are the text's; the node values 0, 5 and 10 and the other two rows are an illustration. Look at the middle panel: the nodes are pulled together and never leave the shrinking grey bar. On the right the signal's share falls by a factor of 0.9 per step.*
 
-**Guidance.** Without the prompt the model predicts 1, with it 2, and the
-guidance strength is 1. The guided prediction is `2 × 2 − 1 × 1 = 3`. The
-prompt alone moves the prediction by 1, and guidance moves it by 2, which
-is `1 + 1` times as far. And 3 is not between 1 and 2.
+**Guidance.** The predictions are heights on the output axis. Without the prompt the model predicts 1,
+with it 2, and the guidance strength is 1, a multiplier with no unit. The guided prediction is
+`2 × 2 − 1 × 1 = 3`. The prompt alone moves the prediction by a height of 1, and guidance moves it
+by 2, which is `1 + 1` times as far. And 3 is not between 1 and 2.
 
-**Median.** Labels 1, 2 and 100. The mean is 34.3. A median is 2. Squared
-error is least at 34.3, absolute error at 2.
+**Median.** Labels 1, 2 and 100, heights on the output axis. The mean is the height 34.3. A median
+is the height 2. Squared error is least at 34.3, absolute error at 2.
 
 ## The statement
 
@@ -270,7 +280,11 @@ jupyter nbconvert --to notebook --execute --inplace book/connection-to-ensembles
 (`guidance_is_not_an_average`). (3) `0.5^3 = 0.125`
 (`signal_share_after_many_noising_steps`).
 
-**Where it comes from** (recollected): oversmoothing in graph networks [@oono2020oversmoothing], the noising process of diffusion [@ho2020denoising], classifier-free guidance [@ho2022guidance] and the baseline of policy gradients [@williams1992reinforce].
+**Where it comes from** (each read in the paper): oversmoothing in graph networks, an exponential loss
+of information with depth shown for graph convolutional networks under a condition on their weights
+[@oono2020oversmoothing]; the noising process of diffusion [@ho2020denoising]; classifier-free
+guidance, with the same two weights [@ho2022guidance]; and the baseline of policy gradients, which
+leaves the average update unchanged [@williams1992reinforce].
 
 ## Our contributions
 

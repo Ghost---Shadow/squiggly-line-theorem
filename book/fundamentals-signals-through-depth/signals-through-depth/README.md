@@ -35,6 +35,8 @@ theorem's plain words first and its Lean statement only if you want the exact hy
 [Layers as polarizers](../../connection-to-exotic-hardware-light-and-rubber/polarizers/README.md),
 [One factor, again and again](../../a-map/one-factor/README.md) and
 [The slope of a network](../../connection-to-the-shape-of-a-network/the-slope-of-a-network/README.md).
+The words *slope* and *strength* also have pictures in
+[Preliminaries: the words, with pictures](../../front-and-back-matter/preliminaries/README.md).
 
 **Markers.** Each claim is marked **proved** (a Lean theorem, named), **measured** (from the notebook),
 **argued** (a reason in words), **recollected** (from the literature, not checked here) or **open**.
@@ -52,9 +54,10 @@ The rest of this page is the detail.
 ## 1. The idea
 
 For a long time deep networks were hard to train. The signal died on its way through the layers, or it
-blew up, and the gradient did the same on its way back (**recollected** [@pascanu2013difficulty]). The cures
-were careful starting weights, skip connections and normalisation (**recollected**
-[@glorot2010understanding; @he2015delving]).
+blew up, and the gradient did the same on its way back (Pascanu, Mikolov and Bengio study this for
+recurrent networks, through time [@pascanu2013difficulty], read in the paper). Among the cures are careful
+starting weights ([@glorot2010understanding; @he2015delving], read in the papers), skip connections and
+normalisation ([@he2016deep; @ioffe2015batch], read in the papers).
 
 In the picture of [Layers as polarizers](../../connection-to-exotic-hardware-light-and-rubber/polarizers/README.md)
 this is one piece of arithmetic. Suppose each layer multiplies the size of the signal by a **gain**. After
@@ -67,6 +70,13 @@ this is one piece of arithmetic. Suppose each layer multiplies the size of the s
 number is an assumption, tested in Section 15.)
 
 ## 2. An example you can do by hand
+
+**Units.** A gain is a size after over a size before, so it has no unit, and
+so has `gain ^ layers`. A signal and its square are in the unit of an
+activation and that unit squared. A weight turns one activation into another
+of the same unit, so a weight and its variance have no unit, and
+`inputs × variance × 1/2` is a pure number. The answers in Check yourself are
+shares, slope limits and variances, so none of them has a unit.
 
 A gain of 0.9 sounds harmless. Over 50 layers it gives `0.9 ^ 50`, about 0.0052. The proved bound is
 `exp(−50 × 0.1) = exp(−5)`, about 0.0067, and 0.0052 is below it. A gain of 1.1 over 50 layers gives
@@ -373,7 +383,8 @@ use the fold theorem, and it takes two facts on trust: that the variances of the
 weights of mean zero) and that the fold keeps half. The first is **proved** for one unit and the second
 for symmetric weights ([below](#also-proved-one-unit-layers-of-norm-g-and-weighted-sigmoid-stacks)).
 **Variance** is the mean squared size of a random weight about its mean. This is He initialisation
-(**recollected** [@he2015delving]; [@glorot2010understanding] is the version without a fold).
+([@he2015delving], read in the paper; [@glorot2010understanding], read in the paper, is the version
+without a fold).
 
 ![Three panels. Left: the relative error of kept plus mirror against the square is zero for a fold and large for a leaky fold. Middle: the kept share is one half for normal, uniform, coin and Laplace signals and about 0.92 for a shifted signal. Right: the gain of a ReLU unit against its number of inputs is 1 at variance 2 over n, one half at 1 over n, and close to n when all weights are one shared number.](fold-and-he.png)
 
@@ -479,8 +490,8 @@ leak 1.5 went above 1, leak −0.2 had falling pairs, and leak 0 merged 25% of t
 
 **In plain words.** Divide a linear layer by its own size (the most it stretches any input, its largest
 singular value). The result has size at most one, exactly one if the layer is not zero, and slope at most
-one. This is spectral normalisation: a cap on the gain put in by hand (**recollected**, as in a Wasserstein
-critic).
+one. This is spectral normalisation: a cap on the gain put in by hand, as Miyato and others do for the
+discriminator of a GAN ([@miyato2018spectral], read in the paper).
 
 ```lean
 theorem normalised_layer_size_is_at_most_one
@@ -526,7 +537,8 @@ dividing by the largest eigenvalue magnitude gave a size above 1 in 100% of the 
 **In plain words.** In reinforcement learning a sweep of updates replaces each state's value by the reward
 now plus the discount, below one, times the average value of where you go next. Two guesses at the values
 differ after one sweep by at most the discount times what they did, so after `n` sweeps by `discount ^ n`.
-Every starting guess is pulled to the same answer (**recollected**: the Bellman equation). The update forgets
+Every starting guess is pulled to the same answer, the solution of the Bellman equation (Bellemare, Dabney
+and Munos 2017 state this contraction [@bellemare2017distributional, section 2], read in the paper). The update forgets
 where it started at the rate a signal dies. The slope here is in the space of value tables, not of inputs.
 
 ```lean
@@ -569,7 +581,8 @@ and an average is at most the largest.
 
 **Measured** (200 chains for each discount, up to 100 sweeps): no gap passed the bound. With rows that add
 up to 1.3 (control: not chances) it was broken. The sweep that takes the **best** action is not in the
-theorem (**recollected** to have the same factor). It held in 200 of 200 random decision processes, and
+theorem (it is a contraction too, as the same section of [@bellemare2017distributional] states, read in the
+paper). It held in 200 of 200 random decision processes, and
 half the factor was broken in all 200 (control).
 
 > **Key takeaway.** A discount is a gain below one chosen on purpose.
@@ -667,8 +680,10 @@ The gradient follows the signal here: **measured**, not proved.
 
 **tanh, above one.** The forward signal did **not** blow up. It levelled off at the fixed point `q*` of
 `q = gain² × E[tanh(√q z)²]`, with `z` standard normal. The gradient did grow, at the rate
-`√χ`, `χ = gain² × E[(1 − tanh²(√q* z))²]` (**recollected**: the mean field theory of
-[@poole2016exponential]; the numbers here are computed by quadrature):
+`√χ`, `χ = gain² × E[(1 − tanh²(√q* z))²]`. The fixed point and `χ` are the mean field theory of Poole and
+others ([@poole2016exponential], read in the paper), and that the squared gradient grows by `χ` for each layer
+going back, in layers of equal width, is from Schoenholz and others ([@schoenholz2017deep], read in the paper).
+The numbers here are computed by quadrature:
 
 | gain | output size at layer 100 | `sqrt(q*)` | `sqrt(q*) / gain` | backward slope | `log √χ` |
 |---|---|---|---|---|---|
@@ -836,9 +851,9 @@ theorem the_gradient_through_the_stack_is_at_most_gain_to_the_depth_times_the_gr
 
 **Why it is true.** Slopes multiply, and the gradient comes back through the transpose of the derivative, which has the same norm. At a kink, where there is no derivative, Lean takes it to be zero.
 
-![Gradient at the input over gradient at the top against depth, on a log axis. Random matrices of norm 1.2 with ReLU gates stay far under the line 1.2 to the depth, rotations of norm 1.2 lie on it, and rotations of norm 1.5 pass it.](layers-of-norm-g.png)
+![Gradient at the input over gradient at the top against depth, on a log axis. Random matrices of norm 1.2 with ReLU gates stay far under the line 1.2 to the depth, rotations of norm 1.2 lie on it, and random matrices of norm 1.5 with gates (the control) also stay under it.](layers-of-norm-g.png)
 
-**Measured** ([`layers_of_norm_g.ipynb`](layers_of_norm_g.ipynb), depths 1 to 20, one seed, [prediction](PREDICTIONS-layers-of-norm-g.md)). No random stack passed the bound, as the proof says it cannot. The control is not the one the prediction named: the notebook breaks the bound with rotations without ReLU gates, which pass it by construction. Random matrices of norm 1.5 with gates, as the prediction reads, were not run by the notebook, so that control does not count as held.
+**Measured** ([`layers_of_norm_g.ipynb`](layers_of_norm_g.ipynb), depths 1 to 20, one seed, [prediction](PREDICTIONS-layers-of-norm-g.md)). No random stack of norm 1.2 passed the bound, as the proof says it cannot: the largest reached 0.65 of it. Rotations of norm 1.2 lie on the line, which is by construction. **The control failed.** The prediction said that random matrices of norm 1.5 with ReLU gates break the bound of 1.2 in at least one stack. They broke it at no depth from 1 to 20 (200 stacks at each); the largest reached 0.84 of the bound, at depth 1. The gates and the random directions lose more than the extra norm adds, so these draws do not show that the check can reject a stack of too large a norm.
 
 > **Key takeaway.** A norm cap on each layer caps the growth of signal and gradient; it gives no floor.
 
@@ -879,13 +894,15 @@ as one gain per layer, and the **fold** of
   size of any gradient, and the rate at which it shrinks are measured, not proved.
 - **The symmetry of the signal** is assumed by `fold_keeps_half_of_a_symmetric_signal`.
 - **The finite width drift** (`−5L / (4 width)`) is argued and measured.
-- **The mean field rates for tanh** are recollected and measured.
+- **The mean field rates for tanh** are taken from the two papers and measured, not proved here.
 - **Pooling over more than two lines** is argued.
 - **Recurrent networks.** The same count applies to steps in time. It is written out for the memory cell of
   an LSTM in [`Residual.lean`](../../fundamentals-skips-and-normalisation/skips-and-normalisation/Residual.lean)
   and not for a plain recurrent network.
-- **The best action** in a sweep of values is recollected and measured. **Value updates with a network** in
-  place of a table can fail (**recollected**: the "deadly triad"). **Open** here.
+- **The best action** in a sweep of values is taken from the literature and measured, not proved here.
+  **Value updates with a network** in place of a table can fail when they also learn from their own guesses
+  and from data of another policy, the "deadly triad" of Sutton and Barto (as told by van Hasselt and others
+  [@vanhasselt2018deadly], read in the paper). **Open** here.
 - **Training.** One seed, one task, one width, plain gradient descent. No statement about other optimisers,
   normalisation or skips.
 
@@ -944,9 +961,15 @@ No new result: vanishing and exploding signals, their cures and the mean field r
 
 ## Bibliography
 
+- [@bellemare2017distributional]
 - [@glorot2010understanding]
 - [@he2015delving]
+- [@he2016deep]
+- [@ioffe2015batch]
+- [@miyato2018spectral]
 - [@pascanu2013difficulty]
 - [@poole2016exponential]
+- [@schoenholz2017deep]
+- [@vanhasselt2018deadly]
 
 Previous: [Depth against width](../../fundamentals-depth-against-width/depth-against-width/README.md) · Next: [The shortest trip](../../fundamentals-the-shortest-trip/the-shortest-trip/README.md)

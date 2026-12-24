@@ -11,6 +11,18 @@ note [`README.md`](../counting-six-fingers/README.md).
 > **Where it fits.** An application of averages and slope limits. [Counting: why a model can draw six
 > fingers](../counting-six-fingers/README.md) has it in full.
 
+## Preliminaries
+
+You need these words first:
+
+- read-out: the number a model reports, here a count;
+- [slope](../../front-and-back-matter/preliminaries/README.md#slope) and slope limit: how much the output changes for each unit the input moves.
+  See the chapter [Slope](../../the-squiggly-line-theorem/slope/README.md);
+- average, and a head that averages with shares: see the chapters [Averages](../../a-map/averages/README.md)
+  and [Attention](../../fundamentals-attention/attention/README.md);
+- ideal denoiser: see the chapter
+  [Ensembles and the ideal denoiser](../../connection-to-ensembles-and-diffusion/ensembles-and-the-denoiser/README.md).
+
 ## The idea
 
 Image models make a recognisable kind of mistake. A hand has six
@@ -33,23 +45,24 @@ the proofs describe.
 
 ## An example you can do by hand
 
-**A half on the way.** A read-out says 5 at the start of a path and 6 at
+**A half on the way.** A read-out says 5 fingers at the start of a path and 6 at
 the end, and changes smoothly in between. Say it is
-`5 + fraction × fraction`. At `fraction = 0.707` the square is about 0.5,
+`5 + fraction × fraction`, where `fraction` is the part of the path walked, from 0 to 1. At `fraction = 0.707` the square is about 0.5,
 so the read-out says 5.5. Whatever the read-out is, if it is continuous
 it hits 5.5 somewhere.
 
 **A blend of hands.** Describe each hand by two numbers: its finger
-count and one other feature. Hand A is `(5, 0)` and hand B is `(6, 2)`.
+count and one other feature, which has no unit. Hand A is `(5, 0)` and hand B is `(6, 2)`. Distances
+below are in this plane of the two numbers.
 The noisy input `(7.5, 0)` is at distance 2.5 from A, since
 `7.5 − 5 = 2.5`. It is at distance `√(1.5² + 2²) = √6.25 = 2.5` from B.
 So it is equally far from both. The ideal denoiser returns half of each:
 `½ × ((5, 0) + (6, 2)) = (5.5, 1)`. The finger count is 5.5. This is the
 same whatever the noise level.
 
-**The price of a jump.** A model says 5 at one image and 6 at another
-image at distance 0.2. Its slope is at least `1 / 0.2 = 5`. If the two
-images are at distance 0.01, the slope is at least 100.
+**The price of a jump.** A model says a count of 5 at one image and 6 at another
+image at distance 0.2, a distance between inputs. Its slope is at least `1 / 0.2 = 5` counts per unit
+of that distance. If the two images are at distance 0.01, the slope is at least 100.
 
 ![Diagram of the example, a schematic drawn by a notebook from the chapter's numbers: a read-out `5 + fraction × fraction` rising from 5 to 6 and passing through 5.5 at fraction 0.707; hand A (5, 0), hand B (6, 2) and the noisy input (7.5, 0) with both distances 2.5 and the midpoint (5.5, 1); and two images 0.2 apart needing slope at least 5 and 0.01 apart needing slope at least 100.](../../fundamentals-bias-and-variance/bias-and-variance/diagram-counting-three-steps.png)
 
@@ -243,7 +256,8 @@ These are checks of small cases by measurement, not proofs. Run it with
 least 1, so the slope limit is at least `1 / 0.05 = 20`
 (`sharp_count_costs_slope`).
 
-**Where it comes from** (recollected): the ideal denoiser of a finite data set as a softmax weighted average of its points is stated in [@karras2022elucidating].
+**Where it comes from** (read in the paper): the ideal denoiser of a finite data set as a mean of its points,
+weighted by Gaussian densities and so a softmax weighted average, is equation 57 of [@karras2022elucidating].
 
 ## Our contributions
 

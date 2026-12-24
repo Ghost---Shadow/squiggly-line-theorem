@@ -72,8 +72,9 @@
     evaluations, so the two numbers and the size of the gap are unsettled). Over three seeds cut short by time, the
     plain stack stayed below 18 percent and the attention one was above 95 from step 100; the
     transformer's 99.2 was not tested again (**measured**). So the look-up verdicts are
-    still not settled: the gap held at steps 300 to 600 (83 to 85 points), and the jump at
-    the last step was not tested. More channels do not widen the window, and at a fixed kernel width no
+    still not settled: the gap held at steps 300 to 600 (83 to 85 points), the prediction that
+    the transformer would reach 90 percent within the run on two seeds **failed** (none did),
+    and whether the fall at the last step repeats was not tested. More channels do not widen the window, and at a fixed kernel width no
     single layer, with any number of channels, computes what two or more layers do
     (**proved**).
   - **Verdict:** agrees.

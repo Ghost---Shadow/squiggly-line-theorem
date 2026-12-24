@@ -17,6 +17,20 @@ book depends on its proofs.
 > **Where it fits.** A tool of the map and an aside into hardware. [A trained plate between two
 > polarizers](../polarizer-classifier/README.md) builds a classifier from it.
 
+## Preliminaries
+
+You need very little first:
+
+- a ReLU layer and its folds, from the chapter [Folds](../../connection-to-the-wind-tunnel/folds/README.md);
+- a linear map, a table of numbers that multiplies a list, as in
+  [the feature matrix](../../front-and-back-matter/preliminaries/README.md#the-feature-matrix-a);
+- the cosine and sine of an angle.
+
+The words of optics are fixed here. The **amplitude** or length of light is the size of its vibration, and
+this page also calls it the strength. The **brightness** is the square of the amplitude. An **axis** is the
+direction a polarizer lets through. This is not the strength of a pattern in the chapter
+[The kernel](../../why-networks-obey-it/the-kernel/README.md).
+
 ## The main claim
 
 > A layer of a network turns its input and keeps a part of it, as a polarizer does with light. A
@@ -115,6 +129,9 @@ older LCD screens, is that limit built as a device (**recollected**).
 
 Split the 90° turn into `plate_count` equal steps. The length that arrives is
 `cos(90° / plate_count) ^ plate_count`, and the path gets longer as plates are added:
+
+The turns are a count. The length that arrives is a share of the incoming amplitude, the brightness a
+share of the incoming brightness, and the path is measured with the incoming amplitude as one unit.
 
 | Turns | Length that arrives | Brightness that arrives | Length of the path |
 |---|---|---|---|
@@ -320,11 +337,11 @@ by their total first, so a brighter lamp changes nothing. They are
 multiplied by 100 because shares differ by only a few hundredths, and
 softmax barely reacts to differences that small.
 
-An example by hand. Say the correct window holds 0.12 of the light in the
-windows and the other nine hold the rest equally, 0.098 each. The scores
-are 12 and 9.8. The chance softmax gives the correct digit is
-`1 / (1 + 9 × exp(9.8 − 12))`, about 0.51, and the loss is `−ln(0.51)`,
-about 0.68. Move the correct share up to 0.20 and the chance is 0.9999.
+An example by hand. Say the correct window holds a share of 0.12 of the light in the
+windows and the other nine hold the rest equally, a share of 0.098 each. The scores,
+which have no unit, are 12 and 9.8. The chance softmax gives the correct digit is
+`1 / (1 + 9 × exp(9.8 − 12))`, a probability of about 0.51, and the loss is `−ln(0.51)`,
+about 0.68 (a number with no unit). Move the correct share up to 0.20 and the chance is 0.9999.
 So the plate does not need to put most of the light in the correct
 window. It needs that window to be a little ahead.
 
@@ -457,6 +474,14 @@ light behind a turning plate, that a lamp turns the device into a plain
 linear classifier, and plates as surfaces (the file has light along a line).
 The file ends with the list of what is planned, under "To do".
 
+What stood in the way. The work was planned and not attempted: no step of it
+is known to be false, and no missing piece of Mathlib has been identified.
+The gap needs its own definition first, a factor for each spatial frequency
+of the wave, and it is the largest item of the list. The shares of light need
+a definition of the brightness of one wave at a point. The lamp needs a
+definition of light in which brightness adds. Surfaces need the shifts in two
+directions.
+
 ## Rubber discs instead of a printed plate
 
 *The idea of this section comes from [Steve Mould's video on photoelastic discs](https://www.youtube.com/watch?v=FaxbxdI64UM).*
@@ -475,9 +500,10 @@ upright polarizer sits behind the plate, so only the up part reaches the
 screen. Take the axis at 22.5°.
 
 - A printed polarizer plate at 22.5° passes an up part of
-  `cos(22.5°) × sin(22.5°) = 0.354`, so a light of `0.354² = 0.125`.
-- A disc squeezed to half a wave (`delay = PI`) at the same axis passes
-  `sin(2 × 22.5°)² × sin(PI / 2)² = 0.5`.
+  `cos(22.5°) × sin(22.5°) = 0.354` of the incoming amplitude, so a share of
+  `0.354² = 0.125` of the incoming brightness.
+- A disc squeezed to half a wave (`delay = PI` radians) at the same axis passes
+  `sin(2 × 22.5°)² × sin(PI / 2)² = 0.5` of the incoming brightness.
 
 The disc puts four times the light on the screen.
 
@@ -583,7 +609,8 @@ and columns. The animation is drawn by
 friction, and it is simulated, not built. The link between a
 force and the `delay` is taken as given: any `delay` from 0 to one whole
 wave can be set. The measured numbers come from the simulation, not from
-rubber.
+rubber. No proof removes these limits: they are statements about a material,
+and only an experiment on real discs can test them.
 
 ## Run it yourself
 
@@ -638,7 +665,10 @@ brightness, the square of the light. The theorem above is about one point of
 the plate. For light that travels, Lean has the facts in
 [What a gap can and cannot do](#what-a-gap-can-and-cannot-do), which hold
 for any gap. The gap of the simulation itself, and so every measured number
-here, is not in Lean.
+here, is not in Lean. What stands in the way: the gap of the simulation has
+not been written in Lean, and the measured accuracies are outcomes of training
+runs, which no theorem about the optics predicts. The missing nonlinearity
+needs a device (a material that answers to brightness), not a proof.
 
 ## Left as an exercise for the reader
 
@@ -689,10 +719,10 @@ design with an LLM.
    another. How much of the strength leaves the three plates at each
    point, and what happens where light from the two points meets?
 
-**Answers.** (1) `cos(60°)`, one half. (2) At least `1 − PI² / 16`,
-about 0.38. One half is more than that, so yes. (3) No, unless a skip
+**Answers.** (1) `cos(60°)`, one half of the incoming amplitude. (2) At least `1 − PI² / 16`,
+about 0.38 of the incoming amplitude. One half is more than that, so yes. (3) No, unless a skip
 connection carries something round layers 3 to 7. The chapter [Three ways to combine slope](../../a-map/combining-slope/README.md).
-(4) `sin(60°) / 2`, about 0.43, at the first, and `sin(300°) / 2`, about
+(4) `sin(60°) / 2`, about 0.43 of the incoming amplitude, at the first, and `sin(300°) / 2`, about
 −0.43, at the second. Equal strength and opposite sign, so they cancel.
 
 **Where it comes from** (recollected): stacks of plates trained by gradient descent to classify images are diffractive optical networks [@lin2018diffractive].

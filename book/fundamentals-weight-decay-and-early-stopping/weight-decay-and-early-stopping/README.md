@@ -32,6 +32,8 @@ says what to do. Read a theorem's plain words first and its Lean statement
 only if you want the exact hypotheses.
 
 **Prerequisites.** The chapters [The kernel](../../why-networks-obey-it/the-kernel/README.md) and [One factor, again and again](../../a-map/one-factor/README.md).
+The words *residual*, *strength*, *pattern* and *kernel* also have pictures in
+[Preliminaries: the words, with pictures](../../front-and-back-matter/preliminaries/README.md).
 
 **Markers.** Each claim is marked **proved** (a Lean theorem, named),
 **measured** (from a notebook), **argued** (a reason in words),
@@ -55,8 +57,8 @@ People who train models use three habits to keep them from fitting noise.
 stopping** ends training before the loss reaches zero. **Spare parameters**
 means using a model far bigger than the data needs. They look unlike each
 other. That early stopping acts as a regulariser, much like weight decay, is
-known (**recollected** [@yao2007early]). The weight-decay fit is what
-statisticians call ridge regression (**recollected** [@hoerl1970ridge]).
+known ([@yao2007early], read in the paper). The weight-decay fit is what
+statisticians call ridge regression ([@hoerl1970ridge], read in the paper).
 
 The chapter [The kernel](../../why-networks-obey-it/the-kernel/README.md) gives the way to see why. A **pattern** is a direction of the
 labels that the kernel only stretches; its **strength** `kernel_strength` is
@@ -85,6 +87,13 @@ points.
 ![Share fitted against strength of each of 30 kernel directions, on a log axis: early stopping after 40 steps and weight decay at the matching penalty follow their formulas and rise from near 0 to near 1 around the decay, early stopping a little above weight decay, while no decay fits every direction fully](weak-directions.png)
 
 ## 2. An example you can do by hand
+
+**Units.** The label, the model's answer and the error are heights on the
+output axis, and the weight is a number of weight units. The feature is
+output per weight unit, so the strength and `decay_strength` share a unit and
+`learning_rate` has the inverse one: the products `learning_rate × strength`
+and `learning_rate × decay_strength` have none. Shares have no unit, and
+`step_count` is a count of steps.
 
 One weight, one feature of size 2, so the kernel strength is `2 × 2 = 4`.
 The label is 10 and the weight starts at 0. The error at the start is 10.
@@ -1052,7 +1061,9 @@ most `1 / (1 + 20 × 0.5) = 1 / 11`. The matching decay is `1 / (0.05 × 20) = 1
 and `1 / (10 + 1) = 1 / 11` agrees, as `matching_penalty_gives_the_same_share`
 says. (3) By `weight_decay_is_spare_parameters`, `6 / (2 + 1) = 2` and
 `6 / (2 + 4) = 1`. (4) `0.09 / 0.18 = 0.5`, and the error is
-`0.09 × 0.09 / 0.18 = 0.045`.
+`0.09 × 0.09 / 0.18 = 0.045`. Here the shares have no unit, the move in (3) is
+a height on the output axis, and in (4) `a` is a height on the output axis, `σ`
+is the spread of the noise on the same axis and the error is a squared height.
 
 ## Key takeaways
 

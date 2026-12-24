@@ -20,11 +20,22 @@ are equivalent. I just want some connection, both have squiggly lines."
 That is all the chapter offers, and the last sections say exactly where it
 stops.
 
-One more thing to say before the start. The author of the note read a
-survey and Wikipedia about the two theorems cited below. The original
-papers were not read. Every cited statement is marked **cited**, and every
-statement from memory is marked **recollected**, which means not checked
-against a source.
+One more thing to say before the start. The sources of the two theorems
+below were read on 24 Dec 2026: Voronin's paper (in its English
+translation), the introduction of Bagchi's thesis, and Matsumoto's survey;
+so was the opening section of Kronecker's paper, as reprinted in his
+collected works. A statement marked **cited** comes from a source that
+was not read, and a statement from memory is marked **recollected**.
+
+## Preliminaries
+
+You need these words first:
+
+- [nearest distance and vertical error](../../front-and-back-matter/preliminaries/README.md#nearest-distance-and-vertical-error),
+  [reach](../../front-and-back-matter/preliminaries/README.md#reach) and [slope](../../front-and-back-matter/preliminaries/README.md#slope);
+- a warp, a move of each input, from [Nearness](../../the-squiggly-line-theorem/nearness/README.md);
+- a prime, a whole number above 1 with no divisors but 1 and itself, and the natural logarithm `log`;
+- amplitude and frequency of a wave, from [The theorem for sines](../../the-squiggly-line-theorem/the-sine/README.md).
 
 ## The main claim
 
@@ -176,8 +187,10 @@ whole numbers with negatives allowed. `first_prime.Prime` says that the
 number is prime. `Real.log` is the natural logarithm, here the frequency
 of the clock. `∃` means "there is". `|x|` is the size of `x` without its
 sign. `PI` is π. The lines starting `let` give names to pieces, as in the
-earlier chapters. This is Kronecker's theorem of 1884 for two frequencies,
-in the form that says such a height exists. It does not say how often such
+earlier chapters. This is Kronecker's theorem of 1884 for two frequencies
+(Kronecker 1884 [@kronecker1884approximation], read in the paper: for two
+numbers whose ratio is not a fraction, sums of whole multiples of them come
+as near as asked to any number), in the form that says such a height exists. It does not say how often such
 heights occur, and it does not say how high the first one is.
 
 Second, the band. Take the sum of the two waves with amplitudes
@@ -294,9 +307,12 @@ is hit is too.
 Two cited theorems are where the prime clocks are used. Neither is proved
 in this repository.
 
-**Voronin's universality theorem** (**cited**: Voronin 1975, as stated in
-Theorem 1 of Matsumoto's survey, arXiv 1407.4216, and on Wikipedia, "Zeta
-function universality"). Take a compact set with connected complement
+**Voronin's universality theorem** (Voronin 1975
+[@voronin1975universality], read in the paper). Voronin's own statement is
+for a closed disc with centre 3/4 and radius below 1/4, and says that one
+good shift exists. The form below, for more general sets and with a positive
+share of good shifts, is the modern one (Theorem 1 of Matsumoto's survey,
+arXiv 1407.4216, read there). Take a compact set with connected complement
 inside the strip where the real part is between 1/2 and 1. Take any
 function that is continuous on the set, analytic inside it, and has no
 zero on it. Then for every tolerance, the heights at which the zeta
@@ -309,8 +325,8 @@ zeros, and it does so again and again. One squiggly curve passes close to
 every such target.
 
 The proof moves the prime clocks. The tool it needs is stronger than the
-first statement in two ways. It is for all the primes at once, in place of
-two. And it says that the good heights are a positive share of all
+first statement in two ways. It is for any finite set of primes at once,
+as large as the proof needs, in place of two. And it says that the good heights are a positive share of all
 heights, where the first statement says only that one exists. So the Lean
 file holds **a small special case of one tool that the proof uses**. The
 proof needs much more: the stronger form of that tool, a step that
@@ -333,22 +349,24 @@ single wave in this repository the move is small and is different for each
 input. For the sum of two prime waves the move is bounded, with no number
 for the bound. In Voronin's theorem the move is one shift for the whole
 window, and it is not small. One effective result (**cited**, from the
-same Wikipedia page, credited there to Garunkštis) bounds the first good
-height for a tiny disc by `exp(exp(10 / tolerance^13))`.
+Wikipedia page "Zeta function universality", credited there to Garunkštis,
+whose own text was not read) is about the logarithm of the zeta function on a
+tiny disc, and bounds the first good height by
+`exp(exp(10 / tolerance^13))`.
 
-**Bagchi's theorem** (**cited**: B. Bagchi, thesis, Indian Statistical
-Institute, 1981, and a paper of 1987 in Acta Mathematica Hungarica. The
-statement was read in Matsumoto's survey as summarised and in two arXiv
-papers, not in Bagchi's papers). The Riemann hypothesis is true if and
-only if the zeta function comes close to **itself** in the way Voronin's
-theorem describes: for every such set and every tolerance, the heights at
-which the shifted zeta function stays within the tolerance of the
+**Bagchi's theorem** (B. Bagchi, thesis, Indian Statistical Institute,
+1981 [@bagchi1981universality], read in its introduction; Bagchi also wrote
+on it in Acta Mathematica Hungarica in 1987, not read here). The Riemann
+hypothesis is true if and only if the zeta function comes close to **itself** in the way Voronin's
+theorem describes: for every compact set in the strip and every tolerance,
+the heights at which the shifted zeta function stays within the tolerance of the
 unshifted one on the whole set make up a positive share of all heights.
 
-One direction is short (**recollected** reasoning). If the hypothesis is true,
-the zeta function has no zero in the strip, so it is itself an allowed
-target in Voronin's theorem. The other direction uses known bounds on how
-many zeros can lie to the right of 1/2.
+One direction is short, and Matsumoto's survey gives it. If the hypothesis is
+true, the zeta function has no zero in the strip, so it is itself an allowed
+target in Voronin's theorem. The other direction, in the usual textbook
+argument (**recollected**), uses known bounds on how many zeros can lie to
+the right of 1/2.
 
 So here is the connection in one sentence. By Bagchi's theorem, the Riemann
 hypothesis can be restated as a statement about nearness for one squiggly
@@ -595,7 +613,7 @@ the zeros of the zeta function. (5) Between 9.9 and 33.0 times longer,
 about ten to thirty times, measured for 2 to 5 primes and one tolerance.
 It says nothing about the zeta function itself.
 
-**Where it comes from** (recollected): Kronecker's theorem [@kronecker1884approximation], Voronin's universality theorem [@voronin1975universality] and Bagchi's restatement of the Riemann hypothesis [@bagchi1981universality].
+**Where it comes from** (each read in the paper or the thesis): Kronecker's theorem [@kronecker1884approximation], Voronin's universality theorem [@voronin1975universality] and Bagchi's restatement of the Riemann hypothesis [@bagchi1981universality].
 
 ## Our contributions
 

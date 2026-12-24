@@ -8,6 +8,8 @@ notes [`batch-size.md`](../batch-size/README.md),
 [`small-steps.md`](../small-steps/README.md) and
 [`compute-budget.md`](../compute-budget/README.md).
 **You need:** the chapters [The kernel](../../why-networks-obey-it/the-kernel/README.md), [Layers as polarizers](../../connection-to-exotic-hardware-light-and-rubber/polarizers/README.md) and [One factor, again and again](../../a-map/one-factor/README.md).
+The words *residual*, *kernel* and *strength* have pictures in
+[Preliminaries: the words, with pictures](../../front-and-back-matter/preliminaries/README.md).
 
 > **Why it matters.** Batch size, step size and compute are chosen before any run. This page shows what
 > a simple model says about each choice.
@@ -33,8 +35,8 @@ The pages after this one are details, and optional:
 ## The idea
 
 Three rules of practice are about how to spend training. Make the batch
-`factor` times bigger and the learning rate `factor` times bigger (**recollected**:
-Goyal et al. 2017 [@goyal2017accurate]). Cut one big jump into many small ones, as diffusion
+`factor` times bigger and the learning rate `factor` times bigger (Goyal et al. 2017
+[@goyal2017accurate], read in the paper). Cut one big jump into many small ones, as diffusion
 and annealing do. Split a fixed compute budget between model size and
 data. Each has a short proof for a simple model.
 
@@ -51,17 +53,23 @@ Two small steps: the first residual is 1, so the weight becomes 0.1. The
 second residual is `3 − 0.1 = 2.9`, so the weight becomes
 `0.1 + 0.1 × 2.9 = 0.39`. One big step: `0.1 × (1 + 3) = 0.4`. The gap is
 0.01, which is `0.1² × 1 × 1 × 1`, the learning rate squared times the
-cross term.
+cross term. The feature is 1 and has no unit, so the labels, the weights (which
+are also the model's answers), the residuals and the gap are heights on the
+output axis; `learning_rate` has no unit.
 
 **Steps.** A step of size `step_size` costs `step_size²`. Cover distance 1. One step costs
 1. Ten steps of size 0.1 cost `10 × 0.01 = 0.1`. If the cost were the step size itself,
-ten steps would cost `10 × 0.1 = 1`, no better than one.
+ten steps would cost `10 × 0.1 = 1`, no better than one. Step sizes and the
+distance 1 are lengths on one toy scale, and a cost is an amount of loss, in the
+toy units where a step of size 1 costs 1.
 
 **Budget.** Let `param_cost = 8` and `data_cost = 2`, and spend 100 units
 of `param_count × data_count`. At 20 parameters and 5 data the terms are
 `8 / 20 = 0.4` and `2 / 5 = 0.4`: balanced, loss above the floor 0.8. At
 10 and 10 the loss is `0.8 + 0.2 = 1.0`, and at 40 and 2.5 it is
-`0.2 + 0.8 = 1.0`. Both are worse.
+`0.2 + 0.8 = 1.0`. Both are worse. `param_count` and `data_count` are counts,
+each cost is an amount of loss times a count, and each term and the total are
+amounts of loss.
 
 ![Diagram of the three examples of this chapter, a schematic drawn by a script from the chapter's numbers. Left: two small steps on two batches end at weight 0.39 and one big step ends at 0.4, a gap of 0.01. Middle: the cost of covering distance 1 is 1 in one step, 0.1 in ten steps when the cost is the square of the step, and 1 in ten steps when the cost is the step. Right: the two terms of the loss at 10 and 10, 20 and 5, and 40 and 2.5, summing to 1, 0.8 and 1.](diagram-batches-steps-budget.png)
 
@@ -197,7 +205,7 @@ square law. That is **argued**, not proved. The old name for the
 polarizers is the quantum Zeno effect (**recollected**: Misra and Sudarshan
 1977).
 
-For a budget, the fitted loss of Hoffmann et al. 2022 [@hoffmann2022chinchilla] (**recollected**) has a
+For a budget, the fitted loss of Hoffmann et al. 2022 [@hoffmann2022chinchilla] (read in the paper) has a
 model term and a data term. With both powers equal to one, parameters and
 data should grow together: for four times the compute, double each. The
 loss above the floor falls as one over the square root of the budget. The
@@ -278,14 +286,28 @@ jupyter nbconvert --to notebook --execute --inplace book/fundamentals-batches-sm
 
 ## What is not shown
 
-- Batches: two batches, a fixed kernel and no chance in choosing them.
-  The jitter that goes as learning rate over batch size (**recollected**:
-  Smith et al. 2018 [@smith2018dont]) is **open**.
+- Batches: the theorem on this page has two batches, a fixed kernel and no
+  chance in choosing them. Any number of batches is **proved** on the page
+  [Batch size and learning rate](../batch-size/README.md). A moving kernel is
+  in the way for a network: the second step then uses another matrix, and
+  nothing here bounds how far it moved.
+- The jitter that goes as learning rate over batch size (Smith et al. 2018
+  [@smith2018dont], read in the paper) is **open**. Smith and others read
+  gradient descent with chance batches as a stochastic differential equation.
+  Nothing in the Lean files models batches picked by chance, or the limit of
+  many small steps that leads to that equation.
 - Steps: that diffusion, curricula or annealing have square-law steps is
-  **open**. The price of running more steps is not counted.
-- Budget: why loss has this form is **open**. Compute as parameters times
-  data is an assumption. For unequal powers, balance in proportion to
-  the powers is **recollected**, not proved.
+  **open**. It is a property of a trained system, not something that follows
+  from the definitions: on the page [Many small steps](../small-steps/README.md)
+  a stand-in for denoising has it when the score is exact and loses it when the
+  model is wrong. The price of running more steps is counted there.
+- Budget: why loss has this form is **open**. It is a fit to measurements, and
+  only a bound on the model term is derived, for curves of one input (page
+  [Chinchilla: how to split a compute budget](../compute-budget/README.md));
+  no such derivation of the data term is here. Compute as parameters times
+  data is an assumption. For unequal powers, the balance in proportion to
+  the powers is **proved** on that page, for the two-term loss
+  (`with_unequal_powers_no_split_of_the_same_budget_beats_the_one_in_the_ratio_of_the_powers`).
 
 ## Check yourself
 
@@ -304,7 +326,9 @@ nothing yet: the steps are too few. With 100 steps it is `1 − 0.12 =
 0.88`. (3) Balanced means `8 / param_count = 2 / data_count` with
 `param_count × data_count = 400`. So `param_count` is four times
 `data_count`, which gives `data_count = 10` and `param_count = 40`. The loss is `0.2 + 0.2 = 0.4`, and its square
-0.16 is `4 × 16 / 400` as `balanced_split_loss_squared` says.
+0.16 is `4 × 16 / 400` as `balanced_split_loss_squared` says. The units are
+those of the examples: heights in (1), a share with no unit in (2), and counts
+and amounts of loss in (3).
 
 ## Our contributions
 

@@ -5,6 +5,8 @@
 [`Eikonal.lean`](Eikonal.lean),
 note [`signed-distance.md`](../signed-distance/README.md).
 **You need:** the chapters [Two distances](../../the-squiggly-line-theorem/two-distances/README.md), [Slope](../../the-squiggly-line-theorem/slope/README.md) and [Three ways to combine slope](../../a-map/combining-slope/README.md).
+The words *nearest distance*, *vertical error* and *slope* also have pictures in
+[Preliminaries: the words, with pictures](../../front-and-back-matter/preliminaries/README.md).
 
 > **Why it matters.** A shape can be stored as a distance instead of a height, and the distance never
 > changes faster than you move.
@@ -19,8 +21,9 @@ each input, the value the curve takes. That is what a regression network
 learns. Or you can store a **field**: for each point of the plane, the
 distance to the nearest point of the curve. This is a **signed distance
 function** once you add a plus sign above the curve and a minus sign
-below. Networks that learn shapes this way are in wide use in graphics
-and 3D vision (**recollected**: Park et al. 2019, DeepSDF [@park2019deepsdf]).
+below. Park et al. 2019 (DeepSDF) train networks to give this number at
+each point of space, for 3D shapes, with minus inside and plus outside
+([@park2019deepsdf], read in the paper).
 
 You have been using the field since the chapter [Two distances](../../the-squiggly-line-theorem/two-distances/README.md). The nearest distance of the
 theorem is the field, read at the data points. So this project has been
@@ -43,6 +46,12 @@ vertical error. The orange line is as long or longer, and the field changes gent
 
 Take the line `y = 3x`. Its height has slope 3. Look at the point
 `(0, 1)`.
+
+**Units.** The field is a distance in the plane, so both axes carry one
+unit of length. Then the slope 3 has no unit, and the height, the field, the
+signed distance and the length of a step are lengths. A fraction of the way
+has no unit. So in Check yourself the distances, fields and steps are lengths
+and the slope limits have none.
 
 - The height above the line is 1. The nearest point of the line is
   `(0.3, 0.9)`. The distance to it is `√(0.3² + 0.1²) = √0.1`, which is
@@ -178,7 +187,9 @@ field, and the proof shows it cannot be longer in general: the step
 toward a nearest point lands on the line. When all you have is the height
 above the line, the sandwich says the height overstates the distance by at
 most `√(1 + slope_limit²)`, and dividing by that is safe. Dividing by a
-bound on the slope is the usual fix (**recollected**: Hart 1996).
+bound on the slope is the fix: Hart 1996 proves that a function divided by a
+bound on its Lipschitz constant never exceeds the distance to its zero set
+([@hart1996sphere], read in the author's manuscript).
 
 The second point is where the squiggle goes. The height of a squiggly line
 can be as steep as you like. The field of the same line is never steeper
@@ -222,12 +233,20 @@ the curve, and `vertical / nearest` reached 40.010 against the bound 40.012. 15 
 - **The eikonal equation as an equation.** The rate is exactly one along
   the straight path to a nearest point, and that is proved. That the field
   has a gradient of length one wherever it has a gradient at all is not
-  stated in Lean.
+  stated in Lean. *In the way:* as written it is false on the line itself,
+  where a field with a gradient would have gradient zero, since it is at its
+  least there. Off the line the two bounds it needs are proved (slope at most
+  one, and rate one towards a nearest point); the step that turns them into a
+  statement about the derivative in Mathlib has not been written (**open**).
 - **Closed shapes.** The line here is the graph of a function. A closed
   surface needs a different rule for the sign. The statements without a
-  sign hold for any set.
+  sign hold for any set. *In the way:* the sign here is read off from above
+  or below, which needs a graph. A closed surface needs an inside and an
+  outside, a definition that this repository does not have.
 - **That networks learn fields more easily.** Argued above, not measured
-  here.
+  here. *In the way:* this is not yet a statement that could be proved. It
+  needs a fixed network, a fixed training rule and a measure of "easier"
+  chosen first, and then an experiment before a proof.
 
 ## Check yourself
 
@@ -261,6 +280,7 @@ words of the book, and the longer account is [Signed distance functions](../sign
 
 ## Bibliography
 
+- [@hart1996sphere]
 - [@park2019deepsdf]
 
 Previous: [The slope of a network](../the-slope-of-a-network/README.md) · Next: [Capacity and compression](../capacity-and-compression/README.md)

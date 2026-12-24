@@ -45,10 +45,13 @@ one number, so the error, and the gradient of the loss with respect to the
 output, has only one direction: the vertical one. Training never sees the
 sideways distance. That is why the vertical line is the one that matters.
 
-**An example.** The model is the straight line `y = 3x`. The data point is
-`(0, 1)`. Straight down from the point, the line is at height 0, so the
-vertical error is 1. But the line is steep, and it passes much closer than
-that off to the side: the nearest distance is `1 / √10`, about 0.32.
+**An example.** The model is the straight line `y = 3x`, where the input
+`x` and the output `y` are plain numbers with no physical unit and the slope,
+3, is output per unit of input. The data point is `(0, 1)`. Straight down
+from the point, the line is at height 0, so the vertical error is 1, a height
+on the output axis. But the line is steep, and it passes much closer than
+that off to the side: the nearest distance is `1 / √10`, about 0.32, a
+slanted length that counts 1 of input as long as 1 of output.
 
 ![The line y = 3x and the point (0, 1). A solid orange line of length 1 goes straight down to the line. A dashed blue line of length 0.32 goes to the nearest point, at a right angle.](two-distances-line.png)
 
@@ -94,6 +97,10 @@ model that passes near every label in position, even when it is far in
 height, can be read this way.
 
 **An example.** The model is `sin(x)` and the target is the constant `0.5`.
+The values of the model and the target are heights on the output axis. The
+inputs, the moves and the bounds `π` and `π / 8` are places and distances on
+the input axis. The 8 in `sin(8x)` is a frequency, the number of waves in a
+stretch of `2π` of input.
 At input `0` the model says `0`, which is wrong by `0.5`. Move the input to
 `0.5236` (that is `π / 6`) and the model says exactly `0.5`. At input `2`
 the model says `0.909`. Move the input to `2.618` (that is `5π / 6`) and it

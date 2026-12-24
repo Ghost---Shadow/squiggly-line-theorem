@@ -40,11 +40,11 @@ takes four other rules in common use.
   with no memory of earlier steps. The estimate is then the size of the present
   gradient.
 - **AdamW** takes Adam's step on the loss alone and applies weight decay
-  separately (**recollected**: Loshchilov and Hutter 2019 [@loshchilov2019decoupled]).
+  separately (Loshchilov and Hutter 2019 [@loshchilov2019decoupled], read in the paper).
 - **Gradient clipping** shortens any gradient longer than a limit to that length
-  (**recollected**: Pascanu, Mikolov and Bengio 2013 [@pascanu2013difficulty]).
+  (Pascanu, Mikolov and Bengio 2013 [@pascanu2013difficulty], read in the paper).
 - **Low-rank adaptation (LoRA)** trains a small number of new directions and
-  freezes the rest (**recollected**: Hu et al. 2021 [@hu2021lora]). **Rounding**
+  freezes the rest (Hu et al. 2021 [@hu2021lora], read in the paper). **Rounding**
   (quantisation) stores each weight in a few bits (**recollected**: Courbariaux,
   Bengio and David 2015, and much since).
 
@@ -609,8 +609,10 @@ unchanged did not (**measured**).*
 In the terms of [Weight decay and early stopping](../../fundamentals-weight-decay-and-early-stopping/weight-decay-and-early-stopping/README.md),
 weight decay is a floor on travel: directions weaker than the floor are not
 learned. Inside Adam that floor has no fixed height. Only the outside form keeps
-it. That is the reason AdamW replaced Adam with a penalty (**recollected**:
-Loshchilov and Hutter 2019 [@loshchilov2019decoupled]).
+it. That is one reason to decay the weights outside Adam. The reason given by
+the authors of AdamW is a related one: inside Adam a weight with large gradients
+is regularised less than weight decay would regularise it (Loshchilov and Hutter
+2019 [@loshchilov2019decoupled], read in the paper).
 
 ### With real Adam
 

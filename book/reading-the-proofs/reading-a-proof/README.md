@@ -6,6 +6,10 @@
 [`Style.lean`](Style.lean).
 **You need:** the chapter [Two distances](../../the-squiggly-line-theorem/two-distances/README.md).
 
+The words model, nearest distance and vertical error come from that chapter.
+Nearest distance and slope are also drawn one diagram each in
+[Preliminaries: the words, with pictures](../../front-and-back-matter/preliminaries/README.md).
+
 > **Why it matters.** Every claim in the book is a Lean statement. If you can read one, you can see what is actually claimed instead of trusting the prose around it.
 >
 > **Where it fits.** A tool chapter with no new idea. Read it once, with the chapter [Slope](../../the-squiggly-line-theorem/slope/README.md) open beside it.
@@ -167,12 +171,15 @@ theorem sharp_count_costs_slope
 
 1. What are the three givens in round brackets, in plain words?
 2. What is claimed?
-3. If the two inputs are 0.1 apart, how steep must the model be?
+3. If the two inputs are 0.1 apart (a distance on the input axis), how
+   steep must the model be, in change of output per unit of input?
 
 **Answers.** (1) The model has slope at most `slope_limit`; it says `count`
 at one input; it says `count + 1` at another. (2) The output change of
 one is at most the largest change the slope allows, which is the slope
-limit times the distance between the two inputs. (3) At least 10.
+limit times the distance between the two inputs. (3) At least 10 units of
+output per unit of input: the output changes by 1, one count, over a
+distance of 0.1.
 
 **Where it comes from:** the statements are written in Lean [@demoura2021lean4] with its library Mathlib [@mathlib2020].
 

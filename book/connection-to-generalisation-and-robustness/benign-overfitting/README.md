@@ -32,13 +32,29 @@ The pages after this one are details, and optional:
 - [The dimpled manifold](../the-dimpled-manifold/README.md)
 - [The dimpled manifold: what training does to the slope off the data](../dimpled-manifold/README.md)
 
+## Preliminaries
+
+You need these words first:
+
+- [strength](../../front-and-back-matter/preliminaries/README.md#strength) of a direction, from the chapter
+  [The kernel](../../why-networks-obey-it/the-kernel/README.md);
+- the nearest fit: of all weights that give the training labels, the one nearest the start, from the chapter
+  [Travel](../../why-networks-obey-it/travel/README.md) ([travel](../../front-and-back-matter/preliminaries/README.md#travel));
+- the test row: how alike a new input is to each training point, from the chapter
+  [Same kernel, same predictions](../../connection-to-similarity-and-counting/same-kernel/README.md);
+- floor: a number added to every strength, from the chapter
+  [Bias and variance](../../fundamentals-bias-and-variance/bias-and-variance/README.md).
+
 ## The idea
 
-Big networks fit their training labels exactly, mistakes and all, and
-still do well on new data (**recollected**: Zhang et al. 2017 [@zhang2017rethinking]). The old
-advice said a model that fits the noise must do badly. For some linear
-models it is now proved that it need not: the fit can swallow the noise
-harmlessly (**recollected**: Bartlett, Long, Lugosi and Tsigler 2020 [@bartlett2020benign]).
+Big networks can fit their training labels exactly, even labels that are
+wrong or random, and the same networks do well on new data when the
+labels are right; as the share of wrong labels grows, so does the error on
+new data (Zhang et al. 2017 [@zhang2017rethinking], read in the paper).
+The old advice said a model that fits the noise must do badly. For some
+linear models it is now proved that it need not: the fit can swallow the
+noise harmlessly (Bartlett, Long, Lugosi and Tsigler 2020
+[@bartlett2020benign], read in the paper).
 
 How can a model fit noise and not be hurt by it? The kernel picture gives
 a short answer. Split what is left to fit into two parts. The **signal**
@@ -64,7 +80,10 @@ bigger number.
 
 The signal has overlap 6 with the new input and strength 3. Its term is
 `6 / 3 = 2`. The noise has overlap 1 with the new input and a tiny
-strength, 0.01. Its term is `1 / 0.01 = 100`. The fit gets the training
+strength, 0.01. Its term is `1 / 0.01 = 100`. The units: the overlaps
+(6 and 1), the two terms, the caps and the signal lost are heights on the
+output axis; the strengths, the junk strength included, and the fraction
+lost are numbers with no unit. The fit gets the training
 labels right and is wrecked at the new input.
 
 Add junk features. Every strength goes up by `junk_strength`.
@@ -290,11 +309,15 @@ direction**.
   `k / n` of it (**proved** on the page
   [Benign overfitting: fitting the noise without paying for it](../fitting-the-noise-without-paying/README.md)).
   What is left of the assumption is that the signal lies along a few strong
-  directions. **open** in general.
+  directions. **open** in general. In the way: it is a property of the
+  data and the features together, which no assumption of the model gives,
+  so a proof needs a model of the data in which the trend is smooth.
 - **That junk features are spread evenly.** They do not have to be. The
   damage is at most the overlap times the noise over the smallest strength
   of the whole kernel (**proved** on that page).
-- **Deep networks.** As everywhere here, the kernel is fixed. **open**
+- **Deep networks.** As everywhere here, the kernel is fixed. **open**. In
+  the way: a theorem would need how the features of a deep network move
+  under gradient descent, which Mathlib and this repository lack.
 
 ## Check yourself
 
@@ -326,8 +349,8 @@ The theorem is known; this chapter adds a proof of its two-direction case in Lea
 - **New proof in Lean.** Benign overfitting of the minimum-norm fit, for a fixed kernel with one
   signal direction and one noise direction; the proofs checked by Lean (`benign_overfitting`,
   `noise_damage_at_a_new_input_is_at_most_its_cap`) were written for this book. **proved**.
-- **Known.** Benign overfitting, where the spare features act like a ridge penalty
-  (Bartlett, Long, Lugosi and Tsigler 2020), after the observation of Zhang et al. 2017.
+- **Known.** Benign overfitting of the minimum-norm fit (Bartlett, Long, Lugosi and Tsigler 2020),
+  after the observation of Zhang et al. 2017; here the spare features act like a ridge penalty.
 
 ## Bibliography
 

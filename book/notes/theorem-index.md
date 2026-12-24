@@ -3,7 +3,7 @@
 This page is written by `python scripts/find_theorem.py index --write`. Do not edit it by
 hand. `python scripts/find_theorem.py index --check` fails when it is out of date.
 
-It lists 2131 theorems and 575 definitions of the Lean library.
+It lists 2134 theorems and 575 definitions of the Lean library.
 
 ## How to look something up
 
@@ -804,7 +804,7 @@ write the name.
 - `squared_length_of_correlations_equals_sum_of_squares`: The adjoint of the model sends a vector of outputs to its inner product with each column, and its ...
 - `weakest_weight_strength_falls_as_features_are_added`: A new feature can only weaken the weakest weight direction.
 - `weakest_output_strength_rises_as_features_are_added`: A new feature can only strengthen the weakest output direction.
-- `weakest_strength_falls_until_the_threshold_and_rises_after`: Double descent, the shape: the weakest strength dips at the threshold. (ch 62)
+- `weakest_strength_falls_until_the_threshold_and_rises_after`: Double descent, the shape: the weakest strength dips at the threshold. (ch 11, 62)
 
 #### [EggCartonFeatures.lean](../../book/connection-to-egg-cartons/double-descent-egg-carton/EggCartonFeatures.lean): The egg carton's features: what can be proved about double descent on them.
 
@@ -1617,7 +1617,7 @@ write the name.
 #### [UnderAndOver.lean](../../book/connection-to-how-training-works/edge-of-stability/UnderAndOver.lean): # Under the momentum edge, and over the edge of the balanced model
 
 - `EdgeLimits.a_sequence_fed_by_a_dying_geometric_term_dies`: A sequence that is `r` times itself plus a term that dies geometrically, with both rates of size at ...
-- `EdgeLimits.under_the_momentum_edge_every_state_tends_to_zero`: Under the momentum edge every state tends to zero.
+- `EdgeLimits.under_the_momentum_edge_every_state_tends_to_zero`: Under the momentum edge every state tends to zero. (ch 20)
 - `EdgeLimits.over_the_edge_the_balanced_step_swaps_two_points`: Over the edge the balanced model swaps two points.
 
 ### connection-to-how-training-works/the-largest-step
@@ -2920,7 +2920,7 @@ write the name.
 - `balanced_is_optimal_for_any_common_power`: Any common power.
 - `with_unequal_powers_the_two_terms_of_the_best_split_are_in_the_ratio_of_the_powers`: With unequal powers the two terms of the best split are in the ratio of the powers.
 - `the_budget_fixes_a_product_of_powers_of_the_two_terms`: The budget fixes a product of powers of the two terms.
-- `with_unequal_powers_no_split_of_the_same_budget_beats_the_one_in_the_ratio_of_the_powers`: With unequal powers no split of the same budget beats the one whose terms are in the ratio of the ...
+- `with_unequal_powers_no_split_of_the_same_budget_beats_the_one_in_the_ratio_of_the_powers`: With unequal powers no split of the same budget beats the one whose terms are in the ratio of the ... (ch 23)
 - `the_best_split_of_a_budget_in_closed_form`: The best split of a budget, in closed form.
 
 #### [SmallSteps.lean](../../book/fundamentals-batches-small-steps-and-budgets/batches-steps-and-budgets/SmallSteps.lean): Many small steps.
@@ -2988,7 +2988,7 @@ write the name.
 #### [ManyDirections.lean](../../book/fundamentals-bias-and-variance/bias-variance/ManyDirections.lean): Bias and variance: many directions, the best floor with two directions, and the
 
 - `the_mean_square_of_a_weighted_sum_of_uncorrelated_noises_is_the_weighted_sum`: The mean square of a weighted sum of noises that are uncorrelated in pairs is the sum of the ...
-- `expected_squared_error_splits_over_many_directions_with_uncorrelated_noise`: Bias and variance over many directions.
+- `expected_squared_error_splits_over_many_directions_with_uncorrelated_noise`: Bias and variance over many directions. (ch 44)
 - `the_expected_squared_error_of_a_ridge_fit_of_one_weight_is_least_at_noise_over_target_squared`: The best decay, for a fit with random noise.
 - `the_best_floor_with_two_directions_is_the_only_root_and_the_minimum`: One root, and it is the minimum.
 - `the_best_floor_equation_can_have_three_roots`: The root is not always the only one.
@@ -3516,6 +3516,10 @@ write the name.
 - `squeezed_fourier_series_never_learns_a_frequency_that_the_squeeze_does_not_divide`: The squeezed series never learns a frequency that the squeeze does not divide. (ch 8)
 - `with_amplitudes_one_over_the_frequency_the_squeeze_multiplies_the_strength_of_its_multiples_by_its_square`: With amplitudes one over the frequency, the squeeze multiplies the strength of its multiples by its ... (ch 8)
 
+#### [SqueezeWaveSum.lean](../../book/the-squiggly-line-theorem/any-function/SqueezeWaveSum.lean): Squeezing a sum of sines is multiplying every frequency by the squeeze.
+
+- `squeezing_a_sum_of_sines_multiplies_every_frequency_by_the_squeeze_factor`: A squeeze multiplies every frequency and changes nothing else. (ch 8)
+
 #### [SqueezedColumn.lean](../../book/the-squiggly-line-theorem/any-function/SqueezedColumn.lean): Claim 1, "Squeezed", for the models of the tables of the variants that have no
 
 - `a_curve_with_a_reach_and_a_slope_limit_is_squeezed_between_two_bounds`: A curve with a reach and a slope limit is squeezed between two bounds. (ch 10, 11, 62)
@@ -3526,7 +3530,7 @@ write the name.
 
 #### [VariantRows.lean](../../book/the-squiggly-line-theorem/any-function/VariantRows.lean): Cells of the tables of the variants that several models share.
 
-- `average_over_uniform_random_phases_is_the_same_at_every_input`: With a uniform random phase in every wave, the average of anything computed from the phased waves ... (ch 52)
+- `average_over_uniform_random_phases_is_the_same_at_every_input`: With a uniform random phase in every wave, the average of anything computed from the phased waves ... (ch 7, 52)
 - `average_squared_miss_with_uncorrelated_weights_is_label_squared_plus_the_weighted_features`: A model linear in random weights with mean zero and no correlation has the average squared miss ...
 - `average_squared_miss_of_random_sine_and_cosine_pairs_is_the_same_at_every_input`: With a random weight on a sine and on a cosine at each frequency, one variance for the two, the ... (ch 10, 11, 12, 62)
 - `average_squared_miss_differs_where_the_feature_differs_in_size`: With one feature and a random weight, two inputs where the feature differs in size have different ... (ch 12)
@@ -3619,6 +3623,11 @@ write the name.
 
 ### the-squiggly-line-theorem/the-sine
 
+#### [CostOfCloseness.lean](../../book/the-squiggly-line-theorem/the-sine/CostOfCloseness.lean): What being closer costs, as two bounds on the slope.
+
+- `coming_within_a_target_distance_needs_a_slope_of_at_least_the_root_of_the_squared_error_ratio_minus_one`: To pass near, a curve has to be steep. (ch 1)
+- `a_sine_of_frequency_pi_over_the_target_distance_comes_within_it_at_a_slope_of_amplitude_times_pi_over_it`: For the sine, a slope of `|amplitude| × π / target_distance` is enough. (ch 1)
+
 #### [RandomPhase.lean](../../book/the-squiggly-line-theorem/the-sine/RandomPhase.lean): Waves with a random phase.
 
 - `marginal_of_random_phase_wave_is_profile_at_uniform_phase`: At every input, the wave's output is distributed as the profile at a uniform phase.
@@ -3647,7 +3656,7 @@ write the name.
 - `nearest_distance_of_sine_is_between_two_bounds`: The distance for sines, pinned from both sides, at every data point and every phase. (ch 1)
 - `sine_fits_any_target_in_its_band_after_a_small_warp`: A sine fits anything in its band, after a small warp. (ch 1, 49)
 - `expected_nearest_distance_of_sine_is_at_most_half_a_wave`: The average distance for sines, with a rate.
-- `expected_nearest_distance_of_sine_goes_to_zero`: The average distance for sines, in the limit. (ch 1)
+- `expected_nearest_distance_of_sine_goes_to_zero`: The average distance for sines, in the limit. (ch 1, 7)
 - `closer_but_no_better`: Closer, but no better. (ch 1)
 
 #### [SineInstance.lean](../../book/the-squiggly-line-theorem/the-sine/SineInstance.lean): The sine with a random phase is an instance of the theorem for any function.

@@ -7,9 +7,6 @@ notes [`../../connection-to-double-descent/double-descent/README.md`](../../conn
 [`fourier-and-relu-bridge.md`](../../connection-to-the-wind-tunnel/fourier-and-relu-bridge/README.md).
 **You need:** the chapter [Travel](../travel/README.md).
 
-The words kernel, strength and travel are drawn one diagram each in
-[Preliminaries: the words, with pictures](../../front-and-back-matter/preliminaries/README.md).
-
 > **Why it matters.** The weights need not be watched at all: a table of how alike the data points are
 > decides how the training errors fall.
 >
@@ -21,13 +18,22 @@ The words kernel, strength and travel are drawn one diagram each in
 > the weights travel and the peak of double descent can all be read off one table of how alike the data
 > points are (the first two **proved**; where the test error peaks is **measured**).
 
+## Preliminaries
+
+You need the chapter [Travel](../travel/README.md) and these words, drawn one diagram each in
+[Preliminaries: the words, with pictures](../../front-and-back-matter/preliminaries/README.md):
+
+- [slope](../../front-and-back-matter/preliminaries/README.md#slope) and [residual](../../front-and-back-matter/preliminaries/README.md#residual) (the error),
+- [the feature matrix](../../front-and-back-matter/preliminaries/README.md#the-feature-matrix-a), the table of the features at the data points,
+- [travel](../../front-and-back-matter/preliminaries/README.md#travel), how far the weights have to move,
+- [pattern](../../front-and-back-matter/preliminaries/README.md#pattern), [strength](../../front-and-back-matter/preliminaries/README.md#strength) and
+  [the kernel and its weakest strength](../../front-and-back-matter/preliminaries/README.md#kernel-and-the-weakest-strength).
+
 ## How to read this page
 
 Section 1 shows the effect. Section 2 fixes the words and symbols. Sections 3 to 6 hold the numbered
 statements: the step and its factor, the travel and double descent, label noise, and four habits of
 training. Then come the four claims, the experiments, what is not shown, questions and the takeaways.
-You need the chapter [Travel](../travel/README.md), and from
-[Preliminaries](../../front-and-back-matter/preliminaries/README.md) the words slope, residual and travel.
 
 Each claim is marked. **proved**: a Lean theorem says it. **measured**: a notebook shows it for the
 cases run. **recollected**: taken from a paper that was not read again here. **open**: not settled.
@@ -227,10 +233,11 @@ theorem one_step_shrinks_one_direction
 **Idea of the proof.** Apply Theorem 1 and read it along the pattern: the kernel only scales the pattern,
 by its strength.
 
-**Try numbers.** With learning rate 0.1 and strength 5 the factor is
-0.5: the error halves every step. With strength 0.05 the factor is
-0.995, and halving takes about 140 steps. Strong directions are learned
-first. Weak ones wait.
+**Try numbers.** A strength is a squared output change per squared weight change, and the learning rate
+is its inverse, so their product and the factor are plain numbers with no unit. With learning rate 0.1 and
+strength 5 the factor is 0.5: the error along the pattern, in units of the output, halves every step. With
+strength 0.05 the factor is 0.995, and halving takes about 140 steps. Strong directions are learned first.
+Weak ones wait.
 
 ![Diagram of the one factor per step, a schematic drawn by a script from the chapter's numbers: on the left the factor 1 minus learning rate times strength against strength, with the points for strength 5 (factor 0.5) and strength 0.05 (factor 0.995) and the limit at learning rate times strength 2; on the right the error left against steps for those two directions.](../../connection-to-the-shape-of-a-network/the-lift/diagram-one-factor-per-step.png)
 
@@ -350,7 +357,8 @@ the travel is short.
 | 65 | 0.305 | 0.58 |
 | 513 | 0.31 | 0.17 |
 
-The table is **measured** by the notebook of this page (medians over 200 data sets,
+In the table the parameters are a count of weights, the test error is a squared height (squared output
+units) and the travel is a distance in the space of weights. It is **measured** by the notebook of this page (medians over 200 data sets,
 [run it yourself](#run-it-yourself)). The graph below is from the notebook of the page
 [Double descent](../../connection-to-double-descent/double-descent/README.md), which draws its
 own data sets, so its values differ a little.
@@ -361,6 +369,59 @@ Unable to fit the noise is safe. Barely able is the worst case. Easily
 able is safe again. That is double descent. What the noise adds, which
 side of the peak is better and what the peak says about wrong labels are
 in the chapter [Double descent](../../connection-to-double-descent/double-descent/README.md).
+
+### The shape of the dip
+
+Why does the weak direction appear just there? The **weakest strength** is the smallest strength of any
+pattern the model can move at all. Below as many features as data points it is taken over the ways to
+combine the features, and from there on over the patterns.
+
+**Theorem (the weakest strength dips at the threshold).**
+
+> Add features one at a time. The weakest strength falls until there are as many features as training
+> points, and rises after (**proved**, for any features and any points).
+
+[`DoubleDescentShape.lean`](../../connection-to-egg-cartons/double-descent-egg-carton/DoubleDescentShape.lean)
+
+```lean
+theorem weakest_strength_falls_until_the_threshold_and_rises_after
+    [FiniteDimensional ℝ Outputs]
+    (columns : ℕ → Outputs)
+    (some_training_point : 0 < Module.finrank ℝ Outputs) :
+    let point_count := Module.finrank ℝ Outputs
+    let strength    := GET_WEAKEST_STRENGTH_AT columns
+    let falls_until_the_threshold :=
+      ∀ parameter_count later_count,
+        1 ≤ parameter_count → parameter_count ≤ later_count →
+        later_count ≤ point_count →
+        strength later_count ≤ strength parameter_count
+    let rises_after_the_threshold :=
+      ∀ parameter_count later_count,
+        point_count ≤ parameter_count → parameter_count ≤ later_count →
+        strength parameter_count ≤ strength later_count
+    falls_until_the_threshold ∧ rises_after_the_threshold := by
+```
+
+*In words:* adding features one at a time, the weakest strength never rises before the threshold and never
+falls after it.
+
+**Idea of the proof.** Below the threshold a new feature adds ways to combine the old ones, so the worst
+combination can only get worse. Above it a new feature adds one more square to the strength of every
+pattern, so none can fall. With as many of one as of the other, the two measures agree. The lemmas are on
+[Double descent, as the travel peak](../../connection-to-double-descent/double-descent-as-the-travel-peak/README.md#4-the-double-descent-theorem-the-weakest-pattern-is-weakest-at-the-threshold).
+
+![The weakest strength against the number of features, on a log scale, for 30 data sets of 20 points and their median. Every curve falls to a sharp dip at 20 features and rises after it.](../../connection-to-the-wind-tunnel/relu-tent-families/double_descent_weakest_strength.png)
+
+The graph is **measured**, from [`double_descent.ipynb`](../../connection-to-the-wind-tunnel/relu-tent-families/double_descent.ipynb).
+Which pattern is the weakest one? With two data points close together it is up at one of them and down at
+the other, since hardly any feature tells them apart:
+
+![Diagram, drawn from the numbers of its cell in `diagrams_the_kernel.ipynb`, a schematic and not a measurement: on the left the weakest pattern of 8 data points at 8 features, as bars, large and of opposite signs at the two close inputs 0.50 and 0.53; on the right the weakest strength against the number of features, falling to its lowest value at 8 and rising after.](kernel-weakest-pattern.png)
+
+> **Key takeaway.** The hardest pattern is hardest exactly where the features are as many as the points.
+
+The theorem places the dip of the weakest strength. It does not say how deep it is, and it is not a
+statement about the test error (see [What is not shown](#what-is-not-shown)).
 
 ### When the features are ReLU units
 
@@ -663,24 +724,41 @@ jupyter nbconvert --to notebook --execute --inplace book/connection-to-double-de
 ## What is not shown
 
 - **That the test error peaks there.** The travel peak is proved. That
-  the test error peaks in the same place is measured.
+  the test error peaks in the same place is measured. What stands in the way: the test error depends on
+  how much a new input leans on each weak pattern (the use in Theorem 6), and the strengths do not fix
+  those uses. A proof needs a law for the features of the training and new inputs, and a mean of one over
+  the strength under it. The repository takes the Gaussian formula as a definition and has no such result
+  for waves (**argued**).
 - **A kernel that moves.** Everything here is for fixed features. In a
   real network the features change as it trains, and the kernel changes
   with them. This is the main limit of the whole repository, and
-  the chapter [What is not here](../../what-is-not-here/what-is-not-here/README.md) says more.
+  the chapter [What is not here](../../what-is-not-here/what-is-not-here/README.md) says more. What stands
+  in the way: Theorem 1 uses that the model is linear in its weights. With moving features each step has its
+  own kernel, and a proof needs a bound on how far the kernel moves, which for wide networks rests on
+  random initialisation and a width that grows. Neither is stated in the repository.
+- **Vanishes** (open in the table above). The model here is made bigger by adding weights, not by squeezing
+  its input. What stands in the way: the theorem needs every label taken within a shrinking distance of
+  every input, and nothing forces a trained fit to do that. The fit with 513 weights travels 0.17 and can
+  stay close to flat between the data.
+- **Warp** (open). What stands in the way: a warp reaches the target only if the fitted curve takes every
+  value of the target near every input, the covering condition, and no theorem gives it for a fit found by
+  gradient descent.
+- **Benign overfitting** (open). What stands in the way: the added error is the noise variance times the
+  amplification, and showing that it goes to zero needs how the strengths of the kernel fall off for random
+  inputs. No such statement is proved for these waves.
 
 ## Check yourself
 
 1. The learning rate is 0.5. Along a pattern of strength 1, what happens
    to the error each step? Along a pattern of strength 5?
-2. A part of the labels has size 3 along a pattern of strength 0.0001.
-   What is the travel for that part?
+2. A part of the labels has size 3 (in units of the output) along a pattern
+   of strength 0.0001. What is the travel for that part?
 3. Two models have different weights and different numbers of weights
    but the same kernel. Will their training curves differ?
 
-**Answers.** (1) It halves. At strength 5 the factor is −1.5, so it
-grows by half each step and flips sign. (2) `3 / √0.0001`, which is 300.
-(3) No.
+**Answers.** (1) It halves. At strength 5 the factor, a number with no unit, is −1.5, so the error
+grows by half each step and flips sign. (2) `3 / √0.0001`, which is 300, a distance in the space of
+weights. (3) No.
 
 ## Key takeaways
 
@@ -701,6 +779,7 @@ grows by half each step and flips sign. (2) `3 / √0.0001`, which is 300.
 - **Theorem 9.** Pruning a weight has an exact price.
 - **Theorem 10.** Less decay: longer weights, flatter loss.
 - **Theorem 11.** Descent converges exactly under learning rate times sharpness 2.
+- **The shape of the dip.** The weakest strength falls until the features are as many as the points, then rises.
 
 **Where it comes from** (recollected): ridge regression [@hoerl1970ridge], the neural tangent kernel [@jacot2018ntk] and double descent [@belkin2019reconciling].
 

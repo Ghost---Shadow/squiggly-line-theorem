@@ -11,10 +11,22 @@ note [`gan-game.md`](../gan-game/README.md).
 > **Where it fits.** The Learning side with two players. [The GAN game: the best critic, and why the
 > players spiral](../gan-game/README.md) has the statements in full.
 
+## Preliminaries
+
+You need these words first:
+
+- [slope](../../front-and-back-matter/preliminaries/README.md#slope), of [Slope](../../the-squiggly-line-theorem/slope/README.md);
+- [nearest distance](../../front-and-back-matter/preliminaries/README.md#nearest-distance-and-vertical-error) and the distance field, of
+  [Nearness](../../the-squiggly-line-theorem/nearness/README.md);
+- [travel](../../front-and-back-matter/preliminaries/README.md#travel), of [Travel](../../why-networks-obey-it/travel/README.md);
+- the learning rate, the size of one step, and a factor that multiplies a quantity once per step, of
+  [One factor, again and again](../../a-map/one-factor/README.md);
+- the sigmoid and the cross-entropy, of [Classification](../../fundamentals-classification/classification/README.md).
+
 ## The idea
 
-A **generative adversarial network** is two players (**recollected**:
-Goodfellow et al. 2014 [@goodfellow2014generative]). The **maker** turns noise into samples. The
+A **generative adversarial network** is two players (Goodfellow
+et al. 2014 [@goodfellow2014generative]). The **maker** turns noise into samples. The
 **critic** scores each sample: high for real, low for made. The critic is
 trained to tell them apart. The maker is trained to fool it.
 
@@ -29,6 +41,9 @@ game are classical, and both come out of things already in this book.
 
 ## An example you can do by hand
 
+A weight of data is an amount of it, such as a count; a share and a
+prediction are parts of one, and a score has no unit.
+
 **The critic.** At one input, real data lands with weight 3 and made data
 with weight 1. The share that is real is `3 / (3 + 1) = 0.75`. The best
 critic predicts 0.75 there. If both weights are 2, the share is 0.5, and
@@ -39,7 +54,9 @@ can come closer to 1 for ever, but never reach it.
 
 **The spiral.** The maker holds a number `x`, the critic holds a number
 `y`, and the payoff is `x × y`. The maker wants it small and the critic
-wants it large. Start at `(1, 0)` with `learning_rate = 0.1`. Each player
+wants it large. `x`, `y`, the payoff and the learning rate are numbers
+without a unit, and the squared distance is in units of `x` squared. Start at
+`(1, 0)` with `learning_rate = 0.1`. Each player
 steps at the same time:
 
 ```
@@ -145,7 +162,8 @@ critic's scores are pushed up without limit on the real side and down
 without limit on the made side. A critic that goes from very low to very
 high across the gap between them is steep. That its slope really grows as
 it trains is **argued**, not proved. A critic that is too good gives the
-maker nothing to learn from (**recollected**: Arjovsky and Bottou 2017 [@arjovsky2017principled]).
+maker nothing to learn from (Arjovsky and Bottou 2017 [@arjovsky2017principled],
+for the maker's original loss).
 
 **The Wasserstein critic.** The remedy holds the critic to slope one.
 Then the gap it reports between a real sample and a made one is at most
@@ -184,18 +202,28 @@ jupyter nbconvert --to notebook --execute --inplace book/connection-to-regularis
 ## What is not shown
 
 - **The whole game.** The best critic is found one input at a time. That
-  the maker's loss against the best critic is a distance between the two
-  distributions (the Jensen–Shannon divergence) is **recollected** and not
-  in Lean.
+  the maker's loss against the best critic is, up to a constant, twice the
+  Jensen–Shannon divergence between the two distributions (Goodfellow et al.
+  2014 [@goodfellow2014generative]) is not in Lean. What it needs is the
+  pointwise best critic integrated over the two distributions, and the
+  Jensen–Shannon divergence itself: Mathlib has the Kullback–Leibler
+  divergence (`klDiv`) and, as far as a search of it found, not this one.
 - **That the slope really grows.** The scores are shown to have no finite
   best value where the data separates. That the critic's slope then
-  grows is **argued**.
+  grows is **argued**. A loss with no lowest point says nothing by itself
+  about the path gradient descent takes; a proof needs a critic with inputs
+  and a statement about its weights along the whole run.
 - **Real networks.** The spiral is for the payoff `x × y`. Near a resting
-  point of a real game the same turning is present but mixed with other
-  terms (**recollected**).
-- **Fixes.** Alternating steps, looking ahead and averaging the weights
-  all change the factor `1 + learning_rate²`. None is analysed here. This
-  is **open**.
+  point of a real game the same turning is present, mixed with other terms:
+  Mescheder, Nowozin and Geiger [@mescheder2017numerics] find that the
+  linearised game there has eigenvalues with no real part or a large
+  imaginary part. The proofs here use that a step is exactly linear in the two
+  numbers; near the resting point of a network it is linear only to first
+  order, and that step from the linear part to the game is not in Lean.
+- **Fixes.** Extragradient, taking turns, two rates and the running averages
+  change the factor `1 + learning_rate²`; they are proved for this payoff on
+  [The GAN game](../gan-game/README.md), and not on this page. Nothing there
+  is shown for a network.
 
 ## Check yourself
 
@@ -206,9 +234,9 @@ jupyter nbconvert --to notebook --execute --inplace book/connection-to-regularis
 3. At an input real data lands but made data never does. Can training
    settle the critic's score there?
 
-**Answers.** (1) The real share, `1 / (1 + 3) = 0.25`, from
-`best_critic_predicts_the_real_share`. (2) `1 + 0.04 = 1.04`. After 25 steps it
-is `1.04 ^ 25`, about 2.7, from `players_spiral_outward`. (3) No. By
+**Answers.** (1) The real share, `1 / (1 + 3) = 0.25`, a part of one, from
+`best_critic_predicts_the_real_share`. (2) `1 + 0.04 = 1.04`, a factor without a unit. After 25 steps it
+is `1.04 ^ 25`, about 2.7 times, from `players_spiral_outward`. (3) No. By
 `no_score_is_best_where_made_data_is_absent` a higher score always has a lower
 loss, so the loss keeps asking for a steeper critic.
 
@@ -224,5 +252,6 @@ The results are classical; the Lean proofs of them were written for this book.
 
 - [@goodfellow2014generative]
 - [@arjovsky2017principled]
+- [@mescheder2017numerics]
 
 Previous: [Symmetry: flat minima and normalisation](../symmetry/README.md) · Next: [Hard choices and temperature](../../connection-to-similarity-and-counting/hard-choices-and-temperature/README.md)

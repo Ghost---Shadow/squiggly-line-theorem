@@ -1,6 +1,6 @@
 # The theorem for any function
 
-**Proofs:** [`Compression.lean`](Compression.lean), [`Instances.lean`](Instances.lean), [`SqueezeTraining.lean`](SqueezeTraining.lean), [`SqueezeRobustness.lean`](SqueezeRobustness.lean).
+**Proofs:** [`Compression.lean`](Compression.lean), [`Instances.lean`](Instances.lean), [`SqueezeTraining.lean`](SqueezeTraining.lean), [`SqueezeRobustness.lean`](SqueezeRobustness.lean), [`SqueezeWaveSum.lean`](SqueezeWaveSum.lean).
 **Experiments:** [`squeeze.ipynb`](squeeze.ipynb) and [`squeeze_training.ipynb`](squeeze_training.ipynb), with the predictions written before the runs in [`PREDICTIONS-squeeze-training.md`](PREDICTIONS-squeeze-training.md).
 **In the repository:** [`TentCloser.lean`](../../connection-to-the-wind-tunnel/folds/TentCloser.lean) uses the theorem for a stack of tent layers.
 
@@ -48,7 +48,9 @@ before a run and did not hold is reported as **failed**.
 Look back at the chapter [The theorem for sines](../the-sine/README.md) and ask what was
 special about the sine. The answer is: nothing. All that was used is that raising the
 frequency squeezes the curve sideways. So take a model that is not a sine, a sum of four
-sines with random phases, and squeeze it.
+sines with random phases, and squeeze it. Inputs are angles in radians and outputs are plain numbers,
+with no physical unit. The squeeze is a ratio, the reach is a distance on the input axis, a slope is
+output per unit of input and the loss is a squared height.
 
 | squeeze | reach (how far to the nearest input that gives a wanted label) | steepest slope | average loss at the start |
 |---|---|---|---|
@@ -60,11 +62,106 @@ sines with random phases, and squeeze it.
 (**measured** by [`squeeze.ipynb`](squeeze.ipynb), one model; the loss is the same to
 within 0.0003.)
 
-![One model, a sum of four sines, squeezed by 1, 2 and 4. The reach shrinks from 2.81 to 1.41 to 0.70 and the steepest slope grows from 2.1 to 4.3 to 8.5.](squeeze.png)
+![Three panels of one model, a sum of four sines, squeezed by 1, 2 and 4, with the input across and the output up. A grey band from -0.6 to 0.6 holds the labels. In each panel an arrow runs from the input 0 to the nearest input where the model says 0.2, of length 1.09, 0.54 and 0.27. The reach shrinks from 2.81 to 1.41 to 0.70 and the steepest slope grows from 2.1 to 4.3 to 8.5.](squeeze.png)
 
 The reach is divided by the squeeze and the slope is multiplied by it. The loss does not
 move. Section 4 proves all three for any model. The rest of the page asks what the same
 squeeze does once the model is trained.
+
+### How to read the figure
+
+The input is across, where the model is read. The height is the output, which is also the label the model
+is asked for. The grey band holds the labels the reach is measured over. All three panels show the same
+model, and only the horizontal scale differs: the squeeze by 4 fits four copies of the top panel's pattern
+into the same stretch. The heights are the same set of heights, traversed faster.
+
+The arrow is one measurement: from the input 0 to the nearest input where the model says 0.2. Its length is
+1.09, then 0.54, then 0.27 (**measured**), halved each time the squeeze doubles. The reach in each title is
+the largest such length over every starting input and every label in the band, so no arrow of this kind is
+longer than it.
+
+### What "reach" means
+
+The **reach** is a distance along the input axis: the farthest you ever have to walk, from any input, to
+find one where the model gives the label you want. The standard name is **covering radius**. The model
+**covers within** a reach when this works from every input for every label of a range:
+
+```lean
+/-- Near every input, within distance `reach`, the model takes every label
+in `label_range`.
+
+    all(any(dist(input, other_input) <= reach and model(other_input) == label
+            for other_input in all_inputs)
+        for input in all_inputs for label in label_range)
+-/
+def COVERS_WITHIN
+    (model : Model Inputs)
+    (reach : ℝ)
+    (label_range : Set ℝ) : Prop :=
+  ∀ input, ∀ label ∈ label_range, ∃ other_input,
+    let is_near        := dist input other_input ≤ reach
+    let hits_the_label := model other_input = label
+    is_near ∧ hits_the_label
+```
+
+The same in Python, over all inputs at once, which no program can run:
+
+```python
+def covers_within(model, reach, labels):
+    return all(any(abs(x - y) <= reach and model(y) == label for y in all_inputs)
+               for x in all_inputs for label in labels)
+```
+
+For `sin(x)` and the labels from −1 to 1 the reach is `π`, a distance on the input axis. The worst case is
+to stand at a peak and ask for −1: the nearest trough is `π` away on either side. A window of `π` to each
+side is one full period, and it needs to be two sided: standing where the sine crosses zero going up, the
+half period ahead holds no negative label.
+
+Three things the reach is not. It is not the vertical error, the miss straight up or down. It is not the
+nearest distance, which is measured in the plane to the curve and is never more than the reach for a label
+in the range. It is not the period: for a sine it is half the period, and a model with no period still has
+a reach or has none (**argued**).
+
+Two pictures of a squeeze, each an analogy. **Playback speed:** a recording played twice as fast has the
+same sounds, each half as long, as a model squeezed by 2 has the same heights, each half as wide. What it
+gets wrong: a recording has a start and an end, and the model is defined on every input. **Nudge size:**
+the reach is how hard an input has to be nudged, at most, to change the answer to the one wanted. What it
+gets wrong: the nudge is chosen for each input and each label separately, and no one shift serves them all.
+
+### A reminder: the Fourier transform
+
+This is background, and a reader who knows the Fourier transform can skip it. A curve can be written as a
+sum of sine waves, each with its own frequency, amplitude and phase. The list of amplitudes and phases
+against frequency is its **Fourier transform**: the low frequencies are the slow part of the curve, and the
+high ones the fine wiggles. For a function that repeats, the sum is over whole-number frequencies and is
+called a Fourier series; for one that does not, the sum becomes an integral. The conditions under which the
+sum gives the function back, and the overshoot it makes at a jump, are textbook mathematics
+(**recollected**; this book does not prove them).
+
+The part this page needs is one identity. Squeezing a sum of sines multiplies every frequency by the
+squeeze and leaves every amplitude and phase alone (**proved**):
+
+```lean
+/-- **A squeeze multiplies every frequency and changes nothing else.** -/
+theorem squeezing_a_sum_of_sines_multiplies_every_frequency_by_the_squeeze_factor
+    {term_count : ℕ}
+    (amplitude frequency phase : Fin term_count → ℝ)
+    (squeeze_factor : ℝ) :
+    let sum_of_sines : RealFunction := fun input =>
+      ∑ term, amplitude term * Real.sin (frequency term * input + phase term)
+    let sum_at_multiplied_frequencies : RealFunction := fun input =>
+      ∑ term, amplitude term
+        * Real.sin (squeeze_factor * frequency term * input + phase term)
+    COMPRESS squeeze_factor sum_of_sines = sum_at_multiplied_frequencies := by
+```
+
+*Read aloud:* reading the sum at `squeeze × input` is the sum with every frequency multiplied by the
+squeeze.
+
+So to squeeze is to move the whole list of frequencies up, and the sine of
+[the theorem for sines](../the-sine/README.md) is the list with one entry. The same frequencies come back
+as features on [the lift](../../connection-to-the-shape-of-a-network/the-lift/README.md) and as the
+directions of Section 5.
 
 ## 2. Setting and notation
 
@@ -110,28 +207,32 @@ inputs, the setting of the page
 
 ## 3. An example you can do by hand
 
-The model is `sin(x)` and the squeeze is 4, so the squeezed model is `sin(4x)`.
+The model is `sin(x)` and the squeeze is 4, so the squeezed model is `sin(4x)`. The input `x` is an angle
+in radians. Outputs and labels are plain numbers, heights on the output axis, and the squeeze is a ratio
+with no unit.
 
 **Closer and steeper.** `sin(x)` gives every label between −1 and 1 within `π` of any
-input, and its slope is at most 1. `sin(4x)` gives every label within `π / 4` = 0.785, and
-its slope is at most 4.
+input, a distance on the input axis, and its slope is at most 1 (output per unit of input). `sin(4x)` gives
+every label within `π / 4` = 0.785, and its slope is at most 4.
 
 **The smallest move.** Stand at the input `π`, where both models say 0, and ask for the
-label 0.5. The nearest input where `sin(x)` says 0.5 is `5π/6`, a move of `π/6` = 0.5236.
-The nearest input where `sin(4x)` says 0.5 is a move of `π/24` = 0.1309: a quarter of it.
-The two bounds of Section 7 are the gap over the slope, `0.5 / 4` = 0.125, and the reach,
-0.785, and 0.1309 is between them.
+label 0.5. The nearest input where `sin(x)` says 0.5 is `5π/6`, a move of `π/6` = 0.5236
+along the input axis. The nearest input where `sin(4x)` says 0.5 is a move of `π/24` = 0.1309: a quarter of it.
+The two bounds of Section 7 are the gap in the output over the slope, `0.5 / 4` = 0.125, and the reach,
+0.785. Both are distances on the input axis, and 0.1309 is between them.
 
 **A collision.** Two data points: the label 1 at the input 0, and the label −1 at the
 input `π/2`. The wave `w₁ cos(x) + w₂ sin(x)` fits both with `w₁ = 1` and `w₂ = −1`.
 Squeeze it by 4. At the input 0 it reads the angle 0 and answers `w₁`. At the input `π/2`
 it reads the angle `2π`, a whole turn, and answers `w₁` again. One answer for two labels:
-the loss is `(w₁ − 1)² + (w₁ + 1)²` = `2w₁² + 2`, never below 2. The squeezed wave is
+the loss, here the sum of the two squared heights of the misses, is `(w₁ − 1)² + (w₁ + 1)²` =
+`2w₁² + 2`, never below 2. The squeezed wave is
 nearer to every label than the wave is, and it cannot fit two points that the wave fits.
 
-**A clock.** A Fourier series with the amplitude `1/k` at the frequency `k`, 64 evenly
-spaced inputs and a learning rate of 0.02. The strength of the frequency `k` is
-`64/2 × (1/k)²`, so in one step the error along it is multiplied by `1 − 0.64/k²`:
+**A clock.** A Fourier series with the amplitude `1/k` (a height) at the frequency `k`, 64 evenly
+spaced inputs (a count) and a learning rate of 0.02. The strength of the frequency `k` is
+`64/2 × (1/k)²`, so in one step the error along it is multiplied by `1 − 0.64/k²`. The strength, the
+factor and the error left, which is a share of the error at the start, have no unit:
 
 | frequency `k` | 1 | 2 | 3 | 4 | 12 |
 |---|---|---|---|---|---|
@@ -961,8 +1062,13 @@ before the run. Every number of Sections 5 to 10 is in its stored output and in
 6. A Fourier series has the amplitude `1/k` at the frequency `k`. The target is a wave of
    frequency 20. Squeezed by 5, how much stronger is the direction of the target than
    without a squeeze? And squeezed by 3?
+7. A random model is squeezed by 10. Which of these changes: the reach, the average squared
+   miss at one input over the draws of the model, the largest the nearest distance can be?
+8. A curve is a sum of sines of frequencies 1 and 3. Which frequencies does it hold after a
+   squeeze by 5?
 
-**Answers.** (1) Reach 0.2, slope limit 10. (2) Between `1 / √101`, about 0.1, and 0.2.
+**Answers.** (1) Reach 0.2 (a distance on the input axis), slope limit 10 (output per unit of input).
+(2) The vertical error 1 is a height, and the nearest distance lies between `1 / √101`, about 0.1, and 0.2.
 (3) Squeezing changes which input is read at each place. If the output's distribution
 differed from input to input, that could change the marginals, and then the chapter
 [What the loss cannot see](../the-blind-loss/README.md) would not apply. (4) By
@@ -975,7 +1081,9 @@ answer is 0.05. (5) `48 / gcd(6, 48)` = 8, by
 frequency 20 is `5 × 4` and runs on the clock of 4: its strength is 25 times larger, by
 `with_amplitudes_one_over_the_frequency_the_squeeze_multiplies_the_strength_of_its_multiples_by_its_square`.
 Squeezed by 3 it is not stronger: 3 does not divide 20, the series has no such frequency,
-and the error along it never changes.
+and the error along it never changes. (7) The reach and the largest nearest distance are a
+tenth of what they were. The average miss at one input does not change, if the draws have the
+same distribution of outputs at every input. (8) 5 and 15, with the same amplitudes and phases.
 
 ## Key takeaways
 
