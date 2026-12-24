@@ -52,7 +52,9 @@ def main(site):
             path = urllib.parse.unquote(parsed.path)
             target = page if path == "" else (page.parent / path).resolve()
             checked += 1
-            if not target.is_file():
+            # A file outside the site is dead even when the machine that builds happens to have it
+            # (pandoc's --mathjax pointed at /usr/share/javascript/mathjax/MathJax.js, 24 Dec 2026).
+            if not target.is_file() or site not in target.parents:
                 dead.append(f"{page.relative_to(site)}: {name}={address}")
             elif parsed.fragment and target in collected:
                 if urllib.parse.unquote(parsed.fragment) not in collected[target].ids:

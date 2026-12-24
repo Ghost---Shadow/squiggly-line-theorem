@@ -165,7 +165,7 @@ $$f_k \;=\; \frac{s_k}{s_k+\mu}\,\bigl(1-\rho_k^{\,t}\bigr),\qquad \rho_k = 1-\e
 
 and the expected error against the true labels, at the training inputs, is
 
-$$\text{expected error} \;=\; \sum_k \Bigl[(1-f_k)^2\,a_k^2 \;+\; f_k^2\,\sigma^2\Bigr]$$
+$$\text{expected error} \;=\; \sum_k \Big[(1-f_k)^2\,a_k^2 \;+\; f_k^2\,\sigma^2\Big]$$
 
 **How far to trust it.** The factor, the share $s/(s+\mu)$ that weight decay leaves, and the
 error along a pattern are each **proved** in Lean. So is the one share with weight decay and a

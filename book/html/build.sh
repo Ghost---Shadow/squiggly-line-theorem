@@ -57,7 +57,7 @@ build_page() {
     --from gfm \
     --to html5 \
     --standalone \
-    --mathjax \
+    --mathml \
     --lua-filter html/site.lua \
     --lua-filter tools/citations.lua \
     --syntax-definition html/lean.xml \
@@ -93,7 +93,8 @@ done
 
 # The page with sliders for the formulas of the rules of thumb is plain HTML and JavaScript, with
 # its copy of three.js: copy the folder as it is, and point its links to the rules and the
-# formulas at their pages of the site (the math of those pages is drawn by MathJax, --mathjax above).
+# formulas at their pages of the site (the math of those pages is MathML, --mathml above, which the
+# browser draws by itself: no script is loaded from another site).
 widget="$site/rules-of-thumb/widget"
 mkdir -p "$site/rules-of-thumb"
 cp -r rules-of-thumb/widget "$widget"

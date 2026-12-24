@@ -99,7 +99,7 @@ $$\text{left} \;=\; \rho^{\,n}, \qquad \rho_k \;=\; 1-\eta\,(s_k+\mu) \ \text{ f
 ### Formula 2: the expected error
 
 $$f_k = \frac{s_k}{s_k+\mu}\,(1-\rho_k^{\,t}), \qquad
-\text{expected error} \;=\; \sum_k \Bigl[(1-f_k)^2\,a_k^2 \;+\; f_k^2\,\sigma^2\Bigr]$$
+\text{expected error} \;=\; \sum_k \Big[(1-f_k)^2\,a_k^2 \;+\; f_k^2\,\sigma^2\Big]$$
 
 - $t$: the number of training steps taken.
 - $f_k$: the share of pattern $k$ that training has learned, from 0 (nothing) to 1 (all of it).
