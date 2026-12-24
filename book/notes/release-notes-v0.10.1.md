@@ -1,4 +1,4 @@
-# Release notes: v0.10.1 (24 Dec 2026)
+# Release notes: v0.10.1 (25 Dec 2026)
 
 A fix for the web site of [v0.10.0](release-notes-v0.10.0.md), whose notes say what is in this version.
 The Lean library and the PDF are the same.
