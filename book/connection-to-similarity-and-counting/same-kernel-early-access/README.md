@@ -719,6 +719,37 @@ in all 200 pairs, so the kernel term is needed.
 
 **Key takeaway.** The bound on the end also holds on the way there, for small enough rates.
 
+### Two different families through the threshold
+
+The hypothesis measures agreement of representations. This asks whether agreement of kernels still means
+agreement of curves where the floors are small. All **measured**, 200 data sets, one seed, in
+[`same_kernel_through_the_threshold.ipynb`](same_kernel_through_the_threshold.ipynb), with
+[predictions written first](PREDICTIONS-same-kernel-through-the-threshold.md). Model F is a sum of waves
+with `P` features; model R is a ReLU layer with as many units as give it the same rank at the 20 training
+points. The *neighbour score* is the share of the 10 nearest neighbours of an input, in the kernel's own
+distance, that the two models have in common. The *alignment* (CKA) compares the two kernels as tables.
+
+| `P` | ReLU units | curve distance | neighbour score | alignment |
+|---|---|---|---|---|
+| 9 | 10 | 0.29 | 0.98 | 0.33 |
+| 19 | 51 | 76 | 0.98 | 0.23 |
+| **21** | **76** | **261** | **0.98** | **0.22** |
+| 41 | 149 | 1.3 | 0.79 | 0.16 |
+| 513 | 1,869 | 0.77 | 0.59 | 0.08 |
+
+![Three graphs against the number of wave features, with a dashed line at 20. Left: the distance between the two fitted curves, a sharp peak at 21. Middle: the neighbour score, near 1 up to 25 features and lower after; the centred alignment, low throughout and falling. Right: the observed difference of the fits and the two-term bound, the bound above by more than seven powers of ten.](same-kernel-through-the-threshold.png)
+
+Both predictions held: the curve distance is largest at 21, and the neighbour score there is at least 0.5.
+Three things limit what this says.
+
+- The two measures of agreement disagree. The neighbour score is 0.98 at the threshold and the alignment
+  is 0.22. "The kernels agree and the curves do not" holds for the first measure only.
+- The score is as high far below the threshold, where the curves are close. It does not move with the
+  curve distance at all.
+- The peak of the distance is mostly the wave model's own double descent: its curve swings far out at 21
+  features. The two-term bound holds in every draw and is loose by a factor of ten million or more,
+  because the floor of the ReLU kernel is about `10^-9`; it does not explain the size of the difference.
+
 ## 11. The correction
 
 **In plain words.** The same bound, for the correction alone, with the test
@@ -972,6 +1003,9 @@ Whether real pairs of networks do so for this reason is **open**.
   each other are not covered for these rules, and neither is how far Adam runs
   drift apart over many steps: the sign-like step is not a linear function of
   the error, so the kernel argument does not apply.
+- **Why the two families part where they do** (**open**). The distance between a wave fit and a ReLU fit
+  peaks at the threshold, and neither the neighbour score nor the bound accounts for it. What stands in the
+  way: the bound divides by the floors, which makes it far too large there to say anything about size.
 - **Proportionality.** The difference was in proportion to a small gap
   (**measured**); only an upper bound is proved.
 - **Sharpness.** The bound is met in chosen cases (**measured**); no theorem
@@ -1042,6 +1076,7 @@ The theory is standard kernel regression and matrix perturbation; one prediction
   for nearly equal kernels, equal answers of rotated features under momentum and weight decay,
   and one step of Adam that differs
   (`nearly_same_kernel_gives_nearly_same_answer_at_every_step`). **proved**.
+- **New measurement.** A wave model and a ReLU model of equal rank shared 0.98 of their 10 nearest neighbours at the threshold while their fitted curves were furthest apart there (distance 261, against 0.77 at 513 features); their centred alignment was 0.22. 200 data sets, one seed. **measured**.
 - **Known.** Kernel regression and kernel gradient descent for models linear in their weights.
 - **Known.** The sensitivity of a linear solve to its matrix grows as the smallest eigenvalue falls, which near the interpolation threshold is the peak of double descent. That Adam depends on the choice of coordinates is also known.
 

@@ -9,7 +9,7 @@ Data points are uniform on [-1, 1]^2.
 
 Numerical note
 --------------
-The first version of frequency_isolation.py sampled every curve on a fixed
+The first version of the frequency isolation experiment sampled every curve on a fixed
 4000-point grid. At frequency w the curve's steepest slope is A*sqrt(2)*w*pi,
 so consecutive grid samples were up to ~0.08 apart vertically at w = 64 --
 larger than the distances being measured. Euclidean distance was therefore

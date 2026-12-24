@@ -211,6 +211,10 @@ of the light as a program, and run gradient descent on the angles.
 
 This was done in a simulation
 ([`book/connection-to-exotic-hardware-light-and-rubber/polarizer-classifier/README.md`](../polarizer-classifier/README.md)).
+The notebooks are
+[`polarizer_classifier.ipynb`](../polarizer-classifier/polarizer_classifier.ipynb)
+and, for plates that could be made,
+[`plates_that_can_be_made.ipynb`](../polarizer-classifier/plates_that_can_be_made.ipynb).
 A handwritten digit is the shape of the light. Behind the plates the light
 travels to a screen with ten marks, and the brightest mark is the answer.
 **Measured**, on the 10,000 MNIST test digits, mean of three runs:
@@ -233,7 +237,7 @@ outlined. Nine of the ten are read correctly. The 5 is read as a 6
 
 The picture above is all ten at once. [The animation](optical-digits.gif)
 steps through them one at a time, and is made by
-[`make_digit_animation.py`](make_digit_animation.py).
+[`optical_digits.ipynb`](optical_digits.ipynb).
 
 ![Top: the trained angle map of one plate, for crossed linear polarizers on the left. Under the digit it is made of two angles, near 45 and 135 degrees. Bottom: the screen for one digit, with ten windows drawn and the correct one marked and brightest.](../polarizer-classifier/optics_plate.png)
 
@@ -544,13 +548,10 @@ its light. The predictions were written before the run
 all three held. One thing was not predicted: the diagonal discs, with only
 a force to set, beat the printed plate while passing less light.
 
-<p><img src="rubber-discs-digits.gif" alt="An animation that loops over the digits 0 to 9, from the simulation. For each digit the left panel shows the digit as light going in, the middle panel shows the plate as a grid of round rubber discs, each glowing with the light it turns upright, so the lit discs trace the digit in a speckle of bright and dark discs, and the right panel shows the light on the screen with the brightest of the ten windows outlined."></p>
-
-Here is one plate of free discs at work on the first test image of each
-digit. Look at the middle panel: the digit lights only the discs under it,
-and each lit disc glows as brightly as its squeeze turns the light upright.
-The pattern of bright and dark discs is the trained plate. The brightest
-window is the right one for all ten.
+[The animation of the free discs](rubber-discs-digits.gif) shows one plate of
+free discs at work on the first test image of each digit: the digit lights
+only the discs under it, and the brightest window is the right one for all
+ten. The free discs have one clamp each.
 
 **These plates cannot be built as trained.** Each trained plate sets every
 disc's squeeze on its own, as if each disc had its own clamp. Nobody can
@@ -563,10 +564,23 @@ plate can reach, the free discs can reach too (as long as each disc
 still acts as one wave plate). So read the table as a **ceiling** to
 compare with, not as a device: a plate pressed from the walls searches
 a small part of what the free discs search, and how far below their
-0.923 it lands is not measured yet.
+0.923 it lands was measured next.
 
-**What is not shown.** A plate pressed from its walls, with the force
-running through touching discs, is not modelled yet. The link between a
+A plate that is pressed only from its walls is modelled on the page
+[Rubber discs packed in a frame](../packed-discs/README.md). The animation
+shows one such plate: square packing, the polarizers at 45 degrees to the
+frame, only the 192 wall pushes trained (seed 0, test accuracy 0.56; the
+mean of three seeds is 0.54; **measured** in simulation). It reads six of the
+ten digits shown. The middle panel shows the frame, the pistons that press
+it, the packed discs (with 8 by 8 of them close up) and the chains of force
+through their contacts, which in a square packing run straight along the rows
+and columns. The animation is drawn by
+[`wall_pressed_discs_animation.ipynb`](wall_pressed_discs_animation.ipynb).
+
+<p><img src="rubber-discs-walls-digits.gif" alt="An animation that loops over the digits 0 to 9, from the simulation. The left panel shows the digit as light going in. The middle panel shows discs packed in a square frame, two grey fixed walls, two walls of red pistons whose lengths are the pushes, pale straight lines through the contacts that carry force, and a close-up of a few round discs in one corner. The right panel shows the light on the screen with the brightest of the ten windows outlined."></p>
+
+**What is not shown.** The packed plate is a linear model of springs with no
+friction, and it is simulated, not built. The link between a
 force and the `delay` is taken as given: any `delay` from 0 to one whole
 wave can be set. The measured numbers come from the simulation, not from
 rubber.
@@ -681,6 +695,8 @@ connection carries something round layers 3 to 7. The chapter [Three ways to com
 (4) `sin(60°) / 2`, about 0.43, at the first, and `sin(300°) / 2`, about
 −0.43, at the second. Equal strength and opposite sign, so they cancel.
 
+**Where it comes from** (recollected): stacks of plates trained by gradient descent to classify images are diffractive optical networks [@lin2018diffractive].
+
 ## Our contributions
 
 No new optics is claimed here: the page reads a stack of polarizers as layers, and adds a simulated plate of rubber discs.
@@ -689,5 +705,9 @@ No new optics is claimed here: the page reads a stack of polarizers as layers, a
 - **New proof in Lean.** A quarter turn made in many equal steps keeps at least 1 − π²/(8N) of the light, and under a lamp one plate cannot steer the light of one point. The proofs checked by Lean (`quarter_turn_arrives`, `one_plate_cannot_steer_a_glowing_point`) were written for this book. **proved**.
 - **Known.** Malus's law, the three polarizer experiment and the quantum Zeno effect.
 - **Known.** Diffractive optical networks trained by gradient descent (Lin and others 2018).
+
+## Bibliography
+
+- [@lin2018diffractive]
 
 Previous: [Gated layers: SwiGLU, products and squiggles](../../connection-to-gated-layers/gated-layers/README.md) · Next: [One factor, again and again](../../a-map/one-factor/README.md)

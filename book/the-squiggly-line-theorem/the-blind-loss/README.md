@@ -519,6 +519,36 @@ theorem an_output_bias_of_mean_zero_adds_its_mean_square_to_the_squared_error
     error_with_bias = error_without_bias + mean_square_of_bias := by
 ```
 
+## A loss that can see the squiggle
+
+The blindness above is a property of losses that read one input at a time. A loss that couples the training
+points can escape it. For a model linear in its weights, with feature matrix `A` at the training points and
+kernel `K = A @ A.T`, take
+
+    travel_loss = residual @ solve(K, residual)
+
+It equals the squared travel from the current weights to the nearest fit (**proved**,
+`travel_loss_equals_travel_squared` in [`TravelLoss.lean`](../../details-travel/travel-loss/TravelLoss.lean)),
+and it is not a function of the outputs and the labels alone (**proved**,
+`travel_loss_does_not_read_one_input_at_a_time`). The page [A loss that measures
+travel](../../details-travel/travel-loss/README.md) has the statements and the limits: `K` must be
+invertible, the identity is exact only while the kernel stays put, and each evaluation costs a linear solve.
+
+![Two panels with six data points each and a curve at the start. Every vertical error is 0.4 in both panels, so the squared error is 0.96 in both. Left, all errors on one side: travel loss 0.16. Right, errors alternating in sign: travel loss 1.31.](two-starts-same-errors-different-travel.png)
+
+The two starts have the same squared error and the same absolute error, so no loss of Section 7 can tell them
+apart. The travel loss of the one with alternating errors is about eight times larger. A drawing of an
+example, from [`two_starts_two_travel_losses.ipynb`](two_starts_two_travel_losses.ipynb).
+
+**Seeing is not the same as agreeing with the conjecture.** With the features fixed and the starting curve a
+sine of rising frequency, the mean nearest distance fell about ten times, the squared error did not move, and
+the travel loss did not fall: from frequency 1 to 16 it grew 1.05 to 1.1 times with wave features and 1.5 to
+86 times with ReLU features (**measured**, 20 training points, 400 phases, run in
+[`travel_loss.ipynb`](../../details-travel/travel-loss/travel_loss.ipynb)). So the Learning claim is false
+for this loss too, on these two sets of features.
+
+![Three graphs against the starting frequency: the mean nearest distance falls, the mean squared error stays level, and the mean travel loss at the start stays level or rises, for wave features and for ReLU features.](../../details-travel/travel-loss/travel-loss-three-measures.png)
+
 ## How this meets the squiggly line
 
 The squiggly line theorem says a squiggly curve passes near any data. This page says that nearness is not paid back in the loss at the start: the nearest distance reads the curve to the side of a data point, and the loss reads it only straight above. What a squiggly start can be is a head start in travel, the distance the weights have to move to a fit (the chapter [Travel](../../why-networks-obey-it/travel/README.md); **argued** here, with Section 11 showing that the head start can go either way in training).

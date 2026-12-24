@@ -8,10 +8,14 @@ theorem added later is not in it.
 **Result (measured).** 155 theorems. 50 are named by a cell of an earlier notebook. The other
 105 had no cell that names them, and each got a check in
 [`sine_model_audit.ipynb`](sine_model_audit.ipynb), on the CPU, one seed per check. All 105
-passed, under the rules written before the run in
+passed (with the exceptions under "How far a check goes"), under the rules written before the run in
 [`PREDICTIONS-sine-model-audit.md`](PREDICTIONS-sine-model-audit.md). Three false statements were given
 to the same checking functions as controls, and all three were rejected. No theorem of the list is left
 with no experiment.
+
+## How to read this page
+
+The opening gives the result. "What counts" says which theorems are on the list, "How far a check goes" says what a pass is worth, and "The table" gives the notebook cell for each theorem. Every result here is **measured**: the proofs are the Lean theorems the table names.
 
 ## What counts
 
@@ -31,6 +35,28 @@ A check evaluates the statement at random instances. It cannot show a "for all".
 limit is read as a trend at large values, and a statement that something exists is read by searching
 for it. A cell of an earlier notebook is listed when its text names the theorem; those cells were not
 rerun or read again for this page. Cell numbers count from 0.
+
+**What a "pass" is worth** (second reading of the notebook, 23 December 2026). The 105 passes are
+not 105 pieces of evidence.
+
+- Three checks compare a thing with itself and cannot fail: the two on `squeezed_amplitude` (the
+  notebook defines it by the statement it then checks) and
+  `squeezing_a_random_phase_sine_multiplies_its_frequency`.
+- `one_sine_layer_needs_a_number_of_units_that_grows_exponentially_with_the_depth_of_the_stack` could
+  not fail as run: a reproduction of its numbers gives a right side over a million times the left, and a
+  negative left side at depth 6.
+- `squiggly_line_theorem`, `the_distance_of_a_sine_is_squeezed_between_two_bounds` and
+  `wave_sum_has_a_best_time_in_the_middle_when_it_falls_first` only rerun or collect other checks of the
+  notebook.
+- The check of `layer_of_ramps_following_a_wave_needs_a_unit_per_half_wave` is weak: it tries random
+  networks with least-squares weights, not the best ones.
+- The three heat-time limits are read where the heated curve is already zero in floating point.
+- Several checks allow more than the `1e-7` of the predictions file (search misses up to `1e-3`,
+  sampling and quantile slack up to `3e-2`). That departs from the rule written before the run, and
+  those passes hold only to the looser number.
+
+The three controls show that the comparison functions can reject a false statement. They do not show
+that each of the 105 checks could.
 
 ## The table
 
@@ -370,3 +396,9 @@ Page: [Folds](../../connection-to-the-wind-tunnel/folds/README.md)
 | Theorem | Notebook | Cell |
 |---|---|---|
 | `folds_are_one_fourier_term` | [`folds.ipynb`](../../connection-to-the-wind-tunnel/folds/folds.ipynb) | 8 |
+
+## Key takeaways
+
+1. Every theorem of the list about the sine model now has an experiment that names it.
+2. A passed check is evidence at random instances, never a proof.
+3. Some checks cannot fail or are weak; read "How far a check goes" before counting them.

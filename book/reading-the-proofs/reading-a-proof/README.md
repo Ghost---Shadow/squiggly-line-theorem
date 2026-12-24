@@ -174,10 +174,17 @@ at one input; it says `count + 1` at another. (2) The output change of
 one is at most the largest change the slope allows, which is the slope
 limit times the distance between the two inputs. (3) At least 10.
 
+**Where it comes from:** the statements are written in Lean [@demoura2021lean4] with its library Mathlib [@mathlib2020].
+
 ## Our contributions
 
 Nothing new: this page teaches how to read a Lean statement and claims no result of its own.
 
 - **Known.** Lean and its library Mathlib, and the Lipschitz bound as Mathlib states it.
+
+## Bibliography
+
+- [@demoura2021lean4]
+- [@mathlib2020]
 
 Previous: [The kernel](../../why-networks-obey-it/the-kernel/README.md) · Next: [What is not here](../../what-is-not-here/what-is-not-here/README.md)

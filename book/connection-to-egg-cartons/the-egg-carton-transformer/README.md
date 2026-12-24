@@ -290,13 +290,70 @@ frequency into a comb of them.
   number of times leaks into every other one: with the key frequency half a step off,
   the formula was wrong by more than the size of the output (**measured**: median
   relative difference 1.35).
-- **The softmax with a score that does not read the gap** has no such formula here: the
-  output of one input wave is spread over other frequencies (**measured**). **Open.**
+- **The softmax with a score that does not read the gap** has no one-gain formula: the
+  output of one input wave is spread over other frequencies (**measured**). One wider class
+  still needs no table, a gap part plus a number for the key and a number for the query
+  ([below](#a-score-that-is-more-than-the-gap), **proved**). For a score in which the query
+  and the key interact in any other way, the question is **open**.
 - **The ends of a context** are handled by padding (below), at the price that one wave
   in is no longer one wave out.
 - **Content.** The token matrices act on the content of a token, which has no position
   to take frequencies along. What is stored as waves here is the position part.
-- **Training.** Nothing here was trained.
+- **Training.** One small head was trained on the waves ([below](#a-head-trained-on-the-waves)); no whole transformer was.
+
+### A score that is more than the gap
+
+> Let the score be a part that reads the gap, plus a number that depends on the key only, plus
+> a number that depends on the query only. The softmax average is still one sum round the
+> padded circle divided by another, so no `n × n` table is needed (**proved**).
+
+```lean
+theorem a_score_with_a_query_term_and_a_key_term_is_still_two_sums_round_the_circle_divided
+    {circle : ℕ} [NeZero circle]
+    (tokens : Finset (ZMod circle))
+    (gap_score key_score V : ZMod circle → ℝ)
+    (query_score : ℝ)
+    (query_position : ZMod circle) :
+    let score := fun key_position : ZMod circle =>
+      query_score + key_score key_position + gap_score (query_position - key_position)
+    let weight := fun key_position : ZMod circle =>
+      exp (score key_position) / ∑ other_key ∈ tokens, exp (score other_key)
+    let key_mask := fun place : ZMod circle =>
+      if place ∈ tokens then exp (key_score place) else 0
+    ∑ key_position ∈ tokens, weight key_position * V key_position
+      = (∑ place, exp (gap_score (query_position - place)) * (key_mask place * V place))
+          / (∑ place, exp (gap_score (query_position - place)) * key_mask place) := by
+```
+
+**Why it is true.** The number for the query is in every term of the row, above and below the
+line of the softmax, so it cancels. The number for the key belongs to one key, so `exp` of it
+can be multiplied into that key's value and into its place in the mask before the sum is taken.
+The blanks of the padded circle get 0 in the mask, and a causal mask is a kernel that is 0 for
+negative gaps.
+
+**An example by hand.** Two keys with gap scores 0 and 0, key scores 0 and `ln 3`, query score
+7, values 4 and 8. The softmax weights are `1/4` and `3/4`, whatever the 7 is, and the average
+is 7. The two sums give `(4 + 3 × 8) / (1 + 3) = 7`.
+
+> **Key takeaway.** A preference for some keys over others costs nothing extra. What has no
+> such route here is a score in which what the query wants depends on what the key holds.
+
+### A head trained on the waves
+
+The identity can be used to train. One causal head for the task "look back 5" (16 kinds of
+token, 48 positions) stored its score as 16 waves of the gap, and both the training and the
+test ran on the padded circle of 128 places, with no `48 × 48` table.
+
+**Measured** ([`trained_waves_head.ipynb`](trained_waves_head.ipynb),
+[predictions](PREDICTIONS-trained-waves-head.md) written first, all three hold, one seed, on the
+processor): held-out accuracy 1.000 after 1500 steps; on the trained weights the route on the
+waves and the ordinary table route differ by at most `2.8e-14`; the largest weight is at gap 5,
+where a full row puts 0.83 of its weight.
+
+![Graph of measured numbers in two panels: held-out accuracy against the training step, higher is better, reaching 1 by step 50; and the learned weight of a key against its gap to the query, with one tall stem at gap 5 and small ones at gaps 4 and 6.](trained-waves-head.png)
+
+The task is easy and the head is one layer. This shows that the stored form can be trained,
+not that it trains as well as a table.
 
 ### Does this remove the quadratic cost of attention?
 
@@ -667,8 +724,9 @@ keys to fewer positions and merge them there (`moving_the_keys_moves_the_output_
   bound and the reach still hold; "no better" with shared phases is **open**.
 - **No dominant channel.** Then no band is guaranteed (the chapter [The egg carton](../the-egg-carton/README.md)).
 - **A fully continuous attention,** with an integral over `j` in place of the sum.
-- **Training.** No egg carton transformer, stored and multiplied as waves, has been
-  trained. The trained comparison is of the position-score transformer, on its page.
+- **Training.** No whole egg carton transformer, stored and multiplied as waves, has been
+  trained: only [one head](#a-head-trained-on-the-waves) on an easy task. The trained
+  comparison is of the position-score transformer, on its page.
 
 ## Check yourself
 
@@ -702,6 +760,7 @@ smooth in the query's position but exist only at the keys.
 - **Theorem 3.** The rotary score is one wave in the gap `i - j`.
 - **Theorem 7.** Without the softmax, `Q K V` is done on the waves: hear at the key frequency, answer at the query frequency.
 - **Theorem 8.** A head that reads the gap, softmax included, keeps each wave and only scales it.
+- **A wider class.** A score that adds a key number and a query number to the gap part is still two sums round the padded circle.
 - **Propositions 4 to 6.** Squeezed, the score is steeper and (with a dominant channel, or rotary) closer, and at the start no better.
 
 ## Our contributions
@@ -712,6 +771,7 @@ Two failed predictions on this page are original; the theorems and the parts of 
 - **Negative result.** The prediction that a trained head travels less from a more squeezed start failed: the travel was 6.3, 5.6 and 9.5 at squeezes 1, 2 and 4 (means of 5 seeds), and at squeeze 8 no seed learned the task in 2000 steps. **failed**.
 - **New measurement.** Keeping a 16 by 16 block of the lowest frequencies of two 256 by 256 matrices gives a relative product error of 1.5e-15 (median) for smooth pairs, 0.967 for two look-back matrices and 1.000 for two random ones. **measured**.
 - **New proof in Lean.** Orthogonality of sines and the convolution theorem, applied to an attention head; the proofs checked by Lean (`sinusoidal_score_is_an_egg_carton`, `head_that_reads_the_gap_keeps_each_wave`) were written for this book. **proved**.
+- **New measurement.** One causal head whose score is stored as 16 waves was trained on the waves to look 5 tokens back: held-out accuracy 1.000, and at most `2.8e-14` from the table route on the trained weights (one seed). **measured**.
 - **Known.** Position features stored as a frequency, an amplitude and a phase (Wang and others, [@wang2020encoding]), sinusoidal positions [@vaswani2017attention] and rotary positions [@su2021roformer].
 - **Known.** A score that reads only the gap is a Toeplitz matrix and can be multiplied with the fast Fourier transform (Luo and others [@luo2021stable], Qin and others [@qin2023toeplitz]). The page reports that a short search found no paper doing all three parts of its product on the waves together; this is not claimed as new here.
 

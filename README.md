@@ -3,7 +3,7 @@
 # The Squiggly Line Theorem (Early Access)
 
 <!-- progress-bar:start -->
-`█████████████░░░░░░░` **64% done** · **ETA 2027-02-12** ([what this counts](progress/PROGRESS.md), [burn-down](progress/PROGRESS.md#burn-down))
+`██████████████░░░░░░` **72% done** · **ETA 2027-01-29** ([what this counts](progress/PROGRESS.md), [burn-down](progress/PROGRESS.md#burn-down))
 <!-- progress-bar:end -->
 
 **A squigglier curve passes closer to the data. It is steeper by the same
@@ -114,8 +114,8 @@ it: they are easier to check, easier to change and open to far more readers.
 ![The squiggly line theorem side by side. On the left, the statement as first written, with 13 single-letter and Greek names marked. On the right, the same statement with named givens, one quantity per line, a short comment where a line needs a reason, and one named claim per block.](book/figures/readme_before_and_after.png)
 
 The picture is drawn from the repository by
-[`scripts/readme_before_after.py`](scripts/readme_before_after.py): the left
-side from git history, the right side from the file as it is now.
+[`readme_before_and_after.ipynb`](book/the-squiggly-line-theorem/the-sine/readme_before_and_after.ipynb):
+both sides from git history, the right side as the file was on 14 Nov 2026.
 
 Here is one claim of the theorem, in traditional notation and in this
 style. Lean checks that the two say the same thing.
@@ -445,22 +445,16 @@ here and says where it is, so that nothing is written twice.
 | A network made of polarizers | [Layers as polarizers](book/connection-to-exotic-hardware-light-and-rubber/polarizers/README.md) and [the polarizer classifier](book/connection-to-exotic-hardware-light-and-rubber/polarizer-classifier/README.md) |
 | Supporting material (weight decay, dropout, Adam, attention, ... and what they have in common) | [Supporting proofs](book/what-is-not-here/supporting-proofs/README.md) and [the insights](book/a-map/insights/README.md) |
 | Repository layout and how to build the proofs | [Repository layout](book/what-is-not-here/repository-layout/README.md) |
-| What went wrong the first time (the three defective measurements) | [Findings in full, section 4](book/details-folds/RESOLUTION/README.md#4-defects-in-the-original-measurement-code); `scripts/audit_legacy_metrics.py` reproduces them |
+| What went wrong the first time (the three defective measurements) | [Findings in full, section 4](book/details-folds/RESOLUTION/README.md#4-defects-in-the-original-measurement-code); [`audit_legacy_metrics.ipynb`](book/details-folds/RESOLUTION/audit_legacy_metrics.ipynb) reproduces them |
 
 ## Running the experiments
 
 ```bash
 pip install -r requirements.txt
-cd scripts
-
-python frequency_isolation.py    # the main experiment, ~10 s
-jupyter nbconvert --to notebook --execute --inplace ../book/connection-to-the-wind-tunnel/relu-rank/random_relu_length.ipynb   # what sets the floor, several minutes
-python initial_mse.py            # random networks at five widths, ~1 min
-python audit_legacy_metrics.py   # reproduces the defects listed below
-python readme_figures.py         # redraws the figures on this page, ~2 min
-cd ..
-
-# the experiments that moved into notebooks (next to their pages):
+jupyter nbconvert --to notebook --execute --inplace book/connection-to-the-wind-tunnel/fourier-and-relu-bridge/frequency_isolation.ipynb   # the main experiment, and two of the figures
+jupyter nbconvert --to notebook --execute --inplace book/the-squiggly-line-theorem/the-blind-loss/initial_mse.ipynb   # random networks at five widths, and its figure
+jupyter nbconvert --to notebook --execute --inplace book/the-squiggly-line-theorem/two-distances/readme_two_distances.ipynb   # the picture at the top of this page
+jupyter nbconvert --to notebook --execute --inplace book/details-folds/RESOLUTION/audit_legacy_metrics.ipynb   # reproduces the defects listed below
 jupyter nbconvert --to notebook --execute --inplace book/connection-to-the-wind-tunnel/wind-tunnel-and-polarizers/fourier_params.ipynb       # what adding parameters changes, ~1 min
 jupyter nbconvert --to notebook --execute --inplace book/connection-to-the-wind-tunnel/relu-tent-families/double_descent.ipynb       # test error and travel against model size, ~1 min
 jupyter nbconvert --to notebook --execute --inplace book/connection-to-the-wind-tunnel/relu-rank/random_relu_length.ipynb   # arc length of random ReLU curves

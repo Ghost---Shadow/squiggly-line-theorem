@@ -7,13 +7,32 @@ notes [`../../connection-to-double-descent/double-descent/README.md`](../../conn
 [`fourier-and-relu-bridge.md`](../../connection-to-the-wind-tunnel/fourier-and-relu-bridge/README.md).
 **You need:** the chapter [Travel](../travel/README.md).
 
+The words kernel, strength and travel are drawn one diagram each in
+[Preliminaries: the words, with pictures](../../front-and-back-matter/preliminaries/README.md).
+
 > **Why it matters.** The weights need not be watched at all: a table of how alike the data points are
 > decides how the training errors fall.
 >
 > **Where it fits.** A tool that the Learning claim rests on, after [Travel](../travel/README.md). Many
 > later pages use it.
 
-## The idea
+> **The main claim.** For a model that is linear in its weights, one gradient step changes the error on
+> the data by the learning rate times the kernel times the error. So the training errors, the distance
+> the weights travel and the peak of double descent can all be read off one table of how alike the data
+> points are (the first two **proved**; where the test error peaks is **measured**).
+
+## How to read this page
+
+Section 1 shows the effect. Section 2 fixes the words and symbols. Sections 3 to 6 hold the numbered
+statements: the step and its factor, the travel and double descent, label noise, and four habits of
+training. Then come the four claims, the experiments, what is not shown, questions and the takeaways.
+You need the chapter [Travel](../travel/README.md), and from
+[Preliminaries](../../front-and-back-matter/preliminaries/README.md) the words slope, residual and travel.
+
+Each claim is marked. **proved**: a Lean theorem says it. **measured**: a notebook shows it for the
+cases run. **recollected**: taken from a paper that was not read again here. **open**: not settled.
+
+## 1. The phenomenon
 
 The chapter [Travel](../travel/README.md) measured how far the weights have to go. This chapter watches
 them go, one step of gradient descent at a time. The surprise is that
@@ -26,7 +45,47 @@ says which data points the model treats as alike.
 > One gradient step changes the error by: learning rate, times the
 > kernel, times the error. The weights do not appear.
 
-## The statement
+Here are two models fitted to the same labels. They have different numbers of weights, and their
+weights are different, but their kernels are equal. Their errors fall together.
+
+![The errors of two models with the same kernel, against the number of gradient steps: the two curves lie on each other.](../../connection-to-double-descent/double-descent/same-kernel-same-errors.png)
+
+| model | weights | largest gap to the first model's errors, over 200 steps |
+|---|---|---|
+| same kernel, other weights | 23 against 17 | 2e-15 |
+| another kernel, same starting error | | 0.76 |
+
+The numbers are **measured** ([run it yourself](#run-it-yourself)).
+
+## 2. Setting and notation
+
+- **The model** is `predict`, a linear map from a list of weights to a list of outputs, one output for
+  each data point. Its transpose is `adjoint predict`.
+- **The error** (also the residual) is `labels − predict weights`.
+- **The kernel** is `predict (adjoint predict ...)`: the matrix of `predict` times its transpose, one row
+  and one column for each data point.
+- **A pattern** is a list of numbers, one per data point, that the kernel only scales. The scale is its
+  **strength**. In standard words these are the eigenvectors and eigenvalues of the kernel.
+- **Travel** is the distance from the starting weights to the nearest weights that fit every label.
+
+**What the theorems assume.** The Lean statements hold for every linear map `predict`: any features, any
+data points, any number of inputs. The waves of the experiments and the small matrices of the diagrams
+are only examples, chosen to make the pictures legible. A network whose features move is not covered.
+
+## 3. One step, and what follows from it
+
+### Definition 1 (the kernel)
+
+For each pair of data points, take the overlap of their feature vectors. The table of these numbers is
+the kernel, `predict (adjoint predict ...)`.
+
+### The statement
+
+**Theorem 1 (one step).**
+
+> One gradient step changes the error by: learning rate, times the kernel, times the error (**proved**).
+
+[`Kernel.lean`](../../connection-to-the-wind-tunnel/fourier-and-relu-bridge/Kernel.lean)
 
 ```lean
 theorem gradient_step_changes_residual_by_the_kernel
@@ -43,37 +102,130 @@ theorem gradient_step_changes_residual_by_the_kernel
     residual_after = residual_before - learning_rate • kernel_applied := by
 ```
 
+*In words:* the error after a step is the error before it, less the learning rate times the kernel
+applied to the error before it.
+
 `adjoint predict` is the matrix of `predict` turned on its side: the
 transpose. So `predict (adjoint predict ...)` is the matrix times its
 transpose. That is the kernel.
 
-## Why it is true
-
-A gradient step adds `learning_rate × transpose × error` to the weights.
+**Idea of the proof.** A gradient step adds `learning_rate × transpose × error` to the weights.
 That is what the gradient of squared error is, and it is the definition
 of `TAKE_GRADIENT_STEP`. The model is linear, so its outputs change by
 the matrix times that. The new error is the old error minus that
 change. It is three lines of algebra.
 
-## Same kernel, same learner
+![Diagram, drawn from the numbers of its cell in `diagrams_the_kernel.ipynb`, a schematic and not a measurement: for three data points and four weights, bars of the error before one step, of the learning rate times the kernel times that error, and of the error after, which is the difference of the first two.](kernel-one-step.png)
 
-Two models with the same kernel go through the same errors at every
+> **Key takeaway.** The weights never appear: the kernel and the error decide the next error.
+
+### Same kernel, same learner
+
+**Theorem 2 (same kernel).**
+
+> Two models with the same kernel go through the same errors at every
 step (`same_kernel_gives_same_training_path`), and their nearest fits are
 equally far away (`same_kernel_gives_same_travel`). Their weights can be
 entirely different things. A Fourier series and a ReLU network with a
 trained last layer are the same learner whenever their kernels agree.
 
-## One direction at a time
+(**Proved.**) [`Kernel.lean`](../../connection-to-the-wind-tunnel/fourier-and-relu-bridge/Kernel.lean)
 
-Some patterns of error are simply scaled by the kernel. Call the scale
-the **strength** of the model along that pattern. For an error along a
-pattern of strength `strength`, the statement above reads
-
+```lean
+theorem same_kernel_gives_same_training_path
+    (same_kernel : ∀ vector,
+      predict (adjoint predict vector)
+        = other_predict (adjoint other_predict vector))
+    (labels : Outputs)
+    (learning_rate : ℝ)
+    {weights : Weights}
+    {other_weights : OtherWeights}
+    (same_start_residual :
+      GET_RESIDUAL (predict : Weights →ₗ[ℝ] Outputs) labels weights
+        = GET_RESIDUAL (other_predict : OtherWeights →ₗ[ℝ] Outputs) labels
+            other_weights)
+    (step_count : ℕ) :
+    let linear_predict : LinearPredictor Weights Outputs := predict
+    let other_linear_predict : LinearPredictor OtherWeights Outputs :=
+      other_predict
+    let trained_weights :=
+      (TAKE_GRADIENT_STEP predict labels learning_rate)^[step_count] weights
+    let other_trained_weights :=
+      (TAKE_GRADIENT_STEP other_predict labels learning_rate)^[step_count]
+        other_weights
+    let residual       := GET_RESIDUAL linear_predict labels trained_weights
+    let other_residual :=
+      GET_RESIDUAL other_linear_predict labels other_trained_weights
+    residual = other_residual := by
 ```
-error_after = (1 − learning_rate × strength) × error_before
+
+```lean
+theorem same_kernel_gives_same_travel
+    (same_kernel : ∀ vector,
+      predict (adjoint predict vector)
+        = other_predict (adjoint other_predict vector))
+    (kernel_inverse : Outputs → Outputs)
+    (kernel_inverse_works : ∀ vector,
+      predict (adjoint predict (kernel_inverse vector)) = vector)
+    (labels : Outputs)
+    {weights : Weights}
+    {other_weights : OtherWeights}
+    (same_start_residual :
+      GET_RESIDUAL (predict : Weights →ₗ[ℝ] Outputs) labels weights
+        = GET_RESIDUAL (other_predict : OtherWeights →ₗ[ℝ] Outputs) labels
+            other_weights) :
+    let linear_predict : LinearPredictor Weights Outputs := predict
+    let other_linear_predict : LinearPredictor OtherWeights Outputs :=
+      other_predict
+    let travel       := GET_TRAVEL linear_predict labels weights
+    let other_travel := GET_TRAVEL other_linear_predict labels other_weights
+    travel = other_travel := by
 ```
 
-So each step multiplies that part of the error by one fixed factor.
+*In words:* equal kernels and equal starting errors give equal errors after every number of steps, and,
+where every output can be produced, equal travel.
+
+**Idea of the proof.** Theorem 1 gives the next error from the kernel and the error alone, so two models
+that agree on both stay together, step by step. The travel is a formula in the same two things.
+
+![Diagram, drawn from the numbers of its cell in `diagrams_the_kernel.ipynb`, a schematic and not a measurement: on the left the size of the error of a model with 4 weights and of a model with 6 weights and the same kernel, lying on each other over 12 steps; on the right their weights, which differ.](kernel-same-kernel.png)
+
+> **Key takeaway.** For training, a model is its kernel.
+
+### One direction at a time
+
+**Theorem 3 (one factor per step).**
+
+> Along a pattern of strength `strength`, one step multiplies the error by
+> `1 − learning_rate × strength` (**proved**).
+
+[`SpectralBias.lean`](../../connection-to-double-descent/double-descent-as-the-travel-peak/SpectralBias.lean)
+
+```lean
+theorem one_step_shrinks_one_direction
+    (predict : Weights →L[ℝ] Outputs)
+    (labels : Outputs)
+    (learning_rate : ℝ)
+    (weights : Weights)
+    {direction : Outputs}
+    {kernel_strength : ℝ}
+    (direction_is_stretched :
+      predict (adjoint predict direction) = kernel_strength • direction) :
+    let linear_predict : LinearPredictor Weights Outputs := predict
+    let next_weights :=
+      TAKE_GRADIENT_STEP predict labels learning_rate weights
+    let error_before := inner ℝ direction
+      (GET_RESIDUAL linear_predict labels weights)
+    let error_after  := inner ℝ direction
+      (GET_RESIDUAL linear_predict labels next_weights)
+    let shrink       := 1 - learning_rate * kernel_strength  -- the step removes `learning_rate * kernel_strength` of the error
+    error_after = shrink * error_before := by
+```
+
+*In words:* the part of the error that lies along a pattern is multiplied by one fixed number.
+
+**Idea of the proof.** Apply Theorem 1 and read it along the pattern: the kernel only scales the pattern,
+by its strength.
 
 **Try numbers.** With learning rate 0.1 and strength 5 the factor is
 0.5: the error halves every step. With strength 0.05 the factor is
@@ -97,26 +249,99 @@ goes through them. Two are worth having now.
   so the whole error shrinks by `(1 − learning_rate × squared_length)`
   per step, and the learning rate `1 / squared_length` fits in one step.
 
-## Double descent
+> **Key takeaway.** Strong patterns are learned first, and a learning rate above 2 over the largest strength makes the error grow.
 
-The travel can be read off the kernel too. Along a pattern of strength
-`strength`:
+## 4. The travel and double descent
 
-- if the strength is zero, no weights fit that part of the labels
-  (`no_fit_along_a_direction_of_zero_strength`);
-- if it is positive, the travel is exactly the size of that part divided
-  by `√strength` (`travel_along_a_direction_equals_residual_over_root_of_strength`).
+The travel can be read off the kernel too.
+
+**Theorem 4 (the price of a pattern).**
+
+> A part of the error along a pattern of strength zero cannot be fitted by any weights. Along a pattern
+> of positive strength, the travel is the size of that part divided by `√strength` (**proved**).
+
+[`DoubleDescent.lean`](../../connection-to-double-descent/double-descent/DoubleDescent.lean)
+
+```lean
+theorem no_fit_along_a_direction_of_zero_strength
+    (predict : Weights →L[ℝ] Outputs)
+    {residual : Outputs}
+    (residual_ne_zero : residual ≠ 0)
+    (kernel_kills_residual : predict (adjoint predict residual) = 0) :
+    let can_be_produced := ∃ step : Weights, predict step = residual
+    ¬ can_be_produced := by
+```
+
+```lean
+theorem travel_along_a_direction_equals_residual_over_root_of_strength
+    (predict : Weights →L[ℝ] Outputs)
+    (kernel_inverse : Outputs → Outputs)
+    (kernel_inverse_works : ∀ vector,
+      predict (adjoint predict (kernel_inverse vector)) = vector)
+    {strength : ℝ}
+    (strength_pos : 0 < strength)
+    (labels : Outputs)
+    (start_weights : Weights)
+    (residual_is_stretched : IS_STRETCHED_BY predict strength
+      (GET_RESIDUAL (predict : Weights →ₗ[ℝ] Outputs) labels start_weights)) :
+    let linear_predict : LinearPredictor Weights Outputs := predict
+    let travel        := GET_TRAVEL linear_predict labels start_weights
+    let residual_size :=
+      ‖GET_RESIDUAL linear_predict labels start_weights‖
+    let price         := √strength  -- travel is residual over `√strength`
+    travel = residual_size / price := by
+```
+
+*In words:* a weak pattern is expensive to fit, and a pattern of no strength cannot be bought at all.
+
+**Idea of the proof.** The nearest fit moves the weights along `adjoint predict` of the pattern. The
+squared length of that move is the squared size of the error divided by the strength.
+
+![Diagram, drawn from the numbers of its cell in `diagrams_the_kernel.ipynb`, a schematic and not a measurement: the travel for an error of size 3 against the strength, on log scales, a straight line, with the points at strength 4 (travel 1.5) and strength 0.0001 (travel 300).](kernel-travel-and-strength.png)
+
+> **Key takeaway.** Travel is the error divided by the root of the strength.
+
+**Theorem 5 (a fit near the start is tame).**
+
+> A fit's output at any input differs from the starting model's by at most the size of the features there
+> times the travel (**proved**).
+
+```lean
+theorem fit_near_the_start_is_tame_everywhere
+    (predict : Weights →L[ℝ] Outputs)
+    (kernel_inverse : Outputs → Outputs)
+    (kernel_inverse_works : ∀ vector,
+      predict (adjoint predict (kernel_inverse vector)) = vector)
+    (labels : Outputs)
+    (start_weights : Weights) :
+    let linear_predict : LinearPredictor Weights Outputs := predict
+    let travel := GET_TRAVEL linear_predict labels start_weights
+    ∃ weights : Weights,
+      let fits_the_data := predict weights = labels
+      let output_change := GET_OUTPUT_CHANGE weights start_weights
+      let allowed       := fun features : Weights => ‖features‖ * travel
+      let is_tame       := ∀ features, output_change features ≤ allowed features
+      fits_the_data ∧ is_tame := by
+```
+
+*In words:* there is a fit whose output, anywhere, moves by no more than a multiple of its travel.
+
+**Idea of the proof.** The change of the output is the inner product of the features with the move of the
+weights, and an inner product is at most the product of the two lengths.
+
+![Diagram, drawn from the numbers of its cell in `diagrams_the_kernel.ipynb`, a schematic and not a measurement: the change of the output at 200 new inputs against the size of their features, every point under the line of slope equal to the travel.](kernel-tame.png)
+
+> **Key takeaway.** A short travel is a leash on the curve everywhere, not only at the data.
+
+A fit that is far away has no such leash.
+
+### Double descent
 
 Now grow a model past the point where it can just fit its data. Below
 that point some strengths are zero: the model cannot fit the noise, and
 does not try. Just past it, the last direction to appear is very weak,
 so the travel is enormous. Far past it, every direction is strong and
 the travel is short.
-
-A fit that is near the start cannot behave wildly: its output anywhere
-differs from the starting model's by at most the size of the features
-there times the travel (`fit_near_the_start_is_tame_everywhere`). A fit that is far away
-has no such leash.
 
 | parameters | test error | travel to the fit |
 |---|---|---|
@@ -137,7 +362,21 @@ able is safe again. That is double descent. What the noise adds, which
 side of the peak is better and what the peak says about wrong labels are
 in the chapter [Double descent](../../connection-to-double-descent/double-descent/README.md).
 
-## Label noise, read off the kernel
+### When the features are ReLU units
+
+With random ReLU units in place of waves, and only the output weights fitted, 20 units do not give 20
+different features: units that bend between the same two data points repeat one another up to a straight
+line. The kernel has rank 14 at 20 units (median, bends spread over the data), not 20, and rank 20 arrives
+only at 97 units (**measured**,
+[How many different features a ReLU layer has](../../connection-to-the-wind-tunnel/relu-rank/README.md)). On one
+input the test error then has a broad hump and no sharp peak at 20. From two input dimensions up the peak
+is at the size where the kernel reaches full rank, and at 10 and 20 dimensions that is 20 units again
+(**measured**, one seed). So count the directions of the kernel, not the units. The account is in
+[Double descent, as the travel peak](../../connection-to-double-descent/double-descent-as-the-travel-peak/README.md#the-relu-layer-which-does-not-peak-at-20).
+
+## 5. Label noise, read off the kernel
+
+**Theorem 6 (the amplification).**
 
 Put noise of variance `σ²` on every label. For a fit that is linear in the labels the
 expected test error is the error without noise plus `σ²` times one number, the
@@ -165,12 +404,25 @@ theorem amplification_past_the_threshold_is_the_sum_of_use_squared_over_strength
     amplification = ∑ k, use k ^ 2 / strength k := by
 ```
 
+*In words:* the number that multiplies the noise is a sum over the patterns, and each term is divided by
+the strength of its pattern.
+
+**Idea of the proof.** The output at the new input is a weighted sum of the labels, with weights
+`influence`. Writing `influence` in the patterns gives one term for each, since the patterns are at right
+angles.
+
+![Diagram, drawn from the numbers of its cell in `diagrams_the_kernel.ipynb`, a schematic and not a measurement: three bars, one for each pattern of a three point example, of the squared use over the strength; they add up to the amplification 1.91.](kernel-amplification.png)
+
 It is the same division by the strength as in the travel: a weak pattern that the new input
 uses passes its noise on enlarged. For waves over 200 draws of 20 inputs the median
 amplification is 0.97 at 9 features, 304 million at 20 and 0.69 at 513 (**measured**). The
 whole account is [Noise on the double descent curve](../../connection-to-double-descent/noise-on-double-descent/README.md).
 
-## Which side of the peak
+> **Key takeaway.** A weak pattern that the new input uses passes its noise on enlarged.
+
+### Which side of the peak
+
+**Theorem 7 (the crossing level).**
 
 Each model's expected error is a straight line in `σ²`: it starts at its clean error and
 rises with its amplification. So the model with the smaller clean error wins at little noise
@@ -182,7 +434,30 @@ is half way to the peak for a suitable target; for waves at random inputs it is 
 about a third, because random inputs leave holes. The account is
 [The two sides of the double descent peak](../../connection-to-double-descent/double-descent-sides/README.md).
 
-## The habits of training, for any model linear in its weights
+```lean
+theorem left_model_is_better_exactly_when_the_noise_is_above_the_crossing_level
+    {left_clean left_amplification right_clean right_amplification
+        noise_variance : ℝ}
+    (right_amplifies_more : left_amplification < right_amplification) :
+    let left_error     := left_clean + noise_variance * left_amplification
+    let right_error    := right_clean + noise_variance * right_amplification
+    let crossing_level :=
+      (left_clean - right_clean) / (right_amplification - left_amplification)
+    left_error < right_error ↔ crossing_level < noise_variance := by
+```
+
+*In words:* the model that amplifies less wins exactly when the noise is above one level.
+
+**Idea of the proof.** Both errors are straight lines in the noise variance, and two straight lines of
+different slopes cross once.
+
+![Diagram, drawn from the numbers of its cell in `diagrams_the_kernel.ipynb`, a schematic and not a measurement: two straight lines of expected test error against noise variance, clean error 0.3 with amplification 0.2 and clean error 0.1 with amplification 0.7, crossing at noise variance 0.4.](kernel-crossing.png)
+
+> **Key takeaway.** Which size of model is better depends on how noisy the labels are.
+
+## 6. Four habits of training
+
+### The habits of training, for any model linear in its weights
 
 Take any fixed features, and train only the weights, with the loss
 `‖predict weights − labels‖² + decay × ‖weights‖²`. This loss is a parabola in every direction, and four
@@ -191,9 +466,11 @@ statements hold for every linear map `predict`, so they hold for the waves of th
 egg cartons. A fit (`IS_A_DECAYED_FIT`) is a weight vector at which the derivative of the loss is zero, and
 the best weights are one (`weights_with_the_least_decayed_loss_are_a_fit`).
 
+**Theorem 8 (the cost of a move).**
+
 A move away from a fit costs the squared change of the outputs on the data plus the decay times the squared
 move, with nothing else, because the term linear in the move is zero at a fit. This is what later training
-forgets, and it is the curvature of the loss.
+forgets, and it is the curvature of the loss. (**Proved.**)
 
 ```lean
 theorem the_loss_after_a_move_from_a_fit_is_the_fit_loss_plus_the_move_cost
@@ -207,7 +484,17 @@ theorem the_loss_after_a_move_from_a_fit_is_the_fit_loss_plus_the_move_cost
         + GET_MOVE_COST predict decay move := by
 ```
 
-Deleting one weight is such a move, so pruning has an exact price.
+*In words:* the loss after a move from a fit is the loss at the fit plus the cost of the move.
+
+**Idea of the proof.** The loss is a parabola in the move. Its linear term is zero at a fit, and the squared term is the cost.
+
+![Diagram, drawn from the numbers of its cell in `diagrams_the_kernel.ipynb`, a schematic and not a measurement: the loss along a line through a fit, with dots for the fit loss plus the move cost lying on the curve.](kernel-move-cost.png)
+
+> **Key takeaway.** Around a fit the cost of a move is exact, not an estimate.
+
+**Theorem 9 (the price of pruning).**
+
+Deleting one weight is such a move, so pruning has an exact price. (**Proved.**)
 
 ```lean
 theorem deleting_one_weight_of_a_fit_costs_its_square_times_the_cost_of_its_unit
@@ -226,8 +513,18 @@ theorem deleting_one_weight_of_a_fit_costs_its_square_times_the_cost_of_its_unit
           * GET_MOVE_COST predict decay unit_of_the_weight := by
 ```
 
+*In words:* deleting a weight raises the loss by its square times the cost of one unit of it.
+
+**Idea of the proof.** Deleting a weight is the move that subtracts it, so Theorem 8 gives the price.
+
+![Diagram, drawn from the numbers of its cell in `diagrams_the_kernel.ipynb`, a schematic and not a measurement: for each of four weights, the rise of the loss when it is deleted and the price of the theorem, two bars of equal height.](kernel-pruning-price.png)
+
+> **Key takeaway.** A small weight on a cheap unit is the one to delete first.
+
+**Theorem 10 (flatter is farther).**
+
 Less weight decay gives best weights that are at least as long, in a loss that is at least as flat: flatter
-is farther.
+is farther. (**Proved.**)
 
 ```lean
 theorem less_decay_gives_a_longer_fit_in_a_flatter_loss
@@ -248,9 +545,19 @@ theorem less_decay_gives_a_longer_fit_in_a_flatter_loss
           ≤ GET_MOVE_COST predict large_decay direction := by
 ```
 
+*In words:* with less decay the best weights are at least as long and the loss is at least as flat.
+
+**Idea of the proof.** Compare the two losses at each other's best weights and add the two inequalities. The curvature along a move contains the decay times its squared length.
+
+![Diagram, drawn from the numbers of its cell in `diagrams_the_kernel.ipynb`, a schematic and not a measurement: the length of the best weights falling and the cost of one fixed move rising as the decay grows.](kernel-less-decay.png)
+
+> **Key takeaway.** Less weight decay gives a longer fit in a flatter loss.
+
+**Theorem 11 (the edge of stability).**
+
 Gradient descent with weight decay above zero converges from every start exactly when the learning rate
 times the sharpness is under 2 along every eigendirection. Along an eigendirection the gap is multiplied by
-`1 − learning_rate × sharpness` at every step, so a sharpness above `2 / learning_rate` makes that gap grow.
+`1 − learning_rate × sharpness` at every step, so a sharpness above `2 / learning_rate` makes that gap grow. (**Proved.**)
 
 ```lean
 theorem gradient_descent_reaches_the_fit_from_every_start_exactly_when_rate_times_sharpness_is_under_two
@@ -271,6 +578,14 @@ theorem gradient_descent_reaches_the_fit_from_every_start_exactly_when_rate_time
             = eigenvalue • direction →
           learning_rate * (2 * eigenvalue) < 2 := by
 ```
+
+*In words:* gradient descent with decay reaches the fit from every start exactly when the learning rate times every sharpness is under 2.
+
+**Idea of the proof.** Along an eigendirection the gap to the fit is multiplied by the same number at every step, as in Theorem 3. It dies out exactly when that number is below 1 in size.
+
+![Diagram, drawn from the numbers of its cell in `diagrams_the_kernel.ipynb`, a schematic and not a measurement: the distance to the fit over 40 steps, shrinking at learning rate times sharpness 1.9 and growing at 2.1.](kernel-edge.png)
+
+> **Key takeaway.** Sharpness times learning rate under 2 is the whole test for this model.
 
 ## The four claims on this page
 
@@ -338,7 +653,8 @@ weights: fixed Fourier features, with the kernel `features @ features.T`. Each e
 These are measurements of one model, not proofs. The Lean theorems cover
 every linear model.
 
-Run it with:
+The diagrams of the numbered statements are drawn, and each statement asserted on their numbers, by
+[`diagrams_the_kernel.ipynb`](diagrams_the_kernel.ipynb). Run the experiments with:
 
 ```bash
 jupyter nbconvert --to notebook --execute --inplace book/connection-to-double-descent/double-descent/the_kernel.ipynb
@@ -366,6 +682,28 @@ jupyter nbconvert --to notebook --execute --inplace book/connection-to-double-de
 grows by half each step and flips sign. (2) `3 / √0.0001`, which is 300.
 (3) No.
 
+## Key takeaways
+
+1. Training a model that is linear in its weights can be followed without looking at the weights: the
+   kernel and the error are enough.
+2. The strength of a pattern sets both how fast it is learned and how far the weights travel for it.
+3. A model that can only just fit its data has a very weak pattern, so it travels far and passes noise on.
+4. All of this is for fixed features.
+
+- **Theorem 1.** The next error is the error less learning rate times kernel times error.
+- **Theorem 2.** Equal kernels give equal errors and equal travel.
+- **Theorem 3.** Each pattern's error is multiplied by one factor per step.
+- **Theorem 4.** Travel is the size over the root of the strength.
+- **Theorem 5.** A short travel bounds the change of the output everywhere.
+- **Theorem 6.** The noise is amplified by a sum of squared use over strength.
+- **Theorem 7.** Two models swap places at one noise level.
+- **Theorem 8.** A move from a fit costs exactly its move cost.
+- **Theorem 9.** Pruning a weight has an exact price.
+- **Theorem 10.** Less decay: longer weights, flatter loss.
+- **Theorem 11.** Descent converges exactly under learning rate times sharpness 2.
+
+**Where it comes from** (recollected): ridge regression [@hoerl1970ridge], the neural tangent kernel [@jacot2018ntk] and double descent [@belkin2019reconciling].
+
 ## Our contributions
 
 No new result is claimed here: this page restates gradient descent on a linear model in terms of its kernel.
@@ -381,5 +719,11 @@ No new result is claimed here: this page restates gradient descent on a linear m
   a quadratic (Hoerl and Kennard 1970).
 - **Known.** Kernel gradient descent: each eigendirection of the kernel has its own rate, as in the neural tangent kernel account (Jacot and others 2018).
 - **Known.** Double descent of the minimum norm fit, with its peak where the model can only just fit the data (Belkin and others 2019).
+
+## Bibliography
+
+- [@hoerl1970ridge]
+- [@jacot2018ntk]
+- [@belkin2019reconciling]
 
 Previous: [Travel](../travel/README.md) · Next: [How to read a proof here](../../reading-the-proofs/reading-a-proof/README.md)

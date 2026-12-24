@@ -16,7 +16,11 @@
   - **Practice:** chrono initialisation; forget-gate bias set high.
   - **Model:** a gate that keeps a share per step leaves that share to the power `n` after
     `n` steps, so to keep 0.37 of a memory the gate must be within about `1 / n` of one
-    (**proved** for one gate). That chrono initialisation matches this scale is **argued**.
+    (**proved** for one gate). Chrono initialisation matches this scale at the start, with zero input and state: every
+    shortfall `1 − gate` lies between `1 / longest` and 1/2, a share
+    `(longest − n) / (longest − 2)` of the units starts within `1 / n` of one, and the unit
+    drawn at `n − 1` keeps between `exp(−n / (n − 1))` and `1/e` after `n` steps
+    (**proved**). That the method helps training is not shown.
     An `nn.LSTM` memory grows by at most 1 at each step (**proved**), and its slope through
     time is not the product of its forget gates: 230 times that in one network
     (**measured**). For one recurrent weight with a target above 1, the largest stable rate

@@ -5,6 +5,9 @@
 [`Conjecture.lean`](Conjecture.lean).
 **You need:** nothing.
 
+The words nearest distance, residual and slope are drawn one diagram each in
+[Preliminaries: the words, with pictures](../../front-and-back-matter/preliminaries/README.md).
+
 > **Why it matters.** Training only ever sees the vertical error, so a model can look close to its data and still be far in the sense that the loss measures. Every result in the book is about the gap between the two distances.
 >
 > **Where it fits.** A detail of the chapter [The theorem for sines](../the-sine/README.md), which states the result. This page draws the picture behind it and states the squiggly line conjecture as three claims in a chain: Geometry (a squigglier curve is closer to its data), Parameters (more parameters give a squigglier curve) and Learning (closer means a smaller loss at the start). The chapter [The theorem for sines](../the-sine/README.md) settles Geometry and Learning for sines, the chapters [Slope](../slope/README.md) to [What the loss cannot see](../the-blind-loss/README.md) prove its pieces, and [Folds](../../connection-to-the-wind-tunnel/folds/README.md) takes up Parameters.
@@ -133,11 +136,17 @@ check by measurement, not a proof. The chapter [Slope](../slope/README.md) prove
 below. (2) No. Straight up or down is one way to reach the curve, so the
 nearest way is no longer. The chapter [Slope](../slope/README.md) proves it. (3) The vertical error.
 
+**Where it comes from** (recollected): fitting by the distance straight to the line, in place of the vertical residual, is total least squares [@golub1980total].
+
 ## Our contributions
 
 Nothing new: this page draws the two distances and states the conjecture that other pages test.
 
 - **Known.** The vertical residual of ordinary least squares against the orthogonal distance of
   total least squares.
+
+## Bibliography
+
+- [@golub1980total]
 
 Previous: [The theorem for sines](../the-sine/README.md) · Next: [Slope](../slope/README.md)

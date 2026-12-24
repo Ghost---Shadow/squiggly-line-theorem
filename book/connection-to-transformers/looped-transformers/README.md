@@ -95,6 +95,12 @@ together (`merged_stays_merged`), and the slope limits of the layers multiply
 (`steps_multiply_the_slope_limit`): a loop of a layer with slope limit `L` has slope limit
 at most `L^T`.
 
+**Idea of the proof.** By induction on the number of copies: a stack of `T + 1` copies runs one copy and then a stack of `T`, which is what a loop of `T + 1` passes does.
+
+**The picture** is the diagram of [Section 1](#1-one-fan-flown-through-many-times): a loop is the row of fans with every fan the same.
+
+> **Key takeaway.** Whatever is proved of every stack is proved of every loop.
+
 ### Theorem 2 (a stack is a loop with a step counter)
 
 > Any stack of layers, however different from each other, is one layer run in a loop, on a
@@ -121,6 +127,8 @@ theorem a_stack_is_a_loop_with_a_step_counter
 **Example (by hand).** The stack is "double", then "add one". On the input 3 it gives
 `3 → 6 → 7`. The loop starts at `(0, 3)`. Step 0 is "double": `(1, 6)`. Step 1 is "add
 one": `(2, 7)`. The loop ends on the stack's answer, with the count beside it.
+
+**The picture** is the diagram of [Section 1](#1-one-fan-flown-through-many-times): the one fan of the loop holds all the fans of the stack and reads the counter to choose.
 
 This is the simplest form of the program counter of Giannou and others (**recollected**: [@giannou2023looped]):
 their looped transformer keeps a counter in the input and uses it to pick the next
@@ -157,6 +165,12 @@ theorem tent_loop_zigzags_on_the_grid
 **Example (by hand).** Two loops. The grid is 0, 1/4, 1/2, 3/4, 1. One pass sends them to
 0, 1/2, 1, 1/2, 0. The second pass sends those to 0, 1, 0, 1, 0: four straight pieces.
 
+**Idea of the proof.** One pass of the tent sends the grid of step `1 / 2^T` to the grid of step `1 / 2^(T−1)`, folded back on itself. After `T` passes the grid is down to 0 and 1, taken in turn.
+
+**The picture** is the four panels of looped tents above.
+
+> **Key takeaway.** Each pass of a fold doubles the number of straight pieces and adds no parameter.
+
 ### Theorem 4 (no fixed rate of squiggles per parameter holds a loop)
 
 > Whatever the parameter count of the looped layer, and whatever number of squiggles per
@@ -168,6 +182,12 @@ theorem tent_loop_outgrows_any_squiggles_per_parameter
     (squiggles_per_parameter : ℕ) :
     ∃ loop_count, squiggles_per_parameter * parameter_count < 2 ^ loop_count :=
 ```
+
+**Idea of the proof.** `2^T` passes any number once `T` is large enough, and the right side does not depend on `T`.
+
+**The picture** is the pair of panels [under the folding loop in Section 8](#the-folding-loop): pieces against loops on a log scale, beside a flat parameter count (**measured**).
+
+> **Key takeaway.** Squiggles per parameter is not a limit on a looped model.
 
 Compare the table of [Squiggles per parameter](../../connection-to-the-shape-of-a-network/squiggles-per-parameter/README.md): one ReLU layer of
 `K` units makes at most `K + 1` squiggles from `3K + 1` numbers (**proved** there), and an untied
@@ -242,10 +262,12 @@ wave. A wave that passes every value within `1 / 2^T` of any input needs no larg
 of the chapter [Folds](../../connection-to-the-wind-tunnel/folds/README.md); for the distance,
 `nearest_distance_of_tent_layers_is_at_most_one_over_two_to_the_layers`.
 
+**In plain words.** The tent loop is the tent wave at a higher frequency, so what is proved of the wave holds for the loop.
+
 **Flat is a statement about the random tent wave.** The average loss is the same at every squeeze when the
 shift is drawn at random. It is not a statement about the one loop with shift zero, whose loss can move with `T`.
 
-**Key takeaway:** each loop halves the distance and the warp; the flat loss belongs to the random shift.
+> **Key takeaway.** Each loop halves the distance and the warp; the flat loss belongs to the random shift.
 
 ![Three panels against the number of loops, 1 to 10. Left: the largest and average nearest distance halve with each loop under the bound 1 over 2 to the T, while the average vertical error stays near 0.33. Middle: the largest warp needed sits just under 1 over 2 to the T. Right: the average loss of the random tent wave is the same at every loop count, while the loss of the one loop with shift zero moves between 0.15 and 0.24.](looped-tent-as-an-instance.png)
 
@@ -324,6 +346,10 @@ and a parabola of a number between 0 and 1 is between 0 and 1/4.
 the sum is `(2/3) × (1/4 + 1/16)` = 0.2083, a miss of 0.0139, under the bound
 `1/64` = 0.0156.
 
+**The picture** is the right panel of the diagram above, and the largest miss against the number of loops is [drawn in Section 8](#keeping-every-loops-output-measured).
+
+> **Key takeaway.** Keeping every loop's output turns a fold into a smooth curve, at a factor 4 of accuracy per loop.
+
 #### Theorem 10 (the retained outputs are not a full series of waves)
 
 > After one loop or more, the tent loop gives the same output at `x` and at `1 − x`. So
@@ -365,6 +391,10 @@ outputs fall short of it in three ways:
 - **Too few numbers.** The last output has `2^T` straight pieces, and a full series up to
   that frequency has about `2^T` numbers. The readout has `T` (**argued**, a count).
 
+**The picture** is the bars of [what the retained outputs reach](#keeping-every-loops-output-measured): the frequency 3 wave and the tilted wave are left unexplained (**measured**).
+
+> **Key takeaway.** A readout of the loops cannot tell `x` from `1 − x`; no weights repair that.
+
 #### Theorem 11 (a scale changes nothing while the fit is free)
 
 > Multiply the output of each loop by any number that is not zero. Every readout of the
@@ -387,6 +417,12 @@ theorem scaling_the_retained_outputs_does_not_change_what_a_readout_can_reach
 So "with the `1/k` scale against without" can differ only where the size of the weights
 matters: in the smallest-weights fit past the wall, or under a penalty on the weights.
 Below the wall the two fits are the same fit.
+
+**Idea of the proof.** The weight of loop `t` times its output equals the weight divided by the scale, times the scaled output; summing changes nothing.
+
+**The picture** is the curve of [test error against the loop count](#keeping-every-loops-output-measured): the three scales lie on one line below the wall and part above it (**measured**).
+
+> **Key takeaway.** A scale on the features matters only once there is more than one fit to choose from.
 
 **Does the doubling of squiggles mean a double descent against the loop count?** Not by
 itself (**argued**; **measured** in Section 8). A double descent needs a model that can
@@ -447,6 +483,10 @@ theorem each_loop_multiplies_the_distance_to_the_answer_by_the_shrink_factor
 With `x = 1` from `z = 0`: 0, 1, 1.5, 1.75, ... The distance to the answer 2 is
 2, 1, 0.5, 0.25: halved by every loop.
 
+**The picture** is the measured distance against loops [in Section 8](#the-shrinking-loop), under the line `K^T`.
+
+> **Key takeaway.** A shrinking loop gains the same number of digits with every pass.
+
 That an answer exists, and only one, when the space has no holes is the Banach fixed
 point theorem (**recollected**; Mathlib has it). The
 theorems here take the answer as given.
@@ -486,6 +526,10 @@ cannot. It is a rule for when to stop looping that needs no test set. In the oth
 direction the rule is never off by more than a factor `(1 + K) / (1 − K)` (**argued**:
 the step is at most `1 + K` times the distance; **measured** in Section 8).
 
+**The picture** is the dotted line of the same figure [in Section 8](#the-shrinking-loop): the rule sits just above the true distance.
+
+> **Key takeaway.** Stop when the step is small: the step bounds what is left.
+
 ### Theorem 7 (the answer's slope does not depend on the number of loops)
 
 > Feed the input in at every loop. If the layer shrinks state distances by `K` and moves at
@@ -513,6 +557,12 @@ theorem looped_answer_slope_is_at_most_input_slope_over_one_minus_shrink_factor
     dist (answer input) (answer other_input)
         ≤ answer_slope * dist input other_input := by
 ```
+
+**Idea of the proof.** Two answers are apart by at most what the two inputs move the layer, `M` times the input gap, plus what the layer lets through of the answers' own gap, `K` times it. Solve for the gap.
+
+![The answer of the loop z to 0.7 sin z + x against the input, with the state after 1, 2 and 4 loops. All stay within the dashed line of slope M / (1 - K) through zero.](looped-answer-slope.png)
+
+*The answer of `layer(x, z) = 0.7 sin z + x`, drawn by the notebook. Its slope is at most the proved limit `M / (1 − K)`, and meets it only at zero (a check of the theorem).*
 
 **Example (by hand).** For `layer(x, z) = z / 2 + x`: `M = 1`, `K = 1/2`, so the answer has
 slope at most 2. The answer is `2x`, with slope exactly 2.
@@ -579,6 +629,12 @@ theorem mixing_the_input_back_in_makes_a_shrinking_loop
     dist (layer state) (layer other) ≤ mix * dist state other := by
 ```
 
+**Idea of the proof.** The input cancels in the difference of two states; what is left is `mix` times a step that never spreads.
+
+**The picture** is the orange curve of [looped attention in Section 8](#looped-attention): with the input mixed back in the range of the tokens stays near one half (**measured**).
+
+> **Key takeaway.** A skip from the input is enough to stop an averaging loop from forgetting.
+
 With Theorems 5 to 7 this gives a looped layer that settles on an answer which still
 depends on the input.
 
@@ -639,6 +695,12 @@ theorem mixed_attention_with_token_scores_can_spread_two_states
 ```
 
 The bound of Theorem 9 is sufficient; how close it is to the sharpest one is not settled.
+
+![Largest ratio of distance after to distance before over 4000 random pairs of states, against the share of attention kept, for two sharpness values, under the proved factor mix times (1 + 2 beta R squared). The measured curves stay well below the factor.](looped-token-score-factor.png)
+
+*4000 random pairs of 8 tokens in `[−1, 1]` for each sharpness, drawn by the notebook. The measured ratio is under the proved factor at every share (a check of the theorem) and well below it, so the factor is not shown to be sharp.*
+
+> **Key takeaway.** With token-dependent scores, a small enough share of attention makes the loop shrink; how small depends on sharpness times token size squared.
 
 **Does the fold save looped attention?** A transformer block is attention, then an MLP. In
 the tunnel: the flock pulls together, then the fan pushes. The tent fold doubles small
@@ -853,7 +915,7 @@ one seed).
 | step at loop 8 over step at loop 4 (pointer, regression) | 0.63, 1.85 | 0.94, 2.11 |
 
 - **The trained layer does not shrink.** In all four models one pass stretches some direction
-  of the state by a factor above 2 (predicted above 1: **held**), and the steps at loop 8 are
+  of the state by a median factor above 2 over 32 inputs (predicted above 1: **held**), and the steps at loop 8 are
   more than half the steps at loop 4 (**held**). So the theorems for a shrinking layer
   (Theorems 5 to 7) do not apply to these models. A stretch above 1 says that the layer can
   magnify a difference; it was not tested whether it folds in the sense of Section 4.
@@ -861,7 +923,7 @@ one seed).
   was predicted to fail beyond the trained depth (accuracy below 0.5 at 8 hops). That
   **failed** in both models: they carried on to 8 hops, and with the input fed in to 10 hops.
 - **With a fixed loop count, more loops hurt.** The regression model trained at 4 loops has
-  its lowest error at exactly 4, and 100 times that error at 8 (predicted not to improve:
+  its lowest error at exactly 4, and 90 to 150 times that error at 8 (predicted not to improve:
   **held**). It learned a computation of 4 passes, not an approach to an answer
   (**argued**).
 
@@ -882,7 +944,7 @@ weight-tied transformer, a deep equilibrium model, a recurrent network, or a mod
 - **Know which kind of layer you have before adding loops.** Measure the slope of one
   pass on your inputs: the ratio of the distance between two outputs to the distance
   between the two inputs (**argued** as the test; the four trained transformers of
-  Section 8 all stretched some direction by more than 2, **measured**, one seed). Below 1 the layer shrinks: more loops are safe, and each takes a
+  Section 8 all stretched some direction by a median factor above 2, **measured**, one seed). Below 1 the layer shrinks: more loops are safe, and each takes a
   factor `K` off the distance. Above 1 it can fold: each loop buys up to twice the
   squiggles and doubles the effect of an input error (**proved**: Theorems 3 and 4).
 - **Do not expect loops to replace parameters in general.** A loop saves parameters only
@@ -919,7 +981,7 @@ weight-tied transformer, a deep equilibrium model, a recurrent network, or a mod
   loop runs.
 - **Averaging:** attention alone in a loop merges the tokens. Mixing the input back in keeps
   them apart.
-- **Trained transformers, one seed:** the layer stretched some direction by more than 2, so
+- **Trained transformers, one seed:** the layer stretched some direction by a median factor above 2, so
   it did not shrink. More loops than trained helped on pointer chasing and hurt a regression
   model trained at one loop count (**measured**).
 
@@ -996,8 +1058,8 @@ The theorems are known results about tied weights, tents and contractions; the p
   loops), and past the peak scaling output `t` by `1/t` gives 0.017 at 100 loops against 0.110 with no
   scale and 0.26 with `1/2^t`. **measured**.
 - **New measurement.** Four small trained looped transformers: one pass stretched some direction of
-  the state by a factor 2.1 to 3.4, pointer chasing with the input fed in kept 0.99 accuracy at 10
-  hops after training on at most 4, and a regression model trained at 4 loops was 100 times worse at
+  the state by a median factor of 2.1 to 3.4, pointer chasing with the input fed in kept 0.99 accuracy at 10
+  hops after training on at most 4, and a regression model trained at 4 loops was 90 to 150 times worse at
   8 loops (one seed). **measured**.
 - **Negative result.** The prediction that a looped transformer trained on at most 4 hops of pointer
   chasing would fall below 0.5 accuracy at 8 hops **failed**: 0.94 and 1.00.

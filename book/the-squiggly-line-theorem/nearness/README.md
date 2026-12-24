@@ -5,6 +5,9 @@
 [`Coverage.lean`](Coverage.lean).
 **You need:** the chapters [Two distances](../two-distances/README.md) to [Slope](../slope/README.md).
 
+The words reach, nearest distance and slope are drawn one diagram each in
+[Preliminaries: the words, with pictures](../../front-and-back-matter/preliminaries/README.md).
+
 > **Why it matters.** "Squigglier curves start closer" is only a picture until "squiggly" is a number. The reach is that number, and with it the first claim of the conjecture can be proved.
 >
 > **Where it fits.** The Geometry claim: a squigglier curve is closer to its data. It is the other half of the chapter [Slope](../slope/README.md), which says what that closeness forces in slope.
@@ -168,6 +171,8 @@ measurement. The Lean theorems cover any model that covers its labels.
 **Answers.** (1) `π / 20`, about 0.16. (2) At most `√5 × 0.01`, about
 0.022. (3) Only the range holding the single label 0.
 
+**Where it comes from** (recollected): the mean of a non-negative quantity as the mass above each level, added over all levels, is the layer cake representation [@lieb2001analysis].
+
 ## Our contributions
 
 No new result: the reach is close to the covering radius, and the facts that follow from it are
@@ -180,5 +185,9 @@ short.
   model gives a wanted label.
 - **Known.** The layer-cake formula for the mean of a non-negative quantity, which is what the
   tube identity is.
+
+## Bibliography
+
+- [@lieb2001analysis]
 
 Previous: [Slope](../slope/README.md) · Next: [What the loss cannot see](../the-blind-loss/README.md)

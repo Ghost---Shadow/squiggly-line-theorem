@@ -247,6 +247,7 @@ uses the dimpled function of the theorems, with the profile
 as in the Lean file: the larger of the position gap and the height gap, then
 Pythagoras with the label gap. The nearest distance is found by a numerical
 search that does not use the bounds, so the checks of it are **measured**.
+The random points have fixed seeds (one run of each).
 All 420 pairs of 60 data points and 7 slopes lie between the two bounds.
 The median vertical error is 0.8013. The median nearest distance is 0.2784 at
 slope 1 and 0.00791 at slope 100, which is 35.2 times smaller with the same
@@ -258,7 +259,8 @@ limit as 0 puts the nearest distance below the claimed lower bound in all 420
 pairs. Putting the same points at height 0.1 changes the squared loss from
 48.40 at slope 0.5 to 6018.34 at slope 100. The function at the step reaches
 the label to within `8.9e-16` at 1000 random points, and a step of 90 percent
-of the length misses by 10 percent of the error.
+of the length misses by 10 percent of the error (by construction, since the
+function is linear in the height).
 
 Some things the notebook prints are **by construction, cannot fail**, and are
 not evidence: that the loss at height 0 is the same at every slope (squared

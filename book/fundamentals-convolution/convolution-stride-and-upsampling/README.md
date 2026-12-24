@@ -1,6 +1,6 @@
 # Convolution, stride and upsampling
 
-**Proofs:** [`ConvolutionShift.lean`](ConvolutionShift.lean), [`Convolution.lean`](../convolution/Convolution.lean), [`Compression.lean`](../../the-squiggly-line-theorem/any-function/Compression.lean), [`TentWave.lean`](../../connection-to-the-wind-tunnel/folds/TentWave.lean).
+**Proofs:** [`ConvolutionShift.lean`](ConvolutionShift.lean), [`ConvolutionStacks.lean`](ConvolutionStacks.lean), [`Convolution.lean`](../convolution/Convolution.lean), [`Compression.lean`](../../the-squiggly-line-theorem/any-function/Compression.lean), [`TentWave.lean`](../../connection-to-the-wind-tunnel/folds/TentWave.lean).
 **Experiments:** [`convolution_stride.ipynb`](convolution_stride.ipynb), with the predictions written before the first run in [`PREDICTIONS-convolution-stride.md`](PREDICTIONS-convolution-stride.md) and one more check, written before the second, in [`PREDICTIONS-convolution-stride-followup.md`](PREDICTIONS-convolution-stride-followup.md). The checks of the theorems of `ConvolutionShift.lean` have their own [predictions](PREDICTIONS-convolution-stride-proved-theorems.md).
 **In the repository:** the chapter [Convolution](../convolution/README.md) is the fuller account, with strides read against the four claims.
 
@@ -250,11 +250,42 @@ difference is at most `d`, so the sum is at most `d` times the summed sizes.
 1, and a change that follows the signs of the weights reached it (to within `5e-16`). The control,
 the plain sum of the weights instead of the sum of sizes, was broken by a factor of up to 6720.
 
-For a **stack**, multiplying the layer bounds gives a bound (**proved**, below), and it is
-loose. For eight layers of width 3 with different Gaussian weights the true worst case was a
+### A stack of layers
+
+*In plain words.* For a **stack**, multiplying the layer bounds gives a bound: `L` layers change an
+output by at most the summed sizes to the power `L`, times the change of the input.
+
+```lean
+theorem a_stack_of_convolutions_moves_by_at_most_the_summed_kernel_to_the_power_of_the_layer_count
+    (kernel_width : ℕ)
+    (kernel : Kernel)
+    (layer_count : ℕ)
+    {signal other_signal : Signal}
+    {max_gap : ℝ}
+    (signals_are_close : ∀ position, |signal position - other_signal position| ≤ max_gap)
+    (position : ℕ) :
+    let layer := APPLY_CONVOLUTION kernel_width kernel
+    let output_gap := |layer^[layer_count] signal position - layer^[layer_count] other_signal position|
+    let kernel_size := ∑ j ∈ Finset.range kernel_width, |kernel j|
+    output_gap ≤ kernel_size ^ layer_count * max_gap := by
+```
+
+*Read aloud:* after `layer_count` layers the output gap is at most the summed sizes, to that power,
+times the input gap.
+
+*Why it is true.* One layer multiplies the largest gap by at most the summed sizes (the theorem
+above), and every output of one layer is an input of the next.
+
+When is it reached? For one layer always, by moving each input in the direction of the sign of its
+weight (`the_one_layer_bound_is_reached`). For a stack it is reached when no weight is negative
+(`the_stack_bound_is_reached_when_no_weight_is_negative`). In general it is not: two layers of the
+kernel `1, 1, −1` move an output by at most 7 times the input change, while the product is 9
+(`the_stack_bound_is_not_reached_by_two_layers_of_one_one_minus_one`). All are **proved**.
+
+The right panel of the figure above shows how loose the product is. For eight layers of width 3 with different Gaussian weights the true worst case was a
 median 0.081 of the product (200 stacks; the largest was 0.71). At twelve layers it was 0.011.
 
-> **Key takeaway.** For one layer the sum of weight sizes is exact. For a deep stack the product of those sums overstates many times over (a median of 12 times at eight layers).
+> **Key takeaway.** For one layer the sum of weight sizes is exact (**proved**). For a deep stack the product of those sums overstates many times over (a median of 12 times at eight layers).
 
 ## 6. How far a stack can see
 
@@ -308,16 +339,45 @@ much to the reach. The Lean statement is for one kernel repeated, with no other 
 **Measured:** for widths 3 and 5 and 1 to 6 layers, the farthest input that changed an output was
 exactly `L × (n − 1)` positions away, and a window one shorter was broken.
 
-Two things the theorem does not say, both **measured**:
+Two things the theorem does not say:
 
-- **The far edge hardly matters.** Twenty linear layers of width 3 with Gaussian weights have a
+- **The far edge hardly matters** (**measured**). Twenty linear layers of width 3 with Gaussian weights have a
   window of 41. The middle 21 positions held a median 99.9 per cent of the summed squared weights
   (200 stacks; the lowest was 82 per cent). One layer of 41 Gaussian weights held 51 per cent
   there. These are random weights with no nonlinearity; trained networks were not measured.
-- **Strides widen the window quickly.** With a stride of 2 after each width-3 layer, one output
-  reads `2 × (2^L − 1) + 1` inputs: 3, 7, 15, 31, 63, 127 for one to six layers.
+- **The window of a stack with strides** is not in that statement. It is the next one.
 
-> **Key takeaway.** The window is a hard limit, computed from the shapes alone. Inside it, a deep stack with random weights listens mostly to the middle.
+### A stride after every layer
+
+*In plain words.* With a stride of 2 after each of `L` layers of width `n`, one output reads at
+most `(n − 1) × (2^L − 1) + 1` inputs, and the input at the far end of that window is read.
+
+```lean
+theorem a_strided_stack_reads_only_its_window
+    (kernel_width : ℕ)
+    (kernel : Kernel)
+    (layer_count : ℕ) :
+    ∀ {signal other_signal : Signal} {position : ℕ},
+      let window_start := position * 2 ^ layer_count
+      let window_reach := (kernel_width - 1) * (2 ^ layer_count - 1)
+      let layers := (APPLY_STRIDED_LAYER kernel_width kernel)^[layer_count]
+      (∀ index, window_start ≤ index → index ≤ window_start + window_reach →
+        signal index = other_signal index) →
+      layers signal position = layers other_signal position := by
+```
+
+*Read aloud:* signals that agree from `position × 2^L` for `(n − 1) × (2^L − 1)` places further give
+the same output of the strided stack.
+
+*Why it is true.* Going back one layer, the start of the window doubles, and the far end doubles and
+moves on by `n − 1`. That the far end is really read is
+`the_far_end_of_the_window_of_a_strided_stack_is_read`: a change there alone moves the output by the
+last weight to the power `L` times the change, which is not zero unless the last weight is.
+
+For width 3 this is `2 × (2^L − 1) + 1` inputs: 3, 7, 15, 31, 63, 127 for one to six layers. The
+right panel of the figure above has the measured counts.
+
+> **Key takeaway.** The window is a hard limit, computed from the shapes alone, and strides widen it quickly. Inside it, a deep stack with random weights listens mostly to the middle.
 
 ## 7. Upsampling, and the way back
 
@@ -372,12 +432,24 @@ stride first and repeat second, differed by at least 3.47 in every one.
 
 > **Key takeaway.** Repetition loses nothing, and a stride can take it straight out again.
 
-**Read the order.** Both theorems are upsample first, stride second. A U-shaped network
+**Read the order.** Both theorems above are upsample first, stride second. A U-shaped network
 (**recollected**) goes the other way: down, then up. On real positions both orders give the signal
 back, because nothing is lost by a squeeze of a function. **On samples they do not.** A stride
 throws half the samples away. **Measured** on 1024 samples: repeat then stride gave the signal
 back with difference 0. Stride then repeat had a relative error of 0.99 on white noise, 0.09 on a
-sine of 0.02 cycles per sample and 1.34 at 0.4 cycles per sample (lower is better).
+sine of 0.02 cycles per sample and 1.34 at 0.4 cycles per sample (lower is better). The figure
+at the start of this section shows both orders.
+
+*In plain words.* Stride first and repeat second, and some signals do not come back.
+
+```lean
+theorem repeating_after_a_stride_does_not_give_every_signal_back :
+    ∃ signal : Signal, REPEAT_EVERY_SAMPLE (KEEP_EVERY_SECOND signal) ≠ signal := by
+```
+
+*Read aloud:* there is a signal that stride then repeat changes.
+
+*Why it is true.* On the signal 0, 1, 0, 1 the stride keeps only the zeros.
 
 ### Transposed convolution
 
@@ -481,18 +553,37 @@ control, the cosine without the square, missed by up to 2.0.
 
 ## 10. What a stride does to fast waves and to odd shifts
 
-This section is all about samples. The theorems of Sections 8 and 9 cover the even shifts and the
-blur; the rest is measured.
+This section is all about samples. It has two theorems, on the folding of fast waves and on a shift
+by one, and the measured sizes of both effects.
 
 **Fast waves fold.** A wave of `f` cycles per sample becomes one of `2f` cycles after a stride,
 as long as `f` is at most 0.25. Faster waves cannot be told from slower ones: they come out at
-`|2f − round(2f)|` (**recollected**: aliasing, the sampling theorem; **measured** at six
-frequencies). A wave at 0.4 comes out at 0.2, looking like a wave at 0.1 that was there all along.
+`|2f − round(2f)|`, with the phase kept or reversed (**proved**, below; **measured** at six
+frequencies; the name is aliasing). A wave at 0.4 comes out at 0.2, looking like a wave at 0.1 that was there all along.
 The blur of [Section 9](#9-a-small-blur-weakens-fast-waves) before the stride keeps `cos²(πf)` of a
 wave's amplitude (**proved**): 0.90 at `f = 0.1`, 0.095 at `f = 0.4` (**measured** on strided waves,
 matching to `1e-15`).
 
 ![Left: cycles per sample after a stride against before, rising to 0.5 at 0.25 and falling back to zero at 0.5, with measured dots on it. Right: the share of amplitude a blur keeps, falling from 1 to 0 with frequency, with measured dots on the curve.](fast-waves-fold-under-a-stride.png)
+
+```lean
+theorem a_stride_reads_a_wave_as_the_wave_of_the_folded_frequency
+    (frequency phase : ℝ)
+    (position : ℕ) :
+    let whole_turns := round (2 * frequency)
+    let left_over := 2 * frequency - whole_turns
+    let folded := |left_over|
+    let folded_phase := if 0 ≤ left_over then phase else -phase
+    folded ≤ 1 / 2 ∧
+      cos (2 * π * frequency * (2 * position) + phase)
+        = cos (2 * π * folded * position + folded_phase) := by
+```
+
+*Read aloud:* a wave of `f` cycles per sample, read at every second sample, is a wave of
+`|2f − round(2f)|` cycles per sample, which is at most one half.
+
+*Why it is true.* A whole number of turns does not show at whole positions, and the sign of what is
+left only reverses the phase.
 
 **A shift by one changes the answer.** Shift the input of a stride-2 layer by two samples and the
 output shifts by one, exactly (**proved**, [Section 8](#8-a-convolution-moves-with-its-input)). Shift it
@@ -500,6 +591,31 @@ by one and the output is a different signal
 (**measured**, white noise of length 512, 200 random kernels of width 3): a median relative change
 of 1.41, where 0 would mean no change. With the blur before the stride the change was 0.86, and
 the median ratio of the two was 0.66. So the blur helps, and does not cure.
+
+*In plain words.* For a kernel whose weights at even and at odd offsets give different sums on the
+signal 0, 1, 0, 1, a shift by one is matched by no output shift at all.
+
+```lean
+theorem a_shift_by_one_is_not_carried_by_a_strided_layer
+    (kernel_width : ℕ)
+    (kernel : Kernel)
+    (sums_differ :
+      ∑ j ∈ Finset.range kernel_width, kernel j * ALTERNATING_SIGNAL j
+        ≠ ∑ j ∈ Finset.range kernel_width, kernel j * ALTERNATING_SIGNAL (j + 1))
+    (output_shift : ℕ) :
+    let strided_of_shifted :=
+      APPLY_STRIDED_LAYER kernel_width kernel (SHIFT_SIGNAL 1 ALTERNATING_SIGNAL)
+    let shifted_strided :=
+      SHIFT_SIGNAL output_shift
+        (APPLY_STRIDED_LAYER kernel_width kernel ALTERNATING_SIGNAL)
+    strided_of_shifted ≠ shifted_strided := by
+```
+
+*Read aloud:* if the two sums differ, the strided output of the shifted signal is not the strided
+output moved by any number of places.
+
+*Why it is true.* On this signal the strided layer reads the odd weights, and on the shifted signal
+the even ones. Both outputs are constant, so if the two sums differ neither is a shift of the other.
 
 ![A histogram over 200 kernels of the relative change in the output of a stride-2 layer when the input is shifted by one sample. Without blur the changes centre near 1.4; with a blur before the stride they centre near 0.9.](a-shift-by-one-changes-a-strided-output.png)
 
@@ -537,13 +653,13 @@ pays only when the assumption is true.
 
 1. **Compute the window before you train.** For `L` layers of width `n` without strides it is
    `L × (n − 1) + 1` (**proved** for one linear kernel repeated; **measured** exact). With a
-   stride of 2 after each width-3 layer it is `2 × (2^L − 1) + 1` (**measured**). If the label
+   stride of 2 after each width-3 layer it is `2 × (2^L − 1) + 1` (**proved**, Section 6). If the label
    depends on inputs farther apart than that, no setting of the weights can use them (**argued**
    for networks with a pointwise nonlinearity: the reach is the same).
 2. **Do not count on the edge of the window.** Leave a margin: more layers or strides than the
    bare window asks for (**argued** from the measurement of random linear stacks in Section 6).
 3. **Check a layer's gain by the sum of the sizes of its weights.** It is the exact largest change
-   for one layer (**proved** as a bound, **measured** reached). Do not read the product over many
+   for one layer (**proved**, Section 5). Do not read the product over many
    layers as what the network does; it was far too large (**measured**).
 4. **Blur before you stride** when the signal has fast detail and the answer should not depend on a
    one-sample shift. The blur keeps `cos²(πf)` of a wave (**proved**, Section 9); that it shrinks the
@@ -575,17 +691,14 @@ steeper by the same factor, and no better in loss.
 ## What is not shown
 
 - **Images.** The kernel here has one dimension, and there is one channel.
-- **Whole-number positions.** The stride and upsampling theorems are for real positions. What
-  happens on samples is measured here and in [Convolution](../convolution/README.md), not proved.
-- **Odd shifts.** That a shift by one has no matching output shift after a stride is measured, not
-  proved. So is the other order in Section 7: that some signal is not given back by stride then
-  repeat.
-- **Aliasing** (a wave comes out at `|2f − round(2f)|`), **transposed convolution stripes** and
-  **weight sharing** have no Lean theorem here.
-- **Stacks.** No theorem gives the gain of several layers (at most the product of the summed
-  kernel sizes) or the window with a stride after each layer.
-- **The one-layer bound is reached.** That some change of the input gives exactly the bound is
-  measured, not proved.
+- **Whole-number positions.** The statements about reach, slope limit and loss under strides are for
+  real positions. What happens to them on samples is measured here and in
+  [Convolution](../convolution/README.md), not proved.
+- **Sizes of the odd-shift effect.** That a shift by one has no matching output shift is proved for
+  one signal. How large the change is on other signals, and how much a blur shrinks it, is measured.
+- **Transposed convolution stripes** and **weight sharing** have no Lean theorem here.
+- **Stacks of different kernels.** The stack bound and the two windows are proved for one kernel
+  repeated, with nothing between the layers.
 - **Trained networks.** Nothing here was trained by gradient descent. The concentration of the
   window was measured for random linear layers only.
 - **Pooling as the way to downsample.** Max pooling of two lines is in
@@ -622,7 +735,7 @@ T3 and H4 and the 1.9 control of T5 (which follow from their main checks).
 
 **Answers.** (1) `(1 + 0 + 1) × 0.5 = 1`, by `convolution_slope_is_at_most_summed_kernel`.
 (2) `5 × 2 + 1 = 11` without strides (`convolution_stack_reads_only_its_exact_window`), and
-`2 × (2^5 − 1) + 1 = 63` with them (measured, not proved). (3) It alternates between `a + c = 3`
+`2 × (2^5 − 1) + 1 = 63` with them (`a_strided_stack_reads_only_its_window`). (3) It alternates between `a + c = 3`
 and `b = 4`. (4) At `|0.7 − 1| = 0.3` cycles per sample. (5) By 7 places
 (`convolution_moves_with_its_input`). (6) By 3 places
 (`strided_convolution_moves_half_as_far_for_an_even_shift`); for 5 the theorem promises nothing.
@@ -632,15 +745,16 @@ and `b = 4`. (4) At `|0.7 − 1| = 0.3` cycles per sample. (5) By 7 places
 ## Key takeaways
 
 - **A convolution is small and local.** Its gain is at most the sum of its weight sizes, and its
-  window is `L × (n − 1) + 1` positions (**proved**).
+  window is `L × (n − 1) + 1` positions, or `(n − 1) × (2^L − 1) + 1` with a stride after every
+  layer (**proved**).
 - **A stride is a squeeze.** It doubles the slope limit, halves the reach and leaves the expected
   loss of a random signal that looks the same everywhere alone (**proved**, on real positions).
 - **Shifts pass through a convolution, and even shifts through a stride of two** (**proved**).
 - **A small blur keeps `cos²(πf)` of a wave** (**proved**), so it removes the fastest waves before
   a stride can fold them.
 - **On samples a stride loses information.** Up then down returns the signal (**proved** for
-  repetition); down then up does not. Fast waves fold, and a shift by one changes the output
-  (**measured**).
+  repetition); down then up does not. Fast waves fold, and a shift by one can have no matching
+  output shift (**proved**; how large the change is, **measured**).
 - **Sharing weights saves examples** only when the rule is the same everywhere (**measured**).
 
 ## Our contributions
@@ -660,6 +774,11 @@ and adds small measurements of its own.
   stack of convolutions reads only its exact window; the proofs checked by Lean
   (`small_blur_weakens_a_wave_by_the_squared_cosine_of_its_frequency`,
   `convolution_stack_reads_only_its_exact_window`) were written for this book. **proved**.
+- **New proof in Lean.** The window of a stack with a stride after every layer, a shift by one
+  matched by no output shift after a stride, and the folded frequency of a strided wave; the proofs
+  checked by Lean (`a_strided_stack_reads_only_its_window`,
+  `a_shift_by_one_is_not_carried_by_a_strided_layer`,
+  `a_stride_reads_a_wave_as_the_wave_of_the_folded_frequency`) were written for this book. **proved**.
 - **Known.** The effective receptive field (Luo and others 2016), and loss of shift invariance
   under striding with blurring as the remedy (Zhang 2019).
 - **Known.** Aliasing under subsampling (the sampling theorem), checkerboard stripes from

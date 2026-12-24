@@ -195,14 +195,107 @@ left a gap of 10.
 
 On a real graph a node gives weight only to its neighbours, so most weights are zero and
 the theorems do not apply to one layer. After enough layers for every node to reach every
-other, the product of the tables has no zeros, and the theorems apply to blocks of layers
-(**proved**, below). On a ring of 20 nodes, each giving a third to itself and each
+other, and if each node also gives weight to itself, the product of the tables has no
+zeros, and the theorems apply to blocks of layers (**proved**, the two theorems after this
+list). On a ring of 20 nodes, each giving a third to itself and each
 neighbour (**measured**, one graph, both predictions held):
 
 - **A slow start.** With 10 on one half and 0 on the other, the spread was still 10.000
   after 4 layers.
 - **A loose bound.** Blocks of 10 layers give a floor of `3.4e-5`, and at 30 layers a bound
   of 9.98. The measured spread was 4.67. The bound is true and says little here.
+
+#### Blocks of layers on a sparse graph
+
+**In plain words.** Suppose that after `block_size` layers every node takes at least the
+share `weight_floor` from every node. Then every further block of that many layers shrinks
+the largest difference between two nodes by the same factor.
+
+**Rests on Theorem 1** and on two helper theorems:
+`several_layers_are_one_layer_of_the_matrix_power` (several layers are one layer whose table
+is the matrix power) and `rows_of_a_power_still_add_to_one`. The file is
+[`MixingLimits.lean`](../mixing/MixingLimits.lean).
+
+```lean
+theorem depth_blurs_a_sparse_graph_in_blocks_of_layers
+    [Nonempty Nodes]
+    {node_weights : Matrix Nodes Nodes ℝ}
+    {block_size : ℕ}
+    {weight_floor lower_bound upper_bound : ℝ}
+    (shrink_nonneg : 0 ≤ 1 - Fintype.card Nodes * weight_floor)
+    (block_above_floor : ∀ i j, weight_floor ≤ (node_weights ^ block_size) i j)
+    (rows_sum_to_one : ∀ i, ∑ j, node_weights i j = 1)
+    {node_values : Nodes → ℝ}
+    (values_above_lower : ∀ j, lower_bound ≤ node_values j)
+    (values_below_upper : ∀ j, node_values j ≤ upper_bound)
+    (block_count : ℕ)
+    (node other_node : Nodes) :
+    let after := (APPLY_MESSAGE_PASSING node_weights)^[block_size * block_count] node_values
+    let gap_size := |after node - after other_node|
+    let shrink := 1 - Fintype.card Nodes * weight_floor
+    let value_range := upper_bound - lower_bound
+    gap_size ≤ shrink ^ block_count * value_range := by
+```
+
+*Read aloud:* if every entry of the `block_size`-th power of the table is at least the floor,
+and the rows add to one, then after `block_count` blocks two nodes differ by at most
+`(1 - n × floor)` to the `block_count`, times the range at the start.
+
+**Why it is true.** A block of layers is one layer with the power of the table. That table
+has no zeros, so Theorem 1 applies to it, one block at a time.
+
+The left panel of the figure under "Two kinds of link" shows the measured spread on the ring
+far below this bound.
+
+> **Key takeaway.** A sparse graph blurs too, counted in blocks of layers and not in layers.
+
+#### When such a block exists
+
+**In plain words.** On a connected graph in which every node also listens to itself, some
+number of layers takes every node's value to every other node.
+
+**Rests on no other theorem of the repository**, only on Mathlib.
+
+```lean
+theorem a_connected_graph_with_self_weights_has_a_power_with_no_zeros
+    [Nonempty Nodes]
+    {node_weights : Matrix Nodes Nodes ℝ}
+    (weights_nonneg : ∀ i j, 0 ≤ node_weights i j)
+    (self_weights_pos : ∀ i, 0 < node_weights i i)
+    (every_node_reaches_every_other :
+      ∀ i j, Relation.ReflTransGen (fun from_node to_node => 0 < node_weights from_node to_node) i j) :
+    ∃ block_size : ℕ, ∀ i j, 0 < (node_weights ^ block_size) i j := by
+```
+
+*Read aloud:* if the weights are not negative, every node gives itself a positive weight and
+every node reaches every other along positive weights, then some power of the table has no
+zero entry.
+
+**Why it is true.** Each pair is joined by a path, so some power has a positive entry there.
+Thanks to the self weights a path can wait, so the entry stays positive in every later power.
+Take the largest number needed over all pairs. The ring of the figure under "Two kinds of
+link" is such a graph, and there the flat start of the left panel is the layers before the
+power has no zeros (**argued**).
+
+The floor is then the smallest entry of that power, which is positive because there are
+finitely many (**argued**, not in Lean). The self weights are needed: two nodes that each
+take the other's value reach each other, and keep their difference for ever.
+
+```lean
+theorem two_nodes_that_swap_their_values_never_blur
+    (node_values : Bool → ℝ)
+    (layer_count : ℕ) :
+    let swap : Bool → Bool → ℝ := fun node other => if other = !node then 1 else 0
+    let after := (APPLY_MESSAGE_PASSING swap)^[layer_count] node_values
+    |after true - after false| = |node_values true - node_values false| := by
+```
+
+*Read aloud:* swapping two values any number of times keeps the size of their difference.
+
+**Why it is true.** One layer swaps the two values, and a swap changes only the sign of the
+difference.
+
+> **Key takeaway.** Connected is not enough to blur: the self weights rule out a graph that only swaps.
 
 ### Two kinds of link
 
@@ -217,9 +310,82 @@ A common fix for oversmoothing adds a link that skips layers. Which link matters
 
 A link to the previous layer is still an average of the previous values, so it only slows
 the blur. A link to the input mixes the start back in at every layer, and the
-spread settles at a positive level (**proved** below that it is positive; its size is **measured**).
+spread settles at a positive level (**proved** that it does not vanish where the input
+differs, the two theorems below; its size is **measured**).
 
 ![Two panels. Left: the spread on a ring of 20 nodes stays at 10 for the first few layers, then falls, far below a green dashed bound that hardly moves from 10. Right: on a log scale, the spread falls steadily for plain layers and for a link to the previous layer, and stays near 9 with a link to the input.](sparse-graph-and-links.png)
+
+#### A link to the input has one fixed point
+
+**In plain words.** Each layer keeps the share `link_share` of the averaged values and takes
+the rest from the input. With a share below one there is one set of node values that the
+layer leaves as it is, and stacking layers approaches it.
+
+```lean
+def APPLY_LAYER_WITH_INPUT_LINK
+    (link_share : ℝ)
+    (node_weights : Matrix Nodes Nodes ℝ)
+    (input_values node_values : Nodes → ℝ) : Nodes → ℝ :=
+  fun node => (1 - link_share) * input_values node
+    + link_share * APPLY_MESSAGE_PASSING node_weights node_values node
+```
+
+*Read aloud:* one layer is `1 - link_share` of the input plus `link_share` of the averaged
+values. The third row of the table above has `link_share = 0.9`.
+
+```lean
+theorem a_link_to_the_input_has_one_fixed_point_and_the_layers_approach_it
+    {link_share : ℝ}
+    (share_nonneg : 0 ≤ link_share)
+    (share_lt_one : link_share < 1)
+    {node_weights : Matrix Nodes Nodes ℝ}
+    (weights_nonneg : ∀ i j, 0 ≤ node_weights i j)
+    (rows_sum_to_one : ∀ i, ∑ j, node_weights i j = 1)
+    (input_values : Nodes → ℝ) :
+    let layer := APPLY_LAYER_WITH_INPUT_LINK link_share node_weights input_values
+    ∃ fixed_values : Nodes → ℝ,
+      layer fixed_values = fixed_values
+        ∧ (∀ other, layer other = other → other = fixed_values)
+        ∧ Tendsto (fun layer_count => layer^[layer_count] input_values) atTop (𝓝 fixed_values) := by
+```
+
+*Read aloud:* for a share from zero to below one, weights that are not negative and rows that
+add to one, the layer has a fixed point, it has no other, and the layers approach it from the
+input.
+
+**Why it is true.** Averaging does not move two sets of values further apart, and the share
+below one shrinks their difference at every layer. A map that shrinks all differences has one
+fixed point (Banach). The curve that stays near 9 in the right panel of the figure above is
+this approach.
+
+#### And the spread stays there
+
+**In plain words.** If the input differs between two nodes, the fixed point is not the same
+number at every node.
+
+```lean
+theorem the_fixed_point_with_a_link_to_the_input_keeps_a_spread
+    {link_share : ℝ}
+    (share_lt_one : link_share < 1)
+    {node_weights : Matrix Nodes Nodes ℝ}
+    (rows_sum_to_one : ∀ i, ∑ j, node_weights i j = 1)
+    {input_values fixed_values : Nodes → ℝ}
+    (is_fixed : APPLY_LAYER_WITH_INPUT_LINK link_share node_weights input_values fixed_values
+      = fixed_values)
+    {node other_node : Nodes}
+    (inputs_differ : input_values node ≠ input_values other_node) :
+    ∃ first second, fixed_values first ≠ fixed_values second := by
+```
+
+*Read aloud:* if the values are fixed by the layer and the input differs somewhere, the fixed
+values differ somewhere.
+
+**Why it is true.** If the fixed values were all one number, the average would be that number
+too, and the layer equation would then force the input to be that number at every node.
+
+The theorem gives no size for the spread; the 8.84 of the table is **measured**.
+
+> **Key takeaway.** A link to the input stops the collapse; a link to the previous layer only slows it (**measured**).
 
 ### A small spread is not yet lost information
 
@@ -268,6 +434,11 @@ theorem noising_step_keeps_total_variance_at_one
 *Read aloud:* one noising step keeps the total share equal to one.
 
 **Why it is true.** `(1 - β) signal + (1 - β) noise + β = (1 - β) × 1 + β = 1`.
+
+The two bars that always add to 1 in the figure of Section 3 are this statement, and the
+figure under Theorem 4 shows the flat sum over many steps.
+
+> **Key takeaway.** Noising moves share from the signal to the noise and adds none.
 
 ### Theorem 4. The signal's share is a product
 
@@ -342,6 +513,10 @@ prediction without the prompt to the one with it.
 **Why it is true.** A point of the stretch is `u` plus a share, at most one, of the step
 `c - u`. The guided point is `u` plus `(1 + w)` of the step. The two would need
 `1 + w - share = 0`, and that is at least `w > 0`.
+
+The left panel of the figure under Theorems 6 and 7 shows the position leaving the stretch.
+
+> **Key takeaway.** A positive guidance strength is an extrapolation, not a mix.
 
 ### Theorems 6 and 7. It moves along the prompt's direction, 1 + w times as far
 
@@ -442,6 +617,10 @@ theorem averaged_model_ignores_the_moves
 
 **Why it is true.** Moving first and then applying every move of a group gives every move of
 the group once, in another order. The sum is the same.
+
+The flat line in the left panel of the figure under Theorem 9 is this theorem.
+
+> **Key takeaway.** Averaging over every move of a group removes all dependence on the move.
 
 ### Theorem 9. And it is no steeper
 
@@ -588,7 +767,13 @@ share" is zero.
 **Why it is true.** The first part averages to the share of the chosen action, and the second
 takes the same share away. With two actions of share 0.5: `0.5 × 0.5 + 0.5 × (-0.5) = 0`.
 
+The figure under Theorem 12 shows the errors near rounding when this holds.
+
+> **Key takeaway.** "Taken minus share" has average zero, so anything constant times it has too.
+
 ### Theorem 12. So subtracting one changes no average push
+
+**In plain words.** The average push is the same with any one baseline as with none.
 
 **Rests on 1 theorem of the repository:** `baseline_pushes_nothing_on_average`.
 
@@ -632,10 +817,55 @@ uniform policy (**from the formula**, computed exactly over the actions):
 | the mean reward, 13 | 1.2 |
 | minus the mean reward | 542 |
 
-So a good baseline lowers the noise a lot, and a bad one raises it. That is one case, not a
-theorem.
+So a good baseline lowers the noise a lot, and a bad one raises it. The table is one case.
+The shape behind it is a theorem.
+
+#### The variance is a parabola in the baseline
+
+**In plain words.** The noise of the push, as the baseline changes, is its value at the best
+baseline plus a multiple of the squared distance from that baseline. The best baseline is the
+mean reward with each action weighted by the size of its push.
+
+**Rests on Theorem 12**, `subtracting_a_baseline_keeps_the_average_push`.
+
+```lean
+theorem a_baseline_changes_the_variance_of_the_push_by_a_square_around_the_best_baseline
+    {Actions : Type*} [Fintype Actions] [DecidableEq Actions]
+    {policy : Actions → ℝ}
+    (policy_sums_to_one : ∑ i, policy i = 1)
+    (rewards : Actions → ℝ)
+    (baseline : ℝ) :
+    let score_step : Actions → Actions → ℝ := fun taken i =>
+      (if i = taken then 1 else 0) - policy i
+    let average_push : ℝ → Actions → ℝ := fun any_baseline i =>
+      ∑ a, policy a * ((rewards a - any_baseline) * score_step a i)
+    let variance_of_push : ℝ → ℝ := fun any_baseline =>
+      ∑ a, policy a *
+        ∑ i, ((rewards a - any_baseline) * score_step a i - average_push any_baseline i) ^ 2
+    let step_size : Actions → ℝ := fun a => ∑ i, score_step a i ^ 2
+    let mean_step_size := ∑ a, policy a * step_size a
+    let best_baseline := (∑ a, policy a * (rewards a * step_size a)) / mean_step_size
+    mean_step_size ≠ 0 →
+    variance_of_push baseline
+      = variance_of_push best_baseline + mean_step_size * (baseline - best_baseline) ^ 2 := by
+```
+
+*Read aloud:* when the mean step size is not zero, the total variance at a baseline is the
+variance at the best baseline plus the mean step size times the squared distance between the
+two.
+
+**Why it is true.** The average push does not move with the baseline (Theorem 12), so only
+the mean square moves. The mean square is a quadratic in the baseline, and a quadratic is its
+value at the bottom plus a square.
+
+For the case above the mean step size is 0.8 and the best baseline is 13, so the variance is
+`1.2 + 0.8 × (baseline - 13)²`, which gives the three rows of the table (arithmetic). With
+chances that are not negative the step size is not negative, so the best baseline is the
+lowest point (**argued**).
 
 ![Variance of the one-sample push against the baseline, on a log scale: lowest at the mean reward, higher with no baseline, higher still with minus the mean reward.](baseline-noise.png)
+
+> **Key takeaway.** A baseline helps by how near it is to the best one; a baseline far on the wrong side is worse than none.
 
 ## 9. Which average a loss picks
 
@@ -667,6 +897,10 @@ theorem absolute_error_is_least_at_a_median
 **Why it is true.** Move the centre up from a median by a step. The points at or below it,
 at least half, each get one step further away. The others, at most half, get at most one
 step nearer. The sum cannot fall. Downwards is the same.
+
+The left panel of the figure under Theorem 14 shows the minimum at the median.
+
+> **Key takeaway.** Under absolute error the best constant guess is a median.
 
 ### Theorem 14. Squared error is least at the mean
 
@@ -747,6 +981,48 @@ above 0.3.
 
 > **Key takeaway.** In many dimensions a random direction hardly overlaps a fixed one, on average.
 
+#### Large overlaps are rare
+
+**In plain words.** The chance of an overlap of size at least `limit` is at most the mean
+square of the overlap divided by `limit²`.
+
+**Rests on Theorem 15**, `random_directions_are_nearly_at_right_angles`.
+
+```lean
+theorem random_directions_overlap_beyond_a_limit_with_small_chance
+    {Coordinates Outcomes : Type*} [Fintype Coordinates] [Fintype Outcomes]
+    [DecidableEq Coordinates]
+    {chance : Outcomes → ℝ}
+    (chances_nonneg : ∀ outcome, 0 ≤ chance outcome)
+    {vector : RandomVector Outcomes Coordinates}
+    {mean_square : ℝ}
+    (uncorrelated :
+      ∀ i j, ∑ outcome, chance outcome * (vector outcome i * vector outcome j)
+        = if i = j then mean_square else 0)
+    (direction : Coordinates → ℝ)
+    {limit : ℝ}
+    (limit_pos : 0 < limit) :
+    let overlap : Outcomes → ℝ := fun outcome => ∑ i, direction i * vector outcome i
+    let chance_of_large :=
+      ∑ outcome ∈ Finset.univ.filter (fun outcome => limit ≤ |overlap outcome|), chance outcome
+    let chance_limit := mean_square * (∑ i, direction i ^ 2) / limit ^ 2
+    chance_of_large ≤ chance_limit := by
+```
+
+*Read aloud:* under the conditions of Theorem 15, with chances that are not negative, the
+chance that the size of the overlap reaches `limit` is at most
+`mean_square × |direction|² / limit²`.
+
+**Why it is true.** This is Chebyshev's inequality: every outcome with a large overlap adds at
+least `limit²` times its chance to the mean square, which Theorem 15 gives.
+
+For 100 dimensions, a direction of length one and `limit = 0.3`, the bound is
+`0.01 / 0.09`, about 11%. The measured 0.22% of the figure above is far below it, so the bound
+holds and is loose. The theorem is about a random vector with finitely many values, such as
+random signs; for the continuous random unit vectors of the figure it is **argued**.
+
+> **Key takeaway.** The chance of a large overlap falls at least as fast as one over the dimension.
+
 This is the on-average form of the fact behind travel falling as a model grows: random
 features in many dimensions hardly overlap (**argued**).
 
@@ -804,10 +1080,10 @@ fits every blend of two examples has the least slope that joins them.
 
 ## 13. What is not shown
 
-- **Graph networks on a sparse graph.** The rate needs every weight to have a floor. That it
-  holds for blocks of layers once every node reaches every other is **argued**, and the bound
-  is then loose (**measured**).
-- **That a link to the input keeps a positive spread.** **Measured**, no Lean theorem.
+- **A rate on a sparse graph that says much.** Blocks of layers are **proved**, but the floor
+  of a block can be tiny, and on the ring the bound was 9.98 against a measured 4.67.
+- **The size of the spread that a link to the input keeps.** That it does not vanish is
+  **proved**; how large it is, only **measured**.
 - **Trained graph networks**, with weights and nonlinearities between layers: **open** here.
 - **Noise schedules with changing rates.** The product formula is **argued**.
 - **The reverse process of diffusion**, and what guidance does over a whole sampling run.
@@ -815,9 +1091,10 @@ fits every blend of two examples has the least slope that joins them.
 - **That training on augmented data gives the averaged model.** **Measured** on one small
   model: nearer to it, not equal.
 - **That mixup lowers the slope** for many pairs. It **failed** here.
-- **That a baseline lowers the noise** of the policy gradient. One computed case.
-- **That random directions hardly overlap with high chance**, and not just on average.
-  **Measured** only.
+- **Which baseline to use in training.** The best one depends on the rewards, which training
+  does not know in advance (**argued**).
+- **A sharp chance of overlap.** The bound proved in Section 10 is Chebyshev's, far above the
+  measured share.
 
 ## 14. Run it yourself
 
@@ -852,15 +1129,18 @@ changed the push.
 ## Key takeaways
 
 - **Depth.** With a weight floor, node differences fall by a fixed factor per layer.
+- **Sparse graphs and links.** A connected graph with self weights blurs in blocks of layers;
+  a link to the input keeps a spread.
 - **One layer.** The factor is `1 - n m`, and a table can meet it exactly.
 - **Noising.** The shares always add to one, and the signal's share is a product.
 - **Guidance.** It moves `1 + w` times as far as the prompt and lands off the stretch.
 - **Augmentation.** Averaging over a group gives invariance, and no extra slope if distances
   are kept.
 - **Mixup.** Fitting every blend of a pair means being straight between them.
-- **Baselines.** A constant one changes no average push.
+- **Baselines.** A constant one changes no average push, and the variance is a parabola in it.
 - **Losses.** Squared error picks the mean, absolute error a median.
-- **Random directions.** In many dimensions they hardly overlap, on average.
+- **Random directions.** In many dimensions they hardly overlap, on average, and large
+  overlaps are rare.
 
 ## Our contributions
 
@@ -878,6 +1158,12 @@ No new results on this page: the theorems are known, and what it adds is proofs 
 - **New proof in Lean.** The geometric contraction of node values over many layers and the fact that
   fitting every mixup blend of a pair makes the model straight between them; the proofs checked by Lean
   (`depth_blurs_the_nodes`, `mixup_asks_for_the_least_slope`) were written for this book. **proved**.
+- **New proof in Lean.** Blocks of layers on a connected graph with self weights, the fixed point of a
+  link to the input and its spread, the variance of a policy gradient as a parabola in the baseline, and a
+  Chebyshev bound for random directions (`depth_blurs_a_sparse_graph_in_blocks_of_layers`,
+  `the_fixed_point_with_a_link_to_the_input_keeps_a_spread`,
+  `a_baseline_changes_the_variance_of_the_push_by_a_square_around_the_best_baseline`); the facts are
+  known. **proved**.
 - **Known.** Oversmoothing (**recollected** by the page), the forward process of diffusion (Ho and others
   2020), classifier-free guidance, group averaging for invariance, mixup, policy-gradient baselines, and
   mean against median as the best guess under squared and absolute error.

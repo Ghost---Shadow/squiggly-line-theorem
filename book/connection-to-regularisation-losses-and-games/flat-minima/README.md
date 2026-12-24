@@ -893,7 +893,7 @@ It is true because the product of the `g_i²` is the same at every fit, so their
 
 ![Box plots of sharpness over the bound for 10 000 random fits at each length of chain from 2 to 6, on a log axis. No box goes under the line at 1, and longer chains sit higher.](chain-sharpness.png)
 
-**Measured** ([`chain_sharpness.ipynb`](chain_sharpness.ipynb), one seed, [prediction](PREDICTIONS-chain-sharpness.md) held): the lowest ratio was 1.0000000001 and fits of equal size were at 1 to 1e-15.
+**Measured** ([`chain_sharpness.ipynb`](chain_sharpness.ipynb), one seed, [prediction](PREDICTIONS-chain-sharpness.md) held): the lowest ratio was 1.0000000001 and fits of equal size were at 1 to 1e-15. The run takes the sharpness to be the sum of the squared slopes, as proved above, so it checks the formula of the bound and not the Hessian.
 
 ## How this meets the squiggly line
 

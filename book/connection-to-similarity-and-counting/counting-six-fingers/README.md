@@ -502,7 +502,7 @@ counts were 28.9%, against 28.5% without (**measured**).
 7. **Judge a count read-out by its slope budget.** Two pictures a distance apart need slope
    at least `1 / distance` (**proved**, Theorem 7).
 
-## Where the rare count is lost
+## 12. Where the rare count is lost
 
 These are in [`RareCounts.lean`](RareCounts.lean). All are **proved**. Here `m` training pictures show one count
 and `n < m` show the next one up, `gap` further along.
@@ -528,6 +528,10 @@ theorem a_rare_count_is_pulled_below_half_way_exactly_when_the_noise_is_high
 It is true because the output is below half way when the common count has more weight, and its weight is
 `m exp(-gap² / (2 noise²))` against `n`.
 
+The left panel of the figure at the end of this section shows the crossing.
+
+> **Key takeaway.** How much noise a rare count survives falls with how much rarer it is, through a square root of a logarithm.
+
 **With the input half way, the output is `a + gap n / (m + n)`**, the share of copies.
 
 ```lean
@@ -542,6 +546,11 @@ theorem half_way_between_two_counts_the_output_is_the_share_of_copies
 ```
 
 It is true because the two distances are equal, so only the numbers of copies are left in the weights.
+
+With nine fives and one six this is 5.1, the same number that the curve of the left panel of the
+figure at the end of this section approaches at high noise, where the output is the plain average.
+
+> **Key takeaway.** Exactly between two counts, the output is read off the share of pictures.
 
 **At low noise, a nearest example held several times is still returned.**
 
@@ -564,6 +573,10 @@ theorem at_low_noise_the_ideal_denoiser_returns_a_nearest_example_held_several_t
 ```
 
 It is true because every farther example loses its weight faster than any number of copies can make up.
+
+The left end of the left panel, where the output is 6, is an instance.
+
+> **Key takeaway.** No imbalance of copies removes a count at low enough noise.
 
 **The smoothed zero-noise step has the half-way point as its only fixed point when the smoothing is wide
 enough, and three when it is narrow.** The condition is needed: "the only fixed point" without it is false.
@@ -593,6 +606,10 @@ theorem the_smoothed_step_has_three_fixed_points_when_the_smoothing_is_narrow
 It is true because the slope of the smoothed step is `gap` times the bell, at most `gap / (smoothing √(2π))`.
 At or below one, output minus input only falls; above one, it rises through the half-way point and has to
 come back on each side. For counts 1 apart the threshold is `1 / √(2π)`, about 0.399.
+
+The right panel of the figure below shows one crossing above the threshold and three below it.
+
+> **Key takeaway.** A smooth enough read-out keeps only the half-way point; sharpness is what gives back two counts.
 
 **The tighter window of a stack**, `layers × (width - 1)` places beyond the first, is
 `convolution_stack_reads_only_its_exact_window` of the chapter

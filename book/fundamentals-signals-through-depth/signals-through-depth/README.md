@@ -27,7 +27,8 @@
 **How to read this page.** Sections 1 and 2 give the idea and an example by hand. Sections 3 to 14 are one
 theorem, or one short chain of theorems, each: plain words, the Lean statement, why it is true, and a
 measured picture with a control that fails. They are ordered by how many theorems of the repository they
-rest on, most first. Sections 15 and 16 measure real networks. Section 17 says what to do with it. Read a
+rest on, most first. Sections 15 and 16 measure real networks. Section 17 says what to do with it, and a last section
+has four more theorems from `Depth.lean`. Read a
 theorem's plain words first and its Lean statement only if you want the exact hypotheses.
 
 **Prerequisites.** Powers, and `exp`. The chapters
@@ -772,7 +773,9 @@ layers; it shows that the other gains tried did worse.
 
 In [`Depth.lean`](Depth.lean) (**proved**).
 
-**A unit with uncorrelated weights of mean square `v` has mean square `v × |x|²`.** Independent weights of mean zero and variance `v` are uncorrelated. It is true because the terms with two different weights average to zero. This is the step "the variances add" of Section 8.
+### A unit with uncorrelated weights
+
+**In plain words.** A unit with uncorrelated weights of mean square `v` has mean square `v × |x|²`. Independent weights of mean zero and variance `v` are uncorrelated. This is the step "the variances add" of Section 8.
 
 ```lean
 theorem a_unit_with_uncorrelated_weights_has_mean_square_variance_times_squared_input_length
@@ -783,7 +786,13 @@ theorem a_unit_with_uncorrelated_weights_has_mean_square_variance_times_squared_
     ∫ draw, unit draw ^ 2 ∂law = variance * squared_input_length := by
 ```
 
-**After a ReLU it is half of that**, if the law of the weights does not change under a change of sign. The unit is then as often `t` as `−t`, and `max(t, 0)² + max(−t, 0)² = t²`.
+**Why it is true.** The terms with two different weights average to zero. The picture is the right panel of the figure of [Section 8](#8-the-fold-keeps-half-and-hes-factor-two): the mean squared output of a unit over weight draws (**measured**).
+
+> **Key takeaway.** The mean square of a unit is the weight variance times the squared length of its input.
+
+### A ReLU halves it
+
+**In plain words.** After a ReLU the mean square is half of that, if the law of the weights does not change under a change of sign.
 
 ```lean
 theorem a_relu_unit_with_symmetric_uncorrelated_weights_has_half_that_mean_square
@@ -798,7 +807,13 @@ theorem a_relu_unit_with_symmetric_uncorrelated_weights_has_half_that_mean_squar
     ∫ draw, folded_unit draw ^ 2 ∂law = variance * squared_input_length / 2 := by
 ```
 
-**Layers of norm at most `g` grow the output and the gradient by at most `g ^ depth`.** A layer of norm at most `g` here is one that moves two inputs apart at most `g` times. For the output itself each layer must send zero to zero.
+**Why it is true.** The unit is then as often `t` as `−t`, and `max(t, 0)² + max(−t, 0)² = t²`. The picture is the middle panel of the figure of [Section 8](#8-the-fold-keeps-half-and-hes-factor-two): the kept share of a symmetric signal is one half (**measured**).
+
+> **Key takeaway.** Symmetric weights give the fold its half, whatever the input.
+
+### Layers of norm at most g
+
+**In plain words.** Layers of norm at most `g` grow the output and the gradient by at most `g ^ depth`. A layer of norm at most `g` here is one that moves two inputs apart at most `g` times. For the output itself each layer must send zero to zero.
 
 ```lean
 theorem the_output_of_the_stack_is_at_most_gain_to_the_depth_times_the_input
@@ -819,13 +834,17 @@ theorem the_gradient_through_the_stack_is_at_most_gain_to_the_depth_times_the_gr
     ‖at_the_input‖ ≤ (gain : ℝ) ^ depth * ‖at_the_output‖ := by
 ```
 
-It is true because slopes multiply, and the gradient comes back through the transpose of the derivative, which has the same norm. At a kink, where there is no derivative, Lean takes it to be zero.
+**Why it is true.** Slopes multiply, and the gradient comes back through the transpose of the derivative, which has the same norm. At a kink, where there is no derivative, Lean takes it to be zero.
 
 ![Gradient at the input over gradient at the top against depth, on a log axis. Random matrices of norm 1.2 with ReLU gates stay far under the line 1.2 to the depth, rotations of norm 1.2 lie on it, and rotations of norm 1.5 pass it.](layers-of-norm-g.png)
 
-**Measured** ([`layers_of_norm_g.ipynb`](layers_of_norm_g.ipynb), depths 1 to 20, one seed, [prediction](PREDICTIONS-layers-of-norm-g.md) held).
+**Measured** ([`layers_of_norm_g.ipynb`](layers_of_norm_g.ipynb), depths 1 to 20, one seed, [prediction](PREDICTIONS-layers-of-norm-g.md)). No random stack passed the bound, as the proof says it cannot. The control is not the one the prediction named: the notebook breaks the bound with rotations without ReLU gates, which pass it by construction. Random matrices of norm 1.5 with gates, as the prediction reads, were not run by the notebook, so that control does not count as held.
 
-**A stack of sigmoid layers with weights of size at most `w` has slope at most `(w / 4) ^ depth`.**
+> **Key takeaway.** A norm cap on each layer caps the growth of signal and gradient; it gives no floor.
+
+### Weighted sigmoid stacks
+
+**In plain words.** A stack of sigmoid layers with weights of size at most `w` has slope at most `(w / 4) ^ depth`.
 
 ```lean
 theorem a_stack_of_sigmoid_layers_has_slope_at_most_quarter_weight_bound_to_the_depth
@@ -835,6 +854,10 @@ theorem a_stack_of_sigmoid_layers_has_slope_at_most_quarter_weight_bound_to_the_
     let stack_slope_limit : SlopeLimit := (weight_bound / 4) ^ depth
     LipschitzWith stack_slope_limit (RUN_SIGMOID_STACK weight bias depth) := by
 ```
+
+**Why it is true.** Each layer is a sigmoid, of slope at most one quarter, after a multiplication by at most `w`, and slopes multiply. The picture is the figure of the centred stacks in [Section 4](#4-sigmoid-layers-shrink-differences), where weight 2 and weight 8 lie on or below this bound (**measured**).
+
+> **Key takeaway.** The bound is above one only for `w` above 4, and it is a ceiling, not the slope.
 
 ## How this meets the squiggly line
 
@@ -872,6 +895,11 @@ as one gain per layer, and the **fold** of
 "Claim 1" to "Claim 7") and then the predicted checks, and saves a
 [results file](signals_through_depth_results.json). Of the predicted checks and
 controls, 96 of 102 of the first run and 13 of 14 of the follow-up passed. A graphics card is needed for the last sections to run in reasonable time.
+
+Some of the passed checks are true by construction and could not have failed: the fold identity
+`relu(x)² + relu(−x)² = x²` in floating point, the flipped last axis of Section 7 (the output is minus the
+axis, at distance 2), the zero matrix of Section 11, and the control of the best action in Section 12 (tables
+that differ by a constant shrink by exactly the discount).
 
 ```bash
 jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.kernel_name=conda-base --ExecutePreprocessor.timeout=6000 book/fundamentals-signals-through-depth/signals-through-depth/signals_through_depth.ipynb

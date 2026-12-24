@@ -82,7 +82,7 @@ theorem learning_claim_fails_for_random_phase_waves
   higher_frequency_never_starts_closer profile_is_measurable loss_is_measurable
     frequency_of Nat.zero_lt_one data_distribution  -- sizes 0 and 1 are enough to compare
 
-/-- The experiment of `scripts/frequency_isolation.py`, as a theorem: for
+/-- The experiment of `frequency_isolation.ipynb`, as a theorem: for
 sines of any amplitude and any frequencies, the learning claim fails for
 every regression loss on every data distribution. -/
 theorem learning_claim_fails_for_random_phase_sines

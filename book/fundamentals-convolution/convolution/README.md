@@ -557,6 +557,8 @@ Run it with
 by `stride_doubles_the_slope`. A second stride is applied to the strided
 model, which has slope at most 3, so it gives `2 × 3 = 6`.
 
+**Where it comes from** (recollected): the growing receptive field of stacked convolutions is used to effect in [@vandenoord2016wavenet].
+
 ## Our contributions
 
 No new result: this page restates the gain, window and stride of a convolution layer in the words of
@@ -580,5 +582,9 @@ this book. What is added here is a proof written in Lean.
   this book. **proved**.
 - **Known.** Shift equivariance and the receptive field of stacked convolutions, and subsampling as
   a rescaling of the input, with aliasing when the samples are too far apart.
+
+## Bibliography
+
+- [@vandenoord2016wavenet]
 
 Previous: [Skips and normalisation](../../fundamentals-skips-and-normalisation/skips-and-normalisation/README.md) · Next: [Attention](../../fundamentals-attention/attention/README.md)

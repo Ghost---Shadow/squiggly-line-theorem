@@ -870,7 +870,7 @@ row is short. Those are two different numbers.
 ### The order under training
 
 A network `(1/√m) Σ a max(w x + b, 0)` trained on 12 noisy points until the loss fell a
-hundredfold, with `K[i, i]` the squared length of the gradient of the output at point `i`, before
+hundredfold (or for 20 000 steps; at width 10 the median run got down only to a fiftieth), with `K[i, i]` the squared length of the gradient of the output at point `i`, before
 and after (20 seeds; [predictions](PREDICTIONS-steadfast-opened.md) written before the run;
 **measured**):
 

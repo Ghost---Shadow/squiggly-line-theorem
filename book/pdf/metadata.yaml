@@ -17,7 +17,15 @@ urlcolor: "blue"
 header-includes:
   - \usepackage{fvextra}
   - \usepackage{etoolbox}
-  - \AtBeginEnvironment{longtable}{\small}
+  # A table that does not fit at the small size is set smaller by pdf/book.lua, which redefines \tablesize.
+  # A raw block: written as a plain line, pandoc would expand \tablesize here and fix the size for good.
+  - |
+    ```{=latex}
+    \newcommand{\tablesize}{\small}
+    \AtBeginEnvironment{longtable}{\tablesize}
+    ```
+  # Let a line stretch its spaces rather than run past the margin (a long name, a citation key).
+  - \setlength{\emergencystretch}{3em}
   # DejaVu Serif has no "end of proof" sign and DejaVu Sans Mono has no script l. Set them in DejaVu Sans,
   # which has both, also inside a code block. Any new character that the log reports as missing goes here.
   - \usepackage{newunicodechar}

@@ -152,11 +152,20 @@ The old errors change only through the kernel between the two tasks,
 and that is zero. (3) Not in general. It can fit arbitrary labels on at
 most 50 points.
 
+**Where it comes from** (recollected): benign overfitting [@bartlett2020benign], the number of points a linear model can fit [@cover1965geometrical], the dimpled manifold [@shamir2021dimpled] and no free lunch [@wolpert1996distinctions].
+
 ## Our contributions
 
 Nothing new: this page is a map of known results on generalisation, stated for fixed kernels and linear models.
 
 - **Known.** The bias and variance trade, benign overfitting and the limit on how many points a linear model can fit.
 - **Known.** Pruning, forgetting and equal predictions read through the kernel, the dimple account of adversarial examples and the no free lunch theorem.
+
+## Bibliography
+
+- [@bartlett2020benign]
+- [@cover1965geometrical]
+- [@shamir2021dimpled]
+- [@wolpert1996distinctions]
 
 Previous: [Averages](../averages/README.md) · Next: [Travel](../../why-networks-obey-it/travel/README.md)

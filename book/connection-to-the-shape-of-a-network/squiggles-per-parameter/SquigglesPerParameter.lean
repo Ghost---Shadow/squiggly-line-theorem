@@ -95,7 +95,10 @@ theorem step_unit_changes_at_most_once
     (third_lt_fourth : third < fourth)
     (changes_between_the_first_two :
       APPLY_STEP (weight * first + bias) ≠ APPLY_STEP (weight * second + bias)) :
-    APPLY_STEP (weight * third + bias) = APPLY_STEP (weight * fourth + bias) := by
+    let third_output  := APPLY_STEP (weight * third + bias)
+    let fourth_output := APPLY_STEP (weight * fourth + bias)
+    third_output = fourth_output := by
+  unfold_named_pieces
   unfold APPLY_STEP at *
   rcases le_total 0 weight with weight_nonneg | weight_nonpos
   · -- The reading `weight * input + bias` does not fall: the unit went from 0 to 1.
@@ -195,7 +198,9 @@ theorem step_network_makes_at_most_one_squiggle_per_unit
 /-- An angle is at least the half turns below it. -/
 theorem angle_is_at_least_its_half_turns
     (angle : ℝ) :
-    (⌊angle / π⌋ : ℝ) * π ≤ angle := by
+    let half_turn_start := (⌊angle / π⌋ : ℝ) * π  -- whole half turns below
+    half_turn_start ≤ angle := by
+  unfold_named_pieces
   have floor_le := Int.floor_le (angle / π)
   have scaled := mul_le_mul_of_nonneg_right floor_le pi_pos.le
   have cancel : angle / π * π = angle := div_mul_cancel₀ angle pi_ne_zero
@@ -204,7 +209,9 @@ theorem angle_is_at_least_its_half_turns
 /-- An angle is below its next half turn. -/
 theorem angle_is_below_its_next_half_turn
     (angle : ℝ) :
-    angle < ((⌊angle / π⌋ : ℝ) + 1) * π := by
+    let next_half_turn := ((⌊angle / π⌋ : ℝ) + 1) * π
+    angle < next_half_turn := by
+  unfold_named_pieces
   have lt_floor := Int.lt_floor_add_one (angle / π)
   have scaled := mul_lt_mul_of_pos_right lt_floor pi_pos
   have cancel : angle / π * π = angle := div_mul_cancel₀ angle pi_ne_zero
@@ -214,9 +221,14 @@ theorem angle_is_below_its_next_half_turn
 not negative, with `n` the number of half turns below the angle. -/
 theorem sine_has_the_sign_of_its_half_turn
     (angle : ℝ) :
-    0 ≤ (-1 : ℝ) ^ ⌊angle / π⌋ * sin angle := by
-  have low := angle_is_at_least_its_half_turns angle
-  have high := angle_is_below_its_next_half_turn angle
+    let half_turn_sign := (-1 : ℝ) ^ ⌊angle / π⌋  -- the sine flips each half turn
+    let signed_sine    := half_turn_sign * sin angle
+    0 ≤ signed_sine := by
+  unfold_named_pieces
+  have low : (⌊angle / π⌋ : ℝ) * π ≤ angle :=
+    angle_is_at_least_its_half_turns angle
+  have high : angle < ((⌊angle / π⌋ : ℝ) + 1) * π :=
+    angle_is_below_its_next_half_turn angle
   rw [← Real.sin_sub_int_mul_pi angle ⌊angle / π⌋]
   exact sin_nonneg_of_nonneg_of_le_pi (by linarith) (by linarith)
 
@@ -227,13 +239,18 @@ theorem opposite_signs_of_sine_are_in_different_half_turns
     {first_angle second_angle : ℝ}
     (first_le_second : first_angle ≤ second_angle)
     (signs_are_opposite : sin first_angle * sin second_angle < 0) :
-    ⌊first_angle / π⌋ + 1 ≤ ⌊second_angle / π⌋ := by
+    let first_half_turn  := ⌊first_angle / π⌋
+    let second_half_turn := ⌊second_angle / π⌋
+    first_half_turn + 1 ≤ second_half_turn := by
+  unfold_named_pieces
   have half_turns_le : ⌊first_angle / π⌋ ≤ ⌊second_angle / π⌋ :=
     Int.floor_le_floor (div_le_div_of_nonneg_right first_le_second pi_pos.le)
   by_contra not_further
   have same_half_turn : ⌊first_angle / π⌋ = ⌊second_angle / π⌋ := by omega
-  have first_sign := sine_has_the_sign_of_its_half_turn first_angle
-  have second_sign := sine_has_the_sign_of_its_half_turn second_angle
+  have first_sign : 0 ≤ (-1 : ℝ) ^ ⌊first_angle / π⌋ * sin first_angle :=
+    sine_has_the_sign_of_its_half_turn first_angle
+  have second_sign : 0 ≤ (-1 : ℝ) ^ ⌊second_angle / π⌋ * sin second_angle :=
+    sine_has_the_sign_of_its_half_turn second_angle
   rw [same_half_turn] at first_sign
   have product_nonneg := mul_nonneg first_sign second_sign
   have sign_squared :
@@ -262,8 +279,12 @@ theorem wave_squiggles_are_paid_for_by_the_frequency
     (makes_squiggles : MAKES_SQUIGGLES
       (fun input => bias + amplitude * sin (frequency * input + phase))
       checkpoints bias squiggle_count) :
-    ((squiggle_count : ℝ) - 1) * π
-      < frequency * (checkpoints squiggle_count - checkpoints 0) := by
+    let needed_angle :=
+      ((squiggle_count : ℝ) - 1) * π  -- one half turn per gap but one
+    let angle_covered :=
+      frequency * (checkpoints squiggle_count - checkpoints 0)
+    needed_angle < angle_covered := by
+  unfold_named_pieces
   obtain ⟨checkpoints_increase, is_low_at_even, is_high_at_odd⟩ := makes_squiggles
   have angles_do_not_decrease : ∀ i : ℕ,
       frequency * checkpoints i + phase ≤ frequency * checkpoints (i + 1) + phase := by
@@ -312,8 +333,11 @@ theorem wave_squiggles_are_paid_for_by_the_frequency
     | succ i advance_so_far =>
       intro next_le
       have so_far := advance_so_far (Nat.le_of_succ_le next_le)
-      have one_more := opposite_signs_of_sine_are_in_different_half_turns
-        (angles_do_not_decrease i) (signs_are_opposite i (Nat.lt_of_succ_le next_le))
+      have one_more : ⌊(frequency * checkpoints i + phase) / π⌋ + 1
+          ≤ ⌊(frequency * checkpoints (i + 1) + phase) / π⌋ :=
+        opposite_signs_of_sine_are_in_different_half_turns
+          (angles_do_not_decrease i)
+          (signs_are_opposite i (Nat.lt_of_succ_le next_le))
       push_cast
       omega
   have advance_in_reals :
@@ -321,10 +345,13 @@ theorem wave_squiggles_are_paid_for_by_the_frequency
         ≤ (⌊(frequency * checkpoints squiggle_count + phase) / π⌋ : ℝ) := by
     exact_mod_cast half_turns_advance squiggle_count le_rfl
   have scaled_advance := mul_le_mul_of_nonneg_right advance_in_reals pi_pos.le
-  have last_is_high :=
-    angle_is_at_least_its_half_turns (frequency * checkpoints squiggle_count + phase)
-  have first_is_low :=
-    angle_is_below_its_next_half_turn (frequency * checkpoints 0 + phase)
+  have last_is_high :
+      (⌊(frequency * checkpoints squiggle_count + phase) / π⌋ : ℝ) * π
+        ≤ frequency * checkpoints squiggle_count + phase :=
+    angle_is_at_least_its_half_turns _
+  have first_is_low : frequency * checkpoints 0 + phase
+      < ((⌊(frequency * checkpoints 0 + phase) / π⌋ : ℝ) + 1) * π :=
+    angle_is_below_its_next_half_turn _
   nlinarith [scaled_advance, last_is_high, first_is_low]
 
 /-- **A frequency of `(squiggle_count + 3 / 2) * π` is enough inside the unit
@@ -338,8 +365,8 @@ theorem wave_makes_squiggles_inside_the_unit_stretch
     let checkpoints : ℕ → ℝ := GET_WAVE_CHECKPOINT frequency
     let first_is_inside := 0 < checkpoints 0
     let last_is_inside := checkpoints squiggle_count ≤ 1
-    MAKES_SQUIGGLES wave checkpoints 0 squiggle_count
-      ∧ first_is_inside ∧ last_is_inside := by
+    let makes_them := MAKES_SQUIGGLES wave checkpoints 0 squiggle_count
+    makes_them ∧ first_is_inside ∧ last_is_inside := by
   unfold_named_pieces
   have frequency_is_positive : 0 < ((squiggle_count : ℝ) + 3 / 2) * π := by positivity
   refine ⟨⟨?_, fun i _ i_even => ?_, fun i _ i_not_even => ?_⟩, ?_, ?_⟩
@@ -369,7 +396,11 @@ theorem leaky_relu_is_a_relu_plus_a_straight_line
     {leak : ℝ}
     (leak_le_one : leak ≤ 1)
     (input : ℝ) :
-    APPLY_LEAKY_RELU leak input = leak * input + (1 - leak) * max input 0 := by
+    let leaky_output  := APPLY_LEAKY_RELU leak input
+    let straight_line := leak * input
+    let ramp          := (1 - leak) * max input 0  -- what the leak leaves over
+    leaky_output = straight_line + ramp := by
+  unfold_named_pieces
   unfold APPLY_LEAKY_RELU
   rcases le_total 0 input with input_nonneg | input_nonpos
   · have leaked_is_smaller : leak * input ≤ input := by
@@ -405,11 +436,15 @@ theorem leaky_layer_is_a_relu_layer_with_one_more_unit
     (biases : Fin unit_count → ℝ)
     (output_bias : ℝ)
     (anchor : ℝ) :
-    ∃ (unit_gain unit_slope unit_bias : Option (Fin unit_count) → ℝ) (constant : ℝ),
+    let leaky_layer := GET_LEAKY_LAYER leak gains weights biases output_bias
+    let relu_layer  := EVALUATE_SHALLOW_NETWORK  -- one slot more than the units
+      (Finset.univ : Finset (Option (Fin unit_count)))
+    ∃ (unit_gain unit_slope unit_bias : Option (Fin unit_count) → ℝ)
+        (constant : ℝ),
       ∀ input, anchor ≤ input →
-        GET_LEAKY_LAYER leak gains weights biases output_bias input
-          = EVALUATE_SHALLOW_NETWORK (Finset.univ : Finset (Option (Fin unit_count)))
-              unit_gain unit_slope unit_bias input + constant := by
+        leaky_layer input
+          = relu_layer unit_gain unit_slope unit_bias input + constant := by
+  unfold_named_pieces
   refine ⟨fun unit => Option.elim unit (∑ unit, gains unit * (leak * weights unit))
       (fun unit => (1 - leak) * gains unit),
     fun unit => Option.elim unit 1 weights,
@@ -450,7 +485,9 @@ theorem leaky_layer_makes_at_most_unit_count_plus_two_squiggles
     (makes_squiggles : MAKES_SQUIGGLES
       (GET_LEAKY_LAYER leak gains weights biases output_bias)
       checkpoints level squiggle_count) :
-    squiggle_count ≤ unit_count + 2 := by
+    let squiggle_limit := unit_count + 2  -- one for the line, one for the ends
+    squiggle_count ≤ squiggle_limit := by
+  unfold_named_pieces
   obtain ⟨checkpoints_increase, is_low_at_even, is_high_at_odd⟩ := makes_squiggles
   obtain ⟨unit_gain, unit_slope, unit_bias, constant, layer_formula⟩ :=
     leaky_layer_is_a_relu_layer_with_one_more_unit leak_le_one gains weights biases
@@ -486,7 +523,10 @@ theorem leaky_tent_is_the_tent
     (leak_lt_one : leak < 1)
     {input : ℝ}
     (input_nonneg : 0 ≤ input) :
-    APPLY_LEAKY_TENT leak input = APPLY_TENT input := by
+    let leaky_tent := APPLY_LEAKY_TENT leak input
+    let relu_tent  := APPLY_TENT input
+    leaky_tent = relu_tent := by
+  unfold_named_pieces
   have gap_ne_zero : (1 - leak) ≠ 0 := by linarith
   unfold APPLY_LEAKY_TENT
   rw [leaky_relu_is_a_relu_plus_a_straight_line leak_lt_one.le (input - 1 / 2),
@@ -511,7 +551,10 @@ theorem leaky_tent_stack_is_the_tent_stack
     (input_nonneg : 0 ≤ input)
     (input_le_one : input ≤ 1)
     (layer_count : ℕ) :
-    (APPLY_LEAKY_TENT leak)^[layer_count] input = APPLY_TENT^[layer_count] input := by
+    let leaky_stack := (APPLY_LEAKY_TENT leak)^[layer_count] input
+    let relu_stack  := APPLY_TENT^[layer_count] input
+    leaky_stack = relu_stack := by
+  unfold_named_pieces
   induction layer_count with
   | zero => rfl
   | succ layer_count same_so_far =>
@@ -525,8 +568,11 @@ theorem leaky_tent_stack_makes_two_to_the_layers_squiggles
     {leak : ℝ}
     (leak_lt_one : leak < 1)
     (layer_count : ℕ) :
-    MAKES_SQUIGGLES (fun input : ℝ => (APPLY_LEAKY_TENT leak)^[layer_count] input)
-      (fun i : ℕ => (i : ℝ) / 2 ^ layer_count) (1 / 2) (2 ^ layer_count) := by
+    let stack := fun input : ℝ => (APPLY_LEAKY_TENT leak)^[layer_count] input
+    let grid  := fun i : ℕ => (i : ℝ) / 2 ^ layer_count
+    let squiggle_count := 2 ^ layer_count  -- each layer doubles
+    MAKES_SQUIGGLES stack grid (1 / 2) squiggle_count := by
+  unfold_named_pieces
   obtain ⟨grid_increases, is_low_at_even, is_high_at_odd⟩ :=
     tent_zigzag_makes_two_to_the_layers_squiggles layer_count
   have same_on_the_grid : ∀ i : ℕ, i ≤ 2 ^ layer_count →

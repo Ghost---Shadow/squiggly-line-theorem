@@ -28,7 +28,7 @@
     A loop of attention with the input mixed in, on number tokens of size at most `R` with
     scores `β × tᵢ × tⱼ`, shrinks while `mix × (1 + 2βR²) < 1` (**proved**, sufficient;
     vector tokens not covered). Four small trained looped transformers stretched some
-    direction by 2.1 to 3.4 in one pass, so do not assume a trained loop shrinks
+    direction by a median factor of 2.1 to 3.4 in one pass, so do not assume a trained loop shrinks
     (**measured**, one seed).
   - **Verdict:** sharpens.
   - **Read:** [looped transformers](../../connection-to-transformers/looped-transformers/README.md)
@@ -53,23 +53,27 @@
     the exact checker's pick divided by `√(1 + τ²)` (**proved**).
   - **Verdict:** sharpens.
   - **Read:** [test-time compute](../../connection-to-transformers/test-time-compute/README.md)
-- [ ] **Q3. For a harder question, add loops or steps, not samples.**
+- [ ] **Q3. For a harder question, do not average more samples: add loops or steps, or use a checker.**
   - **Practice:** think longer, in tokens or in a recurrent block run more times at test time
     (**recollected**: Geiping and others 2025).
-  - **Model:** samples that are averaged lose noise and keep bias. Loops and steps are the
-    only forms that can add squiggles, and a folding loop pays for them in slope, so input
-    errors double too. **Proved**; the comparison is **argued**.
-    An average is no steeper than its steepest member (**proved**), so samples cannot
-    supply a squiggle that one pass lacks.
+  - **Model:** samples that are averaged lose noise and keep bias (**proved**). Loops and steps
+    can add squiggles, and a folding loop pays for them in slope, so input errors double too
+    (**proved**). An average is no steeper than its steepest member (**proved**). That loops
+    and steps are the only forms that add squiggles **failed** (proved false): a checker over
+    flat samples `0, 1/count, ..., 1` follows any curve in `[0, 1]` within
+    `1 / (2 × count)`; a vote of three answers that each change once can change three times;
+    and the average of a rising and a falling curve can turn twice. The comparison of cost
+    between the forms is **argued**.
     With a fixed budget of passes, a loop that shrinks by `K` and samples with fixed noise
     `v`, one more loop per sample pays exactly while `v / budget < start² K^(2t) (1 − K²)`:
     what the loop removes is more than the noise it lets back in (**proved**).
-  - **Verdict:** sharpens.
+  - **Verdict:** limits: averaging does not cure bias; a vote or a checker can add turns,
+    and a checker must itself hold the shape of the target.
   - **Read:** [test-time compute](../../connection-to-transformers/test-time-compute/README.md), [looped transformers](../../connection-to-transformers/looped-transformers/README.md)
 - [ ] **Q4. If the loop count will differ at test time, vary it in training.**
   - **Practice:** looped models are run for more steps at test time than in training.
   - **Model:** on a regression task a looped transformer trained at 4 loops only was best at
-    4 and had 100 times that error or more at 8. On pointer chasing a model trained with 1 to
+    4 and had 90 to 150 times that error at 8. On pointer chasing a model trained with 1 to
     4 loops carried on to 8 hops; the prediction that it would not **failed** (**measured**,
     one seed). The two differ in the task as well as in the training, so that the varied
     count is the reason is **argued**.

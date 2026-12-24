@@ -2,6 +2,7 @@
 
 **In the repository:**
 [`FourierSeries.lean`](FourierSeries.lean),
+[`LacunaryZigzag.lean`](LacunaryZigzag.lean),
 notebook [`fourier_series.ipynb`](fourier_series.ipynb).
 **You need:** the chapters [The theorem for sines](../../the-squiggly-line-theorem/the-sine/README.md), [Slope](../../the-squiggly-line-theorem/slope/README.md) and [The waves of the primes](../../connection-to-famous-problems/the-waves-of-the-primes/README.md).
 
@@ -277,6 +278,67 @@ proves only the slope side. The other two claims of the chapter [The theorem for
 every label and no better in expected loss, are not proved here for sums of
 waves with growth.
 
+## Zigzags and crossings of a fast, tall enough sum (**proved**)
+
+Take the sum up to wave number `top`, `sum of r^n sin(s^n x + phase_n)`, with `r s > 1 + π/2`, and step along the inputs by
+half a period of the fastest wave, `π / s^top`. In each step the fastest wave moves by `2 r^top` and all the slower ones
+together by at most `π r^top / (r s - 1)`. So the sum goes down, up, down, up, by at least
+`r^top (2 - π / (r s - 1))`: one zigzag for each period of the fastest wave.
+
+A layer of ReLU units that follows these zigzags, to within half that step, needs one unit for each.
+
+```lean
+theorem a_layer_that_follows_a_lacunary_sum_needs_a_unit_per_zigzag
+    {Index : Type*}
+    (units : Finset Index)
+    (unit_gain : Index → ℝ)
+    (unit_slope : Index → ℝ)
+    (unit_bias : Index → ℝ)
+    {amplitude_ratio frequency_ratio : ℝ}
+    (amplitude_ratio_pos : 0 < amplitude_ratio)
+    (frequency_ratio_pos : 0 < frequency_ratio)
+    (growth_above_one : 1 < amplitude_ratio * frequency_ratio)
+    (phase : ℕ → ℝ)
+    (top : ℕ)
+    (turn_count : ℕ)
+    (follows : ∀ i, 1 ≤ i → i ≤ 2 * turn_count + 1 →
+      let input := GET_LACUNARY_CHECKPOINT frequency_ratio phase top i
+      |EVALUATE_SHALLOW_NETWORK units unit_gain unit_slope unit_bias input
+        - GET_GEOMETRIC_WAVE_SUM amplitude_ratio frequency_ratio phase
+            (top + 1) input|
+        < GET_LACUNARY_GAP amplitude_ratio frequency_ratio top / 2) :
+    let unit_count := units.card
+    turn_count ≤ unit_count := by
+```
+
+With `r < 1` the sum stays within `1 / (1 - r)`, so the many tall steps must pile up on some level.
+
+```lean
+theorem a_lacunary_sum_crosses_some_level_often
+    {amplitude_ratio frequency_ratio : ℝ}
+    (amplitude_ratio_pos : 0 < amplitude_ratio)
+    (amplitude_ratio_lt_one : amplitude_ratio < 1)
+    (frequency_ratio_pos : 0 < frequency_ratio)
+    (growth_is_large : 1 + π / 2 < amplitude_ratio * frequency_ratio)
+    (phase : ℕ → ℝ)
+    (top : ℕ)
+    (step_count : ℕ) :
+    let series := GET_GEOMETRIC_WAVE_SUM amplitude_ratio frequency_ratio phase
+      (top + 1)
+    let point := GET_LACUNARY_CHECKPOINT frequency_ratio phase top
+    let step_range := fun i =>
+      Set.uIoc (series (point i)) (series (point (i + 1)))
+    let gap := GET_LACUNARY_GAP amplitude_ratio frequency_ratio top
+    let least_count := (step_count : ℝ) * gap * (1 - amplitude_ratio) / 2
+    ∃ (level : ℝ) (steps : Finset ℕ),
+      (∀ i ∈ steps, i < step_count ∧ level ∈ step_range i)
+        ∧ least_count ≤ steps.card := by
+```
+
+On a stretch of fixed length there are about `s^top` steps, so the units needed grow like `s^top`, and some level is
+crossed about `(r s)^top` times. The tolerance the layer is held to shrinks like `r^top`. It is true because the count of
+steps that pass a level, averaged over all levels, is at least the total height climbed divided by the height of the box.
+
 ## The four claims on this page
 
 The four claims of [the theorem for sines](../../the-squiggly-line-theorem/the-sine/README.md) are the distance is squeezed, the average nearest distance vanishes,
@@ -344,15 +406,11 @@ book/connection-to-surfaces-and-waves/the-wave-series/fourier_series.ipynb`.
 
 ## What is not shown
 
-- **Crossings are open.** The proposal's claim is that the first terms of a
-  fractal series cross their mean level about `frequency_ratio ^ wave_count`
-  times. Nothing is proved or argued. The difficulty is that the amplitudes
-  fall, so the top wave is the smallest and does not dominate the sum. Each
-  of its half waves would have to be shown to cross a level the slower waves
-  have moved, which needs a statement about where the slower waves are. For
-  general phases the note's author is not sure that it is true. The counts in
-  the proposal are numerical and are not reproduced here. The kinks a ReLU
-  network would then need are not touched.
+- **Crossings of the middle line are open.** The proposal's claim is that the first terms cross their mean level about
+  `frequency_ratio ^ wave_count` times. What is proved is the zigzag count above and that some level, not a named one, is
+  crossed about `(r s)^top` times, both for `r s > 1 + π/2`. The obstacle for the middle line is that the fastest wave is
+  the smallest and crosses the level only where the slower waves are within `r^top` of it. Smaller growth, and deep
+  networks, are not treated.
 - **Nothing is shown about the limit for growth above 1.** The series may
   exist there, with `|amplitude_ratio| < 1`, and the partial sums then
   converge to it. Whether the limit has a finite slope is not decided. For the
@@ -402,6 +460,8 @@ the 20-wave and 30-wave sums there. The statement for partial sums,
 growth below 1, and the notebook's largest partial-sum slope, 1.1691, is under
 its limit 1.25. The statement for the series needs both.
 
+**Where it comes from** (recollected): a continuous series of waves with no derivative anywhere is Weierstrass's [@weierstrass1872nondifferentiable].
+
 ## Our contributions
 
 The bounds are elementary facts about sums of sines; the Lean proofs were written for this book.
@@ -413,6 +473,11 @@ The bounds are elementary facts about sums of sines; the Lean proofs were writte
   `average_over_uniform_random_phases_is_the_same_at_every_input`) were written for this book.
   Both facts are elementary. **proved**.
 - **Known.** The slope of a Fourier sum is at most the sum of amplitude times frequency.
+- **Known.** The fastest term of a lacunary series dominates its increments when the frequencies grow fast enough (Weierstrass's argument), and a ReLU layer needs a unit per turn; the proofs checked by Lean (`a_layer_that_follows_a_lacunary_sum_needs_a_unit_per_zigzag`, `a_lacunary_sum_crosses_some_level_often`) were written for this book. **proved**.
 - **Known.** Series of the Weierstrass type (Weierstrass, 1872), nowhere differentiable for suitable parameters.
+
+## Bibliography
+
+- [@weierstrass1872nondifferentiable]
 
 Previous: [Same kernel, same predictions](../../connection-to-similarity-and-counting/same-kernel/README.md) · Next: [Smoothing: what blurring a curve buys and what it costs](../../connection-to-heat-and-smoothing/heat/README.md)

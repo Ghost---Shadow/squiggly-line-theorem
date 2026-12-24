@@ -3,6 +3,7 @@
 **In the repository:**
 [`SkipAndNorm.lean`](../../fundamentals-signals-through-depth/signals-through-depth/SkipAndNorm.lean),
 [`Residual.lean`](Residual.lean),
+[`BothPieces.lean`](BothPieces.lean),
 note [`skip-and-norm.md`](../skip-and-norm/README.md).
 **You need:** the chapters [Slope](../../the-squiggly-line-theorem/slope/README.md), [Layers as polarizers](../../connection-to-exotic-hardware-light-and-rubber/polarizers/README.md) and [Three ways to combine slope](../../a-map/combining-slope/README.md).
 
@@ -234,13 +235,64 @@ a deep stack has bounded slope.
 Why networks use normalisation as well. A bypass alone lets the light
 grow, since each plate can only add length. An amplifier alone is helpless
 after a crossed plate. Together they keep a signal alive and keep its
-size fixed. This is the note's reading, and it is a reading: the proof
-says what each piece does, not that this is why designers chose both.
+size fixed. That is proved in the plate model
+([below](#one-piece-alone-and-both-together)). That this is why designers
+chose both is a reading (**argued**).
 
 The same fact holds through time. The memory cell of an LSTM keeps a share
 of itself at every step. Its slope per step is that share, never above
 one (`gate_never_moves_two_memories_apart`), and exactly one with the gate fully open
 (`open_gate_is_a_skip_through_time`). An open gate is a skip through time.
+
+## One piece alone, and both together
+
+In the plate model, with the branch at full strength, each piece fails alone and the two together
+do not. **Proved**:
+
+```lean
+theorem a_skip_alone_and_an_amplifier_alone_each_fail_and_together_keep_the_size
+    (axes : PlateAxes Space)
+    (axes_have_length_one : ∀ plate_index, ‖axes plate_index‖ = 1)
+    (crossed_at : ℕ)
+    (one_plate_is_crossed :
+      inner ℝ (axes (crossed_at + 1))
+        (PASS_THROUGH_NORMED_PLATES axes crossed_at) = 0)
+    (plate_count : ℕ) :
+    let skip_alone :=
+      (PASS_THROUGH_SKIP_PLATE (axes 0))^[plate_count] (axes 0)
+    let amplifier_alone :=
+      PASS_THROUGH_NORMED_PLATES axes (crossed_at + 1 + plate_count)
+    let both := PASS_THROUGH_NORMED_SKIP_PLATES axes plate_count
+    ‖skip_alone‖ = 2 ^ plate_count
+      ∧ amplifier_alone = 0
+      ∧ ‖both‖ = 1 := by
+```
+
+*Read aloud:* a bypass alone on aligned plates doubles the light at every plate. An amplifier alone,
+once a plate is crossed, passes on nothing at any later plate. A bypass with an amplifier keeps
+full-strength light at full strength after any number of plates. The bypass keeps the light from
+dying and the amplifier keeps it from growing.
+
+This does not show that depth needs both pieces. A bypass whose branch is turned down needs no
+amplifier. **Proved**:
+
+```lean
+theorem a_skip_turned_down_to_one_over_the_depth_keeps_the_size_with_no_amplifier
+    (axes : PlateAxes Space)
+    (axes_have_length_one : ∀ plate_index, ‖axes plate_index‖ = 1)
+    (depth plate_count : ℕ)
+    (the_depth_is_positive : 0 < depth)
+    (within_the_stack : plate_count ≤ depth) :
+    let branch : ℝ := 1 / depth
+    let strength :=
+      ‖PASS_THROUGH_GENTLE_SKIP_PLATES branch axes plate_count‖
+    1 ≤ strength ∧ strength ≤ Real.exp 1 := by
+```
+
+*Read aloud:* with each branch at one over the number of plates, the light keeps a size between 1
+and `e`, about 2.72, at every point of the stack, whatever the axes. So "both are needed" is false as
+a general statement and true for branches at full strength. Both statements are about the size of the
+light, not about training.
 
 ## How this meets the squiggly line
 
@@ -329,6 +381,7 @@ plates used by this book. What is added here is a proof written in Lean.
 - **New proof in Lean.** A stack of residual layers whose branches share a fixed slope budget has
   a Lipschitz constant at most the exponential of the budget at any depth; the proof checked by
   Lean (`depth_does_not_blow_up_the_slope`) was written for this book. **proved**.
+- **New proof in Lean.** In the plate model a full-strength bypass alone doubles the light at each aligned plate, an amplifier alone cannot revive blocked light and the two keep it at full strength, while a bypass turned down to one over the depth needs no amplifier (`a_skip_alone_and_an_amplifier_alone_each_fail_and_together_keep_the_size`, `a_skip_turned_down_to_one_over_the_depth_keeps_the_size_with_no_amplifier`). **proved**.
 - **Known.** Residual connections, and normalisation of one example to a standard size (He and
   others 2016; Ioffe and Szegedy 2015; Ba, Kiros and Hinton 2016).
 - **Known.** A residual layer whose branch has Lipschitz constant below one merges no two inputs,

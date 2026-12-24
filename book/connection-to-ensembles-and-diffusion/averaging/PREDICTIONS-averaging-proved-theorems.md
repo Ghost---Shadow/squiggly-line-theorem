@@ -19,3 +19,11 @@ after the run. One seed, CPU.
    with a positive product of the gaps, no blend is above the target.
 5. Reading "above the target" as "steeper" needs a target of zero or more. For the crossed fits
    (2, -0.5) and (-0.5, 2) of -1, the midpoint is above -1 and smaller in size than 1.
+
+## A picture of the sampler paths (written before the run)
+
+Examples -1 and 1, 200 noise levels from 10 to 0.002, ideal denoiser, seven starts from -3 to 3.
+Predictions: the start at 0 stays at 0 within 1e-12; every start above 0 ends within 1e-2 of 1 and every
+start below within 1e-2 of -1. An illustration of theorems, not evidence for them.
+
+Result: held. The start at 0 stayed at 0; the others ended between 0.0015 and 0.0041 from their example.

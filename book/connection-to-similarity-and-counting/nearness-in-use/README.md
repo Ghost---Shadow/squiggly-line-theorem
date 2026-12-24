@@ -279,6 +279,10 @@ theorem k_means_moves_points_only_finitely_often
 the grouping. A round that moves a point lowers it strictly, so no grouping comes back, and there
 are finitely many.
 
+The purple curve in the figure under Theorem 2 is this: it falls and then stays level.
+
+> **Key takeaway.** k-means with strict moves cannot cycle; it always stops.
+
 **Measured:** all 200 runs (60 points, 5 centres) stopped, in a median of 5 rounds and at
 most 18.
 
@@ -483,6 +487,11 @@ theorem gradient_of_the_contrastive_loss_in_the_query
 
 *Read aloud:* the gradient is the share-weighted mean of the keys minus the true key, over the
 temperature.
+
+*Why it is true.* It is Theorem 8, share minus label, carried through the scores, each of which is
+linear in the query. The bars of the figure under Theorem 8 are these coefficients of the keys.
+
+> **Key takeaway.** The query is pushed away from the share-weighted mean of the keys and towards its true key.
 
 ### Theorem 9 (a cold softmax picks the top score)
 
@@ -765,6 +774,8 @@ is more than `r` from every point.
 *Why it is true.* A point within `r` in straight line is within `r` in every coordinate, so inside
 the box of side `2r`. The boxes do not fill the cube. This says that a far spot exists, not how
 far a typical query is; the figure above is that measurement.
+
+> **Key takeaway.** With fewer boxes than it takes to fill the cube, some query is far from every example.
 
 ## 10. What to do with it
 

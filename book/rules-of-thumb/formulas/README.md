@@ -164,11 +164,96 @@ and the expected error against the true labels, at the training inputs, is
 $$\text{expected error} \;=\; \sum_k \Bigl[(1-f_k)^2\,a_k^2 \;+\; f_k^2\,\sigma^2\Bigr]$$
 
 **How far to trust it.** The factor, the share $s/(s+\mu)$ that weight decay leaves, and the
-error along a pattern are each **proved** in Lean. Putting weight decay and a step count
-into one share is **argued** (it is gradient descent on the penalised loss) and was checked
-with numbers: on a model of 12 points and 30 features the share agreed with training to 14
-digits, and the error agreed with the mean of 4000 noisy runs (2.568 against 2.566 ± 0.005).
-The momentum edge with weight decay in it is also **argued**. Adam and depth are not in it,
+error along a pattern are each **proved** in Lean. So is the one share with weight decay and a
+step count together, for training that starts where the decay pulls towards
+([`DecayShare.lean`](../../fundamentals-weight-decay-and-early-stopping/weight-decay-and-early-stopping/DecayShare.lean)):
+
+```lean
+theorem gradient_descent_with_weight_decay_learns_a_known_share_of_a_pattern
+    (predict : Weights →L[ℝ] Outputs) (labels : Outputs)
+    (start_weights : Weights) (learning_rate : ℝ)
+    {kernel_strength decay_strength : ℝ}
+    (strengths_sum_ne_zero : kernel_strength + decay_strength ≠ 0)
+    (residual_is_stretched :
+      predict (adjoint predict
+        (GET_RESIDUAL (predict : Weights →ₗ[ℝ] Outputs) labels
+          start_weights))
+        = kernel_strength
+          • GET_RESIDUAL (predict : Weights →ₗ[ℝ] Outputs) labels
+              start_weights)
+    (step_count : ℕ) :
+    let linear_predict : LinearPredictor Weights Outputs := predict
+    let trained_weights :=
+      (TAKE_DECAY_STEP predict labels learning_rate decay_strength
+        start_weights)^[step_count] start_weights
+    let factor := 1 - learning_rate * (kernel_strength + decay_strength)
+    let share_learned :=
+      kernel_strength / (kernel_strength + decay_strength)
+        * (1 - factor ^ step_count)
+    let start_residual := GET_RESIDUAL linear_predict labels start_weights
+    GET_RESIDUAL linear_predict labels trained_weights
+      = (1 - share_learned) • start_residual := by
+```
+
+It holds because every step moves the weights along one direction, and the coefficient on that
+direction is multiplied by $\rho$ and has the learning rate added. It was also checked with
+numbers: on a model of 12 points and 30 features the share agreed with training to 14 digits,
+and the error agreed with the mean of 4000 noisy runs (2.568 against 2.566 ± 0.005).
+
+The momentum edge with weight decay in it is **proved** too, for momentum from 0 up to but not
+including 1. Training with both is the resting point plus a gap, and the gap obeys plain
+momentum at strength $s+\mu$:
+
+```lean
+theorem momentum_with_weight_decay_is_momentum_on_the_raised_strength
+    (predict : Weights →L[ℝ] Outputs) (labels : Outputs)
+    (start_weights : Weights) (learning_rate momentum : ℝ)
+    {kernel_strength decay_strength : ℝ}
+    (strengths_sum_ne_zero : kernel_strength + decay_strength ≠ 0)
+    (residual_is_stretched :
+      predict (adjoint predict
+        (GET_RESIDUAL (predict : Weights →ₗ[ℝ] Outputs) labels
+          start_weights))
+        = kernel_strength
+          • GET_RESIDUAL (predict : Weights →ₗ[ℝ] Outputs) labels
+              start_weights)
+    (step_count : ℕ) :
+    let linear_predict : LinearPredictor Weights Outputs := predict
+    let trained_state :=
+      (TAKE_DECAY_MOMENTUM_STEP predict labels learning_rate momentum
+        decay_strength start_weights)^[step_count]
+          (start_weights, start_weights)
+    let raised_strength := kernel_strength + decay_strength
+    let start_gap := -raised_strength⁻¹
+    let gap :=
+      (TAKE_MOMENTUM_STEP learning_rate momentum raised_strength)^[step_count]
+        (start_gap, start_gap)
+    let ridge_fit :=
+      GET_RIDGE_FIT predict labels start_weights kernel_strength
+        decay_strength
+    let pull :=
+      adjoint predict (GET_RESIDUAL linear_predict labels start_weights)
+    trained_state = (ridge_fit + gap.1 • pull, ridge_fit + gap.2 • pull) := by
+```
+
+and started at rest that gap dies out exactly under the edge, $\eta\,(s+\mu) < 2\,(1+m)$:
+
+```lean
+theorem momentum_from_rest_dies_out_exactly_under_the_edge
+    {learning_rate momentum strength start_error : ℝ}
+    (the_momentum_is_not_negative : 0 ≤ momentum)
+    (the_momentum_is_under_one : momentum < 1)
+    (the_step_is_positive : 0 < learning_rate * strength)
+    (there_is_an_error : start_error ≠ 0) :
+    let state_after := fun step_count : ℕ =>
+      (TAKE_MOMENTUM_STEP learning_rate momentum strength)^[step_count]
+        (start_error, start_error)
+    Tendsto state_after atTop (𝓝 (0, 0))
+      ↔ learning_rate * strength < 2 * (1 + momentum) := by
+```
+
+At the edge and over it one of the two roots is at most $-1$. Under it the roots are inside
+$(-1, 1)$, or an energy shrinks by $m$ at every step. Adam and depth are not in any of this,
 and batch size enters only as a rescaled learning rate.
 
 The function below takes every setting and returns every derived one. It is written to be

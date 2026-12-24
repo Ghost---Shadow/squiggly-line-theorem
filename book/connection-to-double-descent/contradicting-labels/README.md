@@ -753,7 +753,7 @@ data:
 In the first case the same network, asked at source 1, was also right about the other rule (error
 0.0021). The control shows that the gain is from what the input says: a tag that says nothing made
 the model worse, not better. So the advice holds in this setting (one dimension, one network of two
-layers of 64, one seed per draw). It was not tried on a source that is only partly the reason.
+layers of 64, one seed per draw). The numbers are medians: with random errors, the model with the source was worse than the model without it in 2 of the 10 draws (2.4 and 2.6 times the error). It was not tried on a source that is only partly the reason.
 
 ![Three panels with data points, the true curve and two fits. Where source 1 follows another rule or makes random errors, the fit with the source tag follows the true curve and the fit without it runs halfway to the second labels. Where the tag is decided by a coin, the tagged fit is as far from the curve as the other.](two-labels-source-as-input.png)
 

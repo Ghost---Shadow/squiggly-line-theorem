@@ -4,6 +4,7 @@
 [`StepRules.lean`](StepRules.lean),
 [`AdamW.lean`](AdamW.lean),
 [`AdamMemory.lean`](AdamMemory.lean),
+[`AdamWeakDirections.lean`](AdamWeakDirections.lean),
 note [`step-rules.md`](../step-rules/README.md).
 **You need:** the chapters [Travel](../../why-networks-obey-it/travel/README.md), [The kernel](../../why-networks-obey-it/the-kernel/README.md), [Strong directions first](../../fundamentals-strong-directions-first/strong-directions-first/README.md) and [Weight decay and early stopping](../../fundamentals-weight-decay-and-early-stopping/weight-decay-and-early-stopping/README.md).
 
@@ -175,8 +176,8 @@ so the length is at most `limit`. Each step is then at most
   strong directions are learned first and weak ones wait, each on its own
   clock. The sign rule has one clock for all of them: a gap of `gap` takes
   `|gap| / learning_rate` steps. That Adam removes the wait for weak
-  directions is **argued** from the two proved rates. It is a reason Adam
-  can fit noise sooner.
+  directions is **proved** when the weak direction is one of the weights and
+  **failed** when it is not ([below](#adam-and-the-weak-directions)).
 - **Why AdamW replaced Adam with an L2 penalty** (**recollected**: Loshchilov
   and Hutter 2019 [@loshchilov2019decoupled]). The chapter [Weight decay and early stopping](../../fundamentals-weight-decay-and-early-stopping/weight-decay-and-early-stopping/README.md) read weight decay as a floor on travel.
   Inside Adam that floor has no fixed height, because the loss can be
@@ -192,6 +193,62 @@ Rounding the weights by `weight_change` moves each output by at most
 `‖weight_change‖` times the size of the features,
 `rounding_moves_each_output_a_little`, and the slope by at most that times the
 stretch of the lift, `rounding_changes_the_slope_a_little`.
+
+## Adam and the weak directions
+
+The sign rule looks at each weight on its own. So the answer depends on whether the weak
+direction is one of the weights.
+
+**When it is (proved).** For one weight on the loss `strength × gap²`, the sign rule has moved
+`step_count × rate` until it arrives, whatever the strength. Gradient descent has moved at most
+`step_count × 2 × rate × strength × gap`. So when `2 × strength × gap < 1` the sign rule is ahead at
+every step count. With label noise `noise` on a feature of size `size` this is
+`2 × size × noise < 1`: the weaker the feature, the sooner Adam has fitted more of its noise.
+
+```lean
+theorem sign_steps_move_a_weak_weight_further_than_gradient_descent
+    {rate strength start_gap : ℝ} (rate_pos : 0 < rate) (strength_pos : 0 < strength)
+    (start_gap_pos : 0 < start_gap) (weak : 2 * strength * start_gap < 1)
+    (rate_is_small : 2 * rate * strength ≤ 1)
+    (step_count : ℕ) (at_least_one_step : 0 < step_count)
+    (not_yet_arrived : step_count * rate ≤ start_gap) :
+    let moved_by_sign_steps :=
+      start_gap - GAP_AFTER_SIGN_STEPS rate strength start_gap step_count
+    let moved_by_gradient_descent :=
+      start_gap - (1 - 2 * rate * strength) ^ step_count * start_gap
+    moved_by_gradient_descent < moved_by_sign_steps := by
+```
+
+**When it is not (proved).** Take two weights whose strong direction is their half sum and whose
+weak direction is their half difference. While the strong part of the gradient is the larger one,
+both gradients have its sign, both weights move by the same amount, and the weak direction does
+not move at all. So "Adam removes the wait of the weak directions" is false as a general
+statement.
+
+```lean
+theorem sign_steps_leave_a_turned_weak_direction_where_it_was
+    {rate strong weak start_u start_v : ℝ} (weak_pos : 0 < weak) (step_count : ℕ)
+    (strong_part_still_larger :
+      ∀ step < step_count, weak * |start_v| < strong * (start_u - step * rate)) :
+    let weights := WEIGHTS_AFTER_SIGN_STEPS rate strong weak
+      (start_u + start_v, start_u - start_v) step_count
+    (weights.1 + weights.2) / 2 = start_u - step_count * rate ∧
+      (weights.1 - weights.2) / 2 = start_v := by
+```
+
+**Adam with its memory (measured).** With `torch.optim.Adam` (decays 0.9 and 0.999), strong
+direction 1, weak direction 0.001 and rate 0.001, the weak direction halved after 584 steps when it
+was a weight (the strong one too: 584) and after 10 048 steps when the two weights were turned by
+45 degrees, 17 times later. Gradient descent took 3 466 steps either way. No randomness, so one run.
+All three predictions held
+([`PREDICTIONS-weak-directions.md`](PREDICTIONS-weak-directions.md)).
+
+![Size of the weak coordinate against the step on a log axis: Adam with the weak direction along a weight falls first at about 600 steps, gradient descent at about 3 500, Adam with turned weights only at about 10 000](adam-weak-directions.png)
+
+***Measured** by [`adam_weak_directions.ipynb`](adam_weak_directions.ipynb). Blue: Adam, weak direction along a weight. Orange: Adam, weights turned by 45 degrees. Grey: gradient descent, the same either way. Dotted: half the start.*
+
+A real network has no reason to keep its weak directions along single weights, so which of the two
+cases is closer to it is **open**.
 
 ## How this meets the squiggly line
 
@@ -366,6 +423,12 @@ their simplest cases. What is added here is a proof written in Lean.
   the sign shrinks a gap by the learning rate (sign descent); the proofs checked by Lean
   (`adam_step_is_the_sign_of_the_gradient`, `sign_step_closes_a_gap_by_the_learning_rate`) were
   written for this book. **proved**.
+- **New proof in Lean.** A sign step moves a weak direction without a wait when it is one of the weights,
+  and does not move it at all while the strong part of the gradient is the larger one when the weights are
+  turned; the proofs checked by Lean (`sign_steps_move_a_weak_weight_further_than_gradient_descent`,
+  `sign_steps_leave_a_turned_weak_direction_where_it_was`) were written for this book. **proved**.
+- **New measurement.** Real Adam reached half of a weak direction 17 times later with the weights turned by
+  45 degrees than with the weak direction along a weight (a two-weight loss, one run). **measured**.
 - **Known.** Adam read without memory as sign descent, and AdamW's decoupled weight decay against
   an L2 penalty inside Adam (Kingma and Ba 2015; Loshchilov and Hutter 2019).
 - **New proof in Lean.** Adam with its averages and `eps = 0` visits the same weights when the loss

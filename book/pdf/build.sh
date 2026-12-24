@@ -27,6 +27,7 @@ pandoc \
   --from gfm+smart+rebase_relative_paths \
   --metadata-file pdf/metadata.yaml \
   --metadata date="Version ${version}, ${today}. In the public domain: CC0 1.0 (see the License page)." \
+  --lua-filter tools/citations.lua \
   --lua-filter pdf/book.lua \
   --pdf-engine xelatex \
   --top-level-division chapter \

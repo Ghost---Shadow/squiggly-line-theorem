@@ -435,7 +435,7 @@ random inputs in numbers.** The next section looks for the reason.
 
 A second notebook takes the two differences apart
 ([`why_a_third.ipynb`](why_a_third.ipynb), [predictions](PREDICTIONS-why-a-third.md) written
-before each run; 300 draws per number of points, clean labels, medians; all **measured**).
+before each run; one seed, 300 draws per number of points, clean labels, medians; all **measured**).
 
 | features | n = 20 | n = 40 | n = 80 |
 |---|---|---|---|
@@ -456,8 +456,8 @@ before each run; 300 draws per number of points, clean labels, medians; all **me
   where a fast wave is not held down (**argued** from these interventions). That least squares
   on waves at random points needs about a logarithm times more points than waves is a known
   result (**recollected**: Cohen, Davenport and Leviatan, 2013).
-- **Three predictions failed.** At 20 points the share of the waves at random inputs was 0.45,
-  outside 0.25 to 0.40 (W1): the minimum is flat and moves with the seed. Evenly spaced inputs
+- **Four predictions failed.** At 20 points the share of the waves at random inputs was 0.45,
+  outside 0.25 to 0.40 (W1): the minimum is flat, so its place is likely to move with the seed (**argued**; one seed). Evenly spaced inputs
   were predicted to reach above 0.6 and reached 0.56 at 80 points (W3). At half way the waves
   amplify the left-out energy 2.9 and 3.9 times at 40 and 80 points against 1.9 and 2.0 for
   Gaussian features, not the predicted three times the Gaussian factor (W4). The longest hole
@@ -959,7 +959,7 @@ The failed predictions and the measurements on this page are original; the theor
 - **New measurement.** For waves at random inputs the best model below the peak uses 0.35, 0.33 and 0.31 of the points for 20, 40 and 80 points (clean labels, medians of 300 draws). **measured**.
 - **New proof in Lean.** When one more feature lowers the risk in the Gaussian-features formula; the proofs checked by Lean (for example `next_feature_helps_exactly_when_its_energy_is_above_the_noise_per_point_left`) were written for this book, with the formula itself taken as a definition. **proved**.
 - **New measurement.** Gaussian features with the waves' energies put the best model near half way (0.46 to 0.55 of the points), and waves with one random input per cell at 0.63 and 0.69, so the third of the way comes from the holes of uniform random inputs (300 draws). **measured**.
-- **Negative result.** Three predictions on the reason for the third failed, among them that the longest hole of a draw ranks its error with correlation above 0.6 (0.56 and 0.54). **failed**.
+- **Negative result.** Four predictions on the reason for the third failed, among them that the longest hole of a draw ranks its error with correlation above 0.6 (0.56 and 0.54). **failed**.
 - **Known.** The risk of least squares with Gaussian features on both sides of the peak (Belkin, Hsu and Xu [@belkin2020twomodels]), and the older question of how many variables to enter in a regression (Breiman and Freedman, 1983).
 - **Known.** The leverages of a least-squares fit add up to the number of features, so each feature lets in one share of the noise.
 

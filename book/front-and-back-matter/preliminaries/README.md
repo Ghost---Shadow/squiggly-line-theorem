@@ -4,6 +4,20 @@ The words that the notes and the book use over and over, each with a picture.
 Every picture is drawn, and every number on it computed, in
 [`book/front-and-back-matter/preliminaries/diagrams_preliminaries.ipynb`](diagrams_preliminaries.ipynb).
 
+> **The main claim.** Every word of the book is a distance, a rate or a direction in one of three spaces:
+> the input, the weights and the outputs. Say which thing moves and which is held still, and the word
+> follows.
+
+## How to read this page
+
+Section 1 splits the words into two halves. Section 2 has the words about a frozen curve, Section 3 the
+words about training, Section 4 pattern, strength and price, Section 5 the kernel, and Section 6 puts all
+the words in one table and gives their standard names. You need school algebra and nothing else. The page
+states definitions, not theorems: where a sentence says **proved**, it names the Lean theorem, and
+**recollected** means a paper was not read again here.
+
+## 1. Two halves
+
 The words come in two halves, and the difference between them is what is held
 still:
 
@@ -24,7 +38,11 @@ labels), and **[w]** for the unit of the weights. The table at the end of
 [Pattern, strength and price](#pattern-strength-and-price) checks every formula of the second
 half this way.
 
-## Nearest distance and vertical error
+## 2. A frozen curve and the data
+
+### Nearest distance and vertical error
+
+**Definitions 1 and 2.**
 
 ![A data point above the curve sin(3x). An orange vertical segment of length 0.66 goes straight down to the curve; a green segment of length 0.23 goes to the closest point of the curve, up and to the left.](prelim-nearest-and-vertical.png)
 
@@ -39,7 +57,11 @@ point and still predict it badly: in the picture, 0.23 against 0.66. The
 nearest distance is never larger than the vertical error, because straight
 down is one of the ways to reach the curve.
 
-## Reach
+> **Key takeaway.** The loss sees the vertical error. The curve can be much closer than that.
+
+### Reach
+
+**Definition 3.**
 
 ![Two waves, sin(x) and sin(8x). A black dot marks the starting input 0 on each curve. A dashed line marks the label 0.55 that we look for, inside a grey band for the whole label range -1 to 1. A green diamond marks the nearest input where the wave hits 0.55, and a green arrow the walk sideways to it: 0.58 for sin(x), 0.07 for sin(8x).](prelim-reach.png)
 
@@ -65,7 +87,11 @@ A slow wave makes you walk far; a squiggly wave has every height close by.
 If a curve covers the labels within a reach, every data point is at most that
 reach from the curve: the nearest distance is at most the reach.
 
-## Slope
+> **Key takeaway.** Reach is how far you may have to walk along the input to find a wanted height.
+
+### Slope
+
+**Definition 4.**
 
 ![Two panels: sin(x) with a tangent triangle of run 0.1 and rise 0.1 at the origin, slope 1; sin(8x) with run 0.1 and rise 0.8, slope 8.](prelim-slope.png)
 
@@ -78,7 +104,13 @@ squiggly line theorem: **a squigglier curve passes closer to the data, it is
 steeper by the same factor, and the loss at the start cannot tell the
 difference.**
 
-## The feature matrix A
+> **Key takeaway.** A shorter reach is bought with a larger slope.
+
+## 3. Training: features, residual and travel
+
+### The feature matrix A
+
+**Definition 5.**
 
 From here on the training inputs are fixed and the weights move. The model is
 a weighted sum of features, `model(x) = w1 * feature_1(x) + w2 * feature_2(x) + ...`,
@@ -102,7 +134,13 @@ point x = 0   [   1            0    ]
 point x = 0.1 [   1           0.1   ]
 ```
 
-## Residual
+![Diagram of the table A for the two-point example: a grid of two rows, one per training point, and two columns, one per feature, holding 1, 0, 1 and 0.1.](prelim-feature-matrix.png)
+
+> **Key takeaway.** One row per training point, one column per weight: everything about training is in this table.
+
+### Residual
+
+**Definition 6.**
 
 ![A straight starting model and five labelled points. Orange arrows go from the model's output up or down to each label; the residual is +1.41, -0.80, +0.06, +0.33, -1.17.](prelim-residual.png)
 
@@ -116,7 +154,11 @@ a `+1` and a `-1` would cancel. The unit is [y]. This is how far the model's
 **outputs** are from the **labels**: the distance to the data, measured in
 output space.
 
-## Travel
+> **Key takeaway.** The residual is measured in output space: what is still missing.
+
+### Travel
+
+**Definitions 7 and 8 (fit, travel).**
 
 ![Weight space with two weights. A blue line holds every weight vector that fits one training point. A green arrow goes from the start to the nearest point of the line, of length 1.52; a dashed line to another fit on the line is 1.88 long.](prelim-travel.png)
 
@@ -158,14 +200,20 @@ training moves the weights. A short trip changes the curve a little; a long one
 can change it a lot between the training points, where no label holds it in
 place.
 
-## Pattern, strength and price
+> **Key takeaway.** Travel is measured in weight space: how far training must move the weights.
+
+## 4. Pattern, strength and price
+
+### Pattern, strength and price
 
 ![Two panels for the two-point example (training inputs 0 and 0.1, features 1 and x). Top, output space: the blue ellipse is every change of the two outputs that a weight step of length 1 can make. It is long along the "both up" direction, which it reaches 1.416 far (strength 2), and very thin along "up-down", which it reaches only 0.071 far (strength 0.005); an inset magnifies the middle 20 times to show the short red up-down arrow. Bottom, weight space: the weight step that changes the outputs by 1 along each pattern. Both up needs a step of 0.71; up-down needs a step of 14.16, almost all of it in weight 2.](prelim-strength-price.png)
 
 The picture is drawn for the two-point example of [the feature matrix
 A](#the-feature-matrix-a).
 
-### Pattern
+#### Pattern
+
+**Definition 9.**
 
 Move the weights by a step `Δw` and the outputs at the training points change
 by `A @ Δw`: a list with one number per training point. Scale that list to
@@ -201,7 +249,11 @@ An output change splits the same way, and its unit stays with the amount:
 output change    amount       pattern, no unit
 ```
 
-### Strength
+> **Key takeaway.** A pattern is a direction of change of the outputs. It has no size and no unit.
+
+#### Strength
+
+**Definition 10.**
 
 The **strength** of a pattern `u` says how much a weight step can push the
 outputs in that pattern:
@@ -237,7 +289,11 @@ the current residual. Any other step that happens to move the outputs along
 moves the outputs along `(0, 1)` by 0.1 per unit step, while the best step
 for that pattern buys 1.005.
 
-### Price
+> **Key takeaway.** Strength is how far one unit of weight movement can push the outputs along a pattern.
+
+#### Price
+
+**Definition 11.**
 
 The **price** of a pattern is the reverse rate: how far the weights must move
 per unit of output change along it,
@@ -261,7 +317,9 @@ moves the outputs a lot for a small push of the weights. Price is what one
 unit of output change costs in weight movement. At strength `10⁻¹⁰` a change
 of 1 costs a trip of 100,000.
 
-### Price is a rate, travel is the bill
+> **Key takeaway.** Price is one over the square root of the strength.
+
+#### Price is a rate, travel is the bill
 
 Price belongs to the features and the training inputs alone; it does not know
 the labels. Travel is what the actual residual costs at those prices. Split the
@@ -281,7 +339,12 @@ comes from the weak pattern. A long travel means large weights (weight 2 =
 -14 is a steep line), and large weights draw a wild curve between the
 training points.
 
-### Hard and easy samples
+**Exercise.** A residual has 2 along a pattern of strength 4 and 3 along another of strength 0.09, and the
+two are eigen-patterns. What is the travel? Try it, then give your answer and this page to an LLM to check.
+
+> **Key takeaway.** The bill is each part of the residual times its price, added as the sides of a right triangle.
+
+#### Hard and easy samples
 
 A practical reading, as an interpretation and not a theorem: strength belongs to
 a *pattern of labels*, not to a single sample, but it explains which samples are
@@ -307,7 +370,7 @@ almost nothing, and with conflicting labels they cost a travel of `r / √s` wit
 a tiny `s`. What is hard is the part of the residual that lies along a weak
 pattern.
 
-### The units check
+#### The units check
 
 | Quantity | Formula | Unit |
 |---|---|---|
@@ -336,7 +399,11 @@ weight 2 in [y]/[x], so the travel adds unlike units. The theorems are about
 numbers and do not mind, but the same model with its features measured on
 another scale has a different travel, strength and price.
 
-## Kernel and the weakest strength
+## 5. The kernel
+
+### Kernel and the weakest strength
+
+**Definitions 12 and 13.**
 
 ![Left: a heat map of the kernel for twelve training points, bright on the diagonal and with one bright off-diagonal pair for two close points. Right: two patterns as bars. All up has strength 12.7; up at one point and down at its close neighbour has strength 1.50; the weakest strength of all is 0.81.](prelim-kernel-patterns.png)
 
@@ -364,6 +431,8 @@ are hard to pull apart: the pattern "up at one, down at the other" is weak,
 any part of the residual lies along that pattern, the fit pays the highest
 price for it. The double-descent note proves that the weakest strength is
 smallest when the model has exactly as many features as training points.
+
+> **Key takeaway.** The weakest strength is the weakest link: residual along that pattern pays the highest price.
 
 ### Stubbornness order and steadfastness order
 
@@ -417,7 +486,15 @@ With sine and cosine waves in pairs of equal height, `K[i, i]` is the same at
 every point, so all points tie, and only the likeness to the new points tells
 them apart.
 
-## The words in one table
+**Definitions 14 and 15.** The two orders above.
+
+![Diagram for the two-point example: on the left bars of the strength of the two patterns, up-down far weaker than both up; on the right bars of K[i, i] at the two inputs, 1 and 1.01.](prelim-two-orders.png)
+
+> **Key takeaway.** What is hardest to learn is, pattern by pattern, hardest to disturb.
+
+## 6. All the words together
+
+### The words in one table
 
 Every word above links two of three spaces: the **input** (unit [x]), the
 **weights** ([w]) and the **outputs** ([y]). Read a row as "if I move this",
@@ -486,7 +563,7 @@ nearest established idea to the drag is the influence of perturbing a training
 input, from influence functions (**recollected**: Koh and Liang, 2017), which goes
 through the whole training loss rather than one point.
 
-## The standard names
+### The standard names
 
 The book's words are plain-English names for quantities that mostly have
 standard names already. Where the standard name exists, it is the one to use
@@ -512,6 +589,18 @@ against the sources.
 | reach; covers within; oscillation scale | no standard name; closest are covering-radius and fill-distance ideas. Not the geometric **reach** of a set (Federer, 1959), which is a different quantity | the book's own, and a clash |
 | drag | close to the influence of perturbing a training input, from influence functions (Koh and Liang, 2017), which goes through the whole training loss | the book's own (6 Dec 2026) |
 | sway | the implicit-function derivative of the input that gives a wanted output | the book's own (6 Dec 2026) |
+
+## Key takeaways
+
+1. A frozen curve has nearest distance, reach and slope: the input moves.
+2. Training has residual, fit and travel: the weights move.
+3. The strength of a pattern sets its price, and the residual times the price is the travel.
+4. The kernel holds every strength.
+
+- **Definitions 1 to 4.** Vertical error, nearest distance, reach, slope.
+- **Definitions 5 to 8.** Feature matrix, residual, fit, travel.
+- **Definitions 9 to 11.** Pattern, strength, price.
+- **Definitions 12 to 15.** Kernel, weakest strength, stubbornness order, steadfastness order.
 
 ## Where to go next
 

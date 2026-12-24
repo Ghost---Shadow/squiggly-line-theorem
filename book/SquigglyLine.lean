@@ -55,6 +55,7 @@ In `SquigglyLine/Networks/`.
 | `TentCloser`      | and pass within `1 / 2 ^ L` of every point of the unit square         |
 | `Bridge`          | `L` folds are one Fourier term of frequency `2 ^ L`                   |
 | `TentWave`        | `L` folds are a squeezed draw of a random tent wave, an instance      |
+| `HyperEggCartonFold` | folds on every input fill the cube within `1 / 2 ^ L`             |
 | `Polarizer`       | ReLU is a projection; a turn keeps `cos θ`; small turns survive       |
 | `ThreePolarizers` | Malus's law, the plate chain, and more plates arriving closer         |
 | `StepLimits` | many small turns lose `distance² / (2 N)` in the limit; more plates never hurt; the lag behind a moving well |
@@ -83,6 +84,7 @@ In `SquigglyLine/Networks/`.
 | `EggCartonTransformer` | the attention score is an egg carton; rotary is a sine of the gap |
 | `FrequencyDomainHead`  | Q, K, V as waves: the product on the waves; a gap head keeps each wave |
 | `RandomFourier`   | the Fourier-lift kernel, averaged over frequencies, is the bump      |
+| `Kink`            | the kink on a one-line egg carton is still, and is a cheapest step    |
 
 ## 3. Supporting material
 
@@ -93,6 +95,7 @@ In `SquigglyLine/Supporting/Training/`.
 | File              | Contents                                                         |
 |-------------------|------------------------------------------------------------------|
 | `LeastAction`     | gradient descent reaches the nearest fit; even steps lose least  |
+| `EvenTurns` | trained plate angles rest only at equal turns; training on the total turn keeps the differences |
 | `SpectralBias`    | each kernel direction shrinks by `(1 - η lam)^t`; strong first   |
 | `KernelSpectrum`  | the whole error as a sum over directions; sampled waves, evenly spaced |
 | `EdgeOfStability` | that error shrinks iff `η lam < 2`, and grows past it            |
@@ -102,15 +105,18 @@ In `SquigglyLine/Supporting/Training/`.
 | `TravelSum`       | travel squared is the sum of residual squared over strength, and its mean under label noise; a new training row never raises the weakest strength |
 | `WhenToStop` | the best stop for one pattern (signal over signal plus noise), the discrepancy principle within a factor two, one step count for all patterns, stopping on held-out data |
 | `StoppingOpen` | the discrepancy principle with one threshold, the size of the held-out error, the error at new inputs, and a curve that dips twice |
+| `DecayShare` | the share learned under weight decay after a number of steps; the momentum edge with decay |
 | `BatchSize`       | two small steps = one big step minus an `η²` cross-kernel term   |
 | `ComputeBudget`   | `A / N + B / D` with `N D` fixed is least when the terms balance |
 | `CrossEntropy`    | softmax loss pushes by prediction minus label; same kernel       |
 | `GanGame`         | the best critic predicts the real share; the players spiral      |
 | `PolicyGradient`  | the push is action taken minus prediction, times the reward      |
+| `HardLabelFloors` | weight decay and early stopping give a larger input a larger lead; label smoothing gives every input the same |
 | `Dropout`         | expected dropout loss = loss + `v` × squared shares: weight decay |
 | `Perceptron`      | margin is nearness; at most `(R / γ)²` mistakes; XOR; no free lunch |
 | `Symmetry`        | rescaling: gradient ⟂ weights, they only grow; `a² − b²` is kept    |
 | `StepRules`       | Adam's step is a sign; clipping caps travel; subspaces; rounding    |
+| `AdamWeakDirections` | a memoryless Adam step moves a weak weight without a wait, and leaves a turned weak direction where it was |
 | `AdamW`           | decay inside Adam is rescaled away; outside it shrinks by `1 − η μ` |
 | `Optimisers`      | schedules multiply; condition number; momentum's edge; SGD on average |
 | `DiagonalPenalty` | how much of the curvature the diagonal penalty keeps           |
@@ -174,6 +180,7 @@ In `SquigglyLine/Supporting/NetworkShape/`.
 | `KolmogorovArnold`       | a node of edge curves is within `2 × slope / n` of a ReLU layer     |
 | `RmsNorm`                | RMSNorm forgets the scale; pre-norm leaves the skip path alone     |
 | `Residual`               | a skip keeps points apart; turns are bought in the branch; LSTM cell |
+| `BothPieces` | a skip alone grows, an amplifier alone stays dead, both keep the size; a turned-down skip needs none |
 | `Activations`            | sigmoid slope ≤ 1/4; leaky ReLU; max pooling; spectral normalisation |
 | `Convolution`            | conv slope ≤ summed kernel; local window `L n`; stride is squeezing  |
 | `ConvolutionDepth` | no one layer of the same width computes what a deeper stack does |
@@ -208,6 +215,7 @@ In `SquigglyLine/Supporting/NetworkShape/`.
 | `ConvolutionStacks` | a stack of convolutions moves by at most the summed kernel to the layer count, not always reached; the window of a strided stack; odd shifts; aliasing |
 | `MixingLimits` | a sparse graph blurs in blocks of layers; a link to the input keeps a spread; the noise of a baseline; random directions rarely overlap |
 | `NormLayers` | layer norm, batch norm and weight norm are scale invariant; a step from longer weights is a smaller step |
+| `RestingTurn` | at the resting length each step with weight decay turns scale-free weights by `arccos (1 − rate × decay)` |
 | `PositionLimits` | a matrix between sinusoidal signals keeps the gap rule only as a turn times a scale; distinct whole positions never tie |
 | `FourierLimits` | the slope of a Fourier series lift; aliasing of a sampled wave; the variance of random features; the Gaussian kernel for vectors |
 | `GanLimits` | the penalised game and optimism converge exactly where stated; running averages; the cross-entropy game near rest |
@@ -215,6 +223,8 @@ In `SquigglyLine/Supporting/NetworkShape/`.
 | `NearestMean` | for class means of equal length the nearest mean is the one with the largest overlap; centred class means add to zero |
 | `RealArchitectures` | a residual stack with a slope budget is at most `e ^ budget` steep at any depth; the first Adam step has the size of the learning rate; a LoRA adapter changes the weights by at most its rank; more heads at one width give score tables of lower rank; a pre-norm stream grows at most linearly; a stack of window layers reads a window of depth times radius; with strides each layer's reach counts times the jump; batch norm in a batch of two keeps only which value is larger; an LSTM memory grows by at most one a step; an Adam step is at most a number set by the two decays times the rate |
 | `RecurrentRate` | one recurrent weight is stable below two over the squared slope of its power and unstable above; the bias of a forget gate is stable at every rate below two, whatever the number of steps |
+| `Warmup` | a warm-up does not make a final rate past the edge stable while the sharpness is fixed |
+| `ChronoGate` | a chrono-initialised forget gate is within one over the span of one, for a known share of the draws |
 | `SlopeBudget` | a network built from fold blocks with a slope budget: no input within margin over slope changes its answer; rounding moves it by at most depth times `e ^ budget` times the rounding error; every block can be run backwards; the gradient neither explodes nor vanishes; a nudge of the scores moves a log-probability by at most twice the nudge |
 | `StagewiseTraining` | training the network with a slope budget one block at a time: the weights that solve the normal equations are the best ones; a block added with any shrinkage up to two never raises the squared error; dividing by the norm keeps the slope promise; the budget the data needs is read from the data |
 | `WindowAttention` | the slope limit of the assembled window-attention block: sparsemax weights, gate matches and clipped values, and the number to divide the block by |
@@ -256,6 +266,9 @@ one. The notes are in `book/notes/connections/`.
 | `VariantRows`  | flat, vanishing, warp and slope limits that many models of the variants tables share |
 | `RandomInputClock` | on random inputs a squeezed model trains, in law, as the model trains on the target without the squeeze |
 | `SquigglesPerParameter` | squiggles per number: steps pay a unit each at any depth; one wave pays in the size of its frequency; a leaky ReLU layer is a ReLU layer plus a line |
+| `SquigglePieces` | a line crosses a level at most once per straight piece: a ReLU stack of width `w` and depth `d` makes at most `(w + 1) ^ d` squiggles, `K` steps reach `K`, a leaky layer at most `K + 1` |
+| `WaveSumSquiggles` | a sum of `K` waves changes sign at most `2 K` times on a stretch shorter than half a period of the fastest |
+| `LacunaryZigzag` | a lacunary sum with growth above `1 + π / 2` zigzags once per period of its fastest wave; a ReLU layer that follows it pays a unit per zigzag |
 | `TestTimeCompute` | more samples at test time: averaging keeps the bias and divides the noise by the count; tries with an exact checker fail geometrically; a vote of three helps above one half |
 
 **A tent stack on a clock**
@@ -284,6 +297,7 @@ one. The notes are in `book/notes/connections/`.
 | `Shares`              | repeated features; the share of noise a projection keeps       |
 | `Overlap`             | deleting one weight when features overlap                      |
 | `TestTimeOpen` | a vote of any number, the noisy checker on bell-curve numbers, and when one more loop beats more samples |
+| `TurnsAtTestTime` | a checker over flat samples follows any curve; a vote and an average can add turns |
 | `LoopedAttention` | looped attention with token-dependent scores shrinks, with the input mixed in, while the share kept is small for the sharpness; past that it can spread two states |
 -/
 -- 0. How statements are written
@@ -311,10 +325,12 @@ import «the-squiggly-line-theorem».«any-function».SqueezeRobustness
 import «the-squiggly-line-theorem».«any-function».SqueezeTraining
 import «the-squiggly-line-theorem».«any-function».RandomInputClock
 import «connection-to-egg-cartons».«the-egg-carton».EggCarton
+import «connection-to-egg-cartons».«the-egg-carton».Kink
 import «connection-to-egg-cartons».«the-egg-carton».EggCartonTheorem
 import «connection-to-egg-cartons».«the-egg-carton».HyperEggCarton
 import «connection-to-egg-cartons».«the-egg-carton».HyperEggCartonTheorem
 import «connection-to-egg-cartons».«the-egg-carton».HyperEggCartonReach
+import «connection-to-egg-cartons».«the-egg-carton».HyperEggCartonFold
 import «reading-the-proofs».«reading-a-proof».Vocabulary
 import «lean-tests».StatementsUnchanged
 -- 2. Networks and parameter space
@@ -356,6 +372,7 @@ import «connection-to-the-shape-of-a-network».«the-lift».RandomFourier
 import «the-squiggly-line-theorem».«the-blind-loss».Initialisation
 -- 3. Supporting material: how training moves
 import «fundamentals-the-shortest-trip».«the-shortest-trip».LeastAction
+import «fundamentals-the-shortest-trip».«the-shortest-trip».EvenTurns
 import «connection-to-double-descent».«double-descent-as-the-travel-peak».SpectralBias
 import «fundamentals-strong-directions-first».«strong-directions-first».KernelSpectrum
 import «fundamentals-classification».«cross-entropy».EdgeOfStability
@@ -365,17 +382,20 @@ import «connection-to-double-descent».«double-descent-as-the-travel-peak».We
 import «connection-to-double-descent».«double-descent-as-the-travel-peak».TravelSum
 import «fundamentals-weight-decay-and-early-stopping».«weight-decay-and-early-stopping».WhenToStop
 import «fundamentals-weight-decay-and-early-stopping».«weight-decay-and-early-stopping».StoppingOpen
+import «fundamentals-weight-decay-and-early-stopping».«weight-decay-and-early-stopping».DecayShare
 import «fundamentals-batches-small-steps-and-budgets».«batches-steps-and-budgets».BatchSize
 import «fundamentals-batches-small-steps-and-budgets».«batches-steps-and-budgets».ComputeBudget
 import «fundamentals-the-perceptron-xor-and-no-free-lunch».perceptron.CrossEntropy
 import «connection-to-regularisation-losses-and-games».«two-players».GanGame
 import «fundamentals-classification».classification.PolicyGradient
+import «fundamentals-classification».classification.HardLabelFloors
 import «connection-to-ensembles-and-diffusion».mixing.OnAverage
 import «connection-to-similarity-and-counting».counting.Counting
 import «fundamentals-dropout-noise-and-other-regularisers».«dropout-and-noise».Dropout
 import «fundamentals-the-perceptron-xor-and-no-free-lunch».«the-perceptron».Perceptron
 import «connection-to-regularisation-losses-and-games».symmetry.Symmetry
 import «fundamentals-adam-adamw-and-clipping».«adam-and-clipping».StepRules
+import «fundamentals-adam-adamw-and-clipping».«adam-and-clipping».AdamWeakDirections
 import «fundamentals-adam-adamw-and-clipping».«adam-and-clipping».AdamW
 import «fundamentals-strong-directions-first».«spectral-bias».Optimisers
 import «fundamentals-strong-directions-first».«spectral-bias».StoppingTime
@@ -392,7 +412,9 @@ import «connection-to-generalisation-and-robustness».«pruning-and-forgetting�
 import «connection-to-the-shape-of-a-network».«mode-connectivity».ShuffledUnits
 import «fundamentals-dropout-noise-and-other-regularisers».«dropout-and-noise».Regularisers
 import «connection-to-regularisation-losses-and-games».symmetry.RmsNorm
+import «connection-to-regularisation-losses-and-games».symmetry.RestingTurn
 import «fundamentals-skips-and-normalisation».«skips-and-normalisation».Residual
+import «fundamentals-skips-and-normalisation».«skips-and-normalisation».BothPieces
 import «fundamentals-signals-through-depth».«signals-through-depth».Activations
 import «fundamentals-convolution».convolution.Convolution
 import «fundamentals-convolution».convolution.ConvolutionDepth
@@ -453,17 +475,23 @@ import «connection-to-transformers».«attending-to-less».LongContext
 import «connection-to-transformers».«positions-that-carry-over».LongContextBounds
 import «connection-to-transformers».«keeping-what-was-computed».LongContextState
 import «connection-to-transformers».«a-state-instead-of-a-context».RecurrentRate
+import «connection-to-how-training-works».«the-largest-step».Warmup
+import «connection-to-transformers».«a-state-instead-of-a-context».ChronoGate
 import «connection-to-transformers».«looped-transformers».LoopedNetworks
 import «connection-to-transformers».«looped-transformers».LoopedAttention
 import «connection-to-transformers».«positions-that-carry-over».LongContextPositions
 import «connection-to-double-descent».amplification.Amplification
 import «connection-to-transformers».«test-time-compute».TestTimeCompute
 import «connection-to-transformers».«test-time-compute».TestTimeOpen
+import «connection-to-transformers».«test-time-compute».TurnsAtTestTime
 import «connection-to-transformers».«thinned-keys».ThinnedKeys
 import «connection-to-surfaces-and-waves».«the-wave-series».FourierSeries
 import «connection-to-gated-layers».«gated-layers».SwiGLU
 import «connection-to-the-shape-of-a-network».«squiggles-per-parameter».SwiGLUTrade
 import «connection-to-the-shape-of-a-network».«squiggles-per-parameter».SquigglesPerParameter
+import «connection-to-the-shape-of-a-network».«squiggles-per-parameter».SquigglePieces
+import «connection-to-the-shape-of-a-network».«squiggles-per-parameter».WaveSumSquiggles
+import «connection-to-surfaces-and-waves».«the-wave-series».LacunaryZigzag
 import «connection-to-heat-and-smoothing».heat.HeatEquation
 import «connection-to-heat-and-smoothing».heat.HeatSandwich
 import «connection-to-heat-and-smoothing».heat.HeatExact

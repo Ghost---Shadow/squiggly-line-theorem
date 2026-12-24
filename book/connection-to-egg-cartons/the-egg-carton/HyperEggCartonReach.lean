@@ -54,10 +54,13 @@ theorem moving_the_point_shifts_the_phases
     (point offset : Axis → ℝ) :
     let shift : HyperPhases Term Axis :=
       fun term axis => ↑(frequency term axis * offset axis)
-    GET_HYPER_EGG_CARTON_VALUE amplitude frequency phases (point + offset)
-      = GET_HYPER_EGG_CARTON_VALUE amplitude frequency (shift + phases)
-          point := by
-  intro shift
+    let value_at_moved_point :=
+      GET_HYPER_EGG_CARTON_VALUE amplitude frequency phases (point + offset)
+    let value_with_shifted_phases :=
+      GET_HYPER_EGG_CARTON_VALUE amplitude frequency (shift + phases) point
+    value_at_moved_point = value_with_shifted_phases := by
+  intro shift value_at_moved_point value_with_shifted_phases
+  simp only [value_at_moved_point, value_with_shifted_phases]
   unfold GET_HYPER_EGG_CARTON_VALUE
   refine Finset.sum_congr rfl fun term _ => ?_
   congr 1
@@ -76,10 +79,14 @@ theorem phases_that_reach_from_a_moved_point
     (reach label : ℝ) :
     let shift : HyperPhases Term Axis :=
       fun term axis => ↑(frequency term axis * offset axis)
-    GET_PHASES_THAT_REACH amplitude frequency (point + offset) reach label
-      = (fun phases => shift + phases) ⁻¹'
-          GET_PHASES_THAT_REACH amplitude frequency point reach label := by
-  intro shift
+    let draws_from_moved_point :=
+      GET_PHASES_THAT_REACH amplitude frequency (point + offset) reach label
+    let draws_whose_shift_reaches :=
+      (fun phases => shift + phases) ⁻¹'
+        GET_PHASES_THAT_REACH amplitude frequency point reach label
+    draws_from_moved_point = draws_whose_shift_reaches := by
+  intro shift draws_from_moved_point draws_whose_shift_reaches
+  simp only [draws_from_moved_point, draws_whose_shift_reaches]
   ext phases
   constructor
   · rintro ⟨other_point, is_near, hits_the_label⟩
@@ -114,11 +121,15 @@ theorem share_of_draws_that_reach_is_the_same_at_every_point
     (reach label : ℝ) :
     let uniform_phases :=
       (MAKE_RANDOM_HYPER_EGG_CARTON amplitude frequency).prior
-    uniform_phases
+    let share_at_other_point :=
+      uniform_phases
         (GET_PHASES_THAT_REACH amplitude frequency other_point reach label)
-      = uniform_phases
-        (GET_PHASES_THAT_REACH amplitude frequency point reach label) := by
-  intro uniform_phases
+    let share_at_point :=
+      uniform_phases
+        (GET_PHASES_THAT_REACH amplitude frequency point reach label)
+    share_at_other_point = share_at_point := by
+  intro uniform_phases share_at_other_point share_at_point
+  simp only [share_at_other_point, share_at_point, uniform_phases]
   have other_point_is_moved : other_point = point + (other_point - point) := by
     abel
   rw [other_point_is_moved, phases_that_reach_from_a_moved_point]
@@ -140,11 +151,16 @@ theorem phases_that_reach_after_a_squeeze
     (reach label : ℝ)
     {squeeze_factor : ℝ}
     (squeeze_pos : 0 < squeeze_factor) :
-    GET_PHASES_THAT_REACH amplitude
+    let draws_after_squeeze :=
+      GET_PHASES_THAT_REACH amplitude
         (fun term axis => squeeze_factor * frequency term axis)
         point (reach / squeeze_factor) label
-      = GET_PHASES_THAT_REACH amplitude frequency
-        (squeeze_factor • point) reach label := by
+    let draws_at_scaled_point :=
+      GET_PHASES_THAT_REACH amplitude frequency
+        (squeeze_factor • point) reach label
+    draws_after_squeeze = draws_at_scaled_point := by
+  intro draws_after_squeeze draws_at_scaled_point
+  simp only [draws_after_squeeze, draws_at_scaled_point]
   have squeezed_value : ∀ (phases : HyperPhases Term Axis) (place : Axis → ℝ),
       GET_HYPER_EGG_CARTON_VALUE amplitude
           (fun term axis => squeeze_factor * frequency term axis) phases place
@@ -162,7 +178,8 @@ theorem phases_that_reach_after_a_squeeze
   · rintro ⟨other_point, is_near, hits_the_label⟩
     refine ⟨squeeze_factor • other_point, ?_, ?_⟩
     · rw [scaled_distance]
-      have := (le_div_iff₀ squeeze_pos).mp is_near
+      have times_squeeze_is_within_reach :=
+        (le_div_iff₀ squeeze_pos).mp is_near
       linarith
     · rw [← squeezed_value]
       exact hits_the_label
@@ -191,13 +208,17 @@ theorem squeezing_divides_the_reach_and_keeps_the_share
     let plain_carton := MAKE_RANDOM_HYPER_EGG_CARTON amplitude frequency
     let squeezed_carton := MAKE_RANDOM_HYPER_EGG_CARTON amplitude
       (fun term axis => squeeze_factor * frequency term axis)
-    squeezed_carton.prior
+    let squeezed_share :=
+      squeezed_carton.prior
         (GET_PHASES_THAT_REACH amplitude
           (fun term axis => squeeze_factor * frequency term axis)
           point (reach / squeeze_factor) label)
-      = plain_carton.prior
-        (GET_PHASES_THAT_REACH amplitude frequency point reach label) := by
-  intro plain_carton squeezed_carton
+    let plain_share :=
+      plain_carton.prior
+        (GET_PHASES_THAT_REACH amplitude frequency point reach label)
+    squeezed_share = plain_share := by
+  intro plain_carton squeezed_carton squeezed_share plain_share
+  simp only [squeezed_share, plain_share, plain_carton, squeezed_carton]
   rw [phases_that_reach_after_a_squeeze amplitude frequency point reach label
     squeeze_pos]
   exact share_of_draws_that_reach_is_the_same_at_every_point amplitude

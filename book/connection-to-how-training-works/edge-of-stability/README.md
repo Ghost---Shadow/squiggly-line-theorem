@@ -275,11 +275,11 @@ times it: as far under as it started over (**argued**). Near the edge write
 changes by about `4 η z` and `η` by about `−4 (1 + (lr × label)²) z`. So
 `z ≈ (η₀² − η²) / (2 (1 + (lr × label)²))`, which returns to zero at `η = −η₀`. **Measured**:
 for `r` from 1.005 to 1.05 and three settings of learning rate and label the end was within
-`0.25 × (r − 1)` of `2 − r` (predicted within 0.3: **held**). Far from the edge the run
+`0.26 × (r − 1)` of `2 − r` (predicted within 0.3: **held**). Far from the edge the run
 overshoots the rule: at `r = 1.5` it ends at 0.22 and not at 0.5. All 200 runs from random
 starts with `r` up to 1.6 ended under the edge.
 
-![The end strength over the edge against the start strength over the edge. The measured curve lies on the dashed line 2 minus r near r = 1 and falls below it, reaching about 0.1 at r = 1.6. The proved ceiling is the line at 1.](landing-against-start.png)
+![The end strength over the edge against the start strength over the edge. The measured curve lies on the dashed line 2 minus r near r = 1 and falls below it, reaching about 0.2 at r = 1.6. The proved ceiling is the line at 1.](landing-against-start.png)
 
 ***Measured** by [`edge_of_stability_returns.ipynb`](edge_of_stability_returns.ipynb),
 `lr = 0.2`, `label = 1`. Purple: the end of the run. Grey, dashed: the rule `2 − r`. Green:

@@ -260,7 +260,7 @@ So the worst function of slope `s` costs about `s / (2 × error)` units, and `re
 pays at most about `4 × s / error`: the two agree up to a factor of about 8. It is a statement
 about the worst function of that slope, not about every function.
 
-![Units against one over the tolerance on log axes, for zigzags of slope 8. The proved ceiling is highest, the unit count of the ramp recipe lies in the middle, and the floor n minus 1, proved, lies about a factor of two below it. All three rise as straight lines of the same slope. The control, a zigzag of height 1.5 times the tolerance, stays at one unit.](units-for-a-slope.png)
+![Units against one over the tolerance on log axes, for zigzags of slope 8. The proved ceiling is highest, the unit count of the ramp recipe lies in the middle, and the floor n minus 1, proved, lies about a factor of two below it. All three rise as straight lines of the same slope. The control, a zigzag of height 1.5 times the tolerance, is already fitted by a constant (true by construction, drawn at one unit).](units-for-a-slope.png)
 
 **Measured** (tolerances 0.2, 0.1, 0.05, 0.02): the floor was 18, 37, 75 and
 189 units, and the recipe needed 38, 76, 152 and 380. A search with 17 kinks

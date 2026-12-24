@@ -1,15 +1,22 @@
 """One run at a time on a shared part of the machine: locks that every agent takes.
 
-Two locks, set by the author on 23 Dec 2026 in place of a cap on the number of agents:
+Three locks. The first two were set by the author on 23 Dec 2026, the third on 24 Dec 2026, when many agents
+at once filled every core:
 
     gpu     any command that puts work on the graphics card
     lake    any `lake` command (`lake build`, `lake env lean <file>`, `lake exe ...`): Lean fills the processor
             and the memory
+    cpu     any experiment on the processor: a notebook run with `nbconvert`, a training or a sweep in Python
+
+A run under `lake` or `cpu` also gets a cap on its threads, so that one run does not take every core: half the
+cores for Lean (`LEAN_NUM_THREADS`), a quarter for the number libraries of Python (`OMP_NUM_THREADS` and the
+like). A value already set in the environment is kept; `MACHINE_LOCK_THREADS=<n>` sets both.
 
     python scripts/machine_lock.py gpu run -- <command> [arguments ...]     # wait for the card, run, release
     python scripts/machine_lock.py lake run -- lake build                   # from the folder `book/`
+    python scripts/machine_lock.py cpu run -- python -m jupyter nbconvert --to notebook --execute --inplace x.ipynb
     python scripts/machine_lock.py gpu status                               # who holds the card now
-    python scripts/machine_lock.py status                                   # both locks
+    python scripts/machine_lock.py status                                   # all three locks
 
 `run` waits until no other `run` holds the same lock, then starts the command in the current folder and passes
 on its exit code. A lock is a lock of the operating system on a file in `.git/` (`gpu.lock`, `lake.lock`), held
@@ -37,7 +44,12 @@ from datetime import datetime
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-RESOURCES = {"gpu": "the graphics card", "lake": "the Lean build"}
+RESOURCES = {"gpu": "the graphics card", "lake": "the Lean build", "cpu": "the processor"}
+# The environment variables that cap the threads of a run, and the share of the cores each lock leaves it.
+THREAD_VARIABLES = {
+    "lake": (["LEAN_NUM_THREADS"], 2),
+    "cpu": (["OMP_NUM_THREADS", "MKL_NUM_THREADS", "OPENBLAS_NUM_THREADS", "NUMEXPR_NUM_THREADS"], 4),
+}
 SECONDS_BETWEEN_TRIES = 5
 SECONDS_BETWEEN_MESSAGES = 60
 
@@ -94,6 +106,18 @@ def open_lock_file(resource: str):
     return open(lock, "r+b")
 
 
+def environment_with_capped_threads(resource: str) -> dict[str, str]:
+    """The environment of the run: as ours, with the thread variables of this lock set where they are not."""
+    environment = dict(os.environ)
+    if resource not in THREAD_VARIABLES:
+        return environment
+    variables, share = THREAD_VARIABLES[resource]
+    threads = os.environ.get("MACHINE_LOCK_THREADS") or str(max(1, (os.cpu_count() or 4) // share))
+    for variable in variables:
+        environment.setdefault(variable, threads)
+    return environment
+
+
 def run(resource: str, command: list[str]) -> int:
     handle = open_lock_file(resource)
     name, holder_file = RESOURCES[resource], get_holder_file(resource)
@@ -109,7 +133,7 @@ def run(resource: str, command: list[str]) -> int:
             "since": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
         }), encoding="utf-8")
         print(f"machine_lock: {name} is ours after {waited} s", flush=True)
-        return subprocess.call(command)
+        return subprocess.call(command, env=environment_with_capped_threads(resource))
     finally:
         try:
             holder_file.unlink()

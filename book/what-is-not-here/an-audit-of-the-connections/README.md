@@ -109,6 +109,29 @@ Each of these pages now ends with a note that says so.
 | [`../../connection-to-famous-problems/riemann-hypothesis/README.md`](../../connection-to-famous-problems/riemann-hypothesis/README.md) | The Lean statements are **proved** and are about sums of waves at prime frequencies (nearest distance, reach and slope). The page says they say nothing about the zeta function. As a connection to the Riemann hypothesis it is an **analogy**. |
 | [`../../connection-to-transformers/long-context-sources/README.md`](../../connection-to-transformers/long-context-sources/README.md) | Not a connection: a table of checked sources. |
 
+### The slope of tanh and a travelling hump (added 23 Dec 2026)
+
+**Verdict: analogy**, as far as a tanh layer goes. The Korteweg-de Vries equation,
+`height_t + 6 × height × height_x + height_xxx = 0`, describes long waves on shallow water. Its
+single travelling hump, a **soliton**, is `(speed / 2) × sech(√speed / 2 × (x − speed × t))^2`
+(**recollected**). And `sech^2` is the slope of `tanh`, since the slope of `tanh` is `1 − tanh^2`
+(standard calculus). So the two share a shape. What does not carry over (**argued**):
+
+- In the wave, the height, the width and the speed are tied together: a taller hump is narrower and
+  faster. A unit `outer_weight × tanh(weight × input + bias)` of a layer has a slope hump of height
+  `outer_weight × weight` and width `1 / weight`, and the two are set freely.
+- The hump keeps its shape because the spreading of the water and its nonlinearity cancel while it
+  travels. Nothing travels in a tanh layer: the input is not time, and training does not move the
+  bumps by this equation.
+- No theorem of the book and no measurement follows from the likeness.
+
+One link about `tanh` itself is closer, and it is still not about networks. Charge a curve
+`slope^2 / 2` for moving and `(1 − height^2)^2 / 2` for being away from the two heights `−1` and `1`.
+The cheapest step from one to the other has `slope = 1 − height^2`, so it is `tanh` (the kink of the
+"phi to the fourth" model, **recollected**; the same square-completing argument as for the
+[kink on the egg carton](../../connection-to-egg-cartons/the-egg-carton/README.md#a-kink-on-a-one-line-egg-carton),
+not checked in Lean for this case). A network with `tanh` units pays no such cost.
+
 ## What the audit found besides
 
 - **Failed predictions are part of the record.** Egg carton transformer (P6, P7b), amplification

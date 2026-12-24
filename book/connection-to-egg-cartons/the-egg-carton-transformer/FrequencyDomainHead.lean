@@ -23,6 +23,7 @@ The plain English is in `book/connection-to-egg-cartons/the-egg-carton-transform
 * `head_that_reads_the_gap_keeps_each_wave`
 * `gap_round_a_padded_circle_is_the_gap_on_the_line`
 * `head_on_a_line_is_two_sums_round_the_circle_divided`
+* `a_score_with_a_query_term_and_a_key_term_is_still_two_sums_round_the_circle_divided`
 -/
 import «connection-to-egg-cartons».«the-egg-carton».EggCartonTransformer
 import Mathlib.Data.ZMod.ValMinAbs
@@ -343,5 +344,51 @@ theorem head_on_a_line_is_two_sums_round_the_circle_divided
       simp [mask, is_blank]
   rw [top_is_a_sum_over_tokens, bottom_is_a_sum_over_tokens, sum_div]
   exact sum_congr rfl fun key_position _ => by simp only [weight]; ring
+
+/-- **A score with a query term and a key term is still two sums round the
+circle.** The score of a key is a number for the query, plus a number for the
+key, plus a part that reads the gap. The number for the query cancels in the
+softmax; the number for the key goes with the value, into the mask. So such a
+head needs no `n × n` table either, although its score does not read the gap
+alone.
+Python: `conv(exp(gap_score), mask * exp(key_score) * V) / conv(exp(gap_score), mask * exp(key_score))`. -/
+theorem a_score_with_a_query_term_and_a_key_term_is_still_two_sums_round_the_circle_divided
+    {circle : ℕ} [NeZero circle]
+    (tokens : Finset (ZMod circle))
+    (gap_score key_score V : ZMod circle → ℝ)
+    (query_score : ℝ)
+    (query_position : ZMod circle) :
+    let score := fun key_position : ZMod circle =>
+      query_score + key_score key_position + gap_score (query_position - key_position)
+    let weight := fun key_position : ZMod circle =>
+      exp (score key_position) / ∑ other_key ∈ tokens, exp (score other_key)
+    let key_mask := fun place : ZMod circle =>
+      if place ∈ tokens then exp (key_score place) else 0
+    ∑ key_position ∈ tokens, weight key_position * V key_position
+      = (∑ place, exp (gap_score (query_position - place)) * (key_mask place * V place))
+          / (∑ place, exp (gap_score (query_position - place)) * key_mask place) := by
+  intro score weight key_mask
+  have sum_over_tokens : ∀ values : ZMod circle → ℝ,
+      ∑ place, exp (gap_score (query_position - place)) * (key_mask place * values place)
+        = ∑ key_position ∈ tokens, exp (gap_score (query_position - key_position))
+            * (exp (key_score key_position) * values key_position) := by
+    intro values
+    rw [← Finset.sum_subset (Finset.subset_univ tokens)]
+    · exact sum_congr rfl fun place is_token => by simp [key_mask, is_token]
+    · intro place _ is_blank
+      simp [key_mask, is_blank]
+  have exp_score : ∀ key_position, exp (score key_position)
+      = exp query_score * (exp (gap_score (query_position - key_position))
+          * exp (key_score key_position)) := by
+    intro key_position
+    simp only [score, exp_add]
+    ring
+  have top := sum_over_tokens V
+  have bottom := sum_over_tokens fun _ => 1
+  simp only [mul_one] at bottom
+  rw [top, bottom, sum_div]
+  refine sum_congr rfl fun key_position _ => ?_
+  simp only [weight, exp_score, ← mul_sum]
+  rw [div_mul_eq_mul_div, mul_assoc, mul_div_mul_left _ _ (exp_ne_zero query_score), mul_assoc]
 
 end SquigglyLine

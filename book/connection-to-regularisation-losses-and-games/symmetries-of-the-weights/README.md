@@ -112,7 +112,16 @@ says the loss has a rate of change there. The theorem is about the vector that i
 When the normalised vector is a layer's output, rescaling the layer's weights and bias rescales
 that output, so the same argument holds for them (**argued**).
 
+*Figure:* the RMSNorm dots of the figure under Theorem 2, at rounding level.
+
+> **Key takeaway.** An RMSNorm removes the size of a vector, so the loss cannot push on it.
+
 ### Theorem 2. The same for any loss that ignores the scale
+
+*In plain words:* if multiplying the weights by a positive number never changes the loss, the
+gradient is at right angles to the weights.
+
+*Why it is true.* As for Theorem 1: the loss is constant along the stretch, so its rate of change there is zero.
 
 **Rests on no other theorem of the repository**, only on Mathlib.
 
@@ -206,6 +215,10 @@ and the two factors cancel.
 
 The scale must be positive: a negative one flips the output.
 
+*Figure:* the flat lines of the figure under Theorem 6, left.
+
+> **Key takeaway.** Only the direction of the vector gets through an RMSNorm.
+
 ### Theorem 5. So a loss read through it is scale invariant
 
 **Rests on 2 theorems of the repository:** `rms_norm_forgets_the_scale`, `scaling_a_vector_scales_its_root_mean_square`.
@@ -222,6 +235,10 @@ theorem loss_through_rms_norm_is_scale_invariant
 
 *Why it is true.* The loss only ever sees the normalised vector, which does not change
 (Theorem 4).
+
+*Figure:* the left panel of the figure under Theorem 6.
+
+> **Key takeaway.** Whatever comes after the normalisation, the whole loss ignores the scale.
 
 ### Theorem 6. The output has root mean square one
 
@@ -302,6 +319,10 @@ theorem loss_through_weight_norm_is_scale_invariant
 *Why it is true.* A positive factor multiplies the mean and the standard deviation by the same
 factor, so the standard scores do not move. Dividing a vector by its length removes the factor.
 
+*Figure:* the left panel of the figure under Theorem 6, where all three draw flat lines.
+
+> **Key takeaway.** Theorems 2, 3, 7 and 8 apply to all the common normalisations, not only to RMSNorm.
+
 ### A step from longer weights is a smaller step
 
 ```lean
@@ -321,6 +342,13 @@ theorem a_step_from_scaled_weights_is_the_scaled_step_with_the_rate_divided_by_t
 
 *Read aloud:* a step of size `rate` from `scale × weights` lands at `scale` times where a step
 of size `rate / scale²` from `weights` lands.
+
+*Why it is true.* The gradient at the longer weights is divided by `scale` (Theorem 3), and a step of
+that size, counted in units of weights `scale` times longer, is smaller again by `scale`.
+
+*Figure:* the middle panel of the figure of Section 2 is one case: weights ten times longer, the line turns a hundred times less.
+
+> **Key takeaway.** For a scale invariant layer, the effective learning rate is the rate divided by the squared length.
 
 ## 4. The weights only get longer
 
@@ -345,6 +373,10 @@ theorem step_at_right_angles_lengthens_the_weights
 times squared gradient.
 
 *Why it is true.* Pythagoras: the step is the other side of a right angle.
+
+*Figure:* the left panel of the figure under Theorem 8, where the running sum of squared steps lies on the growth.
+
+> **Key takeaway.** The growth of a normalised layer is a record of the steps it has taken.
 
 ### Theorem 8. Gradient descent never shortens them
 
@@ -460,6 +492,10 @@ angles to them. Then it is Pythagoras. That the gradient is at right angles is T
 
 So a step of plain SGD with decay gives `new_length² = (1 - ηλ)² r² + η² g1² / r²`.
 
+*Figure:* the left panel of the figure under Theorem 11.
+
+> **Key takeaway.** Decay takes length away and the sideways step puts some back.
+
 ### Theorem 11. Where the length settles
 
 *In plain words:* if one step leaves the length as it was, the length is fixed by the learning
@@ -571,6 +607,10 @@ theorem pre_norm_leaves_the_skip_path_alone
 
 *Why it is true.* The branch reads the normalised stream, which does not change.
 
+*Figure:* the two panels under Theorem 14.
+
+> **Key takeaway.** In a pre-norm block the incoming stream reaches the output as it was.
+
 ### Theorem 13. What a pre-norm branch adds ignores the size of the stream
 
 **Rests on 3 theorems of the repository:** `pre_norm_leaves_the_skip_path_alone`, `rms_norm_forgets_the_scale`, `scaling_a_vector_scales_its_root_mean_square`.
@@ -591,6 +631,10 @@ theorem pre_norm_branch_ignores_the_stream_size
 the stream.
 
 *Why it is true.* Subtract the skip path from Theorem 12.
+
+*Figure:* the flat line in the left panel of the figure under Theorem 14.
+
+> **Key takeaway.** A pre-norm branch cannot tell a large stream from a small one.
 
 ### Theorem 14. Post-norm resets the size at every block
 
@@ -652,6 +696,10 @@ theorem balance_after_step
 *Why it is true.* Write out the two steps and subtract the squares. The terms in the first power
 of the learning rate cancel.
 
+*Figure:* the left panel of the figure under Theorem 17, the curve without decay.
+
+> **Key takeaway.** The imbalance changes only at second order in the learning rate.
+
 ### Theorem 16. Equal layers stay equal
 
 **Rests on 1 theorem of the repository:** `balance_after_step`.
@@ -670,6 +718,10 @@ theorem balanced_stays_balanced
 *Read aloud:* if the squares are equal before the step, they are equal after it.
 
 *Why it is true.* The imbalance is zero, and a factor times zero is zero.
+
+*Figure:* the flat line at zero in the right panel of the figure under Theorem 17.
+
+> **Key takeaway.** Balance, once there, is never lost under plain gradient descent in this model.
 
 ### Theorem 17. Equal layers carry the same share of the slope
 

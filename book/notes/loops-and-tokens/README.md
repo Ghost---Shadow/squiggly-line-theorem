@@ -16,6 +16,10 @@ The first run had each node of the table at its own position, and nothing learne
 final accuracies were about 1 in 7. The second run gives each pair one position. The thresholds were not
 changed.
 
+## How to read this page
+
+Two experiments, one section each, then what is not shown. Every number is **measured**; nothing here is proved. A **hop** is one step from a node to the next; **accuracy** is the share of tables answered correctly.
+
 ## Looping the middle block more often
 
 A **cycloidal** profile runs the inner layers more often than the layers near the input and the output.
@@ -54,7 +58,8 @@ once for each hop, **written** writes each node it visits.
 
 All five predictions held: looped and written with learned positions reach 0.9 up to 4 hops (T1); written
 with learned positions falls to chance at 8 hops (T2), and with the egg carton score it is more than 0.2
-higher (T3); looped stays above 0.5 (T4); direct does not extrapolate (T5).
+higher (T3); looped stays above 0.5 (T4); direct does not extrapolate (T5). With learned positions the
+direct model reached only 0.34 at the trained 4 hops, so for that row T5 says little.
 
 **T3 is not evidence for the egg carton score.** The control without any position information also scores
 1.00 at 8 hops. This task does not need positions once each pair is one token. What fails is the learned
@@ -68,6 +73,12 @@ position vector at a position never seen in training, and the egg carton score d
   carton score from no positions at all.
 - No comparison of cost: looping repeats the whole input at each step, writing adds one position.
 - Nothing here is proved.
+
+## Key takeaways
+
+1. Looping the middle block more often made no difference on this task.
+2. Looping and writing both go past the trained number of hops.
+3. Writing does so only without learned position vectors, so this task cannot tell the egg carton score from no positions.
 
 ## Our contributions
 

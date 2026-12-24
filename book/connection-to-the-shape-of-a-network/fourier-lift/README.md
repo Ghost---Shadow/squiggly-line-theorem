@@ -109,8 +109,8 @@ Halving a size made that frequency four times weaker.
 
 ## 4. Theorem 1: each frequency is learned at its own rate
 
-*In plain words:* put training inputs evenly over one period. Then each wave
-read at them is learned on its own, and each step of gradient descent multiplies
+*In plain words:* put training inputs evenly over one period, with every frequency
+of the lift below half the number of inputs. Then each wave read at them is learned on its own, and each step of gradient descent multiplies
 its error by `1 − learning_rate × strength`, where the strength is half the
 number of inputs times the square of the wave's size.
 

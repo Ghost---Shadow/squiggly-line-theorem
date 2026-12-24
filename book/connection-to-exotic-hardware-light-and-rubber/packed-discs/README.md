@@ -429,6 +429,60 @@ rest on **one seed** each.
 
     python -m jupyter nbconvert --to notebook --execute --inplace book/connection-to-exotic-hardware-light-and-rubber/packed-discs/packed_discs.ipynb
 
+## Real contacts, and the wave a row of balls carries
+
+The discs here are joined by straight-line springs: twice the overlap, twice the push. Real contacts
+are not quite like that (all **recollected**, from standard contact mechanics and not checked against
+a source here, except where said).
+
+- **Two balls** push back as the overlap to the power 3/2 (Hertz). This is the law of the Newton's
+  cradle.
+- **Two flat discs**, touching along a line as cylinders do, are close to a straight-line spring, with
+  a slowly varying (logarithmic) correction. A short web search on 23 Dec 2026 found the straight-line
+  form quoted for parallel cylinders; the correction is from memory. So the 3/2 law is the one for
+  balls, and a plate of flat discs is nearer to the model of this page than a layer of balls would be.
+- **A tap along a row of balls** that are barely pressed together travels as one short hump that keeps
+  its shape, a **solitary wave** (Nesterenko 1983). The 3/2 law is what makes it: with no squeeze to
+  begin with there is no ordinary speed of sound for it to spread at.
+
+**This is about a moving tap, not the still squeeze the plate uses.** The pistons are set, the discs
+come to rest, and the light is sent through discs that do not move. No solitary wave enters.
+
+**Do Theorems 1 to 10 change under a 3/2 law? No** (**argued**, from their statements). Theorem 1 uses
+only that each disc is still, so that the two contacts of a disc in a row carry equal pushes. Theorems
+2 to 10 take the contact pushes, or the delays made from them by the stress-optic law, as given and do
+geometry and optics on them. None of them has a spring law in its hypotheses. What would change is how
+the contact pushes follow from the wall pushes **where statics alone does not decide it**, as in the
+honeycomb: then `push_per_piston` is no longer one matrix, because the stiffness of each contact grows
+with its own load. Small changes of the wall pushes around a firm squeeze would still act through a
+matrix, a different one for each squeeze. In the square packing each row and column carries its own
+piston's push whatever the law, so the plate's squeezes are the same. **Not run:** no honeycomb with a
+3/2 law or with the logarithmic one was computed here.
+
+## Light in a gap that answers to brightness
+
+The second plate of a stack works because the gap spreads light and the plates only delay it. In some
+materials the delay also grows with the brightness of the light itself (the **Kerr effect**). There a
+beam can bend its own front inwards by as much as it spreads, and travels without spreading: an
+**optical soliton** (**recollected**; in two directions across the beam the balance is known to be
+unstable).
+
+Such a gap is not linear, and `one_plate_cannot_steer_the_light_of_one_pixel` needs a linear one: it
+writes the gap as a fixed table from pixels to screen points. What would replace it (**argued**, not
+in Lean):
+
+- A Kerr gap still does not care about a common shift of phase: shift all the light that enters by one
+  angle and all of the screen light is shifted by that angle. So the plate's **delay** on the one lit
+  pixel still moves nothing that the screen can see.
+- The plate's **dimming** now can. In a linear gap, half as much light makes the same pattern, fainter.
+  In a Kerr gap it spreads by a different amount, so the pattern changes its shape. A passive disc can
+  only dim its pixel, so the choice runs from the pattern of the full light to the pattern of no
+  self-focusing.
+
+**Open:** how far this reaches in a real material at the power a plate would see, whether a stack with
+Kerr gaps reads digits better, and whether such light can be set where one wants it. Nothing was
+simulated.
+
 ## 9. What is not shown
 
 - **A honeycomb in general. Open.** Theorem 3 is the one honeycomb fact proved.

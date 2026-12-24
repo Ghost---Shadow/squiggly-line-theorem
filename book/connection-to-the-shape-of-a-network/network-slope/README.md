@@ -195,9 +195,8 @@ theorem relu_slope_is_at_most_one :
 
 *Figure:* the middle panel above. **Measured** on 100,000 pairs: largest ratio 1.000;
 the control `2·relu` gives 2.000 (twice the first number by the code, so true by
-construction and not evidence). The theorem is for one number. That a ReLU applied
-to each coordinate of a vector also has slope at most one follows by adding the
-squares, and is **argued** here, not in Lean.
+construction and not evidence). The theorem is for one number. A ReLU applied to each
+coordinate of a vector is the statement below.
 
 > **Key takeaway.** A fold costs no slope.
 
@@ -214,6 +213,10 @@ theorem relu_on_a_whole_vector_has_slope_limit_one
 *Read aloud:* the coordinate-wise ReLU moves its output by at most as far as the input moved.
 
 *Why it is true.* Each coordinate moves by at most its input's move, so the sum of squares does too.
+
+*Figure:* the middle panel above is one coordinate of it.
+
+> **Key takeaway.** A whole layer of ReLUs costs no slope either, however wide it is.
 
 ### Theorem 4. A layer is no steeper than the size of its weights
 
@@ -242,8 +245,8 @@ along the top singular direction near zero: the ratio to the size reached 1.000 
 did not pass it. The control `3·tanh` gave 3.000.
 
 So, for a network of weight layers and ReLUs, `slope ≤ product of the sizes of the
-weight matrices`. The step for a whole vector of ReLUs is the **argued** one above.
-Biases do not enter.
+weight matrices`. The step for a whole vector of ReLUs is **proved** above
+(`relu_on_a_whole_vector_has_slope_limit_one`). Biases do not enter.
 
 > **Key takeaway.** You can read a slope bound off the weights: one largest singular value per layer, multiplied.
 
@@ -267,6 +270,10 @@ the other order.
 
 *Why it is true.* Both sides are what you get by moving the two maps across an inner
 product one at a time, and the second map moves first.
+
+*Figure:* the left panel of the figure under Theorem 6.
+
+> **Key takeaway.** The way back uses the same weights, turned round and in the opposite order.
 
 ### Theorem 6. The gradient coming back is bounded by the same product
 
@@ -327,7 +334,9 @@ To fall from `s` to 0 it needs a distance of at least `s / K`.
 With ten answers, apply it to each difference `score of the top − score of answer j`.
 That difference is one score with its own readout: the difference of two rows of the
 last matrix. The certified radius of an input is the smallest of the nine ratios.
-(The theorem is for one score; taking the smallest over answers is **argued**.)
+(The theorem is for one score; that no other answer overtakes within the smallest of the
+ratios is **proved** below, `lead_over_every_other_class_certifies_the_answer`, given a slope
+limit for each gap.)
 
 ```python
 import numpy as np
@@ -400,6 +409,10 @@ the sum of the absolute weights.
 
 *Why it is true.* Each term `weight × input` gains `ε × |weight|`.
 
+*Figure:* the green line of the figure under Theorem 9.
+
+> **Key takeaway.** One tiny step on every input, all in the right direction, adds up.
+
 ### Theorem 9. No nudge of that size does more
 
 ```lean
@@ -460,6 +473,10 @@ theorem larger_score_has_larger_share
 *Read aloud:* one share is at most another exactly when its score is.
 
 *Why it is true.* Both shares are divided by the same total, and `exp` is increasing.
+
+*Figure:* the left panel of the figure under Theorem 11: the three curves keep their order.
+
+> **Key takeaway.** Softmax keeps the order of the scores.
 
 ### Theorem 11. Temperature never changes the ranking
 
@@ -532,6 +549,10 @@ that at the higher.
 *Why it is true.* Pair every two answers. Of the two, the better one gains more share
 from a larger `β`, so every pair pushes the average up or leaves it.
 
+*Figure:* the left panel of the figure under Theorem 14.
+
+> **Key takeaway.** A colder softmax never has a lower average of its own score.
+
 ### Theorem 13. A colder sampler picks better answers on average
 
 **Uses this theorem of the repository:** `average_score_rises_as_temperature_falls_cross_multiplied`.
@@ -568,6 +589,10 @@ theorem entropy_of_a_softmax_does_not_rise_as_it_is_cooled
 *Read aloud:* for `β` from zero upwards the entropy of the shares never goes up.
 
 *Why it is true.* Its slope in `β` is `−β` times the variance of the score.
+
+*Figure:* the left panel of the figure under Theorem 14, where the dashed second quality falls while the score rises.
+
+> **Key takeaway.** "Better" means better by the model's own score, not by a quality you measure separately.
 
 ### Theorem 14. A cold softmax puts nearly all its share on the top score
 
@@ -703,6 +728,10 @@ scores is at most the total distance within the pairs.
 
 So such a critic cannot say "infinitely wrong" about a sample that is nearly right.
 
+*Figure:* the left panel of the figure under Theorem 17.
+
+> **Key takeaway.** A critic held at slope one can only report a lower limit of the distance.
+
 ### Theorem 17. The distance field has slope at most one
 
 ```lean
@@ -769,6 +798,10 @@ theorem snapping_moves_output_at_most_slope_times_distance
 slope times the distance to the entry.
 
 *Why it is true.* It is the definition of the slope limit, at these two points.
+
+*Figure:* the figure under Theorem 19.
+
+> **Key takeaway.** A near entry and a gentle decoder make a snap cheap.
 
 ### Theorem 19. The nearest entry has the smallest such bound
 
@@ -911,8 +944,10 @@ should: with the largest weight in place of the length, all 500 scores had a zer
 nearer than claimed; a step of `score / ‖weights‖` in place of `score / ‖weights‖²`
 missed zero.*
 
-With several answers, apply this to the difference of two rows of the weights. Taking
-the smallest over answers is **argued**.
+With several answers, apply this to the difference of two rows of the weights. That no
+answer changes within the smallest of the ratios follows from Theorem 7 for each pair
+(**proved**); that the smallest ratio is the exact distance at which the answer changes is
+**argued**.
 
 > **Key takeaway.** For a linear classifier the certificate is not a cautious estimate: it is the distance to the boundary.
 
@@ -951,19 +986,25 @@ theorem scaling_an_inner_layer_leaves_lead_over_product_alone
 *Why it is true.* The factor comes out of every later layer, and the size of `c × W` is `c` times
 the size of `W`. A bias after the scaled layer breaks the first step.
 
+*Figure:* the diagram of Section 3, where dividing the first layer by 3 leaves the certified radius as it was.
+
+> **Key takeaway.** Do not compare products of sizes between two networks: compare lead over product.
+
 ## 11. What to do with it
 
 1. **Compute the certificate for your validation inputs.** It costs one largest
    singular value per layer and the function of Section 6. No move shorter than it can
    flip the answer (**proved** for each pair of answers, Theorem 7, given the slope
-   bound; the vector ReLU step and the minimum over answers are **argued**). It applies
+   bound; the vector ReLU step and the minimum over answers are **proved** too, Section 4 and
+   Section 6). It applies
    as written to stacks of linear layers and activations of slope at most one. Residual
    additions, attention and normalisation layers need their own bounds.
 2. **Run an attack beside it.** The certificate is a lower limit and the attack an upper
    limit; the flip distance is between them. Here they were a factor 2.0 apart for the
    plain network and 1.2 for the spectral one (**measured**).
 3. **Compare lead over slope, never the product alone.** Scaling a layer changes the
-   product and the lead together (**argued**, and by hand in Section 3). For a
+   product and the lead together (**proved** that the quotient stays, when what follows the
+   scaled layer passes a positive factor through, Section 10; by hand in Section 3). For a
    temperature it is **proved** that the quotient does not change (Theorem 20).
    For a linear classifier, lead over slope is the exact distance to the boundary,
    with no attack needed (**proved**, Theorem 21, for one pair of answers).

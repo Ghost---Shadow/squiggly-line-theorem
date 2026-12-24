@@ -188,7 +188,7 @@ the sum of the changes.
 **Measured** (500 random networks, one seed): the largest ratio of slope to bound was
 0.6065, reached by networks of one bump, and 22% of the networks were above half the
 bound, so half the bound would be false. One bump's steepest slope times its width was
-0.60653, which is `1 / √e` (**proved** to be the steepest, in the section on the bump table below).
+0.60653, which is `1 / √e` (**proved** to be the steepest, in Section 15 below).
 
 **Key takeaway:** the width is a dial for slope: halve it and the line may be twice as
 steep.
@@ -261,7 +261,8 @@ by 0.5 at best (two equal rows of the table force that, so this control is true 
 construction). Past the dotted line the fit still worked here, up to widths of 2 or
 more gaps, but the heights grew into the thousands. The theorem says nothing there; in
 exact arithmetic the Gaussian bump table of distinct inputs can always be inverted
-(**recollected**), and in floating point it eventually cannot.
+(**proved**: `the_bump_table_of_distinct_inputs_can_be_inverted_at_every_width`, Section 15), and
+in floating point it eventually cannot.
 
 **Key takeaway:** one bump per point and bumps narrow against the gaps: the fit is exact
 and the heights stay the size of the labels.
@@ -315,7 +316,8 @@ theorem kernel_trick
 through the kernel between the input and each data point.
 
 **Why it is true.** The dot product is linear, so it passes through the sum of lifted
-points. A gradient step is exactly such a sum.
+points. A gradient step is exactly such a sum (**argued**: for squared error each step adds each
+lifted data point times minus the step size times its residual).
 
 ![Log-log plot against gradient steps: the gap between training on the heights and training on the kernel alone stays near 1e-15, the control without the starting output stays at 1.5, and the training error falls.](gradient-descent-on-heights-is-kernel-training.png)
 
@@ -657,12 +659,14 @@ a bump of one width treats all 20 alike, and cannot know that 19 do not matter
 8. **Scale the columns first.** One width serves every coordinate, so a column in large
    units decides all the distances (**argued**).
 
-## The bump table at every width
+## 15. The bump table at every width
 
 The theorems of this section are in [`BumpTable.lean`](BumpTable.lean). All are **proved**.
 
 **Distinct points give a positive definite table, at every width and in any number of coordinates.** So an
 exact fit always exists and is the only one. The sections above proved it only when the bumps barely overlap.
+*In plain words:* put one bump on each data point; no choice of heights, other than all zero, makes the
+quadratic form of the table vanish, so the table can be inverted.
 
 ```lean
 theorem the_bump_table_of_distinct_points_is_positive_definite
@@ -680,6 +684,39 @@ theorem the_bump_table_of_distinct_points_is_positive_definite
 It is true because the bump of a distance splits into one factor for each point times `exp` of their scaled
 dot product. The series of `exp` then writes the quadratic form as a sum of squares of moments, and distinct
 points cannot make every moment vanish.
+
+The same as a statement about the matrix, and the exact fit that follows for real inputs:
+
+```lean
+theorem the_bump_table_of_distinct_points_is_a_positive_definite_matrix
+    {width : ℝ}
+    (width_ne_zero : width ≠ 0)
+    (points : Examples → EuclideanSpace ℝ Coords)
+    (points_are_distinct : Function.Injective points) :
+    let table := GET_BUMP_TABLE width points
+    table.PosDef := by
+```
+
+```lean
+theorem the_bump_table_of_distinct_inputs_can_be_inverted_at_every_width
+    {width : ℝ}
+    (width_ne_zero : width ≠ 0)
+    (inputs : Examples → ℝ)
+    (inputs_are_distinct : Function.Injective inputs)
+    (labels : Examples → ℝ) :
+    ∃ heights : Examples → ℝ,
+      ∀ i,
+        let network_value := EVALUATE_BUMP_NETWORK width inputs heights (inputs i)
+        network_value = labels i := by
+```
+
+![Left: the size of the smallest eigenvalue of the bump table of 12 inputs against the width, on log scales: 1 for narrow bumps, falling to rounding level near width 6. Right: the miss at each left-out point computed by 12 refits and by one fit, the two lying on top of each other.](bump-table-eigenvalue-and-leave-one-out.png)
+
+*Left: the smallest eigenvalue is above zero in exact arithmetic at every width, and the computer loses it at
+wide widths. Right: the leave-one-out theorem below. **measured**, one seed; a check of the code against the
+theorems, not evidence for them.*
+
+> **Key takeaway.** Distinct inputs can always be fitted exactly. What fails at wide widths is the arithmetic, not the mathematics.
 
 **A ridge keeps the heights no larger than the labels over the ridge** (lengths of vectors), and the ridge
 equations have exactly one solution.
@@ -711,7 +748,11 @@ theorem a_ridge_fit_of_a_bump_table_has_exactly_one_solution
 
 It is true because the table adds nothing negative to the quadratic form, so the ridge alone bounds it from below.
 
+*In plain words:* a larger ridge forces smaller heights, at any width.
+
 ![Log-log plot of the length of the ridge heights against the ridge, for 20 inputs. The solid line, the length of the heights, stays below the dashed line, the length of the labels over the ridge, at every ridge, and the two meet as the ridge grows.](ridge-heights-under-the-labels-over-the-ridge.png)
+
+> **Key takeaway.** A ridge is a limit on the heights that you set in advance.
 
 **The leave-one-out error needs one fit, not one per point.** The miss at a left-out point is its height over
 its entry on the diagonal of the inverse table, and that entry is above zero.
@@ -734,7 +775,10 @@ theorem the_miss_at_a_left_out_point_is_its_height_over_its_entry_of_the_inverse
 ```
 
 It is true because the column of the inverse at that point, subtracted from the full heights in the right
-multiple, gives heights that solve the smaller problem.
+multiple, gives heights that solve the smaller problem. The right panel of the first figure of this section
+shows the two ways agreeing.
+
+> **Key takeaway.** One fit gives every leave-one-out miss.
 
 **The steepest slope of the unit bump is exactly `exp(-1/2)`**, which is `1 / √e`.
 
@@ -746,7 +790,10 @@ theorem the_unit_bump_slope_limit_is_exactly_the_exponential_of_minus_one_half :
       ∧ ∀ slope_limit : ℝ≥0, LipschitzWith slope_limit unit_bump → steepest ≤ slope_limit := by
 ```
 
-It is true because the size of the slope at `t` is `|t| exp(-t²/2)`, which is largest at `|t| = 1`.
+It is true because the size of the slope at `t` is `|t| exp(-t²/2)`, which is largest at `|t| = 1`. The dashed
+line `0.6065 / width` in the figure of Section 4 is this constant.
+
+> **Key takeaway.** One bump of width `w` is exactly `0.607 / w` steep at most; the bound `1 / w` of Section 4 is a little generous.
 
 **Far from every centre the network is near zero in any normed space**, not only on the line.
 
@@ -764,7 +811,10 @@ theorem a_sum_of_bumps_far_from_every_centre_is_small_in_any_normed_space
     |model_value| ≤ (∑ i, |heights i|) * bump_at_the_gap := by
 ```
 
-It is true because each bump is at most its value at the nearest allowed distance.
+It is true because each bump is at most its value at the nearest allowed distance. The figures of Section 7
+show the same bound on the line.
+
+> **Key takeaway.** In any number of coordinates, a query far from every centre gets an answer near zero.
 
 **Measured** (the section on the bump table in [`radial_basis.ipynb`](radial_basis.ipynb), one seed): over 300
 ridge fits the length of the heights was at most 0.992 of the bound, the leave-one-out formula agreed with

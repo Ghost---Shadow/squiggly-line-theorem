@@ -908,8 +908,8 @@ points (**measured**):
 
 ![Two panels of bars, test accuracy minus the dense network for five starts of the same mask. At 3.5 percent left the ticket and the signs with new sizes are level with the dense network, new random weights and the sizes with new signs are about half a point lower or more, and with the hidden layers frozen the loss is 22 points.](why-the-start-matters.png)
 
-- The ticket stayed within 0.3 points of the dense network at 10.7% left (it was above it)
-  and beat new random weights at 3.5% left by 0.6 to 0.8 points in every seed (both
+- The ticket was nowhere more than 0.3 points below the dense network at 10.7% left (it was
+  above it in all three seeds, by up to 0.48, so it was not within 0.3 on both sides) and beat new random weights at 3.5% left by 0.6 to 0.8 points in every seed (both
   predicted: **held**).
 - **The signs carry the start.** New sizes with the old signs won back 90% of the gap
   between new random weights and the ticket; the old sizes with new signs won back none

@@ -39,7 +39,7 @@ Earlier experiments varied squiggliness by raising polynomial degree or network
 width. That confounds oscillation frequency with output amplitude and with arc
 length, so it cannot say which one is doing the work.
 
-`scripts/frequency_isolation.py` separates them. Curves are sines with amplitude
+[`frequency_isolation.ipynb`](../../connection-to-the-wind-tunnel/fourier-and-relu-bridge/frequency_isolation.ipynb) separates them. Curves are sines with amplitude
 fixed at the standard deviation of the data and random phase, so the marginal
 distribution of `f(x)` at any given `x` is *identical* across every row. Frequency
 is the only variable.
@@ -135,8 +135,8 @@ Direct confirmation on the object of interest — random ReLU networks, 10 input
 | He init | 2.97 | 2.98 | 3.00 | 3.13 | 2.99 |
 | unscaled | 20 | 83 | 312 | 1348 | 4884 |
 
-(The script that produced this table was not kept. `scripts/initial_mse.py`,
-added 11 Nov 2026, repeats the comparison with a stated setup and checks it
+(The script that produced this table was not kept. [`initial_mse.ipynb`](../../the-squiggly-line-theorem/the-blind-loss/initial_mse.ipynb),
+first written 11 Nov 2026, repeats the comparison with a stated setup and checks it
 against the closed form `E[y²] + E[f(x)²]`; its absolute numbers differ because
 its data and layer counts are its own.)
 
@@ -147,7 +147,7 @@ polynomial swing much wider than a degree-2 one).
 
 ## 4. Defects in the original measurement code
 
-Run `scripts/audit_legacy_metrics.py` to reproduce all three.
+Run [`audit_legacy_metrics.ipynb`](audit_legacy_metrics.ipynb) to reproduce all three.
 
 **The core metric was not a distance.** `utils.measure_coverage`, used by
 `book/details-folds/RESOLUTION/coverage_measure.ipynb` and `book/details-folds/RESOLUTION/more_effects.ipynb`, computes `abs(yi - np.sum(pattern))`
@@ -301,8 +301,8 @@ start. G is true. P is false for width and weak for depth. L is false.
 
 ---
 
-*Experiments: `scripts/frequency_isolation.py` (≈10 s),
-`book/details-folds/RESOLUTION/saturation_scaling.ipynb` (≈4 min), `scripts/audit_legacy_metrics.py`.
+*Experiments: [`frequency_isolation.ipynb`](../../connection-to-the-wind-tunnel/fourier-and-relu-bridge/frequency_isolation.ipynb) (≈1.5 min),
+`book/details-folds/RESOLUTION/saturation_scaling.ipynb` (≈4 min), [`audit_legacy_metrics.ipynb`](audit_legacy_metrics.ipynb).
 The first two share `scripts/curves.py` and need numpy + scipy.*
 
 ## Our contributions

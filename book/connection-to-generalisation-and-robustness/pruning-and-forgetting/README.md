@@ -237,7 +237,8 @@ each only stretches every vector by its strength.
 
 **Measured** (200 draws): every eigenvalue matched the sum to 2.7e-15. The control,
 unequal rows in the dropped block, spread the eigenvalues by at least 0.100 of the
-sum in every draw.
+sum in every draw. The agreement is true by construction (the two blocks are built as
+tight and their kernels are added), so it checks the code and is not evidence.
 
 **Key takeaway.** Tightness survives adding blocks, so Section 4 applies to the whole model.
 
@@ -273,7 +274,9 @@ theorem strengths_add
 
 **Measured** (200 draws): largest relative gap 8.1e-16. The control, a dropped
 kernel that does not only stretch the direction, was off by over 1e-3 in every
-draw (median 0.319).
+draw (median 0.319). The agreement is true by construction (the kernel of the whole
+is the sum of two matrices built to have those strengths), so it checks the code and is
+not evidence.
 
 **Key takeaway.** Along a shared direction a model is as strong as its parts together.
 
@@ -408,7 +411,9 @@ to the weights. The old outputs change by `predict` of that.
 ![Old error after one step from the formula against measured: the cross kernel formula lies on the line of equality, the control with the old kernel scatters widely.](cross-kernel-step.png)
 
 **Measured** (1 000 draws): relative gap at most 4.7e-16. The control, the old
-kernel in place of the cross kernel, was off by over 1e-3 in every draw.
+kernel in place of the cross kernel, was off by over 1e-3 in every draw. The two
+sides are the same matrix products in two orders, so the agreement is true by
+construction and is not evidence.
 
 A step that corrects an answer at a new input also moves the answer at every old
 input the kernel ties to it. If the old label agrees, that is generalisation; if it
@@ -453,7 +458,7 @@ the two adjoints across.
 ![Old error along a direction from the formula against measured: the formula lies on the line of equality, the control with another direction's view scatters.](forgetting-one-direction.png)
 
 **Measured** (1 000 draws): gap at most 1.3e-15; the control, another direction's
-view, was off in every draw.
+view, was off in every draw. As in Section 9, the agreement is true by construction.
 
 **Key takeaway.** An old pattern the new inputs do not see is left alone.
 
@@ -784,7 +789,8 @@ inner products with them.
 
 **Measured** (10 000 random pairs, 2 to 50 dimensions): relative gap at most
 9.1e-13; the control, the old input's squared length in the denominator, was off in
-0.999 of pairs.
+0.999 of pairs. The measured change is computed from the same nearest move that the
+ratio comes from, so the agreement is true by construction and is not evidence.
 
 The correction is the ratio times the new error, and both depend on the model
 (**proved**). Gradient descent on the one new input makes this move (**proved**, [below](#also-proved-how-far-the-weights-move); first read from
@@ -817,7 +823,8 @@ feature times the length of the move.
 ![Histogram of the length of other fitting moves over the length of the nearest one: all are at or above 1; the control at 0.9 is left of them.](shortest-move.png)
 
 **Measured** (10 000 pairs): the shortest other move was 1.000012 times as long. The
-control, 0.9 of the nearest move, is shorter and misses the new output by 10%.
+control, 0.9 of the nearest move, is shorter and misses the new output by 10% (the
+10% follows from how the control is built).
 
 **Key takeaway.** You cannot correct an input with less movement.
 
@@ -956,7 +963,7 @@ are medians.
 
 The prediction, that each remedy leaves at most half the plain forgetting with at most 5
 points of accuracy on B given up, **held** for all three (**measured**). The penalty
-strengths 1 000 and 10 000 diverged in the first seed, as in the run above.
+strengths 1 000 and 10 000 diverged in all five seeds, so strength 100, the smallest tried, was chosen every time.
 
 ### How much of the curvature the diagonal keeps
 
@@ -1007,7 +1014,7 @@ whose signs have nothing to do with the features gets the right curvature on ave
 that training makes is not such a move. In the network of width 256, with the Fisher matrix
 of 1 000 images of A, the full curvature along the move of the plain run was 9.9 times the
 diagonal one on the original pair and 17.7 times on the harder pair (predicted at least 3 on
-the original pair: **held**). With the signs of the same move drawn at random it was 0.99
+the original pair: **held**). With the signs of the same move drawn at random (by the first statement the mean must be near 1, so this checks the code and is no evidence) it was 0.99
 times (**measured**, five seeds, medians). So the diagonal penalty sees about a tenth of the
 cost of the move training wants to make. It still cut the forgetting to a tenth on the harder
 pair, at a strength of 100: a penalty strength can make up a factor that is about the same in
@@ -1211,7 +1218,8 @@ points between `√K[i, i]` and the damage of pruning the smallest weights was 0
 hand examples and the earlier linear checks), one check and control for each theorem
 (T1 to T19, except T12 and T13, Sections 16 and 17, which are in the other
 notebook) and the six network hypotheses of Section 22. Of 58 checks and
-controls none failed; of the hypotheses, H1, H3, H4, H5, H6a and H6b held and H2
+controls none failed (some of them, said in Sections 5, 6, 9, 10, 19 and 20, hold by
+how the data is built); of the hypotheses, H1, H3, H4, H5, H6a and H6b held and H2
 failed. Two runs gave the same results file. T19 (Section 15) was added later, stands
 alone on the CPU and saves `projected_steps_results.json`; its seven checks and
 controls all passed. Run it from this folder (a graphics
@@ -1284,7 +1292,7 @@ The bounds are elementary facts of linear models and most remedies are known; th
   are textbook facts. **proved**.
 - **New measurement.** On MNIST with a harder second task, replay, the diagonal penalty and projection left 9, 10 and 16 per cent of the plain forgetting (five seeds). **measured**.
 - **New measurement.** A linearised network forgets less when wider, while the features of the first task move as much at every width (five seeds). **measured**.
-- **New measurement.** Along the move of plain training the full curvature was 9.9 times the diagonal one, and 0.99 times with random signs (five seeds). **measured**.
+- **New measurement.** Along the move of plain training the full curvature was 9.9 times the diagonal one, and 0.99 times with random signs, which the proof requires to be near 1 (five seeds). **measured**.
 - **Known.** Catastrophic forgetting (McCloskey and Cohen; French) and its remedies: replay,
   elastic weight consolidation (Kirkpatrick et al. 2017) and orthogonal gradient descent
   (Farajtabar et al. 2020).

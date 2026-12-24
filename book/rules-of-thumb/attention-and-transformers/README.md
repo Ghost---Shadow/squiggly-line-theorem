@@ -44,7 +44,8 @@
     `score_size × key_range × value_range / 4` (**proved**, one query number). Averaged
     outputs add no slope; averaged weights can (**proved** for a product of two weights). In a
     graph network with a weight floor the nodes merge by a fixed factor per layer
-    (**proved**); a link to the input kept them apart (**measured**).
+    (**proved**); a link back to the input, not to the previous layer, keeps a spread where
+    the input differs (**proved**; its size is only **measured**).
     With sparse graphs in which each node keeps a share of itself the blur goes in blocks of
     layers, and a link to the input keeps a positive spread (**proved**).
   - **Verdict:** sharpens.
@@ -72,18 +73,24 @@
     gradient descent never moves a row it does not read (**proved**); it fell to chance past its
     length (**measured**, one toy). Test the code by adding 1000 to every position id: with
     rotary or a relative bias the scores must agree (**proved**).
-    If a head puts its own matrix between two sinusoidal signals, the score still reads only
-    the gap exactly when the matrix is, for each frequency alone, a turn times a scale
+    If a head puts its own matrix between two sinusoidal signals, the score still reads only the gap exactly when the matrix is, for each frequency alone, a turn times a scale
     (**proved** for one frequency).
+    A softmax head whose score is a part that reads the gap plus a number per key and per
+    query can run by FFT on a padded circle, with no `n × n` table (**proved**); one small
+    head trained that way reached accuracy 1.000 (**measured**, one seed).
   - **Verdict:** agrees.
   - **Read:** [Positions that carry over](../../connection-to-transformers/positions-that-carry-over/README.md), [position embeddings](../../connection-to-the-shape-of-a-network/position-embeddings/README.md), [The egg carton transformer](../../connection-to-egg-cartons/the-egg-carton-transformer/README.md), [the position-score transformer](../../connection-to-transformers/position-score-transformer/README.md), [five more bounds](../../connection-to-transformers/long-context-bounds/README.md)
-- [ ] **X3. To go past the trained length, stretch only the slow position clocks.**
+- [ ] **X3. To go past the trained length, stretch the position clocks.**
   - **Practice:** position interpolation and YaRN.
   - **Model:** stretching the positions puts every gap back inside the trained range. A
     clock that has already turned once within the trained length shows no new phase beyond
-    it, so only the slow clocks need the squeeze (**proved**). That leaving the fast ones
-    alone works in a trained model is **argued**.
-  - **Verdict:** agrees.
+    it, so it shows nothing new there (**proved**). That leaving the fast clocks alone is
+    the better choice **failed** in the one test: at twice the trained length a small model
+    had 0.735 of its answers right with the positions as they were, 0.992 with every clock
+    stretched and 0.998 with only the slow ones, short of the margin of 0.05 set beforehand
+    (1.000 at the trained length; **measured**, 3 seeds).
+  - **Verdict:** limits: stretching beat not stretching; stretching only the slow clocks
+    was not shown to beat stretching all of them. Test both.
   - **Read:** [Positions that carry over](../../connection-to-transformers/positions-that-carry-over/README.md), [stretched positions and slow clocks](../../connection-to-transformers/long-context-positions/README.md)
 - [ ] **X4. Before using sparse attention, count its reach in layers.**
   - **Practice:** windows, dilation and global tokens for long inputs.

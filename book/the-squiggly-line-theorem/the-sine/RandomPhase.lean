@@ -5,7 +5,7 @@ Waves with a random phase.
 `input ↦ profile(frequency * input + phase)`, where `profile` is any shape
 that repeats with a fixed period and the phase is drawn uniformly from the
 circle. With `profile = amplitude * sin` this is the curve family of
-`scripts/frequency_isolation.py`.
+`frequency_isolation.ipynb`.
 
 The frequency changes how squiggly the wave is. It does not change the
 one-point marginal, because a uniform phase stays uniform after a shift.
@@ -100,7 +100,7 @@ theorem sine_on_the_circle_is_continuous :
   Angle.continuous_sin
 
 /-- The sine `amplitude * sin(frequency * input + phase)` with a uniformly
-random phase: the curve family of `scripts/frequency_isolation.py`.
+random phase: the curve family of `frequency_isolation.ipynb`.
 
     phase = uniform(0, 2 * PI)
     sine = lambda input: amplitude * sin(frequency * input + phase)

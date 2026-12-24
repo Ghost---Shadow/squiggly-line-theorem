@@ -3,6 +3,7 @@
 **In the repository:**
 [`LongContextState.lean`](../keeping-what-was-computed/LongContextState.lean),
 [`RecurrentRate.lean`](RecurrentRate.lean),
+[`ChronoGate.lean`](ChronoGate.lean),
 notebook [`recurrent_rate.ipynb`](recurrent_rate.ipynb),
 note [`long-context-state.md`](../long-context-state/README.md),
 notebook [`long_context.ipynb`](../positions-that-carry-over/long_context.ipynb).
@@ -361,11 +362,33 @@ uniformly between 1 and `expected_range - 1`, where `expected_range` is the
 expected range of the long-term dependencies. The experiments of the paper
 take it equal to the length of the sequence. A gate whose input is that bias
 alone is `number / (1 + number)`, so its shortfall is `1 / (1 + number)`, which
-lies between `1 / expected_range` and 1/2. That the smallest shortfall is of
-the order of 1 over `expected_range` agrees in scale with the bound above.
-This is **argued**: arithmetic, in neither the Lean nor the notebook, and an
-agreement of scale only. The paper's reason for the method is another one,
-and nothing here proves that the method works.
+lies between `1 / expected_range` and 1/2 (**proved**):
+
+```lean
+theorem chrono_gates_are_within_one_over_the_span_of_one
+    {longest u step_count : ℝ} (u_at_least_one : 1 ≤ u) (u_at_most : u ≤ longest - 1)
+    (span_pos : 0 < step_count) :
+    (1 / longest ≤ 1 - GATE_AT_THE_START u ∧ 1 - GATE_AT_THE_START u ≤ 1 / 2) ∧
+      (1 - GATE_AT_THE_START u ≤ 1 / step_count ↔ step_count - 1 ≤ u) := by
+```
+
+The shortfall is at most `1 / step_count` exactly for the draws from `step_count − 1` on, a stretch of
+length `expected_range − step_count` out of `expected_range − 2`
+(`the_draws_that_remember_form_a_stretch_of_known_length`, **proved**). The unit drawn at
+`step_count − 1` keeps between `exp(−step_count / (step_count − 1))` and `1/e` of a memory after
+`step_count` steps (**proved**):
+
+```lean
+theorem the_chrono_gate_for_a_span_keeps_about_one_over_e_after_that_many_steps
+    (step_count : ℕ) (at_least_two : 2 ≤ step_count) :
+    let kept := GATE_AT_THE_START ((step_count : ℝ) - 1) ^ step_count
+    Real.exp (-((step_count : ℝ) / ((step_count : ℝ) - 1))) ≤ kept ∧ kept ≤ Real.exp (-1) := by
+```
+
+So chrono initialisation and the bound above agree in scale: for every span up to `expected_range`
+some units start with a gate within `1 / span` of one. This is about the start of training with a
+zero input and state. The paper's reason for the method is another one, and nothing here proves
+that the method works.
 
 The cache part belongs to Transformer-XL and models like it (**recollected**): the
 stored states of the segment before are read by the next one, and the reach of
@@ -434,9 +457,10 @@ Run it with `jupyter nbconvert --to notebook --execute
   has one fixed decay per step, the constant-gate case (**recollected**; the
   note says so for Mamba and S4 and no theorem here is about either model).
   A model with many state numbers gets one bound for each.
-- **Chrono initialisation.** The agreement of scale is **argued**. The Lean has
-  nothing about initialisation, and about training only the one weight and the
-  one bias of "How large a learning rate a recurrent weight allows".
+- **Chrono initialisation.** The agreement of scale at the start is proved. That the method helps
+  training is not: the obstacle is that no theorem here follows the gates of many cells through
+  training, only the one weight and the one bias of "How large a learning rate a recurrent weight
+  allows".
 - **The rate of a whole recurrent network.** Open. The obstacle: with many
   weights the curvature at a fit is a matrix built from products of the state
   matrix at every position, and with gates that read the input those products
@@ -487,6 +511,8 @@ least `exp(-1 / 200)` = 0.99501. By
 `the_shortfall_of_the_root_gate_is_between_two_log_bounds` the shortfall is
 between `1 / 201` = 0.004975 and `1 / 200` = 0.005. (It is 0.0049875.)
 
+**Where it comes from** (recollected): the forget gate [@gers2000forget], chrono initialisation [@tallec2018warp] and the segment recurrence of Transformer-XL [@dai2019transformerxl].
+
 ## Our contributions
 
 No new result: this chapter states how near one a forget gate must be, how far a carried cache reaches, and how large a learning rate one recurrent weight allows. What is added here are proofs written in Lean.
@@ -500,8 +526,19 @@ No new result: this chapter states how near one a forget gate must be, how far a
   (`a_recurrent_weight_is_stable_below_two_over_the_squared_slope_of_its_power_and_unstable_above`,
   `the_bias_of_a_forget_gate_is_stable_at_every_rate_below_two_whatever_the_number_of_steps`).
   **proved**. That gradients through time grow or vanish geometrically is known.
+- **New proof in Lean.** The shortfall of a chrono-initialised forget gate lies between one over the span and
+  one half, and the share of units that start within one over `n` of one; the proofs checked by Lean
+  (`chrono_gates_are_within_one_over_the_span_of_one`,
+  `the_draws_that_remember_form_a_stretch_of_known_length`) were written for this book. **proved**. The
+  facts are elementary.
 - **Known.** Decay through a forget gate as a product of gates (the LSTM with a forget gate, Gers and
   others 2000), chrono initialisation (Tallec and Ollivier 2018) and the segment recurrence of
   Transformer-XL (Dai and others 2019).
+
+## Bibliography
+
+- [@gers2000forget]
+- [@tallec2018warp]
+- [@dai2019transformerxl]
 
 Previous: [Putting less in](../putting-less-in/README.md) · Next: [The prompt: saying it again, and working in steps](../the-prompt/README.md)

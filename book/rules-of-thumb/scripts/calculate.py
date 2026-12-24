@@ -284,6 +284,13 @@ def get_learning_rate_entry(settings, formulas):
         return get_entry("learning_rate", old, NOT_DECIDED, "O1", LINEAR,
                          "ceiling = 2 * (1 + momentum) / sharpness; not all of these are given",
                          measured, missing)
+    if "sharpness_after_start" not in settings:
+        # 2 / strength read at the starting weights failed as a guess of the largest rate (The largest step,
+        # "Can the theory guess the rate of a network?"), so the start alone decides nothing
+        return get_entry("learning_rate", old, NOT_DECIDED, "O1", LINEAR,
+                         "the sharpness was measured at the start only. 2 / starting sharpness failed as a guess"
+                         " of the largest rate on small networks (one seed): 1.9 to 11.5 times too low under"
+                         " plain descent, not safe under Adam", measured, ["sharpness_after_start"])
     ceilings = get_ceilings(settings, formulas)
     if len(ceilings) < len(measured):
         return get_entry("learning_rate", old, NOT_DECIDED, "O1", LINEAR,
@@ -297,7 +304,7 @@ def get_learning_rate_entry(settings, formulas):
     at_start, after_start = ceilings.get("sharpness_at_start"), ceilings.get("sharpness_after_start")
     # O1 lowers the rate when it is above the ceiling of the run under way; a ceiling that is too low
     # only at the start is the business of the warm-up (O3), when both moments were measured.
-    deciding = after_start if after_start is not None else at_start
+    deciding = after_start
     if old > deciding * (1 + slack) and settings.get("clip_norm"):
         clip = settings["clip_norm"]
         formula += (f"; the learning rate {get_text_of(old)} is above it, and the gradient is clipped at"
@@ -318,11 +325,8 @@ def get_learning_rate_entry(settings, formulas):
         formula += (f"; the learning rate {get_text_of(old)} is above it; half the ceiling = {get_text_of(deciding / 2)}"
                     f"; at the same step count the sum of learning rates falls by the factor"
                     f" {get_text_of(deciding / 2 / old)}, so weak patterns are learned later (R1)")
-        if after_start is None:
-            formula += ("; the sharpness was measured at the start only: a warm-up may be enough,"
-                        " measure sharpness_after_start to tell")
         return get_entry("learning_rate", old, deciding / 2, "O1", LINEAR, formula, measured)
-    if after_start is not None and at_start is not None and old > at_start * (1 + slack):
+    if at_start is not None and old > at_start * (1 + slack):
         formula += (f"; the learning rate {get_text_of(old)} is above the ceiling of the start only:"
                     " the warm-up (O3) deals with it")
         return get_entry("learning_rate", old, LEFT, "O1", LINEAR, formula, measured)
@@ -347,7 +351,8 @@ def get_warmup_entry(settings, formulas, new_rate=None):
 
     if old is not None and old > 0:
         return get_warmup(LEFT, "there is a warm-up; O3 adds one only where there is none")
-    missing = [key for key in ("warmup_steps", "learning_rate", "momentum", "sharpness_at_start")
+    missing = [key for key in ("warmup_steps", "learning_rate", "momentum", "sharpness_at_start",
+                               "sharpness_after_start")
                if key not in settings]
     if missing:
         return get_warmup(NOT_DECIDED, "needs the warm-up, the learning rate and the ceiling at the start",
@@ -368,6 +373,10 @@ def get_warmup_entry(settings, formulas, new_rate=None):
         return get_warmup(NOT_DECIDED, formula + f" is above it, and the gradient is clipped at {get_text_of(clip)}:"
                           " the ceiling is for steps that are not clipped, and more than one tenth of the steps"
                           " are clipped or their share is not measured", ["sharpness_at_start"], missing)
+    if rate > ceiling * (1 + 1e-9) and settings["sharpness_after_start"] >= sharpness:
+        # with a sharpness that does not fall, small first steps do not make the final rate stable (proved)
+        return get_warmup(NOT_DECIDED, formula + " is above it, and the measured sharpness does not fall: a warm-up"
+                          " would not make that rate stable (O3)", ["sharpness_at_start", "sharpness_after_start"])
     if rate > ceiling * (1 + 1e-9):
         return get_warmup("add a warm-up", formula + f" is above it: start below {get_text_of(ceiling / 2)};"
                           " the length is not decided by the rules", ["sharpness_at_start"])

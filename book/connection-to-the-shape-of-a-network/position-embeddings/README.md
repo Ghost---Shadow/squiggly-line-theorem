@@ -303,6 +303,8 @@ over the frequencies.
 **Measured**: largest difference `1.4e-13`; the signal with cosines only differed by up
 to 11.5. Both halves of the signal are needed.
 
+> **Key takeaway.** With a cosine and a sine for each frequency, the plain dot product of two signals is a function of the gap.
+
 ### Theorem 6. A shift does not change the overlap
 
 *In plain words:* move both positions along and the overlap stays.
@@ -389,6 +391,8 @@ a finite range). So no two places up to that gap share a signal, and neighbours 
 hardest to tell apart. The random frequencies of the check never exceeded the limit
 (largest excess `-0.0012`); sines and cosines of height 2 exceeded it by 3.
 
+> **Key takeaway.** The frequency count is the ceiling of every overlap between two signals.
+
 ### Theorem 8. A position overlaps with itself by the number of frequencies
 
 *In plain words:* the signal of every position has the same length.
@@ -471,6 +475,8 @@ theorem relative_bias_does_not_change_under_a_shift
 ![Bias against the shift added to both positions. Read from the gap it is flat. Read from the key position, the control, it jumps about.](relative-bias-does-not-move-with-the-shift.png)
 
 **Measured**: change exactly 0; the control changed by up to 5.2.
+
+> **Key takeaway.** A bias indexed by the gap alone cannot tell where in the sequence it is used.
 
 ### Theorem 10. A whole layer moves with its tokens
 

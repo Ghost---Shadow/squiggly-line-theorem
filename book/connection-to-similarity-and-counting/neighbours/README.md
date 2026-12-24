@@ -209,7 +209,7 @@ distance, so it is the same average as in the chapter [Ensembles and the ideal d
 [`neighbours.ipynb`](neighbours.ipynb) checks the
 chapter's claims on small exact models: random sums of sines on the plane with a
 known slope limit, Lloyd's k-means on random points, and random vectors of length
-one. Costs, copy errors and shares below are **measured** on sampled or run models. Bounds and the worked examples are **from the formula**. An experiment is evidence, not a proof.
+one, with fixed seeds (one run of each). Costs, copy errors and shares below are **measured** on sampled or run models. Bounds and the worked examples are **from the formula**. An experiment is evidence, not a proof.
 
 - **The worked examples (from the formula, not evidence).** The nearest-neighbour
   error 2 meets the bound 2, the k-means costs are 134, 14, 4, and both softmax
@@ -234,8 +234,10 @@ one. Costs, copy errors and shares below are **measured** on sampled or run mode
 - **Contrastive.** For 500 random queries and 8 random keys of length one, the
   dot product matched `1 − squared distance / 2` to `6.7e-16`, and the cosine
   shares matched the distance shares to `1.8e-15` at temperatures from 0.05 to 20.
-  At temperature 0.05 the nearest key had the top share in 100.0% of queries (mean
-  top share 0.868). At temperature 20 the mean top share was 0.130 against
+  The nearest key had the top share in 100.0% of queries at every temperature; that
+  follows from the equality above, since a temperature keeps the order of the scores, so
+  it is not evidence. What the temperature changes is the size of that share: its mean
+  was 0.868 at temperature 0.05. At temperature 20 the mean top share was 0.130 against
   `1 / 8 = 0.125`. Control: with key lengths drawn from 0.5 to 2 the shares
   differed by up to 0.292.
 

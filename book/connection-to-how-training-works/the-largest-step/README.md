@@ -3,6 +3,7 @@
 **In the repository:**
 [`EdgeOfStability.lean`](../../fundamentals-classification/cross-entropy/EdgeOfStability.lean),
 [`Optimisers.lean`](../../fundamentals-strong-directions-first/spectral-bias/Optimisers.lean),
+[`Warmup.lean`](Warmup.lean),
 notes [`edge-of-stability.md`](../edge-of-stability/README.md)
 and [`spectral-bias.md`](../../fundamentals-strong-directions-first/spectral-bias/README.md).
 **You need:** the chapters [The kernel](../../why-networks-obey-it/the-kernel/README.md), [One factor, again and again](../../a-map/one-factor/README.md) and [Strong directions first](../../fundamentals-strong-directions-first/strong-directions-first/README.md).
@@ -141,7 +142,48 @@ left of the error is the product of the factors
 and 2, the error never grows (`schedule_never_grows_the_error_below_the_edge`). A step that is too
 large for a direction makes it grow (`step_too_large_grows_the_error`). Warmup starts
 small so that the sharpest directions are not hit with a factor above one
-before they have settled. That reading of warmup is **argued**.
+before they have settled.
+
+**What a warm-up cannot do.** Small first steps do not by themselves allow a larger final rate. If
+the strength of a direction stays the same, a schedule that ends past the edge makes the error
+grow without bound, however small its first steps were (**proved**, as long as the warm-up did not
+happen to remove the error exactly). The reason is that after the warm-up every factor is larger
+than one in size.
+
+```lean
+theorem warmup_cannot_make_a_final_rate_past_the_edge_stable
+    (learning_rates : ℕ → ℝ) (final_rate strength start_error : ℝ) (warmup_length : ℕ)
+    (after_the_warmup : ∀ step, warmup_length ≤ step → learning_rates step = final_rate)
+    (past_the_edge : 2 < final_rate * strength)
+    (some_error_is_left_by_the_warmup :
+      (∏ step ∈ range warmup_length, (1 - learning_rates step * strength)) * start_error ≠ 0) :
+    let error_after := fun step_count : ℕ =>
+      (∏ step ∈ range step_count, (1 - learning_rates step * strength)) * start_error
+    Tendsto (fun more_steps => |error_after (warmup_length + more_steps)|) atTop atTop := by
+```
+
+What can protect a warm-up is a strength that falls while the steps are small: while each rate
+times the strength of its own step is between 0 and 2, the error never grows (**proved**).
+
+```lean
+theorem a_schedule_under_twice_over_the_current_sharpness_never_grows_the_error
+    (learning_rates strengths : ℕ → ℝ) (start_error : ℝ) (step_count : ℕ)
+    (under_the_current_edge :
+      ∀ step, 0 ≤ learning_rates step * strengths step ∧ learning_rates step * strengths step ≤ 2) :
+    let error_after :=
+      (∏ step ∈ range step_count, (1 - learning_rates step * strengths step)) * start_error
+    |error_after| ≤ |start_error| := by
+```
+
+So the reading "a small first step keeps the sharpest directions from a factor above one, and that
+is why warm-up works" holds only where the sharpness comes down during the warm-up. In a fixed
+kernel it does not, and there the reading **failed** (a fixed-kernel run agrees: a final rate of
+2.1 grew with and without a warm-up, **measured**,
+[spectral bias](../../fundamentals-strong-directions-first/spectral-bias/README.md)). In a small
+network a linear warm-up over 100 steps did not raise the largest rate that trains (ratio 1.000
+against a predicted 1.5, 5 seeds, **failed**,
+[many small steps](../../fundamentals-batches-small-steps-and-budgets/small-steps/README.md)). Whether the
+sharpness of a real network falls during a warm-up often enough to explain the habit is **open**.
 
 **The condition number.** Say the strengths lie between `weakest` and
 `strongest`.
@@ -206,6 +248,30 @@ rescaling leaves alone. A squigglier model has stronger directions, so
 for a fixed learning rate it sits nearer the edge. The averaging result
 is the idea of the chapter [Averages](../../a-map/averages/README.md).
 
+## Can the theory guess the rate of a network?
+
+For a model linear in its weights the edge is `2 / strength`, exactly. For a network the natural guess is `2 / strength`
+with the largest strength read at the starting weights. The guess was tested against the largest rate that does not
+diverge in 500 steps of full-batch descent, with the predictions and the rule for success
+[written first](PREDICTIONS-guessing-the-step.md): at least 90 percent of the settings within a factor of 2, and no
+drift with width or depth. One seed for each setting.
+
+![Three panels of measured largest rate against the guess, on log axes, with the line of equality and the lines a
+factor of 2 away: dense networks lie mostly far above, transformers under plain descent just above the upper line, and
+transformers under Adam below the line of equality, lower for wider models](guessing-the-step.png)
+
+| Case | Settings | Measured over guessed (smallest, median, largest) | Within a factor of 2 | Verdict |
+|---|---|---|---|---|
+| dense ReLU, plain descent | 9 | 1.9, 5.9, 11.5 | 1 of 9 | **failed** |
+| small transformer, plain descent | 6 | 2.04, 2.16, 2.28 | 0 of 6 | **failed** |
+| small transformer, Adam | 6 | 0.22, 0.49, 0.78 | 3 of 6 | **failed** |
+
+All **measured**. No ratio under plain descent was below 1.9: here the guess was a safe rate to start from, and too low
+as a prediction. For the transformers it was low by nearly the same factor in all six settings, which was not predicted
+and has no explanation here (**open**). "Does not diverge" is weaker than "trains": a run whose loss stays large and
+finite counts, and the notebook does not separate the two. The guess is therefore not a rule for a network, and it is on
+[the wishlist](../../what-is-not-here/wishlist/README.md).
+
 ## Run it yourself
 
 [`the_largest_step.ipynb`](the_largest_step.ipynb)
@@ -245,7 +311,8 @@ with `jupyter nbconvert --to notebook --execute --inplace book/connection-to-how
   directions below it are stable is not shown. Nor is the noise of a
   random example around its mean, nor federated averaging after more than
   one local step.
-- **Real networks.** All of it is for a fixed kernel.
+- **Real networks.** All of it is for a fixed kernel. The guess from the starting strength failed its test on small
+  networks (the section above).
 
 ## Check yourself
 
@@ -272,6 +339,9 @@ No new result: this chapter states the largest stable step of gradient descent o
 - **Known.** The step size limit of gradient descent on a quadratic, the best fixed step
   `2 / (weakest + strongest)`, the momentum edge of the heavy ball method, and the edge of stability seen
   in networks (Cohen and others 2021).
+- **New proof in Lean.** With a fixed sharpness a warm-up cannot make a final rate past the edge stable;
+  the proof checked by Lean (`warmup_cannot_make_a_final_rate_past_the_edge_stable`) was written for this
+  book. **proved**. The fact is elementary.
 
 ## Bibliography
 

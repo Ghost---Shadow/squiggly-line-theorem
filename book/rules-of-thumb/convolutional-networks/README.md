@@ -27,8 +27,11 @@
     `L` layers of width `n` see `L × (n − 1) + 1` inputs (**proved** for one linear kernel
     repeated); if the label needs inputs farther apart, no weights can use them. The blur `[1, 2,
     1] / 4` before a stride keeps `cos²(π f)` of a wave of `f` cycles per sample (**proved**). A
-    stride of two passes every even shift exactly (**proved**) and not an odd one (**measured**),
-    so test with odd shifts, and carry fine detail round a bottleneck with a skip
+    stride of two passes every even shift exactly (**proved**) and not an odd one: where a
+    kernel's weights at even and at odd offsets have different sums, one signal shifted by
+    one has no matching output shift (**proved**; how large the change is elsewhere is
+    **measured**). A wave of `f` cycles per sample below one half comes out of a stride as
+    the wave of `|2f − round(2f)|` cycles (**proved**; aliasing). So test with odd shifts, and carry fine detail round a bottleneck with a skip
     (**measured**).
     On sampled signals a stride helps the upper bound only until the sampling error
     dominates (**proved** upper bound, **measured** turn).
@@ -66,7 +69,11 @@
     (three seeds, **measured**). A window that is wide enough is also not enough: on a
     key-value look-up a plain stack of convolutions reached 15.8 percent, one with attention
     from channel groups 47.4 at its last step, and a transformer 99.2 (one seed, **measured**; the jumps to 47.4 and 99.2 both came at the last of 25
-    evaluations, so the two numbers and the size of the gap are unsettled). More channels do not widen the window, and at a fixed kernel width no
+    evaluations, so the two numbers and the size of the gap are unsettled). Over three seeds cut short by time, the
+    plain stack stayed below 18 percent and the attention one was above 95 from step 100; the
+    transformer's 99.2 was not tested again (**measured**). So the look-up verdicts are
+    still not settled: the gap held at steps 300 to 600 (83 to 85 points), and the jump at
+    the last step was not tested. More channels do not widen the window, and at a fixed kernel width no
     single layer, with any number of channels, computes what two or more layers do
     (**proved**).
   - **Verdict:** agrees.

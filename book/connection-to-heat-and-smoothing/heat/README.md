@@ -1195,8 +1195,9 @@ its values.
   heat time it is not flat, as the single sine above shows.
 
 **Measured** (one seed, frequencies `count` and `count × √2`): with heat in proportion the
-average nearest distance falls from 0.618 to 0.036 at `count` 64, and at the fixed time 0.05 it
-is 0.6530 at `count` 64, the average size of the labels. The prediction for the fixed time
+average nearest distance falls from 0.618 to 0.036 at `count` 64 (the average vertical error goes
+only from 0.93 to 0.83), and at the fixed time 0.05 it is 0.6530 at `count` 64, the average size of
+the labels (nearest and vertical alike; the heated curve is zero in floating point there). The prediction for the fixed time
 **held**; the prediction that the first would be under 0.03 at 64 **failed**, at 0.0357.
 
 ![Average nearest distance against count on a log axis for two waves of frequencies count and count times root two: with heat time 0.3 over count squared it falls towards zero, with heat time 0.05 it rises to the average label size.](heat-wave-sum-distance.png)

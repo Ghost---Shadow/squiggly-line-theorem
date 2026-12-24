@@ -30,9 +30,10 @@ and code. Section 3 has the measurements.
 Until 8 Dec 2026 this model was called "the egg carton transformer" in the chapter [The egg carton transformer](../../connection-to-egg-cartons/the-egg-carton-transformer/README.md), in the
 predictions file and in the notebook. The author asked for the two models on that page to
 be separated. The name now belongs to the model that stores and multiplies waves. This
-one is named for what it adds: a **position score**. The notebook and its predictions
-file still say "egg carton" for it; they were written before the change, and the
-predictions file is not edited after the fact.
+one is named for what it adds: a **position score**. The predictions file
+still says "egg carton" for it: it was written before the change and is not edited after the
+fact. The notebook's labels, printed lines, results file and graphs were renamed after the run;
+no number changed, and its file name kept the old words.
 
 | | egg carton transformer (the chapter [The egg carton transformer](../../connection-to-egg-cartons/the-egg-carton-transformer/README.md)) | position-score transformer (this page) |
 |---|---|---|
@@ -150,10 +151,16 @@ predictions were written first
 ## 3. What was measured
 
 All **measured** in [`egg_carton_vs_regular.ipynb`](egg_carton_vs_regular.ipynb)
-(4000 steps, three seeds, two layers; the notebook and its graphs still call this model
-"egg carton"). The predictions were written first
+(4000 steps, three seeds, two layers). The predictions were written first
 ([`PREDICTIONS-egg-carton-vs-regular.md`](PREDICTIONS-egg-carton-vs-regular.md)).
 One of four holds.
+
+| Prediction | Verdict | Number |
+|---|---|---|
+| V1. It reaches 0.95 on all three tasks on at least 2 of 3 seeds | **held** | 3 of 3 seeds on every task |
+| V2. Median steps to 0.95 within a factor of 2 of the best regular model on every task | **failed**, on the slow side | 7 times slower on task A, 16 times on task B, 1.7 times on task C |
+| V3. At length 96: learned below 0.10, rotary above 0.90, position-score below rotary by more than 0.10 | **failed**, in its first clause only | learned 0.49, rotary 0.997, position-score 0.50 |
+| V4. Training makes a ridge along the diagonal `p − q = 5` | **failed** | no head on any seed is 2 standard deviations above the rest |
 
 | Median steps to 0.95 accuracy (lower is better) | learned | sinusoidal | rotary | position-score |
 |---|---|---|---|---|
@@ -166,7 +173,7 @@ One of four holds.
 - **It trains (V1 holds).** It passes 0.95 on every task on every seed and ends above 0.99.
 - **It is slower (V2 fails).** I predicted no clear win and no clear loss. It is 7 times
   slower than the best regular model on task A and 16 times slower on task B.
-- **It does not carry over to longer sequences (V3, half right).** Trained at length 48
+- **It does not carry over to longer sequences (V3 fails; two of its three clauses hold).** Trained at length 48
   and tested at length 96 on task B: rotary 0.997, position-score 0.50, sinusoidal 0.56,
   learned 0.49. That the position-score model would fall well below rotary was predicted.
   That the learned model would be at chance was wrong.
@@ -178,9 +185,33 @@ One of four holds.
 
 ![Trained position-score surfaces](egg-carton-vs-regular-surfaces.png)
 
+The title inside this figure uses the old name, "egg carton model". The surfaces of the run
+were not saved, and a later run of the same seed did not repeat the saved curve step for step, so
+the figure of the original run is kept.
+
 **What to take from it.** On these three small tasks the position-score transformer is a
 working model and a worse one than rotary: slower to train, and tied to the length it was
 trained on. This is one model size and one recipe, not tuned for any of the four.
+
+### Squeeze, depth and skips: the run was cut short
+
+Predictions D1 to D4 ([`PREDICTIONS-position-score-dials.md`](PREDICTIONS-position-score-dials.md)), task B, one
+seed, in [`position_score_dials.ipynb`](position_score_dials.ipynb). The notebook gave itself 270 seconds on a
+shared laptop graphics card (the whole command took 6 minutes, over the five-minute cap). The first setting alone
+took 210 seconds, and every setting after the third was cut at its first check, step 100.
+
+| setting | steps to 0.95 (lower is better) | steps run | best accuracy |
+|---|---|---|---|
+| squeeze 0.25 | 2400 | 2400 | 0.960 |
+| squeeze 1 | 900 | 900 | 0.959 |
+| squeeze 4 | not reached | 500 (cut) | 0.409 |
+| 1 layer; 4 layers; 4 layers without skips; 4 layers without norm | not reached | 100 (cut) | 0.08 to 0.15 |
+
+**D1 to D4 are not tested.** D1 compares squeeze 4 with squeeze 0.25, and squeeze 4 was stopped long before the
+2400 steps that squeeze 0.25 needed. Nothing was run long enough to say anything about depth, skips or
+normalisation. What was **measured** is that squeeze 0.25 needed 2400 steps and squeeze 1 needed 900, one seed.
+
+![Held-out accuracy against training step for the three squeeze settings on task B: squeeze 1 reaches 0.95 at step 900, squeeze 0.25 at step 2400, and squeeze 4 is cut by time at step 500 with accuracy 0.41.](position-score-dials.png)
 
 ## The four claims on this page
 
@@ -202,7 +233,7 @@ failed). **n/a** means the question cannot be asked of this model; the cell then
 | Vanishes | open | As for Squeezed. On whole-number positions the claim is refuted for one head ([the egg carton transformer](../../connection-to-egg-cartons/the-egg-carton-transformer/README.md#the-four-claims-on-this-page)). |
 | Flat | open | Not stated for the whole model. |
 | Warp | open | Not stated for the whole model. |
-| Learns faster | open | No squeeze was varied, so the question of the column is not answered. Against regular transformers the model was slower, 7 times on task A and 16 times on task B ([Section 3](#3-what-was-measured), three seeds). |
+| Learns faster | open | The squeeze was varied once (one seed), but the run at squeeze 4 was cut by time, so the question of the column is not answered ([Section 3](#squeeze-depth-and-skips-the-run-was-cut-short)). Against regular transformers the model was slower, 7 times on task A and 16 times on task B ([Section 3](#3-what-was-measured), three seeds). |
 | Double descent | open | Not measured on this page. |
 | Robustness | open | Not measured on this page. |
 | Spectral bias | open | Not measured. Training did not turn the bumps of the position score into the ridge that task B needs ([Section 3](#3-what-was-measured)), which is about what was learned and not about the order. |

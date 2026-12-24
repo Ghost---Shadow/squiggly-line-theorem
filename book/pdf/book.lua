@@ -124,11 +124,24 @@ local PAGE_WIDTH_POINTS = 451        -- A4 with a margin of one inch
 local PADDING_POINTS_PER_COLUMN = 12 -- LaTeX leaves 6 pt each side of a column
 local CAPITAL_POINTS = 8
 local LETTER_POINTS = 6.2
+local DIGIT_POINTS = 6.4
+local SIGN_POINTS = 8.4  -- a plus or a minus sign
+
+-- A table with many columns does not fit at the small type size. The sizes tried, in order: the
+-- size command, how much narrower its letters are, and the space LaTeX leaves at each side of a
+-- column. The last one is used when none fits.
+local TABLE_SIZES = {
+  { command = "\\small",        scale = 1.0,  side = 6 },
+  { command = "\\footnotesize", scale = 0.9,  side = 3 },
+  { command = "\\scriptsize",   scale = 0.8,  side = 2 },
+  { command = "\\tiny",         scale = 0.6,  side = 1 },
+}
 
 -- The words of a cell, with the places where a word may break counted as spaces. The cell may not
 -- have been through Str and Code yet, so the places are found here again (a hyphen breaks too).
 local function words(text)
-  return text:gsub(BREAK_OPPORTUNITY, " "):gsub("([/:._-])(%w)", "%1 %2"):gmatch("%S+")
+  -- A full stop between two digits is not such a place: a number cannot break.
+  return text:gsub(BREAK_OPPORTUNITY, " "):gsub("([/:._-])(%a)", "%1 %2"):gmatch("%S+")
 end
 
 local function longest_word(text)
@@ -144,7 +157,15 @@ local function longest_word_points(text)
   for word in words(text) do
     local points = 0
     for _, character in utf8.codes(word) do
-      points = points + (character >= 65 and character <= 90 and CAPITAL_POINTS or LETTER_POINTS)
+      local width = LETTER_POINTS
+      if character >= 65 and character <= 90 then
+        width = CAPITAL_POINTS
+      elseif character >= 48 and character <= 57 then
+        width = DIGIT_POINTS
+      elseif character == 43 or character == 0x2212 then
+        width = SIGN_POINTS
+      end
+      points = points + width
     end
     longest = math.max(longest, points)
   end
@@ -180,7 +201,45 @@ function Table(table_block)
   -- Raise a column that is too narrow for its longest word to the room it needs and take that
   -- room from the others in proportion; repeat, as the others may then be too narrow.
   local columns = #shares
-  local usable = PAGE_WIDTH_POINTS - PADDING_POINTS_PER_COLUMN * columns
+  local words_width = 0
+  for column = 1, columns do
+    words_width = words_width + room_needed[column]
+  end
+  local size = TABLE_SIZES[#TABLE_SIZES]
+  for _, candidate in ipairs(TABLE_SIZES) do
+    if words_width * candidate.scale + 2 * candidate.side * columns <= PAGE_WIDTH_POINTS then
+      size = candidate
+      break
+    end
+  end
+  for column = 1, columns do
+    room_needed[column] = room_needed[column] * size.scale
+  end
+  local usable = PAGE_WIDTH_POINTS - 2 * size.side * columns
+
+  -- If even the smallest size cannot hold the longest word of every column, cap the widest needs at
+  -- one level, so that the columns with short words still get all they need.
+  local sorted = {}
+  local total_needed = 0
+  for column = 1, columns do
+    sorted[column] = room_needed[column]
+    total_needed = total_needed + room_needed[column]
+  end
+  if total_needed > usable then
+    table.sort(sorted)
+    local left = usable
+    local cap = usable / columns
+    for position, need in ipairs(sorted) do
+      cap = left / (columns - position + 1)
+      if need > cap then
+        break
+      end
+      left = left - need
+    end
+    for column = 1, columns do
+      room_needed[column] = math.min(room_needed[column], cap)
+    end
+  end
   local fixed = {}
   for _ = 1, columns do
     local changed = false
@@ -216,7 +275,16 @@ function Table(table_block)
   for column, share in ipairs(shares) do
     simple.widths[column] = share / sum
   end
-  return pandoc.utils.from_simple_table(simple)
+  local sized_table = pandoc.utils.from_simple_table(simple)
+  if size == TABLE_SIZES[1] then
+    return sized_table
+  end
+  return {
+    pandoc.RawBlock("latex", "{\\renewcommand{\\tablesize}{" .. size.command .. "}"
+      .. "\\setlength{\\tabcolsep}{" .. size.side .. "pt}"),
+    sized_table,
+    pandoc.RawBlock("latex", "}"),
+  }
 end
 
 function CodeBlock(block)

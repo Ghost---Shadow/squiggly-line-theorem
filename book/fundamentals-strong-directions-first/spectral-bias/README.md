@@ -258,7 +258,7 @@ noise. Three inequalities between these bounds give the three turns. The checkpo
 rates 1, 1/50 and 1/2000, all amounts 1, `leftover = started = 0.1`.*
 
 The condition is sufficient and not necessary. Of 20 000 random settings, 177 satisfied it and
-every one of them turned twice; of 3 971 settings that did not satisfy it, 2 252 turned twice as
+every one of them turned twice; of the first 4 000 (only those were searched), 3 971 settings that did not satisfy it, 2 252 turned twice as
 well (**measured**). The rates 1, 1/2 and 1/10 of Theorem 2 are closer together than it asks.
 
 > **Key takeaway.** Clocks far apart and a late signal that outweighs the noise fitted beside it

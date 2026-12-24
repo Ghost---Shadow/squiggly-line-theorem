@@ -22,8 +22,8 @@
 **How to read this page.** Section 1 states the game and Section 2 works it by hand.
 Sections 3 to 5 are about the critic. Section 6 is the spiral. Section 7 is the
 slope limit. Sections 8 to 10 prove what three other ways of stepping do:
-extragradient, taking turns, and two rates. Sections 11 to 13 measure what has no
-Lean proof here. If you train a GAN or any other two-player objective and want
+extragradient, taking turns, and two rates. Section 11 sets the fixes side by side,
+Section 12 penalises the critic and Section 13 turns to cross-entropy losses. If you train a GAN or any other two-player objective and want
 advice first, read Section 14.
 
 **Prerequisites.** The cross-entropy loss and the sigmoid, as in
@@ -214,7 +214,7 @@ per cent.
 
 ## 5. Where made data is absent, no score is best
 
-### Theorem 4
+### Theorem 4. No best score where made data is absent
 
 **Rests on 3 theorems of the repository:** `no_finite_score_is_best_for_label_yes`, `slope_of_log_loss`, `log_loss_slope_is_prediction_minus_label`.
 
@@ -811,7 +811,7 @@ jupyter nbconvert --to notebook --execute --inplace book/connection-to-regularis
 and `1.04²⁵` is about 2.7 (Theorem 5). (3) No. A higher score always has a lower
 loss (Theorem 4). (4) No, the maker's rate is above the penalty (Section 12). Lower the maker's
 rate below 0.02, for example to 0.01: then `0.1 × (0.04 − 0.01)` is far below 4
-(**argued**).
+(**proved**, Section 12).
 
 (5) `1 − 0.25 + 0.0625 = 0.8125` (Theorem 11). (6) No. The kept quantity is 1, and
 it is at least half the squared distance, so the squared distance is at most 2

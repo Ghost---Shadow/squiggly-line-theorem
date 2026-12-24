@@ -132,6 +132,43 @@ like the finished chapters. Quoted Lean does not count, but keep the
 whole file under about 220 lines: quote fewer statements and name the
 rest. Table rows and quoted Lean lines are not wrapped.
 
+## The tutorial layout
+
+A page that states results reads like a short maths tutorial, not like a collection of remarks (the
+author, 6 and 8 Dec 2026). The golden example is
+[Double descent, as the travel peak](connection-to-double-descent/double-descent-as-the-travel-peak/README.md).
+Where the list below leaves a choice open (how long a key takeaway is, how a proof idea is phrased,
+where a figure goes), copy what that page does. Change that page only to improve the layout, and then
+carry the change to the pages already laid out this way.
+
+1. **A header.** The title, one block of links to the Lean files and the notebook, and a boxed
+   paragraph with the main claim. A page of the reading order keeps its "Why it matters" box
+   (above).
+2. **How to read this page.** What the sections are, what the reader needs first (with links to
+   [Preliminaries](front-and-back-matter/preliminaries/README.md)), and the markers **proved**,
+   **measured**, **recollected**, **open**.
+3. **Numbered sections.** Section 1 shows the phenomenon with one picture and one table. Section 2
+   fixes the notation, so that later statements need no outside symbols. It also says what the
+   theorems assume: where the Lean statements are general and the graphs use one family as an
+   example, say so.
+4. **Numbered statements**, each a *Definition*, *Theorem*, *Lemma* or *Proposition*, in dependency
+   order. For each: the statement in plain words; where there is a Lean theorem, the Lean block with
+   its "Rests on" line; *In words*; *Idea of the proof*; a diagram drawn with numbers by a notebook
+   cell that asserts the claim on them; and a one-line **Key takeaway** in a quote block.
+5. **Examples and exercises.** At least one example by hand, and an exercise where the page
+   introduces a formula.
+6. **Experiments** in their own subsections, the prediction written before the run, the result
+   marked **measured**, a failed prediction reported as failed.
+7. **What to do with it** (where there is something to do) and **What is not shown**.
+8. **Key takeaways**: the big picture in three or four numbered points, then one line per numbered
+   statement. "Our contributions" and the Bibliography follow, as on every page.
+
+The preface, glossary, licence and other pages that state no result keep their own form. Laying out an
+existing page is a rewrite of order and framing, not a new page: statements, Lean quotes, numbers and
+figures stay, and a Lean block is never edited by hand. A page is done when it has this layout, its
+checks pass (`book/tools/check_book.py`, `scripts/check_docs_lean.py`) and every numbered statement has
+a diagram and a key takeaway.
+
 ## Diagrams and graphs
 
 A chapter explains with pictures as well as words. While you write it, add:

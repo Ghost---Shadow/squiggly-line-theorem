@@ -147,6 +147,11 @@ theorem distance_to_a_flat_boundary_is_the_size_of_the_score
 *Why it is true.* Step back from the point along the direction by the score: that lands on the
 boundary, `|score|` away.
 
+In the figure above this is why no dot lies below the diagonal and why the dots sit on it
+where the boundary is sampled finely enough.
+
+> **Key takeaway.** For a unit direction, the size of the score is the distance, not only a floor for it.
+
 **Scaling the examples** (**proved**). Multiply every example by one positive number. A perceptron
 started at zero makes a mistake at exactly the same examples, and its weights are the old ones times
 that number.
@@ -171,6 +176,12 @@ theorem scaling_every_example_leaves_the_perceptron_mistakes_alone
 
 *Why it is true.* By induction the weights scale, so every score is multiplied by the square of the
 number and keeps its sign.
+
+In the figure under Theorem 1 such a rescaling moves no dot: the radius and the margin are
+multiplied by the same number, so `(radius / margin)²` stays, and this theorem says the count of
+mistakes stays too.
+
+> **Key takeaway.** The perceptron does not care in which units all the features are written together. A shift of the features is another matter (Section 16).
 
 ## 6. Theorem 3: for a curved boundary, score over slope
 
@@ -430,6 +441,11 @@ theorem a_sure_label_has_cross_entropy_below_any_tolerance
 
 *Why it is true.* A score of `m` for the sure class and zero for the other `K − 1` costs
 `log(1 + (K − 1) e^(−m))`, at most `(K − 1) e^(−m)`.
+
+The straight falling line of the figure above is this: on log scales it keeps going down and has
+no floor.
+
+> **Key takeaway.** Zero is the limit of the loss of a sure label, never a value of it.
 
 ## 14. Theorem 13: no free lunch
 

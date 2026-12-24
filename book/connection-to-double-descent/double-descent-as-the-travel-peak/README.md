@@ -177,26 +177,8 @@ experiments fast (a few seconds on a CPU). Any other features (polynomials, rand
 features, the first layer of a network held fixed) obey the theorems. Where their
 peak falls is another matter (**measured**, 300 data sets). Legendre polynomials peak
 at 20 features in both test error and travel, as the waves do. Random ReLU features
-`max(0, a x + b)` do **not**: the prediction of a peak at 19 to 21 **failed**. Their
-test error was largest at 129 features and their travel at 65 (of the sizes tried, up to
-129). The control, the weakest strength lowest at 20, failed too (its median is lowest
-already at 3). The reason seen is that these features are not independent: with 20 of
-them the matrix has median rank 10, and only a third of the draws reach rank 20 with 129.
-The number of features is then not the number of directions the model can move in.
-Where their peak sits against the rank was tested afterwards, with up to 4097 features so that
-every one of the 300 draws reaches rank 20 (**measured**,
-[`double_descent_peak_and_rank.ipynb`](double_descent_peak_and_rank.ipynb), with its
-[predictions](PREDICTIONS-double-descent-followup-3.md), one seed). Sorted by rank instead of by the
-number of features, the median test error was largest at rank 19 (1.04, against 0.64 at rank 20 and
-0.07 at rank 8): the prediction of rank 19 or 20 held. The second prediction, that in each draw the
-peak lies within a factor of 2 of the first size with rank 20, **failed**: it did in 42 per cent of
-the draws, and the median peak was at 0.51 of that size (68 features against 160). So the error is
-largest just before the model can move in all 20 directions, and counting features does not say when
-that is.
-
-![Left: median test error against the rank of the feature matrix, for random ReLU features a low level up to rank 12 and a hump with its top at rank 19, for Legendre polynomials a climb of ten orders of magnitude to rank 19. Right: the median rank of random ReLU features against their number, which reaches 20 only beyond a hundred features.](relu-peak-against-rank.png)
-
-![Test error and travel against the number of features. Legendre polynomials have a tall sharp peak at 20; random ReLU features stay low and level with no peak there.](other-features-peak-too.png)
+`max(0, a x + b)` do **not** ([the ReLU layer, which does not peak at 20](#the-relu-layer-which-does-not-peak-at-20),
+at the end of this section).
 
 **The fit.** Given labels `y` and a start `w0` (here zero), the **residual** is
 `r = y - A @ w0`, what is still missing. When `p >= n` and the features are
@@ -221,6 +203,59 @@ A few words come up in all of them:
   there is no fit for most labels, and the travel is not defined.
 - `IS_STRETCHED_BY predict strength u` says that `u` is a pattern of the
   kernel with that strength: `A @ A.T @ u = strength * u`.
+
+### The ReLU layer, which does not peak at 20
+
+A dense layer of random ReLU units `max(0, a x + b)` with only the output weights fitted obeys every
+theorem of this page, and yet has no peak at 20 units for 20 points. The prediction of a peak at 19 to
+21 units **failed**: the test error was largest at 129 units and the travel at 65, of the sizes tried up
+to 129 (**measured**, 300 data sets). The control, the weakest strength lowest at 20, failed too. What
+follows is the account.
+
+**How many different features there are.** A unit is a straight line that is switched on at its bend, so
+at the training points units that bend in the same gap between neighbouring points repeat one another up
+to a straight line. The rank is therefore a count of covered gaps plus at most two (**argued**, on the
+page [How many different features a ReLU layer has](../../connection-to-the-wind-tunnel/relu-rank/README.md)), and the
+count matched the measured median rank at every size for both starts (**measured**). With 20 points, 20
+units have a median rank of 14 (spread bends) or 10 (standard start), and the median rank reaches 20 only
+at 97 or 257 units. So "as many features as points" is not "as many units as points".
+
+**Does the rank say where the peak is?** In two or more input dimensions, yes: the peak is within one
+grid step of the first size of median rank 20, and at 10 and 20 dimensions both are at 20 units, with the
+sharp peak back. On one input, only roughly: the peak size was 0.53 to 0.64 of that size, so the
+prediction of a factor of 1.5 **failed** there, and no family was outside a factor of 2 (**measured**,
+300 data sets, one seed, the table of [that page](../../connection-to-the-wind-tunnel/relu-rank/README.md#does-the-rank-predict-the-peak)). In the run of
+this page, sorted by rank instead of by the number of units, the median test error was largest at rank 19
+(1.04, against 0.64 at rank 20 and 0.07 at rank 8), and within one draw the peak lay within a factor of 2
+of the first size of rank 20 in only 42 per cent of the draws, so that second prediction **failed** (the
+median peak was at 68 units, the median first size of rank 20 at 160;
+[`double_descent_peak_and_rank.ipynb`](double_descent_peak_and_rank.ipynb), with its
+[predictions](PREDICTIONS-double-descent-followup-3.md)).
+
+![Left: median test error against the rank of the feature matrix, for random ReLU features a low level up to rank 12 and a hump with its top at rank 19, for Legendre polynomials a climb of ten orders of magnitude to rank 19. Right: the median rank of random ReLU features against their number, which reaches 20 only beyond a hundred features.](relu-peak-against-rank.png)
+
+![Test error and travel against the number of features. Legendre polynomials have a tall sharp peak at 20; random ReLU features stay low and level with no peak there.](other-features-peak-too.png)
+
+**Why the curve stays high after the peak.** The first reading was that ReLU sums make the fast patterns
+very weak. As a rule that the fall-off of the strengths orders the test error at 513 columns, it
+**failed** (two places of four, four families). What did hold is the repair: a ridge of `10^-3` times
+the largest strength takes the test error at 513 units from 0.55 to 0.036, while scaling every column to
+one length takes it to 2.2 (**measured**, both predictions held;
+[the two repairs](../../connection-to-the-wind-tunnel/relu-rank/README.md#two-repairs)). The cap that weight decay puts on one pattern is Section 8.
+
+**With every weight trained.** The theorems above need fixed features. With all three weights of each
+unit trained, on the same data, the claim to test was that the test error peaks near the first width that
+can fit the 20 labels (widths 2 to 256, 50 data sets, one seed;
+[`relu_both_layers.ipynb`](relu_both_layers.ipynb), [predictions](PREDICTIONS-relu-both-layers.md)). With
+zero output weights at the start, the linearised network has rank at most `min(20, 2 × width)`
+(**argued**). The claim could not be tested, because training did not reach the labels. With Adam 2 of
+the 50 data sets came within a root mean square of 0.02 at any width, and with Levenberg-Marquardt, the
+follow-up, none did. So the prediction of a peak near the first fitting width **failed** in both runs,
+and no interpolation peak was seen: with Levenberg-Marquardt the median test error stayed between 0.021
+and 0.027 from width 8 to width 256 (**measured**). Where a trained layer's threshold lies, if a trainer
+that does reach the labels is used, is **open**.
+
+![Median test error against the number of ReLU units with both layers trained. Both optimisers fall from about 0.3 at width 2 to a low level by width 8; Levenberg-Marquardt then stays level and Adam rises slowly; neither has a sharp peak.](relu-both-layers-two-optimisers.png)
 
 ## 3. Patterns and strength
 
@@ -1205,6 +1240,9 @@ The failed predictions on this page are original; double descent and its theorem
 
 - **New link.** The peak of double descent is read as a peak of the travel to the nearest fit, which is largest where the weakest pattern is weakest. **argued**.
 - **Negative result.** The prediction that random ReLU features peak at 19 to 21 features, for 20 points, failed: the test error was largest at 129 and the travel at 65 (300 data sets). **failed**.
+- **Negative result.** With both layers of a one-hidden-layer ReLU network trained on 20 noisy points, neither
+  Adam nor Levenberg-Marquardt reached the labels at any width up to 256, and the predicted peak near
+  the first fitting width was not seen (50 data sets, one seed). **failed**.
 - **Negative result.** The prediction that without noise the peak stays, at least 100 times the error at 9 parameters, failed: it is 5 times for waves of one height, and for waves scaled by 1/k the largest error is at 3 parameters. **failed**.
 - **New measurement.** More data can hurt: with 41 waves the median test error was 0.82 at 20 points, largest at 41 and 0.17 at 80 (300 data sets). **measured**.
 - **Known.** The squared travel as a sum of squared residual over strength, its mean under label noise, and that a new training row cannot raise the smallest eigenvalue of the kernel; all three checked by Lean in `TravelSum.lean`. **proved**.

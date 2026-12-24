@@ -1,7 +1,8 @@
 # Squiggles per parameter: steps, ramps, leaky ramps, folds and waves
 
-**Proofs:** [`SquigglesPerParameter.lean`](SquigglesPerParameter.lean) for the new
-statements (Parts 1, 4 and 6). The others are already in
+**Proofs:** [`SquigglesPerParameter.lean`](SquigglesPerParameter.lean) (Parts 1, 4 and 6),
+[`SquigglePieces.lean`](SquigglePieces.lean) (the count of bends, the ceiling and two tight counts) and
+[`WaveSumSquiggles.lean`](WaveSumSquiggles.lean) (Part 7). The others are already in
 [`SwiGLUTrade.lean`](SwiGLUTrade.lean),
 [`DepthSeparation.lean`](../../connection-to-the-wind-tunnel/folds/DepthSeparation.lean),
 [`WaveAgainstRamps.lean`](WaveAgainstRamps.lean) and
@@ -34,6 +35,11 @@ Every one of these models draws a squiggly line. They differ in how smooth the l
 
 The question is the same for all of them: **how many squiggles does one number buy?**
 
+![Three panels: a line of flat pieces from step units, a line of straight pieces from ReLU units and a smooth sine, each crossing a dashed level six times](three-kinds-of-squiggly-line.png)
+
+*The three kinds of squiggly line, each with the same six crossings of the level. A schematic drawn from formulas by the
+[notebook](sine_against_relu_and_steps.ipynb), not from a fit.*
+
 **One squiggle** is one crossing of a level. A model *makes `k` squiggles* along increasing inputs `c_0 < c_1 < ...` if it is
 below the level at `c_0`, above at `c_1`, below at `c_2` and so on up to `c_k` (`MAKES_SQUIGGLES`, the measure the depth
 separation already uses). All models here read one number `x` and give one number.
@@ -42,12 +48,13 @@ separation already uses). All models here read one number `x` and give one numbe
 
 | Model | Numbers | Most squiggles | What pays for a squiggle | Status |
 |---|---|---|---|---|
-| Steps, `K` units in the first layer, anything after | at least `2K` | `K` | one unit each | upper bound **proved** (Part 1); that `K` are reached, **argued** |
+| Steps, `K` units in the first layer, anything after | at least `2K` | `K` | one unit each | both **proved** (Part 1) |
 | One ReLU layer, `K` units | `3K + 1` | between `K` and `K + 1` | one unit each | **proved** (Part 2, already there) |
-| One leaky ReLU layer, `K` units | `3K + 1` | at most `K + 2` | one unit each | **proved** (Part 6); `K + 1` **argued** |
-| ReLU stack, `d` layers of 2 units | about `6d` | at least `2^d` | one layer doubles them | lower bound **proved** (Part 3, already there); the ceiling is **recollected** |
+| One leaky ReLU layer, `K` units | `3K + 1` | at most `K + 1` | one unit each | **proved** (Part 6) |
+| ReLU stack, `d` layers of 2 units | about `6d` | at least `2^d` | one layer doubles them | lower bound and ceiling `3^d` both **proved** (Part 3) |
 | Leaky ReLU stack, `d` layers of 2 units | about `6d` | at least `2^d` | one layer doubles them | lower bound **proved** (Part 6) |
 | One sine | 3 | any number `k`, but only with frequency above `(k - 1) × π / length` | the size of one number | both halves **proved** (Part 4) |
+| A sum of `K` sines | `3K + 1` | fewer than `2K (⌊W length / π⌋ + 1)`, `W` the largest frequency | the largest frequency and the units together | upper bound **proved** (Part 7) |
 
 So three of the six are **linear** (steps, one ReLU layer, one leaky ReLU layer: a squiggle costs a unit) and three are
 **exponential** (the two stacks in their layers, the sine in the digits of its frequency). Part 5 says the exponential ones are
@@ -74,8 +81,21 @@ So the `k` gaps go to `k` different units, and `k ≤ K`. ∎
 **What it says.** For steps the count is fixed by the first layer. This is the case the author named on 9 Dec 2026 ("you need
 N Heaviside calls"), and for steps it holds at any depth.
 
-**That `K` squiggles are reached** (**argued**): `-1/2 + sum over j < K of (-1)^j × step(x - j)` is `-1/2` at `x = -1/2`,
-`+1/2` at `x = 1/2`, `-1/2` at `x = 3/2`, and so on up to `x = K - 1/2`: `K` squiggles around the level 0.
+**That `K` squiggles are reached** (**proved**): `-1/2 + sum over j < K of (-1)^j × step(x - j)` is `-1/2` at `x = -1/2`,
+`+1/2` at `x = 1/2`, `-1/2` at `x = 3/2`, and so on up to `x = K - 1/2`: `K` squiggles around the level 0. It is true
+because the first `i` alternating ones add up to 0 for even `i` and to 1 for odd `i`.
+
+```lean
+theorem steps_reach_one_squiggle_per_unit
+    (unit_count : ℕ) :
+    let later_layers := fun outputs : Fin unit_count → ℝ =>
+      -(1 / 2) + ∑ unit : Fin unit_count, (-1 : ℝ) ^ (unit : ℕ) * outputs unit
+    let weights := fun _ : Fin unit_count => (1 : ℝ)
+    let biases := fun unit : Fin unit_count => -((unit : ℕ) : ℝ)
+    let network := GET_STEP_NETWORK later_layers weights biases
+    let checkpoints := fun i : ℕ => (i : ℝ) - 1 / 2
+    MAKES_SQUIGGLES network checkpoints 0 unit_count := by
+```
 
 ## Part 2: one ReLU layer (**proved**, already in the repository)
 
@@ -83,14 +103,39 @@ A layer of `K` ReLU units makes at most `K + 1` squiggles (`one_unit_per_crossin
 `relu_layer_makes_at_most_unit_count_plus_one_squiggles`), so `k` squiggles need at least `3(k - 1) + 1` numbers on one input
 (`relu_layer_squiggles_need_parameters`). `K` units do make `K` squiggles (`relu_layer_makes_squiggles_with_one_per_unit`).
 
-## Part 3: the ReLU stack (**proved** from below; ceiling **recollected**)
+## Part 3: the ReLU stack (**proved** from below and from above)
 
 The tent is two ReLU units: `tent(x) = 2 relu(x) - 4 relu(x - 1/2)` on `[0, 1]`. A stack of `d` tents makes exactly `2^d`
 squiggles around the level `1/2` (`tent_zigzag_makes_two_to_the_layers_squiggles`). A single ReLU layer that follows it needs
 `2^d - 1` units (`depth_separation_one_unit_per_inner_grid_point`).
 
-**The ceiling (recollected, Telgarsky 2016 [@telgarsky2016benefits]; not in Lean, open here).** A ReLU network with `d` layers of width `w` on one input has
-at most `(2w)^d` straight pieces. So depth buys at most a constant factor per layer, and the tent stack is within that.
+**The ceiling** (**proved**; the count is Telgarsky's, 2016 [@telgarsky2016benefits]). A ReLU network with `d` layers of
+width `w ≥ 1` on one input makes at most `(w + 1)^d` squiggles, so at most `(2w)^d`. So depth buys at most a constant
+factor per layer, and the tent stack (`w = 2`, at least `2^d`, at most `3^d`) is within that.
+
+```lean
+theorem relu_stack_makes_at_most_twice_width_to_the_layers_squiggles
+    {width : ℕ}
+    (width_pos : 0 < width)
+    (weights : ℕ → Fin width → Fin width → ℝ)
+    (biases : ℕ → Fin width → ℝ)
+    (gains : Fin width → ℝ)
+    (output_bias : ℝ)
+    (layer_count : ℕ)
+    {checkpoints : ℕ → ℝ}
+    {level : ℝ}
+    {squiggle_count : ℕ}
+    (makes_squiggles : MAKES_SQUIGGLES
+      (GET_RELU_STACK weights biases gains output_bias layer_count)
+      checkpoints level squiggle_count) :
+    let squiggle_limit := (2 * width) ^ layer_count
+    squiggle_count ≤ squiggle_limit := by
+```
+
+It is true because of a count of bends. A line made of straight pieces crosses a level at most once per piece
+(`a_line_makes_at_most_one_more_squiggle_than_it_has_bends`). A weighted sum adds no bend, and one ReLU unit adds at
+most one bend to each piece (`one_relu_unit_adds_at_most_one_bend_to_every_piece`), so a layer of width `w` multiplies the
+number of pieces by at most `w + 1`.
 
 ## Part 4: one sine. The frequency pays (**proved**)
 
@@ -141,13 +186,31 @@ and why the sine's advantage over the *stack* is a factor of about `6 × log2(k)
 
     leaky_relu(z) = leak × z + (1 - leak) × relu(z).
 
-**One layer** (`leaky_layer_makes_at_most_unit_count_plus_two_squiggles`). A layer of `K` leaky units makes at most `K + 2`
-squiggles. *Proof.* Add up the leaks of all the units: they are one straight line. To the right of the first checkpoint, one
-more ReLU unit with its kink at that checkpoint draws the same line (`leaky_layer_is_a_relu_layer_with_one_more_unit`). So on
-the checkpoints the leaky layer is a ReLU layer of `K + 1` units plus a constant, and Part 2 gives `k - 1 ≤ K + 1`. ∎
+**One layer** (**proved**). A layer of `K` leaky units makes at most `K + 1` squiggles, the same as for ReLU. It is true
+because each leaky unit bends at one input only, so the sum has at most `K` bends, and a line with `K` bends makes at most
+`K + 1` squiggles.
 
-The true bound is `K + 1`, the same as for ReLU (**argued**): the extra unit's kink is at the first checkpoint, not between two
-crossings, so it pays for none. The Lean proof reuses `one_unit_per_crossing_less_one` as it stands, which counts every unit.
+```lean
+theorem leaky_layer_makes_at_most_unit_count_plus_one_squiggles
+    {unit_count : ℕ}
+    {leak : ℝ}
+    (leak_le_one : leak ≤ 1)
+    (gains : Fin unit_count → ℝ)
+    (weights : Fin unit_count → ℝ)
+    (biases : Fin unit_count → ℝ)
+    (output_bias : ℝ)
+    {checkpoints : ℕ → ℝ}
+    {level : ℝ}
+    {squiggle_count : ℕ}
+    (makes_squiggles : MAKES_SQUIGGLES
+      (GET_LEAKY_LAYER leak gains weights biases output_bias)
+      checkpoints level squiggle_count) :
+    let squiggle_limit := unit_count + 1
+    squiggle_count ≤ squiggle_limit := by
+```
+
+An earlier proof, `leaky_layer_makes_at_most_unit_count_plus_two_squiggles`, gives `K + 2` by way of the split above: the
+leaks of all the units add up to one straight line, which one more ReLU unit draws.
 
 **The stack** (`leaky_tent_is_the_tent`, `leaky_tent_stack_makes_two_to_the_layers_squiggles`). Two leaky units fold like
 the tent: from zero on,
@@ -159,6 +222,42 @@ because `leaky_relu(z) + leaky_relu(-z) = (1 - leak) × |z|`. So a stack of `d` 
 **What it says.** A leak changes nothing in the count: one layer is linear, the stack is exponential, both as for ReLU. What a
 leak does change is training (a leaky unit has a slope everywhere, so it never goes dead: `leaky_relu_always_rises`), and
 that is a question for the notebook, not for these theorems.
+
+## Part 7: a sum of sines. The frequency and the units pay together (**proved**)
+
+**Model.** `bias + sum over j < K of amplitude_j × sin(frequency_j × x + phase_j)`, with every frequency in `[0, W]`. The level
+is the bias.
+
+**Theorem.** `squiggle_count` squiggles along checkpoints that span a length `L` need `squiggle_count < 2K (⌊W L / π⌋ + 1)`.
+
+```lean
+theorem a_sum_of_waves_makes_fewer_squiggles_than_twice_the_waves_per_half_turn
+    {wave_count : ℕ}
+    (amplitudes : Fin wave_count → ℝ)
+    (frequencies : Fin wave_count → ℝ)
+    (phases : Fin wave_count → ℝ)
+    {largest_frequency : ℝ}
+    (frequencies_nonneg : ∀ wave, 0 ≤ frequencies wave)
+    (frequencies_le : ∀ wave, frequencies wave ≤ largest_frequency)
+    (largest_nonneg : 0 ≤ largest_frequency)
+    {checkpoints : ℕ → ℝ}
+    {squiggle_count : ℕ}
+    (makes_squiggles : MAKES_SQUIGGLES
+      (GET_SINE_SUM amplitudes frequencies phases)
+      checkpoints 0 squiggle_count) :
+    let length := checkpoints squiggle_count - checkpoints 0
+    let half_turn_count := ⌊largest_frequency * length / π⌋₊ + 1
+    let squiggle_limit := 2 * wave_count * half_turn_count
+    squiggle_count < squiggle_limit := by
+```
+
+It is true because on a stretch shorter than `π / W` each wave accounts for at most two changes of sign: the operation
+`f'' + w² f` removes the wave of frequency `w` and, by Rolle's theorem used twice, loses at most two sign changes
+(`rolle_twice_loses_at_most_two_sign_changes`). Cutting the stretch into pieces shorter than `π / W` gives the bound.
+
+**What it does not say.** The bound multiplies the number of waves by the frequency. A sharper bound where the two add,
+about `2K + W L / π`, is Pólya's bound on the zeros of an exponential sum (**recollected**, not proved here). For one wave,
+Part 4 is sharper by a factor of about 2.
 
 ## What the numbers say (**measured**, one seed)
 
@@ -178,12 +277,30 @@ The table above explains the first two rows: 24 squiggles need about 24 steps or
 store them (Parts 3 and 6) and training did not find it. The last two rows are targets with as many features as units, where the unit
 with the matching shape wins.
 
+The graphs below are drawn by the [notebook](sine_against_relu_and_steps.ipynb) from the same runs (**measured**, one seed).
+
+![Error on fresh points for each model on four targets, as bars](targets-fresh-error.png)
+
+*The table above as bars.*
+
+![The fitted lines of each model on each of the four targets](targets-fits.png)
+
+*What each model drew. The flat, straight and smooth pieces of the diagram at the top are what tells the columns apart.*
+
+![Three panels of error against the number of parameters on data with no pattern](fitted-no-pattern.png)
+
+*Data with no pattern, fitted at equal parameter count.*
+
+![Training error of the best single sine as the frequency budget grows, beside the error after rounding the frequency](one-sine-frequency-budget.png)
+
+*One sine: the frequency pays (Part 4).*
+
 ## What is not shown
 
-- **The ceiling for the ReLU stack** in Lean (Part 3). It needs a count of straight pieces under sums and compositions.
-- **That `K` steps reach `K` squiggles** in Lean (Part 1, argued by an example).
-- **Sums of sines.** Part 4 is one wave. For a sum of `K` waves the number of crossings is bounded by the largest frequency
-  and `K` together (recollected; not attempted).
+- **The sharp bound for a sum of sines** (Part 7). The additive bound needs the argument principle, or an argument about
+  exponential sums that was not found here.
+- **That the ceilings are reached.** The stack ceiling `(w + 1)^d` is not shown to be attained for any `w`, and the leaky
+  layer's `K + 1` and the sum of sines' bound have no matching example in Lean.
 - **More than one input.** Along a line the step and ReLU counts carry over as in `SwiGLUTrade.lean`; not done for steps.
 - **Any claim about training.** The theorems count what can be stored. What gradient descent finds is measured only, on one
   seed and one recipe.
@@ -192,12 +309,13 @@ with the matching shape wins.
 
 ## Our contributions
 
-The counting results are known ones or short consequences of them; what is original here are predictions of the notebook that failed.
+The counting results are known ones or short consequences of them; what is original here are predictions of the notebook that failed, and proofs written in Lean.
 
 - **Negative result.** At 16 units and on data with no pattern, fitted sines were predicted to have an error below 1.0 outside the training range. It was 2.87, one seed. **failed**.
 - **Negative result.** On the same data, the exact best step functions were predicted to have a training error no more than 0.01 above the sines at every number of units. At 1 and 2 units they were more than 0.01 above (0.315 against 0.301 at 1 unit), one seed. **failed**.
 - **Negative result.** On a smooth wave, sines were predicted to fit below 0.05 and each of the other three models above 0.3. The sines did, but the exact best step functions reached 0.294, one seed. **failed**.
-- **Known.** Depth separation: a stack of small layers makes exponentially more oscillations than one layer of the same size (Telgarsky, 2016). The bounds here for ReLU and leaky ReLU are cases of this, proved in Lean.
+- **Known.** Depth separation: a stack of small layers makes exponentially more oscillations than one layer of the same size (Telgarsky, 2016). The bounds here for ReLU and leaky ReLU are cases of this, proved in Lean, and so is the ceiling on the squiggles of a ReLU stack. **proved**.
+- **Known.** A sum of sines has a number of sign changes bounded by its largest frequency and the number of terms (Rolle's theorem applied repeatedly); the weaker, multiplicative form is proved here. **proved**.
 - **Known.** One sine with a free frequency can oscillate any number of times, and the price is paid in the precision of the frequency; a textbook example of a model with few parameters and unbounded capacity.
 - **Known.** A network whose first layer is step units changes its output at most once per unit, since everything later sees only those outputs.
 

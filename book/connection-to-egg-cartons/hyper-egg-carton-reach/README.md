@@ -1,7 +1,8 @@
 # The egg carton with no dominant term: closer, in distribution
 
 **In the repository:**
-[`HyperEggCartonReach.lean`](../the-egg-carton/HyperEggCartonReach.lean); the
+[`HyperEggCartonReach.lean`](../the-egg-carton/HyperEggCartonReach.lean) and
+[`HyperEggCartonFold.lean`](../the-egg-carton/HyperEggCartonFold.lean); the
 egg carton is in the chapter [The egg carton](../the-egg-carton/README.md) and [`egg-carton.md`](../the-egg-carton/README.md);
 the plan is "Priority 2" of [the proposal of 8 Dec 2026](../../proposals/proposal-20261208.md).
 
@@ -78,12 +79,15 @@ theorem squeezing_divides_the_reach_and_keeps_the_share
     let plain_carton := MAKE_RANDOM_HYPER_EGG_CARTON amplitude frequency
     let squeezed_carton := MAKE_RANDOM_HYPER_EGG_CARTON amplitude
       (fun term axis => squeeze_factor * frequency term axis)
-    squeezed_carton.prior
+    let squeezed_share :=
+      squeezed_carton.prior
         (GET_PHASES_THAT_REACH amplitude
           (fun term axis => squeeze_factor * frequency term axis)
           point (reach / squeeze_factor) label)
-      = plain_carton.prior
-        (GET_PHASES_THAT_REACH amplitude frequency point reach label) := by
+    let plain_share :=
+      plain_carton.prior
+        (GET_PHASES_THAT_REACH amplitude frequency point reach label)
+    squeezed_share = plain_share := by
 ```
 
 **An example by hand.** Two inputs, two terms of amplitude 1 each (no dominant term), every
@@ -142,6 +146,79 @@ plus others is never hit. For 120 data points the smallest slack in the slope
 tax is +0.0920.
 
 
+## Folding every input fills the cube
+
+The plan's third question was whether a folding construction fills a `d`-cube. It does, and the
+construction is the plainest one: give every input its own copy of the fold layers of [depth
+makes folds](../../connection-to-the-wind-tunnel/folds/README.md). One tent layer is two ReLU neurons, so `L` layers on `d`
+inputs are `2 × d × L` neurons. Both statements are **proved** in
+[`HyperEggCartonFold.lean`](../the-egg-carton/HyperEggCartonFold.lean).
+
+In the first, the network has one output for each input.
+
+> Take any point of the cube and any target point of the cube. Moving every coordinate of the
+> point by at most `1 / 2^L` is enough to make the network output the target.
+
+```lean
+theorem folding_every_coordinate_fills_the_cube_within_one_over_two_to_the_layers
+    [Fintype Axis]
+    (layer_count : ℕ)
+    (point target : Axis → ℝ)
+    (point_in_cube : ∀ axis, point axis ∈ Set.Icc (0 : ℝ) 1)
+    (target_in_cube : ∀ axis, target axis ∈ Set.Icc (0 : ℝ) 1) :
+    let max_shift : ℝ := 1 / 2 ^ layer_count  -- it does not depend on the number of inputs
+    ∃ warped : Axis → ℝ,
+      (∀ axis, warped axis ∈ Set.Icc (0 : ℝ) 1)
+      ∧ dist point warped ≤ max_shift
+      ∧ FOLD_EVERY_COORDINATE layer_count warped = target := by
+```
+
+In the second, the network has one output: the product of the folded waves `2 × tent - 1`, which
+is an egg carton with triangle waves in place of sines.
+
+> Take any point of the cube and any label from -1 to 1. Within `1 / 2^L` of the point, in every
+> coordinate, there is a place where the product equals the label.
+
+```lean
+theorem the_folded_egg_carton_takes_every_value_within_one_over_two_to_the_layers_of_every_point
+    [Fintype Axis] [Nonempty Axis]
+    (layer_count : ℕ)
+    (point : Axis → ℝ)
+    (label : ℝ)
+    (point_in_cube : ∀ axis, point axis ∈ Set.Icc (0 : ℝ) 1)
+    (label_in_band : label ∈ Set.Icc (-1 : ℝ) 1) :
+    let max_shift : ℝ := 1 / 2 ^ layer_count
+    ∃ warped : Axis → ℝ,
+      (∀ axis, warped axis ∈ Set.Icc (0 : ℝ) 1)
+      ∧ dist point warped ≤ max_shift
+      ∧ EVALUATE_FOLDED_EGG_CARTON layer_count warped = label := by
+```
+
+**Why it is true.** The layers cut each input into `2^L` pieces of width `1 / 2^L` and send each
+piece onto the whole interval. A coordinate never has to leave its piece, and the coordinates do
+not interact, so the largest move does not grow with `d`. For the product, send every input but
+one to a crest, where its factor is 1, and send the remaining one to where its factor is the label.
+
+![Diagram, drawn by the notebook from the formulas, two inputs and two fold layers: on the left the unit square cut into sixteen cells of width one quarter with a point and a moved point in the same cell; on the right the outputs, where the moved point lands on the target and the point does not.](folded-carton-diagram-cells.png)
+
+**An example by hand.** `L = 1`, two inputs, point `(0.3, 0.8)`, target `(0.4, 0.9)`. One tent
+layer is `2x` up to one half and `2 - 2x` after it. The first coordinate stays in the lower half,
+so it moves to `0.4 / 2 = 0.2`. The second stays in the upper half, so it moves to
+`1 - 0.9 / 2 = 0.55`. The moves are 0.1 and 0.25, both at most one half.
+
+**Measured** ([`folded_carton.ipynb`](folded_carton.ipynb), [predictions](PREDICTIONS-folded-carton.md)
+written first, all three hold, one seed): for `d` up to 100 and `L` up to 8 the largest move times
+`2^L` was 0.998, the output matched the target to `1.4e-14`, and without the move the median error
+of a coordinate was at least 0.28.
+
+![Graph of measured numbers, lower is better: the largest move of a coordinate over 1000 random pairs on a logarithmic axis against the number of fold layers from 1 to 8, for 1, 3 and 100 inputs, all on the dashed line 1 over 2 to the L.](folded-carton-largest-move.png)
+
+**What it does not say.** The distance is the largest difference of a coordinate; the Euclidean
+distance can be `√d` times as large. The fold weights are chosen, not trained.
+
+> **Key takeaway.** Folding each input separately fills the cube with a move per coordinate that
+> does not depend on the number of inputs, at a cost of `2 × d × L` neurons.
+
 ## The four claims for more than two inputs
 
 The same table for the hyper egg carton of [More than two inputs](#more-than-two-inputs): a term is a product of one wave
@@ -183,8 +260,6 @@ The notebook checks three inputs.
 - **Measurability.** The Lean statement is an equality of the measures of two sets of draws,
   and holds for the outer measure whether or not the sets are measurable. It does not say the
   nearest distance is a measurable function of the draw.
-- **The plan's third question,** whether a folding construction fills a `d`-cube, is still
-  **open**.
 
 ## Our contributions
 
@@ -195,3 +270,4 @@ and the statements for any number of inputs are checked in Lean.
   dominant term, for any finite number of inputs; the proof checked by Lean
   (`squiggly_line_theorem_for_the_hyper_egg_carton`) was written for this book. **proved**.
 - **Known.** A sum of waves with independent uniform phases has the same distribution at every point (stationarity), and multiplying every frequency by a factor divides every distance across by that factor. Both are textbook facts about random-phase fields, checked here in Lean. **proved**.
+- **Known.** Fold layers on every input pass within `1 / 2^L`, per coordinate, of any target in the cube, for any number of inputs: the one-input statement used once for each coordinate. Checked here in Lean. **proved**.

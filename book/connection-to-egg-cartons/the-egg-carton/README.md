@@ -331,6 +331,135 @@ The notebook checks three inputs.
 | Edge of stability | open | Nothing with more than two inputs is trained in the book. For two inputs the question is asked of [double descent for the egg carton](../../connection-to-egg-cartons/double-descent-egg-carton/README.md). The page of the habit is [the edge of stability](../../connection-to-how-training-works/edge-of-stability/README.md). |
 | Same kernel | open | Nothing with more than two inputs is trained in the book. For two inputs the question is asked of [double descent for the egg carton](../../connection-to-egg-cartons/double-descent-egg-carton/README.md). The page of the habit is [same kernel](../../connection-to-similarity-and-counting/same-kernel-early-access/README.md). |
 
+## A kink on a one-line egg carton
+
+This section is a side road, on a physics curve that lives on an egg carton. The physics in it is
+**recollected**. The calculus of the continuous chain is **proved** in [`Kink.lean`](Kink.lean), and a
+chain of separate beads is **measured** in [`the_kink.ipynb`](the_kink.ipynb).
+
+**The chain.** Cut the carton along one line and keep the wave that is left, raised so that its
+lowest point is at height 0: `1 - cos(position)`. It is one wave of this page with amplitude 1,
+frequency 1 and a fixed phase, plus 1. Its dimples are at the positions 0, one full turn, two full
+turns, and so on. Now lay a chain of beads on it, each bead joined to the next by a spring. A bead
+pays the carton's height where it rests, and a spring pays half of its squared stretch. In the limit
+of many close beads this is the **sine-Gordon** model, and with separate beads it is the
+**Frenkel-Kontorova** model of a dislocation, a fault in a crystal (**recollected**).
+
+**The kink.** Write `position(x)` for where the bead at place `x` along the chain rests. A still chain
+has `position'' = sin(position)`: the pull of the two springs balances the slope of the carton. One
+solution is
+
+```
+position(x) = 4 × arctan(exp(x))
+```
+
+It is near 0 far to the left and near one full turn (about 6.283 radians) far to the right, and
+half way, at `x = 0`, it is 3.14 radians, on the ridge between the two dimples. Its slope is
+`2 / cosh(x)`, at most 2 radians per unit of chain. Put the slope back in: the spring price and the
+carton price are equal at every place, both `2 / cosh(x)^2`, and the two together add up to 8 over
+the whole chain (energy, no unit). This shape that steps from one dimple to the next is a **kink**,
+the still form of a **soliton**.
+
+**Proved in Lean.** The formula is a still position of the continuous chain, and it goes from one
+dimple to the next.
+
+```lean
+theorem the_kink_solves_the_still_chain_equation (input : ℝ) :
+    let slope := deriv MAKE_KINK
+    HasDerivAt slope (sin (MAKE_KINK input)) input := by
+```
+
+```lean
+theorem the_kink_goes_from_one_dimple_to_the_next :
+    Tendsto MAKE_KINK atBot (𝓝 0) ∧ Tendsto MAKE_KINK atTop (𝓝 (2 * π)) := by
+```
+
+It is true because the slope of the formula is `2 sin(position / 2)`, and differentiating that once
+more gives `sin(position)`.
+
+**No step is cheaper.** The height of the carton is `1 - cos(position) = 2 sin(position / 2)^2`, so
+the cost at one place is a square, `(|slope| - 2 |sin(position / 2)|)^2 / 2`, plus
+`2 |sin(position / 2)| |slope|`. The second part is the **travel** of the curve (how far its output
+moves, added up along the input) with each radian weighted by `2 |sin(position / 2)|`: a radian
+travelled on the ridge costs 2 and a radian in a dimple costs nothing. That weighted travel is at
+least the change of `-4 cos(position / 2)`, so from one dimple to the next it is at least 8, however
+the curve gets there. This is the **Bogomolny bound** (the standard name, recollected).
+
+```lean
+theorem the_cost_of_a_stretch_is_at_least_its_weighted_travel
+    {curve slope : ℝ → ℝ}
+    (has_slope : ∀ input, HasDerivAt curve (slope input) input)
+    (slope_is_continuous : Continuous slope)
+    {start finish : ℝ}
+    (start_le_finish : start ≤ finish) :
+    let height := fun input => -4 * cos (curve input / 2)
+    let weighted_travel :=
+      ∫ input in start..finish, 2 * |sin (curve input / 2)| * |slope input|
+    let cost :=
+      ∫ input in start..finish, GET_CHAIN_COST_DENSITY curve slope input
+    height finish - height start ≤ weighted_travel
+      ∧ weighted_travel ≤ cost := by
+```
+
+```lean
+theorem no_step_to_the_next_dimple_costs_less_than_eight
+    {curve slope : ℝ → ℝ}
+    (has_slope : ∀ input, HasDerivAt curve (slope input) input)
+    (slope_is_continuous : Continuous slope)
+    (starts_in_a_dimple : Tendsto curve atBot (𝓝 0))
+    (ends_in_the_next : Tendsto curve atTop (𝓝 (2 * π)))
+    (cost_is_finite : Integrable (GET_CHAIN_COST_DENSITY curve slope)) :
+    8 ≤ ∫ input, GET_CHAIN_COST_DENSITY curve slope input := by
+```
+
+```lean
+theorem the_kink_costs_exactly_eight :
+    let cost := GET_CHAIN_COST_DENSITY MAKE_KINK GET_KINK_SLOPE
+    Integrable cost ∧ ∫ input, cost input = 8 := by
+```
+
+**Proved**, for curves with a continuous slope. A curve of infinite cost is left out by the
+hypothesis `cost_is_finite`. Not shown in Lean: that the kink and its shifts are the only curves that
+cost 8.
+
+The page [The shortest trip](../../fundamentals-the-shortest-trip/the-shortest-trip/README.md) has
+theorems that training moves no farther than it must. Those measure the travel of the **weights**
+with every direction weighted alike (`moving_along_the_features_is_moving_least`). The bound here
+measures the travel of the **output**, weighted by where it is. The two share the idea of a least
+journey, and neither follows from the other.
+
+**Separate beads (measured).** A chain of beads with ends held at 0 and at one full turn was let
+settle from a straight ramp, with the predictions written first
+([`PREDICTIONS-kink.md`](PREDICTIONS-kink.md), one run each, no noise). With spacing 0.1 the settled
+chain is within 0.00074 radians of the formula at every bead and costs 7.9989; halving the spacing
+from 0.2 to 0.1 divided the difference by 4.02. The fourth prediction **failed**: at spacing 2 the
+largest difference was 0.023 radians, not at least 0.1. The straight ramp keeps one bead on the
+ridge by symmetry, so that run shows a still chain, not necessarily the cheapest one.In a run added after that failure, which therefore decides
+nothing about it, the middle bead was nudged 0.01 radians off the ridge first: at spacing 2 the chain
+settled 0.39 radians from the formula and cost 6.84. So the bound of 8 is a fact about the continuous
+chain and not about separate beads.
+
+![Left: a curve from 0 up to a full turn between two dotted lines at the dimples, with beads at spacing 0.5 and 2 lying close to it. Right: on logarithmic axes the largest difference and the gap between the cost and 8 grow with the square of the spacing up to spacing 1](the-kink-settled-chain.png)
+
+**In the words of this page.** Read `x` as an input and `position(x)` as a model's output. Then the
+carton lies over the **output**, not over the input: it is a penalty that prefers outputs at whole
+turns. The springs are a penalty on the **slope**. The kink is the curve that pays least for going
+from one preferred output to the next when both penalties are charged, so it is a squiggly line with
+one step, whose width is set by the trade between the two prices.
+
+**What it is not.**
+
+- It is not an egg carton model. It is not a finite sum of waves, it has no random phase, and none of
+  the three claims of this page speaks about it.
+- It is not the surface of this page, which has two inputs and is the output. Here one wave is the
+  price, and the output is the chain's position.
+- It is not training. Nothing here says that gradient descent on a network finds this curve.
+- It is not moving. A soliton is a wave that travels without changing shape, and this is the one that
+  stands still.
+- The formula is for the continuous chain. A chain of separate beads follows it closely when the
+  springs are stiff compared with the carton (measured above); how far it can leave it with loose
+  springs is **open** here.
+
 ## Run it yourself
 
 The notebook `book/connection-to-egg-cartons/the-egg-carton/egg_carton.ipynb` samples the random
@@ -360,6 +489,9 @@ squeeze 1 divided by the squeeze drawn beside it.
 
 Run it with `jupyter nbconvert --to notebook --execute --inplace
 book/connection-to-egg-cartons/the-egg-carton/egg_carton.ipynb`.
+
+The chain of beads of the kink section has its own notebook, on the CPU:
+`python -m jupyter nbconvert --to notebook --execute --inplace book/connection-to-egg-cartons/the-egg-carton/the_kink.ipynb`.
 
 ## What is not shown
 
@@ -410,5 +542,9 @@ is its Lean proofs.
 - **New proof in Lean.** The theorem for sines for a random-phase sum of products of two sines with
   one dominant term; the proof checked by Lean (`squiggly_line_theorem_for_the_egg_carton`) was
   written for this book. **proved**.
+- **Known.** The still kink `4 × arctan(exp(x))` of the sine-Gordon equation and the Frenkel-Kontorova
+  chain, and the Bogomolny bound of 8 that it meets (recollected); the proofs checked by Lean
+  (`no_step_to_the_next_dimple_costs_less_than_eight`, `the_kink_costs_exactly_eight`) were written
+  for this book. **proved**.
 - **Known.** Sinusoidal features with random phases keep the same one-point distribution at
   every input.

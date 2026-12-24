@@ -47,16 +47,19 @@ theorem squeezed_dominant_hyper_egg_carton_covers_its_band
     (amplitude : Model Term)
     (frequency : Term → Axis → ℝ)
     (frequency_pos : ∀ term axis, 0 < frequency term axis)
-    (main : Term) (walk_axis : Axis)
+    (main : Term)
+    (walk_axis : Axis)
     {reach : ℝ}
     (reach_is_a_half_wave : ∀ axis, PI / frequency main axis ≤ reach)
-    {squeeze_factor : ℝ} (squeeze_pos : 0 < squeeze_factor)
+    {squeeze_factor : ℝ}
+    (squeeze_pos : 0 < squeeze_factor)
     (phases : HyperPhases Term Axis) :
-    COVERS_WITHIN
-      ((MAKE_SQUEEZED_HYPER_EGG_CARTON amplitude frequency
-        squeeze_factor).eval phases)
-      (reach / squeeze_factor)
-      (GET_DOMINANT_BAND amplitude main) :=
+    let squeezed_surface :=
+      (MAKE_SQUEEZED_HYPER_EGG_CARTON amplitude frequency
+        squeeze_factor).eval phases
+    let shorter_reach := reach / squeeze_factor  -- every distance is divided
+    let dominant_band := GET_DOMINANT_BAND amplitude main
+    COVERS_WITHIN squeezed_surface shorter_reach dominant_band :=
   squeezed_hyper_egg_carton_covers_its_band_within_a_shorter_reach amplitude
     frequency phases
     (dominant_term_hyper_egg_carton_covers_its_band amplitude frequency
@@ -73,7 +76,8 @@ theorem squiggly_line_theorem_for_the_hyper_egg_carton
     (frequency : Term → Axis → ℝ)
     (frequency_pos : ∀ term axis, 0 < frequency term axis)
     -- Given: the term that is larger than all the others together, an axis to walk along, and a reach.
-    (main : Term) (walk_axis : Axis)
+    (main : Term)
+    (walk_axis : Axis)
     {reach : ℝ}
     (reach_is_a_half_wave : ∀ axis, PI / frequency main axis ≤ reach)
     -- Given: a loss on the residual, such as `r ^ 2` or `|r|`.

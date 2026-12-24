@@ -25,11 +25,17 @@ import json
 import os
 import subprocess
 import sys
+import time
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from machine_lock import try_to_lock  # noqa: E402  (the same lock of the operating system as the machine locks)
 
 REPOSITORY = Path(__file__).resolve().parent.parent
 PAGE = REPOSITORY / "book" / "notes" / "theorem-index.md"
 TOOL = REPOSITORY / "scripts" / "find_theorem.py"
+SECONDS_BETWEEN_REFRESHES = 120
+HELD_LOCKS: list = []
 
 
 def list_sources() -> list[Path]:
@@ -62,6 +68,27 @@ def rewrite_page() -> bool:
     return PAGE.read_bytes() != text_before
 
 
+def is_another_refresh_running_or_recent() -> bool:
+    """True when this call should do nothing: another copy of this hook is rewriting the page now, or the page
+    was written less than SECONDS_BETWEEN_REFRESHES ago. With many agents editing at once, every edit started
+    its own rewrite and several ran side by side on every core (24 Dec 2026). A skipped rewrite is not lost:
+    the next edit after the wait makes it, and `find_theorem.py index --check` runs before a commit and in CI."""
+    if PAGE.exists() and time.time() - PAGE.stat().st_mtime < SECONDS_BETWEEN_REFRESHES:
+        return True
+    lock = REPOSITORY / ".git" / "theorem-index.lock"
+    try:
+        if not lock.exists():
+            lock.write_bytes(b"\0")
+        handle = open(lock, "r+b")
+    except OSError:
+        return False
+    if not try_to_lock(handle):
+        handle.close()
+        return True
+    HELD_LOCKS.append(handle)  # kept open, and so locked, until this process ends
+    return False
+
+
 def main() -> None:
     newer_sources = find_newer_sources()
     if "--explain" in sys.argv:
@@ -71,6 +98,8 @@ def main() -> None:
             print(f"  {name}")
         return
     if not newer_sources:
+        return
+    if is_another_refresh_running_or_recent():
         return
     if rewrite_page():
         message = ("book/notes/theorem-index.md was rewritten by a hook, because a Lean file or a "

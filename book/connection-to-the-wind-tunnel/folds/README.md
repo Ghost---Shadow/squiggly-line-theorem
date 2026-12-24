@@ -342,6 +342,8 @@ training runs with predictions written first, which have not been made.
 hidden layer needs about 31, one per corner. (3) Seven, since `2 ^ 7` is
 128.
 
+**Where it comes from** (recollected): that depth can make exponentially more pieces than width is [@telgarsky2016benefits].
+
 ## Our contributions
 
 One failed prediction and one set of measurements are original here; the theorems about folding are known.
@@ -351,5 +353,9 @@ One failed prediction and one set of measurements are original here; the theorem
 - **New proof in Lean.** Covering by composed tent maps and depth separation; the proofs checked by Lean (`nearest_distance_of_tent_layers_is_at_most_one_over_two_to_the_layers`, `depth_separation`) were written for this book. **proved**.
 - **Known.** The composed tent map makes 2^L pieces, and a shallow network needs exponentially many units to follow it (Telgarsky, 2016).
 - **Known.** The tent map is conjugate to angle doubling through the squared sine, a classical fact about the tent and logistic maps.
+
+## Bibliography
+
+- [@telgarsky2016benefits]
 
 Previous: [The egg carton transformer](../../connection-to-egg-cartons/the-egg-carton-transformer/README.md) · Next: [Double descent](../../connection-to-double-descent/double-descent/README.md)

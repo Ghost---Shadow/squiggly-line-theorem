@@ -263,6 +263,8 @@ error is `(1 + 1) ^ 2 = 4`, and `bias ^ 2 + variance = 1 + 1 = 2`. The
 theorem needs `noise_part_mean_zero`, and here the mean is 1, so the
 cross term does not vanish.
 
+**Where it comes from** (recollected): the bias and variance decomposition as used for networks [@geman1992bias], and ridge regression [@hoerl1970ridge].
+
 ## Our contributions
 
 Nothing new: this page restates the bias and variance trade-off of ridge regression in the
@@ -270,5 +272,10 @@ words of the book.
 
 - **Known.** The bias and variance decomposition (Geman, Bienenstock and Doursat 1992) for
   ridge regression, where the floor is the ridge penalty.
+
+## Bibliography
+
+- [@geman1992bias]
+- [@hoerl1970ridge]
 
 Previous: [Strong directions first](../../fundamentals-strong-directions-first/strong-directions-first/README.md) · Next: [Weight decay and early stopping](../../fundamentals-weight-decay-and-early-stopping/weight-decay-and-early-stopping/README.md)

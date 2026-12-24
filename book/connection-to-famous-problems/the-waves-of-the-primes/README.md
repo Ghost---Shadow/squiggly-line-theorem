@@ -595,6 +595,8 @@ the zeros of the zeta function. (5) Between 9.9 and 33.0 times longer,
 about ten to thirty times, measured for 2 to 5 primes and one tolerance.
 It says nothing about the zeta function itself.
 
+**Where it comes from** (recollected): Kronecker's theorem [@kronecker1884approximation], Voronin's universality theorem [@voronin1975universality] and Bagchi's restatement of the Riemann hypothesis [@bagchi1981universality].
+
 ## Our contributions
 
 The number theory on this page is known; what it adds is a tie to the book's covering condition, with proofs in Lean.
@@ -613,5 +615,11 @@ The number theory on this page is known; what it adds is a tie to the book's cov
   **proved**.
 - **Known.** Kronecker's theorem (1884), Voronin's universality theorem (1975) and Bagchi's
   restatement of the Riemann hypothesis (1981), the last two cited and not proved here.
+
+## Bibliography
+
+- [@kronecker1884approximation]
+- [@voronin1975universality]
+- [@bagchi1981universality]
 
 Previous: [Mixing: graphs, noise schedules and guidance](../../connection-to-ensembles-and-diffusion/mixing/README.md) · Next: [Parity is a zigzag](../parity-is-a-zigzag/README.md)

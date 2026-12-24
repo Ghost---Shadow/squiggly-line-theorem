@@ -599,7 +599,7 @@ nearer than every digit of its own, and that happens in a share of cases that
 the law says nothing about. Why that share has the exponent it has, and not
 another, is **open**.
 
-![Left: squared training error of a solved readout against its width, under the limit bound squared over width. Right: the share of wrong digits falls much faster than the miss of two targets with a slope limit on the same digits.](width-and-digits-exponents.png)
+![Left: squared training error of a solved readout against its width, under the limit bound squared over width; the value at width 640, 2e-31, is off the scale and drawn as a triangle on the floor of the axis. Right: the share of wrong digits falls much faster than the miss of two targets with a slope limit on the same digits.](width-and-digits-exponents.png)
 
 > **Key takeaway.** Real data has a much smaller dimension than its pixel
 > count, and its error can fall much faster than the worst case. Both are

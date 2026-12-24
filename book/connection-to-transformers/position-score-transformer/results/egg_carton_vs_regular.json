@@ -4,19 +4,19 @@
    "learned": 73440,
    "sinusoidal": 71328,
    "rotary": 71328,
-   "egg carton": 71840
+   "position-score": 71840
   },
   "B": {
    "learned": 74400,
    "sinusoidal": 71328,
    "rotary": 71328,
-   "egg carton": 71840
+   "position-score": 71840
   },
   "C": {
    "learned": 73440,
    "sinusoidal": 71328,
    "rotary": 71328,
-   "egg carton": 71840
+   "position-score": 71840
   }
  },
  "V1": {
@@ -31,7 +31,7 @@
  "V2": {
   "rows": {
    "A": {
-    "egg_median": 700.0,
+    "position_score_median": 700.0,
     "best_regular_median": 100.0,
     "ratio": 7.0,
     "within_factor_2": false,
@@ -39,7 +39,7 @@
     "slower_than_2x": true
    },
    "B": {
-    "egg_median": 1600.0,
+    "position_score_median": 1600.0,
     "best_regular_median": 100.0,
     "ratio": 16.0,
     "within_factor_2": false,
@@ -47,7 +47,7 @@
     "slower_than_2x": true
    },
    "C": {
-    "egg_median": 500.0,
+    "position_score_median": 500.0,
     "best_regular_median": 300.0,
     "ratio": 1.6666666666666667,
     "within_factor_2": true,
@@ -67,12 +67,12 @@
    "learned": 0.491123297275641,
    "sinusoidal": 0.5587511446886447,
    "rotary": 0.9973654275412088,
-   "egg carton": 0.4971239697802197
+   "position-score": 0.4971239697802197
   },
   "learned_below_0.10": false,
   "rotary_above_0.90": true,
-  "rotary_minus_egg": 0.500241457760989,
-  "egg_below_rotary_by_more_than_0.10": true,
+  "rotary_minus_position_score": 0.500241457760989,
+  "position_score_below_rotary_by_more_than_0.10": true,
   "holds": false,
   "stop_rule_triggered": false
  },
@@ -628,7 +628,7 @@
      1.0
     ]
    },
-   "egg carton": {
+   "position-score": {
     "0": [
      0.029937744140625,
      0.173736572265625,
@@ -1154,7 +1154,7 @@
      1.0
     ]
    },
-   "egg carton": {
+   "position-score": {
     "0": [
      0.0318859011627907,
      0.13826308139534885,
@@ -1680,7 +1680,7 @@
      0.9991455078125
     ]
    },
-   "egg carton": {
+   "position-score": {
     "0": [
      0.029052734375,
      0.2674560546875,
@@ -1854,7 +1854,7 @@
      1.0
     ]
    },
-   "egg carton": {
+   "position-score": {
     "steps_to_0.95": [
      700,
      700,
@@ -1908,7 +1908,7 @@
      1.0
     ]
    },
-   "egg carton": {
+   "position-score": {
     "steps_to_0.95": [
      1300,
      1600,
@@ -1962,7 +1962,7 @@
      0.9991455078125
     ]
    },
-   "egg carton": {
+   "position-score": {
     "steps_to_0.95": [
      600,
      400,
@@ -1993,7 +1993,7 @@
    0.9950045072115384,
    0.9972527472527473
   ],
-  "egg carton": [
+  "position-score": [
    0.49595424107142855,
    0.49209628262362637,
    0.5033213856456044

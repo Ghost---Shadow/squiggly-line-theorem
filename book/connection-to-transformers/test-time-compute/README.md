@@ -1,6 +1,6 @@
 # Test-time compute: three ways to spend more on one question
 
-**Proofs:** [`TestTimeCompute.lean`](TestTimeCompute.lean), with [`LoopedNetworks.lean`](../looped-transformers/LoopedNetworks.lean), [`Amplification.lean`](../../connection-to-double-descent/amplification/Amplification.lean) and [`Averaging.lean`](Averaging.lean), and [`TestTimeOpen.lean`](TestTimeOpen.lean).
+**Proofs:** [`TestTimeCompute.lean`](TestTimeCompute.lean), with [`LoopedNetworks.lean`](../looped-transformers/LoopedNetworks.lean), [`Amplification.lean`](../../connection-to-double-descent/amplification/Amplification.lean) and [`Averaging.lean`](Averaging.lean), [`TestTimeOpen.lean`](TestTimeOpen.lean) and [`TurnsAtTestTime.lean`](TurnsAtTestTime.lean).
 **Experiments:** [`test_time_compute.ipynb`](test_time_compute.ipynb), [`ttc_network_samples.ipynb`](ttc_network_samples.ipynb).
 
 > **Why it matters.** Extra computation on one question can reduce some errors and not others. This page
@@ -12,8 +12,8 @@
 > A trained model can spend more computation on one question in three ways: run more
 > loops, take more steps before it answers, or draw more samples and combine them. Samples
 > that are averaged lose their noise and keep their bias. Samples that are checked fail
-> together with a chance that falls geometrically, if there is a checker. Loops and steps
-> are the only ones of the three that can add squiggles.
+> together with a chance that falls geometrically, if there is a checker. Averaging adds no
+> slope; a vote or a checker can add turns that no single sample has.
 
 **How to read this page.** Section 1 is the picture and the names. Sections 2 to 4 are the
 samples: averaged, voted on, checked. Each theorem has its statement in plain words and in
@@ -169,7 +169,7 @@ In the example with `c = 0.25`: the error goes to `0.01 + 0.04 × 0.25 = 0.02`, 
 samples are drawn. (**Recollected:** this is the formula behind random forests, where the
 trees are made different on purpose so that `c` is small.)
 
-### Averaging adds no squiggle
+### Averaging adds no slope
 
 The average of several curves is never steeper than the steepest of them (**proved**,
 `average_slope_is_at_most_steepest_member`,
@@ -400,10 +400,51 @@ model are not in it.
 | Loops that shrink | distance `Kᵏ` times the first: geometric | a wrong resting point of the layer | a layer that shrinks, with the input fed in |
 | Loops that fold, and steps | squiggles double per loop | nothing in principle; it pays in slope, so input errors double too | a layer that folds |
 
-**What this says, in the book's terms** (**argued** from the theorems above). The squiggly
-line theorem says a curve gets near scattered targets by being steep. Of the three forms,
-only loops and steps make the model's curve steeper at test time. Samples do not: their
-average is no steeper than they are. So:
+**What this says, in the book's terms.** The squiggly line theorem says a curve gets near
+scattered targets by being steep. Averaging cannot make the model's curve steeper at test time:
+the average is no steeper than its steepest member (**proved**). It is tempting to add that only
+loops and steps can add squiggles. That reading **failed** (proved false):
+
+- A **checker** that picks among flat samples `0, 1/count, ..., 1` follows any curve between 0
+  and 1 to within `1 / (2 × count)`, however often it turns.
+
+```lean
+theorem a_checker_over_flat_samples_follows_any_curve
+    {Inputs : Type*} (target : Inputs → ℝ) (count : ℕ) (count_pos : 0 < count)
+    (target_in_range : ∀ x, 0 ≤ target x ∧ target x ≤ 1) :
+    ∃ picked : Inputs → ℕ, ∀ x,
+      picked x ≤ count ∧
+      |(picked x : ℝ) / count - target x| ≤ 1 / (2 * count) ∧
+      ∀ other ≤ count, |(picked x : ℝ) / count - target x| ≤ |(other : ℝ) / count - target x| := by
+```
+
+- A **vote** of three answers that each change once can change three times.
+
+```lean
+theorem a_vote_can_change_its_answer_more_often_than_any_voter :
+    let first  := fun x : ℝ => if 1 < x then (1 : ℝ) else 0
+    let second := fun x : ℝ => if x < 2 then (1 : ℝ) else 0
+    let third  := fun x : ℝ => if 3 < x then (1 : ℝ) else 0
+    Monotone first ∧ Antitone second ∧ Monotone third ∧
+      (∀ x, MAJORITY_OF_THREE x = if 2 ≤ first x + second x + third x then 1 else 0) ∧
+      MAJORITY_OF_THREE 0 = 0 ∧ MAJORITY_OF_THREE 1.5 = 1 ∧
+      MAJORITY_OF_THREE 2.5 = 0 ∧ MAJORITY_OF_THREE 4 = 1 := by
+```
+
+- An **average** adds no slope, but it can add turns: a curve that only rises and one that only
+  falls can average to a curve that turns twice.
+
+```lean
+theorem an_average_of_curves_with_no_turn_can_turn_twice :
+    let rising  := fun x : ℝ => x ^ 3
+    let falling := fun x : ℝ => -3 * x
+    let average := fun x : ℝ => (rising x + falling x) / 2
+    Monotone rising ∧ Antitone falling ∧
+      average (-2) < average (-1) ∧ average 1 < average (-1) ∧ average 1 < average 2 := by
+```
+
+What a fold in a loop does that sampling does not is to add squiggles from the same parameters
+with no checker to know the target. The checker has to hold the shape of the target itself. So:
 
 - If the model is **noisy but right on average**, draw more samples and average them.
 - If the model is **sometimes right and a checker exists**, draw more tries. This is the
@@ -502,7 +543,7 @@ written before the run; **measured**):
 | | Prediction | Measured, three seeds | Verdict |
 |---|---|---|---|
 | N1 | the average sample differs from dropout off by more than 5% of the sample variance | 6.4%, 4.5%, 5.5% | **failed** (one seed) |
-| N2 | check: error of the average of `k` samples is `bias² + v / k` | within 0.1% | held |
+| N2 | check: error of the average of `k` samples is `bias² + v / k` | within 0.1% | held, but true by construction: independent samples, with the bias and `v` taken from the same samples (at `k = 1` an identity), so no evidence |
 | N3 | best of 64 with an exact checker is below a third of the error of the average of 64 | 0.08, 0.15, 0.07 of it | held |
 | N4 | the vote of 101 agrees with the sign of the average on at least 95% | 99.5%, 99.8%, 100% | held |
 
@@ -560,7 +601,8 @@ For someone who has a trained model and a budget of computation for each questio
 - **A checker** turns samples into tries, and the chance that all fail falls
   geometrically. Questions of mixed difficulty fall more slowly than the average chance
   says.
-- **Loops and steps** are the forms that add squiggles. Samples cannot.
+- **Loops and steps** can add squiggles from the same parameters. An average of samples adds no
+  slope. A vote or a checker can add turns that no sample has.
 
 ## What is not shown
 
@@ -582,6 +624,13 @@ jupyter nbconvert --to notebook --execute --inplace book/connection-to-transform
 ## Our contributions
 
 The statements are textbook probability; the page adds one run with one failed prediction.
+
+- **New proof in Lean.** A checker over flat samples follows any curve in `[0, 1]`, a majority of three
+  can change more often than any voter, and an average of a rising and a falling curve can turn twice; the
+  proofs checked by Lean (`a_checker_over_flat_samples_follows_any_curve`,
+  `a_vote_can_change_its_answer_more_often_than_any_voter`,
+  `an_average_of_curves_with_no_turn_can_turn_twice`) were written for this book. **proved**. The facts are
+  elementary.
 
 - **Negative result.** The prediction that the share of questions failing all 16 tries would be at least
   3 times the figure from the average success chance **failed**: it was 1.35 times (one data set, one

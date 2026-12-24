@@ -3,6 +3,7 @@
 **In the repository:**
 [`CrossEntropy.lean`](../../fundamentals-the-perceptron-xor-and-no-free-lunch/perceptron/CrossEntropy.lean),
 [`PolicyGradient.lean`](PolicyGradient.lean),
+[`HardLabelFloors.lean`](HardLabelFloors.lean),
 note [`cross-entropy.md`](../cross-entropy/README.md).
 **You need:** the chapters [The kernel](../../why-networks-obey-it/the-kernel/README.md), [The shortest trip](../../fundamentals-the-shortest-trip/the-shortest-trip/README.md) and [The largest step](../../connection-to-how-training-works/the-largest-step/README.md).
 
@@ -177,9 +178,60 @@ exponential of its log.
   **argued**.
 - **Label smoothing gives the loss a floor.** This one is proved: for a
   label strictly between zero and one, a finite best score exists. Early
-  stopping and weight decay do real work here too (**argued**).
+  stopping and weight decay keep the score finite too, but not at the same
+  floor ([below](#three-floors-compared)).
 - **Policy gradient is a cross-entropy step weighted by the reward**
   (**recollected**: Williams 1992).
+
+## Three floors compared
+
+Take one weight and one example with input `input > 0` and the hard label "yes". The lead of the
+score is `input × weight`.
+
+**Weight decay** gives a finite lead at its lowest point, and the lead is larger for a larger input
+(**proved**). At rest `decay × lead = input² / (1 + exp lead)`, and the right side grows with the
+input.
+
+```lean
+theorem weight_decay_gives_a_larger_lead_to_a_larger_input
+    {small large decay small_weight large_weight : ℝ}
+    (small_pos : 0 < small) (small_lt_large : small < large) (decay_pos : 0 < decay)
+    (small_is_lowest : IsLocalMin
+      (fun weight => Real.log (1 + Real.exp (-(small * weight))) + decay / 2 * weight ^ 2)
+      small_weight)
+    (large_is_lowest : IsLocalMin
+      (fun weight => Real.log (1 + Real.exp (-(large * weight))) + decay / 2 * weight ^ 2)
+      large_weight) :
+    small * small_weight < large * large_weight := by
+```
+
+**Early stopping** gives a lead of at most `step_count × rate × input²`, again larger for a larger
+input (**proved** for `rate × input² ≤ 4`):
+
+```lean
+theorem stopping_early_gives_a_finite_lead_that_is_larger_for_a_larger_input
+    {small_push large_push : ℝ} (small_pos : 0 < small_push) (small_lt_large : small_push < large_push)
+    (large_at_most_four : large_push ≤ 4) (step_count : ℕ) (at_least_one : 0 < step_count) :
+    LEAD_AFTER_STEPS small_push step_count < LEAD_AFTER_STEPS large_push step_count ∧
+      LEAD_AFTER_STEPS large_push step_count ≤ step_count * large_push := by
+```
+
+**Label smoothing** sets the lead to `log (smoothed / (1 − smoothed))`, the same for every input
+(**proved**):
+
+```lean
+theorem label_smoothing_gives_every_input_the_same_lead
+    {input smoothed weight : ℝ} (input_pos : 0 < input) (below_one : smoothed < 1)
+    (lowest : IsLocalMin
+      (fun w => Real.log (1 + Real.exp (input * w)) - smoothed * (input * w)) weight) :
+    input * weight = Real.log (smoothed / (1 - smoothed)) := by
+```
+
+So all three stop the score from growing without limit, and only smoothing gives every example the
+same floor. The reading "early stopping and weight decay give the floor that label smoothing gives"
+**failed** (proved false for this model: weight decay and early stopping give the larger input the
+larger lead). The model has one weight per example. With shared weights the leads of the examples
+interact, and that case is **open**.
 
 ## How this meets the squiggly line
 
@@ -275,6 +327,12 @@ which is `ln 4`, about 1.39. It is finite, by `soft_label_has_a_finite_best_scor
 No new result: this page restates softmax classification with cross-entropy in the words of the book.
 
 - **New proof in Lean.** The gradient of cross-entropy with respect to the scores is prediction minus label; the proof checked by Lean (`cross_entropy_slope_is_prediction_minus_label`) was written for this book. **proved**.
+- **New proof in Lean.** With hard labels, weight decay and early stopping give a larger lead to a larger
+  input while label smoothing gives every input the same lead; the proofs checked by Lean
+  (`weight_decay_gives_a_larger_lead_to_a_larger_input`,
+  `stopping_early_gives_a_finite_lead_that_is_larger_for_a_larger_input`,
+  `label_smoothing_gives_every_input_the_same_lead`) were written for this book. **proved**. The facts are
+  elementary.
 - **Known.** Softmax and cross-entropy, label smoothing, and the policy gradient of REINFORCE (Williams, 1992).
 - **Known.** On separable data the weights grow and turn towards the widest margin (Soudry and others, 2018), and deep classifiers tend to be overconfident (Guo and others, 2017).
 

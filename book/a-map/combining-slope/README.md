@@ -198,11 +198,18 @@ proved here.
 2.72. Without skips the slope is at most `0.01 ^ 100`: the signal is
 gone.
 
+**Where it comes from** (recollected): the product of layer constants as a bound for a network is used in [@bartlett2017spectrally], and the residual layer is [@he2016deep].
+
 ## Our contributions
 
 Nothing new: this page restates how Lipschitz constants combine.
 
 - **Known.** The Lipschitz constant of a composition is at most the product of the constants, an average is at most as steep as its steepest member, and a residual layer whose branch has constant L has slope between 1 − L and 1 + L.
 - **Known.** A mixture with an input-dependent gate can be steeper than its experts.
+
+## Bibliography
+
+- [@bartlett2017spectrally]
+- [@he2016deep]
 
 Previous: [One factor, again and again](../one-factor/README.md) · Next: [Averages](../averages/README.md)

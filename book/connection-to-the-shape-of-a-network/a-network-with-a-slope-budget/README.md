@@ -1231,6 +1231,21 @@ weights, 2500 steps, each model at most 60 seconds.
   separates a stack with attention from the plain one, and the final numbers depend on where training stops.
   That both the transformer and the attention stack change in exactly the last of the 25 intervals is
   **unexplained**, and the run was not repeated: do not rest anything on L1 or on the size of the gap in L3.
+- **Three seeds, mostly cut by time** (**measured**, [`lookup_by_key_seeds.ipynb`](lookup_by_key_seeds.ipynb),
+  predictions in [PREDICTIONS-lookup-seeds.md](PREDICTIONS-lookup-seeds.md)). The same three models, seeds 0 to 2,
+  with a time cap for each. The card ran slower than in the first run: the transformer stopped at steps 1523, 1426
+  and 608, the attention stack at 2026, 2537 and 971, the plain stack at 544, 382 and 778. Seed 0 repeated the
+  first run's accuracies at every step it reached. **Held:** the plain stack stayed below 18 percent, and the
+  attention stack was above 95 percent at step 100, on all three seeds; at the steps all three models of a seed
+  reached (500, 300, 600) the gap was 83, 85 and 83 points, so L3 (at least 20) holds there. **Not tested:** L1,
+  and whether the fall at step 2500 repeats. Only one attention run got to step 2500 (seed 1, 99.6 percent, no
+  fall), and no transformer run did; up to where they stopped, all three transformers were below 19 percent. The
+  new predictions call a gap of 32 points an artefact if two seeds show more than 60 at the last step reached.
+  That is met, but those steps come long before the fall, where the first run also showed 83, so it says nothing
+  about step 2500.
+
+![Accuracy against training step over three seeds, one panel for each model: the attention stack is near 100 percent from step 100, the transformer and the plain stack stay below 19 percent, and most runs stop before step 2500.](lookup-by-key-seeds.png)
+
 - **L4, held.** The block divided by the number of the theorem (74.8 for a window of 48) is at chance after 500
   steps, which is all it got in the 60 seconds. The predictions gave every convolutional model the same number
   of steps and this one got a fifth of them, so L4 is not a fair comparison. A certified attention block that

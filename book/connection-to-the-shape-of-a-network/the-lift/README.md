@@ -256,7 +256,10 @@ outputs. The slope limit is shown to exist, without a formula for its size.
 ![Log-log plot of the largest and the average nearest distance to a random row of bumps against the squeeze. Both lie under the dashed line of half the spacing at every squeeze and fall as the squeeze grows, slowly at first.](a-random-row-of-bumps-gets-closer.png)
 
 **Measured** (the section on the random row in [`the_lift.ipynb`](the_lift.ipynb), one seed, bumps a third of the
-spacing wide): the largest nearest distance was 0.12 to 0.82 of half the spacing at squeezes 1 to 64.
+spacing wide): the largest nearest distance was 0.12 to 0.82 of half the spacing at squeezes 1 to 64. It fell
+from 0.37 to 0.040 (average 0.145 to 0.013), but the vertical error at the same data points did not fall: the
+largest stayed between 0.36 and 0.37 and the average between 0.13 and 0.15. The squeezed row passes close to a
+data point sideways; at the data point's own input it is as far off as before.
 Predictions in [`PREDICTIONS-the-lift-random-row.md`](PREDICTIONS-the-lift-random-row.md), held.
 
 ## The wave and the bump are one thing
@@ -394,6 +397,8 @@ conditions (**proved** above); the average distance and the warp for it are not 
 heights. They pay in slope: up to ten times steeper for the same
 heights. The wide ones can only with very large heights.
 
+**Where it comes from** (recollected): random Fourier features are [@rahimi2007random].
+
 ## Our contributions
 
 No new results on this page: the facts about feature maps are known, and it adds proofs in Lean, including that one bump does not meet the book's covering condition.
@@ -410,5 +415,9 @@ No new results on this page: the facts about feature maps are known, and it adds
   (`the_random_row_of_bumps_meets_the_conditions_of_the_theorem`) was written for this book. **proved**.
 - **Known.** Feature maps and the kernel trick, random Fourier features (Rahimi and Recht 2007),
   radial basis function networks and sinusoidal and rotary position signals.
+
+## Bibliography
+
+- [@rahimi2007random]
 
 Previous: [Parity is a zigzag](../../connection-to-famous-problems/parity-is-a-zigzag/README.md) · Next: [The slope of a network](../the-slope-of-a-network/README.md)

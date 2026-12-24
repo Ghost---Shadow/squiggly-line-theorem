@@ -520,7 +520,8 @@ Adam by 0.2 (**measured**).*
 ### Theorem 12. Inside Adam, the strength of the decay is rescaled away
 
 *In plain words:* add `decay × weight` to the gradient and Adam divides it away
-with everything else: the weight moves by `learning_rate` whatever `decay` is.
+with everything else: the weight moves by `learning_rate` whatever `decay` is,
+unless the gradient and the pull cancel exactly.
 
 **Rests on 1 theorem of the repository:** `adam_moves_every_coordinate_the_same_distance`.
 

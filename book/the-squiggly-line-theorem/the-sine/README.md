@@ -63,6 +63,12 @@ conjecture in the chapter [Two distances](../two-distances/README.md)
 | 3, the loss is flat | Learning: this is why it fails |
 | 4, a small shift fits any target | none: it is what the nearness does buy, the chapter [Nearness](../nearness/README.md) |
 
+**A note on claim 3.** It is stated for losses that read one input at a time (squared error, absolute
+error, any sum of one term per point). A loss that couples the points, the travel loss, is not covered by it;
+see [A loss that can see the squiggle](../the-blind-loss/README.md#a-loss-that-can-see-the-squiggle) in the
+chapter [What the loss cannot see](../the-blind-loss/README.md). There, too, a squigglier start did not have a
+smaller loss (**measured**).
+
 ### Questions the theorem does not ask
 
 The theorem trains nothing: its model is one sine with a random phase and a frequency dial. So a question about
@@ -480,6 +486,8 @@ measurement of the sine case. The theorem is the proof.
 far outside it, however fast it wiggles. In the experiment this shows up
 as a floor under the distance.
 
+**Where it comes from** (recollected): a random phase that makes the distribution of a sine the same at every input is the device behind random Fourier features [@rahimi2007random].
+
 ## Our contributions
 
 No new theorem: the parts are known, and what this page adds is putting them together as one
@@ -494,5 +502,9 @@ statement with a Lean proof.
   claims was written for this book. **proved**.
 - **Known.** A sine with a uniform random phase has the same one-point distribution at every
   input and every frequency, a textbook fact about stationary random processes.
+
+## Bibliography
+
+- [@rahimi2007random]
 
 Previous: [Preliminaries: the words, with pictures](../../front-and-back-matter/preliminaries/README.md) · Next: [Two distances](../two-distances/README.md)

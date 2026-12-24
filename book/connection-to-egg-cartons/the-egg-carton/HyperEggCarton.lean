@@ -57,7 +57,8 @@ noncomputable def GET_HYPER_EGG_CARTON_VALUE
   ∑ term,
     amplitude term
       * ∏ axis,
-          GET_CIRCLE_SINE (↑(frequency term axis * point axis) + phases term axis)
+          GET_CIRCLE_SINE
+            (↑(frequency term axis * point axis) + phases term axis)
 
 /-- The hyper egg-carton sum with uniformly random, independent phases. -/
 noncomputable def MAKE_RANDOM_HYPER_EGG_CARTON
@@ -66,7 +67,8 @@ noncomputable def MAKE_RANDOM_HYPER_EGG_CARTON
     RandomFunction (Axis → ℝ) where
   Param := HyperPhases Term Axis
   prior := Measure.pi fun _ => Measure.pi fun _ => AddCircle.haarAddCircle
-  eval phases point := GET_HYPER_EGG_CARTON_VALUE amplitude frequency phases point
+  eval phases point :=
+    GET_HYPER_EGG_CARTON_VALUE amplitude frequency phases point
   measurable_eval point := by
     unfold GET_HYPER_EGG_CARTON_VALUE
     refine Finset.measurable_sum _ fun term _ => ?_
@@ -136,7 +138,8 @@ theorem hyper_egg_carton_output_is_the_base_at_uniform_phases
       = egg_carton.prior.map (fun phases => egg_carton.eval phases point) :=
         rfl
     _ = egg_carton.prior.map
-          (GET_HYPER_EGG_CARTON_BASE (Axis := Axis) amplitude ∘ (shift + ·)) := by
+          (GET_HYPER_EGG_CARTON_BASE (Axis := Axis) amplitude
+            ∘ (shift + ·)) := by
         exact congrArg (fun function => egg_carton.prior.map function)
           eval_is_base_of_shifted
     _ = (egg_carton.prior.map (shift + ·)).map
@@ -196,8 +199,11 @@ theorem product_of_bounded_numbers_changes_by_at_most_the_sum_of_the_changes
     (factor other_factor : Axis → ℝ)
     (factor_bounded : ∀ axis, |factor axis| ≤ 1)
     (other_factor_bounded : ∀ axis, |other_factor axis| ≤ 1) :
-    |∏ axis, factor axis - ∏ axis, other_factor axis|
-      ≤ ∑ axis, |factor axis - other_factor axis| := by
+    let product_change :=
+      |∏ axis, factor axis - ∏ axis, other_factor axis|
+    let total_factor_change := ∑ axis, |factor axis - other_factor axis|
+    product_change ≤ total_factor_change := by
+  unfold_named_pieces
   classical
   -- Induction on the set of axes that are multiplied.
   have by_induction : ∀ axes : Finset Axis,
@@ -206,10 +212,11 @@ theorem product_of_bounded_numbers_changes_by_at_most_the_sum_of_the_changes
     intro axes
     induction axes using Finset.induction_on with
     | empty => simp
-    | insert new_axis axes new_axis_not_in ih =>
-      rw [Finset.prod_insert new_axis_not_in, Finset.prod_insert new_axis_not_in,
+    | insert new_axis axes new_axis_not_in holds_for_the_rest =>
+      rw [Finset.prod_insert new_axis_not_in,
+        Finset.prod_insert new_axis_not_in,
         Finset.sum_insert new_axis_not_in]
-      have split :
+      have change_splits_in_two :
           factor new_axis * ∏ axis ∈ axes, factor axis
             - other_factor new_axis * ∏ axis ∈ axes, other_factor axis
           = factor new_axis
@@ -221,7 +228,7 @@ theorem product_of_bounded_numbers_changes_by_at_most_the_sum_of_the_changes
         rw [Finset.abs_prod]
         exact Finset.prod_le_one₀ (fun _ _ => abs_nonneg _)
           fun axis _ => other_factor_bounded axis
-      rw [split]
+      rw [change_splits_in_two]
       calc _ ≤ |factor new_axis
               * (∏ axis ∈ axes, factor axis - ∏ axis ∈ axes, other_factor axis)|
             + |(∏ axis ∈ axes, other_factor axis)
@@ -230,7 +237,10 @@ theorem product_of_bounded_numbers_changes_by_at_most_the_sum_of_the_changes
             + 1 * |factor new_axis - other_factor new_axis| := by
           rw [abs_mul, abs_mul]
           gcongr
-          all_goals first | exact other_product_bounded | exact factor_bounded new_axis
+          all_goals
+            first
+            | exact other_product_bounded
+            | exact factor_bounded new_axis
         _ ≤ |factor new_axis - other_factor new_axis|
             + ∑ axis ∈ axes, |factor axis - other_factor axis| := by
           linarith
@@ -254,7 +264,7 @@ theorem every_hyper_egg_carton_has_bounded_slope
       |point axis - other_point axis| ≤ dist point other_point := fun axis =>
     by simpa [Real.dist_eq] using dist_le_pi_dist point other_point axis
   -- One term changes by at most its amplitude times the sum of angle changes.
-  have each_term : ∀ term,
+  have one_term_changes_little : ∀ term,
       |amplitude term
           * ∏ axis, GET_CIRCLE_SINE
               (↑(frequency term axis * point axis) + phases term axis)
@@ -268,20 +278,24 @@ theorem every_hyper_egg_carton_has_bounded_slope
       fun axis => circle_sine_is_a_real_sine (phases term axis)
     simp only [circle_is_real]
     rw [← mul_sub, abs_mul]
-    have products := product_of_bounded_numbers_changes_by_at_most_the_sum_of_the_changes
+    have products :=
+      product_of_bounded_numbers_changes_by_at_most_the_sum_of_the_changes
       (fun axis => sin (frequency term axis * point axis + real_phase axis))
-      (fun axis => sin (frequency term axis * other_point axis + real_phase axis))
+      (fun axis =>
+        sin (frequency term axis * other_point axis + real_phase axis))
       (fun axis => abs_sin_le_one _) (fun axis => abs_sin_le_one _)
-    have sum_bound : ∑ axis, |sin (frequency term axis * point axis + real_phase axis)
+    have sum_bound :
+        ∑ axis, |sin (frequency term axis * point axis + real_phase axis)
           - sin (frequency term axis * other_point axis + real_phase axis)|
         ≤ (∑ axis, |frequency term axis|) * dist point other_point := by
       rw [Finset.sum_mul]
       refine Finset.sum_le_sum fun axis _ => ?_
       refine (abs_sin_sub_sin_le _ _).trans ?_
-      have : frequency term axis * point axis + real_phase axis
-          - (frequency term axis * other_point axis + real_phase axis)
+      have angles_differ_by_frequency_times_step :
+          frequency term axis * point axis + real_phase axis
+            - (frequency term axis * other_point axis + real_phase axis)
           = frequency term axis * (point axis - other_point axis) := by ring
-      rw [this, abs_mul]
+      rw [angles_differ_by_frequency_times_step, abs_mul]
       exact mul_le_mul_of_nonneg_left (axis_is_near axis) (abs_nonneg _)
     calc |amplitude term| * |∏ axis, sin (frequency term axis * point axis
               + real_phase axis)
@@ -292,7 +306,8 @@ theorem every_hyper_egg_carton_has_bounded_slope
           mul_le_mul_of_nonneg_left (products.trans sum_bound) (abs_nonneg _)
       _ = _ := by ring
   have slope_limit_is_the_sum :
-      ((∑ term, ‖amplitude term‖₊ * ∑ axis, ‖frequency term axis‖₊ : SlopeLimit) : ℝ)
+      ((∑ term, ‖amplitude term‖₊ * ∑ axis, ‖frequency term axis‖₊
+          : SlopeLimit) : ℝ)
         = ∑ term, |amplitude term| * ∑ axis, |frequency term axis| := by
     simp only [NNReal.coe_sum, NNReal.coe_mul, coe_nnnorm, Real.norm_eq_abs]
   rw [Real.dist_eq, slope_limit_is_the_sum, Finset.sum_mul]
@@ -301,7 +316,7 @@ theorem every_hyper_egg_carton_has_bounded_slope
   unfold GET_HYPER_EGG_CARTON_VALUE
   rw [← Finset.sum_sub_distrib]
   exact (Finset.abs_sum_le_sum_abs _ _).trans
-    (Finset.sum_le_sum fun term _ => each_term term)
+    (Finset.sum_le_sum fun term _ => one_term_changes_little term)
 
 /-- **The slope tax for the hyper egg carton.** -/
 theorem hyper_egg_carton_pays_the_slope_tax
@@ -330,15 +345,19 @@ theorem squeezed_hyper_egg_carton_covers_its_band_within_a_shorter_reach
     (amplitude : Model Term)
     (frequency : Term → Axis → ℝ)
     (phases : HyperPhases Term Axis)
-    {reach : ℝ} {band : Set ℝ} {squeeze_factor : ℝ}
+    {reach : ℝ}
+    {band : Set ℝ}
+    {squeeze_factor : ℝ}
     (covers : COVERS_WITHIN
       ((MAKE_RANDOM_HYPER_EGG_CARTON amplitude frequency).eval phases)
       reach band)
     (squeeze_pos : 0 < squeeze_factor) :
-    COVERS_WITHIN
-      ((MAKE_RANDOM_HYPER_EGG_CARTON amplitude
-        (fun term axis => squeeze_factor * frequency term axis)).eval phases)
-      (reach / squeeze_factor) band := by
+    let squeezed_surface :=
+      (MAKE_RANDOM_HYPER_EGG_CARTON amplitude
+        (fun term axis => squeeze_factor * frequency term axis)).eval phases
+    let shorter_reach := reach / squeeze_factor  -- every distance is divided
+    COVERS_WITHIN squeezed_surface shorter_reach band := by
+  unfold_named_pieces
   rw [← squeezing_a_hyper_egg_carton_scales_its_frequencies]
   exact covers.squeezing_divides_the_reach squeeze_pos
 
@@ -360,7 +379,8 @@ theorem dominant_term_hyper_egg_carton_covers_its_band
     (frequency : Term → Axis → ℝ)
     (frequency_pos : ∀ term axis, 0 < frequency term axis)
     (phases : HyperPhases Term Axis)
-    (main : Term) (walk_axis : Axis)
+    (main : Term)
+    (walk_axis : Axis)
     {reach : ℝ}
     (reach_is_a_half_wave : ∀ axis, PI / frequency main axis ≤ reach) :
     let egg_carton :=
@@ -402,7 +422,7 @@ theorem dominant_term_hyper_egg_carton_covers_its_band
     (every_hyper_egg_carton_has_bounded_slope amplitude frequency
       phases).continuous
   intro point label label_in_band
-  obtain ⟨label_ge, label_le⟩ := label_in_band
+  obtain ⟨label_at_least_bottom, label_at_most_top⟩ := label_in_band
   have reach_nonneg : 0 ≤ reach :=
     (div_pos pi_pos (frequency_pos main walk_axis)).le.trans
       (reach_is_a_half_wave walk_axis)
@@ -410,14 +430,17 @@ theorem dominant_term_hyper_egg_carton_covers_its_band
   obtain ⟨sign, sign_is_one_or_minus_one, amplitude_times_sign⟩ :
       ∃ sign : ℝ, (sign = 1 ∨ sign = -1) ∧
         amplitude main * sign = |amplitude main| := by
-    rcases le_total 0 (amplitude main) with nonneg | nonpos
-    · exact ⟨1, Or.inl rfl, by rw [mul_one, abs_of_nonneg nonneg]⟩
-    · exact ⟨-1, Or.inr rfl, by rw [mul_neg_one, abs_of_nonpos nonpos]⟩
+    rcases le_total 0 (amplitude main) with
+      amplitude_nonneg | amplitude_nonpos
+    · exact ⟨1, Or.inl rfl, by rw [mul_one, abs_of_nonneg amplitude_nonneg]⟩
+    · exact ⟨-1, Or.inr rfl,
+        by rw [mul_neg_one, abs_of_nonpos amplitude_nonpos]⟩
   have sign_in_band : ∀ target : ℝ, (target = 1 ∨ target = -1) →
       target ∈ GET_SINE_BAND (1 : ℝ) := by
     rintro target (rfl | rfl) <;> simp [GET_SINE_BAND]
   have minus_sign_is_one_or_minus_one : -sign = 1 ∨ -sign = -1 := by
-    rcases sign_is_one_or_minus_one with h | h <;> simp [h]
+    rcases sign_is_one_or_minus_one with sign_value | sign_value <;>
+      simp [sign_value]
   -- Every axis: a point within a half wave where the main term's wave is at its top.
   have top_on_every_axis : ∀ axis, ∃ top : ℝ,
       |point axis - top| ≤ PI / frequency main axis ∧
@@ -426,7 +449,8 @@ theorem dominant_term_hyper_egg_carton_covers_its_band
     obtain ⟨top, top_near, top_value⟩ :=
       sine_covers_its_band_within_half_a_wave 1 (phase main axis)
         (frequency_pos main axis) (point axis) 1 ⟨by norm_num, by norm_num⟩
-    exact ⟨top, by simpa [Real.dist_eq] using top_near, by simpa using top_value⟩
+    exact ⟨top, by simpa [Real.dist_eq] using top_near,
+      by simpa using top_value⟩
   choose top top_near top_value using top_on_every_axis
   -- Along the walk axis: one point with the sign, one with the opposite sign.
   obtain ⟨up_top, up_top_near, up_top_value⟩ :=
@@ -438,19 +462,22 @@ theorem dominant_term_hyper_egg_carton_covers_its_band
       (frequency_pos main walk_axis) (point walk_axis) (-sign)
       (sign_in_band (-sign) minus_sign_is_one_or_minus_one)
   have up_top_value' :
-      sin (frequency main walk_axis * up_top + phase main walk_axis) = sign := by
+      sin (frequency main walk_axis * up_top + phase main walk_axis)
+        = sign := by
     simpa using up_top_value
   have up_bottom_value' :
       sin (frequency main walk_axis * up_bottom + phase main walk_axis)
         = -sign := by
     simpa using up_bottom_value
-  have up_top_near' : |up_top - point walk_axis| ≤ PI / frequency main walk_axis := by
+  have up_top_near' :
+      |up_top - point walk_axis| ≤ PI / frequency main walk_axis := by
     rw [abs_sub_comm]; simpa [Real.dist_eq] using up_top_near
   have up_bottom_near' :
       |up_bottom - point walk_axis| ≤ PI / frequency main walk_axis := by
     rw [abs_sub_comm]; simpa [Real.dist_eq] using up_bottom_near
   -- The point whose walk coordinate is `height` and whose other coordinates are the tops.
-  let at_height : ℝ → Axis → ℝ := fun height => Function.update top walk_axis height
+  let at_height : ℝ → Axis → ℝ :=
+    fun height => Function.update top walk_axis height
   -- The main term there: the product of the waves is the wave along the walk axis.
   have main_wave : ∀ height : ℝ,
       piece main (at_height height)
@@ -470,10 +497,12 @@ theorem dominant_term_hyper_egg_carton_covers_its_band
   have at_bottom : piece main (at_height up_bottom) = -|amplitude main| := by
     rw [main_wave, up_bottom_value', mul_neg, amplitude_times_sign]
   have top_above : label ≤ egg_carton (at_height up_top) := by
-    have := (abs_le.mp (others_move_little (at_height up_top))).1
+    have others_pull_down_little :=
+      (abs_le.mp (others_move_little (at_height up_top))).1
     linarith
   have bottom_below : egg_carton (at_height up_bottom) ≤ label := by
-    have := (abs_le.mp (others_move_little (at_height up_bottom))).2
+    have others_push_up_little :=
+      (abs_le.mp (others_move_little (at_height up_bottom))).2
     linarith
   -- Walk from the top to the bottom along the segment.
   let walk : ℝ → ℝ := fun fraction =>
@@ -500,11 +529,12 @@ theorem dominant_term_hyper_egg_carton_covers_its_band
     simp only [at_height, Function.update_self]
     refine le_trans ?_ (reach_is_a_half_wave axis)
     -- A point between two points that are both within a half wave is within a half wave.
-    have first : |(1 - fraction) * (up_top - point axis)|
+    have top_end_is_near : |(1 - fraction) * (up_top - point axis)|
         ≤ (1 - fraction) * (PI / frequency main axis) := by
       rw [abs_mul, abs_of_nonneg (sub_nonneg.mpr fraction_le_one)]
-      exact mul_le_mul_of_nonneg_left up_top_near' (sub_nonneg.mpr fraction_le_one)
-    have second : |fraction * (up_bottom - point axis)|
+      exact mul_le_mul_of_nonneg_left up_top_near'
+        (sub_nonneg.mpr fraction_le_one)
+    have bottom_end_is_near : |fraction * (up_bottom - point axis)|
         ≤ fraction * (PI / frequency main axis) := by
       rw [abs_mul, abs_of_nonneg fraction_nonneg]
       exact mul_le_mul_of_nonneg_left up_bottom_near' fraction_nonneg
@@ -514,8 +544,8 @@ theorem dominant_term_hyper_egg_carton_covers_its_band
       _ ≤ (1 - fraction) * (PI / frequency main axis)
             + fraction * (PI / frequency main axis) := by
           refine (abs_add_le _ _).trans (add_le_add ?_ ?_)
-          · simpa [abs_sub_comm, abs_mul] using first
-          · simpa [abs_sub_comm, abs_mul] using second
+          · simpa [abs_sub_comm, abs_mul] using top_end_is_near
+          · simpa [abs_sub_comm, abs_mul] using bottom_end_is_near
       _ = PI / frequency main axis := by ring
   · simp only [at_height, Function.update_of_ne axis_is_walk]
     exact (top_near axis).trans (reach_is_a_half_wave axis)

@@ -257,6 +257,8 @@ jupyter nbconvert --to notebook --execute --inplace book/fundamentals-the-percep
 not, as `no_flat_boundary_splits_xor` says. (3) There are `2⁴ = 16`
 labellings, and by `no_free_lunch` half agree: 8.
 
+**Where it comes from** (recollected): the perceptron [@rosenblatt1958perceptron], its mistake bound [@novikoff1962convergence], the XOR problem [@minsky1969perceptrons] and no free lunch [@wolpert1996distinctions].
+
 ## Our contributions
 
 No new result: this page restates the perceptron mistake bound, the XOR problem and no free lunch in the words of the book.
@@ -264,5 +266,12 @@ No new result: this page restates the perceptron mistake bound, the XOR problem 
 - **New proof in Lean.** The perceptron mistake bound and the failure of every flat boundary on XOR; the proofs checked by Lean (`perceptron_mistake_bound`, `no_flat_boundary_splits_xor`) were written for this book. **proved**.
 - **Known.** The perceptron (Rosenblatt, 1958) and its mistake bound (Novikoff, 1962).
 - **Known.** XOR is not linearly separable (Minsky and Papert, 1969), and the no free lunch theorem.
+
+## Bibliography
+
+- [@rosenblatt1958perceptron]
+- [@novikoff1962convergence]
+- [@minsky1969perceptrons]
+- [@wolpert1996distinctions]
 
 Previous: [Double descent](../../connection-to-double-descent/double-descent/README.md) · Next: [Classification](../../fundamentals-classification/classification/README.md)

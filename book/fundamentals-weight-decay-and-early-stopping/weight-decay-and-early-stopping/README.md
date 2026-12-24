@@ -978,7 +978,7 @@ theorem the_kept_share_is_between_half_of_and_all_of_the_smaller_of_ratio_and_on
 
 ![Left: the distance to the ridge fit against steps for 20 problems with more weights than equations, falling to 1e-10. Right: the kept share against strength over decay, between min of ratio and 1 and half of it.](decay-tends-to-ridge.png)
 
-**Measured** ([`decay_and_spare.ipynb`](decay_and_spare.ipynb), one seed, [prediction](PREDICTIONS-decay-tends-to-ridge.md) held): all 20 runs came within 1e-10 of their starting distance.
+**Measured** ([`decay_and_spare.ipynb`](decay_and_spare.ipynb), one seed, [prediction](PREDICTIONS-decay-tends-to-ridge.md) held): all 20 runs came within 1e-10 of their starting distance. The right panel is true by construction: it plots `ratio / (1 + ratio)` against its own bounds, so it is a picture and not a check.
 
 ## How this meets the squiggly line
 

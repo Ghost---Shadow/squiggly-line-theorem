@@ -329,7 +329,12 @@ So the pattern is fitted and the noise has hardly been touched. This is
 much later does well on new data. If the part that generalises lies in a
 weak direction, its clock is long. The lower bound says nothing visible
 happens for about that long, and the upper bound says it does get learned.
-**argued**. Whether this is what happens in a real run is **open**.
+That is a statement about a fixed kernel. In one real grokking run, addition modulo 97, it was
+not what happened: the model linearised at its starting weights (a fixed kernel) reached 0.07%
+test accuracy at most and the trained network 100%, so the features changed (**measured**, one
+seed, Section "A real grokking run was not a long clock" of
+[spectral bias](../spectral-bias/README.md)). As an account of that run the long clock of a weak
+direction **failed**. Whether every grokking run changes its features is **open**.
 
 ## How this meets the squiggly line
 

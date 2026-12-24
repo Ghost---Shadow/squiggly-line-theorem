@@ -431,10 +431,14 @@ book/connection-to-transformers/positions-that-carry-over/long_context.ipynb`.
   reached, and the slope `code_slope` of the rotary code is not computed.
 - **A3 clocks.** That a fast clock shows no new phase is proved. That a model whose fast
   clocks are left alone does well, and that the methods that squeeze only the slow clocks
-  work for this reason, is **argued**. YaRN's ramp and temperature are not in the Lean and
+  work for this reason, is **argued**. One run has since been made on a small trained model
+  ([Stretched positions and slow clocks](../long-context-positions/README.md), 3 seeds): stretching
+  only the slow clocks gave 0.998 of the answers at twice the trained length and stretching every
+  clock gave 0.992 (**measured**), so the predicted advantage of leaving the fast clocks alone
+  **failed** there. YaRN's ramp and temperature are not in the Lean and
   the formulas were not checked here. A clock sees one position at a time, while a score
   uses a gap. The training positions are the whole interval of real numbers, not whole
-  numbers seen with some frequency. No experiment was run for A3.
+  numbers seen with some frequency.
 - **The same Lean file** also proves that attention weights for keys of one length are an
   average of random cosines (`attention_weight_is_the_average_of_random_waves_of_the_distance_over_their_total`).
   It is another item and not in this chapter, and it is not how the Performer works.

@@ -2,6 +2,7 @@
 
 **In the repository:**
 [`LeastAction.lean`](LeastAction.lean),
+[`EvenTurns.lean`](EvenTurns.lean),
 note [`least-action.md`](../least-action/README.md).
 **You need:** the chapters [Travel](../../why-networks-obey-it/travel/README.md), [The kernel](../../why-networks-obey-it/the-kernel/README.md) and [Layers as polarizers](../../connection-to-exotic-hardware-light-and-rubber/polarizers/README.md).
 
@@ -238,8 +239,62 @@ past a quarter turn the cosine changes sign.
 ![Light amplitude kept through N plates for a quarter turn in total, computed from the product of cosines: the equal split as a line and 40 random unequal splits per N as dots, none above the line](n-plates.png)
 
 The experiment is evidence, not a proof. For turns within a quarter turn the
-N-plate result is **proved** by `equal_turns_keep_the_most`. The "balanced layers"
-under a gradient step were not tested.
+N-plate result is **proved** by `equal_turns_keep_the_most`. Trained turns are in [Do trained layers turn evenly?](#do-trained-layers-turn-evenly).
+
+## Do trained layers turn evenly?
+
+That trained layers turn evenly is an observation about trained networks, and as it stands it is
+not a statement that can be proved. Two statements about turning layers can. Both are **proved**,
+and they point opposite ways.
+
+The first trains the angles of the plates themselves.
+
+```lean
+theorem where_training_the_plates_rests_every_turn_is_the_same
+    (plate_count : ℕ) (angles : ℕ → ℝ)
+    (turns_within_quarter :
+      ∀ plate < plate_count,
+        angles (plate + 1) - angles plate ∈ Set.Ioo (-(PI / 2)) (PI / 2))
+    (no_plate_can_be_moved :
+      ∀ plate, 0 < plate → plate < plate_count →
+        HasDerivAt
+          (fun angle =>
+            GET_LIGHT_KEPT_BY_ANGLES plate_count
+              (Function.update angles plate angle))
+          0 (angles plate)) :
+    ∀ plate < plate_count,
+      angles (plate + 1) - angles plate = angles 1 - angles 0 := by
+```
+
+*Read aloud:* if every turn is under a quarter turn, and no plate between the first and the last can
+be moved to first order, then every turn is the same. So wherever training of the angles comes to
+rest, the turns are even. It is true because moving one plate changes only the two turns beside it,
+and the slope of the light kept is a positive number times the sine of the difference of those two.
+
+The second trains layers that each turn by their own amount, when the output sees only the total
+turn.
+
+```lean
+theorem gradient_descent_on_the_total_turn_keeps_the_differences_between_turns
+    (learning_rate : ℝ) (loss : ℝ → ℝ) (start_turns : Layers → ℝ)
+    (first_layer second_layer : Layers) (step_count : ℕ) :
+    let trained_turns :=
+      (TAKE_TURN_STEP learning_rate loss)^[step_count] start_turns
+    trained_turns first_layer - trained_turns second_layer
+      = start_turns first_layer - start_turns second_layer := by
+```
+
+*Read aloud:* after any number of steps two layers differ by exactly what they differed by at the
+start. Every layer has the same slope (`the_slope_in_every_turning_layer_is_the_slope_in_the_total_turn`),
+so every layer moves by the same amount. Here evenness comes from the start, such as every layer
+beginning near the identity, and training neither makes it nor breaks it.
+
+![Two panels of turn against step. Left: eight plate angles trained to keep the most light, and the eight turns, different at the start, meet at one value. Right: eight turning layers trained on their total turn, and the eight turns move together and stay apart.](even-turns.png)
+
+**Measured**, one seed, CPU, predictions written first in
+[`PREDICTIONS-even-turns.md`](PREDICTIONS-even-turns.md): for eight plates the spread of the turns
+went from 0.503 radians to 8e-15 in 5000 steps; for eight turning layers the spread stayed 0.932
+while the loss fell to 2e-32. Neither run is a trained network.
 
 ## What is not shown
 
@@ -254,8 +309,10 @@ under a gradient step were not tested.
   that a plate flips the sign of the light, and the equal split need not
   be the best. The notebook finds a split that beats it when three
   plates share a full turn.
-- **That trained layers turn evenly.** That is an observation from the
-  literature, not derived here. **open**
+- **That trained networks turn evenly.** The two statements above are about plates and about
+  layers that are plain turns. In a network the layers turn a representation that depends on the
+  input, and the output depends on more than the total turn, so neither argument applies: the slope
+  is no longer the same in every layer. That is the obstacle. **open**
 
 ## Check yourself
 
@@ -279,6 +336,7 @@ cos 0° = 0`, and `cos 45° × cos 45° = 0.5`. The even pair keeps more, as
 No new result: this page restates the minimum-norm bias of gradient descent and an inequality for cosines in the words of the book.
 
 - **New proof in Lean.** That a fit reached by gradient descent on a linear model is the fit nearest the start, and that equal turns keep the most light; the proofs checked by Lean (`gradient_descent_fit_is_the_nearest_fit`, `equal_turns_keep_the_most`) were written for this book. **proved**.
+- **New proof in Lean.** That the angles of a stack of plates can only come to rest with equal turns, and that gradient descent on the total turn keeps the differences between turns (`where_training_the_plates_rests_every_turn_is_the_same`, `gradient_descent_on_the_total_turn_keeps_the_differences_between_turns`). **proved**.
 - **Known.** The implicit bias of gradient descent on linear least squares towards the solution nearest the start.
 - **Known.** The inequality of arithmetic and geometric means followed by Jensen's inequality for the cosine.
 

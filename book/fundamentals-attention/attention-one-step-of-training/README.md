@@ -368,7 +368,10 @@ theorem attention_output_lies_among_the_values
 *Read aloud:* the output is in the convex hull of the values.
 
 *Why it is true.* The convex hull of the values is every blend of them, and it has no dents.
-Apply Theorem 8 to it.
+Apply Theorem 8 to it. The left panel of the figure under Theorem 8 shows outputs inside the
+region spanned by the values, and outside it without the softmax.
+
+> **Key takeaway.** Changing the scores moves the output within the values, never past them.
 
 ### 5.3 Theorem 8: and inside any region with no dents
 
@@ -421,7 +424,9 @@ theorem softmax_shares_add_to_one [Nonempty Classes]
 *Read aloud:* each share is positive; the shares sum to one.
 
 *Why it is true.* A share is an exponential, which is positive, divided by the sum of the
-exponentials.
+exponentials. The left panel of the figure under Theorem 12 shows four shares filling exactly one.
+
+> **Key takeaway.** A head can only divide one unit of attention, so more for one token is less for the others.
 
 ### 5.5 Theorem 10: merged stays merged
 
@@ -440,7 +445,10 @@ state: see [`MarkovChains.lean`](MarkovChains.lean).
 
 *Read aloud:* attention on equal values returns the value.
 
-*Why it is true.* The value comes out of the sum, and the shares add to one.
+*Why it is true.* The value comes out of the sum, and the shares add to one. The right panel of
+the figure under Theorem 12 has the case of four equal values.
+
+> **Key takeaway.** Once the values agree, no choice of scores tells the tokens apart again.
 
 ### 5.6 Theorem 11: equal scores give equal shares
 
@@ -458,7 +466,10 @@ theorem equal_scores_give_equal_shares
 
 *Read aloud:* the share is one over the number of tokens.
 
-*Why it is true.* All the exponentials are the same, so each is one `n`th of their sum.
+*Why it is true.* All the exponentials are the same, so each is one `n`th of their sum. The left
+panel of the figure under Theorem 12 shows equal quarters at score size zero.
+
+> **Key takeaway.** Equal scores mean no token is preferred, whatever the common score is.
 
 ### 5.7 Theorem 12: with equal scores it is the plain average
 
@@ -486,7 +497,7 @@ sum 6.7e-16. Merged values came back within 1.3e-15, equal shares were exact, an
 average was matched within 8.9e-16. Controls: without the softmax, merged values were off by a
 median of 5.2; unequal scores moved the output from the mean by a median of 0.83.*
 
-> **Key takeaway.** A head at initialisation, with scores near zero, is a plain average.
+> **Key takeaway.** A head whose scores are all equal is a plain average.
 
 ## 6. Attention is one step of training
 
@@ -802,7 +813,10 @@ two are the same for every key, and a softmax does not see a constant added to e
 
 So recall is denoising: patterns nearer to the state get larger shares (**argued** from the
 formula), and the state never leaves the region the patterns span (Theorem 8). The classic
-network of 1982, with its energy that only falls, is not shown.
+network of 1982, with its energy that only falls, is not shown. The left panel of the figure
+under Theorem 20 plots recall against the denoiser for keys of length one.
+
+> **Key takeaway.** Looking up stored patterns by attention is the same calculation as removing noise from the state.
 
 ### 7.4 Theorem 20: the state may have any length
 
@@ -838,9 +852,10 @@ The control, keys of mixed lengths, was off by a median of 0.20.*
 ### 7.5 Theorems 21 to 23: a hard step and the straight-through trick
 
 **In plain words.** A hard step has slope zero away from its jump, so no gradient comes back
-through it. Write `(hard - soft).detach() + soft`, where `soft` is a gentle stand-in and
+through it to the right of the jump; the left side works the same way (**argued**). Write `(hard - soft).detach() + soft`, where `soft` is a gentle stand-in and
 `detach` means "treat as a fixed number". Forward, this is the hard step. Backward, it has the
-slope of the stand-in (all three **proved**).
+slope of the stand-in (the slope to the right of the jump, the forward value and the backward
+slope are **proved**).
 
 **Each rests on no other theorem of the repository**, only on Mathlib.
 
@@ -890,7 +905,7 @@ theorem straight_through_backward_has_the_stand_in_slope
 at least 0.045). The trick matched the hard value and the stand-in's gradient exactly; the
 stand-in alone missed the value by a median of 0.19.*
 
-> **Key takeaway.** Straight-through keeps the value of the step and borrows the slope of the stand-in. That gradient is not the gradient of the hard step, which is zero.
+> **Key takeaway.** Straight-through keeps the value of the step and borrows the slope of the stand-in. That gradient is not the gradient of the hard step, which is zero away from the jump.
 
 ## 8. How steep a head can be
 
@@ -929,7 +944,10 @@ value range.
 bounded lists under such shares is at most a quarter of the product of their ranges
 (`covariance_of_two_bounded_lists_is_at_most_a_quarter_of_the_ranges`). That lemma bounds the
 covariance by two crossed products of the distances of the two averages from their ends, and
-`the_smaller_of_two_crossed_products_is_at_most_a_quarter` finishes it.
+`the_smaller_of_two_crossed_products_is_at_most_a_quarter` finishes it. The right panel of the
+figure under Theorem 25 shows the steepest slope found staying under this bound.
+
+> **Key takeaway.** The ceiling on a head's slope is set by three numbers you can log: the score size, the key range and the value range.
 
 ### 8.2 Theorem 25: the slope is a covariance
 
@@ -1076,6 +1094,10 @@ model, and none of them has a slope limit, a nearest distance, a squeeze or the 
 The page shares methods with the book and is not evidence for the squiggly line conjecture. See
 [the audit](../../what-is-not-here/an-audit-of-the-connections/README.md).
 
+*Note.* Theorems 24 and 25 and the crossing theorem of this section do bound how steep and how
+squiggly one head can be, in its query. The audit's finding is about the statements on merging,
+ranges and training; these three have not been audited.
+
 ## What is not shown
 
 - **That trained transformers do this.** The proofs show a head *can* be one gradient step.
@@ -1136,7 +1158,7 @@ jupyter nbconvert --to notebook --execute --inplace book/fundamentals-attention/
 
 **Answers.** (1) No: by Theorem 7 the output lies between 1 and 3. (2) `1 − exp(−2)`, about
 0.865 (Theorem 4). (3) `0.5 × 4 × 2 = 4` (Theorem 13). (4) `ln(100 / 0.01) = ln(10,000)`, about
-9.2 (Theorem 17). (5) No. The hard step's gradient is zero (Theorem 21). The trick gives the
+9.2 (Theorem 18). (5) No. The hard step's gradient is zero (Theorem 21). The trick gives the
 stand-in's (Theorem 23). (6) `1 − exp(−2) / 2`, about 0.932 (Theorem 5). (7) The
 prediction after two gradient steps from zero weights (Theorem 16). (8) `2 × ln(10 / 0.1) =
 2 × ln(100)`, about 9.2 (Theorem 18). (9) At most `10 × 2 × 1 / 4 = 5` (Theorem 24).

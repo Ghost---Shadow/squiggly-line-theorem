@@ -450,8 +450,8 @@ theorem training_stays_in_the_directions_of_the_features
 **Why it is true.** Every step adds `A.T` times something, and a sum of such
 terms is again `A.T` times something.
 
-`A.T c` is the sum `Σ cᵢ φ(xᵢ)` of Theorem 5 (**argued**: it is what a
-transpose does; the two Lean theorems are not joined by a third).
+`A.T c` is the sum `Σ cᵢ φ(xᵢ)` of Theorem 5, which is what a transpose does. The statement at the
+end of this section joins the two.
 
 ![Share of the weight movement that lies outside the span of the lifted data, against the training step, on a log scale. Squared loss and logistic loss stay near 1e-15. The control, Adam, stays near 0.7.](gradient-descent-stays-adam-leaves.png)
 
@@ -765,7 +765,8 @@ push-through identity.
 `AᵀAAᵀ + λAᵀ`. Multiply by the two inverses.
 
 **What is assumed.** That both matrices can be inverted. This is true for every
-`λ > 0`, but here it is a hypothesis, not proved. The theorem also does not say
+`λ > 0`; the theorem takes it as a hypothesis, and it is **proved** separately below. The theorem
+also does not say
 that these weights are the one and only minimiser of the ridge loss
 `‖y - A w‖² + λ‖w‖²` (**argued**). Multiplying the weights by `φ(z)` gives
 `k(z, X) (K + λI)⁻¹ y` (**argued**: one more transpose, not a Lean statement).

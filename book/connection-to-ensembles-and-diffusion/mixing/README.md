@@ -219,12 +219,14 @@ average, and it can leave the region an average must stay in.
 
 ## Run it yourself
 
-[`mixing.ipynb`](mixing.ipynb) checks each statement on small models with 21 `[PASS]` lines. An experiment is
+[`mixing.ipynb`](mixing.ipynb) checks each statement on small models with 21 `[PASS]` lines, with fixed seeds (one run of each). An experiment is
 evidence, not a proof. Numbers marked **measured** came from running a model; **from the formula** means the chapter's own
 formula was evaluated; two checks are by construction and are not evidence. Graph layer (**measured**): in 300 random graphs on 5 nodes with
 floor 0.1, every layer through 8 left a spread at most `0.5^k` times the range, the worst spread being 0.724 of the
-bound after a layer; a layer built to be as bad as allowed reached the bound (5.0000 against 5.0000). With zeros in the
-weights the spread stayed at 10.000 after 8 layers, where the bound would be 0.0391. Noising: the sampled noising
+bound after a layer; a layer built by hand to be as bad as allowed reached the bound (5.0000 against 5.0000, which
+shows that the bound cannot be lowered and follows from how the layer was built). With zeros in the
+weights, in two groups that only listen to themselves, the spread stayed at 10.000 after 8 layers, where the bound would be 0.0391 (also true of
+that layer by construction). Noising: the sampled noising
 (**measured**, 400 000 draws) left a signal share of 0.3494 after ten steps at rate 0.1, against 0.9^10 = 0.3487.
 Iterating the step's formula matched the closed form to 4.1e-16 (**from the formula**), and a schedule with rates 0.02
 and 0.18 alternating left 0.3351, not 0.3487 (**from the formula**). Guidance (**from the formula**): in 12 000 cases with positive strength the
@@ -268,6 +270,8 @@ jupyter nbconvert --to notebook --execute --inplace book/connection-to-ensembles
 (`guidance_is_not_an_average`). (3) `0.5^3 = 0.125`
 (`signal_share_after_many_noising_steps`).
 
+**Where it comes from** (recollected): oversmoothing in graph networks [@oono2020oversmoothing], the noising process of diffusion [@ho2020denoising], classifier-free guidance [@ho2022guidance] and the baseline of policy gradients [@williams1992reinforce].
+
 ## Our contributions
 
 No new results on this page: the facts are known, and their proofs in Lean were written for this book.
@@ -279,5 +283,12 @@ No new results on this page: the facts are known, and their proofs in Lean were 
 - **Known.** Oversmoothing in graph networks as a contraction of averaging, the variance-preserving
   forward process of diffusion, classifier-free guidance, the policy-gradient baseline and the median as
   the least absolute error guess; these are textbook facts.
+
+## Bibliography
+
+- [@oono2020oversmoothing]
+- [@ho2020denoising]
+- [@ho2022guidance]
+- [@williams1992reinforce]
 
 Previous: [Ensembles and the ideal denoiser](../ensembles-and-the-denoiser/README.md) · Next: [The waves of the primes](../../connection-to-famous-problems/the-waves-of-the-primes/README.md)

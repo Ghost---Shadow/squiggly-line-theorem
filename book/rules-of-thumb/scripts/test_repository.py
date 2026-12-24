@@ -152,8 +152,8 @@ def run_learning_rate_checks():
     # the start alone, sharpness 76: ceiling 0.05, 0.1 is above it, half is 0.025
     entry = get_one(get_entries({"optimizer": "sgd", "momentum": 0.9, "sharpness_at_start": 76,
                                  "learning_rate": 0.1}), "learning_rate")
-    run_check("the start alone: 0.1 is above the ceiling 0.05: 0.025 by O1",
-              is_close(entry["new"], 0.025) and entry["rule"] == "O1" and "at the start only" in entry["formula"],
+    run_check("the start alone: not decided, asks for the sharpness after the start",
+              entry["new"] == "not decided by the rules" and "sharpness_after_start" in entry.get("needs", ""),
               (entry["new"], entry["rule"], entry["formula"]))
 
     for rate, expected, rule in ((0.001, 0.025, "O2"), (0.03, "left as it was", "O2"),
@@ -262,7 +262,7 @@ def run_rest_checks():
               done.returncode != 0 and "unknown key: 'learnig_rate'" in done.stderr,
               (done.returncode, done.stderr.strip()))
 
-    done = run_tool({"optimizer": "sgd", "momentum": 0.9, "learning_rate": 0.1, "sharpness_at_start": 76}, "--text")
+    done = run_tool({"optimizer": "sgd", "momentum": 0.9, "learning_rate": 0.1, "sharpness_after_start": 76}, "--text")
     run_check("--text prints a table", done.returncode == 0 and done.stdout.startswith("hyperparameter")
               and "0.025" in done.stdout, done.stdout.splitlines()[:1] or done.stderr)
 

@@ -5,6 +5,9 @@
 **In the repository:** the note [Fourier parameters](../../details-travel/fourier-parameters/README.md) tells the same story for a related sweep.
 **You need:** the chapters [Two distances](../../the-squiggly-line-theorem/two-distances/README.md) and [What the loss cannot see](../../the-squiggly-line-theorem/the-blind-loss/README.md).
 
+The words travel, residual and strength are drawn one diagram each in
+[Preliminaries: the words, with pictures](../../front-and-back-matter/preliminaries/README.md).
+
 > **Why it matters.** It says what a bigger model does give you at the start of training, after you have seen that it does not give a lower loss.
 >
 > **Where it fits.** It is the Learning claim of the chapter [Two distances](../../the-squiggly-line-theorem/two-distances/README.md), measured in the space of the weights. It follows the map [New inputs](../../a-map/new-inputs/README.md) and leads to [The kernel](../the-kernel/README.md).

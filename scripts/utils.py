@@ -10,7 +10,7 @@ COUNT OF ACTIVE NEURONS (~ width/2). The returned "avg distance" therefore grows
 linearly with width and is independent of the data.
 
 Deliberately left unfixed: this is the historical record the audit depends on,
-and scripts/audit_legacy_metrics.py imports it directly to reproduce the defect.
+and book/details-folds/RESOLUTION/audit_legacy_metrics.ipynb imports it directly to reproduce the defect.
 `measure_true_geometric_distance` is a genuine Euclidean metric and is unaffected.
 """
 import numpy as np

@@ -42,7 +42,8 @@ models cannot add squiggle. Three well-known methods are averages:
 | the ideal denoiser of a diffusion model | the training examples |
 
 For the second one the word "output" matters. Averaging the weights of a network is not averaging
-its outputs, and it *can* make a model steeper (**proved** for `a × b`, Theorem 9 in Section 5).
+its outputs, and it *can* make a model steeper (for `a × b`, Theorem 9 in Section 5 **proves** that the
+average of two fits lands above the target; steeper follows for a target of zero or more, **argued**).
 
 ## 2. By hand
 
@@ -215,6 +216,9 @@ theorem ensemble_of_differing_members_is_strictly_better_than_the_average_member
 Theorem 2 is above zero.
 
 ### Theorem 4: an average is no steeper than its steepest member
+
+**In plain words.** Blend several models with shares that are not negative and add to one. The blend
+changes no faster than the fastest of them is allowed to.
 
 **Rests on no other theorem of the repository**, only on Mathlib.
 
@@ -390,6 +394,8 @@ sixth of the error of their average. The page
 [Test-time compute](../../connection-to-transformers/test-time-compute/README.md) takes up votes, checkers, loops and one budget.
 
 ![Left, the truth, the average of 200 dropout samples of a small network and its output with dropout off. Right, the mean squared error of the average of k samples against k, on the line bias squared plus v over k.](../../connection-to-transformers/test-time-compute/ttc-network-samples.png)
+
+> **Key takeaway.** Averaging samples removes noise, never the model's bias.
 
 ## 5. Weight averaging and the moving average
 
@@ -608,7 +614,8 @@ which is above −1 and less steep.
 `share²` in place of `share × (1 − share)` the formula is off by up to 165, and none of the 4,950
 pairs with gaps of the same sign was above the target.*
 
-> **Key takeaway.** An average of the weights of two perfect fits can be wrong, and steeper than both.
+> **Key takeaway.** An average of the weights of two perfect fits can be wrong, and, for a target of zero
+> or more, steeper than both.
 
 ### A moving average on a noisy run
 
@@ -755,6 +762,8 @@ would.
 
 *8 examples, 200 noisy inputs, one seed.*
 
+> **Key takeaway.** Much noise gives the mean of the data; little noise gives the mean of the nearest examples.
+
 ### Do real models copy?
 
 A sampler starts at pure noise and lowers the noise step by step, moving towards the denoiser's
@@ -860,6 +869,14 @@ theorem sampler_with_two_examples_on_a_line_ends_at_the_one_on_its_side
 **Why it is true.** The offsets from a target shrink by `s'/s` at each step, and these factors
 multiply to zero, so the point goes where the denoiser's outputs go. With more than two examples,
 convergence from a typical start is **open** here; the figure under "Do real models copy?" is its measurement.
+
+![Seven sampler paths with examples at minus 1 and 1, against a noise level falling from 10 to 0.002. The path started at 0 stays at 0; the three above it end at 1 and the three below at minus 1.](sampler-paths-to-two-examples.png)
+
+*Examples −1 and 1, the ideal denoiser, 200 noise levels (**measured**; an illustration of the theorems,
+not evidence for them). The start half way stays; the others end within 0.005 of the example on their side.*
+
+> **Key takeaway.** A converging run of the exact sampler can only stop on a training example, or at a
+> tie between examples.
 
 ## 7. What to do with it
 

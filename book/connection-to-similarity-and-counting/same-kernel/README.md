@@ -182,6 +182,109 @@ are all invisible, for training (the chapter [The kernel](../../why-networks-obe
 well. "These networks have the same representation" and "these networks
 are the same learner" become one statement, not two.
 
+## The same kernel draws the same squiggly line
+
+The answer at one test point extends to every input at once. If two models have the same kernel on the
+training set, the same test row at every input and the same start, their fitted curves are one function
+(**proved**, [`SameKernelSameCurve.lean`](../same-kernel-early-access/SameKernelSameCurve.lean)).
+
+```lean
+theorem same_kernel_gives_same_fitted_curve
+    {Inputs : Type*}
+    (kernel_inverse : Outputs → Outputs)
+    (labels : Outputs)
+    {weights : Weights}
+    {other_weights : OtherWeights}
+    (same_start_residual :
+      GET_RESIDUAL (predict : Weights →ₗ[ℝ] Outputs) labels weights
+        = GET_RESIDUAL (other_predict : OtherWeights →ₗ[ℝ] Outputs) labels
+            other_weights)
+    (features : Inputs → Weights)
+    (other_features : Inputs → OtherWeights)
+    (same_test_rows : ∀ input,
+      predict (features input) = other_predict (other_features input))
+    (same_start_curve : ∀ input,
+      inner ℝ (features input) weights
+        = inner ℝ (other_features input) other_weights) :
+    let linear_predict : LinearPredictor Weights Outputs := predict
+    let other_linear_predict : LinearPredictor OtherWeights Outputs :=
+      other_predict
+    let fit := weights + adjoint predict
+      (kernel_inverse (GET_RESIDUAL linear_predict labels weights))
+    let other_fit := other_weights + adjoint other_predict
+      (kernel_inverse (GET_RESIDUAL other_linear_predict labels other_weights))
+    let fitted_curve : Model Inputs := fun input =>
+      inner ℝ (features input) fit
+    let other_fitted_curve : Model Inputs := fun input =>
+      inner ℝ (other_features input) other_fit
+    fitted_curve = other_fitted_curve := by
+```
+
+So they have the same slope everywhere and the same nearest distance to every data point
+(`same_kernel_gives_same_slope_limit_and_nearest_distance`). How squiggly a fit is belongs to the kernel
+and the start, not to the architecture.
+
+![Seven training points and three fitted curves. Network A, nine waves, and network B, thirty mixed features with the same kernel, draw one curve. Network C, thirty ReLU units with another kernel, passes through the same points along a different line.](../same-kernel-early-access/same-kernel-two-networks-one-curve.png)
+
+The drawing is one data set, made by
+[`same_kernel_through_the_threshold.ipynb`](../same-kernel-early-access/same_kernel_through_the_threshold.ipynb):
+networks A and B differ by at most `2e-15`, A and C by up to 4.8 (**measured**).
+
+Real kernels agree only roughly. Then the two curves differ at a new input by at most a term for the test
+rows plus a term for the kernels (**proved**,
+[`NearlySameKernel.lean`](../same-kernel-early-access/NearlySameKernel.lean)). Each term is divided by the
+kernels' **floors**, the least a kernel stretches any vector.
+
+```lean
+theorem nearly_same_kernel_gives_nearly_same_fitted_curve
+    {Inputs : Type*}
+    (predict : Weights →L[ℝ] Outputs)
+    (other_predict : OtherWeights →L[ℝ] Outputs)
+    (kernel_inverse other_kernel_inverse : Outputs →L[ℝ] Outputs)
+    {floor other_floor gap : ℝ}
+    (floor_pos : 0 < floor)
+    (other_floor_pos : 0 < other_floor)
+    (gap_nonneg : 0 ≤ gap)
+    (inverse_undoes_kernel : ∀ vector,
+      kernel_inverse (predict (adjoint predict vector)) = vector)
+    (other_kernel_undoes_inverse : ∀ vector,
+      other_predict (adjoint other_predict (other_kernel_inverse vector))
+        = vector)
+    (inverse_is_bounded : ∀ vector,
+      ‖kernel_inverse vector‖ ≤ ‖vector‖ / floor)
+    (other_inverse_is_bounded : ∀ vector,
+      ‖other_kernel_inverse vector‖ ≤ ‖vector‖ / other_floor)
+    (kernels_are_near : ∀ vector,
+      ‖predict (adjoint predict vector)
+          - other_predict (adjoint other_predict vector)‖ ≤ gap * ‖vector‖)
+    (residual : Outputs)
+    (weights : Weights)
+    (other_weights : OtherWeights)
+    (features : Inputs → Weights)
+    (other_features : Inputs → OtherWeights)
+    (same_start_curve : ∀ input,
+      inner ℝ (features input) weights
+        = inner ℝ (other_features input) other_weights)
+    (input : Inputs) :
+    let fit := weights + adjoint predict (kernel_inverse residual)
+    let other_fit :=
+      other_weights + adjoint other_predict (other_kernel_inverse residual)
+    let test_row := predict (features input)
+    let other_test_row := other_predict (other_features input)
+    |inner ℝ (features input) fit - inner ℝ (other_features input) other_fit|
+      ≤ ‖test_row - other_test_row‖ * ‖residual‖ / floor
+        + ‖other_test_row‖ * gap * ‖residual‖ / (floor * other_floor) := by
+```
+
+Near the threshold of [double descent](../../connection-to-double-descent/double-descent/README.md) the
+floors are tiny, so the bound allows two curves to be far apart. In a test with a wave model and a ReLU
+model of equal rank, the curves were furthest apart at the threshold (distance 261 at 21 wave features,
+0.77 at 513), while the two kernels still shared 0.98 of their nearest neighbours; their centred alignment,
+another measure of agreement, was low there (0.22) (**measured**, 200 data sets, one seed). The bound
+itself is loose by many powers of ten in that test.
+
+![Three graphs against the number of wave features: the distance between the two fitted curves peaks at 21; the neighbour score of the two kernels is near 1 there; the two-term bound lies far above the observed difference.](../same-kernel-early-access/same-kernel-through-the-threshold.png)
+
 ## How this meets the squiggly line
 
 This is the **kernel** idea of the chapter [The kernel](../../why-networks-obey-it/the-kernel/README.md) applied to a new point. The
@@ -199,7 +302,7 @@ of frequencies 1 to 4, 8 weights). Model B has 30 weights and features that
 are a random isometric image of A's, so the kernel and the test row are the
 same, and its start weights are a different object, corrected only so that
 the start errors and the start answers at the 5 test inputs equal A's. All
-numbers below are **measured**. An experiment is evidence, not a proof.
+numbers below are **measured**, with one fixed seed. An experiment is evidence, not a proof.
 
 - **One step.** The change of the test answer in one step equals
   `learning_rate × test_row · residual` to `3.1e-15` over 50 random weight
@@ -277,6 +380,7 @@ because the number of weights does not appear in its assumptions.
 The result is the standard kernel view of gradient descent on a model linear in its weights; the Lean proof was written for this book.
 
 - **New proof in Lean.** For models linear in their weights, the predictions of gradient descent depend on the kernel, the test row and the start; the proof checked by Lean (`same_kernel_gives_same_predictions`) was written for this book. **proved**.
+- **Known.** Two models linear in their weights with one kernel, one test row at every input and one start draw one fitted curve; checked by Lean in `same_kernel_gives_same_fitted_curve`. **proved**.
 - **Known.** Kernel gradient descent: a linear model trained on squared error is described by its kernel and not by its weights.
 - **Known.** The platonic representation hypothesis (Huh, Cheung, Wang and Isola, 2024), which the page states and does not prove.
 

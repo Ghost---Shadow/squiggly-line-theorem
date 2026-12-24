@@ -44,7 +44,7 @@ chapter lacks any of the four is also an item.
 <!-- burndown:start -->
 ![Burn-down chart: items still to do against the date, with the straight line to zero](../book/notes/burndown.svg)
 
-**ETA 2027-02-12.** 413.0 items are left. The pace so far is 58 items per working day (461 items ticked on 8 working days), and the project is worked on 1 day a week, so that is 7.2 more working days. That is a short history, and the items are not of equal size, so treat it as a guess, not a promise. 6 more items were ticked in overtime, outside the working day. They lower the items left and are not counted in the pace. As of 2026-12-23. The blue line is read from git (every commit that changed this list); the dashed line is the straight line to zero at that pace. When items are added to the list the blue line goes up; such a step is not counted in the pace.
+**ETA 2027-01-29.** 321.0 items are left. The pace so far is 61 items per working day (553 items ticked on 9 working days), and the project is worked on 1 day a week, so that is 5.2 more working days. That is a short history, and the items are not of equal size, so treat it as a guess, not a promise. 6 more items were ticked in overtime, outside the working day. They lower the items left and are not counted in the pace. As of 2026-12-24. The blue line is read from git (every commit that changed this list); the dashed line is the straight line to zero at that pace. When items are added to the list the blue line goes up; such a step is not counted in the pace.
 <!-- burndown:end -->
 
 ## Done
@@ -57,7 +57,7 @@ still count for the progress bar and the burn-down chart.
 <!-- done:start -->
 | Week of | Items done |
 |---|---|
-| [22 Dec 2026](progress-20261222.md) | 250 |
+| [22 Dec 2026](progress-20261222.md) | 342 |
 | [15 Dec 2026](progress-20261215.md) | 83 |
 | [8 Dec 2026](progress-20261208.md) | 34 |
 | [1 Dec 2026](progress-20261201.md) | 130 |
@@ -211,25 +211,6 @@ takeaway, then "Key takeaways" and "What is not shown"), its claims are still ch
 - [ ] Forgetting remedies: `ForgettingRemedies.lean` in the style of `book/notes/lean/STYLE.md`, by a helper
 - [ ] Forgetting remedies: why a trained wide network forgets less when a wider random layer leaves the similarity ratio where it is (forgetting at width 2 048 was 0.42 of that at width 32, one seed)
 - [ ] Mode connectivity: `ShuffledUnits.lean` in the style of `book/notes/lean/STYLE.md`, by a helper
-- [ ] `book/connection-to-regularisation-losses-and-games/gan-game/README.md` (the GAN game)
-- [ ] `book/fundamentals-dropout-noise-and-other-regularisers/dropout/README.md` (dropout)
-- [ ] `book/fundamentals-attention/attention-one-step-of-training/README.md` (attention and in-context learning)
-- [ ] `book/connection-to-the-shape-of-a-network/signed-distance/README.md` (signed distance functions)
-- [ ] `book/connection-to-the-shape-of-a-network/kernel-trick/README.md` (the kernel trick)
-- [ ] `book/connection-to-the-shape-of-a-network/fourier-lift/README.md` (Fourier features and position signals)
-- [ ] `book/connection-to-the-shape-of-a-network/position-embeddings/README.md` (position embeddings)
-- [ ] `book/fundamentals-convolution/convolution-stride-and-upsampling/README.md` (convolution)
-- [ ] `book/connection-to-similarity-and-counting/nearness-in-use/README.md` (nearest neighbours, k-means and contrastive learning)
-- [ ] `book/connection-to-ensembles-and-diffusion/mixing-graphs-diffusion-augmentation/README.md` (graph networks, diffusion schedules and guidance)
-- [ ] `book/connection-to-similarity-and-counting/counting-six-fingers/README.md` (why image models miscount)
-- [ ] `book/connection-to-the-shape-of-a-network/radial-basis/README.md` (radial basis functions)
-- [ ] `book/fundamentals-the-perceptron-xor-and-no-free-lunch/perceptron/README.md` (the perceptron, XOR and no free lunch)
-- [ ] `book/connection-to-the-shape-of-a-network/network-slope/README.md` (adversarial examples and temperature)
-- [ ] `book/connection-to-ensembles-and-diffusion/averaging/README.md` (ensembles and diffusion)
-- [ ] `book/connection-to-regularisation-losses-and-games/symmetries-of-the-weights/README.md` (normalisation)
-- [ ] `book/fundamentals-adam-adamw-and-clipping/step-rules/README.md` (Adam, clipping and low-rank training)
-- [ ] `book/fundamentals-signals-through-depth/signals-through-depth/README.md` (He initialisation)
-- [ ] `book/connection-to-transformers/looped-transformers/README.md` (looped transformers and test-time compute; written 18 Dec 2026 in the layout of the model page, and linked from that paragraph of `README.md` as the author asked; needs the second reader)
 
 ## The proposal of 8 Dec 2026
 
@@ -242,70 +223,17 @@ checks it. A notebook item is done when it runs and its prediction has a verdict
 
 - [ ] The older graphs of the book given "(lower is better)" or "(higher is better)" (rule of 8 Dec 2026 in `book/utils/WRITING.md`)
 - [ ] Frequency domain: the softmax for a score that does not read the gap (open); a context with ends and a causal mask
-- [ ] Frequency domain: a trained head stored as waves, with the product done on the waves
-- [ ] Position-score transformer: the name changed in `egg_carton_vs_regular.ipynb` after its run, and the verdicts written into its page
-
-### The hyperdimensional egg carton (Priority 2)
-
-- [ ] Hyper egg carton: does a folding construction fill a `d`-cube
-- [ ] Hyper egg carton: the Lean restyled by a helper
-
-### Rubber discs: the pressure comes from the walls
-
-The two open "discs that touch" items of the second priority above are items 2 and 3 of this section of the proposal.
-
-- [ ] The animation's middle panel shows the walls, the packing and the force chains
-
-### The platonic representation hypothesis
-
-- [ ] K3: a notebook, kernel agreement against curve distance through the threshold, the models matched by rank (after R2), and the prediction has a verdict
-- [ ] K4: a section of chapter 42, "The same kernel draws the same squiggly line"
-
-### A loss that measures travel
-
-- [ ] T4: a section of chapter 5, "A loss that can see the squiggle", and a note on claim 3 in chapter 1
 
 ### The ReLU case of double descent
 
-- [ ] R2: does the rank predict the peak, across the families and input dimensions
-- [ ] R3: the whole spectrum against the test error at 513 units
-- [ ] R4: column scaling and a ridge
 - [ ] R5 (stretch, needs the graphics card): both layers trained
-- [ ] The ReLU section of the double-descent note rewritten from R1 to R4, and a section of chapter 10 after R2
 
 ### One tutorial layout for every page
 
-- [ ] The layout written once in `book/WRITING.md`, with the double-descent note as the golden example
-- [ ] Tutorial layout: every page under `book/notes/` (asked by the author on 8 Dec 2026: the layout of the double-descent note for all pages)
-- [ ] Tutorial layout: `why-networks-obey-it/the-kernel/README.md`
-- [ ] Tutorial layout: `front-and-back-matter/preliminaries/README.md`
 - [ ] Tutorial layout: the chapters of parts I to III
 - [ ] Tutorial layout: the remaining chapters
 - [ ] Tutorial layout: the note pages with Lean theorems, oldest first
 - [ ] Tutorial layout: the remaining note pages
-
-### Housekeeping
-
-`scripts/snake_relu.py` to a notebook, the optics notebook link from chapter 12 and the Lean style pass are listed further down.
-
-- [ ] The "Key insights" blocks of literal text removed from `rnn_snake.ipynb` and `transformer_snake.ipynb`, with the image the first lists and never writes
-
-## Solitons (noted 8 Dec 2026)
-
-Added on 8 Dec 2026 at the author's word ("Add to todo if any connections can be made with
-squiggly line and https://en.wikipedia.org/wiki/Soliton"). A soliton is a wave that keeps its
-shape as it travels, because the medium's spreading and its nonlinearity cancel. The
-connections below are **recalled** physics set beside pages of this repository; none is proved
-or measured here yet. Each is worked in the usual five steps, and each can end with the
-verdict "only a likeness".
-
-- [ ] The kink on a one-line egg carton: plain English. A chain of springs resting on `1 - cos(position)` (the sine-Gordon equation, and the Frenkel-Kontorova model of a crystal dislocation) has a still solution `4 arctan(exp(x))` that steps from one dimple to the next. Say what this is in the egg carton model's words, and what it is not
-- [ ] The kink, Lean: `4 arctan(exp(x))` solves `curve'' = sin(curve)` and goes from 0 to a full turn (checked with numbers on 8 Dec 2026: residual 1e-6, energy 8.000)
-- [ ] The kink is the cheapest step between two dimples, Lean: any curve from one dimple to the next costs at least 8 in spring energy plus carton height, and the kink costs exactly 8 (the Bogomolny bound, recalled). The link to the squiggly line is travel: the cost is bounded below by a travel measured with the weight `2 sin(curve / 2)`; compare `LeastAction.lean`
-- [ ] The kink: a notebook that lets a chain settle on the egg carton and compares it with the formula, prediction first
-- [ ] The slope of tanh is a soliton's shape: the travelling hump of the Korteweg-de Vries equation is `sech^2`, which is the slope of the `tanh` activation. Decide whether this says anything about a tanh layer or is only a likeness, and write the answer in `book/what-is-not-here/an-audit-of-the-connections/README.md`
-- [ ] Packed discs with real contacts: a page section. The disc pages use straight-line springs. Real touching discs and balls push back as overlap to the power 3/2 (Hertz), and a row of them carries a tap as a solitary wave (Nesterenko 1983, recalled; the Newton's cradle). Say in `book/connection-to-exotic-hardware-light-and-rubber/packed-discs/README.md` that this is about a moving tap, not the still squeeze the plate uses, and whether the 3/2 law changes Theorems 1 to 10
-- [ ] Light that does not spread: a page section. In the stacked plates the gap spreads light and the plates only delay it. In a medium whose delay grows with brightness (the Kerr effect) the spreading can cancel, which is an optical soliton. Say what such a gap would do to `one_plate_cannot_steer_the_light_of_one_pixel`, which needs the gap to be linear (open)
 
 ## The notes in the book (asked 10 Dec 2026)
 
@@ -316,95 +244,10 @@ the book, at its place in the reading order, marked "Early access". The order is
 `book/tools/list_notes.py`.
 
 - [ ] Polish the early access pages into full pages of the book, one at a time, in reading order (start with the pages after chapters 6 to 12)
-- [ ] Render the citations written as `[@key]` in the website and the PDF (they print as typed in chapters 49, 54 to 57, 59 and 60)
 - [ ] PDF: the remaining lines that run past the margin (73 at the 10 Dec 2026 build, the worst a DOI string)
-
-## Squiggles per parameter (asked 9 Dec 2026)
-
-Added on 9 Dec 2026 at the author's word ("Can we make some proofs with claims for parameter
-efficiency for the 4 different types of model. ... all of them are squiggly lines just some are
-low poly than others", and later "could you also add leaky relu to the mix"). The page is
-`book/connection-to-the-shape-of-a-network/squiggles-per-parameter/README.md`.
-
-- [ ] Lean style: port `SquigglesPerParameter.lean` to `book/notes/lean/STYLE.md` (a Sonnet helper, brief `book/notes/lean/PORTING.md`)
-- [ ] Book: a section or chapter for the table, with a diagram of the three kinds of squiggly line (flat pieces, straight pieces, smooth) and the graphs of the notebook
-- [ ] Lean: the ceiling for a ReLU stack, at most `(2 × width)^depth` straight pieces on one input (recalled from Telgarsky 2016; needs a count of pieces under sums and compositions)
-- [ ] Lean: `K` steps do reach `K` squiggles (argued by an example on the page), and the leaky layer's bound tightened from `K + 2` to `K + 1`
-- [ ] Sums of sines: a bound on the squiggles of `K` waves by the largest frequency and `K` together (recalled; decide first whether it is within reach)
-
-## The proposal of 1 Dec 2026
-
-Added on 2 Dec 2026 at the author's word. Each item points to a section of
-[the proposal](../book/proposals/proposal-20261201.md). A proof item is done when
-it is in `book/` and CI checks it. A notebook item is done when it
-runs and its prediction has a verdict.
-
-### Fourier series and fractals (section I)
-
-- [ ] I, Lean: a lower bound on crossings for a lacunary sum, and the kinks a ReLU network then needs
-
-### A Bibliography in every chapter
-
-- [ ] Bibliography: a Bibliography section in every chapter (5 of 59: chapters 54, 55, 56, 57 and 59, with 15 checked entries; the book check --strict lists the rest)
-
-## Python outside notebooks, and notebooks without links
-
-Added on 2 Dec 2026 with the rule "Where Python code lives" in [`CLAUDE.md`](../CLAUDE.md): code that runs an
-experiment, draws a graph or draws a diagram goes in a notebook; a `.py` file is only tooling or utils.
-**Scan of 2 Dec 2026** (all tracked files: 51 `.py`, 54 `.ipynb`):
-
-- **Allowed, 20 files**: tooling (`book/tools/` 3, `book/tools/have_stats.py`, `scripts/`: `check_docs_lean`,
-  `chime_when_idle`, `find_theorem`, `keep_going_hook`, `make_references_page`, `print_axioms`,
-  `readme_progress`, `refresh_theorem_index`, `rename_theorems`, `usage_statusline`) and utils
-  (`scripts/utils.py`, `scripts/curves.py`, `book/utils/common.py`, `book/connection-to-exotic-hardware-light-and-rubber/polarizers/optics.py`,
-  `book/connection-to-exotic-hardware-light-and-rubber/polarizers/discs.py`, `book/connection-to-exotic-hardware-light-and-rubber/polarizers/test_discs.py`).
-- **Violations, 31 files**: experiment, graph or diagram code in a script (items below), and 3 files that
-  need a decision.
-- **Notebooks**: every notebook has a title cell and, except chapter 47's, section headers; 9 lack a link
-  back to a book chapter (the notebooks of chapters 1 to 49 and the optics and connections ones are listed
-  below). The Lean file and plain-English page links the rule also asks for are missing from the notebooks
-  of chapters 1 to 49 (they predate the rule); they are added when a notebook is touched, and not counted here.
-
-Each script item is done when its code is in a notebook (the script is deleted, or kept only as a util that
-the notebook imports, with no experiment in it) and the chapter links to the notebook.
-
-Diagram scripts (each moves into the notebook of its chapter or chapters, in a `## Diagrams` section):
-
-Experiment scripts in the optics pages of `book/connection-to-exotic-hardware-light-and-rubber/` (long runs, some on the graphics card: a thin notebook that imports the utils and calls the run; the graphics-card clearance rule still applies):
-
-- [ ] Script to notebook: `book/connection-to-exotic-hardware-light-and-rubber/polarizers/make_digit_animation.py`
-- [ ] Script to notebook: `book/connection-to-exotic-hardware-light-and-rubber/polarizer-classifier/run_fabrication.py`
-- [ ] Script to notebook: `book/connection-to-exotic-hardware-light-and-rubber/polarizer-classifier/run_lamp.py`
-- [ ] Script to notebook: `book/connection-to-exotic-hardware-light-and-rubber/polarizer-classifier/run_made_plate.py`
-- [ ] Script to notebook: `book/connection-to-exotic-hardware-light-and-rubber/polarizer-classifier/run_sweep.py`
-- [ ] Script to notebook: `book/connection-to-exotic-hardware-light-and-rubber/polarizer-classifier/tune_recipe.py`
-
-Experiment scripts in `scripts/` (each is moved into a notebook, or deleted if a notebook already covers it; the chapters that cite it keep working):
-
-- [ ] Script to notebook: `scripts/frequency_isolation.py`
-- [ ] Script to notebook: `scripts/initial_mse.py`
-- [ ] Script to notebook: `scripts/more_effects.py`
-- [ ] Script to notebook: `scripts/quantum.py`
-- [ ] Script to notebook: `scripts/rnn_snake.py`
-- [ ] Script to notebook: `scripts/saturation_scaling.py`
-- [ ] Script to notebook: `scripts/snake_relu.py`
-- [ ] Script to notebook: `scripts/transformer_snake.py`
-- [ ] Script to notebook: `scripts/wind_tunnel.py`
-
-Decisions (graphing or measuring code that may count as tooling; the author decides, and the answer is written here):
-
-- [ ] Decide: is `scripts/readme_figures.py` tooling or an experiment (draws the README figures)?
-- [ ] Decide: is `scripts/readme_before_after.py` tooling or an experiment (draws the README before/after figures)?
-- [ ] Decide: is `scripts/audit_legacy_metrics.py` tooling or an experiment (audits the legacy metrics that `CLAUDE.md` says not to fix)?
-
-Notebooks that need a link back to a book chapter (and chapter 47's needs section headers):
-
-- [ ] Notebook link to the book: `book/connection-to-exotic-hardware-light-and-rubber/polarizer-classifier/plates_that_can_be_made.ipynb` (no chapter cites it, only `book/connection-to-exotic-hardware-light-and-rubber/polarizer-classifier/README.md`; chapter 12 is the nearest, the author decides)
-- [ ] Notebook link to the book: `book/connection-to-exotic-hardware-light-and-rubber/polarizer-classifier/polarizer_classifier.ipynb` (no chapter cites it, only `book/connection-to-exotic-hardware-light-and-rubber/polarizer-classifier/README.md`; chapter 12 is the nearest, the author decides)
 
 ## Proofs
 
-- [ ] Chapter 17: open item 2 about plates
 - [ ] Long proof steps split into named lines, repeated steps made lemmas: `Networks/Bridge.lean`
 - [ ] Long proof steps split into named lines, repeated steps made lemmas: `Networks/Depth.lean`
 - [ ] Long proof steps split into named lines, repeated steps made lemmas: `Networks/ExchangeRate.lean`
@@ -491,22 +334,6 @@ Notebooks that need a link back to a book chapter (and chapter 47's needs sectio
 - [ ] Long proof steps split into named lines, repeated steps made lemmas: `Theorem/SquigglyLineTheorem.lean`
 - [ ] Long proof steps split into named lines, repeated steps made lemmas: `Theorem/Verdict.lean`
 - [ ] Long proof steps split into named lines, repeated steps made lemmas: `Theorem/Vocabulary.lean`
-
-### Argued in the rules of thumb, to be proved one day (asked 18 Dec 2026)
-
-Every statement that `book/rules-of-thumb/the-checklist/README.md` or its formulas page labels **argued**. Each is to be attempted as a Lean proof, or the item closed with the reason it cannot be one.
-
-- [ ] `book/rules-of-thumb/formulas/README.md`, "One function with every setting in it": gradient descent with weight decay learns, after `t` steps, the share `s / (s + μ) × (1 − (1 − η (s + μ))^t)` of a pattern (proved apart so far: the factor per step and the share weight decay leaves, chapters 18 and 20)
-- [ ] `book/rules-of-thumb/formulas/README.md`, "One function with every setting in it": with momentum and weight decay together, the edge of stability is at `η × (s_max + μ) = 2 × (1 + m)` (proved so far without the decay, chapter 19)
-- [ ] Rule A3: that skip connections and normalisation are both needed for depth, each failing alone (chapter 31 proves what each piece does and calls the rest a reading)
-- [ ] Rule O3: that warm-up works because a small first step keeps the sharpest directions from a factor above one (chapter 19)
-- [ ] Rule O6: that Adam removes the wait of the weak directions, and so fits the noise in them sooner than gradient descent (chapter 23)
-- [ ] Rule O9: that weight decay on weights that feed a normalisation sets the effective step size (chapter 24)
-- [ ] Rule O10: that grokking is the long clock of a weak direction (chapter 18)
-- [ ] Rule R4: that early stopping and weight decay give a classifier with hard labels the floor that label smoothing gives (chapter 25)
-- [ ] Rule X3: that leaving the fast position clocks alone works when the positions are stretched past the trained length (chapter 54)
-- [ ] Rule X9: that chrono initialisation agrees in scale with the bound "within `1 / n` of one" on the forget gate (chapter 58)
-- [ ] Rule Q3: the comparison of the forms of test-time compute side by side, that loops and steps are the only forms that add squiggles (`book/connection-to-transformers/test-time-compute/README.md`, Section 6)
 
 ## Book
 
@@ -668,15 +495,3 @@ Every statement that `book/rules-of-thumb/the-checklist/README.md` or its formul
 - [ ] Chapter 18: the planned edits
 - [ ] Chapter 19: the planned edits
 - [ ] Chapter 10: a section on the double-descent shape theorem (statement, the dip graph from the notebook, a diagram of the weakest pattern), linking the note and the notebook
-- [ ] Link `book/front-and-back-matter/preliminaries/README.md` from the chapters that use its words (1, 4, 9, 10); the "Chapter N: a Preliminaries section" items can point to it as well
-
-## Experiments
-
-- [ ] The notebook of chapter 38 read by a second reader
-- [ ] The notebook of chapter 40 read by a second reader
-- [ ] The notebook of chapter 41 read by a second reader
-- [ ] The notebook of chapter 42 read by a second reader
-- [ ] The notebook of chapter 45 read by a second reader
-- [ ] The notebook of chapter 46 read by a second reader
-- [ ] The notebook of chapter 47 read by a second reader
-- [ ] A test of whether the theory can guess hyperparameters

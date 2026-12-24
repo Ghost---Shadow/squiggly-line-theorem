@@ -59,6 +59,7 @@ build_page() {
     --standalone \
     --mathjax \
     --lua-filter html/site.lua \
+    --lua-filter tools/citations.lua \
     --syntax-definition html/lean.xml \
     --css "${root}style.css" \
     --metadata lang=en \

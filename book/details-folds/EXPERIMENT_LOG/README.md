@@ -39,6 +39,8 @@ had one). The raw output below predates that change.
 
 ## 1. `frequency_isolation.py` — the current experiment
 
+The script is now the notebook [`frequency_isolation.ipynb`](../../connection-to-the-wind-tunnel/fourier-and-relu-bridge/frequency_isolation.ipynb).
+
 > **Superseded numerically — see [Addendum](#addendum--local-follow-up-19-sep-2026).**
 > This run sampled curves on a fixed 4000-point grid, which overestimates
 > Euclidean distance from frequency ≈32 upward. The plateau at 0.028 below is
@@ -69,7 +71,7 @@ NULL MODEL: straight line stretched to identical arc length
     64       208.84     0.0279     0.5011
 ```
 
-## 2. `audit_legacy_metrics.py`
+## 2. [`audit_legacy_metrics.ipynb`](../RESOLUTION/audit_legacy_metrics.ipynb)
 
 Runs clean. Reproduces all three measurement defects; see `../RESOLUTION/README.md` §4.
 
@@ -201,6 +203,9 @@ spread of 14%.
 
 ## 8. `snake_relu.py`
 
+The script is now the notebook [`snake_relu.ipynb`](snake_relu.ipynb), which runs on the CPU in about a minute and
+writes the same figures.
+
 **Fails to run**: `ModuleNotFoundError: No module named 'torchvision'`.
 `torchvision` is imported at line 4 for MNIST and is absent from
 `requirements.txt`. (Now added.)
@@ -244,9 +249,8 @@ are now generated locally. The committed figures for the defective metrics
 `book/figures/` and remain in git history. To refresh:
 
 ```bash
-cd scripts
-python frequency_isolation.py
-python audit_legacy_metrics.py
+jupyter nbconvert --to notebook --execute --inplace book/connection-to-the-wind-tunnel/fourier-and-relu-bridge/frequency_isolation.ipynb
+jupyter nbconvert --to notebook --execute --inplace book/details-folds/RESOLUTION/audit_legacy_metrics.ipynb
 ```
 
 The legacy scripts will also regenerate their figures, but those figures plot

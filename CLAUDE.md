@@ -181,12 +181,17 @@ written by the script; do not edit them by hand.
   once, and each helper gets only its own part. Near the usage limit run one helper at a time
   and commit its work before the next starts.
 - A helper's notebook needs a second reader: early ones had checks that could not fail.
-- **No cap on the number of helpers; two locks instead** (the author, 23 Dec 2026: "remove the agent cap.
-  GPU lock is enough. Also have a CPU lock for lake build"). Every command that puts work on the graphics
-  card runs as `python scripts/machine_lock.py gpu run -- <command>`, and every `lake` command (`lake build`,
-  `lake env lean <file>`) as `python ../scripts/machine_lock.py lake run -- lake ...` from `book/`. The
-  wrapper waits until the lock is free, runs the command and passes on its exit code;
-  `python scripts/machine_lock.py status` says who holds what. This holds for the manager session too.
+- **A few helpers at a time, and three locks** (the author, 24 Dec 2026, with fourteen helpers running: "I
+  think its too many agents ... All CPUs are maxed out"; this replaces "no cap" of 23 Dec). Run about four
+  helpers at once and look at the load before adding more. Every command that puts work on the graphics
+  card runs as `python scripts/machine_lock.py gpu run -- <command>`, every `lake` command (`lake build`,
+  `lake env lean <file>`) as `python ../scripts/machine_lock.py lake run -- lake ...` from `book/`, and every
+  experiment on the processor (a notebook run with `nbconvert`, a training or a sweep in Python) as
+  `python scripts/machine_lock.py cpu run -- <command>`. The wrapper waits until the lock is free, runs the
+  command with a cap on its threads (half the cores for Lean, a quarter for Python's number libraries) and
+  passes on its exit code; `python scripts/machine_lock.py status` says who holds what. This holds for the
+  manager session too. The hook that rewrites the theorem index skips when another copy runs or the page is
+  under two minutes old; `python scripts/find_theorem.py index --write` before a commit makes it current.
 - **No worktrees** (the author, 23 Dec 2026): a helper works in this checkout, in its own subfolder, and
   makes no git worktree, clone or copy of the repository, or the disk fills up. Do not start a helper with
   worktree isolation.
@@ -342,7 +347,7 @@ and still apply. They are what keeps a measured claim honest.
 - **Size the sample grid for the steepest slope**, or use `scripts/curves.py`. A fixed grid
   overestimates distance for steep curves.
 - **Do not fix the legacy metrics.** They are the evidence behind
-  `scripts/audit_legacy_metrics.py`.
+  `book/details-folds/RESOLUTION/audit_legacy_metrics.ipynb`.
 - **Check a derived formula numerically before relying on it.** The first derivation of
   diminishing returns in this project had a sign error that a numerical check caught.
 

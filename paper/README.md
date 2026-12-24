@@ -35,9 +35,10 @@ The output is `main.pdf`. `latexmk -c` removes the intermediate files.
 | `../references.bib` | bibliography (natbib, `plainnat`). It is at the root of the repository and is the one file that the paper and the book both read; build the paper from a checkout of the whole repository |
 | `neurips_2026.sty` | official style file, unmodified |
 
-The four figures are read from `../book/figures/readme_*.png`, which
-`../scripts/readme_figures.py` draws. Every number in the paper comes from the
-scripts in `../scripts/` or from `../book/details-folds/RESOLUTION/README.md`.
+The four figures are `readme_*.png` in the folders of their pages (`../book/...`),
+drawn by the notebooks there (`readme_two_distances.ipynb`, `frequency_isolation.ipynb`,
+`initial_mse.ipynb`). Every number in the paper comes from those notebooks,
+from the code in `../scripts/` or from `../book/details-folds/RESOLUTION/README.md`.
 
 ## Style file
 

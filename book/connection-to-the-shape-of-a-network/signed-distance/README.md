@@ -19,7 +19,8 @@
 **How to read this page.** Section 1 says what a signed distance function is and Section 2
 works one out by hand. Sections 3 to 10 give the theorems, each with its plain words, its Lean
 statement, the idea of the proof and a picture drawn with numbers. Section 11 trains a small
-network. Section 12 says what to do with it. If you train an implicit shape model, read
+network. Section 12 says what to do with it, Section 13 how it meets the squiggly line, and
+Section 14 proves the statements about the sign, the gradient and a whole trace. If you train an implicit shape model, read
 Sections 2, 10 and 12 first.
 
 **Prerequisites.** A **slope limit** `K` means the value changes by at most `K` times the
@@ -206,8 +207,8 @@ theorem distance_field_changes_at_most_by_the_distance_moved
 **Measured** on 20 000 random pairs per `k`, gaps from 0.001 to 0.5. The largest change of the
 field per unit moved was at most 1.00000000 and at least 0.999999 (to the printed figures) at
 `k` = 1, 2, 4, 8. The height reached 1.41, 2.24, 4.12 and 8.06. The **signed** distance, with
-half the pairs on opposite sides of the line, also stayed at one. That the signed distance has
-slope limit one is not a Lean theorem here (**measured** only). The control, a field with a
+half the pairs on opposite sides of the line, also stayed at one. That the signed distance of a
+continuous line has slope limit one is **proved** in Section 14. The control, a field with a
 jump of 0.2 across the line, reached 101. For the field itself this is true by construction:
 the computed field is a distance to a sampled line, and any such distance has slope limit one,
 so the run checks only the arithmetic.
@@ -482,7 +483,8 @@ cross, and with the median error (0.0035) as margin 20 per cent still could.
 ## 11. A network that learns the field
 
 A signed distance has a gradient of length 1 wherever it has a gradient (the **eikonal
-equation**, `|∇s| = 1`). That equation is **not** stated in Lean here. **Measured** by central
+equation**, `|∇s| = 1`). That the distance to a closed set has a gradient of length 1 where it
+has one, off the set, is **proved** in Section 14. **Measured** by central
 differences on 20 000 points per `k`: the gradient of the signed distance had length within
 0.01 of 1 at 99.99 per cent of points or more. For the height (the control) that share was 9,
 5, 2 and 1 per cent. The share for the signed distance is expected of any computed distance to
@@ -616,7 +618,7 @@ On 200 000 random points the share with field below 0.1 was 0.061, 0.082, 0.137,
 0.437 at `k` = 1, 2, 4, 8, 16. The share with height below 0.1 stayed at 0.050 to 0.051: a
 loss on the height does not see the squiggle.
 
-## The sign, the gradient and the whole trace
+## 14. The sign, the gradient and the whole trace
 
 The theorems of this section are in [`SignedField.lean`](SignedField.lean). All are **proved**.
 
@@ -633,7 +635,7 @@ theorem the_signed_field_slope_is_at_most_one
 
 It is true because two points on the same side differ as their distances do, and between two points on
 opposite sides the segment crosses the line, where both distances can be measured from the crossing. Toward a
-nearest point the rate is exactly one:
+nearest point the rate is exactly one (the picture under Theorem 3 has the signed distance staying at one):
 
 ```lean
 theorem the_signed_field_slope_is_exactly_one_toward_a_nearest_point
@@ -648,7 +650,8 @@ theorem the_signed_field_slope_is_exactly_one_toward_a_nearest_point
 ```
 
 **Where the distance to a closed set has a gradient off the set, the gradient has length one.** On the set the
-gradient, where it exists, is zero, so "length one everywhere it exists" would be false.
+gradient, where it exists, is zero, so "length one everywhere it exists" would be false. The
+histogram of Section 11 shows the lengths measured on a sine.
 
 ```lean
 theorem the_gradient_of_a_distance_field_has_length_one_off_the_set
@@ -693,8 +696,9 @@ theorem a_full_step_against_the_gradient_lands_on_the_nearest_point
 ```
 
 It is true because a unit gradient that loses distance at rate one along a direction must point exactly against it.
+The left panel of the figure in Section 2 draws such a step for the line `y = 3x`.
 
-**A traced ray never passes a hit, and if it converges it ends on the first one.**
+**A traced ray never passes a hit, and if the ray does hit, the trace converges to the first hit.**
 
 ```lean
 theorem a_sphere_traced_ray_never_passes_a_hit
@@ -741,6 +745,8 @@ and after 200 steps each was within `1.0 × 10⁻⁵` of it. Predictions in
 [`PREDICTIONS-signed-distance-signed-field.md`](PREDICTIONS-signed-distance-signed-field.md), all held, after one
 change of procedure recorded there. They are checks that the code matches the theorems, not evidence for them.
 
+> **Key takeaway.** The sign costs nothing: the signed field is as gentle as the distance, and tracing it cannot jump past the surface.
+
 ## What is not shown
 
 - **Where the field has a gradient at all.** The length of the gradient is **proved** where it exists. How
@@ -754,8 +760,8 @@ change of procedure recorded there. They are checks that the code matches the th
   covered by Theorem 7.
 - **The slope limit of the height.** That `y - model(x)` has slope limit `√(1 + K²)` as a score
   in the plane is not stated in Lean. Theorem 2 gives the safe step for it directly.
-- **No rule can safely step further than the field.** Not stated in Lean. That a traced ray converges at all is
-  an assumption of the trace theorem.
+- **No rule can safely step further than the field.** Not stated in Lean.
+- **A ray that never hits.** The trace theorem assumes the ray meets the surface somewhere ahead.
 - **That networks learn fields more easily.** The one test made here went against it for
   `k` ≤ 4.
 - **Three dimensions, and any real shape data.** Everything measured is a curve in the plane,
@@ -800,6 +806,8 @@ companion).
 - **Theorem 6.** The field of a continuous line is zero exactly on the line.
 - **Theorem 7.** A score with slope limit `L`, zero on the surface, allows a step of less than `|score| / L`.
 - **Theorem 8.** A learned distance within `error` allows a step of less than the value minus `error`.
+- **Section 14.** The signed field has slope limit one, its gradient has length one where it
+  exists off the set, and a traced ray that has a hit ahead converges to the first one.
 - **In practice.** A learned field is not a field. Take a margin off each step, and measure the
   margin where the rays go.
 

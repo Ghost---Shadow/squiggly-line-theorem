@@ -12,9 +12,9 @@
 
 A book of proofs should end by saying where the proofs stop.
 
-This map is **counted from the text**: for each the chapter [The theorem for sines](../../the-squiggly-line-theorem/the-sine/README.md) to [The dimpled manifold](../../connection-to-generalisation-and-robustness/the-dimpled-manifold/README.md) it counts how often the labels **proved**, **measured**, **argued**, **open** and **recollected** appear. The counts are of labels in the text, not of theorems, and nothing was run or measured to get them.
+This map is **counted from the text**: for each chapter from [The theorem for sines](../../the-squiggly-line-theorem/the-sine/README.md) to [The dimpled manifold](../../connection-to-generalisation-and-robustness/the-dimpled-manifold/README.md) in the reading order it counts how often the labels **proved**, **measured**, **argued**, **open** and **recollected** appear. The counts are of labels in the text, not of theorems, and nothing was run or measured to get them.
 
-![Stacked bars, one per chapter from “The theorem for sines” to “The dimpled manifold”, of how many times each of the five labels appears in that chapter's text, with the seven parts shaded in alternating bands; counts of labels, not of theorems](labels-by-chapter.png)
+![Stacked bars, one per chapter from “The theorem for sines” to “The dimpled manifold”, of how many times each of the five labels appears in that chapter's text; counts of labels, not of theorems](labels-by-chapter.png)
 
 ## The one missing piece
 
@@ -88,7 +88,7 @@ open an issue on the repository.
 
 ## Run it yourself
 
-The notebook counts the five labels in each chapter two ways, per line and with one regular expression over all the text, and checks that the totals agree. The totals over the chapters [The theorem for sines](../../the-squiggly-line-theorem/the-sine/README.md) to [The dimpled manifold](../../connection-to-generalisation-and-robustness/the-dimpled-manifold/README.md) are 7 proved, 54 measured, 24 argued, 53 open and 68 recollected. The check can catch a bug in one of the two counting methods. It cannot catch a wrong idea of what to count, or a label used loosely in the text, because both methods read the same files for the same string.
+The notebook counts the five labels in each chapter two ways, per line and with one regular expression over all the text, and checks that the totals agree. The totals over the chapters [The theorem for sines](../../the-squiggly-line-theorem/the-sine/README.md) to [The dimpled manifold](../../connection-to-generalisation-and-robustness/the-dimpled-manifold/README.md) were 220 proved, 188 measured, 80 argued, 79 open and 103 recollected on 24 Dec 2026. The check can catch a bug in one of the two counting methods. It cannot catch a wrong idea of what to count, or a label used loosely in the text, because both methods read the same files for the same string.
 
 ```
 jupyter nbconvert --to notebook --execute --inplace book/what-is-not-here/what-is-not-here/what_is_not_here.ipynb
@@ -97,5 +97,9 @@ jupyter nbconvert --to notebook --execute --inplace book/what-is-not-here/what-i
 ## Our contributions
 
 Nothing new: this page is a map of where the proofs of the book stop.
+
+## Bibliography
+
+This page cites no outside source: what it counts is the text of this book.
 
 Previous: [How to read a proof here](../../reading-the-proofs/reading-a-proof/README.md) · Next: [Glossary](../../front-and-back-matter/glossary/README.md)

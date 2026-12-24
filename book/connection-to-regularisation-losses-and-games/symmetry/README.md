@@ -4,6 +4,7 @@
 [`Reparam.lean`](Reparam.lean),
 [`Symmetry.lean`](Symmetry.lean),
 [`RmsNorm.lean`](RmsNorm.lean),
+[`RestingTurn.lean`](RestingTurn.lean),
 notes [`flat-minima.md`](../flat-minima/README.md) and
 [Symmetries: changes to the weights that leave the line alone](../symmetries-of-the-weights/README.md).
 **You need:** the chapters [Travel](../../why-networks-obey-it/travel/README.md), [The kernel](../../why-networks-obey-it/the-kernel/README.md) and [One factor, again and again](../../a-map/one-factor/README.md).
@@ -203,8 +204,10 @@ angles result, giving `gradient_through_rms_norm_is_at_right_angles_to_weights`.
 - **Normalised layers grow.** For weights that feed a normalisation
   (**recollected**: Ioffe and Szegedy 2015; Ba, Kiros and Hinton 2016 [@ioffe2015batch; @ba2016layer]), a
   step never shortens them. The size of those weights then stops meaning
-  slope. That weight decay on them sets the step size is **argued**
-  (**recollected**: van Laarhoven 2017 [@vanlaarhoven2017l2]; Hoffer et al. 2018 [@hoffer2018norm]).
+  slope. That weight decay on them sets the step size
+  (**recollected**: van Laarhoven 2017 [@vanlaarhoven2017l2]; Hoffer et al. 2018 [@hoffer2018norm])
+  is **proved** for plain gradient descent at the resting length
+  ([below](#the-angle-that-weight-decay-sets)).
 - **Pre-norm against post-norm.** `pre_norm_leaves_the_skip_path_alone` and
   `pre_norm_branch_ignores_the_stream_size` say a pre-norm branch adds what it always
   added, and the skip path carries the scale through.
@@ -214,6 +217,40 @@ angles result, giving `gradient_through_rms_norm_is_at_right_angles_to_weights`.
 - **Layers stay in balance.** The law behind deep linear networks
   (**recollected**: Saxe, McClelland and Ganguli 2014; Arora, Cohen and
   Hazan 2018 [@saxe2014exact; @arora2018optimization]).
+
+## The angle that weight decay sets
+
+For weights that feed a normalisation the direction is all that matters, so the step that counts
+is the angle turned. With plain gradient descent and decay, once the length has stopped changing,
+every step turns the weights by `arccos (1 − rate × decay)`, whatever the gradient is (**proved**).
+The reason is that the gradient has no part along the weights, so the part of the new weights
+along the old ones is `(1 − rate × decay)` times them, and at rest the lengths are equal.
+
+```lean
+theorem at_the_resting_length_each_step_turns_the_weights_by_the_same_angle
+    {Weights : Type*} [NormedAddCommGroup Weights] [InnerProductSpace ℝ Weights]
+    (weights gradient : Weights) (rate decay : ℝ)
+    (weights_are_not_zero : weights ≠ 0)
+    (gradient_is_at_right_angles : ⟪weights, gradient⟫ = 0)
+    (length_is_at_rest : ‖(1 - rate * decay) • weights - rate • gradient‖ = ‖weights‖) :
+    let next := (1 - rate * decay) • weights - rate • gradient
+    angle weights next = Real.arccos (1 - rate * decay) := by
+```
+
+That angle is between `√(2 × rate × decay)` and `π / 2` times it (**proved**):
+
+```lean
+theorem the_turn_at_rest_is_about_the_root_of_twice_rate_times_decay
+    (rate_times_decay : ℝ) (not_negative : 0 ≤ rate_times_decay)
+    (at_most_two : rate_times_decay ≤ 2) :
+    let turn := Real.arccos (1 - rate_times_decay)
+    Real.sqrt (2 * rate_times_decay) ≤ turn ∧
+      turn ≤ Real.pi / 2 * Real.sqrt (2 * rate_times_decay) := by
+```
+
+So at the resting length the rate times the decay is the effective step size. This says nothing
+about Adam or momentum, nor about whether the length comes to rest. With mini-batches the size of
+the gradient changes from step to step and the length is at rest only on average (**argued**).
 
 ## How this meets the squiggly line
 
@@ -265,8 +302,10 @@ proofs.
 - **Normalisation over a batch.** The proofs use only that the loss does
   not change under rescaling. What batch statistics do beyond that is
   **open**.
-- **The effective step size.** That the angle turned shrinks as the
-  weights grow is argued, not proved.
+- **The effective step size.** The angle at the resting length is proved for plain gradient
+  descent. That the length comes to rest, and what Adam or momentum do, is not proved: the
+  obstacle is that the size of the gradient changes along the path, so the length follows a
+  recursion with a moving term.
 - **No hill after matching units.** That two trained networks have no hill
   between them once their units are matched is **open**.
 
@@ -292,6 +331,10 @@ by `balance_after_step`.
 The results are known ones; the Lean proofs of them were written for this book.
 
 - **New proof in Lean.** Rescaling a linear model keeps its outputs, makes the loss flatter and the fit farther, and gradient descent keeps the balance of two layers up to a known factor; the proofs checked by Lean (`flatter_is_farther`, `balance_after_step`) were written for this book. **proved**.
+- **New proof in Lean.** At the resting length one step of gradient descent with weight decay turns
+  scale-free weights by `arccos (1 − rate × decay)` whatever the gradient; the proof checked by Lean
+  (`at_the_resting_length_each_step_turns_the_weights_by_the_same_angle`) was written for this book.
+  **proved**. That weight decay sets an effective step size behind a normalisation is known.
 - **Known.** The reparametrisation objection to flat minima (Dinh, Pascanu, Bengio and Bengio, 2017).
 - **Known.** Scale invariance behind a normalisation, the growth of the weights, and the balance law of deep linear networks (van Laarhoven, 2017; Saxe, McClelland and Ganguli, 2014; Arora, Cohen and Hazan, 2018).
 

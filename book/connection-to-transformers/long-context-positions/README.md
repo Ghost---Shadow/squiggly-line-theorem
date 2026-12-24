@@ -125,8 +125,25 @@ point on the circle.
 **What is not shown.**
 - **"Needs no squeeze" is a reading.** The proved part is that a fast clock shows no new phase. That
   a model whose fast clocks are left alone does well, and that the methods that squeeze only slow
-  clocks work for this reason, is **argued**. Which methods do this, and with what formula, is not
-  checked here.
+  clocks work for this reason, is **argued**; the one run below did not show that the fast clocks need
+  to be left alone. Which methods do this, and with what formula, is not checked here.
+
+**One trained model (measured).** A transformer of 2 layers with rotary positions of 8 frequencies
+was trained on contexts of 16 to 32 tokens to give the value stored next to a key, and tested at 64
+tokens with the same number of stored pairs
+([`slow_clocks_only.ipynb`](slow_clocks_only.ipynb), 3 seeds, predictions written first in
+[`PREDICTIONS-slow-clocks-only.md`](PREDICTIONS-slow-clocks-only.md)). The share of right answers
+was 1.000 at the trained length, 0.735 at length 64 with the positions as they are, 0.992 with
+every clock stretched and 0.998 with only the slow clocks stretched. Leaving the fast clocks alone
+worked (more than 0.8 of the trained accuracy, and 0.26 above no stretching). The prediction that it
+would beat stretching every clock by 0.05 **failed**: the gap was 0.006. So by the stop rule the
+claim **failed** for this model: the run does not show that the fast clocks need to be left alone.
+It is one small model and one task, on which stretching everything did no harm.
+
+![Share of right answers at length 32 and at length 64 read three ways: as it is about 0.74, all clocks stretched and slow clocks stretched both about 0.99](slow-clocks-only.png)
+
+***Measured** by [`slow_clocks_only.ipynb`](slow_clocks_only.ipynb), 3 seeds. Grey: the trained length. Blue: length 64, positions as they are. Orange: every clock stretched. Purple: only the slow clocks stretched.*
+
 - A clock sees one position at a time; a score uses a gap, and what is covered for gaps is not
   stated. Phase at a position is a stand-in for what the model has met.
 - The cost of the squeeze for the slow clocks is the price of the section above.
@@ -211,9 +228,12 @@ characteristic function of the standard bell curve (Mathlib: charFun_stdGaussian
 
 ## Our contributions
 
-Nothing new: this note gives elementary facts about position interpolation and about the Gaussian
-kernel that sine and cosine random features average to.
+The statements are elementary facts about position interpolation and about the Gaussian kernel that sine
+and cosine random features average to. The note adds one run whose prediction failed.
 
+- **Negative result.** The prediction that stretching only the slow position clocks would beat stretching
+  every clock by 0.05 at twice the trained length **failed**: 0.998 against 0.992 on one small model and
+  task, 3 seeds.
 - **Known.** Position interpolation: rescaling positions slows every rotary frequency, and a
   reader must then be steeper to tell neighbours apart (Chen and others 2023 for the method).
 - **Known.** Random Fourier features of the Gaussian kernel (Rahimi and Recht 2007), applied to

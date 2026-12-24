@@ -920,7 +920,9 @@ the one that flips the class and whose guess is `|output| / slope across`
 ![Three panels. Left: bars and dots of the share of points whose step is within a factor two of the guess, above the predicted level of 0.8 for the classifier in all five seeds and below it for regression in two. Middle: the share of the squared gradient off the sheet, about 0.3 for regression and 0.06 for the classifier, both far below 0.5. Right: on log axes, the slope across and the size of the later layers both rise with the factor on the labels.](dimple-seeds-and-growth.png)
 
 The local slope gives the step in three seeds of five for regression and in all five for the
-classifier, so the first run's failure is a matter of the seed as much as of the method. Most
+classifier, so the first run's failure is a matter of the seed as much as of the method. In the two
+failing seeds some points have no step up to length 1000 that changes the output by 0.5 (108 and
+303 of 1 000, out of 222 and 318 misses). Most
 of the gradient lies along the sheet in every run, and more so for the classifier, whose
 slope at the class boundary is far steeper along the sheet than across it.
 
