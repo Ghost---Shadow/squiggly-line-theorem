@@ -173,8 +173,9 @@ theorem part_along_the_axis_after_many_bypass_plates
   induction plate_count with
   | zero => simp
   | succ plates_so_far overlap_so_far =>
-    rw [Function.iterate_succ_apply', part_along_the_axis_doubles axis_has_length_one,
-      overlap_so_far, pow_succ]
+    rw [Function.iterate_succ_apply',
+      part_along_the_axis_doubles axis_has_length_one, overlap_so_far,
+      pow_succ]
     ring
 
 /-- **Closer at every plate, never there.** After `plate_count` plates with a

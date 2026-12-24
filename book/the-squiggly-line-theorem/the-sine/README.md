@@ -231,7 +231,7 @@ theorem the_average_loss_of_a_sine_does_not_change_with_frequency
 
 ### Claim 4: a small shift of the input fits any target in the band
 
-![A sine, a grey dashed target, five black points on the target, and a blue arrow from each to the nearest input where the sine is at the same height; a green bar marks half a wave, which no arrow exceeds.](claim-4-warp.png)
+![A sine, a grey dashed target, five black points on the target, and a blue arrow from each to the nearest input where the sine is at the same height; a green bar marks half a wave on each side of one point; no arrow is longer than half a wave.](claim-4-warp.png)
 
 *Diagram of claim 4, drawn by `sine_theorem.ipynb`, with amplitude 1, frequency 3 and an arbitrary target. Each arrow is the shift of one
 input; the sine at the end of the arrow has the target's height at the start of it. Every arrow is shorter than half a wave.*
@@ -351,8 +351,10 @@ sine of amplitude 1 does it at the frequency `10π`, with a slope of about 31.4.
 ![Slope against target distance on log axes. The green line, pi over the target, is what is enough for the sine. The grey line, the slope needed by a vertical error of 2, runs parallel below it, and the dashed grey line for a vertical error of 0.5 lies lower and falls to zero at a target of 0.5. Blue dots, the largest slope asked for by 200 sampled data points, sit on the grey line for the error of 2.](cost-of-closeness.png)
 
 *Graph of the two bounds, drawn by the section "What being closer costs" of
-[`sine_theorem.ipynb`](sine_theorem.ipynb). The lines are the two formulas. The dots are **measured**: at five
-targets, 200 data points each with its own random phase (one seed) all lay within 0.90 of the target or nearer.
+[`sine_theorem.ipynb`](sine_theorem.ipynb). The lines are the two formulas. A dot is the lower formula at the
+largest vertical error among 200 sampled data points, so it cannot lie above the grey line for the error of 2.
+**Measured**: at five targets, 200 data points each with its own random phase (one seed) all had a nearest
+distance of at most 0.90 of the target.
 Compare the slopes of the lines: both ends grow like one over the target.*
 
 The two ends are not the same number. The lower one depends on how far the point is missed and is for one

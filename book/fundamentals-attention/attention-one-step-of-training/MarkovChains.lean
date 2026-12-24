@@ -267,7 +267,8 @@ theorem HAS_TIGHT_FEATURES.residual_after_many_gradient_steps
   | zero => simp
   | succ earlier_step_count earlier_case =>
     -- One more step multiplies the error by `1 - learning_rate * squared_length`.
-    rw [Function.iterate_succ_apply', gradient_step_changes_residual_by_the_kernel, earlier_case,
+    rw [Function.iterate_succ_apply',
+      gradient_step_changes_residual_by_the_kernel, earlier_case,
       tight_features]
     module
 

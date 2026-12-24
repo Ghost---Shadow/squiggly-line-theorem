@@ -126,7 +126,8 @@ theorem point_is_on_the_line_exactly_when_its_lift_is_on_the_plane
     is_on_the_line ↔ is_on_the_plane := by
   unfold_named_pieces
   -- On either graph, "is on it" means "the label is the output".
-  rw [propext (data_point_is_on_the_line_exactly_when_label_is_output _ _), propext (data_point_is_on_the_line_exactly_when_label_is_output _ _)]
+  rw [propext (data_point_is_on_the_line_exactly_when_label_is_output _ _),
+    propext (data_point_is_on_the_line_exactly_when_label_is_output _ _)]
   rfl
 
 /-- **A squiggly boundary is a flat one upstairs.** The inputs a classifier
@@ -187,7 +188,8 @@ theorem lifted_model_slope_is_at_most_tilt_times_stretch
         lift_slope_is_bounded.dist_le_mul input other_input
     rw [Real.dist_eq, NNReal.coe_mul, coe_nnnorm, mul_assoc]
     -- The flat function upstairs multiplies that move by at most the tilt.
-    exact (lifted_model_changes_at_most_weight_size_times_lift_distance features weights input other_input).trans
+    exact (lifted_model_changes_at_most_weight_size_times_lift_distance
+        features weights input other_input).trans
       (mul_le_mul_of_nonneg_left lift_moves_little (norm_nonneg weights))
 
 /-- **The sandwich, in tilt and stretch.** The line can be nearer to a data
@@ -210,7 +212,8 @@ theorem vertical_error_of_lifted_model_is_at_most_stretch_times_nearest_distance
   unfold_named_pieces
   simpa using
     vertical_error_is_at_most_stretch_times_nearest_distance
-      (lifted_model_slope_is_at_most_tilt_times_stretch lift_slope_is_bounded weights) data_point
+      (lifted_model_slope_is_at_most_tilt_times_stretch
+        lift_slope_is_bounded weights) data_point
 
 end Slope
 

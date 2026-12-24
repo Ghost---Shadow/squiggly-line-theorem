@@ -72,18 +72,10 @@ theorem best_critic_predicts_the_real_share
       GET_LOG_LOSS (real_weight / (real_weight + made_weight)) best_score
         ≤ GET_LOG_LOSS (real_weight / (real_weight + made_weight)) score :=
     score_whose_prediction_equals_the_label_is_best prediction_matches score
-  have best_eq :
-      GET_CRITIC_LOSS real_weight made_weight best_score
-        = (real_weight + made_weight)
-          * GET_LOG_LOSS (real_weight / (real_weight + made_weight))
-              best_score :=
-    critic_loss_is_a_log_loss_with_a_soft_label total_weight_pos.ne' best_score
-  have loss_eq :
-      GET_CRITIC_LOSS real_weight made_weight score
-        = (real_weight + made_weight)
-          * GET_LOG_LOSS (real_weight / (real_weight + made_weight)) score :=
-    critic_loss_is_a_log_loss_with_a_soft_label total_weight_pos.ne' score
-  rw [best_eq, loss_eq]
+  have as_log_loss (any_score : ℝ) :=
+    critic_loss_is_a_log_loss_with_a_soft_label total_weight_pos.ne' any_score
+  dsimp only at as_log_loss
+  rw [as_log_loss best_score, as_log_loss score]
   exact mul_le_mul_of_nonneg_left share_bound total_weight_pos.le
 
 /-- Where real and made data are both present, a best critic exists. -/
@@ -129,8 +121,8 @@ theorem critic_cannot_tell_when_the_maker_has_won
   have zero_predicts_share : sigmoid 0 = weight / (weight + weight) := by
     rw [half_share, sigmoid_def]
     norm_num
-  exact best_critic_predicts_the_real_share (best_score := 0) weight_pos weight_pos
-    zero_predicts_share score
+  exact best_critic_predicts_the_real_share (best_score := 0) weight_pos
+    weight_pos zero_predicts_share score
 
 /-- **Where made data is absent, no score is best.** A larger score always has a
 smaller loss, so the critic is asked to be steeper forever. -/
@@ -140,7 +132,8 @@ theorem no_score_is_best_where_made_data_is_absent
     let loss_without_made := GET_CRITIC_LOSS real_weight 0
     StrictAnti loss_without_made := by
   unfold_named_pieces
-  have log_loss_anti : StrictAnti (GET_LOG_LOSS 1) := no_finite_score_is_best_for_label_yes
+  have log_loss_anti : StrictAnti (GET_LOG_LOSS 1) :=
+    no_finite_score_is_best_for_label_yes
   intro low_score high_score low_lt_high
   simp only [GET_CRITIC_LOSS, zero_mul, add_zero]
   exact mul_lt_mul_of_pos_left (log_loss_anti low_lt_high) real_pos
@@ -180,11 +173,9 @@ theorem players_spiral_outward
     let growth          := (1 + learning_rate ^ 2) ^ step_count  -- `1 + learning_rate²` per step
     distance_after = growth * distance_before := by
   unfold_named_pieces
-  have one_step (position : PlayerNumbers) :
-      (TAKE_GAME_STEP learning_rate position).1 ^ 2
-          + (TAKE_GAME_STEP learning_rate position).2 ^ 2
-        = (1 + learning_rate ^ 2) * (position.1 ^ 2 + position.2 ^ 2) :=
+  have one_step (position : PlayerNumbers) :=
     one_game_step_moves_outward learning_rate position
+  dsimp only at one_step
   induction step_count with
   | zero => simp
   | succ previous_count earlier_case =>
@@ -202,11 +193,8 @@ theorem every_game_step_moves_further_from_rest
     let distance_after  := stepped.1 ^ 2 + stepped.2 ^ 2
     distance_before < distance_after := by
   unfold_named_pieces
-  have one_step :
-      (TAKE_GAME_STEP learning_rate state).1 ^ 2
-          + (TAKE_GAME_STEP learning_rate state).2 ^ 2
-        = (1 + learning_rate ^ 2) * (state.1 ^ 2 + state.2 ^ 2) :=
-    one_game_step_moves_outward learning_rate state
+  have one_step := one_game_step_moves_outward learning_rate state
+  dsimp only at one_step
   rw [one_step]
   have learning_rate_sq_pos : 0 < learning_rate ^ 2 := by positivity
   nlinarith

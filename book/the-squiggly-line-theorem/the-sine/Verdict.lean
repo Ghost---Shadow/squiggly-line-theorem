@@ -62,7 +62,9 @@ theorem higher_frequency_never_starts_closer
       STARTS_CLOSER (GET_RESIDUAL_LOSS loss_fn) wave_family data_distribution
     ¬ bigger_starts_closer :=
   shared_marginals_never_start_closer loss_is_measurable
-    (fun _ _ => frequency_does_not_change_the_marginals_of_a_random_phase_wave profile_is_measurable _ _)
+    (fun _ _ =>
+      frequency_does_not_change_the_marginals_of_a_random_phase_wave
+        profile_is_measurable _ _)
     smaller_lt_bigger data_distribution
 
 /-- The learning claim fails for random-phase waves whose frequency grows
@@ -96,7 +98,9 @@ theorem learning_claim_fails_for_random_phase_sines
       LEARNING_CLAIM_HOLDS loss_fn sine_family data_distribution
     ¬ learning_claim :=
   shared_marginals_never_start_closer loss_is_measurable
-    (fun _ _ => frequency_does_not_change_the_marginals_of_a_random_phase_sine amplitude _ _)
+    (fun _ _ =>
+      frequency_does_not_change_the_marginals_of_a_random_phase_sine
+        amplitude _ _)
     Nat.zero_lt_one data_distribution  -- sizes 0 and 1 are enough to compare
 
 end SquigglyLine

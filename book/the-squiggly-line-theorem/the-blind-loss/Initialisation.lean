@@ -37,6 +37,10 @@ Theorems:
 
 * `mean_of_one_outer_weight_equals_weight_mean`
 * `mean_of_two_outer_weights_multiplied`
+* `two_factors_of_weight_or_one_have_a_mean`
+* `one_outer_weight_has_a_mean`
+* `two_outer_weights_multiplied_have_a_mean`
+* `mean_of_one_pair_term_of_the_squared_output`
 * `output_and_squared_output_have_means`
 * `output_mean_is_zero_and_mean_square_has_no_width`
 * `expected_squared_error_at_start_has_no_width`
@@ -158,6 +162,85 @@ theorem mean_of_two_outer_weights_multiplied
 
 /-! ## What has a mean -/
 
+/-- A factor that is the weight or 1, times another such factor, has a finite
+mean as soon as the weight has a finite mean square. -/
+theorem two_factors_of_weight_or_one_have_a_mean
+    (weight_distribution : Measure ℝ)
+    [IsProbabilityMeasure weight_distribution]
+    (weight_is_square_integrable :
+      MemLp (fun weight : ℝ => weight) 2 weight_distribution)
+    (is_first : Prop)
+    (is_second : Prop)
+    [Decidable is_first]
+    [Decidable is_second] :
+    let factor := fun weight : ℝ =>
+      (if is_first then weight else 1) * (if is_second then weight else 1)
+    Integrable factor weight_distribution := by
+  unfold_named_pieces
+  have weight_is_integrable :
+      Integrable (fun weight : ℝ => weight) weight_distribution :=
+    weight_is_square_integrable.integrable one_le_two
+  have weight_square_is_integrable :
+      Integrable (fun weight : ℝ => weight * weight) weight_distribution :=
+    weight_is_square_integrable.integrable_mul weight_is_square_integrable
+  -- The factor is the weight squared, the weight, the weight, or 1.
+  by_cases first_holds : is_first <;> by_cases second_holds : is_second <;>
+    simp only [first_holds, second_holds, ite_true, ite_false, mul_one,
+      one_mul]
+  exacts [weight_square_is_integrable, weight_is_integrable,
+    weight_is_integrable, integrable_const 1]
+
+/-- One outer weight has a finite mean under the draw of all of them. -/
+theorem one_outer_weight_has_a_mean
+    (weight_distribution : Measure ℝ)
+    [IsProbabilityMeasure weight_distribution]
+    (weight_is_square_integrable :
+      MemLp (fun weight : ℝ => weight) 2 weight_distribution)
+    (chosen_unit : Units) :
+    let outer_weight_distribution :=
+      Measure.pi (fun _ : Units => weight_distribution)
+    let chosen_weight := fun outer_weights : Units → ℝ =>
+      outer_weights chosen_unit
+    Integrable chosen_weight outer_weight_distribution := by
+  unfold_named_pieces
+  have product_is_integrable :=
+    Integrable.fintype_prod (μ := fun _ : Units => weight_distribution)
+      (f := fun unit weight =>
+        (if unit = chosen_unit then weight else 1)
+          * (if False then weight else 1))
+      (fun unit => two_factors_of_weight_or_one_have_a_mean weight_distribution
+        weight_is_square_integrable (unit = chosen_unit) False)
+  refine product_is_integrable.congr (Filter.Eventually.of_forall ?_)
+  intro outer_weights
+  simp only [ite_false, mul_one]
+  exact one_outer_weight_as_product chosen_unit outer_weights
+
+/-- Two outer weights multiplied have a finite mean under the draw of all of
+them. -/
+theorem two_outer_weights_multiplied_have_a_mean
+    (weight_distribution : Measure ℝ)
+    [IsProbabilityMeasure weight_distribution]
+    (weight_is_square_integrable :
+      MemLp (fun weight : ℝ => weight) 2 weight_distribution)
+    (first_unit : Units)
+    (second_unit : Units) :
+    let outer_weight_distribution :=
+      Measure.pi (fun _ : Units => weight_distribution)
+    let product_of_two := fun outer_weights : Units → ℝ =>
+      outer_weights first_unit * outer_weights second_unit
+    Integrable product_of_two outer_weight_distribution := by
+  unfold_named_pieces
+  have product_is_integrable :=
+    Integrable.fintype_prod (μ := fun _ : Units => weight_distribution)
+      (f := fun unit weight =>
+        (if unit = first_unit then weight else 1)
+          * (if unit = second_unit then weight else 1))
+      (fun unit => two_factors_of_weight_or_one_have_a_mean weight_distribution
+        weight_is_square_integrable (unit = first_unit) (unit = second_unit))
+  refine product_is_integrable.congr (Filter.Eventually.of_forall ?_)
+  intro outer_weights
+  exact two_outer_weights_as_product first_unit second_unit outer_weights
+
 /-- The output of the network and its square both have a finite mean. This
 is bookkeeping: it lets the next theorems take sums out of means. -/
 theorem output_and_squared_output_have_means
@@ -188,56 +271,6 @@ theorem output_and_squared_output_have_means
         prior
     one_term_has_a_mean ∧ one_pair_term_has_a_mean := by
   unfold_named_pieces
-  have weight_is_integrable :
-      Integrable (fun weight : ℝ => weight) weight_distribution :=
-    weight_is_square_integrable.integrable one_le_two
-  have weight_square_is_integrable :
-      Integrable (fun weight : ℝ => weight * weight) weight_distribution :=
-    weight_is_square_integrable.integrable_mul weight_is_square_integrable
-  -- A factor that is the weight or 1, times another such factor.
-  have factor_is_integrable :
-      ∀ (is_first is_second : Prop) [Decidable is_first] [Decidable is_second],
-        Integrable
-          (fun weight : ℝ =>
-            (if is_first then weight else 1)
-              * (if is_second then weight else 1))
-          weight_distribution := by
-    intro is_first is_second _ _
-    by_cases first_holds : is_first <;> by_cases second_holds : is_second <;>
-      simp only [first_holds, second_holds, ite_true, ite_false, mul_one,
-        one_mul]
-    exacts [weight_square_is_integrable, weight_is_integrable,
-      weight_is_integrable, integrable_const 1]
-  have one_outer_weight_is_integrable : ∀ chosen_unit : Units,
-      Integrable (fun outer_weights : Units → ℝ => outer_weights chosen_unit)
-        (Measure.pi (fun _ : Units => weight_distribution)) := by
-    intro chosen_unit
-    have product_is_integrable :=
-      Integrable.fintype_prod (μ := fun _ : Units => weight_distribution)
-        (f := fun unit weight =>
-          (if unit = chosen_unit then weight else 1)
-            * (if False then weight else 1))
-        (fun unit => factor_is_integrable (unit = chosen_unit) False)
-    refine product_is_integrable.congr (Filter.Eventually.of_forall ?_)
-    intro outer_weights
-    simp only [ite_false, mul_one]
-    exact one_outer_weight_as_product chosen_unit outer_weights
-  have two_outer_weights_are_integrable : ∀ first_unit second_unit : Units,
-      Integrable
-        (fun outer_weights : Units → ℝ =>
-          outer_weights first_unit * outer_weights second_unit)
-        (Measure.pi (fun _ : Units => weight_distribution)) := by
-    intro first_unit second_unit
-    have product_is_integrable :=
-      Integrable.fintype_prod (μ := fun _ : Units => weight_distribution)
-        (f := fun unit weight =>
-          (if unit = first_unit then weight else 1)
-            * (if unit = second_unit then weight else 1))
-        (fun unit =>
-          factor_is_integrable (unit = first_unit) (unit = second_unit))
-    refine product_is_integrable.congr (Filter.Eventually.of_forall ?_)
-    intro outer_weights
-    exact two_outer_weights_as_product first_unit second_unit outer_weights
   have hidden_is_integrable : ∀ unit,
       Integrable (hidden unit) first_layer_distribution :=
     fun unit => (hidden_is_square_integrable unit).integrable one_le_two
@@ -249,11 +282,14 @@ theorem output_and_squared_output_have_means
     fun first_unit second_unit =>
       (hidden_is_square_integrable first_unit).integrable_mul
         (hidden_is_square_integrable second_unit)
+  -- Each term is outer weights times hidden values, drawn independently.
   exact ⟨fun unit =>
-      (one_outer_weight_is_integrable unit).mul_prod
+      (one_outer_weight_has_a_mean weight_distribution
+        weight_is_square_integrable unit).mul_prod
         (hidden_is_integrable unit),
     fun first_unit second_unit =>
-      (two_outer_weights_are_integrable first_unit second_unit).mul_prod
+      (two_outer_weights_multiplied_have_a_mean weight_distribution
+        weight_is_square_integrable first_unit second_unit).mul_prod
         (two_hidden_are_integrable first_unit second_unit)⟩
 
 omit [DecidableEq Units] in
@@ -273,6 +309,57 @@ theorem squared_output_as_sum_over_pairs
   ring
 
 /-! ## The output of the network at the start -/
+
+/-- **One term of the mean squared output.** It splits into a mean over the
+outer weights times a mean over the first layer. For two different units it
+is zero. For one unit taken twice it is the mean square of an outer weight
+times the mean square of a hidden unit. -/
+theorem mean_of_one_pair_term_of_the_squared_output
+    {FirstLayer : Type*} [MeasurableSpace FirstLayer]
+    (weight_distribution : Measure ℝ)
+    [IsProbabilityMeasure weight_distribution]
+    (first_layer_distribution : Measure FirstLayer)
+    [IsProbabilityMeasure first_layer_distribution]
+    (hidden : Units → FirstLayer → ℝ)
+    {outer_scale : ℝ}
+    {hidden_mean_square : ℝ}
+    (weight_mean_is_zero : ∫ weight, weight ∂weight_distribution = 0)
+    (weight_mean_square_is_scale_over_width :
+      ∫ weight, weight ^ 2 ∂weight_distribution
+        = outer_scale / Fintype.card Units)
+    (hidden_mean_square_is_same :
+      ∀ unit, ∫ first_layer, hidden unit first_layer ^ 2
+        ∂first_layer_distribution = hidden_mean_square)
+    (first_unit : Units)
+    (second_unit : Units) :
+    let prior :=
+      (Measure.pi (fun _ : Units => weight_distribution)).prod
+        first_layer_distribution
+    let mean_of_term :=
+      ∫ parameters : (Units → ℝ) × FirstLayer,
+        (parameters.1 first_unit * parameters.1 second_unit)
+          * (hidden first_unit parameters.2 * hidden second_unit parameters.2)
+        ∂prior
+    let weight_mean_square := outer_scale / Fintype.card Units
+    mean_of_term
+      = if first_unit = second_unit
+          then weight_mean_square * hidden_mean_square
+          else 0 := by
+  unfold_named_pieces
+  rw [integral_prod_mul
+      (fun outer_weights : Units → ℝ =>
+        outer_weights first_unit * outer_weights second_unit)
+      (fun first_layer =>
+        hidden first_unit first_layer * hidden second_unit first_layer),
+    mean_of_two_outer_weights_multiplied weight_distribution
+      weight_mean_is_zero first_unit second_unit]
+  by_cases units_are_same : first_unit = second_unit
+  · subst units_are_same
+    simp only [↓reduceIte]
+    rw [weight_mean_square_is_scale_over_width,
+      ← hidden_mean_square_is_same first_unit]
+    simp_rw [pow_two]
+  · simp only [units_are_same, ↓reduceIte, zero_mul]
 
 /-- **At the start, the mean output is zero and the mean squared output has
 no width in it.** One hidden layer; the outer weights independent of each
@@ -332,34 +419,10 @@ theorem output_mean_is_zero_and_mean_square_has_no_width
         one_pair_term_has_a_mean first_unit second_unit]
     simp_rw [integral_finsetSum _ fun second_unit _ =>
       one_pair_term_has_a_mean _ second_unit]
-    -- Each term splits into a mean over the outer weights times a mean over
-    -- the first layer. The first is zero unless the two units are the same.
-    have term_value : ∀ first_unit second_unit : Units,
-        ∫ parameters : (Units → ℝ) × FirstLayer,
-            (parameters.1 first_unit * parameters.1 second_unit)
-              * (hidden first_unit parameters.2
-                  * hidden second_unit parameters.2)
-          ∂(Measure.pi (fun _ : Units => weight_distribution)).prod
-            first_layer_distribution
-        = if first_unit = second_unit
-            then outer_scale / Fintype.card Units * hidden_mean_square
-            else 0 := by
-      intro first_unit second_unit
-      rw [integral_prod_mul
-          (fun outer_weights : Units → ℝ =>
-            outer_weights first_unit * outer_weights second_unit)
-          (fun first_layer =>
-            hidden first_unit first_layer * hidden second_unit first_layer),
-        mean_of_two_outer_weights_multiplied weight_distribution
-          weight_mean_is_zero first_unit second_unit]
-      by_cases units_are_same : first_unit = second_unit
-      · subst units_are_same
-        simp only [↓reduceIte]
-        rw [weight_mean_square_is_scale_over_width,
-          ← hidden_mean_square_is_same first_unit]
-        simp_rw [pow_two]
-      · simp only [units_are_same, ↓reduceIte, zero_mul]
-    simp_rw [term_value]
+    -- A term is zero unless its two units are the same.
+    simp only [mean_of_one_pair_term_of_the_squared_output weight_distribution
+      first_layer_distribution hidden weight_mean_is_zero
+      weight_mean_square_is_scale_over_width hidden_mean_square_is_same]
     -- Only the pairs of one unit with itself are left: `width` equal terms.
     simp only [Finset.sum_ite_eq, Finset.mem_univ, ite_true,
       Finset.sum_const, Finset.card_univ, nsmul_eq_mul]

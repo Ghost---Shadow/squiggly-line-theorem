@@ -15,18 +15,22 @@ Definitions:
 
 Theorems:
 
-* `bump_is_greater_than_zero`, `bump_is_at_most_one`, `bump_at_its_centre_equals_one`, `bump_is_the_same_on_both_sides`, `bump_does_not_change_under_a_shift` : the
-  bump is positive, at most one, one at its centre, and depends only on the
-  distance to its centre;
+* `bump_is_greater_than_zero`, `bump_is_at_most_one`,
+  `bump_at_its_centre_equals_one`, `bump_is_the_same_on_both_sides`,
+  `bump_does_not_change_under_a_shift` : the bump is positive, at most one,
+  one at its centre, and depends only on the distance to its centre;
 * `bump_is_the_unit_bump_squeezed` : a bump is the unit bump squeezed by `1 / width`;
-* `unit_bump_slope_is_at_most_one`, `bump_slope_is_at_most_one_over_width` : the slope of a bump is
+* `size_of_the_unit_bump_slope_is_at_most_one`,
+  `unit_bump_slope_is_at_most_one`, `bump_slope_is_at_most_one_over_width` : the slope of a bump is
   at most one over its width;
-* `bump_network_slope_is_at_most_heights_over_width`, `vertical_error_of_bump_network_is_at_most_stretch_times_nearest_distance` : so a network
-  is no steeper than its heights over its width, and the slope sandwich
+* `bump_network_slope_is_at_most_heights_over_width`,
+  `vertical_error_of_bump_network_is_at_most_stretch_times_nearest_distance` :
+  so a network is no steeper than its heights over its width, and the slope sandwich
   applies;
 * `bump_network_is_a_lifted_model` : a network is a flat model on the lift by
   bumps;
-* `bump_away_from_its_centre_is_small`, `narrow_bumps_fit_anything`,
+* `table_of_small_bump_overlaps_has_a_determinant_that_is_not_zero`,
+  `bump_away_from_its_centre_is_small`, `narrow_bumps_fit_anything`,
   `bumps_fit_when_narrower_than_the_gap` : narrow enough bumps fit any labels exactly.
 -/
 import Mathlib.Analysis.Calculus.Deriv.Pow
@@ -175,6 +179,24 @@ theorem one_bump_does_not_cover_the_whole_line
     abs_of_nonneg (by positivity)] at is_near
   linarith [le_abs_self reach]
 
+/-- At every offset the size of the slope of the unit bump,
+`exp (-offset² / 2) * |offset|`, is at most one. -/
+theorem size_of_the_unit_bump_slope_is_at_most_one
+    (offset : ℝ) :
+    let slope_size := exp (-offset ^ 2 / 2) * |offset|  -- the bump value times the offset
+    slope_size ≤ 1 := by
+  unfold_named_pieces
+  -- `|offset| ≤ offset² / 2 + 1 ≤ exp (offset² / 2)`
+  have abs_le_quadratic : |offset| ≤ offset ^ 2 / 2 + 1 := by
+    nlinarith [sq_abs offset, sq_nonneg (|offset| - 1)]
+  have quadratic_le_exp : offset ^ 2 / 2 + 1 ≤ exp (offset ^ 2 / 2) :=
+    add_one_le_exp _
+  calc exp (-offset ^ 2 / 2) * |offset|
+      ≤ exp (-offset ^ 2 / 2) * exp (offset ^ 2 / 2) :=
+        mul_le_mul_of_nonneg_left (abs_le_quadratic.trans quadratic_le_exp)
+          (exp_pos _).le
+    _ = 1 := by rw [← exp_add]; simp [neg_div]
+
 /-- The unit bump never climbs faster than one. -/
 theorem unit_bump_slope_is_at_most_one :
     let unit_bump := GET_BUMP 1
@@ -202,16 +224,7 @@ theorem unit_bump_slope_is_at_most_one :
   have abs_derivative_factor : |-(2 * offset) / 2| = |offset| := by
     rw [show -(2 * offset) / 2 = -offset by ring, abs_neg]
   rw [abs_derivative_factor]
-  -- `|offset| ≤ offset² / 2 + 1 ≤ exp (offset² / 2)`
-  have abs_le_quadratic : |offset| ≤ offset ^ 2 / 2 + 1 := by
-    nlinarith [sq_abs offset, sq_nonneg (|offset| - 1)]
-  have quadratic_le_exp : offset ^ 2 / 2 + 1 ≤ exp (offset ^ 2 / 2) :=
-    add_one_le_exp _
-  calc exp (-offset ^ 2 / 2) * |offset|
-      ≤ exp (-offset ^ 2 / 2) * exp (offset ^ 2 / 2) :=
-        mul_le_mul_of_nonneg_left (abs_le_quadratic.trans quadratic_le_exp)
-          (exp_pos _).le
-    _ = 1 := by rw [← exp_add]; simp [neg_div]
+  exact size_of_the_unit_bump_slope_is_at_most_one offset
 
 /-- **A narrow bump is a steep one.** A bump of width `width` has slope at
 most `1 / width`. -/
@@ -306,7 +319,8 @@ theorem vertical_error_of_bump_network_is_at_most_stretch_times_nearest_distance
       LipschitzWith ((∑ i, ‖heights i‖₊) * width⁻¹)
         (EVALUATE_BUMP_NETWORK (width : ℝ) centres heights) :=
     bump_network_slope_is_at_most_heights_over_width width centres heights
-  exact vertical_error_is_at_most_stretch_times_nearest_distance network_slope data_point
+  exact vertical_error_is_at_most_stretch_times_nearest_distance
+    network_slope data_point
 
 /-- The lift of a radial basis network: the list of bump values at an input.
 Python: `[GET_BUMP(width, input - centres[i]) for i in centres]`. -/
@@ -351,6 +365,36 @@ theorem bump_away_from_its_centre_is_small
       _ = offset ^ 2 := sq_abs offset
   linarith
 
+/-- **The table of bump overlaps can be inverted.** Its diagonal entries are
+one. If the other entries of each row add up to less than one, its
+determinant is not zero (Gershgorin). -/
+theorem table_of_small_bump_overlaps_has_a_determinant_that_is_not_zero
+    [DecidableEq Examples]
+    (width : ℝ)
+    (inputs : InputPerExample Examples ℝ)
+    (overlaps_are_small :
+      ∀ i,
+        let overlap_with_others :=
+          ∑ j ∈ Finset.univ.erase i, GET_BUMP width (inputs i - inputs j)
+        overlap_with_others < 1) :
+    let overlap_table : Matrix Examples Examples ℝ :=
+      Matrix.of fun i j => GET_BUMP width (inputs i - inputs j)
+    overlap_table.det ≠ 0 := by
+  intro overlap_table
+  refine det_ne_zero_of_sum_row_lt_diag fun i => ?_
+  have bump_at_centre : GET_BUMP width 0 = 1 :=
+    bump_at_its_centre_equals_one width
+  have diagonal_is_one : ‖overlap_table i i‖ = 1 := by  -- a bump at its own centre
+    simp [overlap_table, bump_at_centre]
+  rw [diagonal_is_one]
+  calc ∑ j ∈ Finset.univ.erase i, ‖overlap_table i j‖
+      = ∑ j ∈ Finset.univ.erase i, GET_BUMP width (inputs i - inputs j) :=
+        Finset.sum_congr rfl fun j _ => by
+          have bump_positive : 0 < GET_BUMP width (inputs i - inputs j) :=
+            bump_is_greater_than_zero _ _
+          simp [overlap_table, Real.norm_eq_abs, abs_of_pos bump_positive]
+    _ < 1 := overlaps_are_small i
+
 /-- **Narrow bumps fit anything.** Put a bump on every data point. If at each
 point the other bumps together are worth less than one, some heights fit any
 labels exactly. -/
@@ -373,19 +417,9 @@ theorem narrow_bumps_fit_anything
   -- so it can be inverted.
   let overlap_table : Matrix Examples Examples ℝ :=
     Matrix.of fun i j => GET_BUMP width (inputs i - inputs j)
-  have table_det_ne_zero : overlap_table.det ≠ 0 := by
-    refine det_ne_zero_of_sum_row_lt_diag fun i => ?_
-    have bump_at_centre : GET_BUMP width 0 = 1 := bump_at_its_centre_equals_one width
-    have diagonal_is_one : ‖overlap_table i i‖ = 1 := by  -- a bump at its own centre
-      simp [overlap_table, bump_at_centre]
-    rw [diagonal_is_one]
-    calc ∑ j ∈ Finset.univ.erase i, ‖overlap_table i j‖
-        = ∑ j ∈ Finset.univ.erase i, GET_BUMP width (inputs i - inputs j) :=
-          Finset.sum_congr rfl fun j _ => by
-            have bump_positive : 0 < GET_BUMP width (inputs i - inputs j) :=
-              bump_is_greater_than_zero _ _
-            simp [overlap_table, Real.norm_eq_abs, abs_of_pos bump_positive]
-      _ < 1 := overlaps_are_small i
+  have table_det_ne_zero : overlap_table.det ≠ 0 :=
+    table_of_small_bump_overlaps_has_a_determinant_that_is_not_zero
+      width inputs overlaps_are_small
   refine ⟨overlap_table⁻¹.mulVec labels, fun i => ?_⟩
   unfold_named_pieces
   have table_times_inverse :
@@ -467,9 +501,18 @@ theorem one_bump_stays_away_from_a_data_point_off_its_centre
     ⟨_, Set.mem_range_self (0 : ℝ)⟩
   refine (Metric.le_infDist graph_is_nonempty).mpr ?_
   rintro _ ⟨input, rfl⟩
-  rw [distance_between_data_points_is_by_pythagoras data_point (input, GET_BUMP width input)]
+  rw [distance_between_data_points_is_by_pythagoras data_point
+    (input, GET_BUMP width input)]
   show min (place / 2) (1 - value_half_way)
     ≤ √(dist place input ^ 2 + dist (1 : ℝ) (GET_BUMP width input) ^ 2)
+  -- Each side of the right triangle is at most its diagonal.
+  have side_is_at_most_diagonal : dist place input
+      ≤ √(dist place input ^ 2 + dist (1 : ℝ) (GET_BUMP width input) ^ 2) :=
+    Real.le_sqrt_of_sq_le
+      (by nlinarith [sq_nonneg (dist (1 : ℝ) (GET_BUMP width input))])
+  have height_is_at_most_diagonal : dist (1 : ℝ) (GET_BUMP width input)
+      ≤ √(dist place input ^ 2 + dist (1 : ℝ) (GET_BUMP width input) ^ 2) :=
+    Real.le_sqrt_of_sq_le (by nlinarith [sq_nonneg (dist place input)])
   by_cases input_is_near_the_centre : |input| ≤ place / 2
   · -- Then the input is at least `place / 2` to the side of the data point.
     have gap_in_input : place / 2 ≤ dist place input := by
@@ -481,13 +524,13 @@ theorem one_bump_stays_away_from_a_data_point_off_its_centre
         ≤ place / 2 := min_le_left _ _
       _ ≤ dist place input := gap_in_input
       _ ≤ √(dist place input ^ 2 + dist (1 : ℝ) (GET_BUMP width input) ^ 2) :=
-          Real.le_sqrt_of_sq_le
-            (by nlinarith [sq_nonneg (dist (1 : ℝ) (GET_BUMP width input))])
+          side_is_at_most_diagonal
   · -- Otherwise the bump is small there, so the point is well below the label.
     have bump_is_small : GET_BUMP width input ≤ value_half_way :=
       bump_away_from_its_centre_is_small (by positivity)
         (le_of_lt (not_le.mp input_is_near_the_centre))
-    have gap_in_label : 1 - value_half_way ≤ dist (1 : ℝ) (GET_BUMP width input) := by
+    have gap_in_label :
+        1 - value_half_way ≤ dist (1 : ℝ) (GET_BUMP width input) := by
       rw [Real.dist_eq]
       have := le_abs_self (1 - GET_BUMP width input)
       linarith
@@ -495,8 +538,7 @@ theorem one_bump_stays_away_from_a_data_point_off_its_centre
         ≤ 1 - value_half_way := min_le_right _ _
       _ ≤ dist (1 : ℝ) (GET_BUMP width input) := gap_in_label
       _ ≤ √(dist place input ^ 2 + dist (1 : ℝ) (GET_BUMP width input) ^ 2) :=
-          Real.le_sqrt_of_sq_le
-            (by nlinarith [sq_nonneg (dist place input)])
+          height_is_at_most_diagonal
 
 /-- **The distance to one bump does not vanish as the bump narrows.** Once the
 width is at most a quarter of the distance from the centre to the data point,
@@ -513,9 +555,11 @@ theorem the_distance_to_one_bump_does_not_vanish_as_the_bump_narrows
   intro data_point nearest_distance
   have place_pos : 0 < place := by linarith
   have general_bound :=
-    one_bump_stays_away_from_a_data_point_off_its_centre (width := width) place_pos
+    one_bump_stays_away_from_a_data_point_off_its_centre
+      (width := width) place_pos
   simp only at general_bound
-  -- Half way to the point is at least two widths out, where the bump is at most `exp (-2)`.
+  -- Half way to the point is at least two widths out, where the bump is at
+  -- most `exp (-2)`.
   have two_widths_out : 2 ≤ place / 2 / width := by
     rw [le_div_iff₀ width_pos]
     linarith

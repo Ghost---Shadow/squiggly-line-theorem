@@ -317,7 +317,8 @@ numbers, so its unchanged differences could only have failed through a bug.
 [`turns_in_trained_stacks.ipynb`](turns_in_trained_stacks.ipynb), CPU. Four linear layers of size 4 by 4 that
 started alike ended with the same top singular value (spread 0, **measured**), and the control that started
 at four different scales ended with a spread of 0.34, so in this run alike layers stayed alike and unlike
-layers did not become alike. Eight residual layers with a tanh, trained to turn a circle by a quarter turn,
+layers did not become alike. The first half is true by construction: identical diagonal layers
+get identical gradients. Eight residual layers with a tanh, trained to turn a circle by a quarter turn,
 shared the turn unevenly: standard deviation over mean of the eight turns had median 0.275 over five seeds
 (0.22 to 0.39). The prediction was below 0.25, so it **failed**. In that run the layers added up to the 90
 degrees but did not take 11.25 degrees each (turns from 5.8 to 20.0 degrees).

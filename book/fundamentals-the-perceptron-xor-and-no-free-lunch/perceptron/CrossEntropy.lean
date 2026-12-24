@@ -83,7 +83,8 @@ theorem softmax_share_is_greater_than_zero [Nonempty Classes]
     let share := APPLY_SOFTMAX scores chosen_class
     0 < share := by
   unfold_named_pieces
-  have total_weight_pos : 0 < ∑ j, exp (scores j) := sum_of_exponentials_is_greater_than_zero scores
+  have total_weight_pos : 0 < ∑ j, exp (scores j) :=
+    sum_of_exponentials_is_greater_than_zero scores
   exact div_pos (exp_pos (scores chosen_class)) total_weight_pos
 
 /-- The shares add up to one. -/
@@ -92,7 +93,8 @@ theorem softmax_shares_add_to_one [Nonempty Classes]
     let total_share := ∑ i, APPLY_SOFTMAX scores i
     total_share = 1 := by
   unfold_named_pieces
-  have total_weight_pos : 0 < ∑ j, exp (scores j) := sum_of_exponentials_is_greater_than_zero scores
+  have total_weight_pos : 0 < ∑ j, exp (scores j) :=
+    sum_of_exponentials_is_greater_than_zero scores
   simp only [APPLY_SOFTMAX, ← Finset.sum_div]
   exact div_self total_weight_pos.ne'
 
@@ -105,7 +107,8 @@ theorem cross_entropy_equals_minus_weighted_log_of_shares [Nonempty Classes]
     let usual_form := -∑ i, labels i * log (APPLY_SOFTMAX scores i)
     loss = usual_form := by
   unfold_named_pieces
-  have total_weight_pos : 0 < ∑ j, exp (scores j) := sum_of_exponentials_is_greater_than_zero scores
+  have total_weight_pos : 0 < ∑ j, exp (scores j) :=
+    sum_of_exponentials_is_greater_than_zero scores
   have log_share (i : Classes) :
       log (APPLY_SOFTMAX scores i) = scores i - log (∑ j, exp (scores j)) := by
     rw [APPLY_SOFTMAX, log_div (exp_pos _).ne' total_weight_pos.ne', log_exp]
@@ -121,7 +124,8 @@ theorem softmax_share_is_less_than_one [Nontrivial Classes]
     share < 1 := by
   unfold_named_pieces
   classical
-  have total_weight_pos : 0 < ∑ j, exp (scores j) := sum_of_exponentials_is_greater_than_zero scores
+  have total_weight_pos : 0 < ∑ j, exp (scores j) :=
+    sum_of_exponentials_is_greater_than_zero scores
   obtain ⟨other_class, other_ne⟩ := exists_ne chosen_class
   have rest_pos : 0 < ∑ k ∈ Finset.univ.erase chosen_class, exp (scores k) :=
     Finset.sum_pos (fun k _ => exp_pos (scores k))
@@ -164,7 +168,8 @@ theorem cross_entropy_slope_is_prediction_minus_label [Nonempty Classes]
         GET_CROSS_ENTROPY labels fun i => scores i + fraction * direction i)
       rate 0 := by
   unfold_named_pieces
-  have total_weight_pos : 0 < ∑ j, exp (scores j) := sum_of_exponentials_is_greater_than_zero scores
+  have total_weight_pos : 0 < ∑ j, exp (scores j) :=
+    sum_of_exponentials_is_greater_than_zero scores
   have score_deriv (i : Classes) :
       HasDerivAt (fun fraction : ℝ => scores i + fraction * direction i)
         (direction i) 0 := by
@@ -270,7 +275,8 @@ theorem slope_of_log_loss
     let expected_slope := fun score => sigmoid score - label
     loss_slope = expected_slope := by
   unfold_named_pieces
-  exact funext fun score => (log_loss_slope_is_prediction_minus_label label score).deriv
+  exact funext fun score =>
+    (log_loss_slope_is_prediction_minus_label label score).deriv
 
 /-- The loss is convex in the score. -/
 theorem log_loss_is_convex
@@ -314,6 +320,46 @@ theorem no_finite_score_is_best_for_label_yes :
   rw [slope_eq]
   exact sub_neg.mpr (sigmoid_lt_one score)
 
+/-- Up to a score whose prediction equals the label, the loss only falls. -/
+theorem log_loss_falls_up_to_a_score_that_matches_the_label
+    {label best_score : ℝ}
+    (prediction_matches : sigmoid best_score = label) :
+    let loss := GET_LOG_LOSS label
+    let scores_up_to_best := Set.Iic best_score
+    AntitoneOn loss scores_up_to_best := by
+  unfold_named_pieces
+  have rate_at (input : ℝ) :
+      HasDerivAt (GET_LOG_LOSS label) (sigmoid input - label) input :=
+    log_loss_slope_is_prediction_minus_label label input
+  have loss_differentiable : Differentiable ℝ (GET_LOG_LOSS label) :=
+    fun input => (rate_at input).differentiableAt
+  refine antitoneOn_of_deriv_nonpos (convex_Iic best_score)
+    loss_differentiable.continuous.continuousOn
+    loss_differentiable.differentiableOn fun input input_inside => ?_
+  rw [interior_Iic] at input_inside
+  rw [(rate_at input).deriv, ← prediction_matches]
+  exact sub_nonpos.mpr (sigmoid_le (Set.mem_Iio.mp input_inside).le)
+
+/-- From a score whose prediction equals the label on, the loss only rises. -/
+theorem log_loss_rises_from_a_score_that_matches_the_label
+    {label best_score : ℝ}
+    (prediction_matches : sigmoid best_score = label) :
+    let loss := GET_LOG_LOSS label
+    let scores_from_best := Set.Ici best_score
+    MonotoneOn loss scores_from_best := by
+  unfold_named_pieces
+  have rate_at (input : ℝ) :
+      HasDerivAt (GET_LOG_LOSS label) (sigmoid input - label) input :=
+    log_loss_slope_is_prediction_minus_label label input
+  have loss_differentiable : Differentiable ℝ (GET_LOG_LOSS label) :=
+    fun input => (rate_at input).differentiableAt
+  refine monotoneOn_of_deriv_nonneg (convex_Ici best_score)
+    loss_differentiable.continuous.continuousOn
+    loss_differentiable.differentiableOn fun input input_inside => ?_
+  rw [interior_Ici] at input_inside
+  rw [(rate_at input).deriv, ← prediction_matches]
+  exact sub_nonneg.mpr (sigmoid_le (Set.mem_Ioi.mp input_inside).le)
+
 /-- A score whose prediction equals the label is a best score. -/
 theorem score_whose_prediction_equals_the_label_is_best
     {label best_score : ℝ}
@@ -323,32 +369,13 @@ theorem score_whose_prediction_equals_the_label_is_best
     let loss      := GET_LOG_LOSS label score
     best_loss ≤ loss := by
   unfold_named_pieces
-  have rate_at (input : ℝ) :
-      HasDerivAt (GET_LOG_LOSS label) (sigmoid input - label) input :=
-    log_loss_slope_is_prediction_minus_label label input
-  have loss_differentiable : Differentiable ℝ (GET_LOG_LOSS label) :=
-    fun input => (rate_at input).differentiableAt
-  have slope_eq (input : ℝ) :
-      deriv (GET_LOG_LOSS label) input
-        = sigmoid input - sigmoid best_score := by
-    rw [(rate_at input).deriv, prediction_matches]
   -- Left of the best score the loss falls, right of it the loss rises.
   rcases le_total score best_score with left_of_best | right_of_best
   · have falling : AntitoneOn (GET_LOG_LOSS label) (Set.Iic best_score) :=
-      antitoneOn_of_deriv_nonpos (convex_Iic best_score)
-        loss_differentiable.continuous.continuousOn
-        loss_differentiable.differentiableOn fun input input_inside => by
-          rw [interior_Iic] at input_inside
-          rw [slope_eq]
-          exact sub_nonpos.mpr (sigmoid_le (Set.mem_Iio.mp input_inside).le)
+      log_loss_falls_up_to_a_score_that_matches_the_label prediction_matches
     exact falling left_of_best (Set.mem_Iic.mpr le_rfl) left_of_best
   · have rising : MonotoneOn (GET_LOG_LOSS label) (Set.Ici best_score) :=
-      monotoneOn_of_deriv_nonneg (convex_Ici best_score)
-        loss_differentiable.continuous.continuousOn
-        loss_differentiable.differentiableOn fun input input_inside => by
-          rw [interior_Ici] at input_inside
-          rw [slope_eq]
-          exact sub_nonneg.mpr (sigmoid_le (Set.mem_Ioi.mp input_inside).le)
+      log_loss_rises_from_a_score_that_matches_the_label prediction_matches
     exact rising (Set.mem_Ici.mpr le_rfl) right_of_best right_of_best
 
 /-- **A soft label has a finite best score.** For a label strictly between
@@ -367,7 +394,8 @@ theorem soft_label_has_a_finite_best_score
     rw [range_sigmoid]
     exact ⟨label_pos, label_lt_one⟩
   obtain ⟨best_score, best_score_matches⟩ := label_in_range
-  exact ⟨best_score, score_whose_prediction_equals_the_label_is_best best_score_matches⟩
+  exact ⟨best_score,
+    score_whose_prediction_equals_the_label_is_best best_score_matches⟩
 
 end TwoClasses
 
@@ -458,18 +486,13 @@ theorem same_kernel_gives_same_outputs_for_any_loss
     let other_outputs := other_predict other_trained_weights
     outputs = other_outputs := by
   unfold_named_pieces
-  have predict_step (weights : Weights) :
-      predict (TAKE_ERROR_STEP predict error_of learning_rate weights)
-        = predict weights - learning_rate
-          • predict (adjoint predict (error_of (predict weights))) :=
-    error_step_moves_outputs_through_the_kernel predict error_of learning_rate weights
-  have other_predict_step (weights : OtherWeights) :
-      other_predict (TAKE_ERROR_STEP other_predict error_of learning_rate
-          weights)
-        = other_predict weights - learning_rate
-          • other_predict
-              (adjoint other_predict (error_of (other_predict weights))) :=
-    error_step_moves_outputs_through_the_kernel other_predict error_of learning_rate weights
+  have predict_step (weights : Weights) :=
+    error_step_moves_outputs_through_the_kernel predict error_of learning_rate
+      weights
+  have other_predict_step (weights : OtherWeights) :=
+    error_step_moves_outputs_through_the_kernel other_predict error_of
+      learning_rate weights
+  dsimp only at predict_step other_predict_step
   induction step_count with
   | zero => exact same_start_outputs
   | succ previous_count earlier_case =>
@@ -522,10 +545,10 @@ theorem training_takes_least_travel_for_any_loss
     trained_distance ≤ other_distance := by
   unfold_named_pieces
   obtain ⟨vector, vector_gives_weights⟩ :=
-    training_stays_in_the_directions_of_the_features predict error_of learning_rate start_weights
-      step_count
-  exact moving_along_the_features_is_moving_least predict vector_gives_weights rfl
-    same_outputs
+    training_stays_in_the_directions_of_the_features predict error_of
+      learning_rate start_weights step_count
+  exact moving_along_the_features_is_moving_least predict vector_gives_weights
+    rfl same_outputs
 
 end AnyError
 
@@ -550,6 +573,28 @@ noncomputable def GET_TOTAL_LOG_LOSS
 variable (predict : Weights →L[ℝ] ExampleScores Examples)
   (labels : Examples → ℝ)
 
+omit [CompleteSpace Weights] [Fintype Examples] in
+/-- Moving the weights along a straight line moves each example's score at the
+rate at which the direction moves it. -/
+theorem score_along_a_line_changes_at_the_rate_of_the_direction
+    (weights direction : Weights)
+    (i : Examples) :
+    let score_along := fun fraction : ℝ =>
+      predict (weights + fraction • direction) i
+    let rate := predict direction i
+    HasDerivAt score_along rate 0 := by
+  unfold_named_pieces
+  have score_line :
+      (fun fraction : ℝ => predict (weights + fraction • direction) i)
+        = fun fraction =>
+          predict weights i + fraction * predict direction i := by
+    funext fraction
+    simp
+  rw [score_line]
+  simpa using
+    ((hasDerivAt_id (0 : ℝ)).mul_const (predict direction i)).const_add
+      (predict weights i)
+
 omit [CompleteSpace Weights] in
 /-- **The gradient is error times features.** Move the weights in the
 direction `direction`. The loss changes at the rate "prediction minus label"
@@ -567,19 +612,11 @@ theorem total_log_loss_slope_is_error_times_features
   have score_deriv :
       HasDerivAt
         (fun fraction : ℝ => predict (weights + fraction • direction) i)
-        (predict direction i) 0 := by
-    have score_line :
-        (fun fraction : ℝ => predict (weights + fraction • direction) i)
-          = fun fraction =>
-            predict weights i + fraction * predict direction i := by
-      funext fraction
-      simp
-    rw [score_line]
-    simpa using
-      ((hasDerivAt_id (0 : ℝ)).mul_const (predict direction i)).const_add
-        (predict weights i)
-  exact (log_loss_slope_is_prediction_minus_label (labels i) (predict weights i)).comp_of_eq 0
-    score_deriv (by simp)
+        (predict direction i) 0 :=
+    score_along_a_line_changes_at_the_rate_of_the_direction predict weights
+      direction i
+  exact (log_loss_slope_is_prediction_minus_label (labels i)
+    (predict weights i)).comp_of_eq 0 score_deriv (by simp)
 
 /-- That rate is the inner product of `direction` with `A†` applied to the
 error, so a gradient step on cross-entropy is an `TAKE_ERROR_STEP` whose error
@@ -641,13 +678,10 @@ theorem no_hill_between_two_settings
     let worse_end  := max start_loss end_loss
     loss_along ≤ worse_end := by
   unfold_named_pieces
-  have blend_bound :
-      GET_TOTAL_LOG_LOSS predict labels
-          (MOVE_ALONG start_weights end_weights fraction)
-        ≤ (1 - fraction) * GET_TOTAL_LOG_LOSS predict labels start_weights
-          + fraction * GET_TOTAL_LOG_LOSS predict labels end_weights :=
-    total_log_loss_on_a_line_is_at_most_the_blend predict labels start_weights end_weights
-      fraction_nonneg fraction_le_one
+  have blend_bound :=
+    total_log_loss_on_a_line_is_at_most_the_blend predict labels start_weights
+      end_weights fraction_nonneg fraction_le_one
+  dsimp only at blend_bound
   have start_le_max := le_max_left
     (GET_TOTAL_LOG_LOSS predict labels start_weights)
     (GET_TOTAL_LOG_LOSS predict labels end_weights)
@@ -677,13 +711,10 @@ theorem budget_of_movement_buys_its_share_of_log_loss
     let loss_removed := start_loss - loss_along
     share_of_gap ≤ loss_removed := by
   unfold_named_pieces
-  have blend_bound :
-      GET_TOTAL_LOG_LOSS predict labels
-          (MOVE_ALONG start_weights end_weights fraction)
-        ≤ (1 - fraction) * GET_TOTAL_LOG_LOSS predict labels start_weights
-          + fraction * GET_TOTAL_LOG_LOSS predict labels end_weights :=
-    total_log_loss_on_a_line_is_at_most_the_blend predict labels start_weights end_weights
-      fraction_nonneg fraction_le_one
+  have blend_bound :=
+    total_log_loss_on_a_line_is_at_most_the_blend predict labels start_weights
+      end_weights fraction_nonneg fraction_le_one
+  dsimp only at blend_bound
   linarith
 
 end Logistic

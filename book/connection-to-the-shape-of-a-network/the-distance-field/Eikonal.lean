@@ -9,6 +9,9 @@ of sphere tracing along that path is as long as it can safely be.
 
 Theorems:
 
+* `walking_a_fraction_of_the_way_covers_that_fraction_of_the_length` and
+  `the_length_still_ahead_is_the_rest_of_the_length` : the two lengths of a
+  straight path, behind and ahead;
 * `distance_falls_at_rate_one_toward_the_nearest_point` : a `fraction` of the way to a nearest point, the
   distance is the fraction `1 - fraction` of what it was;
 * `fall_in_distance_equals_length_walked` : the fall in distance is the length
@@ -28,6 +31,39 @@ open NNReal
 
 variable {Space : Type*} [NormedAddCommGroup Space] [NormedSpace ℝ Space]
   {target_set : Set Space} {start_point nearest_point : Space}
+
+/-- A fraction of the way along a straight path, the length walked is that
+fraction of the whole length. -/
+theorem walking_a_fraction_of_the_way_covers_that_fraction_of_the_length
+    {fraction : ℝ}
+    (fraction_nonneg : 0 ≤ fraction) :
+    let walked_point  :=
+      start_point + fraction • (nearest_point - start_point)
+    let length_walked := dist start_point walked_point
+    let full_length   := dist start_point nearest_point
+    length_walked = fraction * full_length := by
+  unfold_named_pieces
+  rw [dist_eq_norm, dist_eq_norm,
+    show start_point
+        - (start_point + fraction • (nearest_point - start_point))
+      = fraction • (start_point - nearest_point) by module,
+    norm_smul, Real.norm_of_nonneg fraction_nonneg]
+
+/-- A fraction of the way along a straight path, the length still to walk is
+the rest of the whole length. -/
+theorem the_length_still_ahead_is_the_rest_of_the_length
+    {fraction : ℝ}
+    (fraction_le_one : fraction ≤ 1) :
+    let walked_point := start_point + fraction • (nearest_point - start_point)
+    let length_ahead := dist walked_point nearest_point
+    let full_length  := dist start_point nearest_point
+    length_ahead = (1 - fraction) * full_length := by
+  unfold_named_pieces
+  rw [dist_eq_norm, dist_eq_norm,
+    show start_point + fraction • (nearest_point - start_point)
+        - nearest_point
+      = (1 - fraction) • (start_point - nearest_point) by module,
+    norm_smul, Real.norm_of_nonneg (by linarith)]
 
 /-- **Rate exactly one.** On the straight path from `start_point` to a nearest
 point of the set, a fraction of the way along, the distance to the set is the
@@ -49,21 +85,14 @@ theorem distance_falls_at_rate_one_toward_the_nearest_point
   have length_walked :
       dist start_point
           (start_point + fraction • (nearest_point - start_point))
-        = fraction * dist start_point nearest_point := by
-    rw [dist_eq_norm, dist_eq_norm,
-      show start_point
-          - (start_point + fraction • (nearest_point - start_point))
-        = fraction • (start_point - nearest_point) by module,
-      norm_smul, Real.norm_of_nonneg fraction_nonneg]
+        = fraction * dist start_point nearest_point :=
+    walking_a_fraction_of_the_way_covers_that_fraction_of_the_length
+      fraction_nonneg
   have length_ahead :
       dist (start_point + fraction • (nearest_point - start_point))
           nearest_point
-        = (1 - fraction) * dist start_point nearest_point := by
-    rw [dist_eq_norm, dist_eq_norm,
-      show start_point + fraction • (nearest_point - start_point)
-          - nearest_point
-        = (1 - fraction) • (start_point - nearest_point) by module,
-      norm_smul, Real.norm_of_nonneg (by linarith)]
+        = (1 - fraction) * dist start_point nearest_point :=
+    the_length_still_ahead_is_the_rest_of_the_length fraction_le_one
   apply le_antisymm
   · -- The nearest point is still in the set, and it is `1 - fraction` of the
     -- old distance away.
@@ -100,12 +129,9 @@ theorem fall_in_distance_equals_length_walked
   have length_walked :
       dist start_point
           (start_point + fraction • (nearest_point - start_point))
-        = fraction * dist start_point nearest_point := by
-    rw [dist_eq_norm, dist_eq_norm,
-      show start_point
-          - (start_point + fraction • (nearest_point - start_point))
-        = fraction • (start_point - nearest_point) by module,
-      norm_smul, Real.norm_of_nonneg fraction_nonneg]
+        = fraction * dist start_point nearest_point :=
+    walking_a_fraction_of_the_way_covers_that_fraction_of_the_length
+      fraction_nonneg
   have rate_one :
       Metric.infDist (start_point + fraction • (nearest_point - start_point))
           target_set

@@ -133,6 +133,24 @@ theorem bottleneck
   exact ⟨every_layer_keeps_at_least_as_many_places_as_labels early_layers late_layers readout label flock
     network_is_right, Finset.card_image_le⟩
 
+/-- An input the network gets right has its label read off the place the
+early layers put it. -/
+theorem a_right_answer_is_read_off_the_place_after_the_early_layers
+    (early_layers : LayerStack State)
+    (late_layers : LayerStack State)
+    (readout : State → Label)
+    (label : State → Label)
+    {input : State}
+    (right_on_input :
+      readout (RUN_LAYERS (early_layers ++ late_layers) input)
+        = label input) :
+    let place := RUN_LAYERS early_layers input
+    let answer_from_place := readout (RUN_LAYERS late_layers place)
+    answer_from_place = label input := by
+  unfold_named_pieces
+  simpa only [running_two_stacks_is_running_one_after_the_other,
+    Function.comp_apply] using right_on_input
+
 /-- **Full compression.** If a layer has exactly as many places as there are
 labels, two inputs share a place there exactly when they share a label. -/
 theorem full_compression_merges_exactly_equal_labels
@@ -168,13 +186,14 @@ theorem full_compression_merges_exactly_equal_labels
       (flock.image (RUN_LAYERS early_layers) : Set State) :=
     Finset.card_image_iff.mp (by rw [← labels_eq, as_many_places_as_labels])
   have input_readout : readout (RUN_LAYERS late_layers
-      (RUN_LAYERS early_layers input)) = label input := by
-    simpa only [running_two_stacks_is_running_one_after_the_other, Function.comp_apply] using
-      network_is_right input input_in_flock
+      (RUN_LAYERS early_layers input)) = label input :=
+    a_right_answer_is_read_off_the_place_after_the_early_layers early_layers
+      late_layers readout label (network_is_right input input_in_flock)
   have other_readout : readout (RUN_LAYERS late_layers
-      (RUN_LAYERS early_layers other_input)) = label other_input := by
-    simpa only [running_two_stacks_is_running_one_after_the_other, Function.comp_apply] using
-      network_is_right other_input other_input_in_flock
+      (RUN_LAYERS early_layers other_input)) = label other_input :=
+    a_right_answer_is_read_off_the_place_after_the_early_layers early_layers
+      late_layers readout label
+      (network_is_right other_input other_input_in_flock)
   refine readout_injective
     (Finset.mem_coe.mpr (Finset.mem_image_of_mem _ input_in_flock))
     (Finset.mem_coe.mpr (Finset.mem_image_of_mem _ other_input_in_flock)) ?_

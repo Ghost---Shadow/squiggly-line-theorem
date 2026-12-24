@@ -116,6 +116,19 @@ theorem two_weighted_averages_differ_by_at_most_the_spread
 
 variable [Nonempty Tokens]
 
+/-- The floor `exp (-2 * score_bound)` times the largest possible total
+`token_count * exp score_bound` is `exp (-score_bound) * token_count`. -/
+theorem two_shrinkings_by_a_bound_and_one_growth_leave_one_shrinking
+    (score_bound : ℝ)
+    (token_count : ℝ) :
+    let largest_total := token_count * exp score_bound
+    let product       := exp (-2 * score_bound) * largest_total
+    let one_shrinking := exp (-score_bound) * token_count
+    product = one_shrinking := by
+  unfold_named_pieces
+  rw [mul_left_comm, ← exp_add,
+    show -2 * score_bound + score_bound = -score_bound by ring, mul_comm]
+
 /-- **Every token gets a share.** If every score is at most `score_bound` in
 size, every share of the softmax is at least `exp (-2 * score_bound) / n`. -/
 theorem every_token_gets_a_share
@@ -144,18 +157,9 @@ theorem every_token_gets_a_share
   calc exp (-2 * score_bound) * ∑ j, exp (scores j)
       ≤ exp (-2 * score_bound) * (Fintype.card Tokens * exp score_bound) :=
         mul_le_mul_of_nonneg_left total_le (exp_pos _).le
-    _ = exp (-score_bound) * Fintype.card Tokens := by
-        rw [show -2 * score_bound = -score_bound + -score_bound by ring,
-          exp_add]
-        have exp_cancels : exp (-score_bound) * exp score_bound = 1 := by
-          rw [← exp_add]
-          simp
-        calc exp (-score_bound) * exp (-score_bound)
-              * (Fintype.card Tokens * exp score_bound)
-            = exp (-score_bound) * Fintype.card Tokens
-              * (exp (-score_bound) * exp score_bound) := by ring
-          _ = exp (-score_bound) * Fintype.card Tokens := by
-              rw [exp_cancels, mul_one]
+    _ = exp (-score_bound) * Fintype.card Tokens :=
+        two_shrinkings_by_a_bound_and_one_growth_leave_one_shrinking
+          score_bound (Fintype.card Tokens)
     _ ≤ exp (scores token) * Fintype.card Tokens :=
         mul_le_mul_of_nonneg_right smallest_exp_le card_pos.le
 
@@ -195,6 +199,112 @@ theorem one_attention_layer_shrinks_the_spread
   rw [mul_div_cancel₀ _ card_ne_zero] at shared_bound
   simpa [ATTEND] using shared_bound
 
+/-- **One layer narrows the range.** If every token lies between two bounds,
+then after one layer of attention every token lies between two new bounds that
+are closer together by the shrink factor. -/
+theorem one_attention_layer_narrows_the_range_of_the_tokens
+    (score : TokenScorer Tokens ℝ)
+    {score_bound : ℝ}
+    (scores_are_bounded :
+      ∀ any_tokens query token,
+        |score any_tokens query token| ≤ score_bound)
+    {tokens : Tokens → ℝ}
+    {lower_bound upper_bound : ℝ}
+    (tokens_above_lower : ∀ i, lower_bound ≤ tokens i)
+    (tokens_below_upper : ∀ i, tokens i ≤ upper_bound) :
+    let new_tokens     := APPLY_ATTENTION_LAYER score tokens
+    let shrink_factor  := 1 - exp (-2 * score_bound)
+    let narrower_range := shrink_factor * (upper_bound - lower_bound)
+    ∃ new_lower new_upper : ℝ,
+      let stays_above := ∀ i, new_lower ≤ new_tokens i
+      let stays_below := ∀ i, new_tokens i ≤ new_upper
+      let is_narrower := new_upper - new_lower ≤ narrower_range
+      stays_above ∧ stays_below ∧ is_narrower := by
+  unfold_named_pieces
+  -- The new tokens are answers to the queries; take the lowest and the
+  -- highest.
+  obtain ⟨lowest_token, -, lowest_is_lowest⟩ :=
+    Finset.exists_min_image Finset.univ
+      (fun token => APPLY_ATTENTION_LAYER score tokens token)
+      Finset.univ_nonempty
+  obtain ⟨highest_token, -, highest_is_highest⟩ :=
+    Finset.exists_max_image Finset.univ
+      (fun token => APPLY_ATTENTION_LAYER score tokens token)
+      Finset.univ_nonempty
+  have gap_bound :
+      |APPLY_ATTENTION_LAYER score tokens highest_token
+          - APPLY_ATTENTION_LAYER score tokens lowest_token|
+        ≤ (1 - exp (-2 * score_bound)) * (upper_bound - lower_bound) :=
+    one_attention_layer_shrinks_the_spread
+      (scores_are_bounded tokens highest_token)
+      (scores_are_bounded tokens lowest_token)
+      tokens_above_lower tokens_below_upper
+  exact ⟨APPLY_ATTENTION_LAYER score tokens lowest_token,
+    APPLY_ATTENTION_LAYER score tokens highest_token,
+    fun token => lowest_is_lowest token (Finset.mem_univ token),
+    fun token => highest_is_highest token (Finset.mem_univ token),
+    (le_abs_self _).trans gap_bound⟩
+
+/-- **The range after many layers.** After `layer_count` layers the tokens lie
+between two bounds that are at most `shrink_factor ^ layer_count` times the
+starting range apart. -/
+theorem the_range_of_the_tokens_shrinks_geometrically_with_depth
+    (score : TokenScorer Tokens ℝ)
+    {score_bound : ℝ}
+    (scores_are_bounded :
+      ∀ any_tokens query token,
+        |score any_tokens query token| ≤ score_bound)
+    {tokens : Tokens → ℝ}
+    {lower_bound upper_bound : ℝ}
+    (tokens_above_lower : ∀ i, lower_bound ≤ tokens i)
+    (tokens_below_upper : ∀ i, tokens i ≤ upper_bound)
+    (layer_count : ℕ) :
+    let final_tokens  := (APPLY_ATTENTION_LAYER score)^[layer_count] tokens
+    let shrink_factor := 1 - exp (-2 * score_bound)
+    let value_range   := upper_bound - lower_bound
+    let shrunk_range  := shrink_factor ^ layer_count * value_range
+    ∃ new_lower new_upper : ℝ,
+      let stays_above := ∀ i, new_lower ≤ final_tokens i
+      let stays_below := ∀ i, final_tokens i ≤ new_upper
+      let is_narrow   := new_upper - new_lower ≤ shrunk_range
+      stays_above ∧ stays_below ∧ is_narrow := by
+  unfold_named_pieces
+  have shrink_factor_nonneg : 0 ≤ 1 - exp (-2 * score_bound) := by
+    obtain ⟨some_token⟩ := ‹Nonempty Tokens›
+    have score_bound_nonneg : 0 ≤ score_bound :=
+      (abs_nonneg _).trans (scores_are_bounded tokens some_token some_token)
+    have exp_le_one : exp (-2 * score_bound) ≤ 1 := by
+      rw [← exp_zero]
+      exact exp_le_exp.mpr (by linarith)
+    linarith
+  induction layer_count with
+  | zero =>
+    exact ⟨lower_bound, upper_bound, tokens_above_lower,
+      tokens_below_upper, by simp⟩
+  | succ previous_layers range_before =>
+    obtain ⟨old_lower, old_upper, tokens_above_old, tokens_below_old,
+      old_width⟩ := range_before
+    have narrowed :=
+      one_attention_layer_narrows_the_range_of_the_tokens score
+        scores_are_bounded tokens_above_old tokens_below_old
+    simp only at narrowed
+    obtain ⟨new_lower, new_upper, tokens_above_new, tokens_below_new,
+      new_width⟩ := narrowed
+    refine ⟨new_lower, new_upper, ?_, ?_, ?_⟩
+    · rw [Function.iterate_succ_apply']
+      exact tokens_above_new
+    · rw [Function.iterate_succ_apply']
+      exact tokens_below_new
+    · calc new_upper - new_lower
+          ≤ (1 - exp (-2 * score_bound)) * (old_upper - old_lower) :=
+            new_width
+        _ ≤ (1 - exp (-2 * score_bound))
+              * ((1 - exp (-2 * score_bound)) ^ previous_layers
+                * (upper_bound - lower_bound)) :=
+            mul_le_mul_of_nonneg_left old_width shrink_factor_nonneg
+        _ = (1 - exp (-2 * score_bound)) ^ (previous_layers + 1)
+              * (upper_bound - lower_bound) := by ring
+
 /-- **Depth merges the tokens at a geometric rate.** With scores at most
 `score_bound` in size at every layer, after `layer_count` layers of attention
 any two tokens differ by at most
@@ -219,71 +329,12 @@ theorem depth_merges_the_tokens_at_a_geometric_rate
     let shrunk_range  := shrink_factor ^ layer_count * value_range
     disagreement ≤ shrunk_range := by
   unfold_named_pieces
-  have shrink_factor_nonneg : 0 ≤ 1 - exp (-2 * score_bound) := by
-    have score_bound_nonneg : 0 ≤ score_bound :=
-      (abs_nonneg _).trans (scores_are_bounded tokens first_token first_token)
-    have exp_le_one : exp (-2 * score_bound) ≤ 1 := by
-      rw [← exp_zero]
-      exact exp_le_exp.mpr (by linarith)
-    linarith
-  -- Carry a range `[new_lower, new_upper]` of width at most
-  -- `shrink_factor ^ layers * value_range` through the layers.
-  have range_after : ∀ layers : ℕ, ∃ new_lower new_upper : ℝ,
-      (∀ i, new_lower ≤ (APPLY_ATTENTION_LAYER score)^[layers] tokens i) ∧
-      (∀ i, (APPLY_ATTENTION_LAYER score)^[layers] tokens i ≤ new_upper) ∧
-      new_upper - new_lower
-        ≤ (1 - exp (-2 * score_bound)) ^ layers
-          * (upper_bound - lower_bound) := by
-    intro layers
-    induction layers with
-    | zero =>
-      exact ⟨lower_bound, upper_bound, tokens_above_lower,
-        tokens_below_upper, by simp⟩
-    | succ previous_layers range_before =>
-      obtain ⟨old_lower, old_upper, tokens_above_old, tokens_below_old,
-        old_width⟩ := range_before
-      set old_tokens := (APPLY_ATTENTION_LAYER score)^[previous_layers] tokens
-        with old_tokens_def
-      -- The new tokens are answers to the queries; take the lowest and the
-      -- highest.
-      obtain ⟨lowest_token, -, lowest_is_lowest⟩ :=
-        Finset.exists_min_image Finset.univ
-          (fun token => APPLY_ATTENTION_LAYER score old_tokens token)
-          Finset.univ_nonempty
-      obtain ⟨highest_token, -, highest_is_highest⟩ :=
-        Finset.exists_max_image Finset.univ
-          (fun token => APPLY_ATTENTION_LAYER score old_tokens token)
-          Finset.univ_nonempty
-      refine ⟨APPLY_ATTENTION_LAYER score old_tokens lowest_token,
-        APPLY_ATTENTION_LAYER score old_tokens highest_token, ?_, ?_, ?_⟩
-      · intro token
-        rw [Function.iterate_succ_apply']
-        exact lowest_is_lowest token (Finset.mem_univ token)
-      · intro token
-        rw [Function.iterate_succ_apply']
-        exact highest_is_highest token (Finset.mem_univ token)
-      · -- One layer shrinks the range by the shrink factor.
-        have gap_bound :
-            |APPLY_ATTENTION_LAYER score old_tokens highest_token
-                - APPLY_ATTENTION_LAYER score old_tokens lowest_token|
-              ≤ (1 - exp (-2 * score_bound)) * (old_upper - old_lower) :=
-          one_attention_layer_shrinks_the_spread
-            (scores_are_bounded old_tokens highest_token)
-            (scores_are_bounded old_tokens lowest_token)
-            tokens_above_old tokens_below_old
-        have gap_le := (le_abs_self _).trans gap_bound
-        calc APPLY_ATTENTION_LAYER score old_tokens highest_token
-              - APPLY_ATTENTION_LAYER score old_tokens lowest_token
-            ≤ (1 - exp (-2 * score_bound)) * (old_upper - old_lower) :=
-              gap_le
-          _ ≤ (1 - exp (-2 * score_bound))
-                * ((1 - exp (-2 * score_bound)) ^ previous_layers
-                  * (upper_bound - lower_bound)) :=
-              mul_le_mul_of_nonneg_left old_width shrink_factor_nonneg
-          _ = (1 - exp (-2 * score_bound)) ^ (previous_layers + 1)
-                * (upper_bound - lower_bound) := by ring
+  have range_after :=
+    the_range_of_the_tokens_shrinks_geometrically_with_depth score
+      scores_are_bounded tokens_above_lower tokens_below_upper layer_count
+  simp only at range_after
   obtain ⟨final_lower, final_upper, tokens_above_final, tokens_below_final,
-    final_width⟩ := range_after layer_count
+    final_width⟩ := range_after
   rw [abs_le]
   constructor <;> linarith [tokens_above_final first_token,
     tokens_below_final first_token, tokens_above_final second_token,

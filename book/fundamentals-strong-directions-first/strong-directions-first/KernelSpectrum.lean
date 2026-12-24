@@ -134,6 +134,53 @@ end AllDirections
 
 open Real Finset ContinuousLinearMap
 
+/-- Twice the sine of half a step, times a cosine, is the difference of two
+sines half a step either side of it. -/
+theorem sampled_cosine_times_sine_is_a_difference_of_sines
+    (start_angle : ℝ)
+    (angle_step : ℝ)
+    (j : ℕ) :
+    let half_step := angle_step / 2
+    let scaled_cosine :=
+      2 * sin half_step * cos (start_angle + j * angle_step)
+    let sine_after :=
+      sin (start_angle + ((j + 1 : ℕ) : ℝ) * angle_step - half_step)
+    let sine_before := sin (start_angle + (j : ℝ) * angle_step - half_step)
+    scaled_cosine = sine_after - sine_before := by
+  unfold_named_pieces
+  have upper_angle :
+      start_angle + ((j + 1 : ℕ) : ℝ) * angle_step - angle_step / 2
+      = (start_angle + j * angle_step) + angle_step / 2 := by
+    push_cast; ring
+  have lower_angle :
+      start_angle + (j : ℝ) * angle_step - angle_step / 2
+      = (start_angle + j * angle_step) - angle_step / 2 := by ring
+  rw [upper_angle, lower_angle, sin_add, sin_sub]; ring
+
+/-- The sum of the cosines, times twice the sine of half a step, telescopes to
+zero when the steps make whole turns. -/
+theorem sine_of_half_a_step_times_a_whole_turn_sum_is_zero
+    (point_count : ℕ)
+    (start_angle : ℝ)
+    (angle_step : ℝ)
+    (turn_count : ℤ)
+    (whole_turns : point_count * angle_step = turn_count * (2 * PI)) :
+    let wave_sum :=
+      ∑ j ∈ range point_count, cos (start_angle + j * angle_step)
+    2 * sin (angle_step / 2) * wave_sum = 0 := by
+  unfold_named_pieces
+  have cos_to_sine_difference := fun j : ℕ =>
+    sampled_cosine_times_sine_is_a_difference_of_sines start_angle angle_step j
+  dsimp only at cos_to_sine_difference
+  rw [mul_sum, sum_congr rfl fun j _ => cos_to_sine_difference j,
+    sum_range_sub (fun j : ℕ =>
+      sin (start_angle + (j : ℝ) * angle_step - angle_step / 2))]
+  have end_angle :
+      start_angle + (point_count : ℝ) * angle_step - angle_step / 2
+      = (start_angle - angle_step / 2) + turn_count * (2 * PI) := by
+    rw [whole_turns]; ring
+  rw [end_angle, sin_add_int_mul_two_pi]; simp
+
 /-- Waves sampled at evenly spaced points cancel: if `point_count` steps of
 `angle_step` make a whole number `turn_count` of turns, then the cosines at
 `start_angle + j * angle_step` sum to zero. -/
@@ -150,32 +197,91 @@ theorem evenly_sampled_wave_sums_to_zero
   beta_reduce
   -- Multiplying by `2 * sin (angle_step / 2)` turns each cosine into a
   -- difference of two sines, so the sum telescopes.
-  have cos_to_sine_difference : ∀ j : ℕ,
-      2 * sin (angle_step / 2) * cos (start_angle + j * angle_step)
-      = sin (start_angle + ((j + 1 : ℕ) : ℝ) * angle_step - angle_step / 2)
-        - sin (start_angle + (j : ℝ) * angle_step - angle_step / 2) := by
-    intro j
-    have upper_angle :
-        start_angle + ((j + 1 : ℕ) : ℝ) * angle_step - angle_step / 2
-        = (start_angle + j * angle_step) + angle_step / 2 := by
-      push_cast; ring
-    have lower_angle :
-        start_angle + (j : ℝ) * angle_step - angle_step / 2
-        = (start_angle + j * angle_step) - angle_step / 2 := by ring
-    rw [upper_angle, lower_angle, sin_add, sin_sub]; ring
   have telescoped :
       2 * sin (angle_step / 2)
-        * ∑ j ∈ range point_count, cos (start_angle + j * angle_step) = 0 := by
-    rw [mul_sum, sum_congr rfl fun j _ => cos_to_sine_difference j,
-      sum_range_sub (fun j : ℕ =>
-        sin (start_angle + (j : ℝ) * angle_step - angle_step / 2))]
-    have end_angle :
-        start_angle + (point_count : ℝ) * angle_step - angle_step / 2
-        = (start_angle - angle_step / 2) + turn_count * (2 * PI) := by
-      rw [whole_turns]; ring
-    rw [end_angle, sin_add_int_mul_two_pi]; simp
+        * ∑ j ∈ range point_count, cos (start_angle + j * angle_step) = 0 :=
+    sine_of_half_a_step_times_a_whole_turn_sum_is_zero point_count start_angle
+      angle_step turn_count whole_turns
   exact (mul_eq_zero.mp telescoped).resolve_left
     (mul_ne_zero two_ne_zero half_step_sin_ne_zero)
+
+/-- A wave with a whole number of turns over the samples, not none and fewer
+than the samples, sums to zero. -/
+theorem wave_with_some_turns_but_fewer_than_the_samples_sums_to_zero
+    (input_count : ℕ)
+    (start_angle : ℝ)
+    (turn_count : ℤ)
+    (turn_count_ne_zero : turn_count ≠ 0)
+    (turns_below_count : |(turn_count : ℝ)| < input_count) :
+    let angle_step := 2 * PI * turn_count / input_count
+    ∑ i ∈ range input_count, cos (start_angle + i * angle_step) = 0 := by
+  unfold_named_pieces
+  have count_pos : (0 : ℝ) < input_count :=
+    (abs_nonneg _).trans_lt turns_below_count
+  have count_ne_zero : (input_count : ℝ) ≠ 0 := count_pos.ne'
+  apply evenly_sampled_wave_sums_to_zero input_count _ _ turn_count
+  · have half_step :
+        2 * PI * turn_count / input_count / 2
+          = PI * ((turn_count : ℝ) / input_count) := by ring
+    rw [half_step]
+    have ratio_ne_zero : (turn_count : ℝ) / input_count ≠ 0 :=
+      div_ne_zero (by exact_mod_cast turn_count_ne_zero) count_ne_zero
+    -- The half step is not zero and less than half a turn, so its sine is not.
+    have ratio_abs_lt_one : |(turn_count : ℝ) / input_count| < 1 := by
+      rw [abs_div, abs_of_pos count_pos, div_lt_one count_pos]
+      exact turns_below_count
+    rw [abs_lt] at ratio_abs_lt_one
+    intro sin_is_zero
+    rw [sin_eq_zero_iff_of_lt_of_lt (by nlinarith [pi_pos])
+      (by nlinarith [pi_pos])] at sin_is_zero
+    exact ratio_ne_zero
+      ((mul_eq_zero.mp sin_is_zero).resolve_left pi_ne_zero)
+  · field_simp
+
+/-- A product of two sampled cosines is half a sum of two sampled waves, one at
+the difference of the two frequencies and one at their sum. -/
+theorem product_of_two_sampled_cosines_is_half_a_sum_of_two_waves
+    (input_count : ℕ)
+    (first_frequency : ℕ)
+    (second_frequency : ℕ)
+    (phase : ℝ)
+    (input_index : ℕ)
+    (i : ℕ) :
+    let input_at := fun index : ℕ => 2 * PI * index / input_count
+    let product :=
+      cos (first_frequency * (input_at input_index - input_at i))
+        * cos (second_frequency * input_at i - phase)
+    let fixed_angle := first_frequency * input_at input_index
+    let difference_step :=
+      2 * PI * ((second_frequency : ℝ) - first_frequency) / input_count
+    let sum_step :=
+      -(2 * PI * ((first_frequency : ℝ) + second_frequency) / input_count)
+    let difference_wave := cos ((fixed_angle - phase) + i * difference_step)
+    let sum_wave := cos ((fixed_angle + phase) + i * sum_step)
+    product = (difference_wave + sum_wave) / 2 := by
+  unfold_named_pieces
+  beta_reduce
+  have product_to_sum : ∀ angle other_angle : ℝ,
+      cos angle * cos other_angle
+      = (cos (angle + other_angle) + cos (angle - other_angle)) / 2 := by
+    intro angle other_angle; rw [cos_add, cos_sub]; ring
+  have difference_angle :
+      (first_frequency * (2 * PI * input_index / input_count) - phase)
+        + i * (2 * PI * ((second_frequency : ℝ) - first_frequency)
+          / input_count)
+      = first_frequency
+          * (2 * PI * input_index / input_count - 2 * PI * i / input_count)
+        + (second_frequency * (2 * PI * i / input_count) - phase) := by
+    ring
+  have sum_angle :
+      (first_frequency * (2 * PI * input_index / input_count) + phase)
+        + i * (-(2 * PI * ((first_frequency : ℝ) + second_frequency)
+          / input_count))
+      = first_frequency
+          * (2 * PI * input_index / input_count - 2 * PI * i / input_count)
+        - (second_frequency * (2 * PI * i / input_count) - phase) := by
+    ring
+  rw [difference_angle, sum_angle, product_to_sum]
 
 /-- Two sampled waves of different frequencies do not overlap; a wave
 overlaps a shifted copy of itself by half the number of samples. -/
@@ -201,69 +307,31 @@ theorem sampled_waves_of_different_frequencies_do_not_overlap
     overlap = expected_overlap := by
   unfold_named_pieces
   beta_reduce
-  have count_pos : (0 : ℝ) < input_count := by
-    exact_mod_cast (by omega : 0 < input_count)
-  have count_ne_zero : (input_count : ℝ) ≠ 0 := count_pos.ne'
-  have product_to_sum : ∀ angle other_angle : ℝ,
-      cos angle * cos other_angle
-      = (cos (angle + other_angle) + cos (angle - other_angle)) / 2 := by
-    intro angle other_angle; rw [cos_add, cos_sub]; ring
-  -- Each product of cosines is half a sum of two cosines: one at the
-  -- difference of the frequencies, one at their sum.
-  have split_product : ∀ i : ℕ,
-      cos (first_frequency
-          * (2 * PI * input_index / input_count - 2 * PI * i / input_count))
-        * cos (second_frequency * (2 * PI * i / input_count) - phase)
-      = (cos ((first_frequency * (2 * PI * input_index / input_count) - phase)
-            + i * (2 * PI * ((second_frequency : ℝ) - first_frequency)
-              / input_count))
-        + cos ((first_frequency * (2 * PI * input_index / input_count) + phase)
-            + i * (-(2 * PI * ((first_frequency : ℝ) + second_frequency)
-              / input_count)))) / 2 := by
-    intro i
-    have difference_angle :
-        (first_frequency * (2 * PI * input_index / input_count) - phase)
-          + i * (2 * PI * ((second_frequency : ℝ) - first_frequency)
-            / input_count)
-        = first_frequency
-            * (2 * PI * input_index / input_count - 2 * PI * i / input_count)
-          + (second_frequency * (2 * PI * i / input_count) - phase) := by
-      ring
-    have sum_angle :
-        (first_frequency * (2 * PI * input_index / input_count) + phase)
-          + i * (-(2 * PI * ((first_frequency : ℝ) + second_frequency)
-            / input_count))
-        = first_frequency
-            * (2 * PI * input_index / input_count - 2 * PI * i / input_count)
-          - (second_frequency * (2 * PI * i / input_count) - phase) := by
-      ring
-    rw [difference_angle, sum_angle, product_to_sum]
+  have split_product := fun i : ℕ =>
+    product_of_two_sampled_cosines_is_half_a_sum_of_two_waves input_count
+      first_frequency second_frequency phase input_index i
+  dsimp only at split_product
   rw [sum_congr rfl fun i _ => split_product i, ← sum_div, sum_add_distrib]
+  have frequencies_lt_count :
+      (first_frequency : ℝ) + second_frequency < input_count := by
+    exact_mod_cast frequencies_below_count
+  have first_pos : (1 : ℝ) ≤ first_frequency := by
+    exact_mod_cast first_frequency_pos
+  have second_pos : (1 : ℝ) ≤ second_frequency := by
+    exact_mod_cast second_frequency_pos
   -- the sum-frequency part always cancels
   have sum_frequency_part_cancels : ∑ i ∈ range input_count,
       cos ((first_frequency * (2 * PI * input_index / input_count) + phase)
         + i * (-(2 * PI * ((first_frequency : ℝ) + second_frequency)
           / input_count))) = 0 := by
-    apply evenly_sampled_wave_sums_to_zero input_count _ _
-      (-((first_frequency : ℤ) + second_frequency))
-    · have half_step :
-          -(2 * PI * ((first_frequency : ℝ) + second_frequency) / input_count)
-            / 2
-          = -(PI * ((first_frequency : ℝ) + second_frequency) / input_count) :=
-        by ring
-      rw [half_step, sin_neg, neg_ne_zero]
-      apply ne_of_gt
-      apply sin_pos_of_pos_of_lt_pi
-      · have frequencies_pos :
-            (0 : ℝ) < (first_frequency : ℝ) + second_frequency := by
-          positivity
-        positivity
-      · rw [mul_div_assoc]
-        have ratio_lt_one :
-            ((first_frequency : ℝ) + second_frequency) / input_count < 1 := by
-          rw [div_lt_one count_pos]; exact_mod_cast frequencies_below_count
-        nlinarith [pi_pos]
-    · push_cast; field_simp
+    refine (sum_congr rfl fun i _ => ?_).trans
+      (wave_with_some_turns_but_fewer_than_the_samples_sums_to_zero input_count
+        (first_frequency * (2 * PI * input_index / input_count) + phase)
+        (-((first_frequency : ℤ) + second_frequency)) (by omega) ?_)
+    · congr 1; push_cast; ring
+    · push_cast
+      rw [abs_lt]
+      constructor <;> linarith
   rw [sum_frequency_part_cancels, add_zero]
   split_ifs with same_frequency
   · subst same_frequency
@@ -275,35 +343,35 @@ theorem sampled_waves_of_different_frequencies_do_not_overlap
         cos ((first_frequency * (2 * PI * input_index / input_count) - phase)
           + i * (2 * PI * ((second_frequency : ℝ) - first_frequency)
             / input_count)) = 0 := by
-      apply evenly_sampled_wave_sums_to_zero input_count _ _
-        ((second_frequency : ℤ) - first_frequency)
-      · have half_step :
-            2 * PI * ((second_frequency : ℝ) - first_frequency) / input_count
-              / 2
-            = PI * (((second_frequency : ℝ) - first_frequency) / input_count) :=
-          by ring
-        rw [half_step]
-        have gap_ne_zero :
-            ((second_frequency : ℝ) - first_frequency) / input_count ≠ 0 := by
-          apply div_ne_zero _ count_ne_zero
-          rw [sub_ne_zero]; exact_mod_cast Ne.symm same_frequency
-        have gap_abs_lt_one :
-            |((second_frequency : ℝ) - first_frequency) / input_count| < 1 := by
-          rw [abs_div, abs_of_pos count_pos, div_lt_one count_pos, abs_lt]
-          have frequencies_lt_count :
-              (first_frequency : ℝ) + second_frequency < input_count := by
-            exact_mod_cast frequencies_below_count
-          have first_nonneg : (0 : ℝ) ≤ first_frequency := by positivity
-          have second_nonneg : (0 : ℝ) ≤ second_frequency := by positivity
-          constructor <;> linarith
-        rw [abs_lt] at gap_abs_lt_one
-        intro sin_is_zero
-        rw [sin_eq_zero_iff_of_lt_of_lt (by nlinarith [pi_pos])
-          (by nlinarith [pi_pos])] at sin_is_zero
-        exact gap_ne_zero
-          ((mul_eq_zero.mp sin_is_zero).resolve_left pi_ne_zero)
-      · push_cast; field_simp
+      refine (sum_congr rfl fun i _ => ?_).trans
+        (wave_with_some_turns_but_fewer_than_the_samples_sums_to_zero
+          input_count
+          (first_frequency * (2 * PI * input_index / input_count) - phase)
+          ((second_frequency : ℤ) - first_frequency) (by omega) ?_)
+      · congr 1; push_cast; ring
+      · push_cast
+        rw [abs_lt]
+        constructor <;> linarith
     rw [difference_part_cancels, zero_div]
+
+/-- Summing against a combination of terms is the same combination of the sums
+against each term. -/
+theorem sum_against_a_combination_is_a_combination_of_the_sums
+    {Terms Samples : Type*}
+    (terms : Finset Terms)
+    (samples : Finset Samples)
+    (size : Terms → ℝ)
+    (term : Terms → Samples → ℝ)
+    (other : Samples → ℝ) :
+    let sum_of_combination :=
+      ∑ i ∈ samples, (∑ k ∈ terms, size k * term k i) * other i
+    let combination_of_sums :=
+      ∑ k ∈ terms, size k * ∑ i ∈ samples, term k i * other i
+    sum_of_combination = combination_of_sums := by
+  unfold_named_pieces
+  simp_rw [sum_mul, mul_sum]
+  rw [sum_comm]
+  exact sum_congr rfl fun k _ => sum_congr rfl fun i _ => by ring
 
 /-- **The kernel of evenly spaced inputs stretches each sampled wave.** -/
 theorem gap_kernel_stretches_each_sampled_wave
@@ -328,29 +396,24 @@ theorem gap_kernel_stretches_each_sampled_wave
   unfold_named_pieces
   beta_reduce
   -- Swap the sums: for each kernel frequency, a sum of two sampled waves.
-  have swap_sums : ∑ i ∈ range input_count,
-        (∑ k ∈ Icc 1 frequency_count, amplitude k ^ 2
-          * cos (k * (2 * PI * input_index / input_count
-            - 2 * PI * i / input_count)))
-          * cos (frequency * (2 * PI * i / input_count) - phase)
-      = ∑ k ∈ Icc 1 frequency_count, amplitude k ^ 2
-        * ∑ i ∈ range input_count,
-          cos (k * (2 * PI * input_index / input_count
-            - 2 * PI * i / input_count))
-            * cos (frequency * (2 * PI * i / input_count) - phase) := by
-    simp_rw [sum_mul, mul_sum]
-    rw [sum_comm]
-    exact sum_congr rfl fun k _ => sum_congr rfl fun i _ => by ring
+  have swap_sums :=
+    sum_against_a_combination_is_a_combination_of_the_sums
+      (Icc 1 frequency_count) (range input_count) (fun k => amplitude k ^ 2)
+      (fun k i => cos (k * (2 * PI * input_index / input_count
+        - 2 * PI * i / input_count)))
+      (fun i => cos (frequency * (2 * PI * i / input_count) - phase))
+  dsimp only at swap_sums
   -- Only the term at the wave's own frequency survives.
   rw [swap_sums, sum_eq_single frequency]
-  · simp only [sampled_waves_of_different_frequencies_do_not_overlap input_count frequency frequency phase
-      input_index frequency_pos frequency_pos (by omega), ↓reduceIte]
+  · simp only [sampled_waves_of_different_frequencies_do_not_overlap
+      input_count frequency frequency phase input_index frequency_pos
+      frequency_pos (by omega), ↓reduceIte]
     ring
   · intro k k_in_range k_ne_frequency
     rw [mem_Icc] at k_in_range
-    simp only [sampled_waves_of_different_frequencies_do_not_overlap input_count k frequency phase input_index
-      k_in_range.1 frequency_pos (by omega), k_ne_frequency, ↓reduceIte,
-      mul_zero]
+    simp only [sampled_waves_of_different_frequencies_do_not_overlap
+      input_count k frequency phase input_index k_in_range.1 frequency_pos
+      (by omega), k_ne_frequency, ↓reduceIte, mul_zero]
   · intro frequency_not_in_range
     exact absurd (mem_Icc.mpr ⟨frequency_pos, frequency_le_count⟩)
       frequency_not_in_range
@@ -413,7 +476,8 @@ theorem kernel_of_predictor_in_coordinates
       inner ℝ (lifted_inputs output_index) (lifted_inputs i) * vector i
     kernel_image = kernel_sum := by
   unfold_named_pieces
-  rw [output_at_one_input_is_overlap_with_weights, adjoint_of_predictor_sums_the_lifts, inner_sum]
+  rw [output_at_one_input_is_overlap_with_weights,
+    adjoint_of_predictor_sums_the_lifts, inner_sum]
   exact sum_congr rfl fun i _ => by rw [real_inner_smul_right]; ring
 
 end Predictor
@@ -458,9 +522,9 @@ theorem fourier_direction_is_stretched
       * cos (k * (2 * PI * (input_index : ℕ) / input_count
         - 2 * PI * i / input_count)))
       * cos (frequency * (2 * PI * i / input_count) - phase)) input_count]
-  exact gap_kernel_stretches_each_sampled_wave input_count frequency_count amplitude frequency
-    phase input_index frequencies_below_half_count frequency_pos
-    frequency_le_count
+  exact gap_kernel_stretches_each_sampled_wave input_count frequency_count
+    amplitude frequency phase input_index frequencies_below_half_count
+    frequency_pos frequency_le_count
 
 /-- **Spectral bias, the Fourier version.** In the setting of
 `fourier_direction_is_stretched`, the error along the sampled wave of

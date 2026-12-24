@@ -12,6 +12,7 @@ found that not all of them could fail. After the repair of 24 December 2026, **9
 all 99 pass**; the other six theorems have no counted experiment (marked "not counted" in the table). The
 rules were written before the first run in [`PREDICTIONS-sine-model-audit.md`](PREDICTIONS-sine-model-audit.md)
 and before the rerun in [`PREDICTIONS-sine-model-audit-rerun.md`](PREDICTIONS-sine-model-audit-rerun.md).
+The rules of the rerun were written after the gaps of the old checks had been measured, so they are not blind.
 Five false statements are given to the checking functions as controls, and all five are rejected.
 
 ## How to read this page

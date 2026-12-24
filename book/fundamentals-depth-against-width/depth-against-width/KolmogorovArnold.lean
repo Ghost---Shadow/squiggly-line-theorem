@@ -58,6 +58,32 @@ theorem edge_curve_is_a_few_folds
     _ = 2 * (∑ i, slope_limit i) / piece_count := by
         simp only [Finset.mul_sum, div_eq_mul_inv, Finset.sum_mul]
 
+/-- One more piece than `2 * total_slope / tolerance`, rounded up, brings the
+error bound `2 * total_slope / piece_count` within the tolerance. -/
+theorem enough_pieces_bring_the_error_bound_within_the_tolerance
+    (total_slope : ℝ)
+    {tolerance : ℝ}
+    (tolerance_pos : 0 < tolerance) :
+    let piece_count : ℕ := ⌈2 * total_slope / tolerance⌉₊ + 1
+    let error_bound     := 2 * total_slope / piece_count
+    error_bound ≤ tolerance := by
+  unfold_named_pieces
+  have piece_count_pos :
+      (0 : ℝ) < ((⌈2 * total_slope / tolerance⌉₊ + 1 : ℕ) : ℝ) := by
+    positivity
+  have ceil_le_piece_count :
+      2 * total_slope / tolerance
+        ≤ ((⌈2 * total_slope / tolerance⌉₊ + 1 : ℕ) : ℝ) := by
+    push_cast
+    exact (Nat.le_ceil _).trans (by linarith)
+  rw [div_le_iff₀ piece_count_pos]
+  calc 2 * total_slope
+      = 2 * total_slope / tolerance * tolerance := by field_simp
+    _ ≤ ((⌈2 * total_slope / tolerance⌉₊ + 1 : ℕ) : ℝ) * tolerance :=
+        mul_le_mul_of_nonneg_right ceil_le_piece_count tolerance_pos.le
+    _ = tolerance * ((⌈2 * total_slope / tolerance⌉₊ + 1 : ℕ) : ℝ) :=
+        mul_comm _ _
+
 /-- **Folds needed go as total slope over error.** For any tolerance there is a
 number of pieces, the same on every edge, that brings the ReLU version of the
 node within the tolerance everywhere on the unit cube. -/
@@ -82,8 +108,6 @@ theorem folds_needed_go_as_slope_over_error
         is_within_tolerance needed_piece_count inputs := by
   unfold_named_pieces
   beta_reduce
-  have total_slope_nonneg : 0 ≤ ∑ i, slope_limit i :=
-    Finset.sum_nonneg fun i _ => slope_nonneg (slopes_are_bounded i)
   -- Enough pieces: one more than `2 * (Σ slope_limit i) / tolerance`.
   obtain ⟨chosen_piece_count, chosen_piece_count_def⟩ :
       ∃ chosen : ℕ,
@@ -100,18 +124,11 @@ theorem folds_needed_go_as_slope_over_error
         ≤ 2 * (∑ i, slope_limit i) / chosen_piece_count :=
     edge_curve_is_a_few_folds slopes_are_bounded piece_count_pos inputs_nonneg
       inputs_le_one
-  refine node_bound.trans ?_
-  rw [div_le_iff₀ piece_count_pos]
-  have ceil_le_piece_count :
-      2 * (∑ i, slope_limit i) / tolerance
-        ≤ (chosen_piece_count : ℝ) := by
+  have bound_is_small :
+      2 * (∑ i, slope_limit i) / (chosen_piece_count : ℝ) ≤ tolerance := by
     rw [chosen_piece_count_def]
-    push_cast
-    exact (Nat.le_ceil _).trans (by linarith)
-  calc 2 * (∑ i, slope_limit i)
-      = 2 * (∑ i, slope_limit i) / tolerance * tolerance := by field_simp
-    _ ≤ (chosen_piece_count : ℝ) * tolerance :=
-        mul_le_mul_of_nonneg_right ceil_le_piece_count tolerance_pos.le
-    _ = tolerance * (chosen_piece_count : ℝ) := mul_comm _ _
+    exact enough_pieces_bring_the_error_bound_within_the_tolerance _
+      tolerance_pos
+  exact node_bound.trans bound_is_small
 
 end SquigglyLine

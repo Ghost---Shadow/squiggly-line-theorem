@@ -97,17 +97,17 @@ theorem narrow_layer_never_turns
   -- A weight that is not negative keeps the order of two inputs. A weight
   -- that is not positive reverses it. Adding the bias and applying ReLU
   -- keep whatever order there is.
+  have bias_and_relu_keep_the_order :
+      Monotone (fun value : ℝ => max (value + bias) 0) :=
+    fun _ _ value_le_other =>
+      max_le_max (add_le_add_left value_le_other bias) le_rfl
   exact (le_total 0 weight).elim
     (fun weight_nonneg => .inl fun _ _ input_le_other =>
-      max_le_max
-        (add_le_add_left
-          (mul_le_mul_of_nonneg_left input_le_other weight_nonneg) bias)
-        le_rfl)
+      bias_and_relu_keep_the_order
+        (mul_le_mul_of_nonneg_left input_le_other weight_nonneg))
     (fun weight_nonpos => .inr fun _ _ input_le_other =>
-      max_le_max
-        (add_le_add_left
-          (mul_le_mul_of_nonpos_left input_le_other weight_nonpos) bias)
-        le_rfl)
+      bias_and_relu_keep_the_order
+        (mul_le_mul_of_nonpos_left input_le_other weight_nonpos))
 
 /-- Chaining two functions that never turn gives a function that never
 turns. -/

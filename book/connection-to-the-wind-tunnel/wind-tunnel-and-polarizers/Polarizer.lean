@@ -24,8 +24,15 @@ nothing. This is the three-polarizer effect.
 | `APPLY_FAN`          | one layer: rotate, then ReLU                      |
 | `PLACE_ON_EDGE`      | the bird: the point `(length, 0)`                 |
 
-Theorems: `relu_moves_to_the_nearest_number_that_is_not_negative`, `relu_is_a_projection_onto_the_quadrant`, `fan_keeps_cosine_of_a_turn_up_to_a_quarter`,
-`fan_blocks_a_turn_beyond_a_quarter`, `many_small_turns_keep_cosine_to_the_power`, `half_turn_in_many_steps_keeps_almost_everything`.
+Theorems:
+
+* `relu_moves_to_the_nearest_number_that_is_not_negative`,
+  `relu_is_a_projection_onto_the_quadrant`;
+* `fan_presses_a_bird_turned_by_up_to_a_half_turn_onto_the_edge`,
+  `fan_keeps_cosine_of_a_turn_up_to_a_quarter`,
+  `fan_blocks_a_turn_beyond_a_quarter`;
+* `many_small_turns_keep_cosine_to_the_power`,
+  `half_turn_in_many_steps_keeps_almost_everything`.
 
 How to read the notation:
 
@@ -113,8 +120,10 @@ theorem relu_is_a_projection_onto_the_quadrant
   unfold_named_pieces
   -- ReLU is nearest in each coordinate on its own, so it is nearest overall.
   exact add_le_add
-    (sq_le_sq.mpr (relu_moves_to_the_nearest_number_that_is_not_negative point.1 candidate_across_nonneg))
-    (sq_le_sq.mpr (relu_moves_to_the_nearest_number_that_is_not_negative point.2 candidate_up_nonneg))
+    (sq_le_sq.mpr (relu_moves_to_the_nearest_number_that_is_not_negative
+      point.1 candidate_across_nonneg))
+    (sq_le_sq.mpr (relu_moves_to_the_nearest_number_that_is_not_negative
+      point.2 candidate_up_nonneg))
 
 /-! ## A bird on the edge of the quadrant
 
@@ -135,6 +144,32 @@ variable
   {length : ℝ}
   {angle : ℝ}
 
+/-- A bird on the edge, turned clockwise by at most 180° and passed through
+ReLU, is on the edge again. What is left of it is its shadow on the edge, or
+nothing if the shadow points backwards. -/
+theorem fan_presses_a_bird_turned_by_up_to_a_half_turn_onto_the_edge
+    (length_nonneg : 0 ≤ length)
+    (angle_nonneg : 0 ≤ angle)
+    (angle_le_half_turn : angle ≤ PI) :                         -- PI is 180°
+    let bird_on_edge     := PLACE_ON_EDGE length
+    let bird_after_layer := APPLY_FAN (-angle) bird_on_edge     -- minus: the turn is clockwise, out of the quadrant
+    let shadow           := max (length * cos angle) 0          -- ReLU keeps the shadow only if it points forwards
+    let pressed_bird     := PLACE_ON_EDGE shadow
+    bird_after_layer = pressed_bird := by
+  unfold_named_pieces
+  have sine_nonneg : 0 ≤ sin angle :=
+    sin_nonneg_of_nonneg_of_le_pi angle_nonneg angle_le_half_turn
+  ext
+  · -- Across: the turned bird has `length * cos angle`.
+    show max (cos (-angle) * length - sin (-angle) * 0) 0
+      = max (length * cos angle) 0
+    rw [cos_neg, mul_zero, sub_zero, mul_comm]
+  · -- Up: the turned bird has `-(sin angle) * length`, which is not
+    -- positive, so ReLU makes it zero.
+    show max (sin (-angle) * length + cos (-angle) * 0) 0 = 0
+    rw [sin_neg, mul_zero, add_zero, max_eq_right]
+    nlinarith [mul_nonneg sine_nonneg length_nonneg]
+
 /-- **Malus's law.** A bird on the edge, turned out of the quadrant by at
 most 90°, is pressed back onto the edge and keeps the fraction `cos(angle)`
 of its length. -/
@@ -150,20 +185,14 @@ theorem fan_keeps_cosine_of_a_turn_up_to_a_quarter
   unfold_named_pieces
   have cosine_nonneg : 0 ≤ cos angle :=
     cos_nonneg_of_mem_Icc ⟨by linarith [pi_pos], angle_le_quarter_turn⟩
-  have sine_nonneg : 0 ≤ sin angle :=
-    sin_nonneg_of_nonneg_of_le_pi angle_nonneg (by linarith [pi_pos])
-  ext
-  · -- Across: the turned bird has `length * cos angle`, which is not
-    -- negative, so ReLU keeps it.
-    show max (cos (-angle) * length - sin (-angle) * 0) 0
-      = length * cos angle
-    rw [cos_neg, mul_zero, sub_zero,
-      max_eq_left (mul_nonneg cosine_nonneg length_nonneg), mul_comm]
-  · -- Up: the turned bird has `-(sin angle) * length`, which is not
-    -- positive, so ReLU makes it zero.
-    show max (sin (-angle) * length + cos (-angle) * 0) 0 = 0
-    rw [sin_neg, mul_zero, add_zero, max_eq_right]
-    nlinarith [mul_nonneg sine_nonneg length_nonneg]
+  have pressed_onto_the_edge :
+      APPLY_FAN (-angle) (PLACE_ON_EDGE length)
+        = PLACE_ON_EDGE (max (length * cos angle) 0) :=
+    fan_presses_a_bird_turned_by_up_to_a_half_turn_onto_the_edge
+      length_nonneg angle_nonneg (by linarith [pi_pos])
+  -- The shadow of the bird is not negative, so ReLU keeps all of it.
+  rw [pressed_onto_the_edge,
+    max_eq_left (mul_nonneg length_nonneg cosine_nonneg)]
 
 /-- **Crossed polarizers.** A bird turned by between 90° and 180° in one step
 is blocked. -/
@@ -179,19 +208,15 @@ theorem fan_blocks_a_turn_beyond_a_quarter
   have cosine_nonpos : cos angle ≤ 0 :=
     cos_nonpos_of_pi_div_two_le_of_le quarter_turn_le_angle
       (by linarith [pi_pos])
-  have sine_nonneg : 0 ≤ sin angle :=
-    sin_nonneg_of_nonneg_of_le_pi (by linarith [pi_pos]) angle_le_half_turn
-  ext
-  · -- Across: past 90° the turned bird points backwards, so ReLU makes this
-    -- coordinate zero.
-    show max (cos (-angle) * length - sin (-angle) * 0) 0 = 0
-    rw [cos_neg, mul_zero, sub_zero,
-      max_eq_right
-        (mul_nonpos_of_nonpos_of_nonneg cosine_nonpos length_nonneg)]
-  · -- Up: the turned bird points downwards, so ReLU makes this one zero too.
-    show max (sin (-angle) * length + cos (-angle) * 0) 0 = 0
-    rw [sin_neg, mul_zero, add_zero, max_eq_right]
-    nlinarith [mul_nonneg sine_nonneg length_nonneg]
+  have pressed_onto_the_edge :
+      APPLY_FAN (-angle) (PLACE_ON_EDGE length)
+        = PLACE_ON_EDGE (max (length * cos angle) 0) :=
+    fan_presses_a_bird_turned_by_up_to_a_half_turn_onto_the_edge
+      length_nonneg (by linarith [pi_pos]) angle_le_half_turn
+  -- Past 90° the shadow points backwards, so ReLU makes it zero.
+  rw [pressed_onto_the_edge,
+    max_eq_right
+      (mul_nonpos_of_nonneg_of_nonpos length_nonneg cosine_nonpos)]
 
 /-- **Many small turns.** `layer_count` layers, each turning by at most 90°,
 keep the fraction `cos(angle) ^ layer_count` of the length. -/

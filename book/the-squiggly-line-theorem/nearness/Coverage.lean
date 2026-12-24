@@ -70,6 +70,7 @@ theorem mean_distance_equals_uncovered_mass_over_all_radii [MeasurableSpace Spac
   refine setIntegral_congr_fun measurableSet_Ioi fun radius radius_pos => ?_
   congr 1
   ext point
-  exact (point_is_uncovered_exactly_when_further_than_radius set_is_nonempty (le_of_lt radius_pos)).symm
+  exact (point_is_uncovered_exactly_when_further_than_radius set_is_nonempty
+    (le_of_lt radius_pos)).symm
 
 end SquigglyLine

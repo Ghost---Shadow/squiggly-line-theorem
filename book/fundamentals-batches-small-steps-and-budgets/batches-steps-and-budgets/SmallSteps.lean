@@ -124,14 +124,18 @@ theorem equal_steps_are_the_cheapest_way_to_cut_a_distance_under_a_square_law_co
     let cost_of_these_steps := ∑ step, cost_rate * steps step ^ 2
     cost_of_equal_steps ≤ cost_of_these_steps := by
   intro distance cost_of_equal_steps cost_of_these_steps
-  have step_count_is_positive : (0 : ℝ) < step_count := Nat.cast_pos.mpr step_count_pos
+  have step_count_is_positive : (0 : ℝ) < step_count :=
+    Nat.cast_pos.mpr step_count_pos
   have cauchy_schwarz :
       (∑ step, steps step) ^ 2 ≤ step_count * ∑ step, steps step ^ 2 := by
-    have := sq_sum_le_card_mul_sum_sq (s := Finset.univ) (f := steps)
-    simpa using this
-  simp only [cost_of_equal_steps, cost_of_these_steps, distance, ← Finset.mul_sum]
+    have over_all_steps :=
+      sq_sum_le_card_mul_sum_sq (s := Finset.univ) (f := steps)
+    simpa using over_all_steps
+  simp only [cost_of_equal_steps, cost_of_these_steps, distance,
+    ← Finset.mul_sum]
   rw [div_le_iff₀ step_count_is_positive]
-  nlinarith [mul_le_mul_of_nonneg_left cauchy_schwarz the_cost_rate_is_not_negative]
+  nlinarith [mul_le_mul_of_nonneg_left cauchy_schwarz
+    the_cost_rate_is_not_negative]
 
 /-- **With a price for each step there is a best number of steps.** The price of
 the steps plus their square-law cost is never under
@@ -153,16 +157,19 @@ theorem with_a_price_for_each_step_the_total_is_least_when_the_price_equals_the_
   have the_price_part_is_not_negative : 0 ≤ price_of_the_steps :=
     mul_nonneg the_price_is_not_negative steps_taken_pos.le
   have the_cost_part_is_not_negative : 0 ≤ cost_of_the_steps :=
-    div_nonneg (mul_nonneg the_cost_rate_is_not_negative (sq_nonneg _)) steps_taken_pos.le
+    div_nonneg (mul_nonneg the_cost_rate_is_not_negative (sq_nonneg _))
+      steps_taken_pos.le
   have the_product_of_the_parts :
-      price_of_the_steps * cost_of_the_steps = cost_rate * price * distance ^ 2 := by
+      price_of_the_steps * cost_of_the_steps
+        = cost_rate * price * distance ^ 2 := by
     simp only [price_of_the_steps, cost_of_the_steps]
     field_simp
   have the_least_total_squared :
       least_total ^ 2 = 4 * (price_of_the_steps * cost_of_the_steps) := by
     simp only [least_total]
     rw [the_product_of_the_parts, mul_pow, mul_pow, sq_abs,
-      Real.sq_sqrt (mul_nonneg the_cost_rate_is_not_negative the_price_is_not_negative)]
+      Real.sq_sqrt (mul_nonneg the_cost_rate_is_not_negative
+        the_price_is_not_negative)]
     ring
   have the_least_total_is_not_negative : 0 ≤ least_total :=
     mul_nonneg (mul_nonneg zero_le_two (abs_nonneg _)) (Real.sqrt_nonneg _)
@@ -173,14 +180,16 @@ theorem with_a_price_for_each_step_the_total_is_least_when_the_price_equals_the_
       nlinarith [sq_nonneg (price_of_the_steps - cost_of_the_steps)]
     exact le_trans (le_abs_self _)
       (abs_le_of_sq_le_sq squares
-        (add_nonneg the_price_part_is_not_negative the_cost_part_is_not_negative))
+        (add_nonneg the_price_part_is_not_negative
+          the_cost_part_is_not_negative))
   · intro the_parts_are_equal
     have squares :
         (price_of_the_steps + cost_of_the_steps) ^ 2 = least_total ^ 2 := by
       rw [the_least_total_squared, ← the_parts_are_equal]
       ring
     rw [← Real.sqrt_sq
-        (add_nonneg the_price_part_is_not_negative the_cost_part_is_not_negative),
+        (add_nonneg the_price_part_is_not_negative
+          the_cost_part_is_not_negative),
       squares, Real.sqrt_sq the_least_total_is_not_negative]
 
 /-- **Steps lose at most the number of steps times the loss of one.** For any
@@ -249,7 +258,8 @@ theorem more_plates_never_hurt
     kept_by_plates ≤ kept_by_halves := by
   unfold_named_pieces
   rw [pow_mul]
-  exact pow_le_pow_left₀ cos_turn_nonneg (one_plate_keeps_at_most_two_half_plates turn) plate_count
+  exact pow_le_pow_left₀ cos_turn_nonneg
+    (one_plate_keeps_at_most_two_half_plates turn) plate_count
 
 end Plates
 

@@ -17,6 +17,8 @@ Adversarial examples:
 * `flipping_a_classifier_needs_a_move_of_score_over_slope` : to flip a classifier of slope `slope_limit` the
   input must move at least `score / slope_limit`.
 * `GET_LINEAR_SCORE` : the score of a linear model.
+* `score_of_a_nudged_input_is_score_plus_weighted_nudges` : a nudge of the
+  inputs adds the weighted sum of the nudges to the score.
 * `worst_small_nudge_moves_the_score_by_size_times_summed_weights`, `no_nudge_moves_the_score_by_more` : for a linear model, nudging each
   input by `nudge` in the worst direction moves the score by `nudge` times the
   sum of the sizes of the weights, and no nudge of that size does more.
@@ -179,6 +181,20 @@ def GET_LINEAR_SCORE
     (input : Coordinates → ℝ) : ℝ :=
   ∑ i, weights i * input i
 
+/-- A nudge of the inputs of a linear model adds the weighted sum of the
+nudges to the score. -/
+theorem score_of_a_nudged_input_is_score_plus_weighted_nudges
+    (weights : Coordinates → ℝ)
+    (input : Coordinates → ℝ)
+    (nudge : Coordinates → ℝ) :
+    let nudged_input : Coordinates → ℝ := fun i => input i + nudge i
+    let score_after     := GET_LINEAR_SCORE weights nudged_input
+    let score_before    := GET_LINEAR_SCORE weights input
+    let weighted_nudges := ∑ i, weights i * nudge i
+    score_after = score_before + weighted_nudges := by
+  unfold_named_pieces
+  simp only [GET_LINEAR_SCORE, mul_add, Finset.sum_add_distrib]
+
 /-- **The worst small nudge.** Move every input by `nudge_size` in the direction
 of the sign of its weight. The score moves by `nudge_size` times the sum of the
 sizes of the weights. -/
@@ -194,7 +210,13 @@ theorem worst_small_nudge_moves_the_score_by_size_times_summed_weights
     let predicted_score     := score_before + nudge_size * total_weight_size
     score_after = predicted_score := by
   unfold_named_pieces
-  simp only [GET_LINEAR_SCORE, mul_add, Finset.sum_add_distrib, Finset.mul_sum]
+  have score_split :
+      GET_LINEAR_SCORE weights
+          (fun i => input i + nudge_size * SignType.sign (weights i))
+        = GET_LINEAR_SCORE weights input
+          + ∑ i, weights i * (nudge_size * SignType.sign (weights i)) :=
+    score_of_a_nudged_input_is_score_plus_weighted_nudges weights input _
+  rw [score_split, Finset.mul_sum]
   congr 1
   -- Each term is `|weight|` times the nudge, since `weight * sign weight = |weight|`.
   exact Finset.sum_congr rfl fun i _ => by rw [← self_mul_sign (weights i)]; ring
@@ -216,8 +238,9 @@ theorem no_nudge_moves_the_score_by_more
       GET_LINEAR_SCORE weights (fun i => input i + nudge i)
           - GET_LINEAR_SCORE weights input
         = ∑ i, weights i * nudge i := by
-    simp only [GET_LINEAR_SCORE, mul_add, Finset.sum_add_distrib,
-      add_sub_cancel_left]
+    rw [sub_eq_iff_eq_add']
+    exact score_of_a_nudged_input_is_score_plus_weighted_nudges weights input
+      nudge
   rw [score_difference, Finset.mul_sum]
   -- Bound each term of the sum, then add the bounds up.
   refine (Finset.abs_sum_le_sum_abs _ _).trans

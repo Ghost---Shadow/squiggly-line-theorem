@@ -475,6 +475,8 @@ because it measured directions that held no start error; the predictions file sa
 
 ![Four panels of the share of error left against gradient steps with the band between the bounds: inside it for the full batch linear model, a noisy floor above it for batches of one point, and curves that leave it for a tanh network at two weight scales](outside-the-model.png)
 
+*Only the strongest of the three directions is drawn; the table counts all three.*
+
 ## What is not shown
 
 - **That real training decays exponentially.** It does in this model. With

@@ -35,6 +35,11 @@ This file proves seven things about the waves of two different primes.
 frequencies 1 and 2, which do have a common period, the sum never goes
 below `-9/8`, though its band reaches down to `-2`.
 
+The other theorems are the named steps of these proofs: the sign of `log p`,
+the dense turns of an irrational ratio, the whole turns taken out of an
+angle, the sum near the top and near the bottom of its band, the values
+between two heights, and the change of one cosine wave.
+
 Nothing here is about the zeros of the zeta function, and nothing here is a
 step towards the Riemann hypothesis.
 
@@ -68,6 +73,15 @@ open Real
 
 /-! ## The two frequencies have no common period -/
 
+/-- The frequency of the wave of a prime, `log p`, is above zero. -/
+theorem log_of_a_prime_is_greater_than_zero
+    {prime : ℕ}
+    (is_prime : prime.Prime) :
+    let frequency := Real.log prime
+    0 < frequency := by
+  unfold_named_pieces
+  exact Real.log_pos (by exact_mod_cast is_prime.one_lt)
+
 /-- **The frequencies of two different primes have an irrational ratio.**
 If `log q / log p` were a fraction `a / b`, then `q ^ b = p ^ a`, and a
 number would have two different factorisations into primes. -/
@@ -80,14 +94,10 @@ theorem ratio_of_prime_logs_is_irrational
     let second_frequency := Real.log second_prime
     Irrational (second_frequency / first_frequency) := by
   unfold_named_pieces
-  have first_prime_gt_one : (1 : ℝ) < first_prime := by
-    exact_mod_cast first_is_prime.one_lt
-  have second_prime_gt_one : (1 : ℝ) < second_prime := by
-    exact_mod_cast second_is_prime.one_lt
   have first_frequency_pos : 0 < Real.log first_prime :=
-    Real.log_pos first_prime_gt_one
+    log_of_a_prime_is_greater_than_zero first_is_prime
   have second_frequency_pos : 0 < Real.log second_prime :=
-    Real.log_pos second_prime_gt_one
+    log_of_a_prime_is_greater_than_zero second_is_prime
   -- Suppose the ratio is the fraction `ratio`.
   rintro ⟨ratio, ratio_eq⟩
   have ratio_pos_real : (0 : ℝ) < ratio := by
@@ -116,8 +126,8 @@ theorem ratio_of_prime_logs_is_irrational
   have powers_agree_real :
       (first_prime : ℝ) ^ numerator = (second_prime : ℝ) ^ ratio.den :=
     Real.log_injOn_pos
-      (Set.mem_Ioi.mpr (pow_pos (by linarith) _))
-      (Set.mem_Ioi.mpr (pow_pos (by linarith) _))
+      (Set.mem_Ioi.mpr (pow_pos (by exact_mod_cast first_is_prime.pos) _))
+      (Set.mem_Ioi.mpr (pow_pos (by exact_mod_cast second_is_prime.pos) _))
       logs_of_powers_agree
   have powers_agree : first_prime ^ numerator = second_prime ^ ratio.den := by
     exact_mod_cast powers_agree_real
@@ -134,6 +144,21 @@ theorem ratio_of_prime_logs_is_irrational
   exact primes_differ primes_equal.symm
 
 /-! ## Two clocks reach every pair of phases -/
+
+/-- **Steps of an irrational number of turns are dense.** Turn a clock hand by
+`ratio` full turns at a time, any whole number of times: the hand comes as
+near as wanted to every position. -/
+theorem turns_of_an_irrational_ratio_are_dense_on_the_circle
+    {ratio : ℝ}
+    (ratio_is_irrational : Irrational ratio) :
+    let step      := ((2 * PI * ratio : ℝ) : AddCircle (2 * PI))  -- `ratio` turns, as a point of the circle
+    let multiples := fun step_count : ℤ => step_count • step
+    DenseRange multiples := by
+  unfold_named_pieces
+  have step_over_turn : 2 * PI * ratio / (2 * PI) = ratio := by
+    field_simp
+  exact (AddCircle.denseRange_zsmul_coe_iff (a := 2 * PI * ratio)
+    (p := 2 * PI)).mpr (by rw [step_over_turn]; exact ratio_is_irrational)
 
 /-- **Two prime clocks reach every pair of phases.** Think of each wave as a
 clock hand that turns at its own frequency. Pick any two positions for the
@@ -162,12 +187,8 @@ theorem two_prime_clocks_reach_every_pair_of_phases
           < tolerance
       first_is_exact ∧ second_is_close := by
   unfold_named_pieces
-  have first_prime_gt_one : (1 : ℝ) < first_prime := by
-    exact_mod_cast first_is_prime.one_lt
-  have first_frequency_pos : 0 < Real.log first_prime :=
-    Real.log_pos first_prime_gt_one
   have first_frequency_ne_zero : Real.log first_prime ≠ 0 :=
-    first_frequency_pos.ne'
+    (log_of_a_prime_is_greater_than_zero first_is_prime).ne'
   -- How far the second hand turns while the first makes one radian.
   set ratio := Real.log second_prime / Real.log first_prime with ratio_def
   have ratio_is_irrational : Irrational ratio :=
@@ -176,11 +197,8 @@ theorem two_prime_clocks_reach_every_pair_of_phases
   -- Each full turn of the first hand moves the second by `2 * PI * ratio`.
   -- These steps come near every point of the circle, since the ratio is
   -- irrational.
-  have step_over_turn : 2 * PI * ratio / (2 * PI) = ratio := by
-    field_simp
   have steps_are_dense :=
-    (AddCircle.denseRange_zsmul_coe_iff (a := 2 * PI * ratio)
-      (p := 2 * PI)).mpr (by rw [step_over_turn]; exact ratio_is_irrational)
+    turns_of_an_irrational_ratio_are_dense_on_the_circle ratio_is_irrational
   -- Where the second hand still has to go, after the first is in place.
   obtain ⟨first_turns, steps_come_close⟩ :=
     steps_are_dense.exists_dist_lt
@@ -271,6 +289,129 @@ theorem two_prime_wave_stays_inside_its_band
             second_amplitude_nonneg)
     _ = first_amplitude + second_amplitude := by ring
 
+/-- **Near both bottoms, the sum is near the bottom of its band.** If the
+first wave is exactly at its bottom (phase `PI`) and the second is within
+`room / (second_amplitude + 1)` of it, the sum is within `room` of the bottom
+of the band. -/
+theorem two_prime_wave_near_both_bottoms_is_within_room_of_the_band_bottom
+    (first_prime : ℕ)
+    (second_prime : ℕ)
+    (first_amplitude : ℝ)
+    {second_amplitude : ℝ}
+    (second_amplitude_nonneg : 0 ≤ second_amplitude)
+    {height room : ℝ}
+    (room_pos : 0 < room)
+    {first_turns second_turns : ℤ}
+    (first_is_exact :
+      height * Real.log first_prime = PI + first_turns * (2 * PI))
+    (second_is_close :
+      |height * Real.log second_prime - (PI + second_turns * (2 * PI))|
+        < room / (second_amplitude + 1)) :
+    let wave :=
+      MAKE_TWO_PRIME_WAVE first_prime second_prime
+        first_amplitude second_amplitude
+    let band_bottom := -(first_amplitude + second_amplitude)
+    wave height ≤ band_bottom + room := by
+  unfold_named_pieces
+  have denominator_pos : 0 < second_amplitude + 1 := by linarith
+  have first_cos_is_bottom : cos (height * Real.log first_prime) = -1 := by
+    rw [first_is_exact, cos_add_int_mul_two_pi, cos_pi]
+  -- `cos` never changes faster than its angle.
+  have cos_moves_less_than_phase :=
+    abs_cos_sub_cos_le (height * Real.log second_prime)
+      (PI + second_turns * (2 * PI))
+  rw [cos_add_int_mul_two_pi, cos_pi] at cos_moves_less_than_phase
+  have second_cos_near_bottom := (abs_le.mp
+    (cos_moves_less_than_phase.trans second_is_close.le)).2
+  have second_term_is_low :=
+    mul_le_mul_of_nonneg_left
+      (show cos (height * Real.log second_prime)
+          ≤ -1 + room / (second_amplitude + 1) by linarith)
+      second_amplitude_nonneg
+  -- The one in the denominator keeps the share of the room below the room.
+  have amplitude_share_le_room :
+      second_amplitude * (room / (second_amplitude + 1)) ≤ room := by
+    rw [mul_div_assoc', div_le_iff₀ denominator_pos]
+    nlinarith
+  unfold MAKE_TWO_PRIME_WAVE
+  rw [first_cos_is_bottom]
+  linarith
+
+/-- **Near both tops, the sum is near the top of its band.** The same at phase
+0: the first wave exactly at its top and the second within
+`room / (second_amplitude + 1)` of it. -/
+theorem two_prime_wave_near_both_tops_is_within_room_of_the_band_top
+    (first_prime : ℕ)
+    (second_prime : ℕ)
+    (first_amplitude : ℝ)
+    {second_amplitude : ℝ}
+    (second_amplitude_nonneg : 0 ≤ second_amplitude)
+    {height room : ℝ}
+    (room_pos : 0 < room)
+    {first_turns second_turns : ℤ}
+    (first_is_exact :
+      height * Real.log first_prime = 0 + first_turns * (2 * PI))
+    (second_is_close :
+      |height * Real.log second_prime - (0 + second_turns * (2 * PI))|
+        < room / (second_amplitude + 1)) :
+    let wave :=
+      MAKE_TWO_PRIME_WAVE first_prime second_prime
+        first_amplitude second_amplitude
+    let band_top := first_amplitude + second_amplitude
+    band_top - room ≤ wave height := by
+  unfold_named_pieces
+  have denominator_pos : 0 < second_amplitude + 1 := by linarith
+  have first_cos_is_top : cos (height * Real.log first_prime) = 1 := by
+    rw [first_is_exact, cos_add_int_mul_two_pi, cos_zero]
+  have cos_moves_less_than_phase :=
+    abs_cos_sub_cos_le (height * Real.log second_prime)
+      (0 + second_turns * (2 * PI))
+  rw [cos_add_int_mul_two_pi, cos_zero] at cos_moves_less_than_phase
+  have second_cos_near_top := (abs_le.mp
+    (cos_moves_less_than_phase.trans second_is_close.le)).1
+  have second_term_is_high :=
+    mul_le_mul_of_nonneg_left
+      (show 1 - room / (second_amplitude + 1)
+          ≤ cos (height * Real.log second_prime) by linarith)
+      second_amplitude_nonneg
+  have amplitude_share_le_room :
+      second_amplitude * (room / (second_amplitude + 1)) ≤ room := by
+    rw [mul_div_assoc', div_le_iff₀ denominator_pos]
+    nlinarith
+  unfold MAKE_TWO_PRIME_WAVE
+  rw [first_cos_is_top]
+  linarith
+
+/-- **The wave is continuous, so it takes every label between two of its
+values.** If the wave is at or below `label` at one height and at or above it
+at another, it equals `label` at some height between the two. -/
+theorem two_prime_wave_takes_each_label_between_its_values_at_two_heights
+    (first_prime : ℕ)
+    (second_prime : ℕ)
+    (first_amplitude : ℝ)
+    (second_amplitude : ℝ)
+    {low_height high_height label : ℝ}
+    (wave_is_low :
+      MAKE_TWO_PRIME_WAVE first_prime second_prime first_amplitude
+        second_amplitude low_height ≤ label)
+    (wave_is_high :
+      label ≤ MAKE_TWO_PRIME_WAVE first_prime second_prime first_amplitude
+        second_amplitude high_height) :
+    let wave :=
+      MAKE_TWO_PRIME_WAVE first_prime second_prime
+        first_amplitude second_amplitude
+    let between_the_two := Set.uIcc low_height high_height
+    ∃ height ∈ between_the_two, wave height = label := by
+  unfold_named_pieces
+  have wave_is_continuous :
+      Continuous (MAKE_TWO_PRIME_WAVE first_prime second_prime
+        first_amplitude second_amplitude) := by
+    unfold MAKE_TWO_PRIME_WAVE
+    fun_prop
+  -- The intermediate value theorem.
+  exact intermediate_value_uIcc wave_is_continuous.continuousOn
+    (Set.mem_uIcc.mpr (Or.inl ⟨wave_is_low, wave_is_high⟩))
+
 /-- **The sum of two prime waves takes every label inside its band.** The
 band meant is from `-(first_amplitude + second_amplitude)` to
 `first_amplitude + second_amplitude`. It is the full band of the wave when
@@ -305,34 +446,17 @@ theorem two_prime_wave_takes_every_label_inside_its_band
     two_prime_clocks_reach_every_pair_of_phases first_is_prime
       second_is_prime primes_differ PI PI
       (div_pos room_pos denominator_pos)
-  -- The first wave is at -1.
-  have first_cos_is_bottom :
-      cos (low_height * Real.log first_prime) = -1 := by
-    rw [first_is_exact, cos_add_int_mul_two_pi, cos_pi]
-  -- The second wave is within `tolerance` of -1.
-  have second_cos_near_bottom :
-      cos (low_height * Real.log second_prime)
-        ≤ -1 + room / (second_amplitude + 1) := by
-    have cos_moves_less_than_phase :=
-      abs_cos_sub_cos_le (low_height * Real.log second_prime)
-        (PI + second_turns * (2 * PI))
-    rw [cos_add_int_mul_two_pi, cos_pi] at cos_moves_less_than_phase
-    have := (abs_le.mp
-      (cos_moves_less_than_phase.trans second_is_close.le)).2
-    linarith
   -- So at that height the wave is at or below the label.
-  have amplitude_share_le_one :
-      second_amplitude * (room / (second_amplitude + 1)) ≤ room := by
-    rw [mul_div_assoc', div_le_iff₀ denominator_pos]
-    nlinarith
+  have near_bottom :
+      MAKE_TWO_PRIME_WAVE first_prime second_prime first_amplitude
+          second_amplitude low_height
+        ≤ -(first_amplitude + second_amplitude) + room :=
+    two_prime_wave_near_both_bottoms_is_within_room_of_the_band_bottom
+      first_prime second_prime first_amplitude second_amplitude_nonneg
+      room_pos first_is_exact second_is_close
   have wave_is_low :
       MAKE_TWO_PRIME_WAVE first_prime second_prime first_amplitude
         second_amplitude low_height ≤ label := by
-    unfold MAKE_TWO_PRIME_WAVE
-    rw [first_cos_is_bottom]
-    have second_term_is_low :=
-      mul_le_mul_of_nonneg_left second_cos_near_bottom
-        second_amplitude_nonneg
     linarith
   -- At height 0 the wave is at the top of its band, above the label.
   have wave_is_high :
@@ -341,21 +465,10 @@ theorem two_prime_wave_takes_every_label_inside_its_band
     unfold MAKE_TWO_PRIME_WAVE
     simp only [zero_mul, cos_zero, mul_one]
     linarith
-  -- A continuous function takes every value between two of its values.
-  have wave_is_continuous :
-      Continuous (MAKE_TWO_PRIME_WAVE first_prime second_prime
-        first_amplitude second_amplitude) := by
-    unfold MAKE_TWO_PRIME_WAVE
-    fun_prop
-  have label_is_between :
-      label ∈ Set.uIcc
-        (MAKE_TWO_PRIME_WAVE first_prime second_prime first_amplitude
-          second_amplitude low_height)
-        (MAKE_TWO_PRIME_WAVE first_prime second_prime first_amplitude
-          second_amplitude 0) :=
-    Set.mem_uIcc.mpr (Or.inl ⟨wave_is_low, wave_is_high⟩)
   obtain ⟨height, -, height_hits_label⟩ :=
-    intermediate_value_uIcc wave_is_continuous.continuousOn label_is_between
+    two_prime_wave_takes_each_label_between_its_values_at_two_heights
+      first_prime second_prime first_amplitude second_amplitude
+      wave_is_low wave_is_high
   exact ⟨height, height_hits_label⟩
 
 /-! ## A finite reach -/
@@ -379,11 +492,8 @@ theorem irrational_steps_come_near_every_point_in_bounded_time
   unfold_named_pieces
   have circle_has_positive_length : Fact ((0 : ℝ) < 2 * PI) :=
     ⟨by positivity⟩
-  have step_over_turn : 2 * PI * ratio / (2 * PI) = ratio := by
-    field_simp
   have steps_are_dense :=
-    (AddCircle.denseRange_zsmul_coe_iff (a := 2 * PI * ratio)
-      (p := 2 * PI)).mpr (by rw [step_over_turn]; exact ratio_is_irrational)
+    turns_of_an_irrational_ratio_are_dense_on_the_circle ratio_is_irrational
   -- Put an open ball of radius `tolerance` round every step. The balls
   -- cover the circle, so finitely many of them do.
   obtain ⟨chosen_steps, chosen_steps_cover⟩ :=
@@ -409,6 +519,52 @@ theorem irrational_steps_come_near_every_point_in_bounded_time
     AddCircle.norm_eq, zsmul_eq_mul] at step_is_close
   exact ⟨step_count, _, Finset.le_sup (f := Int.natAbs) step_is_chosen,
     step_is_close⟩
+
+/-- Take the whole turns out of an angle: what is left is from 0 up to one
+turn. -/
+theorem angle_less_its_whole_turns_is_below_one_turn
+    (angle : ℝ) :
+    ∃ whole_turns : ℤ,
+      let left_over         := angle - whole_turns * (2 * PI)
+      let is_not_negative   := 0 ≤ left_over
+      let is_below_one_turn := left_over < 2 * PI
+      is_not_negative ∧ is_below_one_turn := by
+  have two_pi_pos : (0 : ℝ) < 2 * PI := by positivity
+  refine ⟨⌊angle / (2 * PI)⌋, ?_, ?_⟩
+  · have floor_le := Int.floor_le (angle / (2 * PI))
+    rw [le_div_iff₀ two_pi_pos] at floor_le
+    show 0 ≤ angle - ⌊angle / (2 * PI)⌋ * (2 * PI)
+    linarith
+  · have lt_floor_add_one := Int.lt_floor_add_one (angle / (2 * PI))
+    rw [div_lt_iff₀ two_pi_pos] at lt_floor_add_one
+    show angle - ⌊angle / (2 * PI)⌋ * (2 * PI) < 2 * PI
+    linarith
+
+/-- Less than one turn, and then at most `step_limit` full turns either way,
+is at most `step_limit + 1` turns. -/
+theorem left_over_and_a_few_turns_are_at_most_one_more_turn
+    {left_over : ℝ}
+    (left_over_nonneg : 0 ≤ left_over)
+    (left_over_lt_one_turn : left_over < 2 * PI)
+    {step_count : ℤ}
+    {step_limit : ℕ}
+    (uses_few_steps : step_count.natAbs ≤ step_limit) :
+    let moved := |left_over + step_count * (2 * PI)|
+    let limit := 2 * PI + 2 * PI * step_limit  -- one turn, plus `step_limit` turns
+    moved ≤ limit := by
+  unfold_named_pieces
+  have two_pi_pos : (0 : ℝ) < 2 * PI := by positivity
+  have step_abs_le : |(step_count : ℝ)| ≤ step_limit := by
+    rw [← Int.cast_abs, ← Nat.cast_natAbs]
+    exact_mod_cast uses_few_steps
+  calc |left_over + step_count * (2 * PI)|
+      ≤ |left_over| + |(step_count : ℝ) * (2 * PI)| := abs_add_le _ _
+    _ = left_over + |(step_count : ℝ)| * (2 * PI) := by
+        rw [abs_of_nonneg left_over_nonneg, abs_mul, abs_of_pos two_pi_pos]
+    _ ≤ 2 * PI + 2 * PI * step_limit := by
+        have steps_bound :=
+          mul_le_mul_of_nonneg_right step_abs_le two_pi_pos.le
+        linarith
 
 /-- **Two prime clocks reach every pair of phases within a fixed distance of
 every height.** The same as `two_prime_clocks_reach_every_pair_of_phases`,
@@ -437,13 +593,10 @@ theorem two_prime_clocks_reach_every_pair_of_phases_within_a_fixed_distance
               < tolerance
           is_near_the_start ∧ first_is_exact ∧ second_is_close := by
   unfold_named_pieces
-  have first_prime_gt_one : (1 : ℝ) < first_prime := by
-    exact_mod_cast first_is_prime.one_lt
   have first_frequency_pos : 0 < Real.log first_prime :=
-    Real.log_pos first_prime_gt_one
+    log_of_a_prime_is_greater_than_zero first_is_prime
   have first_frequency_ne_zero : Real.log first_prime ≠ 0 :=
     first_frequency_pos.ne'
-  have two_pi_pos : (0 : ℝ) < 2 * PI := by positivity
   set ratio := Real.log second_prime / Real.log first_prime with ratio_def
   have ratio_is_irrational : Irrational ratio :=
     ratio_of_prime_logs_is_irrational first_is_prime second_is_prime
@@ -455,30 +608,18 @@ theorem two_prime_clocks_reach_every_pair_of_phases_within_a_fixed_distance
     fun start_height first_target_phase second_target_phase => ?_⟩
   -- How far the first hand still has to turn, less whole turns: a number
   -- from 0 up to one turn.
-  obtain ⟨first_left, first_left_def⟩ :
-      ∃ first_left : ℝ, first_left
-        = first_target_phase - start_height * Real.log first_prime :=
-    ⟨_, rfl⟩
-  obtain ⟨whole_turns, whole_turns_def⟩ :
-      ∃ whole_turns : ℤ, whole_turns = ⌊first_left / (2 * PI)⌋ := ⟨_, rfl⟩
+  obtain ⟨whole_turns, reduced_nonneg, reduced_lt_one_turn⟩ :=
+    angle_less_its_whole_turns_is_below_one_turn
+      (first_target_phase - start_height * Real.log first_prime)
   obtain ⟨first_left_reduced, reduced_def⟩ :
       ∃ first_left_reduced : ℝ, first_left_reduced
-        = first_left - whole_turns * (2 * PI) := ⟨_, rfl⟩
-  have reduced_nonneg : 0 ≤ first_left_reduced := by
-    have floor_le := Int.floor_le (first_left / (2 * PI))
-    rw [← whole_turns_def, le_div_iff₀ two_pi_pos] at floor_le
-    linarith
-  have reduced_lt_one_turn : first_left_reduced < 2 * PI := by
-    have lt_floor_add_one := Int.lt_floor_add_one (first_left / (2 * PI))
-    rw [← whole_turns_def, div_lt_iff₀ two_pi_pos] at lt_floor_add_one
-    linarith
+        = first_target_phase - start_height * Real.log first_prime
+          - whole_turns * (2 * PI) := ⟨_, rfl⟩
+  rw [← reduced_def] at reduced_nonneg reduced_lt_one_turn
   -- Full turns of the first hand bring the second hand where it must go.
   obtain ⟨step_count, turns_back, uses_few_steps, is_close⟩ :=
     steps_reach (second_target_phase
       - start_height * Real.log second_prime - first_left_reduced * ratio)
-  have step_abs_le : |(step_count : ℝ)| ≤ step_limit := by
-    rw [← Int.cast_abs, ← Nat.cast_natAbs]
-    exact_mod_cast uses_few_steps
   refine ⟨start_height
       + (first_left_reduced + step_count * (2 * PI)) / Real.log first_prime,
     step_count - whole_turns, -turns_back, ?_, ?_, ?_⟩
@@ -486,19 +627,12 @@ theorem two_prime_clocks_reach_every_pair_of_phases_within_a_fixed_distance
     have numerator_bound :
         |first_left_reduced + step_count * (2 * PI)|
           ≤ 2 * PI + 2 * PI * step_limit :=
-      calc |first_left_reduced + step_count * (2 * PI)|
-          ≤ |first_left_reduced| + |(step_count : ℝ) * (2 * PI)| :=
-            abs_add_le _ _
-        _ = first_left_reduced + |(step_count : ℝ)| * (2 * PI) := by
-            rw [abs_of_nonneg reduced_nonneg, abs_mul, abs_of_pos two_pi_pos]
-        _ ≤ 2 * PI + 2 * PI * step_limit := by
-            have steps_bound :=
-              mul_le_mul_of_nonneg_right step_abs_le two_pi_pos.le
-            linarith
+      left_over_and_a_few_turns_are_at_most_one_more_turn
+        reduced_nonneg reduced_lt_one_turn uses_few_steps
     rw [add_sub_cancel_left, abs_div, abs_of_pos first_frequency_pos]
     exact div_le_div_of_nonneg_right numerator_bound first_frequency_pos.le
   · -- The first hand is exactly in place.
-    rw [reduced_def, first_left_def]
+    rw [reduced_def]
     push_cast
     field_simp
     ring
@@ -545,10 +679,6 @@ theorem two_prime_wave_covers_a_narrower_band
     ⟨_, rfl⟩
   have room_pos : 0 < room := by linarith
   have denominator_pos : 0 < second_amplitude + 1 := by linarith
-  have amplitude_share_le_room :
-      second_amplitude * (room / (second_amplitude + 1)) ≤ room := by
-    rw [mul_div_assoc', div_le_iff₀ denominator_pos]
-    nlinarith
   obtain ⟨reach, clocks_reach⟩ :=
     two_prime_clocks_reach_every_pair_of_phases_within_a_fixed_distance
       first_is_prime second_is_prime primes_differ
@@ -564,61 +694,32 @@ theorem two_prime_wave_covers_a_narrower_band
   obtain ⟨high_height, high_first_turns, high_second_turns, high_is_near,
       high_first_is_exact, high_second_is_close⟩ :=
     clocks_reach input 0 0
+  have near_bottom :
+      MAKE_TWO_PRIME_WAVE first_prime second_prime first_amplitude
+          second_amplitude low_height
+        ≤ -(first_amplitude + second_amplitude) + room :=
+    two_prime_wave_near_both_bottoms_is_within_room_of_the_band_bottom
+      first_prime second_prime first_amplitude second_amplitude_nonneg
+      room_pos low_first_is_exact low_second_is_close
+  have near_top :
+      first_amplitude + second_amplitude - room
+        ≤ MAKE_TWO_PRIME_WAVE first_prime second_prime first_amplitude
+            second_amplitude high_height :=
+    two_prime_wave_near_both_tops_is_within_room_of_the_band_top
+      first_prime second_prime first_amplitude second_amplitude_nonneg
+      room_pos high_first_is_exact high_second_is_close
   have wave_is_low :
       MAKE_TWO_PRIME_WAVE first_prime second_prime first_amplitude
         second_amplitude low_height ≤ label := by
-    have first_cos_is_bottom :
-        cos (low_height * Real.log first_prime) = -1 := by
-      rw [low_first_is_exact, cos_add_int_mul_two_pi, cos_pi]
-    have cos_moves_less_than_phase :=
-      abs_cos_sub_cos_le (low_height * Real.log second_prime)
-        (PI + low_second_turns * (2 * PI))
-    rw [cos_add_int_mul_two_pi, cos_pi] at cos_moves_less_than_phase
-    have second_cos_near_bottom := (abs_le.mp
-      (cos_moves_less_than_phase.trans low_second_is_close.le)).2
-    have second_term_is_low :=
-      mul_le_mul_of_nonneg_left
-        (show cos (low_height * Real.log second_prime)
-            ≤ -1 + room / (second_amplitude + 1) by linarith)
-        second_amplitude_nonneg
-    unfold MAKE_TWO_PRIME_WAVE
-    rw [first_cos_is_bottom]
     linarith
   have wave_is_high :
       label ≤ MAKE_TWO_PRIME_WAVE first_prime second_prime first_amplitude
         second_amplitude high_height := by
-    have first_cos_is_top :
-        cos (high_height * Real.log first_prime) = 1 := by
-      rw [high_first_is_exact, cos_add_int_mul_two_pi, cos_zero]
-    have cos_moves_less_than_phase :=
-      abs_cos_sub_cos_le (high_height * Real.log second_prime)
-        (0 + high_second_turns * (2 * PI))
-    rw [cos_add_int_mul_two_pi, cos_zero] at cos_moves_less_than_phase
-    have second_cos_near_top := (abs_le.mp
-      (cos_moves_less_than_phase.trans high_second_is_close.le)).1
-    have second_term_is_high :=
-      mul_le_mul_of_nonneg_left
-        (show 1 - room / (second_amplitude + 1)
-            ≤ cos (high_height * Real.log second_prime) by linarith)
-        second_amplitude_nonneg
-    unfold MAKE_TWO_PRIME_WAVE
-    rw [first_cos_is_top]
     linarith
-  -- A continuous function takes every value between two of its values.
-  have wave_is_continuous :
-      Continuous (MAKE_TWO_PRIME_WAVE first_prime second_prime
-        first_amplitude second_amplitude) := by
-    unfold MAKE_TWO_PRIME_WAVE
-    fun_prop
-  have label_is_between :
-      label ∈ Set.uIcc
-        (MAKE_TWO_PRIME_WAVE first_prime second_prime first_amplitude
-          second_amplitude low_height)
-        (MAKE_TWO_PRIME_WAVE first_prime second_prime first_amplitude
-          second_amplitude high_height) :=
-    Set.mem_uIcc.mpr (Or.inl ⟨wave_is_low, wave_is_high⟩)
   obtain ⟨height, height_is_between, height_hits_label⟩ :=
-    intermediate_value_uIcc wave_is_continuous.continuousOn label_is_between
+    two_prime_wave_takes_each_label_between_its_values_at_two_heights
+      first_prime second_prime first_amplitude second_amplitude
+      wave_is_low wave_is_high
   -- That height lies between two heights that are both near `input`.
   refine ⟨height, ?_, height_hits_label⟩
   obtain ⟨low_from_below, low_from_above⟩ := abs_le.mp low_is_near
@@ -661,9 +762,33 @@ theorem two_prime_wave_fits_any_target_after_a_bounded_warp
     two_prime_wave_covers_a_narrower_band first_is_prime second_is_prime
       primes_differ second_amplitude_nonneg inner_edge_inside
   exact ⟨reach, fun target target_in_band =>
-    covering_model_fits_any_target_after_a_small_warp wave_covers target target_in_band⟩
+    covering_model_fits_any_target_after_a_small_warp
+      wave_covers target target_in_band⟩
 
 /-! ## The slope of the wave, and the sandwich -/
+
+/-- One cosine wave changes by at most its amplitude times its frequency
+times the gap between the two heights. -/
+theorem one_cosine_wave_changes_at_most_amplitude_times_frequency_times_gap
+    (amplitude : ℝ)
+    (frequency : ℝ)
+    (height : ℝ)
+    (other_height : ℝ) :
+    let value       := amplitude * cos (height * frequency)
+    let other_value := amplitude * cos (other_height * frequency)
+    let change      := |value - other_value|
+    let limit       := |amplitude| * |frequency| * |height - other_height|
+    change ≤ limit := by
+  unfold_named_pieces
+  -- `cos` never changes faster than its angle.
+  have cos_gap :=
+    abs_cos_sub_cos_le (height * frequency) (other_height * frequency)
+  have angle_gap :
+      height * frequency - other_height * frequency
+        = frequency * (height - other_height) := by ring
+  rw [angle_gap, abs_mul] at cos_gap
+  rw [← mul_sub, abs_mul, mul_assoc]
+  exact mul_le_mul_of_nonneg_left cos_gap (abs_nonneg _)
 
 /-- **The wave of a prime is as steep as its frequency.** The sum of the two
 waves has slope at most `|first_amplitude| * log p + |second_amplitude| *
@@ -683,21 +808,12 @@ theorem two_prime_wave_slope_is_at_most_amplitudes_times_frequencies
     LipschitzWith slope_limit wave := by
   unfold_named_pieces
   refine LipschitzWith.of_dist_le_mul fun height other_height => ?_
-  -- `cos` never changes faster than its angle.
-  have first_cos_gap :=
-    abs_cos_sub_cos_le (height * Real.log first_prime)
-      (other_height * Real.log first_prime)
-  have second_cos_gap :=
-    abs_cos_sub_cos_le (height * Real.log second_prime)
-      (other_height * Real.log second_prime)
-  have first_angle_gap :
-      height * Real.log first_prime - other_height * Real.log first_prime
-        = Real.log first_prime * (height - other_height) := by ring
-  have second_angle_gap :
-      height * Real.log second_prime - other_height * Real.log second_prime
-        = Real.log second_prime * (height - other_height) := by ring
-  rw [first_angle_gap, abs_mul] at first_cos_gap
-  rw [second_angle_gap, abs_mul] at second_cos_gap
+  have first_change :=
+    one_cosine_wave_changes_at_most_amplitude_times_frequency_times_gap
+      first_amplitude (Real.log first_prime) height other_height
+  have second_change :=
+    one_cosine_wave_changes_at_most_amplitude_times_frequency_times_gap
+      second_amplitude (Real.log second_prime) height other_height
   simp only [Real.dist_eq, NNReal.coe_add, NNReal.coe_mul, coe_nnnorm,
     Real.norm_eq_abs]
   unfold MAKE_TWO_PRIME_WAVE
@@ -705,31 +821,23 @@ theorem two_prime_wave_slope_is_at_most_amplitudes_times_frequencies
           + second_amplitude * cos (height * Real.log second_prime)
         - (first_amplitude * cos (other_height * Real.log first_prime)
           + second_amplitude * cos (other_height * Real.log second_prime))|
-      = |first_amplitude * (cos (height * Real.log first_prime)
-            - cos (other_height * Real.log first_prime))
-          + second_amplitude * (cos (height * Real.log second_prime)
-            - cos (other_height * Real.log second_prime))| := by
+      = |(first_amplitude * cos (height * Real.log first_prime)
+            - first_amplitude * cos (other_height * Real.log first_prime))
+          + (second_amplitude * cos (height * Real.log second_prime)
+            - second_amplitude
+              * cos (other_height * Real.log second_prime))| := by
         congr 1
         ring
-    _ ≤ |first_amplitude * (cos (height * Real.log first_prime)
-            - cos (other_height * Real.log first_prime))|
-          + |second_amplitude * (cos (height * Real.log second_prime)
-            - cos (other_height * Real.log second_prime))| :=
+    _ ≤ |first_amplitude * cos (height * Real.log first_prime)
+            - first_amplitude * cos (other_height * Real.log first_prime)|
+          + |second_amplitude * cos (height * Real.log second_prime)
+            - second_amplitude
+              * cos (other_height * Real.log second_prime)| :=
         abs_add_le _ _
-    _ = |first_amplitude| * |cos (height * Real.log first_prime)
-            - cos (other_height * Real.log first_prime)|
-          + |second_amplitude| * |cos (height * Real.log second_prime)
-            - cos (other_height * Real.log second_prime)| := by
-        rw [abs_mul, abs_mul]
-    _ ≤ |first_amplitude|
-            * (|Real.log first_prime| * |height - other_height|)
-          + |second_amplitude|
-            * (|Real.log second_prime| * |height - other_height|) :=
-        add_le_add
-          (mul_le_mul_of_nonneg_left first_cos_gap
-            (abs_nonneg first_amplitude))
-          (mul_le_mul_of_nonneg_left second_cos_gap
-            (abs_nonneg second_amplitude))
+    _ ≤ |first_amplitude| * |Real.log first_prime| * |height - other_height|
+          + |second_amplitude| * |Real.log second_prime|
+            * |height - other_height| :=
+        add_le_add first_change second_change
     _ = (|first_amplitude| * |Real.log first_prime|
           + |second_amplitude| * |Real.log second_prime|)
           * |height - other_height| := by ring
@@ -773,7 +881,8 @@ theorem two_prime_wave_is_near_the_data_and_pays_the_slope_tax
       first_prime second_prime first_amplitude second_amplitude
   exact ⟨reach, fun data_point label_in_band =>
     ⟨nearest_distance_is_at_most_reach wave_covers data_point label_in_band,
-      vertical_error_is_at_most_stretch_times_nearest_distance slope_is_bounded data_point⟩⟩
+      vertical_error_is_at_most_stretch_times_nearest_distance
+        slope_is_bounded data_point⟩⟩
 
 /-! ## The control: frequencies with a common period -/
 

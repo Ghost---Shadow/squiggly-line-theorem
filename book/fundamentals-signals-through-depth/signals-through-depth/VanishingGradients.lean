@@ -35,8 +35,10 @@ theorem gain_below_one_dies
     let decay_bound := Real.exp (-(layer_count * (1 - gain)))  -- 1 - gain <= exp (-gain), raised to the depth
     signal_after_layers ≤ decay_bound := by
   unfold_named_pieces
-  have step := learning_does_run_out (show 1 - gain ≤ 1 by linarith) layer_count
-  rwa [sub_sub_cancel] at step
+  have rate_is_at_most_one : 1 - gain ≤ 1 := by linarith
+  have shrinking_bound :=
+    learning_does_run_out rate_is_at_most_one layer_count
+  rwa [sub_sub_cancel] at shrinking_bound
 
 /-- **A gain above one blows up.** -/
 theorem gain_above_one_blows_up
@@ -47,8 +49,10 @@ theorem gain_above_one_blows_up
     let signal_after_layers := gain ^ layer_count
     growth_bound ≤ signal_after_layers := by
   unfold_named_pieces
-  have step := one_add_mul_le_pow (show (-2 : ℝ) ≤ gain - 1 by linarith) layer_count
-  rwa [add_sub_cancel] at step
+  have excess_is_at_least_minus_two : (-2 : ℝ) ≤ gain - 1 := by linarith
+  have bernoulli :=
+    one_add_mul_le_pow excess_is_at_least_minus_two layer_count
+  rwa [add_sub_cancel] at bernoulli
 
 /-- **A stack of plates with a fixed turn dims the light exponentially.** -/
 theorem plates_vanish
@@ -114,7 +118,7 @@ theorem gradient_comes_back_through_the_same_plates
   unfold_named_pieces
   induction axes generalizing light with
   | nil => rfl
-  | cons first_axis later_axes ih =>
+  | cons first_axis later_axes reading_for_later_axes =>
     -- Going back, the first plate is the last one the light meets.
     have backward_step :
         RUN_LAYERS ((first_axis :: later_axes).reverse.map PASS_THROUGH_PLATE)
@@ -128,7 +132,8 @@ theorem gradient_comes_back_through_the_same_plates
           = RUN_LAYERS (later_axes.map PASS_THROUGH_PLATE)
               (PASS_THROUGH_PLATE first_axis light) := by
       simp [RUN_LAYERS]
-    rw [backward_step, forward_step, ih, plate_acts_the_same_forwards_and_backwards]
+    rw [backward_step, forward_step, reading_for_later_axes,
+      plate_acts_the_same_forwards_and_backwards]
 
 /-- **Plates with a bypass blow up.** After `plate_count` of them on one axis the
 light is at least `2 ^ plate_count` times as long as its first overlap with the
@@ -145,10 +150,12 @@ theorem bypass_plates_blow_up
   have overlap_after :
       inner ℝ axis ((PASS_THROUGH_SKIP_PLATE axis)^[plate_count] light)
         = 2 ^ plate_count * inner ℝ axis light :=
-    part_along_the_axis_after_many_bypass_plates axis_has_length_one light plate_count
+    part_along_the_axis_after_many_bypass_plates axis_has_length_one light
+      plate_count
   -- The overlap with the axis is a lower bound for the length (Cauchy-Schwarz).
   calc 2 ^ plate_count * |inner ℝ axis light|
-      = |inner ℝ axis ((PASS_THROUGH_SKIP_PLATE axis)^[plate_count] light)| := by
+      = |inner ℝ axis
+          ((PASS_THROUGH_SKIP_PLATE axis)^[plate_count] light)| := by
         rw [overlap_after, abs_mul,
           abs_of_nonneg (pow_nonneg (zero_le_two (α := ℝ)) plate_count)]
     _ ≤ ‖axis‖ * ‖(PASS_THROUGH_SKIP_PLATE axis)^[plate_count] light‖ :=

@@ -17,6 +17,8 @@ Theorems:
                                      cross-entropy;
 * `push_on_scores_is_action_minus_prediction`            the push on the scores is "action taken
                                      minus prediction";
+* `share_changes_at_share_times_push`            a share changes at the share
+                                     times that push;
 * `policy_gradient`        the policy gradient.
 -/
 import «fundamentals-the-perceptron-xor-and-no-free-lunch».perceptron.CrossEntropy
@@ -70,7 +72,8 @@ theorem push_on_scores_is_action_minus_prediction
             fun i => scores i + fraction * direction i)
         (∑ i, (APPLY_SOFTMAX scores i - MARK_ACTION taken_action i)
           * direction i) 0 :=
-    cross_entropy_slope_is_prediction_minus_label (MARK_ACTION taken_action) scores direction
+    cross_entropy_slope_is_prediction_minus_label (MARK_ACTION taken_action)
+      scores direction
   have minus_loss_deriv :
       HasDerivAt
         (fun fraction : ℝ =>
@@ -99,6 +102,54 @@ theorem push_on_scores_is_action_minus_prediction
   rw [log_share_is_minus_loss, rate_is_minus_push]
   exact minus_loss_deriv
 
+/-- A share changes at the rate: the share, times the push "that action minus
+prediction". -/
+theorem share_changes_at_share_times_push
+    (scores direction : Actions → ℝ)
+    (action : Actions) :
+    let share_along : ℝ → ℝ := fun fraction =>
+      APPLY_SOFTMAX (fun i => scores i + fraction * direction i) action
+    let rate := APPLY_SOFTMAX scores action
+      * ∑ i, (MARK_ACTION action i - APPLY_SOFTMAX scores i) * direction i
+    HasDerivAt share_along rate 0 := by
+  unfold_named_pieces
+  have log_policy_deriv :
+      HasDerivAt
+        (fun fraction : ℝ =>
+          log (APPLY_SOFTMAX (fun i => scores i + fraction * direction i)
+            action))
+        (∑ i, (MARK_ACTION action i - APPLY_SOFTMAX scores i)
+          * direction i) 0 :=
+    push_on_scores_is_action_minus_prediction scores direction action
+  -- A share is the exponential of its log, so differentiate through `exp`.
+  have exp_log_deriv :
+      HasDerivAt
+        (fun fraction : ℝ =>
+          exp (log (APPLY_SOFTMAX
+            (fun i => scores i + fraction * direction i) action)))
+        (exp (log (APPLY_SOFTMAX
+            (fun i => scores i + (0 : ℝ) * direction i) action))
+          * ∑ i, (MARK_ACTION action i - APPLY_SOFTMAX scores i)
+            * direction i) 0 :=
+    log_policy_deriv.exp
+  have exp_log_is_share :
+      (fun fraction : ℝ =>
+          exp (log (APPLY_SOFTMAX
+            (fun i => scores i + fraction * direction i) action)))
+        = fun fraction =>
+          APPLY_SOFTMAX (fun i => scores i + fraction * direction i)
+            action := by
+    funext fraction
+    exact exp_log (softmax_share_is_greater_than_zero _ action)
+  have share_at_zero :
+      exp (log (APPLY_SOFTMAX
+          (fun i => scores i + (0 : ℝ) * direction i) action))
+        = APPLY_SOFTMAX scores action := by
+    rw [exp_log (softmax_share_is_greater_than_zero _ action)]
+    simp
+  rw [exp_log_is_share, share_at_zero] at exp_log_deriv
+  exact exp_log_deriv
+
 /-- **The policy gradient.** The expected reward changes at the rate: the share
 of each action, times its reward, times the push "that action minus
 prediction". -/
@@ -122,42 +173,15 @@ theorem policy_gradient
           * ∑ i, (MARK_ACTION action i - APPLY_SOFTMAX scores i)
             * direction i)) 0 := by
     intro action
-    have log_policy_deriv :
+    have share_deriv :
         HasDerivAt
           (fun fraction : ℝ =>
-            log (APPLY_SOFTMAX (fun i => scores i + fraction * direction i)
-              action))
-          (∑ i, (MARK_ACTION action i - APPLY_SOFTMAX scores i)
-            * direction i) 0 :=
-      push_on_scores_is_action_minus_prediction scores direction action
-    -- A share is the exponential of its log, so differentiate through `exp`.
-    have exp_log_deriv :
-        HasDerivAt
-          (fun fraction : ℝ =>
-            exp (log (APPLY_SOFTMAX
-              (fun i => scores i + fraction * direction i) action)))
-          (exp (log (APPLY_SOFTMAX
-              (fun i => scores i + (0 : ℝ) * direction i) action))
+            APPLY_SOFTMAX (fun i => scores i + fraction * direction i) action)
+          (APPLY_SOFTMAX scores action
             * ∑ i, (MARK_ACTION action i - APPLY_SOFTMAX scores i)
               * direction i) 0 :=
-      log_policy_deriv.exp
-    have exp_log_is_share :
-        (fun fraction : ℝ =>
-            exp (log (APPLY_SOFTMAX
-              (fun i => scores i + fraction * direction i) action)))
-          = fun fraction =>
-            APPLY_SOFTMAX (fun i => scores i + fraction * direction i)
-              action := by
-      funext fraction
-      exact exp_log (softmax_share_is_greater_than_zero _ action)
-    have share_at_zero :
-        exp (log (APPLY_SOFTMAX
-            (fun i => scores i + (0 : ℝ) * direction i) action))
-          = APPLY_SOFTMAX scores action := by
-      rw [exp_log (softmax_share_is_greater_than_zero _ action)]
-      simp
-    rw [exp_log_is_share, share_at_zero] at exp_log_deriv
-    have times_reward := exp_log_deriv.mul_const (rewards action)
+      share_changes_at_share_times_push scores direction action
+    have times_reward := share_deriv.mul_const (rewards action)
     convert times_reward using 1
     ring
   exact HasDerivAt.fun_sum fun action _ => term_deriv action

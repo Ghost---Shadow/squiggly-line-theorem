@@ -56,7 +56,8 @@ theorem equal_marginals_give_equal_expected_loss [MeasurableSpace Inputs]
   unfold_named_pieces
   -- Write both sides through the marginals; then they are the same integral.
   simp only [RandomFunction.expected,
-    expected_loss_at_a_point_is_an_average_over_the_marginal _ loss_is_measurable,
+    expected_loss_at_a_point_is_an_average_over_the_marginal _
+      loss_is_measurable,
     same_marginals]
 
 end SquigglyLine

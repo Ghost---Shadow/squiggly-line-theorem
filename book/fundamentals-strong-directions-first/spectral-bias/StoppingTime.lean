@@ -78,7 +78,8 @@ theorem the_share_left_is_between_a_line_and_an_exponential
   unfold_named_pieces
   unfold GET_SHARE_LEFT
   constructor
-  · have bernoulli := one_add_mul_le_pow (a := -rate) (by linarith [rate_nonneg]) step_count
+  · have bernoulli := one_add_mul_le_pow (a :=
+        -rate) (by linarith [rate_nonneg]) step_count
     have same_base : (1 : ℝ) + -rate = 1 - rate := by ring
     rw [same_base] at bernoulli
     linarith
@@ -87,7 +88,8 @@ theorem the_share_left_is_between_a_line_and_an_exponential
       linarith
     have raised : (1 - rate) ^ step_count ≤ Real.exp (-rate) ^ step_count :=
       pow_le_pow_left₀ (by linarith) one_step step_count
-    have exponent : Real.exp (-rate) ^ step_count = Real.exp (-(step_count * rate)) := by
+    have exponent : Real.exp (-rate) ^ step_count =
+        Real.exp (-(step_count * rate)) := by
       rw [← Real.exp_nat_mul]
       congr 1
       ring
@@ -131,8 +133,10 @@ theorem stopping_early_keeps_the_signal_and_skips_the_noise
     the_share_left_is_between_a_line_and_an_exponential noise_rate_nonneg
       noise_rate_le_one step_count
   simp only at signal_bounds noise_bounds
-  have signal_left_nonneg := the_share_left_is_nonnegative signal_rate_le_one step_count
-  have noise_fitted_small : 1 - GET_SHARE_LEFT noise_rate step_count ≤ budget := by
+  have signal_left_nonneg :=
+      the_share_left_is_nonnegative signal_rate_le_one step_count
+  have noise_fitted_small : 1 - GET_SHARE_LEFT noise_rate step_count ≤
+      budget := by
     linarith [noise_bounds.1]
   have noise_fitted_nonneg : 0 ≤ 1 - GET_SHARE_LEFT noise_rate step_count := by
     have at_most_one : GET_SHARE_LEFT noise_rate step_count ≤ 1 := by
@@ -144,7 +148,8 @@ theorem stopping_early_keeps_the_signal_and_skips_the_noise
       GET_SHARE_LEFT signal_rate step_count ^ 2
         ≤ Real.exp (-(step_count * signal_rate)) ^ 2 :=
     pow_le_pow_left₀ signal_left_nonneg signal_bounds.2 2
-  have noise_squared : (1 - GET_SHARE_LEFT noise_rate step_count) ^ 2 ≤ budget ^ 2 :=
+  have noise_squared : (1 - GET_SHARE_LEFT noise_rate step_count) ^ 2 ≤
+      budget ^ 2 :=
     pow_le_pow_left₀ noise_fitted_nonneg noise_fitted_small 2
   have signal_term :
       (signal * GET_SHARE_LEFT signal_rate step_count) ^ 2
@@ -152,7 +157,8 @@ theorem stopping_early_keeps_the_signal_and_skips_the_noise
     rw [mul_pow]
     exact mul_le_mul_of_nonneg_left signal_squared (sq_nonneg signal)
   have noise_term :
-      (noise * (1 - GET_SHARE_LEFT noise_rate step_count)) ^ 2 ≤ noise ^ 2 * budget ^ 2 := by
+      (noise * (1 - GET_SHARE_LEFT noise_rate step_count)) ^ 2 ≤
+          noise ^ 2 * budget ^ 2 := by
     rw [mul_pow]
     exact mul_le_mul_of_nonneg_left noise_squared (sq_nonneg noise)
   linarith
@@ -170,7 +176,8 @@ theorem half_of_a_direction_takes_between_two_clock_readings
       ∧ (Real.log 2 ≤ step_count * rate → share_left ≤ 1 / 2) := by
   unfold_named_pieces
   have bounds :=
-    the_share_left_is_between_a_line_and_an_exponential rate_nonneg rate_le_one step_count
+    the_share_left_is_between_a_line_and_an_exponential rate_nonneg rate_le_one
+        step_count
   simp only at bounds
   constructor
   · intro half_is_learned
@@ -204,7 +211,8 @@ theorem while_the_strong_direction_is_learned_the_weak_one_has_hardly_moved
     the_share_left_is_between_a_line_and_an_exponential weak_rate_nonneg
       weak_rate_le_one step_count
   simp only at weak_bounds
-  have weak_clock : step_count * weak_rate ≤ clock_reading * (weak_rate / strong_rate) := by
+  have weak_clock : step_count * weak_rate ≤
+      clock_reading * (weak_rate / strong_rate) := by
     have steps_bound : (step_count : ℝ) ≤ clock_reading / strong_rate := by
       rw [le_div_iff₀ strong_rate_pos]
       exact strong_clock_reads_at_most

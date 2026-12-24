@@ -157,7 +157,8 @@ theorem wave_slope_is_at_most_size_times_frequency
     let wave        :=
       EVALUATE_LIFTED_MODEL (LIFT_BY_FOURIER frequency) weights
     LipschitzWith slope_limit wave :=
-  lifted_model_slope_is_at_most_tilt_times_stretch (fourier_lift_stretches_at_most_by_its_frequency frequency) weights
+  lifted_model_slope_is_at_most_tilt_times_stretch
+    (fourier_lift_stretches_at_most_by_its_frequency frequency) weights
 
 /-! ### Shift invariance -/
 

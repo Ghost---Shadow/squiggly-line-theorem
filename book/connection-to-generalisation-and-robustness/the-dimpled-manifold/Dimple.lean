@@ -218,7 +218,8 @@ theorem nearest_distance_of_dimpled_model_is_between_two_bounds
   · -- The lower bound is the slope sandwich.
     rw [div_le_iff₀' (by positivity)]
     exact vertical_error_is_at_most_stretch_times_nearest_distance
-      (dimpled_model_slope_is_at_most_profile_slope_plus_dimple_slope profile_is_lipschitz) _
+      (dimpled_model_slope_is_at_most_profile_slope_plus_dimple_slope
+        profile_is_lipschitz) _
   · -- The upper bound: the line has a point at the end of the dimple step.
     have dimpled_at_dimple :
         EVALUATE_DIMPLED_MODEL profile (dimple_slope : ℝ)
@@ -237,9 +238,11 @@ theorem nearest_distance_of_dimpled_model_is_between_two_bounds
               (MAKE_DIMPLE profile dimple_slope position label, label))
       _ = dist (PLACE_ON_MANIFOLD position)
             (MAKE_DIMPLE profile (dimple_slope : ℝ) position label) := by
-          simp [distance_between_data_points_is_by_pythagoras, dimpled_at_dimple, Real.sqrt_sq dist_nonneg]
+          simp [distance_between_data_points_is_by_pythagoras,
+            dimpled_at_dimple, Real.sqrt_sq dist_nonneg]
       _ = |label - profile position| / dimple_slope :=
-          length_of_dimple_step_equals_error_over_slope dimple_slope_pos position label
+          length_of_dimple_step_equals_error_over_slope dimple_slope_pos
+            position label
       _ = GET_VERTICAL_ERROR (EVALUATE_DIMPLED_MODEL profile dimple_slope)
             (PLACE_ON_MANIFOLD position, label) / dimple_slope := by
           simp [GET_RESIDUAL_LOSS]

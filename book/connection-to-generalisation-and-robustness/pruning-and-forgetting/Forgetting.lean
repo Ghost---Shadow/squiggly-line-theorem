@@ -81,16 +81,16 @@ theorem forgetting_along_one_direction
       inner ℝ (new_predict (adjoint predict direction)) new_residual
     error_after = error_before - learning_rate * new_view := by
   unfold_named_pieces
-  have step :
+  have residual_after_one_step :
       GET_RESIDUAL (predict : Weights →ₗ[ℝ] Outputs) labels
           (TAKE_GRADIENT_STEP new_predict new_labels learning_rate weights)
         = GET_RESIDUAL (predict : Weights →ₗ[ℝ] Outputs) labels weights
           - learning_rate • predict (adjoint new_predict
             (GET_RESIDUAL (new_predict : Weights →ₗ[ℝ] NewOutputs) new_labels
               weights)) :=
-    forgetting_goes_through_the_cross_kernel predict new_predict labels new_labels
-      learning_rate weights
-  rw [step, inner_sub_right, real_inner_smul_right,
+    forgetting_goes_through_the_cross_kernel predict new_predict labels
+      new_labels learning_rate weights
+  rw [residual_after_one_step, inner_sub_right, real_inner_smul_right,
     ← adjoint_inner_left predict, adjoint_inner_right]
 
 omit [CompleteSpace Outputs] in
@@ -117,24 +117,23 @@ theorem separate_features_forget_nothing
   induction step_count with
   | zero => rfl
   | succ previous_count earlier_case =>
+    rw [Function.iterate_succ_apply']
+    set earlier_weights :=
+      (TAKE_GRADIENT_STEP new_predict new_labels learning_rate)^[previous_count]
+        start_weights
     -- One more step on the new task adds nothing: the cross kernel kills it.
-    have step :
+    have one_more_step :
         GET_RESIDUAL (predict : Weights →ₗ[ℝ] Outputs) labels
             (TAKE_GRADIENT_STEP new_predict new_labels learning_rate
-              ((TAKE_GRADIENT_STEP new_predict new_labels learning_rate)^[
-                previous_count] start_weights))
+              earlier_weights)
           = GET_RESIDUAL (predict : Weights →ₗ[ℝ] Outputs) labels
-              ((TAKE_GRADIENT_STEP new_predict new_labels learning_rate)^[
-                previous_count] start_weights)
+              earlier_weights
             - learning_rate • predict (adjoint new_predict
               (GET_RESIDUAL (new_predict : Weights →ₗ[ℝ] NewOutputs)
-                new_labels
-                ((TAKE_GRADIENT_STEP new_predict new_labels learning_rate)^[
-                  previous_count] start_weights))) :=
-      forgetting_goes_through_the_cross_kernel predict new_predict labels new_labels
-        learning_rate _
-    rw [Function.iterate_succ_apply', step, cross_kernel_zero, smul_zero,
-      sub_zero, earlier_case]
+                new_labels earlier_weights)) :=
+      forgetting_goes_through_the_cross_kernel predict new_predict labels
+        new_labels learning_rate earlier_weights
+    rw [one_more_step, cross_kernel_zero, smul_zero, sub_zero, earlier_case]
 
 omit [CompleteSpace Weights] [CompleteSpace Outputs] in
 /-- Moving the weights changes the old errors by at most `‖predict‖` times the
@@ -190,26 +189,25 @@ theorem forgetting_is_at_most_predict_size_times_travel
     let ceiling := ‖predict‖ * new_travel
     residual_change ≤ ceiling := by
   unfold_named_pieces
+  set trained_weights :=
+    (TAKE_GRADIENT_STEP new_predict new_labels learning_rate)^[step_count]
+      start_weights with trained_weights_def
   -- Gradient descent arrives at a fit no further than the nearest fit.
   have trained_is_near :
-      ‖(TAKE_GRADIENT_STEP new_predict new_labels learning_rate)^[step_count]
-          start_weights - start_weights‖
+      ‖trained_weights - start_weights‖
         ≤ GET_TRAVEL (new_predict : Weights →ₗ[ℝ] NewOutputs) new_labels
             start_weights := by
     refine le_csInf ⟨_, _, new_fit, rfl⟩ ?_
     rintro distance ⟨other_weights, other_weights_fit, rfl⟩
-    exact gradient_descent_fit_is_the_nearest_fit new_predict new_labels learning_rate
-      start_weights step_count new_fit other_weights_fit
+    exact gradient_descent_fit_is_the_nearest_fit new_predict new_labels
+      learning_rate start_weights step_count new_fit other_weights_fit
   have change_le :
-      ‖GET_RESIDUAL (predict : Weights →ₗ[ℝ] Outputs) labels
-          ((TAKE_GRADIENT_STEP new_predict new_labels learning_rate)^[
-            step_count] start_weights)
+      ‖GET_RESIDUAL (predict : Weights →ₗ[ℝ] Outputs) labels trained_weights
         - GET_RESIDUAL (predict : Weights →ₗ[ℝ] Outputs) labels
             start_weights‖
-        ≤ ‖predict‖
-          * ‖(TAKE_GRADIENT_STEP new_predict new_labels learning_rate)^[
-              step_count] start_weights - start_weights‖ :=
-    forgetting_is_at_most_predict_size_times_distance predict labels start_weights _
+        ≤ ‖predict‖ * ‖trained_weights - start_weights‖ :=
+    forgetting_is_at_most_predict_size_times_distance predict labels
+      start_weights _
   exact change_le.trans
     (mul_le_mul_of_nonneg_left trained_is_near (norm_nonneg predict))
 
@@ -240,8 +238,9 @@ theorem steps_projected_off_the_old_features_forget_nothing
     predict (weights step_count) = predict (weights 0) := by
   induction step_count with
   | zero => rfl
-  | succ n so_far =>
-    rw [each_step_is_projected n, map_sub, map_smul,
-      the_old_model_cannot_see_a_projected_step, smul_zero, sub_zero, so_far]
+  | succ earlier_count earlier_case =>
+    rw [each_step_is_projected earlier_count, map_sub, map_smul,
+      the_old_model_cannot_see_a_projected_step, smul_zero, sub_zero,
+      earlier_case]
 
 end SquigglyLine

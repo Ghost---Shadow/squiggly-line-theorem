@@ -11,6 +11,8 @@ Throughout, `inner ℝ gradient weights` is the dot product of two vectors
 
 Rescaling everything (weights that feed a normalisation,
 `IS_SCALE_INVARIANT`):
+* `scale_invariant_loss_is_constant_along_the_weights_near_zero` : stretching
+  the weights a little along themselves leaves such a loss alone.
 * `gradient_is_at_right_angles_to_the_weights` : if the loss does not change when the weights
   are rescaled, the gradient is at right angles to the weights.
 * `step_at_right_angles_lengthens_the_weights` : so a gradient step adds
@@ -68,6 +70,25 @@ def IS_SCALE_INVARIANT
       let rescaled_weights := scale • weights
       loss rescaled_weights = loss weights
 
+/-- Stretching the weights a little along themselves is rescaling them, so a
+scale-invariant loss is constant near zero stretch. -/
+theorem scale_invariant_loss_is_constant_along_the_weights_near_zero
+    {loss : Weights → ℝ}
+    (loss_is_scale_invariant : IS_SCALE_INVARIANT loss)
+    (weights : Weights) :
+    let loss_at_start : ℝ → ℝ := fun _ => loss weights
+    let loss_along_the_weights : ℝ → ℝ :=
+      fun stretch => loss (weights + stretch • weights)
+    loss_at_start =ᶠ[𝓝 0] loss_along_the_weights := by
+  unfold_named_pieces
+  -- Above a stretch of -1 the factor `1 + stretch` is positive.
+  filter_upwards [Ioi_mem_nhds (show (-1 : ℝ) < 0 by norm_num)]
+    with stretch stretch_above_minus_one
+  rw [show weights + stretch • weights = (1 + stretch) • weights by
+    rw [add_smul, one_smul]]
+  exact (loss_is_scale_invariant (1 + stretch)
+    (by linarith [Set.mem_Ioi.mp stretch_above_minus_one]) weights).symm
+
 /-- **The gradient is at right angles to the weights.** Here `gradient` is
 the gradient of `loss` at `weights`, in the sense that the loss changes at
 the rate `inner ℝ gradient weights` when the weights move along
@@ -88,13 +109,9 @@ theorem gradient_is_at_right_angles_to_the_weights
   -- loss. So near zero stretch the loss is constant.
   have loss_is_constant_near_zero :
       (fun _ : ℝ => loss weights)
-        =ᶠ[𝓝 0] fun stretch => loss (weights + stretch • weights) := by
-    filter_upwards [Ioi_mem_nhds (show (-1 : ℝ) < 0 by norm_num)]
-      with stretch stretch_above_minus_one
-    rw [show weights + stretch • weights = (1 + stretch) • weights by
-      rw [add_smul, one_smul]]
-    exact (loss_is_scale_invariant (1 + stretch)
-      (by linarith [Set.mem_Ioi.mp stretch_above_minus_one]) weights).symm
+        =ᶠ[𝓝 0] fun stretch => loss (weights + stretch • weights) :=
+    scale_invariant_loss_is_constant_along_the_weights_near_zero
+      loss_is_scale_invariant weights
   -- A constant changes at rate zero, and a rate of change is unique.
   exact (gradient_gives_the_rate.congr_of_eventuallyEq
     loss_is_constant_near_zero).unique (hasDerivAt_const 0 (loss weights))

@@ -86,7 +86,8 @@ theorem frequency_does_not_change_the_marginals_of_a_random_phase_wave
     wave.marginal = other_wave.marginal := by
   unfold_named_pieces
   funext input
-  rw [marginal_of_random_phase_wave_is_profile_at_uniform_phase, marginal_of_random_phase_wave_is_profile_at_uniform_phase]
+  rw [marginal_of_random_phase_wave_is_profile_at_uniform_phase,
+    marginal_of_random_phase_wave_is_profile_at_uniform_phase]
 
 section Sine
 
@@ -119,7 +120,8 @@ theorem frequency_does_not_change_the_marginals_of_a_random_phase_sine
     let sine       := MAKE_RANDOM_PHASE_SINE amplitude frequency
     let other_sine := MAKE_RANDOM_PHASE_SINE amplitude other_frequency
     sine.marginal = other_sine.marginal :=
-  frequency_does_not_change_the_marginals_of_a_random_phase_wave _ frequency other_frequency
+  frequency_does_not_change_the_marginals_of_a_random_phase_wave _
+    frequency other_frequency
 
 /-! ## Names for statements about sines -/
 

@@ -33,39 +33,47 @@ open Real
 
 variable {Answers : Type*} [Fintype Answers]
 
-/-- The cross-multiplied form of "the average score rises with
-`inverse_temperature`". -/
-theorem average_score_rises_as_temperature_falls_cross_multiplied
+omit [Fintype Answers] in
+/-- Of two answers, the better one gains at least as much weight from a larger
+`inverse_temperature`, so each pair of answers counts the right way. -/
+private lemma each_pair_of_answers_favours_the_larger_inverse_temperature
     (scores : Answers → ℝ)
     {lower higher : ℝ}
-    (lower_le_higher : lower ≤ higher) :
+    (lower_le_higher : lower ≤ higher)
+    (i j : Answers) :
+    let score_gap := scores i - scores j
+    let weight_gap :=
+      exp (higher * scores i + lower * scores j)
+        - exp (lower * scores i + higher * scores j)
+    0 ≤ score_gap * weight_gap := by
+  unfold_named_pieces
+  rcases le_total (scores j) (scores i) with j_le_i | i_le_j
+  · refine mul_nonneg (sub_nonneg.mpr j_le_i)
+      (sub_nonneg.mpr (exp_le_exp.mpr ?_))
+    nlinarith [mul_nonneg (sub_nonneg.mpr lower_le_higher)
+      (sub_nonneg.mpr j_le_i)]
+  · refine mul_nonneg_of_nonpos_of_nonpos (sub_nonpos.mpr i_le_j)
+      (sub_nonpos.mpr (exp_le_exp.mpr ?_))
+    nlinarith [mul_nonneg (sub_nonneg.mpr lower_le_higher)
+      (sub_nonneg.mpr i_le_j)]
+
+/-- The sum over all pairs of answers is twice the gap between the two
+cross-multiplied sides. -/
+private lemma sum_over_pairs_is_twice_the_gap_between_the_two_sides
+    (scores : Answers → ℝ)
+    (lower higher : ℝ) :
+    let pair_sum :=
+      ∑ i, ∑ j, (scores i - scores j)
+        * (exp (higher * scores i + lower * scores j)
+          - exp (lower * scores i + higher * scores j))
     let lower_side :=
       (∑ i, scores i * exp (lower * scores i))
-        * (∑ j, exp (higher * scores j))  -- score total at `lower`, times weight total at `higher`
+        * (∑ j, exp (higher * scores j))
     let higher_side :=
       (∑ i, scores i * exp (higher * scores i))
-        * (∑ j, exp (lower * scores j))  -- score total at `higher`, times weight total at `lower`
-    lower_side ≤ higher_side := by
+        * (∑ j, exp (lower * scores j))
+    pair_sum = 2 * (higher_side - lower_side) := by
   unfold_named_pieces
-  -- Pair every two answers. The better one gains more from a larger
-  -- `inverse_temperature`.
-  have pair_gain : ∀ i j, 0 ≤ (scores i - scores j)
-      * (exp (higher * scores i + lower * scores j)
-        - exp (lower * scores i + higher * scores j)) := by
-    intro i j
-    rcases le_total (scores j) (scores i) with j_le_i | i_le_j
-    · refine mul_nonneg (sub_nonneg.mpr j_le_i)
-        (sub_nonneg.mpr (exp_le_exp.mpr ?_))
-      nlinarith [mul_nonneg (sub_nonneg.mpr lower_le_higher)
-        (sub_nonneg.mpr j_le_i)]
-    · refine mul_nonneg_of_nonpos_of_nonpos (sub_nonpos.mpr i_le_j)
-        (sub_nonpos.mpr (exp_le_exp.mpr ?_))
-      nlinarith [mul_nonneg (sub_nonneg.mpr lower_le_higher)
-        (sub_nonneg.mpr i_le_j)]
-  have pair_sum_nonneg : 0 ≤ ∑ i, ∑ j, (scores i - scores j)
-      * (exp (higher * scores i + lower * scores j)
-        - exp (lower * scores i + higher * scores j)) :=
-    Finset.sum_nonneg fun i _ => Finset.sum_nonneg fun j _ => pair_gain i j
   have higher_side_expand :
       (∑ i, scores i * exp (higher * scores i)) * (∑ j, exp (lower * scores j))
         = ∑ i, ∑ j,
@@ -99,11 +107,37 @@ theorem average_score_rises_as_temperature_falls_cross_multiplied
     refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => ?_
     rw [exp_add, exp_add]
     ring
-  rw [pair_sum_expand] at pair_sum_nonneg
+  rw [pair_sum_expand]
   simp only [Finset.sum_add_distrib, Finset.sum_sub_distrib]
-    at pair_sum_nonneg
   rw [← higher_side_expand, ← lower_side_expand, ← lower_side_swapped,
-    ← higher_side_swapped] at pair_sum_nonneg
+    ← higher_side_swapped]
+  ring
+
+/-- The cross-multiplied form of "the average score rises with
+`inverse_temperature`". -/
+theorem average_score_rises_as_temperature_falls_cross_multiplied
+    (scores : Answers → ℝ)
+    {lower higher : ℝ}
+    (lower_le_higher : lower ≤ higher) :
+    let lower_side :=
+      (∑ i, scores i * exp (lower * scores i))
+        * (∑ j, exp (higher * scores j))  -- score total at `lower`, times weight total at `higher`
+    let higher_side :=
+      (∑ i, scores i * exp (higher * scores i))
+        * (∑ j, exp (lower * scores j))  -- score total at `higher`, times weight total at `lower`
+    lower_side ≤ higher_side := by
+  unfold_named_pieces
+  -- Pair every two answers. The better one gains more from a larger
+  -- `inverse_temperature`, so no pair counts against the higher side.
+  have pair_sum_nonneg : 0 ≤ ∑ i, ∑ j, (scores i - scores j)
+      * (exp (higher * scores i + lower * scores j)
+        - exp (lower * scores i + higher * scores j)) :=
+    Finset.sum_nonneg fun i _ => Finset.sum_nonneg fun j _ =>
+      each_pair_of_answers_favours_the_larger_inverse_temperature
+        scores lower_le_higher i j
+  have pair_sum_is_twice_the_gap :=
+    sum_over_pairs_is_twice_the_gap_between_the_two_sides scores lower higher
+  dsimp only at pair_sum_is_twice_the_gap
   linarith
 
 /-- **A colder sampler picks better answers on average.** With
@@ -132,7 +166,8 @@ theorem colder_sampler_picks_better_on_average [Nonempty Answers]
     exact Finset.sum_congr rfl fun i _ => by ring
   rw [average_form lower, average_form higher,
     div_le_div_iff₀ (total_pos lower) (total_pos higher)]
-  exact average_score_rises_as_temperature_falls_cross_multiplied scores lower_le_higher
+  exact average_score_rises_as_temperature_falls_cross_multiplied scores
+    lower_le_higher
 
 variable {Entries Codes Outputs : Type*} [PseudoMetricSpace Codes]
   [PseudoMetricSpace Outputs]

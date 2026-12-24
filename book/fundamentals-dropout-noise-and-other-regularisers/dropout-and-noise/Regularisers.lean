@@ -32,6 +32,8 @@ Theorems:
                                strength `keep_chance`;
 * `fit_through_two_examples_needs_slope`  a line through two examples has slope at least
                                the label gap over the distance;
+* `blend_distance_equals_fraction_gap_times_span`  two blends are as far
+                               apart as their fractions, times the segment;
 * `mixup_asks_for_the_least_slope`              a model fitting every blend is straight between
                                the two examples;
 * `distillation_gives_a_finite_target`         the teacher's own score is a best score.
@@ -187,7 +189,8 @@ theorem worst_nudge_costs_exactly_that
           (fun i => input i + -nudge_size * SignType.sign (weights i))
         = GET_LINEAR_SCORE weights input
           + -nudge_size * ∑ i, |weights i| :=
-    worst_small_nudge_moves_the_score_by_size_times_summed_weights weights input (-nudge_size)
+    worst_small_nudge_moves_the_score_by_size_times_summed_weights
+      weights input (-nudge_size)
   rw [nudge_against_sign]
   ring
 
@@ -221,6 +224,27 @@ theorem fit_through_two_examples_needs_slope
   have distance_bound := slope_is_bounded.dist_le_mul other_input input
   rwa [Real.dist_eq] at distance_bound
 
+/-- Two blends of the same two points are apart by the gap in their fractions
+times the length of the segment. -/
+theorem blend_distance_equals_fraction_gap_times_span
+    (start_point end_point : Space)
+    (first_fraction second_fraction : ℝ) :
+    let first_blend : Space :=
+      start_point + first_fraction • (end_point - start_point)
+    let second_blend : Space :=
+      start_point + second_fraction • (end_point - start_point)
+    let blend_distance := dist first_blend second_blend
+    let fraction_gap   := |first_fraction - second_fraction|
+    let span           := ‖end_point - start_point‖
+    blend_distance = fraction_gap * span := by
+  unfold_named_pieces
+  rw [dist_eq_norm,
+    show start_point + first_fraction • (end_point - start_point)
+        - (start_point + second_fraction • (end_point - start_point))
+      = (first_fraction - second_fraction) • (end_point - start_point)
+      by module,
+    norm_smul, Real.norm_eq_abs]
+
 /-- **Mixup asks for the least slope.** A model that fits every blend of two
 examples is straight between them: the gap in its output between two blends is
 the gap in labels times the share of the way between them. -/
@@ -253,23 +277,20 @@ theorem mixup_asks_for_the_least_slope
       dist (start_point + first_fraction • (end_point - start_point))
           (start_point + second_fraction • (end_point - start_point))
         = |first_fraction - second_fraction|
-          * ‖end_point - start_point‖ := by
-    rw [dist_eq_norm,
-      show start_point + first_fraction • (end_point - start_point)
-          - (start_point + second_fraction • (end_point - start_point))
-        = (first_fraction - second_fraction) • (end_point - start_point)
-        by module,
-      norm_smul, Real.norm_eq_abs]
+          * ‖end_point - start_point‖ :=
+    blend_distance_equals_fraction_gap_times_span start_point end_point
+      first_fraction second_fraction
+  -- The outputs are blends of the labels, so their gap scales the same way.
+  have label_blends_apart :
+      start_label + first_fraction * (end_label - start_label)
+          - (start_label + second_fraction * (end_label - start_label))
+        = (first_fraction - second_fraction) * (end_label - start_label) := by
+    ring
   rw [model_fits_blends first_fraction first_fraction_nonneg
       first_fraction_le_one,
     model_fits_blends second_fraction second_fraction_nonneg
       second_fraction_le_one,
-    blend_distance_eq,
-    show start_label + first_fraction * (end_label - start_label)
-        - (start_label + second_fraction * (end_label - start_label))
-      = (first_fraction - second_fraction) * (end_label - start_label)
-      by ring,
-    abs_mul]
+    blend_distance_eq, label_blends_apart, abs_mul]
   ring
 
 /-- **Distillation gives the student a finite target.** Against the teacher's

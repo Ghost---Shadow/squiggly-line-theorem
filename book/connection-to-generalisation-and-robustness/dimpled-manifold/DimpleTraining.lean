@@ -211,9 +211,11 @@ theorem with_noise_off_the_manifold_the_best_dimple_slope_is_zero
   constructor
   · intro losses_are_equal
     have charge_is_zero : slope ^ 2 * noise ^ 2 = 0 := by linarith
-    rcases mul_eq_zero.mp charge_is_zero with slope_squared_is_zero | noise_squared_is_zero
+    rcases mul_eq_zero.mp charge_is_zero with slope_squared_is_zero
+        | noise_squared_is_zero
     · exact pow_eq_zero_iff two_ne_zero |>.mp slope_squared_is_zero
-    · exact absurd (pow_eq_zero_iff two_ne_zero |>.mp noise_squared_is_zero) noise_ne_zero
+    · exact absurd (pow_eq_zero_iff two_ne_zero
+          |>.mp noise_squared_is_zero) noise_ne_zero
   · intro slope_is_zero
     rw [slope_is_zero]
     ring
@@ -247,7 +249,8 @@ theorem the_worst_step_off_the_manifold_adds_the_slope_times_the_budget
       ring
     · refine ⟨budget, by rw [abs_of_nonneg budget_nonneg], ?_⟩
       rw [abs_of_nonneg miss_nonneg, abs_of_nonpos slope_nonpos,
-        abs_of_nonneg (by nlinarith [mul_nonneg (neg_nonneg.mpr slope_nonpos) budget_nonneg])]
+        abs_of_nonneg (by
+          nlinarith [mul_nonneg (neg_nonneg.mpr slope_nonpos) budget_nonneg])]
       ring
     · refine ⟨budget, by rw [abs_of_nonneg budget_nonneg], ?_⟩
       rw [abs_of_nonpos miss_nonpos, abs_of_nonneg slope_nonneg,
@@ -255,7 +258,8 @@ theorem the_worst_step_off_the_manifold_adds_the_slope_times_the_budget
       ring
     · refine ⟨-budget, by rw [abs_neg, abs_of_nonneg budget_nonneg], ?_⟩
       rw [abs_of_nonpos miss_nonpos, abs_of_nonpos slope_nonpos,
-        abs_of_nonpos (by nlinarith [mul_nonneg (neg_nonneg.mpr slope_nonpos) budget_nonneg])]
+        abs_of_nonpos (by
+          nlinarith [mul_nonneg (neg_nonneg.mpr slope_nonpos) budget_nonneg])]
       ring
 
 /-! ### Two layers -/
@@ -417,20 +421,24 @@ theorem a_sphere_is_a_curved_sheet
       rw [lt_div_iff₀ radius_pos]
       linarith
     linarith
-  have length_of_placed : ‖(1 + offset / radius) • point‖ = radius + offset := by
-    rw [norm_smul, point_is_on_the_sphere, Real.norm_eq_abs, abs_of_pos scale_pos]
+  have length_of_placed : ‖(1 + offset / radius) • point‖ =
+      radius + offset := by
+    rw [norm_smul, point_is_on_the_sphere, Real.norm_eq_abs,
+        abs_of_pos scale_pos]
     field_simp
   refine ⟨?_, ?_, ?_⟩
   · have difference_is_a_scaled_point :
         (1 + offset / radius) • point - point = (offset / radius) • point := by
       rw [add_smul, one_smul, add_sub_cancel_left]
-    rw [dist_eq_norm, difference_is_a_scaled_point, norm_smul, point_is_on_the_sphere,
+    rw [dist_eq_norm, difference_is_a_scaled_point, norm_smul,
+        point_is_on_the_sphere,
       Real.norm_eq_abs, abs_div, abs_of_pos radius_pos]
     field_simp
   · rw [length_of_placed]
     ring
   · rw [length_of_placed, smul_smul]
-    have scales_cancel : radius / (radius + offset) * (1 + offset / radius) = 1 := by
+    have scales_cancel : radius / (radius + offset) *
+        (1 + offset / radius) = 1 := by
       have sum_pos : 0 < radius + offset := by linarith
       field_simp
     rw [scales_cancel, one_smul]

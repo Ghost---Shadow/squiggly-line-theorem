@@ -141,17 +141,10 @@ theorem shrinks_below_edge
       (GET_RESIDUAL linear_predict labels trained_weights)|
     trained_size ≤ start_size := by
   unfold_named_pieces
-  have size_formula :
-      |inner ℝ direction
-          (GET_RESIDUAL (predict : Weights →ₗ[ℝ] Outputs) labels
-            ((TAKE_GRADIENT_STEP predict labels learning_rate)^[step_count]
-              start_weights))|
-        = |1 - learning_rate * kernel_strength| ^ step_count
-          * |inner ℝ direction
-            (GET_RESIDUAL (predict : Weights →ₗ[ℝ] Outputs) labels
-              start_weights)| :=
-    size_of_error_along_a_direction_after_many_steps predict labels learning_rate
-      start_weights direction_is_stretched step_count
+  have size_formula :=
+    size_of_error_along_a_direction_after_many_steps predict labels
+      learning_rate start_weights direction_is_stretched step_count
+  dsimp only at size_formula
   rw [size_formula]
   have factor_le_one : |1 - learning_rate * kernel_strength| ≤ 1 :=
     (factor_is_less_than_one_exactly_below_two.mpr
@@ -182,17 +175,10 @@ theorem holds_at_edge
       (GET_RESIDUAL linear_predict labels trained_weights)|
     trained_size = start_size := by
   unfold_named_pieces
-  have size_formula :
-      |inner ℝ direction
-          (GET_RESIDUAL (predict : Weights →ₗ[ℝ] Outputs) labels
-            ((TAKE_GRADIENT_STEP predict labels learning_rate)^[step_count]
-              start_weights))|
-        = |1 - learning_rate * kernel_strength| ^ step_count
-          * |inner ℝ direction
-            (GET_RESIDUAL (predict : Weights →ₗ[ℝ] Outputs) labels
-              start_weights)| :=
-    size_of_error_along_a_direction_after_many_steps predict labels learning_rate
-      start_weights direction_is_stretched step_count
+  have size_formula :=
+    size_of_error_along_a_direction_after_many_steps predict labels
+      learning_rate start_weights direction_is_stretched step_count
+  dsimp only at size_formula
   -- At the edge the factor is `|1 - 2| = 1`.
   rw [size_formula, rate_at_edge]
   norm_num
@@ -223,17 +209,10 @@ theorem grows_past_edge
     let growth       := 1 + step_count * (rate - 2)  -- `rate - 2` is how far past the edge
     growth * start_size ≤ trained_size := by
   unfold_named_pieces
-  have size_formula :
-      |inner ℝ direction
-          (GET_RESIDUAL (predict : Weights →ₗ[ℝ] Outputs) labels
-            ((TAKE_GRADIENT_STEP predict labels learning_rate)^[step_count]
-              start_weights))|
-        = |1 - learning_rate * kernel_strength| ^ step_count
-          * |inner ℝ direction
-            (GET_RESIDUAL (predict : Weights →ₗ[ℝ] Outputs) labels
-              start_weights)| :=
-    size_of_error_along_a_direction_after_many_steps predict labels learning_rate
-      start_weights direction_is_stretched step_count
+  have size_formula :=
+    size_of_error_along_a_direction_after_many_steps predict labels
+      learning_rate start_weights direction_is_stretched step_count
+  dsimp only at size_formula
   have growth_le_power :
       1 + step_count * (learning_rate * kernel_strength - 2)
         ≤ |1 - learning_rate * kernel_strength| ^ step_count :=

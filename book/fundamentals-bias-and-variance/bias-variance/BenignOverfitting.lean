@@ -228,8 +228,8 @@ theorem noise_damage_at_a_new_input_is_at_most_its_cap
       ‖whole_predict query_features‖ * ‖noise‖ / junk_strength  -- Cauchy–Schwarz bounds the overlap
     damage ≤ damage_cap := by
   unfold_named_pieces
-  exact damage_is_at_most_one_over_junk_strength (abs_real_inner_le_norm _ _) noise_strength_nonneg
-    junk_strength_pos
+  exact damage_is_at_most_one_over_junk_strength (abs_real_inner_le_norm _ _)
+    noise_strength_nonneg junk_strength_pos
 
 /-- **Benign overfitting.** The whole model `whole_predict` has real features
 `real_predict` and junk features `junk_predict` of strength `junk_strength` in
@@ -274,15 +274,24 @@ theorem benign_overfitting
         ≤ ‖whole_predict query_features‖ * ‖noise‖ / junk_strength
     fits_exactly ∧ answer_moves ∧ noise_term_is_capped := by
   unfold_named_pieces
-  exact ⟨split_fit_fits_signal_and_noise whole_predict labels start_weights
-      (ne_of_gt (by linarith)) (ne_of_gt (by linarith))
-      (strengths_add kernel_is_sum signal_is_eigen
-        (junk_is_tight signal))
-      (strengths_add kernel_is_sum noise_is_eigen (junk_is_tight noise))
-      residual_splits,
-    answer_of_split_fit_at_a_new_input whole_predict start_weights query_features signal noise _ _,
-    noise_damage_at_a_new_input_is_at_most_its_cap whole_predict query_features noise
-      noise_strength_nonneg junk_strength_pos⟩
+  -- Junk adds its strength to every direction, so both directions keep
+  -- being eigen-directions, only stronger.
+  have signal_total_ne_zero : signal_strength + junk_strength ≠ 0 :=
+    ne_of_gt (by linarith)
+  have noise_total_ne_zero : noise_strength + junk_strength ≠ 0 :=
+    ne_of_gt (by linarith)
+  have signal_stays_eigen :=
+    strengths_add kernel_is_sum signal_is_eigen (junk_is_tight signal)
+  have noise_stays_eigen :=
+    strengths_add kernel_is_sum noise_is_eigen (junk_is_tight noise)
+  refine ⟨?_, ?_, ?_⟩
+  · exact split_fit_fits_signal_and_noise whole_predict labels start_weights
+      signal_total_ne_zero noise_total_ne_zero signal_stays_eigen
+      noise_stays_eigen residual_splits
+  · exact answer_of_split_fit_at_a_new_input whole_predict start_weights
+      query_features signal noise _ _
+  · exact noise_damage_at_a_new_input_is_at_most_its_cap whole_predict
+      query_features noise noise_strength_nonneg junk_strength_pos
 
 end Junk
 

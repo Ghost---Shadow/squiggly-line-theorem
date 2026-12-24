@@ -16,7 +16,11 @@ Theorems:
 * `nearest_distance_equals_distance_field_at_the_data` : the theorem's distance is the field.
 * `distance_field_slope_is_at_most_one` : the field never changes faster than one,
   however steep the line is.
+* `graph_is_where_the_label_equals_the_output`,
+  `graph_of_a_continuous_function_is_closed` : the line is a closed set;
 * `distance_field_is_zero_exactly_on_the_line` : it is zero exactly on the line.
+* `nearest_distance_is_zero_for_a_data_point_on_the_line` : a data point on the
+  line has nearest distance zero.
 * `step_shorter_than_the_field_cannot_reach_the_line` : a step shorter than the field's value cannot
   reach the line. This is what sphere tracing relies on.
 * `safe_step_from_the_height_alone` : the height above the line,
@@ -103,6 +107,22 @@ theorem distance_field_changes_at_most_by_the_distance_moved
       LipschitzWith 1 (GET_DISTANCE_FIELD model)).dist_le_mul
       ambient_point other_point
 
+omit [SeminormedAddCommGroup Inputs] in
+/-- The line is the set of points of space whose label equals the model's
+output. -/
+theorem graph_is_where_the_label_equals_the_output
+    (model : Model Inputs) :
+    let line := GET_GRAPH model
+    let points_with_label_equal_to_output :=
+      {ambient_point : Ambient Inputs |
+        (WithLp.ofLp ambient_point).2
+          = model (WithLp.ofLp ambient_point).1}
+    line = points_with_label_equal_to_output := by
+  unfold_named_pieces
+  ext ambient_point
+  exact data_point_is_on_the_line_exactly_when_label_is_output model
+    (WithLp.ofLp ambient_point)
+
 /-- The graph of a continuous function is closed. -/
 theorem graph_of_a_continuous_function_is_closed
     (model_is_continuous : Continuous model) :
@@ -114,9 +134,8 @@ theorem graph_of_a_continuous_function_is_closed
       GET_GRAPH model
         = {ambient_point : Ambient Inputs |
             (WithLp.ofLp ambient_point).2
-              = model (WithLp.ofLp ambient_point).1} := by
-    ext ambient_point
-    exact data_point_is_on_the_line_exactly_when_label_is_output model (WithLp.ofLp ambient_point)
+              = model (WithLp.ofLp ambient_point).1} :=
+    graph_is_where_the_label_equals_the_output model
   rw [graph_is_equalizer]
   exact isClosed_eq
     (continuous_snd.comp (WithLp.prod_continuous_ofLp 2 Inputs ℝ))
@@ -201,6 +220,25 @@ noncomputable def GET_SIGNED_DISTANCE
   (SignType.sign (data_point.2 - model data_point.1) : ℝ)
     * GET_NEAREST_DISTANCE model data_point
 
+/-- A data point whose label equals the model's output is on the line, so its
+nearest distance is zero. -/
+theorem nearest_distance_is_zero_for_a_data_point_on_the_line
+    (model : Model Inputs)
+    (data_point : DataPoint Inputs)
+    (label_is_output : data_point.2 - model data_point.1 = 0) :
+    let nearest_distance := GET_NEAREST_DISTANCE model data_point
+    nearest_distance = 0 := by
+  unfold_named_pieces
+  have vertical_is_zero : GET_VERTICAL_ERROR model data_point = 0 := by
+    simp [GET_RESIDUAL_LOSS, label_is_output]
+  have nearest_le_vertical :
+      GET_NEAREST_DISTANCE model data_point
+        ≤ GET_VERTICAL_ERROR model data_point :=
+    nearest_distance_is_at_most_vertical_distance model data_point
+  have distance_nonneg : 0 ≤ GET_NEAREST_DISTANCE model data_point :=
+    Metric.infDist_nonneg
+  exact le_antisymm (vertical_is_zero ▸ nearest_le_vertical) distance_nonneg
+
 /-- The signed distance has the size of the nearest-point distance. -/
 theorem signed_distance_has_the_size_of_nearest_distance
     (model : Model Inputs)
@@ -216,14 +254,9 @@ theorem signed_distance_has_the_size_of_nearest_distance
     below_line | on_line | above_line
   · simp [GET_SIGNED_DISTANCE, sign_neg below_line,
       abs_of_nonneg distance_nonneg]
-  · have vertical_is_zero : GET_VERTICAL_ERROR model data_point = 0 := by
-      simp [GET_RESIDUAL_LOSS, on_line]
-    have nearest_le_vertical :
-        GET_NEAREST_DISTANCE model data_point
-          ≤ GET_VERTICAL_ERROR model data_point :=
-      nearest_distance_is_at_most_vertical_distance model data_point
-    have distance_is_zero : GET_NEAREST_DISTANCE model data_point = 0 :=
-      le_antisymm (vertical_is_zero ▸ nearest_le_vertical) distance_nonneg
+  · have distance_is_zero : GET_NEAREST_DISTANCE model data_point = 0 :=
+      nearest_distance_is_zero_for_a_data_point_on_the_line model data_point
+        on_line
     simp [GET_SIGNED_DISTANCE, distance_is_zero]
   · simp [GET_SIGNED_DISTANCE, sign_pos above_line,
       abs_of_nonneg distance_nonneg]

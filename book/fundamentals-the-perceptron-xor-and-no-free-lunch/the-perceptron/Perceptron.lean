@@ -234,7 +234,8 @@ theorem perceptron_mistake_bound
       mistake_count * margin
         ≤ inner ℝ true_direction
             (GET_PERCEPTRON_WEIGHTS mistakes mistake_count) :=
-    each_mistake_moves_weights_along_the_true_direction every_example_clears_the_margin mistake_count le_rfl
+    each_mistake_moves_weights_along_the_true_direction
+      every_example_clears_the_margin mistake_count le_rfl
   -- ... but they are not long ...
   have size_is_small :
       ‖GET_PERCEPTRON_WEIGHTS mistakes mistake_count‖ ^ 2
@@ -324,11 +325,23 @@ theorem two_flat_scores_do_not_split_xor
       score_of_class_1 - score_of_class_0  -- softmax picks class 1 exactly when this is positive
     ¬SEPARATES_XOR score_difference := by
   unfold_named_pieces
-  intro separates
-  obtain ⟨negative_at_0_0, negative_at_1_1, positive_at_0_1, positive_at_1_0⟩ :=
-    separates
-  norm_num at negative_at_0_0 negative_at_1_1 positive_at_0_1 positive_at_1_0
-  linarith
+  -- The difference of two flat scores is itself a flat score.
+  have difference_is_flat :
+      (fun first second : ℝ =>
+          (first_weight_1 - first_weight_0) * first
+            + (second_weight_1 - second_weight_0) * second + (bias_1 - bias_0))
+        = fun first second =>
+          first_weight_1 * first + second_weight_1 * second + bias_1
+            - (first_weight_0 * first + second_weight_0 * second + bias_0) := by
+    funext first second
+    ring
+  have flat_does_not_split :
+      ¬SEPARATES_XOR fun first second : ℝ =>
+        (first_weight_1 - first_weight_0) * first
+          + (second_weight_1 - second_weight_0) * second + (bias_1 - bias_0) :=
+    no_flat_boundary_splits_xor _ _ _
+  rw [difference_is_flat] at flat_does_not_split
+  exact flat_does_not_split
 
 /-- **A table lookup is a lift that fits anything.** Give every input its own
 feature, one for that input and zero for the rest. Then any labels at all are
@@ -357,7 +370,9 @@ variable {Space : Type*} [NormedAddCommGroup Space] [InnerProductSpace ℝ Space
 Python: `2 * dot(anchor, input) - norm(anchor) ** 2`. -/
 def GET_ANCHOR_SCORE
     (anchor input : Space) : ℝ :=
-  2 * inner ℝ anchor input - ‖anchor‖ ^ 2  -- flat in `input`; equal to ‖input‖² - ‖input - anchor‖² (`anchor_score_is_size_minus_squared_distance`)
+  -- Flat in `input`, and equal to ‖input‖² - ‖input - anchor‖²
+  -- (`anchor_score_is_size_minus_squared_distance`).
+  2 * inner ℝ anchor input - ‖anchor‖ ^ 2
 
 /-- The anchor score is the squared size of the input minus the squared
 distance from the input to the anchor. -/
@@ -381,7 +396,8 @@ theorem flat_layer_names_the_nearest_anchor
       ‖input - anchor‖ ≤ ‖input - other_anchor‖
     anchor_scores_at_least_as_high ↔ anchor_is_at_least_as_near := by
   unfold_named_pieces
-  rw [anchor_score_is_size_minus_squared_distance, anchor_score_is_size_minus_squared_distance, sub_le_sub_iff_left,
+  rw [anchor_score_is_size_minus_squared_distance,
+    anchor_score_is_size_minus_squared_distance, sub_le_sub_iff_left,
     sq_le_sq₀ (norm_nonneg _) (norm_nonneg _)]
 
 /-- So it tells any set of distinct points apart: at an anchor, its own score
@@ -397,7 +413,8 @@ theorem anchor_scores_highest_at_itself
   have anchors_are_apart : 0 < ‖anchor - other_anchor‖ :=
     norm_pos_iff.mpr (sub_ne_zero.mpr anchors_differ.symm)
   -- The own anchor is at distance zero. The other one is further away.
-  rw [anchor_score_is_size_minus_squared_distance, anchor_score_is_size_minus_squared_distance, sub_self, norm_zero,
+  rw [anchor_score_is_size_minus_squared_distance,
+    anchor_score_is_size_minus_squared_distance, sub_self, norm_zero,
     zero_pow two_ne_zero, sub_zero]
   linarith [pow_pos anchors_are_apart 2]
 
@@ -444,7 +461,8 @@ theorem flipping_twice_gives_the_labelling_back
       subst is_the_input
       rw [Function.update_self, Function.update_self, Bool.not_not])
     (fun is_another_input => by
-      rw [Function.update_of_ne is_another_input, Function.update_of_ne is_another_input])
+      rw [Function.update_of_ne is_another_input,
+        Function.update_of_ne is_another_input])
 
 /-- **No free lunch.** Fix an unseen input `input` and any guess for its
 label. Of all the ways to label the inputs, exactly as many agree with the

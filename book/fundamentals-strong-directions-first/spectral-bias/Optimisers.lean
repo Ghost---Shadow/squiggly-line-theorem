@@ -82,8 +82,8 @@ theorem schedule_multiplies_its_factors
   unfold_named_pieces
   induction step_count with
   | zero => simp [RUN_SCHEDULE]
-  | succ step_count ih =>
-    rw [RUN_SCHEDULE, ih, Finset.prod_range_succ]
+  | succ step_count earlier_steps =>
+    rw [RUN_SCHEDULE, earlier_steps, Finset.prod_range_succ]
     ring
 
 /-- While every `learning_rates step * strength` is between zero and two, the
@@ -103,7 +103,7 @@ theorem schedule_never_grows_the_error_below_the_edge
   unfold_named_pieces
   induction step_count with
   | zero => simp [RUN_SCHEDULE]
-  | succ step_count ih =>
+  | succ step_count earlier_steps =>
     -- A factor between -1 and 1 cannot make the error larger.
     have factor_le_one : |1 - learning_rates step_count * strength| ≤ 1 := by
       rw [abs_le]
@@ -114,7 +114,7 @@ theorem schedule_never_grows_the_error_below_the_edge
     calc |1 - learning_rates step_count * strength|
           * |RUN_SCHEDULE learning_rates strength step_count error|
         ≤ 1 * |error| :=
-          mul_le_mul factor_le_one ih (abs_nonneg _) zero_le_one
+          mul_le_mul factor_le_one earlier_steps (abs_nonneg _) zero_le_one
       _ = |error| := one_mul _
 
 /-- **Why warmup.** A step that is too large for a direction makes its error
@@ -233,12 +233,12 @@ theorem flipping_error_at_the_momentum_edge_keeps_its_size
   unfold_named_pieces
   induction step_count with
   | zero => simp
-  | succ step_count ih =>
+  | succ step_count earlier_steps =>
     have one_flip (value : ℝ) :
         TAKE_MOMENTUM_STEP learning_rate momentum strength (value, -value)
           = (-value, value) :=
       momentum_moves_the_edge_of_stability at_edge value
-    rw [Function.iterate_succ_apply', ih, one_flip]
+    rw [Function.iterate_succ_apply', earlier_steps, one_flip]
     ext <;> simp [pow_succ]
 
 /-! ### Momentum away from the edge
@@ -291,8 +291,9 @@ theorem over_the_momentum_edge_a_flipping_error_grows_by_the_same_factor_at_ever
   · refine Prod.ext ?_ rfl
     show (1 + momentum - learning_rate * strength) * (factor * amplitude)
         - momentum * amplitude = factor * (factor * amplitude)
-    have : (1 + momentum - learning_rate * strength) = turn := rfl
-    rw [this]
+    have coefficient_is_the_turn :
+        (1 + momentum - learning_rate * strength) = turn := rfl
+    rw [coefficient_is_the_turn]
     linear_combination (-amplitude) * the_factor_is_a_root
 
 /-- **Under the momentum edge every real growth factor is strictly between
@@ -306,14 +307,22 @@ theorem under_the_momentum_edge_every_real_growth_factor_is_between_minus_one_an
       factor ^ 2 = (1 + momentum - learning_rate * strength) * factor - momentum) :
     -1 < factor ∧ factor < 1 := by
   constructor
+  -- Suppose the factor is at most -1: the quadratic is then positive there.
   · by_contra not_above
     push Not at not_above
-    nlinarith [sq_nonneg (factor + 1), mul_nonneg (by linarith : 0 ≤ 3 + momentum - learning_rate * strength)
-      (by linarith : 0 ≤ -(factor + 1))]
+    have room_below_the_edge :
+        0 ≤ 3 + momentum - learning_rate * strength := by linarith
+    have distance_below_minus_one : 0 ≤ -(factor + 1) := by linarith
+    nlinarith [sq_nonneg (factor + 1),
+      mul_nonneg room_below_the_edge distance_below_minus_one]
+  -- Suppose the factor is at least 1: the same on the other side.
   · by_contra not_below
     push Not at not_below
-    nlinarith [sq_nonneg (factor - 1), mul_nonneg (by linarith : 0 ≤ 1 - momentum + learning_rate * strength)
-      (by linarith : 0 ≤ factor - 1)]
+    have coefficient_is_nonneg :
+        0 ≤ 1 - momentum + learning_rate * strength := by linarith
+    have distance_above_one : 0 ≤ factor - 1 := by linarith
+    nlinarith [sq_nonneg (factor - 1),
+      mul_nonneg coefficient_is_nonneg distance_above_one]
 
 /-- **A step with momentum multiplies the energy by the momentum.** The energy
 of a state `(now, before)` is `now² - turn * now * before + momentum * before²`.
@@ -331,10 +340,14 @@ theorem a_step_with_momentum_multiplies_the_energy_by_the_momentum
             + (4 * momentum - turn ^ 2) * state.1 ^ 2 := by
   intro turn get_energy
   constructor
-  · show ((1 + momentum - learning_rate * strength) * state.1 - momentum * state.2) ^ 2
-        - turn * ((1 + momentum - learning_rate * strength) * state.1 - momentum * state.2) * state.1
-        + momentum * state.1 ^ 2
-        = momentum * (state.1 ^ 2 - turn * state.1 * state.2 + momentum * state.2 ^ 2)
+  -- The energy of the next state, written out.
+  · show ((1 + momentum - learning_rate * strength) * state.1
+            - momentum * state.2) ^ 2
+          - turn * ((1 + momentum - learning_rate * strength) * state.1
+              - momentum * state.2) * state.1
+          + momentum * state.1 ^ 2
+        = momentum * (state.1 ^ 2 - turn * state.1 * state.2
+            + momentum * state.2 ^ 2)
     simp only [turn]
     ring
   · simp only [get_energy]
@@ -390,8 +403,8 @@ theorem step_on_a_random_example_is_the_full_step_on_average
           • (weights - learning_rate • gradients k)
         = weights - learning_rate
           • ∑ k, (Fintype.card Parts : ℝ)⁻¹ • gradients k :=
-    average_of_steps_is_a_step_on_the_average equal_shares_sum_to_one learning_rate weights
-      gradients
+    average_of_steps_is_a_step_on_the_average equal_shares_sum_to_one
+      learning_rate weights gradients
   rwa [← Finset.smul_sum, ← Finset.smul_sum] at averaged
 
 /-! ### No learning rate beats the gap over the sum
@@ -422,22 +435,29 @@ theorem no_learning_rate_shrinks_the_weakest_and_the_strongest_direction_faster_
     best_factor ≤ get_worst_factor learning_rate
       ∧ get_worst_factor (2 / (strongest + weakest)) = best_factor := by
   intro best_factor get_worst_factor
-  have strongest_pos : 0 < strongest := lt_of_lt_of_le weakest_pos weakest_le_strongest
+  have strongest_pos : 0 < strongest :=
+    lt_of_lt_of_le weakest_pos weakest_le_strongest
   have sum_pos : 0 < strongest + weakest := by linarith
   constructor
   · by_contra both_are_smaller
-    simp only [get_worst_factor, best_factor, not_le, max_lt_iff] at both_are_smaller
+    simp only [get_worst_factor, best_factor, not_le, max_lt_iff]
+      at both_are_smaller
     obtain ⟨the_weakest_shrinks, the_strongest_shrinks⟩ := both_are_smaller
     have from_the_weakest := (abs_lt.mp the_weakest_shrinks).2
     have from_the_strongest := (abs_lt.mp the_strongest_shrinks).1
     rw [lt_div_iff₀ sum_pos] at from_the_weakest
     rw [neg_lt, lt_div_iff₀ sum_pos] at from_the_strongest
-    have rate_is_large : 0 < weakest * (learning_rate * (strongest + weakest) - 2) := by
+    -- The weakest wants the rate above the balance, the strongest below it.
+    have rate_is_large :
+        0 < weakest * (learning_rate * (strongest + weakest) - 2) := by
       nlinarith
-    have rate_is_small : 0 < strongest * (2 - learning_rate * (strongest + weakest)) := by
+    have rate_is_small :
+        0 < strongest * (2 - learning_rate * (strongest + weakest)) := by
       nlinarith
-    have := (mul_pos_iff_of_pos_left weakest_pos).mp rate_is_large
-    have := (mul_pos_iff_of_pos_left strongest_pos).mp rate_is_small
+    have rate_is_above_two :=
+      (mul_pos_iff_of_pos_left weakest_pos).mp rate_is_large
+    have rate_is_below_two :=
+      (mul_pos_iff_of_pos_left strongest_pos).mp rate_is_small
     linarith
   · simp only [get_worst_factor, best_factor]
     have at_the_weakest :

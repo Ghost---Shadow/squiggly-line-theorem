@@ -138,10 +138,12 @@ theorem a_squeeze_that_shares_no_factor_with_the_clock_reorders_its_places
     (clock_size squeeze : ℕ)
     (no_common_factor : Nat.Coprime squeeze clock_size) :
     Function.Bijective (fun place : ZMod clock_size => (squeeze : ZMod clock_size) * place) := by
-  have reorders := (Units.mulLeft (ZMod.unitOfCoprime squeeze no_common_factor)).bijective
+  have reorders :=
+      (Units.mulLeft (ZMod.unitOfCoprime squeeze no_common_factor)).bijective
   have the_same_map :
       (⇑(Units.mulLeft (ZMod.unitOfCoprime squeeze no_common_factor)))
-        = fun place : ZMod clock_size => (squeeze : ZMod clock_size) * place := by
+        = fun place : ZMod clock_size => (squeeze : ZMod clock_size) *
+            place := by
     funext place
     simp [ZMod.coe_unitOfCoprime]
   rw [← the_same_map]
@@ -155,7 +157,8 @@ theorem summed_over_the_clock_a_squeezed_model_is_the_model
     (no_common_factor : Nat.Coprime squeeze clock_size)
     (measured : ZMod clock_size → ℝ) :
     ∑ place, measured ((squeeze : ZMod clock_size) * place) = ∑ place, measured place :=
-  (a_squeeze_that_shares_no_factor_with_the_clock_reorders_its_places clock_size squeeze
+  (a_squeeze_that_shares_no_factor_with_the_clock_reorders_its_places
+      clock_size squeeze
     no_common_factor).sum_comp measured
 
 /-- **The average loss over all shifts is the same at every squeeze.** The
@@ -175,13 +178,17 @@ theorem the_average_loss_over_all_shifts_is_the_same_at_every_squeeze
   refine Finset.sum_congr rfl fun place _ => ?_
   have every_place_once :
       Function.Bijective
-        (fun shift : ZMod clock_size => (squeeze : ZMod clock_size) * (place + shift)) :=
-    (a_squeeze_that_shares_no_factor_with_the_clock_reorders_its_places clock_size squeeze
+        (fun shift : ZMod clock_size => (squeeze : ZMod clock_size) *
+            (place + shift)) :=
+    (a_squeeze_that_shares_no_factor_with_the_clock_reorders_its_places
+        clock_size squeeze
       no_common_factor).comp (Equiv.addLeft place).bijective
   have with_the_squeeze :=
-    every_place_once.sum_comp (fun read_at => (model read_at - labels place) ^ 2)
+    every_place_once.sum_comp (fun read_at =>
+        (model read_at - labels place) ^ 2)
   have without_the_squeeze :=
-    (Equiv.addLeft place).bijective.sum_comp (fun read_at => (model read_at - labels place) ^ 2)
+    (Equiv.addLeft place).bijective.sum_comp (fun read_at =>
+        (model read_at - labels place) ^ 2)
   simp only [Equiv.coe_addLeft] at without_the_squeeze
   rw [with_the_squeeze, without_the_squeeze]
 
@@ -193,7 +200,8 @@ theorem every_frequency_on_the_clock_is_the_squeeze_times_exactly_one_frequency
     (target_frequency : ZMod clock_size) :
     ∃! base_frequency : ZMod clock_size,
       (squeeze : ZMod clock_size) * base_frequency = target_frequency :=
-  (a_squeeze_that_shares_no_factor_with_the_clock_reorders_its_places clock_size squeeze
+  (a_squeeze_that_shares_no_factor_with_the_clock_reorders_its_places
+      clock_size squeeze
     no_common_factor).existsUnique target_frequency
 
 /-- **A tent layer keeps the energy of the wave on an odd clock.** One more
@@ -207,7 +215,8 @@ theorem a_tent_layer_keeps_the_energy_of_the_wave_on_an_odd_clock
     energy_after_one_more_layer = energy_before := by
   unfold_named_pieces
   have reordered :=
-    summed_over_the_clock_a_squeezed_model_is_the_model clock_size 2 the_clock_is_odd
+    summed_over_the_clock_a_squeezed_model_is_the_model clock_size 2
+        the_clock_is_odd
       (fun place => wave place ^ 2)
   simpa using reordered
 
@@ -221,10 +230,13 @@ theorem after_a_squeeze_that_shares_no_factor_every_table_of_labels_can_still_be
     ∃ table : ZMod clock_size → ℝ,
       ∀ place, table ((squeeze : ZMod clock_size) * place) = labels place := by
   have reorders :=
-    a_squeeze_that_shares_no_factor_with_the_clock_reorders_its_places clock_size squeeze
+    a_squeeze_that_shares_no_factor_with_the_clock_reorders_its_places
+        clock_size squeeze
       no_common_factor
-  obtain ⟨undo, undoes_the_squeeze, _⟩ := Function.bijective_iff_has_inverse.mp reorders
-  exact ⟨fun read_at => labels (undo read_at), fun place => congrArg labels (undoes_the_squeeze place)⟩
+  obtain ⟨undo, undoes_the_squeeze, _⟩ :=
+      Function.bijective_iff_has_inverse.mp reorders
+  exact ⟨fun read_at => labels (undo read_at), fun place =>
+      congrArg labels (undoes_the_squeeze place)⟩
 
 /-! ### Whole numbers -/
 
@@ -252,18 +264,23 @@ theorem rounding_the_fit_to_a_whole_place_costs_at_most_the_slope_times_the_sque
   refine ⟨half_a_place, ?_⟩
   rw [← the_curve_fits_at_the_real_place]
   have the_inputs :
-      squeeze * (round real_place : ℝ) / clock_size - squeeze * real_place / clock_size
+      squeeze * (round real_place : ℝ) / clock_size - squeeze * real_place /
+          clock_size
         = squeeze / clock_size * ((round real_place : ℝ) - real_place) := by
     ring
   calc |model (squeeze * (round real_place : ℝ) / clock_size)
           - model (squeeze * real_place / clock_size)|
       ≤ slope_limit
-          * |squeeze * (round real_place : ℝ) / clock_size - squeeze * real_place / clock_size| :=
+          * |squeeze * (round real_place : ℝ) / clock_size -
+              squeeze * real_place / clock_size| :=
         the_model_has_a_slope_limit _ _
-    _ = slope_limit * (squeeze / clock_size * |(round real_place : ℝ) - real_place|) := by
-        rw [the_inputs, abs_mul, abs_of_pos (div_pos squeeze_pos clock_size_pos)]
+    _ = slope_limit * (squeeze / clock_size *
+        |(round real_place : ℝ) - real_place|) := by
+        rw [the_inputs, abs_mul,
+            abs_of_pos (div_pos squeeze_pos clock_size_pos)]
     _ ≤ slope_limit * (squeeze / clock_size * (1 / 2)) := by
-        have ratio_nonneg : 0 ≤ squeeze / clock_size := (div_pos squeeze_pos clock_size_pos).le
+        have ratio_nonneg : 0 ≤ squeeze / clock_size :=
+            (div_pos squeeze_pos clock_size_pos).le
         gcongr
     _ = slope_limit * squeeze / (2 * clock_size) := by
         field_simp
@@ -293,16 +310,21 @@ theorem the_two_prices_of_a_squeeze_on_a_clock_are_least_where_they_are_equal
       field_simp
     have twice_the_product :
         2 * reach * slope_limit / clock_size
-          = 4 * (reach / squeeze * (slope_limit * squeeze / (2 * clock_size))) := by
+          = 4 * (reach / squeeze * (slope_limit * squeeze /
+              (2 * clock_size))) := by
       rw [the_product]
       field_simp
       ring
     rw [twice_the_product]
-    nlinarith [sq_nonneg (reach / squeeze - slope_limit * squeeze / (2 * clock_size))]
-  · have under_the_root_pos : 0 < 2 * clock_size * reach / slope_limit := by positivity
-    have best_pos : 0 < √(2 * clock_size * reach / slope_limit) := Real.sqrt_pos.mpr under_the_root_pos
+    nlinarith [sq_nonneg (reach / squeeze - slope_limit * squeeze /
+        (2 * clock_size))]
+  · have under_the_root_pos : 0 < 2 * clock_size * reach / slope_limit :=
+        by positivity
+    have best_pos : 0 < √(2 * clock_size * reach / slope_limit) :=
+        Real.sqrt_pos.mpr under_the_root_pos
     have best_squared :
-        √(2 * clock_size * reach / slope_limit) ^ 2 = 2 * clock_size * reach / slope_limit :=
+        √(2 * clock_size * reach / slope_limit) ^ 2 =
+            2 * clock_size * reach / slope_limit :=
       Real.sq_sqrt under_the_root_pos.le
     rw [div_eq_div_iff best_pos.ne' (by positivity)]
     have rearranged :
@@ -320,7 +342,8 @@ theorem at_the_best_squeeze_both_prices_vanish_as_the_clock_grows
     Filter.Tendsto (fun clock_size : ℕ => √(2 * reach * slope_limit / clock_size))
       Filter.atTop (nhds 0) := by
   have under_the_root :
-      Filter.Tendsto (fun clock_size : ℕ => 2 * reach * slope_limit / (clock_size : ℝ))
+      Filter.Tendsto (fun clock_size :
+          ℕ => 2 * reach * slope_limit / (clock_size : ℝ))
         Filter.atTop (nhds 0) :=
     tendsto_const_div_atTop_nhds_zero_nat (2 * reach * slope_limit)
   have the_root := (Real.continuous_sqrt.tendsto 0).comp under_the_root
@@ -341,12 +364,15 @@ theorem moving_one_place_changes_the_answer_by_at_most_the_slope_times_the_squee
     change_of_the_answer ≤ slope_limit * squeeze / clock_size := by
   unfold_named_pieces
   have one_step :=
-    the_model_has_a_slope_limit (squeeze * (place + 1) / clock_size) (squeeze * place / clock_size)
+    the_model_has_a_slope_limit (squeeze * (place + 1) / clock_size)
+        (squeeze * place / clock_size)
   have the_inputs :
-      squeeze * (place + 1) / clock_size - squeeze * place / clock_size = squeeze / clock_size := by
+      squeeze * (place + 1) / clock_size - squeeze * place / clock_size =
+          squeeze / clock_size := by
     ring
   rw [the_inputs, abs_of_pos (div_pos squeeze_pos clock_size_pos)] at one_step
-  calc |model (squeeze * (place + 1) / clock_size) - model (squeeze * place / clock_size)|
+  calc |model (squeeze * (place + 1) / clock_size) -
+      model (squeeze * place / clock_size)|
       ≤ slope_limit * (squeeze / clock_size) := one_step
     _ = slope_limit * squeeze / clock_size := by ring
 
@@ -360,7 +386,8 @@ theorem a_tent_layer_merges_two_inputs_and_a_skip_keeps_them_apart :
     (∀ input ∈ Set.Icc (0 : ℝ) 1, APPLY_TENT input = APPLY_TENT (1 - input))
       ∧ (∀ readout : ℝ → ℝ, ∃ input ∈ Set.Icc (0 : ℝ) 1, readout (APPLY_TENT input) ≠ input)
       ∧ Function.Injective (fun input : ℝ => (input, APPLY_TENT input)) := by
-  have merges : ∀ input ∈ Set.Icc (0 : ℝ) 1, APPLY_TENT input = APPLY_TENT (1 - input) := by
+  have merges : ∀ input ∈ Set.Icc (0 : ℝ) 1, APPLY_TENT input =
+      APPLY_TENT (1 - input) := by
     intro input in_unit
     obtain ⟨input_nonneg, input_le_one⟩ := in_unit
     simp only [APPLY_TENT, max_def]
@@ -378,6 +405,73 @@ theorem a_tent_layer_merges_two_inputs_and_a_skip_keeps_them_apart :
   · intro first second same_pair
     exact (Prod.mk.inj same_pair).1
 
+/-- What the tent and the tent of the place a quarter turn on are, on each of
+the four quarters of the circle. -/
+lemma the_two_waves_on_each_quarter_of_the_circle
+    (place : ℝ)
+    (nonneg : 0 ≤ place)
+    (below_one : place < 1) :
+    let wave := APPLY_TENT place
+    let shifted_wave := APPLY_TENT (Int.fract (place + 1 / 4))
+    let first_quarter_case :=
+      place < 1 / 4 ∧ wave = 2 * place
+        ∧ shifted_wave = 2 * place + 1 / 2
+    let second_quarter_case :=
+      1 / 4 ≤ place ∧ place < 1 / 2 ∧ wave = 2 * place
+        ∧ shifted_wave = 3 / 2 - 2 * place
+    let third_quarter_case :=
+      1 / 2 ≤ place ∧ place < 3 / 4 ∧ wave = 2 - 2 * place
+        ∧ shifted_wave = 3 / 2 - 2 * place
+    let fourth_quarter_case :=
+      3 / 4 ≤ place ∧ wave = 2 - 2 * place
+        ∧ shifted_wave = 2 * place - 3 / 2
+    first_quarter_case ∨ second_quarter_case
+      ∨ third_quarter_case ∨ fourth_quarter_case := by
+  unfold_named_pieces
+  have shift_stays_inside : ∀ place : ℝ, 0 ≤ place → place < 3 / 4 →
+      Int.fract (place + 1 / 4) = place + 1 / 4 := fun place nonneg below =>
+    Int.fract_eq_self.mpr ⟨by linarith, by linarith⟩
+  have shift_wraps_around : ∀ place : ℝ, 3 / 4 ≤ place → place < 1 →
+      Int.fract (place + 1 / 4) = place - 3 / 4 := by
+    intro place above below
+    rw [Int.fract_eq_iff]
+    exact ⟨by linarith, by linarith, ⟨1, by push_cast; ring⟩⟩
+  have tent_rises : ∀ place : ℝ, 0 ≤ place → place ≤ 1 / 2 →
+      APPLY_TENT place = 2 * place := by
+    intro place nonneg below
+    simp only [APPLY_TENT, max_def]
+    split_ifs <;> linarith
+  have tent_falls : ∀ place : ℝ, 1 / 2 ≤ place → place ≤ 1 →
+      APPLY_TENT place = 2 - 2 * place := by
+    intro place above below
+    simp only [APPLY_TENT, max_def]
+    split_ifs <;> linarith
+  rcases lt_or_ge place (1 / 4) with first_quarter | past_first
+  · left
+    refine ⟨first_quarter, tent_rises place nonneg (by linarith), ?_⟩
+    rw [shift_stays_inside place nonneg (by linarith),
+      tent_rises _ (by linarith) (by linarith)]
+    ring
+  rcases lt_or_ge place (1 / 2) with second_quarter | past_second
+  · right; left
+    refine ⟨past_first, second_quarter,
+        tent_rises place nonneg second_quarter.le, ?_⟩
+    rw [shift_stays_inside place nonneg (by linarith),
+      tent_falls _ (by linarith) (by linarith)]
+    ring
+  rcases lt_or_ge place (3 / 4) with third_quarter | past_third
+  · right; right; left
+    refine ⟨past_second, third_quarter,
+        tent_falls place past_second below_one.le, ?_⟩
+    rw [shift_stays_inside place nonneg third_quarter,
+      tent_falls _ (by linarith) (by linarith)]
+    ring
+  · right; right; right
+    refine ⟨past_third, tent_falls place (by linarith) below_one.le, ?_⟩
+    rw [shift_wraps_around place past_third below_one,
+      tent_rises _ (by linarith) (by linarith)]
+    ring
+
 /-- **A wave in two phases tells every place of the circle apart.** The place
 is a number in `[0, 1)`, read around the circle. The tent wave alone gives the
 same height at `place` and at `1 - place`. With the tent wave shifted by a
@@ -393,62 +487,15 @@ theorem a_wave_in_two_phases_tells_every_place_of_the_circle_apart
     first_place = second_place := by
   obtain ⟨first_nonneg, first_below_one⟩ := first_on_the_circle
   obtain ⟨second_nonneg, second_below_one⟩ := second_on_the_circle
-  have shift_stays_inside : ∀ place : ℝ, 0 ≤ place → place < 3 / 4 →
-      Int.fract (place + 1 / 4) = place + 1 / 4 := fun place nonneg below =>
-    Int.fract_eq_self.mpr ⟨by linarith, by linarith⟩
-  have shift_wraps_around : ∀ place : ℝ, 3 / 4 ≤ place → place < 1 →
-      Int.fract (place + 1 / 4) = place - 3 / 4 := by
-    intro place above below
-    rw [Int.fract_eq_iff]
-    exact ⟨by linarith, by linarith, ⟨1, by push_cast; ring⟩⟩
-  have tent_rises : ∀ place : ℝ, 0 ≤ place → place ≤ 1 / 2 → APPLY_TENT place = 2 * place := by
-    intro place nonneg below
-    simp only [APPLY_TENT, max_def]
-    split_ifs <;> linarith
-  have tent_falls : ∀ place : ℝ, 1 / 2 ≤ place → place ≤ 1 → APPLY_TENT place = 2 - 2 * place := by
-    intro place above below
-    simp only [APPLY_TENT, max_def]
-    split_ifs <;> linarith
-  -- The two waves on the four quarters of the circle.
-  have the_two_waves_on_each_quarter : ∀ place : ℝ, 0 ≤ place → place < 1 →
-      (place < 1 / 4 ∧ APPLY_TENT place = 2 * place
-          ∧ APPLY_TENT (Int.fract (place + 1 / 4)) = 2 * place + 1 / 2)
-        ∨ (1 / 4 ≤ place ∧ place < 1 / 2 ∧ APPLY_TENT place = 2 * place
-          ∧ APPLY_TENT (Int.fract (place + 1 / 4)) = 3 / 2 - 2 * place)
-        ∨ (1 / 2 ≤ place ∧ place < 3 / 4 ∧ APPLY_TENT place = 2 - 2 * place
-          ∧ APPLY_TENT (Int.fract (place + 1 / 4)) = 3 / 2 - 2 * place)
-        ∨ (3 / 4 ≤ place ∧ APPLY_TENT place = 2 - 2 * place
-          ∧ APPLY_TENT (Int.fract (place + 1 / 4)) = 2 * place - 3 / 2) := by
-    intro place nonneg below_one
-    rcases lt_or_ge place (1 / 4) with first_quarter | past_first
-    · left
-      refine ⟨first_quarter, tent_rises place nonneg (by linarith), ?_⟩
-      rw [shift_stays_inside place nonneg (by linarith),
-        tent_rises _ (by linarith) (by linarith)]
-      ring
-    rcases lt_or_ge place (1 / 2) with second_quarter | past_second
-    · right; left
-      refine ⟨past_first, second_quarter, tent_rises place nonneg second_quarter.le, ?_⟩
-      rw [shift_stays_inside place nonneg (by linarith),
-        tent_falls _ (by linarith) (by linarith)]
-      ring
-    rcases lt_or_ge place (3 / 4) with third_quarter | past_third
-    · right; right; left
-      refine ⟨past_second, third_quarter, tent_falls place past_second below_one.le, ?_⟩
-      rw [shift_stays_inside place nonneg third_quarter,
-        tent_falls _ (by linarith) (by linarith)]
-      ring
-    · right; right; right
-      refine ⟨past_third, tent_falls place (by linarith) below_one.le, ?_⟩
-      rw [shift_wraps_around place past_third below_one,
-        tent_rises _ (by linarith) (by linarith)]
-      ring
-  rcases the_two_waves_on_each_quarter first_place first_nonneg first_below_one with
+  rcases the_two_waves_on_each_quarter_of_the_circle first_place first_nonneg
+      first_below_one with
     ⟨_, first_wave, first_shifted⟩ | ⟨_, _, first_wave, first_shifted⟩
       | ⟨_, _, first_wave, first_shifted⟩ | ⟨_, first_wave, first_shifted⟩ <;>
-  rcases the_two_waves_on_each_quarter second_place second_nonneg second_below_one with
+  rcases the_two_waves_on_each_quarter_of_the_circle second_place second_nonneg
+      second_below_one with
     ⟨_, second_wave, second_shifted⟩ | ⟨_, _, second_wave, second_shifted⟩
-      | ⟨_, _, second_wave, second_shifted⟩ | ⟨_, second_wave, second_shifted⟩ <;>
+      | ⟨_, _, second_wave, second_shifted⟩ | ⟨_, second_wave,
+          second_shifted⟩ <;>
   linarith
 
 /-! ### The trained last layer, one direction at a time -/
@@ -470,7 +517,8 @@ noncomputable def GET_BEST_WEIGHT (strength decay target : ℝ) : ℝ :=
 
     PyTorch: `weight -= learning_rate * weight.grad` -/
 def TAKE_READOUT_STEP (strength decay target learning_rate weight : ℝ) : ℝ :=
-  weight - learning_rate * (2 * strength * (weight - target) + 2 * decay * weight)
+  weight - learning_rate * (2 * strength * (weight - target) +
+      2 * decay * weight)
 
 /-- **The loss of a readout weight is the loss of a linear denoiser.** With the
 weight divided by the target, the strength as the spread and the decay as the
@@ -546,7 +594,8 @@ theorem the_readout_converges_exactly_when_the_step_times_the_sharpness_is_under
     let factor := 1 - learning_rate * sharpness
     |factor| < 1 ↔ learning_rate * sharpness < 2 := by
   unfold_named_pieces
-  have product_pos : 0 < learning_rate * (2 * (strength + decay)) := by positivity
+  have product_pos : 0 < learning_rate * (2 * (strength + decay)) :=
+      by positivity
   rw [abs_lt]
   constructor
   · intro inside
@@ -623,7 +672,8 @@ theorem less_weight_decay_is_flatter_and_farther
   have target_size_pos : 0 < |target| := abs_pos.mpr there_is_a_target
   constructor
   · linarith
-  · rw [abs_div, abs_div, abs_mul, abs_of_pos strength_pos, abs_of_pos less_total_pos,
+  · rw [abs_div, abs_div, abs_mul, abs_of_pos strength_pos,
+        abs_of_pos less_total_pos,
       abs_of_pos more_total_pos, div_lt_div_iff₀ more_total_pos less_total_pos]
     nlinarith [mul_pos strength_pos target_size_pos]
 
@@ -643,7 +693,8 @@ theorem a_floor_caps_the_noise_a_direction_lets_into_its_weight
   unfold_named_pieces
   have root_strength_pos : 0 < √strength := Real.sqrt_pos.mpr strength_pos
   have root_floor_pos : 0 < √floor := Real.sqrt_pos.mpr floor_pos
-  have root_strength_squared : √strength ^ 2 = strength := Real.sq_sqrt strength_pos.le
+  have root_strength_squared : √strength ^ 2 = strength :=
+      Real.sq_sqrt strength_pos.le
   have root_floor_squared : √floor ^ 2 = floor := Real.sq_sqrt floor_pos.le
   have total_pos : 0 < strength + floor := by linarith
   constructor
@@ -667,14 +718,17 @@ theorem pruning_a_readout_direction_costs_at_most_its_strength_times_its_target_
   have not_zero : strength + decay ≠ 0 := there_is_something_to_fit.ne'
   have the_cost :
       GET_READOUT_LOSS strength decay target 0
-          - GET_READOUT_LOSS strength decay target (GET_BEST_WEIGHT strength decay target)
+          - GET_READOUT_LOSS strength decay target
+              (GET_BEST_WEIGHT strength decay target)
         = strength ^ 2 * target ^ 2 / (strength + decay) := by
     unfold GET_READOUT_LOSS GET_BEST_WEIGHT
     field_simp
     ring
   refine ⟨the_cost, ?_⟩
   rw [the_cost, div_le_iff₀ there_is_something_to_fit]
-  nlinarith [mul_nonneg (mul_nonneg the_strength_is_not_negative the_decay_is_not_negative)
+  nlinarith
+      [mul_nonneg (mul_nonneg the_strength_is_not_negative
+      the_decay_is_not_negative)
     (sq_nonneg target)]
 
 /-- **Moving a readout weight costs the curvature times the squared move.**
@@ -717,7 +771,8 @@ theorem a_rescaled_readout_weight_with_its_step_divided_by_the_scale_squared_tak
 
 /-! ### The noise in the weights, before and after the threshold -/
 
-variable {Outputs : Type*} [NormedAddCommGroup Outputs] [InnerProductSpace ℝ Outputs]
+variable {Outputs : Type*} [NormedAddCommGroup Outputs]
+    [InnerProductSpace ℝ Outputs]
 
 /-- **The noise in the weight of a feature is set by what is left of it.** Take
 the other features out of the chosen feature; `what_is_left` is orthogonal to
@@ -759,24 +814,29 @@ theorem the_noise_in_the_weight_of_a_feature_is_set_by_what_is_left_of_it
     · rw [what_is_left_is_orthogonal_to_the_others i is_chosen, mul_zero]
   have overlap_with_the_chosen :
       inner ℝ what_is_left (features chosen) = ‖what_is_left‖ ^ 2 := by
-    have the_chosen : features chosen = what_is_left + ∑ i, taken_out i • features i := by
+    have the_chosen : features chosen = what_is_left + ∑ i,
+        taken_out i • features i := by
       rw [the_others_are_taken_out]
       abel
     rw [the_chosen, inner_add_right, the_taken_out_part_is_orthogonal, add_zero,
       real_inner_self_eq_norm_sq]
   have with_the_fit :
-      inner ℝ what_is_left (∑ i, weights i • features i) = weights chosen * ‖what_is_left‖ ^ 2 := by
+      inner ℝ what_is_left (∑ i, weights i • features i) =
+          weights chosen * ‖what_is_left‖ ^ 2 := by
     rw [inner_sum, Finset.sum_eq_single chosen]
     · rw [real_inner_smul_right, overlap_with_the_chosen]
     · intro other _ is_other
-      rw [real_inner_smul_right, what_is_left_is_orthogonal_to_the_others other is_other, mul_zero]
+      rw [real_inner_smul_right, what_is_left_is_orthogonal_to_the_others other
+          is_other, mul_zero]
     · intro not_there
       exact absurd (Finset.mem_univ chosen) not_there
   have with_the_labels :
       inner ℝ what_is_left labels = weights chosen * ‖what_is_left‖ ^ 2 := by
-    have split : labels = (labels - ∑ i, weights i • features i) + ∑ i, weights i • features i := by
+    have split : labels = (labels - ∑ i, weights i • features i) + ∑ i,
+        weights i • features i := by
       abel
-    rw [split, inner_add_right, orthogonal_to_the_residual, zero_add, with_the_fit]
+    rw [split, inner_add_right, orthogonal_to_the_residual, zero_add,
+        with_the_fit]
   constructor
   · rw [real_inner_smul_left, with_the_labels]
     field_simp
@@ -802,15 +862,19 @@ theorem one_more_feature_can_only_shorten_what_is_left_of_a_feature
     ‖what_is_left_with_one_more‖ ≤ ‖what_is_left‖
       ∧ 1 / ‖what_is_left‖ ^ 2 ≤ 1 / ‖what_is_left_with_one_more‖ ^ 2 := by
   have orthogonal_to_the_difference :
-      inner ℝ what_is_left_with_one_more (what_is_left - what_is_left_with_one_more) = 0 := by
+      inner ℝ what_is_left_with_one_more (what_is_left -
+          what_is_left_with_one_more) = 0 := by
     rw [the_difference_is_made_of_the_other_features, inner_sum]
     refine Finset.sum_eq_zero fun i is_one_of_them => ?_
-    rw [real_inner_smul_right, with_one_more_it_is_orthogonal_to_them i is_one_of_them, mul_zero]
+    rw [real_inner_smul_right, with_one_more_it_is_orthogonal_to_them i
+        is_one_of_them, mul_zero]
   have pythagoras :
       ‖what_is_left‖ ^ 2
-        = ‖what_is_left_with_one_more‖ ^ 2 + ‖what_is_left - what_is_left_with_one_more‖ ^ 2 := by
+        = ‖what_is_left_with_one_more‖ ^ 2 +
+            ‖what_is_left - what_is_left_with_one_more‖ ^ 2 := by
     have split :
-        what_is_left = what_is_left_with_one_more + (what_is_left - what_is_left_with_one_more) := by
+        what_is_left = what_is_left_with_one_more +
+            (what_is_left - what_is_left_with_one_more) := by
       abel
     conv_lhs => rw [split]
     rw [norm_add_sq_real, orthogonal_to_the_difference]
@@ -821,7 +885,8 @@ theorem one_more_feature_can_only_shorten_what_is_left_of_a_feature
     linarith [sq_nonneg ‖what_is_left - what_is_left_with_one_more‖]
   have shorter : ‖what_is_left_with_one_more‖ ≤ ‖what_is_left‖ :=
     (sq_le_sq₀ (norm_nonneg _) (norm_nonneg _)).mp squares
-  have length_pos : 0 < ‖what_is_left_with_one_more‖ := norm_pos_iff.mpr something_is_left
+  have length_pos : 0 < ‖what_is_left_with_one_more‖ :=
+      norm_pos_iff.mpr something_is_left
   exact ⟨shorter, one_div_le_one_div_of_le (by positivity) squares⟩
 
 /-- **Past the threshold one more feature never lengthens the shortest
@@ -843,7 +908,8 @@ theorem past_the_threshold_one_more_feature_never_lengthens_the_shortest_weights
     rw [Fin.sum_univ_castSucc]
     simp [the_old_weights_fit])
   have the_zero_adds_no_length :
-      ∑ i, (Fin.snoc weights 0 : Fin (feature_count + 1) → ℝ) i ^ 2 = ∑ i, weights i ^ 2 := by
+      ∑ i, (Fin.snoc weights 0 : Fin (feature_count + 1) → ℝ) i ^ 2 =
+          ∑ i, weights i ^ 2 := by
     rw [Fin.sum_univ_castSucc]
     simp
   rw [the_zero_adds_no_length] at with_a_zero
@@ -931,7 +997,8 @@ theorem the_spare_weight_of_a_training_point_is_what_the_waves_left_of_its_label
     (the_floor_is_positive : 0 < floor)
     (the_point_is_fitted : wave_part + Real.sqrt floor * spare_weight = label) :
     spare_weight = (label - wave_part) / Real.sqrt floor := by
-  have the_height_is_positive : 0 < Real.sqrt floor := Real.sqrt_pos.mpr the_floor_is_positive
+  have the_height_is_positive : 0 < Real.sqrt floor :=
+      Real.sqrt_pos.mpr the_floor_is_positive
   rw [eq_div_iff the_height_is_positive.ne']
   linarith [mul_comm spare_weight (Real.sqrt floor)]
 
@@ -960,7 +1027,8 @@ theorem the_expected_squared_error_of_a_readout_weight_is_least_at_the_decay_noi
     linarith
   constructor
   · have as_one_fraction : squared_bias + variance
-        = (target ^ 2 * decay ^ 2 + noise ^ 2 * strength) / (strength + decay) ^ 2 := by
+        = (target ^ 2 * decay ^ 2 + noise ^ 2 * strength) /
+            (strength + decay) ^ 2 := by
       simp only [squared_bias, variance]
       field_simp
     rw [as_one_fraction]
@@ -1005,7 +1073,8 @@ theorem reordering_the_places_does_not_change_the_gram_matrix
   ext wave other_wave
   simp only [Matrix.mul_apply, Matrix.transpose_apply, reordered_features,
     Matrix.submatrix_apply, id_eq]
-  exact Equiv.sum_comp reorder fun place => features place wave * features place other_wave
+  exact Equiv.sum_comp reorder fun place =>
+      features place wave * features place other_wave
 
 /-- **A squeeze commutes with the whitening.** If a squeeze only reorders the
 places on the clock, then whitening the squeezed features gives the whitened
@@ -1032,7 +1101,8 @@ theorems above apply to it. -/
 theorem a_squeeze_by_a_factor_with_an_inverse_reorders_the_clock
     {clock_size : ℕ}
     (factor : (ZMod clock_size)ˣ) :
-    let squeeze : ZMod clock_size → ZMod clock_size := fun place => factor * place
+    let squeeze : ZMod clock_size → ZMod clock_size :=
+        fun place => factor * place
     Function.Bijective squeeze := by
   intro squeeze
   exact (Units.mulLeft factor).bijective

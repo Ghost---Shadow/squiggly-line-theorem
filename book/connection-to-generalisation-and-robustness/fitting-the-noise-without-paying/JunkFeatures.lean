@@ -76,12 +76,14 @@ theorem a_kernel_with_a_floor_shrinks_what_it_solves_for
     simp
   · have length_pos : 0 < ‖weights‖ :=
       lt_of_le_of_ne (norm_nonneg _) (Ne.symm weights_are_zero)
-    have cauchy_schwarz : ⟪kernel weights, weights⟫ ≤ ‖kernel weights‖ * ‖weights‖ :=
+    have cauchy_schwarz : ⟪kernel weights, weights⟫ ≤
+        ‖kernel weights‖ * ‖weights‖ :=
       real_inner_le_norm _ _
     have floor_bound := strength_is_at_least_the_floor weights
     have squared : floor * ‖weights‖ ^ 2 ≤ ‖kernel weights‖ * ‖weights‖ :=
       le_trans floor_bound cauchy_schwarz
-    have divided : ‖weights‖ * floor * ‖weights‖ ≤ ‖kernel weights‖ * ‖weights‖ := by
+    have divided : ‖weights‖ * floor * ‖weights‖ ≤
+        ‖kernel weights‖ * ‖weights‖ := by
       nlinarith
     exact le_of_mul_le_mul_right divided length_pos
 

@@ -136,6 +136,153 @@ theorem adding_one_more_ramp
   rw [INTERPOLATE_WITH_RELU, Finset.sum_range_succ, INTERPOLATE_WITH_RELU,
     add_assoc]
 
+/-- The model changes by at most one piece width of slope from the last grid
+point to an input inside the next piece. -/
+private lemma the_model_moves_little_from_the_last_grid_point
+    (slope_is_bounded :
+      ∀ input other_input,
+        |model input - model other_input|
+          ≤ slope_limit * |input - other_input|)
+    {ramp_count : ℕ}
+    {input : ℝ}
+    (offset_nonneg : 0 ≤ input - ramp_count / piece_count)
+    (offset_le_width : input - ramp_count / piece_count ≤ 1 / piece_count) :
+    let grid_value_error := |model (ramp_count / piece_count) - model input|
+    let one_piece_change := slope_limit * (1 / piece_count)
+    grid_value_error ≤ one_piece_change := by
+  unfold_named_pieces
+  have slope_limit_nonneg := slope_nonneg slope_is_bounded
+  calc |model (ramp_count / piece_count) - model input|
+      ≤ slope_limit * |(ramp_count : ℝ) / piece_count - input| :=
+        slope_is_bounded _ _
+    _ = slope_limit * (input - ramp_count / piece_count) := by
+        rw [abs_sub_comm, abs_of_nonneg offset_nonneg]
+    _ ≤ slope_limit * (1 / piece_count) :=
+        mul_le_mul_of_nonneg_left offset_le_width slope_limit_nonneg
+
+/-- The model changes by at most one piece width of slope across one piece. -/
+private lemma the_model_moves_little_across_one_piece
+    (slope_is_bounded :
+      ∀ input other_input,
+        |model input - model other_input|
+          ≤ slope_limit * |input - other_input|)
+    (piece_count_pos : (0 : ℝ) < piece_count)
+    (ramp_count : ℕ) :
+    let change_across_piece :=
+      |model (((ramp_count : ℝ) + 1) / piece_count)
+        - model (ramp_count / piece_count)|
+    let one_piece_change := slope_limit * (1 / piece_count)
+    change_across_piece ≤ one_piece_change := by
+  unfold_named_pieces
+  have piece_width_pos : 0 < 1 / (piece_count : ℝ) :=
+    one_div_pos.mpr piece_count_pos
+  calc |model (((ramp_count : ℝ) + 1) / piece_count)
+        - model (ramp_count / piece_count)|
+      ≤ slope_limit
+        * |((ramp_count : ℝ) + 1) / piece_count
+          - ramp_count / piece_count| :=
+        slope_is_bounded _ _
+    _ = slope_limit * (1 / piece_count) := by
+        rw [add_div, add_sub_cancel_left, abs_of_pos piece_width_pos]
+
+/-- Part of the way across the new piece, the new ramp adds at most one piece
+width of slope. -/
+private lemma the_new_ramp_adds_little_inside_its_piece
+    (slope_is_bounded :
+      ∀ input other_input,
+        |model input - model other_input|
+          ≤ slope_limit * |input - other_input|)
+    (piece_count_pos : (0 : ℝ) < piece_count)
+    {ramp_count : ℕ}
+    {input : ℝ}
+    (offset_nonneg : 0 ≤ input - ramp_count / piece_count)
+    (offset_le_width : input - ramp_count / piece_count ≤ 1 / piece_count) :
+    let ramp_term :=
+      piece_count * (model (((ramp_count : ℝ) + 1) / piece_count)
+          - model (ramp_count / piece_count))
+        * (input - ramp_count / piece_count)
+    let one_piece_change := slope_limit * (1 / piece_count)
+    |ramp_term| ≤ one_piece_change := by
+  unfold_named_pieces
+  have slope_limit_nonneg := slope_nonneg slope_is_bounded
+  have piece_width_pos : 0 < 1 / (piece_count : ℝ) :=
+    one_div_pos.mpr piece_count_pos
+  have change_across_piece :
+      |model (((ramp_count : ℝ) + 1) / piece_count)
+        - model (ramp_count / piece_count)|
+        ≤ slope_limit * (1 / piece_count) :=
+    the_model_moves_little_across_one_piece slope_is_bounded piece_count_pos
+      ramp_count
+  rw [abs_mul, abs_mul, abs_of_pos piece_count_pos,
+    abs_of_nonneg offset_nonneg]
+  calc piece_count * |model (((ramp_count : ℝ) + 1) / piece_count)
+          - model (ramp_count / piece_count)|
+        * (input - ramp_count / piece_count)
+      ≤ piece_count * (slope_limit * (1 / piece_count))
+          * (1 / piece_count) :=
+        mul_le_mul (mul_le_mul_of_nonneg_left change_across_piece
+            piece_count_pos.le)
+          offset_le_width offset_nonneg
+          (mul_nonneg piece_count_pos.le
+            (mul_nonneg slope_limit_nonneg piece_width_pos.le))
+    _ = slope_limit * (1 / piece_count) := by
+        field_simp
+
+/-- Inside the new piece the network stays within two piece widths of slope
+of the model. -/
+private lemma the_network_is_close_inside_the_new_piece
+    (slope_is_bounded :
+      ∀ input other_input,
+        |model input - model other_input|
+          ≤ slope_limit * |input - other_input|)
+    (piece_count_pos : (0 : ℝ) < piece_count)
+    {ramp_count : ℕ}
+    {input : ℝ}
+    (offset_nonneg : 0 ≤ input - ramp_count / piece_count)
+    (offset_le_width : input - ramp_count / piece_count ≤ 1 / piece_count) :
+    let ramp_term :=
+      piece_count * (model (((ramp_count : ℝ) + 1) / piece_count)
+          - model (ramp_count / piece_count))
+        * (input - ramp_count / piece_count)
+    let network_error :=
+      |model (ramp_count / piece_count) + ramp_term - model input|
+    let error_bound := 2 * slope_limit / piece_count
+    network_error ≤ error_bound := by
+  unfold_named_pieces
+  have grid_value_error :
+      |model (ramp_count / piece_count) - model input|
+        ≤ slope_limit * (1 / piece_count) :=
+    the_model_moves_little_from_the_last_grid_point slope_is_bounded
+      offset_nonneg offset_le_width
+  have ramp_term_size :
+      |piece_count * (model (((ramp_count : ℝ) + 1) / piece_count)
+          - model (ramp_count / piece_count))
+        * (input - ramp_count / piece_count)|
+        ≤ slope_limit * (1 / piece_count) :=
+    the_new_ramp_adds_little_inside_its_piece slope_is_bounded piece_count_pos
+      offset_nonneg offset_le_width
+  calc |model (ramp_count / piece_count)
+          + piece_count * (model (((ramp_count : ℝ) + 1) / piece_count)
+            - model (ramp_count / piece_count))
+            * (input - ramp_count / piece_count)
+          - model input|
+      = |(model (ramp_count / piece_count) - model input)
+          + piece_count * (model (((ramp_count : ℝ) + 1) / piece_count)
+            - model (ramp_count / piece_count))
+            * (input - ramp_count / piece_count)| := by
+        congr 1
+        ring
+    _ ≤ |model (ramp_count / piece_count) - model input|
+          + |piece_count
+            * (model (((ramp_count : ℝ) + 1) / piece_count)
+              - model (ramp_count / piece_count))
+            * (input - ramp_count / piece_count)| :=
+        abs_add_le _ _
+    _ ≤ slope_limit * (1 / piece_count)
+          + slope_limit * (1 / piece_count) :=
+        add_le_add grid_value_error ramp_term_size
+    _ = 2 * slope_limit / piece_count := by ring
+
 /-- **Piece by piece.** After `ramp_count` ramps the network is within
 `2 * slope_limit / piece_count` of `model` on the first `ramp_count` pieces,
 and sits exactly on `model (ramp_count / piece_count)` beyond them. -/
@@ -180,7 +327,8 @@ theorem ramps_follow_the_function_piece_by_piece
       rcases le_total input (ramp_count / piece_count) with
         input_in_covered | input_in_new_piece
       · -- The new ramp is still flat here, so nothing changes.
-        rw [adding_one_more_ramp, ramp_is_zero_before_its_piece piece_count_pos input_in_covered,
+        rw [adding_one_more_ramp,
+          ramp_is_zero_before_its_piece piece_count_pos input_in_covered,
           mul_zero, add_zero]
         exact close_on_covered input input_nonneg input_in_covered
       · -- Inside the new piece the old network is flat, and the new ramp
@@ -191,71 +339,10 @@ theorem ramps_follow_the_function_piece_by_piece
             input - ramp_count / piece_count ≤ 1 / piece_count := by
           rw [add_div] at input_le_end
           linarith
-        have old_value_error :
-            |model (ramp_count / piece_count) - model input|
-              ≤ slope_limit * (1 / piece_count) :=
-          calc |model (ramp_count / piece_count) - model input|
-              ≤ slope_limit * |(ramp_count : ℝ) / piece_count - input| :=
-                slope_is_bounded _ _
-            _ = slope_limit * (input - ramp_count / piece_count) := by
-                rw [abs_sub_comm, abs_of_nonneg offset_nonneg]
-            _ ≤ slope_limit * (1 / piece_count) :=
-                mul_le_mul_of_nonneg_left offset_le_width slope_limit_nonneg
-        have step_size :
-            |model (((ramp_count : ℝ) + 1) / piece_count)
-              - model (ramp_count / piece_count)|
-              ≤ slope_limit * (1 / piece_count) :=
-          calc |model (((ramp_count : ℝ) + 1) / piece_count)
-                - model (ramp_count / piece_count)|
-              ≤ slope_limit
-                * |((ramp_count : ℝ) + 1) / piece_count
-                  - ramp_count / piece_count| :=
-                slope_is_bounded _ _
-            _ = slope_limit * (1 / piece_count) := by
-                rw [add_div, add_sub_cancel_left,
-                  abs_of_pos piece_width_pos]
-        have ramp_term_size :
-            |piece_count * (model (((ramp_count : ℝ) + 1) / piece_count)
-                - model (ramp_count / piece_count))
-              * (input - ramp_count / piece_count)|
-              ≤ slope_limit * (1 / piece_count) := by
-          rw [abs_mul, abs_mul, abs_of_pos piece_count_pos,
-            abs_of_nonneg offset_nonneg]
-          calc piece_count * |model (((ramp_count : ℝ) + 1) / piece_count)
-                  - model (ramp_count / piece_count)|
-                * (input - ramp_count / piece_count)
-              ≤ piece_count * (slope_limit * (1 / piece_count))
-                  * (1 / piece_count) :=
-                mul_le_mul (mul_le_mul_of_nonneg_left step_size
-                    piece_count_pos.le)
-                  offset_le_width offset_nonneg
-                  (mul_nonneg piece_count_pos.le
-                    (mul_nonneg slope_limit_nonneg piece_width_pos.le))
-            _ = slope_limit * (1 / piece_count) := by
-                field_simp
         rw [adding_one_more_ramp, flat_beyond input input_in_new_piece,
           ramp_rises_inside_its_piece input_in_new_piece input_le_end]
-        calc |model (ramp_count / piece_count)
-                + piece_count * (model (((ramp_count : ℝ) + 1) / piece_count)
-                  - model (ramp_count / piece_count))
-                  * (input - ramp_count / piece_count)
-                - model input|
-            = |(model (ramp_count / piece_count) - model input)
-                + piece_count * (model (((ramp_count : ℝ) + 1) / piece_count)
-                  - model (ramp_count / piece_count))
-                  * (input - ramp_count / piece_count)| := by
-              congr 1
-              ring
-          _ ≤ |model (ramp_count / piece_count) - model input|
-                + |piece_count
-                  * (model (((ramp_count : ℝ) + 1) / piece_count)
-                    - model (ramp_count / piece_count))
-                  * (input - ramp_count / piece_count)| :=
-              abs_add_le _ _
-          _ ≤ slope_limit * (1 / piece_count)
-                + slope_limit * (1 / piece_count) :=
-              add_le_add old_value_error ramp_term_size
-          _ = 2 * slope_limit / piece_count := by ring
+        exact the_network_is_close_inside_the_new_piece slope_is_bounded
+          piece_count_pos offset_nonneg offset_le_width
     · -- Beyond the new piece the new ramp is at full height, which lands the
       -- network exactly on the next grid value.
       intro input input_after_new_piece
@@ -264,7 +351,8 @@ theorem ramps_follow_the_function_piece_by_piece
         rw [add_div] at input_after_new_piece
         linarith
       rw [adding_one_more_ramp, flat_beyond input input_after_covered,
-        ramp_stays_at_full_height_after_its_piece piece_count_pos input_after_new_piece]
+        ramp_stays_at_full_height_after_its_piece piece_count_pos
+          input_after_new_piece]
       field_simp
       ring
 
@@ -284,8 +372,11 @@ theorem relu_network_close
     let error_bound := 2 * slope_limit / piece_count  -- from `ramps_follow_the_function_piece_by_piece`
     approximation_error ≤ error_bound := by
   unfold_named_pieces
-  exact (ramps_follow_the_function_piece_by_piece slope_is_bounded piece_count_pos piece_count).1
-    input input_nonneg (by rwa [div_self piece_count_pos.ne'])
+  have network_follows_the_model :=
+    ramps_follow_the_function_piece_by_piece slope_is_bounded piece_count_pos
+      piece_count
+  exact network_follows_the_model.1 input input_nonneg
+    (by rwa [div_self piece_count_pos.ne'])
 
 /-- **Universal approximation.** A function on `[0, 1]` with slope at most
 `slope_limit` is within any `tolerance > 0` of a ReLU network with one hidden

@@ -5,6 +5,8 @@ For a model that is linear in its weights:
 * `residual_on_the_line_between_two_settings` : on the straight line between two settings of the
   weights, the error is the matching blend of the two errors.
 * `line_between_two_fits_is_all_fits` : the line between two fits is all fits.
+* `a_blend_is_no_larger_than_the_larger_of_the_two` : the size of a blend is at
+  most the larger of the two sizes;
 * `no_barrier` : the error on the line is never larger than at the worse end.
 
 For the smallest model with depth, output `first_weight * second_weight`:
@@ -21,6 +23,35 @@ import «connection-to-the-wind-tunnel».«wind-tunnel-and-polarizers».LinearMo
 namespace SquigglyLine
 
 /-! ### Linear in the weights: one flat valley -/
+
+/-- **A blend is no larger than the larger of the two.** The size of
+`(1 - fraction) • first + fraction • second` is at most the larger of the two
+sizes. -/
+theorem a_blend_is_no_larger_than_the_larger_of_the_two
+    {Space : Type*} [NormedAddCommGroup Space] [NormedSpace ℝ Space]
+    (first second : Space)
+    {fraction : ℝ}
+    (fraction_nonneg : 0 ≤ fraction)
+    (fraction_le_one : fraction ≤ 1) :
+    let blend       := (1 - fraction) • first + fraction • second
+    let larger_size := max ‖first‖ ‖second‖
+    ‖blend‖ ≤ larger_size := by
+  unfold_named_pieces
+  -- The size of a blend is at most the blend of the sizes, and a blend of two
+  -- numbers is at most the larger of them.
+  calc ‖(1 - fraction) • first + fraction • second‖
+      ≤ ‖(1 - fraction) • first‖ + ‖fraction • second‖ := norm_add_le _ _
+    _ = (1 - fraction) * ‖first‖ + fraction * ‖second‖ := by
+        rw [norm_smul, norm_smul,
+          Real.norm_of_nonneg (sub_nonneg.mpr fraction_le_one),
+          Real.norm_of_nonneg fraction_nonneg]
+    _ ≤ (1 - fraction) * max ‖first‖ ‖second‖
+        + fraction * max ‖first‖ ‖second‖ :=
+        add_le_add
+          (mul_le_mul_of_nonneg_left (le_max_left _ _)
+            (sub_nonneg.mpr fraction_le_one))
+          (mul_le_mul_of_nonneg_left (le_max_right _ _) fraction_nonneg)
+    _ = max ‖first‖ ‖second‖ := by ring
 
 section Linear
 
@@ -78,28 +109,8 @@ theorem no_barrier
           + fraction • GET_RESIDUAL predict labels end_weights :=
     residual_on_the_line_between_two_settings predict labels start_weights end_weights fraction
   rw [error_is_blend]
-  -- The size of a blend is at most the blend of the sizes, and a blend of two
-  -- numbers is at most the larger of them.
-  calc ‖(1 - fraction) • GET_RESIDUAL predict labels start_weights
-        + fraction • GET_RESIDUAL predict labels end_weights‖
-      ≤ ‖(1 - fraction) • GET_RESIDUAL predict labels start_weights‖
-        + ‖fraction • GET_RESIDUAL predict labels end_weights‖ :=
-        norm_add_le _ _
-    _ = (1 - fraction) * ‖GET_RESIDUAL predict labels start_weights‖
-        + fraction * ‖GET_RESIDUAL predict labels end_weights‖ := by
-        rw [norm_smul, norm_smul,
-          Real.norm_of_nonneg (sub_nonneg.mpr fraction_le_one),
-          Real.norm_of_nonneg fraction_nonneg]
-    _ ≤ (1 - fraction) * max ‖GET_RESIDUAL predict labels start_weights‖
-            ‖GET_RESIDUAL predict labels end_weights‖
-        + fraction * max ‖GET_RESIDUAL predict labels start_weights‖
-            ‖GET_RESIDUAL predict labels end_weights‖ :=
-        add_le_add
-          (mul_le_mul_of_nonneg_left (le_max_left _ _)
-            (sub_nonneg.mpr fraction_le_one))
-          (mul_le_mul_of_nonneg_left (le_max_right _ _) fraction_nonneg)
-    _ = max ‖GET_RESIDUAL predict labels start_weights‖
-          ‖GET_RESIDUAL predict labels end_weights‖ := by ring
+  exact a_blend_is_no_larger_than_the_larger_of_the_two _ _ fraction_nonneg
+    fraction_le_one
 
 end Linear
 

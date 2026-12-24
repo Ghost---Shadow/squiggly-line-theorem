@@ -78,6 +78,50 @@ theorem overlaps_of_one_arrow_with_all_arrows
   rw [← add_sum_erase _ _ (mem_univ this_class),
     real_inner_self_eq_norm_sq, arrows_have_length_one this_class, one_pow]
 
+/-- The other classes are one fewer than the classes, as a real number. -/
+theorem there_is_one_fewer_other_class_than_classes
+    (this_class : Classes) :
+    let other_classes     := (univ : Finset Classes).erase this_class
+    let other_class_count : ℝ := other_classes.card
+    let class_count : ℝ   := Fintype.card Classes
+    other_class_count = class_count - 1 := by
+  unfold_named_pieces
+  have other_count_add_one :
+      (((univ : Finset Classes).erase this_class).card : ℝ) + 1
+        = Fintype.card Classes :=
+    all_classes_but_one this_class
+  linarith
+
+/-- If every pair of arrows has overlap at most `overlap_limit`, one arrow's
+overlaps with all the arrows add up to at most
+`1 + (class_count - 1) * overlap_limit`. -/
+theorem overlaps_of_one_arrow_are_at_most_one_plus_the_limit_for_each_other
+    {arrows : ClassArrows Classes Space}
+    (arrows_have_length_one : ∀ this_class, ‖arrows this_class‖ = 1)
+    {overlap_limit : ℝ}
+    (overlaps_at_most_limit :
+      ∀ this_class other_class, this_class ≠ other_class →
+        inner ℝ (arrows this_class) (arrows other_class) ≤ overlap_limit)
+    (this_class : Classes) :
+    let class_count : ℝ  := Fintype.card Classes
+    let overlap_with_all := ∑ j, inner ℝ (arrows this_class) (arrows j)
+    overlap_with_all ≤ 1 + (class_count - 1) * overlap_limit := by
+  unfold_named_pieces
+  have others_at_most_limit :
+      ∑ j ∈ (univ : Finset Classes).erase this_class,
+          inner ℝ (arrows this_class) (arrows j)
+        ≤ ∑ _j ∈ (univ : Finset Classes).erase this_class, overlap_limit :=
+    sum_le_sum fun other_class other_class_is_another =>
+      overlaps_at_most_limit this_class other_class
+        (ne_of_mem_erase other_class_is_another).symm
+  have other_count :
+      (((univ : Finset Classes).erase this_class).card : ℝ)
+        = Fintype.card Classes - 1 :=
+    there_is_one_fewer_other_class_than_classes this_class
+  rw [sum_const, nsmul_eq_mul, other_count] at others_at_most_limit
+  rw [overlaps_of_one_arrow_with_all_arrows arrows_have_length_one this_class]
+  linarith
+
 /-- If every pair of arrows has overlap at most `overlap_limit`, their sum is
 short. -/
 theorem sum_of_arrows_is_short_when_overlaps_are_small
@@ -98,25 +142,9 @@ theorem sum_of_arrows_is_short_when_overlaps_are_small
       ≤ ∑ _i : Classes,
           (1 + (Fintype.card Classes - 1) * overlap_limit) := by
         -- Bound the overlaps of one arrow at a time.
-        refine sum_le_sum fun this_class _ => ?_
-        have others_at_most_limit :
-            ∑ j ∈ (univ : Finset Classes).erase this_class,
-                inner ℝ (arrows this_class) (arrows j)
-              ≤ ∑ _j ∈ (univ : Finset Classes).erase this_class,
-                  overlap_limit :=
-          sum_le_sum fun other_class other_class_is_another =>
-            overlaps_at_most_limit this_class other_class
-              (ne_of_mem_erase other_class_is_another).symm
-        have other_count_add_one :
-            (((univ : Finset Classes).erase this_class).card : ℝ) + 1
-              = Fintype.card Classes :=
-          all_classes_but_one this_class
-        rw [sum_const, nsmul_eq_mul,
-          show (((univ : Finset Classes).erase this_class).card : ℝ)
-              = Fintype.card Classes - 1 by linarith]
-          at others_at_most_limit
-        rw [overlaps_of_one_arrow_with_all_arrows arrows_have_length_one this_class]
-        linarith
+        exact sum_le_sum fun this_class _ =>
+          overlaps_of_one_arrow_are_at_most_one_plus_the_limit_for_each_other
+            arrows_have_length_one overlaps_at_most_limit this_class
     _ = Fintype.card Classes
           * (1 + (Fintype.card Classes - 1) * overlap_limit) := by
         rw [sum_const, card_univ, nsmul_eq_mul]
@@ -152,6 +180,35 @@ theorem simplex_is_as_far_apart_as_arrows_get
     mul_neg_of_pos_of_neg class_count_pos overlaps_of_one_arrow_neg
   linarith [sq_nonneg ‖∑ i, arrows i‖]
 
+/-- If every pair of arrows has overlap exactly `overlap`, one arrow's
+overlaps with all the arrows add up to `1 + (class_count - 1) * overlap`. -/
+theorem overlaps_of_one_arrow_when_evenly_spread
+    {arrows : ClassArrows Classes Space}
+    (arrows_have_length_one : ∀ this_class, ‖arrows this_class‖ = 1)
+    {overlap : ℝ}
+    (overlaps_all_equal :
+      ∀ this_class other_class, this_class ≠ other_class →
+        inner ℝ (arrows this_class) (arrows other_class) = overlap)
+    (this_class : Classes) :
+    let class_count : ℝ  := Fintype.card Classes
+    let overlap_with_all := ∑ j, inner ℝ (arrows this_class) (arrows j)
+    overlap_with_all = 1 + (class_count - 1) * overlap := by
+  unfold_named_pieces
+  have others_all_equal :
+      ∑ j ∈ (univ : Finset Classes).erase this_class,
+          inner ℝ (arrows this_class) (arrows j)
+        = ∑ _j ∈ (univ : Finset Classes).erase this_class, overlap :=
+    sum_congr rfl fun other_class other_class_is_another =>
+      overlaps_all_equal this_class other_class
+        (ne_of_mem_erase other_class_is_another).symm
+  have other_count :
+      (((univ : Finset Classes).erase this_class).card : ℝ)
+        = Fintype.card Classes - 1 :=
+    there_is_one_fewer_other_class_than_classes this_class
+  rw [sum_const, nsmul_eq_mul, other_count] at others_all_equal
+  rw [overlaps_of_one_arrow_with_all_arrows arrows_have_length_one this_class,
+    others_all_equal]
+
 /-- If every pair of arrows has overlap exactly `overlap`, the squared length
 of their sum is `class_count * (1 + (class_count - 1) * overlap)`. -/
 theorem squared_length_of_sum_of_evenly_spread_arrows
@@ -171,25 +228,9 @@ theorem squared_length_of_sum_of_evenly_spread_arrows
   calc ∑ i, ∑ j, inner ℝ (arrows i) (arrows j)
       = ∑ _i : Classes, (1 + (Fintype.card Classes - 1) * overlap) := by
         -- Add up the overlaps of one arrow at a time.
-        refine sum_congr rfl fun this_class _ => ?_
-        have others_all_equal :
-            ∑ j ∈ (univ : Finset Classes).erase this_class,
-                inner ℝ (arrows this_class) (arrows j)
-              = ∑ _j ∈ (univ : Finset Classes).erase this_class,
-                  overlap :=
-          sum_congr rfl fun other_class other_class_is_another =>
-            overlaps_all_equal this_class other_class
-              (ne_of_mem_erase other_class_is_another).symm
-        have other_count_add_one :
-            (((univ : Finset Classes).erase this_class).card : ℝ) + 1
-              = Fintype.card Classes :=
-          all_classes_but_one this_class
-        rw [sum_const, nsmul_eq_mul,
-          show (((univ : Finset Classes).erase this_class).card : ℝ)
-              = Fintype.card Classes - 1 by linarith]
-          at others_all_equal
-        rw [overlaps_of_one_arrow_with_all_arrows arrows_have_length_one this_class,
-          others_all_equal]
+        exact sum_congr rfl fun this_class _ =>
+          overlaps_of_one_arrow_when_evenly_spread arrows_have_length_one
+            overlaps_all_equal this_class
     _ = Fintype.card Classes
           * (1 + (Fintype.card Classes - 1) * overlap) := by
         rw [sum_const, card_univ, nsmul_eq_mul]
@@ -222,12 +263,11 @@ theorem farthest_apart_arrangement_is_the_centred_one
     rw [sum_is_zero, norm_zero] at squared_length_of_sum
     have overlaps_of_one_arrow_zero :
         1 + (Fintype.card Classes - 1) * overlap = 0 := by
-      rcases mul_eq_zero.mp
-        (by linarith : (Fintype.card Classes : ℝ)
-          * (1 + (Fintype.card Classes - 1) * overlap) = 0)
-        with class_count_zero | overlaps_zero
-      · linarith
-      · exact overlaps_zero
+      have product_is_zero :
+          (Fintype.card Classes : ℝ)
+            * (1 + (Fintype.card Classes - 1) * overlap) = 0 := by
+        linarith
+      exact (mul_eq_zero.mp product_is_zero).resolve_left class_count_pos.ne'
     linarith
   · -- At the limit the squared length of the sum is zero.
     intro overlap_at_limit

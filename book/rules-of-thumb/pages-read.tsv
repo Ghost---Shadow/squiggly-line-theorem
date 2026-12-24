@@ -2,7 +2,7 @@
 README.md	d9bceb2da9e7	the contents page of the book
 front-and-back-matter/preface/README.md	49055381182b	the preface: what the book is and how it was made
 front-and-back-matter/preliminaries/README.md	cffdc72de055	definitions and notation only; the rules that use them cite the chapters
-the-squiggly-line-theorem/the-sine/README.md	1161c63c1e36	
+the-squiggly-line-theorem/the-sine/README.md	a811ab4cfaed	
 the-squiggly-line-theorem/a-model-that-learns/README.md	88fdf822eb66	it restates the claims of the theorem for sines (and the width theorem of the blind loss) for a sum of sines that trains; the rule about scaling output weights by 1/width is already in the checklist
 the-squiggly-line-theorem/two-distances/README.md	c0e99b68614f	
 the-squiggly-line-theorem/slope/README.md	78b5315fd375	
@@ -13,7 +13,7 @@ connection-to-egg-cartons/the-egg-carton/README.md	9b60a846a566
 connection-to-egg-cartons/hyper-egg-carton-reach/README.md	40be61cda3b8	
 connection-to-egg-cartons/the-egg-carton-transformer/README.md	62bb89d28a8d	
 connection-to-egg-cartons/double-descent-egg-carton/README.md	a116972d472a	
-connection-to-the-wind-tunnel/folds/README.md	12af028ab5dc	
+connection-to-the-wind-tunnel/folds/README.md	0dc48a203928	
 connection-to-the-wind-tunnel/wind-tunnel-and-polarizers/README.md	6471f57089cb	
 connection-to-the-wind-tunnel/fourier-and-relu-bridge/README.md	aa38e01594cc	
 connection-to-the-wind-tunnel/relu-tent-families/README.md	6b7fe16cbb45	
@@ -31,9 +31,9 @@ fundamentals-classification/classification/README.md	fb159c0d8abd
 fundamentals-classification/cross-entropy/README.md	fd653ab8bb48	
 fundamentals-depth-against-width/depth-against-width/README.md	6fdd38853a5a	
 fundamentals-signals-through-depth/signals-through-depth/README.md	950c63983b84	
-fundamentals-the-shortest-trip/the-shortest-trip/README.md	cc3e741b1fdd	
+fundamentals-the-shortest-trip/the-shortest-trip/README.md	3d049212556d	
 fundamentals-the-shortest-trip/least-action/README.md	4e9d7eece13a	
-fundamentals-strong-directions-first/strong-directions-first/README.md	824b73d61e46	
+fundamentals-strong-directions-first/strong-directions-first/README.md	adfca19ea1bf	
 fundamentals-strong-directions-first/spectral-bias/README.md	2ea12eba8d5d	
 fundamentals-bias-and-variance/bias-and-variance/README.md	2f381ff66b75	
 fundamentals-bias-and-variance/bias-variance/README.md	8d134d43944f	

@@ -17,6 +17,7 @@ Convolution, stride and upsampling.
 | `APPLY_CONVOLUTION`   | one convolution layer on a signal                 |
 
 Theorems: `convolution_slope_is_at_most_summed_kernel`, `convolution_reads_only_under_its_kernel`,
+`convolution_stack_reads_only_its_exact_window`,
 `convolution_stack_reads_only_its_window`, `stride_is_squeezing`, `upsampling_is_squeezing_by_one_half`,
 `squeezing_twice_multiplies_the_factors`, `stride_after_upsampling_gives_the_signal_back`, `stride_doubles_the_slope`.
 -/
@@ -102,48 +103,13 @@ theorem convolution_reads_only_under_its_kernel
   rw [signals_agree (position + j) (Nat.le_add_right position j)
     (Nat.add_lt_add_left (Finset.mem_range.mp j_in_range) position)]
 
-/-- **After `layer_count` layers an output sees only the inputs within
-`layer_count * kernel_width` of it.** Two signals that agree on that window
-give the same output there, whatever they do elsewhere. -/
-theorem convolution_stack_reads_only_its_window
-    (kernel_width : ℕ)
-    (kernel : Kernel)
-    (layer_count : ℕ) :
-    let window_size := layer_count * kernel_width  -- each layer reaches `kernel_width` further
-    ∀ {signal : Signal} {other_signal : Signal} {position : ℕ},
-      let signals_agree := ∀ index, position ≤ index →
-        index ≤ position + window_size → signal index = other_signal index
-      let output       :=
-        (APPLY_CONVOLUTION kernel_width kernel)^[layer_count] signal position
-      let other_output :=
-        (APPLY_CONVOLUTION kernel_width kernel)^[layer_count] other_signal
-          position
-      signals_agree → output = other_output := by
-  unfold_named_pieces
-  induction layer_count with
-  | zero =>
-    intro signal other_signal position signals_agree
-    exact signals_agree position le_rfl (by omega)
-  | succ layer_count earlier_layers_congr =>
-    intro signal other_signal position signals_agree
-    rw [Function.iterate_succ_apply', Function.iterate_succ_apply']
-    refine convolution_reads_only_under_its_kernel kernel_width kernel
-      fun index index_ge index_lt => ?_
-    -- The window of one more layer is the earlier window plus the kernel.
-    have window_split :
-        (layer_count + 1) * kernel_width
-          = layer_count * kernel_width + kernel_width := by
-      ring
-    exact earlier_layers_congr fun other_index other_ge other_le =>
-      signals_agree other_index (by omega) (by omega)
-
 /-- **The window, one position tighter per layer.** A kernel of width
 `kernel_width` reads its own position and the `kernel_width - 1` after it.
 So each layer reaches `kernel_width - 1` further, and after `layer_count`
 layers an output depends only on the inputs from its position up to
 `layer_count * (kernel_width - 1)` beyond it. That is
 `layer_count * (kernel_width - 1) + 1` positions, which is the reach the
-notebook of the chapter “Convolution” measured. `convolution_stack_reads_only_its_window` above allows a
+notebook of the chapter “Convolution” measured. `convolution_stack_reads_only_its_window` below allows a
 wider window and is a consequence of this one. -/
 theorem convolution_stack_reads_only_its_exact_window
     (kernel_width : ℕ)
@@ -178,6 +144,35 @@ theorem convolution_stack_reads_only_its_exact_window
       ring
     exact earlier_layers_congr fun other_index other_ge other_le =>
       signals_agree other_index (by omega) (by omega)
+
+/-- **After `layer_count` layers an output sees only the inputs within
+`layer_count * kernel_width` of it.** Two signals that agree on that window
+give the same output there, whatever they do elsewhere. -/
+theorem convolution_stack_reads_only_its_window
+    (kernel_width : ℕ)
+    (kernel : Kernel)
+    (layer_count : ℕ) :
+    let window_size := layer_count * kernel_width  -- each layer reaches `kernel_width` further
+    ∀ {signal : Signal} {other_signal : Signal} {position : ℕ},
+      let signals_agree := ∀ index, position ≤ index →
+        index ≤ position + window_size → signal index = other_signal index
+      let output       :=
+        (APPLY_CONVOLUTION kernel_width kernel)^[layer_count] signal position
+      let other_output :=
+        (APPLY_CONVOLUTION kernel_width kernel)^[layer_count] other_signal
+          position
+      signals_agree → output = other_output := by
+  unfold_named_pieces
+  intro signal other_signal position signals_agree
+  -- The exact window is inside this one, as `kernel_width - 1 ≤ kernel_width`.
+  have exact_window :=
+    @convolution_stack_reads_only_its_exact_window kernel_width kernel
+      layer_count signal other_signal position
+  simp only at exact_window
+  refine exact_window fun index index_ge index_le =>
+    signals_agree index index_ge (index_le.trans ?_)
+  exact Nat.add_le_add_left
+    (Nat.mul_le_mul_left _ (Nat.sub_le kernel_width 1)) _
 
 variable {model : RealFunction}
 

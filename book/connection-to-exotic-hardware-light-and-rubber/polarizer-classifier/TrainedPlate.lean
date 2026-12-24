@@ -117,6 +117,25 @@ noncomputable abbrev LEFT_CIRCULAR_LIGHT : ComplexLight := (1, Complex.I)
 /-- Circular light of the opposite handedness. Python: `(1, -1j)`. -/
 noncomputable abbrev RIGHT_CIRCULAR_LIGHT : ComplexLight := (1, -Complex.I)
 
+/-- The wave of twice an angle, `exp(2θi)`, written with the cosine and the
+sine of the angle itself. -/
+theorem the_wave_of_twice_an_angle_is_written_with_its_cosine_and_sine
+    (axis_angle : ℝ) :
+    let wave : ℂ := Complex.exp (2 * axis_angle * Complex.I)
+    let written_out : ℂ :=
+      (2 * (cos axis_angle : ℝ) ^ 2 - 1)
+        + 2 * (sin axis_angle : ℝ) * (cos axis_angle : ℝ) * Complex.I
+    wave = written_out := by
+  unfold_named_pieces
+  -- Put the angle in the form `(real number) * i`.
+  rw [show (2 * axis_angle * Complex.I : ℂ)
+        = ((2 * axis_angle : ℝ) : ℂ) * Complex.I by push_cast; ring,
+    -- `exp (x * i) = cos x + sin x * i`, with `cos` and `sin` of a real.
+    Complex.exp_mul_I, ← Complex.ofReal_cos, ← Complex.ofReal_sin,
+    cos_two_mul, sin_two_mul]
+  push_cast
+  ring
+
 /-- **A plate on circular light.** Half of the light keeps its handedness.
 The other half has the opposite handedness and its wave is shifted by twice
 the angle of the plate. So for that half the plate is a phase plate, and the
@@ -135,19 +154,9 @@ theorem plate_on_circular_light
   unfold_named_pieces
   -- The phase shift written with real parts: `exp(2θi) = cos(2θ) + sin(2θ) i`,
   -- then the double-angle formulas in terms of `cos θ` and `sin θ`.
-  have exp_as_cos_sin :
-      Complex.exp (2 * axis_angle * Complex.I)
-        = (2 * (cos axis_angle : ℝ) ^ 2 - 1)
-          + 2 * (sin axis_angle : ℝ) * (cos axis_angle : ℝ)
-            * Complex.I := by
-    -- Put the angle in the form `(real number) * i`.
-    rw [show (2 * axis_angle * Complex.I : ℂ)
-          = ((2 * axis_angle : ℝ) : ℂ) * Complex.I by push_cast; ring,
-      -- `exp (x * i) = cos x + sin x * i`, with `cos` and `sin` of a real.
-      Complex.exp_mul_I, ← Complex.ofReal_cos, ← Complex.ofReal_sin,
-      cos_two_mul, sin_two_mul]
-    push_cast
-    ring
+  have exp_as_cos_sin :=
+    the_wave_of_twice_an_angle_is_written_with_its_cosine_and_sine axis_angle
+  simp only at exp_as_cos_sin
   -- The one fact about the angle that is used: `sin θ ^ 2 + cos θ ^ 2 = 1`.
   have sin_sq_add_cos_sq_complex :
       ((sin axis_angle : ℝ) : ℂ) ^ 2

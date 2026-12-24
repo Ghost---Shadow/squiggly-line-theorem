@@ -136,7 +136,8 @@ def TAKE_STEP
     (best_weights : Weights → ℝ)
     (learning_rate : ℝ)
     (weights : Weights → ℝ) : Weights → ℝ :=
-  fun i => weights i - learning_rate * (strengths i * (weights i - best_weights i))
+  fun i => weights i - learning_rate *
+      (strengths i * (weights i - best_weights i))
 
 /-- One step of gradient descent on the ticket alone: the deleted weights stay
 at zero and the kept weights take their step.
@@ -148,7 +149,8 @@ def TAKE_STEP_ON_THE_TICKET
     (best_weights : Weights → ℝ)
     (learning_rate : ℝ)
     (weights : Weights → ℝ) : Weights → ℝ :=
-  DELETE_WEIGHTS deleted (TAKE_STEP strengths best_weights learning_rate weights)
+  DELETE_WEIGHTS deleted (TAKE_STEP strengths best_weights
+      learning_rate weights)
 
 /-! ### What deleting costs -/
 
@@ -166,7 +168,8 @@ theorem deleting_weights_costs_half_the_strength_times_the_weight_squared
   unfold_named_pieces
   unfold GET_LOSS_ABOVE_THE_BEST DELETE_WEIGHTS
   have each_term (i : Weights) :
-      strengths i * ((if i ∈ deleted then 0 else best_weights i) - best_weights i) ^ 2 / 2
+      strengths i * ((if i ∈ deleted then 0 else best_weights i) -
+          best_weights i) ^ 2 / 2
         = if i ∈ deleted then strengths i * best_weights i ^ 2 / 2 else 0 := by
     by_cases is_deleted : i ∈ deleted
     · simp only [is_deleted, ite_true]
@@ -377,7 +380,8 @@ theorem each_weight_closes_its_gap_on_its_own_clock
   | succ step_count gap_so_far =>
     rw [Function.iterate_succ_apply', pow_succ]
     have one_step (weights : Weights → ℝ) :
-        TAKE_STEP strengths best_weights learning_rate weights weight - best_weights weight
+        TAKE_STEP strengths best_weights learning_rate weights weight -
+            best_weights weight
           = (1 - learning_rate * strengths weight)
             * (weights weight - best_weights weight) := by
       unfold TAKE_STEP
@@ -399,7 +403,8 @@ theorem a_weight_started_at_zero_is_its_best_value_times_the_share_trained
     trained weight = best_weights weight * share_trained := by
   unfold_named_pieces
   have gap_closes :=
-    each_weight_closes_its_gap_on_its_own_clock strengths best_weights learning_rate
+    each_weight_closes_its_gap_on_its_own_clock strengths best_weights
+        learning_rate
       (fun _ => 0) step_count weight
   simp only at gap_closes
   linarith
@@ -424,10 +429,12 @@ theorem two_starts_of_a_ticket_end_a_shrinking_distance_apart
       = share_left * (start weight - other_start weight) := by
   unfold_named_pieces
   have gap_closes :=
-    each_weight_closes_its_gap_on_its_own_clock strengths best_weights learning_rate
+    each_weight_closes_its_gap_on_its_own_clock strengths best_weights
+        learning_rate
       start step_count weight
   have other_gap_closes :=
-    each_weight_closes_its_gap_on_its_own_clock strengths best_weights learning_rate
+    each_weight_closes_its_gap_on_its_own_clock strengths best_weights
+        learning_rate
       other_start step_count weight
   simp only at gap_closes other_gap_closes
   linear_combination gap_closes - other_gap_closes
@@ -506,7 +513,8 @@ theorem retraining_the_other_weight_wins_back_all_but_the_difference_cost
   have completed_square (first : ℝ) :
       ((first + 0 - 1) ^ 2 + difference_cost * (first - 0) ^ 2) / 2
         = difference_cost / (2 * (1 + difference_cost))
-          + (1 + difference_cost) / 2 * (first - 1 / (1 + difference_cost)) ^ 2 := by
+          + (1 + difference_cost) / 2 * (first - 1 / (1 + difference_cost))
+              ^ 2 := by
     field_simp
     ring
   constructor
@@ -515,7 +523,8 @@ theorem retraining_the_other_weight_wins_back_all_but_the_difference_cost
   · intro first
     rw [completed_square]
     have square_term_nonneg :
-        0 ≤ (1 + difference_cost) / 2 * (first - 1 / (1 + difference_cost)) ^ 2 :=
+        0 ≤ (1 + difference_cost) / 2 *
+            (first - 1 / (1 + difference_cost)) ^ 2 :=
       mul_nonneg (by linarith) (sq_nonneg _)
     linarith
 
@@ -563,7 +572,8 @@ theorem deleting_the_inner_weight_leaves_the_outer_weight_no_feature
     unfold GET_TWO_LAYER_OUTPUT
     ring
   · have feature :=
-      the_feature_of_the_outer_weight_is_the_inner_weight_times_the_input outer 0 input
+      the_feature_of_the_outer_weight_is_the_inner_weight_times_the_input
+          outer 0 input
     simpa using feature
 
 /-- **Rescaling a unit changes no output.** Multiply the outer weight by a
@@ -627,13 +637,15 @@ theorem the_cheapest_weights_make_the_cheapest_ticket_of_their_size
   have cost_of_the_first :
       GET_LOSS_ABOVE_THE_BEST strengths best_weights (DELETE_WEIGHTS deleted best_weights)
         = ∑ i ∈ deleted, strengths i * best_weights i ^ 2 / 2 :=
-    deleting_weights_costs_half_the_strength_times_the_weight_squared strengths best_weights
+    deleting_weights_costs_half_the_strength_times_the_weight_squared strengths
+        best_weights
       deleted
   have cost_of_the_second :
       GET_LOSS_ABOVE_THE_BEST strengths best_weights
           (DELETE_WEIGHTS other_deleted best_weights)
         = ∑ i ∈ other_deleted, strengths i * best_weights i ^ 2 / 2 :=
-    deleting_weights_costs_half_the_strength_times_the_weight_squared strengths best_weights
+    deleting_weights_costs_half_the_strength_times_the_weight_squared strengths
+        best_weights
       other_deleted
   rw [cost_of_the_first, cost_of_the_second]
   have split_the_first := Finset.sum_inter_add_sum_sdiff deleted other_deleted
@@ -654,17 +666,20 @@ theorem the_cheapest_weights_make_the_cheapest_ticket_of_their_size
         (fun i => strengths i * best_weights i ^ 2 / 2) something_is_swapped
     calc ∑ i ∈ deleted \ other_deleted, strengths i * best_weights i ^ 2 / 2
         ≤ (deleted \ other_deleted).card
-            • (strengths cheapest_kept * best_weights cheapest_kept ^ 2 / 2) := by
+            • (strengths cheapest_kept * best_weights cheapest_kept ^ 2
+                / 2) := by
           refine Finset.sum_le_card_nsmul _ _ _ fun i i_mem => ?_
           have := each_deleted_weight_costs_no_more_than_each_kept_one i
             (Finset.mem_sdiff.mp i_mem).1 cheapest_kept
             (Finset.mem_sdiff.mp cheapest_kept_mem).2
           linarith
       _ = (other_deleted \ deleted).card
-            • (strengths cheapest_kept * best_weights cheapest_kept ^ 2 / 2) := by
+            • (strengths cheapest_kept * best_weights cheapest_kept ^ 2
+                / 2) := by
           rw [the_parts_not_shared_have_the_same_size]
       _ ≤ ∑ i ∈ other_deleted \ deleted, strengths i * best_weights i ^ 2 / 2 :=
-          Finset.card_nsmul_le_sum _ _ _ fun j j_mem => cheapest_kept_is_least j j_mem
+          Finset.card_nsmul_le_sum _ _ _ fun j j_mem =>
+              cheapest_kept_is_least j j_mem
   · rw [Finset.not_nonempty_iff_eq_empty] at something_is_swapped
     have nothing_is_swapped_the_other_way : deleted \ other_deleted = ∅ := by
       rw [← Finset.card_eq_zero, the_parts_not_shared_have_the_same_size,

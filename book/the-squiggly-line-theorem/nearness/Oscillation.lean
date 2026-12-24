@@ -83,7 +83,8 @@ theorem nearest_distance_is_at_most_reach
         Metric.infDist_le_dist_of_mem
           (footpoint_is_on_the_line model (other_input, model other_input))
     _ = dist data_point.1 other_input := by
-        simp [distance_between_data_points_is_by_pythagoras, other_hits_label, Real.sqrt_sq dist_nonneg]
+        simp [distance_between_data_points_is_by_pythagoras, other_hits_label,
+          Real.sqrt_sq dist_nonneg]
     _ ≤ reach := other_is_near
 
 /-- **The slope tax.** Covering the labels within a short distance needs a
@@ -98,7 +99,8 @@ theorem vertical_error_is_at_most_stretch_times_reach
     let vertical_error := GET_VERTICAL_ERROR model data_point
     let stretch        := √(1 + (slope_limit : ℝ) ^ 2)  -- Pythagoras: 1 across, slope_limit up
     vertical_error ≤ stretch * reach :=
-  (vertical_error_is_at_most_stretch_times_nearest_distance slope_is_bounded data_point).trans
+  (vertical_error_is_at_most_stretch_times_nearest_distance slope_is_bounded
+      data_point).trans
     (mul_le_mul_of_nonneg_left
       (nearest_distance_is_at_most_reach model_covers data_point label_in_range)
       (Real.sqrt_nonneg _))
@@ -137,7 +139,36 @@ theorem expected_nearest_distance_is_at_least_zero
     let expected_distance :=
       random_model.expected GET_NEAREST_DISTANCE data_distribution
     0 ≤ expected_distance :=
-  integral_nonneg fun _ => integral_nonneg fun _ => nearest_distance_is_at_least_zero _ _
+  integral_nonneg fun _ =>
+    integral_nonneg fun _ => nearest_distance_is_at_least_zero _ _
+
+omit [MeasurableSpace Inputs] in
+/-- For one data point with its label in range, every draw is within `reach`,
+so the average over the draws is too. -/
+private theorem average_over_draws_of_the_distance_is_at_most_reach
+    (random_model : RandomFunction Inputs)
+    (every_draw_covers :
+      ∀ parameters,
+        COVERS_WITHIN (random_model.eval parameters) reach label_range)
+    (data_point : DataPoint Inputs)
+    (label_in_range : data_point.2 ∈ label_range) :
+    let average_over_draws :=
+      ∫ parameters,
+        GET_NEAREST_DISTANCE (random_model.eval parameters) data_point
+        ∂random_model.prior
+    average_over_draws ≤ reach := by
+  unfold_named_pieces
+  calc ∫ parameters,
+          GET_NEAREST_DISTANCE (random_model.eval parameters) data_point
+        ∂random_model.prior
+      ≤ ∫ _, reach ∂random_model.prior :=
+        integral_mono_of_nonneg
+          (ae_of_all _ fun _ => nearest_distance_is_at_least_zero _ _)
+          (integrable_const reach)
+          (ae_of_all _ fun parameters =>
+            nearest_distance_is_at_most_reach (every_draw_covers parameters)
+              data_point label_in_range)
+    _ = reach := by simp
 
 /-- **Covering bound, in expectation.** If every draw of a random model
 covers the labels within `reach`, its expected nearest-point distance is at
@@ -156,25 +187,6 @@ theorem expected_nearest_distance_is_at_most_reach
       random_model.expected GET_NEAREST_DISTANCE data_distribution
     expected_distance ≤ reach := by
   unfold_named_pieces
-  -- For one data point: every draw is within `reach`, so the average over
-  -- the draws is too.
-  have average_over_draws_is_small :
-      ∀ data_point : DataPoint Inputs, data_point.2 ∈ label_range →
-        ∫ parameters,
-            GET_NEAREST_DISTANCE (random_model.eval parameters) data_point
-          ∂random_model.prior ≤ reach :=
-    fun data_point label_in_range =>
-      calc ∫ parameters,
-              GET_NEAREST_DISTANCE (random_model.eval parameters) data_point
-            ∂random_model.prior
-          ≤ ∫ _, reach ∂random_model.prior :=
-            integral_mono_of_nonneg
-              (ae_of_all _ fun _ => nearest_distance_is_at_least_zero _ _)
-              (integrable_const reach)
-              (ae_of_all _ fun parameters =>
-                nearest_distance_is_at_most_reach (every_draw_covers parameters)
-                  data_point label_in_range)
-        _ = reach := by simp
   -- Then average over the data points.
   calc random_model.expected GET_NEAREST_DISTANCE data_distribution
       ≤ ∫ _, reach ∂data_distribution :=
@@ -182,7 +194,9 @@ theorem expected_nearest_distance_is_at_most_reach
           (ae_of_all _ fun _ =>
             integral_nonneg fun _ => nearest_distance_is_at_least_zero _ _)
           (integrable_const reach)
-          (labels_in_range.mono average_over_draws_is_small)
+          (labels_in_range.mono
+            (average_over_draws_of_the_distance_is_at_most_reach random_model
+              every_draw_covers))
     _ = reach := by simp
 
 end Expected

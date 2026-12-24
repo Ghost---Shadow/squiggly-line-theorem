@@ -160,7 +160,8 @@ theorem softmax_of_cosine_equals_softmax_of_distance_for_unit_vectors
     funext i
     have dot_product_eq :
         inner ℝ query (keys i) = 1 - ‖query - keys i‖ ^ 2 / 2 :=
-      overlap_of_unit_vectors_equals_one_minus_half_squared_distance query_is_unit (keys_are_unit i)
+      overlap_of_unit_vectors_equals_one_minus_half_squared_distance
+        query_is_unit (keys_are_unit i)
     rw [dot_product_eq]
     ring
   have shift_invariant :
@@ -170,6 +171,33 @@ theorem softmax_of_cosine_equals_softmax_of_distance_for_unit_vectors
         = APPLY_SOFTMAX fun i => -‖query - keys i‖ ^ 2 / (2 * temperature) :=
     softmax_ignores_a_constant_added_to_every_score _ _
   rw [scores_differ_by_const, shift_invariant]
+
+omit [Fintype Examples] in
+/-- For keys of one common length, the overlap score and the squared-distance
+score differ by the same constant for every key. -/
+private lemma overlap_and_distance_scores_differ_by_a_constant
+    {query : Space}
+    {keys : Examples → Space}
+    {key_length : ℝ}
+    (keys_have_same_length : ∀ i, ‖keys i‖ = key_length)
+    (temperature : ℝ) :
+    let overlap_scores := fun i => inner ℝ query (keys i) / temperature
+    let shifted_distance_scores := fun i =>
+      -‖query - keys i‖ ^ 2 / (2 * temperature)
+        + (‖query‖ ^ 2 + key_length ^ 2) / (2 * temperature)  -- no `i` here
+    overlap_scores = shifted_distance_scores := by
+  unfold_named_pieces
+  funext i
+  -- The squared distance written out: two squared lengths, minus twice
+  -- the overlap.
+  have expansion := norm_sub_sq_real query (keys i)
+  rw [keys_have_same_length i] at expansion
+  have dot_product_eq :
+      inner ℝ query (keys i)
+        = (‖query‖ ^ 2 + key_length ^ 2 - ‖query - keys i‖ ^ 2) / 2 := by
+    linarith
+  rw [dot_product_eq]
+  ring
 
 /-- **The same without vectors of length one.** It is enough that the keys
 all have the same length, whatever that length is. The query may have any
@@ -187,22 +215,10 @@ theorem softmax_of_overlap_equals_softmax_of_distance
       APPLY_SOFTMAX fun i => -‖query - keys i‖ ^ 2 / (2 * temperature)
     overlap_shares = distance_shares := by
   unfold_named_pieces
-  -- The two scores differ by the same constant for every key.
-  have scores_differ_by_const :
-      (fun i => inner ℝ query (keys i) / temperature)
-        = fun i => -‖query - keys i‖ ^ 2 / (2 * temperature)
-            + (‖query‖ ^ 2 + key_length ^ 2) / (2 * temperature) := by
-    funext i
-    -- The squared distance written out: two squared lengths, minus twice
-    -- the overlap.
-    have expansion := norm_sub_sq_real query (keys i)
-    rw [keys_have_same_length i] at expansion
-    have dot_product_eq :
-        inner ℝ query (keys i)
-          = (‖query‖ ^ 2 + key_length ^ 2 - ‖query - keys i‖ ^ 2) / 2 := by
-      linarith
-    rw [dot_product_eq]
-    ring
+  have scores_differ_by_const :=
+    overlap_and_distance_scores_differ_by_a_constant (query := query)
+      keys_have_same_length temperature
+  dsimp only at scores_differ_by_const
   rw [scores_differ_by_const]
   exact softmax_ignores_a_constant_added_to_every_score _ _
 

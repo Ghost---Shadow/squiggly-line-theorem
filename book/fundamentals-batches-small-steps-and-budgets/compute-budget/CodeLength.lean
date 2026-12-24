@@ -96,6 +96,31 @@ theorem fold_merges_nothing_else
   · rw [tent_falls_right_of_the_fold other_right, tent_falls_right_of_the_fold in_right] at same_output
     exact Or.inl (by linarith)
 
+/-- One fold sends at most two of the inputs (an input and its mirror image)
+to the same output. -/
+theorem one_fold_sends_at_most_two_of_the_inputs_to_an_output
+    (inputs : Finset ℝ)
+    (inputs_in_unit : ∀ input ∈ inputs, input ∈ Set.Icc (0 : ℝ) 1)
+    {output : ℝ}
+    (output_is_reached : output ∈ inputs.image APPLY_TENT) :
+    let sent_there := inputs.filter fun input => APPLY_TENT input = output
+    let fiber_size := sent_there.card
+    fiber_size ≤ 2 := by
+  unfold_named_pieces
+  obtain ⟨base_input, base_mem, rfl⟩ := Finset.mem_image.mp output_is_reached
+  have fiber_sub :
+      (inputs.filter fun input => APPLY_TENT input = APPLY_TENT base_input)
+        ⊆ {base_input, 1 - base_input} := by
+    intro input input_mem
+    obtain ⟨input_in_inputs, same_output⟩ := Finset.mem_filter.mp input_mem
+    rcases fold_merges_nothing_else (inputs_in_unit base_input base_mem)
+        (inputs_in_unit input input_in_inputs) same_output with equal | mirror
+    · rw [equal]
+      exact Finset.mem_insert_self _ _
+    · rw [mirror]
+      exact Finset.mem_insert_of_mem (Finset.mem_singleton_self _)
+  exact (Finset.card_le_card fiber_sub).trans Finset.card_le_two
+
 /-- **`fold_count` folds throw away at most `fold_count` bits.** At most
 `2 ^ fold_count` inputs are sent to the same output. -/
 theorem folds_throw_away_at_most_one_bit_each
@@ -109,7 +134,6 @@ theorem folds_throw_away_at_most_one_bit_each
     let input_limit := 2 ^ fold_count  -- each fold at most halves the inputs
     input_count ≤ input_limit := by
   unfold_named_pieces
-  classical
   induction fold_count generalizing inputs common_output with
   | zero =>
     rw [pow_zero, Finset.card_le_one]
@@ -119,34 +143,30 @@ theorem folds_throw_away_at_most_one_bit_each
     have second_eq : second = common_output := by
       simpa using all_same_output second second_mem
     rw [first_eq, second_eq]
-  | succ previous_count ih =>
+  | succ previous_count fewer_folds_bound =>
     -- After one fold, `previous_count` folds are left to do.
-    have image_card_le : (inputs.image APPLY_TENT).card ≤ 2 ^ previous_count := by
-      refine ih (inputs.image APPLY_TENT) (fun folded folded_mem => ?_)
-        common_output (fun folded folded_mem => ?_)
-      · obtain ⟨input, input_mem, rfl⟩ := Finset.mem_image.mp folded_mem
-        exact tent_keeps_the_unit_interval (inputs_in_unit input input_mem).1
-          (inputs_in_unit input input_mem).2
-      · obtain ⟨input, input_mem, rfl⟩ := Finset.mem_image.mp folded_mem
-        rw [← Function.iterate_succ_apply]
-        exact all_same_output input input_mem
-    -- One fold sends at most two inputs (an input and its mirror) to a value.
+    have folded_in_unit :
+        ∀ folded ∈ inputs.image APPLY_TENT, folded ∈ Set.Icc (0 : ℝ) 1 := by
+      intro folded folded_mem
+      obtain ⟨input, input_mem, rfl⟩ := Finset.mem_image.mp folded_mem
+      exact tent_keeps_the_unit_interval (inputs_in_unit input input_mem).1
+        (inputs_in_unit input input_mem).2
+    have folded_same_output :
+        ∀ folded ∈ inputs.image APPLY_TENT,
+          APPLY_TENT^[previous_count] folded = common_output := by
+      intro folded folded_mem
+      obtain ⟨input, input_mem, rfl⟩ := Finset.mem_image.mp folded_mem
+      rw [← Function.iterate_succ_apply]
+      exact all_same_output input input_mem
+    have image_card_le :
+        (inputs.image APPLY_TENT).card ≤ 2 ^ previous_count :=
+      fewer_folds_bound (inputs.image APPLY_TENT) folded_in_unit
+        common_output folded_same_output
     have fiber_card_le : ∀ output ∈ inputs.image APPLY_TENT,
-        (inputs.filter fun input => APPLY_TENT input = output).card ≤ 2 := by
-      intro output output_mem
-      obtain ⟨base_input, base_mem, rfl⟩ := Finset.mem_image.mp output_mem
-      have fiber_sub :
-          (inputs.filter fun input => APPLY_TENT input = APPLY_TENT base_input)
-            ⊆ {base_input, 1 - base_input} := by
-        intro input input_mem
-        obtain ⟨input_in_inputs, same_output⟩ := Finset.mem_filter.mp input_mem
-        rcases fold_merges_nothing_else (inputs_in_unit base_input base_mem)
-            (inputs_in_unit input input_in_inputs) same_output with equal | mirror
-        · rw [equal]
-          exact Finset.mem_insert_self _ _
-        · rw [mirror]
-          exact Finset.mem_insert_of_mem (Finset.mem_singleton_self _)
-      exact (Finset.card_le_card fiber_sub).trans Finset.card_le_two
+        (inputs.filter fun input => APPLY_TENT input = output).card ≤ 2 :=
+      fun _ output_mem =>
+        one_fold_sends_at_most_two_of_the_inputs_to_an_output inputs
+          inputs_in_unit output_mem
     calc inputs.card ≤ 2 * (inputs.image APPLY_TENT).card :=
           Finset.card_le_mul_card_image inputs 2 fiber_card_le
       _ ≤ 2 * 2 ^ previous_count := Nat.mul_le_mul_left 2 image_card_le
@@ -159,6 +179,32 @@ end Counting
 section Entropy
 
 variable {Outcomes : Type*} [Fintype Outcomes]
+
+/-- For one outcome: the data probability times the log of the ratio of the
+model's probability to it is at most what the model gives above the data. -/
+theorem weighted_log_gain_is_at_most_the_excess_probability
+    {data_probability model_probability : ℝ}
+    (data_probability_nonneg : 0 ≤ data_probability)
+    (model_probability_pos : 0 < model_probability) :
+    let weighted_log_gain :=
+      data_probability * Real.log model_probability
+        - data_probability * Real.log data_probability
+    let excess := model_probability - data_probability
+    weighted_log_gain ≤ excess := by
+  unfold_named_pieces
+  -- `log x ≤ x - 1` applied to `model_probability / data_probability`.
+  rcases data_probability_nonneg.eq_or_lt with prob_zero | prob_pos
+  · rw [← prob_zero]
+    simpa using model_probability_pos.le
+  · have log_bound :=
+      Real.log_le_sub_one_of_pos (div_pos model_probability_pos prob_pos)
+    rw [Real.log_div model_probability_pos.ne' prob_pos.ne'] at log_bound
+    have scaled_bound := mul_le_mul_of_nonneg_left log_bound prob_pos.le
+    have cancelled :
+        data_probability * (model_probability / data_probability - 1)
+          = model_probability - data_probability := by
+      field_simp
+    linarith
 
 /-- **No model beats the entropy.** If the data has probabilities `data_prob`
 and the model gives probabilities `model_prob`, the average log-loss is at
@@ -173,21 +219,11 @@ theorem gibbs
     let log_loss := ∑ i, data_prob i * -Real.log (model_prob i)
     entropy ≤ log_loss := by
   unfold_named_pieces
-  -- Termwise, `log x ≤ x - 1` applied to `model_prob / data_prob`.
+  -- Term by term, then added up.
   have term_bound : ∀ i, data_prob i * Real.log (model_prob i)
-      - data_prob i * Real.log (data_prob i) ≤ model_prob i - data_prob i := by
-    intro i
-    rcases (data_prob_nonneg i).eq_or_lt with prob_zero | prob_pos
-    · rw [← prob_zero]
-      simpa using (model_prob_pos i).le
-    · have log_bound :=
-        Real.log_le_sub_one_of_pos (div_pos (model_prob_pos i) prob_pos)
-      rw [Real.log_div (model_prob_pos i).ne' prob_pos.ne'] at log_bound
-      have scaled_bound := mul_le_mul_of_nonneg_left log_bound prob_pos.le
-      have cancelled : data_prob i * (model_prob i / data_prob i - 1)
-          = model_prob i - data_prob i := by
-        field_simp
-      linarith
+      - data_prob i * Real.log (data_prob i) ≤ model_prob i - data_prob i :=
+    fun i => weighted_log_gain_is_at_most_the_excess_probability
+      (data_prob_nonneg i) (model_prob_pos i)
   have total_bound : ∑ i, (data_prob i * Real.log (model_prob i)
       - data_prob i * Real.log (data_prob i)) ≤ ∑ i, (model_prob i - data_prob i) :=
     Finset.sum_le_sum fun i _ => term_bound i

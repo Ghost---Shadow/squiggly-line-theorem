@@ -98,8 +98,9 @@ same way, with its cosine as the hidden coordinate, which is the winding of
 *Diagram drawn by the section "The side view of a spring" of [`folds.ipynb`](folds.ipynb). Read the three
 panels as one object. That the front view is a diamond, that a squeeze by 2, 4 and 8 leaves it and
 multiplies the turns, and that a stack of `L` tent layers has `2^L` straight pieces where one layer of `n`
-units has `n + 1`, are **measured** there, against predictions written first
-([`PREDICTIONS-spring.md`](PREDICTIONS-spring.md)).*
+units has `n + 1`, are checked there by exact arithmetic on a grid, against predictions written first
+([`PREDICTIONS-spring.md`](PREDICTIONS-spring.md)). They are identities of the zigzag and of ReLU units, so these
+checks could only have failed through a bug.*
 
 With the tent weights, depth sets how tightly the spring is wound, doubling the turns with every layer
 (**proved**, the next section). Width adds turns too, one corner for each unit (**argued**: each ReLU unit

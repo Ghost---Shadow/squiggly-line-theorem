@@ -35,32 +35,20 @@ namespace SquigglyLine
 
 open MeasureTheory Filter Topology Real
 
-/-- A real sine of frequency `frequency` takes every value in
-`[-|amplitude|, |amplitude|]` within `PI / frequency` of every input. -/
-theorem sine_covers_its_band_within_half_a_wave
-    (amplitude phase : ℝ)
-    {frequency : ℝ}
-    (frequency_pos : 0 < frequency) :
-    let sine : RealFunction := fun input =>
-      amplitude * sin (frequency * input + phase)
-    let half_wave := PI / frequency  -- a full wave is 2 * PI / frequency wide
-    COVERS_WITHIN sine half_wave (GET_SINE_BAND amplitude) := by
+/-- From any angle, some angle at most half a turn away has any given sine
+value. -/
+private theorem an_angle_with_a_given_sine_is_within_half_a_turn
+    (current_angle : ℝ)
+    {value : ℝ}
+    (value_ge_neg_one : -1 ≤ value)
+    (value_le_one : value ≤ 1) :
+    ∃ target_angle : ℝ,
+      let is_close      := |current_angle - target_angle| ≤ π  -- half a turn
+      let has_the_value := sin target_angle = value
+      is_close ∧ has_the_value := by
   unfold_named_pieces
-  intro input label label_in_band
-  -- A flat line (amplitude zero) only ever takes the value zero.
-  rcases eq_or_ne amplitude 0 with rfl | amplitude_ne_zero
-  · have label_is_zero : label = 0 := by
-      have := label_in_band.1; have := label_in_band.2; simp at *; linarith
-    exact ⟨input, by simpa using (div_pos pi_pos frequency_pos).le,
-      by simp [label_is_zero]⟩
-  have ratio_is_a_sine_value : |label / amplitude| ≤ 1 := by
-    rw [abs_div, div_le_one (abs_pos.mpr amplitude_ne_zero)]
-    exact abs_le.mpr label_in_band
-  obtain ⟨ratio_ge_neg_one, ratio_le_one⟩ := abs_le.mp ratio_is_a_sine_value
   -- One angle at which the sine has the right height.
-  set base_angle := arcsin (label / amplitude) with base_angle_def
-  -- The angle the sine is at now.
-  set current_angle := frequency * input + phase with current_angle_def
+  set base_angle := arcsin value with base_angle_def
   -- Every full turn gives the same height. Take the copy of `base_angle`
   -- nearest to the current angle.
   set turns : ℤ := round ((current_angle - base_angle) / (2 * π))
@@ -77,6 +65,41 @@ theorem sine_covers_its_band_within_half_a_wave
       rw [target_angle_def]; field_simp; ring
     rw [gap_in_turns, abs_mul, abs_of_pos two_pi_pos]
     nlinarith [abs_nonneg ((current_angle - base_angle) / (2 * π) - turns)]
+  refine ⟨target_angle, angles_are_close, ?_⟩
+  rw [target_angle_def, sin_add_int_mul_two_pi, base_angle_def,
+    sin_arcsin value_ge_neg_one value_le_one]
+
+/-- A real sine of frequency `frequency` takes every value in
+`[-|amplitude|, |amplitude|]` within `PI / frequency` of every input. -/
+theorem sine_covers_its_band_within_half_a_wave
+    (amplitude phase : ℝ)
+    {frequency : ℝ}
+    (frequency_pos : 0 < frequency) :
+    let sine : RealFunction := fun input =>
+      amplitude * sin (frequency * input + phase)
+    let half_wave := PI / frequency  -- a full wave is 2 * PI / frequency wide
+    COVERS_WITHIN sine half_wave (GET_SINE_BAND amplitude) := by
+  unfold_named_pieces
+  intro input label label_in_band
+  -- A flat line (amplitude zero) only ever takes the value zero.
+  rcases eq_or_ne amplitude 0 with rfl | amplitude_ne_zero
+  · have label_is_zero : label = 0 := by
+      have label_is_above := label_in_band.1
+      have label_is_below := label_in_band.2
+      simp at *
+      linarith
+    exact ⟨input, by simpa using (div_pos pi_pos frequency_pos).le,
+      by simp [label_is_zero]⟩
+  have ratio_is_a_sine_value : |label / amplitude| ≤ 1 := by
+    rw [abs_div, div_le_one (abs_pos.mpr amplitude_ne_zero)]
+    exact abs_le.mpr label_in_band
+  obtain ⟨ratio_ge_neg_one, ratio_le_one⟩ := abs_le.mp ratio_is_a_sine_value
+  -- The angle the sine is at now.
+  set current_angle := frequency * input + phase with current_angle_def
+  -- An angle of the right height, at most half a turn from there.
+  obtain ⟨target_angle, angles_are_close, target_has_the_height⟩ :=
+    an_angle_with_a_given_sine_is_within_half_a_turn current_angle
+      ratio_ge_neg_one ratio_le_one
   -- The input at which the sine is at `target_angle`.
   refine ⟨(target_angle - phase) / frequency, ?_, ?_⟩
   · -- Half a turn of angle is `PI / frequency` of input.
@@ -87,13 +110,12 @@ theorem sine_covers_its_band_within_half_a_wave
     exact div_le_div_of_nonneg_right angles_are_close frequency_pos.le
   · have angle_there :
         frequency * ((target_angle - phase) / frequency) + phase
-          = base_angle + turns * (2 * π) := by
-      rw [target_angle_def]; field_simp; ring
+          = target_angle := by
+      field_simp; ring
     show amplitude
         * sin (frequency * ((target_angle - phase) / frequency) + phase)
       = label
-    rw [angle_there, sin_add_int_mul_two_pi, base_angle_def,
-      sin_arcsin ratio_ge_neg_one ratio_le_one]
+    rw [angle_there, target_has_the_height]
     field_simp
 
 /-- **Once the phase matches.** For any data point with its label in the
@@ -116,7 +138,8 @@ theorem sine_passes_through_any_point_after_a_phase_shift
   -- Moving the input by `gap` is the same as moving the phase by
   -- `frequency * gap`.
   obtain ⟨other_input, other_is_near, other_hits_label⟩ :=
-    sine_covers_its_band_within_half_a_wave amplitude phase frequency_pos input label label_in_band
+    sine_covers_its_band_within_half_a_wave amplitude phase frequency_pos
+      input label label_in_band
   refine ⟨frequency * (other_input - input), ?_, ?_⟩
   · rw [abs_mul, abs_of_pos frequency_pos, abs_sub_comm, ← Real.dist_eq]
     calc frequency * dist input other_input
@@ -159,7 +182,8 @@ theorem random_phase_sine_covers_its_band_within_half_a_wave
       ∃ real_phase : ℝ, (real_phase : AddCircle (2 * π)) = phase :=
     QuotientAddGroup.mk_surjective phase
   rw [random_phase_sine_is_the_usual_sine]
-  exact sine_covers_its_band_within_half_a_wave amplitude real_phase frequency_pos
+  exact sine_covers_its_band_within_half_a_wave amplitude real_phase
+    frequency_pos
 
 /-- A sine of amplitude `amplitude` and frequency `frequency` has slope at
 most `|amplitude| * |frequency|`. -/
@@ -186,6 +210,28 @@ theorem sine_slope_is_at_most_amplitude_times_frequency
         mul_le_mul_of_nonneg_left sin_gap_le_angle_gap (abs_nonneg amplitude)
     _ = |amplitude| * |frequency| * |input - other_input| := by ring
 
+/-- The slope sandwich for a sine: its vertical error is at most
+`√(1 + (amplitude * frequency)²)` times its distance. -/
+private theorem vertical_error_of_a_sine_is_at_most_stretch_times_distance
+    (amplitude frequency phase : ℝ)
+    (data_point : DataPoint ℝ) :
+    let sine : RealFunction := fun input =>
+      amplitude * sin (frequency * input + phase)
+    let vertical_error   := GET_VERTICAL_ERROR sine data_point
+    let nearest_distance := GET_NEAREST_DISTANCE sine data_point
+    let stretch          := √(1 + (amplitude * frequency) ^ 2)  -- Pythagoras
+    vertical_error ≤ stretch * nearest_distance := by
+  unfold_named_pieces
+  have sandwich :=
+    vertical_error_is_at_most_stretch_times_nearest_distance
+      (sine_slope_is_at_most_amplitude_times_frequency amplitude frequency phase)
+      data_point
+  have slope_limit_squared :
+      ((‖amplitude‖₊ * ‖frequency‖₊ : NNReal) : ℝ) ^ 2
+        = (amplitude * frequency) ^ 2 := by
+    simp [mul_pow]
+  rwa [slope_limit_squared] at sandwich
+
 /-- **The distance for sines, pinned from both sides, at every data point
 and every phase.** For a label in the band, the nearest-point distance lies
 between the vertical error divided by `√(1 + (amplitude * frequency)²)` and
@@ -209,21 +255,16 @@ theorem nearest_distance_of_sine_is_between_two_bounds
   unfold_named_pieces
   -- The upper bound is the covering bound.
   refine ⟨?_, nearest_distance_is_at_most_reach
-    (random_phase_sine_covers_its_band_within_half_a_wave amplitude frequency_pos phase)
+    (random_phase_sine_covers_its_band_within_half_a_wave amplitude
+      frequency_pos phase)
     data_point label_in_band⟩
   -- The lower bound is the slope sandwich, with the slope of a sine.
   obtain ⟨real_phase, rfl⟩ :
       ∃ real_phase : ℝ, (real_phase : AddCircle (2 * π)) = phase :=
     QuotientAddGroup.mk_surjective phase
   rw [random_phase_sine_is_the_usual_sine, div_le_iff₀' (by positivity)]
-  have sandwich :=
-    vertical_error_is_at_most_stretch_times_nearest_distance
-      (sine_slope_is_at_most_amplitude_times_frequency amplitude frequency real_phase) data_point
-  have slope_limit_squared :
-      ((‖amplitude‖₊ * ‖frequency‖₊ : NNReal) : ℝ) ^ 2
-        = (amplitude * frequency) ^ 2 := by
-    simp [mul_pow]
-  rwa [slope_limit_squared] at sandwich
+  exact vertical_error_of_a_sine_is_at_most_stretch_times_distance
+    amplitude frequency real_phase data_point
 
 /-- **A sine fits anything in its band, after a small warp.** Any target
 with values in the band is matched exactly by the sine of frequency
@@ -245,7 +286,8 @@ theorem sine_fits_any_target_in_its_band_after_a_small_warp
         ∀ input, sine (warp input) = target input
       moves_each_input_a_little ∧ hits_the_target :=
   covering_model_fits_any_target_after_a_small_warp
-    (random_phase_sine_covers_its_band_within_half_a_wave amplitude frequency_pos phase)
+    (random_phase_sine_covers_its_band_within_half_a_wave amplitude
+      frequency_pos phase)
     target target_stays_in_band
 
 variable {data_distribution : DataDistribution}
@@ -266,7 +308,8 @@ theorem expected_nearest_distance_of_sine_is_at_most_half_a_wave
     let half_wave := PI / frequency
     expected_distance ≤ half_wave :=
   expected_nearest_distance_is_at_most_reach _
-    (random_phase_sine_covers_its_band_within_half_a_wave amplitude frequency_pos)
+    (random_phase_sine_covers_its_band_within_half_a_wave amplitude
+      frequency_pos)
     data_distribution labels_in_band
 
 /-- **The average distance for sines, in the limit.** The expected
@@ -284,7 +327,8 @@ theorem expected_nearest_distance_of_sine_goes_to_zero
     (Eventually.of_forall fun _ =>
       expected_nearest_distance_is_at_least_zero _ data_distribution)
     ((eventually_gt_atTop 0).mono fun _ frequency_pos =>
-      expected_nearest_distance_of_sine_is_at_most_half_a_wave amplitude frequency_pos labels_in_band)
+      expected_nearest_distance_of_sine_is_at_most_half_a_wave amplitude
+        frequency_pos labels_in_band)
     (tendsto_const_nhds.div_atTop tendsto_id)
 
 /-- **Closer, but no better.** As the frequency of a random-phase sine
@@ -311,7 +355,8 @@ theorem closer_but_no_better
   ⟨expected_nearest_distance_of_sine_goes_to_zero amplitude labels_in_band,
     fun frequency other_frequency =>
       equal_marginals_give_equal_expected_loss loss_is_measurable
-        (frequency_does_not_change_the_marginals_of_a_random_phase_sine amplitude frequency other_frequency)
+        (frequency_does_not_change_the_marginals_of_a_random_phase_sine
+          amplitude frequency other_frequency)
         data_distribution⟩
 
 end SquigglyLine

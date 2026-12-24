@@ -24,7 +24,8 @@ Theorems: `residual_layer_slope_is_at_most_one_plus_branch`, `skip_keeps_points_
 `residual_layer_always_rises`, `residual_layer_never_turns`, `compound_growth_is_at_most_the_exponential`,
 `residual_stack_slope_is_at_most_compound_growth`, `depth_does_not_blow_up_the_slope`,
 `cell_slope_is_the_forget_gate`, `gate_never_moves_two_memories_apart`, `open_gate_is_a_skip_through_time`,
-`memory_gap_after_many_steps_is_product_of_gates`.
+`memory_gap_after_many_steps_is_product_of_gates`, and on the size of the
+signal and the gap after many layers, the statements of the last section.
 -/
 import Mathlib.Analysis.SpecialFunctions.Exp
 import Mathlib.Topology.MetricSpace.Lipschitz
@@ -373,6 +374,40 @@ theorem without_a_skip_the_gap_is_at_most_the_slope_to_the_depth
   have stack := (slope_is_bounded.iterate depth).dist_le_mul input other_input
   simpa using stack
 
+/-- The share of a gap that a skip keeps is not negative when the branch has
+slope at most one. -/
+theorem the_kept_share_is_not_negative_when_the_slope_is_at_most_one
+    (the_slope_is_at_most_one : slope_limit ≤ 1) :
+    let kept_share : ℝ := 1 - slope_limit
+    0 ≤ kept_share := by
+  unfold_named_pieces
+  have slope_as_real : (slope_limit : ℝ) ≤ 1 := by
+    exact_mod_cast the_slope_is_at_most_one
+  linarith
+
+/-- **One more layer keeps the kept share of what was left.** If two signals
+are still at least `gap_so_far` apart, then after one more residual layer they
+are at least `gap_so_far * (1 - slope_limit)` apart. -/
+theorem one_more_skip_layer_keeps_the_kept_share_of_the_gap
+    (slope_is_bounded : LipschitzWith slope_limit branch)
+    (the_slope_is_at_most_one : slope_limit ≤ 1)
+    {gap_so_far : ℝ}
+    (input other_input : Space)
+    (still_apart : gap_so_far ≤ dist input other_input) :
+    let kept_share : ℝ := 1 - slope_limit
+    let output_gap     :=
+      dist (ADD_SKIP branch input) (ADD_SKIP branch other_input)
+    gap_so_far * kept_share ≤ output_gap := by
+  unfold_named_pieces
+  have share_nonneg : (0 : ℝ) ≤ 1 - slope_limit :=
+    the_kept_share_is_not_negative_when_the_slope_is_at_most_one
+      the_slope_is_at_most_one
+  have one_more : (1 - (slope_limit : ℝ)) * dist input other_input
+      ≤ dist (ADD_SKIP branch input) (ADD_SKIP branch other_input) :=
+    skip_keeps_points_apart slope_is_bounded input other_input
+  rw [mul_comm]
+  exact (mul_le_mul_of_nonneg_left still_apart share_nonneg).trans one_more
+
 /-- **With a skip the gap after any depth is at least a fixed share to the
 depth.** After `depth` residual layers two outputs are at least
 `(1 - slope_limit) ^ depth` of the distance between their inputs. -/
@@ -383,23 +418,13 @@ theorem with_a_skip_the_gap_is_at_least_the_kept_share_to_the_depth
     (input other_input : Space) :
     (1 - (slope_limit : ℝ)) ^ depth * dist input other_input
       ≤ dist ((ADD_SKIP branch)^[depth] input) ((ADD_SKIP branch)^[depth] other_input) := by
-  have the_kept_share_is_not_negative : (0 : ℝ) ≤ 1 - slope_limit := by
-    have : (slope_limit : ℝ) ≤ 1 := by exact_mod_cast the_slope_is_at_most_one
-    linarith
   induction depth with
   | zero => simp
   | succ depth so_far =>
-    rw [Function.iterate_succ_apply', Function.iterate_succ_apply', pow_succ]
-    have one_more := skip_keeps_points_apart slope_is_bounded
-      ((ADD_SKIP branch)^[depth] input) ((ADD_SKIP branch)^[depth] other_input)
-    simp only at one_more
-    calc (1 - (slope_limit : ℝ)) ^ depth * (1 - slope_limit) * dist input other_input
-        = (1 - slope_limit) * ((1 - (slope_limit : ℝ)) ^ depth * dist input other_input) := by
-          ring
-      _ ≤ (1 - slope_limit)
-            * dist ((ADD_SKIP branch)^[depth] input) ((ADD_SKIP branch)^[depth] other_input) :=
-          mul_le_mul_of_nonneg_left so_far the_kept_share_is_not_negative
-      _ ≤ _ := one_more
+    rw [Function.iterate_succ_apply', Function.iterate_succ_apply', pow_succ,
+      mul_right_comm]
+    exact one_more_skip_layer_keeps_the_kept_share_of_the_gap slope_is_bounded
+      the_slope_is_at_most_one _ _ so_far
 
 /-- **A stack of different residual layers keeps a fixed share of every gap.**
 The layers need not be the same: if every branch has slope at most
@@ -417,25 +442,12 @@ theorem a_stack_of_different_residual_layers_keeps_the_kept_share_to_the_depth
     (1 - (slope_limit : ℝ)) ^ layer_count * dist input other_input
       ≤ dist (RUN_RESIDUAL_LAYERS branches layer_count input)
           (RUN_RESIDUAL_LAYERS branches layer_count other_input) := by
-  have the_kept_share_is_not_negative : (0 : ℝ) ≤ 1 - slope_limit := by
-    have : (slope_limit : ℝ) ≤ 1 := by exact_mod_cast the_slope_is_at_most_one
-    linarith
   induction layer_count with
   | zero => simp [RUN_RESIDUAL_LAYERS]
   | succ layer_count so_far =>
-    have one_more := skip_keeps_points_apart (slopes_are_bounded layer_count)
-      (RUN_RESIDUAL_LAYERS branches layer_count input)
-      (RUN_RESIDUAL_LAYERS branches layer_count other_input)
     simp only [RUN_RESIDUAL_LAYERS, Function.comp_apply]
-    rw [pow_succ]
-    calc (1 - (slope_limit : ℝ)) ^ layer_count * (1 - slope_limit) * dist input other_input
-        = (1 - slope_limit)
-            * ((1 - (slope_limit : ℝ)) ^ layer_count * dist input other_input) := by
-          ring
-      _ ≤ (1 - slope_limit)
-            * dist (RUN_RESIDUAL_LAYERS branches layer_count input)
-                (RUN_RESIDUAL_LAYERS branches layer_count other_input) :=
-          mul_le_mul_of_nonneg_left so_far the_kept_share_is_not_negative
-      _ ≤ _ := one_more
+    rw [pow_succ, mul_right_comm]
+    exact one_more_skip_layer_keeps_the_kept_share_of_the_gap
+      (slopes_are_bounded layer_count) the_slope_is_at_most_one _ _ so_far
 
 end SquigglyLine

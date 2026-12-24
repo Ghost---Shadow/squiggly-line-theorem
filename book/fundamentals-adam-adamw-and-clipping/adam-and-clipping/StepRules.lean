@@ -209,7 +209,8 @@ theorem clipping_caps_the_travel
         Finset.sum_le_sum fun k _ => by
           rw [norm_smul, Real.norm_eq_abs]
           exact mul_le_mul_of_nonneg_left
-            (clipped_gradient_is_at_most_the_limit limit_nonneg _) (abs_nonneg _)
+            (clipped_gradient_is_at_most_the_limit limit_nonneg _)
+            (abs_nonneg _)
     _ = step_count * (|learning_rate| * limit) := by simp
 
 end Clip
@@ -316,10 +317,12 @@ theorem rounding_changes_the_slope_a_little
       EVALUATE_LIFTED_MODEL features (weights + weight_change) point
         = EVALUATE_LIFTED_MODEL features weights point
           + EVALUATE_LIFTED_MODEL features weight_change point :=
-    lifted_model_is_additive_in_its_weights features weights weight_change point
+    lifted_model_is_additive_in_its_weights features weights weight_change
+      point
   -- The old output cancels, leaving the model of the change alone.
   simp only [add_split, add_sub_cancel_left]
-  exact lifted_model_slope_is_at_most_tilt_times_stretch lift_slope_is_bounded weight_change
+  exact lifted_model_slope_is_at_most_tilt_times_stretch
+    lift_slope_is_bounded weight_change
 
 end Rounding
 

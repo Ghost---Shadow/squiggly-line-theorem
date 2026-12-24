@@ -19,6 +19,9 @@ Definition and theorems:
 * `rescaled_model_gives_same_outputs`             the same outputs;
 * `rescaled_model_has_same_error`         the same error;
 * `rescaled_model_is_flatter_by_scale_squared`          flatter by `scale²`;
+* `every_rescaled_fit_distance_is_a_scaled_fit_distance` and
+  `every_scaled_fit_distance_is_a_rescaled_fit_distance`   the two halves of
+                             the next one;
 * `fit_distances_scale_with_the_rescaling`     the distances to the fits are multiplied by
                              `|scale|`;
 * `rescaled_model_travels_farther_by_scale`           the nearest fit is farther by `|scale|`;
@@ -97,6 +100,67 @@ theorem rescaled_model_is_flatter_by_scale_squared
     inv_pow]
   ring
 
+/-- Every distance to a fit of the rescaled model is `|scale|` times a distance
+to a fit of the model. -/
+theorem every_rescaled_fit_distance_is_a_scaled_fit_distance
+    {scale : ℝ}
+    (scale_ne_zero : scale ≠ 0)
+    (predict : Weights →L[ℝ] Outputs)
+    (labels : Outputs)
+    (start_weights : Weights) :
+    let rescaled_predict : LinearPredictor Weights Outputs :=
+      RESCALE scale predict
+    let linear_predict : LinearPredictor Weights Outputs := predict
+    let rescaled_distances :=
+      GET_FIT_DISTANCES rescaled_predict labels (scale • start_weights)
+    let scaled_distances   :=
+      |scale| • GET_FIT_DISTANCES linear_predict labels start_weights
+    rescaled_distances ⊆ scaled_distances := by
+  unfold_named_pieces
+  rintro distance ⟨other_weights, other_weights_fit, rfl⟩
+  rw [Set.mem_smul_set]
+  -- Going back to the old units: divide the rescaled fit by `scale`.
+  refine ⟨‖scale⁻¹ • other_weights - start_weights‖,
+    ⟨scale⁻¹ • other_weights, ?_, rfl⟩, ?_⟩
+  · have fit_rescaled : RESCALE scale predict other_weights = labels :=
+      other_weights_fit
+    rw [← fit_rescaled, RESCALE, smul_apply, ContinuousLinearMap.coe_coe,
+      map_smul]
+  · have difference_scaled :
+        scale⁻¹ • other_weights - start_weights
+          = scale⁻¹ • (other_weights - scale • start_weights) := by
+      rw [smul_sub, inv_smul_smul₀ scale_ne_zero]
+    rw [difference_scaled, norm_smul, norm_inv, Real.norm_eq_abs,
+      smul_eq_mul, mul_inv_cancel_left₀ (abs_ne_zero.mpr scale_ne_zero)]
+
+/-- And `|scale|` times a distance to a fit of the model is a distance to a fit
+of the rescaled one. -/
+theorem every_scaled_fit_distance_is_a_rescaled_fit_distance
+    {scale : ℝ}
+    (scale_ne_zero : scale ≠ 0)
+    (predict : Weights →L[ℝ] Outputs)
+    (labels : Outputs)
+    (start_weights : Weights) :
+    let rescaled_predict : LinearPredictor Weights Outputs :=
+      RESCALE scale predict
+    let linear_predict : LinearPredictor Weights Outputs := predict
+    let rescaled_distances :=
+      GET_FIT_DISTANCES rescaled_predict labels (scale • start_weights)
+    let scaled_distances   :=
+      |scale| • GET_FIT_DISTANCES linear_predict labels start_weights
+    scaled_distances ⊆ rescaled_distances := by
+  unfold_named_pieces
+  intro distance distance_is_scaled
+  rw [Set.mem_smul_set] at distance_is_scaled
+  obtain ⟨_, ⟨weights, weights_fit, rfl⟩, rfl⟩ := distance_is_scaled
+  refine ⟨scale • weights, ?_, ?_⟩
+  · have fit_original : predict weights = labels := weights_fit
+    rw [ContinuousLinearMap.coe_coe,
+      (rescaled_model_gives_same_outputs scale_ne_zero predict weights :
+        RESCALE scale predict (scale • weights) = predict weights),
+      fit_original]
+  · rw [← smul_sub, norm_smul, Real.norm_eq_abs, smul_eq_mul]
+
 /-- The distances to the fits are all multiplied by `|scale|`. -/
 theorem fit_distances_scale_with_the_rescaling
     {scale : ℝ}
@@ -113,31 +177,12 @@ theorem fit_distances_scale_with_the_rescaling
       |scale| • GET_FIT_DISTANCES linear_predict labels start_weights
     rescaled_distances = scaled_distances := by
   unfold_named_pieces
-  ext distance
-  rw [Set.mem_smul_set]
-  constructor
-  · rintro ⟨other_weights, other_weights_fit, rfl⟩
-    -- Going back to the old units: divide the rescaled fit by `scale`.
-    refine ⟨‖scale⁻¹ • other_weights - start_weights‖,
-      ⟨scale⁻¹ • other_weights, ?_, rfl⟩, ?_⟩
-    · have fit_rescaled : RESCALE scale predict other_weights = labels :=
-        other_weights_fit
-      rw [← fit_rescaled, RESCALE, smul_apply, ContinuousLinearMap.coe_coe,
-        map_smul]
-    · have difference_scaled :
-          scale⁻¹ • other_weights - start_weights
-            = scale⁻¹ • (other_weights - scale • start_weights) := by
-        rw [smul_sub, inv_smul_smul₀ scale_ne_zero]
-      rw [difference_scaled, norm_smul, norm_inv, Real.norm_eq_abs,
-        smul_eq_mul, mul_inv_cancel_left₀ (abs_ne_zero.mpr scale_ne_zero)]
-  · rintro ⟨_, ⟨weights, weights_fit, rfl⟩, rfl⟩
-    refine ⟨scale • weights, ?_, ?_⟩
-    · have fit_original : predict weights = labels := weights_fit
-      rw [ContinuousLinearMap.coe_coe,
-        (rescaled_model_gives_same_outputs scale_ne_zero predict weights :
-          RESCALE scale predict (scale • weights) = predict weights),
-        fit_original]
-    · rw [← smul_sub, norm_smul, Real.norm_eq_abs, smul_eq_mul]
+  -- Each set of distances holds the other.
+  exact Set.Subset.antisymm
+    (every_rescaled_fit_distance_is_a_scaled_fit_distance scale_ne_zero
+      predict labels start_weights)
+    (every_scaled_fit_distance_is_a_rescaled_fit_distance scale_ne_zero
+      predict labels start_weights)
 
 /-- **Farther by `|scale|`.** The nearest fit of the rescaled model is
 `|scale|` times as far from the start. -/
@@ -161,7 +206,8 @@ theorem rescaled_model_travels_farther_by_scale
           (scale • start_weights)
         = |scale| • GET_FIT_DISTANCES (predict : Weights →ₗ[ℝ] Outputs) labels
             start_weights :=
-    fit_distances_scale_with_the_rescaling scale_ne_zero predict labels start_weights
+    fit_distances_scale_with_the_rescaling scale_ne_zero predict labels
+      start_weights
   rw [GET_TRAVEL, GET_TRAVEL, distances_scaled,
     Real.sInf_smul_of_nonneg (abs_nonneg scale), smul_eq_mul]
 
@@ -187,9 +233,11 @@ theorem flatter_is_farther
         = |scale| * GET_TRAVEL linear_predict labels start_weights
     error_is_kept ∧ loss_is_flatter ∧ fit_is_farther := by
   unfold_named_pieces
-  exact ⟨rescaled_model_has_same_error scale_ne_zero predict labels start_weights,
+  exact ⟨rescaled_model_has_same_error scale_ne_zero predict labels
+      start_weights,
     rescaled_model_is_flatter_by_scale_squared scale predict,
-    rescaled_model_travels_farther_by_scale scale_ne_zero predict labels start_weights⟩
+    rescaled_model_travels_farther_by_scale scale_ne_zero predict labels
+      start_weights⟩
 
 end Units
 
@@ -295,8 +343,9 @@ theorem strength_times_travel_squared_does_not_change
       GET_TRAVEL (predict : Weights →ₗ[ℝ] Outputs) labels start_weights
         = ‖GET_RESIDUAL (predict : Weights →ₗ[ℝ] Outputs) labels
             start_weights‖ / √kernel_strength :=
-    travel_along_a_direction_equals_residual_over_root_of_strength predict kernel_inverse kernel_inverse_works
-      kernel_strength_pos labels start_weights residual_is_stretched
+    travel_along_a_direction_equals_residual_over_root_of_strength predict
+      kernel_inverse kernel_inverse_works kernel_strength_pos labels
+      start_weights residual_is_stretched
   -- Travel is the error over `√kernel_strength`; squaring cancels the root.
   rw [travel_exact, div_pow, Real.sq_sqrt kernel_strength_pos.le]
   field_simp

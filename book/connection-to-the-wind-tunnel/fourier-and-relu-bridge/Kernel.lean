@@ -20,6 +20,8 @@ model can be equivalent.
 * `TAKE_GRADIENT_STEP`                  one step of gradient descent;
 * `gradient_step_changes_residual_by_the_kernel`               one step, seen on the residual;
 * `length_of_pulled_back_solution_depends_on_kernel_only`       the squared length of `A† K⁻¹ residual`;
+* `pulled_back_solution_is_at_most_as_long_as_any_move_with_that_change`
+                                        no move that cancels the error is shorter;
 * `travel_depends_on_the_kernel_only`     travel is the length of
                                         `A† K⁻¹ residual`;
 * `same_kernel_gives_same_training_path`    same kernel, same training path;
@@ -85,6 +87,43 @@ theorem length_of_pulled_back_solution_depends_on_kernel_only
   rw [← real_inner_self_eq_norm_sq, adjoint_inner_left,
     kernel_inverse_works residual]
 
+/-- **The move along the features is the shortest.** Any move of the weights
+that changes the outputs by `residual` is at least as long as
+`A† K⁻¹ residual`. -/
+theorem pulled_back_solution_is_at_most_as_long_as_any_move_with_that_change
+    (predict : Weights →L[ℝ] Outputs)
+    (kernel_inverse : Outputs → Outputs)
+    (kernel_inverse_works : ∀ vector,
+      predict (adjoint predict (kernel_inverse vector)) = vector)
+    (residual : Outputs)
+    (move : Weights)
+    (move_cancels : predict move = residual) :
+    let pullback        := adjoint predict (kernel_inverse residual)
+    let pullback_length := ‖pullback‖
+    let move_length     := ‖move‖
+    pullback_length ≤ move_length := by
+  unfold_named_pieces
+  have pullback_form_eq :
+      inner ℝ (adjoint predict (kernel_inverse residual)) move
+        = inner ℝ (kernel_inverse residual) residual := by
+    rw [adjoint_inner_left, move_cancels]
+  have squared_eq : ‖adjoint predict (kernel_inverse residual)‖ ^ 2
+      = inner ℝ (kernel_inverse residual) residual :=
+    length_of_pulled_back_solution_depends_on_kernel_only predict
+      kernel_inverse kernel_inverse_works residual
+  -- Cauchy-Schwarz: the squared length is the overlap with the move.
+  have squared_le : ‖adjoint predict (kernel_inverse residual)‖ ^ 2
+      ≤ ‖adjoint predict (kernel_inverse residual)‖ * ‖move‖ := by
+    rw [squared_eq, ← pullback_form_eq]
+    exact real_inner_le_norm _ _
+  rcases eq_or_lt_of_le
+    (norm_nonneg (adjoint predict (kernel_inverse residual)))
+    with zero | positive
+  · rw [← zero]
+    exact norm_nonneg _
+  · rw [sq] at squared_le
+    exact le_of_mul_le_mul_left squared_le positive
+
 /-- **Travel sees only the kernel.** If `kernel_inverse` inverts the kernel,
 the distance from the start to the nearest fit is the length of
 `A† K⁻¹ residual`. -/
@@ -118,27 +157,9 @@ theorem travel_depends_on_the_kernel_only
         predict (weights - start_weights) = residual := by
       have predict_weights : predict weights = labels := weights_fit
       simp [residual_def, GET_RESIDUAL, map_sub, predict_weights]
-    have pullback_form_eq :
-        inner ℝ (adjoint predict (kernel_inverse residual))
-          (weights - start_weights)
-        = inner ℝ (kernel_inverse residual) residual := by
-      rw [adjoint_inner_left, step_gives_residual]
-    have squared_le : ‖adjoint predict (kernel_inverse residual)‖ ^ 2
-        ≤ ‖adjoint predict (kernel_inverse residual)‖
-          * ‖weights - start_weights‖ := by
-      have squared_eq : ‖adjoint predict (kernel_inverse residual)‖ ^ 2
-          = inner ℝ (kernel_inverse residual) residual :=
-        length_of_pulled_back_solution_depends_on_kernel_only predict kernel_inverse
-          kernel_inverse_works residual
-      rw [squared_eq, ← pullback_form_eq]
-      exact real_inner_le_norm _ _
-    rcases eq_or_lt_of_le
-      (norm_nonneg (adjoint predict (kernel_inverse residual)))
-      with zero | positive
-    · rw [← zero]
-      exact norm_nonneg _
-    · rw [sq] at squared_le
-      exact le_of_mul_le_mul_left squared_le positive
+    exact pulled_back_solution_is_at_most_as_long_as_any_move_with_that_change
+      predict kernel_inverse kernel_inverse_works residual
+      (weights - start_weights) step_gives_residual
 
 variable {predict : Weights →L[ℝ] Outputs}
   {other_predict : OtherWeights →L[ℝ] Outputs}
@@ -176,7 +197,8 @@ theorem same_kernel_gives_same_training_path
   | zero => exact same_start_residual
   | succ previous_count earlier_case =>
     rw [Function.iterate_succ_apply', Function.iterate_succ_apply',
-      gradient_step_changes_residual_by_the_kernel, gradient_step_changes_residual_by_the_kernel, earlier_case,
+      gradient_step_changes_residual_by_the_kernel,
+      gradient_step_changes_residual_by_the_kernel, earlier_case,
       same_kernel]
 
 /-- **Same kernel, same travel.** If two models have the same invertible
@@ -214,20 +236,9 @@ theorem same_kernel_gives_same_travel
   -- Two lengths are equal once their squares are, and both squares are
   -- `⟪K⁻¹ residual, residual⟫`.
   refine (sq_eq_sq₀ (norm_nonneg _) (norm_nonneg _)).mp ?_
-  have squared_eq : ‖adjoint predict (kernel_inverse
-        (GET_RESIDUAL (predict : Weights →ₗ[ℝ] Outputs) labels weights))‖ ^ 2
-      = inner ℝ (kernel_inverse
-          (GET_RESIDUAL (predict : Weights →ₗ[ℝ] Outputs) labels weights))
-        (GET_RESIDUAL (predict : Weights →ₗ[ℝ] Outputs) labels weights) :=
-    length_of_pulled_back_solution_depends_on_kernel_only predict kernel_inverse
-      kernel_inverse_works _
-  have other_squared_eq : ‖adjoint other_predict (kernel_inverse
-        (GET_RESIDUAL (predict : Weights →ₗ[ℝ] Outputs) labels weights))‖ ^ 2
-      = inner ℝ (kernel_inverse
-          (GET_RESIDUAL (predict : Weights →ₗ[ℝ] Outputs) labels weights))
-        (GET_RESIDUAL (predict : Weights →ₗ[ℝ] Outputs) labels weights) :=
-    length_of_pulled_back_solution_depends_on_kernel_only other_predict kernel_inverse
-      other_kernel_inverse_works _
-  rw [squared_eq, other_squared_eq]
+  exact (length_of_pulled_back_solution_depends_on_kernel_only predict
+      kernel_inverse kernel_inverse_works _).trans
+    (length_of_pulled_back_solution_depends_on_kernel_only other_predict
+      kernel_inverse other_kernel_inverse_works _).symm
 
 end SquigglyLine

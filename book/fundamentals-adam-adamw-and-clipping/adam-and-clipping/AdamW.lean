@@ -149,12 +149,13 @@ theorem adamw_with_no_gradient_after_many_steps
   unfold_named_pieces
   induction step_count with
   | zero => simp
-  | succ step_count ih =>
+  | succ step_count earlier_case =>
     have one_step (current_weight : ℝ) :
         TAKE_ADAMW_STEP learning_rate decay 0 current_weight
           = (1 - learning_rate * decay) * current_weight :=
-      adamw_with_no_gradient_shrinks_every_weight learning_rate decay current_weight
-    rw [Function.iterate_succ_apply', ih, one_step]
+      adamw_with_no_gradient_shrinks_every_weight learning_rate decay
+        current_weight
+    rw [Function.iterate_succ_apply', earlier_case, one_step]
     ring
 
 /-- AdamW does not care how large the loss is: its decay keeps its strength. -/

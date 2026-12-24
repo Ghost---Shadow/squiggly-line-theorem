@@ -25,6 +25,8 @@ Definitions and theorems:
 * `early_stopping_leaves_at_most_what_weight_decay_leaves`  early stopping cuts at least as hard;
 * `early_stopping_and_its_matching_weight_decay_differ_by_at_most_a_half`  and by at most a half;
 * `matching_penalty_gives_the_same_share`         the matching penalty;
+* `ridge_fit_lowers_the_residual_by_its_pull_over_the_total_strength`  the
+                             residual at that fit;
 * `weight_decay_leaves_a_share_of_the_residual`      what weight decay leaves;
 * `weight_decay_fit_is_a_resting_point`       the resting point;
 * `decay_step_rests_at_the_weight_decay_fit`     gradient descent with weight decay rests there;
@@ -153,22 +155,27 @@ theorem early_stopping_learns_at_most_twice_what_its_matching_weight_decay_learn
   have bernoulli : 1 + (step_count : ℝ) * (-rate_times_strength)
       ≤ (1 + -rate_times_strength) ^ step_count :=
     one_add_mul_le_pow (by linarith) step_count
-  have what_is_left_is_not_negative : 0 ≤ (1 - rate_times_strength) ^ step_count :=
+  have what_is_left_is_not_negative :
+      0 ≤ (1 - rate_times_strength) ^ step_count :=
     pow_nonneg (by linarith) step_count
   have steps_times_rate_nonneg : 0 ≤ (step_count : ℝ) * rate_times_strength :=
     mul_nonneg (Nat.cast_nonneg step_count) rate_times_strength_nonneg
-  have denominator_pos : 0 < 1 + (step_count : ℝ) * rate_times_strength := by linarith
-  have at_most_the_steps : learned_by_stopping ≤ step_count * rate_times_strength := by
+  have denominator_pos :
+      0 < 1 + (step_count : ℝ) * rate_times_strength := by linarith
+  have at_most_the_steps :
+      learned_by_stopping ≤ step_count * rate_times_strength := by
     simp only [learned_by_stopping]
-    have : (1 + -rate_times_strength) = 1 - rate_times_strength := by ring
-    rw [this] at bernoulli
+    have base_as_a_difference :
+        (1 + -rate_times_strength) = 1 - rate_times_strength := by ring
+    rw [base_as_a_difference] at bernoulli
     linarith
   have at_most_one : learned_by_stopping ≤ 1 := by
     simp only [learned_by_stopping]
     linarith
   simp only [learned_by_decay]
   rw [← mul_div_assoc, le_div_iff₀ denominator_pos]
-  rcases le_total ((step_count : ℝ) * rate_times_strength) 1 with few_steps | many_steps
+  rcases le_total ((step_count : ℝ) * rate_times_strength) 1
+    with few_steps | many_steps
   · nlinarith [mul_nonneg steps_times_rate_nonneg (sub_nonneg.mpr few_steps)]
   · nlinarith
 
@@ -196,23 +203,31 @@ theorem weight_decay_caps_the_travel_one_pattern_can_cause
     let cap := |residual| / (2 * Real.sqrt decay_strength)
     get_travel kernel_strength ≤ cap ∧ get_travel decay_strength = cap := by
   intro get_travel cap
-  have root_of_decay_pos : 0 < Real.sqrt decay_strength := Real.sqrt_pos.mpr decay_strength_pos
-  have root_of_strength_nonneg : 0 ≤ Real.sqrt kernel_strength := Real.sqrt_nonneg _
-  have square_of_root_of_strength : Real.sqrt kernel_strength * Real.sqrt kernel_strength
-      = kernel_strength := Real.mul_self_sqrt kernel_strength_nonneg
-  have square_of_root_of_decay : Real.sqrt decay_strength * Real.sqrt decay_strength
-      = decay_strength := Real.mul_self_sqrt decay_strength_pos.le
+  have root_of_decay_pos : 0 < Real.sqrt decay_strength :=
+    Real.sqrt_pos.mpr decay_strength_pos
+  have root_of_strength_nonneg : 0 ≤ Real.sqrt kernel_strength :=
+    Real.sqrt_nonneg _
+  have square_of_root_of_strength :
+      Real.sqrt kernel_strength * Real.sqrt kernel_strength
+        = kernel_strength := Real.mul_self_sqrt kernel_strength_nonneg
+  have square_of_root_of_decay :
+      Real.sqrt decay_strength * Real.sqrt decay_strength
+        = decay_strength := Real.mul_self_sqrt decay_strength_pos.le
   constructor
   · simp only [get_travel, cap]
     rw [div_le_div_iff₀ (by linarith) (by positivity)]
     have twice_the_roots_is_at_most_the_sum :
         Real.sqrt kernel_strength * (2 * Real.sqrt decay_strength)
           ≤ kernel_strength + decay_strength := by
-      nlinarith [sq_nonneg (Real.sqrt kernel_strength - Real.sqrt decay_strength)]
-    calc |residual| * Real.sqrt kernel_strength * (2 * Real.sqrt decay_strength)
-        = |residual| * (Real.sqrt kernel_strength * (2 * Real.sqrt decay_strength)) := by ring
+      nlinarith [sq_nonneg
+        (Real.sqrt kernel_strength - Real.sqrt decay_strength)]
+    calc |residual| * Real.sqrt kernel_strength
+          * (2 * Real.sqrt decay_strength)
+        = |residual| * (Real.sqrt kernel_strength
+            * (2 * Real.sqrt decay_strength)) := by ring
       _ ≤ |residual| * (kernel_strength + decay_strength) :=
-          mul_le_mul_of_nonneg_left twice_the_roots_is_at_most_the_sum (abs_nonneg residual)
+          mul_le_mul_of_nonneg_left twice_the_roots_is_at_most_the_sum
+            (abs_nonneg residual)
   · simp only [get_travel, cap]
     rw [div_eq_div_iff (by linarith) (by positivity)]
     linear_combination (2 * |residual|) * square_of_root_of_decay
@@ -258,6 +273,23 @@ noncomputable def TAKE_DECAY_STEP
 variable (predict : Weights →L[ℝ] Outputs) (labels : Outputs)
   (start_weights : Weights) {kernel_strength decay_strength : ℝ}
 
+/-- The fit moves the residual down by the kernel's pull on it, divided by the
+total strength. -/
+theorem ridge_fit_lowers_the_residual_by_its_pull_over_the_total_strength :
+    let linear_predict : LinearPredictor Weights Outputs := predict
+    let ridge_fit :=
+      GET_RIDGE_FIT predict labels start_weights kernel_strength
+        decay_strength
+    let ridge_residual := GET_RESIDUAL linear_predict labels ridge_fit
+    let start_residual := GET_RESIDUAL linear_predict labels start_weights
+    let pull           := predict (adjoint predict start_residual)
+    let total_strength := kernel_strength + decay_strength
+    ridge_residual = start_residual - total_strength⁻¹ • pull := by
+  unfold_named_pieces
+  simp only [GET_RESIDUAL, GET_RIDGE_FIT, ContinuousLinearMap.coe_coe,
+    map_add, map_smul]
+  abel
+
 /-- **What weight decay leaves.** The share
 `decay_strength / (kernel_strength + decay_strength)` of the error. -/
 theorem weight_decay_leaves_a_share_of_the_residual
@@ -291,10 +323,9 @@ theorem weight_decay_leaves_a_share_of_the_residual
           - (kernel_strength + decay_strength)⁻¹
             • predict (adjoint predict
               (GET_RESIDUAL (predict : Weights →ₗ[ℝ] Outputs) labels
-                start_weights)) := by
-    simp only [GET_RESIDUAL, GET_RIDGE_FIT, ContinuousLinearMap.coe_coe,
-      map_add, map_smul]
-    abel
+                start_weights)) :=
+    ridge_fit_lowers_the_residual_by_its_pull_over_the_total_strength predict
+      labels start_weights
   have inverse_cancels :
       (kernel_strength + decay_strength)⁻¹
         * (kernel_strength + decay_strength) = 1 :=
@@ -334,8 +365,8 @@ theorem weight_decay_fit_is_a_resting_point
         = (decay_strength / (kernel_strength + decay_strength))
           • GET_RESIDUAL (predict : Weights →ₗ[ℝ] Outputs) labels
               start_weights :=
-    weight_decay_leaves_a_share_of_the_residual predict labels start_weights strengths_sum_ne_zero
-      residual_is_stretched
+    weight_decay_leaves_a_share_of_the_residual predict labels start_weights
+      strengths_sum_ne_zero residual_is_stretched
   rw [ridge_residual, map_smul, GET_RIDGE_FIT, add_sub_cancel_left, smul_smul,
     div_eq_mul_inv]
 
@@ -366,8 +397,8 @@ theorem decay_step_rests_at_the_weight_decay_fit
         = decay_strength
           • (GET_RIDGE_FIT predict labels start_weights kernel_strength
               decay_strength - start_weights) :=
-    weight_decay_fit_is_a_resting_point predict labels start_weights strengths_sum_ne_zero
-      residual_is_stretched
+    weight_decay_fit_is_a_resting_point predict labels start_weights
+      strengths_sum_ne_zero residual_is_stretched
   rw [TAKE_DECAY_STEP, TAKE_GRADIENT_STEP, stationary, smul_smul,
     add_sub_cancel_right]
 

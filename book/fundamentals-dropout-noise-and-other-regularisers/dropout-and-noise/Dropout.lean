@@ -110,6 +110,66 @@ abbrev ARE_MASKS_OF_VARIANCE
 
 /-! ## The theorems -/
 
+omit [IsProbabilityMeasure probability] in
+/-- The noisy answer, a sum of masked shares, has a finite mean and variance. -/
+theorem noisy_answer_is_square_integrable
+    {mask : RandomMask Features Outcomes}
+    (masks_are_square_integrable :
+      ∀ feature, MemLp (mask feature) 2 probability)
+    (shares : Features → ℝ) :
+    let noisy_answer := fun outcome => ∑ j, mask j outcome * shares j
+    MemLp noisy_answer 2 probability := by
+  unfold_named_pieces
+  exact memLp_finsetSum _ fun j _ =>
+    (masks_are_square_integrable j).mul_const (shares j)
+
+/-- The noisy answer is right on average, because each mask averages to one. -/
+theorem noisy_answer_is_right_on_average
+    {mask : RandomMask Features Outcomes}
+    (masks_are_square_integrable :
+      ∀ feature, MemLp (mask feature) 2 probability)
+    (masks_are_one_on_average : ARE_MASKS_ONE_ON_AVERAGE probability mask)
+    (shares : Features → ℝ) :
+    let mean_answer :=
+      ∫ outcome, ∑ j, mask j outcome * shares j ∂probability
+    let plain_answer := ∑ j, shares j
+    mean_answer = plain_answer := by
+  unfold_named_pieces
+  rw [integral_finsetSum _ fun j _ =>
+    ((masks_are_square_integrable j).mul_const (shares j)).integrable
+      one_le_two]
+  simp [integral_mul_const, masks_are_one_on_average]
+
+omit [IsProbabilityMeasure probability] in
+/-- Because the masks are independent, the variance of the noisy answer is the
+sum of the variances of the masked shares. -/
+theorem variance_of_noisy_answer
+    {mask : RandomMask Features Outcomes}
+    (masks_are_square_integrable :
+      ∀ feature, MemLp (mask feature) 2 probability)
+    (masks_are_independent : ARE_MASKS_INDEPENDENT probability mask)
+    {mask_variance : ℝ}
+    (masks_have_this_variance :
+      ARE_MASKS_OF_VARIANCE probability mask mask_variance)
+    (shares : Features → ℝ) :
+    let noisy_answer := fun outcome => ∑ j, mask j outcome * shares j
+    let spread       := mask_variance * ∑ j, shares j ^ 2
+    variance noisy_answer probability = spread := by
+  unfold_named_pieces
+  have answer_is_a_sum_of_functions :
+      (fun outcome => ∑ j, mask j outcome * shares j)
+        = ∑ j, fun outcome => mask j outcome * shares j := by
+    ext outcome
+    simp
+  rw [answer_is_a_sum_of_functions,
+    IndepFun.variance_sum
+      (fun j _ => (masks_are_square_integrable j).mul_const (shares j))
+      fun feature _ other_feature _ features_differ =>
+        (masks_are_independent features_differ).comp
+          (measurable_id.mul_const (shares feature))
+          (measurable_id.mul_const (shares other_feature))]
+  simp [variance_mul_const, masks_have_this_variance, Finset.mul_sum]
+
 /-- **Dropout adds a penalty.** One example with label `label`. Feature `j`
 contributes the share `shares j` (the feature times its weight) to the
 answer, and dropout multiplies it by `mask j`. If the masks are independent,
@@ -136,37 +196,19 @@ theorem dropout_adds_a_penalty
     dropout_adds_a_penalty = plain_loss + penalty := by      -- mean of a square = square of the mean + variance
   unfold_named_pieces
   unfold GET_AVERAGE
-  have share_is_square_integrable (feature : Features) :
-      MemLp (fun outcome => mask feature outcome * shares feature) 2
-        probability :=
-    (masks_are_square_integrable feature).mul_const (shares feature)
-  have answer_is_a_sum_of_functions :
-      (fun outcome => ∑ j, mask j outcome * shares j)
-        = ∑ j, fun outcome => mask j outcome * shares j := by
-    ext outcome
-    simp
-  have answer_is_square_integrable :
-      MemLp (fun outcome => ∑ j, mask j outcome * shares j) 2 probability :=
-    memLp_finsetSum _ fun j _ => share_is_square_integrable j
+  have answer_is_square_integrable :=
+    noisy_answer_is_square_integrable probability masks_are_square_integrable
+      shares
   -- The noisy answer is right on average, because each mask averages to one.
-  have mean_of_answer :
-      ∫ outcome, ∑ j, mask j outcome * shares j ∂probability
-        = ∑ j, shares j := by
-    rw [integral_finsetSum _ fun j _ =>
-      (share_is_square_integrable j).integrable one_le_two]
-    simp [integral_mul_const, masks_are_one_on_average]
+  have mean_of_answer :=
+    noisy_answer_is_right_on_average probability masks_are_square_integrable
+      masks_are_one_on_average shares
   -- Its variance is the sum of the variances of the shares, because the
   -- masks are independent.
-  have variance_of_answer :
-      variance (fun outcome => ∑ j, mask j outcome * shares j) probability
-        = mask_variance * ∑ j, shares j ^ 2 := by
-    rw [answer_is_a_sum_of_functions,
-      IndepFun.variance_sum (fun j _ => share_is_square_integrable j)
-        fun feature _ other_feature _ features_differ =>
-          (masks_are_independent features_differ).comp
-            (measurable_id.mul_const (shares feature))
-            (measurable_id.mul_const (shares other_feature))]
-    simp [variance_mul_const, masks_have_this_variance, Finset.mul_sum]
+  have variance_of_answer :=
+    variance_of_noisy_answer probability masks_are_square_integrable
+      masks_are_independent masks_have_this_variance shares
+  dsimp only at answer_is_square_integrable mean_of_answer variance_of_answer
   have error_is_square_integrable :
       MemLp (fun outcome => label - ∑ j, mask j outcome * shares j) 2
         probability :=
@@ -253,8 +295,9 @@ theorem dropout_is_weight_decay_for_equal_features
     let weight_decay := decay_strength * squared_length_of_weights
     total_expected_dropout_loss = total_plain_loss + weight_decay := by
   unfold_named_pieces
-  rw [dropout_adds_a_penalty_over_a_dataset probability masks_are_square_integrable
-    masks_are_independent masks_are_one_on_average masks_have_this_variance]
+  rw [dropout_adds_a_penalty_over_a_dataset probability
+    masks_are_square_integrable masks_are_independent masks_are_one_on_average
+    masks_have_this_variance]
   -- Every feature has the same size, so it comes out of the sum.
   simp only [features_have_equal_size, ← Finset.mul_sum, mul_assoc]
 

@@ -152,11 +152,13 @@ theorem the_strength_grows_while_the_output_is_short_of_the_label
     unfold GET_STRENGTH
     positivity
   have second_order_nonneg :
-      0 ≤ GET_STRENGTH outer inner * (learning_rate ^ 2 * GET_MISS label outer inner ^ 2) :=
+      0 ≤ GET_STRENGTH outer inner *
+          (learning_rate ^ 2 * GET_MISS label outer inner ^ 2) :=
     mul_nonneg strength_nonneg (by positivity)
   have first_order_pos :
       0 < 4 * learning_rate * GET_MISS label outer inner * (outer * inner) := by
-    have scaled := mul_pos (mul_pos (by norm_num : (0 : ℝ) < 4) learning_rate_pos)
+    have scaled :=
+        mul_pos (mul_pos (by norm_num : (0 : ℝ) < 4) learning_rate_pos)
       output_is_short_of_the_label
     linarith [scaled]
   nlinarith [second_order_nonneg, first_order_pos]
@@ -199,7 +201,8 @@ theorem a_swinging_miss_shrinks_the_imbalance
     constructor <;> linarith
   have imbalance_size_pos : 0 < |GET_IMBALANCE outer inner| :=
     abs_pos.mpr weights_are_not_balanced
-  calc |1 - learning_rate ^ 2 * GET_MISS label outer inner ^ 2| * |GET_IMBALANCE outer inner|
+  calc |1 - learning_rate ^ 2 * GET_MISS label outer inner ^ 2| *
+      |GET_IMBALANCE outer inner|
       < 1 * |GET_IMBALANCE outer inner| :=
         mul_lt_mul_of_pos_right factor_is_below_one imbalance_size_pos
     _ = |GET_IMBALANCE outer inner| := one_mul _
@@ -240,12 +243,14 @@ theorem the_flattest_fit_is_the_balanced_one
     rw [mul_pow, sq_abs]
     norm_num
   constructor
-  · have squares_compare : (2 * |label|) ^ 2 ≤ GET_STRENGTH outer inner ^ 2 := by
+  · have squares_compare : (2 * |label|) ^ 2 ≤
+        GET_STRENGTH outer inner ^ 2 := by
       rw [twice_label_squared, squared]
       nlinarith [sq_nonneg (GET_IMBALANCE outer inner)]
     exact le_of_sq_le_sq squares_compare strength_nonneg
   · intro weights_are_balanced
-    have squares_are_equal : GET_STRENGTH outer inner ^ 2 = (2 * |label|) ^ 2 := by
+    have squares_are_equal : GET_STRENGTH outer inner ^ 2 =
+        (2 * |label|) ^ 2 := by
       rw [twice_label_squared, squared, weights_are_balanced]
       ring
     have twice_label_nonneg : 0 ≤ 2 * |label| := by positivity
@@ -261,7 +266,8 @@ theorem with_a_label_of_zero_the_strength_changes_by_the_step_times_the_miss_squ
     let new_inner := TAKE_STEP_ON_INNER learning_rate 0 outer inner
     let new_strength := GET_STRENGTH new_outer new_inner
     new_strength
-      = strength + learning_rate * miss ^ 2 * (learning_rate * strength - 4) := by
+      = strength + learning_rate * miss ^ 2 *
+          (learning_rate * strength - 4) := by
   unfold_named_pieces
   unfold TAKE_STEP_ON_OUTER TAKE_STEP_ON_INNER GET_MISS GET_STRENGTH
   ring

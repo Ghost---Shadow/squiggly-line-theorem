@@ -137,7 +137,8 @@ theorem a_fit_can_be_made_as_sharp_as_you_like
   -- Take `scale² = (|bound| + 1) / inner²`.
   have inner_squared_pos : 0 < inner ^ 2 := by positivity
   have target_pos : 0 < (|bound| + 1) / inner ^ 2 := by positivity
-  refine ⟨Real.sqrt ((|bound| + 1) / inner ^ 2), Real.sqrt_pos.mpr target_pos, ?_, ?_⟩
+  refine ⟨Real.sqrt ((|bound| + 1) / inner ^ 2),
+      Real.sqrt_pos.mpr target_pos, ?_, ?_⟩
   · have scale_ne_zero : Real.sqrt ((|bound| + 1) / inner ^ 2) ≠ 0 :=
       (Real.sqrt_pos.mpr target_pos).ne'
     field_simp
@@ -301,7 +302,8 @@ section AWholeLayer
 variable {Units Axes : Type*} [Fintype Units] [Fintype Axes]
 
 /-- What goes into the ReLU of one unit. -/
-def GET_UNIT_INPUT (inner : Units → Axes → ℝ) (input : Axes → ℝ) (unit : Units) : ℝ :=
+def GET_UNIT_INPUT (inner : Units → Axes → ℝ) (input : Axes →
+    ℝ) (unit : Units) : ℝ :=
   ∑ axis, inner unit axis * input axis
 
 /-- The output of a layer of hidden units with a ReLU.
@@ -371,8 +373,10 @@ theorem the_cost_of_shifting_each_weight_of_a_layer_by_a_share_ignores_the_scale
     funext unit
     ring
   have inner_order :
-      (fun unit axis => scale unit * inner unit axis * (1 + inner_share unit axis))
-        = fun unit axis => scale unit * (inner unit axis * (1 + inner_share unit axis)) := by
+      (fun unit axis => scale unit * inner unit axis *
+          (1 + inner_share unit axis))
+        = fun unit axis => scale unit *
+            (inner unit axis * (1 + inner_share unit axis)) := by
     funext unit axis
     ring
   rw [outer_order, inner_order]
@@ -407,9 +411,11 @@ theorem a_layer_with_a_unit_that_is_on_can_be_written_as_sharp_as_you_like
     scaling_each_unit_by_its_own_positive_scale_keeps_the_output_of_the_layer
       scales_are_positive outer inner input, ?_⟩
   have scaled_input :
-      GET_UNIT_INPUT (fun unit axis => scale unit * inner unit axis) input the_unit
+      GET_UNIT_INPUT (fun unit axis => scale unit * inner unit axis)
+          input the_unit
         = size * unit_input := by
-    simp only [GET_UNIT_INPUT, unit_input_def, scale, if_true, Finset.mul_sum, mul_assoc]
+    simp only [GET_UNIT_INPUT, unit_input_def, scale, if_true, Finset.mul_sum,
+        mul_assoc]
   have relu_of_it : APPLY_RELU (size * unit_input) = size * unit_input :=
     max_eq_left (mul_pos size_pos the_unit_is_on).le
   have large_enough : |bound| + 1 ≤ size * unit_input := by
@@ -423,10 +429,13 @@ theorem a_layer_with_a_unit_that_is_on_can_be_written_as_sharp_as_you_like
       _ < size * unit_input := by linarith
       _ ≤ (size * unit_input) ^ 2 := le_self_pow₀ at_least_one two_ne_zero
   have part_is_nonneg : ∀ unit,
-      0 ≤ APPLY_RELU (GET_UNIT_INPUT (fun unit axis => scale unit * inner unit axis)
+      0 ≤ APPLY_RELU (GET_UNIT_INPUT (fun unit axis =>
+          scale unit * inner unit axis)
             input unit) ^ 2
-        + if 0 < GET_UNIT_INPUT (fun unit axis => scale unit * inner unit axis) input unit
-          then (outer unit / scale unit) ^ 2 * ∑ axis, input axis ^ 2 else 0 := by
+        + if 0 < GET_UNIT_INPUT (fun unit axis => scale unit * inner unit axis)
+            input unit
+          then (outer unit / scale unit) ^ 2 * ∑ axis,
+              input axis ^ 2 else 0 := by
     intro unit
     refine add_nonneg (sq_nonneg _) ?_
     split
@@ -462,12 +471,14 @@ theorem no_scaling_of_the_units_is_flatter_than_twice_the_input_length_times_the
     (mul_nonneg zero_le_two length_nonneg)) ?_
   rw [Finset.mul_sum]
   refine Finset.sum_le_sum fun unit _ => ?_
-  set unit_input := GET_UNIT_INPUT (fun unit axis => scale unit * inner unit axis)
+  set unit_input :=
+      GET_UNIT_INPUT (fun unit axis => scale unit * inner unit axis)
     input unit
   set scaled_outer := outer unit / scale unit
   split
   · next unit_is_on =>
-      have relu_of_it : APPLY_RELU unit_input = unit_input := max_eq_left unit_is_on.le
+      have relu_of_it : APPLY_RELU unit_input = unit_input :=
+          max_eq_left unit_is_on.le
       rw [relu_of_it, abs_mul, abs_of_pos unit_is_on, ← length_squared,
         ← sq_abs scaled_outer]
       nlinarith [sq_nonneg (unit_input - |scaled_outer| * input_length)]

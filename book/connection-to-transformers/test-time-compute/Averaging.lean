@@ -83,7 +83,8 @@ theorem error_of_the_average_equals_average_error_minus_spread
         = ∑ i ∈ member_set, shares i * predictions i ^ 2
           - 2 * center * ∑ i ∈ member_set, shares i * predictions i
           + center ^ 2 * ∑ i ∈ member_set, shares i :=
-    weighted_squared_distance_to_a_centre_expanded member_set shares predictions center
+    weighted_squared_distance_to_a_centre_expanded member_set shares
+      predictions center
   rw [expand, expand, shares_sum_to_one]
   simp only [BLEND]
   ring
@@ -109,7 +110,8 @@ theorem ensemble_error_is_at_most_average_member_error
         = ∑ i ∈ member_set, shares i * (predictions i - label) ^ 2
           - ∑ i ∈ member_set, shares i *
             (predictions i - BLEND member_set shares predictions) ^ 2 :=
-    error_of_the_average_equals_average_error_minus_spread member_set shares predictions shares_sum_to_one label
+    error_of_the_average_equals_average_error_minus_spread member_set shares
+      predictions shares_sum_to_one label
   rw [blend_error_eq]
   linarith
 
@@ -196,7 +198,8 @@ theorem averaged_weights_error_is_at_most_average_member_error
         = ∑ i ∈ member_set,
             shares i *
               EVALUATE_LIFTED_MODEL features (member_weights i) input :=
-    averaging_weights_is_averaging_lines features member_set shares member_weights input
+    averaging_weights_is_averaging_lines features member_set shares
+      member_weights input
   rw [soup_is_blend]
   exact ensemble_error_is_at_most_average_member_error member_set shares
     (fun i => EVALUATE_LIFTED_MODEL features (member_weights i) input)
@@ -232,6 +235,26 @@ theorem offsets_from_the_weighted_mean_cancel
     shares_sum_to_one, one_smul]
   exact sub_self _
 
+omit [Fintype Examples] in
+/-- One weighted squared distance, split around a `middle` point, is the
+distance to the middle, plus a cross term, plus the middle's own distance. -/
+private lemma weighted_square_splits_around_any_middle
+    (share : ℝ)
+    (point : Space)
+    (middle : Space)
+    (target : Space) :
+    let distance_to_target := share * ‖point - target‖ ^ 2
+    let distance_to_middle := share * ‖point - middle‖ ^ 2
+    let cross_term :=
+      2 * (share * inner ℝ (point - middle) (middle - target))  -- from ‖a + b‖²
+    let middle_to_target := share * ‖middle - target‖ ^ 2
+    distance_to_target
+      = distance_to_middle + cross_term + middle_to_target := by
+  unfold_named_pieces
+  rw [show point - target = point - middle + (middle - target) by abel,
+    norm_add_sq_real]
+  ring
+
 /-- The weighted squared distance to any point `target` splits into the
 weighted squared distance to the mean, plus the squared distance from the mean
 to `target`. -/
@@ -257,13 +280,9 @@ theorem weighted_squared_distance_splits_at_the_mean
         = shares i * ‖points i - GET_WEIGHTED_MEAN shares points‖ ^ 2
           + 2 * (shares i * inner ℝ
               (points i - GET_WEIGHTED_MEAN shares points)
-              (GET_WEIGHTED_MEAN shares points - target))  -- the cross term of ‖a + b‖²
-          + shares i * ‖GET_WEIGHTED_MEAN shares points - target‖ ^ 2 := by
-    rw [show points i - target
-        = points i - GET_WEIGHTED_MEAN shares points
-          + (GET_WEIGHTED_MEAN shares points - target) by abel,
-      norm_add_sq_real]
-    ring
+              (GET_WEIGHTED_MEAN shares points - target))
+          + shares i * ‖GET_WEIGHTED_MEAN shares points - target‖ ^ 2 :=
+    weighted_square_splits_around_any_middle _ _ _ _
   rw [Finset.sum_congr rfl fun i _ => term_split i, Finset.sum_add_distrib,
     Finset.sum_add_distrib, ← Finset.mul_sum, cross_term_zero,
     ← Finset.sum_mul, shares_sum_to_one]
@@ -333,7 +352,8 @@ theorem ideal_denoiser_is_the_best_guess
     let other_spread    := ∑ i, shares i * ‖examples i - other_output‖ ^ 2
     denoiser_spread ≤ other_spread := by
   unfold_named_pieces
-  exact weighted_mean_is_the_best_single_guess (softmax_shares_add_to_one _) examples other_output
+  exact weighted_mean_is_the_best_single_guess (softmax_shares_add_to_one _)
+    examples other_output
 
 /-- **The ideal denoiser only averages its training set.** Its output never
 leaves the region the training examples span. -/

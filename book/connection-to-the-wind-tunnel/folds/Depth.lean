@@ -123,7 +123,8 @@ theorem tent_layers_zigzag_on_the_grid
           APPLY_TENT ((grid_index : ℝ) / 2 ^ (layer_count + 1))
             = ((2 ^ (layer_count + 1) - grid_index : ℕ) : ℝ)
               / 2 ^ layer_count := by
-        rw [tent_falls_right_of_the_fold half_le_point, Nat.cast_sub index_is_on_grid]
+        rw [tent_falls_right_of_the_fold half_le_point,
+            Nat.cast_sub index_is_on_grid]
         push_cast
         rw [pow_succ]
         field_simp

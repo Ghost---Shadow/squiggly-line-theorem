@@ -132,8 +132,8 @@ theorem residual_size_falls_in_a_straight_line
     let remaining_fraction := 1 - fraction                      -- the part of the path still ahead
     residual_on_path = remaining_fraction * residual_at_start := by
   unfold_named_pieces
-  rw [residual_along_the_path_is_a_share_of_the_start predict labels start_weights end_weights
-      end_weights_fit,
+  rw [residual_along_the_path_is_a_share_of_the_start predict labels
+      start_weights end_weights end_weights_fit,
     norm_smul, Real.norm_of_nonneg (sub_nonneg.mpr fraction_le_one)]
 
 /-- A fraction of the way along the path is that fraction of the whole
@@ -177,8 +177,8 @@ theorem budget_of_travel_buys_its_share_of_the_loss
   · rw [fraction_of_the_path_is_that_fraction_of_the_distance _ _
         (div_nonneg budget_nonneg distance_to_fit_pos.le),
       div_mul_cancel₀ _ distance_to_fit_pos.ne']
-  · exact residual_size_falls_in_a_straight_line predict labels start_weights end_weights
-      end_weights_fit
+  · exact residual_size_falls_in_a_straight_line predict labels
+      start_weights end_weights end_weights_fit
       ((div_le_one distance_to_fit_pos).mpr budget_le_distance_to_fit)
 
 /-! ## The distance to the nearest fit -/

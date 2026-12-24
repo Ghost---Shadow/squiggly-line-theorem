@@ -114,12 +114,15 @@ theorem the_old_loss_is_its_lowest_value_plus_a_penalty_on_the_move
   unfold_named_pieces
   have split_the_error :
       labels - predict weights
-        = (labels - predict best_weights) - predict (weights - best_weights) := by
+        = (labels - predict best_weights) -
+            predict (weights - best_weights) := by
     rw [map_sub]
     abel
   have cross_term_is_zero :
-      inner ℝ (labels - predict best_weights) (predict (weights - best_weights)) = 0 := by
-    rw [← adjoint_inner_left, old_loss_has_no_slope_at_the_best_weights, inner_zero_left]
+      inner ℝ (labels - predict best_weights) (predict (weights - best_weights))
+          = 0 := by
+    rw [← adjoint_inner_left, old_loss_has_no_slope_at_the_best_weights,
+        inner_zero_left]
   rw [split_the_error, norm_sub_sq_real, cross_term_is_zero]
   ring
 
@@ -138,7 +141,8 @@ theorem the_slope_of_the_penalty_is_the_slope_of_the_old_loss
   unfold_named_pieces
   have split_the_error :
       labels - predict weights
-        = (labels - predict best_weights) - predict (weights - best_weights) := by
+        = (labels - predict best_weights) -
+            predict (weights - best_weights) := by
     rw [map_sub]
     abel
   have slope_split :
@@ -187,7 +191,8 @@ theorem no_move_that_fits_the_new_input_is_shorter
     let nearest_move := (new_error / new_kernel) • new_feature
     ‖nearest_move‖ ≤ ‖other_move‖ := by
   unfold_named_pieces
-  have feature_size_pos : 0 < ‖new_feature‖ := norm_pos_iff.mpr new_feature_ne_zero
+  have feature_size_pos : 0 < ‖new_feature‖ :=
+      norm_pos_iff.mpr new_feature_ne_zero
   have new_kernel_is_the_squared_size :
       inner ℝ new_feature new_feature = ‖new_feature‖ ^ 2 :=
     real_inner_self_eq_norm_sq new_feature

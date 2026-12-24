@@ -136,8 +136,9 @@ theorem one_step_shrinks_one_direction
     let shrink       := 1 - learning_rate * kernel_strength  -- the step removes `learning_rate * kernel_strength` of the error
     error_after = shrink * error_before := by
   unfold_named_pieces
-  rw [gradient_step_changes_residual_by_the_kernel, inner_sub_right, real_inner_smul_right,
-    ← kernel_is_symmetric, direction_is_stretched, real_inner_smul_left]
+  rw [gradient_step_changes_residual_by_the_kernel, inner_sub_right,
+    real_inner_smul_right, ← kernel_is_symmetric, direction_is_stretched,
+    real_inner_smul_left]
   ring
 
 /-- **Each direction on its own clock.** After `step_count` steps the error

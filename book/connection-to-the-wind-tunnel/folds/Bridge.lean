@@ -63,7 +63,8 @@ theorem tent_layers_keep_the_unit_interval
   | zero => exact ⟨input_nonneg, input_le_one⟩
   | succ layer_count output_in_unit_interval =>
     rw [Function.iterate_succ_apply']
-    exact tent_keeps_the_unit_interval output_in_unit_interval.1 output_in_unit_interval.2
+    exact tent_keeps_the_unit_interval output_in_unit_interval.1
+        output_in_unit_interval.2
 
 /-- **One fold doubles the angle.** -/
 theorem one_fold_doubles_the_angle
@@ -106,11 +107,13 @@ theorem folds_are_one_fourier_term
   | succ layer_count angle_doubled_so_far =>
     -- One more fold doubles the angle once more, by the double-angle formula.
     rw [Function.iterate_succ_apply',
-      one_fold_doubles_the_angle (tent_layers_keep_the_unit_interval input_nonneg input_le_one layer_count).1,
+      one_fold_doubles_the_angle (tent_layers_keep_the_unit_interval
+          input_nonneg input_le_one layer_count).1,
       show PI * APPLY_TENT^[layer_count] input
         = 2 * (PI / 2 * APPLY_TENT^[layer_count] input) by ring,
       show (2 : ℝ) ^ (layer_count + 1) * (PI / 2 * input)
         = 2 * (2 ^ layer_count * (PI / 2 * input)) by ring,
-      sine_squared_of_double_angle, sine_squared_of_double_angle, angle_doubled_so_far]
+      sine_squared_of_double_angle, sine_squared_of_double_angle,
+          angle_doubled_so_far]
 
 end SquigglyLine

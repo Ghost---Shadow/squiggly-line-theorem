@@ -144,28 +144,15 @@ theorem winning_ticket
         = kept_strength • direction := by
     rw [kernel_is_sum direction, kept_stretches, dropped_kills_direction,
       add_zero]
-  have kept_formula :
-      inner ℝ direction
-          (GET_RESIDUAL (kept_predict : KeptWeights →ₗ[ℝ] Outputs) labels
-            ((TAKE_GRADIENT_STEP kept_predict labels learning_rate)^[step_count]
-              kept_weights))
-        = (1 - learning_rate * kept_strength) ^ step_count
-          * inner ℝ direction
-            (GET_RESIDUAL (kept_predict : KeptWeights →ₗ[ℝ] Outputs) labels
-              kept_weights) :=
+  -- Both models follow the same formula with the same factor, and they start
+  -- from the same error.
+  have kept_formula :=
     each_direction_runs_on_its_own_clock kept_predict labels learning_rate
       kept_weights kept_stretches step_count
-  have whole_formula :
-      inner ℝ direction
-          (GET_RESIDUAL (whole_predict : WholeWeights →ₗ[ℝ] Outputs) labels
-            ((TAKE_GRADIENT_STEP whole_predict labels learning_rate)^[step_count]
-              whole_weights))
-        = (1 - learning_rate * kept_strength) ^ step_count
-          * inner ℝ direction
-            (GET_RESIDUAL (whole_predict : WholeWeights →ₗ[ℝ] Outputs) labels
-              whole_weights) :=
+  have whole_formula :=
     each_direction_runs_on_its_own_clock whole_predict labels learning_rate
       whole_weights whole_stretches step_count
+  dsimp only at kept_formula whole_formula
   rw [kept_formula, whole_formula, same_start_error]
 
 /-- With orthogonal features on both sides, the whole model has orthogonal
@@ -215,9 +202,13 @@ theorem pruning_moves_the_fit_farther
     linarith
   have whole_tight :
       HAS_TIGHT_FEATURES whole_predict (kept_strength + dropped_strength) :=
-    HAS_TIGHT_FEATURES.whole_model_has_tight_features kernel_is_sum kept_tight dropped_tight
-  rw [kept_tight.travel_equals_residual_over_root_of_squared_length kept_strength_pos,
-    whole_tight.travel_equals_residual_over_root_of_squared_length whole_strength_pos, same_start_residual,
+    HAS_TIGHT_FEATURES.whole_model_has_tight_features kernel_is_sum kept_tight
+      dropped_tight
+  rw [kept_tight.travel_equals_residual_over_root_of_squared_length
+      kept_strength_pos,
+    whole_tight.travel_equals_residual_over_root_of_squared_length
+      whole_strength_pos,
+    same_start_residual,
     div_mul_cancel₀ _ (Real.sqrt_pos.mpr kept_strength_pos).ne',
     div_mul_cancel₀ _ (Real.sqrt_pos.mpr whole_strength_pos).ne']
 

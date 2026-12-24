@@ -131,8 +131,8 @@ theorem gradient_descent_fit_is_the_nearest_fit
     trained_distance ≤ other_distance := by
   unfold_named_pieces
   obtain ⟨vector, vector_gives_weights⟩ :=
-    gradient_descent_stays_in_the_directions_of_the_features predict labels learning_rate start_weights
-      step_count
+    gradient_descent_stays_in_the_directions_of_the_features predict labels
+      learning_rate start_weights step_count
   exact moving_along_the_features_is_moving_least predict vector_gives_weights
     trained_weights_fit other_weights_fit
 
@@ -183,6 +183,72 @@ theorem even_turns_keep_more
   exact mul_le_mul_of_nonneg_left turns_le_average length_nonneg
 
 open Finset in
+/-- The geometric mean of the cosines of the turns is at most their arithmetic
+mean. -/
+theorem geometric_mean_of_the_cosines_is_at_most_their_mean
+    {Plates : Type*}
+    (plates : Finset Plates)
+    (plates_nonempty : plates.Nonempty)
+    (turn : Plates → ℝ)
+    (turns_within_quarter :
+      ∀ plate ∈ plates, turn plate ∈ Set.Icc (-(PI / 2)) (PI / 2)) :
+    let share := (plates.card : ℝ)⁻¹  -- every plate counts the same
+    let geometric_mean := (∏ plate ∈ plates, cos (turn plate)) ^ share
+    let arithmetic_mean := ∑ plate ∈ plates, share • cos (turn plate)
+    geometric_mean ≤ arithmetic_mean := by
+  unfold_named_pieces
+  have count_pos : (0 : ℝ) < plates.card := by
+    exact_mod_cast card_pos.mpr plates_nonempty
+  have cos_nonneg : ∀ plate ∈ plates, 0 ≤ cos (turn plate) :=
+    fun plate plate_in => cos_nonneg_of_mem_Icc
+      (turns_within_quarter plate plate_in)
+  have geometric_le_arithmetic := geom_mean_le_arith_mean plates
+    (fun _ => (1 : ℝ)) (fun plate => cos (turn plate))
+    (fun _ _ => zero_le_one) (by simpa using count_pos) cos_nonneg
+  simp only [rpow_one, one_mul, sum_const, nsmul_eq_mul, mul_one]
+    at geometric_le_arithmetic
+  have mean_of_cos :
+      ∑ plate ∈ plates, (plates.card : ℝ)⁻¹ • cos (turn plate)
+        = (∑ plate ∈ plates, cos (turn plate)) / plates.card := by
+    simp only [smul_eq_mul]
+    rw [← mul_sum, div_eq_inv_mul]
+  rw [mean_of_cos]
+  exact geometric_le_arithmetic
+
+open Finset in
+/-- The cosine is concave on a half turn, so the mean of the cosines is at most
+the cosine of the mean turn (Jensen's inequality). -/
+theorem mean_of_the_cosines_is_at_most_the_cosine_of_the_mean_turn
+    {Plates : Type*}
+    (plates : Finset Plates)
+    (plates_nonempty : plates.Nonempty)
+    (turn : Plates → ℝ)
+    (turns_within_quarter :
+      ∀ plate ∈ plates, turn plate ∈ Set.Icc (-(PI / 2)) (PI / 2)) :
+    let share := (plates.card : ℝ)⁻¹
+    let mean_of_cosines := ∑ plate ∈ plates, share • cos (turn plate)
+    let average_turn := (∑ plate ∈ plates, turn plate) / plates.card
+    mean_of_cosines ≤ cos average_turn := by
+  unfold_named_pieces
+  have count_pos : (0 : ℝ) < plates.card := by
+    exact_mod_cast card_pos.mpr plates_nonempty
+  have shares_sum_to_one : ∑ _plate ∈ plates, (plates.card : ℝ)⁻¹ = 1 := by
+    rw [sum_const, nsmul_eq_mul, mul_inv_cancel₀ count_pos.ne']
+  have mean_cos_le_cos_mean :
+      ∑ plate ∈ plates, (plates.card : ℝ)⁻¹ • cos (turn plate)
+        ≤ cos (∑ plate ∈ plates, (plates.card : ℝ)⁻¹ • turn plate) :=
+    strictConcaveOn_cos_Icc.concaveOn.le_map_sum (t := plates)
+      (w := fun _ => (plates.card : ℝ)⁻¹) (p := turn)
+      (fun _ _ => by positivity) shares_sum_to_one turns_within_quarter
+  have mean_of_turns :
+      ∑ plate ∈ plates, (plates.card : ℝ)⁻¹ • turn plate
+        = (∑ plate ∈ plates, turn plate) / plates.card := by
+    simp only [smul_eq_mul]
+    rw [← mul_sum, div_eq_inv_mul]
+  rw [← mean_of_turns]
+  exact mean_cos_le_cos_mean
+
+open Finset in
 /-- **Equal turns keep the most, for any number of plates.** Each plate turns
 by at most a quarter turn either way. Together the plates never keep more
 than the same number of plates keep when each turns by the average turn. -/
@@ -199,46 +265,19 @@ theorem equal_turns_keep_the_most
     let kept_by_average := cos average_turn ^ plate_count
     kept_by_turns ≤ kept_by_average := by
   unfold_named_pieces
-  have count_pos : (0 : ℝ) < plates.card := by
-    exact_mod_cast card_pos.mpr plates_nonempty
-  have cos_nonneg : ∀ plate ∈ plates, 0 ≤ cos (turn plate) :=
-    fun plate plate_in => cos_nonneg_of_mem_Icc
-      (turns_within_quarter plate plate_in)
-  have shares_sum_to_one : ∑ _plate ∈ plates, (plates.card : ℝ)⁻¹ = 1 := by
-    rw [sum_const, nsmul_eq_mul, mul_inv_cancel₀ count_pos.ne']
-  -- The geometric mean of the cosines is at most their arithmetic mean.
-  have geometric_le_arithmetic := geom_mean_le_arith_mean plates
-    (fun _ => (1 : ℝ)) (fun plate => cos (turn plate))
-    (fun _ _ => zero_le_one) (by simpa using count_pos) cos_nonneg
-  simp only [rpow_one, one_mul, sum_const, nsmul_eq_mul, mul_one]
-    at geometric_le_arithmetic
-  -- The cosine is concave on a half turn, so the mean of the cosines is at
-  -- most the cosine of the mean (Jensen's inequality).
-  have mean_cos_le_cos_mean :
-      ∑ plate ∈ plates, (plates.card : ℝ)⁻¹ • cos (turn plate)
-        ≤ cos (∑ plate ∈ plates, (plates.card : ℝ)⁻¹ • turn plate) :=
-    strictConcaveOn_cos_Icc.concaveOn.le_map_sum (t := plates)
-      (w := fun _ => (plates.card : ℝ)⁻¹) (p := turn)
-      (fun _ _ => by positivity) shares_sum_to_one turns_within_quarter
   have product_nonneg : 0 ≤ ∏ plate ∈ plates, cos (turn plate) :=
-    prod_nonneg cos_nonneg
-  have mean_of_turns :
-      ∑ plate ∈ plates, (plates.card : ℝ)⁻¹ • turn plate
-        = (∑ plate ∈ plates, turn plate) / plates.card := by
-    simp only [smul_eq_mul]
-    rw [← mul_sum, div_eq_inv_mul]
-  have mean_of_cos :
-      ∑ plate ∈ plates, (plates.card : ℝ)⁻¹ • cos (turn plate)
-        = (∑ plate ∈ plates, cos (turn plate)) / plates.card := by
-    simp only [smul_eq_mul]
-    rw [← mul_sum, div_eq_inv_mul]
+    prod_nonneg fun plate plate_in => cos_nonneg_of_mem_Icc
+      (turns_within_quarter plate plate_in)
+  -- Geometric mean, then arithmetic mean of the cosines, then the cosine of
+  -- the mean.
   have root_le_cos_average :
       (∏ plate ∈ plates, cos (turn plate)) ^ ((plates.card : ℝ)⁻¹)
-        ≤ cos ((∑ plate ∈ plates, turn plate) / plates.card) := by
-    rw [← mean_of_turns]
-    refine geometric_le_arithmetic.trans ?_
-    rw [← mean_of_cos]
-    exact mean_cos_le_cos_mean
+        ≤ cos ((∑ plate ∈ plates, turn plate) / plates.card) :=
+    le_trans
+      (geometric_mean_of_the_cosines_is_at_most_their_mean plates
+        plates_nonempty turn turns_within_quarter)
+      (mean_of_the_cosines_is_at_most_the_cosine_of_the_mean_turn plates
+        plates_nonempty turn turns_within_quarter)
   calc ∏ plate ∈ plates, cos (turn plate)
       = ((∏ plate ∈ plates, cos (turn plate))
           ^ ((plates.card : ℝ)⁻¹)) ^ plates.card := by

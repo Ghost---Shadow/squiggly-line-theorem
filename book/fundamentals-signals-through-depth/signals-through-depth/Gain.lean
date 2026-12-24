@@ -75,6 +75,28 @@ theorem fold_splits_the_squared_size_in_two
 variable {Outcomes : Type*} [MeasurableSpace Outcomes]
   (outcome_distribution : Measure Outcomes)
 
+/-- The mean squared size of a signal is that of the part a fold keeps plus
+that of the part a fold keeps of the mirror image. -/
+theorem mean_square_is_the_sum_of_the_two_folded_parts
+    {signal : RandomSignal Outcomes}
+    (kept_square_has_mean :
+      Integrable (fun outcome => max (signal outcome) 0 ^ 2)
+        outcome_distribution)
+    (mirror_square_has_mean :
+      Integrable (fun outcome => max (-signal outcome) 0 ^ 2)
+        outcome_distribution) :
+    let mean_square_before :=
+      ∫ outcome, signal outcome ^ 2 ∂outcome_distribution
+    let mean_square_kept :=
+      ∫ outcome, max (signal outcome) 0 ^ 2 ∂outcome_distribution
+    let mean_square_mirrored :=
+      ∫ outcome, max (-signal outcome) 0 ^ 2 ∂outcome_distribution
+    mean_square_before = mean_square_kept + mean_square_mirrored := by
+  unfold_named_pieces
+  rw [← integral_add kept_square_has_mean mirror_square_has_mean]
+  refine integral_congr_ae (ae_of_all _ fun outcome => ?_)
+  exact (fold_splits_the_squared_size_in_two (signal outcome)).symm
+
 /-- **A fold keeps half.** If a signal is as often negative as positive, in
 the sense that its mirror image has the same mean squared size after the
 fold, then the fold keeps exactly half of the mean squared size. -/
@@ -100,10 +122,9 @@ theorem fold_keeps_half_of_a_symmetric_signal
       ∫ outcome, signal outcome ^ 2 ∂outcome_distribution
         = ∫ outcome, max (signal outcome) 0 ^ 2 ∂outcome_distribution
           + ∫ outcome, max (-signal outcome) 0 ^ 2
-              ∂outcome_distribution := by
-    rw [← integral_add kept_square_has_mean mirror_square_has_mean]
-    refine integral_congr_ae (ae_of_all _ fun outcome => ?_)
-    exact (fold_splits_the_squared_size_in_two (signal outcome)).symm
+              ∂outcome_distribution :=
+    mean_square_is_the_sum_of_the_two_folded_parts outcome_distribution
+      kept_square_has_mean mirror_square_has_mean
   rw [whole_is_sum_of_parts, mirror_keeps_as_much]
   ring
 
@@ -144,6 +165,56 @@ def APPLY_BELLMAN_SWEEP
 
 variable {move_chances : MoveChances States}
 
+/-- The rewards cancel: two sweeps differ by the discount times the average
+of the disagreements between the two guesses. -/
+theorem sweeps_differ_by_the_discounted_average_disagreement
+    (rewards : NumberPerState States)
+    (discount : ℝ)
+    (values other_values : NumberPerState States)
+    (state : States) :
+    let swept := APPLY_BELLMAN_SWEEP rewards move_chances discount values state
+    let other_swept :=
+      APPLY_BELLMAN_SWEEP rewards move_chances discount other_values state
+    let average_disagreement :=
+      ∑ next_state, move_chances state next_state
+        * (values next_state - other_values next_state)
+    swept - other_swept = discount * average_disagreement := by
+  unfold_named_pieces
+  simp only [APPLY_BELLMAN_SWEEP, mul_sub, Finset.sum_sub_distrib]
+  ring
+
+/-- An average of disagreements between two guesses is at most the largest
+disagreement. -/
+theorem average_disagreement_is_at_most_the_largest
+    (chances_nonneg :
+      ∀ state next_state, 0 ≤ move_chances state next_state)
+    (chances_add_up_to_one :
+      ∀ state, ∑ next_state, move_chances state next_state = 1)
+    (values other_values : NumberPerState States)
+    (state : States) :
+    let average_disagreement :=
+      ∑ next_state, move_chances state next_state
+        * (values next_state - other_values next_state)
+    let largest_disagreement := dist values other_values
+    |average_disagreement| ≤ largest_disagreement := by
+  unfold_named_pieces
+  calc |∑ next_state, move_chances state next_state
+          * (values next_state - other_values next_state)|
+      ≤ ∑ next_state, |move_chances state next_state
+          * (values next_state - other_values next_state)| :=
+        Finset.abs_sum_le_sum_abs _ _
+    _ ≤ ∑ next_state, move_chances state next_state
+          * dist values other_values :=
+        Finset.sum_le_sum fun next_state _ => by
+          have disagreement_at_most_largest :=
+            dist_le_pi_dist values other_values next_state
+          rw [Real.dist_eq] at disagreement_at_most_largest
+          rw [abs_mul, abs_of_nonneg (chances_nonneg state next_state)]
+          exact mul_le_mul_of_nonneg_left disagreement_at_most_largest
+            (chances_nonneg state next_state)
+    _ = dist values other_values := by
+        rw [← Finset.sum_mul, chances_add_up_to_one, one_mul]
+
 /-- **A sweep has slope at most the discount.** Two guesses at the values are
 brought closer by the factor `discount`, measured by their largest
 disagreement. -/
@@ -166,29 +237,14 @@ theorem sweep_slope_is_at_most_the_discount
         - APPLY_BELLMAN_SWEEP rewards move_chances discount
             other_values state
       = discount * ∑ next_state, move_chances state next_state
-          * (values next_state - other_values next_state) := by
-    simp only [APPLY_BELLMAN_SWEEP, mul_sub, Finset.sum_sub_distrib]
-    ring
+          * (values next_state - other_values next_state) :=
+    sweeps_differ_by_the_discounted_average_disagreement rewards discount
+      values other_values state
   rw [Real.dist_eq, difference_at_state, abs_mul,
     abs_of_nonneg discount.coe_nonneg]
   refine mul_le_mul_of_nonneg_left ?_ discount.coe_nonneg
-  -- An average of disagreements is at most the largest disagreement.
-  calc |∑ next_state, move_chances state next_state
-          * (values next_state - other_values next_state)|
-      ≤ ∑ next_state, |move_chances state next_state
-          * (values next_state - other_values next_state)| :=
-        Finset.abs_sum_le_sum_abs _ _
-    _ ≤ ∑ next_state, move_chances state next_state
-          * dist values other_values :=
-        Finset.sum_le_sum fun next_state _ => by
-          have disagreement_at_most_largest :=
-            dist_le_pi_dist values other_values next_state
-          rw [Real.dist_eq] at disagreement_at_most_largest
-          rw [abs_mul, abs_of_nonneg (chances_nonneg state next_state)]
-          exact mul_le_mul_of_nonneg_left disagreement_at_most_largest
-            (chances_nonneg state next_state)
-    _ = dist values other_values := by
-        rw [← Finset.sum_mul, chances_add_up_to_one, one_mul]
+  exact average_disagreement_is_at_most_the_largest chances_nonneg
+    chances_add_up_to_one values other_values state
 
 /-- **Repeated sweeps pull every guess to one answer.** After `sweep_count`
 sweeps, two guesses differ by at most `discount ^ sweep_count` times what

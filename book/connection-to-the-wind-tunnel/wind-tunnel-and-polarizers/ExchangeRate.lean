@@ -170,7 +170,8 @@ theorem travel_equals_residual_for_orthonormal_features
       ‖GET_RESIDUAL linear_predict labels start_weights‖
     travel = residual_size := by
   unfold_named_pieces
-  simpa using features_are_orthonormal.travel_equals_residual_over_root_of_squared_length one_pos labels start_weights
+  simpa using
+      features_are_orthonormal.travel_equals_residual_over_root_of_squared_length one_pos labels start_weights
 
 end HAS_TIGHT_FEATURES
 
@@ -206,12 +207,16 @@ theorem training_changes_the_slope_by_at_most_the_travel_times_the_slope_of_the_
   intro get_answer travel change_after change_before
   have the_difference :
       change_after - change_before
-        = inner ℝ (end_weights - start_weights) (features input - features other_input) := by
-    simp only [change_after, change_before, get_answer, inner_sub_left, inner_sub_right]
+        = inner ℝ (end_weights - start_weights) (features input -
+            features other_input) := by
+    simp only [change_after, change_before, get_answer, inner_sub_left,
+        inner_sub_right]
     ring
   rw [the_difference]
-  calc |inner ℝ (end_weights - start_weights) (features input - features other_input)|
-      ≤ ‖end_weights - start_weights‖ * ‖features input - features other_input‖ :=
+  calc |inner ℝ (end_weights - start_weights) (features input -
+      features other_input)|
+      ≤ ‖end_weights - start_weights‖ *
+          ‖features input - features other_input‖ :=
         abs_real_inner_le_norm _ _
     _ ≤ travel * (feature_slope * dist input other_input) := by
         refine mul_le_mul_of_nonneg_left ?_ (norm_nonneg _)

@@ -82,6 +82,55 @@ theorem straight_through_backward_has_the_stand_in_slope
 
 variable {Choices : Type*} [Fintype Choices]
 
+/-- What one share of a softmax misses of the whole is what the others
+hold. -/
+theorem what_one_share_misses_is_what_the_others_hold
+    [DecidableEq Choices] [Nonempty Choices]
+    (scores : Choices → ℝ)
+    (top : Choices) :
+    let top_miss     := 1 - APPLY_SOFTMAX scores top
+    let others_share :=
+      ∑ j ∈ Finset.univ.erase top, APPLY_SOFTMAX scores j
+    top_miss = others_share := by
+  unfold_named_pieces
+  have shares_sum_to_one : ∑ j, APPLY_SOFTMAX scores j = 1 :=
+    softmax_shares_add_to_one _
+  rw [← shares_sum_to_one, ← Finset.add_sum_erase _ _ (Finset.mem_univ top)]
+  ring
+
+/-- A score that is `gap` behind the top score has a share of at most
+`exp (-gap / temperature)`. -/
+theorem a_score_far_behind_the_top_has_a_small_share
+    (scores : Choices → ℝ)
+    {top behind : Choices}
+    {gap temperature : ℝ}
+    (temperature_pos : 0 < temperature)
+    (behind_by_gap : scores behind + gap ≤ scores top) :
+    let cold_scores := fun j => scores j / temperature
+    let share       := APPLY_SOFTMAX cold_scores behind
+    let share_bound := exp (-gap / temperature)
+    share ≤ share_bound := by
+  unfold_named_pieces
+  -- The sum of all the exponentials is at least the one of the top score.
+  have top_exp_le_total :
+      exp (scores top / temperature)
+        ≤ ∑ k, exp (scores k / temperature) :=
+    Finset.single_le_sum (f := fun k => exp (scores k / temperature))
+      (fun k _ => (exp_pos _).le) (Finset.mem_univ top)
+  calc APPLY_SOFTMAX (fun j => scores j / temperature) behind
+      = exp (scores behind / temperature)
+          / ∑ k, exp (scores k / temperature) := rfl
+    _ ≤ exp (scores behind / temperature) / exp (scores top / temperature) :=
+        div_le_div_of_nonneg_left (exp_pos _).le (exp_pos _)
+          top_exp_le_total
+    _ = exp (scores behind / temperature - scores top / temperature) := by
+        rw [exp_sub]
+    _ ≤ exp (-gap / temperature) := by
+        refine exp_le_exp.mpr ?_
+        rw [← sub_div]
+        exact div_le_div_of_nonneg_right
+          (by linarith) temperature_pos.le
+
 /-- **A cold softmax picks the top score.** If score `top` leads every other
 by at least `gap`, then at temperature `temperature` its share is within
 `(choice_count - 1) * exp (-gap / temperature)` of one. -/
@@ -98,41 +147,19 @@ theorem cold_softmax_picks_the_top_score
       (Fintype.card Choices - 1) * exp (-gap / temperature)  -- each of the other choices has share at most exp (-gap / temperature)
     top_miss ≤ bound := by
   unfold_named_pieces
-  have shares_sum_to_one :
-      ∑ j, APPLY_SOFTMAX (fun j => scores j / temperature) j = 1 :=
-    softmax_shares_add_to_one _
   -- What the top score misses is what the others hold.
   have miss_is_others_share :
       1 - APPLY_SOFTMAX (fun j => scores j / temperature) top
         = ∑ j ∈ Finset.univ.erase top,
-            APPLY_SOFTMAX (fun j => scores j / temperature) j := by
-    rw [← shares_sum_to_one,
-      ← Finset.add_sum_erase _ _ (Finset.mem_univ top)]
-    ring
-  have top_exp_le_total :
-      exp (scores top / temperature)
-        ≤ ∑ k, exp (scores k / temperature) :=
-    Finset.single_le_sum (f := fun k => exp (scores k / temperature))
-      (fun k _ => (exp_pos _).le) (Finset.mem_univ top)
+            APPLY_SOFTMAX (fun j => scores j / temperature) j :=
+    what_one_share_misses_is_what_the_others_hold _ top
   have other_share_le :
       ∀ j ∈ Finset.univ.erase top,
         APPLY_SOFTMAX (fun j => scores j / temperature) j
-          ≤ exp (-gap / temperature) := by
-    intro j j_in_erase
-    have j_ne_top : j ≠ top := Finset.ne_of_mem_erase j_in_erase
-    calc APPLY_SOFTMAX (fun j => scores j / temperature) j
-        = exp (scores j / temperature)
-            / ∑ k, exp (scores k / temperature) := rfl
-      _ ≤ exp (scores j / temperature) / exp (scores top / temperature) :=
-          div_le_div_of_nonneg_left (exp_pos _).le (exp_pos _)
-            top_exp_le_total
-      _ = exp (scores j / temperature - scores top / temperature) := by
-          rw [exp_sub]
-      _ ≤ exp (-gap / temperature) := by
-          refine exp_le_exp.mpr ?_
-          rw [← sub_div]
-          exact div_le_div_of_nonneg_right
-            (by linarith [top_leads j j_ne_top]) temperature_pos.le
+          ≤ exp (-gap / temperature) :=
+    fun j j_in_erase =>
+      a_score_far_behind_the_top_has_a_small_share scores temperature_pos
+        (top_leads j (Finset.ne_of_mem_erase j_in_erase))
   have others_count :
       ((Finset.univ.erase top).card : ℝ) = Fintype.card Choices - 1 := by
     rw [Finset.card_erase_of_mem (Finset.mem_univ top), Finset.card_univ,
@@ -149,6 +176,27 @@ theorem cold_softmax_picks_the_top_score
 
 variable {Space : Type*} [NormedAddCommGroup Space] [InnerProductSpace ℝ Space]
   [Nonempty Choices]
+
+omit [Nonempty Choices] in
+/-- If overlap scores and squared-distance scores give the same shares, the
+recall is the ideal denoiser: both then average the stored patterns with the
+same weights. -/
+theorem recall_is_the_ideal_denoiser_when_the_shares_are_the_same
+    {query : Space}
+    {keys : Choices → Space}
+    {temperature : ℝ}
+    (temperature_nonneg : 0 ≤ temperature)
+    (same_shares :
+      APPLY_SOFTMAX (fun i => inner ℝ query (keys i) / temperature)
+        = APPLY_SOFTMAX
+            fun i => -‖query - keys i‖ ^ 2 / (2 * temperature)) :
+    let recollected :=
+      ATTEND (fun i => inner ℝ query (keys i) / temperature) keys
+    let denoised := DENOISE_IDEALLY (√temperature) keys query
+    recollected = denoised := by
+  unfold_named_pieces
+  rw [DENOISE_IDEALLY, ATTEND, ATTEND, Real.sq_sqrt temperature_nonneg,
+    same_shares]
 
 omit [Nonempty Choices] in
 /-- **Hopfield recall is the ideal denoiser.** A modern Hopfield network
@@ -174,8 +222,8 @@ theorem hopfield_recall_equals_ideal_denoiser
             fun i => -‖query - keys i‖ ^ 2 / (2 * temperature) :=
     softmax_of_cosine_equals_softmax_of_distance_for_unit_vectors query_is_unit keys_are_unit
       temperature
-  rw [DENOISE_IDEALLY, ATTEND, ATTEND, Real.sq_sqrt temperature_nonneg,
-    same_shares]
+  exact recall_is_the_ideal_denoiser_when_the_shares_are_the_same
+    temperature_nonneg same_shares
 
 omit [Nonempty Choices] in
 /-- **Hopfield recall is the ideal denoiser, for a state of any length.**
@@ -201,7 +249,7 @@ theorem hopfield_recall_equals_ideal_denoiser_for_any_state
             fun i => -‖query - keys i‖ ^ 2 / (2 * temperature) :=
     softmax_of_overlap_equals_softmax_of_distance keys_have_same_length
       temperature
-  rw [DENOISE_IDEALLY, ATTEND, ATTEND, Real.sq_sqrt temperature_nonneg,
-    same_shares]
+  exact recall_is_the_ideal_denoiser_when_the_shares_are_the_same
+    temperature_nonneg same_shares
 
 end SquigglyLine

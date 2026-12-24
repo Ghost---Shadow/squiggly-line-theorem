@@ -19,10 +19,16 @@ Four common ways to tell a transformer where a token is.
 | `GET_POSITION_OVERLAP` | overlap of the sinusoidal signals of two places |
 | `GET_PLANE_DOT`        | the dot product of two points of the plane      |
 
-Theorems: `position_overlap_equals_sum_of_cosines_of_the_gap`, `position_overlap_does_not_change_under_a_shift`,
-`position_overlap_is_at_most_frequency_count`, `position_overlap_with_itself_equals_frequency_count`, `dot_product_after_two_turns_depends_on_angle_gap`,
-`rotary_score_depends_on_position_gap`, `turning_keeps_the_length`, `relative_bias_does_not_change_under_a_shift`,
-`learned_table_ties_no_two_positions`.
+Theorems:
+
+* `position_overlap_equals_sum_of_cosines_of_the_gap`,
+  `position_overlap_does_not_change_under_a_shift`,
+  `position_overlap_is_at_most_frequency_count`,
+  `position_overlap_with_itself_equals_frequency_count`;
+* `dot_product_after_two_turns_depends_on_angle_gap`,
+  `rotary_score_depends_on_position_gap`, `turning_keeps_the_length`;
+* `relative_bias_does_not_change_under_a_shift`,
+  `learned_table_ties_no_two_positions`.
 -/
 import «connection-to-the-wind-tunnel».«wind-tunnel-and-polarizers».Polarizer
 
@@ -70,17 +76,8 @@ theorem position_overlap_does_not_change_under_a_shift
     let overlap := GET_POSITION_OVERLAP frequencies position other_position
     shifted_overlap = overlap := by
   unfold_named_pieces
-  have shifted_as_cosines :
-      GET_POSITION_OVERLAP frequencies (position + shift)
-          (other_position + shift)
-        = ∑ k, cos (frequencies k
-            * (position + shift - (other_position + shift))) :=
-    position_overlap_equals_sum_of_cosines_of_the_gap frequencies _ _
-  have overlap_as_cosines :
-      GET_POSITION_OVERLAP frequencies position other_position
-        = ∑ k, cos (frequencies k * (position - other_position)) :=
-    position_overlap_equals_sum_of_cosines_of_the_gap frequencies _ _
-  rw [shifted_as_cosines, overlap_as_cosines, add_sub_add_right_eq_sub]
+  simp only [position_overlap_equals_sum_of_cosines_of_the_gap,
+    add_sub_add_right_eq_sub]
 
 /-- No two positions overlap more than a position does with itself. -/
 theorem position_overlap_is_at_most_frequency_count
@@ -92,11 +89,7 @@ theorem position_overlap_is_at_most_frequency_count
     let frequency_count : ℝ := Fintype.card Frequency  -- each cosine is at most one
     overlap ≤ frequency_count := by
   unfold_named_pieces
-  have overlap_as_cosines :
-      GET_POSITION_OVERLAP frequencies position other_position
-        = ∑ k, cos (frequencies k * (position - other_position)) :=
-    position_overlap_equals_sum_of_cosines_of_the_gap frequencies _ _
-  rw [overlap_as_cosines]
+  simp only [position_overlap_equals_sum_of_cosines_of_the_gap]
   calc ∑ k, cos (frequencies k * (position - other_position))
       ≤ ∑ _k : Frequency, (1 : ℝ) :=
         Finset.sum_le_sum fun k _ => cos_le_one _
@@ -110,12 +103,7 @@ theorem position_overlap_with_itself_equals_frequency_count
     let frequency_count : ℝ := Fintype.card Frequency  -- each cosine is exactly one at gap zero
     overlap = frequency_count := by
   unfold_named_pieces
-  have overlap_as_cosines :
-      GET_POSITION_OVERLAP frequencies position position
-        = ∑ k, cos (frequencies k * (position - position)) :=
-    position_overlap_equals_sum_of_cosines_of_the_gap frequencies _ _
-  rw [overlap_as_cosines]
-  simp
+  simp [position_overlap_equals_sum_of_cosines_of_the_gap]
 
 /-- The dot product of two points of the plane.
 Python: `point[0] * other_point[0] + point[1] * other_point[1]`. -/
@@ -160,21 +148,7 @@ theorem rotary_score_depends_on_position_gap
     let plain_score   := GET_PLANE_DOT plain_query plain_key
     shifted_score = plain_score := by
   unfold_named_pieces
-  have shifted_relative :
-      GET_PLANE_DOT (ROTATE ((position + shift) * frequency) query)
-          (ROTATE ((other_position + shift) * frequency) key)
-        = GET_PLANE_DOT
-            (ROTATE ((position + shift) * frequency
-              - (other_position + shift) * frequency) query) key :=
-    dot_product_after_two_turns_depends_on_angle_gap _ _ query key
-  have plain_relative :
-      GET_PLANE_DOT (ROTATE (position * frequency) query)
-          (ROTATE (other_position * frequency) key)
-        = GET_PLANE_DOT
-            (ROTATE (position * frequency - other_position * frequency)
-              query) key :=
-    dot_product_after_two_turns_depends_on_angle_gap _ _ query key
-  rw [shifted_relative, plain_relative]
+  simp only [dot_product_after_two_turns_depends_on_angle_gap]
   -- The shift cancels in the gap of the two angles.
   congr 2
   ring

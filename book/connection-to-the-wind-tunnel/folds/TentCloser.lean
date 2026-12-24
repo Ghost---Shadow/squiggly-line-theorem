@@ -20,6 +20,72 @@ import «the-squiggly-line-theorem».nearness.Oscillation
 
 namespace SquigglyLine
 
+/-- **A left-half input is answered at half the folded answer.** The tent
+doubles such an input, so halving an answer for the folded input answers the
+input itself, with half the gap and one more layer. -/
+theorem a_left_half_input_is_answered_at_half_the_folded_answer
+    {layer_count : ℕ}
+    {input label folded_answer max_gap : ℝ}
+    (input_nonneg : 0 ≤ input)
+    (input_in_left_half : input ≤ 1 / 2)
+    (answer_in_unit : folded_answer ∈ Set.Icc (0 : ℝ) 1)
+    (answer_is_close : |APPLY_TENT input - folded_answer| ≤ max_gap)
+    (answer_hits_label : APPLY_TENT^[layer_count] folded_answer = label) :
+    let unit_interval := Set.Icc (0 : ℝ) 1
+    let halved_gap := max_gap / 2
+    let is_close := fun (other_input : ℝ) => |input - other_input| ≤ halved_gap
+    let hits_label := fun (other_input : ℝ) =>
+      APPLY_TENT^[layer_count + 1] other_input = label
+    ∃ other_input ∈ unit_interval,
+      is_close other_input ∧ hits_label other_input := by
+  unfold_named_pieces
+  beta_reduce
+  refine ⟨folded_answer / 2,
+    ⟨by linarith [answer_in_unit.1], by linarith [answer_in_unit.2]⟩,
+    ?_, ?_⟩
+  · rw [tent_rises_left_of_the_fold input_nonneg input_in_left_half]
+      at answer_is_close
+    rw [show input - folded_answer / 2 = (2 * input - folded_answer) / 2
+        by ring,
+      abs_div, abs_two]
+    exact div_le_div_of_nonneg_right answer_is_close (by norm_num)
+  · rw [Function.iterate_succ_apply,
+      tent_rises_left_of_the_fold (by linarith [answer_in_unit.1])
+        (by linarith [answer_in_unit.2]),
+      show 2 * (folded_answer / 2) = folded_answer by ring,
+      answer_hits_label]
+
+/-- **A right-half input is answered at the mirror of half the folded
+answer.** The tent mirrors such an input, so the answer is mirrored back. -/
+theorem a_right_half_input_is_answered_at_the_mirror_of_half_the_folded_answer
+    {layer_count : ℕ}
+    {input label folded_answer max_gap : ℝ}
+    (input_in_right_half : 1 / 2 ≤ input)
+    (answer_in_unit : folded_answer ∈ Set.Icc (0 : ℝ) 1)
+    (answer_is_close : |APPLY_TENT input - folded_answer| ≤ max_gap)
+    (answer_hits_label : APPLY_TENT^[layer_count] folded_answer = label) :
+    let unit_interval := Set.Icc (0 : ℝ) 1
+    let halved_gap := max_gap / 2
+    let is_close := fun (other_input : ℝ) => |input - other_input| ≤ halved_gap
+    let hits_label := fun (other_input : ℝ) =>
+      APPLY_TENT^[layer_count + 1] other_input = label
+    ∃ other_input ∈ unit_interval,
+      is_close other_input ∧ hits_label other_input := by
+  unfold_named_pieces
+  beta_reduce
+  refine ⟨1 - folded_answer / 2,
+    ⟨by linarith [answer_in_unit.2], by linarith [answer_in_unit.1]⟩,
+    ?_, ?_⟩
+  · rw [tent_falls_right_of_the_fold input_in_right_half] at answer_is_close
+    rw [show input - (1 - folded_answer / 2)
+        = -((2 - 2 * input - folded_answer) / 2) by ring,
+      abs_neg, abs_div, abs_two]
+    exact div_le_div_of_nonneg_right answer_is_close (by norm_num)
+  · rw [Function.iterate_succ_apply,
+      tent_falls_right_of_the_fold (by linarith [answer_in_unit.2]),
+      show 2 - 2 * (1 - folded_answer / 2) = folded_answer by ring,
+      answer_hits_label]
+
 /-- **Each fold halves the distance.** For any input and any label in the unit
 interval, the `layer_count`-fold network takes that label at some input within
 `1 / 2 ^ layer_count`. -/
@@ -55,37 +121,16 @@ theorem tent_layers_cover_within_one_over_two_to_the_layers
         (1 : ℝ) / 2 ^ (layer_count + 1) = 1 / 2 ^ layer_count / 2 := by
       rw [pow_succ]
       field_simp
+    rw [gap_halves]
     rcases le_total input (1 / 2) with input_in_left_half | input_in_right_half
     · -- Left half: the tent doubles the input, so halve the answer.
-      refine ⟨folded_answer / 2,
-        ⟨by linarith [answer_in_unit.1], by linarith [answer_in_unit.2]⟩,
-        ?_, ?_⟩
-      · rw [tent_rises_left_of_the_fold input_in_unit.1 input_in_left_half]
-          at answer_is_close
-        rw [gap_halves,
-          show input - folded_answer / 2 = (2 * input - folded_answer) / 2
-            by ring,
-          abs_div, abs_two]
-        exact div_le_div_of_nonneg_right answer_is_close (by norm_num)
-      · rw [Function.iterate_succ_apply,
-          tent_rises_left_of_the_fold (by linarith [answer_in_unit.1])
-            (by linarith [answer_in_unit.2]),
-          show 2 * (folded_answer / 2) = folded_answer by ring,
-          answer_hits_label]
+      exact a_left_half_input_is_answered_at_half_the_folded_answer
+        input_in_unit.1 input_in_left_half answer_in_unit answer_is_close
+        answer_hits_label
     · -- Right half: the tent mirrors the input, so mirror the answer.
-      refine ⟨1 - folded_answer / 2,
-        ⟨by linarith [answer_in_unit.2], by linarith [answer_in_unit.1]⟩,
-        ?_, ?_⟩
-      · rw [tent_falls_right_of_the_fold input_in_right_half] at answer_is_close
-        rw [gap_halves,
-          show input - (1 - folded_answer / 2)
-            = -((2 - 2 * input - folded_answer) / 2) by ring,
-          abs_neg, abs_div, abs_two]
-        exact div_le_div_of_nonneg_right answer_is_close (by norm_num)
-      · rw [Function.iterate_succ_apply,
-          tent_falls_right_of_the_fold (by linarith [answer_in_unit.2]),
-          show 2 - 2 * (1 - folded_answer / 2) = folded_answer by ring,
-          answer_hits_label]
+      exact
+        a_right_half_input_is_answered_at_the_mirror_of_half_the_folded_answer
+          input_in_right_half answer_in_unit answer_is_close answer_hits_label
 
 /-- **More layers, closer.** The curve drawn by `layer_count` two-neuron layers
 passes within `1 / 2 ^ layer_count` of every point of the unit square. -/

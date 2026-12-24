@@ -95,7 +95,9 @@ theorem same_kernel_gives_same_predictions
     -- Each step adds the same correction to both answers: the test row
     -- matched against the residual, and the residuals stay equal.
     rw [Function.iterate_succ_apply', Function.iterate_succ_apply',
-      gradient_step_moves_a_prediction_through_the_kernel, gradient_step_moves_a_prediction_through_the_kernel, earlier_case, same_test_row,
+      gradient_step_moves_a_prediction_through_the_kernel,
+      gradient_step_moves_a_prediction_through_the_kernel, earlier_case,
+      same_test_row,
       same_kernel_gives_same_training_path same_kernel labels learning_rate
         same_start_residual previous_count]
 

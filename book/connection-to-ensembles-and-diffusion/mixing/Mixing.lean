@@ -80,15 +80,102 @@ theorem message_passing_layer_shrinks_the_spread
     let value_range  := upper_bound - lower_bound
     gap_size ≤ disagreeable * value_range := by
   unfold_named_pieces
-  have step :
+  have averages_differ :
       |∑ j, node_weights node j * node_values j
           - ∑ j, node_weights other_node j * node_values j|
         ≤ (1 - Fintype.card Nodes * weight_floor)
           * (upper_bound - lower_bound) :=
-    two_weighted_averages_differ_by_at_most_the_spread (weights_above_floor node)
-      (weights_above_floor other_node) (rows_sum_to_one node)
-      (rows_sum_to_one other_node) values_above_lower values_below_upper
-  exact step
+    two_weighted_averages_differ_by_at_most_the_spread
+      (weights_above_floor node) (weights_above_floor other_node)
+      (rows_sum_to_one node) (rows_sum_to_one other_node)
+      values_above_lower values_below_upper
+  exact averages_differ
+
+/-- One layer of message passing takes values in a band to values in a band
+that is narrower by the factor `1 - node_count * weight_floor`. -/
+private lemma one_more_layer_narrows_the_band
+    [Nonempty Nodes]
+    {node_weights : Nodes → Nodes → ℝ}
+    {weight_floor band_lower band_upper : ℝ}
+    (weights_above_floor : ∀ i j, weight_floor ≤ node_weights i j)
+    (rows_sum_to_one : ∀ i, ∑ j, node_weights i j = 1)
+    {values : Nodes → ℝ}
+    (above_band_lower : ∀ j, band_lower ≤ values j)
+    (below_band_upper : ∀ j, values j ≤ band_upper) :
+    let passed := APPLY_MESSAGE_PASSING node_weights values
+    let shrink := 1 - Fintype.card Nodes * weight_floor
+    ∃ new_lower new_upper : ℝ,
+      (∀ j, new_lower ≤ passed j) ∧
+      (∀ j, passed j ≤ new_upper) ∧
+      new_upper - new_lower ≤ shrink * (band_upper - band_lower) := by
+  unfold_named_pieces
+  -- The new band runs from the lowest new value to the highest.
+  obtain ⟨lowest_node, -, lowest_is_lowest⟩ :=
+    Finset.exists_min_image Finset.univ
+      (fun j => APPLY_MESSAGE_PASSING node_weights values j)
+      Finset.univ_nonempty
+  obtain ⟨highest_node, -, highest_is_highest⟩ :=
+    Finset.exists_max_image Finset.univ
+      (fun j => APPLY_MESSAGE_PASSING node_weights values j)
+      Finset.univ_nonempty
+  have gap_bound :
+      |APPLY_MESSAGE_PASSING node_weights values highest_node
+        - APPLY_MESSAGE_PASSING node_weights values lowest_node|
+      ≤ (1 - Fintype.card Nodes * weight_floor)
+        * (band_upper - band_lower) :=
+    message_passing_layer_shrinks_the_spread weights_above_floor
+      rows_sum_to_one above_band_lower below_band_upper highest_node
+      lowest_node
+  exact ⟨APPLY_MESSAGE_PASSING node_weights values lowest_node,
+    APPLY_MESSAGE_PASSING node_weights values highest_node,
+    fun j => lowest_is_lowest j (Finset.mem_univ j),
+    fun j => highest_is_highest j (Finset.mem_univ j),
+    (le_abs_self _).trans gap_bound⟩
+
+/-- After any number of layers, all the values sit in a band that much
+narrower than the one they started in. -/
+private lemma values_stay_in_a_narrowing_band
+    [Nonempty Nodes]
+    {node_weights : Nodes → Nodes → ℝ}
+    {weight_floor lower_bound upper_bound : ℝ}
+    (shrink_nonneg : 0 ≤ 1 - Fintype.card Nodes * weight_floor)
+    (weights_above_floor : ∀ i j, weight_floor ≤ node_weights i j)
+    (rows_sum_to_one : ∀ i, ∑ j, node_weights i j = 1)
+    {node_values : Nodes → ℝ}
+    (values_above_lower : ∀ j, lower_bound ≤ node_values j)
+    (values_below_upper : ∀ j, node_values j ≤ upper_bound)
+    (depth : ℕ) :
+    let passed :=
+      (APPLY_MESSAGE_PASSING node_weights)^[depth] node_values
+    let shrink := 1 - Fintype.card Nodes * weight_floor
+    ∃ new_lower new_upper : ℝ,
+      (∀ j, new_lower ≤ passed j) ∧
+      (∀ j, passed j ≤ new_upper) ∧
+      new_upper - new_lower
+        ≤ shrink ^ depth * (upper_bound - lower_bound) := by
+  unfold_named_pieces
+  induction depth with
+  | zero =>
+    exact ⟨lower_bound, upper_bound, values_above_lower,
+      values_below_upper, by simp⟩
+  | succ depth previous_band =>
+    obtain ⟨band_lower, band_upper, above_band_lower, below_band_upper,
+      band_width⟩ := previous_band
+    obtain ⟨new_lower, new_upper, above_new_lower, below_new_upper,
+      new_width⟩ :=
+      one_more_layer_narrows_the_band weights_above_floor rows_sum_to_one
+        above_band_lower below_band_upper
+    rw [Function.iterate_succ_apply']
+    refine ⟨new_lower, new_upper, above_new_lower, below_new_upper, ?_⟩
+    calc new_upper - new_lower
+        ≤ (1 - Fintype.card Nodes * weight_floor)
+          * (band_upper - band_lower) := new_width
+      _ ≤ (1 - Fintype.card Nodes * weight_floor)
+          * ((1 - Fintype.card Nodes * weight_floor) ^ depth
+            * (upper_bound - lower_bound)) :=
+          mul_le_mul_of_nonneg_left band_width shrink_nonneg
+      _ = (1 - Fintype.card Nodes * weight_floor) ^ (depth + 1)
+          * (upper_bound - lower_bound) := by ring
 
 /-- **Depth blurs the nodes.** After `layer_count` layers any two nodes differ
 by at most `(1 - node_count * weight_floor) ^ layer_count` times the range
@@ -115,62 +202,10 @@ theorem depth_blurs_the_nodes
     let value_range  := upper_bound - lower_bound
     gap_size ≤ shrink ^ layer_count * value_range := by
   unfold_named_pieces
-  -- After any depth, all values sit in a band at most that much narrower.
-  have values_in_narrowing_band : ∀ depth : ℕ,
-      ∃ new_lower new_upper : ℝ,
-      (∀ j, new_lower ≤ (APPLY_MESSAGE_PASSING node_weights)^[depth]
-        node_values j) ∧
-      (∀ j, (APPLY_MESSAGE_PASSING node_weights)^[depth] node_values j
-        ≤ new_upper) ∧
-      new_upper - new_lower
-        ≤ (1 - Fintype.card Nodes * weight_floor) ^ depth
-          * (upper_bound - lower_bound) := by
-    intro depth
-    induction depth with
-    | zero =>
-      exact ⟨lower_bound, upper_bound, values_above_lower,
-        values_below_upper, by simp⟩
-    | succ depth previous_band =>
-      obtain ⟨band_lower, band_upper, above_band_lower, below_band_upper,
-        band_width⟩ := previous_band
-      set previous := (APPLY_MESSAGE_PASSING node_weights)^[depth]
-        node_values with previous_def
-      obtain ⟨lowest_node, -, lowest_is_lowest⟩ :=
-        Finset.exists_min_image Finset.univ
-          (fun j => APPLY_MESSAGE_PASSING node_weights previous j)
-          Finset.univ_nonempty
-      obtain ⟨highest_node, -, highest_is_highest⟩ :=
-        Finset.exists_max_image Finset.univ
-          (fun j => APPLY_MESSAGE_PASSING node_weights previous j)
-          Finset.univ_nonempty
-      refine ⟨APPLY_MESSAGE_PASSING node_weights previous lowest_node,
-        APPLY_MESSAGE_PASSING node_weights previous highest_node, ?_, ?_,
-        ?_⟩
-      · intro j
-        rw [Function.iterate_succ_apply']
-        exact lowest_is_lowest j (Finset.mem_univ j)
-      · intro j
-        rw [Function.iterate_succ_apply']
-        exact highest_is_highest j (Finset.mem_univ j)
-      · have gap_bound :
-            |APPLY_MESSAGE_PASSING node_weights previous highest_node
-              - APPLY_MESSAGE_PASSING node_weights previous lowest_node|
-            ≤ (1 - Fintype.card Nodes * weight_floor)
-              * (band_upper - band_lower) :=
-          message_passing_layer_shrinks_the_spread weights_above_floor rows_sum_to_one
-            above_band_lower below_band_upper highest_node lowest_node
-        calc APPLY_MESSAGE_PASSING node_weights previous highest_node
-              - APPLY_MESSAGE_PASSING node_weights previous lowest_node
-            ≤ (1 - Fintype.card Nodes * weight_floor)
-              * (band_upper - band_lower) := (le_abs_self _).trans gap_bound
-          _ ≤ (1 - Fintype.card Nodes * weight_floor)
-              * ((1 - Fintype.card Nodes * weight_floor) ^ depth
-                * (upper_bound - lower_bound)) :=
-              mul_le_mul_of_nonneg_left band_width shrink_nonneg
-          _ = (1 - Fintype.card Nodes * weight_floor) ^ (depth + 1)
-              * (upper_bound - lower_bound) := by ring
   obtain ⟨band_lower, band_upper, above_band_lower, below_band_upper,
-    band_width⟩ := values_in_narrowing_band layer_count
+    band_width⟩ :=
+    values_stay_in_a_narrowing_band shrink_nonneg weights_above_floor
+      rows_sum_to_one values_above_lower values_below_upper layer_count
   rw [abs_le]
   constructor <;> linarith [above_band_lower node, below_band_upper node,
     above_band_lower other_node, below_band_upper other_node]
@@ -377,8 +412,39 @@ theorem guided_step_is_longer_by_one_plus_strength
       APPLY_GUIDANCE guidance_strength without_prompt with_prompt
           - without_prompt
         = (1 + guidance_strength) • (with_prompt - without_prompt) :=
-    guidance_moves_along_the_prompt_direction guidance_strength without_prompt with_prompt
+    guidance_moves_along_the_prompt_direction guidance_strength
+      without_prompt with_prompt
   rw [guided_move_eq, norm_smul, Real.norm_of_nonneg strength_ok]
+
+/-- If the guided prediction is a mix of the two predictions with shares that
+add to one, then `1 + guidance_strength - with_share` times the step between
+them is zero. -/
+private lemma guidance_on_the_stretch_forces_a_zero_step
+    {guidance_strength without_share with_share : ℝ}
+    {without_prompt with_prompt : Space}
+    (shares_sum_to_one : without_share + with_share = 1)
+    (on_stretch :
+      without_share • without_prompt + with_share • with_prompt
+        = APPLY_GUIDANCE guidance_strength without_prompt with_prompt) :
+    let extra_share := 1 + guidance_strength - with_share
+    let prompt_step := with_prompt - without_prompt
+    extra_share • prompt_step = 0 := by
+  unfold_named_pieces
+  have without_share_eq : without_share = 1 - with_share := by linarith
+  have guided_move_on_stretch :
+      APPLY_GUIDANCE guidance_strength without_prompt with_prompt
+          - without_prompt
+        = with_share • (with_prompt - without_prompt) := by
+    rw [← on_stretch, without_share_eq]
+    module
+  have guided_move_eq :
+      APPLY_GUIDANCE guidance_strength without_prompt with_prompt
+          - without_prompt
+        = (1 + guidance_strength) • (with_prompt - without_prompt) :=
+    guidance_moves_along_the_prompt_direction guidance_strength
+      without_prompt with_prompt
+  rw [guided_move_eq] at guided_move_on_stretch
+  rw [sub_smul, guided_move_on_stretch, sub_self]
 
 /-- **Guidance is not an average.** For a positive strength the guided
 prediction is not on the stretch between the two predictions it is made
@@ -399,21 +465,8 @@ theorem guidance_is_not_an_average
   -- `with_share ≤ 1`; guidance has `1 + guidance_strength` there.
   have step_is_zero :
       (1 + guidance_strength - with_share) • (with_prompt - without_prompt)
-        = 0 := by
-    have without_share_eq : without_share = 1 - with_share := by linarith
-    have guided_move_on_stretch :
-        APPLY_GUIDANCE guidance_strength without_prompt with_prompt
-            - without_prompt
-          = with_share • (with_prompt - without_prompt) := by
-      rw [← on_stretch, without_share_eq]
-      module
-    have guided_move_eq :
-        APPLY_GUIDANCE guidance_strength without_prompt with_prompt
-            - without_prompt
-          = (1 + guidance_strength) • (with_prompt - without_prompt) :=
-      guidance_moves_along_the_prompt_direction guidance_strength without_prompt with_prompt
-    rw [guided_move_eq] at guided_move_on_stretch
-    rw [sub_smul, guided_move_on_stretch, sub_self]
+        = 0 :=
+    guidance_on_the_stretch_forces_a_zero_step shares_sum_to_one on_stretch
   rcases smul_eq_zero.mp step_is_zero with factor_zero | difference_zero
   · have with_share_le_one : with_share ≤ 1 := by linarith
     linarith

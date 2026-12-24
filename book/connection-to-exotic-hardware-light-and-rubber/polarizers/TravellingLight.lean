@@ -91,6 +91,77 @@ noncomputable def MAKE_WAVE
     (step : ℂ) : LightOnLine :=
   fun point => step ^ point
 
+/-- A wave that has crossed a gap still goes from each point to the next by
+the same `step`. -/
+theorem a_gap_keeps_the_step_from_each_point_to_the_next
+    (gap : LightOnLine →ₗ[ℂ] LightOnLine)
+    (gap_is_same_at_every_place : IS_SAME_AT_EVERY_PLACE gap)
+    {step : ℂ}
+    (step_ne_zero : step ≠ 0)
+    (point : ℤ) :
+    let arriving       := gap (MAKE_WAVE step)
+    let next_light     := arriving (point + 1)
+    let step_times_this_light := step * arriving point
+    next_light = step_times_this_light := by
+  unfold_named_pieces
+  -- Moving a wave one point sideways multiplies it by `step`.
+  have shifted_wave_is_scaled_wave :
+      SHIFT_BY_ONE_POINT (MAKE_WAVE step) = step • MAKE_WAVE step := by
+    funext point
+    -- At each point: `step ^ (point + 1)` is `step * step ^ point`.
+    simp only [SHIFT_BY_ONE_POINT, MAKE_WAVE, Pi.smul_apply, smul_eq_mul]
+    rw [zpow_add_one₀ step_ne_zero, mul_comm]
+  -- Moving the wave before the gap or after it gives the same light.
+  have moved_before_or_after :=
+    congrFun (gap_is_same_at_every_place (MAKE_WAVE step)) point
+  -- Moved before the gap, the wave is `step` times the wave, and a gap is
+  -- linear, so `step` comes out of the gap.
+  rw [shifted_wave_is_scaled_wave, map_smul] at moved_before_or_after
+  -- Read both sides at `point`.
+  simp only [SHIFT_BY_ONE_POINT, Pi.smul_apply, smul_eq_mul]
+    at moved_before_or_after
+  exact moved_before_or_after.symm
+
+/-- Every point of a wave that has crossed a gap is `step ^ point` times what
+arrived at point 0. -/
+theorem each_point_of_an_arriving_wave_is_a_power_of_the_step_times_point_zero
+    (gap : LightOnLine →ₗ[ℂ] LightOnLine)
+    (gap_is_same_at_every_place : IS_SAME_AT_EVERY_PLACE gap)
+    {step : ℂ}
+    (step_ne_zero : step ≠ 0)
+    (point : ℤ) :
+    let arriving        := gap (MAKE_WAVE step)
+    let from_point_zero := step ^ point * arriving 0
+    arriving point = from_point_zero := by
+  unfold_named_pieces
+  have next_point_is_step_times :
+      ∀ point : ℤ,
+        gap (MAKE_WAVE step) (point + 1)
+          = step * gap (MAKE_WAVE step) point := fun point =>
+    a_gap_keeps_the_step_from_each_point_to_the_next gap
+      gap_is_same_at_every_place step_ne_zero point
+  -- Walk from point 0 to any point, to the right and to the left.
+  refine Int.induction_on point ?_ ?_ ?_
+  · -- At point 0 the claim is `x = 1 * x`.
+    simp
+  · -- One more point to the right: multiply by `step` once more.
+    intro steps_right holds_before
+    rw [next_point_is_step_times, holds_before,
+      zpow_add_one₀ step_ne_zero]
+    ring
+  · -- One more point to the left: the point after it is the one we know,
+    -- and the point after is `step` times it, so divide by `step`.
+    intro steps_left holds_before
+    have one_step_back := next_point_is_step_times (-(steps_left : ℤ) - 1)
+    rw [sub_add_cancel, holds_before] at one_step_back
+    have undo_one_step :
+        gap (MAKE_WAVE step) (-(steps_left : ℤ) - 1)
+          = step⁻¹ * (step
+              * gap (MAKE_WAVE step) (-(steps_left : ℤ) - 1)) := by
+      rw [← mul_assoc, inv_mul_cancel₀ step_ne_zero, one_mul]
+    rw [undo_one_step, ← one_step_back, zpow_sub_one₀ step_ne_zero]
+    ring
+
 /-- **A gap keeps each wave.** A wave that crosses a gap arrives as the same
 wave, multiplied by one number. -/
 theorem wave_keeps_its_direction
@@ -103,60 +174,15 @@ theorem wave_keeps_its_direction
     let gap_factor     := wave_after_gap 0                   -- what arrives at point 0 sets the factor for every point
     wave_after_gap = gap_factor • wave := by
   unfold_named_pieces
-  -- Moving a wave one point sideways multiplies it by `step`.
-  have shifted_wave_is_scaled_wave :
-      SHIFT_BY_ONE_POINT (MAKE_WAVE step) = step • MAKE_WAVE step := by
-    funext point
-    -- At each point: `step ^ (point + 1)` is `step * step ^ point`.
-    simp only [SHIFT_BY_ONE_POINT, MAKE_WAVE, Pi.smul_apply, smul_eq_mul]
-    rw [zpow_add_one₀ step_ne_zero, mul_comm]
-  -- So what arrives has the same property: each point is `step` times the
-  -- one before.
-  have next_point_is_step_times :
-      ∀ point : ℤ,
-        gap (MAKE_WAVE step) (point + 1)
-          = step * gap (MAKE_WAVE step) point := by
-    intro point
-    -- Moving the wave before the gap or after it gives the same light.
-    have moved_before_or_after :=
-      congrFun (gap_is_same_at_every_place (MAKE_WAVE step)) point
-    -- Moved before the gap, the wave is `step` times the wave, and a gap is
-    -- linear, so `step` comes out of the gap.
-    rw [shifted_wave_is_scaled_wave, map_smul] at moved_before_or_after
-    -- Read both sides at `point`.
-    simp only [SHIFT_BY_ONE_POINT, Pi.smul_apply, smul_eq_mul]
-      at moved_before_or_after
-    exact moved_before_or_after.symm
-  -- Walk from point 0 to any point, to the right and to the left.
-  have every_point_from_point_zero :
-      ∀ point : ℤ,
-        gap (MAKE_WAVE step) point
-          = step ^ point * gap (MAKE_WAVE step) 0 := by
-    intro point
-    refine Int.induction_on point ?_ ?_ ?_
-    · -- At point 0 the claim is `x = 1 * x`.
-      simp
-    · -- One more point to the right: multiply by `step` once more.
-      intro steps_right holds_before
-      rw [next_point_is_step_times, holds_before,
-        zpow_add_one₀ step_ne_zero]
-      ring
-    · -- One more point to the left: the point after it is the one we know,
-      -- and the point after is `step` times it, so divide by `step`.
-      intro steps_left holds_before
-      have one_step_back := next_point_is_step_times (-(steps_left : ℤ) - 1)
-      rw [sub_add_cancel, holds_before] at one_step_back
-      have undo_one_step :
-          gap (MAKE_WAVE step) (-(steps_left : ℤ) - 1)
-            = step⁻¹ * (step
-                * gap (MAKE_WAVE step) (-(steps_left : ℤ) - 1)) := by
-        rw [← mul_assoc, inv_mul_cancel₀ step_ne_zero, one_mul]
-      rw [undo_one_step, ← one_step_back, zpow_sub_one₀ step_ne_zero]
-      ring
   -- Compare the two lights at every point: both are `step ^ point` times
   -- what arrives at point 0.
   funext point
-  rw [every_point_from_point_zero point]
+  have arrives_at_point :
+      gap (MAKE_WAVE step) point
+        = step ^ point * gap (MAKE_WAVE step) 0 :=
+    each_point_of_an_arriving_wave_is_a_power_of_the_step_times_point_zero gap
+      gap_is_same_at_every_place step_ne_zero point
+  rw [arrives_at_point]
   simp only [Pi.smul_apply, smul_eq_mul, MAKE_WAVE]
   ring
 
@@ -206,6 +232,21 @@ noncomputable def GET_GRATING_STEP
     (period : ℝ) : ℂ :=
   Complex.exp ((2 * PI / period : ℝ) * Complex.I)
 
+/-- The wave of a turning plate at a point is `exp` of twice the angle of the
+axis there. -/
+theorem the_grating_wave_at_a_point_is_the_exponential_of_twice_the_axis_angle
+    (period : ℝ)
+    (point : ℤ) :
+    let wave_value  := GET_GRATING_STEP period ^ point
+    let angle : ℝ   := 2 * (PI * point / period)
+    let exponential := Complex.exp ((angle : ℂ) * Complex.I)
+    wave_value = exponential := by
+  unfold_named_pieces
+  rw [GET_GRATING_STEP, ← Complex.exp_int_mul]
+  congr 1
+  push_cast
+  ring
+
 /-- **A turning plate makes three waves.** Let the axis of a plate turn
 steadily, half a turn every `period` points. `plate_on_horizontal_light`
 gives the across part of the light behind it, `1/2 + cos(2θ)/2` at each
@@ -241,11 +282,9 @@ theorem turning_plate_makes_three_waves
   have wave_at_point :
       GET_GRATING_STEP period ^ point
         = Complex.exp
-            (((2 * (PI * point / period) : ℝ) : ℂ) * Complex.I) := by
-    rw [GET_GRATING_STEP, ← Complex.exp_int_mul]
-    congr 1
-    push_cast
-    ring
+            (((2 * (PI * point / period) : ℝ) : ℂ) * Complex.I) :=
+    the_grating_wave_at_a_point_is_the_exponential_of_twice_the_axis_angle
+      period point
   -- Its mirror image has the opposite angle.
   have mirror_wave_at_point :
       (GET_GRATING_STEP period)⁻¹ ^ point
@@ -271,8 +310,14 @@ theorem turning_plate_makes_one_wave_of_circular_light
   unfold_named_pieces
   funext point
   -- The wave at a point is `exp` of that point's angle.
+  have wave_at_point :
+      GET_GRATING_STEP period ^ point
+        = Complex.exp
+            (((2 * (PI * point / period) : ℝ) : ℂ) * Complex.I) :=
+    the_grating_wave_at_a_point_is_the_exponential_of_twice_the_axis_angle
+      period point
   simp only [MAKE_WAVE]
-  rw [GET_GRATING_STEP, ← Complex.exp_int_mul]
+  rw [wave_at_point]
   congr 1
   push_cast
   ring
@@ -385,6 +430,26 @@ theorem brighter_lamp_keeps_the_brightest_window
 
 /-! ## An ordinary lamp and one plate -/
 
+/-- A mask over a glowing point is the same point of light times one number,
+the mask at that point. -/
+theorem a_mask_over_a_glowing_point_only_scales_it
+    {Pixels : Type*} [DecidableEq Pixels]
+    (mask : Pixels → ℂ)
+    (source : Pixels) :
+    let glowing_point : Pixels → ℂ := Pi.single source 1     -- light of size 1 at `source`, none elsewhere
+    let after_plate : Pixels → ℂ :=
+      fun pixel => mask pixel * glowing_point pixel
+    let scaled_point := mask source • glowing_point
+    after_plate = scaled_point := by
+  unfold_named_pieces
+  funext pixel
+  by_cases is_source : pixel = source
+  · -- At the glowing point both sides are `mask source`.
+    subst is_source
+    simp
+  · -- Elsewhere there is no light, and both sides are 0.
+    simp [is_source]
+
 /-- **One plate only dims a glowing point.** A point of the picture glows on
 its own. A plate multiplies the light at each point by its mask value there.
 Then the light travels, by any linear rule. In every window the plate changes
@@ -409,14 +474,8 @@ theorem one_plate_only_dims_a_glowing_point
   -- The plate meets the light at one point only, so it can only scale it.
   have plate_only_scales :
       (fun pixel => mask pixel * (Pi.single source 1 : Pixels → ℂ) pixel)
-        = mask source • (Pi.single source 1 : Pixels → ℂ) := by
-    funext pixel
-    by_cases is_source : pixel = source
-    · -- At the glowing point both sides are `mask source`.
-      subst is_source
-      simp
-    · -- Elsewhere there is no light, and both sides are 0.
-      simp [is_source]
+        = mask source • (Pi.single source 1 : Pixels → ℂ) :=
+    a_mask_over_a_glowing_point_only_scales_it mask source
   rw [plate_only_scales]
   -- Now the same steps as for a brighter lamp, with the complex factor
   -- `mask source`, whose brightness is `dimming`.

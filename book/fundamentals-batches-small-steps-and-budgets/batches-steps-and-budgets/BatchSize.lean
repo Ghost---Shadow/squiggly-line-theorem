@@ -71,16 +71,10 @@ theorem two_small_steps_against_one_big_step
     two_steps = one_big_step - correction := by
   unfold_named_pieces
   -- The second step sees the error as the first step left it.
-  have step :
-      GET_RESIDUAL (second_predict : Weights →ₗ[ℝ] SecondOutputs) second_labels
-          (TAKE_GRADIENT_STEP first_predict first_labels learning_rate weights)
-        = GET_RESIDUAL (second_predict : Weights →ₗ[ℝ] SecondOutputs)
-            second_labels weights
-          - learning_rate • second_predict (adjoint first_predict
-            (GET_RESIDUAL (first_predict : Weights →ₗ[ℝ] FirstOutputs)
-              first_labels weights)) :=
-    forgetting_goes_through_the_cross_kernel second_predict first_predict second_labels
-      first_labels learning_rate weights
+  have step :=
+    forgetting_goes_through_the_cross_kernel second_predict first_predict
+      second_labels first_labels learning_rate weights
+  dsimp only at step
   rw [TAKE_GRADIENT_STEP, step, map_sub, map_smul, TAKE_GRADIENT_STEP]
   module
 
@@ -106,21 +100,10 @@ theorem two_small_steps_equal_one_big_step_for_separate_batches
         + adjoint second_predict second_residual)
     two_steps = one_big_step := by
   unfold_named_pieces
-  have step :
-      TAKE_GRADIENT_STEP second_predict second_labels learning_rate
-          (TAKE_GRADIENT_STEP first_predict first_labels learning_rate weights)
-        = weights + learning_rate • (adjoint first_predict
-              (GET_RESIDUAL (first_predict : Weights →ₗ[ℝ] FirstOutputs)
-                first_labels weights)
-            + adjoint second_predict
-              (GET_RESIDUAL (second_predict : Weights →ₗ[ℝ] SecondOutputs)
-                second_labels weights))
-          - learning_rate ^ 2 • adjoint second_predict (second_predict
-            (adjoint first_predict
-              (GET_RESIDUAL (first_predict : Weights →ₗ[ℝ] FirstOutputs)
-                first_labels weights))) :=
-    two_small_steps_against_one_big_step first_predict second_predict first_labels
-      second_labels learning_rate weights
+  have step :=
+    two_small_steps_against_one_big_step first_predict second_predict
+      first_labels second_labels learning_rate weights
+  dsimp only at step
   rw [step, cross_kernel_zero, map_zero, smul_zero, sub_zero]
 
 /-- **The linear scaling rule.** With the push averaged over a batch of size
@@ -153,22 +136,10 @@ theorem linear_scaling_rule
           (second_predict (adjoint first_predict first_residual))
     two_steps = combined_step - correction := by
   unfold_named_pieces
-  have step :
-      TAKE_GRADIENT_STEP second_predict second_labels (learning_rate / batch_size)
-          (TAKE_GRADIENT_STEP first_predict first_labels
-            (learning_rate / batch_size) weights)
-        = weights + (learning_rate / batch_size) • (adjoint first_predict
-              (GET_RESIDUAL (first_predict : Weights →ₗ[ℝ] FirstOutputs)
-                first_labels weights)
-            + adjoint second_predict
-              (GET_RESIDUAL (second_predict : Weights →ₗ[ℝ] SecondOutputs)
-                second_labels weights))
-          - (learning_rate / batch_size) ^ 2 • adjoint second_predict
-            (second_predict (adjoint first_predict
-              (GET_RESIDUAL (first_predict : Weights →ₗ[ℝ] FirstOutputs)
-                first_labels weights))) :=
-    two_small_steps_against_one_big_step first_predict second_predict first_labels
-      second_labels (learning_rate / batch_size) weights
+  have step :=
+    two_small_steps_against_one_big_step first_predict second_predict
+      first_labels second_labels (learning_rate / batch_size) weights
+  dsimp only at step
   rw [step, mul_div_mul_left learning_rate batch_size two_ne_zero]
 
 variable {ThirdOutputs : Type*}
@@ -211,7 +182,8 @@ theorem three_small_steps_against_one_big_step_have_a_term_of_order_the_step_siz
         adjoint third_predict (third_predict
           (adjoint second_predict (second_predict first_push)))  -- through all three batches
     three_steps = one_big_step - second_order + third_order := by
-  intro first_linear_predict second_linear_predict third_linear_predict three_steps
+  intro first_linear_predict second_linear_predict third_linear_predict
+    three_steps
     first_push second_push third_push one_big_step second_order third_order
   simp only [three_steps, first_push, second_push, third_push, one_big_step,
     second_order, third_order, first_linear_predict, second_linear_predict,
@@ -249,16 +221,34 @@ theorem three_small_steps_equal_one_big_step_for_separate_batches
           + adjoint third_predict
               (GET_RESIDUAL third_linear_predict third_labels weights))
     three_steps = one_big_step := by
-  intro first_linear_predict second_linear_predict third_linear_predict three_steps
+  intro first_linear_predict second_linear_predict third_linear_predict
+    three_steps
     one_big_step
   have the_three_steps :=
     three_small_steps_against_one_big_step_have_a_term_of_order_the_step_size_cubed
-      first_predict second_predict first_labels second_labels third_predict third_labels
-      learning_rate weights
+      first_predict second_predict first_labels second_labels third_predict
+      third_labels learning_rate weights
   simp only [second_sees_nothing_of_the_first, third_sees_nothing_of_the_first,
     third_sees_nothing_of_the_second, map_zero, add_zero, smul_zero, sub_zero]
     at the_three_steps
   exact the_three_steps
+
+/-- A push seen through a batch and pulled back is at most the squared size of
+that batch's features times the size of the push. -/
+theorem view_of_a_push_is_at_most_the_squared_size_of_the_features_times_it
+    (push : Weights) :
+    let view := adjoint second_predict (second_predict push)
+    let size_limit := ‖second_predict‖ ^ 2 * ‖push‖
+    ‖view‖ ≤ size_limit := by
+  unfold_named_pieces
+  calc ‖adjoint second_predict (second_predict push)‖
+      ≤ ‖adjoint second_predict‖ * ‖second_predict push‖ :=
+        (adjoint second_predict).le_opNorm _
+    _ ≤ ‖adjoint second_predict‖ * (‖second_predict‖ * ‖push‖) :=
+        mul_le_mul_of_nonneg_left (second_predict.le_opNorm _) (norm_nonneg _)
+    _ = ‖second_predict‖ ^ 2 * ‖push‖ := by
+        rw [LinearIsometryEquiv.norm_map]
+        ring
 
 /-- **Two small steps are within the step size squared of one big step.** The
 distance between them is at most `learning_rate ^ 2` times the squared size of
@@ -280,28 +270,25 @@ theorem two_small_steps_are_within_the_step_size_squared_of_one_big_step
     let one_big_step := weights + learning_rate • (first_push + second_push)
     ‖two_steps - one_big_step‖
       ≤ learning_rate ^ 2 * ‖second_predict‖ ^ 2 * ‖first_push‖ := by
-  intro first_linear_predict second_linear_predict two_steps first_push second_push
+  intro first_linear_predict second_linear_predict two_steps first_push
+    second_push
     one_big_step
   have the_two_steps :=
-    two_small_steps_against_one_big_step first_predict second_predict first_labels
-      second_labels learning_rate weights
+    two_small_steps_against_one_big_step first_predict second_predict
+      first_labels second_labels learning_rate weights
   have the_gap :
       two_steps - one_big_step
-        = -(learning_rate ^ 2 • adjoint second_predict (second_predict first_push)) := by
-    simp only [two_steps, one_big_step, first_push, second_push, first_linear_predict,
-      second_linear_predict]
+        = -(learning_rate ^ 2
+            • adjoint second_predict (second_predict first_push)) := by
+    simp only [two_steps, one_big_step, first_push, second_push,
+      first_linear_predict, second_linear_predict]
     rw [the_two_steps]
     abel
-  rw [the_gap, norm_neg, norm_smul, Real.norm_eq_abs, abs_of_nonneg (sq_nonneg _), mul_assoc]
-  refine mul_le_mul_of_nonneg_left ?_ (sq_nonneg _)
-  calc ‖adjoint second_predict (second_predict first_push)‖
-      ≤ ‖adjoint second_predict‖ * ‖second_predict first_push‖ :=
-        (adjoint second_predict).le_opNorm _
-    _ ≤ ‖adjoint second_predict‖ * (‖second_predict‖ * ‖first_push‖) :=
-        mul_le_mul_of_nonneg_left (second_predict.le_opNorm _) (norm_nonneg _)
-    _ = ‖second_predict‖ ^ 2 * ‖first_push‖ := by
-        rw [LinearIsometryEquiv.norm_map]
-        ring
+  rw [the_gap, norm_neg, norm_smul, Real.norm_eq_abs,
+    abs_of_nonneg (sq_nonneg _), mul_assoc]
+  exact mul_le_mul_of_nonneg_left
+    (view_of_a_push_is_at_most_the_squared_size_of_the_features_times_it
+      second_predict first_push) (sq_nonneg _)
 
 /-! ### Any number of batches -/
 
@@ -341,6 +328,145 @@ noncomputable def GET_TERM_OF_BATCHES
           -(learning_rate • adjoint (predicts batch) (predicts batch term)))
         (learning_rate • GET_PUSH_OF_BATCH predicts labels weights first)
 
+/-- A list whose last batch is new has the new batch's push if nothing came
+before it, and otherwise minus the new batch's view of the earlier term. -/
+theorem term_of_a_list_with_a_new_last_batch_is_a_push_less_a_view
+    (learning_rate : ℝ)
+    (weights : Weights)
+    (chosen : List ℕ)
+    (new_batch : ℕ) :
+    let term := GET_TERM_OF_BATCHES predicts labels learning_rate weights
+    let push :=
+      learning_rate • GET_PUSH_OF_BATCH predicts labels weights new_batch
+    let start_push := if chosen = [] then push else 0
+    let view := learning_rate
+      • adjoint (predicts new_batch) (predicts new_batch (term chosen))
+    term (chosen ++ [new_batch]) = start_push - view := by
+  unfold_named_pieces
+  cases chosen with
+  | nil => simp [GET_TERM_OF_BATCHES]
+  | cons first rest => simp [GET_TERM_OF_BATCHES, List.foldl_append]
+
+omit [InnerProductSpace ℝ Weights] [CompleteSpace Weights] in
+/-- Among all the lists of batches only one is empty, so a vector kept for the
+empty list alone is counted once. -/
+theorem only_the_empty_list_of_the_sublists_keeps_the_vector
+    (batch_count : ℕ)
+    (vector : Weights) :
+    let all_lists := (List.range batch_count).sublists
+    let kept := all_lists.map fun chosen => if chosen = [] then vector else 0
+    kept.sum = vector := by
+  unfold_named_pieces
+  induction batch_count with
+  | zero => simp
+  | succ shorter_count earlier_case =>
+    rw [List.range_succ, List.sublists_concat, List.map_append,
+      List.sum_append, earlier_case, List.map_map]
+    -- No list with a batch added at the end is empty.
+    have nothing : ((List.range shorter_count).sublists.map
+        ((fun chosen => if chosen = [] then vector else 0)
+          ∘ fun chosen => chosen ++ [shorter_count])).sum = 0 := by
+      apply List.sum_eq_zero
+      intro value value_mem
+      obtain ⟨chosen, _, rfl⟩ := List.mem_map.mp value_mem
+      simp
+    rw [nothing, add_zero]
+
+/-- A batch's view is linear: the views of many terms add up to the view of
+their sum. -/
+theorem views_of_many_terms_add_up_to_the_view_of_their_sum
+    (learning_rate : ℝ)
+    (batch : ℕ)
+    (term : List ℕ → Weights)
+    (chosen_lists : List (List ℕ)) :
+    let view := fun vector : Weights =>
+      learning_rate • adjoint (predicts batch) (predicts batch vector)
+    let sum_of_views := (chosen_lists.map fun chosen => view (term chosen)).sum
+    sum_of_views = view (chosen_lists.map term).sum := by
+  unfold_named_pieces
+  induction chosen_lists with
+  | nil => simp
+  | cons head tail earlier_case =>
+    simp only [List.map_cons, List.sum_cons, earlier_case, map_add, smul_add]
+
+/-- Adding a new batch to the end of each list of a collection splits the sum
+of the terms into the pushes of the empty lists, less the views of all. -/
+theorem terms_with_a_new_last_batch_are_the_pushes_less_the_views
+    (learning_rate : ℝ)
+    (weights : Weights)
+    (new_batch : ℕ)
+    (chosen_lists : List (List ℕ)) :
+    let term := GET_TERM_OF_BATCHES predicts labels learning_rate weights
+    let push :=
+      learning_rate • GET_PUSH_OF_BATCH predicts labels weights new_batch
+    let new_terms :=
+      chosen_lists.map (term ∘ fun chosen => chosen ++ [new_batch])
+    let pushes := chosen_lists.map fun chosen => if chosen = [] then push else 0
+    let views := chosen_lists.map fun chosen => learning_rate
+      • adjoint (predicts new_batch) (predicts new_batch (term chosen))
+    new_terms.sum = pushes.sum - views.sum := by
+  unfold_named_pieces
+  induction chosen_lists with
+  | nil => simp
+  | cons head tail earlier_case =>
+    have head_term :=
+      term_of_a_list_with_a_new_last_batch_is_a_push_less_a_view predicts
+        labels learning_rate weights head new_batch
+    dsimp only at head_term
+    simp only [List.map_cons, List.sum_cons, Function.comp_apply]
+      at earlier_case ⊢
+    rw [earlier_case, head_term]
+    abel
+
+/-- The new lists, the ones that end in the new batch, add up to the new
+batch's push less its view of the sum of all the earlier terms. -/
+theorem terms_of_the_lists_ending_in_a_new_batch_are_its_push_less_its_view
+    (learning_rate : ℝ)
+    (weights : Weights)
+    (new_batch : ℕ) :
+    let term := GET_TERM_OF_BATCHES predicts labels learning_rate weights
+    let lists := (List.range new_batch).sublists
+    let new_lists := lists.map fun chosen => chosen ++ [new_batch]
+    let push :=
+      learning_rate • GET_PUSH_OF_BATCH predicts labels weights new_batch
+    let view := learning_rate
+      • adjoint (predicts new_batch) (predicts new_batch (lists.map term).sum)
+    (new_lists.map term).sum = push - view := by
+  unfold_named_pieces
+  have split_sum :=
+    terms_with_a_new_last_batch_are_the_pushes_less_the_views predicts labels
+      learning_rate weights new_batch (List.range new_batch).sublists
+  have one_push :=
+    only_the_empty_list_of_the_sublists_keeps_the_vector new_batch
+      (learning_rate • GET_PUSH_OF_BATCH predicts labels weights new_batch)
+  have one_view :=
+    views_of_many_terms_add_up_to_the_view_of_their_sum predicts learning_rate
+      new_batch (GET_TERM_OF_BATCHES predicts labels learning_rate weights)
+      (List.range new_batch).sublists
+  dsimp only at split_sum one_push one_view
+  rw [List.map_map, split_sum, one_push, one_view]
+
+/-- One more step adds the new batch's push at the start, less its view of the
+move made so far. -/
+theorem one_more_step_adds_the_push_less_the_view_of_the_move_so_far
+    (learning_rate : ℝ)
+    (weights : Weights)
+    (batch_count : ℕ) :
+    let weights_before :=
+      RUN_STEPS_ON_BATCHES predicts labels learning_rate weights batch_count
+    let weights_after := RUN_STEPS_ON_BATCHES predicts labels learning_rate
+      weights (batch_count + 1)
+    let push :=
+      learning_rate • GET_PUSH_OF_BATCH predicts labels weights batch_count
+    let move := weights_before - weights
+    let view := learning_rate
+      • adjoint (predicts batch_count) (predicts batch_count move)
+    weights_after = weights_before + (push - view) := by
+  unfold_named_pieces
+  simp only [RUN_STEPS_ON_BATCHES, TAKE_GRADIENT_STEP, GET_PUSH_OF_BATCH,
+    GET_RESIDUAL, ContinuousLinearMap.coe_coe, map_sub, smul_sub]
+  abel
+
 /-- **Any number of steps, one formula.** The weights after a step on each of
 `batch_count` batches are the start plus one term for every increasing list of
 batches. A list of length one is that batch's push times the rate, the big step.
@@ -362,95 +488,16 @@ theorem steps_on_any_number_of_batches_are_the_start_plus_one_term_for_every_lis
   induction batch_count with
   | zero => simp [RUN_STEPS_ON_BATCHES, GET_TERM_OF_BATCHES]
   | succ previous earlier =>
-    set lists := (List.range previous).sublists with lists_def
-    set term := GET_TERM_OF_BATCHES predicts labels learning_rate weights with term_def
-    have one_more : ∀ chosen : List ℕ,
-        term (chosen ++ [previous])
-          = if chosen = [] then
-              learning_rate • GET_PUSH_OF_BATCH predicts labels weights previous
-            else
-              -(learning_rate •
-                adjoint (predicts previous) (predicts previous (term chosen))) := by
-      intro chosen
-      cases chosen with
-      | nil => simp [term_def, GET_TERM_OF_BATCHES]
-      | cons first rest => simp [term_def, GET_TERM_OF_BATCHES, List.foldl_append]
-    have new_terms : ∀ chosen : List ℕ,
-        term (chosen ++ [previous])
-          = (if chosen = [] then
-              learning_rate • GET_PUSH_OF_BATCH predicts labels weights previous
-            else 0)
-            - learning_rate •
-                adjoint (predicts previous) (predicts previous (term chosen)) := by
-      intro chosen
-      rw [one_more]
-      split
-      · next chosen_is_empty =>
-          simp [chosen_is_empty, term_def, GET_TERM_OF_BATCHES]
-      · simp
-    have only_one_empty_list : ∀ count : ℕ, ∀ vector : Weights,
-        ((List.range count).sublists.map
-          (fun chosen => if chosen = [] then vector else 0)).sum = vector := by
-      intro count vector
-      induction count with
-      | zero => simp
-      | succ n ih =>
-        rw [List.range_succ, List.sublists_concat, List.map_append, List.sum_append, ih,
-          List.map_map]
-        have nothing : ((List.range n).sublists.map
-            ((fun chosen => if chosen = [] then vector else 0)
-              ∘ fun chosen => chosen ++ [n])).sum = 0 := by
-          apply List.sum_eq_zero
-          intro value value_mem
-          obtain ⟨chosen, _, rfl⟩ := List.mem_map.mp value_mem
-          simp
-        rw [nothing, add_zero]
-    have sum_of_maps : ∀ chosen_lists : List (List ℕ),
-        (chosen_lists.map fun chosen =>
-          learning_rate •
-            adjoint (predicts previous) (predicts previous (term chosen))).sum
-          = learning_rate •
-              adjoint (predicts previous) (predicts previous (chosen_lists.map term).sum) := by
-      intro chosen_lists
-      induction chosen_lists with
-      | nil => simp
-      | cons head tail ih =>
-        simp only [List.map_cons, List.sum_cons, ih, map_add, smul_add]
-    have sum_of_new :
-        ((lists.map fun chosen => chosen ++ [previous]).map term).sum
-          = learning_rate • GET_PUSH_OF_BATCH predicts labels weights previous
-            - learning_rate •
-                adjoint (predicts previous) (predicts previous (lists.map term).sum) := by
-      rw [List.map_map, ← only_one_empty_list previous
-        (learning_rate • GET_PUSH_OF_BATCH predicts labels weights previous),
-        ← sum_of_maps lists, ← lists_def]
-      have split_sum : ∀ chosen_lists : List (List ℕ),
-          (chosen_lists.map (term ∘ fun chosen => chosen ++ [previous])).sum
-            = (chosen_lists.map fun chosen => if chosen = [] then
-                learning_rate • GET_PUSH_OF_BATCH predicts labels weights previous
-              else 0).sum
-              - (chosen_lists.map fun chosen => learning_rate •
-                  adjoint (predicts previous) (predicts previous (term chosen))).sum := by
-        intro chosen_lists
-        induction chosen_lists with
-        | nil => simp
-        | cons head tail ih =>
-          simp only [List.map_cons, List.sum_cons, Function.comp_apply] at ih ⊢
-          rw [ih, new_terms]
-          abel
-      exact split_sum lists
-    have next_step :
-        RUN_STEPS_ON_BATCHES predicts labels learning_rate weights (previous + 1)
-          = RUN_STEPS_ON_BATCHES predicts labels learning_rate weights previous
-            + (learning_rate • GET_PUSH_OF_BATCH predicts labels weights previous
-              - learning_rate • adjoint (predicts previous) (predicts previous
-                  (RUN_STEPS_ON_BATCHES predicts labels learning_rate weights previous
-                    - weights))) := by
-      simp only [RUN_STEPS_ON_BATCHES, TAKE_GRADIENT_STEP, GET_PUSH_OF_BATCH,
-        GET_RESIDUAL, ContinuousLinearMap.coe_coe, map_sub, smul_sub]
-      abel
+    have next_step :=
+      one_more_step_adds_the_push_less_the_view_of_the_move_so_far predicts
+        labels learning_rate weights previous
+    have sum_of_new :=
+      terms_of_the_lists_ending_in_a_new_batch_are_its_push_less_its_view
+        predicts labels learning_rate weights previous
+    dsimp only at next_step sum_of_new
+    -- The lists of `previous + 1` batches are the old ones, then the new ones.
     rw [next_step, List.range_succ, List.sublists_concat, List.map_append,
-      List.sum_append, ← lists_def, sum_of_new, earlier, add_sub_cancel_left, add_assoc]
+      List.sum_append, sum_of_new, earlier, add_sub_cancel_left, add_assoc]
 
 /-- **Any number of separate batches: small steps are one big step.** If no
 batch sees an input of an earlier batch as like any of its own, a step on each
@@ -475,17 +522,21 @@ theorem steps_on_any_number_of_separate_batches_equal_one_big_step
         separate batch previous (Finset.mem_range.mp batch_mem) _
     have same_push :
         GET_PUSH_OF_BATCH predicts labels
-            (RUN_STEPS_ON_BATCHES predicts labels learning_rate weights previous) previous
+            (RUN_STEPS_ON_BATCHES predicts labels learning_rate weights
+              previous) previous
           = GET_PUSH_OF_BATCH predicts labels weights previous := by
       simp only [GET_PUSH_OF_BATCH, GET_RESIDUAL, ContinuousLinearMap.coe_coe]
       rw [earlier, map_add, map_smul, unseen, smul_zero, add_zero]
     have one_step :
-        RUN_STEPS_ON_BATCHES predicts labels learning_rate weights (previous + 1)
+        RUN_STEPS_ON_BATCHES predicts labels learning_rate weights
+            (previous + 1)
           = RUN_STEPS_ON_BATCHES predicts labels learning_rate weights previous
             + learning_rate • GET_PUSH_OF_BATCH predicts labels
-                (RUN_STEPS_ON_BATCHES predicts labels learning_rate weights previous)
+                (RUN_STEPS_ON_BATCHES predicts labels learning_rate weights
+                  previous)
                 previous := rfl
-    rw [one_step, same_push, earlier, Finset.sum_range_succ, smul_add, add_assoc]
+    rw [one_step, same_push, earlier, Finset.sum_range_succ, smul_add,
+      add_assoc]
 
 end AnyNumberOfBatches
 

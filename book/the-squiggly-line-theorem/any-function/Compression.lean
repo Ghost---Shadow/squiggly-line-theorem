@@ -20,7 +20,10 @@ case of a sine squeezed by its frequency.
 | `HAS_HOMOGENEOUS_MARGINALS` | same output distribution at every input    |
 
 Theorems: `COVERS_WITHIN.squeezing_divides_the_reach`, `squeezing_multiplies_the_slope_limit`,
-`squeezing_does_not_change_the_marginals`, `squiggly_line_theorem_general`.
+`squeezing_does_not_change_the_marginals`,
+`squeezed_draw_distance_is_between_the_two_bounds`,
+`expected_distance_of_squeezed_draws_goes_to_zero`,
+`squiggly_line_theorem_general`.
 -/
 import «the-squiggly-line-theorem».«the-blind-loss».Marginal
 import «the-squiggly-line-theorem».nearness.Oscillation
@@ -127,6 +130,85 @@ theorem squeezing_does_not_change_the_marginals
   exact marginals_are_homogeneous
     (squeeze_factor • input) (other_factor • input)
 
+omit [MeasurableSpace Inputs] in
+/-- A squeezed draw's distance to a data point lies between the vertical error
+over the slope bound and the squeezed reach. -/
+theorem squeezed_draw_distance_is_between_the_two_bounds
+    (random_model : RandomFunction Inputs)
+    {slope_limit : SlopeLimit}
+    (every_draw_covers :
+      ∀ parameters,
+        COVERS_WITHIN (random_model.eval parameters) reach label_range)
+    (every_slope_is_bounded :
+      ∀ parameters,
+        LipschitzWith slope_limit (random_model.eval parameters))
+    (squeeze_pos : 0 < squeeze_factor)
+    (parameters : random_model.Param)
+    (data_point : DataPoint Inputs)
+    (label_in_range : GET_LABEL data_point ∈ label_range) :
+    let squeezed_model :=
+      (random_model.compress squeeze_factor).eval parameters
+    let vertical_error   := GET_VERTICAL_ERROR squeezed_model data_point
+    let nearest_distance := GET_NEAREST_DISTANCE squeezed_model data_point
+    let slope_bound      := √(1 + (squeeze_factor * slope_limit) ^ 2)
+    let lower_bound      := vertical_error / slope_bound
+    let upper_bound      := reach / squeeze_factor
+    let is_above_lower_bound := lower_bound ≤ nearest_distance
+    let is_below_upper_bound := nearest_distance ≤ upper_bound
+    is_above_lower_bound ∧ is_below_upper_bound := by
+  unfold_named_pieces
+  refine ⟨?_, ?_⟩
+  -- Below: the slope sandwich for the squeezed draw.
+  · have sandwich :=
+      vertical_error_is_at_most_stretch_times_nearest_distance
+        (squeezing_multiplies_the_slope_limit
+          (every_slope_is_bounded parameters)
+          ⟨squeeze_factor, squeeze_pos.le⟩)
+        data_point
+    change GET_VERTICAL_ERROR
+          (COMPRESS squeeze_factor (random_model.eval parameters)) data_point
+        ≤ √(1 + (squeeze_factor * (slope_limit : ℝ)) ^ 2)
+          * GET_NEAREST_DISTANCE
+            (COMPRESS squeeze_factor (random_model.eval parameters))
+            data_point
+      at sandwich
+    rw [div_le_iff₀' (by positivity)]
+    exact sandwich
+  -- Above: the squeezed draw still covers, within the squeezed reach.
+  · exact nearest_distance_is_at_most_reach
+      ((every_draw_covers parameters).squeezing_divides_the_reach squeeze_pos)
+      data_point label_in_range
+
+/-- The average distance of the squeezed draws goes to zero as the factor
+grows. -/
+theorem expected_distance_of_squeezed_draws_goes_to_zero
+    (random_model : RandomFunction Inputs)
+    (every_draw_covers :
+      ∀ parameters,
+        COVERS_WITHIN (random_model.eval parameters) reach label_range)
+    (data_distribution : DataDistributionOver Inputs)
+    [IsProbabilityMeasure data_distribution]
+    (labels_in_range :
+      ∀ᵐ data_point ∂data_distribution,
+        GET_LABEL data_point ∈ label_range) :
+    let expected_distance := fun factor : ℝ =>
+      (random_model.compress factor).expected
+        GET_NEAREST_DISTANCE data_distribution
+    GOES_TO_ZERO_AS_INPUT_GROWS expected_distance := by
+  unfold_named_pieces
+  -- Squeezed between zero and `reach / factor`, which goes to zero.
+  exact squeeze_zero'
+    (Eventually.of_forall fun _ =>
+      expected_nearest_distance_is_at_least_zero _ data_distribution)
+    ((eventually_gt_atTop 0).mono fun factor factor_pos =>
+      expected_nearest_distance_is_at_most_reach
+        (random_model.compress factor)
+        (fun parameters =>
+          (every_draw_covers parameters).squeezing_divides_the_reach
+            factor_pos)
+        data_distribution labels_in_range)
+    (tendsto_const_nhds.div_atTop tendsto_id)
+
 /-- **The squiggly line theorem.** Squeeze a random model by a factor. If
 every draw covers the labels within `reach` and has slope at most
 `slope_limit`, and its one-point marginal is the same at every input, then:
@@ -225,43 +307,21 @@ theorem squiggly_line_theorem_general
     intro squeeze_factor squeeze_pos parameters data_point
     unfold_named_pieces
     intro label_in_range
-    refine ⟨?_, ?_⟩
-    · have sandwich :=
-        vertical_error_is_at_most_stretch_times_nearest_distance
-          (squeezing_multiplies_the_slope_limit (every_slope_is_bounded parameters)
-            ⟨squeeze_factor, squeeze_pos.le⟩)
-          data_point
-      change GET_VERTICAL_ERROR
-            (COMPRESS squeeze_factor (random_model.eval parameters)) data_point
-          ≤ √(1 + (squeeze_factor * (slope_limit : ℝ)) ^ 2)
-            * GET_NEAREST_DISTANCE
-              (COMPRESS squeeze_factor (random_model.eval parameters))
-              data_point
-        at sandwich
-      rw [div_le_iff₀' (by positivity)]
-      exact sandwich
-    · exact nearest_distance_is_at_most_reach
-        ((every_draw_covers parameters).squeezing_divides_the_reach squeeze_pos)
-        data_point label_in_range
+    exact squeezed_draw_distance_is_between_the_two_bounds random_model
+      every_draw_covers every_slope_is_bounded squeeze_pos parameters
+      data_point label_in_range
 
   -- Proof of claim 2: squeezed between zero and `reach / squeeze_factor`.
   have proof_of_claim_2 : claim_2_distance_vanishes :=
-    squeeze_zero'
-      (Eventually.of_forall fun _ =>
-        expected_nearest_distance_is_at_least_zero _ data_distribution)
-      ((eventually_gt_atTop 0).mono fun squeeze_factor squeeze_pos =>
-        expected_nearest_distance_is_at_most_reach (random_model.compress squeeze_factor)
-          (fun parameters =>
-            (every_draw_covers parameters).squeezing_divides_the_reach squeeze_pos)
-          data_distribution labels_in_range)
-      (tendsto_const_nhds.div_atTop tendsto_id)
+    expected_distance_of_squeezed_draws_goes_to_zero random_model
+      every_draw_covers data_distribution labels_in_range
 
   -- Proof of claim 3: the marginals do not change, so no loss does.
   have proof_of_claim_3 : claim_3_loss_is_flat :=
     fun squeeze_factor other_factor =>
       equal_marginals_give_equal_expected_loss loss_is_measurable
-        (squeezing_does_not_change_the_marginals random_model marginals_are_homogeneous
-          squeeze_factor other_factor)
+        (squeezing_does_not_change_the_marginals random_model
+          marginals_are_homogeneous squeeze_factor other_factor)
         data_distribution
 
   -- Proof of claim 4: a model that covers its range can be warped to fit.
