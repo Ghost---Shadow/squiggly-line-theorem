@@ -38,6 +38,8 @@ direction a polarizer lets through. This is not the strength of a pattern in the
 
 **The picture** is in [Three polarizers](#three-polarizers), and **the Lean statement** is in [Three polarizers](#three-polarizers).
 
+![Diagram of light through plates, a schematic drawn by a script from the chapter's numbers: one plate at 90 degrees passes nothing, two turns of 45 degrees keep 0.5, and ten turns of 9 degrees keep 0.883, above the bound 0.877.](diagram-plates-turning-light.png)
+
 The pages after this one are details, and optional:
 
 - [A trained plate between two polarizers](../polarizer-classifier/README.md)

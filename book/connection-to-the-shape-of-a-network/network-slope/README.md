@@ -42,7 +42,7 @@ A model can be near a data point only by being steep. For a classifier the same 
 reads the other way: a steep classifier can have its boundary close to an input, so a
 small change of the input can flip the answer. Such a changed input is an
 **adversarial example** (**recollected**: Szegedy and others 2013 [@szegedy2014intriguing]).
-The chapter [The dimpled manifold](../../connection-to-generalisation-and-robustness/dimpled-manifold/README.md)
+The chapter [The dimpled manifold](../../connection-to-generalisation-and-robustness/dimpled-manifold-under-training/README.md)
 treats why training leaves boundaries that close. This page asks two narrower things.
 How small can the change possibly be, given the weights? And what does the temperature
 of a softmax do to that?

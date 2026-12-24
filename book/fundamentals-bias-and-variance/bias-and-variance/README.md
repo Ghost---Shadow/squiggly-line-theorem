@@ -19,6 +19,27 @@ note [`bias-variance.md`](../bias-variance/README.md).
 
 **The picture** is in [An example you can do by hand](#an-example-you-can-do-by-hand), and **the Lean statement** is in [The statement](#the-statement).
 
+![Diagram of the example, a schematic drawn by a notebook from the chapter's numbers: at floor 1 the signal term is 1.5, bias minus 0.5, and the two noise draws give answers 2 and 1 with squared errors 0 and 1, mean 0.5; and stacked bars of bias squared and variance at floors 0, 1 and 3 add up to 1, 0.5 and 1.0625.](diagram-bias-plus-variance.png)
+
+In Lean, the first sentence of the claim:
+
+```lean
+theorem bias_variance
+    {noise_part : NoiseTerm Outcomes}
+    (noise_part_has_mean : Integrable noise_part noise_distribution)  -- `Integrable`: its average exists
+    (noise_part_sq_has_mean :
+      Integrable (fun outcome => noise_part outcome ^ 2)
+        noise_distribution)
+    (noise_part_mean_zero :
+      ∫ outcome, noise_part outcome ∂noise_distribution = 0)       -- `∫ ... ∂`: the average over the draws of the noise
+    (bias : ℝ) :
+    let mean_squared_error :=
+      ∫ outcome, (bias + noise_part outcome) ^ 2 ∂noise_distribution
+    let variance           :=
+      ∫ outcome, noise_part outcome ^ 2 ∂noise_distribution        -- the mean is zero, so the mean square is the variance
+    mean_squared_error = bias ^ 2 + variance := by                 -- the cross term `2 * bias * noise_part` averages to zero
+```
+
 The pages after this one are details, and optional:
 
 - [Bias and variance, and what the dial is](../bias-variance/README.md)

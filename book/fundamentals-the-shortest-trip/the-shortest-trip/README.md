@@ -22,6 +22,30 @@ The words feature matrix, residual, fit and travel are drawn one diagram each in
 
 **The picture** is in [An example you can do by hand](#an-example-you-can-do-by-hand), and **the Lean statement** is in [The statement](#the-statement).
 
+![The line of fits weight 1 plus weight 2 equals 4, with the start, the gradient descent landing point at travel 2.12, and two other fits at travel 3.00 and 4.12](line-of-fits.png)
+
+In Lean:
+
+```lean
+theorem gradient_descent_fit_is_the_nearest_fit
+    (predict : Weights →L[ℝ] Outputs)
+    (labels : Outputs)
+    (learning_rate : ℝ)
+    (start_weights : Weights)
+    (step_count : ℕ)
+    (trained_weights_fit :
+      predict ((TAKE_GRADIENT_STEP predict labels learning_rate)^[step_count]
+        start_weights) = labels)
+    {other_weights : Weights}
+    (other_weights_fit : predict other_weights = labels) :
+    let trained_weights :=
+      (TAKE_GRADIENT_STEP predict labels learning_rate)^[step_count]
+        start_weights
+    let trained_distance := ‖trained_weights - start_weights‖
+    let other_distance   := ‖other_weights - start_weights‖
+    trained_distance ≤ other_distance := by
+```
+
 The pages after this one are details, and optional:
 
 - [The trained path as a path of least action](../least-action/README.md)

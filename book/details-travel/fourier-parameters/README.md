@@ -14,6 +14,38 @@ Each statement is marked **proved** (in the Lean files of the page), **checked**
 `book/connection-to-the-wind-tunnel/wind-tunnel-and-polarizers/fourier_params.ipynb` or a calculation), or **recollected** (from the
 literature, not verified in this repository).
 
+## The main claim
+
+> A bigger model is not nearly right. It is nearly adjustable. At a movement budget of zero, a bigger
+> random model is no closer to the data. At any positive budget, it is closer.
+
+That the loss at the start does not move is **proved**, the fall of the travel is **checked** by a
+notebook, and that new weights which start at zero never move the fit away is **proved**. This page has
+no diagram. In Lean, what a budget of movement buys:
+
+```lean
+theorem budget_of_travel_buys_its_share_of_the_loss
+    (end_weights_fit : predict end_weights = labels)
+    (end_is_not_start : end_weights ≠ start_weights)            -- so the distance to the fit is not zero
+    {budget : ℝ}
+    (budget_nonneg : 0 ≤ budget)
+    (budget_le_distance_to_fit : budget ≤ ‖end_weights - start_weights‖) :
+    let distance_to_fit   := ‖end_weights - start_weights‖
+    let fraction_removed  := budget / distance_to_fit           -- the share of the path that the budget pays for
+    let residual_at_start := ‖GET_RESIDUAL predict labels start_weights‖
+    ∃ weights : Weights,
+      let distance_moved := ‖weights - start_weights‖
+      let residual_here  := ‖GET_RESIDUAL predict labels weights‖
+      let spends_the_budget := distance_moved = budget
+      let residual_has_shrunk :=
+        residual_here = (1 - fraction_removed) * residual_at_start
+      spends_the_budget ∧ residual_has_shrunk := by
+```
+
+The details are in [What happens as parameters are added](#what-happens-as-parameters-are-added) and
+[The exchange rate](#the-exchange-rate), and the page [A loss that measures travel](../travel-loss/README.md)
+goes further.
+
 ## Why sines alone were not enough
 
 The first experiments used one sine, `A·sin(w·x + φ)`. It has three numbers:

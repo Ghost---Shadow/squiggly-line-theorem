@@ -12,6 +12,33 @@ Notes from 11 Nov 2026. Written before the proofs, then updated once they were
 done. Each statement is marked **proved** (in [`book/fundamentals-attention/attention-one-step-of-training/MarkovChains.lean`](../../fundamentals-attention/attention-one-step-of-training/MarkovChains.lean) unless
 another file is named) or **recollected** (not derived here).
 
+## The main claim
+
+> Training is a chain with no memory whose every link is itself such a chain, through the layers.
+
+This is a reading of the network, and [Where the comparison is loose](#where-the-comparison-is-loose) says
+where it fails. The five facts listed under [What was to prove](#what-was-to-prove-all-five-now-proved)
+are **proved**. This page has no diagram. In Lean, the step of the outer chain, in which the next error
+depends only on the current one:
+
+```lean
+theorem gradient_step_changes_residual_by_the_kernel
+    (predict : Weights →L[ℝ] Outputs)
+    (labels : Outputs)
+    (learning_rate : ℝ)
+    (weights : Weights) :
+    let linear_predict : LinearPredictor Weights Outputs := predict
+    let stepped_weights :=
+      TAKE_GRADIENT_STEP predict labels learning_rate weights
+    let residual_after := GET_RESIDUAL linear_predict labels stepped_weights
+    let residual_before := GET_RESIDUAL linear_predict labels weights
+    let kernel_applied  := predict (adjoint predict residual_before)  -- `K r`, with `K = A A†`
+    residual_after = residual_before - learning_rate • kernel_applied := by
+```
+
+The details are in [The inner chain](#the-inner-chain-through-the-layers) and
+[The outer chain](#the-outer-chain-through-training).
+
 ## What a Markov chain is
 
 A Markov chain is a process with no memory. Where it goes next depends only on

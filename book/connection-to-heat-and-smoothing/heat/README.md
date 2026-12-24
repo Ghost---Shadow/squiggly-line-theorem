@@ -50,6 +50,35 @@ before a run and did not hold is reported as **failed**.
 
 **The picture** is in [1. A curve that is too steep](#1-a-curve-that-is-too-steep), and **the Lean statement** is in [4. What smoothing buys and what it costs](#4-what-smoothing-buys-and-what-it-costs).
 
+In Lean, smoothing with its slope limit, its error ceiling and the two bounds on the distance:
+
+```lean
+theorem toasted_sandwich
+    (curve : RealFunction)
+    (bound : ℝ≥0)
+    (slope_limit : ℝ≥0)
+    (time : ℝ≥0)
+    (time_pos : 0 < time)
+    (curve_is_bounded : ∀ input, |curve input| ≤ bound)
+    (slope_is_bounded : LipschitzWith slope_limit curve)
+    (data_input : ℝ) :
+    let heated_curve     := APPLY_HEAT time curve
+    let data_point       : DataPoint ℝ := (data_input, curve data_input)
+    let slope_after_heat := GET_SLOPE_AFTER_HEAT bound slope_limit time
+    let error_ceiling    := GET_ERROR_AFTER_HEAT bound slope_limit time
+    let vertical_error   := GET_VERTICAL_ERROR heated_curve data_point
+    let nearest_distance := GET_NEAREST_DISTANCE heated_curve data_point
+    let stretch          := √(1 + slope_after_heat ^ 2)  -- Pythagoras: 1 across, slope up
+    let slope_is_at_most_that : Prop :=
+      LipschitzWith (Real.toNNReal slope_after_heat) heated_curve
+    let error_is_at_most_that : Prop := vertical_error ≤ error_ceiling
+    let distance_is_at_least  : Prop :=
+      vertical_error / stretch ≤ nearest_distance
+    let distance_is_at_most   : Prop := nearest_distance ≤ vertical_error
+    slope_is_at_most_that ∧ error_is_at_most_that
+      ∧ distance_is_at_least ∧ distance_is_at_most := by
+```
+
 The pages after this one are details, and optional:
 
 - [Heat and the squiggly line](../heat-equation/README.md)

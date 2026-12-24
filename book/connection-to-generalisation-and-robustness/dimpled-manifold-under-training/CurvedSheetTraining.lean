@@ -38,7 +38,7 @@ Theorems:
 * `on_a_sphere_some_profile_makes_a_step_in_any_direction_worse_than_the_flat_formula`
 -/
 import Mathlib.Analysis.InnerProductSpace.Basic
-import «connection-to-generalisation-and-robustness».«dimpled-manifold».DimpleTraining
+import «connection-to-generalisation-and-robustness».«dimpled-manifold-under-training».DimpleTraining
 
 namespace SquigglyLine
 

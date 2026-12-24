@@ -218,7 +218,7 @@ Bias and variance, benign overfitting, pruning and forgetting, steadfast points,
 | [Stubbornness and steadfastness: two orders, one ellipse](connection-to-generalisation-and-robustness/stubborn-and-steadfast/README.md) | Early access. |
 | [Lottery tickets: what pruning costs](connection-to-generalisation-and-robustness/lottery-ticket/README.md) | Early access. What deleting a weight costs, when a ticket is free, why the smallest weights are the right ones to cut only when the strengths are equal, what retraining wins back, and what changes with two layers. |
 | [The dimpled manifold](connection-to-generalisation-and-robustness/the-dimpled-manifold/README.md) | Adversarial examples as a step off the data. |
-| [The dimpled manifold: what training does to the slope off the data](connection-to-generalisation-and-robustness/dimpled-manifold/README.md) | Early access. Plain training cannot move the slope across the data, weight decay shrinks it, noise and an adversary charge it, two layers make it grow, and a sphere works like a flat sheet. |
+| [The dimpled manifold: what training does to the slope off the data](connection-to-generalisation-and-robustness/dimpled-manifold-under-training/README.md) | Early access. Plain training cannot move the slope across the data, weight decay shrinks it, noise and an adversary charge it, two layers make it grow, and a sphere works like a flat sheet. |
 
 ### Part XXII. Connection to ensembles and diffusion
 

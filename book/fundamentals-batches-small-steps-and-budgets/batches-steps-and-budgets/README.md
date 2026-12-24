@@ -26,6 +26,35 @@ The words *residual*, *kernel* and *strength* have pictures in
 
 **The picture** is in [An example you can do by hand](#an-example-you-can-do-by-hand), and **the Lean statement** is in [The statement](#the-statement).
 
+![Diagram of the three examples of this chapter, a schematic drawn by a script from the chapter's numbers. Left: two small steps on two batches end at weight 0.39 and one big step ends at 0.4, a gap of 0.01. Middle: the cost of covering distance 1 is 1 in one step, 0.1 in ten steps when the cost is the square of the step, and 1 in ten steps when the cost is the step. Right: the two terms of the loss at 10 and 10, 20 and 5, and 40 and 2.5, summing to 1, 0.8 and 1.](diagram-batches-steps-budget.png)
+
+In Lean, the first of the three statements, two small steps against one big step:
+
+```lean
+theorem two_small_steps_against_one_big_step
+    (learning_rate : ℝ)
+    (weights : Weights) :
+    let first_linear_predict : LinearPredictor Weights FirstOutputs :=
+      first_predict
+    let second_linear_predict : LinearPredictor Weights SecondOutputs :=
+      second_predict
+    let two_steps :=
+      TAKE_GRADIENT_STEP second_predict second_labels learning_rate
+        (TAKE_GRADIENT_STEP first_predict first_labels learning_rate weights)
+    let first_residual :=
+      GET_RESIDUAL first_linear_predict first_labels weights
+    let second_residual :=
+      GET_RESIDUAL second_linear_predict second_labels weights
+    let one_big_step :=
+      weights + learning_rate • (adjoint first_predict first_residual
+        + adjoint second_predict second_residual)
+    let correction :=
+      learning_rate ^ 2 •
+        adjoint second_predict
+          (second_predict (adjoint first_predict first_residual))  -- the first step moved the second batch's outputs
+    two_steps = one_big_step - correction := by
+```
+
 The pages after this one are details, and optional:
 
 - [Batch size and learning rate](../batch-size/README.md)

@@ -37,3 +37,20 @@ First run of `cycloidal_loops.ipynb`, each node of the table at its own position
 The first run of `egg_carton_tokens.ipynb` was stopped by its time limit after the same sign: the direct
 model was at chance even for one hop. Changed for the second run: each pair of the table is one position
 (the two embeddings added). Nothing else.
+
+## A harder setting for the loop profiles (`cycloidal_loops_harder.ipynb`, written 24 Dec 2026, before the run)
+
+**Setting.** 12 nodes (chance 1 in 12) and 6 hops, instead of 8 nodes and 4 hops. The same model, the same
+four profiles, 6 block runs, 1,500 steps of 128 tables, one seed, on the graphics card (on the loaded
+machine one profile did not finish on the processor in the time allowed).
+
+**How it was chosen.** A pilot on the uniform profile only, which is not a result. 8 nodes with 6 or 8 hops
+and 4,000 steps: 1.000 (8 hops on a ring of 8 returns to the start, so that one says nothing). 16 nodes with
+3, 4 or 6 hops and 1,500 steps: at chance. 10 nodes, 5 hops: 1.000. 12 nodes, 4 hops: 1.000. 12 nodes,
+6 hops: 0.893.
+
+- **H1.** The cycloidal profile (1, 4, 1) has a fresh accuracy at least 0.05 above each of the other three.
+- **No difference.** If the largest and smallest of the four accuracies differ by less than 0.05, the four are
+  reported as not told apart. One seed cannot separate a small lead from the luck of the seed: a lead under
+  0.10 is a weak sign either way.
+- **Not testable.** If all four are 0.95 or more, or all four are 0.167 (twice chance) or less.

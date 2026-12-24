@@ -31,6 +31,28 @@ You need these words first:
 
 **The picture** is in [An example you can do by hand](#an-example-you-can-do-by-hand), and **the Lean statement** is in [The statement](#the-statement).
 
+![Diagram of a width-3 kernel 1, −2, 1 sliding along two signals of length 5, a schematic drawn by a script from the chapter's numbers: signal A is all 5s and signal B is 5.1, 4.9, 5.1, 4.9, 5.1. At position 0 the outputs are 0 and 0.4, as in the example; positions 1 and 2 continue the same pattern for illustration and give gaps of 0.4 each, equal to the bound 4 × 0.1.](diagram-kernel-sliding.png)
+
+In Lean, the first sentence of the claim:
+
+```lean
+theorem convolution_slope_is_at_most_summed_kernel
+    (kernel_width : ℕ)
+    (kernel : Kernel)
+    {signal : Signal}
+    {other_signal : Signal}
+    {max_gap : ℝ}
+    (signals_are_close :
+      ∀ position, |signal position - other_signal position| ≤ max_gap)
+    (position : ℕ) :
+    let output_gap  :=
+      |APPLY_CONVOLUTION kernel_width kernel signal position
+        - APPLY_CONVOLUTION kernel_width kernel other_signal position|
+    let kernel_size := ∑ j ∈ Finset.range kernel_width, |kernel j|
+    let gap_limit   := kernel_size * max_gap
+    output_gap ≤ gap_limit := by
+```
+
 The pages after this one are details, and optional:
 
 - [Convolution, stride and upsampling](../convolution-stride-and-upsampling/README.md)
@@ -477,7 +499,7 @@ thirteen questions the theorem does not ask, from learning faster to having the 
 | Warp | proved | A signal that reaches every label within `reach`, strided `k` times, fits any target with values in that range after a warp of at most `reach / 2^k` (`a_strided_signal_fits_any_target_after_a_warp_halved_by_each_stride`). The positions are real numbers: a warp to a whole-number position is not covered. |
 | Learns faster | open | Nothing is trained on this page. Whether a network with more strides reaches a given loss in fewer steps is not studied ([A model that learns](../../the-squiggly-line-theorem/a-model-that-learns/README.md) asks it for sines). |
 | Double descent | open | No test error is computed here ([Double descent](../../connection-to-double-descent/double-descent/README.md)). |
-| Robustness | proved | `convolution_slope_is_at_most_summed_kernel`: when the input changes by at most `max_gap` at every position, the output of a layer changes by at most the summed kernel sizes times `max_gap`, at any length of signal. Measured: the ratio never passed 1, and a search reached 1.000 at every kernel width from 1 to 9. Each stride doubles the slope of what the later layers see (`stride_doubles_the_slope`), which is the cost of the squeeze ([the dimpled manifold](../../connection-to-generalisation-and-robustness/dimpled-manifold/README.md) says it for networks). |
+| Robustness | proved | `convolution_slope_is_at_most_summed_kernel`: when the input changes by at most `max_gap` at every position, the output of a layer changes by at most the summed kernel sizes times `max_gap`, at any length of signal. Measured: the ratio never passed 1, and a search reached 1.000 at every kernel width from 1 to 9. Each stride doubles the slope of what the later layers see (`stride_doubles_the_slope`), which is the cost of the squeeze ([the dimpled manifold](../../connection-to-generalisation-and-robustness/dimpled-manifold-under-training/README.md) says it for networks). |
 | Spectral bias | open | Not studied here: whether a convolution learns its low frequencies before its high ones ([Spectral bias: strong directions first](../../fundamentals-strong-directions-first/spectral-bias/README.md) does it for a fixed kernel). |
 | Benign overfitting | open | No noisy labels are fitted here ([Benign overfitting: fitting the noise without paying for it](../../connection-to-generalisation-and-robustness/fitting-the-noise-without-paying/README.md)). |
 | Depth separation | proved | At a fixed kernel width: no single layer of that width, with any number of channels, computes what a stack of two or more layers computes (`no_single_layer_of_the_same_width_computes_what_a_deeper_stack_computes`, [above](#what-depth-does-that-channels-cannot)). One layer with a wider kernel reaches as far with no more weights, so the separation is in reach at a fixed width, not in the number of weights. |

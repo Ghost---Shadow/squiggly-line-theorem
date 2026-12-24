@@ -32,6 +32,30 @@ You need these words first:
 
 **The picture** is in [An example you can do by hand](#an-example-you-can-do-by-hand), and **the Lean statement** is in [The statement](#the-statement).
 
+![Diagram of the perceptron and XOR examples, a schematic drawn by a script from the chapter's numbers: examples inside a circle of radius 10 and outside a band of margin 2 give at most 25 mistakes; one mistake adds label times example to the weights and turns the line (illustrative weights and example); and the XOR corners with scores minus 1, 1, 0 and 0, whose diagonals share a midpoint so the two sums are equal.](diagram-perceptron-and-xor.png)
+
+In Lean, the first of the three statements, the mistake bound:
+
+```lean
+theorem perceptron_mistake_bound
+    {mistakes : ℕ → Space}
+    {true_direction : Space}
+    {margin radius : ℝ}
+    {mistake_count : ℕ}
+    (true_direction_is_short : ‖true_direction‖ ≤ 1)  -- so that `margin` is a distance, not a rescaled one
+    (margin_pos : 0 < margin)
+    (every_example_clears_the_margin :
+      ∀ index < mistake_count,
+        margin ≤ inner ℝ true_direction (mistakes index))
+    (every_example_was_a_mistake :
+      ∀ index < mistake_count,
+        inner ℝ (GET_PERCEPTRON_WEIGHTS mistakes index) (mistakes index) ≤ 0)
+    (every_example_is_within_radius :
+      ∀ index < mistake_count, ‖mistakes index‖ ≤ radius) :
+    let mistake_limit := (radius / margin) ^ 2  -- squared: progress grows like the count, size only like its square root
+    (mistake_count : ℝ) ≤ mistake_limit := by
+```
+
 The pages after this one are details, and optional:
 
 - [The perceptron, XOR and no free lunch: nearness to a boundary](../perceptron/README.md)

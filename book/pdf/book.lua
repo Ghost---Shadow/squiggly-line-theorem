@@ -7,7 +7,8 @@
 --   * The "Previous: ... Next: ..." line at the end of a chapter is dropped.
 --   * A link to a file in the repository becomes a link to that file on GitHub.
 --   * A code block is set in small type, with long lines wrapped.
---   * A table gets column widths, so that it fits the page.
+--   * A table gets column widths, so that it fits the page. One that does not fit even at the
+--     smallest size is set on a page turned sideways.
 --   * Sections of an unnumbered chapter are unnumbered too.
 
 local REPOSITORY =
@@ -121,6 +122,7 @@ local ROOM_PER_LETTER_OF_A_NAME = 1.6  -- a name in code type cannot break
 -- Whatever the shares, a column must still hold its longest word, which cannot break. A column
 -- gets at least the room that word needs, measured in points of the table type (10 pt DejaVu Serif).
 local PAGE_WIDTH_POINTS = 451        -- A4 with a margin of one inch
+local TURNED_PAGE_WIDTH_POINTS = 698 -- the same page turned sideways
 local PADDING_POINTS_PER_COLUMN = 12 -- LaTeX leaves 6 pt each side of a column
 local CAPITAL_POINTS = 8
 local LETTER_POINTS = 6.2
@@ -205,17 +207,24 @@ function Table(table_block)
   for column = 1, columns do
     words_width = words_width + room_needed[column]
   end
-  local size = TABLE_SIZES[#TABLE_SIZES]
-  for _, candidate in ipairs(TABLE_SIZES) do
-    if words_width * candidate.scale + 2 * candidate.side * columns <= PAGE_WIDTH_POINTS then
-      size = candidate
-      break
+  local function size_that_fits(width)
+    for _, candidate in ipairs(TABLE_SIZES) do
+      if words_width * candidate.scale + 2 * candidate.side * columns <= width then
+        return candidate
+      end
     end
+  end
+  local page_width = PAGE_WIDTH_POINTS
+  local size = size_that_fits(page_width)
+  local turned = not size
+  if turned then
+    page_width = TURNED_PAGE_WIDTH_POINTS
+    size = size_that_fits(page_width) or TABLE_SIZES[#TABLE_SIZES]
   end
   for column = 1, columns do
     room_needed[column] = room_needed[column] * size.scale
   end
-  local usable = PAGE_WIDTH_POINTS - 2 * size.side * columns
+  local usable = page_width - 2 * size.side * columns
 
   -- If even the smallest size cannot hold the longest word of every column, cap the widest needs at
   -- one level, so that the columns with short words still get all they need.
@@ -276,15 +285,20 @@ function Table(table_block)
     simple.widths[column] = share / sum
   end
   local sized_table = pandoc.utils.from_simple_table(simple)
-  if size == TABLE_SIZES[1] then
-    return sized_table
+  local blocks = { sized_table }
+  if size ~= TABLE_SIZES[1] then
+    blocks = {
+      pandoc.RawBlock("latex", "{\\renewcommand{\\tablesize}{" .. size.command .. "}"
+        .. "\\setlength{\\tabcolsep}{" .. size.side .. "pt}"),
+      sized_table,
+      pandoc.RawBlock("latex", "}"),
+    }
   end
-  return {
-    pandoc.RawBlock("latex", "{\\renewcommand{\\tablesize}{" .. size.command .. "}"
-      .. "\\setlength{\\tabcolsep}{" .. size.side .. "pt}"),
-    sized_table,
-    pandoc.RawBlock("latex", "}"),
-  }
+  if turned then
+    table.insert(blocks, 1, pandoc.RawBlock("latex", "\\begin{landscape}"))
+    table.insert(blocks, pandoc.RawBlock("latex", "\\end{landscape}"))
+  end
+  return blocks
 end
 
 function CodeBlock(block)

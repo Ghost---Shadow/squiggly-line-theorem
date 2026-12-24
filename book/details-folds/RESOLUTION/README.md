@@ -19,6 +19,34 @@ This document supersedes the empirical claims of the earlier development
 notes and of an earlier paper draft. Neither is in the repository now, and
 neither should be cited for results.
 
+## The main claim
+
+> A squigglier curve is nearer to the data. More parameters do not give that for width, and the nearness
+> is not a lower loss at the start.
+
+The first part is **proved** for sines. The second is **not formalised** for networks
+([Section 7](#7-what-the-review-of-11-nov-2026-added)). The third is **proved** for random-phase sines.
+
+![saturation scaling](saturation_scaling.png)
+
+In Lean, the third part (the learning claim fails for random-phase sines):
+
+```lean
+theorem learning_claim_fails_for_random_phase_sines
+    (amplitude : ℝ)
+    (loss_is_measurable : Measurable loss_fn)
+    (frequency_of : ℕ → ℝ)
+    (data_distribution : DataDistribution) :
+    let sine_family := fun size =>
+      MAKE_RANDOM_PHASE_SINE amplitude (frequency_of size)
+    let learning_claim :=
+      LEARNING_CLAIM_HOLDS loss_fn sine_family data_distribution
+    ¬ learning_claim :=
+```
+
+The details are in the sections below and in the
+[Experiment Log](../EXPERIMENT_LOG/README.md).
+
 ---
 
 ## 1. The original claim

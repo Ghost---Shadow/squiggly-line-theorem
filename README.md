@@ -28,7 +28,7 @@ A PDF is attached to every
 machine-checked statements about well-known puzzles of deep learning:
 [double descent](book/connection-to-double-descent/double-descent-as-the-travel-peak/README.md),
 [lottery tickets](book/connection-to-generalisation-and-robustness/lottery-ticket/README.md),
-[adversarial examples and the dimpled manifold](book/connection-to-generalisation-and-robustness/dimpled-manifold/README.md),
+[adversarial examples and the dimpled manifold](book/connection-to-generalisation-and-robustness/dimpled-manifold-under-training/README.md),
 [benign overfitting](book/connection-to-generalisation-and-robustness/fitting-the-noise-without-paying/README.md),
 [spectral bias, early stopping and grokking](book/fundamentals-strong-directions-first/spectral-bias/README.md),
 [the edge of stability](book/connection-to-how-training-works/edge-of-stability/README.md),
@@ -226,7 +226,7 @@ point to.
 | Flat minima are good, but sharpness numbers are slippery. | Rescaling the weights changes the flatness and not the model. Under a change of scale, flatter means farther. | [flat minima](book/connection-to-regularisation-losses-and-games/flat-minima/README.md) |
 | Most weights can be pruned. | Pruning costs nothing along directions where the dropped weights had no strength. | [lottery tickets](book/connection-to-generalisation-and-robustness/lottery-ticket/README.md) |
 | Fine-tune gently, or the model forgets. | What is forgotten is at most the distance moved, and it goes through inputs the model treats as alike. | [forgetting](book/connection-to-generalisation-and-robustness/pruning-and-forgetting/README.md) |
-| Tiny changes to an input can fool a model, and robustness costs accuracy. | Nearness to the data is bought with slope and with nothing else. | [Slope](book/the-squiggly-line-theorem/slope/README.md), [dimpled manifold](book/connection-to-generalisation-and-robustness/dimpled-manifold/README.md) |
+| Tiny changes to an input can fool a model, and robustness costs accuracy. | Nearness to the data is bought with slope and with nothing else. | [Slope](book/the-squiggly-line-theorem/slope/README.md), [dimpled manifold](book/connection-to-generalisation-and-robustness/dimpled-manifold-under-training/README.md) |
 | Well-trained models of different designs end up alike. | Two models with the same kernel make the same predictions at every step, whatever their weights. | [same kernel](book/connection-to-similarity-and-counting/same-kernel-early-access/README.md) |
 
 **How far to trust it.** Each proof is for a simplified model, most often one

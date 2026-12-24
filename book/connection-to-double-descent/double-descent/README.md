@@ -44,6 +44,27 @@ here. **Argued**: a reason in words. **Open**: not known.
 
 **The picture** is in [1. The curve](#1-the-curve), and **the Lean statement** is in [4. Why there is a peak](#4-why-there-is-a-peak).
 
+In Lean, the reason for the peak: the weakest strength falls up to the threshold and rises after it. The statement is about that strength, not about the test error.
+
+```lean
+theorem weakest_strength_falls_until_the_threshold_and_rises_after
+    [FiniteDimensional ℝ Outputs]
+    (columns : ℕ → Outputs)
+    (some_training_point : 0 < Module.finrank ℝ Outputs) :
+    let point_count := Module.finrank ℝ Outputs
+    let strength    := GET_WEAKEST_STRENGTH_AT columns
+    let falls_until_the_threshold :=
+      ∀ parameter_count later_count,
+        1 ≤ parameter_count → parameter_count ≤ later_count →
+        later_count ≤ point_count →
+        strength later_count ≤ strength parameter_count
+    let rises_after_the_threshold :=
+      ∀ parameter_count later_count,
+        point_count ≤ parameter_count → parameter_count ≤ later_count →
+        strength parameter_count ≤ strength later_count
+    falls_until_the_threshold ∧ rises_after_the_threshold := by
+```
+
 The pages after this one are details, and optional:
 
 - [Double descent, as the travel peak](../double-descent-as-the-travel-peak/README.md)

@@ -39,10 +39,10 @@ That `funext` needs `Quot.sound` and nothing else is **measured** (`#print axiom
 | `Quot.sound` only | 1 |
 | `propext` only | 2 |
 
-The library has grown since. [`axioms.txt`](../../notes/axioms.txt), as of 23 Dec 2026, lists 1846
-theorems: 1822 use all three, 17 use none, 1 uses `Quot.sound` only, 3 `propext` only and 3 both of
-those two (**measured**, read from the file). The counts of statements below are those of 18 Dec 2026
-and were not taken again.
+The library has grown since. [`axioms.txt`](../../notes/axioms.txt), as of 24 Dec 2026, lists 2253
+theorems and lemmas: 2214 use all three, 19 use none, 1 uses `Quot.sound` only, 4 `propext` only and
+15 both of those two (**measured**, read from the file). The counts of statements below are those of
+18 Dec 2026, when there were 1005 theorems, and were not taken again for the 2253 of today.
 
 Before this page the count of "none" was 4. Five proofs were rewritten, which freed six theorems of one
 or more axioms, and two small theorems were added (see "What was changed"). That gave 10. Later the same

@@ -13,6 +13,30 @@ Notes from 11 Nov 2026. This corrects a slogan used earlier in this project:
 use". That was too strong. Each statement below is marked **proved** (in
 the Lean files of the page), **checked**, or **open**.
 
+## The main claim
+
+> A squigglier curve is closer to the data, in a direction the loss at the start cannot see. A small
+> shift of the input cashes it in, at the price of slope.
+
+This page has no diagram. In Lean, the step that turns nearness into a fit: a model that covers the
+labels within a reach fits any target in range after a warp that moves no input further (**proved**):
+
+```lean
+theorem covering_model_fits_any_target_after_a_small_warp
+    (model_covers : COVERS_WITHIN model reach label_range)
+    (target : Model Inputs)
+    (target_in_range : ∀ input, target input ∈ label_range) :
+    ∃ warp : WarpOver Inputs,
+      let moves_each_input_a_little :=
+        ∀ input, dist input (warp input) ≤ reach
+      let hits_the_target :=
+        ∀ input, model (warp input) = target input
+      moves_each_input_a_little ∧ hits_the_target := by
+```
+
+That gradient descent finds the warp is **open**. The details are in
+[Many points: a warp](#many-points-a-warp) and [The price](#the-price).
+
 ## What the nearest-point distance really measures
 
 Take one data point and a curve that passes close to it, a little to the left

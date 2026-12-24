@@ -992,7 +992,7 @@ steeper one at a smaller height). The vertical error on real data is left alone 
 ## Run it yourself
 
 ```bash
-cd book/connection-to-generalisation-and-robustness/dimpled-manifold
+cd book/connection-to-generalisation-and-robustness/dimpled-manifold-under-training
 python -m jupyter nbconvert --to notebook --execute --inplace dimple_training.ipynb
 ```
 

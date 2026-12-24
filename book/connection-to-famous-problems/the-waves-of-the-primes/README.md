@@ -47,6 +47,33 @@ You need these words first:
 
 **The picture** is in [An example you can do by hand](#an-example-you-can-do-by-hand), and **the Lean statement** is in [The statement](#the-statement).
 
+![Diagram of the example, a schematic drawn by a notebook from the chapter's numbers: the wave cos t + cos 2t over one period never going below minus 9/8, so the labels from minus 2 to minus 9/8 are never reached; and the wave cos(t log 2) + cos(t log 3) near height 16,457 dipping to minus 1.999998, inside that region.](../../fundamentals-bias-and-variance/bias-and-variance/diagram-two-clocks.png)
+
+In Lean, the step the claim rests on, that the two clocks reach every pair of positions:
+
+```lean
+theorem two_prime_clocks_reach_every_pair_of_phases
+    {first_prime second_prime : ℕ}
+    (first_is_prime : first_prime.Prime)
+    (second_is_prime : second_prime.Prime)
+    (primes_differ : first_prime ≠ second_prime)
+    (first_target_phase : ℝ)
+    (second_target_phase : ℝ)
+    {tolerance : ℝ}
+    (tolerance_pos : 0 < tolerance) :
+    let first_frequency  := Real.log first_prime
+    let second_frequency := Real.log second_prime
+    ∃ (height : ℝ) (first_turns : ℤ) (second_turns : ℤ),
+      let first_phase     := height * first_frequency
+      let second_phase    := height * second_frequency
+      let first_is_exact  :=
+        first_phase = first_target_phase + first_turns * (2 * PI)
+      let second_is_close :=
+        |second_phase - (second_target_phase + second_turns * (2 * PI))|
+          < tolerance
+      first_is_exact ∧ second_is_close := by
+```
+
 The pages after this one are details, and optional:
 
 - [The squiggly line and the Riemann zeta function](../riemann-hypothesis/README.md)

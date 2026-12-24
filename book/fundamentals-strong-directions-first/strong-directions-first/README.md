@@ -24,6 +24,38 @@ The words residual, pattern, strength and kernel are drawn one diagram each in
 
 **The picture** is in [An example you can do by hand](#an-example-you-can-do-by-hand), and **the Lean statement** is in [The statement](#the-statement).
 
+![Diagram of the example of this chapter, a schematic drawn by a script from the chapter's numbers. Left: the error split into a strong and a weak part, both taken as 1 at the start (illustrative), moving from (1, 1) in steps; the strong part falls to 0.001 by step 10 while the weak part is 0.951, and the weak part reaches 0.37 only at step 200. Right: bars of the share left after 10 and 200 steps for strengths 5 and 0.05.](../../fundamentals-the-shortest-trip/the-shortest-trip/diagram-two-clocks.png)
+
+In Lean, the two bounds on one direction of the error:
+
+```lean
+theorem spectral_bias
+    (predict : Weights →L[ℝ] Outputs)
+    (labels : Outputs)
+    {learning_rate : ℝ}
+    {kernel_strength : ℝ}
+    (rate_le_one : learning_rate * kernel_strength ≤ 1)
+    (start_weights : Weights)
+    {direction : Outputs}
+    (direction_is_stretched :
+      predict (adjoint predict direction) = kernel_strength • direction)
+    (step_count : ℕ) :
+    let linear_predict : LinearPredictor Weights Outputs := predict
+    let trained_weights :=
+      (TAKE_GRADIENT_STEP predict labels learning_rate)^[step_count]
+        start_weights
+    let start_error   := inner ℝ direction
+      (GET_RESIDUAL linear_predict labels start_weights)
+    let trained_error := inner ℝ direction
+      (GET_RESIDUAL linear_predict labels trained_weights)
+    let rate          := learning_rate * kernel_strength
+    let lower_bound   := (1 - step_count * rate) * |start_error|
+    let upper_bound   := Real.exp (-(step_count * rate)) * |start_error|
+    let not_hurried   := lower_bound ≤ |trained_error|
+    let runs_out      := |trained_error| ≤ upper_bound
+    not_hurried ∧ runs_out := by
+```
+
 The pages after this one are details, and optional:
 
 - [Spectral bias: strong directions first](../spectral-bias/README.md)

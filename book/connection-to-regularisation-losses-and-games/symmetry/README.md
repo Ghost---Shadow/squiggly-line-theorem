@@ -36,6 +36,31 @@ You need these words first:
 
 **The picture** is in [An example you can do by hand](#an-example-you-can-do-by-hand), and **the Lean statement** is in [The statement](#the-statement).
 
+![Diagram of the examples of this chapter, a schematic drawn by a script from the chapter's numbers. Left: the error squared against the weight for the model 2 times weight, with its fit at 2, and for the rescaled model 0.2 times weight, with a wider valley and its fit at 20, both starting at 16. Middle: the weights (3, 4) on a circle of length 5 and a step at right angles to them. Right: a zoom showing the length squared rising from 25 to 25.25.](diagram-symmetry.png)
+
+In Lean, the first sentence of the claim:
+
+```lean
+theorem flatter_is_farther
+    {scale : ℝ}
+    (scale_ne_zero : scale ≠ 0)
+    (predict : Weights →L[ℝ] Outputs)
+    (labels : Outputs)
+    (start_weights : Weights) :
+    let rescaled_predict : LinearPredictor Weights Outputs :=
+      RESCALE scale predict
+    let linear_predict : LinearPredictor Weights Outputs := predict
+    let error_is_kept :=
+      GET_RESIDUAL rescaled_predict labels (scale • start_weights)
+        = GET_RESIDUAL linear_predict labels start_weights
+    let loss_is_flatter := ∀ move : Weights,
+      ‖RESCALE scale predict move‖ ^ 2 = ‖predict move‖ ^ 2 / scale ^ 2
+    let fit_is_farther :=
+      GET_TRAVEL rescaled_predict labels (scale • start_weights)
+        = |scale| * GET_TRAVEL linear_predict labels start_weights
+    error_is_kept ∧ loss_is_flatter ∧ fit_is_farther := by
+```
+
 The pages after this one are details, and optional:
 
 - [Flat minima: flatter is farther](../flat-minima/README.md)

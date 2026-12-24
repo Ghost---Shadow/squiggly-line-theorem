@@ -20,6 +20,34 @@ The words travel, residual and strength are drawn one diagram each in
 
 **Markers.** Each claim is marked **proved** (a Lean theorem, named), **measured** (from the notebook), **argued** (a reason in words, not a Lean theorem), **recollected** (from the literature, not checked here) or **open**.
 
+## The main claim
+
+> A bigger model does not start lower. It starts nearer to a fit.
+
+For a model that grows by adding weights at zero, the fit is never further (**proved**). It is strictly
+nearer, by a known factor, when old and new features are tight (**proved**). For the Fourier model of
+this page the fall in travel is **measured**.
+
+**The picture** is in [2. An example you can do by hand](#2-an-example-you-can-do-by-hand). In Lean, the
+part that says more weights never move the fit away ([Section 8](#8-theorem-5-more-weights-never-move-the-fit-away)):
+
+```lean
+theorem more_weights_never_move_the_fit_away
+    (extra_predict : LinearPredictor ExtraWeights Outputs)
+    (some_weights_fit : ∃ weights, predict weights = labels) :  -- otherwise there is no nearest fit to speak of
+    let bigger_predict := predict.coprod extra_predict          -- the outputs of the old and the new weights, added
+    let bigger_start   := (start_weights, (0 : ExtraWeights))   -- the new weights start at zero
+    let travel_of_bigger_model :=
+      GET_TRAVEL bigger_predict labels bigger_start
+    let travel_of_smaller_model :=
+      GET_TRAVEL predict labels start_weights
+    travel_of_bigger_model ≤ travel_of_smaller_model := by
+```
+
+The pages after this one go further: [The kernel](../the-kernel/README.md),
+[A tent stack on a clock](../a-tent-stack-on-a-clock/README.md) and
+[A deep network in its kernel regime](../a-deep-network-in-its-kernel-regime/README.md), a placeholder.
+
 ## 1. The idea
 
 The chapter [What the loss cannot see](../../the-squiggly-line-theorem/the-blind-loss/README.md) said a bigger model does not start with a lower loss. The chapters [Nearness](../../the-squiggly-line-theorem/nearness/README.md) and [The theorem for any function](../../the-squiggly-line-theorem/any-function/README.md) said nearness is a distance to move. This chapter moves to a place where that distance can be measured: the space of the weights.

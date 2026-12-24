@@ -46,6 +46,34 @@ The words *residual*, *strength*, *pattern* and *kernel* also have pictures in
 
 **The picture** is in [1. The idea](#1-the-idea), and **the Lean statement** is in [7. What weight decay leaves](#7-what-weight-decay-leaves).
 
+![Share fitted against strength of each of 30 kernel directions, on a log axis: early stopping after 40 steps and weight decay at the matching penalty follow their formulas and rise from near 0 to near 1 around the decay, early stopping a little above weight decay, while no decay fits every direction fully](weak-directions.png)
+
+In Lean, the part of the claim about weight decay:
+
+```lean
+theorem weight_decay_leaves_a_share_of_the_residual
+    (strengths_sum_ne_zero : kernel_strength + decay_strength ≠ 0)
+    (residual_is_stretched :
+      predict (adjoint predict
+        (GET_RESIDUAL (predict : Weights →ₗ[ℝ] Outputs) labels
+          start_weights))
+        = kernel_strength
+          • GET_RESIDUAL (predict : Weights →ₗ[ℝ] Outputs) labels
+              start_weights) :
+    let linear_predict : LinearPredictor Weights Outputs := predict
+    let ridge_fit :=
+      GET_RIDGE_FIT predict labels start_weights kernel_strength
+        decay_strength
+    let ridge_residual :=
+      GET_RESIDUAL linear_predict labels ridge_fit
+    let start_residual :=
+      GET_RESIDUAL linear_predict labels start_weights
+    let share_left     :=
+      decay_strength / (kernel_strength + decay_strength)  -- the penalty's part of the total pull
+    let left_over      := share_left • start_residual
+    ridge_residual = left_over := by
+```
+
 The pages after this one are details, and optional:
 
 - [When to stop training: what can be said formally](../when-to-stop/README.md)

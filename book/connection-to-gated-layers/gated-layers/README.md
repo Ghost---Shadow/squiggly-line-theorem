@@ -35,6 +35,23 @@ refuted here. **Recollected**: from memory, not checked against a source.
 
 **The picture** is in [An example you can do by hand](#an-example-you-can-do-by-hand), and **the Lean statement** is in [The statement](#the-statement).
 
+![Left: a gated unit with weights (1, 0) in the gate and (0, 1) in the value reading the input (3, -2) and giving 3 times -2 = -6. Middle: the four cases of two bits, with their signs, the unit's output and the parity (1 - output) / 2. Right: the product of two factors on the box of size 2, with the move of one factor from 1 to 1.5 (change 1) and the move of both from (2, 2) to (1.5, 1.5) (change 1.75). A schematic of the example.](gated-layers-by-hand.png)
+
+In Lean, the first sentence of the claim, for the product:
+
+```lean
+theorem one_gated_unit_computes_the_product_of_two_inputs
+    {input_count : ℕ}
+    (first : Fin input_count)
+    (second : Fin input_count)
+    (input : Fin input_count → ℝ) :
+    let gate_weights : Fin input_count → ℝ := Pi.single first 1  -- a 1 at `first`
+    let value_weights : Fin input_count → ℝ := Pi.single second 1  -- a 1 at `second`
+    let unit_output := GET_GATED_UNIT gate_weights value_weights input
+    let product := input first * input second
+    unit_output = product := by
+```
+
 The rest of this page is the detail.
 
 ## The idea
@@ -434,7 +451,7 @@ does it show double descent, and what does each habit of training do to it. The 
 | Warp | open | No warp of the input is stated for a gated layer. |
 | Learns faster | open | "Whether gradient descent finds the product unit" is listed as open in "What is not shown". One measurement is about training, for the ReLU layer: the best fits found by Adam fall like `unit_count` to the power -1.239, and the constructed layer like the power -2.000. So Adam did not find the layers that exist. That prediction is one of the two misses of the notebook. |
 | Double descent | open | No test error is computed here ([Double descent](../../connection-to-double-descent/double-descent/README.md) is the place). |
-| Robustness | argued | The page says that "the extra power has a price in slope: a product is steeper where its inputs are large". On a box a product is no steeper than twice `box_size` (`product_is_no_steeper_than_twice_the_box_size_on_a_box`), and the slope in one factor reaches `box_size` (`product_slope_in_one_factor_can_reach_the_box_size`). How the slope of a trained gated layer behaves is open, and so is its robustness ([the dimpled manifold](../../connection-to-generalisation-and-robustness/dimpled-manifold/README.md) is the place). |
+| Robustness | argued | The page says that "the extra power has a price in slope: a product is steeper where its inputs are large". On a box a product is no steeper than twice `box_size` (`product_is_no_steeper_than_twice_the_box_size_on_a_box`), and the slope in one factor reaches `box_size` (`product_slope_in_one_factor_can_reach_the_box_size`). How the slope of a trained gated layer behaves is open, and so is its robustness ([the dimpled manifold](../../connection-to-generalisation-and-robustness/dimpled-manifold-under-training/README.md) is the place). |
 | Spectral bias | open | Not studied on this page ([Spectral bias: strong directions first](../../fundamentals-strong-directions-first/spectral-bias/README.md) is the place). |
 | Benign overfitting | open | Not studied on this page ([Benign overfitting: fitting the noise without paying for it](../../connection-to-generalisation-and-robustness/fitting-the-noise-without-paying/README.md) is the place). |
 | Depth separation | proved | For the two layers set beside SwiGLU, not for SwiGLU. A bilinear layer makes at most two squiggles along a line (`bilinear_layer_makes_at_most_two_squiggles`), so no bilinear layer of any size follows the tent zigzag of two or more layers (`bilinear_layer_cannot_follow_a_tent_zigzag_of_two_layers`). A ReLU layer of one hidden layer needs more units as the error on a product falls (`relu_layer_needs_more_units_as_the_error_falls`). **Measured**: a deep network, the tent folded 4 times with 8 units, goes below that bound, at 0.0791 against 0.125. For the SwiGLU layer the question is open: every gated layer here has one hidden layer, and comparing a deep ReLU network with a SwiGLU layer is listed as open. |

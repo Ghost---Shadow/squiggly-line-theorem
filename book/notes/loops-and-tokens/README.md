@@ -1,6 +1,7 @@
 # Loops and tokens: two small experiments on test-time compute
 
 **In the repository:** notebooks [`cycloidal_loops.ipynb`](cycloidal_loops.ipynb),
+[`cycloidal_loops_harder.ipynb`](cycloidal_loops_harder.ipynb),
 [`egg_carton_tokens.ipynb`](egg_carton_tokens.ipynb) and
 [`no_position_control.ipynb`](no_position_control.ipynb), the task and model in [`chase.py`](chase.py),
 predictions [`PREDICTIONS-loops-and-tokens.md`](PREDICTIONS-loops-and-tokens.md).
@@ -10,7 +11,8 @@ predictions [`PREDICTIONS-loops-and-tokens.md`](PREDICTIONS-loops-and-tokens.md)
 A model can be given more computation at test time in two ways: run its layers more times (latent space),
 or let it write intermediate tokens (token space). Both are tried here on **pointer chasing**: the input is
 a table of 8 pairs "node, next node" in random order and a start node, and the answer is the node reached
-after a given number of hops. Every number below is **measured**, with one seed, on the CPU.
+after a given number of hops. Every number below is **measured**, with one seed, on the CPU except where the graphics
+card is named.
 
 The first run had each node of the table at its own position, and nothing learned, not even one hop: the
 final accuracies were about 1 in 7. The second run gives each pair one position. The thresholds were not
@@ -38,6 +40,27 @@ Three blocks with their own weights, six block runs, 4 hops, the same parameters
 - **C2 held.** A profile reaches 0.9; all four reach 1.0, so the task is too easy to separate them.
 
 ![Training loss of the four profiles, which fall together, and four bars of equal height.](cycloidal-loops.png)
+
+### A harder setting: 12 nodes and 6 hops
+
+The same four profiles, with 1,500 steps, on the graphics card. The setting was chosen by a pilot on the uniform
+profile only, and the prediction was written before the comparison.
+
+| Loop counts | Fresh accuracy (chance 0.083, higher is better) |
+|---|---|
+| uniform (2, 2, 2) | 0.764 |
+| cycloidal (1, 4, 1) | 0.377 |
+| first-heavy (4, 1, 1) | 0.345 |
+| last-heavy (1, 1, 4) | 0.842 |
+
+- **H1 failed.** The prediction was that the cycloidal profile leads each of the others by at least 0.05. It is
+  0.465 **below** the best of them (**measured**, one seed).
+- The profiles are told apart: the largest and smallest differ by 0.497. Last-heavy and uniform differ by only
+  0.078, which is not a ranking: the uniform profile with the same seed gave 0.893 in the pilot and 0.764 here.
+- **argued:** the loss is still falling at step 1,500, so these accuracies mostly say how early each profile
+  left the flat part of the loss. They do not say what each reaches with more steps.
+
+![Training loss of the four profiles: last-heavy and uniform leave the flat part near step 600 to 700, cycloidal and first-heavy near step 900 to 1,000; bars of accuracy on fresh tables follow the same order.](cycloidal-loops-harder.png)
 
 ## Writing tokens or looping, asked for more hops than in training
 
@@ -67,16 +90,17 @@ position vector at a position never seen in training, and the egg carton score d
 
 ## What is not shown
 
-- One seed, one small task, 8 nodes. The direct model is only offered hop counts it was trained on, so for
+- One seed, one small task, 8 or 12 nodes. The direct model is only offered hop counts it was trained on, so for
   more than 4 hops it cannot be told what is asked.
 - No task here needs positions *and* more steps than in training, which is what would separate the egg
   carton score from no positions at all.
 - No comparison of cost: looping repeats the whole input at each step, writing adds one position.
+- Whether the gap between the loop profiles survives other seeds or longer training.
 - Nothing here is proved.
 
 ## Key takeaways
 
-1. Looping the middle block more often made no difference on this task.
+1. Looping the middle block more often did not help: no difference at ceiling, and it was behind on the harder setting.
 2. Looping and writing both go past the trained number of hops.
 3. Writing does so only without learned position vectors, so this task cannot tell the egg carton score from no positions.
 
@@ -84,5 +108,5 @@ position vector at a position never seen in training, and the egg carton score d
 
 Small measurements on a toy task.
 
-- **Negative result.** Running the middle block of three more often than the outer ones made no difference on 4-hop pointer chasing, where every profile reached 1.0. **measured**, one seed.
+- **Negative result.** Running the middle block of three more often than the outer ones did not help on pointer chasing: no difference on 4 hops among 8 nodes, where every profile reached 1.0, and 0.377 against 0.764 for uniform loop counts on 6 hops among 12 nodes after 1,500 steps. **measured**, one seed.
 - **New measurement.** On pointer chasing, looping and writing both go past the trained number of hops, and writing does so only without learned position vectors. **measured**, one seed.

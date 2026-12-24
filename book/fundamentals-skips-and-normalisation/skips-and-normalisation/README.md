@@ -24,6 +24,18 @@ The words *slope* and *strength* also have pictures in
 
 **The picture** is in [An example you can do by hand](#an-example-you-can-do-by-hand), and **the Lean statement** is in [The statement](#the-statement).
 
+![Diagram of the example, a schematic drawn by a script from the chapter's numbers: light (3, 4) through plates with a bypass becomes (6, 4), (12, 4) and (24, 4) with squared lengths 52, 160 and 592; a crossed plate darkens light (0, 5) unless it has a bypass; and light (1, 0) meeting the axis (0.6, 0.8) leaves a shadow of length 0.6 that the amplifier brings back to full length.](../../fundamentals-the-perceptron-xor-and-no-free-lunch/the-perceptron/diagram-bypass-and-amplifier.png)
+
+In Lean, the part of the claim about a residual layer:
+
+```lean
+theorem residual_layer_slope_is_at_most_one_plus_branch
+    (slope_is_bounded : LipschitzWith slope_limit branch) :
+    let layer_slope_limit := 1 + slope_limit  -- the input passes through, the branch adds its own slope
+    let layer             := ADD_SKIP branch
+    LipschitzWith layer_slope_limit layer := by
+```
+
 The pages after this one are details, and optional:
 
 - [Skip connections and normalisation, as polarizers](../skip-and-norm/README.md)

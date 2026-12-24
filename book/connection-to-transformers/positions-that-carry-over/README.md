@@ -40,6 +40,27 @@ the notebook's output only. **Open**: neither proved nor refuted here.
 
 **The picture** is in [An example you can do by hand](#an-example-you-can-do-by-hand), and **the Lean statement** is in [The statement](#the-statement).
 
+![Diagram of the example, a schematic drawn by a notebook from the chapter's numbers: the four tokens the, cat, sat and on at positions 2 to 5 and again at positions 7 to 10, with the query reading the others at gaps 3, 2, 1 and 0 and getting the same scores, minus 3, 3, 0 and 2, in both windows; a number line of gaps 0 to 8 with the trained length 4, where the new gaps 5 to 8 become 5/2, 3, 7/2 and 4 after the stretch by 1/2; and three clock circles, a fast clock that shows every phase by position 4, a slow clock that shows phases never seen at positions 5, 6 and 7, and the same slow clock stretched, whose positions stay on the half circle already seen.](diagram-positions-that-carry-over.png)
+
+In Lean, the first sentence of the claim, that a head reading only the gap does not change under a shift:
+
+```lean
+theorem relative_attention_layer_does_not_change_under_a_shift
+    (score : Value → Value → ℤ → ℝ)
+    (value : Value → Value)
+    (reads : ℤ → Finset ℤ)
+    (shift : ℤ)
+    (reads_move_with_the_shift : ∀ position,
+      reads (position + shift)
+        = (reads position).image fun other => other + shift)
+    (inputs : PositionedSequence Value)
+    (position : ℤ) :
+    let layer           := APPLY_ATTENTION_BY_GAP score value reads
+    let shifted_output  := layer (SHIFT_TOKENS shift inputs) (position + shift)
+    let plain_output    := layer inputs position
+    shifted_output = plain_output := by
+```
+
 The pages after this one are details, and optional:
 
 - [Long context: stretched positions, slow clocks, and attention as random waves](../long-context-positions/README.md)

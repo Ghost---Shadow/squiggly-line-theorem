@@ -132,13 +132,13 @@ its doc comment says first, and the file (under `book/`).
 - `DiagonalPenalty.GET_DIAGONAL_CURVATURE`: The sum of the squared lengths of the parts. `connection-to-generalisation-and-robustness/pruning-and-forgetting/DiagonalPenalty.lean`
 - `DiagonalPenalty.GET_FULL_CURVATURE`: The squared length of the sum of the parts. `connection-to-generalisation-and-robustness/pruning-and-forgetting/DiagonalPenalty.lean`
 - `DimpledInput`: An input of the dimpled model: a position on the manifold and a ... `connection-to-generalisation-and-robustness/the-dimpled-manifold/Dimple.lean`
-- `DimpleTraining.EVALUATE_MODEL_ON_A_CURVED_SHEET`: A model on a curved sheet. `connection-to-generalisation-and-robustness/dimpled-manifold/DimpleTraining.lean`
-- `DimpleTraining.GET_LOSS_BEHIND_A_FIRST_LAYER`: The training loss of a network: for each example, anything at all ... `connection-to-generalisation-and-robustness/dimpled-manifold/DimpleLayer.lean`
-- `DimpleTraining.GET_TWO_LAYER_CURVED_OUTPUT`: A model with two layers on a curved sheet: a unit that reads features ... `connection-to-generalisation-and-robustness/dimpled-manifold/CurvedSheetTraining.lean`
-- `DimpleTraining.GET_TWO_LAYER_DIMPLED_OUTPUT`: A model with two layers on a flat sheet: one unit with a weight along ... `connection-to-generalisation-and-robustness/dimpled-manifold/DimpleTraining.lean`
-- `DimpleTraining.SET_A_WEIGHT`: The first layer with one of its weights set to a new value. `connection-to-generalisation-and-robustness/dimpled-manifold/DimpleLayer.lean`
-- `DimpleTraining.TAKE_STEP_BEHIND_A_FIRST_LAYER`: One step of gradient descent with weight decay on a weight of the ... `connection-to-generalisation-and-robustness/dimpled-manifold/DimpleLayer.lean`
-- `DimpleTraining.TAKE_STEP_ON_THE_DIMPLE_SLOPE`: One step of gradient descent with weight decay on the slope across ... `connection-to-generalisation-and-robustness/dimpled-manifold/DimpleTraining.lean`
+- `DimpleTraining.EVALUATE_MODEL_ON_A_CURVED_SHEET`: A model on a curved sheet. `connection-to-generalisation-and-robustness/dimpled-manifold-under-training/DimpleTraining.lean`
+- `DimpleTraining.GET_LOSS_BEHIND_A_FIRST_LAYER`: The training loss of a network: for each example, anything at all ... `connection-to-generalisation-and-robustness/dimpled-manifold-under-training/DimpleLayer.lean`
+- `DimpleTraining.GET_TWO_LAYER_CURVED_OUTPUT`: A model with two layers on a curved sheet: a unit that reads features ... `connection-to-generalisation-and-robustness/dimpled-manifold-under-training/CurvedSheetTraining.lean`
+- `DimpleTraining.GET_TWO_LAYER_DIMPLED_OUTPUT`: A model with two layers on a flat sheet: one unit with a weight along ... `connection-to-generalisation-and-robustness/dimpled-manifold-under-training/DimpleTraining.lean`
+- `DimpleTraining.SET_A_WEIGHT`: The first layer with one of its weights set to a new value. `connection-to-generalisation-and-robustness/dimpled-manifold-under-training/DimpleLayer.lean`
+- `DimpleTraining.TAKE_STEP_BEHIND_A_FIRST_LAYER`: One step of gradient descent with weight decay on a weight of the ... `connection-to-generalisation-and-robustness/dimpled-manifold-under-training/DimpleLayer.lean`
+- `DimpleTraining.TAKE_STEP_ON_THE_DIMPLE_SLOPE`: One step of gradient descent with weight decay on the slope across ... `connection-to-generalisation-and-robustness/dimpled-manifold-under-training/DimpleTraining.lean`
 - `DISTANCE_IS_SQUEEZED`: Claim 1: the distance is squeezed between two bounds. `the-squiggly-line-theorem/the-sine/SquigglyLineTheorem.lean`
 - `DISTANCE_VANISHES`: Claim 2: the average nearest distance goes to zero. `the-squiggly-line-theorem/the-sine/SquigglyLineTheorem.lean`
 - `DRAW_PROMPT`: The draws of a prompt: every number independent. `fundamentals-attention/attention-one-step-of-training/BestStep.lean`
@@ -1136,9 +1136,9 @@ write the name.
 - `swish_is_at_most_its_input_in_size`: The swish is no larger in size than its input: `|swish input| <= |input|`.
 - `swiglu_unit_changes_by_at_most_its_slope_in_each_factor`: A SwiGLU unit on a box. (ch 54)
 
-### connection-to-generalisation-and-robustness/dimpled-manifold
+### connection-to-generalisation-and-robustness/dimpled-manifold-under-training
 
-#### [CurvedSheetTraining.lean](../../book/connection-to-generalisation-and-robustness/dimpled-manifold/CurvedSheetTraining.lean): Training on a curved sheet: what carries over from the flat sheet, and what
+#### [CurvedSheetTraining.lean](../../book/connection-to-generalisation-and-robustness/dimpled-manifold-under-training/CurvedSheetTraining.lean): Training on a curved sheet: what carries over from the flat sheet, and what
 
 - `DimpleTraining.on_a_curved_sheet_weight_decay_lengthens_the_step_off_the_sheet`: On a curved sheet weight decay lengthens the step off the sheet.
 - `DimpleTraining.on_a_curved_sheet_noise_across_charges_the_slope_across_squared`: On a curved sheet noise across charges the slope across squared.
@@ -1149,13 +1149,13 @@ write the name.
 - `DimpleTraining.on_a_sphere_with_a_constant_profile_the_worst_step_in_any_direction_is_the_flat_one`: With a constant profile the worst step in any direction is the flat one.
 - `DimpleTraining.on_a_sphere_some_profile_makes_a_step_in_any_direction_worse_than_the_flat_formula`: Some profile makes a step in any direction worse than the flat formula.
 
-#### [DimpleLayer.lean](../../book/connection-to-generalisation-and-robustness/dimpled-manifold/DimpleLayer.lean): The dimpled manifold: a whole first layer, followed by any later layers.
+#### [DimpleLayer.lean](../../book/connection-to-generalisation-and-robustness/dimpled-manifold-under-training/DimpleLayer.lean): The dimpled manifold: a whole first layer, followed by any later layers.
 
 - `DimpleTraining.the_loss_does_not_depend_on_a_weight_that_reads_a_coordinate_zero_on_all_data`: The loss does not depend on a first layer weight that reads a coordinate which is zero on all data.
 - `DimpleTraining.a_first_layer_weight_that_reads_a_zero_coordinate_only_decays`: Each step of gradient descent with weight decay multiplies a weight that reads a zero coordinate by ...
 - `DimpleTraining.without_decay_a_first_layer_weight_that_reads_a_zero_coordinate_does_not_move`: Without weight decay a first layer weight that reads a zero coordinate does not move, for a whole ...
 
-#### [DimpleTraining.lean](../../book/connection-to-generalisation-and-robustness/dimpled-manifold/DimpleTraining.lean): The dimpled manifold: what training does to the slope across the sheet, and
+#### [DimpleTraining.lean](../../book/connection-to-generalisation-and-robustness/dimpled-manifold-under-training/DimpleTraining.lean): The dimpled manifold: what training does to the slope across the sheet, and
 
 - `DimpleTraining.the_slope_of_the_loss_in_the_dimple_slope_is_zero_on_real_data`: The slope of the loss in the dimple slope is zero on real data.
 - `DimpleTraining.weight_decay_shrinks_the_dimple_slope_by_a_fixed_factor_each_step`: Weight decay shrinks the dimple slope by a fixed factor each step.
@@ -2476,7 +2476,7 @@ write the name.
 - `squiggly_boundary_is_a_flat_boundary_upstairs`: A squiggly boundary is a flat one upstairs.
 - `lifted_model_changes_at_most_weight_size_times_lift_distance`: The line changes by at most the size of the weights times how far the lift moves.
 - `lifted_model_slope_is_at_most_tilt_times_stretch`: Slope is tilt times stretch. (ch 12)
-- `vertical_error_of_lifted_model_is_at_most_stretch_times_nearest_distance`: The sandwich, in tilt and stretch.
+- `vertical_error_of_lifted_model_is_at_most_stretch_times_nearest_distance`: The sandwich, in tilt and stretch. (ch 12)
 - `kernel_trick`: The kernel trick. (ch 12)
 - `lift_kernel_is_symmetric`: The kernel does not care which input comes first.
 - `lift_kernel_over_all_pairs_is_a_squared_length`: A kernel summed over all pairs is a squared length.

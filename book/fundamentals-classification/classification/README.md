@@ -32,6 +32,20 @@ You need these words first:
 
 **The picture** is in [An example you can do by hand](#an-example-you-can-do-by-hand), and **the Lean statement** is in [The statement](#the-statement).
 
+![Diagram of the example, a schematic drawn by a script from the chapter's numbers: scores 2, 0 and 0 give shares 0.787, 0.107 and 0.107; against the label (1, 0, 0) the push on the scores is minus 0.213, plus 0.107 and plus 0.107; and for two classes the loss for the label yes falls for ever (0.693, 0.127, 0.018 at scores 0, 2, 4) while the loss for the label 0.9 has its lowest point at ln 9, about 2.2.](../../fundamentals-the-perceptron-xor-and-no-free-lunch/the-perceptron/diagram-push-on-a-score.png)
+
+In Lean, the first sentence of the claim, that the push is predicted share minus label:
+
+```lean
+theorem cross_entropy_slope_is_prediction_minus_label [Nonempty Classes]
+    (labels scores direction : Classes → ℝ) :
+    let rate := ∑ i, (APPLY_SOFTMAX scores i - labels i) * direction i
+    HasDerivAt
+      (fun fraction : ℝ =>
+        GET_CROSS_ENTROPY labels fun i => scores i + fraction * direction i)
+      rate 0 := by
+```
+
 The pages after this one are details, and optional:
 
 - [Cross-entropy: classification in the same picture](../cross-entropy/README.md)

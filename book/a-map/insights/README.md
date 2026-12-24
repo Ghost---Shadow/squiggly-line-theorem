@@ -8,9 +8,12 @@
 > **Where it fits.** An aside that looks back over the proofs. It is not a new step of the argument.
 
 Notes from 14 Nov 2026, written after going through all 81 Lean files of
-that date and counting how they use each other. The library has grown since
-(229 Lean files on 23 Dec 2026), and every count on this page is the one of
-14 Nov, not taken again. These are readings of the proofs. None is
+that date and counting how they use each other. The library has grown since. On
+24 Dec 2026 the search tool `scripts/find_theorem.py` reads 277 Lean files with
+2834 declarations (2158 theorems, 95 lemmas and 581 definitions, structures and
+instances; **measured**). The counts of uses in "Two trees and a thin bridge"
+were taken again that day. The other counts and the readings are those of 14
+Nov. These are readings of the proofs. None is
 a new theorem. Each says which files it is read from.
 
 ## 1. One factor, applied again and again
@@ -91,14 +94,17 @@ turn". That was too strong and has been corrected.
 
 ## 7. Two trees and a thin bridge
 
-Only 130 of the 714 definitions and theorems are used outside the file they
-are in. The ones used most are:
+On 24 Dec 2026 only 334 of the 2834 declarations are used outside the file
+they are in (**measured** with the index of the search tool, which finds uses
+by name). On 14 Nov it was 130 of 714. Among the ones used most are:
 
 - **Geometry:** the nearest distance and the vertical error (12 and 10
-  files), and one theorem, the slope sandwich (8 files).
-- **Training:** the residual (18 files) and the gradient step (13 files).
+  files), and one theorem, the slope sandwich (18 files; 8 on 14 Nov).
+- **Training:** the residual (20 files) and the gradient step (14 files).
+- **Classification and notation:** the softmax and the book's name for pi (22
+  files each).
 
-Few files use both. [`Lift.lean`](../../connection-to-the-shape-of-a-network/the-lift/Lift.lean) is the main bridge between how squiggly the
+On 14 Nov few files used both of the first two groups. [`Lift.lean`](../../connection-to-the-shape-of-a-network/the-lift/Lift.lean) is the main bridge between how squiggly the
 line is and how far the weights travel. That bridge is the original
 conjecture, and it is the thinnest part of the repository. The theorem for
 sines is not used by any other file.

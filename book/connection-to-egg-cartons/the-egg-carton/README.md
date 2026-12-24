@@ -32,6 +32,26 @@ nor refuted here.
 
 **The picture** is in [An example you can do by hand](#an-example-you-can-do-by-hand), and **the Lean statement** is in [The statement](#the-statement).
 
+![Diagram of the example: from the input (0, 0), move up 1.571 to the top of the wave up, then across 0.785 to the top of the wave across, where the output is 2; the dashed box is the reach bound.](egg-carton-by-hand.png)
+
+In Lean, the part of the claim about a squeeze (a band covered within a reach is covered within a shorter one after the squeeze):
+
+```lean
+theorem squeezed_egg_carton_covers_its_band_within_a_shorter_reach
+    (amplitude frequency_x frequency_y : Model Term)
+    (phases : EggCartonPhases Term)
+    {reach : ℝ} {band : Set ℝ} {squeeze_factor : ℝ}
+    (covers : COVERS_WITHIN
+      ((MAKE_RANDOM_EGG_CARTON amplitude frequency_x frequency_y).eval phases)
+      reach band)
+    (squeeze_pos : 0 < squeeze_factor) :
+    COVERS_WITHIN
+      ((MAKE_RANDOM_EGG_CARTON amplitude
+        (fun term => squeeze_factor * frequency_x term)
+        (fun term => squeeze_factor * frequency_y term)).eval phases)
+      (reach / squeeze_factor) band := by
+```
+
 The pages after this one are details, and optional:
 
 - [The egg carton with no dominant term: closer, in distribution](../hyper-egg-carton-reach/README.md)

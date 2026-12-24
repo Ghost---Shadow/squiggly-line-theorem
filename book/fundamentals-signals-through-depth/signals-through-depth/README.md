@@ -49,6 +49,20 @@ The words *slope* and *strength* also have pictures in
 
 **The picture** is in [2. An example you can do by hand](#2-an-example-you-can-do-by-hand), and **the Lean statement** is in [5. A gain below one dies](#5-a-gain-below-one-dies).
 
+![A diagram in three parts drawn by the notebook from the numbers of the example. Top: a dot of size 1 passing through layers 0 to 50 in steps of ten at gains 1.1, 1 and 0.9, ending at 117, 1 and 0.00515. Bottom left: bars showing that the fold keeps 9 of the square of 3 and its mirror image keeps 4 of the square of minus 2. Bottom right: 100 inputs with weights of variance 0.02 entering one unit, then a fold, with gain 100 times 0.02 times one half equals 1.](gain-diagram.png)
+
+In Lean, the part of the claim about a gain below one:
+
+```lean
+theorem gain_below_one_dies
+    {gain : ℝ}
+    (gain_nonneg : 0 ≤ gain)
+    (layer_count : ℕ) :
+    let signal_after_layers := gain ^ layer_count
+    let decay_bound := Real.exp (-(layer_count * (1 - gain)))  -- 1 - gain <= exp (-gain), raised to the depth
+    signal_after_layers ≤ decay_bound := by
+```
+
 The rest of this page is the detail.
 
 ## 1. The idea

@@ -31,6 +31,19 @@ You need these words first:
 
 **The picture** is in [An example you can do by hand](#an-example-you-can-do-by-hand), and **the Lean statement** is in [The statement](#the-statement).
 
+![Diagram of one attention head on the example, a schematic drawn by a script from the chapter's numbers: three tokens with values 2, 4 and 9 and shares 0.5, 0.25 and 0.25, whose products 1, 1 and 2.25 add to the output 4.25, with a number line showing the output and the plain average 5 inside the stretch from 2 to 9. The scores 0.69, 0 and 0 are chosen only to give those shares.](../../fundamentals-convolution/convolution/diagram-scores-shares-values.png)
+
+In Lean, the first sentence of the claim:
+
+```lean
+theorem attention_output_lies_among_the_values
+    (score : Tokens → ℝ)
+    (value : Tokens → Values) :
+    let output := ATTEND score value
+    let hull   := convexHull ℝ (Set.range value)
+    output ∈ hull := by
+```
+
 The pages after this one are details, and optional:
 
 - [Attention: a weighted average, and one step of training](../attention-one-step-of-training/README.md)

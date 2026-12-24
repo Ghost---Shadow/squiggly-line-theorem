@@ -489,7 +489,7 @@
     With many classes, the smallest of the lead over the slope bound over the other classes
     is a certified radius for the answer (**proved**).
   - **Verdict:** sharpens. The loss cannot see fragility; measure it apart.
-  - **Read:** [The slope of a network](../../connection-to-the-shape-of-a-network/the-slope-of-a-network/README.md), [how steep a network can be](../../connection-to-the-shape-of-a-network/network-slope/README.md), [The dimpled manifold](../../connection-to-generalisation-and-robustness/the-dimpled-manifold/README.md), [the dimpled manifold note](../../connection-to-generalisation-and-robustness/dimpled-manifold/README.md), [a tent stack on a clock](../../why-networks-obey-it/a-tent-stack-on-a-clock/README.md)
+  - **Read:** [The slope of a network](../../connection-to-the-shape-of-a-network/the-slope-of-a-network/README.md), [how steep a network can be](../../connection-to-the-shape-of-a-network/network-slope/README.md), [The dimpled manifold](../../connection-to-generalisation-and-robustness/the-dimpled-manifold/README.md), [the dimpled manifold note](../../connection-to-generalisation-and-robustness/dimpled-manifold-under-training/README.md), [a tent stack on a clock](../../why-networks-obey-it/a-tent-stack-on-a-clock/README.md)
 - [ ] **A15. For robustness, train off the data: the loss on real data will not do it for you.**
   - **Practice:** weight decay, input noise, adversarial training; judge by test accuracy.
   - **Model:** on real data the slope of the loss in the slope across the data is zero, so
@@ -519,7 +519,7 @@
   - **Verdict:** sharpens. Measure the slope in the input or the smallest step that changes
     the answer; add noise or an adversary that leaves the data; do not expect longer
     training to help.
-  - **Read:** [the dimpled manifold: what training does to the slope off the data](../../connection-to-generalisation-and-robustness/dimpled-manifold/README.md)
+  - **Read:** [the dimpled manifold: what training does to the slope off the data](../../connection-to-generalisation-and-robustness/dimpled-manifold-under-training/README.md)
 - [ ] **A14. Treat frequency, bump width, stride and temperature as one dial.**
   - **Practice:** each is tuned as its own setting.
   - **Model:** squeezing a function by a factor multiplies its slope by that factor and

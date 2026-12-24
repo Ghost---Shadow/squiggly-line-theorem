@@ -25,6 +25,19 @@ The words residual, strength and kernel are drawn one diagram each in
 
 **The picture** is in [The idea](#the-idea), and **the Lean statement** is in [The statement](#the-statement).
 
+In Lean:
+
+```lean
+theorem stable_exactly_below_two_over_strength
+    {learning_rate : ℝ}
+    {kernel_strength : ℝ}
+    (learning_rate_pos : 0 < learning_rate)
+    (kernel_strength_pos : 0 < kernel_strength) :
+    let factor_is_below_one := |1 - learning_rate * kernel_strength| < 1
+    let step_is_below_edge  := learning_rate < 2 / kernel_strength  -- `rate < 2`, divided by `kernel_strength`
+    factor_is_below_one ↔ step_is_below_edge := by
+```
+
 The pages after this one are details, and optional:
 
 - [The edge of stability](../edge-of-stability/README.md)

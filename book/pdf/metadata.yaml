@@ -33,3 +33,20 @@ header-includes:
   - \newunicodechar{∎}{{\fallbackfont\char"220E}}
   - \newunicodechar{ℓ}{{\fallbackfont\char"2113}}
   - \newunicodechar{₣}{{\fallbackfont\char"20A3}}
+  # Signs of mathematics that the two fonts above lack.
+  - \newfontfamily\mathfallback{latinmodern-math.otf}
+  - \newunicodechar{≪}{{\mathfallback\char"226A}}
+  - \AtBeginDocument{\newunicodechar{⨅}{{\mathfallback\char"2A05}}}   # claimed by unicode-math too
+  - \AtBeginDocument{\newunicodechar{𝓝}{{\mathfallback\char"1D4DD}}}   # unicode-math claims it at \begin{document}
+  - \newunicodechar{⬝}{{\fallbackfont\char"25AA}}
+  # The marks of the tables and heat maps (emoji, which no text font has): a coloured tick, cross or square.
+  - \newunicodechar{✅}{\textcolor{green!55!black}{\fallbackfont\char"2714}}
+  - \newunicodechar{❌}{\textcolor{red!80!black}{\fallbackfont\char"2718}}
+  - \newunicodechar{⬜}{{\fallbackfont\char"25A1}}
+  - \newunicodechar{🟥}{\textcolor{red!80!black}{\fallbackfont\char"25A0}}
+  - \newunicodechar{🟧}{\textcolor{orange}{\fallbackfont\char"25A0}}
+  - \newunicodechar{🟨}{\textcolor{yellow!85!black}{\fallbackfont\char"25A0}}
+  - \newunicodechar{🟩}{\textcolor{green!60!black}{\fallbackfont\char"25A0}}
+  - \newunicodechar{🟦}{\textcolor{blue!80!black}{\fallbackfont\char"25A0}}
+  # A table that does not fit upright even at the smallest size is turned (pdf/book.lua).
+  - \usepackage{pdflscape}

@@ -115,6 +115,8 @@ def check_contents():
         seen.add(page)
         if not (BOOK / page).exists():
             problems.append(f"the contents lists {page}, which does not exist")
+        if any(folder in PRIVATE_FOLDERS for folder in page.split("/")):
+            problems.append(f"the contents lists {page}, which is in a private folder and is never a page of the book")
     front = {file for number, file in CHAPTERS if number == 0} | set(BACK_MATTER)
     front.add("front-and-back-matter/preliminaries/README.md")
     for folder in page_folders():

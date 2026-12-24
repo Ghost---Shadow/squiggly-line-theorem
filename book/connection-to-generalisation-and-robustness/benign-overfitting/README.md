@@ -23,6 +23,25 @@ note [`README.md`](../fitting-the-noise-without-paying/README.md).
 
 **The picture** is in [An example you can do by hand](#an-example-you-can-do-by-hand), and **the Lean statement** is in [The statement](#the-statement).
 
+![Diagram of the example, a schematic drawn by a notebook from the chapter's numbers: bars of the signal term (2, 1.935, 1.5) and the noise term (100, 9.09, 0.990) at junk strength 0, 0.1 and 1 on a log axis, with the caps 10 and 1 marked; and the signal lost (0.065 and 0.5) beside the allowed loss (0.067 and 0.667).](../../fundamentals-bias-and-variance/bias-and-variance/diagram-junk-shrinks-the-noise.png)
+
+In Lean, the part of the claim about the damage of fitted noise:
+
+```lean
+theorem noise_damage_at_a_new_input_is_at_most_its_cap
+    (whole_predict : Weights →L[ℝ] Outputs)
+    (query_features : Weights)
+    (noise : Outputs)
+    {noise_strength junk_strength : ℝ}
+    (noise_strength_nonneg : 0 ≤ noise_strength)
+    (junk_strength_pos : 0 < junk_strength) :
+    let overlap := inner ℝ (whole_predict query_features) noise
+    let damage  := |overlap / (noise_strength + junk_strength)|
+    let damage_cap :=
+      ‖whole_predict query_features‖ * ‖noise‖ / junk_strength  -- Cauchy–Schwarz bounds the overlap
+    damage ≤ damage_cap := by
+```
+
 The pages after this one are details, and optional:
 
 - [Benign overfitting: fitting the noise without paying for it](../fitting-the-noise-without-paying/README.md)
@@ -30,7 +49,7 @@ The pages after this one are details, and optional:
 - [Stubbornness and steadfastness: two orders, one ellipse](../stubborn-and-steadfast/README.md)
 - [Lottery tickets: what pruning costs](../lottery-ticket/README.md)
 - [The dimpled manifold](../the-dimpled-manifold/README.md)
-- [The dimpled manifold: what training does to the slope off the data](../dimpled-manifold/README.md)
+- [The dimpled manifold: what training does to the slope off the data](../dimpled-manifold-under-training/README.md)
 
 ## Preliminaries
 

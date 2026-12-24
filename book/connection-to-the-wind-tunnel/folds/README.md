@@ -27,6 +27,22 @@ squiggliness, and with what?
 
 **The picture** is in [The idea](#the-idea), and **the Lean statement** is in [Folding is squeezing](#folding-is-squeezing).
 
+![Tent layers drawing 2, 4, 8 and 16 pieces](tent-zigzag.png)
+
+In Lean, the part of the claim about the unit square:
+
+```lean
+theorem nearest_distance_of_tent_layers_is_at_most_one_over_two_to_the_layers
+    (layer_count : ℕ)
+    (data_point : DataPoint ℝ)
+    (input_in_unit : data_point.1 ∈ Set.Icc (0 : ℝ) 1)
+    (label_in_unit : data_point.2 ∈ Set.Icc (0 : ℝ) 1) :
+    let nearest_distance :=
+      GET_NEAREST_DISTANCE (APPLY_TENT^[layer_count]) data_point
+    let max_gap := 1 / 2 ^ layer_count  -- the gap found by `tent_layers_cover_within_one_over_two_to_the_layers`
+    nearest_distance ≤ max_gap := by
+```
+
 The pages after this one are details, and optional:
 
 - [The wind tunnel, in plain words](../wind-tunnel-and-polarizers/README.md)

@@ -7,7 +7,10 @@
 
 Written on 8 Dec 2026, as item K5 of
 [the proposal of 8 Dec 2026](../../proposals/proposal-20261208.md). Every count on this page is
-the one of that date: pages added since are not sorted. The README lists about forty
+the one of that date: pages added since are not sorted. On 24 Dec 2026 the parts whose
+names start with "connection to" hold 95 pages, and the tables below list 37 of them, so
+58 are not sorted (**measured**, by counting files and table rows). The tables list 48
+pages in all, the other 11 being outside those parts. The README lists about forty
 ideas that the squiggly line "connects to", and this folder holds sixteen more pages. The author
 asked why the squiggly line seems to connect to everything. Part of the answer is that not every
 connection is of the same kind. This page sorts them.
@@ -42,7 +45,7 @@ without the squiggly line's tools, or a measurement they predicted before it was
 |---|---|---|---|
 | [`connection-to-double-descent/double-descent/README.md`](../../connection-to-double-descent/double-descent-as-the-travel-peak/README.md) | double descent | `travel_along_a_direction_equals_residual_over_root_of_strength` | travel; also measured |
 | [`lottery-ticket.md`](../../connection-to-generalisation-and-robustness/lottery-ticket/README.md) | lottery tickets and pruning | `pruning_moves_the_fit_farther` | travel |
-| [`dimpled-manifold.md`](../../connection-to-generalisation-and-robustness/dimpled-manifold/README.md) | adversarial examples, the dimpled manifold | `nearest_distance_of_dimpled_model_is_between_two_bounds` | nearest distance and slope |
+| [`dimpled-manifold.md`](../../connection-to-generalisation-and-robustness/dimpled-manifold-under-training/README.md) | adversarial examples, the dimpled manifold | `nearest_distance_of_dimpled_model_is_between_two_bounds` | nearest distance and slope |
 | [`flat-minima.md`](../../connection-to-regularisation-losses-and-games/flat-minima/README.md) | flat minima | `rescaled_model_travels_farther_by_scale` | travel |
 | [`connection-to-similarity-and-counting/same-kernel/README.md`](../../connection-to-similarity-and-counting/same-kernel-early-access/README.md) | the platonic representation hypothesis | `same_kernel_gives_same_slope_limit_and_nearest_distance` | slope and nearest distance |
 | [`skip-and-norm.md`](../../fundamentals-skips-and-normalisation/skip-and-norm/README.md) | skip connections and normalisation | `depth_does_not_blow_up_the_slope` | slope |
@@ -145,8 +148,8 @@ not checked in Lean for this case). A network with `tanh` units pays no such cos
 
 ## The answer to "why does it connect to everything"
 
-Of the 57 pages, 32 have a statement with one of the squiggly line's measures in it, 3 have one
-weakly, 18 share only the tools, and the rest are analogies or not connections. The measure that
+Of the 57 pages counted on 8 Dec 2026 (the tables list 48 on 24 Dec), 32 had a statement with one of the squiggly line's measures in it, 3 had one
+weakly, 18 shared only the tools, and the rest are analogies or not connections. The measure that
 appears most often is the slope limit alone, and a slope limit can be stated for almost any
 function. So the squiggly line connects to many things because **a slope limit is a general
 tool**, not because the theorem is behind each of them. The connections that use what is

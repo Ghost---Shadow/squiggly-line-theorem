@@ -57,7 +57,7 @@ still count for the progress bar and the burn-down chart.
 <!-- done:start -->
 | Week of | Items done |
 |---|---|
-| [22 Dec 2026](progress-20261222.md) | 595 |
+| [22 Dec 2026](progress-20261222.md) | 600 |
 | [15 Dec 2026](progress-20261215.md) | 83 |
 | [8 Dec 2026](progress-20261208.md) | 34 |
 | [1 Dec 2026](progress-20261201.md) | 130 |
@@ -100,7 +100,7 @@ Placeholder rows (the author, 22 Dec 2026: "create placeholder models/pages for 
 - [ ] Placeholder: waves fitted to the primes (`book/connection-to-famous-problems/waves-fitted-to-the-primes/README.md`), for the training cells of the waves of the primes; check the source first *Left open on 24 Dec 2026: one cell is measured, after the first predictions failed and a declared follow-up held; the source was read only through search results; the other cells and the Lean file are open.*
 - [ ] A denoiser that runs heat backwards: a network trained until it copies its training set, and the order in which the gentle and the steep parts are learned (the rows Benign overfitting and Spectral bias, now one network and one seed) *Left open on 24 Dec 2026: measured, and the predictions failed: no network copied its training set reliably, and the measure of the order was too noisy.*
 - [ ] A tent stack on a clock: the same row for cross-entropy, and for a stack whose layers are trained too (the page [A deep network in its kernel regime](../book/why-networks-obey-it/a-deep-network-in-its-kernel-regime/README.md) holds that case) *Left open on 24 Dec 2026: flatness over all shifts and the rescaled step are proved for any loss; the other cells for cross-entropy, and the stack whose layers are trained, are open.*
-- [ ] The position-score transformer as a row: its 17 cells are open; a run that varies the squeeze, the depth, and the skips *Left open on 24 Dec 2026: not run: the run on the graphics card waited behind other helpers and was stopped; the predictions file and the notebook are ready in `position-score-transformer/`.*
+- [ ] The position-score transformer as a row: its 17 cells are open; a run that varies the squeeze, the depth, and the skips *Left open on 24 Dec 2026: the run was cut by the five-minute cap, so none of its four predictions was tested; measured with one seed only that squeeze 0.25 needs 2400 steps and squeeze 1 needs 900; the 17 cells are open.*
 
 The cells of the second table that are still open or only argued, one item per column (made from `scripts/variants.tsv` on 22 Dec 2026, with the placeholder rows; a cell is settled by a proof, a measurement with the prediction written first, or a reason why the question cannot be asked):
 
@@ -137,24 +137,17 @@ The author, 22 Dec 2026: "try to do the open problems in 'Heat: smoothing as a w
 - [ ] Smoothing: the true worst error of a sum of waves within a tolerance (measured best time 0.093 for the two waves of the page, against 0.2701 for the bound) *Left open on 24 Dec 2026: the worst error over all phases is proved as a maximum over one shift; open for fixed phases, and the best time is found by numbers.*
 - [ ] Smoothing: inputs of more than one dimension *Left open on 24 Dec 2026: slope and cost limits, one plane wave and the noise charge are proved; flat and vanishes for plane waves, sums of waves and whether the root of the dimension is sharp are open.*
 
-### Polish, added on 19 Dec 2026
-
-- [ ] The book written top down for the parts after Part I: the first page of each part is the main claim in full, with its diagram and its Lean statement, and points forward to the details *Left open on 24 Dec 2026: the first page of each of Parts II to XXX opens with the main claim; the diagram and the Lean block are linked and not moved up, and the last parts were not done.*
-
 ### Rules of thumb
 
-- [ ] The directory `book/rules-of-thumb/` in the web site and the PDF (its pages use MathJax, which the site and the PDF do not load) *Left open on 24 Dec 2026: the pages are in the web site with MathJax; the PDF was never compiled with them, since the local LaTeX lacks a package.*
 - [ ] The widget tried with a real mouse and in a wide window *Left open on 24 Dec 2026: tried in the browser pane with pointer events at 1600 by 900, and one link fixed; a person with a real mouse has not tried it.*
 
 ### Ideas, not priority (the author, 19 and 20 Dec 2026)
 
-- [ ] Cycloidal looped transformers: the inner layers looped more often than the layers near the input and the output *Left open on 24 Dec 2026: run once on the processor: all four loop profiles reach 1.000, so the task is too easy to tell them apart; a harder task is open.*
 - [ ] A `Float` version and a quantised version of `book/the-squiggly-line-theorem/slope/Sandwich.lean` *Left open on 24 Dec 2026: the quantised version is proved; for `Float` only the rounding of the mantissa is proved, and the measured sandwich fails by up to 22 units of rounding in 32 bits.*
 
 ### Found while reading every page (22 Dec 2026), not fixed
 
-- [ ] An audit of the connections, a map of insights, the Lean axioms page: counts from older dates; the wishlist points at itself; the literature survey has entries with no authors or year *Left open on 24 Dec 2026: the self-pointer, the authors and the dates are fixed; the counts of the audit, of the insights and of the axioms page were not counted again.*
-- [ ] Two folders `dimpled-manifold/` (the note) and `the-dimpled-manifold/` (the chapter) under one part: the names are easy to confuse *Left open on 24 Dec 2026: not renamed: the rename changes module paths, imports and web addresses while other work was writing in the folder.*
+- [ ] An audit of the connections, a map of insights, the Lean axioms page: counts from older dates; the wishlist points at itself; the literature survey has entries with no authors or year *Left open on 24 Dec 2026: the self-pointer, the authors and the dates are fixed, and the counts of the insights and of the theorems on the axioms page were taken again; the audit still sorts only part of the connection pages, and the counts of statements on the axioms page are those of 18 Dec.*
 
 ## The proposal of 15 Dec 2026
 
@@ -228,7 +221,6 @@ the book, at its place in the reading order, marked "Early access". The order is
 `book/tools/list_notes.py`.
 
 - [ ] Polish the early access pages into full pages of the book, one at a time, in reading order (start with the pages after chapters 6 to 12) *Left open on 24 Dec 2026: 102 pages of the reading order are still early access, and each needs the full chapter standard; the item needs to be split into one per page.*
-- [ ] PDF: the remaining lines that run past the margin (73 at the 10 Dec 2026 build, the worst a DOI string) *Left open on 24 Dec 2026: lines past the margin fell from 866 to 16 in a local build; the headers of the 18-column table and one paragraph line are left, and it was not checked with the toolchain of CI.*
 
 ## Book
 

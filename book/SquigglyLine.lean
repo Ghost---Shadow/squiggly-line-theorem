@@ -445,9 +445,9 @@ import «connection-to-generalisation-and-robustness».«fitting-the-noise-witho
 import «connection-to-generalisation-and-robustness».«lottery-ticket».LotteryTicket
 import «connection-to-generalisation-and-robustness».«lottery-ticket».LotteryRetraining
 import «connection-to-generalisation-and-robustness».«the-dimpled-manifold».Dimple
-import «connection-to-generalisation-and-robustness».«dimpled-manifold».DimpleTraining
-import «connection-to-generalisation-and-robustness».«dimpled-manifold».CurvedSheetTraining
-import «connection-to-generalisation-and-robustness».«dimpled-manifold».DimpleLayer
+import «connection-to-generalisation-and-robustness».«dimpled-manifold-under-training».DimpleTraining
+import «connection-to-generalisation-and-robustness».«dimpled-manifold-under-training».CurvedSheetTraining
+import «connection-to-generalisation-and-robustness».«dimpled-manifold-under-training».DimpleLayer
 import «connection-to-generalisation-and-robustness».«fitting-the-noise-without-paying».JunkFeatures
 import «connection-to-generalisation-and-robustness».«fitting-the-noise-without-paying».GaussianJunk
 import «connection-to-transformers».«test-time-compute».Averaging

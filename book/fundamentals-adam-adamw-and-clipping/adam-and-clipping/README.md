@@ -24,6 +24,18 @@ The words *travel*, *strength* and *kernel* have pictures in
 
 **The picture** is in [An example you can do by hand](#an-example-you-can-do-by-hand), and **the Lean statement** is in [The statement](#the-statement).
 
+![Diagram of the example of this chapter, a schematic drawn by a script from the chapter's numbers. Left: the length of one step in a strong direction (strength 100) and a weak one (strength 0.01) for plain descent, 150 and 0.015, and for the sign rule, 0.5 in both. Middle: the gap of 3 closing by 0.5 a step to zero in 6 steps under the sign rule, against 2.91 left after 6 steps under plain descent with strength 0.01. Right: a weight of 4 and a weight of 0.1 after one step with decay put inside Adam (3.9 and 0) and with AdamW (3.8 and 0.095).](diagram-adam-scaling.png)
+
+In Lean, the first sentence of the claim:
+
+```lean
+theorem adam_step_is_the_sign_of_the_gradient
+    (gradient : ℝ) :
+    let step          := TAKE_ADAM_STEP gradient
+    let gradient_sign : ℝ := SignType.sign gradient  -- minus one, zero or one
+    step = gradient_sign := by
+```
+
 The pages after this one are details, and optional:
 
 - [Rules for the step: Adam, clipping, low-rank training and rounding](../step-rules/README.md)

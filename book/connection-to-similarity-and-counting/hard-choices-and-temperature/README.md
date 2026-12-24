@@ -21,6 +21,25 @@ notes [`../../fundamentals-attention/attention/README.md`](../../fundamentals-at
 
 **The picture** is in [An example you can do by hand](#an-example-you-can-do-by-hand), and **the Lean statement** is in [The statement](#the-statement).
 
+![Diagram of the example, a schematic drawn by a script from the chapter's numbers. Left: the shares of the scores 3, 1 and 0 at temperature 1 (0.844, 0.114, 0.042), at temperature 0.5 (0.980, 0.018, 0.002) and in the limit of a hard choice, with the average scores 2.65, 2.96 and 3 and the misses of the top score under their bounds 0.27 and 0.037. Right: a hard step, its stand-in 2 times input and the straight-through function, which equals 1 at the point 0.3 and has slope 2; the place of the jump is illustrative.](../../fundamentals-convolution/convolution/diagram-cooling-to-a-hard-choice.png)
+
+In Lean, the part of the claim about the top score:
+
+```lean
+theorem cold_softmax_picks_the_top_score
+    [DecidableEq Choices] [Nonempty Choices]
+    {scores : Choices → ℝ}
+    {top : Choices}
+    {gap temperature : ℝ}
+    (temperature_pos : 0 < temperature)
+    (top_leads : ∀ j, j ≠ top → scores j + gap ≤ scores top) :
+    let cold_scores := fun j => scores j / temperature
+    let top_miss    := 1 - APPLY_SOFTMAX cold_scores top
+    let bound       :=
+      (Fintype.card Choices - 1) * exp (-gap / temperature)  -- each of the other choices has share at most exp (-gap / temperature)
+    top_miss ≤ bound := by
+```
+
 The pages after this one are details, and optional:
 
 - [Neighbours](../neighbours/README.md)

@@ -33,6 +33,22 @@ above. **Measured**: the notebook's output only, read off curves on a grid.
 
 **The picture** is in [An example you can do by hand](#an-example-you-can-do-by-hand), and **the Lean statement** is in [The statement](#the-statement).
 
+![Left: three waves with phase zero, their sum, and the tangent of slope 1.96 at input 0. Right: a bar of the three shares, 1.00, 0.60 and 0.36, adding to 1.96, then a hatched bar of the later waves, 0.54, reaching 1 / (1 - growth) = 2.50. A schematic of the example.](fourier-series-by-hand.png)
+
+In Lean, the first sentence of the claim:
+
+```lean
+theorem wave_sum_slope_is_at_most_amplitudes_times_frequencies
+    (amplitude : ℕ → ℝ)
+    (frequency : ℕ → ℝ)
+    (phase : ℕ → ℝ)
+    (wave_count : ℕ) :
+    let wave_sum := GET_WAVE_SUM amplitude frequency phase wave_count
+    let slope_limit : SlopeLimit :=  -- each wave climbs at most amplitude * frequency
+      ∑ i ∈ Finset.range wave_count, ‖amplitude i‖₊ * ‖frequency i‖₊
+    LipschitzWith slope_limit wave_sum := by
+```
+
 The pages after this one are details, and optional:
 
 - [Is a Fourier series a fractal?](../fourier-fractal/README.md)

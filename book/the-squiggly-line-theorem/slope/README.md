@@ -315,7 +315,7 @@ factor.
 
 **Key takeaway.** Squeezing makes a model nearer and easier to move, by the
 same factor. The page
-[The dimpled manifold](../../connection-to-generalisation-and-robustness/dimpled-manifold/README.md)
+[The dimpled manifold](../../connection-to-generalisation-and-robustness/dimpled-manifold-under-training/README.md)
 asks where a trained network puts its slope.
 
 ## 7. The smallest move, between two bounds

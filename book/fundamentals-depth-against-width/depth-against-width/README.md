@@ -48,6 +48,28 @@ exact hypotheses.
 
 **The picture** is in [2. An example you can do by hand](#2-an-example-you-can-do-by-hand), and **the Lean statement** is in [3. One unit for every inner grid point](#3-one-unit-for-every-inner-grid-point).
 
+![A schematic diagram in three panels drawn by the notebook from the numbers of the example. One, two and three stacked tent layers, with 2, 4 and 6 neurons, make zigzags that cross the dashed level one half 2, 4 and 8 times, marked by orange crosses; black dots are the grid values 0 and 1. Under each panel is the proved floor for a network with one hidden layer: 1, 3 and 7 units.](tent-stack-by-hand.png)
+
+In Lean, the part of the claim about how many units one hidden layer needs:
+
+```lean
+theorem depth_separation
+    (units : Finset Index)
+    (unit_gain : Index → ℝ)
+    (unit_slope : Index → ℝ)
+    (unit_bias : Index → ℝ)
+    (layer_count : ℕ)
+    (follows_zigzag : ∀ grid_index : ℕ, grid_index ≤ 2 ^ (layer_count + 1) →
+      |EVALUATE_SHALLOW_NETWORK units unit_gain unit_slope unit_bias
+          ((grid_index : ℝ) / 2 ^ (layer_count + 1))
+        - APPLY_TENT^[layer_count + 1]
+          ((grid_index : ℝ) / 2 ^ (layer_count + 1))|
+        < 1 / 2) :
+    let units_needed := 2 ^ layer_count  -- one unit per turn; the zigzag has 2 ^ layer_count turns
+    let unit_count := units.card
+    units_needed ≤ unit_count := by
+```
+
 The rest of this page is the detail.
 
 ## 1. The idea

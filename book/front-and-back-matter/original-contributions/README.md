@@ -172,7 +172,7 @@ A prediction written before a run that failed, or a claim proved false.
 - [Lottery tickets: what pruning costs](../../connection-to-generalisation-and-robustness/lottery-ticket/README.md)
   - The prediction was that deleting by lowest `strength × weight²` (with the Fisher diagonal as the strength) leaves a lower loss than deleting by size when 50% of the weights are cut at once. The size order was lower, 0.0184 against 0.0195 (one seed). **failed**.
   - With the exact diagonal of the Hessian and five seeds, the cost order was predicted to be lower at 50% and at 80% deleted in at least four seeds. It was lower in two and in one. **failed**.
-- [The dimpled manifold: what training does to the slope off the data](../../connection-to-generalisation-and-robustness/dimpled-manifold/README.md)
+- [The dimpled manifold: what training does to the slope off the data](../../connection-to-generalisation-and-robustness/dimpled-manifold-under-training/README.md)
   - The prediction was that one half over the local slope across gives the smallest step off the sheet within a factor 2 for at least 80% of the points. It did so for 70.0% (one network, one seed). **failed**.
   - The prediction was that after plain training more than half of the squared gradient lies off the sheet. The median share was 0.30 (one seed). **failed**.
   - With data off the sheet, the weight decay formula for the slope across was predicted to be off by more than 10%. It was off by 5.4%. **failed**.
@@ -414,7 +414,7 @@ A known effect measured here, with the number.
 - [Lottery tickets: what pruning costs](../../connection-to-generalisation-and-robustness/lottery-ticket/README.md)
   - At 3.5% of the hidden weights of an MNIST ticket left, the signs of the start with new sizes won back 90% of the gap to new random weights, and the sizes with new signs none (three seeds). **measured**.
   - A rescaling of the units that changes no output took the accuracy left after cutting the 80% smallest weights of a trained MNIST network from 95.52% to 71.02% (one seed). **measured**.
-- [The dimpled manifold: what training does to the slope off the data](../../connection-to-generalisation-and-robustness/dimpled-manifold/README.md)
+- [The dimpled manifold: what training does to the slope off the data](../../connection-to-generalisation-and-robustness/dimpled-manifold-under-training/README.md)
   - Multiplying the labels by 0.25, 1 and 4 moved the median slope across of the trained network from about 0.5 to 1.5 to 4.5, with the later layers growing with it (three seeds). **measured**.
   - On a circle of radius 2, noise in every direction left a best slope across of 0.243 rather than zero, near `1 / (2 × radius)` (one seed). **measured**.
 - [Averages: ensembles, weight averaging and the ideal denoiser](../../connection-to-ensembles-and-diffusion/averaging/README.md)
@@ -641,7 +641,7 @@ A known result whose proof is checked by Lean here.
   - `H_qq (H⁻¹)_qq ≥ 1`, and equal strengths keep the order of the weights through training from zero. Both are elementary. **proved**.
 - [The dimpled manifold](../../connection-to-generalisation-and-robustness/the-dimpled-manifold/README.md)
   - The loss on the sheet does not depend on the slope across it, and a step of length error over slope gives any label; the proofs checked by Lean (`loss_on_the_manifold_does_not_see_the_dimple_slope`, `any_label_is_one_step_off_the_manifold`) were written for this book. **proved**.
-- [The dimpled manifold: what training does to the slope off the data](../../connection-to-generalisation-and-robustness/dimpled-manifold/README.md)
+- [The dimpled manifold: what training does to the slope off the data](../../connection-to-generalisation-and-robustness/dimpled-manifold-under-training/README.md)
   - Weight decay, noise across, the worst step across and two layers on a curved sheet, and that noise along the tangent of a sphere makes zero the wrong slope across (`on_a_sphere_noise_along_the_tangent_makes_zero_slope_across_not_the_best`), proofs written for this book. **proved**.
   - What weight decay and noise off the sheet do to the slope across, in a model with a flat sheet; the proofs checked by Lean (`weight_decay_lengthens_the_adversarial_step_by_the_inverse_factor`, `with_noise_off_the_manifold_the_best_dimple_slope_is_zero`) were written for this book. **proved**.
 - [Ensembles and the ideal denoiser](../../connection-to-ensembles-and-diffusion/ensembles-and-the-denoiser/README.md)

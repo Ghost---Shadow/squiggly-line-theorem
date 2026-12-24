@@ -34,6 +34,27 @@ You need these words first:
 
 **The picture** is in [The Fourier lift](#the-fourier-lift), and **the Lean statement** is Theorem 1 on [Squiggly below, flat above: the kernel trick](../kernel-trick/README.md#4-the-theorems).
 
+![Diagram of the Fourier lift, a schematic drawn by a script from the chapter's formulas: on the left a wave downstairs with two inputs marked, on the right the same two inputs wound onto a circle upstairs, the weights as a direction, the output as the shadow of each lifted point on it, and the overlap of the two lifts equal to cosine of frequency times gap.](diagram-lift-and-kernel.png)
+
+In Lean, Theorem 1 of that page, which limits the vertical error of such a line by the stretch times the nearest distance:
+
+```lean
+theorem vertical_error_of_lifted_model_is_at_most_stretch_times_nearest_distance
+    {Inputs : Type*}
+    [SeminormedAddCommGroup Inputs]
+    {features : FeatureMap Inputs Weights}
+    {lift_slope_limit : SlopeLimit}
+    (lift_slope_is_bounded : LipschitzWith lift_slope_limit features)
+    (weights : Weights)
+    (data_point : DataPoint Inputs) :
+    let model            := EVALUATE_LIFTED_MODEL features weights
+    let vertical_error   := GET_VERTICAL_ERROR model data_point
+    let nearest_distance := GET_NEAREST_DISTANCE model data_point
+    let slope_limit      := ‖weights‖ * lift_slope_limit  -- tilt of the plane times stretch of the lift
+    let stretch          := √(1 + slope_limit ^ 2)        -- Pythagoras: 1 across, slope_limit up
+    vertical_error ≤ stretch * nearest_distance := by
+```
+
 The pages after this one are details, and optional:
 
 - [Squiggly below, flat above: the kernel trick](../kernel-trick/README.md)

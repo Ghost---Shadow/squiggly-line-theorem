@@ -23,6 +23,31 @@ The words *strength*, *pattern* and *slope* have pictures in
 
 **The picture** is in [An example you can do by hand](#an-example-you-can-do-by-hand), and **the Lean statement** is in [The statement](#the-statement).
 
+![Diagram of the example of this chapter, a schematic drawn by a script from the chapter's numbers. Five stacked bars for the answer made of the share 3 of feature 1 and the share 1 of feature 2, each times its mask: no dropout gives 4, and the four mask outcomes 0 and 0, 0 and 2, 2 and 0, 2 and 2 give answers 0, 2, 6 and 8 with squared errors 16, 4, 4 and 16, which average to 10.](diagram-dropout-masks.png)
+
+In Lean:
+
+```lean
+theorem dropout_adds_a_penalty
+    {mask : RandomMask Features Outcomes}
+    (masks_are_square_integrable :
+      ∀ feature, MemLp (mask feature) 2 probability)  -- each mask has a finite average and variance, so the averages below exist
+    (masks_are_independent : ARE_MASKS_INDEPENDENT probability mask)  -- so that the variances of the shares add up
+    (masks_are_one_on_average : ARE_MASKS_ONE_ON_AVERAGE probability mask)
+    {mask_variance : ℝ}
+    (masks_have_this_variance :
+      ARE_MASKS_OF_VARIANCE probability mask mask_variance)
+    (label : ℝ)
+    (shares : Features → ℝ) :
+    let dropout_adds_a_penalty :=
+      GET_AVERAGE probability fun outcome =>
+        let noisy_answer := ∑ j, mask j outcome * shares j  -- each share, multiplied by its mask
+        (label - noisy_answer) ^ 2
+    let plain_loss := (label - ∑ j, shares j) ^ 2           -- the squared error with no dropout
+    let penalty    := mask_variance * ∑ j, shares j ^ 2     -- the variance of the noisy answer: independent variances add
+    dropout_adds_a_penalty = plain_loss + penalty := by      -- mean of a square = square of the mean + variance
+```
+
 The pages after this one are details, and optional:
 
 - [Dropout is weight decay](../dropout/README.md)

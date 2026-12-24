@@ -20,6 +20,23 @@ note [`averaging.md`](../averaging/README.md).
 
 **The picture** is in [An example you can do by hand](#an-example-you-can-do-by-hand), and **the Lean statement** is in [The statement](#the-statement).
 
+![Diagram of the two examples, a schematic drawn by a script from the chapter's numbers. Top left: models predicting 8 and 14 for the label 10, average 11. Bottom left: the average error 10 split into the error of the average 1 and the spread 9. Right: the denoiser with examples 0 and 4 and a noisy input 1, at noise_level 1 with shares 0.982 and 0.018 and output 0.07, and at noise_level 10 with shares 0.51 and 0.49 and output 1.96.](../../fundamentals-convolution/convolution/diagram-ensemble-and-denoiser.png)
+
+In Lean, the first sentence of the claim:
+
+```lean
+theorem error_of_the_average_equals_average_error_minus_spread
+    (shares_sum_to_one : ∑ i ∈ member_set, shares i = 1)
+    (label : ℝ) :
+    let blend_error   := (BLEND member_set shares predictions - label) ^ 2
+    let average_error :=
+      ∑ i ∈ member_set, shares i * (predictions i - label) ^ 2
+    let spread        :=
+      ∑ i ∈ member_set, shares i *
+        (predictions i - BLEND member_set shares predictions) ^ 2
+    blend_error = average_error - spread := by
+```
+
 The pages after this one are details, and optional:
 
 - [Averages: ensembles, weight averaging and the ideal denoiser](../averaging/README.md)

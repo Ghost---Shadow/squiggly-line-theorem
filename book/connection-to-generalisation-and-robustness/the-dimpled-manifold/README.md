@@ -2,14 +2,14 @@
 
 **In the repository:**
 [`Dimple.lean`](Dimple.lean),
-note [`dimpled-manifold.md`](../dimpled-manifold/README.md).
+note [`dimpled-manifold.md`](../dimpled-manifold-under-training/README.md).
 **You need:** the chapters [Two distances](../../the-squiggly-line-theorem/two-distances/README.md), [Slope](../../the-squiggly-line-theorem/slope/README.md) and [What the loss cannot see](../../the-squiggly-line-theorem/the-blind-loss/README.md).
 
 > **Why it matters.** A tiny change to a picture can change a model's answer. This page gives one
 > geometric reason why.
 >
 > **Where it fits.** Nearness to a boundary applied to adversarial examples. [The dimpled manifold: what
-> training does to the slope off the data](../dimpled-manifold/README.md) asks what training does.
+> training does to the slope off the data](../dimpled-manifold-under-training/README.md) asks what training does.
 
 ## Preliminaries
 
@@ -245,7 +245,7 @@ and about the other columns of the [table of variants](../../the-squiggly-line-t
 | Benign overfitting | open | nothing is fitted to noisy labels here. |
 | Depth separation | n/a | the model has no layers. It is a profile plus the slope times the height. The question is asked of [folds](../../connection-to-the-wind-tunnel/folds/README.md#the-four-claims-on-this-page), a stack of ReLU layers. |
 | Skip and norm | n/a | no layers, so no skips and no normalisation. The question is asked of [folds](../../connection-to-the-wind-tunnel/folds/README.md#the-four-claims-on-this-page), a stack of ReLU layers. |
-| Weight decay | proved | on real data weight decay is the only force on the slope across the sheet: each step multiplies it by `1 − learning_rate × decay`, and the adversarial step grows by the inverse factor (`weight_decay_lengthens_the_adversarial_step_by_the_inverse_factor`, on the page [The dimpled manifold: what training does to the slope off the data](../dimpled-manifold/README.md)). |
+| Weight decay | proved | on real data weight decay is the only force on the slope across the sheet: each step multiplies it by `1 − learning_rate × decay`, and the adversarial step grows by the inverse factor (`weight_decay_lengthens_the_adversarial_step_by_the_inverse_factor`, on the page [The dimpled manifold: what training does to the slope off the data](../dimpled-manifold-under-training/README.md)). |
 | Flat minima | open | not studied here. The loss on real data is the same at every slope, but the page does not ask what a flat minimum says about the fit. |
 | Pruning | open | nothing is trained or pruned. |
 | Forgetting | open | there is one task, and nothing is trained. |
@@ -290,7 +290,7 @@ jupyter nbconvert --to notebook --execute --inplace book/connection-to-generalis
 
 - **That training produces dimples.** The model says training first
   pulls the boundary onto the sheet and then dimples it. The page
-  [The dimpled manifold: what training does to the slope off the data](../dimpled-manifold/README.md)
+  [The dimpled manifold: what training does to the slope off the data](../dimpled-manifold-under-training/README.md)
   proves what training does to the slope across the sheet: plain training
   on real data does not move it, weight decay shrinks it, and noise off the
   sheet or an adversary charges it. That a boundary is first pulled onto
