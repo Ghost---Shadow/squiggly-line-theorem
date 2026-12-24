@@ -604,7 +604,7 @@ No new result is claimed here: the facts about gated layers are elementary, and 
 - **Negative result.** The prediction that the best fitted error of a ReLU layer on a product falls like the unit count to the power -p, with p between 1.5 and 2.6. The measured p was 1.239, although a constructed layer reaches 2.000. **failed**.
 - **New proof in Lean.** Two standard facts: a ReLU layer with one hidden layer needs more units to come closer to a product, and a bilinear layer is a quadratic along every line, so it crosses a level at most twice. The proofs checked by Lean (`relu_layer_needs_more_units_as_the_error_falls`, `bilinear_layer_makes_at_most_two_squiggles`) were written for this book. **proved**.
 - **Known.** Gated linear units and SwiGLU (Shazeer 2020; Ramachandran and others 2017).
-- **Known.** One multiplication gate computes a product and the parity of two bits, while a shallow ReLU network only approximates a product; deep ones do it with far fewer units (Yarotsky 2017).
+- **Known.** One multiplication gate computes a product and the parity of two bits, while a shallow ReLU network only approximates a product; deep ones do it with far fewer units (Yarotsky 2017 [@yarotsky2017error]).
 
 ## Bibliography
 

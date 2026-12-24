@@ -978,7 +978,7 @@ The theorems are small cases of known facts; a prediction that failed and the me
 - **New proof in Lean.** The floor of the strength over all scalings of the layers of a deep ReLU network, for one input and, over a data set, as the largest floor of a mixture of directions (`the_flattest_scaling_reaches_the_floor_of_some_mixture_of_directions`). **proved**.
 - **Known.** The PAC-Bayes bound on the gap of a model with randomly shifted weights (McAllester; Catoni; Alquier), checked here by Lean.
 - **Known.** Reparametrisation makes sharpness arbitrary (Dinh and others, 2017), and adaptive sharpness, which measures shifts relative to the weights (Kwon and others, 2021).
-- **Known.** Training at the edge of stability, where the sharpness settles near two over the learning rate, and flatter minima from large rates and small batches (Keskar and others, 2017).
+- **Known.** Training at the edge of stability, where the sharpness settles near two over the learning rate, and flatter minima from large rates and small batches (Keskar and others, 2017 [@keskar2017large]).
 
 ## Bibliography
 

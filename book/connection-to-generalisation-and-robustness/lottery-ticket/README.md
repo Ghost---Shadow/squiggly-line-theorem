@@ -914,7 +914,7 @@ points (**measured**):
 - **The signs carry the start.** New sizes with the old signs won back 90% of the gap
   between new random weights and the ticket; the old sizes with new signs won back none
   (predicted at least half and under half: **held**). The role of the signs was reported by
-  Zhou and others, 2019 (**recollected**).
+  Zhou and others, 2019 [@zhou2019deconstructing] (**recollected**).
 - **The kept weights have to move.** With the two hidden layers frozen at the start the
   same mask and start lose 22 points (predicted at least 2: **held**). A sparse frozen
   layer is a poor set of features, and the ticket is good only because training moves it.
@@ -1212,3 +1212,4 @@ The theory of the linear model is known; the page adds one failed prediction, a 
 - [@lecun1989optimal]
 - [@neyshabur2015path]
 - [@ramanujan2020hidden]
+- [@zhou2019deconstructing]

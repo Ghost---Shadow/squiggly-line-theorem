@@ -95,7 +95,7 @@ half, the converse is added.
 - **Whether a language model's summary keeps what the answer needs** is not touched. This is a
   statement about functions on sets; "summarise the chat" is only an example of a function.
   Map-reduce summarising (row 16, a pattern in the LangChain documentation, named after Dean and
-  Ghemawat 2004) and compaction (row 17, an Anthropic API feature) are products and patterns with no
+  Ghemawat 2004 [@dean2004mapreduce]) and compaction (row 17, an Anthropic API feature) are products and patterns with no
   theorem here.
 - **A chain of summaries** (summarise, then summarise the summaries) is a summary of a summary,
   and the same statement applies to the composite; not stated separately.

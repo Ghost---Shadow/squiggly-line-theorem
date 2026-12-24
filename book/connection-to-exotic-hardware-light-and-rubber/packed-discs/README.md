@@ -442,7 +442,7 @@ a source here, except where said).
   form quoted for parallel cylinders; the correction is from memory. So the 3/2 law is the one for
   balls, and a plate of flat discs is nearer to the model of this page than a layer of balls would be.
 - **A tap along a row of balls** that are barely pressed together travels as one short hump that keeps
-  its shape, a **solitary wave** (Nesterenko 1983). The 3/2 law is what makes it: with no squeeze to
+  its shape, a **solitary wave** (Nesterenko 1983 [@nesterenko1983propagation]). The 3/2 law is what makes it: with no squeeze to
   begin with there is no ordinary speed of sound for it to spread at.
 
 **This is about a moving tap, not the still squeeze the plate uses.** The pistons are set, the discs

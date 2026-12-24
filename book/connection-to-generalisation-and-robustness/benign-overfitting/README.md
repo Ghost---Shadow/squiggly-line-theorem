@@ -368,8 +368,8 @@ The theorem is known; this chapter adds a proof of its two-direction case in Lea
 - **New proof in Lean.** Benign overfitting of the minimum-norm fit, for a fixed kernel with one
   signal direction and one noise direction; the proofs checked by Lean (`benign_overfitting`,
   `noise_damage_at_a_new_input_is_at_most_its_cap`) were written for this book. **proved**.
-- **Known.** Benign overfitting of the minimum-norm fit (Bartlett, Long, Lugosi and Tsigler 2020),
-  after the observation of Zhang et al. 2017; here the spare features act like a ridge penalty.
+- **Known.** Benign overfitting of the minimum-norm fit (Bartlett, Long, Lugosi and Tsigler 2020 [@bartlett2020benign]),
+  after the observation of Zhang et al. 2017 [@zhang2017rethinking]; here the spare features act like a ridge penalty.
 
 ## Bibliography
 

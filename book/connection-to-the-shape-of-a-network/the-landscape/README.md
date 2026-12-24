@@ -257,7 +257,7 @@ cases, told in full on [Mode connectivity](../mode-connectivity/README.md) and
 [Neural collapse](../neural-collapse/README.md).
 
 - **Known.** Mode connectivity and the loss barrier between two fits, with permutation
-  symmetry (Garipov and others 2018; Draxler and others 2018; Entezari and others 2022).
+  symmetry (Garipov and others 2018; Draxler and others 2018; Entezari and others 2022 [@entezari2022role]).
 - **Known.** Neural collapse to a simplex equiangular tight frame (Papyan, Han and Donoho
   2020), and the bound of minus one over the number of other classes on the largest overlap.
 

@@ -1063,9 +1063,9 @@ The effects of weight decay, noise and adversarial training are known; the page 
   `with_noise_off_the_manifold_the_best_dimple_slope_is_zero`) were written for this book.
   **proved**.
 - **Known.** Training with input noise acts as a penalty on the slope (Bishop 1995), and
-  adversarial training (Madry et al. 2018).
+  adversarial training (Madry et al. 2018 [@madry2018towards]).
 - **Known.** The dimpled manifold hypothesis (Shamir, Melamed and BenShmuel 2021) and adversarial
-  examples (Szegedy et al. 2014; Goodfellow et al. 2015).
+  examples (Szegedy et al. 2014 [@szegedy2014intriguing]; Goodfellow et al. 2015 [@goodfellow2015explaining]).
 
 ## Bibliography
 

@@ -144,16 +144,16 @@ details-the-theorem/phase-matching/README.md	20d42cc9f02e
 details-folds/RESOLUTION/README.md	75e19316ef89	
 details-folds/EXPERIMENT_LOG/README.md	ab9e4857f927	
 details-travel/fourier-parameters/README.md	b87d239c75d6	
-details-travel/travel-loss/README.md	d7faee55c941	
+details-travel/travel-loss/README.md	77860f7f1519	
 details-the-kernel/chain-of-markov-chains/README.md	af5fbe79dbba	
 reading-the-proofs/reading-a-proof/README.md	fdfe5f5e3b4d	how to read a Lean proof; nothing about training
-reading-the-proofs/lean-axioms/README.md	c39775fe7f9a	a count of the axioms the proofs use
+reading-the-proofs/lean-axioms/README.md	771b0d84d0d6	a count of the axioms the proofs use
 what-is-not-here/what-is-not-here/README.md	a5195db92d9d	a list of what the book does not cover
 what-is-not-here/supporting-proofs/README.md	cca87e7120ef	a list of the proofs by topic and by paper
 what-is-not-here/wishlist/README.md	1108fa3c7b93	a list of what is not proved yet
 what-is-not-here/repository-layout/README.md	fdf0fecded7e	where things are in the repository and how to build the proofs; no rule of thumb for a training run comes from it
 what-is-not-here/literature-survey/README.md	3ca8a61bf35f	
-what-is-not-here/an-audit-of-the-connections/README.md	a575fe7a0bb9	
+what-is-not-here/an-audit-of-the-connections/README.md	f47a08642966	
 front-and-back-matter/glossary/README.md	6a73e7a57179	the glossary
 notes/theorem-index.md	-	written by a script from the Lean sources
 front-and-back-matter/original-contributions/README.md	-	the list of contributions, made from the last section of every page

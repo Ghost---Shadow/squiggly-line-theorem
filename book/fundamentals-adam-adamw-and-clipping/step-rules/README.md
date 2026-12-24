@@ -36,7 +36,7 @@ Plain gradient descent takes a step in proportion to the gradient. This page
 takes four other rules in common use.
 
 - **Adam** divides each coordinate of the gradient by a running estimate of its
-  size (**recollected**: Kingma and Ba 2015). The proofs take the simplest case,
+  size (**recollected**: Kingma and Ba 2015 [@kingma2015adam]). The proofs take the simplest case,
   with no memory of earlier steps. The estimate is then the size of the present
   gradient.
 - **AdamW** takes Adam's step on the loss alone and applies weight decay
@@ -812,7 +812,7 @@ where the product of layer slopes in [How steep a network can be](../../connecti
 ## 8. Training inside a subspace (low-rank training)
 
 Earlier work found that many tasks can be fitted inside a random subspace of far
-fewer dimensions than the model has (**recollected**: Li et al. 2018).
+fewer dimensions than the model has (**recollected**: Li et al. 2018 [@li2018intrinsic]).
 
 ### Theorem 20. Confining the weights never shortens the trip
 
@@ -1100,12 +1100,14 @@ measurements and one failed prediction.
   `adam_travel_is_at_most_steps_times_rate_times_root_of_the_weight_count`) were written for this
   book. **proved**.
 - **Known.** Sign descent as memoryless Adam, decoupled weight decay (AdamW) and gradient clipping
-  (Kingma and Ba 2015; Loshchilov and Hutter 2019; Pascanu, Mikolov and Bengio 2013).
+  (Kingma and Ba 2015 [@kingma2015adam]; Loshchilov and Hutter 2019 [@loshchilov2019decoupled]; Pascanu, Mikolov and Bengio 2013 [@pascanu2013difficulty]).
 - **Known.** Low-rank adaptation, training in a random subspace and weight quantisation (Hu and
-  others 2021; Li and others 2018; Courbariaux, Bengio and David 2015).
+  others 2021; Li and others 2018 [@li2018intrinsic]; Courbariaux, Bengio and David 2015).
 
 ## Bibliography
 
 - [@hu2021lora]
 - [@loshchilov2019decoupled]
 - [@pascanu2013difficulty]
+- [@kingma2015adam]
+- [@li2018intrinsic]

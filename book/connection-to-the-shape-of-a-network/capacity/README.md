@@ -1002,7 +1002,7 @@ the effects measured are known.
   checked by Lean (`covers_count_of_the_labellings_a_boundary_through_the_origin_can_make`,
   `twice_the_turns_is_at_most_the_units_plus_one`) were written for this book. **proved**.
 - **Known.** Capacity of a linear classifier, about two random labels per weight (Cover 1965;
-  Gardner 1988), and memorisation of random labels (Zhang and others 2017).
+  Gardner 1988), and memorisation of random labels (Zhang and others 2017 [@zhang2017rethinking]).
 - **Known.** A softmax memory (modern Hopfield network) as attention over stored patterns,
   which equals the ideal denoiser when the patterns have one length.
 

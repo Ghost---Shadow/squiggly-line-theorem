@@ -971,7 +971,7 @@ No new result: vanishing and exploding signals, their cures and the mean field r
 - **New proof in Lean.** The mean square of one unit, before and after a ReLU; the bound
   `g ^ depth` on output and gradient for layers of norm at most `g`; and the bound `(w / 4) ^ depth`
   for weighted sigmoid stacks. All are textbook facts. **proved**.
-- **Known.** Vanishing and exploding gradients (Pascanu and others, 2013), the initialisations of Glorot and Bengio (2010) and He and others (2015), mean field signal propagation (Poole and others, 2016) and the contraction of the Bellman update.
+- **Known.** Vanishing and exploding gradients (Pascanu and others, 2013 [@pascanu2013difficulty]), the initialisations of Glorot and Bengio (2010) and He and others (2015), mean field signal propagation (Poole and others, 2016) and the contraction of the Bellman update.
 
 ## Bibliography
 

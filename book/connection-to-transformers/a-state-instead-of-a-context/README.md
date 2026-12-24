@@ -303,7 +303,7 @@ one step of gradient descent is 1 minus the rate times the squared slope of the
 output, and a step with a slope above 1 in size pushes nearby weights away. For
 a target weight above 1 the ceiling falls geometrically with the number of
 steps, which is the "exploding gradient" of recurrent networks (**recollected**:
-Bengio and others 1994, Pascanu and others 2013). For a target weight of 1 it
+Bengio and others 1994, Pascanu and others 2013 [@pascanu2013difficulty]). For a target weight of 1 it
 falls as 2 over `step_count` squared.
 
 An LSTM does not train the gate itself. It trains a **bias**, and the gate is
@@ -540,5 +540,6 @@ No new result: this chapter states how near one a forget gate must be, how far a
 - [@gers2000forget]
 - [@tallec2018warp]
 - [@dai2019transformerxl]
+- [@pascanu2013difficulty]
 
 Previous: [Putting less in](../putting-less-in/README.md) · Next: [The prompt: saying it again, and working in steps](../the-prompt/README.md)

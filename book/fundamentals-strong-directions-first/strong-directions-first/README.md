@@ -555,7 +555,7 @@ of inputs times the square of the amplitude: `16 / 2 × 0.25 = 2`, by
 No new result: this page restates spectral bias for models that are linear in their weights.
 
 - **New proof in Lean.** The error along each eigendirection of the kernel, and that sampled waves are eigendirections on evenly spaced inputs; the proofs checked by Lean (`spectral_bias`, `fourier_direction_is_stretched`) were written for this book. **proved**.
-- **Known.** Gradient descent on least squares shrinks each eigendirection of the kernel at its own rate, so strong directions are learned first; spectral bias in networks is reported by Rahaman and others (2019).
+- **Known.** Gradient descent on least squares shrinks each eigendirection of the kernel at its own rate, so strong directions are learned first; spectral bias in networks is reported by Rahaman and others (2019) [@rahaman2019spectral].
 - **Known.** On evenly spaced inputs a kernel that depends only on the gap is circulant, and Fourier modes are its eigenvectors.
 
 ## Bibliography

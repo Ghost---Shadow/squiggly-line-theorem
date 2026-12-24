@@ -597,7 +597,7 @@ No new theorem is claimed here: the results are linear least squares, with a mea
   smallest and largest eigenvalue of the kernel, and the equality case of the
   Cauchy-Schwarz inequality.
 - **Known.** The minimum norm solution of linear regression, whose distance from the start the page calls travel.
-- **Known.** Lazy training: a very wide network fits close to where it starts (Jacot and others 2018; Du and others 2019; Chizat and others 2019).
+- **Known.** Lazy training: a very wide network fits close to where it starts (Jacot and others 2018; Du and others 2019 [@du2019gradient]; Chizat and others 2019).
 
 ## Bibliography
 

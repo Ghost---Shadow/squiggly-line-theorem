@@ -37,7 +37,7 @@ worklist until there is one.
 
 | Paper or idea | Why not yet |
 |---|---|
-| Word vectors (Mikolov et al. 2013) | "King minus man plus woman" is flatness upstairs. Nothing more to say than [`Lift.lean`](../../connection-to-the-shape-of-a-network/the-lift/Lift.lean) says. |
+| Word vectors (Mikolov et al. 2013 [@mikolov2013efficient]) | "King minus man plus woman" is flatness upstairs. Nothing more to say than [`Lift.lean`](../../connection-to-the-shape-of-a-network/the-lift/Lift.lean) says. |
 | Chain of thought; the bitter lesson; "X is all you need" | No statement to prove. |
 
 ## Out of reach: the mathematics is known
@@ -61,8 +61,8 @@ The rest are long.
 | Dropout and weight decay under cross-entropy. | Wager, Wang and Liang 2013 [@wager2013dropout], to second order | The error is no longer linear in the outputs. |
 | The error on new data is close to the error on the training data, for a model picked from a finite set. | Valiant 1984; the classical counting bound | A tail bound for a sum of independent terms, used once for every model in the set. The library has the pieces; not attempted. |
 | The ideal denoiser points up the slope of the log of the data's density (Tweedie's formula). | Classical; here only that it is an average | Derivatives of a mixture of bell curves. |
-| A wide random network, before training, is a Gaussian process. | Neal 1996; Lee et al. 2018 | Limits of wide random layers. |
-| How to scale the weights and step sizes with width so that every layer keeps learning features (maximal update parametrisation). | Yang and Hu 2021; here only that rescaling changes flatness and travel and leaves the line alone ([`Reparam.lean`](../../connection-to-regularisation-losses-and-games/symmetry/Reparam.lean)) | Limits of wide random layers after a training step. |
+| A wide random network, before training, is a Gaussian process. | Neal 1996; Lee et al. 2018 [@lee2018gaussian] | Limits of wide random layers. |
+| How to scale the weights and step sizes with width so that every layer keeps learning features (maximal update parametrisation). | Yang and Hu 2021 [@yang2021feature]; here only that rescaling changes flatness and travel and leaves the line alone ([`Reparam.lean`](../../connection-to-regularisation-losses-and-games/symmetry/Reparam.lean)) | Limits of wide random layers after a training step. |
 | A few random directions keep all the distances between many points (Johnson–Lindenstrauss). | Classical | A concentration bound for random matrices. |
 
 ## Out of reach: nobody knows yet
@@ -333,3 +333,6 @@ Nothing new: this page lists what is still open or wanted and claims no result o
 - [@entezari2022role]
 - [@kaplan2020scaling]
 - [@hoffmann2022chinchilla]
+- [@mikolov2013efficient]
+- [@lee2018gaussian]
+- [@yang2021feature]

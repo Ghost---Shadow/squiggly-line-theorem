@@ -302,7 +302,7 @@ the pages [Storage capacity](../capacity/README.md) and
 
 - **Known.** A linear model needs one weight for each freely chosen real label, and weights
   of a fixed number of bits can realise at most that many yes-or-no answers freely (linear
-  algebra and counting; Zhang and others 2017 for networks that fit random labels).
+  algebra and counting; Zhang and others 2017 [@zhang2017rethinking] for networks that fit random labels).
 - **Known.** A deterministic layer can merge inputs and never separate them, the counting
   form of the data processing view of the information bottleneck (Tishby and Zaslavsky 2015).
 

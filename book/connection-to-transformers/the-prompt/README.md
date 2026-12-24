@@ -336,7 +336,7 @@ book/connection-to-transformers/positions-that-carry-over/long_context.ipynb`.
   (Wei and others 2022, arXiv:2201.11903) and scratchpads (Nye and others 2021,
   arXiv:2112.00114) are measurements, and Li and others 2024
   (arXiv:2402.12875), Feng and others 2023 (arXiv:2305.15408) and Merrill and
-  Sabharwal 2024 (arXiv:2310.07923) are theorems about bounded-depth
+  Sabharwal 2024 [@merrill2024expresspower] (arXiv:2310.07923) are theorems about bounded-depth
   transformers with steps of reasoning. That is a different claim from the
   parity theorem, so the book does not cite them in its place.
 - **The model is a simplified one.** One softmax over scores that are given, in
@@ -388,5 +388,6 @@ No new result: this chapter states what a softmax does with repeated copies of o
 - [@leviathan2025repetition]
 - [@liu2024lost]
 - [@bolya2023tome]
+- [@merrill2024expresspower]
 
 Previous: [A state instead of a context](../a-state-instead-of-a-context/README.md) · Next: [The largest step](../../connection-to-how-training-works/the-largest-step/README.md)

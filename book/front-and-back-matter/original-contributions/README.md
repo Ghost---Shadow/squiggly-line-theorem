@@ -478,7 +478,7 @@ A known effect measured here, with the number.
 - [A loss that measures travel](../../details-travel/travel-loss/README.md)
   - A squigglier sine start is nearer to the data and no nearer to a fit: from frequency 1 to 16 the mean nearest distance fell about ten times, while the mean travel loss became 1.05 to 86 times larger (20 training points, 400 phases, two fixed sets of features). **measured**.
 - [Which theorems need no axiom](../../reading-the-proofs/lean-axioms/README.md)
-  - Of the 1005 theorems of the library on 18 Dec 2026, 981 have statements that already name all three of Lean's standard axioms, because they are about real numbers, and 17 theorems use none. **measured**.
+  - Of the 2253 theorems and lemmas of the library on 24 Dec 2026, 2207 have statements that already name all three of Lean's standard axioms, and 19 use none. **measured**.
 
 ## New proofs in Lean
 
@@ -612,7 +612,7 @@ A known result whose proof is checked by Lean here.
   - The merging of keys with one score and the stability of a softmax average under a change of scores; the proofs checked by Lean (`keys_at_one_position_merge_into_one`, `moving_the_keys_moves_the_output_by_at_most`) were written for this book. **proved**.
 - [Looped transformers, as the wind tunnel in a loop](../../connection-to-transformers/looped-transformers/README.md)
   - Looped attention with token-dependent scores and the input mixed back in shrinks while `mix × (1 + 2βR²) < 1`, and can spread two states past that; the proofs checked by Lean (`mixed_attention_with_token_scores_moves_states_at_most_the_factor_times_apart`, `mixed_attention_with_token_scores_can_spread_two_states`) were written for this book. **proved**.
-  - The parabola drawn by retained tent outputs (Yarotsky 2017) and the stopping rule of a contraction; the proofs checked by Lean (`retained_tent_loops_fit_the_parabola_within_one_over_four_to_the_loops_plus_one`, `last_step_bounds_the_distance_to_the_answer`) were written for this book. **proved**.
+  - The parabola drawn by retained tent outputs (Yarotsky 2017 [@yarotsky2017error]) and the stopping rule of a contraction; the proofs checked by Lean (`retained_tent_loops_fit_the_parabola_within_one_over_four_to_the_loops_plus_one`, `last_step_bounds_the_distance_to_the_answer`) were written for this book. **proved**.
 - [Test-time compute: three ways to spend more on one question](../../connection-to-transformers/test-time-compute/README.md)
   - A checker over flat samples follows any curve in `[0, 1]`, a majority of three can change more often than any voter, and an average of a rising and a falling curve can turn twice; the proofs checked by Lean (`a_checker_over_flat_samples_follows_any_curve`, `a_vote_can_change_its_answer_more_often_than_any_voter`, `an_average_of_curves_with_no_turn_can_turn_twice`) were written for this book. **proved**. The facts are elementary.
   - The error of an average of correlated samples and the failure chance of independent tries; the proofs checked by Lean (`averaging_correlated_samples_stalls_at_the_shared_part`, `chance_that_every_try_fails_is_the_failure_chance_to_the_power_of_tries`) were written for this book. **proved**.

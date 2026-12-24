@@ -675,7 +675,7 @@ Lean proofs and small measurements.
 - **Known.** Unrolling the steps of gradient descent on a linear model into a product of
   matrices.
 - **Known.** The linear scaling rule and its breakdown at large batch (Goyal and others 2017).
-- **Known.** Gradient noise set by learning rate over batch size (Smith and others 2018).
+- **Known.** Gradient noise set by learning rate over batch size (Smith and others 2018 [@smith2018dont]).
 
 ## Bibliography
 

@@ -60,7 +60,7 @@ verified.
 | 30 | "Left out": "scores scaled with log n ('scalable softmax')" | *Scalable-Softmax Is Superior for Attention*, Nakanishi, 2025, arXiv:2501.19399 (preprint) | https://arxiv.org/abs/2501.19399 | CONFIRMED | Full text: replaces softmax by `n^(s z_i) / sum_j n^(s z_j) = e^((s log n) z_i) / ...`, so the scores are multiplied by `s log n`, to stop the maximum of the softmax from fading as the context grows. |
 | 31 | B5 "bump kernel is the average of random cosines" | *Random Features for Large-Scale Kernel Machines*, Rahimi and Recht, NIPS 2007 (Advances in NIPS 20), pp. 1177-1184 | https://papers.nips.cc/paper/3182-random-features-for-large-scale-kernel-machines | CONFIRMED | Search result of the abstract: random Fourier features (and random binning features) approximate shift-invariant kernels. The paper itself was not read in full. See row 11 for why Performer does not use them for softmax attention. |
 | 32 | G (outside A to F, checked because the proposal asks) "Shazeer 2020 for the form" | *GLU Variants Improve Transformer*, Noam Shazeer, 2020, arXiv:2002.05202 (preprint) | https://arxiv.org/abs/2002.05202 | CONFIRMED | Full text: `SwiGLU(x,W,V,b,c,beta) = Swish_beta(xW + b) (x) (xV + c)` and `FFN_SwiGLU(x,W,V,W2) = (Swish_1(xW) (x) xV) W2`, where (x) is entry-by-entry product. This is the proposal's `W3 (swish(W1 x) * (W2 x))`. |
-| 33 | G "Ramachandran et al. 2017 for the swish" | *Searching for Activation Functions*, Ramachandran, Zoph, Le, 2017, arXiv:1710.05941 (preprint) | https://arxiv.org/abs/1710.05941 | CONFIRMED | Full text: `f(x) = x * sigmoid(beta x)`, named Swish; "if beta = 1, Swish is equivalent to the Sigmoid-weighted Linear Unit (SiL) of Elfwing et al. (2017)". The proposal's `swish(z) = z * sigmoid(z)` is the beta = 1 case, which the paper calls Swish-1. |
+| 33 | G "Ramachandran et al. 2017 for the swish" | *Searching for Activation Functions*, Ramachandran, Zoph, Le, 2017, arXiv:1710.05941 (preprint) | https://arxiv.org/abs/1710.05941 | CONFIRMED | Full text: `f(x) = x * sigmoid(beta x)`, named Swish; "if beta = 1, Swish is equivalent to the Sigmoid-weighted Linear Unit (SiL) of Elfwing et al. (2017) [@elfwing2017sigmoid]". The proposal's `swish(z) = z * sigmoid(z)` is the beta = 1 case, which the paper calls Swish-1. |
 
 ## Corrections the proposal needs
 
@@ -79,7 +79,7 @@ verified.
    doubles per layer instead of growing by a fixed amount." Fix: Longformer's dilated window has one
    fixed dilation `d` and a receptive field `l x d x w`, which grows by a fixed amount per layer. The
    doubling schedule (1, 2, 4, ..., 512, receptive field 1024 per block) is WaveNet's (van den Oord
-   et al. 2016). Say "WaveNet-style doubling dilation" and cite it, or say that in the common sparse
+   et al. 2016 [@vandenoord2016wavenet]). Say "WaveNet-style doubling dilation" and cite it, or say that in the common sparse
    transformers the reach grows by a fixed amount per layer and doubling is a design the book analyses.
 
 3. **B4 (top scores).** The row says "Keeping only the top scores (top-k, sparse attention)". Fix:
@@ -121,7 +121,7 @@ verified.
   Mamba does (Theorem 1).
 - **Left out (chrono initialisation).** The bias is set from T-max (the paper's T_max), the expected range of
   dependencies, not from the sequence length.
-- **G.** `swish(z) = z * sigmoid(z)` is Swish with `beta = 1`, which is the SiL of Elfwing et al. 2017
+- **G.** `swish(z) = z * sigmoid(z)` is Swish with `beta = 1`, which is the SiL of Elfwing et al. 2017 [@elfwing2017sigmoid]
   (as Ramachandran et al. say).
 
 ## Not checked
@@ -139,3 +139,4 @@ Nothing new: this page checks the names of methods and papers against their sour
 ## Bibliography
 
 - [@vandenoord2016wavenet]
+- [@elfwing2017sigmoid]

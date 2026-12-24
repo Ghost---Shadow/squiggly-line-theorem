@@ -11,9 +11,10 @@ Written on 18 Dec 2026, for the author's ask in the [proposal of 15 Dec 2026](..
 **measured** (Lean was asked and printed it), **proved** (in Lean), **recollected** (a known fact, not checked here)
 or **argued** (a reason in words).
 
-> Of the 1005 theorems of 18 Dec 2026, 17 use no axiom at all. The other 988 are not careless: 981 of them cannot do
-> without the three, because their statement is about real numbers, and the real numbers of Mathlib are
-> built with all three.
+> Of the 2253 theorems and lemmas of 24 Dec 2026, 19 use no axiom at all. The other 2234 are not
+> careless: the statements of 2207 of them already name all three, so no proof of them can do with
+> fewer. A statement about real numbers does, because the real numbers of Mathlib are built with all
+> three.
 
 ## The three axioms
 
@@ -30,24 +31,23 @@ That `funext` needs `Quot.sound` and nothing else is **measured** (`#print axiom
 
 ## The count
 
-**Measured** by `python scripts/print_axioms.py` on 18 Dec 2026:
+**Measured**: [`axioms.txt`](../../notes/axioms.txt), written by `python scripts/print_axioms.py`, as
+of 24 Dec 2026.
 
 | Axioms a theorem uses | Theorems |
 |---|---|
-| all three | 985 |
-| none | 17 |
+| all three | 2214 |
+| none | 19 |
 | `Quot.sound` only | 1 |
-| `propext` only | 2 |
+| `propext` only | 4 |
+| `propext` and `Quot.sound` | 15 |
 
-The library has grown since. [`axioms.txt`](../../notes/axioms.txt), as of 24 Dec 2026, lists 2253
-theorems and lemmas: 2214 use all three, 19 use none, 1 uses `Quot.sound` only, 4 `propext` only and
-15 both of those two (**measured**, read from the file). The counts of statements below are those of
-18 Dec 2026, when there were 1005 theorems, and were not taken again for the 2253 of today.
-
-Before this page the count of "none" was 4. Five proofs were rewritten, which freed six theorems of one
-or more axioms, and two small theorems were added (see "What was changed"). That gave 10. Later the same
-day one theorem about loops came with none, and six counting results were restated over the whole numbers
-and the two truth values (see "Counting, restated"). The library also grew from 915 to 1005 theorems.
+On 18 Dec 2026, when this page was written, the library had 1005 theorems and 17 of them used no
+axiom. Before this page the count of "none" was 4. Five proofs were rewritten, which freed six
+theorems of one or more axioms, and two small theorems were added (see "What was changed"). That gave
+10. Later the same day one theorem about loops came with none, and six counting results were restated
+over the whole numbers and the two truth values (see "Counting, restated"). The library also grew from
+915 to 1005 theorems.
 
 ## Why most theorems cannot do without
 
@@ -56,8 +56,8 @@ real numbers are defined with an axiom, then the theorem depends on that axiom w
 
 So ask Lean about the statements alone. **Measured** (`python scripts/print_axioms.py --statements`):
 
-- the statement of **981** of the 1005 theorems already names all three axioms;
-- **24** statements name fewer.
+- the statement of **2207** of the 2253 theorems of 24 Dec 2026 already names all three axioms;
+- **46** statements name fewer, and **25** of their proofs use no more than the statement does.
 
 Where they come in, **measured** with `#print axioms`:
 
@@ -72,9 +72,12 @@ its order and its division are decided by cases that no program can decide (**re
 is the fractions. They could be done with no axiom, but Mathlib's proofs about them do not bother.
 
 So "no axiom" is only possible for the theorems that never mention a real number: the ones about stacks of
-layers, about which inputs a model has merged, about labels, and about counting steps.
+layers, about which inputs a model has merged, about labels, about counting steps, and about
+arithmetic on a grid of numbers.
 
-## The 24 theorems that could
+## The 46 theorems that could
+
+The first table holds the 24 found on 18 Dec 2026, the second the 22 added since.
 
 | Theorem | In plain words | Statement needs | Proof uses |
 |---|---|---|---|
@@ -103,7 +106,7 @@ layers, about which inputs a model has merged, about labels, and about counting 
 | `summary_loses_nothing_when_the_answer_depends_only_on_what_it_keeps` | a summary loses nothing exactly when no two contexts it merges have different answers | none | all three |
 | `gap_round_a_padded_circle_is_the_gap_on_the_line` | round a circle padded to twice the length, the gap is the gap on the line | `Quot.sound`, `propext` | all three |
 
-All of the columns are **measured**. The first nineteen are at their floor. The last five are not. The
+All of the columns are **measured**. In the table above the first nineteen are at their floor. The last five are not. The
 two about a loop with a step counter were not attempted. Of the other three, two cannot be:
 
 - **`flipping_twice_gives_the_labelling_back`** says that two labellings are equal. A labelling is a
@@ -119,6 +122,34 @@ two about a loop with a step counter were not attempted. Of the other three, two
   proof rests on Mathlib's `ZMod.valMinAbs_spec`, which uses all three (**measured**). Not attempted.
 
 So a statement with no axiom in it can still need one. The statement gives a floor, not the answer.
+
+The 22 added since 18 Dec 2026, **measured** on 24 Dec 2026. Six are at their floor. For the other
+sixteen, no proof with fewer axioms was tried.
+
+| Theorem | In plain words | Statement needs | Proof uses |
+|---|---|---|---|
+| `the_franc_sign_is_another_name_for_float_and_nothing_more` | the franc sign is only another name for `Float` | none | none |
+| `a_right_answer_is_read_off_the_place_after_the_early_layers` | a right answer depends only on where the early layers put the input | none | none |
+| `a_squeeze_by_a_factor_with_an_inverse_reorders_the_clock` | a squeeze by a factor with an inverse reorders the places of a clock | `Quot.sound`, `propext` | `Quot.sound`, `propext` |
+| `a_squeeze_that_shares_no_factor_with_the_clock_reorders_its_places` | so does a squeeze that shares no factor with the clock | `Quot.sound`, `propext` | `Quot.sound`, `propext` |
+| `every_frequency_on_the_clock_is_the_squeeze_times_exactly_one_frequency` | each frequency on the clock is the squeeze times exactly one | `Quot.sound`, `propext` | `Quot.sound`, `propext` |
+| `halving_the_error_limit_needs_two_to_the_dimension_times_the_data` | half the error needs `2^dimension` times the data | `propext` | `propext` |
+| `a_step_climbed_and_dropped_is_at_most_the_stretch_times_the_step` | on a grid: a step climbed and dropped is at most the stretch times the step | none | `Quot.sound`, `propext` |
+| `on_a_grid_a_curve_comes_within_half_a_step_of_every_value_in_between` | on a grid: a curve comes within half a step of every value in between | none | `Quot.sound`, `propext` |
+| `on_a_grid_no_point_of_the_curve_is_nearer_than_the_nearest_found_in_the_window` | on a grid: no point of the curve is nearer than the nearest found in the window | none | `Quot.sound`, `propext` |
+| `on_a_grid_quantised_weights_give_a_slope_limit_of_the_weighted_sum` | on a grid: rounded weights give a slope limit | none | `Quot.sound`, `propext` |
+| `on_a_grid_rounding_the_model_costs_twice_the_rounding_in_the_sandwich` | on a grid: rounding the model costs twice the rounding in the two bounds | none | `Quot.sound`, `propext` |
+| `on_a_grid_stacking_two_layers_multiplies_their_slope_limits` | on a grid: stacking two layers multiplies their slope limits | none | `propext` |
+| `on_a_grid_the_nearest_squared_distance_is_at_most_the_squared_vertical_error` | on a grid: the nearest distance is at most the vertical error, both squared | none | `Quot.sound`, `propext` |
+| `on_a_grid_the_squared_vertical_error_is_at_most_the_squared_stretch_times_the_nearest` | on a grid: the vertical error is at most the stretch times the nearest distance, squared | none | `Quot.sound`, `propext` |
+| `the_rounding_of_a_float_mantissa_is_within_half_a_unit` | rounding the digits of a float is wrong by at most half a unit | none | `Quot.sound`, `propext` |
+| `the_smallest_is_at_most_every_value` | the smallest of a list is at most each value in it | none | `Quot.sound`, `propext` |
+| `the_smallest_is_one_of_the_values` | the smallest of a list is one of its values | none | `Quot.sound`, `propext` |
+| `the_two_extra_bits_say_where_the_dropped_bits_lie` | two extra bits say where the dropped bits lie | none | `Quot.sound`, `propext` |
+| `twice_a_product_is_at_most_the_sum_of_the_squares` | twice a product is at most the sum of the squares | none | `Quot.sound`, `propext` |
+| `a_stack_of_window_layers_reads_a_window_of_depth_times_radius` | a stack of window layers reads depth times radius | `propext` | all three |
+| `ones_and_zeros_add_to_the_length` | the ones and the zeros of a list of bits add to its length | none | all three |
+| `storing_every_labelling_in_bits_needs_enough_bits` | storing every labelling needs enough bits | `propext` | all three |
 
 ## Counting, restated
 
@@ -185,9 +216,8 @@ python scripts/print_axioms.py --statements  # the floor: axioms of the statemen
 No mathematics here is new; what this page adds is a count of the axioms used by this book's own
 library.
 
-- **New measurement.** Of the 1005 theorems of the library on 18 Dec 2026, 981 have statements that
-  already name all three of Lean's standard axioms, because they are about real numbers, and 17
-  theorems use none. **measured**.
+- **New measurement.** Of the 2253 theorems and lemmas of the library on 24 Dec 2026, 2207 have
+  statements that already name all three of Lean's standard axioms, and 19 use none. **measured**.
 - **New proof in Lean.** Parity changes when any one bit is flipped, and the small counting facts
   restated with it; the proofs checked by Lean with no axiom
   (`flipping_any_one_bit_flips_the_parity`, `each_fold_doubles_the_pieces`) were written for this

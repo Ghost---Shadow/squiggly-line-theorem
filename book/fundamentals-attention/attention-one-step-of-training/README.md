@@ -1194,7 +1194,7 @@ learning, with Lean proofs written for this book.
 - **Known.** Attention as a weighted average that merges tokens with depth, related to Markov chain
   mixing (Vaswani and others 2017; Dong, Cordonnier and Loukas 2021).
 - **Known.** In-context learning as gradient descent, and softmax attention as kernel smoothing
-  (von Oswald and others 2023; Nadaraya 1964; Watson 1964).
+  (von Oswald and others 2023 [@vonoswald2023transformers]; Nadaraya 1964; Watson 1964).
 - **Known.** Modern Hopfield recall as a denoiser, the straight-through estimator, and the softmax
   gradient as a covariance.
 

@@ -515,7 +515,7 @@ reports one failed prediction.
   `dropping_tokens_moves_the_average_by_at_most_the_dropped_share`) were written for this book.
   **proved**.
 - **Known.** Sliding window, dilated, global token and top-k attention, with their receptive
-  fields (Beltagy and others 2020; van den Oord and others 2016; Zaheer and others 2020; Zhao and
+  fields (Beltagy and others 2020; van den Oord and others 2016 [@vandenoord2016wavenet]; Zaheer and others 2020; Zhao and
   others 2019).
 - **Known.** Random feature attention (Choromanski and others 2021), whose positive features are
   not what the page proves about.

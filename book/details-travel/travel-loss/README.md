@@ -48,7 +48,7 @@ This is not a new quantity. It is the squared length of the residual in the kern
 (the norm of the reproducing-kernel Hilbert space; a Mahalanobis distance with `K` in the place
 of the covariance). The same expression with the neural tangent kernel is the complexity measure
 in a generalization bound for wide two-layer networks (**recollected**: Arora, Du, Hu, Li and Wang,
-2019; to be checked before it goes into `references.bib`).
+2019 [@arora2019finegrained]; the claim was not read in the paper).
 
 ## Statement 1: the travel loss is the travel, squared (**proved**)
 
@@ -225,4 +225,4 @@ one prediction about a network that failed.
   (`travel_loss_equals_travel_squared`) was written for this book. **proved**.
 - **Known.** The loss is the squared norm of the residual in the reproducing-kernel Hilbert space of
   the kernel (a Mahalanobis distance). With the tangent kernel it is the complexity measure of Arora,
-  Du, Hu, Li and Wang (2019), as the page recollects it.
+  Du, Hu, Li and Wang (2019) [@arora2019finegrained], as the page recollects it.

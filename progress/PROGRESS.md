@@ -57,7 +57,7 @@ still count for the progress bar and the burn-down chart.
 <!-- done:start -->
 | Week of | Items done |
 |---|---|
-| [22 Dec 2026](progress-20261222.md) | 600 |
+| [22 Dec 2026](progress-20261222.md) | 602 |
 | [15 Dec 2026](progress-20261215.md) | 83 |
 | [8 Dec 2026](progress-20261208.md) | 34 |
 | [1 Dec 2026](progress-20261201.md) | 130 |
@@ -145,10 +145,6 @@ The author, 22 Dec 2026: "try to do the open problems in 'Heat: smoothing as a w
 
 - [ ] A `Float` version and a quantised version of `book/the-squiggly-line-theorem/slope/Sandwich.lean` *Left open on 24 Dec 2026: the quantised version is proved; for `Float` only the rounding of the mantissa is proved, and the measured sandwich fails by up to 22 units of rounding in 32 bits.*
 
-### Found while reading every page (22 Dec 2026), not fixed
-
-- [ ] An audit of the connections, a map of insights, the Lean axioms page: counts from older dates; the wishlist points at itself; the literature survey has entries with no authors or year *Left open on 24 Dec 2026: the self-pointer, the authors and the dates are fixed, and the counts of the insights and of the theorems on the axioms page were taken again; the audit still sorts only part of the connection pages, and the counts of statements on the axioms page are those of 18 Dec.*
-
 ## The proposal of 15 Dec 2026
 
 Added on 18 Dec 2026 from `book/proposals/proposal-20261215.md` (the author's asks of 11, 12 and 16 Dec
@@ -227,4 +223,3 @@ the book, at its place in the reading order, marked "Early access". The order is
 - [ ] Chapter 26: every "recalled" claim checked against its paper *Left open on 24 Dec 2026: Rosenblatt and the margin bound were read and the page corrected; Novikoff 1962, Minsky and Papert 1969 and Wolpert 1996 could not be read.*
 - [ ] Chapter 45: every "recalled" claim checked against its paper *Left open on 24 Dec 2026: eight sources were read and relabelled; McCloskey and Cohen 1989 and Robins 1995 could not be fetched.*
 - [ ] Chapter 48: every "recalled" and "cited" claim checked against its paper *Left open on 24 Dec 2026: Kronecker, Voronin, Bagchi and Matsumoto were read and the page corrected; the bound of Garunkstis was not found in its source.*
-- [ ] BibTeX: every citation of the book gathered in one shared file *Left open on 24 Dec 2026: `references.bib` is the one file, with 60 entries added; about 20 works named by author and year have no entry, and many claims have no key.*

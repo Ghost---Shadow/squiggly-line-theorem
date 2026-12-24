@@ -1753,8 +1753,8 @@ One model and two failed predictions on this page are new as far as a short sear
 - **New proof in Lean.** The covering bound on the mean distance to the nearest of the points, the sum of the loss of the whole trained layer over its directions, and flatness and the rescaled step for any loss (`the_mean_distance_to_the_nearest_of_the_points_is_at_least_two_over_three_root_pi_count`, `the_loss_of_the_whole_trained_layer_is_the_sum_of_the_losses_of_its_directions`, `any_loss_summed_over_all_shifts_is_the_same_at_every_squeeze`). Each restates a known argument. **proved**.
 - **Negative result.** Past the threshold the noise part of the error of the shortest fit need not fall as features are added when their amplitudes fall, shown on 4 waves and 7 places (`past_the_threshold_with_falling_amplitudes_the_noise_part_of_the_error_can_rise`). **proved**.
 - **Known.** One more observation never raises the variance of a least squares prediction (`one_more_training_place_never_raises_the_variance_of_a_prediction`). **proved**.
-- **Known.** The behaviour of a trained last layer: ridge regression, benign overfitting and the double descent peak of the variance (Hoerl and Kennard 1970; Belkin and others 2019; Bartlett and others 2020).
-- **Known.** Tent stacks as the example of what depth buys, and cosine and sine pairs as Fourier features (Telgarsky 2016; Yarotsky 2017; Tancik and others 2020).
+- **Known.** The behaviour of a trained last layer: ridge regression, benign overfitting and the double descent peak of the variance (Hoerl and Kennard 1970; Belkin and others 2019; Bartlett and others 2020 [@bartlett2020benign]).
+- **Known.** Tent stacks as the example of what depth buys, and cosine and sine pairs as Fourier features (Telgarsky 2016; Yarotsky 2017 [@yarotsky2017error]; Tancik and others 2020).
 
 ## Bibliography
 

@@ -353,7 +353,7 @@ descent. What is added here is a proof written in Lean.
 - **Known.** The loss of rank of attention without skips or feed-forward layers, as depth grows
   (Dong, Cordonnier and Loukas 2021).
 - **Known.** Linear attention as one step of gradient descent, the account of in-context learning
-  by von Oswald and others (2023).
+  by von Oswald and others (2023) [@vonoswald2023transformers].
 
 ## Bibliography
 

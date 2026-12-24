@@ -1137,7 +1137,7 @@ are known.
   `scaling_an_inner_layer_leaves_lead_over_product_alone`) were written for this book. **proved**.
 - **Known.** Lipschitz bounds from products of spectral norms, certified radius as margin over
   slope, and adversarial examples (Szegedy and others 2013; Goodfellow, Shlens and Szegedy
-  2015; Bartlett, Foster and Telgarsky 2017).
+  2015 [@goodfellow2015explaining]; Bartlett, Foster and Telgarsky 2017).
 - **Known.** Temperature scaling for calibration (Guo and others 2017) and spectral
   normalisation (Miyato and others 2018).
 

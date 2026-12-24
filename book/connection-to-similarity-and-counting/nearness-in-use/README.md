@@ -906,7 +906,7 @@ The methods and theorems here are textbook results; the Lean proofs were written
   proofs checked by Lean (`k_means_moves_points_only_finitely_often`,
   `gradient_of_the_contrastive_loss_in_the_query`) were written for this book. **proved**.
 - **Known.** k-means (Lloyd's method), with the cost that never rises and local minima it can stop in, and the k-means++ start of Arthur and Vassilvitskii.
-- **Known.** The InfoNCE contrastive loss (van den Oord and others, 2018), and its reading as alignment and uniformity (Wang and Isola, 2020).
+- **Known.** The InfoNCE contrastive loss (van den Oord and others, 2018 [@oord2018representation]), and its reading as alignment and uniformity (Wang and Isola, 2020).
 - **Known.** Nearest neighbour classification (Cover and Hart) and the curse of dimension.
 
 ## Bibliography

@@ -276,7 +276,7 @@ in full on the page [How steep a network can be, and what that slope costs](../n
   (Szegedy and others 2013 [@szegedy2014intriguing], read in the paper; Bartlett, Foster and Telgarsky 2017).
 - **Known.** The margin certificate (a classifier cannot be flipped by a move shorter than its
   score over its Lipschitz constant) and the worst sign nudge of a linear model (Goodfellow,
-  Shlens and Szegedy 2015).
+  Shlens and Szegedy 2015 [@goodfellow2015explaining]).
 
 ## Bibliography
 

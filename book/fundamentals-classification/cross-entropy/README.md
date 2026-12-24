@@ -1280,7 +1280,7 @@ No new result: the nineteen theorems are standard facts about softmax, cross-ent
 
 - **New measurement.** On a linear toy made to overfit, mean confidence rose from 0.863 at 100 steps to 0.988 at 100 000 and test loss from 0.81 to 8.80; one fitted temperature of 46 brought the test loss to 0.60 (one seed). **measured**.
 - **New proof in Lean.** That two models with the same kernel give the same outputs under any loss, and that the cross-entropy of a linear classifier has no hill between two settings; the proofs checked by Lean (`same_kernel_gives_same_outputs_for_any_loss`, `no_hill_between_two_settings`) were written for this book. **proved**.
-- **Known.** The softmax gradient, Gibbs' inequality, convexity of logistic loss, temperature scaling (Guo and others, 2017) and the widest-margin limit of gradient descent (Soudry and others, 2018).
+- **Known.** The softmax gradient, Gibbs' inequality, convexity of logistic loss, temperature scaling (Guo and others, 2017) and the widest-margin limit of gradient descent (Soudry and others, 2018 [@soudry2018implicit]).
 
 ## Bibliography
 

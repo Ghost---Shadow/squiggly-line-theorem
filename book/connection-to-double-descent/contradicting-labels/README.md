@@ -313,7 +313,7 @@ logarithm of yes over no.
 counts, the best probability is `1 − s`
 (`a_smoothed_label_has_a_best_probability_of_one_minus_the_smoothing`, **proved**), so every
 label gets a floor that is reached and a finite best score. That label smoothing is used
-for this is **recollected** (Szegedy and others, 2016).
+for this is **recollected** (Szegedy and others, 2016 [@szegedy2016rethinking]).
 
 What was **measured** (one seed, plain gradient descent, 20 000 steps):
 
@@ -1005,8 +1005,9 @@ No new result: the theorems are known facts about squared loss and cross-entropy
 - **Negative result.** Follow-up predictions that failed: an eighth of the rate would swing less than a tenth as much and reach the floor in 20 000 steps (it had not arrived), a stronger weight decay would give up at a larger gap (the largest gaps were 0.006, 0.003 and 0.006), 5 000 steps were enough for the giving up at 0.003 (with 20 000 the network fitted both labels), and the difference-based noise estimate would be 0.035 to 0.1 (it was 0.112). **failed**.
 - **New measurement.** At rate 0.01 the swing of the score at a contradicted input sits at rate × sharpness 1.97, and at half the rate the two points reach `2 log 2` to 0.00003. **measured**.
 - **New measurement.** A network told the source of each answer, on 20 planted contradictions among 40 inputs: error 0.0016 against 0.115 when the second source follows another rule, 0.0095 against 0.127 when it makes random errors, and no gain from a tag decided by a coin (0.170; median of 10 draws). **measured**.
-- **Known.** The conditional mean minimises squared loss and what is left is the pure error of regression textbooks; cross-entropy is least at the empirical frequency of each label, and label smoothing is from Szegedy and others (2016).
+- **Known.** The conditional mean minimises squared loss and what is left is the pure error of regression textbooks; cross-entropy is least at the empirical frequency of each label, and label smoothing is from Szegedy and others (2016) [@szegedy2016rethinking].
 
 ## Bibliography
 
 - [@soudry2018implicit]
+- [@szegedy2016rethinking]

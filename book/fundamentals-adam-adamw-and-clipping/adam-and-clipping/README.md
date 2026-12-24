@@ -459,7 +459,7 @@ their simplest cases. What is added here is a proof written in Lean.
 - **New measurement.** Real Adam reached half of a weak direction 17 times later with the weights turned by
   45 degrees than with the weak direction along a weight (a two-weight loss, one run). **measured**.
 - **Known.** Adam read without memory as sign descent, and AdamW's decoupled weight decay against
-  an L2 penalty inside Adam (Kingma and Ba 2015; Loshchilov and Hutter 2019).
+  an L2 penalty inside Adam (Kingma and Ba 2015 [@kingma2015adam]; Loshchilov and Hutter 2019 [@loshchilov2019decoupled]).
 - **New proof in Lean.** Adam with its averages and `eps = 0` visits the same weights when the loss
   is rescaled, decoupled decay included, and rounding moves a deep stack by at most each layer's
   error times the later slopes; the proofs checked by Lean
@@ -467,11 +467,12 @@ their simplest cases. What is added here is a proof written in Lean.
   `rounding_every_layer_of_a_deep_stack_moves_the_output_by_at_most_each_error_times_the_later_slopes`)
   were written for this book. **proved**.
 - **Known.** Gradient norm clipping, which bounds the length of each step (Pascanu, Mikolov and
-  Bengio 2013).
+  Bengio 2013 [@pascanu2013difficulty]).
 
 ## Bibliography
 
 - [@loshchilov2019decoupled]
 - [@pascanu2013difficulty]
+- [@kingma2015adam]
 
 Previous: [Batches, small steps and budgets](../../fundamentals-batches-small-steps-and-budgets/batches-steps-and-budgets/README.md) · Next: [Skips and normalisation](../../fundamentals-skips-and-normalisation/skips-and-normalisation/README.md)

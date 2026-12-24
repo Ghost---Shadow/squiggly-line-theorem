@@ -753,7 +753,7 @@ output by 0.94.
 percent of the gradient of the centre output lies within half the window. It was
 89.5 percent. (Of the squared gradient, 97 percent.) That the gradient gathers
 near the centre is known as the **effective receptive field** (**recollected**:
-Luo and others, 2016).
+Luo and others, 2016 [@luo2016receptive]).
 
 ![Left: how far the centre output moves against the distance of the changed input, dropping to exactly zero just past 10 for equal layers and just past 12 for mixed ones, and never with GroupNorm. Right: the mean gradient by position, a bell shape that is small well before the edge of the proved window.](window-reach.png)
 
@@ -1283,7 +1283,7 @@ The theorems are known results applied to common layers; what is original here a
 - **New measurement.** A stack of 32 copied pre-norm layers trained on MNIST rows had a higher test error than 32 layers initialised one by one, on each of three seeds (mean gap 0.7 points), and the mean cosine between the layers' pushes was still 0.5 after 1000 steps against 0.25. **measured**.
 - **New proof in Lean.** One step of gradient descent moves a stack whose branches share a slope budget by one over the depth of what one branch would move it (`a_stack_with_a_slope_budget_moves_one_over_the_depth_as_far_at_each_step`), and raising the branch rate by the depth repaired training at depths 16 to 256, one seed; the proofs checked by Lean were written for this book. **proved**, **measured**.
 - **New proof in Lean.** A residual stack whose branches share a slope budget has slope at most `e ^ budget`, and a stack of window layers reads at most the sum of its radii; the proofs checked by Lean (`a_residual_stack_with_a_slope_budget_is_no_steeper_than_e_to_the_budget`, `a_stack_of_window_layers_reads_a_window_of_the_sum_of_the_radii`) were written for this book. **proved**.
-- **Known.** The slope of a composition of residual layers, the receptive field of a convolution stack and its effective receptive field (Luo and others, 2016).
+- **Known.** The slope of a composition of residual layers, the receptive field of a convolution stack and its effective receptive field (Luo and others, 2016 [@luo2016receptive]).
 - **Known.** Batch statistics couple the examples of a batch, the key-value cache of causal attention, weight tying (Press and Wolf 2017, recollected), and the Cauchy-Schwarz inequality behind the Adam ceiling.
 - **Known.** The rank limit of a narrow layer: the softmax bottleneck, the rank of a LoRA change, and the Eckart-Young theorem.
 
@@ -1293,3 +1293,4 @@ The theorems are known results applied to common layers; what is original here a
 - [@hu2021lora]
 - [@loshchilov2019decoupled]
 - [@xiong2020layer]
+- [@luo2016receptive]

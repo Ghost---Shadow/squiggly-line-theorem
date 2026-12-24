@@ -259,7 +259,7 @@ text is a different thing, an ensemble, with its own bound
 
 Two names for summaries of long contexts: map-reduce, summarise each piece and
 then the summaries (**recollected**: a pattern in the LangChain documentation,
-named after Dean and Ghemawat 2004), and compaction, summarising older content
+named after Dean and Ghemawat 2004 [@dean2004mapreduce]), and compaction, summarising older content
 as the context window fills (**recollected**: a feature of the Anthropic API
 documentation). They are products and patterns. This chapter has no theorem
 about them.
@@ -390,5 +390,6 @@ No new result: this chapter states a bound for top-k averaging and a counting ar
 - [@lewis2020rag]
 - [@zhao2019explicit]
 - [@child2019sparse]
+- [@dean2004mapreduce]
 
 Previous: [Keeping what was computed](../keeping-what-was-computed/README.md) · Next: [A state instead of a context](../a-state-instead-of-a-context/README.md)

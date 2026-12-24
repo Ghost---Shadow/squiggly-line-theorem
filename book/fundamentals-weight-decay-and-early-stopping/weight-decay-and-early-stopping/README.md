@@ -1129,7 +1129,7 @@ and the page adds Lean proofs and one small measurement.
 - **Known.** Early stopping acts like ridge regression with penalty 1 / (learning rate × steps)
   (Yao and others 2007; Hoerl and Kennard 1970).
 - **Known.** Spare features that act as a ridge penalty, as in benign overfitting (Bartlett and
-  others 2020), and the discrepancy principle (Morozov).
+  others 2020 [@bartlett2020benign]), and the discrepancy principle (Morozov).
 
 ## Bibliography
 

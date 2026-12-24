@@ -25,7 +25,7 @@
 - **Frankle & Carbin (2019) - "The Lottery Ticket Hypothesis: Finding Sparse, Trainable Neural Networks" (ICLR 2019)** - Dense, randomly-initialized, feed-forward networks contain subnetworks ("winning tickets") that - when trained in isolation - reach test accuracy comparable to the original network in a similar number of iterations.
 
 **Extensions & Follow-ups:**
-- **Zhou et al. (2019) - "Deconstructing lottery tickets: Zeros, signs, and the supermask" (NeurIPS 2019)** - Shows it is the sign in the original initialization, not the magnitude of the weights, that is crucial to the performance of LT networks
+- **Zhou et al. (2019) [@zhou2019deconstructing] - "Deconstructing lottery tickets: Zeros, signs, and the supermask" (NeurIPS 2019)** - Shows it is the sign in the original initialization, not the magnitude of the weights, that is crucial to the performance of LT networks
 - **Chen et al. (2021) - "The Elastic Lottery Ticket Hypothesis" (NeurIPS 2021)** - Winning tickets found from different networks of the same model family can be stretched or squeezed into subnetworks for deeper or shallower networks
 - **Chen et al. (2021) - "A Unified Lottery Ticket Hypothesis for Graph Neural Networks" (ICML 2021)**
 
@@ -38,42 +38,42 @@
 
 **Width Scaling Studies:**
 - **Liu et al. (2020) - "On the linearity of large non-linear models: when and why the tangent kernel is constant" (NeurIPS 2020)** - Relates the "transition to linearity" to the scaling of the Hessian norm with width
-- **Nguyen et al. (2021) - "Tight Bounds on the Smallest Eigenvalue of the Neural Tangent Kernel for Deep ReLU Networks" (ICML 2021)**
+- **Nguyen et al. (2021) [@nguyen2021tight] - "Tight Bounds on the Smallest Eigenvalue of the Neural Tangent Kernel for Deep ReLU Networks" (ICML 2021)**
 
 ## 3. Overparameterization Theory
 
-- **Allen-Zhu et al. (2019) - "Learning and generalization in overparameterized neural networks, going beyond two layers" (NeurIPS 2019)**
+- **Allen-Zhu et al. (2019) [@allenzhu2018learning] - "Learning and generalization in overparameterized neural networks, going beyond two layers" (NeurIPS 2019)**
 - **Song, Ramezani-Kebrya, Pethick, Eftekhari & Cevher (2021) - "Subquadratic Overparameterization for Shallow Neural Networks" (NeurIPS 2021)** - Discusses width scaling quadratically with the number of training data under standard initialization
 
 ## 4. Double Descent & Benign Overfitting
 
-- **Nakkiran et al. (2019) [@nakkiran2019deep] - "Deep Double Descent: Where Bigger Models and More Data Hurt" (ICLR 2020)** - A variety of modern deep learning tasks exhibit a "double-descent" phenomenon in model size
+- **Nakkiran et al. (2019) [@nakkiran2020double] - "Deep Double Descent: Where Bigger Models and More Data Hurt" (ICLR 2020)** - A variety of modern deep learning tasks exhibit a "double-descent" phenomenon in model size
 - **Zhu, Liu, Chrysos, Locatello & Cevher (2023) - "Benign Overfitting in Deep Neural Networks under Lazy Training" (ICML 2023)**
-- **Frei, Muthukumar & Yang (2023) - "Reconsidering Overfitting in the Age of Overparameterized Models" (NeurIPS 2023 tutorial)**
+- **Frei, Muthukumar & Yang (2023) [@frei2023reconsidering] - "Reconsidering Overfitting in the Age of Overparameterized Models" (NeurIPS 2023 tutorial)**
 
 ## 5. Scaling Laws
 
 - **Kaplan et al. (2020) - "Scaling Laws for Neural Language Models"** - Loss scales as a power law with model size, dataset size, and compute
-- **Bahri, Dyer, Kaplan, Lee & Sharma (2024) - "Explaining Neural Scaling Laws" (PNAS 2024)** - Identifies variance-limited and resolution-limited scaling regimes with respect to dataset size and parameter count
+- **Bahri, Dyer, Kaplan, Lee & Sharma (2024) [@bahri2024explaining] - "Explaining Neural Scaling Laws" (PNAS 2024)** - Identifies variance-limited and resolution-limited scaling regimes with respect to dataset size and parameter count
 
 **Relation to this project:** The α ≈ 0.42 power law from `book/details-folds/RESOLUTION/relu_chain.ipynb` was once compared to this literature. It is signal attenuation under Xavier initialization, not a scaling law ([`../../details-folds/RESOLUTION/README.md §4`](../../details-folds/RESOLUTION/README.md)).
 
 ## 6. Random Matrix Theory
 
-- **Pennington & Worah (2017) - "Nonlinear random matrix theory for deep learning" (NIPS 2017)** - Incorporates pointwise nonlinearities into the moments method of random matrix theory
-- **Louart et al. (2017) - "A Random Matrix Approach to Neural Networks"** - Studies the Gram random matrix model for analyzing neural networks
-- **Pedregosa, Paquette, Trogdon & Pennington (2021) - "Random Matrix Theory and Machine Learning" (ICML 2021 tutorial)**
+- **Pennington & Worah (2017) [@pennington2017nonlinear] - "Nonlinear random matrix theory for deep learning" (NIPS 2017)** - Incorporates pointwise nonlinearities into the moments method of random matrix theory
+- **Louart et al. (2017) [@louart2017random] - "A Random Matrix Approach to Neural Networks"** - Studies the Gram random matrix model for analyzing neural networks
+- **Pedregosa, Paquette, Trogdon & Pennington (2021) [@pedregosa2021random] - "Random Matrix Theory and Machine Learning" (ICML 2021 tutorial)**
 
 ## 7. Activation Patterns & Network Expressivity
 
 - **Hanin & Rolnick (2019) - "Deep ReLU Networks Have Surprisingly Few Activation Patterns" (NeurIPS 2019)** - The average number of activation patterns for ReLU networks at initialization is bounded by the total number of neurons raised to the input dimension
-- **Hartmann et al. (2021) - "Studying the Evolution of Neural Activation Patterns During Training"**
+- **Hartmann et al. (2021) [@hartmann2021studying] - "Studying the Evolution of Neural Activation Patterns During Training"**
 
 ## 8. Neural Networks and Quantum States
 
-- **Luo & Halverson (2023) - "Infinite Neural Network Quantum States: Entanglement and Training Dynamics" (Machine Learning: Science and Technology)** - Uses neural networks to represent quantum wavefunctions
-- **Hermann, Spencer, Choo and others (2023) - "Ab initio quantum chemistry with neural-network wavefunctions" (Nature Reviews Chemistry)**
-- **Carleo & Troyer (2017) - Neural Quantum States** - Neural networks for quantum many-body problems
+- **Luo & Halverson (2023) [@luo2023quantum] - "Infinite Neural Network Quantum States: Entanglement and Training Dynamics" (Machine Learning: Science and Technology)** - Uses neural networks to represent quantum wavefunctions
+- **Hermann, Spencer, Choo and others (2023) [@hermann2023abinitio] - "Ab initio quantum chemistry with neural-network wavefunctions" (Nature Reviews Chemistry)**
+- **Carleo & Troyer (2017) [@carleo2017solving] - Neural Quantum States** - Neural networks for quantum many-body problems
 
 **Relation to this project:** The quantum extension (coverage ∝ √E) is circular and contradicted by its own script; it should not be revived ([`../../details-folds/RESOLUTION/README.md §6`](../../details-folds/RESOLUTION/README.md)).
 
@@ -82,13 +82,13 @@
 - **Shamir et al. (2021) - "The Dimpled Manifold Model of Adversarial Examples in Machine Learning"** - Proposes that training has a fast "clinging" phase, in which the decision boundary approaches the low-dimensional data manifold, followed by a slow "dimpling" phase
 
 **Related Manifold Work:**
-- **Colah (2014) - "Neural Networks, Manifolds, and Topology"** - Blog post on how neural networks untangle topological structures
+- **Colah (2014) [@olah2014manifolds] - "Neural Networks, Manifolds, and Topology"** - Blog post on how neural networks untangle topological structures
 - **Manifold Hypothesis** - Many high-dimensional real-world data sets lie near low-dimensional manifolds
 
 ## 10. Geometric Deep Learning
 
 - **Geometric Intelligence Lab (Nina Miolane, UC Santa Barbara), list of publications** - Geometric signatures in neural networks (a lab's list and not one paper, so it has no year)
-- **Sanborn, Shewmake, Azeglio, Di Bernardo & Miolane (2022) - "Symmetry and Geometry in Neural Representations" (NeurIPS 2022 workshop)**
+- **Sanborn, Shewmake, Azeglio, Di Bernardo & Miolane (2022) [@sanborn2023symmetry] - "Symmetry and Geometry in Neural Representations" (NeurIPS 2022 workshop)**
 
 ## References
 
@@ -123,9 +123,24 @@
 Nothing new: this page is a survey of related work.
 
 - **Known.** The papers it lists, among them the lottery ticket hypothesis (Frankle and Carbin 2019),
-  the neural tangent kernel (Jacot et al. 2018) and the preservation of curve length (Hanin, Jeong
-  and Rolnick 2022).
+  the neural tangent kernel (Jacot et al. 2018 [@hanin2022preserve]) and the preservation of curve length (Hanin, Jeong
+  and Rolnick 2022 [@hanin2022preserve]).
 
 ## Bibliography
 
-- [@nakkiran2019deep]
+- [@nakkiran2020double]
+- [@zhou2019deconstructing]
+- [@nguyen2021tight]
+- [@allenzhu2018learning]
+- [@frei2023reconsidering]
+- [@bahri2024explaining]
+- [@pennington2017nonlinear]
+- [@louart2017random]
+- [@pedregosa2021random]
+- [@hartmann2021studying]
+- [@luo2023quantum]
+- [@carleo2017solving]
+- [@olah2014manifolds]
+- [@sanborn2023symmetry]
+- [@hanin2022preserve]
+- [@hermann2023abinitio]

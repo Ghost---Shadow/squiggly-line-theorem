@@ -759,9 +759,9 @@ The results are known; the page adds proofs in Lean, its own measurements and on
   `the_damage_of_fitted_noise_is_at_most_overlap_times_noise_over_the_floor`) were written for
   this book. **proved**.
 - **Known.** Benign overfitting of ridgeless regression and the tail features acting as a ridge
-  (Bartlett, Long, Lugosi and Tsigler 2020).
+  (Bartlett, Long, Lugosi and Tsigler 2020 [@bartlett2020benign]).
 - **Known.** The variance `n / (D − n − 1)` of the minimum-norm fit with Gaussian features and its
-  peak at `D = n`, the double descent curve (Belkin, Hsu and Xu 2020; Belkin et al. 2019).
+  peak at `D = n`, the double descent curve (Belkin, Hsu and Xu 2020 [@belkin2020twomodels]; Belkin et al. 2019).
 
 ## Bibliography
 

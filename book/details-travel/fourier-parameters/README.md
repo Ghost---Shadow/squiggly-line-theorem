@@ -222,7 +222,7 @@ with measured numbers for it.
   fell from 448 at 21 parameters to 0.23 at 513, and the gradient steps from 188,000,000 to 3, while
   the loss at the start stayed about 2/3 (20 data sets with 20 starts each). **measured**.
 - **Known.** A generalised linear model, and lazy training: a large model sits close to a fit at its
-  start (Jacot et al. 2018; Du et al. 2019; Chizat and Bach 2019).
+  start (Jacot et al. 2018; Du et al. 2019 [@du2019gradient]; Chizat and Bach 2019).
 - **Known.** The peak in travel where the number of parameters meets the number of points is double
   descent.
 - **Known.** With orthogonal features of one length, the distance to a fit is the size of the error

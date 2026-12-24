@@ -1299,7 +1299,7 @@ The bounds are elementary facts of linear models and most remedies are known; th
 - **New measurement.** A linearised network forgets less when wider, while the features of the first task move as much at every width (five seeds). **measured**.
 - **New measurement.** Along the move of plain training the full curvature was 9.9 times the diagonal one, and 0.99 times with random signs, which the proof requires to be near 1 (five seeds). **measured**.
 - **Known.** Catastrophic forgetting (McCloskey and Cohen; French) and its remedies: replay,
-  elastic weight consolidation (Kirkpatrick et al. 2017) and orthogonal gradient descent
+  elastic weight consolidation (Kirkpatrick et al. 2017 [@kirkpatrick2017overcoming]) and orthogonal gradient descent
   (Farajtabar et al. 2020).
 - **Known.** Forgetting in linear models (Evron et al. 2022) and the lottery ticket hypothesis
   (Frankle and Carbin 2019).

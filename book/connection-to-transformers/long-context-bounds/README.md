@@ -282,7 +282,7 @@ No new result: this page proves five known facts about attention, softmax and re
   `doubling_gaps_reach_exactly_a_power_of_two`) were written for this book. **proved**.
 - **Known.** Proportional attention (Bolya and others 2023), a linear penalty on distance in the scores,
   relative position scores, global tokens (Longformer, BigBird) and dilated connections with doubling
-  gaps (WaveNet, van den Oord and others 2016).
+  gaps (WaveNet, van den Oord and others 2016 [@vandenoord2016wavenet]).
 
 ## Bibliography
 

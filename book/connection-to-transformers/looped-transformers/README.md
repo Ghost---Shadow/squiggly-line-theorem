@@ -1067,14 +1067,14 @@ The theorems are known results about tied weights, tents and contractions; the p
   apart at sharpness 64 **failed**: they collapsed in 6 loops, and in 20 of 20 other token sets.
 - **Negative result.** The prediction of a fitted slope between 2.5 and 3.5 for the collapse of plain
   attention **failed** by its own rule, because the fitting window left one pair of points.
-- **New proof in Lean.** The parabola drawn by retained tent outputs (Yarotsky 2017) and the stopping
+- **New proof in Lean.** The parabola drawn by retained tent outputs (Yarotsky 2017 [@yarotsky2017error]) and the stopping
   rule of a contraction; the proofs checked by Lean
   (`retained_tent_loops_fit_the_parabola_within_one_over_four_to_the_loops_plus_one`,
   `last_step_bounds_the_distance_to_the_answer`) were written for this book. **proved**.
 - **Known.** Weight tying and program counters in looped transformers (Giannou and others 2023), tent
   map composition (Telgarsky, Yarotsky), the Banach fixed point theorem, and the collapse of pure
   attention (Dong, Cordonnier and Loukas 2021).
-- **Known.** One linear attention head as a step of gradient descent (von Oswald and others 2023).
+- **Known.** One linear attention head as a step of gradient descent (von Oswald and others 2023 [@vonoswald2023transformers]).
 
 ## Bibliography
 

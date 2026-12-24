@@ -362,7 +362,7 @@ No new result: this page restates softmax classification with cross-entropy in t
   `label_smoothing_gives_every_input_the_same_lead`) were written for this book. **proved**. The facts are
   elementary.
 - **Known.** Softmax and cross-entropy, label smoothing, and the policy gradient of REINFORCE (Williams, 1992).
-- **Known.** On separable data the weights grow and turn towards the widest margin (Soudry and others, 2018), and deep classifiers tend to be overconfident (Guo and others, 2017).
+- **Known.** On separable data the weights grow and turn towards the widest margin (Soudry and others, 2018 [@soudry2018implicit]), and deep classifiers tend to be overconfident (Guo and others, 2017).
 
 ## Bibliography
 

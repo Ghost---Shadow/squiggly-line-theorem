@@ -702,7 +702,7 @@ predictions failed and one trade is measured on small networks.
   (`some_model_with_the_slope_limit_reaches_the_floor_on_two_labels`).
 - **Known.** A Lipschitz bound limits how much a small change of the input can change the
   output, which is the standard way to speak about adversarial examples (Szegedy and others,
-  2014; Goodfellow and others, 2015).
+  2014 [@szegedy2014intriguing]; Goodfellow and others, 2015 [@goodfellow2015explaining]).
 
 ## Bibliography
 

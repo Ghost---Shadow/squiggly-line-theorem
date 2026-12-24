@@ -1001,7 +1001,7 @@ normalisation, with Lean proofs and small measurements made for this page.
 - **New proof in Lean.** A branch of slope one that merges two inputs, the halving of the
   tangent after plates with a bypass, and the growth of the length
   (`the_angle_after_bypass_plates_halves_its_tangent_and_never_reaches_zero`). **proved**.
-- **Known.** Residual connections, RMS normalisation and batch normalisation (He and others 2016;
+- **Known.** Residual connections, RMS normalisation and batch normalisation (He and others 2016 [@he2016deep];
   Ioffe and Szegedy 2015; Ba, Kiros and Hinton 2016).
 - **Known.** The bi-Lipschitz bounds of a residual layer with a contracting branch, and the LSTM
   memory cell as a skip through time.

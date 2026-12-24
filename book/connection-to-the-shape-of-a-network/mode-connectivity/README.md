@@ -657,7 +657,7 @@ are elementary forms of known facts.
 - **Known.** Mode connectivity (Garipov and others 2018; Draxler and others 2018; Freeman and
   Bruna 2017).
 - **Known.** Linear mode connectivity and permutation alignment (Frankle and others 2020;
-  Entezari and others 2022; Ainsworth and others 2023), and weight averaging (Izmailov and
+  Entezari and others 2022 [@entezari2022role]; Ainsworth and others 2023 [@ainsworth2023git]), and weight averaging (Izmailov and
   others 2018; Wortsman and others 2022).
 
 ## Bibliography

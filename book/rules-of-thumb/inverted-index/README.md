@@ -162,10 +162,10 @@ None.
 | [Resolution of the Squiggly Line Conjecture](../../details-folds/RESOLUTION/README.md) | **S7** Do not expect a bigger model to start with a lower loss; **H2** Check that a metric measures what its name says | current | `75e19316ef89` |
 | [Experiment Log — full re-run, 19 September 2026](../../details-folds/EXPERIMENT_LOG/README.md) | **H1** Write the prediction and the stop rule before the run, and report a failed one as failed; **H3** Size the sampling grid for the steepest curve, and report the vertical error beside any distance | current | `ab9e4857f927` |
 | [What adding parameters changes, in plain words](../../details-travel/fourier-parameters/README.md) | **S7** Do not expect a bigger model to start with a lower loss | current | `b87d239c75d6` |
-| [A loss that measures travel](../../details-travel/travel-loss/README.md) | **S7** Do not expect a bigger model to start with a lower loss | current | `d7faee55c941` |
+| [A loss that measures travel](../../details-travel/travel-loss/README.md) | **S7** Do not expect a bigger model to start with a lower loss | current | `77860f7f1519` |
 | [A chain of Markov chains](../../details-the-kernel/chain-of-markov-chains/README.md) | **A9** Do not expect an averaging layer to add detail | current | `af5fbe79dbba` |
 | [Literature Survey: Squiggly Line Conjecture](../../what-is-not-here/literature-survey/README.md) | **H4** Check a recollected name or number against its source | current | `3ca8a61bf35f` |
-| [An audit of the connections](../../what-is-not-here/an-audit-of-the-connections/README.md) | **H5** Say what kind of connection a claim is | current | `a575fe7a0bb9` |
+| [An audit of the connections](../../what-is-not-here/an-audit-of-the-connections/README.md) | **H5** Say what kind of connection a claim is | current | `f47a08642966` |
 
 ## Pages with no rule of thumb
 
@@ -185,7 +185,7 @@ A page is here on purpose, with the reason. A page with neither a rule nor a rea
 | [A plate of squeezed rubber discs: how one disc works](../../connection-to-exotic-hardware-light-and-rubber/rubber-disc-plate/README.md) | the optics of one rubber disc | current | `7133a5430261` |
 | [Rubber discs packed in a frame: the pressure comes from the walls](../../connection-to-exotic-hardware-light-and-rubber/packed-discs/README.md) | optical hardware: which settings a plate of packed discs has | current | `7b260103334e` |
 | [How to read a proof here](../../reading-the-proofs/reading-a-proof/README.md) | how to read a Lean proof; nothing about training | current | `fdfe5f5e3b4d` |
-| [Which theorems need no axiom](../../reading-the-proofs/lean-axioms/README.md) | a count of the axioms the proofs use | current | `c39775fe7f9a` |
+| [Which theorems need no axiom](../../reading-the-proofs/lean-axioms/README.md) | a count of the axioms the proofs use | current | `771b0d84d0d6` |
 | [What is not here](../../what-is-not-here/what-is-not-here/README.md) | a list of what the book does not cover | current | `a5195db92d9d` |
 | [Supporting proofs](../../what-is-not-here/supporting-proofs/README.md) | a list of the proofs by topic and by paper | current | `cca87e7120ef` |
 | [Wishlist and open problems](../../what-is-not-here/wishlist/README.md) | a list of what is not proved yet | current | `1108fa3c7b93` |

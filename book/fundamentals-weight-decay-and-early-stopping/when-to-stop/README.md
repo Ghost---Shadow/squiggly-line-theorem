@@ -167,7 +167,7 @@ and gets there quickly. A weak pattern needs many steps. In the example with `ρ
 
 ## 3. The discrepancy principle
 
-The rule (**recollected**: Morozov 1966; it is the standard stopping rule for the Landweber
+The rule (**recollected**: Morozov 1966 [@morozov1966regularization]; it is the standard stopping rule for the Landweber
 iteration, which is gradient descent on the squared error): **stop at the first step where
 the training residual is no larger than the noise.** The reason in words: the true curve
 itself misses the noisy labels by the noise level, so a fit that is closer to the labels
@@ -488,7 +488,7 @@ theorem summed_error_of_two_kinds_of_pattern_dips_twice :
 ```
 
 This is one way to get epoch-wise double descent (Nakkiran and others 2019
-[@nakkiran2019deep], who report it for deep networks; read in the paper) in a linear model: two groups of patterns on different clocks. Whether it is
+[@nakkiran2020double], who report it for deep networks; read in the paper) in a linear model: two groups of patterns on different clocks. Whether it is
 what happens in deep networks is not shown here.
 
 ## 6. Has training finished?
@@ -650,4 +650,5 @@ measurements.
 
 ## Bibliography
 
-- [@nakkiran2019deep]
+- [@nakkiran2020double]
+- [@morozov1966regularization]

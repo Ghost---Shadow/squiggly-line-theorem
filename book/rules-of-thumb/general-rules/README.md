@@ -824,7 +824,7 @@
     gradient is `1e8` (**proved**). Step one therefore moves the weights by
     `learning_rate × sqrt(parameters)`, whatever the loss looks like. A warm-up makes that move
     small while the two running averages fill. Its usual length is `2 / (1 − beta2)` steps
-    (**recollected**: Ma and Yarats 2021). With the default `eps`, Adam moved 99.7 percent of
+    (**recollected**: Ma and Yarats 2021 [@ma2021warmup]). With the default `eps`, Adam moved 99.7 percent of
     the weights of a ResNet-18 by one learning rate at step one and plain SGD none; a linear
     warm-up over 100 steps cut the distance travelled in the first 10 steps to 0.049 of what it
     was (**measured**, one seed). Keep `eps` above zero: with 0, the weights that have no

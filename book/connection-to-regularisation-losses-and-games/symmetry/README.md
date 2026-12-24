@@ -395,7 +395,7 @@ The results are known ones; the Lean proofs of them were written for this book.
   (`at_the_resting_length_each_step_turns_the_weights_by_the_same_angle`) was written for this book.
   **proved**. That weight decay sets an effective step size behind a normalisation is known.
 - **Known.** The reparametrisation objection to flat minima (Dinh, Pascanu, Bengio and Bengio, 2017).
-- **Known.** Scale invariance behind a normalisation, the growth of the weights, and the balance law of deep linear networks (van Laarhoven, 2017; Saxe, McClelland and Ganguli, 2014; Arora, Cohen and Hazan, 2018).
+- **Known.** Scale invariance behind a normalisation, the growth of the weights, and the balance law of deep linear networks (van Laarhoven, 2017; Saxe, McClelland and Ganguli, 2014 [@saxe2014exact]; Arora, Cohen and Hazan, 2018).
 
 ## Bibliography
 

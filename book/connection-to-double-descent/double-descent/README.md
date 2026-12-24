@@ -339,7 +339,7 @@ below the peak, as for one input.
 ![Bars: the right side of the peak wins in 26.5% of draws with one input and 86.5% with two; beside them the median test errors of the best left model and the right model.](sides-egg-carton-which-side.png)
 
 **The right side in the same model** (**proved** from a second recollected formula, Belkin,
-Hsu and Xu, 2020; it held in a simulation of 4000 draws, see
+Hsu and Xu, 2020 [@belkin2020twomodels]; it held in a simulation of 4000 draws, see
 [the two sides of the peak](../double-descent-sides/README.md), Section 8). A target that
 fits in half the points is best learned on the left whenever the signal is above the noise
 (`target_that_fits_in_half_the_points_is_best_learned_on_the_left_when_signal_is_above_noise`).
@@ -484,11 +484,12 @@ seen. The labels decide how much it hurts.
 Nothing new: this page is a course that draws together five other pages, which list their own failed predictions and measurements.
 
 - **Known.** Double descent (Belkin and others [@belkin2019reconciling], Nakkiran and others [@nakkiran2020double]).
-- **Known.** The bias and variance split of a fit that is linear in the labels, and the risk of minimum-norm least squares with Gaussian features (Belkin, Hsu and Xu, 2020).
+- **Known.** The bias and variance split of a fit that is linear in the labels, and the risk of minimum-norm least squares with Gaussian features (Belkin, Hsu and Xu, 2020 [@belkin2020twomodels]).
 
 ## Bibliography
 
 - [@belkin2019reconciling]
 - [@nakkiran2020double]
+- [@belkin2020twomodels]
 
 Previous: [Folds](../../connection-to-the-wind-tunnel/folds/README.md) · Next: [The perceptron, XOR and no free lunch](../../fundamentals-the-perceptron-xor-and-no-free-lunch/the-perceptron/README.md)

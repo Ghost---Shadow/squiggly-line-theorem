@@ -779,7 +779,7 @@ and adds small measurements of its own.
   checked by Lean (`a_strided_stack_reads_only_its_window`,
   `a_shift_by_one_is_not_carried_by_a_strided_layer`,
   `a_stride_reads_a_wave_as_the_wave_of_the_folded_frequency`) were written for this book. **proved**.
-- **Known.** The effective receptive field (Luo and others 2016), and loss of shift invariance
-  under striding with blurring as the remedy (Zhang 2019).
+- **Known.** The effective receptive field (Luo and others 2016 [@luo2016receptive]), and loss of shift invariance
+  under striding with blurring as the remedy (Zhang 2019 [@zhang2019shiftinvariant]).
 - **Known.** Aliasing under subsampling (the sampling theorem), checkerboard stripes from
   transposed convolution, and weight sharing needing fewer examples.

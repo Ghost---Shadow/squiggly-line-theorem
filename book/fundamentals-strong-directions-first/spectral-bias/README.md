@@ -189,7 +189,7 @@ theorem test_error_can_go_down_up_and_down_again_over_training_time :
 1/2 and 1/10: it is 2, 1.06, 1.31 and 1.0002.
 
 **What it means.** This is double descent over training time, also called epoch-wise
-double descent ([@nakkiran2019deep], **recollected**). In this model it needs nothing but
+double descent ([@nakkiran2020double], **recollected**). In this model it needs nothing but
 clocks of three lengths, which is the explanation given for linear models and two-layer
 networks by [@heckel2021early] (**recollected**). The theorem is one example with numbers,
 so it shows the shape can happen. It does not say when it must.
@@ -999,9 +999,9 @@ failed predictions.
 - **Known.** The arc-cosine kernel of ReLU features and its eigenvalues on the circle (Cho and
   Saul 2009, recollected; Basri and others [@basri2019convergence]), and that grokking goes
   with a change of the features (recollected).
-- **Known.** Spectral bias (Rahaman and others 2019), early stopping as regularisation (Yao and
+- **Known.** Spectral bias (Rahaman and others 2019 [@rahaman2019spectral]), early stopping as regularisation (Yao and
   others 2007), and epoch-wise double descent from several time scales (Nakkiran and others
-  2019; Heckel and Yilmaz 2021).
+  2019; Heckel and Yilmaz 2021 [@heckel2021early]).
 - **Known.** The best constant learning rate and the factor (κ − 1) / (κ + 1) for gradient
   descent on a quadratic, and the stability edge 2 (1 + β) of heavy ball momentum: classical
   optimisation.
@@ -1010,7 +1010,7 @@ failed predictions.
 
 - [@rahaman2019spectral]
 - [@yao2007early]
-- [@nakkiran2019deep]
+- [@nakkiran2020double]
 - [@heckel2021early]
 - [@power2022grokking]
 - [@basri2019convergence]
