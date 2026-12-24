@@ -59,3 +59,6 @@ The 61 open items are in `progress/PROGRESS.md`, each with its reason. The large
 the tables of the variants, the tutorial layout for the pages beyond the first part, the early access
 pages still to be polished, and the proofs that are only partly done. Nine sources could not be read and
 their claims stay "recollected".
+
+The clean build of this version, made from `git archive` of the commit, has 173 web pages and a PDF of
+2569 pages (162 and 1023 in v0.8.0).
